@@ -20,7 +20,8 @@ import {
   HaxUiAdminShell,
   HaxUiAdminIcons,
 } from "@haxtheweb/d-d-d/lib/HaxUiAdminStyles.js";
-import "@haxtheweb/code-editor/code-editor.js";
+import "@haxtheweb/custom-code/custom-code.js";
+import { CustomCodeAPI } from "@haxtheweb/custom-code/lib/custom-code-api.js";
 import "@haxtheweb/hax-body/lib/hax-upload-field.js";
 import "@haxtheweb/haxcms-elements/lib/core/admin/haxcms-admin-add-area.js";
 import {
@@ -674,6 +675,13 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
         .body {
           padding: var(--ddd-spacing-4, 16px) var(--ddd-spacing-5, 20px)
             var(--ddd-spacing-5, 20px);
+        }
+        .narrow .ftr.panel-actions {
+          flex-wrap: wrap;
+          justify-content: flex-end;
+        }
+        .narrow .ftr.panel-actions .draft-status {
+          flex-basis: 100%;
         }
         .group-title:first-child {
           margin-top: 0;
@@ -1387,7 +1395,7 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
         description: this.t.globalCssAndJavaScript,
         intro: this.t.customCodePanelIntro,
         panelType: "custom-code",
-        disabled: true,
+        disabled: false,
       },
     ];
   }
@@ -1880,12 +1888,6 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
     this.panelValues = currentValues;
   }
 
-  _onCodeEditorValueChanged(panelKey, property, e) {
-    const value =
-      e && e.detail && typeof e.detail.value === "string" ? e.detail.value : "";
-    this._setPanelPropertyValue(panelKey, property, value);
-  }
-
   _showPanelSaveAction(panel) {
     if (!panel) {
       return false;
@@ -1946,6 +1948,11 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
       this.statusMessage = `${this._panelLabel(panelKey)}: Coming soon`;
       return;
     }
+    if (panelKey === "custom-code") {
+      const code = this.shadowRoot.querySelector("custom-code");
+      this._saveTone = code && (await code.saveAll()) ? "saved" : "error";
+      return;
+    }
     this.panelSaving = true;
     const values = this._cloneData(this._getPanelValue(panelKey));
     const savePayload = this._buildSavePayload(panelKey, values);
@@ -1974,10 +1981,6 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
       if (saved) {
         this._reloadAfterOptionSave(panelKey);
       }
-    } else if (panelKey === "custom-code") {
-      this.statusMessage = this.t.panelSavedLocally.replace("{panel}", () =>
-        this._panelLabel(panelKey),
-      );
     } else if (panelKey === "integrations") {
       saved = await this._saveApiKeysData(savePayload);
       this.statusMessage = saved
@@ -3620,6 +3623,11 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
   }
 
   _isPanelDirty(panelKey = "") {
+    if (panelKey === "custom-code") {
+      const code =
+        this.shadowRoot && this.shadowRoot.querySelector("custom-code");
+      return !!code && (code.dirty || code.saving);
+    }
     if (!panelKey || !this.__loadedPanelValues) {
       return false;
     }
@@ -3699,6 +3707,11 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
   }
 
   _discardPanel(panelKey = this.activePanel) {
+    if (panelKey === "custom-code") {
+      const code = this.shadowRoot.querySelector("custom-code");
+      if (code) code.discard();
+      return;
+    }
     if (!this.__loadedPanelValues || !this.__loadedPanelValues[panelKey]) {
       return;
     }
@@ -3724,6 +3737,8 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
     if (!panel || panel.disabled || panelKey === this.activePanel) {
       return;
     }
+    const code = this.shadowRoot.querySelector("custom-code");
+    if (code && code.saving) return;
     if (this._isPanelDirty(this.activePanel)) {
       this._pendingPanel = panelKey;
       return;
@@ -3753,6 +3768,8 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
    * prompt (Stay cancels). Returns true when it ran right away.
    */
   requestLeave(proceed) {
+    const code = this.shadowRoot.querySelector("custom-code");
+    if (code && code.saving) return false;
     if (!this.needsLeaveCheck) {
       if (typeof proceed === "function") {
         proceed();
@@ -3778,6 +3795,8 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
   }
 
   _leaveDiscard() {
+    const code = this.shadowRoot.querySelector("custom-code");
+    if (code && code.saving) return;
     const next = this._pendingPanel;
     const leave = this._takePendingLeave();
     this._discardPanel(this.activePanel);
@@ -5278,40 +5297,36 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
     `;
   }
 
+  _customCodeAPI() {
+    if (!this.__customCodeAPI) {
+      this.__customCodeAPI = new CustomCodeAPI({
+        endpoint: async (operation) => {
+          await this._ensureSystemRegistryReady();
+          return this._getSystemOperationEndpoint(operation);
+        },
+        credentials: () => {
+          const api = this._backendApi();
+          const settings = this._appSettings();
+          return {
+            jwt:
+              api && typeof api.jwt === "string"
+                ? api.jwt.replace(/^Bearer /i, "")
+                : "",
+            userToken: settings.userToken || "",
+          };
+        },
+      });
+    }
+    return this.__customCodeAPI;
+  }
+
   _renderCustomCodePanel() {
-    const panelValue = this._getPanelValue("custom-code");
-    const cssValue =
-      panelValue && typeof panelValue.globalCss === "string"
-        ? panelValue.globalCss
-        : "";
-    const jsValue =
-      panelValue && typeof panelValue.globalJs === "string"
-        ? panelValue.globalJs
-        : "";
-    return html`
-      <div class="code-grid">
-        <div>
-          <code-editor
-            title="${this.t.globalCss}"
-            language="css"
-            theme="auto"
-            .editorValue="${cssValue}"
-            @value-changed="${(e) =>
-              this._onCodeEditorValueChanged("custom-code", "globalCss", e)}"
-          ></code-editor>
-        </div>
-        <div>
-          <code-editor
-            title="${this.t.globalJavaScript}"
-            language="javascript"
-            theme="auto"
-            .editorValue="${jsValue}"
-            @value-changed="${(e) =>
-              this._onCodeEditorValueChanged("custom-code", "globalJs", e)}"
-          ></code-editor>
-        </div>
-      </div>
-    `;
+    return html`<custom-code
+      external-actions
+      .api=${this._customCodeAPI()}
+      @custom-code-state=${() => this.requestUpdate()}
+      @custom-code-focus-action=${this._focusCustomCodeAction}
+    ></custom-code>`;
   }
 
   _renderIntegrationsPanel() {
@@ -5473,9 +5488,23 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
     </div>`;
   }
 
+  _focusCustomCodeAction(event) {
+    const action = event.detail && event.detail.action;
+    if (action !== "history" && action !== "save") return;
+    const button = this.shadowRoot.querySelector(`.ftr .${action}-button`);
+    if (button) button.focus();
+  }
+
   _renderFooter(panel) {
     if (!this._showPanelSaveAction(panel) || panel.disabled) {
       return nothing;
+    }
+    if (panel.key === "custom-code") {
+      const code =
+        this.shadowRoot && this.shadowRoot.querySelector("custom-code");
+      return html`<div class="ftr panel-actions">
+        ${code ? code.renderActions() : nothing}
+      </div>`;
     }
     const dirty = this._isPanelDirty(panel.key);
     return html`

@@ -1,4 +1,4 @@
-import { expect } from "@open-wc/testing";
+import { expect, waitUntil } from "@open-wc/testing";
 import "../lib/v2/admin/haxcms-system-settings.js";
 
 describe("haxcms-system-settings HAX UI shell", () => {
@@ -32,6 +32,92 @@ describe("haxcms-system-settings HAX UI shell", () => {
       "integrations",
       "custom-code",
     ]);
+  });
+
+  it("enables global custom code and delegates dirty state to its workspace", async () => {
+    el.__customCodeAPI = {
+      source: async () => ({ javascript: "", css: "" }),
+      hasAuthorization: () => false,
+      dispose() {},
+    };
+    expect(el.panelMap["custom-code"].disabled).to.equal(false);
+    el.activePanel = "custom-code";
+    document.body.appendChild(el);
+    await el.updateComplete;
+    const code = el.shadowRoot.querySelector("custom-code");
+    expect(code).not.to.equal(null);
+    await waitUntil(() => el.shadowRoot.querySelector(".ftr .save-button"));
+    const footer = el.shadowRoot.querySelector(".ftr");
+    const body = el.shadowRoot.querySelector(".body");
+    expect(body.nextElementSibling).to.equal(footer);
+    expect(body.contains(footer)).to.equal(false);
+    expect(code.externalActions).to.equal(true);
+    expect(code.shadowRoot.querySelector(".panel-actions")).to.equal(null);
+    Object.defineProperty(code, "dirty", {
+      configurable: true,
+      get: () => true,
+    });
+    expect(el.needsLeaveCheck).to.equal(true);
+    el._navigatePanel("media");
+    expect(el.activePanel).to.equal("custom-code");
+    expect(el._pendingPanel).to.equal("media");
+    el.remove();
+  });
+
+  it("keeps code actions below the scrollable body and connected to the workspace", async () => {
+    const saves = [];
+    el.__customCodeAPI = {
+      source: async () => ({ javascript: "", css: "" }),
+      history: async () => ({ revisions: [] }),
+      hasAuthorization: () => true,
+      save: async (snapshot) => {
+        saves.push(snapshot);
+        return { revision: { id: "saved" } };
+      },
+      dispose() {},
+    };
+    el.activePanel = "custom-code";
+    el.style.height = "600px";
+    document.body.appendChild(el);
+    try {
+      await el.updateComplete;
+      const code = el.shadowRoot.querySelector("custom-code");
+      await waitUntil(() => code.workspace && code.workspace._sourceLoaded);
+      const css = "body { color: blue; }";
+      await code.workspace._replaceDraft("css", css);
+      code.workspace._setLanguage("css");
+      await waitUntil(() => {
+        const button = el.shadowRoot.querySelector(".ftr .save-button");
+        return button && !button.disabled;
+      });
+      const body = el.shadowRoot.querySelector(".body");
+      const footer = el.shadowRoot.querySelector(".ftr");
+      const before = footer.getBoundingClientRect();
+      expect(body.getBoundingClientRect().bottom).to.be.at.most(before.top + 1);
+      body.scrollTop = body.scrollHeight;
+      expect(footer.getBoundingClientRect().top).to.be.closeTo(before.top, 1);
+      footer.querySelector(".save-button").click();
+      await waitUntil(() => saves.length === 1 && !code.saving);
+      expect(saves).to.deep.equal([{ language: "css", code: css }]);
+      expect(code.dirty).to.equal(false);
+      await waitUntil(() =>
+        el.shadowRoot
+          .querySelector(".ftr .draft-status")
+          .textContent.includes("CSS saved"),
+      );
+      footer.querySelector(".history-button").click();
+      await waitUntil(
+        () => code.shadowRoot.querySelector(".history-dialog").open,
+      );
+      code._closeHistory();
+      await waitUntil(
+        () =>
+          el.shadowRoot.activeElement ===
+          footer.querySelector(".history-button"),
+      );
+    } finally {
+      el.remove();
+    }
   });
 
   it("leads the rail with Collapse menu, as site admin does", async () => {

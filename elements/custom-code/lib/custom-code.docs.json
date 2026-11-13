@@ -1,0 +1,117 @@
+{
+  "tag": "custom-code",
+  "folder": "custom-code",
+  "package": "@haxtheweb/custom-code",
+  "version": "26.8.0",
+  "license": "Apache-2.0",
+  "title": "HAXcms custom code",
+  "description": "Global HAXcms JavaScript and CSS editing with isolated preview, reauthentication, and revision history.",
+  "icon": "hax:code",
+  "tags": [
+    "Other"
+  ],
+  "haxCapable": true,
+  "import": "@haxtheweb/custom-code/custom-code.js",
+  "cdn": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/custom-code/custom-code.js",
+  "install": "npm i @haxtheweb/custom-code",
+  "demoHtml": "<custom-code></custom-code>",
+  "attributes": [
+    {
+      "name": "username",
+      "property": "username",
+      "type": "string",
+      "default": "\"\"",
+      "description": "",
+      "hax": null
+    },
+    {
+      "name": "external-actions",
+      "property": "externalActions",
+      "type": "boolean",
+      "default": "false",
+      "description": "",
+      "hax": null
+    },
+    {
+      "name": "selectedLanguage",
+      "property": "selectedLanguage",
+      "type": "string",
+      "default": "\"javascript\"",
+      "description": "",
+      "hax": null
+    },
+    {
+      "name": "saving",
+      "property": "saving",
+      "type": "boolean",
+      "default": "false",
+      "description": "",
+      "hax": null
+    },
+    {
+      "name": "message",
+      "property": "message",
+      "type": "string",
+      "default": "\"\"",
+      "description": "",
+      "hax": null
+    }
+  ],
+  "slots": [],
+  "events": [
+    "custom-code-focus-action",
+    "custom-code-state"
+  ],
+  "hax": {
+    "api": "1",
+    "canScale": true,
+    "canEditSource": true,
+    "type": "element",
+    "designSystem": {
+      "accent": true,
+      "primary": true,
+      "card": true,
+      "text": true,
+      "designTreatment": false
+    },
+    "gizmo": {
+      "title": "HAXcms custom code",
+      "description": "Global HAXcms JavaScript and CSS editing with isolated preview, reauthentication, and revision history.",
+      "icon": "hax:code",
+      "color": "purple",
+      "tags": [
+        "Other"
+      ],
+      "handles": [],
+      "meta": {
+        "author": "haxtheweb"
+      }
+    },
+    "settings": {
+      "configure": []
+    },
+    "saveOptions": {
+      "wipeSlot": false,
+      "unsetAttributes": []
+    },
+    "demoSchema": [
+      {
+        "tag": "custom-code",
+        "properties": {},
+        "content": ""
+      }
+    ]
+  },
+  "surfaceHash": "3bd8870c3082",
+  "walkthroughs": [],
+  "videos": [],
+  "motion": {
+    "file": "",
+    "status": "none"
+  },
+  "video": null,
+  "source": {
+    "path": "elements/custom-code",
+    "file": "custom-code.js"
+  }
+}
