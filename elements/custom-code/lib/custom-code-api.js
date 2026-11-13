@@ -18,6 +18,7 @@ export class CustomCodeAPI {
     this.now = now;
     this.generation = 0;
     this.retryUntil = 0;
+    this._cooldownGeneration = 0;
     this.clearNonce();
   }
 
@@ -54,6 +55,7 @@ export class CustomCodeAPI {
     if (url.origin !== globalThis.location.origin)
       throw new Error("Custom-code endpoints must use this HAX server.");
     const { jwt, userToken } = this.credentials();
+    const generation = this.generation;
     if (!jwt || !userToken) {
       this.clearNonce();
       throw Object.assign(
@@ -103,9 +105,12 @@ export class CustomCodeAPI {
         code === "AUTH_RATE_LIMITED" &&
         Number.isInteger(retry) &&
         retry > 0 &&
-        retry <= 60
+        retry <= 60 &&
+        generation === this.generation &&
+        userToken === this.credentials().userToken
       ) {
         this.retryUntil = this.now() + retry * 1000;
+        this._cooldownGeneration++;
       }
       throw Object.assign(
         new Error(
@@ -147,14 +152,92 @@ export class CustomCodeAPI {
     this.nonceUserToken = userToken;
     this.expiresAt = Math.min(result.expiresAt, this.now() + 60_000);
     this.retryUntil = 0;
+    this._cooldownGeneration++;
     return result;
   }
 
   async source(signal) {
+    const startedAt = this.now();
+    const generation = this.generation;
+    const cooldownGeneration = this._cooldownGeneration;
+    const { userToken } = this.credentials();
     const result = await this.request("getCustomCode", { signal });
+    if (
+      generation !== this.generation ||
+      userToken !== this.credentials().userToken
+    )
+      throw Object.assign(
+        new Error("The HAX account changed while loading code. Reopen JS/CSS."),
+        { name: "AbortError" },
+      );
     if (typeof result.javascript !== "string" || typeof result.css !== "string")
       throw new Error("Invalid saved-code response.");
+    const status = result.reauthentication;
+    if (
+      status &&
+      Number.isSafeInteger(status.serverTime) &&
+      status.serverTime > 0 &&
+      Number.isSafeInteger(status.retryUntil) &&
+      status.retryUntil >= 0 &&
+      status.retryUntil <= status.serverTime + 60000 &&
+      generation === this.generation &&
+      cooldownGeneration === this._cooldownGeneration &&
+      userToken === this.credentials().userToken
+    ) {
+      // Map the server's remaining duration to the local clock. Starting at
+      // request time conservatively subtracts transit time and never adds a
+      // fresh minute when the panel is recreated or the page is refreshed.
+      this.retryUntil =
+        status.retryUntil > status.serverTime
+          ? startedAt + status.retryUntil - status.serverTime
+          : 0;
+      this._cooldownGeneration++;
+    }
+    this._draftSourceContext = { generation, userToken };
     return result;
+  }
+
+  /** Tab-local draft namespace; authorization is never written to storage. */
+  async draftScope() {
+    const generation = this.generation;
+    const { jwt, userToken } = this.credentials();
+    const source = this._draftSourceContext;
+    if (
+      source &&
+      (source.generation !== generation || source.userToken !== userToken)
+    )
+      throw Object.assign(
+        new Error(
+          "The HAX account changed. Reopen JS/CSS to recover its drafts.",
+        ),
+        { name: "AbortError" },
+      );
+    if (!jwt || !userToken) return null;
+    const endpoint = await this.endpoint("getCustomCode");
+    if (!endpoint) return null;
+    const url = new URL(endpoint, globalThis.location.href);
+    if (url.origin !== globalThis.location.origin) return null;
+    const digest = await globalThis.crypto.subtle.digest(
+      "SHA-256",
+      new TextEncoder().encode(JSON.stringify([url.href, userToken])),
+    );
+    const key =
+      "hax-custom-code-draft:v1:" +
+      Array.from(new Uint8Array(digest), (byte) =>
+        byte.toString(16).padStart(2, "0"),
+      ).join("");
+    const isCurrent = () =>
+      generation === this.generation &&
+      !!this.credentials().jwt &&
+      userToken === this.credentials().userToken;
+    if (source && !isCurrent())
+      throw Object.assign(
+        new Error(
+          "The HAX account changed. Reopen JS/CSS to recover its drafts.",
+        ),
+        { name: "AbortError" },
+      );
+    return isCurrent() ? { key, isCurrent } : null;
   }
 
   history(language, id = "", signal) {

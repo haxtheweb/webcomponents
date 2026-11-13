@@ -196,7 +196,7 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
       localizationSectionDescription:
         "Localization defaults are stored in the system config localization block.",
       customCodePanelIntro:
-        "Edit global CSS and JavaScript. Empty values are valid and will save as empty.",
+        "Edit CSS and JavaScript for all sites you own. Empty values are valid and will save as empty.",
       schemaEndpointUnavailable:
         "Schema file operation endpoint is unavailable.",
       networkRequestFailed: "Network request failed.",

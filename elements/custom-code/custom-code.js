@@ -5,7 +5,12 @@
 import { html, css, nothing } from "lit";
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
-import { HaxUiAdminStyles } from "@haxtheweb/d-d-d/lib/HaxUiAdminStyles.js";
+import {
+  HaxUiAdminStyles,
+  HaxUiAdminIcons,
+  HaxUiDialogTitlebarStyles,
+} from "@haxtheweb/d-d-d/lib/HaxUiAdminStyles.js";
+import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/code-editor/code-editor.js";
 import "./code-workspace.js";
 import "./code-history.js";
@@ -48,6 +53,9 @@ export class CustomCode extends I18NMixin(DDD) {
       save: "Save",
       discard: "Discard",
       history: "History",
+      systemSettings: "System Settings",
+      customCode: "JS/CSS",
+      breadcrumb: "Breadcrumb",
       close: "Close history",
       saving: "Saving…",
     };
@@ -56,6 +64,7 @@ export class CustomCode extends I18NMixin(DDD) {
     return [
       super.styles,
       HaxUiAdminStyles,
+      HaxUiDialogTitlebarStyles,
       css`
         :host {
           display: block;
@@ -91,7 +100,37 @@ export class CustomCode extends I18NMixin(DDD) {
           display: flex;
           justify-content: space-between;
           align-items: center;
-          padding: var(--ddd-spacing-3);
+        }
+
+        .breadcrumbs {
+          display: flex;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: var(--simple-modal-breadcrumb-gap, var(--ddd-spacing-1));
+        }
+
+        .breadcrumb-label,
+        .breadcrumb-current {
+          display: inline-flex;
+          align-items: center;
+          gap: var(--simple-modal-breadcrumb-icon-gap, var(--ddd-spacing-1));
+        }
+
+        .breadcrumb-separator {
+          opacity: 0.55;
+          font-weight: var(--ddd-font-weight-regular);
+        }
+
+        .breadcrumbs simple-icon-lite {
+          --simple-icon-color: currentColor;
+          --simple-icon-width: var(
+            --simple-modal-title-icon-size,
+            var(--ddd-icon-xxs)
+          );
+          --simple-icon-height: var(
+            --simple-modal-title-icon-size,
+            var(--ddd-icon-xxs)
+          );
         }
 
         code-editor[hidden] {
@@ -270,6 +309,7 @@ export class CustomCode extends I18NMixin(DDD) {
     `;
   }
   disconnectedCallback() {
+    if (this.workspace) this.workspace._persistDrafts();
     this._finishAuthentication(false);
     if (this.api) this.api.dispose();
     super.disconnectedCallback();
@@ -301,15 +341,42 @@ export class CustomCode extends I18NMixin(DDD) {
         aria-label="Code version history"
         @close=${this._historyClosed}
       >
-        <div class="history-titlebar">
-          <strong>${this.t.history}</strong>
+        <div class="history-titlebar hax-ui-dialog-titlebar">
+          <nav
+            class="breadcrumbs hax-ui-dialog-title"
+            aria-label=${this.t.breadcrumb}
+          >
+            <span class="breadcrumb-label">
+              <simple-icon-lite
+                src=${new URL("./icons/settings.svg", import.meta.url).href}
+                aria-hidden="true"
+              ></simple-icon-lite>
+              <span>${this.t.systemSettings}</span>
+            </span>
+            <span class="breadcrumb-separator" aria-hidden="true">/</span>
+            <span class="breadcrumb-label">
+              <simple-icon-lite
+                icon=${HaxUiAdminIcons.editor}
+                aria-hidden="true"
+              ></simple-icon-lite>
+              <span>${this.t.customCode}</span>
+            </span>
+            <span class="breadcrumb-separator" aria-hidden="true">/</span>
+            <span class="breadcrumb-current" aria-current="page"
+              >${this.t.history}</span
+            >
+          </nav>
           <button
-            class="hax-ui-btn ghost"
+            class="history-close-button hax-ui-dialog-close"
             type="button"
+            aria-label=${this.t.close}
             autofocus
             @click=${this._closeHistory}
           >
-            ${this.t.close}
+            <simple-icon-lite
+              src=${new URL("./icons/close.svg", import.meta.url).href}
+              aria-hidden="true"
+            ></simple-icon-lite>
           </button>
         </div>
         ${

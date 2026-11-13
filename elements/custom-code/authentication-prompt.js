@@ -401,6 +401,9 @@ export class AuthenticationPrompt extends DDD {
       ),
     );
     if (previous && !this.cooldownSeconds) this.errorMessage = "";
+    if (this.cooldownSeconds && !this.errorMessage)
+      this.errorMessage =
+        "Too many password attempts. Please wait before trying again.";
     if (this.opened && this.cooldownSeconds > 0) {
       this._cooldownTimer = setTimeout(() => this._refreshCooldown(), 1000);
     }

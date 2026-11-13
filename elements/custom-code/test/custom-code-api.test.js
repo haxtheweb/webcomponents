@@ -131,6 +131,101 @@ describe("custom-code real-session client", () => {
     ).to.equal(null);
     expect(requests).to.have.length(2);
   });
+  it("recovers the original cooldown after a refresh using server time", async () => {
+    let serverTime = 900000;
+    const retryUntil = serverTime + 40000;
+    respond = () =>
+      json(200, {
+        javascript: "",
+        css: "",
+        reauthentication: { serverTime, retryUntil },
+      });
+    await api.source();
+    const originalDeadline = api.retryUntil;
+    expect(originalDeadline).to.equal(now + 40000);
+    now += 10000;
+    serverTime += 10000;
+    const refreshed = new CustomCodeAPI({
+      credentials: () => credentials,
+      endpoint: api.endpoint,
+      fetchImpl: api.fetch,
+      now: api.now,
+    });
+    await refreshed.source();
+    expect(refreshed.retryUntil).to.equal(originalDeadline);
+    expect(refreshed.hasAuthorization()).to.equal(false);
+    now += 30000;
+    serverTime += 30000;
+    await refreshed.source();
+    expect(refreshed.retryUntil).to.equal(0);
+  });
+  it("does not let an older source response clear a newer cooldown", async () => {
+    let finish;
+    respond = () =>
+      new Promise((resolve) => {
+        finish = resolve;
+      });
+    const source = api.source();
+    while (!finish) await Promise.resolve();
+    respond = () =>
+      json(429, { code: "AUTH_RATE_LIMITED", retryAfterSeconds: 60 });
+    try {
+      await api.authenticate("wrong");
+    } catch (error) {
+      expect(error.code).to.equal("AUTH_RATE_LIMITED");
+    }
+    const deadline = api.retryUntil;
+    finish(
+      json(200, {
+        javascript: "",
+        css: "",
+        reauthentication: { serverTime: now, retryUntil: 0 },
+      }),
+    );
+    await source;
+    expect(api.retryUntil).to.equal(deadline);
+  });
+  it("ignores cooldown recovery for an account that changed while loading", async () => {
+    let finish;
+    respond = () =>
+      new Promise((resolve) => {
+        finish = resolve;
+      });
+    const source = api.source();
+    while (!finish) await Promise.resolve();
+    credentials = { jwt: "other", userToken: "other-user" };
+    finish(
+      json(200, {
+        javascript: "",
+        css: "",
+        reauthentication: { serverTime: now, retryUntil: now + 60000 },
+      }),
+    );
+    try {
+      await source;
+      expect.fail("Stale account response must be rejected");
+    } catch (error) {
+      expect(error.name).to.equal("AbortError");
+    }
+    expect(api.retryUntil).to.equal(0);
+  });
+  it("scopes draft recovery to the account and endpoint without storing credentials", async () => {
+    const first = await api.draftScope();
+    expect(first.key).to.match(/^hax-custom-code-draft:v1:[a-f0-9]{64}$/);
+    expect(first.key).not.to.include(credentials.userToken);
+    expect(first.key).not.to.include(credentials.jwt);
+    expect(first.isCurrent()).to.equal(true);
+    credentials = { ...credentials, jwt: "refreshed-jwt" };
+    expect((await api.draftScope()).key).to.equal(first.key);
+    credentials = { jwt: "other-jwt", userToken: "other-user-token" };
+    expect(first.isCurrent()).to.equal(false);
+    const other = await api.draftScope();
+    expect(other.key).not.to.equal(first.key);
+    api.endpoint = () => "/another-installation/system/api/v1/getCustomCode";
+    expect((await api.draftScope()).key).not.to.equal(other.key);
+    api.dispose();
+    expect(other.isCurrent()).to.equal(false);
+  });
   it("fails closed for missing/external endpoints and anonymous sessions", async () => {
     for (const endpoint of [() => "", () => "https://example.invalid/save"]) {
       api.endpoint = endpoint;

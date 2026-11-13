@@ -40,6 +40,10 @@ export class CodeWorkspace extends DDD {
     this._historyNotice = "";
     this._savedDrafts = { javascript: "", css: "" };
     this._sourceLoaded = false;
+    this._editorFrameObservers = new Set();
+    this._cssLayoutFrame = 0;
+    this._draftScope = null;
+    this._draftBases = { javascript: "", css: "" };
   }
 
   connectedCallback() {
@@ -47,21 +51,176 @@ export class CodeWorkspace extends DDD {
     this._onEditorChange ||= this._scheduleValidation.bind(this);
     // code-editor emits a non-bubbling value-changed event.
     this.addEventListener("value-changed", this._onEditorChange, true);
+    this._onEditorReady ||= this._scheduleCSSLayout.bind(this);
+    this.addEventListener("monaco-element-ready", this._onEditorReady);
     this._onPreviewMessage ||= this._handlePreviewMessage.bind(this);
     globalThis.addEventListener("message", this._onPreviewMessage);
+    this._onDraftFlush ||= this._persistDrafts.bind(this);
+    globalThis.addEventListener("beforeunload", this._onDraftFlush);
+    globalThis.addEventListener("pagehide", this._onDraftFlush);
     this._notifyPreviewState();
     this._loadPreview();
+    this._prepareEditorFrames();
   }
 
   disconnectedCallback() {
+    this._persistDrafts();
+    this._draftScope = null;
+    globalThis.removeEventListener("beforeunload", this._onDraftFlush);
+    globalThis.removeEventListener("pagehide", this._onDraftFlush);
+    globalThis.cancelAnimationFrame(this._cssLayoutFrame);
+    this._cssLayoutFrame = 0;
+    this._editorFrameObservers.forEach((observer) => observer.disconnect());
+    this._editorFrameObservers.clear();
     Object.values(this._validationTimers).forEach(clearTimeout);
     this.removeEventListener("value-changed", this._onEditorChange, true);
+    this.removeEventListener("monaco-element-ready", this._onEditorReady);
     globalThis.removeEventListener("message", this._onPreviewMessage);
     this._previewRun++;
     super.disconnectedCallback();
 
     if (this._previewController) {
       this._previewController.abort();
+    }
+  }
+
+  async _prepareEditorFrames() {
+    await this.updateComplete;
+    for (const editor of this.querySelectorAll("code-editor")) {
+      await editor.updateComplete;
+      const monaco =
+        editor.shadowRoot && editor.shadowRoot.querySelector("#codeeditor");
+      if (!monaco) continue;
+      await monaco.updateComplete;
+      if (!this.isConnected) return;
+      const frame = monaco.shadowRoot.querySelector("iframe");
+      const doc = frame && frame.contentDocument;
+      if (!doc || !doc.body) continue;
+      // The shared wrapper appends an outer-document div into its iframe.
+      // Monaco's instanceof checks reject that adopted node in some modal
+      // lifecycles. Import only the empty mount point into the iframe's realm,
+      // before the asynchronous loader constructs the editor or its model.
+      const observer = new MutationObserver(() => prepare());
+      const prepare = () => {
+        const container = doc.getElementById("container");
+        if (!container) return;
+        if (
+          !container.childNodes.length &&
+          !(container instanceof doc.defaultView.HTMLElement)
+        ) {
+          container.replaceWith(doc.importNode(container, true));
+        }
+        observer.disconnect();
+        this._editorFrameObservers.delete(observer);
+      };
+      this._editorFrameObservers.add(observer);
+      observer.observe(doc.body, { childList: true });
+      prepare();
+    }
+  }
+
+  _scheduleCSSLayout() {
+    if (this.selectedLanguage !== "css") return;
+    globalThis.cancelAnimationFrame(this._cssLayoutFrame);
+    // The parent reveals the CSS editor during its Lit update. Measure in
+    // the next frame, after that update and before the visible editor paints.
+    this._cssLayoutFrame = globalThis.requestAnimationFrame(() => {
+      this._cssLayoutFrame = 0;
+      if (!this.isConnected || this.selectedLanguage !== "css") return;
+      const editor = this.querySelector('code-editor[language="css"]');
+      const monaco = editor && editor.shadowRoot.querySelector("#codeeditor");
+      const frame = monaco && monaco.shadowRoot.querySelector("iframe");
+      if (!frame || !frame.clientWidth || !frame.clientHeight) return;
+      const api = frame.contentWindow.monaco;
+      if (!api || typeof api.editor.getEditors !== "function") return;
+      // Hidden startup caches fallback font widths. Remeasure the visible
+      // iframe; preserve Monaco's default gutter options and exact source.
+      api.editor.remeasureFonts();
+      for (const instance of api.editor.getEditors()) instance.layout();
+    });
+  }
+
+  _scheduleDraftPersistence() {
+    if (
+      !this._sourceLoaded ||
+      !this._draftScope ||
+      !this._draftScope.isCurrent()
+    )
+      return;
+    clearTimeout(this._draftPersistTimer);
+    this._draftPersistTimer = setTimeout(() => this._persistDrafts(), 150);
+  }
+
+  _persistDrafts() {
+    clearTimeout(this._draftPersistTimer);
+    if (
+      !this._sourceLoaded ||
+      !this._draftScope ||
+      !this._draftScope.isCurrent()
+    )
+      return;
+    const drafts = this._readDrafts();
+    const dirty = ["javascript", "css"].some(
+      (language) => drafts[language] !== this._savedDrafts[language],
+    );
+    for (const language of ["javascript", "css"])
+      if (drafts[language] === this._savedDrafts[language])
+        this._draftBases[language] = this._savedDrafts[language];
+    try {
+      if (dirty) {
+        globalThis.sessionStorage.setItem(
+          this._draftScope.key,
+          JSON.stringify({ version: 1, base: this._draftBases, drafts }),
+        );
+      } else globalThis.sessionStorage.removeItem(this._draftScope.key);
+    } catch {
+      this._historyNotice =
+        "Draft recovery is unavailable in this browser. Save or copy your code before refreshing.";
+    }
+  }
+
+  async _recoverDrafts(controller) {
+    this._draftScope = null;
+    if (typeof this.api.draftScope !== "function") return null;
+    try {
+      const scope = await this.api.draftScope();
+      if (
+        controller.signal.aborted ||
+        this._previewController !== controller ||
+        !scope ||
+        !scope.isCurrent()
+      )
+        return null;
+      if (this._draftAccountKey && this._draftAccountKey !== scope.key)
+        throw Object.assign(
+          new Error(
+            "The HAX account changed. Reopen JS/CSS to load its drafts.",
+          ),
+          { name: "AbortError" },
+        );
+      this._draftAccountKey = scope.key;
+      this._draftScope = scope;
+      const text = globalThis.sessionStorage.getItem(scope.key);
+      if (!text) return null;
+      const record = text.length <= 2 * 1024 * 1024 ? JSON.parse(text) : null;
+      if (
+        !record ||
+        record.version !== 1 ||
+        !record.base ||
+        !record.drafts ||
+        !["javascript", "css"].every(
+          (language) =>
+            typeof record.base[language] === "string" &&
+            typeof record.drafts[language] === "string",
+        )
+      )
+        return null;
+      return record;
+    } catch (error) {
+      if (error.name === "AbortError") throw error;
+      this._historyNotice =
+        "A browser draft could not be recovered. Save or copy your code before refreshing.";
+      return null;
     }
   }
 
@@ -98,6 +257,7 @@ export class CodeWorkspace extends DDD {
   markSaved(language, code) {
     if (language !== "javascript" && language !== "css") return;
     this._savedDrafts = { ...this._savedDrafts, [language]: code };
+    this._draftBases[language] = code;
     this._historyNotice = `${language === "css" ? "CSS" : "JavaScript"} saved as a new version.`;
     this._notifyPreviewState();
   }
@@ -196,6 +356,7 @@ export class CodeWorkspace extends DDD {
         composed: true,
       }),
     );
+    this._scheduleCSSLayout();
   }
 
   _scheduleValidation(event) {
@@ -305,6 +466,7 @@ export class CodeWorkspace extends DDD {
   }
 
   _notifyPreviewState() {
+    this._scheduleDraftPersistence();
     this.dispatchEvent(
       new CustomEvent("preview-state", {
         detail: {
@@ -385,11 +547,16 @@ export class CodeWorkspace extends DDD {
 
   async _loadSavedCode(controller) {
     this._sourceLoaded = false;
+    this._draftScope = null;
     try {
       const { javascript, css } = await this.api.source(controller.signal);
       if (controller.signal.aborted || this._previewController !== controller)
         return;
       this._savedDrafts = { javascript, css };
+      this._draftBases = { javascript, css };
+      const recovered = await this._recoverDrafts(controller);
+      const restored = [];
+      let conflict = false;
       // Initialize from saved files, without overwriting typing during loading.
       for (const [language, code] of Object.entries({ javascript, css })) {
         if (controller.signal.aborted || this._previewController !== controller)
@@ -399,11 +566,29 @@ export class CodeWorkspace extends DDD {
         );
         if (this._editedLanguages.has(language) || (editor && editor.value))
           continue;
-        this._drafts[language] = code;
-        if (editor) await this._writeEditorSource(editor, code);
+        let source = code;
+        if (
+          recovered &&
+          recovered.drafts[language] !== recovered.base[language] &&
+          recovered.drafts[language] !== code
+        ) {
+          source = recovered.drafts[language];
+          this._draftBases[language] = recovered.base[language];
+          this._editedLanguages.add(language);
+          restored.push(language === "css" ? "CSS" : "JavaScript");
+          if (recovered.base[language] !== code) conflict = true;
+        }
+        this._drafts[language] = source;
+        if (editor) await this._writeEditorSource(editor, source);
       }
       if (controller.signal.aborted || this._previewController !== controller)
         return;
+      if (restored.length)
+        this._historyNotice =
+          `Recovered unsaved ${restored.join(" and ")} draft${restored.length > 1 ? "s" : ""}. Nothing has been saved.` +
+          (conflict
+            ? " The saved version also changed; review before saving."
+            : "");
       this._sourceLoaded = true;
       this._validateEditors();
     } catch (error) {
@@ -657,8 +842,8 @@ export class CodeWorkspace extends DDD {
           <div class="heading">
             <h3 class="preview-title" id="preview-heading">Site preview</h3>
             <p class="preview-description">
-              Draft preview · Changes appear automatically after validation.
-              Save keeps them for your site.
+              Draft preview. Changes appear automatically after validation. Save
+              keeps them for your site.
             </p>
             <p
               class="preview-status"
