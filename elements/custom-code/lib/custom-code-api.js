@@ -22,7 +22,35 @@ export class CustomCodeAPI {
     this.clearNonce();
   }
 
+  /** An immutable target client shares only the account's in-memory password proof. */
+  forSite(site, operations) {
+    const root = this._authorization || this;
+    const names = {
+      getCustomCode: "getSiteCustomCode",
+      saveCustomCode: "saveSiteCustomCode",
+      getCustomCodeHistory: "getSiteCustomCodeHistory",
+    };
+    const client = new CustomCodeAPI({
+      endpoint: (operation) =>
+        names[operation]
+          ? operations[names[operation]]
+          : root.endpoint(operation),
+      credentials: root.credentials,
+      fetchImpl: root.fetch,
+      now: root.now,
+    });
+    client.target = { scope: "site", siteName: site.name, siteId: site.id };
+    client.site = site;
+    client._authorization = root;
+    return client;
+  }
+
+  sites(signal) {
+    return this.request("getCustomCodeSites", { signal });
+  }
+
   clearNonce() {
+    if (this._authorization) return this._authorization.clearNonce();
     this.nonce = "";
     this.expiresAt = 0;
     this.nonceUserToken = "";
@@ -35,6 +63,7 @@ export class CustomCodeAPI {
   }
 
   hasAuthorization() {
+    if (this._authorization) return this._authorization.hasAuthorization();
     const { jwt, userToken } = this.credentials();
     if (
       !jwt ||
@@ -47,6 +76,7 @@ export class CustomCodeAPI {
 
   async request(operation, { method = "GET", body, signal, query = {} } = {}) {
     const endpoint = await this.endpoint(operation);
+    query = { ...(this.target || {}), ...query };
     if (!endpoint)
       throw new Error(
         "This HAX backend does not provide custom-code endpoints yet. Your draft is preserved.",
@@ -69,7 +99,9 @@ export class CustomCodeAPI {
     };
     if (body) headers["Content-Type"] = "application/json";
     if (this.hasAuthorization())
-      headers["X-HAXCMS-Reauthentication"] = this.nonce;
+      headers["X-HAXCMS-Reauthentication"] = (
+        this._authorization || this
+      ).nonce;
     Object.entries(query).forEach(([key, value]) =>
       url.searchParams.set(key, value),
     );
@@ -95,9 +127,12 @@ export class CustomCodeAPI {
     if (!response.ok || envelope.status !== 200) {
       const code = data.code || envelope.code;
       if (
-        ["SESSION_INVALID", "USER_TOKEN_INVALID", "REAUTH_REQUIRED"].includes(
-          code,
-        )
+        [
+          "SESSION_INVALID",
+          "USER_TOKEN_INVALID",
+          "REAUTH_REQUIRED",
+          "PERMISSION_DENIED",
+        ].includes(code)
       )
         this.clearNonce();
       const retry = data.retryAfterSeconds || envelope.retryAfterSeconds;
@@ -119,14 +154,27 @@ export class CustomCodeAPI {
         { code },
       );
     }
+    if (
+      operation !== "reauthenticate" &&
+      (generation !== this.generation ||
+        userToken !== this.credentials().userToken)
+    )
+      throw Object.assign(
+        new Error(
+          "The account changed while loading custom code. Reopen JS/CSS.",
+        ),
+        { name: "AbortError" },
+      );
     return data;
   }
 
-  async authenticate(password, signal) {
+  async authenticate(password, signal, requester = this) {
+    if (this._authorization)
+      return this._authorization.authenticate(password, signal, this);
     this.clearNonce();
     const generation = this.generation;
     const { userToken } = this.credentials();
-    const result = await this.request("reauthenticate", {
+    const result = await requester.request("reauthenticate", {
       method: "POST",
       body: { password },
       signal,
@@ -193,6 +241,7 @@ export class CustomCodeAPI {
           : 0;
       this._cooldownGeneration++;
     }
+    this.sourceData = result;
     this._draftSourceContext = { generation, userToken };
     return result;
   }
@@ -219,7 +268,13 @@ export class CustomCodeAPI {
     if (url.origin !== globalThis.location.origin) return null;
     const digest = await globalThis.crypto.subtle.digest(
       "SHA-256",
-      new TextEncoder().encode(JSON.stringify([url.href, userToken])),
+      new TextEncoder().encode(
+        JSON.stringify(
+          this.target
+            ? [url.href, userToken, this.target.scope, this.site.key]
+            : [url.href, userToken],
+        ),
+      ),
     );
     const key =
       "hax-custom-code-draft:v1:" +
@@ -238,6 +293,28 @@ export class CustomCodeAPI {
         { name: "AbortError" },
       );
     return isCurrent() ? { key, isCurrent } : null;
+  }
+
+  get _cooldownGeneration() {
+    return this._authorization
+      ? this._authorization._cooldownGeneration
+      : this._cooldownVersion || 0;
+  }
+
+  set _cooldownGeneration(value) {
+    if (this._authorization) this._authorization._cooldownGeneration = value;
+    else this._cooldownVersion = value;
+  }
+
+  get retryUntil() {
+    return this._authorization
+      ? this._authorization.retryUntil
+      : this._retryUntil || 0;
+  }
+
+  set retryUntil(value) {
+    if (this._authorization) this._authorization.retryUntil = value;
+    else this._retryUntil = value;
   }
 
   history(language, id = "", signal) {

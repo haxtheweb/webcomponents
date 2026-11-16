@@ -247,3 +247,66 @@ describe("custom-code real-session client", () => {
     expect(requests).to.have.length(0);
   });
 });
+
+describe("custom-code scope authorization", () => {
+  it("shares the original nonce across immutable targets without extending expiry or mixing draft keys", async () => {
+    let now = 100000;
+    const requests = [];
+    const account = new CustomCodeAPI({
+      credentials: () => ({ jwt: "jwt", userToken: "user-token" }),
+      endpoint: (operation) => `/system/${operation}`,
+      now: () => now,
+      fetchImpl: async (url, options) => {
+        requests.push({ url, ...options });
+        if (url.includes("reauthenticate"))
+          return json(200, {
+            nonce: "proof",
+            expiresAt: 160000,
+            expiresInSeconds: 60,
+          });
+        return json(200, {
+          javascript: "",
+          css: "",
+          overrides: { javascript: false, css: false },
+          account: { javascript: "", css: "" },
+        });
+      },
+    });
+    const operations = {
+      getSiteCustomCode: "/x/api/v1/configuration/custom-code",
+      saveSiteCustomCode: "/x/api/v1/configuration/custom-code",
+      getSiteCustomCodeHistory: "/x/api/v1/configuration/custom-code/history",
+    };
+    const one = account.forSite(
+      { name: "one", id: "id-one", key: "key-one" },
+      operations,
+    );
+    const two = account.forSite(
+      { name: "two", id: "id-two", key: "key-two" },
+      operations,
+    );
+    await one.authenticate("password");
+    expect(requests[0].url).to.include("scope=site");
+    expect(requests[0].url).to.include("siteId=id-one");
+    expect(account.hasAuthorization()).to.equal(true);
+    now += 30000;
+    await two.save({ language: "css", code: "" });
+    expect(requests[1].headers["X-HAXCMS-Reauthentication"]).to.equal("proof");
+    expect(requests[1].url).to.include("siteId=id-two");
+    expect(JSON.parse(requests[1].body)).to.deep.equal({
+      language: "css",
+      code: "",
+    });
+    await account.source();
+    await one.source();
+    await two.source();
+    const keys = await Promise.all([
+      account.draftScope(),
+      one.draftScope(),
+      two.draftScope(),
+    ]);
+    expect(new Set(keys.map((entry) => entry.key)).size).to.equal(3);
+    now = 160000;
+    expect(two.hasAuthorization()).to.equal(false);
+  });
+});

@@ -510,7 +510,38 @@
           "kind": "class",
           "description": "Layout for persistent code editors and the isolated sample site.",
           "name": "CodeWorkspace",
+          "slots": [
+            {
+              "description": "Optional site-code buttons in the preview controls row.",
+              "name": "scope-actions"
+            }
+          ],
           "members": [
+            {
+              "kind": "method",
+              "name": "_prepareEditorFrames"
+            },
+            {
+              "kind": "method",
+              "name": "_scheduleCSSLayout"
+            },
+            {
+              "kind": "method",
+              "name": "_scheduleDraftPersistence"
+            },
+            {
+              "kind": "method",
+              "name": "_persistDrafts"
+            },
+            {
+              "kind": "method",
+              "name": "_recoverDrafts",
+              "parameters": [
+                {
+                  "name": "controller"
+                }
+              ]
+            },
             {
               "kind": "method",
               "name": "validateDraft",
@@ -574,6 +605,15 @@
             },
             {
               "kind": "method",
+              "name": "copyAccountCode",
+              "parameters": [
+                {
+                  "name": "language"
+                }
+              ]
+            },
+            {
+              "kind": "method",
               "name": "_replaceDraft",
               "parameters": [
                 {
@@ -626,6 +666,15 @@
             {
               "kind": "method",
               "name": "_readDrafts"
+            },
+            {
+              "kind": "method",
+              "name": "_setPreviewElement",
+              "parameters": [
+                {
+                  "name": "tag"
+                }
+              ]
             },
             {
               "kind": "method",
@@ -683,6 +732,42 @@
               },
               "default": "\"javascript\"",
               "attribute": "selectedLanguage"
+            },
+            {
+              "kind": "field",
+              "name": "_previewElement",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"all\"",
+              "attribute": "_previewElement"
+            },
+            {
+              "kind": "field",
+              "name": "_previewPickerRegistry",
+              "type": {
+                "text": "object"
+              },
+              "default": "{}"
+            },
+            {
+              "kind": "field",
+              "name": "_layoutNotice",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "_layoutNotice"
+            },
+            {
+              "kind": "field",
+              "name": "t",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ ...this.t, previewElement: \"Preview element\", previewAllElements: \"All sample elements\", previewLayoutNotice: \"Preview layout notice: some resize updates were deferred by the browser.\", }"
             },
             {
               "kind": "field",
@@ -753,6 +838,35 @@
             },
             {
               "kind": "field",
+              "name": "_editorFrameObservers",
+              "default": "new Set()"
+            },
+            {
+              "kind": "field",
+              "name": "_cssLayoutFrame",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "_draftScope",
+              "type": {
+                "text": "null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "_draftBases",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ javascript: \"\", css: \"\" }"
+            },
+            {
+              "kind": "field",
               "name": "_previewDocument",
               "privacy": "public",
               "attribute": "_previewDocument"
@@ -807,12 +921,28 @@
               "fieldName": "_previewDocument"
             },
             {
+              "name": "_previewElement",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"all\"",
+              "fieldName": "_previewElement"
+            },
+            {
               "name": "_previewError",
               "fieldName": "_previewError"
             },
             {
               "name": "_runtimeError",
               "fieldName": "_runtimeError"
+            },
+            {
+              "name": "_layoutNotice",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "_layoutNotice"
             },
             {
               "name": "_previewStale",
@@ -905,6 +1035,56 @@
               "readonly": true
             },
             {
+              "kind": "field",
+              "name": "activeAPI",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "_loadSites"
+            },
+            {
+              "kind": "method",
+              "name": "_selectTarget",
+              "parameters": [
+                {
+                  "name": "key"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_copyAccountCode",
+              "parameters": [
+                {
+                  "name": "language",
+                  "default": "this.selectedLanguage"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_replacementPrompt",
+              "parameters": [
+                {
+                  "name": "language"
+                },
+                {
+                  "name": "saving",
+                  "default": "false"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_finishReplacement",
+              "parameters": [
+                {
+                  "name": "action"
+                }
+              ]
+            },
+            {
               "kind": "method",
               "name": "_notifyState"
             },
@@ -967,6 +1147,10 @@
               "kind": "method",
               "name": "saveAll",
               "description": "Used by the system settings Save-and-leave action. New typing stays dirty."
+            },
+            {
+              "kind": "method",
+              "name": "_saveActiveLanguages"
             },
             {
               "kind": "method",
@@ -1081,11 +1265,59 @@
             },
             {
               "kind": "field",
+              "name": "_target",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"user\"",
+              "attribute": "_target"
+            },
+            {
+              "kind": "field",
+              "name": "_sites",
+              "privacy": "public",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "attribute": "_sites"
+            },
+            {
+              "kind": "field",
+              "name": "_pickerRegistry",
+              "type": {
+                "text": "object"
+              },
+              "default": "{}"
+            },
+            {
+              "kind": "field",
+              "name": "_contexts",
+              "privacy": "public",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "attribute": "_contexts"
+            },
+            {
+              "kind": "field",
+              "name": "_siteError",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "_siteError"
+            },
+            {
+              "kind": "field",
               "name": "t",
               "type": {
                 "text": "object"
               },
-              "default": "{ ...this.t, save: \"Save\", discard: \"Discard\", history: \"History\", close: \"Close history\", saving: \"Saving…\", }"
+              "default": "{ ...this.t, save: \"Save\", discard: \"Discard\", history: \"History\", systemSettings: \"System Settings\", customCode: \"JS/CSS\", breadcrumb: \"Breadcrumb\", close: \"Close history\", saving: \"Saving…\", scope: \"Apply changes to\", allSites: \"All my sites\", oneSite: \"One site\", selectSite: \"Select a site\", site: \"Site\", inherited: \"This language currently uses your account-wide code.\", replacing: \"This language replaces your account-wide code for this site.\", createReplacement: \"Create site replacement\", siteCodeOptions: \"Site code options\", copyAccount: \"Copy account code\", overrideTitle: \"Replace account-wide code for this site?\", overrideWarning: \"Saving a site replacement stops this site from loading your account-wide code for this language, including future account-wide updates. Your other sites are unchanged. You can copy the account code into this draft first and edit it before saving.\", emptyWarning: \"Starting with an empty draft clears this language’s current draft text. Nothing is saved until you choose Save.\", copyAndReview: \"Copy account code and review\", saveReplacement: \"Save site replacement\", startEmpty: \"Start with an empty draft\", cancel: \"Cancel\", }"
             },
             {
               "kind": "field",
@@ -1097,6 +1329,12 @@
               "name": "_revision",
               "privacy": "public",
               "attribute": "_revision"
+            },
+            {
+              "kind": "field",
+              "name": "_overrideLanguage",
+              "privacy": "public",
+              "attribute": "_overrideLanguage"
             }
           ],
           "events": [
@@ -1175,6 +1413,42 @@
             {
               "name": "_revision",
               "fieldName": "_revision"
+            },
+            {
+              "name": "_target",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"user\"",
+              "fieldName": "_target"
+            },
+            {
+              "name": "_sites",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "fieldName": "_sites"
+            },
+            {
+              "name": "_siteError",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "_siteError"
+            },
+            {
+              "name": "_contexts",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "fieldName": "_contexts"
+            },
+            {
+              "name": "_overrideLanguage",
+              "fieldName": "_overrideLanguage"
             }
           ],
           "mixins": [
@@ -1255,6 +1529,10 @@
             },
             {
               "name": "componentCode"
+            },
+            {
+              "name": "previewElement",
+              "default": "\"all\""
             }
           ],
           "description": "Build a fresh fixture document; drafts are serialized as data, not HTML."
@@ -1280,6 +1558,28 @@
           "description": "Browser client for the proposed on-premises",
           "name": "CustomCodeAPI",
           "members": [
+            {
+              "kind": "method",
+              "name": "forSite",
+              "parameters": [
+                {
+                  "name": "site"
+                },
+                {
+                  "name": "operations"
+                }
+              ],
+              "description": "An immutable target client shares only the account's in-memory password proof."
+            },
+            {
+              "kind": "method",
+              "name": "sites",
+              "parameters": [
+                {
+                  "name": "signal"
+                }
+              ]
+            },
             {
               "kind": "method",
               "name": "clearNonce"
@@ -1314,6 +1614,10 @@
                 },
                 {
                   "name": "signal"
+                },
+                {
+                  "name": "requester",
+                  "default": "this"
                 }
               ]
             },
@@ -1325,6 +1629,27 @@
                   "name": "signal"
                 }
               ]
+            },
+            {
+              "kind": "method",
+              "name": "draftScope",
+              "description": "Tab-local draft namespace; authorization is never written to storage."
+            },
+            {
+              "kind": "field",
+              "name": "_cooldownGeneration",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "retryUntil",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
             },
             {
               "kind": "method",
@@ -1382,14 +1707,6 @@
                 "text": "number"
               },
               "default": "0"
-            },
-            {
-              "kind": "field",
-              "name": "retryUntil",
-              "type": {
-                "text": "number"
-              },
-              "default": "0"
             }
           ]
         }
@@ -1416,6 +1733,31 @@
           "declaration": {
             "name": "HaxUiAdminStyles",
             "module": "\"@haxtheweb/d-d-d/lib/HaxUiAdminStyles.js\""
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "lib/preview-elements.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "previewElements",
+          "type": {
+            "text": "array"
+          },
+          "default": "[ { tag: \"accent-card\", title: \"Accent Card\", }, { tag: \"grid-plate\", title: \"Column layout\", }, { tag: \"a11y-collapse\", title: \"A11y Collapse\", }, { tag: \"a11y-tabs\", title: \"A11y Tabs\", }, { tag: \"a11y-details\", title: \"A11y Details\", }, { tag: \"bullet-check-list\", title: \"Bullet Check List\", }, { tag: \"block-quote\", title: \"Block Quote\", }, { tag: \"activity-box\", title: \"Activity Box\", }, { tag: \"simple-cta\", title: \"Simple Cta\", }, { tag: \"flash-card\", title: \"Flash Card\", }, { tag: \"vocab-term\", title: \"Vocab Term\", }, { tag: \"multiple-choice\", title: \"Multiple Choice\", }, { tag: \"video\", title: \"Video\", }, { tag: \"editable-table\", title: \"Editable Table\", }, { tag: \"h1\", title: \"Heading (H1)\", }, { tag: \"h2\", title: \"Heading (H2)\", }, { tag: \"a11y-figure\", title: \"A11y Figure\", }, ]",
+          "description": "Copyright 2026 The Pennsylvania State University"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "previewElements",
+          "declaration": {
+            "name": "previewElements",
+            "module": "lib/preview-elements.js"
           }
         }
       ]

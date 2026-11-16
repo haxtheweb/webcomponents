@@ -1,6 +1,6 @@
 # HAXcms custom code
 
-User-wide JavaScript and CSS editing content for **System Settings → Advanced → JS/CSS**. The app-hax settings screen owns the navigation, heading, and fixed footer. It sets `external-actions` and renders `renderActions()` in the footer outside the scrolling content. Standalone use keeps an inline action bar. This component composes the existing `code-editor` with separate drafts, syntax checks, an isolated sample preview, password reauthentication, and revision history.
+Account-wide and site-specific JavaScript and CSS editing content for **System Settings → Advanced → JS/CSS**. The app-hax settings screen owns the navigation, heading, and fixed footer. It sets `external-actions` and renders `renderActions()` in the footer outside the scrolling content. Standalone use keeps an inline action bar. This component composes the existing `code-editor` with separate drafts, syntax checks, an isolated sample preview, password reauthentication, and revision history.
 
 This frontend PR depends on a matching HAX backend implementation. It does not introduce a demo login, mock JWT, mock server, or Vercel storage. A backend without the operations below displays an unavailable-endpoint message and cannot save.
 
@@ -36,14 +36,14 @@ History inspection renders code as text. Loading a revision changes only an edit
 ## Account scope
 
 A save applies to all sites owned by the authenticated HAX account. There is no installation-wide
-mode or scope toggle. The backend derives the account from the verified JWT and matching
+mode. A scope selector can instead manage one verified-owned site. The backend derives the account from the verified JWT and matching
 `X-HAXCMS-User-Token`; clients cannot select a different account in a path, query, or body.
 Code, history, password-attempt state, and nonces are isolated by account. A site's public delivery
 uses its owner, not the visitor's login. HAXiam uses canonical tenant directories, including the
 source tenant of a shared symlink. Other installations use private server-side ownership records
 created by the backend. Older unassigned sites require an explicit operator assignment; author
 metadata is not ownership. Legacy installation-wide saves are not automatically migrated.
-The operation IDs, headers, request bodies, and response shapes above remain unchanged.
+The existing account operation IDs, headers, request bodies, and response shapes remain compatible.
 
 ## Draft recovery
 
@@ -96,3 +96,112 @@ yarn test
 For integration testing, run the NodeJS backend with `npm run dev:linked-assets`. Actual saves require the matching backend routes; the backend PR will also implement persistence and loading each account’s code across its owned sites.
 
 Related feature: https://github.com/haxtheweb/issues/issues/2845
+
+## One-site replacement scope
+
+The scope control offers **All my sites** and **One site**, with sites loaded from
+`@system/getCustomCodeSites`. The response includes verified-owned site identities
+and URLs discovered from the site OpenAPI spec. Site operations use `@site/getSiteCustomCode`,
+`@site/saveSiteCustomCode`, and `@site/getSiteCustomCodeHistory`; their query includes
+`scope=site`, exact `siteName` and manifest `siteId`. Server authorization is independent
+of the selector and rejects another owner's site, stale identity and cross-tenant access.
+There is no delegated-manager permission introduced by this feature.
+
+Replacement is per language: saved site CSS replaces account CSS; JavaScript inherits
+until independently replaced. Empty site saves intentionally suppress account code.
+Loading and saving an inherited history revision restores inheritance as a new revision. Before the first
+replacement save, a dialog names the site/language and explains that future account
+updates will stop applying. **Copy account code and review** reads saved account source
+into the draft without saving; later account changes do not update the copy. Copying
+asks before replacing an existing unsaved draft. Loading history stays inert, and saving
+an old version always adds history, including replacement/inheritance status.
+
+The existing account nonce is reused unchanged across authorized targets for its original
+60 seconds. Site password confirmation uses the existing reauthentication operation with
+the selected target query; its body remains password-only. Every operation independently
+checks scope/ownership/tenant, including after queued saves. Cooldown remains account-wide.
+
+Visited targets retain independent editor instances and draft recovery keys. Dirty state
+and Save-and-leave cover all visited targets; switching and canceling dialogs never clear
+their drafts. Site recovery records include pending empty replacements and historical
+inheritance choices, with no credentials. Existing account recovery keys remain compatible.
+
+Live site pages and managed exports use effective replacement/inherited sources. Clones
+start with creator account defaults and no private site history. Exports carry public
+source snapshots; archive/delete makes live management/delivery unavailable while private
+history stays retained. Reassignment does not transfer or apply previous-owner overrides.
+See the backend custom-code documentation for API details, lifecycle rules, PHP parity,
+and the complete `npm run dev:linked-assets` manual verification procedure.
+
+
+The preview fixture now composes HAX `accent-card`, `grid-plate`, and
+`a11y-collapse` elements, with semantic text in their slots. It does not imitate
+site navigation or include standalone HTML buttons/cards. These elements are bundled
+locally and initialized inside the existing opaque CSP sandbox before draft code runs.
+
+For **One site**, account-copy and replacement creation actions appear
+as separate bordered buttons in a controls row below the **Site preview** heading,
+matching the **Code editor** controls row. The scope selectors remain compact;
+the status line explains whether the current language inherits or replaces account
+code. The buttons remain visible but disabled in **All my sites** mode, and
+become available after selecting an authorized site. Each button retains its
+existing confirmation/password flow.
+
+The two action labels remain consistent across JavaScript and CSS: **Copy account
+code** and **Create site replacement**. Copying creates an independent site draft;
+it does not subscribe the site to later account changes.
+
+Browser-generated ResizeObserver delivery notifications appear as a separate layout
+notice within the preview. They do not indicate a parser error or block saving.
+Only trusted notifications with the exact browser message and no exception object
+receive this classification; thrown exceptions, resource failures and promise
+rejections still use the existing runtime-error reporting.
+
+The editor column stretches to match the adjacent preview panel. Each selected
+code-editor and its Monaco iframe fill the available editor area; hidden language
+editors remain hidden. The sizing is scoped to custom-code and does not change
+the shared code-editor package or its gutter/font settings.
+
+## Element-specific previews
+
+The compact dropdown at the right of the preview controls row offers **All sample elements** and
+17 individual HAX samples: Accent Card, Column layout, A11y Collapse, A11y Tabs,
+A11y Details, Bullet Check List, Block Quote, Activity Box, Simple Cta, Flash Card,
+Vocab Term, Multiple Choice, Video, Editable Table, two Heading samples (H1 and H2),
+and A11y Figure. Each
+selected sample shows its HTML tag so users can target the component host or its
+supported CSS custom properties. The dropdown uses compact titles, the standard
+admin text size and a shorter list; it sits beside the site-code action buttons.
+ Component shadow DOM still follows normal CSS encapsulation.
+
+The H1 and H2 samples use the native heading elements registered in HAX. They
+replace Date Card and Author Card; the native Video sample replaces the redundant
+True False Question sample. The video is an original three-second silent title
+card embedded as a data URL. The preview CSP permits data media only, so playback
+works without account credentials or external requests. Playback begins only when
+the user presses play. Remote video embeds remain blocked in this preview.
+
+The element tags and titles are checked against the monorepo's canonical
+`hax-elements-registry.json` during the element build. `lib/preview-elements.js`
+is generated from that registry and the local fixtures; do not edit it by hand.
+The registry is a catalog, not a set of self-contained runnable examples. Only
+samples with representative local markup and bundled imports are offered; media,
+embeds and elements requiring external services are not loaded automatically.
+Sample component icons are bundled as SVG data URLs, using the existing HAX
+iconset registration API. `preview/preview-icons.json` lists the icons needed by
+the samples and their interaction states. The build substitutes offline iconset
+registrations only in the isolated preview bundle; shared icon packages and the
+preview CSP are unchanged. Add any new sample icons to that list before rebuilding.
+
+To extend the selection, add a registered `data-preview-element` section to
+`preview/preview.html`, its local import to `preview/preview-components.js`, and
+its package dependency, then rebuild and verify it in the sandbox.
+
+Selecting an element rebuilds only the isolated sample with the current valid
+JavaScript/CSS drafts. It never inserts example code into an editor, changes
+saved sources or creates history. Both drafts and their scope/site recovery stay
+independent of this selector. Selection stays with a visited workspace while the
+panel is open and resets to all samples after refresh. The selector pauses while
+validation is pending or a draft is invalid, keeping the existing previous-preview
+notice. The existing CSP, opaque sandbox, password flow and server validation are
+unchanged; examples do not receive credentials or network access.

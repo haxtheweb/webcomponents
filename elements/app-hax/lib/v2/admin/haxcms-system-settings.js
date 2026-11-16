@@ -247,7 +247,7 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
       comingSoon: "Coming soon",
       systemSettings: "System settings",
       systemSettingsDescription:
-        "System-level controls for runtime status, Kits, themes, allowed blocks, integrations, media defaults, configuration defaults, and global custom code.",
+        "System-level controls for runtime status, Kits, themes, allowed blocks, integrations, media defaults, configuration defaults, and account-wide or site-specific custom code.",
       loadingSkeletonOptions: "Loading Kit options…",
       dragDropSkeleton: "Drag and drop a Kit JSON file to add it to user Kits.",
       uploadEndpointUnavailable:

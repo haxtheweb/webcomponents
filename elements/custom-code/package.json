@@ -33,7 +33,20 @@
     "@haxtheweb/code-editor": "^26.8.0",
     "@haxtheweb/simple-icon": "^26.8.0",
     "@haxtheweb/rpg-character": "^26.8.0",
-    "@haxtheweb/haxcms-elements": "^26.8.0"
+    "@haxtheweb/haxcms-elements": "^26.8.0",
+    "@haxtheweb/accent-card": "^26.8.0",
+    "@haxtheweb/grid-plate": "^26.8.0",
+    "@haxtheweb/a11y-collapse": "^26.8.0",
+    "@haxtheweb/a11y-tabs": "^26.8.0",
+    "@haxtheweb/a11y-details": "^26.8.0",
+    "@haxtheweb/bullet-check-list": "^26.8.0",
+    "@haxtheweb/course-design": "^26.8.0",
+    "@haxtheweb/simple-cta": "^26.8.0",
+    "@haxtheweb/flash-card": "^26.8.0",
+    "@haxtheweb/vocab-term": "^26.8.0",
+    "@haxtheweb/multiple-choice": "^26.8.0",
+    "@haxtheweb/editable-table": "^26.8.0",
+    "@haxtheweb/a11y-figure": "^26.8.0"
   },
   "devDependencies": {
     "@custom-elements-manifest/analyzer": "0.10.4",

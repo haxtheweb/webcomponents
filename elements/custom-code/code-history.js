@@ -406,6 +406,7 @@ export class CodeHistory extends DDD {
                     Version ${this._revisions.length - index} ·
                     ${new Date(revision.createdAt).toLocaleString()}
                     ${revision.kind === "preserved" ? " · Previous file contents" : ""}
+                    ${revision.override === false ? " · Uses account code" : revision.override === true ? " · Site replacement" : ""}
                     ${revision.isCurrent ? " · Current saved version" : ""}
                   </button>
                 </li>
@@ -420,7 +421,7 @@ export class CodeHistory extends DDD {
               ? html`
                   <p>Revision ${this._selected.id.slice(0, 8)}</p>
                   <pre aria-label="Revision source">
-${this._selected.code === "" ? "(Empty customization)" : this._selected.code}</pre>
+${this._selected.override === false ? "(Uses current account code)" : this._selected.code === "" ? "(Empty customization)" : this._selected.code}</pre>
                 `
               : html`<p>Choose a version to view its source.</p>`
           }

@@ -12,4 +12,17 @@ DesignSystemManager.addDesignSystem({
   fonts: [],
 });
 DesignSystemManager.active = "ddd";
-import("@haxtheweb/d-d-d/lib/ddd-card.js");
+import("@haxtheweb/accent-card/accent-card.js");
+import("@haxtheweb/grid-plate/grid-plate.js");
+import("@haxtheweb/a11y-collapse/a11y-collapse.js");
+import("@haxtheweb/a11y-tabs/a11y-tabs.js");
+import("@haxtheweb/a11y-details/a11y-details.js");
+import("@haxtheweb/bullet-check-list/bullet-check-list.js");
+import("@haxtheweb/course-design/lib/block-quote.js");
+import("@haxtheweb/course-design/lib/activity-box.js");
+import("@haxtheweb/simple-cta/simple-cta.js");
+import("@haxtheweb/flash-card/flash-card.js");
+import("@haxtheweb/vocab-term/vocab-term.js");
+import("@haxtheweb/multiple-choice/multiple-choice.js");
+import("@haxtheweb/editable-table/editable-table.js");
+import("@haxtheweb/a11y-figure/a11y-figure.js");

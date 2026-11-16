@@ -12,7 +12,26 @@ async function runPreview({ javascript, css, runId, componentCode, cspNonce }) {
   };
   globalThis.addEventListener(
     "error",
-    (event) => report(event.message || "A preview resource failed to load."),
+    (event) => {
+      // Native resize-loop notifications have no exception object. They
+      // describe deferred layout delivery, rather than a thrown draft error.
+      // Keep exceptions (even with the same text) and resource errors visible.
+      if (
+        event.isTrusted &&
+        event.error === null &&
+        [
+          "ResizeObserver loop completed with undelivered notifications.",
+          "ResizeObserver loop limit exceeded",
+        ].includes(event.message)
+      ) {
+        globalThis.parent.postMessage(
+          { type: "preview-layout-notice", runId },
+          "*",
+        );
+        return;
+      }
+      report(event.message || "A preview resource failed to load.");
+    },
     true,
   );
   globalThis.addEventListener("unhandledrejection", (event) =>
@@ -24,13 +43,18 @@ async function runPreview({ javascript, css, runId, componentCode, cspNonce }) {
     components.nonce = cspNonce;
     components.textContent = componentCode;
     document.head.append(components);
+    const elements = Array.from(document.body.querySelectorAll("*")).filter(
+      (element) => element.localName.includes("-"),
+    );
+    const tags = [...new Set(elements.map((element) => element.localName))];
     let timeout;
     try {
       await Promise.race([
-        customElements.whenDefined("ddd-card"),
+        Promise.all(tags.map((tag) => customElements.whenDefined(tag))),
         new Promise((resolve, reject) => {
           timeout = setTimeout(
-            () => reject(new Error("Unable to initialize ddd-card.")),
+            () =>
+              reject(new Error("Unable to initialize HAX preview components.")),
             10000,
           );
         }),
@@ -38,12 +62,7 @@ async function runPreview({ javascript, css, runId, componentCode, cspNonce }) {
     } finally {
       clearTimeout(timeout);
     }
-    await Promise.all(
-      Array.from(
-        document.querySelectorAll("ddd-card"),
-        (card) => card.updateComplete,
-      ),
-    );
+    await Promise.all(elements.map((element) => element.updateComplete));
   } catch (error) {
     report(`Component loading failed: ${error.message}`);
     return;
@@ -72,8 +91,14 @@ export function createPreviewDocument(
   drafts,
   runId,
   componentCode,
+  previewElement = "all",
 ) {
   const preview = new DOMParser().parseFromString(markup, "text/html");
+  if (previewElement !== "all") {
+    for (const sample of preview.querySelectorAll("[data-preview-element]"))
+      if (sample.getAttribute("data-preview-element") !== previewElement)
+        sample.remove();
+  }
   for (const script of preview.querySelectorAll("script")) script.remove();
   for (const link of preview.querySelectorAll('link[rel="stylesheet"]'))
     link.remove();
@@ -84,7 +109,7 @@ export function createPreviewDocument(
     : globalThis.crypto.randomUUID();
   const policy = preview.createElement("meta");
   policy.httpEquiv = "Content-Security-Policy";
-  policy.content = `default-src 'none'; script-src 'nonce-${cspNonce}'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'`;
+  policy.content = `default-src 'none'; script-src 'nonce-${cspNonce}'; style-src 'unsafe-inline'; img-src data:; media-src data:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'`;
   preview.head.prepend(policy);
 
   const base = preview.createElement("base");

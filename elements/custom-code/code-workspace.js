@@ -11,15 +11,21 @@ import { DDDVariables } from "@haxtheweb/d-d-d/lib/DDDStyles.js";
 import { validateJavaScript } from "./lib/dist/validate-javascript.js";
 import { validateCSS } from "./lib/dist/validate-css.js";
 import { createPreviewDocument } from "./lib/create-preview-document.js";
+import { previewElements } from "./lib/preview-elements.js";
+import "@haxtheweb/haxcms-elements/lib/core/haxcms-language-picker.js";
 
-/** Layout for persistent code editors and the isolated sample site. */
+/** Layout for persistent code editors and the isolated sample site.
+ * @slot scope-actions - Optional site-code buttons in the preview controls row.
+ */
 export class CodeWorkspace extends DDD {
   static get properties() {
     return {
       ...super.properties,
       _previewDocument: { state: true },
+      _previewElement: { state: true },
       _previewError: { state: true },
       _runtimeError: { state: true },
+      _layoutNotice: { state: true },
       _previewStale: { state: true },
       _validationMessages: { state: true },
       selectedLanguage: { type: String },
@@ -32,6 +38,16 @@ export class CodeWorkspace extends DDD {
   constructor() {
     super();
     this.selectedLanguage = "javascript";
+    this._previewElement = "all";
+    this._previewPickerRegistry = {};
+    this._layoutNotice = false;
+    this.t = {
+      ...this.t,
+      previewElement: "Preview element",
+      previewAllElements: "All sample elements",
+      previewLayoutNotice:
+        "Preview layout notice: some resize updates were deferred by the browser.",
+    };
     this._validationMessages = {};
     this._validationTimers = {};
     this._drafts = { javascript: "", css: "" };
@@ -160,8 +176,8 @@ export class CodeWorkspace extends DDD {
     )
       return;
     const drafts = this._readDrafts();
-    const dirty = ["javascript", "css"].some(
-      (language) => drafts[language] !== this._savedDrafts[language],
+    const dirty = ["javascript", "css"].some((language) =>
+      this.hasUnsavedChanges(language),
     );
     for (const language of ["javascript", "css"])
       if (drafts[language] === this._savedDrafts[language])
@@ -170,7 +186,17 @@ export class CodeWorkspace extends DDD {
       if (dirty) {
         globalThis.sessionStorage.setItem(
           this._draftScope.key,
-          JSON.stringify({ version: 1, base: this._draftBases, drafts }),
+          JSON.stringify({
+            version: 1,
+            base: this._draftBases,
+            drafts,
+            ...(this.api.target
+              ? {
+                  pendingOverrides: Array.from(this._pendingOverrides || []),
+                  restoredOverrides: this._restoredOverrides || {},
+                }
+              : {}),
+          }),
         );
       } else globalThis.sessionStorage.removeItem(this._draftScope.key);
     } catch {
@@ -256,6 +282,8 @@ export class CodeWorkspace extends DDD {
   /** Called with the exact submitted snapshot after persistence succeeds. */
   markSaved(language, code) {
     if (language !== "javascript" && language !== "css") return;
+    if (this._pendingOverrides) this._pendingOverrides.delete(language);
+    if (this._restoredOverrides) delete this._restoredOverrides[language];
     this._savedDrafts = { ...this._savedDrafts, [language]: code };
     this._draftBases[language] = code;
     this._historyNotice = `${language === "css" ? "CSS" : "JavaScript"} saved as a new version.`;
@@ -264,7 +292,10 @@ export class CodeWorkspace extends DDD {
 
   hasUnsavedChanges(language = this.selectedLanguage) {
     const editor = this.querySelector(`code-editor[language="${language}"]`);
-    return (editor ? (editor.value ?? "") : "") !== this._savedDrafts[language];
+    return (
+      !!(this._pendingOverrides && this._pendingOverrides.has(language)) ||
+      (editor ? (editor.value ?? "") : "") !== this._savedDrafts[language]
+    );
   }
 
   async loadHistoryRevision(language, revision) {
@@ -290,6 +321,13 @@ export class CodeWorkspace extends DDD {
       return false;
 
     await this._replaceDraft(language, revision.code);
+    if (this.api.target && typeof revision.override === "boolean") {
+      this._restoredOverrides ||= {};
+      this._restoredOverrides[language] = revision.override;
+      this._pendingOverrides ||= new Set();
+      this._pendingOverrides.add(language);
+      this._notifyPreviewState();
+    }
     this._historyNotice =
       "Version loaded into the editor for validation and live preview. Nothing has been saved.";
     return true;
@@ -302,9 +340,19 @@ export class CodeWorkspace extends DDD {
       !this.hasUnsavedChanges(language)
     )
       return false;
+    if (this._pendingOverrides) this._pendingOverrides.delete(language);
+    if (this._restoredOverrides) delete this._restoredOverrides[language];
     await this._replaceDraft(language, this._savedDrafts[language]);
     this._historyNotice = `${language === "css" ? "CSS" : "JavaScript"} draft discarded. Restored the last saved version.`;
     return true;
+  }
+
+  async copyAccountCode(language) {
+    if (!this._sourceLoaded || !this.sourceData || !this.sourceData.account)
+      return;
+    this._pendingOverrides ||= new Set();
+    this._pendingOverrides.add(language);
+    await this._replaceDraft(language, this.sourceData.account[language]);
   }
 
   async _replaceDraft(language, code) {
@@ -366,6 +414,7 @@ export class CodeWorkspace extends DDD {
       const value = editor.value ?? "";
       if (this._drafts[language] === value) continue;
       this._drafts[language] = value;
+      if (this._restoredOverrides) delete this._restoredOverrides[language];
       this._editedLanguages.add(language);
       this._previewStale = true;
       this._notifyPreviewState();
@@ -413,6 +462,17 @@ export class CodeWorkspace extends DDD {
     );
   }
 
+  _setPreviewElement(tag) {
+    if (
+      tag !== "all" &&
+      !previewElements.some((element) => element.tag === tag)
+    )
+      return;
+    if (tag === this._previewElement) return;
+    this._previewElement = tag;
+    this._updatePreview();
+  }
+
   _updatePreview() {
     if (!this._fixture || Object.keys(this._validationTimers).length) return;
     const drafts = this._readDrafts();
@@ -425,23 +485,39 @@ export class CodeWorkspace extends DDD {
       return;
     }
     const snapshot = JSON.stringify(drafts);
-    if (snapshot === this._appliedDrafts) {
+    if (
+      snapshot === this._appliedDrafts &&
+      this._previewElement === this._appliedPreviewElement
+    ) {
       this._previewStale = false;
       this._notifyPreviewState();
       return;
     }
     this._previewRun++;
     this._runtimeError = "";
+    this._layoutNotice = false;
     this._previewReady = false;
     this._previewDocument = createPreviewDocument(
       this._fixture.markup,
       `${DDDVariables.cssText}\n${this._fixture.stylesheet}`,
       this._fixture.url,
-      drafts,
+      Object.fromEntries(
+        ["javascript", "css"].map((language) => [
+          language,
+          this.sourceData &&
+          this.sourceData.account &&
+          !this.sourceData.overrides[language] &&
+          !this.hasUnsavedChanges(language)
+            ? this.sourceData.account[language]
+            : drafts[language],
+        ]),
+      ),
       this._previewRun,
       this._fixture.components,
+      this._previewElement,
     );
     this._appliedDrafts = snapshot;
+    this._appliedPreviewElement = this._previewElement;
     this._previewStale = false;
     this._notifyPreviewState();
   }
@@ -489,6 +565,8 @@ export class CodeWorkspace extends DDD {
     if (data.runId !== this._previewRun) return;
     if (data.type === "preview-ready") {
       this._previewReady = true;
+    } else if (data.type === "preview-layout-notice") {
+      this._layoutNotice = true;
     } else if (
       data.type === "preview-error" &&
       typeof data.message === "string"
@@ -549,7 +627,9 @@ export class CodeWorkspace extends DDD {
     this._sourceLoaded = false;
     this._draftScope = null;
     try {
-      const { javascript, css } = await this.api.source(controller.signal);
+      const sourceData = await this.api.source(controller.signal);
+      const { javascript, css } = sourceData;
+      this.sourceData = sourceData;
       if (controller.signal.aborted || this._previewController !== controller)
         return;
       this._savedDrafts = { javascript, css };
@@ -589,6 +669,25 @@ export class CodeWorkspace extends DDD {
           (conflict
             ? " The saved version also changed; review before saving."
             : "");
+      if (recovered && recovered.restoredOverrides && this.api.target) {
+        this._restoredOverrides = Object.fromEntries(
+          Object.entries(recovered.restoredOverrides).filter(
+            ([language, value]) =>
+              ["javascript", "css"].includes(language) &&
+              typeof value === "boolean",
+          ),
+        );
+      }
+      if (recovered && Array.isArray(recovered.pendingOverrides)) {
+        this._pendingOverrides = new Set(
+          recovered.pendingOverrides.filter((language) =>
+            ["javascript", "css"].includes(language),
+          ),
+        );
+        if (this._pendingOverrides.size && !restored.length)
+          this._historyNotice =
+            "Recovered an unsaved site replacement. Nothing has been saved.";
+      }
       this._sourceLoaded = true;
       this._validateEditors();
     } catch (error) {
@@ -626,6 +725,22 @@ export class CodeWorkspace extends DDD {
         overflow: hidden;
       }
 
+      .editor-section, .preview-section {
+        background: var(--hax-ui-surface);
+      }
+
+      .editor-section {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .editor {
+        position: relative;
+        flex: 1 1 auto;
+        min-height: clamp(320px, 48vh, 620px);
+        min-width: 0;
+      }
+
       .heading {
         padding: var(--ddd-spacing-3) var(--ddd-spacing-4);
         background: var(--hax-ui-content-group);
@@ -633,7 +748,9 @@ export class CodeWorkspace extends DDD {
         border-bottom: 1px solid var(--hax-ui-line);
       }
 
-      .editor-controls {
+      .editor-controls, .preview-controls {
+        box-sizing: border-box;
+        min-height: calc(var(--hax-ui-row-height) + var(--ddd-spacing-4));
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -707,11 +824,6 @@ export class CodeWorkspace extends DDD {
         font-size: var(--ddd-font-size-5xs);
       }
 
-      .preview-section {
-        border-color: var(--hax-ui-line);
-        background: var(--hax-ui-surface);
-      }
-
       .preview-canvas {
         padding: var(--ddd-spacing-4);
         background: light-dark(var(--ddd-theme-default-slateMaxLight), var(--ddd-theme-default-slateGray));
@@ -725,6 +837,7 @@ export class CodeWorkspace extends DDD {
       }
 
       .preview-toolbar {
+        border-radius: var(--ddd-radius-sm) var(--ddd-radius-sm) 0 0;
         display: flex;
         flex-wrap: wrap;
         align-items: center;
@@ -738,11 +851,33 @@ export class CodeWorkspace extends DDD {
         font-size: var(--ddd-font-size-5xs);
       }
 
+      .preview-element-picker {
+        flex: 0 1 calc(2 * var(--ddd-spacing-25));
+        inline-size: calc(2 * var(--ddd-spacing-25));
+        max-inline-size: 100%;
+        margin-inline-start: auto;
+        min-width: 0;
+        --haxcms-language-picker-font-size: var(--hax-ui-admin-font-size);
+        --haxcms-language-picker-option-font-size: var(--hax-ui-admin-font-size);
+        --haxcms-language-picker-max-height: 14rem;
+        --haxcms-language-picker-input-height: var(--hax-ui-row-height);
+        --haxcms-language-picker-border: var(--ddd-border-xs);
+        --haxcms-language-picker-border-color: var(--hax-ui-line-strong);
+        --haxcms-language-picker-radius: var(--hax-ui-radius);
+      }
+
       .preview-badge {
         padding: var(--ddd-spacing-1) var(--ddd-spacing-2);
         border-radius: var(--ddd-radius-xs);
         background: light-dark(var(--ddd-theme-default-slateLight), var(--ddd-theme-default-slateGray));
         font-weight: var(--ddd-font-weight-bold);
+      }
+
+      .preview-layout-status {
+        margin: 0;
+        padding: var(--ddd-spacing-3);
+        color: var(--hax-ui-text-muted);
+        font-size: var(--hax-ui-admin-font-size-xs);
       }
 
       .validation-status, .preview-draft-status, .preview-runtime-status {
@@ -768,12 +903,16 @@ export class CodeWorkspace extends DDD {
         line-height: var(--ddd-lh-150);
       }
 
-      .editor, iframe {
+      iframe {
         height: clamp(320px, 48vh, 620px);
       }
 
       ::slotted(code-editor) {
+        position: absolute;
+        inset: 0;
+        box-sizing: border-box;
         display: flex;
+        width: 100%;
         height: 100%;
         min-width: 0;
         margin: 0;
@@ -853,11 +992,34 @@ export class CodeWorkspace extends DDD {
               ${this._previewError || "Loading sample site…"}
             </p>
           </div>
+          <div class="preview-controls">
+            <slot name="scope-actions"></slot>
+            <haxcms-language-picker
+              class="preview-element-picker"
+              label=${this.t.previewElement}
+              placeholder=${this.t.previewElement}
+              label-hidden
+              ?disabled=${!this._fixture || this._previewStale}
+              .registry=${this._previewPickerRegistry}
+              .value=${this._previewElement}
+              .options=${[
+                { value: "all", label: this.t.previewAllElements },
+                ...previewElements.map((element) => ({
+                  value: element.tag,
+                  label: element.title,
+                })),
+              ]}
+              @value-changed=${(event) => {
+                event.stopPropagation();
+                this._setPreviewElement(event.detail.value);
+              }}
+            ></haxcms-language-picker>
+          </div>
           <div class="preview-canvas">
             <div class="preview-window">
               <div class="preview-toolbar">
                 <span class="preview-site-label"
-                  >Learning studio · Sample site</span
+                  >HAX components · Sample content</span
                 >
                 <span class="preview-badge">Live preview</span>
               </div>
@@ -865,13 +1027,20 @@ export class CodeWorkspace extends DDD {
                 this._previewRun,
                 html`<iframe
                   class="preview-frame"
-                  title="Sample Learning studio site preview"
+                  title="HAX component preview"
                   srcdoc=${this._previewDocument || ""}
                   sandbox="allow-scripts"
                 ></iframe>`,
               )}
             </div>
           </div>
+          <p
+            class="preview-layout-status"
+            role="status"
+            ?hidden=${!this._layoutNotice}
+          >
+            ${this.t.previewLayoutNotice}
+          </p>
         </div>
         <p class="history-notice" role="status" ?hidden=${!this._historyNotice}>
           ${this._historyNotice}
