@@ -45,25 +45,29 @@ created by the backend. Older unassigned sites require an explicit operator assi
 metadata is not ownership. Legacy installation-wide saves are not automatically migrated.
 The existing account operation IDs, headers, request bodies, and response shapes remain compatible.
 
-## Draft recovery
+## Unsaved drafts
 
-Unsaved JavaScript and CSS are recovered across refreshes in the same browser tab using
-`sessionStorage`. Recovery runs only after authenticated saved-code loading succeeds. The
-namespace is a SHA-256 digest of the installation endpoint and account user token; neither the
-token nor any other credential is written to storage. Records contain only a version number,
-source drafts, and their saved-source baselines. Passwords, JWTs and reauthentication nonces
-remain outside draft storage.
+Unsaved JavaScript and CSS stay in memory only. Refreshing, closing the page, or
+closing the settings panel discards unsaved drafts; reopening loads the last saved
+server version. Drafts are never written to localStorage or sessionStorage. Legacy
+custom-code draft records are removed from both stores when a workspace opens;
+unrelated browser settings are preserved.
 
-Typing is checkpointed after a short debounce and flushed on page unload or panel removal.
-Empty drafts and whitespace are preserved. Successful saves and explicit discard remove the
-corresponding pending draft; newer typing made during a save stays pending. A recovered draft
-remains unsaved and requires the normal Save/password flow. Recovery never writes code or
-history on the backend. If saved source changed since the draft began, a visible notice asks
-the user to review before saving. Late loads do not overwrite newer typing or cross accounts.
+JavaScript and CSS drafts belong to the current target. A dirty target switch
+opens the HAX Save, Discard, or Stay prompt. When switching from **All my sites**
+to **One site**, the prompt appears before the site picker if there are unsaved
+changes. Canceling the site picker preserves any drafts you chose to discard.
+Save validates and saves dirty
+languages through the normal password and site replacement flows. A failed
+save, canceled prompt, or newer unsaved edit leaves the current target open.
+If one language saves before another fails, its successful save becomes the
+new baseline. Discard drops the outgoing drafts and opens the selected target.
+Stay restores the confirmed selections and keeps both drafts.
 
-Recovery is local to the tab, not a server backup or cross-device sync. If browser storage is
-blocked or full, editing/saving still work and a notice asks the user to save or copy code before
-refreshing. Clearing browser tab data removes local recovery. The shared code-editor is unchanged.
+Closing System Settings through its X reuses the existing HAX leave prompt
+with Stay, Discard and continue, and Save and continue. Refreshing or closing
+the browser uses its native warning while the current target is dirty or a
+save is in progress.
 
 ## Preview and accessibility
 
@@ -99,8 +103,15 @@ Related feature: https://github.com/haxtheweb/issues/issues/2845
 
 ## One-site replacement scope
 
-The scope control offers **All my sites** and **One site**, with sites loaded from
-`@system/getCustomCodeSites`. The response includes verified-owned site identities
+Opening JS/CSS shows a scope dialog while the **All my sites** editor and
+preview load behind it. The footer is visible, with its actions disabled until
+you confirm a target. Choose **All my sites** or explicitly select a site under
+**One site**, then choose **Continue**. Cancel or Escape returns to System
+Settings. Site discovery shows loading, empty, and retryable error states; the
+site scope requires an authorized site selection. After Continue, the editor's
+dropdowns show the confirmed target and allow further changes.
+
+Sites are loaded from `@system/getCustomCodeSites`. The response includes verified-owned site identities
 and URLs discovered from the site OpenAPI spec. Site operations use `@site/getSiteCustomCode`,
 `@site/saveSiteCustomCode`, and `@site/getSiteCustomCodeHistory`; their query includes
 `scope=site`, exact `siteName` and manifest `siteId`. Server authorization is independent
@@ -111,20 +122,18 @@ Replacement is per language: saved site CSS replaces account CSS; JavaScript inh
 until independently replaced. Empty site saves intentionally suppress account code.
 Loading and saving an inherited history revision restores inheritance as a new revision. Before the first
 replacement save, a dialog names the site/language and explains that future account
-updates will stop applying. **Copy account code and review** reads saved account source
-into the draft without saving; later account changes do not update the copy. Copying
-asks before replacing an existing unsaved draft. Loading history stays inert, and saving
-an old version always adds history, including replacement/inheritance status.
+updates will stop applying. Scope selection, target switching, copying account
+code, and replacement warnings dim only the JS/CSS panel in System Settings.
+The side menu and top-bar close still use the normal leave guard.
+**Copy account code** asks for confirmation before
+replacing the selected language's draft with saved account source. The copy
+stays in the draft until you save it. Loading history stays inert, and saving
+an old version adds history, including replacement/inheritance status.
 
 The existing account nonce is reused unchanged across authorized targets for its original
 60 seconds. Site password confirmation uses the existing reauthentication operation with
 the selected target query; its body remains password-only. Every operation independently
 checks scope/ownership/tenant, including after queued saves. Cooldown remains account-wide.
-
-Visited targets retain independent editor instances and draft recovery keys. Dirty state
-and Save-and-leave cover all visited targets; switching and canceling dialogs never clear
-their drafts. Site recovery records include pending empty replacements and historical
-inheritance choices, with no credentials. Existing account recovery keys remain compatible.
 
 Live site pages and managed exports use effective replacement/inherited sources. Clones
 start with creator account defaults and no private site history. Exports carry public
@@ -165,10 +174,10 @@ the shared code-editor package or its gutter/font settings.
 ## Element-specific previews
 
 The compact dropdown at the right of the preview controls row offers **All sample elements** and
-17 individual HAX samples: Accent Card, Column layout, A11y Collapse, A11y Tabs,
-A11y Details, Bullet Check List, Block Quote, Activity Box, Simple Cta, Flash Card,
-Vocab Term, Multiple Choice, Video, Editable Table, two Heading samples (H1 and H2),
-and A11y Figure. Each
+17 individual HAX samples: Accent card, Column layout, Collapsible container, Tabs,
+Details, Bullet check list, Block quote, Activity box, Call to action, Flash card,
+Vocab, Multiple choice, Video, Table, two Heading samples (H1 and H2),
+and Descriptive figure. Each
 selected sample shows its HTML tag so users can target the component host or its
 supported CSS custom properties. The dropdown uses compact titles, the standard
 admin text size and a shorter list; it sits beside the site-code action buttons.
@@ -183,7 +192,10 @@ the user presses play. Remote video embeds remain blocked in this preview.
 
 The element tags and titles are checked against the monorepo's canonical
 `hax-elements-registry.json` during the element build. `lib/preview-elements.js`
-is generated from that registry and the local fixtures; do not edit it by hand.
+is generated using the English HAX editor `gizmo.title` labels and local fixtures;
+native elements and Column layout use registry labels. The dropdown and sample
+captions use those editor names; HTML tags stay visible for code targeting. Do not
+edit the generated catalog by hand.
 The registry is a catalog, not a set of self-contained runnable examples. Only
 samples with representative local markup and bundled imports are offered; media,
 embeds and elements requiring external services are not loaded automatically.
@@ -199,9 +211,8 @@ its package dependency, then rebuild and verify it in the sandbox.
 
 Selecting an element rebuilds only the isolated sample with the current valid
 JavaScript/CSS drafts. It never inserts example code into an editor, changes
-saved sources or creates history. Both drafts and their scope/site recovery stay
-independent of this selector. Selection stays with a visited workspace while the
-panel is open and resets to all samples after refresh. The selector pauses while
+saved sources or creates history. Each target remembers its sample selection until
+the panel closes. The selector pauses while
 validation is pending or a draft is invalid, keeping the existing previous-preview
 notice. The existing CSP, opaque sandbox, password flow and server validation are
 unchanged; examples do not receive credentials or network access.

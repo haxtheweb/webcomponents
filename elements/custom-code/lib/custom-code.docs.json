@@ -59,6 +59,7 @@
   ],
   "slots": [],
   "events": [
+    "custom-code-cancel",
     "custom-code-focus-action",
     "custom-code-state"
   ],
@@ -102,7 +103,7 @@
       }
     ]
   },
-  "surfaceHash": "3bd8870c3082",
+  "surfaceHash": "cfcf8d2669d0",
   "walkthroughs": [],
   "videos": [],
   "motion": {

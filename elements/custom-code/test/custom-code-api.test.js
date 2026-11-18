@@ -209,7 +209,7 @@ describe("custom-code real-session client", () => {
     }
     expect(api.retryUntil).to.equal(0);
   });
-  it("scopes draft recovery to the account and endpoint without storing credentials", async () => {
+  it("scopes in-memory draft identity to the account and endpoint without exposing credentials", async () => {
     const first = await api.draftScope();
     expect(first.key).to.match(/^hax-custom-code-draft:v1:[a-f0-9]{64}$/);
     expect(first.key).not.to.include(credentials.userToken);

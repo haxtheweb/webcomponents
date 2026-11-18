@@ -58,8 +58,6 @@ export class CodeWorkspace extends DDD {
     this._sourceLoaded = false;
     this._editorFrameObservers = new Set();
     this._cssLayoutFrame = 0;
-    this._draftScope = null;
-    this._draftBases = { javascript: "", css: "" };
   }
 
   connectedCallback() {
@@ -71,19 +69,13 @@ export class CodeWorkspace extends DDD {
     this.addEventListener("monaco-element-ready", this._onEditorReady);
     this._onPreviewMessage ||= this._handlePreviewMessage.bind(this);
     globalThis.addEventListener("message", this._onPreviewMessage);
-    this._onDraftFlush ||= this._persistDrafts.bind(this);
-    globalThis.addEventListener("beforeunload", this._onDraftFlush);
-    globalThis.addEventListener("pagehide", this._onDraftFlush);
+    this._clearStoredDrafts();
     this._notifyPreviewState();
     this._loadPreview();
     this._prepareEditorFrames();
   }
 
   disconnectedCallback() {
-    this._persistDrafts();
-    this._draftScope = null;
-    globalThis.removeEventListener("beforeunload", this._onDraftFlush);
-    globalThis.removeEventListener("pagehide", this._onDraftFlush);
     globalThis.cancelAnimationFrame(this._cssLayoutFrame);
     this._cssLayoutFrame = 0;
     this._editorFrameObservers.forEach((observer) => observer.disconnect());
@@ -156,98 +148,43 @@ export class CodeWorkspace extends DDD {
     });
   }
 
-  _scheduleDraftPersistence() {
-    if (
-      !this._sourceLoaded ||
-      !this._draftScope ||
-      !this._draftScope.isCurrent()
-    )
-      return;
-    clearTimeout(this._draftPersistTimer);
-    this._draftPersistTimer = setTimeout(() => this._persistDrafts(), 150);
-  }
-
-  _persistDrafts() {
-    clearTimeout(this._draftPersistTimer);
-    if (
-      !this._sourceLoaded ||
-      !this._draftScope ||
-      !this._draftScope.isCurrent()
-    )
-      return;
-    const drafts = this._readDrafts();
-    const dirty = ["javascript", "css"].some((language) =>
-      this.hasUnsavedChanges(language),
-    );
-    for (const language of ["javascript", "css"])
-      if (drafts[language] === this._savedDrafts[language])
-        this._draftBases[language] = this._savedDrafts[language];
-    try {
-      if (dirty) {
-        globalThis.sessionStorage.setItem(
-          this._draftScope.key,
-          JSON.stringify({
-            version: 1,
-            base: this._draftBases,
-            drafts,
-            ...(this.api.target
-              ? {
-                  pendingOverrides: Array.from(this._pendingOverrides || []),
-                  restoredOverrides: this._restoredOverrides || {},
-                }
-              : {}),
-          }),
-        );
-      } else globalThis.sessionStorage.removeItem(this._draftScope.key);
-    } catch {
-      this._historyNotice =
-        "Draft recovery is unavailable in this browser. Save or copy your code before refreshing.";
+  // Remove only legacy custom-code draft records. New drafts live in memory;
+  // unavailable browser storage must not prevent editing or saving.
+  _clearStoredDrafts() {
+    for (const name of ["localStorage", "sessionStorage"]) {
+      try {
+        const storage = globalThis[name];
+        for (let index = storage.length - 1; index >= 0; index--) {
+          const key = storage.key(index);
+          if (key && key.startsWith("hax-custom-code-draft:v1:"))
+            storage.removeItem(key);
+        }
+      } catch {
+        // The browser may disable storage entirely.
+      }
     }
   }
 
-  async _recoverDrafts(controller) {
-    this._draftScope = null;
-    if (typeof this.api.draftScope !== "function") return null;
-    try {
-      const scope = await this.api.draftScope();
-      if (
-        controller.signal.aborted ||
-        this._previewController !== controller ||
-        !scope ||
-        !scope.isCurrent()
-      )
-        return null;
-      if (this._draftAccountKey && this._draftAccountKey !== scope.key)
-        throw Object.assign(
-          new Error(
-            "The HAX account changed. Reopen JS/CSS to load its drafts.",
-          ),
-          { name: "AbortError" },
-        );
-      this._draftAccountKey = scope.key;
-      this._draftScope = scope;
-      const text = globalThis.sessionStorage.getItem(scope.key);
-      if (!text) return null;
-      const record = text.length <= 2 * 1024 * 1024 ? JSON.parse(text) : null;
-      if (
-        !record ||
-        record.version !== 1 ||
-        !record.base ||
-        !record.drafts ||
-        !["javascript", "css"].every(
-          (language) =>
-            typeof record.base[language] === "string" &&
-            typeof record.drafts[language] === "string",
-        )
-      )
-        return null;
-      return record;
-    } catch (error) {
-      if (error.name === "AbortError") throw error;
-      this._historyNotice =
-        "A browser draft could not be recovered. Save or copy your code before refreshing.";
-      return null;
-    }
+  async _checkDraftAccount(controller) {
+    if (typeof this.api.draftScope !== "function") return;
+    const scope = await this.api.draftScope();
+    if (
+      controller.signal.aborted ||
+      this._previewController !== controller ||
+      !scope
+    )
+      return;
+    if (
+      !scope.isCurrent() ||
+      (this._draftAccountKey && this._draftAccountKey !== scope.key)
+    )
+      throw Object.assign(
+        new Error(
+          "The HAX account changed. Reopen JS/CSS to load its saved code.",
+        ),
+        { name: "AbortError" },
+      );
+    this._draftAccountKey = scope.key;
   }
 
   /** Validate the selected language before saving without modifying its draft. */
@@ -285,7 +222,6 @@ export class CodeWorkspace extends DDD {
     if (this._pendingOverrides) this._pendingOverrides.delete(language);
     if (this._restoredOverrides) delete this._restoredOverrides[language];
     this._savedDrafts = { ...this._savedDrafts, [language]: code };
-    this._draftBases[language] = code;
     this._historyNotice = `${language === "css" ? "CSS" : "JavaScript"} saved as a new version.`;
     this._notifyPreviewState();
   }
@@ -542,7 +478,6 @@ export class CodeWorkspace extends DDD {
   }
 
   _notifyPreviewState() {
-    this._scheduleDraftPersistence();
     this.dispatchEvent(
       new CustomEvent("preview-state", {
         detail: {
@@ -625,7 +560,6 @@ export class CodeWorkspace extends DDD {
 
   async _loadSavedCode(controller) {
     this._sourceLoaded = false;
-    this._draftScope = null;
     try {
       const sourceData = await this.api.source(controller.signal);
       const { javascript, css } = sourceData;
@@ -633,10 +567,7 @@ export class CodeWorkspace extends DDD {
       if (controller.signal.aborted || this._previewController !== controller)
         return;
       this._savedDrafts = { javascript, css };
-      this._draftBases = { javascript, css };
-      const recovered = await this._recoverDrafts(controller);
-      const restored = [];
-      let conflict = false;
+      await this._checkDraftAccount(controller);
       // Initialize from saved files, without overwriting typing during loading.
       for (const [language, code] of Object.entries({ javascript, css })) {
         if (controller.signal.aborted || this._previewController !== controller)
@@ -646,48 +577,11 @@ export class CodeWorkspace extends DDD {
         );
         if (this._editedLanguages.has(language) || (editor && editor.value))
           continue;
-        let source = code;
-        if (
-          recovered &&
-          recovered.drafts[language] !== recovered.base[language] &&
-          recovered.drafts[language] !== code
-        ) {
-          source = recovered.drafts[language];
-          this._draftBases[language] = recovered.base[language];
-          this._editedLanguages.add(language);
-          restored.push(language === "css" ? "CSS" : "JavaScript");
-          if (recovered.base[language] !== code) conflict = true;
-        }
-        this._drafts[language] = source;
-        if (editor) await this._writeEditorSource(editor, source);
+        this._drafts[language] = code;
+        if (editor) await this._writeEditorSource(editor, code);
       }
       if (controller.signal.aborted || this._previewController !== controller)
         return;
-      if (restored.length)
-        this._historyNotice =
-          `Recovered unsaved ${restored.join(" and ")} draft${restored.length > 1 ? "s" : ""}. Nothing has been saved.` +
-          (conflict
-            ? " The saved version also changed; review before saving."
-            : "");
-      if (recovered && recovered.restoredOverrides && this.api.target) {
-        this._restoredOverrides = Object.fromEntries(
-          Object.entries(recovered.restoredOverrides).filter(
-            ([language, value]) =>
-              ["javascript", "css"].includes(language) &&
-              typeof value === "boolean",
-          ),
-        );
-      }
-      if (recovered && Array.isArray(recovered.pendingOverrides)) {
-        this._pendingOverrides = new Set(
-          recovered.pendingOverrides.filter((language) =>
-            ["javascript", "css"].includes(language),
-          ),
-        );
-        if (this._pendingOverrides.size && !restored.length)
-          this._historyNotice =
-            "Recovered an unsaved site replacement. Nothing has been saved.";
-      }
       this._sourceLoaded = true;
       this._validateEditors();
     } catch (error) {
@@ -945,7 +839,9 @@ export class CodeWorkspace extends DDD {
       <div class="workspace">
         <div class="editor-section" aria-labelledby="editor-heading">
           <div class="heading">
-            <h3 class="editor-title" id="editor-heading">Code editor</h3>
+            <h3 class="editor-title" id="editor-heading" tabindex="-1">
+              Code editor
+            </h3>
             <p class="editor-description">
               JavaScript and CSS drafts are kept separately.
             </p>

@@ -527,15 +527,11 @@
             },
             {
               "kind": "method",
-              "name": "_scheduleDraftPersistence"
+              "name": "_clearStoredDrafts"
             },
             {
               "kind": "method",
-              "name": "_persistDrafts"
-            },
-            {
-              "kind": "method",
-              "name": "_recoverDrafts",
+              "name": "_checkDraftAccount",
               "parameters": [
                 {
                   "name": "controller"
@@ -851,22 +847,6 @@
             },
             {
               "kind": "field",
-              "name": "_draftScope",
-              "type": {
-                "text": "null"
-              },
-              "default": "null"
-            },
-            {
-              "kind": "field",
-              "name": "_draftBases",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ javascript: \"\", css: \"\" }"
-            },
-            {
-              "kind": "field",
               "name": "_previewDocument",
               "privacy": "public",
               "attribute": "_previewDocument"
@@ -1036,8 +1016,45 @@
             },
             {
               "kind": "field",
+              "name": "targetSwitchPending",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "_popupOpen",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "_targetControlsDisabled",
+              "readonly": true
+            },
+            {
+              "kind": "field",
               "name": "activeAPI",
               "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "_showDialog",
+              "parameters": [
+                {
+                  "name": "selector"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_confirm",
+              "parameters": [
+                {
+                  "name": "options"
+                },
+                {
+                  "name": "ask",
+                  "default": "adminConfirm"
+                }
+              ]
             },
             {
               "kind": "method",
@@ -1045,10 +1062,56 @@
             },
             {
               "kind": "method",
+              "name": "_siteForTarget",
+              "parameters": [
+                {
+                  "name": "key"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_activateTarget",
+              "parameters": [
+                {
+                  "name": "key"
+                },
+                {
+                  "name": "site"
+                }
+              ]
+            },
+            {
+              "kind": "method",
               "name": "_selectTarget",
               "parameters": [
                 {
                   "name": "key"
+                },
+                {
+                  "name": "discard",
+                  "default": "false"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_focusEditorHeading"
+            },
+            {
+              "kind": "method",
+              "name": "_loadEditor"
+            },
+            {
+              "kind": "method",
+              "name": "_finishTargetSelection",
+              "parameters": [
+                {
+                  "name": "accept"
+                },
+                {
+                  "name": "restoreFocus",
+                  "default": "true"
                 }
               ]
             },
@@ -1077,12 +1140,34 @@
             },
             {
               "kind": "method",
+              "name": "cancelPopupsForNavigation",
+              "description": "Dismiss pre-save prompts before the settings shell runs its leave guard."
+            },
+            {
+              "kind": "method",
               "name": "_finishReplacement",
               "parameters": [
                 {
                   "name": "action"
+                },
+                {
+                  "name": "restoreFocus",
+                  "default": "true"
                 }
               ]
+            },
+            {
+              "kind": "method",
+              "name": "_warnBeforeUnload",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_syncUnloadGuard"
             },
             {
               "kind": "method",
@@ -1154,6 +1239,30 @@
             },
             {
               "kind": "method",
+              "name": "_saveLanguages",
+              "parameters": [
+                {
+                  "name": "languages"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_saveLanguage",
+              "parameters": [
+                {
+                  "name": "workspace"
+                },
+                {
+                  "name": "api"
+                },
+                {
+                  "name": "language"
+                }
+              ]
+            },
+            {
+              "kind": "method",
               "name": "_openHistory"
             },
             {
@@ -1188,6 +1297,57 @@
               "description": "Render the same actions in the owning settings shell's fixed footer."
             },
             {
+              "kind": "method",
+              "name": "_renderTargetControls",
+              "parameters": [
+                {
+                  "name": "choosing",
+                  "default": "false"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_renderSiteStatus"
+            },
+            {
+              "kind": "method",
+              "name": "_changeScope",
+              "parameters": [
+                {
+                  "name": "event"
+                },
+                {
+                  "name": "choosing"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_changeSite",
+              "parameters": [
+                {
+                  "name": "event"
+                },
+                {
+                  "name": "choosing"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_renderTargetDialog"
+            },
+            {
+              "kind": "method",
+              "name": "_renderWorkspace",
+              "parameters": [
+                {
+                  "name": "target"
+                }
+              ]
+            },
+            {
               "kind": "field",
               "name": "haxProperties",
               "static": true,
@@ -1212,6 +1372,15 @@
               },
               "default": "false",
               "attribute": "external-actions"
+            },
+            {
+              "kind": "field",
+              "name": "navigationPending",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
             },
             {
               "kind": "field",
@@ -1270,7 +1439,7 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"user\"",
+              "default": "\"\"",
               "attribute": "_target"
             },
             {
@@ -1289,17 +1458,7 @@
               "type": {
                 "text": "object"
               },
-              "default": "{}"
-            },
-            {
-              "kind": "field",
-              "name": "_contexts",
-              "privacy": "public",
-              "type": {
-                "text": "array"
-              },
-              "default": "[]",
-              "attribute": "_contexts"
+              "default": "{ languages: {} }"
             },
             {
               "kind": "field",
@@ -1313,11 +1472,46 @@
             },
             {
               "kind": "field",
+              "name": "_targetDialog",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "_targetDialog"
+            },
+            {
+              "kind": "field",
+              "name": "_proposedScope",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "_proposedScope"
+            },
+            {
+              "kind": "field",
+              "name": "_proposedSite",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "_proposedSite"
+            },
+            {
+              "kind": "field",
+              "name": "_previewSelections",
+              "default": "new Map()"
+            },
+            {
+              "kind": "field",
               "name": "t",
               "type": {
                 "text": "object"
               },
-              "default": "{ ...this.t, save: \"Save\", discard: \"Discard\", history: \"History\", systemSettings: \"System Settings\", customCode: \"JS/CSS\", breadcrumb: \"Breadcrumb\", close: \"Close history\", saving: \"Saving…\", scope: \"Apply changes to\", allSites: \"All my sites\", oneSite: \"One site\", selectSite: \"Select a site\", site: \"Site\", inherited: \"This language currently uses your account-wide code.\", replacing: \"This language replaces your account-wide code for this site.\", createReplacement: \"Create site replacement\", siteCodeOptions: \"Site code options\", copyAccount: \"Copy account code\", overrideTitle: \"Replace account-wide code for this site?\", overrideWarning: \"Saving a site replacement stops this site from loading your account-wide code for this language, including future account-wide updates. Your other sites are unchanged. You can copy the account code into this draft first and edit it before saving.\", emptyWarning: \"Starting with an empty draft clears this language’s current draft text. Nothing is saved until you choose Save.\", copyAndReview: \"Copy account code and review\", saveReplacement: \"Save site replacement\", startEmpty: \"Start with an empty draft\", cancel: \"Cancel\", }"
+              "default": "{ ...this.t, save: \"Save\", discard: \"Discard\", history: \"History\", systemSettings: \"System Settings\", customCode: \"JS/CSS\", breadcrumb: \"Breadcrumb\", close: \"Close history\", saving: \"Saving…\", scope: \"Apply changes to\", allSites: \"All my sites\", oneSite: \"One site\", selectSite: \"Select a site\", site: \"Site\", chooseTarget: \"Choose where to apply JS/CSS\", continue: \"Continue\", loadingSites: \"Loading your sites…\", noSites: \"No authorized sites are available.\", sitesUnavailable: \"Unable to load your authorized sites.\", retrySites: \"Retry loading sites\", loadingEditor: \"Loading the code editor…\", editorUnavailable: \"Unable to load the code editor.\", switchTitle: \"Save changes before switching targets.\", switchBody: \"Save or discard your changes to the current target before switching.\", stay: \"Stay\", inherited: \"This language currently uses your account-wide code.\", replacing: \"This language replaces your account-wide code for this site.\", createReplacement: \"Create site replacement\", siteCodeOptions: \"Site code options\", copyAccount: \"Copy account code\", copyAccountTitle: \"Replace the {language} draft?\", copyAccountWarning: \"This replaces the current draft with your saved account-wide code. Changes are saved only when you choose Save.\", overrideTitle: \"Replace account-wide code for this site?\", overrideWarning: \"Saving a replacement stops this site from using account-wide code for this language, including future updates.\", emptyWarning: \"Starting empty clears this draft. Save to apply the replacement.\", saveReplacement: \"Save site replacement\", startEmpty: \"Start with an empty draft\", cancel: \"Cancel\", }"
             },
             {
               "kind": "field",
@@ -1332,12 +1526,37 @@
             },
             {
               "kind": "field",
+              "name": "_sitesLoading",
+              "privacy": "public",
+              "attribute": "_sitesLoading"
+            },
+            {
+              "kind": "field",
+              "name": "_loadingEditor",
+              "privacy": "public",
+              "attribute": "_loadingEditor"
+            },
+            {
+              "kind": "field",
+              "name": "_editorReady",
+              "privacy": "public",
+              "attribute": "_editorReady"
+            },
+            {
+              "kind": "field",
               "name": "_overrideLanguage",
               "privacy": "public",
               "attribute": "_overrideLanguage"
             }
           ],
           "events": [
+            {
+              "name": "custom-code-cancel",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Return to settings from initial target selection."
+            },
             {
               "name": "custom-code-state",
               "type": {
@@ -1419,7 +1638,7 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"user\"",
+              "default": "\"\"",
               "fieldName": "_target"
             },
             {
@@ -1439,12 +1658,40 @@
               "fieldName": "_siteError"
             },
             {
-              "name": "_contexts",
+              "name": "_sitesLoading",
+              "fieldName": "_sitesLoading"
+            },
+            {
+              "name": "_targetDialog",
               "type": {
-                "text": "array"
+                "text": "string"
               },
-              "default": "[]",
-              "fieldName": "_contexts"
+              "default": "\"\"",
+              "fieldName": "_targetDialog"
+            },
+            {
+              "name": "_proposedScope",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "_proposedScope"
+            },
+            {
+              "name": "_proposedSite",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "_proposedSite"
+            },
+            {
+              "name": "_loadingEditor",
+              "fieldName": "_loadingEditor"
+            },
+            {
+              "name": "_editorReady",
+              "fieldName": "_editorReady"
             },
             {
               "name": "_overrideLanguage",
@@ -1463,6 +1710,10 @@
           },
           "tagName": "custom-code",
           "customElement": true
+        },
+        {
+          "kind": "variable",
+          "name": "language"
         }
       ],
       "exports": [
@@ -1633,7 +1884,7 @@
             {
               "kind": "method",
               "name": "draftScope",
-              "description": "Tab-local draft namespace; authorization is never written to storage."
+              "description": "In-memory account/target identity; authorization is never written to storage."
             },
             {
               "kind": "field",
@@ -1732,7 +1983,7 @@
           "name": "haxUiStyles",
           "declaration": {
             "name": "HaxUiAdminStyles",
-            "module": "\"@haxtheweb/d-d-d/lib/HaxUiAdminStyles.js\""
+            "module": "@haxtheweb/d-d-d/lib/HaxUiAdminStyles.js"
           }
         }
       ]
@@ -1747,7 +1998,7 @@
           "type": {
             "text": "array"
           },
-          "default": "[ { tag: \"accent-card\", title: \"Accent Card\", }, { tag: \"grid-plate\", title: \"Column layout\", }, { tag: \"a11y-collapse\", title: \"A11y Collapse\", }, { tag: \"a11y-tabs\", title: \"A11y Tabs\", }, { tag: \"a11y-details\", title: \"A11y Details\", }, { tag: \"bullet-check-list\", title: \"Bullet Check List\", }, { tag: \"block-quote\", title: \"Block Quote\", }, { tag: \"activity-box\", title: \"Activity Box\", }, { tag: \"simple-cta\", title: \"Simple Cta\", }, { tag: \"flash-card\", title: \"Flash Card\", }, { tag: \"vocab-term\", title: \"Vocab Term\", }, { tag: \"multiple-choice\", title: \"Multiple Choice\", }, { tag: \"video\", title: \"Video\", }, { tag: \"editable-table\", title: \"Editable Table\", }, { tag: \"h1\", title: \"Heading (H1)\", }, { tag: \"h2\", title: \"Heading (H2)\", }, { tag: \"a11y-figure\", title: \"A11y Figure\", }, ]",
+          "default": "[ { tag: \"accent-card\", title: \"Accent card\", }, { tag: \"grid-plate\", title: \"Column layout\", }, { tag: \"a11y-collapse\", title: \"Collapsible container\", }, { tag: \"a11y-tabs\", title: \"Tabs\", }, { tag: \"a11y-details\", title: \"Details\", }, { tag: \"bullet-check-list\", title: \"Bullet check list\", }, { tag: \"block-quote\", title: \"Block quote\", }, { tag: \"activity-box\", title: \"Activity box\", }, { tag: \"simple-cta\", title: \"Call to action\", }, { tag: \"flash-card\", title: \"Flash card\", }, { tag: \"vocab-term\", title: \"Vocab\", }, { tag: \"multiple-choice\", title: \"Multiple choice\", }, { tag: \"video\", title: \"Video\", }, { tag: \"editable-table\", title: \"Table\", }, { tag: \"h1\", title: \"Heading (H1)\", }, { tag: \"h2\", title: \"Heading (H2)\", }, { tag: \"a11y-figure\", title: \"Descriptive figure\", }, ]",
           "description": "Copyright 2026 The Pennsylvania State University"
         }
       ],

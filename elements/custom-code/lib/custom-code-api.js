@@ -246,7 +246,7 @@ export class CustomCodeAPI {
     return result;
   }
 
-  /** Tab-local draft namespace; authorization is never written to storage. */
+  /** In-memory account/target identity; authorization is never written to storage. */
   async draftScope() {
     const generation = this.generation;
     const { jwt, userToken } = this.credentials();
@@ -257,7 +257,7 @@ export class CustomCodeAPI {
     )
       throw Object.assign(
         new Error(
-          "The HAX account changed. Reopen JS/CSS to recover its drafts.",
+          "The HAX account changed. Reopen JS/CSS to load its saved code.",
         ),
         { name: "AbortError" },
       );
@@ -288,7 +288,7 @@ export class CustomCodeAPI {
     if (source && !isCurrent())
       throw Object.assign(
         new Error(
-          "The HAX account changed. Reopen JS/CSS to recover its drafts.",
+          "The HAX account changed. Reopen JS/CSS to load its saved code.",
         ),
         { name: "AbortError" },
       );

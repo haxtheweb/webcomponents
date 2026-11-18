@@ -18,7 +18,56 @@ const api = () => ({
   now: Date.now,
   dispose: () => {},
 });
+async function openAccount(client) {
+  const el = await fixture(html`<custom-code .api=${client}></custom-code>`);
+  const chooser = el.shadowRoot.querySelector(".target-dialog");
+  chooser.querySelector(".scope-picker")._select({ value: "user" });
+  const next = chooser.querySelector(".target-continue");
+  await waitUntil(() => !next.disabled);
+  const background = el.shadowRoot.querySelector("code-workspace");
+  next.click();
+  await waitUntil(() => !!el.workspace);
+  expect(el.workspace === background && !el.workspace.inert).to.equal(true);
+  return el;
+}
+
+async function answerSwitch(choice) {
+  const selector = {
+    save: ".ok",
+    discard: ".discard-leave",
+    stay: ".cancel",
+  }[choice];
+  await waitUntil(
+    () =>
+      document
+        .querySelector("haxcms-admin-confirm")
+        ?.shadowRoot.querySelector("dialog")?.open,
+  );
+  const prompt = document.querySelector("haxcms-admin-confirm").shadowRoot;
+  expect(prompt.querySelector(".cancel simple-icon-lite")).to.equal(null);
+  prompt.querySelector(selector).click();
+}
+
 describe("HAX custom-code integration", () => {
+  it("warns on browser leave only while code is unsaved, and removes its guard on close", async () => {
+    const el = await openAccount(api());
+    await waitUntil(() => el.workspace && el.workspace._sourceLoaded);
+    const leaving = () => {
+      const event = new Event("beforeunload", { cancelable: true });
+      globalThis.dispatchEvent(event);
+      return event.defaultPrevented;
+    };
+    expect(leaving()).to.equal(false);
+    await el.workspace._replaceDraft("css", "h1 { color: purple; }");
+    expect(leaving()).to.equal(true);
+    await el.discard();
+    expect(leaving()).to.equal(false);
+    await el.workspace._replaceDraft("javascript", "const unsaved = true;");
+    expect(leaving()).to.equal(true);
+    el.remove();
+    expect(leaving()).to.equal(false);
+  });
+
   it("loads saved and historical source as inert text with exact whitespace", async () => {
     const saved = {
       javascript:
@@ -27,7 +76,7 @@ describe("HAX custom-code integration", () => {
     };
     const client = api();
     client.source = async () => saved;
-    const el = await fixture(html`<custom-code .api=${client}></custom-code>`);
+    const el = await openAccount(client);
     await waitUntil(() => el.workspace && el.workspace._sourceLoaded);
     for (const language of ["javascript", "css"]) {
       const editor = el.workspace.querySelector(
@@ -64,7 +113,7 @@ describe("HAX custom-code integration", () => {
       requests.push(snapshot);
       return { revision: { id: "saved" } };
     };
-    const el = await fixture(html`<custom-code .api=${client}></custom-code>`);
+    const el = await openAccount(client);
     await waitUntil(() => el.workspace && el.workspace._fixture);
     const code = "globalThis.siteOnlySetup();";
     await el.workspace._replaceDraft("javascript", code);
@@ -90,7 +139,7 @@ describe("HAX custom-code integration", () => {
       requests.push(snapshot);
       return { revision: { id: "saved" } };
     };
-    const el = await fixture(html`<custom-code .api=${client}></custom-code>`);
+    const el = await openAccount(client);
     await waitUntil(() => el.workspace && el.workspace._sourceLoaded);
     await el.workspace._replaceDraft("javascript", "const broken = ;");
     const code = "\nbody { color: blue; }\n";
@@ -120,9 +169,7 @@ describe("HAX custom-code integration", () => {
         saves++;
         return { revision: { id: "saved" } };
       };
-      const el = await fixture(
-        html`<custom-code .api=${client}></custom-code>`,
-      );
+      const el = await openAccount(client);
       await waitUntil(
         () =>
           el.workspace &&
@@ -146,7 +193,7 @@ describe("HAX custom-code integration", () => {
     client.save = async () => {
       saves++;
     };
-    const el = await fixture(html`<custom-code .api=${client}></custom-code>`);
+    const el = await openAccount(client);
     await waitUntil(() => el.workspace && el.workspace._previewError);
     const code = "body { color: blue; }";
     await el.workspace._replaceDraft("css", code);
@@ -156,7 +203,7 @@ describe("HAX custom-code integration", () => {
   });
 
   it("composes existing editors with separate drafts and an opaque preview", async () => {
-    const el = await fixture(html`<custom-code .api=${api()}></custom-code>`);
+    const el = await openAccount(api());
     await waitUntil(
       () => el.workspace && el.workspace._fixture,
       "Preview assets load",
@@ -194,7 +241,7 @@ describe("HAX custom-code integration", () => {
       new Promise((resolve) => {
         complete = resolve;
       });
-    const el = await fixture(html`<custom-code .api=${client}></custom-code>`);
+    const el = await openAccount(client);
     await waitUntil(
       () => el.workspace && el.workspace._fixture,
       "Assets load",
@@ -224,7 +271,7 @@ describe("HAX custom-code integration", () => {
   it("keeps both drafts on password cancellation", async () => {
     const client = api();
     client.hasAuthorization = () => false;
-    const el = await fixture(html`<custom-code .api=${client}></custom-code>`);
+    const el = await openAccount(client);
     await waitUntil(
       () => el.workspace && el.workspace._fixture,
       "Assets load",
@@ -293,213 +340,143 @@ describe("HAX custom-code integration", () => {
   });
 });
 
-describe("tab-local custom-code draft recovery", () => {
-  let key, saved;
-  beforeEach(() => {
-    key = `hax-custom-code-draft:v1:test-${globalThis.crypto.randomUUID()}`;
-    saved = { javascript: "const saved = true;", css: "p { color: blue; }" };
-  });
-  afterEach(() => {
-    fixtureCleanup();
-    globalThis.sessionStorage.removeItem(key);
-    globalThis.sessionStorage.removeItem(key + "-other");
-  });
-  const client = (scopeKey, getSaved) => {
-    let active = true;
-    return {
-      ...api(),
-      source: async () => ({ ...getSaved() }),
-      draftScope: async () => ({ key: scopeKey, isCurrent: () => active }),
-      dispose: () => {
-        active = false;
-      },
-    };
+describe("in-memory custom-code drafts", () => {
+  const saved = {
+    javascript: "const saved = true;",
+    css: "p { color: blue; }",
   };
-  const open = async (scopeKey, getSaved) => {
-    const el = await fixture(
-      html`<custom-code .api=${client(scopeKey, getSaved)}></custom-code>`,
-    );
+  const open = async (client = api()) => {
+    client.source = client.source || (async () => ({ ...saved }));
+    const el = await openAccount(client);
     await waitUntil(() => el.workspace && el.workspace._sourceLoaded);
     return el;
   };
-  it("restores both drafts as inert text with exact whitespace and no backend save", async () => {
-    const drafts = {
-      javascript:
-        '\n const markup = "</template><img src=x onerror=alert(1)>";\n\t',
-      css: "\n p { color: magenta; }\n\t",
+  it("does not write drafts to browser storage and reopening loads saved code", async () => {
+    const original = Storage.prototype.setItem;
+    const writes = [];
+    Storage.prototype.setItem = function (key, value) {
+      writes.push(key);
+      return original.call(this, key, value);
     };
-    let el = await open(key, () => saved);
-    for (const language of ["javascript", "css"])
-      await el.workspace._replaceDraft(language, drafts[language]);
-    el.remove();
-    const record = JSON.parse(globalThis.sessionStorage.getItem(key));
-    expect(Object.keys(record).sort()).to.deep.equal([
-      "base",
-      "drafts",
-      "version",
-    ]);
-    expect(record.base).to.deep.equal(saved);
-    expect(record.drafts).to.deep.equal(drafts);
-    el = await open(key, () => saved);
-    expect(el.workspace._readDrafts()).to.deep.equal(drafts);
-    expect(el.dirty).to.equal(true);
-    expect(el.workspace._historyNotice).to.include(
-      "Recovered unsaved JavaScript and CSS",
-    );
-    expect(el.workspace.querySelector("img")).to.equal(null);
-  });
-  it("keeps empty drafts and clears recovery when they are discarded", async () => {
-    let el = await open(key, () => saved);
-    await el.workspace._replaceDraft("css", "");
-    el.remove();
-    el = await open(key, () => saved);
-    expect(el.workspace._readDrafts().css).to.equal("");
-    expect(el.dirty).to.equal(true);
-    await el.workspace.discardDraft("css");
-    el.workspace._persistDrafts();
-    expect(globalThis.sessionStorage.getItem(key)).to.equal(null);
-    expect(el.workspace._readDrafts()).to.deep.equal(saved);
-  });
-  it("clears the saved language while retaining another language's unsaved draft", async () => {
-    let el = await open(key, () => saved);
-    await el.workspace._replaceDraft("javascript", "const changed = true;");
-    await el.workspace._replaceDraft("css", "p { color: magenta; }");
-    saved.javascript = "const changed = true;";
-    el.workspace.markSaved("javascript", saved.javascript);
-    el.remove();
-    el = await open(key, () => saved);
-    expect(el.workspace._readDrafts()).to.deep.equal({
-      javascript: saved.javascript,
-      css: "p { color: magenta; }",
-    });
-    expect(el.workspace.hasUnsavedChanges("javascript")).to.equal(false);
-    expect(el.workspace.hasUnsavedChanges("css")).to.equal(true);
-    await el.workspace.discardDraft("css");
-    el.workspace._persistDrafts();
-    expect(globalThis.sessionStorage.getItem(key)).to.equal(null);
-  });
-  it("warns when the server version changed and retains that warning across another reload", async () => {
-    let el = await open(key, () => saved);
-    await el.workspace._replaceDraft("javascript", "const unsaved = true;");
-    el.remove();
-    saved.javascript = "const savedElsewhere = true;";
-    for (let reload = 0; reload < 2; reload++) {
-      el = await open(key, () => saved);
-      expect(el.workspace._readDrafts().javascript).to.equal(
-        "const unsaved = true;",
-      );
-      expect(el.workspace._savedDrafts.javascript).to.equal(saved.javascript);
-      expect(el.workspace._historyNotice).to.include(
-        "saved version also changed",
-      );
+    try {
+      const client = { ...api(), source: async () => ({ ...saved }) };
+      let el = await open(client);
+      await el.workspace._replaceDraft("javascript", "const unsaved = true;");
+      await el.workspace._replaceDraft("css", "");
+      expect(el.workspace._readDrafts().css).to.equal("");
+      expect(el.dirty).to.equal(true);
+      globalThis.dispatchEvent(new Event("pagehide"));
       el.remove();
+      expect(
+        writes.filter((key) => key.startsWith("hax-custom-code-draft:")),
+      ).to.deep.equal([]);
+      el = await open({ ...api(), source: async () => ({ ...saved }) });
+      expect(el.workspace._readDrafts()).to.deep.equal(saved);
+      expect(el.dirty).to.equal(false);
+      expect(el.workspace._historyNotice).not.to.include("Recovered");
+    } finally {
+      Storage.prototype.setItem = original;
     }
   });
-  it("does not restore one account's draft into another account", async () => {
-    let el = await open(key, () => saved);
-    await el.workspace._replaceDraft(
-      "javascript",
-      "const privateDraft = true;",
-    );
-    el.remove();
-    el = await open(key + "-other", () => saved);
-    expect(el.workspace._readDrafts()).to.deep.equal(saved);
-    expect(el.dirty).to.equal(false);
-    expect(globalThis.sessionStorage.getItem(key)).not.to.equal(null);
+  it("removes legacy drafts from both stores without deleting unrelated settings", async () => {
+    const key = `hax-custom-code-draft:v1:test-${globalThis.crypto.randomUUID()}`;
+    const other = `unrelated-${globalThis.crypto.randomUUID()}`;
+    try {
+      for (const storage of [
+        globalThis.localStorage,
+        globalThis.sessionStorage,
+      ]) {
+        storage.setItem(
+          key,
+          JSON.stringify({
+            version: 1,
+            base: saved,
+            drafts: { ...saved, javascript: "const oldDraft = true;" },
+          }),
+        );
+        storage.setItem(other, "keep");
+      }
+      const el = await open({ ...api(), source: async () => ({ ...saved }) });
+      expect(el.workspace._readDrafts()).to.deep.equal(saved);
+      for (const storage of [
+        globalThis.localStorage,
+        globalThis.sessionStorage,
+      ]) {
+        expect(storage.getItem(key)).to.equal(null);
+        expect(storage.getItem(other)).to.equal("keep");
+      }
+    } finally {
+      for (const storage of [
+        globalThis.localStorage,
+        globalThis.sessionStorage,
+      ]) {
+        storage.removeItem(key);
+        storage.removeItem(other);
+      }
+    }
   });
-  it("requires reopening instead of copying in-memory drafts into a changed account", async () => {
-    const el = await open(key, () => saved);
+  it("does not mix drafts when the account changes in an existing workspace", async () => {
+    let account = "first";
+    const client = {
+      ...api(),
+      source: async () => ({ ...saved }),
+      draftScope: async () => ({ key: account, isCurrent: () => true }),
+    };
+    const el = await open(client);
     await el.workspace._replaceDraft(
       "javascript",
       "const privateDraft = true;",
     );
-    el.workspace._persistDrafts();
-    el.workspace.api = client(key + "-other", () => saved);
+    account = "second";
     el.workspace._loadPreview();
     await waitUntil(() => !!el.workspace._previewError);
     expect(el.workspace._sourceLoaded).to.equal(false);
     expect(el.workspace._previewError).to.include("account changed");
-    expect(globalThis.sessionStorage.getItem(key + "-other")).to.equal(null);
-    expect(globalThis.sessionStorage.getItem(key)).not.to.equal(null);
   });
-  it("does not let delayed recovery overwrite newer typing", async () => {
-    globalThis.sessionStorage.setItem(
-      key,
-      JSON.stringify({
-        version: 1,
-        base: saved,
-        drafts: { ...saved, javascript: "const olderDraft = true;" },
-      }),
-    );
+  it("does not let delayed saved-code loading overwrite newer typing", async () => {
     let finish;
-    const delayed = client(key, () => saved);
-    delayed.draftScope = () =>
-      new Promise((resolve) => {
-        finish = resolve;
-      });
-    const el = await fixture(html`<custom-code .api=${delayed}></custom-code>`);
+    const client = {
+      ...api(),
+      source: () =>
+        new Promise((resolve) => {
+          finish = resolve;
+        }),
+    };
+    const el = await openAccount(client);
     await waitUntil(() => !!finish);
     await el.workspace._replaceDraft("javascript", "const newerTyping = true;");
-    finish({ key, isCurrent: () => true });
+    finish({ ...saved });
     await waitUntil(() => el.workspace._sourceLoaded);
     expect(el.workspace._readDrafts().javascript).to.equal(
       "const newerTyping = true;",
     );
   });
-  it("does not restore browser drafts before authenticated saved-code loading succeeds", async () => {
-    const record = JSON.stringify({
-      version: 1,
-      base: saved,
-      drafts: { ...saved, javascript: "const localOnly = true;" },
-    });
-    globalThis.sessionStorage.setItem(key, record);
-    const denied = client(key, () => saved);
-    denied.source = async () => {
-      throw new Error("Sign in to HAX");
-    };
-    const el = await fixture(html`<custom-code .api=${denied}></custom-code>`);
-    await waitUntil(() => el.workspace && !!el.workspace._previewError);
-    expect(el.workspace._sourceLoaded).to.equal(false);
-    expect(el.workspace._readDrafts().javascript).to.equal("");
-    expect(globalThis.sessionStorage.getItem(key)).to.equal(record);
-  });
-  it("ignores malformed recovery data and loads the saved source", async () => {
-    globalThis.sessionStorage.setItem(key, "{broken");
-    const el = await open(key, () => saved);
-    expect(el.workspace._readDrafts()).to.deep.equal(saved);
-    expect(el.dirty).to.equal(false);
-    expect(el.workspace._historyNotice).to.include("could not be recovered");
-  });
-  it("keeps editing and saving available when browser storage is unavailable", async () => {
-    const el = await open(key, () => saved);
-    const setItem = Storage.prototype.setItem;
-    Storage.prototype.setItem = () => {
+  it("keeps editing available when browser storage is blocked", async () => {
+    const original = Storage.prototype.removeItem;
+    Storage.prototype.removeItem = () => {
       throw new Error("Storage blocked");
     };
     try {
-      await el.workspace._replaceDraft("javascript", "const retained = true;");
-      el.workspace._persistDrafts();
-      expect(el.workspace._readDrafts().javascript).to.equal(
-        "const retained = true;",
-      );
+      const el = await open({ ...api(), source: async () => ({ ...saved }) });
+      await el.workspace._replaceDraft("javascript", "const inMemory = true;");
       expect(el.workspace.canSaveDraft("javascript")).to.equal(true);
-      expect(el.workspace._historyNotice).to.include(
-        "Draft recovery is unavailable",
+      expect(el.workspace._readDrafts().javascript).to.equal(
+        "const inMemory = true;",
       );
     } finally {
-      Storage.prototype.setItem = setItem;
+      Storage.prototype.removeItem = original;
     }
   });
 });
 
-describe("custom-code site replacement interaction", () => {
-  it("retains account and two site drafts, and copying account code never saves", async () => {
+describe("custom-code scope selection", () => {
+  const sites = [
+    { id: "one", name: "one", title: "One", key: "one" },
+    { id: "two", name: "two", title: "Two", key: "two" },
+  ];
+
+  function siteClient() {
     const client = api();
-    const sites = [
-      { id: "one", name: "one", title: "One", key: "one" },
-      { id: "two", name: "two", title: "Two", key: "two" },
-    ];
-    let writes = 0;
     client.sites = async () => ({ sites, operations: {} });
     client.forSite = (site) => ({
       ...api(),
@@ -509,75 +486,306 @@ describe("custom-code site replacement interaction", () => {
         javascript: "",
         css: "",
         overrides: { javascript: false, css: false },
-        account: {
-          javascript: "const common = 1;",
-          css: "body { color: blue; }",
-        },
+        account: { javascript: "const common = 1;", css: "" },
       }),
-      save: async () => {
-        writes++;
-        return { revision: { id: "saved" } };
-      },
     });
+    return client;
+  }
+
+  it("loads an inert account workspace while requiring an explicit scope and site", async () => {
+    const client = siteClient();
+    let releaseSites;
+    client.sites = () =>
+      new Promise((resolve) => {
+        releaseSites = resolve;
+      });
     const el = await fixture(html`<custom-code .api=${client}></custom-code>`);
+    const dialog = el.shadowRoot.querySelector(".target-dialog");
+    const button = dialog.querySelector(".target-continue");
+    expect(dialog.open).to.equal(true);
     await waitUntil(
-      () => el.workspace && el.workspace._sourceLoaded && el._sites.length,
+      () => el.shadowRoot.querySelector("code-workspace[inert]")?._sourceLoaded,
     );
-    const scopeWidth = el.shadowRoot
-      .querySelector(".scope-picker")
-      .getBoundingClientRect().width;
-    expect(scopeWidth).to.be.lessThan(300);
-    await el.workspace._replaceDraft("css", "body { --account-draft: 1; }");
-    await el._selectTarget("one");
+    const background = el.shadowRoot.querySelector("code-workspace");
+    expect(background.dataset.target).to.equal("user");
+    expect(el.workspace).to.equal(undefined);
+    expect(await el.save()).to.equal(false);
+    expect(button.disabled).to.equal(true);
+    const scope = dialog.querySelector(".scope-picker");
+    await scope.updateComplete;
     expect(
-      el.shadowRoot.querySelector(".scope-picker").getBoundingClientRect()
-        .width,
-    ).to.equal(scopeWidth);
+      el.shadowRoot.activeElement.matches(".hax-ui-dialog-titlebar"),
+    ).to.equal(true);
     expect(
-      el.shadowRoot.querySelector(".site-picker").getBoundingClientRect().width,
-    ).to.equal(scopeWidth);
-    await waitUntil(() => el.workspace._sourceLoaded);
-    await el._copyAccountCode("javascript");
-    expect(el.workspace._readDrafts().javascript).to.equal("const common = 1;");
-    expect(writes).to.equal(0);
-    const saving = el.save("javascript");
-    await waitUntil(() => el.shadowRoot.querySelector(".override-dialog").open);
-    expect(
-      el.shadowRoot.querySelector(".override-dialog").textContent,
-    ).to.include("stops this site from loading your account-wide code");
-    await el._finishReplacement("cancel");
-    expect(await saving).to.equal(false);
-    expect(el.workspace._readDrafts().javascript).to.equal("const common = 1;");
-    await el._selectTarget("two");
-    await waitUntil(() => el.workspace._sourceLoaded);
-    expect(el.workspace._readDrafts()).to.deep.equal({
-      javascript: "",
-      css: "",
-    });
-    await el.workspace._replaceDraft("css", "body { --two: 2; }");
-    await el._selectTarget("one");
-    expect(el.workspace._readDrafts().javascript).to.equal("const common = 1;");
-    await el._selectTarget("user");
-    expect(el.workspace._readDrafts().css).to.equal(
-      "body { --account-draft: 1; }",
+      scope.shadowRoot.querySelector("input").getAttribute("aria-expanded"),
+    ).to.equal("false");
+    scope._select({ value: "site" });
+    await el.updateComplete;
+    expect(dialog.textContent).to.include("Loading your sites");
+    releaseSites({ sites, operations: {} });
+    await waitUntil(() => !el._sitesLoading);
+    const site = dialog.querySelector(".site-picker");
+    expect(site.value).to.equal("");
+    expect(button.disabled).to.equal(true);
+    site._select({ value: "two" });
+    await el.updateComplete;
+    expect(button.disabled).to.equal(false);
+    button.click();
+    await waitUntil(() => el.workspace && el.workspace._sourceLoaded);
+    expect(background.isConnected).to.equal(false);
+    expect(el.workspace.inert).to.equal(false);
+    expect(el.shadowRoot.querySelector(".scope-picker").value).to.equal("site");
+    expect(el.shadowRoot.querySelector(".site-picker").value).to.equal("two");
+    expect(el.workspace.shadowRoot.activeElement.id).to.equal("editor-heading");
+    for (const picker of el.shadowRoot.querySelectorAll(
+      ".scope-picker, .site-picker",
+    ))
+      expect(
+        picker.shadowRoot.querySelector("input").getAttribute("aria-expanded"),
+      ).to.equal("false");
+  });
+
+  it("reports empty and failed site discovery and allows Escape to cancel", async () => {
+    const client = siteClient();
+    client.sites = async () => {
+      throw new Error("Test site discovery failure");
+    };
+    const el = await fixture(html`<custom-code .api=${client}></custom-code>`);
+    const dialog = el.shadowRoot.querySelector(".target-dialog");
+    dialog.querySelector(".scope-picker")._select({ value: "site" });
+    await waitUntil(() =>
+      dialog.textContent.includes("Test site discovery failure"),
     );
+    expect(dialog.querySelector(".target-continue").disabled).to.equal(true);
+    client.sites = async () => ({ sites: [], operations: {} });
+    dialog.querySelector("button.hax-ui-btn.ghost").click();
+    await waitUntil(() => dialog.textContent.includes("No authorized sites"));
+    expect(dialog.querySelector(".target-continue").disabled).to.equal(true);
+    dialog.dispatchEvent(new Event("cancel", { cancelable: true }));
+    await el.updateComplete;
+    expect(el.workspace).to.equal(undefined);
+    expect(el.shadowRoot.querySelector("code-workspace")).to.equal(null);
+    await waitUntil(() => el.shadowRoot.activeElement?.matches(".target-open"));
+  });
+
+  it("guards scope and site selections, restores confirmed controls, and discards only when chosen", async () => {
+    const client = siteClient();
+    const el = await openAccount(client);
+    await waitUntil(() => el.workspace._sourceLoaded && el._sites.length);
+    const workspace = el.workspace;
+    workspace._setPreviewElement("accent-card");
+    await workspace._replaceDraft("css", "body { --account-draft: 1; }");
+    const scope = el.shadowRoot.querySelector(".scope-picker");
+    scope._select({ value: "site" });
+    expect(el.shadowRoot.querySelector(".target-dialog")).to.equal(null);
+    await answerSwitch("stay");
+    await waitUntil(() => !el.targetSwitchPending);
+    expect(el.workspace === workspace).to.equal(true);
+    expect(scope.value).to.equal("user");
     expect(el.dirty).to.equal(true);
-    expect(writes).to.equal(0);
-    await el._selectTarget("two");
-    const empty = el._replacementPrompt("css");
-    await waitUntil(() => el.shadowRoot.querySelector(".override-dialog").open);
-    await el._finishReplacement("empty");
-    await empty;
-    expect(el.workspace._readDrafts()).to.deep.equal({
-      javascript: "",
-      css: "",
-    });
-    expect(el.workspace.hasUnsavedChanges("css")).to.equal(true);
-    await el._selectTarget("user");
-    expect(el.workspace._readDrafts().css).to.equal(
-      "body { --account-draft: 1; }",
+
+    scope._select({ value: "site" });
+    await answerSwitch("discard");
+    await waitUntil(() => el.shadowRoot.querySelector(".target-dialog")?.open);
+    el.shadowRoot.querySelector(".target-cancel").click();
+    await waitUntil(() => !el.targetSwitchPending);
+    expect(el.workspace === workspace).to.equal(true);
+    expect(el.dirty).to.equal(true);
+
+    el.shadowRoot.querySelector(".scope-picker")._select({ value: "site" });
+    await answerSwitch("discard");
+    await waitUntil(
+      () =>
+        el.shadowRoot.querySelector(".target-dialog")?.open &&
+        !el._sitesLoading,
     );
-    expect(writes).to.equal(0);
+    const dialog = el.shadowRoot.querySelector(".target-dialog");
+    const site = dialog.querySelector(".site-picker");
+    await site.updateComplete;
+    expect(
+      el.shadowRoot.activeElement.matches(".hax-ui-dialog-titlebar"),
+    ).to.equal(true);
+    expect(
+      site.shadowRoot.querySelector("input").getAttribute("aria-expanded"),
+    ).to.equal("false");
+    expect(site.value).to.equal("");
+    site._select({ value: "one" });
+    await el.updateComplete;
+    dialog.querySelector(".target-continue").click();
+    expect(await el._selectTarget("two")).to.equal(false);
+    await waitUntil(
+      () =>
+        el.workspace?.dataset.target === "one" && el.workspace._sourceLoaded,
+    );
+    expect(document.querySelector("haxcms-admin-confirm")).to.equal(null);
+    await el.workspace._replaceDraft("javascript", "const siteDraft = 1;");
+    el.shadowRoot.querySelector(".site-picker")._select({ value: "two" });
+    await answerSwitch("stay");
+    await waitUntil(() => !el.targetSwitchPending);
+    expect(el.shadowRoot.querySelector(".site-picker").value).to.equal("one");
+    expect(el.dirty).to.equal(true);
+    const toTwo = el._selectTarget("two");
+    await answerSwitch("discard");
+    expect(await toTwo).to.equal(true);
+    await waitUntil(() => el.workspace._sourceLoaded);
+    expect(await el._selectTarget("two")).to.equal(false);
+    expect(await el._selectTarget("unauthorized")).to.equal(false);
+    const toAccount = el._selectTarget("user");
+    expect(await el._selectTarget("one")).to.equal(false);
+    expect(await toAccount).to.equal(true);
+    expect(el.workspace.shadowRoot.activeElement.id).to.equal("editor-heading");
+    expect(
+      el.shadowRoot
+        .querySelector(".scope-picker")
+        .shadowRoot.querySelector("input")
+        .getAttribute("aria-expanded"),
+    ).to.equal("false");
+    await waitUntil(() => el.workspace._sourceLoaded);
+    expect(el.workspace._readDrafts().css).to.equal("");
+    expect(el.dirty).to.equal(false);
+    expect(el.workspace._previewElement).to.equal("accent-card");
+    el.shadowRoot.querySelector(".scope-picker")._select({ value: "site" });
+    await waitUntil(() => el.shadowRoot.querySelector(".target-dialog")?.open);
+    expect(document.querySelector("haxcms-admin-confirm")).to.equal(null);
+  });
+
+  it("confirms before copying account code into a clean site draft", async () => {
+    const el = await openAccount(siteClient());
+    await waitUntil(() => el._sites.length);
+    expect(await el._selectTarget("one")).to.equal(true);
+    const copyButton = el.workspace.querySelector(".scope-options button");
+    await waitUntil(() => !copyButton.disabled);
+    const prompt = () =>
+      document.querySelector("haxcms-admin-confirm")?.shadowRoot;
+    copyButton.click();
+    await waitUntil(() => prompt()?.querySelector("dialog")?.open);
+    expect(prompt().querySelector("h3").textContent).to.equal(
+      "Replace the JavaScript draft?",
+    );
+    expect(prompt().querySelector("p").textContent).to.include(
+      "saved account-wide code",
+    );
+    expect(el.workspace._readDrafts().javascript).to.equal("");
+    prompt().querySelector(".cancel").click();
+    await waitUntil(() => !copyButton.disabled);
+    expect(el.workspace._readDrafts().javascript).to.equal("");
+    expect(el.dirty).to.equal(false);
+
+    copyButton.click();
+    await waitUntil(() => prompt()?.querySelector("dialog")?.open);
+    prompt().querySelector(".ok").click();
+    await waitUntil(() => !copyButton.disabled);
+    expect(el.workspace._readDrafts().javascript).to.equal("const common = 1;");
+    expect(el.workspace._savedDrafts.javascript).to.equal("");
+  });
+
+  it("re-enables both target dropdowns after canceling a site replacement", async () => {
+    const el = await openAccount(siteClient());
+    await waitUntil(() => el._sites.length);
+    expect(await el._selectTarget("one")).to.equal(true);
+    const replacement = el.workspace.querySelector(
+      ".scope-options button:last-child",
+    );
+    const dialog = el.shadowRoot.querySelector(".override-dialog");
+    const pickers = Array.from(
+      el.shadowRoot.querySelectorAll(".scope-picker, .site-picker"),
+    );
+    await waitUntil(() => !replacement.disabled);
+    for (const cancel of [
+      () => dialog.querySelector("button[autofocus]").click(),
+      () => dialog.dispatchEvent(new Event("cancel", { cancelable: true })),
+    ]) {
+      replacement.click();
+      await waitUntil(() => dialog.open);
+      expect(pickers.map((picker) => picker.disabled)).to.deep.equal([
+        true,
+        true,
+      ]);
+      cancel();
+      await el.updateComplete;
+      expect(dialog.open).to.equal(false);
+      expect(pickers.map((picker) => picker.disabled)).to.deep.equal([
+        false,
+        false,
+      ]);
+      expect(el.dirty).to.equal(false);
+    }
+  });
+
+  it("saves both dirty languages before switching and retains a partial save on failure", async () => {
+    const client = siteClient();
+    const saves = [];
+    let failCSS = true;
+    client.save = async ({ language }) => {
+      saves.push(language);
+      if (failCSS && language === "css") throw new Error("Site access denied");
+      return { revision: { id: "saved" } };
+    };
+    const el = await openAccount(client);
+    await waitUntil(() => el.workspace._sourceLoaded && el._sites.length);
+    const workspace = el.workspace;
+    await workspace._replaceDraft("javascript", "const draft = 1;");
+    await workspace._replaceDraft("css", "p { color: green; }");
+    let switching = el._selectTarget(null);
+    await answerSwitch("save");
+    expect(await switching).to.equal(false);
+    expect(el.shadowRoot.querySelector(".target-dialog")).to.equal(null);
+    expect(el.workspace).to.equal(workspace);
+    expect(saves).to.deep.equal(["javascript", "css"]);
+    expect(workspace.hasUnsavedChanges("javascript")).to.equal(false);
+    expect(workspace.hasUnsavedChanges("css")).to.equal(true);
+    failCSS = false;
+    switching = el._selectTarget(null);
+    await answerSwitch("save");
+    expect(await switching).to.equal(true);
+    expect(saves).to.deep.equal(["javascript", "css", "css"]);
+    await waitUntil(() => !el._sitesLoading);
+    const chooser = el.shadowRoot.querySelector(".target-dialog");
+    chooser.querySelector(".site-picker")._select({ value: "one" });
+    await el.updateComplete;
+    chooser.querySelector(".target-continue").click();
+    await waitUntil(() => el.workspace?.dataset.target === "one");
+    expect(el.shadowRoot.querySelector(".site-picker").value).to.equal("one");
+  });
+
+  it("does not switch on invalid code, canceled authentication or newer typing", async () => {
+    const client = siteClient();
+    let authorized = false;
+    let finishSave;
+    client.hasAuthorization = () => authorized;
+    client.save = () =>
+      new Promise((resolve) => {
+        finishSave = resolve;
+      });
+    const el = await openAccount(client);
+    await waitUntil(() => el.workspace._sourceLoaded && el._sites.length);
+    const workspace = el.workspace;
+    await workspace._replaceDraft("javascript", "const =");
+    let switching = el._selectTarget("one");
+    await answerSwitch("save");
+    expect(await switching).to.equal(false);
+    expect(el.workspace).to.equal(workspace);
+    expect(workspace._readDrafts().javascript).to.equal("const =");
+    await workspace._replaceDraft("javascript", "const earlier = 1;");
+    switching = el._selectTarget("one");
+    await answerSwitch("save");
+    const auth = el.shadowRoot.querySelector("authentication-prompt");
+    await waitUntil(() => auth.shadowRoot.querySelector("dialog")?.open);
+    auth.shadowRoot.querySelector(".close-button").click();
+    expect(await switching).to.equal(false);
+    expect(workspace._readDrafts().javascript).to.equal("const earlier = 1;");
+    authorized = true;
+    switching = el._selectTarget("one");
+    await answerSwitch("save");
+    await waitUntil(() => !!finishSave);
+    expect(await el._selectTarget("two")).to.equal(false);
+    await workspace._replaceDraft("javascript", "const newer = 2;");
+    finishSave({ revision: { id: "saved" } });
+    expect(await switching).to.equal(false);
+    expect(el.workspace).to.equal(workspace);
+    expect(workspace._savedDrafts.javascript).to.equal("const earlier = 1;");
+    expect(workspace._readDrafts().javascript).to.equal("const newer = 2;");
+    expect(el.dirty).to.equal(true);
   });
 });
 
@@ -602,7 +810,7 @@ describe("site inheritance history restoration", () => {
         return { revision: { id: "new-inherit-revision" } };
       },
     });
-    const el = await fixture(html`<custom-code .api=${client}></custom-code>`);
+    const el = await openAccount(client);
     await waitUntil(
       () => el.workspace && el.workspace._sourceLoaded && el._sites.length,
     );
@@ -624,7 +832,7 @@ describe("site inheritance history restoration", () => {
 
 describe("HAX component preview and site action placement", () => {
   it("initializes the real HAX preview components inside the isolated sample", async () => {
-    const el = await fixture(html`<custom-code .api=${api()}></custom-code>`);
+    const el = await openAccount(api());
     await waitUntil(
       () => el.workspace && el.workspace._previewReady,
       "HAX component preview becomes ready",
@@ -658,7 +866,7 @@ describe("HAX component preview and site action placement", () => {
         account: { javascript: "", css: "" },
       }),
     });
-    const el = await fixture(html`<custom-code .api=${client}></custom-code>`);
+    const el = await openAccount(client);
     await waitUntil(
       () => el.workspace && el.workspace._sourceLoaded && el._sites.length,
     );
@@ -791,7 +999,7 @@ describe("preview resize notifications", () => {
   });
 
   it("keeps layout notices inside the preview without marking valid code as a runtime failure", async () => {
-    const el = await fixture(html`<custom-code .api=${api()}></custom-code>`);
+    const el = await openAccount(api());
     await waitUntil(() => el.workspace && el.workspace._previewReady);
     const workspace = el.workspace;
     const frame = workspace.shadowRoot.querySelector("iframe");
@@ -822,7 +1030,7 @@ describe("HAX preview element selector", () => {
     client.save = async () => {
       saves++;
     };
-    const el = await fixture(html`<custom-code .api=${client}></custom-code>`);
+    const el = await openAccount(client);
     await waitUntil(
       () => el.workspace && el.workspace._previewReady,
       "Sample gallery initializes",
@@ -898,7 +1106,7 @@ describe("HAX preview element selector", () => {
   });
   it("plays the embedded video inside the isolated preview", async function () {
     this.timeout(20000);
-    const el = await fixture(html`<custom-code .api=${api()}></custom-code>`);
+    const el = await openAccount(api());
     await waitUntil(
       () => el.workspace && el.workspace._previewReady,
       "Preview initializes",
@@ -939,7 +1147,7 @@ describe("HAX preview element selector", () => {
   });
   it("loads component icons as offline SVG images in the opaque preview", async function () {
     this.timeout(20000);
-    const el = await fixture(html`<custom-code .api=${api()}></custom-code>`);
+    const el = await openAccount(api());
     await waitUntil(
       () => el.workspace && el.workspace._previewReady,
       "Preview initializes",

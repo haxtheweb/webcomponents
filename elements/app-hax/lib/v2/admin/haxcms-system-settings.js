@@ -495,6 +495,11 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
 
   connectedCallback() {
     super.connectedCallback();
+    this._onModalWillCloseBound ||= this._onModalWillClose.bind(this);
+    globalThis.addEventListener(
+      "simple-modal-will-close",
+      this._onModalWillCloseBound,
+    );
     this._loadPanelData(this.activePanel);
     // the rail shows how many status checks need attention on every panel
     this._loadStatusData();
@@ -512,6 +517,10 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
   }
 
   disconnectedCallback() {
+    globalThis.removeEventListener(
+      "simple-modal-will-close",
+      this._onModalWillCloseBound,
+    );
     if (this.__resizeObserver) {
       this.__resizeObserver.disconnect();
       this.__resizeObserver = null;
@@ -671,6 +680,9 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
           position: absolute;
           top: 3px;
           right: 6px;
+        }
+        .main:has(custom-code) {
+          position: relative;
         }
         .body {
           padding: var(--ddd-spacing-4, 16px) var(--ddd-spacing-5, 20px)
@@ -1774,6 +1786,8 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
   setActivePanelFromRoute(panelKey = "status") {
     const normalized = this._normalizePanelKey(panelKey);
     if (normalized !== this.activePanel) {
+      if (normalized === "custom-code")
+        this.__panelBeforeCustomCode = this.activePanel;
       this._resetPanelView();
     }
     this.activePanel = normalized;
@@ -1824,6 +1838,8 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
       return;
     }
     if (normalized !== this.activePanel) {
+      if (normalized === "custom-code")
+        this.__panelBeforeCustomCode = this.activePanel;
       this._resetPanelView();
     }
     this.activePanel = normalized;
@@ -3737,8 +3753,7 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
     if (!panel || panel.disabled || panelKey === this.activePanel) {
       return;
     }
-    const code = this.shadowRoot.querySelector("custom-code");
-    if (code && code.saving) return;
+    if (!this._canLeaveCustomCode()) return;
     if (this._isPanelDirty(this.activePanel)) {
       this._pendingPanel = panelKey;
       return;
@@ -3753,13 +3768,27 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
     this._pendingPanel = "";
   }
 
+  _canLeaveCustomCode() {
+    const code = this.shadowRoot.querySelector("custom-code");
+    return (
+      !code ||
+      code.cancelPopupsForNavigation() ||
+      (!code.saving && !code.targetSwitchPending)
+    );
+  }
+
   /**
    * True while the open panel has unsaved changes, so whoever would close
    * or replace this dialog asks first (the dashboard bar does while the
    * dialog is docked below it). Same contract as haxcms-site-admin.
    */
   get needsLeaveCheck() {
-    return this._isPanelDirty(this.activePanel);
+    const code =
+      this.shadowRoot && this.shadowRoot.querySelector("custom-code");
+    return (
+      !!(code && code.targetSwitchPending) ||
+      this._isPanelDirty(this.activePanel)
+    );
   }
 
   /**
@@ -3768,8 +3797,7 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
    * prompt (Stay cancels). Returns true when it ran right away.
    */
   requestLeave(proceed) {
-    const code = this.shadowRoot.querySelector("custom-code");
-    if (code && code.saving) return false;
+    if (!this._canLeaveCustomCode()) return false;
     if (!this.needsLeaveCheck) {
       if (typeof proceed === "function") {
         proceed();
@@ -3781,6 +3809,34 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
     // "leave this dialog" rather than "open another panel"
     this._pendingPanel = this.activePanel;
     return false;
+  }
+
+  // Match Site Settings: the modal X uses the existing save/discard/stay
+  // prompt. Ignore nested modals that do not contain this settings shell.
+  _onModalWillClose(event) {
+    if (
+      !this.isConnected ||
+      !event.target ||
+      event.target.localName !== "simple-modal" ||
+      !event.target.contains(this)
+    )
+      return;
+    if (this.__allowNextClose) {
+      this.__allowNextClose = false;
+      return;
+    }
+    if (!this.needsLeaveCheck) return;
+    event.preventDefault();
+    this.requestLeave(() => {
+      this.__allowNextClose = true;
+      globalThis.dispatchEvent(
+        new CustomEvent("simple-modal-hide", {
+          bubbles: true,
+          cancelable: true,
+          detail: {},
+        }),
+      );
+    });
   }
 
   _closeLeavePrompt() {
@@ -5324,9 +5380,27 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
     return html`<custom-code
       external-actions
       .api=${this._customCodeAPI()}
+      .navigationPending=${!!this._pendingPanel}
+      @custom-code-cancel=${this._cancelCustomCodeSelection}
       @custom-code-state=${() => this.requestUpdate()}
       @custom-code-focus-action=${this._focusCustomCodeAction}
     ></custom-code>`;
+  }
+
+  async _cancelCustomCodeSelection() {
+    if (this.activePanel !== "custom-code") return;
+    const returnPanel = this.__panelBeforeCustomCode || "status";
+    this._openPanel(returnPanel);
+    this.__panelBeforeCustomCode = "";
+    await this.updateComplete;
+    // SimpleModal schedules its own focus when the panel updates its title.
+    await new Promise((resolve) => globalThis.setTimeout(resolve, 0));
+    if (!this.isConnected || this.activePanel !== returnPanel) return;
+    const item = Array.from(
+      this.shadowRoot.querySelectorAll("button.rail-item"),
+    ).find((button) => button.title === this.t.customCodePanel);
+    if (item && item.getClientRects().length) item.focus();
+    else this.shadowRoot.querySelector(".rail-collapse").focus();
   }
 
   _renderIntegrationsPanel() {

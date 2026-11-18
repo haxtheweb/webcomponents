@@ -21,6 +21,7 @@ import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
  *
  *   if (await adminConfirm({ title, message, confirmLabel, danger: true })) …
  *   const name = await adminPrompt({ title, label, value });
+ *   const choice = await adminSaveDiscardStay({ title, message, saveLabel, discardLabel, stayLabel });
  *
  * adminConfirm resolves true or false. adminPrompt resolves the trimmed text,
  * or null when cancelled (an empty answer is "" unless `required`, which
@@ -106,6 +107,13 @@ export class HAXCMSAdminConfirm extends I18NMixin(LitElement) {
         dialog::backdrop {
           background-color: rgba(0, 3, 33, 0.32);
         }
+        :host([panel-scoped]) dialog {
+          position: static;
+          grid-area: 1 / 1;
+          z-index: 1;
+          width: min(460px, 100%);
+          max-height: 100%;
+        }
         h3 {
           margin: 0;
           font-size: var(--hax-ui-admin-font-size);
@@ -158,7 +166,9 @@ export class HAXCMSAdminConfirm extends I18NMixin(LitElement) {
           this._finish(false);
           return;
         }
-        dialog.showModal();
+        if (!this.isConnected || !this._resolve) return;
+        if (this.hasAttribute("panel-scoped")) dialog.show();
+        else dialog.showModal();
         const first =
           this.mode === "prompt"
             ? this.shadowRoot.querySelector("input")
@@ -194,7 +204,7 @@ export class HAXCMSAdminConfirm extends I18NMixin(LitElement) {
       if (this.mode === "prompt") {
         resolve(accepted ? this.value.trim() : null);
       } else {
-        resolve(!!accepted);
+        resolve(this.mode === "leave" ? accepted || "stay" : !!accepted);
       }
     }
     this.dispatchEvent(
@@ -216,7 +226,7 @@ export class HAXCMSAdminConfirm extends I18NMixin(LitElement) {
     if (!this._canConfirm()) {
       return;
     }
-    this._finish(true);
+    this._finish(this.mode === "leave" ? "save" : true);
   }
 
   _cancel(e) {
@@ -242,6 +252,12 @@ export class HAXCMSAdminConfirm extends I18NMixin(LitElement) {
         aria-labelledby="title"
         aria-describedby="${this.message ? "message" : nothing}"
         @cancel="${this._cancel}"
+        @keydown=${(event) => {
+          if (!this.hasAttribute("panel-scoped") || event.key !== "Escape")
+            return;
+          event.stopPropagation();
+          this._cancel(event);
+        }}
       >
         <form method="dialog" @submit="${this._confirm}">
           <h3 id="title">${this.title}</h3>
@@ -274,12 +290,31 @@ export class HAXCMSAdminConfirm extends I18NMixin(LitElement) {
               class="hax-ui-btn ghost cancel"
               @click="${this._cancel}"
             >
-              <simple-icon-lite
-                icon="${HaxUiAdminIcons.close}"
-                aria-hidden="true"
-              ></simple-icon-lite>
+              ${
+                this.mode === "leave"
+                  ? nothing
+                  : html`<simple-icon-lite
+                      icon="${HaxUiAdminIcons.close}"
+                      aria-hidden="true"
+                    ></simple-icon-lite>`
+              }
               ${cancelLabel}
             </button>
+            ${
+              this.mode === "leave"
+                ? html`<button
+                    type="button"
+                    class="hax-ui-btn danger discard-leave"
+                    @click=${() => this._finish("discard")}
+                  >
+                    <simple-icon-lite
+                      icon=${HaxUiAdminIcons.delete}
+                      aria-hidden="true"
+                    ></simple-icon-lite>
+                    ${this.discardLabel}
+                  </button>`
+                : nothing
+            }
             <button
               type="submit"
               class="hax-ui-btn ${this.danger ? "danger-fill" : "primary"} ok"
@@ -309,14 +344,22 @@ function _open(options, mode) {
   el.confirmLabel = opts.confirmLabel || "";
   el.cancelLabel = opts.cancelLabel || "";
   el.danger = !!opts.danger;
+  if (mode === "leave") el.discardLabel = opts.discardLabel;
   if (mode === "prompt") {
     el.label = opts.label || "";
     el.value = typeof opts.value === "string" ? opts.value : "";
     el.placeholder = opts.placeholder || "";
     el.required = !!opts.required;
   }
-  globalThis.document.body.appendChild(el);
-  return el.ask();
+  const container = opts.container || globalThis.document.body;
+  el.toggleAttribute("panel-scoped", !!opts.container);
+  container.appendChild(el);
+  const answer = el.ask();
+  if (!opts.signal) return answer;
+  const cancel = () => el._cancel();
+  if (opts.signal.aborted) cancel();
+  else opts.signal.addEventListener("abort", cancel, { once: true });
+  return answer.finally(() => opts.signal.removeEventListener("abort", cancel));
 }
 
 /**
@@ -336,4 +379,28 @@ export function adminConfirm(options) {
  */
 export function adminPrompt(options) {
   return _open(options, "prompt");
+}
+
+/** Ask how to handle unsaved changes before continuing. */
+export function adminSaveDiscardStay({
+  title,
+  message,
+  saveLabel,
+  discardLabel,
+  stayLabel,
+  signal,
+  container,
+}) {
+  return _open(
+    {
+      title,
+      message,
+      confirmLabel: saveLabel,
+      discardLabel,
+      cancelLabel: stayLabel,
+      signal,
+      container,
+    },
+    "leave",
+  );
 }
