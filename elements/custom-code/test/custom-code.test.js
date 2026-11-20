@@ -132,6 +132,36 @@ describe("HAX custom-code integration", () => {
     expect(requests).to.deep.equal([{ language: "javascript", code }]);
   });
 
+  it("saves dirty JavaScript and CSS together from the footer", async () => {
+    const requests = [];
+    const client = api();
+    client.save = async (snapshot) => {
+      requests.push(snapshot);
+      return { revision: { id: "saved" } };
+    };
+    const el = await openAccount(client);
+    await waitUntil(() => el.workspace?._sourceLoaded);
+    const workspace = el.workspace;
+    const button = el.shadowRoot.querySelector(".save-button");
+    const css = "body { color: blue; }";
+    const javascript = "const savedTogether = true;";
+    await workspace._replaceDraft("css", css);
+    await el.updateComplete;
+    expect(el.selectedLanguage).to.equal("javascript");
+    expect(button.disabled).to.equal(false);
+    await workspace._replaceDraft("javascript", javascript);
+    button.click();
+    await waitUntil(() => !el.saving && !el.dirty);
+    expect(requests).to.deep.equal([
+      { language: "javascript", code: javascript },
+      { language: "css", code: css },
+    ]);
+    expect(el.shadowRoot.querySelector(".draft-status").textContent).to.include(
+      "JavaScript and CSS saved.",
+    );
+    expect(button.disabled).to.equal(true);
+  });
+
   it("saves valid CSS independently of invalid JavaScript", async () => {
     const requests = [];
     const client = api();
@@ -146,9 +176,12 @@ describe("HAX custom-code integration", () => {
     await el.workspace._replaceDraft("css", code);
     el.workspace._setLanguage("css");
     await el.updateComplete;
-    expect(el.shadowRoot.querySelector(".save-button").disabled).to.equal(
-      false,
+    expect(el.shadowRoot.querySelector(".save-button").disabled).to.equal(true);
+    expect(el.shadowRoot.querySelector(".draft-status").textContent).to.include(
+      "Fix the JavaScript errors before saving.",
     );
+    expect(await el.saveAll()).to.equal(false);
+    expect(requests).to.deep.equal([]);
     expect(await el.save("css")).to.equal(true);
     expect(await el.save("javascript")).to.equal(false);
     expect(requests).to.deep.equal([{ language: "css", code }]);
@@ -486,11 +519,97 @@ describe("custom-code scope selection", () => {
         javascript: "",
         css: "",
         overrides: { javascript: false, css: false },
-        account: { javascript: "const common = 1;", css: "" },
+        account: {
+          javascript: "const common = 1;",
+          css: "body { --inherited-preview: 1; }",
+        },
       }),
     });
     return client;
   }
+
+  it("shows the sample for account-wide edits and the homepage for one site", async () => {
+    const client = siteClient();
+    const previewUrl = (name) =>
+      new URL(`../preview/preview.html?site=${name}`, import.meta.url).href;
+    client.sites = async () => ({
+      sites: sites.map((site) => ({
+        ...site,
+        url: `/_sites/${site.name}/`,
+        previewUrl: previewUrl(site.name),
+      })),
+      operations: {},
+    });
+    const el = await openAccount(client);
+    const preview = el.workspace.shadowRoot;
+    await waitUntil(() => el._sites.length);
+    await el.workspace.updateComplete;
+    expect(
+      preview.querySelector(".preview-frame").getAttribute("sandbox"),
+    ).to.equal("allow-scripts");
+    expect(preview.querySelector(".preview-site-picker")).to.equal(null);
+    expect(preview.querySelector(".preview-mode")).to.equal(null);
+    expect(preview.querySelector(".saved-preview-frame")).to.equal(null);
+    expect(await el._selectTarget("one")).to.equal(true);
+    await el.workspace.updateComplete;
+    expect(
+      el.workspace.shadowRoot
+        .querySelector(".saved-preview-frame")
+        .getAttribute("src"),
+    ).to.equal(previewUrl("one"));
+  });
+
+  it("suggests scoped CSS selectors without blocking a valid save", async () => {
+    const client = siteClient();
+    const listSites = client.sites;
+    client.sites = async () => {
+      const result = await listSites();
+      return {
+        ...result,
+        sites: result.sites.map((site) => ({ ...site, theme: "clean-one" })),
+      };
+    };
+    const el = await openAccount(client);
+    await waitUntil(() => el.workspace._sourceLoaded && el._sites.length);
+    const css =
+      "/* h1 { color: red; } */ p, .title { color: red; } @media (min-width: 50px) { a { color: blue; } } .card { & h2 { color: green; } }";
+    for (const expected of [
+      ".my-section p",
+      "clean-one.haxcms-theme-element p",
+    ]) {
+      const workspace = el.workspace;
+      workspace._setLanguage("css");
+      await workspace._replaceDraft("css", css);
+      await waitUntil(
+        () =>
+          !workspace.shadowRoot.querySelector(".css-selector-advice").hidden,
+      );
+      const advice = workspace.shadowRoot.querySelector(".css-selector-advice");
+      expect(advice.getBoundingClientRect().bottom).to.be.at.most(
+        workspace.shadowRoot.querySelector(".editor").getBoundingClientRect()
+          .top,
+      );
+      expect(
+        [...advice.querySelectorAll("code")].map((node) => node.textContent),
+      ).to.deep.equal(["p, a", expected]);
+      expect(el.shadowRoot.querySelector(".save-button").disabled).to.equal(
+        false,
+      );
+      workspace._setLanguage("javascript");
+      await workspace.updateComplete;
+      expect(advice.hidden).to.equal(true);
+      workspace._setLanguage("css");
+      await workspace._replaceDraft("css", ".my-section p { color: red; }");
+      expect(workspace.validateDraft("css")).to.equal(true);
+      await workspace.updateComplete;
+      expect(advice.hidden).to.equal(true);
+      await workspace.discardDraft("css");
+      if (expected === ".my-section p") {
+        expect(await el._selectTarget("one")).to.equal(true);
+        await waitUntil(() => el.workspace._sourceLoaded);
+      }
+    }
+  });
 
   it("loads an inert account workspace while requiring an explicit scope and site", async () => {
     const client = siteClient();
@@ -655,6 +774,11 @@ describe("custom-code scope selection", () => {
     expect(await el._selectTarget("one")).to.equal(true);
     const copyButton = el.workspace.querySelector(".scope-options button");
     await waitUntil(() => !copyButton.disabled);
+    const editor = el.workspace.querySelector(
+      'code-editor[language="javascript"]',
+    );
+    expect(editor.value).to.equal("");
+    expect(editor.readOnly).to.equal(false);
     const prompt = () =>
       document.querySelector("haxcms-admin-confirm")?.shadowRoot;
     copyButton.click();
@@ -665,6 +789,13 @@ describe("custom-code scope selection", () => {
     expect(prompt().querySelector("p").textContent).to.include(
       "saved account-wide code",
     );
+    expect(prompt().querySelector("dialog.leave")).to.exist;
+    expect(prompt().querySelector(".acts simple-icon-lite")).to.equal(null);
+    expect(
+      Array.from(prompt().querySelectorAll(".acts button"), (button) =>
+        button.textContent.trim(),
+      ),
+    ).to.deep.equal(["Cancel", "Copy account code"]);
     expect(el.workspace._readDrafts().javascript).to.equal("");
     prompt().querySelector(".cancel").click();
     await waitUntil(() => !copyButton.disabled);
@@ -683,33 +814,105 @@ describe("custom-code scope selection", () => {
     const el = await openAccount(siteClient());
     await waitUntil(() => el._sites.length);
     expect(await el._selectTarget("one")).to.equal(true);
-    const replacement = el.workspace.querySelector(
-      ".scope-options button:last-child",
-    );
-    const dialog = el.shadowRoot.querySelector(".override-dialog");
+    await waitUntil(() => el.workspace._sourceLoaded);
+    const code = "const canceledSiteDraft = true;";
+    await el.workspace._replaceDraft("javascript", code);
+    const dialog = () =>
+      document
+        .querySelector("haxcms-admin-confirm")
+        ?.shadowRoot.querySelector("dialog");
     const pickers = Array.from(
       el.shadowRoot.querySelectorAll(".scope-picker, .site-picker"),
     );
-    await waitUntil(() => !replacement.disabled);
     for (const cancel of [
-      () => dialog.querySelector("button[autofocus]").click(),
-      () => dialog.dispatchEvent(new Event("cancel", { cancelable: true })),
+      () => dialog().querySelector(".cancel").click(),
+      () => dialog().dispatchEvent(new Event("cancel", { cancelable: true })),
     ]) {
-      replacement.click();
-      await waitUntil(() => dialog.open);
+      const save = el.save("javascript");
+      await waitUntil(() => dialog()?.open);
+      expect(dialog().classList.contains("leave")).to.equal(true);
+      expect(dialog().querySelector(".acts simple-icon-lite")).to.equal(null);
+      expect(
+        Array.from(dialog().querySelectorAll(".acts button"), (button) =>
+          button.textContent.trim(),
+        ),
+      ).to.deep.equal(["Cancel", "Save"]);
       expect(pickers.map((picker) => picker.disabled)).to.deep.equal([
         true,
         true,
       ]);
       cancel();
-      await el.updateComplete;
-      expect(dialog.open).to.equal(false);
-      expect(pickers.map((picker) => picker.disabled)).to.deep.equal([
-        false,
-        false,
-      ]);
-      expect(el.dirty).to.equal(false);
+      expect(await save).to.equal(false);
+      await waitUntil(() => pickers.every((picker) => !picker.disabled));
+      expect(dialog()).to.equal(undefined);
+      expect(el.workspace._readDrafts().javascript).to.equal(code);
+      expect(el.dirty).to.equal(true);
     }
+  });
+
+  it("previews a site replacement as soon as its draft changes", async () => {
+    const client = siteClient();
+    const forSite = client.forSite;
+    const saves = [];
+    client.forSite = (site) => ({
+      ...forSite(site),
+      save: async (snapshot) => {
+        saves.push(snapshot);
+        return { revision: { id: "replacement" } };
+      },
+    });
+    const el = await openAccount(client);
+    await waitUntil(() => el._sites.length);
+    expect(await el._selectTarget("one")).to.equal(true);
+    const workspace = el.workspace;
+    await waitUntil(() => workspace.canSavePreview);
+    const account = workspace.sourceData.account;
+    const css = "body { --site-preview: 1; }";
+    const javascript = "const siteOnly = 1;";
+    const dialog = () =>
+      document
+        .querySelector("haxcms-admin-confirm")
+        ?.shadowRoot.querySelector("dialog");
+    for (const [language, otherLanguage, code] of [
+      ["javascript", "css", javascript],
+      ["css", "javascript", css],
+    ]) {
+      workspace._setLanguage(language);
+      expect(workspace._readDrafts()[language]).to.equal("");
+      expect(workspace._previewDocument).to.include(account[language]);
+      await workspace._replaceDraft(language, code);
+      await waitUntil(() => workspace.canSavePreview);
+      expect(workspace._previewDocument).to.include(code);
+      expect(workspace._previewDocument).not.to.include(account[language]);
+      expect(workspace._previewDocument).to.include(account[otherLanguage]);
+      expect(el.shadowRoot.querySelector(".scope-note").textContent).to.include(
+        "Save to replace the account-wide code for this site.",
+      );
+      expect(saves).to.deep.equal([]);
+      if (language === "javascript") {
+        await workspace.discardDraft(language);
+        await waitUntil(() => workspace.canSavePreview);
+        expect(workspace._previewDocument).to.include(account[language]);
+      }
+    }
+
+    await workspace._replaceDraft("javascript", javascript);
+    const save = el.saveAll();
+    await waitUntil(() => dialog()?.open);
+    expect(dialog().querySelector("#message").textContent.trim()).to.equal(
+      "Saving replaces the account-wide code for this site.",
+    );
+    dialog().querySelector(".ok").click();
+    expect(await save).to.equal(true);
+    expect(saves).to.deep.equal([
+      { language: "javascript", code: javascript },
+      { language: "css", code: css },
+    ]);
+    expect(workspace.sourceData.overrides).to.deep.equal({
+      javascript: true,
+      css: true,
+    });
+    expect(workspace._previewDocument).not.to.include(account.css);
   });
 
   it("saves both dirty languages before switching and retains a partial save on failure", async () => {
@@ -746,6 +949,42 @@ describe("custom-code scope selection", () => {
     chooser.querySelector(".target-continue").click();
     await waitUntil(() => el.workspace?.dataset.target === "one");
     expect(el.shadowRoot.querySelector(".site-picker").value).to.equal("one");
+  });
+
+  it("confirms a site replacement once when saving before a target switch", async () => {
+    const client = siteClient();
+    const forSite = client.forSite;
+    const saves = [];
+    client.forSite = (site) => ({
+      ...forSite(site),
+      save: async (snapshot) => {
+        saves.push(snapshot);
+        return { revision: { id: "saved" } };
+      },
+    });
+    const el = await openAccount(client);
+    await waitUntil(() => el._sites.length);
+    expect(await el._selectTarget("one")).to.equal(true);
+    await waitUntil(() => el.workspace._sourceLoaded);
+    const css = "body { color: blue; }";
+    await el.workspace._replaceDraft("css", css);
+    const switchTarget = el._selectTarget("user");
+    await waitUntil(
+      () =>
+        document
+          .querySelector("haxcms-admin-confirm")
+          ?.shadowRoot.querySelector("dialog")?.open,
+    );
+    expect(
+      document
+        .querySelector("haxcms-admin-confirm")
+        .shadowRoot.querySelector("#message")
+        .textContent.trim(),
+    ).to.equal("Saving replaces the account-wide code for this site.");
+    await answerSwitch("save");
+    expect(await switchTarget).to.equal(true);
+    expect(saves).to.deep.equal([{ language: "css", code: css }]);
+    expect(document.querySelector("haxcms-admin-confirm")).to.equal(null);
   });
 
   it("does not switch on invalid code, canceled authentication or newer typing", async () => {
@@ -851,7 +1090,7 @@ describe("HAX component preview and site action placement", () => {
     ).to.equal(null);
   });
 
-  it("shows separate bordered account-code buttons in the preview controls row", async () => {
+  it("shows Copy account code for either language in the preview controls row", async () => {
     const client = api();
     const site = { id: "one", name: "one", title: "One", key: "one" };
     client.sites = async () => ({ sites: [site], operations: {} });
@@ -873,58 +1112,30 @@ describe("HAX component preview and site action placement", () => {
     const accountButtons = el.workspace.querySelectorAll(
       ".scope-options button",
     );
-    expect(accountButtons.length).to.equal(2);
+    expect(accountButtons.length).to.equal(1);
     expect(
       Array.from(accountButtons).every((button) => button.disabled),
     ).to.equal(true);
     await el._selectTarget("one");
-    await waitUntil(() => el.workspace._sourceLoaded);
+    await waitUntil(() =>
+      el.workspace.querySelector(".scope-options button:enabled"),
+    );
     const options = el.workspace.querySelector(
       '.scope-options[slot="scope-actions"]',
     );
     expect(options).to.exist;
     expect(options.tagName).to.equal("DIV");
     const buttons = options.querySelectorAll("button");
-    expect(buttons.length).to.equal(2);
-    for (const button of buttons) {
-      expect(getComputedStyle(button).borderTopStyle).to.equal("solid");
-      expect(
-        parseFloat(getComputedStyle(button).borderTopWidth),
-      ).to.be.greaterThan(0);
-    }
-    expect(Array.from(buttons, (button) => button.disabled)).to.deep.equal([
-      false,
-      false,
-    ]);
-    const labels = Array.from(buttons, (button) => button.textContent.trim());
-    expect(labels).to.deep.equal([
-      "Copy account code",
-      "Create site replacement",
-    ]);
+    expect(buttons.length).to.equal(1);
+    const [button] = buttons;
+    expect(button.textContent.trim()).to.equal("Copy account code");
+    expect(button.disabled).to.equal(false);
+    expect(getComputedStyle(button).borderTopStyle).to.equal("solid");
     el.workspace.sourceData.overrides.css = true;
     el.workspace._setLanguage("css");
     await el.updateComplete;
-    expect(
-      Array.from(options.querySelectorAll("button"), (button) =>
-        button.textContent.trim(),
-      ),
-    ).to.deep.equal(labels);
-    expect(
-      Array.from(
-        options.querySelectorAll("button"),
-        (button) => button.disabled,
-      ),
-    ).to.deep.equal([false, false]);
-    el.workspace._setLanguage("javascript");
-    await el.updateComplete;
-    expect(
-      Array.from(
-        options.querySelectorAll("button"),
-        (button) => button.disabled,
-      ),
-    ).to.deep.equal([false, false]);
-    expect(options.textContent).to.include("Copy account code");
-    expect(options.textContent).not.to.include("Restore account-wide code");
+    expect(options.querySelector("button")).to.equal(button);
+    expect(button.disabled).to.equal(false);
     expect(el.shadowRoot.querySelector(".scope-note button")).to.equal(null);
     expect(
       el.workspace.shadowRoot.querySelector(

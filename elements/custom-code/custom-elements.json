@@ -674,6 +674,28 @@
             },
             {
               "kind": "method",
+              "name": "_previewUrl",
+              "parameters": [
+                {
+                  "name": "value"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "refreshSavedPreview"
+            },
+            {
+              "kind": "method",
+              "name": "_previewSources",
+              "parameters": [
+                {
+                  "name": "drafts"
+                }
+              ]
+            },
+            {
+              "kind": "method",
               "name": "_updatePreview"
             },
             {
@@ -741,6 +763,26 @@
             },
             {
               "kind": "field",
+              "name": "_showDraftPreview",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "_showDraftPreview"
+            },
+            {
+              "kind": "field",
+              "name": "_savedPreviewRevision",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "attribute": "_savedPreviewRevision"
+            },
+            {
+              "kind": "field",
               "name": "_previewPickerRegistry",
               "type": {
                 "text": "object"
@@ -763,7 +805,7 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ ...this.t, previewElement: \"Preview element\", previewAllElements: \"All sample elements\", previewLayoutNotice: \"Preview layout notice: some resize updates were deferred by the browser.\", }"
+              "default": "{ ...this.t, previewElement: \"Preview element\", showSampleElements: \"Show sample elements\", previewSaved: \"Show saved site\", openSavedSite: \"Open saved site\", savedPreviewTitle: \"Saved site preview\", savedPreviewDescription: \"Shows the saved homepage. Save to see your changes here.\", broadCSSWarning: \"Theme styles may override these selectors:\", siteSelectorAdvice: \"To target content in this theme, try\", sectionSelectorAdvice: \"Add a class to the section you want to style, then try\", checkSavedSite: \"Check the saved site to confirm the result.\", previewAllElements: \"All sample elements\", previewLayoutNotice: \"Preview layout notice: some resize updates were deferred by the browser.\", }"
             },
             {
               "kind": "field",
@@ -774,6 +816,16 @@
               },
               "default": "{}",
               "attribute": "_validationMessages"
+            },
+            {
+              "kind": "field",
+              "name": "_broadCSSSelectors",
+              "privacy": "public",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "attribute": "_broadCSSSelectors"
             },
             {
               "kind": "field",
@@ -909,6 +961,22 @@
               "fieldName": "_previewElement"
             },
             {
+              "name": "_showDraftPreview",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "_showDraftPreview"
+            },
+            {
+              "name": "_savedPreviewRevision",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "fieldName": "_savedPreviewRevision"
+            },
+            {
               "name": "_previewError",
               "fieldName": "_previewError"
             },
@@ -935,6 +1003,14 @@
               },
               "default": "{}",
               "fieldName": "_validationMessages"
+            },
+            {
+              "name": "_broadCSSSelectors",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "fieldName": "_broadCSSSelectors"
             },
             {
               "name": "selectedLanguage",
@@ -1108,10 +1184,6 @@
               "parameters": [
                 {
                   "name": "accept"
-                },
-                {
-                  "name": "restoreFocus",
-                  "default": "true"
                 }
               ]
             },
@@ -1127,32 +1199,10 @@
             },
             {
               "kind": "method",
-              "name": "_replacementPrompt",
+              "name": "_confirmTargetSwitch",
               "parameters": [
                 {
-                  "name": "language"
-                },
-                {
-                  "name": "saving",
-                  "default": "false"
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "cancelPopupsForNavigation",
-              "description": "Dismiss pre-save prompts before the settings shell runs its leave guard."
-            },
-            {
-              "kind": "method",
-              "name": "_finishReplacement",
-              "parameters": [
-                {
-                  "name": "action"
-                },
-                {
-                  "name": "restoreFocus",
-                  "default": "true"
+                  "name": "replacing"
                 }
               ]
             },
@@ -1231,11 +1281,35 @@
             {
               "kind": "method",
               "name": "saveAll",
-              "description": "Used by the system settings Save-and-leave action. New typing stays dirty."
+              "description": "Save both dirty languages. New typing stays dirty."
             },
             {
               "kind": "method",
-              "name": "_saveActiveLanguages"
+              "name": "_saveActiveLanguages",
+              "parameters": [
+                {
+                  "name": "replacementConfirmed",
+                  "default": "false"
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "_invalidDraftLanguage",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "_hasSiteReplacement",
+              "parameters": [
+                {
+                  "name": "workspace"
+                },
+                {
+                  "name": "languages",
+                  "default": "[\"javascript\", \"css\"]"
+                }
+              ]
             },
             {
               "kind": "method",
@@ -1243,6 +1317,10 @@
               "parameters": [
                 {
                   "name": "languages"
+                },
+                {
+                  "name": "replacementConfirmed",
+                  "default": "false"
                 }
               ]
             },
@@ -1414,16 +1492,6 @@
             },
             {
               "kind": "field",
-              "name": "_canSave",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "attribute": "_canSave"
-            },
-            {
-              "kind": "field",
               "name": "_historyOpen",
               "privacy": "public",
               "type": {
@@ -1511,7 +1579,7 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ ...this.t, save: \"Save\", discard: \"Discard\", history: \"History\", systemSettings: \"System Settings\", customCode: \"JS/CSS\", breadcrumb: \"Breadcrumb\", close: \"Close history\", saving: \"Saving…\", scope: \"Apply changes to\", allSites: \"All my sites\", oneSite: \"One site\", selectSite: \"Select a site\", site: \"Site\", chooseTarget: \"Choose where to apply JS/CSS\", continue: \"Continue\", loadingSites: \"Loading your sites…\", noSites: \"No authorized sites are available.\", sitesUnavailable: \"Unable to load your authorized sites.\", retrySites: \"Retry loading sites\", loadingEditor: \"Loading the code editor…\", editorUnavailable: \"Unable to load the code editor.\", switchTitle: \"Save changes before switching targets.\", switchBody: \"Save or discard your changes to the current target before switching.\", stay: \"Stay\", inherited: \"This language currently uses your account-wide code.\", replacing: \"This language replaces your account-wide code for this site.\", createReplacement: \"Create site replacement\", siteCodeOptions: \"Site code options\", copyAccount: \"Copy account code\", copyAccountTitle: \"Replace the {language} draft?\", copyAccountWarning: \"This replaces the current draft with your saved account-wide code. Changes are saved only when you choose Save.\", overrideTitle: \"Replace account-wide code for this site?\", overrideWarning: \"Saving a replacement stops this site from using account-wide code for this language, including future updates.\", emptyWarning: \"Starting empty clears this draft. Save to apply the replacement.\", saveReplacement: \"Save site replacement\", startEmpty: \"Start with an empty draft\", cancel: \"Cancel\", }"
+              "default": "{ ...this.t, save: \"Save\", fixDraft: \"Fix the {language} errors before saving.\", bothLanguagesSaved: \"JavaScript and CSS saved.\", discard: \"Discard\", history: \"History\", systemSettings: \"System Settings\", customCode: \"JS/CSS\", breadcrumb: \"Breadcrumb\", close: \"Close history\", saving: \"Saving…\", scope: \"Apply changes to\", allSites: \"All my sites\", oneSite: \"One site\", selectSite: \"Select a site\", site: \"Site\", chooseTarget: \"Choose where to apply JS/CSS\", continue: \"Continue\", loadingSites: \"Loading your sites…\", noSites: \"No authorized sites are available.\", sitesUnavailable: \"Unable to load your authorized sites.\", retrySites: \"Retry loading sites\", loadingEditor: \"Loading the code editor…\", editorUnavailable: \"Unable to load the code editor.\", switchTitle: \"Save changes to JS/CSS?\", switchBody: \"You have unsaved changes. Save them, or discard them and continue.\", stay: \"Stay\", discardAndContinue: \"Discard and continue\", saveAndContinue: \"Save and continue\", inherited: \"This language currently uses your account-wide code.\", replacing: \"This language replaces your account-wide code for this site.\", pendingReplacement: \"Save to replace the account-wide code for this site.\", siteCodeOptions: \"Site code options\", copyAccount: \"Copy account code\", copyAccountTitle: \"Replace the {language} draft?\", copyAccountWarning: \"This replaces the draft with saved account-wide code. Save to apply it to this site.\", replaceOnSave: \"Saving replaces the account-wide code for this site.\", cancel: \"Cancel\", }"
             },
             {
               "kind": "field",
@@ -1541,12 +1609,6 @@
               "name": "_editorReady",
               "privacy": "public",
               "attribute": "_editorReady"
-            },
-            {
-              "kind": "field",
-              "name": "_overrideLanguage",
-              "privacy": "public",
-              "attribute": "_overrideLanguage"
             }
           ],
           "events": [
@@ -1622,14 +1684,6 @@
               "fieldName": "_historyOpen"
             },
             {
-              "name": "_canSave",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "_canSave"
-            },
-            {
               "name": "_revision",
               "fieldName": "_revision"
             },
@@ -1692,10 +1746,6 @@
             {
               "name": "_editorReady",
               "fieldName": "_editorReady"
-            },
-            {
-              "name": "_overrideLanguage",
-              "fieldName": "_overrideLanguage"
             }
           ],
           "mixins": [
@@ -1710,10 +1760,6 @@
           },
           "tagName": "custom-code",
           "customElement": true
-        },
-        {
-          "kind": "variable",
-          "name": "language"
         }
       ],
       "exports": [
@@ -1741,7 +1787,7 @@
         {
           "kind": "variable",
           "name": "authenticationStyles",
-          "default": "css` :host { display: block; color-scheme: var(--hax-ui-color-scheme, inherit); font-size: var(--hax-ui-admin-font-size); font-family: var(--hax-ui-admin-font-family); color: var(--hax-ui-text); } *, *::before, *::after { box-sizing: border-box; } .overlay:not([open]) { display: none; } .overlay { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; color: inherit; position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: var(--ddd-spacing-4); background: color-mix(in srgb, var(--ddd-theme-default-potentialMidnight) 65%, transparent); } .authentication-prompt { width: min(420px, 100%); max-height: calc(100dvh - var(--ddd-spacing-8)); overflow-y: auto; overflow-x: hidden; border-radius: var(--ddd-radius-md); background: var(--hax-ui-surface); box-shadow: var(--ddd-boxShadow-lg); } .titlebar { display: flex; align-items: center; justify-content: space-between; gap: var(--hax-ui-gap-md); min-height: var(--hax-ui-titlebar-height); padding: 0 var(--ddd-spacing-4); background: var(--hax-ui-titlebar); color: var(--hax-ui-on-titlebar); } .titlebar h3 { display: flex; align-items: center; gap: var(--hax-ui-gap-md); margin: 0; font-size: var(--ddd-font-size-4xs); font-weight: var(--ddd-font-weight-bold); line-height: var(--ddd-lh-150); } simple-icon-lite { --simple-icon-color: currentColor; --simple-icon-width: var(--ddd-icon-xxs); --simple-icon-height: var(--ddd-icon-xxs); flex: none; } .titlebar simple-icon-lite { --simple-icon-width: var(--ddd-icon-sm); --simple-icon-height: var(--ddd-icon-xxs); } .prompt-content { padding: var(--ddd-spacing-6) var(--ddd-spacing-6) var(--ddd-spacing-5); } .welcome, .password-input, .continue-button, .error-message { width: min(320px, 100%); margin-inline: auto; } rpg-character { display: block; width: 75px; height: 95px; margin: 0 auto var(--hax-ui-gap-md); } .welcome { margin-block: 0 var(--hax-ui-gap-lg); text-align: center; color: var(--hax-ui-text-muted); font-weight: var(--ddd-font-weight-medium, 500); font-size: var(--hax-ui-admin-font-size); line-height: var(--ddd-lh-150); } button { font: inherit; cursor: pointer; } .close-button { display: grid; place-items: center; flex: none; width: var(--ddd-spacing-8); height: var(--ddd-spacing-8); border: 0; padding: 0; background: transparent; color: var(--hax-ui-on-titlebar); border-radius: var(--ddd-radius-circle); } .close-button simple-icon-lite { --simple-icon-width: var(--ddd-icon-xxs); --simple-icon-height: var(--ddd-icon-xxs); } .close-button:hover, .close-button:focus-visible { color: var(--ddd-theme-default-skyBlue); opacity: 0.7; outline: 2px solid currentColor; outline-offset: 0; } button:focus-visible { outline: var(--hax-ui-focus-width) solid var(--hax-ui-focus); outline-offset: 2px; } .password-input { position: relative; } input { display: block; width: 100%; min-width: 0; height: var(--hax-ui-field-height); padding: 0 var(--hax-ui-gap-lg); padding-inline-end: var(--ddd-spacing-10); border: 1px solid var(--hax-ui-line-strong); border-radius: var(--hax-ui-radius); background: var(--hax-ui-surface); color: var(--hax-ui-text); font-family: var(--ddd-font-primary); font-size: var(--hax-ui-admin-font-size); transition: border-color var(--hax-ui-duration) var(--hax-ui-easing); } input:hover { border-color: var(--hax-ui-text-muted); } input[aria-invalid=\"true\"] { border-color: var(--hax-ui-focus); } input:disabled { color: var(--hax-ui-text-muted); background: var(--hax-ui-hover); } input::placeholder { color: var(--hax-ui-text-muted); opacity: 1; } input:focus { outline: var(--hax-ui-focus-width) solid var(--hax-ui-focus); outline-offset: 2px; } .show-password { position: absolute; right: var(--hax-ui-gap); top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: var(--ddd-spacing-8); height: var(--ddd-spacing-8); border: 0; border-radius: var(--hax-ui-radius); background: transparent; color: var(--hax-ui-text-muted); } .show-password:hover { color: var(--hax-ui-text); } .show-password simple-icon-lite, .continue-button simple-icon-lite { --simple-icon-width: var(--hax-ui-icon); --simple-icon-height: var(--hax-ui-icon); } .continue-button { display: flex; align-items: center; justify-content: center; gap: var(--hax-ui-gap); width: min(320px, 100%); height: var(--hax-ui-field-height); margin-top: var(--hax-ui-gap-md); padding: 0 var(--hax-ui-gap-lg); border: 1px solid var(--hax-ui-line-strong); border-radius: var(--hax-ui-radius); background: var(--hax-ui-surface); color: var(--hax-ui-text); font-size: 13px; font-weight: var(--ddd-font-weight-medium, 500); } .continue-button:disabled { color: var(--hax-ui-text-muted); } .continue-button:not(:disabled) { background: var(--hax-ui-primary); color: var(--hax-ui-on-primary); border-color: var(--hax-ui-primary); font-weight: var(--ddd-font-weight-bold, 700); } .continue-button:not(:disabled):hover { background: var(--hax-ui-primary-hover); border-color: var(--hax-ui-primary-hover); } button:disabled, input:disabled { cursor: not-allowed; } .error-message { margin-block: var(--hax-ui-gap-lg); text-align: center; font-size: var(--hax-ui-admin-font-size); color: var(--hax-ui-danger); font-family: var(--ddd-font-primary); line-height: var(--ddd-lh-150); } @media (max-width: 600px) { .prompt-content { padding: var(--ddd-spacing-4); } .titlebar { padding-inline: var(--ddd-spacing-4); } } @media (prefers-reduced-motion: reduce) { input { transition: none; } } @media (max-height: 500px) { .prompt-content { padding-block: var(--ddd-spacing-4); } rpg-character { margin-bottom: var(--ddd-spacing-4); } } `"
+          "default": "css` :host { display: block; color-scheme: var(--hax-ui-color-scheme, inherit); font-size: var(--hax-ui-admin-font-size); font-family: var(--hax-ui-admin-font-family); color: var(--hax-ui-text); } *, *::before, *::after { box-sizing: border-box; } .overlay:not([open]) { display: none; } .overlay { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; color: inherit; position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: var(--ddd-spacing-4); background: color-mix(in srgb, var(--ddd-theme-default-potentialMidnight) 65%, transparent); } .authentication-prompt { width: min(420px, 100%); max-height: calc(100dvh - var(--ddd-spacing-8)); overflow-y: auto; overflow-x: hidden; border-radius: var(--ddd-radius-md); background: var(--hax-ui-surface); box-shadow: var(--ddd-boxShadow-lg); } .titlebar { display: flex; align-items: center; justify-content: space-between; gap: var(--hax-ui-gap-md); min-height: var(--hax-ui-titlebar-height); padding: 0 var(--ddd-spacing-4); background: var(--hax-ui-titlebar); color: var(--hax-ui-on-titlebar); } .titlebar h3 { display: flex; align-items: center; gap: var(--hax-ui-gap-md); margin: 0; font-size: var(--ddd-font-size-4xs); font-weight: var(--ddd-font-weight-bold); line-height: var(--ddd-lh-150); } simple-icon-lite { --simple-icon-color: currentColor; --simple-icon-width: var(--ddd-icon-xxs); --simple-icon-height: var(--ddd-icon-xxs); flex: none; } .titlebar simple-icon-lite { --simple-icon-width: var(--ddd-icon-sm); --simple-icon-height: var(--ddd-icon-xxs); } .prompt-content { padding: var(--ddd-spacing-6) var(--ddd-spacing-6) var(--ddd-spacing-5); } .welcome, .password-input, .continue-button, .error-message { width: min(320px, 100%); margin-inline: auto; } rpg-character { display: block; width: 75px; height: 95px; margin: 0 auto var(--hax-ui-gap-md); } .welcome { margin-block: 0 var(--hax-ui-gap-lg); text-align: center; color: var(--hax-ui-text-muted); font-weight: var(--ddd-font-weight-medium, 500); font-size: var(--hax-ui-admin-font-size); line-height: var(--ddd-lh-150); } button { font: inherit; cursor: pointer; } .close-button { display: grid; place-items: center; flex: none; width: var(--ddd-spacing-8); height: var(--ddd-spacing-8); border: 0; padding: 0; background: transparent; color: var(--hax-ui-on-titlebar); border-radius: var(--ddd-radius-circle); } .close-button simple-icon-lite { --simple-icon-width: var(--ddd-icon-xxs); --simple-icon-height: var(--ddd-icon-xxs); } .close-button:hover, .close-button:focus-visible { color: var(--ddd-theme-default-skyBlue); opacity: 0.7; } button:focus-visible { outline: var(--hax-ui-focus-width) solid var(--hax-ui-focus); outline-offset: 2px; } .password-input { position: relative; } input { display: block; width: 100%; min-width: 0; height: var(--hax-ui-field-height); padding: 0 var(--hax-ui-gap-lg); padding-inline-end: var(--ddd-spacing-10); border: 1px solid var(--hax-ui-line-strong); border-radius: var(--hax-ui-radius); background: var(--hax-ui-surface); color: var(--hax-ui-text); font-family: var(--ddd-font-primary); font-size: var(--hax-ui-admin-font-size); transition: border-color var(--hax-ui-duration) var(--hax-ui-easing); } input:hover { border-color: var(--hax-ui-text-muted); } input[aria-invalid=\"true\"] { border-color: var(--hax-ui-focus); } input:disabled { color: var(--hax-ui-text-muted); background: var(--hax-ui-hover); } input::placeholder { color: var(--hax-ui-text-muted); opacity: 1; } input:focus { outline: var(--hax-ui-focus-width) solid var(--hax-ui-focus); outline-offset: 2px; } .show-password { position: absolute; right: var(--hax-ui-gap); top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: var(--ddd-spacing-8); height: var(--ddd-spacing-8); border: 0; border-radius: var(--hax-ui-radius); background: transparent; color: var(--hax-ui-text-muted); } .show-password:hover { color: var(--hax-ui-text); } .show-password simple-icon-lite, .continue-button simple-icon-lite { --simple-icon-width: var(--hax-ui-icon); --simple-icon-height: var(--hax-ui-icon); } .continue-button { display: flex; align-items: center; justify-content: center; gap: var(--hax-ui-gap); width: min(320px, 100%); height: var(--hax-ui-field-height); margin-top: var(--hax-ui-gap-md); padding: 0 var(--hax-ui-gap-lg); border: 1px solid var(--hax-ui-line-strong); border-radius: var(--hax-ui-radius); background: var(--hax-ui-surface); color: var(--hax-ui-text); font-size: 13px; font-weight: var(--ddd-font-weight-medium, 500); } .continue-button:disabled { color: var(--hax-ui-text-muted); } .continue-button:not(:disabled) { background: var(--hax-ui-primary); color: var(--hax-ui-on-primary); border-color: var(--hax-ui-primary); font-weight: var(--ddd-font-weight-bold, 700); } .continue-button:not(:disabled):hover { background: var(--hax-ui-primary-hover); border-color: var(--hax-ui-primary-hover); } button:disabled, input:disabled { cursor: not-allowed; } .error-message { margin-block: var(--hax-ui-gap-lg); text-align: center; font-size: var(--hax-ui-admin-font-size); color: var(--hax-ui-danger); font-family: var(--ddd-font-primary); line-height: var(--ddd-lh-150); } @media (max-width: 600px) { .prompt-content { padding: var(--ddd-spacing-4); } .titlebar { padding-inline: var(--ddd-spacing-4); } } @media (prefers-reduced-motion: reduce) { input { transition: none; } } @media (max-height: 500px) { .prompt-content { padding-block: var(--ddd-spacing-4); } rpg-character { margin-bottom: var(--ddd-spacing-4); } } `"
         }
       ],
       "exports": [

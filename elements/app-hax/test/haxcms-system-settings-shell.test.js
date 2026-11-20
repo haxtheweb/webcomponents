@@ -81,28 +81,24 @@ describe("haxcms-system-settings HAX UI shell", () => {
     expect(el.needsLeaveCheck).to.equal(true);
     code.shadowRoot.querySelector(".scope-picker")._select({ value: "site" });
     const switchPrompt = () =>
-      code.shadowRoot.querySelector("haxcms-admin-confirm")?.shadowRoot;
+      document.querySelector("haxcms-admin-confirm")?.shadowRoot;
     await waitUntil(() => switchPrompt()?.querySelector("dialog")?.open);
     expect(code.shadowRoot.querySelector(".target-dialog")).to.equal(null);
     let left = false;
+    expect(el.requestLeave(() => (left = true))).to.equal(false);
     el._navigatePanel("media");
-    expect(el._pendingPanel).to.equal("media");
-    await waitUntil(() => !code.targetSwitchPending);
-    expect(switchPrompt()).to.equal(undefined);
-    el._closeLeavePrompt();
-    await el.updateComplete;
-    await code.updateComplete;
-    code.shadowRoot.querySelector(".scope-picker")._select({ value: "site" });
-    await waitUntil(() => switchPrompt()?.querySelector("dialog")?.open);
+    expect(el._pendingPanel).to.equal("");
     switchPrompt().querySelector(".discard-leave").click();
-    await waitUntil(
-      () => code.shadowRoot.querySelector(".target-dialog")?.open,
+    await waitUntil(() =>
+      code.shadowRoot.querySelector(".target-dialog")?.matches(":modal"),
     );
     expect(el.requestLeave(() => (left = true))).to.equal(false);
     expect(left).to.equal(false);
-    expect(el._pendingPanel).to.equal("custom-code");
+    expect(el._pendingPanel).to.equal("");
+    code.shadowRoot.querySelector(".target-cancel").click();
     await code.updateComplete;
-    expect(code.shadowRoot.querySelector(".target-dialog")).to.equal(null);
+    el._navigatePanel("media");
+    expect(el._pendingPanel).to.equal("media");
     expect(el.activePanel).to.equal("custom-code");
     el.remove();
   });

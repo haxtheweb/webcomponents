@@ -4,6 +4,7 @@
  */
 import { LitElement, html, css, nothing } from "lit";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
+import { HaxUiAdminLeaveStyles } from "@haxtheweb/d-d-d/lib/HaxUiAdminShell.js";
 import { HaxUiAdminStyles } from "@haxtheweb/d-d-d/lib/HaxUiAdminStyles.js";
 import { HaxUiAdminIcons } from "@haxtheweb/d-d-d/lib/HaxUiAdminIcons.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
@@ -56,6 +57,7 @@ export class HAXCMSAdminConfirm extends I18NMixin(LitElement) {
     this.confirmLabel = "";
     this.cancelLabel = "";
     this.danger = false;
+    this.plainActions = false;
     this.mode = "confirm";
     this.label = "";
     this.value = "";
@@ -71,6 +73,7 @@ export class HAXCMSAdminConfirm extends I18NMixin(LitElement) {
       confirmLabel: { type: String, attribute: "confirm-label" },
       cancelLabel: { type: String, attribute: "cancel-label" },
       danger: { type: Boolean, reflect: true },
+      plainActions: { attribute: false },
       /** "confirm" or "prompt" */
       mode: { type: String, reflect: true },
       /** prompt: the field's label */
@@ -85,6 +88,7 @@ export class HAXCMSAdminConfirm extends I18NMixin(LitElement) {
   static get styles() {
     return [
       ...HaxUiAdminStyles,
+      HaxUiAdminLeaveStyles,
       css`
         :host {
           display: contents;
@@ -107,12 +111,19 @@ export class HAXCMSAdminConfirm extends I18NMixin(LitElement) {
         dialog::backdrop {
           background-color: rgba(0, 3, 33, 0.32);
         }
-        :host([panel-scoped]) dialog {
-          position: static;
-          grid-area: 1 / 1;
-          z-index: 1;
-          width: min(460px, 100%);
-          max-height: 100%;
+        dialog.leave {
+          width: min(460px, calc(100vw - 32px));
+          line-height: 1.4;
+        }
+        .leave h3,
+        .leave p {
+          line-height: inherit;
+        }
+        .leave p {
+          white-space: normal;
+        }
+        .leave .acts {
+          margin-top: 0;
         }
         h3 {
           margin: 0;
@@ -167,8 +178,7 @@ export class HAXCMSAdminConfirm extends I18NMixin(LitElement) {
           return;
         }
         if (!this.isConnected || !this._resolve) return;
-        if (this.hasAttribute("panel-scoped")) dialog.show();
-        else dialog.showModal();
+        dialog.showModal();
         const first =
           this.mode === "prompt"
             ? this.shadowRoot.querySelector("input")
@@ -246,18 +256,14 @@ export class HAXCMSAdminConfirm extends I18NMixin(LitElement) {
       this.confirmLabel ||
       (this.mode === "prompt" ? this.t.ok : this.t.confirm);
     const cancelLabel = this.cancelLabel || this.t.cancel;
+    const useLeaveStyles = this.mode === "leave" || this.plainActions;
     return html`
       <dialog
+        class=${useLeaveStyles ? "leave" : nothing}
         role="${this.mode === "prompt" ? "dialog" : "alertdialog"}"
         aria-labelledby="title"
         aria-describedby="${this.message ? "message" : nothing}"
         @cancel="${this._cancel}"
-        @keydown=${(event) => {
-          if (!this.hasAttribute("panel-scoped") || event.key !== "Escape")
-            return;
-          event.stopPropagation();
-          this._cancel(event);
-        }}
       >
         <form method="dialog" @submit="${this._confirm}">
           <h3 id="title">${this.title}</h3>
@@ -291,7 +297,7 @@ export class HAXCMSAdminConfirm extends I18NMixin(LitElement) {
               @click="${this._cancel}"
             >
               ${
-                this.mode === "leave"
+                useLeaveStyles
                   ? nothing
                   : html`<simple-icon-lite
                       icon="${HaxUiAdminIcons.close}"
@@ -320,10 +326,14 @@ export class HAXCMSAdminConfirm extends I18NMixin(LitElement) {
               class="hax-ui-btn ${this.danger ? "danger-fill" : "primary"} ok"
               ?disabled="${!this._canConfirm()}"
             >
-              <simple-icon-lite
-                icon="${this.danger ? HaxUiAdminIcons.delete : HaxUiAdminIcons.check}"
-                aria-hidden="true"
-              ></simple-icon-lite>
+              ${
+                useLeaveStyles
+                  ? nothing
+                  : html`<simple-icon-lite
+                      icon="${this.danger ? HaxUiAdminIcons.delete : HaxUiAdminIcons.check}"
+                      aria-hidden="true"
+                    ></simple-icon-lite>`
+              }
               ${confirmLabel}
             </button>
           </div>
@@ -344,6 +354,7 @@ function _open(options, mode) {
   el.confirmLabel = opts.confirmLabel || "";
   el.cancelLabel = opts.cancelLabel || "";
   el.danger = !!opts.danger;
+  el.plainActions = !!opts.plainActions;
   if (mode === "leave") el.discardLabel = opts.discardLabel;
   if (mode === "prompt") {
     el.label = opts.label || "";
@@ -351,9 +362,7 @@ function _open(options, mode) {
     el.placeholder = opts.placeholder || "";
     el.required = !!opts.required;
   }
-  const container = opts.container || globalThis.document.body;
-  el.toggleAttribute("panel-scoped", !!opts.container);
-  container.appendChild(el);
+  globalThis.document.body.appendChild(el);
   const answer = el.ask();
   if (!opts.signal) return answer;
   const cancel = () => el._cancel();
@@ -364,7 +373,7 @@ function _open(options, mode) {
 
 /**
  * The HAX UI confirm, in place of the browser's confirm().
- * @param {Object} options { title, message, confirmLabel, cancelLabel, danger }
+ * @param {Object} options { title, message, confirmLabel, cancelLabel, danger, plainActions }
  * @returns {Promise<boolean>}
  */
 export function adminConfirm(options) {
@@ -389,7 +398,6 @@ export function adminSaveDiscardStay({
   discardLabel,
   stayLabel,
   signal,
-  container,
 }) {
   return _open(
     {
@@ -399,7 +407,6 @@ export function adminSaveDiscardStay({
       discardLabel,
       cancelLabel: stayLabel,
       signal,
-      container,
     },
     "leave",
   );

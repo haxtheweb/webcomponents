@@ -114,8 +114,6 @@ export const authenticationStyles = css`
   .close-button:hover, .close-button:focus-visible {
     color: var(--ddd-theme-default-skyBlue);
     opacity: 0.7;
-    outline: 2px solid currentColor;
-    outline-offset: 0;
   }
 
   button:focus-visible {

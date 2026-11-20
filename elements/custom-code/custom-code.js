@@ -41,7 +41,6 @@ export class CustomCode extends I18NMixin(DDD) {
       saving: { state: true },
       message: { state: true },
       _historyOpen: { state: true },
-      _canSave: { state: true },
       _revision: { state: true },
       _target: { state: true },
       _sites: { state: true },
@@ -52,7 +51,6 @@ export class CustomCode extends I18NMixin(DDD) {
       _proposedSite: { state: true },
       _loadingEditor: { state: true },
       _editorReady: { state: true },
-      _overrideLanguage: { state: true },
     };
   }
   constructor() {
@@ -63,7 +61,6 @@ export class CustomCode extends I18NMixin(DDD) {
     this.selectedLanguage = "javascript";
     this.saving = false;
     this.message = "";
-    this._canSave = false;
     this._historyOpen = false;
     this._target = "";
     this._sites = [];
@@ -76,6 +73,8 @@ export class CustomCode extends I18NMixin(DDD) {
     this.t = {
       ...this.t,
       save: "Save",
+      fixDraft: "Fix the {language} errors before saving.",
+      bothLanguagesSaved: "JavaScript and CSS saved.",
       discard: "Discard",
       history: "History",
       systemSettings: "System Settings",
@@ -96,25 +95,22 @@ export class CustomCode extends I18NMixin(DDD) {
       retrySites: "Retry loading sites",
       loadingEditor: "Loading the code editor…",
       editorUnavailable: "Unable to load the code editor.",
-      switchTitle: "Save changes before switching targets.",
+      switchTitle: "Save changes to JS/CSS?",
       switchBody:
-        "Save or discard your changes to the current target before switching.",
+        "You have unsaved changes. Save them, or discard them and continue.",
       stay: "Stay",
+      discardAndContinue: "Discard and continue",
+      saveAndContinue: "Save and continue",
       inherited: "This language currently uses your account-wide code.",
       replacing: "This language replaces your account-wide code for this site.",
-      createReplacement: "Create site replacement",
+      pendingReplacement:
+        "Save to replace the account-wide code for this site.",
       siteCodeOptions: "Site code options",
       copyAccount: "Copy account code",
       copyAccountTitle: "Replace the {language} draft?",
       copyAccountWarning:
-        "This replaces the current draft with your saved account-wide code. Changes are saved only when you choose Save.",
-      overrideTitle: "Replace account-wide code for this site?",
-      overrideWarning:
-        "Saving a replacement stops this site from using account-wide code for this language, including future updates.",
-      emptyWarning:
-        "Starting empty clears this draft. Save to apply the replacement.",
-      saveReplacement: "Save site replacement",
-      startEmpty: "Start with an empty draft",
+        "This replaces the draft with saved account-wide code. Save to apply it to this site.",
+      replaceOnSave: "Saving replaces the account-wide code for this site.",
       cancel: "Cancel",
     };
   }
@@ -226,42 +222,24 @@ export class CustomCode extends I18NMixin(DDD) {
           margin-bottom: 0;
         }
 
-        .history-dialog:not(.override-dialog)::backdrop {
+        .hax-ui-dialog-close {
+          transition:
+            color var(--hax-ui-duration) var(--hax-ui-easing),
+            opacity var(--hax-ui-duration) var(--hax-ui-easing);
+        }
+
+        .hax-ui-dialog-close:hover:not(:disabled),
+        .hax-ui-dialog-close:focus-visible {
+          background-color: transparent;
+          color: var(--ddd-theme-default-skyBlue);
+          opacity: 0.7;
+        }
+
+        .history-dialog::backdrop {
           background: var(
             --simple-modal-backdrop-background,
             var(--ddd-theme-default-potential70)
           );
-        }
-
-        .override-dialog {
-          width: min(960px, calc(100vw - var(--ddd-spacing-8)));
-        }
-
-        .override-dialog::backdrop {
-          background-color: rgba(0, 3, 33, 0.32);
-        }
-
-        .popup-layer {
-          display: contents;
-        }
-
-        .panel-popup-layer[data-open] {
-          position: absolute;
-          inset: 0;
-          z-index: 4;
-          display: grid;
-          grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-          place-items: center;
-          padding: var(--ddd-spacing-4);
-          background-color: rgba(0, 3, 33, 0.32);
-        }
-
-        .panel-popup-layer > dialog {
-          position: static;
-          grid-area: 1 / 1;
-          box-sizing: border-box;
-          max-width: 100%;
-          max-height: 100%;
         }
 
         .history-titlebar {
@@ -329,11 +307,7 @@ export class CustomCode extends I18NMixin(DDD) {
   }
 
   get _popupOpen() {
-    return !!(
-      this._targetDialog ||
-      this._overrideResolve ||
-      this._confirmController
-    );
+    return !!(this._targetDialog || this._confirmController);
   }
 
   get _targetControlsDisabled() {
@@ -371,14 +345,7 @@ export class CustomCode extends I18NMixin(DDD) {
     if (changed.has("navigationPending")) this._notifyState();
     if (changed.has("api")) this._loadSites();
     if (changed.has("_targetDialog") && this._targetDialog) {
-      if (this.externalActions) {
-        // The settings shell queues focus when it updates its outer titlebar.
-        globalThis.setTimeout(() => {
-          if (this._targetDialog) this._showDialog(".target-dialog");
-        }, 0);
-      } else {
-        this._showDialog(".target-dialog");
-      }
+      this._showDialog(".target-dialog");
       if (this._targetDialog === "initial" && !this._editorReady) {
         this._notifyState();
         this._loadEditor();
@@ -393,8 +360,7 @@ export class CustomCode extends I18NMixin(DDD) {
   _showDialog(selector) {
     const dialog = this.shadowRoot.querySelector(selector);
     if (!this.isConnected || !dialog || dialog.open) return;
-    if (this.externalActions) dialog.show();
-    else dialog.showModal();
+    dialog.showModal();
   }
 
   async _confirm(options, ask = adminConfirm) {
@@ -406,9 +372,6 @@ export class CustomCode extends I18NMixin(DDD) {
       return await ask({
         ...options,
         signal: controller.signal,
-        container: this.externalActions
-          ? this.shadowRoot.querySelector(".panel-popup-layer")
-          : undefined,
       });
     } finally {
       this._confirmController = null;
@@ -454,7 +417,6 @@ export class CustomCode extends I18NMixin(DDD) {
       : this.api;
     this._target = key;
     this.message = "";
-    this._canSave = false;
   }
 
   async _selectTarget(key, discard = false) {
@@ -473,16 +435,8 @@ export class CustomCode extends I18NMixin(DDD) {
     try {
       let choice;
       if (this.dirty && !discard) {
-        choice = await this._confirm(
-          {
-            title: this.t.switchTitle,
-            message: this.t.switchBody,
-            saveLabel: this.t.save,
-            discardLabel: this.t.discard,
-            stayLabel: this.t.stay,
-          },
-          adminSaveDiscardStay,
-        );
+        const replacing = this._hasSiteReplacement(this.workspace);
+        choice = await this._confirmTargetSwitch(replacing);
         if (
           controller.signal.aborted ||
           (choice !== "save" && choice !== "discard")
@@ -491,7 +445,7 @@ export class CustomCode extends I18NMixin(DDD) {
         if (
           choice === "save" &&
           this.dirty &&
-          !(await this._saveActiveLanguages())
+          !(await this._saveActiveLanguages(replacing))
         )
           return false;
       }
@@ -559,7 +513,7 @@ export class CustomCode extends I18NMixin(DDD) {
     }
   }
 
-  async _finishTargetSelection(accept, restoreFocus = true) {
+  async _finishTargetSelection(accept) {
     const mode = this._targetDialog;
     if (!mode || (accept && mode === "site" && this._switchController)) return;
     const scope = this._proposedScope;
@@ -589,7 +543,6 @@ export class CustomCode extends I18NMixin(DDD) {
     }
     if (mode === "initial" && accept) this._activateTarget(key, site);
     this._notifyState();
-    if (!restoreFocus) return;
     if (mode === "initial" && !accept) {
       this.dispatchEvent(
         new CustomEvent("custom-code-cancel", {
@@ -623,6 +576,8 @@ export class CustomCode extends I18NMixin(DDD) {
           ),
           message: this.t.copyAccountWarning,
           confirmLabel: this.t.copyAccount,
+          cancelLabel: this.t.cancel,
+          plainActions: true,
         })) ||
         controller.signal.aborted
       )
@@ -640,48 +595,17 @@ export class CustomCode extends I18NMixin(DDD) {
     }
   }
 
-  async _replacementPrompt(language, saving = false) {
-    if (this._overrideResolve) return false;
-    this._overrideLanguage = language;
-    this._overrideSaving = saving;
-    const result = new Promise((resolve) => {
-      this._overrideResolve = resolve;
-    });
-    const resolve = this._overrideResolve;
-    this._notifyState();
-    await this.updateComplete;
-    if (this._overrideResolve === resolve) this._showDialog(".override-dialog");
-    return result;
-  }
-
-  /** Dismiss pre-save prompts before the settings shell runs its leave guard. */
-  cancelPopupsForNavigation() {
-    if (!this._popupOpen) return false;
-    if (this._switchController) this._switchController.abort();
-    if (this._copyController) this._copyController.abort();
-    if (this._confirmController) this._confirmController.abort();
-    if (this._targetDialog) this._finishTargetSelection(false, false);
-    this._finishReplacement("cancel", false);
-    return true;
-  }
-
-  async _finishReplacement(action, restoreFocus = true) {
-    const resolve = this._overrideResolve;
-    if (!resolve) return;
-    this._overrideResolve = null;
-    const language = this._overrideLanguage;
-    const dialog = this.shadowRoot.querySelector(".override-dialog");
-    if (dialog && dialog.open) dialog.close();
-    if (action === "empty") {
-      const workspace = this.workspace;
-      workspace._pendingOverrides ||= new Set();
-      workspace._pendingOverrides.add(language);
-      await workspace._replaceDraft(language, "");
-      workspace._notifyPreviewState();
-    }
-    resolve(action === "save");
-    this._notifyState();
-    if (restoreFocus && !this.targetSwitchPending) this._focusAction("save");
+  _confirmTargetSwitch(replacing) {
+    return this._confirm(
+      {
+        title: this.t.switchTitle,
+        message: replacing ? this.t.replaceOnSave : this.t.switchBody,
+        saveLabel: this.t.saveAndContinue,
+        discardLabel: this.t.discardAndContinue,
+        stayLabel: this.t.stay,
+      },
+      adminSaveDiscardStay,
+    );
   }
 
   connectedCallback() {
@@ -717,7 +641,6 @@ export class CustomCode extends I18NMixin(DDD) {
   }
   _previewState(event) {
     if (event.currentTarget !== this.workspace) return;
-    this._canSave = event.detail.canSave;
     this._notifyState();
   }
   _languageChanged(event) {
@@ -765,17 +688,49 @@ export class CustomCode extends I18NMixin(DDD) {
     return this._saveLanguages([language]);
   }
 
-  /** Used by the system settings Save-and-leave action. New typing stays dirty. */
+  /** Save both dirty languages. New typing stays dirty. */
   async saveAll() {
     if (this.targetSwitchPending || this.saving) return false;
     return this._saveActiveLanguages();
   }
 
-  async _saveActiveLanguages() {
-    return (await this._saveLanguages(["javascript", "css"])) && !this.dirty;
+  async _saveActiveLanguages(replacementConfirmed = false) {
+    if (this._invalidDraftLanguage) return false;
+    return (
+      (await this._saveLanguages(
+        ["javascript", "css"],
+        replacementConfirmed,
+      )) && !this.dirty
+    );
   }
 
-  async _saveLanguages(languages) {
+  get _invalidDraftLanguage() {
+    const workspace = this.workspace;
+    return workspace && workspace._sourceLoaded
+      ? ["javascript", "css"].find(
+          (language) =>
+            workspace.hasUnsavedChanges(language) &&
+            !workspace.canSaveDraft(language),
+        )
+      : undefined;
+  }
+
+  _hasSiteReplacement(workspace, languages = ["javascript", "css"]) {
+    const api = this.activeAPI;
+    return (
+      !!(api && api.site) &&
+      !!(workspace && workspace._sourceLoaded) &&
+      languages.some(
+        (language) =>
+          workspace.hasUnsavedChanges(language) &&
+          !workspace.sourceData.overrides[language] &&
+          (!workspace._restoredOverrides ||
+            workspace._restoredOverrides[language] !== false),
+      )
+    );
+  }
+
+  async _saveLanguages(languages, replacementConfirmed = false) {
     const workspace = this.workspace;
     if (!workspace) return true;
     const api = this.activeAPI;
@@ -783,7 +738,35 @@ export class CustomCode extends I18NMixin(DDD) {
     this.saving = true;
     this.message = "";
     this._notifyState();
+    let saved = 0;
     try {
+      if (
+        !replacementConfirmed &&
+        this._hasSiteReplacement(workspace, languages)
+      ) {
+        if (
+          languages.some(
+            (language) =>
+              workspace.hasUnsavedChanges(language) &&
+              !workspace.validateDraft(language),
+          )
+        )
+          return false;
+        const confirmed = await this._confirm({
+          title: this.t.switchTitle,
+          message: this.t.replaceOnSave,
+          confirmLabel: this.t.save,
+          cancelLabel: this.t.cancel,
+          plainActions: true,
+        });
+        if (!confirmed || workspace !== this.workspace || !this.isConnected)
+          return false;
+        const current = workspace._readDrafts();
+        if (
+          languages.some((language) => current[language] !== drafts[language])
+        )
+          return false;
+      }
       for (const language of languages) {
         if (workspace !== this.workspace || !this.isConnected) return false;
         if (languages.length > 1) {
@@ -791,17 +774,25 @@ export class CustomCode extends I18NMixin(DDD) {
           if (languages.some((name) => current[name] !== drafts[name]))
             return false;
         }
-        if (
-          workspace.hasUnsavedChanges(language) &&
-          !(await this._saveLanguage(workspace, api, language))
-        )
-          return false;
+        if (workspace.hasUnsavedChanges(language)) {
+          if (!(await this._saveLanguage(workspace, api, language)))
+            return false;
+          saved++;
+        }
       }
+      if (saved === 2) this.message = this.t.bothLanguagesSaved;
       return true;
     } catch (error) {
       this.message = `Save failed: ${error.message}`;
       return false;
     } finally {
+      if (
+        saved &&
+        api.site &&
+        api.site.previewUrl &&
+        workspace === this.workspace
+      )
+        workspace.refreshSavedPreview();
       this.saving = false;
       this._notifyState();
     }
@@ -819,13 +810,6 @@ export class CustomCode extends I18NMixin(DDD) {
         ? { override: false }
         : {}),
     };
-    if (
-      api.site &&
-      !workspace.sourceData.overrides[language] &&
-      snapshot.override !== false &&
-      !(await this._replacementPrompt(language, true))
-    )
-      return false;
     if (
       api !== this.activeAPI ||
       !(await this._authenticate()) ||
@@ -881,11 +865,21 @@ export class CustomCode extends I18NMixin(DDD) {
   /** Render the same actions in the owning settings shell's fixed footer. */
   renderActions() {
     const workspace = this.workspace;
-    const dirty =
+    const currentLanguageDirty =
       !!workspace && workspace.hasUnsavedChanges(this.selectedLanguage);
+    const dirty = this.dirty;
+    const invalidLanguage = this._invalidDraftLanguage;
     return html`
       <div class="st muted draft-status" role="status">
-        ${this.message || (this.dirty ? "Unsaved code changes" : "No unsaved changes")}
+        ${
+          invalidLanguage
+            ? this.t.fixDraft.replace(
+                "{language}",
+                invalidLanguage === "css" ? "CSS" : "JavaScript",
+              )
+            : this.message ||
+              (dirty ? "Unsaved code changes" : "No unsaved changes")
+        }
       </div>
       <button
         class="hax-ui-btn ghost history-button"
@@ -899,7 +893,7 @@ export class CustomCode extends I18NMixin(DDD) {
       <button
         class="hax-ui-btn ghost"
         type="button"
-        ?disabled=${!dirty || this._targetControlsDisabled}
+        ?disabled=${!currentLanguageDirty || this._targetControlsDisabled}
         @click=${async () => {
           await workspace.discardDraft(this.selectedLanguage);
           this._notifyState();
@@ -910,8 +904,8 @@ export class CustomCode extends I18NMixin(DDD) {
       <button
         class="hax-ui-btn primary save-button"
         type="button"
-        ?disabled=${!dirty || !this._canSave || this._targetControlsDisabled}
-        @click=${() => this.save()}
+        ?disabled=${!dirty || !workspace || !workspace._sourceLoaded || !!invalidLanguage || this._targetControlsDisabled}
+        @click=${() => this.saveAll()}
       >
         ${this.saving ? this.t.saving : this.t.save}
       </button>
@@ -924,7 +918,6 @@ export class CustomCode extends I18NMixin(DDD) {
     if (this._copyController) this._copyController.abort();
     if (this._confirmController) this._confirmController.abort();
     globalThis.removeEventListener("beforeunload", this._onBeforeUnload);
-    this._finishReplacement("cancel");
     this._finishAuthentication(false);
     if (this.api) this.api.dispose();
     super.disconnectedCallback();
@@ -1093,14 +1086,26 @@ export class CustomCode extends I18NMixin(DDD) {
   }
 
   _renderWorkspace(target) {
+    const workspace = this.workspace;
+    const siteLoaded =
+      target !== "user" && workspace && workspace._sourceLoaded;
+    const replacesAccountCode =
+      siteLoaded && workspace.sourceData.overrides[this.selectedLanguage];
     return html`
       ${this._target ? this._renderTargetControls() : nothing}
       ${
-        this._target !== "user" &&
-        this.workspace &&
-        this.workspace._sourceLoaded
+        siteLoaded
           ? html`<p class="scope-note">
-              ${this.workspace.sourceData.overrides[this.selectedLanguage] ? this.t.replacing : this.t.inherited}
+              ${
+                replacesAccountCode
+                  ? this.t.replacing
+                  : workspace.hasUnsavedChanges(this.selectedLanguage) &&
+                      (!workspace._restoredOverrides ||
+                        workspace._restoredOverrides[this.selectedLanguage] !==
+                          false)
+                    ? this.t.pendingReplacement
+                    : this.t.inherited
+              }
             </p>`
           : nothing
       }
@@ -1124,18 +1129,10 @@ export class CustomCode extends I18NMixin(DDD) {
             <button
               class="hax-ui-btn"
               type="button"
-              ?disabled=${target === "user" || this._targetControlsDisabled || !this.workspace || !this.workspace._sourceLoaded}
+              ?disabled=${!siteLoaded || this._targetControlsDisabled}
               @click=${() => this._copyAccountCode()}
             >
               ${this.t.copyAccount}
-            </button>
-            <button
-              class="hax-ui-btn"
-              type="button"
-              ?disabled=${target === "user" || this._targetControlsDisabled || !this.workspace || !this.workspace._sourceLoaded}
-              @click=${() => this._replacementPrompt(this.selectedLanguage)}
-            >
-              ${this.t.createReplacement}
             </button>
           </div>
           <code-editor
@@ -1186,53 +1183,7 @@ export class CustomCode extends I18NMixin(DDD) {
             </button>`
           : nothing
       }
-      <div
-        class="popup-layer ${this.externalActions ? "panel-popup-layer" : ""}"
-        ?data-open=${this._popupOpen}
-      >
-        ${this._renderTargetDialog()}
-        <dialog
-          class="history-dialog override-dialog"
-          aria-labelledby="override-title"
-          @cancel=${(event) => {
-            event.preventDefault();
-            this._finishReplacement("cancel");
-          }}
-          @keydown=${(event) => {
-            if (event.key !== "Escape") return;
-            event.preventDefault();
-            event.stopPropagation();
-            this._finishReplacement("cancel");
-          }}
-        >
-          <div class="override-content">
-            <h3 id="override-title">${this.t.overrideTitle}</h3>
-            <p>
-              ${this.activeAPI && this.activeAPI.site ? this.activeAPI.site.title : ""}
-              · ${this._overrideLanguage === "css" ? "CSS" : "JavaScript"}
-            </p>
-            <p>${this.t.overrideWarning}</p>
-            ${this._overrideSaving ? nothing : html`<p>${this.t.emptyWarning}</p>`}
-            <div class="panel-actions">
-              <button
-                class="hax-ui-btn ghost"
-                type="button"
-                autofocus
-                @click=${() => this._finishReplacement("cancel")}
-              >
-                ${this.t.cancel}
-              </button>
-              <button
-                class="hax-ui-btn primary"
-                type="button"
-                @click=${() => this._finishReplacement(this._overrideSaving ? "save" : "empty")}
-              >
-                ${this._overrideSaving ? this.t.saveReplacement : this.t.startEmpty}
-              </button>
-            </div>
-          </div>
-        </dialog>
-      </div>
+      ${this._renderTargetDialog()}
       <dialog
         class="history-dialog version-history-dialog"
         aria-label="Code version history"

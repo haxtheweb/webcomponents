@@ -681,9 +681,6 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
           top: 3px;
           right: 6px;
         }
-        .main:has(custom-code) {
-          position: relative;
-        }
         .body {
           padding: var(--ddd-spacing-4, 16px) var(--ddd-spacing-5, 20px)
             var(--ddd-spacing-5, 20px);
@@ -3753,7 +3750,8 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
     if (!panel || panel.disabled || panelKey === this.activePanel) {
       return;
     }
-    if (!this._canLeaveCustomCode()) return;
+    const code = this.shadowRoot.querySelector("custom-code");
+    if (code && (code.saving || code.targetSwitchPending)) return;
     if (this._isPanelDirty(this.activePanel)) {
       this._pendingPanel = panelKey;
       return;
@@ -3766,15 +3764,6 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
     this._filterView = "all";
     this._saveTone = "";
     this._pendingPanel = "";
-  }
-
-  _canLeaveCustomCode() {
-    const code = this.shadowRoot.querySelector("custom-code");
-    return (
-      !code ||
-      code.cancelPopupsForNavigation() ||
-      (!code.saving && !code.targetSwitchPending)
-    );
   }
 
   /**
@@ -3797,7 +3786,8 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
    * prompt (Stay cancels). Returns true when it ran right away.
    */
   requestLeave(proceed) {
-    if (!this._canLeaveCustomCode()) return false;
+    const code = this.shadowRoot.querySelector("custom-code");
+    if (code && (code.saving || code.targetSwitchPending)) return false;
     if (!this.needsLeaveCheck) {
       if (typeof proceed === "function") {
         proceed();

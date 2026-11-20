@@ -73,7 +73,11 @@ save is in progress.
 
 The sample iframe uses `sandbox="allow-scripts"` without same-origin access and a restrictive CSP. Components and code execute as inline scripts stamped with the document's CSP nonce; a CSP nonce and the reauthentication nonce are different values. Imports and exports in drafts are rejected. Preview results and scope warnings are usability checks, not proof that custom code is safe to run on a published site.
 
-Saving requires saved-code loading to succeed and valid syntax in the selected language. Sample runtime errors, unavailable preview assets, and an invalid draft in the other language do not block that save. The sample does not include every site's scripts or allow network access. Saved code and history are loaded into the editor as inert text, preserving whitespace exactly.
+The footer's **Save** button saves changes in both languages and requires valid
+syntax in each changed draft. Sample runtime errors and unavailable preview
+assets do not block saving. The sample does not include every site's scripts or
+allow network access. Saved code and history are loaded into the editor as inert
+text, preserving whitespace exactly.
 
 The workspace prepares the shared editor's empty iframe mount point in the iframe's own DOM
 realm before Monaco initializes. This avoids the cross-document element check that can leave
@@ -120,11 +124,10 @@ There is no delegated-manager permission introduced by this feature.
 
 Replacement is per language: saved site CSS replaces account CSS; JavaScript inherits
 until independently replaced. Empty site saves intentionally suppress account code.
-Loading and saving an inherited history revision restores inheritance as a new revision. Before the first
-replacement save, a dialog names the site/language and explains that future account
-updates will stop applying. Scope selection, target switching, copying account
-code, and replacement warnings dim only the JS/CSS panel in System Settings.
-The side menu and top-bar close still use the normal leave guard.
+Loading and saving an inherited history revision restores inheritance as a new revision.
+Saving a replacement stops future account updates from applying to that language.
+Scope selection, target switching, copying account
+code, and replacement warnings use full-screen modal backdrops.
 **Copy account code** asks for confirmation before
 replacing the selected language's draft with saved account source. The copy
 stays in the draft until you save it. Loading history stays inert, and saving
@@ -148,17 +151,18 @@ The preview fixture now composes HAX `accent-card`, `grid-plate`, and
 site navigation or include standalone HTML buttons/cards. These elements are bundled
 locally and initialized inside the existing opaque CSP sandbox before draft code runs.
 
-For **One site**, account-copy and replacement creation actions appear
-as separate bordered buttons in a controls row below the **Site preview** heading,
-matching the **Code editor** controls row. The scope selectors remain compact;
-the status line explains whether the current language inherits or replaces account
-code. The buttons remain visible but disabled in **All my sites** mode, and
-become available after selecting an authorized site. Each button retains its
-existing confirmation/password flow.
+**Copy account code** fills the site draft with the saved account-wide code for
+the selected language. It is disabled in **All my sites** mode. Editing an
+inherited language directly starts a site replacement. The preview uses the
+draft immediately in the sample preview, and saving applies it to the selected site.
 
-The two action labels remain consistent across JavaScript and CSS: **Copy account
-code** and **Create site replacement**. Copying creates an independent site draft;
-it does not subscribe the site to later account changes.
+**All my sites** previews unsaved changes on the isolated sample. In local Node
+development, **One site** shows the selected site's saved homepage with its
+actual theme. **Show sample preview** switches to the sample, and saving refreshes the
+saved homepage.
+
+Broad CSS selectors such as `p` and `a` show a theme warning above the CSS editor.
+The warning suggests a scoped selector and leaves valid drafts available to save.
 
 Browser-generated ResizeObserver delivery notifications appear as a separate layout
 notice within the preview. They do not indicate a parser error or block saving.
