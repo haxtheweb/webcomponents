@@ -48,6 +48,9 @@ export class DddCard extends I18NMixin(DDDSuper(LitElement)) {
       horizontal: { type: Boolean, reflect: true },
       // the whole card is the link (needs href); the button is not drawn
       clickable: { type: Boolean, reflect: true },
+      // the description overflows its fixed height, so it scrolls and must
+      // be reachable by keyboard (WCAG 2.1.1)
+      _descScrolls: { type: Boolean, state: true },
     };
   }
 
@@ -242,6 +245,10 @@ export class DddCard extends I18NMixin(DDDSuper(LitElement)) {
           height: var(--ddd-card-height, var(--ddd-spacing-22));
           overflow-y: auto;
         }
+        .description:focus-visible {
+          outline: var(--ddd-focus-ring, 2px solid currentColor);
+          outline-offset: calc(-1 * var(--ddd-spacing-1));
+        }
         /** helps normalize global ddd p spacing */
         :host .description ::slotted(p) {
           margin: var(--ddd-card-content-p-margin, 0) !important;
@@ -308,8 +315,14 @@ export class DddCard extends I18NMixin(DDDSuper(LitElement)) {
         </div>
         <div class="body">
           <div class="title" part="title">${this.title}</div>
-          <div class="description" part="description">
-            <slot></slot>
+          <div
+            class="description"
+            part="description"
+            tabindex="${this._descScrolls ? "0" : nothing}"
+            role="${this._descScrolls ? "region" : nothing}"
+            aria-label="${this._descScrolls && this.title ? this.title : nothing}"
+          >
+            <slot @slotchange="${this._checkDescScroll}"></slot>
           </div>
           <div class="button-wrapper" part="button-wrapper">
             ${
@@ -338,6 +351,40 @@ export class DddCard extends I18NMixin(DDDSuper(LitElement)) {
         </div>
       </div>
     `;
+  }
+
+  firstUpdated(changedProperties) {
+    if (super.firstUpdated) super.firstUpdated(changedProperties);
+    const desc = this.shadowRoot.querySelector(".description");
+    if (desc && globalThis.ResizeObserver) {
+      this._descObserver = new globalThis.ResizeObserver(() =>
+        this._checkDescScroll(),
+      );
+      this._descObserver.observe(desc);
+    }
+    this._checkDescScroll();
+  }
+
+  disconnectedCallback() {
+    if (this._descObserver) {
+      this._descObserver.disconnect();
+      this._descObserver = null;
+    }
+    super.disconnectedCallback();
+  }
+
+  /**
+   * A description taller than the card scrolls; give it a tab stop and a
+   * name only then, so short cards add no extra stop.
+   */
+  _checkDescScroll() {
+    const desc =
+      this.shadowRoot && this.shadowRoot.querySelector(".description");
+    if (!desc) return;
+    const scrolls = desc.scrollHeight > desc.clientHeight + 1;
+    if (scrolls !== this._descScrolls) {
+      this._descScrolls = scrolls;
+    }
   }
 
   // haxProperties definition

@@ -4431,6 +4431,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
               inert
             ></simple-toolbar-button>
             <super-daemon-search
+              no-autofocus
               @click="${this.haxButtonOp}"
               @value-changed="${this.haxButtonOp}"
               @drop="${this.dropEvent}"

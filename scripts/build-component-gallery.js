@@ -1152,6 +1152,23 @@ ${loader.styles}
       text-decoration: underline;
     }
 
+    /* first tab stop: past the network bar and the menu to the demo */
+    .skip-link {
+      position: absolute;
+      left: var(--ddd-spacing-2, 8px);
+      top: var(--ddd-spacing-2, 8px);
+      z-index: 1000;
+      padding: var(--ddd-spacing-2, 8px) var(--ddd-spacing-4, 16px);
+      background: var(--hax-ui-surface, white);
+      color: var(--hax-ui-text, black);
+      border-radius: var(--ddd-radius-sm, 4px);
+      transform: translateY(-200%);
+    }
+    .skip-link:focus {
+      transform: none;
+      outline: var(--ddd-focus-ring, 2px solid currentColor);
+    }
+
     /* Main area: page header, toolbar, then the stage */
     .main-content {
       flex: 1;
@@ -1422,9 +1439,18 @@ ${loader.styles}
         padding-top: max(var(--hax-ui-gap-md), env(safe-area-inset-top, 0px));
       }
 
-      .brand-stats,
-      .brand h1 {
+      .brand-stats {
         display: none;
+      }
+
+      /* the page title stays for screen readers: the mobile title shows it */
+      .brand h1 {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
       }
 
       .brand {
@@ -1566,6 +1592,7 @@ ${loader.styles}
 </head>
 <body>
 ${loader.markup}
+  <a class="skip-link" href="#main">Skip to content</a>
   <d-d-d></d-d-d>
   <hax-network-bar current="elements"></hax-network-bar>
 
@@ -1577,7 +1604,7 @@ ${loader.markup}
       <span class="brand-mark" aria-hidden="true">HAX</span>
       <h1>Component gallery</h1>
       <span class="brand-stats">${totalComponents} components, ${walkthroughCount} with walkthroughs</span>
-      <span class="mobile-title" id="mobileTitle">Component gallery</span>
+      <span class="mobile-title" id="mobileTitle" aria-hidden="true">Component gallery</span>
     </div>
     <!-- Appearance applies to everything below the bar: the gallery and the demo -->
     <div class="appearance" id="appearance">
@@ -1657,7 +1684,7 @@ ${loader.markup}
     <div class="rail-resizer" id="railResizer" role="separator" tabindex="0" aria-orientation="vertical" aria-controls="sidebar" aria-label="Components menu width" title="Drag to resize, double-click to reset"></div>
 
     <!-- Main content area -->
-    <main class="main-content">
+    <main class="main-content" id="main" tabindex="-1">
       <header class="demo-header hidden" id="demoHeader">
         <div>
           <h2 class="demo-title" id="demoTitle">Component</h2>

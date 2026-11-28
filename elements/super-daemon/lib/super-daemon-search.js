@@ -39,6 +39,7 @@ export class SuperDaemonSearch extends I18NMixin(SimpleColors) {
     this.wand = false;
     this.programRunning = false;
     this.showShortcut = false;
+    this.noAutofocus = false;
     this.loading = false;
     this.listeningForInput = false;
     this.commandContext = "*";
@@ -93,6 +94,10 @@ export class SuperDaemonSearch extends I18NMixin(SimpleColors) {
       // the top bar field shows Merlin's open shortcut while it sits idle,
       // the same chip the other top bar actions and menu rows use
       showShortcut: { type: Boolean, attribute: "show-shortcut" },
+      // a field that sits in a page's top bar must not take focus when the
+      // page loads: that skips everything before it (WCAG 2.4.3). Merlin's
+      // own dialog keeps autofocus.
+      noAutofocus: { type: Boolean, attribute: "no-autofocus" },
       commandContext: { type: String, attribute: "command-context" },
       focused: { type: Boolean, reflect: true },
     };
@@ -243,7 +248,7 @@ export class SuperDaemonSearch extends I18NMixin(SimpleColors) {
         label="${this.t.filterCommands || "Filter commands"}"
         type="text"
         auto-validate=""
-        autofocus
+        ?autofocus="${!this.noAutofocus}"
         part="filter"
       ></simple-fields-field>
       ${
