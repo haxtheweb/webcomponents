@@ -1153,18 +1153,19 @@ ${loader.styles}
     }
 
     /* first tab stop: past the network bar and the menu to the demo */
-    .skip-link {
+    /* outranks DDD's global body a:any-link colors */
+    body > a.skip-link[href] {
       position: absolute;
       left: var(--ddd-spacing-2, 8px);
       top: var(--ddd-spacing-2, 8px);
       z-index: 1000;
       padding: var(--ddd-spacing-2, 8px) var(--ddd-spacing-4, 16px);
-      background: var(--hax-ui-surface, white);
-      color: var(--hax-ui-text, black);
+      background: light-dark(white, var(--ddd-theme-default-coalyGray, #262626));
+      color: light-dark(var(--ddd-theme-default-nittanyNavy, #001e44), white);
       border-radius: var(--ddd-radius-sm, 4px);
       transform: translateY(-200%);
     }
-    .skip-link:focus {
+    body > a.skip-link[href]:focus {
       transform: none;
       outline: var(--ddd-focus-ring, 2px solid currentColor);
     }
@@ -2378,6 +2379,18 @@ ${loader.markup}
       if (!open && phone.matches) {
         globalThis.scrollTo(0, 0);
       }
+    }
+    // the skip link goes to the demo: on phones the open drawer makes main
+    // inert, so close the drawer first or focus has nowhere to land
+    const skipLink = document.querySelector('a.skip-link');
+    if (skipLink) {
+      skipLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (phone.matches && sidebar.classList.contains('open')) {
+          setDrawer(false);
+        }
+        mainContent.focus();
+      });
     }
 
     // dragging the rail's edge; dragging it most of the way shut collapses it
