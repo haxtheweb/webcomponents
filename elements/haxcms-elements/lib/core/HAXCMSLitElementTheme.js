@@ -148,6 +148,16 @@ class HAXCMSLitElementTheme extends HAXCMSTheme(
    * move focus to the target ourselves. WCAG 2.4.1 Bypass Blocks.
    */
   createRenderRoot() {
+    // haxtheweb/issues#3431: a static page can arrive with this theme drawn
+    // by the server, in a declarative shadow root (data-haxcms-ssr). The
+    // theme doesn't hydrate that markup: it draws itself fresh in the same
+    // root, so a page exported by an older or newer release still works
+    // with the code the CDN serves today. Lit would add its render after
+    // what is there, so the server's copy is cleared first; the browser has
+    // not painted between this and the first render.
+    if (this.shadowRoot && this.hasAttribute("data-haxcms-ssr")) {
+      this.shadowRoot.replaceChildren();
+    }
     const root = super.createRenderRoot();
     if (root && root.addEventListener && !this.__skipLinkHandler) {
       this.__skipLinkHandler = this.__skipLinkClick.bind(this);
