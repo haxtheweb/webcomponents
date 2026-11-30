@@ -436,7 +436,7 @@
     {
       "tag": "app-hax-import-url-dialog",
       "title": "",
-      "description": "The From a URL import: one HAX UI dialog that takes the URL and asks what kind of site it is, which picks the importer. The HAX UI dialog frame (titlebar, title, close button) on a native modal dialog. Use the helper rather than the element: const answer = await askImportUrl({ kinds, labels }); /...",
+      "description": "The From a URL import: one HAX UI dialog that takes the URL and asks what kind of site it is, which picks the importer. The HAX UI dialog frame (titlebar, title, close button) on a native modal dialog. Use the helper rather than the element: const answer = await askImportUrl({ kinds, labels, url,...",
       "package": "@haxtheweb/app-hax",
       "import": "@haxtheweb/app-hax/lib/v2/app-hax-import-url-dialog.js",
       "type": "element",
@@ -1471,6 +1471,33 @@
       "tags": ["Instructional", "link", "ebook", "book"]
     },
     {
+      "tag": "ecosystem-connect",
+      "title": "",
+      "description": "",
+      "package": "@haxtheweb/ecosystem-theme",
+      "import": "@haxtheweb/ecosystem-theme/lib/ecosystem-connect.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
+      "tag": "ecosystem-growth",
+      "title": "Ecosystem Growth",
+      "description": "HAX growing, drawn as a crystal: themes, elements and platforms appear in the order they were made around what they share, and the cache view shows what that sharing saves a visitor. Reads the growth data layer PRAW publishes (haxtheweb/issues#3409) from src; nothing is baked in.",
+      "package": "@haxtheweb/ecosystem-growth",
+      "import": "@haxtheweb/ecosystem-growth/ecosystem-growth.js",
+      "type": "element",
+      "haxCapable": true,
+      "tags": [
+        "Media",
+        "data",
+        "interactive",
+        "visualization",
+        "ecosystem",
+        "timeline"
+      ]
+    },
+    {
       "tag": "ecosystem-theme",
       "title": "",
       "description": "The hax.cloud theme: the HAX ecosystem as a website. Every page is a web, a tile or a tour from PRAW's ecosystem webs (its metadata.ecosystem says which), and every page has two views: - **Network view** (view=\"web\"): the interactive <ecosystem-web> routed to that page, and the page's own content...",
@@ -2221,6 +2248,16 @@
       "tags": []
     },
     {
+      "tag": "hax-future-goggles",
+      "title": "Hax Future Goggles",
+      "description": "The Future Traveler floating with his goggles lit; click him to travel to another time Future is what HAX's search and commands answers to (\"Ok Future\"). This block shows the Future Traveler whose goggles you see it through: he floats, his lenses glow, and every click (or a pick from the row of e...",
+      "package": "@haxtheweb/hax-marketing-theme",
+      "import": "@haxtheweb/hax-marketing-theme/lib/hax-future-goggles.js",
+      "type": "element",
+      "haxCapable": true,
+      "tags": ["Marketing", "content", "interactive"]
+    },
+    {
       "tag": "hax-future-traveler-mark",
       "title": "",
       "description": "The HAX mark in the top bar: the Future Traveler. He is decorative (hidden from assistive tech, never a tab stop), but click him and he glitches into the next era he has been to, the same eras the network bar's traveler remixes through, and stays there on every HAX screen until he is clicked agai...",
@@ -2924,7 +2961,7 @@
     {
       "tag": "haxcms-site-builder",
       "title": "",
-      "description": "build the site and everything off of this - This is a factory element, it doesn't do much on its own visually - it loads a site.json file and then utilizes this data in order to construct what theme it should load (element) in order to get everything off and running",
+      "description": "",
       "package": "@haxtheweb/haxcms-elements",
       "import": "@haxtheweb/haxcms-elements/lib/core/haxcms-site-builder.js",
       "type": "element",
@@ -6503,7 +6540,7 @@
     {
       "tag": "site-menu",
       "title": "",
-      "description": "Menu hierarchy Learner progress (haxtheweb/issues#3267): only the item of the page open now shows a ring around its icon area, filled to that page's percent as the visitor reads and engages, and a filled disc with a check once the page is done (it bursts once the first time that happens while it...",
+      "description": "Menu hierarchy Learner progress is not drawn here: My learning (progress/my-learning-button.js) is where a theme that presents it shows it, so menus carry no progress code.",
       "package": "@haxtheweb/haxcms-elements",
       "import": "@haxtheweb/haxcms-elements/lib/ui-components/navigation/site-menu.js",
       "type": "element",

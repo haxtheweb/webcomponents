@@ -3,7 +3,7 @@
 <!-- GENERATED FILE: do not edit by hand. Run `yarn run elements-readme` -->
 <!-- Descriptions come from each element's package.json; edit them there. -->
 
-Every element in this monorepo (259 packages). Browse them live with `yarn gallery`, or open an element's folder for its own README.
+Every element in this monorepo (260 packages). Browse them live with `yarn gallery`, or open an element's folder for its own README.
 
 | Element | Description | Package | Demo |
 | --- | --- | --- | --- |
@@ -63,6 +63,7 @@ Every element in this monorepo (259 packages). Browse them live with `yarn galle
 | [documentation-player](./documentation-player/) | Living documentation for a web component: animated walkthrough, video tutorial, demo, docs and schema | `@haxtheweb/documentation-player` | [demo](./documentation-player/demo/) |
 | [doodle-board](./doodle-board/) | Draw, mark up an image with feedback, or sign: a canvas element with a HAX doodle input | `@haxtheweb/doodle-board` | [demo](./doodle-board/demo/) |
 | [dynamic-import-registry](./dynamic-import-registry/) | maintain manage the registration and usage of dynamic imports | `@haxtheweb/dynamic-import-registry` |  |
+| [ecosystem-growth](./ecosystem-growth/) | How a project grew over time and what its reuse saves, drawn as a crystal from PRAW's growth data (themes, elements, platforms, cache). | `@haxtheweb/ecosystem-growth` | [demo](./ecosystem-growth/demo/) |
 | [ecosystem-theme](./ecosystem-theme/) | The hax.cloud theme: the HAX ecosystem web as a website, with a Web view and a Site view of every page | `@haxtheweb/ecosystem-theme` | [demo](./ecosystem-theme/demo/) |
 | [ecosystem-web](./ecosystem-web/) | The HAX ecosystem web: tiles on rings, their connections, sub-webs and step-by-step tours, routable by attribute. | `@haxtheweb/ecosystem-web` | [demo](./ecosystem-web/demo/) |
 | [editable-table](./editable-table/) | A table that's editable | `@haxtheweb/editable-table` | [demo](./editable-table/demo/) |
