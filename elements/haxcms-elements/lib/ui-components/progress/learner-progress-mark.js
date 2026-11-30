@@ -44,7 +44,8 @@ export const learnerProgressMarkStyles = css`
     justify-content: center;
     width: var(--map-menu-progress-size, 18px);
     height: var(--map-menu-progress-size, 18px);
-    margin: 0 var(--ddd-spacing-2, 8px) 0 0;
+    margin: 0;
+    margin-inline-end: var(--ddd-spacing-2, 8px);
     border-radius: var(--ddd-radius-circle, 100%);
     border-width: var(--ddd-border-size-sm, 2px);
     border-style: solid;
