@@ -47,6 +47,18 @@ describe("ssrStyles", () => {
     expect(shell.length).to.equal(full.length - 2);
   });
 
+  it("a class that asks for it keeps the reset, never SimpleColors", () => {
+    class KeepsReset extends DDD {
+      static get ssrKeepsDDDReset() {
+        return true;
+      }
+    }
+    const shell = KeepsReset.ssrStyles;
+    expect(shell).to.include(DDDReset);
+    expect(shell).to.not.include(SimpleColorsStyles);
+    expect(shell.length).to.equal(KeepsReset.elementStyles.length - 1);
+  });
+
   it("works for DDDSuper on its own, without SimpleColors", () => {
     const shell = SsrStylesPlain.ssrStyles;
     expect(shell).to.include(own);

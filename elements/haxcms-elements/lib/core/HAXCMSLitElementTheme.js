@@ -156,6 +156,14 @@ class HAXCMSLitElementTheme extends HAXCMSTheme(
     // what is there, so the server's copy is cleared first; the browser has
     // not painted between this and the first render.
     if (this.shadowRoot && this.hasAttribute("data-haxcms-ssr")) {
+      // the page title the server drew; the theme's code usually runs before
+      // the site's data is in the store, so site-active-title shows this
+      // until it is (instead of no title for a few frames, which moved the
+      // page)
+      const drawnTitle = this.shadowRoot.querySelector("site-active-title h1");
+      this.serverPageTitle = drawnTitle
+        ? drawnTitle.textContent.replace(/\s+/g, " ").trim()
+        : "";
       this.shadowRoot.replaceChildren();
     }
     const root = super.createRenderRoot();
@@ -511,6 +519,16 @@ class HAXCMSLitElementTheme extends HAXCMSTheme(
         attribute: "theme-ready",
       },
     };
+  }
+  /**
+   * A server-drawn theme keeps the DDD reset in its first-paint styles
+   * (DDDSuper ssrStyles): the page title (site-active-title renders into the
+   * theme's shadow root) and other headings there are laid out by it, and a
+   * first paint without it moved them once the theme's code ran
+   * (haxtheweb/issues#3431). It is one copy per page.
+   */
+  static get ssrKeepsDDDReset() {
+    return true;
   }
   static get styles() {
     let styles = [];

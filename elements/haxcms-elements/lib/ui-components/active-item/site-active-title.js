@@ -107,11 +107,13 @@ class SiteActiveTitle extends I18NMixin(LitElement) {
     changedProperties.forEach((oldValue, propName) => {
       if (propName == "dynamicMethodology") {
         this._applyHideTitle();
-        this.__title = this._makeTitle(
-          this.dynamicMethodology,
-          this.activeTitle,
-          this.parentTitle,
-          this.ancestorTitle,
+        this._setTitle(
+          this._makeTitle(
+            this.dynamicMethodology,
+            this.activeTitle,
+            this.parentTitle,
+            this.ancestorTitle,
+          ),
         );
       }
       if (propName == "editMode" && oldValue !== undefined) {
@@ -146,11 +148,13 @@ class SiteActiveTitle extends I18NMixin(LitElement) {
                           haxStore.activeHaxBody.querySelector("page-break");
                         if (pageBreakTitle) {
                           this.activeTitle = pageBreakTitle.title;
-                          this.__title = this._makeTitle(
-                            this.dynamicMethodology,
-                            this.activeTitle,
-                            this.parentTitle,
-                            this.ancestorTitle,
+                          this._setTitle(
+                            this._makeTitle(
+                              this.dynamicMethodology,
+                              this.activeTitle,
+                              this.parentTitle,
+                              this.ancestorTitle,
+                            ),
                           );
                         }
                         break;
@@ -318,11 +322,13 @@ class SiteActiveTitle extends I18NMixin(LitElement) {
         const _mobx_val_0 = toJS(store.activeTitle);
         applyFromStore(_reaction, () => {
           this.activeTitle = _mobx_val_0;
-          this.__title = this._makeTitle(
-            this.dynamicMethodology,
-            this.activeTitle,
-            this.parentTitle,
-            this.ancestorTitle,
+          this._setTitle(
+            this._makeTitle(
+              this.dynamicMethodology,
+              this.activeTitle,
+              this.parentTitle,
+              this.ancestorTitle,
+            ),
           );
         });
       }),
@@ -332,11 +338,13 @@ class SiteActiveTitle extends I18NMixin(LitElement) {
         const _mobx_val_0 = toJS(store.ancestorTitle);
         applyFromStore(_reaction, () => {
           this.ancestorTitle = _mobx_val_0;
-          this.__title = this._makeTitle(
-            this.dynamicMethodology,
-            this.activeTitle,
-            this.parentTitle,
-            this.ancestorTitle,
+          this._setTitle(
+            this._makeTitle(
+              this.dynamicMethodology,
+              this.activeTitle,
+              this.parentTitle,
+              this.ancestorTitle,
+            ),
           );
         });
       }),
@@ -346,15 +354,49 @@ class SiteActiveTitle extends I18NMixin(LitElement) {
         const _mobx_val_0 = toJS(store.parentTitle);
         applyFromStore(_reaction, () => {
           this.parentTitle = _mobx_val_0;
-          this.__title = this._makeTitle(
-            this.dynamicMethodology,
-            this.activeTitle,
-            this.parentTitle,
-            this.ancestorTitle,
+          this._setTitle(
+            this._makeTitle(
+              this.dynamicMethodology,
+              this.activeTitle,
+              this.parentTitle,
+              this.ancestorTitle,
+            ),
           );
         });
       }),
     );
+  }
+  /**
+   * haxtheweb/issues#3431: in a theme the server drew, the title it drew
+   * stands until the site's data is in the store, so the heading doesn't
+   * disappear for the frames in between
+   */
+  connectedCallback() {
+    super.connectedCallback();
+    if (!this.__title) {
+      const root = this.getRootNode ? this.getRootNode() : null;
+      const host = root && root.host ? root.host : null;
+      if (
+        host &&
+        typeof host.serverPageTitle === "string" &&
+        host.serverPageTitle
+      ) {
+        this.__title = host.serverPageTitle;
+        this.__serverTitleFallback = true;
+      }
+    }
+  }
+  /**
+   * The title from the store. While the server's title stands in, an empty
+   * one (the store not loaded yet) leaves it; the first real one replaces it.
+   * @param {String} title
+   */
+  _setTitle(title) {
+    if (!title && this.__serverTitleFallback) {
+      return;
+    }
+    this.__serverTitleFallback = false;
+    this.__title = title;
   }
   /**
    * HTMLElement

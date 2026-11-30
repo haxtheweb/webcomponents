@@ -10,7 +10,10 @@ import { autorun, toJS } from "mobx";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { GlossyPageStyles } from "./lib/GlossyPageStyles.js";
-import { activateGlossyDesignSystem } from "./lib/GlossyDesignSystem.js";
+import {
+  activateGlossyDesignSystem,
+  GlossyDesignSystemDefinition,
+} from "./lib/GlossyDesignSystem.js";
 import "@haxtheweb/haxcms-elements/lib/ui-components/active-item/site-active-title.js";
 
 import "./lib/glossy-portfolio-card.js";
@@ -85,6 +88,15 @@ export class GlossyPortfolioTheme extends DDDSuper(
     // (lib/GlossyDesignSystem.js): its tokens, the page typography and the
     // underlined content links, plus the Manrope and Inter faces HAX serves
     activateGlossyDesignSystem();
+  }
+
+  /**
+   * The design system this theme turns on when it runs (firstUpdated), for
+   * a server render to put on a drawn page from the start: its page-level
+   * styles and the font families it serves (haxtheweb/issues#3431).
+   */
+  static get ssrDesignSystem() {
+    return GlossyDesignSystemDefinition;
   }
 
   // Lit scoped styles
