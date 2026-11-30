@@ -68,6 +68,16 @@ export const HaxUiAdminTokens = [
           transparent
         )
       );
+      /* the edge of a bar or menu that floats over page content (the
+         editor's block toolbar and its pop-up menus). In light mode a white
+         surface on a white or paper page has only its shadow to show where
+         it ends, so it takes the strong line (3:1 against light pages); in
+         dark mode the surface already stands off the page and keeps the
+         quiet line */
+      --hax-ui-line-float: light-dark(
+        var(--hax-ui-line-strong),
+        var(--hax-ui-line)
+      );
       --hax-ui-hover: light-dark(
         var(--ddd-theme-default-limestoneMaxLight, #f2f2f4),
         color-mix(

@@ -984,6 +984,8 @@ export class PageBreak extends IntersectionObserverMixin(
                 }"
                 key-shortcuts="${actionsShortcut.aria}"
                 @click="${this._toggleMenu}"
+                @pointerenter="${this._menuHoverEnter}"
+                @pointerleave="${this._menuHoverLeave}"
               ></simple-toolbar-button>
               <simple-context-menu id="menu" title="${this.t.pageActions}">
                 <simple-toolbar-button
@@ -1106,6 +1108,18 @@ export class PageBreak extends IntersectionObserverMixin(
     const menu = this.shadowRoot.querySelector("#menu");
     if (!menu) return;
     menu.toggle(e.target);
+  }
+  /**
+   * A mouse resting on the pencil opens Page Actions, like the top bar's
+   * user and site settings menus; a tap still opens it on touch
+   */
+  _menuHoverEnter(e) {
+    const menu = this.shadowRoot.querySelector("#menu");
+    if (menu && menu.hoverEnter) menu.hoverEnter(e);
+  }
+  _menuHoverLeave(e) {
+    const menu = this.shadowRoot.querySelector("#menu");
+    if (menu && menu.hoverLeave) menu.hoverLeave(e);
   }
 
   _editPage(_e) {
