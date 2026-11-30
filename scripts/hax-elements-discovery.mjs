@@ -15,9 +15,7 @@
 
 import fs from "fs";
 import path from "path";
-import { promisify } from "util";
-import globCallback from "glob";
-const glob = promisify(globCallback);
+import { listFiles } from "./lib/list-files.mjs";
 
 /**
  * Extract element name from file content using various methods
@@ -403,14 +401,15 @@ async function discoverHaxElements() {
 
   try {
     // Find all JavaScript files in elements directory
-    const files = await glob("./elements/**/*.js", {
-      ignore: [
-        "./elements/**/demo/**",
-        "./elements/**/test/**",
-        "./elements/**/node_modules/**",
-        "./elements/**/*.test.js",
-        "./elements/**/*.min.js",
-      ],
+    // the same list glob("./elements/**/*.js") with the demo, test and
+    // node_modules ignores returned, from a plain directory walk
+    const files = listFiles("elements", {
+      prefix: "./elements/",
+      skipDirs: ["demo", "test", "node_modules"],
+      include: (name) =>
+        name.endsWith(".js") &&
+        !name.endsWith(".test.js") &&
+        !name.endsWith(".min.js"),
     });
 
     console.log(
