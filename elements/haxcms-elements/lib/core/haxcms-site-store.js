@@ -15,7 +15,6 @@ import { localStorageGet } from "@haxtheweb/utils/lib/storage.js";
 import { JsonOutlineSchema } from "@haxtheweb/json-outline-schema/json-outline-schema.js";
 import { DeviceDetails } from "@haxtheweb/replace-tag/lib/PerformanceDetect.js";
 import { SimpleIconsetStore } from "@haxtheweb/simple-icon/lib/simple-iconset.js";
-import { UserScaffoldInstance } from "@haxtheweb/user-scaffold/user-scaffold.js";
 import { parsePreviewFrameName } from "./utils/HAXCMSPreview.js";
 import { I18NManagerStore } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 configure({ enforceActions: false }); // strict mode off
@@ -1866,12 +1865,20 @@ class HAXCMSSiteStore extends HTMLElement {
       }
     });
     // View Only Mode was replaced by preview (haxtheweb/issues#2951); clear
-    // a leftover flag once so nobody is left without an editor or a way out
-    if (
-      UserScaffoldInstance &&
-      UserScaffoldInstance.readMemory("ViewOnlyMode")
-    ) {
-      UserScaffoldInstance.deleteMemory("ViewOnlyMode", "long");
+    // a leftover flag once so nobody is left without an editor or a way out.
+    // The flag sits in user-scaffold's long-term memory (localStorage); the
+    // store only loads user-scaffold when the flag is actually there, so a
+    // site that never used it doesn't download the learner profile
+    const ltMemory = localStorageGet("user-scaffold-ltMemory", null);
+    if (ltMemory && typeof ltMemory === "object" && ltMemory.ViewOnlyMode) {
+      import("@haxtheweb/user-scaffold/user-scaffold.js").then(
+        ({ UserScaffoldInstance }) => {
+          if (UserScaffoldInstance) {
+            UserScaffoldInstance.deleteMemory("ViewOnlyMode", "long");
+          }
+        },
+        () => {},
+      );
     }
 
     autorun(() => {

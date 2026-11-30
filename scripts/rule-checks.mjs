@@ -81,6 +81,12 @@
  *     imports a tag from) names a file an element ships, and the
  *     haxcms-elements demo copy matches it (praw RULES.md 69qeidwq)
  *
+ *   node scripts/rule-checks.mjs ddd-block
+ *     an element tagged Instructional that is a block (not inlineOnly) draws
+ *     the DDD block frame from d-d-d/lib/DDDBlock.js, itself or through a
+ *     base class it imports (praw RULES.md, DDD Layers); BLOCK_EXEMPT lists
+ *     the exceptions with their reason
+ *
  *   Browser Support (non-Baseline APIs) is compared per changed file by
  *   scripts/baseline-apis-check.mjs, which needs ESLint, in the build workflow.
  *
@@ -310,6 +316,94 @@ export function themeFindings(themes, sources) {
     if (!decls.some((e) => reaches(e)))
       out.push(
         `${file}: theme ${tag} does not extend HAXCMSLitElementTheme (or HAXCMSLitElement)`,
+      );
+  }
+  return out;
+}
+
+/* ---------- Instructional elements draw the DDD block ---------- */
+// The DDD layers rule (praw RULES.md): an instructional element (gizmo tag
+// "Instructional") that stands as a block on the page draws the DDD block
+// frame from d-d-d/lib/DDDBlock.js, itself or through a base class it
+// imports (QuestionElement for the question types). Inline helpers
+// (inlineOnly: footnotes, terms, math) sit inside text and draw no frame.
+// Elements that are neither go here with the reason.
+export const BLOCK_EXEMPT = {
+  "star-rating":
+    "a rating control placed inside other blocks (cards, rubric scales); a frame of its own would nest",
+  "branching-scene":
+    "one scene inside branching-scenario, which draws the frame around all of them",
+  "lesson-highlight":
+    "one highlight inside lesson-overview, which draws the frame around them",
+  "ebook-button": "a link button, not a block",
+  "worksheet-download": "a download button, not a block",
+};
+export function blockFindings(schemas, sources, exempt = BLOCK_EXEMPT) {
+  // the file that defines each tag, and each file's own imports
+  const defines = new Map();
+  const imports = new Map();
+  for (const [file, text] of Object.entries(sources)) {
+    for (const m of text.matchAll(
+      /static\s+get\s+tag\s*\(\)\s*\{\s*return\s+["']([a-z0-9-]+)["']/g,
+    ))
+      if (!defines.has(m[1])) defines.set(m[1], file);
+    for (const m of text.matchAll(
+      /customElements\.define\(\s*["']([a-z0-9-]+)["']/g,
+    ))
+      if (!defines.has(m[1])) defines.set(m[1], file);
+    const deps = [];
+    for (const m of text.matchAll(
+      /^\s*(?:import|export)\s+(?:[^'";]*?\s+from\s+)?["']([^"']+)["']/gm,
+    )) {
+      const spec = m[1];
+      if (spec.startsWith("@haxtheweb/"))
+        deps.push("elements/" + spec.slice("@haxtheweb/".length));
+      else if (spec.startsWith("."))
+        deps.push(
+          path.posix.normalize(path.posix.join(path.posix.dirname(file), spec)),
+        );
+    }
+    imports.set(file, deps);
+  }
+  const drawsBlock = (file) => {
+    const seen = new Set();
+    const stack = [file];
+    while (stack.length) {
+      const f = stack.pop();
+      if (seen.has(f)) continue;
+      seen.add(f);
+      for (const d of imports.get(f) || []) {
+        if (d === "elements/d-d-d/lib/DDDBlock.js") return true;
+        // only HAX's own element code, not the design system or utilities
+        if (
+          !/^elements\/(d-d-d|utils|i18n-manager|simple-icon|simple-colors)/.test(
+            d,
+          )
+        )
+          stack.push(d);
+      }
+    }
+    return false;
+  };
+  const out = [];
+  for (const [file, schema] of Object.entries(schemas)) {
+    const gizmo = (schema && schema.gizmo) || {};
+    const tags = (gizmo.tags || []).map((t) => String(t).toLowerCase());
+    if (!tags.includes("instructional")) continue;
+    const meta = Object.assign({}, schema.meta || {}, gizmo.meta || {});
+    if (meta.inlineOnly) continue;
+    const tag = path.posix.basename(file).replace(/\.haxProperties\.json$/, "");
+    if (exempt[tag]) continue;
+    const defined = defines.get(tag);
+    if (!defined) {
+      out.push(
+        `${file}: ${tag} is tagged Instructional but no element file defines it`,
+      );
+      continue;
+    }
+    if (!drawsBlock(defined))
+      out.push(
+        `${defined}: ${tag} is an instructional block but does not draw the DDD block frame (DDDBlockStyles from @haxtheweb/d-d-d/lib/DDDBlock.js, class="ddd-block"); inline helpers set inlineOnly`,
       );
   }
   return out;
@@ -652,6 +746,25 @@ function run(check, args, root = ROOT) {
     }
     return themeFindings(themes, sources);
   }
+  if (check === "ddd-block") {
+    const schemas = {};
+    for (const f of tracked(root, ["elements/*/lib/*.haxProperties.json"])) {
+      try {
+        schemas[f] = JSON.parse(fs.readFileSync(path.join(root, f), "utf8"));
+      } catch {
+        // not JSON: other checks report it
+      }
+    }
+    const sources = {};
+    for (const f of tracked(root, [
+      "elements/*/*.js",
+      "elements/*/lib/**/*.js",
+    ])) {
+      if (/\/test\/|\/demo\/|\.min\.js$/.test(f)) continue;
+      sources[f] = fs.readFileSync(path.join(root, f), "utf8");
+    }
+    return blockFindings(schemas, sources);
+  }
   if (check === "wc-registry") {
     const read = (f) => JSON.parse(fs.readFileSync(path.join(root, f), "utf8"));
     const demoFile = "elements/haxcms-elements/demo/wc-registry.json";
@@ -728,12 +841,13 @@ if (isMain) {
           "secrets",
           "model-calls",
           "wc-registry",
+          "ddd-block",
           ...Object.keys(COUNTED),
         ]
       : [check];
   if (!check) {
     console.error(
-      `usage: node scripts/rule-checks.mjs <typescript|node-version|package-names|themes|secrets|model-calls|wc-registry|${Object.keys(COUNTED).join("|")}|all> [--base <ref>] [--update-baseline]`,
+      `usage: node scripts/rule-checks.mjs <typescript|node-version|package-names|themes|secrets|model-calls|wc-registry|ddd-block|${Object.keys(COUNTED).join("|")}|all> [--base <ref>] [--update-baseline]`,
     );
     process.exit(2);
   }

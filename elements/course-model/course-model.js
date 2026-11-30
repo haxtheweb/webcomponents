@@ -7,6 +7,7 @@ import { SchemaBehaviors } from "@haxtheweb/schema-behaviors/schema-behaviors.js
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import "./lib/model-option.js";
 import "./lib/model-info.js";
+import { DDDBlockStyles } from "@haxtheweb/d-d-d/lib/DDDBlock.js";
 /**
  * `course-model`
  * `view 3d models with multiple angel rotation for a course experience`
@@ -197,6 +198,7 @@ class CourseModel extends I18NMixin(SchemaBehaviors(LitElement)) {
 
   static get styles() {
     return [
+      DDDBlockStyles,
       css`
         :host {
           display: block;
@@ -431,7 +433,7 @@ class CourseModel extends I18NMixin(SchemaBehaviors(LitElement)) {
   render() {
     return html`
       <meta property="oer:image" content="${this.poster}" />
-      <div class="model-wrap">
+      <div class="model-wrap ddd-block">
         <div id="toolbar-wrap">
           <div id="nav">
             <button

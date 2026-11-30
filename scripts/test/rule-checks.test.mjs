@@ -21,6 +21,7 @@ import {
   secretFindings,
   modelCallFindings,
   registryFindings,
+  blockFindings,
 } from "../rule-checks.mjs";
 
 test("typescript: flags .ts, .tsx, .mts and .cts, allows .d.ts and .js", () => {
@@ -395,4 +396,51 @@ test("wc-registry: @haxtheweb entries resolve, and the demo copy matches", () =>
     )[0],
     /differs/,
   );
+});
+
+test("ddd-block: instructional blocks draw the DDD block frame, themselves or through a base", () => {
+  const schema = (tags, meta) => ({ gizmo: { tags, meta: meta || {} } });
+  const schemas = {
+    "elements/quiz/lib/quiz.haxProperties.json": schema(["Instructional"]),
+    "elements/drill/lib/drill.haxProperties.json": schema(["instructional"]),
+    "elements/term/lib/term.haxProperties.json": schema(["Instructional"], {
+      inlineOnly: true,
+    }),
+    "elements/card/lib/card.haxProperties.json": schema(["Content"]),
+    "elements/badge/lib/badge.haxProperties.json": schema(["Instructional"]),
+    "elements/rate/lib/rate.haxProperties.json": schema(["Instructional"]),
+  };
+  const sources = {
+    // a block that draws the frame itself
+    "elements/quiz/quiz.js":
+      'import { DDDBlockStyles } from "@haxtheweb/d-d-d/lib/DDDBlock.js";\nclass Q { static get tag() { return "quiz"; } }',
+    // one that gets it from a base class in another package
+    "elements/drill/drill.js":
+      'import { QuestionElement } from "@haxtheweb/base/lib/QuestionElement.js";\nclass D extends QuestionElement { static get tag() { return "drill"; } }',
+    "elements/base/lib/QuestionElement.js":
+      'import { DDDBlockStyles } from "../../d-d-d/lib/DDDBlock.js";\nexport class QuestionElement {}',
+    "elements/term/term.js": 'customElements.define("term", class {});',
+    "elements/card/card.js": 'customElements.define("card", class {});',
+    // a planted block without the frame
+    "elements/badge/badge.js":
+      'import "./lib/sticker.js";\nclass B { static get tag() { return "badge"; } }',
+    "elements/badge/lib/sticker.js": "export const x = 1;",
+    "elements/rate/rate.js": 'customElements.define("rate", class {});',
+  };
+  const got = blockFindings(schemas, sources, {
+    rate: "a control inside blocks",
+  });
+  assert.equal(got.length, 1, got.join("\n"));
+  assert.ok(
+    got[0].startsWith(
+      "elements/badge/badge.js: badge is an instructional block",
+    ),
+  );
+  // an instructional schema with no element behind it is reported too
+  const orphan = blockFindings(
+    { "elements/gone/lib/gone.haxProperties.json": schema(["Instructional"]) },
+    {},
+    {},
+  );
+  assert.equal(orphan.length, 1);
 });
