@@ -26,7 +26,7 @@
  * Without an accent-color attribute nothing is set; use a fallback, e.g.
  * var(--ddd-accent-color, var(--ddd-theme-default-beaverBlue)).
  */
-import { css, unsafeCSS } from "lit";
+import { unsafeCSS } from "lit";
 
 /**
  * SimpleColors name -> [DDD colour, DDD colour in dark mode, ink on colour]
@@ -85,6 +85,6 @@ const rules = Object.keys(DDDAccentMap)
   })
   .join("\n");
 
-export const DDDAccentStyles = css`
-  ${unsafeCSS(rules)}
-`;
+// built rules only, so unsafeCSS directly: a css template holding nothing
+// but an interpolation trips template CSS minifiers in bundling sites
+export const DDDAccentStyles = unsafeCSS(rules);
