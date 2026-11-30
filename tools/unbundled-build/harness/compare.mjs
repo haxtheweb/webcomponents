@@ -15,8 +15,13 @@
  *   be equal (formatting may differ, the program may not). In `minify` mode
  *   two minifiers cannot be compared statement by statement, so each side
  *   only has to parse.
- * - Import specifiers, in both modes: the exact source text of every static
- *   import, re-export and literal dynamic import, in order, must be equal.
+ * - Import specifiers: the exact source text of every static import,
+ *   re-export and literal dynamic import, in order, must be equal. In
+ *   `minify` mode (two different minifiers) literal dynamic imports are
+ *   compared as a multiset and non-literal ones by count; see
+ *   sameSpecifiersMinified. `--strict-specifiers` (a minified file against
+ *   its own input) requires every literal specifier in order; see
+ *   sameLiteralSpecifiers.
  * - `--byte-identical <prefix>` (repeatable): files under this relative
  *   prefix must be byte-identical, JS included (the minify excludes).
  *
@@ -353,6 +358,41 @@ function sameSpecifiers(a, b) {
   return true;
 }
 
+/**
+ * A minified file against its own input: every literal specifier (static
+ * and dynamic) equal and in order, and the same number of non-literal
+ * dynamic imports (their argument is code whose local names minify).
+ */
+export function sameLiteralSpecifiers(a, b) {
+  const literal = (list) =>
+    list
+      .filter((s) => s.kind !== "dynamic-expr")
+      .map((s) => `${s.kind}:${s.text}`);
+  const count = (list) => list.filter((s) => s.kind === "dynamic-expr").length;
+  return (
+    literal(a).join("\0") === literal(b).join("\0") && count(a) === count(b)
+  );
+}
+
+/**
+ * The same imports after two different minifiers: static specifiers equal
+ * in order (they decide evaluation order), literal dynamic specifiers equal
+ * as a multiset (a minifier may move the function that holds one), and the
+ * same number of non-literal dynamic imports (their argument is code, which
+ * two minifiers name differently).
+ */
+export function sameSpecifiersMinified(a, b) {
+  const pick = (list, kind) =>
+    list.filter((s) => s.kind === kind).map((s) => s.text);
+  const staticA = pick(a, "static");
+  const staticB = pick(b, "static");
+  if (staticA.join("\0") !== staticB.join("\0")) return false;
+  const dynA = pick(a, "dynamic").sort();
+  const dynB = pick(b, "dynamic").sort();
+  if (dynA.join("\0") !== dynB.join("\0")) return false;
+  return pick(a, "dynamic-expr").length === pick(b, "dynamic-expr").length;
+}
+
 /** where two texts first differ, with some context, for a readable example */
 export function firstDiff(a, b) {
   const n = Math.min(a.length, b.length);
@@ -475,7 +515,13 @@ export async function compareDirs(expectedDir, actualDir, options = {}) {
         expected: ia.error || null,
         actual: ib.error || null,
       });
-    } else if (!sameSpecifiers(ia.specifiers, ib.specifiers)) {
+    } else if (
+      !(mode !== "minify"
+        ? sameSpecifiers(ia.specifiers, ib.specifiers)
+        : options.strictSpecifiers
+          ? sameLiteralSpecifiers(ia.specifiers, ib.specifiers)
+          : sameSpecifiersMinified(ia.specifiers, ib.specifiers))
+    ) {
       const n = Math.max(ia.specifiers.length, ib.specifiers.length);
       const diffs = [];
       for (let i = 0; i < n && diffs.length < 5; i += 1) {
@@ -593,6 +639,7 @@ async function main() {
     else if (argv[i] === "--byte-identical")
       options.byteIdentical.push(argv[(i += 1)]);
     else if (argv[i] === "--out") out = argv[(i += 1)];
+    else if (argv[i] === "--strict-specifiers") options.strictSpecifiers = true;
     else if (argv[i] === "--expect-only-actual")
       (options.expectOnlyActual = options.expectOnlyActual || []).push(
         argv[(i += 1)],

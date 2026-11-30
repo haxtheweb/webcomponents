@@ -25,7 +25,7 @@ export default {
     /** Minify JS, compile JS to a lower language target */
     esbuild({
       minify: true,
-      target: ["chrome120", "firefox121", "edge120", "safari17.2"],
+      target: ["chrome126", "edge126", "firefox128", "safari17.5"],
     }),
     /** Bundle assets references via import.meta.url */
     importMetaAssets(),
