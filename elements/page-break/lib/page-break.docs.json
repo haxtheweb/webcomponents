@@ -451,13 +451,19 @@
         {
           "property": "published",
           "title": "Published",
-          "description": "Unpublished pages are hidden from end users.",
+          "description": "Visitors only see published pages. Unpublishing hides this page and every page under it from visitors, menus included; logged-in editors still see it.",
+          "inputMethod": "boolean"
+        },
+        {
+          "property": "hideInMenu",
+          "title": "Hide in menu",
+          "description": "Leave this page out of menus and navigation. Unlike unpublishing, the page stays public and opens for anyone with its URL.",
           "inputMethod": "boolean"
         },
         {
           "property": "locked",
           "title": "Lock page",
-          "description": "Lock or unlock all elements on this page.",
+          "description": "Stop changes to this page (content, publish status, deleting) until it is unlocked. Does not change who can see it.",
           "inputMethod": "boolean"
         },
         {
@@ -473,12 +479,36 @@
           "inputMethod": "textfield"
         },
         {
+          "property": "description",
+          "title": "Description",
+          "description": "Description used in collections and search engine optimization.",
+          "inputMethod": "textfield"
+        },
+        {
           "property": "image",
           "title": "Media",
           "description": "Media that represents the page, used in some themes and views.",
           "inputMethod": "haxupload",
           "noCamera": true,
           "noVoiceRecord": true
+        },
+        {
+          "property": "hideTitle",
+          "title": "Hide page title",
+          "description": "The page title shows by default. Hide it when the page starts with its own heading, such as a hero.",
+          "inputMethod": "boolean"
+        },
+        {
+          "property": "icon",
+          "title": "Icon",
+          "description": "Icon associated with this page in the site.",
+          "inputMethod": "iconpicker"
+        },
+        {
+          "property": "accentColor",
+          "title": "Accent color",
+          "description": "Color associated with this page in the site.",
+          "inputMethod": "colorpicker"
         },
         {
           "property": "noderefs",
@@ -501,12 +531,6 @@
       ],
       "developer": [
         {
-          "property": "description",
-          "title": "Description",
-          "description": "Description used in collections and search engine optimization.",
-          "inputMethod": "textfield"
-        },
-        {
           "property": "entityType",
           "title": "Entity Type",
           "description": "Defaults to page unless set otherwise.",
@@ -517,30 +541,6 @@
             "taxonomyTerm": "Taxonomy Term",
             "region": "Region"
           }
-        },
-        {
-          "property": "icon",
-          "title": "Icon",
-          "description": "Icon associated with this page in the site.",
-          "inputMethod": "iconpicker"
-        },
-        {
-          "property": "accentColor",
-          "title": "Accent color",
-          "description": "Color associated with this page in the site.",
-          "inputMethod": "colorpicker"
-        },
-        {
-          "property": "hideInMenu",
-          "title": "Hide in menu",
-          "description": "Hide this page from menus while keeping its URL.",
-          "inputMethod": "boolean"
-        },
-        {
-          "property": "hideTitle",
-          "title": "Hide page title",
-          "description": "The page title shows by default. Hide it when the page starts with its own heading, such as a hero.",
-          "inputMethod": "boolean"
         },
         {
           "property": "developerTheme",
@@ -582,7 +582,7 @@
       }
     ]
   },
-  "surfaceHash": "be666ba5a492",
+  "surfaceHash": "383c3ca3e050",
   "walkthroughs": [],
   "videos": [],
   "motion": {

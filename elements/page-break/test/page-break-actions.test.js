@@ -533,6 +533,28 @@ describe("page-break hax hooks", () => {
     expect(offered.includes("noderefs")).to.equal(true);
   });
 
+  it("groups the page status controls together at the top of advanced", async () => {
+    // published, hide in menu and lock all change how a page behaves, so
+    // they sit side by side where an admin can reason about them at once
+    // (haxtheweb/issues#3067)
+    const url = customElements.get("page-break").haxProperties;
+    const schema = await (await fetch(url)).json();
+    const advanced = schema.settings.advanced.map((field) => field.property);
+    expect(advanced.slice(0, 3)).to.deep.equal([
+      "published",
+      "hideInMenu",
+      "locked",
+    ]);
+    // the developer group keeps only developer-facing fields
+    const developer = schema.settings.developer.map((field) => field.property);
+    expect(developer).to.deep.equal(["entityType", "developerTheme", "author"]);
+    // every field still appears exactly once across the groups
+    const offered = Object.values(schema.settings)
+      .flat()
+      .map((field) => field.property);
+    expect(new Set(offered).size).to.equal(offered.length);
+  });
+
   it("skips building the form lists without a loaded manifest", async () => {
     const el = await fixture(
       html`<page-break title="No manifest"></page-break>`,
