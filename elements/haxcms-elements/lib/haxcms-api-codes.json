@@ -401,6 +401,24 @@
       ]
     },
     {
+      "code": "KIT_CHOICES_MALFORMED",
+      "en": "The answers for this Kit were sent in a form HAX can't read.",
+      "match": ["build\\.choices must be an object keyed by choice id"]
+    },
+    {
+      "code": "KIT_CHOICE_REQUIRED",
+      "en": "Answer \"{choice}\" to start a site from this Kit.",
+      "match": ["choice \"(?<choice>[^\"]+)\" is required"]
+    },
+    {
+      "code": "KIT_CHOICE_INVALID",
+      "en": "The answer for \"{choice}\" doesn't fit this Kit.",
+      "match": [
+        "unknown choice \"(?<choice>[^\"]+)\"",
+        "choice \"(?<choice>[^\"]+)\" must be .+"
+      ]
+    },
+    {
       "code": "ITEM_COUNT_MISMATCH",
       "en": "The number of pages changed unexpectedly, so nothing was saved.",
       "match": ["item count mismatch.*"]
