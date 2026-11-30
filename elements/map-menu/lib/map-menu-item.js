@@ -7,26 +7,12 @@ import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import "@haxtheweb/simple-tooltip/simple-tooltip.js";
-import {
-  MapMenuProgressStrings,
-  mapMenuProgressStyles,
-  renderProgressLabel,
-  renderProgressMark,
-  mapMenuActiveRingStyles,
-  hasActiveRing,
-  activeRingText,
-  renderActiveRing,
-  renderActiveRingLabel,
-  updateActiveRing,
-} from "./map-menu-progress.js";
 class MapMenuItem extends I18NMixin(LitElement) {
   /**
    * LitElement constructable styles enhancement
    */
   static get styles() {
     return [
-      mapMenuProgressStyles,
-      ...mapMenuActiveRingStyles,
       css`
         :host {
           display: block;
@@ -153,10 +139,6 @@ class MapMenuItem extends I18NMixin(LitElement) {
         :host(:not([icon=""])) button {
           padding: 10px 0 10px 4px;
         }
-        /* the ring of the page open now stands where an icon would */
-        :host(:not([is-nested])) button.ring-no-icon {
-          padding-left: var(--ddd-spacing-4);
-        }
         :host([status="new"]) a::after {
           border-right: 8px solid green;
           content: "";
@@ -216,13 +198,8 @@ class MapMenuItem extends I18NMixin(LitElement) {
    * LitElement life cycle - render callback
    */
   render() {
-    const ring = hasActiveRing(this.activeProgress);
-    return html` <a
-        tabindex="-1"
-        href="${this.url}"
-        title="${this.linkTitle()}"
-      >
-        <button class="${ring && !this.icon ? "ring-no-icon" : ""}">
+    return html` <a tabindex="-1" href="${this.url}" title="${this.itemtitle}">
+        <button>
           ${
             !this.published
               ? html`<simple-icon-lite
@@ -233,28 +210,23 @@ class MapMenuItem extends I18NMixin(LitElement) {
               : ``
           }
           ${
-            ring
-              ? this.renderActiveRing()
-              : this.icon
-                ? html`
-                    <simple-icon-lite
-                      icon="${this.icon}"
-                      id="icon"
-                    ></simple-icon-lite>
-                    ${
-                      this.iconLabel
-                        ? html`<simple-tooltip for="icon"
-                            >${this.iconLabel}</simple-tooltip
-                          >`
-                        : ``
-                    }
-                  `
-                : html`<div class="no-icon"></div>`
+            this.icon
+              ? html`
+                  <simple-icon-lite
+                    icon="${this.icon}"
+                    id="icon"
+                  ></simple-icon-lite>
+                  ${
+                    this.iconLabel
+                      ? html`<simple-tooltip for="icon"
+                          >${this.iconLabel}</simple-tooltip
+                        >`
+                      : ``
+                  }
+                `
+              : html`<div class="no-icon"></div>`
           }
-          ${renderProgressMark(this.progress)}
-          <span class="title"
-            >${this.itemtitle}${this.renderProgress()}${this.renderActiveProgress()}</span
-          >
+          <span class="title">${this.itemtitle}</span>
         </button>
       </a>
       ${
@@ -267,30 +239,6 @@ class MapMenuItem extends I18NMixin(LitElement) {
             </div>`
           : ``
       }`;
-  }
-  // hover text of the link: the title, plus the percent of the page open now
-  linkTitle() {
-    return hasActiveRing(this.activeProgress)
-      ? `${this.itemtitle}, ${activeRingText(this.activeProgress, this.t)}`
-      : this.itemtitle;
-  }
-  // the ring around the icon area of the page open now (keeps the icon and
-  // its page type tooltip)
-  renderActiveRing() {
-    return html`${renderActiveRing(this.activeProgress, this.icon, "icon")}
-    ${
-      this.icon && this.iconLabel
-        ? html`<simple-tooltip for="icon">${this.iconLabel}</simple-tooltip>`
-        : ``
-    }`;
-  }
-  // spoken percent of the page open now (", 49% complete")
-  renderActiveProgress() {
-    return renderActiveRingLabel(this.activeProgress, this.t);
-  }
-  // spoken progress after the title (", Done"); nothing without progress
-  renderProgress() {
-    return renderProgressLabel(this.progress, this.t);
   }
   static get tag() {
     return "map-menu-item";
@@ -309,11 +257,8 @@ class MapMenuItem extends I18NMixin(LitElement) {
     this.published = false;
     this.locked = false;
     this.status = "";
-    this.progress = "";
-    this.activeProgress = null;
     this.t = {
       pageIsUnpublished: "Page is unpublished",
-      ...MapMenuProgressStrings,
     };
     this.registerLocalization({
       context: this,
@@ -395,23 +340,6 @@ class MapMenuItem extends I18NMixin(LitElement) {
         type: String,
         reflect: true,
       },
-      /**
-       * Learner progress mark: done, in-progress, visited or not-started.
-       * Empty (the default) shows no mark.
-       */
-      progress: {
-        type: String,
-        reflect: true,
-      },
-      /**
-       * Percent (0 to 1) of the page this item opens, set only while it is
-       * the page open now: a ring around the icon area shows it. null (the
-       * default) shows no ring.
-       */
-      activeProgress: {
-        type: Number,
-        attribute: "active-progress",
-      },
     };
   }
   /**
@@ -423,7 +351,6 @@ class MapMenuItem extends I18NMixin(LitElement) {
         this.__selectedChanged(this.selected, this.id);
       }
     });
-    updateActiveRing(this, changedProperties);
   }
   __selectedChanged(selected, id) {
     if (selected === id) {

@@ -227,7 +227,6 @@ class CarbonTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
              done progress disc would fade into the disc; draw it in the
              opaque page background, which contrasts with the
              --cds-text-primary disc in light and dark */
-          --map-menu-progress-ring-on-color: var(--cds-background);
           --map-menu-item-active-item-color: var(--cds-text-primary);
           /* Carbon marks the selected side nav item with a 3px bar */
           --map-menu-item-active-accent-width: 3px;

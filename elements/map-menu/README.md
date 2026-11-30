@@ -1,25 +1,25 @@
 # &lt;map-menu&gt;
 
 Menu
+
 > Automated conversion of map-menu/
 
 ## Usage
+
 To use this web component in your project you can utilize one of the following styles of syntax.
 
 ```js
 /* In an existing module / web component */
-import '@haxtheweb/map-menu.js';
-
-
-
+import "@haxtheweb/map-menu.js";
 ```
 
 ## Develop / Demo
-Running `npm start` will start a local development server and open your default browser to display it. It will start watching *.js and lib/*.js files for changes automatically for your demo.
+
+Running `npm start` will start a local development server and open your default browser to display it. It will start watching _.js and lib/_.js files for changes automatically for your demo.
+
 ```bash
 $ npm start
 ```
-
 
 ## Contributing
 
@@ -32,4 +32,5 @@ $ npm start
 Menu
 
 ## License
+
 [Apache-2.0 License](http://opensource.org/licenses/Apache-2.0)

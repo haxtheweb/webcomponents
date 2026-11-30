@@ -119,22 +119,6 @@
       "hax": null
     },
     {
-      "name": "progress",
-      "property": "progress",
-      "type": "null",
-      "default": "null",
-      "description": "Learner progress mark for each item, keyed by item id. Shape: { <id>: \"done\" | \"in-progress\" | \"visited\" | \"not-started\" }. Empty (the default) shows no marks.",
-      "hax": null
-    },
-    {
-      "name": "active-progress",
-      "property": "activeProgress",
-      "type": "null",
-      "default": "null",
-      "description": "How much of the open page is done, from 0 to 1, shown as a ring. The selected item's ring fills to this value, turns into a check once it is done, and the percent is said on hover and to screen readers. null (the default) shows no ring.",
-      "hax": null
-    },
-    {
       "name": "lazy-children",
       "property": "lazyChildren",
       "type": "boolean",
@@ -157,7 +141,7 @@
     "selected"
   ],
   "hax": {},
-  "surfaceHash": "2670e7b2aefb",
+  "surfaceHash": "3b0702feae26",
   "walkthroughs": [
     {
       "id": "",
@@ -165,13 +149,13 @@
       "order": 0,
       "src": "map-menu.motion.json",
       "file": "lib/map-menu.motion.json",
-      "status": "awaiting"
+      "status": "stale"
     }
   ],
   "videos": [],
   "motion": {
     "file": "lib/map-menu.motion.json",
-    "status": "awaiting"
+    "status": "stale"
   },
   "video": null,
   "source": {

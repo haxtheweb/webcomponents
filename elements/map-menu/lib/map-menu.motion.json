@@ -158,12 +158,12 @@
           "desc": "Auto scroll an active element i…"
         },
         {
-          "name": "progress",
-          "desc": "Learner progress mark for each…"
+          "name": "lazy-children",
+          "desc": "Opt-in for large menus: a subme…"
         },
         {
-          "name": "active-progress",
-          "desc": "How much of the open page is do…"
+          "name": "active-indicator",
+          "desc": "Show active indicator animation"
         }
       ],
       "active": [
@@ -204,7 +204,7 @@
       "y": 336,
       "c": "code",
       "in": 10,
-      "s": "progress=\"null\""
+      "s": "lazy-children=\"false\""
     },
     {
       "type": "text",
@@ -212,7 +212,7 @@
       "y": 368,
       "c": "code",
       "in": 12.4,
-      "s": "active-progress=\"null\""
+      "s": "active-indicator=\"false\""
     },
     {
       "type": "text",
@@ -320,8 +320,8 @@
       "py": 508,
       "ex": 616,
       "ey": 560,
-      "label": "progress",
-      "sub": "\"null\"",
+      "label": "lazy-children",
+      "sub": "on or off",
       "dir": 1,
       "in": 10.2,
       "out": 12.2
@@ -332,8 +332,8 @@
       "py": 508,
       "ex": 796,
       "ey": 560,
-      "label": "active-progress",
-      "sub": "\"null\"",
+      "label": "active-indicator",
+      "sub": "on or off",
       "dir": 1,
       "in": 12.6,
       "out": 14.600000000000001
@@ -355,8 +355,8 @@
     {
       "t": 10,
       "out": 14.6,
-      "title": "Set progress",
-      "text": "Learner progress mark for each item, keyed by item id."
+      "title": "Set active indicator",
+      "text": "Show active indicator animation."
     },
     {
       "t": 14.8,
@@ -370,7 +370,7 @@
     "line": "Hierarchical navigation menu built from a site outline",
     "code": ""
   },
-  "surfaceHash": "2670e7b2aefb",
+  "surfaceHash": "3b0702feae26",
   "review": {
     "status": "draft",
     "generator": "draft-element-walkthrough",

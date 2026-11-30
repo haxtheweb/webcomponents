@@ -1020,9 +1020,6 @@ class CleanTwo extends LTIResizingMixin(
   constructor() {
     super();
     // this theme presents learner progress on the page open in its menu
-    // learner progress lives in the My learning button; the menu itself
-    // stays a plain map of the site (marks on every page were noise)
-    this.siteMenuShowProgress = false;
     this.t = this.t || {};
     this.t = {
       ...this.t,

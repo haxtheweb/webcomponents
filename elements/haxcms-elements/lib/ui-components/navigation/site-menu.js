@@ -9,24 +9,13 @@ import "@haxtheweb/map-menu/map-menu.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { HAXCMSThemeParts } from "../../core/utils/HAXCMSThemeParts.js";
 import { applyFromStore } from "../../core/utils/storeApply.js";
-import { startLearnerProgress } from "../../core/HAXCMSThemeWiring.js";
 /**
  * `site-menu`
  * `Menu hierarchy`
  *
- * Learner progress (haxtheweb/issues#3267): only the item of the page open
- * now shows a ring around its icon area, filled to that page's percent as
- * the visitor reads and engages, and a filled disc with a check once the
- * page is done (it bursts once the first time that happens while it is
- * open). The percent is the item's hover text and is spoken after its
- * title. Other items show no mark and there is no pages done summary here;
- * that moved into My learning (progress/my-learning-button.js). Off by
- * default: a theme opts in with show-progress (HAXCMSMobileMenuMixin themes
- * set siteMenuShowProgress = true). Vertical menus only, never while
- * editing.
- * Progress is read from the learner profile on this device (see
- * core/haxcms-learner-progress.js), which is only imported once
- * show-progress is set, so menus without it never download it.
+ * Learner progress is not drawn here: My learning
+ * (progress/my-learning-button.js) is where a theme that presents it shows
+ * it, so menus carry no progress code.
  */
 class SiteMenu extends I18NMixin(HAXCMSThemeParts(LitElement)) {
   /**
@@ -111,8 +100,6 @@ class SiteMenu extends I18NMixin(HAXCMSThemeParts(LitElement)) {
     this.isFlex = false;
     this.isHorizontal = false;
     this.maxDepth = 10;
-    this.showProgress = false;
-    this._activePercent = null;
     this.registerLocalization({
       context: this,
       localesPath:
@@ -174,59 +161,13 @@ class SiteMenu extends I18NMixin(HAXCMSThemeParts(LitElement)) {
     if (changedProperties.has("isFlex") && this.isFlex && this.editControls) {
       this.editControls = false;
     }
-    if (
-      changedProperties.has("showProgress") &&
-      this.showProgress &&
-      !this.__progressWatched
-    ) {
-      this._watchProgress();
-    }
-  }
-  /**
-   * show-progress is an opt-in to learner progress: import it (once, shared
-   * with the theme) and follow the percent of the page open now, live as
-   * the visitor reads and engages
-   */
-  _watchProgress() {
-    this.__progressWatched = true;
-    startLearnerProgress().then((progress) => {
-      if (!progress || !this.isConnected) {
-        this.__progressWatched = false;
-        return;
-      }
-      this.__disposer.push(
-        autorun((_reaction) => {
-          const id = store.activeId;
-          const item = store.activeItem;
-          const percent =
-            id && item && !item._internalRoute
-              ? progress.pageProgress(id).percent
-              : null;
-          applyFromStore(_reaction, () => {
-            this._activePercent = typeof percent === "number" ? percent : null;
-          });
-        }),
-      );
-    });
   }
   /**
    * LitElement life cycle - render callback
    */
-  _showProgress() {
-    if (
-      typeof this._activePercent !== "number" ||
-      !this.showProgress ||
-      this.editMode
-    ) {
-      return false;
-    }
-    return !this.isFlex && !this.isHorizontal;
-  }
   render() {
-    const progress = this._showProgress();
     return html`
       <map-menu
-        .activeProgress="${progress ? this._activePercent : null}"
         .part="map-menu ${this.editMode ? `edit-mode-active` : ``}"
         ?inert="${this.editMode}"
         aria-disabled="${this.editMode ? `true` : `false`}"
@@ -323,26 +264,10 @@ class SiteMenu extends I18NMixin(HAXCMSThemeParts(LitElement)) {
         type: String,
         attribute: "track-icon",
       },
-      /**
-       * Show the learner progress ring on the item of the page open now.
-       * Off by default; themes that present learner progress opt in.
-       */
-      showProgress: {
-        type: Boolean,
-        attribute: "show-progress",
-      },
-      _activePercent: { type: Number, state: true },
     };
   }
 
-  connectedCallback() {
-    super.connectedCallback();
-    if (this.showProgress && !this.__progressWatched) {
-      this._watchProgress();
-    }
-  }
   disconnectedCallback() {
-    this.__progressWatched = false;
     for (let i in this.__disposer) {
       const disposer = this.__disposer[i];
       if (typeof disposer === "function") {

@@ -594,7 +594,7 @@ class LearnTwoTheme extends LTIResizingMixin(
             </div>
           </header>
           <nav aria-label="${this.t.siteNavigation}">
-            <site-menu part="site-menu" show-progress></site-menu>
+            <site-menu part="site-menu"></site-menu>
           </nav>
         </div>
         <div
