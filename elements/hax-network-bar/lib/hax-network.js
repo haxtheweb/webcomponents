@@ -48,7 +48,7 @@ export const HAX_NETWORK = {
       icon: "av:play-circle-filled",
       motion: "nudge",
       glyphMotions: ["blink", "nudge"],
-      label: "Build now",
+      label: "Make",
       purpose: "Use HAX right now in this browser tab. Nothing to install.",
       relation:
         "The platform itself, live. Install HAX is how you take it with you.",
@@ -157,7 +157,7 @@ export const HAX_NETWORK_GLYPHS = {
   // PRAW (hax.cloud): the brain that is also a cloud, its web inside it and
   // neurons reaching out to everything around it
   cloud: svg`<path class="m" d="M12 5.9c-.88-1.67-4.05-1.67-4.58.88-1.94.35-2.64 2.38-1.76 3.87-1.14 1.41-.62 3.78 1.41 4.31.35 2.29 3.52 3.17 4.93 1.5"/><path class="m" d="M12 5.9c.88-1.67 4.05-1.67 4.58.88 1.94.35 2.64 2.38 1.76 3.87 1.14 1.41.62 3.78-1.41 4.31-.35 2.29-3.52 3.17-4.93 1.5"/><path class="m" d="M12 5.9v10.6"/><path class="a t g-link" d="M9.9 9.6H12M14.1 11.9H12M10.2 14.1H12"/><circle class="a f g-n1" cx="9" cy="9.6" r=".95"/><circle class="a f g-n2" cx="15" cy="11.9" r=".95"/><circle class="a f g-n3" cx="9.3" cy="14.1" r=".95"/><path class="a t g-link" d="M3.2 3.8 5.5 6.1M20.8 3.8l-2.3 2.3M21.2 12.3l-1.5-.3M19.1 20.3l-1.7-2.5M4.9 20.3l1.7-2.5M2.8 12.3l1.5-.3"/><circle class="a f g-o g-o1" cx="2.5" cy="3.1" r="1"/><circle class="a f g-o g-o2" cx="21.5" cy="3.1" r="1"/><circle class="a f g-o g-o3" cx="22.1" cy="12.5" r="1"/><circle class="a f g-o g-o4" cx="19.6" cy="21" r="1"/><circle class="a f g-o g-o5" cx="4.4" cy="21" r="1"/><circle class="a f g-o g-o6" cx="1.9" cy="12.5" r="1"/>`,
-  // Build now: a browser window with play in it and a live light
+  // Make: a browser window with play in it and a live light
   try: svg`<rect class="m" x="3" y="4" width="18" height="16" rx="2"/><path class="m" d="M3 8.6h18"/><circle class="a f g-dot" cx="6" cy="6.3" r="1"/><path class="a f g-play" d="M10.2 11.2v6l5.2-3z"/>`,
   // Learn: the TV tutorials play on
   learn: svg`<path class="m g-ant" d="m8.5 3 3.5 5 3.5-5"/><rect class="m" x="3" y="8" width="18" height="12" rx="2"/><path class="a g-scan" d="M6.5 12h8"/><path class="a g-scan g-scan2" d="M6.5 16h5"/><circle class="a f" cx="17.7" cy="12" r="1"/><circle class="a f" cx="17.7" cy="16" r="1"/>`,

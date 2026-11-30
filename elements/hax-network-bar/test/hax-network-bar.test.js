@@ -46,7 +46,7 @@ describe("hax-network-bar", () => {
     );
     expect(links[0].getAttribute("href")).to.equal("https://haxtheweb.org");
     const tryIt = [...links].find(
-      (a) => a.querySelector(".name").textContent === "Build now",
+      (a) => a.querySelector(".name").textContent === "Make",
     );
     expect(tryIt.getAttribute("href")).to.equal("https://browser.hax.cloud");
     links.forEach((a) => expect(a.querySelector("svg.glyph")).to.exist);

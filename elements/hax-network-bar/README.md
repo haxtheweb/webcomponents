@@ -22,7 +22,7 @@ What a property is called, where it lives, its color, its icon and the sentence 
 | ---------- | --------------- | ----------------------- | -------------- |
 | `web`      | HAXTheWeb       | haxtheweb.org           | keystoneYellow |
 | `cloud`    | PRAW            | hax.cloud               | original87Pink |
-| `try`      | Build now       | browser.hax.cloud       | futureLime     |
+| `try`      | Make            | browser.hax.cloud       | futureLime     |
 | `learn`    | Learn           | learn.hax.cloud         | skyBlue        |
 | `elements` | Web components  | webcomponents.hax.cloud | inventOrange   |
 | `art`      | Art             | art.hax.cloud           | discoveryCoral |
