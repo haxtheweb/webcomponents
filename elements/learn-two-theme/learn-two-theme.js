@@ -17,6 +17,7 @@ import {
   dddReadingProse,
 } from "@haxtheweb/d-d-d/lib/DDDReading.js";
 import { I18NManagerStore } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
+import { HAXCMSLearnerProgressMixin } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSLearnerProgressMixin.js";
 /**
  * @title Learn2
  * @haxcms-theme-category Website, Course, Documentation
@@ -26,7 +27,9 @@ import { I18NManagerStore } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
  *
  * @demo demo/index.html
  */
-class LearnTwoTheme extends LTIResizingMixin(DDDSuper(HAXCMSLitElementTheme)) {
+class LearnTwoTheme extends LTIResizingMixin(
+  HAXCMSLearnerProgressMixin(DDDSuper(HAXCMSLitElementTheme)),
+) {
   //styles function
   static get styles() {
     let styles = [];

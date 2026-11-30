@@ -8,8 +8,8 @@ import { autorun, toJS } from "mobx";
 import "@haxtheweb/map-menu/map-menu.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { HAXCMSThemeParts } from "../../core/utils/HAXCMSThemeParts.js";
-import { LearnerProgress } from "../../core/haxcms-learner-progress.js";
 import { applyFromStore } from "../../core/utils/storeApply.js";
+import { startLearnerProgress } from "../../core/HAXCMSThemeWiring.js";
 /**
  * `site-menu`
  * `Menu hierarchy`
@@ -25,7 +25,8 @@ import { applyFromStore } from "../../core/utils/storeApply.js";
  * set siteMenuShowProgress = true). Vertical menus only, never while
  * editing.
  * Progress is read from the learner profile on this device (see
- * core/haxcms-learner-progress.js).
+ * core/haxcms-learner-progress.js), which is only imported once
+ * show-progress is set, so menus without it never download it.
  */
 class SiteMenu extends I18NMixin(HAXCMSThemeParts(LitElement)) {
   /**
@@ -120,22 +121,6 @@ class SiteMenu extends I18NMixin(HAXCMSThemeParts(LitElement)) {
     });
     this.__operationsLoaded = false;
     this.__disposer = [];
-    LearnerProgress.start();
-    // percent of the page open now, from the profile on this device; live
-    // as the visitor reads and engages
-    this.__disposer.push(
-      autorun((_reaction) => {
-        const id = store.activeId;
-        const item = store.activeItem;
-        const percent =
-          id && item && !item._internalRoute
-            ? LearnerProgress.pageProgress(id).percent
-            : null;
-        applyFromStore(_reaction, () => {
-          this._activePercent = typeof percent === "number" ? percent : null;
-        });
-      }),
-    );
     this.__disposer.push(
       autorun((_reaction) => {
         const _mobx_val_0 = toJS(store.routerManifest);
@@ -189,6 +174,40 @@ class SiteMenu extends I18NMixin(HAXCMSThemeParts(LitElement)) {
     if (changedProperties.has("isFlex") && this.isFlex && this.editControls) {
       this.editControls = false;
     }
+    if (
+      changedProperties.has("showProgress") &&
+      this.showProgress &&
+      !this.__progressWatched
+    ) {
+      this._watchProgress();
+    }
+  }
+  /**
+   * show-progress is an opt-in to learner progress: import it (once, shared
+   * with the theme) and follow the percent of the page open now, live as
+   * the visitor reads and engages
+   */
+  _watchProgress() {
+    this.__progressWatched = true;
+    startLearnerProgress().then((progress) => {
+      if (!progress || !this.isConnected) {
+        this.__progressWatched = false;
+        return;
+      }
+      this.__disposer.push(
+        autorun((_reaction) => {
+          const id = store.activeId;
+          const item = store.activeItem;
+          const percent =
+            id && item && !item._internalRoute
+              ? progress.pageProgress(id).percent
+              : null;
+          applyFromStore(_reaction, () => {
+            this._activePercent = typeof percent === "number" ? percent : null;
+          });
+        }),
+      );
+    });
   }
   /**
    * LitElement life cycle - render callback
@@ -316,7 +335,14 @@ class SiteMenu extends I18NMixin(HAXCMSThemeParts(LitElement)) {
     };
   }
 
+  connectedCallback() {
+    super.connectedCallback();
+    if (this.showProgress && !this.__progressWatched) {
+      this._watchProgress();
+    }
+  }
   disconnectedCallback() {
+    this.__progressWatched = false;
     for (let i in this.__disposer) {
       const disposer = this.__disposer[i];
       if (typeof disposer === "function") {

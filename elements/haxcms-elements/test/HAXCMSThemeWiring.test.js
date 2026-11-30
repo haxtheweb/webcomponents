@@ -11,6 +11,7 @@ import {
   startLearnerProgress,
 } from "../lib/core/HAXCMSThemeWiring.js";
 import { store } from "../lib/core/haxcms-site-store.js";
+import { HAXCMSLearnerProgressMixin } from "../lib/core/utils/HAXCMSLearnerProgressMixin.js";
 
 class TestThemeWiring extends HAXCMSTheme(LitElement) {
   static get tag() {
@@ -92,24 +93,49 @@ function makeManifest() {
   };
 }
 
-// haxtheweb/issues#3431: themes no longer wait for learner progress (and
-// the xAPI vocabulary) to download before they can be defined; it still
-// starts for every theme
+// Learner progress is course work: a theme opts in with
+// HAXCMSLearnerProgressMixin and every other theme never downloads it
+// (haxtheweb/issues#3431)
+class TestLearnerTheme extends HAXCMSLearnerProgressMixin(
+  HAXCMSTheme(LitElement),
+) {
+  static get tag() {
+    return "test-learner-theme";
+  }
+  render() {
+    return html`<div id="contentcontainer">
+      <div id="slot"><slot></slot></div>
+    </div>`;
+  }
+}
+customElements.define(TestLearnerTheme.tag, TestLearnerTheme);
+
+const source = async (rel) =>
+  (await fetch(new URL(rel, import.meta.url))).text();
+
 describe("HAXCMSThemeWiring learner progress", () => {
-  it("is not a static import of the theme wiring", async () => {
-    const src = await (
-      await fetch(new URL("../lib/core/HAXCMSThemeWiring.js", import.meta.url))
-    ).text();
-    expect(src).to.not.match(/^import[^;]*haxcms-learner-progress\.js/m);
-    expect(src).to.contain('import("./haxcms-learner-progress.js")');
+  it("is not imported by the theme wiring or site-menu", async () => {
+    const wiring = await source("../lib/core/HAXCMSThemeWiring.js");
+    expect(wiring).to.not.match(/^import[^;]*haxcms-learner-progress\.js/m);
+    const menu = await source("../lib/ui-components/navigation/site-menu.js");
+    expect(menu).to.not.match(/^import[^;]*haxcms-learner-progress\.js/m);
+    expect(menu).to.not.contain("LearnerProgress.start()");
   });
 
-  it("starts once a theme connects", async () => {
+  it("is never downloaded for a theme that does not opt in", async () => {
     const el = await fixture(html`<test-theme-wiring></test-theme-wiring>`);
+    await flush(el);
+    expect(globalThis.HAXCMSLearnerProgressInstance).to.equal(undefined);
+  });
+
+  it("starts once a theme with HAXCMSLearnerProgressMixin connects", async () => {
+    expect(TestLearnerTheme.learnerProgress).to.equal(true);
+    const el = await fixture(html`<test-learner-theme></test-learner-theme>`);
     const progress = await startLearnerProgress();
     expect(el.isConnected).to.equal(true);
     expect(progress).to.exist;
     expect(progress.started).to.equal(true);
+    expect(globalThis.HAXCMSLearnerProgressInstance).to.equal(progress);
   });
 });
 

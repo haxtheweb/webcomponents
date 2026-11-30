@@ -24,6 +24,7 @@ import { autorun, toJS } from "mobx";
 
 import "./lib/training-button.js";
 import "@haxtheweb/haxcms-elements/lib/ui-components/progress/my-learning-button.js";
+import { HAXCMSLearnerProgressMixin } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSLearnerProgressMixin.js";
 
 /**
  * @title Training
@@ -40,7 +41,9 @@ class TrainingTheme extends HAXCMSOperationButtons(
       PrintBranchMixin(
         QRCodeMixin(
           HAXCMSThemeParts(
-            HAXCMSMobileMenuMixin(DDDSuper(HAXCMSLitElementTheme)),
+            HAXCMSMobileMenuMixin(
+              HAXCMSLearnerProgressMixin(DDDSuper(HAXCMSLitElementTheme)),
+            ),
           ),
         ),
       ),
