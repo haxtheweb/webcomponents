@@ -2773,6 +2773,16 @@
             },
             {
               "kind": "field",
+              "name": "noAutofocus",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "no-autofocus"
+            },
+            {
+              "kind": "field",
               "name": "loading",
               "type": {
                 "text": "boolean"
@@ -3040,6 +3050,14 @@
               },
               "default": "false",
               "fieldName": "showShortcut"
+            },
+            {
+              "name": "no-autofocus",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "noAutofocus"
             },
             {
               "name": "command-context",

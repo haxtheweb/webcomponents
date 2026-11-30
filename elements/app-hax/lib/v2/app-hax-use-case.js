@@ -371,7 +371,7 @@ export class AppHaxUseCase extends I18NMixin(LitElement) {
             hasSource
               ? html`<img
                   src="${this.source}"
-                  alt="${safeTitle}"
+                  alt=""
                   loading="lazy"
                   decoding="async"
                   fetchpriority="high"
