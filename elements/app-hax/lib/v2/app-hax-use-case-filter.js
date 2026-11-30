@@ -28,19 +28,22 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
     this.t = this.t || {};
     this.t = {
       ...this.t,
-      templates: "Templates",
-      moreTemplates: "More Templates",
-      browseAllTemplateStarters: "Browse all template starters",
-      moreTemplatesTooltip: "More templates",
+      templates: "Kits",
+      moreTemplates: "More Kits",
+      browseAllTemplateStarters: "Browse all Kits",
+      moreTemplatesTooltip: "More Kits",
       import: "Import",
       importContentFromExistingSource: "Import content from an existing source",
       importContent: "Import content",
+      blankKit: "Blank Kit",
+      blankKitDescription:
+        "A theme and one blank Home page. Pick the theme next.",
       createNewSiteEllipsis: "Create New Site...",
       quickCreateOptions: "Quick create options",
-      filterAndSearchSiteTemplates: "Filter and search site templates",
+      filterAndSearchSiteTemplates: "Filter and search Kits",
       search: "Search",
       searchHelp:
-        "Type to search for site templates and existing sites. Press Escape to clear.",
+        "Type to search for Kits and existing sites. Press Escape to clear.",
       sortOptions: "Sort options",
       recentlyUpdated: "Recently updated",
       titleAZ: "Title A–Z",
@@ -52,15 +55,15 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
       previouslyCreatedSites: "Previously created sites",
       createNewSite: "Create New Site",
       optionsAvailable: "{count} options available",
-      fromTemplate: "From Template",
-      browseAllTemplates: "Browse all {count} templates",
+      fromTemplate: "From a Kit",
+      browseAllTemplates: "Browse all {count} Kits",
       browseAllThemes: "Browse all {count} themes",
       browseAllHelp: "Search and filter by use case, layout and design system",
       usedOnYourSites: "Used on your sites",
-      templateBasedStarters: "Template-based starters",
-      noTemplatesMatchFilters: "No templates match your current filters.",
-      fromScratchUsingTheme: "From Scratch Using Theme",
-      themeBasedStarters: "Theme-based starters",
+      templateBasedStarters: "Kits",
+      noTemplatesMatchFilters: "No Kits match your current filters.",
+      fromScratchUsingTheme: "Blank Kit: pick a theme",
+      themeBasedStarters: "Blank Kits by theme",
       noThemesMatchFilters: "No themes match your current filters.",
       fromExistingSource: "From Existing Source",
       importOptions: "Import options",
@@ -81,27 +84,28 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
       noImporterForFile: "HAX can't make a site from this file.",
       supportedFileTypes:
         "Sites can be made from .docx, .odt, .pdf, .pptx, .odp, .xlsx, .ods, .md, .txt, .html or .htm",
-      loadingTemplates: "Loading templates...",
+      loadingTemplates: "Loading Kits...",
       noTemplatesMatchResetFilters:
-        "No templates match your current filters. Reset filters to see more options.",
+        "No Kits match your current filters. Reset filters to see more options.",
       noTemplatesAvailable:
-        "No templates available. You can still create a blank site.",
-      blankSite: "Blank Site",
-      blankSiteDescription: "Create a blank site using the clean-one theme",
+        "No Kits available. You can still start from a blank Kit.",
+      blankSite: "Blank Kit",
+      blankSiteDescription: "The clean-one theme and one blank Home page",
       couldNotFindUseCase: "Could not find use-case: {useCase}",
-      skeletonsEndpointNotConfigured: "Skeletons endpoint not configured",
-      untitledTemplate: "Untitled Template",
+      skeletonsEndpointNotConfigured: "Kits endpoint not configured",
+      untitledTemplate: "Untitled Kit",
       customizable: "Customizable",
       untitledTheme: "Untitled Theme",
-      startWithBlankSiteUsingTheme: "Start with a blank site using this theme",
-      noTemplatesFound: "No Templates Found",
+      startWithBlankSiteUsingTheme:
+        "A blank Kit: this theme and one blank Home page",
+      noTemplatesFound: "No Kits Found",
       failedToLoadData: "Failed to load data: {error}",
       noSitesFound: "No Sites Found",
       templateMissingSkeletonUrl:
-        "This template isn't configured yet (missing skeleton URL).",
+        "This Kit isn't configured yet (missing Kit URL).",
       templateInvalidSkeletonUrl:
-        "This template isn't configured yet (invalid skeleton URL).",
-      failedToLoadTemplateSkeleton: "Failed to load template skeleton.",
+        "This Kit isn't configured yet (invalid Kit URL).",
+      failedToLoadTemplateSkeleton: "Failed to load the Kit.",
       newSite: "New site",
       importedSite: "Imported site",
       enterAUrl: "Enter a URL",
@@ -1406,6 +1410,17 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
             role="list"
             aria-label="${this.t.quickCreateOptions}"
           >
+            <div role="listitem">
+              <app-hax-use-case
+                .source=${""}
+                .title=${this.t.blankKit}
+                .description=${this.t.blankKitDescription}
+                .iconImage=${[{ icon: "hax:bricks", tooltip: this.t.blankKit }]}
+                ?dark="${this.dark}"
+                @click=${() => this.openDesignBrowser("blank")}
+              ></app-hax-use-case>
+            </div>
+
             ${quickSkeletons.map(
               (item) => html`
                 <div role="listitem">
@@ -2956,6 +2971,7 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
       modal.template = "Blank Site";
       modal.themeElement = "clean-one";
       modal.skeletonMachineName = null;
+      modal.choices = [];
       // Generate skeleton data for fallback blank site with Home page
       modal.skeletonData = {
         meta: {
@@ -3063,6 +3079,13 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
     modal.source = selectedTemplate.useCaseImage;
     modal.template = selectedTemplate.useCaseTitle;
     modal.skeletonMachineName = null;
+    // a Kit with questions asks them before creating
+    modal.choices =
+      selectedTemplate.dataType === "skeleton" &&
+      selectedTemplate.originalData &&
+      Array.isArray(selectedTemplate.originalData.choices)
+        ? selectedTemplate.originalData.choices
+        : [];
 
     // Import options (existing sites / migrations)
     if (selectedTemplate.dataType === "import") {
@@ -3587,6 +3610,7 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
     modal.source = selectedTemplate.useCaseImage;
     modal.template = selectedTemplate.useCaseTitle;
     modal.skeletonMachineName = null;
+    modal.choices = [];
     modal.themeElement = "clean-one";
     await this.processImportTemplate(selectedTemplate, modal, preset);
   }

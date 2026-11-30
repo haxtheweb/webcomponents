@@ -134,7 +134,53 @@
       "demo-url": "#",
       "skeleton-url": "skeletons/online-course.json",
       "theme": "clean-one",
-      "pageCount": 5
+      "pageCount": 5,
+      "choices": [
+        {
+          "id": "courseName",
+          "type": "text",
+          "label": "Course name",
+          "description": "Shown as the site title and on the Start Here page.",
+          "required": true,
+          "options": []
+        },
+        {
+          "id": "audience",
+          "type": "select",
+          "label": "Who it is for",
+          "description": "",
+          "required": false,
+          "options": [
+            {
+              "value": "k12",
+              "label": "K-12"
+            },
+            {
+              "value": "higher",
+              "label": "Higher education"
+            },
+            {
+              "value": "workplace",
+              "label": "Workplace training"
+            }
+          ],
+          "default": "higher"
+        },
+        {
+          "id": "checkUnderstanding",
+          "type": "pages",
+          "label": "Include a Check Your Understanding page",
+          "description": "",
+          "required": false,
+          "options": [
+            {
+              "value": "item-lesson-1-conclusion",
+              "label": "Check Your Understanding"
+            }
+          ],
+          "default": ["item-lesson-1-conclusion"]
+        }
+      ]
     },
     {
       "title": "Portfolio",

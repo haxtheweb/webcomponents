@@ -35,6 +35,8 @@ class Store {
     this.items = null;
     this.itemFiles = null;
     this.skeletonMachineName = null;
+    // answers to the chosen Kit's questions, keyed by choice id
+    this.skeletonChoices = null;
     this.refreshSiteList = true;
     this.createSiteSteps = false;
     this.appSettings = globalThis.appSettings || {};
@@ -205,6 +207,7 @@ class Store {
       step: observable, // step that we're on in our build
       site: observable, // information about the site being created
       skeletonMachineName: observable, // trusted skeleton reference for server-side generation
+      skeletonChoices: observable, // Kit answers sent as build.choices with a trusted skeleton
       newSitePromiseList: observable,
       items: observable, // site items / structure from a docx micro if option selected
       itemFiles: observable, // files related to the items to be imported from another site format

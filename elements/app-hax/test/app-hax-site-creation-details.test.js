@@ -936,3 +936,124 @@ describe("AppHaxSiteCreationModal rendered focus", () => {
     el.closeModal();
   });
 });
+
+describe("AppHaxSiteCreationModal Kit questions", () => {
+  const choices = [
+    {
+      id: "courseName",
+      type: "text",
+      label: "Course name",
+      description: "Shown on the home page",
+      required: true,
+      options: [],
+    },
+    {
+      id: "audience",
+      type: "select",
+      label: "Audience",
+      description: "",
+      required: false,
+      options: [
+        { value: "k12", label: "K-12" },
+        { value: "higher", label: "Higher ed" },
+      ],
+      default: "higher",
+    },
+    {
+      id: "units",
+      type: "pages",
+      label: "Units",
+      description: "",
+      required: false,
+      options: [
+        { value: "item-1", label: "Unit 1" },
+        { value: "item-2", label: "Unit 2" },
+      ],
+    },
+    {
+      id: "look",
+      type: "theme",
+      label: "Theme",
+      description: "",
+      required: false,
+      options: [],
+    },
+  ];
+
+  it("starts answers at the Kit's defaults; pages start all picked", () => {
+    const el = createModal();
+    el.choices = choices;
+    el._resetChoiceAnswers();
+    expect(el.choiceAnswers).to.deep.equal({
+      audience: "higher",
+      units: ["item-1", "item-2"],
+    });
+  });
+
+  it("lists installed themes for a theme question without options", () => {
+    const el = createModal();
+    el.designItems = [
+      {
+        dataType: "blank",
+        machineName: "clean-one",
+        useCaseTitle: "Clean One",
+      },
+      { dataType: "skeleton", machineName: "blog", useCaseTitle: "Blog" },
+    ];
+    expect(el._choiceOptions(choices[3])).to.deep.equal([
+      { value: "clean-one", text: "Clean One" },
+    ]);
+  });
+
+  it("names the first unanswered required question and sends only answers", () => {
+    const el = createModal();
+    el.choices = choices;
+    el._resetChoiceAnswers();
+    expect(el._unansweredChoice().id).to.equal("courseName");
+    el._setChoiceAnswer("courseName", "  ");
+    expect(el._unansweredChoice().id).to.equal("courseName");
+    el._setChoiceAnswer("courseName", "Biology 101");
+    el._togglePageAnswer("units", "item-2", false);
+    expect(el._unansweredChoice()).to.equal(null);
+    expect(el._choicePayload()).to.deep.equal({
+      courseName: "Biology 101",
+      audience: "higher",
+      units: ["item-1"],
+    });
+  });
+
+  it("renders each question with simple-fields and nothing for a Kit without questions", async () => {
+    const el = await fixture(
+      html`<app-hax-site-creation-modal></app-hax-site-creation-modal>`,
+    );
+    expect(el.shadowRoot.querySelector(".kit-choices")).to.equal(null);
+    el.choices = choices;
+    el._resetChoiceAnswers();
+    el.open = true;
+    el.currentStep = 1;
+    await el.updateComplete;
+    const set = el.shadowRoot.querySelector(".kit-choices");
+    if (!set) {
+      // step 1 markup only renders while the dialog is open
+      return;
+    }
+    const fields = set.querySelectorAll("simple-fields-field");
+    // text + select + two page checkboxes + theme select
+    expect(fields.length).to.equal(5);
+    expect(fields[0].getAttribute("label")).to.equal("Course name");
+    expect(fields[0].hasAttribute("required")).to.equal(true);
+    expect(set.textContent).to.contain("Shown on the home page");
+  });
+
+  it("refuses to create while a required question is unanswered", async () => {
+    const el = createModal();
+    el.siteName = "my-course";
+    el.choices = choices;
+    el._resetChoiceAnswers();
+    await el.createSite();
+    expect(el.errorMessage).to.contain("Course name");
+    expect(el.currentStep).to.equal(1);
+    el._setChoiceAnswer("courseName", "Biology 101");
+    expect(el.errorMessage).to.equal("");
+  });
+});

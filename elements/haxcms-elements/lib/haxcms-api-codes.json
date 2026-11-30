@@ -382,7 +382,7 @@
     },
     {
       "code": "TEMPLATE_SAVE_FAILED",
-      "en": "Unable to save the site as a template.",
+      "en": "Unable to save the site as a Kit.",
       "match": [
         "failed to save site template: (?<detail>.+)",
         "unable to (?:save|encode|generate) site skeleton",
@@ -393,7 +393,7 @@
     },
     {
       "code": "TEMPLATE_NOT_FOUND",
-      "en": "Template not found.",
+      "en": "Kit not found.",
       "match": [
         "skeleton not found",
         "unable to resolve skeletonmachinename for from-skeleton build",

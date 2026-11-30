@@ -508,6 +508,26 @@ describe("AppHaxBackendAPI", () => {
       expect(result.build.files).to.be.null;
       expect(result.build.skeletonMachineName).to.equal("my-skeleton");
     });
+    it("sends Kit answers as build.choices with a trusted skeleton", () => {
+      store.site.structure = "from-skeleton";
+      store.skeletonMachineName = "my-skeleton";
+      store.skeletonChoices = { courseName: "Biology 101", syllabus: true };
+      const result = el._formatSitePostData();
+      expect(result.build.choices).to.deep.equal({
+        courseName: "Biology 101",
+        syllabus: true,
+      });
+      store.skeletonChoices = null;
+    });
+    it("leaves build.choices out without answers or a trusted skeleton", () => {
+      store.skeletonChoices = { courseName: "Biology 101" };
+      expect(el._formatSitePostData().build.choices).to.be.undefined;
+      store.site.structure = "from-skeleton";
+      store.skeletonMachineName = "my-skeleton";
+      store.skeletonChoices = {};
+      expect(el._formatSitePostData().build.choices).to.be.undefined;
+      store.skeletonChoices = null;
+    });
     it("includes normalized license when valid", () => {
       store.site.license = "cc-by-sa";
       const result = el._formatSitePostData();

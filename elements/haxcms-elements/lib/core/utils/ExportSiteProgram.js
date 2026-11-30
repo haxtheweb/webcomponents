@@ -36,8 +36,8 @@ const EXPORT_SITE_T = {
   siteArchiveDownloadNotAvailable: "Site archive download not available",
   siteArchiveDownloadInitiated: "Site archive download initiated",
   platformSettings: "Platform settings",
-  siteSkeleton: "Site skeleton",
-  skeletonExportFailed: "Skeleton export failed: {error}",
+  siteSkeleton: "Site Kit",
+  skeletonExportFailed: "Kit export failed: {error}",
 };
 function _t(context, key) {
   return context && context.t && context.t[key]
