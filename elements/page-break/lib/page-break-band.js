@@ -3,6 +3,7 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { html, css, supportsAdoptingStyleSheets } from "lit";
+import "@haxtheweb/simple-toolbar/lib/simple-toolbar-button.js";
 
 /**
  * The page-break editing band: styles, template and helpers that only matter
@@ -68,6 +69,19 @@ export const PageBreakBandStyles = css`
       var(--ddd-theme-default-limestoneMaxLight),
       var(--ddd-theme-default-coalyGray)
     );
+    /* the page details frame, its tab and the first-time callout */
+    --page-break-frame: light-dark(
+      var(--ddd-theme-default-slateGray),
+      var(--ddd-theme-default-slateLight)
+    );
+    --page-break-callout-ink: light-dark(
+      var(--ddd-theme-default-coalyGray),
+      var(--ddd-theme-default-white)
+    );
+    --page-break-callout-quiet: light-dark(
+      var(--ddd-theme-default-slateGray),
+      var(--ddd-theme-default-limestoneLight)
+    );
     --page-break-speed: 0.18s;
   }
   /* only visible while editing in HAX (data-hax-ray); visitors never see it */
@@ -79,10 +93,14 @@ export const PageBreakBandStyles = css`
        reflows on entering edit mode */
     contain: inline-size;
     height: auto;
-    margin: var(--ddd-spacing-4) 0;
+    /* room below for the toolbar HAX shows above the first block when it
+       is active (about 50px), so it never covers the page details frame */
+    margin: var(--ddd-spacing-4) 0 var(--ddd-spacing-16);
     padding: 0;
     border: none;
     background-color: transparent;
+    /* the page details frame and callout are placed from the band */
+    position: relative;
   }
   /* the band carries hover, focus and selected states itself */
   :host([data-hax-ray]:not(.blinkfocus)) {
@@ -209,33 +227,6 @@ export const PageBreakBandStyles = css`
     font-weight: var(--ddd-font-weight-medium);
     color: var(--page-break-ink);
   }
-  .pb-action {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--ddd-spacing-2);
-    height: var(--ddd-spacing-8);
-    padding: 0 var(--ddd-spacing-3) 0 var(--ddd-spacing-2);
-    border-radius: var(--ddd-radius-rounded);
-    border: var(--ddd-border-size-xs) dashed var(--page-break-rule);
-    font-family: var(--ddd-font-navigation);
-    font-size: 13px;
-    font-weight: var(--ddd-font-weight-medium);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--page-break-ink);
-    white-space: nowrap;
-    transition:
-      background-color var(--page-break-speed) ease,
-      border-color var(--page-break-speed) ease,
-      color var(--page-break-speed) ease;
-  }
-  .pb-action simple-icon-lite {
-    --simple-icon-height: var(--ddd-icon-4xs);
-    --simple-icon-width: var(--ddd-icon-4xs);
-  }
-  .pb-action-selected {
-    display: none;
-  }
   /* hover and keyboard focus */
   .pb:hover,
   .pb:focus-visible {
@@ -252,13 +243,6 @@ export const PageBreakBandStyles = css`
   .pb:hover .pb-meta,
   .pb:focus-visible .pb-meta {
     opacity: 1;
-  }
-  .pb:hover .pb-action,
-  .pb:focus-visible .pb-action {
-    background-color: var(--page-break-accent);
-    border-style: solid;
-    border-color: var(--page-break-accent);
-    color: var(--page-break-on-accent);
   }
   .pb:focus-visible {
     outline: var(--ddd-border-size-md) solid var(--page-break-focus);
@@ -297,22 +281,234 @@ export const PageBreakBandStyles = css`
     );
     color: var(--page-break-on-accent);
   }
-  :host([data-hax-active]) .pb .pb-action {
-    background-color: var(--page-break-on-accent);
-    border-style: solid;
-    border-color: var(--page-break-on-accent);
-    color: var(--page-break-accent);
-  }
-  :host([data-hax-active]) .pb-action-rest,
   :host([data-hax-active]) .pb .pb-key {
     display: none;
   }
-  :host([data-hax-active]) .pb-action-selected {
-    display: inline;
+  /* Page details frame: names the band as the page's data while editing.
+     It sits outside the band (no layout change) and follows the band's
+     height, so while the band opens it starts as a thin seam. */
+  .pd-frame {
+    display: none;
+    position: absolute;
+    inset: calc(-1 * var(--ddd-spacing-1) - 2px);
+    box-sizing: border-box;
+    border: var(--ddd-border-size-xs) dashed var(--page-break-frame);
+    border-radius: var(--ddd-radius-md);
+    pointer-events: none;
+    transition:
+      opacity 0.3s ease,
+      border-color 0.2s ease;
+  }
+  /* only the display is keyed to edit mode, so the phase classes below
+     (equal specificity, later) set the border */
+  :host([data-hax-ray]) .pd-frame {
+    display: block;
+  }
+  .pd-frame.seam {
+    border-style: solid;
+    border-width: var(--ddd-border-size-sm);
+    border-color: var(--page-break-accent);
+  }
+  .pd-frame.open {
+    border-style: solid;
+    border-color: var(--page-break-accent);
+    animation: pd-pulse 0.9s ease-out 2;
+  }
+  .pd-frame.hint,
+  :host([data-hax-active]) .pd-frame {
+    border-style: solid;
+    border-color: var(--page-break-accent);
+  }
+  @keyframes pd-pulse {
+    0% {
+      box-shadow: 0 0 0 0
+        color-mix(in srgb, var(--page-break-accent) 45%, transparent);
+    }
+    100% {
+      box-shadow: 0 0 0 10px transparent;
+    }
+  }
+  .pd-legend {
+    position: absolute;
+    left: var(--ddd-spacing-3);
+    top: 0;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ddd-spacing-1);
+    height: 20px;
+    padding: 0 var(--ddd-spacing-2);
+    border-radius: var(--ddd-radius-rounded);
+    background-color: var(--page-break-accent);
+    color: var(--page-break-on-accent);
+    font-family: var(--ddd-font-navigation);
+    font-size: 12px;
+    font-weight: var(--ddd-font-weight-bold);
+    letter-spacing: 0.04em;
+    line-height: 20px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .pd-legend simple-icon-lite {
+    --simple-icon-height: 14px;
+    --simple-icon-width: 14px;
+    color: var(--page-break-on-accent);
+  }
+  .pd-hint {
+    font-weight: var(--ddd-font-weight-medium);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  :host([data-hax-active]) .pd-hint {
+    display: none;
+  }
+  /* first-time callout under the band */
+  .pd-callout {
+    position: absolute;
+    z-index: 3;
+    left: 0;
+    top: calc(100% + var(--ddd-spacing-5));
+    box-sizing: border-box;
+    width: min(380px, calc(100vw - 2 * var(--ddd-spacing-4)));
+    padding: var(--ddd-spacing-4);
+    border: var(--ddd-border-size-sm) solid var(--page-break-accent);
+    border-radius: var(--ddd-radius-md);
+    background-color: var(--page-break-chip-bg);
+    color: var(--page-break-callout-ink);
+    box-shadow: var(--ddd-boxShadow-lg);
+    text-align: start;
+    cursor: auto;
+    animation: pd-callout-in 0.25s ease both;
+  }
+  @keyframes pd-callout-in {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+  .pd-callout::before {
+    content: "";
+    position: absolute;
+    top: -9px;
+    left: var(--ddd-spacing-6);
+    width: 14px;
+    height: 14px;
+    background-color: var(--page-break-chip-bg);
+    border-left: var(--ddd-border-size-sm) solid var(--page-break-accent);
+    border-top: var(--ddd-border-size-sm) solid var(--page-break-accent);
+    transform: rotate(45deg);
+  }
+  .pd-callout h2 {
+    display: flex;
+    align-items: center;
+    gap: var(--ddd-spacing-2);
+    margin: 0 0 var(--ddd-spacing-2);
+    padding: 0;
+    font-family: var(--ddd-font-navigation);
+    font-size: var(--ddd-font-size-4xs);
+    font-weight: var(--ddd-font-weight-bold);
+    line-height: 1.3;
+    color: var(--page-break-callout-ink);
+  }
+  .pd-callout h2 simple-icon-lite {
+    --simple-icon-height: 20px;
+    --simple-icon-width: 20px;
+    color: var(--page-break-accent);
+  }
+  .pd-callout p {
+    margin: 0 0 var(--ddd-spacing-3);
+    font-family: var(--ddd-font-primary);
+    font-size: var(--ddd-font-size-4xs);
+    font-weight: var(--ddd-font-weight-regular);
+    line-height: 1.5;
+    color: var(--page-break-callout-ink);
+  }
+  .pd-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ddd-spacing-1) var(--ddd-spacing-3);
+    margin: 0 0 var(--ddd-spacing-3);
+    font-family: var(--ddd-font-navigation);
+    color: var(--page-break-callout-quiet);
+  }
+  .pd-fields span {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ddd-spacing-1);
+    font-size: 13px;
+    line-height: 20px;
+  }
+  .pd-fields simple-icon-lite {
+    --simple-icon-height: 14px;
+    --simple-icon-width: 14px;
+  }
+  .pd-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ddd-spacing-2);
+  }
+  .pd-actions simple-toolbar-button {
+    --simple-toolbar-button-height: 36px;
+    --simple-toolbar-button-min-width: 36px;
+    --simple-toolbar-button-padding: 0 var(--ddd-spacing-3) 0
+      var(--ddd-spacing-2);
+    --simple-toolbar-button-border-radius: var(--ddd-radius-rounded);
+    --simple-toolbar-button-border-width: var(--ddd-border-size-xs);
+    font-family: var(--ddd-font-navigation);
+    font-size: 14px;
+    font-weight: var(--ddd-font-weight-medium);
+  }
+  .pd-actions .pd-primary {
+    --simple-toolbar-button-bg: var(--page-break-accent);
+    --simple-toolbar-button-color: var(--page-break-on-accent);
+    --simple-toolbar-button-border-color: var(--page-break-accent);
+    --simple-toolbar-button-hover-bg: var(--page-break-on-accent);
+    --simple-toolbar-button-hover-color: var(--page-break-accent);
+    --simple-toolbar-button-hover-border-color: var(--page-break-accent);
+  }
+  .pd-actions .pd-secondary {
+    --simple-toolbar-button-bg: var(--page-break-chip-bg);
+    --simple-toolbar-button-color: var(--page-break-callout-ink);
+    --simple-toolbar-button-border-color: var(--page-break-frame);
+    --simple-toolbar-button-hover-bg: var(--page-break-accent);
+    --simple-toolbar-button-hover-color: var(--page-break-on-accent);
+    --simple-toolbar-button-hover-border-color: var(--page-break-accent);
+  }
+  .pd-callout .pd-tip {
+    margin: var(--ddd-spacing-3) 0 0;
+    font-family: var(--ddd-font-navigation);
+    font-size: 13px;
+    color: var(--page-break-callout-quiet);
+  }
+  .pd-live {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  /* the tip names the editor top bar button, which only shows from 900px */
+  @media (max-width: 899px) {
+    .pd-callout .pd-tip {
+      display: none;
+    }
+  }
+  /* phones: keep the callout short so it fits under the band */
+  @media (max-width: 599px) {
+    .pd-fields {
+      display: none;
+    }
   }
   @media (prefers-reduced-motion: reduce) {
     :host {
       --page-break-speed: 0s;
+    }
+    .pd-frame,
+    .pd-frame.open,
+    .pd-callout {
+      transition: none;
+      animation: none;
     }
   }
   .link-info {
@@ -471,22 +667,33 @@ export function renderPageBreakBand(host) {
         ? host.slug.trim()
         : `/${host.slug.trim()}`
       : "";
-  const settingsLabel = host._haxActive
-    ? host.t.editingPageSettings
-    : host.t.pageSettings;
   // the name reads the band's words in the order it draws them (WCAG 2.5.3
   // label in name, so voice control can say what it sees); title and slug
   // stay whole, the band only shortens them for space. The Enter hint is
-  // left out: it only shows while the band has keyboard focus
+  // left out: it only shows while the band has keyboard focus. Ends with
+  // the frame's "Page details" name; aria-pressed says when it is selected
   const ariaLabel = [
     title,
     publishLabel,
     lockLabel,
     tagLabel,
     ...(slug ? [slug] : []),
-    settingsLabel,
+    host.t.pageSettings,
   ].join(", ");
+  const frameClass = [
+    "pd-frame",
+    host._pdPhase || "",
+    host._pdHint ? "hint" : "",
+  ].join(" ");
   return html`
+    <span class="${frameClass}" aria-hidden="true">
+      <span class="pd-legend"
+        ><simple-icon-lite icon="hax:page-details"></simple-icon-lite
+        >${host.t.pageSettings}<span class="pd-hint"
+          >· ${host.t.clickToEdit}</span
+        ></span
+      >
+    </span>
     <div class="pb-row">
       <button
         type="button"
@@ -524,12 +731,266 @@ export function renderPageBreakBand(host) {
         </span>
         <span class="pb-rule" aria-hidden="true"></span>
         <span class="pb-key" aria-hidden="true">${host.t.enterKey}</span>
-        <span class="pb-action" aria-hidden="true">
-          <simple-icon-lite icon="image:tune"></simple-icon-lite>
-          <span class="pb-action-rest">${host.t.pageSettings}</span>
-          <span class="pb-action-selected">${host.t.editingPageSettings}</span>
-        </span>
       </button>
     </div>
+    ${host._pdIntroOpen ? renderPageDetailsIntro(host) : ``}
+    <span class="pd-live" role="status" aria-live="polite"
+      >${host._pdAnnounce || ""}</span
+    >
   `;
+}
+
+/**
+ * The first-time callout under the band. Its events stop at the callout so
+ * a click, focus or key press in it never selects the band in HAX (hax-body
+ * selects on mousedown, mouseup and focusin).
+ * @param {PageBreak} host
+ */
+function renderPageDetailsIntro(host) {
+  const stop = (e) => {
+    e.stopPropagation();
+  };
+  return html`
+    <div
+      class="pd-callout"
+      role="dialog"
+      aria-modal="false"
+      aria-labelledby="pd-callout-title"
+      @click="${stop}"
+      @mousedown="${stop}"
+      @mouseup="${stop}"
+      @pointerdown="${stop}"
+      @pointerup="${stop}"
+      @focusin="${stop}"
+      @keyup="${stop}"
+      @keydown="${(e) => {
+        e.stopPropagation();
+        if (e.key === "Escape") {
+          dismissPageDetailsIntro(host, true, false);
+        }
+      }}"
+    >
+      <h2 id="pd-callout-title">
+        <simple-icon-lite icon="hax:page-details"></simple-icon-lite
+        >${host.t.pageDetailsIntroTitle}
+      </h2>
+      <p>${host.t.pageDetailsIntroBody}</p>
+      <div
+        class="pd-fields"
+        role="list"
+        aria-label="${host.t.pageDetailsFields}"
+      >
+        <span role="listitem"
+          ><simple-icon-lite icon="editor:title"></simple-icon-lite
+          >${host.t.fieldTitle}</span
+        >
+        <span role="listitem"
+          ><simple-icon-lite icon="icons:visibility"></simple-icon-lite
+          >${host.t.fieldStatus}</span
+        >
+        <span role="listitem"
+          ><simple-icon-lite icon="icons:lock-open"></simple-icon-lite
+          >${host.t.fieldLock}</span
+        >
+        <span role="listitem"
+          ><simple-icon-lite icon="icons:label"></simple-icon-lite
+          >${host.t.fieldTags}</span
+        >
+        <span role="listitem"
+          ><simple-icon-lite icon="icons:link"></simple-icon-lite
+          >${host.t.fieldAddress}</span
+        >
+      </div>
+      <div class="pd-actions">
+        <simple-toolbar-button
+          class="pd-primary"
+          icon="image:tune"
+          label="${host.t.editPageDetails}"
+          show-text-label
+          @click="${() => {
+            dismissPageDetailsIntro(host, false);
+            host.selectPageDetails();
+          }}"
+        ></simple-toolbar-button>
+        <simple-toolbar-button
+          class="pd-secondary"
+          icon="icons:check"
+          label="${host.t.gotIt}"
+          show-text-label
+          @click="${() => dismissPageDetailsIntro(host, true)}"
+        ></simple-toolbar-button>
+      </div>
+      <p class="pd-tip">${host.t.pageDetailsTip}</p>
+    </div>
+  `;
+}
+
+/**
+ * localStorage key for "the callout has explained page details"; it is
+ * remembered per browser once either callout button is used
+ */
+export const PAGE_DETAILS_INTRO_KEY = "haxcms-page-details-intro";
+
+function pageDetailsIntroSeen() {
+  try {
+    return globalThis.localStorage.getItem(PAGE_DETAILS_INTRO_KEY) === "seen";
+  } catch {
+    return false;
+  }
+}
+
+function rememberPageDetailsIntro() {
+  try {
+    globalThis.localStorage.setItem(PAGE_DETAILS_INTRO_KEY, "seen");
+  } catch {
+    // storage can be off or full; the callout then shows again next time
+  }
+}
+
+/**
+ * Close the callout. Either of its buttons remembers it (the user has been
+ * told how page details work); closing it any other way (Escape, picking the
+ * band) only closes it for now.
+ * @param {PageBreak} host
+ * @param {Boolean} returnFocus put focus back on the band
+ * @param {Boolean} remember
+ */
+export function dismissPageDetailsIntro(host, returnFocus, remember = true) {
+  if (!host._pdIntroOpen) {
+    return;
+  }
+  if (remember) {
+    rememberPageDetailsIntro();
+  }
+  host._pdIntroOpen = false;
+  if (host.__pdKeydown) {
+    globalThis.removeEventListener("keydown", host.__pdKeydown);
+    host.__pdKeydown = null;
+  }
+  if (returnFocus && host.renderRoot) {
+    const band = host.renderRoot.querySelector(".pb");
+    if (band) {
+      band.focus();
+    }
+  }
+}
+
+// how long the content holds still before the band opens, and the opening
+const PD_HOLD = 650;
+const PD_OPEN = 600;
+
+/**
+ * Stop the reveal: timers, listeners and any running animation
+ * @param {PageBreak} host
+ */
+export function stopPageDetailsReveal(host) {
+  (host.__pdTimers || []).forEach((t) => clearTimeout(t));
+  host.__pdTimers = [];
+  (host.__pdAnimations || []).forEach((a) => a.cancel());
+  host.__pdAnimations = [];
+  if (host.__pdKeydown) {
+    globalThis.removeEventListener("keydown", host.__pdKeydown);
+    host.__pdKeydown = null;
+  }
+  host._pdPhase = "";
+  host._pdIntroOpen = false;
+}
+
+/**
+ * Entering edit mode: the content holds where it was in view mode while a
+ * seam marks where the band will open, then the band opens and pushes the
+ * content down, then (once per browser) a callout explains page details.
+ * Runs from page-break's updated(), in the update that first draws the band,
+ * so the animation is in place before that frame paints. Web Animations
+ * only: no style or attribute is written to the element, so nothing of
+ * this can be saved into page content.
+ * @param {PageBreak} host
+ */
+export function startPageDetailsReveal(host) {
+  stopPageDetailsReveal(host);
+  const later = (fn, ms) => {
+    host.__pdTimers.push(setTimeout(fn, ms));
+  };
+  const reduce =
+    globalThis.matchMedia &&
+    globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const row = host.renderRoot && host.renderRoot.querySelector(".pb-row");
+  const height = host.offsetHeight;
+  if (!reduce && row && height > 0 && host.animate) {
+    const cs = globalThis.getComputedStyle(host);
+    const timing = {
+      duration: PD_OPEN,
+      delay: PD_HOLD,
+      easing: "cubic-bezier(.2,.8,.2,1)",
+      fill: "backwards",
+    };
+    host.__pdAnimations = [
+      host.animate(
+        [
+          { height: "0px", marginTop: "0px", marginBottom: "0px" },
+          {
+            height: `${height}px`,
+            marginTop: cs.marginTop,
+            marginBottom: cs.marginBottom,
+          },
+        ],
+        timing,
+      ),
+      row.animate(
+        [
+          {
+            opacity: 0,
+            clipPath: "inset(0 0 100% 0)",
+            transform: "translateY(-10px)",
+          },
+          { opacity: 1, clipPath: "inset(0 0 0 0)", transform: "none" },
+        ],
+        timing,
+      ),
+    ];
+    host._pdPhase = "seam";
+    later(() => {
+      host._pdPhase = "open";
+    }, PD_HOLD);
+    later(() => settlePageDetailsReveal(host), PD_HOLD + PD_OPEN + 250);
+  } else {
+    host._pdPhase = "open";
+    settlePageDetailsReveal(host);
+  }
+}
+
+function settlePageDetailsReveal(host) {
+  const later = (fn, ms) => {
+    host.__pdTimers.push(setTimeout(fn, ms));
+  };
+  later(() => {
+    host._pdPhase = "";
+  }, 1800);
+  // already explained in this browser, or the band is already picked
+  if (pageDetailsIntroSeen() || host.hasAttribute("data-hax-active")) {
+    return;
+  }
+  // when the callout would not fit under the band, bring the band up to
+  // just under the editor top bar first (phones, short windows)
+  const rect = host.getBoundingClientRect();
+  const calloutHeight = globalThis.innerWidth < 600 ? 260 : 340;
+  if (rect.bottom + calloutHeight > globalThis.innerHeight - 8) {
+    const bar = globalThis.document.querySelector("haxcms-site-editor-ui");
+    const top = bar ? bar.getBoundingClientRect().bottom : 0;
+    const reduce =
+      globalThis.matchMedia &&
+      globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    globalThis.scrollBy({
+      top: rect.top - top - 24,
+      behavior: reduce ? "auto" : "smooth",
+    });
+  }
+  host._pdIntroOpen = true;
+  host._pdAnnounce = host.t.pageDetailsAnnounce;
+  host.__pdKeydown = (e) => {
+    if (e.key === "Escape") {
+      dismissPageDetailsIntro(host, true, false);
+    }
+  };
+  globalThis.addEventListener("keydown", host.__pdKeydown);
 }

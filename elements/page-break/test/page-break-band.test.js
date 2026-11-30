@@ -163,7 +163,7 @@ describe("page-break band: editing paths", () => {
     expect(band.getAttribute("type")).to.equal("button");
     expect(band.getAttribute("title")).to.equal("Select to edit Page details");
     expect(band.getAttribute("aria-label")).to.equal(
-      "Edit me, Draft, Locked, 1 tag, /edit-me, Page settings",
+      "Edit me, Draft, Locked, 1 tag, /edit-me, Page details",
     );
     expect(
       Array.from(band.children).map((child) => child.className),
@@ -173,11 +173,12 @@ describe("page-break band: editing paths", () => {
       "pb-meta",
       "pb-rule",
       "pb-key",
-      "pb-action",
     ]);
     expect(band.querySelector(".pb-key").textContent).to.equal("Enter");
-    expect(band.querySelector(".pb-action-rest").textContent).to.equal(
-      "Page settings",
+    // the frame names the band; the band itself has no Page details pill
+    expect(band.querySelector(".pb-action")).to.equal(null);
+    expect(el.shadowRoot.querySelector(".pd-legend").textContent).to.contain(
+      "Page details",
     );
     // save / cancel live only in the HAXcms top bar now
     expect(el.shadowRoot.querySelector(".pb-tools")).to.equal(null);
@@ -188,7 +189,7 @@ describe("page-break band: editing paths", () => {
     el.published = true;
     await el.updateComplete;
     expect(band.getAttribute("aria-label")).to.equal(
-      "Edit me, Published, Unlocked, 1 tag, /edit-me, Page settings",
+      "Edit me, Published, Unlocked, 1 tag, /edit-me, Page details",
     );
   });
 
