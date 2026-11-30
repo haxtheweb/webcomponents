@@ -169,17 +169,27 @@ describe("adoptHeldIframes", () => {
     expect(frames[0].getAttribute("src")).to.equal(
       "https://player.vimeo.com/video/2",
     );
-    expect(frames[1].getAttribute("src")).to.equal("/files/local.html");
+    expect(frames[1].getAttribute("src")).to.equal(
+      new URL("/files/local.html", globalThis.location.href).href,
+    );
     expect(host.querySelectorAll("[data-hax-consent-src]").length).to.equal(0);
   });
 
-  it("never loads an address that is not http(s)", () => {
+  it("never loads an address that is not http(s), and escapes markup characters", () => {
     host.innerHTML =
       '<iframe data-hax-consent-src="javascript:alert(1)" title="x"></iframe>';
     expect(adoptHeldIframes(host)).to.equal(0);
     const frame = host.querySelector("iframe");
     expect(frame.hasAttribute("src")).to.equal(false);
     expect(frame.hasAttribute("data-hax-consent-src")).to.equal(false);
+    HaxConsent.set("embed:example.com", "allow");
+    host.innerHTML =
+      '<iframe data-hax-consent-src="https://example.com/a?b=&quot;&gt;" title="q"></iframe>';
+    adoptHeldIframes(host);
+    const src = host.querySelector("iframe").getAttribute("src");
+    expect(src.indexOf('"')).to.equal(-1);
+    expect(src.indexOf(">")).to.equal(-1);
+    expect(src.indexOf("https://example.com/a?b=")).to.equal(0);
   });
 
   it("leaves iframe-loader and frames this module already holds alone", () => {
