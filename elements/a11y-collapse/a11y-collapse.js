@@ -438,9 +438,16 @@ class A11yCollapse extends I18NMixin(DDD) {
               var(--a11y-collapse-_line)
             );
             max-height: 200000000000vh; /* why is this needed? */
+            /* open, a form inside may let a dropdown list hang past the
+               bottom (--a11y-collapse-expanded-overflow: visible) */
+            overflow-y: var(--a11y-collapse-expanded-overflow, hidden);
           }
           :host([expanded]) #content-inner {
             max-height: var(--a11y-collapse-max-height, 200000000000vh);
+            overflow-y: var(
+              --a11y-collapse-expanded-overflow,
+              var(--a11y-collapse-overflow-y, hidden)
+            );
             transition: max-height var(--ddd-duration-slow, 0.6s) ease-in-out;
           }
           :host(:not([expanded])) #content {
