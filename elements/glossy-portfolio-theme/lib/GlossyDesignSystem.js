@@ -23,16 +23,23 @@ import { GlossyContentStyles } from "@haxtheweb/glossy-portfolio-theme/lib/Gloss
 export const GLOSSY_SYSTEM = "glossy";
 
 /** register Glossy with the design system manager (once) */
+/**
+ * The Glossy design system: DDD with Glossy's tokens, page typography and
+ * fonts. Registered with the design system manager below; a server render
+ * reads the same definition (GlossyPortfolioTheme.ssrDesignSystem).
+ */
+export const GlossyDesignSystemDefinition = {
+  name: GLOSSY_SYSTEM,
+  extends: "ddd",
+  styles: [GlossyTokens, GlossyDDDMap, GlossyContentStyles],
+  fonts: GlossyFonts,
+  // the color pickers name each option after the token it now shows
+  colorNames: GlossyColorNames,
+};
+
 export function registerGlossyDesignSystem(manager = DesignSystemManager) {
   if (manager && !manager.systems[GLOSSY_SYSTEM]) {
-    manager.addDesignSystem({
-      name: GLOSSY_SYSTEM,
-      extends: "ddd",
-      styles: [GlossyTokens, GlossyDDDMap, GlossyContentStyles],
-      fonts: GlossyFonts,
-      // the color pickers name each option after the token it now shows
-      colorNames: GlossyColorNames,
-    });
+    manager.addDesignSystem({ ...GlossyDesignSystemDefinition });
   }
   return manager;
 }

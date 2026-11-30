@@ -294,3 +294,73 @@ describe("keeping the server's page content", () => {
     }
   });
 });
+
+describe("a server-drawn theme's first-paint styles", () => {
+  it("keep the DDD reset, which lays out the page title drawn in the theme", async () => {
+    const { DDDSuper } = await import("@haxtheweb/d-d-d/d-d-d.js");
+    const { DDDReset } = await import("@haxtheweb/d-d-d/lib/DDDStyles.js");
+    class DrawnTheme extends DDDSuper(HAXCMSLitElementTheme) {}
+    globalThis.customElements.define("test-drawn-ddd-theme", DrawnTheme);
+    expect(HAXCMSLitElementTheme.ssrKeepsDDDReset).to.equal(true);
+    expect(DrawnTheme.elementStyles).to.include(DDDReset);
+    expect(DrawnTheme.ssrStyles).to.include(DDDReset);
+  });
+});
+
+describe("the page title a server drew", () => {
+  it("stands in site-active-title until the store has the page's title", async () => {
+    await import("../lib/ui-components/active-item/site-active-title.js");
+    class TitleTheme extends HAXCMSLitElementTheme {
+      render() {
+        return html`<site-active-title></site-active-title><slot></slot>`;
+      }
+    }
+    const tag = "test-shell-title-theme";
+    const host = parse(
+      shellMarkup(tag).replace(
+        '<header class="from-server">Server header</header>',
+        "<site-active-title><h1> Drawn   title </h1></site-active-title>",
+      ),
+    );
+    const theme = host.querySelector(tag);
+    try {
+      globalThis.customElements.define(tag, TitleTheme);
+      expect(theme.serverPageTitle).to.equal("Drawn title");
+      await theme.updateComplete;
+      const title = theme.shadowRoot.querySelector("site-active-title");
+      await title.updateComplete;
+      // a store without the page yet: the drawn title stays
+      expect(title.querySelector("h1").textContent.trim()).to.equal(
+        "Drawn title",
+      );
+      title._setTitle("");
+      await title.updateComplete;
+      expect(title.querySelector("h1").textContent.trim()).to.equal(
+        "Drawn title",
+      );
+      // the store's title takes over, and from then on it is the store's
+      title._setTitle("From the store");
+      await title.updateComplete;
+      expect(title.querySelector("h1").textContent.trim()).to.equal(
+        "From the store",
+      );
+      title._setTitle("");
+      await title.updateComplete;
+      expect(title.querySelector("h1")).to.equal(null);
+    } finally {
+      host.remove();
+    }
+  });
+
+  it("a site-active-title outside a drawn theme starts empty", async () => {
+    await import("../lib/ui-components/active-item/site-active-title.js");
+    const title = globalThis.document.createElement("site-active-title");
+    globalThis.document.body.appendChild(title);
+    try {
+      await title.updateComplete;
+      expect(title.__serverTitleFallback).to.not.equal(true);
+    } finally {
+      title.remove();
+    }
+  });
+});

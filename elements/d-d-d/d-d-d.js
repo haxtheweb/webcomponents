@@ -157,15 +157,22 @@ export const DDDSuper = function (SuperClass) {
      *
      * By default: everything but the DDD reset (typography for authored
      * HTML in a shadow root) and the SimpleColors theme (accent and dark
-     * custom properties). An element whose first paint needs more, or less,
-     * defines its own ssrStyles.
+     * custom properties). A class whose shadow root holds headings and text
+     * its first paint must lay out (a HAXcms theme: the page title is drawn
+     * in it) sets static ssrKeepsDDDReset to true to keep the reset. An
+     * element whose first paint needs more, or less, defines its own
+     * ssrStyles.
      */
     static get ssrStyles() {
       if (!this.elementStyles && typeof this.finalize === "function") {
         this.finalize();
       }
+      const leave =
+        this.ssrKeepsDDDReset === true
+          ? [SimpleColorsStyles]
+          : DDD_SSR_FULL_ONLY;
       return (this.elementStyles || []).filter(
-        (style) => !DDD_SSR_FULL_ONLY.includes(style),
+        (style) => !leave.includes(style),
       );
     }
   };
