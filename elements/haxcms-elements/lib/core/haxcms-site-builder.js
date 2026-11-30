@@ -127,6 +127,10 @@ export function replaceTagsInPlace(root, excluded = []) {
     return 0;
   }
   const doc = root.ownerDocument || globalThis.document;
+  // replace-tag is built in an inert document and upgrades as it goes in:
+  // created in the page, it would run its constructor before it has a
+  // "with" attribute or children to read
+  const inert = doc.implementation.createHTMLDocument("");
   let replaced = 0;
   // document order puts a parent before its children; each element is
   // moved whole, so its children are found again inside the replacement
@@ -140,7 +144,7 @@ export function replaceTagsInPlace(root, excluded = []) {
     ) {
       return;
     }
-    const replacement = doc.createElement("replace-tag");
+    const replacement = inert.createElement("replace-tag");
     replacement.setAttribute("with", tag);
     for (let i = 0; i < el.attributes.length; i++) {
       const attr = el.attributes[i];
