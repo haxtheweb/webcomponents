@@ -115,7 +115,7 @@
       "property": "siteNav",
       "type": "boolean",
       "default": "false",
-      "description": "The site around the web already has search (the network bar), a text view (its Content view) and a breadcrumb: the web leaves out its own Search, List view and breadcrumb, so each has one way in.",
+      "description": "The site around the web already has a text view (its Content view) and a breadcrumb: the web leaves out its own List view and breadcrumb, so each has one way in. Search and the Webs menu stay: they find tiles and webs inside the drawing itself.",
       "hax": null
     },
     {
