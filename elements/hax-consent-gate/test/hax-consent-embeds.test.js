@@ -1,5 +1,5 @@
-import { expect, aTimeout } from "@open-wc/testing";
-import { gateIframes } from "../lib/hax-consent-embeds.js";
+import { expect, aTimeout, waitUntil } from "@open-wc/testing";
+import { adoptHeldIframes, gateIframes } from "../lib/hax-consent-embeds.js";
 import {
   HaxConsent,
   consentServiceForUrl,
@@ -125,5 +125,77 @@ describe("gateIframes", () => {
     const wrapper = host.querySelector("responsive-iframe");
     expect(wrapper.previousElementSibling.tagName).to.equal("HAX-CONSENT-GATE");
     expect(wrapper.style.display).to.equal("none");
+  });
+});
+
+// a HAX server writes page HTML with cross-origin frames held back (their
+// address in data-hax-consent-src, no src); the front end finishes the job
+describe("adoptHeldIframes", () => {
+  let host;
+  beforeEach(() => {
+    HaxConsent.clearAll();
+    host = globalThis.document.createElement("div");
+    globalThis.document.body.appendChild(host);
+  });
+  afterEach(() => {
+    host.remove();
+    HaxConsent.clearAll();
+  });
+
+  it("puts the panel in front of a held frame the visitor has not allowed", async () => {
+    host.innerHTML =
+      '<iframe data-hax-consent-src="https://example.com/held" title="h"></iframe>';
+    expect(adoptHeldIframes(host)).to.equal(1);
+    const frame = host.querySelector("iframe");
+    expect(frame.hasAttribute("src")).to.equal(false);
+    expect(frame.getAttribute("data-hax-consent-service")).to.equal(
+      "embed:example.com",
+    );
+    expect(frame.previousElementSibling.tagName).to.equal("HAX-CONSENT-GATE");
+    // allowing later loads it in place, like a frame gateIframes held
+    HaxConsent.set("embed:example.com", "allow");
+    await waitUntil(() => frame.hasAttribute("src"), "the frame loads");
+    expect(frame.getAttribute("src")).to.equal("https://example.com/held");
+    expect(host.querySelector("hax-consent-gate")).to.not.exist;
+  });
+
+  it("loads a held frame the visitor already allowed, or one on this site", () => {
+    HaxConsent.set("vimeo", "allow");
+    host.innerHTML =
+      '<iframe data-hax-consent-src="https://player.vimeo.com/video/2" title="v"></iframe>' +
+      '<iframe data-hax-consent-src="/files/local.html" title="l"></iframe>';
+    expect(adoptHeldIframes(host)).to.equal(0);
+    const frames = host.querySelectorAll("iframe");
+    expect(frames[0].getAttribute("src")).to.equal(
+      "https://player.vimeo.com/video/2",
+    );
+    expect(frames[1].getAttribute("src")).to.equal("/files/local.html");
+    expect(host.querySelectorAll("[data-hax-consent-src]").length).to.equal(0);
+  });
+
+  it("never loads an address that is not http(s)", () => {
+    host.innerHTML =
+      '<iframe data-hax-consent-src="javascript:alert(1)" title="x"></iframe>';
+    expect(adoptHeldIframes(host)).to.equal(0);
+    const frame = host.querySelector("iframe");
+    expect(frame.hasAttribute("src")).to.equal(false);
+    expect(frame.hasAttribute("data-hax-consent-src")).to.equal(false);
+  });
+
+  it("leaves iframe-loader and frames this module already holds alone", () => {
+    host.innerHTML =
+      '<iframe-loader><iframe data-hax-consent-src="https://example.com/a" title="a"></iframe></iframe-loader>';
+    expect(adoptHeldIframes(host)).to.equal(0);
+    expect(
+      host.querySelector("iframe").getAttribute("data-hax-consent-src"),
+    ).to.equal("https://example.com/a");
+    expect(host.querySelector("hax-consent-gate")).to.not.exist;
+    const frag = parse(
+      '<iframe src="https://example.com/b" title="b"></iframe>',
+    );
+    gateIframes(frag);
+    host.appendChild(frag);
+    expect(adoptHeldIframes(host)).to.equal(0);
+    expect(host.querySelectorAll("hax-consent-gate").length).to.equal(1);
   });
 });

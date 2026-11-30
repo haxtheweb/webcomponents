@@ -40,11 +40,12 @@ function makeGate(doc, consent) {
   return gate;
 }
 
-function holdBack(iframe, consent) {
+function holdBack(iframe, consent, url) {
   const doc = iframe.ownerDocument;
   const anchor = (iframe.parentElement && iframe.closest(WRAPPERS)) || iframe;
-  HELD.set(iframe, iframe.src);
-  iframe.setAttribute("data-hax-consent-src", iframe.getAttribute("src"));
+  const src = typeof url === "string" ? url : iframe.getAttribute("src");
+  HELD.set(iframe, typeof url === "string" ? url : iframe.src);
+  iframe.setAttribute("data-hax-consent-src", src);
   iframe.setAttribute("data-hax-consent-service", consent.service);
   iframe.removeAttribute("src");
   anchor.setAttribute("data-hax-consent-display", anchor.style.display || "");
@@ -98,6 +99,51 @@ export function gateIframes(root) {
       held++;
     }
   });
+  if (held) {
+    loadGate();
+  }
+  return held;
+}
+
+/**
+ * Frames a server held back: page HTML a HAX server renders carries every
+ * cross-origin frame with its address in data-hax-consent-src and no src,
+ * so nothing loads before this visitor's choice is known. For each one under
+ * root this loads it when the visitor allows its service (or it needs no
+ * consent), and otherwise puts the consent panel in front of it, the same as
+ * gateIframes. Frames inside iframe-loader are left to it.
+ * @param {ParentNode} root
+ * @returns {number} how many frames are waiting for consent
+ */
+export function adoptHeldIframes(root) {
+  if (!root || !root.querySelectorAll) {
+    return 0;
+  }
+  let held = 0;
+  root
+    .querySelectorAll(
+      "iframe[data-hax-consent-src]:not([data-hax-consent-service])",
+    )
+    .forEach((iframe) => {
+      if (iframe.parentElement && iframe.closest(SELF_GATED)) {
+        return;
+      }
+      // security: only an http(s) address, as release() requires
+      const url = sanitizeEmbeddableURL(
+        iframe.getAttribute("data-hax-consent-src"),
+        null,
+      );
+      const consent = url ? consentServiceForUrl(url) : null;
+      if (url && consent && !HaxConsent.allowed(consent.service)) {
+        holdBack(iframe, consent, url);
+        held++;
+        return;
+      }
+      iframe.removeAttribute("data-hax-consent-src");
+      if (url) {
+        iframe.src = url;
+      }
+    });
   if (held) {
     loadGate();
   }

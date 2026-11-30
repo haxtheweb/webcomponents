@@ -21,7 +21,10 @@ import {
 import { autorun, toJS } from "mobx";
 import { store, HAXcmsStore } from "./haxcms-site-store.js";
 import { HaxConsent } from "@haxtheweb/utils/lib/hax-consent.js";
-import { gateIframes } from "@haxtheweb/hax-consent-gate/lib/hax-consent-embeds.js";
+import {
+  adoptHeldIframes,
+  gateIframes,
+} from "@haxtheweb/hax-consent-gate/lib/hax-consent-embeds.js";
 import {
   applySiteDesignSystem,
   siteDesignSystemName,
@@ -109,6 +112,51 @@ function isNestedSiteBuilder(element) {
  * - it loads a site.json file and then utilizes this data in order to construct
  *   what theme it should load (element) in order to get everything off and running
  */
+/**
+ * The DOM form of replaceTagReplacement, for content already in the page:
+ * every custom element under root (except the excluded tags and replace-tag
+ * itself) becomes <replace-tag with="tag"> with the same attributes and
+ * children, so it loads when it comes into view, the way inserted content
+ * does. Content inside <template> is left as it is.
+ * @param {ParentNode} root
+ * @param {Array<String>} excluded tag names to leave alone
+ * @returns {Number} how many elements were replaced
+ */
+export function replaceTagsInPlace(root, excluded = []) {
+  if (!root || !root.querySelectorAll) {
+    return 0;
+  }
+  const doc = root.ownerDocument || globalThis.document;
+  let replaced = 0;
+  // document order puts a parent before its children; each element is
+  // moved whole, so its children are found again inside the replacement
+  root.querySelectorAll("*").forEach((el) => {
+    const tag = el.tagName.toLowerCase();
+    if (
+      tag.indexOf("-") === -1 ||
+      tag === "replace-tag" ||
+      excluded.includes(tag) ||
+      !el.isConnected
+    ) {
+      return;
+    }
+    const replacement = doc.createElement("replace-tag");
+    replacement.setAttribute("with", tag);
+    for (let i = 0; i < el.attributes.length; i++) {
+      const attr = el.attributes[i];
+      if (attr.name !== "with") {
+        replacement.setAttribute(attr.name, attr.value);
+      }
+    }
+    while (el.firstChild) {
+      replacement.appendChild(el.firstChild);
+    }
+    el.replaceWith(replacement);
+    replaced++;
+  });
+  return replaced;
+}
+
 /**
  * The theme a static page's server drew inside the builder, or null: a
  * direct child carrying the haxcms-theme-element class and the
@@ -871,6 +919,8 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
         serverTheme.tagName.toLowerCase() === String(newValue).toLowerCase()
       ) {
         store.themeElement = serverTheme;
+        // the page it was drawn for, whose content it already holds
+        this.__serverShellPage = serverTheme.getAttribute("data-haxcms-ssr");
         this.__themeDefaultPalette = store.themeElement.dataPalette;
         this._applyThemePalette(store.themeElement, this.themeData);
         this._scheduleThemePaletteReapply(this.themeData);
@@ -1528,6 +1578,45 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
   /**
    * Find custom element tags and replace with replace-tag for performance gains based on device context
    */
+  /**
+   * haxtheweb/issues#3431: the first time the page a server drew is shown,
+   * its content is already in the theme, painted before any JavaScript.
+   * Keep those nodes instead of putting the same page in again: replacing
+   * them made the browser count the page's main content as painted late and
+   * loaded its images twice. The kept content gets what a fresh insert
+   * gets: stray scripts neutralized, the sanitize pass, frames held for
+   * consent (the ones the server held too), and custom elements turned into
+   * replace-tag so they still load when seen. Taken once, for that page only.
+   * @param {HTMLElement} theme
+   * @returns {Boolean} true when the content was kept
+   */
+  _keepServerContent(theme) {
+    const page = this.__serverShellPage;
+    this.__serverShellPage = null;
+    if (
+      !page ||
+      !theme ||
+      theme.getAttribute("data-haxcms-ssr") !== page ||
+      String(store.activeId) !== page
+    ) {
+      return false;
+    }
+    // the WebMCP forms a static page ends with are not page content; the
+    // front end registers the same tools itself (HAXCMSWebMCP.js)
+    theme
+      .querySelectorAll(":scope > form[data-haxcms-agent-tool]")
+      .forEach((form) => form.remove());
+    neutralizeStrayScripts(theme);
+    for (let i = 0; i < theme.children.length; i++) {
+      sanitizeNodeTree(theme.children[i]);
+    }
+    // before the consent panels go in, as with a fresh insert (the string
+    // pass runs before them), so a panel is never turned into a replace-tag
+    replaceTagsInPlace(theme, HAXCMSSiteBuilder.replaceTagExcludedTags);
+    adoptHeldIframes(theme);
+    gateIframes(theme);
+    return true;
+  }
   replaceTagReplacement(html) {
     // all closing tags
     let myRegexp = /<(\w+?-\w*.*)\s*?>/gim;
@@ -1649,8 +1738,24 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
         // jumped up under the title, then back down. That happened on every
         // content change, twice on a logged-in load (fresh site.json, then
         // the fresh page body).
-        wipeSlot(store.themeElement, "*");
-        if (store.themeElement.childNodes.length === 0) {
+        // haxtheweb/issues#3431: the page the server drew already holds
+        // this content; it stays (made the same as a fresh insert) instead
+        // of being put in again
+        const keptServerContent = this._keepServerContent(store.themeElement);
+        if (!keptServerContent) {
+          wipeSlot(store.themeElement, "*");
+        }
+        if (keptServerContent) {
+          this._checkSvgContrast();
+          this.dispatchEvent(
+            new CustomEvent("json-outline-schema-active-body-changed", {
+              bubbles: true,
+              composed: true,
+              cancelable: false,
+              detail: htmlcontent,
+            }),
+          );
+        } else if (store.themeElement.childNodes.length === 0) {
           // security (JS-XSS): parsed in an inert document (no browsing
           // context), so nothing in the page loads, runs or upgrades before
           // the passes below; elements upgrade once inserted

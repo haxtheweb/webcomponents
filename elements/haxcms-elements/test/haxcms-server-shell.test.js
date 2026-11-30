@@ -5,7 +5,11 @@
 // loads: no hydration, so an export from another release still works.
 import { expect, html } from "@open-wc/testing";
 import "../lib/core/haxcms-site-builder.js";
-import { serverShellTheme } from "../lib/core/haxcms-site-builder.js";
+import {
+  replaceTagsInPlace,
+  serverShellTheme,
+} from "../lib/core/haxcms-site-builder.js";
+import { HaxConsent } from "@haxtheweb/utils/lib/hax-consent.js";
 import { HAXCMSLitElementTheme } from "../lib/core/HAXCMSLitElementTheme.js";
 import { store } from "../lib/core/haxcms-site-store.js";
 
@@ -197,6 +201,95 @@ describe("server-rendered theme shells", () => {
       // without the marker nothing is cleared (Lit adds its render after)
       expect(theme.shadowRoot.querySelector(".from-server")).to.not.equal(null);
     } finally {
+      host.remove();
+    }
+  });
+});
+
+describe("keeping the server's page content", () => {
+  it("replaceTagsInPlace turns custom elements into replace-tag, nested ones too", () => {
+    const host = parse(
+      '<div><x-card size="2"><p>a</p><x-inner></x-inner></x-card></div>' +
+        "<page-break></page-break><p>plain</p>" +
+        "<template><x-in-template></x-in-template></template>",
+    );
+    try {
+      const kept = host.querySelector("div > x-card p");
+      expect(replaceTagsInPlace(host, ["page-break"])).to.equal(2);
+      const outer = host.querySelector('div > replace-tag[with="x-card"]');
+      expect(outer.getAttribute("size")).to.equal("2");
+      // the children are moved, not copied
+      expect(outer.querySelector("p")).to.equal(kept);
+      expect(outer.querySelector('replace-tag[with="x-inner"]')).to.exist;
+      expect(host.querySelector("page-break")).to.exist;
+      expect(
+        host.querySelector("template").content.querySelector("x-in-template"),
+      ).to.exist;
+      expect(replaceTagsInPlace(null)).to.equal(0);
+    } finally {
+      host.remove();
+    }
+  });
+
+  function keptPage(markup, id = "item-1") {
+    const host = parse(
+      `<x-keep-theme class="haxcms-theme-element" data-haxcms-ssr="${id}">${markup}</x-keep-theme>`,
+    );
+    return { host, theme: host.querySelector("x-keep-theme") };
+  }
+
+  it("keeps the nodes of the page it was drawn for, made like a fresh insert", () => {
+    HaxConsent.clearAll();
+    const before = store.activeId;
+    store.activeId = "item-1";
+    const { host, theme } = keptPage(
+      '<p id="lead" onclick="alert(1)">Lead</p>' +
+        "<x-widget></x-widget>" +
+        '<iframe data-hax-consent-src="https://example.com/v" title="v"></iframe>' +
+        '<form action="x" data-haxcms-agent-tool toolname="search_site"></form>',
+    );
+    const lead = theme.querySelector("#lead");
+    const builder = { __serverShellPage: "item-1" };
+    try {
+      const kept = Builder().prototype._keepServerContent.call(builder, theme);
+      expect(kept).to.equal(true);
+      expect(theme.querySelector("#lead")).to.equal(lead);
+      expect(lead.hasAttribute("onclick")).to.equal(false);
+      expect(theme.querySelector('replace-tag[with="x-widget"]')).to.exist;
+      expect(theme.querySelector("form")).to.equal(null);
+      expect(theme.querySelector("iframe").hasAttribute("src")).to.equal(false);
+      expect(theme.querySelector("hax-consent-gate")).to.exist;
+      // once only
+      expect(builder.__serverShellPage).to.equal(null);
+      expect(
+        Builder().prototype._keepServerContent.call(builder, theme),
+      ).to.equal(false);
+    } finally {
+      store.activeId = before;
+      host.remove();
+      HaxConsent.clearAll();
+    }
+  });
+
+  it("puts the content in again when another page is active", () => {
+    const before = store.activeId;
+    store.activeId = "item-2";
+    const { host, theme } = keptPage("<p>x</p>");
+    try {
+      expect(
+        Builder().prototype._keepServerContent.call(
+          { __serverShellPage: "item-1" },
+          theme,
+        ),
+      ).to.equal(false);
+      expect(
+        Builder().prototype._keepServerContent.call(
+          { __serverShellPage: null },
+          theme,
+        ),
+      ).to.equal(false);
+    } finally {
+      store.activeId = before;
       host.remove();
     }
   });
