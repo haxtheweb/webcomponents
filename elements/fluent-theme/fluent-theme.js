@@ -228,7 +228,6 @@ class FluentTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
           );
           /* the selected-item background is translucent, so the check on a
              done progress disc is drawn in the opaque page surface */
-          --map-menu-progress-ring-on-color: var(--colorNeutralBackground2);
           --map-menu-item-active-item-color: var(--colorNeutralForeground1);
           /* Fluent's nav item selection indicator: a brand pill */
           --map-menu-item-active-accent-width: 4px;

@@ -504,8 +504,6 @@ class MapMenu extends SchemaBehaviors(LitElement) {
     this.lazyChildren = false;
     this.autoScroll = false;
     this.activeIndicator = false;
-    this.progress = null;
-    this.activeProgress = null;
     // Bind listeners immediately so we don't miss initial active-item updates
     // when selected state is set quickly during first paint.
     this.addEventListener("link-clicked", this.__linkClickedHandler.bind(this));
@@ -533,8 +531,6 @@ class MapMenu extends SchemaBehaviors(LitElement) {
             max-depth="${this.maxDepth}"
             .items="${this.items}"
             .selected="${this.selected}"
-            .progress="${this.progress}"
-            .activeProgress="${this.activeProgress}"
             ?lazy-children="${this.lazyChildren}"
           ></map-menu-builder>
         </map-menu-container>
@@ -600,24 +596,6 @@ class MapMenu extends SchemaBehaviors(LitElement) {
       autoScroll: {
         type: Boolean,
         attribute: "auto-scroll",
-      },
-      /**
-       * Learner progress mark for each item, keyed by item id.
-       * Shape: { <id>: "done" | "in-progress" | "visited" | "not-started" }.
-       * Empty (the default) shows no marks.
-       */
-      progress: {
-        type: Object,
-      },
-      /**
-       * How much of the open page is done, from 0 to 1, shown as a ring.
-       * The selected item's ring fills to this value, turns into a check once
-       * it is done, and the percent is said on hover and to screen readers.
-       * null (the default) shows no ring.
-       */
-      activeProgress: {
-        type: Number,
-        attribute: "active-progress",
       },
       /**
        * Opt-in for large menus: a submenu's children are rendered the first

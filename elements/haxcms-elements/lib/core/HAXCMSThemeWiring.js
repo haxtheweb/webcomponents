@@ -17,27 +17,27 @@ import {
 import "@haxtheweb/simple-colors-shared-styles/simple-colors-shared-styles.js";
 import "@haxtheweb/anchor-behaviors/anchor-behaviors.js";
 import { applyFromStore } from "./utils/storeApply.js";
-// haxtheweb/issues#3431: learner progress (and the xAPI vocabulary it
-// brings, ~28 KB gzipped) is not needed to define or render a theme, but a
-// static import made every theme wait for it before a visitor saw the page.
-// The download starts as soon as this module runs and the theme starts it
-// once both are ready. Nothing is missed by starting a moment later: start()
-// records the visit, scans the page and writes preferences from autoruns
-// that run immediately, and content elements ask again on
-// learner-progress-ready. Progress UI (site-menu, site-page-progress,
-// my-learning-button) still imports it statically, so its first frame is
-// unchanged.
-const learnerProgress = import("./haxcms-learner-progress.js");
+// Learner progress (the learner profile, xAPI statements and the vocabulary
+// they bring, ~28 KB gzipped) is course and education work: a theme opts in
+// with HAXCMSLearnerProgressMixin (core/utils/HAXCMSLearnerProgressMixin.js)
+// and every other site never downloads it. startLearnerProgress() is the
+// one way in: it imports the module the first time it is called and starts
+// it once.
+let learnerProgress = null;
 export function startLearnerProgress() {
-  return learnerProgress
-    .then((m) => {
-      m.LearnerProgress.start();
-      return m.LearnerProgress;
-    })
-    .catch((e) => {
-      console.warn(e);
-      return null;
-    });
+  if (!learnerProgress) {
+    learnerProgress = import("./haxcms-learner-progress.js")
+      .then((m) => {
+        m.LearnerProgress.start();
+        return m.LearnerProgress;
+      })
+      .catch((e) => {
+        console.warn(e);
+        learnerProgress = null;
+        return null;
+      });
+  }
+  return learnerProgress;
 }
 
 /**
@@ -283,8 +283,6 @@ const HAXCMSTheme = function (SuperClass) {
      */
     connectedCallback() {
       super.connectedCallback();
-      // learner progress (statements into the learner profile on this device)
-      startLearnerProgress();
       // re-establish the wiring instance's watchdog autorun in case this
       // is a reconnect after a disconnect disposed it; fresh themes already
       // established it from the wiring constructor and the guard prevents

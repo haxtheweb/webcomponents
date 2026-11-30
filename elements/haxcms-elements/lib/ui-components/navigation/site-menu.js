@@ -8,24 +8,14 @@ import { autorun, toJS } from "mobx";
 import "@haxtheweb/map-menu/map-menu.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { HAXCMSThemeParts } from "../../core/utils/HAXCMSThemeParts.js";
-import { LearnerProgress } from "../../core/haxcms-learner-progress.js";
 import { applyFromStore } from "../../core/utils/storeApply.js";
 /**
  * `site-menu`
  * `Menu hierarchy`
  *
- * Learner progress (haxtheweb/issues#3267): only the item of the page open
- * now shows a ring around its icon area, filled to that page's percent as
- * the visitor reads and engages, and a filled disc with a check once the
- * page is done (it bursts once the first time that happens while it is
- * open). The percent is the item's hover text and is spoken after its
- * title. Other items show no mark and there is no pages done summary here;
- * that moved into My learning (progress/my-learning-button.js). Off by
- * default: a theme opts in with show-progress (HAXCMSMobileMenuMixin themes
- * set siteMenuShowProgress = true). Vertical menus only, never while
- * editing.
- * Progress is read from the learner profile on this device (see
- * core/haxcms-learner-progress.js).
+ * Learner progress is not drawn here: My learning
+ * (progress/my-learning-button.js) is where a theme that presents it shows
+ * it, so menus carry no progress code.
  */
 class SiteMenu extends I18NMixin(HAXCMSThemeParts(LitElement)) {
   /**
@@ -110,8 +100,6 @@ class SiteMenu extends I18NMixin(HAXCMSThemeParts(LitElement)) {
     this.isFlex = false;
     this.isHorizontal = false;
     this.maxDepth = 10;
-    this.showProgress = false;
-    this._activePercent = null;
     this.registerLocalization({
       context: this,
       localesPath:
@@ -120,22 +108,6 @@ class SiteMenu extends I18NMixin(HAXCMSThemeParts(LitElement)) {
     });
     this.__operationsLoaded = false;
     this.__disposer = [];
-    LearnerProgress.start();
-    // percent of the page open now, from the profile on this device; live
-    // as the visitor reads and engages
-    this.__disposer.push(
-      autorun((_reaction) => {
-        const id = store.activeId;
-        const item = store.activeItem;
-        const percent =
-          id && item && !item._internalRoute
-            ? LearnerProgress.pageProgress(id).percent
-            : null;
-        applyFromStore(_reaction, () => {
-          this._activePercent = typeof percent === "number" ? percent : null;
-        });
-      }),
-    );
     this.__disposer.push(
       autorun((_reaction) => {
         const _mobx_val_0 = toJS(store.routerManifest);
@@ -193,21 +165,9 @@ class SiteMenu extends I18NMixin(HAXCMSThemeParts(LitElement)) {
   /**
    * LitElement life cycle - render callback
    */
-  _showProgress() {
-    if (
-      typeof this._activePercent !== "number" ||
-      !this.showProgress ||
-      this.editMode
-    ) {
-      return false;
-    }
-    return !this.isFlex && !this.isHorizontal;
-  }
   render() {
-    const progress = this._showProgress();
     return html`
       <map-menu
-        .activeProgress="${progress ? this._activePercent : null}"
         .part="map-menu ${this.editMode ? `edit-mode-active` : ``}"
         ?inert="${this.editMode}"
         aria-disabled="${this.editMode ? `true` : `false`}"
@@ -304,15 +264,6 @@ class SiteMenu extends I18NMixin(HAXCMSThemeParts(LitElement)) {
         type: String,
         attribute: "track-icon",
       },
-      /**
-       * Show the learner progress ring on the item of the page open now.
-       * Off by default; themes that present learner progress opt in.
-       */
-      showProgress: {
-        type: Boolean,
-        attribute: "show-progress",
-      },
-      _activePercent: { type: Number, state: true },
     };
   }
 

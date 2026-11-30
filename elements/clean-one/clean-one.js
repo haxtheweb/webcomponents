@@ -28,6 +28,7 @@ import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import "@haxtheweb/d-d-d/lib/DDDStyles.js";
 import { DDDBreakpoints } from "@haxtheweb/d-d-d/lib/DDDLayout.js";
 import { UserScaffoldInstance } from "@haxtheweb/user-scaffold/user-scaffold.js";
+import { HAXCMSLearnerProgressMixin } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSLearnerProgressMixin.js";
 
 // CSS custom properties cannot be used inside media queries, so the DDD
 // breakpoint scale is interpolated as numbers. These are "max-width" values
@@ -62,7 +63,9 @@ class CleanOne extends LTIResizingMixin(
       QRCodeMixin(
         HAXCMSThemeParts(
           HAXCMSMobileMenuMixin(
-            HAXCMSRememberRoute(DDDSuper(HAXCMSLitElementTheme)),
+            HAXCMSRememberRoute(
+              HAXCMSLearnerProgressMixin(DDDSuper(HAXCMSLitElementTheme)),
+            ),
           ),
         ),
       ),
@@ -993,9 +996,6 @@ class CleanOne extends LTIResizingMixin(
   constructor() {
     super();
     // this theme presents learner progress on the page open in its menu
-    // learner progress lives in the My learning button; the menu itself
-    // stays a plain map of the site (marks on every page were noise)
-    this.siteMenuShowProgress = false;
     this.t = this.t || {};
     this.t = {
       ...this.t,

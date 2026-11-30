@@ -29,6 +29,7 @@ import {
   dddReadingProse,
 } from "@haxtheweb/d-d-d/lib/DDDReading.js";
 import { applyFromStore } from "@haxtheweb/haxcms-elements/lib/core/utils/storeApply.js";
+import { HAXCMSLearnerProgressMixin } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSLearnerProgressMixin.js";
 /**
  * `Clean two`
  *
@@ -50,7 +51,9 @@ class CleanTwo extends LTIResizingMixin(
         PrintBranchMixin(
           QRCodeMixin(
             HAXCMSThemeParts(
-              HAXCMSMobileMenuMixin(DDDSuper(HAXCMSLitElementTheme)),
+              HAXCMSMobileMenuMixin(
+                HAXCMSLearnerProgressMixin(DDDSuper(HAXCMSLitElementTheme)),
+              ),
             ),
           ),
         ),
@@ -1017,9 +1020,6 @@ class CleanTwo extends LTIResizingMixin(
   constructor() {
     super();
     // this theme presents learner progress on the page open in its menu
-    // learner progress lives in the My learning button; the menu itself
-    // stays a plain map of the site (marks on every page were noise)
-    this.siteMenuShowProgress = false;
     this.t = this.t || {};
     this.t = {
       ...this.t,

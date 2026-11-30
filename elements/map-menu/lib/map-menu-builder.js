@@ -27,8 +27,6 @@ class MapMenuBuilder extends LitElement {
     this.isFlex = false;
     this.isNested = false;
     this.isHorizontal = false;
-    this.progress = null;
-    this.activeProgress = null;
     this.lazyChildren = false;
   }
   /**
@@ -72,13 +70,9 @@ class MapMenuBuilder extends LitElement {
                               ?is-horizontal="${this.isHorizontal}"
                               .published="${this.getPublishedStatus(item)}"
                               ?hide-in-menu="${this.hideInMenuStatus(item)}"
-                              progress="${this.progressOf(item)}"
-                              .activeProgress="${this.activeProgressOf(item)}"
                             >
                               <map-menu-builder
                                 .items="${item.children}"
-                                .progress="${this.progress}"
-                                .activeProgress="${this.activeProgress}"
                                 ?edit-controls="${this.editControls}"
                                 selected="${this.selected}"
                                 depth-count="${this.depthCount + 1}"
@@ -116,8 +110,6 @@ class MapMenuBuilder extends LitElement {
                                   ? item.metadata.status
                                   : ""
                               }"
-                              progress="${this.progressOf(item)}"
-                              .activeProgress="${this.activeProgressOf(item)}"
                             ></map-menu-item>
                           `
                     }
@@ -165,23 +157,6 @@ class MapMenuBuilder extends LitElement {
     }
     return false;
   }
-  // learner progress mark for an item; "" when there is no progress data
-  progressOf(item) {
-    return this.progress && item && this.progress[item.id]
-      ? this.progress[item.id]
-      : "";
-  }
-
-  // percent of the page open now, only for its own item; null elsewhere
-  activeProgressOf(item) {
-    return item &&
-      this.selected &&
-      item.id === this.selected &&
-      typeof this.activeProgress === "number"
-      ? this.activeProgress
-      : null;
-  }
-
   hideInMenuStatus(item) {
     if (item.metadata && item.metadata.hideInMenu == true) {
       return true;
@@ -245,21 +220,6 @@ class MapMenuBuilder extends LitElement {
       isHorizontal: {
         type: Boolean,
         attribute: "is-horizontal",
-      },
-      /**
-       * Learner progress by item id: { <id>: "done" | "in-progress" |
-       * "visited" | "not-started" }. Empty shows no marks.
-       */
-      progress: {
-        type: Object,
-      },
-      /**
-       * Percent (0 to 1) of the page open now (selected); its item shows a
-       * progress ring. null shows none.
-       */
-      activeProgress: {
-        type: Number,
-        attribute: "active-progress",
       },
       /**
        * Render nested lists only when their submenu opens (see map-menu)

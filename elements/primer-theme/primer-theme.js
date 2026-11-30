@@ -231,7 +231,6 @@ class PrimerTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
           );
           /* the current-item background is translucent, so the check on a
              done progress disc is drawn in the opaque page background */
-          --map-menu-progress-ring-on-color: var(--bgColor-default);
           --map-menu-item-active-item-color: var(--fgColor-default);
           /* NavList marks the current item with a 4px accent bar */
           --map-menu-item-active-accent-width: 4px;

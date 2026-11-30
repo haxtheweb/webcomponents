@@ -5,18 +5,6 @@
 import { LitElement, html, css } from "lit";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
-import {
-  MapMenuProgressStrings,
-  mapMenuProgressStyles,
-  renderProgressLabel,
-  renderProgressMark,
-  mapMenuActiveRingStyles,
-  hasActiveRing,
-  activeRingText,
-  renderActiveRing,
-  renderActiveRingLabel,
-  updateActiveRing,
-} from "./map-menu-progress.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import "@haxtheweb/simple-tooltip/simple-tooltip.js";
 class MapMenuHeader extends I18NMixin(LitElement) {
@@ -25,8 +13,6 @@ class MapMenuHeader extends I18NMixin(LitElement) {
    */
   static get styles() {
     return [
-      mapMenuProgressStyles,
-      ...mapMenuActiveRingStyles,
       css`
         :host {
           display: block;
@@ -117,17 +103,6 @@ class MapMenuHeader extends I18NMixin(LitElement) {
           visibility: none;
           opacity: 0;
           pointer-events: none;
-        }
-
-        :host .progress-mark[data-progress] simple-icon-lite {
-          visibility: visible;
-          opacity: 1;
-          margin: 0;
-        }
-        :host .active-ring .ddd-ring simple-icon-lite {
-          visibility: visible;
-          opacity: 1;
-          margin: 0;
         }
 
         simple-icon-lite {
@@ -240,13 +215,8 @@ class MapMenuHeader extends I18NMixin(LitElement) {
    * LitElement life cycle - render callback
    */
   render() {
-    const ring = hasActiveRing(this.activeProgress);
-    return html` <a
-        tabindex="-1"
-        href="${this.url}"
-        title="${this.linkTitle()}"
-      >
-        <button class="${ring && !this.icon ? "ring-no-icon" : ""}">
+    return html` <a tabindex="-1" href="${this.url}" title="${this.itemtitle}">
+        <button>
           ${
             !this.published
               ? html`<simple-icon-lite
@@ -257,27 +227,24 @@ class MapMenuHeader extends I18NMixin(LitElement) {
               : ``
           }
           ${
-            ring
-              ? this.renderActiveRing()
-              : this.icon
-                ? html`
-                    <simple-icon-lite
-                      icon="${this.icon}"
-                      part="icon"
-                      id="icon"
-                    ></simple-icon-lite>
-                    ${
-                      this.iconLabel
-                        ? html`<simple-tooltip for="icon"
-                            >${this.iconLabel}</simple-tooltip
-                          >`
-                        : ``
-                    }
-                  `
-                : ``
+            this.icon
+              ? html`
+                  <simple-icon-lite
+                    icon="${this.icon}"
+                    part="icon"
+                    id="icon"
+                  ></simple-icon-lite>
+                  ${
+                    this.iconLabel
+                      ? html`<simple-tooltip for="icon"
+                          >${this.iconLabel}</simple-tooltip
+                        >`
+                      : ``
+                  }
+                `
+              : ``
           }
-          ${renderProgressMark(this.progress)}
-          <div class="title">${this.renderTitle()}</div>
+          <div class="title">${this.itemtitle}</div>
         </button>
       </a>
       ${
@@ -292,41 +259,6 @@ class MapMenuHeader extends I18NMixin(LitElement) {
       }`;
   }
 
-  // hover text of the link: the title, plus the percent of the page open now
-  linkTitle() {
-    return hasActiveRing(this.activeProgress)
-      ? `${this.itemtitle}, ${activeRingText(this.activeProgress, this.t)}`
-      : this.itemtitle;
-  }
-  // the ring around the icon area of the page open now (keeps the icon and
-  // its page type tooltip)
-  renderActiveRing() {
-    // without an icon of its own the row's control is the expand chevron:
-    // the ring traces it instead of standing beside it
-    return html`${renderActiveRing(
-      this.activeProgress,
-      this.icon,
-      "icon",
-      !this.icon,
-    )}
-    ${
-      this.icon && this.iconLabel
-        ? html`<simple-tooltip for="icon">${this.iconLabel}</simple-tooltip>`
-        : ``
-    }`;
-  }
-  // the title, then what is spoken after it
-  renderTitle() {
-    return html`${this.itemtitle}${this.renderProgress()}${this.renderActiveProgress()}`;
-  }
-  // spoken percent of the page open now (", 49% complete")
-  renderActiveProgress() {
-    return renderActiveRingLabel(this.activeProgress, this.t);
-  }
-  // spoken progress after the title (", Done"); nothing without progress
-  renderProgress() {
-    return renderProgressLabel(this.progress, this.t);
-  }
   static get tag() {
     return "map-menu-header";
   }
@@ -348,11 +280,8 @@ class MapMenuHeader extends I18NMixin(LitElement) {
     this.hovered = false;
     this.locked = false;
     this.itemtitle = "";
-    this.progress = "";
-    this.activeProgress = null;
     this.t = {
       pageIsUnpublished: "Page is unpublished",
-      ...MapMenuProgressStrings,
     };
     this.registerLocalization({
       context: this,
@@ -398,7 +327,6 @@ class MapMenuHeader extends I18NMixin(LitElement) {
         this.__selectedChanged(this.selected, this.id);
       }
     });
-    updateActiveRing(this, changedProperties);
   }
   /**
    * LitElement life cycle - properties definition
@@ -463,23 +391,6 @@ class MapMenuHeader extends I18NMixin(LitElement) {
       status: {
         type: String,
         reflect: true,
-      },
-      /**
-       * Learner progress mark: done, in-progress, visited or not-started.
-       * Empty (the default) shows no mark.
-       */
-      progress: {
-        type: String,
-        reflect: true,
-      },
-      /**
-       * Percent (0 to 1) of the page this item opens, set only while it is
-       * the page open now: a ring around the icon area shows it. null (the
-       * default) shows no ring.
-       */
-      activeProgress: {
-        type: Number,
-        attribute: "active-progress",
       },
       selected: {
         type: String,

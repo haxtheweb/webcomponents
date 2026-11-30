@@ -27,9 +27,9 @@ import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { HaxUiAdminIcons } from "@haxtheweb/d-d-d/lib/HaxUiAdminIcons.js";
 import {
-  mapMenuProgressStyles,
+  learnerProgressMarkStyles,
   renderProgressMark,
-} from "@haxtheweb/map-menu/lib/map-menu-progress.js";
+} from "./learner-progress-mark.js";
 import { autorun, toJS } from "mobx";
 import {
   elementGizmo,
@@ -1991,7 +1991,7 @@ export class MyLearning extends I18NMixin(DDDSuper(LitElement)) {
       DDDNodeStyles,
       DDDConnectorStyles,
       DDDViewportStyles,
-      mapMenuProgressStyles,
+      learnerProgressMarkStyles,
       ...LearnerOutlineStyles,
       css`
         :host {
