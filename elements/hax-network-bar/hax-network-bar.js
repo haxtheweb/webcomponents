@@ -374,7 +374,7 @@ export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
       networkBar: "HAX network bar",
       web: "HAXTheWeb",
       webAbout: "Why HAX is for you, and every way to get it.",
-      try: "Build now",
+      try: "Make",
       tryAbout: "Use HAX right now in this browser tab. Nothing to install.",
       learn: "Learn",
       learnAbout: "Tutorials that teach HAX one flow at a time.",
@@ -492,7 +492,7 @@ export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
         "Step-by-step walks through the web for faculty, students, developers and more.",
       goElements: "Web components: every HAX element",
       goElementsAbout: "Browse, search and try the elements HAX authors with.",
-      goBrowser: "Build now: HAXcms in your browser",
+      goBrowser: "Make: HAXcms in your browser",
       goBrowserAbout:
         "Make and edit HAX sites in a browser tab, saved to a folder you pick.",
       goArt: "Art: the HAX art movement",

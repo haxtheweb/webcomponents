@@ -108,6 +108,34 @@ describe("store values on first render", () => {
     });
   });
 
+  // Lit SSR constructs the element and calls willUpdate, but not
+  // connectedCallback unless the render opts in, so the theme's first
+  // update has to read the store itself
+  it("a theme that is never connected reads the store in its first willUpdate", () => {
+    store.manifest = {
+      ...store.manifest,
+      metadata: {
+        ...store.manifest.metadata,
+        theme: {
+          variables: {
+            cssVariable: "--simple-colors-default-theme-light-blue-7",
+          },
+        },
+      },
+    };
+    const el = document.createElement("store-apply-theme");
+    expect(el.isConnected).to.equal(false);
+    el.willUpdate(new Map());
+    expect(el.activeItemContent).to.equal("<p>first</p>");
+    expect(el.emptyContent).to.equal(false);
+    expect(el.trayStatus).to.equal("collapsed");
+    expect(el.accentColor).to.equal("light-blue");
+    // only the first update reads it; later ones leave the autoruns in charge
+    store.trayStatus = "expanded";
+    el.willUpdate(new Map());
+    expect(el.trayStatus).to.equal("collapsed");
+  });
+
   // a server render constructs the element and renders it with no
   // microtask in between
   it("site-title has the title as soon as it is constructed", () => {

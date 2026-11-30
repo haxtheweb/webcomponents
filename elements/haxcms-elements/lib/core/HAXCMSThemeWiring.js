@@ -3,7 +3,7 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
-import { autorun, toJS } from "mobx";
+import { autorun, toJS, untracked } from "mobx";
 import { gateIframes } from "@haxtheweb/hax-consent-gate/lib/hax-consent-embeds.js";
 import { varExists, varGet } from "@haxtheweb/utils/lib/object-path.js";
 import {
@@ -38,6 +38,24 @@ export function startLearnerProgress() {
       console.warn(e);
       return null;
     });
+}
+
+/**
+ * The simple-colors accent name a site's manifest picks, or null when it
+ * names none ("--simple-colors-default-theme-light-blue-7" -> "light-blue").
+ */
+export function accentColorFromManifest(manifest) {
+  if (
+    !manifest ||
+    !varExists(manifest, "metadata.theme.variables.cssVariable")
+  ) {
+    return null;
+  }
+  const ary = String(manifest.metadata.theme.variables.cssVariable)
+    .replace("--simple-colors-default-theme-", "")
+    .split("-");
+  ary.pop();
+  return ary.join("-");
 }
 
 /**
@@ -351,13 +369,8 @@ const HAXCMSTheme = function (SuperClass) {
               varExists(__manifest, "metadata.theme.variables.cssVariable")
             ) {
               // json outline schema changed, allow other things to react
-              // fake way of forcing an update of these items
-              let ary = __manifest.metadata.theme.variables.cssVariable
-                .replace("--simple-colors-default-theme-", "")
-                .split("-");
-              ary.pop();
               // simple colors "accent color" property
-              this.accentColor = ary.join("-");
+              this.accentColor = accentColorFromManifest(__manifest);
               let color = varGet(
                 __manifest,
                 "metadata.theme.variables.cssVariable",
@@ -390,6 +403,47 @@ const HAXCMSTheme = function (SuperClass) {
           });
         }),
       );
+    }
+    /**
+     * haxtheweb/issues#3431 (step 5): read the site store once, synchronously,
+     * before the first render.
+     *
+     * The values a theme draws from (page content, tray, signed-in state,
+     * location, accent color, whether the page is empty) are kept in sync by
+     * autoruns made in connectedCallback and the constructor. A server render
+     * (Lit SSR) calls the constructor and willUpdate but, by default, not
+     * connectedCallback, so without this read a theme rendered on the server
+     * had none of the site's data. In the browser connectedCallback has
+     * already applied the same values, so this read changes nothing there.
+     *
+     * Only properties are set here: anything that touches the document, the
+     * editor or scrolling stays with the autoruns.
+     */
+    willUpdate(changedProperties) {
+      if (super.willUpdate) {
+        super.willUpdate(changedProperties);
+      }
+      if (!this.hasUpdated && !this.__storeSnapshotRead) {
+        this.__storeSnapshotRead = true;
+        this._readStoreSnapshot();
+      }
+    }
+    _readStoreSnapshot() {
+      untracked(() => {
+        const content = toJS(store.activeItemContent);
+        this.activeItemContent = content;
+        this.emptyContent = !content || String(content).trim() === "";
+        this.trayStatus = toJS(store.trayStatus);
+        this.isLoggedIn = toJS(store.isLoggedIn) && !toJS(store.previewMode);
+        const location = toJS(store.location);
+        if (location) {
+          this._location = location;
+        }
+        const accent = accentColorFromManifest(toJS(store.manifest));
+        if (accent && !this.accentColor) {
+          this.accentColor = accent;
+        }
+      });
     }
     __styleReapply() {
       // trick browser into thinking we just reized
