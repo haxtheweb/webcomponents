@@ -12,6 +12,7 @@ import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js"
 import { autorun, toJS } from "mobx";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
+import { applyFromStore } from "../../core/utils/storeApply.js";
 
 export class SiteActiveMediaBanner extends I18NMixin(DDDSuper(LitElement)) {
   static get tag() {
@@ -50,7 +51,7 @@ export class SiteActiveMediaBanner extends I18NMixin(DDDSuper(LitElement)) {
     this.__disposer.push(
       autorun((_reaction) => {
         const _mobx_val_0 = toJS(store.activeItem);
-        Promise.resolve().then(() => {
+        applyFromStore(_reaction, () => {
           let activeItem = _mobx_val_0;
           if (activeItem && activeItem.metadata && activeItem.metadata.image) {
             this.mediaSource = activeItem.metadata.image;
@@ -63,7 +64,7 @@ export class SiteActiveMediaBanner extends I18NMixin(DDDSuper(LitElement)) {
     this.__disposer.push(
       autorun((_reaction) => {
         const _mobx_val_0 = toJS(store.activeItem);
-        Promise.resolve().then(() => {
+        applyFromStore(_reaction, () => {
           let activeItem = _mobx_val_0;
           if (activeItem && activeItem.description) {
             this.description = activeItem.description;
