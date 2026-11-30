@@ -91,8 +91,12 @@ class SimpleFieldsArrayItem extends I18NMixin(
         :host([hide-reorder]) #drag-handle {
           display: none;
         }
+        /* the preview takes the room the expand button leaves; it shrinks
+           (min-width: 0) so a long preview never pushes that button out of
+           the item */
         #preview {
-          flex: 1 0 auto;
+          flex: 1 1 auto;
+          min-width: 0;
           margin: 0;
           margin-inline-end: calc(
             0 - var(--simple-fields-margin-small, 8px) / 2

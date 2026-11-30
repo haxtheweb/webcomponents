@@ -42,6 +42,7 @@ import "./lib/simple-picker-option.js";
   `--simple-picker-float-label-active-color` | Floating label text color when picker is focused or hovered. | --simple-picker-color-disabled
   `--simple-picker-icon-transform` | Rotation of arrow icon by default. | rotate(0deg)
   `--simple-picker-expanded-icon-transform` | Rotation of arrow icon when picker is expanded. | rotate(0deg)
+  `--simple-picker-expanded-z-index` | z-index of the open list, so it sits above the fields after it. | --ddd-z-dropdown (100)
   `--simple-picker-sample-color` | Sample option text color. | --simple-picker-color
   `--simple-picker-sample-padding` | Sample option padding. | 2px
   `--simple-picker-sample-background-color` | Sample option background-color. | transparent
@@ -298,8 +299,15 @@ const SimplePickerBehaviors = function (SuperClass) {
             transition: z-index 0s;
           }
 
+          /* an open list sits above the fields after it in the form
+             (positioned rows such as list items or other pickers), not
+             under them */
           :host([expanded]:not([disabled])) #collapse {
             display: block;
+            z-index: var(
+              --simple-picker-expanded-z-index,
+              var(--ddd-z-dropdown, 100)
+            );
             position: var(--simple-picker-expanded-display, absolute);
             background-color: var(
               --simple-picker-options-background-color,

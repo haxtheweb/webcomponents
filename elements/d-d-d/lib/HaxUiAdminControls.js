@@ -897,6 +897,11 @@ export const HaxUiAdminSidePanelFields = [
       font-size: var(--hax-ui-admin-font-size);
       color: var(--hax-ui-text);
     }
+    /* an open group lets a dropdown list (the color picker) hang past its
+       last row instead of being cut off at the group's edge */
+    simple-fields.hax-ui-side-panel a11y-collapse {
+      --a11y-collapse-expanded-overflow: visible;
+    }
     /* rows: label column, then the control; 46px with the divider */
     simple-fields.hax-ui-side-panel simple-fields-field,
     simple-fields.hax-ui-side-panel simple-fields-container,
@@ -1348,6 +1353,7 @@ export const HaxUiAdminSidePanelFields = [
       align-items: center;
       gap: var(--hax-ui-gap);
       min-inline-size: 0;
+      max-width: none;
       margin: 0;
       padding: 0;
       border: 0;
@@ -1375,6 +1381,69 @@ export const HaxUiAdminSidePanelFields = [
       flex: 1 0 100%;
       flex-direction: column;
       align-items: stretch;
+    }
+    /* each list item is one bordered box: its preview fields, then its
+       menu button at the end of the same row. Opening it adds a footer
+       under a line with its other fields and the copy / remove buttons,
+       inside the same box, so nothing lands outside it */
+    simple-fields.hax-ui-side-panel simple-fields-array-item,
+    simple-fields.hax-ui-side-panel simple-fields-array-item[aria-expanded] {
+      box-sizing: border-box;
+      width: 100%;
+      min-width: 0;
+      margin: 0;
+      padding: var(--hax-ui-gap) var(--hax-ui-gap-md);
+      border: 1px solid var(--hax-ui-line);
+      border-radius: var(--hax-ui-radius);
+      outline: none;
+      background-color: var(--hax-ui-surface);
+    }
+    simple-fields.hax-ui-side-panel
+      simple-fields-array-item[aria-expanded="true"] {
+      border-color: var(--hax-ui-line-strong);
+    }
+    simple-fields.hax-ui-side-panel simple-fields-array-item[error] {
+      border-color: var(--hax-ui-danger);
+    }
+    simple-fields.hax-ui-side-panel simple-fields-array-item::part(heading) {
+      align-items: center;
+      gap: var(--hax-ui-gap);
+    }
+    simple-fields.hax-ui-side-panel simple-fields-array-item::part(preview) {
+      flex: 1 1 auto;
+      min-width: 0;
+      max-width: none;
+      margin: 0;
+    }
+    simple-fields.hax-ui-side-panel simple-fields-array-item::part(expand),
+    simple-fields.hax-ui-side-panel simple-fields-array-item::part(copy),
+    simple-fields.hax-ui-side-panel
+      simple-fields-array-item::part(confirm-remove) {
+      flex: 0 0 auto;
+      margin: 0;
+    }
+    simple-fields.hax-ui-side-panel
+      simple-fields-array-item[aria-expanded="true"]::part(content) {
+      margin-top: var(--hax-ui-gap);
+      padding-top: var(--hax-ui-gap);
+      border-top: 1px solid var(--hax-ui-line);
+    }
+    simple-fields.hax-ui-side-panel
+      simple-fields-array-item::part(content-inner) {
+      flex-wrap: nowrap;
+      align-items: flex-end;
+      gap: var(--hax-ui-gap);
+    }
+    /* fields inside an item are rows of the item, not of the form: no
+       padding or divider of their own */
+    simple-fields.hax-ui-side-panel
+      simple-fields-array-item
+      simple-fields-field,
+    simple-fields.hax-ui-side-panel
+      simple-fields-array-item
+      simple-fields-container {
+      padding: 0;
+      border-bottom: 0;
     }
     /* their buttons are 32px icon buttons, as everywhere in HAX UI */
     simple-fields.hax-ui-side-panel simple-fields-array,
