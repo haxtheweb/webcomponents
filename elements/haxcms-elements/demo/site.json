@@ -1398,9 +1398,9 @@
         "readtime": "1",
         "theme": {
           "element": "haxcms-blank-theme",
-          "path": "lrnwebcomponents/elements/haxcms-elements/lib/core/themes/haxcms-blank-theme.js",
+          "path": "@haxtheweb/haxcms-elements/lib/core/themes/haxcms-blank-theme.js",
           "name": "Blank theme",
-          "thumbnail": "build/es6/node_modules/@lrnwebcomponents/app-hax/lib/assets/images/GreyStyle.svg",
+          "thumbnail": "build/es6/node_modules/@haxtheweb/app-hax/lib/assets/images/GreyStyle.svg",
           "key": "haxcms-blank-theme"
         },
         "pageType": "connection",

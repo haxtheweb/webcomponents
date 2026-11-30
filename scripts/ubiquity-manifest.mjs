@@ -50,8 +50,6 @@ const ADVISORY_URL =
   "https://registry.npmjs.org/-/npm/v1/security/advisories/bulk";
 // files whose change can alter every compiled asset
 const TOOLCHAIN = ["polymer.json", "gulpfile.mjs"];
-// first-party scopes; @lrnwebcomponents holds legacy copies of two packages
-const FIRST_PARTY_SCOPES = ["@haxtheweb/", "@lrnwebcomponents/"];
 const LIST_LIMIT = 25;
 
 const defaultRoot = path.resolve(
@@ -150,14 +148,7 @@ export function elementDirs(root) {
 }
 
 function sourceFor(dirs, name) {
-  if (dirs.has(name)) return dirs.get(name);
-  for (const scope of FIRST_PARTY_SCOPES) {
-    if (name.startsWith(scope)) {
-      const alt = `@haxtheweb/${name.slice(scope.length)}`;
-      if (dirs.has(alt)) return dirs.get(alt);
-    }
-  }
-  return null;
+  return dirs.has(name) ? dirs.get(name) : null;
 }
 
 /** Tracked files (posix, relative to root) that exist on disk. */

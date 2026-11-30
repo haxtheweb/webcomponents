@@ -159,20 +159,10 @@ function resolveSourceRoot(srcPkg) {
 }
 
 // Resolve a built package path (relative, e.g. "@haxtheweb/foo" or "lit") to its
-// source dir. @lrnwebcomponents/* does not exist in source node_modules (it is
-// created only in the build as a copy of the @haxtheweb equivalent), so fall
-// back to @haxtheweb/<name>.
+// source dir.
 function resolveSource(relPkg) {
   const direct = path.join(sourceDir, relPkg);
   if (exists(direct)) return direct;
-  if (relPkg.indexOf("@lrnwebcomponents/") === 0) {
-    const fallback = path.join(
-      sourceDir,
-      "@haxtheweb",
-      relPkg.slice("@lrnwebcomponents/".length),
-    );
-    if (exists(fallback)) return fallback;
-  }
   return null;
 }
 
