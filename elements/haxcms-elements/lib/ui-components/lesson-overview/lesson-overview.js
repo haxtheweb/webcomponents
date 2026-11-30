@@ -11,6 +11,7 @@ import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
 import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
 import { enableServices } from "@haxtheweb/micro-frontend-registry/lib/microServices.js";
+import { DDDBlockStyles } from "@haxtheweb/d-d-d/lib/DDDBlock.js";
 enableServices(["haxcms"]);
 /**
  * `lesson-overview`
@@ -65,6 +66,7 @@ class LessonOverview extends I18NMixin(IntersectionObserverMixin(LitElement)) {
 
   static get styles() {
     return [
+      DDDBlockStyles,
       css`
         :host {
           display: inline-flex;
@@ -78,7 +80,7 @@ class LessonOverview extends I18NMixin(IntersectionObserverMixin(LitElement)) {
   render() {
     return html`${
       this.elementVisible
-        ? html` <div class="wrapper">
+        ? html` <div class="wrapper ddd-block">
             <slot name="prefix"></slot>
             <slot></slot>
           </div>`

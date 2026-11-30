@@ -9,12 +9,15 @@ import "@haxtheweb/simple-icon/lib/simple-icon-button-lite.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
 import "@haxtheweb/simple-tooltip/simple-tooltip.js";
-import {
-  activityId,
-  buildStatement,
-  XAPI_ACTIVITY_TYPES,
-  XAPI_EXTENSIONS,
-} from "@haxtheweb/user-action/lib/xapi.js";
+// the xAPI helpers load the first time a learner opens a section on the page
+// itself; a11y-collapse in menus and editor panels never needs them
+let xapiModule = null;
+const loadXapi = () => {
+  if (!xapiModule) {
+    xapiModule = import("@haxtheweb/user-action/lib/xapi.js");
+  }
+  return xapiModule;
+};
 
 /**
  * @csspart heading-id - the heading row (title and toggle)
@@ -974,30 +977,40 @@ class A11yCollapse extends I18NMixin(DDD) {
       String(
         this.heading || (slotted ? slotted.textContent : "") || "",
       ).trim() || "Collapsed section";
-    this.dispatchEvent(
-      new CustomEvent("user-engagement", {
-        bubbles: true,
-        composed: true,
-        cancelable: false,
-        detail: {
-          activityDisplay: "experienced",
-          objectName: name.slice(0, 120),
-          // opening it is all there is to do: the section is done
-          resultCompletion: true,
-          statement: buildStatement({
-            verb: "experienced",
-            result: { completion: true },
-            object: {
-              id: activityId(this, `a11y-collapse\u0001${name}`),
-              name: name.slice(0, 120),
-              type: XAPI_ACTIVITY_TYPES.interactionGeneric,
-            },
-            context: {
-              extensions: { [XAPI_EXTENSIONS.element]: A11yCollapse.tag },
+    loadXapi().then(
+      ({
+        activityId,
+        buildStatement,
+        XAPI_ACTIVITY_TYPES,
+        XAPI_EXTENSIONS,
+      }) => {
+        this.dispatchEvent(
+          new CustomEvent("user-engagement", {
+            bubbles: true,
+            composed: true,
+            cancelable: false,
+            detail: {
+              activityDisplay: "experienced",
+              objectName: name.slice(0, 120),
+              // opening it is all there is to do: the section is done
+              resultCompletion: true,
+              statement: buildStatement({
+                verb: "experienced",
+                result: { completion: true },
+                object: {
+                  id: activityId(this, `a11y-collapse\u0001${name}`),
+                  name: name.slice(0, 120),
+                  type: XAPI_ACTIVITY_TYPES.interactionGeneric,
+                },
+                context: {
+                  extensions: { [XAPI_EXTENSIONS.element]: A11yCollapse.tag },
+                },
+              }),
             },
           }),
-        },
-      }),
+        );
+      },
+      (e) => console.warn(e),
     );
   }
   /**

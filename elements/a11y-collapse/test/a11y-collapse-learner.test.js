@@ -1,6 +1,13 @@
-import { fixture, expect, html } from "@open-wc/testing";
+import { fixture, expect, html, waitUntil } from "@open-wc/testing";
 import "../a11y-collapse.js";
 import { XAPI_VERBS } from "@haxtheweb/user-action/lib/xapi.js";
+
+// the statement is built once the xAPI helpers load (on the first open):
+// wait for that load, then for the event it sends
+const settled = async () => {
+  await import("@haxtheweb/user-action/lib/xapi.js");
+  await Promise.resolve();
+};
 
 const listen = (el) => {
   const seen = [];
@@ -19,6 +26,8 @@ describe("a11y-collapse learner data", () => {
     el._onClick();
     el._onClick();
     el._onClick();
+    await waitUntil(() => seen.length > 0, "statement sent");
+    await settled();
     expect(seen.length).to.equal(1);
     const s = seen[0].statement;
     expect(seen[0].activityDisplay).to.equal("experienced");
@@ -54,6 +63,7 @@ describe("a11y-collapse learner data", () => {
     `);
     const seen = listen(el);
     el._onClick();
+    await waitUntil(() => seen.length > 0, "statement sent");
     expect(Object.values(seen[0].statement.object.definition.name)[0]).to.equal(
       "Membranes",
     );
@@ -67,6 +77,7 @@ describe("a11y-collapse learner data", () => {
       <a11y-collapse expanded heading="Open by default"><p>x</p></a11y-collapse>
     `);
     await el.updateComplete;
+    await settled();
     globalThis.removeEventListener("user-engagement", handler);
     expect(seen.length).to.equal(0);
   });
@@ -78,12 +89,14 @@ describe("a11y-collapse learner data", () => {
     const seen = listen(el);
     el.haxeditModeChanged(true);
     el._onClick();
+    await settled();
     expect(seen.length).to.equal(0);
     const off = await fixture(html`
       <a11y-collapse disabled heading="Off"><p>x</p></a11y-collapse>
     `);
     const seenOff = listen(off);
     off._onClick();
+    await settled();
     expect(seenOff.length).to.equal(0);
   });
 
@@ -96,6 +109,16 @@ describe("a11y-collapse learner data", () => {
     const seen = listen(inner);
     inner._onClick();
     expect(inner.expanded).to.equal(true);
+    await settled();
     expect(seen.length).to.equal(0);
+  });
+});
+
+describe("a11y-collapse loads xAPI only when a learner opens one", () => {
+  it("does not import the xAPI helpers statically", async () => {
+    const src = await (
+      await fetch(new URL("../a11y-collapse.js", import.meta.url))
+    ).text();
+    expect(src).to.not.match(/^import[^;]*user-action\/lib\/xapi\.js/m);
   });
 });

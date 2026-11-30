@@ -8,6 +8,7 @@ import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
 import "./lib/badge-sticker.js";
+import { DDDBlockStyles } from "@haxtheweb/d-d-d/lib/DDDBlock.js";
 
 /**
  * `merit-badge`
@@ -45,6 +46,7 @@ class MeritBadge extends I18NMixin(SchemaBehaviors(LitElement)) {
 
   static get styles() {
     return [
+      DDDBlockStyles,
       css`
         .container {
           display: flex;
@@ -159,7 +161,7 @@ class MeritBadge extends I18NMixin(SchemaBehaviors(LitElement)) {
   render() {
     return html`
       <meta property="oer:skill" content="${this.skill}" />
-      <div class="container">
+      <div class="container ddd-block">
         ${
           this.badgeUnlocked
             ? html`<badge-sticker

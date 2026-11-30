@@ -785,6 +785,13 @@ describe("HAXcms learner progress: reading and page completion", () => {
       UserScaffoldInstance.readSite("rp-site").pages.r3.trackableByTag,
     ).to.deep.equal({ "a11y-collapse": 1, "audio-player": 1 });
     host.querySelector('a11y-collapse[heading="More"]')._onClick();
+    // the section's statement is sent once a11y-collapse loads its xAPI
+    // helpers (on the first open), a moment after the click
+    await until(() =>
+      LearnerProgress.pageProgress().items.some(
+        (i) => i.tag === "a11y-collapse" && i.done,
+      ),
+    );
     host.querySelector("audio-player").dispatchEvent(
       new CustomEvent("user-engagement", {
         bubbles: true,

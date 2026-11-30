@@ -186,3 +186,8 @@ jobs:
       - name: Web component registry
         if: always()
         run: node scripts/rule-checks.mjs wc-registry
+      # DDD Layers (praw RULES.md): an instructional block draws the DDD block
+      # frame (d-d-d/lib/DDDBlock.js), itself or through its base class
+      - name: Instructional blocks draw the DDD block
+        if: always()
+        run: node scripts/rule-checks.mjs ddd-block
