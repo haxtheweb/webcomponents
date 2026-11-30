@@ -31,6 +31,35 @@ const loadGate = () => import("../hax-consent-gate.js");
 const HELD = (globalThis.__haxConsentHeldFrames =
   globalThis.__haxConsentHeldFrames || new WeakMap());
 
+/**
+ * The address a held-back frame may load: an absolute http(s) URL, or null.
+ * Security: whatever it was read from (the page, a server's markup), only
+ * an http(s) address survives, and the characters that could end an
+ * attribute or start markup are percent-encoded (a parsed URL never has
+ * them raw, so a real address is unchanged).
+ * @param {string} value
+ * @returns {string|null}
+ */
+function frameAddress(value) {
+  const safe = sanitizeEmbeddableURL(value, null);
+  if (!safe) {
+    return null;
+  }
+  let href;
+  try {
+    href = new URL(safe, globalThis.location.href).href;
+  } catch {
+    return null;
+  }
+  if (!/^https?:\/\//i.test(href)) {
+    return null;
+  }
+  return href.replace(
+    /[<>"'`]/g,
+    (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase(),
+  );
+}
+
 function makeGate(doc, consent) {
   const gate = doc.createElement(GATE_TAG);
   gate.setAttribute("variant", "panel");
@@ -40,11 +69,12 @@ function makeGate(doc, consent) {
   return gate;
 }
 
-function holdBack(iframe, consent) {
+function holdBack(iframe, consent, url) {
   const doc = iframe.ownerDocument;
   const anchor = (iframe.parentElement && iframe.closest(WRAPPERS)) || iframe;
-  HELD.set(iframe, iframe.src);
-  iframe.setAttribute("data-hax-consent-src", iframe.getAttribute("src"));
+  const src = typeof url === "string" ? url : iframe.getAttribute("src");
+  HELD.set(iframe, typeof url === "string" ? url : iframe.src);
+  iframe.setAttribute("data-hax-consent-src", src);
   iframe.setAttribute("data-hax-consent-service", consent.service);
   iframe.removeAttribute("src");
   anchor.setAttribute("data-hax-consent-display", anchor.style.display || "");
@@ -66,7 +96,7 @@ function release(iframe) {
   }
   // security: the URL the frame had when it was held back, never one read
   // back from the page, and only http(s)
-  const src = sanitizeEmbeddableURL(HELD.get(iframe), null);
+  const src = frameAddress(HELD.get(iframe));
   HELD.delete(iframe);
   iframe.removeAttribute("data-hax-consent-src");
   if (src) {
@@ -98,6 +128,48 @@ export function gateIframes(root) {
       held++;
     }
   });
+  if (held) {
+    loadGate();
+  }
+  return held;
+}
+
+/**
+ * Frames a server held back: page HTML a HAX server renders carries every
+ * cross-origin frame with its address in data-hax-consent-src and no src,
+ * so nothing loads before this visitor's choice is known. For each one under
+ * root this loads it when the visitor allows its service (or it needs no
+ * consent), and otherwise puts the consent panel in front of it, the same as
+ * gateIframes. Frames inside iframe-loader are left to it.
+ * @param {ParentNode} root
+ * @returns {number} how many frames are waiting for consent
+ */
+export function adoptHeldIframes(root) {
+  if (!root || !root.querySelectorAll) {
+    return 0;
+  }
+  let held = 0;
+  root
+    .querySelectorAll(
+      "iframe[data-hax-consent-src]:not([data-hax-consent-service])",
+    )
+    .forEach((iframe) => {
+      if (iframe.parentElement && iframe.closest(SELF_GATED)) {
+        return;
+      }
+      // security: only an http(s) address, as release() requires
+      const url = frameAddress(iframe.getAttribute("data-hax-consent-src"));
+      const consent = url ? consentServiceForUrl(url) : null;
+      if (url && consent && !HaxConsent.allowed(consent.service)) {
+        holdBack(iframe, consent, url);
+        held++;
+        return;
+      }
+      iframe.removeAttribute("data-hax-consent-src");
+      if (url) {
+        iframe.src = url;
+      }
+    });
   if (held) {
     loadGate();
   }
