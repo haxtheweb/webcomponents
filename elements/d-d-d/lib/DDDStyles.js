@@ -1766,10 +1766,10 @@ const DDDDataAttributesEnd = css`
     box-shadow: var(--ddd-boxShadow-xl);
   }
 `;
+// joined with unsafeCSS, not css: a css template made only of
+// interpolations trips template CSS minifiers in bundling sites
 export const DDDDataAttributes = [
-  css`
-    ${DDDDataAttributesStart}${DDDDataAttributesEnd}
-  `,
+  unsafeCSS(DDDDataAttributesStart.cssText + DDDDataAttributesEnd.cssText),
   ...instructionalStyles,
 ];
 
@@ -2872,9 +2872,7 @@ const DDDResetEnd = css`
     }
   }
 `;
-export const DDDReset = css`
-  ${DDDResetStart}${DDDResetEnd}
-`;
+export const DDDReset = unsafeCSS(DDDResetStart.cssText + DDDResetEnd.cssText);
 /* For an element that renders authored HTML inside its own shadow DOM (on
    top of the DDDReset it gets from DDDSuper): the reading list rules
    followed by the reset rules that came after them, so the cascade order

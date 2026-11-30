@@ -344,26 +344,29 @@ const iconMotionRules = (selectors) =>
     (name) => `${selectors(name)} {\n${iconMotionPlay(name)}\n}`,
   ).join("\n");
 
-export const DDDMotionIconStyles = css`
-  /* the defaults, for the page; a shadow root reads them by inheritance
-     and every use carries the same fallback for where DDD is not loaded */
+// the defaults, for the page; a shadow root reads them by inheritance
+// and every use carries the same fallback for where DDD is not loaded
+const DDDMotionIconDefaults = css`
   html {
     --ddd-motion-icon-duration: var(--ddd-duration-slow, 600ms);
     --ddd-motion-icon-timing: var(--ddd-timing-ease, ease-in-out);
     --ddd-motion-icon-distance: var(--ddd-spacing-1, 4px);
   }
-  @media (prefers-reduced-motion: no-preference) {
-    ${DDDMotionIconKeyframes}
-    ${unsafeCSS(iconMotionRules(iconMotionSelectors))}
-  }
 `;
 
-export const DDDMotionIconHostStyles = css`
-  @media (prefers-reduced-motion: no-preference) {
-    ${DDDMotionIconKeyframes}
-    ${unsafeCSS(iconMotionRules(iconMotionHostSelectors))}
-  }
-`;
+// keyframes plus the rules that play them, only for no-preference. Built as
+// a string: a css template made only of interpolations trips template CSS
+// minifiers in bundling sites
+const iconMotionMedia = (selectors) =>
+  `@media (prefers-reduced-motion: no-preference) {\n${DDDMotionIconKeyframes.cssText}\n${iconMotionRules(selectors)}\n}`;
+
+export const DDDMotionIconStyles = unsafeCSS(
+  DDDMotionIconDefaults.cssText + iconMotionMedia(iconMotionSelectors),
+);
+
+export const DDDMotionIconHostStyles = unsafeCSS(
+  iconMotionMedia(iconMotionHostSelectors),
+);
 
 /**
  * Adds the host motions to a shadow root, once. Elements that take a motion
