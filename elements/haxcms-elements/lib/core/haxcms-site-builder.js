@@ -109,6 +109,29 @@ function isNestedSiteBuilder(element) {
  * - it loads a site.json file and then utilizes this data in order to construct
  *   what theme it should load (element) in order to get everything off and running
  */
+/**
+ * The theme a static page's server drew inside the builder, or null: a
+ * direct child carrying the haxcms-theme-element class and the
+ * data-haxcms-ssr marker the static renderer writes (haxtheweb/issues#3431).
+ * @param {HTMLElement} builder
+ * @returns {HTMLElement|null}
+ */
+export function serverShellTheme(builder) {
+  const children = builder && builder.children ? builder.children : [];
+  for (let i = 0; i < children.length; i++) {
+    const child = children[i];
+    if (
+      child.classList &&
+      child.classList.contains("haxcms-theme-element") &&
+      child.hasAttribute("data-haxcms-ssr") &&
+      child.tagName.indexOf("-") !== -1
+    ) {
+      return child;
+    }
+  }
+  return null;
+}
+
 class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
   static get styles() {
     return [
@@ -128,6 +151,13 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
         :host([theme-loaded]) #slot {
           opacity: 1;
           visibility: visible;
+        }
+        /* a page whose theme the server already drew shows it while the
+           theme's code loads (haxtheweb/issues#3431) */
+        :host([server-shell]) #slot {
+          opacity: 1;
+          visibility: visible;
+          transition: none;
         }
         simple-progress {
           display: block;
@@ -796,6 +826,16 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
       /**
        * theme loaded to indicate to the theme we have a theme ready to go
        */
+      /**
+       * The page arrived with its theme drawn by the server (a static
+       * export's theme shell, haxtheweb/issues#3431); keeps it shown while
+       * the theme's code loads.
+       */
+      serverShell: {
+        type: Boolean,
+        reflect: true,
+        attribute: "server-shell",
+      },
       themeLoaded: {
         type: Boolean,
         reflect: true,
@@ -818,6 +858,25 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
   }
   _themeNameChanged(newValue, oldValue) {
     if (newValue) {
+      // the theme the server drew, when it is this theme: keep it, with the
+      // page content it holds, so nothing on screen is replaced while the
+      // theme's code takes over. Taken once; a later theme change builds a
+      // new element as before.
+      const serverTheme = this.__serverShellTheme;
+      this.__serverShellTheme = null;
+      if (
+        serverTheme &&
+        !store.themeElement &&
+        serverTheme.parentNode === this &&
+        serverTheme.tagName.toLowerCase() === String(newValue).toLowerCase()
+      ) {
+        store.themeElement = serverTheme;
+        this.__themeDefaultPalette = store.themeElement.dataPalette;
+        this._applyThemePalette(store.themeElement, this.themeData);
+        this._scheduleThemePaletteReapply(this.themeData);
+        return;
+      }
+      this.serverShell = false;
       // drop old theme element if there is one
       if (
         store.themeElement &&
@@ -1081,6 +1140,11 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
     if (HAXcmsStore.storePieces) {
       HAXcmsStore.storePieces.siteBuilder = this;
     }
+    // haxtheweb/issues#3431: a static page can arrive with its theme already
+    // drawn by the server (serverShellTheme); that element is adopted
+    // instead of replaced when the site's theme is known
+    this.__serverShellTheme = serverShellTheme(this);
+    this.serverShell = this.__serverShellTheme !== null;
     // support initial setup stuff with slots
     for (let i in this.children) {
       if (this.children[i].tagName && this.children[i].getAttribute("slot")) {
