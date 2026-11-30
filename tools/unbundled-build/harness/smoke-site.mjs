@@ -99,7 +99,7 @@ export function assembleSite({ build, site, boilerplate, registry, into }) {
   return siteJson;
 }
 
-function serve(root) {
+export function serve(root) {
   const real = fs.realpathSync(root);
   const server = http.createServer((req, res) => {
     const url = new URL(req.url, "http://localhost");
