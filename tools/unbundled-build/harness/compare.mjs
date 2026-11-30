@@ -7,7 +7,9 @@
  *
  * - File set: every relative path, and whether it is a file, folder or
  *   link, must match exactly.
- * - Non-JS files: compared by SHA-256, so they must be byte-identical.
+ * - Non-JS files: compared by SHA-256, so they must be byte-identical,
+ *   except HTML, which must work the same (htmlEquivalent: same tags,
+ *   attributes and text, same programs in its scripts, same specifiers).
  * - JS files (.js, .mjs): in `build` mode both sides are parsed and printed
  *   again by esbuild with no minify and no comments, and the two prints must
  *   be equal (formatting may differ, the program may not). In `minify` mode
@@ -231,6 +233,114 @@ export async function normalizedPrint(source) {
   }
 }
 
+const HTML_TAG = /<(\/?)([a-zA-Z][\w:-]*)((?:[^>"']|"[^"]*"|'[^']*')*)>/g;
+const HTML_ATTR =
+  /([^\s"'>/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/g;
+const HTML_RAW =
+  /<(script|style)\b((?:[^>"']|"[^"]*"|'[^']*')*)>([\s\S]*?)<\/\1\b[^>]*>/gi;
+
+/** the document with every <!-- ... --> comment taken out */
+function withoutComments(html) {
+  let out = "";
+  let at = 0;
+  for (;;) {
+    const open = html.indexOf("<!--", at);
+    if (open === -1) {
+      return out + html.slice(at);
+    }
+    out += html.slice(at, open);
+    const close = html.indexOf("-->", open + 4);
+    if (close === -1) {
+      // an unclosed comment runs to the end of the document
+      return out;
+    }
+    at = close + 3;
+  }
+}
+
+/**
+ * An HTML document as what a browser acts on: its tags with attributes
+ * (sorted; `x` and `x=""` are the same), its text with whitespace
+ * collapsed, and the contents of its <script> and <style> blocks.
+ */
+export function htmlShape(html) {
+  const blocks = [];
+  const withoutRaw = withoutComments(html)
+    .replace(/<!doctype[^>]*>/gi, "")
+    .replace(HTML_RAW, (all, tag, attrs, body) => {
+      blocks.push({ tag: tag.toLowerCase(), attrs, body });
+      return `<${tag}${attrs}></${tag}>`;
+    });
+  const tokens = [];
+  let last = 0;
+  HTML_TAG.lastIndex = 0;
+  let m;
+  while ((m = HTML_TAG.exec(withoutRaw))) {
+    const text = withoutRaw.slice(last, m.index).replace(/\s+/g, " ").trim();
+    if (text) tokens.push(`text:${text}`);
+    const attrs = [];
+    HTML_ATTR.lastIndex = 0;
+    let a;
+    while ((a = HTML_ATTR.exec(m[3]))) {
+      let value = "";
+      if (a[2] !== undefined) value = a[2];
+      else if (a[3] !== undefined) value = a[3];
+      else if (a[4] !== undefined) value = a[4];
+      attrs.push(`${a[1].toLowerCase()}=${value}`);
+    }
+    attrs.sort();
+    tokens.push(`${m[1]}${m[2].toLowerCase()}[${attrs.join(" ")}]`);
+    last = m.index + m[0].length;
+  }
+  const tail = withoutRaw.slice(last).replace(/\s+/g, " ").trim();
+  if (tail) tokens.push(`text:${tail}`);
+  return { tokens, blocks };
+}
+
+/**
+ * Does an HTML file work the same? Same tags, attributes and text, the same
+ * program in each script, the same import specifiers (exact strings) in
+ * module scripts, the same style text. { same, reason }
+ */
+export function htmlEquivalent(a, b) {
+  const sa = htmlShape(a);
+  const sb = htmlShape(b);
+  if (sa.tokens.join("\n") !== sb.tokens.join("\n")) {
+    return { same: false, reason: "markup differs" };
+  }
+  if (sa.blocks.length !== sb.blocks.length) {
+    return { same: false, reason: "script/style count differs" };
+  }
+  for (let i = 0; i < sa.blocks.length; i += 1) {
+    const x = sa.blocks[i];
+    const y = sb.blocks[i];
+    if (x.tag === "style") {
+      if (
+        x.body.replace(/\s+/g, " ").trim() !==
+        y.body.replace(/\s+/g, " ").trim()
+      ) {
+        return { same: false, reason: `style ${i} differs` };
+      }
+      continue;
+    }
+    const ix = importSpecifiers(x.body);
+    const iy = importSpecifiers(y.body);
+    if (
+      !ix.error &&
+      !iy.error &&
+      !sameSpecifiers(ix.specifiers, iy.specifiers)
+    ) {
+      return { same: false, reason: `script ${i} import specifiers differ` };
+    }
+    if (x.body.trim() === y.body.trim()) continue;
+    const eq = astEquivalent(x.body, y.body);
+    if (eq.error || !eq.same) {
+      return { same: false, reason: `script ${i} program differs` };
+    }
+  }
+  return { same: true };
+}
+
 function sameSpecifiers(a, b) {
   if (a.length !== b.length) {
     return false;
@@ -305,14 +415,24 @@ export async function compareDirs(expectedDir, actualDir, options = {}) {
     lexErrors: [],
     // same program, different print (printer parens/braces); informational
     astOnly: [],
+    // HTML that is not byte-identical but works the same; informational
+    htmlEquivalent: [],
+    // differences declared expected with --expect-only-actual; informational
+    expectedOnlyActual: [],
   };
   for (const [rel, type] of a) {
     if (!b.has(rel)) report.onlyExpected.push(rel);
     else if (b.get(rel) !== type)
       report.typeMismatch.push({ rel, expected: type, actual: b.get(rel) });
   }
+  const expectedExtra = options.expectOnlyActual || [];
   for (const rel of b.keys()) {
-    if (!a.has(rel)) report.onlyActual.push(rel);
+    if (a.has(rel)) continue;
+    if (expectedExtra.some((p) => rel === p || p.startsWith(`${rel}/`))) {
+      report.expectedOnlyActual.push(rel);
+    } else {
+      report.onlyActual.push(rel);
+    }
   }
   const common = [...a.keys()].filter(
     (rel) => a.get(rel) === "file" && b.get(rel) === "file",
@@ -329,7 +449,16 @@ export async function compareDirs(expectedDir, actualDir, options = {}) {
       return;
     }
     if (!isJs(rel)) {
-      if (!ea.equals(eb)) report.nonJsDiffer.push(rel);
+      if (ea.equals(eb)) return;
+      if (path.extname(rel) === ".html") {
+        // decision on haxtheweb/issues#994: HTML has to work the same, not
+        // be byte-identical (the old build re-serialized it)
+        const eq = htmlEquivalent(ea.toString("utf8"), eb.toString("utf8"));
+        if (eq.same) report.htmlEquivalent.push(rel);
+        else report.nonJsDiffer.push({ rel, reason: eq.reason });
+        return;
+      }
+      report.nonJsDiffer.push(rel);
       return;
     }
     report.counts.jsFiles += 1;
@@ -401,6 +530,8 @@ export async function compareDirs(expectedDir, actualDir, options = {}) {
     "parseErrors",
     "lexErrors",
     "astOnly",
+    "htmlEquivalent",
+    "expectedOnlyActual",
   ]) {
     report[key].sort(sortRel);
   }
@@ -435,10 +566,12 @@ export function summarize(report) {
     "parseErrors",
     "lexErrors",
     "astOnly",
+    "htmlEquivalent",
+    "expectedOnlyActual",
   ]) {
     const list = report[key];
     lines.push(
-      `  ${key}: ${list.length}${key === "astOnly" ? " (same program, informational)" : ""}`,
+      `  ${key}: ${list.length}${["astOnly", "htmlEquivalent", "expectedOnlyActual"].includes(key) ? " (informational)" : ""}`,
     );
     for (const item of list.slice(0, report.maxExamples)) {
       lines.push(
@@ -460,6 +593,10 @@ async function main() {
     else if (argv[i] === "--byte-identical")
       options.byteIdentical.push(argv[(i += 1)]);
     else if (argv[i] === "--out") out = argv[(i += 1)];
+    else if (argv[i] === "--expect-only-actual")
+      (options.expectOnlyActual = options.expectOnlyActual || []).push(
+        argv[(i += 1)],
+      );
     else if (argv[i] === "--max-examples")
       options.maxExamples = Number(argv[(i += 1)]);
     else dirs.push(path.resolve(argv[i]));

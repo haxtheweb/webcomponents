@@ -173,6 +173,33 @@ wasm). `.map` files are excluded only by the `!node_modules/**/*.map` glob.
 - The builder deletes `build/` first. A warm run therefore still rewrites
   every file; only the transform cache saves work.
 
+## What the new tool does differently (decided on haxtheweb/issues#994)
+
+`hax-unbundled-build build` follows every rule above, except where the
+maintainer decided otherwise on 2026-11-30:
+
+- **Imports are followed from every file**, glob matches included, so a
+  glob-only file's imports ship. On master this adds one file,
+  `node_modules/text-vide/dist/index.mjs`, which makes `enhanced-text`'s
+  vide mode load from the CDN.
+- **HTML has to work the same, not be byte-identical.** Specifiers in inline
+  module scripts are replaced; the rest of the file is the source byte for
+  byte, with no parse5 re-serialization and no reprint of classic scripts.
+  The comparer checks HTML with `htmlEquivalent`: same tags, attributes and
+  text, the same program in every script, and the same specifiers.
+- **`build/polymer.json` is not written.**
+- Nothing is reprinted. A `.js` file is the source with only its changed
+  specifiers replaced, and each keeps its own quote character. `.mjs` files
+  are still copied unchanged, but their imports are followed.
+- Specifiers are found by a lexer (es-module-lexer), not a parser, so syntax
+  the old build could not parse (import attributes, static blocks,
+  `#x in obj`, top-level await, the regex `v` flag) is resolved like
+  anything else instead of shipping unchanged.
+- A Node built-in name (`fs`) is left as it is. The old build turned it
+  into a path relative to the working folder; nothing on master does this.
+  The resolver does not look in `~/.node_modules` or `~/.node_libraries`,
+  which `resolve` searched last.
+
 ## Warnings on master
 
 `polymer build` printed only Node's `DEP0180` deprecation notice and 5

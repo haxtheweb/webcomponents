@@ -67,6 +67,22 @@ export const FILES = {
     null,
     2,
   ),
+  "unbundled-build.config.json": JSON.stringify(
+    {
+      entrypoints: ["dist/build.html"],
+      extraDependencies: [
+        "node_modules/@scope/*/*.js",
+        "node_modules/@scope/*/lib/**",
+        "node_modules/pkg-mjs/*.mjs",
+        "node_modules/pkg-classic/*.js",
+        "lib/edge.js",
+        "!node_modules/**/*.map",
+      ],
+      outDir: "build/es6",
+    },
+    null,
+    2,
+  ),
   "dist/build.html": `<!doctype html>
 <html lang="en">
 <head>

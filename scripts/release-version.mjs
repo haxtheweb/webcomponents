@@ -13,8 +13,9 @@
  *   yarn run release-version 26.11.0 --no-push   bump, commit and tag locally only
  *
  * It sets, to exactly the release version:
- *   - "version" in every elements/<name>/package.json (all of them, changed or
- *     not, so no element is left on an older or hotfix version)
+ *   - "version" in every elements/<name>/package.json and
+ *     tools/<name>/package.json (all of them, changed or not, so no package
+ *     is left on an older or hotfix version)
  *   - every dependency/devDependency/optionalDependency range on another
  *     element, as ^<version> (peerDependencies are minimums and are left alone)
  *   - lerna.json "version", the root package.json "version", root
@@ -40,6 +41,9 @@ import { stampRepos } from "./release-references.mjs";
 
 const WC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ELEMENTS = path.join(WC, "elements");
+// released packages live in elements/<name> and tools/<name> (the build
+// tools, e.g. @haxtheweb/unbundled-build); both go out on the one version
+const PACKAGE_DIRS = [ELEMENTS, path.join(WC, "tools")];
 const argv = process.argv.slice(2);
 const dry = argv.includes("--dry-run");
 const push = !argv.includes("--no-push");
@@ -85,10 +89,12 @@ if (!/^\d+\.\d+\.\d+$/.test(version || "")) {
   );
 }
 
-// the elements: every elements/<name>/package.json that is not private
-const packages = fs
-  .readdirSync(ELEMENTS)
-  .map((dir) => path.join(ELEMENTS, dir, "package.json"))
+// every elements/<name>/package.json and tools/<name>/package.json that is
+// not private
+const packages = PACKAGE_DIRS.filter((dir) => fs.existsSync(dir))
+  .flatMap((parent) =>
+    fs.readdirSync(parent).map((dir) => path.join(parent, dir, "package.json")),
+  )
   .filter((file) => fs.existsSync(file))
   .map((file) => ({ file, json: readJSON(file) }))
   .filter((p) => p.json.name && !p.json.private);
