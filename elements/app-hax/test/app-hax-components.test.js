@@ -220,11 +220,11 @@ describe("app-hax-use-case", () => {
     expect(h3.textContent).to.equal("My Template");
   });
 
-  it("shows Untitled template when title is empty", async () => {
+  it("shows Untitled Kit when title is empty", async () => {
     const el = await fixture(html`<app-hax-use-case></app-hax-use-case>`);
     await el.updateComplete;
     const h3 = el.shadowRoot.querySelector("h3");
-    expect(h3.textContent).to.equal("Untitled template");
+    expect(h3.textContent).to.equal("Untitled Kit");
   });
 
   it("renders image when source is provided", async () => {

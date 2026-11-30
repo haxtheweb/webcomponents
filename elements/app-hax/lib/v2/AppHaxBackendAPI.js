@@ -1130,6 +1130,16 @@ export class AppHaxBackendAPI extends LitElement {
     }
     if (useTrustedSkeleton) {
       buildData.build.skeletonMachineName = skeletonMachineName;
+      // the Kit's answers; the backend fills them into its own skeleton
+      const choices = toJS(store.skeletonChoices);
+      if (
+        choices &&
+        typeof choices === "object" &&
+        !Array.isArray(choices) &&
+        Object.keys(choices).length > 0
+      ) {
+        buildData.build.choices = choices;
+      }
       return buildData;
     }
     return buildData;

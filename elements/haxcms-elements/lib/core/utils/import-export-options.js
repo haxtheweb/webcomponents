@@ -140,9 +140,9 @@ export const SITE_EXPORT_FORMATS = [
   },
   {
     tKey: "exportSiteSkeleton",
-    title: "Export site skeleton",
+    title: "Export site as a Kit",
     icon: "icons:description",
     format: "skeleton",
-    description: "Export a reusable site template for creating similar sites",
+    description: "Export a reusable Kit for creating similar sites",
   },
 ];

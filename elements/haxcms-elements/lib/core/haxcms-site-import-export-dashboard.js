@@ -93,9 +93,9 @@ class HAXCMSSiteImportExportDashboard extends I18NMixin(DDD) {
       exportSitePdfDescription: "Download the entire site as a PDF document",
       exportSiteEpubTitle: "Export site as EPUB",
       exportSiteEpubDescription: "Download the site as an EPUB book",
-      exportSiteSkeletonTitle: "Export site skeleton",
+      exportSiteSkeletonTitle: "Export site as a Kit",
       exportSiteSkeletonDescription:
-        "Export a reusable site template for creating similar sites",
+        "Export a reusable Kit for creating similar sites",
     };
     this.registerLocalization({
       context: this,

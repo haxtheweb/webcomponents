@@ -107,7 +107,7 @@ describe("haxcms-site-platform-ui standalone", () => {
     expect(el.shadowRoot.querySelector("h2")).to.exist;
     expect(el.shadowRoot.querySelector("select#audience")).to.exist;
     const button = el.shadowRoot.querySelector(".actions button");
-    expect(button.textContent.trim()).to.equal("Download skeleton");
+    expect(button.textContent.trim()).to.equal("Download as a Kit");
     let saved = false;
     el.addEventListener("haxcms-save-platform-settings", () => {
       saved = true;

@@ -203,7 +203,7 @@ export function defineDashboardPrograms(host, SuperDaemonInstance) {
       },
     },
   });
-  // templates and themes, as the Create New Site cards list them
+  // Kits and blank Kits (a theme), as the Create New Site cards list them
   const listProgram = (dataType) => async (input) => {
     const filter = host._useCaseFilter();
     const items =
@@ -227,16 +227,16 @@ export function defineDashboardPrograms(host, SuperDaemonInstance) {
           args: [item],
         },
         eventName: "super-daemon-element-method",
-        path: `Create/${dataType === "skeleton" ? "From template" : "From scratch"}/${item.useCaseTitle}`,
+        path: `Create/${dataType === "skeleton" ? "From a Kit" : "Blank Kit"}/${item.useCaseTitle}`,
       }));
   };
   SuperDaemonInstance.defineOption({
     i18n: { context: host, title: "createSiteFromTemplate" },
     title: t.createSiteFromTemplate,
     icon: "icons:dashboard",
-    tags: ["Create", "template", "skeleton", "site"],
+    tags: ["Create", "Kit", "template", "skeleton", "site"],
     eventName: "super-daemon-run-program",
-    path: "Create/From template",
+    path: "Create/From a Kit",
     priority: -40,
     value: {
       name: t.createSiteFromTemplateName,
@@ -249,9 +249,9 @@ export function defineDashboardPrograms(host, SuperDaemonInstance) {
     i18n: { context: host, title: "createBlankSiteWithTheme" },
     title: t.createBlankSiteWithTheme,
     icon: "icons:add",
-    tags: ["Create", "theme", "blank", "scratch", "site"],
+    tags: ["Create", "Kit", "theme", "blank", "scratch", "site"],
     eventName: "super-daemon-run-program",
-    path: "Create/From scratch",
+    path: "Create/Blank Kit",
     priority: -40,
     value: {
       name: t.createBlankSiteWithThemeName,

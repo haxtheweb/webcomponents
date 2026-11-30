@@ -226,21 +226,21 @@ class HAXCMSSitePlatformUI extends HaxcmsAdminSectionMixin(
       filterBlocks: "Filter blocks",
       requiredTextNote:
         "Some text tags are required and always enabled (shown disabled).",
-      download: "Download skeleton",
+      download: "Download as a Kit",
       save: "Save",
-      generating: "Generating skeleton…",
-      generated: "Skeleton downloaded",
+      generating: "Generating Kit…",
+      generated: "Kit downloaded",
       enabled: "Enabled",
       feature: "Feature",
       details: "Details",
       featuresWarning:
         "Disabling these options can remove major authoring and administration capabilities.",
       largeSiteWarning:
-        "This site has many pages. Skeleton generation may take a while.",
+        "This site has many pages. Making the Kit may take a while.",
       novice: "Novice",
       expert: "Expert",
       toolbarPreviewAlt: "{audience} editing toolbar preview",
-      skeletonExportFailed: "Skeleton export failed: {error}",
+      skeletonExportFailed: "Kit export failed: {error}",
       savingPlatformSettingsFailed: "Saving platform settings failed: {error}",
       // FEATURE_DEFS labels / descriptions, looked up by `${key}FeatureLabel`
       // and `${key}FeatureDescription` in _featureText
@@ -300,7 +300,7 @@ class HAXCMSSitePlatformUI extends HaxcmsAdminSectionMixin(
       featureOff: "{label} off",
       featuresOnCount: "{on} of {total} on",
       skeletonLargeSiteConfirm:
-        "This site has {count} pages. Generating a skeleton may take a while and create a large file. Continue?",
+        "This site has {count} pages. Making a Kit may take a while and create a large file. Continue?",
     };
 
     this.registerLocalization({

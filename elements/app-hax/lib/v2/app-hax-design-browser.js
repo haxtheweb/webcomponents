@@ -48,11 +48,11 @@ export class AppHaxDesignBrowser extends I18NMixin(DDDSuper(LitElement)) {
     this.narrow = false;
     this.t = {
       browseTitle: "Find a starting point",
-      templates: "Templates",
+      templates: "Kits",
       themes: "Themes",
       close: "Close",
       search: "Search",
-      searchTemplates: "Search templates by name, purpose or theme",
+      searchTemplates: "Search Kits by name, purpose or theme",
       searchThemes: "Search themes by name, purpose or inspiration",
       sortBy: "Sort by",
       recommended: "Recommended",
@@ -77,9 +77,9 @@ export class AppHaxDesignBrowser extends I18NMixin(DDDSuper(LitElement)) {
       page: "1 page",
       swappable: "Swaps design systems",
       templatesHint:
-        "Templates are a theme plus starter pages and content for a purpose.",
+        "Kits are a theme plus starter pages and content for a purpose.",
       themesHint:
-        "Themes start you with one blank Home page; pick a template for starter content.",
+        "A blank Kit is a theme with one blank Home page; pick a Kit for starter content.",
     };
     this.registerLocalization({
       context: this,

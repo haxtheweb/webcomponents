@@ -6,10 +6,12 @@ import { LitElement, html, css } from "lit";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import { HaxUiAdminTokens } from "@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js";
 import { HaxUiDialogTitlebarStyles } from "@haxtheweb/d-d-d/lib/HaxUiDialogFrame.js";
+import { HaxUiAdminSimpleFields } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import "web-dialog/index.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
+import "@haxtheweb/simple-fields/lib/simple-fields-field.js";
 import "@haxtheweb/promise-progress/promise-progress.js";
 import "./app-hax-simple-hat-progress.js";
 import "@haxtheweb/rpg-character/rpg-character.js";
@@ -52,7 +54,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
       blocksLabel: "Blocks used",
       editorLabel: "Editor",
       designLabel: "Design",
-      alsoBuiltOn: "Templates on this theme",
+      alsoBuiltOn: "Kits on this theme",
       onePageHome: "One blank Home page, ready for your content",
       morePages: "+{count} more",
       pagesCount: "{count} pages",
@@ -81,6 +83,8 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
       stayHere: "Stay Here",
       goToSite: "Go to Site",
       stepOf: "Step {step} of {total}",
+      kitQuestions: "This Kit asks",
+      kitChoiceRequired: 'Answer "{label}" to create this site',
     };
     this.registerLocalization({
       context: this,
@@ -110,6 +114,9 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
     this.max = 100;
     this.skeletonData = null;
     this.skeletonMachineName = null;
+    // the Kit's questions (its skeletonsList entry's choices) and answers
+    this.choices = [];
+    this.choiceAnswers = {};
     // the person's saved character, so the progress hat sits on them
     this._avatarCode = "";
     this._onAvatarChanged = (e) => {
@@ -145,6 +152,8 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
       promises: { type: Array },
       max: { type: Number },
       skeletonData: { type: Object },
+      choices: { type: Array },
+      choiceAnswers: { type: Object, attribute: false },
       skeletonMachineName: { type: String },
       designItems: { type: Array },
       blockNames: { type: Object },
@@ -158,6 +167,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
       super.styles,
       ...HaxUiAdminTokens,
       ...HaxUiDialogTitlebarStyles,
+      ...HaxUiAdminSimpleFields,
       css`
         /* HAX UI admin layer: the same titlebar, surface, field and action
            bar as the site admin dialog, so it follows dark mode */
@@ -444,6 +454,50 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
 
         .form-input[aria-invalid="true"] {
           border-color: var(--hax-ui-danger);
+        }
+
+        .kit-choices {
+          display: flex;
+          flex-direction: column;
+          gap: var(--hax-ui-gap-md);
+          margin: 0;
+          padding: var(--hax-ui-gap-md);
+          border: 1px solid var(--hax-ui-line);
+          border-radius: var(--hax-ui-radius);
+          text-align: left;
+        }
+
+        .kit-choices legend {
+          padding: 0 var(--hax-ui-gap);
+          font-size: var(--hax-ui-admin-font-size);
+          font-weight: var(--ddd-font-weight-medium, 500);
+          color: var(--hax-ui-text);
+        }
+
+        .kit-choices fieldset {
+          margin: 0;
+          padding: 0;
+          border: 0;
+          display: flex;
+          flex-direction: column;
+          gap: var(--hax-ui-gap);
+        }
+
+        /* checkboxes read at the same size as the other admin fields; a
+           pages question's options sit indented under their question */
+        .kit-choices simple-fields-field.kit-check {
+          --simple-fields-font-size: var(--hax-ui-admin-font-size);
+          --simple-fields-color: var(--hax-ui-text);
+        }
+
+        .kit-choices simple-fields-field.kit-page {
+          padding-inline-start: var(--hax-ui-gap-md);
+        }
+
+        .kit-choice-help {
+          margin: 0;
+          font-size: var(--hax-ui-admin-font-size-xs);
+          color: var(--hax-ui-text-muted);
         }
 
         .error-message {
@@ -918,6 +972,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
     this._syncUrlNameParam();
 
     this.errorMessage = "";
+    this._resetChoiceAnswers();
     this.showConfetti = false;
     this.isCreating = false;
     this.creationProgress = 0;
@@ -1141,8 +1196,200 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
     return machineName.replace(/\.json$/i, "").trim();
   }
 
+  /** The Kit's questions this modal can ask; malformed entries are skipped. */
+  _kitChoices() {
+    const list = Array.isArray(this.choices) ? this.choices : [];
+    return list.filter(
+      (c) =>
+        c &&
+        typeof c === "object" &&
+        typeof c.id === "string" &&
+        c.id !== "" &&
+        ["text", "select", "boolean", "pages", "theme"].indexOf(c.type) !== -1,
+    );
+  }
+
+  /** Option list for a choice; a theme choice without options lists the installed themes. */
+  _choiceOptions(choice) {
+    const options = Array.isArray(choice.options) ? choice.options : [];
+    if (options.length > 0 || choice.type !== "theme") {
+      return options
+        .filter((o) => o && typeof o.value === "string")
+        .map((o) => ({ value: o.value, text: o.label || o.value }));
+    }
+    return (Array.isArray(this.designItems) ? this.designItems : [])
+      .filter((i) => i && i.dataType === "blank")
+      .map((i) => ({
+        value: i.themeElement || i.machineName,
+        text: i.useCaseTitle || i.machineName,
+      }))
+      .filter((o) => typeof o.value === "string" && o.value !== "");
+  }
+
+  /** Start every answer at the Kit's default. */
+  _resetChoiceAnswers() {
+    const answers = {};
+    this._kitChoices().forEach((c) => {
+      if (Object.prototype.hasOwnProperty.call(c, "default")) {
+        answers[c.id] = Array.isArray(c.default) ? [...c.default] : c.default;
+      } else if (c.type === "boolean") {
+        answers[c.id] = false;
+      } else if (c.type === "pages") {
+        answers[c.id] = this._choiceOptions(c).map((o) => o.value);
+      }
+    });
+    this.choiceAnswers = answers;
+  }
+
+  _setChoiceAnswer(id, value) {
+    this.choiceAnswers = { ...this.choiceAnswers, [id]: value };
+    if (this.errorMessage && this.__choiceError) {
+      this.errorMessage = "";
+      this.__choiceError = false;
+    }
+  }
+
+  _togglePageAnswer(id, value, on) {
+    const current = Array.isArray(this.choiceAnswers[id])
+      ? this.choiceAnswers[id]
+      : [];
+    const next = current.filter((v) => v !== value);
+    if (on) {
+      next.push(value);
+    }
+    this._setChoiceAnswer(id, next);
+  }
+
+  /** The first required question with no answer, or null. */
+  _unansweredChoice() {
+    const choices = this._kitChoices();
+    for (let i = 0; i < choices.length; i++) {
+      const c = choices[i];
+      const a = this.choiceAnswers[c.id];
+      if (
+        c.required === true &&
+        (a === undefined ||
+          a === null ||
+          (typeof a === "string" && a.trim() === ""))
+      ) {
+        return c;
+      }
+    }
+    return null;
+  }
+
+  /** Answers to send as build.choices: blank text is left to the Kit's default. */
+  _choicePayload() {
+    const out = {};
+    this._kitChoices().forEach((c) => {
+      const a = this.choiceAnswers[c.id];
+      if (a === undefined || a === null) {
+        return;
+      }
+      if (typeof a === "string" && a.trim() === "") {
+        return;
+      }
+      out[c.id] = a;
+    });
+    return out;
+  }
+
+  renderChoices() {
+    const choices = this._kitChoices();
+    if (choices.length === 0) {
+      return "";
+    }
+    const answers = this.choiceAnswers || {};
+    // simple-fields marks a required field itself
+    const label = (c) => c.label || c.id;
+    return html`
+      <fieldset class="kit-choices">
+        <legend>${this.t.kitQuestions}</legend>
+        ${choices.map((c) => {
+          const help = c.description
+            ? html`<p class="kit-choice-help" id="kit-help-${c.id}">
+                ${c.description}
+              </p>`
+            : "";
+          if (c.type === "boolean") {
+            return html`<div>
+              <simple-fields-field
+                class="kit-check"
+                type="checkbox"
+                label="${label(c)}"
+                .value=${answers[c.id] === true}
+                @value-changed=${(e) =>
+                  this._setChoiceAnswer(c.id, e.detail.value === true)}
+              ></simple-fields-field>
+              ${help}
+            </div>`;
+          }
+          if (c.type === "pages") {
+            const picked = Array.isArray(answers[c.id]) ? answers[c.id] : [];
+            return html`<fieldset>
+              <legend class="form-label">${label(c)}</legend>
+              ${help}
+              ${this._choiceOptions(c).map(
+                (o) =>
+                  html`<simple-fields-field
+                    class="kit-check kit-page"
+                    type="checkbox"
+                    label="${o.text}"
+                    .value=${picked.indexOf(o.value) !== -1}
+                    @value-changed=${(e) =>
+                      this._togglePageAnswer(
+                        c.id,
+                        o.value,
+                        e.detail.value === true,
+                      )}
+                  ></simple-fields-field>`,
+              )}
+            </fieldset>`;
+          }
+          if (c.type === "select" || c.type === "theme") {
+            return html`<div class="form-group">
+              <simple-fields-field
+                class="hax-ui-simple-field"
+                type="select"
+                label="${label(c)}"
+                ?required=${c.required === true}
+                .value=${typeof answers[c.id] === "string" ? answers[c.id] : ""}
+                .itemsList=${this._choiceOptions(c)}
+                @value-changed=${(e) =>
+                  this._setChoiceAnswer(c.id, e.detail.value || "")}
+              ></simple-fields-field>
+              ${help}
+            </div>`;
+          }
+          return html`<div class="form-group">
+            <simple-fields-field
+              class="hax-ui-simple-field"
+              type="text"
+              label="${label(c)}"
+              maxlength="500"
+              ?required=${c.required === true}
+              .value=${typeof answers[c.id] === "string" ? answers[c.id] : ""}
+              @value-changed=${(e) =>
+                this._setChoiceAnswer(c.id, e.detail.value || "")}
+            ></simple-fields-field>
+            ${help}
+          </div>`;
+        })}
+      </fieldset>
+    `;
+  }
+
   async createSite() {
     if (!this.validateSiteName()) {
+      return;
+    }
+    const unanswered = this._unansweredChoice();
+    if (unanswered) {
+      this.errorMessage = this.t.kitChoiceRequired.replace(
+        "{label}",
+        () => unanswered.label || unanswered.id,
+      );
+      this.__choiceError = true;
       return;
     }
 
@@ -1171,12 +1418,21 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
       }
       store.skeletonMachineName =
         this.skeletonMachineName || this._extractSkeletonMachineName();
+      store.skeletonChoices = this._choicePayload();
+      // a theme answer is the site's theme
+      this._kitChoices().forEach((c) => {
+        const a = store.skeletonChoices[c.id];
+        if (c.type === "theme" && typeof a === "string" && a !== "") {
+          this.themeElement = a;
+        }
+      });
     } else {
       store.site.structure = this.themeElement || "website";
       store.site.type = "own";
       store.items = null;
       store.itemFiles = null;
       store.skeletonMachineName = null;
+      store.skeletonChoices = null;
     }
     store.site.theme = this.themeElement || "polaris-flex-theme"; // Use selected theme
 
@@ -1750,6 +2006,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
         </div>
       </div>
 
+      ${this.renderChoices()}
       <div class="form-group">
         <label class="form-label" for="siteName">${this.t.siteName}</label>
         <div class="form-field">

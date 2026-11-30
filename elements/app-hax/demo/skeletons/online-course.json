@@ -105,5 +105,46 @@
     "cssVariable": "--simple-colors-default-theme-indigo-7",
     "icon": "icons:school",
     "image": "@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-clean-one-thumb.jpg"
-  }
+  },
+  "choices": [
+    {
+      "id": "courseName",
+      "label": "Course name",
+      "description": "Shown as the site title and on the Start Here page.",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "audience",
+      "label": "Who it is for",
+      "type": "select",
+      "options": [
+        {
+          "value": "k12",
+          "label": "K-12"
+        },
+        {
+          "value": "higher",
+          "label": "Higher education"
+        },
+        {
+          "value": "workplace",
+          "label": "Workplace training"
+        }
+      ],
+      "default": "higher"
+    },
+    {
+      "id": "checkUnderstanding",
+      "label": "Include a Check Your Understanding page",
+      "type": "pages",
+      "options": [
+        {
+          "value": "item-lesson-1-conclusion",
+          "label": "Check Your Understanding"
+        }
+      ],
+      "default": ["item-lesson-1-conclusion"]
+    }
+  ]
 }

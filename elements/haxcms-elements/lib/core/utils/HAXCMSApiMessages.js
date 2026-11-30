@@ -82,8 +82,8 @@ export const HAXCMS_API_MESSAGES_EN = Object.freeze({
   SITE_CLONE_FAILED: "Unable to copy the site.",
   SITE_ARCHIVED: "Site archived.",
   SITE_ARCHIVE_FAILED: "Unable to archive the site.",
-  TEMPLATE_SAVE_FAILED: "Unable to save the site as a template.",
-  TEMPLATE_NOT_FOUND: "Template not found.",
+  TEMPLATE_SAVE_FAILED: "Unable to save the site as a Kit.",
+  TEMPLATE_NOT_FOUND: "Kit not found.",
   KIT_CHOICES_MALFORMED:
     "The answers for this Kit were sent in a form HAX can't read.",
   KIT_CHOICE_REQUIRED: 'Answer "{choice}" to start a site from this Kit.',

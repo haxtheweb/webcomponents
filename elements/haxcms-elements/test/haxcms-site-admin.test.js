@@ -616,13 +616,13 @@ describe("haxcms-site-admin hosting", () => {
     const { shell, section, restore } = await fakeSectionShell("features");
     restore();
     section.emit({
-      headerActions: [{ id: "skeleton", label: "Download skeleton" }],
+      headerActions: [{ id: "skeleton", label: "Download as a Kit" }],
     });
     await shell.updateComplete;
     const button = shell.shadowRoot.querySelector(
       '.header-action[data-action="skeleton"]',
     );
-    expect(button.textContent).to.contain("Download skeleton");
+    expect(button.textContent).to.contain("Download as a Kit");
     button.click();
     expect(section.calls).to.deep.equal([["header", "skeleton"]]);
     // header actions alone do not make a form section dirty

@@ -19,7 +19,7 @@ export class AppHaxUseCase extends I18NMixin(LitElement) {
     this.t = this.t || {};
     this.t = {
       ...this.t,
-      untitledTemplate: "Untitled template",
+      untitledTemplate: "Untitled Kit",
     };
     this.registerLocalization({
       context: this,
