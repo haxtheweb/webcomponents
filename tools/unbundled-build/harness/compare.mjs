@@ -459,10 +459,18 @@ export async function compareDirs(expectedDir, actualDir, options = {}) {
     htmlEquivalent: [],
     // differences declared expected with --expect-only-actual; informational
     expectedOnlyActual: [],
+    // files declared no longer produced with --expect-only-expected
+    expectedOnlyExpected: [],
   };
+  const expectedMissing = options.expectOnlyExpected || [];
   for (const [rel, type] of a) {
-    if (!b.has(rel)) report.onlyExpected.push(rel);
-    else if (b.get(rel) !== type)
+    if (!b.has(rel)) {
+      if (expectedMissing.some((p) => rel === p || p.startsWith(`${rel}/`))) {
+        report.expectedOnlyExpected.push(rel);
+      } else {
+        report.onlyExpected.push(rel);
+      }
+    } else if (b.get(rel) !== type)
       report.typeMismatch.push({ rel, expected: type, actual: b.get(rel) });
   }
   const expectedExtra = options.expectOnlyActual || [];
@@ -578,6 +586,7 @@ export async function compareDirs(expectedDir, actualDir, options = {}) {
     "astOnly",
     "htmlEquivalent",
     "expectedOnlyActual",
+    "expectedOnlyExpected",
   ]) {
     report[key].sort(sortRel);
   }
@@ -614,10 +623,11 @@ export function summarize(report) {
     "astOnly",
     "htmlEquivalent",
     "expectedOnlyActual",
+    "expectedOnlyExpected",
   ]) {
     const list = report[key];
     lines.push(
-      `  ${key}: ${list.length}${["astOnly", "htmlEquivalent", "expectedOnlyActual"].includes(key) ? " (informational)" : ""}`,
+      `  ${key}: ${list.length}${["astOnly", "htmlEquivalent", "expectedOnlyActual", "expectedOnlyExpected"].includes(key) ? " (informational)" : ""}`,
     );
     for (const item of list.slice(0, report.maxExamples)) {
       lines.push(
@@ -640,6 +650,10 @@ async function main() {
       options.byteIdentical.push(argv[(i += 1)]);
     else if (argv[i] === "--out") out = argv[(i += 1)];
     else if (argv[i] === "--strict-specifiers") options.strictSpecifiers = true;
+    else if (argv[i] === "--expect-only-expected")
+      (options.expectOnlyExpected = options.expectOnlyExpected || []).push(
+        argv[(i += 1)],
+      );
     else if (argv[i] === "--expect-only-actual")
       (options.expectOnlyActual = options.expectOnlyActual || []).push(
         argv[(i += 1)],

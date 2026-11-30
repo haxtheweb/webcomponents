@@ -95,8 +95,10 @@ function serve(root) {
   const server = http.createServer((req, res) => {
     const url = new URL(req.url, "http://localhost");
     const file = path.join(root, decodeURIComponent(url.pathname));
+    const inside = path.relative(root, file);
     if (
-      !file.startsWith(root) ||
+      inside.startsWith("..") ||
+      path.isAbsolute(inside) ||
       !fs.existsSync(file) ||
       fs.statSync(file).isDirectory()
     ) {
