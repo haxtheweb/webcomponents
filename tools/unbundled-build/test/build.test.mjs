@@ -100,12 +100,13 @@ describe("build on the fixture", () => {
     ]);
   });
 
-  it("empties the outDir before writing", async () => {
+  it("empties the outDir before writing, and leaves nothing set aside", async () => {
     const stray = path.join(result.outDir, "stray.txt");
     fs.writeFileSync(stray, "x");
     const again = await build({ root, config: loadConfig(root) });
     assert.equal(fs.existsSync(stray), false);
     assert.equal(again.files, result.files);
+    assert.deepEqual(fs.readdirSync(path.dirname(result.outDir)), ["es6"]);
   });
 });
 

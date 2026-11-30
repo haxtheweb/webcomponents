@@ -52,7 +52,7 @@ async function main() {
     const r = await build({ root: opts.root, config, out: opts.out });
     for (const w of r.warnings) console.warn(`warning: ${w}`);
     console.log(
-      `hax-unbundled-build: ${r.files} files (${r.written} rewritten, ${r.copied} copied) -> ${path.relative(opts.root, r.outDir)} in ${((r.planMs + r.writeMs) / 1000).toFixed(1)}s (plan ${(r.planMs / 1000).toFixed(1)}s, write ${(r.writeMs / 1000).toFixed(1)}s)`,
+      `hax-unbundled-build: ${r.files} files (${r.written} rewritten, ${r.copied} copied) -> ${path.relative(opts.root, r.outDir)} in ${(r.totalMs / 1000).toFixed(1)}s (plan ${(r.planMs / 1000).toFixed(1)}s, write ${(r.writeMs / 1000).toFixed(1)}s)`,
     );
     return 0;
   }

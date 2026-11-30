@@ -206,29 +206,48 @@ export async function build({ root, config, out, concurrency = 64 }) {
     }
   }
   const started = process.hrtime.bigint();
-  const { files, warnings } = await plan({ root, config });
-  const planned = process.hrtime.bigint();
-  if (!out) {
-    await fsp.rm(outDir, { recursive: true, force: true });
+  // A previous build can hold tens of thousands of files (later steps add
+  // locales and vendor copies), and deleting them is the slowest part of a
+  // warm run. Move it aside and delete it while the new build is planned and
+  // written; the move is instant, the delete overlaps, and it is finished
+  // before this returns, so nothing stale is left for later steps.
+  let removing = Promise.resolve();
+  if (!out && fs.existsSync(outDir)) {
+    const aside = `${outDir}.removing-${process.pid}-${Date.now()}`;
+    fs.renameSync(outDir, aside);
+    removing = fsp.rm(aside, { recursive: true, force: true });
   }
-  const list = [...files.values()];
-  const dirs = new Set(list.map((f) => path.dirname(path.join(outDir, f.rel))));
-  for (const dir of [...dirs].sort()) {
-    fs.mkdirSync(dir, { recursive: true });
-  }
+  let planned;
+  let done;
+  let files;
+  let warnings;
   let written = 0;
   let copied = 0;
-  await pool([...files.entries()], concurrency, async ([abs, f]) => {
-    const dest = path.join(outDir, f.rel);
-    if (f.text !== undefined) {
-      await fsp.writeFile(dest, f.text);
-      written += 1;
-    } else {
-      await fsp.copyFile(abs, dest);
-      copied += 1;
+  try {
+    ({ files, warnings } = await plan({ root, config }));
+    planned = process.hrtime.bigint();
+    const list = [...files.values()];
+    const dirs = new Set(
+      list.map((f) => path.dirname(path.join(outDir, f.rel))),
+    );
+    for (const dir of [...dirs].sort()) {
+      fs.mkdirSync(dir, { recursive: true });
     }
-  });
-  const done = process.hrtime.bigint();
+    await pool([...files.entries()], concurrency, async ([abs, f]) => {
+      const dest = path.join(outDir, f.rel);
+      if (f.text !== undefined) {
+        await fsp.writeFile(dest, f.text);
+        written += 1;
+      } else {
+        await fsp.copyFile(abs, dest);
+        copied += 1;
+      }
+    });
+    done = process.hrtime.bigint();
+  } finally {
+    await removing;
+  }
+  const finished = process.hrtime.bigint();
   return {
     outDir,
     files: files.size,
@@ -237,5 +256,6 @@ export async function build({ root, config, out, concurrency = 64 }) {
     warnings,
     planMs: Number(planned - started) / 1e6,
     writeMs: Number(done - planned) / 1e6,
+    totalMs: Number(finished - started) / 1e6,
   };
 }
