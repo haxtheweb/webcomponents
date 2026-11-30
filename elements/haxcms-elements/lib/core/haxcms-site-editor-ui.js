@@ -602,6 +602,24 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
           --simple-toolbar-button-border-radius: var(--hax-ui-radius-lg);
           border-radius: var(--hax-ui-radius-lg);
         }
+        /* Page details (edit mode) is the one labelled button: its label
+           sits on one line beside its icon so it reads as a place to go
+           (the page's details), not another tool. Under 900px the bar has
+           no room for it (the edit tools would run under the search), so
+           the band and its frame name page details on their own there.
+           A media query, not responsiveSize, so it is right the moment the
+           window narrows. page-break hides its callout tip at the same
+           width. */
+        .toolbar-buttons #pagedetailsbtn {
+          width: auto;
+          --simple-toolbar-button-label-white-space: nowrap;
+          --simple-toolbar-button-padding: 0 var(--ddd-spacing-2);
+        }
+        @media (max-width: 899px) {
+          .toolbar-buttons #pagedetailsbtn {
+            display: none;
+          }
+        }
         /* Visually indicate which HAX content tab is active (config / blocks / map / source) */
         .toolbar-buttons simple-toolbar-button[active]::part(button),
         .toolbar-buttons simple-toolbar-button[active]:hover::part(button),
@@ -4269,6 +4287,20 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
               aria-hidden="true"
               ?hidden="${this.editMode}"
             ></span>
+            <simple-toolbar-button
+              id="pagedetailsbtn"
+              icon="hax:page-details"
+              label="${this.t.editDetails}"
+              show-text-label
+              class="top-bar-button"
+              @click="${this._pageDetailsTap}"
+              @pointerenter="${this._pageDetailsHint}"
+              @pointerleave="${this._pageDetailsHint}"
+              @focus="${this._pageDetailsHint}"
+              @blur="${this._pageDetailsHint}"
+              voice-command="(edit) page details"
+              ?hidden="${!this.editMode || !store.platformAllows("pageBreak")}"
+            ></simple-toolbar-button>
             <simple-toolbar-button
               id="exportbtn"
               icon="hax:html-code"
@@ -8486,6 +8518,35 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     }
   }
 
+  /**
+   * The page being edited keeps its details (title, status, lock, tags,
+   * address) in its page-break band; this finds that band in the editor
+   */
+  _activePageBreak() {
+    const body = HAXStore.activeHaxBody;
+    return body ? body.querySelector("page-break") : null;
+  }
+  /**
+   * Page details (edit mode): select the page's details band, which opens
+   * the Page details form in the tray
+   */
+  _pageDetailsTap() {
+    const pageBreak = this._activePageBreak();
+    if (pageBreak && typeof pageBreak.selectPageDetails === "function") {
+      pageBreak.selectPageDetails();
+    }
+  }
+  /**
+   * Hovering or focusing Page details points at the band's frame
+   */
+  _pageDetailsHint(e) {
+    const pageBreak = this._activePageBreak();
+    if (pageBreak && typeof pageBreak.highlightPageDetails === "function") {
+      pageBreak.highlightPageDetails(
+        e.type === "pointerenter" || e.type === "focus",
+      );
+    }
+  }
   /**
    * toggle state on button tap
    */

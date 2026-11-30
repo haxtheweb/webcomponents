@@ -17,6 +17,14 @@ import { autorun, toJS } from "mobx";
 // it lives in its own module that is imported the first time any page-break
 // enters edit mode; visitors never download it
 let pageBreakBand = null;
+// when edit mode last turned on: the page details reveal only plays for a
+// band drawn right after entering edit mode, not for one HAX redraws later
+let editModeEnteredAt = 0;
+autorun(() => {
+  if (toJS(store.editMode)) {
+    editModeEnteredAt = Date.now();
+  }
+});
 let pageBreakBandPromise = null;
 const loadPageBreakBand = () => {
   if (!pageBreakBandPromise) {
@@ -100,8 +108,23 @@ export class PageBreak extends IntersectionObserverMixin(
         "This page is locked. Unlock it first to change publish status.",
       pageLockedUnlockToDelete:
         "This page is locked. Unlock it first to delete.",
-      pageSettings: "Page settings",
-      editingPageSettings: "Editing page settings",
+      pageSettings: "Page details",
+      editingPageSettings: "Editing page details",
+      clickToEdit: "click to edit",
+      pageDetailsIntroTitle: "Page details are showing",
+      pageDetailsIntroBody:
+        "While you edit, this bar sits between the title and the content. It is the page's details, not part of the page: visitors never see it.",
+      pageDetailsFields: "What you can change here",
+      fieldTitle: "Title",
+      fieldStatus: "Status",
+      fieldLock: "Lock",
+      fieldTags: "Tags",
+      fieldAddress: "Address",
+      editPageDetails: "Edit page details",
+      gotIt: "Got it",
+      pageDetailsTip: "Page details in the top bar brings you back here.",
+      pageDetailsAnnounce:
+        "Edit mode. Page details are now shown between the title and the content. Select them to change the title, status, lock, tags and address.",
       published: "Published",
       draft: "Draft",
       locked: "Locked",
@@ -138,6 +161,11 @@ export class PageBreak extends IntersectionObserverMixin(
     // mirrors data-hax-active (HAX selection) for assistive tech; visuals
     // key off the data-hax-active attribute directly
     this._haxActive = false;
+    // page details reveal (edit mode only, see lib/page-break-band.js)
+    this._pdPhase = "";
+    this._pdIntroOpen = false;
+    this._pdAnnounce = "";
+    this._pdHint = false;
     // If allowed, don't hide
     this.hidden = !store.platformAllows("pageBreak");
     this.IORemoveOnVisible = false;
@@ -295,6 +323,10 @@ export class PageBreak extends IntersectionObserverMixin(
       _haxState: { type: Boolean },
       _outlineActionsHere: { type: Boolean, state: true },
       _haxActive: { type: Boolean, state: true },
+      _pdPhase: { type: String, state: true },
+      _pdIntroOpen: { type: Boolean, state: true },
+      _pdAnnounce: { type: String, state: true },
+      _pdHint: { type: Boolean, state: true },
       hidden: { type: Boolean, reflect: true },
       isLoggedIn: { type: Boolean, reflect: true, attribute: "is-logged-in" },
     };
@@ -355,6 +387,14 @@ export class PageBreak extends IntersectionObserverMixin(
     super.attributeChangedCallback(name, oldValue, value);
     if (name === "data-hax-ray" && value !== null) {
       this._ensureBand();
+      // the band can already be drawn (edit state arrived first): start
+      // the reveal now, in the same task, before the band is painted
+      this._maybeRevealPageDetails();
+    } else if (name === "data-hax-ray" && value === null) {
+      this.__pdRevealed = false;
+      if (pageBreakBand) {
+        pageBreakBand.stopPageDetailsReveal(this);
+      }
     }
   }
   /**
@@ -464,6 +504,9 @@ export class PageBreak extends IntersectionObserverMixin(
     );
   }
   disconnectedCallback() {
+    if (pageBreakBand) {
+      pageBreakBand.stopPageDetailsReveal(this);
+    }
     globalThis.dispatchEvent(
       new CustomEvent("page-break-registration", {
         detail: {
@@ -625,6 +668,7 @@ export class PageBreak extends IntersectionObserverMixin(
     if (super.updated) {
       super.updated(changedProperties);
     }
+    this._maybeRevealPageDetails();
     changedProperties.forEach((oldValue, propName) => {
       // edit mode on (haxeditModeChanged or set directly) loads the band
       if (propName === "_haxState" && this._haxState && !this._bandLoaded) {
@@ -1506,12 +1550,75 @@ export class PageBreak extends IntersectionObserverMixin(
     }
   }
   /**
+   * Plays the page details reveal once, in the update that first draws the
+   * band after entering edit mode. When the editor is not on screen yet
+   * (HAXcms still swapping the viewer for it) it waits for the band to
+   * show, a frame at a time, so it starts before the band is ever painted.
+   */
+  _maybeRevealPageDetails() {
+    if (
+      this.__pdRevealed ||
+      !this._bandLoaded ||
+      !pageBreakBand ||
+      !this.hasAttribute("data-hax-ray") ||
+      !store.editMode ||
+      Date.now() - editModeEnteredAt > 4000
+    ) {
+      return;
+    }
+    this.__pdRevealed = true;
+    const started = Date.now();
+    const start = () => {
+      if (!this.isConnected || !this.hasAttribute("data-hax-ray")) {
+        return;
+      }
+      if (this.offsetHeight > 0 && this.getClientRects().length > 0) {
+        pageBreakBand.startPageDetailsReveal(this);
+      } else if (Date.now() - started < 4000) {
+        globalThis.requestAnimationFrame(start);
+      }
+    };
+    start();
+  }
+  /**
+   * Select this page's details in HAX (the band), the same as clicking it:
+   * the tray opens the Page details form. Used by the editor top bar.
+   */
+  selectPageDetails() {
+    if (!this.renderRoot) {
+      return;
+    }
+    const band = this.renderRoot.querySelector(".pb");
+    if (!band) {
+      return;
+    }
+    this.scrollIntoView({ block: "center", behavior: "smooth" });
+    // focus moving inside this shadow root (from the callout's button) does
+    // not leave it as focusin, and HAX selects on focusin: let go first
+    const active = this.renderRoot.activeElement;
+    if (active && active !== band && typeof active.blur === "function") {
+      active.blur();
+    }
+    band.click();
+    band.focus({ preventScroll: true });
+  }
+  /**
+   * Point at the page details frame (the editor top bar button hovered)
+   * @param {Boolean} on
+   */
+  highlightPageDetails(on) {
+    this._pdHint = !!on;
+  }
+  /**
    * Ensure that if we WERE active and now are not
    * and have a reference to the custom element menu in hax
    * and are the right break type, that we reset these items
    */
   haxactiveElementChanged(element, value) {
     this._haxActive = !!value;
+    if (value && pageBreakBand) {
+      pageBreakBand.dismissPageDetailsIntro(this, false, false);
+    }
     if (!value && this._ceMenu) {
       if (this.breakType === "site") {
         this._ceMenu.disableOps = false;
