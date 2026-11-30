@@ -33,6 +33,44 @@ export function normalizeOutlineId(value) {
   }
   return value;
 }
+/**
+ * The ids of a manifest's items in outline order, the way the site store has
+ * always ordered them, without building any DOM (haxtheweb/issues#3431: a
+ * server render has no DOM to build it in).
+ *
+ * The store used to turn the items into a <ul>/<li> tree with
+ * JsonOutlineSchema.itemsToNodes and read it back with nodesToItems. This
+ * keeps that exact result:
+ * - the tree comes from JsonOutlineSchema's own unflattenItems, so items are
+ *   sorted by order within each level, their order is renumbered 0..n there,
+ *   and each parent gets its children array, as before;
+ * - the walk is depth first, a parent before its children, as reading the
+ *   tree back was; items no top-level page reaches (orphans, cycles) are
+ *   left out, as before;
+ * - ids come back as they did through the data-jos-id attribute: as strings,
+ *   and an empty id as one that matches no item (OUTLINE_NO_ID).
+ * @param {Array} items manifest items (mutated as described above)
+ * @returns {Array<string|symbol>} ids in order
+ */
+export const OUTLINE_NO_ID = Symbol("outline item with an empty id");
+export function outlineOrderIds(items) {
+  const tree = JsonOutlineSchema.prototype.unflattenItems.call(
+    JsonOutlineSchema.prototype,
+    items,
+  );
+  const ids = [];
+  const walk = (level) => {
+    for (let i in level) {
+      const id = String(level[i].id);
+      ids.push(id === "" ? OUTLINE_NO_ID : id);
+      if (level[i].children && level[i].children.length > 0) {
+        walk(level[i].children);
+      }
+    }
+  };
+  walk(tree);
+  return ids;
+}
 function hasStoredSoundPreference() {
   try {
     return globalThis.localStorage.getItem("app-hax-soundStatus") !== null;
@@ -564,17 +602,15 @@ class Store {
         array[index].parent = null;
       }
     });
-    let site = new JsonOutlineSchema();
-    // we already have our items, pass them in
-    let nodes = site.itemsToNodes(manifest.items);
-    // smash outline into flat to get the correct order
-    let correctOrder = site.nodesToItems(nodes);
+    // outline order, computed without DOM so the store also loads on a
+    // server (haxtheweb/issues#3431)
+    const correctOrder = outlineOrderIds(manifest.items);
     let newItems = [];
     // build a new array in the correct order by pushing the old items around
     for (let key in correctOrder) {
       newItems.push(
         manifest.items.find((element) => {
-          return element.id === correctOrder[key].id;
+          return element.id === correctOrder[key];
         }),
       );
     }

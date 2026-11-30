@@ -3,7 +3,10 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { LitElement } from "lit";
-import { SimpleColorsSuper } from "@haxtheweb/simple-colors/simple-colors.js";
+import {
+  SimpleColorsSuper,
+  SimpleColorsStyles,
+} from "@haxtheweb/simple-colors/simple-colors.js";
 import {
   DDDReset,
   DDDAllStyles,
@@ -86,6 +89,8 @@ export const DDDPulseEffectSuper = function (SuperClass) {
 };
 
 // super class so we can mix styles into other things more easily
+// styles a server render leaves for hydration (see DDDSuper ssrStyles)
+const DDD_SSR_FULL_ONLY = [DDDReset, SimpleColorsStyles];
 export const DDDSuper = function (SuperClass) {
   return class extends SuperClass {
     constructor() {
@@ -142,6 +147,26 @@ export const DDDSuper = function (SuperClass) {
         styles = super.styles;
       }
       return [styles, DDDReset, DDDReducedMotion];
+    }
+    /**
+     * The styles a server render (Lit SSR) writes into this element's
+     * shadow root, for its first paint before it hydrates; hydration then
+     * adopts the full styles. Each shadow root in declarative shadow DOM
+     * carries its own copy, so a theme rendered on a server repeated the
+     * whole set in every element (haxtheweb/issues#3406, #3431).
+     *
+     * By default: everything but the DDD reset (typography for authored
+     * HTML in a shadow root) and the SimpleColors theme (accent and dark
+     * custom properties). An element whose first paint needs more, or less,
+     * defines its own ssrStyles.
+     */
+    static get ssrStyles() {
+      if (!this.elementStyles && typeof this.finalize === "function") {
+        this.finalize();
+      }
+      return (this.elementStyles || []).filter(
+        (style) => !DDD_SSR_FULL_ONLY.includes(style),
+      );
     }
   };
 };

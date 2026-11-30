@@ -505,7 +505,6 @@ globalThis.MicroFrontendRegistry.requestAvailability = () => {
         globalThis.MicroFrontendRegistry.instance,
       );
     } else {
-      console.log("NODE WHATS UP MAN!");
       globalThis.MicroFrontendRegistry.instance =
         new MicroFrontendRegistryNodeJS();
     }

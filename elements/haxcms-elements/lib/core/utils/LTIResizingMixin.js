@@ -36,8 +36,15 @@ function getLtiTargetOrigin() {
 
 export const LTIResizingMixin = function (SuperClass) {
   return class extends SuperClass {
-    constructor() {
-      super();
+    // the resizer and the LMS messages start when the theme is on the page,
+    // not when it is constructed: a server render (Lit SSR) constructs
+    // themes with no parent window to message and no document to load a
+    // script into, and the autorun is now stopped when the theme leaves
+    // (it was never disposed) (haxtheweb/issues#3431)
+    connectedCallback() {
+      if (super.connectedCallback) {
+        super.connectedCallback();
+      }
       // load resizer via es global bridge
       const h5pResizer = new URL(
         "../../../../h5p-element/lib/h5p-resizer.js",
@@ -47,7 +54,10 @@ export const LTIResizingMixin = function (SuperClass) {
         "h5p-resizer",
         h5pResizer,
       );
-      autorun(() => {
+      if (this.__ltiResizeDisposer) {
+        this.__ltiResizeDisposer();
+      }
+      this.__ltiResizeDisposer = autorun(() => {
         // on content change, meaning it loaded, fire a resize statement
         if (store.activeItemContent || store.appReady) {
           parent.postMessage(
@@ -95,6 +105,15 @@ export const LTIResizingMixin = function (SuperClass) {
           }, 1000);
         }
       });
+    }
+    disconnectedCallback() {
+      if (this.__ltiResizeDisposer) {
+        this.__ltiResizeDisposer();
+        this.__ltiResizeDisposer = null;
+      }
+      if (super.disconnectedCallback) {
+        super.disconnectedCallback();
+      }
     }
   };
 };
