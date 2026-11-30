@@ -181,7 +181,13 @@ class SimpleToast extends DDD {
   constructor() {
     super();
     this.windowControllers = new AbortController();
-    this.setDefaultToast();
+    // defaults only: a custom element constructor must not touch its
+    // children. They can already be there (declared inside the toast, as
+    // relative-heading-state-manager does), and when lit clones a template
+    // holding an already-defined simple-toast, removing them here leaves
+    // lit's parts pointing at nothing ("Cannot read properties of null
+    // (reading 'setAttribute')"). The singleton clears them when it shows.
+    this.setDefaultToast(false);
   }
   connectedCallback() {
     super.connectedCallback();
@@ -214,7 +220,11 @@ class SimpleToast extends DDD {
   openedChanged(e) {
     this.opened = e.detail.value;
   }
-  setDefaultToast() {
+  /**
+   * Reset the toast to its defaults; `clearChildren` (the default) also
+   * removes slotted content left from the last message.
+   */
+  setDefaultToast(clearChildren = true) {
     this.opened = false;
     this.text = "Saved";
     this.classStyle = "";
@@ -222,8 +232,10 @@ class SimpleToast extends DDD {
     this.duration = 3000;
     this.eventCallback = null;
     this.closeButton = true;
-    while (this.firstChild && this.firstChild !== null) {
-      this.removeChild(this.firstChild);
+    if (clearChildren) {
+      while (this.firstChild && this.firstChild !== null) {
+        this.removeChild(this.firstChild);
+      }
     }
   }
   /**
