@@ -159,6 +159,19 @@ export class HAXCMSPageOperations extends I18NMixin(DDD) {
     }
   }
 
+  /**
+   * A mouse resting on the button opens Outline Actions, like the top
+   * bar's user and site settings menus; a tap still opens it on touch
+   */
+  _menuHoverEnter(e) {
+    const menu = this.shadowRoot.querySelector("simple-context-menu");
+    if (menu && menu.hoverEnter) menu.hoverEnter(e);
+  }
+  _menuHoverLeave(e) {
+    const menu = this.shadowRoot.querySelector("simple-context-menu");
+    if (menu && menu.hoverLeave) menu.hoverLeave(e);
+  }
+
   render() {
     // Hide entire menu if outline designer is disabled
     if (!store.platformAllows("outlineDesigner")) {
@@ -173,6 +186,8 @@ export class HAXCMSPageOperations extends I18NMixin(DDD) {
         label="${this.t.outlineActions}"
         title="${this.t.outlineActions}"
         @click="${this._toggleDialog}"
+        @pointerenter="${this._menuHoverEnter}"
+        @pointerleave="${this._menuHoverLeave}"
       ></simple-icon-button-lite>
       <simple-context-menu title="${this.t.outlineActions}">
         ${

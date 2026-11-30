@@ -332,6 +332,20 @@ class SimpleContextMenu extends DDD {
     this.offset = 4;
     this.keyboard = false;
     this._anchorElement = null;
+    // hover to open (see hoverEnter): wait before opening, so a mouse
+    // passing over does not open it, and before closing, so a small slip
+    // off the menu does not close it
+    this.hoverDelay = 150;
+    this.hoverCloseDelay = 300;
+    this._hoverOpened = false;
+    this.__hoverOpenTimer = null;
+    this.__hoverCloseTimer = null;
+  }
+
+  disconnectedCallback() {
+    clearTimeout(this.__hoverOpenTimer);
+    this._hoverCancelClose();
+    super.disconnectedCallback();
   }
 
   render() {
@@ -342,6 +356,7 @@ class SimpleContextMenu extends DDD {
         @keydown=${this._handleKeydown}
         @focusout=${this._handleFocusOut}
         @pointermove=${this._onPointer}
+        @pointerleave=${this._onPointerLeave}
       >
         ${this.title ? this._header() : ""}
         <div class="menu" role="menu" aria-label="${this.title || "Menu"}">
@@ -378,10 +393,137 @@ class SimpleContextMenu extends DDD {
     });
   }
 
-  _onPointer() {
+  _onPointer(e) {
     if (this.keyboard) {
       this.keyboard = false;
     }
+    // the modal's backdrop takes every move while it is open, so a menu
+    // opened by hover watches the pointer here
+    if (this._hoverOpened && e && e.pointerType === "mouse") {
+      this._hoverTrack(e.clientX, e.clientY);
+    }
+  }
+
+  /** the mouse left the window while a hover-opened menu was showing */
+  _onPointerLeave(e) {
+    if (this._hoverOpened && e && e.pointerType === "mouse") {
+      this._hoverScheduleClose();
+    }
+  }
+
+  /**
+   * Hover to open, for a trigger's pointerenter: a mouse resting on the
+   * trigger opens the menu after a short delay so what is in it can be
+   * discovered without a click. Moving away closes it again; a click on
+   * the trigger or in the menu, or a key, keeps it open. Touch and pen are
+   * left alone, so a tap still opens it as before.
+   * @param {PointerEvent} e - the trigger's pointerenter event
+   * @param {Element} anchorElement - trigger to open from (default: the
+   *   element the listener is on)
+   */
+  hoverEnter(e, anchorElement = null) {
+    if (!e || e.pointerType !== "mouse") {
+      return;
+    }
+    const anchor = anchorElement || e.currentTarget;
+    clearTimeout(this.__hoverOpenTimer);
+    if (this.open || !anchor) {
+      return;
+    }
+    this.__hoverOpenTimer = setTimeout(() => {
+      this.__hoverOpenTimer = null;
+      if (
+        this.open ||
+        !this.isConnected ||
+        !anchor.isConnected ||
+        anchor.hasAttribute("disabled")
+      ) {
+        return;
+      }
+      this.openMenu(anchor, { hover: true });
+    }, this.hoverDelay);
+  }
+
+  /**
+   * For a trigger's pointerleave: a mouse that passes over the trigger
+   * without resting does not open the menu
+   * @param {PointerEvent} e - the trigger's pointerleave event
+   */
+  hoverLeave(e) {
+    if (!e || e.pointerType !== "mouse") {
+      return;
+    }
+    clearTimeout(this.__hoverOpenTimer);
+    this.__hoverOpenTimer = null;
+  }
+
+  /** keep a hover-opened menu open: it was clicked or used by key */
+  _hoverPin() {
+    this._hoverOpened = false;
+    this._hoverCancelClose();
+  }
+
+  _hoverCancelClose() {
+    clearTimeout(this.__hoverCloseTimer);
+    this.__hoverCloseTimer = null;
+  }
+
+  _hoverScheduleClose() {
+    if (this.__hoverCloseTimer) {
+      return;
+    }
+    this.__hoverCloseTimer = setTimeout(() => {
+      this.__hoverCloseTimer = null;
+      if (this._hoverOpened) {
+        this.close();
+      }
+    }, this.hoverCloseDelay);
+  }
+
+  _hoverTrack(x, y) {
+    if (this._pointInHoverZone(x, y)) {
+      this._hoverCancelClose();
+    } else {
+      this._hoverScheduleClose();
+    }
+  }
+
+  /**
+   * The trigger, the menu and the gap between them, with a few pixels of
+   * slack, so moving from one to the other does not close the menu
+   */
+  _pointInHoverZone(x, y) {
+    const slack = 4;
+    const rects = [];
+    const dialog = this.shadowRoot && this.shadowRoot.querySelector("#menu");
+    if (dialog) {
+      rects.push(dialog.getBoundingClientRect());
+    }
+    const anchor = this._anchorElement;
+    if (anchor && anchor.getBoundingClientRect) {
+      rects.push(anchor.getBoundingClientRect());
+    }
+    if (rects.length === 2) {
+      const a = rects[0];
+      const b = rects[1];
+      const left = Math.max(a.left, b.left);
+      const right = Math.min(a.right, b.right);
+      if (left <= right) {
+        rects.push({
+          left,
+          right,
+          top: Math.min(a.bottom, b.bottom),
+          bottom: Math.max(a.top, b.top),
+        });
+      }
+    }
+    return rects.some(
+      (r) =>
+        x >= r.left - slack &&
+        x <= r.right + slack &&
+        y >= r.top - slack &&
+        y <= r.bottom + slack,
+    );
   }
 
   /**
@@ -399,11 +541,17 @@ class SimpleContextMenu extends DDD {
   /**
    * Open the menu
    * @param {Element} anchorElement - Element to position menu relative to
+   * @param {Object} options - { hover: true } when a resting mouse opened
+   *   it (see hoverEnter); it then closes when the mouse moves away
    */
-  openMenu(anchorElement = null) {
+  openMenu(anchorElement = null, options = {}) {
     const dialog = this.shadowRoot.querySelector("#menu");
     if (!dialog) return;
 
+    clearTimeout(this.__hoverOpenTimer);
+    this.__hoverOpenTimer = null;
+    this._hoverCancelClose();
+    this._hoverOpened = !!(options && options.hover);
     this._anchorElement = anchorElement;
     this.keyboard = lastInput === "key";
     dialog.showModal();
@@ -430,6 +578,10 @@ class SimpleContextMenu extends DDD {
    * Close the menu
    */
   close() {
+    clearTimeout(this.__hoverOpenTimer);
+    this.__hoverOpenTimer = null;
+    this._hoverOpened = false;
+    this._hoverCancelClose();
     const dialog = this.shadowRoot.querySelector("#menu");
     if (dialog && dialog.open) {
       dialog.close();
@@ -659,6 +811,9 @@ class SimpleContextMenu extends DDD {
    * Handle keyboard navigation
    */
   _handleKeydown(e) {
+    if (this._hoverOpened) {
+      this._hoverPin();
+    }
     const menuItems = this._getFocusableItems();
     if (menuItems.length === 0) return;
     const currentIndex = this._getFocusedItemIndex(menuItems, e);
@@ -761,9 +916,29 @@ class SimpleContextMenu extends DDD {
         e.clientY < rect.top ||
         e.clientY > rect.bottom
       ) {
+        // hover already opened it: the click that follows on the trigger
+        // (which the backdrop now covers) keeps it open, as the top bar's
+        // user menu does
+        if (this._hoverOpened && this._pointOnAnchor(e.clientX, e.clientY)) {
+          this._hoverPin();
+          return;
+        }
         this.close();
+        return;
       }
     }
+    if (this._hoverOpened) {
+      this._hoverPin();
+    }
+  }
+
+  _pointOnAnchor(x, y) {
+    const anchor = this._anchorElement;
+    if (!anchor || !anchor.getBoundingClientRect) {
+      return false;
+    }
+    const r = anchor.getBoundingClientRect();
+    return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
   }
 }
 

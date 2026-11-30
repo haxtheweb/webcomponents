@@ -286,7 +286,9 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
           font-family: var(--hax-ui-admin-font-family);
           color: var(--hax-ui-color);
           background-color: var(--hax-ui-surface);
-          border: 1px solid var(--hax-ui-line);
+          /* floats over page content: in light mode the strong edge shows
+             where the bar ends on a white or paper page */
+          border: 1px solid var(--hax-ui-line-float);
           border-radius: var(--hax-ui-radius-lg);
           box-shadow: var(--hax-ui-shadow-popover);
         }

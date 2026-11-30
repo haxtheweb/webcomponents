@@ -319,7 +319,7 @@ class HaxPlateContext extends I18NMixin(HaxContextBehaviors(LitElement)) {
           gap: 1px;
           background: var(--hax-ui-surface);
           color: var(--hax-ui-color);
-          border: 1px solid var(--hax-ui-line);
+          border: 1px solid var(--hax-ui-line-float, var(--hax-ui-line));
           border-radius: var(--hax-ui-radius-lg, 8px);
           box-shadow: var(--hax-ui-shadow-popover);
           transform-origin: top left;
