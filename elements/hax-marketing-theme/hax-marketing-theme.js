@@ -103,6 +103,10 @@ class HaxMarketingTheme extends HAXCMSThemeParts(
         setTimeout(() => applyMarketingPalette(this), wait),
       );
     };
+    // the site's outline from the start, not only once the theme is on the
+    // page: a server render (Lit SSR) never calls connectedCallback, where
+    // the theme subscribes to the store (haxtheweb/issues#3431)
+    this.__fromStore(HaxMarketingTheme.storeSnapshot());
   }
 
   static get properties() {
@@ -123,6 +127,38 @@ class HaxMarketingTheme extends HAXCMSThemeParts(
     };
   }
 
+  /**
+   * What the theme reads from the site store, as plain data.
+   */
+  static storeSnapshot() {
+    return {
+      activeId: toJS(store.activeId),
+      manifest: toJS(store.manifest),
+      activeItem: toJS(store.activeItem),
+      editor: !!store.isLoggedIn,
+    };
+  }
+  /**
+   * Set the theme's properties from a store snapshot.
+   */
+  __fromStore({ activeId, manifest, activeItem, editor }) {
+    this._editor = editor;
+    this._menu = "";
+    this.activeId = activeId;
+    this._all =
+      manifest && manifest.items
+        ? manifest.items.filter(
+            (item) => !(item.metadata && item.metadata.hideInMenu),
+          )
+        : [];
+    this._items = this._all.filter((item) => item.parent === null);
+    this.activeDescription =
+      activeItem && activeItem.description ? activeItem.description : "";
+    const meta = manifest && manifest.metadata ? manifest.metadata : {};
+    this._vars = meta.theme && meta.theme.variables ? meta.theme.variables : {};
+    this._title = manifest && manifest.title ? manifest.title : "";
+    this._logo = meta.site && meta.site.logo ? meta.site.logo : "";
+  }
   connectedCallback() {
     super.connectedCallback();
     // the goggles: the network bar's "Contribute with the goggles", Merlin's
@@ -130,29 +166,10 @@ class HaxMarketingTheme extends HAXCMSThemeParts(
     siteGoggles();
     // the site outline, read while the theme is on the page
     this.__stopStore = autorun((reaction) => {
-      const activeId = toJS(store.activeId);
-      const manifest = toJS(store.manifest);
-      const activeItem = toJS(store.activeItem);
-      const editor = !!store.isLoggedIn;
+      const snapshot = HaxMarketingTheme.storeSnapshot();
       // the first read lands before the first render (haxtheweb/issues#3431)
       applyFromStore(reaction, () => {
-        this._editor = editor;
-        this._menu = "";
-        this.activeId = activeId;
-        this._all =
-          manifest && manifest.items
-            ? manifest.items.filter(
-                (item) => !(item.metadata && item.metadata.hideInMenu),
-              )
-            : [];
-        this._items = this._all.filter((item) => item.parent === null);
-        this.activeDescription =
-          activeItem && activeItem.description ? activeItem.description : "";
-        const meta = manifest && manifest.metadata ? manifest.metadata : {};
-        this._vars =
-          meta.theme && meta.theme.variables ? meta.theme.variables : {};
-        this._title = manifest && manifest.title ? manifest.title : "";
-        this._logo = meta.site && meta.site.logo ? meta.site.logo : "";
+        this.__fromStore(snapshot);
         this.__repaint();
       });
     });

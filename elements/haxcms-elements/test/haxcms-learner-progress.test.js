@@ -88,6 +88,28 @@ async function goTo(id) {
   await flush();
 }
 
+// haxtheweb/issues#3431: without a learner profile (a server render has no
+// document.body to create one on), a page reads as not started instead of
+// throwing in the menu's progress autorun
+describe("LearnerProgress without a profile", () => {
+  it("reads a page as not started", () => {
+    const profile = LearnerProgress.profile;
+    const scaffold = globalThis.UserScaffold;
+    LearnerProgress.profile = null;
+    globalThis.UserScaffold = { requestAvailability: () => null };
+    let page;
+    try {
+      page = LearnerProgress.pageProgress("any-page");
+    } finally {
+      LearnerProgress.profile = profile;
+      globalThis.UserScaffold = scaffold;
+    }
+    expect(page.status).to.equal("not-started");
+    expect(page.percent).to.equal(0);
+    expect(page.items.length).to.equal(1);
+  });
+});
+
 describe("HAXcms learner progress", () => {
   let saved;
   let host;

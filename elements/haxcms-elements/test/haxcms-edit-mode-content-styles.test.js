@@ -51,6 +51,38 @@ describe("HAXCMSEditModeContentStyles", () => {
     expect(getEditModeContentSheet()).to.equal(sheet);
   });
 
+  // haxtheweb/issues#3431: a server render's DOM shim has adoptedStyleSheets
+  // with no setter; importing a theme there must not throw
+  it("has no sheet, and does not throw, where the document can't adopt one", async () => {
+    // a fresh copy of the module, so its cached sheet is not reused
+    const fresh = await import(
+      new URL(
+        "../lib/core/utils/HAXCMSEditModeContentStyles.js?no-adopt",
+        import.meta.url,
+      ).href
+    );
+    const proto = Object.getPrototypeOf(document);
+    const own = Object.getOwnPropertyDescriptor(document, "adoptedStyleSheets");
+    const current = document.adoptedStyleSheets;
+    Object.defineProperty(document, "adoptedStyleSheets", {
+      configurable: true,
+      get: () => current,
+    });
+    let sheet;
+    try {
+      sheet = fresh.getEditModeContentSheet();
+    } finally {
+      if (own) {
+        Object.defineProperty(document, "adoptedStyleSheets", own);
+      } else {
+        delete document.adoptedStyleSheets;
+      }
+    }
+    expect(sheet).to.equal(null);
+    expect(Object.getPrototypeOf(document)).to.equal(proto);
+    expect(document.adoptedStyleSheets).to.equal(current);
+  });
+
   it("fills the sheet from a theme's global content styles", () => {
     const sheet = syncEditModeContentStyles(
       [

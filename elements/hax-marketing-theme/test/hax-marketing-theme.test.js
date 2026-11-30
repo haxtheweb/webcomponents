@@ -84,6 +84,22 @@ describe("hax-marketing-theme", function () {
     return element.shadowRoot;
   };
 
+  // haxtheweb/issues#3431: a server render constructs the theme and renders
+  // it without ever calling connectedCallback, where it subscribes
+  it("has the site's outline as soon as it is constructed", () => {
+    store.manifest = manifest();
+    store.activeId = "compare";
+    const el = globalThis.document.createElement("hax-marketing-theme");
+    expect(el._title).to.equal("HAX");
+    expect(el.activeId).to.equal("compare");
+    expect(el._items.map((i) => i.id)).to.deep.equal([
+      "start",
+      "compare",
+      "get-started",
+    ]);
+    expect(el._all.map((i) => i.id)).to.not.include("hidden");
+  });
+
   it("keeps the content contract HAX needs and a skip link", async () => {
     const root = await show("start");
     expect(root.querySelector("a.skip-link")).to.exist;

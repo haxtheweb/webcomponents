@@ -441,15 +441,24 @@ export function getEditModeContentSheet() {
   } catch {
     return null;
   }
-  editModeSheet.hax = true;
+  const sheet = editModeSheet;
+  sheet.hax = true;
   // written for the h-a-x shadow root (its :host rules are meant), so h-a-x
   // adopts it as is and follows its replaceSync updates
-  editModeSheet.shadowSafe = true;
-  globalThis.document.adoptedStyleSheets = [
-    ...globalThis.document.adoptedStyleSheets,
-    editModeSheet,
-  ];
-  return editModeSheet;
+  sheet.shadowSafe = true;
+  try {
+    globalThis.document.adoptedStyleSheets = [
+      ...globalThis.document.adoptedStyleSheets,
+      sheet,
+    ];
+  } catch {
+    // a document that can't adopt sheets (a server render's DOM shim, where
+    // this module is imported with every theme) has no edit mode to style
+    // (haxtheweb/issues#3431)
+    editModeSheet = null;
+    return null;
+  }
+  return sheet;
 }
 
 /**

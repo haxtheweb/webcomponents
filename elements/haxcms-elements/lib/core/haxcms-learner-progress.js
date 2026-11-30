@@ -722,6 +722,37 @@ class HAXCMSLearnerProgress {
    * { status, engaged, done, trackable } of a page (default: the active one)
    */
   pageProgress(pageId) {
+    // the scaffold is created on document.body; ask again if it was missing
+    // when this module loaded, as start() does
+    if (!this.profile) {
+      this.profile =
+        globalThis.UserScaffold && globalThis.UserScaffold.requestAvailability
+          ? globalThis.UserScaffold.requestAvailability()
+          : null;
+    }
+    // no profile at all (a server render has no document.body): the page
+    // reads as not started, the shape the profile gives a page it has no
+    // record of (haxtheweb/issues#3431)
+    if (!this.profile) {
+      const reading = {
+        key: "",
+        kind: "reading",
+        tag: "",
+        progress: 0,
+        done: false,
+      };
+      return {
+        status: "not-started",
+        engaged: 0,
+        done: 0,
+        trackable: 0,
+        percent: 0,
+        reading,
+        items: [reading],
+        itemsDone: 0,
+        itemsTotal: 1,
+      };
+    }
     return this.profile.pageProgress(this.siteKey, pageId || store.activeId);
   }
   /**
