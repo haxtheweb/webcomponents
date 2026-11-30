@@ -43,6 +43,7 @@
   "dependencies": {
     "@haxtheweb/d-d-d": "^26.11.0",
     "@haxtheweb/figure-label": "^26.11.0",
+    "@haxtheweb/i18n-manager": "^26.11.0",
     "@haxtheweb/image-inspector": "^26.11.0",
     "@haxtheweb/md-block": "^26.11.0",
     "@haxtheweb/schema-behaviors": "^26.11.0",

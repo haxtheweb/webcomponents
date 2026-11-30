@@ -7,6 +7,7 @@ import { SchemaBehaviors } from "@haxtheweb/schema-behaviors/schema-behaviors.js
 import { SimpleModalHandler } from "@haxtheweb/simple-modal/lib/simple-modal-handler.js";
 import "@haxtheweb/figure-label/figure-label.js";
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
+import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { HaxUiDialogFrame } from "@haxtheweb/d-d-d/lib/HaxUiDialogFrame.js";
 import {
   activityId,
@@ -20,7 +21,7 @@ import {
  * @demo demo/index.html
  * @element media-image
  */
-class MediaImage extends SchemaBehaviors(DDD) {
+class MediaImage extends SchemaBehaviors(I18NMixin(DDD)) {
   /**
    * LitElement constructable styles enhancement
    */
@@ -175,6 +176,15 @@ class MediaImage extends SchemaBehaviors(DDD) {
     this.card = false;
     this.box = false;
     this.offset = "none";
+    // the zoom button's name when the image has no alt text or title
+    this.t = {
+      zoomImage: "Zoom image",
+    };
+    this.registerLocalization({
+      context: this,
+      localesPath:
+        new URL("./locales/media-image.en.json", import.meta.url).href + "/../",
+    });
   }
   willUpdate(changedProperties) {
     if (super.willUpdate) super.willUpdate(changedProperties);
@@ -265,6 +275,13 @@ class MediaImage extends SchemaBehaviors(DDD) {
               modal-title="${this.modalTitle || this.alt}"
               alt="${this.alt}"
               tabindex="${!this.disableZoom ? "0" : "-1"}"
+              role="${!this.disableZoom ? "button" : nothing}"
+              aria-haspopup="${!this.disableZoom ? "dialog" : nothing}"
+              aria-label="${
+                !this.disableZoom
+                  ? this.alt || this.modalTitle || this.t.zoomImage
+                  : nothing
+              }"
               @click="${this._handleClick}"
               @keydown="${this._handleImageKeydown}"
             ></media-image-image>`

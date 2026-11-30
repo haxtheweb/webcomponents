@@ -3574,7 +3574,6 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       clonePage: "Clone page",
       delete: "Delete page",
       siteSettings: "Site Settings",
-      siteMenu: "Site settings quick links",
       siteMenuDashboard: "Dashboard",
       closeMerlin: "Close search and commands",
       siteMenuContent: "Content",
@@ -4432,6 +4431,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
               inert
             ></simple-toolbar-button>
             <super-daemon-search
+              no-autofocus
               @click="${this.haxButtonOp}"
               @value-changed="${this.haxButtonOp}"
               @drop="${this.dropEvent}"

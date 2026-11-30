@@ -3018,6 +3018,7 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
           <div slot="center" class="center-group">
             <super-daemon-search
               id="merlinsearch"
+              no-autofocus
               class="merlin ${this.fileDragActive ? "window-file-drag" : ""}"
               icon="hax:world-traveler-plain"
               aria-label="${this.t.merlin}"
