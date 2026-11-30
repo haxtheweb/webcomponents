@@ -26,6 +26,20 @@ import { LitElement, html, css } from "lit";
   */
 class SimpleTooltip extends LitElement {
   //styles function
+  /**
+   * First paint of a server render (haxtheweb/issues#3431): a tooltip stays
+   * hidden until it hydrates and is asked to show; without this, its text
+   * would sit inline in the page until then.
+   */
+  static get ssrStyles() {
+    return [
+      css`
+        :host {
+          display: none;
+        }
+      `,
+    ];
+  }
   static get styles() {
     return [
       css`

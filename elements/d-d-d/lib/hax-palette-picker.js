@@ -55,6 +55,21 @@ class HaxPalettePicker extends I18NMixin(DDD) {
     };
   }
 
+  /**
+   * First paint of a server render (haxtheweb/issues#3431): this control is
+   * only shown once a visitor opens it, after the page has hydrated and
+   * adopted its full styles, so its server-rendered shadow root carries
+   * almost none of them.
+   */
+  static get ssrStyles() {
+    return [
+      css`
+        :host {
+          display: block;
+        }
+      `,
+    ];
+  }
   static get styles() {
     return [
       super.styles,

@@ -269,6 +269,17 @@ class HaxMarketingTheme extends HAXCMSThemeParts(
     ];
   }
 
+  /**
+   * First paint of a server render (haxtheweb/issues#3431): the header,
+   * navigation and hero lean on the DDD reset's typography, so this theme
+   * keeps its full styles; the elements inside it keep their smaller sets.
+   */
+  static get ssrStyles() {
+    if (!this.elementStyles) {
+      this.finalize();
+    }
+    return this.elementStyles;
+  }
   static get styles() {
     return [
       super.styles,
