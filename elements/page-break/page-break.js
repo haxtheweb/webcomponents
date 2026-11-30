@@ -109,7 +109,6 @@ export class PageBreak extends IntersectionObserverMixin(
       pageLockedUnlockToDelete:
         "This page is locked. Unlock it first to delete.",
       pageSettings: "Page details",
-      editingPageSettings: "Editing page details",
       clickToEdit: "click to edit",
       pageDetailsIntroTitle: "Page details are showing",
       pageDetailsIntroBody:

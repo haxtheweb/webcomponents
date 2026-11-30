@@ -93,7 +93,9 @@ export const PageBreakBandStyles = css`
        reflows on entering edit mode */
     contain: inline-size;
     height: auto;
-    margin: var(--ddd-spacing-4) 0;
+    /* room below for the toolbar HAX shows above the first block when it
+       is active (about 50px), so it never covers the page details frame */
+    margin: var(--ddd-spacing-4) 0 var(--ddd-spacing-16);
     padding: 0;
     border: none;
     background-color: transparent;
@@ -225,33 +227,6 @@ export const PageBreakBandStyles = css`
     font-weight: var(--ddd-font-weight-medium);
     color: var(--page-break-ink);
   }
-  .pb-action {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--ddd-spacing-2);
-    height: var(--ddd-spacing-8);
-    padding: 0 var(--ddd-spacing-3) 0 var(--ddd-spacing-2);
-    border-radius: var(--ddd-radius-rounded);
-    border: var(--ddd-border-size-xs) dashed var(--page-break-rule);
-    font-family: var(--ddd-font-navigation);
-    font-size: 13px;
-    font-weight: var(--ddd-font-weight-medium);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--page-break-ink);
-    white-space: nowrap;
-    transition:
-      background-color var(--page-break-speed) ease,
-      border-color var(--page-break-speed) ease,
-      color var(--page-break-speed) ease;
-  }
-  .pb-action simple-icon-lite {
-    --simple-icon-height: var(--ddd-icon-4xs);
-    --simple-icon-width: var(--ddd-icon-4xs);
-  }
-  .pb-action-selected {
-    display: none;
-  }
   /* hover and keyboard focus */
   .pb:hover,
   .pb:focus-visible {
@@ -268,13 +243,6 @@ export const PageBreakBandStyles = css`
   .pb:hover .pb-meta,
   .pb:focus-visible .pb-meta {
     opacity: 1;
-  }
-  .pb:hover .pb-action,
-  .pb:focus-visible .pb-action {
-    background-color: var(--page-break-accent);
-    border-style: solid;
-    border-color: var(--page-break-accent);
-    color: var(--page-break-on-accent);
   }
   .pb:focus-visible {
     outline: var(--ddd-border-size-md) solid var(--page-break-focus);
@@ -313,18 +281,8 @@ export const PageBreakBandStyles = css`
     );
     color: var(--page-break-on-accent);
   }
-  :host([data-hax-active]) .pb .pb-action {
-    background-color: var(--page-break-on-accent);
-    border-style: solid;
-    border-color: var(--page-break-on-accent);
-    color: var(--page-break-accent);
-  }
-  :host([data-hax-active]) .pb-action-rest,
   :host([data-hax-active]) .pb .pb-key {
     display: none;
-  }
-  :host([data-hax-active]) .pb-action-selected {
-    display: inline;
   }
   /* Page details frame: names the band as the page's data while editing.
      It sits outside the band (no layout change) and follows the band's
@@ -709,20 +667,18 @@ export function renderPageBreakBand(host) {
         ? host.slug.trim()
         : `/${host.slug.trim()}`
       : "";
-  const settingsLabel = host._haxActive
-    ? host.t.editingPageSettings
-    : host.t.pageSettings;
   // the name reads the band's words in the order it draws them (WCAG 2.5.3
   // label in name, so voice control can say what it sees); title and slug
   // stay whole, the band only shortens them for space. The Enter hint is
-  // left out: it only shows while the band has keyboard focus
+  // left out: it only shows while the band has keyboard focus. Ends with
+  // the frame's "Page details" name; aria-pressed says when it is selected
   const ariaLabel = [
     title,
     publishLabel,
     lockLabel,
     tagLabel,
     ...(slug ? [slug] : []),
-    settingsLabel,
+    host.t.pageSettings,
   ].join(", ");
   const frameClass = [
     "pd-frame",
@@ -775,11 +731,6 @@ export function renderPageBreakBand(host) {
         </span>
         <span class="pb-rule" aria-hidden="true"></span>
         <span class="pb-key" aria-hidden="true">${host.t.enterKey}</span>
-        <span class="pb-action" aria-hidden="true">
-          <simple-icon-lite icon="image:tune"></simple-icon-lite>
-          <span class="pb-action-rest">${host.t.pageSettings}</span>
-          <span class="pb-action-selected">${host.t.editingPageSettings}</span>
-        </span>
       </button>
     </div>
     ${host._pdIntroOpen ? renderPageDetailsIntro(host) : ``}

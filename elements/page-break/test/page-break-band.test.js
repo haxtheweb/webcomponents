@@ -173,10 +173,11 @@ describe("page-break band: editing paths", () => {
       "pb-meta",
       "pb-rule",
       "pb-key",
-      "pb-action",
     ]);
     expect(band.querySelector(".pb-key").textContent).to.equal("Enter");
-    expect(band.querySelector(".pb-action-rest").textContent).to.equal(
+    // the frame names the band; the band itself has no Page details pill
+    expect(band.querySelector(".pb-action")).to.equal(null);
+    expect(el.shadowRoot.querySelector(".pd-legend").textContent).to.contain(
       "Page details",
     );
     // save / cancel live only in the HAXcms top bar now

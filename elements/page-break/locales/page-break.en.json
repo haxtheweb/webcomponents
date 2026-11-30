@@ -28,7 +28,6 @@
   "pageLockedUnlockToChangePublishStatus": "This page is locked. Unlock it first to change publish status.",
   "pageLockedUnlockToDelete": "This page is locked. Unlock it first to delete.",
   "pageSettings": "Page details",
-  "editingPageSettings": "Editing page details",
   "published": "Published",
   "draft": "Draft",
   "locked": "Locked",

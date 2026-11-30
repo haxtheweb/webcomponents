@@ -711,7 +711,7 @@ describe("page-break editing band", () => {
     const band = el.shadowRoot.querySelector("button.pb");
     expect(band.getAttribute("aria-pressed")).to.equal("true");
     expect(band.getAttribute("aria-label")).to.equal(
-      "Selected, Draft, Unlocked, No tags, Editing page details",
+      "Selected, Draft, Unlocked, No tags, Page details",
     );
     el.haxactiveElementChanged(el, false);
     await el.updateComplete;
