@@ -21,6 +21,11 @@ export const DDDStatusTokens = css`
        apart by line, icon and word as well as by colour. Correct and
        incorrect pair green with purple, which stays distinct for
        red-green colour blindness and differs in lightness.
+       Each line style belongs to one meaning: solid is a plain or correct
+       state, dotted is incorrect, double is an answer the reveal action
+       showed, dashed is not available. A double line needs at least the
+       --ddd-status-revealed-width to show as two lines, so revealed
+       borders use that width.
        Usage: border: 2px var(--ddd-status-correct-line)
                 var(--ddd-status-correct-signal);
        =========================================== */
@@ -88,7 +93,8 @@ export const DDDStatusTokens = css`
       var(--ddd-theme-default-white),
       var(--ddd-theme-default-coalyGray)
     );
-    --ddd-status-revealed-line: dashed;
+    --ddd-status-revealed-line: double;
+    --ddd-status-revealed-width: var(--ddd-border-size-md);
     --ddd-status-required-ink: light-dark(
       var(--ddd-theme-default-nittanyNavy),
       var(--ddd-theme-default-linkLight)

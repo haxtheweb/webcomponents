@@ -857,6 +857,13 @@ export class IdentifyHotspots extends QuestionElement {
           background-color: var(--ddd-status-default-bg);
           border: var(--ddd-border-size-sm) var(--_hs-line) var(--_hs-signal);
         }
+        /* a revealed line is double, which needs the wider revealed width
+           to show as two lines on the smaller marks and chips */
+        .hs-badge[data-state="revealed"],
+        .hs-results li[data-state="revealed"] .hs-chip,
+        .hs-note[data-kind="revealed"] .hs-chip {
+          border-width: var(--ddd-status-revealed-width);
+        }
         /* the ink of each state, for the marks, chips and status words */
         .hs-badge[data-state="revealed"],
         .hs-results li[data-state="revealed"] :is(.hs-chip, .hs-word),
