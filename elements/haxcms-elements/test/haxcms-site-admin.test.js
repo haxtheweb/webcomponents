@@ -711,7 +711,7 @@ describe("haxcms-site-admin nested rail", () => {
     expect(root.querySelector("#sub-reports")).to.equal(null);
     const toggle = root.querySelector('.rail-toggle[data-route="reports"]');
     expect(toggle.getAttribute("aria-label")).to.equal(
-      "Show parts of Dashboard",
+      "Show parts of Site dashboard",
     );
     toggle.click();
     await shell.updateComplete;
@@ -846,16 +846,18 @@ describe("haxcms-site-admin section parts", () => {
     );
   });
 
-  it("calls Reports the Dashboard", async () => {
+  it("calls Reports the Site dashboard", async () => {
+    // "Site dashboard", so it is not confused with the Sites Dashboard in the
+    // user menu (haxtheweb/issues#3436)
     const { shell, restore } = await fakeSectionShell("reports");
     restore();
     expect(
       shell.shadowRoot
         .querySelector('.rail-row .rail-item[data-route="reports"] .label')
         .textContent.trim(),
-    ).to.equal("Dashboard");
+    ).to.equal("Site dashboard");
     expect(shell.shadowRoot.querySelector(".ph h2").textContent).to.contain(
-      "Dashboard",
+      "Site dashboard",
     );
   });
 });

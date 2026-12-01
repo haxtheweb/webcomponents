@@ -754,11 +754,72 @@ class SuperDaemon extends I18NMixin(SimpleColors) {
    */
   _toggleFromKeyboard() {
     if (this.opened) {
+      // A program Merlin opened on its own (the getting started welcome)
+      // is not what the author asked for: the shortcut goes to search
+      // rather than closing, so the first press always does what it says
+      // (haxtheweb/issues#3435). It closes once search is showing.
+      if (this.programName && this.programValue("searchOnShortcut")) {
+        this.switchToSearch();
+        return;
+      }
       this.close();
       return;
     }
     this.opened = true;
     this.keyHandlerCallback();
+  }
+  /**
+   * A value the running program was started with, or null. Lets callers
+   * ask which program is showing (values.operation) without reaching into
+   * internals.
+   */
+  programValue(key) {
+    const values = this._programValues;
+    if (values && typeof values === "object" && key in values) {
+      return values[key];
+    }
+    return null;
+  }
+  /**
+   * Put text in the search field (and filter by it), focused. For no
+   * results suggestions and callers that open Merlin on a search.
+   */
+  setSearch(text) {
+    const value = String(text || "");
+    this.like = value;
+    this.value = value;
+    this.updateComplete.then(() => {
+      const ui = this.shadowRoot
+        ? this.shadowRoot.querySelector("super-daemon-ui")
+        : null;
+      if (ui) {
+        ui.like = value;
+        ui.focusInput();
+      }
+    });
+  }
+  /**
+   * Leave the running program for the full command search, with the search
+   * field empty and focused. Same state the open shortcut lands in.
+   */
+  switchToSearch() {
+    this._programValues = {};
+    this.like = "";
+    this.value = "";
+    // the application's open behavior (anchor, mode) runs first; if it did
+    // not reset the program itself, drop it here
+    this.keyHandlerCallback();
+    if (this.programName) {
+      this.runProgram("", "*");
+    }
+    this.updateComplete.then(() => {
+      const ui = this.shadowRoot
+        ? this.shadowRoot.querySelector("super-daemon-ui")
+        : null;
+      if (ui) {
+        ui.focusInput();
+      }
+    });
   }
   /**
    * LitElement style callback
@@ -782,6 +843,15 @@ class SuperDaemon extends I18NMixin(SimpleColors) {
         }
         :host([opened]) {
           display: block;
+        }
+        /* buttons an app puts in the no results slot (noResultsSlot) */
+        .no-results-actions {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: center;
+          gap: var(--hax-ui-gap-sm, var(--ddd-spacing-2, 8px));
+          margin-bottom: var(--hax-ui-gap-md, var(--ddd-spacing-3, 12px));
         }
         /* Modal Merlin: the one admin dialog look (site admin titlebar,
            HAX UI surface), sized for a results list plus a details pane. */
@@ -1558,7 +1628,7 @@ class SuperDaemon extends I18NMixin(SimpleColors) {
                   this.commandContextChanged
                 }"
                 >${this.noResultsSlot(
-                  this.like || this.programSearch,
+                  this.value || this.like || this.programSearch,
                 )}</super-daemon-ui
               >
             </absolute-position-behavior>
@@ -1618,7 +1688,7 @@ class SuperDaemon extends I18NMixin(SimpleColors) {
                   this.commandContextChanged
                 }"
                 >${this.noResultsSlot(
-                  this.like || this.programSearch,
+                  this.value || this.like || this.programSearch,
                 )}</super-daemon-ui
               >
             </web-dialog>

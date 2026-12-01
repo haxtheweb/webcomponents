@@ -4080,6 +4080,135 @@
           }
         }
       }
+    },
+    "indicator": {
+      "error": {
+        "fill": {
+          "$type": "color",
+          "$value": "{ddd.color.original87Pink}",
+          "$extensions": {
+            "org.haxtheweb.ddd": {
+              "cssVar": "--ddd-indicator-error"
+            }
+          }
+        },
+        "on": {
+          "$type": "color",
+          "$value": "{ddd.color.white}",
+          "$extensions": {
+            "org.haxtheweb.ddd": {
+              "cssVar": "--ddd-indicator-error-on"
+            }
+          }
+        }
+      },
+      "warning": {
+        "fill": {
+          "$type": "color",
+          "$value": "{ddd.color.roarGolden}",
+          "$extensions": {
+            "org.haxtheweb.ddd": {
+              "cssVar": "--ddd-indicator-warning"
+            }
+          }
+        },
+        "on": {
+          "$type": "color",
+          "$value": "{ddd.color.potentialMidnight}",
+          "$extensions": {
+            "org.haxtheweb.ddd": {
+              "cssVar": "--ddd-indicator-warning-on"
+            }
+          }
+        }
+      },
+      "success": {
+        "fill": {
+          "$type": "color",
+          "$value": "{ddd.color.opportunityGreen}",
+          "$extensions": {
+            "org.haxtheweb.ddd": {
+              "cssVar": "--ddd-indicator-success"
+            }
+          }
+        },
+        "on": {
+          "$type": "color",
+          "$value": "{ddd.color.white}",
+          "$extensions": {
+            "org.haxtheweb.ddd": {
+              "cssVar": "--ddd-indicator-success-on"
+            }
+          }
+        }
+      },
+      "info": {
+        "fill": {
+          "$type": "color",
+          "$value": "{ddd.color.beaverBlue}",
+          "$extensions": {
+            "org.haxtheweb.ddd": {
+              "cssVar": "--ddd-indicator-info"
+            }
+          }
+        },
+        "on": {
+          "$type": "color",
+          "$value": "{ddd.color.white}",
+          "$extensions": {
+            "org.haxtheweb.ddd": {
+              "cssVar": "--ddd-indicator-info-on"
+            }
+          }
+        }
+      },
+      "neutral": {
+        "fill": {
+          "$type": "color",
+          "$value": "{ddd.color.slateGray}",
+          "$extensions": {
+            "org.haxtheweb.ddd": {
+              "cssVar": "--ddd-indicator-neutral"
+            }
+          }
+        },
+        "on": {
+          "$type": "color",
+          "$value": "{ddd.color.white}",
+          "$extensions": {
+            "org.haxtheweb.ddd": {
+              "cssVar": "--ddd-indicator-neutral-on"
+            }
+          }
+        }
+      },
+      "ring": {
+        "$type": "color",
+        "$value": "{ddd.color.white}",
+        "$extensions": {
+          "org.haxtheweb.ddd": {
+            "cssVar": "--ddd-indicator-ring"
+          }
+        }
+      },
+      "size": {
+        "$type": "dimension",
+        "$value": "18px",
+        "$extensions": {
+          "org.haxtheweb.ddd": {
+            "cssVar": "--ddd-indicator-size"
+          }
+        }
+      },
+      "dot-size": {
+        "$type": "dimension",
+        "$value": "14px",
+        "$extensions": {
+          "org.haxtheweb.ddd": {
+            "cssVar": "--ddd-indicator-dot-size"
+          }
+        }
+      }
     }
   },
   "simple-colors": {

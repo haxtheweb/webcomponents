@@ -274,7 +274,7 @@ class SimpleFieldsUpload extends I18NMixin(
     this.t = this.t || {};
     this.t = {
       ...this.t,
-      dropMediaHereOr: "drop media here or",
+      dropMediaHereOr: "drop media here or choose:",
       upload: "Upload",
       takePhoto: "Take photo",
       recordAudio: "Record audio",
@@ -398,7 +398,7 @@ class SimpleFieldsUpload extends I18NMixin(
       <simple-toolbar-button
         id="browse"
         ?disabled="${this.disabled}"
-        label="${this.t.upload}.."
+        label="${this.t.upload}…"
         icon="icons:file-upload"
         @click="${this._handleBrowse}"
         part="browse"
@@ -407,7 +407,7 @@ class SimpleFieldsUpload extends I18NMixin(
       <simple-toolbar-button
         icon="image:camera-alt"
         ?disabled="${this.disabled}"
-        label="${this.t.takePhoto}.."
+        label="${this.t.takePhoto}…"
         @mousedown="${(e) => e.preventDefault()}"
         @focus="${(e) => e.preventDefault()}"
         @click="${this._handleCameraOption}"
@@ -418,7 +418,7 @@ class SimpleFieldsUpload extends I18NMixin(
       <simple-toolbar-button
         icon="hardware:keyboard-voice"
         ?disabled="${this.disabled}"
-        label="${this.t.recordAudio}.."
+        label="${this.t.recordAudio}…"
         @mousedown="${(e) => e.preventDefault()}"
         @focus="${(e) => e.preventDefault()}"
         @click="${this._handleAudioOption}"
@@ -429,7 +429,7 @@ class SimpleFieldsUpload extends I18NMixin(
       <simple-toolbar-button
         icon="hardware:desktop-windows"
         ?disabled="${this.disabled}"
-        label="${this.t.recordScreen}.."
+        label="${this.t.recordScreen}…"
         @mousedown="${(e) => e.preventDefault()}"
         @focus="${(e) => e.preventDefault()}"
         @click="${this._handleScreenOption}"
@@ -468,7 +468,7 @@ class SimpleFieldsUpload extends I18NMixin(
             slot="add-button"
             part="add-button"
           >
-            ${this.t.upload}..
+            ${this.t.upload}…
           </button>
           <div
             part="browse-area"

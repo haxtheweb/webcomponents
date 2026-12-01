@@ -80,7 +80,7 @@ class HaxUploadField extends winEventsElement(I18NMixin(SimpleFieldsUpload)) {
       fileUploadsMustHaveAFileExtension:
         "File uploads must have a file extension",
       uploads: "uploads",
-      dropMediaHereOr: "Drop media here or",
+      dropMediaHereOr: "Drop media here or choose:",
       selectMedia: "Select media",
       upload: "Upload",
       takePhoto: "Take photo",
@@ -1117,7 +1117,7 @@ class HaxUploadField extends winEventsElement(I18NMixin(SimpleFieldsUpload)) {
   get sources() {
     return html` <simple-toolbar-button
         ?disabled="${this.disabled}"
-        label="${this.t.selectMedia}.."
+        label="${this.t.selectMedia}…"
         icon="hax:multimedia"
         @click="${this._clickMediaButton}"
         part="merlin"

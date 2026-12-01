@@ -1,4 +1,4 @@
-import { fixture, expect, html, aTimeout } from "@open-wc/testing";
+import { fixture, expect, html, aTimeout, waitUntil } from "@open-wc/testing";
 import "../lib/super-daemon-ui.js";
 import { UserScaffoldInstance } from "@haxtheweb/user-scaffold/user-scaffold.js";
 import { SuperDaemonInstance } from "../super-daemon.js";
@@ -729,5 +729,51 @@ describe("super-daemon-ui behavior", () => {
     expect(input.getAttribute("aria-haspopup")).to.equal("listbox");
     expect(input.getAttribute("aria-autocomplete")).to.equal("list");
     expect(input.getAttribute("aria-expanded")).to.be.oneOf(["true", "false"]);
+  });
+
+  describe("open shortcut while a program Merlin opened on its own is showing", () => {
+    let savedCallback;
+    beforeEach(() => {
+      savedCallback = SuperDaemonInstance.keyHandlerCallback;
+      SuperDaemonInstance.keyHandlerCallback = () => true;
+    });
+    afterEach(() => {
+      SuperDaemonInstance.keyHandlerCallback = savedCallback;
+      SuperDaemonInstance.close();
+    });
+
+    async function showProgram(values) {
+      SuperDaemonInstance.opened = true;
+      await SuperDaemonInstance.runProgram(
+        "",
+        "CMS",
+        values,
+        async () => [],
+        "Show getting started tasks",
+      );
+    }
+
+    it("goes to search instead of closing for the welcome", async () => {
+      await showProgram({ operation: "welcome", searchOnShortcut: true });
+      SuperDaemonInstance._toggleFromKeyboard();
+      expect(SuperDaemonInstance.opened, "Merlin stays open").to.equal(true);
+      expect(SuperDaemonInstance.programName, "program cleared").to.equal(null);
+      expect(SuperDaemonInstance.programValue("operation")).to.equal(null);
+      // the next press closes, as it does from search
+      SuperDaemonInstance._toggleFromKeyboard();
+      await waitUntil(() => !SuperDaemonInstance.opened, "closes on 2nd press");
+    });
+
+    it("still closes a program the author opened", async () => {
+      await showProgram({ operation: "something-else" });
+      SuperDaemonInstance._toggleFromKeyboard();
+      await waitUntil(() => !SuperDaemonInstance.opened, "closes");
+    });
+
+    it("programValue reads the running program's values", async () => {
+      await showProgram({ operation: "welcome" });
+      expect(SuperDaemonInstance.programValue("operation")).to.equal("welcome");
+      expect(SuperDaemonInstance.programValue("missing")).to.equal(null);
+    });
   });
 });

@@ -8,6 +8,7 @@
  *
  *   elements/d-d-d/lib/DDDStyles.js                 DDDVariables block
  *   elements/d-d-d/lib/DDDStatusTokens.js           DDDStatusTokens block
+ *   elements/d-d-d/lib/DDDIndicator.js              DDDIndicatorTokens block
  *   elements/simple-colors-shared-styles/...js      SimpleColors palette (CSS)
  *   elements/simple-colors/simple-colors.js         SimpleColors :host([dark])
  */
@@ -74,11 +75,19 @@ export function dddVariables() {
   const status = statusSrc.slice(
     statusSrc.indexOf("export const DDDStatusTokens"),
   );
+  // the indicator tokens (DDDIndicator.js) follow the status tokens: the
+  // other opt-in family of state colours
+  const indicatorSrc = read("elements", "d-d-d", "lib", "DDDIndicator.js");
+  const indicator = indicatorSrc.slice(
+    indicatorSrc.indexOf("export const DDDIndicatorTokens"),
+    indicatorSrc.indexOf("export const DDDIndicatorStyles"),
+  );
+  const optIn = status + indicator;
   const anchor = variables.indexOf("--simple-modal-content-container-color");
   const block = resolveLayoutInterpolations(
     anchor === -1
-      ? variables + status
-      : variables.slice(0, anchor) + status + variables.slice(anchor),
+      ? variables + optIn
+      : variables.slice(0, anchor) + optIn + variables.slice(anchor),
   );
   const re = /--([\w-]+):\s*((?:[^;])+?);[ \t]*(?:\/\*\s*([\s\S]*?)\s*\*\/)?/g;
   const vars = [];

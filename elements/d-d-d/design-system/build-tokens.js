@@ -179,6 +179,13 @@ const rules = [
   [/^ddd-status-(.+)-(signal|ink|bg)$/, (m) => ["status", m[1], m[2]], "color"],
   [/^ddd-status-(.+)-line$/, (m) => ["status", m[1], "line"], null],
   [/^ddd-status-(.+)-width$/, (m) => ["status", m[1], "width"], "dimension"],
+  [
+    /^ddd-indicator-(error|warning|success|info|neutral)(-on)?$/,
+    (m) => ["indicator", m[1], m[2] ? "on" : "fill"],
+    "color",
+  ],
+  [/^ddd-indicator-ring$/, () => ["indicator", "ring"], "color"],
+  [/^ddd-indicator-(size|dot-size)$/, (m) => ["indicator", m[1]], "dimension"],
 ];
 
 function classify(name) {

@@ -24,7 +24,10 @@ import {
   HaxComponentStyles,
   HaxTrayDetail,
 } from "@haxtheweb/hax-body/lib/hax-ui-styles.js";
-import { HaxUiAdminTokens } from "@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js";
+import {
+  HaxUiAdminTokens,
+  HaxUiAdminPrimitives,
+} from "@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js";
 import { HaxUiAdminIcons } from "@haxtheweb/d-d-d/lib/HaxUiAdminIcons.js";
 import { HaxUiAdminSidePanelFields } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
 import "@haxtheweb/simple-fields/simple-fields.js";
@@ -256,6 +259,7 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
       ...HaxTrayDetail,
       ...HaxComponentStyles,
       ...HaxUiAdminTokens,
+      ...HaxUiAdminPrimitives,
       ...HaxUiAdminSidePanelFields,
       css`
         :host {
@@ -608,6 +612,38 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
           max-width: 100%;
           min-width: 0;
           box-sizing: border-box;
+        }
+        /* a live verdict under a field (alt text, media title): the
+           field's divider moves below it so the two read as one row */
+        #settingsform simple-fields-field[data-feedback] {
+          border-bottom: none;
+        }
+        #settingsform .hax-field-feedback {
+          display: flex;
+          align-items: flex-start;
+          gap: var(--hax-ui-gap-md);
+          margin: 0;
+          padding: 0 var(--hax-ui-gap-lg) var(--hax-ui-gap-md);
+          border-bottom: 1px solid var(--hax-ui-line);
+          font-size: var(--hax-ui-admin-font-size-xs);
+          line-height: 1.4;
+          color: var(--hax-ui-text-muted);
+        }
+        #settingsform .hax-field-feedback {
+          flex-wrap: wrap;
+        }
+        #settingsform .hax-field-feedback .hax-ui-pill {
+          flex: 0 0 auto;
+        }
+        #settingsform .hax-field-feedback-text {
+          flex: 1 1 0;
+          min-width: 0;
+        }
+        /* the switch under a verdict is part of that row, not a row */
+        #settingsform .hax-field-feedback simple-fields-field {
+          flex: 1 1 100%;
+          padding: 0;
+          border-bottom: none;
         }
         #settingsform * {
           box-sizing: border-box;
@@ -1039,6 +1075,131 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
       .forEach((field) => {
         field.infoIcon = HaxUiAdminIcons.info;
       });
+    this._updateFieldFeedback();
+  }
+  /**
+   * Live verdicts under Configure fields (alt text, media titles): what the
+   * application registered with HAXStore.registerFieldFeedback, updated as
+   * the author types, the way the Dashboard's review rows do
+   * (haxtheweb/issues#3437)
+   */
+  _updateFieldFeedback(onlyField) {
+    const form = this.shadowRoot
+      ? this.shadowRoot.querySelector("#settingsform")
+      : null;
+    if (!form) {
+      return;
+    }
+    const node = this.activeNode;
+    const fields = onlyField
+      ? [onlyField]
+      : Array.from(form.querySelectorAll("simple-fields-field"));
+    fields.forEach((field) => {
+      const name = String(field.getAttribute("name") || field.id || "");
+      const property = name.split(".").pop();
+      const verdict =
+        property && node
+          ? HAXStore.fieldFeedback(property, field.value, node)
+          : null;
+      let box = field.nextElementSibling;
+      if (!box || !box.classList.contains("hax-field-feedback")) {
+        box = null;
+      }
+      if (!verdict) {
+        if (box) {
+          box.remove();
+        }
+        field.removeAttribute("data-feedback");
+        return;
+      }
+      if (!box) {
+        box = globalThis.document.createElement("div");
+        box.className = "hax-field-feedback";
+        box.setAttribute("role", "status");
+        box.setAttribute("aria-live", "polite");
+        box.id = name.replace(/[^a-zA-Z0-9_-]/g, "-") + "-feedback";
+        const pill = globalThis.document.createElement("span");
+        pill.className = "hax-ui-pill";
+        const text = globalThis.document.createElement("span");
+        text.className = "hax-field-feedback-text";
+        box.appendChild(pill);
+        box.appendChild(text);
+        field.after(box);
+      }
+      const tone =
+        verdict.status === "fix"
+          ? "danger"
+          : verdict.status === "check"
+            ? "warning"
+            : "success";
+      field.setAttribute("data-feedback", verdict.status);
+      box.setAttribute("data-status", verdict.status);
+      const pill = box.querySelector(".hax-ui-pill");
+      pill.setAttribute("data-tone", tone);
+      pill.textContent = verdict.label || "";
+      box.querySelector(".hax-field-feedback-text").textContent =
+        verdict.text || "";
+      this._fieldFeedbackToggle(box, verdict.toggle, field);
+    });
+  }
+  /**
+   * A switch under the verdict when the provider offers one, such as
+   * "Decorative image" under alt text: a deliberate, stored answer, so an
+   * empty alt that someone reviewed stops being flagged. Drawn with
+   * simple-fields like every admin field; its events stay inside the box
+   * so the element's own settings never see them.
+   */
+  _fieldFeedbackToggle(box, toggle, field) {
+    let sw = box.querySelector("simple-fields-field.hax-field-feedback-toggle");
+    if (!toggle) {
+      if (sw) {
+        sw.remove();
+      }
+      box.__toggle = null;
+      return;
+    }
+    box.__toggle = toggle;
+    box.__field = field;
+    if (!sw) {
+      sw = globalThis.document.createElement("simple-fields-field");
+      sw.className = "hax-field-feedback-toggle";
+      sw.setAttribute("type", "checkbox");
+      const stop = (e) => e.stopPropagation();
+      sw.addEventListener("input", stop);
+      sw.addEventListener("change", stop);
+      sw.addEventListener("value-changed", (e) => {
+        e.stopPropagation();
+        const current = box.__toggle;
+        // value-changed also fires for the value it was drawn with: only a
+        // real change goes to the provider
+        const checked = !!sw.value;
+        if (!current || checked === !!current.checked) {
+          return;
+        }
+        current.onChange(checked, box.__field);
+        this._updateFieldFeedback(box.__field);
+      });
+      box.appendChild(sw);
+    }
+    sw.label = toggle.label || "";
+    if (!!sw.value !== !!toggle.checked) {
+      sw.value = !!toggle.checked;
+    }
+  }
+  _fieldFeedbackInput(e) {
+    // a field's own value-changed carries the field; the form's carries
+    // the whole value object
+    const path = e.composedPath ? e.composedPath() : [];
+    const field = path.find(
+      (el) =>
+        el &&
+        el.tagName &&
+        el.tagName.toLowerCase() === "simple-fields-field" &&
+        !el.classList.contains("hax-field-feedback-toggle"),
+    );
+    if (field) {
+      this._updateFieldFeedback(field);
+    }
   }
   get trayStatus() {
     let status = this.collapsed
@@ -1800,6 +1961,13 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
       this.shadowRoot
         .querySelector("#settingsform")
         .addEventListener("fields-ready", this._haxUiSettingsForm.bind(this));
+      // live verdicts under fields update on every keystroke
+      this.shadowRoot
+        .querySelector("#settingsform")
+        .addEventListener("input", this._fieldFeedbackInput.bind(this));
+      this.shadowRoot
+        .querySelector("#settingsform")
+        .addEventListener("value-changed", this._fieldFeedbackInput.bind(this));
       // fire an event that this is a core piece of the system
       this.dispatchEvent(
         new CustomEvent("hax-register-core-piece", {

@@ -12,7 +12,7 @@ describe("haxcms-page-operations shortcuts", () => {
     if (!KeyboardShortcutManagerInstance.getById("cms-add-page")) {
       KeyboardShortcutManagerInstance.register({
         id: "cms-add-page",
-        key: "3",
+        key: "9",
         ctrl: true,
         shift: true,
         callback: () => {},
@@ -34,7 +34,7 @@ describe("haxcms-page-operations shortcuts", () => {
     expect(addPage.getAttribute("shortcut-label")).to.equal(
       KeyboardShortcutManagerInstance.getLabel(descriptor),
     );
-    expect(addPage.getAttribute("key-shortcuts")).to.equal("Control+Shift+3");
+    expect(addPage.getAttribute("key-shortcuts")).to.equal("Control+Shift+9");
   });
 
   it("Site outline has no shortcut: it lives under Site settings", async () => {

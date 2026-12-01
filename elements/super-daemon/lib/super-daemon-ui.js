@@ -731,7 +731,39 @@ export class SuperDaemonUI extends SimpleFilterMixin(I18NMixin(SimpleColors)) {
       caseSensitive,
       multiMatch,
     );
-    return this._groupTogether(list);
+    return this._groupTogether(
+      this.programName ? list : this._wholeWordsFirst(list, where, like),
+    );
+  }
+
+  /**
+   * Matching is by word start, so "logo" also matches "logout". Results
+   * where a typed word is a whole word of the option (a "logo" tag) go
+   * ahead of ones where it is only the start of a longer word; otherwise
+   * the order is kept (haxtheweb/issues#3436).
+   */
+  _wholeWordsFirst(list, where, like) {
+    const words = String(like || "")
+      .toLocaleLowerCase()
+      .split(" ")
+      .map((w) => w.trim())
+      .filter((w) => w !== "");
+    if (!Array.isArray(list) || list.length < 2 || words.length === 0) {
+      return list;
+    }
+    const score = (item) => {
+      const text = item && typeof item === "object" ? item[where] : item;
+      const tokens = new Set(
+        String(text || "")
+          .toLocaleLowerCase()
+          .split(/\s+/),
+      );
+      return words.filter((w) => tokens.has(w)).length;
+    };
+    return list
+      .map((item, at) => ({ item, at, score: score(item) }))
+      .sort((a, b) => b.score - a.score || a.at - b.at)
+      .map((entry) => entry.item);
   }
 
   _groupTogether(list) {

@@ -251,6 +251,36 @@ describe("insights-analyzer: alt text status", () => {
     });
   });
 
+  it("accepts an empty alt the author marked decorative", () => {
+    // haxtheweb/issues#3437: data-decorative-image says someone reviewed it
+    const dec = (alt, inLink) =>
+      altStatus(alt, { inLink, file: "a.png", decorative: true }, spec);
+    expect(spec.accessibility.alt.decorativeAttribute).to.equal(
+      "data-decorative-image",
+    );
+    expect([dec("", false).status, dec("", false).reason]).to.deep.equal([
+      "ok",
+      "decorative",
+    ]);
+    expect(dec(null, false).status).to.equal("ok");
+    // alt text on a decorative image: one of them is wrong
+    expect(dec("A cat", false).reason).to.equal("decorativeWithAlt");
+    expect(dec("A cat", false).status).to.equal("check");
+    // the image names its link, so decorative does not excuse it there
+    expect(dec("", true).status).to.equal("fix");
+    // unmarked empty alt is still a Check
+    expect(altStatus("", { inLink: false }, spec).status).to.equal("check");
+  });
+
+  it("reads the decorative flag from page HTML", () => {
+    const facts = pageFacts(
+      '<img src="a.png" alt="" data-decorative-image><img src="b.png" alt="">',
+      { id: "p", title: "P", slug: "p" },
+      spec,
+    );
+    expect(facts.images.map((i) => i.decorative)).to.deep.equal([true, false]);
+  });
+
   it("builds one review row per image with page, file and caption", () => {
     const a = results.accessibility;
     expect(a.altCounts).to.deep.equal({ all: 9, fix: 4, check: 4, ok: 1 });

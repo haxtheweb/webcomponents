@@ -327,6 +327,108 @@
           }
         }
       }
+    },
+    "indicator": {
+      "error": {
+        "fill": {
+          "$type": "color",
+          "$value": "{ddd.color.discoveryCoral}",
+          "$extensions": {
+            "org.haxtheweb.ddd": {
+              "cssVar": "--ddd-indicator-error"
+            }
+          }
+        },
+        "on": {
+          "$type": "color",
+          "$value": "{ddd.color.potentialMidnight}",
+          "$extensions": {
+            "org.haxtheweb.ddd": {
+              "cssVar": "--ddd-indicator-error-on"
+            }
+          }
+        }
+      },
+      "warning": {
+        "fill": {
+          "$type": "color",
+          "$value": "{ddd.color.keystoneYellow}",
+          "$extensions": {
+            "org.haxtheweb.ddd": {
+              "cssVar": "--ddd-indicator-warning"
+            }
+          }
+        }
+      },
+      "success": {
+        "fill": {
+          "$type": "color",
+          "$value": "{ddd.color.futureLime}",
+          "$extensions": {
+            "org.haxtheweb.ddd": {
+              "cssVar": "--ddd-indicator-success"
+            }
+          }
+        },
+        "on": {
+          "$type": "color",
+          "$value": "{ddd.color.potentialMidnight}",
+          "$extensions": {
+            "org.haxtheweb.ddd": {
+              "cssVar": "--ddd-indicator-success-on"
+            }
+          }
+        }
+      },
+      "info": {
+        "fill": {
+          "$type": "color",
+          "$value": "{ddd.color.skyBlue}",
+          "$extensions": {
+            "org.haxtheweb.ddd": {
+              "cssVar": "--ddd-indicator-info"
+            }
+          }
+        },
+        "on": {
+          "$type": "color",
+          "$value": "{ddd.color.potentialMidnight}",
+          "$extensions": {
+            "org.haxtheweb.ddd": {
+              "cssVar": "--ddd-indicator-info-on"
+            }
+          }
+        }
+      },
+      "neutral": {
+        "fill": {
+          "$type": "color",
+          "$value": "{ddd.color.limestoneGray}",
+          "$extensions": {
+            "org.haxtheweb.ddd": {
+              "cssVar": "--ddd-indicator-neutral"
+            }
+          }
+        },
+        "on": {
+          "$type": "color",
+          "$value": "{ddd.color.potentialMidnight}",
+          "$extensions": {
+            "org.haxtheweb.ddd": {
+              "cssVar": "--ddd-indicator-neutral-on"
+            }
+          }
+        }
+      },
+      "ring": {
+        "$type": "color",
+        "$value": "{ddd.color.potentialMidnight}",
+        "$extensions": {
+          "org.haxtheweb.ddd": {
+            "cssVar": "--ddd-indicator-ring"
+          }
+        }
+      }
     }
   },
   "simple-colors": {

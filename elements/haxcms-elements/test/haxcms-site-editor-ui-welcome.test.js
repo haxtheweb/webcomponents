@@ -1,0 +1,237 @@
+// The getting started welcome (haxtheweb/issues#3435): it opens on its own on
+// an author's first visit to a site only, and gets out of the way when a top
+// bar menu opens.
+import { fixture, expect, html, waitUntil } from "@open-wc/testing";
+import "../lib/core/haxcms-site-editor-ui.js";
+import { store } from "../lib/core/haxcms-site-store.js";
+import { UserScaffoldInstance } from "@haxtheweb/user-scaffold/user-scaffold.js";
+import { SuperDaemonInstance } from "@haxtheweb/super-daemon/super-daemon.js";
+import { HAXStore } from "@haxtheweb/hax-body/lib/hax-store.js";
+import { loadAuditRules } from "../lib/core/utils/haxcms-page-audit.js";
+
+describe("haxcms-site-editor-ui welcome", () => {
+  let element;
+  let saved;
+
+  beforeEach(async () => {
+    saved = {
+      jwt: store.jwt,
+      manifest: store.manifest,
+      userData: store.userData,
+      dismissed: UserScaffoldInstance.readMemory("hasSeenHaxWelcome"),
+    };
+    store.jwt = "welcome-test-jwt";
+    store.userData = { userName: "welcome-tester" };
+    UserScaffoldInstance.deleteMemory("hasSeenHaxWelcome", "long");
+    element = await fixture(
+      html`<haxcms-site-editor-ui></haxcms-site-editor-ui>`,
+    );
+    await element.updateComplete;
+  });
+
+  afterEach(() => {
+    SuperDaemonInstance.close();
+    UserScaffoldInstance.deleteMemory(element._welcomeSeenKey(), "long");
+    if (saved.dismissed) {
+      UserScaffoldInstance.writeMemory("hasSeenHaxWelcome", true, "long");
+    }
+    store.jwt = saved.jwt;
+    store.userData = saved.userData;
+  });
+
+  it("remembers the first visit per site and per author", () => {
+    const first = element._welcomeSeenKey();
+    expect(first).to.contain("welcome-tester");
+    expect(element._welcomeShouldAutoOpen(), "first visit").to.equal(true);
+    UserScaffoldInstance.writeMemory(first, true, "long");
+    expect(element._welcomeShouldAutoOpen(), "second visit").to.equal(false);
+    // another author on the same site still gets it once
+    store.userData = { userName: "someone-else" };
+    expect(element._welcomeSeenKey()).to.not.equal(first);
+    expect(element._welcomeShouldAutoOpen(), "other author").to.equal(true);
+  });
+
+  it("never opens on its own after Don't show this welcome again", () => {
+    UserScaffoldInstance.writeMemory("hasSeenHaxWelcome", true, "long");
+    expect(element._welcomeShouldAutoOpen()).to.equal(false);
+    UserScaffoldInstance.deleteMemory("hasSeenHaxWelcome", "long");
+  });
+
+  it("closes when the Site Settings menu or the user menu opens", async () => {
+    for (const menu of ["siteMenuOpen", "userMenuOpen"]) {
+      SuperDaemonInstance.opened = true;
+      await SuperDaemonInstance.runProgram(
+        "",
+        "CMS",
+        { operation: "welcome", searchOnShortcut: true },
+        async () => [],
+        "Show getting started tasks",
+      );
+      expect(element._welcomeShowing(), `${menu}: welcome showing`).to.equal(
+        true,
+      );
+      element[menu] = true;
+      await element.updateComplete;
+      await waitUntil(
+        () => !SuperDaemonInstance.opened,
+        `${menu} opening closes the welcome`,
+      );
+      element[menu] = false;
+      await element.updateComplete;
+    }
+  });
+
+  it("leaves Merlin alone when it shows something else", async () => {
+    SuperDaemonInstance.opened = true;
+    await SuperDaemonInstance.runProgram(
+      "",
+      "CMS",
+      { operation: "file-upload" },
+      async () => [],
+      "Upload",
+    );
+    element.siteMenuOpen = true;
+    await element.updateComplete;
+    expect(SuperDaemonInstance.opened).to.equal(true);
+    element.siteMenuOpen = false;
+  });
+
+  describe("page check chip (haxtheweb/issues#3437)", () => {
+    let savedPreview;
+    beforeEach(() => {
+      savedPreview = element.previewMode;
+      element.previewMode = false;
+    });
+    afterEach(() => {
+      element.previewMode = savedPreview;
+      element.auditStatus = "";
+      element.auditFindings = [];
+    });
+
+    it("checks the saved page while viewing", async () => {
+      await element._auditSaved(
+        '<h2>One</h2><h4>Skip</h4><img src="files/a.png">',
+      );
+      expect(element.auditStatus).to.equal("fix");
+      expect(element.auditFindings.map((f) => f.kind)).to.deep.equal([
+        "headingSkip",
+        "alt",
+      ]);
+      await element.updateComplete;
+      const button = element.shadowRoot.querySelector("#auditbutton");
+      expect(button.dataset.status).to.equal("fix");
+      // state is never color alone: the badge shape, the count and the
+      // label say it too (DDD indicator contract)
+      const status = button.querySelector(".audit-status .ddd-indicator");
+      expect(status.dataset.shape).to.equal("alert");
+      expect(status.dataset.tone).to.equal("error");
+      expect(button.hasAttribute("data-has-count")).to.equal(true);
+      expect(
+        button.querySelector(".audit-count text").textContent.trim(),
+      ).to.equal("2");
+      expect(button.getAttribute("aria-label")).to.equal(
+        "Page check: 2 to fix, 0 to check",
+      );
+    });
+
+    it("beats once when the page gets worse, and not when it gets better", async () => {
+      await element._auditSaved("<h2>Fine</h2><p>Text</p>");
+      await element._auditSaved('<h2>One</h2><img src="files/a.png">');
+      await element.updateComplete;
+      const badge = () =>
+        element.shadowRoot.querySelector(
+          "#auditbutton .audit-status .ddd-indicator",
+        );
+      expect(badge().classList.contains("ddd-motion-beat")).to.equal(true);
+      element.__auditBeat = false;
+      await element._auditSaved("<h2>Fine</h2><p>Text</p>");
+      await element.updateComplete;
+      expect(element.__auditBeat).to.equal(false);
+      expect(badge().dataset.shape).to.equal("check");
+    });
+
+    it("shows a working badge while the rules load", async () => {
+      element.auditStatus = "checking";
+      await element.updateComplete;
+      const button = element.shadowRoot.querySelector("#auditbutton");
+      expect(
+        button.querySelector(".audit-status .ddd-indicator").dataset.shape,
+      ).to.equal("arc");
+      expect(button.getAttribute("aria-label")).to.contain("checking");
+    });
+
+    it("is green with no findings", async () => {
+      await element._auditSaved("<h2>Fine</h2><p>Text</p>");
+      await element.updateComplete;
+      expect(element.auditStatus).to.equal("ok");
+      expect(
+        element.shadowRoot
+          .querySelector("#auditbutton")
+          .getAttribute("aria-label"),
+      ).to.equal("Page check: No known issues on this page");
+    });
+
+    it("lists each finding in its menu", async () => {
+      await element._auditSaved(
+        '<video-player source="files/a.mp4"></video-player>',
+      );
+      await element.updateComplete;
+      const labels = Array.from(
+        element.shadowRoot.querySelectorAll(
+          "#auditmenu app-hax-user-menu-button.audit-finding",
+        ),
+      ).map((b) => b.getAttribute("label"));
+      expect(labels).to.deep.equal([
+        "Media has no title",
+        "Video has no captions",
+      ]);
+    });
+
+    it("gives Configure fields live verdicts", async () => {
+      element._registerFieldFeedback(await loadAuditRules());
+      const img = document.createElement("img");
+      img.setAttribute("src", "files/a.png");
+      expect(HAXStore.fieldFeedback("alt", "a.png", img)).to.include({
+        status: "fix",
+        label: "Fix",
+      });
+      expect(HAXStore.fieldFeedback("alt", "A red barn", img).status).to.equal(
+        "ok",
+      );
+      const vp = document.createElement("video-player");
+      expect(HAXStore.fieldFeedback("mediaTitle", "", vp).status).to.equal(
+        "fix",
+      );
+      expect(HAXStore.fieldFeedback("mediaTitle", "Video", vp).status).to.equal(
+        "check",
+      );
+      // decorative: a switch under the verdict, stored on the image
+      const blank = document.createElement("img");
+      blank.setAttribute("src", "files/b.png");
+      blank.setAttribute("alt", "");
+      const verdict = HAXStore.fieldFeedback("alt", "", blank);
+      expect(verdict.status).to.equal("check");
+      expect(verdict.toggle.label).to.equal(
+        "Decorative image (no alt text needed)",
+      );
+      expect(verdict.toggle.checked).to.equal(false);
+      verdict.toggle.onChange(true);
+      expect(blank.hasAttribute("data-decorative-image")).to.equal(true);
+      expect(blank.getAttribute("alt")).to.equal("");
+      const marked = HAXStore.fieldFeedback("alt", "", blank);
+      expect(marked.status).to.equal("ok");
+      expect(marked.toggle.checked).to.equal(true);
+      marked.toggle.onChange(false);
+      expect(blank.hasAttribute("data-decorative-image")).to.equal(false);
+      // inside a link the image is the link's name: no switch
+      const link = document.createElement("a");
+      link.setAttribute("href", "/x");
+      link.appendChild(blank);
+      expect(HAXStore.fieldFeedback("alt", "", blank).toggle).to.equal(null);
+      // not an image: no verdict
+      expect(
+        HAXStore.fieldFeedback("alt", "x", document.createElement("p")),
+      ).to.equal(null);
+    });
+  });
+});

@@ -38,7 +38,6 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
       blankKit: "Blank Kit",
       blankKitDescription:
         "A theme and one blank Home page. Pick the theme next.",
-      createNewSiteEllipsis: "Create New Site...",
       quickCreateOptions: "Quick create options",
       filterAndSearchSiteTemplates: "Filter and search Kits",
       search: "Search",
@@ -54,6 +53,7 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
       returnTo: "Return to...",
       previouslyCreatedSites: "Previously created sites",
       createNewSite: "Create New Site",
+      browseAllStartingPoints: "All ways to start",
       optionsAvailable: "{count} options available",
       fromTemplate: "From a Kit",
       browseAllTemplates: "Browse all {count} Kits",
@@ -1333,7 +1333,7 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
     return html`
       <div class="contentSection">
         <section class="quick-create" aria-labelledby="quick-create-heading">
-          <h2 id="quick-create-heading">${this.t.createNewSiteEllipsis}</h2>
+          <h2 id="quick-create-heading">${this.t.createNewSite}</h2>
           <div
             class="quick-create-grid"
             role="list"
@@ -1533,7 +1533,9 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
             class="startNew"
             aria-labelledby="create-site-heading"
           >
-            <h2 id="create-site-heading">${this.t.createNewSite}</h2>
+            <!-- one "Create New Site" on the dashboard (haxtheweb/issues#3438):
+              the quick cards above carry it, this section lists the rest -->
+            <h2 id="create-site-heading">${this.t.browseAllStartingPoints}</h2>
             <div class="decorative-line"></div>
             <div id="template-count" class="visually-hidden">
               ${this.t.optionsAvailable.replace(
