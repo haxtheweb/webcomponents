@@ -80,7 +80,8 @@ jobs:
       - name: Build the CLI with haxcms-nodejs from main
         run: |
           set -euo pipefail
-          (cd _theme-shells/haxcms-nodejs && npm ci --ignore-scripts && npm run build)
+          # each repo's own lockfile: yarn for haxcms-nodejs, npm for the CLI
+          (cd _theme-shells/haxcms-nodejs && yarn install --frozen-lockfile --ignore-scripts && yarn run build)
           (cd _theme-shells/create && npm ci --ignore-scripts && npm run build)
           rm -rf _theme-shells/create/node_modules/@haxtheweb/haxcms-nodejs
           ln -s "$PWD/_theme-shells/haxcms-nodejs" _theme-shells/create/node_modules/@haxtheweb/haxcms-nodejs
