@@ -151,6 +151,24 @@
             },
             {
               "kind": "method",
+              "name": "haxchildContextTarget",
+              "parameters": [
+                {
+                  "name": "child",
+                  "type": {
+                    "text": "HTMLElement|null"
+                  }
+                }
+              ],
+              "description": "HAX asks what to put the block bar on when one of this gallery's\nimages is the active block: the images are drawn as tiles here and the\nmedia-image children stay hidden, so the bar and its operations (delete\none image, move it, duplicate it) sit on that image's tile. In edit\nmode the children show themselves. Called with null when the image\nstops being active.",
+              "return": {
+                "type": {
+                  "text": "HTMLElement|null"
+                }
+              }
+            },
+            {
+              "kind": "method",
               "name": "haxeditModeChanged",
               "parameters": [
                 {

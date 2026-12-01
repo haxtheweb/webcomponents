@@ -7284,6 +7284,12 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     this.__boundWindowDragOver = this.__windowDragOver.bind(this);
     this.__boundWindowDrop = this.__windowDrop.bind(this);
     this.__boundWindowDropCleanup = this.__windowDropCleanup.bind(this);
+    // the tray's Files view sends people to Files admin to manage files
+    this.__boundTrayFilesManage = () => this._openFilesAdmin();
+    globalThis.addEventListener(
+      "hax-tray-files-manage",
+      this.__boundTrayFilesManage,
+    );
     globalThis.addEventListener("dragenter", this.__boundWindowDragEnter);
     globalThis.addEventListener("dragleave", this.__boundWindowDragLeave);
     globalThis.addEventListener("dragover", this.__boundWindowDragOver);
@@ -7468,6 +7474,10 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     // Unregister keyboard shortcuts
     HAXCMSKeyboardShortcutsInstance.disable();
     globalThis.removeEventListener("resize", this.__boundSyncMerlinPopover);
+    globalThis.removeEventListener(
+      "hax-tray-files-manage",
+      this.__boundTrayFilesManage,
+    );
     if (SuperDaemonInstance && SuperDaemonInstance.style) {
       [
         ...Object.keys(HAX_UI_DARK_CHROME),

@@ -520,6 +520,7 @@
     {
       "details": {
         "title": "Local files",
+        "siteFiles": true,
         "icon": "perm-media",
         "color": "light-blue",
         "author": "HAXCMS",

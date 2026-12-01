@@ -32,6 +32,7 @@ import "@haxtheweb/simple-fields/lib/simple-fields-tab.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
 import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
 import "./hax-tray-upload.js";
+import "./hax-tray-files.js";
 import "./hax-app-search.js";
 import "./hax-gizmo-browser.js";
 import "./hax-gizmo-browser.js";
@@ -115,6 +116,7 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
       search: "Search",
       pages: "Pages",
       templates: "Templates",
+      files: "Files",
       width: "Width",
       content: "Content",
       linkHtmlContentDescription:
@@ -1428,30 +1430,42 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
   }
   get contentAddTemplate() {
     let hidden = this.trayDetail !== "content-add";
-    const hasTemplates =
+    const views = ["blocks"];
+    if (
       HAXStore.platformAllows("pageTemplates") ||
-      HAXStore.platformAllows("blockTemplates");
-    // without templates there is nothing to switch to
-    const view = hasTemplates ? this.addView : "blocks";
+      HAXStore.platformAllows("blockTemplates")
+    ) {
+      views.push("templates");
+    }
+    // Files: the site's own files, and the other media sources, when the
+    // app store has the site's file store (a HAXcms backend always does)
+    const hasFiles = (toJS(HAXStore.appList) || []).some((app) =>
+      HAXStore.isSiteFilesApp(app),
+    );
+    if (hasFiles) {
+      views.push("files");
+    }
+    const view = views.includes(this.addView) ? this.addView : "blocks";
+    const labels = {
+      blocks: this.t.blocks,
+      templates: this.t.templates,
+      files: this.t.files,
+    };
     return html`<div class="block-add-wrapper">
       ${
-        hasTemplates
+        views.length > 1
           ? html`<div class="add-switch ${view}" ?hidden="${hidden}">
               <div class="add-switch-group" role="group">
-                <button
-                  type="button"
-                  aria-pressed="${view === "blocks" ? "true" : "false"}"
-                  @click="${() => (this.addView = "blocks")}"
-                >
-                  ${this.t.blocks}
-                </button>
-                <button
-                  type="button"
-                  aria-pressed="${view === "templates" ? "true" : "false"}"
-                  @click="${() => (this.addView = "templates")}"
-                >
-                  ${this.t.templates}
-                </button>
+                ${views.map(
+                  (key) =>
+                    html`<button
+                      type="button"
+                      aria-pressed="${view === key ? "true" : "false"}"
+                      @click="${() => (this.addView = key)}"
+                    >
+                      ${labels[key]}
+                    </button>`,
+                )}
               </div>
             </div>`
           : ""
@@ -1486,6 +1500,17 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
           show-sources
         ></hax-tray-upload>
       </hax-gizmo-browser>
+      ${
+        hasFiles
+          ? html`<hax-tray-files ?hidden="${hidden || view !== "files"}">
+              <hax-tray-upload
+                slot="after-filter"
+                ?hidden="${hidden || !HAXStore.platformAllows("uploadMedia")}"
+                show-sources
+              ></hax-tray-upload>
+            </hax-tray-files>`
+          : ""
+      }
       <hax-app-search ?hidden="${hidden}" id="haxappsearch"></hax-app-search>
     </div>`;
   }
@@ -1774,6 +1799,21 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
   /**
    * LitElement ready life cycle
    */
+  connectedCallback() {
+    super.connectedCallback();
+    // the Files view shows once the app store brings the site's file store
+    this.__appListDisposer = autorun(() => {
+      toJS(HAXStore.appList);
+      Promise.resolve().then(() => this.requestUpdate());
+    });
+  }
+  disconnectedCallback() {
+    if (this.__appListDisposer) {
+      this.__appListDisposer();
+      this.__appListDisposer = null;
+    }
+    super.disconnectedCallback();
+  }
   firstUpdated(changedProperties) {
     if (super.firstUpdated) {
       super.firstUpdated(changedProperties);

@@ -624,6 +624,35 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
             transform 160ms var(--hax-ui-easing-move),
             opacity 120ms ease-out;
         }
+        /* an image dragged over another image: letting go makes a gallery */
+        #motion > .gallery-target {
+          z-index: 3;
+          display: flex;
+          align-items: flex-start;
+          justify-content: center;
+          border: 2px solid var(--hax-ui-drop);
+          background-color: color-mix(
+            in srgb,
+            var(--hax-ui-drop) 14%,
+            transparent
+          );
+        }
+        #motion > .gallery-target > span {
+          display: inline-flex;
+          align-items: center;
+          gap: var(--hax-ui-gap, 4px);
+          padding: var(--hax-ui-gap-md, 8px) var(--hax-ui-gap-lg, 12px);
+          border: 2px solid var(--hax-ui-drop);
+          border-radius: var(--hax-ui-radius, 4px);
+          background-color: var(--hax-ui-surface);
+          color: var(--hax-ui-text);
+          font-family: var(--hax-ui-admin-font-family);
+          font-size: var(--hax-ui-admin-font-size);
+          font-weight: var(--ddd-font-weight-bold, 700);
+          box-shadow: var(--hax-ui-shadow-popover);
+          --simple-icon-width: 20px;
+          --simple-icon-height: 20px;
+        }
         #motion > .drop-line::before,
         #motion > .drop-line::after {
           content: "";
@@ -1314,6 +1343,7 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
       cantBeTransformed: "Sorry, this can not be transformed!",
       typeForQuickActions: "Type '/' for quick actions",
       addBlockHere: "Add a block here (/)",
+      makeAGallery: "Make a gallery",
       leaveEditingHint:
         "Editing. Tab indents text. To leave the editing area, press Escape, then Tab.",
     };
@@ -1639,7 +1669,7 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
             ? globalThis.document.body
             : this.viewSourceToggle
               ? this.activeNode.parentNode
-              : this.activeNode
+              : this._contextTarget(this.activeNode)
         }"
         .trayStatus="${this.trayStatus}"
         ?hidden="${!this.activeNode || !this.editMode}"
@@ -1915,11 +1945,35 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
    * a box drawn over a block in the motion layer, in this element's
    * coordinates, so nothing is written into the content itself
    */
+  /**
+   * what the block bar and motion boxes sit on for a block: the block
+   * itself, unless its parent draws it somewhere else. A parent that only
+   * renders copies of its children (an image-gallery shows its images as
+   * tiles and keeps the media-image children hidden) offers the
+   * childContextTarget hook, which returns what it drew for that child, or
+   * nothing; it is called with null when its child stops being active.
+   */
+  _contextTarget(node) {
+    const parent = node && node.parentNode;
+    let target = null;
+    if (parent && HAXStore.testHook(parent, "childContextTarget")) {
+      target = parent[parent.haxHooks().childContextTarget](node);
+    }
+    const host = target ? parent : null;
+    if (this.__contextTargetHost && this.__contextTargetHost !== host) {
+      const old = this.__contextTargetHost;
+      if (HAXStore.testHook(old, "childContextTarget")) {
+        old[old.haxHooks().childContextTarget](null);
+      }
+    }
+    this.__contextTargetHost = host;
+    return target || node;
+  }
   _motionBox(node, cls) {
     const layer = this.shadowRoot && this.shadowRoot.querySelector("#motion");
     if (!layer || !node || !node.getBoundingClientRect) return null;
     const host = this.getBoundingClientRect(),
-      r = node.getBoundingClientRect(),
+      r = this._contextTarget(node).getBoundingClientRect(),
       box = globalThis.document.createElement("div");
     box.className = cls;
     box.style.left = `${r.left - host.left - 6}px`;
@@ -2430,6 +2484,144 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
       }, 140);
     }
     this._dragPlaceLine(zone, to);
+    this._dragGalleryTarget(zone);
+  }
+  /**
+   * an image dragged over the middle half of another image (not one in a
+   * gallery: dropping there is already a move into it) targets that image:
+   * letting go makes a gallery of the two. Over a target the blocks hold
+   * still so it stays under the pointer, the line hides and the dragged
+   * image shrinks onto it; near an image's top or bottom edge it is a move.
+   */
+  _dragGalleryTarget(zone) {
+    const d = this._blockDrag;
+    if (!d) return;
+    let target = null;
+    if (this._isLooseImage(d.node)) {
+      zone.items.forEach((el) => {
+        if (target || !this._isLooseImage(el)) return;
+        const r = el.getBoundingClientRect();
+        if (
+          d.x >= r.left &&
+          d.x <= r.right &&
+          d.y >= r.top + r.height * 0.25 &&
+          d.y <= r.top + r.height * 0.75
+        ) {
+          target = el;
+        }
+      });
+    }
+    if (target) clearTimeout(d.roomTimer);
+    if (target !== d.galleryTarget) {
+      if (d.galleryBox) d.galleryBox.remove();
+      d.galleryBox = null;
+      d.galleryTarget = target;
+      if (target) {
+        d.galleryBox = this._motionBox(target, "gallery-target");
+        if (d.galleryBox) {
+          const label = globalThis.document.createElement("span");
+          const icon = globalThis.document.createElement("simple-icon-lite");
+          icon.setAttribute("icon", "image:photo-library");
+          icon.setAttribute("aria-hidden", "true");
+          label.appendChild(icon);
+          label.appendChild(
+            globalThis.document.createTextNode(this.t.makeAGallery),
+          );
+          d.galleryBox.appendChild(label);
+        }
+      }
+    }
+    if (d.galleryBox && target) {
+      // the box sits on the target where it shows now; the label rides
+      // just above the pointer
+      const host = this.getBoundingClientRect(),
+        r = target.getBoundingClientRect();
+      d.galleryBox.style.left = `${r.left - host.left - 6}px`;
+      d.galleryBox.style.top = `${r.top - host.top - 6}px`;
+      d.galleryBox.style.height = `${r.height + 12}px`;
+      const label = d.galleryBox.firstElementChild;
+      if (label) {
+        const top = Math.max(8, Math.min(r.height - 56, d.y - r.top - 64));
+        label.style.marginTop = `${Math.round(top)}px`;
+      }
+    }
+    if (d.lift && d.lift.effect && d.lift.effect.setKeyframes) {
+      const frame = this._liftFrame(d.dy);
+      if (target) {
+        frame.transform = `translate3d(0, ${d.dy}px, 0) scale(0.35)`;
+        frame.transformOrigin = "50% 0";
+        frame.opacity = 0.9;
+        frame.zIndex = 4;
+      }
+      d.lift.effect.setKeyframes([frame]);
+    }
+    if (d.line) d.line.style.opacity = target ? "0" : "";
+    if (d.hole && target) d.hole.style.opacity = "0";
+  }
+  /** an image block that is not in a gallery */
+  _isLooseImage(el) {
+    return (
+      !!el &&
+      el.tagName !== "IMAGE-GALLERY" &&
+      HAXStore._isImageElement(el) &&
+      !(el.parentNode && el.parentNode.tagName === "IMAGE-GALLERY")
+    );
+  }
+  /**
+   * wrap images in a new image-gallery where the first of them is (its
+   * column too, in a grid); the gallery becomes the active block unless
+   * focus names another
+   */
+  async haxMakeImageGallery(images, focus) {
+    const list = (images || []).filter((el) => el && el.parentNode);
+    if (!list.length) return null;
+    const first = list[0];
+    const gallery = globalThis.document.createElement("image-gallery");
+    if (first.getAttribute("slot")) {
+      gallery.setAttribute("slot", first.getAttribute("slot"));
+    }
+    first.parentNode.insertBefore(gallery, first);
+    list.forEach((img) => {
+      img.removeAttribute("slot");
+      gallery.appendChild(img);
+    });
+    await this.__applyNodeEditableStateWhenReady(gallery, this.editMode);
+    // its images are editable right away, without selecting it first
+    await HAXStore.runHook(gallery, "editModeChanged", [this.editMode]);
+    const active = focus || gallery;
+    HAXStore.activeNode = active;
+    this._motionLand(gallery);
+    this.scrollHere(gallery);
+    this.positionContextMenus(active);
+    return gallery;
+  }
+  /**
+   * put a gallery's images back on the page as blocks, in order, where the
+   * gallery was (its column too, in a grid); the first becomes active
+   */
+  async haxSplitImageGallery(gallery) {
+    if (!gallery || !gallery.parentNode) return [];
+    const parent = gallery.parentNode,
+      slot = gallery.getAttribute("slot");
+    const images = [...gallery.children];
+    images.forEach((img) => {
+      if (slot) {
+        img.setAttribute("slot", slot);
+      } else {
+        img.removeAttribute("slot");
+      }
+      parent.insertBefore(img, gallery);
+    });
+    gallery.remove();
+    for (const img of images) {
+      await this.__applyNodeEditableStateWhenReady(img, this.editMode);
+    }
+    if (images.length) {
+      HAXStore.activeNode = images[0];
+      images.forEach((img) => this._motionLand(img));
+      this.positionContextMenus(images[0]);
+    }
+    return images;
   }
   /**
    * the drop line sits in the gap the block would land in (or at the top of
@@ -2566,6 +2758,13 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
     if (!d.moved) return;
     if (d.line) d.line.remove();
     if (d.hole) d.hole.remove();
+    if (d.galleryBox) d.galleryBox.remove();
+    // let go over an image: land right after it, then wrap the two
+    const galleryTarget = d.cancel ? null : d.galleryTarget;
+    if (galleryTarget) {
+      d.zone = d.zones.find((z) => z.items.includes(galleryTarget)) || d.zone;
+      d.to = d.zone.items.indexOf(galleryTarget) + 1;
+    }
     const node = d.node,
       zone = d.zone || d.zones[0],
       to = typeof d.to === "number" ? d.to : -1;
@@ -2615,6 +2814,9 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
     this.shadowRoot.querySelector("#topcontext").style.opacity = "";
     HAXStore.activeNode = node;
     this.positionContextMenus(node);
+    if (galleryTarget && node.parentNode) {
+      this.haxMakeImageGallery([galleryTarget, node]);
+    }
   }
   /**
    * set a grid-plate layout for the active block: change the layout of the
@@ -4954,6 +5156,11 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
             }, 250);
           }
         }
+        // the block may be drawn somewhere else now (an image moved within
+        // a gallery is drawn by another tile)
+        if (!this.viewSourceToggle && node === this.activeNode) {
+          this.contextMenus.parent.target = this._contextTarget(node);
+        }
         this.contextMenus.parent.setPosition();
       }, 50);
     }
@@ -6078,6 +6285,26 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
           this.haxSetGridLayout(this.activeNode, detail.value);
         }
         break;
+      case "hax-make-gallery":
+        if (this._isLooseImage(this.activeNode)) {
+          this.haxMakeImageGallery([this.activeNode]);
+        }
+        break;
+      case "hax-split-gallery": {
+        const node = this.activeNode;
+        const gallery =
+          node && node.tagName === "IMAGE-GALLERY"
+            ? node
+            : node &&
+                node.parentNode &&
+                node.parentNode.tagName === "IMAGE-GALLERY"
+              ? node.parentNode
+              : null;
+        if (gallery) {
+          this.haxSplitImageGallery(gallery);
+        }
+        break;
+      }
       case "hax-text-align":
         if (this.activeNode && this.activeNode.setAttribute) {
           if (detail.value) {
@@ -8057,39 +8284,9 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
                   this.__manageFakeEndCap(false);
                   return;
                 }
-                const gallery =
-                  globalThis.document.createElement("image-gallery");
-                gallery.mode = "masonry";
-                if (local.getAttribute("slot")) {
-                  gallery.setAttribute("slot", local.getAttribute("slot"));
-                } else if (eventPath[0].classList.contains("column")) {
-                  gallery.setAttribute(
-                    "slot",
-                    eventPath[0].getAttribute("id").replace("col", "col-"),
-                  );
-                } else {
-                  gallery.removeAttribute("slot");
-                }
-                const parent = local.parentNode;
-                const nextSibling = local.nextElementSibling;
-                gallery.appendChild(local);
-                if (nextSibling && nextSibling.parentNode === parent) {
-                  parent.insertBefore(gallery, nextSibling);
-                } else {
-                  parent.appendChild(gallery);
-                }
-                gallery.appendChild(target);
-                HAXStore.activeNode = gallery;
-                this.dispatchEvent(
-                  new CustomEvent("hax-drop-focus-event", {
-                    bubbles: true,
-                    cancelable: true,
-                    composed: true,
-                    detail: gallery,
-                  }),
-                );
-                this.scrollHere(gallery);
-                this.positionContextMenus();
+                // the image already on the page first, then the dropped one
+                local.parentNode.insertBefore(target, local.nextSibling);
+                this.haxMakeImageGallery([local, target]);
                 e.preventDefault();
                 e.stopPropagation();
                 HAXStore.__dragTarget = null;

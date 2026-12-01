@@ -250,8 +250,24 @@ describe("image-gallery behavior gaps", () => {
   it("haxHooks maps its lifecycle hooks", async () => {
     const el = await ready();
     const hooks = el.haxHooks();
-    expect(Object.keys(hooks).length).to.equal(4);
+    expect(Object.keys(hooks).length).to.equal(5);
     expect(hooks.inlineContextMenu).to.equal("haxinlineContextMenu");
+    expect(hooks.childContextTarget).to.equal("haxchildContextTarget");
+  });
+
+  it("puts HAX's block bar on the tile of the image being edited", async () => {
+    const el = await ready();
+    const child = el.images[1].element;
+    const tile = el.haxchildContextTarget(child);
+    expect(tile.getAttribute("data-index")).to.equal("1");
+    expect(tile.hasAttribute("data-hax-child-active")).to.equal(true);
+    // cleared when the image stops being active
+    expect(el.haxchildContextTarget(null)).to.equal(null);
+    expect(tile.hasAttribute("data-hax-child-active")).to.equal(false);
+    // in edit mode the images show themselves
+    el.edit = true;
+    await el.updateComplete;
+    expect(el.haxchildContextTarget(child)).to.equal(null);
   });
 
   it("exposes haxProperties as a file reference", () => {
