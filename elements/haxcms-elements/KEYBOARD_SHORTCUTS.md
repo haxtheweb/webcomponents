@@ -65,27 +65,33 @@ options all share a single descriptor shape and source of truth.
 
 ### Numbered Shortcuts
 
-The numbers follow the top bar from left to right, in both modes. Ctrl+Shift+1
-is always your user menu (the first thing on the bar); the rest are what sits
-after it in that mode.
+One chord means one thing. Edit mode and view mode never share a chord, so a
+chord learned in one mode does nothing surprising in the other
+(haxtheweb/issues#3435). A chord that belongs to the other mode does nothing.
+The map lives in `CMS_CHORDS` in `lib/core/haxcms-site-editor-ui.js`; the top
+bar labels and the bindings both read from it.
 
-| Shortcut | View mode | Edit mode |
-|----------|-----------|-----------|
-| `Ctrl+Shift+1` | User menu | User menu |
-| `Ctrl+Shift+2` | Site settings quick links (first link focused) | View source |
-| `Ctrl+Shift+3` | Add page | Page structure |
-| `Ctrl+Shift+4` | Edit page | Blocks browser |
-| `Ctrl+Shift+5` | Page actions menu | Configure panel |
-| `Ctrl+Shift+6` | Site outline actions menu | (none) |
+| Shortcut | Mode | Action |
+|----------|------|--------|
+| `Ctrl+Shift+1` | Both | User menu |
+| `Ctrl+Shift+2` | Edit | View source |
+| `Ctrl+Shift+3` | Edit | Page structure |
+| `Ctrl+Shift+4` | Edit | Blocks browser |
+| `Ctrl+Shift+5` | Edit | Configure panel |
+| `Ctrl+Shift+6` | View | Site outline actions menu |
+| `Ctrl+Shift+7` | View | Site Settings quick links (first link focused) |
+| `Ctrl+Shift+8` | Both | Preview as a visitor |
+| `Ctrl+Shift+9` | View | Add page |
+| `Ctrl+Shift+0` | View | Page actions menu |
 
-The outline designer is the Structure link in the site settings quick links
-(Ctrl+Shift+2, then Structure).
+Structure (the outline designer) is a link in the Site Settings quick links
+(Ctrl+Shift+7, then Structure).
 
 ### Letter Shortcuts
 
 | Shortcut | Action | Context | Description |
 |----------|--------|---------|-------------|
-| `Ctrl+Shift+E` | Enter edit mode | View Mode | Enter edit mode for the current page (same as Ctrl+Shift+4) |
+| `Ctrl+Shift+E` | Enter edit mode | View Mode | Enter edit mode for the current page |
 | `Ctrl+Shift+S` | Save page | Edit Mode | Save page content and exit edit mode |
 | `Ctrl+Shift+/` | Cancel editing | Edit Mode | Leave edit mode without saving |
 | `Ctrl+Shift+'` | Text / tray | Edit Mode | Jump between text editing and the tray |

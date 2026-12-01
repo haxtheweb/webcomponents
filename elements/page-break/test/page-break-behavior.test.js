@@ -498,7 +498,7 @@ describe("page-break rendering", () => {
     });
     KeyboardShortcutManagerInstance.register({
       id: "cms-page-actions",
-      key: "5",
+      key: "0",
       ctrl: true,
       shift: true,
       callback: noop,
@@ -512,7 +512,7 @@ describe("page-break rendering", () => {
       await el.updateComplete;
       const btn = el.shadowRoot.querySelector("#pageactionsbtn");
       expect(btn.getAttribute("label")).to.equal(
-        "Page Actions \u2022 Ctrl\u21e75",
+        "Page Actions \u2022 Ctrl\u21e70",
       );
       const edit = el.shadowRoot.querySelector("#menu simple-toolbar-button");
       expect(edit.getAttribute("label")).to.equal("Edit page");

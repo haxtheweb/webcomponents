@@ -1,5 +1,8 @@
 import { expect } from "@open-wc/testing";
-import { buildPageContentHTML } from "../lib/core/utils/page-content-html.js";
+import {
+  buildPageContentHTML,
+  ensureItemPageBreak,
+} from "../lib/core/utils/page-content-html.js";
 
 // Counts constructions of a custom element, so we can tell whether building
 // the page HTML instantiates anything in the live document.
@@ -282,5 +285,63 @@ describe("haxcms-site-builder _updateActiveItemContent", () => {
     expect(h3.id).to.equal("r-1");
     expect(h4.id).to.equal("keep");
     expect(captured).to.contain("<page-content-probe></page-content-probe>");
+  });
+});
+
+// haxtheweb/issues#3437: a body replaced without its page-break (an import,
+// a paste, an agent) still saves the page's own title, slug and status
+describe("ensureItemPageBreak", () => {
+  const titleOf = (html) => {
+    const div = document.createElement("div");
+    div.innerHTML = html;
+    const pb = div.querySelector("page-break");
+    return pb ? pb.getAttribute("title") : null;
+  };
+
+  it("puts the item's page-break back on a body without one", () => {
+    const out = ensureItemPageBreak(
+      "<p>replaced body</p>",
+      item({ published: false }, { title: "Typed in Merlin" }),
+    );
+    expect(out.indexOf("<page-break")).to.equal(0);
+    expect(titleOf(out)).to.equal("Typed in Merlin");
+    expect(out).to.contain('item-id="item-1"');
+    expect(out).to.contain('slug="lesson-1"');
+    // unpublished stays unpublished
+    expect(out).to.not.contain(" published");
+    expect(out).to.contain("<p>replaced body</p>");
+  });
+
+  it("leaves a body with a complete page-break exactly as it was", () => {
+    const body =
+      '<page-break title="Lesson 1" item-id="item-1" slug="lesson-1"></page-break>\n<p>x &amp; y</p>';
+    expect(ensureItemPageBreak(body, item())).to.equal(body);
+  });
+
+  it("fills a missing title and slug on this item's page-break, nothing else", () => {
+    const body =
+      '<page-break item-id="item-1" data-note="a > b"></page-break><p>keep</p>';
+    const out = ensureItemPageBreak(
+      body,
+      item({}, { title: 'Say "hi" <now>' }),
+    );
+    expect(titleOf(out)).to.equal('Say "hi" <now>');
+    expect(out).to.contain('slug="lesson-1"');
+    expect(out).to.contain('data-note="a > b"');
+    expect(out.endsWith("<p>keep</p>")).to.equal(true);
+  });
+
+  it("does not touch another page's break", () => {
+    const body = '<page-break item-id="other"></page-break><p>x</p>';
+    expect(ensureItemPageBreak(body, item())).to.equal(body);
+  });
+
+  it("keeps an explicitly blank title: the author cleared it", () => {
+    const body = '<page-break item-id="item-1" title="" slug="s"></page-break>';
+    expect(ensureItemPageBreak(body, item())).to.equal(body);
+  });
+
+  it("does nothing without an item", () => {
+    expect(ensureItemPageBreak("<p>x</p>", null)).to.equal("<p>x</p>");
   });
 });

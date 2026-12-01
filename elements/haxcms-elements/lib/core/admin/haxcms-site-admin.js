@@ -138,7 +138,7 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
       structureDescription: "Add, reorder and nest pages",
       content: "Content",
       contentDescription: "Search, filter and replace across pages",
-      reports: "Dashboard",
+      reports: "Site dashboard",
       reportsDescription: "How this site is doing and what to fix next",
       about: "About",
       aboutDescription: "Help, shortcuts and API links",
@@ -193,7 +193,7 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
       reportsAccessibility: "Accessibility",
       reportsAccessibilityDescription:
         "Image alt text, headings, captions and contrast.",
-      reportsContent: "Content",
+      reportsContent: "Content health",
       reportsContentDescription:
         "Length, structure and readability of every page.",
       reportsLinks: "Links",

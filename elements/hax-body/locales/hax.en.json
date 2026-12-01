@@ -4,7 +4,7 @@
   "serverStorageLocationCantHandle": "Server storage location can't handle",
   "fileUploadsMustHaveAFileExtension": "File uploads must have a file extension",
   "uploads": "uploads",
-  "dropMediaHereOr": "Drop media here or",
+  "dropMediaHereOr": "Drop media here or choose:",
   "selectMedia": "Select media",
   "upload": "Upload",
   "takePhoto": "Take photo",

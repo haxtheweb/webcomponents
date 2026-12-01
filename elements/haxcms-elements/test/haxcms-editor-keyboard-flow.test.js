@@ -8,7 +8,7 @@ import { fixture, expect, html } from "@open-wc/testing";
 import { store } from "../lib/core/haxcms-site-store.js";
 import { HAXStore } from "@haxtheweb/hax-body/lib/hax-store.js";
 import "@haxtheweb/hax-body/lib/hax-tray.js";
-import "../lib/core/haxcms-site-editor-ui.js";
+import { CMS_CHORDS } from "../lib/core/haxcms-site-editor-ui.js";
 import { HAXCMSKeyboardShortcutsInstance } from "../lib/core/utils/HAXCMSKeyboardShortcuts.js";
 import { KeyboardShortcutManagerInstance } from "@haxtheweb/utils/utils.js";
 import { SuperDaemonInstance } from "@haxtheweb/super-daemon/super-daemon.js";
@@ -171,6 +171,49 @@ describe("keyboard flow: HAXcms editor top bar + hax-tray panels", function () {
         `${combo} collides with Merlin's ${SuperDaemonInstance.key1}+Shift`,
       ).to.equal(false);
     });
+  });
+
+  it("a chord means one thing: no chord is used by both edit and view mode", () => {
+    // haxtheweb/issues#3435: Ctrl+Shift+3 used to be Add page while viewing
+    // and Structure while editing. Every binding now names one mode (or
+    // both, for the same action), and the two modes never share a chord.
+    const bindings = registered.filter(
+      (d) => (d.type || "binding") === "binding",
+    );
+    const modes = new Map();
+    bindings.forEach((d) => {
+      const combo = bindingKey(d);
+      expect(
+        ["edit", "view", "global"].includes(d.context),
+        `${combo} names its mode`,
+      ).to.equal(true);
+      const seen = modes.get(combo) || new Set();
+      seen.add(d.context);
+      modes.set(combo, seen);
+    });
+    modes.forEach((seen, combo) => {
+      expect(
+        seen.has("edit") && seen.has("view"),
+        `${combo} means different things in edit and view mode`,
+      ).to.equal(false);
+    });
+    const chords = Object.values(CMS_CHORDS);
+    expect(new Set(chords).size, "CMS_CHORDS has no repeats").to.equal(
+      chords.length,
+    );
+  });
+
+  it("view mode chords do nothing while editing", async () => {
+    const siteMenuBefore = ui.siteMenuOpen;
+    const detailBefore = tray.trayDetail;
+    const collapsedBefore = tray.collapsed;
+    for (const name of ["siteSettings", "addPage", "pageActions"]) {
+      await press(`Control+Shift+Digit${CMS_CHORDS[name]}`, 150);
+    }
+    expect(ui.editMode, "still editing").to.equal(true);
+    expect(ui.siteMenuOpen, "site menu did not open").to.equal(siteMenuBefore);
+    expect(tray.trayDetail, "tray panel unchanged").to.equal(detailBefore);
+    expect(tray.collapsed, "tray unchanged").to.equal(collapsedBefore);
   });
 
   it("every Ctrl+Shift shortcut shown in the top bar is a registered binding", () => {
