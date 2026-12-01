@@ -292,7 +292,6 @@
   "elements/simple-autocomplete/test/simple-autocomplete-text-trigger.test.js": 1,
   "elements/simple-autocomplete/test/simple-autocomplete.test.js": 1,
   "elements/simple-blog/test/simple-blog-suite.test.js": 1,
-  "elements/simple-datetime/test/simple-datetime.test.js": 1,
   "elements/simple-fields/test/simple-context-menu-design.test.js": 6,
   "elements/simple-fields/test/simple-fields-array.test.js": 2,
   "elements/simple-fields/test/simple-fields-combo.test.js": 1,

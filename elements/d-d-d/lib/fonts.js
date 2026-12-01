@@ -128,6 +128,40 @@ export function resolveFontURLs(fonts) {
 }
 
 /**
+ * Whether the page declares faces for a font family itself: a page the
+ * server drew (haxtheweb/issues#3431) declares the fonts its first paint
+ * uses in its head (style[data-haxcms-ssr]), and that style stays.
+ * Declaring the family again from a stylesheet adds faces the browser has
+ * to load, and it drew the text in a fallback font until they were in,
+ * which moved the page.
+ * @param {String} family a family name (a URL is never declared)
+ * @param {Document} [doc] defaults to the global document
+ * @returns {Boolean}
+ */
+export function fontFamilyDeclared(family, doc) {
+  const target = doc || globalThis.document;
+  if (!target || typeof family !== "string" || family.indexOf("/") !== -1) {
+    return false;
+  }
+  const wanted = family.trim().toLowerCase();
+  if (!wanted || typeof target.querySelectorAll !== "function") {
+    return false;
+  }
+  const faceFamily = /@font-face\s*\{[^}]*?font-family\s*:\s*["']?([^"';}]+)/gi;
+  for (const style of target.querySelectorAll("style[data-haxcms-ssr]")) {
+    const text = style.textContent || "";
+    let found;
+    faceFamily.lastIndex = 0;
+    while ((found = faceFamily.exec(text)) !== null) {
+      if (found[1].trim().toLowerCase() === wanted) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+/**
  * Load a font family's stylesheet into a document once (font faces must be
  * declared in the document for shadow roots to use them).
  * @param {String} family a Google Fonts family name

@@ -16,15 +16,30 @@ describe("simple-datetime test", () => {
 });
 
 describe("simple-datetime behavior", () => {
-  /**
-   * Lit schedules a second update because updated() sets this.date,
-   * so settle across a couple of cycles before asserting rendered output
-   */
+  // the date is worked out in willUpdate, so one update has it
   async function settle(el) {
     await el.updateComplete;
-    await new Promise((resolve) => setTimeout(resolve, 0));
-    await el.updateComplete;
   }
+
+  it("has the date in its first render (as a server render does)", async () => {
+    const el = document.createElement("simple-datetime");
+    el.setAttribute("unix", "");
+    el.timestamp = 445939200;
+    let renders = 0;
+    const render = el.render.bind(el);
+    el.render = () => {
+      renders++;
+      return render();
+    };
+    document.body.appendChild(el);
+    await el.updateComplete;
+    const expected = new Date(445939200 * 1000).format("M jS, Y");
+    expect(renders).to.equal(1);
+    expect(el.shadowRoot.querySelector("time").textContent.trim()).to.equal(
+      expected,
+    );
+    el.remove();
+  });
 
   it("renders a time element bound to the computed date", async () => {
     const el = await fixture(

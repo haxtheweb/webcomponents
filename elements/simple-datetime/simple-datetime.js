@@ -74,17 +74,24 @@ class SimpleDatetime extends LitElement {
     };
   }
   /**
-   * LitElement life cycle - property changed callback
+   * LitElement life cycle: the date is worked out before the render that
+   * shows it, so the first render (on the server too) has it, with no second
+   * update to fill it in
    */
-  updated(changedProperties) {
-    changedProperties.forEach((oldValue, propName) => {
-      if (["timestamp", "format", "unix"].includes(propName)) {
-        // without a timestamp there is nothing to format yet
-        if (this.timestamp !== undefined && this.timestamp !== null) {
-          this.date = this.formatDate(this.timestamp, this.format, this.unix);
-        }
-      }
-    });
+  willUpdate(changedProperties) {
+    if (super.willUpdate) {
+      super.willUpdate(changedProperties);
+    }
+    if (
+      ["timestamp", "format", "unix"].some((name) =>
+        changedProperties.has(name),
+      ) &&
+      // without a timestamp there is nothing to format yet
+      this.timestamp !== undefined &&
+      this.timestamp !== null
+    ) {
+      this.date = this.formatDate(this.timestamp, this.format, this.unix);
+    }
   }
   /**
    * Figure out the date
