@@ -98,24 +98,14 @@ class SimpleFieldsArrayItem extends I18NMixin(
           flex: 1 1 auto;
           min-width: 0;
           margin: 0;
-          margin-inline-end: calc(
-            0 - var(--simple-fields-margin-small, 8px) / 2
-          );
-          margin-inline-start: calc(
-            50px + var(--simple-fields-margin-small, 8px) / 2
-          );
-          max-width: calc(
-            100% - 72px - 2 * var(--simple-fields-margin-small, 8px) / 2
-          );
         }
-        :host([hide-reorder]) #preview {
-          margin: 0 4px;
-          max-width: unset;
-        }
+        /* reorder handle, preview, then the expand toggle: one row, in
+           flow, so the handle never sits on top of the first field */
         #heading {
           display: flex;
           justify-content: space-between;
-          align-items: flex-start;
+          align-items: center;
+          gap: calc(var(--simple-fields-margin-small, 8px) / 2);
         }
         #content {
           overflow: hidden;
@@ -149,9 +139,7 @@ class SimpleFieldsArrayItem extends I18NMixin(
           margin-inline-start: calc(var(--simple-fields-margin-small, 8px) / 2);
         }
         #drag-handle {
-          position: absolute;
-          inset-inline-start: 2px;
-          top: 2px;
+          flex: 0 0 auto;
           --simple-toolbar-button-white-space: normal !important;
           /* the Up / Down menu: a surface that follows the color scheme,
              so its labels (inherited text colour) stay readable */
@@ -164,9 +152,16 @@ class SimpleFieldsArrayItem extends I18NMixin(
             var(--ddd-theme-default-slateGray, #314d64)
           );
         }
-        :host([aria-expanded="true"]) #drag-handle {
-          top: var(--simple-fields-margin, 16px);
-          inset-inline-start: var(--simple-fields-margin-small, 8px);
+        /* Up / Down: a menu as wide as its labels, whatever size the
+           handle's own button is set to */
+        #drag-handle::part(menu) {
+          width: max-content;
+          min-width: 6em;
+        }
+        #drag-handle simple-toolbar-button {
+          --simple-toolbar-button-width: auto;
+          --simple-toolbar-button-min-width: 100%;
+          width: 100%;
         }
         #dropzone {
           height: 0px;
@@ -183,10 +178,6 @@ class SimpleFieldsArrayItem extends I18NMixin(
         #content:hover #content-inner,
         #content:focus-within #content-inner {
           overflow: visible;
-        }
-        :host([dragging]) #preview,
-        :host([droppable]) #preview {
-          margin-inline-start: calc(var(--simple-fields-margin-small, 8px) / 2);
         }
         :host([dropzone]) #dropzone {
           background-color: var(
@@ -225,10 +216,13 @@ class SimpleFieldsArrayItem extends I18NMixin(
         :host([dropzone]) {
           z-index: 1;
         }
+        /* of-type, not child: the array keeps prefix / suffix spans
+           beside its items, so the first item is never the first child.
+           A lone item has nowhere to move, so it has no handle */
         [hidden],
-        :host(:first-child) #move-up-outer,
-        :host(:last-child) #move-down-outer,
-        :host(:first-child):last-child #drag-handle {
+        :host(:first-of-type) #move-up-outer,
+        :host(:last-of-type) #move-down-outer,
+        :host(:first-of-type:last-of-type) #drag-handle {
           display: none;
         }
 
@@ -256,50 +250,51 @@ class SimpleFieldsArrayItem extends I18NMixin(
   render() {
     return html`
       <div id="dropzone"></div>
-      <simple-toolbar-menu
-        id="drag-handle"
-        controls="${this.id}"
-        icon="icons:reorder"
-        label="${this.t.reorderThisItem}"
-        ?disabled="${this.disabled}"
-        ?hidden="${this.__dropAccepts || this.__dragging || this.hideReorder || this._fixed}"
-        part="drag"
-        tooltip-direction="right"
-        @mousedown="${(_e) => (this.draggable = "true")}"
-        @mouseup="${(_e) => (this.draggable = "false")}"
-      >
-        <simple-toolbar-menu-item id="move-up-outer">
-          <simple-toolbar-button
-            id="move-up"
-            align-horizontal="left"
-            role="menuitem"
-            icon="arrow-upward"
-            show-text-label
-            label="${this.t.up}"
-            @click="${this._moveUp}"
-          >
-          </simple-toolbar-button>
-        </simple-toolbar-menu-item>
-        <simple-toolbar-menu-item id="move-down-outer">
-          <simple-toolbar-button
-            align-horizontal="left"
-            id="move-up"
-            role="menuitem"
-            icon="arrow-downward"
-            show-text-label
-            label="${this.t.down}"
-            @click="${this._moveDown}"
-          >
-          </simple-toolbar-button>
-        </simple-toolbar-menu-item>
-      </simple-toolbar-menu>
       <div id="heading" part="heading" .item="${this}">
+        <simple-toolbar-menu
+          id="drag-handle"
+          controls="${this.id}"
+          icon="icons:reorder"
+          label="${this.t.reorderThisItem}"
+          ?disabled="${this.disabled}"
+          ?hidden="${this.__dropAccepts || this.__dragging || this.hideReorder || this._fixed}"
+          part="drag"
+          tooltip-direction="right"
+          @mousedown="${(_e) => (this.draggable = "true")}"
+          @mouseup="${(_e) => (this.draggable = "false")}"
+        >
+          <simple-toolbar-menu-item id="move-up-outer">
+            <simple-toolbar-button
+              id="move-up"
+              align-horizontal="left"
+              role="menuitem"
+              icon="arrow-upward"
+              show-text-label
+              label="${this.t.up}"
+              @click="${this._moveUp}"
+            >
+            </simple-toolbar-button>
+          </simple-toolbar-menu-item>
+          <simple-toolbar-menu-item id="move-down-outer">
+            <simple-toolbar-button
+              align-horizontal="left"
+              id="move-down"
+              role="menuitem"
+              icon="arrow-downward"
+              show-text-label
+              label="${this.t.down}"
+              @click="${this._moveDown}"
+            >
+            </simple-toolbar-button>
+          </simple-toolbar-menu-item>
+        </simple-toolbar-menu>
         <div id="preview" part="preview"><slot name="preview"></slot></div>
         <simple-toolbar-button
           id="expand"
           controls="${this.id}"
-          icon="more-vert"
-          label="${this.t.toggleExpand}"
+          icon="icons:chevron-right"
+          label="${this.t.showItemFields}"
+          toggled-label="${this.t.hideItemFields}"
           ?disabled="${this.disabled}"
           @click="${this.toggle}"
           toggles
@@ -437,12 +432,13 @@ class SimpleFieldsArrayItem extends I18NMixin(
     this.t = this.t || {};
     this.t = {
       ...this.t,
-      reorderThisItem: "Reorder this item",
+      reorderThisItem: "Move this item up or down",
       up: "Up",
       down: "Down",
-      toggleExpand: "Toggle expand",
-      copyThisItem: "Copy this item",
-      remove: "Remove",
+      showItemFields: "Show all fields for this item",
+      hideItemFields: "Hide fields for this item",
+      copyThisItem: "Duplicate this item",
+      remove: "Remove this item",
     };
     this.registerLocalization({
       context: this,

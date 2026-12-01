@@ -64,13 +64,20 @@ class SimpleTooltip extends LitElement {
           display: block;
           outline: none;
           font-size: var(--simple-tooltip-font-size, 10px);
-          line-height: var(--ddd-lh-100, 1);
+          line-height: var(--simple-tooltip-line-height, var(--ddd-lh-100, 1));
+          /* unset, these inherit from where the tooltip sits, as before */
+          font-family: var(--simple-tooltip-font-family);
+          font-weight: var(--simple-tooltip-font-weight);
+          text-transform: var(--simple-tooltip-text-transform);
           background-color: var(--simple-tooltip-background, #616161);
           color: var(--simple-tooltip-text-color, white);
           padding: var(--simple-tooltip-padding, 8px);
           margin: var(--simple-tooltip-margin, 0px);
           border-radius: var(--simple-tooltip-border-radius, 2px);
           width: var(--simple-tooltip-width);
+          /* a cap, so a long tip wraps instead of running across the page */
+          max-width: var(--simple-tooltip-max-width, none);
+          overflow-wrap: break-word;
         }
 
         @keyframes keyFrameScaleUp {
@@ -651,6 +658,55 @@ class SimpleTooltip extends LitElement {
     if (topAsIs) {
       const dy = targetRect.top + (tooltipTop - targetTop) - placed.top;
       if (Math.abs(dy) > 0.5) this.style.top = tooltipTop + dy + "px";
+    }
+    // fit-to-visible-bounds also keeps the tooltip inside the box that
+    // clips it (a side panel that scrolls), not only the window: a tip on
+    // an icon near the panel's edge slides in instead of being cut off
+    if (this.fitToVisibleBounds) {
+      this._fitInsideClip();
+    }
+  }
+  /**
+   * the visible box the tooltip can draw in: the window, narrowed by every
+   * ancestor (across shadow roots) that clips what overflows it
+   *
+   * @returns {{left: number, right: number}}
+   */
+  _visibleClipBox() {
+    let left = 0;
+    let right = globalThis.innerWidth;
+    let node = this.parentNode;
+    while (node) {
+      if (node.nodeType === 11) {
+        node = node.host;
+        continue;
+      }
+      if (node.nodeType !== 1 || node === globalThis.document.body) break;
+      const style = globalThis.getComputedStyle(node);
+      if (style.overflowX !== "visible") {
+        const rect = node.getBoundingClientRect();
+        left = Math.max(left, rect.left);
+        right = Math.min(right, rect.right);
+      }
+      node = node.assignedSlot || node.parentNode;
+    }
+    return { left, right };
+  }
+  _fitInsideClip() {
+    const gap = 4;
+    const box = this._visibleClipBox();
+    const placed = this.getBoundingClientRect();
+    if (placed.width === 0 || box.right - box.left < placed.width) return;
+    let dx = 0;
+    if (placed.left < box.left + gap) {
+      dx = box.left + gap - placed.left;
+    } else if (placed.right > box.right - gap) {
+      dx = box.right - gap - placed.right;
+    }
+    if (Math.abs(dx) > 0.5) {
+      const current = parseFloat(globalThis.getComputedStyle(this).left) || 0;
+      this.style.left = current + dx + "px";
+      this.style.right = "auto";
     }
   }
 

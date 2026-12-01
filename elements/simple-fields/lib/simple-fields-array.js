@@ -37,13 +37,6 @@ class SimpleFieldsArray extends I18NMixin(
       super.styles,
       ...SimpleFieldsButtonStyles,
       css`
-        #expand::part(icon) {
-          transition: transform var(--ddd-duration-fast, 150ms)
-            var(--ddd-timing-ease, ease);
-        }
-        :host([expanded]) #expand::part(icon) {
-          transform: rotate(90deg);
-        }
         #item-fields {
           margin: var(--simple-fields-margin-small, 8px) 0;
           clear: both;
@@ -138,7 +131,7 @@ class SimpleFieldsArray extends I18NMixin(
         <simple-toolbar-button
           id="expand"
           controls="item-fields"
-          icon="more-vert"
+          icon="${this.expanded ? "icons:unfold-less" : "icons:unfold-more"}"
           ?disabled="${this.disabled}"
           @click="${(_e) => this.toggle()}"
           ?toggled="${this.expanded}"

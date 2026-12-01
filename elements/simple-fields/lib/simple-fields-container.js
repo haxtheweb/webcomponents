@@ -8,6 +8,7 @@ import {
   SimpleFieldsLabelStyles,
   SimpleFieldsDescriptionStyles,
   SimpleFieldsRowStyles,
+  SimpleFieldsTooltipStyles,
   SIMPLE_FIELDS_INLINE_DESCRIPTION_MAX_WORDS,
 } from "./simple-fields-ui.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-button-lite.js";
@@ -27,6 +28,7 @@ const SimpleFieldsContainerBehaviors = function (SuperClass) {
         ...SimpleFieldsLabelStyles,
         ...SimpleFieldsDescriptionStyles,
         ...SimpleFieldsRowStyles,
+        ...SimpleFieldsTooltipStyles,
         css`
           .info-toggle {
             --simple-fields-info-icon-size: var(--ddd-icon-4xs);

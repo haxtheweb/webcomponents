@@ -1,8 +1,9 @@
 {
-  "reorderThisItem": "Reorder this item",
+  "reorderThisItem": "Move this item up or down",
   "up": "Up",
   "down": "Down",
-  "toggleExpand": "Toggle expand",
-  "copyThisItem": "Copy this item",
-  "remove": "Remove"
+  "showItemFields": "Show all fields for this item",
+  "hideItemFields": "Hide fields for this item",
+  "copyThisItem": "Duplicate this item",
+  "remove": "Remove this item"
 }

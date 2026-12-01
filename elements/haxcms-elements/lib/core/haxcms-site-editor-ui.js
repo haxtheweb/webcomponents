@@ -838,16 +838,10 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
         }
         /* one dark line under the icon: the counts in words */
         #auditmenu simple-tooltip {
-          --simple-tooltip-background: var(
-            --ddd-theme-default-potentialMidnight
-          );
-          --simple-tooltip-text-color: var(--ddd-theme-default-white);
-          --simple-tooltip-opacity: 1;
-          --simple-tooltip-font-size: var(--hax-ui-admin-font-size-xs);
-          --simple-tooltip-padding: var(--hax-ui-gap, 4px)
-            var(--hax-ui-gap-md, 8px);
-          --simple-tooltip-border-radius: var(--hax-ui-radius);
+          /* the HAX UI tooltip look (inherited from HaxUiAdminTokens);
+             this one only stays on one line */
           --simple-tooltip-width: max-content;
+          --simple-tooltip-max-width: none;
           font-family: var(--hax-ui-admin-font-family);
           white-space: nowrap;
           /* an edge so it holds on a dark page as well as a light one */

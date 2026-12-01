@@ -3,6 +3,7 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { html, css, unsafeCSS } from "lit";
+import { HaxUiTooltipDeclarations } from "@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js";
 import { HAXCMSLitElementTheme } from "@haxtheweb/haxcms-elements/lib/core/HAXCMSLitElementTheme.js";
 import { HAXCMSThemeParts } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSThemeParts.js";
 import { HAXCMSRememberRoute } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSRememberRoute.js";
@@ -61,11 +62,8 @@ class AppHaxTheme extends HAXCMSRememberRoute(
           flex-direction: column;
           -webkit-box-orient: vertical;
           -webkit-box-direction: normal;
-          --simple-tooltip-background: #000000;
-          --simple-tooltip-opacity: 1;
-          --simple-tooltip-text-color: #ffffff;
-          --simple-tooltip-delay-in: 0;
-          --simple-tooltip-border-radius: 0;
+          /* the one HAX UI tooltip look, as in the editor */
+          ${HaxUiTooltipDeclarations}
         }
         #haxcmsmobilemenunav {
           height: 100vh;
@@ -609,14 +607,7 @@ class AppHaxTheme extends HAXCMSRememberRoute(
             20% auto;
           --app-hax-accent-color: light-dark(black, white);
           --app-hax-background-color: light-dark(white, black);
-          --simple-tooltip-background: #000000;
-          --simple-tooltip-opacity: 1;
-          --simple-tooltip-text-color: #ffffff;
-          --simple-tooltip-delay-in: 0;
-          --simple-tooltip-duration-in: 300ms;
-          --simple-tooltip-duration-out: 0;
-          --simple-tooltip-border-radius: 0;
-          --simple-tooltip-font-size: 14px;
+          ${HaxUiTooltipDeclarations}
         }
         body.dark-mode {
           background-color: black;
