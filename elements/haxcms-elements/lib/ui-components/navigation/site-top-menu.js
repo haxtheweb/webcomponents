@@ -422,8 +422,8 @@ class SiteTopMenu extends I18NMixin(LitElement) {
     this.mobileMenuOpen = false;
     // as long as didn't disable the indicator, do this processing
     if (this.indicator != "none") {
+      const indicator = this.shadowRoot.querySelector("#indicator");
       if (newValue) {
-        this.shadowRoot.querySelector("#indicator").classList.add("activated");
         let el = null;
         //ensure that this level is included
         if (this.shadowRoot.querySelector('[data-id="' + newValue + '"]')) {
@@ -446,34 +446,42 @@ class SiteTopMenu extends I18NMixin(LitElement) {
             }
           }
         }
-        if (this._prevEl) {
+        if (this._prevEl && this._prevEl !== el) {
           this._prevEl.classList.remove("active");
         }
         if (el) {
           el.classList.add("active");
+          // track the link right away so a fast second change always clears it
+          this._prevEl = el;
+          indicator.classList.add("activated");
           setTimeout(() => {
+            // a newer change already moved on; leave the indicator to it
+            if (this._prevEl !== el) {
+              return;
+            }
             let dim = el.getBoundingClientRect();
             if (this.indicator == "arrow") {
-              this.shadowRoot.querySelector("#indicator").style.left =
+              indicator.style.left =
                 dim.left + el.offsetWidth / 2 - this.arrowSize + "px";
-              this.shadowRoot.querySelector("#indicator").style.top =
-                dim.bottom;
+              indicator.style.top = dim.bottom;
             } else {
-              this.shadowRoot.querySelector("#indicator").style.left =
-                dim.left + "px";
-              this.shadowRoot.querySelector("#indicator").style.top =
-                dim.bottom;
-              this.shadowRoot.querySelector("#indicator").style.width =
-                el.offsetWidth + "px";
+              indicator.style.left = dim.left + "px";
+              indicator.style.top = dim.bottom;
+              indicator.style.width = el.offsetWidth + "px";
             }
-            this._prevEl = el;
           }, 0);
+        } else {
+          // the active page (and every parent) is hidden from this menu,
+          // so no link is current and the indicator must not point at one
+          this._prevEl = null;
+          indicator.classList.remove("activated");
         }
       } else {
-        // shouldn't be possible but might as well list
-        this.shadowRoot
-          .querySelector("#indicator")
-          .classList.remove("activated");
+        if (this._prevEl) {
+          this._prevEl.classList.remove("active");
+          this._prevEl = null;
+        }
+        indicator.classList.remove("activated");
       }
     }
   }
