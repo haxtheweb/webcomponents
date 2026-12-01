@@ -40,7 +40,6 @@ describe("replace-tag with a defined target", () => {
     expect(host.querySelector("replace-tag")).to.equal(null);
     expect(swapped.getAttribute("title")).to.equal("b");
     expect(swapped.hasAttribute("with")).to.equal(false);
-    expect(swapped.hasAttribute("laser-loader")).to.equal(false);
     expect(swapped.querySelector("p").textContent).to.equal("kept");
   });
 
