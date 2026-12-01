@@ -2684,16 +2684,6 @@
       "n": 15,
       "g": 3
     },
-    "lazy-import-discover": {
-      "f": "lazy-import-discover/lazy-import-discover.js",
-      "p": [
-        ["btopro", 11, 2019, 2026],
-        ["ChristianMurphy", 1, 2020, 2020],
-        ["nikkimk", 1, 2020, 2020]
-      ],
-      "n": 13,
-      "g": 3
-    },
     "learn-two-theme": {
       "f": "learn-two-theme/learn-two-theme.js",
       "p": [
@@ -2928,12 +2918,6 @@
       ],
       "n": 86,
       "g": 17
-    },
-    "lrnsys-button": {
-      "f": "simple-cta/lib/lrnsys-button.js",
-      "p": [["btopro", 2, 2026, 2026]],
-      "n": 2,
-      "g": 1
     },
     "lrs-bridge": {
       "f": "lrs-elements/lib/lrs-bridge.js",
@@ -3529,17 +3513,6 @@
       "n": 4,
       "g": 1
     },
-    "pouch-db": {
-      "f": "pouch-db/pouch-db.js",
-      "p": [
-        ["btopro", 22, 2019, 2026],
-        ["djfusco", 5, 2019, 2019],
-        ["nikkimk", 2, 2019, 2020],
-        ["ChristianMurphy", 1, 2020, 2020]
-      ],
-      "n": 30,
-      "g": 8
-    },
     "primer-theme": {
       "f": "primer-theme/primer-theme.js",
       "p": [],
@@ -4063,12 +4036,6 @@
       "p": [["btopro", 1, 2026, 2026]],
       "n": 1,
       "g": 0
-    },
-    "shadow-style": {
-      "f": "shadow-style/shadow-style.js",
-      "p": [["btopro", 6, 2021, 2026]],
-      "n": 6,
-      "g": 3
     },
     "sheet-music": {
       "f": "sheet-music/sheet-music.js",
@@ -6553,17 +6520,6 @@
       "n": 217,
       "g": 9
     },
-    "lazy-import-discover": {
-      "p": [
-        ["btopro", 197, 2019, 2026],
-        ["nikkimk", 15, 2019, 2021],
-        ["ChristianMurphy", 4, 2020, 2020],
-        ["collinkleest", 1, 2021, 2021],
-        ["zdodson21", 1, 2025, 2025]
-      ],
-      "n": 218,
-      "g": 12
-    },
     "learn-two-theme": {
       "p": [
         ["btopro", 403, 2019, 2026],
@@ -7063,18 +7019,6 @@
       "n": 180,
       "g": 27
     },
-    "pouch-db": {
-      "p": [
-        ["btopro", 276, 2019, 2026],
-        ["nikkimk", 20, 2019, 2021],
-        ["djfusco", 5, 2019, 2019],
-        ["ChristianMurphy", 3, 2020, 2020],
-        ["collinkleest", 1, 2021, 2021],
-        ["zdodson21", 1, 2025, 2025]
-      ],
-      "n": 306,
-      "g": 18
-    },
     "primer-theme": { "p": [], "n": 0, "g": 5 },
     "product-glance": {
       "p": [
@@ -7216,16 +7160,6 @@
       "g": 28
     },
     "shadcn-theme": { "p": [["btopro", 3, 2026, 2026]], "n": 3, "g": 19 },
-    "shadow-style": {
-      "p": [
-        ["btopro", 165, 2021, 2026],
-        ["nikkimk", 3, 2021, 2021],
-        ["collinkleest", 1, 2021, 2021],
-        ["zdodson21", 1, 2025, 2025]
-      ],
-      "n": 170,
-      "g": 9
-    },
     "sheet-music": { "p": [["btopro", 20, 2026, 2026]], "n": 20, "g": 18 },
     "simple-autocomplete": {
       "p": [

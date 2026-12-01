@@ -7,7 +7,6 @@ import "./build-haxcms.js";
 // we build elmsln dependency trees from here since there's so much overlap.
 import "./build-elmsln.js";
 // important in smaller builds
-import "@haxtheweb/baseline-build-hax/baseline-build-hax.js";
 window.process = { env: { NODE_ENV: "production" } };
 // supported backends
 import "@haxtheweb/haxcms-elements/lib/core/backends/haxcms-backend-beaker.js";
