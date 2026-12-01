@@ -511,7 +511,7 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
           inset-block-start: 2px;
         }
         :host(:hover) .chip,
-        .chip:focus-visible {
+        .chip:focus {
           opacity: 1;
           pointer-events: auto;
         }
