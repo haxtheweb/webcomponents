@@ -82,17 +82,6 @@ export const learnerProgressMarkStyles = css`
     --simple-icon-width: 12px;
     margin: 0;
   }
-  .progress-sr {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    padding: 0;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-    border: 0;
-  }
   @media (forced-colors: active) {
     .progress-mark,
     .progress-mark[data-progress] {

@@ -209,36 +209,13 @@ class TerribleThemes extends HAXCMSRememberRoute(
           font-family: Arial, Helvetica, sans-serif;
         }
 
-        /*    */
-        pre.blog_post {
-          font-size: 10px;
-          font-weight: bold;
-          font-family: Arial, Helvetica, sans-serif;
-          width: 380;
-        }
-
         /*Generic table*/
         table {
           font-size: 12px;
           font-family: Arial, Helvetica, sans-serif;
         }
-        /*Description Text for apt shot*/
-        table.photofooter {
-          font-size: 12px;
-          font-weight: bold;
-        }
         /*Top Text for Log in*/
         table.topText {
-          font-size: 12px;
-          font-weight: bold;
-        }
-        /*Heading for news stand*/
-        table.happeningHeading {
-          font-size: 10px;
-          font-weight: bold;
-        }
-        /*Heading for news stand*/
-        table.mediaTable {
           font-size: 12px;
           font-weight: bold;
         }

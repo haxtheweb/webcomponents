@@ -465,9 +465,6 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
         :host([compact]) .add {
           width: 100%;
         }
-        .upload-main hax-upload-field {
-          display: block;
-        }
         .bar {
           display: flex;
           flex-wrap: wrap;

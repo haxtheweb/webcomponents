@@ -72,11 +72,6 @@ export class CareerOrgItem extends I18NMixin(DDDSuper(LitElement)) {
           );
         }
 
-        .item-container {
-          position: relative;
-          padding-inline-start: calc(var(--ddd-icon-md) + var(--ddd-spacing-4));
-        }
-
         .org-info {
           display: flex;
         }
@@ -107,9 +102,6 @@ export class CareerOrgItem extends I18NMixin(DDDSuper(LitElement)) {
         @media (max-width: 768px) {
           :host {
             padding: 0px;
-          }
-          .item-container {
-            padding-inline-start: 0px;
           }
         }
       `,

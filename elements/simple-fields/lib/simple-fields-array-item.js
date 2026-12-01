@@ -112,8 +112,7 @@ class SimpleFieldsArrayItem extends I18NMixin(
           margin: 0 4px;
           max-width: unset;
         }
-        #heading,
-        .heading-inner {
+        #heading {
           display: flex;
           justify-content: space-between;
           align-items: flex-start;

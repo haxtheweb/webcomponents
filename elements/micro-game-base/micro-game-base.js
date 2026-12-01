@@ -939,8 +939,7 @@ export class MicroGameBase extends I18NMixin(
         }
         [data-game-stage],
         .overlay,
-        .dpad,
-        .nosel {
+        .dpad {
           -webkit-user-select: none;
           user-select: none;
           -webkit-touch-callout: none;

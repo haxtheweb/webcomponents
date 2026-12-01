@@ -1410,107 +1410,7 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
         .filter:hover {
           box-shadow: var(--ddd-boxShadow-xl);
         }
-        .filter-btn {
-          display: flex;
-          align-items: center;
-          justify-content: flex-start;
-          gap: var(--ddd-spacing-1, 4px);
-          padding: var(--ddd-spacing-2, 8px) var(--ddd-spacing-3, 12px);
-          border-radius: var(--ddd-radius-sm, 4px);
-          border: var(--ddd-border-size-xs, 1px) solid transparent;
-          background: var(--ddd-theme-default-limestoneGray, #f5f5f5);
-          color: var(--ddd-theme-default-nittanyNavy, #001e44);
-          font-size: var(--ddd-font-size-3xs, 11px);
-          font-family: var(--ddd-font-primary, sans-serif);
-          font-weight: var(--ddd-font-weight-medium, 500);
-          cursor: pointer;
-          box-shadow: var(--ddd-boxShadow-sm);
-          transition: all var(--ddd-duration-normal, 0.3s) ease-in-out;
-          outline: none;
-          min-height: var(--ddd-spacing-7, 28px);
-          text-align: left;
-        }
-        :host([dark]) .filter-btn,
-        body.dark-mode .filter-btn {
-          background: var(--ddd-theme-default-slateGray, #444);
-          color: var(--ddd-theme-default-white, white);
-        }
-        .filter-btn.active,
-        .filter-btn:active {
-          background: var(--ddd-theme-default-nittanyNavy, #001e44);
-          color: var(--ddd-theme-default-white, white);
-          border-color: var(--ddd-theme-default-keystoneYellow, #ffd100);
-          box-shadow: var(--ddd-boxShadow-md);
-        }
-        :host([dark]) .filter-btn.active,
-        :host([dark]) .filter-btn:active,
-        body.dark-mode .filter-btn.active,
-        body.dark-mode .filter-btn:active {
-          background: var(--ddd-theme-default-keystoneYellow, #ffd100);
-          color: var(--ddd-theme-default-nittanyNavy, #001e44);
-          border-color: var(--ddd-theme-default-white, white);
-        }
-        .filter-btn:hover,
-        .filter-btn:focus {
-          background: var(--ddd-theme-default-slateGray, #666);
-          color: var(--ddd-theme-default-white, white);
-          transform: translateY(-1px);
-        }
-        .filter-btn:focus {
-          outline: var(--ddd-border-size-md, 2px) solid
-            var(--ddd-theme-default-keystoneYellow, #ffd100);
-          outline-offset: var(--ddd-spacing-1, 2px);
-        }
-        :host([dark]) .filter-btn:hover,
-        :host([dark]) .filter-btn:focus,
-        body.dark-mode .filter-btn:hover,
-        body.dark-mode .filter-btn:focus {
-          background: var(--ddd-theme-default-limestoneGray, #f5f5f5);
-          color: var(--ddd-theme-default-nittanyNavy, #001e44);
-        }
 
-        .filter-btn.active:hover,
-        .filter-btn.active:focus {
-          background: var(--ddd-theme-default-keystoneYellow, #ffd100);
-          color: var(--ddd-theme-default-nittanyNavy, #001e44);
-        }
-
-        :host([dark]) .filter-btn.active:hover,
-        :host([dark]) .filter-btn.active:focus,
-        body.dark-mode .filter-btn.active:hover,
-        body.dark-mode .filter-btn.active:focus {
-          background: var(--ddd-theme-default-keystoneYellow, #ffd100);
-          color: var(--ddd-theme-default-nittanyNavy, #001e44);
-        }
-
-        .filter-btn .icon {
-          font-size: var(--ddd-font-size-6xs, 12px);
-          color: inherit;
-          display: flex;
-          align-items: center;
-          flex-shrink: 0;
-          width: var(--ddd-icon-3xs, 20px);
-          height: var(--ddd-icon-3xs, 20px);
-        }
-        .filter-btn .icon simple-icon-lite {
-          color: inherit;
-          --simple-icon-width: var(--ddd-icon-3xs, 20px);
-          --simple-icon-height: var(--ddd-icon-3xs, 20px);
-        }
-        .filter-btn.active .icon,
-        .filter-btn.active .icon simple-icon-lite {
-          color: inherit;
-        }
-        :host([dark]) .filter-btn.active .icon,
-        :host([dark]) .filter-btn.active .icon simple-icon-lite,
-        body.dark-mode .filter-btn.active .icon,
-        body.dark-mode .filter-btn.active .icon simple-icon-lite {
-          color: inherit;
-        }
-        .filter-btn:hover .icon simple-icon-lite,
-        .filter-btn:focus .icon simple-icon-lite {
-          color: inherit;
-        }
         input[type="checkbox"] {
           display: none;
         }
@@ -1520,80 +1420,6 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
           display: flex;
           flex-direction: column;
           gap: var(--ddd-spacing-1, 4px);
-        }
-        .sort-label {
-          font-family: var(--ddd-font-primary, sans-serif);
-          font-size: var(--ddd-font-size-3xs, 11px);
-          color: var(--ddd-theme-default-coalyGray, #222);
-        }
-        :host([dark]) .sort-label,
-        body.dark-mode .sort-label {
-          color: var(--ddd-theme-default-limestoneGray, #f5f5f5);
-        }
-        .sort-select {
-          width: 100%;
-          padding: var(--ddd-spacing-1, 4px) var(--ddd-spacing-2, 8px);
-          font-size: var(--ddd-font-size-3xs, 11px);
-          border-radius: var(--ddd-radius-sm, 4px);
-          border: var(--ddd-border-size-xs, 1px) solid
-            var(--ddd-theme-default-slateGray, #666);
-          background: var(--ddd-theme-default-white, white);
-          color: var(--ddd-theme-default-coalyGray, #222);
-          font-family: var(--ddd-font-primary, sans-serif);
-          box-sizing: border-box;
-        }
-        :host([dark]) .sort-select,
-        body.dark-mode .sort-select {
-          background: var(--ddd-theme-default-coalyGray, #333);
-          color: var(--ddd-theme-default-white, white);
-          border-color: var(--ddd-theme-default-slateGray, #666);
-        }
-        .sort-select:focus {
-          outline: var(--ddd-border-size-md, 2px) solid
-            var(--ddd-theme-default-keystoneYellow, #ffd100);
-          outline-offset: var(--ddd-spacing-1, 2px);
-        }
-        .reset-button {
-          margin-top: var(--ddd-spacing-1, 4px);
-          background: var(--ddd-theme-default-original87Pink, #e4007c);
-          border: var(--ddd-border-size-xs, 1px) solid transparent;
-          color: var(--ddd-theme-default-white, white);
-          border-radius: var(--ddd-radius-sm, 4px);
-          font-size: var(--ddd-font-size-3xs, 11px);
-          font-family: var(--ddd-font-primary, sans-serif);
-          font-weight: var(--ddd-font-weight-medium, 500);
-          padding: var(--ddd-spacing-2, 8px) var(--ddd-spacing-3, 12px);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          gap: var(--ddd-spacing-1, 4px);
-          box-shadow: var(--ddd-boxShadow-sm);
-          cursor: pointer;
-          transition: all var(--ddd-duration-normal, 0.3s) ease-in-out;
-          min-height: var(--ddd-spacing-7, 28px);
-        }
-        .reset-button:hover,
-        .reset-button:focus {
-          background: var(--ddd-theme-default-beaver70, #c85c2c);
-          transform: translateY(-1px);
-        }
-        .reset-button:focus {
-          outline: var(--ddd-border-size-md, 2px) solid
-            var(--ddd-theme-default-keystoneYellow, #ffd100);
-          outline-offset: var(--ddd-spacing-1, 2px);
-        }
-        :host([dark]) .reset-button,
-        body.dark-mode .reset-button {
-          background: var(--ddd-theme-default-beaver70, #c85c2c);
-        }
-        :host([dark]) .reset-button:hover,
-        :host([dark]) .reset-button:focus,
-        body.dark-mode .reset-button:hover,
-        body.dark-mode .reset-button:focus {
-          background: var(--ddd-theme-default-original87Pink, #e4007c);
-        }
-        .collapseFilter {
-          display: none;
         }
 
         /* Visually hidden content for screen readers */
@@ -1649,9 +1475,6 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
             display: flex;
             width: 250px;
             max-width: 250px;
-          }
-          :host .collapseFilter {
-            display: flex;
           }
           h4,
           .returnTo h4,

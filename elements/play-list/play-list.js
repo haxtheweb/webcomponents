@@ -331,10 +331,6 @@ class PlayList extends I18NMixin(DDD) {
           justify-content: center;
           min-height: 0;
         }
-        .carousel-item .play-list-item {
-          width: 100%;
-          max-height: 100%;
-        }
         .carousel-nav {
           display: inline-flex;
           align-items: center;

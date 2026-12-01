@@ -352,12 +352,6 @@ class AppHaxTheme extends HAXCMSRememberRoute(
           }
         }
         @media (max-width: 1240px) {
-          .site-body .body-inner {
-            position: static;
-            min-height: calc(100% - 98px);
-          }
-        }
-        @media (max-width: 1240px) {
           .site-body {
             padding-bottom: 20px;
           }
@@ -444,19 +438,6 @@ class AppHaxTheme extends HAXCMSRememberRoute(
           }
         }
         /* color,font,size switchers */
-
-        .site-header .font-settings .font-enlarge {
-          line-height: 30px;
-          font-size: 1.4em;
-        }
-        .site-header .font-settings .font-reduce {
-          line-height: 30px;
-          font-size: 1em;
-        }
-        .site-header .font-settings .font-reduce {
-          line-height: 30px;
-          font-size: 1em;
-        }
 
         .site-body {
           overflow-y: scroll;

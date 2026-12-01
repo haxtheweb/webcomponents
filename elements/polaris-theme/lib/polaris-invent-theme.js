@@ -173,9 +173,6 @@ class PolarisInventTheme extends LTIResizingMixin(
         }
         /* links on the page: the palette's link role, never a palette
            color by number */
-        .entry-content a {
-          color: var(--ddd-palette-link, #2c76c7);
-        }
 
         site-active-title h1 {
           font-size: var(--ddd-font-size-l);
@@ -441,8 +438,7 @@ class PolarisInventTheme extends LTIResizingMixin(
         iframe,
         img,
         object,
-        video,
-        .wp-caption {
+        video {
           max-width: 100%;
         }
         .wrap:after {
@@ -478,13 +474,6 @@ class PolarisInventTheme extends LTIResizingMixin(
           font-weight: 300;
           line-height: 26px;
         }
-        .footer-logo img {
-          width: 110px;
-        }
-        .footer-logo {
-          float: left;
-          margin-right: 30px;
-        }
 
         a img {
           margin-bottom: -4px;
@@ -492,13 +481,6 @@ class PolarisInventTheme extends LTIResizingMixin(
         img {
           height: auto;
           width: auto;
-        }
-        .footer_links a {
-          margin: 0 8px;
-        }
-        .footer_links {
-          text-align: left;
-          padding-top: 3px;
         }
 
         .footer-primary a {
@@ -598,7 +580,6 @@ class PolarisInventTheme extends LTIResizingMixin(
         .pdf-page-btn,
         .print-branch-btn,
         .search-modal-btn,
-        #emailbtnwrapper,
         #qrcodebtnwrapper {
           --simple-icon-height: 24px;
           --simple-icon-width: 24px;
@@ -609,7 +590,6 @@ class PolarisInventTheme extends LTIResizingMixin(
         :host([menu-open]) .pdf-page-btn,
         :host([menu-open]) .search-modal-btn,
         :host([menu-open]) .print-branch-btn,
-        :host([menu-open]) #emailbtnwrapper,
         :host([menu-open]) #qrcodebtnwrapper {
           display: inline-flex;
           --simple-icon-height: 24px;

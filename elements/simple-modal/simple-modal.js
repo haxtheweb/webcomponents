@@ -465,22 +465,6 @@ class SimpleModal extends I18NMixin(LitElement) {
           --dialog-max-width: var(--simple-modal-max-width, 100vw);
           --dialog-max-height: var(--simple-modal-max-height, 100vh);
         }
-        web-dialog.style-scope.simple-modal {
-          display: none !important;
-        }
-        web-dialog[open].style-scope.simple-modal {
-          display: flex !important;
-          position: fixed !important;
-          margin: auto;
-        }
-        :host([resize="none"]) web-dialog[open].style-scope.simple-modal,
-        :host([resize="horizontal"]) web-dialog[open].style-scope.simple-modal {
-          top: calc(50% - var(--simple-modal-height, auto) / 2);
-        }
-        :host([resize="none"]) web-dialog[open].style-scope.simple-modal,
-        :host([resize="vertical"]) web-dialog[open].style-scope.simple-modal {
-          left: calc(50% - var(--simple-modal-width, 80vw) / 2);
-        }
 
         .full {
           background-color: var(

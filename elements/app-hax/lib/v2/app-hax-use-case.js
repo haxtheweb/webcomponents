@@ -193,45 +193,10 @@ export class AppHaxUseCase extends I18NMixin(LitElement) {
         }
 
         /* Tooltip */
-        .tooltip-container {
-          display: none;
-          position: absolute;
-          top: 32px;
-          left: 0;
-          flex-direction: column;
-          width: max-content;
-          padding: 8px;
-          background-color: white;
-          color: black;
-          border-radius: 6px;
-          box-shadow: rgba(0, 0, 0, 0.2) 0px 4px 6px;
-          z-index: 20;
-        }
-
-        .icons:hover .tooltip-container {
-          display: block;
-        }
-
-        .tooltip-row {
-          display: flex;
-          align-items: center;
-          gap: 8px;
-          padding: 4px 8px;
-          border-bottom: var(--ddd-border-xs);
-        }
-
-        .tooltip-row:last-child {
-          border-bottom: none;
-        }
 
         .tooltip {
           font-size: var(--hax-ui-admin-font-size-xs);
           white-space: nowrap;
-        }
-
-        .tooltip-icon {
-          width: 20px;
-          height: 20px;
         }
 
         /* Links */

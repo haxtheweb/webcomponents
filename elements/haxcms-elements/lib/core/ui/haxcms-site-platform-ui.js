@@ -441,13 +441,6 @@ class HAXCMSSitePlatformUI extends HaxcmsAdminSectionMixin(
           margin: 0;
         }
 
-        .check-grid {
-          flex: 7;
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-          gap: var(--ddd-spacing-3);
-        }
-
         label.check {
           display: flex;
           align-items: flex-start;
