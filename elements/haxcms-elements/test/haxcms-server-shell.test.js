@@ -3,7 +3,7 @@
 // data-haxcms-ssr). The builder adopts that element instead of replacing it,
 // and the theme draws itself fresh in the same shadow root once its code
 // loads: no hydration, so an export from another release still works.
-import { expect, html } from "@open-wc/testing";
+import { expect, html, waitUntil } from "@open-wc/testing";
 import "../lib/core/haxcms-site-builder.js";
 import {
   replaceTagsInPlace,
@@ -480,6 +480,171 @@ describe("a server-drawn theme waits for its page's data", () => {
       expect(!theme.__serverTakeover).to.equal(true);
     } finally {
       theme.remove();
+    }
+  });
+});
+
+describe("a server-drawn theme waits for the elements drawn in it", () => {
+  it("draws once the elements the registry loads are defined", async () => {
+    const prevManifest = store.manifest;
+    const prevActive = store.activeId;
+    const prevLoader = globalThis.WCAutoload;
+    const asked = [];
+    const prevRequest = prevLoader ? prevLoader.requestAvailability : null;
+    const loader = prevLoader || { process: () => Promise.resolve() };
+    loader.requestAvailability = () => ({
+      registry: {
+        list: { "x-drawn-later": "x-drawn-later.js" },
+        loadDefinition: (tag) => asked.push(tag),
+      },
+    });
+    globalThis.WCAutoload = loader;
+    class WaitsForElements extends HAXCMSLitElementTheme {
+      static get serverTakeoverTimeout() {
+        return 60000;
+      }
+      render() {
+        return html`<p class="from-client">client</p>`;
+      }
+    }
+    const tag = "test-shell-theme-elements";
+    const host = parse(
+      shellMarkup(tag)
+        .replace('"item-1"', '"item-elements"')
+        .replace(
+          "<slot></slot>",
+          "<x-drawn-later></x-drawn-later><x-not-registered></x-not-registered><slot></slot>",
+        ),
+    );
+    const theme = host.querySelector(tag);
+    try {
+      globalThis.customElements.define(tag, WaitsForElements);
+      store.manifest = {
+        items: [{ id: "item-elements", title: "Elements", metadata: {} }],
+        metadata: {},
+      };
+      store.activeId = "item-elements";
+      await waitUntil(() => asked.length > 0);
+      // only what the registry knows is waited for
+      expect(asked).to.deep.equal(["x-drawn-later"]);
+      await nextFrames();
+      expect(theme.hasUpdated).to.equal(false);
+      globalThis.customElements.define(
+        "x-drawn-later",
+        class extends HTMLElement {},
+      );
+      await theme.updateComplete;
+      expect(theme.hasUpdated).to.equal(true);
+      expect(theme.shadowRoot.querySelector(".from-client")).to.not.equal(null);
+    } finally {
+      if (prevLoader) {
+        prevLoader.requestAvailability = prevRequest;
+      }
+      globalThis.WCAutoload = prevLoader;
+      store.activeId = prevActive;
+      store.manifest = prevManifest;
+      host.remove();
+    }
+  });
+});
+
+describe("store-fed parts have the site's data in their first render", () => {
+  // as on the server, where Lit SSR runs the constructor and willUpdate only
+  const manifest = {
+    items: [
+      {
+        id: "a",
+        title: "Section",
+        slug: "section",
+        parent: null,
+        order: 0,
+        metadata: {},
+      },
+      {
+        id: "b",
+        title: "Page",
+        slug: "section/page",
+        parent: "a",
+        order: 0,
+        metadata: {},
+      },
+      {
+        id: "c",
+        title: "Other",
+        slug: "other",
+        parent: null,
+        order: 1,
+        metadata: {},
+      },
+    ],
+    metadata: {},
+  };
+  let prevManifest;
+  let prevActive;
+  beforeEach(() => {
+    prevManifest = store.manifest;
+    prevActive = store.activeId;
+    store.manifest = manifest;
+    store.activeId = "b";
+  });
+  afterEach(() => {
+    store.activeId = prevActive;
+    store.manifest = prevManifest;
+  });
+
+  it("site-breadcrumb has the trail", async () => {
+    await import("../lib/ui-components/navigation/site-breadcrumb.js");
+    const el = globalThis.document.createElement("site-breadcrumb");
+    el.willUpdate(new Map());
+    expect(el.items.map((i) => i.title)).to.deep.equal(["Section", "Page"]);
+  });
+
+  it("site-top-menu lists the top level pages", async () => {
+    await import("../lib/ui-components/navigation/site-top-menu.js");
+    const el = globalThis.document.createElement("site-top-menu");
+    el.willUpdate(new Map());
+    expect(el.__items.map((i) => i.title)).to.deep.equal(["Section", "Other"]);
+  });
+});
+
+describe("a server-drawn theme waits for what it says it needs", () => {
+  it("draws once serverTakeoverReady settles", async () => {
+    const prevManifest = store.manifest;
+    const prevActive = store.activeId;
+    let ready;
+    const needed = new Promise((r) => (ready = r));
+    class NeedsASheet extends HAXCMSLitElementTheme {
+      static get serverTakeoverTimeout() {
+        return 60000;
+      }
+      serverTakeoverReady() {
+        return needed;
+      }
+      render() {
+        return html`<p class="from-client">client</p>`;
+      }
+    }
+    const tag = "test-shell-theme-ready";
+    const host = parse(shellMarkup(tag).replace('"item-1"', '"item-ready-2"'));
+    const theme = host.querySelector(tag);
+    try {
+      globalThis.customElements.define(tag, NeedsASheet);
+      store.manifest = {
+        items: [{ id: "item-ready-2", title: "Ready", metadata: {} }],
+        metadata: {},
+      };
+      store.activeId = "item-ready-2";
+      await nextFrames();
+      await nextFrames();
+      expect(theme.hasUpdated).to.equal(false);
+      ready();
+      await theme.updateComplete;
+      expect(theme.hasUpdated).to.equal(true);
+      expect(theme.shadowRoot.querySelector(".from-client")).to.not.equal(null);
+    } finally {
+      store.activeId = prevActive;
+      store.manifest = prevManifest;
+      host.remove();
     }
   });
 });

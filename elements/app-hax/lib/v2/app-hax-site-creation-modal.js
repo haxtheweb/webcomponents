@@ -590,12 +590,10 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
         .hat-avatar .traveler svg[data-era="handheld"] g > rect[width="24"] {
           display: none;
         }
-        .hat-avatar[data-suit="arriving"] .traveler .ft-lens,
         .hat-avatar[data-suit="arriving"] .traveler .ft-eyes {
           animation: hax-traveler-see 0.5s ease-out 1.7s both;
         }
-        .hat-avatar[data-suit="on"] .traveler .ft-eyes,
-        .hat-avatar[data-suit="on"] .traveler .ft-lens {
+        .hat-avatar[data-suit="on"] .traveler .ft-eyes {
           filter: brightness(1.45)
             drop-shadow(0 0 1px var(--ddd-theme-default-white, #ffffff));
         }
@@ -634,12 +632,10 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
             opacity: 0;
           }
           .hat-avatar[data-suit="arriving"] .traveler,
-          .hat-avatar[data-suit="arriving"] .traveler .ft-lens,
           .hat-avatar[data-suit="arriving"] .traveler .ft-eyes {
             animation: none;
           }
-          .hat-avatar[data-suit="arriving"] .traveler .ft-eyes,
-          .hat-avatar[data-suit="arriving"] .traveler .ft-lens {
+          .hat-avatar[data-suit="arriving"] .traveler .ft-eyes {
             filter: brightness(1.45)
               drop-shadow(0 0 1px var(--ddd-theme-default-white, #ffffff));
           }

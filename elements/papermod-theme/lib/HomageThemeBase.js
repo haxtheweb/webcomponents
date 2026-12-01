@@ -13,7 +13,7 @@ import {
   dddReadingProse,
 } from "@haxtheweb/d-d-d/lib/DDDReading.js";
 import { I18NManagerStore } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
-import { autorun, toJS } from "mobx";
+import { autorun, toJS, untracked } from "mobx";
 import "@haxtheweb/haxcms-elements/lib/ui-components/site/site-title.js";
 import "@haxtheweb/simple-icon/simple-icon.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
@@ -481,21 +481,41 @@ class HomageThemeBase extends HAXCMSOperationButtons(
     );
     this.__homageDisposers.push(
       autorun(() => {
-        this.siteTitle = toJS(store.siteTitle);
-        this.siteDescription = toJS(store.siteDescription);
+        this._readSiteText();
       }),
     );
     this.__homageDisposers.push(
       autorun(() => {
-        const item = toJS(store.activeItem);
-        const metadata = item && item.metadata ? item.metadata : {};
-        // the date a page was written matters for a page inside a section
-        // (a post); a top level page shows none
-        this.pageCreated =
-          item && item.parent && metadata.created ? metadata.created : 0;
-        this.pageUpdated = metadata.updated ? metadata.updated : 0;
+        this._readPageDates();
       }),
     );
+  }
+
+  // haxtheweb/issues#3431: the theme's first render (on the server too,
+  // where connectedCallback doesn't run) has the site's title and the page's
+  // dates; the autoruns above keep them in sync after that
+  _readStoreSnapshot() {
+    super._readStoreSnapshot();
+    untracked(() => {
+      this._dark = !!toJS(store.darkMode);
+      this._readSiteText();
+      this._readPageDates();
+    });
+  }
+
+  _readSiteText() {
+    this.siteTitle = toJS(store.siteTitle);
+    this.siteDescription = toJS(store.siteDescription);
+  }
+
+  _readPageDates() {
+    const item = toJS(store.activeItem);
+    const metadata = item && item.metadata ? item.metadata : {};
+    // the date a page was written matters for a page inside a section
+    // (a post); a top level page shows none
+    this.pageCreated =
+      item && item.parent && metadata.created ? metadata.created : 0;
+    this.pageUpdated = metadata.updated ? metadata.updated : 0;
   }
 
   disconnectedCallback() {

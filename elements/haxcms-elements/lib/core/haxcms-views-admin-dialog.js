@@ -761,8 +761,7 @@ class HAXCMSViewsAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
           margin: 0 0 var(--ddd-spacing-2) 0;
           font-size: var(--ddd-font-size-s);
         }
-        .carousel-shell play-list,
-        .playlist-shell play-list {
+        .carousel-shell play-list {
           display: block;
         }
         .media-gallery {

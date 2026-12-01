@@ -3978,10 +3978,19 @@
           }
         },
         "line": {
-          "$value": "dashed",
+          "$value": "double",
           "$extensions": {
             "org.haxtheweb.ddd": {
               "cssVar": "--ddd-status-revealed-line"
+            }
+          }
+        },
+        "width": {
+          "$type": "dimension",
+          "$value": "{ddd.border.width.md}",
+          "$extensions": {
+            "org.haxtheweb.ddd": {
+              "cssVar": "--ddd-status-revealed-width"
             }
           }
         }

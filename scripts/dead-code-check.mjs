@@ -5,7 +5,7 @@
  * Dead code knip cannot see. We don't tree shake, so every line in a shipped
  * element file reaches every browser that loads it. knip (knip.config.js)
  * already reports unused files, exports and dependencies; this check covers
- * three HAX-specific patterns it has no way to model:
+ * four HAX-specific patterns it has no way to model:
  *
  *   unrendered-import  `import "./x.js";` of an element whose tag the file
  *                      never renders or names. It downloads and defines
@@ -19,6 +19,25 @@
  *   vendor-copy        an unminified vendored `x.js` sitting next to the
  *                      `x.min.js` that is actually loaded, with nothing
  *                      referencing the unminified copy.
+ *   unused-selector    a `.class`, `#id` or tag name in a Lit css template
+ *                      that no markup it could style ever names. Styles
+ *                      are scoped to a shadow root, so the only places to
+ *                      look are the
+ *                      element's own package, the files that import the
+ *                      styles by name (subclasses, shared style consumers)
+ *                      and the base classes / mixins the file imports by
+ *                      name. Selectors inside :host(), :host-context() and
+ *                      ::slotted() are set from outside and are not
+ *                      checked; names built at runtime (class="x-${y}")
+ *                      keep every class with that prefix alive. A tag name
+ *                      is reported when no template in that reach draws
+ *                      it, counting elements that render into light DOM;
+ *                      a package that writes markup it does not hold as a
+ *                      template (unsafeHTML, innerHTML, a vendored
+ *                      renderer) is not checked for tags. A theme's page
+ *                      sheet (HAXCMSGlobalStyleSheetContent) and rules
+ *                      naming html or body style the document and are
+ *                      skipped.
  *
  * Not reported (deliberate patterns): imports of singletons used through
  * globalThis or a named export, imports of tags the file renders through
@@ -46,6 +65,7 @@ import { fileURLToPath } from "node:url";
 
 const require = createRequire(import.meta.url);
 const { parse } = require("@babel/parser");
+const postcss = require("postcss");
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ELEMENTS = path.join(root, "elements");
@@ -78,7 +98,7 @@ const VENDORED = {
 const SKIP_DIRS = new Set(["node_modules", "locales", ".git"]);
 // build output folders, skipped at a package's top level only: vendored
 // libraries keep their own dist/ under lib/
-const SKIP_TOP_DIRS = new Set(["dist", "build", "public"]);
+const SKIP_TOP_DIRS = new Set(["dist", "build", "public", "coverage"]);
 const DEV_DIRS = new Set(["test", "tests", "demo", "automation", "scripts"]);
 const SKIP_FILE =
   /(\.min\.js|\.umd\.js|\.amd\.js|rollup\.config\.js|\.stories?\.js|gulpfile\.\w+js|-automation\.js)$/;
@@ -507,6 +527,229 @@ function vendorCopies(targets, findings) {
   }
 }
 
+// --- unused-selector --------------------------------------------------------
+// class / id like names a file mentions outside its css templates, plus the
+// prefixes and suffixes of names it builds at runtime ("item-${x}")
+const markupCache = new Map();
+function markupNames(file) {
+  if (!markupCache.has(file)) {
+    // a nested template inside css`` ends the match early and leaves some
+    // css behind as "usage": that only hides findings, never invents one
+    const src = /\.js$/.test(file)
+      ? text(file).replace(/\bcss`[\s\S]*?`/g, " ")
+      : text(file);
+    const names = new Set();
+    const prefixes = new Set();
+    const suffixes = new Set();
+    const re = /[A-Za-z_][\w-]*/g;
+    let m;
+    while ((m = re.exec(src))) {
+      names.add(m[0]);
+      const next = src.slice(re.lastIndex, re.lastIndex + 4);
+      if (
+        m[0].length > 1 &&
+        /[-_]$/.test(m[0]) &&
+        /^(\$\{|["'`]\s*\+)/.test(next)
+      ) {
+        prefixes.add(m[0]);
+      }
+    }
+    const suf = /(?:\}|\+\s*["'`])([-_][\w-]+)/g;
+    while ((m = suf.exec(src))) suffixes.add(m[1]);
+    markupCache.set(file, { names, prefixes, suffixes });
+  }
+  return markupCache.get(file);
+}
+
+// named imports only: a side-effect import defines a child element with its
+// own shadow root, which these styles cannot reach
+let namedGraph = null;
+function buildNamedGraph() {
+  namedGraph = { out: new Map(), in: new Map() };
+  for (const f of usageFiles) {
+    if (!/\.(js|mjs)$/.test(f)) continue;
+    const re = /\bfrom\s*["']([^"']+)["']/g;
+    let m;
+    while ((m = re.exec(text(f)))) {
+      const target = resolveSpec(f, m[1]);
+      if (!target || target === f) continue;
+      if (!namedGraph.out.has(f)) namedGraph.out.set(f, new Set());
+      namedGraph.out.get(f).add(target);
+      if (!namedGraph.in.has(target)) namedGraph.in.set(target, new Set());
+      namedGraph.in.get(target).add(f);
+    }
+  }
+}
+function reach(file, edges, seen) {
+  for (const next of edges.get(file) || []) {
+    if (!seen.has(next)) {
+      seen.add(next);
+      reach(next, edges, seen);
+    }
+  }
+  return seen;
+}
+const packageFiles = new Map();
+function styleScope(file) {
+  if (!namedGraph) {
+    buildNamedGraph();
+    // vendored libraries included: they render markup these styles target
+    // (chartist's .ct-* classes)
+    for (const f of allFiles) {
+      if (!/\.(js|mjs|cjs|html)$/.test(f)) continue;
+      const pkg = packageOf(f);
+      if (!packageFiles.has(pkg)) packageFiles.set(pkg, []);
+      packageFiles.get(pkg).push(f);
+    }
+  }
+  return [
+    ...new Set([
+      file,
+      ...(packageFiles.get(packageOf(file)) || []),
+      ...reach(file, namedGraph.in, new Set()),
+      ...reach(file, namedGraph.out, new Set()),
+    ]),
+  ];
+}
+
+let lightDom = null;
+function lightDomFiles() {
+  if (!lightDom) {
+    lightDom = usageFiles.filter(
+      (f) => /\.js$/.test(f) && /createRenderRoot\s*\(/.test(text(f)),
+    );
+  }
+  return lightDom;
+}
+
+function unusedSelectors(file, ast, findings) {
+  const src = text(file);
+  const found = new Map();
+  const tags = new Map();
+  // a theme's page-level sheet styles authored content in the document,
+  // which no template here draws
+  const pageSheets = [];
+  walkAst(ast.program, (node) => {
+    if (
+      node.type === "ClassMethod" &&
+      node.key.type === "Identifier" &&
+      node.key.name === "HAXCMSGlobalStyleSheetContent"
+    ) {
+      pageSheets.push([node.start, node.end]);
+    }
+  });
+  walkAst(ast.program, (node) => {
+    if (
+      node.type !== "TaggedTemplateExpression" ||
+      node.tag.type !== "Identifier" ||
+      node.tag.name !== "css"
+    )
+      return;
+    if (pageSheets.some(([s, e]) => node.start >= s && node.end <= e)) return;
+    // keep line numbers: an expression becomes as many newlines as it spans
+    const quasis = node.quasi.quasis;
+    let cssText = "";
+    quasis.forEach((q, i) => {
+      cssText += q.value.raw;
+      if (i < quasis.length - 1) {
+        const gap = src.slice(q.end, quasis[i + 1].start);
+        cssText += " " + "\n".repeat((gap.match(/\n/g) || []).length);
+      }
+    });
+    let parsed = null;
+    try {
+      parsed = postcss.parse(cssText);
+    } catch {
+      return;
+    }
+    const firstLine = quasis[0].loc.start.line;
+    parsed.walkRules((rule) => {
+      if (rule.parent.type === "atrule" && /keyframes$/.test(rule.parent.name))
+        return;
+      const selector = rule.selector
+        .replace(/\/\*[\s\S]*?\*\//g, " ")
+        .replace(/\[[^\]]*\]/g, " ")
+        .replace(
+          /(:host(-context)?|::slotted)\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)/g,
+          " ",
+        );
+      // html / body never sit in a shadow root: a rule naming them is for
+      // the document
+      if (/(^|[\s>+~,])(html|body)(?![\w-])/.test(selector)) return;
+      const re = /([.#])(-?[A-Za-z_][\w-]*)/g;
+      let m;
+      while ((m = re.exec(selector))) {
+        const key = m[1] + m[2];
+        if (!found.has(key)) {
+          found.set(key, firstLine + rule.source.start.line - 1);
+        }
+      }
+      // type selectors: what is left once classes, ids, pseudo-classes and
+      // their arguments (:not(p), :nth-child(odd)) are gone
+      const bare = selector
+        .replace(/::?[\w-]+\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)/g, " ")
+        .replace(/::?[\w-]+/g, " ")
+        .replace(/[.#]-?[A-Za-z_][\w-]*/g, " ");
+      const tagRe = /(?<![\w-])([a-z][a-z0-9-]*)(?![\w-])/g;
+      while ((m = tagRe.exec(bare))) {
+        if (!tags.has(m[1])) {
+          tags.set(m[1], firstLine + rule.source.start.line - 1);
+        }
+      }
+    });
+  });
+  if (!found.size && !tags.size) return;
+  const scopeFiles = styleScope(file);
+  const scope = scopeFiles.map(markupNames);
+  // an element that writes HTML it does not hold as a template (authored
+  // content, markdown, a vendored renderer) can draw any tag
+  const pkg = packageOf(file);
+  const drawsUnknownMarkup = (packageFiles.get(pkg) || []).some(
+    (f) =>
+      (isVendored(f) && /\.js$/.test(f)) ||
+      (/\.js$/.test(f) &&
+        !isDev(f) &&
+        /unsafeHTML|unsafeSVG|innerHTML|outerHTML|insertAdjacentHTML|DOMParser|createContextualFragment|cloneNode|importNode/.test(
+          text(f),
+        )),
+  );
+  if (!drawsUnknownMarkup) {
+    for (const [tag, line] of tags) {
+      const drawn = new RegExp(
+        `<${escapeRe(tag)}(?![\\w-])|["'\`]${escapeRe(tag)}["'\`]`,
+      );
+      if (scopeFiles.some((f) => drawn.test(text(f)))) continue;
+      // an element that renders into light DOM (site-active-title's <h1>)
+      // puts its template in the shadow root of whatever holds it
+      if (lightDomFiles().some((f) => drawn.test(text(f)))) continue;
+      findings.push({
+        rule: "unused-selector",
+        file,
+        line,
+        name: `<${tag}>`,
+        message: `${tag} is styled but no template these styles reach draws a <${tag}>`,
+      });
+    }
+  }
+  for (const [key, line] of found) {
+    const name = key.slice(1);
+    const used = scope.some(
+      (s) =>
+        s.names.has(name) ||
+        [...s.prefixes].some((p) => name.startsWith(p)) ||
+        [...s.suffixes].some((x) => name.endsWith(x)),
+    );
+    if (used) continue;
+    findings.push({
+      rule: "unused-selector",
+      file,
+      line,
+      name: key,
+      message: `${key} is styled but no markup these styles reach names it`,
+    });
+  }
+}
+
 // ---------------------------------------------------------------------------
 // run
 // ---------------------------------------------------------------------------
@@ -531,6 +774,7 @@ for (const file of checkFiles) {
   if (!ast) continue;
   unrenderedImports(file, ast, findings);
   uncalledMethods(file, ast, findings);
+  unusedSelectors(file, ast, findings);
 }
 vendorCopies(targets, findings);
 
@@ -561,7 +805,7 @@ show
 const byRule = (list, rule) => list.filter((f) => f.rule === rule).length;
 console.log(
   `dead-code-check: ${checkFiles.length} file(s), ${fresh.length} new finding(s) ` +
-    `(${byRule(fresh, "unrendered-import")} unrendered imports, ${byRule(fresh, "uncalled-method")} uncalled methods, ${byRule(fresh, "vendor-copy")} vendor copies), ` +
+    `(${byRule(fresh, "unrendered-import")} unrendered imports, ${byRule(fresh, "uncalled-method")} uncalled methods, ${byRule(fresh, "vendor-copy")} vendor copies, ${byRule(fresh, "unused-selector")} unused selectors), ` +
     `${findings.length - fresh.length} baselined`,
 );
 if (stale.length) {

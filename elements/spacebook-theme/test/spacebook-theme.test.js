@@ -1,4 +1,4 @@
-import { html, fixture, expect } from "@open-wc/testing";
+import { html, fixture, expect, waitUntil } from "@open-wc/testing";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import "../spacebook-theme.js";
 
@@ -93,5 +93,47 @@ describe("SpacebookTheme autorun disposal (issue 3106)", () => {
     await new Promise((resolve) => setTimeout(resolve, 80));
     expect(el.editMode).to.equal(before);
     store.editMode = savedEditMode;
+  });
+});
+
+describe("SpacebookTheme site title and skip link", () => {
+  let element;
+  let savedManifest;
+
+  before(() => {
+    savedManifest = store.manifest;
+    store.manifest = {
+      id: "sb-title",
+      title: "Spacebook Title Site",
+      metadata: {
+        site: { name: "spacebook-title-site" },
+        platform: {},
+        theme: { variables: {} },
+      },
+      items: [],
+    };
+  });
+
+  after(() => {
+    store.manifest = savedManifest;
+  });
+
+  beforeEach(async () => {
+    element = await fixture(html`<spacebook-theme></spacebook-theme>`);
+    await element.updateComplete;
+  });
+
+  it("shows the site title, not its machine name", async () => {
+    await waitUntil(() => {
+      const span = element.shadowRoot.querySelector(".site-title");
+      return span && span.textContent.trim() === "Spacebook Title Site";
+    }, "site title renders");
+  });
+
+  it("keeps the skip link first in the header landmark", () => {
+    const link = element.shadowRoot.querySelector(".skip-link");
+    expect(
+      element.shadowRoot.querySelector("header.site-header > :first-child"),
+    ).to.equal(link);
   });
 });

@@ -351,6 +351,9 @@ class SimpleFields extends SimpleFieldsLite {
             element: "simple-fields-array",
             noWrap: true,
             descriptionProperty: "description",
+            properties: {
+              fixedLength: "fixedLength",
+            },
             child: {
               element: "simple-fields-array-item",
               noWrap: true,

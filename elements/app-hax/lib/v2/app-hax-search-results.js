@@ -116,22 +116,6 @@ export class AppHaxSearchResults extends I18NMixin(SimpleColors) {
           margin: 0 auto;
           position: relative;
         }
-        .pager-container {
-          display: flex;
-          flex-direction: column;
-          justify-content: center;
-          align-items: center;
-          gap: var(--ddd-spacing-2, 8px);
-          margin-right: var(--ddd-spacing-4, 16px);
-          padding: var(--ddd-spacing-1, 4px);
-          flex-shrink: 0;
-          scrollbar-width: none;
-          -ms-overflow-style: none;
-        }
-
-        .pager-container::-webkit-scrollbar {
-          display: none;
-        }
 
         /* tray pager: 32px outlined icon buttons, as in the admin layer */
         .scroll-left,

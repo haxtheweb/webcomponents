@@ -74,6 +74,30 @@ describe("DesignSystemManager font loading", () => {
     );
   });
 
+  it("leaves a family the server-drawn page declares as it is", async () => {
+    const style = globalThis.document.createElement("style");
+    style.setAttribute("data-haxcms-ssr", "");
+    style.textContent =
+      '@font-face{font-family:"Roboto Condensed";src:url(./c.woff2)}';
+    globalThis.document.head.appendChild(style);
+    try {
+      const manager = globalThis.DesignSystemManager.requestAvailability();
+      manager.addDesignSystem({
+        name: "fonts-test-drawn",
+        styles: [],
+        fonts: DDDFonts,
+      });
+      manager.active = "fonts-test-drawn";
+      await manager.updateComplete;
+      const files = [
+        ...globalThis.document.head.querySelectorAll('link[data-ds="font"]'),
+      ].map((l) => new URL(l.href).pathname.split("/").pop());
+      expect(files).to.deep.equal(["roboto.css", "roboto-slab.css"]);
+    } finally {
+      style.remove();
+    }
+  });
+
   it("is empty for no fonts", () => {
     expect(mergeGoogleFontsURLs(undefined)).to.deep.equal([]);
   });

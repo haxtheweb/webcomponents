@@ -1,0 +1,112 @@
+name: theme-shells
+
+# INFORMATIONAL for now: how much a server-drawn theme moves the page
+# (haxtheweb/issues#3431). Results land in the job summary and a regression is
+# a warning on the run; the job stays green and does not block merging. The
+# numbers depend on the runner's speed (a slower one paints a theme's drawn
+# copy before its code takes over), so this reports until a slowed-CPU run is
+# steady enough to block on.
+#
+# scripts/theme-shell-check.mjs makes a small test site with the HAX CLI,
+# builds it for each theme twice (theme drawn by the server, and plain), serves
+# both locally and loads them in Chromium at 1280 and 412 wide. A theme
+# regresses when the layout shift its drawing adds goes past its entry in
+# scripts/theme-shell-check.baseline.json (plus a tolerance), or when it stops
+# being drawn. The CLI and haxcms-nodejs come from their main branches, so the
+# check uses the same renderer the next release will. See CONTRIBUTING.md,
+# "Server-drawn theme check".
+#
+# Pull requests check the themes whose folders they change, plus a few that
+# cover the shared code when that changes; a manual run can check them all.
+# Runs on pull_request (not pull_request_target): no secrets, read-only token.
+on:
+  # No branch filter: stacked PRs (base is another feature branch) must run too.
+  pull_request:
+    paths:
+      - "elements/*-theme/**"
+      - "elements/clean-one/**"
+      - "elements/clean-two/**"
+      - "elements/haxcms-elements/lib/core/**"
+      - "elements/haxcms-elements/lib/ui-components/**"
+      - "elements/haxcms-elements/lib/themes.json"
+      - "elements/d-d-d/lib/**"
+      - "elements/replace-tag/**"
+      - "elements/map-menu/**"
+      - "scripts/theme-shell-check*"
+      - ".github/workflows/theme-shells.yml"
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Check every theme the theme picker shows"
+        type: boolean
+        required: false
+        default: false
+      cpu_slowdown:
+        description: "Slow the CPU this many times while pages load (1 to 20; blank for full speed)"
+        type: string
+        required: false
+        default: ""
+permissions:
+  contents: read
+concurrency:
+  group: theme-shells-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  theme-shells:
+    name: Server-drawn themes (informational)
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      # the PR merge commit with its base as first parent, so HEAD^1..HEAD is
+      # exactly this pull request's change
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Checkout the HAX CLI (main)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: haxtheweb/create
+          path: _theme-shells/create
+          persist-credentials: false
+      - name: Checkout haxcms-nodejs (main)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: haxtheweb/haxcms-nodejs
+          path: _theme-shells/haxcms-nodejs
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: yarn
+      - name: Install
+        run: yarn install --frozen-lockfile
+      - name: Build the CLI with haxcms-nodejs from main
+        run: |
+          set -euo pipefail
+          # each repo's own lockfile: yarn for haxcms-nodejs, npm for the CLI
+          (cd _theme-shells/haxcms-nodejs && yarn install --frozen-lockfile --ignore-scripts && yarn run build)
+          (cd _theme-shells/create && npm ci --ignore-scripts && npm run build)
+          rm -rf _theme-shells/create/node_modules/@haxtheweb/haxcms-nodejs
+          ln -s "$PWD/_theme-shells/haxcms-nodejs" _theme-shells/create/node_modules/@haxtheweb/haxcms-nodejs
+      - name: Install Playwright Chromium
+        # the local path, not the $/ self-repository form: $/ downloads the
+        # whole repo as an action archive, and that extraction fails here
+        uses: ./.github/actions/setup-playwright # zizmor: ignore[self-repository]
+        timeout-minutes: 12
+        with:
+          fonts: "false"
+      - name: Server-drawn themes
+        env:
+          ALL: ${{ github.event.inputs.all }}
+          # the script reads only 1 to 20 from this; anything else is full speed
+          THEME_SHELLS_CPU_SLOWDOWN: ${{ github.event.inputs.cpu_slowdown }}
+        run: |
+          set -euo pipefail
+          if [[ "${ALL:-false}" == "true" ]]; then
+            node scripts/theme-shell-check.mjs --all --report-only --cli _theme-shells/create
+          else
+            node scripts/theme-shell-check.mjs --base HEAD^1 --report-only --cli _theme-shells/create
+          fi

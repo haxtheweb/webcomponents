@@ -261,34 +261,6 @@ class CollectionsTheme extends HAXCMSOperationButtons(
           margin: 24px 0 0 0;
           padding: 0;
         }
-        .legal-statement {
-          display: flex;
-          margin: 0;
-          padding: 10px 0px 0px;
-        }
-        .legal-item {
-          color: #ffffff;
-          padding: 0px 8px 24px;
-          border-right: 2px solid #ffffff;
-          height: 0px;
-          margin: 0;
-        }
-        .legal-item:last-child {
-          border: none;
-        }
-        .legal-item a {
-          text-decoration: none;
-          color: var(--ddd-theme-default-white, #ffffff);
-        }
-        .legal-item a:focus-visible,
-        .legal-item a:hover {
-          color: var(--ddd-theme-default-skyLight, #ccf0ff);
-          text-decoration: underline;
-        }
-        .legal-item a:focus-visible {
-          outline: 2px solid currentColor;
-          outline-offset: 4px;
-        }
         a:focus-visible,
         button:focus-visible {
           outline: 2px solid currentColor;

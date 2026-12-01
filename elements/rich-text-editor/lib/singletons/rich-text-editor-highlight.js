@@ -141,6 +141,9 @@ globalThis.RichTextEditorHighlight.requestAvailability = () => {
   if (!globalThis.RichTextEditorHighlight.instance) {
     globalThis.RichTextEditorHighlight.instance =
       globalThis.document.createElement("rich-text-editor-highlight");
+    // idle until wrap() highlights a range; shown empty it drew a stray
+    // dotted line wherever the end of the page body landed
+    globalThis.RichTextEditorHighlight.instance.hidden = true;
     if (globalThis.document && globalThis.document.body) {
       globalThis.document.body.appendChild(
         globalThis.RichTextEditorHighlight.instance,

@@ -94,12 +94,6 @@ export class SiteView extends I18NMixin(DDD) {
             rgba(255, 255, 255, 0.04)
           );
         }
-        .refresh-btn {
-          display: inline-flex;
-          align-items: center;
-          gap: var(--ddd-spacing-2);
-          margin-top: var(--ddd-spacing-2);
-        }
       `,
     ];
   }

@@ -583,9 +583,6 @@ class RpgCharacter extends SimpleColors {
           padding: 0;
           text-align: initial;
         }
-        #cardcircle {
-          fill: var(--ddd-theme-accent, var(--rpg-character-accent, yellow));
-        }
         .flag-text {
           font-family: var(--ddd-font-navigation, monospace);
           font-weight: var(--ddd-font-weight-bold, bold);

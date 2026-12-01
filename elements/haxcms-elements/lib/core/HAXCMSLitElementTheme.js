@@ -187,11 +187,92 @@ class HAXCMSLitElementTheme extends HAXCMSTheme(
   }
   /**
    * Resolves once the store holds the page this theme was drawn for (its
-   * item is the active item), or after serverTakeoverTimeout.
+   * item is the active item) and the elements the server drew in it are
+   * defined, or after serverTakeoverTimeout.
    * @param {String} itemId the data-haxcms-ssr value
    * @returns {Promise}
    */
   __whenServerPageIsLoaded(itemId) {
+    const started = Date.now();
+    const timeout = this.constructor.serverTakeoverTimeout;
+    const remaining = () => Math.max(0, timeout - (Date.now() - started));
+    return this.__whenStorePageIsActive(itemId, timeout)
+      .then(() => this.__whenServerElementsAreDefined(remaining()))
+      .then(() => this.__within(this.serverTakeoverReady(), remaining()));
+  }
+  /**
+   * What else a theme the server drew waits for before it draws itself
+   * (a stylesheet it fetches, say); the wait still ends at
+   * serverTakeoverTimeout
+   * @returns {Promise}
+   */
+  serverTakeoverReady() {
+    return Promise.resolve();
+  }
+  // resolves when the promise settles or after wait (ms), whichever is first
+  __within(promise, wait) {
+    if (!promise || typeof promise.then !== "function" || wait <= 0) {
+      return Promise.resolve();
+    }
+    return new Promise((resolve) => {
+      const timer = setTimeout(resolve, wait);
+      const done = () => {
+        clearTimeout(timer);
+        resolve();
+      };
+      promise.then(done, done);
+    });
+  }
+  /**
+   * The elements the server drew in this theme (the site menu replace-tag
+   * turns into, for one) that the registry can load: once they are defined,
+   * the theme's first render has them at once, where it otherwise drew a
+   * placeholder first and moved when they loaded.
+   * @param {Number} wait the most to wait (ms)
+   * @returns {Promise}
+   */
+  __whenServerElementsAreDefined(wait) {
+    const loader =
+      globalThis.WCAutoload && globalThis.WCAutoload.requestAvailability
+        ? globalThis.WCAutoload.requestAvailability()
+        : null;
+    const registry = loader && loader.registry;
+    if (!this.shadowRoot || !registry || !registry.list || wait <= 0) {
+      return Promise.resolve();
+    }
+    const tags = new Set();
+    this.shadowRoot.querySelectorAll(":not(:defined)").forEach((el) => {
+      const tag = el.localName;
+      if (tag.includes("-") && registry.list[tag]) {
+        tags.add(tag);
+      }
+    });
+    if (tags.size === 0) {
+      return Promise.resolve();
+    }
+    const defined = Array.from(tags).map((tag) => {
+      registry.loadDefinition(tag);
+      return globalThis.customElements.whenDefined(tag);
+    });
+    return new Promise((resolve) => {
+      const timer = setTimeout(resolve, wait);
+      Promise.all(defined).then(
+        () => {
+          clearTimeout(timer);
+          resolve();
+        },
+        () => {
+          clearTimeout(timer);
+          resolve();
+        },
+      );
+    });
+  }
+  /**
+   * Resolves once the store's active item is itemId, or after wait (ms)
+   * @returns {Promise}
+   */
+  __whenStorePageIsActive(itemId, wait) {
     return new Promise((resolve) => {
       let disposer = null;
       let timer = null;
@@ -206,7 +287,7 @@ class HAXCMSLitElementTheme extends HAXCMSTheme(
         }
         resolve();
       };
-      timer = setTimeout(done, this.constructor.serverTakeoverTimeout);
+      timer = setTimeout(done, wait);
       disposer = autorun(() => {
         const item = toJS(store.activeItem);
         if (item && String(item.id) === String(itemId)) {

@@ -46,5 +46,6 @@
   "unableToCompleteOperationStatus": "Unable to complete operation ({status})",
   "normalizedPageSlugs": "Normalized {count} page slugs",
   "createdTitle": "Created {title}!",
-  "processing": "Processing"
+  "processing": "Processing",
+  "siteDetailsEndpointUnavailable": "Site details update endpoint is not available."
 }

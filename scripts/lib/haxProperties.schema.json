@@ -447,6 +447,10 @@
         "hideDuplicate": {
           "type": "boolean"
         },
+        "fixedLength": {
+          "description": "inputMethod array: one item per thing the data already has (a slide, a question), so items cannot be added, removed, copied or reordered.",
+          "type": "boolean"
+        },
         "expanded": {
           "type": "boolean"
         },

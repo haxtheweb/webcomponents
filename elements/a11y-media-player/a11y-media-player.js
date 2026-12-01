@@ -601,10 +601,6 @@ class A11yMediaPlayer extends SchemaBehaviors(
           min-width: 0;
         }
 
-        #captionlink:link {
-          text-decoration: none;
-        }
-
         #player-and-controls,
         #player,
         #player > *,
@@ -897,10 +893,6 @@ class A11yMediaPlayer extends SchemaBehaviors(
           padding: var(--ddd-spacing-2) var(--ddd-spacing-4);
           font-size: var(--ddd-font-size-xs);
           font-weight: bold;
-        }
-
-        .media-type {
-          font-style: italic;
         }
 
         /* transcript: search row, then the cues */
@@ -2951,7 +2943,8 @@ class A11yMediaPlayer extends SchemaBehaviors(
    * @returns {boolean}
    */
   get hasCaptions() {
-    return this.cues.length > 1;
+    // a captions file with one line is still captions
+    return this.cues.length > 0;
   }
 
   /**

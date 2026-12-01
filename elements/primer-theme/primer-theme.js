@@ -39,6 +39,14 @@ class PrimerTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
   static get tag() {
     return "primer-theme";
   }
+  /**
+   * Below this width the navigation overlays the page and starts closed
+   * (sidebar-open). A page the server drew applies it before its first
+   * paint (haxtheweb/issues#3431).
+   */
+  static get sidebarMediaQuery() {
+    return "(max-width: 1011px)";
+  }
 
   HAXCMSGlobalStyleSheetContent() {
     return [
@@ -456,7 +464,7 @@ class PrimerTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
 
   connectedCallback() {
     super.connectedCallback();
-    this.__mq = globalThis.matchMedia("(max-width: 1011px)");
+    this.__mq = globalThis.matchMedia(this.constructor.sidebarMediaQuery);
     this.__mqHandler = (e) => {
       this._mobile = e.matches;
       // the drawer overlays the page on small screens, so start closed

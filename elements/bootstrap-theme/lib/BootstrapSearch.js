@@ -2,7 +2,7 @@
  * Copyright 2021 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
  */
-import { LitElement, html, css } from "lit";
+import { LitElement, html, css, isServer } from "lit";
 import "mobx";
 import { adoptBootstrapStylesheet } from "./BootstrapStylesheetManager.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
@@ -88,6 +88,13 @@ class BootstrapSearch extends I18NMixin(LitElement) {
 
   render() {
     return html`
+      ${
+        isServer
+          ? // a server render (haxtheweb/issues#3431) has no adopted
+            // stylesheet: the page links Bootstrap's styles instead
+            html`<link rel="stylesheet" href="${this._bootstrapPath}" />`
+          : ""
+      }
       <form class="d-flex" role="search" @submit=${this.handleSubmit}>
         <label for="bootstrap-search-input" class="visually-hidden"
           >${this.t.searchSiteContent}</label

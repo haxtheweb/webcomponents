@@ -42,6 +42,17 @@ describe("lrn-vocab behavior", () => {
     expect(button.textContent).to.equal("breaching");
   });
 
+  it("renders no button, so no unnamed focus stop, without a term", async () => {
+    const el = await fixture(html`<lrn-vocab></lrn-vocab>`);
+    expect(el.shadowRoot.querySelector("button")).to.equal(null);
+    await expect(el).shadowDom.to.be.accessible();
+    el.term = "breaching";
+    await el.updateComplete;
+    expect(el.shadowRoot.querySelector("button").textContent).to.equal(
+      "breaching",
+    );
+  });
+
   it("renders description microdata as a meta oer:description", async () => {
     const el = await fixture(html`
       <lrn-vocab term="breaching" description="whale business"></lrn-vocab>

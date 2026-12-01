@@ -667,27 +667,6 @@ export class HaxmaTheme extends I18NMixin(
           margin-bottom: var(--ddd-spacing-4);
         }
 
-        .footer-links {
-          list-style: none;
-          padding: 0;
-          margin: 0;
-        }
-
-        .footer-links li {
-          margin-bottom: var(--ddd-spacing-2);
-        }
-
-        .footer-links a {
-          color: var(--haxma-text);
-          text-decoration: none;
-          font-size: 0.875rem;
-          transition: color 0.2s;
-        }
-
-        .footer-links a:hover {
-          color: var(--haxma-primary);
-        }
-
         .footer-page-grid {
           display: grid;
           grid-template-columns: repeat(2, 1fr);
@@ -795,11 +774,10 @@ export class HaxmaTheme extends I18NMixin(
     const manifest = this.manifest || {};
     const metadata = manifest.metadata || {};
     const site = metadata.site || {};
+    // the site's title, not its machine name (site.name is the folder slug)
+    const siteTitle = manifest.title || site.name;
     return html`
       <div class="app-container">
-        <a class="skip-link" href="#contentcontainer"
-          >${this.t.skipToContent}</a
-        >
         <!-- Mobile nav overlay -->
         <button
           class="mobile-nav-overlay"
@@ -810,10 +788,14 @@ export class HaxmaTheme extends I18NMixin(
 
         <!-- Fixed Header -->
         <header class="site-header">
+          <!-- skip link first, inside a landmark so nothing sits outside one -->
+          <a class="skip-link" href="#contentcontainer"
+            >${this.t.skipToContent}</a
+          >
           <nav class="header-nav" aria-label="${this.t.primary}">
             <!-- Brand/Logo -->
             <a href="" class="nav-brand">
-              <span>${site.name || "HAXma"}</span>
+              <span>${siteTitle || "HAXma"}</span>
             </a>
 
             <!-- Desktop Navigation Menu -->
@@ -984,7 +966,7 @@ export class HaxmaTheme extends I18NMixin(
           <div class="footer-content">
             <!-- Brand Section -->
             <div class="footer-brand">
-              <div class="brand-title">${site.name || "HAXma"}</div>
+              <div class="brand-title">${siteTitle || "HAXma"}</div>
               <div class="brand-description">
                 ${manifest.description || this.t.defaultSiteDescription}
               </div>

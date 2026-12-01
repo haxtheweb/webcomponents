@@ -542,7 +542,6 @@ class TrainingTheme extends HAXCMSOperationButtons(
           --site-git-corner-background: transparent;
           background-color: var(--ddd-theme-default-potential0, transparent);
         }
-        .email-btn,
         .print-branch-btn simple-icon-button-lite,
         .pdf-page-btn simple-icon-button-lite {
           --simple-icon-height: 24px;

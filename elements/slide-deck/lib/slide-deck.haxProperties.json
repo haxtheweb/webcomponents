@@ -12,10 +12,19 @@
   },
   "gizmo": {
     "title": "Slide deck",
-    "description": "Present an imported PowerPoint deck slide by slide, with speaker notes.",
+    "description": "Present an imported PowerPoint deck slide by slide, with speaker notes and optional narration recorded per slide.",
     "icon": "image:slideshow",
     "color": "purple",
-    "tags": ["Media", "presentation", "slides", "powerpoint", "pptx"],
+    "tags": [
+      "Media",
+      "presentation",
+      "slides",
+      "powerpoint",
+      "pptx",
+      "narration",
+      "lecture",
+      "audio"
+    ],
     "handles": [
       {
         "type": "pptx",
@@ -45,6 +54,62 @@
         }
       },
       {
+        "property": "narration",
+        "title": "Narration",
+        "description": "Record or upload what you say over each slide, with an optional WebVTT captions file. Leave a slide empty if it explains itself.",
+        "inputMethod": "array",
+        "itemLabel": "title",
+        "fixedLength": true,
+        "properties": [
+          {
+            "property": "title",
+            "title": "Slide",
+            "inputMethod": "textfield",
+            "disabled": true
+          },
+          {
+            "property": "audio",
+            "title": "Audio",
+            "description": "Record it here or upload an mp3.",
+            "inputMethod": "haxupload",
+            "icon": "av:mic",
+            "uploadRequirements": {
+              "extensions": [".mp3", ".m4a", ".wav", ".ogg", ".webm"]
+            }
+          },
+          {
+            "property": "captions",
+            "title": "Captions file (WebVTT)",
+            "description": "Optional: timed captions from a .vtt file.",
+            "inputMethod": "haxupload",
+            "icon": "av:closed-caption",
+            "uploadRequirements": {
+              "extensions": [".vtt"]
+            }
+          }
+        ]
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Seconds on slides without narration",
+        "description": "How long a slide with nothing recorded stays up when the lecture plays. 10 when left empty.",
+        "inputMethod": "number",
+        "icon": "av:av-timer",
+        "min": 3,
+        "max": 60
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Narration layout",
+        "description": "Where the narration player sits: below the slide, or beside it on wide screens and in full screen. Learners can change it from Layout.",
+        "inputMethod": "select",
+        "icon": "icons:view-quilt",
+        "options": {
+          "below": "Below the slide",
+          "side": "Beside the slide"
+        }
+      },
+      {
         "property": "deckId",
         "title": "Deck id",
         "description": "Only needed when a page holds more than one deck, so slide links stay distinct",
@@ -64,8 +129,15 @@
     "developer": []
   },
   "saveOptions": {
-    "wipeSlot": true,
-    "unsetAttributes": ["deck", "status", "rendered"]
+    "wipeSlot": false,
+    "unsetAttributes": [
+      "deck",
+      "status",
+      "rendered",
+      "slide",
+      "mode",
+      "narration"
+    ]
   },
   "demoSchema": [
     {

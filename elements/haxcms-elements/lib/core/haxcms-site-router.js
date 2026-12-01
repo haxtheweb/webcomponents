@@ -202,6 +202,29 @@ class HAXCMSSiteRouter extends HTMLElement {
       e.detail.location.route.path = e.detail.location.search;
       e.detail.location.route.component = `fake-${item.id}-e`;
       store.location = e.detail.location;
+    }
+    // a ?p=/slug that matches no page is a miss on the static host: show the
+    // 404 view at that address instead of falling through to the home page.
+    // Internal x/ routes arrive here too and resolve the same way a direct
+    // hit on them does: through the 404 route's params.
+    else if (
+      e.detail.location.route.name === "home" &&
+      e.detail.location.search.startsWith("?p=/") &&
+      e.detail.location.search.replace("?p=/", "").split("&")[0] !== ""
+    ) {
+      const missed = e.detail.location.search.replace("?p=/", "").split("&")[0];
+      globalThis.history.replaceState({}, null, missed);
+      e.detail.location.search = "";
+      // a new route object: the one on the event is the router's own home route
+      e.detail.location.route = {
+        path: "/(.*)",
+        name: "404",
+        component: "fake-404-e",
+      };
+      e.detail.location.params = Object.assign({}, e.detail.location.params, {
+        0: missed,
+      });
+      store.location = e.detail.location;
     } else {
       store.location = e.detail.location;
     }
