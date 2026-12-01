@@ -162,6 +162,82 @@ export function replaceTagsInPlace(root, excluded = []) {
 }
 
 /**
+ * Load the definitions of the custom elements under root that aren't
+ * defined yet, each when it comes near the viewport, without touching the
+ * elements: they stay where they are, as painted, and upgrade in place once
+ * their definition arrives. For content a server already drew
+ * (haxtheweb/issues#3431): swapping it for replace-tag put a "Loading..."
+ * placeholder where the painted element was, then the element back, and
+ * each swap moved everything below it. Content inside <template> is left
+ * alone, as with replaceTagsInPlace.
+ * @param {ParentNode} root
+ * @param {Array<String>} excluded tag names to leave alone
+ * @param {Function} [load] loads one tag's definition (the registry by default)
+ * @returns {Number} how many elements are waiting for a definition
+ */
+export function loadInPlaceWhenSeen(root, excluded = [], load = null) {
+  if (!root || !root.querySelectorAll) {
+    return 0;
+  }
+  const registry = globalThis.customElements;
+  const requested = new Set();
+  const loadTag =
+    load ||
+    ((tag) =>
+      import("@haxtheweb/wc-autoload/wc-autoload.js").then(() =>
+        globalThis.WCAutoload.process().then(() =>
+          globalThis.WCAutoload.requestAvailability().registry.loadDefinition(
+            tag,
+          ),
+        ),
+      ));
+  const request = (tag) => {
+    if (requested.has(tag) || (registry && registry.get(tag))) {
+      return;
+    }
+    requested.add(tag);
+    Promise.resolve()
+      .then(() => loadTag(tag))
+      .catch(() => {
+        // a tag the registry doesn't know stays as it was painted
+      });
+  };
+  const waiting = [];
+  root.querySelectorAll("*").forEach((el) => {
+    const tag = el.tagName.toLowerCase();
+    if (
+      tag.indexOf("-") === -1 ||
+      excluded.includes(tag) ||
+      (registry && registry.get(tag))
+    ) {
+      return;
+    }
+    waiting.push(el);
+  });
+  if (!waiting.length) {
+    return 0;
+  }
+  if (typeof globalThis.IntersectionObserver !== "function") {
+    waiting.forEach((el) => request(el.tagName.toLowerCase()));
+    return waiting.length;
+  }
+  // a little before it is on screen, so most finish before they are seen
+  const observer = new globalThis.IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          observer.unobserve(entry.target);
+          request(entry.target.tagName.toLowerCase());
+        }
+      });
+    },
+    { rootMargin: "200px 0px" },
+  );
+  waiting.forEach((el) => observer.observe(el));
+  return waiting.length;
+}
+
+/**
  * The theme a static page's server drew inside the builder, or null: a
  * direct child carrying the haxcms-theme-element class and the
  * data-haxcms-ssr marker the static renderer writes (haxtheweb/issues#3431).
@@ -928,6 +1004,9 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
         this.__themeDefaultPalette = store.themeElement.dataPalette;
         this._applyThemePalette(store.themeElement, this.themeData);
         this._scheduleThemePaletteReapply(this.themeData);
+        if (typeof this._networkBar === "function") {
+          this._networkBar(newValue);
+        }
         return;
       }
       this.serverShell = false;
@@ -950,9 +1029,47 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
       this._applyThemePalette(store.themeElement, this.themeData);
       this.appendChild(store.themeElement);
       this._scheduleThemePaletteReapply(this.themeData);
+      if (typeof this._networkBar === "function") {
+        this._networkBar(newValue);
+      }
     }
   }
-
+  /**
+   * The HAX network bar above the theme, for a site whose theme settings
+   * ask for it (network: "hax") and a theme that doesn't draw it itself; a
+   * static page's server drew it already, and that one is kept. The
+   * placement code (utils/network-bar-place.js) only loads for a site that
+   * asks for the bar, or one that had it before a theme change.
+   * @param {String} themeTag
+   */
+  _networkBar(themeTag) {
+    const themeData =
+      this.themeData ||
+      (store.manifest && store.manifest.metadata
+        ? store.manifest.metadata.theme
+        : null);
+    const wanted = !!(
+      themeData &&
+      themeData.variables &&
+      themeData.variables.network === "hax"
+    );
+    if (!wanted && !this.__networkBarLoaded) {
+      return;
+    }
+    import("./utils/network-bar-place.js")
+      .then((placement) => {
+        this.__networkBarLoaded = true;
+        placement.networkBarForTheme(
+          themeTag,
+          themeData,
+          () =>
+            !!store.themeElement && store.themeElement.localName === themeTag,
+        );
+      })
+      .catch(() => {
+        // the site works without the bar
+      });
+  }
   _getThemePalette(themeData) {
     let palette = null;
     if (
@@ -1589,8 +1706,10 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
    * them made the browser count the page's main content as painted late and
    * loaded its images twice. The kept content gets what a fresh insert
    * gets: stray scripts neutralized, the sanitize pass, frames held for
-   * consent (the ones the server held too), and custom elements turned into
-   * replace-tag so they still load when seen. Taken once, for that page only.
+   * consent (the ones the server held too), and custom elements that load
+   * when seen. They load in place (loadInPlaceWhenSeen), not swapped for
+   * replace-tag: the swap put a placeholder where the painted element was
+   * and moved the page below it. Taken once, for that page only.
    * @param {HTMLElement} theme
    * @returns {Boolean} true when the content was kept
    */
@@ -1614,11 +1733,10 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
     for (let i = 0; i < theme.children.length; i++) {
       sanitizeNodeTree(theme.children[i]);
     }
-    // before the consent panels go in, as with a fresh insert (the string
-    // pass runs before them), so a panel is never turned into a replace-tag
-    replaceTagsInPlace(theme, HAXCMSSiteBuilder.replaceTagExcludedTags);
     adoptHeldIframes(theme);
     gateIframes(theme);
+    // after the consent panels go in: their elements load like the rest
+    loadInPlaceWhenSeen(theme, HAXCMSSiteBuilder.replaceTagExcludedTags);
     return true;
   }
   replaceTagReplacement(html) {

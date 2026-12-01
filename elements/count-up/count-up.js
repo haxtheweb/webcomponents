@@ -2,7 +2,7 @@
  * Copyright 2019 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
  */
-import { LitElement, html, css } from "lit";
+import { LitElement, html, css, isServer } from "lit";
 import { IntersectionObserverMixin } from "@haxtheweb/intersection-element/lib/IntersectionObserverMixin.js";
 import { DDDAccentStyles } from "@haxtheweb/d-d-d/lib/DDDAccent.js";
 import { CountUp } from "./lib/countup.js";
@@ -75,7 +75,15 @@ class CountUpElement extends IntersectionObserverMixin(LitElement) {
   render() {
     return html` <div class="wrapper">
       <slot name="prefix"></slot>
-      <div id="counter"></div>
+      ${
+        // drawn by a server (a static page's first paint) it shows where the
+        // count starts, so the line holds its height; in the browser the
+        // counter writes the number itself, as soon as it is set up (with no
+        // part inside it for Lit to keep)
+        isServer
+          ? html`<div id="counter">${this.start}</div>`
+          : html`<div id="counter"></div>`
+      }
       <slot name="suffix"></slot>
     </div>`;
   }

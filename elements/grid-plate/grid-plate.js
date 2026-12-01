@@ -2,7 +2,7 @@
  * Copyright 2018 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
  */
-import { LitElement, html, css } from "lit";
+import { LitElement, html, css, isServer } from "lit";
 import {
   registerResponsiveElement,
   unregisterResponsiveElement,
@@ -174,6 +174,34 @@ class GridPlate extends LitElement {
         }
         .column.not-shown {
           min-height: unset;
+        }
+        /* drawn by a server: the column widths for the grid's own width
+           (the sizes ResponsiveUtility measures; the default breakpoints) */
+        .row.ssr {
+          container-type: inline-size;
+        }
+        .row.ssr > .column {
+          width: var(--grid-plate-ssr-xs, 100%);
+        }
+        @container (min-width: 480px) {
+          .row.ssr > .column {
+            width: var(--grid-plate-ssr-sm, var(--grid-plate-ssr-xs, 100%));
+          }
+        }
+        @container (min-width: 640px) {
+          .row.ssr > .column {
+            width: var(--grid-plate-ssr-md, var(--grid-plate-ssr-sm, 100%));
+          }
+        }
+        @container (min-width: 1200px) {
+          .row.ssr > .column {
+            width: var(--grid-plate-ssr-lg, var(--grid-plate-ssr-md, 100%));
+          }
+        }
+        @container (min-width: 1440px) {
+          .row.ssr > .column {
+            width: var(--grid-plate-ssr-xl, var(--grid-plate-ssr-lg, 100%));
+          }
         }
         :host([data-hax-ray])
           .column
@@ -348,6 +376,32 @@ class GridPlate extends LitElement {
    * LitElement render
    */
   render() {
+    // drawn by a server (a static page's first paint), nothing has measured
+    // the grid yet: each column carries its width at every size and the
+    // grid picks one with a container query (see styles), so the drawn page
+    // has the layout the browser computes once the grid's code runs
+    if (isServer) {
+      return html`
+        <div class="row ssr">
+          ${[1, 2, 3, 4, 5, 6].map(
+            (num) => html`
+              <div
+                class="column ${
+                  this.columns < num ? "not-shown" : "drag-enabled"
+                }"
+                id="col${num}"
+                data-label="column ${num}"
+                data-layout-slotname="col-${num}"
+                part="layout-container"
+                style="${this._ssrColumnWidths(num - 1)}"
+              >
+                <slot name="col-${num}"></slot>
+              </div>
+            `,
+          )}
+        </div>
+      `;
+    }
     return html`
       <div class="row">
         ${[1, 2, 3, 4, 5, 6].map(
@@ -779,6 +833,34 @@ class GridPlate extends LitElement {
     }
   }
 
+  /**
+   * A column's width at every responsive size, as custom properties the
+   * server-drawn grid's container queries read
+   * (--grid-plate-ssr-xs ... --grid-plate-ssr-xl)
+   *
+   * @param {number} column the index of the column
+   * @returns {string} style text
+   */
+  _ssrColumnWidths(column) {
+    return ["xs", "sm", "md", "lg", "xl"]
+      .map((size) => {
+        const widths = this._getColumnWidths(
+          size,
+          this.layout,
+          this.layouts,
+          this.disableResponsive,
+        );
+        const width =
+          widths !== undefined && widths[column] !== undefined
+            ? String(widths[column])
+            : "";
+        // a width is a length or a percentage; nothing else goes in a style
+        return /^[0-9.]+(%|px|rem|em)?$/.test(width)
+          ? `--grid-plate-ssr-${size}:${width};`
+          : "";
+      })
+      .join("");
+  }
   /**
    * gets a given column's current width based on layout and current responsive width
    *

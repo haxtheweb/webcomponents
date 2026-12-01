@@ -168,7 +168,9 @@ export class GlossyPortfolioTheme extends DDDSuper(
 
         glossy-portfolio-header {
           position: fixed;
-          top: 0;
+          /* under the room the page keeps above its headers (the HAX
+             network bar, for one) */
+          top: var(--haxcms-top-offset, 0px);
           /* Ensure header is above other content */
           z-index: var(--ddd-z-sticky, 200);
         }

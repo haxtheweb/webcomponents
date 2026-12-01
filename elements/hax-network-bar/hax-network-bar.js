@@ -18,6 +18,7 @@ import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
 import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
 import {
+  haxNetworkPropertyAt,
   HAX_NETWORK,
   haxNetworkGlyph,
   HaxNetworkGlyphStyles,
@@ -548,7 +549,8 @@ export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
        * Which site this is: web, try, learn, elements, art or cloud (what it
        * was called before, browser and docs, still works). A tool that lives
        * within a property names itself and lights that property: rpg (RPG
-       * me) lights Art.
+       * me) lights Art. Left out, the bar finds it from the page's address
+       * (lab.hax.cloud is lab); on any other site none is marked.
        */
       current: { type: String, reflect: true },
       /** Install HAX is open */
@@ -1793,13 +1795,20 @@ export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
     `;
   }
 
-  /** the site this bar is on, by the name the network's record gives it */
   /**
    * The property this site is: its own id, or for a tool that lives within a
    * property (RPG me, within Art) that property, so it lights up.
    */
   _here() {
-    const id = FORMER_SITE_IDS[this.current] || this.current || "";
+    // without a current one, the bar finds itself by the page's address, so
+    // one bar from the shared build marks the right property on every site
+    // (and none on a site that isn't in the network)
+    const id =
+      FORMER_SITE_IDS[this.current] ||
+      this.current ||
+      haxNetworkPropertyAt(
+        globalThis.location ? globalThis.location.hostname : "",
+      );
     const p = HAX_NETWORK.properties[id];
     return p && p.within ? p.within : id;
   }
