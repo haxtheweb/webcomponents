@@ -8,6 +8,7 @@ import { store } from "../haxcms-site-store.js";
 import { toJS, autorun } from "mobx";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import { HaxUiAdminTokens } from "@haxtheweb/d-d-d/lib/HaxUiAdminStyles.js";
+import { HaxUiAdminSimpleFields } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
 import {
   inPlaceField,
   inPlaceSave,
@@ -65,11 +66,17 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
     return {
       ...super.properties,
       address: { type: String },
+      // the saved value, for an icon or image (text is read from the page)
+      value: { type: String },
+      // the saved alt text, for an image
+      alt: { type: String },
       available: { type: Boolean, reflect: true },
       open: { type: Boolean, reflect: true },
       below: { type: Boolean, reflect: true },
       end: { type: Boolean, reflect: true },
       inside: { type: Boolean, reflect: true },
+      // the drawn text value is empty: it keeps a spot to point at
+      empty: { type: Boolean, reflect: true },
       _status: { type: String, attribute: false },
       _error: { type: Boolean, attribute: false },
       _saving: { type: Boolean, attribute: false },
@@ -79,6 +86,11 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
   constructor() {
     super();
     this.address = "";
+    this.value = "";
+    this.alt = "";
+    this._draft = "";
+    this._altDraft = "";
+    this._altOriginal = "";
     this.available = false;
     this.open = false;
     this.below = false;
@@ -102,6 +114,8 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
       notSaved: "Not saved. Enter tries again.",
       save: "Save",
       cancel: "Cancel",
+      remove: "Remove",
+      altHint: "Describe the banner, or leave empty if it is decorative",
     };
     this.registerLocalization({
       context: this,
@@ -114,6 +128,14 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
 
   connectedCallback() {
     super.connectedCallback();
+    // the element that draws the value changes its text; follow it
+    this.__observer = new MutationObserver(() => this._checkEmpty());
+    this.__observer.observe(this, {
+      subtree: true,
+      childList: true,
+      characterData: true,
+    });
+    this._checkEmpty();
     // place the control before it shows
     this.addEventListener("pointerenter", this._place);
     this.addEventListener("focusin", this._place);
@@ -131,7 +153,17 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
     );
   }
 
+  _checkEmpty() {
+    const drawn = this._drawn;
+    this.empty =
+      this._kind === "text" &&
+      (!drawn || drawn.textContent.replace(/\s+/g, "") === "");
+  }
+
   disconnectedCallback() {
+    if (this.__observer) {
+      this.__observer.disconnect();
+    }
     this.removeEventListener("pointerenter", this._place);
     this.removeEventListener("focusin", this._place);
     this.__disposer.forEach((d) => d());
@@ -142,6 +174,7 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
   willUpdate(changed) {
     if (changed.has("address")) {
       this._updateAvailable();
+      this._checkEmpty();
     }
   }
 
@@ -265,48 +298,100 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
     return this.shadowRoot ? this.shadowRoot.querySelector(".edit") : null;
   }
 
+  get _kind() {
+    const field = this._field;
+    return field ? field.kind : "text";
+  }
+
   _start(e) {
     if (e) {
       e.preventDefault();
       e.stopPropagation();
     }
+    const kind = this._kind;
     const drawn = this._drawn;
-    this._original = drawn ? drawn.textContent.replace(/\s+/g, " ").trim() : "";
-    // the field keeps the drawn value's type
-    if (drawn) {
-      const cs = globalThis.getComputedStyle(drawn);
-      this._typeStyle = TYPE_PROPS.map(
-        (p) => `${p}:${cs.getPropertyValue(p)}`,
-      ).join(";");
+    if (kind === "text") {
+      this._original = drawn
+        ? drawn.textContent.replace(/\s+/g, " ").trim()
+        : "";
+      // the field keeps the drawn value's type
+      if (drawn) {
+        const cs = globalThis.getComputedStyle(drawn);
+        this._typeStyle = TYPE_PROPS.map(
+          (p) => `${p}:${cs.getPropertyValue(p)}`,
+        ).join(";");
+      }
+      this._status = this.t.editingHint;
+    } else {
+      // icon and image: the drawn value stays; the pick happens in the panel
+      this._original = this.value || "";
+      this._altOriginal = this.alt || "";
+      this._altDraft = this._altOriginal;
+      this._status = "";
     }
+    this._draft = this._original;
     this._placeNow();
     this._error = false;
     this._saving = false;
-    this._status = this.t.editingHint;
-    this.open = true;
+    const ready =
+      kind === "icon"
+        ? import("@haxtheweb/simple-icon-picker/lib/simple-icon-select.js")
+        : kind === "image"
+          ? Promise.all([
+              import("@haxtheweb/hax-body/lib/hax-upload-field.js"),
+              import("@haxtheweb/simple-fields/lib/simple-fields-field.js"),
+            ])
+          : Promise.resolve();
     if (store && typeof store.playSound === "function") {
       store.playSound("click");
     }
-    this.updateComplete.then(() => {
-      const input = this._input;
-      if (!input) {
-        return;
-      }
-      input.textContent = this._original;
-      input.focus();
-      const range = globalThis.document.createRange();
-      range.selectNodeContents(input);
-      const sel = globalThis.getSelection();
-      sel.removeAllRanges();
-      sel.addRange(range);
-    });
+    ready
+      .then(() => {
+        this.open = true;
+        return this.updateComplete;
+      })
+      .then(() => {
+        if (kind !== "text") {
+          const first = this.shadowRoot.querySelector("[data-first]");
+          if (first) {
+            first.focus();
+          }
+          return;
+        }
+        const input = this._input;
+        if (!input) {
+          return;
+        }
+        input.textContent = this._original;
+        input.focus();
+        const range = globalThis.document.createRange();
+        range.selectNodeContents(input);
+        const sel = globalThis.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      });
+  }
+
+  /** tell the element drawing the value what is picked (null: the saved value) */
+  _emitDraft(value) {
+    this.dispatchEvent(
+      new CustomEvent("haxcms-in-place-draft", {
+        bubbles: true,
+        composed: true,
+        detail: { address: this.address, value: value },
+      }),
+    );
   }
 
   _close(refocus = true) {
+    const wasPicking = this.open && this._kind !== "text";
     this.open = false;
     this._saving = false;
     this._error = false;
     this._status = "";
+    if (wasPicking) {
+      this._emitDraft(null);
+    }
     if (refocus) {
       this.updateComplete.then(() => {
         const chip = this.shadowRoot.querySelector(".chip");
@@ -322,57 +407,204 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
       e.preventDefault();
       e.stopPropagation();
       this._close();
-    } else if (e.key === "Enter" && !e.isComposing) {
+    } else if (
+      e.key === "Enter" &&
+      !e.isComposing &&
+      this._kind === "text" &&
+      e.composedPath()[0] === this._input
+    ) {
       e.preventDefault();
       this._save();
     }
   }
 
-  _save() {
+  _draftChanged(e) {
+    const value =
+      e && e.detail && typeof e.detail.value === "string"
+        ? e.detail.value.trim()
+        : "";
+    // value-changed also fires for the value the picker was drawn with
+    if (value === this._draft) {
+      return;
+    }
+    this._draft = value;
+    this._emitDraft(value);
+    this.requestUpdate();
+  }
+
+  _altChanged(e) {
+    this._altDraft =
+      e && e.detail && typeof e.detail.value === "string" ? e.detail.value : "";
+    this.requestUpdate();
+  }
+
+  _send(address, value) {
+    return new Promise((resolve) => {
+      if (!inPlaceSave(address, value, resolve)) {
+        resolve(false);
+      }
+    });
+  }
+
+  async _save(remove = false) {
     if (this._saving) {
       return;
     }
     const field = this._field;
-    const input = this._input;
-    const value = input ? input.textContent.replace(/\s+/g, " ").trim() : "";
     if (!field) {
       this._close();
       return;
     }
-    if (field.required && value === "") {
-      this._error = true;
-      this._status = this.t.required.replace("{field}", () =>
-        this._label.toLowerCase(),
-      );
-      if (input) {
-        input.focus();
+    const kind = field.kind;
+    let value;
+    if (kind === "text") {
+      const input = this._input;
+      value = input ? input.textContent.replace(/\s+/g, " ").trim() : "";
+      if (field.required && value === "") {
+        this._error = true;
+        this._status = this.t.required.replace("{field}", () =>
+          this._label.toLowerCase(),
+        );
+        if (input) {
+          input.focus();
+        }
+        return;
       }
-      return;
+    } else {
+      value = remove === true ? "" : this._draft || "";
     }
-    if (value === this._original) {
+    const changed = value !== this._original;
+    const altChanged =
+      kind === "image" &&
+      remove !== true &&
+      value !== "" &&
+      (this._altDraft || "").trim() !== this._altOriginal;
+    if (!changed && !altChanged) {
       this._close();
       return;
     }
     this._saving = true;
     this._error = false;
     this._status = this.t.saving;
-    const sent = inPlaceSave(this.address, value, (ok) => {
-      if (!this.open) {
-        return;
-      }
-      if (ok) {
-        // the store now holds the value and the element that draws it has
-        // drawn it; the editor's toast names the field
-        this._close();
-      } else {
-        this._saving = false;
-        this._error = true;
-        this._status = this.t.notSaved;
-      }
-    });
-    if (!sent) {
-      this._close();
+    let ok = true;
+    if (changed) {
+      ok = await this._send(this.address, value);
     }
+    // the banner's alt text is its own single-field save, after the image
+    if (ok && altChanged) {
+      ok = await this._send("site:imageAlt", (this._altDraft || "").trim());
+    }
+    if (!this.open) {
+      return;
+    }
+    if (ok) {
+      // the store now holds the value and the element that draws it has
+      // drawn it; the editor's toast names the field
+      this._close();
+    } else {
+      this._saving = false;
+      this._error = true;
+      this._status = this.t.notSaved;
+    }
+  }
+
+  _renderActions(removable) {
+    return html`<button
+        type="button"
+        class="act"
+        ?disabled="${this._saving}"
+        @click="${() => this._save()}"
+      >
+        <simple-icon-lite icon="icons:check"></simple-icon-lite
+        ><span>${this.t.save}</span></button
+      >${
+        removable
+          ? html`<button
+              type="button"
+              class="act"
+              ?disabled="${this._saving}"
+              @click="${() => this._save(true)}"
+            >
+              <simple-icon-lite icon="icons:delete"></simple-icon-lite
+              ><span>${this.t.remove}</span>
+            </button>`
+          : ``
+      }<button type="button" class="act" @click="${() => this._close()}">
+        <simple-icon-lite icon="icons:close"></simple-icon-lite
+        ><span>${this.t.cancel}</span>
+      </button>`;
+  }
+
+  _renderOpen(label) {
+    const kind = this._kind;
+    const status = html`<span
+      class="status ${this._error ? "error" : ""}"
+      role="status"
+      >${this._status}</span
+    >`;
+    if (kind === "icon") {
+      return html`<span
+        class="panel wide"
+        part="panel"
+        role="group"
+        aria-label="${label}"
+        @keydown="${this._keydown}"
+      >
+        <simple-icon-select
+          data-first
+          label="${label}"
+          allow-null
+          .value="${this._draft || ""}"
+          @value-changed="${this._draftChanged}"
+        ></simple-icon-select>
+        <span class="row">${status}${this._renderActions(false)}</span>
+      </span>`;
+    }
+    if (kind === "image") {
+      return html`<span
+        class="panel wide"
+        part="panel"
+        role="group"
+        aria-label="${label}"
+        @keydown="${this._keydown}"
+      >
+        <hax-upload-field
+          data-first
+          compact
+          no-camera
+          no-voice-record
+          no-screen-record
+          label="${label}"
+          .value="${this._draft || ""}"
+          @value-changed="${this._draftChanged}"
+        ></hax-upload-field>
+        <simple-fields-field
+          class="hax-ui-simple-field"
+          type="textfield"
+          label="${this.t.bannerAlt}"
+          description="${this.t.altHint}"
+          .value="${this._altDraft || ""}"
+          @value-changed="${this._altChanged}"
+        ></simple-fields-field>
+        <span class="row"
+          >${status}${this._renderActions(!!this._original)}</span
+        >
+      </span>`;
+    }
+    return html`<span
+        class="edit"
+        contenteditable="plaintext-only"
+        role="textbox"
+        aria-multiline="false"
+        aria-label="${label}"
+        aria-invalid="${this._error ? "true" : "false"}"
+        aria-busy="${this._saving ? "true" : "false"}"
+        style="${this._typeStyle}"
+        @keydown="${this._keydown}"
+      ></span
+      ><span class="panel" part="panel"
+        >${status}${this._renderActions(false)}</span
+      >`;
   }
 
   render() {
@@ -380,40 +612,18 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
       return html`<slot></slot>`;
     }
     const label = this._label;
-    return html`<span class="value" ?hidden="${this.open}"><slot></slot></span
+    // text is typed in place of the drawn value; a picked icon or banner
+    // stays drawn (the theme previews the pick) with the panel beside it
+    const hideValue = this.open && this._kind === "text";
+    return html`<span class="value" ?hidden="${hideValue}"
+        ><slot></slot>${
+          this.empty && !this.open
+            ? html`<span class="ghost" aria-hidden="true">${label}</span>`
+            : ``
+        }</span
       >${
         this.open
-          ? html`<span
-                class="edit"
-                contenteditable="plaintext-only"
-                role="textbox"
-                aria-multiline="false"
-                aria-label="${label}"
-                aria-invalid="${this._error ? "true" : "false"}"
-                aria-busy="${this._saving ? "true" : "false"}"
-                style="${this._typeStyle}"
-                @keydown="${this._keydown}"
-              ></span
-              ><span class="panel" part="panel">
-                <span class="status ${this._error ? "error" : ""}" role="status"
-                  >${this._status}</span
-                ><button
-                  type="button"
-                  class="act"
-                  ?disabled="${this._saving}"
-                  @click="${this._save}"
-                >
-                  <simple-icon-lite icon="icons:check"></simple-icon-lite
-                  ><span>${this.t.save}</span></button
-                ><button
-                  type="button"
-                  class="act"
-                  @click="${() => this._close()}"
-                >
-                  <simple-icon-lite icon="icons:close"></simple-icon-lite
-                  ><span>${this.t.cancel}</span>
-                </button>
-              </span>`
+          ? this._renderOpen(label)
           : html`<button
               type="button"
               class="chip"
@@ -423,7 +633,15 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
               )}"
               @click="${this._start}"
             >
-              <simple-icon-lite icon="editor:mode-edit"></simple-icon-lite
+              <simple-icon-lite
+                icon="${
+                  this._kind === "icon"
+                    ? "image:style"
+                    : this._kind === "image"
+                      ? "image:image"
+                      : "editor:mode-edit"
+                }"
+              ></simple-icon-lite
               ><span class="chip-label">${label}</span>
             </button>`
       }`;
@@ -432,6 +650,7 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
   static get styles() {
     return [
       ...HaxUiAdminTokens,
+      ...[].concat(HaxUiAdminSimpleFields),
       css`
         /* to a visitor (and on a page the server draws) the wrapper is not
            there at all */
@@ -446,6 +665,20 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
         }
         [hidden] {
           display: none !important;
+        }
+        /* an empty value keeps a spot to point at; its name shows faintly
+           only while it is pointed at or has focus */
+        :host([available][empty]) {
+          min-width: 12ch;
+          min-height: 1.2em;
+        }
+        .ghost {
+          opacity: 0;
+          font-style: italic;
+        }
+        :host(:hover) .ghost,
+        :host(:focus-within) .ghost {
+          opacity: 0.6;
         }
         /* pointing at the value, or tabbing to its control: an outline
            says which value the control changes */
@@ -560,6 +793,23 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
           background-color: var(--hax-ui-surface);
           border: 1px solid var(--hax-ui-line-strong);
           font-weight: 400;
+        }
+        .panel.wide {
+          display: flex;
+          flex-direction: column;
+          align-items: stretch;
+          gap: var(--hax-ui-gap-md, 8px);
+          width: min(360px, calc(100vw - 16px));
+          padding: var(--hax-ui-gap-md, 8px);
+          font-weight: 400;
+          white-space: normal;
+        }
+        .panel .row {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: flex-end;
+          gap: var(--hax-ui-gap, 4px);
         }
         .status {
           padding: 0 var(--hax-ui-gap, 4px);

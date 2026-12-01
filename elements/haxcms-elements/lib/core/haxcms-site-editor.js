@@ -75,6 +75,10 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       inPlaceFieldSiteDescription: "Site description",
       inPlaceFieldPageTitle: "Page title",
       inPlaceFieldPageDescription: "Page description",
+      inPlaceFieldSiteIcon: "Site icon",
+      inPlaceFieldPageIcon: "Page icon",
+      inPlaceFieldBanner: "Banner",
+      inPlaceFieldBannerAlt: "Banner alt text",
       siteDetailsEndpointUnavailable:
         "Site details update endpoint is not available.",
       unableToCompleteOperation: "Unable to complete operation",

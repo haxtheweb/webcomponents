@@ -20,6 +20,8 @@
  * - a page id is an id, not a selector or a path: letters, digits, "-" and
  *   "_" only
  * - a required field is never saved blank
+ * - kinds: text is typed where it is drawn; icon and image are picked in
+ *   the field's panel (an empty icon or image removes it)
  */
 
 // scope -> field -> how it is edited and saved
@@ -39,6 +41,28 @@ const FIELDS = {
       required: false,
       label: "siteDescription",
     },
+    icon: {
+      operation: "setIcon",
+      key: "icon",
+      kind: "icon",
+      required: false,
+      label: "siteIcon",
+    },
+    // the banner panel also offers its alt text, saved as site:imageAlt
+    image: {
+      operation: "setImage",
+      key: "image",
+      kind: "image",
+      required: false,
+      label: "banner",
+    },
+    imageAlt: {
+      operation: "setImageAlt",
+      key: "imageAlt",
+      kind: "text",
+      required: false,
+      label: "bannerAlt",
+    },
   },
   page: {
     title: {
@@ -55,6 +79,13 @@ const FIELDS = {
       required: false,
       label: "pageDescription",
     },
+    icon: {
+      operation: "setIcon",
+      key: "icon",
+      kind: "icon",
+      required: false,
+      label: "pageIcon",
+    },
   },
 };
 
@@ -64,6 +95,10 @@ export const IN_PLACE_FIELD_LABELS = {
   siteDescription: "Site description",
   pageTitle: "Page title",
   pageDescription: "Page description",
+  siteIcon: "Site icon",
+  pageIcon: "Page icon",
+  banner: "Banner",
+  bannerAlt: "Banner alt text",
 };
 
 // every operation @site/updateSiteDetails accepts (the backends hold the

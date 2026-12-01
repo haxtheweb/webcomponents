@@ -9,5 +9,11 @@
   "required": "Enter a {field}.",
   "notSaved": "Not saved. Enter tries again.",
   "save": "Save",
-  "cancel": "Cancel"
+  "cancel": "Cancel",
+  "siteIcon": "Site icon",
+  "pageIcon": "Page icon",
+  "banner": "Banner",
+  "bannerAlt": "Banner alt text",
+  "remove": "Remove",
+  "altHint": "Describe the banner, or leave empty if it is decorative"
 }

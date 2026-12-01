@@ -187,8 +187,12 @@ describe("journey-theme store-driven rendering", () => {
     expect(articles.length).to.equal(3);
     expect(articles[0].className.includes("even")).to.equal(true);
     expect(articles[1].className.includes("odd")).to.equal(true);
-    expect(articles[1].querySelector("h3").textContent).to.equal("About");
-    expect(articles[1].querySelector("p").textContent).to.equal("About us");
+    expect(articles[1].querySelector("h3").textContent.trim()).to.equal(
+      "About",
+    );
+    expect(articles[1].querySelector("p").textContent.trim()).to.equal(
+      "About us",
+    );
     expect(
       articles[1].querySelector("simple-icon-button-lite").getAttribute("icon"),
     ).to.equal("icons:info");
@@ -215,106 +219,102 @@ describe("journey-theme store-driven rendering", () => {
     const homeBody = main.querySelector("article.home");
     expect(homeBody.querySelector("#slot slot") !== null).to.equal(true);
     expect(main.firstElementChild).to.equal(homeBody);
-    // visitors get no in-place edit controls
-    expect(element.shadowRoot.querySelectorAll(".ice-bar").length).to.equal(0);
+    // every value it draws is wrapped, but a visitor gets no control
+    const fields = [...element.shadowRoot.querySelectorAll("haxcms-in-place")];
+    expect(fields.length > 0).to.equal(true);
+    expect(fields.filter((f) => f.available).length).to.equal(0);
+    expect(getComputedStyle(fields[0]).display).to.equal("contents");
   });
 
-  it("offers in-place edit controls only to a logged-in person outside edit mode", async () => {
+  it("wraps the values it draws in in-place fields for a logged-in person", async () => {
     store.location = { route: { name: "home" } };
+    const savedLogin = { jwt: store.jwt, appSettings: store.appSettings };
+    store.appSettings = {};
+    store.jwt = "test-jwt";
     const element = await fixture(html`<journey-theme></journey-theme>`);
     element.isLoggedIn = true;
-    await element.updateComplete;
-    const bars = element.shadowRoot.querySelectorAll(".ice-bar");
-    // the site's bar in the hero plus one per stop
-    expect(bars.length).to.equal(4);
-    const siteBar = element.shadowRoot.querySelector('[data-ice-bar="site"]');
-    const words = [...siteBar.querySelectorAll("button")].map((b) =>
-      b.textContent.trim(),
-    );
-    // no banner yet: Banner adds one, Alt waits for a banner
-    expect(words).to.deep.equal(["Title", "Description", "Icon", "Banner"]);
-    // opening Title makes the hero h1 itself editable
-    siteBar.querySelector('[data-ice-open="site:title"]').click();
-    await element.updateComplete;
-    const editable = element.shadowRoot.querySelector(
-      '[data-ice-editable="site:title"]',
-    );
-    expect(editable.getAttribute("contenteditable")).to.equal("plaintext-only");
-    expect(editable.closest("h1") !== null).to.equal(true);
-    expect(editable.textContent).to.equal("Journey Site");
-    // Escape restores the drawn value and closes it
-    editable.textContent = "Changed";
-    editable.dispatchEvent(
-      new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
-    );
-    await element.updateComplete;
-    expect(
-      element.shadowRoot.querySelector("[data-ice-editable]") === null,
-    ).to.equal(true);
-    expect(
-      element.shadowRoot.querySelector("header h1").textContent.trim(),
-    ).to.equal("Journey Site");
-    // edit mode hides them
-    element.editMode = true;
-    await element.updateComplete;
-    expect(element.shadowRoot.querySelectorAll(".ice-bar").length).to.equal(0);
-    element.editMode = false;
-    element.isLoggedIn = false;
-  });
-
-  it("saves one field per edit through the single-field site and page events", async () => {
-    store.location = { route: { name: "home" } };
-    const element = await fixture(html`<journey-theme></journey-theme>`);
-    element.isLoggedIn = true;
-    await element.updateComplete;
-    const seen = [];
-    const listen = (e) => seen.push([e.type, { ...e.detail }]);
-    globalThis.addEventListener("haxcms-save-site-details", listen);
-    globalThis.addEventListener("haxcms-save-node-details", listen);
     const root = element.shadowRoot;
-    root.querySelector('[data-ice-open="site:description"]').click();
-    await element.updateComplete;
-    let editable = root.querySelector('[data-ice-editable="site:description"]');
-    editable.textContent = "  New   description ";
-    editable.dispatchEvent(
-      new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+    await waitUntil(
+      () => root.querySelectorAll("haxcms-in-place[available]").length > 0,
     );
-    await element.updateComplete;
-    root.querySelector('[data-ice-open="page:title:about"]').click();
-    await element.updateComplete;
-    editable = root.querySelector('[data-ice-editable="page:title:about"]');
-    editable.textContent = "";
-    editable.dispatchEvent(
-      new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
-    );
-    await element.updateComplete;
-    // a blank title is refused and stays open
-    expect(root.querySelector(".ice-error").textContent.trim()).to.equal(
-      "Enter a title.",
-    );
-    editable.textContent = "About HAX";
-    editable.dispatchEvent(
-      new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
-    );
-    await element.updateComplete;
-    globalThis.removeEventListener("haxcms-save-site-details", listen);
-    globalThis.removeEventListener("haxcms-save-node-details", listen);
-    expect(seen).to.deep.equal([
-      [
-        "haxcms-save-site-details",
-        { operation: "setDescription", description: "New description" },
-      ],
-      [
-        "haxcms-save-node-details",
-        {
-          operation: "setTitle",
-          title: "About HAX",
-          id: "about",
-          idOrSlug: "about",
-        },
-      ],
+    const addresses = [
+      ...root.querySelectorAll("haxcms-in-place[available]"),
+    ].map((f) => f.getAttribute("address"));
+    expect(addresses).to.include.members([
+      "site:title",
+      "site:description",
+      "site:icon",
+      "page:icon:about",
+      "page:title:about",
+      "page:description:about",
+      "page:title:guide",
     ]);
+    // the hero heading is not a link while its values can be edited, so a
+    // click on the title edits it rather than going home
+    expect(root.querySelector("header .author > a")).to.equal(null);
+    const title = root.querySelector('haxcms-in-place[address="site:title"]');
+    expect(title.closest("h1") !== null).to.equal(true);
+    expect(title.textContent.trim()).to.equal("Journey Site");
+    // the page buttons and the old edit bars are gone: one control per value
+    expect(root.querySelectorAll(".ice-bar").length).to.equal(0);
+    // edit mode hands editing to HAX
+    store.editMode = true;
+    element.editMode = true;
+    await waitUntil(
+      () => root.querySelectorAll("haxcms-in-place[available]").length === 0,
+    );
+    expect(root.querySelector("header .author > a") !== null).to.equal(true);
+    store.editMode = false;
+    element.editMode = false;
+    store.jwt = savedLogin.jwt;
+    store.appSettings = savedLogin.appSettings;
     element.isLoggedIn = false;
+  });
+
+  it("draws a picked icon before it is saved", async () => {
+    store.location = { route: { name: "home" } };
+    const element = await fixture(html`<journey-theme></journey-theme>`);
+    const root = element.shadowRoot;
+    await waitUntil(() => root.querySelector("#v-about"));
+    const field = root.querySelector(
+      'haxcms-in-place[address="page:icon:about"]',
+    );
+    const draft = (address, value) =>
+      field.dispatchEvent(
+        new CustomEvent("haxcms-in-place-draft", {
+          bubbles: true,
+          composed: true,
+          detail: { address: address, value: value },
+        }),
+      );
+    expect(root.querySelector("#v-about").getAttribute("icon")).to.equal(
+      "icons:info",
+    );
+    draft("page:icon:about", "icons:star");
+    await waitUntil(
+      () =>
+        root.querySelector("#v-about").getAttribute("icon") === "icons:star",
+    );
+    // an empty pick draws the default disc
+    draft("page:icon:about", "");
+    await waitUntil(
+      () => root.querySelector("#v-about").getAttribute("icon") === "av:album",
+    );
+    // null: the saved value again
+    draft("page:icon:about", null);
+    await waitUntil(
+      () =>
+        root.querySelector("#v-about").getAttribute("icon") === "icons:info",
+    );
+    // the site icon follows its own address
+    draft("site:icon", "icons:flag");
+    await waitUntil(
+      () => root.querySelector("#top").getAttribute("icon") === "icons:flag",
+    );
+    draft("site:icon", null);
+    await waitUntil(
+      () => root.querySelector("#top").getAttribute("icon") === "icons:explore",
+    );
   });
 
   it("draws the site icon from theme variables, falling back to metadata.icon", async () => {
@@ -331,7 +331,7 @@ describe("journey-theme store-driven rendering", () => {
     delete store.manifest.metadata.theme;
   });
 
-  it("draws the site banner across the top and edits it in place", async () => {
+  it("draws the site banner across the top as an in-place field", async () => {
     store.location = { route: { name: "home" } };
     store.manifest.metadata.theme = {
       variables: {
@@ -341,8 +341,8 @@ describe("journey-theme store-driven rendering", () => {
       },
     };
     const element = await fixture(html`<journey-theme></journey-theme>`);
-    await wait(80);
     const root = element.shadowRoot;
+    await waitUntil(() => root.querySelector(".site-banner"));
     // first in the page, before the hero; a visitor gets its link
     const banner = root.querySelector(".site-banner");
     expect(banner.nextElementSibling.localName).to.equal("header");
@@ -352,66 +352,36 @@ describe("journey-theme store-driven rendering", () => {
     const img = banner.querySelector("a img");
     expect(img.getAttribute("src")).to.equal("assets/banner.png");
     expect(img.getAttribute("alt")).to.equal("Hills at dusk");
-    // an editor gets the controls, not the link; Alt appears with a banner
+    // the field carries the saved image and alt text for its panel
+    const field = banner.querySelector("haxcms-in-place");
+    expect(field.getAttribute("address")).to.equal("site:image");
+    expect(field.value).to.equal("assets/banner.png");
+    expect(field.alt).to.equal("Hills at dusk");
+    // an editor points at the banner to change it, so it is not a link
     element.isLoggedIn = true;
-    await element.updateComplete;
-    expect(banner.querySelector("a")).to.equal(null);
-    const siteBar = root.querySelector('[data-ice-bar="site"]');
-    expect(
-      [...siteBar.querySelectorAll("button")].map((b) => b.textContent.trim()),
-    ).to.deep.equal(["Title", "Description", "Icon", "Banner", "Alt"]);
-    // Banner: the picked image is drawn before it is saved; Save sends one
-    // setImage, Remove sends an empty one
-    const seen = [];
-    const listen = (e) => seen.push({ ...e.detail });
-    globalThis.addEventListener("haxcms-save-site-details", listen);
-    siteBar.querySelector('[data-ice-open="site:image"]').click();
-    await waitUntil(() => root.querySelector("hax-upload-field"));
-    const field = root.querySelector("hax-upload-field");
-    field.dispatchEvent(
-      new CustomEvent("value-changed", { detail: { value: "files/new.jpg" } }),
-    );
-    await element.updateComplete;
-    expect(root.querySelector(".site-banner img").getAttribute("src")).to.equal(
-      "files/new.jpg",
-    );
-    const openBar = root.querySelector('[data-ice-bar="site"]');
-    const button = (word) =>
-      [...openBar.querySelectorAll("button")].find(
-        (b) => b.textContent.trim() === word,
+    await waitUntil(() => banner.querySelector("a") === null);
+    expect(banner.querySelector("img") !== null).to.equal(true);
+    // a picked image is drawn before it is saved; null draws the saved one
+    const draft = (value) =>
+      field.dispatchEvent(
+        new CustomEvent("haxcms-in-place-draft", {
+          bubbles: true,
+          composed: true,
+          detail: { address: "site:image", value: value },
+        }),
       );
-    expect(
-      [...openBar.querySelectorAll("button")].map((b) => b.textContent.trim()),
-    ).to.deep.equal(["Save", "Remove", "Cancel"]);
-    button("Save").click();
-    await element.updateComplete;
-    expect(seen).to.deep.equal([
-      { operation: "setImage", image: "files/new.jpg" },
-    ]);
-    // nothing was saved to the store here, so the saved banner is back
-    expect(root.querySelector(".site-banner img").getAttribute("src")).to.equal(
-      "assets/banner.png",
+    draft("files/new.jpg");
+    await waitUntil(
+      () =>
+        root.querySelector(".site-banner img").getAttribute("src") ===
+        "files/new.jpg",
     );
-    root.querySelector('[data-ice-open="site:image"]').click();
-    await waitUntil(() => root.querySelector("hax-upload-field"));
-    await element.updateComplete;
-    [...root.querySelectorAll('[data-ice-bar="site"] button')]
-      .find((b) => b.textContent.trim() === "Remove")
-      .click();
-    expect(seen[1]).to.deep.equal({ operation: "setImage", image: "" });
-    // Alt: edited in the bar (the page does not show it), may be empty
-    await element.updateComplete;
-    root.querySelector('[data-ice-open="site:imageAlt"]').click();
-    await element.updateComplete;
-    const alt = root.querySelector('[data-ice-editable="site:imageAlt"]');
-    expect(alt.closest(".ice-bar") !== null).to.equal(true);
-    expect(alt.textContent).to.equal("Hills at dusk");
-    alt.textContent = "";
-    alt.dispatchEvent(
-      new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+    draft(null);
+    await waitUntil(
+      () =>
+        root.querySelector(".site-banner img").getAttribute("src") ===
+        "assets/banner.png",
     );
-    expect(seen[2]).to.deep.equal({ operation: "setImageAlt", imageAlt: "" });
-    globalThis.removeEventListener("haxcms-save-site-details", listen);
     element.isLoggedIn = false;
     delete store.manifest.metadata.theme;
   });

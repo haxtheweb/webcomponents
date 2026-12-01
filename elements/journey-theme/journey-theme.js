@@ -9,7 +9,7 @@ import {
   dddReadingProse,
 } from "@haxtheweb/d-d-d/lib/DDDReading.js";
 import { HAXCMSLitElementTheme } from "@haxtheweb/haxcms-elements/lib/core/HAXCMSLitElementTheme.js";
-import { HAXCMSInContextEditMixin } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSInContextEditMixin.js";
+import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import { autorun, toJS } from "mobx";
 import "@haxtheweb/haxcms-elements/lib/ui-components/active-item/site-active-title.js";
@@ -45,7 +45,7 @@ import { I18NManagerStore } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
  * @haxcms-theme-layout Single column
  * @element journey-theme
  */
-class JourneyTheme extends HAXCMSInContextEditMixin(HAXCMSLitElementTheme) {
+class JourneyTheme extends HAXCMSLitElementTheme {
   /**
    * Store the tag name to make it easier to obtain directly.
    * @notice function name must be here for tooling to operate correctly
@@ -57,6 +57,11 @@ class JourneyTheme extends HAXCMSInContextEditMixin(HAXCMSLitElementTheme) {
   // set defaults or tie into the store
   constructor() {
     super();
+    this._inPlaceDrafts = {};
+    // an icon or banner being picked in place is drawn before it is saved
+    this.addEventListener("haxcms-in-place-draft", (e) =>
+      this._onInPlaceDraft(e),
+    );
 
     const storedPalette = UserScaffoldInstance
       ? UserScaffoldInstance.readMemory("HAXCMSSitePalette")
@@ -79,22 +84,6 @@ class JourneyTheme extends HAXCMSInContextEditMixin(HAXCMSLitElementTheme) {
       pageOfTotal: "Page {current} of {total}",
       siteGenerated: "Site generated: {date}",
       licenseGraphic: "{license} graphic",
-      iceTitle: "Title",
-      iceDescription: "Description",
-      iceIcon: "Icon",
-      iceImage: "Banner",
-      iceImageAlt: "Alt",
-      icePage: "Page",
-      iceEditSite: "Edit site",
-      iceEditField: "Edit {field}: {name}",
-      iceSave: "Save",
-      iceCancel: "Cancel",
-      iceRemove: "Remove",
-      iceTitleRequired: "Enter a title.",
-      iceEditing: "Editing {field}. Enter saves, Escape cancels.",
-      iceBannerImage: "Banner image",
-      iceAltText:
-        "Alt text: describe the banner, or leave empty if it is decorative",
     };
     // no I18NMixin in this class chain, so register with the store directly
     I18NManagerStore.registerLocalization({
@@ -234,6 +223,10 @@ class JourneyTheme extends HAXCMSInContextEditMixin(HAXCMSLitElementTheme) {
 
   /** the site icon lives in theme.variables (older sites: metadata.icon) */
   get _siteIcon() {
+    const drafts = this._inPlaceDrafts || {};
+    if (drafts["site:icon"]) {
+      return drafts["site:icon"];
+    }
     const m = this.manifest && this.manifest.metadata;
     if (m && m.theme && m.theme.variables && m.theme.variables.icon) {
       return m.theme.variables.icon;
@@ -242,45 +235,84 @@ class JourneyTheme extends HAXCMSInContextEditMixin(HAXCMSLitElementTheme) {
   }
 
   /**
-   * The site banner (Appearance > Branding: theme.variables image, imageAlt,
-   * imageLink). While its control is open the image being picked is drawn
-   * instead, so a new banner shows in place before it is saved.
+   * Values someone is picking in an in-place field (an icon, a banner),
+   * drawn before they are saved; keyed by address
    */
-  get _banner() {
+  _onInPlaceDraft(e) {
+    const d = e && e.detail ? e.detail : {};
+    const drafts = Object.assign({}, this._inPlaceDrafts || {});
+    if (d.value === null || typeof d.value === "undefined") {
+      delete drafts[d.address];
+    } else {
+      drafts[d.address] = d.value;
+    }
+    this._inPlaceDrafts = drafts;
+  }
+
+  _draft(address, saved) {
+    const drafts = this._inPlaceDrafts || {};
+    return Object.prototype.hasOwnProperty.call(drafts, address)
+      ? drafts[address]
+      : saved;
+  }
+
+  /** logged in and not editing: values are changed where they are drawn */
+  get _editsInPlace() {
+    return !!this.isLoggedIn && !this.editMode;
+  }
+
+  /**
+   * The site banner (Appearance > Branding: theme.variables image, imageAlt,
+   * imageLink). While it is being picked the pick is drawn instead.
+   */
+  get _bannerSaved() {
     const m = this.manifest && this.manifest.metadata;
     const v = m && m.theme && m.theme.variables ? m.theme.variables : {};
     return {
-      image: this.inContextEditDraft("site:image", v.image || ""),
+      image: v.image || "",
       alt: v.imageAlt || "",
       link: v.imageLink || "",
     };
   }
 
-  get _bannerSaved() {
-    const m = this.manifest && this.manifest.metadata;
-    const v = m && m.theme && m.theme.variables ? m.theme.variables : {};
-    return { image: v.image || "", alt: v.imageAlt || "" };
+  get _bannerImage() {
+    return this._draft("site:image", this._bannerSaved.image);
   }
 
   _renderBanner() {
-    const banner = this._banner;
-    if (!banner.image) {
+    const banner = this._bannerSaved;
+    const image = this._bannerImage;
+    if (!image) {
       return ``;
     }
     const img = html`<img
-      src="${banner.image}"
+      src="${image}"
       alt="${banner.link && !banner.alt ? this.manifest.title : banner.alt}"
       decoding="async"
       fetchpriority="high"
     />`;
-    // a linked banner is a link only for visitors: editors use the controls
+    // a linked banner is a link only for visitors; an editor points at it
+    // to change it
     return html`<div class="site-banner" part="banner">
-      ${
-        banner.link && !this.inContextEditAvailable
-          ? html`<a href="${banner.link}">${img}</a>`
-          : img
-      }
+      <haxcms-in-place
+        address="site:image"
+        .value="${banner.image}"
+        .alt="${banner.alt}"
+        >${
+          banner.link && !this._editsInPlace
+            ? html`<a href="${banner.link}">${img}</a>`
+            : img
+        }</haxcms-in-place
+      >
     </div>`;
+  }
+
+  get _siteIconSaved() {
+    const m = this.manifest && this.manifest.metadata;
+    if (m && m.theme && m.theme.variables && m.theme.variables.icon) {
+      return m.theme.variables.icon;
+    }
+    return m && m.icon ? m.icon : "";
   }
 
   getItemChildren(itemId) {
@@ -304,6 +336,7 @@ class JourneyTheme extends HAXCMSInContextEditMixin(HAXCMSLitElementTheme) {
     return {
       ...super.properties,
       _items: { type: Array },
+      _inPlaceDrafts: { type: Object, attribute: false },
       activeItem: { type: Object },
       ancestorItem: { type: Object },
       location: { type: Object },
@@ -762,7 +795,12 @@ class JourneyTheme extends HAXCMSInContextEditMixin(HAXCMSLitElementTheme) {
           position: absolute;
           margin-top: 22px;
         }
-        .article-link-icon.top:last-of-type::before {
+        /* the last stop has no line after it (the home stop sits in its
+           in-place field, so it is the last stop when it is alone) */
+        .lower-header-box > .article-link-icon.top:last-child::before,
+        .lower-header-box
+          > haxcms-in-place:last-child
+          .article-link-icon.top::before {
           display: none;
         }
         .article-link-icon.top simple-icon-button-lite::part(button) {
@@ -915,10 +953,15 @@ class JourneyTheme extends HAXCMSInContextEditMixin(HAXCMSLitElementTheme) {
           margin: 0 auto;
           min-height: 70vh;
         }
-        /* the hero's edit controls sit centered under its text */
-        header .ice-bar {
-          justify-content: center;
-          margin-inline: auto;
+        /* a stop's icon field hugs the icon, not the whole card */
+        .articles article > haxcms-in-place[available] {
+          align-self: flex-start;
+          border-radius: 50%;
+        }
+        /* the banner's in-place field fills the banner */
+        .site-banner haxcms-in-place[available] {
+          display: block;
+          height: 100%;
         }
         /* the home page's own body, above the timeline */
         article.home {
@@ -1110,38 +1153,19 @@ class JourneyTheme extends HAXCMSInContextEditMixin(HAXCMSLitElementTheme) {
   }
 
   _renderSiteHeading() {
-    const title = this.renderInContextEdit({
-      target: "site:title",
-      value: this.manifest.title,
-      render: (inner) =>
-        this._showListing
-          ? html`<h1>${inner}</h1>`
-          : html`<div class="site-title-heading">${inner}</div>`,
-    });
-    const description = this.renderInContextEdit({
-      target: "site:description",
-      value: this.manifest.description,
-      render: (inner) =>
-        this._showListing
-          ? html`<h2>${inner}</h2>`
-          : html`<div class="site-description">${inner}</div>`,
-    });
-    return html`${title} ${description}`;
-  }
-
-  _renderSiteEditBar() {
-    return this.renderInContextEditBar({
-      fields: [
-        { field: "title", value: this.manifest.title },
-        { field: "description", value: this.manifest.description },
-        { field: "icon", value: this._siteIcon },
-        { field: "image", value: this._bannerSaved.image },
-        // alt text only means something once there is a banner
-        ...(this._bannerSaved.image
-          ? [{ field: "imageAlt", value: this._bannerSaved.alt }]
-          : []),
-      ],
-    });
+    const title = html`<haxcms-in-place address="site:title"
+      ><span data-in-place-text>${this.manifest.title}</span></haxcms-in-place
+    >`;
+    const description = html`<haxcms-in-place address="site:description"
+      ><span data-in-place-text
+        >${this.manifest.description}</span
+      ></haxcms-in-place
+    >`;
+    return this._showListing
+      ? html`<h1>${title}</h1>
+          <h2>${description}</h2>`
+      : html`<div class="site-title-heading">${title}</div>
+          <div class="site-description">${description}</div>`;
   }
 
   render() {
@@ -1158,7 +1182,7 @@ class JourneyTheme extends HAXCMSInContextEditMixin(HAXCMSLitElementTheme) {
     return html`
       <a class="skip-link" href="#contentcontainer">${this.t.skipToContent}</a>
       ${this._renderBanner()}
-      <header class="${this._banner.image ? "has-banner" : ""}">
+      <header class="${this._bannerImage ? "has-banner" : ""}">
         <simple-icon-button-lite
           icon="image:style"
           label="${this.t.changeTheme}"
@@ -1168,9 +1192,8 @@ class JourneyTheme extends HAXCMSInContextEditMixin(HAXCMSLitElementTheme) {
         ></simple-icon-button-lite>
         <div class="author">
           ${
-            this.inContextEditAvailable
-              ? html`${this._renderAuthorImage()}${this._renderSiteHeading()}
-                ${this._renderSiteEditBar()}`
+            this._editsInPlace
+              ? html`${this._renderAuthorImage()}${this._renderSiteHeading()}`
               : html`<a href="${this.basePath}"
                   >${this._renderAuthorImage()}${this._renderSiteHeading()}</a
                 >`
@@ -1182,14 +1205,18 @@ class JourneyTheme extends HAXCMSInContextEditMixin(HAXCMSLitElementTheme) {
           class="lower-header-box ${this._showListing ? "home" : "not-home"}"
           aria-label="${this.t.siteSections}"
         >
-          <a tabindex="-1" href="${this.basePath}" class="top article-link-icon"
-            ><simple-icon-button-lite
-              id="top"
-              label="${this.t.home}"
-              class="${this._iconClass(this._siteIcon)}"
-              icon="${this._siteIcon}"
-            ></simple-icon-button-lite
-          ></a>
+          <haxcms-in-place address="site:icon" .value="${this._siteIconSaved}"
+            ><a
+              tabindex="-1"
+              href="${this.basePath}"
+              class="top article-link-icon"
+              ><simple-icon-button-lite
+                id="top"
+                label="${this.t.home}"
+                class="${this._iconClass(this._siteIcon)}"
+                icon="${this._siteIcon}"
+              ></simple-icon-button-lite></a
+          ></haxcms-in-place>
           ${
             this._showPage
               ? html` ${this._items.map((item, _index) => {
@@ -1284,46 +1311,48 @@ class JourneyTheme extends HAXCMSInContextEditMixin(HAXCMSLitElementTheme) {
                         position="${index % 2 === 0 ? "left" : "right"}"
                         >${item.title}</simple-tooltip
                       >
-                      <a
-                        tabindex="-1"
-                        href="${item.slug}"
-                        class="article-link-icon"
-                        ><simple-icon-button-lite
-                          id="v-${item.id}"
-                          label="${item.title}"
-                          class="article ${this._iconClass(item.metadata.icon)}"
-                          icon="${
-                            item.metadata.icon ? item.metadata.icon : "av:album"
-                          }"
-                        ></simple-icon-button-lite
-                      ></a>
+                      <haxcms-in-place
+                        address="page:icon:${item.id}"
+                        .value="${item.metadata.icon || ""}"
+                        ><a
+                          tabindex="-1"
+                          href="${item.slug}"
+                          class="article-link-icon"
+                          ><simple-icon-button-lite
+                            id="v-${item.id}"
+                            label="${item.title}"
+                            class="article ${this._iconClass(
+                              this._draft(
+                                `page:icon:${item.id}`,
+                                item.metadata.icon,
+                              ),
+                            )}"
+                            icon="${
+                              this._draft(
+                                `page:icon:${item.id}`,
+                                item.metadata.icon,
+                              ) || "av:album"
+                            }"
+                          ></simple-icon-button-lite></a
+                      ></haxcms-in-place>
                       <div class="article-wrap">
-                        ${this.renderInContextEdit({
-                          target: `page:title:${item.id}`,
-                          value: item.title,
-                          item: item,
-                          render: (inner) => html`<h3>${inner}</h3>`,
-                        })}
+                        <h3>
+                          <haxcms-in-place address="page:title:${item.id}"
+                            ><span data-in-place-text
+                              >${item.title}</span
+                            ></haxcms-in-place
+                          >
+                        </h3>
                         <div>
-                          ${this.renderInContextEdit({
-                            target: `page:description:${item.id}`,
-                            value: item.description,
-                            item: item,
-                            render: (inner) => html`<p>${inner}</p>`,
-                          })}
+                          <p>
+                            <haxcms-in-place
+                              address="page:description:${item.id}"
+                              ><span data-in-place-text
+                                >${item.description}</span
+                              ></haxcms-in-place
+                            >
+                          </p>
                         </div>
-                        ${this.renderInContextEditBar({
-                          item: item,
-                          fields: [
-                            { field: "title", value: item.title },
-                            { field: "description", value: item.description },
-                            {
-                              field: "icon",
-                              value: item.metadata ? item.metadata.icon : "",
-                            },
-                            { field: "page" },
-                          ],
-                        })}
                         ${
                           this.getItemChildren(item.id).length > 0
                             ? html` <div class="child-pages-container">
