@@ -881,6 +881,19 @@ export class PageBreak extends IntersectionObserverMixin(
           color: var(--ddd-theme-default-white);
           background-color: var(--ddd-theme-default-skyBlue);
         }
+        /* the button inside is round too, so its focus ring and hover fill
+           follow the circle (a square ring over a round button read as a
+           stray shape) */
+        simple-toolbar-button.menu-button::part(button) {
+          border-radius: var(--ddd-radius-circle);
+        }
+        /* the browser's own ring wraps the icon overflowing the 16px inner
+           button (a pill over the circle): draw a ring just outside the
+           round button instead, 2px clear of it (5px of padding + border) */
+        simple-toolbar-button.menu-button::part(button):focus-visible {
+          outline: 2px solid var(--ddd-theme-default-skyBlue);
+          outline-offset: 7px;
+        }
 
         simple-toolbar-button.menu-item {
           --simple-toolbar-button-justify: flex-start;
@@ -973,6 +986,16 @@ export class PageBreak extends IntersectionObserverMixin(
       ${
         this.isLoggedIn && !this._haxState
           ? html`
+              <!-- before the pencil in tab order, as it is on screen -->
+              ${
+                this._outlineActionsHere
+                  ? html`<haxcms-page-operations
+                      fallback
+                      class="outline-actions"
+                      action-id="${this.itemId}"
+                    ></haxcms-page-operations>`
+                  : ``
+              }
               <simple-toolbar-button
                 class="menu-button"
                 icon="icons:create"
@@ -1074,15 +1097,6 @@ export class PageBreak extends IntersectionObserverMixin(
                   ?hidden=${!store.platformAllows("deletePage")}
                 ></simple-toolbar-button>
               </simple-context-menu>
-              ${
-                this._outlineActionsHere
-                  ? html`<haxcms-page-operations
-                      fallback
-                      class="outline-actions"
-                      action-id="${this.itemId}"
-                    ></haxcms-page-operations>`
-                  : ``
-              }
             `
           : ``
       }

@@ -2527,6 +2527,24 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       uxStudyNotRecording: "No UX study is recording",
       renameThisPage: "Rename this page",
       updatePageDescription: "Update page description",
+      renameThisSite: "Rename this site",
+      updateSiteDescription: "Update site description",
+      saveSiteTitleValue: "Save site title: {title}",
+      saveSiteDescriptionValue: "Save site description: {description}",
+      updateSiteIcon: "Update site icon",
+      updateSiteBanner: "Update site banner",
+      updateSiteBannerAlt: "Update banner alt text",
+      searchSiteImagesOrAddress: "Search site images or type a web address",
+      enterNewAltText: "Enter new alt text",
+      useAsSiteBanner: "Use {name} as the site banner",
+      saveSiteBannerValue: "Save site banner: {image}",
+      removeSiteBanner: "Remove the site banner",
+      noSiteImagesFound:
+        "No images in this site's files match. Type a web address to use one.",
+      saveSiteBannerAltValue: "Save banner alt text: {alt}",
+      saveSiteBannerAltEmpty: "Save an empty alt text (decorative banner)",
+      noSiteBanner:
+        "This site has no banner yet. Add one with Update site banner.",
       updatePageUrlSlug: "Update page URL (slug)",
       updatePageTags: "Update page tags",
       updatePageIcon: "Update page icon",
@@ -5924,6 +5942,141 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
             await import("./utils/EditDescriptionProgram.js");
           const editDescriptionProgram = createEditDescriptionProgram(this);
           return await editDescriptionProgram(input, values);
+        },
+      },
+    });
+
+    // Edit Site Title Program: the site-level counterpart of edit-title
+    SuperDaemonInstance.defineOption({
+      i18n: {
+        context: this,
+        title: "renameThisSite",
+        "value.name": "renameThisSite",
+        "value.placeholder": "enterNewTitle",
+      },
+      title: this.t.renameThisSite,
+      icon: "editor:title",
+      tags: ["CMS", "edit", "site", "title", "metadata"],
+      eventName: "super-daemon-run-program",
+      path: "CMS/edit/site-title",
+      context: ["CMS"],
+      voice: "edit site title",
+      value: {
+        name: this.t.renameThisSite,
+        machineName: "edit-site-title",
+        placeholder: this.t.enterNewTitle,
+        program: async (input, values) => {
+          const { createEditSiteTitleProgram } =
+            await import("./utils/EditSiteDetailsProgram.js");
+          return await createEditSiteTitleProgram(this)(input, values);
+        },
+      },
+    });
+
+    // Edit Site Description Program
+    SuperDaemonInstance.defineOption({
+      i18n: {
+        context: this,
+        title: "updateSiteDescription",
+        "value.name": "updateSiteDescription",
+        "value.placeholder": "enterNewDescription",
+      },
+      title: this.t.updateSiteDescription,
+      icon: "editor:format-quote",
+      tags: ["CMS", "edit", "site", "description", "metadata"],
+      eventName: "super-daemon-run-program",
+      path: "CMS/edit/site-description",
+      context: ["CMS"],
+      voice: "edit site description",
+      value: {
+        name: this.t.updateSiteDescription,
+        machineName: "edit-site-description",
+        placeholder: this.t.enterNewDescription,
+        program: async (input, values) => {
+          const { createEditSiteDescriptionProgram } =
+            await import("./utils/EditSiteDetailsProgram.js");
+          return await createEditSiteDescriptionProgram(this)(input, values);
+        },
+      },
+    });
+
+    // Edit Site Icon Program
+    SuperDaemonInstance.defineOption({
+      i18n: {
+        context: this,
+        title: "updateSiteIcon",
+        "value.name": "updateSiteIcon",
+        "value.placeholder": "typeToSearchIconsByName",
+      },
+      title: this.t.updateSiteIcon,
+      icon: "image:style",
+      tags: ["CMS", "edit", "site", "icon", "metadata"],
+      eventName: "super-daemon-run-program",
+      path: "CMS/edit/site-icon",
+      context: ["CMS"],
+      voice: "edit site icon",
+      value: {
+        name: this.t.updateSiteIcon,
+        machineName: "edit-site-icon",
+        placeholder: this.t.typeToSearchIconsByName,
+        program: async (input, values) => {
+          const { createEditSiteIconProgram } =
+            await import("./utils/EditSiteDetailsProgram.js");
+          return await createEditSiteIconProgram(this)(input, values);
+        },
+      },
+    });
+
+    // Edit Site Banner Program
+    SuperDaemonInstance.defineOption({
+      i18n: {
+        context: this,
+        title: "updateSiteBanner",
+        "value.name": "updateSiteBanner",
+        "value.placeholder": "searchSiteImagesOrAddress",
+      },
+      title: this.t.updateSiteBanner,
+      icon: "image:image",
+      tags: ["CMS", "edit", "site", "banner", "image", "metadata"],
+      eventName: "super-daemon-run-program",
+      path: "CMS/edit/site-banner",
+      context: ["CMS"],
+      voice: "edit site banner",
+      value: {
+        name: this.t.updateSiteBanner,
+        machineName: "edit-site-banner",
+        placeholder: this.t.searchSiteImagesOrAddress,
+        program: async (input, values) => {
+          const { createEditSiteBannerProgram } =
+            await import("./utils/EditSiteDetailsProgram.js");
+          return await createEditSiteBannerProgram(this)(input, values);
+        },
+      },
+    });
+
+    // Edit Site Banner Alt Text Program
+    SuperDaemonInstance.defineOption({
+      i18n: {
+        context: this,
+        title: "updateSiteBannerAlt",
+        "value.name": "updateSiteBannerAlt",
+        "value.placeholder": "enterNewAltText",
+      },
+      title: this.t.updateSiteBannerAlt,
+      icon: "editor:short-text",
+      tags: ["CMS", "edit", "site", "banner", "alt", "metadata"],
+      eventName: "super-daemon-run-program",
+      path: "CMS/edit/site-banner-alt",
+      context: ["CMS"],
+      voice: "edit banner alt text",
+      value: {
+        name: this.t.updateSiteBannerAlt,
+        machineName: "edit-site-banner-alt",
+        placeholder: this.t.enterNewAltText,
+        program: async (input, values) => {
+          const { createEditSiteBannerAltProgram } =
+            await import("./utils/EditSiteDetailsProgram.js");
+          return await createEditSiteBannerAltProgram(this)(input, values);
         },
       },
     });

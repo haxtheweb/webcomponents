@@ -64,6 +64,8 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       unableToCompleteMissingOperation:
         "Unable to complete operation: missing operation",
       itemUpdateEndpointUnavailable: "Item update endpoint is not available.",
+      siteDetailsEndpointUnavailable:
+        "Site details update endpoint is not available.",
       unableToCompleteOperation: "Unable to complete operation",
       outlineSaveEndpointUnavailable: "Outline save endpoint is not available.",
       siteSaveEndpointUnavailable: "Site save endpoint is not available.",
@@ -1706,6 +1708,13 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       },
     );
     globalThis.addEventListener(
+      "haxcms-save-site-details",
+      this.saveSiteDetails.bind(this),
+      {
+        signal: this.windowControllers.signal,
+      },
+    );
+    globalThis.addEventListener(
       "haxcms-load-node-revisions",
       this.loadNodeRevisions.bind(this),
       {
@@ -3134,6 +3143,122 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       },
     });
   }
+  /**
+   * Single-field site save: one of setTitle / setDescription / setIcon
+   * through @site/updateSiteDetails, the site counterpart of the
+   * haxcms-save-node-details single-field page save. The returned values
+   * are patched into the store in place (no manifest reload), so whatever
+   * shows them (a theme, Merlin) updates where it is.
+   */
+  async saveSiteDetails(e) {
+    const detail =
+      e && e.detail && typeof e.detail === "object" ? e.detail : {};
+    const operation =
+      typeof detail.operation === "string" ? detail.operation.trim() : "";
+    if (!operation) {
+      store.toast(this.t.unableToCompleteMissingOperation, 3000, {
+        fire: true,
+        tone: "danger",
+      });
+      store.playSound("error");
+      return;
+    }
+    this.setProcessingVisual();
+    await waitForHAXCMSSiteApiRegistryReady();
+    if (
+      !MicroFrontendRegistry ||
+      typeof MicroFrontendRegistry.call !== "function" ||
+      typeof MicroFrontendRegistry.has !== "function" ||
+      !MicroFrontendRegistry.has("@site/updateSiteDetails")
+    ) {
+      store.toast(this.t.siteDetailsEndpointUnavailable, 3000, {
+        fire: true,
+        tone: "warning",
+      });
+      store.playSound("error");
+      return;
+    }
+    const payload = { operation: operation };
+    ["title", "description", "icon", "image", "imageAlt"].forEach((key) => {
+      if (Object.prototype.hasOwnProperty.call(detail, key)) {
+        payload[key] = detail[key];
+      }
+    });
+    try {
+      const response = await MicroFrontendRegistry.call(
+        "@site/updateSiteDetails",
+        payload,
+        null,
+        null,
+      );
+      const status =
+        response && Number.isFinite(Number(response.status))
+          ? Number(response.status)
+          : 0;
+      const data = response && response.data ? response.data : null;
+      if ((status === 0 || status === 200) && data) {
+        // patch in place: observers of store.manifest (themes, Merlin)
+        // re-render with the saved values
+        if (typeof data.title === "string") {
+          store.manifest.title = data.title;
+        }
+        if (typeof data.description === "string") {
+          store.manifest.description = data.description;
+        }
+        // theme variables the operation touched: the icon, or the banner
+        // (setImage can also remove the alt text along with the banner)
+        const themeKeys = {
+          setIcon: ["icon"],
+          setImage: ["image", "imageAlt"],
+          setImageAlt: ["imageAlt"],
+        }[operation];
+        if (themeKeys && store.manifest.metadata) {
+          if (!store.manifest.metadata.theme) {
+            store.manifest.metadata.theme = {};
+          }
+          if (!store.manifest.metadata.theme.variables) {
+            store.manifest.metadata.theme.variables = {};
+          }
+          const variables = store.manifest.metadata.theme.variables;
+          themeKeys.forEach((key) => {
+            if (data[key]) {
+              variables[key] = data[key];
+            } else if (key === "imageAlt" && operation === "setImageAlt") {
+              // an empty alt is a choice (a decorative banner), kept as ""
+              variables[key] = "";
+            } else {
+              delete variables[key];
+            }
+          });
+        }
+        store.playSound("coin");
+        store.toast(this.t.operationCompleted, 3000, {
+          hat: "construction",
+          tone: "success",
+        });
+        return;
+      }
+      store.toast(
+        haxcmsApiMessage(
+          response,
+          this.t.unableToCompleteOperationStatus.replace(
+            "{status}",
+            () => status,
+          ),
+        ),
+        4000,
+        { fire: true, tone: "danger" },
+      );
+      store.playSound("error");
+    } catch {
+      store.toast(this.t.unableToCompleteOperation, 4000, {
+        fire: true,
+        tone: "danger",
+      });
+      store.playSound("error");
+    }
+  }
+
   /**
    * Save node event
    */
