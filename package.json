@@ -163,7 +163,6 @@
     "@rollup/plugin-node-resolve": "16.0.3",
     "@stryker-mutator/core": "10.1.1",
     "@web/dev-server": "0.4.6",
-    "@web/rollup-plugin-html": "3.1.0",
     "@web/rollup-plugin-import-meta-assets": "2.3.3",
     "@web/test-runner": "^1.0.0",
     "@web/test-runner-commands": "1.1.0",

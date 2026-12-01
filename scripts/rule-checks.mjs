@@ -11,6 +11,13 @@
  *     elements/. Type declarations (.d.ts) are allowed: they describe the
  *     JavaScript for editors and are never compiled.
  *
+ *   node scripts/rule-checks.mjs element-bundlers
+ *     Unbundled delivery (AGENTS.md): no bundler config at the top of an
+ *     element (elements/<name>/rollup.config.*, vite.config.*,
+ *     webpack.config.*). Elements ship as written and the repo builds them
+ *     together; a config like this comes in with an element scaffolded on its
+ *     own and nothing here runs it.
+ *
  *   node scripts/rule-checks.mjs node-version
  *     Node.js Version, Latest LTS (praw RULES.md 92dfb3b2): the root
  *     package.json engines.node, any .nvmrc or .node-version, and every
@@ -125,6 +132,18 @@ export function typescriptFindings(files) {
     .map(
       (f) =>
         `${f}: TypeScript source; HAX elements ship JavaScript (a .d.ts declaration is fine)`,
+    );
+}
+
+/* ---------- no per-element bundler config ---------- */
+export function elementBundlerFindings(files) {
+  return files
+    .filter((f) =>
+      /^elements\/[^/]+\/(rollup|vite|webpack)\.config\.[cm]?js$/.test(f),
+    )
+    .map(
+      (f) =>
+        `${f}: bundler config in an element; elements ship unbundled and nothing in this repo runs it, delete it`,
     );
 }
 
@@ -704,6 +723,8 @@ function counted(name, args, root) {
 function run(check, args, root = ROOT) {
   if (check === "typescript")
     return typescriptFindings(tracked(root, ["elements"]));
+  if (check === "element-bundlers")
+    return elementBundlerFindings(tracked(root, ["elements"]));
   if (check === "node-version") {
     const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
     const versionFiles = {};
@@ -835,6 +856,7 @@ if (isMain) {
     check === "all"
       ? [
           "typescript",
+          "element-bundlers",
           "node-version",
           "package-names",
           "themes",
@@ -847,7 +869,7 @@ if (isMain) {
       : [check];
   if (!check) {
     console.error(
-      `usage: node scripts/rule-checks.mjs <typescript|node-version|package-names|themes|secrets|model-calls|wc-registry|ddd-block|${Object.keys(COUNTED).join("|")}|all> [--base <ref>] [--update-baseline]`,
+      `usage: node scripts/rule-checks.mjs <typescript|element-bundlers|node-version|package-names|themes|secrets|model-calls|wc-registry|ddd-block|${Object.keys(COUNTED).join("|")}|all> [--base <ref>] [--update-baseline]`,
     );
     process.exit(2);
   }

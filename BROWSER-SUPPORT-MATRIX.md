@@ -25,10 +25,9 @@ HAX components support **all evergreen browsers** with auto-update enabled. We d
 Built output targets **Chrome 126, Edge 126, Firefox 128 and Safari 17.5**, and nothing older:
 
 - the release build minifies with esbuild at this target (`target` in `unbundled-build.config.json`, `@haxtheweb/unbundled-build`);
-- elements with their own Rollup build use the same list (`target` in `elements/*/rollup.config.js`);
 - new elements scaffolded with `hax webcomponent` (haxtheweb/create) start with it.
 
-The floor is what the build may assume. Syntax these versions support is shipped as written; anything newer is lowered where esbuild can, and a file it cannot lower fails the build. It is not a promise to test these exact versions: the table above says what is tested. Raise all three places together.
+The floor is what the build may assume. Syntax these versions support is shipped as written; anything newer is lowered where esbuild can, and a file it cannot lower fails the build. It is not a promise to test these exact versions: the table above says what is tested. Raise both places together.
 
 ## Testing Methodology
 
