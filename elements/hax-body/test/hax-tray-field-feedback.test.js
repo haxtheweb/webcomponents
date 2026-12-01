@@ -86,4 +86,46 @@ describe("hax-tray field feedback", () => {
     expect(box()).to.equal(null);
     expect(field.hasAttribute("data-feedback")).to.equal(false);
   });
+
+  it("draws a switch the provider offers and reports real changes only", async () => {
+    const changes = [];
+    let checked = false;
+    HAXStore.registerFieldFeedback("ffDeco", () => ({
+      status: checked ? "ok" : "check",
+      label: checked ? "Looks OK" : "Check",
+      text: "Empty",
+      toggle: {
+        label: "Decorative image",
+        checked,
+        onChange: (value) => {
+          changes.push(value);
+          checked = value;
+        },
+      },
+    }));
+    field.setAttribute("name", "settings.configure.ffDeco");
+    tray._updateFieldFeedback();
+    const sw = box().querySelector(
+      "simple-fields-field.hax-field-feedback-toggle",
+    );
+    expect(sw.getAttribute("type")).to.equal("checkbox");
+    expect(sw.label).to.equal("Decorative image");
+    // the value it was drawn with is not a change
+    sw.dispatchEvent(
+      new CustomEvent("value-changed", { bubbles: true, composed: true }),
+    );
+    expect(changes).to.deep.equal([]);
+    // its events never reach the element's settings form
+    let leaked = false;
+    form.addEventListener("value-changed", () => (leaked = true), {
+      once: true,
+    });
+    sw.value = true;
+    sw.dispatchEvent(
+      new CustomEvent("value-changed", { bubbles: true, composed: true }),
+    );
+    expect(changes).to.deep.equal([true]);
+    expect(leaked).to.equal(false);
+    expect(box().dataset.status).to.equal("ok");
+  });
 });

@@ -148,4 +148,30 @@ describe("haxcms-page-audit", () => {
     expect(auditPage(null, rules).status).to.equal("ok");
     expect(auditPage(document.body, null).findings).to.deep.equal([]);
   });
+
+  it("leaves a decorative image alone, unless it is a link", async () => {
+    const el = await fixture(
+      html`<div>
+        <img src="files/a.png" alt="" data-decorative-image />
+        <img src="files/b.png" alt="" />
+        <a href="/x"><img src="files/c.png" alt="" data-decorative-image /></a>
+        <img src="files/d.png" alt="A dog" data-decorative-image />
+      </div>`,
+    );
+    // the linked one also leaves its link with no name
+    expect(kinds(el)).to.deep.equal([
+      "alt:check",
+      "linkName:fix",
+      "alt:fix",
+      "alt:check",
+    ]);
+    const reasons = auditPage(el, rules)
+      .findings.filter((f) => f.kind === "alt")
+      .map((f) => f.data.reason);
+    expect(reasons).to.deep.equal([
+      "emptyAlt",
+      "emptyAltInLink",
+      "decorativeWithAlt",
+    ]);
+  });
 });

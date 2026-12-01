@@ -6230,6 +6230,8 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
    * a field named `property` (alt, media-title...), the tray asks
    * `provider(value, node)` and shows what it returns under the field:
    * `{ status: "fix" | "check" | "ok", label, text }`, or null for nothing.
+   * It may add `toggle: { label, checked, onChange(checked, field) }` for a
+   * switch under the verdict (alt text's "Decorative image").
    * The application decides the rules (HAXcms uses the same ones as its
    * Dashboard reports), so editor and reports agree.
    * @param {string} property the element property the field edits

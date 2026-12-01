@@ -172,6 +172,29 @@ describe("haxcms-site-editor-ui welcome", () => {
       expect(HAXStore.fieldFeedback("mediaTitle", "Video", vp).status).to.equal(
         "check",
       );
+      // decorative: a switch under the verdict, stored on the image
+      const blank = document.createElement("img");
+      blank.setAttribute("src", "files/b.png");
+      blank.setAttribute("alt", "");
+      const verdict = HAXStore.fieldFeedback("alt", "", blank);
+      expect(verdict.status).to.equal("check");
+      expect(verdict.toggle.label).to.equal(
+        "Decorative image (no alt text needed)",
+      );
+      expect(verdict.toggle.checked).to.equal(false);
+      verdict.toggle.onChange(true);
+      expect(blank.hasAttribute("data-decorative-image")).to.equal(true);
+      expect(blank.getAttribute("alt")).to.equal("");
+      const marked = HAXStore.fieldFeedback("alt", "", blank);
+      expect(marked.status).to.equal("ok");
+      expect(marked.toggle.checked).to.equal(true);
+      marked.toggle.onChange(false);
+      expect(blank.hasAttribute("data-decorative-image")).to.equal(false);
+      // inside a link the image is the link's name: no switch
+      const link = document.createElement("a");
+      link.setAttribute("href", "/x");
+      link.appendChild(blank);
+      expect(HAXStore.fieldFeedback("alt", "", blank).toggle).to.equal(null);
       // not an image: no verdict
       expect(
         HAXStore.fieldFeedback("alt", "x", document.createElement("p")),

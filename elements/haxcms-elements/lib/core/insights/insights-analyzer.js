@@ -20,7 +20,7 @@
  *     words, paragraphs, blocks, textStart (first 40 words),
  *     headings: [levels in order], headingIssues: { h1, skips: ["h1 → h3"] },
  *     readability: { sentences, syllables, grade|null },
- *     images: [{ tag, src, file, alt|null, inLink, hasCaption }],
+ *     images: [{ tag, src, file, alt|null, decorative, inLink, hasCaption }],
  *     iframes: [{ src, host, hasTitle }],
  *     videos: [{ tag, source, host, youtube, hasTrack }],
  *     tables: { count, withoutHeaders },
@@ -460,14 +460,38 @@ function termMatches(value, rules, where, limit, chars) {
  * Pattern-based, non-judgmental alt text status, used for every row of the
  * alt review table and for live status while a person types a new alt.
  * @param {string|null} alt alt text, or null when the attribute is missing
- * @param {{inLink?: boolean, file?: string}} ctx
+ * @param {{inLink?: boolean, file?: string, decorative?: boolean}} ctx
+ *   decorative: the author marked the image decorative (the spec's
+ *   accessibility.alt.decorativeAttribute), so an empty or missing alt is
+ *   what they meant
  * @param {Object} spec insights spec
  * @returns {{status: "fix"|"check"|"ok", reason: string, text: string}}
  */
 export function altStatus(alt, ctx, spec) {
   const rules = spec.accessibility.alt;
   const inLink = !!(ctx && ctx.inLink);
+  const decorative = !!(ctx && ctx.decorative);
   const file = ctx && ctx.file ? String(ctx.file).toLowerCase() : "";
+  // marked decorative and no alt: reviewed, nothing to say. Inside a link
+  // the image is the link's name, so it still needs words.
+  if (
+    decorative &&
+    !inLink &&
+    (alt === null || alt === undefined || String(alt).trim() === "")
+  ) {
+    return {
+      status: "ok",
+      reason: "decorative",
+      text: "Marked decorative: screen readers skip it",
+    };
+  }
+  if (decorative && !inLink) {
+    return {
+      status: "check",
+      reason: "decorativeWithAlt",
+      text: "Marked decorative but has alt text: clear one",
+    };
+  }
   if (alt === null || alt === undefined) {
     return inLink
       ? {
@@ -735,6 +759,12 @@ export function pageFacts(html, item, spec, options = {}) {
         src,
         file: fileName(src),
         alt: attr(el, "alt"),
+        decorative:
+          attr(
+            el,
+            getIn(spec, ["accessibility", "alt", "decorativeAttribute"]) ||
+              "data-decorative-image",
+          ) !== null,
         inLink: !!closest(el, (n) => n.tag === "a" && attr(n, "href") !== null),
         hasCaption: caption !== "" || !!figcap,
       });
@@ -1642,7 +1672,7 @@ export function siteResults(factsList, manifest, spec, options = {}) {
     f.images.forEach((img) => {
       const st = altStatus(
         img.alt,
-        { inLink: img.inLink, file: img.file },
+        { inLink: img.inLink, file: img.file, decorative: img.decorative },
         spec,
       );
       altCounts.all++;
@@ -1668,6 +1698,7 @@ export function siteResults(factsList, manifest, spec, options = {}) {
         file: img.file,
         alt: img.alt,
         inLink: img.inLink,
+        decorative: !!img.decorative,
         hasCaption: img.hasCaption,
         status: st.status,
         reason: st.reason,

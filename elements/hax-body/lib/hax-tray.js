@@ -629,8 +629,21 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
           line-height: 1.4;
           color: var(--hax-ui-text-muted);
         }
+        #settingsform .hax-field-feedback {
+          flex-wrap: wrap;
+        }
         #settingsform .hax-field-feedback .hax-ui-pill {
           flex: 0 0 auto;
+        }
+        #settingsform .hax-field-feedback-text {
+          flex: 1 1 0;
+          min-width: 0;
+        }
+        /* the switch under a verdict is part of that row, not a row */
+        #settingsform .hax-field-feedback simple-fields-field {
+          flex: 1 1 100%;
+          padding: 0;
+          border-bottom: none;
         }
         #settingsform * {
           box-sizing: border-box;
@@ -1126,7 +1139,52 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
       pill.textContent = verdict.label || "";
       box.querySelector(".hax-field-feedback-text").textContent =
         verdict.text || "";
+      this._fieldFeedbackToggle(box, verdict.toggle, field);
     });
+  }
+  /**
+   * A switch under the verdict when the provider offers one, such as
+   * "Decorative image" under alt text: a deliberate, stored answer, so an
+   * empty alt that someone reviewed stops being flagged. Drawn with
+   * simple-fields like every admin field; its events stay inside the box
+   * so the element's own settings never see them.
+   */
+  _fieldFeedbackToggle(box, toggle, field) {
+    let sw = box.querySelector("simple-fields-field.hax-field-feedback-toggle");
+    if (!toggle) {
+      if (sw) {
+        sw.remove();
+      }
+      box.__toggle = null;
+      return;
+    }
+    box.__toggle = toggle;
+    box.__field = field;
+    if (!sw) {
+      sw = globalThis.document.createElement("simple-fields-field");
+      sw.className = "hax-field-feedback-toggle";
+      sw.setAttribute("type", "checkbox");
+      const stop = (e) => e.stopPropagation();
+      sw.addEventListener("input", stop);
+      sw.addEventListener("change", stop);
+      sw.addEventListener("value-changed", (e) => {
+        e.stopPropagation();
+        const current = box.__toggle;
+        // value-changed also fires for the value it was drawn with: only a
+        // real change goes to the provider
+        const checked = !!sw.value;
+        if (!current || checked === !!current.checked) {
+          return;
+        }
+        current.onChange(checked, box.__field);
+        this._updateFieldFeedback(box.__field);
+      });
+      box.appendChild(sw);
+    }
+    sw.label = toggle.label || "";
+    if (!!sw.value !== !!toggle.checked) {
+      sw.value = !!toggle.checked;
+    }
   }
   _fieldFeedbackInput(e) {
     // a field's own value-changed carries the field; the form's carries
@@ -1134,7 +1192,10 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
     const path = e.composedPath ? e.composedPath() : [];
     const field = path.find(
       (el) =>
-        el && el.tagName && el.tagName.toLowerCase() === "simple-fields-field",
+        el &&
+        el.tagName &&
+        el.tagName.toLowerCase() === "simple-fields-field" &&
+        !el.classList.contains("hax-field-feedback-toggle"),
     );
     if (field) {
       this._updateFieldFeedback(field);

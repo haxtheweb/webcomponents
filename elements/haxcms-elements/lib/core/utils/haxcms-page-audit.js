@@ -83,8 +83,23 @@ export function imageAltVerdict(node, rules, alt) {
   }
   return rules.altStatus(
     value,
-    { inLink: !!node.closest("a[href]"), file: fileName(src) },
+    {
+      inLink: !!node.closest("a[href]"),
+      file: fileName(src),
+      decorative: node.hasAttribute(decorativeAttribute(rules)),
+    },
     rules.spec,
+  );
+}
+
+/**
+ * The attribute that marks an image decorative (alt left empty on
+ * purpose, and someone said so): data-decorative-image
+ */
+export function decorativeAttribute(rules) {
+  return (
+    getIn(rules, ["spec", "accessibility", "alt", "decorativeAttribute"]) ||
+    "data-decorative-image"
   );
 }
 

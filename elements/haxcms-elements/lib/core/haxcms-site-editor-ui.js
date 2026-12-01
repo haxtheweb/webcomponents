@@ -47,6 +47,7 @@ import {
   auditPage,
   findingNode,
   imageAltVerdict,
+  decorativeAttribute,
   mediaTitleField,
 } from "./utils/haxcms-page-audit.js";
 import {
@@ -2505,6 +2506,12 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       auditAltFix: "Image needs alt text",
       auditAltCheck: "Image alt text to review",
       auditAltOk: "Describes the image. Check it says what matters here.",
+      auditAltEmptyHint:
+        "No description. Describe the image, or mark it decorative if it adds nothing.",
+      auditAltDecorative: "Marked decorative: screen readers skip it.",
+      auditAltDecorativeWithAlt:
+        "Marked decorative but has alt text: clear one or the other.",
+      auditDecorativeImage: "Decorative image (no alt text needed)",
       auditMediaTitleMissing: "Media has no title",
       auditMediaTitleGeneric: "Media title is too general",
       auditMediaTitleOk: "Names the media for screen readers",
@@ -9997,9 +10004,9 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       return;
     }
     this.__fieldFeedbackRegistered = true;
+    const decorative = decorativeAttribute(rules);
     HAXStore.registerFieldFeedback("alt", (value, node) => {
-      // an empty field on an image with no alt attribute is no alt at all;
-      // alt="" is the author saying it is decorative
+      // an empty field on an image with no alt attribute is no alt at all
       let alt = value === undefined || value === null ? "" : String(value);
       if (alt === "" && node.getAttribute("alt") !== "") {
         alt = null;
@@ -10008,12 +10015,47 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       if (!verdict) {
         return null;
       }
+      const marked = node.hasAttribute(decorative);
+      let text = verdict.text;
+      if (verdict.reason === "emptyAlt" || verdict.reason === "noAlt") {
+        // an empty alt is only right when someone says so
+        text = this.t.auditAltEmptyHint;
+      } else if (verdict.reason === "decorative") {
+        text = this.t.auditAltDecorative;
+      } else if (verdict.reason === "decorativeWithAlt") {
+        text = this.t.auditAltDecorativeWithAlt;
+      } else if (verdict.status === "ok") {
+        // "no pattern matched" means nothing to someone typing
+        text = this.t.auditAltOk;
+      }
       return {
         status: verdict.status,
         label: this._auditStatusLabel(verdict.status),
-        // the review's own wording, except "no pattern matched", which
-        // means nothing to someone typing
-        text: verdict.status === "ok" ? this.t.auditAltOk : verdict.text,
+        text,
+        // a reviewed, stored answer: decorative images keep alt="" and
+        // say so with data-decorative-image, so the empty alt stops
+        // being flagged here, in Page check and on the Dashboard. Not for
+        // an image inside a link: the link needs its words.
+        toggle: node.closest("a[href]")
+          ? null
+          : {
+              label: this.t.auditDecorativeImage,
+              checked: marked,
+              onChange: (checked, field) => {
+                if (checked) {
+                  node.setAttribute(decorative, "");
+                  node.setAttribute("alt", "");
+                  if ("alt" in node) {
+                    node.alt = "";
+                  }
+                  if (field && field.value) {
+                    field.value = "";
+                  }
+                } else {
+                  node.removeAttribute(decorative);
+                }
+              },
+            },
       };
     });
     const titleProvider = (attribute) => (value, node) => {
