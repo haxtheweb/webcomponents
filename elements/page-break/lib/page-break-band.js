@@ -314,7 +314,6 @@ export const PageBreakBandStyles = css`
     border-color: var(--page-break-accent);
     animation: pd-pulse 0.9s ease-out 2;
   }
-  .pd-frame.hint,
   :host([data-hax-active]) .pd-frame {
     border-style: solid;
     border-color: var(--page-break-accent);
@@ -474,12 +473,6 @@ export const PageBreakBandStyles = css`
     --simple-toolbar-button-hover-color: var(--page-break-on-accent);
     --simple-toolbar-button-hover-border-color: var(--page-break-accent);
   }
-  .pd-callout .pd-tip {
-    margin: var(--ddd-spacing-3) 0 0;
-    font-family: var(--ddd-font-navigation);
-    font-size: 13px;
-    color: var(--page-break-callout-quiet);
-  }
   .pd-live {
     position: absolute;
     width: 1px;
@@ -487,12 +480,6 @@ export const PageBreakBandStyles = css`
     overflow: hidden;
     clip: rect(0 0 0 0);
     white-space: nowrap;
-  }
-  /* the tip names the editor top bar button, which only shows from 900px */
-  @media (max-width: 899px) {
-    .pd-callout .pd-tip {
-      display: none;
-    }
   }
   /* phones: keep the callout short so it fits under the band */
   @media (max-width: 599px) {
@@ -680,11 +667,7 @@ export function renderPageBreakBand(host) {
     ...(slug ? [slug] : []),
     host.t.pageSettings,
   ].join(", ");
-  const frameClass = [
-    "pd-frame",
-    host._pdPhase || "",
-    host._pdHint ? "hint" : "",
-  ].join(" ");
+  const frameClass = ["pd-frame", host._pdPhase || ""].join(" ");
   return html`
     <span class="${frameClass}" aria-hidden="true">
       <span class="pd-legend"
@@ -820,7 +803,6 @@ function renderPageDetailsIntro(host) {
           @click="${() => dismissPageDetailsIntro(host, true)}"
         ></simple-toolbar-button>
       </div>
-      <p class="pd-tip">${host.t.pageDetailsTip}</p>
     </div>
   `;
 }

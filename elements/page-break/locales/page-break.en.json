@@ -47,6 +47,5 @@
   "fieldAddress": "Address",
   "editPageDetails": "Edit page details",
   "gotIt": "Got it",
-  "pageDetailsTip": "Page details in the top bar brings you back here.",
   "pageDetailsAnnounce": "Edit mode. Page details are now shown between the title and the content. Select them to change the title, status, lock, tags and address."
 }
