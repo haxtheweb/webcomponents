@@ -1314,6 +1314,8 @@ class Store {
         "insights",
         "siteManifest",
         "themeManifest",
+        // a Kit can keep the palette it sets: false hides every palette picker
+        "palette",
         "authorManifest",
         "seoManifest",
         "addBlock",

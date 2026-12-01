@@ -922,8 +922,10 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
         icon: HaxUiAdminIcons.palette,
         description: this.t.paletteGroupDescription,
         open: false,
+        // a Kit that keeps its palette (platform feature "palette" off)
+        // leaves the accent color as the only choice here
         fields: [
-          paletteField,
+          ...(store.platformAllows("palette") ? [paletteField] : []),
           {
             property: "manifest-metadata-theme-variables-cssVariable",
             title: this.t.accentColor,
@@ -1175,7 +1177,10 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
     const selection = this.__themePreviewSelection;
     const hasTheme =
       typeof selection.theme !== "undefined" && selection.theme !== null;
-    const hasPalette = typeof selection.palette !== "undefined";
+    // the Kit's palette stays when the platform does not allow changing it
+    const hasPalette =
+      typeof selection.palette !== "undefined" &&
+      store.platformAllows("palette");
     if (hasTheme) {
       this.values["manifest-metadata-theme-element"] =
         this._normalizeFieldValue(

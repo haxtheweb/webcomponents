@@ -33,6 +33,8 @@
   "siteManifestFeatureDescription": "Controls Site Settings sections for Details, Blocks, and Editor configuration.",
   "themeManifestFeatureLabel": "Theme settings",
   "themeManifestFeatureDescription": "Enables the Appearance/Theme settings section in site administration.",
+  "paletteFeatureLabel": "Change palette",
+  "paletteFeatureDescription": "Lets site owners change the color palette. Turn off to keep the palette the Kit sets.",
   "authorManifestFeatureLabel": "Author settings",
   "authorManifestFeatureDescription": "Enables author profile and author metadata settings in site administration.",
   "seoManifestFeatureLabel": "SEO settings",

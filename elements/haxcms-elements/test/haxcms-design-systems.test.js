@@ -420,3 +420,46 @@ describe("design system in Theme Preview (the quick switch)", () => {
     ).to.equal(false);
   });
 });
+
+describe("palette in Theme Preview when a Kit keeps it", () => {
+  let savedManifest;
+  beforeEach(() => {
+    savedManifest = store.manifest;
+  });
+  afterEach(() => {
+    globalThis.document
+      .querySelectorAll("haxcms-theme-preview-panel")
+      .forEach((el) => el.remove());
+    store.manifest = savedManifest;
+  });
+
+  function kitManifest(palette) {
+    const manifest = makeManifest();
+    manifest.metadata.theme.variables.palette = "1";
+    manifest.metadata.platform = { features: { palette: palette } };
+    return manifest;
+  }
+
+  async function panel() {
+    const el = globalThis.document.createElement("haxcms-theme-preview-panel");
+    globalThis.document.body.appendChild(el);
+    await el.updateComplete;
+    return el;
+  }
+
+  it("shows the palette picker when the platform allows it", async () => {
+    store.manifest = kitManifest(true);
+    const el = await panel();
+    expect(el.shadowRoot.querySelector("hax-palette-picker")).to.exist;
+  });
+
+  it("hides the palette picker and keeps the Kit palette", async () => {
+    store.manifest = kitManifest(false);
+    const el = await panel();
+    expect(el.shadowRoot.querySelector("hax-palette-picker")).to.equal(null);
+    // a palette left over from somewhere else is not written to the site
+    el.selectedPalette = "7";
+    el._applyPreviewToManifest();
+    expect(store.manifest.metadata.theme.variables.palette).to.equal("1");
+  });
+});

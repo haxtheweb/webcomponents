@@ -276,6 +276,15 @@ describe("haxcms-site-store computed state", () => {
       expect(store.platformAllows("addPage")).to.equal(true);
     });
 
+    it("lets a Kit keep its palette with the palette feature", () => {
+      expect(store.platformAllows("palette")).to.equal(true);
+      store.manifest.metadata.platform = { features: { palette: false } };
+      expect(store.platformAllows("palette")).to.equal(false);
+      // legacy boolean form on the platform object
+      store.manifest.metadata.platform = { palette: false };
+      expect(store.platformAllows("palette")).to.equal(false);
+    });
+
     it("blocks every capability when allowedBlocks is explicitly null", () => {
       store.manifest.metadata.platform = { allowedBlocks: null };
       expect(store.platformConfig.allowedBlocks).to.equal(null);
