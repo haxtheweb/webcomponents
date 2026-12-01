@@ -824,6 +824,9 @@ class PocketTheme extends HAXCMSLitElementTheme {
           color: var(--pocket-ink);
           font-family: var(--ddd-font-navigation);
           font-size: var(--ddd-font-size-4xs);
+          /* links inherit body line-height and buttons don't; set one so
+             every tab is the same height and the row lines up */
+          line-height: var(--ddd-lh-120);
           text-decoration: none;
           cursor: pointer;
           box-sizing: border-box;

@@ -149,6 +149,19 @@ describe("pocket-theme", () => {
     expect(
       el.shadowRoot.querySelectorAll(".nav simple-icon-lite").length,
     ).to.equal(5);
+    // links and buttons line up: same icon row for the tabs, one label row.
+    // Site pages give body text a tall line-height that links inherit and
+    // buttons don't, so test under one.
+    el.style.lineHeight = "30px";
+    await el.updateComplete;
+    const tops = (sel) =>
+      [...el.shadowRoot.querySelectorAll(sel)].map((n) =>
+        Math.round(n.getBoundingClientRect().top),
+      );
+    expect(
+      new Set(tops(".nav li > :not(.fab) simple-icon-lite")).size,
+    ).to.equal(1);
+    expect(new Set(tops(".nav li > * > span:last-child")).size).to.equal(1);
   });
 
   it("shows the first collection as cards on home", async () => {
