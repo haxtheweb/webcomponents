@@ -3179,7 +3179,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       return;
     }
     const payload = { operation: operation };
-    ["title", "description", "icon"].forEach((key) => {
+    ["title", "description", "icon", "image", "imageAlt"].forEach((key) => {
       if (Object.prototype.hasOwnProperty.call(detail, key)) {
         payload[key] = detail[key];
       }
@@ -3205,18 +3205,31 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
         if (typeof data.description === "string") {
           store.manifest.description = data.description;
         }
-        if (operation === "setIcon" && store.manifest.metadata) {
+        // theme variables the operation touched: the icon, or the banner
+        // (setImage can also remove the alt text along with the banner)
+        const themeKeys = {
+          setIcon: ["icon"],
+          setImage: ["image", "imageAlt"],
+          setImageAlt: ["imageAlt"],
+        }[operation];
+        if (themeKeys && store.manifest.metadata) {
           if (!store.manifest.metadata.theme) {
             store.manifest.metadata.theme = {};
           }
           if (!store.manifest.metadata.theme.variables) {
             store.manifest.metadata.theme.variables = {};
           }
-          if (data.icon) {
-            store.manifest.metadata.theme.variables.icon = data.icon;
-          } else {
-            delete store.manifest.metadata.theme.variables.icon;
-          }
+          const variables = store.manifest.metadata.theme.variables;
+          themeKeys.forEach((key) => {
+            if (data[key]) {
+              variables[key] = data[key];
+            } else if (key === "imageAlt" && operation === "setImageAlt") {
+              // an empty alt is a choice (a decorative banner), kept as ""
+              variables[key] = "";
+            } else {
+              delete variables[key];
+            }
+          });
         }
         store.playSound("coin");
         store.toast(this.t.operationCompleted, 3000, {

@@ -231,7 +231,8 @@ describe("journey-theme store-driven rendering", () => {
     const words = [...siteBar.querySelectorAll("button")].map((b) =>
       b.textContent.trim(),
     );
-    expect(words).to.deep.equal(["Title", "Description", "Icon"]);
+    // no banner yet: Banner adds one, Alt waits for a banner
+    expect(words).to.deep.equal(["Title", "Description", "Icon", "Banner"]);
     // opening Title makes the hero h1 itself editable
     siteBar.querySelector('[data-ice-open="site:title"]').click();
     await element.updateComplete;
@@ -328,6 +329,119 @@ describe("journey-theme store-driven rendering", () => {
     await waitUntil(() => home() === "icons:flag");
     expect(home()).to.equal("icons:flag");
     delete store.manifest.metadata.theme;
+  });
+
+  it("draws the site banner across the top and edits it in place", async () => {
+    store.location = { route: { name: "home" } };
+    store.manifest.metadata.theme = {
+      variables: {
+        image: "assets/banner.png",
+        imageAlt: "Hills at dusk",
+        imageLink: "https://example.com/",
+      },
+    };
+    const element = await fixture(html`<journey-theme></journey-theme>`);
+    await wait(80);
+    const root = element.shadowRoot;
+    // first in the page, before the hero; a visitor gets its link
+    const banner = root.querySelector(".site-banner");
+    expect(banner.nextElementSibling.localName).to.equal("header");
+    expect(
+      root.querySelector("header").classList.contains("has-banner"),
+    ).to.equal(true);
+    const img = banner.querySelector("a img");
+    expect(img.getAttribute("src")).to.equal("assets/banner.png");
+    expect(img.getAttribute("alt")).to.equal("Hills at dusk");
+    // an editor gets the controls, not the link; Alt appears with a banner
+    element.isLoggedIn = true;
+    await element.updateComplete;
+    expect(banner.querySelector("a")).to.equal(null);
+    const siteBar = root.querySelector('[data-ice-bar="site"]');
+    expect(
+      [...siteBar.querySelectorAll("button")].map((b) => b.textContent.trim()),
+    ).to.deep.equal(["Title", "Description", "Icon", "Banner", "Alt"]);
+    // Banner: the picked image is drawn before it is saved; Save sends one
+    // setImage, Remove sends an empty one
+    const seen = [];
+    const listen = (e) => seen.push({ ...e.detail });
+    globalThis.addEventListener("haxcms-save-site-details", listen);
+    siteBar.querySelector('[data-ice-open="site:image"]').click();
+    await waitUntil(() => root.querySelector("hax-upload-field"));
+    const field = root.querySelector("hax-upload-field");
+    field.dispatchEvent(
+      new CustomEvent("value-changed", { detail: { value: "files/new.jpg" } }),
+    );
+    await element.updateComplete;
+    expect(root.querySelector(".site-banner img").getAttribute("src")).to.equal(
+      "files/new.jpg",
+    );
+    const openBar = root.querySelector('[data-ice-bar="site"]');
+    const button = (word) =>
+      [...openBar.querySelectorAll("button")].find(
+        (b) => b.textContent.trim() === word,
+      );
+    expect(
+      [...openBar.querySelectorAll("button")].map((b) => b.textContent.trim()),
+    ).to.deep.equal(["Save", "Remove", "Cancel"]);
+    button("Save").click();
+    await element.updateComplete;
+    expect(seen).to.deep.equal([
+      { operation: "setImage", image: "files/new.jpg" },
+    ]);
+    // nothing was saved to the store here, so the saved banner is back
+    expect(root.querySelector(".site-banner img").getAttribute("src")).to.equal(
+      "assets/banner.png",
+    );
+    root.querySelector('[data-ice-open="site:image"]').click();
+    await waitUntil(() => root.querySelector("hax-upload-field"));
+    await element.updateComplete;
+    [...root.querySelectorAll('[data-ice-bar="site"] button')]
+      .find((b) => b.textContent.trim() === "Remove")
+      .click();
+    expect(seen[1]).to.deep.equal({ operation: "setImage", image: "" });
+    // Alt: edited in the bar (the page does not show it), may be empty
+    await element.updateComplete;
+    root.querySelector('[data-ice-open="site:imageAlt"]').click();
+    await element.updateComplete;
+    const alt = root.querySelector('[data-ice-editable="site:imageAlt"]');
+    expect(alt.closest(".ice-bar") !== null).to.equal(true);
+    expect(alt.textContent).to.equal("Hills at dusk");
+    alt.textContent = "";
+    alt.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+    );
+    expect(seen[2]).to.deep.equal({ operation: "setImageAlt", imageAlt: "" });
+    globalThis.removeEventListener("haxcms-save-site-details", listen);
+    element.isLoggedIn = false;
+    delete store.manifest.metadata.theme;
+  });
+
+  it("keeps nav tooltips outside the scrolling strip and fits picked icons", async () => {
+    store.location = { route: { name: "article" } };
+    store.activeId = "about";
+    const element = await fixture(html`<journey-theme></journey-theme>`);
+    await wait(80);
+    const root = element.shadowRoot;
+    const nav = root.querySelector("nav.lower-header-box");
+    // the strip scrolls sideways, which clips anything inside it that opens
+    // below it: its tooltips are siblings, and the buttons carry no title
+    expect(nav.querySelectorAll("simple-tooltip").length).to.equal(0);
+    expect(nav.querySelectorAll("[title]").length).to.equal(0);
+    const tips = [...root.querySelectorAll(".lower-header > simple-tooltip")];
+    expect(tips.map((t) => t.getAttribute("for"))).to.include.members([
+      "top",
+      "top-about",
+    ]);
+    // a picked icon gets room inside its circle; the album disc does not
+    expect(
+      root.querySelector("#top").classList.contains("picked-icon"),
+    ).to.equal(true);
+    expect(
+      root.querySelector("#top-about").classList.contains("picked-icon"),
+    ).to.equal(true);
+    expect(
+      root.querySelector("#top-guide").classList.contains("picked-icon"),
+    ).to.equal(false);
   });
 
   it("shows the home page's body only when it has one, from first draw", async () => {

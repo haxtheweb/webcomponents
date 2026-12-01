@@ -11,11 +11,16 @@
   "iceTitle": "Title",
   "iceDescription": "Description",
   "iceIcon": "Icon",
+  "iceImage": "Banner",
+  "iceImageAlt": "Alt",
   "icePage": "Page",
   "iceEditSite": "Edit site",
   "iceEditField": "Edit {field}: {name}",
   "iceSave": "Save",
   "iceCancel": "Cancel",
+  "iceRemove": "Remove",
   "iceTitleRequired": "Enter a title.",
-  "iceEditing": "Editing {field}. Enter saves, Escape cancels."
+  "iceEditing": "Editing {field}. Enter saves, Escape cancels.",
+  "iceBannerImage": "Banner image",
+  "iceAltText": "Alt text: describe the banner, or leave empty if it is decorative"
 }

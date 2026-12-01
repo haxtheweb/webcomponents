@@ -14,14 +14,20 @@ import {
 
 /**
  * In-context editing for the values a theme shows that are not page
- * content: the site's title, description and icon, and the title,
- * description and icon of each page a listing shows (journey-theme's home
- * timeline). Live-editing in place, one value per save:
+ * content: the site's title, description, icon and banner image (with its
+ * alt text), and the title, description and icon of each page a listing
+ * shows (journey-theme's home timeline). Live-editing in place, one value
+ * per save:
  *
  * - a compact action-colored control per value ("Title", "Description",
- *   "Icon", "Page"), like the top bar's Edit
+ *   "Icon", "Banner", "Alt", "Page"), like the top bar's Edit
  * - text is edited where it is drawn (contenteditable inside the theme's
- *   own heading or paragraph), so it looks the way it will once saved
+ *   own heading or paragraph), so it looks the way it will once saved;
+ *   text the page does not show (the banner's alt text) is edited in the
+ *   control bar
+ * - the banner is picked with the HAX upload field (upload, web address
+ *   or the site's files); the theme draws the picked image while it is
+ *   open (inContextEditDraft), and Save, Remove or Cancel settle it
  * - one field, one save, through the single-field operations Merlin uses:
  *   haxcms-save-site-details (@site/updateSiteDetails) for the site and
  *   haxcms-save-node-details (@site/updateItem) for a page; the editor
@@ -34,6 +40,7 @@ import {
  * - one value is open at a time; Escape or Cancel restores the drawn
  *   value and returns focus to the control that opened it
  * - a site title or page title is never saved blank
+ * - an alt text can be saved empty (a decorative banner)
  *
  * Themes wrap each editable value with renderInContextEdit() and put one
  * renderInContextEditBar() after the values it edits.
@@ -42,7 +49,13 @@ const ICE_T = {
   iceTitle: "Title",
   iceDescription: "Description",
   iceIcon: "Icon",
+  iceImage: "Banner",
+  iceImageAlt: "Alt",
   icePage: "Page",
+  iceRemove: "Remove",
+  iceBannerImage: "Banner image",
+  iceAltText:
+    "Alt text: describe the banner, or leave empty if it is decorative",
   iceEditSite: "Edit site",
   iceEditField: "Edit {field}: {name}",
   iceSave: "Save",
@@ -58,6 +71,7 @@ export const HAXCMSInContextEditMixin = function (SuperClass) {
         ...super.properties,
         _iceOpen: { type: String, attribute: false },
         _iceError: { type: String, attribute: false },
+        _iceDraft: { type: String, attribute: false },
       };
     }
 
@@ -66,6 +80,18 @@ export const HAXCMSInContextEditMixin = function (SuperClass) {
       this._iceOpen = null;
       this._iceError = "";
       this._iceOriginal = "";
+      this._iceDraft = null;
+    }
+
+    /**
+     * What the theme should draw for a value right now: while that value's
+     * control is open, the value being picked (the banner someone just
+     * uploaded shows in place before it is saved), otherwise the saved one.
+     */
+    inContextEditDraft(target, saved) {
+      return this._iceOpen === target && this._iceDraft !== null
+        ? this._iceDraft
+        : saved;
     }
 
     _iceT(key) {
@@ -156,6 +182,61 @@ export const HAXCMSInContextEditMixin = function (SuperClass) {
       const open = fields.find(
         (f) => f.field !== "page" && this._iceOpen === targetOf(f.field),
       );
+      if (open && open.field === "image") {
+        const target = targetOf("image");
+        const draft = this._iceDraft !== null ? this._iceDraft : open.value;
+        const changed = !!draft && draft !== this._iceOriginal;
+        return html`<div
+          class="ice-bar ice-open ice-wide"
+          role="group"
+          aria-label="${name}"
+          data-ice-bar="${scope}"
+          @keydown="${(e) => this._iceKeydown(e, target)}"
+        >
+          <hax-upload-field
+            class="ice-upload"
+            label="${this._iceT("iceBannerImage")}"
+            .value="${draft || ""}"
+            compact
+            no-camera
+            no-voice-record
+            no-screen-record
+            data-ice-editable="${target}"
+            @value-changed="${(e) => this._iceDraftChanged(e)}"
+          ></hax-upload-field>
+          <div class="ice-actions">
+            <button
+              type="button"
+              class="hax-ui-btn primary ice-btn"
+              ?disabled="${!changed}"
+              @click="${() => this._iceSaveValue(target, draft)}"
+            >
+              <simple-icon-lite icon="icons:check"></simple-icon-lite
+              ><span>${this._iceT("iceSave")}</span>
+            </button>
+            ${
+              this._iceOriginal
+                ? html`<button
+                    type="button"
+                    class="hax-ui-btn ice-btn"
+                    @click="${() => this._iceSaveValue(target, "")}"
+                  >
+                    <simple-icon-lite icon="icons:delete"></simple-icon-lite
+                    ><span>${this._iceT("iceRemove")}</span>
+                  </button>`
+                : nothing
+            }
+            <button
+              type="button"
+              class="hax-ui-btn ice-btn"
+              @click="${() => this._iceClose(target)}"
+            >
+              <simple-icon-lite icon="icons:close"></simple-icon-lite
+              ><span>${this._iceT("iceCancel")}</span>
+            </button>
+          </div>
+        </div>`;
+      }
       if (open && open.field === "icon") {
         const target = targetOf("icon");
         return html`<div
@@ -191,6 +272,22 @@ export const HAXCMSInContextEditMixin = function (SuperClass) {
           aria-label="${name}"
           data-ice-bar="${scope}"
         >
+          ${
+            open.field === "imageAlt"
+              ? html`<span
+                  class="ice-editable ice-in-bar"
+                  contenteditable="plaintext-only"
+                  role="textbox"
+                  aria-multiline="false"
+                  aria-label="${this._iceT("iceAltText")}"
+                  aria-describedby="ice-hint"
+                  data-ice-editable="${target}"
+                  data-placeholder="${this._iceT("iceAltText")}"
+                  .textContent="${open.value || ""}"
+                  @keydown="${(e) => this._iceKeydown(e, target)}"
+                ></span>`
+              : nothing
+          }
           <span id="ice-hint" class="ice-hint"
             >${this._iceT("iceEditing").replace("{field}", () =>
               this._iceWord(open.field).toLowerCase(),
@@ -252,7 +349,10 @@ export const HAXCMSInContextEditMixin = function (SuperClass) {
             @click="${(e) => this._iceStart(e, target, f.value)}"
           >
             <simple-icon-lite
-              icon="${f.field === "icon" ? "image:style" : "editor:mode-edit"}"
+              icon="${
+                { icon: "image:style", image: "image:image" }[f.field] ||
+                "editor:mode-edit"
+              }"
             ></simple-icon-lite
             ><span>${word}</span>
           </button>`;
@@ -272,26 +372,34 @@ export const HAXCMSInContextEditMixin = function (SuperClass) {
       this._iceOpen = target;
       this._iceOriginal = value || "";
       this._iceError = "";
-      this.updateComplete.then(() => {
-        const el = this._iceEditable(target);
-        if (!el) {
-          return;
-        }
-        el.focus();
-        // select the drawn text so typing replaces it
-        if (el.getAttribute("contenteditable")) {
-          const range = globalThis.document.createRange();
-          range.selectNodeContents(el);
-          const sel = globalThis.getSelection();
-          sel.removeAllRanges();
-          sel.addRange(range);
-        }
-      });
+      this._iceDraft = null;
+      const ready =
+        target.split(":")[1] === "image"
+          ? import("@haxtheweb/hax-body/lib/hax-upload-field.js")
+          : Promise.resolve();
+      ready
+        .then(() => this.updateComplete)
+        .then(() => {
+          const el = this._iceEditable(target);
+          if (!el) {
+            return;
+          }
+          el.focus();
+          // select the drawn text so typing replaces it
+          if (el.getAttribute("contenteditable")) {
+            const range = globalThis.document.createRange();
+            range.selectNodeContents(el);
+            const sel = globalThis.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(range);
+          }
+        });
     }
 
     _iceClose(target) {
       this._iceOpen = null;
       this._iceError = "";
+      this._iceDraft = null;
       this.updateComplete.then(() => {
         const b = this.shadowRoot.querySelector(`[data-ice-open="${target}"]`);
         if (b) {
@@ -302,7 +410,9 @@ export const HAXCMSInContextEditMixin = function (SuperClass) {
 
     _iceCancel(target) {
       const el = this._iceEditable(target);
-      if (el) {
+      // only text drawn in place needs restoring (not the icon or banner
+      // pickers, which change nothing until a choice is saved)
+      if (el && el.getAttribute("contenteditable")) {
         el.textContent = this._iceOriginal;
       }
       this._iceClose(target);
@@ -313,10 +423,15 @@ export const HAXCMSInContextEditMixin = function (SuperClass) {
         e.preventDefault();
         e.stopPropagation();
         this._iceCancel(target);
-      } else if (e.key === "Enter" && !e.isComposing) {
+      } else if (
+        e.key === "Enter" &&
+        !e.isComposing &&
+        target.split(":")[1] !== "image"
+      ) {
         // one line: Enter saves
         e.preventDefault();
-        if (target.indexOf(":icon") === -1) {
+        const field = target.split(":")[1];
+        if (field !== "icon" && field !== "image") {
           this._iceSave(target);
         }
       }
@@ -329,6 +444,18 @@ export const HAXCMSInContextEditMixin = function (SuperClass) {
         return;
       }
       this._iceDispatch(target, value);
+      this._iceClose(target);
+    }
+
+    _iceDraftChanged(e) {
+      const value = e.detail && e.detail.value ? String(e.detail.value) : "";
+      this._iceDraft = value.trim();
+    }
+
+    _iceSaveValue(target, value) {
+      if (value !== this._iceOriginal) {
+        this._iceDispatch(target, value);
+      }
       this._iceClose(target);
     }
 
@@ -482,6 +609,43 @@ export const HAXCMSInContextEditMixin = function (SuperClass) {
             padding: 2px var(--hax-ui-gap);
             border-radius: var(--hax-ui-radius);
             font-size: 13px;
+          }
+          /* the banner picker gets the width of its header, the actions
+             on their own row under it */
+          .ice-bar.ice-wide {
+            flex-direction: column;
+            align-items: stretch;
+            width: min(640px, 100%);
+            padding: var(--hax-ui-gap-md);
+            color: var(--ice-chrome-ink);
+            background-color: var(--ice-chrome);
+            border-radius: var(--hax-ui-radius);
+            text-align: start;
+          }
+          .ice-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--hax-ui-gap);
+            justify-content: flex-end;
+          }
+          .ice-upload {
+            color: var(--ice-chrome-ink);
+          }
+          /* text the page does not show, edited in the bar: a field look */
+          .ice-editable.ice-in-bar {
+            font-size: 16px;
+            font-weight: normal;
+            min-width: min(320px, 100%);
+            padding: 2px var(--hax-ui-gap);
+            color: var(--ice-chrome-ink);
+            background-color: var(--ice-chrome);
+            border-radius: var(--hax-ui-radius);
+            outline-offset: 2px;
+            text-align: start;
+          }
+          .ice-editable.ice-in-bar:empty::before {
+            content: attr(data-placeholder);
+            color: var(--hax-ui-text-muted, currentColor);
           }
           .ice-icon-select {
             min-width: min(320px, 100%);

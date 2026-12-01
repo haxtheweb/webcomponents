@@ -8,6 +8,11 @@ describe("rich-text-editor-highlight", () => {
     const b = globalThis.RichTextEditorHighlight.requestAvailability();
     expect(a === b).to.equal(true);
     expect(a.tagName.toLowerCase()).to.equal("rich-text-editor-highlight");
+    // the page-level singleton starts hidden: shown empty, its dotted
+    // border drew a stray line at the end of the page body
+    await a.updateComplete;
+    expect(a.hidden).to.equal(true);
+    expect(getComputedStyle(a).display).to.equal("none");
   });
 
   it("generates an rte- id in the constructor", async () => {

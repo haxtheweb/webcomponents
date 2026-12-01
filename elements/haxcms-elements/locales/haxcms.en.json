@@ -772,5 +772,16 @@
   "updateSiteDescription": "Update site description",
   "saveSiteTitleValue": "Save site title: {title}",
   "saveSiteDescriptionValue": "Save site description: {description}",
-  "updateSiteIcon": "Update site icon"
+  "updateSiteIcon": "Update site icon",
+  "updateSiteBanner": "Update site banner",
+  "updateSiteBannerAlt": "Update banner alt text",
+  "searchSiteImagesOrAddress": "Search site images or type a web address",
+  "enterNewAltText": "Enter new alt text",
+  "useAsSiteBanner": "Use {name} as the site banner",
+  "saveSiteBannerValue": "Save site banner: {image}",
+  "removeSiteBanner": "Remove the site banner",
+  "noSiteImagesFound": "No images in this site's files match. Type a web address to use one.",
+  "saveSiteBannerAltValue": "Save banner alt text: {alt}",
+  "saveSiteBannerAltEmpty": "Save an empty alt text (decorative banner)",
+  "noSiteBanner": "This site has no banner yet. Add one with Update site banner."
 }

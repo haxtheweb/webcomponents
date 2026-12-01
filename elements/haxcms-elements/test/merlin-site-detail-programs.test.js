@@ -4,7 +4,10 @@ import {
   createEditSiteTitleProgram,
   createEditSiteDescriptionProgram,
   createEditSiteIconProgram,
+  createEditSiteBannerProgram,
+  createEditSiteBannerAltProgram,
 } from "../lib/core/utils/EditSiteDetailsProgram.js";
+import { MicroFrontendRegistry } from "@haxtheweb/micro-frontend-registry/micro-frontend-registry.js";
 
 // The Merlin programs that edit the site's title, description and icon.
 // Each result is run the way super-daemon runs it
@@ -86,5 +89,70 @@ describe("Merlin site detail programs", () => {
     const results = await createEditSiteIconProgram(null)("zzzz-no-such-icon");
     expect(results.length).to.equal(1);
     expect(results[0].eventName).to.equal("disabled");
+  });
+
+  it("Update site banner saves a typed web address or site path", async () => {
+    for (const image of ["https://example.com/b.jpg", "files/banner.jpg"]) {
+      const results = await createEditSiteBannerProgram(null)(image);
+      expect(results[0].title).to.equal(`Save site banner: ${image}`);
+      expect(run(results[0])).to.deep.equal([
+        { operation: "setImage", image: image },
+      ]);
+    }
+  });
+
+  it("Update site banner lists the site's images by name and offers Remove", async () => {
+    store.manifest.metadata.theme = {
+      variables: { image: "files/old.jpg", imageAlt: "Old" },
+    };
+    const has = MicroFrontendRegistry.has;
+    const call = MicroFrontendRegistry.call;
+    let params = null;
+    MicroFrontendRegistry.has = (name) => name === "@site/listFiles";
+    MicroFrontendRegistry.call = async (name, p) => {
+      params = p;
+      return {
+        status: 200,
+        data: {
+          files: [
+            { path: "files/sunrise.jpg", name: "sunrise.jpg" },
+            // the banner in use now is not offered again
+            { path: "files/old.jpg", name: "old.jpg" },
+          ],
+        },
+      };
+    };
+    try {
+      const results = await createEditSiteBannerProgram(null)("sun");
+      expect(params["filter.type"]).to.equal("image");
+      expect(params["filter.nameContains"]).to.equal("sun");
+      expect(results.map((r) => r.title)).to.deep.equal([
+        "Use sunrise.jpg as the site banner",
+        "Remove the site banner",
+      ]);
+      expect(run(results[0])).to.deep.equal([
+        { operation: "setImage", image: "files/sunrise.jpg" },
+      ]);
+      expect(run(results[1])).to.deep.equal([
+        { operation: "setImage", image: "" },
+      ]);
+    } finally {
+      MicroFrontendRegistry.has = has;
+      MicroFrontendRegistry.call = call;
+    }
+  });
+
+  it("Update banner alt text needs a banner, then saves plain text", async () => {
+    const none = await createEditSiteBannerAltProgram(null)("Hills");
+    expect(none.length).to.equal(1);
+    expect(none[0].eventName).to.equal("disabled");
+    store.manifest.metadata.theme = {
+      variables: { image: "files/b.jpg", imageAlt: "Old" },
+    };
+    const results = await createEditSiteBannerAltProgram(null)(" Hills ");
+    expect(results[0].title).to.equal("Save banner alt text: Hills");
+    expect(run(results[0])).to.deep.equal([
+      { operation: "setImageAlt", imageAlt: "Hills" },
+    ]);
   });
 });
