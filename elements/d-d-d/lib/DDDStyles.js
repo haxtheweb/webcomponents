@@ -943,6 +943,13 @@ export const DDDVariables = css`
     --ddd-opacity-100: 1; /* Fully opaque */
 
     /* ===========================================
+       BACKDROP
+       The scrim behind a modal dialog or bottom sheet
+       Usage: dialog::backdrop { background-color: var(--ddd-backdrop); }
+       =========================================== */
+    --ddd-backdrop: rgb(0 3 33 / 0.6);
+
+    /* ===========================================
        ANIMATION TIMING
        Standard animation and transition durations
        Usage: transition: all var(--ddd-duration-normal) var(--ddd-timing-ease);

@@ -64,6 +64,24 @@ describe("HaxmaTheme test", () => {
     expect(element).to.exist;
   });
 
+  it("shows the site title, not its machine name", async () => {
+    await element.updateComplete;
+    const brand = element.shadowRoot.querySelector(".nav-brand span");
+    expect(brand.textContent.trim()).to.equal("HAXma Test Site");
+    const footer = element.shadowRoot.querySelector(".brand-title");
+    expect(footer.textContent.trim()).to.equal("HAXma Test Site");
+  });
+
+  it("keeps the skip link inside a landmark, first in the header", async () => {
+    await element.updateComplete;
+    const link = element.shadowRoot.querySelector(".skip-link");
+    expect(link.closest("header.site-header")).to.exist;
+    const first = element.shadowRoot.querySelector(
+      "header.site-header > :first-child",
+    );
+    expect(first).to.equal(link);
+  });
+
   it("passes the a11y audit", async () => {
     // skip-link is ignored because axe-core resolves skip-link hrefs via
     // document.getElementById(), which cannot pierce shadow DOM. The

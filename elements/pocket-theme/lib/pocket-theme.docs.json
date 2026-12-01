@@ -1,0 +1,107 @@
+{
+  "tag": "pocket-theme",
+  "folder": "pocket-theme",
+  "package": "@haxtheweb/pocket-theme",
+  "version": "26.11.0",
+  "license": "Apache-2.0",
+  "title": "pocket-theme",
+  "description": "Phone-first app theme for HAXcms: bottom navigation, swipeable sections, numbered stops and one playlist of every audio file on the site",
+  "icon": "",
+  "tags": [],
+  "haxCapable": false,
+  "import": "@haxtheweb/pocket-theme/pocket-theme.js",
+  "cdn": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/pocket-theme/pocket-theme.js",
+  "install": "npm i @haxtheweb/pocket-theme",
+  "demoHtml": "",
+  "attributes": [
+    {
+      "name": "data-palette",
+      "property": "dataPalette",
+      "type": "string",
+      "default": "\"0\"",
+      "description": "",
+      "hax": null
+    },
+    {
+      "name": "items",
+      "property": "items",
+      "type": "array",
+      "default": "[]",
+      "description": "",
+      "hax": null
+    },
+    {
+      "name": "activeItem",
+      "property": "activeItem",
+      "type": "null",
+      "default": "null",
+      "description": "",
+      "hax": null
+    },
+    {
+      "name": "siteTitle",
+      "property": "siteTitle",
+      "type": "string",
+      "default": "\"\"",
+      "description": "",
+      "hax": null
+    },
+    {
+      "name": "tracks",
+      "property": "tracks",
+      "type": "array",
+      "default": "[]",
+      "description": "",
+      "hax": null
+    },
+    {
+      "name": "ledes",
+      "property": "ledes",
+      "type": "object",
+      "default": "{}",
+      "description": "",
+      "hax": null
+    },
+    {
+      "name": "trackIndex",
+      "property": "trackIndex",
+      "type": "number",
+      "default": "-1",
+      "description": "",
+      "hax": null
+    },
+    {
+      "name": "playing",
+      "property": "playing",
+      "type": "boolean",
+      "default": "false",
+      "description": "",
+      "hax": null
+    },
+    {
+      "name": "wide",
+      "property": "wide",
+      "type": "boolean",
+      "default": "false",
+      "description": "",
+      "hax": null
+    }
+  ],
+  "slots": [
+    "(default)"
+  ],
+  "events": [],
+  "hax": {},
+  "surfaceHash": "32688142008f",
+  "walkthroughs": [],
+  "videos": [],
+  "motion": {
+    "file": "",
+    "status": "none"
+  },
+  "video": null,
+  "source": {
+    "path": "elements/pocket-theme",
+    "file": "pocket-theme.js"
+  }
+}

@@ -5,10 +5,12 @@ import {
   FLOOR,
   TOLERANCE,
   addedShift,
+  cpuSlowdown,
   regression,
   themeFolder,
   themesForChanges,
   visibleThemes,
+  warningAnnotation,
 } from "../theme-shell-check.mjs";
 
 const THEMES = {
@@ -97,4 +99,24 @@ test("a regression: past baseline plus tolerance and the floor, or no longer dra
     [],
   );
   assert.deepEqual(regression(null, known), []);
+});
+
+test("cpuSlowdown: 1 to 20 times, anything else is full speed", () => {
+  assert.equal(cpuSlowdown("6"), 6);
+  assert.equal(cpuSlowdown("1.5"), 1.5);
+  assert.equal(cpuSlowdown("20"), 20);
+  for (const value of ["", null, undefined, "0", "0.5", "21", "fast", "-4"]) {
+    assert.equal(cpuSlowdown(value), 1, String(value));
+  }
+});
+
+test("warningAnnotation: one line, whatever the text holds", () => {
+  assert.equal(
+    warningAnnotation("glossy-portfolio-theme: adds 0.21"),
+    "::warning title=Server-drawn theme::glossy-portfolio-theme: adds 0.21",
+  );
+  assert.equal(
+    warningAnnotation("a\nb\r100%"),
+    "::warning title=Server-drawn theme::a%0Ab%0D100%25",
+  );
 });

@@ -360,7 +360,7 @@ const HAXCMSTheme = function (SuperClass) {
           Promise.resolve().then(() => {
             const __manifest = _mobx_val_0;
             if (__manifest && varExists(__manifest, "title")) {
-              globalThis.document.title = __manifest.title;
+              globalThis.document.title = store.documentTitle;
             }
             if (
               __manifest &&
@@ -637,16 +637,9 @@ class HAXCMSThemeWiring {
       // Note: json-outline-schema-active-item-changed is automatically dispatched
       // by the store's autorun when activeId changes, so we don't dispatch it here
       // to avoid duplicate events
-      // update title as a simple nicity
-      if (typeof newValue.title !== typeof undefined) {
-        globalThis.document.title =
-          store.routerManifest.title + " - " + newValue.title;
-      } else {
-        globalThis.document.title = store.routerManifest.title;
-      }
-    } else {
-      globalThis.document.title = store.routerManifest.title;
     }
+    // same "Site | Page" title the store and the server use
+    globalThis.document.title = store.documentTitle;
   }
   /**
    * Generic event to ensure that the active item change is noticed

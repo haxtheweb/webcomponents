@@ -282,6 +282,22 @@ export class GlossyPortfolioHeader extends DDDSuper(I18NMixin(LitElement)) {
           }
         }
 
+        /* haxtheweb/issues#3431: until the header has measured whether its
+           links fit (a server-drawn page, before the theme takes over),
+           show one bar, picked by the theme's own breakpoint, instead of
+           both stacked. The measurement decides after that. */
+        :host(:not([data-measured])) .container.mobile {
+          display: none;
+        }
+        @media (max-width: 800px) {
+          :host(:not([data-measured])) .container.desktop {
+            display: none;
+          }
+          :host(:not([data-measured])) .container.mobile {
+            display: flex;
+          }
+        }
+
         /* Respect reduced-motion: disable the JS-driven opacity transition on the header */
         @media (prefers-reduced-motion: reduce) {
           .container.desktop {
@@ -593,6 +609,10 @@ export class GlossyPortfolioHeader extends DDDSuper(I18NMixin(LitElement)) {
   _checkOverflow() {
     const desktopHeader = this.renderRoot.querySelector(".container.desktop");
     const mobileHeader = this.renderRoot.querySelector(".container.mobile");
+    // the measurement takes over from the first-paint default above
+    if (!this.hasAttribute("data-measured")) {
+      this.setAttribute("data-measured", "");
+    }
 
     if (desktopHeader) {
       const items = Array.from(desktopHeader.children);

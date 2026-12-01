@@ -515,7 +515,9 @@ describe("HAXCMSThemeWiring class methods", () => {
       wiring._activeItemUpdate.call(fakeEl, {
         detail: { id: "page-1", title: "Page One" },
       });
-      expect(globalThis.document.title).to.include("Page One");
+      // the same "Site | Page" format the store and the backends use
+      expect(globalThis.document.title).to.equal(store.documentTitle);
+      expect(globalThis.document.title).to.include(" | Page One");
       globalThis.document.title = originalTitle;
     });
 
@@ -524,7 +526,7 @@ describe("HAXCMSThemeWiring class methods", () => {
       const fakeEl = document.createElement("div");
       const originalTitle = globalThis.document.title;
       wiring._activeItemUpdate.call(fakeEl, { detail: {} });
-      expect(globalThis.document.title).to.equal(store.routerManifest.title);
+      expect(globalThis.document.title).to.equal(store.documentTitle);
       globalThis.document.title = originalTitle;
     });
 
@@ -533,7 +535,7 @@ describe("HAXCMSThemeWiring class methods", () => {
       const fakeEl = document.createElement("div");
       const originalTitle = globalThis.document.title;
       wiring._activeItemUpdate.call(fakeEl, { detail: null });
-      expect(globalThis.document.title).to.equal(store.routerManifest.title);
+      expect(globalThis.document.title).to.equal(store.documentTitle);
       globalThis.document.title = originalTitle;
     });
   });

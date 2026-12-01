@@ -178,6 +178,7 @@ const rules = [
   [/^ddd-state-(.+)-opacity$/, (m) => ["state", m[1]], "number"],
   [/^ddd-status-(.+)-(signal|ink|bg)$/, (m) => ["status", m[1], m[2]], "color"],
   [/^ddd-status-(.+)-line$/, (m) => ["status", m[1], "line"], null],
+  [/^ddd-status-(.+)-width$/, (m) => ["status", m[1], "width"], "dimension"],
   [
     /^ddd-indicator-(error|warning|success|info|neutral)(-on)?$/,
     (m) => ["indicator", m[1], m[2] ? "on" : "fill"],
