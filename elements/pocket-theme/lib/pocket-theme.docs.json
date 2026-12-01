@@ -77,6 +77,14 @@
       "default": "false",
       "description": "",
       "hax": null
+    },
+    {
+      "name": "wide",
+      "property": "wide",
+      "type": "boolean",
+      "default": "false",
+      "description": "",
+      "hax": null
     }
   ],
   "slots": [
@@ -84,7 +92,7 @@
   ],
   "events": [],
   "hax": {},
-  "surfaceHash": "e78785c26a26",
+  "surfaceHash": "32688142008f",
   "walkthroughs": [],
   "videos": [],
   "motion": {

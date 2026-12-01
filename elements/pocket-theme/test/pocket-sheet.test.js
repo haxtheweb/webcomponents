@@ -46,4 +46,28 @@ describe("pocket-sheet", () => {
     await expect(el).shadowDom.to.be.accessible();
     el.hide();
   });
+
+  it("is a labelled panel when docked, and show() moves focus to its heading", async () => {
+    const el = await fixture(
+      html`<pocket-sheet heading="Playlist" docked><p>Body</p></pocket-sheet>`,
+    );
+    expect(el.shadowRoot.querySelector("dialog")).to.equal(null);
+    const panel = el.shadowRoot.querySelector("section.panel");
+    expect(panel.getAttribute("aria-labelledby")).to.equal("title");
+    el.show();
+    expect(el.open).to.equal(false);
+    expect(el.shadowRoot.activeElement.id).to.equal("title");
+    await expect(el).shadowDom.to.be.accessible();
+  });
+
+  it("closes an open sheet when it docks", async () => {
+    const el = await fixture(
+      html`<pocket-sheet heading="Menu"><p>Pages</p></pocket-sheet>`,
+    );
+    el.show();
+    await el.updateComplete;
+    el.docked = true;
+    await waitUntil(() => el.open === false);
+    expect(el.shadowRoot.querySelector("dialog")).to.equal(null);
+  });
 });

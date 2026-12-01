@@ -201,6 +201,46 @@ describe("pocket-theme", () => {
     el.shadowRoot.querySelector("#menu").hide();
   });
 
+  it("docks the menu and playlist beside the page on wide screens, keeping the player", async () => {
+    el.activeItem = el._item("home");
+    await el.loadTrack(0, false);
+    await el.updateComplete;
+    const player = el.shadowRoot.querySelector("#player");
+    el.wide = true;
+    await el.updateComplete;
+    const sheets = [...el.shadowRoot.querySelectorAll("pocket-sheet")];
+    await Promise.all(sheets.map((sh) => sh.updateComplete));
+    expect(sheets.map((sh) => sh.hasAttribute("docked"))).to.deep.equal([
+      true,
+      true,
+    ]);
+    expect(el.shadowRoot.querySelector(".dock").inert).to.equal(true);
+    expect(
+      el.shadowRoot.querySelector(".rail .brand").textContent.trim(),
+    ).to.equal("Audio tour");
+    // the same player element, so a playing track carries on
+    expect(el.shadowRoot.querySelector("#player")).to.equal(player);
+    el.wide = false;
+    await el.updateComplete;
+    expect(el.shadowRoot.querySelector(".dock").inert).to.equal(false);
+  });
+
+  it("passes the a11y audit with the panes docked", async () => {
+    el.activeItem = el._item("t1");
+    el.wide = true;
+    await el.updateComplete;
+    await waitUntil(
+      () =>
+        el.hasAttribute("theme-ready") && getComputedStyle(el).opacity === "1",
+      "theme finished fading in",
+      { timeout: 4000 },
+    );
+    await expect(el).shadowDom.to.be.accessible({
+      ignoredRules: ["skip-link"],
+    });
+    el.wide = false;
+  });
+
   it("passes the a11y audit", async () => {
     el.activeItem = el._item("s2");
     await el.updateComplete;

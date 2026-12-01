@@ -10,7 +10,9 @@ import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
  * `pocket-sheet`
  * Bottom sheet for phone-first themes: a modal <dialog> that slides up from the
  * bottom edge, with a labelled close button. Esc, the close button or a tap on
- * the backdrop closes it, and focus returns to what opened it.
+ * the backdrop closes it, and focus returns to what opened it. With `docked`
+ * it is a plain labelled panel instead (wide screens), and show() moves focus
+ * to its heading.
  * @element pocket-sheet
  */
 class PocketSheet extends DDD {
@@ -23,6 +25,7 @@ class PocketSheet extends DDD {
     this.floating = true;
     this.heading = "";
     this.closeLabel = "Close";
+    this.docked = false;
   }
   static get properties() {
     return {
@@ -31,6 +34,7 @@ class PocketSheet extends DDD {
       floating: { type: Boolean },
       heading: { type: String },
       closeLabel: { type: String, attribute: "close-label" },
+      docked: { type: Boolean, reflect: true },
     };
   }
   static get styles() {
@@ -147,6 +151,29 @@ class PocketSheet extends DDD {
         .close:active {
           transform: translateY(1px);
         }
+        :host([docked]) {
+          display: block;
+        }
+        .panel {
+          display: flex;
+          flex-direction: column;
+          max-height: 100%;
+          color: inherit;
+        }
+        .panel header {
+          padding: var(--ddd-spacing-3) var(--ddd-spacing-4);
+        }
+        .panel h2:focus {
+          outline: none;
+        }
+        .panel h2:focus-visible {
+          outline: var(--ddd-border-md);
+          outline-color: currentColor;
+          outline-offset: 2px;
+        }
+        .panel .body {
+          padding-bottom: var(--ddd-spacing-4);
+        }
         .body {
           overflow-y: auto;
           overscroll-behavior: contain;
@@ -159,6 +186,14 @@ class PocketSheet extends DDD {
     ];
   }
   render() {
+    if (this.docked) {
+      return html`
+        <section class="panel" aria-labelledby="title">
+          <header><h2 id="title" tabindex="-1">${this.heading}</h2></header>
+          <div class="body"><slot></slot></div>
+        </section>
+      `;
+    }
     return html`
       <dialog
         aria-labelledby="title"
@@ -181,6 +216,11 @@ class PocketSheet extends DDD {
     `;
   }
   show() {
+    if (this.docked) {
+      const h = this.shadowRoot.querySelector("#title");
+      if (h) h.focus();
+      return;
+    }
     this._opener = globalThis.document.activeElement;
     this.open = true;
   }
@@ -196,6 +236,11 @@ class PocketSheet extends DDD {
   }
   updated(changed) {
     if (super.updated) super.updated(changed);
+    // docking swaps the dialog for a panel; a sheet open at that moment closes
+    if (changed.has("docked") && this.docked && this.open) {
+      this.open = false;
+      return;
+    }
     if (changed.has("open")) {
       const d = this.shadowRoot.querySelector("dialog");
       if (!d) return;

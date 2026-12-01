@@ -51,6 +51,10 @@ class PocketTheme extends HAXCMSLitElementTheme {
     this.ledes = {};
     this.trackIndex = -1;
     this.playing = false;
+    this.wide = false;
+    this.__onWide = (e) => {
+      this.wide = e.matches;
+    };
     this.t = {
       skipToContent: "Skip to content",
       welcomeTo: "Welcome to",
@@ -138,12 +142,19 @@ class PocketTheme extends HAXCMSLitElementTheme {
       ledes: { type: Object },
       trackIndex: { type: Number },
       playing: { type: Boolean },
+      wide: { type: Boolean, reflect: true },
     };
   }
   connectedCallback() {
     super.connectedCallback();
     globalThis.document.addEventListener("play", this.__onPlay, true);
     globalThis.document.addEventListener("pause", this.__onPause, true);
+    // desktop layout: menu and playlist dock beside the page instead of sheets
+    if (globalThis.matchMedia) {
+      this.__wideQuery = globalThis.matchMedia("(min-width: 1200px)");
+      this.__wideQuery.addEventListener("change", this.__onWide);
+      this.wide = this.__wideQuery.matches;
+    }
     // store reactions live while connected (reconnecting makes them again)
     this.__pocketDisposers = [
       autorun(() => {
@@ -168,6 +179,8 @@ class PocketTheme extends HAXCMSLitElementTheme {
   disconnectedCallback() {
     globalThis.document.removeEventListener("play", this.__onPlay, true);
     globalThis.document.removeEventListener("pause", this.__onPause, true);
+    if (this.__wideQuery)
+      this.__wideQuery.removeEventListener("change", this.__onWide);
     const p = this._player();
     if (p) p.pause();
     (this.__pocketDisposers || []).forEach((dispose) => dispose());
@@ -917,6 +930,188 @@ class PocketTheme extends HAXCMSLitElementTheme {
           gap: var(--ddd-spacing-2);
           flex-wrap: wrap;
         }
+
+        /* the rail (site title + menu) and side (playlist) only show as panes
+           on wide screens; on phones their sheets open as dialogs */
+        .rail,
+        .side {
+          display: contents;
+        }
+        .brand {
+          display: none;
+        }
+
+        /* tablet: a wider single column, still with the bottom bar */
+        @media (min-width: 768px) {
+          :host {
+            --pocket-width: 880px;
+          }
+          main {
+            padding: 0 var(--ddd-spacing-8);
+          }
+          .hero {
+            min-height: 320px;
+            padding: var(--ddd-spacing-8) var(--ddd-spacing-8)
+              var(--ddd-spacing-16);
+          }
+          .hero.home {
+            min-height: 400px;
+          }
+          .stop-head {
+            padding: var(--ddd-spacing-6) var(--ddd-spacing-8) 0;
+          }
+          .stop-head .art {
+            height: 220px;
+          }
+          .grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+          }
+          ddd-card {
+            --ddd-card-img-height: 160px;
+          }
+          .carousel {
+            grid-auto-columns: calc((100% - var(--ddd-spacing-3)) / 2);
+            padding: var(--ddd-spacing-2) var(--ddd-spacing-0)
+              var(--ddd-spacing-4);
+            margin: var(--ddd-spacing-0);
+          }
+        }
+
+        /* desktop: three panes. Menu on the left, the page in the middle,
+           the playlist on the right; no bottom bar or mini player */
+        :host {
+          --pocket-top: var(--ddd-spacing-0);
+          --pocket-rail: 280px;
+          --pocket-side: 360px;
+        }
+        /* logged in, the HAXcms bar (and any strip above it) is fixed over
+           the page */
+        :host([is-logged-in]) {
+          --pocket-top: calc(
+            var(--ddd-spacing-16) + var(--haxcms-top-offset, 0px)
+          );
+        }
+        :host([wide]) .app,
+        :host([wide][has-track]) .app {
+          display: grid;
+          grid-template-columns: var(--pocket-rail) minmax(0, 1fr) var(
+              --pocket-side
+            );
+          align-items: start;
+          max-width: none;
+          padding-bottom: var(--ddd-spacing-0);
+          background-color: var(--pocket-surface-2);
+          box-shadow: none;
+        }
+        :host([wide]) .rail,
+        :host([wide]) .side {
+          display: flex;
+          flex-direction: column;
+          position: sticky;
+          top: var(--pocket-top);
+          height: calc(100dvh - var(--pocket-top));
+          overflow-y: auto;
+          overscroll-behavior: contain;
+          box-sizing: border-box;
+        }
+        :host([wide]) .rail {
+          border-right: var(--ddd-border-xs);
+          border-color: var(--pocket-line);
+        }
+        :host([wide]) .side {
+          border-left: var(--ddd-border-xs);
+          border-color: var(--pocket-line);
+        }
+        :host([wide]) .brand {
+          display: flex;
+          align-items: center;
+          gap: var(--ddd-spacing-2);
+          min-height: var(--ddd-spacing-16);
+          padding: var(--ddd-spacing-2) var(--ddd-spacing-4);
+          border-bottom: var(--ddd-border-xs);
+          border-color: var(--pocket-line);
+          color: var(--pocket-ink);
+          font-family: "Merriweather", var(--ddd-font-secondary);
+          font-size: var(--ddd-font-size-s);
+          font-weight: var(--ddd-font-weight-black);
+          text-decoration: none;
+        }
+        :host([wide]) .brand simple-icon-lite {
+          --simple-icon-height: 28px;
+          --simple-icon-width: 28px;
+          flex-shrink: 0;
+          padding: var(--ddd-spacing-2);
+          border-radius: var(--ddd-radius-circle);
+          background-color: var(--pocket-brand);
+          color: var(--pocket-brand-ink);
+        }
+        :host([wide]) .brand:hover,
+        :host([wide]) .brand:focus-visible {
+          text-decoration: underline;
+        }
+        :host([wide]) .brand:focus-visible {
+          outline: var(--ddd-border-md);
+          outline-color: var(--pocket-ink);
+          outline-offset: -4px;
+        }
+        :host([wide]) .page {
+          min-height: 100dvh;
+          background-color: var(--pocket-surface);
+          padding-bottom: var(--ddd-spacing-12);
+        }
+        :host([wide]) main {
+          max-width: 960px;
+          margin: var(--ddd-spacing-0) auto;
+        }
+        :host([wide]) .hero .titles,
+        :host([wide]) .stop-head {
+          max-width: 960px;
+          margin-left: auto;
+          margin-right: auto;
+          box-sizing: border-box;
+        }
+        :host([wide]) .hero .titles {
+          width: 100%;
+        }
+        :host([wide]) .hero.home h1 {
+          font-size: var(--ddd-font-size-xxl, var(--ddd-font-size-xl));
+        }
+        :host([wide]) .grid {
+          grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        }
+        :host([wide]) .carousel {
+          grid-auto-columns: calc((100% - 2 * var(--ddd-spacing-3)) / 3);
+        }
+        :host([wide]) .dock {
+          display: none;
+        }
+
+        /* editing on desktop: the page gets the whole width beside the HAX
+           tray; menu and playlist step aside (the menu is locked while
+           editing anyway, and audio keeps playing) */
+        :host([edit-mode]) {
+          margin: var(
+            --hax-tray-element-align-margin,
+            var(--ddd-spacing-0) var(--ddd-spacing-0) var(--ddd-spacing-0)
+              calc(var(--hax-tray-width) - var(--hax-tray-menubar-min-width))
+          );
+          transition: margin var(--ddd-duration-slow, 0.6s) ease-in-out;
+        }
+        :host([edit-mode][tray-status="collapsed"]) {
+          margin: var(--ddd-spacing-0);
+        }
+        @media (max-width: 800px) {
+          :host([edit-mode]) {
+            margin: var(--ddd-spacing-0);
+          }
+        }
+        :host([wide][edit-mode]) .app {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        :host([wide][edit-mode]) .rail,
+        :host([wide][edit-mode]) .side {
+          display: none;
+        }
       `,
     ];
   }
@@ -929,18 +1124,51 @@ class PocketTheme extends HAXCMSLitElementTheme {
     return html`
       <a class="skip-link" href="#contentcontainer">${this.t.skipToContent}</a>
       <div class="app">
-        ${kind === "stop" ? this.renderStopHead(item) : this.renderHero(item, kind)}
-        <main>
-          <div id="contentcontainer">
-            <div id="slot"><slot></slot></div>
-          </div>
-          ${kind === "home" ? this.renderHomeGrid() : ""}
-          ${kind === "collection" ? this.renderCarousel(item) : ""}
-          ${kind === "tour" ? this.renderStops(item) : ""}
-          ${kind === "stop" ? this.renderPager(item) : ""}
-        </main>
+        <div class="rail">
+          ${
+            this._home
+              ? html`<a class="brand" href="${this._home.slug}">
+                  <simple-icon-lite
+                    icon="av:queue-music"
+                    aria-hidden="true"
+                  ></simple-icon-lite>
+                  <span>${this.siteTitle}</span>
+                </a>`
+              : ""
+          }
+          <pocket-sheet
+            id="menu"
+            heading="${this.t.allPages}"
+            close-label="${this.t.close}"
+            ?docked="${this.wide}"
+          >
+            <site-menu></site-menu>
+          </pocket-sheet>
+        </div>
+        <div class="page">
+          ${kind === "stop" ? this.renderStopHead(item) : this.renderHero(item, kind)}
+          <main>
+            <div id="contentcontainer">
+              <div id="slot"><slot></slot></div>
+            </div>
+            ${kind === "home" ? this.renderHomeGrid() : ""}
+            ${kind === "collection" ? this.renderCarousel(item) : ""}
+            ${kind === "tour" ? this.renderStops(item) : ""}
+            ${kind === "stop" ? this.renderPager(item) : ""}
+          </main>
+        </div>
+        <div class="side">
+          <pocket-sheet
+            id="playlist"
+            heading="${this.t.playlist}"
+            close-label="${this.t.close}"
+            ?docked="${this.wide}"
+          >
+            ${this.renderPlaylist()}
+          </pocket-sheet>
+        </div>
       </div>
-      <div class="dock">
+      <div class="dock" ?inert="${this.wide}">
         ${
           t
             ? html`<div class="mini">
@@ -980,20 +1208,6 @@ class PocketTheme extends HAXCMSLitElementTheme {
         }
         ${this.renderNav()}
       </div>
-      <pocket-sheet
-        id="playlist"
-        heading="${this.t.playlist}"
-        close-label="${this.t.close}"
-      >
-        ${this.renderPlaylist()}
-      </pocket-sheet>
-      <pocket-sheet
-        id="menu"
-        heading="${this.t.allPages}"
-        close-label="${this.t.close}"
-      >
-        <site-menu></site-menu>
-      </pocket-sheet>
     `;
   }
   updated(changed) {
