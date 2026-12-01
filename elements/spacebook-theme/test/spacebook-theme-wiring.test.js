@@ -218,11 +218,11 @@ describe("spacebook-theme store-driven content", () => {
       expect(time.getAttribute("datetime")).to.equal(
         new Date(1717000000 * 1000).toISOString(),
       );
-      // site title and subtitle flow from the manifest metadata
+      // site title and subtitle flow from the manifest: the title, not
+      // metadata.site.name (the site's machine name)
       const settledTitle = await waitFor(() => {
         return (
-          el.shadowRoot.querySelector(".site-title").textContent ===
-          "Coverage Site"
+          el.shadowRoot.querySelector(".site-title").textContent === "Coverage"
         );
       });
       expect(settledTitle).to.be.true;

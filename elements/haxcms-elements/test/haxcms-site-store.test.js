@@ -194,6 +194,37 @@ describe("haxcms-site-store computed state", () => {
       expect(store.activeItem).to.equal(null);
     });
 
+    // one tab title everywhere, the same "Site | Page" the backends render
+    it("documentTitle is 'Site | Page' for the active page", () => {
+      store.activeId = "page-2";
+      expect(store.documentTitle).to.equal("Test Site | Page Two");
+    });
+
+    it("documentTitle is the site title alone with no active page", () => {
+      expect(store.documentTitle).to.equal("Test Site");
+    });
+
+    it("documentTitle falls back to the page title when the site has none", () => {
+      const manifest = makeManifest();
+      manifest.title = "";
+      store.manifest = manifest;
+      store.activeId = "page-2";
+      expect(store.documentTitle).to.equal("Page Two");
+    });
+
+    it("the active page change writes documentTitle to the tab", async () => {
+      const before = globalThis.document.title;
+      try {
+        store.activeId = "page-2";
+        await waitUntil(
+          () => globalThis.document.title === "Test Site | Page Two",
+          "document.title follows the active page",
+        );
+      } finally {
+        globalThis.document.title = before;
+      }
+    });
+
     it("activeManifestIndex tracks the flat item position", () => {
       store.activeId = "page-2";
       expect(store.activeManifestIndex).to.equal(1);

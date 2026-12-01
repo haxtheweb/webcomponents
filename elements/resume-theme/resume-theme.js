@@ -65,9 +65,10 @@ export class ResumeTheme extends DDDSuper(HAXCMSLitElementTheme) {
           if (this.manifest && this.manifest.metadata) {
             const site = this.manifest.metadata.site || {};
             const author = this.manifest.metadata.author || {};
-            this.siteTitle = site.name || "";
+            // the site's title, not its machine name (site.name is the slug)
+            this.siteTitle = this.manifest.title || site.name || "";
             this.siteDescription = site.description || "";
-            this.authorName = author.name || site.name || "";
+            this.authorName = author.name || this.siteTitle;
             this.authorImage = author.image || "";
             this.authorEmail = author.email || "";
             this.authorPhone = author.phone || "";

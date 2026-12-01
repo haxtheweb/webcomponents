@@ -325,6 +325,7 @@ class Store {
       activeManifestIndex: computed, // active array index, used for pagination
       activeManifestIndexCounter: computed, // active array index counter, used for pagination
       activeTitle: computed, // active page title
+      documentTitle: computed, // browser tab title, "Site | Page"
       activeTags: computed, // active page tags
       parentTitle: computed, // active page parent title
       ancestorTitle: computed, // active page ancestor title
@@ -1053,6 +1054,19 @@ class Store {
       return this.activeItem.title;
     }
     return "";
+  }
+  /**
+   * The browser tab title: "Site | Page", matching the server-rendered
+   * <title> in both backends, or the site title alone with no active page
+   */
+  get documentTitle() {
+    const siteTitle =
+      this.manifest && this.manifest.title ? this.manifest.title : "";
+    const pageTitle = this.activeTitle;
+    if (siteTitle && pageTitle) {
+      return siteTitle + " | " + pageTitle;
+    }
+    return pageTitle || siteTitle;
   }
   /**
    * shortcut for active page title
@@ -1853,7 +1867,7 @@ class HAXCMSSiteStore extends HTMLElement {
             }),
           );
           //change site title when page changes
-          globalThis.document.title = store.activeTitle;
+          globalThis.document.title = store.documentTitle;
         }
       });
     });
