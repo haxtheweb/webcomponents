@@ -1,7 +1,7 @@
 // Tests for haxcms-site-router — the HAXcms front-end router element.
 // It wraps HaxRouter and bridges router location changes to the mobx store.
 // Direct import so istanbul instruments haxcms-site-router.js.
-import { fixture, expect, html } from "@open-wc/testing";
+import { fixture, expect, html, waitUntil } from "@open-wc/testing";
 import "../lib/core/haxcms-site-router.js";
 import { store } from "../lib/core/haxcms-site-store.js";
 import { HAXcmsStore } from "../lib/core/haxcms-site-store.js";
@@ -315,6 +315,54 @@ describe("haxcms-site-router", () => {
       };
       element._routerLocationChanged(fakeEvent);
       expect(store.activeId).to.equal("page-2");
+    });
+
+    // a static host's 404.html redirects every miss to ?p=/route; a route
+    // that matches no page must show the 404 view, not the home page
+    it("shows the 404 view for a ?p=/route that matches no page", async () => {
+      const before = globalThis.location.href;
+      try {
+        const fakeEvent = {
+          detail: {
+            location: {
+              pathname: "/",
+              search: "?p=/no-such-page",
+              route: { name: "home", component: "fake-home-e", path: "/" },
+              params: {},
+            },
+          },
+        };
+        const homeRoute = fakeEvent.detail.location.route;
+        element._routerLocationChanged(fakeEvent);
+        expect(store.location.route.name).to.equal("404");
+        expect(store.location.route.component).to.equal("fake-404-e");
+        expect(store.location.params[0]).to.equal("no-such-page");
+        expect(store.location.search).to.equal("");
+        expect(store.getInternalRoute()).to.equal("no-such-page");
+        // the router's own home route object is left alone
+        expect(homeRoute.name).to.equal("home");
+        expect(globalThis.location.pathname.endsWith("/no-such-page")).to.equal(
+          true,
+        );
+        await waitUntil(() => store.activeId === "404", "activeId is 404");
+      } finally {
+        globalThis.history.replaceState({}, null, before);
+      }
+    });
+
+    it("leaves a bare ?p=/ on the home page", () => {
+      const fakeEvent = {
+        detail: {
+          location: {
+            pathname: "/",
+            search: "?p=/",
+            route: { name: "home", component: "fake-home-e", path: "/" },
+            params: {},
+          },
+        },
+      };
+      element._routerLocationChanged(fakeEvent);
+      expect(store.location.route.name).to.equal("home");
     });
   });
 

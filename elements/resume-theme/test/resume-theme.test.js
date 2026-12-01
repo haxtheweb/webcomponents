@@ -146,7 +146,8 @@ describe("ResumeTheme behavior", () => {
     };
     await tick();
     await element.updateComplete;
-    expect(element.siteTitle).to.equal("Jane Doe");
+    // the site's title, not metadata.site.name (the site's machine name)
+    expect(element.siteTitle).to.equal("Resume Site");
     expect(element.siteDescription).to.equal("Senior rocket scientist");
     expect(element.authorName).to.equal("Jane Doe");
     expect(element.authorImage).to.equal("jane.jpg");
@@ -212,6 +213,19 @@ describe("ResumeTheme behavior", () => {
       "div.contact-item a[href='https://github.com/jane']",
     );
     expect(socialLink2.textContent).to.equal("GitHub");
+  });
+
+  it("names the resume after the site title, never its machine name", async () => {
+    store.manifest = {
+      id: "r2",
+      title: "Pat Smith",
+      metadata: { site: { name: "pat-smith-resume" }, author: {} },
+      items: [],
+    };
+    await tick();
+    await element.updateComplete;
+    expect(element.siteTitle).to.equal("Pat Smith");
+    expect(element.authorName).to.equal("Pat Smith");
   });
 
   it("falls back to author initials without an image", async () => {

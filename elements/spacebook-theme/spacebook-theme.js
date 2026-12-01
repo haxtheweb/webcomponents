@@ -1003,11 +1003,12 @@ export class SpacebookTheme extends HAXCMSThemeParts(
     const manifest = this.manifest || {};
     const metadata = manifest.metadata || {};
     const site = metadata.site || {};
+    // the site's title, not its machine name (site.name is the folder slug)
+    const siteTitle = manifest.title || site.name;
     const activeItem = this.activeItem || {};
 
     return html`
       <div class="app-container">
-        <a class="skip-link" href="#main-content">${this.t.skipToContent}</a>
         <!-- Mobile nav overlay -->
         <button
           class="mobile-nav-overlay"
@@ -1018,13 +1019,15 @@ export class SpacebookTheme extends HAXCMSThemeParts(
 
         <!-- Fixed Header -->
         <header class="site-header">
+          <!-- skip link first, inside a landmark so nothing sits outside one -->
+          <a class="skip-link" href="#main-content">${this.t.skipToContent}</a>
           <nav class="header-nav" aria-label="${this.t.main}">
             <!-- Mobile site info (hidden on desktop) -->
             <div class="header-content">
               <a href="${this.homeLink}" class="site-title-link">
                 <div>
                   <span class="site-title"
-                    >${site.name || this.t.siteTitle}</span
+                    >${siteTitle || this.t.siteTitle}</span
                   >
                   ${
                     manifest.description
