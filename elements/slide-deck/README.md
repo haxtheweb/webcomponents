@@ -73,6 +73,14 @@ be listened to, read, or walked through as a presentation
   a slide with nothing recorded stays up for `silent-seconds` (10 by default)
   with a Continue / Pause lecture control. The speed carries from slide to
   slide.
+- **Layout** (in the header of a narrated deck) puts the player below the
+  slide, beside it on the left or right (on wide screens and in full
+  screen), or hides it: the lecture keeps playing and the header gets a Play
+  / Pause lecture button, so the slides can be watched on their own. The
+  choice is the learner's and is kept for the next visit; `narration-layout`
+  sets the deck's default. **Present** puts the deck in full screen: the
+  header, the slide as large as it fits, and the narration where the layout
+  puts it.
 - A deck with any audio adds **Read** to the header views (Slides, Read, All
   slides): each slide's text with the player and its transcript, one slide at
   a time; the arrows and arrow keys page through. A deck without audio has no
@@ -80,14 +88,15 @@ be listened to, read, or walked through as a presentation
 
 ## Properties
 
-| property        | attribute        | description                                                                                  |
-| --------------- | ---------------- | -------------------------------------------------------------------------------------------- |
-| `source`        | `source`         | URL of `deck.json`, relative to the site or absolute                                         |
-| `deckId`        | `deck-id`        | Distinguishes slide links when a page holds more than one deck                               |
-| `slide`         | `slide`          | Currently displayed slide, 1 based                                                           |
-| `mode`          | `mode`           | `slide` for one at a time, `grid` for every slide plus notes, `read` for the lecture as text |
-| `narration`     | `narration`      | Files tied to slides: `[{ slide, audio, captions }]`                                         |
-| `silentSeconds` | `silent-seconds` | Seconds a slide with nothing recorded stays up while listening (10 when unset)               |
+| property          | attribute          | description                                                                                                            |
+| ----------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| `source`          | `source`           | URL of `deck.json`, relative to the site or absolute                                                                   |
+| `deckId`          | `deck-id`          | Distinguishes slide links when a page holds more than one deck                                                         |
+| `slide`           | `slide`            | Currently displayed slide, 1 based                                                                                     |
+| `mode`            | `mode`             | `slide` for one at a time, `grid` for every slide plus notes, `read` for the lecture as text                           |
+| `narration`       | `narration`        | Files tied to slides: `[{ slide, audio, captions }]`                                                                   |
+| `narrationLayout` | `narration-layout` | Where the narration player sits by default: `below` the slide or `side` (beside it on wide screens and in full screen) |
+| `silentSeconds`   | `silent-seconds`   | Seconds a slide with nothing recorded stays up while listening (10 when unset)                                         |
 
 Slides are reachable by URL as `#<deck-id>-slide-<n>`, and arrow keys, `Home`
 and `End` move through a focused deck.

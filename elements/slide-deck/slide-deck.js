@@ -115,6 +115,13 @@ export class SlideDeck extends DDDSuper(I18NMixin(LitElement)) {
     this.downloadable = true;
     this.narration = [];
     this.silentSeconds = null;
+    this.narrationLayout = "below";
+    this._layout = null;
+    this._side = "right";
+    this._layoutOpen = false;
+    this._playerDefined = Boolean(
+      globalThis.customElements.get("audio-player"),
+    );
     // narration playback state; none of it is saved with the page
     this.listening = false;
     this.editing = false;
@@ -149,6 +156,13 @@ export class SlideDeck extends DDDSuper(I18NMixin(LitElement)) {
       read: "Read",
       readLecture: "Read the lecture, one slide at a time",
       continueLecture: "Continue lecture",
+      playLecture: "Play lecture",
+      layout: "Layout",
+      narrationLayout: "Narration layout",
+      below: "Below",
+      besideLeft: "Left",
+      besideRight: "Right",
+      hideNarration: "Hide",
       pauseLecture: "Pause lecture",
       showCaptions: "Captions",
       narration: "Narration",
@@ -202,6 +216,16 @@ export class SlideDeck extends DDDSuper(I18NMixin(LitElement)) {
       narration: { type: Array, attribute: false },
       /** Seconds a slide with nothing recorded stays up while the lecture plays (10 when unset). */
       silentSeconds: { type: Number, attribute: "silent-seconds" },
+      /**
+       * Where the narration player sits by default: "below" the slide or
+       * "side" (beside it, on wide screens and in full screen). A learner's
+       * own choice from Layout wins.
+       */
+      narrationLayout: { type: String, attribute: "narration-layout" },
+      _layout: { type: String, state: true },
+      _side: { type: String, state: true },
+      _layoutOpen: { type: Boolean, state: true },
+      _playerDefined: { type: Boolean, state: true },
       listening: { type: Boolean, state: true },
       editing: { type: Boolean, state: true },
       speed: { type: Number, state: true },
@@ -707,8 +731,12 @@ export class SlideDeck extends DDDSuper(I18NMixin(LitElement)) {
     }
     if (changedProperties.has("deck") || changedProperties.has("narration")) {
       this._loadCaptions();
-      if (this.narrated) {
-        import("@haxtheweb/audio-player/audio-player.js");
+      if (this.narrated && !this._playerDefined) {
+        // the player is drawn once it is defined, so the properties the
+        // deck hands it are not reset when it upgrades
+        import("@haxtheweb/audio-player/audio-player.js").then(() => {
+          this._playerDefined = true;
+        });
       }
     }
     if (changedProperties.has("slide") || changedProperties.has("deck")) {
@@ -766,8 +794,14 @@ export class SlideDeck extends DDDSuper(I18NMixin(LitElement)) {
       if (Number(prefs.speed) > 0) {
         this.speed = Number(prefs.speed);
       }
+      if (["below", "side", "hidden"].includes(prefs.layout)) {
+        this._layout = prefs.layout;
+      }
+      if (["left", "right"].includes(prefs.side)) {
+        this._side = prefs.side;
+      }
     } catch {
-      // storage blocked or unreadable: the default stands
+      // storage blocked or unreadable: the defaults stand
     }
   }
 
@@ -775,10 +809,59 @@ export class SlideDeck extends DDDSuper(I18NMixin(LitElement)) {
     try {
       globalThis.localStorage.setItem(
         NARRATION_PREFS_KEY,
-        JSON.stringify({ speed: this.speed }),
+        JSON.stringify({
+          speed: this.speed,
+          layout: this._layout,
+          side: this._side,
+        }),
       );
     } catch {
       // storage blocked: the choice lasts for this visit
+    }
+  }
+
+  /**
+   * Narration: where the player sits, "below", "side" or "hidden". The
+   * learner's choice wins over the author's; editing always shows it below.
+   */
+  get narrationPlacement() {
+    if (this.editing) {
+      return "below";
+    }
+    if (this._layout) {
+      return this._layout;
+    }
+    return this.narrationLayout === "side" ? "side" : "below";
+  }
+
+  /** Narration: the learner picks below, beside (left or right) or hidden */
+  setNarrationLayout(layout, side) {
+    if (["below", "side", "hidden"].includes(layout)) {
+      this._layout = layout;
+    }
+    if (["left", "right"].includes(side)) {
+      this._side = side;
+    }
+    this._saveNarrationPrefs();
+  }
+
+  /**
+   * Narration: play or pause the lecture from the header, for when the
+   * player is hidden to watch the slides on their own
+   */
+  toggleLecture() {
+    const player = this.narrationPlayer;
+    if (this.listening) {
+      this._stopListening();
+    } else if (
+      this.currentNarration &&
+      player &&
+      typeof player.play === "function"
+    ) {
+      this.listening = true;
+      player.play();
+    } else {
+      this.toggleListening();
     }
   }
 
@@ -1081,11 +1164,126 @@ export class SlideDeck extends DDDSuper(I18NMixin(LitElement)) {
           font-family: var(--ddd-font-navigation);
           color: var(--ddd-theme-primary);
         }
+        /* full screen is the presentation alone: the header, the slide as
+           large as it fits, and the narration below, beside or hidden */
         :host([presenting]) {
           background-color: var(--ddd-theme-default-coalyGray, #000);
+          display: block;
+          height: 100dvh;
+          overflow: hidden;
+        }
+        :host([presenting]) .ddd-block {
+          color: light-dark(
+            var(--ddd-theme-default-coalyGray),
+            var(--ddd-theme-default-white)
+          );
           display: flex;
           flex-direction: column;
+          height: 100%;
+        }
+        :host([presenting]) .presentation {
+          flex: 1 1 auto;
+          min-height: 0;
+          grid-template-rows: minmax(0, 1fr) auto;
+        }
+        :host([presenting]) .slide-column {
+          container-type: size;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
           justify-content: center;
+          min-height: 0;
+          overflow: auto;
+        }
+        :host([presenting]) #stage {
+          flex: 0 0 auto;
+          width: min(
+            100cqw,
+            calc(100cqh / var(--slide-deck-aspect-ratio, 0.5625))
+          );
+        }
+        :host([presenting]) .narration-panel {
+          max-height: 40dvh;
+          overflow: auto;
+        }
+        :host([presenting]) .message {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+          white-space: nowrap;
+          padding: 0;
+        }
+        /* the narration beside or below the slide; the side layout needs
+           room, so narrow decks keep it below, as the media player does */
+        .ddd-block {
+          container: slide-deck / inline-size;
+        }
+        .presentation {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .slide-column {
+          min-width: 0;
+        }
+        @container slide-deck (min-width: 880px) {
+          .presentation[data-layout="side"] {
+            grid-template-columns: minmax(0, 1fr) minmax(300px, 32%);
+            align-items: start;
+          }
+          :host([presenting]) .presentation[data-layout="side"] {
+            grid-template-rows: minmax(0, 1fr);
+            align-items: stretch;
+          }
+          :host([presenting])
+            .presentation[data-layout="side"]
+            .narration-panel {
+            max-height: none;
+            height: 100%;
+          }
+          .presentation[data-layout="side"] .narration-panel {
+            border-inline-start: var(--ddd-border-xs);
+            border-color: light-dark(
+              var(--ddd-theme-default-limestoneLight),
+              var(--ddd-theme-default-slateGray)
+            );
+          }
+          .presentation[data-layout="side"][data-side="left"] .narration-panel {
+            order: -1;
+            border-inline-start: none;
+            border-inline-end: var(--ddd-border-xs);
+          }
+        }
+        /* hidden: the player keeps playing, out of sight and out of the tab
+           order (inert) */
+        .presentation[data-layout="hidden"] .narration-panel {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+        }
+        .layout-tray {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: var(--ddd-spacing-2);
+          padding: var(--ddd-spacing-2) var(--ddd-spacing-3);
+          border-bottom: var(--ddd-border-xs);
+          border-color: light-dark(
+            var(--ddd-theme-default-limestoneLight),
+            var(--ddd-theme-default-slateGray)
+          );
+        }
+        .tray-label {
+          font-size: var(--ddd-font-size-4xs);
+          font-weight: var(--ddd-font-weight-bold);
+          margin-inline-end: var(--ddd-spacing-1);
+        }
+        .ddd-block-action[aria-expanded="true"] {
+          border-style: solid;
+          border-width: var(--ddd-border-size-md, 2px);
         }
         :host([status="error"]) #stage {
           display: none;
@@ -1409,81 +1607,188 @@ export class SlideDeck extends DDDSuper(I18NMixin(LitElement)) {
       title: this.t.viewAllSlides,
     });
     return html`<div class="bar ddd-block-header">
-      <span class="ddd-block-chip" aria-hidden="true"
-        ><simple-icon-lite icon="image:slideshow"></simple-icon-lite
-      ></span>
-      <span class="ddd-block-text">
-        <span class="ddd-block-label count"
-          >${this.t.slides} ·
-          ${this.t.position
-            .replace("{number}", () => this.slide)
-            .replace("{total}", () => last)}</span
-        >
-        ${
-          this.deck && this.deck.title
-            ? html`<span class="ddd-block-title">${this.deck.title}</span>`
-            : nothing
-        }
-      </span>
-      <span class="ddd-block-actions">
-        <span class="pager">
+        <span class="ddd-block-chip" aria-hidden="true"
+          ><simple-icon-lite icon="image:slideshow"></simple-icon-lite
+        ></span>
+        <span class="ddd-block-text">
+          <span class="ddd-block-label count"
+            >${this.t.slides} ·
+            ${this.t.position
+              .replace("{number}", () => this.slide)
+              .replace("{total}", () => last)}</span
+          >
+          ${
+            this.deck && this.deck.title
+              ? html`<span class="ddd-block-title">${this.deck.title}</span>`
+              : nothing
+          }
+        </span>
+        <span class="ddd-block-actions">
+          <span class="pager">
+            ${this._renderAction({
+              icon: "icons:chevron-left",
+              title: this.t.previousSlide,
+              className: "previous",
+              disabled: this.slide <= 1 || this.mode === "grid",
+              onClick: () => this.goTo(this.slide - 1),
+            })}
+            ${this._renderAction({
+              icon: "icons:chevron-right",
+              title: this.t.nextSlide,
+              className: "next",
+              disabled: this.slide >= last || this.mode === "grid",
+              onClick: () => this.goTo(this.slide + 1),
+            })}
+          </span>
+          <span class="views" role="group" aria-label="${this.t.slides}">
+            ${views.map((view) =>
+              this._renderAction({
+                ...view,
+                className: `view-${view.mode}`,
+                pressed: this.mode === view.mode,
+                onClick: () => {
+                  this.mode = view.mode;
+                },
+              }),
+            )}
+          </span>
+          ${
+            this._layoutAvailable && this.narrationPlacement === "hidden"
+              ? this._renderAction({
+                  icon: this.listening ? "av:pause" : "av:play-arrow",
+                  label: this.listening
+                    ? this.t.pauseLecture
+                    : this.t.playLecture,
+                  className: "lecture",
+                  onClick: () => this.toggleLecture(),
+                })
+              : nothing
+          }
+          ${
+            this._layoutAvailable
+              ? html`<button
+                  type="button"
+                  class="ddd-block-action has-text layout"
+                  aria-expanded="${this._layoutOpen ? "true" : "false"}"
+                  aria-controls="layout-tray"
+                  title="${this.t.narrationLayout}"
+                  @click="${() => {
+                    this._layoutOpen = !this._layoutOpen;
+                  }}"
+                >
+                  <simple-icon-lite
+                    icon="icons:view-quilt"
+                    aria-hidden="true"
+                  ></simple-icon-lite
+                  ><span>${this.t.layout}</span>
+                </button>`
+              : nothing
+          }
           ${this._renderAction({
-            icon: "icons:chevron-left",
-            title: this.t.previousSlide,
-            className: "previous",
-            disabled: this.slide <= 1 || this.mode === "grid",
-            onClick: () => this.goTo(this.slide - 1),
+            icon: this.presenting
+              ? "icons:fullscreen-exit"
+              : "icons:fullscreen",
+            label: this.presenting ? this.t.exitPresent : this.t.present,
+            title: this.presenting
+              ? this.t.exitFullScreen
+              : this.t.presentFullScreen,
+            className: "present",
+            pressed: this.presenting,
+            disabled: !this.fullscreenAvailable,
+            onClick: () => this.togglePresenting(),
           })}
           ${this._renderAction({
-            icon: "icons:chevron-right",
-            title: this.t.nextSlide,
-            className: "next",
-            disabled: this.slide >= last || this.mode === "grid",
-            onClick: () => this.goTo(this.slide + 1),
+            icon: "icons:link",
+            label: this.t.copyLink,
+            title: this.t.copyLinkToSlide,
+            className: "copy-link",
+            onClick: () => this.copyLink(),
           })}
+          ${
+            this.downloadable && this.deck && this.deck.pptx
+              ? this._renderAction({
+                  icon: "icons:file-download",
+                  label: this.t.download,
+                  title: this.t.downloadPresentation,
+                  className: "download",
+                  onClick: () => this.downloadPptx(),
+                })
+              : nothing
+          }
         </span>
-        <span class="views" role="group" aria-label="${this.t.slides}">
-          ${views.map((view) =>
-            this._renderAction({
-              ...view,
-              className: `view-${view.mode}`,
-              pressed: this.mode === view.mode,
-              onClick: () => {
-                this.mode = view.mode;
-              },
-            }),
-          )}
-        </span>
-        ${this._renderAction({
-          icon: this.presenting ? "icons:fullscreen-exit" : "icons:fullscreen",
-          label: this.presenting ? this.t.exitPresent : this.t.present,
-          title: this.presenting
-            ? this.t.exitFullScreen
-            : this.t.presentFullScreen,
-          className: "present",
-          pressed: this.presenting,
-          disabled: !this.fullscreenAvailable,
-          onClick: () => this.togglePresenting(),
-        })}
-        ${this._renderAction({
-          icon: "icons:link",
-          label: this.t.copyLink,
-          title: this.t.copyLinkToSlide,
-          className: "copy-link",
-          onClick: () => this.copyLink(),
-        })}
-        ${
-          this.downloadable && this.deck && this.deck.pptx
-            ? this._renderAction({
-                icon: "icons:file-download",
-                label: this.t.download,
-                title: this.t.downloadPresentation,
-                className: "download",
-                onClick: () => this.downloadPptx(),
-              })
-            : nothing
-        }
-      </span>
+      </div>
+      ${this._layoutAvailable && this._layoutOpen ? this.renderLayoutTray() : nothing}`;
+  }
+
+  /**
+   * Slide mode: the slide in its column and, when the deck is narrated, the
+   * narration beside or below it. Hidden keeps the player playing, out of
+   * sight and out of the tab order.
+   */
+  renderPresentation(current) {
+    const placement = this.narrated ? this.narrationPlacement : "below";
+    const panel = this.editing
+      ? this.renderAuthoring()
+      : html`${this.renderNarrationPlayer()}${this.renderSilentSlide()}`;
+    return html`<div
+      class="presentation"
+      data-layout="${placement}"
+      data-side="${this._side}"
+    >
+      <div class="slide-column">
+        <div id="stage" aria-hidden="true"></div>
+        <div class="text">
+          <h3>${current.title}</h3>
+          ${unsafeHTML(sanitizeHTMLString(current.html))}
+          ${this.renderNotes(current)}
+        </div>
+      </div>
+      ${
+        this.narrated || this.editing
+          ? html`<div
+              class="narration-panel"
+              ?inert="${placement === "hidden"}"
+            >
+              ${panel}
+            </div>`
+          : nothing
+      }
+    </div>`;
+  }
+
+  /** Narration: the Layout choice is offered over a narrated slide */
+  get _layoutAvailable() {
+    return this.narrated && !this.editing && this.mode === "slide";
+  }
+
+  /**
+   * Narration: the Layout tray, the same choices as the media player's own
+   * (below, or beside on the left or right), plus hiding the player to
+   * watch the slides on their own
+   */
+  renderLayoutTray() {
+    const placement = this.narrationPlacement;
+    const option = (layout, icon, label, side) =>
+      this._renderAction({
+        icon,
+        label,
+        className: `layout-${side || layout}`,
+        pressed: side
+          ? placement === "side" && this._side === side
+          : placement === layout,
+        onClick: () => this.setNarrationLayout(layout, side),
+      });
+    return html`<div
+      id="layout-tray"
+      class="layout-tray"
+      role="group"
+      aria-label="${this.t.narrationLayout}"
+    >
+      <span class="tray-label">${this.t.narrationLayout}</span>
+      ${option("below", "icons:view-agenda", this.t.below)}
+      ${option("side", "icons:view-column", this.t.besideLeft, "left")}
+      ${option("side", "icons:view-column", this.t.besideRight, "right")}
+      ${option("hidden", "icons:visibility-off", this.t.hideNarration)}
     </div>`;
   }
 
@@ -1494,7 +1799,7 @@ export class SlideDeck extends DDDSuper(I18NMixin(LitElement)) {
    */
   renderNarrationPlayer() {
     const entry = this.currentNarration;
-    if (!entry) {
+    if (!entry || !this._playerDefined) {
       return nothing;
     }
     const media = this._playerMedia(entry);
@@ -1732,17 +2037,7 @@ export class SlideDeck extends DDDSuper(I18NMixin(LitElement)) {
           ? this.renderGrid()
           : this.mode === "read"
             ? this.renderRead(current)
-            : html`<div id="stage" aria-hidden="true"></div>
-                ${
-                  this.editing
-                    ? this.renderAuthoring()
-                    : html`${this.renderNarrationPlayer()}${this.renderSilentSlide()}`
-                }
-                <div class="text">
-                  <h3>${current.title}</h3>
-                  ${unsafeHTML(sanitizeHTMLString(current.html))}
-                  ${this.renderNotes(current)}
-                </div>`
+            : this.renderPresentation(current)
       }
       <div aria-live="polite" class="message">
         ${this._message || `${this.t.slide} ${this.slide}: ${current.title}`}

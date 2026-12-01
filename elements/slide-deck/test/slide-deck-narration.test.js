@@ -22,7 +22,7 @@ async function ready(element) {
 }
 
 async function narratedDeck(extra = "") {
-  return ready(
+  const element = await ready(
     await fixture(
       html`<slide-deck
         source="${MANIFEST}"
@@ -36,6 +36,12 @@ async function narratedDeck(extra = "") {
       </slide-deck>`,
     ),
   );
+  // the player is drawn once its definition has loaded
+  await waitUntil(() => element._playerDefined, "player never defined", {
+    timeout: 5000,
+  });
+  await element.updateComplete;
+  return element;
 }
 
 async function plainDeck() {
@@ -124,6 +130,12 @@ describe("slide-deck narration: learners", () => {
 
   it("plays each slide's clip in an audio-player with its captions", async () => {
     const element = await narratedDeck();
+    // the player is drawn once its definition has loaded
+    await waitUntil(
+      () => shadow(element, "audio-player.narration-player"),
+      "player never drawn",
+      { timeout: 5000 },
+    );
     const player = shadow(element, "audio-player.narration-player");
     expect(player).to.exist;
     expect(player.source).to.equal(MP3_1);
@@ -201,6 +213,66 @@ describe("slide-deck narration: learners", () => {
     expect(shadow(element, ".read").textContent).to.contain(
       "No narration on this slide",
     );
+  });
+
+  it("puts the narration below, beside or out of sight", async () => {
+    globalThis.localStorage.removeItem("slide-deck-narration");
+    const element = await narratedDeck();
+    const presentation = () => shadow(element, ".presentation");
+    expect(presentation().dataset.layout).to.equal("below");
+    expect(shadow(element, "#layout-tray")).to.be.null;
+    const layout = shadow(element, ".bar .layout");
+    expect(layout.textContent.trim()).to.equal("Layout");
+    expect(layout.getAttribute("aria-expanded")).to.equal("false");
+    layout.click();
+    await element.updateComplete;
+    expect(layout.getAttribute("aria-expanded")).to.equal("true");
+    const option = (name) => shadow(element, `#layout-tray .layout-${name}`);
+    expect(option("below").getAttribute("aria-pressed")).to.equal("true");
+    // beside, on the left
+    option("left").click();
+    await element.updateComplete;
+    expect(presentation().dataset.layout).to.equal("side");
+    expect(presentation().dataset.side).to.equal("left");
+    expect(option("left").getAttribute("aria-pressed")).to.equal("true");
+    expect(option("right").getAttribute("aria-pressed")).to.equal("false");
+    // hidden: the player stays, inert, and the header plays the lecture
+    option("hidden").click();
+    await element.updateComplete;
+    const panel = shadow(element, ".narration-panel");
+    expect(panel.inert).to.be.true;
+    expect(panel.querySelector("audio-player")).to.exist;
+    expect(shadow(element, ".bar .lecture").textContent.trim()).to.equal(
+      "Play lecture",
+    );
+    // the choice is the learner's, kept for the next visit
+    expect(
+      JSON.parse(globalThis.localStorage.getItem("slide-deck-narration"))
+        .layout,
+    ).to.equal("hidden");
+    globalThis.localStorage.removeItem("slide-deck-narration");
+  });
+
+  it("takes the author's layout until the learner picks one", async () => {
+    globalThis.localStorage.removeItem("slide-deck-narration");
+    const element = await narratedDeck();
+    element.narrationLayout = "side";
+    await element.updateComplete;
+    expect(shadow(element, ".presentation").dataset.layout).to.equal("side");
+    element.setNarrationLayout("below");
+    await element.updateComplete;
+    expect(shadow(element, ".presentation").dataset.layout).to.equal("below");
+    // editing always shows the recorder below the slide
+    element._layout = "hidden";
+    element.editing = true;
+    expect(element.narrationPlacement).to.equal("below");
+    globalThis.localStorage.removeItem("slide-deck-narration");
+  });
+
+  it("offers no layout on a deck without narration", async () => {
+    const element = await plainDeck();
+    expect(shadow(element, ".bar .layout")).to.be.null;
+    expect(shadow(element, ".narration-panel")).to.be.null;
   });
 
   it("keeps the learner's speed from slide to slide", async () => {

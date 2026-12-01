@@ -99,6 +99,17 @@
         "max": 60
       },
       {
+        "property": "narrationLayout",
+        "title": "Narration layout",
+        "description": "Where the narration player sits: below the slide, or beside it on wide screens and in full screen. Learners can change it from Layout.",
+        "inputMethod": "select",
+        "icon": "icons:view-quilt",
+        "options": {
+          "below": "Below the slide",
+          "side": "Beside the slide"
+        }
+      },
+      {
         "property": "deckId",
         "title": "Deck id",
         "description": "Only needed when a page holds more than one deck, so slide links stay distinct",
