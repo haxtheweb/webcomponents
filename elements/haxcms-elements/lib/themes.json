@@ -730,6 +730,23 @@
     "inspiredByTheme": null,
     "acceptsDesignSystems": false
   },
+  "pocket-theme": {
+    "element": "pocket-theme",
+    "path": "@haxtheweb/pocket-theme/pocket-theme.js",
+    "name": "Pocket",
+    "thumbnail": "@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-pocket-theme-thumb.jpg",
+    "description": "A phone-first app: bottom navigation, swipeable sections, numbered stops and one playlist of every audio file on the site.",
+    "category": ["App"],
+    "hidden": false,
+    "priority": 0,
+    "terrible": false,
+    "supportedPalettes": null,
+    "layout": "Single column",
+    "designSystem": null,
+    "inspiredBy": null,
+    "inspiredByTheme": null,
+    "acceptsDesignSystems": false
+  },
   "polaris-flex-sidebar": {
     "element": "polaris-flex-sidebar",
     "path": "@haxtheweb/polaris-theme/lib/polaris-flex-sidebar.js",

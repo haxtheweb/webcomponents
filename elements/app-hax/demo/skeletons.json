@@ -32,6 +32,21 @@
       "pageCount": 5
     },
     {
+      "title": "Audio tour",
+      "description": "A phone-first audio tour app on the Pocket theme: tours made of stops, a recording on every stop, and one playlist of every recording, shown with two sample walking tours.",
+      "image": "/elements/haxcms-elements/lib/theme-screenshots/theme-pocket-theme-thumb.jpg",
+      "priority": 10,
+      "category": ["App"],
+      "attributes": [],
+      "scope": "core",
+      "machineName": "audio-tour",
+      "machine-name": "audio-tour",
+      "demo-url": "#",
+      "skeleton-url": "skeletons/audio-tour.json",
+      "theme": "pocket-theme",
+      "pageCount": 11
+    },
+    {
       "title": "Blog",
       "description": "A blog starter on the Clean One theme: posts, a journal, topic pages, about and contact, shown with a sample coffee blog.",
       "image": "/elements/haxcms-elements/lib/theme-screenshots/theme-clean-one-thumb.jpg",
