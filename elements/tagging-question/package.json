@@ -33,7 +33,6 @@
   "dependencies": {
     "@haxtheweb/d-d-d": "^26.11.0",
     "@haxtheweb/multiple-choice": "^26.11.0",
-    "@haxtheweb/simple-toolbar": "^26.11.0",
     "lit": "3.3.3"
   },
   "devDependencies": {

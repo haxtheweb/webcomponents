@@ -45,7 +45,6 @@
   "dependencies": {
     "@haxtheweb/chartist-render": "^26.11.0",
     "@haxtheweb/lrndesign-chart": "^26.11.0",
-    "@haxtheweb/schema-behaviors": "^26.11.0",
     "lit": "3.3.3"
   },
   "devDependencies": {

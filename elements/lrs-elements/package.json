@@ -43,7 +43,6 @@
   },
   "license": "Apache-2.0",
   "dependencies": {
-    "@haxtheweb/haxcms-elements": "^26.11.0",
     "@haxtheweb/intersection-element": "^26.11.0",
     "@haxtheweb/user-action": "^26.11.0",
     "@haxtheweb/utils": "^26.11.0",
