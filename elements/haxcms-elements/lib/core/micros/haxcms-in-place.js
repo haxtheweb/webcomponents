@@ -75,6 +75,8 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
       below: { type: Boolean, reflect: true },
       end: { type: Boolean, reflect: true },
       inside: { type: Boolean, reflect: true },
+      // a value too small to put the name over (an icon in a clipped strip)
+      small: { type: Boolean, reflect: true },
       // the drawn text value is empty: it keeps a spot to point at
       empty: { type: Boolean, reflect: true },
       _status: { type: String, attribute: false },
@@ -96,6 +98,7 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
     this.below = false;
     this.end = false;
     this.inside = false;
+    this.small = false;
     this._status = "";
     this._error = false;
     this._saving = false;
@@ -208,6 +211,7 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
       this.below = false;
       this.inside = true;
     }
+    this.small = this.inside && box.width < 120;
   }
 
   /**
@@ -742,6 +746,24 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
         :host([inside]) .panel {
           inset-block-end: auto;
           inset-block-start: 2px;
+        }
+        /* inside a small value the name would cover it (and what it links
+           to): a pencil in its corner, the name read out instead */
+        :host([inside][small]) .chip {
+          inset-block-start: 0;
+          inset-inline-start: auto;
+          inset-inline-end: 0;
+          min-width: 24px;
+          justify-content: center;
+          padding: 2px;
+        }
+        :host([inside][small]) .chip-label {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+          white-space: nowrap;
         }
         :host(:hover) .chip,
         .chip:focus {
