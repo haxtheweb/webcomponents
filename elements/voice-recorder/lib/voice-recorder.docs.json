@@ -19,7 +19,7 @@
       "property": "recording",
       "type": "boolean",
       "default": "false",
-      "description": "",
+      "description": "A recording session is open (the microphone is in use).",
       "hax": null
     },
     {
@@ -27,7 +27,7 @@
       "property": "label",
       "type": "string",
       "default": "\"Activate Recorder\"",
-      "description": "",
+      "description": "Label of the button that opens a session.",
       "hax": null
     }
   ],
@@ -35,10 +35,11 @@
     "(default)"
   ],
   "events": [
+    "vmsg-ready",
     "voice-recorder-recording-blob"
   ],
   "hax": {},
-  "surfaceHash": "f90193a0fe59",
+  "surfaceHash": "59ea450dae87",
   "walkthroughs": [
     {
       "id": "",
@@ -46,13 +47,13 @@
       "order": 0,
       "src": "voice-recorder.motion.json",
       "file": "lib/voice-recorder.motion.json",
-      "status": "awaiting"
+      "status": "stale"
     }
   ],
   "videos": [],
   "motion": {
     "file": "lib/voice-recorder.motion.json",
-    "status": "awaiting"
+    "status": "stale"
   },
   "video": null,
   "source": {

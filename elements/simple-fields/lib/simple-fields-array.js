@@ -100,6 +100,15 @@ class SimpleFieldsArray extends I18NMixin(
         reflect: true,
         attribute: "hide-duplicate",
       },
+      /**
+       * one item per thing the data already has (a slide, a question):
+       * items cannot be added, removed, copied or reordered
+       */
+      fixedLength: {
+        type: Boolean,
+        reflect: true,
+        attribute: "fixed-length",
+      },
       /*
        * icon when expanded
        */
@@ -144,6 +153,7 @@ class SimpleFieldsArray extends I18NMixin(
         <slot></slot>
         <simple-toolbar-button
           id="add"
+          ?hidden="${this.fixedLength}"
           icon="add"
           ?disabled="${this.disabled || this.disableAdd}"
           controls="item-fields"
@@ -162,6 +172,7 @@ class SimpleFieldsArray extends I18NMixin(
     this.hideExpand = false;
     this.hideReorder = false;
     this.hideDuplicate = false;
+    this.fixedLength = false;
     this.count = 0;
     this.expanded = false;
     this.disableAdd = false;
@@ -222,6 +233,11 @@ class SimpleFieldsArray extends I18NMixin(
           item.hideDuplicate = this.hideDuplicate;
         });
       }
+      if (propName === "fixedLength") {
+        this.querySelectorAll("simple-fields-array-item").forEach((item) => {
+          item.fixedLength = this.fixedLength;
+        });
+      }
       if (propName === "hideReorder") {
         this.querySelectorAll("simple-fields-array-item").forEach((item) => {
           item.hideReorder = this.hideReorder;
@@ -234,6 +250,7 @@ class SimpleFieldsArray extends I18NMixin(
     item.id = id;
     item.hideReorder = this.hideReorder;
     item.hideDuplicate = this.hideDuplicate;
+    item.fixedLength = this.fixedLength;
     item.expanded = this.expanded;
     item.innerHTML = `
       <slot name="sort"></slot>

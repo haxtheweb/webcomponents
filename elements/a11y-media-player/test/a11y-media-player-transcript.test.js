@@ -29,6 +29,23 @@ async function loadCues(el, media) {
   return track;
 }
 
+describe("a11y-media-player with a one-line captions file", () => {
+  it("still has captions and a transcript", async () => {
+    const el = await fixture(
+      html`<a11y-media-player><video></video></a11y-media-player>`,
+    );
+    await el.updateComplete;
+    const media = el.querySelector("video");
+    const track = media.addTextTrack("subtitles", "English", "en");
+    track.addCue(new VTTCue(0, 4, "Only line"));
+    await waitUntil(() => el.cues.length === 1, "cue never collected", {
+      interval: 20,
+      timeout: 5000,
+    });
+    expect(el.hasCaptions).to.equal(true);
+  });
+});
+
 describe("a11y-media-player transcript system", () => {
   let el;
   let media;

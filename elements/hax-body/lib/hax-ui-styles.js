@@ -221,7 +221,10 @@ export const HaxUiFields = [
 
       --simple-fields-meta-font-size: var(--hax-ui-font-size-xs);
       --simple-fields-meta-line-height: 120%;
-      --simple-fields-meta-opacity: 0.7;
+      /* descriptions are told apart by size and the faded text color, not
+         by opacity: 0.7 put them under 4.5:1 (3.97:1 on list items) */
+      --simple-fields-meta-color: var(--hax-ui-color-faded);
+      --simple-fields-meta-opacity: 1;
 
       --simple-fields-button-color: var(--hax-ui-color);
       --simple-fields-button-background-color: var(--hax-ui-background-color);

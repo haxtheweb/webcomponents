@@ -5,14 +5,17 @@
   "version": "26.11.0",
   "license": "Apache-2.0",
   "title": "Slide deck",
-  "description": "Present an imported PowerPoint deck slide by slide, with speaker notes.",
+  "description": "Present an imported PowerPoint deck slide by slide, with speaker notes and optional narration recorded per slide.",
   "icon": "image:slideshow",
   "tags": [
     "Media",
     "presentation",
     "slides",
     "powerpoint",
-    "pptx"
+    "pptx",
+    "narration",
+    "lecture",
+    "audio"
   ],
   "haxCapable": true,
   "import": "@haxtheweb/slide-deck/slide-deck.js",
@@ -103,6 +106,57 @@
         "input": "boolean",
         "options": null
       }
+    },
+    {
+      "name": "silent-seconds",
+      "property": "silentSeconds",
+      "type": "null",
+      "default": "null",
+      "description": "Seconds a slide with nothing recorded stays up while the lecture plays (10 when unset).",
+      "hax": {
+        "title": "Seconds on slides without narration",
+        "input": "number",
+        "options": null
+      }
+    },
+    {
+      "name": "narration-layout",
+      "property": "narrationLayout",
+      "type": "string",
+      "default": "\"below\"",
+      "description": "Where the narration player sits by default: \"below\" the slide or \"side\" (beside it, on wide screens and in full screen). A learner's own choice from Layout wins.",
+      "hax": {
+        "title": "Narration layout",
+        "input": "select",
+        "options": {
+          "below": "Below the slide",
+          "side": "Beside the slide"
+        }
+      }
+    },
+    {
+      "name": "listening",
+      "property": "listening",
+      "type": "boolean",
+      "default": "false",
+      "description": "",
+      "hax": null
+    },
+    {
+      "name": "editing",
+      "property": "editing",
+      "type": "boolean",
+      "default": "false",
+      "description": "",
+      "hax": null
+    },
+    {
+      "name": "speed",
+      "property": "speed",
+      "type": "number",
+      "default": "1",
+      "description": "",
+      "hax": null
     }
   ],
   "slots": [],
@@ -125,7 +179,7 @@
     },
     "gizmo": {
       "title": "Slide deck",
-      "description": "Present an imported PowerPoint deck slide by slide, with speaker notes.",
+      "description": "Present an imported PowerPoint deck slide by slide, with speaker notes and optional narration recorded per slide.",
       "icon": "image:slideshow",
       "color": "purple",
       "tags": [
@@ -133,7 +187,10 @@
         "presentation",
         "slides",
         "powerpoint",
-        "pptx"
+        "pptx",
+        "narration",
+        "lecture",
+        "audio"
       ],
       "handles": [
         {
@@ -166,6 +223,70 @@
           }
         },
         {
+          "property": "narration",
+          "title": "Narration",
+          "description": "Record or upload what you say over each slide, with an optional WebVTT captions file. Leave a slide empty if it explains itself.",
+          "inputMethod": "array",
+          "itemLabel": "title",
+          "fixedLength": true,
+          "properties": [
+            {
+              "property": "title",
+              "title": "Slide",
+              "inputMethod": "textfield",
+              "disabled": true
+            },
+            {
+              "property": "audio",
+              "title": "Audio",
+              "description": "Record it here or upload an mp3.",
+              "inputMethod": "haxupload",
+              "icon": "av:mic",
+              "uploadRequirements": {
+                "extensions": [
+                  ".mp3",
+                  ".m4a",
+                  ".wav",
+                  ".ogg",
+                  ".webm"
+                ]
+              }
+            },
+            {
+              "property": "captions",
+              "title": "Captions file (WebVTT)",
+              "description": "Optional: timed captions from a .vtt file.",
+              "inputMethod": "haxupload",
+              "icon": "av:closed-caption",
+              "uploadRequirements": {
+                "extensions": [
+                  ".vtt"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "property": "silentSeconds",
+          "title": "Seconds on slides without narration",
+          "description": "How long a slide with nothing recorded stays up when the lecture plays. 10 when left empty.",
+          "inputMethod": "number",
+          "icon": "av:av-timer",
+          "min": 3,
+          "max": 60
+        },
+        {
+          "property": "narrationLayout",
+          "title": "Narration layout",
+          "description": "Where the narration player sits: below the slide, or beside it on wide screens and in full screen. Learners can change it from Layout.",
+          "inputMethod": "select",
+          "icon": "icons:view-quilt",
+          "options": {
+            "below": "Below the slide",
+            "side": "Beside the slide"
+          }
+        },
+        {
           "property": "deckId",
           "title": "Deck id",
           "description": "Only needed when a page holds more than one deck, so slide links stay distinct",
@@ -185,11 +306,14 @@
       "developer": []
     },
     "saveOptions": {
-      "wipeSlot": true,
+      "wipeSlot": false,
       "unsetAttributes": [
         "deck",
         "status",
-        "rendered"
+        "rendered",
+        "slide",
+        "mode",
+        "narration"
       ]
     },
     "demoSchema": [
@@ -200,7 +324,7 @@
       }
     ]
   },
-  "surfaceHash": "055a7ebe5eda",
+  "surfaceHash": "9f538f52a152",
   "walkthroughs": [
     {
       "id": "",
@@ -208,13 +332,13 @@
       "order": 0,
       "src": "slide-deck.motion.json",
       "file": "lib/slide-deck.motion.json",
-      "status": "awaiting"
+      "status": "stale"
     }
   ],
   "videos": [],
   "motion": {
     "file": "lib/slide-deck.motion.json",
-    "status": "awaiting"
+    "status": "stale"
   },
   "video": null,
   "source": {

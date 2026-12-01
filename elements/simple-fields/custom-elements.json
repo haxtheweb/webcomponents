@@ -1312,7 +1312,96 @@
             },
             {
               "kind": "method",
-              "name": "_onPointer"
+              "name": "_onPointer",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_onPointerLeave",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ],
+              "description": "the mouse left the window while a hover-opened menu was showing"
+            },
+            {
+              "kind": "method",
+              "name": "hoverEnter",
+              "parameters": [
+                {
+                  "name": "e",
+                  "description": "the trigger's pointerenter event",
+                  "type": {
+                    "text": "PointerEvent"
+                  }
+                },
+                {
+                  "name": "anchorElement",
+                  "default": "null",
+                  "description": "trigger to open from (default: the\nelement the listener is on)",
+                  "type": {
+                    "text": "Element"
+                  }
+                }
+              ],
+              "description": "Hover to open, for a trigger's pointerenter: a mouse resting on the\ntrigger opens the menu after a short delay so what is in it can be\ndiscovered without a click. Moving away closes it again; a click on\nthe trigger or in the menu, or a key, keeps it open. Touch and pen are\nleft alone, so a tap still opens it as before."
+            },
+            {
+              "kind": "method",
+              "name": "hoverLeave",
+              "parameters": [
+                {
+                  "name": "e",
+                  "description": "the trigger's pointerleave event",
+                  "type": {
+                    "text": "PointerEvent"
+                  }
+                }
+              ],
+              "description": "For a trigger's pointerleave: a mouse that passes over the trigger\nwithout resting does not open the menu"
+            },
+            {
+              "kind": "method",
+              "name": "_hoverPin",
+              "description": "keep a hover-opened menu open: it was clicked or used by key"
+            },
+            {
+              "kind": "method",
+              "name": "_hoverCancelClose"
+            },
+            {
+              "kind": "method",
+              "name": "_hoverScheduleClose"
+            },
+            {
+              "kind": "method",
+              "name": "_hoverTrack",
+              "parameters": [
+                {
+                  "name": "x"
+                },
+                {
+                  "name": "y"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_pointInHoverZone",
+              "parameters": [
+                {
+                  "name": "x"
+                },
+                {
+                  "name": "y"
+                }
+              ],
+              "description": "The trigger, the menu and the gap between them, with a few pixels of\nslack, so moving from one to the other does not close the menu"
             },
             {
               "kind": "method",
@@ -1339,6 +1428,14 @@
                   "description": "Element to position menu relative to",
                   "type": {
                     "text": "Element"
+                  }
+                },
+                {
+                  "name": "options",
+                  "default": "{}",
+                  "description": "{ hover: true } when a resting mouse opened\nit (see hoverEnter); it then closes when the mouse moves away",
+                  "type": {
+                    "text": "Object"
                   }
                 }
               ],
@@ -1461,6 +1558,18 @@
               "description": "Handle backdrop click to close"
             },
             {
+              "kind": "method",
+              "name": "_pointOnAnchor",
+              "parameters": [
+                {
+                  "name": "x"
+                },
+                {
+                  "name": "y"
+                }
+              ]
+            },
+            {
               "kind": "field",
               "name": "title",
               "privacy": "public",
@@ -1542,6 +1651,46 @@
             {
               "kind": "field",
               "name": "_anchorElement",
+              "type": {
+                "text": "null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "hoverDelay",
+              "type": {
+                "text": "number"
+              },
+              "default": "150"
+            },
+            {
+              "kind": "field",
+              "name": "hoverCloseDelay",
+              "type": {
+                "text": "number"
+              },
+              "default": "300"
+            },
+            {
+              "kind": "field",
+              "name": "_hoverOpened",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "__hoverOpenTimer",
+              "type": {
+                "text": "null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "__hoverCloseTimer",
               "type": {
                 "text": "null"
               },
@@ -1668,6 +1817,12 @@
           "description": "`simple-fields-array-item`\nan accessible expand collapse\n\n### Styling\n\n`<simple-fields-array-item>` provides the following custom properties\nfor styling:\n\nCustom property | Description | Default\n----------------|-------------|----------\n`--simple-fields-array-item-margin` | margin around simple-fields-array-item | 15px 0\n`--simple-fields-array-item-border` | border around simple-fields-array-item | 1px solid\n`--simple-fields-array-item-horizontal-padding` | horizontal padding inside simple-fields-array-item | 16px\n`--simple-fields-array-item-horizontal-padding-left` | left padding inside simple-fields-array-item | `--simple-fields-array-item-horizontal-padding`\n`--simple-fields-array-item-horizontal-padding-right` | right padding inside simple-fields-array-item | `--simple-fields-array-item-horizontal-padding`\n`--simple-fields-array-item-vertical-padding` | vertical padding inside simple-fields-array-item | 16px\n`--simple-fields-array-item-horizontal-padding-top` | top padding inside simple-fields-array-item | `--simple-fields-array-item-vertical-padding`\n`--simple-fields-array-item-horizontal-padding-bottom` | bottom padding inside simple-fields-array-item | --simple-fields-array-item-vertical-padding\n`--simple-fields-array-item-border-between` | border between simple-fields-array-item heading and content | --simple-fields-array-item-border\n`--simple-fields-array-item-heading-font-weight` | font-weight for simple-fields-array-item heading | bold\n`--simple-fields-array-item-heading-color` | text color for simple-fields-array-item heading | unset\n`--simple-fields-array-item-heading-background-color` | background-color for simple-fields-array-item heading | unset",
           "name": "SimpleFieldsArrayItem",
           "members": [
+            {
+              "kind": "field",
+              "name": "_fixed",
+              "description": "fixed by this item or by the array it sits in",
+              "readonly": true
+            },
             {
               "kind": "field",
               "name": "tag",
@@ -1836,6 +1991,18 @@
               },
               "default": "false",
               "attribute": "hide-duplicate",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "fixedLength",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "set by a fixed-length array: no remove, copy or reorder",
+              "default": "false",
+              "attribute": "fixed-length",
               "reflects": true
             },
             {
@@ -2184,6 +2351,15 @@
               "fieldName": "hideDuplicate"
             },
             {
+              "name": "fixed-length",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "set by a fixed-length array: no remove, copy or reorder",
+              "default": "false",
+              "fieldName": "fixedLength"
+            },
+            {
               "name": "disabled",
               "type": {
                 "text": "boolean"
@@ -2519,6 +2695,18 @@
             },
             {
               "kind": "field",
+              "name": "fixedLength",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "one item per thing the data already has (a slide, a question):\nitems cannot be added, removed, copied or reordered",
+              "default": "false",
+              "attribute": "fixed-length",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "count",
               "privacy": "public",
               "type": {
@@ -2826,6 +3014,15 @@
               },
               "default": "false",
               "fieldName": "hideDuplicate"
+            },
+            {
+              "name": "fixed-length",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "one item per thing the data already has (a slide, a question):\nitems cannot be added, removed, copied or reordered",
+              "default": "false",
+              "fieldName": "fixedLength"
             },
             {
               "name": "expanded",
@@ -5591,15 +5788,24 @@
               }
             },
             {
-              "kind": "field",
-              "name": "textareaTemplate",
-              "description": "template for `textarea` in shadow DOM. Value binds via the .value\nproperty because Lit cannot patch expressions inside textarea child\ncontent (dev-mode warns; the value never rendered through the old\nchild expression).",
+              "kind": "method",
+              "name": "_fieldAriaLabel",
+              "description": "name for the control inside: the label, or the aria-label set on this\nelement when there is no visible label (a field named only by its\nhost would otherwise reach assistive tech with no name)",
               "readonly": true,
               "return": {
                 "type": {
-                  "text": "object"
+                  "text": "string|object"
                 }
               },
+              "inheritedFrom": {
+                "name": "SimpleFieldsFieldBehaviors",
+                "module": "lib/simple-fields-field.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "textareaTemplate",
+              "readonly": true,
               "inheritedFrom": {
                 "name": "SimpleFieldsFieldBehaviors",
                 "module": "lib/simple-fields-field.js"
@@ -10604,15 +10810,20 @@
               }
             },
             {
-              "kind": "field",
-              "name": "textareaTemplate",
-              "description": "template for `textarea` in shadow DOM. Value binds via the .value\nproperty because Lit cannot patch expressions inside textarea child\ncontent (dev-mode warns; the value never rendered through the old\nchild expression).",
+              "kind": "method",
+              "name": "_fieldAriaLabel",
+              "description": "name for the control inside: the label, or the aria-label set on this\nelement when there is no visible label (a field named only by its\nhost would otherwise reach assistive tech with no name)",
               "readonly": true,
               "return": {
                 "type": {
-                  "text": "object"
+                  "text": "string|object"
                 }
               }
+            },
+            {
+              "kind": "field",
+              "name": "textareaTemplate",
+              "readonly": true
             },
             {
               "kind": "method",
@@ -13424,15 +13635,24 @@
               }
             },
             {
-              "kind": "field",
-              "name": "textareaTemplate",
-              "description": "template for `textarea` in shadow DOM. Value binds via the .value\nproperty because Lit cannot patch expressions inside textarea child\ncontent (dev-mode warns; the value never rendered through the old\nchild expression).",
+              "kind": "method",
+              "name": "_fieldAriaLabel",
+              "description": "name for the control inside: the label, or the aria-label set on this\nelement when there is no visible label (a field named only by its\nhost would otherwise reach assistive tech with no name)",
               "readonly": true,
               "return": {
                 "type": {
-                  "text": "object"
+                  "text": "string|object"
                 }
               },
+              "inheritedFrom": {
+                "name": "SimpleFieldsFieldBehaviors",
+                "module": "lib/simple-fields-field.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "textareaTemplate",
+              "readonly": true,
               "inheritedFrom": {
                 "name": "SimpleFieldsFieldBehaviors",
                 "module": "lib/simple-fields-field.js"
@@ -17327,15 +17547,24 @@
               }
             },
             {
-              "kind": "field",
-              "name": "textareaTemplate",
-              "description": "template for `textarea` in shadow DOM. Value binds via the .value\nproperty because Lit cannot patch expressions inside textarea child\ncontent (dev-mode warns; the value never rendered through the old\nchild expression).",
+              "kind": "method",
+              "name": "_fieldAriaLabel",
+              "description": "name for the control inside: the label, or the aria-label set on this\nelement when there is no visible label (a field named only by its\nhost would otherwise reach assistive tech with no name)",
               "readonly": true,
               "return": {
                 "type": {
-                  "text": "object"
+                  "text": "string|object"
                 }
               },
+              "inheritedFrom": {
+                "name": "SimpleFieldsFieldBehaviors",
+                "module": "lib/simple-fields-field.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "textareaTemplate",
+              "readonly": true,
               "inheritedFrom": {
                 "name": "SimpleFieldsFieldBehaviors",
                 "module": "lib/simple-fields-field.js"
@@ -21100,15 +21329,24 @@
               }
             },
             {
-              "kind": "field",
-              "name": "textareaTemplate",
-              "description": "template for `textarea` in shadow DOM. Value binds via the .value\nproperty because Lit cannot patch expressions inside textarea child\ncontent (dev-mode warns; the value never rendered through the old\nchild expression).",
+              "kind": "method",
+              "name": "_fieldAriaLabel",
+              "description": "name for the control inside: the label, or the aria-label set on this\nelement when there is no visible label (a field named only by its\nhost would otherwise reach assistive tech with no name)",
               "readonly": true,
               "return": {
                 "type": {
-                  "text": "object"
+                  "text": "string|object"
                 }
               },
+              "inheritedFrom": {
+                "name": "SimpleFieldsCombo",
+                "module": "lib/simple-fields-combo.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "textareaTemplate",
+              "readonly": true,
               "inheritedFrom": {
                 "name": "SimpleFieldsCombo",
                 "module": "lib/simple-fields-combo.js"
