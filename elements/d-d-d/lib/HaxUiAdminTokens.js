@@ -18,36 +18,41 @@ import { css, unsafeCSS } from "lit";
  * instead of running across the panel. The --hax-ui-tooltip-* tokens are
  * the source; the --simple-tooltip-* lines hand them to every
  * simple-tooltip underneath. Usable inside any selector block (the admin
- * :host below, the editor body in hax-ui-styles).
+ * :host below, the editor body in hax-ui-styles), the same way as
+ * HaxUiDarkChromeDeclarations.
  */
-export const HaxUiTooltipDeclarations = css`
-  --hax-ui-tooltip-background: light-dark(
-    var(--ddd-theme-default-coalyGray, #262626),
-    var(--ddd-theme-default-slateGray, #314d64)
-  );
-  --hax-ui-tooltip-text: var(--ddd-theme-default-white, #ffffff);
-  --hax-ui-tooltip-font-size: var(--hax-ui-font-size-xs, 12px);
-  --hax-ui-tooltip-line-height: var(--ddd-lh-140, 1.4);
-  --hax-ui-tooltip-padding: var(--ddd-spacing-1, 4px) var(--ddd-spacing-2, 8px);
-  --hax-ui-tooltip-radius: var(--ddd-radius-xs, 4px);
-  --hax-ui-tooltip-max-width: 240px;
-  --hax-ui-tooltip-font-family: var(--ddd-font-navigation, sans-serif);
-  --hax-ui-tooltip-font-weight: var(--ddd-font-weight-regular, 400);
-  --simple-tooltip-background: var(--hax-ui-tooltip-background);
-  --simple-tooltip-text-color: var(--hax-ui-tooltip-text);
-  --simple-tooltip-font-size: var(--hax-ui-tooltip-font-size);
-  --simple-tooltip-line-height: var(--hax-ui-tooltip-line-height);
-  --simple-tooltip-padding: var(--hax-ui-tooltip-padding);
-  --simple-tooltip-border-radius: var(--hax-ui-tooltip-radius);
-  --simple-tooltip-max-width: var(--hax-ui-tooltip-max-width);
-  --simple-tooltip-font-family: var(--hax-ui-tooltip-font-family);
-  --simple-tooltip-font-weight: var(--hax-ui-tooltip-font-weight);
-  --simple-tooltip-text-transform: none;
-  --simple-tooltip-opacity: 1;
-  --simple-tooltip-delay-in: 0;
-  --simple-tooltip-duration-in: 150ms;
-  --simple-tooltip-duration-out: 0;
-`;
+export const HAX_UI_TOOLTIP = {
+  "--hax-ui-tooltip-background":
+    "light-dark(var(--ddd-theme-default-coalyGray, #262626), var(--ddd-theme-default-slateGray, #314d64))",
+  "--hax-ui-tooltip-text": "var(--ddd-theme-default-white, #ffffff)",
+  "--hax-ui-tooltip-font-size": "var(--hax-ui-font-size-xs, 12px)",
+  "--hax-ui-tooltip-line-height": "var(--ddd-lh-140, 1.4)",
+  "--hax-ui-tooltip-padding":
+    "var(--ddd-spacing-1, 4px) var(--ddd-spacing-2, 8px)",
+  "--hax-ui-tooltip-radius": "var(--ddd-radius-xs, 4px)",
+  "--hax-ui-tooltip-max-width": "240px",
+  "--hax-ui-tooltip-font-family": "var(--ddd-font-navigation, sans-serif)",
+  "--hax-ui-tooltip-font-weight": "var(--ddd-font-weight-regular, 400)",
+  "--simple-tooltip-background": "var(--hax-ui-tooltip-background)",
+  "--simple-tooltip-text-color": "var(--hax-ui-tooltip-text)",
+  "--simple-tooltip-font-size": "var(--hax-ui-tooltip-font-size)",
+  "--simple-tooltip-line-height": "var(--hax-ui-tooltip-line-height)",
+  "--simple-tooltip-padding": "var(--hax-ui-tooltip-padding)",
+  "--simple-tooltip-border-radius": "var(--hax-ui-tooltip-radius)",
+  "--simple-tooltip-max-width": "var(--hax-ui-tooltip-max-width)",
+  "--simple-tooltip-font-family": "var(--hax-ui-tooltip-font-family)",
+  "--simple-tooltip-font-weight": "var(--hax-ui-tooltip-font-weight)",
+  "--simple-tooltip-text-transform": "none",
+  "--simple-tooltip-opacity": "1",
+  "--simple-tooltip-delay-in": "0",
+  "--simple-tooltip-duration-in": "150ms",
+  "--simple-tooltip-duration-out": "0",
+};
+export const HaxUiTooltipDeclarations = unsafeCSS(
+  Object.keys(HAX_UI_TOOLTIP)
+    .map((name) => `${name}: ${HAX_UI_TOOLTIP[name]};`)
+    .join("\n"),
+);
 
 /**
  * HAX UI admin tokens: the semantic layer admin surfaces (outline designer,
