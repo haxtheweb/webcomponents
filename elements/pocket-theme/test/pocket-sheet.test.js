@@ -43,6 +43,10 @@ describe("pocket-sheet", () => {
     );
     el.show();
     await el.updateComplete;
+    // the sheet slides up from 0.4 opacity; audit the settled colors, not a
+    // half-faded first frame (no animation at all under reduced motion)
+    const dialog = el.shadowRoot.querySelector("dialog");
+    await Promise.all(dialog.getAnimations().map((a) => a.finished));
     await expect(el).shadowDom.to.be.accessible();
     el.hide();
   });
