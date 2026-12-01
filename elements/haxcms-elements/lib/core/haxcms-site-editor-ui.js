@@ -2527,6 +2527,14 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       uxStudyNotRecording: "No UX study is recording",
       renameThisPage: "Rename this page",
       updatePageDescription: "Update page description",
+      editSiteTitle: "Edit site title",
+      editSiteDescription: "Edit site description",
+      enterNewSiteTitle: "Enter new site title",
+      enterNewSiteDescription: "Enter new site description",
+      saveSiteTitleValue: "Save site title: {title}",
+      saveSiteDescriptionValue: "Save site description: {description}",
+      editSiteIcon: "Edit site icon",
+      searchSiteIcons: "Search icons for the site",
       updatePageUrlSlug: "Update page URL (slug)",
       updatePageTags: "Update page tags",
       updatePageIcon: "Update page icon",
@@ -5924,6 +5932,87 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
             await import("./utils/EditDescriptionProgram.js");
           const editDescriptionProgram = createEditDescriptionProgram(this);
           return await editDescriptionProgram(input, values);
+        },
+      },
+    });
+
+    // Edit Site Title Program: the site-level counterpart of edit-title
+    SuperDaemonInstance.defineOption({
+      i18n: {
+        context: this,
+        title: "editSiteTitle",
+        "value.name": "editSiteTitle",
+        "value.placeholder": "enterNewSiteTitle",
+      },
+      title: this.t.editSiteTitle,
+      icon: "editor:title",
+      tags: ["CMS", "edit", "site", "title", "metadata"],
+      eventName: "super-daemon-run-program",
+      path: "CMS/edit/site-title",
+      context: ["CMS"],
+      voice: "edit site title",
+      value: {
+        name: this.t.editSiteTitle,
+        machineName: "edit-site-title",
+        placeholder: this.t.enterNewSiteTitle,
+        program: async (input, values) => {
+          const { createEditSiteTitleProgram } =
+            await import("./utils/EditSiteDetailsProgram.js");
+          return await createEditSiteTitleProgram(this)(input, values);
+        },
+      },
+    });
+
+    // Edit Site Description Program
+    SuperDaemonInstance.defineOption({
+      i18n: {
+        context: this,
+        title: "editSiteDescription",
+        "value.name": "editSiteDescription",
+        "value.placeholder": "enterNewSiteDescription",
+      },
+      title: this.t.editSiteDescription,
+      icon: "editor:format-quote",
+      tags: ["CMS", "edit", "site", "description", "metadata"],
+      eventName: "super-daemon-run-program",
+      path: "CMS/edit/site-description",
+      context: ["CMS"],
+      voice: "edit site description",
+      value: {
+        name: this.t.editSiteDescription,
+        machineName: "edit-site-description",
+        placeholder: this.t.enterNewSiteDescription,
+        program: async (input, values) => {
+          const { createEditSiteDescriptionProgram } =
+            await import("./utils/EditSiteDetailsProgram.js");
+          return await createEditSiteDescriptionProgram(this)(input, values);
+        },
+      },
+    });
+
+    // Edit Site Icon Program
+    SuperDaemonInstance.defineOption({
+      i18n: {
+        context: this,
+        title: "editSiteIcon",
+        "value.name": "editSiteIcon",
+        "value.placeholder": "searchSiteIcons",
+      },
+      title: this.t.editSiteIcon,
+      icon: "image:style",
+      tags: ["CMS", "edit", "site", "icon", "metadata"],
+      eventName: "super-daemon-run-program",
+      path: "CMS/edit/site-icon",
+      context: ["CMS"],
+      voice: "edit site icon",
+      value: {
+        name: this.t.editSiteIcon,
+        machineName: "edit-site-icon",
+        placeholder: this.t.searchSiteIcons,
+        program: async (input, values) => {
+          const { createEditSiteIconProgram } =
+            await import("./utils/EditSiteDetailsProgram.js");
+          return await createEditSiteIconProgram(this)(input, values);
         },
       },
     });

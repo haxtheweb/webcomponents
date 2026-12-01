@@ -9,6 +9,7 @@ import {
   dddReadingProse,
 } from "@haxtheweb/d-d-d/lib/DDDReading.js";
 import { HAXCMSLitElementTheme } from "@haxtheweb/haxcms-elements/lib/core/HAXCMSLitElementTheme.js";
+import { HAXCMSInContextEditMixin } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSInContextEditMixin.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import { autorun, toJS } from "mobx";
 import "@haxtheweb/haxcms-elements/lib/ui-components/active-item/site-active-title.js";
@@ -44,7 +45,7 @@ import { I18NManagerStore } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
  * @haxcms-theme-layout Single column
  * @element journey-theme
  */
-class JourneyTheme extends HAXCMSLitElementTheme {
+class JourneyTheme extends HAXCMSInContextEditMixin(HAXCMSLitElementTheme) {
   /**
    * Store the tag name to make it easier to obtain directly.
    * @notice function name must be here for tooling to operate correctly
@@ -78,6 +79,16 @@ class JourneyTheme extends HAXCMSLitElementTheme {
       pageOfTotal: "Page {current} of {total}",
       siteGenerated: "Site generated: {date}",
       licenseGraphic: "{license} graphic",
+      iceTitle: "Title",
+      iceDescription: "Description",
+      iceIcon: "Icon",
+      icePage: "Page",
+      iceEditSite: "Edit site",
+      iceEditField: "Edit {field}: {name}",
+      iceSave: "Save",
+      iceCancel: "Cancel",
+      iceTitleRequired: "Enter a title.",
+      iceEditing: "Editing {field}. Enter saves, Escape cancels.",
     };
     // no I18NMixin in this class chain, so register with the store directly
     I18NManagerStore.registerLocalization({
@@ -166,6 +177,24 @@ class JourneyTheme extends HAXCMSLitElementTheme {
         });
       }),
     );
+  }
+
+  /**
+   * The home route shows the home page's body above the timeline of stops
+   * (nothing, when the home page has no content), the same in and out of
+   * edit mode, so Edit on the home route edits what is on screen.
+   */
+  get _showListing() {
+    return !!(this.location && this.location.route.name === "home");
+  }
+
+  /** the site icon lives in theme.variables (older sites: metadata.icon) */
+  get _siteIcon() {
+    const m = this.manifest && this.manifest.metadata;
+    if (m && m.theme && m.theme.variables && m.theme.variables.icon) {
+      return m.theme.variables.icon;
+    }
+    return m && m.icon ? m.icon : "av:album";
   }
 
   getItemChildren(itemId) {
@@ -280,18 +309,6 @@ class JourneyTheme extends HAXCMSLitElementTheme {
           margin: var(--ddd-spacing-0);
           background-color: var(--haxcms-site-theme-low-tone);
         }
-        journey-theme::before {
-          height: 100vh;
-          content: "";
-          transition: var(--haxcms-site-transition);
-          border-left: 8px dashed var(--ddd-palette-2);
-          position: fixed;
-          top: 0;
-          bottom: 0;
-          left: 50%;
-          margin: 0 auto;
-          z-index: -1;
-        }
         site-tags-route::part(child-pages-container) {
           display: block;
           margin-bottom: var(--ddd-spacing-6);
@@ -313,11 +330,6 @@ class JourneyTheme extends HAXCMSLitElementTheme {
         site-tags-route::part(child-page-link-img):focus-within {
           border-radius: 50%;
           transform: scale(1.1);
-        }
-        @media (max-width: 800px) {
-          journey-theme::before {
-            display: none;
-          }
         }
         body.dark-mode {
           background-color: var(--haxcms-site-theme-high-tone);
@@ -357,6 +369,26 @@ class JourneyTheme extends HAXCMSLitElementTheme {
       super.styles,
       DDDReadingSurface,
       css`
+        /* the timeline's center line. Drawn here, not in the page level
+           sheet: edit mode copies that sheet onto hax-body, which drew a
+           second line through the content being edited */
+        :host::before {
+          height: 100vh;
+          content: "";
+          transition: var(--haxcms-site-transition);
+          border-left: 8px dashed var(--ddd-palette-2);
+          position: fixed;
+          top: 0;
+          bottom: 0;
+          left: 50%;
+          margin: 0 auto;
+          z-index: -1;
+        }
+        @media (max-width: 800px) {
+          :host::before {
+            display: none;
+          }
+        }
         /* reading pass adjustments for this theme */
         .ddd-reading {
           --ddd-theme-measure: var(--ddd-content-width-md);
@@ -758,8 +790,33 @@ class JourneyTheme extends HAXCMSLitElementTheme {
           margin: 0 auto;
           min-height: 70vh;
         }
+        /* the hero's edit controls sit centered under its text */
+        header .ice-bar {
+          justify-content: center;
+          margin-inline: auto;
+        }
+        /* the home page's own body, above the timeline */
         article.home {
+          /* above the fixed center line, in and out of edit mode */
+          position: relative;
+          z-index: 1;
+          background-color: var(--bg);
+          max-width: 960px;
+          margin: 0 auto;
+          padding: var(--ddd-spacing-10) var(--ddd-spacing-15) 0;
+        }
+        article.home #slot {
+          padding-block-start: 0;
+        }
+        /* no content on the home page: no section (edit mode keeps it so
+           there is a place to add some) */
+        :host([empty-content]:not([edit-mode])) article.home {
           display: none;
+        }
+        @media screen and (max-width: 800px) {
+          article.home {
+            padding: var(--ddd-spacing-6) var(--ddd-spacing-4) 0;
+          }
         }
         .home simple-icon-button-lite::part(button):hover,
         .home simple-icon-button-lite::part(button):focus-within {
@@ -921,6 +978,49 @@ class JourneyTheme extends HAXCMSLitElementTheme {
     if (this.dataPalette > 11) this.dataPalette = 0;
   }
 
+  _renderAuthorImage() {
+    return this.manifest.metadata.author.image
+      ? html` <img
+          class="author-image"
+          loading="lazy"
+          decoding="async"
+          fetchpriority="low"
+          src="${this.manifest.metadata.author.image}"
+          alt="${this.manifest.metadata.author.name}"
+        />`
+      : ``;
+  }
+
+  _renderSiteHeading() {
+    const title = this.renderInContextEdit({
+      target: "site:title",
+      value: this.manifest.title,
+      render: (inner) =>
+        this._showListing
+          ? html`<h1>${inner}</h1>`
+          : html`<div class="site-title-heading">${inner}</div>`,
+    });
+    const description = this.renderInContextEdit({
+      target: "site:description",
+      value: this.manifest.description,
+      render: (inner) =>
+        this._showListing
+          ? html`<h2>${inner}</h2>`
+          : html`<div class="site-description">${inner}</div>`,
+    });
+    return html`${title} ${description}`;
+  }
+
+  _renderSiteEditBar() {
+    return this.renderInContextEditBar({
+      fields: [
+        { field: "title", value: this.manifest.title },
+        { field: "description", value: this.manifest.description },
+        { field: "icon", value: this._siteIcon },
+      ],
+    });
+  }
+
   render() {
     if (!this.manifest || !this.manifest.metadata) {
       return html`
@@ -943,39 +1043,18 @@ class JourneyTheme extends HAXCMSLitElementTheme {
           @click="${this.togglePalette}"
         ></simple-icon-button-lite>
         <div class="author">
-          <a href="${this.basePath}"
-            >${
-              this.manifest.metadata.author.image
-                ? html` <img
-                    class="author-image"
-                    loading="lazy"
-                    decoding="async"
-                    fetchpriority="low"
-                    src="${this.manifest.metadata.author.image}"
-                    alt="${this.manifest.metadata.author.name}"
-                  />`
-                : ``
-            }
-            ${
-              this.location && this.location.route.name === "home"
-                ? html`<h1>${this.manifest.title}</h1>
-                    <h2>${this.manifest.description}</h2>`
-                : html`<div class="site-title-heading">
-                      ${this.manifest.title}
-                    </div>
-                    <div class="site-description">
-                      ${this.manifest.description}
-                    </div>`
-            }
-          </a>
+          ${
+            this.inContextEditAvailable
+              ? html`${this._renderAuthorImage()}${this._renderSiteHeading()}
+                ${this._renderSiteEditBar()}`
+              : html`<a href="${this.basePath}"
+                  >${this._renderAuthorImage()}${this._renderSiteHeading()}</a
+                >`
+          }
         </div>
       </header>
       <nav
-        class="lower-header-box ${
-          this.location && this.location.route.name === "home"
-            ? "home"
-            : "not-home"
-        }"
+        class="lower-header-box ${this._showListing ? "home" : "not-home"}"
         aria-label="${this.t.siteSections}"
       >
         <simple-tooltip for="top" position="bottom"
@@ -986,15 +1065,11 @@ class JourneyTheme extends HAXCMSLitElementTheme {
             id="top"
             title="${this.t.home}"
             label="${this.t.home}"
-            icon="${
-              this.manifest.metadata.icon
-                ? this.manifest.metadata.icon
-                : "av:album"
-            }"
+            icon="${this._siteIcon}"
           ></simple-icon-button-lite
         ></a>
         ${
-          this.location && this.location.route.name !== "home"
+          !this._showListing
             ? html` ${this._items.map((item, _index) => {
                 return html`
                   <simple-tooltip for="top-${item.id}" position="bottom"
@@ -1025,16 +1100,41 @@ class JourneyTheme extends HAXCMSLitElementTheme {
             : ``
         }
       </nav>
-      <main
-        class="main ${
-          this.location && this.location.route.name === "home"
-            ? "home"
-            : "not-home"
-        }"
-      >
+      <main class="main ${this._showListing ? "home" : "not-home"}">
+        <article
+          part="transitioncontent"
+          class="${this._showListing ? "home" : "not-home"}"
+        >
+          ${
+            !this._showListing
+              ? html`
+                  <site-breadcrumb></site-breadcrumb>
+                  <site-active-title></site-active-title>
+                `
+              : ``
+          }
+          <!-- on the home route this is the home page's own body, above the
+               timeline; empty when the home page has no content -->
+          <!-- this block and names are required for HAX to edit the content of the page. contentcontainer, slot, and wrapping the slot. -->
+          <div id="contentcontainer" class="ddd-reading" tabindex="-1">
+            <div id="slot">
+              <slot></slot>
+              ${
+                !this._showListing
+                  ? html`<site-collection-list
+                      published="true"
+                      limit="0"
+                      sort="order"
+                      parent="${this.activeItem ? this.activeItem.id : null}"
+                    ></site-collection-list>`
+                  : ``
+              }
+            </div>
+          </div>
+        </article>
         <div class="articles">
           ${
-            this.location && this.location.route.name === "home"
+            this._showListing
               ? html` ${this._items.map((item, index) => {
                   return html`
                     <article class="post ${index % 2 === 0 ? "even" : "odd"}">
@@ -1058,10 +1158,32 @@ class JourneyTheme extends HAXCMSLitElementTheme {
                         ></simple-icon-button-lite
                       ></a>
                       <div class="article-wrap">
-                        <h3>${item.title}</h3>
+                        ${this.renderInContextEdit({
+                          target: `page:title:${item.id}`,
+                          value: item.title,
+                          item: item,
+                          render: (inner) => html`<h3>${inner}</h3>`,
+                        })}
                         <div>
-                          <p>${item.description}</p>
+                          ${this.renderInContextEdit({
+                            target: `page:description:${item.id}`,
+                            value: item.description,
+                            item: item,
+                            render: (inner) => html`<p>${inner}</p>`,
+                          })}
                         </div>
+                        ${this.renderInContextEditBar({
+                          item: item,
+                          fields: [
+                            { field: "title", value: item.title },
+                            { field: "description", value: item.description },
+                            {
+                              field: "icon",
+                              value: item.metadata ? item.metadata.icon : "",
+                            },
+                            { field: "page" },
+                          ],
+                        })}
                         ${
                           this.getItemChildren(item.id).length > 0
                             ? html` <div class="child-pages-container">
@@ -1120,39 +1242,6 @@ class JourneyTheme extends HAXCMSLitElementTheme {
               : ``
           }
         </div>
-        <article
-          part="transitioncontent"
-          class="${
-            this.location && this.location.route.name === "home"
-              ? "home"
-              : "not-home"
-          }"
-        >
-          ${
-            this.location && this.location.route.name !== "home"
-              ? html`
-                  <site-breadcrumb></site-breadcrumb>
-                  <site-active-title></site-active-title>
-                `
-              : ``
-          }
-          <!-- this block and names are required for HAX to edit the content of the page. contentcontainer, slot, and wrapping the slot. -->
-          <div id="contentcontainer" class="ddd-reading" tabindex="-1">
-            <div id="slot">
-              ${
-                this.location && this.location.route.name !== "home"
-                  ? html`<slot></slot>
-                      <site-collection-list
-                        published="true"
-                        limit="0"
-                        sort="order"
-                        parent="${this.activeItem ? this.activeItem.id : null}"
-                      ></site-collection-list>`
-                  : ``
-              }
-            </div>
-          </div>
-        </article>
       </main>
       <footer>
         <div class="author">

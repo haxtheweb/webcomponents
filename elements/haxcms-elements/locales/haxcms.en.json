@@ -767,5 +767,13 @@
   "merlinPages": "hax.cloud",
   "connect": "Connect",
   "gogglesAbout": "Put on the goggles. On hax.cloud they add the Connect lens: say more about a tile and connect it, copied as a prompt for a pull request to PRAW",
-  "pageNumber": "Page {number}: {title}"
+  "pageNumber": "Page {number}: {title}",
+  "editSiteTitle": "Edit site title",
+  "editSiteDescription": "Edit site description",
+  "enterNewSiteTitle": "Enter new site title",
+  "enterNewSiteDescription": "Enter new site description",
+  "saveSiteTitleValue": "Save site title: {title}",
+  "saveSiteDescriptionValue": "Save site description: {description}",
+  "editSiteIcon": "Edit site icon",
+  "searchSiteIcons": "Search icons for the site"
 }

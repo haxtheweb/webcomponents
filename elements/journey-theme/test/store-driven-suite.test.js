@@ -1,4 +1,4 @@
-import { fixture, expect, html } from "@open-wc/testing";
+import { fixture, expect, html, waitUntil } from "@open-wc/testing";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import { UserScaffoldInstance } from "@haxtheweb/user-scaffold/user-scaffold.js";
 import "../journey-theme.js";
@@ -209,9 +209,125 @@ describe("journey-theme store-driven rendering", () => {
     const cta = articles[1].querySelector("simple-cta");
     expect(cta.getAttribute("link")).to.equal("about");
     expect(cta.getAttribute("label")).to.equal("Read more");
-    // no breadcrumb or slot on the home route
+    // no breadcrumb on the home route; the home page's own body (the slot)
+    // comes first, above the timeline of stops
     expect(main.querySelector("site-breadcrumb") === null).to.equal(true);
-    expect(main.querySelector("#slot slot") === null).to.equal(true);
+    const homeBody = main.querySelector("article.home");
+    expect(homeBody.querySelector("#slot slot") !== null).to.equal(true);
+    expect(main.firstElementChild).to.equal(homeBody);
+    // visitors get no in-place edit controls
+    expect(element.shadowRoot.querySelectorAll(".ice-bar").length).to.equal(0);
+  });
+
+  it("offers in-place edit controls only to a logged-in person outside edit mode", async () => {
+    store.location = { route: { name: "home" } };
+    const element = await fixture(html`<journey-theme></journey-theme>`);
+    element.isLoggedIn = true;
+    await element.updateComplete;
+    const bars = element.shadowRoot.querySelectorAll(".ice-bar");
+    // the site's bar in the hero plus one per stop
+    expect(bars.length).to.equal(4);
+    const siteBar = element.shadowRoot.querySelector('[data-ice-bar="site"]');
+    const words = [...siteBar.querySelectorAll("button")].map((b) =>
+      b.textContent.trim(),
+    );
+    expect(words).to.deep.equal(["Title", "Description", "Icon"]);
+    // opening Title makes the hero h1 itself editable
+    siteBar.querySelector('[data-ice-open="site:title"]').click();
+    await element.updateComplete;
+    const editable = element.shadowRoot.querySelector(
+      '[data-ice-editable="site:title"]',
+    );
+    expect(editable.getAttribute("contenteditable")).to.equal("plaintext-only");
+    expect(editable.closest("h1") !== null).to.equal(true);
+    expect(editable.textContent).to.equal("Journey Site");
+    // Escape restores the drawn value and closes it
+    editable.textContent = "Changed";
+    editable.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+    );
+    await element.updateComplete;
+    expect(
+      element.shadowRoot.querySelector("[data-ice-editable]") === null,
+    ).to.equal(true);
+    expect(
+      element.shadowRoot.querySelector("header h1").textContent.trim(),
+    ).to.equal("Journey Site");
+    // edit mode hides them
+    element.editMode = true;
+    await element.updateComplete;
+    expect(element.shadowRoot.querySelectorAll(".ice-bar").length).to.equal(0);
+    element.editMode = false;
+    element.isLoggedIn = false;
+  });
+
+  it("saves one field per edit through the single-field site and page events", async () => {
+    store.location = { route: { name: "home" } };
+    const element = await fixture(html`<journey-theme></journey-theme>`);
+    element.isLoggedIn = true;
+    await element.updateComplete;
+    const seen = [];
+    const listen = (e) => seen.push([e.type, { ...e.detail }]);
+    globalThis.addEventListener("haxcms-save-site-details", listen);
+    globalThis.addEventListener("haxcms-save-node-details", listen);
+    const root = element.shadowRoot;
+    root.querySelector('[data-ice-open="site:description"]').click();
+    await element.updateComplete;
+    let editable = root.querySelector('[data-ice-editable="site:description"]');
+    editable.textContent = "  New   description ";
+    editable.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+    );
+    await element.updateComplete;
+    root.querySelector('[data-ice-open="page:title:about"]').click();
+    await element.updateComplete;
+    editable = root.querySelector('[data-ice-editable="page:title:about"]');
+    editable.textContent = "";
+    editable.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+    );
+    await element.updateComplete;
+    // a blank title is refused and stays open
+    expect(root.querySelector(".ice-error").textContent.trim()).to.equal(
+      "Enter a title.",
+    );
+    editable.textContent = "About HAX";
+    editable.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+    );
+    await element.updateComplete;
+    globalThis.removeEventListener("haxcms-save-site-details", listen);
+    globalThis.removeEventListener("haxcms-save-node-details", listen);
+    expect(seen).to.deep.equal([
+      [
+        "haxcms-save-site-details",
+        { operation: "setDescription", description: "New description" },
+      ],
+      [
+        "haxcms-save-node-details",
+        {
+          operation: "setTitle",
+          title: "About HAX",
+          id: "about",
+          idOrSlug: "about",
+        },
+      ],
+    ]);
+    element.isLoggedIn = false;
+  });
+
+  it("draws the site icon from theme variables, falling back to metadata.icon", async () => {
+    store.location = { route: { name: "home" } };
+    const element = await fixture(html`<journey-theme></journey-theme>`);
+    await element.updateComplete;
+    const home = () =>
+      element.shadowRoot.querySelector("#top").getAttribute("icon");
+    expect(home()).to.equal("icons:explore");
+    // what Appearance writes: theme.variables.icon wins over the legacy field
+    store.manifest.metadata.theme = { variables: { icon: "icons:flag" } };
+    await waitUntil(() => home() === "icons:flag");
+    expect(home()).to.equal("icons:flag");
+    delete store.manifest.metadata.theme;
   });
 
   it("renders inner pages with section nav, breadcrumb and content slot", async () => {

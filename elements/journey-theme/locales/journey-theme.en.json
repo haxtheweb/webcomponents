@@ -7,5 +7,15 @@
   "siteSections": "Site sections",
   "pageOfTotal": "Page {current} of {total}",
   "siteGenerated": "Site generated: {date}",
-  "licenseGraphic": "{license} graphic"
+  "licenseGraphic": "{license} graphic",
+  "iceTitle": "Title",
+  "iceDescription": "Description",
+  "iceIcon": "Icon",
+  "icePage": "Page",
+  "iceEditSite": "Edit site",
+  "iceEditField": "Edit {field}: {name}",
+  "iceSave": "Save",
+  "iceCancel": "Cancel",
+  "iceTitleRequired": "Enter a title.",
+  "iceEditing": "Editing {field}. Enter saves, Escape cancels."
 }
