@@ -1,0 +1,238 @@
+{
+  "id": "3f050ceb-4585-4bdb-abb9-3ae18aeb0a47",
+  "title": "Audio tour",
+  "author": "",
+  "description": "",
+  "license": "by-sa",
+  "metadata": {
+    "author": {},
+    "site": {
+      "name": "audio-tour",
+      "logo": "assets/banner.jpg",
+      "settings": {
+        "lang": "en-US",
+        "publishPagesOn": true,
+        "canonical": true,
+        "pathauto": true
+      },
+      "created": 1796094104,
+      "updated": 1796094105,
+      "git": {
+        "vendor": "github",
+        "branch": "gh-pages"
+      }
+    },
+    "theme": {
+      "element": "pocket-theme",
+      "path": "@haxtheweb/pocket-theme/pocket-theme.js",
+      "name": "Pocket",
+      "thumbnail": "@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-clean-one-thumb.jpg",
+      "description": "Start with a blank site using the Clean One",
+      "category": ["Course", "Documentation"],
+      "hidden": false,
+      "priority": -2,
+      "terrible": false,
+      "supportedPalettes": ["4", "5"],
+      "layout": "Sidebar",
+      "designSystem": null,
+      "inspiredBy": null,
+      "inspiredByTheme": null,
+      "acceptsDesignSystems": true,
+      "variables": {
+        "icon": "icons:record-voice-over",
+        "hexCode": "#3f51b5",
+        "cssVariable": "--simple-colors-default-theme-light-blue-7"
+      },
+      "regions": {}
+    },
+    "node": {
+      "fields": {}
+    },
+    "platform": {
+      "audience": "expert",
+      "features": {},
+      "allowedBlocks": []
+    }
+  },
+  "items": [
+    {
+      "id": "item-1a873308-34d5-443a-bdde-28afc9746d94",
+      "indent": 0,
+      "location": "pages/item-1a873308-34d5-443a-bdde-28afc9746d94/index.html",
+      "slug": "welcome",
+      "order": 0,
+      "parent": null,
+      "title": "Welcome",
+      "description": "",
+      "metadata": {
+        "published": true,
+        "image": "files/audio-tour/welcome.jpg",
+        "created": 1796094105,
+        "updated": 1796094105
+      }
+    },
+    {
+      "id": "item-86a6b147-1062-4bf0-a1a8-1543c445e62b",
+      "indent": 0,
+      "location": "pages/item-86a6b147-1062-4bf0-a1a8-1543c445e62b/index.html",
+      "slug": "tours",
+      "order": 1,
+      "parent": null,
+      "title": "Tours",
+      "description": "",
+      "metadata": {
+        "published": true,
+        "image": "files/audio-tour/tours.jpg",
+        "icon": "maps:directions-walk",
+        "created": 1796094105,
+        "updated": 1796094105
+      }
+    },
+    {
+      "id": "item-b90fd97f-e9ef-417a-9f67-8dbff55cee41",
+      "indent": 1,
+      "location": "pages/item-b90fd97f-e9ef-417a-9f67-8dbff55cee41/index.html",
+      "slug": "tours/main-street",
+      "order": 0,
+      "parent": "item-86a6b147-1062-4bf0-a1a8-1543c445e62b",
+      "title": "Main Street history walk",
+      "description": "",
+      "metadata": {
+        "published": true,
+        "image": "files/audio-tour/main-street.jpg",
+        "created": 1796094105,
+        "updated": 1796094105
+      }
+    },
+    {
+      "id": "item-5ef009e7-4c30-402f-8ba1-bb1498e1d009",
+      "indent": 2,
+      "location": "pages/item-5ef009e7-4c30-402f-8ba1-bb1498e1d009/index.html",
+      "slug": "tours/main-street/stop-1",
+      "order": 0,
+      "parent": "item-b90fd97f-e9ef-417a-9f67-8dbff55cee41",
+      "title": "Stop 1: The old train depot",
+      "description": "",
+      "metadata": {
+        "published": true,
+        "image": "files/audio-tour/main-street.jpg",
+        "created": 1796094105,
+        "updated": 1796094105
+      }
+    },
+    {
+      "id": "item-51122e77-8aca-450d-bad2-fc76d586cf83",
+      "indent": 2,
+      "location": "pages/item-51122e77-8aca-450d-bad2-fc76d586cf83/index.html",
+      "slug": "tours/main-street/stop-2",
+      "order": 1,
+      "parent": "item-b90fd97f-e9ef-417a-9f67-8dbff55cee41",
+      "title": "Stop 2: The bank corner",
+      "description": "",
+      "metadata": {
+        "published": true,
+        "image": "files/audio-tour/main-street.jpg",
+        "created": 1796094105,
+        "updated": 1796094105
+      }
+    },
+    {
+      "id": "item-3bdd54c3-de41-4df4-b1a3-5d6cb572770c",
+      "indent": 2,
+      "location": "pages/item-3bdd54c3-de41-4df4-b1a3-5d6cb572770c/index.html",
+      "slug": "tours/main-street/stop-3",
+      "order": 2,
+      "parent": "item-b90fd97f-e9ef-417a-9f67-8dbff55cee41",
+      "title": "Stop 3: The town green",
+      "description": "",
+      "metadata": {
+        "published": true,
+        "image": "files/audio-tour/main-street.jpg",
+        "created": 1796094105,
+        "updated": 1796094105
+      }
+    },
+    {
+      "id": "item-641a4ab3-2f42-4636-b85c-9988053987ab",
+      "indent": 1,
+      "location": "pages/item-641a4ab3-2f42-4636-b85c-9988053987ab/index.html",
+      "slug": "tours/garden",
+      "order": 1,
+      "parent": "item-86a6b147-1062-4bf0-a1a8-1543c445e62b",
+      "title": "Garden listening walk",
+      "description": "",
+      "metadata": {
+        "published": true,
+        "image": "files/audio-tour/garden.jpg",
+        "created": 1796094105,
+        "updated": 1796094105
+      }
+    },
+    {
+      "id": "item-cbc4bbe4-3fe0-444b-83bf-70f9f2d17c59",
+      "indent": 2,
+      "location": "pages/item-cbc4bbe4-3fe0-444b-83bf-70f9f2d17c59/index.html",
+      "slug": "tours/garden/stop-1",
+      "order": 0,
+      "parent": "item-641a4ab3-2f42-4636-b85c-9988053987ab",
+      "title": "Stop 1: The gate",
+      "description": "",
+      "metadata": {
+        "published": true,
+        "image": "files/audio-tour/garden.jpg",
+        "created": 1796094105,
+        "updated": 1796094105
+      }
+    },
+    {
+      "id": "item-6cefe71c-9fe0-4f52-9c98-41d9f60aa8b0",
+      "indent": 2,
+      "location": "pages/item-6cefe71c-9fe0-4f52-9c98-41d9f60aa8b0/index.html",
+      "slug": "tours/garden/stop-2",
+      "order": 1,
+      "parent": "item-641a4ab3-2f42-4636-b85c-9988053987ab",
+      "title": "Stop 2: The pond",
+      "description": "",
+      "metadata": {
+        "published": true,
+        "image": "files/audio-tour/garden.jpg",
+        "created": 1796094105,
+        "updated": 1796094105
+      }
+    },
+    {
+      "id": "item-b6cb440f-3603-4d67-a620-ba7ee2584475",
+      "indent": 2,
+      "location": "pages/item-b6cb440f-3603-4d67-a620-ba7ee2584475/index.html",
+      "slug": "tours/garden/stop-3",
+      "order": 2,
+      "parent": "item-641a4ab3-2f42-4636-b85c-9988053987ab",
+      "title": "Stop 3: The bench",
+      "description": "",
+      "metadata": {
+        "published": true,
+        "image": "files/audio-tour/garden.jpg",
+        "created": 1796094105,
+        "updated": 1796094105
+      }
+    },
+    {
+      "id": "item-a282c21d-d3f4-4da3-b708-6b75591f27a4",
+      "indent": 0,
+      "location": "pages/item-a282c21d-d3f4-4da3-b708-6b75591f27a4/index.html",
+      "slug": "about",
+      "order": 2,
+      "parent": null,
+      "title": "About",
+      "description": "",
+      "metadata": {
+        "published": true,
+        "image": "files/audio-tour/welcome.jpg",
+        "icon": "icons:info-outline",
+        "created": 1796094105,
+        "updated": 1796094105
+      }
+    }
+  ],
+  "location": "/_sites/audio-tour/index.html"
+}
