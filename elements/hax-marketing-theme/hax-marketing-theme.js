@@ -53,6 +53,13 @@ class HaxMarketingTheme extends HAXCMSThemeParts(
   static get tag() {
     return "hax-marketing-theme";
   }
+  /**
+   * Draws the HAX network bar in its own markup (theme variable network:
+   * "hax"), so the platform doesn't put another one above it.
+   */
+  static get drawsNetworkBar() {
+    return true;
+  }
 
   static get acceptsDesignSystems() {
     return true;

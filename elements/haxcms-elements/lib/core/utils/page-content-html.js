@@ -32,22 +32,10 @@ function setAttrIfValue(el, name, value) {
 const LINK_TARGETS = ["_self", "_blank", "_parent", "_top"];
 
 /**
- * Build the HTML HAXcms renders for a page: a site page-break carrying the
- * item's details, then the page content, then (when the item links elsewhere)
- * a link and a short hint. Returns a string; nothing is constructed or
- * connected in the live document.
- *
- * @param {string} htmlcontent page body HTML
- * @param {object} activeItem JOS item (needs metadata)
- * @param {object} [options]
- * @param {boolean} [options.pageBreakHidden] platform hides the page-break
- * @param {string} [options.redirectHint] text under a link-out page's link
- * @returns {string}
+ * The site page-break carrying an item's details, in `doc`.
  */
-export function buildPageContentHTML(htmlcontent, activeItem, options = {}) {
-  const doc = getInertDocument();
+function buildPageBreak(doc, activeItem, options = {}) {
   const metadata = activeItem.metadata || {};
-  const wrapper = doc.createElement("div");
   const pageBreak = doc.createElement("page-break");
   pageBreak.setAttribute("break-type", "site");
   setAttrIfValue(pageBreak, "title", activeItem.title);
@@ -90,7 +78,28 @@ export function buildPageContentHTML(htmlcontent, activeItem, options = {}) {
   if (metadata.overridePathauto) {
     pageBreak.setAttribute("override-pathauto", "override-pathauto");
   }
-  wrapper.appendChild(pageBreak);
+  return pageBreak;
+}
+
+/**
+ * Build the HTML HAXcms renders for a page: a site page-break carrying the
+ * item's details, then the page content, then (when the item links elsewhere)
+ * a link and a short hint. Returns a string; nothing is constructed or
+ * connected in the live document.
+ *
+ * @param {string} htmlcontent page body HTML
+ * @param {object} activeItem JOS item (needs metadata)
+ * @param {object} [options]
+ * @param {boolean} [options.pageBreakHidden] platform hides the page-break
+ * @param {string} [options.redirectHint] text under a link-out page's link
+ * @returns {string}
+ */
+export function buildPageContentHTML(htmlcontent, activeItem, options = {}) {
+  const doc = getInertDocument();
+  const metadata = activeItem.metadata || {};
+  const wrapper = doc.createElement("div");
+  const safeLinkUrl = sanitizeURLValue(metadata.linkUrl, "");
+  wrapper.appendChild(buildPageBreak(doc, activeItem, options));
   // parsed in the inert document: same markup, no element upgrades
   // eslint-disable-next-line haxtheweb-html/unsanitized-html-sink -- wrapper belongs to an inert document; callers sanitize before any live insert
   wrapper.insertAdjacentHTML("beforeend", htmlcontent);
@@ -114,4 +123,70 @@ export function buildPageContentHTML(htmlcontent, activeItem, options = {}) {
     wrapper.appendChild(hintParagraph);
   }
   return wrapper.innerHTML;
+}
+
+// the opening tag of the first <page-break>, quoted values kept whole so a
+// ">" inside a title does not end the match
+const PAGE_BREAK_OPEN = /<page-break\b(?:[^>"']|"[^"]*"|'[^']*')*>/i;
+
+function escapeAttr(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+/**
+ * A page's title, slug and status live in its leading <page-break>, and a
+ * content save without one is refused; a page-break without a title saves
+ * the default "New page". So before a save, make sure the body starts with
+ * this item's page-break, built from the item as it is now (the same one
+ * the page loaded with), and that a page-break for this item carries its
+ * title and slug. Anything else in the body is left exactly as it was: the
+ * HTML is never re-serialized (haxtheweb/issues#3437).
+ *
+ * @param {string} body serialized page body
+ * @param {object} activeItem JOS item being saved
+ * @param {object} [options] as for buildPageContentHTML
+ * @returns {string}
+ */
+export function ensureItemPageBreak(body, activeItem, options = {}) {
+  const html = typeof body === "string" ? body : "";
+  if (!activeItem || !activeItem.id) {
+    return html;
+  }
+  const match = PAGE_BREAK_OPEN.exec(html);
+  if (!match) {
+    const pageBreak = buildPageBreak(getInertDocument(), activeItem, options);
+    return pageBreak.outerHTML + "\n" + html;
+  }
+  const tag = match[0];
+  const itemIdMatch = /\sitem-id\s*=\s*("([^"]*)"|'([^']*)')/i.exec(tag);
+  const tagItemId = itemIdMatch
+    ? itemIdMatch[2] !== undefined
+      ? itemIdMatch[2]
+      : itemIdMatch[3]
+    : null;
+  // another page's break (a split page) is not this item's to fill in
+  if (tagItemId !== null && tagItemId !== String(activeItem.id)) {
+    return html;
+  }
+  let add = "";
+  if (!/\stitle\s*=/i.test(tag) && activeItem.title) {
+    add += ' title="' + escapeAttr(activeItem.title) + '"';
+  }
+  if (!/\sslug\s*=/i.test(tag) && activeItem.slug) {
+    add += ' slug="' + escapeAttr(activeItem.slug) + '"';
+  }
+  if (tagItemId === null) {
+    add += ' item-id="' + escapeAttr(activeItem.id) + '"';
+  }
+  if (!add) {
+    return html;
+  }
+  const fixed = "<page-break" + add + tag.slice("<page-break".length);
+  return (
+    html.slice(0, match.index) + fixed + html.slice(match.index + tag.length)
+  );
 }

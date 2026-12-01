@@ -627,24 +627,16 @@ describe("slide-deck behavior", () => {
 
   it("conveys toggle state with aria-pressed and gates the present control", async () => {
     const element = await deckFixture(NO_PPTX_MANIFEST, "aria");
-    const buttonByIcon = (icon) =>
-      Array.from(
-        element.shadowRoot.querySelectorAll(".bar simple-icon-button-lite"),
-      ).find((button) => button.icon === icon);
-    const innerButton = (lite) => lite.shadowRoot.querySelector("button");
-    // the grid toggle reports its state to assistive technology
-    const modeButton = buttonByIcon("icons:apps");
-    expect(modeButton.hasAttribute("toggles")).to.be.true;
-    expect(innerButton(modeButton).getAttribute("aria-pressed")).to.equal(
-      "false",
-    );
+    const button = (name) => element.shadowRoot.querySelector(`.bar .${name}`);
+    // the views report which one is on screen; each has an icon and words
+    expect(button("view-slide").getAttribute("aria-pressed")).to.equal("true");
+    expect(button("view-grid").getAttribute("aria-pressed")).to.equal("false");
+    expect(button("view-grid").textContent.trim()).to.equal("All slides");
+    expect(button("view-read")).to.not.exist;
     element.toggleMode();
     await element.updateComplete;
-    expect(
-      innerButton(buttonByIcon("icons:view-carousel")).getAttribute(
-        "aria-pressed",
-      ),
-    ).to.equal("true");
+    expect(button("view-grid").getAttribute("aria-pressed")).to.equal("true");
+    expect(button("view-slide").getAttribute("aria-pressed")).to.equal("false");
     // the region is a tab stop only in slide mode, so the grid cards do
     // not double-stop Tab
     const region = element.shadowRoot.querySelector('div[role="region"]');
@@ -657,22 +649,16 @@ describe("slide-deck behavior", () => {
     try {
       element.dispatchEvent(new Event("fullscreenchange"));
       await element.updateComplete;
-      expect(
-        innerButton(buttonByIcon("icons:fullscreen-exit")).getAttribute(
-          "aria-pressed",
-        ),
-      ).to.equal("true");
+      expect(button("present").getAttribute("aria-pressed")).to.equal("true");
+      expect(button("present").textContent.trim()).to.equal("Exit");
       stubFullscreenElement(null);
       element.dispatchEvent(new Event("fullscreenchange"));
       await element.updateComplete;
     } finally {
       delete globalThis.document.fullscreenElement;
     }
-    const presentButton = buttonByIcon("icons:fullscreen");
-    expect(presentButton.hasAttribute("toggles")).to.be.true;
-    expect(innerButton(presentButton).getAttribute("aria-pressed")).to.equal(
-      "false",
-    );
+    expect(button("present").getAttribute("aria-pressed")).to.equal("false");
+    expect(button("present").textContent.trim()).to.equal("Present");
     // when the Fullscreen API is blocked the control disables instead of
     // silently no-op'ing for keyboard users
     const stubFullscreenEnabled = (value) =>
@@ -684,11 +670,11 @@ describe("slide-deck behavior", () => {
       stubFullscreenEnabled(false);
       element.requestUpdate();
       await element.updateComplete;
-      expect(innerButton(presentButton).disabled).to.be.true;
+      expect(button("present").disabled).to.be.true;
       stubFullscreenEnabled(true);
       element.requestUpdate();
       await element.updateComplete;
-      expect(innerButton(presentButton).disabled).to.be.false;
+      expect(button("present").disabled).to.be.false;
     } finally {
       delete globalThis.document.fullscreenEnabled;
     }
@@ -891,14 +877,14 @@ describe("slide-deck behavior", () => {
     const element = await deckFixture(WITH_PPTX_MANIFEST, "dlbtn");
     const icons = () =>
       Array.from(
-        element.shadowRoot.querySelectorAll(".bar simple-icon-button-lite"),
-      ).map((button) => button.icon);
-    // prev, next, link, mode, present plus download
-    expect(icons().length).to.equal(6);
+        element.shadowRoot.querySelectorAll(".bar .ddd-block-action"),
+      ).map((button) => button.querySelector("simple-icon-lite").icon);
+    // prev, next, slides, all slides, present, copy link plus download
+    expect(icons().length).to.equal(7);
     expect(icons().includes("icons:file-download")).to.be.true;
     element.downloadable = false;
     await element.updateComplete;
-    expect(icons().length).to.equal(5);
+    expect(icons().length).to.equal(6);
     expect(icons().includes("icons:file-download")).to.be.false;
   });
 
@@ -965,6 +951,8 @@ describe("slide-deck behavior", () => {
       // learner data is not recorded while editing
       editModeChanged: "haxeditModeChanged",
       activeElementChanged: "haxactiveElementChanged",
+      // narration saves only what was recorded or uploaded
+      preProcessNodeToContent: "haxpreProcessNodeToContent",
     });
     // gizmoRegistration registers the haxProperties locales with i18n-manager
     const registered = [];

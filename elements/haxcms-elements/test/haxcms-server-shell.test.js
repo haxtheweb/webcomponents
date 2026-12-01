@@ -7,6 +7,7 @@ import { expect, html, waitUntil } from "@open-wc/testing";
 import "../lib/core/haxcms-site-builder.js";
 import {
   replaceTagsInPlace,
+  loadInPlaceWhenSeen,
   serverShellTheme,
 } from "../lib/core/haxcms-site-builder.js";
 import { HaxConsent } from "@haxtheweb/utils/lib/hax-consent.js";
@@ -211,6 +212,52 @@ describe("server-rendered theme shells", () => {
 });
 
 describe("keeping the server's page content", () => {
+  it("loadInPlaceWhenSeen leaves elements as painted and loads each tag once when seen", async () => {
+    const host = parse(
+      '<div><x-seen-a size="2"><p>a</p><x-seen-b></x-seen-b></x-seen-a>' +
+        "<x-seen-a></x-seen-a></div>" +
+        "<page-break></page-break><p>plain</p>" +
+        "<template><x-seen-template></x-seen-template></template>",
+    );
+    const loaded = [];
+    try {
+      const before = host.innerHTML;
+      const waiting = loadInPlaceWhenSeen(host, ["page-break"], (tag) => {
+        loaded.push(tag);
+        return Promise.resolve();
+      });
+      expect(waiting).to.equal(3);
+      // nothing in the page changed
+      expect(host.innerHTML).to.equal(before);
+      expect(host.querySelector("replace-tag")).to.equal(null);
+      for (let i = 0; i < 20 && loaded.length < 2; i++) {
+        await nextFrames();
+      }
+      expect(loaded.sort()).to.deep.equal(["x-seen-a", "x-seen-b"]);
+      expect(loadInPlaceWhenSeen(null)).to.equal(0);
+    } finally {
+      host.remove();
+    }
+  });
+  it("loadInPlaceWhenSeen skips tags that are already defined", () => {
+    globalThis.customElements.define(
+      "x-seen-defined",
+      class extends HTMLElement {},
+    );
+    const host = parse("<x-seen-defined></x-seen-defined>");
+    try {
+      const loaded = [];
+      expect(
+        loadInPlaceWhenSeen(host, [], (tag) => {
+          loaded.push(tag);
+          return Promise.resolve();
+        }),
+      ).to.equal(0);
+      expect(loaded).to.deep.equal([]);
+    } finally {
+      host.remove();
+    }
+  });
   it("replaceTagsInPlace turns custom elements into replace-tag, nested ones too", () => {
     const host = parse(
       '<div><x-card size="2"><p>a</p><x-inner></x-inner></x-card></div>' +
@@ -291,7 +338,9 @@ describe("keeping the server's page content", () => {
       expect(kept).to.equal(true);
       expect(theme.querySelector("#lead")).to.equal(lead);
       expect(lead.hasAttribute("onclick")).to.equal(false);
-      expect(theme.querySelector('replace-tag[with="x-widget"]')).to.exist;
+      // kept as painted: loads in place, not swapped for a placeholder
+      expect(theme.querySelector("x-widget")).to.exist;
+      expect(theme.querySelector("replace-tag")).to.equal(null);
       expect(theme.querySelector("form")).to.equal(null);
       expect(theme.querySelector("iframe").hasAttribute("src")).to.equal(false);
       expect(theme.querySelector("hax-consent-gate")).to.exist;

@@ -947,7 +947,7 @@ export class PageBreak extends IntersectionObserverMixin(
         ? this.itemId.trim()
         : "";
     const pagePath = pageAnchorId ? `#${pageAnchorId}` : this.slug;
-    // Ctrl⇧5 opens this menu and Ctrl⇧E edits the page (view mode)
+    // Ctrl⇧0 opens this menu and Ctrl⇧E edits the page (view mode)
     const actionsShortcut = this._shortcut("cms-page-actions");
     const editShortcut = this._shortcut("cms-edit");
     return html`

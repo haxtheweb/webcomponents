@@ -432,22 +432,6 @@ export class Form {
     recordBtn.className = "vmsg-button vmsg-record-button";
     recordBtn.icon = this.hasRecording ? "refresh" : "av:fiber-smart-record";
     recordBtn.innerHTML = `${this.hasRecording ? "Rerecord" : "Record"}`;
-    recordBtn.style.cssText = `
-      border: none;
-      border-radius: var(--ddd-radius-sm, 4px);
-      padding: var(--ddd-spacing-1, 4px) var(--ddd-spacing-2, 8px);
-      margin: var(--ddd-spacing-1, 4px);
-      font-family: var(--ddd-font-navigation, sans-serif);
-      font-size: var(--ddd-font-size-4xs, 10px);
-      background-color: var(--ddd-theme-default-error, #d32f2f);
-      color: white;
-      cursor: pointer;
-      text-align: center;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 0.2s ease;
-    `;
     recordBtn.addEventListener("click", () => this.startRecording());
     recordRow.appendChild(recordBtn);
 
@@ -458,22 +442,6 @@ export class Form {
     stopBtn.style.display = "none";
     stopBtn.icon = "av:stop";
     stopBtn.innerHTML = `Stop`;
-    stopBtn.style.cssText += `
-      border: none;
-      border-radius: var(--ddd-radius-sm, 4px);
-      padding: var(--ddd-spacing-1, 4px) var(--ddd-spacing-2, 8px);
-      margin: var(--ddd-spacing-1, 4px);
-      font-family: var(--ddd-font-navigation, sans-serif);
-      font-size: var(--ddd-font-size-4xs, 10px);
-      background-color: var(--ddd-theme-default-error, #d32f2f);
-      color: white;
-      cursor: pointer;
-      text-align: center;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 0.2s ease;
-    `;
     stopBtn.addEventListener("click", () => this.stopRecording());
     recordRow.appendChild(stopBtn);
 
@@ -484,22 +452,6 @@ export class Form {
     previewBtn.style.display = "none";
     previewBtn.icon = !this.playing ? "av:play-arrow" : "av:pause";
     previewBtn.innerHTML = `${!this.playing ? "Preview" : "Pause"}`;
-    previewBtn.style.cssText += `
-      border: none;
-      border-radius: var(--ddd-radius-sm, 4px);
-      padding: var(--ddd-spacing-1, 4px) var(--ddd-spacing-2, 8px);
-      margin: var(--ddd-spacing-1, 4px);
-      font-family: var(--ddd-font-navigation, sans-serif);
-      font-size: var(--ddd-font-size-4xs, 10px);
-      background-color: var(--ddd-theme-default-keystoneYellow, #ffd100);
-      color: var(--ddd-theme-default-coalyGray, #444);
-      cursor: pointer;
-      text-align: center;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 0.2s ease;
-    `;
     previewBtn.addEventListener("click", () => {
       this.playing = !this.playing;
       if (audio.paused) {
@@ -521,23 +473,7 @@ export class Form {
     saveBtn.className = "vmsg-button vmsg-save-button";
     saveBtn.icon = "icons:save";
     saveBtn.innerHTML = `Save`;
-    saveBtn.style.cssText = `
-      border: none;
-      border-radius: var(--ddd-radius-sm, 4px);
-      padding: var(--ddd-spacing-1, 4px) var(--ddd-spacing-2, 8px);
-      margin: var(--ddd-spacing-1, 4px);
-      font-family: var(--ddd-font-navigation, sans-serif);
-      font-size: var(--ddd-font-size-4xs, 10px);
-      background-color: var(--ddd-theme-default-success, #4caf50);
-      color: white;
-      cursor: pointer;
-      text-align: center;
-      display: none;
-      align-items: center;
-      height: 40px;
-      justify-content: center;
-      transition: background-color 0.2s ease;
-    `;
+    saveBtn.style.display = "none";
     saveBtn.addEventListener("click", () => this.close(this.recorder.blob));
     recordRow.appendChild(saveBtn);
     // trigger an event on our target instance that says we are ready

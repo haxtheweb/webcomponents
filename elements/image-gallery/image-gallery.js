@@ -144,6 +144,13 @@ export class ImageGallery extends I18NMixin(DDD) {
           outline-offset: var(--ddd-spacing-1);
         }
 
+        /* the image being edited in HAX: its block bar sits on this */
+        [data-hax-child-active] {
+          outline: var(--ddd-border-md);
+          outline-color: var(--ddd-theme-primary);
+          outline-offset: var(--ddd-spacing-1);
+        }
+
         /* Masonry mode */
         .masonry-layout {
           column-count: 3;
@@ -504,6 +511,7 @@ export class ImageGallery extends I18NMixin(DDD) {
         ${this.images.map(
           (image, index) => html`
             <button
+              data-index="${index}"
               class="grid-item ${
                 image.element === this._newImageElement ? "new-image" : ""
               } ${image.uploading ? "uploading" : ""} ${this._frameClass(
@@ -534,6 +542,7 @@ export class ImageGallery extends I18NMixin(DDD) {
         ${this.images.map(
           (image, index) => html`
             <button
+              data-index="${index}"
               class="masonry-item ${
                 image.element === this._newImageElement ? "new-image" : ""
               } ${image.uploading ? "uploading" : ""} ${this._frameClass(
@@ -585,6 +594,7 @@ export class ImageGallery extends I18NMixin(DDD) {
                     ></simple-icon-button-lite>
                   </div>
                   <img
+                    class="gallery-main-image"
                     src="${activeImage.src}"
                     alt="${activeImage.alt}"
                     @dblclick="${() => this._handleDblClick(this.activeIndex)}"
@@ -606,6 +616,7 @@ export class ImageGallery extends I18NMixin(DDD) {
           ${this.images.map(
             (image, index) => html`
               <button
+                data-index="${index}"
                 class="gallery-thumbnail ${
                   index === this.activeIndex ? "active" : ""
                 } ${
@@ -892,7 +903,38 @@ export class ImageGallery extends I18NMixin(DDD) {
       editModeChanged: "haxeditModeChanged",
       activeElementChanged: "haxactiveElementChanged",
       preProcessNodeToContent: "haxpreProcessNodeToContent",
+      childContextTarget: "haxchildContextTarget",
     };
+  }
+
+  /**
+   * HAX asks what to put the block bar on when one of this gallery's
+   * images is the active block: the images are drawn as tiles here and the
+   * media-image children stay hidden, so the bar and its operations (delete
+   * one image, move it, duplicate it) sit on that image's tile. In edit
+   * mode the children show themselves. Called with null when the image
+   * stops being active.
+   * @param {HTMLElement|null} child
+   * @returns {HTMLElement|null}
+   */
+  haxchildContextTarget(child) {
+    const root = this.shadowRoot;
+    if (!root) return null;
+    root
+      .querySelectorAll("[data-hax-child-active]")
+      .forEach((el) => el.removeAttribute("data-hax-child-active"));
+    if (!child || this.edit) return null;
+    const index = this.images.findIndex((image) => image.element === child);
+    if (index === -1) return null;
+    let target = null;
+    if (this.mode === "gallery" && index === this.activeIndex) {
+      target = root.querySelector(".gallery-main-image");
+    }
+    if (!target) {
+      target = root.querySelector(`[data-index="${index}"]`);
+    }
+    if (target) target.setAttribute("data-hax-child-active", "");
+    return target;
   }
 
   haxeditModeChanged(value) {

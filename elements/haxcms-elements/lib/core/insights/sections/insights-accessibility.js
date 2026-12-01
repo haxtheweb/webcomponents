@@ -415,7 +415,7 @@ class InsightsAccessibility extends I18NMixin(LitElement) {
       if (edited && this.spec) {
         const st = altStatus(
           alt,
-          { inLink: row.inLink, file: row.file },
+          { inLink: row.inLink, file: row.file, decorative: row.decorative },
           this.spec,
         );
         status = st.status;
@@ -447,7 +447,11 @@ class InsightsAccessibility extends I18NMixin(LitElement) {
           ? { status: item.row.status, text: item.row.reasonText }
           : altStatus(
               value,
-              { inLink: item.row.inLink, file: item.row.file },
+              {
+                inLink: item.row.inLink,
+                file: item.row.file,
+                decorative: item.row.decorative,
+              },
               this.spec,
             );
       if (next.status !== item.status) {
@@ -812,7 +816,7 @@ class InsightsAccessibility extends I18NMixin(LitElement) {
         if (this.spec) {
           const st = altStatus(
             value,
-            { inLink: row.inLink, file: row.file },
+            { inLink: row.inLink, file: row.file, decorative: row.decorative },
             this.spec,
           );
           row.status = st.status;

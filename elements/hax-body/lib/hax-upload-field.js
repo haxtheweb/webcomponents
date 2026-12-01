@@ -80,7 +80,7 @@ class HaxUploadField extends winEventsElement(I18NMixin(SimpleFieldsUpload)) {
       fileUploadsMustHaveAFileExtension:
         "File uploads must have a file extension",
       uploads: "uploads",
-      dropMediaHereOr: "Drop media here or",
+      dropMediaHereOr: "Drop media here or choose:",
       selectMedia: "Select media",
       upload: "Upload",
       takePhoto: "Take photo",
@@ -436,6 +436,15 @@ class HaxUploadField extends winEventsElement(I18NMixin(SimpleFieldsUpload)) {
           grid-row: 1;
           min-inline-size: 0;
         }
+        /* while recording or taking a photo, cancel sits on its own row
+           above the recorder rather than over the source buttons (it was
+           absolutely placed on top of the microphone button) */
+        :host([compact]) #fileupload > #cancel {
+          position: static;
+          grid-column: 1 / -1;
+          justify-self: end;
+          opacity: 1;
+        }
         :host([compact]) #fileupload > #upload {
           grid-column: 2;
           grid-row: 1;
@@ -509,8 +518,22 @@ class HaxUploadField extends winEventsElement(I18NMixin(SimpleFieldsUpload)) {
         :host([compact]) #url::part(option-inner) {
           display: flex;
           flex: 1 1 auto;
+          align-self: stretch;
           align-items: center;
           min-inline-size: 0;
+        }
+        /* the input fills the box, so a tap anywhere in the URL box lands
+           on it (WCAG 2.5.8): before, only a 21px strip in the middle did */
+        :host([compact]) #url::part(option-input) {
+          align-self: stretch;
+          box-sizing: border-box;
+          min-block-size: calc(
+            var(
+                --hax-upload-field-control-height,
+                var(--ddd-textfield-height-sm, 40px)
+              ) -
+              2px
+          );
         }
         :host([compact]) #url::part(option-input) {
           flex: 1 1 auto;
@@ -557,31 +580,15 @@ class HaxUploadField extends winEventsElement(I18NMixin(SimpleFieldsUpload)) {
     return headers;
   }
   /**
-   * Detect the local HAXcms site file store. Both the nodejs and PHP backends
-   * build this connection via siteConnectionJSON with details.author
-   * "HAXCMS" / details.title "Local files" and an add.endPoint of
-   * x/api/v1/files. External app-store providers (YouTube, Unsplash, etc.)
-   * only expose browse operations, so they never reach the upload path; any
-   * custom provider with its own add operation is treated as external.
+   * Detect the local HAXcms site file store: the app store entry both
+   * backends build with details.siteFiles (HAXStore.isSiteFilesApp, which
+   * also accepts the author / title older backends sent). External
+   * providers (YouTube, Unsplash, etc.) only expose browse operations, so
+   * they never reach the upload path; any custom provider with its own add
+   * operation is treated as external.
    */
   _isLocalHaxcmsStore(app) {
-    if (!app || typeof app !== "object") {
-      return false;
-    }
-    const details =
-      app.details && typeof app.details === "object" ? app.details : null;
-    if (details) {
-      const author = String(details.author || "")
-        .trim()
-        .toLowerCase();
-      const title = String(details.title || "")
-        .trim()
-        .toLowerCase();
-      if (author === "haxcms" || title === "local files") {
-        return true;
-      }
-    }
-    return false;
+    return HAXStore.isSiteFilesApp(app);
   }
   /**
    * Resolve the active node id for v1 file uploads. Prefers the dedicated
@@ -1094,7 +1101,7 @@ class HaxUploadField extends winEventsElement(I18NMixin(SimpleFieldsUpload)) {
   get sources() {
     return html` <simple-toolbar-button
         ?disabled="${this.disabled}"
-        label="${this.t.selectMedia}.."
+        label="${this.t.selectMedia}…"
         icon="hax:multimedia"
         @click="${this._clickMediaButton}"
         part="merlin"

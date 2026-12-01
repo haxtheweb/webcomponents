@@ -3,7 +3,7 @@
 <!-- GENERATED FILE: do not edit by hand. Run `yarn run elements-readme` -->
 <!-- Descriptions come from each element's package.json; edit them there. -->
 
-Every element in this monorepo (256 packages). Browse them live with `yarn gallery`, or open an element's folder for its own README.
+Every element in this monorepo (257 packages). Browse them live with `yarn gallery`, or open an element's folder for its own README.
 
 | Element | Description | Package | Demo |
 | --- | --- | --- | --- |
@@ -172,6 +172,7 @@ Every element in this monorepo (256 packages). Browse them live with `yarn galle
 | [person-testimonial](./person-testimonial/) | Quote / testimonial card with a person's photo, name and title | `@haxtheweb/person-testimonial` | [demo](./person-testimonial/demo/) |
 | [place-holder](./place-holder/) | Drop target placeholder for media that has not been added yet | `@haxtheweb/place-holder` | [demo](./place-holder/demo/) |
 | [play-list](./play-list/) | scrollable component that accepts lightDom or data driven lists and generates a content player | `@haxtheweb/play-list` | [demo](./play-list/demo/) |
+| [pocket-theme](./pocket-theme/) | Phone-first app theme for HAXcms: bottom navigation, swipeable sections, numbered stops and one playlist of every audio file on the site | `@haxtheweb/pocket-theme` | [demo](./pocket-theme/demo/) |
 | [polaris-theme](./polaris-theme/) | A polaris PSU based branding styled theme | `@haxtheweb/polaris-theme` | [demo](./polaris-theme/demo/) |
 | [portal-launcher](./portal-launcher/) | silly thing to play with portal tag and progressive enhancement | `@haxtheweb/portal-launcher` | [demo](./portal-launcher/demo/) |
 | [post-card](./post-card/) | sending you mail from afar, or the browser. | `@haxtheweb/post-card` | [demo](./post-card/demo/) |

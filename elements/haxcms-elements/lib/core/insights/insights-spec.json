@@ -70,6 +70,7 @@
         "figure"
       ],
       "mentionWords": ["image", "picture", "photo", "graphic"],
+      "decorativeAttribute": "data-decorative-image",
       "equationPattern": "\\b(equation|formula)s?\\b"
     },
     "imageTags": [

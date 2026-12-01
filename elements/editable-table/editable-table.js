@@ -2,7 +2,7 @@
  * Copyright 2018 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
  */
-import { html, css, nothing } from "lit";
+import { html, css, nothing, isServer } from "lit";
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
 import { SchemaBehaviors } from "@haxtheweb/schema-behaviors/schema-behaviors.js";
 import { editBehaviors } from "./lib/editable-table-behaviors.js";
@@ -114,39 +114,48 @@ class EditableTable extends editBehaviors(SchemaBehaviors(DDD)) {
       >
         <slot></slot>
       </editable-table-display>
-      <editable-table-edit
-        ?bordered="${this.bordered}"
-        caption="${this.caption}"
-        @change="${this._handleSync}"
-        @cell-changed="${this._handleCellChanged}"
-        .config="${this.config}"
-        ?column-header="${this.columnHeader}"
-        ?column-striped="${this.columnStriped}"
-        ?copyable="${this.copyable}"
-        ?condensed="${this.condensed}"
-        .data="${this.data}"
-        ?disabled="${this.disabled}"
-        ?hidden="${!this.editMode || this.hidden}"
-        ?downloadable="${this.downloadable}"
-        ?filter="${this.filter}"
-        ?footer="${this.footer}"
-        ?hide-bordered="${this.hideBordered}"
-        ?hide-condensed="${this.hideCondensed}"
-        ?hide-copyable="${this.hideCopyable}"
-        ?hide-downloadable="${this.hideDownloadable}"
-        ?hide-filter="${this.hideFilter}"
-        ?hide-responsive="${this.hideResponsive}"
-        ?hide-printable="${this.hidePrintable}"
-        ?hide-sort="${this.hideSort}"
-        ?hide-striped="${this.hideStriped}"
-        ?numeric-styles="${this.numericStyles}"
-        ?printable="${this.printable}"
-        ?responsive="${this.responsive}"
-        ?row-header="${this.rowHeader}"
-        ?sort="${this.sort}"
-        ?striped="${this.striped}"
-      >
-      </editable-table-edit>
+      ${
+        // drawn by a server, only the table shows: the editor (toolbars,
+        // menus, row and column controls) is hidden until editing and was
+        // most of the drawn page; the browser draws it as before
+        isServer && !this.editMode
+          ? nothing
+          : html`
+              <editable-table-edit
+                ?bordered="${this.bordered}"
+                caption="${this.caption}"
+                @change="${this._handleSync}"
+                @cell-changed="${this._handleCellChanged}"
+                .config="${this.config}"
+                ?column-header="${this.columnHeader}"
+                ?column-striped="${this.columnStriped}"
+                ?copyable="${this.copyable}"
+                ?condensed="${this.condensed}"
+                .data="${this.data}"
+                ?disabled="${this.disabled}"
+                ?hidden="${!this.editMode || this.hidden}"
+                ?downloadable="${this.downloadable}"
+                ?filter="${this.filter}"
+                ?footer="${this.footer}"
+                ?hide-bordered="${this.hideBordered}"
+                ?hide-condensed="${this.hideCondensed}"
+                ?hide-copyable="${this.hideCopyable}"
+                ?hide-downloadable="${this.hideDownloadable}"
+                ?hide-filter="${this.hideFilter}"
+                ?hide-responsive="${this.hideResponsive}"
+                ?hide-printable="${this.hidePrintable}"
+                ?hide-sort="${this.hideSort}"
+                ?hide-striped="${this.hideStriped}"
+                ?numeric-styles="${this.numericStyles}"
+                ?printable="${this.printable}"
+                ?responsive="${this.responsive}"
+                ?row-header="${this.rowHeader}"
+                ?sort="${this.sort}"
+                ?striped="${this.striped}"
+              >
+              </editable-table-edit>
+            `
+      }
     `;
   }
 

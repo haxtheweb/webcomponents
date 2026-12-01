@@ -102,6 +102,11 @@ class HaxPlateContext extends I18NMixin(HaxContextBehaviors(LitElement)) {
       outdent: "Outdent",
       listsOnly: "Lists only",
       notInLayout: "Not inside a layout",
+      makeImageGallery: "Make image gallery",
+      splitImageGallery: "Split into images",
+      imagesOnly: "Images only",
+      galleriesOnly: "Galleries only",
+      inAGallery: "In a gallery",
       moveToColumn: "Move to column",
       dragHint: "Drag, or use the up and down arrow keys",
       confirmHint: "Click again to remove, Escape to keep",
@@ -253,7 +258,10 @@ class HaxPlateContext extends I18NMixin(HaxContextBehaviors(LitElement)) {
           color: var(--hax-ui-danger);
           overflow: hidden;
         }
-        #remove:hover:not(:disabled) {
+        /* the soft tint is for the resting Delete only: Confirm delete keeps
+           its solid fill on hover, or its white label lands on a near-white
+           tint in light mode */
+        #remove:not([data-confirm]):hover:not(:disabled) {
           background-color: var(--hax-ui-danger-soft);
         }
         #remove:disabled {
@@ -269,8 +277,14 @@ class HaxPlateContext extends I18NMixin(HaxContextBehaviors(LitElement)) {
           font-weight: 700;
           letter-spacing: 0.01em;
         }
-        #remove[data-confirm]:hover {
-          filter: brightness(1.08);
+        /* hover deepens the fill rather than lightening it, so the white
+           label only gains contrast in both color schemes */
+        #remove[data-confirm]:hover:not(:disabled) {
+          background-color: color-mix(
+            in srgb,
+            var(--hax-ui-danger) 82%,
+            var(--ddd-theme-default-potentialMidnight, #000321)
+          );
         }
         #more simple-icon-lite {
           transition: transform 200ms var(--hax-ui-easing-move, ease);
@@ -1243,6 +1257,8 @@ class HaxPlateContext extends I18NMixin(HaxContextBehaviors(LitElement)) {
           : nothing
       }
       <div class="sep"></div>
+      ${this._galleryMenuItems()}
+      <div class="sep"></div>
       ${this._mi(
         "editor:format-indent-increase",
         this.t.indent,
@@ -1256,6 +1272,40 @@ class HaxPlateContext extends I18NMixin(HaxContextBehaviors(LitElement)) {
         { disabled: isList ? false : this.t.listsOnly },
       )}
     `;
+  }
+  /**
+   * Make image gallery wraps the active image in a new gallery (drop or
+   * drag more images onto it); Split into images puts a gallery's images
+   * back on the page, from the gallery or from one of its images
+   */
+  _galleryMenuItems() {
+    const node = this.activeNode;
+    const tag = node ? node.tagName : "";
+    const inGallery =
+      !!node &&
+      !!node.parentNode &&
+      node.parentNode.tagName === "IMAGE-GALLERY";
+    const isGallery = tag === "IMAGE-GALLERY";
+    const isImage = !!node && !isGallery && HAXStore._isImageElement(node);
+    return html`${this._mi(
+      "image:photo-library",
+      this.t.makeImageGallery,
+      (e) => this._fire(e.currentTarget, "hax-make-gallery"),
+      {
+        disabled:
+          isImage && !inGallery
+            ? !this._allows("image-gallery")
+            : isGallery || inGallery
+              ? this.t.inAGallery
+              : this.t.imagesOnly,
+      },
+    )}
+    ${this._mi(
+      "hax:view-gallery",
+      this.t.splitImageGallery,
+      (e) => this._fire(e.currentTarget, "hax-split-gallery"),
+      { disabled: isGallery || inGallery ? false : this.t.galleriesOnly },
+    )}`;
   }
   _nameLayout(text) {
     const el = this.shadowRoot.querySelector(".lname");

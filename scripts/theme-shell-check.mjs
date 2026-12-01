@@ -36,6 +36,7 @@
  *   yarn test:theme-shells --json <file>         write every measurement to a file
  *   yarn test:theme-shells --update-baseline     write the measured themes into the baseline
  *   yarn test:theme-shells --cpu-slowdown 6      load each page with the CPU slowed this many times
+ *   yarn test:theme-shells --widths 1280,412,1440 load each page at these widths
  *   yarn test:theme-shells --report-only         list regressions as warnings and exit 0
  *
  * Speed matters: on a fast machine a theme's code can take over before the
@@ -64,7 +65,22 @@ const THEMES_REL = "elements/haxcms-elements/lib/themes.json";
 export const TOLERANCE = 0.05;
 // and never counts below this (a shift under 0.1 is "good" CLS)
 export const FLOOR = 0.1;
-const WIDTHS = [1280, 412];
+const DEFAULT_WIDTHS = [1280, 412];
+let WIDTHS = DEFAULT_WIDTHS;
+
+/**
+ * Widths to load each page at, from "1440,412": each a whole number from
+ * 320 to 3840; the default widths when none is.
+ * @param {string|null|undefined} value
+ * @returns {number[]}
+ */
+export function pageWidths(value) {
+  const picked = String(value || "")
+    .split(",")
+    .map((w) => Number(w.trim()))
+    .filter((w) => Number.isInteger(w) && w >= 320 && w <= 3840);
+  return picked.length ? [...new Set(picked)] : DEFAULT_WIDTHS;
+}
 const PAGES = [
   { name: "home", path: "" },
   { name: "nested", path: "what-happens-when-you-load-a-page/" },
@@ -556,6 +572,7 @@ async function main() {
     return 1;
   }
   const port = Number(option("--port") || 8190);
+  WIDTHS = pageWidths(option("--widths") || process.env.THEME_SHELLS_WIDTHS);
   slowdown = cpuSlowdown(
     option("--cpu-slowdown") || process.env.THEME_SHELLS_CPU_SLOWDOWN,
   );

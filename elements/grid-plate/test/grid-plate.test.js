@@ -678,3 +678,15 @@ describe("GridPlate responsive width across moves", () => {
     expect(cols[0].offsetTop).to.equal(cols[1].offsetTop);
   });
 });
+
+describe("grid-plate drawn by a server", () => {
+  it("gives each column its width at every size for the container queries", async () => {
+    const el = await fixture(html`<grid-plate layout="1-1"></grid-plate>`);
+    const style = el._ssrColumnWidths(0);
+    expect(style).to.contain("--grid-plate-ssr-xs:100%;");
+    expect(style).to.contain("--grid-plate-ssr-md:50%;");
+    expect(style).to.contain("--grid-plate-ssr-xl:50%;");
+    // a column the layout doesn't use has no widths
+    expect(el._ssrColumnWidths(5)).to.equal("");
+  });
+});

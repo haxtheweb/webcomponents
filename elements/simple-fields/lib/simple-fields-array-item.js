@@ -247,6 +247,12 @@ class SimpleFieldsArrayItem extends I18NMixin(
       `,
     ];
   }
+  /** fixed by this item or by the array it sits in */
+  get _fixed() {
+    return Boolean(
+      this.fixedLength || (this.parentNode && this.parentNode.fixedLength),
+    );
+  }
   render() {
     return html`
       <div id="dropzone"></div>
@@ -256,7 +262,7 @@ class SimpleFieldsArrayItem extends I18NMixin(
         icon="icons:reorder"
         label="${this.t.reorderThisItem}"
         ?disabled="${this.disabled}"
-        ?hidden="${this.__dropAccepts || this.__dragging || this.hideReorder}"
+        ?hidden="${this.__dropAccepts || this.__dragging || this.hideReorder || this._fixed}"
         part="drag"
         tooltip-direction="right"
         @mousedown="${(_e) => (this.draggable = "true")}"
@@ -309,7 +315,7 @@ class SimpleFieldsArrayItem extends I18NMixin(
           <div id="copy-delete">
             <simple-toolbar-button
               id="copy"
-              ?hidden="${this.hideDuplicate}"
+              ?hidden="${this.hideDuplicate || this._fixed}"
               controls="${(this.parentNode || {}).id}"
               icon="content-copy"
               label="${this.t.copyThisItem}"
@@ -322,6 +328,7 @@ class SimpleFieldsArrayItem extends I18NMixin(
             <simple-toolbar-button
               id="confirm-remove"
               class="danger"
+              ?hidden="${this._fixed}"
               tooltip-direction="left"
               align-horizontal="left"
               controls="${this.id}"
@@ -360,6 +367,12 @@ class SimpleFieldsArrayItem extends I18NMixin(
         type: Boolean,
         reflect: true,
         attribute: "hide-duplicate",
+      },
+      /** set by a fixed-length array: no remove, copy or reorder */
+      fixedLength: {
+        type: Boolean,
+        reflect: true,
+        attribute: "fixed-length",
       },
       /**
        * is disabled?
@@ -414,6 +427,7 @@ class SimpleFieldsArrayItem extends I18NMixin(
     super();
     this.hideReorder = false;
     this.hideDuplicate = false;
+    this.fixedLength = false;
     this.disabled = false;
     // eslint-disable-next-line wc/no-constructor-attributes -- Lit reactive property default; attribute reflection is deferred to the update cycle
     this.draggable = "truest";

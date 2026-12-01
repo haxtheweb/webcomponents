@@ -35,6 +35,21 @@ import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
  * @class SimpleFieldsUpload
  * @extends {SimpleFieldsFieldsetBehaviors(LitElement)}
  */
+/**
+ * A recording's file name: when it was made, to the second, so a list of
+ * uploads reads in order (voice-recording-2026-11-30-204512.mp3)
+ * @param {Date} date when the recording was saved
+ * @returns {string}
+ */
+export function voiceRecordingName(date) {
+  const two = (n) => String(n).padStart(2, "0");
+  return `voice-recording-${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(
+    date.getDate(),
+  )}-${two(date.getHours())}${two(date.getMinutes())}${two(
+    date.getSeconds(),
+  )}.mp3`;
+}
+
 class SimpleFieldsUpload extends I18NMixin(
   SimpleFieldsFieldsetBehaviors(LitElement),
 ) {
@@ -227,33 +242,6 @@ class SimpleFieldsUpload extends I18NMixin(
           margin: 0 auto;
         }
 
-        /** voice stuff which is in lite dom below */
-        .vmsg-button {
-          border: var(--ddd-border-size-sm) solid
-            var(--ddd-theme-default-limestoneGray, #ccc);
-          border-radius: var(--ddd-radius-sm, 4px);
-          padding: var(--ddd-spacing-1, 4px) var(--ddd-spacing-2, 8px);
-          margin: 0 var(--ddd-spacing-1, 4px);
-          font-family: var(--ddd-font-navigation, sans-serif);
-          font-size: var(--ddd-font-size-6xs);
-          min-width: 60px;
-          text-align: center;
-          cursor: pointer;
-        }
-        .vmsg-button.vmsg-record-button,
-        .vmsg-button.vmsg-stop-button {
-          background-color: var(--ddd-theme-default-error, #d32f2f);
-          color: white;
-        }
-        .vmsg-button.vmsg-save-button {
-          background-color: var(--ddd-theme-default-success, #4caf50);
-          color: white;
-        }
-        .vmsg-timer {
-          padding: var(--ddd-spacing-1, 4px);
-          font-family: var(--ddd-font-navigation, sans-serif);
-          font-size: var(--ddd-font-size-3xs, 11px);
-        }
         #add-hidden {
           display: none;
         }
@@ -286,7 +274,7 @@ class SimpleFieldsUpload extends I18NMixin(
     this.t = this.t || {};
     this.t = {
       ...this.t,
-      dropMediaHereOr: "drop media here or",
+      dropMediaHereOr: "drop media here or choose:",
       upload: "Upload",
       takePhoto: "Take photo",
       recordAudio: "Record audio",
@@ -410,7 +398,7 @@ class SimpleFieldsUpload extends I18NMixin(
       <simple-toolbar-button
         id="browse"
         ?disabled="${this.disabled}"
-        label="${this.t.upload}.."
+        label="${this.t.upload}…"
         icon="icons:file-upload"
         @click="${this._handleBrowse}"
         part="browse"
@@ -419,7 +407,7 @@ class SimpleFieldsUpload extends I18NMixin(
       <simple-toolbar-button
         icon="image:camera-alt"
         ?disabled="${this.disabled}"
-        label="${this.t.takePhoto}.."
+        label="${this.t.takePhoto}…"
         @mousedown="${(e) => e.preventDefault()}"
         @focus="${(e) => e.preventDefault()}"
         @click="${this._handleCameraOption}"
@@ -430,7 +418,7 @@ class SimpleFieldsUpload extends I18NMixin(
       <simple-toolbar-button
         icon="hardware:keyboard-voice"
         ?disabled="${this.disabled}"
-        label="${this.t.recordAudio}.."
+        label="${this.t.recordAudio}…"
         @mousedown="${(e) => e.preventDefault()}"
         @focus="${(e) => e.preventDefault()}"
         @click="${this._handleAudioOption}"
@@ -441,7 +429,7 @@ class SimpleFieldsUpload extends I18NMixin(
       <simple-toolbar-button
         icon="hardware:desktop-windows"
         ?disabled="${this.disabled}"
-        label="${this.t.recordScreen}.."
+        label="${this.t.recordScreen}…"
         @mousedown="${(e) => e.preventDefault()}"
         @focus="${(e) => e.preventDefault()}"
         @click="${this._handleScreenOption}"
@@ -480,7 +468,7 @@ class SimpleFieldsUpload extends I18NMixin(
             slot="add-button"
             part="add-button"
           >
-            ${this.t.upload}..
+            ${this.t.upload}…
           </button>
           <div
             part="browse-area"
@@ -827,10 +815,7 @@ class SimpleFieldsUpload extends I18NMixin(
    * We got a new photo
    */
   __newAudioShowedUp(e) {
-    let file = new File(
-      [e.detail.value],
-      "voice-recording-" + e.timeStamp + ".mp3",
-    );
+    let file = new File([e.detail.value], voiceRecordingName(new Date()));
     this.shadowRoot.querySelector("#fileupload").addFile(file);
     this.shadowRoot.querySelector("#fileupload").uploadFiles();
     // the recorder is gone, so show the upload options again; left on

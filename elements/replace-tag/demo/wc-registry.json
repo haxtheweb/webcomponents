@@ -469,6 +469,8 @@
   "place-holder": "@haxtheweb/place-holder/place-holder.js",
   "play-list-slide": "@haxtheweb/play-list/lib/play-list-slide.js",
   "play-list": "@haxtheweb/play-list/play-list.js",
+  "pocket-sheet": "@haxtheweb/pocket-theme/lib/pocket-sheet.js",
+  "pocket-theme": "@haxtheweb/pocket-theme/pocket-theme.js",
   "polaris-cta": "@haxtheweb/polaris-theme/lib/polaris-cta.js",
   "polaris-flex-sidebar": "@haxtheweb/polaris-theme/lib/polaris-flex-sidebar.js",
   "polaris-flex-theme": "@haxtheweb/polaris-theme/lib/polaris-flex-theme.js",

@@ -32,6 +32,11 @@ import "./ui/hax-confirm-dialog.js";
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
 import { HaxUiAdminIcons } from "@haxtheweb/d-d-d/lib/HaxUiAdminIcons.js";
 import {
+  DDDIndicatorStyles,
+  renderDDDIndicator,
+} from "@haxtheweb/d-d-d/lib/DDDIndicator.js";
+import { DDDMotionIconStyles } from "@haxtheweb/d-d-d/lib/DDDMotion.js";
+import {
   HaxUiAdminTokens,
   HaxUiDarkChromeDeclarations,
   HAX_UI_DARK_CHROME,
@@ -42,6 +47,14 @@ import { MicroFrontendRegistry } from "@haxtheweb/micro-frontend-registry/micro-
 import { enableServices } from "@haxtheweb/micro-frontend-registry/lib/microServices.js";
 import { UserScaffoldInstance } from "@haxtheweb/user-scaffold/user-scaffold.js";
 import { HAXCMSKeyboardShortcutsInstance } from "./utils/HAXCMSKeyboardShortcuts.js";
+import {
+  loadAuditRules,
+  auditPage,
+  findingNode,
+  imageAltVerdict,
+  decorativeAttribute,
+  mediaTitleField,
+} from "./utils/haxcms-page-audit.js";
 import {
   KEYBOARD_SHORTCUTS_HIDDEN_MEDIA,
   labelWithShortcut,
@@ -123,6 +136,29 @@ Object.keys(ADMIN_ROUTE_QUERY_PATHS).forEach((routePath) => {
 const ADMIN_ROUTE_PATHS = new Set(Object.keys(ADMIN_ROUTE_QUERY_PATHS));
 
 // localStorage key for developer mode (the goggles), kept per browser
+// Ctrl+Shift chords. A chord means one thing: edit-mode chords (the tray
+// panels) and view-mode chords (top bar menus) never share a key, so muscle
+// memory from one mode does nothing surprising in the other
+// (haxtheweb/issues#3435). Labels and bindings both read from here.
+//   both: 1 User menu, 8 Preview
+//   edit: 2 Source, 3 Structure, 4 Blocks, 5 Configure, S Save, / Cancel,
+//         ' text / tray
+//   view: E Edit, 6 Site outline actions, 7 Site Settings, 9 Add page,
+//         0 Page actions
+export const CMS_CHORDS = {
+  userMenu: "1",
+  preview: "8",
+  viewSource: "2",
+  pageStructure: "3",
+  blocks: "4",
+  configure: "5",
+  outlineActions: "6",
+  siteSettings: "7",
+  addPage: "9",
+  pageActions: "0",
+};
+const chord = (name) => "Ctrl⇧" + CMS_CHORDS[name];
+
 const DEVELOPER_MODE_KEY = "haxcms-developer-mode";
 // the lens the goggles remember (ui/haxcms-goggles.js); forgotten with developer mode
 const GOGGLES_LENS_KEY = "haxcms-goggles-lens";
@@ -142,6 +178,8 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     return [
       super.styles,
       ...HaxUiAdminTokens,
+      ...DDDIndicatorStyles,
+      DDDMotionIconStyles,
       css`
         :host *:not(:defined) {
           display: none;
@@ -378,6 +416,9 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
           /* Coaly gray in both schemes so the bar stands apart from light
              pages and from Potential midnight, the usual dark page ground */
           --bg-color: var(--ddd-theme-default-coalyGray);
+          /* indicator badges on the bar cut out of their icons in its
+             colour (DDDIndicator.js) */
+          --ddd-indicator-ring: var(--ddd-theme-default-coalyGray);
           /* the bar and everything in it (menus, Merlin, the edit tools) is
              HAX UI dark whatever theme the page or the HAX UI uses, so
              nothing on it flips between light and dark */
@@ -691,13 +732,15 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
         }
         .site-menu::part(menuToggle),
         #user-menu::part(menuToggle),
-        #previewmenu::part(menuToggle) {
+        #previewmenu::part(menuToggle),
+        #auditmenu::part(menuToggle) {
           display: flex;
           align-items: center;
         }
         /* the device menu's toggle sits on the bar's line like the house:
            its button centered in the 64px bar, level with Preview */
-        #previewmenu {
+        #previewmenu,
+        #auditmenu {
           height: var(--top-bar-height, 64px);
         }
         .site-menu[hidden] {
@@ -756,6 +799,87 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
           border-bottom: var(--hax-ui-focus-width) solid
             var(--hax-ui-accent-strong);
         }
+        /* page check: the page icon with a DDD indicator in its top
+           right corner (approved mockup, haxtheweb/issues#3437). The
+           status shows by default; hover, keyboard focus and the open
+           menu show the count instead. */
+        .audit-button {
+          position: relative;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: var(--ddd-control-height-sm, 40px);
+          height: var(--ddd-control-height-sm, 40px);
+          margin: 0;
+          padding: 0;
+          border: none;
+          border-radius: var(--hax-ui-radius-lg);
+          background: transparent;
+          color: var(--hax-ui-on-titlebar);
+          cursor: pointer;
+          transition: background-color var(--hax-ui-duration)
+            var(--hax-ui-easing);
+          --simple-icon-width: 24px;
+          --simple-icon-height: 24px;
+        }
+        .audit-button:hover {
+          background-color: var(--hax-ui-hover);
+        }
+        .audit-button[aria-expanded="true"] {
+          background-color: color-mix(
+            in srgb,
+            var(--hax-ui-on-titlebar) 16%,
+            transparent
+          );
+        }
+        .audit-button:focus-visible {
+          outline: var(--hax-ui-focus-width) solid var(--hax-ui-focus);
+          outline-offset: 2px;
+        }
+        /* one dark line under the icon: the counts in words */
+        #auditmenu simple-tooltip {
+          --simple-tooltip-background: var(
+            --ddd-theme-default-potentialMidnight
+          );
+          --simple-tooltip-text-color: var(--ddd-theme-default-white);
+          --simple-tooltip-opacity: 1;
+          --simple-tooltip-font-size: var(--hax-ui-admin-font-size-xs);
+          --simple-tooltip-padding: var(--hax-ui-gap, 4px)
+            var(--hax-ui-gap-md, 8px);
+          --simple-tooltip-border-radius: var(--hax-ui-radius);
+          --simple-tooltip-width: max-content;
+          font-family: var(--hax-ui-admin-font-family);
+          white-space: nowrap;
+          /* an edge so it holds on a dark page as well as a light one */
+          outline: 1px solid var(--hax-ui-line-strong);
+          border-radius: var(--hax-ui-radius);
+        }
+        .audit-button .audit-count {
+          display: none;
+        }
+        .audit-button:is(:hover, :focus-visible, [aria-expanded="true"])
+          .audit-count {
+          display: inline-block;
+        }
+        .audit-button[data-has-count]:is(
+            :hover,
+            :focus-visible,
+            [aria-expanded="true"]
+          )
+          .audit-status {
+          display: none;
+        }
+        .audit-summary {
+          padding: var(--hax-ui-gap-md, 8px) var(--hax-ui-gap-lg, 12px);
+          font-size: var(--hax-ui-admin-font-size);
+          color: var(--hax-ui-text);
+        }
+        app-hax-user-menu-button.audit-finding[data-status="fix"] {
+          --simple-icon-color: var(--hax-ui-danger);
+        }
+        app-hax-user-menu-button.audit-finding[data-status="check"] {
+          --simple-icon-color: var(--hax-ui-warning);
+        }
         .preview-device-button {
           display: inline-flex;
           align-items: center;
@@ -805,7 +929,8 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
           background-color: var(--hax-ui-warning-soft);
         }
         /* never taller (or wider) than the screen: it scrolls instead */
-        #previewmenu::part(dropdown) {
+        #previewmenu::part(dropdown),
+        #auditmenu::part(dropdown) {
           max-width: calc(100vw - 2 * var(--hax-ui-gap-md, 8px));
           max-height: calc(
             100vh - var(--top-bar-height, 64px) - var(--hax-ui-gap-md, 8px)
@@ -1031,7 +1156,8 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
           .topbar-left-group .topbar-divider {
             display: none;
           }
-          #previewmenu::part(dropdown) {
+          #previewmenu::part(dropdown),
+          #auditmenu::part(dropdown) {
             position: fixed;
             top: calc(
               var(--top-bar-height, 64px) - var(--hax-ui-gap, 4px) +
@@ -2402,6 +2528,41 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       errorPageNotFound: "Error: Page not found",
       rootLevel: "Root Level",
       pageMovedUnder: 'Page moved under "{parent}"',
+      editThisPageToAdd: "Edit this page to add {term}",
+      auditPageCheck: "Page check",
+      auditFix: "Fix",
+      auditCheck: "Check",
+      auditOk: "Looks OK",
+      auditSummaryFix: "{fix} to fix, {check} to check",
+      auditSummaryCheck: "{check} to check",
+      auditSummaryOk: "No known issues on this page",
+      auditButtonLabel: "Page check: {summary}",
+      auditChecking: "checking this page",
+      auditOpenReport: "Open the Accessibility report",
+      auditHeadingH1: "Extra h1: the page title is already the h1",
+      auditHeadingSkip: "Heading skips a level ({from} to {to})",
+      auditAltFix: "Image needs alt text",
+      auditAltCheck: "Image alt text to review",
+      auditAltOk: "Describes the image. Check it says what matters here.",
+      auditAltEmptyHint:
+        "No description. Describe the image, or mark it decorative if it adds nothing.",
+      auditAltDecorative: "Marked decorative: screen readers skip it.",
+      auditAltDecorativeWithAlt:
+        "Marked decorative but has alt text: clear one or the other.",
+      auditDecorativeImage: "Decorative image (no alt text needed)",
+      auditMediaTitleMissing: "Media has no title",
+      auditMediaTitleGeneric: "Media title is too general",
+      auditMediaTitleOk: "Names the media for screen readers",
+      auditMediaTitleMissingText:
+        "Screen readers announce it with no name. Say what it shows.",
+      auditMediaTitleGenericText:
+        "Words like video or embed do not say what it is.",
+      auditCaptions: "Video has no captions",
+      auditCaptionsYoutube: "YouTube video: confirm it has captions",
+      auditTableHeaders: "Table has no header cells",
+      auditLinkName: "Link has no text",
+      noResultsTry: "Try",
+      noResultsTryWords: "page, structure, settings",
       expectingToSeeAnOptionMerlinDidntProvide:
         "Expecting to see an option that isn't here?",
       flagItWithTheGoggles: "Put on the goggles and flag where you expected it",
@@ -2483,7 +2644,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       soundEffects: "Sound effects",
       soundOffToast: "Sound off.. hey.. HELLO!?!",
       soundOnToast: "Can you hear me now? Good.",
-      adminSection: "Admin - {section}",
+      adminSection: "Site Settings: {section}",
       appearance: "Appearance",
       themePreview: "Theme Preview",
       details: "Details",
@@ -2495,7 +2656,12 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       loadComponentSchema: "Load component schema",
       editThisPage: "Edit this page",
       createANewPage: "Create a new page",
-      editSiteOutline: "Edit site outline",
+      editSiteOutline: "Edit site structure",
+      accessibilityReview: "Accessibility",
+      deleteThisPage: "Delete this page",
+      publishOrUnpublishThisPage: "Publish or unpublish this page",
+      pageLockedCannotChange:
+        "This page is locked. Unlock it before changing it.",
       changeSiteSettings: "Change site settings",
       dontShowThisWelcomeAgain: "Don't show this welcome again",
       showGettingStartedTasks: "Show getting started tasks",
@@ -2577,14 +2743,18 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       shortcutEnterEditMode: "Enter edit mode",
       shortcutCancelEditing: "Cancel editing",
       shortcutOpenUserMenu: "Open user menu",
-      shortcutViewSourceOrSiteSettings:
-        "View source (edit) / Site settings menu (view)",
-      shortcutPageStructureOrAddPage: "Page structure (edit) / Add page (view)",
-      shortcutBlocksBrowserOrEditPage:
-        "Blocks browser (edit) / Edit page (view)",
-      shortcutConfigurePanelOrPageActions:
-        "Configure panel (edit) / Page actions (view)",
+      shortcutViewSource: "View source",
+      shortcutPageStructure: "Page structure",
+      shortcutBlocksBrowser: "Blocks browser",
+      shortcutConfigurePanel: "Configure panel",
+      shortcutSiteSettingsMenu: "Site Settings menu",
+      shortcutAddPage: "Add page",
+      shortcutPageActions: "Page actions",
       shortcutSiteOutlineActions: "Site outline actions",
+      shortcutModeEditing: "Editing",
+      shortcutModeViewing: "Viewing",
+      shortcutModeAnyMode: "Any mode",
+      shortcutModeNow: "now",
       shortcutJumpBetweenTextAndTray:
         "Jump between text editing and tray options",
       pageLockedCannotEdit:
@@ -2656,8 +2826,55 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     // nothing found: the goggles' Flag lens, to point at where the option
     // was expected. A real link (?goggles=flag) so it works by keyboard and
     // middle click too; a plain click puts them on right here.
-    SuperDaemonInstance.noResultsSlot = () => {
-      return html`<div class="no-results">
+    SuperDaemonInstance.noResultsSlot = (term) => {
+      // Never a blank list (haxtheweb/issues#3436): content searches while
+      // viewing point at edit mode, where blocks live, and a few searches
+      // that do match are offered to try
+      const typed = String(term || "").trim();
+      const inProgram = !!SuperDaemonInstance.programName;
+      const editToAdd =
+        typed !== "" &&
+        !inProgram &&
+        !this.editMode &&
+        this.pageAllowed &&
+        store.platformAllows("addBlock");
+      const tryWords = inProgram
+        ? []
+        : String(this.t.noResultsTryWords || "")
+            .split(",")
+            .map((w) => w.trim())
+            .filter((w) => w !== "" && w.toLowerCase() !== typed.toLowerCase());
+      return html`${
+          editToAdd
+            ? html`<div class="no-results-actions">
+                <simple-toolbar-button
+                  icon="hax:page-edit"
+                  show-text-label
+                  label="${this.t.editThisPageToAdd.replace(
+                    "{term}",
+                    () => typed,
+                  )}"
+                  @click="${() => this._editAndSearchBlocks(typed)}"
+                ></simple-toolbar-button>
+              </div>`
+            : ``
+        }${
+          tryWords.length
+            ? html`<div class="no-results-actions">
+                <span>${this.t.noResultsTry}</span>
+                ${tryWords.map(
+                  (word) =>
+                    html`<simple-toolbar-button
+                      icon="icons:search"
+                      show-text-label
+                      label="${word}"
+                      @click="${() => SuperDaemonInstance.setSearch(word)}"
+                    ></simple-toolbar-button>`,
+                )}
+              </div>`
+            : ``
+        }
+        <div class="no-results">
           ${this.t.expectingToSeeAnOptionMerlinDidntProvide}
         </div>
         <a
@@ -2681,7 +2898,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       icon: "hax:add-page",
       priority: -2000,
       tags: ["page", "add", "create", "new", "CMS"],
-      // Links this Merlin option to the Ctrl+Shift+3 (cms-add-page) binding
+      // Links this Merlin option to the Ctrl+Shift+9 (cms-add-page) binding
       // registered in _registerKeyboardShortcuts via the shared shortcut
       // registry so the row renders the shortcut chip.
       shortcut: "cms-add-page",
@@ -3610,7 +3827,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       clonePage: "Clone page",
       delete: "Delete page",
       siteSettings: "Site Settings",
-      siteMenuDashboard: "Dashboard",
+      siteMenuDashboard: "Site dashboard",
       closeMerlin: "Close search and commands",
       siteMenuContent: "Content",
       siteMenuStructure: "Structure",
@@ -3640,7 +3857,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       more: "More",
       pageActions: "Page actions",
       reports: "Reports",
-      dashboard: "Dashboard",
+      dashboard: "Site dashboard",
       merlin: "Search and commands",
       summonMerlin: "Open search and commands",
       logOut: "Log out",
@@ -3668,6 +3885,9 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     this.previewSideways = false;
     this.previewDark = false;
     this.previewMenuOpen = false;
+    this.auditStatus = "";
+    this.auditFindings = [];
+    this.auditMenuOpen = false;
     this.__previewSrc = null;
     this.__previewContent = null;
     this.__previewUnsaved = false;
@@ -4004,7 +4224,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
   }
   /**
    * Open the site settings quick links with the first one focused, the
-   * way ArrowDown on the house and Ctrl+Shift+2 do.
+   * way ArrowDown on the house and Ctrl+Shift+7 do.
    */
   _openSiteMenuFromKeyboard() {
     if (this.editMode) {
@@ -4022,7 +4242,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     });
   }
   /**
-   * Open the user menu with its first item focused, the way Ctrl+Shift+2
+   * Open the user menu with its first item focused, the way Ctrl+Shift+7
    * opens the site settings quick links.
    */
   _openUserMenuFromKeyboard() {
@@ -4117,7 +4337,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
             part="app-hax-user-menu"
             align="start"
             label="${this.userName}"
-            shortcut="Ctrl⇧1"
+            shortcut="${chord("userMenu")}"
             data-menu="user"
             ?is-open="${this.userMenuOpen}"
             @is-open-changed="${this._userMenuOpenChanged}"
@@ -4251,7 +4471,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
               part="site-menu"
               align="start"
               label="${this.t.siteSettings}"
-              shortcut="Ctrl⇧2"
+              shortcut="${chord("siteSettings")}"
               data-menu="site"
               ?hidden="${this.editMode}"
               ?is-open="${this.siteMenuOpen}"
@@ -4271,7 +4491,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
                 aria-haspopup="true"
                 aria-expanded="${this.siteMenuOpen ? "true" : "false"}"
                 ?disabled="${this.editMode}"
-                label="${labelWithShortcut(this.t.siteSettings, "Ctrl⇧2")}"
+                label="${labelWithShortcut(this.t.siteSettings, chord("siteSettings"))}"
               ></simple-toolbar-button>
               ${this.siteMenuItems.map(
                 (item) =>
@@ -4295,7 +4515,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
                     class="top-bar-button"
                     align-horizontal="center"
                     icon="hax:add-page"
-                    label="${labelWithShortcut(this.t.addPage, "Ctrl⇧3")}"
+                    label="${labelWithShortcut(this.t.addPage, chord("addPage"))}"
                     merlin
                   ></haxcms-button-add>`
                 : ``
@@ -4322,7 +4542,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
             <simple-toolbar-button
               id="exportbtn"
               icon="hax:html-code"
-              label="${labelWithShortcut(this.t.viewSource, "Ctrl⇧2")}"
+              label="${labelWithShortcut(this.t.viewSource, chord("viewSource"))}"
               data-event="view-source"
               class="top-bar-button"
               @click="${this.haxButtonOp}"
@@ -4340,7 +4560,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
               icon="editor:format-line-spacing"
               id="content-map"
               class="top-bar-button"
-              label="${labelWithShortcut(this.t.pageOutline, "Ctrl⇧3")}"
+              label="${labelWithShortcut(this.t.pageOutline, chord("pageStructure"))}"
               voice-command="select content outline (menu)"
               @click="${this.haxButtonOp}"
               ?active="${this.trayDetail === "content-map"}"
@@ -4354,7 +4574,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
               icon="hax:add-brick"
               id="content-add"
               class="top-bar-button"
-              label="${labelWithShortcut(this.t.addBlock, "Ctrl⇧4")}"
+              label="${labelWithShortcut(this.t.addBlock, chord("blocks"))}"
               voice-command="select blocks (menu)"
               ?active="${this.trayDetail === "content-add"}"
               icon-position="${this.getIconPosition(this.responsiveSize)}"
@@ -4367,7 +4587,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
               class="top-bar-button"
               @click="${this.haxButtonOp}"
               id="content-edit"
-              label="${labelWithShortcut(this.t.configureBlock, "Ctrl⇧5")}"
+              label="${labelWithShortcut(this.t.configureBlock, chord("configure"))}"
               ?hidden="${!this.editMode}"
               ?disabled="${
                 !this.activeTagName ||
@@ -5033,9 +5253,20 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     });
     if (store.platformAllows("insights")) {
       SuperDaemonInstance.defineOption({
-        title: this.t.adminSection.replace("{section}", () => this.t.reports),
+        title: this.t.adminSection.replace("{section}", () => this.t.dashboard),
         icon: "hax:graph",
-        tags: ["CMS", "admin", "reports", "data", "operation"],
+        tags: [
+          "CMS",
+          "admin",
+          "reports",
+          "report",
+          "data",
+          "operation",
+          "dashboard",
+          "site dashboard",
+          "health",
+          "insights",
+        ],
         value: {
           target: this,
           method: "_reportsButtonTap",
@@ -5064,13 +5295,10 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       path: "CMS/action/edit",
     });
     SuperDaemonInstance.defineOption({
-      title: this.t.adminSection.replace(
-        "{section}",
-        () => this.t.siteSettings,
-      ),
+      title: this.t.siteSettings,
       icon: "hax:site-settings",
       tags: ["CMS", "admin", "site", "settings", "operation", "command"],
-      // Links this Merlin option to the Ctrl+Shift+2 binding registered in
+      // Links this Merlin option to the Ctrl+Shift+7 binding registered in
       // _registerKeyboardShortcuts via the shared shortcut registry.
       shortcut: "cms-site-settings",
       value: {
@@ -5080,7 +5308,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       },
       context: "admin",
       eventName: "super-daemon-element-method",
-      path: "CMS/admin/dashboard",
+      path: "CMS/admin/site-settings",
     });
     SuperDaemonInstance.defineOption({
       title: this.t.adminSection.replace("{section}", () => this.t.about),
@@ -5110,6 +5338,13 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
           "settings",
           "operation",
           "command",
+          "color",
+          "colour",
+          "palette",
+          "logo",
+          "branding",
+          "font",
+          "style",
         ],
         value: {
           target: this,
@@ -5193,7 +5428,19 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     SuperDaemonInstance.defineOption({
       title: this.t.adminSection.replace("{section}", () => this.t.content),
       icon: "editor:insert-drive-file",
-      tags: ["CMS", "admin", "content", "site settings", "operation"],
+      tags: [
+        "CMS",
+        "admin",
+        "content",
+        "site settings",
+        "operation",
+        "publish",
+        "unpublish",
+        "delete",
+        "find",
+        "replace",
+        "pages",
+      ],
       value: {
         target: this,
         method: "_openContentAdmin",
@@ -5303,7 +5550,16 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
         () => this.t.importExport,
       ),
       icon: "icons:file-download",
-      tags: ["CMS", "admin", "import", "export", "transfer", "site settings"],
+      tags: [
+        "CMS",
+        "admin",
+        "import",
+        "export",
+        "transfer",
+        "site settings",
+        "download",
+        "backup",
+      ],
       value: {
         target: this,
         method: "_openImportExportDashboard",
@@ -5371,6 +5627,10 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
           "operation",
           "command",
           "structure",
+          "reorder",
+          "move",
+          "delete",
+          "pages",
         ],
         value: {
           target: this,
@@ -5382,6 +5642,74 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
         path: "CMS/admin/structure",
       });
     }
+    // Commands people search for by name (haxtheweb/issues#3436): the
+    // accessibility review, and deleting / publishing the page they are on
+    if (store.platformAllows("insights")) {
+      SuperDaemonInstance.defineOption({
+        title: this.t.adminSection.replace(
+          "{section}",
+          () => this.t.accessibilityReview,
+        ),
+        icon: HaxUiAdminIcons.accessibility,
+        tags: [
+          "CMS",
+          "admin",
+          "accessibility",
+          "a11y",
+          "alt text",
+          "headings",
+          "captions",
+          "contrast",
+          "report",
+          "review",
+        ],
+        value: {
+          target: this,
+          method: "_openAdminRouteFromMerlin",
+          args: ["reports-accessibility"],
+        },
+        context: "admin",
+        eventName: "super-daemon-element-method",
+        path: "CMS/admin/reports/accessibility",
+      });
+    }
+    if (store.platformAllows("deletePage")) {
+      SuperDaemonInstance.defineOption({
+        i18n: { context: this, title: "deleteThisPage" },
+        title: this.t.deleteThisPage,
+        icon: "icons:delete",
+        tags: ["CMS", "delete", "remove", "page", "operation", "command"],
+        value: {
+          target: this,
+          method: "_deleteFromMerlin",
+        },
+        context: "CMS",
+        eventName: "super-daemon-element-method",
+        path: "CMS/action/delete/page",
+      });
+    }
+    SuperDaemonInstance.defineOption({
+      i18n: { context: this, title: "publishOrUnpublishThisPage" },
+      title: this.t.publishOrUnpublishThisPage,
+      icon: "icons:visibility",
+      tags: [
+        "CMS",
+        "publish",
+        "unpublish",
+        "hide",
+        "draft",
+        "page",
+        "operation",
+        "command",
+      ],
+      value: {
+        target: this,
+        method: "_togglePublishedFromMerlin",
+      },
+      context: "CMS",
+      eventName: "super-daemon-element-method",
+      path: "CMS/action/publish/page",
+    });
     // force item to load schema
     SuperDaemonInstance.defineOption({
       i18n: {
@@ -5563,6 +5891,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       value: {
         name: "Show getting started tasks",
         machineName: "welcome",
+        operation: "welcome",
         context: "CMS",
         program: async (_input, _values) => {
           // Five most common operations for new users
@@ -5847,7 +6176,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       },
       title: this.t.exportThisPage,
       icon: "icons:file-download",
-      tags: ["CMS", "export", "page"],
+      tags: ["CMS", "export", "page", "download"],
       eventName: "super-daemon-run-program",
       path: "CMS/export/page",
       context: ["CMS", "HAX"],
@@ -5873,7 +6202,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       },
       title: this.t.exportThisSite,
       icon: "icons:file-download",
-      tags: ["CMS", "export", "site"],
+      tags: ["CMS", "export", "site", "download"],
       eventName: "super-daemon-run-program",
       path: "CMS/export/site",
       context: ["CMS"],
@@ -6370,15 +6699,45 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
         context: "CMS",
         program: async (input) => {
           const shortcuts = KeyboardShortcutManagerInstance.getForDisplay();
+          // Grouped by mode, the mode the author is in first, so the list
+          // reads "what works right now", then "what works in the other mode"
+          const now = this.editMode ? "edit" : "view";
+          const groupOf = (shortcut) =>
+            shortcut.context === "edit" || shortcut.context === "view"
+              ? shortcut.context
+              : "global";
+          const rank = (shortcut) => {
+            const group = groupOf(shortcut);
+            if (group === now) return 0;
+            if (group === "global") return 1;
+            return 2;
+          };
+          const modeName = {
+            edit: this.t.shortcutModeEditing,
+            view: this.t.shortcutModeViewing,
+            global: this.t.shortcutModeAnyMode,
+          };
+          const sorted = shortcuts
+            .map((shortcut, index) => ({ shortcut, index }))
+            .sort(
+              (a, b) =>
+                rank(a.shortcut) - rank(b.shortcut) || a.index - b.index,
+            )
+            .map((entry) => entry.shortcut);
           const results = [];
 
-          shortcuts.forEach((shortcut) => {
-            // Filter by search input against the description and label
+          sorted.forEach((shortcut) => {
+            const group = groupOf(shortcut);
+            const mode =
+              group === now
+                ? `${modeName[group]} (${this.t.shortcutModeNow})`
+                : modeName[group];
+            // Filter by search input against the description, label and mode
             const haystack =
-              `${shortcut.description || ""} ${shortcut.label || ""}`.toLowerCase();
+              `${shortcut.description || ""} ${shortcut.label || ""} ${mode}`.toLowerCase();
             if (input === "" || haystack.includes(input.toLowerCase())) {
               results.push({
-                title: `${shortcut.description} • ${shortcut.label}`,
+                title: `${mode}: ${shortcut.description} • ${shortcut.label}`,
                 icon: "hardware:keyboard",
                 tags: ["shortcut", "keyboard", shortcut.context],
                 shortcutLabel: shortcut.label,
@@ -6504,6 +6863,46 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     }
   }
 
+  /**
+   * Long-term memory key recording that the getting started welcome has
+   * opened on its own for this author on this site. The welcome opens on
+   * the first visit only, not on every load (haxtheweb/issues#3435).
+   */
+  _welcomeSeenKey() {
+    const m = store.manifest;
+    let site = "";
+    if (m && m.id) {
+      site = String(m.id);
+    } else if (globalThis.location) {
+      site = globalThis.location.pathname || "";
+    }
+    const user =
+      store.userData && store.userData.userName
+        ? String(toJS(store.userData.userName))
+        : "";
+    return "hasSeenHaxWelcome:" + user + ":" + site;
+  }
+  /**
+   * The welcome opens on its own only when the author never chose "Don't
+   * show this welcome again" and has not seen it on this site before.
+   */
+  _welcomeShouldAutoOpen() {
+    if (UserScaffoldInstance.readMemory("hasSeenHaxWelcome")) {
+      return false;
+    }
+    return !UserScaffoldInstance.readMemory(this._welcomeSeenKey());
+  }
+  /**
+   * True while Merlin shows the getting started welcome
+   */
+  _welcomeShowing() {
+    return (
+      SuperDaemonInstance.opened &&
+      typeof SuperDaemonInstance.programValue === "function" &&
+      SuperDaemonInstance.programValue("operation") === "welcome"
+    );
+  }
+
   // Check if user should see welcome program and trigger it
   checkAndTriggerWelcomeProgram() {
     const isMobileWelcomeSuppressed = () => {
@@ -6513,18 +6912,17 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       return this.responsiveSize === "xs";
     };
     // Only trigger if user is logged in and hasn't seen the welcome before
-    if (
-      store.isLoggedIn &&
-      !UserScaffoldInstance.readMemory("hasSeenHaxWelcome")
-    ) {
+    if (store.isLoggedIn && this._welcomeShouldAutoOpen()) {
       // Wait for the store and UI to be fully ready
       const triggerWelcome = () => {
         // this runs on a timer, so look again: the welcome may have been
         // dismissed since it was scheduled, and Merlin may already be open
         // with a prompt the welcome list must not replace
         if (
-          UserScaffoldInstance.readMemory("hasSeenHaxWelcome") ||
-          SuperDaemonInstance.opened
+          !this._welcomeShouldAutoOpen() ||
+          SuperDaemonInstance.opened ||
+          this.siteMenuOpen ||
+          this.userMenuOpen
         ) {
           return;
         }
@@ -6537,12 +6935,22 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
           if (isMobileWelcomeSuppressed()) {
             return;
           }
-          // Auto-trigger the welcome program using waveWand for mini mode
+          // Seen on this site from now on: reloads and page navigation do
+          // not bring it back. It stays in Merlin as "Show getting started
+          // tasks".
+          UserScaffoldInstance.writeMemory(
+            this._welcomeSeenKey(),
+            true,
+            "long",
+          );
+          // Auto-trigger the welcome program using waveWand for mini mode.
+          // searchOnShortcut: the open shortcut goes to search instead of
+          // closing it, since the author did not ask for this program
           SuperDaemonInstance.waveWand(
             [
               "", // empty search to show all results
               "CMS", // context
-              { operation: "welcome" }, // values
+              { operation: "welcome", searchOnShortcut: true }, // values
               "welcome", // program machine name
               "Show getting started tasks", // display name
             ],
@@ -6944,6 +7352,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       }
       // Update edit button label when mode changes
       this._updateEditButtonLabel();
+      this._auditWatchEditor(this.editMode);
     }
     if (changedProperties.has("responsiveSize")) {
       this._updateEditButtonLabel();
@@ -6963,6 +7372,14 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     }
     if (changedProperties.has("adminDocked")) {
       this._setSiteContentInert(this.adminDocked);
+    }
+    // one popover at a time: a top bar menu opening closes the welcome
+    if (
+      ((changedProperties.has("siteMenuOpen") && this.siteMenuOpen) ||
+        (changedProperties.has("userMenuOpen") && this.userMenuOpen)) &&
+      this._welcomeShowing()
+    ) {
+      SuperDaemonInstance.close();
     }
     // a preview of edits is only good while those edits are open
     if (
@@ -7110,6 +7527,21 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
         type: Boolean,
       },
       /**
+       * Page check (haxtheweb/issues#3437): "fix", "check", "ok", or ""
+       * before the first check
+       */
+      auditStatus: {
+        type: String,
+        attribute: "audit-status",
+        reflect: true,
+      },
+      auditFindings: {
+        type: Array,
+      },
+      auditMenuOpen: {
+        type: Boolean,
+      },
+      /**
        * If we can currently undo based on stack position
        */
       canUndo: {
@@ -7248,6 +7680,18 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
   }
   connectedCallback() {
     super.connectedCallback();
+    // page check while viewing: the saved page as it renders
+    if (!this.__auditDispose) {
+      this.__auditDispose = autorun(() => {
+        const content = toJS(store.activeItemContent);
+        const loggedIn = store.isLoggedIn;
+        Promise.resolve().then(() => {
+          if (loggedIn && !this.editMode) {
+            this._auditSaved(content);
+          }
+        });
+      });
+    }
     if (this.developerMode) {
       this._watchGoggles(true);
     }
@@ -7284,6 +7728,12 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     this.__boundWindowDragOver = this.__windowDragOver.bind(this);
     this.__boundWindowDrop = this.__windowDrop.bind(this);
     this.__boundWindowDropCleanup = this.__windowDropCleanup.bind(this);
+    // the tray's Files view sends people to Files admin to manage files
+    this.__boundTrayFilesManage = () => this._openFilesAdmin();
+    globalThis.addEventListener(
+      "hax-tray-files-manage",
+      this.__boundTrayFilesManage,
+    );
     globalThis.addEventListener("dragenter", this.__boundWindowDragEnter);
     globalThis.addEventListener("dragleave", this.__boundWindowDragLeave);
     globalThis.addEventListener("dragover", this.__boundWindowDragOver);
@@ -7446,6 +7896,11 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     );
   }
   disconnectedCallback() {
+    if (this.__auditDispose) {
+      this.__auditDispose();
+      this.__auditDispose = null;
+    }
+    this._auditWatchEditor(false);
     this._setSiteContentInert(false);
     this._watchGoggles(false);
     if (this.__previewAbort) {
@@ -7468,6 +7923,10 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     // Unregister keyboard shortcuts
     HAXCMSKeyboardShortcutsInstance.disable();
     globalThis.removeEventListener("resize", this.__boundSyncMerlinPopover);
+    globalThis.removeEventListener(
+      "hax-tray-files-manage",
+      this.__boundTrayFilesManage,
+    );
     if (SuperDaemonInstance && SuperDaemonInstance.style) {
       [
         ...Object.keys(HAX_UI_DARK_CHROME),
@@ -7763,18 +8222,15 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       context: "edit",
     });
 
-    // Numbered shortcuts follow the bar, left to right, in both modes:
-    //   view: 1 User menu, 2 Site settings, 3 Add page, 4 Edit,
-    //         5 Page actions, 6 Site outline actions
-    //   edit: 1 User menu, 2 Source, 3 Structure, 4 Blocks, 5 Configure
+    // One chord, one action: see CMS_CHORDS for the full map.
     // Ctrl+Shift+1 - User menu (both modes)
     HAXCMSKeyboardShortcutsInstance.register({
       id: "cms-user-menu",
-      key: "1",
+      key: CMS_CHORDS.userMenu,
       ctrl: true,
       shift: true,
       callback: () => {
-        // same focus dynamics as Ctrl+Shift+2: open with the first item
+        // same focus dynamics as Ctrl+Shift+7: open with the first item
         // focused so arrows / Tab / Enter work straight away; pressing it
         // again while open closes it and returns focus to the avatar
         if (this.userMenuOpen) {
@@ -7798,125 +8254,127 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       context: "global",
     });
 
-    // Ctrl+Shift+2 - View source (edit) OR Site settings menu (view)
+    // Edit mode: the tray panels, in the order the edit bar shows them
+    const trayPanel = (id, key, detail, description, focus) => {
+      HAXCMSKeyboardShortcutsInstance.register({
+        id: id,
+        key: key,
+        ctrl: true,
+        shift: true,
+        callback: () => {
+          const tray = HAXStore.haxTray;
+          if (!tray) {
+            return;
+          }
+          if (tray.trayDetail === detail) {
+            tray.collapsed = !tray.collapsed;
+          } else {
+            tray.trayDetail = detail;
+            if (detail === "view-source") {
+              tray.shadowRoot.querySelector("#view-source").openSource();
+            }
+            tray.collapsed = false;
+          }
+          if (focus && !tray.collapsed) {
+            tray.focusTrayDetail();
+          }
+        },
+        condition: () => store.isLoggedIn && this.editMode,
+        description: description,
+        context: "edit",
+      });
+    };
+    trayPanel(
+      "cms-view-source",
+      CMS_CHORDS.viewSource,
+      "view-source",
+      this.t.shortcutViewSource,
+      false,
+    );
+    trayPanel(
+      "cms-page-structure",
+      CMS_CHORDS.pageStructure,
+      "content-map",
+      this.t.shortcutPageStructure,
+      false,
+    );
+    trayPanel(
+      "cms-blocks",
+      CMS_CHORDS.blocks,
+      "content-add",
+      this.t.shortcutBlocksBrowser,
+      true,
+    );
+    // Configure opens (never toggles) so it can follow the selected block
     HAXCMSKeyboardShortcutsInstance.register({
-      id: "cms-site-settings",
-      key: "2",
+      id: "cms-configure",
+      key: CMS_CHORDS.configure,
       ctrl: true,
       shift: true,
       callback: () => {
-        if (this.editMode) {
-          // Edit mode: View source
-          if (HAXStore.haxTray) {
-            if (HAXStore.haxTray.trayDetail === "view-source") {
-              HAXStore.haxTray.collapsed = true;
-            } else {
-              HAXStore.haxTray.trayDetail = "view-source";
-              HAXStore.haxTray.shadowRoot
-                .querySelector("#view-source")
-                .openSource();
-              HAXStore.haxTray.collapsed = false;
-            }
-          }
-        } else {
-          // Non-edit mode: the site settings quick links, first one focused
-          this._openSiteMenuFromKeyboard();
+        if (HAXStore.haxTray) {
+          HAXStore.haxTray.trayDetail = "content-edit";
+          HAXStore.haxTray.collapsed = false;
+          HAXStore.haxTray.focusTrayDetail();
         }
       },
-      condition: () => store.isLoggedIn,
-      description: this.t.shortcutViewSourceOrSiteSettings,
-      context: "global",
+      condition: () => store.isLoggedIn && this.editMode,
+      description: this.t.shortcutConfigurePanel,
+      context: "edit",
     });
 
-    // Ctrl+Shift+3 - Page structure (edit) OR Add page (view)
+    // View mode: the top bar menus. None of these chords is used in edit mode
+    HAXCMSKeyboardShortcutsInstance.register({
+      id: "cms-site-settings",
+      key: CMS_CHORDS.siteSettings,
+      ctrl: true,
+      shift: true,
+      callback: () => {
+        // the site settings quick links, first one focused
+        this._openSiteMenuFromKeyboard();
+      },
+      condition: () => store.isLoggedIn && !this.editMode,
+      description: this.t.shortcutSiteSettingsMenu,
+      context: "view",
+    });
+
     HAXCMSKeyboardShortcutsInstance.register({
       id: "cms-add-page",
-      key: "3",
+      key: CMS_CHORDS.addPage,
       ctrl: true,
       shift: true,
-      callback: (_e) => {
-        if (this.editMode) {
-          // Edit mode: Page structure
-          if (HAXStore.haxTray) {
-            if (HAXStore.haxTray.trayDetail === "content-map") {
-              HAXStore.haxTray.collapsed = !HAXStore.haxTray.collapsed;
-            } else {
-              HAXStore.haxTray.trayDetail = "content-map";
-              HAXStore.haxTray.collapsed = false;
-            }
-          }
-        } else {
-          // Non-edit mode: Add page
-          if (store.platformAllows("addPage")) {
-            const addButton = this.shadowRoot.querySelector("#addpagebutton");
-            if (addButton) {
-              addButton.HAXCMSButtonClick();
-            }
+      callback: () => {
+        if (store.platformAllows("addPage")) {
+          const addButton = this.shadowRoot.querySelector("#addpagebutton");
+          if (addButton) {
+            addButton.HAXCMSButtonClick();
           }
         }
       },
-      condition: () => store.isLoggedIn,
-      description: this.t.shortcutPageStructureOrAddPage,
-      context: "global",
+      condition: () => store.isLoggedIn && !this.editMode,
+      description: this.t.shortcutAddPage,
+      context: "view",
     });
 
-    // Ctrl+Shift+4 - Blocks browser (edit) OR Edit page (view)
-    HAXCMSKeyboardShortcutsInstance.register({
-      key: "4",
-      ctrl: true,
-      shift: true,
-      callback: (e) => {
-        if (this.editMode) {
-          // Edit mode: Blocks browser
-          if (HAXStore.haxTray) {
-            if (HAXStore.haxTray.trayDetail === "content-add") {
-              HAXStore.haxTray.collapsed = !HAXStore.haxTray.collapsed;
-            } else {
-              HAXStore.haxTray.trayDetail = "content-add";
-              HAXStore.haxTray.collapsed = false;
-            }
-            HAXStore.haxTray.focusTrayDetail();
-          }
-        } else if (this.pageAllowed) {
-          // Non-edit mode: Edit page
-          this._editButtonTap(e);
-        }
-      },
-      condition: () => store.isLoggedIn,
-      description: this.t.shortcutBlocksBrowserOrEditPage,
-      context: "global",
-    });
-
-    // Ctrl+Shift+5 - Configure panel (edit) OR Page actions (view)
     HAXCMSKeyboardShortcutsInstance.register({
       // the page actions menu (page-break) shows this on its button
       id: "cms-page-actions",
-      key: "5",
+      key: CMS_CHORDS.pageActions,
       ctrl: true,
       shift: true,
-      callback: (_e) => {
-        if (this.editMode) {
-          // Edit mode: Open configure panel
-          if (HAXStore.haxTray) {
-            HAXStore.haxTray.trayDetail = "content-edit";
-            HAXStore.haxTray.collapsed = false;
-            HAXStore.haxTray.focusTrayDetail();
-          }
-        } else {
-          // Non-edit mode: Page actions
-          if (store.platformAllows("pageBreak")) {
-            this._triggerPageActionsShortcut();
-          }
+      callback: () => {
+        if (store.platformAllows("pageBreak")) {
+          this._triggerPageActionsShortcut();
         }
       },
-      condition: () => store.isLoggedIn,
-      description: this.t.shortcutConfigurePanelOrPageActions,
-      context: "global",
+      condition: () => store.isLoggedIn && !this.editMode,
+      description: this.t.shortcutPageActions,
+      context: "view",
     });
 
-    // Ctrl+Shift+6 - Site outline actions (view mode)
     HAXCMSKeyboardShortcutsInstance.register({
-      key: "6",
+      id: "cms-outline-actions",
+      key: CMS_CHORDS.outlineActions,
       ctrl: true,
       shift: true,
       callback: () => {
@@ -7933,7 +8391,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     // the shortcut manager is off and _previewKeydown handles Ctrl⇧8 and Esc
     HAXCMSKeyboardShortcutsInstance.register({
       id: "cms-preview",
-      key: "8",
+      key: CMS_CHORDS.preview,
       ctrl: true,
       shift: true,
       callback: () => {
@@ -8222,11 +8680,12 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
             : ``
         }
         ${this.developerMode && !this.previewMode ? this._renderGogglesButtons() : ``}
+        ${this._renderAuditMenu()}
         <simple-toolbar-button
           id="previewbutton"
           class="top-bar-button"
           icon="icons:visibility"
-          label="${labelWithShortcut(this.previewMode ? this.t.exitPreview : this.t.userPreview, "Ctrl⇧8")}"
+          label="${labelWithShortcut(this.previewMode ? this.t.exitPreview : this.t.userPreview, chord("preview"))}"
           voice-command="preview (site)"
           ?active="${this.previewMode}"
           icon-position="${this.getIconPosition(this.responsiveSize)}"
@@ -9659,6 +10118,573 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
   /**
    * Delete button hit, confirm they want to do this
    */
+  /**
+   * Page check (haxtheweb/issues#3437): the page's accessibility findings by
+   * the Dashboard's rules, shown as a chip next to User preview. Red when
+   * something needs fixing, yellow when something needs a look, green when
+   * clear. While editing it follows every change.
+   */
+  async _auditSaved(content) {
+    if (!this.auditStatus) {
+      // first check of this page: the badge says it is working on it
+      this.auditStatus = "checking";
+    }
+    let rules = null;
+    try {
+      rules = await loadAuditRules();
+    } catch {
+      // no rules, no verdict: never leave it saying it is checking
+      if (this.auditStatus === "checking") {
+        this.auditStatus = "";
+      }
+      return;
+    }
+    if (this.editMode) {
+      return;
+    }
+    // DOMParser builds an inert document: nothing in it runs or loads
+    const doc = new DOMParser().parseFromString(
+      String(content || ""),
+      "text/html",
+    );
+    this._applyAudit(auditPage(doc.body, rules));
+  }
+  async _auditEditor() {
+    let rules = null;
+    try {
+      rules = await loadAuditRules();
+    } catch {
+      return;
+    }
+    const body = HAXStore.activeHaxBody;
+    if (this.editMode && body) {
+      this._applyAudit(auditPage(body, rules));
+    }
+  }
+  _applyAudit(result) {
+    const rank = { fix: 2, check: 1 };
+    const before = rank[this.auditStatus] || 0;
+    this.auditFindings = result.findings;
+    this.auditStatus = result.status;
+    // worse than before: the badge beats once (DDD motion beat; nothing
+    // moves with reduced motion). Better is quiet.
+    if ((rank[result.status] || 0) > before) {
+      this.__auditBeat = true;
+      clearTimeout(this.__auditBeatTimer);
+      this.__auditBeatTimer = setTimeout(() => {
+        this.__auditBeat = false;
+        this.requestUpdate();
+      }, 1000);
+    }
+  }
+  /**
+   * Edit mode on: check the page as it changes, and give the Configure
+   * fields their live verdicts. Off: back to the saved page.
+   */
+  async _auditWatchEditor(on) {
+    if (this.__auditObserver) {
+      this.__auditObserver.disconnect();
+      this.__auditObserver = null;
+    }
+    clearTimeout(this.__auditTimer);
+    if (!on) {
+      this._auditSaved(toJS(store.activeItemContent));
+      return;
+    }
+    let rules = null;
+    try {
+      rules = await loadAuditRules();
+    } catch {
+      return;
+    }
+    this._registerFieldFeedback(rules);
+    for (let i = 0; i < 100 && this.editMode && !HAXStore.activeHaxBody; i++) {
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+    const body = HAXStore.activeHaxBody;
+    if (!this.editMode || !body || this.__auditObserver) {
+      return;
+    }
+    this.__auditObserver = new MutationObserver(() => {
+      clearTimeout(this.__auditTimer);
+      this.__auditTimer = setTimeout(() => this._auditEditor(), 400);
+    });
+    this.__auditObserver.observe(body, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      characterData: true,
+    });
+    this._auditEditor();
+  }
+  /**
+   * Live verdicts under Configure fields: alt text, and media titles
+   */
+  _registerFieldFeedback(rules) {
+    if (this.__fieldFeedbackRegistered) {
+      return;
+    }
+    this.__fieldFeedbackRegistered = true;
+    const decorative = decorativeAttribute(rules);
+    HAXStore.registerFieldFeedback("alt", (value, node) => {
+      // an empty field on an image with no alt attribute is no alt at all
+      let alt = value === undefined || value === null ? "" : String(value);
+      if (alt === "" && node.getAttribute("alt") !== "") {
+        alt = null;
+      }
+      const verdict = imageAltVerdict(node, rules, alt);
+      if (!verdict) {
+        return null;
+      }
+      const marked = node.hasAttribute(decorative);
+      let text = verdict.text;
+      if (verdict.reason === "emptyAlt" || verdict.reason === "noAlt") {
+        // an empty alt is only right when someone says so
+        text = this.t.auditAltEmptyHint;
+      } else if (verdict.reason === "decorative") {
+        text = this.t.auditAltDecorative;
+      } else if (verdict.reason === "decorativeWithAlt") {
+        text = this.t.auditAltDecorativeWithAlt;
+      } else if (verdict.status === "ok") {
+        // "no pattern matched" means nothing to someone typing
+        text = this.t.auditAltOk;
+      }
+      return {
+        status: verdict.status,
+        label: this._auditStatusLabel(verdict.status),
+        text,
+        // a reviewed, stored answer: decorative images keep alt="" and
+        // say so with data-decorative-image, so the empty alt stops
+        // being flagged here, in Page check and on the Dashboard. Not for
+        // an image inside a link: the link needs its words.
+        toggle: node.closest("a[href]")
+          ? null
+          : {
+              label: this.t.auditDecorativeImage,
+              checked: marked,
+              onChange: (checked, field) => {
+                if (checked) {
+                  node.setAttribute(decorative, "");
+                  node.setAttribute("alt", "");
+                  if ("alt" in node) {
+                    node.alt = "";
+                  }
+                  if (field && field.value) {
+                    field.value = "";
+                  }
+                } else {
+                  node.removeAttribute(decorative);
+                }
+              },
+            },
+      };
+    });
+    const titleProvider = (attribute) => (value, node) => {
+      const field = mediaTitleField(node, rules);
+      if (!field || field.attribute !== attribute) {
+        return null;
+      }
+      const st = rules.titleStatus(value, rules.spec);
+      const status =
+        st === "missing" ? "fix" : st === "generic" ? "check" : "ok";
+      return {
+        status,
+        label: this._auditStatusLabel(status),
+        text:
+          st === "missing"
+            ? this.t.auditMediaTitleMissingText
+            : st === "generic"
+              ? this.t.auditMediaTitleGenericText
+              : this.t.auditMediaTitleOk,
+      };
+    };
+    const attributes = new Set(
+      ((rules.spec.media && rules.spec.media.titleFields) || []).map(
+        (f) => f.attribute,
+      ),
+    );
+    attributes.forEach((attribute) => {
+      const provider = titleProvider(attribute);
+      HAXStore.registerFieldFeedback(attribute, provider);
+      // the field is named by property (mediaTitle) as well as attribute
+      const camel = attribute.replace(/-([a-z])/g, (m, c) => c.toUpperCase());
+      if (camel !== attribute) {
+        HAXStore.registerFieldFeedback(camel, provider);
+      }
+    });
+    const tray = HAXStore.haxTray;
+    if (tray && typeof tray._updateFieldFeedback === "function") {
+      tray._updateFieldFeedback();
+    }
+  }
+  _auditStatusLabel(status) {
+    return status === "fix"
+      ? this.t.auditFix
+      : status === "check"
+        ? this.t.auditCheck
+        : this.t.auditOk;
+  }
+  _auditFindingTitle(f) {
+    const d = f.data || {};
+    switch (f.kind) {
+      case "headingH1":
+        return this.t.auditHeadingH1;
+      case "headingSkip":
+        return this.t.auditHeadingSkip
+          .replace("{from}", () => d.from)
+          .replace("{to}", () => d.to);
+      case "alt":
+        return f.status === "fix" ? this.t.auditAltFix : this.t.auditAltCheck;
+      case "mediaTitleMissing":
+        return this.t.auditMediaTitleMissing;
+      case "mediaTitleGeneric":
+        return this.t.auditMediaTitleGeneric;
+      case "captions":
+        return this.t.auditCaptions;
+      case "captionsYoutube":
+        return this.t.auditCaptionsYoutube;
+      case "tableHeaders":
+        return this.t.auditTableHeaders;
+      case "linkName":
+        return this.t.auditLinkName;
+      default:
+        return f.kind;
+    }
+  }
+  _auditFindingDetail(f) {
+    const d = f.data || {};
+    const parts = [this._auditStatusLabel(f.status)];
+    if (d.text) {
+      parts.push(d.text);
+    } else if (d.title) {
+      parts.push(d.title);
+    } else {
+      parts.push("<" + f.tag + ">");
+    }
+    return parts.join(" · ");
+  }
+  _auditSummary() {
+    const fix = this.auditFindings.filter((f) => f.status === "fix").length;
+    const check = this.auditFindings.filter((f) => f.status === "check").length;
+    if (fix) {
+      return this.t.auditSummaryFix
+        .replace("{fix}", () => String(fix))
+        .replace("{check}", () => String(check));
+    }
+    if (check) {
+      return this.t.auditSummaryCheck.replace("{check}", () => String(check));
+    }
+    return this.t.auditSummaryOk;
+  }
+  _renderAuditMenu() {
+    if (!store.isLoggedIn || this.previewMode || !this.auditStatus) {
+      return ``;
+    }
+    const status = this.auditStatus;
+    const count = this.auditFindings.length;
+    const summary =
+      status === "checking" ? this.t.auditChecking : this._auditSummary();
+    const label = this.t.auditButtonLabel.replace("{summary}", () => summary);
+    // the badge: a DDD indicator, so it reads like every other status in HAX
+    const badge =
+      status === "checking"
+        ? { state: "working", tone: "neutral", corner: "top" }
+        : { state: status === "ok" ? "clear" : status };
+    const tone = status === "fix" ? "error" : "warning";
+    return html`<app-hax-user-menu
+      id="auditmenu"
+      part="audit-menu"
+      align="end"
+      label="${this.t.auditPageCheck}"
+      data-menu="audit"
+      ?is-open="${this.auditMenuOpen}"
+      @is-open-changed="${this._auditMenuOpenChanged}"
+    >
+      <button
+        slot="menuButton"
+        type="button"
+        id="auditbutton"
+        class="audit-button"
+        data-status="${status}"
+        ?data-has-count="${count > 0}"
+        aria-haspopup="true"
+        aria-expanded="${this.auditMenuOpen ? "true" : "false"}"
+        aria-label="${label}"
+        @click="${this._toggleAuditMenu}"
+      >
+        <simple-icon-lite
+          icon="hax:admin-page"
+          aria-hidden="true"
+        ></simple-icon-lite>
+        <span class="audit-status"
+          >${renderDDDIndicator({
+            ...badge,
+            part: this.__auditBeat ? "ddd-motion-beat ddd-motion-play" : "",
+          })}</span
+        >
+        ${
+          count > 0
+            ? html`<span class="audit-count"
+                >${renderDDDIndicator({ state: "count", tone, count })}</span
+              >`
+            : ``
+        }
+      </button>
+      <simple-tooltip
+        for="auditbutton"
+        slot="menuButton"
+        position="bottom"
+        ?hidden="${this.auditMenuOpen}"
+        >${summary}</simple-tooltip
+      >
+      <div slot="pre-menu" class="audit-summary" data-status="${status}">
+        ${summary}
+      </div>
+      ${this.auditFindings.map(
+        (f) =>
+          html`<app-hax-user-menu-button
+            slot="main-menu"
+            class="audit-finding"
+            data-status="${f.status}"
+            icon="${f.status === "fix" ? "icons:error" : "icons:warning"}"
+            label="${this._auditFindingTitle(f)}"
+            description="${this._auditFindingDetail(f)}"
+            @click="${() => this._openAuditFinding(f)}"
+          ></app-hax-user-menu-button>`,
+      )}
+      ${
+        this._adminRouteAllowed("reports-accessibility")
+          ? html`<app-hax-user-menu-button
+              slot="post-menu"
+              icon="${HaxUiAdminIcons.accessibility}"
+              label="${this.t.auditOpenReport}"
+              @click="${() => {
+                this.auditMenuOpen = false;
+                this._openAdminRouteFromMerlin("reports-accessibility");
+              }}"
+            ></app-hax-user-menu-button>`
+          : ``
+      }
+    </app-hax-user-menu>`;
+  }
+  _toggleAuditMenu() {
+    this.auditMenuOpen = !this.auditMenuOpen;
+  }
+  _auditMenuOpenChanged(e) {
+    if (!e || !e.detail || typeof e.detail.value !== "boolean") {
+      return;
+    }
+    if (this.auditMenuOpen !== e.detail.value) {
+      this.auditMenuOpen = e.detail.value;
+    }
+  }
+  /**
+   * Go to a finding: edit mode if needed, select its block, open Configure
+   * on the field that fixes it (alt, media title)
+   */
+  async _openAuditFinding(finding) {
+    this.auditMenuOpen = false;
+    if (!this.editMode) {
+      this._editButtonTap();
+    }
+    const ready = () => this.editMode && HAXStore.activeHaxBody;
+    for (let i = 0; i < 100 && !ready(); i++) {
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+    if (!ready()) {
+      return;
+    }
+    // entering edit mode imports the page into hax-body after a tick and a
+    // frame, then swaps it in and puts the scroll position back. Until then
+    // the body is empty or stale, so wait for the editor to say it is ready
+    // and for the frame after the swap before finding the block
+    const editor =
+      store.cmsSiteEditor && store.cmsSiteEditor.instance
+        ? store.cmsSiteEditor.instance
+        : null;
+    if (editor && typeof editor.whenEditModeReady === "function") {
+      await editor.whenEditModeReady();
+    }
+    await new Promise((resolve) =>
+      requestAnimationFrame(() => requestAnimationFrame(resolve)),
+    );
+    let node = null;
+    for (let i = 0; i < 20; i++) {
+      node = findingNode(HAXStore.activeHaxBody, finding);
+      if (node) {
+        break;
+      }
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+    if (!node) {
+      return;
+    }
+    if (typeof node.scrollIntoView === "function") {
+      node.scrollIntoView({ block: "center" });
+    }
+    HAXStore.activeNode = node;
+    await this.updateComplete;
+    this._focusTrayForActiveNodeOptions();
+    const want =
+      finding.kind === "alt"
+        ? ["alt"]
+        : finding.kind.indexOf("mediaTitle") === 0
+          ? ["mediaTitle", "media-title", "title"]
+          : [];
+    // entering edit mode puts the old scroll position back once the editor
+    // swaps in, which can land after the scroll above: bring the block back
+    const keepInView = () => {
+      if (!node.isConnected || typeof node.scrollIntoView !== "function") {
+        return;
+      }
+      const r = node.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > globalThis.innerHeight) {
+        node.scrollIntoView({ block: "center" });
+      }
+    };
+    if (!want.length) {
+      for (let i = 0; i < 10; i++) {
+        await new Promise((resolve) => setTimeout(resolve, 100));
+        keepInView();
+      }
+      return;
+    }
+    // the form stamps once the tray opens, and on a first entry to edit
+    // mode it can stamp again and focus its first field. Put focus on the
+    // field that fixes it and keep it there until it holds for a few checks
+    const findField = () => {
+      const tray = HAXStore.haxTray;
+      const form =
+        tray && tray.shadowRoot
+          ? tray.shadowRoot.querySelector("#settingsform")
+          : null;
+      return form
+        ? Array.from(form.querySelectorAll("simple-fields-field")).find((el) =>
+            want.includes(
+              String(el.getAttribute("name") || "")
+                .split(".")
+                .pop(),
+            ),
+          )
+        : null;
+    };
+    const holds = (field) => {
+      let a = globalThis.document.activeElement;
+      while (a && a.shadowRoot && a.shadowRoot.activeElement) {
+        if (a === field) {
+          return true;
+        }
+        a = a.shadowRoot.activeElement;
+      }
+      return a === field || (a && field.contains(a));
+    };
+    let steady = 0;
+    for (let i = 0; i < 30 && steady < 3; i++) {
+      await new Promise((resolve) => setTimeout(resolve, 100));
+      const field = findField();
+      if (!field) {
+        steady = 0;
+        continue;
+      }
+      keepInView();
+      if (holds(field)) {
+        steady++;
+      } else {
+        steady = 0;
+        field.focus({ preventScroll: true });
+      }
+    }
+  }
+  /**
+   * Merlin, while viewing: a search that only edit mode can answer (image,
+   * video, quiz) enters edit mode and runs the same search there, where the
+   * blocks are
+   */
+  async _editAndSearchBlocks(term) {
+    SuperDaemonInstance.close();
+    if (!this.editMode) {
+      this._editButtonTap();
+    }
+    const ready = () => this.editMode && HAXStore.activeHaxBody;
+    for (let i = 0; i < 100 && !ready(); i++) {
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+    if (!ready()) {
+      return;
+    }
+    await this.updateComplete;
+    const merlin = this.shadowRoot.querySelector("#merlin");
+    SuperDaemonInstance.opened = true;
+    SuperDaemonInstance.mini = true;
+    SuperDaemonInstance.wand = true;
+    SuperDaemonInstance.activeNode = merlin;
+    SuperDaemonInstance.runProgram("", "*");
+    SuperDaemonInstance.setSearch(term);
+  }
+  /**
+   * Merlin: open one Site Settings route (a Dashboard report, say), asking
+   * about unsaved admin changes first
+   */
+  _openAdminRouteFromMerlin(route) {
+    if (!this._adminRouteAllowed(route)) {
+      return;
+    }
+    SuperDaemonInstance.close();
+    this._siteAdminGuard(() => {
+      store.playSound("click");
+      this.setAdminPath(route, "push", false);
+    });
+  }
+  /**
+   * Merlin: delete the page being viewed, through the same confirm as the
+   * page menu
+   */
+  _deleteFromMerlin() {
+    const item = toJS(store.activeItem);
+    if (!item || !item.id) {
+      return;
+    }
+    SuperDaemonInstance.close();
+    if (item.metadata && item.metadata.locked) {
+      store.toast(this.t.pageLockedCannotChange, 3000, { hat: "error" });
+      store.playSound("error");
+      return;
+    }
+    this._deleteButtonTap();
+  }
+  /**
+   * Merlin: publish the page being viewed if it is unpublished, and the
+   * other way round. Same save the page menu sends.
+   */
+  _togglePublishedFromMerlin() {
+    const item = toJS(store.activeItem);
+    if (!item || !item.id) {
+      return;
+    }
+    SuperDaemonInstance.close();
+    const metadata = item.metadata || {};
+    if (metadata.locked) {
+      store.toast(this.t.pageLockedCannotChange, 3000, { hat: "error" });
+      store.playSound("error");
+      return;
+    }
+    const raw = metadata.published;
+    const published = !(raw === false || raw === "0" || raw === 0);
+    store.playSound("click");
+    globalThis.dispatchEvent(
+      new CustomEvent("haxcms-save-node-details", {
+        bubbles: true,
+        composed: true,
+        cancelable: true,
+        detail: {
+          id: item.id,
+          idOrSlug: item.id,
+          operation: "setPublished",
+          published: !published,
+        },
+      }),
+    );
+  }
   _deleteButtonTap(e) {
     store.playSound("click");
     const activeTitle =
@@ -9940,7 +10966,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       views: this.t.views || "Views",
       reports: this.t.dashboard,
       "reports-accessibility": `${this.t.dashboard} › Accessibility`,
-      "reports-content": `${this.t.dashboard} › Content`,
+      "reports-content": `${this.t.dashboard} › Content health`,
       "reports-links": `${this.t.dashboard} › Links`,
       "reports-media": `${this.t.dashboard} › Media`,
       "reports-instructional": `${this.t.dashboard} › Instructional`,

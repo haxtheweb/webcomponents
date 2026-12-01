@@ -668,6 +668,27 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
   /**
    * Check if an element is an image element by tag name or schema metadata
    */
+  /**
+   * Is this app store entry the site's own file store? HAXcms backends mark
+   * it with details.siteFiles; older backends only gave it the author
+   * "HAXCMS" or the title "Local files", which still count.
+   */
+  isSiteFilesApp(app) {
+    if (!app || typeof app !== "object" || !app.details) {
+      return false;
+    }
+    const details = app.details;
+    if (details.siteFiles === true) {
+      return true;
+    }
+    const author = String(details.author || "")
+      .trim()
+      .toLowerCase();
+    const title = String(details.title || "")
+      .trim()
+      .toLowerCase();
+    return author === "haxcms" || title === "local files";
+  }
   _isImageElement(element) {
     if (!element || !element.tagName) {
       return false;
@@ -3331,6 +3352,8 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
       "iframe",
       "video",
       "audio",
+      // captions and descriptions for audio and video (WebVTT)
+      "track",
       "picture",
       "section",
       "dl",
@@ -3915,6 +3938,9 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
     this.skipExitTrap = false;
     this.appStoreLoaded = false;
     this.elementList = {};
+    // live verdicts under Configure fields, by property (see
+    // registerFieldFeedback)
+    this.__fieldFeedback = {};
     //if hax-tray-elementAlign exists use that other wise left
     this.elementAlign = localStorageGet("hax-tray-elementAlign");
     if (!this.elementAlign || this.elementAlign == null) {
@@ -5647,8 +5673,8 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
         eventName: "super-daemon-run-program",
         path: "/sources/" + app.details.title.toLowerCase(),
         // media search sits after Insert blocks (blocks rank 0): a group
-        // follows the rank of its best result. Local files leads the group
-        priority: app.details.title.toLowerCase() === "local files" ? 10 : 20,
+        // follows the rank of its best result. The site's files lead the group
+        priority: this.isSiteFilesApp(app) ? 10 : 20,
       });
       // preconnect apps at registration time
       if (app.connection && app.connection.protocol && app.connection.url) {
@@ -6222,6 +6248,38 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
   /**
    * refresh / rebuild the form based on active item
    */
+  /**
+   * Register a live verdict for a Configure field. While the author types in
+   * a field named `property` (alt, media-title...), the tray asks
+   * `provider(value, node)` and shows what it returns under the field:
+   * `{ status: "fix" | "check" | "ok", label, text }`, or null for nothing.
+   * It may add `toggle: { label, checked, onChange(checked, field) }` for a
+   * switch under the verdict (alt text's "Decorative image").
+   * The application decides the rules (HAXcms uses the same ones as its
+   * Dashboard reports), so editor and reports agree.
+   * @param {string} property the element property the field edits
+   * @param {Function} provider (value, node) => verdict or null
+   */
+  registerFieldFeedback(property, provider) {
+    if (typeof property !== "string" || typeof provider !== "function") {
+      return;
+    }
+    this.__fieldFeedback[property] = provider;
+  }
+  /**
+   * The verdict for one field's current value on `node`, or null
+   */
+  fieldFeedback(property, value, node) {
+    const provider = this.__fieldFeedback[property];
+    if (!provider || !node) {
+      return null;
+    }
+    try {
+      return provider(value, node) || null;
+    } catch {
+      return null;
+    }
+  }
   async refreshActiveNodeForm() {
     this.haxTray.activeHaxElement = await nodeToHaxElement(
       this.haxTray.activeNode,

@@ -1,11 +1,10 @@
-import { fixture, expect, html } from "@open-wc/testing";
+import { fixture, expect, html, waitUntil } from "@open-wc/testing";
 
-import "../voice-recorder.js";
+import { recordingTime } from "../voice-recorder.js";
 import {
   installFakeMediaEnvironment,
   rejectGetUserMedia,
   resetFakeWorkerBehavior,
-  settle,
   silenceConsoleError,
   waitForEvent,
 } from "./vmsg-fakes.js";
@@ -85,20 +84,29 @@ describe("voice-recorder defaults and rendering", () => {
     expect(el.label).to.equal("Activate Recorder");
     expect(el.constructor.tag).to.equal("voice-recorder");
   });
-  it("renders the activate button with a custom label", async () => {
+  it("renders the activate action with a custom label", async () => {
     const el = await fixture(
       html`<voice-recorder label="Say something"></voice-recorder>`,
     );
     await el.updateComplete;
-    const button = el.shadowRoot.querySelector("simple-icon-button-lite");
+    const button = el.shadowRoot.querySelector("button.activate");
     expect(button).to.exist;
-    expect(button.getAttribute("icon")).to.equal("av:mic");
+    expect(button.classList.contains("ddd-block-action")).to.be.true;
+    expect(button.classList.contains("has-text")).to.be.true;
+    expect(
+      button.querySelector("simple-icon-lite").getAttribute("icon"),
+    ).to.equal("av:mic");
     expect(button.textContent.trim()).to.equal("Say something");
+  });
+  it("shows the time as mm:ss", () => {
+    expect(recordingTime(0)).to.equal("00:00");
+    expect(recordingTime(65400)).to.equal("01:05");
   });
 });
 
 describe("voice-recorder recording state machine", () => {
   let env;
+  const action = (el, name) => el.shadowRoot.querySelector(`button.${name}`);
   beforeEach(() => {
     resetFakeWorkerBehavior();
     env = installFakeMediaEnvironment();
@@ -117,51 +125,49 @@ describe("voice-recorder recording state machine", () => {
     const ready = waitForEvent(el, "vmsg-ready");
     el.recording = true;
     await el.updateComplete;
-    // the activate button is hidden while a recording session is open
-    expect(el.shadowRoot.querySelector("simple-icon-button-lite")).to.not.exist;
+    // the activate action is gone while a session is open
+    expect(action(el, "activate")).to.not.exist;
     await ready;
-    expect(el.querySelector(".vmsg-popup")).to.exist;
-    const row = el.querySelector(".vmsg-record-row");
-    const recordBtn = row.children[0];
-    const stopBtn = row.children[1];
-    const saveBtn = row.children[3];
-    // start a take
-    recordBtn.click();
-    expect(stopBtn.style.display).to.equal("");
-    expect(recordBtn.style.display).to.equal("none");
+    await el.updateComplete;
+    expect(action(el, "record").textContent.trim()).to.equal("Record");
+    expect(el.shadowRoot.querySelector("[role=timer]").textContent).to.equal(
+      "00:00",
+    );
+    // start a take: only Stop is offered
+    action(el, "record").click();
+    await el.updateComplete;
+    expect(action(el, "stop")).to.exist;
+    expect(action(el, "record")).to.not.exist;
+    expect(action(el, "save")).to.not.exist;
     // stop the take; the stubbed worker replies with an mp3 blob
-    stopBtn.click();
-    await settle();
-    expect(saveBtn.style.display).to.equal("");
-    expect(recordBtn.innerHTML).to.equal("Rerecord");
-    // saving resolves record() and the wrapper emits the blob
+    action(el, "stop").click();
+    await waitUntil(() => action(el, "save"), "save offered after a take");
+    expect(action(el, "record").textContent.trim()).to.equal("Record again");
+    expect(action(el, "preview")).to.exist;
+    // saving emits the take and closes the session
     const emitted = waitForEvent(el, "voice-recorder-recording-blob");
-    saveBtn.click();
+    action(el, "save").click();
     await emitted;
     expect(blobs).to.have.lengthOf(1);
     expect(blobs[0]).to.be.instanceOf(Blob);
     expect(el.recording).to.be.false;
-    expect(el.innerHTML.trim()).to.equal("");
     await el.updateComplete;
-    expect(el.shadowRoot.querySelector("simple-icon-button-lite")).to.exist;
+    expect(action(el, "activate")).to.exist;
   });
 
-  it("toggleRecording starts the recorder from the activate button", async () => {
+  it("toggleRecording opens a session from the activate action", async () => {
     const el = await fixture(html`<voice-recorder></voice-recorder>`);
     const ready = waitForEvent(el, "vmsg-ready");
-    el.shadowRoot.querySelector("simple-icon-button-lite").click();
+    action(el, "activate").click();
     expect(el.recording).to.be.true;
     await ready;
-    expect(el.querySelector(".vmsg-popup")).to.exist;
-    // cancel without a take: record() rejects because no blob was made
-    el.querySelector(".vmsg-save-button").click();
-    await settle();
-    // the rejection handler resets the recording state and clears the
-    // cancelled form so the activate button comes back without a reload
-    expect(el.recording).to.be.false;
     await el.updateComplete;
-    expect(el.querySelector(".vmsg-popup")).to.not.exist;
-    expect(el.shadowRoot.querySelector("simple-icon-button-lite")).to.exist;
+    expect(action(el, "record")).to.exist;
+    // closing the session lets the microphone go
+    el.recording = false;
+    await el.updateComplete;
+    expect(el._recorder).to.equal(null);
+    expect(action(el, "activate")).to.exist;
   });
 
   it("recovers when the microphone is denied", async () => {
@@ -170,18 +176,14 @@ describe("voice-recorder recording state machine", () => {
     const el = await fixture(html`<voice-recorder></voice-recorder>`);
     el.recording = true;
     await el.updateComplete;
-    await settle(50);
+    await waitUntil(() => !el.recording, "session closed");
     quiet.restore();
-    // the fork draws an alerting error and now settles the record()
-    // promise, so the wrapper resets instead of leaving recording stuck
-    const error = el.querySelector(".vmsg-error");
+    await el.updateComplete;
+    // the error stays on screen so the user knows why it failed
+    const error = el.shadowRoot.querySelector(".error");
     expect(error).to.exist;
     expect(error.getAttribute("role")).to.equal("alert");
     expect(error.textContent).to.equal("Error: no microphone");
-    expect(el.recording).to.be.false;
-    await el.updateComplete;
-    expect(el.shadowRoot.querySelector("simple-icon-button-lite")).to.exist;
-    // the error message stays visible so the user knows why it failed
-    expect(el.querySelector(".vmsg-error")).to.exist;
+    expect(action(el, "activate")).to.exist;
   });
 });

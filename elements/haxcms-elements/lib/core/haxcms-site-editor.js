@@ -29,6 +29,7 @@ import {
   SITE_DETAIL_OPERATIONS,
   IN_PLACE_FIELD_LABELS,
 } from "./utils/HAXCMSInPlaceFields.js";
+import { ensureItemPageBreak } from "./utils/page-content-html.js";
 
 /**
  * `haxcms-site-editor`
@@ -3133,6 +3134,12 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     // normalization for attributes like title/description is handled on
     // the backend so we do not clobber freshly edited values here.
     let body = await HAXStore.activeHaxBody.haxToContent();
+    // the body was replaced without its page-break (an import, a paste,
+    // an agent): put this page's back, built from the page as it is now,
+    // so the save keeps its title, slug and status (haxtheweb/issues#3437)
+    body = ensureItemPageBreak(body, toJS(this.activeItem), {
+      pageBreakHidden: store.platformAllows("pageBreak") === false,
+    });
     const schema = await HAXStore.htmlToHaxElements(body);
     const itemId = String(this.activeItem.id);
     this.setProcessingVisual();
