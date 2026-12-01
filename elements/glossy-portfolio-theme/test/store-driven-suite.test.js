@@ -164,6 +164,23 @@ describe("glossy-portfolio-breadcrumb store-driven trail", () => {
     );
   });
 
+  it("has the trail in its first render (a server render has no later one)", async () => {
+    store.activeId = "project-a";
+    const bc = globalThis.document.createElement("glossy-portfolio-breadcrumb");
+    // before connecting: what the first update draws comes from willUpdate
+    bc.willUpdate(new Map());
+    expect(bc.items.map((i) => i.slug)).to.deep.equal([
+      "projects",
+      "project-a",
+    ]);
+    globalThis.document.body.appendChild(bc);
+    await bc.updateComplete;
+    expect(bc.shadowRoot.querySelectorAll("ol.breadcrumb li").length).to.equal(
+      2,
+    );
+    bc.remove();
+  });
+
   it("hides the trail when the active page is the only crumb", async () => {
     store.activeId = "solo";
     const bc = await makeBreadcrumb();
@@ -321,6 +338,21 @@ describe("glossy-portfolio-card", () => {
   });
 });
 
+describe("glossy-portfolio-theme design system", () => {
+  it("turns Glossy on when it is made, before its first render", () => {
+    DesignSystemManager.addDesignSystem({
+      name: "glossy-test-other",
+      styles: [],
+      fonts: [],
+    });
+    DesignSystemManager.active = "glossy-test-other";
+    expect(DesignSystemManager.active).to.equal("glossy-test-other");
+    const theme = globalThis.document.createElement("glossy-portfolio-theme");
+    expect(theme.hasUpdated).to.equal(false);
+    expect(DesignSystemManager.active).to.equal("glossy");
+  });
+});
+
 describe("glossy-portfolio-theme store-driven rendering", () => {
   it("marks the first root page as home and renders the hero", async () => {
     store.activeId = "home";
@@ -392,6 +424,10 @@ describe("glossy-portfolio-header store-driven navigation", () => {
       "Toggle navigation menu",
     );
     expect(button.getAttribute("aria-expanded")).to.equal("false");
+  });
+
+  it("marks itself measured, which ends the first-paint bar choice", () => {
+    expect(header.hasAttribute("data-measured")).to.equal(true);
   });
 
   it("labels the logo link from the site metadata", () => {
