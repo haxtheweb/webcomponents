@@ -90,8 +90,8 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
       move: "Move",
       close: "Close",
       menuAlignment: "Menu Alignment",
-      menuLeft: "Move",
-      menuRight: "Move",
+      menuLeft: "Move panel to the left side",
+      menuRight: "Move panel to the right side",
       menuPosition: "Menu position",
       changeSideVisually:
         "Change which side of the screen the menu is affixed to visually.",
@@ -676,11 +676,14 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
           /* hax:admin-chevron points right: closed as is, open turned down */
           --a11y-collapse-transform-deg: 90deg;
           --a11y-collapse-transform-rotated-deg: 0deg;
-          /* square rows with no hover wash: the content look (rounded
-             frame, tinted hover) is for collapses on the page */
+          /* square rows: the rounded frame is for collapses on the page.
+             Hovering a row washes it like every other HAX UI control, so
+             it reads as something that opens */
           --a11y-collapse-border-radius: 0;
           --a11y-collapse-group-radius: 0;
-          --a11y-collapse-heading-hover-background-color: transparent;
+          --a11y-collapse-heading-hover-background-color: var(
+            --hax-ui-control-hover
+          );
         }
         #settingsform a11y-collapse::part(heading-id) {
           flex-direction: row-reverse;
@@ -689,6 +692,15 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
           min-height: calc(var(--hax-ui-row-height) - 1px);
           padding: 0 var(--hax-ui-gap-lg);
           border-bottom: 1px solid var(--hax-ui-line);
+          cursor: pointer;
+          transition: background-color var(--hax-ui-duration)
+            var(--hax-ui-easing);
+        }
+        /* the chevron inherits this color, so it turns the accent on
+           hover; the label keeps the text color it sets itself */
+        #settingsform a11y-collapse::part(heading-id):hover {
+          background-color: var(--hax-ui-control-hover);
+          color: var(--hax-ui-accent-strong);
         }
         /* a plain chevron, not the round toggle collapses get on the
            page */
@@ -702,7 +714,9 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
           background-color: transparent;
           color: inherit;
         }
-        /* the row names itself; no "expand" / "collapse" tooltip */
+        /* the row names itself and its hover shows it opens (wash,
+           pointer, accent chevron); an Expand / Collapse tooltip on the
+           chevron at the panel edge would only repeat that */
         #settingsform a11y-collapse::part(tooltip) {
           display: none;
         }
@@ -1314,6 +1328,66 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
       ${this.moreButtons}
     </div>`;
   }
+  /**
+   * Move the panel to the other side of the screen. It slides off the
+   * edge it is on, then slides in from the other edge, so the move reads
+   * as a move instead of a jump. With reduced motion, or without the Web
+   * Animations API, it just switches.
+   *
+   * @param {string} direction "left" or "right"
+   */
+  async _slideToSide(direction) {
+    const from = this.elementAlign;
+    const wrapper =
+      this.shadowRoot && this.shadowRoot.querySelector(".wrapper");
+    const reduce =
+      globalThis.matchMedia &&
+      globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const commit = () => {
+      HAXStore.elementAlign = direction;
+      localStorageSet("hax-tray-elementAlign", direction);
+    };
+    if (
+      this.__sliding ||
+      from === direction ||
+      reduce ||
+      !wrapper ||
+      typeof wrapper.animate !== "function"
+    ) {
+      if (!this.__sliding) {
+        commit();
+      }
+      return;
+    }
+    this.__sliding = true;
+    const timing = { duration: 180, fill: "forwards" };
+    const away = from === "left" ? "-100%" : "100%";
+    const enter = direction === "left" ? "-100%" : "100%";
+    try {
+      const slideOut = wrapper.animate(
+        [{ transform: "translateX(0)" }, { transform: `translateX(${away})` }],
+        { ...timing, easing: "cubic-bezier(0.4, 0, 1, 1)" },
+      );
+      await slideOut.finished;
+      commit();
+      // the store hands the new side over in a microtask, then Lit renders
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      await this.updateComplete;
+      const slideIn = wrapper.animate(
+        [{ transform: `translateX(${enter})` }, { transform: "translateX(0)" }],
+        { duration: 220, easing: "cubic-bezier(0, 0, 0.2, 1)" },
+      );
+      slideOut.cancel();
+      await slideIn.finished;
+    } catch {
+      // an interrupted animation still leaves the panel on its new side
+      if (HAXStore.elementAlign !== direction) {
+        commit();
+      }
+    } finally {
+      this.__sliding = false;
+    }
+  }
   get menuButtons() {
     return html`
       <hax-tray-button
@@ -1326,9 +1400,10 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
           this.elementAlign == "left" ? this.t.menuRight : this.t.menuLeft
         }"
         index="${this.elementAlign == "left" ? "1" : "0"}"
-        tooltip="${this.t.move} ${
-          this.elementAlign == "left" ? this.t.right : this.t.left
+        tooltip="${
+          this.elementAlign == "left" ? this.t.menuRight : this.t.menuLeft
         }"
+        tooltip-direction="left"
       >
       </hax-tray-button>
     `;
@@ -1752,9 +1827,7 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
           direction = directions[e.detail.index]
             ? directions[e.detail.index]
             : "left";
-        HAXStore.elementAlign = direction;
-        //set local storage
-        localStorageSet("hax-tray-elementAlign", direction);
+        this._slideToSide(direction);
         break;
       }
       case "super-daemon":

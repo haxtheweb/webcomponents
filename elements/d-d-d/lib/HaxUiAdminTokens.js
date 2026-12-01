@@ -11,6 +11,45 @@
 import { css, unsafeCSS } from "lit";
 
 /**
+ * HAX UI tooltip: one look for every tooltip in the editor and the HAXcms
+ * admin (icon buttons, field info icons, collapse rows, the top bar). A
+ * dark label (coaly, slate in dark mode) with white text, the xs admin
+ * size, a short line and a width cap so a long field description wraps
+ * instead of running across the panel. The --hax-ui-tooltip-* tokens are
+ * the source; the --simple-tooltip-* lines hand them to every
+ * simple-tooltip underneath. Usable inside any selector block (the admin
+ * :host below, the editor body in hax-ui-styles).
+ */
+export const HaxUiTooltipDeclarations = css`
+  --hax-ui-tooltip-background: light-dark(
+    var(--ddd-theme-default-coalyGray, #262626),
+    var(--ddd-theme-default-slateGray, #314d64)
+  );
+  --hax-ui-tooltip-text: var(--ddd-theme-default-white, #ffffff);
+  --hax-ui-tooltip-font-size: var(--hax-ui-font-size-xs, 12px);
+  --hax-ui-tooltip-line-height: var(--ddd-lh-140, 1.4);
+  --hax-ui-tooltip-padding: var(--ddd-spacing-1, 4px) var(--ddd-spacing-2, 8px);
+  --hax-ui-tooltip-radius: var(--ddd-radius-xs, 4px);
+  --hax-ui-tooltip-max-width: 240px;
+  --hax-ui-tooltip-font-family: var(--ddd-font-navigation, sans-serif);
+  --hax-ui-tooltip-font-weight: var(--ddd-font-weight-regular, 400);
+  --simple-tooltip-background: var(--hax-ui-tooltip-background);
+  --simple-tooltip-text-color: var(--hax-ui-tooltip-text);
+  --simple-tooltip-font-size: var(--hax-ui-tooltip-font-size);
+  --simple-tooltip-line-height: var(--hax-ui-tooltip-line-height);
+  --simple-tooltip-padding: var(--hax-ui-tooltip-padding);
+  --simple-tooltip-border-radius: var(--hax-ui-tooltip-radius);
+  --simple-tooltip-max-width: var(--hax-ui-tooltip-max-width);
+  --simple-tooltip-font-family: var(--hax-ui-tooltip-font-family);
+  --simple-tooltip-font-weight: var(--hax-ui-tooltip-font-weight);
+  --simple-tooltip-text-transform: none;
+  --simple-tooltip-opacity: 1;
+  --simple-tooltip-delay-in: 0;
+  --simple-tooltip-duration-in: 150ms;
+  --simple-tooltip-duration-out: 0;
+`;
+
+/**
  * HAX UI admin tokens: the semantic layer admin surfaces (outline designer,
  * dashboard, dialogs, trays) style themselves with. Every value maps to a
  * DDD primitive; surface, text and accent defer to the HAX UI theme tokens
@@ -25,6 +64,7 @@ import { css, unsafeCSS } from "lit";
 export const HaxUiAdminTokens = [
   css`
     :host {
+      ${HaxUiTooltipDeclarations}
       --hax-ui-surface: var(
         --hax-ui-background-color,
         light-dark(

@@ -1408,12 +1408,24 @@ export const HaxUiAdminSidePanelFields = [
     simple-fields.hax-ui-side-panel simple-fields-array-item[error] {
       border-color: var(--hax-ui-danger);
     }
+    /* the panel is narrow, so an item's controls get their own row at
+       the top (move on the left, show fields on the right) and its
+       preview fields take the full width under them, instead of three
+       things squeezed into one row */
     simple-fields.hax-ui-side-panel simple-fields-array-item::part(heading) {
+      flex-wrap: wrap;
       align-items: center;
       gap: var(--hax-ui-gap);
     }
+    simple-fields.hax-ui-side-panel simple-fields-array-item::part(drag) {
+      order: 0;
+    }
+    simple-fields.hax-ui-side-panel simple-fields-array-item::part(expand) {
+      order: 1;
+    }
     simple-fields.hax-ui-side-panel simple-fields-array-item::part(preview) {
-      flex: 1 1 auto;
+      order: 2;
+      flex: 1 1 100%;
       min-width: 0;
       max-width: none;
       margin: 0;
@@ -1425,16 +1437,22 @@ export const HaxUiAdminSidePanelFields = [
       flex: 0 0 auto;
       margin: 0;
     }
+    simple-fields.hax-ui-side-panel simple-fields-array-item::part(expand) {
+      margin-inline-start: auto;
+    }
     simple-fields.hax-ui-side-panel
       simple-fields-array-item[aria-expanded="true"]::part(content) {
       margin-top: var(--hax-ui-gap);
       padding-top: var(--hax-ui-gap);
       border-top: 1px solid var(--hax-ui-line);
     }
+    /* an open item: its other fields take the full width, then copy and
+       remove sit together at the end of their own row */
     simple-fields.hax-ui-side-panel
       simple-fields-array-item::part(content-inner) {
-      flex-wrap: nowrap;
+      flex-wrap: wrap;
       align-items: flex-end;
+      justify-content: flex-end;
       gap: var(--hax-ui-gap);
     }
     /* fields inside an item are rows of the item, not of the form: no

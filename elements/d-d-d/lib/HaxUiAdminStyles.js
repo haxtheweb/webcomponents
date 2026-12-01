@@ -42,6 +42,7 @@ export {
 export {
   HAX_UI_DARK_CHROME,
   HaxUiDarkChromeDeclarations,
+  HaxUiTooltipDeclarations,
 } from "./HaxUiAdminTokens.js";
 export { HaxUiAdminIcons } from "./HaxUiAdminIcons.js";
 export { HaxUiAdminShell } from "./HaxUiAdminShell.js";

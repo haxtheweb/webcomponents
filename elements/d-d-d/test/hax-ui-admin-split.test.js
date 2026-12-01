@@ -14,6 +14,7 @@ const HOME = {
   HaxUiAdminPrimitives: tokensModule,
   HAX_UI_DARK_CHROME: tokensModule,
   HaxUiDarkChromeDeclarations: tokensModule,
+  HaxUiTooltipDeclarations: tokensModule,
   HaxUiAdminIcons: iconsModule,
   HaxUiAdminControls: controlsModule,
   HaxUiAdminSimpleFields: controlsModule,

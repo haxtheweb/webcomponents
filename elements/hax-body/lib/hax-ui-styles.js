@@ -3,6 +3,7 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { css, html, LitElement } from "lit";
+import { HaxUiTooltipDeclarations } from "@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js";
 
 export const HaxUiText = [
   css`
@@ -168,17 +169,13 @@ export const HaxUiColors = [
     }
   `,
 ];
+/* the one HAX UI tooltip look (d-d-d HaxUiTooltipDeclarations), so a
+   tooltip on the page while editing matches the ones in the tray and the
+   HAXcms admin instead of inverting with the theme */
 export const HaxUiTooltip = [
   css`
     body {
-      --simple-tooltip-background: var(--hax-ui-color);
-      --simple-tooltip-text-color: var(--hax-ui-background-color);
-      --simple-tooltip-opacity: 1;
-      --simple-tooltip-delay-in: 0;
-      --simple-tooltip-duration-in: 300ms;
-      --simple-tooltip-duration-out: 0;
-      --simple-tooltip-border-radius: 2px;
-      --simple-tooltip-font-size: var(--hax-ui-font-size-xs);
+      ${HaxUiTooltipDeclarations}
     }
   `,
 ];

@@ -157,39 +157,51 @@ export const SimpleFieldsLabelStyles = [
 ];
 export const SimpleFieldsTooltipStyles = [
   css`
-    /* DDD tooltip: white text on coaly (light) / slate (dark), the same
-       label the DDD block tooltips use */
+    /* the HAX UI tooltip (d-d-d HaxUiTooltipDeclarations): white text on
+       coaly (light) / slate (dark), xs size, capped width. The
+       --simple-fields-tooltip-* properties still win when a page sets
+       them; the --hax-ui-tooltip-* tokens come next, so a field's info
+       tooltip and its buttons' tooltips look the same as the rest of
+       the editor */
     simple-tooltip,
     simple-toolbar-button::part(tooltip),
     simple-toolbar-menu::part(tooltip) {
       --simple-tooltip-background: var(
         --simple-fields-tooltip-background-color,
-        light-dark(
-          var(--ddd-theme-default-coalyGray, #262626),
-          var(--ddd-theme-default-slateGray, #314d64)
+        var(
+          --hax-ui-tooltip-background,
+          light-dark(
+            var(--ddd-theme-default-coalyGray, #262626),
+            var(--ddd-theme-default-slateGray, #314d64)
+          )
         )
       );
       --simple-tooltip-text-color: var(
         --simple-fields-tooltip-color,
-        var(--ddd-theme-default-white, #ffffff)
+        var(--hax-ui-tooltip-text, var(--ddd-theme-default-white, #ffffff))
       );
+      --simple-tooltip-font-size: var(
+        --simple-fields-tooltip-font-size,
+        var(--hax-ui-tooltip-font-size, 12px)
+      );
+      --simple-tooltip-line-height: var(
+        --simple-fields-tooltip-line-height,
+        var(--hax-ui-tooltip-line-height, 1.4)
+      );
+      --simple-tooltip-padding: var(
+        --hax-ui-tooltip-padding,
+        var(--ddd-spacing-1, 4px) var(--ddd-spacing-2, 8px)
+      );
+      --simple-tooltip-border-radius: var(
+        --simple-fields-tooltip-border-radius,
+        var(--hax-ui-tooltip-radius, var(--ddd-radius-xs, 4px))
+      );
+      --simple-tooltip-max-width: var(--hax-ui-tooltip-max-width, 240px);
       --simple-tooltip-opacity: 1;
       text-transform: var(--simple-fields-tooltip-text-transform, unset);
       font-family: var(
         --simple-fields-detail-font-family,
         var(--simple-fields-font-family, sans-serif)
-      );
-      font-size: var(
-        --simple-fields-tooltip-font-size,
-        var(--simple-fields-detail-font-size, 12px)
-      );
-      line-height: var(
-        --simple-fields-tooltip-line-height,
-        var(--simple-fields-detail-line-height, 22px)
-      );
-      border-radius: var(
-        --simple-fields-border-radius,
-        var(--simple-fields-tooltip-border-radius, 2px)
       );
     }
   `,
