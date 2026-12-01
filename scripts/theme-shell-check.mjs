@@ -35,9 +35,18 @@
  *   yarn test:theme-shells --cli <folder>        build with this HAX CLI checkout
  *   yarn test:theme-shells --json <file>         write every measurement to a file
  *   yarn test:theme-shells --update-baseline     write the measured themes into the baseline
+ *   yarn test:theme-shells --cpu-slowdown 6      load each page with the CPU slowed this many times
+ *   yarn test:theme-shells --report-only         list regressions as warnings and exit 0
  *
- * Exit 1 on a regression, 0 otherwise. Themes that fail to build or load are
- * listed as advisory.
+ * Speed matters: on a fast machine a theme's code can take over before the
+ * first paint, so whatever its drawn copy gets wrong is never seen; a slow
+ * phone (or a slow shared runner) paints the drawn copy first. Measure with
+ * --cpu-slowdown (or THEME_SHELLS_CPU_SLOWDOWN) to see what a slow device
+ * sees; the baseline is measured without it.
+ *
+ * Exit 1 on a regression, 0 otherwise (always 0 with --report-only, or
+ * THEME_SHELLS_REPORT_ONLY=1). Themes that fail to build or load are listed
+ * as advisory.
  */
 import { spawn } from "node:child_process";
 import console from "node:console";
@@ -118,6 +127,33 @@ const option = (name) => {
   const at = args.indexOf(name);
   return at === -1 ? null : args[at + 1];
 };
+
+/**
+ * How many times slower the CPU runs while a page loads (Chromium's CPU
+ * throttling); 1 for full speed. Values outside 1 to 20 are full speed.
+ * @param {string|null|undefined} value
+ * @returns {number}
+ */
+export function cpuSlowdown(value) {
+  const n = Number(value);
+  return Number.isFinite(n) && n >= 1 && n <= 20 ? n : 1;
+}
+let slowdown = 1;
+
+/**
+ * A GitHub Actions warning annotation for one regression (the job stays
+ * green; the warning shows on the run and the pull request)
+ * @param {string} text
+ * @returns {string}
+ */
+export function warningAnnotation(text) {
+  const escape = (value) =>
+    String(value)
+      .replace(/%/g, "%25")
+      .replace(/\r/g, "%0D")
+      .replace(/\n/g, "%0A");
+  return `::warning title=Server-drawn theme::${escape(text)}`;
+}
 
 function readJson(file, fallback) {
   try {
@@ -385,6 +421,10 @@ async function measureOnce(browser, url, width, tag) {
     viewport: { width, height: 900 },
   });
   const page = await context.newPage();
+  if (slowdown > 1) {
+    const cdp = await context.newCDPSession(page);
+    await cdp.send("Emulation.setCPUThrottlingRate", { rate: slowdown });
+  }
   // nothing outside this machine: the test pages need none of it
   await page.route(/^https?:\/\//, (route) => {
     const host = new URL(route.request().url()).hostname;
@@ -516,8 +556,15 @@ async function main() {
     return 1;
   }
   const port = Number(option("--port") || 8190);
+  slowdown = cpuSlowdown(
+    option("--cpu-slowdown") || process.env.THEME_SHELLS_CPU_SLOWDOWN,
+  );
+  const reportOnly =
+    flag("--report-only") || process.env.THEME_SHELLS_REPORT_ONLY === "1";
   const work = fs.mkdtempSync(path.join(os.tmpdir(), "theme-shells-"));
-  console.log(`theme-shells: ${keys.length} theme(s): ${keys.join(", ")}`);
+  console.log(
+    `theme-shells: ${keys.length} theme(s): ${keys.join(", ")}${slowdown > 1 ? ` (CPU ${slowdown}x slower)` : ""}`,
+  );
   const base = await makeBaseSite(cli, work);
   const advisory = [];
   for (const key of keys) {
@@ -564,7 +611,13 @@ async function main() {
   if (process.env.GITHUB_STEP_SUMMARY) {
     fs.appendFileSync(
       process.env.GITHUB_STEP_SUMMARY,
-      `## Server-drawn themes\n\n${summary}\n\n${
+      `## Server-drawn themes\n\n${
+        slowdown > 1 ? `Measured with the CPU ${slowdown}x slower.\n\n` : ""
+      }${
+        failures.length
+          ? `Regressions${reportOnly ? " (informational, not blocking)" : ""}:\n\n${failures.map((f) => `- ${f}`).join("\n")}\n\n`
+          : ""
+      }${summary}\n\n${
         advisory.length
           ? `Advisory:\n\n${advisory.map((a) => `- ${a}`).join("\n")}\n\n`
           : ""
@@ -589,6 +642,15 @@ async function main() {
   }
   advisory.forEach((a) => console.log(`advisory: ${a}`));
   fs.rmSync(work, { recursive: true, force: true });
+  if (failures.length && reportOnly && !flag("--update-baseline")) {
+    if (process.env.GITHUB_ACTIONS) {
+      failures.forEach((f) => console.log(warningAnnotation(f)));
+    }
+    console.log(
+      `\ntheme-shells: ${failures.length} regression(s), reported only:\n${failures.map((f) => `  ${f}`).join("\n")}`,
+    );
+    return 0;
+  }
   if (failures.length && !flag("--update-baseline")) {
     console.error(
       `\ntheme-shells: ${failures.length} regression(s):\n${failures.map((f) => `  ${f}`).join("\n")}`,
