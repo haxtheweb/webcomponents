@@ -118,8 +118,15 @@
     "developer": []
   },
   "saveOptions": {
-    "wipeSlot": true,
-    "unsetAttributes": ["deck", "status", "rendered", "slide", "mode"]
+    "wipeSlot": false,
+    "unsetAttributes": [
+      "deck",
+      "status",
+      "rendered",
+      "slide",
+      "mode",
+      "narration"
+    ]
   },
   "demoSchema": [
     {

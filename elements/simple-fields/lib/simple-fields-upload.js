@@ -35,6 +35,21 @@ import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
  * @class SimpleFieldsUpload
  * @extends {SimpleFieldsFieldsetBehaviors(LitElement)}
  */
+/**
+ * A recording's file name: when it was made, to the second, so a list of
+ * uploads reads in order (voice-recording-2026-11-30-204512.mp3)
+ * @param {Date} date when the recording was saved
+ * @returns {string}
+ */
+export function voiceRecordingName(date) {
+  const two = (n) => String(n).padStart(2, "0");
+  return `voice-recording-${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(
+    date.getDate(),
+  )}-${two(date.getHours())}${two(date.getMinutes())}${two(
+    date.getSeconds(),
+  )}.mp3`;
+}
+
 class SimpleFieldsUpload extends I18NMixin(
   SimpleFieldsFieldsetBehaviors(LitElement),
 ) {
@@ -227,32 +242,61 @@ class SimpleFieldsUpload extends I18NMixin(
           margin: 0 auto;
         }
 
-        /** voice stuff which is in lite dom below */
+        /* the voice recorder draws its buttons in its light DOM, which
+           sits here: they are admin buttons, an outline with an icon and a
+           label in the text color, so they read in light and dark */
         .vmsg-button {
-          border: var(--ddd-border-size-sm) solid
-            var(--ddd-theme-default-limestoneGray, #ccc);
-          border-radius: var(--ddd-radius-sm, 4px);
-          padding: var(--ddd-spacing-1, 4px) var(--ddd-spacing-2, 8px);
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: var(--ddd-spacing-1, 4px);
+          box-sizing: border-box;
+          min-height: var(--ddd-spacing-8, 32px);
           margin: 0 var(--ddd-spacing-1, 4px);
+          padding: 0 var(--ddd-spacing-3, 12px);
+          border: 1px solid
+            light-dark(
+              var(--ddd-theme-default-slateGray, #314d64),
+              var(--ddd-theme-default-limestoneGray, #a2aaad)
+            );
+          border-radius: var(--ddd-radius-sm, 4px);
+          background-color: transparent;
+          color: inherit;
           font-family: var(--ddd-font-navigation, sans-serif);
-          font-size: var(--ddd-font-size-6xs);
-          min-width: 60px;
-          text-align: center;
+          font-size: var(--ddd-font-size-4xs, 16px);
           cursor: pointer;
+          --simple-icon-width: var(--ddd-icon-4xs, 16px);
+          --simple-icon-height: var(--ddd-icon-4xs, 16px);
         }
+        /* recording is the one red mark, on the icon, beside the word */
         .vmsg-button.vmsg-record-button,
         .vmsg-button.vmsg-stop-button {
-          background-color: var(--ddd-theme-default-error, #d32f2f);
-          color: white;
+          --simple-icon-color: light-dark(
+            var(--ddd-theme-default-original87Pink, #bc204b),
+            var(--ddd-theme-default-discoveryCoral, #f2665e)
+          );
         }
+        /* saving the take is the main action: filled */
         .vmsg-button.vmsg-save-button {
-          background-color: var(--ddd-theme-default-success, #4caf50);
-          color: white;
+          border-color: transparent;
+          background-color: light-dark(
+            var(--ddd-theme-default-nittanyNavy, #001e44),
+            var(--ddd-theme-default-linkLight, #cce9ff)
+          );
+          color: light-dark(
+            var(--ddd-theme-default-white, #ffffff),
+            var(--ddd-theme-default-potentialMidnight, #000321)
+          );
+        }
+        .vmsg-button:focus-visible {
+          outline: var(--ddd-focus-ring, 2px solid currentColor);
+          outline-offset: var(--ddd-focus-offset, 2px);
         }
         .vmsg-timer {
           padding: var(--ddd-spacing-1, 4px);
           font-family: var(--ddd-font-navigation, sans-serif);
-          font-size: var(--ddd-font-size-3xs, 11px);
+          font-size: var(--ddd-font-size-4xs, 16px);
+          font-variant-numeric: tabular-nums;
         }
         #add-hidden {
           display: none;
@@ -827,10 +871,7 @@ class SimpleFieldsUpload extends I18NMixin(
    * We got a new photo
    */
   __newAudioShowedUp(e) {
-    let file = new File(
-      [e.detail.value],
-      "voice-recording-" + e.timeStamp + ".mp3",
-    );
+    let file = new File([e.detail.value], voiceRecordingName(new Date()));
     this.shadowRoot.querySelector("#fileupload").addFile(file);
     this.shadowRoot.querySelector("#fileupload").uploadFiles();
     // the recorder is gone, so show the upload options again; left on

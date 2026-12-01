@@ -63,6 +63,14 @@ describe("simple-fields-upload integration with simple-file-upload", () => {
     expect(addedFile.name).to.include(".mp3");
   });
 
+  it("names a recording by when it was made, to the second", async () => {
+    const { voiceRecordingName } =
+      await import("../lib/simple-fields-upload.js");
+    expect(voiceRecordingName(new Date(2026, 10, 30, 20, 45, 7))).to.equal(
+      "voice-recording-2026-11-30-204507.mp3",
+    );
+  });
+
   it("__newScreenRecordingShowedUp adds a file to the inner upload", async () => {
     const upload = element.shadowRoot.querySelector("simple-file-upload");
     let addedFile = null;

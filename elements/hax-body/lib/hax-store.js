@@ -3331,6 +3331,8 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
       "iframe",
       "video",
       "audio",
+      // captions and descriptions for audio and video (WebVTT)
+      "track",
       "picture",
       "section",
       "dl",

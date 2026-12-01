@@ -1192,3 +1192,12 @@ describe("hax-store primitives + registration wiring", () => {
     });
   });
 });
+
+describe("hax-store valid tags", () => {
+  it("allows track in content, for captions on audio and video", () => {
+    const tags = HAXStore.__validTags();
+    expect(tags).to.include("audio");
+    expect(tags).to.include("video");
+    expect(tags).to.include("track");
+  });
+});

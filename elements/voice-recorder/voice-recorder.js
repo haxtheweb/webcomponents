@@ -21,15 +21,25 @@ class VoiceRecorder extends LitElement {
           display: block;
           font-family: var(--ddd-font-navigation, sans-serif);
         }
+        /* an admin button: outline, mic icon and label in the text color,
+           so it reads in light and dark (was white text on yellow) */
         simple-icon-button-lite {
-          font-size: var(--ddd-font-size-3xs, 11px);
-          padding: var(--ddd-spacing-1, 4px) var(--ddd-spacing-2, 8px);
+          display: inline-flex;
+          box-sizing: border-box;
+          min-height: var(--ddd-spacing-8, 32px);
           margin: var(--ddd-spacing-1, 4px);
+          padding: 0 var(--ddd-spacing-3, 12px);
+          border: 1px solid
+            light-dark(
+              var(--ddd-theme-default-slateGray, #314d64),
+              var(--ddd-theme-default-limestoneGray, #a2aaad)
+            );
           border-radius: var(--ddd-radius-sm, 4px);
-          background-color: var(--ddd-theme-default-keystoneYellow, #ffd100);
-          color: var(--ddd-theme-default-coalyGray, #444);
-          border: var(--ddd-border-size-sm) solid
-            var(--ddd-theme-default-limestoneGray, #ccc);
+          background-color: transparent;
+          color: inherit;
+          font-size: var(--ddd-font-size-4xs, 16px);
+          --simple-icon-width: var(--ddd-icon-4xs, 16px);
+          --simple-icon-height: var(--ddd-icon-4xs, 16px);
         }
       `,
     ];

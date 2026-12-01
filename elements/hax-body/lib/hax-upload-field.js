@@ -436,6 +436,15 @@ class HaxUploadField extends winEventsElement(I18NMixin(SimpleFieldsUpload)) {
           grid-row: 1;
           min-inline-size: 0;
         }
+        /* while recording or taking a photo, cancel sits on its own row
+           above the recorder rather than over the source buttons (it was
+           absolutely placed on top of the microphone button) */
+        :host([compact]) #fileupload > #cancel {
+          position: static;
+          grid-column: 1 / -1;
+          justify-self: end;
+          opacity: 1;
+        }
         :host([compact]) #fileupload > #upload {
           grid-column: 2;
           grid-row: 1;
@@ -509,8 +518,22 @@ class HaxUploadField extends winEventsElement(I18NMixin(SimpleFieldsUpload)) {
         :host([compact]) #url::part(option-inner) {
           display: flex;
           flex: 1 1 auto;
+          align-self: stretch;
           align-items: center;
           min-inline-size: 0;
+        }
+        /* the input fills the box, so a tap anywhere in the URL box lands
+           on it (WCAG 2.5.8): before, only a 21px strip in the middle did */
+        :host([compact]) #url::part(option-input) {
+          align-self: stretch;
+          box-sizing: border-box;
+          min-block-size: calc(
+            var(
+                --hax-upload-field-control-height,
+                var(--ddd-textfield-height-sm, 40px)
+              ) -
+              2px
+          );
         }
         :host([compact]) #url::part(option-input) {
           flex: 1 1 auto;

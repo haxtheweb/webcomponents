@@ -29,7 +29,6 @@ import {
 } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-button-lite.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
-import { parseVTT, clock } from "./lib/slide-deck-vtt.js";
 
 // learner data milestones: the deck is split in four quarters by slide; a
 // quarter is gone through once every slide in it was shown. progressed is
@@ -45,6 +44,12 @@ export const SLIDE_DECK_SPEEDS = ["0.75", "1", "1.25", "1.5", "2"];
 export const SLIDE_DECK_SILENT_SECONDS = 10;
 const NARRATION_PREFS_KEY = "slide-deck-narration";
 
+/** seconds as m:ss */
+export function clock(value) {
+  const total = Math.max(0, Math.floor(Number(value) || 0));
+  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
+}
+
 /**
  * `slide-deck`
  * Presents a PPTX deck imported by HAXcms, from the deck.json manifest written
@@ -56,9 +61,12 @@ const NARRATION_PREFS_KEY = "slide-deck-narration";
  * on screen, so a deck costs nothing until it is looked at and still works when
  * the renderer cannot run.
  *
- * Narration (haxtheweb/issues#3122): `narration` ties an audio file, and
- * optionally a WebVTT captions file, to slides by number:
- *   narration='[{"slide":1,"audio":"files/…mp3","captions":"files/…vtt"}]'
+ * Narration (haxtheweb/issues#3122): an audio file per slide, with an
+ * optional WebVTT captions file, kept in the light DOM so the page works
+ * without this element or JavaScript:
+ *   <audio data-slide="1" src="files/…mp3" controls preload="auto">
+ *     <track kind="captions" src="files/…vtt" srclang="en" label="Captions">
+ *   </audio>
  * It is recorded or uploaded per slide in the HAX editor, so it needs nothing
  * from the backend beyond file uploads. A deck with any audio offers Listen
  * (the narration plays and moves the slides on; a slide with nothing recorded
@@ -208,7 +216,7 @@ export class SlideDeck extends DDDSuper(I18NMixin(LitElement)) {
        * Narration recorded or uploaded per slide:
        * `[{ slide, audio, captions }]`, file paths relative to the site.
        */
-      narration: { type: Array },
+      narration: { type: Array, attribute: false },
       /** Seconds a slide with nothing recorded stays up while the lecture plays (10 when unset). */
       silentSeconds: { type: Number, attribute: "silent-seconds" },
       listening: { type: Boolean, state: true },
@@ -224,6 +232,8 @@ export class SlideDeck extends DDDSuper(I18NMixin(LitElement)) {
 
   connectedCallback() {
     super.connectedCallback();
+    this._readNarrationFromLightDom();
+    this._watchNarrationLightDom();
     globalThis.addEventListener("hashchange", this._onHashChange);
     this.addEventListener("fullscreenchange", this._onFullscreenChange);
     globalThis.addEventListener("pagehide", this._learnerLeaveHandler);
@@ -543,8 +553,8 @@ export class SlideDeck extends DDDSuper(I18NMixin(LitElement)) {
   }
 
   /**
-   * Narration: the entry recorded or uploaded for a slide, or null when the
-   * slide has no audio or captions file
+   * Narration: what is tied to a slide, `{ slide, audio, captions }`, or
+   * null when the slide has no audio and no captions file
    */
   narrationFor(slide) {
     if (!slide) {
@@ -570,38 +580,143 @@ export class SlideDeck extends DDDSuper(I18NMixin(LitElement)) {
     return narration && narration.audio ? narration : null;
   }
 
-  /** Narration: the audio element, made on first use */
-  get _player() {
-    if (!this.__player) {
-      const player = globalThis.document.createElement("audio");
-      player.preload = "metadata";
-      player.addEventListener("timeupdate", () => {
-        this._time = player.currentTime;
-        this.requestUpdate();
-      });
-      player.addEventListener("loadedmetadata", () => {
-        this._duration = player.duration;
-        this.requestUpdate();
-      });
-      player.addEventListener("play", () => {
-        this.playing = true;
-      });
-      player.addEventListener("pause", () => {
-        this.playing = false;
-      });
-      player.addEventListener("ended", () => this._narrationEnded());
-      player.addEventListener("error", () => {
-        if (player.getAttribute("src")) {
-          this.listening = false;
-          this._announce(this.t.narrationUnavailable);
-        }
-      });
-      this.__player = player;
+  /** Narration: the light DOM audio element for a slide number */
+  _audioFor(number) {
+    return (
+      Array.from(this.children).find(
+        (child) =>
+          child.tagName === "AUDIO" && Number(child.dataset.slide) === number,
+      ) || null
+    );
+  }
+
+  /**
+   * Narration lives in the light DOM, so a page without this element (or
+   * without JavaScript) still has a player and captions per slide, and the
+   * first clip is known to anything rendering the page:
+   *   <audio data-slide="1" src="…mp3" controls preload="auto">
+   *     <track kind="captions" src="…vtt" srclang="en" label="Captions">
+   *   </audio>
+   * Read it into `narration`, the list the edit form and recording use.
+   */
+  _readNarrationFromLightDom() {
+    const list = Array.from(this.children)
+      .filter((child) => child.tagName === "AUDIO" && child.dataset.slide)
+      .map((audio) => {
+        const track = audio.querySelector("track");
+        return {
+          slide: Number(audio.dataset.slide),
+          audio: audio.getAttribute("src") || "",
+          captions: (track && track.getAttribute("src")) || "",
+        };
+      })
+      .filter((entry) => entry.slide > 0)
+      .sort((a, b) => a.slide - b.slide);
+    this.__narrationFromDom = true;
+    if (this.editing && this.deck) {
+      this._syncNarration(list);
+    } else if (JSON.stringify(list) !== JSON.stringify(this.narration)) {
+      this.narration = list;
+    } else {
+      this.__narrationFromDom = false;
     }
-    return this.__player;
+  }
+
+  /**
+   * Write `narration` back to the light DOM: one audio element per slide
+   * with a file, its captions as a track. The first clip preloads; the rest
+   * wait until they are near.
+   * @param {HTMLElement} host where to write (this, or the node being saved)
+   * @param {boolean} saving set preload from scratch, as the page is saved
+   */
+  _writeNarrationToLightDom(host = this, saving = false) {
+    const entries = (Array.isArray(host.narration) ? host.narration : [])
+      .filter((entry) => entry && (entry.audio || entry.captions))
+      .sort((a, b) => Number(a.slide) - Number(b.slide));
+    const keep = new Set();
+    let first = true;
+    entries.forEach((entry) => {
+      const number = Number(entry.slide);
+      let audio = Array.from(host.children).find(
+        (child) =>
+          child.tagName === "AUDIO" && Number(child.dataset.slide) === number,
+      );
+      if (!audio) {
+        audio = globalThis.document.createElement("audio");
+        audio.setAttribute("data-slide", number);
+        host.appendChild(audio);
+      }
+      keep.add(audio);
+      const setAttr = (el, name, value) => {
+        if (value) {
+          if (el.getAttribute(name) !== String(value)) {
+            el.setAttribute(name, value);
+          }
+        } else if (el.hasAttribute(name)) {
+          el.removeAttribute(name);
+        }
+      };
+      setAttr(audio, "src", entry.audio);
+      if (!audio.hasAttribute("controls")) {
+        audio.setAttribute("controls", "");
+      }
+      const preload = entry.audio && first ? "auto" : "none";
+      if (entry.audio) {
+        first = false;
+      }
+      if (saving || !audio.hasAttribute("preload")) {
+        audio.setAttribute("preload", preload);
+      }
+      let track = audio.querySelector("track");
+      if (entry.captions) {
+        if (!track) {
+          track = globalThis.document.createElement("track");
+          track.setAttribute("kind", "captions");
+          track.setAttribute(
+            "srclang",
+            globalThis.document.documentElement.lang || "en",
+          );
+          track.setAttribute("label", this.t.showCaptions);
+          audio.appendChild(track);
+        }
+        setAttr(track, "src", entry.captions);
+      } else if (track) {
+        track.remove();
+      }
+    });
+    Array.from(host.children)
+      .filter(
+        (child) =>
+          child.tagName === "AUDIO" && child.dataset.slide && !keep.has(child),
+      )
+      .forEach((child) => child.remove());
+  }
+
+  _watchNarrationLightDom() {
+    if (this.__narrationObserver || !globalThis.MutationObserver) {
+      return;
+    }
+    this.__narrationObserver = new MutationObserver(() =>
+      this._readNarrationFromLightDom(),
+    );
+    this.__narrationObserver.observe(this, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["src", "data-slide"],
+    });
   }
 
   _narrationUpdated(changedProperties) {
+    if (changedProperties.has("narration")) {
+      // a change from the edit form or a recording is written to the light
+      // DOM, which is what the page saves; a change read from it is not
+      if (this.__narrationFromDom) {
+        this.__narrationFromDom = false;
+      } else {
+        this._writeNarrationToLightDom();
+      }
+    }
     if (!this.deck) {
       return;
     }
@@ -618,19 +733,20 @@ export class SlideDeck extends DDDSuper(I18NMixin(LitElement)) {
     if (changedProperties.has("mode") && this.mode !== "slide") {
       this._stopListening();
     }
-    if (changedProperties.has("speed") && this.__player) {
-      this.__player.playbackRate = Number(this.speed) || 1;
+    if (changedProperties.has("speed") && this.__current) {
+      this.__current.playbackRate = Number(this.speed) || 1;
     }
   }
 
   /**
    * Narration: one entry per slide of the deck while editing, so the edit
    * form lists every slide by number and title whatever was recorded so far.
-   * Titles are for the form only; the save hook drops them.
+   * Titles are for the form only; the light DOM never carries them.
+   * @param {Array} [from] entries to start from, else the current list
    */
-  _syncNarration() {
+  _syncNarration(from) {
     const known = {};
-    (Array.isArray(this.narration) ? this.narration : []).forEach((entry) => {
+    (Array.isArray(from) ? from : this.narration || []).forEach((entry) => {
       if (entry && entry.slide) {
         known[Number(entry.slide)] = entry;
       }
@@ -646,12 +762,15 @@ export class SlideDeck extends DDDSuper(I18NMixin(LitElement)) {
     });
     if (JSON.stringify(next) !== JSON.stringify(this.narration)) {
       this.narration = next;
+    } else {
+      this.__narrationFromDom = false;
     }
   }
 
-  /** Narration: change one slide's entry */
+  /** Narration: change one slide's file */
   _setNarration(number, key, value) {
     this._syncNarration();
+    this.__narrationFromDom = false;
     this.narration = this.narration.map((entry) =>
       Number(entry.slide) === number ? { ...entry, [key]: value || "" } : entry,
     );
@@ -692,97 +811,138 @@ export class SlideDeck extends DDDSuper(I18NMixin(LitElement)) {
   }
 
   /**
-   * Narration: every slide's captions, so captions, the transcript and Read
-   * have text. The transcript is drawn with a11y-collapse, loaded only when
-   * there is a transcript to show.
+   * Narration: every slide's captions, read by the browser from each track
+   * (WebVTT), so captions, the transcript and Read have text. The
+   * transcript is drawn with a11y-collapse, loaded only when there is one.
    */
-  async _loadCaptions() {
-    const deck = this.deck;
-    const cues = {};
-    await Promise.all(
-      this.slides.map(async (slide) => {
-        const narration = this.narrationFor(slide);
-        if (!narration || !narration.captions) {
-          return;
-        }
-        try {
-          const response = await fetch(
-            new URL(narration.captions, globalThis.document.baseURI).href,
-          );
-          if (response.ok) {
-            cues[slide.number] = parseVTT(await response.text());
-          }
-        } catch {
-          // a missing captions file leaves the slide without text
-        }
-      }),
-    );
-    if (deck !== this.deck) {
+  _loadCaptions() {
+    const cueText = (cue) => {
+      if (cue.getCueAsHTML) {
+        return cue.getCueAsHTML().textContent.replace(/\s+/g, " ").trim();
+      }
+      return String(cue.text || "").trim();
+    };
+    const read = (number, element) => {
+      const list = element.track && element.track.cues;
+      if (!list || !list.length) {
+        return;
+      }
+      const cues = Array.from(list)
+        .map((cue) => ({
+          start: cue.startTime,
+          end: cue.endTime,
+          text: cueText(cue),
+        }))
+        .filter((cue) => cue.text);
+      this._cues = { ...this._cues, [number]: cues };
+      import("@haxtheweb/a11y-collapse/a11y-collapse.js");
+    };
+    const next = {};
+    this.slides.forEach((slide) => {
+      const audio = this._audioFor(slide.number);
+      const element = audio ? audio.querySelector("track") : null;
+      if (!element || !element.track) {
+        return;
+      }
+      if (this._cues[slide.number]) {
+        next[slide.number] = this._cues[slide.number];
+      }
+      if (!this.__trackListeners) {
+        this.__trackListeners = new WeakSet();
+      }
+      if (!this.__trackListeners.has(element)) {
+        this.__trackListeners.add(element);
+        element.addEventListener("load", () => read(slide.number, element));
+      }
+      // hidden: the browser loads and parses the file without drawing it
+      element.track.mode = "hidden";
+      read(slide.number, element);
+    });
+    // slides whose captions were removed lose their text
+    Object.keys(this._cues).forEach((key) => {
+      const audio = this._audioFor(Number(key));
+      if (!audio || !audio.querySelector("track")) {
+        this._cues = Object.fromEntries(
+          Object.entries(this._cues).filter(([k]) => k !== key),
+        );
+      }
+    });
+    return next;
+  }
+
+  /** Narration: listen to a light DOM audio element once */
+  _bindAudio(audio) {
+    if (!this.__boundAudio) {
+      this.__boundAudio = new WeakSet();
+    }
+    if (this.__boundAudio.has(audio)) {
       return;
     }
-    this._cues = cues;
-    if (Object.keys(cues).length) {
-      import("@haxtheweb/a11y-collapse/a11y-collapse.js");
-    }
+    this.__boundAudio.add(audio);
+    const current = () => audio === this.__current;
+    audio.addEventListener("timeupdate", () => {
+      if (current()) {
+        this._time = audio.currentTime;
+        this.requestUpdate();
+      }
+    });
+    audio.addEventListener("loadedmetadata", () => {
+      if (current()) {
+        this._duration = audio.duration;
+        this.requestUpdate();
+      }
+    });
+    audio.addEventListener("play", () => {
+      if (current()) {
+        this.playing = true;
+      }
+    });
+    audio.addEventListener("pause", () => {
+      if (current()) {
+        this.playing = false;
+      }
+    });
+    audio.addEventListener("ended", () => {
+      if (current()) {
+        this._narrationEnded();
+      }
+    });
+    audio.addEventListener("error", () => {
+      if (current() && audio.getAttribute("src") && this.listening) {
+        this.listening = false;
+        this._announce(this.t.narrationUnavailable);
+      }
+    });
   }
 
-  /**
-   * Narration: a slide's clip is fetched whole (narration is per slide, so it
-   * is small) and played from memory, so seeking from the transcript works on
-   * any host, including ones that do not answer range requests
-   */
-  _clip(url) {
-    this.__clips = this.__clips || {};
-    if (!this.__clips[url]) {
-      this.__clips[url] = fetch(url)
-        .then((response) => {
-          if (!response.ok) {
-            throw new Error(`narration ${response.status}`);
-          }
-          return response.blob();
-        })
-        .then((blob) => globalThis.URL.createObjectURL(blob))
-        .catch(() => url);
-    }
-    return this.__clips[url];
-  }
-
-  async _loadSlideAudio() {
+  /** Narration: the current slide's light DOM audio becomes the player */
+  _loadSlideAudio() {
     this._clearHold();
     const narration = this.currentNarration;
-    if (!narration && !this.__player) {
-      return;
-    }
-    if (narration) {
-      // the learner bar draws a simple-fields-field
-      import("@haxtheweb/simple-fields/lib/simple-fields-field.js");
-    }
-    const player = this._player;
-    const next = narration
-      ? new URL(narration.audio, globalThis.document.baseURI).href
-      : "";
-    if (this.__clipFor !== next) {
-      this.__clipFor = next;
-      player.pause();
+    const audio = narration ? this._audioFor(this.slide) : null;
+    if (audio !== this.__current) {
+      if (this.__current) {
+        this.__current.pause();
+      }
+      this.__current = audio;
       this.playing = false;
       this._time = 0;
       this._duration = 0;
-      player.removeAttribute("src");
-      player.load();
-      if (next) {
-        const src = await this._clip(next);
-        // another slide was asked for while this one loaded
-        if (this.__clipFor !== next) {
-          return;
+      if (audio) {
+        this._bindAudio(audio);
+        audio.currentTime = 0;
+        audio.playbackRate = Number(this.speed) || 1;
+        // the learner bar draws a simple-fields-field
+        import("@haxtheweb/simple-fields/lib/simple-fields-field.js");
+        if (audio.readyState > 0 && isFinite(audio.duration)) {
+          this._duration = audio.duration;
         }
-        player.src = src;
       }
-      player.playbackRate = Number(this.speed) || 1;
     }
-    // fetch the next slide's clip ahead so the lecture does not stall
-    const after = this.narrationFor(this.slides[this.slide]);
-    if (after && after.audio) {
-      this._clip(new URL(after.audio, globalThis.document.baseURI).href);
+    // the next slide's clip starts loading now so the lecture does not stall
+    const after = this._audioFor(this.slide + 1);
+    if (after && after.getAttribute("preload") === "none") {
+      after.setAttribute("preload", "auto");
     }
     if (this.listening) {
       this._playCurrent();
@@ -791,25 +951,16 @@ export class SlideDeck extends DDDSuper(I18NMixin(LitElement)) {
 
   _releaseNarration() {
     this._stopListening();
-    Object.values(this.__clips || {}).forEach((clip) =>
-      clip.then((src) => {
-        if (String(src).indexOf("blob:") === 0) {
-          globalThis.URL.revokeObjectURL(src);
-        }
-      }),
-    );
-    this.__clips = {};
-    this.__clipFor = null;
+    if (this.__narrationObserver) {
+      this.__narrationObserver.disconnect();
+      this.__narrationObserver = null;
+    }
+    this.__current = null;
   }
 
   _playCurrent() {
-    if (this.currentNarration) {
-      const player = this._player;
-      // still fetching: the load plays it once it lands
-      if (!player.getAttribute("src")) {
-        return;
-      }
-      const started = player.play();
+    if (this.currentNarration && this.__current) {
+      const started = this.__current.play();
       if (started && started.catch) {
         started.catch((error) => {
           // AbortError only means a newer slide took over
@@ -853,21 +1004,25 @@ export class SlideDeck extends DDDSuper(I18NMixin(LitElement)) {
   _stopListening() {
     this.listening = false;
     this._clearHold();
-    if (this.__player) {
-      this.__player.pause();
+    if (this.__current) {
+      this.__current.pause();
     }
   }
 
   /** Narration: play this slide's narration from the start */
   replay() {
-    this._player.currentTime = 0;
+    if (this.__current) {
+      this.__current.currentTime = 0;
+    }
     this.listening = true;
     this._playCurrent();
   }
 
   /** Narration: play from a line of the transcript */
   seekTo(cue) {
-    this._player.currentTime = cue.start + 0.01;
+    if (this.__current) {
+      this.__current.currentTime = cue.start + 0.01;
+    }
     this._time = cue.start;
     if (!this.listening) {
       this.listening = true;
@@ -1910,26 +2065,12 @@ export class SlideDeck extends DDDSuper(I18NMixin(LitElement)) {
 
   /**
    * @see haxHooks: preProcessNodeToContent
-   * Only what was recorded or uploaded is saved; the slide titles the edit
-   * form shows come from the deck again
+   * Narration is saved as the light DOM audio elements (only slides with a
+   * file); the list the edit form uses is not saved
    */
   async haxpreProcessNodeToContent(node) {
-    const kept = (Array.isArray(node.narration) ? node.narration : [])
-      .filter((entry) => entry && (entry.audio || entry.captions))
-      .map((entry) => {
-        const out = { slide: Number(entry.slide) };
-        if (entry.audio) {
-          out.audio = entry.audio;
-        }
-        if (entry.captions) {
-          out.captions = entry.captions;
-        }
-        return out;
-      });
-    if (!kept.length) {
-      node.removeAttribute("narration");
-    }
-    node.narration = kept;
+    this._writeNarrationToLightDom(node, true);
+    node.removeAttribute("narration");
     return node;
   }
 

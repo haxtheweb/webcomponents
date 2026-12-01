@@ -36,9 +36,32 @@ A deck can carry the instructor's voice, recorded per slide, so a lecture can
 be listened to, read, or walked through as a presentation
 ([haxtheweb/issues#3122](https://github.com/haxtheweb/issues/issues/3122)).
 
-- `narration` ties files to slides by number:
-  `[{ "slide": 1, "audio": "files/slide-1.mp3", "captions": "files/slide-1.vtt" }]`.
-  `captions` (WebVTT) is optional.
+- Narration is kept in the light DOM, an `audio` element per slide with its
+  WebVTT captions as a `track`, so the page works without this element or
+  JavaScript, and the first clip is known to anything rendering the page:
+
+  ```html
+  <slide-deck source="files/decks/x/deck.json">
+    <audio data-slide="1" src="files/slide-1.mp3" controls preload="auto">
+      <track
+        kind="captions"
+        src="files/slide-1.vtt"
+        srclang="en"
+        label="Captions"
+      />
+    </audio>
+    <audio
+      data-slide="2"
+      src="files/slide-2.mp3"
+      controls
+      preload="none"
+    ></audio>
+  </slide-deck>
+  ```
+
+  Captions are optional; the browser reads them from the track. Only the first
+  clip preloads; the next slide's clip starts loading as the lecture reaches it.
+
 - In the HAX editor, the deck shows a slide strip (which slides have audio) and
   the HAX upload field for the slide on screen, so narration can be recorded in
   the browser or uploaded while the slide stays in view. The Configure form

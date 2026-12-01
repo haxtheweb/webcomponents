@@ -108,18 +108,6 @@
       }
     },
     {
-      "name": "narration",
-      "property": "narration",
-      "type": "array",
-      "default": "[]",
-      "description": "Narration recorded or uploaded per slide: `[{ slide, audio, captions }]`, file paths relative to the site.",
-      "hax": {
-        "title": "Narration",
-        "input": "array",
-        "options": null
-      }
-    },
-    {
       "name": "silent-seconds",
       "property": "silentSeconds",
       "type": "null",
@@ -316,11 +304,14 @@
       "developer": []
     },
     "saveOptions": {
-      "wipeSlot": true,
+      "wipeSlot": false,
       "unsetAttributes": [
         "deck",
         "status",
-        "rendered"
+        "rendered",
+        "slide",
+        "mode",
+        "narration"
       ]
     },
     "demoSchema": [
@@ -331,7 +322,7 @@
       }
     ]
   },
-  "surfaceHash": "7cfd609d7a9c",
+  "surfaceHash": "9ae1f15c337b",
   "walkthroughs": [
     {
       "id": "",
