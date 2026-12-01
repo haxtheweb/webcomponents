@@ -25,7 +25,6 @@ import {
 } from "./utils/haxcms-site-api-registry.js";
 import { findTagAttrValue } from "@haxtheweb/utils/lib/safe-html.js";
 import { ensureItemPageBreak } from "./utils/page-content-html.js";
-import { loadAltRules, imagesNeedingAlt } from "./utils/haxcms-alt-check.js";
 
 /**
  * `haxcms-site-editor`
@@ -3115,17 +3114,6 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     });
     const schema = await HAXStore.htmlToHaxElements(body);
     const itemId = String(this.activeItem.id);
-    // images that need alt text are mentioned once the save is done; the
-    // save itself never waits on or stops for them (haxtheweb/issues#3437)
-    let altCount = 0;
-    try {
-      altCount = imagesNeedingAlt(
-        HAXStore.activeHaxBody,
-        await loadAltRules(),
-      ).length;
-    } catch {
-      altCount = 0;
-    }
     this.setProcessingVisual();
     await this._requestJson({
       requestId: "nodeupdateajax",
@@ -3150,12 +3138,6 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
             value: response,
           },
         });
-        const ui =
-          store.cmsSiteEditor && store.cmsSiteEditor.haxCmsSiteEditorUIElement;
-        if (altCount > 0 && ui && typeof ui.altTextNotice === "function") {
-          // after the save's own confirmation has had its moment
-          setTimeout(() => ui.altTextNotice(altCount, null), 2500);
-        }
       },
     });
   }

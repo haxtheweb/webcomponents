@@ -6,6 +6,8 @@ import "../lib/core/haxcms-site-editor-ui.js";
 import { store } from "../lib/core/haxcms-site-store.js";
 import { UserScaffoldInstance } from "@haxtheweb/user-scaffold/user-scaffold.js";
 import { SuperDaemonInstance } from "@haxtheweb/super-daemon/super-daemon.js";
+import { HAXStore } from "@haxtheweb/hax-body/lib/hax-store.js";
+import { loadAuditRules } from "../lib/core/utils/haxcms-page-audit.js";
 
 describe("haxcms-site-editor-ui welcome", () => {
   let element;
@@ -94,47 +96,86 @@ describe("haxcms-site-editor-ui welcome", () => {
     element.siteMenuOpen = false;
   });
 
-  describe("alt text notice (haxtheweb/issues#3437)", () => {
-    let shown;
-    let savedReady;
-    const listen = (e) => {
-      shown = e.detail;
-    };
+  describe("page check chip (haxtheweb/issues#3437)", () => {
+    let savedPreview;
     beforeEach(() => {
-      shown = null;
-      savedReady = store.appReady;
-      store.appReady = true;
-      globalThis.addEventListener("haxcms-toast-show", listen);
+      savedPreview = element.previewMode;
+      element.previewMode = false;
     });
     afterEach(() => {
-      globalThis.removeEventListener("haxcms-toast-show", listen);
-      store.appReady = savedReady;
+      element.previewMode = savedPreview;
+      element.auditStatus = "";
+      element.auditFindings = [];
     });
 
-    it("says how many images need alt text, with Review", () => {
-      element.altTextNotice(3, null);
-      expect(shown.text).to.equal("3 images on this page need alt text");
-      expect(shown.tone).to.equal("warning");
-      const labels = [...shown.slot.childNodes].map((b) => b.textContent);
-      expect(labels).to.deep.equal(["Review"]);
-    });
-
-    it("offers Mark as decorative for the one image being edited", () => {
-      const img = document.createElement("img");
-      element.altTextNotice(1, img);
-      expect(shown.text).to.equal("1 image on this page needs alt text");
-      const buttons = [...shown.slot.childNodes];
-      expect(buttons.map((b) => b.textContent)).to.deep.equal([
-        "Review",
-        "Mark as decorative",
+    it("checks the saved page while viewing", async () => {
+      await element._auditSaved(
+        '<h2>One</h2><h4>Skip</h4><img src="files/a.png">',
+      );
+      expect(element.auditStatus).to.equal("fix");
+      expect(element.auditFindings.map((f) => f.kind)).to.deep.equal([
+        "headingSkip",
+        "alt",
       ]);
-      buttons[1].click();
-      expect(img.getAttribute("alt")).to.equal("");
+      await element.updateComplete;
+      const button = element.shadowRoot.querySelector("#auditbutton");
+      expect(button.dataset.status).to.equal("fix");
+      // state is never color alone: the count and the label say it too
+      expect(button.textContent.trim()).to.equal("2");
+      expect(button.getAttribute("aria-label")).to.equal(
+        "Page check: 2 to fix, 0 to check",
+      );
     });
 
-    it("says nothing for zero", () => {
-      element.altTextNotice(0, null);
-      expect(shown).to.equal(null);
+    it("is green with no findings", async () => {
+      await element._auditSaved("<h2>Fine</h2><p>Text</p>");
+      await element.updateComplete;
+      expect(element.auditStatus).to.equal("ok");
+      expect(
+        element.shadowRoot
+          .querySelector("#auditbutton")
+          .getAttribute("aria-label"),
+      ).to.equal("Page check: No known issues on this page");
+    });
+
+    it("lists each finding in its menu", async () => {
+      await element._auditSaved(
+        '<video-player source="files/a.mp4"></video-player>',
+      );
+      await element.updateComplete;
+      const labels = Array.from(
+        element.shadowRoot.querySelectorAll(
+          "#auditmenu app-hax-user-menu-button.audit-finding",
+        ),
+      ).map((b) => b.getAttribute("label"));
+      expect(labels).to.deep.equal([
+        "Media has no title",
+        "Video has no captions",
+      ]);
+    });
+
+    it("gives Configure fields live verdicts", async () => {
+      element._registerFieldFeedback(await loadAuditRules());
+      const img = document.createElement("img");
+      img.setAttribute("src", "files/a.png");
+      expect(HAXStore.fieldFeedback("alt", "a.png", img)).to.include({
+        status: "fix",
+        label: "Fix",
+      });
+      expect(HAXStore.fieldFeedback("alt", "A red barn", img).status).to.equal(
+        "ok",
+      );
+      const vp = document.createElement("video-player");
+      expect(HAXStore.fieldFeedback("mediaTitle", "", vp).status).to.equal(
+        "fix",
+      );
+      expect(HAXStore.fieldFeedback("mediaTitle", "Video", vp).status).to.equal(
+        "check",
+      );
+      // not an image: no verdict
+      expect(
+        HAXStore.fieldFeedback("alt", "x", document.createElement("p")),
+      ).to.equal(null);
     });
   });
 });

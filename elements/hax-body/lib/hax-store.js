@@ -3915,6 +3915,9 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
     this.skipExitTrap = false;
     this.appStoreLoaded = false;
     this.elementList = {};
+    // live verdicts under Configure fields, by property (see
+    // registerFieldFeedback)
+    this.__fieldFeedback = {};
     //if hax-tray-elementAlign exists use that other wise left
     this.elementAlign = localStorageGet("hax-tray-elementAlign");
     if (!this.elementAlign || this.elementAlign == null) {
@@ -6222,6 +6225,36 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
   /**
    * refresh / rebuild the form based on active item
    */
+  /**
+   * Register a live verdict for a Configure field. While the author types in
+   * a field named `property` (alt, media-title...), the tray asks
+   * `provider(value, node)` and shows what it returns under the field:
+   * `{ status: "fix" | "check" | "ok", label, text }`, or null for nothing.
+   * The application decides the rules (HAXcms uses the same ones as its
+   * Dashboard reports), so editor and reports agree.
+   * @param {string} property the element property the field edits
+   * @param {Function} provider (value, node) => verdict or null
+   */
+  registerFieldFeedback(property, provider) {
+    if (typeof property !== "string" || typeof provider !== "function") {
+      return;
+    }
+    this.__fieldFeedback[property] = provider;
+  }
+  /**
+   * The verdict for one field's current value on `node`, or null
+   */
+  fieldFeedback(property, value, node) {
+    const provider = this.__fieldFeedback[property];
+    if (!provider || !node) {
+      return null;
+    }
+    try {
+      return provider(value, node) || null;
+    } catch {
+      return null;
+    }
+  }
   async refreshActiveNodeForm() {
     this.haxTray.activeHaxElement = await nodeToHaxElement(
       this.haxTray.activeNode,

@@ -924,7 +924,10 @@ export const HaxUiAdminSidePanelFields = [
       flex: 0 1 auto;
       max-width: var(--hax-ui-field-label-width-compact);
       min-width: 0;
-      white-space: nowrap;
+      /* a long label (Alternative text*) wraps rather than running under
+         the control and hiding its (i) button */
+      white-space: normal;
+      overflow-wrap: break-word;
       gap: var(--hax-ui-gap);
       font-size: var(--hax-ui-admin-font-size);
       font-weight: 700;

@@ -42,7 +42,13 @@ import { MicroFrontendRegistry } from "@haxtheweb/micro-frontend-registry/micro-
 import { enableServices } from "@haxtheweb/micro-frontend-registry/lib/microServices.js";
 import { UserScaffoldInstance } from "@haxtheweb/user-scaffold/user-scaffold.js";
 import { HAXCMSKeyboardShortcutsInstance } from "./utils/HAXCMSKeyboardShortcuts.js";
-import { loadAltRules, imagesNeedingAlt } from "./utils/haxcms-alt-check.js";
+import {
+  loadAuditRules,
+  auditPage,
+  findingNode,
+  imageAltVerdict,
+  mediaTitleField,
+} from "./utils/haxcms-page-audit.js";
 import {
   KEYBOARD_SHORTCUTS_HIDDEN_MEDIA,
   labelWithShortcut,
@@ -715,13 +721,15 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
         }
         .site-menu::part(menuToggle),
         #user-menu::part(menuToggle),
-        #previewmenu::part(menuToggle) {
+        #previewmenu::part(menuToggle),
+        #auditmenu::part(menuToggle) {
           display: flex;
           align-items: center;
         }
         /* the device menu's toggle sits on the bar's line like the house:
            its button centered in the 64px bar, level with Preview */
-        #previewmenu {
+        #previewmenu,
+        #auditmenu {
           height: var(--top-bar-height, 64px);
         }
         .site-menu[hidden] {
@@ -780,6 +788,60 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
           border-bottom: var(--hax-ui-focus-width) solid
             var(--hax-ui-accent-strong);
         }
+        /* page check chip: icon and count carry the state, the color
+           backs it up (never color alone) */
+        .audit-button {
+          display: inline-flex;
+          align-items: center;
+          gap: var(--hax-ui-gap, 4px);
+          height: var(--ddd-control-height-sm, 40px);
+          min-width: var(--ddd-control-height-sm, 40px);
+          margin: 0;
+          padding: 0 var(--hax-ui-gap-md, 8px);
+          border: 1px solid currentColor;
+          border-radius: var(--hax-ui-radius-pill, 999px);
+          font-family: var(--hax-ui-admin-font-family);
+          font-size: var(--hax-ui-admin-font-size);
+          font-weight: var(--ddd-font-weight-bold, 700);
+          background: transparent;
+          cursor: pointer;
+          transition: background-color var(--hax-ui-duration)
+            var(--hax-ui-easing);
+          --simple-icon-width: var(--hax-ui-icon, 18px);
+          --simple-icon-height: var(--hax-ui-icon, 18px);
+        }
+        /* tone on the bar itself (no tinted fill): the count keeps 4.5:1 */
+        .audit-button[data-status="fix"] {
+          color: var(--hax-ui-danger);
+        }
+        .audit-button[data-status="check"] {
+          color: var(--hax-ui-warning);
+        }
+        .audit-button[data-status="ok"] {
+          color: var(--hax-ui-success);
+        }
+        .audit-button:hover,
+        .audit-button[aria-expanded="true"] {
+          box-shadow: inset 0 0 0 1px currentColor;
+        }
+        .audit-button:active {
+          transform: translateY(1px);
+        }
+        .audit-button:focus-visible {
+          outline: var(--hax-ui-focus-width) solid var(--hax-ui-focus);
+          outline-offset: 2px;
+        }
+        .audit-summary {
+          padding: var(--hax-ui-gap-md, 8px) var(--hax-ui-gap-lg, 12px);
+          font-size: var(--hax-ui-admin-font-size);
+          color: var(--hax-ui-text);
+        }
+        app-hax-user-menu-button.audit-finding[data-status="fix"] {
+          --simple-icon-color: var(--hax-ui-danger);
+        }
+        app-hax-user-menu-button.audit-finding[data-status="check"] {
+          --simple-icon-color: var(--hax-ui-warning);
+        }
         .preview-device-button {
           display: inline-flex;
           align-items: center;
@@ -829,7 +891,8 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
           background-color: var(--hax-ui-warning-soft);
         }
         /* never taller (or wider) than the screen: it scrolls instead */
-        #previewmenu::part(dropdown) {
+        #previewmenu::part(dropdown),
+        #auditmenu::part(dropdown) {
           max-width: calc(100vw - 2 * var(--hax-ui-gap-md, 8px));
           max-height: calc(
             100vh - var(--top-bar-height, 64px) - var(--hax-ui-gap-md, 8px)
@@ -1055,7 +1118,8 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
           .topbar-left-group .topbar-divider {
             display: none;
           }
-          #previewmenu::part(dropdown) {
+          #previewmenu::part(dropdown),
+          #auditmenu::part(dropdown) {
             position: fixed;
             top: calc(
               var(--top-bar-height, 64px) - var(--hax-ui-gap, 4px) +
@@ -2427,11 +2491,31 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       rootLevel: "Root Level",
       pageMovedUnder: 'Page moved under "{parent}"',
       editThisPageToAdd: "Edit this page to add {term}",
-      imageNeedsAltOne: "1 image on this page needs alt text",
-      imageNeedsAlt: "{count} images on this page need alt text",
-      reviewAltText: "Review",
-      markAsDecorative: "Mark as decorative",
-      markedAsDecorative: 'Marked as decorative (alt="")',
+      auditPageCheck: "Page check",
+      auditFix: "Fix",
+      auditCheck: "Check",
+      auditOk: "Looks OK",
+      auditSummaryFix: "{fix} to fix, {check} to check",
+      auditSummaryCheck: "{check} to check",
+      auditSummaryOk: "No known issues on this page",
+      auditButtonLabel: "Page check: {summary}",
+      auditOpenReport: "Open the Accessibility report",
+      auditHeadingH1: "Extra h1: the page title is already the h1",
+      auditHeadingSkip: "Heading skips a level ({from} to {to})",
+      auditAltFix: "Image needs alt text",
+      auditAltCheck: "Image alt text to review",
+      auditAltOk: "Describes the image. Check it says what matters here.",
+      auditMediaTitleMissing: "Media has no title",
+      auditMediaTitleGeneric: "Media title is too general",
+      auditMediaTitleOk: "Names the media for screen readers",
+      auditMediaTitleMissingText:
+        "Screen readers announce it with no name. Say what it shows.",
+      auditMediaTitleGenericText:
+        "Words like video or embed do not say what it is.",
+      auditCaptions: "Video has no captions",
+      auditCaptionsYoutube: "YouTube video: confirm it has captions",
+      auditTableHeaders: "Table has no header cells",
+      auditLinkName: "Link has no text",
       noResultsTry: "Try",
       noResultsTryWords: "page, structure, settings",
       expectingToSeeAnOptionMerlinDidntProvide:
@@ -3738,6 +3822,9 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     this.previewSideways = false;
     this.previewDark = false;
     this.previewMenuOpen = false;
+    this.auditStatus = "";
+    this.auditFindings = [];
+    this.auditMenuOpen = false;
     this.__previewSrc = null;
     this.__previewContent = null;
     this.__previewUnsaved = false;
@@ -7067,6 +7154,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       }
       // Update edit button label when mode changes
       this._updateEditButtonLabel();
+      this._auditWatchEditor(this.editMode);
     }
     if (changedProperties.has("responsiveSize")) {
       this._updateEditButtonLabel();
@@ -7086,14 +7174,6 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     }
     if (changedProperties.has("adminDocked")) {
       this._setSiteContentInert(this.adminDocked);
-    }
-    // leaving an image that needs alt text: say so once, without stopping
-    // anything (haxtheweb/issues#3437)
-    if (changedProperties.has("activeNode") && this.editMode) {
-      const left = changedProperties.get("activeNode");
-      if (left && left !== this.activeNode) {
-        this._checkAltOnLeave(left);
-      }
     }
     // one popover at a time: a top bar menu opening closes the welcome
     if (
@@ -7249,6 +7329,21 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
         type: Boolean,
       },
       /**
+       * Page check (haxtheweb/issues#3437): "fix", "check", "ok", or ""
+       * before the first check
+       */
+      auditStatus: {
+        type: String,
+        attribute: "audit-status",
+        reflect: true,
+      },
+      auditFindings: {
+        type: Array,
+      },
+      auditMenuOpen: {
+        type: Boolean,
+      },
+      /**
        * If we can currently undo based on stack position
        */
       canUndo: {
@@ -7387,6 +7482,18 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
   }
   connectedCallback() {
     super.connectedCallback();
+    // page check while viewing: the saved page as it renders
+    if (!this.__auditDispose) {
+      this.__auditDispose = autorun(() => {
+        const content = toJS(store.activeItemContent);
+        const loggedIn = store.isLoggedIn;
+        Promise.resolve().then(() => {
+          if (loggedIn && !this.editMode) {
+            this._auditSaved(content);
+          }
+        });
+      });
+    }
     if (this.developerMode) {
       this._watchGoggles(true);
     }
@@ -7585,6 +7692,11 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     );
   }
   disconnectedCallback() {
+    if (this.__auditDispose) {
+      this.__auditDispose();
+      this.__auditDispose = null;
+    }
+    this._auditWatchEditor(false);
     this._setSiteContentInert(false);
     this._watchGoggles(false);
     if (this.__previewAbort) {
@@ -8360,6 +8472,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
             : ``
         }
         ${this.developerMode && !this.previewMode ? this._renderGogglesButtons() : ``}
+        ${this._renderAuditMenu()}
         <simple-toolbar-button
           id="previewbutton"
           class="top-bar-button"
@@ -9798,87 +9911,295 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
    * Delete button hit, confirm they want to do this
    */
   /**
-   * The block the author just left: if it is (or holds) an image the alt
-   * text review would mark Fix, offer to fix it. Asked once per block.
+   * Page check (haxtheweb/issues#3437): the page's accessibility findings by
+   * the Dashboard's rules, shown as a chip next to User preview. Red when
+   * something needs fixing, yellow when something needs a look, green when
+   * clear. While editing it follows every change.
    */
-  async _checkAltOnLeave(node) {
-    const body = HAXStore.activeHaxBody;
-    if (!node || !node.isConnected || !body || !body.contains(node)) {
+  async _auditSaved(content) {
+    let rules = null;
+    try {
+      rules = await loadAuditRules();
+    } catch {
       return;
     }
-    if (!this.__altAsked) {
-      this.__altAsked = new WeakSet();
+    if (this.editMode) {
+      return;
     }
-    if (this.__altAsked.has(node)) {
+    // DOMParser builds an inert document: nothing in it runs or loads
+    const doc = new DOMParser().parseFromString(
+      String(content || ""),
+      "text/html",
+    );
+    this._applyAudit(auditPage(doc.body, rules));
+  }
+  async _auditEditor() {
+    let rules = null;
+    try {
+      rules = await loadAuditRules();
+    } catch {
+      return;
+    }
+    const body = HAXStore.activeHaxBody;
+    if (this.editMode && body) {
+      this._applyAudit(auditPage(body, rules));
+    }
+  }
+  _applyAudit(result) {
+    this.auditFindings = result.findings;
+    this.auditStatus = result.status;
+  }
+  /**
+   * Edit mode on: check the page as it changes, and give the Configure
+   * fields their live verdicts. Off: back to the saved page.
+   */
+  async _auditWatchEditor(on) {
+    if (this.__auditObserver) {
+      this.__auditObserver.disconnect();
+      this.__auditObserver = null;
+    }
+    clearTimeout(this.__auditTimer);
+    if (!on) {
+      this._auditSaved(toJS(store.activeItemContent));
       return;
     }
     let rules = null;
     try {
-      rules = await loadAltRules();
+      rules = await loadAuditRules();
     } catch {
       return;
     }
-    const hits = imagesNeedingAlt(body, rules).filter(
-      (hit) => hit.node === node || node.contains(hit.node),
-    );
-    if (hits.length === 0 || !this.editMode) {
+    this._registerFieldFeedback(rules);
+    for (let i = 0; i < 100 && this.editMode && !HAXStore.activeHaxBody; i++) {
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+    const body = HAXStore.activeHaxBody;
+    if (!this.editMode || !body || this.__auditObserver) {
       return;
     }
-    this.__altAsked.add(node);
-    this.altTextNotice(hits.length, hits.length === 1 ? hits[0].node : null);
-  }
-  /**
-   * Non-blocking notice: "{n} images on this page need alt text", with
-   * Review (select the first one and open its settings) and, for one image
-   * being edited, Mark as decorative (alt="").
-   * @param {number} count
-   * @param {?Element} node the one image, when there is exactly one
-   */
-  altTextNotice(count, node) {
-    if (!count) {
-      return;
-    }
-    const message =
-      count === 1
-        ? this.t.imageNeedsAltOne
-        : this.t.imageNeedsAlt.replace("{count}", () => String(count));
-    const actions = globalThis.document.createDocumentFragment();
-    const review = globalThis.document.createElement("button");
-    review.type = "button";
-    review.textContent = this.t.reviewAltText;
-    review.addEventListener("click", () => {
-      globalThis.dispatchEvent(new CustomEvent("haxcms-toast-hide"));
-      this.reviewAltText();
+    this.__auditObserver = new MutationObserver(() => {
+      clearTimeout(this.__auditTimer);
+      this.__auditTimer = setTimeout(() => this._auditEditor(), 400);
     });
-    actions.appendChild(review);
-    if (node) {
-      const decorative = globalThis.document.createElement("button");
-      decorative.type = "button";
-      decorative.textContent = this.t.markAsDecorative;
-      decorative.addEventListener("click", () => {
-        node.setAttribute("alt", "");
-        if ("alt" in node) {
-          node.alt = "";
-        }
-        store.toast(this.t.markedAsDecorative, 2000, { tone: "success" });
-      });
-      actions.appendChild(decorative);
-    }
-    store.toast(
-      message,
-      10000,
-      { tone: "warning" },
-      "capsule",
-      this.t.close,
-      null,
-      actions,
-    );
+    this.__auditObserver.observe(body, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      characterData: true,
+    });
+    this._auditEditor();
   }
   /**
-   * Select the first image that needs alt text and open its settings,
-   * entering edit mode first when the page is being viewed.
+   * Live verdicts under Configure fields: alt text, and media titles
    */
-  async reviewAltText() {
+  _registerFieldFeedback(rules) {
+    if (this.__fieldFeedbackRegistered) {
+      return;
+    }
+    this.__fieldFeedbackRegistered = true;
+    HAXStore.registerFieldFeedback("alt", (value, node) => {
+      // an empty field on an image with no alt attribute is no alt at all;
+      // alt="" is the author saying it is decorative
+      let alt = value === undefined || value === null ? "" : String(value);
+      if (alt === "" && node.getAttribute("alt") !== "") {
+        alt = null;
+      }
+      const verdict = imageAltVerdict(node, rules, alt);
+      if (!verdict) {
+        return null;
+      }
+      return {
+        status: verdict.status,
+        label: this._auditStatusLabel(verdict.status),
+        // the review's own wording, except "no pattern matched", which
+        // means nothing to someone typing
+        text: verdict.status === "ok" ? this.t.auditAltOk : verdict.text,
+      };
+    });
+    const titleProvider = (attribute) => (value, node) => {
+      const field = mediaTitleField(node, rules);
+      if (!field || field.attribute !== attribute) {
+        return null;
+      }
+      const st = rules.titleStatus(value, rules.spec);
+      const status =
+        st === "missing" ? "fix" : st === "generic" ? "check" : "ok";
+      return {
+        status,
+        label: this._auditStatusLabel(status),
+        text:
+          st === "missing"
+            ? this.t.auditMediaTitleMissingText
+            : st === "generic"
+              ? this.t.auditMediaTitleGenericText
+              : this.t.auditMediaTitleOk,
+      };
+    };
+    const attributes = new Set(
+      ((rules.spec.media && rules.spec.media.titleFields) || []).map(
+        (f) => f.attribute,
+      ),
+    );
+    attributes.forEach((attribute) => {
+      const provider = titleProvider(attribute);
+      HAXStore.registerFieldFeedback(attribute, provider);
+      // the field is named by property (mediaTitle) as well as attribute
+      const camel = attribute.replace(/-([a-z])/g, (m, c) => c.toUpperCase());
+      if (camel !== attribute) {
+        HAXStore.registerFieldFeedback(camel, provider);
+      }
+    });
+    const tray = HAXStore.haxTray;
+    if (tray && typeof tray._updateFieldFeedback === "function") {
+      tray._updateFieldFeedback();
+    }
+  }
+  _auditStatusLabel(status) {
+    return status === "fix"
+      ? this.t.auditFix
+      : status === "check"
+        ? this.t.auditCheck
+        : this.t.auditOk;
+  }
+  _auditFindingTitle(f) {
+    const d = f.data || {};
+    switch (f.kind) {
+      case "headingH1":
+        return this.t.auditHeadingH1;
+      case "headingSkip":
+        return this.t.auditHeadingSkip
+          .replace("{from}", () => d.from)
+          .replace("{to}", () => d.to);
+      case "alt":
+        return f.status === "fix" ? this.t.auditAltFix : this.t.auditAltCheck;
+      case "mediaTitleMissing":
+        return this.t.auditMediaTitleMissing;
+      case "mediaTitleGeneric":
+        return this.t.auditMediaTitleGeneric;
+      case "captions":
+        return this.t.auditCaptions;
+      case "captionsYoutube":
+        return this.t.auditCaptionsYoutube;
+      case "tableHeaders":
+        return this.t.auditTableHeaders;
+      case "linkName":
+        return this.t.auditLinkName;
+      default:
+        return f.kind;
+    }
+  }
+  _auditFindingDetail(f) {
+    const d = f.data || {};
+    const parts = [this._auditStatusLabel(f.status)];
+    if (d.text) {
+      parts.push(d.text);
+    } else if (d.title) {
+      parts.push(d.title);
+    } else {
+      parts.push("<" + f.tag + ">");
+    }
+    return parts.join(" · ");
+  }
+  _auditSummary() {
+    const fix = this.auditFindings.filter((f) => f.status === "fix").length;
+    const check = this.auditFindings.filter((f) => f.status === "check").length;
+    if (fix) {
+      return this.t.auditSummaryFix
+        .replace("{fix}", () => String(fix))
+        .replace("{check}", () => String(check));
+    }
+    if (check) {
+      return this.t.auditSummaryCheck.replace("{check}", () => String(check));
+    }
+    return this.t.auditSummaryOk;
+  }
+  _renderAuditMenu() {
+    if (!store.isLoggedIn || this.previewMode || !this.auditStatus) {
+      return ``;
+    }
+    const status = this.auditStatus;
+    const icon =
+      status === "fix"
+        ? "icons:error"
+        : status === "check"
+          ? "icons:warning"
+          : "icons:check-circle";
+    const count = this.auditFindings.length;
+    const summary = this._auditSummary();
+    return html`<app-hax-user-menu
+      id="auditmenu"
+      part="audit-menu"
+      align="end"
+      label="${this.t.auditPageCheck}"
+      data-menu="audit"
+      ?is-open="${this.auditMenuOpen}"
+      @is-open-changed="${this._auditMenuOpenChanged}"
+    >
+      <button
+        slot="menuButton"
+        type="button"
+        id="auditbutton"
+        class="audit-button"
+        data-status="${status}"
+        aria-haspopup="true"
+        aria-expanded="${this.auditMenuOpen ? "true" : "false"}"
+        aria-label="${this.t.auditButtonLabel.replace(
+          "{summary}",
+          () => summary,
+        )}"
+        title="${this.t.auditButtonLabel.replace("{summary}", () => summary)}"
+        @click="${this._toggleAuditMenu}"
+      >
+        <simple-icon-lite icon="${icon}" aria-hidden="true"></simple-icon-lite>
+        ${count ? html`<span class="audit-count">${count}</span>` : ``}
+      </button>
+      <div slot="pre-menu" class="audit-summary" data-status="${status}">
+        ${summary}
+      </div>
+      ${this.auditFindings.map(
+        (f) =>
+          html`<app-hax-user-menu-button
+            slot="main-menu"
+            class="audit-finding"
+            data-status="${f.status}"
+            icon="${f.status === "fix" ? "icons:error" : "icons:warning"}"
+            label="${this._auditFindingTitle(f)}"
+            description="${this._auditFindingDetail(f)}"
+            @click="${() => this._openAuditFinding(f)}"
+          ></app-hax-user-menu-button>`,
+      )}
+      ${
+        this._adminRouteAllowed("reports-accessibility")
+          ? html`<app-hax-user-menu-button
+              slot="post-menu"
+              icon="${HaxUiAdminIcons.accessibility}"
+              label="${this.t.auditOpenReport}"
+              @click="${() => {
+                this.auditMenuOpen = false;
+                this._openAdminRouteFromMerlin("reports-accessibility");
+              }}"
+            ></app-hax-user-menu-button>`
+          : ``
+      }
+    </app-hax-user-menu>`;
+  }
+  _toggleAuditMenu() {
+    this.auditMenuOpen = !this.auditMenuOpen;
+  }
+  _auditMenuOpenChanged(e) {
+    if (!e || !e.detail || typeof e.detail.value !== "boolean") {
+      return;
+    }
+    if (this.auditMenuOpen !== e.detail.value) {
+      this.auditMenuOpen = e.detail.value;
+    }
+  }
+  /**
+   * Go to a finding: edit mode if needed, select its block, open Configure
+   * on the field that fixes it (alt, media title)
+   */
+  async _openAuditFinding(finding) {
+    this.auditMenuOpen = false;
     if (!this.editMode) {
       this._editButtonTap();
     }
@@ -9889,67 +10210,47 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     if (!ready()) {
       return;
     }
-    let rules = null;
-    try {
-      rules = await loadAltRules();
-    } catch {
+    const node = findingNode(HAXStore.activeHaxBody, finding);
+    if (!node) {
       return;
     }
-    const hits = imagesNeedingAlt(HAXStore.activeHaxBody, rules);
-    if (hits.length === 0) {
-      return;
-    }
-    const node = hits[0].node;
-    // asked about already: leaving it again should not ask again
-    if (!this.__altAsked) {
-      this.__altAsked = new WeakSet();
-    }
-    this.__altAsked.add(node);
     if (typeof node.scrollIntoView === "function") {
       node.scrollIntoView({ block: "center" });
     }
     HAXStore.activeNode = node;
     await this.updateComplete;
     this._focusTrayForActiveNodeOptions();
-    // the settings form stamps after the tray opens; put focus on alt
+    const want =
+      finding.kind === "alt"
+        ? ["alt"]
+        : finding.kind.indexOf("mediaTitle") === 0
+          ? ["mediaTitle", "media-title", "title"]
+          : [];
+    if (!want.length) {
+      return;
+    }
+    // the form stamps once the tray opens; then put focus on the field
     for (let i = 0; i < 20; i++) {
       await new Promise((resolve) => setTimeout(resolve, 100));
-      const field = this._findAltField();
+      const tray = HAXStore.haxTray;
+      const form =
+        tray && tray.shadowRoot
+          ? tray.shadowRoot.querySelector("#settingsform")
+          : null;
+      const field = form
+        ? Array.from(form.querySelectorAll("simple-fields-field")).find((el) =>
+            want.includes(
+              String(el.getAttribute("name") || "")
+                .split(".")
+                .pop(),
+            ),
+          )
+        : null;
       if (field) {
         field.focus();
         return;
       }
     }
-  }
-  /** the alt field in the tray's settings form, if it has one */
-  _findAltField() {
-    const tray = HAXStore.haxTray;
-    const form =
-      tray && tray.shadowRoot
-        ? tray.shadowRoot.querySelector("#settingsform")
-        : null;
-    if (!form) {
-      return null;
-    }
-    const walk = (root) => {
-      const hit = root.querySelector(
-        'simple-fields-field[name$="alt"], [name="alt"], #alt',
-      );
-      if (hit) {
-        return hit;
-      }
-      const all = root.querySelectorAll("*");
-      for (let i = 0; i < all.length; i++) {
-        if (all[i].shadowRoot) {
-          const found = walk(all[i].shadowRoot);
-          if (found) {
-            return found;
-          }
-        }
-      }
-      return null;
-    };
-    return walk(form.shadowRoot || form);
   }
   /**
    * Merlin, while viewing: a search that only edit mode can answer (image,
