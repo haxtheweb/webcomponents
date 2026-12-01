@@ -2,7 +2,7 @@
  * Copyright 2024 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
  */
-import { html, css, LitElement } from "lit";
+import { html, css, LitElement, nothing } from "lit";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import { HAXStore } from "@haxtheweb/hax-body/lib/hax-store.js";
@@ -141,9 +141,12 @@ export class PageAnchor extends DDDSuper(LitElement) {
     } catch {
       // intentionally empty
     }
+    // only an anchor with somewhere to go is a link (and a tab stop); an
+    // empty placeholder anchor would be a link with no name
+    const live = typeof this.target === "string" && this.target !== "";
     return html`<mark
-      tabindex="0"
-      role="link"
+      tabindex="${live ? "0" : nothing}"
+      role="${live ? "link" : nothing}"
       @click="${this.clickHandler}"
       @keydown="${this.keyHandler}"
     >

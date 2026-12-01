@@ -165,6 +165,7 @@ class CourseModel extends I18NMixin(SchemaBehaviors(LitElement)) {
       moreInformation: "More Information",
       playAnimation: "Play Animation",
       knowledgeCheck: "Knowledge Check",
+      model3d: "3D model",
     };
     this.registerLocalization({
       context: this,
@@ -504,7 +505,7 @@ class CourseModel extends I18NMixin(SchemaBehaviors(LitElement)) {
               ? html`<model-viewer
                   title="${this.title}"
                   src="${this.src}"
-                  alt="${this.alt}"
+                  alt="${this.alt || this.title || this.t.model3d}"
                   camera-controls
                   exposure="6"
                   camera-orbit="60deg"
