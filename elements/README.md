@@ -3,7 +3,7 @@
 <!-- GENERATED FILE: do not edit by hand. Run `yarn run elements-readme` -->
 <!-- Descriptions come from each element's package.json; edit them there. -->
 
-Every element in this monorepo (260 packages). Browse them live with `yarn gallery`, or open an element's folder for its own README.
+Every element in this monorepo (256 packages). Browse them live with `yarn gallery`, or open an element's folder for its own README.
 
 | Element | Description | Package | Demo |
 | --- | --- | --- | --- |
@@ -29,7 +29,6 @@ Every element in this monorepo (260 packages). Browse them live with `yarn galle
 | [author-card](./author-card/) | Webcomponent author-card following hax / open-wc recommendations | `@haxtheweb/author-card` | [demo](./author-card/demo/) |
 | [awesome-explosion](./awesome-explosion/) | An awesome, explosion. | `@haxtheweb/awesome-explosion` | [demo](./awesome-explosion/demo/) |
 | [b-r](./b-r/) | Creates break statements to show conditional rendering | `@haxtheweb/b-r` | [demo](./b-r/demo/) |
-| [baseline-build-hax](./baseline-build-hax/) | create an inflexible baseline build of hax with all elements | `@haxtheweb/baseline-build-hax` |  |
 | [beaker-broker](./beaker-broker/) | A broker element to make working with Beaker Browser's API even easier. | `@haxtheweb/beaker-broker` | [demo](./beaker-broker/demo/) |
 | [bibliography-builder](./bibliography-builder/) | Webcomponent bibliography-builder following hax / open-wc recommendations | `@haxtheweb/bibliography-builder` | [demo](./bibliography-builder/demo/) |
 | [book-theme](./book-theme/) | Book, a quiet three-column documentation theme for HAXcms: site menu, page, on-this-page headings | `@haxtheweb/book-theme` | [demo](./book-theme/demo/) |
@@ -121,7 +120,6 @@ Every element in this monorepo (260 packages). Browse them live with `yarn galle
 | [jwt-login](./jwt-login/) | JSON Web Token login broker / manager | `@haxtheweb/jwt-login` | [demo](./jwt-login/demo/) |
 | [la-tex](./la-tex/) | render LaTeX formatted math and science content | `@haxtheweb/la-tex` | [demo](./la-tex/demo/) |
 | [lazy-image-helpers](./lazy-image-helpers/) | helpers for building lazy loading images | `@haxtheweb/lazy-image-helpers` |  |
-| [lazy-import-discover](./lazy-import-discover/) | Break people&#39;s brains on simplifying webcomponent integrations | `@haxtheweb/lazy-import-discover` |  |
 | [learn-two-theme](./learn-two-theme/) | Learn2 theme for HAXcms | `@haxtheweb/learn-two-theme` | [demo](./learn-two-theme/demo/) |
 | [license-element](./license-element/) | Semantically accurate license for a work | `@haxtheweb/license-element` | [demo](./license-element/demo/) |
 | [link-card-theme](./link-card-theme/) | HAXcms link-card theme for single-page personal profile and menu-link hubs | `@haxtheweb/link-card-theme` | [demo](./link-card-theme/demo/) |
@@ -177,7 +175,6 @@ Every element in this monorepo (260 packages). Browse them live with `yarn galle
 | [polaris-theme](./polaris-theme/) | A polaris PSU based branding styled theme | `@haxtheweb/polaris-theme` | [demo](./polaris-theme/demo/) |
 | [portal-launcher](./portal-launcher/) | silly thing to play with portal tag and progressive enhancement | `@haxtheweb/portal-launcher` | [demo](./portal-launcher/demo/) |
 | [post-card](./post-card/) | sending you mail from afar, or the browser. | `@haxtheweb/post-card` | [demo](./post-card/demo/) |
-| [pouch-db](./pouch-db/) | read and write localized data elements | `@haxtheweb/pouch-db` |  |
 | [primer-theme](./primer-theme/) | GitHub Primer theme for HAXcms, built on the DDD-capable Primer design system bridge | `@haxtheweb/primer-theme` | [demo](./primer-theme/demo/) |
 | [privacy-choices](./privacy-choices/) | Lists every third-party service HaxConsent knows with the visitor's choice for each, to change or withdraw at any time. | `@haxtheweb/privacy-choices` | [demo](./privacy-choices/demo/) |
 | [product-glance](./product-glance/) | glance / overview of a product feature | `@haxtheweb/product-glance` | [demo](./product-glance/demo/) |
@@ -203,7 +200,6 @@ Every element in this monorepo (260 packages). Browse them live with `yarn galle
 | [self-check](./self-check/) | Self check question card that reveals an answer on demand | `@haxtheweb/self-check` | [demo](./self-check/demo/) |
 | [self-reflective-nudge](./self-reflective-nudge/) | Webcomponent self-reflective-nudge following hax / open-wc recommendations | `@haxtheweb/self-reflective-nudge` | [demo](./self-reflective-nudge/demo/) |
 | [shadcn-theme](./shadcn-theme/) | shadcn/ui theme for HAXcms, built on the DDD-capable shadcn design system bridge | `@haxtheweb/shadcn-theme` | [demo](./shadcn-theme/demo/) |
-| [shadow-style](./shadow-style/) | write css that is for piercing shadow roots and applying CSS automatically | `@haxtheweb/shadow-style` |  |
 | [sheet-music](./sheet-music/) | Webcomponent sheet-music following hax / open-wc recommendations | `@haxtheweb/sheet-music` | [demo](./sheet-music/demo/) |
 | [simple-autocomplete](./simple-autocomplete/) | auto complete either from an endpoint or local json array | `@haxtheweb/simple-autocomplete` | [demo](./simple-autocomplete/demo/) |
 | [simple-blog](./simple-blog/) | Simple blog listing and post layout elements | `@haxtheweb/simple-blog` | [demo](./simple-blog/demo/) |

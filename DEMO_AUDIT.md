@@ -19,17 +19,20 @@ This audit covers all elements in `elements/` and categorizes them by demo quali
 ## Changes since the 2026-09-29 audit
 
 **Stream A — element demo fixes (11 files):**
+
 - `chat-agent`: demo rebuilt — fully static, no `open-apis.hax.cloud` references, interface pre-opened via ChatStore with a scripted offline sample exchange
 - `jwt-login`: full declarative attribute surface (`url`, `method`, `key`, `refresh-url`, `logout-url`, `redirect-url`) + offline harness driving the `jwt` property and logging `jwt-changed`/`jwt-token`/`jwt-logged-in`
 - `beaker-broker`: added `dat-url` example; `html-block`: slotted HTML + runtime `allowscript` toggle harness; `lrn-math`: restructured with inline/display-mode/`mathtext` examples; `outline-designer`: heading structure + `hide-content-ops` snippets; `user-scaffold`: interaction-memory readout harness; `voice-recorder`: `label` example
 - Kept as-is after verification: `portal-launcher` and `simple-emoji` (purely slot-driven); `hax-cloud` demo (functional app page; standards cleanups only, root stubbed)
 
 **Stream B — theme root site previews (12 themes):**
+
 - All 12 redirect-root themes replaced with rich root `index.html` site previews using the established `haxcms-site-builder` reference pattern
 - 4 themes (`clean-one`, `haxor-slevin`, `simple-blog`, `outline-player`) received new reference-format `demo/site.json` + `demo/pages` outlines
 - `terrible-themes` received a variant-aware preview: `site-best`/`site-outlet`/`site-productionz`/`site-resume` outlines with a DDD-styled `aria-pressed` switcher
 
 **Stream C — cleanup (34 files removed, 20 roots standardized):**
+
 - 15 utility placeholder `demo/` directories deleted (verified zero external references; `package.json`/`custom-elements.json` unaffected)
 - Their now-dangling root redirect stubs removed as well (lead validation step)
 - 19 + `hax-cloud` full root `index.html` files converted to the standard redirect stub (content verified as superset in `demo/index.html` first)
@@ -41,9 +44,9 @@ This audit covers all elements in `elements/` and categorizes them by demo quali
 
 These 23 non-visual infrastructure packages ship no `demo/` and no root `index.html`:
 
-- `anchor-behaviors`, `baseline-build-hax`, `deduping-fix`, `dynamic-import-registry`, `es-global-bridge`, `fullscreen-behaviors`, `hax-body-behaviors`, `intersection-element`, `json-outline-schema`, `lazy-image-helpers`, `lazy-import-discover`, `media-behaviors`, `micro-frontend-registry`, `mutation-observer-import-mixin`, `pouch-db`, `radio-behaviors`, `schema-behaviors`, `shadow-style`, `simple-colors-shared-styles`, `simple-filter`, `utils`, `wc-autoload`
+- `anchor-behaviors`, `deduping-fix`, `dynamic-import-registry`, `es-global-bridge`, `fullscreen-behaviors`, `hax-body-behaviors`, `intersection-element`, `json-outline-schema`, `lazy-image-helpers`, `media-behaviors`, `micro-frontend-registry`, `mutation-observer-import-mixin`, `radio-behaviors`, `schema-behaviors`, `simple-colors-shared-styles`, `simple-filter`, `utils`, `wc-autoload`
 
-*Note:* ~10 of these still carry `@demo` JSDoc tags in their source pointing at the deleted demos — harmless documentation boilerplate; can be stripped in a follow-up.
+_Note:_ ~10 of these still carry `@demo` JSDoc tags in their source pointing at the deleted demos — harmless documentation boilerplate; can be stripped in a follow-up.
 
 ---
 
