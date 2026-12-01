@@ -44,6 +44,10 @@ function defineShellTheme() {
   shellTagCount += 1;
   const tag = `test-shell-theme-${shellTagCount}`;
   class ShellTheme extends HAXCMSLitElementTheme {
+    // the store never gets these test pages: draw after a short wait
+    static get serverTakeoverTimeout() {
+      return 30;
+    }
     render() {
       return html`<header class="from-client">Client header</header>
         <main><slot></slot></main>`;
@@ -230,6 +234,38 @@ describe("keeping the server's page content", () => {
       host.remove();
     }
   });
+  it("a replace-tag it makes becomes its element once that is defined", async () => {
+    await import("@haxtheweb/replace-tag/replace-tag.js");
+    const errors = [];
+    const onError = (e) => errors.push(String(e.reason || e.message));
+    globalThis.addEventListener("unhandledrejection", onError);
+    globalThis.addEventListener("error", onError);
+    const host = parse('<x-kept-later size="2"><p>a</p></x-kept-later>');
+    try {
+      replaceTagsInPlace(host);
+      const tag = host.querySelector("replace-tag");
+      // upgraded as it went into the page, with its tag name to wait for
+      expect(tag.getAttribute("with")).to.equal("x-kept-later");
+      globalThis.customElements.define(
+        "x-kept-later",
+        class extends HTMLElement {},
+      );
+      let el = null;
+      for (let i = 0; i < 50 && !el; i++) {
+        await nextFrames();
+        el = host.querySelector("x-kept-later");
+      }
+      expect(el).to.exist;
+      expect(el.getAttribute("size")).to.equal("2");
+      expect(el.querySelector("p").textContent).to.equal("a");
+      expect(host.querySelector("replace-tag")).to.equal(null);
+      expect(errors).to.deep.equal([]);
+    } finally {
+      globalThis.removeEventListener("unhandledrejection", onError);
+      globalThis.removeEventListener("error", onError);
+      host.remove();
+    }
+  });
 
   function keptPage(markup, id = "item-1") {
     const host = parse(
@@ -311,6 +347,9 @@ describe("the page title a server drew", () => {
   it("stands in site-active-title until the store has the page's title", async () => {
     await import("../lib/ui-components/active-item/site-active-title.js");
     class TitleTheme extends HAXCMSLitElementTheme {
+      static get serverTakeoverTimeout() {
+        return 30;
+      }
       render() {
         return html`<site-active-title></site-active-title><slot></slot>`;
       }
@@ -361,6 +400,86 @@ describe("the page title a server drew", () => {
       expect(title.__serverTitleFallback).to.not.equal(true);
     } finally {
       title.remove();
+    }
+  });
+});
+
+describe("a server-drawn theme waits for its page's data", () => {
+  it("keeps the server's copy on screen until then, then draws in one go", async () => {
+    class WaitsAWhile extends HAXCMSLitElementTheme {
+      static get serverTakeoverTimeout() {
+        return 400;
+      }
+      render() {
+        return html`<header class="from-client">Client header</header>
+          <main><slot></slot></main>`;
+      }
+    }
+    const tag = "test-shell-theme-waits";
+    const host = parse(shellMarkup(tag));
+    const theme = host.querySelector(tag);
+    try {
+      globalThis.customElements.define(tag, WaitsAWhile);
+      await new Promise((r) => requestAnimationFrame(() => r()));
+      expect(theme.hasUpdated).to.equal(false);
+      expect(theme.shadowRoot.querySelector(".from-server")).to.not.equal(null);
+      expect(theme.shadowRoot.querySelector(".from-client")).to.equal(null);
+      // the wait ends (here by the test theme's short timeout)
+      await theme.updateComplete;
+      expect(theme.hasUpdated).to.equal(true);
+      expect(theme.shadowRoot.querySelector(".from-server")).to.equal(null);
+      expect(theme.shadowRoot.querySelectorAll(".from-client").length).to.equal(
+        1,
+      );
+    } finally {
+      host.remove();
+    }
+  });
+
+  it("draws as soon as the store holds its page", async () => {
+    const prevManifest = store.manifest;
+    const prevActive = store.activeId;
+    class WaitsLong extends HAXCMSLitElementTheme {
+      static get serverTakeoverTimeout() {
+        return 60000;
+      }
+      render() {
+        return html`<p class="from-client">client</p>`;
+      }
+    }
+    const tag = "test-shell-theme-store";
+    const host = parse(shellMarkup(tag).replace('"item-1"', '"item-ready"'));
+    const theme = host.querySelector(tag);
+    try {
+      globalThis.customElements.define(tag, WaitsLong);
+      await nextFrames();
+      expect(theme.hasUpdated).to.equal(false);
+      store.manifest = {
+        items: [{ id: "item-ready", title: "Ready", metadata: {} }],
+        metadata: {},
+      };
+      store.activeId = "item-ready";
+      await theme.updateComplete;
+      expect(theme.hasUpdated).to.equal(true);
+      expect(theme.shadowRoot.querySelector(".from-client")).to.not.equal(null);
+    } finally {
+      store.activeId = prevActive;
+      store.manifest = prevManifest;
+      host.remove();
+    }
+  });
+
+  it("a theme that wasn't drawn by a server renders right away", async () => {
+    const { tag, define } = defineShellTheme();
+    define();
+    const theme = globalThis.document.createElement(tag);
+    globalThis.document.body.appendChild(theme);
+    try {
+      await theme.updateComplete;
+      expect(theme.hasUpdated).to.equal(true);
+      expect(!theme.__serverTakeover).to.equal(true);
+    } finally {
+      theme.remove();
     }
   });
 });

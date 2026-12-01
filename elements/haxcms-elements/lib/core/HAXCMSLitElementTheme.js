@@ -152,19 +152,24 @@ class HAXCMSLitElementTheme extends HAXCMSTheme(
     // by the server, in a declarative shadow root (data-haxcms-ssr). The
     // theme doesn't hydrate that markup: it draws itself fresh in the same
     // root, so a page exported by an older or newer release still works
-    // with the code the CDN serves today. Lit would add its render after
-    // what is there, so the server's copy is cleared first; the browser has
-    // not painted between this and the first render.
+    // with the code the CDN serves today. The server's copy stays on screen
+    // until the site's data for that page is in the store (the theme's code
+    // usually runs first; drawing then came up without the store-fed parts
+    // and filled them in a few frames later, moving the page), and is
+    // cleared right before that first render (see update). The elements
+    // drawn inside it carry defer-hydration, which the static page keeps
+    // them waiting on, so they don't draw a copy of their own meanwhile.
     if (this.shadowRoot && this.hasAttribute("data-haxcms-ssr")) {
-      // the page title the server drew; the theme's code usually runs before
-      // the site's data is in the store, so site-active-title shows this
-      // until it is (instead of no title for a few frames, which moved the
-      // page)
+      // the page title the server drew, for site-active-title until the
+      // store has one (when the wait below gives up first)
       const drawnTitle = this.shadowRoot.querySelector("site-active-title h1");
       this.serverPageTitle = drawnTitle
         ? drawnTitle.textContent.replace(/\s+/g, " ").trim()
         : "";
-      this.shadowRoot.replaceChildren();
+      this.__serverDrawn = true;
+      this.__serverTakeover = this.__whenServerPageIsLoaded(
+        this.getAttribute("data-haxcms-ssr"),
+      );
     }
     const root = super.createRenderRoot();
     if (root && root.addEventListener && !this.__skipLinkHandler) {
@@ -172,6 +177,78 @@ class HAXCMSLitElementTheme extends HAXCMSTheme(
       root.addEventListener("click", this.__skipLinkHandler);
     }
     return root;
+  }
+  /**
+   * How long a server-drawn theme waits for its page's data before it draws
+   * itself anyway (ms)
+   */
+  static get serverTakeoverTimeout() {
+    return 3000;
+  }
+  /**
+   * Resolves once the store holds the page this theme was drawn for (its
+   * item is the active item), or after serverTakeoverTimeout.
+   * @param {String} itemId the data-haxcms-ssr value
+   * @returns {Promise}
+   */
+  __whenServerPageIsLoaded(itemId) {
+    return new Promise((resolve) => {
+      let disposer = null;
+      let timer = null;
+      const done = () => {
+        if (timer !== null) {
+          clearTimeout(timer);
+          timer = null;
+        }
+        if (disposer) {
+          disposer();
+          disposer = null;
+        }
+        resolve();
+      };
+      timer = setTimeout(done, this.constructor.serverTakeoverTimeout);
+      disposer = autorun(() => {
+        const item = toJS(store.activeItem);
+        if (item && String(item.id) === String(itemId)) {
+          // after this reaction finishes, so disposing it here is safe
+          Promise.resolve().then(done);
+        }
+      });
+    });
+  }
+  /**
+   * A server-drawn theme's updates wait until its page's data is loaded
+   * (createRenderRoot); property changes made meanwhile are kept and land in
+   * that first update.
+   */
+  scheduleUpdate() {
+    const takeover = this.__serverTakeover;
+    if (takeover) {
+      return takeover.then(() => {
+        this.__serverTakeover = null;
+        return super.scheduleUpdate();
+      });
+    }
+    return super.scheduleUpdate();
+  }
+  /**
+   * The server's copy of this theme goes right before its first render (Lit
+   * would add its render after it), in the same task, so no frame shows
+   * neither.
+   */
+  update(changedProperties) {
+    if (this.__serverDrawn) {
+      this.__serverDrawn = false;
+      if (this.shadowRoot) {
+        this.shadowRoot.replaceChildren();
+      }
+      // LitElement renders before the root's first child as it was when the
+      // root was made: the server's copy, now gone
+      if (this.renderOptions) {
+        this.renderOptions.renderBefore = null;
+      }
+    }
+    super.update(changedProperties);
   }
   /**
    * WCAG 2.4.1: when nothing has focus yet (a page just loaded or changed),
