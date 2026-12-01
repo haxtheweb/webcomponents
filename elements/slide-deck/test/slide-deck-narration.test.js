@@ -1,6 +1,5 @@
 import { html, fixture, expect, waitUntil } from "@open-wc/testing";
 import "../slide-deck.js";
-import { clock } from "../slide-deck.js";
 
 const MANIFEST = "/elements/slide-deck/test/fixtures/no-pptx.json";
 const VTT = "/elements/slide-deck/test/fixtures/narration.vtt";
@@ -93,12 +92,6 @@ describe("slide-deck narration: light DOM", () => {
     expect(audios[1].getAttribute("preload")).to.equal("none");
     expect(audios[1].querySelector("track")).to.be.null;
   });
-
-  it("shows clock times as m:ss", () => {
-    expect(clock(0)).to.equal("0:00");
-    expect(clock(75.9)).to.equal("1:15");
-    expect(clock(-3)).to.equal("0:00");
-  });
 });
 
 describe("slide-deck narration: learners", () => {
@@ -106,25 +99,55 @@ describe("slide-deck narration: learners", () => {
 
   it("adds nothing to a deck without audio", async () => {
     const element = await plainDeck();
-    expect(shadow(element, ".narration-header")).to.be.null;
-    expect(shadow(element, ".narration")).to.be.null;
-    expect(shadow(element, ".caption")).to.be.null;
+    expect(shadow(element, "audio-player")).to.be.null;
+    expect(shadow(element, ".silent")).to.be.null;
+    expect(shadow(element, ".bar .view-read")).to.be.null;
   });
 
-  it("offers Listen and Read, each with an icon and a label", async () => {
+  it("puts Read with the other views in the header, with an icon and words", async () => {
     const element = await narratedDeck();
-    const buttons = Array.from(
-      element.shadowRoot.querySelectorAll(".narration-header button"),
+    const views = Array.from(
+      element.shadowRoot.querySelectorAll(".bar .views button"),
     );
-    const labels = buttons.map((button) => button.textContent.trim());
-    expect(labels).to.include("Listen");
-    expect(labels).to.include("Read");
-    buttons.forEach((button) => {
+    expect(views.map((button) => button.textContent.trim())).to.deep.equal([
+      "Slides",
+      "Read",
+      "All slides",
+    ]);
+    views.forEach((button) => {
       expect(button.querySelector("simple-icon-lite")).to.exist;
+      expect(button.classList.contains("has-text")).to.be.true;
     });
+    // no second row of narration buttons
+    expect(shadow(element, ".narration-header")).to.be.null;
   });
 
-  it("has the browser read the captions track for the transcript", async () => {
+  it("plays each slide's clip in an audio-player with its captions", async () => {
+    const element = await narratedDeck();
+    const player = shadow(element, "audio-player.narration-player");
+    expect(player).to.exist;
+    expect(player.source).to.equal(MP3_1);
+    expect(player.dataset.slide).to.equal("1");
+    expect(player.tracks).to.deep.equal([
+      { src: VTT, kind: "captions", srclang: "en", label: "Captions" },
+    ]);
+    expect(player.mediaTitle).to.equal("Narration, slide 1");
+    element.goTo(2);
+    await element.updateComplete;
+    const second = shadow(element, "audio-player.narration-player");
+    expect(second).to.not.equal(player);
+    expect(second.source).to.equal(MP3_2);
+    expect(second.tracks).to.deep.equal([]);
+    // a slide with nothing recorded offers to carry the lecture on
+    element.goTo(3);
+    await element.updateComplete;
+    expect(shadow(element, "audio-player")).to.be.null;
+    expect(shadow(element, ".silent").textContent).to.contain(
+      "No narration on this slide",
+    );
+  });
+
+  it("has the browser read the captions track for the grid", async () => {
     const element = await narratedDeck();
     await waitUntil(() => element._cues[1], "captions never loaded", {
       timeout: 5000,
@@ -132,42 +155,72 @@ describe("slide-deck narration: learners", () => {
     expect(element._cues[1][0].text).to.equal(
       "The text of each slide comes from the deck itself.",
     );
-    expect(element._cues[1][0].start).to.equal(0);
     expect(element._cues[2]).to.be.undefined;
   });
 
-  it("plays the current slide's own audio element", async () => {
+  it("the player's play starts the lecture; the end of a clip moves on", async () => {
     const element = await narratedDeck();
-    expect(element.__current).to.equal(
-      element.querySelector('[data-slide="1"]'),
+    const player = shadow(element, "audio-player.narration-player");
+    player.dispatchEvent(
+      new CustomEvent("play", { detail: {}, bubbles: true, composed: true }),
     );
-    element.goTo(2);
-    await element.updateComplete;
-    expect(element.__current).to.equal(
-      element.querySelector('[data-slide="2"]'),
+    expect(element.listening).to.be.true;
+    // the clip reached its end: the next slide plays
+    player.dispatchEvent(
+      new CustomEvent("pause", {
+        detail: { media: { ended: true } },
+        bubbles: true,
+        composed: true,
+      }),
     );
-    element.goTo(3);
+    expect(element.slide).to.equal(2);
+    expect(element.listening).to.be.true;
     await element.updateComplete;
-    expect(element.__current).to.be.null;
+    // a pause by the learner stops the lecture; an old player is ignored
+    player.dispatchEvent(
+      new CustomEvent("pause", { detail: {}, bubbles: true, composed: true }),
+    );
+    expect(element.listening).to.be.true;
+    shadow(element, "audio-player.narration-player").dispatchEvent(
+      new CustomEvent("pause", { detail: {}, bubbles: true, composed: true }),
+    );
+    expect(element.listening).to.be.false;
   });
 
-  it("reads the lecture a slide at a time: slide text, then what is said", async () => {
+  it("reads the lecture a slide at a time: slide text, then the player", async () => {
     const element = await narratedDeck();
-    await waitUntil(() => element._cues[1], "captions never loaded", {
-      timeout: 5000,
-    });
-    shadow(element, ".narration-header button[aria-pressed]").click();
+    shadow(element, ".bar .view-read").click();
     await element.updateComplete;
     expect(element.mode).to.equal("read");
     const read = shadow(element, ".read");
     expect(read.textContent).to.contain("First slide.");
-    expect(read.textContent).to.contain("comes from the deck itself");
+    expect(read.querySelector("audio-player.narration-player")).to.exist;
     expect(shadow(element, "#stage")).to.be.null;
     element.goTo(3);
     await element.updateComplete;
     expect(shadow(element, ".read").textContent).to.contain(
-      "Nothing is said over this slide.",
+      "No narration on this slide",
     );
+  });
+
+  it("keeps the learner's speed from slide to slide", async () => {
+    const element = await narratedDeck();
+    const player = shadow(element, "audio-player.narration-player");
+    // the player announces a new speed on the window, from inside itself
+    const fromPlayer = (host, rate) =>
+      globalThis.dispatchEvent(
+        new CustomEvent("playback-rate-changed", {
+          detail: {
+            getRootNode: () => ({ host }),
+            media: { playbackRate: rate },
+          },
+        }),
+      );
+    fromPlayer(globalThis.document.body, 2);
+    expect(element.speed).to.equal(1);
+    fromPlayer(player, 1.5);
+    expect(element.speed).to.equal(1.5);
+    globalThis.localStorage.removeItem("slide-deck-narration");
   });
 
   it("holds a silent slide for silent-seconds, 10 when unset", async () => {
@@ -191,8 +244,8 @@ describe("slide-deck narration: learners", () => {
     );
     element.goTo(2);
     await element.updateComplete;
-    element.listening = true;
-    element._playCurrent();
+    shadow(element, ".silent .continue").click();
+    expect(element.listening).to.be.true;
     expect(element._hold).to.equal(1);
     await waitUntil(() => element.slide === 3, "never moved on", {
       timeout: 4000,

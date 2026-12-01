@@ -242,62 +242,6 @@ class SimpleFieldsUpload extends I18NMixin(
           margin: 0 auto;
         }
 
-        /* the voice recorder draws its buttons in its light DOM, which
-           sits here: they are admin buttons, an outline with an icon and a
-           label in the text color, so they read in light and dark */
-        .vmsg-button {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          gap: var(--ddd-spacing-1, 4px);
-          box-sizing: border-box;
-          min-height: var(--ddd-spacing-8, 32px);
-          margin: 0 var(--ddd-spacing-1, 4px);
-          padding: 0 var(--ddd-spacing-3, 12px);
-          border: 1px solid
-            light-dark(
-              var(--ddd-theme-default-slateGray, #314d64),
-              var(--ddd-theme-default-limestoneGray, #a2aaad)
-            );
-          border-radius: var(--ddd-radius-sm, 4px);
-          background-color: transparent;
-          color: inherit;
-          font-family: var(--ddd-font-navigation, sans-serif);
-          font-size: var(--ddd-font-size-4xs, 16px);
-          cursor: pointer;
-          --simple-icon-width: var(--ddd-icon-4xs, 16px);
-          --simple-icon-height: var(--ddd-icon-4xs, 16px);
-        }
-        /* recording is the one red mark, on the icon, beside the word */
-        .vmsg-button.vmsg-record-button,
-        .vmsg-button.vmsg-stop-button {
-          --simple-icon-color: light-dark(
-            var(--ddd-theme-default-original87Pink, #bc204b),
-            var(--ddd-theme-default-discoveryCoral, #f2665e)
-          );
-        }
-        /* saving the take is the main action: filled */
-        .vmsg-button.vmsg-save-button {
-          border-color: transparent;
-          background-color: light-dark(
-            var(--ddd-theme-default-nittanyNavy, #001e44),
-            var(--ddd-theme-default-linkLight, #cce9ff)
-          );
-          color: light-dark(
-            var(--ddd-theme-default-white, #ffffff),
-            var(--ddd-theme-default-potentialMidnight, #000321)
-          );
-        }
-        .vmsg-button:focus-visible {
-          outline: var(--ddd-focus-ring, 2px solid currentColor);
-          outline-offset: var(--ddd-focus-offset, 2px);
-        }
-        .vmsg-timer {
-          padding: var(--ddd-spacing-1, 4px);
-          font-family: var(--ddd-font-navigation, sans-serif);
-          font-size: var(--ddd-font-size-4xs, 16px);
-          font-variant-numeric: tabular-nums;
-        }
         #add-hidden {
           display: none;
         }

@@ -2951,7 +2951,8 @@ class A11yMediaPlayer extends SchemaBehaviors(
    * @returns {boolean}
    */
   get hasCaptions() {
-    return this.cues.length > 1;
+    // a captions file with one line is still captions
+    return this.cues.length > 0;
   }
 
   /**

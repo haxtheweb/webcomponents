@@ -128,14 +128,6 @@
       "hax": null
     },
     {
-      "name": "playing",
-      "property": "playing",
-      "type": "boolean",
-      "default": "false",
-      "description": "",
-      "hax": null
-    },
-    {
       "name": "editing",
       "property": "editing",
       "type": "boolean",
@@ -144,26 +136,10 @@
       "hax": null
     },
     {
-      "name": "captions",
-      "property": "captions",
-      "type": "boolean",
-      "default": "true",
-      "description": "",
-      "hax": null
-    },
-    {
-      "name": "autoContinue",
-      "property": "autoContinue",
-      "type": "boolean",
-      "default": "true",
-      "description": "",
-      "hax": null
-    },
-    {
       "name": "speed",
       "property": "speed",
-      "type": "string",
-      "default": "\"1\"",
+      "type": "number",
+      "default": "1",
       "description": "",
       "hax": null
     }
@@ -322,7 +298,7 @@
       }
     ]
   },
-  "surfaceHash": "9ae1f15c337b",
+  "surfaceHash": "b3a56486ecb7",
   "walkthroughs": [
     {
       "id": "",

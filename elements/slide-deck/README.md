@@ -66,12 +66,17 @@ be listened to, read, or walked through as a presentation
   the HAX upload field for the slide on screen, so narration can be recorded in
   the browser or uploaded while the slide stays in view. The Configure form
   lists the same files, one item per slide of the deck.
-- A deck with any audio gets **Listen** (the narration plays and moves the
-  slides on; a slide with nothing recorded stays up for `silent-seconds`,
-  10 by default), **Read** (each slide's text with what is said over it, one
-  slide at a time; arrows and arrow keys page through), captions under the
-  slide, a transcript, speed and "Continue to the next slide". A deck without
-  audio renders exactly as before.
+- Each narrated slide plays through an `audio-player` under the slide, so
+  play and pause, seeking, speed, captions, the searchable transcript (click a
+  line to play from it), download and print are the media player's own. Its
+  play button starts the lecture: when a clip ends the next slide plays, and
+  a slide with nothing recorded stays up for `silent-seconds` (10 by default)
+  with a Continue / Pause lecture control. The speed carries from slide to
+  slide.
+- A deck with any audio adds **Read** to the header views (Slides, Read, All
+  slides): each slide's text with the player and its transcript, one slide at
+  a time; the arrows and arrow keys page through. A deck without audio has no
+  narration controls.
 
 ## Properties
 

@@ -345,7 +345,8 @@ END:VCALENDAR" display-as="cards"></ics-render>
 \slider{1}{8}{n}{frequency}{4}
 \psplot[algebraic,linewidth=1.5pt,plotpoints=1000]{-12.56}{12.56}{a*sin(n*x)/(n*x)}
 \psaxes[showorigin=false,labels=none, Dx=3.14](0,0)(-12.6,0)(12.6,0)
-put(0, -0.5){$0$}
+
+put(0, -0.5){$0$}
 \end{pspicture}</pre></la-tex>
 
 <h2 id="element-learning-component"><code>&lt;learning-component&gt;</code> Learning component</h2>
@@ -587,7 +588,7 @@ Some **bold** text."></md-block>
 <site-view src="?display=list&amp;displayOf=title&amp;parent=__ACTIVE__" renderer="collection"></site-view>
 
 <h2 id="element-slide-deck"><code>&lt;slide-deck&gt;</code> Slide Deck</h2>
-<slide-deck></slide-deck>
+<slide-deck source="../../slide-deck/demo/haxcms-deck.json" deck-id="demo"><audio data-slide="1" src="../../slide-deck/demo/narration-1.mp3" controls preload="auto"><track kind="captions" src="../../slide-deck/demo/narration-1.vtt" srclang="en" label="Captions"></audio><audio data-slide="2" src="../../slide-deck/demo/narration-2.mp3" controls preload="none"><track kind="captions" src="../../slide-deck/demo/narration-2.vtt" srclang="en" label="Captions"></audio></slide-deck>
 
 <h2 id="element-sorting-question"><code>&lt;sorting-question&gt;</code> Sorting Question</h2>
 <sorting-question collapsible question="Sorting these in numerical order"><p slot="evidence">Self evident, Refer back to 1st grade</p><p slot="hint">Consider that numbers tend to go zero, one, two...</p><input value="1" /><input value="2" /><input value="3" /></sorting-question>

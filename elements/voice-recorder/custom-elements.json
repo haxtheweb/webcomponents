@@ -7,16 +7,48 @@
       "path": "voice-recorder.js",
       "declarations": [
         {
+          "kind": "function",
+          "name": "recordingTime",
+          "parameters": [
+            {
+              "name": "msecs"
+            }
+          ],
+          "description": "milliseconds as mm:ss"
+        },
+        {
           "kind": "class",
-          "description": "`voice-recorder`\n`LAME bridge`",
+          "description": "`voice-recorder`\nRecords from the microphone and hands back an MP3 (LAME, in a worker).\nThe controls are DDD block actions, an icon and words, the same as\nscreen-recorder: Record, Stop, then Preview, Record again and Save.",
           "name": "VoiceRecorder",
           "members": [
             {
               "kind": "field",
               "name": "tag",
               "static": true,
-              "description": "Convention we use",
               "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "_action",
+              "parameters": [
+                {
+                  "name": "className"
+                },
+                {
+                  "name": "icon"
+                },
+                {
+                  "name": "label"
+                },
+                {
+                  "name": "onClick"
+                },
+                {
+                  "name": "disabled",
+                  "default": "false"
+                }
+              ],
+              "description": "One DDD block action: an icon and words"
             },
             {
               "kind": "method",
@@ -30,7 +62,56 @@
             {
               "kind": "method",
               "name": "recorder",
-              "description": "Toggle the LAME bridge"
+              "description": "Open a session: the microphone, then the MP3 encoder"
+            },
+            {
+              "kind": "method",
+              "name": "_openRecorder"
+            },
+            {
+              "kind": "method",
+              "name": "_closeRecorder"
+            },
+            {
+              "kind": "method",
+              "name": "_fail",
+              "parameters": [
+                {
+                  "name": "error"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "startRecording",
+              "description": "Start a take; a second take opens the microphone again"
+            },
+            {
+              "kind": "method",
+              "name": "stopRecording",
+              "description": "End the take; the encoder hands back the MP3"
+            },
+            {
+              "kind": "method",
+              "name": "togglePreview"
+            },
+            {
+              "kind": "method",
+              "name": "_stopPreview"
+            },
+            {
+              "kind": "method",
+              "name": "save",
+              "description": "Hand the take to whoever opened the recorder, and close the session"
+            },
+            {
+              "kind": "method",
+              "name": "_clearTimer"
+            },
+            {
+              "kind": "method",
+              "name": "_release",
+              "description": "Let go of the microphone, the encoder and any take"
             },
             {
               "kind": "field",
@@ -39,8 +120,10 @@
               "type": {
                 "text": "boolean"
               },
+              "description": "A recording session is open (the microphone is in use).",
               "default": "false",
-              "attribute": "recording"
+              "attribute": "recording",
+              "reflects": true
             },
             {
               "kind": "field",
@@ -49,16 +132,107 @@
               "type": {
                 "text": "string"
               },
+              "description": "Label of the button that opens a session.",
               "default": "\"Activate Recorder\"",
               "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "_status",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"off\"",
+              "attribute": "_status"
+            },
+            {
+              "kind": "field",
+              "name": "_elapsed",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "attribute": "_elapsed"
+            },
+            {
+              "kind": "field",
+              "name": "_previewing",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "_previewing"
+            },
+            {
+              "kind": "field",
+              "name": "_error",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "_error"
+            },
+            {
+              "kind": "field",
+              "name": "_announcement",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "_announcement"
+            },
+            {
+              "kind": "field",
+              "name": "_recorder",
+              "type": {
+                "text": "null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "_preview",
+              "type": {
+                "text": "null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "_timer",
+              "type": {
+                "text": "null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "t",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ starting: \"Starting the microphone\", record: \"Record\", stop: \"Stop\", recordAgain: \"Record again\", preview: \"Preview\", pausePreview: \"Pause\", save: \"Save\", recordingTime: \"Recording time\", recordingStarted: \"Recording started\", recordingStopped: \"Recording stopped\", }"
             }
           ],
           "events": [
             {
+              "name": "vmsg-ready",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "the microphone and encoder are ready to record"
+            },
+            {
               "name": "voice-recorder-recording-blob",
               "type": {
                 "text": "CustomEvent"
-              }
+              },
+              "description": "the saved take, `detail.value` is the MP3 Blob"
             }
           ],
           "attributes": [
@@ -67,6 +241,7 @@
               "type": {
                 "text": "boolean"
               },
+              "description": "A recording session is open (the microphone is in use).",
               "default": "false",
               "fieldName": "recording"
             },
@@ -75,8 +250,55 @@
               "type": {
                 "text": "string"
               },
+              "description": "Label of the button that opens a session.",
               "default": "\"Activate Recorder\"",
               "fieldName": "label"
+            },
+            {
+              "name": "_status",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"off\"",
+              "fieldName": "_status"
+            },
+            {
+              "name": "_elapsed",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "fieldName": "_elapsed"
+            },
+            {
+              "name": "_previewing",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "_previewing"
+            },
+            {
+              "name": "_error",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "_error"
+            },
+            {
+              "name": "_announcement",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "_announcement"
+            }
+          ],
+          "mixins": [
+            {
+              "name": "DDDSuper",
+              "package": "@haxtheweb/d-d-d/d-d-d.js"
             }
           ],
           "superclass": {
@@ -88,6 +310,14 @@
         }
       ],
       "exports": [
+        {
+          "kind": "js",
+          "name": "recordingTime",
+          "declaration": {
+            "name": "recordingTime",
+            "module": "voice-recorder.js"
+          }
+        },
         {
           "kind": "custom-element-definition",
           "declaration": {

@@ -210,7 +210,6 @@
   "elements/lrs-elements/test/lrs-bridge.test.js": 1,
   "elements/lrs-elements/test/lrs-emitter.test.js": 1,
   "elements/lunr-search/test/lunr-search-behaviors.test.js": 1,
-  "elements/map-menu/test/map-menu-active-ring.test.js": 1,
   "elements/map-menu/test/map-menu-data.test.js": 9,
   "elements/map-menu/test/map-menu-header.test.js": 5,
   "elements/map-menu/test/map-menu-item.test.js": 3,
