@@ -38,7 +38,7 @@ describe("Merlin site detail programs", () => {
     store.manifest = savedManifest;
   });
 
-  it("Edit site title saves the typed title, trimmed", async () => {
+  it("Rename this site saves the typed title, trimmed", async () => {
     const results = await createEditSiteTitleProgram(null)("  New title ");
     expect(results.length).to.equal(1);
     expect(results[0].title).to.equal("Save site title: New title");
@@ -47,14 +47,14 @@ describe("Merlin site detail programs", () => {
     ]);
   });
 
-  it("Edit site title offers the current title when nothing is typed", async () => {
+  it("Rename this site offers the current title when nothing is typed", async () => {
     const results = await createEditSiteTitleProgram(null)("");
     expect(run(results[0])).to.deep.equal([
       { operation: "setTitle", title: "Merlin Site" },
     ]);
   });
 
-  it("Edit site description saves the typed description", async () => {
+  it("Update site description saves the typed description", async () => {
     const results = await createEditSiteDescriptionProgram(null)("A place");
     expect(results[0].title).to.equal("Save site description: A place");
     expect(run(results[0])).to.deep.equal([
@@ -62,13 +62,13 @@ describe("Merlin site detail programs", () => {
     ]);
   });
 
-  it("Edit site description keeps $ patterns in the typed text literal", async () => {
+  it("Update site description keeps $ patterns in the typed text literal", async () => {
     const results =
       await createEditSiteDescriptionProgram(null)("cost $& more");
     expect(results[0].title).to.equal("Save site description: cost $& more");
   });
 
-  it("Edit site icon lists matching icons that save setIcon", async () => {
+  it("Update site icon lists matching icons that save setIcon", async () => {
     const { SimpleIconsetStore } =
       await import("@haxtheweb/simple-icon/lib/simple-iconset.js");
     SimpleIconsetStore.registerManifest([
@@ -82,7 +82,7 @@ describe("Merlin site detail programs", () => {
     ]);
   });
 
-  it("Edit site icon says so when nothing matches", async () => {
+  it("Update site icon says so when nothing matches", async () => {
     const results = await createEditSiteIconProgram(null)("zzzz-no-such-icon");
     expect(results.length).to.equal(1);
     expect(results[0].eventName).to.equal("disabled");

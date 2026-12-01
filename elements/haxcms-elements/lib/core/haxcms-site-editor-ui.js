@@ -2527,14 +2527,11 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       uxStudyNotRecording: "No UX study is recording",
       renameThisPage: "Rename this page",
       updatePageDescription: "Update page description",
-      editSiteTitle: "Edit site title",
-      editSiteDescription: "Edit site description",
-      enterNewSiteTitle: "Enter new site title",
-      enterNewSiteDescription: "Enter new site description",
+      renameThisSite: "Rename this site",
+      updateSiteDescription: "Update site description",
       saveSiteTitleValue: "Save site title: {title}",
       saveSiteDescriptionValue: "Save site description: {description}",
-      editSiteIcon: "Edit site icon",
-      searchSiteIcons: "Search icons for the site",
+      updateSiteIcon: "Update site icon",
       updatePageUrlSlug: "Update page URL (slug)",
       updatePageTags: "Update page tags",
       updatePageIcon: "Update page icon",
@@ -5940,11 +5937,11 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     SuperDaemonInstance.defineOption({
       i18n: {
         context: this,
-        title: "editSiteTitle",
-        "value.name": "editSiteTitle",
-        "value.placeholder": "enterNewSiteTitle",
+        title: "renameThisSite",
+        "value.name": "renameThisSite",
+        "value.placeholder": "enterNewTitle",
       },
-      title: this.t.editSiteTitle,
+      title: this.t.renameThisSite,
       icon: "editor:title",
       tags: ["CMS", "edit", "site", "title", "metadata"],
       eventName: "super-daemon-run-program",
@@ -5952,9 +5949,9 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       context: ["CMS"],
       voice: "edit site title",
       value: {
-        name: this.t.editSiteTitle,
+        name: this.t.renameThisSite,
         machineName: "edit-site-title",
-        placeholder: this.t.enterNewSiteTitle,
+        placeholder: this.t.enterNewTitle,
         program: async (input, values) => {
           const { createEditSiteTitleProgram } =
             await import("./utils/EditSiteDetailsProgram.js");
@@ -5967,11 +5964,11 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     SuperDaemonInstance.defineOption({
       i18n: {
         context: this,
-        title: "editSiteDescription",
-        "value.name": "editSiteDescription",
-        "value.placeholder": "enterNewSiteDescription",
+        title: "updateSiteDescription",
+        "value.name": "updateSiteDescription",
+        "value.placeholder": "enterNewDescription",
       },
-      title: this.t.editSiteDescription,
+      title: this.t.updateSiteDescription,
       icon: "editor:format-quote",
       tags: ["CMS", "edit", "site", "description", "metadata"],
       eventName: "super-daemon-run-program",
@@ -5979,9 +5976,9 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       context: ["CMS"],
       voice: "edit site description",
       value: {
-        name: this.t.editSiteDescription,
+        name: this.t.updateSiteDescription,
         machineName: "edit-site-description",
-        placeholder: this.t.enterNewSiteDescription,
+        placeholder: this.t.enterNewDescription,
         program: async (input, values) => {
           const { createEditSiteDescriptionProgram } =
             await import("./utils/EditSiteDetailsProgram.js");
@@ -5994,11 +5991,11 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     SuperDaemonInstance.defineOption({
       i18n: {
         context: this,
-        title: "editSiteIcon",
-        "value.name": "editSiteIcon",
-        "value.placeholder": "searchSiteIcons",
+        title: "updateSiteIcon",
+        "value.name": "updateSiteIcon",
+        "value.placeholder": "typeToSearchIconsByName",
       },
-      title: this.t.editSiteIcon,
+      title: this.t.updateSiteIcon,
       icon: "image:style",
       tags: ["CMS", "edit", "site", "icon", "metadata"],
       eventName: "super-daemon-run-program",
@@ -6006,9 +6003,9 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       context: ["CMS"],
       voice: "edit site icon",
       value: {
-        name: this.t.editSiteIcon,
+        name: this.t.updateSiteIcon,
         machineName: "edit-site-icon",
-        placeholder: this.t.searchSiteIcons,
+        placeholder: this.t.typeToSearchIconsByName,
         program: async (input, values) => {
           const { createEditSiteIconProgram } =
             await import("./utils/EditSiteDetailsProgram.js");

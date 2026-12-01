@@ -3,9 +3,9 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 /**
- * Edit site title / description / icon programs for Merlin: one value, one
- * save, the site-level counterpart of the edit-title, edit-description and
- * edit-icon page programs. Each result fires haxcms-save-site-details, the
+ * Rename this site / Update site description / Update site icon programs
+ * for Merlin: one value, one save, the site-level counterpart of the
+ * Rename this page / Update page description / Update page icon programs. Each result fires haxcms-save-site-details, the
  * same single-field save (@site/updateSiteDetails) a theme's in-place
  * controls use, so the value updates in place with a toast and no reload.
  */
