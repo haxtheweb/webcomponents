@@ -1,0 +1,13 @@
+{
+  "siteTitle": "Site title",
+  "siteDescription": "Site description",
+  "pageTitle": "Page title",
+  "pageDescription": "Page description",
+  "editField": "Edit {field}",
+  "editingHint": "Enter saves, Escape cancels",
+  "saving": "Saving",
+  "required": "Enter a {field}.",
+  "notSaved": "Not saved. Enter tries again.",
+  "save": "Save",
+  "cancel": "Cancel"
+}

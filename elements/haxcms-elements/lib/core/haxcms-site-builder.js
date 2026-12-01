@@ -543,8 +543,14 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
               this._scheduleManifestRevalidation();
             }
             this.loading = false;
+            // a page body asked for while site.json was loading shares the
+            // loading flag and was queued: load it now (a refresh after a
+            // page detail save left the page empty when this was dropped)
+            this._runPendingPageLoad();
           })
           .catch((err) => {
+            this.loading = false;
+            this._runPendingPageLoad();
             this.lastErrorChanged(err);
           });
       }
