@@ -82,3 +82,32 @@ describe("HAX fonts", () => {
     expect(faces.length).to.be.greaterThan(0);
   });
 });
+
+describe("fontFamilyDeclared", () => {
+  it("is true only for a family the page's server styles declare", async () => {
+    const { fontFamilyDeclared } = await import("../lib/fonts.js");
+    const style = document.createElement("style");
+    style.setAttribute("data-haxcms-ssr", "");
+    style.textContent =
+      '@font-face { font-family: "Roboto Condensed"; src: url(./a.woff2); }' +
+      "@font-face{font-family:Roboto;src:url(./b.woff2)}" +
+      "p { font-family: Oswald; }";
+    document.head.appendChild(style);
+    try {
+      expect(fontFamilyDeclared("Roboto Condensed")).to.equal(true);
+      expect(fontFamilyDeclared("roboto")).to.equal(true);
+      // used in a rule, not declared as a face
+      expect(fontFamilyDeclared("Oswald")).to.equal(false);
+      expect(fontFamilyDeclared("Roboto Slab")).to.equal(false);
+      // a stylesheet URL is never declared
+      expect(
+        fontFamilyDeclared("https://fonts.googleapis.com/css2?family=Roboto"),
+      ).to.equal(false);
+      expect(fontFamilyDeclared(null)).to.equal(false);
+    } finally {
+      style.remove();
+    }
+    // without the server's styles nothing is declared
+    expect(fontFamilyDeclared("Roboto")).to.equal(false);
+  });
+});

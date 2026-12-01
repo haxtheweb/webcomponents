@@ -5,8 +5,8 @@
 import { html, css, LitElement } from "lit";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
-import { autorun, toJS } from "mobx";
-import "@haxtheweb/haxcms-elements/lib/ui-components/query/site-query.js";
+import { autorun, toJS, untracked } from "mobx";
+import { SiteQuery } from "@haxtheweb/haxcms-elements/lib/ui-components/query/site-query.js";
 import "@haxtheweb/simple-icon/simple-icon.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-button.js";
@@ -281,6 +281,37 @@ class SiteTopMenu extends I18NMixin(LitElement) {
     `;
   }
 
+  /**
+   * haxtheweb/issues#3431: the first render lists the pages already. They
+   * come from the site-query this renders, which answers after its own
+   * first render, so a server render (Lit SSR: constructor and willUpdate,
+   * no events between elements) drew an empty menu, and the browser drew
+   * one a frame late. The same query is read once here, from the store;
+   * the site-query keeps it in sync after that.
+   */
+  willUpdate(changedProperties) {
+    if (super.willUpdate) {
+      super.willUpdate(changedProperties);
+    }
+    if (!this.hasUpdated && !this.__storeSnapshotRead) {
+      this.__storeSnapshotRead = true;
+      untracked(() => {
+        this.__items = [
+          ...SiteQuery.prototype._computeResult(
+            "node",
+            this.conditions,
+            this.sort,
+            toJS(store.routerManifest),
+            toJS(store.activeId),
+            0,
+            0,
+            false,
+            false,
+          ),
+        ];
+      });
+    }
+  }
   updated(changedProperties) {
     if (super.updated) {
       super.updated(changedProperties);

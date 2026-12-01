@@ -6,7 +6,7 @@ import { html, css } from "lit";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
-import { autorun, toJS } from "mobx";
+import { autorun, toJS, untracked } from "mobx";
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
 import { DDDBreadcrumb } from "@haxtheweb/d-d-d/lib/DDDStyles.js";
 import { HAXCMSI18NMixin } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSI18NMixin.js";
@@ -206,6 +206,25 @@ class SiteBreadcrumb extends HAXCMSI18NMixin(DDD) {
     };
   }
 
+  /**
+   * haxtheweb/issues#3431: the first render has the trail already. It was
+   * built by an autorun started after the first render, so a server render
+   * (Lit SSR: constructor and willUpdate only) drew no trail, and the
+   * browser drew it a frame late. Read once here; the autoruns keep it in
+   * sync after that.
+   */
+  willUpdate(changedProperties) {
+    if (super.willUpdate) {
+      super.willUpdate(changedProperties);
+    }
+    if (!this.hasUpdated && !this.__storeSnapshotRead) {
+      this.__storeSnapshotRead = true;
+      untracked(() => {
+        this.editMode = toJS(store.editMode);
+        this.items = this._trailFor(toJS(store.activeItem));
+      });
+    }
+  }
   firstUpdated(changedProperties) {
     if (super.firstUpdated) {
       super.firstUpdated(changedProperties);
@@ -232,48 +251,58 @@ class SiteBreadcrumb extends HAXCMSI18NMixin(DDD) {
    * Notice the change and build
    */
   _activeItemChanged(active) {
-    const activeItem = active;
-    if (activeItem && this.shadowRoot) {
-      let items = [
-        {
-          title: activeItem.title,
-          slug: activeItem.slug,
-        },
-      ];
-      let itemBuilder = activeItem;
-      let manifest = toJS(store.routerManifest);
-      // walk back through parent tree
-      while (itemBuilder && itemBuilder.parent != null) {
-        itemBuilder = manifest.items.find((i) => i.id == itemBuilder.parent);
-        // double check structure is sound
-        if (itemBuilder) {
-          items.unshift({
-            title: itemBuilder.title,
-            slug: itemBuilder.slug,
-          });
-        }
-      }
-      if (this.includeHome) {
+    if (active && this.shadowRoot) {
+      this.items = this._trailFor(active);
+    }
+  }
+  /**
+   * The trail to a page: its parents, then the page; [] when there is
+   * nothing worth showing
+   */
+  _trailFor(activeItem) {
+    if (!activeItem) {
+      return [];
+    }
+    let items = [
+      {
+        title: activeItem.title,
+        slug: activeItem.slug,
+      },
+    ];
+    let itemBuilder = activeItem;
+    let manifest = toJS(store.routerManifest);
+    // walk back through parent tree
+    while (itemBuilder && itemBuilder.parent != null) {
+      itemBuilder = (manifest && manifest.items ? manifest.items : []).find(
+        (i) => i.id == itemBuilder.parent,
+      );
+      // double check structure is sound
+      if (itemBuilder) {
         items.unshift({
-          title: this.t.home,
-          slug: store.homeLink,
+          title: itemBuilder.title,
+          slug: itemBuilder.slug,
         });
       }
-      // don't display if we are the only thing in the trail bc there is no point
-      if (!this.includeHome && items.length === 1) {
-        this.items = [];
-      }
-      // ensure no trail on the home page if it matches the trail
-      else if (
-        this.includeHome &&
-        items.length === 2 &&
-        items[0].slug === items[1].slug
-      ) {
-        this.items = [];
-      } else {
-        this.items = [...items];
-      }
     }
+    if (this.includeHome) {
+      items.unshift({
+        title: this.t.home,
+        slug: store.homeLink,
+      });
+    }
+    // don't display if we are the only thing in the trail bc there is no point
+    if (!this.includeHome && items.length === 1) {
+      return [];
+    }
+    // ensure no trail on the home page if it matches the trail
+    if (
+      this.includeHome &&
+      items.length === 2 &&
+      items[0].slug === items[1].slug
+    ) {
+      return [];
+    }
+    return [...items];
   }
   disconnectedCallback() {
     for (let i in this.__disposer) {
