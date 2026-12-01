@@ -19,8 +19,17 @@ import {
   XAPI_ACTIVITY_TYPES,
   XAPI_EXTENSIONS,
 } from "@haxtheweb/user-action/lib/xapi.js";
+import {
+  HaxUiAdminTokens,
+  HaxUiAdminPrimitives,
+} from "@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js";
+import {
+  HaxUiAdminControls,
+  HaxUiAdminSimpleFields,
+} from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-button-lite.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
+import { parseVTT, clock } from "./lib/slide-deck-vtt.js";
 
 // learner data milestones: the deck is split in four quarters by slide; a
 // quarter is gone through once every slide in it was shown. progressed is
@@ -29,6 +38,12 @@ import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 // only. Each is sent once per learner, ever (the learner profile remembers
 // them).
 export const SLIDE_DECK_MILESTONES = [0.25, 0.5, 0.75];
+
+// narration playback speeds, stepped through by one button
+export const SLIDE_DECK_SPEEDS = ["0.75", "1", "1.25", "1.5", "2"];
+// seconds a slide with nothing recorded stays up while the lecture plays
+export const SLIDE_DECK_SILENT_SECONDS = 10;
+const NARRATION_PREFS_KEY = "slide-deck-narration";
 
 /**
  * `slide-deck`
@@ -40,6 +55,16 @@ export const SLIDE_DECK_MILESTONES = [0.25, 0.5, 0.75];
  * .pptx is painted over that by a renderer which is only fetched once a deck is
  * on screen, so a deck costs nothing until it is looked at and still works when
  * the renderer cannot run.
+ *
+ * Narration (haxtheweb/issues#3122): `narration` ties an audio file, and
+ * optionally a WebVTT captions file, to slides by number:
+ *   narration='[{"slide":1,"audio":"files/…mp3","captions":"files/…vtt"}]'
+ * It is recorded or uploaded per slide in the HAX editor, so it needs nothing
+ * from the backend beyond file uploads. A deck with any audio offers Listen
+ * (the narration plays and moves the slides on; a slide with nothing recorded
+ * stays up for `silent-seconds`, 10 by default), Read (each slide's text with
+ * what is said over it, a slide at a time) and the deck as it always was.
+ * A deck without audio renders exactly as before.
  *
  * @demo demo/index.html
  * @element slide-deck
@@ -88,6 +113,20 @@ export class SlideDeck extends DDDSuper(I18NMixin(LitElement)) {
     this.status = "idle";
     this.rendered = false;
     this.downloadable = true;
+    this.narration = [];
+    this.silentSeconds = null;
+    // narration playback state; none of it is saved with the page
+    this.listening = false;
+    this.playing = false;
+    this.editing = false;
+    this.captions = true;
+    this.autoContinue = true;
+    this.speed = "1";
+    this._time = 0;
+    this._duration = 0;
+    this._hold = 0;
+    this._cues = {};
+    this._readNarrationPrefs();
     this.t = this.t || {};
     this.t = {
       ...this.t,
@@ -106,6 +145,38 @@ export class SlideDeck extends DDDSuper(I18NMixin(LitElement)) {
       downloadPresentation: "Download presentation",
       slides: "Slides",
       position: "{number} of {total}",
+      listen: "Listen",
+      pauseListening: "Pause",
+      listenToLecture: "Listen to the lecture",
+      read: "Read",
+      readLecture: "Read the lecture, one slide at a time",
+      replaySlide: "Replay",
+      replaySlideLong: "Replay this slide's narration",
+      showCaptions: "Captions",
+      captionsOn: "Hide captions",
+      captionsOff: "Show captions",
+      speed: "Speed",
+      autoContinue: "Continue to the next slide",
+      transcript: "Transcript",
+      narration: "Narration",
+      noNarration: "No narration on this slide",
+      continuingIn: "Next slide in {seconds}s",
+      narrationOf: "Narration, {time} of {total}",
+      narrationUnavailable: "Narration could not be played",
+      lectureFinished: "End of the lecture",
+      nothingSaid: "Nothing is said over this slide.",
+      narrateSlide: "Narration for slide {number}",
+      recorded: "recorded",
+      notRecorded: "nothing recorded",
+      goToSlide: "Go to slide {number}",
+      recordedCount: "{count} of {total} slides recorded",
+      audio: "Audio",
+      audioHelp: "Record it here or upload an mp3.",
+      captionsFile: "Captions file (WebVTT)",
+      captionsFileHelp: "Optional: timed captions from a .vtt file.",
+      playSlide: "Play this slide",
+      silentNote:
+        "Slides with nothing recorded stay up for {seconds} seconds when the lecture plays.",
     };
     this.registerLocalization({
       context: this,
@@ -133,6 +204,21 @@ export class SlideDeck extends DDDSuper(I18NMixin(LitElement)) {
       rendered: { type: Boolean, reflect: true },
       /** Show a download button for the original .pptx in the player controls. */
       downloadable: { type: Boolean, reflect: true },
+      /**
+       * Narration recorded or uploaded per slide:
+       * `[{ slide, audio, captions }]`, file paths relative to the site.
+       */
+      narration: { type: Array },
+      /** Seconds a slide with nothing recorded stays up while the lecture plays (10 when unset). */
+      silentSeconds: { type: Number, attribute: "silent-seconds" },
+      listening: { type: Boolean, state: true },
+      playing: { type: Boolean, state: true },
+      editing: { type: Boolean, state: true },
+      captions: { type: Boolean, state: true },
+      autoContinue: { type: Boolean, state: true },
+      speed: { type: String, state: true },
+      _hold: { type: Number, state: true },
+      _cues: { type: Object, state: true },
     };
   }
 
@@ -162,7 +248,18 @@ export class SlideDeck extends DDDSuper(I18NMixin(LitElement)) {
       this._observer = null;
     }
     this._releaseRenderer();
+    this._releaseNarration();
     super.disconnectedCallback();
+  }
+
+  willUpdate(changedProperties) {
+    if (super.willUpdate) {
+      super.willUpdate(changedProperties);
+    }
+    // while editing, the edit form lists every slide of a newly loaded deck
+    if (changedProperties.has("deck") && this.deck && this.editing) {
+      this._syncNarration();
+    }
   }
 
   updated(changedProperties) {
@@ -195,6 +292,7 @@ export class SlideDeck extends DDDSuper(I18NMixin(LitElement)) {
     if (changedProperties.has("mode") && this.mode === "slide") {
       this.paintCurrentSlide();
     }
+    this._narrationUpdated(changedProperties);
   }
 
   get slides() {
@@ -444,7 +542,404 @@ export class SlideDeck extends DDDSuper(I18NMixin(LitElement)) {
     this.requestUpdate();
   }
 
+  /**
+   * Narration: the entry recorded or uploaded for a slide, or null when the
+   * slide has no audio or captions file
+   */
+  narrationFor(slide) {
+    if (!slide) {
+      return null;
+    }
+    const entry = (Array.isArray(this.narration) ? this.narration : []).find(
+      (item) => item && Number(item.slide) === slide.number,
+    );
+    return entry && (entry.audio || entry.captions) ? entry : null;
+  }
+
+  /** Narration: some slide of this deck has audio */
+  get narrated() {
+    return this.slides.some((slide) => {
+      const narration = this.narrationFor(slide);
+      return Boolean(narration && narration.audio);
+    });
+  }
+
+  /** Narration: the current slide's entry when it has audio */
+  get currentNarration() {
+    const narration = this.narrationFor(this.currentSlide);
+    return narration && narration.audio ? narration : null;
+  }
+
+  /** Narration: the audio element, made on first use */
+  get _player() {
+    if (!this.__player) {
+      const player = globalThis.document.createElement("audio");
+      player.preload = "metadata";
+      player.addEventListener("timeupdate", () => {
+        this._time = player.currentTime;
+        this.requestUpdate();
+      });
+      player.addEventListener("loadedmetadata", () => {
+        this._duration = player.duration;
+        this.requestUpdate();
+      });
+      player.addEventListener("play", () => {
+        this.playing = true;
+      });
+      player.addEventListener("pause", () => {
+        this.playing = false;
+      });
+      player.addEventListener("ended", () => this._narrationEnded());
+      player.addEventListener("error", () => {
+        if (player.getAttribute("src")) {
+          this.listening = false;
+          this._announce(this.t.narrationUnavailable);
+        }
+      });
+      this.__player = player;
+    }
+    return this.__player;
+  }
+
+  _narrationUpdated(changedProperties) {
+    if (!this.deck) {
+      return;
+    }
+    if (changedProperties.has("deck") || changedProperties.has("narration")) {
+      this._loadCaptions();
+    }
+    if (
+      changedProperties.has("slide") ||
+      changedProperties.has("deck") ||
+      changedProperties.has("narration")
+    ) {
+      this._loadSlideAudio();
+    }
+    if (changedProperties.has("mode") && this.mode !== "slide") {
+      this._stopListening();
+    }
+    if (changedProperties.has("speed") && this.__player) {
+      this.__player.playbackRate = Number(this.speed) || 1;
+    }
+  }
+
+  /**
+   * Narration: one entry per slide of the deck while editing, so the edit
+   * form lists every slide by number and title whatever was recorded so far.
+   * Titles are for the form only; the save hook drops them.
+   */
+  _syncNarration() {
+    const known = {};
+    (Array.isArray(this.narration) ? this.narration : []).forEach((entry) => {
+      if (entry && entry.slide) {
+        known[Number(entry.slide)] = entry;
+      }
+    });
+    const next = this.slides.map((slide) => {
+      const entry = known[slide.number] || {};
+      return {
+        slide: slide.number,
+        title: `${slide.number}. ${slide.title}`,
+        audio: entry.audio || "",
+        captions: entry.captions || "",
+      };
+    });
+    if (JSON.stringify(next) !== JSON.stringify(this.narration)) {
+      this.narration = next;
+    }
+  }
+
+  /** Narration: change one slide's entry */
+  _setNarration(number, key, value) {
+    this._syncNarration();
+    this.narration = this.narration.map((entry) =>
+      Number(entry.slide) === number ? { ...entry, [key]: value || "" } : entry,
+    );
+  }
+
+  _readNarrationPrefs() {
+    try {
+      const prefs = JSON.parse(
+        globalThis.localStorage.getItem(NARRATION_PREFS_KEY) || "{}",
+      );
+      if (typeof prefs.captions === "boolean") {
+        this.captions = prefs.captions;
+      }
+      if (typeof prefs.autoContinue === "boolean") {
+        this.autoContinue = prefs.autoContinue;
+      }
+      if (SLIDE_DECK_SPEEDS.includes(prefs.speed)) {
+        this.speed = prefs.speed;
+      }
+    } catch {
+      // storage blocked or unreadable: the defaults stand
+    }
+  }
+
+  _saveNarrationPrefs() {
+    try {
+      globalThis.localStorage.setItem(
+        NARRATION_PREFS_KEY,
+        JSON.stringify({
+          captions: this.captions,
+          autoContinue: this.autoContinue,
+          speed: this.speed,
+        }),
+      );
+    } catch {
+      // storage blocked: the choice lasts for this visit
+    }
+  }
+
+  /**
+   * Narration: every slide's captions, so captions, the transcript and Read
+   * have text. The transcript is drawn with a11y-collapse, loaded only when
+   * there is a transcript to show.
+   */
+  async _loadCaptions() {
+    const deck = this.deck;
+    const cues = {};
+    await Promise.all(
+      this.slides.map(async (slide) => {
+        const narration = this.narrationFor(slide);
+        if (!narration || !narration.captions) {
+          return;
+        }
+        try {
+          const response = await fetch(
+            new URL(narration.captions, globalThis.document.baseURI).href,
+          );
+          if (response.ok) {
+            cues[slide.number] = parseVTT(await response.text());
+          }
+        } catch {
+          // a missing captions file leaves the slide without text
+        }
+      }),
+    );
+    if (deck !== this.deck) {
+      return;
+    }
+    this._cues = cues;
+    if (Object.keys(cues).length) {
+      import("@haxtheweb/a11y-collapse/a11y-collapse.js");
+    }
+  }
+
+  /**
+   * Narration: a slide's clip is fetched whole (narration is per slide, so it
+   * is small) and played from memory, so seeking from the transcript works on
+   * any host, including ones that do not answer range requests
+   */
+  _clip(url) {
+    this.__clips = this.__clips || {};
+    if (!this.__clips[url]) {
+      this.__clips[url] = fetch(url)
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error(`narration ${response.status}`);
+          }
+          return response.blob();
+        })
+        .then((blob) => globalThis.URL.createObjectURL(blob))
+        .catch(() => url);
+    }
+    return this.__clips[url];
+  }
+
+  async _loadSlideAudio() {
+    this._clearHold();
+    const narration = this.currentNarration;
+    if (!narration && !this.__player) {
+      return;
+    }
+    if (narration) {
+      // the learner bar draws a simple-fields-field
+      import("@haxtheweb/simple-fields/lib/simple-fields-field.js");
+    }
+    const player = this._player;
+    const next = narration
+      ? new URL(narration.audio, globalThis.document.baseURI).href
+      : "";
+    if (this.__clipFor !== next) {
+      this.__clipFor = next;
+      player.pause();
+      this.playing = false;
+      this._time = 0;
+      this._duration = 0;
+      player.removeAttribute("src");
+      player.load();
+      if (next) {
+        const src = await this._clip(next);
+        // another slide was asked for while this one loaded
+        if (this.__clipFor !== next) {
+          return;
+        }
+        player.src = src;
+      }
+      player.playbackRate = Number(this.speed) || 1;
+    }
+    // fetch the next slide's clip ahead so the lecture does not stall
+    const after = this.narrationFor(this.slides[this.slide]);
+    if (after && after.audio) {
+      this._clip(new URL(after.audio, globalThis.document.baseURI).href);
+    }
+    if (this.listening) {
+      this._playCurrent();
+    }
+  }
+
+  _releaseNarration() {
+    this._stopListening();
+    Object.values(this.__clips || {}).forEach((clip) =>
+      clip.then((src) => {
+        if (String(src).indexOf("blob:") === 0) {
+          globalThis.URL.revokeObjectURL(src);
+        }
+      }),
+    );
+    this.__clips = {};
+    this.__clipFor = null;
+  }
+
+  _playCurrent() {
+    if (this.currentNarration) {
+      const player = this._player;
+      // still fetching: the load plays it once it lands
+      if (!player.getAttribute("src")) {
+        return;
+      }
+      const started = player.play();
+      if (started && started.catch) {
+        started.catch((error) => {
+          // AbortError only means a newer slide took over
+          if (error && error.name !== "AbortError") {
+            this.listening = false;
+          }
+        });
+      }
+    } else if (this.slide < this.slides.length) {
+      this._startHold();
+    } else {
+      this._finish();
+    }
+  }
+
+  /** Narration: play the lecture from this slide, or pause it */
+  toggleListening() {
+    if (this.listening) {
+      this._stopListening();
+    } else {
+      this.mode = "slide";
+      this.listening = true;
+      this._playCurrent();
+    }
+  }
+
+  /** Narration: switch between Read and the slides */
+  toggleRead() {
+    this.mode = this.mode === "read" ? "slide" : "read";
+  }
+
+  /** Narration: one tap steps through the speeds */
+  nextSpeed() {
+    this.speed =
+      SLIDE_DECK_SPEEDS[
+        (SLIDE_DECK_SPEEDS.indexOf(this.speed) + 1) % SLIDE_DECK_SPEEDS.length
+      ];
+    this._saveNarrationPrefs();
+  }
+
+  _stopListening() {
+    this.listening = false;
+    this._clearHold();
+    if (this.__player) {
+      this.__player.pause();
+    }
+  }
+
+  /** Narration: play this slide's narration from the start */
+  replay() {
+    this._player.currentTime = 0;
+    this.listening = true;
+    this._playCurrent();
+  }
+
+  /** Narration: play from a line of the transcript */
+  seekTo(cue) {
+    this._player.currentTime = cue.start + 0.01;
+    this._time = cue.start;
+    if (!this.listening) {
+      this.listening = true;
+      this._playCurrent();
+    }
+  }
+
+  _narrationEnded() {
+    if (!this.listening) {
+      return;
+    }
+    if (this.slide >= this.slides.length) {
+      this._finish();
+    } else if (this.autoContinue) {
+      this.goTo(this.slide + 1);
+    } else {
+      this.listening = false;
+    }
+  }
+
+  _finish() {
+    this.listening = false;
+    this._announce(this.t.lectureFinished);
+  }
+
+  /** seconds a slide with nothing recorded stays up while listening */
+  get silentHold() {
+    const seconds = Number(this.silentSeconds);
+    return seconds > 0 ? seconds : SLIDE_DECK_SILENT_SECONDS;
+  }
+
+  /** Narration: a slide that explains itself stays up, then the lecture goes on */
+  _startHold() {
+    this._clearHold();
+    if (!this.autoContinue) {
+      this.listening = false;
+      return;
+    }
+    this._hold = this.silentHold;
+    this.__holdTimer = globalThis.setInterval(() => {
+      this._hold -= 1;
+      if (this._hold <= 0) {
+        this._clearHold();
+        this.goTo(this.slide + 1);
+      }
+    }, 1000);
+  }
+
+  _clearHold() {
+    if (this.__holdTimer) {
+      globalThis.clearInterval(this.__holdTimer);
+      this.__holdTimer = null;
+    }
+    this._hold = 0;
+  }
+
+  _activeCue(cues) {
+    return cues.findIndex(
+      (cue) => this._time >= cue.start && this._time < cue.end + 0.3,
+    );
+  }
+
   _onKeyDown(event) {
+    // typing in a field (a URL, a recording's name) never turns the slide
+    const origin = event.composedPath ? event.composedPath()[0] : null;
+    if (
+      origin &&
+      origin.matches &&
+      origin.matches("input, textarea, select, [contenteditable]")
+    ) {
+      return;
+    }
     const keys = {
       ArrowLeft: () => this.goTo(this.slide - 1),
       ArrowRight: () => this.goTo(this.slide + 1),
@@ -462,6 +957,11 @@ export class SlideDeck extends DDDSuper(I18NMixin(LitElement)) {
       super.styles,
       DDDReadingListStyles,
       DDDBlockStyles,
+      // recording narration is editing: it wears the HAX UI admin layer
+      ...HaxUiAdminTokens,
+      ...HaxUiAdminPrimitives,
+      ...HaxUiAdminControls,
+      ...HaxUiAdminSimpleFields,
       css`
         :host {
           display: block;
@@ -592,6 +1092,11 @@ export class SlideDeck extends DDDSuper(I18NMixin(LitElement)) {
           gap: var(--ddd-spacing-3);
           padding: var(--ddd-spacing-2);
           border: var(--ddd-border-xs);
+          /* the cards are buttons: an edge that holds 3:1 */
+          border-color: light-dark(
+            var(--ddd-theme-default-slateGray),
+            var(--ddd-theme-default-limestoneGray)
+          );
           text-align: start;
           background: none;
           font: inherit;
@@ -615,6 +1120,281 @@ export class SlideDeck extends DDDSuper(I18NMixin(LitElement)) {
             grid-template-columns: 1fr;
           }
         }
+        /* the narration controls carry text, but their edge still holds
+           3:1 against the block so they read as controls */
+        .narration-header .ddd-block-action {
+          border-color: light-dark(
+            var(--ddd-theme-default-slateGray),
+            var(--ddd-theme-default-limestoneGray)
+          );
+        }
+        .listen-action[data-on] {
+          border-color: var(
+            --ddd-palette-accent,
+            light-dark(
+              var(--ddd-theme-default-nittanyNavy),
+              var(--ddd-theme-default-linkLight)
+            )
+          );
+          font-weight: var(--ddd-font-weight-bold);
+        }
+        .caption {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          min-height: calc(var(--ddd-spacing-12) + var(--ddd-spacing-2));
+          margin: 0;
+          padding: var(--ddd-spacing-2) var(--ddd-spacing-4);
+          box-sizing: border-box;
+          background-color: var(--ddd-theme-default-coalyGray, #262626);
+          color: var(--ddd-theme-default-white, #fff);
+          font-family: var(--ddd-font-primary);
+          font-size: var(--ddd-font-size-4xs);
+          line-height: var(--ddd-lh-140);
+          text-align: center;
+        }
+        :host([presenting]) .caption {
+          font-size: var(--ddd-font-size-s);
+        }
+        .narration {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: var(--ddd-spacing-2) var(--ddd-spacing-3);
+          padding: var(--ddd-spacing-2) var(--ddd-spacing-3);
+          border-top: var(--ddd-border-xs);
+          border-color: light-dark(
+            var(--ddd-theme-default-limestoneLight),
+            var(--ddd-theme-default-slateGray)
+          );
+        }
+        .progress {
+          display: flex;
+          align-items: center;
+          gap: var(--ddd-spacing-2);
+          flex: 1 1 10rem;
+          min-width: 8rem;
+          font-size: var(--ddd-font-size-4xs);
+          font-variant-numeric: tabular-nums;
+        }
+        .track {
+          flex: 1;
+          height: var(--ddd-spacing-1);
+          border-radius: var(--ddd-radius-rounded);
+          background-color: light-dark(
+            var(--ddd-theme-default-limestoneLight),
+            var(--ddd-theme-default-slateGray)
+          );
+          overflow: hidden;
+        }
+        .track span {
+          display: block;
+          height: 100%;
+          background-color: light-dark(
+            var(--ddd-theme-default-nittanyNavy),
+            var(--ddd-theme-default-linkLight)
+          );
+        }
+        .silent {
+          flex: 1 1 10rem;
+          font-size: var(--ddd-font-size-4xs);
+        }
+        .settings {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: var(--ddd-spacing-2) var(--ddd-spacing-4);
+        }
+        .settings simple-fields-field {
+          --simple-fields-margin: 0;
+          --simple-fields-margin-small: 0;
+          margin: 0;
+          font-size: var(--ddd-font-size-4xs);
+        }
+        .settings .speed {
+          min-width: 5.5rem;
+          font-variant-numeric: tabular-nums;
+          border-color: light-dark(
+            var(--ddd-theme-default-slateGray),
+            var(--ddd-theme-default-limestoneGray)
+          );
+        }
+        /* narrow columns: the header actions may shrink to the column and
+           wrap instead of running off the edge */
+        .ddd-block-actions {
+          flex: 1 1 auto;
+          min-width: 0;
+          max-width: 100%;
+        }
+        .deck-focus:focus {
+          outline: none;
+        }
+        .deck-focus:focus-visible {
+          outline: var(--ddd-focus-ring);
+          outline-offset: var(--ddd-focus-offset);
+        }
+        .transcript {
+          border-top: var(--ddd-border-xs);
+          border-color: light-dark(
+            var(--ddd-theme-default-limestoneLight),
+            var(--ddd-theme-default-slateGray)
+          );
+        }
+        .transcript ol {
+          list-style: none;
+          margin: 0;
+          padding: var(--ddd-spacing-2) var(--ddd-spacing-3)
+            var(--ddd-spacing-3);
+          display: grid;
+          gap: var(--ddd-spacing-1);
+        }
+        .cue {
+          display: flex;
+          gap: var(--ddd-spacing-3);
+          width: 100%;
+          min-height: var(--ddd-spacing-8);
+          padding: var(--ddd-spacing-1) var(--ddd-spacing-2);
+          border: var(--ddd-border-xs);
+          border-color: transparent;
+          border-inline-start: var(--ddd-border-md);
+          border-inline-start-color: light-dark(
+            var(--ddd-theme-default-slateGray),
+            var(--ddd-theme-default-limestoneGray)
+          );
+          border-radius: var(--ddd-radius-sm);
+          background: none;
+          color: inherit;
+          font: inherit;
+          font-family: var(--ddd-font-primary);
+          font-size: var(--ddd-font-size-4xs);
+          line-height: var(--ddd-lh-140);
+          text-align: start;
+          cursor: pointer;
+        }
+        .cue:hover {
+          border-color: light-dark(
+            var(--ddd-theme-default-limestoneGray),
+            var(--ddd-theme-default-slateGray)
+          );
+        }
+        .cue:focus-visible {
+          outline: var(--ddd-focus-ring);
+          outline-offset: var(--ddd-focus-offset);
+        }
+        .cue[aria-current="true"] {
+          border-inline-start-width: var(--ddd-spacing-2);
+          border-color: light-dark(
+            var(--ddd-theme-default-nittanyNavy),
+            var(--ddd-theme-default-linkLight)
+          );
+          font-weight: var(--ddd-font-weight-bold);
+        }
+        .cue time {
+          flex: none;
+          min-width: 2.5em;
+          font-variant-numeric: tabular-nums;
+        }
+        /* recording is an editor surface: it takes the HAX UI surface and
+           text pair together, so it reads the same on any page scheme */
+        .authoring {
+          /* the editor's HAX UI scheme, as HaxUiAdminScheme sets it on admin
+             hosts, scoped to the panel so the deck keeps the page's */
+          color-scheme: var(--hax-ui-color-scheme, inherit);
+          background-color: var(--hax-ui-surface);
+          display: grid;
+          gap: var(--hax-ui-gap-lg);
+          padding: var(--hax-ui-gap-lg) var(--ddd-spacing-4)
+            var(--ddd-spacing-4);
+          border-top: 1px solid var(--hax-ui-line);
+          font-family: var(--hax-ui-admin-font-family);
+          font-size: var(--hax-ui-admin-font-size);
+          color: var(--hax-ui-text);
+        }
+        .authoring-head {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: baseline;
+          justify-content: space-between;
+          gap: var(--hax-ui-gap);
+        }
+        .authoring-title {
+          margin: 0;
+          font-size: var(--ddd-font-size-xs);
+        }
+        .strip {
+          display: flex;
+          flex-wrap: wrap;
+          gap: var(--hax-ui-gap);
+        }
+        .strip-slide {
+          font-variant-numeric: tabular-nums;
+          --simple-icon-width: 14px;
+          --simple-icon-height: 14px;
+        }
+        /* the slide on screen: an ink edge, never color alone */
+        .strip-slide[aria-current="step"] {
+          border: 2px solid var(--hax-ui-text);
+          font-weight: var(--ddd-font-weight-bold, 700);
+          color: var(--hax-ui-text);
+        }
+        .strip-slide:focus-visible {
+          outline: var(--ddd-focus-ring);
+          outline-offset: var(--ddd-focus-offset);
+        }
+        .authoring .hax-ui-field-row {
+          padding: 0;
+          border-bottom: none;
+        }
+        .authoring .hax-ui-field-control {
+          display: grid;
+          gap: var(--hax-ui-gap);
+        }
+        .play-slide {
+          justify-self: start;
+        }
+        /* the URL box's own input fills the 40px box, so the whole box is
+           the tap target (WCAG 2.5.8) */
+        .authoring hax-upload-field::part(url-input) {
+          min-height: 32px;
+        }
+        .read {
+          padding: var(--ddd-spacing-3) var(--ddd-spacing-4)
+            var(--ddd-spacing-4);
+          font-family: var(--ddd-font-primary);
+          line-height: var(--ddd-lh-150);
+        }
+        .read > :first-child {
+          margin-top: 0;
+        }
+        .read h1,
+        .read h2 {
+          font-size: var(--ddd-font-size-m);
+          line-height: var(--ddd-lh-120);
+        }
+        .read-narration {
+          margin-top: var(--ddd-spacing-4);
+          padding-top: var(--ddd-spacing-3);
+          border-top: var(--ddd-border-xs);
+          border-color: light-dark(
+            var(--ddd-theme-default-limestoneLight),
+            var(--ddd-theme-default-slateGray)
+          );
+        }
+        .read-narration h4 {
+          margin: 0 0 var(--ddd-spacing-2);
+        }
+        .grid-narration {
+          margin-top: var(--ddd-spacing-2);
+          font-size: var(--ddd-font-size-4xs);
+        }
+        .grid-narration p {
+          margin: var(--ddd-spacing-1) 0 0;
+        }
+        @media (max-width: 640px) {
+          .progress {
+            flex-basis: 100%;
+          }
+        }
       `,
     ];
   }
@@ -622,88 +1402,391 @@ export class SlideDeck extends DDDSuper(I18NMixin(LitElement)) {
   renderToolbar() {
     const last = this.slides.length;
     return html`<div class="bar ddd-block-header">
-      <span class="ddd-block-chip" aria-hidden="true"
-        ><simple-icon-lite icon="image:slideshow"></simple-icon-lite
-      ></span>
-      <span class="ddd-block-text">
-        <span class="ddd-block-label count"
-          >${this.t.slides} ·
-          ${this.t.position
-            .replace("{number}", () => this.slide)
-            .replace("{total}", () => last)}</span
-        >
-        ${
-          this.deck && this.deck.title
-            ? html`<span class="ddd-block-title">${this.deck.title}</span>`
-            : nothing
-        }
-      </span>
-      <span class="ddd-block-actions">
-        <simple-icon-button-lite
-          class="ddd-block-action"
-          icon="icons:chevron-left"
-          label="${this.t.previousSlide}"
-          title="${this.t.previousSlide}"
-          ?disabled="${this.slide <= 1 || this.mode === "grid"}"
-          @click="${() => this.goTo(this.slide - 1)}"
-        ></simple-icon-button-lite>
-        <simple-icon-button-lite
-          class="ddd-block-action"
-          icon="icons:chevron-right"
-          label="${this.t.nextSlide}"
-          title="${this.t.nextSlide}"
-          ?disabled="${this.slide >= last || this.mode === "grid"}"
-          @click="${() => this.goTo(this.slide + 1)}"
-        ></simple-icon-button-lite>
-        <simple-icon-button-lite
-          class="ddd-block-action"
-          icon="icons:link"
-          label="${this.t.copyLinkToSlide}"
-          title="${this.t.copyLinkToSlide}"
-          @click="${this.copyLink}"
-        ></simple-icon-button-lite>
-        <simple-icon-button-lite
-          class="ddd-block-action"
-          icon="${this.mode === "grid" ? "icons:view-carousel" : "icons:apps"}"
-          label="${
-            this.mode === "grid" ? this.t.viewOneSlide : this.t.viewAllSlides
-          }"
-          title="${
-            this.mode === "grid" ? this.t.viewOneSlide : this.t.viewAllSlides
-          }"
-          toggles
-          ?toggled="${this.mode === "grid"}"
-          @click="${this.toggleMode}"
-        ></simple-icon-button-lite>
-        <simple-icon-button-lite
-          class="ddd-block-action"
-          icon="${
-            this.presenting ? "icons:fullscreen-exit" : "icons:fullscreen"
-          }"
-          label="${
-            this.presenting ? this.t.exitFullScreen : this.t.presentFullScreen
-          }"
-          title="${
-            this.presenting ? this.t.exitFullScreen : this.t.presentFullScreen
-          }"
-          toggles
-          ?toggled="${this.presenting}"
-          ?disabled="${!this.fullscreenAvailable}"
-          @click="${this.togglePresenting}"
-        ></simple-icon-button-lite>
-        ${
-          this.downloadable && this.deck && this.deck.pptx
-            ? html`<simple-icon-button-lite
-                class="ddd-block-action"
-                icon="icons:file-download"
-                label="${this.t.downloadPresentation}"
-                title="${this.t.downloadPresentation}"
-                @click="${this.downloadPptx}"
-              ></simple-icon-button-lite>`
-            : nothing
-        }
-      </span>
+        <span class="ddd-block-chip" aria-hidden="true"
+          ><simple-icon-lite icon="image:slideshow"></simple-icon-lite
+        ></span>
+        <span class="ddd-block-text">
+          <span class="ddd-block-label count"
+            >${this.t.slides} ·
+            ${this.t.position
+              .replace("{number}", () => this.slide)
+              .replace("{total}", () => last)}</span
+          >
+          ${
+            this.deck && this.deck.title
+              ? html`<span class="ddd-block-title">${this.deck.title}</span>`
+              : nothing
+          }
+        </span>
+        <span class="ddd-block-actions">
+          <simple-icon-button-lite
+            class="ddd-block-action"
+            icon="icons:chevron-left"
+            label="${this.t.previousSlide}"
+            title="${this.t.previousSlide}"
+            ?disabled="${this.slide <= 1 || this.mode === "grid"}"
+            @click="${() => this.goTo(this.slide - 1)}"
+          ></simple-icon-button-lite>
+          <simple-icon-button-lite
+            class="ddd-block-action"
+            icon="icons:chevron-right"
+            label="${this.t.nextSlide}"
+            title="${this.t.nextSlide}"
+            ?disabled="${this.slide >= last || this.mode === "grid"}"
+            @click="${() => this.goTo(this.slide + 1)}"
+          ></simple-icon-button-lite>
+          <simple-icon-button-lite
+            class="ddd-block-action"
+            icon="icons:link"
+            label="${this.t.copyLinkToSlide}"
+            title="${this.t.copyLinkToSlide}"
+            @click="${this.copyLink}"
+          ></simple-icon-button-lite>
+          <simple-icon-button-lite
+            class="ddd-block-action"
+            icon="${this.mode === "grid" ? "icons:view-carousel" : "icons:apps"}"
+            label="${
+              this.mode === "grid" ? this.t.viewOneSlide : this.t.viewAllSlides
+            }"
+            title="${
+              this.mode === "grid" ? this.t.viewOneSlide : this.t.viewAllSlides
+            }"
+            toggles
+            ?toggled="${this.mode === "grid"}"
+            @click="${this.toggleMode}"
+          ></simple-icon-button-lite>
+          <simple-icon-button-lite
+            class="ddd-block-action"
+            icon="${
+              this.presenting ? "icons:fullscreen-exit" : "icons:fullscreen"
+            }"
+            label="${
+              this.presenting ? this.t.exitFullScreen : this.t.presentFullScreen
+            }"
+            title="${
+              this.presenting ? this.t.exitFullScreen : this.t.presentFullScreen
+            }"
+            toggles
+            ?toggled="${this.presenting}"
+            ?disabled="${!this.fullscreenAvailable}"
+            @click="${this.togglePresenting}"
+          ></simple-icon-button-lite>
+          ${
+            this.downloadable && this.deck && this.deck.pptx
+              ? html`<simple-icon-button-lite
+                  class="ddd-block-action"
+                  icon="icons:file-download"
+                  label="${this.t.downloadPresentation}"
+                  title="${this.t.downloadPresentation}"
+                  @click="${this.downloadPptx}"
+                ></simple-icon-button-lite>`
+              : nothing
+          }
+        </span>
+      </div>
+      ${this.renderNarrationHeader()}`;
+  }
+
+  /** Narration: Listen, Read and, on the slides, Replay and Captions */
+  renderNarrationHeader() {
+    if (!this.narrated || this.editing) {
+      return nothing;
+    }
+    return html`<div class="ddd-block-header narration-header">
+      <button
+        type="button"
+        class="ddd-block-action has-text listen-action"
+        ?data-on="${this.listening}"
+        title="${this.t.listenToLecture}"
+        @click="${this.toggleListening}"
+      >
+        <simple-icon-lite
+          icon="${this.listening ? "av:pause" : "av:play-arrow"}"
+          aria-hidden="true"
+        ></simple-icon-lite>
+        <span>${this.listening ? this.t.pauseListening : this.t.listen}</span>
+      </button>
+      <button
+        type="button"
+        class="ddd-block-action has-text"
+        aria-pressed="${this.mode === "read" ? "true" : "false"}"
+        title="${this.t.readLecture}"
+        @click="${this.toggleRead}"
+      >
+        <simple-icon-lite
+          icon="icons:chrome-reader-mode"
+          aria-hidden="true"
+        ></simple-icon-lite>
+        <span>${this.t.read}</span>
+      </button>
+      ${
+        this.mode !== "slide"
+          ? nothing
+          : html`<button
+                type="button"
+                class="ddd-block-action has-text"
+                title="${this.t.replaySlideLong}"
+                ?disabled="${!this.currentNarration}"
+                @click="${this.replay}"
+              >
+                <simple-icon-lite
+                  icon="av:replay"
+                  aria-hidden="true"
+                ></simple-icon-lite>
+                <span>${this.t.replaySlide}</span>
+              </button>
+              <button
+                type="button"
+                class="ddd-block-action has-text"
+                aria-pressed="${this.captions ? "true" : "false"}"
+                title="${this.captions ? this.t.captionsOn : this.t.captionsOff}"
+                @click="${() => {
+                  this.captions = !this.captions;
+                  this._saveNarrationPrefs();
+                }}"
+              >
+                <simple-icon-lite
+                  icon="${this.captions ? "av:closed-caption" : "av:subtitles"}"
+                  aria-hidden="true"
+                ></simple-icon-lite>
+                <span>${this.t.showCaptions}</span>
+              </button>`
+      }
     </div>`;
+  }
+
+  renderNarrationBar() {
+    const narration = this.currentNarration;
+    const total = this._duration || 0;
+    const percent = total ? Math.min(100, (this._time / total) * 100) : 0;
+    return html`<div class="narration">
+      ${
+        narration
+          ? html`<div
+              class="progress"
+              role="group"
+              aria-label="${this.t.narrationOf
+                .replace("{time}", clock(this._time))
+                .replace("{total}", clock(total))}"
+            >
+              <span aria-hidden="true">${clock(this._time)}</span>
+              <span class="track" aria-hidden="true"
+                ><span style="width:${percent}%"></span
+              ></span>
+              <span aria-hidden="true">${clock(total)}</span>
+            </div>`
+          : html`<p class="silent">
+              ${
+                this._hold
+                  ? this.t.continuingIn.replace("{seconds}", this._hold)
+                  : this.t.noNarration
+              }
+            </p>`
+      }
+      <div class="settings">
+        <button
+          type="button"
+          class="ddd-block-action has-text speed"
+          aria-label="${this.t.speed} ${this.speed}×"
+          title="${this.t.speed}"
+          @click="${this.nextSpeed}"
+        >
+          <simple-icon-lite
+            icon="av:av-timer"
+            aria-hidden="true"
+          ></simple-icon-lite>
+          <span aria-hidden="true">${this.speed}×</span>
+        </button>
+        <simple-fields-field
+          type="checkbox"
+          label="${this.t.autoContinue}"
+          .value="${this.autoContinue}"
+          @value-changed="${(e) => {
+            const value = Boolean(e.detail.value);
+            if (value !== this.autoContinue) {
+              this.autoContinue = value;
+              this._saveNarrationPrefs();
+            }
+          }}"
+        ></simple-fields-field>
+      </div>
+    </div>`;
+  }
+
+  renderCaption() {
+    if (!this.captions || !this.currentNarration) {
+      return nothing;
+    }
+    const cues = this._cues[this.slide] || [];
+    const at = this.playing || this._time > 0 ? this._activeCue(cues) : -1;
+    // what is said, shown as it is said; the transcript below holds it all
+    return html`<p class="caption" aria-hidden="true">
+      ${at === -1 ? "" : cues[at].text}
+    </p>`;
+  }
+
+  renderTranscript() {
+    const cues = this._cues[this.slide] || [];
+    if (!cues.length) {
+      return nothing;
+    }
+    const at = this._activeCue(cues);
+    return html`<a11y-collapse heading-button class="transcript">
+      <span slot="heading">${this.t.transcript}</span>
+      <ol>
+        ${cues.map(
+          (cue, i) =>
+            html`<li>
+              <button
+                type="button"
+                class="cue"
+                aria-current="${i === at && this._time > 0 ? "true" : "false"}"
+                @click="${() => this.seekTo(cue)}"
+              >
+                <time aria-hidden="true">${clock(cue.start)}</time>
+                <span>${cue.text}</span>
+              </button>
+            </li>`,
+        )}
+      </ol>
+    </a11y-collapse>`;
+  }
+
+  renderAuthoring() {
+    const number = this.slide;
+    const entry =
+      (Array.isArray(this.narration) ? this.narration : []).find(
+        (item) => item && Number(item.slide) === number,
+      ) || {};
+    const recorded = this.slides.filter((slide) => {
+      const narration = this.narrationFor(slide);
+      return narration && narration.audio;
+    }).length;
+    const uploadValue = (e) =>
+      e.detail && typeof e.detail.value === "string"
+        ? e.detail.value
+        : e.target.value || "";
+    return html`<div class="authoring">
+      <div class="authoring-head">
+        <h4 class="authoring-title">
+          ${this.t.narrateSlide.replace("{number}", number)}
+        </h4>
+        <span class="hax-ui-note"
+          >${this.t.recordedCount
+            .replace("{count}", recorded)
+            .replace("{total}", this.slides.length)}</span
+        >
+      </div>
+      <div class="strip" role="group" aria-label="${this.t.narration}">
+        ${this.slides.map((slide) => {
+          const done = this.narrationFor(slide);
+          const has = Boolean(done && done.audio);
+          return html`<button
+            type="button"
+            class="hax-ui-chip strip-slide"
+            aria-current="${slide.number === number ? "step" : "false"}"
+            ?data-set="${has}"
+            title="${this.t.goToSlide.replace("{number}", slide.number)}"
+            aria-label="${this.t.goToSlide.replace("{number}", slide.number)}, ${
+              has ? this.t.recorded : this.t.notRecorded
+            }"
+            @click="${() => this.goTo(slide.number)}"
+          >
+            <simple-icon-lite
+              icon="${has ? "icons:check" : "av:mic-none"}"
+              aria-hidden="true"
+            ></simple-icon-lite>
+            <span aria-hidden="true">${slide.number}</span>
+          </button>`;
+        })}
+      </div>
+      <div class="hax-ui-field-row">
+        <div class="hax-ui-field-label">
+          <span class="name">${this.t.audio}</span>
+          <p>${this.t.audioHelp}</p>
+        </div>
+        <div class="hax-ui-field-control">
+          <hax-upload-field
+            compact
+            label-hidden
+            label="${this.t.audio}"
+            no-camera
+            no-screen-record
+            .value="${entry.audio || ""}"
+            @value-changed="${(e) => {
+              const value = uploadValue(e);
+              if (value !== (entry.audio || "")) {
+                this._setNarration(number, "audio", value);
+              }
+            }}"
+          ></hax-upload-field>
+          ${
+            this.currentNarration
+              ? html`<button
+                  type="button"
+                  class="hax-ui-btn play-slide"
+                  @click="${() =>
+                    this.playing ? this._stopListening() : this.replay()}"
+                >
+                  <simple-icon-lite
+                    icon="${this.playing ? "av:pause" : "av:play-arrow"}"
+                    aria-hidden="true"
+                  ></simple-icon-lite>
+                  <span
+                    >${this.playing ? this.t.pauseListening : this.t.playSlide}</span
+                  >
+                </button>`
+              : nothing
+          }
+        </div>
+      </div>
+      <div class="hax-ui-field-row">
+        <div class="hax-ui-field-label">
+          <span class="name">${this.t.captionsFile}</span>
+          <p>${this.t.captionsFileHelp}</p>
+        </div>
+        <div class="hax-ui-field-control">
+          <hax-upload-field
+            compact
+            label-hidden
+            label="${this.t.captionsFile}"
+            no-camera
+            no-voice-record
+            no-screen-record
+            .value="${entry.captions || ""}"
+            @value-changed="${(e) => {
+              const value = uploadValue(e);
+              if (value !== (entry.captions || "")) {
+                this._setNarration(number, "captions", value);
+              }
+            }}"
+          ></hax-upload-field>
+        </div>
+      </div>
+      <p class="hax-ui-note">
+        ${this.t.silentNote.replace("{seconds}", this.silentHold)}
+      </p>
+    </div>`;
+  }
+
+  /**
+   * Read: the lecture as text, a slide at a time. The slide's words, then
+   * everything said over it; the arrows and the arrow keys page through.
+   */
+  renderRead(slide) {
+    const cues = this._cues[slide.number] || [];
+    // the slide's own text carries its title, as the import wrote it
+    return html`<article class="read">
+      ${unsafeHTML(sanitizeHTMLString(slide.html))}
+      <div class="read-narration">
+        <h4>${this.t.narration}</h4>
+        ${
+          cues.length
+            ? html`<p>${cues.map((cue) => cue.text).join(" ")}</p>`
+            : html`<p>${this.t.nothingSaid}</p>`
+        }
+      </div>
+    </article>`;
   }
 
   renderGrid() {
@@ -726,6 +1809,20 @@ export class SlideDeck extends DDDSuper(I18NMixin(LitElement)) {
 
   /** Manifest notes are plain text; render them as text, never as HTML. */
   renderNotes(slide) {
+    const cues = this._cues[slide.number];
+    if (cues && cues.length && this.mode === "grid") {
+      return html`<div>
+        ${this._renderSpeakerNotes(slide)}
+        <div class="grid-narration">
+          <strong>${this.t.narration}</strong>
+          <p>${cues.map((cue) => cue.text).join(" ")}</p>
+        </div>
+      </div>`;
+    }
+    return this._renderSpeakerNotes(slide);
+  }
+
+  _renderSpeakerNotes(slide) {
     return slide.notes
       ? html`<div class="notes">
           <strong>${this.t.speakerNotes}</strong>
@@ -742,25 +1839,36 @@ export class SlideDeck extends DDDSuper(I18NMixin(LitElement)) {
       return html`<p class="message">${this.t.presentationUnavailable}</p>`;
     }
     const current = this.currentSlide;
-    // the region is a tab stop only in slide mode; in grid mode the cards
-    // are the focus targets and a focusable region would double-stop Tab
+    // the region is a tab stop in slide and read mode; in grid mode the
+    // cards are the focus targets and a focusable region would double-stop Tab
     return html`<div
       class="ddd-block"
       role="region"
       aria-label="${this.deck.title || this.t.slide}"
-      tabindex="${this.mode === "slide" ? "0" : nothing}"
+      tabindex="${this.mode === "grid" ? nothing : "0"}"
       @keydown="${this._onKeyDown}"
     >
       ${this.renderToolbar()}
       ${
         this.mode === "grid"
           ? this.renderGrid()
-          : html`<div id="stage" aria-hidden="true"></div>
-              <div class="text">
-                <h3>${current.title}</h3>
-                ${unsafeHTML(sanitizeHTMLString(current.html))}
-                ${this.renderNotes(current)}
-              </div>`
+          : this.mode === "read"
+            ? this.renderRead(current)
+            : html`<div id="stage" aria-hidden="true"></div>
+                ${
+                  this.editing
+                    ? this.renderAuthoring()
+                    : this.narrated
+                      ? html`${this.renderCaption()}
+                        ${this.renderNarrationBar()}`
+                      : nothing
+                }
+                <div class="text">
+                  <h3>${current.title}</h3>
+                  ${unsafeHTML(sanitizeHTMLString(current.html))}
+                  ${this.renderNotes(current)}
+                </div>
+                ${this.narrated && !this.editing ? this.renderTranscript() : nothing}`
       }
       <div aria-live="polite" class="message">
         ${this._message || `${this.t.slide} ${this.slide}: ${current.title}`}
@@ -774,6 +1882,7 @@ export class SlideDeck extends DDDSuper(I18NMixin(LitElement)) {
       processFileUpload: "haxprocessFileUpload",
       editModeChanged: "haxeditModeChanged",
       activeElementChanged: "haxactiveElementChanged",
+      preProcessNodeToContent: "haxpreProcessNodeToContent",
     };
   }
   /**
@@ -787,6 +1896,41 @@ export class SlideDeck extends DDDSuper(I18NMixin(LitElement)) {
   }
   haxeditModeChanged(val) {
     this._haxstate = val;
+    // editing turns the learner's narration controls into recording; the
+    // fields are the editor's own (hax-upload-field), defined while editing
+    this.editing = Boolean(val);
+    if (this.editing) {
+      this._stopListening();
+      this.mode = "slide";
+      if (this.deck) {
+        this._syncNarration();
+      }
+    }
+  }
+
+  /**
+   * @see haxHooks: preProcessNodeToContent
+   * Only what was recorded or uploaded is saved; the slide titles the edit
+   * form shows come from the deck again
+   */
+  async haxpreProcessNodeToContent(node) {
+    const kept = (Array.isArray(node.narration) ? node.narration : [])
+      .filter((entry) => entry && (entry.audio || entry.captions))
+      .map((entry) => {
+        const out = { slide: Number(entry.slide) };
+        if (entry.audio) {
+          out.audio = entry.audio;
+        }
+        if (entry.captions) {
+          out.captions = entry.captions;
+        }
+        return out;
+      });
+    if (!kept.length) {
+      node.removeAttribute("narration");
+    }
+    node.narration = kept;
+    return node;
   }
 
   /**

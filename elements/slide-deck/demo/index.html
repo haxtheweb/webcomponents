@@ -37,6 +37,18 @@
         searchable and navigable even if the renderer cannot run.
       </p>
       <slide-deck source="./deck.json" deck-id="demo"></slide-deck>
+      <h3>Narrated deck</h3>
+      <p>
+        The same deck with narration recorded for slides 1 and 2, and captions
+        from a WebVTT file for each. Listen plays the narration and moves the
+        slides on; slide 3 has nothing recorded, so it stays up for ten
+        seconds. Read shows each slide's text with what is said over it.
+      </p>
+      <slide-deck
+        source="./deck.json"
+        deck-id="narrated"
+        narration='[{"slide":1,"audio":"narration-1.mp3","captions":"narration-1.vtt"},{"slide":2,"audio":"narration-2.mp3","captions":"narration-2.vtt"}]'
+      ></slide-deck>
     </div>
   </body>
 </html>

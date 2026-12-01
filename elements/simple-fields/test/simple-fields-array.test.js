@@ -329,3 +329,52 @@ describe("simple-fields-array-item stacking", () => {
     expect(za).to.be.below(100);
   });
 });
+
+describe("simple-fields-array fixedLength", () => {
+  it("is off by default, so items can be added, copied and removed", async () => {
+    const el = await fixture(html`<simple-fields-array></simple-fields-array>`);
+    expect(el.fixedLength).to.equal(false);
+    expect(el.shadowRoot.querySelector("#add").hasAttribute("hidden")).to.equal(
+      false,
+    );
+  });
+
+  it("hides add, and remove, copy and reorder on its items, for one item per thing the data has", async () => {
+    const el = await fixture(html`
+      <simple-fields-array fixed-length>
+        <simple-fields-array-item></simple-fields-array-item>
+      </simple-fields-array>
+    `);
+    await el.updateComplete;
+    const item = el.querySelector("simple-fields-array-item");
+    await item.updateComplete;
+    expect(el.shadowRoot.querySelector("#add").hasAttribute("hidden")).to.equal(
+      true,
+    );
+    expect(
+      item.shadowRoot.querySelector("#confirm-remove").hasAttribute("hidden"),
+    ).to.equal(true);
+    expect(
+      item.shadowRoot.querySelector("#copy").hasAttribute("hidden"),
+    ).to.equal(true);
+    expect(
+      item.shadowRoot.querySelector("#drag-handle").hasAttribute("hidden"),
+    ).to.equal(true);
+  });
+
+  it("is set from a HAX schema field with fixedLength", async () => {
+    const { SimpleFields } = await import("../simple-fields.js");
+    const fields = new SimpleFields();
+    const schema = fields.fieldsToSchema([
+      {
+        property: "narration",
+        inputMethod: "array",
+        fixedLength: true,
+        properties: [{ property: "audio", inputMethod: "textfield" }],
+      },
+    ]);
+    expect(schema.narration.fixedLength).to.equal(true);
+    const conversion = fields.schemaConversion.type.array.defaultSettings;
+    expect(conversion.properties.fixedLength).to.equal("fixedLength");
+  });
+});

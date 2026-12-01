@@ -965,6 +965,8 @@ describe("slide-deck behavior", () => {
       // learner data is not recorded while editing
       editModeChanged: "haxeditModeChanged",
       activeElementChanged: "haxactiveElementChanged",
+      // narration saves only what was recorded or uploaded
+      preProcessNodeToContent: "haxpreProcessNodeToContent",
     });
     // gizmoRegistration registers the haxProperties locales with i18n-manager
     const registered = [];

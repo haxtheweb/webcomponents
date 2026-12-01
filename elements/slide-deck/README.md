@@ -30,14 +30,36 @@ Content is layered, so a deck degrades rather than breaks:
   down a page costs nothing until it is looked at. If it cannot run, the text
   layer simply stays visible.
 
+## Narration
+
+A deck can carry the instructor's voice, recorded per slide, so a lecture can
+be listened to, read, or walked through as a presentation
+([haxtheweb/issues#3122](https://github.com/haxtheweb/issues/issues/3122)).
+
+- `narration` ties files to slides by number:
+  `[{ "slide": 1, "audio": "files/slide-1.mp3", "captions": "files/slide-1.vtt" }]`.
+  `captions` (WebVTT) is optional.
+- In the HAX editor, the deck shows a slide strip (which slides have audio) and
+  the HAX upload field for the slide on screen, so narration can be recorded in
+  the browser or uploaded while the slide stays in view. The Configure form
+  lists the same files, one item per slide of the deck.
+- A deck with any audio gets **Listen** (the narration plays and moves the
+  slides on; a slide with nothing recorded stays up for `silent-seconds`,
+  10 by default), **Read** (each slide's text with what is said over it, one
+  slide at a time; arrows and arrow keys page through), captions under the
+  slide, a transcript, speed and "Continue to the next slide". A deck without
+  audio renders exactly as before.
+
 ## Properties
 
-| property | attribute | description                                                    |
-| -------- | --------- | -------------------------------------------------------------- |
-| `source` | `source`  | URL of `deck.json`, relative to the site or absolute           |
-| `deckId` | `deck-id` | Distinguishes slide links when a page holds more than one deck |
-| `slide`  | `slide`   | Currently displayed slide, 1 based                             |
-| `mode`   | `mode`    | `slide` for one at a time, `grid` for every slide plus notes   |
+| property        | attribute        | description                                                                                  |
+| --------------- | ---------------- | -------------------------------------------------------------------------------------------- |
+| `source`        | `source`         | URL of `deck.json`, relative to the site or absolute                                         |
+| `deckId`        | `deck-id`        | Distinguishes slide links when a page holds more than one deck                               |
+| `slide`         | `slide`          | Currently displayed slide, 1 based                                                           |
+| `mode`          | `mode`           | `slide` for one at a time, `grid` for every slide plus notes, `read` for the lecture as text |
+| `narration`     | `narration`      | Files tied to slides: `[{ slide, audio, captions }]`                                         |
+| `silentSeconds` | `silent-seconds` | Seconds a slide with nothing recorded stays up while listening (10 when unset)               |
 
 Slides are reachable by URL as `#<deck-id>-slide-<n>`, and arrow keys, `Home`
 and `End` move through a focused deck.
