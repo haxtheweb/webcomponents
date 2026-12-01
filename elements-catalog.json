@@ -4699,6 +4699,26 @@
       "tags": []
     },
     {
+      "tag": "pocket-sheet",
+      "title": "",
+      "description": "Bottom sheet for phone-first themes: a modal <dialog> that slides up from the bottom edge, with a labelled close button. Esc, the close button or a tap on the backdrop closes it, and focus returns to what opened it. With docked it is a plain labelled panel instead (wide screens), and show() moves...",
+      "package": "@haxtheweb/pocket-theme",
+      "import": "@haxtheweb/pocket-theme/lib/pocket-sheet.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
+      "tag": "pocket-theme",
+      "title": "",
+      "description": "Phone-first app theme. Reads the outline as an app: - the first page is Home: angled hero, site title, and the first section with children as a two column card grid - a top level page with children is a collection: its children in a swipe carousel - a page with children below that is a tour: its...",
+      "package": "@haxtheweb/pocket-theme",
+      "import": "@haxtheweb/pocket-theme/pocket-theme.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
       "tag": "polaris-cta",
       "title": "Polaris Cta",
       "description": "Display a themed Polaris call-to-action button.",
