@@ -195,6 +195,7 @@
     "playwright": "^1.53.0",
     "polymer-build": "3.1.4",
     "polymer-cli": "1.9.11",
+    "postcss": "^8.5.19",
     "prettier": "3.10.1",
     "rimraf": "5.0.10",
     "rollup": "^3.29.5",

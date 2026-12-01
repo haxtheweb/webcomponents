@@ -37,9 +37,7 @@
   },
   "license": "Apache-2.0",
   "dependencies": {
-    "@haxtheweb/schema-behaviors": "^26.11.0",
-    "@haxtheweb/simple-fields": "^26.11.0",
-    "@haxtheweb/utils": "^26.11.0"
+    "@haxtheweb/simple-fields": "^26.11.0"
   },
   "devDependencies": {
     "@custom-elements-manifest/analyzer": "0.11.0",
