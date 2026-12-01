@@ -14,7 +14,8 @@
  * - a symlink to a folder is followed, unless it leads back to a folder
  *   above it (a loop);
  * - paths are `${prefix}${path relative to dir}` with forward slashes,
- *   sorted with localeCompare("en") as glob sorted them.
+ *   sorted by code unit (plain .sort()), the order master's glob 9+
+ *   callers settled on so the committed registries do not reorder.
  *
  *   listFiles("elements", {
  *     prefix: "./elements/",
@@ -68,5 +69,5 @@ export function listFiles(
     }
   };
   visit(path.resolve(dir), "", new Set());
-  return out.sort((a, b) => a.localeCompare(b, "en"));
+  return out.sort();
 }

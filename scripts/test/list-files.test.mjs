@@ -31,7 +31,7 @@ function tree() {
   return dir;
 }
 
-test("lists matching files with the prefix, sorted the way glob sorted", () => {
+test("lists matching files with the prefix, sorted by code unit", () => {
   const dir = tree();
   const files = listFiles(dir, {
     prefix: "./x/",
@@ -39,12 +39,12 @@ test("lists matching files with the prefix, sorted the way glob sorted", () => {
     include: (name) => name.endsWith(".js") && !name.endsWith(".test.js"),
   });
   assert.deepEqual(files, [
+    "./x/Z/upper.js",
     "./x/a/a.js",
     "./x/a/lib/deep/c.js",
     "./x/a/link/l.js",
     "./x/b/b.js",
     "./x/linked-target/l.js",
-    "./x/Z/upper.js",
   ]);
 });
 
