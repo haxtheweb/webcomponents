@@ -37,6 +37,21 @@ describe("page-anchor", () => {
     expect(el.entityId).to.equal(null);
   });
 
+  it("is a link and a tab stop only when it has a target", async () => {
+    const empty = await fixture(html`<page-anchor></page-anchor>`);
+    let mark = empty.shadowRoot.querySelector("mark");
+    expect(mark.hasAttribute("role")).to.equal(false);
+    expect(mark.hasAttribute("tabindex")).to.equal(false);
+    await expect(empty).shadowDom.to.be.accessible();
+    const el = await fixture(
+      html`<page-anchor target="#somewhere">Jump</page-anchor>`,
+    );
+    mark = el.shadowRoot.querySelector("mark");
+    expect(mark.getAttribute("role")).to.equal("link");
+    expect(mark.getAttribute("tabindex")).to.equal("0");
+    await expect(el).shadowDom.to.be.accessible();
+  });
+
   it("passes a11y audit with slotted content", async () => {
     const el = await fixture(html`<page-anchor>Anchor text</page-anchor>`);
     await expect(el).shadowDom.to.be.accessible();

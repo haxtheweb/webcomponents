@@ -287,6 +287,17 @@ describe("CourseModel test", () => {
     const modelViewer = emptyElement.shadowRoot.querySelector("model-viewer");
     expect(modelViewer.getAttribute("title")).to.equal("");
     expect(modelViewer.getAttribute("src")).to.equal("");
+    // model-viewer names its poster button from alt, so alt is never empty
+    expect(modelViewer.getAttribute("alt")).to.equal("3D model");
+  });
+
+  it("falls back to the title for the model-viewer alt", async () => {
+    const el = await fixture(
+      html`<course-model title="Spacesuit"></course-model>`,
+    );
+    await el.updateComplete;
+    const modelViewer = el.shadowRoot.querySelector("model-viewer");
+    expect(modelViewer.getAttribute("alt")).to.equal("Spacesuit");
   });
 
   it("handles rapid view mode changes", async () => {
