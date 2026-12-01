@@ -188,6 +188,35 @@ class JourneyTheme extends HAXCMSInContextEditMixin(HAXCMSLitElementTheme) {
     return !!(this.location && this.location.route.name === "home");
   }
 
+  /**
+   * Any other route. Neither is true before the route is known (a page the
+   * server draws): the theme then draws neither the timeline nor a page
+   * body, so the page does not move when the route arrives.
+   */
+  get _showPage() {
+    return !!(this.location && this.location.route.name !== "home");
+  }
+
+  /**
+   * Whether the home page has a body to show: read from what is in the light
+   * DOM rather than the store's content, which arrives after a server-drawn
+   * page's body is already on screen (hiding it until then moved the page).
+   */
+  get _hasBody() {
+    return Array.from(this.childNodes).some(
+      (node) =>
+        (node.nodeType === 1 &&
+          node.localName !== "script" &&
+          node.localName !== "style" &&
+          node.localName !== "template") ||
+        (node.nodeType === 3 && node.textContent.trim() !== ""),
+    );
+  }
+
+  _bodyChanged() {
+    this.requestUpdate();
+  }
+
   /** the site icon lives in theme.variables (older sites: metadata.icon) */
   get _siteIcon() {
     const m = this.manifest && this.manifest.metadata;
@@ -810,7 +839,7 @@ class JourneyTheme extends HAXCMSInContextEditMixin(HAXCMSLitElementTheme) {
         }
         /* no content on the home page: no section (edit mode keeps it so
            there is a place to add some) */
-        :host([empty-content]:not([edit-mode])) article.home {
+        :host(:not([edit-mode])) article.home.empty {
           display: none;
         }
         @media screen and (max-width: 800px) {
@@ -1069,7 +1098,7 @@ class JourneyTheme extends HAXCMSInContextEditMixin(HAXCMSLitElementTheme) {
           ></simple-icon-button-lite
         ></a>
         ${
-          !this._showListing
+          this._showPage
             ? html` ${this._items.map((item, _index) => {
                 return html`
                   <simple-tooltip for="top-${item.id}" position="bottom"
@@ -1103,10 +1132,12 @@ class JourneyTheme extends HAXCMSInContextEditMixin(HAXCMSLitElementTheme) {
       <main class="main ${this._showListing ? "home" : "not-home"}">
         <article
           part="transitioncontent"
-          class="${this._showListing ? "home" : "not-home"}"
+          class="${this._showListing ? "home" : "not-home"} ${
+            this._showListing && !this._hasBody ? "empty" : ""
+          }"
         >
           ${
-            !this._showListing
+            this._showPage
               ? html`
                   <site-breadcrumb></site-breadcrumb>
                   <site-active-title></site-active-title>
@@ -1118,9 +1149,13 @@ class JourneyTheme extends HAXCMSInContextEditMixin(HAXCMSLitElementTheme) {
           <!-- this block and names are required for HAX to edit the content of the page. contentcontainer, slot, and wrapping the slot. -->
           <div id="contentcontainer" class="ddd-reading" tabindex="-1">
             <div id="slot">
-              <slot></slot>
               ${
-                !this._showListing
+                this._showListing || this._showPage
+                  ? html`<slot @slotchange="${this._bodyChanged}"></slot>`
+                  : ``
+              }
+              ${
+                this._showPage
                   ? html`<site-collection-list
                       published="true"
                       limit="0"

@@ -330,6 +330,37 @@ describe("journey-theme store-driven rendering", () => {
     delete store.manifest.metadata.theme;
   });
 
+  it("shows the home page's body only when it has one, from first draw", async () => {
+    store.location = { route: { name: "home" } };
+    const empty = await fixture(html`<journey-theme></journey-theme>`);
+    await wait(80);
+    const emptyBody = empty.shadowRoot.querySelector("article.home");
+    expect(emptyBody.classList.contains("empty")).to.equal(true);
+    expect(getComputedStyle(emptyBody).display).to.equal("none");
+    // a body already in the page counts on the first draw, before the
+    // store's content arrives (a server-drawn page shows it that way)
+    const filled = await fixture(
+      html`<journey-theme><p>Welcome to the journey.</p></journey-theme>`,
+    );
+    await wait(80);
+    const filledBody = filled.shadowRoot.querySelector("article.home");
+    expect(filledBody.classList.contains("empty")).to.equal(false);
+    expect(getComputedStyle(filledBody).display).to.equal("block");
+    // and follows the body when it is replaced
+    filled.innerHTML = "";
+    await waitUntil(() => filledBody.classList.contains("empty"));
+    // before the route is known neither the timeline nor a body is drawn
+    store.location = null;
+    const unrouted = await fixture(
+      html`<journey-theme><p>Welcome.</p></journey-theme>`,
+    );
+    await wait(80);
+    expect(unrouted.shadowRoot.querySelector("#slot slot")).to.equal(null);
+    expect(
+      unrouted.shadowRoot.querySelectorAll(".articles article").length,
+    ).to.equal(0);
+  });
+
   it("renders inner pages with section nav, breadcrumb and content slot", async () => {
     store.location = { route: { name: "article" } };
     store.activeId = "guide-step";
