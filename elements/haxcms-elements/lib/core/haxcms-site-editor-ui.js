@@ -10331,7 +10331,28 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     if (!ready()) {
       return;
     }
-    const node = findingNode(HAXStore.activeHaxBody, finding);
+    // entering edit mode imports the page into hax-body after a tick and a
+    // frame, then swaps it in and puts the scroll position back. Until then
+    // the body is empty or stale, so wait for the editor to say it is ready
+    // and for the frame after the swap before finding the block
+    const editor =
+      store.cmsSiteEditor && store.cmsSiteEditor.instance
+        ? store.cmsSiteEditor.instance
+        : null;
+    if (editor && typeof editor.whenEditModeReady === "function") {
+      await editor.whenEditModeReady();
+    }
+    await new Promise((resolve) =>
+      requestAnimationFrame(() => requestAnimationFrame(resolve)),
+    );
+    let node = null;
+    for (let i = 0; i < 20; i++) {
+      node = findingNode(HAXStore.activeHaxBody, finding);
+      if (node) {
+        break;
+      }
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    }
     if (!node) {
       return;
     }
@@ -10347,18 +10368,34 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
         : finding.kind.indexOf("mediaTitle") === 0
           ? ["mediaTitle", "media-title", "title"]
           : [];
+    // entering edit mode puts the old scroll position back once the editor
+    // swaps in, which can land after the scroll above: bring the block back
+    const keepInView = () => {
+      if (!node.isConnected || typeof node.scrollIntoView !== "function") {
+        return;
+      }
+      const r = node.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > globalThis.innerHeight) {
+        node.scrollIntoView({ block: "center" });
+      }
+    };
     if (!want.length) {
+      for (let i = 0; i < 10; i++) {
+        await new Promise((resolve) => setTimeout(resolve, 100));
+        keepInView();
+      }
       return;
     }
-    // the form stamps once the tray opens; then put focus on the field
-    for (let i = 0; i < 20; i++) {
-      await new Promise((resolve) => setTimeout(resolve, 100));
+    // the form stamps once the tray opens, and on a first entry to edit
+    // mode it can stamp again and focus its first field. Put focus on the
+    // field that fixes it and keep it there until it holds for a few checks
+    const findField = () => {
       const tray = HAXStore.haxTray;
       const form =
         tray && tray.shadowRoot
           ? tray.shadowRoot.querySelector("#settingsform")
           : null;
-      const field = form
+      return form
         ? Array.from(form.querySelectorAll("simple-fields-field")).find((el) =>
             want.includes(
               String(el.getAttribute("name") || "")
@@ -10367,9 +10404,31 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
             ),
           )
         : null;
-      if (field) {
-        field.focus();
-        return;
+    };
+    const holds = (field) => {
+      let a = globalThis.document.activeElement;
+      while (a && a.shadowRoot && a.shadowRoot.activeElement) {
+        if (a === field) {
+          return true;
+        }
+        a = a.shadowRoot.activeElement;
+      }
+      return a === field || (a && field.contains(a));
+    };
+    let steady = 0;
+    for (let i = 0; i < 30 && steady < 3; i++) {
+      await new Promise((resolve) => setTimeout(resolve, 100));
+      const field = findField();
+      if (!field) {
+        steady = 0;
+        continue;
+      }
+      keepInView();
+      if (holds(field)) {
+        steady++;
+      } else {
+        steady = 0;
+        field.focus({ preventScroll: true });
       }
     }
   }
