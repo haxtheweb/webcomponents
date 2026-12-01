@@ -195,11 +195,33 @@ class HAXCMSLitElementTheme extends HAXCMSTheme(
   __whenServerPageIsLoaded(itemId) {
     const started = Date.now();
     const timeout = this.constructor.serverTakeoverTimeout;
-    return this.__whenStorePageIsActive(itemId, timeout).then(() =>
-      this.__whenServerElementsAreDefined(
-        Math.max(0, timeout - (Date.now() - started)),
-      ),
-    );
+    const remaining = () => Math.max(0, timeout - (Date.now() - started));
+    return this.__whenStorePageIsActive(itemId, timeout)
+      .then(() => this.__whenServerElementsAreDefined(remaining()))
+      .then(() => this.__within(this.serverTakeoverReady(), remaining()));
+  }
+  /**
+   * What else a theme the server drew waits for before it draws itself
+   * (a stylesheet it fetches, say); the wait still ends at
+   * serverTakeoverTimeout
+   * @returns {Promise}
+   */
+  serverTakeoverReady() {
+    return Promise.resolve();
+  }
+  // resolves when the promise settles or after wait (ms), whichever is first
+  __within(promise, wait) {
+    if (!promise || typeof promise.then !== "function" || wait <= 0) {
+      return Promise.resolve();
+    }
+    return new Promise((resolve) => {
+      const timer = setTimeout(resolve, wait);
+      const done = () => {
+        clearTimeout(timer);
+        resolve();
+      };
+      promise.then(done, done);
+    });
   }
   /**
    * The elements the server drew in this theme (the site menu replace-tag

@@ -606,3 +606,45 @@ describe("store-fed parts have the site's data in their first render", () => {
     expect(el.__items.map((i) => i.title)).to.deep.equal(["Section", "Other"]);
   });
 });
+
+describe("a server-drawn theme waits for what it says it needs", () => {
+  it("draws once serverTakeoverReady settles", async () => {
+    const prevManifest = store.manifest;
+    const prevActive = store.activeId;
+    let ready;
+    const needed = new Promise((r) => (ready = r));
+    class NeedsASheet extends HAXCMSLitElementTheme {
+      static get serverTakeoverTimeout() {
+        return 60000;
+      }
+      serverTakeoverReady() {
+        return needed;
+      }
+      render() {
+        return html`<p class="from-client">client</p>`;
+      }
+    }
+    const tag = "test-shell-theme-ready";
+    const host = parse(shellMarkup(tag).replace('"item-1"', '"item-ready-2"'));
+    const theme = host.querySelector(tag);
+    try {
+      globalThis.customElements.define(tag, NeedsASheet);
+      store.manifest = {
+        items: [{ id: "item-ready-2", title: "Ready", metadata: {} }],
+        metadata: {},
+      };
+      store.activeId = "item-ready-2";
+      await nextFrames();
+      await nextFrames();
+      expect(theme.hasUpdated).to.equal(false);
+      ready();
+      await theme.updateComplete;
+      expect(theme.hasUpdated).to.equal(true);
+      expect(theme.shadowRoot.querySelector(".from-client")).to.not.equal(null);
+    } finally {
+      store.activeId = prevActive;
+      store.manifest = prevManifest;
+      host.remove();
+    }
+  });
+});
