@@ -19,18 +19,25 @@
  *   vendor-copy        an unminified vendored `x.js` sitting next to the
  *                      `x.min.js` that is actually loaded, with nothing
  *                      referencing the unminified copy.
- *   unused-selector    a `.class` or `#id` in a Lit css template that no
- *                      markup it could style ever names. Styles are scoped
- *                      to a shadow root, so the only places to look are the
+ *   unused-selector    a `.class`, `#id` or tag name in a Lit css template
+ *                      that no markup it could style ever names. Styles
+ *                      are scoped to a shadow root, so the only places to
+ *                      look are the
  *                      element's own package, the files that import the
  *                      styles by name (subclasses, shared style consumers)
  *                      and the base classes / mixins the file imports by
  *                      name. Selectors inside :host(), :host-context() and
  *                      ::slotted() are set from outside and are not
  *                      checked; names built at runtime (class="x-${y}")
- *                      keep every class with that prefix alive. Styles
- *                      meant for authored light DOM content (global theme
- *                      styles) cannot be seen and belong in the baseline.
+ *                      keep every class with that prefix alive. A tag name
+ *                      is reported when no template in that reach draws
+ *                      it, counting elements that render into light DOM;
+ *                      a package that writes markup it does not hold as a
+ *                      template (unsafeHTML, innerHTML, a vendored
+ *                      renderer) is not checked for tags. A theme's page
+ *                      sheet (HAXCMSGlobalStyleSheetContent) and rules
+ *                      naming html or body style the document and are
+ *                      skipped.
  *
  * Not reported (deliberate patterns): imports of singletons used through
  * globalThis or a named export, imports of tags the file renders through
@@ -605,9 +612,32 @@ function styleScope(file) {
   ];
 }
 
+let lightDom = null;
+function lightDomFiles() {
+  if (!lightDom) {
+    lightDom = usageFiles.filter(
+      (f) => /\.js$/.test(f) && /createRenderRoot\s*\(/.test(text(f)),
+    );
+  }
+  return lightDom;
+}
+
 function unusedSelectors(file, ast, findings) {
   const src = text(file);
   const found = new Map();
+  const tags = new Map();
+  // a theme's page-level sheet styles authored content in the document,
+  // which no template here draws
+  const pageSheets = [];
+  walkAst(ast.program, (node) => {
+    if (
+      node.type === "ClassMethod" &&
+      node.key.type === "Identifier" &&
+      node.key.name === "HAXCMSGlobalStyleSheetContent"
+    ) {
+      pageSheets.push([node.start, node.end]);
+    }
+  });
   walkAst(ast.program, (node) => {
     if (
       node.type !== "TaggedTemplateExpression" ||
@@ -615,6 +645,7 @@ function unusedSelectors(file, ast, findings) {
       node.tag.name !== "css"
     )
       return;
+    if (pageSheets.some(([s, e]) => node.start >= s && node.end <= e)) return;
     // keep line numbers: an expression becomes as many newlines as it spans
     const quasis = node.quasi.quasis;
     let cssText = "";
@@ -642,6 +673,9 @@ function unusedSelectors(file, ast, findings) {
           /(:host(-context)?|::slotted)\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)/g,
           " ",
         );
+      // html / body never sit in a shadow root: a rule naming them is for
+      // the document
+      if (/(^|[\s>+~,])(html|body)(?![\w-])/.test(selector)) return;
       const re = /([.#])(-?[A-Za-z_][\w-]*)/g;
       let m;
       while ((m = re.exec(selector))) {
@@ -650,10 +684,53 @@ function unusedSelectors(file, ast, findings) {
           found.set(key, firstLine + rule.source.start.line - 1);
         }
       }
+      // type selectors: what is left once classes, ids, pseudo-classes and
+      // their arguments (:not(p), :nth-child(odd)) are gone
+      const bare = selector
+        .replace(/::?[\w-]+\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)/g, " ")
+        .replace(/::?[\w-]+/g, " ")
+        .replace(/[.#]-?[A-Za-z_][\w-]*/g, " ");
+      const tagRe = /(?<![\w-])([a-z][a-z0-9-]*)(?![\w-])/g;
+      while ((m = tagRe.exec(bare))) {
+        if (!tags.has(m[1])) {
+          tags.set(m[1], firstLine + rule.source.start.line - 1);
+        }
+      }
     });
   });
-  if (!found.size) return;
-  const scope = styleScope(file).map(markupNames);
+  if (!found.size && !tags.size) return;
+  const scopeFiles = styleScope(file);
+  const scope = scopeFiles.map(markupNames);
+  // an element that writes HTML it does not hold as a template (authored
+  // content, markdown, a vendored renderer) can draw any tag
+  const pkg = packageOf(file);
+  const drawsUnknownMarkup = (packageFiles.get(pkg) || []).some(
+    (f) =>
+      (isVendored(f) && /\.js$/.test(f)) ||
+      (/\.js$/.test(f) &&
+        !isDev(f) &&
+        /unsafeHTML|unsafeSVG|innerHTML|outerHTML|insertAdjacentHTML|DOMParser|createContextualFragment|cloneNode|importNode/.test(
+          text(f),
+        )),
+  );
+  if (!drawsUnknownMarkup) {
+    for (const [tag, line] of tags) {
+      const drawn = new RegExp(
+        `<${escapeRe(tag)}(?![\\w-])|["'\`]${escapeRe(tag)}["'\`]`,
+      );
+      if (scopeFiles.some((f) => drawn.test(text(f)))) continue;
+      // an element that renders into light DOM (site-active-title's <h1>)
+      // puts its template in the shadow root of whatever holds it
+      if (lightDomFiles().some((f) => drawn.test(text(f)))) continue;
+      findings.push({
+        rule: "unused-selector",
+        file,
+        line,
+        name: `<${tag}>`,
+        message: `${tag} is styled but no template these styles reach draws a <${tag}>`,
+      });
+    }
+  }
   for (const [key, line] of found) {
     const name = key.slice(1);
     const used = scope.some(
