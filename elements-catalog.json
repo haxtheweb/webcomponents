@@ -6801,7 +6801,16 @@
       "import": "@haxtheweb/slide-deck/slide-deck.js",
       "type": "element",
       "haxCapable": true,
-      "tags": ["Media", "presentation", "slides", "powerpoint", "pptx"],
+      "tags": [
+        "Media",
+        "presentation",
+        "slides",
+        "powerpoint",
+        "pptx",
+        "narration",
+        "lecture",
+        "audio"
+      ],
       "walkthrough": true
     },
     {
@@ -7343,7 +7352,7 @@
     {
       "tag": "voice-recorder",
       "title": "",
-      "description": "LAME bridge",
+      "description": "Records from the microphone and hands back an MP3 (LAME, in a worker). The controls are DDD block actions, an icon and words, the same as screen-recorder: Record, Stop, then Preview, Record again and Save.",
       "package": "@haxtheweb/voice-recorder",
       "import": "@haxtheweb/voice-recorder/voice-recorder.js",
       "type": "element",
