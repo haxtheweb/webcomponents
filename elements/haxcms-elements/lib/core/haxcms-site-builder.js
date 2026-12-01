@@ -56,7 +56,6 @@ const RTL_LANGUAGES = [
   "yi",
 ];
 import { whenIdle } from "@haxtheweb/utils/lib/idle.js";
-import { networkBarForTheme } from "./utils/network-bar-place.js";
 import { applySvgContrast } from "@haxtheweb/utils/lib/svg-contrast.js";
 import "@haxtheweb/replace-tag/replace-tag.js";
 // toggle store darkmode
@@ -1038,19 +1037,38 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
   /**
    * The HAX network bar above the theme, for a site whose theme settings
    * ask for it (network: "hax") and a theme that doesn't draw it itself; a
-   * static page's server drew it already, and that one is kept
-   * (utils/network-bar-place.js).
+   * static page's server drew it already, and that one is kept. The
+   * placement code (utils/network-bar-place.js) only loads for a site that
+   * asks for the bar, or one that had it before a theme change.
    * @param {String} themeTag
    */
   _networkBar(themeTag) {
-    networkBarForTheme(
-      themeTag,
+    const themeData =
       this.themeData ||
-        (store.manifest && store.manifest.metadata
-          ? store.manifest.metadata.theme
-          : null),
-      () => !!store.themeElement && store.themeElement.localName === themeTag,
+      (store.manifest && store.manifest.metadata
+        ? store.manifest.metadata.theme
+        : null);
+    const wanted = !!(
+      themeData &&
+      themeData.variables &&
+      themeData.variables.network === "hax"
     );
+    if (!wanted && !this.__networkBarLoaded) {
+      return;
+    }
+    import("./utils/network-bar-place.js")
+      .then((placement) => {
+        this.__networkBarLoaded = true;
+        placement.networkBarForTheme(
+          themeTag,
+          themeData,
+          () =>
+            !!store.themeElement && store.themeElement.localName === themeTag,
+        );
+      })
+      .catch(() => {
+        // the site works without the bar
+      });
   }
   _getThemePalette(themeData) {
     let palette = null;

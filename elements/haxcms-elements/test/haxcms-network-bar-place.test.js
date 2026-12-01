@@ -51,3 +51,15 @@ describe("the HAX network bar above the theme", () => {
     ).to.equal("");
   });
 });
+
+describe("the site builder and the network bar", () => {
+  it("loads no placement code for a site outside the network", async () => {
+    const { HAXCMSSiteBuilder } =
+      await import("../lib/core/haxcms-site-builder.js");
+    const builder = { themeData: { variables: {} } };
+    HAXCMSSiteBuilder.prototype._networkBar.call(builder, "x-no-bar-theme");
+    await Promise.resolve();
+    expect(builder.__networkBarLoaded).to.equal(undefined);
+    expect(placedNetworkBar()).to.equal(null);
+  });
+});
