@@ -121,7 +121,6 @@ export class PageBreak extends IntersectionObserverMixin(
       fieldAddress: "Address",
       editPageDetails: "Edit page details",
       gotIt: "Got it",
-      pageDetailsTip: "Page details in the top bar brings you back here.",
       pageDetailsAnnounce:
         "Edit mode. Page details are now shown between the title and the content. Select them to change the title, status, lock, tags and address.",
       published: "Published",
@@ -164,7 +163,6 @@ export class PageBreak extends IntersectionObserverMixin(
     this._pdPhase = "";
     this._pdIntroOpen = false;
     this._pdAnnounce = "";
-    this._pdHint = false;
     // If allowed, don't hide
     this.hidden = !store.platformAllows("pageBreak");
     this.IORemoveOnVisible = false;
@@ -325,7 +323,6 @@ export class PageBreak extends IntersectionObserverMixin(
       _pdPhase: { type: String, state: true },
       _pdIntroOpen: { type: Boolean, state: true },
       _pdAnnounce: { type: String, state: true },
-      _pdHint: { type: Boolean, state: true },
       hidden: { type: Boolean, reflect: true },
       isLoggedIn: { type: Boolean, reflect: true, attribute: "is-logged-in" },
     };
@@ -1609,7 +1606,7 @@ export class PageBreak extends IntersectionObserverMixin(
   }
   /**
    * Select this page's details in HAX (the band), the same as clicking it:
-   * the tray opens the Page details form. Used by the editor top bar.
+   * the tray opens the Page details form. Used by the first-time callout.
    */
   selectPageDetails() {
     if (!this.renderRoot) {
@@ -1628,13 +1625,6 @@ export class PageBreak extends IntersectionObserverMixin(
     }
     band.click();
     band.focus({ preventScroll: true });
-  }
-  /**
-   * Point at the page details frame (the editor top bar button hovered)
-   * @param {Boolean} on
-   */
-  highlightPageDetails(on) {
-    this._pdHint = !!on;
   }
   /**
    * Ensure that if we WERE active and now are not
