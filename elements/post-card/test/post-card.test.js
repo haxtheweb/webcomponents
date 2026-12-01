@@ -31,7 +31,9 @@ describe("PostCard", () => {
 
     it("should create an instance", () => {
       expect(element).to.exist;
-      expect(element.constructor.name).to.equal("PostCard");
+      expect(element.constructor).to.equal(
+        globalThis.customElements.get("post-card"),
+      );
     });
 
     it("should have correct tag property", () => {
@@ -39,7 +41,9 @@ describe("PostCard", () => {
     });
 
     it("should extend LitElement", () => {
-      expect(element.constructor.name).to.equal("PostCard");
+      expect(element.constructor).to.equal(
+        globalThis.customElements.get("post-card"),
+      );
     });
 
     it("should have shadow DOM", () => {
@@ -355,7 +359,9 @@ describe("PostCardPostmark", () => {
 
     it("should create an instance", () => {
       expect(element).to.exist;
-      expect(element.constructor.name).to.include("PostCardPostmark");
+      expect(element.constructor).to.equal(
+        globalThis.customElements.get("post-card-postmark"),
+      );
     });
 
     it("should have shadow DOM", () => {

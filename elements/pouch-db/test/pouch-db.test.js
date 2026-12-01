@@ -38,7 +38,9 @@ describe("pouch-db test", () => {
 
     it("should create an instance", () => {
       expect(element).to.exist;
-      expect(element.constructor.name).to.equal("PouchDb");
+      expect(element.constructor).to.equal(
+        globalThis.customElements.get("pouch-db"),
+      );
     });
 
     it("should have correct tag property", () => {

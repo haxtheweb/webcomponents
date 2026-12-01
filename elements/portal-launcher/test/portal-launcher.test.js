@@ -43,7 +43,9 @@ describe("portal-launcher test", () => {
 
     it("should create an instance", () => {
       expect(element).to.exist;
-      expect(element.constructor.name).to.equal("PortalLauncher");
+      expect(element.constructor).to.equal(
+        globalThis.customElements.get("portal-launcher"),
+      );
     });
 
     it("should have correct tag property", () => {

@@ -27,7 +27,9 @@ describe("product-glance test", () => {
     });
 
     it("should extend SimpleColors", () => {
-      expect(element.constructor.name).to.equal("ProductGlance");
+      expect(element.constructor).to.equal(
+        globalThis.customElements.get("product-glance"),
+      );
     });
 
     it("should have shadow DOM", () => {

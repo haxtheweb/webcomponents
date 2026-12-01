@@ -39,7 +39,9 @@ describe("place-holder test", () => {
 
     it("should extend SimpleColors", () => {
       expect(element).to.be.instanceOf(PlaceHolder);
-      expect(element.constructor.name).to.equal("PlaceHolder");
+      expect(element.constructor).to.equal(
+        globalThis.customElements.get("place-holder"),
+      );
     });
   });
 

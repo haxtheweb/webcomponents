@@ -1,6 +1,7 @@
 import { fixture, expect, html } from "@open-wc/testing";
 import "../fill-in-the-blanks.js";
 import { render } from "lit";
+import { MarkTheWords } from "@haxtheweb/mark-the-words/mark-the-words.js";
 
 // directions text comes from this.t, so read what actually renders
 const directionsText = (tpl) => {
@@ -34,10 +35,10 @@ describe("FillInTheBlanks test", () => {
   });
 
   it("extends MarkTheWords correctly", async () => {
-    expect(element.constructor.name).to.equal("FillInTheBlanks");
-    expect(Object.getPrototypeOf(element.constructor).name).to.equal(
-      "MarkTheWords",
+    expect(element.constructor).to.equal(
+      globalThis.customElements.get("fill-in-the-blanks"),
     );
+    expect(Object.getPrototypeOf(element.constructor)).to.equal(MarkTheWords);
   });
 
   // Accessibility tests

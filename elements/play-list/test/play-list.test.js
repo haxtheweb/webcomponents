@@ -20,7 +20,9 @@ describe("play-list test", () => {
 
     it("should extend LitElement", () => {
       expect(element).to.be.instanceOf(PlayList);
-      expect(element.constructor.name).to.equal("PlayList");
+      expect(element.constructor).to.equal(
+        globalThis.customElements.get("play-list"),
+      );
     });
 
     it("should have correct tag name", () => {
