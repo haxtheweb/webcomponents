@@ -253,7 +253,10 @@ class HaxPlateContext extends I18NMixin(HaxContextBehaviors(LitElement)) {
           color: var(--hax-ui-danger);
           overflow: hidden;
         }
-        #remove:hover:not(:disabled) {
+        /* the soft tint is for the resting Delete only: Confirm delete keeps
+           its solid fill on hover, or its white label lands on a near-white
+           tint in light mode */
+        #remove:not([data-confirm]):hover:not(:disabled) {
           background-color: var(--hax-ui-danger-soft);
         }
         #remove:disabled {
@@ -269,8 +272,14 @@ class HaxPlateContext extends I18NMixin(HaxContextBehaviors(LitElement)) {
           font-weight: 700;
           letter-spacing: 0.01em;
         }
-        #remove[data-confirm]:hover {
-          filter: brightness(1.08);
+        /* hover deepens the fill rather than lightening it, so the white
+           label only gains contrast in both color schemes */
+        #remove[data-confirm]:hover:not(:disabled) {
+          background-color: color-mix(
+            in srgb,
+            var(--hax-ui-danger) 82%,
+            var(--ddd-theme-default-potentialMidnight, #000321)
+          );
         }
         #more simple-icon-lite {
           transition: transform 200ms var(--hax-ui-easing-move, ease);
