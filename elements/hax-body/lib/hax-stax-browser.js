@@ -47,6 +47,7 @@ class HaxStaxBrowser extends LitElement {
     this.staxList = [];
     this.label = "Templates";
     this.templateType = "area"; // 'area', 'page', or 'all'
+    this.flat = false;
   }
   get filteredStaxList() {
     if (this.templateType === "all") {
@@ -71,28 +72,37 @@ class HaxStaxBrowser extends LitElement {
       return html``;
     }
 
+    const grid = html`
+      <simple-button-grid columns="4" rows="1" always-expanded>
+        ${filteredItems.map(
+          (stax) => html`
+            <hax-tray-button
+              icon-position="top"
+              show-text-label
+              index="${stax.index}"
+              label="${stax.details.title}"
+              .stax="${stax.stax}"
+              icon="hax:templates"
+              color="green"
+              event-name="insert-stax"
+            ></hax-tray-button>
+          `,
+        )}
+      </simple-button-grid>
+    `;
+    // flat: this is the only group in the panel, so the tab that opened it
+    // already names it and a collapse would only hide the templates
+    if (this.flat) {
+      return grid;
+    }
     return html`
       <a11y-collapse
         heading="${this.label}"
         heading-button
+        expanded
         icon="hax:admin-chevron"
       >
-        <simple-button-grid columns="4" rows="1" always-expanded>
-          ${filteredItems.map(
-            (stax) => html`
-              <hax-tray-button
-                icon-position="top"
-                show-text-label
-                index="${stax.index}"
-                label="${stax.details.title}"
-                .stax="${stax.stax}"
-                icon="hax:templates"
-                color="green"
-                event-name="insert-stax"
-              ></hax-tray-button>
-            `,
-          )}
-        </simple-button-grid>
+        ${grid}
       </a11y-collapse>
     `;
   }
@@ -112,6 +122,11 @@ class HaxStaxBrowser extends LitElement {
        * Type of templates to filter by: 'area', 'page', or 'all'
        */
       templateType: { type: String, attribute: "template-type" },
+      /**
+       * Render the templates without the collapse around them, for when
+       * this is the only group of templates in the panel
+       */
+      flat: { type: Boolean, reflect: true },
     };
   }
 }

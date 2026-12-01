@@ -65,4 +65,41 @@ describe("hax-stax-browser", () => {
       expect(el.filteredStaxList).to.deep.equal([]);
     });
   });
+
+  describe("grouping", () => {
+    const list = [
+      {
+        index: 0,
+        stax: [],
+        details: { title: "A", templateType: "area" },
+      },
+    ];
+
+    it("renders nothing when it has no templates", async () => {
+      el.staxList = [];
+      await el.updateComplete;
+      expect(el.shadowRoot.querySelector("a11y-collapse")).to.equal(null);
+      expect(el.shadowRoot.querySelector("simple-button-grid")).to.equal(null);
+    });
+
+    it("wraps its templates in an open collapse by default", async () => {
+      el.staxList = list;
+      await el.updateComplete;
+      const collapse = el.shadowRoot.querySelector("a11y-collapse");
+      expect(collapse).to.exist;
+      expect(collapse.hasAttribute("expanded")).to.be.true;
+      expect(collapse.getAttribute("heading")).to.equal("Templates");
+    });
+
+    it("drops the collapse when flat", async () => {
+      el.staxList = list;
+      el.flat = true;
+      await el.updateComplete;
+      expect(el.shadowRoot.querySelector("a11y-collapse")).to.equal(null);
+      const buttons = el.shadowRoot.querySelectorAll(
+        "simple-button-grid hax-tray-button",
+      );
+      expect(buttons.length).to.equal(1);
+    });
+  });
 });
