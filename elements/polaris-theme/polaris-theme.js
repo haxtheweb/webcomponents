@@ -116,10 +116,6 @@ class PolarisTheme extends HAXCMSOperationButtons(
           --simple-icon-height: 48px;
           --simple-icon-button-border-radius: none;
         }
-        .entry-content a {
-          color: var(--polaris-link-color);
-        }
-        :host([dark-mode]) .entry-content a,
         :host([dark-mode]) a {
           color: #9ecbff;
         }
@@ -313,8 +309,7 @@ class PolarisTheme extends HAXCMSOperationButtons(
         iframe,
         img,
         object,
-        video,
-        .wp-caption {
+        video {
           max-width: 100%;
         }
         .wrap:after {
@@ -369,13 +364,6 @@ class PolarisTheme extends HAXCMSOperationButtons(
           font-weight: 300;
           line-height: 26px;
         }
-        .footer-logo img {
-          width: 110px;
-        }
-        .footer-logo {
-          float: left;
-          margin-right: 30px;
-        }
 
         a img {
           margin-bottom: -4px;
@@ -384,13 +372,6 @@ class PolarisTheme extends HAXCMSOperationButtons(
         img {
           height: auto;
           width: auto;
-        }
-        .footer_links a {
-          margin: 0 8px;
-        }
-        .footer_links {
-          text-align: left;
-          padding-top: 3px;
         }
 
         .footer-primary a {

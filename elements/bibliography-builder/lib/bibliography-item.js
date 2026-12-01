@@ -98,10 +98,6 @@ export class BibliographyItem extends SchemaBehaviors(
           padding-block: var(--ddd-spacing-3);
           padding-inline: var(--ddd-spacing-4) var(--ddd-spacing-2);
         }
-        .italic-section {
-          display: inline;
-          font-style: italic;
-        }
         /* APA hanging indent */
         .citation {
           flex: 1 1 auto;

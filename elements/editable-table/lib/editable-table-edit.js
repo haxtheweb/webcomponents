@@ -299,9 +299,6 @@ class EditableTableEdit extends I18NMixin(editBehaviors(DDD)) {
           margin-inline-end: var(--ddd-spacing-6);
           --rich-text-editor-min-height: 12px;
         }
-        rich-text-editor[contenteditable="true"].heightmax {
-          overflow-y: auto;
-        }
         rich-text-editor:hover,
         rich-text-editor:focus,
         rich-text-editor:focus-within {

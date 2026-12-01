@@ -869,22 +869,6 @@ export class SpacebookTheme extends HAXCMSThemeParts(
           color: var(--spacebook-theme-text-gray-300);
         }
 
-        .nav-icon {
-          display: inline;
-          margin-left: 0.25rem;
-          flex-shrink: 0;
-          height: 1.5rem;
-          fill: none;
-          stroke: currentColor;
-          stroke-width: 2;
-        }
-
-        .nav-icon.prev {
-          transform: rotate(180deg);
-          margin-right: 0.25rem;
-          margin-left: 0;
-        }
-
         .nav-content {
           display: flex;
           align-items: center;

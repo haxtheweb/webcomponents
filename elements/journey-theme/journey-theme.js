@@ -795,16 +795,6 @@ class JourneyTheme extends HAXCMSLitElementTheme {
           border-bottom: none;
         }
 
-        #scolltop {
-          position: fixed;
-          right: 0px;
-          bottom: 125px;
-          z-index: var(--ddd-z-sticky, 200);
-          --simple-icon-width: 48px;
-          --simple-icon-height: 48px;
-          --simple-icon-button-border-radius: none;
-        }
-
         /* reflow at 320px wide without sideways scrolling (WCAG 1.4.10):
            the text column is a flex item, so let it shrink below its
            longest word and break long words instead of widening the row */

@@ -403,10 +403,6 @@ class DDDocs extends I18NMixin(DDD) {
           display: grid;
           grid-template-columns: 0.1fr 5fr;
         }
-        .grid-5 {
-          display: grid;
-          grid-template-columns: repeat(5, 1fr);
-        }
         .grid-6 {
           display: grid;
           grid-template-columns: repeat(6, 1fr);
@@ -418,12 +414,6 @@ class DDDocs extends I18NMixin(DDD) {
         .spacing-demo {
           display: grid;
           height: 100%;
-        }
-        .font-beaverBlue {
-          color: var(--ddd-theme-default-beaverBlue);
-        }
-        .bg-limestoneMaxLight {
-          background-color: var(--ddd-theme-default-limestoneMaxLight);
         }
         .bg-potentialMidnight {
           background-color: var(--ddd-theme-default-potentialMidnight);
@@ -455,23 +445,6 @@ class DDDocs extends I18NMixin(DDD) {
           margin: var(--ddd-spacing-4) 0;
         }
 
-        .buttonContainer {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          width: 60%;
-          gap: 10px;
-          border: 1px solid var(--ddd-theme-default-limestoneLight);
-          padding: 10px;
-        }
-        .buttonContainer:first-of-type {
-          border-bottom: none;
-        }
-        .buttonContainer:not(:first-of-type) {
-          border-top: none;
-        }
-        .buttonContainer:not(:last-of-type) {
-          border-bottom: none;
-        }
         .squareButton {
           width: var(--ddd-spacing-12);
           height: var(--ddd-spacing-12);
@@ -629,24 +602,6 @@ class DDDocs extends I18NMixin(DDD) {
           flex-wrap: wrap;
           align-items: center;
           font-size: var(--ddd-font-size-5xs);
-        }
-        .pattern-token-pill {
-          border: var(--ddd-border-xs);
-          border-color: light-dark(
-            var(--ddd-theme-default-limestoneGray),
-            var(--ddd-theme-default-slateGray)
-          );
-          border-radius: var(--ddd-radius-rounded);
-          padding: 0 var(--ddd-spacing-2);
-          font-size: var(--ddd-font-size-6xs);
-          color: light-dark(
-            var(--ddd-theme-default-slateGray),
-            var(--ddd-theme-default-slateLight)
-          );
-          background-color: light-dark(
-            var(--ddd-theme-default-limestoneMaxLight),
-            var(--ddd-theme-default-potentialMidnight)
-          );
         }
         .contract-example {
           border: var(--ddd-border-xs);

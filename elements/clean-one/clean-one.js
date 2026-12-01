@@ -328,9 +328,6 @@ class CleanOne extends LTIResizingMixin(
         .pull-right > site-print-button simple-icon-button-lite {
           padding: 8px;
         }
-        #emailbtnwrapper {
-          display: inline-flex;
-        }
         .main-content ::slotted(*) {
           box-sizing: border-box;
           -webkit-box-sizing: border-box;
@@ -632,12 +629,6 @@ class CleanOne extends LTIResizingMixin(
           }
         }
         @media (max-width: ${bpBelowLg}px) {
-          .site-body .body-inner {
-            position: static;
-            min-height: calc(100% - 98px);
-          }
-        }
-        @media (max-width: ${bpBelowLg}px) {
           .site-body {
             padding-bottom: 20px;
           }
@@ -731,19 +722,6 @@ class CleanOne extends LTIResizingMixin(
           }
         }
         /* color,font,size switchers */
-
-        .site-header .font-settings .font-enlarge {
-          line-height: 30px;
-          font-size: 1.4em;
-        }
-        .site-header .font-settings .font-reduce {
-          line-height: 30px;
-          font-size: 1em;
-        }
-        .site-header .font-settings .font-reduce {
-          line-height: 30px;
-          font-size: 1em;
-        }
 
         .site-body {
           /* auto, not scroll: no empty scrollbar track on a short page */

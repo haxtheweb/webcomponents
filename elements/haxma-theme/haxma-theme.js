@@ -667,27 +667,6 @@ export class HaxmaTheme extends I18NMixin(
           margin-bottom: var(--ddd-spacing-4);
         }
 
-        .footer-links {
-          list-style: none;
-          padding: 0;
-          margin: 0;
-        }
-
-        .footer-links li {
-          margin-bottom: var(--ddd-spacing-2);
-        }
-
-        .footer-links a {
-          color: var(--haxma-text);
-          text-decoration: none;
-          font-size: 0.875rem;
-          transition: color 0.2s;
-        }
-
-        .footer-links a:hover {
-          color: var(--haxma-primary);
-        }
-
         .footer-page-grid {
           display: grid;
           grid-template-columns: repeat(2, 1fr);

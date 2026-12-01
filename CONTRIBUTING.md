@@ -677,13 +677,26 @@ An element's top-level `demo/` and `test/` folders may import any `@haxtheweb` p
 
 ### Dead code knip cannot see
 
-We don't tree shake, so every line in a shipped element file reaches every browser that loads it. `yarn lint:dead-code` ([`scripts/dead-code-check.mjs`](scripts/dead-code-check.mjs)) reports three patterns knip has no way to model:
+We don't tree shake, so every line in a shipped element file reaches every browser that loads it. `yarn lint:dead-code` ([`scripts/dead-code-check.mjs`](scripts/dead-code-check.mjs)) reports four patterns knip has no way to model:
 
 - **Unrendered imports**: `import "./x.js";` of an element whose tag the file never renders or names. Tags that page content uses are defined by the autoloader from `wc-registry.json`, so they need no eager import. Imports of singletons used through `globalThis`, of modules that do work when imported, in files that only re-export, in a base class whose subclasses render the tag, or of a child a sibling file renders are not reported.
 - **Uncalled methods**: a `_private` class method with no reference anywhere in `elements/` (member access, string, template binding or `this[\`_on${x}\`]` dispatch). Public methods are API and are not checked.
 - **Vendor copies**: an unminified vendored `x.js` next to the `x.min.js` that is actually loaded, with nothing referencing it.
+- **Unused selectors**: a `.class` or `#id` in a Lit `css` template that no markup it could style names. Styles are scoped to a shadow root, so the check looks in the element's own package, the files that import the styles by name (subclasses, shared style consumers) and the base classes and mixins the file imports by name. Selectors inside `:host()`, `:host-context()` and `::slotted()` are not checked, and a name built at runtime (`class="x-${y}"`) keeps every class with that prefix alive. It cannot see three things, which belong in the baseline: styles for authored light DOM content (a theme's page-level sheet), class names a vendored library writes into the shadow root, and class names taken from a property (`simple-tooltip`'s `animation-entry`).
 
 `yarn precheck` runs it on the element files you changed, and the knip CI job adds new findings to its summary. It is advisory: known cases live in `scripts/dead-code-check.baseline.json` and only findings missing from it are reported. If something is used in a way the check cannot see, run `yarn lint:dead-code --update-baseline`, commit the baseline and say why in the PR. When you fix a baselined finding, the whole-repo run says so; update the baseline to drop it.
+
+### Coverage sweep
+
+`yarn lint:dead-code` proves what it can from source. `yarn coverage-sweep` ([`scripts/coverage-sweep.mjs`](scripts/coverage-sweep.mjs)) loads real pages in Chromium and records what ran, to find code that is imported and reachable but serves no page. It loads every `elements/<name>/demo/*.html`, then runs a HAXcms session on `elements/haxcms-elements/demo/` (every page of the demo site, edit mode, a block insert, the outline designer, every admin route, every theme in `lib/themes.json`). A file is judged on every page that loaded it, so a base element is also measured on the demos of what builds on it.
+
+It reports, in `.cache/coverage-sweep/report.md` and `data.json`: shipped files no page loaded, files that loaded but whose Lit hooks never ran (imported, never rendered), bytes and named functions never executed per file, style rules whose selector matched nothing in the shadow root that adopted them, and each static unused-selector finding checked against that.
+
+- `--ssr` also runs `hax audit ssr` under node coverage and lists the functions and files only the server (Lit SSR) uses apart, so `haxHooks`, `render` and `haxprogressiveEnhancement` on elements no demo draws are not read as unused.
+- `--packages a,b` runs the demos of those packages and of every package that builds on them, and reports only their files.
+- A full run takes about 13 minutes. It is run by hand, not in CI.
+
+"Not executed" means "not exercised by these pages": error paths, keyboard handlers, rare states and save requests (the demo site has no backend) look unused. It is a list of places to review, never a list to delete from. Before removing a style rule it flags, check the three cases the unused-selector rule cannot see.
 
 ### Element size report
 
