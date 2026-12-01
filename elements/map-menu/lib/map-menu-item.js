@@ -78,9 +78,12 @@ class MapMenuItem extends I18NMixin(LitElement) {
             --map-menu-active-item-text-decoration,
             var(--map-menu-header-a-text-decoration-hover, none)
           );
+          /* default: a tint of the row's own text color, which reads in
+             light and dark whatever color the theme gives menu text; a
+             theme that wants a solid fill sets the background and the text */
           background-color: var(
             --map-menu-item-a-active-background-color,
-            black
+            color-mix(in srgb, currentColor 12%, transparent)
           );
           border-radius: var(--map-menu-item-border-radius, 0px);
           /* optional accent bar on the start edge of the active row, off
@@ -107,7 +110,7 @@ class MapMenuItem extends I18NMixin(LitElement) {
           text-decoration: var(--map-menu-header-a-text-decoration-hover, none);
           background-color: var(
             --map-menu-item-a-active-background-color,
-            black
+            color-mix(in srgb, currentColor 12%, transparent)
           );
           border-radius: var(--map-menu-item-border-radius, 0px);
         }
@@ -176,7 +179,7 @@ class MapMenuItem extends I18NMixin(LitElement) {
           --haxcms-page-operations-ops-height: 16px;
           --haxcms-page-operations-ops-width: 16px;
           margin: 4px;
-          color: var(--map-menu-item-a-active-color, black);
+          color: var(--map-menu-item-a-active-color, currentColor);
         }
 
         /* nothing moves with prefers-reduced-motion */

@@ -233,17 +233,16 @@ describe("simple-tooltip behavior (scroll-button dependency)", () => {
     tooltip.position = "bottom";
     await tooltip.updateComplete;
     tooltip.updatePosition();
+    // where the tip lands on screen: centered below the anchor by offset
+    // (left/top are measured from the containing block, which is not always
+    // offsetParent, so the visible placement is what is checked)
     const anchorRect = anchor.getBoundingClientRect();
-    const parentRect = tooltip.offsetParent.getBoundingClientRect();
     const thisRect = tooltip.getBoundingClientRect();
-    const expectedTop =
-      anchorRect.top - parentRect.top + anchorRect.height + tooltip.offset;
-    expect(parseFloat(tooltip.style.top)).to.be.closeTo(expectedTop, 2);
-    const expectedLeft =
-      anchorRect.left -
-      parentRect.left +
-      (anchorRect.width - thisRect.width) / 2;
-    expect(parseFloat(tooltip.style.left)).to.be.closeTo(expectedLeft, 2);
+    expect(thisRect.top).to.be.closeTo(anchorRect.bottom + tooltip.offset, 2);
+    expect(thisRect.left + thisRect.width / 2).to.be.closeTo(
+      anchorRect.left + anchorRect.width / 2,
+      2,
+    );
   });
 
   it("updatePosition honors the deprecated marginTop offset", async () => {
@@ -253,9 +252,8 @@ describe("simple-tooltip behavior (scroll-button dependency)", () => {
     await tooltip.updateComplete;
     tooltip.updatePosition();
     const anchorRect = anchor.getBoundingClientRect();
-    const parentRect = tooltip.offsetParent.getBoundingClientRect();
-    expect(parseFloat(tooltip.style.top)).to.be.closeTo(
-      anchorRect.top - parentRect.top + anchorRect.height + 33,
+    expect(tooltip.getBoundingClientRect().top).to.be.closeTo(
+      anchorRect.bottom + 33,
       2,
     );
   });

@@ -104,6 +104,10 @@ class BootstrapTheme extends HAXCMSThemeParts(
           --map-menu-item-a-active-color: var(
             --bootstrap-theme-link-color-dark
           );
+          --map-menu-item-a-active-background-color: var(
+            --ddd-theme-default-black,
+            #000000
+          );
           --bootstrap-theme-light-color: var(
             --ddd-theme-default-coalyGray,
             #000000

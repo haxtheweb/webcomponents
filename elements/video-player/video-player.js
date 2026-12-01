@@ -1374,13 +1374,17 @@ class VideoPlayer extends IntersectionObserverMixin(
     // willUpdate so it batches into the current update cycle. Setting these
     // reactive properties in updated()/firstUpdated() scheduled a redundant
     // second update (Lit change-in-update warning).
+    // A player made without a source (source="" or none) has no sourceType
+    // yet, so the first source set on it later must derive one too, or the
+    // player never mounts its media.
     if (changedProperties.has("source")) {
       const oldValue = changedProperties.get("source");
       if (
-        this.sourceType &&
+        (this.sourceType || oldValue === "") &&
         typeof oldValue !== typeof undefined &&
         this.sourceData &&
-        this.sourceData[0]
+        this.sourceData[0] &&
+        typeof this.sourceData[0].src !== typeof undefined
       ) {
         let type = globalThis.MediaBehaviors.Video.getVideoType(
           this.sourceData[0].src,

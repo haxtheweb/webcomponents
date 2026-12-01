@@ -429,6 +429,16 @@ class SimpleTooltip extends LitElement {
   show() {
     // If the tooltip is already showing, there's nothing to do.
     if (this._showing) return;
+    // Focus can reach the target before this tooltip first renders (a dialog
+    // focusing its first button as it opens): show once it has rendered.
+    if (!this.shadowRoot || !this.shadowRoot.querySelector("#tooltip")) {
+      this.updateComplete.then(() => {
+        if (this.shadowRoot && this.shadowRoot.querySelector("#tooltip")) {
+          this.show();
+        }
+      });
+      return;
+    }
 
     if (this.textContent.trim() === "") {
       // Check if effective children are also empty
@@ -552,11 +562,25 @@ class SimpleTooltip extends LitElement {
    * @return {void}
    */
   updatePosition() {
-    if (!this._target || !this.offsetParent) return;
+    if (!this._target) return;
+    // offsetParent is null both when the tooltip is not rendered and when its
+    // positioned ancestor sits in a shadow tree it cannot see (a dialog in
+    // another element's shadow root). Only the first means there is nothing
+    // to place; for the second, start from the viewport and let the
+    // correction below settle it.
+    const parent = this.offsetParent;
+    if (!parent && this.getClientRects().length === 0) return;
     let offset = this.offset;
     // If a marginTop has been provided by the user (pre 1.0.3), use it.
     if (this.marginTop != 14 && this.offset == 14) offset = this.marginTop;
-    let parentRect = this.offsetParent.getBoundingClientRect();
+    let parentRect = parent
+      ? parent.getBoundingClientRect()
+      : {
+          left: 0,
+          top: 0,
+          width: globalThis.innerWidth,
+          height: globalThis.innerHeight,
+        };
     let targetRect = this._target.getBoundingClientRect();
     let thisRect = this.getBoundingClientRect();
     let horizontalCenterOffset = (targetRect.width - thisRect.width) / 2;
@@ -582,6 +606,9 @@ class SimpleTooltip extends LitElement {
         tooltipTop = targetTop + verticalCenterOffset;
         break;
     }
+    // which sides were placed at their own spot (not clipped to an edge)
+    let leftAsIs = true;
+    let topAsIs = true;
     if (this.fitToVisibleBounds) {
       // Clip the left/right side
       if (
@@ -590,7 +617,9 @@ class SimpleTooltip extends LitElement {
       ) {
         this.style.right = "0px";
         this.style.left = "auto";
+        leftAsIs = false;
       } else {
+        leftAsIs = tooltipLeft >= 0;
         this.style.left = Math.max(0, tooltipLeft) + "px";
         this.style.right = "auto";
       }
@@ -601,13 +630,27 @@ class SimpleTooltip extends LitElement {
       ) {
         this.style.bottom = parentRect.height - targetTop + offset + "px";
         this.style.top = "auto";
+        topAsIs = false;
       } else {
+        topAsIs = tooltipTop >= -parentRect.top;
         this.style.top = Math.max(-parentRect.top, tooltipTop) + "px";
         this.style.bottom = "auto";
       }
     } else {
       this.style.left = tooltipLeft + "px";
       this.style.top = tooltipTop + "px";
+    }
+    // offsetParent is not always the box left and top are measured from (see
+    // above), so measure where the tooltip landed against where it belongs
+    // beside the target and move it by the difference.
+    const placed = this.getBoundingClientRect();
+    if (leftAsIs) {
+      const dx = targetRect.left + (tooltipLeft - targetLeft) - placed.left;
+      if (Math.abs(dx) > 0.5) this.style.left = tooltipLeft + dx + "px";
+    }
+    if (topAsIs) {
+      const dy = targetRect.top + (tooltipTop - targetTop) - placed.top;
+      if (Math.abs(dy) > 0.5) this.style.top = tooltipTop + dy + "px";
     }
   }
 
