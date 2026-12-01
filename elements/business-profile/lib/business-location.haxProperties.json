@@ -1,0 +1,57 @@
+{
+  "api": "1",
+  "canScale": false,
+  "canEditSource": true,
+  "type": "element",
+  "designSystem": {
+    "accent": false,
+    "primary": false,
+    "card": false,
+    "text": false,
+    "designTreatment": false
+  },
+  "gizmo": {
+    "title": "Business location",
+    "description": "Your address, a Get directions link and a map. The address comes from Business details.",
+    "icon": "maps:place",
+    "color": "red",
+    "tags": [
+      "Content",
+      "business",
+      "restaurant",
+      "map",
+      "location",
+      "directions"
+    ],
+    "handles": [],
+    "meta": {
+      "author": "haxtheweb"
+    }
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Heading",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "showMap",
+        "title": "Show map",
+        "description": "Visitors are asked before the map loads from Google.",
+        "inputMethod": "boolean"
+      }
+    ],
+    "advanced": []
+  },
+  "demoSchema": [
+    {
+      "tag": "business-location",
+      "properties": {
+        "heading": "Find us",
+        "show-map": true
+      },
+      "content": ""
+    }
+  ]
+}

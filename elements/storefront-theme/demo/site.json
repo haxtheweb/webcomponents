@@ -1,0 +1,127 @@
+{
+  "id": "2b522d65-95a6-4413-8cdd-dea5a3b4af9a",
+  "title": "Pizzeria Bella",
+  "author": "",
+  "description": "",
+  "license": "by-sa",
+  "metadata": {
+    "author": {},
+    "site": {
+      "name": "pizzeria",
+      "logo": "assets/banner.jpg",
+      "settings": {
+        "lang": "en-US",
+        "publishPagesOn": true,
+        "canonical": true,
+        "pathauto": true
+      },
+      "created": 1796077283,
+      "updated": 1796077297,
+      "git": {
+        "vendor": "github",
+        "branch": "gh-pages"
+      }
+    },
+    "theme": {
+      "element": "storefront-theme",
+      "path": "@haxtheweb/storefront-theme/storefront-theme.js",
+      "name": "Storefront",
+      "variables": {
+        "icon": "maps:local-pizza",
+        "hexCode": "#3f51b5",
+        "cssVariable": "--simple-colors-default-theme-light-blue-7",
+        "palette": "1"
+      },
+      "regions": {}
+    },
+    "node": {
+      "fields": {}
+    },
+    "platform": {
+      "audience": "novice",
+      "features": {
+        "palette": false
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "item-18d05df9-0026-40d4-94ff-8b0b7ff596ee",
+      "indent": 0,
+      "location": "pages/item-18d05df9-0026-40d4-94ff-8b0b7ff596ee/index.html",
+      "slug": "home",
+      "order": 0,
+      "parent": null,
+      "title": "Home",
+      "description": "",
+      "metadata": {
+        "published": true,
+        "created": 1796077297,
+        "updated": 1796077297
+      }
+    },
+    {
+      "id": "item-00a489ed-c2ac-4200-9e16-efdf6f6a374f",
+      "indent": 0,
+      "location": "pages/item-00a489ed-c2ac-4200-9e16-efdf6f6a374f/index.html",
+      "slug": "menu",
+      "order": 1,
+      "parent": null,
+      "title": "Menu",
+      "description": "",
+      "metadata": {
+        "published": true,
+        "created": 1796077297,
+        "updated": 1796077297
+      }
+    },
+    {
+      "id": "item-61fa1177-8cf4-49b9-9338-9cbbb95750c7",
+      "indent": 0,
+      "location": "pages/item-61fa1177-8cf4-49b9-9338-9cbbb95750c7/index.html",
+      "slug": "about",
+      "order": 2,
+      "parent": null,
+      "title": "About",
+      "description": "",
+      "metadata": {
+        "published": true,
+        "created": 1796077297,
+        "updated": 1796077297
+      }
+    },
+    {
+      "id": "item-416efcf2-13dd-4c07-8ab7-4ac37fe8ac20",
+      "indent": 0,
+      "location": "pages/item-416efcf2-13dd-4c07-8ab7-4ac37fe8ac20/index.html",
+      "slug": "visit",
+      "order": 3,
+      "parent": null,
+      "title": "Visit",
+      "description": "",
+      "metadata": {
+        "published": true,
+        "created": 1796077297,
+        "updated": 1796077297
+      }
+    },
+    {
+      "id": "item-2300e2c0-0db5-41fc-a9ee-01e4c66f8132",
+      "indent": 0,
+      "location": "pages/item-2300e2c0-0db5-41fc-a9ee-01e4c66f8132/index.html",
+      "slug": "business-details",
+      "order": 4,
+      "parent": null,
+      "title": "Business details",
+      "description": "",
+      "metadata": {
+        "published": true,
+        "hideInMenu": true,
+        "created": 1796077297,
+        "updated": 1796077297,
+        "businessProfile": true
+      }
+    }
+  ],
+  "location": "/_sites/pizzeria/index.html"
+}

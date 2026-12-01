@@ -1,0 +1,18 @@
+{
+  "openNow": "Open now",
+  "closedNow": "Closed now",
+  "closesAt": "Closes at {time}",
+  "opensAt": "Opens {day} at {time}",
+  "today": "today",
+  "tomorrow": "tomorrow",
+  "closed": "Closed",
+  "todayLabel": "Today",
+  "noHours": "Hours are not set yet.",
+  "sunday": "Sunday",
+  "monday": "Monday",
+  "tuesday": "Tuesday",
+  "wednesday": "Wednesday",
+  "thursday": "Thursday",
+  "friday": "Friday",
+  "saturday": "Saturday"
+}

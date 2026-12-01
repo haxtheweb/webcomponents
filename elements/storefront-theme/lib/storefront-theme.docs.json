@@ -1,0 +1,67 @@
+{
+  "tag": "storefront-theme",
+  "folder": "storefront-theme",
+  "package": "@haxtheweb/storefront-theme",
+  "version": "26.11.0",
+  "license": "Apache-2.0",
+  "title": "storefront-theme",
+  "description": "HAXcms theme for small business sites: phone and order always in reach, hours and address on every page, a Call / Directions / Order bar on phones",
+  "icon": "",
+  "tags": [],
+  "haxCapable": false,
+  "import": "@haxtheweb/storefront-theme/storefront-theme.js",
+  "cdn": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/storefront-theme/storefront-theme.js",
+  "install": "npm i @haxtheweb/storefront-theme",
+  "demoHtml": "",
+  "attributes": [
+    {
+      "name": "profile",
+      "property": "profile",
+      "type": "object",
+      "default": "",
+      "description": "",
+      "hax": null
+    },
+    {
+      "name": "siteTitle",
+      "property": "siteTitle",
+      "type": "string",
+      "default": "\"\"",
+      "description": "",
+      "hax": null
+    },
+    {
+      "name": "siteIcon",
+      "property": "siteIcon",
+      "type": "string",
+      "default": "\"maps:store-mall-directory\"",
+      "description": "",
+      "hax": null
+    },
+    {
+      "name": "isHome",
+      "property": "isHome",
+      "type": "boolean",
+      "default": "",
+      "description": "",
+      "hax": null
+    }
+  ],
+  "slots": [
+    "(default)"
+  ],
+  "events": [],
+  "hax": {},
+  "surfaceHash": "a376e527e208",
+  "walkthroughs": [],
+  "videos": [],
+  "motion": {
+    "file": "",
+    "status": "none"
+  },
+  "video": null,
+  "source": {
+    "path": "elements/storefront-theme",
+    "file": "storefront-theme.js"
+  }
+}

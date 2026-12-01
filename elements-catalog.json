@@ -863,6 +863,43 @@
       "walkthrough": true
     },
     {
+      "tag": "business-hours",
+      "title": "Business Hours",
+      "description": "Hours from the business profile, with whether the business is open right now in its own time zone. compact shows only today's line.",
+      "package": "@haxtheweb/business-profile",
+      "import": "@haxtheweb/business-profile/lib/business-hours.js",
+      "type": "element",
+      "haxCapable": true,
+      "tags": ["Content", "business", "restaurant", "hours", "open"]
+    },
+    {
+      "tag": "business-location",
+      "title": "Business Location",
+      "description": "The address from the business profile, a Get directions link and a map. The map is a Google Maps embed, so nothing is requested from Google until the visitor allows it (HaxConsent).",
+      "package": "@haxtheweb/business-profile",
+      "import": "@haxtheweb/business-profile/lib/business-location.js",
+      "type": "element",
+      "haxCapable": true,
+      "tags": [
+        "Content",
+        "business",
+        "restaurant",
+        "map",
+        "location",
+        "directions"
+      ]
+    },
+    {
+      "tag": "business-profile",
+      "title": "Business Profile",
+      "description": "The facts about a business, kept in one place: name, phone, address, hours, ordering and review links, menu file. Shown as a summary card on the page that holds it; the storefront theme, business-hours and business-location all read it, and it writes schema.org Restaurant data into the page head...",
+      "package": "@haxtheweb/business-profile",
+      "import": "@haxtheweb/business-profile/business-profile.js",
+      "type": "element",
+      "haxCapable": true,
+      "tags": ["Content", "business", "restaurant", "hours", "contact"]
+    },
+    {
       "tag": "carbon-theme",
       "title": "",
       "description": "A HAXcms theme in the IBM Carbon UI Shell layout (dark 48px header, side navigation, content area), built on the Carbon DDD bridge: every HAX block reads --ddd-* tokens, which point at Carbon tokens while this theme is active.",
@@ -6966,6 +7003,16 @@
         "tip",
         "what's new"
       ]
+    },
+    {
+      "tag": "storefront-theme",
+      "title": "",
+      "description": "A theme for small business sites: the phone number and the order button are always in reach, the menu is a tap away, and the address and hours sit in the footer of every page. On a phone a bar at the bottom of the screen keeps Call, Directions and Order one tap away. Everything business specific...",
+      "package": "@haxtheweb/storefront-theme",
+      "import": "@haxtheweb/storefront-theme/storefront-theme.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
     },
     {
       "tag": "super-daemon",

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>business-profile demo</title>
+    <script>
+      globalThis.process = globalThis.process || { env: { NODE_ENV: "development" } };
+    </script>
+    <script type="module">
+      import "@haxtheweb/business-profile/business-profile.js";
+      import "@haxtheweb/business-profile/lib/business-hours.js";
+      import "@haxtheweb/business-profile/lib/business-location.js";
+    </script>
+    <style>
+      body { margin: 0 auto; max-width: 960px; padding: 16px; font-family: sans-serif; }
+    </style>
+  </head>
+  <body>
+    <h1>business-profile</h1>
+    <p>A sample business (fictional). The hours and location blocks below read the profile.</p>
+    <business-hours heading="Hours"></business-hours>
+    <business-location heading="Find us" show-map></business-location>
+    <business-profile
+      name="Pizzeria Bella"
+      cuisine="Pizza, Italian"
+      phone="(555) 123-4567"
+      email="hello@example.com"
+      street="100 Example Street"
+      locality="Springfield"
+      region="PA"
+      postal-code="16801"
+      time-zone="America/New_York"
+      hours='[{"day":"monday","open":"","close":""},{"day":"tuesday","open":"11:00","close":"21:00"},{"day":"wednesday","open":"11:00","close":"21:00"},{"day":"thursday","open":"11:00","close":"21:00"},{"day":"friday","open":"11:00","close":"23:00"},{"day":"saturday","open":"11:00","close":"23:00"},{"day":"sunday","open":"12:00","close":"20:00"}]'
+      order-links='[{"label":"Order on DoorDash","url":"https://www.doordash.com/"}]'
+      review-site="Yelp"
+      review-url="https://www.yelp.com/"
+      review-score="4.7"
+      review-count="245"
+    ></business-profile>
+  </body>
+</html>

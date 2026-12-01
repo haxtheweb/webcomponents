@@ -1,0 +1,167 @@
+{
+  "api": "1",
+  "canScale": false,
+  "canEditSource": true,
+  "type": "element",
+  "designSystem": {
+    "accent": false,
+    "primary": false,
+    "card": false,
+    "text": false,
+    "designTreatment": false
+  },
+  "gizmo": {
+    "title": "Business details",
+    "description": "The facts about your business, kept in one place. The header, footer, hours, map and order buttons all read them.",
+    "icon": "maps:store-mall-directory",
+    "color": "red",
+    "tags": ["Content", "business", "restaurant", "hours", "contact"],
+    "handles": [],
+    "meta": {
+      "author": "haxtheweb"
+    }
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "name",
+        "title": "Business name",
+        "inputMethod": "textfield",
+        "required": true
+      },
+      {
+        "property": "cuisine",
+        "title": "What you serve",
+        "description": "For example: Pizza, Italian",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "phone",
+        "title": "Phone",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "email",
+        "title": "Email",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "street",
+        "title": "Street address",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "locality",
+        "title": "City or town",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "region",
+        "title": "State",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "postalCode",
+        "title": "ZIP code",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "hours",
+        "title": "Hours",
+        "description": "Leave a day's times empty when you are closed that day.",
+        "inputMethod": "array",
+        "itemLabel": "day",
+        "properties": [
+          {
+            "property": "day",
+            "title": "Day",
+            "inputMethod": "select",
+            "options": {
+              "sunday": "Sunday",
+              "monday": "Monday",
+              "tuesday": "Tuesday",
+              "wednesday": "Wednesday",
+              "thursday": "Thursday",
+              "friday": "Friday",
+              "saturday": "Saturday"
+            }
+          },
+          {
+            "property": "open",
+            "title": "Opens (24 hour, like 11:00)",
+            "inputMethod": "textfield"
+          },
+          {
+            "property": "close",
+            "title": "Closes (24 hour, like 21:00)",
+            "inputMethod": "textfield"
+          }
+        ]
+      },
+      {
+        "property": "orderLinks",
+        "title": "Online ordering",
+        "description": "Where customers order: your own page, DoorDash, Grubhub and so on.",
+        "inputMethod": "array",
+        "itemLabel": "label",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Button text",
+            "inputMethod": "textfield"
+          },
+          {
+            "property": "url",
+            "title": "Link",
+            "inputMethod": "haxupload"
+          }
+        ]
+      },
+      {
+        "property": "menuFile",
+        "title": "Menu (PDF)",
+        "inputMethod": "haxupload"
+      },
+      {
+        "property": "reviewSite",
+        "title": "Review site name",
+        "description": "For example: Yelp or Google",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "reviewUrl",
+        "title": "Review page link",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "reviewScore",
+        "title": "Rating (out of 5)",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "reviewCount",
+        "title": "Number of reviews",
+        "inputMethod": "textfield"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "timeZone",
+        "title": "Time zone",
+        "description": "Used to show Open now or Closed. For example: America/New_York",
+        "inputMethod": "textfield"
+      }
+    ]
+  },
+  "demoSchema": [
+    {
+      "tag": "business-profile",
+      "properties": {
+        "name": "Your business",
+        "phone": "(555) 123-4567",
+        "time-zone": "America/New_York"
+      },
+      "content": ""
+    }
+  ]
+}

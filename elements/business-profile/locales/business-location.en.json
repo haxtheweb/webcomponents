@@ -1,0 +1,8 @@
+{
+  "address": "Address",
+  "directions": "Get directions",
+  "call": "Call",
+  "mapTitle": "Map showing {name}",
+  "noAddress": "The address is not set yet.",
+  "opensNewTab": "(opens in a new tab)"
+}

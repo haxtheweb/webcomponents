@@ -1,0 +1,23 @@
+{
+  "heading": "Business details",
+  "lede": "Everything below appears across the site: the header, footer, hours, map and ordering buttons.",
+  "name": "Name",
+  "phone": "Phone",
+  "email": "Email",
+  "address": "Address",
+  "hours": "Hours",
+  "ordering": "Online ordering",
+  "reviews": "Reviews",
+  "menu": "Menu file",
+  "closed": "Closed",
+  "notSet": "Not set",
+  "ratingOf": "{score} of 5",
+  "fromReviews": "from {count} reviews",
+  "sunday": "Sunday",
+  "monday": "Monday",
+  "tuesday": "Tuesday",
+  "wednesday": "Wednesday",
+  "thursday": "Thursday",
+  "friday": "Friday",
+  "saturday": "Saturday"
+}

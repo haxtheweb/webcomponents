@@ -900,6 +900,23 @@
     "inspiredByTheme": null,
     "acceptsDesignSystems": false
   },
+  "storefront-theme": {
+    "element": "storefront-theme",
+    "path": "@haxtheweb/storefront-theme/storefront-theme.js",
+    "name": "Storefront",
+    "thumbnail": "@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-storefront-theme-thumb.jpg",
+    "description": "A small business site: call and order always in reach, hours and address on every page.",
+    "category": ["Website"],
+    "hidden": false,
+    "priority": 0,
+    "terrible": false,
+    "supportedPalettes": null,
+    "layout": "Top nav",
+    "designSystem": null,
+    "inspiredBy": null,
+    "inspiredByTheme": null,
+    "acceptsDesignSystems": false
+  },
   "tailwind-theme": {
     "element": "tailwind-theme",
     "path": "@haxtheweb/tailwind-theme/tailwind-theme.js",

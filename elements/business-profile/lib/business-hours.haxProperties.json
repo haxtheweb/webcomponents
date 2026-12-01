@@ -1,0 +1,49 @@
+{
+  "api": "1",
+  "canScale": false,
+  "canEditSource": true,
+  "type": "element",
+  "designSystem": {
+    "accent": false,
+    "primary": false,
+    "card": false,
+    "text": false,
+    "designTreatment": false
+  },
+  "gizmo": {
+    "title": "Business hours",
+    "description": "Your hours, and whether you are open right now. Hours come from Business details.",
+    "icon": "icons:schedule",
+    "color": "red",
+    "tags": ["Content", "business", "restaurant", "hours", "open"],
+    "handles": [],
+    "meta": {
+      "author": "haxtheweb"
+    }
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Heading",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "compact",
+        "title": "Only show today",
+        "description": "Show whether you are open now, without the week.",
+        "inputMethod": "boolean"
+      }
+    ],
+    "advanced": []
+  },
+  "demoSchema": [
+    {
+      "tag": "business-hours",
+      "properties": {
+        "heading": "Hours"
+      },
+      "content": ""
+    }
+  ]
+}

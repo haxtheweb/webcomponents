@@ -1,0 +1,403 @@
+{
+  "tag": "business-profile",
+  "folder": "business-profile",
+  "package": "@haxtheweb/business-profile",
+  "version": "26.11.0",
+  "license": "Apache-2.0",
+  "title": "Business details",
+  "description": "The facts about your business, kept in one place. The header, footer, hours, map and order buttons all read them.",
+  "icon": "maps:store-mall-directory",
+  "tags": [
+    "Content",
+    "business",
+    "restaurant",
+    "hours",
+    "contact"
+  ],
+  "haxCapable": true,
+  "import": "@haxtheweb/business-profile/business-profile.js",
+  "cdn": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/business-profile/business-profile.js",
+  "install": "npm i @haxtheweb/business-profile",
+  "demoHtml": "<business-profile name=\"Your business\" phone=\"(555) 123-4567\" time-zone=\"America/New_York\"></business-profile>",
+  "attributes": [
+    {
+      "name": "name",
+      "property": "name",
+      "type": "string",
+      "default": "\"\"",
+      "description": "",
+      "hax": {
+        "title": "Business name",
+        "input": "textfield",
+        "options": null
+      }
+    },
+    {
+      "name": "cuisine",
+      "property": "cuisine",
+      "type": "string",
+      "default": "\"\"",
+      "description": "",
+      "hax": {
+        "title": "What you serve",
+        "input": "textfield",
+        "options": null
+      }
+    },
+    {
+      "name": "phone",
+      "property": "phone",
+      "type": "string",
+      "default": "\"\"",
+      "description": "",
+      "hax": {
+        "title": "Phone",
+        "input": "textfield",
+        "options": null
+      }
+    },
+    {
+      "name": "email",
+      "property": "email",
+      "type": "string",
+      "default": "\"\"",
+      "description": "",
+      "hax": {
+        "title": "Email",
+        "input": "textfield",
+        "options": null
+      }
+    },
+    {
+      "name": "street",
+      "property": "street",
+      "type": "string",
+      "default": "\"\"",
+      "description": "",
+      "hax": {
+        "title": "Street address",
+        "input": "textfield",
+        "options": null
+      }
+    },
+    {
+      "name": "locality",
+      "property": "locality",
+      "type": "string",
+      "default": "\"\"",
+      "description": "",
+      "hax": {
+        "title": "City or town",
+        "input": "textfield",
+        "options": null
+      }
+    },
+    {
+      "name": "region",
+      "property": "region",
+      "type": "string",
+      "default": "\"\"",
+      "description": "",
+      "hax": {
+        "title": "State",
+        "input": "textfield",
+        "options": null
+      }
+    },
+    {
+      "name": "postal-code",
+      "property": "postalCode",
+      "type": "string",
+      "default": "\"\"",
+      "description": "",
+      "hax": {
+        "title": "ZIP code",
+        "input": "textfield",
+        "options": null
+      }
+    },
+    {
+      "name": "time-zone",
+      "property": "timeZone",
+      "type": "string",
+      "default": "\"\"",
+      "description": "",
+      "hax": {
+        "title": "Time zone",
+        "input": "textfield",
+        "options": null
+      }
+    },
+    {
+      "name": "hours",
+      "property": "hours",
+      "type": "array",
+      "default": "[]",
+      "description": "",
+      "hax": {
+        "title": "Hours",
+        "input": "array",
+        "options": null
+      }
+    },
+    {
+      "name": "order-links",
+      "property": "orderLinks",
+      "type": "array",
+      "default": "[]",
+      "description": "",
+      "hax": {
+        "title": "Online ordering",
+        "input": "array",
+        "options": null
+      }
+    },
+    {
+      "name": "review-url",
+      "property": "reviewUrl",
+      "type": "string",
+      "default": "\"\"",
+      "description": "",
+      "hax": {
+        "title": "Review page link",
+        "input": "textfield",
+        "options": null
+      }
+    },
+    {
+      "name": "review-site",
+      "property": "reviewSite",
+      "type": "string",
+      "default": "\"\"",
+      "description": "",
+      "hax": {
+        "title": "Review site name",
+        "input": "textfield",
+        "options": null
+      }
+    },
+    {
+      "name": "review-score",
+      "property": "reviewScore",
+      "type": "string",
+      "default": "\"\"",
+      "description": "",
+      "hax": {
+        "title": "Rating (out of 5)",
+        "input": "textfield",
+        "options": null
+      }
+    },
+    {
+      "name": "review-count",
+      "property": "reviewCount",
+      "type": "string",
+      "default": "\"\"",
+      "description": "",
+      "hax": {
+        "title": "Number of reviews",
+        "input": "textfield",
+        "options": null
+      }
+    },
+    {
+      "name": "menu-file",
+      "property": "menuFile",
+      "type": "string",
+      "default": "\"\"",
+      "description": "",
+      "hax": {
+        "title": "Menu (PDF)",
+        "input": "haxupload",
+        "options": null
+      }
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "hax": {
+    "api": "1",
+    "canScale": false,
+    "canEditSource": true,
+    "type": "element",
+    "designSystem": {
+      "accent": false,
+      "primary": false,
+      "card": false,
+      "text": false,
+      "designTreatment": false
+    },
+    "gizmo": {
+      "title": "Business details",
+      "description": "The facts about your business, kept in one place. The header, footer, hours, map and order buttons all read them.",
+      "icon": "maps:store-mall-directory",
+      "color": "red",
+      "tags": [
+        "Content",
+        "business",
+        "restaurant",
+        "hours",
+        "contact"
+      ],
+      "handles": [],
+      "meta": {
+        "author": "haxtheweb"
+      }
+    },
+    "settings": {
+      "configure": [
+        {
+          "property": "name",
+          "title": "Business name",
+          "inputMethod": "textfield",
+          "required": true
+        },
+        {
+          "property": "cuisine",
+          "title": "What you serve",
+          "description": "For example: Pizza, Italian",
+          "inputMethod": "textfield"
+        },
+        {
+          "property": "phone",
+          "title": "Phone",
+          "inputMethod": "textfield"
+        },
+        {
+          "property": "email",
+          "title": "Email",
+          "inputMethod": "textfield"
+        },
+        {
+          "property": "street",
+          "title": "Street address",
+          "inputMethod": "textfield"
+        },
+        {
+          "property": "locality",
+          "title": "City or town",
+          "inputMethod": "textfield"
+        },
+        {
+          "property": "region",
+          "title": "State",
+          "inputMethod": "textfield"
+        },
+        {
+          "property": "postalCode",
+          "title": "ZIP code",
+          "inputMethod": "textfield"
+        },
+        {
+          "property": "hours",
+          "title": "Hours",
+          "description": "Leave a day's times empty when you are closed that day.",
+          "inputMethod": "array",
+          "itemLabel": "day",
+          "properties": [
+            {
+              "property": "day",
+              "title": "Day",
+              "inputMethod": "select",
+              "options": {
+                "sunday": "Sunday",
+                "monday": "Monday",
+                "tuesday": "Tuesday",
+                "wednesday": "Wednesday",
+                "thursday": "Thursday",
+                "friday": "Friday",
+                "saturday": "Saturday"
+              }
+            },
+            {
+              "property": "open",
+              "title": "Opens (24 hour, like 11:00)",
+              "inputMethod": "textfield"
+            },
+            {
+              "property": "close",
+              "title": "Closes (24 hour, like 21:00)",
+              "inputMethod": "textfield"
+            }
+          ]
+        },
+        {
+          "property": "orderLinks",
+          "title": "Online ordering",
+          "description": "Where customers order: your own page, DoorDash, Grubhub and so on.",
+          "inputMethod": "array",
+          "itemLabel": "label",
+          "properties": [
+            {
+              "property": "label",
+              "title": "Button text",
+              "inputMethod": "textfield"
+            },
+            {
+              "property": "url",
+              "title": "Link",
+              "inputMethod": "haxupload"
+            }
+          ]
+        },
+        {
+          "property": "menuFile",
+          "title": "Menu (PDF)",
+          "inputMethod": "haxupload"
+        },
+        {
+          "property": "reviewSite",
+          "title": "Review site name",
+          "description": "For example: Yelp or Google",
+          "inputMethod": "textfield"
+        },
+        {
+          "property": "reviewUrl",
+          "title": "Review page link",
+          "inputMethod": "textfield"
+        },
+        {
+          "property": "reviewScore",
+          "title": "Rating (out of 5)",
+          "inputMethod": "textfield"
+        },
+        {
+          "property": "reviewCount",
+          "title": "Number of reviews",
+          "inputMethod": "textfield"
+        }
+      ],
+      "advanced": [
+        {
+          "property": "timeZone",
+          "title": "Time zone",
+          "description": "Used to show Open now or Closed. For example: America/New_York",
+          "inputMethod": "textfield"
+        }
+      ]
+    },
+    "demoSchema": [
+      {
+        "tag": "business-profile",
+        "properties": {
+          "name": "Your business",
+          "phone": "(555) 123-4567",
+          "time-zone": "America/New_York"
+        },
+        "content": ""
+      }
+    ]
+  },
+  "surfaceHash": "0764b973c888",
+  "walkthroughs": [],
+  "videos": [],
+  "motion": {
+    "file": "",
+    "status": "none"
+  },
+  "video": null,
+  "source": {
+    "path": "elements/business-profile",
+    "file": "business-profile.js"
+  }
+}
