@@ -711,7 +711,7 @@ describe("haxcms-site-admin nested rail", () => {
     expect(root.querySelector("#sub-reports")).to.equal(null);
     const toggle = root.querySelector('.rail-toggle[data-route="reports"]');
     expect(toggle.getAttribute("aria-label")).to.equal(
-      "Show parts of Dashboard",
+      "Show parts of Site dashboard",
     );
     toggle.click();
     await shell.updateComplete;
