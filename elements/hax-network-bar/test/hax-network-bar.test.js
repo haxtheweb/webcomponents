@@ -750,3 +750,28 @@ describe("hax-network motion record", () => {
     }
   });
 });
+
+describe("hax-network-bar finds its site by address", () => {
+  it("names the property a host belongs to, and none for other hosts", async () => {
+    const { haxNetworkPropertyAt } = await import("../lib/hax-network.js");
+    expect(haxNetworkPropertyAt("lab.hax.cloud")).to.equal("lab");
+    expect(haxNetworkPropertyAt("www.haxtheweb.org")).to.equal("web");
+    expect(haxNetworkPropertyAt("hax.cloud")).to.equal("cloud");
+    // RPG me is its own record, within Art
+    expect(haxNetworkPropertyAt("rpg.art.hax.cloud")).to.equal("rpg");
+    // a deployment, and an address in no record
+    expect(haxNetworkPropertyAt("hax.psu.edu")).to.equal("");
+    expect(haxNetworkPropertyAt("someone.github.io")).to.equal("");
+    expect(haxNetworkPropertyAt("x.hax.cloud")).to.equal("");
+    expect(haxNetworkPropertyAt("")).to.equal("");
+  });
+  it("marks nothing without current on an address outside the network", async () => {
+    const el = await fixture(html`<hax-network-bar></hax-network-bar>`);
+    await el.updateComplete;
+    // the test page is served from localhost
+    expect(
+      el.shadowRoot.querySelectorAll('.bar .start > nav a[aria-current="page"]')
+        .length,
+    ).to.equal(0);
+  });
+});

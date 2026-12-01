@@ -151,6 +151,43 @@ export const HAX_NETWORK = {
  * (class a) is quiet at rest and takes the property's color, and moves, when
  * its host is hovered or focused.
  */
+/**
+ * The property a page at this address belongs to, by its host: the record
+ * whose url has that host (a www. prefix aside), or "" for an address that
+ * is no property's (any other site the bar is shown on, where nothing is
+ * marked as the current one). Deployments are places HAX runs, not
+ * properties, so they never match.
+ * @param {string} hostname e.g. "lab.hax.cloud"
+ * @returns {string} the property's id, or ""
+ */
+export function haxNetworkPropertyAt(hostname) {
+  const host = String(hostname || "")
+    .toLowerCase()
+    .replace(/^www\./, "");
+  if (!host) {
+    return "";
+  }
+  const ids = Object.keys(HAX_NETWORK.properties);
+  for (let i = 0; i < ids.length; i++) {
+    const p = HAX_NETWORK.properties[ids[i]];
+    if (p.deployment) {
+      continue;
+    }
+    let propertyHost = "";
+    try {
+      propertyHost = new URL(p.url).hostname
+        .toLowerCase()
+        .replace(/^www\./, "");
+    } catch {
+      propertyHost = "";
+    }
+    if (propertyHost === host) {
+      return ids[i];
+    }
+  }
+  return "";
+}
+
 export const HAX_NETWORK_GLYPHS = {
   // HAXTheWeb: an H between the brackets of a tag
   web: svg`<path class="m g-l" d="M8 6 3 12l5 6"/><path class="m g-r" d="m16 6 5 6-5 6"/><path class="a g-h" d="M10 9.2v5.6M14 9.2v5.6M10 12h4"/>`,
