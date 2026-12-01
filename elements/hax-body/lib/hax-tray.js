@@ -119,6 +119,9 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
       search: "Search",
       pages: "Pages",
       templates: "Templates",
+      sections: "Sections",
+      noTemplates:
+        "No templates yet. Templates you or your site add will show up here.",
       files: "Files",
       width: "Width",
       content: "Content",
@@ -141,6 +144,8 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
     this.collapsed = true;
     // what the add panel browses: "blocks" or "templates"
     this.addView = "blocks";
+    // how many template groups (Pages, Sections) have templates to show
+    this._templateGroups = 0;
     this.locked = false;
     this.activeSchema = [
       {
@@ -750,6 +755,13 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
            switch draws the line */
         .add-switch.templates {
           border-bottom: 1px solid var(--hax-ui-line);
+        }
+        .templates-empty {
+          margin: 0;
+          padding: var(--hax-ui-gap-md) var(--hax-ui-gap-lg);
+          color: var(--hax-ui-text-muted);
+          font-family: var(--hax-ui-admin-font-family);
+          font-size: var(--hax-ui-admin-font-size);
         }
         .block-add-wrapper {
           --hax-gizmo-browser-sticky-offset: calc(
@@ -1607,6 +1619,9 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
       views.push("files");
     }
     const view = views.includes(this.addView) ? this.addView : "blocks";
+    // Pages and Sections only get their own collapses when both have
+    // templates; one group sits right under the Templates tab
+    const flatTemplates = this._templateGroups < 2;
     const labels = {
       blocks: this.t.blocks,
       templates: this.t.templates,
@@ -1636,6 +1651,7 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
           ? html`<hax-stax-browser
               id="pagesbrowser"
               ?hidden="${hidden || view !== "templates"}"
+              ?flat="${flatTemplates}"
               label="${this.t.pages}"
               template-type="page"
             ></hax-stax-browser>`
@@ -1646,9 +1662,20 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
           ? html`<hax-stax-browser
               id="staxbrowser"
               ?hidden="${hidden || view !== "templates"}"
-              label="${this.t.templates}"
+              ?flat="${flatTemplates}"
+              label="${this.t.sections}"
               template-type="area"
             ></hax-stax-browser>`
+          : ""
+      }
+      ${
+        views.includes("templates") && this._templateGroups === 0
+          ? html`<p
+              class="templates-empty"
+              ?hidden="${hidden || view !== "templates"}"
+            >
+              ${this.t.noTemplates}
+            </p>`
           : ""
       }
       <hax-gizmo-browser
@@ -1686,13 +1713,23 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
     this.shadowRoot
       .querySelector("#gizmobrowser")
       .resetList(toJS(HAXStore.gizmoList));
-    const staxList = toJS(HAXStore.staxList);
+    const staxList = toJS(HAXStore.staxList) || [];
+    let groups = 0;
     if (HAXStore.platformAllows("blockTemplates")) {
-      this.shadowRoot.querySelector("#staxbrowser").staxList = [...staxList];
+      const browser = this.shadowRoot.querySelector("#staxbrowser");
+      browser.staxList = [...staxList];
+      if (browser.filteredStaxList.length > 0) {
+        groups++;
+      }
     }
     if (HAXStore.platformAllows("pageTemplates")) {
-      this.shadowRoot.querySelector("#pagesbrowser").staxList = [...staxList];
+      const browser = this.shadowRoot.querySelector("#pagesbrowser");
+      browser.staxList = [...staxList];
+      if (browser.filteredStaxList.length > 0) {
+        groups++;
+      }
     }
+    this._templateGroups = groups;
   }
   /**
    * Process event for simple content inserts.
@@ -1940,6 +1977,10 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
       addView: {
         type: String,
         attribute: "add-view",
+      },
+      _templateGroups: {
+        type: Number,
+        attribute: false,
       },
       /**
        * heading of toggled section in tray

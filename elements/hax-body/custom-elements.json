@@ -7952,6 +7952,18 @@
               "description": "Type of templates to filter by: 'area', 'page', or 'all'",
               "default": "\"area\"",
               "attribute": "template-type"
+            },
+            {
+              "kind": "field",
+              "name": "flat",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Render the templates without the collapse around them, for when\nthis is the only group of templates in the panel",
+              "default": "false",
+              "attribute": "flat",
+              "reflects": true
             }
           ],
           "attributes": [
@@ -7980,6 +7992,15 @@
               "description": "Type of templates to filter by: 'area', 'page', or 'all'",
               "default": "\"area\"",
               "fieldName": "templateType"
+            },
+            {
+              "name": "flat",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Render the templates without the collapse around them, for when\nthis is the only group of templates in the panel",
+              "default": "false",
+              "fieldName": "flat"
             }
           ],
           "superclass": {
@@ -9199,8 +9220,44 @@
             },
             {
               "kind": "method",
-              "name": "refreshActiveNodeForm",
-              "description": "refresh / rebuild the form based on active item"
+              "name": "registerFieldFeedback",
+              "parameters": [
+                {
+                  "name": "property",
+                  "description": "the element property the field edits",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "provider",
+                  "description": "(value, node) => verdict or null",
+                  "type": {
+                    "text": "Function"
+                  }
+                }
+              ],
+              "description": "Register a live verdict for a Configure field. While the author types in\na field named `property` (alt, media-title...), the tray asks\n`provider(value, node)` and shows what it returns under the field:\n`{ status: \"fix\" | \"check\" | \"ok\", label, text }`, or null for nothing.\nIt may add `toggle: { label, checked, onChange(checked, field) }` for a\nswitch under the verdict (alt text's \"Decorative image\").\nThe application decides the rules (HAXcms uses the same ones as its\nDashboard reports), so editor and reports agree."
+            },
+            {
+              "kind": "method",
+              "name": "fieldFeedback",
+              "parameters": [
+                {
+                  "name": "property"
+                },
+                {
+                  "name": "value"
+                },
+                {
+                  "name": "node"
+                }
+              ],
+              "description": "The verdict for one field's current value on `node`, or null"
+            },
+            {
+              "kind": "method",
+              "name": "refreshActiveNodeForm"
             },
             {
               "kind": "method",
@@ -9535,6 +9592,14 @@
               "description": "Available elements keyed by tagName and with\ntheir haxProperties centrally registered.",
               "default": "{}",
               "attribute": "elementList"
+            },
+            {
+              "kind": "field",
+              "name": "__fieldFeedback",
+              "type": {
+                "text": "object"
+              },
+              "default": "{}"
             },
             {
               "kind": "field",
@@ -14056,7 +14121,7 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ ...this.t, whereUpload: \"Where would you like to upload this\", serverStorageLocationCantHandle: \"Server storage location can't handle\", fileUploadsMustHaveAFileExtension: \"File uploads must have a file extension\", uploads: \"uploads\", dropMediaHereOr: \"Drop media here or\", selectMedia: \"Select media\", upload: \"Upload\", takePhoto: \"Take photo\", recordAudio: \"Record audio\", cancel: \"Cancel\", uploadMedia: \"Upload media\", uploadDisabled: \"Uploading media is disabled for this site\", uploadOfFileFailed: \"Could not upload {name}: {reason}\", uploadFailedReason: \"the server did not accept it\", uploadServerUnreachable: \"the server could not be reached\", imageInfo: \"Image info\", size: \"Size\", dimensions: \"Dimensions\", type: \"Type\", done: \"done\", noFileUuid: \"File reference unavailable; re-upload to enable actions.\", fileOpsUnavailable: \"File operations are not available for this site.\", fileOpFailed: \"File operation failed.\", fileExtensionNotAllowed: \"This field only accepts the following file types:\", fileTypeNotAllowed: \"This field only accepts the following media types:\", transformFailed: \"Post-upload transform failed; the original file was kept.\", imageGalleryCreated: \"Image gallery created successfully!\", updated: \"Updated\", kindImage: \"Image\", editImage: \"Edit image\", crop: \"Crop\", scale: \"Scale\", rotate: \"Rotate\", transform: \"Transform\", compress: \"Compress\", convertJpg: \"Convert to JPG\", sepia: \"Sepia\", blackAndWhite: \"Black and white\", chooseScale: \"Scale this image to\", chooseTransform: \"Transform this image\", chooseCompress: \"Compress this image\", recommendedScale: \"Recommended: {size} or smaller\", scaleTo: \"Scale to {size}\", recommendedCompress: \"Recommended: compress to load faster\", compressLevel: \"Compress ({quality})\", download: \"Download\", useCroppedImage: \"Use cropped image\", cropNote: \"Saves a new file, {name}, and uses it in this block. The original stays in Files.\", savedAs: \"Saved\", savedNote: \"{name}. The original is still in Files.\", cropFailed: \"Unable to save the cropped image.\", timeAgo: \"{time} ago\", justNow: \"Just now\", month: \"month\", months: \"months\", day: \"day\", days: \"days\", hour: \"hour\", hours: \"hours\", minute: \"minute\", minutes: \"minutes\", second: \"second\", seconds: \"seconds\", }",
+              "default": "{ ...this.t, whereUpload: \"Where would you like to upload this\", serverStorageLocationCantHandle: \"Server storage location can't handle\", fileUploadsMustHaveAFileExtension: \"File uploads must have a file extension\", uploads: \"uploads\", dropMediaHereOr: \"Drop media here or choose:\", selectMedia: \"Select media\", upload: \"Upload\", takePhoto: \"Take photo\", recordAudio: \"Record audio\", cancel: \"Cancel\", uploadMedia: \"Upload media\", uploadDisabled: \"Uploading media is disabled for this site\", uploadOfFileFailed: \"Could not upload {name}: {reason}\", uploadFailedReason: \"the server did not accept it\", uploadServerUnreachable: \"the server could not be reached\", imageInfo: \"Image info\", size: \"Size\", dimensions: \"Dimensions\", type: \"Type\", done: \"done\", noFileUuid: \"File reference unavailable; re-upload to enable actions.\", fileOpsUnavailable: \"File operations are not available for this site.\", fileOpFailed: \"File operation failed.\", fileExtensionNotAllowed: \"This field only accepts the following file types:\", fileTypeNotAllowed: \"This field only accepts the following media types:\", transformFailed: \"Post-upload transform failed; the original file was kept.\", imageGalleryCreated: \"Image gallery created successfully!\", updated: \"Updated\", kindImage: \"Image\", editImage: \"Edit image\", crop: \"Crop\", scale: \"Scale\", rotate: \"Rotate\", transform: \"Transform\", compress: \"Compress\", convertJpg: \"Convert to JPG\", sepia: \"Sepia\", blackAndWhite: \"Black and white\", chooseScale: \"Scale this image to\", chooseTransform: \"Transform this image\", chooseCompress: \"Compress this image\", recommendedScale: \"Recommended: {size} or smaller\", scaleTo: \"Scale to {size}\", recommendedCompress: \"Recommended: compress to load faster\", compressLevel: \"Compress ({quality})\", download: \"Download\", useCroppedImage: \"Use cropped image\", cropNote: \"Saves a new file, {name}, and uses it in this block. The original stays in Files.\", savedAs: \"Saved\", savedNote: \"{name}. The original is still in Files.\", cropFailed: \"Unable to save the cropped image.\", timeAgo: \"{time} ago\", justNow: \"Just now\", month: \"month\", months: \"months\", day: \"day\", days: \"days\", hour: \"hour\", hours: \"hours\", minute: \"minute\", minutes: \"minutes\", second: \"second\", seconds: \"seconds\", }",
               "inheritedFrom": {
                 "name": "HaxUploadField",
                 "module": "lib/hax-upload-field.js"
@@ -14251,6 +14316,41 @@
                 }
               ],
               "description": "Once simple-fields builds the Configure form: give its groups\n(Configure, Advanced, Developer) the HAX UI admin chevron, pointing\nright when closed and down when open (the rotation is in the\n#settingsform a11y-collapse styles), and the admin info icon on\neach field's (i) button."
+            },
+            {
+              "kind": "method",
+              "name": "_updateFieldFeedback",
+              "parameters": [
+                {
+                  "name": "onlyField"
+                }
+              ],
+              "description": "Live verdicts under Configure fields (alt text, media titles): what the\napplication registered with HAXStore.registerFieldFeedback, updated as\nthe author types, the way the Dashboard's review rows do\n(haxtheweb/issues#3437)"
+            },
+            {
+              "kind": "method",
+              "name": "_fieldFeedbackToggle",
+              "parameters": [
+                {
+                  "name": "box"
+                },
+                {
+                  "name": "toggle"
+                },
+                {
+                  "name": "field"
+                }
+              ],
+              "description": "A switch under the verdict when the provider offers one, such as\n\"Decorative image\" under alt text: a deliberate, stored answer, so an\nempty alt that someone reviewed stops being flagged. Drawn with\nsimple-fields like every admin field; its events stay inside the box\nso the element's own settings never see them."
+            },
+            {
+              "kind": "method",
+              "name": "_fieldFeedbackInput",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ]
             },
             {
               "kind": "field",
@@ -14562,7 +14662,7 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ structure: \"Structure\", htmlSource: \"HTML Source\", markdownSource: \"Markdown Source\", sourceFormat: \"Source format\", html: \"HTML\", markdown: \"Markdown\", structureTip: \"View Page Structure\", edit: \"Edit\", save: \"Save\", saveAndEdit: \"Save and edit\", move: \"Move\", close: \"Close\", menuAlignment: \"Menu Alignment\", menuLeft: \"Move\", menuRight: \"Move\", menuPosition: \"Menu position\", changeSideVisually: \"Change which side of the screen the menu is affixed to visually.\", expand: \"Expand\", collapse: \"Collapse\", menuSize: \"Menu size\", menuSizeDescription: \"Expand or collapse the menu visually.\", merlin: \"Search\", summonMerlin: \"Open search and commands\", settings: \"Settings\", source: \"Source\", undo: \"Undo\", redo: \"Redo\", media: \"Media\", blocks: \"Blocks\", cancel: \"Cancel\", configure: \"Configure\", advanced: \"Advanced\", developer: \"Developer\", alignment: \"Alignment\", left: \"Left\", center: \"Center\", right: \"Right\", search: \"Search\", pages: \"Pages\", templates: \"Templates\", files: \"Files\", width: \"Width\", content: \"Content\", linkHtmlContentDescription: \"HTML inside this link. Nested elements like images are preserved; edit carefully.\", }"
+              "default": "{ structure: \"Structure\", htmlSource: \"HTML Source\", markdownSource: \"Markdown Source\", sourceFormat: \"Source format\", html: \"HTML\", markdown: \"Markdown\", structureTip: \"View Page Structure\", edit: \"Edit\", save: \"Save\", saveAndEdit: \"Save and edit\", move: \"Move\", close: \"Close\", menuAlignment: \"Menu Alignment\", menuLeft: \"Move\", menuRight: \"Move\", menuPosition: \"Menu position\", changeSideVisually: \"Change which side of the screen the menu is affixed to visually.\", expand: \"Expand\", collapse: \"Collapse\", menuSize: \"Menu size\", menuSizeDescription: \"Expand or collapse the menu visually.\", merlin: \"Search\", summonMerlin: \"Open search and commands\", settings: \"Settings\", source: \"Source\", undo: \"Undo\", redo: \"Redo\", media: \"Media\", blocks: \"Blocks\", cancel: \"Cancel\", configure: \"Configure\", advanced: \"Advanced\", developer: \"Developer\", alignment: \"Alignment\", left: \"Left\", center: \"Center\", right: \"Right\", search: \"Search\", pages: \"Pages\", templates: \"Templates\", sections: \"Sections\", noTemplates: \"No templates yet. Templates you or your site add will show up here.\", files: \"Files\", width: \"Width\", content: \"Content\", linkHtmlContentDescription: \"HTML inside this link. Nested elements like images are preserved; edit carefully.\", }"
             },
             {
               "kind": "field",
@@ -14604,6 +14704,15 @@
               "description": "What the add panel browses: \"blocks\" or \"templates\"",
               "default": "\"blocks\"",
               "attribute": "add-view"
+            },
+            {
+              "kind": "field",
+              "name": "_templateGroups",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
             },
             {
               "kind": "field",
@@ -16082,7 +16191,7 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ ...this.t, whereUpload: \"Where would you like to upload this\", serverStorageLocationCantHandle: \"Server storage location can't handle\", fileUploadsMustHaveAFileExtension: \"File uploads must have a file extension\", uploads: \"uploads\", dropMediaHereOr: \"Drop media here or\", selectMedia: \"Select media\", upload: \"Upload\", takePhoto: \"Take photo\", recordAudio: \"Record audio\", cancel: \"Cancel\", uploadMedia: \"Upload media\", uploadDisabled: \"Uploading media is disabled for this site\", uploadOfFileFailed: \"Could not upload {name}: {reason}\", uploadFailedReason: \"the server did not accept it\", uploadServerUnreachable: \"the server could not be reached\", imageInfo: \"Image info\", size: \"Size\", dimensions: \"Dimensions\", type: \"Type\", done: \"done\", noFileUuid: \"File reference unavailable; re-upload to enable actions.\", fileOpsUnavailable: \"File operations are not available for this site.\", fileOpFailed: \"File operation failed.\", fileExtensionNotAllowed: \"This field only accepts the following file types:\", fileTypeNotAllowed: \"This field only accepts the following media types:\", transformFailed: \"Post-upload transform failed; the original file was kept.\", imageGalleryCreated: \"Image gallery created successfully!\", updated: \"Updated\", kindImage: \"Image\", editImage: \"Edit image\", crop: \"Crop\", scale: \"Scale\", rotate: \"Rotate\", transform: \"Transform\", compress: \"Compress\", convertJpg: \"Convert to JPG\", sepia: \"Sepia\", blackAndWhite: \"Black and white\", chooseScale: \"Scale this image to\", chooseTransform: \"Transform this image\", chooseCompress: \"Compress this image\", recommendedScale: \"Recommended: {size} or smaller\", scaleTo: \"Scale to {size}\", recommendedCompress: \"Recommended: compress to load faster\", compressLevel: \"Compress ({quality})\", download: \"Download\", useCroppedImage: \"Use cropped image\", cropNote: \"Saves a new file, {name}, and uses it in this block. The original stays in Files.\", savedAs: \"Saved\", savedNote: \"{name}. The original is still in Files.\", cropFailed: \"Unable to save the cropped image.\", timeAgo: \"{time} ago\", justNow: \"Just now\", month: \"month\", months: \"months\", day: \"day\", days: \"days\", hour: \"hour\", hours: \"hours\", minute: \"minute\", minutes: \"minutes\", second: \"second\", seconds: \"seconds\", }"
+              "default": "{ ...this.t, whereUpload: \"Where would you like to upload this\", serverStorageLocationCantHandle: \"Server storage location can't handle\", fileUploadsMustHaveAFileExtension: \"File uploads must have a file extension\", uploads: \"uploads\", dropMediaHereOr: \"Drop media here or choose:\", selectMedia: \"Select media\", upload: \"Upload\", takePhoto: \"Take photo\", recordAudio: \"Record audio\", cancel: \"Cancel\", uploadMedia: \"Upload media\", uploadDisabled: \"Uploading media is disabled for this site\", uploadOfFileFailed: \"Could not upload {name}: {reason}\", uploadFailedReason: \"the server did not accept it\", uploadServerUnreachable: \"the server could not be reached\", imageInfo: \"Image info\", size: \"Size\", dimensions: \"Dimensions\", type: \"Type\", done: \"done\", noFileUuid: \"File reference unavailable; re-upload to enable actions.\", fileOpsUnavailable: \"File operations are not available for this site.\", fileOpFailed: \"File operation failed.\", fileExtensionNotAllowed: \"This field only accepts the following file types:\", fileTypeNotAllowed: \"This field only accepts the following media types:\", transformFailed: \"Post-upload transform failed; the original file was kept.\", imageGalleryCreated: \"Image gallery created successfully!\", updated: \"Updated\", kindImage: \"Image\", editImage: \"Edit image\", crop: \"Crop\", scale: \"Scale\", rotate: \"Rotate\", transform: \"Transform\", compress: \"Compress\", convertJpg: \"Convert to JPG\", sepia: \"Sepia\", blackAndWhite: \"Black and white\", chooseScale: \"Scale this image to\", chooseTransform: \"Transform this image\", chooseCompress: \"Compress this image\", recommendedScale: \"Recommended: {size} or smaller\", scaleTo: \"Scale to {size}\", recommendedCompress: \"Recommended: compress to load faster\", compressLevel: \"Compress ({quality})\", download: \"Download\", useCroppedImage: \"Use cropped image\", cropNote: \"Saves a new file, {name}, and uses it in this block. The original stays in Files.\", savedAs: \"Saved\", savedNote: \"{name}. The original is still in Files.\", cropFailed: \"Unable to save the cropped image.\", timeAgo: \"{time} ago\", justNow: \"Just now\", month: \"month\", months: \"months\", day: \"day\", days: \"days\", hour: \"hour\", hours: \"hours\", minute: \"minute\", minutes: \"minutes\", second: \"second\", seconds: \"seconds\", }"
             },
             {
               "kind": "field",

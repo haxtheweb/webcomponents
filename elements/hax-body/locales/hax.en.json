@@ -405,5 +405,7 @@
   "splitImageGallery": "Split into images",
   "imagesOnly": "Images only",
   "galleriesOnly": "Galleries only",
-  "inAGallery": "In a gallery"
+  "inAGallery": "In a gallery",
+  "sections": "Sections",
+  "noTemplates": "No templates yet. Templates you or your site add will show up here."
 }
