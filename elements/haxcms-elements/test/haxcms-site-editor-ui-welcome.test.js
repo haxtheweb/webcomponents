@@ -120,11 +120,44 @@ describe("haxcms-site-editor-ui welcome", () => {
       await element.updateComplete;
       const button = element.shadowRoot.querySelector("#auditbutton");
       expect(button.dataset.status).to.equal("fix");
-      // state is never color alone: the count and the label say it too
-      expect(button.textContent.trim()).to.equal("2");
+      // state is never color alone: the badge shape, the count and the
+      // label say it too (DDD indicator contract)
+      const status = button.querySelector(".audit-status .ddd-indicator");
+      expect(status.dataset.shape).to.equal("alert");
+      expect(status.dataset.tone).to.equal("error");
+      expect(button.hasAttribute("data-has-count")).to.equal(true);
+      expect(
+        button.querySelector(".audit-count text").textContent.trim(),
+      ).to.equal("2");
       expect(button.getAttribute("aria-label")).to.equal(
         "Page check: 2 to fix, 0 to check",
       );
+    });
+
+    it("beats once when the page gets worse, and not when it gets better", async () => {
+      await element._auditSaved("<h2>Fine</h2><p>Text</p>");
+      await element._auditSaved('<h2>One</h2><img src="files/a.png">');
+      await element.updateComplete;
+      const badge = () =>
+        element.shadowRoot.querySelector(
+          "#auditbutton .audit-status .ddd-indicator",
+        );
+      expect(badge().classList.contains("ddd-motion-beat")).to.equal(true);
+      element.__auditBeat = false;
+      await element._auditSaved("<h2>Fine</h2><p>Text</p>");
+      await element.updateComplete;
+      expect(element.__auditBeat).to.equal(false);
+      expect(badge().dataset.shape).to.equal("check");
+    });
+
+    it("shows a working badge while the rules load", async () => {
+      element.auditStatus = "checking";
+      await element.updateComplete;
+      const button = element.shadowRoot.querySelector("#auditbutton");
+      expect(
+        button.querySelector(".audit-status .ddd-indicator").dataset.shape,
+      ).to.equal("arc");
+      expect(button.getAttribute("aria-label")).to.contain("checking");
     });
 
     it("is green with no findings", async () => {

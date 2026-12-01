@@ -32,6 +32,11 @@ import "./ui/hax-confirm-dialog.js";
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
 import { HaxUiAdminIcons } from "@haxtheweb/d-d-d/lib/HaxUiAdminIcons.js";
 import {
+  DDDIndicatorStyles,
+  renderDDDIndicator,
+} from "@haxtheweb/d-d-d/lib/DDDIndicator.js";
+import { DDDMotionIconStyles } from "@haxtheweb/d-d-d/lib/DDDMotion.js";
+import {
   HaxUiAdminTokens,
   HaxUiDarkChromeDeclarations,
   HAX_UI_DARK_CHROME,
@@ -173,6 +178,8 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     return [
       super.styles,
       ...HaxUiAdminTokens,
+      ...DDDIndicatorStyles,
+      DDDMotionIconStyles,
       css`
         :host *:not(:defined) {
           display: none;
@@ -409,6 +416,9 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
           /* Coaly gray in both schemes so the bar stands apart from light
              pages and from Potential midnight, the usual dark page ground */
           --bg-color: var(--ddd-theme-default-coalyGray);
+          /* indicator badges on the bar cut out of their icons in its
+             colour (DDDIndicator.js) */
+          --ddd-indicator-ring: var(--ddd-theme-default-coalyGray);
           /* the bar and everything in it (menus, Merlin, the edit tools) is
              HAX UI dark whatever theme the page or the HAX UI uses, so
              nothing on it flips between light and dark */
@@ -789,48 +799,75 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
           border-bottom: var(--hax-ui-focus-width) solid
             var(--hax-ui-accent-strong);
         }
-        /* page check chip: icon and count carry the state, the color
-           backs it up (never color alone) */
+        /* page check: the page icon with a DDD indicator in its top
+           right corner (approved mockup, haxtheweb/issues#3437). The
+           status shows by default; hover, keyboard focus and the open
+           menu show the count instead. */
         .audit-button {
+          position: relative;
           display: inline-flex;
           align-items: center;
-          gap: var(--hax-ui-gap, 4px);
+          justify-content: center;
+          width: var(--ddd-control-height-sm, 40px);
           height: var(--ddd-control-height-sm, 40px);
-          min-width: var(--ddd-control-height-sm, 40px);
           margin: 0;
-          padding: 0 var(--hax-ui-gap-md, 8px);
-          border: 1px solid currentColor;
-          border-radius: var(--hax-ui-radius-pill, 999px);
-          font-family: var(--hax-ui-admin-font-family);
-          font-size: var(--hax-ui-admin-font-size);
-          font-weight: var(--ddd-font-weight-bold, 700);
+          padding: 0;
+          border: none;
+          border-radius: var(--hax-ui-radius-lg);
           background: transparent;
+          color: var(--hax-ui-on-titlebar);
           cursor: pointer;
           transition: background-color var(--hax-ui-duration)
             var(--hax-ui-easing);
-          --simple-icon-width: var(--hax-ui-icon, 18px);
-          --simple-icon-height: var(--hax-ui-icon, 18px);
+          --simple-icon-width: 24px;
+          --simple-icon-height: 24px;
         }
-        /* tone on the bar itself (no tinted fill): the count keeps 4.5:1 */
-        .audit-button[data-status="fix"] {
-          color: var(--hax-ui-danger);
+        .audit-button:hover {
+          background-color: var(--hax-ui-hover);
         }
-        .audit-button[data-status="check"] {
-          color: var(--hax-ui-warning);
-        }
-        .audit-button[data-status="ok"] {
-          color: var(--hax-ui-success);
-        }
-        .audit-button:hover,
         .audit-button[aria-expanded="true"] {
-          box-shadow: inset 0 0 0 1px currentColor;
-        }
-        .audit-button:active {
-          transform: translateY(1px);
+          background-color: color-mix(
+            in srgb,
+            var(--hax-ui-on-titlebar) 16%,
+            transparent
+          );
         }
         .audit-button:focus-visible {
           outline: var(--hax-ui-focus-width) solid var(--hax-ui-focus);
           outline-offset: 2px;
+        }
+        /* one dark line under the icon: the counts in words */
+        #auditmenu simple-tooltip {
+          --simple-tooltip-background: var(
+            --ddd-theme-default-potentialMidnight
+          );
+          --simple-tooltip-text-color: var(--ddd-theme-default-white);
+          --simple-tooltip-opacity: 1;
+          --simple-tooltip-font-size: var(--hax-ui-admin-font-size-xs);
+          --simple-tooltip-padding: var(--hax-ui-gap, 4px)
+            var(--hax-ui-gap-md, 8px);
+          --simple-tooltip-border-radius: var(--hax-ui-radius);
+          --simple-tooltip-width: max-content;
+          font-family: var(--hax-ui-admin-font-family);
+          white-space: nowrap;
+          /* an edge so it holds on a dark page as well as a light one */
+          outline: 1px solid var(--hax-ui-line-strong);
+          border-radius: var(--hax-ui-radius);
+        }
+        .audit-button .audit-count {
+          display: none;
+        }
+        .audit-button:is(:hover, :focus-visible, [aria-expanded="true"])
+          .audit-count {
+          display: inline-block;
+        }
+        .audit-button[data-has-count]:is(
+            :hover,
+            :focus-visible,
+            [aria-expanded="true"]
+          )
+          .audit-status {
+          display: none;
         }
         .audit-summary {
           padding: var(--hax-ui-gap-md, 8px) var(--hax-ui-gap-lg, 12px);
@@ -2500,6 +2537,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       auditSummaryCheck: "{check} to check",
       auditSummaryOk: "No known issues on this page",
       auditButtonLabel: "Page check: {summary}",
+      auditChecking: "checking this page",
       auditOpenReport: "Open the Accessibility report",
       auditHeadingH1: "Extra h1: the page title is already the h1",
       auditHeadingSkip: "Heading skips a level ({from} to {to})",
@@ -9924,10 +9962,18 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
    * clear. While editing it follows every change.
    */
   async _auditSaved(content) {
+    if (!this.auditStatus) {
+      // first check of this page: the badge says it is working on it
+      this.auditStatus = "checking";
+    }
     let rules = null;
     try {
       rules = await loadAuditRules();
     } catch {
+      // no rules, no verdict: never leave it saying it is checking
+      if (this.auditStatus === "checking") {
+        this.auditStatus = "";
+      }
       return;
     }
     if (this.editMode) {
@@ -9953,8 +9999,20 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     }
   }
   _applyAudit(result) {
+    const rank = { fix: 2, check: 1 };
+    const before = rank[this.auditStatus] || 0;
     this.auditFindings = result.findings;
     this.auditStatus = result.status;
+    // worse than before: the badge beats once (DDD motion beat; nothing
+    // moves with reduced motion). Better is quiet.
+    if ((rank[result.status] || 0) > before) {
+      this.__auditBeat = true;
+      clearTimeout(this.__auditBeatTimer);
+      this.__auditBeatTimer = setTimeout(() => {
+        this.__auditBeat = false;
+        this.requestUpdate();
+      }, 1000);
+    }
   }
   /**
    * Edit mode on: check the page as it changes, and give the Configure
@@ -10160,14 +10218,16 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       return ``;
     }
     const status = this.auditStatus;
-    const icon =
-      status === "fix"
-        ? "icons:error"
-        : status === "check"
-          ? "icons:warning"
-          : "icons:check-circle";
     const count = this.auditFindings.length;
-    const summary = this._auditSummary();
+    const summary =
+      status === "checking" ? this.t.auditChecking : this._auditSummary();
+    const label = this.t.auditButtonLabel.replace("{summary}", () => summary);
+    // the badge: a DDD indicator, so it reads like every other status in HAX
+    const badge =
+      status === "checking"
+        ? { state: "working", tone: "neutral", corner: "top" }
+        : { state: status === "ok" ? "clear" : status };
+    const tone = status === "fix" ? "error" : "warning";
     return html`<app-hax-user-menu
       id="auditmenu"
       part="audit-menu"
@@ -10183,18 +10243,37 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
         id="auditbutton"
         class="audit-button"
         data-status="${status}"
+        ?data-has-count="${count > 0}"
         aria-haspopup="true"
         aria-expanded="${this.auditMenuOpen ? "true" : "false"}"
-        aria-label="${this.t.auditButtonLabel.replace(
-          "{summary}",
-          () => summary,
-        )}"
-        title="${this.t.auditButtonLabel.replace("{summary}", () => summary)}"
+        aria-label="${label}"
         @click="${this._toggleAuditMenu}"
       >
-        <simple-icon-lite icon="${icon}" aria-hidden="true"></simple-icon-lite>
-        ${count ? html`<span class="audit-count">${count}</span>` : ``}
+        <simple-icon-lite
+          icon="hax:admin-page"
+          aria-hidden="true"
+        ></simple-icon-lite>
+        <span class="audit-status"
+          >${renderDDDIndicator({
+            ...badge,
+            part: this.__auditBeat ? "ddd-motion-beat ddd-motion-play" : "",
+          })}</span
+        >
+        ${
+          count > 0
+            ? html`<span class="audit-count"
+                >${renderDDDIndicator({ state: "count", tone, count })}</span
+              >`
+            : ``
+        }
       </button>
+      <simple-tooltip
+        for="auditbutton"
+        slot="menuButton"
+        position="bottom"
+        ?hidden="${this.auditMenuOpen}"
+        >${summary}</simple-tooltip
+      >
       <div slot="pre-menu" class="audit-summary" data-status="${status}">
         ${summary}
       </div>

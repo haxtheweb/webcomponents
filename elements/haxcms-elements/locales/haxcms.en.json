@@ -256,6 +256,7 @@
   "auditSummaryCheck": "{check} to check",
   "auditSummaryOk": "No known issues on this page",
   "auditButtonLabel": "Page check: {summary}",
+  "auditChecking": "checking this page",
   "auditOpenReport": "Open the Accessibility report",
   "auditHeadingH1": "Extra h1: the page title is already the h1",
   "auditHeadingSkip": "Heading skips a level ({from} to {to})",
