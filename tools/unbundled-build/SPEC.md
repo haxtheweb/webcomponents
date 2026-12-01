@@ -199,6 +199,13 @@ maintainer decided otherwise on 2026-11-30:
   into a path relative to the working folder; nothing on master does this.
   The resolver does not look in `~/.node_modules` or `~/.node_libraries`,
   which `resolve` searched last.
+- **`hax-unbundled-build minify` does not keep function or class names.**
+  `scripts/terser-build.mjs` used terser's `keep_fnames` and did not mangle
+  top-level names; esbuild shortens both. esbuild's `keepNames` would put the
+  names back with a helper call per function at runtime, which on the demo
+  site cost 3.5% gzipped JS and about 7% JS heap, so it is left off. Code
+  that needs a class's name reads its static `tag`, not `constructor.name`
+  (haxcms-goggles' "Built on" row does this).
 
 ## Warnings on master
 

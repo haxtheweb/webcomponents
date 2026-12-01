@@ -138,24 +138,22 @@ describe("minifyDir", () => {
       fs.readFileSync(path.join(dir, "a.js"), "utf8"),
       /first|second/,
     );
-    // (the identifier is renamed; keepNames keeps the function's .name as data)
     const mod = fs.readFileSync(path.join(dir, "mod.js"), "utf8");
-    assert.doesNotMatch(mod, /\binternalHelper\s*=/);
-    assert.match(mod, /"internalHelper"/);
+    assert.doesNotMatch(mod, /internalHelper/);
   });
 
-  it("keeps function and class names", async () => {
+  it("shortens function and class names but keeps export names", async () => {
     const src = [
       "export function namedOuter() {",
       "  function innerHelper() { return 1; }",
       "  class InnerThing {}",
-      "  return [innerHelper.name, InnerThing.name];",
+      "  return [innerHelper(), new InnerThing() instanceof InnerThing];",
       "}",
     ].join("\n");
     const out = await minifySource(src, "k.js", TARGET);
+    assert.doesNotMatch(out, /innerHelper|InnerThing|__name/);
     const mod = await import(`data:text/javascript,${encodeURIComponent(out)}`);
-    assert.deepEqual(mod.namedOuter(), ["innerHelper", "InnerThing"]);
-    assert.equal(mod.namedOuter.name, "namedOuter");
+    assert.deepEqual(mod.namedOuter(), [1, true]);
   });
 
   it("writes import specifiers back exactly", async () => {

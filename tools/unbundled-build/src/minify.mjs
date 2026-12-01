@@ -9,8 +9,10 @@
  *
  * - each file is minified on its own, so nothing is merged or renamed and
  *   import specifiers are written back exactly as they were;
- * - function (and class) names keep their `.name` (esbuild keepNames, as
- *   terser's keep_fnames did);
+ * - local function and class names are shortened like any other name
+ *   (terser's keep_fnames is not carried over: esbuild's keepNames puts each
+ *   name back with a helper call at runtime, which cost about 3% gzipped
+ *   size and 7% JS heap on the demo site, haxtheweb/issues#994);
  * - a classic script is minified as a script, so its top-level names, which
  *   are globals, are kept. A file is a module when it has an import or export
  *   statement or uses import.meta; .mjs is always a module;
@@ -48,7 +50,6 @@ export function baseOptions(target) {
     loader: "js",
     target,
     minify: true,
-    keepNames: true,
     charset: "utf8",
     legalComments: "inline",
     logLevel: "silent",
