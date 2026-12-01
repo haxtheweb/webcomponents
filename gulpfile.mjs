@@ -299,11 +299,11 @@ gulp.task(
     execSync('node scripts/check-ecosystem-version.mjs', { stdio: 'inherit' });
   }
 );
-// JS minification of the build is scripts/terser-build.mjs (`yarn run terser`):
-// the same terser options the gulp task here used, on every core, with results
-// remembered between builds. It skips monaco-editor, h5p-standalone
-// and the vendored mermaid bundle, which the vendor-copy tasks below copy in
-// as they are.
+// JS minification of the build is `hax-unbundled-build minify build/es6`
+// (tools/unbundled-build), on every core, with results remembered between
+// builds. It skips the paths in unbundled-build.config.json minify.exclude
+// (monaco-editor, h5p-standalone, mathjax and the vendored mermaid bundle),
+// which the vendor-copy tasks below copy in as they are.
 // monaco-editor/min is Monaco's own minified build: workers and editor chunks
 // that code-editor loads by path at runtime. Parsing and re-minifying 18MB of
 // already minified code was the slowest part of a build and made the largest
@@ -317,7 +317,8 @@ gulp.task("vendor-copy-monaco", () => {
 });
 // h5p-element loads the h5p-standalone player at runtime from
 // node_modules/h5p-standalone/dist (scripts, styles, fonts and images). No
-// module imports it, so the polymer build never saw it; copy the dist as shipped.
+// module imports it, so the build's import graph never reaches it; copy the
+// dist as shipped.
 gulp.task("vendor-copy-h5p", () => {
   return gulp.src([
     './node_modules/h5p-standalone/dist/**',
@@ -326,13 +327,10 @@ gulp.task("vendor-copy-h5p", () => {
 });
 // @haxtheweb/la-tex/lib/latex2html5.js is a pre-transpiled browserify UMD
 // bundle loaded as a classic script via es-global-bridge (no ESM
-// imports/import.meta), so polymer-build's Babel pass has nothing useful to
-// do to it. Worse, jsTransform's replaceTemplateObjectNames() mints a fresh
-// UUID v1 onto every `_templateObject` identifier on each run, so the
-// committed bytes change every ubiquity build even though nothing meaningful
-// changed. Copy it verbatim from node_modules and let the terser step
-// minify it (terser is deterministic), which keeps the file byte-stable
-// build-to-build while staying ~529KB instead of the 1.59MB raw source.
+// imports/import.meta). Copy it verbatim from node_modules and let the
+// minify step shrink it as a classic script (deterministic, so the file is
+// byte-stable build to build). polymer build used to rewrite it with a fresh
+// UUID per run, which is why this copy exists.
 gulp.task("vendor-copy-latex2html5", () => {
   return gulp.src([
     './node_modules/@haxtheweb/la-tex/lib/latex2html5.js',
@@ -340,7 +338,8 @@ gulp.task("vendor-copy-latex2html5", () => {
 });
 // MathJax 4 (Apache-2.0) is a runtime dependency of @haxtheweb/lrn-math and
 // is shared with la-tex through lrn-math/lib/mathjax-loader.js, which loads
-// it by path (no module imports it, so the polymer build never sees it).
+// it by path (no module imports it, so the build's import graph never
+// reaches it).
 // Copy what it loads at runtime, as the MathJax team ships it: the TeX to
 // SVG component, the TeX extensions, accessibility (speech) and menu code
 // it loads on demand, and the SVG data of its font and the font
@@ -363,10 +362,9 @@ gulp.task("vendor-copy-mathjax", () => {
 });
 // @haxtheweb/mermaid-diagram/lib/mermaid/mermaid.min.js is the unmodified,
 // already-minified mermaid dist bundle (see its README for version and
-// sha256). It uses class static blocks, which polymer-build's babylon parser
-// rejects ("js-transform: Unable to optimize"), and it is loaded as a classic
-// script through es-global-bridge, so there is nothing for Babel or terser to
-// do. Copy it verbatim so the shipped file matches the recorded hash.
+// sha256), loaded as a classic script through es-global-bridge and left out
+// of the minify step. Copy it verbatim so the shipped file matches the
+// recorded hash.
 gulp.task("vendor-copy-mermaid", () => {
   return gulp.src([
     './node_modules/@haxtheweb/mermaid-diagram/lib/mermaid/mermaid.min.js',

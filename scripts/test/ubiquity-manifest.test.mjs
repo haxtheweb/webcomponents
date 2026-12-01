@@ -39,7 +39,7 @@ function git(root, ...args) {
 function fixture() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "ubiquity-manifest-"));
   put(root, ".version", "1.2.3\n");
-  put(root, "polymer.json", "{}\n");
+  put(root, "unbundled-build.config.json", "{}\n");
   put(root, "gulpfile.mjs", "// gulp\n");
   put(root, "dist/build.js", "import './x.js'\n");
   put(
@@ -62,7 +62,6 @@ function fixture() {
     '# yarn lockfile v1\n\n"lit@^3.0.0", lit@^3.0.1:\n  version "3.0.0"\n  resolved "x"\n\n"@a/b@^1.0.0":\n  version "1.0.0"\n',
   );
   const build = path.join(root, "build");
-  put(build, "polymer.json", '{"built":true}\n');
   put(build, "es6/dist/build.js", "import './x.js'\n");
   put(
     build,

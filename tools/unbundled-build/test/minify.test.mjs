@@ -2,8 +2,9 @@
  * Copyright 2026 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
  *
- * `minify`: the behaviors scripts/test/terser-build.test.mjs held the terser
- * step to, for the esbuild minifier that replaces it.
+ * `minify`: the behaviors the terser step's tests
+ * (scripts/test/terser-build.test.mjs, removed) held it to, for the esbuild
+ * minifier that replaced it.
  */
 import assert from "node:assert/strict";
 import fs from "node:fs";

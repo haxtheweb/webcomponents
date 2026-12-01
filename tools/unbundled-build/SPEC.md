@@ -13,8 +13,10 @@ Tools that produced the evidence, all in `harness/`:
 - `run-chain.mjs` runs a clone's `ubiquity` script step by step, timing each
   step and copying `build/es6` aside after the builder and after the JS
   minify step. It runs only in a throwaway clone.
-- `old-build.mjs` runs polymer-build through its API into any folder. On the
-  real repo its `es6/` output matches `polymer build`'s, all 6,689 files.
+- `old-build.mjs` (removed with polymer in the switch-over PR) ran
+  polymer-build through its API into any folder. On the real repo its `es6/`
+  output matched `polymer build`'s, all 6,689 files. The fixture record it
+  made, `test/fixture/old-build.expected.json`, stays as a frozen record.
 - `compare.mjs` compares two build folders: file set, non-JS by hash, JS by
   AST, import specifiers as exact strings.
 - `spec-diff.mjs` diffs a build against its source tree.
@@ -23,7 +25,8 @@ Tools that produced the evidence, all in `harness/`:
 
 ## Inputs
 
-`polymer.json`: entrypoint `dist/build.html`, `extraDependencies` (82
+`polymer.json` (now replaced by `unbundled-build.config.json`, same
+entrypoint and globs): entrypoint `dist/build.html`, `extraDependencies` (82
 globs, 25 of them negations), one build `es6` with `bundle: false`,
 `js/css/html.minify: false`, `moduleResolution: node`, `npm: true`.
 

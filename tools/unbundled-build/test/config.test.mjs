@@ -56,13 +56,10 @@ describe("normalizeConfig", () => {
 });
 
 describe("the repo config", () => {
-  it("lists the same globs as polymer.json, with the release floor", () => {
+  it("builds dist/build.html with the release floor", () => {
     const config = loadConfig(repoRoot);
-    const polymer = JSON.parse(
-      fs.readFileSync(path.join(repoRoot, "polymer.json"), "utf8"),
-    );
-    assert.deepEqual(config.extraDependencies, polymer.extraDependencies);
-    assert.deepEqual(config.entrypoints, [polymer.entrypoint]);
+    assert.deepEqual(config.entrypoints, ["dist/build.html"]);
+    assert.ok(config.extraDependencies.length > 0);
     assert.deepEqual(config.target, [
       "chrome126",
       "edge126",
