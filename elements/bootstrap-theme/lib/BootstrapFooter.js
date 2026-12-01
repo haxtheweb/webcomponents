@@ -2,7 +2,7 @@
  * Copyright 2021 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
  */
-import { LitElement, html, css } from "lit";
+import { LitElement, html, css, isServer } from "lit";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
@@ -234,6 +234,13 @@ class BootstrapFooter extends I18NMixin(LitElement) {
 
   render() {
     return html`
+      ${
+        isServer
+          ? // a server render (haxtheweb/issues#3431) has no adopted
+            // stylesheet: the page links Bootstrap's styles instead
+            html`<link rel="stylesheet" href="${this._bootstrapPath}" />`
+          : ""
+      }
       <nav
         class="container"
         role="navigation"

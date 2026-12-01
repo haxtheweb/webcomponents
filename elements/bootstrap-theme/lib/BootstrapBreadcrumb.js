@@ -3,7 +3,7 @@
  * Copyright 2021 collinkleest
  * @license Apache-2.0, see LICENSE for full text.
  */
-import { LitElement, html, css, nothing } from "lit";
+import { LitElement, html, css, nothing, isServer } from "lit";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
@@ -242,6 +242,13 @@ class BootstrapBreadcrumb extends I18NMixin(LitElement) {
 
   render() {
     return html`
+      ${
+        isServer
+          ? // a server render (haxtheweb/issues#3431) has no adopted
+            // stylesheet: the page links Bootstrap's styles instead
+            html`<link rel="stylesheet" href="${this._bootstrapPath}" />`
+          : ""
+      }
       <div class="container p-0 mb-3">
         <nav aria-label="${this.t.breadcrumbNavigation}">
           <ol class="breadcrumb m-auto">

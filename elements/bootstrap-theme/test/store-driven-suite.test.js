@@ -2,7 +2,10 @@ import { fixture, expect, html } from "@open-wc/testing";
 import { LitElement, html as litHtml } from "lit";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import { DesignSystemManager } from "@haxtheweb/d-d-d/lib/DesignSystemManager.js";
-import { adoptBootstrapStylesheet } from "../lib/BootstrapStylesheetManager.js";
+import {
+  adoptBootstrapStylesheet,
+  prefetchBootstrapStylesheet,
+} from "../lib/BootstrapStylesheetManager.js";
 import { registerBootstrapStyleGuideAuthoring } from "../lib/BootstrapStyleGuideAuthoring.js";
 import { BootstrapUserStylesMenuMixin } from "../lib/BootstrapUserStylesMenuMixin.js";
 import "../bootstrap-theme.js";
@@ -768,6 +771,25 @@ describe("BootstrapStylesheetManager", () => {
     // re-adopting on the same host does not duplicate the sheet
     adoptBootstrapStylesheet(hostA, "/shared-sheet.css");
     expect(hostA.shadowRoot.adoptedStyleSheets.length).to.equal(1);
+  });
+
+  it("a prefetched sheet is adopted in the same call, with one fetch", async () => {
+    let calls = 0;
+    globalThis.fetch = () => {
+      calls++;
+      return Promise.resolve({
+        ok: true,
+        text: () => Promise.resolve("b { color: blue }"),
+      });
+    };
+    const sheet = await prefetchBootstrapStylesheet("/prefetched.css");
+    expect(sheet).to.not.equal(null);
+    const host = makeHost();
+    adoptBootstrapStylesheet(host, "/prefetched.css");
+    // no wait: it was ready
+    expect(host.shadowRoot.adoptedStyleSheets[0] === sheet).to.equal(true);
+    expect(calls).to.equal(1);
+    expect(await prefetchBootstrapStylesheet("")).to.equal(null);
   });
 
   it("treats a throwing fetch as a failure and uses the link fallback", async () => {

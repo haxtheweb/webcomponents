@@ -3,7 +3,7 @@
  * Copyright 2021 collinkleest
  * @license Apache-2.0, see LICENSE for full text.
  */
-import { html, css } from "lit";
+import { html, css, isServer } from "lit";
 import { HAXCMSLitElementTheme } from "@haxtheweb/haxcms-elements/lib/core/HAXCMSLitElementTheme.js";
 import { HAXCMSMobileMenuMixin } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSMobileMenu.js";
 import { BootstrapUserStylesMenuMixin } from "@haxtheweb/bootstrap-theme/lib/BootstrapUserStylesMenuMixin.js";
@@ -16,7 +16,10 @@ import {
   registerBootstrapDesignSystem,
   activateBootstrapDesignSystem,
 } from "@haxtheweb/bootstrap-theme/lib/BootstrapDesignSystem.js";
-import { adoptBootstrapStylesheet } from "@haxtheweb/bootstrap-theme/lib/BootstrapStylesheetManager.js";
+import {
+  adoptBootstrapStylesheet,
+  prefetchBootstrapStylesheet,
+} from "@haxtheweb/bootstrap-theme/lib/BootstrapStylesheetManager.js";
 import "@haxtheweb/map-menu/map-menu.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
@@ -686,6 +689,10 @@ class BootstrapTheme extends HAXCMSThemeParts(
       "bootstrap",
       "dist/css/bootstrap.min.css",
     );
+    // fetched now, so the first render can adopt it at once
+    this.__bootstrapSheet = isServer
+      ? Promise.resolve(null)
+      : prefetchBootstrapStylesheet(this._bootstrapPath);
     this._themeElements = [];
     if (
       typeof this.colorTheme === typeof undefined ||
@@ -729,6 +736,13 @@ class BootstrapTheme extends HAXCMSThemeParts(
 
   render() {
     return html`
+      ${
+        isServer
+          ? // a server render (haxtheweb/issues#3431) has no adopted
+            // stylesheet: the page links Bootstrap's styles instead
+            html`<link rel="stylesheet" href="${this._bootstrapPath}" />`
+          : ""
+      }
       <div class="site ">
         <a class="skip-link" href="#contentcontainer"
           >${this.t.skipToContent}</a
@@ -877,6 +891,15 @@ class BootstrapTheme extends HAXCMSThemeParts(
     // Bootstrap's component CSS styles the chrome in this shadow root only;
     // page content is styled by DDD through the bridge, as in any theme
     adoptBootstrapStylesheet(this, this._bootstrapPath);
+  }
+
+  /**
+   * A theme the server drew draws itself once Bootstrap's stylesheet is
+   * ready too, so its first render has Bootstrap's styles at once
+   * (haxtheweb/issues#3431)
+   */
+  serverTakeoverReady() {
+    return this.__bootstrapSheet;
   }
 
   _resolveVendorAssetPath(packageName, packagePath) {
