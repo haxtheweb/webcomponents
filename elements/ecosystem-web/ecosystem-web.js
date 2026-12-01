@@ -245,6 +245,10 @@ export class EcosystemWeb extends DDDSuper(I18NMixin(LitElement)) {
       aboutLayer: "What this layer shows",
       siteMenu: "Site menu",
       search: "Search",
+      webs: "Webs",
+      websLabel: "Jump to a web",
+      websFromHere: "Opens from here",
+      websAll: "All webs",
       searchLabel: "Search the web",
       searchPlaceholder: "Search people, parts, verbs",
       searchMatches: "matches",
@@ -376,9 +380,10 @@ export class EcosystemWeb extends DDDSuper(I18NMixin(LitElement)) {
       /** Only the drawing: no header, tours, details or step bar (a figure on a page) */
       compact: { type: Boolean, reflect: true },
       /**
-       * The site around the web already has search (the network bar), a
-       * text view (its Content view) and a breadcrumb: the web leaves out
-       * its own Search, List view and breadcrumb, so each has one way in.
+       * The site around the web already has a text view (its Content view)
+       * and a breadcrumb: the web leaves out its own List view and
+       * breadcrumb, so each has one way in. Search and the Webs menu stay:
+       * they find tiles and webs inside the drawing itself.
        */
       siteNav: { type: Boolean, reflect: true, attribute: "site-nav" },
       /** the site's menu (slot "menu") is open, under site-nav */
@@ -1096,6 +1101,64 @@ export class EcosystemWeb extends DDDSuper(I18NMixin(LitElement)) {
         }
         .panel .strip {
           border-bottom: 0;
+        }
+        /* the Webs menu: sub-webs first, then every web as a tree */
+        .webs.panel {
+          display: grid;
+          gap: var(--ddd-spacing-3);
+          padding: var(--ddd-spacing-3);
+        }
+        .websec h3 {
+          margin: 0 0 var(--ddd-spacing-1);
+          font-family: var(--ddd-font-navigation);
+          font-size: var(--ddd-font-size-4xs);
+          font-weight: var(--ddd-font-weight-bold);
+          color: var(--muted);
+        }
+        .webjumps {
+          list-style: none;
+          margin: 0;
+          padding: 0;
+          display: flex;
+          flex-direction: row;
+          flex-wrap: wrap;
+          gap: var(--ddd-spacing-1);
+        }
+        .webjumps li {
+          margin: 0;
+          padding: 0;
+        }
+        .webjumps.tree {
+          display: block;
+          columns: 16rem auto;
+          column-gap: var(--ddd-spacing-4);
+        }
+        .webjumps.tree li {
+          break-inside: avoid;
+          padding-inline-start: calc(var(--depth, 0) * var(--ddd-spacing-4));
+        }
+        button.webjump {
+          font-family: var(--ddd-font-navigation);
+          font-size: var(--ddd-font-size-4xs);
+          min-height: var(--ddd-spacing-8);
+          padding: var(--ddd-spacing-1) var(--ddd-spacing-2);
+          border: var(--ddd-border-xs);
+          border-color: transparent;
+          border-radius: var(--ddd-radius-xs);
+          background: transparent;
+          color: var(--fg);
+          text-align: start;
+          cursor: pointer;
+        }
+        .webjumps:not(.tree) button.webjump {
+          border-color: var(--line);
+        }
+        button.webjump:hover {
+          border-color: var(--accent);
+        }
+        button.webjump[aria-current="page"] {
+          font-weight: var(--ddd-font-weight-bold);
+          border-color: var(--accent);
         }
         /* the layer shown, on the drawing */
         .layercard {
@@ -2743,7 +2806,7 @@ export class EcosystemWeb extends DDDSuper(I18NMixin(LitElement)) {
       this._menuOpen = false;
       return;
     }
-    if (e.key === "/" && !this.siteNav) {
+    if (e.key === "/") {
       e.preventDefault();
       if (this._panel !== "search") this._toggle("search");
       return;
@@ -3459,6 +3522,93 @@ export class EcosystemWeb extends DDDSuper(I18NMixin(LitElement)) {
       ${story.length ? html`<div class="chips"><span class="lab">${this.t.followAStory}</span>${story.map(chip)}</div>` : nothing}
     </div>`;
   }
+  /**
+   * The Webs menu: in a sub-web, the webs it opens into (its own sub-webs
+   * and the webs its tiles open), then every web as a tree, so any web is
+   * one jump away.
+   */
+  _webOrder() {
+    const order = ((this._bundle && this._bundle.order) || []).filter(
+      (id) => this._models[id],
+    );
+    Object.keys(this._models).forEach((id) => {
+      if (!order.includes(id)) order.push(id);
+    });
+    return order;
+  }
+  _websStrip() {
+    const order = this._webOrder();
+    const M = this._M;
+    const here = [];
+    const add = (id) => {
+      if (id && id !== this.web && this._models[id] && !here.includes(id))
+        here.push(id);
+    };
+    order.forEach((id) => {
+      if (id !== "main" && this._parentOf(id) === this.web) add(id);
+    });
+    M.nodes.forEach((n) => {
+      if (this._canOpen(n)) add(n.web);
+    });
+    const depth = (id) => {
+      let d = 0;
+      let p = this._parentOf(id);
+      while (p && d < 8) {
+        d++;
+        p = this._parentOf(p);
+      }
+      return d;
+    };
+    // the tree: each web right after its parent, in the bundle's order
+    const tree = [];
+    const walk = (parent) => {
+      order.forEach((id) => {
+        if (id === "main" || tree.includes(id)) return;
+        if (this._parentOf(id) === parent) {
+          tree.push(id);
+          walk(id);
+        }
+      });
+    };
+    if (this._models.main) tree.push("main");
+    walk("main");
+    order.forEach((id) => {
+      if (!tree.includes(id)) tree.push(id);
+    });
+    const go = (id) => {
+      this._panel = "";
+      this.openWeb(id);
+    };
+    const item = (id, d) =>
+      html`<li style="--depth:${d}">
+        <button
+          type="button"
+          class="webjump"
+          aria-current="${id === this.web ? "page" : "false"}"
+          @click="${() => go(id)}"
+        >
+          ${this._webTitle(id)}
+        </button>
+      </li>`;
+    // from the ecosystem web nearly every web opens from a tile, so the
+    // shortcut list would repeat the tree; it earns its place in a sub-web
+    return html`${
+        here.length && this.web !== "main"
+          ? html`<div class="websec">
+              <h3 class="lab">${this.t.websFromHere}</h3>
+              <ul class="webjumps">
+                ${here.map((id) => item(id, 0))}
+              </ul>
+            </div>`
+          : nothing
+      }
+      <div class="websec">
+        <h3 class="lab">${this.t.websAll}</h3>
+        <ul class="webjumps tree">
+          ${tree.map((id) => item(id, depth(id)))}
+        </ul>
+      </div>`;
+  }
   _bar() {
     const M = this._M;
     const steps = this._steps();
@@ -3583,9 +3733,30 @@ export class EcosystemWeb extends DDDSuper(I18NMixin(LitElement)) {
           }
           <div class="actions">
             ${
+              Object.keys(this._models).length > 1
+                ? html`<button
+                    class="act menu withicon"
+                    type="button"
+                    aria-expanded="${this._panel === "webs" ? "true" : "false"}"
+                    aria-controls="weblist"
+                    @click="${() => {
+                      this._toggle("webs");
+                      this._toursOpen = false;
+                      this._menuOpen = false;
+                    }}"
+                  >
+                    <simple-icon-lite
+                      icon="hardware:device-hub"
+                      aria-hidden="true"
+                    ></simple-icon-lite
+                    >${this.t.webs}${chevron}
+                  </button>`
+                : nothing
+            }
+            ${
               hasTours
                 ? html`<button
-                    class="act menu"
+                    class="act menu withicon"
                     type="button"
                     ?data-on="${!!picked}"
                     aria-expanded="${this._toursOpen ? "true" : "false"}"
@@ -3598,7 +3769,11 @@ export class EcosystemWeb extends DDDSuper(I18NMixin(LitElement)) {
                       }
                     }}"
                   >
-                    ${
+                    <simple-icon-lite
+                      icon="maps:map"
+                      aria-hidden="true"
+                    ></simple-icon-lite
+                    >${
                       picked
                         ? html`${this.t.tour}: <b>${picked.label}</b>`
                         : this.t.tours
@@ -3618,7 +3793,7 @@ export class EcosystemWeb extends DDDSuper(I18NMixin(LitElement)) {
                 : nothing
             }
             <button
-              class="act menu"
+              class="act menu withicon"
               type="button"
               ?data-on="${!!this.lens}"
               aria-expanded="${this._panel === "layers" ? "true" : "false"}"
@@ -3629,25 +3804,33 @@ export class EcosystemWeb extends DDDSuper(I18NMixin(LitElement)) {
                 this._menuOpen = false;
               }}"
             >
-              ${
+              <simple-icon-lite
+                icon="maps:layers"
+                aria-hidden="true"
+              ></simple-icon-lite
+              >${
                 this.lens
                   ? html`${this.t.layer}: <b>${this._lensName(this.lens)}</b>`
                   : this.t.layers
               }${chevron}
             </button>
-            ${
-              this.siteNav
-                ? nothing
-                : html`<button
-                    class="act"
-                    type="button"
-                    aria-expanded="${this._panel === "search" ? "true" : "false"}"
-                    aria-controls="search"
-                    @click="${() => this._toggle("search")}"
-                  >
-                    ${this.t.search}
-                  </button>`
-            }
+            <button
+              class="act withicon"
+              type="button"
+              aria-expanded="${this._panel === "search" ? "true" : "false"}"
+              aria-controls="search"
+              @click="${() => {
+                this._toggle("search");
+                this._toursOpen = false;
+                this._menuOpen = false;
+              }}"
+            >
+              <simple-icon-lite
+                icon="icons:search"
+                aria-hidden="true"
+              ></simple-icon-lite
+              >${this.t.search}
+            </button>
             <button
               class="act withicon"
               type="button"
@@ -3708,6 +3891,14 @@ export class EcosystemWeb extends DDDSuper(I18NMixin(LitElement)) {
             : nothing
         }
         ${this._tours()}
+        <nav
+          id="weblist"
+          class="webs panel"
+          aria-label="${this.t.websLabel}"
+          ?hidden="${this._panel !== "webs"}"
+        >
+          ${this._panel === "webs" ? this._websStrip() : nothing}
+        </nav>
         <div id="layers" class="panel" ?hidden="${this._panel !== "layers"}">
           ${this._panel === "layers" ? this._layersStrip() : nothing}
         </div>

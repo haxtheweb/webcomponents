@@ -1,4 +1,4 @@
-import { html, fixture, expect, oneEvent } from "@open-wc/testing";
+import { html, fixture, expect, oneEvent, waitUntil } from "@open-wc/testing";
 import "../ecosystem-web.js";
 
 const BUNDLE = {
@@ -265,6 +265,37 @@ describe("ecosystem-web", () => {
     await element.updateComplete;
     expect(element.node).to.equal("cms");
     expect(r.querySelector("svg.net.searching")).to.equal(null);
+  });
+
+  it("keeps search inside the web when a site wraps it", async () => {
+    element.siteNav = true;
+    await element.updateComplete;
+    const btn = element.shadowRoot.querySelector('[aria-controls="search"]');
+    expect(btn).to.exist;
+    expect(btn.querySelector("simple-icon-lite")).to.exist;
+    btn.click();
+    await element.updateComplete;
+    expect(element.shadowRoot.querySelector("#q")).to.exist;
+  });
+
+  it("lists the webs to jump between, sub-webs first", async () => {
+    const r = element.shadowRoot;
+    r.querySelector('[aria-controls="weblist"]').click();
+    await element.updateComplete;
+    // the ecosystem web shows the tree alone; it already lists every web
+    const secs = r.querySelectorAll("#weblist .websec");
+    expect(secs.length).to.equal(1);
+    const all = [...secs[0].querySelectorAll("button.webjump")];
+    expect(all.map((b) => b.textContent.trim())).to.deep.equal([
+      "Ecosystem web",
+      "HAXcms",
+    ]);
+    expect(all[0].getAttribute("aria-current")).to.equal("page");
+    await expect(element).shadowDom.to.be.accessible();
+    all[1].click();
+    await waitUntil(() => element.web === "sub", "the sub-web opens");
+    await element.updateComplete;
+    expect(r.querySelector("#weblist").hidden).to.be.true;
   });
 
   it("grows the web over time and records finishing it", async () => {
