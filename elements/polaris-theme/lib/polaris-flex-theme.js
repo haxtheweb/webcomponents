@@ -134,9 +134,6 @@ class PolarisFlexTheme extends HAXCMSOperationButtons(
           --simple-icon-height: 32px;
           --simple-icon-button-border-radius: none;
         }
-        .entry-content a {
-          color: #1173ca;
-        }
 
         header .wrap {
           padding: 0;
@@ -272,12 +269,6 @@ class PolarisFlexTheme extends HAXCMSOperationButtons(
           padding: var(--ddd-spacing-2) var(--polaris-standard-padding);
         }
 
-        .header-branding-left {
-          display: flex;
-          align-items: center;
-          column-gap: var(--ddd-spacing-4);
-        }
-
         #mark {
           max-width: 174px;
         }
@@ -405,59 +396,9 @@ class PolarisFlexTheme extends HAXCMSOperationButtons(
           padding: 0 16px;
         }
 
-        .footer-secondary-slot {
-          display: inline-flex;
-          column-gap: var(--ddd-spacing-5);
-          flex-wrap: wrap;
-        }
-
-        .footer-secondary-slot ul {
-          list-style-type: none;
-          flex-wrap: wrap;
-        }
-
-        .footer-secondary-slot ul ul {
-          padding-left: 0;
-          font-size: 14px;
-          line-height: 18px;
-          row-gap: var(--ddd-spacing-2);
-        }
-
-        .footer-secondary-slot ul li {
-          font-size: 20px;
-          font-family: var(--ddd-font-navigation);
-          font-weight: var(--ddd-font-weight-medium);
-        }
-
-        .footer-secondary-slot a {
-          font-size: 16px;
-          font-family: var(--ddd-font-navigation);
-          font-weight: var(--ddd-font-weight-regular);
-        }
-
-        .footer-secondary .footer-secondary-contact {
-          text-align: left;
-          font-weight: var(--ddd-font-weight-regular);
-        }
-
         .footer-secondary #mark {
           display: block;
           float: none;
-        }
-
-        .footer-secondary-media {
-          max-width: 50%;
-        }
-
-        .footer-secondary-media h2 {
-          margin-top: 0px;
-        }
-        .footer-secondary-media a {
-          color: var(--ddd-theme-default-linkLight);
-          text-decoration: none;
-        }
-        .footer-secondary-media a:hover {
-          text-decoration: underline;
         }
 
         footer {
@@ -468,12 +409,6 @@ class PolarisFlexTheme extends HAXCMSOperationButtons(
         .footer-primary {
           color: var(--polaris-nav-color);
           padding: var(--ddd-spacing-4) 0;
-        }
-
-        .footer-primary .flex-wrapper {
-          display: flex;
-          align-items: center;
-          justify-content: space-around;
         }
 
         .footer-primary ul {
@@ -602,26 +537,6 @@ class PolarisFlexTheme extends HAXCMSOperationButtons(
             flex-direction: column;
           }
 
-          .footer-secondary-contact #mark {
-            margin: 0 auto;
-            padding: 0;
-          }
-          .footer-secondary-contact,
-          .footer-secondary-media {
-            padding: 0;
-            margin: 0 auto;
-            text-align: center;
-          }
-          .footer-secondary-slot {
-            justify-content: space-evenly;
-          }
-          .footer-secondary-media {
-            max-width: 60%;
-          }
-          .footer-secondary-media p,
-          .footer-secondary-media li {
-            text-align: left;
-          }
           .footer-primary {
             text-align: center;
             justify-content: center;
@@ -690,26 +605,6 @@ class PolarisFlexTheme extends HAXCMSOperationButtons(
             flex-direction: column;
           }
 
-          .footer-secondary-contact #mark {
-            margin: 0 auto;
-            padding: 0;
-          }
-          .footer-secondary-contact,
-          .footer-secondary-media {
-            padding: 0;
-            margin: 0 auto;
-            text-align: center;
-          }
-          .footer-secondary-slot {
-            justify-content: space-evenly;
-          }
-          .footer-secondary-media {
-            max-width: 75%;
-          }
-          .footer-secondary-media p,
-          .footer-secondary-media li {
-            text-align: left;
-          }
           .footer-primary {
             text-align: center;
             justify-content: center;
@@ -726,10 +621,6 @@ class PolarisFlexTheme extends HAXCMSOperationButtons(
         :host([responsive-size="sm"]:not([menu-open])) site-menu,
         :host([responsive-size="xs"]:not([menu-open])) site-menu {
           display: none;
-        }
-        :host([responsive-size="sm"]) .footer-primary .flex-wrapper,
-        :host([responsive-size="xs"]) .footer-primary .flex-wrapper {
-          flex-direction: column;
         }
 
         :host([responsive-size="sm"]) .footer-primary ul,
@@ -759,8 +650,7 @@ class PolarisFlexTheme extends HAXCMSOperationButtons(
         iframe,
         img,
         object,
-        video,
-        .wp-caption {
+        video {
           max-width: 100%;
         }
         .wrap:after {
@@ -778,13 +668,6 @@ class PolarisFlexTheme extends HAXCMSOperationButtons(
           margin: 0;
           padding: 0;
         }
-        .footer-logo img {
-          width: 110px;
-        }
-        .footer-logo {
-          float: left;
-          margin-right: 30px;
-        }
 
         a img {
           margin-bottom: -4px;
@@ -792,13 +675,6 @@ class PolarisFlexTheme extends HAXCMSOperationButtons(
         img {
           height: auto;
           width: auto;
-        }
-        .footer_links a {
-          margin: 0 8px;
-        }
-        .footer_links {
-          text-align: left;
-          padding-top: 3px;
         }
 
         #haxcmsmobilemenubutton {

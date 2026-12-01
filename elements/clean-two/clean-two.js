@@ -162,7 +162,6 @@ class CleanTwo extends LTIResizingMixin(
           display: block;
           float: unset;
         }
-        .email-btn,
         .print-branch-btn simple-icon-button-lite,
         .pdf-page-btn simple-icon-button-lite {
           --simple-icon-button-background-color: transparent;

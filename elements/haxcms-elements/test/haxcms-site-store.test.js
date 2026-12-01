@@ -194,6 +194,37 @@ describe("haxcms-site-store computed state", () => {
       expect(store.activeItem).to.equal(null);
     });
 
+    // one tab title everywhere, the same "Site | Page" the backends render
+    it("documentTitle is 'Site | Page' for the active page", () => {
+      store.activeId = "page-2";
+      expect(store.documentTitle).to.equal("Test Site | Page Two");
+    });
+
+    it("documentTitle is the site title alone with no active page", () => {
+      expect(store.documentTitle).to.equal("Test Site");
+    });
+
+    it("documentTitle falls back to the page title when the site has none", () => {
+      const manifest = makeManifest();
+      manifest.title = "";
+      store.manifest = manifest;
+      store.activeId = "page-2";
+      expect(store.documentTitle).to.equal("Page Two");
+    });
+
+    it("the active page change writes documentTitle to the tab", async () => {
+      const before = globalThis.document.title;
+      try {
+        store.activeId = "page-2";
+        await waitUntil(
+          () => globalThis.document.title === "Test Site | Page Two",
+          "document.title follows the active page",
+        );
+      } finally {
+        globalThis.document.title = before;
+      }
+    });
+
     it("activeManifestIndex tracks the flat item position", () => {
       store.activeId = "page-2";
       expect(store.activeManifestIndex).to.equal(1);
@@ -274,6 +305,15 @@ describe("haxcms-site-store computed state", () => {
     it("defaults to expert audience and allows known features", () => {
       expect(store.platformConfig.audience).to.equal("expert");
       expect(store.platformAllows("addPage")).to.equal(true);
+    });
+
+    it("lets a Kit keep its palette with the palette feature", () => {
+      expect(store.platformAllows("palette")).to.equal(true);
+      store.manifest.metadata.platform = { features: { palette: false } };
+      expect(store.platformAllows("palette")).to.equal(false);
+      // legacy boolean form on the platform object
+      store.manifest.metadata.platform = { palette: false };
+      expect(store.platformAllows("palette")).to.equal(false);
     });
 
     it("blocks every capability when allowedBlocks is explicitly null", () => {

@@ -15,9 +15,7 @@
 
 import fs from "fs";
 import path from "path";
-import { promisify } from "util";
-import globCallback from "glob";
-const glob = promisify(globCallback);
+import { glob } from "glob";
 
 /**
  * Extract element name from file content using various methods
@@ -403,15 +401,21 @@ async function discoverHaxElements() {
 
   try {
     // Find all JavaScript files in elements directory
-    const files = await glob("./elements/**/*.js", {
-      ignore: [
-        "./elements/**/demo/**",
-        "./elements/**/test/**",
-        "./elements/**/node_modules/**",
-        "./elements/**/*.test.js",
-        "./elements/**/*.min.js",
-      ],
-    });
+    // glob 9+ returns unsorted paths without "./"; keep the glob 7 shape
+    // (sorted, "./elements/...") so registry output stays stable
+    const files = (
+      await glob("./elements/**/*.js", {
+        dotRelative: true,
+        posix: true,
+        ignore: [
+          "./elements/**/demo/**",
+          "./elements/**/test/**",
+          "./elements/**/node_modules/**",
+          "./elements/**/*.test.js",
+          "./elements/**/*.min.js",
+        ],
+      })
+    ).sort();
 
     console.log(
       `📁 Scanning ${files.length} JavaScript files for HAX schema definitions...`,

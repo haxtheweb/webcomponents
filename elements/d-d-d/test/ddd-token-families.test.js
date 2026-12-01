@@ -197,7 +197,7 @@ describe("DDD form status tokens", () => {
         .join("")
         .includes("--ddd-status-"),
     ).to.be.false;
-    expect((status.match(/--ddd-status-[\w-]+:/g) || []).length).to.equal(29);
+    expect((status.match(/--ddd-status-[\w-]+:/g) || []).length).to.equal(30);
     expect(DDDStatusTokensReexport).to.equal(DDDStatusTokens);
   });
 
@@ -215,6 +215,42 @@ describe("DDD form status tokens", () => {
       const style = getComputedStyle(root.querySelector("span"));
       expect(style.borderTopStyle).to.equal("dotted");
       expect(style.borderTopColor).to.not.equal("rgba(0, 0, 0, 0)");
+    } finally {
+      host.remove();
+    }
+  });
+
+  it("give each line style one meaning, so states read apart without colour", () => {
+    const line = (state) => {
+      const m = new RegExp(`--ddd-status-${state}-line:\\s*([^;]+);`).exec(
+        status,
+      );
+      return m ? m[1].trim() : undefined;
+    };
+    expect(line("correct")).to.equal("solid");
+    expect(line("incorrect")).to.equal("dotted");
+    expect(line("revealed")).to.equal("double");
+    expect(line("disabled")).to.equal("dashed");
+    // revealed shares its line with no other state
+    ["default", "answered", "correct", "incorrect", "missing", "disabled"]
+      .map(line)
+      .forEach((style) => expect(style).to.not.equal(line("revealed")));
+  });
+
+  it("draw revealed wide enough for a double line to show as two lines", () => {
+    const host = globalThis.document.createElement("div");
+    const root = host.attachShadow({ mode: "open" });
+    root.adoptedStyleSheets = [text, status].map((css) => {
+      const sheet = new CSSStyleSheet();
+      sheet.replaceSync(css);
+      return sheet;
+    });
+    root.innerHTML = `<span style="border: var(--ddd-status-revealed-width) var(--ddd-status-revealed-line) var(--ddd-status-revealed-signal)"></span>`;
+    globalThis.document.body.appendChild(host);
+    try {
+      const style = getComputedStyle(root.querySelector("span"));
+      expect(style.borderTopStyle).to.equal("double");
+      expect(parseFloat(style.borderTopWidth)).to.be.at.least(3);
     } finally {
       host.remove();
     }

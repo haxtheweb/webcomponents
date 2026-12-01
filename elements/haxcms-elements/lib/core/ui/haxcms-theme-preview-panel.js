@@ -592,7 +592,17 @@ class HAXCMSThemePreviewPanel extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
         ? currentTheme.variables
         : {}),
     };
-    if (this.selectedPalette !== "") {
+    // a Kit that keeps its palette: the site's own palette stays as it is
+    if (!store.platformAllows("palette")) {
+      if (
+        currentTheme.variables &&
+        typeof currentTheme.variables.palette !== "undefined"
+      ) {
+        variables.palette = currentTheme.variables.palette;
+      } else {
+        delete variables.palette;
+      }
+    } else if (this.selectedPalette !== "") {
       variables.palette = this.selectedPalette;
     } else {
       delete variables.palette;
@@ -816,15 +826,21 @@ class HAXCMSThemePreviewPanel extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
           </div>
           <div class="picker-column">
             ${this._renderDesignSystemPicker()}
-            <h3 class="picker-heading">${this.t.palette}</h3>
-            <hax-palette-picker
-              .label=${this.t.palette}
-              .value=${this.selectedPalette}
-              .activeValue=${this.activePalette}
-              .showStatusFlags=${true}
-              .options=${this._getSupportedPalettesForTheme(this.selectedTheme)}
-              @value-changed=${this._paletteValueChanged}
-            ></hax-palette-picker>
+            ${
+              store.platformAllows("palette")
+                ? html`<h3 class="picker-heading">${this.t.palette}</h3>
+                    <hax-palette-picker
+                      .label=${this.t.palette}
+                      .value=${this.selectedPalette}
+                      .activeValue=${this.activePalette}
+                      .showStatusFlags=${true}
+                      .options=${this._getSupportedPalettesForTheme(
+                        this.selectedTheme,
+                      )}
+                      @value-changed=${this._paletteValueChanged}
+                    ></hax-palette-picker>`
+                : ""
+            }
           </div>
         </div>
         <div class="actions">

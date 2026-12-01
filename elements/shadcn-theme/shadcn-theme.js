@@ -37,6 +37,14 @@ class ShadcnTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
   static get tag() {
     return "shadcn-theme";
   }
+  /**
+   * Below this width the navigation overlays the page and starts closed
+   * (sidebar-open). A page the server drew applies it before its first
+   * paint (haxtheweb/issues#3431).
+   */
+  static get sidebarMediaQuery() {
+    return "(max-width: 768px)";
+  }
 
   HAXCMSGlobalStyleSheetContent() {
     return [
@@ -469,7 +477,7 @@ class ShadcnTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
 
   connectedCallback() {
     super.connectedCallback();
-    this.__mq = globalThis.matchMedia("(max-width: 768px)");
+    this.__mq = globalThis.matchMedia(this.constructor.sidebarMediaQuery);
     this.__mqHandler = (e) => {
       this._mobile = e.matches;
       // below the breakpoint the navigation overlays the page, so start closed

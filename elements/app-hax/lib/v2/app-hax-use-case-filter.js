@@ -749,71 +749,6 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
           outline: var(--hax-ui-focus-width) solid var(--hax-ui-focus);
           outline-offset: -2px;
         }
-        .sort-select {
-          width: 100%;
-          padding: var(--ddd-spacing-1, 4px) var(--ddd-spacing-2, 8px);
-          font-size: var(--ddd-font-size-3xs, 11px);
-          border-radius: var(--ddd-radius-sm, 4px);
-          border: var(--ddd-border-size-xs, 1px) solid
-            var(--ddd-theme-default-slateGray, #666);
-          background: var(--ddd-theme-default-white, white);
-          color: var(--ddd-theme-default-coalyGray, #222);
-          font-family: var(--ddd-font-primary, sans-serif);
-          box-sizing: border-box;
-        }
-        :host([dark]) .sort-select,
-        body.dark-mode .sort-select {
-          background: var(--ddd-theme-default-coalyGray, #333);
-          color: var(--ddd-theme-default-white, white);
-          border-color: var(--ddd-theme-default-slateGray, #666);
-        }
-        .sort-select:focus {
-          outline: var(--ddd-border-size-md, 2px) solid
-            var(--ddd-theme-default-keystoneYellow, #ffd100);
-          outline-offset: var(--ddd-spacing-1, 2px);
-        }
-        .reset-button {
-          margin-top: var(--ddd-spacing-1, 4px);
-          background: var(--ddd-theme-default-original87Pink, #e4007c);
-          border: var(--ddd-border-size-xs, 1px) solid transparent;
-          color: var(--ddd-theme-default-white, white);
-          border-radius: var(--ddd-radius-sm, 4px);
-          font-size: var(--ddd-font-size-3xs, 11px);
-          font-family: var(--ddd-font-primary, sans-serif);
-          font-weight: var(--ddd-font-weight-medium, 500);
-          padding: var(--ddd-spacing-2, 8px) var(--ddd-spacing-3, 12px);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          gap: var(--ddd-spacing-1, 4px);
-          box-shadow: var(--ddd-boxShadow-sm);
-          cursor: pointer;
-          transition: all var(--ddd-duration-normal, 0.3s) ease-in-out;
-          min-height: var(--ddd-spacing-7, 28px);
-        }
-        .reset-button:hover,
-        .reset-button:focus {
-          background: var(--ddd-theme-default-beaver70, #c85c2c);
-          transform: translateY(-1px);
-        }
-        .reset-button:focus {
-          outline: var(--ddd-border-size-md, 2px) solid
-            var(--ddd-theme-default-keystoneYellow, #ffd100);
-          outline-offset: var(--ddd-spacing-1, 2px);
-        }
-        :host([dark]) .reset-button,
-        body.dark-mode .reset-button {
-          background: var(--ddd-theme-default-beaver70, #c85c2c);
-        }
-        :host([dark]) .reset-button:hover,
-        :host([dark]) .reset-button:focus,
-        body.dark-mode .reset-button:hover,
-        body.dark-mode .reset-button:focus {
-          background: var(--ddd-theme-default-original87Pink, #e4007c);
-        }
-        .collapseFilter {
-          display: none;
-        }
 
         /* Visually hidden content for screen readers */
         .visually-hidden {
@@ -867,9 +802,6 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
             width: 250px;
             max-width: 20vw;
           }
-          :host .collapseFilter {
-            display: flex;
-          }
           h4,
           .returnTo h4,
           .startNew h4 {
@@ -880,9 +812,6 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
         @media (max-width: 600px) {
           .contentSection {
             display: block;
-          }
-          :host .collapseFilter {
-            display: flex;
           }
           h4,
           .returnTo h4,

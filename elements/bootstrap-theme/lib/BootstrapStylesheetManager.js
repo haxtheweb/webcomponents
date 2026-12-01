@@ -59,6 +59,27 @@ function injectFallbackLink(root, path) {
 }
 
 /**
+ * Start building the shared Bootstrap stylesheet before anything adopts it
+ * (haxtheweb/issues#3431: a theme the server drew adopts it as soon as it
+ * draws itself, so the chrome doesn't lose Bootstrap's styles for the time
+ * the fetch takes). Resolves with the sheet, or null where there is none.
+ * @param {String} path the stylesheet's URL
+ * @returns {Promise<CSSStyleSheet|null>}
+ */
+export function prefetchBootstrapStylesheet(path) {
+  if (!path || typeof fetch !== "function" || !supportsConstructable()) {
+    return Promise.resolve(null);
+  }
+  if (!__promises.has(path)) {
+    __promises.set(path, buildSheet(path));
+  }
+  return __promises.get(path).then((sheet) => {
+    __sheets.set(path, sheet);
+    return sheet;
+  });
+}
+
+/**
  * Adopt the shared Bootstrap stylesheet into a host element's shadow root.
  * Call from firstUpdated. Safe to call multiple times across components;
  * the sheet is built once per path and reused.

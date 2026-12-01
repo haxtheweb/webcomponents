@@ -39,6 +39,14 @@ class PatternflyTheme extends HAXCMSThemeParts(
   static get tag() {
     return "patternfly-theme";
   }
+  /**
+   * Below this width the navigation overlays the page and starts closed
+   * (sidebar-open). A page the server drew applies it before its first
+   * paint (haxtheweb/issues#3431).
+   */
+  static get sidebarMediaQuery() {
+    return "(max-width: 1200px)";
+  }
 
   HAXCMSGlobalStyleSheetContent() {
     return [
@@ -501,7 +509,7 @@ class PatternflyTheme extends HAXCMSThemeParts(
 
   connectedCallback() {
     super.connectedCallback();
-    this.__mq = globalThis.matchMedia("(max-width: 1200px)");
+    this.__mq = globalThis.matchMedia(this.constructor.sidebarMediaQuery);
     this.__mqHandler = (e) => {
       this._mobile = e.matches;
       // the sidebar overlays the page below the xl breakpoint, so start closed

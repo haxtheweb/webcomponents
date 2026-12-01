@@ -284,8 +284,7 @@ function getInputMethodFromType(type) {
 
 // HAX BUILD ROUTINE FOR CLEANING UP ASSETS AFTER BUILD
 
-import * as tmp5 from "glob";
-const glob = tmp5.default;
+import { glob } from "glob";
 import * as tmp6 from "path";
 const path = tmp6.default;
 
@@ -419,7 +418,11 @@ function validateElementName(name) {
 // non-ESM vendor bundles and must not contribute tags to wc-registry.json
 const NON_ESM_VENDOR_PREFIXES = ["monaco-editor/min/", "mathjax/", "@mathjax/"];
 gulp.task("wc-autoloader", async () => {
-  glob(path.join("./build/es6/node_modules/**/*.js"), (er, files) => {
+  // glob 9+ is promise-based, unsorted and uses native separators; keep the
+  // glob 7 shape (sorted, "/" paths) so wc-registry.json stays stable
+  const pattern = "build/es6/node_modules/**/*.js";
+  return glob(pattern, { posix: true }).then((unsorted) => {
+    const files = unsorted.sort();
     let elements = {};
     // tags a file defines after its first one; used only for tags that no
     // file defines first

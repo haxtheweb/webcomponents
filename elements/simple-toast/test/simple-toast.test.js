@@ -438,3 +438,41 @@ describe("simple-toast-el updated lifecycle", () => {
     expect(el.opened).to.equal(false);
   });
 });
+
+describe("simple-toast keeps declared children", () => {
+  it("does not remove children when it is upgraded", async () => {
+    const toast = await fixture(
+      html`<simple-toast><span class="declared">close</span></simple-toast>`,
+    );
+    expect(toast.querySelector(".declared")).to.exist;
+  });
+
+  // simple-toast is already defined here, so lit's template clone upgrades
+  // it synchronously; a constructor that removed its children left lit's
+  // attribute part with no element ("reading 'setAttribute'")
+  it("renders inside a lit template with a bound child", async () => {
+    const label = "Close the toast";
+    const host = await fixture(
+      html`<div>
+        <simple-toast text="Copied"
+          ><button aria-label="${label}" title="${label}">
+            x
+          </button></simple-toast
+        >
+      </div>`,
+    );
+    const button = host.querySelector("simple-toast button");
+    expect(button).to.exist;
+    expect(button.getAttribute("aria-label")).to.equal(label);
+  });
+
+  it("clears the last message's slotted content when it shows a new one", async () => {
+    const toast = await fixture(html`<simple-toast></simple-toast>`);
+    const first = globalThis.document.createElement("span");
+    toast.showSimpleToast({ detail: { text: "one", slot: first } });
+    const second = globalThis.document.createElement("span");
+    toast.showSimpleToast({ detail: { text: "two", slot: second } });
+    expect(toast.children.length).to.equal(1);
+    expect(toast.firstElementChild).to.equal(second);
+  });
+});

@@ -19,6 +19,20 @@
               "readonly": true
             },
             {
+              "kind": "method",
+              "name": "runReplacement",
+              "description": "Already defined: replacing does not need the registry",
+              "inheritedFrom": {
+                "name": "ReplaceTagSuper",
+                "module": "replace-tag.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "_swapNow",
+              "description": "Swap this placeholder for the defined tag it stands for, keeping its\nattributes and content. Does nothing until it has a parent to swap into."
+            },
+            {
               "kind": "field",
               "name": "html",
               "readonly": true
@@ -57,15 +71,6 @@
                 }
               ],
               "description": "Very basic IntersectionObserver callback which will replace on visible",
-              "inheritedFrom": {
-                "name": "ReplaceTagSuper",
-                "module": "replace-tag.js"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "runReplacement",
-              "description": "replacement callback; avoiding use of replace bc of built in JS expectation for this method",
               "inheritedFrom": {
                 "name": "ReplaceTagSuper",
                 "module": "replace-tag.js"
@@ -240,40 +245,6 @@
           "declaration": {
             "name": "PerformanceDetect",
             "module": "lib/PerformanceDetect.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "lib/loading-styles.js",
-      "declarations": [
-        {
-          "kind": "function",
-          "name": "WCRegistryLoaderCSS",
-          "parameters": [
-            {
-              "name": "auto",
-              "default": "false"
-            },
-            {
-              "name": "parent",
-              "default": "\"*\""
-            },
-            {
-              "name": "selectorBase",
-              "default": "\":not(:defined)\""
-            }
-          ]
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "WCRegistryLoaderCSS",
-          "declaration": {
-            "name": "WCRegistryLoaderCSS",
-            "module": "lib/loading-styles.js"
           }
         }
       ]

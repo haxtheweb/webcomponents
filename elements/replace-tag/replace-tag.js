@@ -3,11 +3,10 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { DeviceDetails } from "./lib/PerformanceDetect.js";
-import { WCRegistryLoaderCSS } from "./lib/loading-styles.js";
 
 /**
  * `replace-tag`
- * `Loading helpers and css`
+ * `Loading helpers`
  *
  * This is a powerful little helper that can detect device performance
  * and then conditionally load / import accordingly.
@@ -46,7 +45,6 @@ const ReplaceTagSuper = function (SuperClass) {
       this.evaluateReplaceMethod();
     }
     performanceBasedReplacement() {
-      this.setAttribute("laser-loader", "laser-loader");
       if (!this.importingText) {
         this.importingText = "Loading...";
       }
@@ -57,8 +55,6 @@ const ReplaceTagSuper = function (SuperClass) {
      * evaluate based on user device and other settings HOW to handle the replacement
      */
     async evaluateReplaceMethod() {
-      // ensure that ANY replace-tag gets this applied
-      WCRegistryLoaderCSS();
       let badDevice = await DeviceDetails.badDevice();
       if (
         this.getAttribute("import-method") !== "view" &&
@@ -80,7 +76,6 @@ const ReplaceTagSuper = function (SuperClass) {
         this.getAttribute("import-only") != null ||
         this.getAttribute("import-method") === "view"
       ) {
-        this.setAttribute("laser-loader", "laser-loader");
         if (!this.importingText) {
           this.importingText = "Loading...";
         }
@@ -147,41 +142,11 @@ class ReplaceTag extends ReplaceTagSuper(HTMLElement) {
       this.importingText = this.getAttribute("importing-text");
     }
     this.exists = true;
-    // support for element being defined prior to view
+    // support for element being defined prior to view. A replace-tag made
+    // outside the document (cloned, imported or parsed into a fragment) has
+    // nowhere to swap into yet; connectedCallback swaps it when it lands.
     if (customElements.get(this.getAttribute("with"))) {
-      let props = {};
-      if (this.getAttribute("import-only") != null) {
-        this.exists = false;
-        setTimeout(() => {
-          this.remove();
-        }, 0);
-      } else {
-        for (let i = 0, atts = this.attributes, n = atts.length; i < n; i++) {
-          props[atts[i].nodeName] = atts[i].nodeValue;
-        }
-        let replacement = globalThis.document.createElement(props.with);
-        // set the value in the new object
-        for (let i in props) {
-          if (props[i] != null) {
-            // trap for bad attributes that were manually typed
-            // or HTML imported that was improper in the past
-            try {
-              replacement.setAttribute(i, props[i]);
-            } catch {
-              console.warn("Invalid Attribute Name detected: " + i);
-            }
-          }
-        }
-        replacement.removeAttribute("laser-loader");
-        replacement.removeAttribute("with");
-        replacement.removeAttribute("import-method");
-        replacement.removeAttribute("importing-text");
-        // copy the content as nodes: it is already parsed, no reparse
-        replacement.append(
-          ...Array.from(this.childNodes, (node) => node.cloneNode(true)),
-        );
-        this.replaceWith(replacement);
-      }
+      this._swapNow();
     } else {
       customElements
         .whenDefined(this.getAttribute("with"))
@@ -215,7 +180,6 @@ class ReplaceTag extends ReplaceTagSuper(HTMLElement) {
                 }
               }
             }
-            replacement.removeAttribute("laser-loader");
             // copy the content as nodes: it is already parsed, no reparse
             replacement.append(
               ...Array.from(this.childNodes, (node) => node.cloneNode(true)),
@@ -228,11 +192,6 @@ class ReplaceTag extends ReplaceTagSuper(HTMLElement) {
               replacement.removeAttribute("with");
               replacement.removeAttribute("import-method");
               replacement.removeAttribute("importing-text");
-              replacement.removeAttribute("laser-loader");
-              replacement.style.setProperty("--laserEdgeAni-width", null);
-              replacement.style.setProperty("--laserEdgeAni-innerWidth", null);
-              replacement.style.setProperty("--laserEdgeAni-height", null);
-              replacement.style.setProperty("--laserEdgeAni-innerHeight", null);
             }, 250);
           }
           // we resolved 1 definition so now we know it's safe to do all of them
@@ -255,6 +214,67 @@ class ReplaceTag extends ReplaceTagSuper(HTMLElement) {
    */
   static get tag() {
     return "replace-tag";
+  }
+  /**
+   * The tag is already defined, so there is nothing to wait for: swap now
+   * if this is in a tree, otherwise as soon as it is connected
+   */
+  connectedCallback() {
+    if (this.exists && customElements.get(this.getAttribute("with"))) {
+      this._swapNow();
+      return;
+    }
+    super.connectedCallback();
+  }
+  /**
+   * Already defined: replacing does not need the registry
+   */
+  runReplacement() {
+    if (this.exists && customElements.get(this.getAttribute("with"))) {
+      this._swapNow();
+      return;
+    }
+    super.runReplacement();
+  }
+  /**
+   * Swap this placeholder for the defined tag it stands for, keeping its
+   * attributes and content. Does nothing until it has a parent to swap into.
+   */
+  _swapNow() {
+    if (!this.parentNode) return;
+    if (this.getAttribute("import-only") != null) {
+      this.exists = false;
+      setTimeout(() => {
+        this.remove();
+      }, 0);
+      return;
+    }
+    const props = {};
+    for (let i = 0, atts = this.attributes, n = atts.length; i < n; i++) {
+      props[atts[i].nodeName] = atts[i].nodeValue;
+    }
+    const replacement = globalThis.document.createElement(props.with);
+    // set the value in the new object
+    for (let i in props) {
+      if (props[i] != null) {
+        // trap for bad attributes that were manually typed
+        // or HTML imported that was improper in the past
+        try {
+          replacement.setAttribute(i, props[i]);
+        } catch {
+          console.warn("Invalid Attribute Name detected: " + i);
+        }
+      }
+    }
+    replacement.removeAttribute("with");
+    replacement.removeAttribute("import-method");
+    replacement.removeAttribute("importing-text");
+    // copy the content as nodes: it is already parsed, no reparse
+    replacement.append(
+      ...Array.from(this.childNodes, (node) => node.cloneNode(true)),
+    );
+    this.exists = false;
+    this.replaceWith(replacement);
   }
   get html() {
     return `

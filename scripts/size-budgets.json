@@ -217,10 +217,6 @@
       "raw": 3600,
       "gzip": 1800
     },
-    "elements/baseline-build-hax/baseline-build-hax.js": {
-      "raw": 3600,
-      "gzip": 1500
-    },
     "elements/beaker-broker/beaker-broker.js": {
       "raw": 7000,
       "gzip": 2900
@@ -1533,10 +1529,6 @@
       "raw": 7800,
       "gzip": 3100
     },
-    "elements/lazy-import-discover/lazy-import-discover.js": {
-      "raw": 4400,
-      "gzip": 2100
-    },
     "elements/learn-two-theme/learn-two-theme.js": {
       "raw": 23200,
       "gzip": 5500
@@ -1957,10 +1949,6 @@
       "raw": 13100,
       "gzip": 4400
     },
-    "elements/pouch-db/pouch-db.js": {
-      "raw": 10400,
-      "gzip": 3700
-    },
     "elements/primer-theme/primer-theme.js": {
       "raw": 41800,
       "gzip": 11200
@@ -2237,10 +2225,6 @@
       "raw": 42300,
       "gzip": 10900
     },
-    "elements/shadow-style/shadow-style.js": {
-      "raw": 8200,
-      "gzip": 3500
-    },
     "elements/sheet-music/sheet-music.js": {
       "raw": 38000,
       "gzip": 10200
@@ -2296,10 +2280,6 @@
     "elements/simple-colors/simple-colors.js": {
       "raw": 70400,
       "gzip": 7900
-    },
-    "elements/simple-cta/lib/lrnsys-button.js": {
-      "raw": 19600,
-      "gzip": 5700
     },
     "elements/simple-cta/simple-cta.js": {
       "raw": 18500,

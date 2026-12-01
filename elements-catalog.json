@@ -3661,16 +3661,6 @@
       "tags": []
     },
     {
-      "tag": "lazy-import-discover",
-      "title": "",
-      "description": "",
-      "package": "@haxtheweb/lazy-import-discover",
-      "import": "@haxtheweb/lazy-import-discover/lazy-import-discover.js",
-      "type": "element",
-      "haxCapable": false,
-      "tags": []
-    },
-    {
       "tag": "learn-two-theme",
       "title": "",
       "description": "Learn2 theme for HAXcms",
@@ -3954,16 +3944,6 @@
         "text"
       ],
       "walkthrough": true
-    },
-    {
-      "tag": "lrnsys-button",
-      "title": "",
-      "description": "",
-      "package": "@haxtheweb/simple-cta",
-      "import": "@haxtheweb/simple-cta/lib/lrnsys-button.js",
-      "type": "element",
-      "haxCapable": false,
-      "tags": []
     },
     {
       "tag": "lrs-bridge",
@@ -4860,16 +4840,6 @@
       "tags": []
     },
     {
-      "tag": "pouch-db",
-      "title": "",
-      "description": "read and write localized data elements",
-      "package": "@haxtheweb/pouch-db",
-      "import": "@haxtheweb/pouch-db/pouch-db.js",
-      "type": "element",
-      "haxCapable": false,
-      "tags": []
-    },
-    {
       "tag": "primer-theme",
       "title": "",
       "description": "A HAXcms theme in the layout of the Primer documentation site: a 64px header on the default background with a hairline border, a NavList sidebar whose current item is a muted pill with Primer's accent bar, and page content in a 1012px column with a muted lead. Built on the Primer DDD bridge: ever...",
@@ -5563,16 +5533,6 @@
       "description": "A HAXcms theme in the shadcn/ui sidebar layout (sidebar, inset panel, header with a breadcrumb), built on the shadcn DDD bridge: every HAX block reads --ddd-* tokens, which point at shadcn and Tailwind tokens while it is active.",
       "package": "@haxtheweb/shadcn-theme",
       "import": "@haxtheweb/shadcn-theme/shadcn-theme.js",
-      "type": "element",
-      "haxCapable": false,
-      "tags": []
-    },
-    {
-      "tag": "shadow-style",
-      "title": "",
-      "description": "write css that is for piercing shadow roots and applying CSS automatically",
-      "package": "@haxtheweb/shadow-style",
-      "import": "@haxtheweb/shadow-style/shadow-style.js",
       "type": "element",
       "haxCapable": false,
       "tags": []

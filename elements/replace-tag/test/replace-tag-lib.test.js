@@ -3,9 +3,7 @@ import { fixture, expect, html, waitUntil } from "@open-wc/testing";
 import "../replace-tag.js";
 import "../lib/LoadingHelper.js";
 import "../lib/PerformanceDetect.js";
-import "../lib/loading-styles.js";
 import { DeviceDetails } from "../lib/PerformanceDetect.js";
-import { WCRegistryLoaderCSS } from "../lib/loading-styles.js";
 import { LoadingHelper } from "../lib/LoadingHelper.js";
 import { PerformanceDetect } from "../lib/PerformanceDetect.js";
 import { I18NManagerStore } from "@haxtheweb/i18n-manager/i18n-manager.js";
@@ -31,12 +29,12 @@ describe("replace-tag basic construction", () => {
     await expect(el).shadowDom.to.be.accessible();
   });
 
-  it("sets laser-loader attribute after evaluateReplaceMethod", async () => {
+  it("leaves no loader attribute behind after evaluateReplaceMethod", async () => {
     const el = await fixture(
       html`<replace-tag with="undefined-rt-b">text</replace-tag>`,
     );
     await new Promise((resolve) => setTimeout(resolve, 200));
-    expect(el.hasAttribute("laser-loader")).to.equal(true);
+    expect(el.hasAttribute("laser-loader")).to.equal(false);
   });
 
   it("sets importingText to Loading... by default", async () => {
@@ -86,24 +84,24 @@ describe("replace-tag basic construction", () => {
 });
 
 describe("replace-tag import-only mode", () => {
-  it("sets laser-loader in import-only mode with undefined tag", async () => {
+  it("waits for view in import-only mode with undefined tag", async () => {
     const el = await fixture(
       html`<replace-tag with="undefined-rt-f" import-only>text</replace-tag>`,
     );
     await new Promise((resolve) => setTimeout(resolve, 200));
-    expect(el.hasAttribute("laser-loader")).to.equal(true);
+    expect(el.importingText).to.equal("Loading...");
   });
 });
 
 describe("replace-tag import-method=view", () => {
-  it("sets laser-loader when import-method is view", async () => {
+  it("shows Loading... when import-method is view", async () => {
     const el = await fixture(
       html`<replace-tag with="undefined-rt-h" import-method="view"
         >text</replace-tag
       >`,
     );
     await new Promise((resolve) => setTimeout(resolve, 200));
-    expect(el.hasAttribute("laser-loader")).to.equal(true);
+    expect(el.importingText).to.equal("Loading...");
   });
 
   it("enters lazy loading path with import-method=view", async () => {
@@ -113,8 +111,6 @@ describe("replace-tag import-method=view", () => {
       >`,
     );
     await new Promise((resolve) => setTimeout(resolve, 500));
-    // laser-loader is set in the same block that creates IntersectionObserver
-    expect(el.hasAttribute("laser-loader")).to.equal(true);
     expect(el.importingText).to.contain("Loading");
   });
 });
@@ -173,7 +169,7 @@ describe("replace-tag handleIntersectionCallback", () => {
 });
 
 describe("replace-tag performanceBasedReplacement", () => {
-  it("sets laser-loader and calls render and runReplacement", async () => {
+  it("calls render and runReplacement", async () => {
     const el = await fixture(
       html`<replace-tag with="undefined-rt-m" import-method="click"
         >text</replace-tag
@@ -185,7 +181,7 @@ describe("replace-tag performanceBasedReplacement", () => {
       replaced = true;
     };
     el.performanceBasedReplacement();
-    expect(el.hasAttribute("laser-loader")).to.equal(true);
+    expect(el.hasAttribute("laser-loader")).to.equal(false);
     expect(el.importingText).to.exist;
     expect(replaced).to.equal(true);
   });
@@ -409,70 +405,6 @@ describe("PerformanceDetect class construction", () => {
 
   it("has correct tag", () => {
     expect(PerformanceDetect.tag).to.equal("performance-detect");
-  });
-});
-
-describe("WCRegistryLoaderCSS function", () => {
-  it("can be called without error", async () => {
-    expect(() => WCRegistryLoaderCSS()).to.not.throw();
-    await new Promise((resolve) => setTimeout(resolve, 50));
-  });
-
-  it("accepts auto=true parameter", async () => {
-    await fixture(html`<replace-tag with="word-count">text</replace-tag>`);
-    await new Promise((resolve) => setTimeout(resolve, 200));
-    expect(() => WCRegistryLoaderCSS(true)).to.not.throw();
-    await new Promise((resolve) => setTimeout(resolve, 50));
-  });
-
-  it("accepts custom parent and selectorBase", async () => {
-    expect(() =>
-      WCRegistryLoaderCSS(false, "div", ":not(:defined)"),
-    ).to.not.throw();
-    await new Promise((resolve) => setTimeout(resolve, 50));
-  });
-
-  it("sets laser-loader attribute when auto=true", async () => {
-    const container = globalThis.document.createElement("div");
-    const child = globalThis.document.createElement("undefined-custom-el");
-    container.appendChild(child);
-    globalThis.document.body.appendChild(container);
-    WCRegistryLoaderCSS(true, "*");
-    await new Promise((resolve) => setTimeout(resolve, 50));
-    expect(child.hasAttribute("laser-loader")).to.equal(true);
-    globalThis.document.body.removeChild(container);
-  });
-
-  it("triggers whenDefined callback after element is defined", async () => {
-    const container = globalThis.document.createElement("div");
-    const child = globalThis.document.createElement("rt-definable-el");
-    child.setAttribute("laser-loader", "laser-loader");
-    container.appendChild(child);
-    globalThis.document.body.appendChild(container);
-    WCRegistryLoaderCSS(false, "*");
-    await new Promise((resolve) => setTimeout(resolve, 50));
-    customElements.define(
-      "rt-definable-el",
-      class extends HTMLElement {
-        constructor() {
-          super();
-        }
-      },
-    );
-    await customElements.whenDefined("rt-definable-el");
-    await new Promise((resolve) => setTimeout(resolve, 200));
-    expect(child.hasAttribute("loaded")).to.equal(true);
-    globalThis.document.body.removeChild(container);
-  });
-
-  it("triggers resize event handler when undefined elements exist", async () => {
-    const container = globalThis.document.createElement("div");
-    const child = globalThis.document.createElement("undefined-resize-el");
-    container.appendChild(child);
-    globalThis.document.body.appendChild(container);
-    globalThis.dispatchEvent(new Event("resize"));
-    await new Promise((resolve) => setTimeout(resolve, 200));
-    globalThis.document.body.removeChild(container);
   });
 });
 

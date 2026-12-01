@@ -52,6 +52,13 @@ export class GlossyPortfolioTheme extends DDDSuper(
           .href + "/../",
     });
     this.title = "";
+    // blocks authored in the portfolio take on Glossy through the DDD bridge
+    // (lib/GlossyDesignSystem.js): its tokens, the page typography and the
+    // underlined content links, plus the Manrope and Inter faces HAX serves.
+    // Turned on here, as the bridge themes do: on a page the server drew,
+    // firstUpdated comes after the takeover wait, and the site's DDD
+    // fallback showed in between (haxtheweb/issues#3431)
+    activateGlossyDesignSystem();
     this.HAXCMSThemeSettings.autoScroll = true;
     this.activeParent = ""; // set with activeItem, used for parentSlug and parentTitle
     this.__disposer = this.__disposer || [];
@@ -82,16 +89,8 @@ export class GlossyPortfolioTheme extends DDDSuper(
     };
   }
 
-  firstUpdated(changedProperties) {
-    super.firstUpdated(changedProperties);
-    // blocks authored in the portfolio take on Glossy through the DDD bridge
-    // (lib/GlossyDesignSystem.js): its tokens, the page typography and the
-    // underlined content links, plus the Manrope and Inter faces HAX serves
-    activateGlossyDesignSystem();
-  }
-
   /**
-   * The design system this theme turns on when it runs (firstUpdated), for
+   * The design system this theme turns on when it is made (constructor), for
    * a server render to put on a drawn page from the start: its page-level
    * styles and the font families it serves (haxtheweb/issues#3431).
    */

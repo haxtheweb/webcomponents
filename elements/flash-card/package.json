@@ -48,7 +48,6 @@
     "@haxtheweb/i18n-manager": "^26.11.0",
     "@haxtheweb/multiple-choice": "^26.11.0",
     "@haxtheweb/schema-behaviors": "^26.11.0",
-    "@haxtheweb/simple-colors": "^26.11.0",
     "@haxtheweb/simple-icon": "^26.11.0",
     "@haxtheweb/simple-toast": "^26.11.0",
     "@haxtheweb/simple-toolbar": "^26.11.0",

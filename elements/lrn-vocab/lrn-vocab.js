@@ -2,7 +2,7 @@
  * Copyright 2019 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
  */
-import { LitElement, html, css, render } from "lit";
+import { LitElement, html, css, render, nothing } from "lit";
 import { SchemaBehaviors } from "@haxtheweb/schema-behaviors/schema-behaviors.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
@@ -85,10 +85,16 @@ class LrnVocab extends SchemaBehaviors(I18NMixin(LitElement)) {
     }, 0);
   }
   render() {
+    // without a term there is nothing to name or define, so no button: an
+    // empty one is a focus stop with no accessible name
     return html`<meta
         property="oer:description"
         content="${this.description}"
-      /><button property="oer:name">${this.term}</button>`;
+      />${
+        this.term
+          ? html`<button property="oer:name">${this.term}</button>`
+          : nothing
+      }`;
   }
 
   static get tag() {

@@ -1,0 +1,217 @@
+{
+  "meta": {
+    "name": "audio-tour",
+    "description": "A phone-first audio tour app on the Pocket theme: tours made of stops, a recording on every stop, and one playlist of every recording, shown with two sample walking tours.",
+    "version": "1.0.0",
+    "created": "2026-12-01T00:00:00.000Z",
+    "type": "skeleton",
+    "priority": 10,
+    "useCaseTitle": "Audio tour",
+    "useCaseDescription": "A phone-first audio tour app on the Pocket theme: tours made of stops, a recording on every stop, and one playlist of every recording, shown with two sample walking tours.",
+    "useCaseImage": "@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-pocket-theme-thumb.jpg",
+    "category": ["App"],
+    "tags": ["audio", "tour", "app", "walking", "playlist"],
+    "attributes": []
+  },
+  "site": {
+    "name": "audio-tour",
+    "description": "Audio tour, a sample app of self-guided walking tours.",
+    "theme": "pocket-theme",
+    "settings": {
+      "lang": "en-US",
+      "publishPagesOn": true,
+      "canonical": true
+    }
+  },
+  "theme": {
+    "hexCode": "#2e7d32",
+    "cssVariable": "--simple-colors-default-theme-green-7",
+    "icon": "av:queue-music",
+    "image": "@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-pocket-theme-thumb.jpg"
+  },
+  "build": {
+    "type": "skeleton",
+    "structure": "from-skeleton",
+    "items": [
+      {
+        "id": "audio-tour-welcome",
+        "title": "Welcome",
+        "slug": "welcome",
+        "order": 0,
+        "parent": null,
+        "indent": 0,
+        "content": "<p>This is a sample audio tour app made with HAX. Each tour is a set of stops, and each stop is a page with a short recording, written out underneath for anyone who would rather read.</p>\n<h2>How to listen</h2>\n<ol>\n  <li><strong>Pick a tour.</strong> Each tour says how long it takes and how far it goes.</li>\n  <li><strong>Press play at each stop.</strong> The words are written out below every recording.</li>\n  <li><strong>Keep walking.</strong> Audio keeps playing when you move to the next stop, and the Playlist button holds every recording on the site.</li>\n</ol>\n<p>To make it your own, replace the recordings and words on each stop page with yours.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": [],
+          "image": "files/audio-tour/welcome.jpg"
+        }
+      },
+      {
+        "id": "audio-tour-tours",
+        "title": "Tours",
+        "slug": "tours",
+        "order": 1,
+        "parent": null,
+        "indent": 0,
+        "content": "<p>Two short tours to show the idea: one about a place's history, one about paying attention.</p>\n<p>Swipe through the tours, or open one to see its stops.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": [],
+          "image": "files/audio-tour/tours.jpg",
+          "icon": "maps:directions-walk"
+        }
+      },
+      {
+        "id": "audio-tour-main-street",
+        "title": "Main Street history walk",
+        "slug": "tours/main-street",
+        "order": 2,
+        "parent": "audio-tour-tours",
+        "indent": 1,
+        "content": "<p>A short walk down Main Street, one stop per block, about the buildings that are still standing.</p>\n<ul>\n  <li><strong>Time:</strong> about 15 minutes</li>\n  <li><strong>Distance:</strong> 1 km</li>\n  <li><strong>Stops:</strong> 3, each with a short recording</li>\n</ul>\n<h2>About this tour</h2>\n<p>Every town has a main street that has been rebuilt more than once. These three stops show how to tell a place's story where people are standing: what to look at, what used to be there, and one question to take with you.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": [],
+          "image": "files/audio-tour/main-street.jpg"
+        }
+      },
+      {
+        "id": "audio-tour-main-street-stop-1",
+        "title": "Stop 1: The old train depot",
+        "slug": "tours/main-street/stop-1",
+        "order": 3,
+        "parent": "audio-tour-main-street",
+        "indent": 2,
+        "content": "<p><strong>Where:</strong> The brick building at the end of the platform.</p>\n<audio-player source=\"files/audio-tour/main-street-1.mp3\" media-title=\"Main Street history walk, stop 1: The old train depot\"></audio-player>\n<h2>Look for</h2>\n<p>Find the faded painted sign high on the brick wall.</p>\n<a11y-collapse heading-button=\"\" heading=\"Read the recording\">\n  <div><p>Welcome to the Main Street history walk. You are standing at the old train depot. For fifty years, this is where the town met the rest of the world. Look up at the brick wall and find the faded painted sign. Signs like this were painted by hand, and they outlived the businesses they advertised. When you are ready, walk one block toward the bank on the corner.</p></div>\n</a11y-collapse>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": [],
+          "image": "files/audio-tour/main-street.jpg"
+        }
+      },
+      {
+        "id": "audio-tour-main-street-stop-2",
+        "title": "Stop 2: The bank corner",
+        "slug": "tours/main-street/stop-2",
+        "order": 4,
+        "parent": "audio-tour-main-street",
+        "indent": 2,
+        "content": "<p><strong>Where:</strong> The stone building with columns at the first intersection.</p>\n<audio-player source=\"files/audio-tour/main-street-2.mp3\" media-title=\"Main Street history walk, stop 2: The bank corner\"></audio-player>\n<h2>Look for</h2>\n<p>Count the columns, then look for the date carved above the door.</p>\n<a11y-collapse heading-button=\"\" heading=\"Read the recording\">\n  <div><p>This is the bank corner. Banks were built to look permanent, so people would trust them with their money. That is why this one is stone, with columns, on the busiest corner in town. Look for the date carved above the door. Then look across the street at the newest building you can see, and think about which one will still be here in a hundred years.</p></div>\n</a11y-collapse>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": [],
+          "image": "files/audio-tour/main-street.jpg"
+        }
+      },
+      {
+        "id": "audio-tour-main-street-stop-3",
+        "title": "Stop 3: The town green",
+        "slug": "tours/main-street/stop-3",
+        "order": 5,
+        "parent": "audio-tour-main-street",
+        "indent": 2,
+        "content": "<p><strong>Where:</strong> The open lawn with the bandstand.</p>\n<audio-player source=\"files/audio-tour/main-street-3.mp3\" media-title=\"Main Street history walk, stop 3: The town green\"></audio-player>\n<h2>Look for</h2>\n<p>Find the oldest tree on the green.</p>\n<a11y-collapse heading-button=\"\" heading=\"Read the recording\">\n  <div><p>You have reached the town green. Before there were sidewalks or storefronts, this open space is where people gathered, traded and celebrated. Find the oldest tree on the green. It has seen every version of Main Street you walked past today. That is the end of the walk. Thank you for listening.</p></div>\n</a11y-collapse>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": [],
+          "image": "files/audio-tour/main-street.jpg"
+        }
+      },
+      {
+        "id": "audio-tour-garden",
+        "title": "Garden listening walk",
+        "slug": "tours/garden",
+        "order": 6,
+        "parent": "audio-tour-tours",
+        "indent": 1,
+        "content": "<p>A slow loop through any garden or park, listening for one kind of sound at each stop.</p>\n<ul>\n  <li><strong>Time:</strong> about 10 minutes</li>\n  <li><strong>Distance:</strong> 500 m</li>\n  <li><strong>Stops:</strong> 3, each with a short recording</li>\n</ul>\n<h2>About this tour</h2>\n<p>Audio tours do not have to be about history. This one guides attention instead of facts: each stop asks you to listen for something different and notice what you usually tune out.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": [],
+          "image": "files/audio-tour/garden.jpg"
+        }
+      },
+      {
+        "id": "audio-tour-garden-stop-1",
+        "title": "Stop 1: The gate",
+        "slug": "tours/garden/stop-1",
+        "order": 7,
+        "parent": "audio-tour-garden",
+        "indent": 2,
+        "content": "<p><strong>Where:</strong> Any entrance to a garden or park.</p>\n<audio-player source=\"files/audio-tour/garden-1.mp3\" media-title=\"Garden listening walk, stop 1: The gate\"></audio-player>\n<h2>Look for</h2>\n<p>Listen for the farthest sound you can hear.</p>\n<a11y-collapse heading-button=\"\" heading=\"Read the recording\">\n  <div><p>Welcome to the garden listening walk. Stand just inside the gate and close your eyes if it is safe to do so. Listen for the farthest sound you can hear. Then the nearest. Most of the time we hear both without noticing either. Open your eyes and walk slowly to the water.</p></div>\n</a11y-collapse>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": [],
+          "image": "files/audio-tour/garden.jpg"
+        }
+      },
+      {
+        "id": "audio-tour-garden-stop-2",
+        "title": "Stop 2: The pond",
+        "slug": "tours/garden/stop-2",
+        "order": 8,
+        "parent": "audio-tour-garden",
+        "indent": 2,
+        "content": "<p><strong>Where:</strong> The nearest water: a pond, fountain or stream.</p>\n<audio-player source=\"files/audio-tour/garden-2.mp3\" media-title=\"Garden listening walk, stop 2: The pond\"></audio-player>\n<h2>Look for</h2>\n<p>Listen for water, birds and wind, one at a time.</p>\n<a11y-collapse heading-button=\"\" heading=\"Read the recording\">\n  <div><p>This is the pond. Try to hear three things one at a time: water, then birds, then wind. Give each one a few breaths before moving to the next. If your mind wanders, that is fine. Just come back to the sound you were on.</p></div>\n</a11y-collapse>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": [],
+          "image": "files/audio-tour/garden.jpg"
+        }
+      },
+      {
+        "id": "audio-tour-garden-stop-3",
+        "title": "Stop 3: The bench",
+        "slug": "tours/garden/stop-3",
+        "order": 9,
+        "parent": "audio-tour-garden",
+        "indent": 2,
+        "content": "<p><strong>Where:</strong> Any bench or place to sit.</p>\n<audio-player source=\"files/audio-tour/garden-3.mp3\" media-title=\"Garden listening walk, stop 3: The bench\"></audio-player>\n<h2>Look for</h2>\n<p>Notice how the garden sounds different sitting down.</p>\n<a11y-collapse heading-button=\"\" heading=\"Read the recording\">\n  <div><p>Take a seat on the bench. The garden sounds different when you are still. Notice what has changed since you sat down. When you are ready, walk back to the gate at whatever pace feels right. Thank you for listening.</p></div>\n</a11y-collapse>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": [],
+          "image": "files/audio-tour/garden.jpg"
+        }
+      },
+      {
+        "id": "audio-tour-about",
+        "title": "About",
+        "slug": "about",
+        "order": 10,
+        "parent": null,
+        "indent": 0,
+        "content": "<p>This app is an ordinary HAX site. The Pocket theme reads its outline as an app: the first page is home, a section with pages under it becomes a set of cards to swipe through, and a page with stops under it becomes a numbered tour.</p>\n<h2>How the audio works</h2>\n<ul>\n  <li>Each stop page has its own audio player and its own recording, stored with the site.</li>\n  <li>The round Playlist button gathers every recording on the site, in outline order, into one list.</li>\n  <li>If you move to another page while a recording plays, it keeps playing from the same spot.</li>\n</ul>\n<h2>Listen safely</h2>\n<p>Keep the volume low enough to hear traffic and people around you, and stop walking before you close your eyes.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": [],
+          "image": "files/audio-tour/welcome.jpg",
+          "icon": "icons:info-outline"
+        }
+      }
+    ],
+    "files": {
+      "files/audio-tour/garden-1.mp3": "https://webcomponents.hax.cloud/elements/pocket-theme/demo/files/audio-tour/garden-1.mp3",
+      "files/audio-tour/garden-2.mp3": "https://webcomponents.hax.cloud/elements/pocket-theme/demo/files/audio-tour/garden-2.mp3",
+      "files/audio-tour/garden-3.mp3": "https://webcomponents.hax.cloud/elements/pocket-theme/demo/files/audio-tour/garden-3.mp3",
+      "files/audio-tour/garden.jpg": "https://webcomponents.hax.cloud/elements/pocket-theme/demo/files/audio-tour/garden.jpg",
+      "files/audio-tour/main-street-1.mp3": "https://webcomponents.hax.cloud/elements/pocket-theme/demo/files/audio-tour/main-street-1.mp3",
+      "files/audio-tour/main-street-2.mp3": "https://webcomponents.hax.cloud/elements/pocket-theme/demo/files/audio-tour/main-street-2.mp3",
+      "files/audio-tour/main-street-3.mp3": "https://webcomponents.hax.cloud/elements/pocket-theme/demo/files/audio-tour/main-street-3.mp3",
+      "files/audio-tour/main-street.jpg": "https://webcomponents.hax.cloud/elements/pocket-theme/demo/files/audio-tour/main-street.jpg",
+      "files/audio-tour/tours.jpg": "https://webcomponents.hax.cloud/elements/pocket-theme/demo/files/audio-tour/tours.jpg",
+      "files/audio-tour/welcome.jpg": "https://webcomponents.hax.cloud/elements/pocket-theme/demo/files/audio-tour/welcome.jpg"
+    }
+  }
+}

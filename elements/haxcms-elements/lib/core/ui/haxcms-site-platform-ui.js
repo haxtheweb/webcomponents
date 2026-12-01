@@ -68,6 +68,14 @@ const FEATURE_DEFS = [
       "Enables the Appearance/Theme settings section in site administration.",
   },
   {
+    key: "palette",
+    label: "Change palette",
+    icon: "image:palette",
+    group: "CMS",
+    description:
+      "Lets site owners change the color palette. Turn off to keep the palette the Kit sets.",
+  },
+  {
     key: "authorManifest",
     label: "Author settings",
     icon: "hax:home-edit",
@@ -262,6 +270,9 @@ class HAXCMSSitePlatformUI extends HaxcmsAdminSectionMixin(
       themeManifestFeatureLabel: "Theme settings",
       themeManifestFeatureDescription:
         "Enables the Appearance/Theme settings section in site administration.",
+      paletteFeatureLabel: "Change palette",
+      paletteFeatureDescription:
+        "Lets site owners change the color palette. Turn off to keep the palette the Kit sets.",
       authorManifestFeatureLabel: "Author settings",
       authorManifestFeatureDescription:
         "Enables author profile and author metadata settings in site administration.",
@@ -428,13 +439,6 @@ class HAXCMSSitePlatformUI extends HaxcmsAdminSectionMixin(
           border: 0;
           padding: 0;
           margin: 0;
-        }
-
-        .check-grid {
-          flex: 7;
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-          gap: var(--ddd-spacing-3);
         }
 
         label.check {

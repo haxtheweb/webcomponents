@@ -300,9 +300,6 @@ class CleanOne extends LTIResizingMixin(
           transition: none;
         }
         /* content */
-        .main-section h1 {
-          font-size: 2em;
-        }
         :host([edit-mode]) .main-section {
           outline: 1px solid grey;
           outline-offset: 20px;
@@ -327,9 +324,6 @@ class CleanOne extends LTIResizingMixin(
         .pull-right > div > simple-icon-button-lite,
         .pull-right > site-print-button simple-icon-button-lite {
           padding: 8px;
-        }
-        #emailbtnwrapper {
-          display: inline-flex;
         }
         .main-content ::slotted(*) {
           box-sizing: border-box;
@@ -395,67 +389,17 @@ class CleanOne extends LTIResizingMixin(
           font-size: 2em;
           margin: 0.67em 0;
         }
-        .main-content h2 {
-          font-size: 1.75em;
-        }
-        .main-content h3 {
-          font-size: 1.5em;
-        }
-        .main-content h4 {
-          font-size: 1.25em;
-        }
-        .main-content h5 {
-          font-size: 1em;
-        }
-        .main-content h6 {
-          font-size: 1em;
-          color: var(--ddd-lightDark-2);
-        }
-        .main-content h1,
-        .main-content h2,
-        .main-content h3,
-        .main-content h4,
-        .main-content h5,
-        .main-content h6 {
+        .main-content h1 {
           margin-top: 1.275em;
           margin-bottom: 0.85em;
           font-weight: 700;
-        }
-
-        .main-content h1,
-        .main-content h2,
-        .main-content h3,
-        .main-content h4,
-        .main-content h5 {
           page-break-after: avoid;
         }
-        .main-content blockquote,
-        .main-content dl,
-        .main-content ol,
-        .main-content p,
-        .main-content table,
-        .main-content ul {
-          margin-top: 0;
-          margin-bottom: 0.85em;
-        }
-        .main-content ol,
-        .main-content ul {
-          padding: 0;
-          margin: 0;
-          margin-bottom: 0.85em;
-          padding-left: 2em;
-        }
         article,
-        aside,
-        details,
-        figcaption,
-        figure,
         header,
-        hgroup,
         main,
         nav,
-        section,
-        summary {
+        section {
           display: block;
         }
         footer {
@@ -632,12 +576,6 @@ class CleanOne extends LTIResizingMixin(
           }
         }
         @media (max-width: ${bpBelowLg}px) {
-          .site-body .body-inner {
-            position: static;
-            min-height: calc(100% - 98px);
-          }
-        }
-        @media (max-width: ${bpBelowLg}px) {
           .site-body {
             padding-bottom: 20px;
           }
@@ -732,19 +670,6 @@ class CleanOne extends LTIResizingMixin(
         }
         /* color,font,size switchers */
 
-        .site-header .font-settings .font-enlarge {
-          line-height: 30px;
-          font-size: 1.4em;
-        }
-        .site-header .font-settings .font-reduce {
-          line-height: 30px;
-          font-size: 1em;
-        }
-        .site-header .font-settings .font-reduce {
-          line-height: 30px;
-          font-size: 1em;
-        }
-
         .site-body {
           /* auto, not scroll: no empty scrollbar track on a short page */
           overflow-y: auto;
@@ -756,18 +681,9 @@ class CleanOne extends LTIResizingMixin(
           );
         }
 
-        button,
-        select {
+        button {
           text-transform: none;
-        }
-        button,
-        input {
           line-height: normal;
-        }
-        button,
-        input,
-        select,
-        textarea {
           font-family: inherit;
           font-size: 100%;
           margin: 0;

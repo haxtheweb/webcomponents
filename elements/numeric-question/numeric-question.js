@@ -926,8 +926,8 @@ export class NumericQuestion extends QuestionElement {
           color: var(--ddd-status-missing-ink);
         }
         .nq-reveal {
-          border: var(--ddd-border-size-xs) var(--ddd-status-revealed-line)
-            var(--ddd-status-revealed-signal);
+          border: var(--ddd-status-revealed-width)
+            var(--ddd-status-revealed-line) var(--ddd-status-revealed-signal);
           background-color: var(--ddd-status-revealed-bg);
           color: var(--ddd-status-revealed-ink);
         }

@@ -303,17 +303,6 @@ export class PageFlagComment extends I18NMixin(LitElement) {
         .comment__footer__actions {
           display: flex;
         }
-        .comment__footer__actions__button {
-          background-color: transparent;
-          border: none;
-          color: light-dark(
-            var(--ddd-theme-default-slateGray, #314d64),
-            var(--ddd-theme-default-slateLight, #ccdae6)
-          );
-          font-size: var(--ddd-font-size-6xs, 12px);
-          cursor: pointer;
-          margin-inline-start: 10px;
-        }
       `,
     ];
   }

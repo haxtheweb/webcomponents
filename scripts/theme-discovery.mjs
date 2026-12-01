@@ -12,9 +12,7 @@
 
 import fs from "fs";
 import path from "path";
-import { promisify } from "util";
-import globCallback from "glob";
-const glob = promisify(globCallback);
+import { glob } from "glob";
 
 // Tags that should never surface as user-facing categories
 const BANNED_TAGS = new Set(["Blank", "Personal", "Module"]);
@@ -428,15 +426,21 @@ async function discoverThemes(options = {}) {
 
   try {
     // Find all JavaScript files in elements directory
-    const files = await glob("./elements/**/*.js", {
-      ignore: [
-        "./elements/**/demo/**",
-        "./elements/**/test/**",
-        "./elements/**/node_modules/**",
-        "./elements/**/lib/**/*.haxProperties.json",
-        "./elements/**/*.test.js",
-      ],
-    });
+    // glob 9+ returns unsorted paths without "./"; keep the glob 7 shape
+    // (sorted, "./elements/...") so registry output stays stable
+    const files = (
+      await glob("./elements/**/*.js", {
+        dotRelative: true,
+        posix: true,
+        ignore: [
+          "./elements/**/demo/**",
+          "./elements/**/test/**",
+          "./elements/**/node_modules/**",
+          "./elements/**/lib/**/*.haxProperties.json",
+          "./elements/**/*.test.js",
+        ],
+      })
+    ).sort();
 
     console.log(`📁 Scanning ${files.length} JavaScript files...`);
 

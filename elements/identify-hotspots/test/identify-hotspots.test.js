@@ -422,7 +422,8 @@ describe("identify-hotspots", () => {
       expect(revealed.length).to.equal(2);
       revealed.forEach((r) => {
         const cs = getComputedStyle(r);
-        expect(cs.borderTopStyle).to.equal("dashed");
+        expect(cs.borderTopStyle).to.equal("double");
+        expect(parseFloat(cs.borderTopWidth)).to.be.at.least(3);
         const found = getComputedStyle($(el, ".hs-region[data-state='found']"));
         const miss = getComputedStyle($(el, ".hs-miss"));
         expect(cs.borderTopColor).to.not.equal(miss.borderTopColor);

@@ -190,6 +190,39 @@ describe("haxcms-appearance-admin-dialog", () => {
     });
   });
 
+  describe("a Kit that keeps its palette", () => {
+    const PALETTE = "manifest-metadata-theme-variables-palette";
+    beforeEach(() => {
+      const manifest = makeManifest();
+      manifest.metadata.platform = { features: { palette: false } };
+      store.manifest = manifest;
+    });
+
+    it("offers no palette field, only the accent color", async () => {
+      const el = await appearance({ inShell: true });
+      const group = el
+        ._buildAppearanceGroups(store.manifest)
+        .find((g) => g.key === "palette");
+      const properties = group.fields.map((f) => f.property);
+      expect(properties).to.not.include(PALETTE);
+      expect(properties).to.include(
+        "manifest-metadata-theme-variables-cssVariable",
+      );
+    });
+
+    it("keeps the Kit palette when a theme preview picks another", async () => {
+      const el = await appearance({ inShell: true });
+      el.applyThemePreviewSelection({
+        theme: "polaris-flex-theme",
+        palette: "7",
+      });
+      expect(el.values[PALETTE]).to.equal("2");
+      expect(el.values["manifest-metadata-theme-element"]).to.equal(
+        "polaris-flex-theme",
+      );
+    });
+  });
+
   describe("save payload parity", () => {
     it("sends the loaded values unchanged", async () => {
       const el = await appearance({ inShell: true });

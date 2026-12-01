@@ -159,9 +159,6 @@ class RichTextEditorPrompt extends I18NMixin(
           );
           border-top: 1px solid var(--simple-popover-border-color);
         }
-        .confirm-or-cancel {
-          min-width: 40px;
-        }
       `,
     ];
   }
