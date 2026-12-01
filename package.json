@@ -54,6 +54,7 @@
     "lint:html-templates": "node scripts/html-template-check.mjs",
     "lint:locale-urls": "node scripts/locale-url-check.mjs",
     "lint:dead-code": "node scripts/dead-code-check.mjs",
+    "coverage-sweep": "node scripts/coverage-sweep.mjs",
     "lint:vision": "node scripts/vision-pairs-check.mjs",
     "lint:rules": "node scripts/rule-checks.mjs all",
     "lint:baseline-apis": "node scripts/baseline-apis-check.mjs --base origin/master",
