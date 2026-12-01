@@ -580,31 +580,15 @@ class HaxUploadField extends winEventsElement(I18NMixin(SimpleFieldsUpload)) {
     return headers;
   }
   /**
-   * Detect the local HAXcms site file store. Both the nodejs and PHP backends
-   * build this connection via siteConnectionJSON with details.author
-   * "HAXCMS" / details.title "Local files" and an add.endPoint of
-   * x/api/v1/files. External app-store providers (YouTube, Unsplash, etc.)
-   * only expose browse operations, so they never reach the upload path; any
-   * custom provider with its own add operation is treated as external.
+   * Detect the local HAXcms site file store: the app store entry both
+   * backends build with details.siteFiles (HAXStore.isSiteFilesApp, which
+   * also accepts the author / title older backends sent). External
+   * providers (YouTube, Unsplash, etc.) only expose browse operations, so
+   * they never reach the upload path; any custom provider with its own add
+   * operation is treated as external.
    */
   _isLocalHaxcmsStore(app) {
-    if (!app || typeof app !== "object") {
-      return false;
-    }
-    const details =
-      app.details && typeof app.details === "object" ? app.details : null;
-    if (details) {
-      const author = String(details.author || "")
-        .trim()
-        .toLowerCase();
-      const title = String(details.title || "")
-        .trim()
-        .toLowerCase();
-      if (author === "haxcms" || title === "local files") {
-        return true;
-      }
-    }
-    return false;
+    return HAXStore.isSiteFilesApp(app);
   }
   /**
    * Resolve the active node id for v1 file uploads. Prefers the dedicated

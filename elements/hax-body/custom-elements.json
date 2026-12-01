@@ -200,6 +200,16 @@
             },
             {
               "kind": "method",
+              "name": "_contextTarget",
+              "parameters": [
+                {
+                  "name": "node"
+                }
+              ],
+              "description": "what the block bar and motion boxes sit on for a block: the block\nitself, unless its parent draws it somewhere else. A parent that only\nrenders copies of its children (an image-gallery shows its images as\ntiles and keeps the media-image children hidden) offers the\nchildContextTarget hook, which returns what it drew for that child, or\nnothing; it is called with null when its child stops being active."
+            },
+            {
+              "kind": "method",
               "name": "_motionBox",
               "parameters": [
                 {
@@ -208,8 +218,7 @@
                 {
                   "name": "cls"
                 }
-              ],
-              "description": "a box drawn over a block in the motion layer, in this element's\ncoordinates, so nothing is written into the content itself"
+              ]
             },
             {
               "kind": "method",
@@ -385,6 +394,49 @@
             {
               "kind": "method",
               "name": "_blockDragFrame"
+            },
+            {
+              "kind": "method",
+              "name": "_dragGalleryTarget",
+              "parameters": [
+                {
+                  "name": "zone"
+                }
+              ],
+              "description": "an image dragged over the middle half of another image (not one in a\ngallery: dropping there is already a move into it) targets that image:\nletting go makes a gallery of the two. Over a target the blocks hold\nstill so it stays under the pointer, the line hides and the dragged\nimage shrinks onto it; near an image's top or bottom edge it is a move."
+            },
+            {
+              "kind": "method",
+              "name": "_isLooseImage",
+              "parameters": [
+                {
+                  "name": "el"
+                }
+              ],
+              "description": "an image block that is not in a gallery"
+            },
+            {
+              "kind": "method",
+              "name": "haxMakeImageGallery",
+              "parameters": [
+                {
+                  "name": "images"
+                },
+                {
+                  "name": "focus"
+                }
+              ],
+              "description": "wrap images in a new image-gallery where the first of them is (its\ncolumn too, in a grid); the gallery becomes the active block unless\nfocus names another"
+            },
+            {
+              "kind": "method",
+              "name": "haxSplitImageGallery",
+              "parameters": [
+                {
+                  "name": "gallery"
+                }
+              ],
+              "description": "put a gallery's images back on the page as blocks, in order, where the\ngallery was (its column too, in a grid); the first becomes active"
             },
             {
               "kind": "method",
@@ -1695,7 +1747,7 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ addContent: \"Add Content\", cantBeTransformed: \"Sorry, this can not be transformed!\", typeForQuickActions: \"Type '/' for quick actions\", addBlockHere: \"Add a block here (/)\", leaveEditingHint: \"Editing. Tab indents text. To leave the editing area, press Escape, then Tab.\", }"
+              "default": "{ addContent: \"Add Content\", cantBeTransformed: \"Sorry, this can not be transformed!\", typeForQuickActions: \"Type '/' for quick actions\", addBlockHere: \"Add a block here (/)\", makeAGallery: \"Make a gallery\", leaveEditingHint: \"Editing. Tab indents text. To leave the editing area, press Escape, then Tab.\", }"
             },
             {
               "kind": "field",
@@ -2703,6 +2755,77 @@
           "declaration": {
             "name": "HaxCancelDialog",
             "module": "lib/hax-cancel-dialog.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "lib/hax-community.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "HAX_COMMUNITY_PRIORITY",
+          "type": {
+            "text": "number"
+          },
+          "default": "100000",
+          "description": "Merlin's Community group, defined in one place for the editor (hax-store)\nand the sites dashboard (app-hax). It sits at the very end of Merlin's\nlist (a high priority sinks it), so what can be done right now comes\nfirst. Contributing leads the group: the goggles, defined by the HAXcms\neditor and the dashboard at HAX_COMMUNITY_PRIORITY - 1."
+        },
+        {
+          "kind": "variable",
+          "name": "HAX_COMMUNITY_CONTEXT",
+          "type": {
+            "text": "array"
+          },
+          "default": "[\"community\", \"*\"]",
+          "description": "Where the group shows: the editor's \"community\" context and anywhere\nglobal (\"*\", the dashboard), whichever defines it first on a page."
+        },
+        {
+          "kind": "function",
+          "name": "defineCommunityOptions",
+          "parameters": [
+            {
+              "name": "merlin",
+              "description": "the SuperDaemon instance",
+              "type": {
+                "text": "object"
+              }
+            },
+            {
+              "name": "host",
+              "description": "the element defining them; its `t` holds\n`userTutorials` and `joinHaxCommunity`, and it has `_openExternalLink`",
+              "type": {
+                "text": "object"
+              }
+            }
+          ],
+          "description": "Tutorials and the Discord, once per Merlin."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "HAX_COMMUNITY_PRIORITY",
+          "declaration": {
+            "name": "HAX_COMMUNITY_PRIORITY",
+            "module": "lib/hax-community.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "HAX_COMMUNITY_CONTEXT",
+          "declaration": {
+            "name": "HAX_COMMUNITY_CONTEXT",
+            "module": "lib/hax-community.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "defineCommunityOptions",
+          "declaration": {
+            "name": "defineCommunityOptions",
+            "module": "lib/hax-community.js"
           }
         }
       ]
@@ -6990,6 +7113,11 @@
             },
             {
               "kind": "method",
+              "name": "_galleryMenuItems",
+              "description": "Make image gallery wraps the active image in a new gallery (drop or\ndrag more images onto it); Split into images puts a gallery's images\nback on the page, from the gallery or from one of its images"
+            },
+            {
+              "kind": "method",
               "name": "_nameLayout",
               "parameters": [
                 {
@@ -7000,6 +7128,16 @@
             {
               "kind": "method",
               "name": "_toggleMore"
+            },
+            {
+              "kind": "method",
+              "name": "_extraKeydown",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ],
+              "description": "Escape inside the extra tools folds them away and puts focus back on\nthe More tools button, the way the menus return focus to theirs"
             },
             {
               "kind": "method",
@@ -7192,7 +7330,7 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ edit: \"Edit\", dragHandle: \"Drag handle\", moveUp: \"Move up\", moveDown: \"Move down\", addColumn: \"Add column\", removeColumn: \"Remove column\", remove: \"Remove\", duplicate: \"Duplicate\", confirmDelete: \"Confirm delete\", changeTo: \"Change to\", editElement: \"Edit Mode\", modifyHTMLSource: \"Modify HTML source\", regions: \"Available regions\", insertItemAbove: \"Insert item above\", insertItemAboveOrBelow: \"Insert item above or below\", insertItemBelow: \"Insert item below\", selectLayout: \"Select Layout Element\", lockContent: \"Lock content\", unlockContent: \"Unlock content\", layout: \"Layout\", columnLayout: \"Column Layout\", moreTools: \"More tools\", fewerTools: \"Fewer tools\", format: \"Format\", textAlignment: \"Text alignment\", left: \"Left\", center: \"Center\", right: \"Right\", blockP: \"Paragraph\", blockH2: \"Heading 2\", blockH3: \"Heading 3\", blockH4: \"Heading 4\", blockH5: \"Heading 5\", blockH6: \"Heading 6\", blockquote: \"Blockquote\", blockPre: \"Preformatted\", bulletedList: \"Bulleted list\", numberedList: \"Numbered list\", heading: \"Heading\", image: \"Image\", columns: \"Columns\", blocks: \"Blocks…\", allBlocks: \"all blocks\", back: \"Back\", indent: \"Indent\", outdent: \"Outdent\", listsOnly: \"Lists only\", notInLayout: \"Not inside a layout\", moveToColumn: \"Move to column\", dragHint: \"Drag, or use the up and down arrow keys\", confirmHint: \"Click again to remove, Escape to keep\", editingHTML: \"Editing HTML\", applyChanges: \"Apply changes\", cancel: \"Cancel\", layout1: \"1: full width\", \"layout1-1\": \"2: equal width\", \"layout2-1\": \"2: wide & narrow\", \"layout1-2\": \"2: narrow & wide\", \"layout3-1\": \"2: wider & narrower\", \"layout1-3\": \"2: narrower & wider\", \"layout1-1-1\": \"3: equal width\", \"layout2-1-1\": \"3: wide, narrow, and narrow\", \"layout1-2-1\": \"3: narrow, wide, and narrow\", \"layout1-1-2\": \"3: narrow, narrow, and wide\", \"layout2-1-2\": \"3: wide, narrow, and wide\", \"layout1-1-1-1\": \"4: equal width\", }"
+              "default": "{ edit: \"Edit\", dragHandle: \"Drag handle\", moveUp: \"Move up\", moveDown: \"Move down\", addColumn: \"Add column\", removeColumn: \"Remove column\", remove: \"Remove\", duplicate: \"Duplicate\", confirmDelete: \"Confirm delete\", changeTo: \"Change to\", editElement: \"Edit Mode\", modifyHTMLSource: \"Modify HTML source\", regions: \"Available regions\", insertItemAbove: \"Insert item above\", insertItemAboveOrBelow: \"Insert item above or below\", insertItemBelow: \"Insert item below\", selectLayout: \"Select Layout Element\", lockContent: \"Lock content\", unlockContent: \"Unlock content\", layout: \"Layout\", columnLayout: \"Column Layout\", moreTools: \"More tools\", fewerTools: \"Fewer tools\", format: \"Format\", textAlignment: \"Text alignment\", left: \"Left\", center: \"Center\", right: \"Right\", blockP: \"Paragraph\", blockH2: \"Heading 2\", blockH3: \"Heading 3\", blockH4: \"Heading 4\", blockH5: \"Heading 5\", blockH6: \"Heading 6\", blockquote: \"Blockquote\", blockPre: \"Preformatted\", bulletedList: \"Bulleted list\", numberedList: \"Numbered list\", heading: \"Heading\", image: \"Image\", columns: \"Columns\", blocksMenu: \"Blocks…\", allBlocks: \"all blocks\", back: \"Back\", indent: \"Indent\", outdent: \"Outdent\", listsOnly: \"Lists only\", notInLayout: \"Not inside a layout\", makeImageGallery: \"Make image gallery\", splitImageGallery: \"Split into images\", imagesOnly: \"Images only\", galleriesOnly: \"Galleries only\", inAGallery: \"In a gallery\", moveToColumn: \"Move to column\", dragHint: \"Drag, or use the up and down arrow keys\", confirmHint: \"Click again to remove, Escape to keep\", editingHTML: \"Editing HTML\", applyChanges: \"Apply changes\", cancel: \"Cancel\", layout1: \"1: full width\", \"layout1-1\": \"2: equal width\", \"layout2-1\": \"2: wide & narrow\", \"layout1-2\": \"2: narrow & wide\", \"layout3-1\": \"2: wider & narrower\", \"layout1-3\": \"2: narrower & wider\", \"layout1-1-1\": \"3: equal width\", \"layout2-1-1\": \"3: wide, narrow, and narrow\", \"layout1-2-1\": \"3: narrow, wide, and narrow\", \"layout1-1-2\": \"3: narrow, narrow, and wide\", \"layout2-1-2\": \"3: wide, narrow, and wide\", \"layout1-1-1-1\": \"4: equal width\", }"
             },
             {
               "kind": "field",
@@ -8077,13 +8215,22 @@
             },
             {
               "kind": "method",
+              "name": "isSiteFilesApp",
+              "parameters": [
+                {
+                  "name": "app"
+                }
+              ],
+              "description": "Is this app store entry the site's own file store? HAXcms backends mark\nit with details.siteFiles; older backends only gave it the author\n\"HAXCMS\" or the title \"Local files\", which still count."
+            },
+            {
+              "kind": "method",
               "name": "_isImageElement",
               "parameters": [
                 {
                   "name": "element"
                 }
-              ],
-              "description": "Check if an element is an image element by tag name or schema metadata"
+              ]
             },
             {
               "kind": "method",
@@ -8821,89 +8968,6 @@
             },
             {
               "kind": "method",
-              "name": "_haxStoreContributeUrl",
-              "parameters": [
-                {
-                  "name": "title",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "tags",
-                  "description": "comma separated labels",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "body",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "The new-issue link (unified haxtheweb/issues queue) for a report, with\nthe title and body prefilled",
-              "return": {
-                "type": {
-                  "text": "string"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "merlinSuggestionUrl",
-              "parameters": [
-                {
-                  "name": "tags",
-                  "description": "comma separated labels",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "daemonTerm",
-                  "default": "null",
-                  "description": "what was searched in Merlin",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "The new-issue link for a Merlin command request. Synchronous so it can\nbe a real href (keyboard reachable, never caught by pop-up blocking).",
-              "return": {
-                "type": {
-                  "text": "string"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "_haxStoreContribute",
-              "parameters": [
-                {
-                  "name": "type"
-                },
-                {
-                  "name": "tags"
-                },
-                {
-                  "name": "daemonTerm",
-                  "default": "null"
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "getOperatingSystem",
-              "return": {
-                "type": {
-                  "text": "string"
-                }
-              }
-            },
-            {
-              "kind": "method",
               "name": "_richTextEditorPromptOpen",
               "parameters": [
                 {
@@ -9274,7 +9338,7 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ close: \"Close\", uploadSuccessful: \"Upload successful!\", cantHandleLinkType: \"Sorry, HAX doesn't know how to handle that type of link yet.\", pickHowToPresent: \"Pick how to present this {type}\", transformFailedFileLink: \"Post-upload transform failed; inserted a file link.\", imageReplaced: \"Image replaced\", imageGalleryCreated: \"Image gallery created successfully!\", imageAddedToGallery: \"Image added to gallery successfully!\", mediaPlaylistCreated: \"Media playlist created successfully!\", mediaAddedToPlaylist: \"Media added to playlist successfully!\", imageGalleryCreatedAddMore: \"Image gallery created! Add more images by editing the gallery.\", notAValidTag: \"{tag} is not a valid tag\", termsOfService: \"Terms of service:\", searchApp: \"Search {title}\", insertEmoji: \"Insert emoji\", insertEmojiInline: \"Insert emoji (inline token)\", searchForEmoji: \"Search for an emoji\", insertSymbol: \"Insert symbol\", insertSymbolInline: \"Insert symbol (inline token)\", searchForSymbol: \"Search for a symbol\", joinHaxCommunity: \"Join HAX community\", userTutorials: \"User Tutorials\", // no longer in Merlin; kept until the nightly translations drop it // from every locale (translated files may not have keys en lacks) haxTeachingExcellence: \"HAX Teaching Excellence\", reportAnIssueTogether: \"Report an issue together\", leaveWithoutSaving: \"Are you sure you want to leave? Your work will not be saved!\", letsLearnHax: \"Let's learn HAX\", }"
+              "default": "{ close: \"Close\", uploadSuccessful: \"Upload successful!\", cantHandleLinkType: \"Sorry, HAX doesn't know how to handle that type of link yet.\", pickHowToPresent: \"Pick how to present this {type}\", transformFailedFileLink: \"Post-upload transform failed; inserted a file link.\", imageReplaced: \"Image replaced\", imageGalleryCreated: \"Image gallery created successfully!\", imageAddedToGallery: \"Image added to gallery successfully!\", mediaPlaylistCreated: \"Media playlist created successfully!\", mediaAddedToPlaylist: \"Media added to playlist successfully!\", imageGalleryCreatedAddMore: \"Image gallery created! Add more images by editing the gallery.\", notAValidTag: \"{tag} is not a valid tag\", termsOfService: \"Terms of service:\", searchApp: \"Search {title}\", insertEmoji: \"Insert emoji\", insertEmojiInline: \"Insert emoji (inline token)\", searchForEmoji: \"Search for an emoji\", insertSymbol: \"Insert symbol\", insertSymbolInline: \"Insert symbol (inline token)\", searchForSymbol: \"Search for a symbol\", joinHaxCommunity: \"Join HAX community\", userTutorials: \"User Tutorials\", // no longer in Merlin; kept until the nightly translations drop them // from every locale (translated files may not have keys en lacks) haxTeachingExcellence: \"HAX Teaching Excellence\", reportAnIssueTogether: \"Report an issue together\", leaveWithoutSaving: \"Are you sure you want to leave? Your work will not be saved!\", letsLearnHax: \"Let's learn HAX\", }"
             },
             {
               "kind": "field",
@@ -12605,6 +12669,376 @@
     },
     {
       "kind": "javascript-module",
+      "path": "lib/hax-tray-files.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "`hax-tray-files`\nThe Files view of the tray's add panel (Blocks | Templates | Files).\nShows one media source at a time. It opens on the site's own files (the\napp store entry HAXStore.isSiteFilesApp finds) and a Source select\nswitches to any other media app in the store. The site's files come from\nthe site API (@site/listFiles: paged, filtered by name on the server);\nevery other source goes through the broker Merlin's media search uses\n(HAXStore.appSearch). Either way HAXStore.guessGizmo picks the block. A\nclick inserts below the active block; a drag uses the tray's drag path\n(HAXStore.__dragTarget), so a file dropped on an image makes a gallery.\nWhatever slots into after-filter (the tray's upload field) shows under\nthe filter for the site's files only.",
+          "name": "HaxTrayFiles",
+          "members": [
+            {
+              "kind": "field",
+              "name": "tag",
+              "static": true,
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "app",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "isSiteFiles",
+              "description": "the selected source is the site's own files",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "_usesSiteApi",
+              "description": "the site API answers for the site's files (a HAXcms backend)",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "_name",
+              "parameters": [
+                {
+                  "name": "app"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_listTemplate",
+              "parameters": [
+                {
+                  "name": "shown"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_footTemplate",
+              "parameters": [
+                {
+                  "name": "shown"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_sourceChanged",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_likeChanged",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_filterKeydown",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_showMore"
+            },
+            {
+              "kind": "method",
+              "name": "_load",
+              "parameters": [
+                {
+                  "name": "offset",
+                  "default": "0"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_loadSiteFiles",
+              "parameters": [
+                {
+                  "name": "offset"
+                }
+              ],
+              "description": "the site's files from the site API, the list Files admin shows"
+            },
+            {
+              "kind": "method",
+              "name": "_typeOf",
+              "parameters": [
+                {
+                  "name": "mimetype"
+                },
+                {
+                  "name": "source"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_loadFromApp",
+              "parameters": [
+                {
+                  "name": "app"
+                }
+              ],
+              "description": "another source: the same request Merlin's \"Search <source>\" makes,\nthrough the same broker, so it behaves the same in both places"
+            },
+            {
+              "kind": "method",
+              "name": "_shown"
+            },
+            {
+              "kind": "method",
+              "name": "_element",
+              "parameters": [
+                {
+                  "name": "item"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_insert",
+              "parameters": [
+                {
+                  "name": "e"
+                },
+                {
+                  "name": "item"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_dragStart",
+              "parameters": [
+                {
+                  "name": "e"
+                },
+                {
+                  "name": "item"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_manage",
+              "description": "Files admin, where files are uploaded in bulk, renamed and removed"
+            },
+            {
+              "kind": "field",
+              "name": "apps",
+              "privacy": "public",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "attribute": "apps"
+            },
+            {
+              "kind": "field",
+              "name": "appIndex",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "-1",
+              "attribute": "app-index"
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "privacy": "public",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "attribute": "items"
+            },
+            {
+              "kind": "field",
+              "name": "total",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "attribute": "total"
+            },
+            {
+              "kind": "field",
+              "name": "like",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "like"
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "loading",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "error"
+            },
+            {
+              "kind": "field",
+              "name": "hidden",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "hidden",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "t",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ source: \"Source\", siteFiles: \"Site files\", filterFiles: \"Filter files\", searchSource: \"Search {source}\", insertFile: \"Insert {name}\", fileCount: \"{n} files\", fileCountOne: \"1 file\", fileCountOf: \"{n} of {total} files\", showMore: \"Show more\", noFilesMatch: \"No files match\", noFilesYet: \"No files yet. Drop files above to upload them.\", loadingFiles: \"Loading files\", couldNotReach: \"Could not reach {source}\", manageFiles: \"Manage files\", }"
+            }
+          ],
+          "events": [
+            {
+              "name": "hax-tray-files-manage",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "apps",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "fieldName": "apps"
+            },
+            {
+              "name": "app-index",
+              "type": {
+                "text": "number"
+              },
+              "default": "-1",
+              "fieldName": "appIndex"
+            },
+            {
+              "name": "items",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "fieldName": "items"
+            },
+            {
+              "name": "total",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "fieldName": "total"
+            },
+            {
+              "name": "like",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "like"
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "loading"
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "error"
+            },
+            {
+              "name": "hidden",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "hidden"
+            }
+          ],
+          "mixins": [
+            {
+              "name": "I18NMixin",
+              "package": "@haxtheweb/i18n-manager/lib/I18NMixin.js"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "declaration": {
+            "name": "HaxTrayFiles",
+            "module": "lib/hax-tray-files.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "HaxTrayFiles",
+          "declaration": {
+            "name": "HaxTrayFiles",
+            "module": "lib/hax-tray-files.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "lib/hax-tray-upload.js",
       "declarations": [
         {
@@ -12810,7 +13244,7 @@
                   "name": "app"
                 }
               ],
-              "description": "Detect the local HAXcms site file store. Both the nodejs and PHP backends\nbuild this connection via siteConnectionJSON with details.author\n\"HAXCMS\" / details.title \"Local files\" and an add.endPoint of\nx/api/v1/files. External app-store providers (YouTube, Unsplash, etc.)\nonly expose browse operations, so they never reach the upload path; any\ncustom provider with its own add operation is treated as external.",
+              "description": "Detect the local HAXcms site file store: the app store entry both\nbackends build with details.siteFiles (HAXStore.isSiteFilesApp, which\nalso accepts the author / title older backends sent). External\nproviders (YouTube, Unsplash, etc.) only expose browse operations, so\nthey never reach the upload path; any custom provider with its own add\noperation is treated as external.",
               "inheritedFrom": {
                 "name": "HaxUploadField",
                 "module": "lib/hax-upload-field.js"
@@ -13622,7 +14056,7 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ ...this.t, whereUpload: \"Where would you like to upload this\", serverStorageLocationCantHandle: \"Server storage location can't handle\", fileUploadsMustHaveAFileExtension: \"File uploads must have a file extension\", uploads: \"uploads\", dropMediaHereOr: \"Drop media here or\", selectMedia: \"Select media\", upload: \"Upload\", takePhoto: \"Take photo\", recordAudio: \"Record audio\", cancel: \"Cancel\", uploadMedia: \"Upload media\", uploadDisabled: \"Uploading media is disabled for this site\", uploadOfFileFailed: \"Could not upload {name}: {reason}\", uploadFailedReason: \"the server did not accept it\", imageInfo: \"Image info\", size: \"Size\", dimensions: \"Dimensions\", type: \"Type\", done: \"done\", noFileUuid: \"File reference unavailable; re-upload to enable actions.\", fileOpsUnavailable: \"File operations are not available for this site.\", fileOpFailed: \"File operation failed.\", fileExtensionNotAllowed: \"This field only accepts the following file types:\", fileTypeNotAllowed: \"This field only accepts the following media types:\", transformFailed: \"Post-upload transform failed; the original file was kept.\", imageGalleryCreated: \"Image gallery created successfully!\", updated: \"Updated\", kindImage: \"Image\", editImage: \"Edit image\", crop: \"Crop\", scale: \"Scale\", rotate: \"Rotate\", transform: \"Transform\", compress: \"Compress\", convertJpg: \"Convert to JPG\", sepia: \"Sepia\", blackAndWhite: \"Black and white\", chooseScale: \"Scale this image to\", chooseTransform: \"Transform this image\", chooseCompress: \"Compress this image\", recommendedScale: \"Recommended: {size} or smaller\", scaleTo: \"Scale to {size}\", recommendedCompress: \"Recommended: compress to load faster\", compressLevel: \"Compress ({quality})\", download: \"Download\", useCroppedImage: \"Use cropped image\", cropNote: \"Saves a new file, {name}, and uses it in this block. The original stays in Files.\", savedAs: \"Saved\", savedNote: \"{name}. The original is still in Files.\", cropFailed: \"Unable to save the cropped image.\", timeAgo: \"{time} ago\", justNow: \"Just now\", month: \"month\", months: \"months\", day: \"day\", days: \"days\", hour: \"hour\", hours: \"hours\", minute: \"minute\", minutes: \"minutes\", second: \"second\", seconds: \"seconds\", }",
+              "default": "{ ...this.t, whereUpload: \"Where would you like to upload this\", serverStorageLocationCantHandle: \"Server storage location can't handle\", fileUploadsMustHaveAFileExtension: \"File uploads must have a file extension\", uploads: \"uploads\", dropMediaHereOr: \"Drop media here or\", selectMedia: \"Select media\", upload: \"Upload\", takePhoto: \"Take photo\", recordAudio: \"Record audio\", cancel: \"Cancel\", uploadMedia: \"Upload media\", uploadDisabled: \"Uploading media is disabled for this site\", uploadOfFileFailed: \"Could not upload {name}: {reason}\", uploadFailedReason: \"the server did not accept it\", uploadServerUnreachable: \"the server could not be reached\", imageInfo: \"Image info\", size: \"Size\", dimensions: \"Dimensions\", type: \"Type\", done: \"done\", noFileUuid: \"File reference unavailable; re-upload to enable actions.\", fileOpsUnavailable: \"File operations are not available for this site.\", fileOpFailed: \"File operation failed.\", fileExtensionNotAllowed: \"This field only accepts the following file types:\", fileTypeNotAllowed: \"This field only accepts the following media types:\", transformFailed: \"Post-upload transform failed; the original file was kept.\", imageGalleryCreated: \"Image gallery created successfully!\", updated: \"Updated\", kindImage: \"Image\", editImage: \"Edit image\", crop: \"Crop\", scale: \"Scale\", rotate: \"Rotate\", transform: \"Transform\", compress: \"Compress\", convertJpg: \"Convert to JPG\", sepia: \"Sepia\", blackAndWhite: \"Black and white\", chooseScale: \"Scale this image to\", chooseTransform: \"Transform this image\", chooseCompress: \"Compress this image\", recommendedScale: \"Recommended: {size} or smaller\", scaleTo: \"Scale to {size}\", recommendedCompress: \"Recommended: compress to load faster\", compressLevel: \"Compress ({quality})\", download: \"Download\", useCroppedImage: \"Use cropped image\", cropNote: \"Saves a new file, {name}, and uses it in this block. The original stays in Files.\", savedAs: \"Saved\", savedNote: \"{name}. The original is still in Files.\", cropFailed: \"Unable to save the cropped image.\", timeAgo: \"{time} ago\", justNow: \"Just now\", month: \"month\", months: \"months\", day: \"day\", days: \"days\", hour: \"hour\", hours: \"hours\", minute: \"minute\", minutes: \"minutes\", second: \"second\", seconds: \"seconds\", }",
               "inheritedFrom": {
                 "name": "HaxUploadField",
                 "module": "lib/hax-upload-field.js"
@@ -14128,7 +14562,7 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ structure: \"Structure\", htmlSource: \"HTML Source\", markdownSource: \"Markdown Source\", sourceFormat: \"Source format\", html: \"HTML\", markdown: \"Markdown\", structureTip: \"View Page Structure\", edit: \"Edit\", save: \"Save\", saveAndEdit: \"Save and edit\", move: \"Move\", close: \"Close\", menuAlignment: \"Menu Alignment\", menuLeft: \"Move\", menuRight: \"Move\", menuPosition: \"Menu position\", changeSideVisually: \"Change which side of the screen the menu is affixed to visually.\", expand: \"Expand\", collapse: \"Collapse\", menuSize: \"Menu size\", menuSizeDescription: \"Expand or collapse the menu visually.\", merlin: \"Search\", summonMerlin: \"Open search and commands\", settings: \"Settings\", source: \"Source\", undo: \"Undo\", redo: \"Redo\", media: \"Media\", blocks: \"Blocks\", cancel: \"Cancel\", cancelWithoutSaving: \"Cancel without saving\", configure: \"Configure\", advanced: \"Advanced\", developer: \"Developer\", alignment: \"Alignment\", left: \"Left\", center: \"Center\", right: \"Right\", search: \"Search\", pages: \"Pages\", templates: \"Templates\", width: \"Width\", content: \"Content\", linkHtmlContentDescription: \"HTML inside this link. Nested elements like images are preserved; edit carefully.\", }"
+              "default": "{ structure: \"Structure\", htmlSource: \"HTML Source\", markdownSource: \"Markdown Source\", sourceFormat: \"Source format\", html: \"HTML\", markdown: \"Markdown\", structureTip: \"View Page Structure\", edit: \"Edit\", save: \"Save\", saveAndEdit: \"Save and edit\", move: \"Move\", close: \"Close\", menuAlignment: \"Menu Alignment\", menuLeft: \"Move\", menuRight: \"Move\", menuPosition: \"Menu position\", changeSideVisually: \"Change which side of the screen the menu is affixed to visually.\", expand: \"Expand\", collapse: \"Collapse\", menuSize: \"Menu size\", menuSizeDescription: \"Expand or collapse the menu visually.\", merlin: \"Search\", summonMerlin: \"Open search and commands\", settings: \"Settings\", source: \"Source\", undo: \"Undo\", redo: \"Redo\", media: \"Media\", blocks: \"Blocks\", cancel: \"Cancel\", configure: \"Configure\", advanced: \"Advanced\", developer: \"Developer\", alignment: \"Alignment\", left: \"Left\", center: \"Center\", right: \"Right\", search: \"Search\", pages: \"Pages\", templates: \"Templates\", files: \"Files\", width: \"Width\", content: \"Content\", linkHtmlContentDescription: \"HTML inside this link. Nested elements like images are preserved; edit carefully.\", }"
             },
             {
               "kind": "field",
@@ -14677,7 +15111,7 @@
           "type": {
             "text": "array"
           },
-          "default": "[ css` body { --simple-fields-field-margin: calc(2 * var(--hax-ui-font-size)); --simple-toolbar-focus-z-index: var(--hax-ui-focus-z-index); --simple-fields-font-family: var(--hax-ui-font-family); --simple-fields-font-size: var(--hax-ui-font-size); --simple-fields-line-height: 135%; --simple-fields-detail-font-size: var(--hax-ui-font-size-sm); --simple-fields-detail-line-height: 120%; --simple-fields-margin: var(--hax-ui-spacing); --simple-fields-background-color: var(--hax-ui-background-color); --simple-fields-color: var(--hax-ui-color); --simple-picker-option-active-color: var(--hax-ui-color); --simple-picker-color-active: var(--hax-ui-color); --simple-picker-color: var(--hax-ui-color); --simple-fields-accent-color: var(--hax-ui-color-accent); --simple-fields-accent-color-light: var(--hax-ui-background-color-faded); --simple-fields-error-color: var(--hax-ui-color-danger-secondary); --simple-fields-button-danger-background-color: var( --hax-ui-color-danger ); --simple-fields-button-danger-focus-color: var( --hax-ui-color-danger-secondary ); --simple-fields-button-danger-background-color: var( --hax-ui-background-color ); --simple-fields-secondary-accent-color: var( --hax-ui-color-accent-secondary ); --simple-fields-border-color: var(--hax-ui-color-faded); --simple-fields-fieldset-border-color: rgba(127, 127, 127, 0.2); --simple-fields-legend-text-transform: capitalize; --simple-fields-legend-font-size: var(--hax-ui-font-size-xs); --simple-fields-meta-font-size: var(--hax-ui-font-size-xs); --simple-fields-meta-line-height: 120%; --simple-fields-meta-opacity: 0.7; --simple-fields-button-color: var(--hax-ui-color); --simple-fields-button-background-color: var(--hax-ui-background-color); --simple-fields-button-border-color: var(--hax-ui-border-color); --simple-fields-button-text-transform: capitalize; --simple-fields-border-radius: var(--hax-ui-border-radius); --simple-fields-button-padding-sm: var(--hax-ui-spacing-sm); --simple-fields-button-padding: var(--hax-ui-spacing-sm); --simple-fields-button-toggled-color: var(--hax-ui-color); --simple-fields-button-toggled-background-color: var( --hax-ui-background-color-accent ); --simple-fields-button-toggled-border-color: var(--hax-ui-color-accent); --simple-fields-button-focus-color: var(--hax-ui-color); --simple-fields-button-focus-background-color: var( --hax-ui-background-color-accent ); --simple-fields-button-focus-border-color: var(--hax-ui-color-accent); --simple-fields-button-disabled-color: unset; --simple-fields-button-disabled-background-color: unset; --simple-fields-button-disabled-border-color: unset; --simple-fields-button-disabled-opacity: var( --ddd-state-disabled-opacity, 0.5 ); --hexagon-color: var(--hax-ui-color-accent); } `, ]"
+          "default": "[ css` body { --simple-fields-field-margin: calc(2 * var(--hax-ui-font-size)); --simple-toolbar-focus-z-index: var(--hax-ui-focus-z-index); --simple-fields-font-family: var(--hax-ui-font-family); --simple-fields-font-size: var(--hax-ui-font-size); --simple-fields-line-height: 135%; --simple-fields-detail-font-size: var(--hax-ui-font-size-sm); --simple-fields-detail-line-height: 120%; --simple-fields-margin: var(--hax-ui-spacing); --simple-fields-background-color: var(--hax-ui-background-color); --simple-fields-color: var(--hax-ui-color); --simple-picker-option-active-color: var(--hax-ui-color); --simple-picker-color-active: var(--hax-ui-color); --simple-picker-color: var(--hax-ui-color); --simple-fields-accent-color: var(--hax-ui-color-accent); --simple-fields-accent-color-light: var(--hax-ui-background-color-faded); --simple-fields-error-color: var(--hax-ui-color-danger-secondary); --simple-fields-button-danger-background-color: var( --hax-ui-color-danger ); --simple-fields-button-danger-focus-color: var( --hax-ui-color-danger-secondary ); --simple-fields-button-danger-background-color: var( --hax-ui-background-color ); --simple-fields-secondary-accent-color: var( --hax-ui-color-accent-secondary ); --simple-fields-border-color: var(--hax-ui-color-faded); --simple-fields-fieldset-border-color: rgba(127, 127, 127, 0.2); --simple-fields-legend-text-transform: capitalize; --simple-fields-legend-font-size: var(--hax-ui-font-size-xs); --simple-fields-meta-font-size: var(--hax-ui-font-size-xs); --simple-fields-meta-line-height: 120%; /* descriptions are told apart by size and the faded text color, not by opacity: 0.7 put them under 4.5:1 (3.97:1 on list items) */ --simple-fields-meta-color: var(--hax-ui-color-faded); --simple-fields-meta-opacity: 1; --simple-fields-button-color: var(--hax-ui-color); --simple-fields-button-background-color: var(--hax-ui-background-color); --simple-fields-button-border-color: var(--hax-ui-border-color); --simple-fields-button-text-transform: capitalize; --simple-fields-border-radius: var(--hax-ui-border-radius); --simple-fields-button-padding-sm: var(--hax-ui-spacing-sm); --simple-fields-button-padding: var(--hax-ui-spacing-sm); --simple-fields-button-toggled-color: var(--hax-ui-color); --simple-fields-button-toggled-background-color: var( --hax-ui-background-color-accent ); --simple-fields-button-toggled-border-color: var(--hax-ui-color-accent); --simple-fields-button-focus-color: var(--hax-ui-color); --simple-fields-button-focus-background-color: var( --hax-ui-background-color-accent ); --simple-fields-button-focus-border-color: var(--hax-ui-color-accent); --simple-fields-button-disabled-color: unset; --simple-fields-button-disabled-background-color: unset; --simple-fields-button-disabled-border-color: unset; --simple-fields-button-disabled-opacity: var( --ddd-state-disabled-opacity, 0.5 ); --hexagon-color: var(--hax-ui-color-accent); } `, ]"
         },
         {
           "kind": "variable",
@@ -15062,7 +15496,7 @@
                   "name": "app"
                 }
               ],
-              "description": "Detect the local HAXcms site file store. Both the nodejs and PHP backends\nbuild this connection via siteConnectionJSON with details.author\n\"HAXCMS\" / details.title \"Local files\" and an add.endPoint of\nx/api/v1/files. External app-store providers (YouTube, Unsplash, etc.)\nonly expose browse operations, so they never reach the upload path; any\ncustom provider with its own add operation is treated as external."
+              "description": "Detect the local HAXcms site file store: the app store entry both\nbackends build with details.siteFiles (HAXStore.isSiteFilesApp, which\nalso accepts the author / title older backends sent). External\nproviders (YouTube, Unsplash, etc.) only expose browse operations, so\nthey never reach the upload path; any custom provider with its own add\noperation is treated as external."
             },
             {
               "kind": "method",
@@ -15648,7 +16082,7 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ ...this.t, whereUpload: \"Where would you like to upload this\", serverStorageLocationCantHandle: \"Server storage location can't handle\", fileUploadsMustHaveAFileExtension: \"File uploads must have a file extension\", uploads: \"uploads\", dropMediaHereOr: \"Drop media here or\", selectMedia: \"Select media\", upload: \"Upload\", takePhoto: \"Take photo\", recordAudio: \"Record audio\", cancel: \"Cancel\", uploadMedia: \"Upload media\", uploadDisabled: \"Uploading media is disabled for this site\", uploadOfFileFailed: \"Could not upload {name}: {reason}\", uploadFailedReason: \"the server did not accept it\", imageInfo: \"Image info\", size: \"Size\", dimensions: \"Dimensions\", type: \"Type\", done: \"done\", noFileUuid: \"File reference unavailable; re-upload to enable actions.\", fileOpsUnavailable: \"File operations are not available for this site.\", fileOpFailed: \"File operation failed.\", fileExtensionNotAllowed: \"This field only accepts the following file types:\", fileTypeNotAllowed: \"This field only accepts the following media types:\", transformFailed: \"Post-upload transform failed; the original file was kept.\", imageGalleryCreated: \"Image gallery created successfully!\", updated: \"Updated\", kindImage: \"Image\", editImage: \"Edit image\", crop: \"Crop\", scale: \"Scale\", rotate: \"Rotate\", transform: \"Transform\", compress: \"Compress\", convertJpg: \"Convert to JPG\", sepia: \"Sepia\", blackAndWhite: \"Black and white\", chooseScale: \"Scale this image to\", chooseTransform: \"Transform this image\", chooseCompress: \"Compress this image\", recommendedScale: \"Recommended: {size} or smaller\", scaleTo: \"Scale to {size}\", recommendedCompress: \"Recommended: compress to load faster\", compressLevel: \"Compress ({quality})\", download: \"Download\", useCroppedImage: \"Use cropped image\", cropNote: \"Saves a new file, {name}, and uses it in this block. The original stays in Files.\", savedAs: \"Saved\", savedNote: \"{name}. The original is still in Files.\", cropFailed: \"Unable to save the cropped image.\", timeAgo: \"{time} ago\", justNow: \"Just now\", month: \"month\", months: \"months\", day: \"day\", days: \"days\", hour: \"hour\", hours: \"hours\", minute: \"minute\", minutes: \"minutes\", second: \"second\", seconds: \"seconds\", }"
+              "default": "{ ...this.t, whereUpload: \"Where would you like to upload this\", serverStorageLocationCantHandle: \"Server storage location can't handle\", fileUploadsMustHaveAFileExtension: \"File uploads must have a file extension\", uploads: \"uploads\", dropMediaHereOr: \"Drop media here or\", selectMedia: \"Select media\", upload: \"Upload\", takePhoto: \"Take photo\", recordAudio: \"Record audio\", cancel: \"Cancel\", uploadMedia: \"Upload media\", uploadDisabled: \"Uploading media is disabled for this site\", uploadOfFileFailed: \"Could not upload {name}: {reason}\", uploadFailedReason: \"the server did not accept it\", uploadServerUnreachable: \"the server could not be reached\", imageInfo: \"Image info\", size: \"Size\", dimensions: \"Dimensions\", type: \"Type\", done: \"done\", noFileUuid: \"File reference unavailable; re-upload to enable actions.\", fileOpsUnavailable: \"File operations are not available for this site.\", fileOpFailed: \"File operation failed.\", fileExtensionNotAllowed: \"This field only accepts the following file types:\", fileTypeNotAllowed: \"This field only accepts the following media types:\", transformFailed: \"Post-upload transform failed; the original file was kept.\", imageGalleryCreated: \"Image gallery created successfully!\", updated: \"Updated\", kindImage: \"Image\", editImage: \"Edit image\", crop: \"Crop\", scale: \"Scale\", rotate: \"Rotate\", transform: \"Transform\", compress: \"Compress\", convertJpg: \"Convert to JPG\", sepia: \"Sepia\", blackAndWhite: \"Black and white\", chooseScale: \"Scale this image to\", chooseTransform: \"Transform this image\", chooseCompress: \"Compress this image\", recommendedScale: \"Recommended: {size} or smaller\", scaleTo: \"Scale to {size}\", recommendedCompress: \"Recommended: compress to load faster\", compressLevel: \"Compress ({quality})\", download: \"Download\", useCroppedImage: \"Use cropped image\", cropNote: \"Saves a new file, {name}, and uses it in this block. The original stays in Files.\", savedAs: \"Saved\", savedNote: \"{name}. The original is still in Files.\", cropFailed: \"Unable to save the cropped image.\", timeAgo: \"{time} ago\", justNow: \"Just now\", month: \"month\", months: \"months\", day: \"day\", days: \"days\", hour: \"hour\", hours: \"hours\", minute: \"minute\", minutes: \"minutes\", second: \"second\", seconds: \"seconds\", }"
             },
             {
               "kind": "field",

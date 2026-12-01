@@ -102,6 +102,11 @@ class HaxPlateContext extends I18NMixin(HaxContextBehaviors(LitElement)) {
       outdent: "Outdent",
       listsOnly: "Lists only",
       notInLayout: "Not inside a layout",
+      makeImageGallery: "Make image gallery",
+      splitImageGallery: "Split into images",
+      imagesOnly: "Images only",
+      galleriesOnly: "Galleries only",
+      inAGallery: "In a gallery",
       moveToColumn: "Move to column",
       dragHint: "Drag, or use the up and down arrow keys",
       confirmHint: "Click again to remove, Escape to keep",
@@ -1252,6 +1257,8 @@ class HaxPlateContext extends I18NMixin(HaxContextBehaviors(LitElement)) {
           : nothing
       }
       <div class="sep"></div>
+      ${this._galleryMenuItems()}
+      <div class="sep"></div>
       ${this._mi(
         "editor:format-indent-increase",
         this.t.indent,
@@ -1265,6 +1272,40 @@ class HaxPlateContext extends I18NMixin(HaxContextBehaviors(LitElement)) {
         { disabled: isList ? false : this.t.listsOnly },
       )}
     `;
+  }
+  /**
+   * Make image gallery wraps the active image in a new gallery (drop or
+   * drag more images onto it); Split into images puts a gallery's images
+   * back on the page, from the gallery or from one of its images
+   */
+  _galleryMenuItems() {
+    const node = this.activeNode;
+    const tag = node ? node.tagName : "";
+    const inGallery =
+      !!node &&
+      !!node.parentNode &&
+      node.parentNode.tagName === "IMAGE-GALLERY";
+    const isGallery = tag === "IMAGE-GALLERY";
+    const isImage = !!node && !isGallery && HAXStore._isImageElement(node);
+    return html`${this._mi(
+      "image:photo-library",
+      this.t.makeImageGallery,
+      (e) => this._fire(e.currentTarget, "hax-make-gallery"),
+      {
+        disabled:
+          isImage && !inGallery
+            ? !this._allows("image-gallery")
+            : isGallery || inGallery
+              ? this.t.inAGallery
+              : this.t.imagesOnly,
+      },
+    )}
+    ${this._mi(
+      "hax:view-gallery",
+      this.t.splitImageGallery,
+      (e) => this._fire(e.currentTarget, "hax-split-gallery"),
+      { disabled: isGallery || inGallery ? false : this.t.galleriesOnly },
+    )}`;
   }
   _nameLayout(text) {
     const el = this.shadowRoot.querySelector(".lname");
