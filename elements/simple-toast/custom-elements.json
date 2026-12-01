@@ -39,7 +39,14 @@
             },
             {
               "kind": "method",
-              "name": "setDefaultToast"
+              "name": "setDefaultToast",
+              "parameters": [
+                {
+                  "name": "clearChildren",
+                  "default": "true"
+                }
+              ],
+              "description": "Reset the toast to its defaults; `clearChildren` (the default) also\nremoves slotted content left from the last message."
             },
             {
               "kind": "method",
@@ -258,6 +265,16 @@
             {
               "kind": "method",
               "name": "_prefersReducedMotion"
+            },
+            {
+              "kind": "method",
+              "name": "_setAnimation",
+              "parameters": [
+                {
+                  "name": "value"
+                }
+              ],
+              "description": "Play (or stop, with \"none\") the toast's animations. Use this, not\nstyle.animation: see the note on :host."
             },
             {
               "kind": "method",
