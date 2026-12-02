@@ -1,0 +1,24 @@
+{
+  "tag": "privacy-choices",
+  "package": "@haxtheweb/privacy-choices",
+  "source": "elements/privacy-choices/privacy-choices.js",
+  "attributes": {
+    "in-dialog": "inDialog",
+    "is-safari": "isSafari",
+    "t": "t"
+  },
+  "slots": [],
+  "events": [],
+  "cssParts": [],
+  "cssProperties": [],
+  "hax": {
+    "schema": "elements/privacy-choices/lib/privacy-choices.haxProperties.json",
+    "gizmo": true,
+    "properties": [],
+    "attributes": [],
+    "slots": [],
+    "demoTags": [
+      "privacy-choices"
+    ]
+  }
+}

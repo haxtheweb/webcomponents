@@ -8,8 +8,10 @@
     "downloadable": "downloadable",
     "is-safari": "isSafari",
     "mode": "mode",
+    "narration-layout": "narrationLayout",
     "presenting": "presenting",
     "rendered": "rendered",
+    "silent-seconds": "silentSeconds",
     "slide": "slide",
     "source": "source",
     "status": "status",
@@ -29,6 +31,12 @@
     "properties": [
       "deckId",
       "downloadable",
+      "narration",
+      "narrationLayout",
+      "narration[].audio",
+      "narration[].captions",
+      "narration[].title",
+      "silentSeconds",
       "source"
     ],
     "attributes": [],

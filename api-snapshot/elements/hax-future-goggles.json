@@ -1,0 +1,39 @@
+{
+  "tag": "hax-future-goggles",
+  "package": "@haxtheweb/hax-marketing-theme",
+  "source": "elements/hax-marketing-theme/lib/hax-future-goggles.js",
+  "attributes": {
+    "accent-color": "accentColor",
+    "dark": "dark",
+    "era": "era",
+    "eras-label": "erasLabel",
+    "hint": "hint",
+    "is-safari": "isSafari",
+    "no-eras": "noEras",
+    "tagline": "tagline",
+    "travel-label": "travelLabel"
+  },
+  "slots": [],
+  "events": [
+    "hax-future-goggles-travel"
+  ],
+  "cssParts": [],
+  "cssProperties": [],
+  "hax": {
+    "schema": "elements/hax-marketing-theme/lib/hax-future-goggles.haxProperties.json",
+    "gizmo": true,
+    "properties": [
+      "era",
+      "erasLabel",
+      "hint",
+      "noEras",
+      "tagline",
+      "travelLabel"
+    ],
+    "attributes": [],
+    "slots": [],
+    "demoTags": [
+      "hax-future-goggles"
+    ]
+  }
+}

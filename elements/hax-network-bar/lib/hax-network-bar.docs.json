@@ -59,7 +59,7 @@
       "property": "appOpen",
       "type": "boolean",
       "default": "false",
-      "description": "On a phone the demo bar folds the page's own controls and the notice behind its Demo button (as browser.hax.cloud's mini bar keeps to one row); open shows them on a second row",
+      "description": "At 1100px and under (where they would wrap to a second row) the demo bar folds the page's own controls and the notice behind its Demo button (as browser.hax.cloud's mini bar keeps to one row); open shows them on a second row",
       "hax": null
     },
     {

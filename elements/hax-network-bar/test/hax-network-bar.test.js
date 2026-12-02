@@ -1,4 +1,11 @@
-import { html, fixture, expect, oneEvent, aTimeout } from "@open-wc/testing";
+import {
+  html,
+  fixture,
+  expect,
+  oneEvent,
+  aTimeout,
+  waitUntil,
+} from "@open-wc/testing";
 import { setViewport } from "@web/test-runner-commands";
 import {
   HAX_NETWORK_DESTINATIONS,
@@ -644,28 +651,37 @@ describe("hax-network-bar", () => {
     expect(getComputedStyle(long).display).to.equal("none");
   });
 
-  it("folds a demo's own controls behind its Demo button on a phone, like the mini bar", async () => {
+  it("folds a demo's own controls behind its Demo button on tablets and phones, like the mini bar", async () => {
     const root = document.documentElement;
     const demo = await fixture(
       html`<hax-network-bar demo
         ><button slot="pre" type="button">Theme</button></hax-network-bar
       >`,
     );
-    await new Promise((resolve) => setTimeout(resolve, 0));
-    await demo.updateComplete;
+    // slotchange is async
+    await waitUntil(() => demo.hasPre, "the pre slot is filled");
     const toggle = demo.shadowRoot.querySelector(".app-toggle");
     const app = demo.shadowRoot.querySelector(".app");
     const frame = demo.shadowRoot.querySelector(".frame");
-    const settle = () => new Promise((r) => setTimeout(r, 100));
+    const shown = (node) => getComputedStyle(node).display !== "none";
+    // the offset follows the frame through its ResizeObserver
+    const offsetFollows = () =>
+      root.style.getPropertyValue("--haxcms-top-offset") ===
+      `${Math.ceil(frame.getBoundingClientRect().height)}px`;
     try {
       // wide: no button, the controls show
       await setViewport({ width: 1280, height: 800 });
-      await settle();
+      await waitUntil(() => !shown(toggle), "no Demo button when wide");
       expect(getComputedStyle(toggle).display).to.equal("none");
       expect(getComputedStyle(app).display).to.not.equal("none");
+      // a tablet: where the controls would wrap, they fold behind Demo
+      await setViewport({ width: 1000, height: 800 });
+      await waitUntil(() => shown(toggle), "the Demo button on a tablet");
+      expect(getComputedStyle(toggle).display).to.not.equal("none");
+      expect(getComputedStyle(app).display).to.equal("none");
       // a phone: one row, the controls folded behind Demo
       await setViewport({ width: 412, height: 800 });
-      await settle();
+      await waitUntil(offsetFollows, "the offset follows the folded bar");
       expect(getComputedStyle(toggle).display).to.not.equal("none");
       expect(toggle.getAttribute("aria-expanded")).to.equal("false");
       expect(toggle.getAttribute("aria-controls")).to.equal("app");
@@ -676,7 +692,10 @@ describe("hax-network-bar", () => {
       // open: a second row, and the editor bar moves down under it
       toggle.click();
       await demo.updateComplete;
-      await settle();
+      await waitUntil(
+        () => frame.getBoundingClientRect().height > folded && offsetFollows(),
+        "the open bar and the offset grow",
+      );
       expect(demo.appOpen).to.be.true;
       expect(toggle.getAttribute("aria-expanded")).to.equal("true");
       expect(getComputedStyle(app).display).to.not.equal("none");
@@ -686,7 +705,10 @@ describe("hax-network-bar", () => {
       );
       toggle.click();
       await demo.updateComplete;
-      await settle();
+      await waitUntil(
+        () => !shown(app) && offsetFollows(),
+        "folded again, the offset follows",
+      );
       expect(getComputedStyle(app).display).to.equal("none");
       expect(root.style.getPropertyValue("--haxcms-top-offset")).to.equal(
         `${Math.ceil(folded)}px`,

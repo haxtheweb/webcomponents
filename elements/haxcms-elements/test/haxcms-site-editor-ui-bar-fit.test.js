@@ -130,4 +130,20 @@ describe("haxcms-site-editor-ui top bar fit", () => {
       expect(goggles.getBoundingClientRect().width).to.equal(0);
     });
   });
+
+  // Merlin's hidden popover anchor takes no room, at any width: the field
+  // gets the space, keeps a gap from the page tools, and still starts 16px
+  // after the anchor's end (where the popover draws its own field)
+  [1280, 760].forEach((width) => {
+    it(`the hidden Merlin anchor takes no room at ${width}px`, async () => {
+      await setViewport({ width: width, height: 800 });
+      await settle(300);
+      const root = el.shadowRoot;
+      const anchor = root.querySelector("#merlin").getBoundingClientRect();
+      const m = measure();
+      expect(Math.round(anchor.width)).to.equal(0);
+      expect(m.fieldLeft - Math.round(anchor.right)).to.be.within(16, 18);
+      expect(m.fieldLeft - m.lastTool).to.be.at.least(8);
+    });
+  });
 });

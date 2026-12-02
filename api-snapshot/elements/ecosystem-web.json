@@ -9,15 +9,19 @@
     "list-view": "listView",
     "node": "node",
     "playing": "playing",
+    "site-nav": "siteNav",
     "src": "src",
     "step": "step",
     "t": "t",
     "tour": "tour",
     "web": "web"
   },
-  "slots": [],
+  "slots": [
+    "menu"
+  ],
   "events": [
     "ecosystem-web-changed",
+    "ecosystem-web-trail",
     "user-engagement"
   ],
   "cssParts": [],
