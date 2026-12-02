@@ -1149,22 +1149,6 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
           --simple-fields-select-option-background-color: var(--hax-ui-surface);
           --simple-fields-button-background-color: transparent;
         }
-        .code-grid {
-          display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: var(--hax-ui-gap-lg);
-        }
-        .code-grid > div {
-          min-height: 360px;
-          border: 1px solid var(--hax-ui-line);
-          border-radius: var(--hax-ui-radius-lg);
-          overflow: hidden;
-        }
-        .code-grid code-editor {
-          display: block;
-          height: 100%;
-        }
-
         /* narrow: the rail holds its icons, rows and fields stack */
         @container (max-width: 760px) {
           .ph {
@@ -1201,9 +1185,6 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
           .hax-ui-field-row {
             grid-template-columns: minmax(0, 1fr);
             gap: var(--hax-ui-gap-md);
-          }
-          .code-grid {
-            grid-template-columns: minmax(0, 1fr);
           }
           .table .hide-narrow {
             display: none;
