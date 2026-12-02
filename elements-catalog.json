@@ -434,6 +434,16 @@
       "tags": []
     },
     {
+      "tag": "app-hax-getting-started",
+      "title": "",
+      "description": "The dashboard's first-run tour: five happy stops that show a new person what HAX does and where to start (a Kit, a dropped file, the goggles' search and commands, and the crew), each with a real action. The person is the star: their own character (the one in the top bar) is in every scene. app-ha...",
+      "package": "@haxtheweb/app-hax",
+      "import": "@haxtheweb/app-hax/lib/v2/app-hax-getting-started.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
       "tag": "app-hax-import-url-dialog",
       "title": "",
       "description": "The From a URL import: one HAX UI dialog that takes the URL and asks what kind of site it is, which picks the importer. The HAX UI dialog frame (titlebar, title, close button) on a native modal dialog. Use the helper rather than the element: const answer = await askImportUrl({ kinds, labels, url,...",
@@ -2599,6 +2609,16 @@
       "tags": []
     },
     {
+      "tag": "hax-tray-files",
+      "title": "",
+      "description": "The Files view of the tray's add panel (Blocks | Templates | Files). Shows one media source at a time. It opens on the site's own files (the app store entry HAXStore.isSiteFilesApp finds) and a Source select switches to any other media app in the store. The site's files come from the site API (@s...",
+      "package": "@haxtheweb/hax-body",
+      "import": "@haxtheweb/hax-body/lib/hax-tray-files.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
       "tag": "hax-tray-upload",
       "title": "",
       "description": "",
@@ -2854,6 +2874,16 @@
       "description": "haxcms-goggles The Future Traveler's goggles as a developer mode: rims around the whole system, and lenses that show how a piece is made, who made it, or let you flag it for an issue.",
       "package": "@haxtheweb/haxcms-elements",
       "import": "@haxtheweb/haxcms-elements/lib/core/ui/haxcms-goggles.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
+      "tag": "haxcms-in-place",
+      "title": "",
+      "description": "One value a theme draws (the site title, a page title), made changeable where it is drawn. The element that draws the value wraps it: <haxcms-in-place address=\"site:title\"> <a href=\"...\"><span data-in-place-text>My site</span></a> </haxcms-in-place> Every value looks and works the same way: - at...",
+      "package": "@haxtheweb/haxcms-elements",
+      "import": "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js",
       "type": "element",
       "haxCapable": false,
       "tags": []

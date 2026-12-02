@@ -2,7 +2,7 @@
   "_meta": {
     "elementsScanned": 268,
     "elementsWithTranslations": 186,
-    "translationFilesFound": 49964,
+    "translationFilesFound": 49966,
     "languagesSupported": [
       "af",
       "am",
@@ -457,6 +457,7 @@
     "app-hax": 2,
     "app-hax-confirmation-modal": 1,
     "app-hax-filter-tag": 1,
+    "app-hax-getting-started": 3,
     "app-hax-scroll-button": 1,
     "app-hax-search-results": 1,
     "app-hax-simple-hat-progress": 1,
@@ -649,6 +650,7 @@
     "haxcms-editor-settings-dialog-ui": 1,
     "haxcms-files-admin-dialog": 1,
     "haxcms-goggles": 1,
+    "haxcms-in-place": 3,
     "haxcms-language-picker": 1,
     "haxcms-page-operations": 1,
     "haxcms-page-revisions-dialog": 1,
