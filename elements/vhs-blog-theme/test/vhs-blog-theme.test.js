@@ -132,6 +132,26 @@ describe("VhsBlogTheme", () => {
     );
   });
 
+  it("changes the featured title from the TV only on the shelf", async () => {
+    store.activeId = "a";
+    element._noticeLocation({ route: { name: "home" } });
+    await tick();
+    await element.updateComplete;
+    const root = element.shadowRoot;
+    // on the shelf the title sequence is the only place the title is drawn
+    let field = root.querySelector("haxcms-in-place.tv-field");
+    expect(field.getAttribute("address")).to.equal("page:title:a");
+    expect(field.hasAttribute("panel")).to.equal(true);
+    expect(field.value).to.equal("Reclaim the web");
+    expect(field.querySelector("vhs-blog-tv")).to.not.equal(null);
+    // with the post open its heading is the control, so the TV has none
+    element._noticeLocation({ route: { name: "reclaim-the-web" } });
+    await tick();
+    await element.updateComplete;
+    field = root.querySelector("haxcms-in-place.tv-field");
+    expect(field.getAttribute("address")).to.equal("");
+  });
+
   it("drops a tape into the VCR before routing", async () => {
     element._loadTape(ITEMS[1]);
     await element.updateComplete;

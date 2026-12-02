@@ -248,7 +248,19 @@ describe("journey-theme store-driven rendering", () => {
       "page:title:about",
       "page:description:about",
       "page:title:guide",
+      // a child page's avatar: its own image
+      "page:image:about-team",
     ]);
+    // the avatar's wrapper sits outside its link, so no button is in a link
+    const avatar = root.querySelector(
+      'haxcms-in-place[address="page:image:about-team"]',
+    );
+    expect(
+      avatar.firstElementChild.classList.contains("child-page-link"),
+    ).to.equal(true);
+    expect(root.querySelector("a.child-page-link haxcms-in-place")).to.equal(
+      null,
+    );
     // the hero heading is not a link while its values can be edited, so a
     // click on the title edits it rather than going home
     expect(root.querySelector("header .author > a")).to.equal(null);
