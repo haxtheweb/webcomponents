@@ -44,10 +44,6 @@ export const expressionArt = {
   sleepy:
     "1.20.z 1.21.z 2.21.z 3.18.z 3.19.z 3.20.z 4.19.z 5.18.z 5.19.z 5.20.z 12.5.K 12.7.K 12.12.K 12.14.K 14.9.K 14.10.K",
   wink: "12.5.K 12.7.K 13.8.K 13.11.K 14.9.K 14.10.K",
-  // mouth open mid-word; flipping between this and none makes it talk
-  talking: "13.9.K 13.10.K 14.9.r 14.10.r",
-  // both eyes shut, for a blink
-  blink: "12.5.K 12.7.K 12.12.K 12.14.K",
 };
 
 // hide: which lowered arm(s) to clip out of the skin, shirt and outline

@@ -9,8 +9,8 @@ Put on the Future Traveler's hat and goggles in front of your camera and HAX see
 
 Two looks are opt in (the default is just the helmet and goggles):
 
-- **Look: My RPG character** (`look="rpg"`): your RPG character over you, its head covering yours and its eye line on yours. It wears the Future Traveler hat while the real one is on your head, and follows your face: it talks when you talk, blinks, winks, smiles and looks surprised.
-- **Scene: The era** (`scene="era"`): you are cut out of your room and stood in front of the era's HAX poster from the [art repo](https://github.com/haxtheweb/art/tree/main/haxtheweb/posters). Change the era and the scene changes.
+- **Look: Pixel Future Traveler** (`look="pixel"`): your face turned into pixel art in the `rpg-character` style, under his helmet and goggles. It is traced from your own face every frame (its shape, nose and mouth, outlined in black like a sprite, in the pixel skin tone nearest yours), so it is you as an RPG character, not a stock one. The mouth opens as far as yours and the eyes blink with yours, so the Future Traveler talks when you do.
+- **Scene: The era** (`scene="era"`): you are cut out of your room and stood in an animated scene from the era, after its [HAX poster](https://github.com/haxtheweb/art/tree/main/haxtheweb/posters), with the era's own chrome over the view: a steam-age bill with turning gears, a deco sunburst, the World of Tomorrow with a rocket going up, synthwave with neon rain, a handheld's dot matrix screen, a 1990s homepage window with a marquee, a terminal with code rain. Change the era and the scene changes.
 
 A small picture in picture keeps the camera in the corner while it runs. *Take off goggles* (or Escape, from inside the card) turns goggles mode off and lets go of the camera.
 
@@ -33,12 +33,9 @@ In HAX it runs from Merlin: *Developer mode: goggles by camera* (`>developer/gog
 | `era` | Future Traveler era to draw; follows the one HAX is on |
 | `inline` | sit in the page instead of floating in the corner |
 | `show-tracking` | draw the face points and the places the detectors read |
-| `look` | `traveler` (default) or `rpg` |
+| `look` | `traveler` (default) or `pixel` |
 | `scene` | `off` (default) or `era` |
-| `rpg-code` | your RPG character's code (rpg-me, the HAX user menu); in HAX the editor passes yours |
-| `rpg-seed` | your RPG character's seed, when there is no code |
 | `scene-model-src` | the MediaPipe selfie segmenter model, for scenes |
-| `scene-base` | the folder holding the scene posters (defaults to the art repo's web-sized copies) |
 | `rims-only` | goggles mode as rims around the page only, never HAX's real goggles |
 | `model-src` | the MediaPipe face landmarker model file |
 | `wasm-path` | the folder holding MediaPipe's wasm files (defaults to the one beside the bundle that loaded) |
@@ -61,7 +58,8 @@ MediaPipe (`@mediapipe/tasks-vision`) loads from beside this package first (pull
 - **Goggles**: a dark ring around each eye, read in eight slices; eyebrows only darken the top slices, so they do not count.
 - **Glasses**: the strip across both eyes, compared with what calibration learned.
 
-- **Expressions** (RPG look): MediaPipe's face blendshapes. Both eyes shut is `blink`, one is `wink`; mouth open is `talking`, with brows up `surprised`; a smile is `happy`, a frown `sad`.
+- **Pixel face**: `lib/future-traveler-ar-pixel.js` lays a grid in the head's own frame (a cell is a fifth of the distance between the eyes), fills the cells inside your face outline and draws the nose, eyes (a line when the lids close) and mouth (open as far as your lips are apart) from the landmarks. A few hundred cells, well under a millisecond a frame.
+- **Scenes**: `lib/future-traveler-ar-scenes.js`, a backdrop and a chrome layer per era, drawn on canvas; no images to load.
 
 Each reading has to hold for 400ms before it changes anything, so a hand passing your face or a blink does not flicker it.
 

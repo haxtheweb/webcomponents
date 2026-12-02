@@ -25,10 +25,6 @@ import {
 import {
   artPlacement,
   centroid,
-  coverRect,
-  expressionOf,
-  rpgPlacement,
-  sceneFor,
   createLatch,
   eyesOf,
   eyeStrip,
@@ -39,6 +35,13 @@ import {
   headWidthOf,
   travelerState,
 } from "./lib/future-traveler-ar-detect.js";
+import {
+  drawPixelFace,
+  nearestTone,
+  skinRgbOf,
+  tracePixelFace,
+} from "./lib/future-traveler-ar-pixel.js";
+import { sceneFor } from "./lib/future-traveler-ar-scenes.js";
 
 /** where HAX keeps the Future Traveler era you are on, and how it says it changed */
 const ERA_KEY = "hax-future-traveler-era";
@@ -57,11 +60,8 @@ const TASKS_VISION_FALLBACK =
 /** the person cut-out model, for scenes; a site can point scene-model-src at its own copy */
 const SCENE_MODEL =
   "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite";
-/** the web-sized HAX posters in the art repo, which the era scenes are */
-const SCENE_BASE =
-  "https://raw.githubusercontent.com/haxtheweb/art/main/web/haxtheweb/posters/";
 const DETECTS = ["auto", "gear", "goggles", "glasses"];
-const LOOKS = ["traveler", "rpg"];
+const LOOKS = ["traveler", "pixel"];
 const SCENES_ON = ["off", "era"];
 // pixels the detectors read: small, so each frame is cheap
 const WORK_W = 160;
@@ -88,11 +88,13 @@ const readEra = () => {
  * hat and eyes in the era you are on, and changes as the era does. A small
  * picture in picture keeps the camera in the corner while it runs.
  *
- * Two looks are opt in. look="rpg" puts your RPG character over you instead
- * (its eyes on yours, the Future Traveler hat on it while the real one is on
- * your head) and it follows your face: it talks when you talk, blinks,
- * winks and smiles. scene="era" puts you in the era's HAX poster: you are
- * cut out of your room and stood in front of it.
+ * Two looks are opt in. look="pixel" turns your face into pixel art in the
+ * rpg-character style, traced from your own face (its shape, nose, mouth and
+ * skin tone), under the Future Traveler's helmet and goggles: its mouth and
+ * eyes move with yours, so the Future Traveler talks when you do.
+ * scene="era" cuts you out of your room and stands you in an animated scene
+ * from the era, after its HAX poster, with the era's own chrome over the
+ * view (a broadcast card, a handheld's bezel, a browser window, a prompt).
  *
  * Everything happens in this browser: frames are read and dropped, never
  * stored or sent. Nothing loads (the face model included) until it is
@@ -137,21 +139,14 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
       modelSrc: { type: String, attribute: "model-src" },
       /** the folder holding MediaPipe's wasm files */
       wasmPath: { type: String, attribute: "wasm-path" },
-      /** how you look while it is on: traveler (default) or rpg */
+      /** how you look while it is on: traveler (default) or pixel */
       look: { type: String, reflect: true },
-      /** what is behind you: off (your room, default) or era (the era's HAX poster) */
+      /** what is behind you: off (your room, default) or era (an animated scene from the era) */
       scene: { type: String, reflect: true },
-      /** your RPG character's code (from rpg-me or the HAX user menu) */
-      rpgCode: { type: String, attribute: "rpg-code" },
-      /** your RPG character's seed, when there is no code */
-      rpgSeed: { type: String, attribute: "rpg-seed" },
       /** the person cut-out model, for scenes */
       sceneModelSrc: { type: String, attribute: "scene-model-src" },
-      /** the folder holding the scene posters */
-      sceneBase: { type: String, attribute: "scene-base" },
-      _expression: { state: true },
-      _rpg: { state: true },
       _sceneLive: { state: true },
+      _tone: { state: true },
       /** goggles mode as rims around the page only, never HAX's real goggles */
       rimsOnly: { type: Boolean, reflect: true, attribute: "rims-only" },
       phase: { type: String, reflect: true },
@@ -177,13 +172,9 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
     this.rimsOnly = false;
     this.look = "traveler";
     this.scene = "off";
-    this.rpgCode = "";
-    this.rpgSeed = "";
     this.sceneModelSrc = SCENE_MODEL;
-    this.sceneBase = SCENE_BASE;
-    this._expression = "none";
-    this._rpg = null;
     this._sceneLive = false;
+    this._tone = 1;
     this.phase = "idle";
     this._status = "";
     this._faceSeen = false;
@@ -217,7 +208,7 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
       calibrate: "Teach it my glasses",
       look: "Look",
       lookTraveler: "Future Traveler",
-      lookRpg: "My RPG character",
+      lookPixel: "Pixel Future Traveler",
       scene: "Scene",
       sceneOff: "My room",
       sceneEra: "The era",
@@ -320,7 +311,6 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
         baseOptions: { modelAssetPath: this.modelSrc, delegate: delegate },
         runningMode: "VIDEO",
         numFaces: 1,
-        outputFaceBlendshapes: true,
       });
     try {
       this._landmarker = await make("GPU");
@@ -351,29 +341,6 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
       this._segmenter = await make("CPU");
     }
     return this._segmenter;
-  }
-
-  /** the era's poster, loaded once per era */
-  _sceneImage() {
-    const scene = sceneFor(this.era);
-    const src = this.sceneBase + scene.file;
-    if (!this._sceneImg || this._sceneImg.dataset.src !== src) {
-      const img = new globalThis.Image();
-      img.crossOrigin = "anonymous";
-      img.dataset.src = src;
-      img.src = src;
-      this._sceneImg = img;
-    }
-    return { img: this._sceneImg, y: scene.y };
-  }
-
-  /** your RPG character, loaded the first time the look is picked */
-  async _loadRpg() {
-    if (this._rpg) {
-      return;
-    }
-    await import("@haxtheweb/rpg-character/rpg-character.js");
-    this._rpg = true;
   }
 
   /** start the camera and watch for the gear */
@@ -425,6 +392,7 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
     this._status =
       this.detect === "glasses" ? this.t.watchingGlasses : this.t.watching;
     this._lastTime = -1;
+    this._toneTick = 0;
     this._frame = globalThis.requestAnimationFrame(this._loop);
   }
 
@@ -565,84 +533,80 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
         : null,
     };
     this._apply(travelerState(wants, seen));
-    if (this.look === "rpg") {
-      const shapes =
-        result.faceBlendshapes && result.faceBlendshapes[0]
-          ? result.faceBlendshapes[0]
-          : null;
-      this._expression = expressionOf(shapes);
+    // your pixel skin tone, settled about twice a second
+    if (this.look === "pixel" && !(this._toneTick++ % 30)) {
+      const rgb = skinRgbOf(img, lms);
+      if (rgb) {
+        this._tone = nearestTone(rgb);
+      }
     }
     this._draw(lms, video);
     this._drawScene(video, now);
   }
 
   /**
-   * You in front of the era's poster: the person cut out of the camera
-   * frame and drawn over the poster, mirrored like the video.
+   * You in the era's scene: the animated backdrop, then you cut out of the
+   * camera frame (mirrored like the video), then the era's chrome over all
+   * of it on its own canvas above the Future Traveler.
    */
   _drawScene(video, now) {
     const canvas = this.shadowRoot.querySelector("canvas.scene");
+    const chrome = this.shadowRoot.querySelector("canvas.chrome");
     const live = this.scene === "era" && !!this._segmenter;
     if (this._sceneLive !== live) {
       this._sceneLive = live;
     }
-    if (!live || !canvas) {
+    if (!live || !canvas || !chrome) {
       return;
     }
     const m = this._mapper(video);
-    if (canvas.width !== m.W || canvas.height !== m.H) {
-      canvas.width = m.W;
-      canvas.height = m.H;
-    }
-    const ctx = canvas.getContext("2d");
+    [canvas, chrome].forEach((c) => {
+      if (c.width !== m.W || c.height !== m.H) {
+        c.width = m.W;
+        c.height = m.H;
+      }
+    });
     try {
       this._segmenter.segmentForVideo(video, now, (result) => {
         const mask =
           result && result.confidenceMasks ? result.confidenceMasks[0] : null;
-        if (!mask) {
-          return;
+        if (mask) {
+          this._maskToCanvas(mask);
         }
-        this._maskToCanvas(mask);
       });
     } catch {
       return;
     }
-    // the poster, cropped to fill
-    const scene = this._sceneImage();
+    const scene = sceneFor(this.era);
+    const t = now / 1000;
+    const ctx = canvas.getContext("2d");
     ctx.clearRect(0, 0, m.W, m.H);
-    if (scene.img.complete && scene.img.naturalWidth) {
-      const r = coverRect(
-        scene.img.naturalWidth,
-        scene.img.naturalHeight,
-        m.W,
-        m.H,
-        scene.y,
-      );
-      ctx.drawImage(scene.img, r.x, r.y, r.w, r.h);
+    scene.back(ctx, m.W, m.H, t);
+    if (this._maskCanvas) {
+      // you, mirrored and cut out by the mask
+      if (!this._person) {
+        this._person = globalThis.document.createElement("canvas");
+      }
+      const person = this._person;
+      person.width = m.W;
+      person.height = m.H;
+      const pctx = person.getContext("2d");
+      const vw = m.vw * m.scale;
+      const vh = m.vh * m.scale;
+      const left = -(vw - m.W) / 2;
+      const top = -(vh - m.H) / 2;
+      pctx.save();
+      pctx.translate(m.W, 0);
+      pctx.scale(-1, 1);
+      pctx.drawImage(video, left, top, vw, vh);
+      pctx.globalCompositeOperation = "destination-in";
+      pctx.drawImage(this._maskCanvas, left, top, vw, vh);
+      pctx.restore();
+      ctx.drawImage(person, 0, 0);
     }
-    if (!this._maskCanvas) {
-      return;
-    }
-    // you, mirrored and cut out by the mask
-    if (!this._person) {
-      this._person = globalThis.document.createElement("canvas");
-    }
-    const person = this._person;
-    person.width = m.W;
-    person.height = m.H;
-    const pctx = person.getContext("2d");
-    const vw = m.vw * m.scale;
-    const vh = m.vh * m.scale;
-    const left = -(vw - m.W) / 2;
-    const top = -(vh - m.H) / 2;
-    pctx.save();
-    pctx.translate(m.W, 0);
-    pctx.scale(-1, 1);
-    pctx.drawImage(video, left, top, vw, vh);
-    pctx.globalCompositeOperation = "destination-in";
-    pctx.drawImage(this._maskCanvas, left, top, vw, vh);
-    pctx.restore();
-    ctx.drawImage(person, 0, 0);
+    const cctx = chrome.getContext("2d");
+    cctx.clearRect(0, 0, m.W, m.H);
+    scene.front(cctx, m.W, m.H, t);
   }
 
   /** the segmenter's confidence mask as an alpha-only canvas */
@@ -795,14 +759,14 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
       return { x: q.x / m.W, y: q.y / m.H };
     });
     const eyes = eyesOf(onStage, m.W, m.H);
-    this._art =
-      this._state.art && this.look !== "rpg"
-        ? artPlacement(eyes, headWidthOf(onStage, m.W, m.H))
-        : null;
-    this._rpgAt =
-      this._state.art && this.look === "rpg" && this._rpg
-        ? rpgPlacement(eyes, headWidthOf(onStage, m.W, m.H))
-        : null;
+    this._art = this._state.art
+      ? artPlacement(eyes, headWidthOf(onStage, m.W, m.H))
+      : null;
+    // your face in pixels, under his helmet and goggles
+    if (this._state.art && this.look === "pixel") {
+      const pts = onStage.map((p) => ({ x: p.x * m.W, y: p.y * m.H }));
+      drawPixelFace(ctx, tracePixelFace(pts, eyes, this._tone));
+    }
     if (this.showTracking) {
       this._tracking(ctx, onStage, eyes, m);
     }
@@ -886,9 +850,6 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
     if (super.updated) {
       super.updated(changedProperties);
     }
-    if (changedProperties.has("look") && this.look === "rpg") {
-      this._loadRpg().then(() => this.requestUpdate());
-    }
     if (
       (changedProperties.has("scene") || changedProperties.has("active")) &&
       this.scene === "era" &&
@@ -924,7 +885,6 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
 
   render() {
     const art = this._art;
-    const rpg = this._rpgAt;
     return html`
       ${this._ownRims ? html`<div class="rims" aria-hidden="true"></div>` : nothing}
       <section class="card" aria-labelledby="title">
@@ -944,25 +904,6 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
           <canvas class="scene" aria-hidden="true"></canvas>
           <canvas class="fx" aria-hidden="true"></canvas>
           ${
-            rpg
-              ? html`<div
-                  class="rpg"
-                  aria-hidden="true"
-                  style="left:${rpg.x}px;top:${rpg.y}px;transform-origin:${rpg.originX}px ${rpg.originY}px;transform:rotate(${rpg.angle}rad) scale(${rpg.scale})"
-                >
-                  <rpg-character
-                    width="113"
-                    height="142"
-                    .seed="${this.rpgSeed || "future-traveler"}"
-                    .code="${this.rpgCode}"
-                    .hat="${this.traveler ? "future-traveler" : ""}"
-                    .expression="${this._expression}"
-                    .reduceMotion="${true}"
-                  ></rpg-character>
-                </div>`
-              : nothing
-          }
-          ${
             art
               ? html`<div
                   class="art"
@@ -973,6 +914,7 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
                 </div>`
               : nothing
           }
+          <canvas class="chrome" aria-hidden="true"></canvas>
         </div>
         ${
           this.active
@@ -1009,7 +951,7 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
                     .value="${this.look}"
                     .itemsList="${[
                       { value: "traveler", text: this.t.lookTraveler },
-                      { value: "rpg", text: this.t.lookRpg },
+                      { value: "pixel", text: this.t.lookPixel },
                     ]}"
                     @value-changed="${this._lookChanged}"
                   ></simple-fields-field>
@@ -1179,8 +1121,15 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
         video[data-behind] {
           visibility: hidden;
         }
+        canvas.chrome {
+          display: none;
+        }
+        video[data-behind] ~ canvas.chrome {
+          display: block;
+        }
         canvas.scene,
-        canvas.fx {
+        canvas.fx,
+        canvas.chrome {
           position: absolute;
           inset: var(--ddd-spacing-0);
           width: 100%;
@@ -1191,17 +1140,6 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
           position: absolute;
           pointer-events: none;
         }
-        .rpg {
-          position: absolute;
-          width: 113px;
-          height: 142px;
-          pointer-events: none;
-        }
-        .rpg rpg-character {
-          display: block;
-          width: 113px;
-          height: 142px;
-        }
         .art svg {
           width: 100%;
           height: 100%;
@@ -1210,6 +1148,10 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
         /* his lenses are glass here: your eyes show through them */
         .art .ft-lens {
           fill-opacity: 0.35;
+        }
+        /* the handheld icon sits on its own screen; over a face, only him */
+        .art svg[data-era="handheld"] > g > rect:first-child {
+          display: none;
         }
         .controls {
           display: grid;

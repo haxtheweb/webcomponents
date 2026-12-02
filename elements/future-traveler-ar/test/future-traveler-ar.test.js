@@ -4,11 +4,6 @@ import "../future-traveler-ar.js";
 import {
   artPlacement,
   centroid,
-  coverRect,
-  expressionOf,
-  rpgPlacement,
-  sceneFor,
-  SCENES,
   createLatch,
   eyesOf,
   glassesScore,
@@ -19,6 +14,14 @@ import {
   normalize,
   travelerState,
 } from "../lib/future-traveler-ar-detect.js";
+import {
+  nearestTone,
+  shade,
+  SKIN_TONES,
+  tracePixelFace,
+} from "../lib/future-traveler-ar-pixel.js";
+import { ERA_SCENES, sceneFor } from "../lib/future-traveler-ar-scenes.js";
+import { HAX_TRAVELER_ERAS } from "@haxtheweb/hax-network-bar/lib/hax-future-traveler.js";
 
 /** a frame of one color, w by h, like ImageData */
 const frame = (w, h, rgb) => {
@@ -337,107 +340,115 @@ describe("future-traveler-ar detection", () => {
     // no head width: guessed from the eyes
     expect(artPlacement(eyes, 0).size).to.be.greaterThan(0);
   });
+});
 
-  it("places the RPG character with its eyes on yours", () => {
-    const eyes = eyesOf(face(), 160, 120);
-    const place = rpgPlacement(eyes);
-    // the art's eyes (35.5 and 70.5 across, 64.5 down) land on the real ones
-    // once scaled around the point between them
-    const at = (ax, ay) => ({
-      x: place.x + place.originX + (ax - place.originX) * place.scale,
-      y: place.y + place.originY + (ay - place.originY) * place.scale,
-    });
-    expect(at(35.5, 64.5).x).to.be.closeTo(64, 0.01);
-    expect(at(70.5, 64.5).x).to.be.closeTo(96, 0.01);
-    expect(at(35.5, 64.5).y).to.be.closeTo(70, 0.01);
-    expect(rpgPlacement(null)).to.equal(null);
-    // given the head's width, its head covers yours, eye line still on yours
-    const head = headWidthOf(face(), 160, 120);
-    const big = rpgPlacement(eyes, head);
-    expect(70 * big.scale).to.be.at.least(head * 1.25 - 0.01);
-    const y = big.y + big.originY + (64.5 - big.originY) * big.scale;
-    expect(y).to.be.closeTo(70, 0.01);
+/**
+ * A face in stage pixels for the pixel tracer: an oval 80 wide and 100 tall
+ * around (100, 100), eyes 30 apart on y 90, nose down the middle, mouth at
+ * y 130 open by `open` pixels, lids `lid` pixels apart.
+ */
+const OVAL = [
+  10, 338, 297, 332, 284, 251, 389, 356, 454, 323, 361, 288, 397, 365, 379, 378,
+  400, 377, 152, 148, 176, 149, 150, 136, 172, 58, 132, 93, 234, 127, 162, 21,
+  54, 103, 67, 109,
+];
+const pixelFace = ({ open = 0, lid = 6 } = {}) => {
+  const pts = new Array(478).fill(null).map(() => ({ x: 100, y: 100 }));
+  OVAL.forEach((id, k) => {
+    const a = -Math.PI / 2 + (k / OVAL.length) * Math.PI * 2;
+    pts[id] = { x: 100 + Math.cos(a) * 40, y: 100 + Math.sin(a) * 50 };
+  });
+  pts[468] = { x: 85, y: 90 };
+  pts[473] = { x: 115, y: 90 };
+  pts[159] = { x: 85, y: 90 - lid / 2 };
+  pts[145] = { x: 85, y: 90 + lid / 2 };
+  pts[386] = { x: 115, y: 90 - lid / 2 };
+  pts[374] = { x: 115, y: 90 + lid / 2 };
+  pts[168] = { x: 100, y: 90 };
+  pts[1] = { x: 100, y: 112 };
+  pts[61] = { x: 86, y: 130 };
+  pts[291] = { x: 114, y: 130 };
+  pts[13] = { x: 100, y: 130 - open / 2 };
+  pts[14] = { x: 100, y: 130 + open / 2 };
+  return pts;
+};
+const pixelEyes = () => ({
+  right: { x: 85, y: 90 },
+  left: { x: 115, y: 90 },
+  center: { x: 100, y: 90 },
+  span: 30,
+  angle: 0,
+});
+const count = (traced, color) =>
+  traced.cells.filter((c) => c.color === color).length;
+
+describe("future-traveler-ar pixel face", () => {
+  it("traces the face onto a grid, outlined like an RPG sprite", () => {
+    const traced = tracePixelFace(pixelFace(), pixelEyes(), 1);
+    expect(traced.cell).to.equal(6);
+    // about 80 by 100 pixels in 6 pixel cells
+    const cols = new Set(traced.cells.map((c) => c.i));
+    const rows = new Set(traced.cells.map((c) => c.j));
+    expect(cols.size).to.be.within(12, 15);
+    expect(rows.size).to.be.within(15, 18);
+    expect(count(traced, "#000000")).to.be.greaterThan(30);
+    expect(count(traced, SKIN_TONES[1])).to.be.greaterThan(60);
+    expect(count(traced, shade(SKIN_TONES[1]))).to.be.greaterThan(5);
+    expect(tracePixelFace(null, pixelEyes())).to.equal(null);
   });
 
-  it("reads the face into an RPG expression", () => {
-    const shapes = (o) => ({
-      categories: Object.keys(o).map((k) => ({ categoryName: k, score: o[k] })),
-    });
-    expect(expressionOf(null)).to.equal("none");
-    expect(expressionOf(shapes({}))).to.equal("none");
-    expect(expressionOf(shapes({ jawOpen: 0.3 }))).to.equal("talking");
-    expect(expressionOf(shapes({ jawOpen: 0.6, browInnerUp: 0.6 }))).to.equal(
-      "surprised",
-    );
-    expect(
-      expressionOf(
-        shapes({ eyeBlinkLeft: 0.8, eyeBlinkRight: 0.8, jawOpen: 0.5 }),
-      ),
-    ).to.equal("blink");
-    expect(
-      expressionOf(shapes({ eyeBlinkLeft: 0.8, eyeBlinkRight: 0.1 })),
-    ).to.equal("wink");
-    expect(
-      expressionOf(shapes({ mouthSmileLeft: 0.7, mouthSmileRight: 0.6 })),
-    ).to.equal("happy");
-    expect(
-      expressionOf(shapes({ mouthFrownLeft: 0.5, mouthFrownRight: 0.5 })),
-    ).to.equal("sad");
+  it("moves the mouth with yours: a line closed, rows and a tongue open", () => {
+    const closed = tracePixelFace(pixelFace(), pixelEyes(), 1);
+    const open = tracePixelFace(pixelFace({ open: 18 }), pixelEyes(), 1);
+    expect(count(closed, "#e57373")).to.equal(0);
+    expect(count(open, "#e57373")).to.be.greaterThan(0);
+    expect(count(open, "#3b1717")).to.be.greaterThan(count(closed, "#3b1717"));
   });
 
-  it("gives every era a scene, the bulletin board where it has no poster", () => {
-    expect(sceneFor("steam").file).to.contain("1880s");
-    expect(sceneFor("no-such-era")).to.equal(SCENES.now);
-    Object.values(SCENES).forEach((scene) => {
-      expect(scene.file).to.match(/\.webp$/);
-      expect(scene.y).to.be.within(0, 1);
-    });
+  it("blinks when your lids close", () => {
+    const awake = tracePixelFace(pixelFace(), pixelEyes(), 1);
+    const shut = tracePixelFace(pixelFace({ lid: 0 }), pixelEyes(), 1);
+    expect(count(awake, "#ffffff")).to.equal(2);
+    expect(count(shut, "#ffffff")).to.equal(0);
   });
 
-  it("crops a scene to fill the view without leaving gaps", () => {
-    // a portrait poster in a 4:3 view, centered 40% down
-    const r = coverRect(1080, 1350, 400, 300, 0.4);
-    expect(r.w).to.be.closeTo(400, 0.01);
-    expect(r.x).to.be.closeTo(0, 0.01);
-    expect(r.y).to.be.at.most(0);
-    expect(r.y + r.h).to.be.at.least(300);
-    // the very top and bottom stay inside the image
-    expect(coverRect(1080, 1350, 400, 300, 0).y).to.equal(0);
-    const bottom = coverRect(1080, 1350, 400, 300, 1);
-    expect(bottom.y + bottom.h).to.be.closeTo(300, 0.01);
+  it("picks the pixel skin tone nearest yours", () => {
+    expect(nearestTone([250, 220, 192])).to.equal(0);
+    expect(nearestTone([95, 60, 35])).to.equal(5);
   });
 });
 
-describe("future-traveler-ar looks and scenes", () => {
-  it("is the Future Traveler and your room by default; the RPG look and scenes are opt in", async () => {
+describe("future-traveler-ar era scenes", () => {
+  it("gives every era a scene, today's where it has none of its own", () => {
+    HAX_TRAVELER_ERAS.forEach((era) => {
+      const scene = sceneFor(era.id);
+      expect(scene.back, era.id).to.be.a("function");
+      expect(scene.front, era.id).to.be.a("function");
+    });
+    expect(sceneFor("no-such-era")).to.equal(ERA_SCENES.now);
+  });
+
+  it("draws every scene and its chrome without throwing", () => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 320;
+    canvas.height = 240;
+    const ctx = canvas.getContext("2d");
+    Object.keys(ERA_SCENES).forEach((id) => {
+      ERA_SCENES[id].back(ctx, 320, 240, 12.5);
+      ERA_SCENES[id].front(ctx, 320, 240, 12.5);
+    });
+    // something was drawn
+    const px = ctx.getImageData(160, 20, 1, 1).data;
+    expect(px[3]).to.be.greaterThan(0);
+  });
+});
+
+describe("future-traveler-ar looks", () => {
+  it("is the Future Traveler in your room by default; the pixel look and scenes are opt in", async () => {
     const el = await fixture(
       html`<future-traveler-ar inline></future-traveler-ar>`,
     );
     expect(el.look).to.equal("traveler");
     expect(el.scene).to.equal("off");
-  });
-
-  it("draws your RPG character, wearing the Future Traveler hat while the real one is on, with your face's expression", async () => {
-    const el = await fixture(
-      html`<future-traveler-ar
-        inline
-        look="rpg"
-        rpg-seed="btopro"
-      ></future-traveler-ar>`,
-    );
-    await waitUntil(() => el._rpg === true);
-    el.active = true;
-    el._apply({ traveler: true, goggles: true, art: true });
-    el._rpgAt = rpgPlacement(eyesOf(face(), 160, 120));
-    el._expression = "talking";
-    el.requestUpdate();
-    await el.updateComplete;
-    const rpg = el.shadowRoot.querySelector(".rpg rpg-character");
-    expect(rpg).to.exist;
-    expect(rpg.seed).to.equal("btopro");
-    expect(rpg.hat).to.equal("future-traveler");
-    expect(rpg.expression).to.equal("talking");
-    expect(el.shadowRoot.querySelector(".art")).to.not.exist;
-    el._apply({ traveler: false, goggles: false, art: false });
   });
 });
