@@ -87,6 +87,30 @@
       "hax": null
     },
     {
+      "name": "look",
+      "property": "look",
+      "type": "string",
+      "default": "\"traveler\"",
+      "description": "how you look while it is on: traveler (default) or pixel",
+      "hax": null
+    },
+    {
+      "name": "scene",
+      "property": "scene",
+      "type": "string",
+      "default": "\"off\"",
+      "description": "what is behind you: off (your room, default) or era (an animated scene from the era)",
+      "hax": null
+    },
+    {
+      "name": "scene-model-src",
+      "property": "sceneModelSrc",
+      "type": "string",
+      "default": "SCENE_MODEL",
+      "description": "the person cut-out model, for scenes",
+      "hax": null
+    },
+    {
       "name": "rims-only",
       "property": "rimsOnly",
       "type": "boolean",
@@ -110,7 +134,7 @@
     "future-traveler-ar-stopped"
   ],
   "hax": {},
-  "surfaceHash": "623cc9b7cf75",
+  "surfaceHash": "a8afc2a9df1c",
   "walkthroughs": [],
   "videos": [],
   "motion": {
