@@ -1653,11 +1653,16 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
    * execCommand cannot reach it (WebKit with content in shadow DOM)
    */
   _wrapRangeInLink(range, href) {
-    // href already passed _safeHref; this also refuses script URLs here
-    const safe = sanitizeURLValue(href, "");
+    // security: only addresses _safeHref accepts (web, mail, phone, in-page
+    // or site paths, never script URLs), with the characters that could end
+    // an attribute or start markup percent-encoded, as a parsed URL has them
+    const safe = sanitizeURLValue(this._safeHref(href), "");
     if (!range || range.collapsed || !safe) return null;
     const link = globalThis.document.createElement("a");
-    link.href = safe;
+    link.href = safe.replace(
+      /[<>"'`]/g,
+      (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase(),
+    );
     try {
       range.surroundContents(link);
     } catch {
