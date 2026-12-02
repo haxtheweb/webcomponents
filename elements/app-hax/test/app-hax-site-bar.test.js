@@ -613,3 +613,47 @@ describe("AppHaxSiteBars site status (haxtheweb/issues#3455)", () => {
     );
   });
 });
+
+describe("AppHaxSiteBars preview without a screenshot", () => {
+  it("draws a placeholder in the picture area when there is no image", async () => {
+    const { fixture: fx, html: h } = await import("@open-wc/testing");
+    const el = await fx(
+      h`<app-hax-site-bar site-url="/sites/my-site/"></app-hax-site-bar>`,
+    );
+    const link = el.shadowRoot.querySelector("a.imageLink");
+    expect(link).to.exist;
+    expect(link.getAttribute("href")).to.equal("/sites/my-site/");
+    expect(link.querySelector("img")).to.equal(null);
+    const placeholder = link.querySelector(".image-placeholder");
+    expect(placeholder).to.exist;
+    expect(placeholder.getAttribute("aria-hidden")).to.equal("true");
+  });
+  it("swaps a screenshot that fails to load for the placeholder, and retries a new one", async () => {
+    const {
+      fixture: fx,
+      html: h,
+      waitUntil,
+    } = await import("@open-wc/testing");
+    const el = await fx(
+      h`<app-hax-site-bar image="./does-not-exist.png"></app-hax-site-bar>`,
+    );
+    const img = el.shadowRoot.querySelector(".imageLink img");
+    expect(img).to.exist;
+    img.dispatchEvent(new Event("error"));
+    await waitUntil(
+      () => el.shadowRoot.querySelector(".imageLink .image-placeholder"),
+      "placeholder after the image failed",
+    );
+    expect(el.shadowRoot.querySelector(".imageLink img")).to.equal(null);
+    el.image = "./another.png";
+    await el.updateComplete;
+    expect(el.shadowRoot.querySelector(".imageLink img")).to.exist;
+  });
+  it("keeps the placeholder for an archived site without a link", async () => {
+    const { fixture: fx, html: h } = await import("@open-wc/testing");
+    const el = await fx(h`<app-hax-site-bar archived></app-hax-site-bar>`);
+    expect(el.shadowRoot.querySelector("a.imageLink")).to.equal(null);
+    expect(el.shadowRoot.querySelector("span.imageLink .image-placeholder")).to
+      .exist;
+  });
+});

@@ -560,6 +560,8 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       manageUserAccessName: "Manage user access",
       userMenuFor: "User menu for {name}",
       customizeCharacter: "Customize character",
+      menuDreaming: "Dreaming",
+      myWorkbench: "My Workbench",
       toggleSoundEffectsOff: "Toggle sound effects off",
       toggleSoundEffectsOn: "Toggle sound effects on",
       soundEffects: "Sound effects",
@@ -2831,6 +2833,8 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
               id="user-menu"
               align="start"
               label="${displayUserName}"
+              doing="${this.t.menuDreaming}"
+              where="${this.t.myWorkbench}"
               ?is-open="${this.userMenuOpen}"
               @is-open-changed="${this._userMenuOpenChanged}"
               @pointerenter="${this._menuPointerEnter}"

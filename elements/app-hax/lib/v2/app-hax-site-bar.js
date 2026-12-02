@@ -100,6 +100,7 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
     this.status = null;
     this.archived = false;
     this.archivedName = "";
+    this._imageFailed = false;
     this.moreOptionsId = `moreOptions-${appHaxSiteBarInstanceCount}`;
     appHaxSiteBarInstanceCount += 1;
   }
@@ -131,6 +132,8 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
       archived: { type: Boolean, reflect: true },
       /** the archived site's folder name, for restore */
       archivedName: { type: String, attribute: "archived-name" },
+      /** the screenshot did not load, so the placeholder shows */
+      _imageFailed: { type: Boolean, state: true },
     };
   }
 
@@ -811,6 +814,23 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
           outline: none;
         }
 
+        /* no screenshot: the same 4:3 area, so the card keeps its shape */
+        .image-placeholder {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 100%;
+          height: 100%;
+          color: var(--hax-ui-text-muted);
+          background-color: var(--hax-ui-sunken);
+        }
+
+        .image-placeholder simple-icon {
+          --simple-icon-color: var(--hax-ui-text-muted);
+          --simple-icon-width: var(--ddd-icon-md, 48px);
+          --simple-icon-height: var(--ddd-icon-md, 48px);
+        }
+
         @media (max-width: 640px) {
           :host {
             --app-hax-site-card-width: clamp(120px, 30vw, 148px);
@@ -826,47 +846,63 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
     ];
   }
 
+  /**
+   * The card's picture: the theme screenshot, or, when there is none or it
+   * fails to load, a placeholder of the same size so every card in the row
+   * lines up and still reads as a site.
+   */
+  _renderPreview() {
+    if (this.image && !this._imageFailed) {
+      return html`<img
+        src="${this.image}"
+        alt="${this.t.siteThemeScreenshot.replace(
+          "{title}",
+          () => this.title || this.t.site,
+        )}"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        @error="${this._imageError}"
+      />`;
+    }
+    return html`<span class="image-placeholder" aria-hidden="true"
+      ><simple-icon icon="av:web-asset"></simple-icon
+    ></span>`;
+  }
+
+  _imageError() {
+    this._imageFailed = true;
+  }
+
+  willUpdate(changedProperties) {
+    if (super.willUpdate) {
+      super.willUpdate(changedProperties);
+    }
+    // a new screenshot gets its own chance to load
+    if (changedProperties.has("image")) {
+      this._imageFailed = false;
+    }
+  }
+
   // HTML - specific to Lit
   render() {
     return html`
       <div id="mainCard">
         <div class="cardImage">
           ${
-            this.image && this.archived
-              ? html`<span class="imageLink"
-                  ><img
-                    src="${this.image}"
-                    alt="${this.t.siteThemeScreenshot.replace(
+            this.archived
+              ? html`<span class="imageLink">${this._renderPreview()}</span>`
+              : html`
+                  <a
+                    class="imageLink"
+                    href="${this.siteUrl}"
+                    aria-label="${this.t.openSite.replace(
                       "{title}",
                       () => this.title || this.t.site,
                     )}"
-                    loading="lazy"
-                    decoding="async"
-                    fetchpriority="low"
-                /></span>`
-              : this.image
-                ? html`
-                    <a
-                      class="imageLink"
-                      href="${this.siteUrl}"
-                      aria-label="${this.t.openSite.replace(
-                        "{title}",
-                        () => this.title || this.t.site,
-                      )}"
-                    >
-                      <img
-                        src="${this.image}"
-                        alt="${this.t.siteThemeScreenshot.replace(
-                          "{title}",
-                          () => this.title || this.t.site,
-                        )}"
-                        loading="lazy"
-                        decoding="async"
-                        fetchpriority="low"
-                      />
-                    </a>
-                  `
-                : ""
+                    >${this._renderPreview()}</a
+                  >
+                `
           }
         </div>
         <div class="cardContent">

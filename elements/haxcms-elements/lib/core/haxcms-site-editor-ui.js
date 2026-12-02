@@ -3827,7 +3827,9 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       gogglesLinkCode: "HAX on GitHub: the code",
       previewDialogOpen: "Close the open dialog to preview the site",
       shortcutPreview: "Preview the site as a visitor sees it",
-      siteDashboard: "Sites Dashboard",
+      siteDashboard: "My Workbench",
+      menuViewing: "Viewing",
+      menuEditing: "Editing",
       cancel: "Cancel",
       unsavedPageChangesWillBeLost:
         "Your unsaved changes to this page will be lost.",
@@ -3923,6 +3925,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     this.activeNode = null;
     this.activeDrag = false;
     this.activeType = null;
+    this.siteTitle = "";
     this.__haxcmsButtonAddReady = false;
     this.__haxcmsButtonAddImporting = false;
     if (globalThis.appSettings && globalThis.appSettings.backLink) {
@@ -4360,6 +4363,8 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
             part="app-hax-user-menu"
             align="start"
             label="${this.userName}"
+            doing="${this.editMode ? this.t.menuEditing : this.t.menuViewing}"
+            where="${this.siteTitle || ""}"
             shortcut="${chord("userMenu")}"
             data-menu="user"
             ?is-open="${this.userMenuOpen}"
@@ -7496,6 +7501,8 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
         type: Object,
       },
       rpgWalk: { type: Boolean },
+      /** the site's title, shown in the user menu (it is not in the editor UI otherwise) */
+      siteTitle: { type: String, attribute: false },
       userName: {
         type: String,
         attribute: "user-name",
@@ -7813,6 +7820,17 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       }),
     );
 
+    this.__disposer.push(
+      autorun(() => {
+        const title =
+          store.manifest && store.manifest.title
+            ? String(toJS(store.manifest.title))
+            : "";
+        Promise.resolve().then(() => {
+          this.siteTitle = title;
+        });
+      }),
+    );
     this.__disposer.push(
       autorun((_reaction) => {
         const _mobx_val_0 = toJS(store.userData.userName);

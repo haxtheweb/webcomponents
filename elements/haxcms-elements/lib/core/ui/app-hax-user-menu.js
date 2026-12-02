@@ -27,6 +27,8 @@ export class AppHaxUserMenu extends I18NMixin(DDDSuper(LitElement)) {
     this.icon = "account-circle";
     this.align = "end";
     this.label = "";
+    this.doing = "";
+    this.where = "";
     this.shortcut = "";
     this._groups = { pre: false, main: false, post: false };
     this.t = this.t || {};
@@ -99,6 +101,13 @@ export class AppHaxUserMenu extends I18NMixin(DDDSuper(LitElement)) {
       align: { type: String, reflect: true },
       /** optional heading at the top of the open menu */
       label: { type: String },
+      /**
+       * what the person is doing, shown above where they are and the label
+       * (e.g. "Editing" in a site, "Dreaming" in the workbench)
+       */
+      doing: { type: String },
+      /** where they are: the site's title, or "My Workbench" */
+      where: { type: String },
       /** optional keyboard shortcut shown next to the heading */
       shortcut: { type: String },
       /** which slot groups have content, for the lines between them */
@@ -169,6 +178,31 @@ export class AppHaxUserMenu extends I18NMixin(DDDSuper(LitElement)) {
           letter-spacing: 0;
           text-transform: none;
         }
+        /* with context: doing / where / who, top to bottom */
+        .menu-header.context {
+          align-items: flex-start;
+        }
+        .context-lines {
+          display: flex;
+          flex-direction: column;
+          gap: 2px;
+          flex: 1;
+          min-width: 0;
+        }
+        .context-where {
+          color: var(--hax-ui-text);
+          font-size: var(--hax-ui-admin-font-size);
+          letter-spacing: 0;
+          text-transform: none;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        .context-who {
+          font-weight: var(--ddd-font-weight-regular, 400);
+          letter-spacing: 0;
+          text-transform: none;
+        }
         /* phone: no keyboard expected, so no shortcut hints (same media as
            KEYBOARD_SHORTCUTS_HIDDEN_MEDIA in @haxtheweb/utils keyboardShortcuts) */
         @media (max-width: 599px), (pointer: coarse) and (max-height: 599px) {
@@ -231,9 +265,23 @@ export class AppHaxUserMenu extends I18NMixin(DDDSuper(LitElement)) {
           ?inert="${!this.isOpen}"
         >
           ${
-            this.label
-              ? html`<div class="menu-header" part="menu-header">
-                  <span>${this.label}</span>
+            this.doing || this.where
+              ? html`<div class="menu-header context" part="menu-header">
+                  <div class="context-lines">
+                    ${this.doing ? html`<span>${this.doing}</span>` : ""}
+                    ${
+                      this.where
+                        ? html`<span class="context-where" title="${this.where}"
+                            >${this.where}</span
+                          >`
+                        : ""
+                    }
+                    ${
+                      this.label
+                        ? html`<span class="context-who">${this.label}</span>`
+                        : ""
+                    }
+                  </div>
                   ${
                     this.shortcut
                       ? html`<kbd class="hax-ui-kbd" aria-hidden="true"
@@ -242,7 +290,18 @@ export class AppHaxUserMenu extends I18NMixin(DDDSuper(LitElement)) {
                       : ""
                   }
                 </div>`
-              : ""
+              : this.label
+                ? html`<div class="menu-header" part="menu-header">
+                    <span>${this.label}</span>
+                    ${
+                      this.shortcut
+                        ? html`<kbd class="hax-ui-kbd" aria-hidden="true"
+                            >${this.shortcut}</kbd
+                          >`
+                        : ""
+                    }
+                  </div>`
+                : ""
           }
           <div
             class="pre-menu"
