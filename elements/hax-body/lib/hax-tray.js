@@ -1768,6 +1768,7 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
           ? html`<hax-tray-files ?hidden="${hidden || view !== "files"}">
               <hax-tray-upload
                 slot="after-filter"
+                upload-only
                 ?hidden="${hidden || !HAXStore.platformAllows("uploadMedia")}"
                 show-sources
               ></hax-tray-upload>

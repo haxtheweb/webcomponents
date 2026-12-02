@@ -35,7 +35,9 @@ const TYPE_ICON = {
  * click inserts below the active block; a drag uses the tray's drag path
  * (HAXStore.__dragTarget), so a file dropped on an image makes a gallery.
  * Whatever slots into after-filter (the tray's upload field) shows under
- * the filter for the site's files only.
+ * the filter for the site's files only. That field is upload-only: it puts
+ * files in the library without inserting them, and the list reloads as
+ * each one lands (hax-tray-upload-response).
  */
 class HaxTrayFiles extends I18NMixin(LitElement) {
   static get tag() {
@@ -78,11 +80,41 @@ class HaxTrayFiles extends I18NMixin(LitElement) {
       loadingFiles: "Loading files",
       couldNotReach: "Could not reach {source}",
       manageFiles: "Manage files",
+      fileUploadedCount: "1 file uploaded",
+      filesUploadedCount: "{n} files uploaded",
     };
     this.registerLocalization({
       context: this,
       namespace: "hax",
     });
+    // the upload field in after-filter is upload-only: it reports each
+    // finished file so the list shows it without leaving the view
+    this.__uploaded = 0;
+    this.addEventListener("hax-tray-upload-response", (e) =>
+      this._uploadResponse(e),
+    );
+  }
+  /**
+   * A file finished uploading from the field above the list. Files go up
+   * one at a time, so the list reloads as each lands and one toast keeps
+   * a running count for the batch.
+   */
+  _uploadResponse(e) {
+    if (!e.detail || !e.detail.ok) return;
+    this.__uploaded += 1;
+    HAXStore.toast(
+      this.__uploaded === 1
+        ? this.t.fileUploadedCount
+        : this.t.filesUploadedCount.replace("{n}", () => this.__uploaded),
+    );
+    clearTimeout(this.__uploadedReset);
+    this.__uploadedReset = setTimeout(() => {
+      this.__uploaded = 0;
+    }, 5000);
+    clearTimeout(this.__debounce);
+    this.__debounce = setTimeout(() => {
+      if (this.isSiteFiles) this._load();
+    }, 150);
   }
   connectedCallback() {
     super.connectedCallback();
@@ -99,6 +131,8 @@ class HaxTrayFiles extends I18NMixin(LitElement) {
     });
   }
   disconnectedCallback() {
+    clearTimeout(this.__debounce);
+    clearTimeout(this.__uploadedReset);
     if (this.__appListDisposer) {
       this.__appListDisposer();
       this.__appListDisposer = null;
