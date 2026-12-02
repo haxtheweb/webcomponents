@@ -279,15 +279,21 @@ export function buildManifest({ root = defaultRoot, build } = {}) {
       src && isTracked(src) ? [built, hashFile(path.join(root, src))] : [built];
   }
 
-  // source files the shipping rules match that this build left out
+  // source files the shipping rules match that this build left out. The
+  // tracked files are grouped by element folder once, so each package looks
+  // only at its own files instead of scanning every tracked path.
+  const trackedByDir = new Map();
+  for (const f of tracked || []) {
+    const m = /^(elements\/[^/]+)\/(.+)$/.exec(f);
+    if (!m) continue;
+    if (!trackedByDir.has(m[1])) trackedByDir.set(m[1], []);
+    trackedByDir.get(m[1]).push(m[2]);
+  }
   for (const pkg of Object.values(packages)) {
     if (!pkg.source) continue;
     const dirName = pkg.source.split("/").pop();
-    const prefix = `${pkg.source}/`;
     const unshipped = [];
-    for (const f of tracked || []) {
-      if (!f.startsWith(prefix)) continue;
-      const inner = f.slice(prefix.length);
+    for (const inner of trackedByDir.get(pkg.source) || []) {
       if (!pkg.files[inner] && shippableSource(dirName, inner))
         unshipped.push(inner);
     }

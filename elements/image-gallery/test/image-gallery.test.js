@@ -24,7 +24,9 @@ describe("ImageGallery test", () => {
 
     it("should extend LitElement via DDD", () => {
       expect(element).to.be.instanceOf(ImageGallery);
-      expect(element.constructor.name).to.equal("ImageGallery");
+      expect(element.constructor).to.equal(
+        globalThis.customElements.get("image-gallery"),
+      );
     });
 
     it("should have correct tag name", () => {

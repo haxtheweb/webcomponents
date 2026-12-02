@@ -1,8 +1,10 @@
 import { expect } from "@open-wc/testing";
 import { emulateMedia } from "@web/test-runner-commands";
+import { LitElement } from "lit";
 import {
   GogglesState,
   GOGGLES_LENS_KEY,
+  HaxcmsGoggles,
   loadMakers,
 } from "../lib/core/ui/haxcms-goggles.js";
 
@@ -339,5 +341,32 @@ describe("haxcms-goggles (developer mode)", () => {
     expect(mark.style.visibility).to.equal("");
     mark.remove();
     globalThis.localStorage.removeItem("hax-future-traveler-era");
+  });
+});
+
+describe("haxcms-goggles anatomy", () => {
+  it("names the classes an element is built on by their own static tag", () => {
+    // the release build shortens class names, so .name cannot be used; a
+    // mixin layer with no tag of its own is left out
+    const Mixin = (Base) => class extends Base {};
+    class GogBase extends LitElement {
+      static get tag() {
+        return "gog-anatomy-base";
+      }
+    }
+    class GogChild extends Mixin(GogBase) {
+      static get tag() {
+        return "gog-anatomy-child";
+      }
+    }
+    globalThis.customElements.define(GogBase.tag, GogBase);
+    globalThis.customElements.define(GogChild.tag, GogChild);
+    const el = globalThis.document.createElement(GogChild.tag);
+    const goggles = new HaxcmsGoggles();
+    const anatomy = goggles._anatomy({ comp: el, node: el });
+    expect(anatomy.chain).to.deep.equal([
+      "gog-anatomy-child",
+      "gog-anatomy-base",
+    ]);
   });
 });

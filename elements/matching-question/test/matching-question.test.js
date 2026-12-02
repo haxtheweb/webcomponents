@@ -1,6 +1,7 @@
 import { fixture, expect, html } from "@open-wc/testing";
 import "../matching-question.js";
 import { render } from "lit";
+import { QuestionElement } from "@haxtheweb/multiple-choice/lib/QuestionElement.js";
 
 // directions text comes from this.t, so read what actually renders
 const directionsText = (tpl) => {
@@ -33,9 +34,11 @@ describe("MatchingQuestion test", () => {
   });
 
   it("extends QuestionElement correctly", async () => {
-    expect(element.constructor.name).to.equal("MatchingQuestion");
-    expect(Object.getPrototypeOf(element.constructor).name).to.equal(
-      "QuestionElement",
+    expect(element.constructor).to.equal(
+      globalThis.customElements.get("matching-question"),
+    );
+    expect(Object.getPrototypeOf(element.constructor)).to.equal(
+      QuestionElement,
     );
   });
 

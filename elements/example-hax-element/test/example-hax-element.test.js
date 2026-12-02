@@ -97,7 +97,9 @@ describe("ExampleHaxElement test", () => {
 
   // DDD integration tests
   it("extends DDDSuper correctly", () => {
-    expect(element.constructor.name).to.equal("ExampleHaxElement");
+    expect(element.constructor).to.equal(
+      globalThis.customElements.get("example-hax-element"),
+    );
     // Should inherit DDD properties
     expect(element.constructor.properties).to.exist;
   });

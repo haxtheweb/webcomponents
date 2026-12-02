@@ -3,7 +3,8 @@
  * Copyright 2026 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
  *
- * Step 2 of a release: publish every element whose version is not on npm yet.
+ * Step 2 of a release: publish every element (elements/*) and build tool
+ * (tools/*) whose version is not on npm yet.
  * Safe to re-run: what is already on npm is skipped, so a run that stopped at
  * package 140 (rate limit, network, an expired login) carries on from there.
  * Run `yarn run release-version <x.y.z>` first.
@@ -29,6 +30,9 @@ import { fileURLToPath } from "node:url";
 
 const WC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ELEMENTS = path.join(WC, "elements");
+// released packages live in elements/<name> and tools/<name> (the build
+// tools, e.g. @haxtheweb/unbundled-build)
+const PACKAGE_DIRS = [ELEMENTS, path.join(WC, "tools")];
 const argv = process.argv.slice(2);
 const flag = (name) => argv.includes(name);
 const option = (name, fallback) => {
@@ -112,12 +116,13 @@ async function published(name, version) {
 const lernaVersion = JSON.parse(
   fs.readFileSync(path.join(WC, "lerna.json"), "utf8"),
 ).version;
-const packages = fs
-  .readdirSync(ELEMENTS)
-  .map((dir) => ({
-    dir: path.join(ELEMENTS, dir),
-    file: path.join(ELEMENTS, dir, "package.json"),
-  }))
+const packages = PACKAGE_DIRS.filter((parent) => fs.existsSync(parent))
+  .flatMap((parent) =>
+    fs.readdirSync(parent).map((dir) => ({
+      dir: path.join(parent, dir),
+      file: path.join(parent, dir, "package.json"),
+    })),
+  )
   .filter((p) => fs.existsSync(p.file))
   .map((p) =>
     Object.assign(p, { json: JSON.parse(fs.readFileSync(p.file, "utf8")) }),

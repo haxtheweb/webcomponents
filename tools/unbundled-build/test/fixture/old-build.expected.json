@@ -1,0 +1,33 @@
+{
+  "files": {
+    "app.js": "/**\n * fixture app\n */\nimport { esm } from \"./node_modules/pkg-module/esm.js\";\nimport \"./node_modules/pkg-module/sub.js\";\nimport \"./node_modules/pkg-jsnext/next.js\";\nimport \"./node_modules/pkg-main/main.js\";\nimport \"./node_modules/pkg-exports/mod.js\";\nimport \"./node_modules/pkg-browser/m.js\";\nimport \"./node_modules/pkg-noentry/index.js\";\nimport \"./node_modules/pkg-nested/index.js\";\nimport \"./lib/util.js\";\nimport \"./lib/index.js\";\nimport \"./lib/util.js\";\nexport * from \"./node_modules/@scope/ws-el/ws-el.js\";\nexport { other } from \"./node_modules/@scope/ws-other/ws-other.js\";\nconst styleUrl = new URL('./dist/style.css', import.meta.url).href;\nconst name = 'util';\nexport async function later() {\n  await import(\"./node_modules/pkg-dyn/dyn.js\");\n  await import(`./lib/${name}.js`);\n  await import('./lib/util.js');\n  return [esm, styleUrl];\n}",
+    "dist/build.html": "<!DOCTYPE html><html lang=\"en\"><head>\n  <title>fixture entry</title>\n  <script type=\"module\" src=\"../app.js\"></script>\n  <script type=\"module\" src=\"./entry-b.js\"></script>\n  <link rel=\"stylesheet\" href=\"./style.css\">\n  <script type=\"module\">import \"../node_modules/pkg-main/main.js\";</script>\n  <script>// a classic inline script\nwindow.fixtureFlag = {\n  on: true\n};</script>\n</head>\n<body>\n</body></html>",
+    "dist/entry-b.js": "import \"./sibling.js\";\nexport const b = 'b';",
+    "dist/sibling.js": "export const sibling = 1;",
+    "dist/style.css": "body { margin: 0; }\n",
+    "lib/edge.js": "import 'does-not-exist-anywhere';\nimport '/absolute/path.js';\nimport 'https://example.com/remote.js';\nimport { esm } from \"../node_modules/pkg-module/esm.js\";\nimport \"../node_modules/pkg-globonly/only.js\";\nexport const edge = esm;",
+    "lib/index.js": "export const index = 'index';",
+    "lib/util.js": "export const util = () => 'util';",
+    "node_modules/@scope/ws-el/lib/demo/index.html": "<!DOCTYPE html><html lang=\"en\"><head>\n  <script type=\"module\">import \"../../ws-el.js\";</script>\n</head>\n<body>\n  <ws-el title=\"multi line attributes\" active=\"\">\n  </ws-el>\n\n\n</body></html>",
+    "node_modules/@scope/ws-el/lib/helper.js": "import { other } from \"../../ws-other/ws-other.js\";\nexport const helper = other;",
+    "node_modules/@scope/ws-el/lib/icon.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\"></svg>\n",
+    "node_modules/@scope/ws-el/ws-el.js": "import { esm } from \"../../pkg-module/esm.js\";\nimport '../ws-other/ws-other.js';\nimport './lib/helper.js';\nexport class WsEl extends HTMLElement {\n  static get tag() {\n    return 'ws-el';\n  }\n}\nglobalThis.customElements.define(WsEl.tag, WsEl);\nexport const wsEl = esm;",
+    "node_modules/@scope/ws-other/ws-other.js": "export const other = 'other';",
+    "node_modules/pkg-browser/m.js": "export const which = 'main';",
+    "node_modules/pkg-classic/classic.js": "var classicGlobal = function () {\n  return 1;\n};",
+    "node_modules/pkg-dyn/dyn.js": "export const dyn = 1;",
+    "node_modules/pkg-exports/mod.js": "export const exp = 'module';",
+    "node_modules/pkg-jsnext/next.js": "export const next = 1;",
+    "node_modules/pkg-main/main.js": "export const main = 1;",
+    "node_modules/pkg-mjs/index.mjs": "import 'pkg-main';\nexport const mjs = 1;\n",
+    "node_modules/pkg-module/esm.js": "export const esm = 'esm';",
+    "node_modules/pkg-module/sub.js": "export const sub = 1;",
+    "node_modules/pkg-nested/index.js": "import { esm } from \"./node_modules/pkg-module/nested-esm.js\";\nexport const nested = esm;",
+    "node_modules/pkg-nested/node_modules/pkg-module/nested-esm.js": "export const esm = 'nested';",
+    "node_modules/pkg-noentry/index.js": "export const noentry = 1;"
+  },
+  "warnings": [
+    "file://<fixture>/app.js(23,9) warning [non-literal-import] - Cannot analyze dynamic imports with non-literal arguments",
+    "Could not resolve module specifier \"does-not-exist-anywhere\" in file \"<fixture>/lib/edge.js\"."
+  ]
+}
