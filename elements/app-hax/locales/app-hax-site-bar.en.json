@@ -40,5 +40,6 @@
   "archived": "Archived",
   "restore": "Restore",
   "siteRestored": "{siteName} restored",
-  "siteRestoreFailed": "Unable to restore {siteName}"
+  "siteRestoreFailed": "Unable to restore {siteName}",
+  "siteDownloadFailed": "Unable to download {siteName}"
 }
