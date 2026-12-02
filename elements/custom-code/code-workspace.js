@@ -43,18 +43,21 @@ export class CodeWorkspace extends DDD {
     this.selectedLanguage = "javascript";
     this._previewElement = "all";
     this._showDraftPreview = false;
+    this._siteCSSPort = null;
     this._savedPreviewRevision = 0;
     this._previewPickerRegistry = {};
     this._layoutNotice = false;
     this.t = {
       ...this.t,
       previewElement: "Preview element",
-      showSampleElements: "Show sample elements",
-      previewSaved: "Show saved site",
+      showSamplePreview: "Show sample preview",
+      previewHomepage: "Show homepage",
       openSavedSite: "Open saved site",
-      savedPreviewTitle: "Saved site preview",
-      savedPreviewDescription:
-        "Shows the saved homepage. Save to see your changes here.",
+      homepagePreviewTitle: "Site homepage preview",
+      homepagePreviewDescription:
+        "Valid CSS edits appear on the homepage as you type. JavaScript comes from the saved site.",
+      samplePreviewDescription:
+        "Draft changes appear on sample content after validation.",
       broadCSSWarning: "Theme styles may override these selectors:",
       siteSelectorAdvice: "To target content in this theme, try",
       sectionSelectorAdvice:
@@ -101,6 +104,7 @@ export class CodeWorkspace extends DDD {
     this.removeEventListener("value-changed", this._onEditorChange, true);
     this.removeEventListener("monaco-element-ready", this._onEditorReady);
     globalThis.removeEventListener("message", this._onPreviewMessage);
+    this._closeSiteCSSPort();
     this._previewRun++;
     super.disconnectedCallback();
 
@@ -216,8 +220,10 @@ export class CodeWorkspace extends DDD {
       language === "css"
         ? validateCSS(code, { selectorAdvice: true })
         : validateJavaScript(code);
-    if (language === "css")
+    if (language === "css") {
       this._broadCSSSelectors = result.broadSelectors || [];
+      this._syncSiteCSSPreview();
+    }
     this._validationMessages = {
       ...this._validationMessages,
       [language]: result.message,
@@ -284,6 +290,7 @@ export class CodeWorkspace extends DDD {
       this._restoredOverrides[language] = revision.override;
       this._pendingOverrides ||= new Set();
       this._pendingOverrides.add(language);
+      this._syncSiteCSSPreview();
       this._notifyPreviewState();
     }
     this._historyNotice =
@@ -320,6 +327,7 @@ export class CodeWorkspace extends DDD {
     const update = this._writeEditorSource(editor, code);
     this._scheduleValidation({ composedPath: () => [editor] });
     await update;
+    if (language === "css") this._syncSiteCSSPreview();
     this._updatePreview();
   }
 
@@ -443,7 +451,48 @@ export class CodeWorkspace extends DDD {
   }
 
   refreshSavedPreview() {
+    this._closeSiteCSSPort();
     this._savedPreviewRevision++;
+  }
+
+  _closeSiteCSSPort() {
+    if (this._siteCSSPort) this._siteCSSPort.close();
+    this._siteCSSPort = null;
+  }
+
+  _syncSiteCSSPreview() {
+    if (!this._siteCSSPort) return;
+    let css = null;
+    if (this.hasUnsavedChanges("css")) {
+      if (!this._sourceLoaded || this._validationTimers.css) return;
+      const restoresInheritance =
+        this._restoredOverrides && this._restoredOverrides.css === false;
+      css = restoresInheritance
+        ? this.sourceData.account.css
+        : this._readDrafts().css;
+      if (!validateCSS(css).valid) return;
+    }
+    this._siteCSSPort.postMessage(css);
+  }
+
+  _connectSiteCSSPreview(event) {
+    const wrapper = this.shadowRoot.querySelector(".saved-preview-frame");
+    const inner =
+      wrapper &&
+      wrapper.contentDocument &&
+      wrapper.contentDocument.querySelector("iframe");
+    const [port] = event.ports;
+    if (
+      !inner ||
+      !port ||
+      event.source !== inner.contentWindow ||
+      event.origin !== new URL(inner.src).origin ||
+      event.origin === globalThis.location.origin
+    )
+      return;
+    this._closeSiteCSSPort();
+    this._siteCSSPort = port;
+    this._syncSiteCSSPreview();
   }
 
   _previewSources(drafts) {
@@ -537,6 +586,10 @@ export class CodeWorkspace extends DDD {
   }
 
   _handlePreviewMessage(event) {
+    if (event.data && event.data.type === "haxcms-draft-css-ready") {
+      this._connectSiteCSSPreview(event);
+      return;
+    }
     const frame = this.shadowRoot.querySelector("iframe");
     const data = event.data;
     if (!frame || event.source !== frame.contentWindow || !data) return;
@@ -820,6 +873,10 @@ export class CodeWorkspace extends DDD {
         font-size: var(--ddd-font-size-5xs);
       }
 
+      .css-selector-advice code {
+        font-size: var(--ddd-font-size-6xs);
+      }
+
       .editor-title, .preview-title {
         margin: 0;
         font-family: var(--hax-ui-admin-font-family);
@@ -883,7 +940,7 @@ export class CodeWorkspace extends DDD {
     const [broadSelector] = this._broadCSSSelectors;
     const savedSiteUrl = this._previewUrl(site && site.url);
     const savedPreviewUrl = this._previewUrl(site && site.previewUrl);
-    const showSavedPreview = savedPreviewUrl && !this._showDraftPreview;
+    const showHomepage = savedPreviewUrl && !this._showDraftPreview;
     return html`
       <div class="workspace">
         <div class="editor-section" aria-labelledby="editor-heading">
@@ -943,15 +1000,15 @@ export class CodeWorkspace extends DDD {
             <h3 class="preview-title" id="preview-heading">Site preview</h3>
             <p class="preview-description">
               ${
-                showSavedPreview
-                  ? this.t.savedPreviewDescription
-                  : "Draft preview. Changes appear on sample content after validation."
+                showHomepage
+                  ? this.t.homepagePreviewDescription
+                  : this.t.samplePreviewDescription
               }
             </p>
             <p
               class="preview-status"
               role="status"
-              ?hidden=${showSavedPreview || (!!this._previewDocument && !this._previewError)}
+              ?hidden=${showHomepage || (!!this._previewDocument && !this._previewError)}
             >
               ${this._previewError || "Loading sample site…"}
             </p>
@@ -965,14 +1022,15 @@ export class CodeWorkspace extends DDD {
                     type="button"
                     @click=${() => {
                       this._showDraftPreview = !this._showDraftPreview;
+                      if (this._showDraftPreview) this._closeSiteCSSPort();
                     }}
                   >
-                    ${showSavedPreview ? this.t.showSampleElements : this.t.previewSaved}
+                    ${showHomepage ? this.t.showSamplePreview : this.t.previewHomepage}
                   </button>`
                 : nothing
             }
             ${
-              !showSavedPreview
+              !showHomepage
                 ? html`<haxcms-language-picker
                     class="preview-element-picker"
                     label=${this.t.previewElement}
@@ -998,7 +1056,7 @@ export class CodeWorkspace extends DDD {
           </div>
           <div class="preview-toolbar">
             <span class="preview-site-label"
-              >${showSavedPreview ? site.title : "HAX components · Sample content"}</span
+              >${showHomepage ? site.title : "HAX components · Sample content"}</span
             >
             ${
               savedSiteUrl
@@ -1013,12 +1071,12 @@ export class CodeWorkspace extends DDD {
             }
           </div>
           ${
-            showSavedPreview
+            showHomepage
               ? keyed(
                   this._savedPreviewRevision,
                   html`<iframe
                     class="saved-preview-frame"
-                    title=${this.t.savedPreviewTitle}
+                    title=${this.t.homepagePreviewTitle}
                     src=${savedPreviewUrl}
                   ></iframe>`,
                 )
@@ -1035,7 +1093,7 @@ export class CodeWorkspace extends DDD {
           <p
             class="preview-layout-status"
             role="status"
-            ?hidden=${showSavedPreview || !this._layoutNotice}
+            ?hidden=${showHomepage || !this._layoutNotice}
           >
             ${this.t.previewLayoutNotice}
           </p>
@@ -1046,7 +1104,7 @@ export class CodeWorkspace extends DDD {
         <p
           class="preview-draft-status"
           role="status"
-          ?hidden=${showSavedPreview || !this._previewStale}
+          ?hidden=${showHomepage || !this._previewStale}
         >
           Showing the previous preview while the current draft is pending or
           invalid.
@@ -1054,7 +1112,7 @@ export class CodeWorkspace extends DDD {
         <p
           class="preview-runtime-status"
           role="status"
-          ?hidden=${showSavedPreview || !this._runtimeError}
+          ?hidden=${showHomepage || !this._runtimeError}
         >
           ${this._runtimeError} Sample runtime errors do not block saving valid
           syntax. Site scripts and network access may be unavailable in this

@@ -157,9 +157,11 @@ inherited language directly starts a site replacement. The preview uses the
 draft immediately in the sample preview, and saving applies it to the selected site.
 
 **All my sites** previews unsaved changes on the isolated sample. In local Node
-development, **One site** shows the selected site's saved homepage with its
-actual theme. **Show sample preview** switches to the sample, and saving refreshes the
-saved homepage.
+development, **One site** shows the selected site's saved homepage with its actual
+theme. Valid CSS edits automatically replace the saved stylesheet in the preview.
+The homepage still runs saved JavaScript. **Show sample preview** runs both drafts
+on sample content. **Open saved site** opens the saved version in a new tab.
+Saving refreshes the homepage.
 
 Broad CSS selectors such as `p` and `a` show a theme warning above the CSS editor.
 The warning suggests a scoped selector and leaves valid drafts available to save.

@@ -687,6 +687,23 @@
             },
             {
               "kind": "method",
+              "name": "_closeSiteCSSPort"
+            },
+            {
+              "kind": "method",
+              "name": "_syncSiteCSSPreview"
+            },
+            {
+              "kind": "method",
+              "name": "_connectSiteCSSPreview",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ]
+            },
+            {
+              "kind": "method",
               "name": "_previewSources",
               "parameters": [
                 {
@@ -773,6 +790,14 @@
             },
             {
               "kind": "field",
+              "name": "_siteCSSPort",
+              "type": {
+                "text": "null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
               "name": "_savedPreviewRevision",
               "privacy": "public",
               "type": {
@@ -805,7 +830,7 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ ...this.t, previewElement: \"Preview element\", showSampleElements: \"Show sample elements\", previewSaved: \"Show saved site\", openSavedSite: \"Open saved site\", savedPreviewTitle: \"Saved site preview\", savedPreviewDescription: \"Shows the saved homepage. Save to see your changes here.\", broadCSSWarning: \"Theme styles may override these selectors:\", siteSelectorAdvice: \"To target content in this theme, try\", sectionSelectorAdvice: \"Add a class to the section you want to style, then try\", checkSavedSite: \"Check the saved site to confirm the result.\", previewAllElements: \"All sample elements\", previewLayoutNotice: \"Preview layout notice: some resize updates were deferred by the browser.\", }"
+              "default": "{ ...this.t, previewElement: \"Preview element\", showSamplePreview: \"Show sample preview\", previewHomepage: \"Show homepage\", openSavedSite: \"Open saved site\", homepagePreviewTitle: \"Site homepage preview\", homepagePreviewDescription: \"Valid CSS edits appear on the homepage as you type. JavaScript comes from the saved site.\", samplePreviewDescription: \"Draft changes appear on sample content after validation.\", broadCSSWarning: \"Theme styles may override these selectors:\", siteSelectorAdvice: \"To target content in this theme, try\", sectionSelectorAdvice: \"Add a class to the section you want to style, then try\", checkSavedSite: \"Check the saved site to confirm the result.\", previewAllElements: \"All sample elements\", previewLayoutNotice: \"Preview layout notice: some resize updates were deferred by the browser.\", }"
             },
             {
               "kind": "field",

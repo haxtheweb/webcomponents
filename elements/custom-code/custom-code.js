@@ -282,6 +282,16 @@ export class CustomCode extends I18NMixin(DDD) {
         code-editor[hidden] {
           display: none !important;
         }
+        /* Keep the shared editor's live announcement without adding a row. */
+        code-editor::part(tab-hint) {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          margin: 0;
+          overflow: hidden;
+          clip-path: inset(50%);
+          white-space: nowrap;
+        }
       `,
     ];
   }
