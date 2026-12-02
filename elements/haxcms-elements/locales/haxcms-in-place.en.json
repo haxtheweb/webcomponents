@@ -13,8 +13,11 @@
   "cancel": "Cancel",
   "siteIcon": "Site icon",
   "pageIcon": "Page icon",
+  "pageImage": "Page image",
   "banner": "Banner",
   "bannerAlt": "Banner alt text",
   "remove": "Remove",
-  "altHint": "Describe the banner, or leave empty if it is decorative"
+  "altHint": "Describe the banner, or leave empty if it is decorative",
+  "authorName": "Author name",
+  "authorImage": "Author image"
 }

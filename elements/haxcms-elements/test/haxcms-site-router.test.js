@@ -273,6 +273,35 @@ describe("haxcms-site-router", () => {
       }
     });
 
+    it("keeps a toast when the same address resolves again", () => {
+      const hides = [];
+      const handler = (e) => hides.push(e.type);
+      globalThis.addEventListener("haxcms-toast-hide", handler);
+      const at = (pathname, name) => ({
+        detail: {
+          location: {
+            pathname: pathname,
+            search: "",
+            route: { name: name, component: "c", path: pathname },
+            params: [],
+          },
+        },
+      });
+      try {
+        element._routerLocationChanged(at("/page-1", "page-1"));
+        expect(hides.length).to.equal(1);
+        // new routes after a save resolve the same address: the save's
+        // "saved" toast stays up
+        element._routerLocationChanged(at("/page-1", "page-1"));
+        expect(hides.length).to.equal(1);
+        // a new address (another page, or a renamed slug) hides it
+        element._routerLocationChanged(at("/page-2", "page-2"));
+        expect(hides.length).to.equal(2);
+      } finally {
+        globalThis.removeEventListener("haxcms-toast-hide", handler);
+      }
+    });
+
     it("skips simple-modal-hide when location has admin query", () => {
       let modalHideFired = false;
       const handler = () => {

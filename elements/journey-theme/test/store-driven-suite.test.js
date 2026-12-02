@@ -344,7 +344,11 @@ describe("journey-theme store-driven rendering", () => {
     const field = root.querySelector(".site-banner.empty haxcms-in-place");
     expect(field.getAttribute("address")).to.equal("site:image");
     expect(field.value).to.equal("");
-    expect(field.textContent.trim()).to.equal("Add a banner");
+    expect(field.querySelector("strong").textContent.trim()).to.equal(
+      "Add a banner",
+    );
+    // and how: a double click, or an image file dropped on it
+    expect(field.textContent).to.contain("Double-click, or drop an image here");
     // the hero is not treated as sitting under a banner
     expect(
       root.querySelector("header").classList.contains("has-banner"),

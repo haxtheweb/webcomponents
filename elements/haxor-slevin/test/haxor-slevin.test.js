@@ -415,7 +415,7 @@ describe("HaxorSlevin theme", function () {
     expect(element.icon).to.equal("icons:search");
     expect(element.author.name).to.equal("Blog Author");
     expect(
-      element.shadowRoot.querySelector("h1.home-title").textContent,
+      element.shadowRoot.querySelector("h1.home-title").textContent.trim(),
     ).to.equal("Haxor Blog");
     expect(
       element.shadowRoot

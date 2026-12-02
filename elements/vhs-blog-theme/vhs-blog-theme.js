@@ -30,6 +30,7 @@ import "./lib/vhs-blog-back.js";
 import { KeepcaseTokens } from "./lib/KeepcaseTokens.js";
 import { KeepcaseDDDMap } from "./lib/KeepcaseDDDMap.js";
 import { activateKeepcaseDesignSystem } from "./lib/KeepcaseDesignSystem.js";
+import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
 
 // faces the theme chrome itself uses (case title faces load per case)
 const CHROME_FACES = [
@@ -2250,8 +2251,10 @@ class VhsBlogTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
         >${this.t.skipToContent}</a
       >
       <header class="sign" part="header">
-        <a class="title" href="./" @click="${this._goShelf}"
-          >${this.siteTitle}</a
+        <haxcms-in-place address="site:title"
+          ><a class="title" href="./" @click="${this._goShelf}"
+            ><span data-in-place-text>${this.siteTitle}</span></a
+          ></haxcms-in-place
         >
         <site-region name="header"></site-region>
         <button class="btn" type="button" @click="${this._openBrowse}">

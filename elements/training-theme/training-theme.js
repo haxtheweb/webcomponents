@@ -25,6 +25,7 @@ import { autorun, toJS } from "mobx";
 import "./lib/training-button.js";
 import "@haxtheweb/haxcms-elements/lib/ui-components/progress/my-learning-button.js";
 import { HAXCMSLearnerProgressMixin } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSLearnerProgressMixin.js";
+import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
 
 /**
  * @title Training
@@ -631,10 +632,18 @@ class TrainingTheme extends HAXCMSOperationButtons(
               }
             </div>
             <div class="sidebar-title">
-              ${varGet(this, "manifest.title", "")}
+              <haxcms-in-place address="site:title"
+                ><span data-in-place-text
+                  >${varGet(this, "manifest.title", "")}</span
+                ></haxcms-in-place
+              >
             </div>
             <div class="sidebar-subtitle">
-              ${varGet(this, "manifest.description", "")}
+              <haxcms-in-place address="site:description"
+                ><span data-in-place-text
+                  >${varGet(this, "manifest.description", "")}</span
+                ></haxcms-in-place
+              >
             </div>
           </div>
           ${

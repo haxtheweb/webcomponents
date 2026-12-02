@@ -85,6 +85,7 @@ class JourneyTheme extends HAXCMSLitElementTheme {
       siteGenerated: "Site generated: {date}",
       licenseGraphic: "{license} graphic",
       addBanner: "Add a banner",
+      addBannerHint: "Double-click, or drop an image here",
     };
     // no I18NMixin in this class chain, so register with the store directly
     I18NManagerStore.registerLocalization({
@@ -290,7 +291,10 @@ class JourneyTheme extends HAXCMSLitElementTheme {
             <haxcms-in-place address="site:image" .value="${""}" .alt="${""}"
               ><span class="banner-add"
                 ><simple-icon-lite icon="image:add-a-photo"></simple-icon-lite
-                ><span>${this.t.addBanner}</span></span
+                ><span class="banner-add-text"
+                  ><strong>${this.t.addBanner}</strong
+                  ><span>${this.t.addBannerHint}</span></span
+                ></span
               ></haxcms-in-place
             >
           </div>`
@@ -716,6 +720,12 @@ class JourneyTheme extends HAXCMSLitElementTheme {
           height: 5vw;
           border: 4px solid var(--ddd-palette-1);
         }
+        /* a long one-word title (a site's machine name) wraps rather than
+           running off a phone screen */
+        header h1,
+        header .site-title-heading {
+          overflow-wrap: anywhere;
+        }
         header h1 {
           font-size: var(--ddd-font-size-4xl);
         }
@@ -996,6 +1006,18 @@ class JourneyTheme extends HAXCMSLitElementTheme {
           border: var(--ddd-border-sm);
           border-style: dashed;
           border-radius: var(--ddd-radius-sm);
+          /* a double click opens it; it must not select the words */
+          user-select: none;
+        }
+        .banner-add-text {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: baseline;
+          justify-content: center;
+          column-gap: var(--ddd-spacing-2);
+        }
+        .banner-add-text span {
+          font-weight: var(--ddd-font-weight-regular);
         }
         /* the home page's own body, above the timeline */
         article.home {
@@ -1175,16 +1197,25 @@ class JourneyTheme extends HAXCMSLitElementTheme {
   }
 
   _renderAuthorImage() {
-    return this.manifest.metadata.author.image
-      ? html` <img
-          class="author-image"
-          loading="lazy"
-          decoding="async"
-          fetchpriority="low"
-          src="${this.manifest.metadata.author.image}"
-          alt="${this.manifest.metadata.author.name}"
-        />`
-      : ``;
+    const saved = this.manifest.metadata.author.image;
+    if (!saved) {
+      return ``;
+    }
+    const img = html`<img
+      class="author-image"
+      loading="lazy"
+      decoding="async"
+      fetchpriority="low"
+      src="${this._draft("site:authorImage", saved)}"
+      alt="${this.manifest.metadata.author.name}"
+    />`;
+    // the header portrait changes in place when the header is not a link
+    // (a link is never wrapped from inside)
+    return this._editsInPlace
+      ? html`<haxcms-in-place address="site:authorImage" .value="${saved}"
+          >${img}</haxcms-in-place
+        >`
+      : img;
   }
 
   _renderSiteHeading() {
@@ -1450,22 +1481,41 @@ class JourneyTheme extends HAXCMSLitElementTheme {
       <footer>
         <div class="author">
           <div class="spacing">
-            <a href="${this.basePath}" title="${this.t.home}"
-              >${
-                this.manifest.metadata.author.image
-                  ? html` <img
-                      class="author-image"
-                      loading="lazy"
-                      decoding="async"
-                      fetchpriority="low"
-                      src="${this.manifest.metadata.author.image}"
-                      alt="${this.manifest.metadata.author.name}"
-                    />`
-                  : ``
-              }
-            </a>
-            <div class="h1">${this.manifest.title}</div>
-            <div class="h2">${this.manifest.description}</div>
+            <haxcms-in-place
+              address="${this.manifest.metadata.author.image ? "site:authorImage" : ""}"
+              .value="${this.manifest.metadata.author.image}"
+              ><a href="${this.basePath}" title="${this.t.home}"
+                >${
+                  this.manifest.metadata.author.image
+                    ? html` <img
+                        class="author-image"
+                        loading="lazy"
+                        decoding="async"
+                        fetchpriority="low"
+                        src="${this._draft(
+                          "site:authorImage",
+                          this.manifest.metadata.author.image,
+                        )}"
+                        alt="${this.manifest.metadata.author.name}"
+                      />`
+                    : ``
+                }
+              </a></haxcms-in-place
+            >
+            <div class="h1">
+              <haxcms-in-place address="site:title"
+                ><span data-in-place-text
+                  >${this.manifest.title}</span
+                ></haxcms-in-place
+              >
+            </div>
+            <div class="h2">
+              <haxcms-in-place address="site:description"
+                ><span data-in-place-text
+                  >${this.manifest.description}</span
+                ></haxcms-in-place
+              >
+            </div>
             <div>
               ${
                 this.pageCurrent > 0

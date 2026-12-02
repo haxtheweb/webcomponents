@@ -17,6 +17,7 @@ import { I18NManagerStore } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { loadFontFamily } from "@haxtheweb/d-d-d/lib/fonts.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
+import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
 
 // Scratch-outs: three loose marker strokes drawn over struck text
 const SCRIBBLE =
@@ -852,6 +853,8 @@ class NightDraftTheme extends DDDSuper(HAXCMSLitElementTheme) {
           letter-spacing: 0.22em;
           text-transform: uppercase;
           color: var(--night-draft-moon);
+          /* a long one-word title wraps rather than running off the screen */
+          overflow-wrap: anywhere;
         }
         .hint {
           margin: var(--ddd-spacing-0);
@@ -1250,7 +1253,13 @@ class NightDraftTheme extends DDDSuper(HAXCMSLitElementTheme) {
               <div class="desk-copy">
                 ${
                   this.siteTitle
-                    ? html`<h1 class="site">${this.siteTitle}</h1>`
+                    ? html`<h1 class="site">
+                        <haxcms-in-place address="site:title"
+                          ><span data-in-place-text
+                            >${this.siteTitle}</span
+                          ></haxcms-in-place
+                        >
+                      </h1>`
                     : ""
                 }
                 <p class="hint">${this.t.chooseHint}</p>
@@ -1289,7 +1298,14 @@ class NightDraftTheme extends DDDSuper(HAXCMSLitElementTheme) {
               style="${image ? `background-image: ${image}` : ""}"
             >
               <div class="banner-copy">
-                <h1>${item.title}</h1>
+                <h1>
+                  <haxcms-in-place
+                    address="${item.id ? `page:title:${item.id}` : ""}"
+                    ><span data-in-place-text
+                      >${item.title}</span
+                    ></haxcms-in-place
+                  >
+                </h1>
                 <span class="when">${this._date(item)}</span>
               </div>
               <div class="flash" aria-hidden="true"></div>

@@ -77,6 +77,7 @@
     "test:i18n-layout:baseline": "node scripts/i18n-layout-check.mjs --update-baseline",
     "test:admin-contrast": "node scripts/admin-contrast-check.mjs",
     "test:edit-mode-parity": "node scripts/edit-mode-parity-check.mjs",
+    "test:in-place-values": "node scripts/in-place-values-check.mjs",
     "test:contrast": "node scripts/contrast-check.mjs",
     "test:palette-roles": "node scripts/palette-roles-check.mjs",
     "design-system-report": "node scripts/design-system-report.mjs",

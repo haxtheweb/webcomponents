@@ -20,6 +20,7 @@ import "@haxtheweb/haxcms-elements/lib/ui-components/navigation/site-menu.js";
 import { HAXCMSThemeParts } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSThemeParts.js";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NManagerStore } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
+import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
 
 /**
  * @title Space Book
@@ -1024,20 +1025,22 @@ export class SpacebookTheme extends HAXCMSThemeParts(
           <nav class="header-nav" aria-label="${this.t.main}">
             <!-- Mobile site info (hidden on desktop) -->
             <div class="header-content">
-              <a href="${this.homeLink}" class="site-title-link">
-                <div>
-                  <span class="site-title"
-                    >${siteTitle || this.t.siteTitle}</span
-                  >
-                  ${
-                    manifest.description
-                      ? html`<span class="site-subtitle"
-                          >${manifest.description}</span
-                        >`
-                      : ""
-                  }
-                </div>
-              </a>
+              <haxcms-in-place address="site:title"
+                ><a href="${this.homeLink}" class="site-title-link">
+                  <div>
+                    <span class="site-title" data-in-place-text
+                      >${siteTitle || this.t.siteTitle}</span
+                    >
+                    ${
+                      manifest.description
+                        ? html`<span class="site-subtitle"
+                            >${manifest.description}</span
+                          >`
+                        : ""
+                    }
+                  </div>
+                </a></haxcms-in-place
+              >
             </div>
 
             <!-- Control buttons group -->

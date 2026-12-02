@@ -55,6 +55,7 @@ const FIELDS = {
       kind: "image",
       required: false,
       label: "banner",
+      altField: "imageAlt",
     },
     imageAlt: {
       operation: "setImageAlt",
@@ -62,6 +63,25 @@ const FIELDS = {
       kind: "text",
       required: false,
       label: "bannerAlt",
+    },
+    // the site author (metadata.author): a resume's name and portrait; the
+    // portrait's alt text is the author's name
+    authorName: {
+      operation: "setAuthorName",
+      key: "authorName",
+      kind: "text",
+      required: false,
+      label: "authorName",
+      // the author settings, which a platform can turn off
+      capability: "authorManifest",
+    },
+    authorImage: {
+      operation: "setAuthorImage",
+      key: "authorImage",
+      kind: "image",
+      required: false,
+      label: "authorImage",
+      capability: "authorManifest",
     },
   },
   page: {
@@ -86,6 +106,14 @@ const FIELDS = {
       required: false,
       label: "pageIcon",
     },
+    // metadata.image, through updateItem setImage (both backends)
+    image: {
+      operation: "setImage",
+      key: "image",
+      kind: "image",
+      required: false,
+      label: "pageImage",
+    },
   },
 };
 
@@ -97,8 +125,11 @@ export const IN_PLACE_FIELD_LABELS = {
   pageDescription: "Page description",
   siteIcon: "Site icon",
   pageIcon: "Page icon",
+  pageImage: "Page image",
   banner: "Banner",
   bannerAlt: "Banner alt text",
+  authorName: "Author name",
+  authorImage: "Author image",
 };
 
 // every operation @site/updateSiteDetails accepts (the backends hold the
@@ -109,6 +140,8 @@ export const SITE_DETAIL_OPERATIONS = [
   "setIcon",
   "setImage",
   "setImageAlt",
+  "setAuthorName",
+  "setAuthorImage",
 ];
 
 const SCOPE_EVENT = {

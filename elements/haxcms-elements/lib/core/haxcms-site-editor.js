@@ -72,14 +72,19 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       itemUpdateEndpointUnavailable: "Item update endpoint is not available.",
       inPlaceSaved: "{field} saved",
       inPlaceRefused: "That value cannot be changed in place.",
+      inPlaceWhileEditing:
+        "Save or cancel your page edits first, then change this in place.",
       inPlaceFieldSiteTitle: "Site title",
       inPlaceFieldSiteDescription: "Site description",
       inPlaceFieldPageTitle: "Page title",
       inPlaceFieldPageDescription: "Page description",
       inPlaceFieldSiteIcon: "Site icon",
       inPlaceFieldPageIcon: "Page icon",
+      inPlaceFieldPageImage: "Page image",
       inPlaceFieldBanner: "Banner",
       inPlaceFieldBannerAlt: "Banner alt text",
+      inPlaceFieldAuthorName: "Author name",
+      inPlaceFieldAuthorImage: "Author image",
       siteDetailsEndpointUnavailable:
         "Site details update endpoint is not available.",
       unableToCompleteOperation: "Unable to complete operation",
@@ -2676,17 +2681,10 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
           detail: true,
         }),
       );
-      store.toast(
-        (e.detail && e.detail.successMessage) || this.t.operationCompleted,
-        3000,
-        {
-          hat: "construction",
-          tone: "success",
-        },
-      );
       // If this operation changed the active page's slug, redirect to the
       // new URL so the browser doesn't sit on a stale slug that no longer
-      // resolves. Mirrors _handleOutlineResponse's redirect behavior.
+      // resolves. Mirrors _handleOutlineResponse's redirect behavior. This
+      // comes before the toast: a change of address hides any toast.
       if (
         data &&
         data.id &&
@@ -2699,6 +2697,14 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
         globalThis.history.replaceState({}, null, data.slug);
         globalThis.dispatchEvent(new PopStateEvent("popstate"));
       }
+      store.toast(
+        (e.detail && e.detail.successMessage) || this.t.operationCompleted,
+        3000,
+        {
+          hat: "construction",
+          tone: "success",
+        },
+      );
     }, 300);
   }
   /**
@@ -3182,6 +3188,12 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
    * the allow-list (HAXCMSInPlaceFields.js): same scope, same operation and
    * the same page, or nothing is sent. The sender's respond(ok) hears how
    * it went; an in-place save's toast names the field.
+   *
+   * No in-place save while the page is open in HAX (edit mode): the editor
+   * owns the page then, and its page-break carries the title, description
+   * and icon it will save, so a change from outside would rewrite what the
+   * person is editing (and could undo a title they just typed). Saves
+   * without an address (the editor's own page details) are not affected.
    */
   async _detailsSave(e, scope) {
     const detail =
@@ -3193,6 +3205,17 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     delete clean.address;
     let successMessage = null;
     if (Object.prototype.hasOwnProperty.call(detail, "address")) {
+      if (toJS(store.editMode)) {
+        store.toast(this.t.inPlaceWhileEditing, 3000, {
+          fire: true,
+          tone: "danger",
+        });
+        store.playSound("error");
+        if (respond) {
+          respond(false);
+        }
+        return false;
+      }
       const field = inPlaceField(detail.address);
       const pageId = String(detail.id || detail.idOrSlug || "");
       if (

@@ -80,20 +80,45 @@ describe("haxcms-in-place", () => {
     await waitUntil(() => el.available);
     const chip = el.shadowRoot.querySelector(".chip");
     expect(chip.getAttribute("aria-label")).to.equal("Edit site title");
-    // the page actions pencil, with its name drawn beside it
+    // a rounded square pencil (the top bar's primary button), with its
+    // name drawn beside it
     expect(
       chip.querySelector("simple-icon-lite").getAttribute("icon"),
     ).to.equal("icons:create");
     expect(chip.querySelector(".tip").textContent.trim()).to.equal(
       "Site title",
     );
-    expect(getComputedStyle(chip).borderRadius).to.equal("50%");
+    expect(getComputedStyle(chip).borderRadius).to.equal("8px");
+    // on the value's box (its top end corner), so the pointer never leaves
+    // the value on its way to it
+    const box = el.getBoundingClientRect();
+    const c = chip.getBoundingClientRect();
+    expect(c.right <= box.right && c.top >= box.top).to.equal(true);
+    expect(c.left < box.right && c.top < box.bottom).to.equal(true);
     store.editMode = true;
     await waitUntil(() => !el.available);
     store.editMode = false;
     await waitUntil(() => el.available);
     logout();
     await waitUntil(() => !el.available);
+  });
+
+  it("closes without saving when edit mode starts, and cannot send in it", async () => {
+    login();
+    const el = await text("site:title", "Site");
+    await waitUntil(() => el.available);
+    el.shadowRoot.querySelector(".chip").click();
+    await waitUntil(() => el.open);
+    el.shadowRoot.querySelector(".edit").textContent = "Changed";
+    store.editMode = true;
+    await waitUntil(() => !el.open && !el.available);
+    // a save called anyway (a key press already queued) sends nothing
+    await el._save();
+    // neither does a double click or a drop
+    el.dispatchEvent(new MouseEvent("dblclick", { bubbles: true }));
+    expect(el.open).to.equal(false);
+    expect(seen).to.deep.equal([]);
+    store.editMode = false;
   });
 
   it("offers nothing for an address that is not on the list", async () => {
@@ -290,6 +315,67 @@ describe("haxcms-in-place", () => {
     ]);
     // closing a pick hands drawing back to the saved value
     expect(drafts[drafts.length - 1]).to.equal(null);
+  });
+
+  it("offers no author field where the platform turned author settings off", async () => {
+    login();
+    store.manifest = Object.assign({}, store.manifest, {
+      metadata: { site: { name: "site" }, platform: { authorManifest: false } },
+    });
+    const author = await text("site:authorName", "Jane");
+    const title = await text("site:title", "Site");
+    await waitUntil(() => title.available);
+    expect(author.available).to.equal(false);
+  });
+
+  it("opens an image value on a double click; a text value keeps its own", async () => {
+    login();
+    const image = await fixture(
+      html`<haxcms-in-place address="site:image" value=""
+        ><span>Add a banner</span></haxcms-in-place
+      >`,
+    );
+    const words = await text("site:title", "Site");
+    await waitUntil(() => image.available && words.available);
+    words.dispatchEvent(new MouseEvent("dblclick", { bubbles: true }));
+    image.dispatchEvent(new MouseEvent("dblclick", { bubbles: true }));
+    await waitUntil(() => image.open, "image opens", { timeout: 5000 });
+    expect(words.open).to.equal(false);
+  });
+
+  it("takes an image file dropped on an image value, and saves it", async () => {
+    login();
+    const el = await fixture(
+      html`<haxcms-in-place address="site:authorImage" value=""
+        ><span>Portrait</span></haxcms-in-place
+      >`,
+    );
+    await waitUntil(() => el.available);
+    const dt = new DataTransfer();
+    dt.items.add(new File(["x"], "me.png", { type: "image/png" }));
+    el.dispatchEvent(
+      new DragEvent("dragover", {
+        bubbles: true,
+        cancelable: true,
+        dataTransfer: dt,
+      }),
+    );
+    expect(el.dropping).to.equal(true);
+    el.dispatchEvent(
+      new DragEvent("drop", {
+        bubbles: true,
+        cancelable: true,
+        dataTransfer: dt,
+      }),
+    );
+    await waitUntil(
+      () => el.open && el.shadowRoot.querySelector("hax-upload-field"),
+      "upload opens",
+      { timeout: 5000 },
+    );
+    expect(el.dropping).to.equal(false);
+    // no alt text field for a portrait: its alt is the author's name
+    expect(el.shadowRoot.querySelector("simple-fields-field")).to.equal(null);
   });
 
   it("saves a banner and then its alt text, or removes it", async () => {

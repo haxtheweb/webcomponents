@@ -24,6 +24,7 @@ import "@haxtheweb/hax-marketing-theme/lib/hax-reel.js";
 import { applyMarketingPalette } from "@haxtheweb/hax-marketing-theme/lib/hax-marketing-palette.js";
 import { siteGoggles } from "@haxtheweb/haxcms-elements/lib/core/ui/haxcms-goggles-site.js";
 import { applyFromStore } from "@haxtheweb/haxcms-elements/lib/core/utils/storeApply.js";
+import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
 
 /**
  * `hax-marketing-theme`
@@ -1135,7 +1136,16 @@ class HaxMarketingTheme extends HAXCMSThemeParts(
             <site-active-title></site-active-title>
             ${
               this.activeDescription
-                ? html`<p class="lede">${this.activeDescription}</p>`
+                ? html`<p class="lede">
+                    <haxcms-in-place
+                      address="${
+                        this.activeId ? `page:description:${this.activeId}` : ""
+                      }"
+                      ><span data-in-place-text
+                        >${this.activeDescription}</span
+                      ></haxcms-in-place
+                    >
+                  </p>`
                 : ``
             }
             ${

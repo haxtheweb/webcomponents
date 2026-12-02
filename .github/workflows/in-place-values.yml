@@ -1,0 +1,62 @@
+name: in-place-values
+
+# Blocking: every HAXcms theme lets a logged-in person change the site and
+# page values it draws, where it draws them (praw RULES.md, "HAXcms Themes
+# Make the Values They Draw Editable In Place";
+# https://github.com/haxtheweb/issues/issues/2411).
+#
+# scripts/in-place-values-check.mjs serves this repo locally (every outside
+# request aborted), opens the haxcms-elements editor demo logged in, outside
+# edit mode, in each theme from themes.json, puts a marker value in every
+# site and page field of the store (nothing is saved) and fails on a marker
+# the theme draws with no available haxcms-in-place around it. Navigation
+# and the page's own content are not checked.
+#
+# A theme added to themes.json is checked from its first pull request.
+# Findings that predate the check are in
+# scripts/in-place-values.baseline.json, which only shrinks: the first step
+# fails if this pull request adds entries to it.
+#
+# Runs on pull_request (not pull_request_target): no secrets, read-only token.
+on:
+  # No branch filter: stacked PRs (base is another feature branch) must run too.
+  pull_request:
+    paths:
+      - "elements/**"
+      - "scripts/in-place-values*"
+      - "scripts/lib/demo-runner.mjs"
+      - "scripts/lib/gate-baseline.mjs"
+      - "web-dev-server.config.mjs"
+      - ".github/workflows/in-place-values.yml"
+      - ".github/actions/setup-playwright/**"
+permissions:
+  contents: read
+jobs:
+  in-place-values:
+    name: Theme values change in place
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # the PR merge commit with its base as first parent, so HEAD^1 is the
+      # base this pull request is compared with
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: yarn
+      - name: Install
+        run: yarn install --frozen-lockfile
+      - name: Baseline only shrinks
+        run: node scripts/in-place-values-check.mjs --check-baseline HEAD^1
+      - name: Install Playwright Chromium
+        # the local path, not the $/ self-repository form: $/ downloads the
+        # whole repo as an action archive, and that extraction fails here
+        uses: ./.github/actions/setup-playwright # zizmor: ignore[self-repository]
+        timeout-minutes: 12
+      - name: Theme values change in place, every theme
+        run: node scripts/in-place-values-check.mjs
