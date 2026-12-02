@@ -1,0 +1,13 @@
+{
+  "whatsNew": "What's new",
+  "close": "Close What's new",
+  "entryOf": "{step} of {total}",
+  "goToEntry": "Go to {step}: {title}",
+  "next": "Next",
+  "back": "Back",
+  "done": "Done",
+  "newLabel": "New",
+  "tip": "Tip",
+  "nothingNew": "Nothing new yet. Check back after the next update.",
+  "opensInNewTab": "{title} (opens in a new tab)"
+}

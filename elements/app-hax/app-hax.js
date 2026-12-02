@@ -174,6 +174,23 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
   }
 
   /**
+   * What's New (haxtheweb/issues#3172): updates and tips with a picture,
+   * one at a time. Opened from the bell and Search and commands, never on
+   * its own. Its code loads the first time it opens.
+   * @param {string} [uuid] the entry to open at
+   */
+  async openWhatsNew(uuid = "") {
+    await import("./lib/v2/app-hax-whats-new.js");
+    let dialog = this.shadowRoot.querySelector("app-hax-whats-new");
+    if (!dialog) {
+      dialog = globalThis.document.createElement("app-hax-whats-new");
+      this.shadowRoot.appendChild(dialog);
+    }
+    await dialog.openAt(typeof uuid === "string" ? uuid : "");
+    return dialog;
+  }
+
+  /**
    * Show the tour once to everyone who has not seen it, new or returning,
    * when nothing else was asked for in the address (a shared design browser,
    * site name or admin link opens that instead)
@@ -484,6 +501,7 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       goToSite: "Go to site",
       systemSettings: "System Settings",
       gettingStartedTour: "Getting started tour",
+      whatsNew: "What's new",
       joinHaxCommunity: "Join HAX community",
       userTutorials: "User Tutorials",
       gogglesContribute: "Contribute with the goggles",
@@ -678,6 +696,22 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       eventName: "super-daemon-element-method",
       path: "Dashboard/Getting started tour",
       priority: -20,
+      context: ["*", "/"],
+    });
+    // What's New, the same as the bell's "See everything new"
+    SuperDaemonInstance.defineOption({
+      i18n: { context: this, title: "whatsNew" },
+      title: this.t.whatsNew,
+      icon: "social:notifications",
+      tags: ["Dashboard", "new", "updates", "release", "tips", "help", "learn"],
+      value: {
+        target: this,
+        method: "openWhatsNew",
+        args: [],
+      },
+      eventName: "super-daemon-element-method",
+      path: "Dashboard/What's new",
+      priority: -19,
       context: ["*", "/"],
     });
     SuperDaemonInstance.defineOption({

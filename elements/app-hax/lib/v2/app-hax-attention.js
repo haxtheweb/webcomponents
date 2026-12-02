@@ -17,6 +17,16 @@ import "@haxtheweb/haxcms-elements/lib/core/ui/app-hax-user-menu.js";
 import "@haxtheweb/haxcms-elements/lib/core/ui/app-hax-user-menu-button.js";
 import { autorun, toJS } from "mobx";
 import { store } from "./AppHaxStore.js";
+import {
+  loadWhatsNew,
+  unseenUpdates,
+  seenWhatsNew,
+  tipOfTheDay,
+  WHATS_NEW_SEEN_EVENT,
+} from "./app-hax-whats-new-data.js";
+
+/** the latest updates listed in the menu; the dialog has them all */
+const MENU_UPDATES = 4;
 
 /**
  * `app-hax-attention`
@@ -26,7 +36,10 @@ import { store } from "./AppHaxStore.js";
  * placement as the editor's page check button (haxtheweb/issues#3437).
  * Reads listSites metadata.site.status: { pageCheck: { state, fix, check },
  * publish: { changes } } (publish only where a backend reports it).
- * `messages` is where What's New entries go (haxtheweb/issues#3172).
+ * Below those, What's New (haxtheweb/issues#3172): the latest updates from
+ * the feed built by elements/app-hax/whats-new, today's tip, and a way into
+ * all of them. Updates you haven't opened count as new; with nothing wrong
+ * on your sites, the bell shows that count.
  */
 export class AppHaxAttention extends I18NMixin(DDD) {
   static get tag() {
@@ -38,6 +51,8 @@ export class AppHaxAttention extends I18NMixin(DDD) {
       ...super.properties,
       sites: { type: Array, attribute: false },
       messages: { type: Array, attribute: false },
+      types: { type: Array, attribute: false },
+      unseen: { type: Number, attribute: false },
       isOpen: { type: Boolean, attribute: false },
     };
   }
@@ -46,10 +61,12 @@ export class AppHaxAttention extends I18NMixin(DDD) {
     super();
     this.sites = [];
     this.isOpen = false;
-    // What's New entries ({ icon, label, description }); announcements fill
-    // this once they land (haxtheweb/issues#3172)
+    // What's New: the feed's entries and types (haxtheweb/issues#3172)
     this.messages = [];
+    this.types = [];
+    this.unseen = 0;
     this.__dispose = null;
+    this._onSeen = () => this._countUnseen();
     this.t = this.t || {};
     this.t = {
       ...this.t,
@@ -67,6 +84,12 @@ export class AppHaxAttention extends I18NMixin(DDD) {
       pageCheckReview: "Page check: {count} to review",
       unpublishedChange: "1 unpublished change",
       unpublishedChanges: "{count} unpublished changes",
+      whatsNew: "What's new",
+      newCount: "{count} new",
+      newEntry: "New · {type}",
+      tipOfTheDay: "Tip of the day",
+      seeAllNew: "See everything new",
+      seeAllNewDescription: "Step through each update with a picture",
     };
     this.registerLocalization({
       context: this,
@@ -84,13 +107,41 @@ export class AppHaxAttention extends I18NMixin(DDD) {
         this.sites = manifest && manifest.items ? manifest.items : [];
       });
     });
+    globalThis.addEventListener(WHATS_NEW_SEEN_EVENT, this._onSeen);
+    loadWhatsNew().then((feed) => {
+      this.messages = feed.items;
+      this.types = feed.types;
+      this._countUnseen();
+    });
   }
 
   disconnectedCallback() {
     if (this.__dispose) {
       this.__dispose();
     }
+    globalThis.removeEventListener(WHATS_NEW_SEEN_EVENT, this._onSeen);
     super.disconnectedCallback();
+  }
+
+  get _userName() {
+    return store.user && store.user.name ? store.user.name : "";
+  }
+
+  _countUnseen() {
+    this.unseen = unseenUpdates(this.messages, this._userName).length;
+  }
+
+  _typeOf(entry) {
+    return (this.types || []).find((t) => t.uuid === entry.type) || null;
+  }
+
+  /** open What's New at an entry (or its first) */
+  _openWhatsNew(uuid = "") {
+    this.isOpen = false;
+    const app = store.appEl || globalThis.document.querySelector("app-hax");
+    if (app && app.openWhatsNew) {
+      app.openWhatsNew(uuid);
+    }
   }
 
   static get styles() {
@@ -195,6 +246,9 @@ export class AppHaxAttention extends I18NMixin(DDD) {
         app-hax-user-menu-button[data-status="check"] {
           --simple-icon-color: var(--hax-ui-warning);
         }
+        app-hax-user-menu-button[data-new] {
+          --simple-icon-color: var(--hax-ui-accent-strong);
+        }
       `,
     ];
   }
@@ -282,10 +336,19 @@ export class AppHaxAttention extends I18NMixin(DDD) {
         this.t.sitesUnpublished.replace("{count}", () => String(publish)),
       );
     }
-    if (parts.length) {
-      return parts.join(", ");
+    let text = parts.length
+      ? parts.join(", ")
+      : this.overall
+        ? this.t.allClear
+        : "";
+    if (this.unseen > 0) {
+      const news = `${this.t.whatsNew}: ${this.t.newCount.replace(
+        "{count}",
+        () => String(this.unseen),
+      )}`;
+      text = text ? `${text}. ${news}` : news;
     }
-    return this.overall ? this.t.allClear : this.t.nothingYet;
+    return text || this.t.nothingYet;
   }
 
   _toggle() {
@@ -313,6 +376,11 @@ export class AppHaxAttention extends I18NMixin(DDD) {
     const tone = status === "fix" ? "error" : "warning";
     const sites = findings.filter((f) => f.status !== "info");
     const publish = findings.filter((f) => f.status === "info");
+    // a problem on a site outranks news; otherwise the bell counts what's new
+    const showNew = this.unseen > 0 && status !== "fix" && status !== "check";
+    const updates = (this.messages || []).filter((m) => m.kind === "update");
+    const tip = tipOfTheDay(this.messages);
+    const seen = seenWhatsNew(this._userName);
     return html`<app-hax-user-menu
       align="end"
       label="${this.t.needsAttention}"
@@ -339,14 +407,22 @@ export class AppHaxAttention extends I18NMixin(DDD) {
           aria-hidden="true"
         ></simple-icon-lite>
         ${
-          status
-            ? html`<span class="attention-status"
-                >${renderDDDIndicator({ state: status })}</span
+          showNew
+            ? html`<span class="attention-new"
+                >${renderDDDIndicator({
+                  state: "count",
+                  tone: "info",
+                  count: this.unseen,
+                })}</span
               >`
-            : ""
+            : status
+              ? html`<span class="attention-status"
+                  >${renderDDDIndicator({ state: status })}</span
+                >`
+              : ""
         }
         ${
-          count > 0
+          count > 0 && !showNew
             ? html`<span class="attention-count"
                 >${renderDDDIndicator({ state: "count", tone, count })}</span
               >`
@@ -396,18 +472,53 @@ export class AppHaxAttention extends I18NMixin(DDD) {
             @click="${() => this._go(f)}"
           ></app-hax-user-menu-button>`,
       )}
-      ${(this.messages || []).map(
-        (m) =>
-          html`<app-hax-user-menu-button
-            slot="post-menu"
-            icon="${m.icon}"
-            label="${m.label}"
-            description="${m.description}"
-            @click="${() => {
-              this.isOpen = false;
-            }}"
-          ></app-hax-user-menu-button>`,
-      )}
+      ${
+        updates.length
+          ? html`<div slot="post-menu" class="group">${this.t.whatsNew}</div>`
+          : ""
+      }
+      ${updates.slice(0, MENU_UPDATES).map((m) => {
+        const type = this._typeOf(m);
+        const isNew = !seen.includes(m.uuid);
+        return html`<app-hax-user-menu-button
+          slot="post-menu"
+          ?data-new="${isNew}"
+          icon="${type ? type.icon : "icons:stars"}"
+          label="${m.label}"
+          description="${
+            isNew
+              ? this.t.newEntry.replace("{type}", () =>
+                  type ? type.label : "",
+                )
+              : type
+                ? type.label
+                : ""
+          }"
+          @click="${() => this._openWhatsNew(m.uuid)}"
+        ></app-hax-user-menu-button>`;
+      })}
+      ${
+        tip
+          ? html`<app-hax-user-menu-button
+              slot="post-menu"
+              icon="icons:lightbulb-outline"
+              label="${this.t.tipOfTheDay}"
+              description="${tip.label}"
+              @click="${() => this._openWhatsNew(tip.uuid)}"
+            ></app-hax-user-menu-button>`
+          : ""
+      }
+      ${
+        updates.length
+          ? html`<app-hax-user-menu-button
+              slot="post-menu"
+              icon="social:notifications"
+              label="${this.t.seeAllNew}"
+              description="${this.t.seeAllNewDescription}"
+              @click="${() => this._openWhatsNew()}"
+            ></app-hax-user-menu-button>`
+          : ""
+      }
     </app-hax-user-menu>`;
   }
 }

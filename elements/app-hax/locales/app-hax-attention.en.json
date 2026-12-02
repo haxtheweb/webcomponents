@@ -12,5 +12,11 @@
   "pageCheckFix": "Page check: {count} to fix",
   "pageCheckReview": "Page check: {count} to review",
   "unpublishedChange": "1 unpublished change",
-  "unpublishedChanges": "{count} unpublished changes"
+  "unpublishedChanges": "{count} unpublished changes",
+  "whatsNew": "What's new",
+  "newCount": "{count} new",
+  "newEntry": "New · {type}",
+  "tipOfTheDay": "Tip of the day",
+  "seeAllNew": "See everything new",
+  "seeAllNewDescription": "Step through each update with a picture"
 }
