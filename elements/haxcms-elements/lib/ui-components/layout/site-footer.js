@@ -6,6 +6,7 @@ import { LitElement, html, css } from "lit";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import { autorun, toJS } from "mobx";
 import "@haxtheweb/license-element/license-element.js";
+import "../../core/micros/haxcms-in-place.js";
 import { DDDReducedMotion } from "@haxtheweb/d-d-d/lib/DDDReducedMotion.js";
 import { applyFromStore } from "../../core/utils/storeApply.js";
 /**
@@ -73,13 +74,17 @@ class SiteFooter extends LitElement {
         ${
           this.manifest
             ? html`
-                <license-element
-                  .title="${this.siteTitle}"
-                  .creator="${this.manifest.author}"
-                  .source="${this.manifest.domain}"
-                  .license="${this.manifest.license}"
-                >
-                </license-element>
+                <haxcms-in-place
+                  address="site:license"
+                  .value="${this.manifest.license || ""}"
+                  ><license-element
+                    .title="${this.siteTitle}"
+                    .creator="${this.manifest.author}"
+                    .source="${this.manifest.domain}"
+                    .license="${this.manifest.license}"
+                  >
+                  </license-element
+                ></haxcms-in-place>
               `
             : ``
         }

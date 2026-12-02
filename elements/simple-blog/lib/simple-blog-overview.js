@@ -4,6 +4,9 @@
  */
 import { html, css } from "lit";
 import { SimpleColors } from "@haxtheweb/simple-colors/simple-colors.js";
+import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
+import { autorun, toJS } from "mobx";
+import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
 /**
  * `simple-blog-overview`
  * @element simple-blog-overview
@@ -70,6 +73,27 @@ class SimpleBlogOverview extends SimpleColors {
         .post-excerpt p {
           text-transform: none;
         }
+        /* logged in: the title is the card's link, and a cover link under
+           the title and description makes the rest of the card open the
+           post; the two values sit above it, so their pencils can be
+           reached */
+        div.card.stretched {
+          position: relative;
+        }
+        .stretched a.stretch {
+          color: inherit;
+          text-decoration: none;
+        }
+        /* the rest of the card opens the post too (the title is the link
+           read out and reached by keyboard) */
+        .stretched a.cover {
+          position: absolute;
+          inset: 0;
+          z-index: 1;
+        }
+        .stretched haxcms-in-place[available] {
+          z-index: 2;
+        }
         :host([elevation="2"]) div.card {
           box-shadow: var(--ddd-boxShadow-md, 0 8px 20px rgba(0, 0, 0, 0.25));
           transform: translateY(-2px);
@@ -119,6 +143,11 @@ class SimpleBlogOverview extends SimpleColors {
   constructor() {
     super();
     this.elevation = 0;
+    // logged in and not editing: the post's title and description change in
+    // place, so the card is drawn without the link around it (no pencil may
+    // sit in a link); its title is the link, stretched over the card
+    this._inPlace = false;
+    this.__inPlaceDisposer = null;
     import("@haxtheweb/simple-datetime/simple-datetime.js");
     setTimeout(() => {
       this.addEventListener("mousedown", this.tapEventOn.bind(this));
@@ -131,7 +160,75 @@ class SimpleBlogOverview extends SimpleColors {
   /**
    * LitElement render
    */
+  connectedCallback() {
+    super.connectedCallback();
+    this.__inPlaceDisposer = autorun(() => {
+      this._inPlace =
+        !!toJS(store.isLoggedIn) &&
+        !toJS(store.previewMode) &&
+        !toJS(store.editMode);
+    });
+  }
+  disconnectedCallback() {
+    if (this.__inPlaceDisposer) {
+      this.__inPlaceDisposer();
+      this.__inPlaceDisposer = null;
+    }
+    super.disconnectedCallback();
+  }
+  _renderInPlace() {
+    return html`
+      <div class="card stretched">
+        <a
+          class="cover"
+          href="${this.link}"
+          tabindex="-1"
+          aria-hidden="true"
+        ></a>
+        <article
+          class="post"
+          itemscope
+          itemtype="http://schema.org/BlogPosting"
+        >
+          <div class="article-item">
+            <header class="post-header">
+              <h2 class="post-title" itemprop="name">
+                <haxcms-in-place address="page:title:${this.itemId}"
+                  ><a
+                    class="stretch"
+                    href="${this.link}"
+                    itemprop="url"
+                    title="${this.title}"
+                    ><span data-in-place-text>${this.title}</span></a
+                  ></haxcms-in-place
+                >
+              </h2>
+            </header>
+            <section class="post-excerpt" itemprop="description">
+              <p>
+                <haxcms-in-place address="page:description:${this.itemId}"
+                  ><span data-in-place-text
+                    >${this.description}</span
+                  ></haxcms-in-place
+                >
+              </p>
+            </section>
+            <div class="post-meta">
+              <simple-datetime
+                format="M jS, Y"
+                timestamp="${this.changed}"
+                unix=""
+              ></simple-datetime>
+            </div>
+          </div>
+        </article>
+      </div>
+    `;
+  }
   render() {
+    if (this._inPlace && this.itemId) {
+      return this._renderInPlace();
+    }
     return html`
       <a href="${this.link}" itemprop="url" title="${this.title}">
         <div class="card">
@@ -174,6 +271,7 @@ class SimpleBlogOverview extends SimpleColors {
         reflect: true,
         attribute: "item-id",
       },
+      _inPlace: { type: Boolean, state: true },
       /**
        * Title
        */

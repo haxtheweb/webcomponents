@@ -399,7 +399,7 @@ describe("bootstrap-theme test", () => {
 
     it("should display page title", async () => {
       const pageTitle = element.shadowRoot.querySelector(".page-title");
-      expect(pageTitle.textContent).to.equal("Test Page");
+      expect(pageTitle.textContent.trim()).to.equal("Test Page");
     });
 
     it("should have main content slot", () => {

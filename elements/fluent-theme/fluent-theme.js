@@ -4,6 +4,7 @@
  */
 import { html, css } from "lit";
 import { HAXCMSLitElementTheme } from "@haxtheweb/haxcms-elements/lib/core/HAXCMSLitElementTheme.js";
+import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
 import { HAXCMSThemeParts } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSThemeParts.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
@@ -117,6 +118,7 @@ class FluentTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
       _mobile: { type: Boolean, state: true },
       _dark: { type: Boolean, state: true },
       _lead: { type: String, state: true },
+      _leadId: { type: String, state: true },
     };
   }
 
@@ -453,7 +455,18 @@ class FluentTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
               <div class="page-header" part="page-header">
                 <site-breadcrumb part="page-breadcrumb"></site-breadcrumb>
                 <site-active-title part="page-title"></site-active-title>
-                ${this._lead ? html`<p class="lead">${this._lead}</p>` : ""}
+                ${
+                  this._lead || (this._leadId && this.editsInPlace)
+                    ? html`<p class="lead">
+                        <haxcms-in-place
+                          address="${this._leadId ? `page:description:${this._leadId}` : ""}"
+                          ><span data-in-place-text
+                            >${this._lead}</span
+                          ></haxcms-in-place
+                        >
+                      </p>`
+                    : ""
+                }
               </div>
               <div class="content">
                 <article id="contentcontainer">
@@ -500,6 +513,7 @@ class FluentTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
         // the page description is the page header's lead text
         const item = toJS(store.activeItem);
         this._lead = item && item.description ? item.description : "";
+        this._leadId = item && item.id ? item.id : "";
       }),
     );
     this.__fluentDisposers.push(

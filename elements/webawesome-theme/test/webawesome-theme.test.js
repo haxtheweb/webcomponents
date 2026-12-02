@@ -83,7 +83,7 @@ describe("webawesome-theme", () => {
     expect(links[0].getAttribute("aria-current")).to.equal("false");
     expect(links[1].getAttribute("aria-current")).to.equal("true");
     expect(root.querySelectorAll(".tags li").length).to.equal(2);
-    expect(root.querySelector(".lead").textContent).to.equal(
+    expect(root.querySelector(".lead").textContent.trim()).to.equal(
       "A lead paragraph.",
     );
   });

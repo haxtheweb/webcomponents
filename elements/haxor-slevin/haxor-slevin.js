@@ -57,6 +57,12 @@ class HaxorSlevin extends I18NMixin(
            survive forced colors, where box-shadows and backgrounds vanish */
         /* the link wraps a whole card: a block box gives its focus ring a
            real outline instead of one around empty inline fragments */
+        /* logged in: the post image's in-place wrapper keeps its full width */
+        .image-field[available] {
+          display: block;
+          max-width: none;
+          border-radius: 0;
+        }
         .article-link {
           display: block;
         }
@@ -398,14 +404,16 @@ class HaxorSlevin extends I18NMixin(
           </site-modal>
         </div>
         <div>
-          <simple-icon-button-lite
-            class="backbutton"
-            label="${this.t.home}"
-            @click="${this._goBack}"
-            icon="${this.icon}"
+          <haxcms-in-place address="site:icon" .value="${this.icon}"
+            ><simple-icon-button-lite
+              class="backbutton"
+              label="${this.t.home}"
+              @click="${this._goBack}"
+              icon="${this.icon}"
+            >
+              <span class="hide-small">${this.t.home}</span>
+            </simple-icon-button-lite></haxcms-in-place
           >
-            <span class="hide-small">${this.t.home}</span>
-          </simple-icon-button-lite>
         </div>
         <site-region name="header"></site-region>
       </header>
@@ -460,10 +468,16 @@ class HaxorSlevin extends I18NMixin(
               this.activeItem &&
               this.activeItem.metadata &&
               this.activeItem.metadata.image
-                ? html`<full-width-image
-                    source="${this.activeItem.metadata.image}"
-                    caption="${this.activeItem.title}"
-                  ></full-width-image>`
+                ? html`<haxcms-in-place
+                    class="image-field"
+                    inset
+                    address="page:image:${this.activeItem.id}"
+                    .value="${this.activeItem.metadata.image}"
+                    ><full-width-image
+                      source="${this.activeItem.metadata.image}"
+                      caption="${this.activeItem.title}"
+                    ></full-width-image
+                  ></haxcms-in-place>`
                 : html`<site-active-title></site-active-title>`
             }
             <h3 class="subtitle" .hidden="${!this.subtitle}">

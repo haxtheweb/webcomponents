@@ -6,6 +6,7 @@
 import { css, html } from "lit";
 import { ifDefined } from "lit/directives/if-defined.js";
 import { HAXCMSLitElementTheme } from "@haxtheweb/haxcms-elements/lib/core/HAXCMSLitElementTheme.js";
+import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
 import { HAXCMSThemeParts } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSThemeParts.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import { urlHostMatches } from "@haxtheweb/haxcms-elements/lib/core/utils/urlHost.js";
@@ -110,6 +111,8 @@ export class LinkCardTheme extends HAXCMSThemeParts(
       linkItems: { type: Array },
       socialItems: { type: Array },
       profileImage: { type: String, attribute: "profile-image" },
+      _nameAddress: { type: String, state: true },
+      _imageAddress: { type: String, state: true },
       profileName: { type: String, attribute: "profile-name" },
       profileDescription: { type: String, attribute: "profile-description" },
       dataPalette: { type: String, reflect: true, attribute: "data-palette" },
@@ -517,6 +520,18 @@ export class LinkCardTheme extends HAXCMSThemeParts(
           ? site.name
           : this.t.myProfile;
     this.profileDescription = manifest.description ? manifest.description : "";
+    // which saved value each one shows, so it changes in place where it is
+    // drawn (the site title before the author's name; the banner before
+    // the author's image before the logo)
+    this._nameAddress =
+      !manifest.title && author.name ? "site:authorName" : "site:title";
+    this._imageAddress = variables.image
+      ? "site:image"
+      : author.image
+        ? "site:authorImage"
+        : site.logo
+          ? "site:logo"
+          : "site:image";
     this.profileImage = variables.image
       ? variables.image
       : author.image
@@ -611,24 +626,41 @@ export class LinkCardTheme extends HAXCMSThemeParts(
           id="main-content"
           tabindex="-1"
         >
+          <haxcms-in-place
+            class="profile-image-field"
+            address="${this._imageAddress || ""}"
+            .value="${this.profileImage}"
+            >${
+              this.profileImage
+                ? html`<img
+                    class="profile-image"
+                    src="${this.profileImage}"
+                    alt="${profileAlt}"
+                    loading="lazy"
+                    decoding="async"
+                    fetchpriority="low"
+                  />`
+                : html`<div class="profile-image-fallback" aria-hidden="true">
+                    <simple-icon-lite icon="account-circle"></simple-icon-lite>
+                  </div>`
+            }</haxcms-in-place
+          >
+          <h1>
+            <haxcms-in-place address="${this._nameAddress || "site:title"}"
+              ><span data-in-place-text
+                >${this.profileName}</span
+              ></haxcms-in-place
+            >
+          </h1>
           ${
-            this.profileImage
-              ? html`<img
-                  class="profile-image"
-                  src="${this.profileImage}"
-                  alt="${profileAlt}"
-                  loading="lazy"
-                  decoding="async"
-                  fetchpriority="low"
-                />`
-              : html`<div class="profile-image-fallback" aria-hidden="true">
-                  <simple-icon-lite icon="account-circle"></simple-icon-lite>
-                </div>`
-          }
-          <h1>${this.profileName}</h1>
-          ${
-            this.profileDescription
-              ? html`<p class="description">${this.profileDescription}</p>`
+            this.profileDescription || this.editsInPlace
+              ? html`<p class="description">
+                  <haxcms-in-place address="site:description"
+                    ><span data-in-place-text
+                      >${this.profileDescription}</span
+                    ></haxcms-in-place
+                  >
+                </p>`
               : ``
           }
           <nav class="primary-links" aria-label="${this.t.primaryLinks}">

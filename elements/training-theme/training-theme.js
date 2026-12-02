@@ -624,7 +624,13 @@ class TrainingTheme extends HAXCMSOperationButtons(
         <aside class="training-column">
           <div class="sidebar-header">
             <div class="sidebar-top-row">
-              <div class="eyebrow">${authorName}</div>
+              <div class="eyebrow">
+                <haxcms-in-place address="site:authorName"
+                  ><span data-in-place-text
+                    >${authorName}</span
+                  ></haxcms-in-place
+                >
+              </div>
               ${
                 ["xs", "sm"].includes(this.responsiveSize)
                   ? this.HAXCMSMobileMenuButton("bottom")
@@ -721,7 +727,13 @@ class TrainingTheme extends HAXCMSOperationButtons(
                   <div class="sidebar-footer">
                     ${
                       authorName
-                        ? html`<div class="footer-name">${authorName}</div>`
+                        ? html`<div class="footer-name">
+                            <haxcms-in-place address="site:authorName"
+                              ><span data-in-place-text
+                                >${authorName}</span
+                              ></haxcms-in-place
+                            >
+                          </div>`
                         : ``
                     }
                     ${
@@ -729,7 +741,13 @@ class TrainingTheme extends HAXCMSOperationButtons(
                         ? html`
                             <div class="footer-support">
                               ${this.t.support}:
-                              <a href="mailto:${authorEmail}">${authorEmail}</a>
+                              <haxcms-in-place
+                                address="site:authorEmail"
+                                .value="${authorEmail}"
+                                ><a href="mailto:${authorEmail}"
+                                  >${authorEmail}</a
+                                ></haxcms-in-place
+                              >
                             </div>
                           `
                         : ``

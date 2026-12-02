@@ -4,6 +4,7 @@
  */
 import { html, css } from "lit";
 import { HAXCMSLitElementTheme } from "@haxtheweb/haxcms-elements/lib/core/HAXCMSLitElementTheme.js";
+import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
 import { HAXCMSThemeParts } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSThemeParts.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
@@ -133,6 +134,7 @@ class WebawesomeTheme extends HAXCMSThemeParts(
       _activeId: { type: String, state: true },
       _tags: { type: Array, state: true },
       _lead: { type: String, state: true },
+      _leadId: { type: String, state: true },
     };
   }
 
@@ -488,18 +490,35 @@ class WebawesomeTheme extends HAXCMSThemeParts(
                 <site-active-title part="page-title"></site-active-title>
                 ${
                   this._tags.length
-                    ? html`<ul
-                        class="tags"
-                        part="tags"
-                        aria-label="${this.t.tags}"
-                      >
-                        ${this._tags.map((tag) => html`<li>${tag}</li>`)}
-                      </ul>`
+                    ? html`<haxcms-in-place
+                        address="${
+                          this._leadId ? `page:tags:${this._leadId}` : ""
+                        }"
+                        .value="${this._tags.join(",")}"
+                        ><ul
+                          class="tags"
+                          part="tags"
+                          aria-label="${this.t.tags}"
+                        >
+                          ${this._tags.map((tag) => html`<li>${tag}</li>`)}
+                        </ul></haxcms-in-place
+                      >`
                     : ""
                 }
                 ${
-                  this._lead
-                    ? html`<p class="lead" part="lead">${this._lead}</p>`
+                  this._lead || (this._leadId && this.editsInPlace)
+                    ? html`<p class="lead" part="lead">
+                        <haxcms-in-place
+                          address="${
+                            this._leadId
+                              ? `page:description:${this._leadId}`
+                              : ""
+                          }"
+                          ><span data-in-place-text
+                            >${this._lead}</span
+                          ></haxcms-in-place
+                        >
+                      </p>`
                     : ""
                 }
                 <article id="contentcontainer">
@@ -647,6 +666,7 @@ class WebawesomeTheme extends HAXCMSThemeParts(
           .map((tag) => tag.trim())
           .filter((tag) => tag);
         this._lead = active && active.description ? active.description : "";
+        this._leadId = active && active.id ? active.id : "";
       }),
     );
     this.__themeDisposers.push(

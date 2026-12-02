@@ -86,6 +86,53 @@ describe("haxcms-site-editor saveSiteDetails", () => {
     await save({ operation: "setImage", image: "" });
     expect(variables()).to.deep.equal({ icon: "icons:home" });
   });
+
+  it("sends every site operation's own value and patches where it lives", async () => {
+    // [operation, the value's name, the value, where site.json keeps it]
+    const cases = [
+      ["setAuthorName", "authorName", "Jane", ["author", "name"]],
+      ["setAuthorImage", "authorImage", "files/me.png", ["author", "image"]],
+      [
+        "setAuthorEmail",
+        "authorEmail",
+        "jane@example.com",
+        ["author", "email"],
+      ],
+      [
+        "setAuthorSocialLink",
+        "authorSocialLink",
+        "https://example.social/@jane",
+        ["author", "socialLink"],
+      ],
+      [
+        "setAuthorSocialLink2",
+        "authorSocialLink2",
+        "https://example.org/jane",
+        ["author", "socialLink2"],
+      ],
+      ["setLogo", "logo", "files/logo.png", ["site", "logo"]],
+      ["setLicense", "license", "cc0", [null, "license"]],
+    ];
+    const at = ([group, key]) => {
+      const m = toJS(store.manifest);
+      return group ? (m.metadata[group] || {})[key] : m[key];
+    };
+    for (const [operation, name, value, place] of cases) {
+      sent = [];
+      reply = (p) => ({ operation: p.operation, [name]: p[name] });
+      const ok = await save({ operation, [name]: value });
+      expect(ok, operation).to.equal(true);
+      // the value went with the operation
+      expect(sent, operation).to.deep.equal([{ operation, [name]: value }]);
+      expect(at(place), operation).to.equal(value);
+      // an empty answer removes it (the license is never empty)
+      if (operation !== "setLicense") {
+        reply = (p) => ({ operation: p.operation, [name]: "" });
+        await save({ operation, [name]: "" });
+        expect(at(place), `${operation} removed`).to.equal(undefined);
+      }
+    }
+  });
 });
 
 // haxcms-site-editor._detailsSave(): a save that names an in-place address

@@ -26,6 +26,7 @@ import "@haxtheweb/haxcms-elements/lib/ui-components/layout/site-modal.js";
 import "@haxtheweb/haxcms-elements/lib/ui-components/site/site-search.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
+import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
 
 /**
  * `wysiwyg96-theme`
@@ -829,7 +830,14 @@ class Wysiwyg96Theme extends DDDSuper(HAXCMSLitElementTheme) {
               ?disabled="${this.editMode}"
               @click="${this.togglePageRolled}"
             ></button>
-            <span class="caption">${this._siteTitle} - [${this._file}]</span>
+            <span class="caption"
+              ><haxcms-in-place address="site:title"
+                ><span data-in-place-text
+                  >${this._siteTitle}</span
+                ></haxcms-in-place
+              >
+              - [${this._file}]</span
+            >
             <button
               class="winbtn min"
               aria-label="${this._label("minimize", pageName)}"

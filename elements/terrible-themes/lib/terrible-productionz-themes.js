@@ -11,6 +11,7 @@ import "@haxtheweb/haxcms-elements/lib/ui-components/navigation/site-menu.js";
 import "@haxtheweb/haxcms-elements/lib/ui-components/active-item/site-active-title.js";
 import "@haxtheweb/scroll-button/scroll-button.js";
 import { autorun, toJS } from "mobx";
+import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
 import { loadFontFamily } from "@haxtheweb/d-d-d/lib/fonts.js";
 /**
  * @title Terrible Productionz
@@ -78,11 +79,21 @@ class TerribleProductionzThemes extends HAXCMSRememberRoute(
             manifest.metadata.author.name
           ) {
             this.author = manifest.metadata.author.name;
+            this._authorSaved = true;
           } else if (manifest && manifest.author) {
             this.author = manifest.author;
           } else {
             this.author = "Ac|d-$CoRpI()";
           }
+          if (!(
+            manifest &&
+            manifest.metadata &&
+            manifest.metadata.author &&
+            manifest.metadata.author.name
+          )) {
+            this._authorSaved = false;
+          }
+          this.requestUpdate();
         });
       }),
     );
@@ -230,6 +241,17 @@ class TerribleProductionzThemes extends HAXCMSRememberRoute(
   /**
    * LitElement render callback
    */
+  /** "by {author}", the author's saved name changing in place */
+  _byline() {
+    const parts = this.t.byAuthor.split("{author}");
+    if (parts.length !== 2 || !this._authorSaved) {
+      return this.t.byAuthor.replace("{author}", () => this.author || "");
+    }
+    return html`${parts[0]}<haxcms-in-place address="site:authorName"
+        ><span data-in-place-text>${this.author}</span></haxcms-in-place
+      >${parts[1]}`;
+  }
+
   render() {
     return html`
       <a class="skip-link" href="#contentcontainer">${this.t.skipToContent}</a>
@@ -346,18 +368,20 @@ class TerribleProductionzThemes extends HAXCMSRememberRoute(
                                     ${this.t.titleLabel}
                                     ${
                                       this.activeItem && this.activeItem.title
-                                        ? this.activeItem.title
+                                        ? html`<haxcms-in-place
+                                            address="page:title:${
+                                              this.activeItem.id
+                                            }"
+                                            ><span data-in-place-text
+                                              >${this.activeItem.title}</span
+                                            ></haxcms-in-place
+                                          >`
                                         : ``
                                     }
                                   </p>
                                 </td>
                                 <td align="right">
-                                  <p class="posted">
-                                    ${this.t.byAuthor.replace(
-                                      "{author}",
-                                      () => this.author || "",
-                                    )}
-                                  </p>
+                                  <p class="posted">${this._byline()}</p>
                                 </td>
                               </tr>
                             </tbody>

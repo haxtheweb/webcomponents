@@ -1263,10 +1263,18 @@ class HaxMarketingTheme extends HAXCMSThemeParts(
                     .items="${v.logos}"
                   ></hax-reel>`
                 : this._logo
-                  ? html`<img src="${this._logo}" alt="" />`
+                  ? html`<haxcms-in-place
+                      address="site:logo"
+                      .value="${this._logo}"
+                      ><img src="${this._logo}" alt=""
+                    /></haxcms-in-place>`
                   : ``
             }
-            <a href="${home ? home.slug : "./"}">${this._title}</a>
+            <haxcms-in-place address="site:title"
+              ><a href="${home ? home.slug : "./"}"
+                ><span data-in-place-text>${this._title}</span></a
+              ></haxcms-in-place
+            >
           </div>
           <nav aria-label="${this.t.site}" @keydown="${this._menuKey}">
             <ul>
@@ -1382,7 +1390,13 @@ class HaxMarketingTheme extends HAXCMSThemeParts(
           ${v.payoff ? html`<p class="payoff">${v.payoff}</p>` : ``}
           <div class="cols">
             <div>
-              <h2>${this._title}</h2>
+              <h2>
+                <haxcms-in-place address="site:title"
+                  ><span data-in-place-text
+                    >${this._title}</span
+                  ></haxcms-in-place
+                >
+              </h2>
               <ul>
                 ${this._items.map(
                   (item) =>

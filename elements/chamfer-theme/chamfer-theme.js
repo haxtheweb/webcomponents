@@ -10,6 +10,7 @@ import { HAXCMSMobileMenuMixin } from "@haxtheweb/haxcms-elements/lib/core/utils
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import { autorun, toJS } from "mobx";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
+import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
 import "@haxtheweb/haxcms-elements/lib/ui-components/navigation/site-menu.js";
 import "@haxtheweb/haxcms-elements/lib/ui-components/navigation/site-breadcrumb.js";
 import "@haxtheweb/haxcms-elements/lib/ui-components/active-item/site-active-title.js";
@@ -155,6 +156,11 @@ class ChamferTheme extends HAXCMSThemeParts(
           position: relative;
           overflow: hidden;
           background-color: var(--ddd-theme-default-coalyGray);
+        }
+        /* logged in: the banner's in-place wrapper keeps the full width */
+        .banner haxcms-in-place[available] {
+          display: block;
+          border-radius: 0;
         }
         .banner img {
           display: block;
@@ -319,15 +325,20 @@ class ChamferTheme extends HAXCMSThemeParts(
             ${
               this.image
                 ? html`
-                    <a href="${this.imageLink}">
-                      <img
-                        src="${this.image}"
-                        alt="${this.imageAlt}"
-                        loading="lazy"
-                        decoding="async"
-                        fetchpriority="low"
-                      />
-                    </a>
+                    <haxcms-in-place
+                      inset
+                      address="site:image"
+                      .value="${this.image}"
+                      .alt="${this.imageAlt}"
+                      ><a href="${this.imageLink}">
+                        <img
+                          src="${this.image}"
+                          alt="${this.imageAlt}"
+                          loading="lazy"
+                          decoding="async"
+                          fetchpriority="low"
+                        /> </a
+                    ></haxcms-in-place>
                   `
                 : ``
             }

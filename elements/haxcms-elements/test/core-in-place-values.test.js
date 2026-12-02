@@ -3,6 +3,7 @@ import { store } from "../lib/core/haxcms-site-store.js";
 import { inPlaceField } from "../lib/core/utils/HAXCMSInPlaceFields.js";
 import "../lib/ui-components/active-item/site-active-title.js";
 import "../lib/ui-components/active-item/site-active-media-banner.js";
+import "../lib/ui-components/active-item/site-active-tags.js";
 
 // The core elements every theme can use make the values they draw
 // changeable in place, so a theme built on them gets it without code:
@@ -81,6 +82,18 @@ describe("core elements: values changeable in place", () => {
     if (field) {
       expect(field.getAttribute("address") || "").to.not.contain("page:icon");
     }
+  });
+
+  it("site-active-tags: the page's tags, as their comma separated list", async () => {
+    setActive({ tags: ["alpha", "beta"] });
+    const el = await fixture(html`<site-active-tags></site-active-tags>`);
+    await waitUntil(() =>
+      el.shadowRoot.querySelector("haxcms-in-place[address^='page:tags']"),
+    );
+    const field = el.shadowRoot.querySelector("haxcms-in-place");
+    expect(field.getAttribute("address")).to.equal("page:tags:a");
+    await waitUntil(() => field.value === "alpha,beta");
+    expect(field.querySelectorAll("simple-tag").length).to.equal(2);
   });
 
   it("site-active-media-banner: the page image, even with no description", async () => {

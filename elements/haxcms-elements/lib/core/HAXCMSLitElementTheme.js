@@ -576,6 +576,16 @@ class HAXCMSLitElementTheme extends HAXCMSTheme(
       store.responsiveSize = this.responsiveSize;
     }
   }
+  /**
+   * Logged in and not editing: the site and page values a theme draws can
+   * be changed where they are drawn (haxcms-in-place). A theme that hides a
+   * value when it is empty draws it anyway while this is true, so its
+   * "Add ..." prompt shows; to visitors and in edit mode nothing changes.
+   */
+  get editsInPlace() {
+    return !!this.isLoggedIn && !this.editMode;
+  }
+
   static get properties() {
     let props = {};
     if (super.properties) {

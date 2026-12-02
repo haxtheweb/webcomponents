@@ -29,6 +29,7 @@ import "@haxtheweb/bootstrap-theme/lib/BootstrapFooter.js";
 import "@haxtheweb/bootstrap-theme/lib/BootstrapSearch.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import { autorun, toJS } from "mobx";
+import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
 /**
  * @title Bootstrap
  * `bootstrap-theme`
@@ -724,11 +725,14 @@ class BootstrapTheme extends HAXCMSThemeParts(
             : null,
         );
         const _mobx_val_3 = toJS(store.activeTitle);
+        const _mobx_val_4 = toJS(store.activeId);
         Promise.resolve().then(() => {
           this.activeManifestIndex = _mobx_val_0;
           this.__siteTitle = _mobx_val_1;
           this.__siteImage = _mobx_val_2;
           this.__pageTitle = _mobx_val_3;
+          this.__pageId = _mobx_val_4 || "";
+          this.requestUpdate();
         });
       }),
     );
@@ -799,7 +803,14 @@ class BootstrapTheme extends HAXCMSThemeParts(
                   part="print-btn"
                 ></replace-tag>
                 ${this.BootstrapUserStylesMenu()}
-                <h1 class="page-title">${this.__pageTitle}</h1>
+                <h1 class="page-title">
+                  <haxcms-in-place
+                    address="${this.__pageId ? `page:title:${this.__pageId}` : ""}"
+                    ><span data-in-place-text
+                      >${this.__pageTitle}</span
+                    ></haxcms-in-place
+                  >
+                </h1>
               </div>
               <article class="shadow main-content container card mb-3">
                 <div class="normal main-section">
