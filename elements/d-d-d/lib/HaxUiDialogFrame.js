@@ -182,3 +182,27 @@ export const HaxUiDialogTitlebarStyles = [
     }
   `,
 ];
+
+/**
+ * A web-dialog is one dialog, named on the element itself.
+ *
+ * web-dialog gives its inner surface (#dialog in its shadow root)
+ * role="alertdialog" with no name. With role="dialog" and aria-label (or
+ * aria-labelledby) on the web-dialog, as every HAX web-dialog has, screen
+ * readers then meet an unnamed, urgent dialog nested in the named one
+ * (WCAG 4.1.2, axe aria-dialog-name). The named web-dialog is the dialog,
+ * so its inner surface is presentational. Call this once the web-dialog is
+ * in the DOM (firstUpdated or on open); it does nothing before web-dialog
+ * has built its shadow root, so calling it again later is safe.
+ * @param {HTMLElement} webDialog a web-dialog element
+ */
+export function presentWebDialogSurface(webDialog) {
+  const inner =
+    webDialog && webDialog.shadowRoot && webDialog.shadowRoot.querySelector
+      ? webDialog.shadowRoot.querySelector("#dialog")
+      : null;
+  if (inner) {
+    inner.setAttribute("role", "none");
+    inner.removeAttribute("aria-label");
+  }
+}

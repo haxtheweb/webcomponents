@@ -5,7 +5,10 @@
 import { LitElement, html, css } from "lit";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import { HaxUiAdminTokens } from "@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js";
-import { HaxUiDialogTitlebarStyles } from "@haxtheweb/d-d-d/lib/HaxUiDialogFrame.js";
+import {
+  HaxUiDialogTitlebarStyles,
+  presentWebDialogSurface,
+} from "@haxtheweb/d-d-d/lib/HaxUiDialogFrame.js";
 import { HaxUiAdminSimpleFields } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import "web-dialog/index.js";
@@ -428,7 +431,8 @@ export class AppHaxDesignBrowser extends I18NMixin(DDDSuper(LitElement)) {
       super.updated(changedProperties);
     }
     if (changedProperties.has("open") && this.open) {
-      this._labelDialog();
+      // the web-dialog carries the name; its inner surface is not a second dialog
+      presentWebDialogSurface(this.shadowRoot.querySelector("web-dialog"));
     }
     // the open browser and its tab are part of the address, so a reload
     // (or a shared link) comes back to the same place; closing it, or
@@ -459,19 +463,6 @@ export class AppHaxDesignBrowser extends I18NMixin(DDDSuper(LitElement)) {
       );
     } catch {
       // no history access: the browser still opens and closes
-    }
-  }
-
-  // web-dialog draws its own role="alertdialog" box inside its shadow root;
-  // it is a browsing dialog and needs a name screen readers announce
-  _labelDialog() {
-    const dialog =
-      this.shadowRoot && this.shadowRoot.querySelector("web-dialog");
-    if (!dialog || !dialog.shadowRoot) return;
-    const box = dialog.shadowRoot.querySelector("#dialog");
-    if (box) {
-      box.setAttribute("role", "dialog");
-      box.setAttribute("aria-label", this.t.browseTitle);
     }
   }
 

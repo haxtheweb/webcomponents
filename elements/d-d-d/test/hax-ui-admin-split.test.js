@@ -27,6 +27,7 @@ const HOME = {
   HaxUiDialogConfirm: dialogModule,
   HaxUiDialogTitlebarStyles: dialogModule,
   haxUiDialogVars: dialogModule,
+  presentWebDialogSurface: dialogModule,
 };
 
 const cssText = (list) => list.map((sheet) => sheet.cssText).join("\n");
