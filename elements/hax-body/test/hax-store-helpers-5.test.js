@@ -1,4 +1,4 @@
-import { expect } from "@open-wc/testing";
+import { expect, waitUntil } from "@open-wc/testing";
 
 import { HAXStore } from "../lib/hax-store.js";
 
@@ -369,6 +369,43 @@ describe("hax-store helpers round 5 (app store + editor command logic)", () => {
     });
   });
 
+  describe("updated app store trigger", () => {
+    beforeEach(() => {
+      stash("appStoreLoaded");
+      stash("__appStoreData");
+      stash("haxAutoloader");
+      stash("ready");
+      stash("_loadAppStoreData");
+      stash("__readyToProcessAppStoreData");
+      HAXStore.ready = true;
+      HAXStore.haxAutoloader = globalThis.document.createElement("div");
+      HAXStore.__readyToProcessAppStoreData = null;
+    });
+
+    it("loads app store data that arrives before the store has loaded", async () => {
+      HAXStore.appStoreLoaded = false;
+      HAXStore.__appStoreData = { apps: [] };
+      let loaded = null;
+      HAXStore._loadAppStoreData = (data) => {
+        loaded = data;
+      };
+      HAXStore.updated(new Map([["__appStoreData", null]]));
+      await waitUntil(() => loaded !== null);
+      expect(loaded).to.equal(HAXStore.__appStoreData);
+    });
+
+    it("ignores a second response once the app store has loaded", () => {
+      HAXStore.appStoreLoaded = true;
+      HAXStore.__appStoreData = { apps: [] };
+      HAXStore._loadAppStoreData = () => {
+        throw new Error("app store loaded twice");
+      };
+      HAXStore.updated(new Map([["__appStoreData", { apps: [] }]]));
+      // nothing was scheduled to load it again
+      expect(HAXStore.__readyToProcessAppStoreData).to.equal(null);
+    });
+  });
+
   describe("_editModeChanged", () => {
     beforeEach(() => {
       stash("appStoreLoaded");
@@ -570,6 +607,31 @@ describe("hax-store helpers round 5 (app store + editor command logic)", () => {
           "X-HAXCMS-Site-Token",
         ),
       ).to.equal(false);
+    });
+
+    it("sends one request per url while a response is pending", async () => {
+      let calls = 0;
+      let respond;
+      globalThis.fetch = () => {
+        calls++;
+        return new Promise((resolve) => {
+          respond = resolve;
+        });
+      };
+      HAXStore.appStore = { url: "appstore-once.json" };
+      HAXStore.loadAppStoreFromRemote();
+      // edit mode turning on asks again before the first response lands
+      HAXStore.loadAppStoreFromRemote();
+      expect(calls).to.equal(1);
+      const data = { apps: [] };
+      respond({ ok: true, json: async () => data });
+      await waitUntil(() => HAXStore.__appStoreFetchingUrl === null);
+      expect(HAXStore.__appStoreData).to.equal(data);
+      // once answered, asking again is a new request
+      HAXStore.loadAppStoreFromRemote();
+      expect(calls).to.equal(2);
+      respond({ ok: true, json: async () => data });
+      await waitUntil(() => HAXStore.__appStoreFetchingUrl === null);
     });
 
     it("does not store data when the response is not ok", async () => {
