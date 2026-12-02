@@ -60,8 +60,6 @@ export class CodeWorkspace extends DDD {
         "Draft changes appear on sample content after validation.",
       broadCSSWarning: "Theme styles may override these selectors:",
       siteSelectorAdvice: "To target content in this theme, try",
-      sectionSelectorAdvice:
-        "Add a class to the section you want to style, then try",
       checkSavedSite: "Check the saved site to confirm the result.",
       previewAllElements: "All sample elements",
       previewLayoutNotice:
@@ -218,7 +216,7 @@ export class CodeWorkspace extends DDD {
     const code = editor.value ?? "";
     const result =
       language === "css"
-        ? validateCSS(code, { selectorAdvice: true })
+        ? validateCSS(code, { selectorAdvice: !!(this.api && this.api.site) })
         : validateJavaScript(code);
     if (language === "css") {
       this._broadCSSSelectors = result.broadSelectors || [];
@@ -975,15 +973,15 @@ export class CodeWorkspace extends DDD {
           <p
             class="css-selector-advice"
             role="status"
-            ?hidden=${this.selectedLanguage !== "css" || !broadSelector}
+            ?hidden=${this.selectedLanguage !== "css" || !theme || !broadSelector}
           >
             ${
-              broadSelector
+              theme && broadSelector
                 ? html`${this.t.broadCSSWarning}
                     <code>${this._broadCSSSelectors.join(", ")}</code>.
-                    ${theme ? this.t.siteSelectorAdvice : this.t.sectionSelectorAdvice}
+                    ${this.t.siteSelectorAdvice}
                     <code
-                      >${theme ? `${theme}.haxcms-theme-element ${broadSelector}` : `.my-section ${broadSelector}`}</code
+                      >${`${theme}.haxcms-theme-element ${broadSelector}`}</code
                     >. ${this.t.checkSavedSite}`
                 : nothing
             }

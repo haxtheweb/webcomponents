@@ -573,42 +573,47 @@ describe("custom-code scope selection", () => {
     await waitUntil(() => el.workspace._sourceLoaded && el._sites.length);
     const css =
       "/* h1 { color: red; } */ p, .title { color: red; } @media (min-width: 50px) { a { color: blue; } } .card { & h2 { color: green; } }";
-    for (const expected of [
-      ".my-section p",
-      "clean-one.haxcms-theme-element p",
-    ]) {
-      const workspace = el.workspace;
-      workspace._setLanguage("css");
-      await workspace._replaceDraft("css", css);
-      await waitUntil(
-        () =>
-          !workspace.shadowRoot.querySelector(".css-selector-advice").hidden,
-      );
-      const advice = workspace.shadowRoot.querySelector(".css-selector-advice");
-      expect(advice.getBoundingClientRect().bottom).to.be.at.most(
-        workspace.shadowRoot.querySelector(".editor").getBoundingClientRect()
-          .top,
-      );
-      expect(
-        [...advice.querySelectorAll("code")].map((node) => node.textContent),
-      ).to.deep.equal(["p, a", expected]);
-      expect(el.shadowRoot.querySelector(".save-button").disabled).to.equal(
-        false,
-      );
-      workspace._setLanguage("javascript");
-      await workspace.updateComplete;
-      expect(advice.hidden).to.equal(true);
-      workspace._setLanguage("css");
-      await workspace._replaceDraft("css", ".my-section p { color: red; }");
-      expect(workspace.validateDraft("css")).to.equal(true);
-      await workspace.updateComplete;
-      expect(advice.hidden).to.equal(true);
-      await workspace.discardDraft("css");
-      if (expected === ".my-section p") {
-        expect(await el._selectTarget("one")).to.equal(true);
-        await waitUntil(() => el.workspace._sourceLoaded);
-      }
-    }
+    const account = el.workspace;
+    account._setLanguage("css");
+    await account._replaceDraft("css", css);
+    expect(account.validateDraft("css")).to.equal(true);
+    await account.updateComplete;
+    const accountAdvice = account.shadowRoot.querySelector(
+      ".css-selector-advice",
+    );
+    expect(accountAdvice.hidden).to.equal(true);
+    expect(accountAdvice.textContent.trim()).to.equal("");
+    expect(el.shadowRoot.querySelector(".save-button").disabled).to.equal(
+      false,
+    );
+    await account.discardDraft("css");
+
+    expect(await el._selectTarget("one")).to.equal(true);
+    const workspace = el.workspace;
+    await waitUntil(() => workspace._sourceLoaded);
+    workspace._setLanguage("css");
+    await workspace._replaceDraft("css", css);
+    await waitUntil(
+      () => !workspace.shadowRoot.querySelector(".css-selector-advice").hidden,
+    );
+    const advice = workspace.shadowRoot.querySelector(".css-selector-advice");
+    expect(advice.getBoundingClientRect().bottom).to.be.at.most(
+      workspace.shadowRoot.querySelector(".editor").getBoundingClientRect().top,
+    );
+    expect(
+      [...advice.querySelectorAll("code")].map((node) => node.textContent),
+    ).to.deep.equal(["p, a", "clean-one.haxcms-theme-element p"]);
+    expect(el.shadowRoot.querySelector(".save-button").disabled).to.equal(
+      false,
+    );
+    workspace._setLanguage("javascript");
+    await workspace.updateComplete;
+    expect(advice.hidden).to.equal(true);
+    workspace._setLanguage("css");
+    await workspace._replaceDraft("css", ".my-section p { color: red; }");
+    expect(workspace.validateDraft("css")).to.equal(true);
+    await workspace.updateComplete;
+    expect(advice.hidden).to.equal(true);
   });
 
   it("loads an inert account workspace while requiring an explicit scope and site", async () => {

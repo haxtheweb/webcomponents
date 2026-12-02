@@ -163,8 +163,9 @@ The homepage still runs saved JavaScript. **Show sample preview** runs both draf
 on sample content. **Open saved site** opens the saved version in a new tab.
 Saving refreshes the homepage.
 
-Broad CSS selectors such as `p` and `a` show a theme warning above the CSS editor.
-The warning suggests a scoped selector and leaves valid drafts available to save.
+In **One site**, broad CSS selectors such as `p` and `a` show a warning when the
+site has a known theme. The warning suggests a theme-scoped selector, and valid
+drafts can still be saved. **All my sites** shows syntax feedback.
 
 Browser-generated ResizeObserver delivery notifications appear as a separate layout
 notice within the preview. They do not indicate a parser error or block saving.
