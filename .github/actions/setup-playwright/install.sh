@@ -92,19 +92,34 @@ use_direct_mirror() {
 
 # .deb files saved from an earlier successful install (the action caches
 # DEB_DIR per runner image and Playwright version), so a mirror outage does
-# not stop the jobs that need the fonts
+# not stop the jobs that need the fonts.
+#
+# Installed through apt, not dpkg -i: apt checks the whole set against what
+# the image has before it changes anything. A cached package that would
+# break an installed library is refused (--no-remove: apt never removes a
+# package the image needs to make room) and the system is left as it was,
+# so the apt install below can still run. dpkg -i installed such a package
+# anyway and left the package database broken, and every later apt call in
+# the job then failed with "Unmet dependencies".
 install_cached_debs() {
   [ -n "$DEB_DIR" ] || return 1
   compgen -G "$DEB_DIR/*.deb" >/dev/null || return 1
   echo "::group::Install cached system packages"
-  sudo dpkg -i "$DEB_DIR"/*.deb 2>&1 | log
+  apt_fail_fast
+  sudo apt-get install -y --no-remove --no-install-recommends "$DEB_DIR"/*.deb 2>&1 | log
   local status=${PIPESTATUS[0]}
   echo "::endgroup::"
-  [ "$status" -eq 0 ] && can_launch 2>&1 | log
+  if [ "$status" -ne 0 ]; then
+    echo "The cached packages do not fit this runner image; installing through apt instead" | log
+    return 1
+  fi
+  can_launch 2>&1 | log
 }
 
 save_debs() {
   [ -n "$DEB_DIR" ] || return 0
+  # only this install's packages, so a cache never mixes two images' versions
+  rm -rf "$DEB_DIR"
   mkdir -p "$DEB_DIR"
   if compgen -G "/var/cache/apt/archives/*.deb" >/dev/null; then
     cp /var/cache/apt/archives/*.deb "$DEB_DIR"/

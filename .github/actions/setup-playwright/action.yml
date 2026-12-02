@@ -28,6 +28,9 @@ runs:
       run: |
         echo "version=$(node -p "require('playwright/package.json').version")" >> "$GITHUB_OUTPUT"
         echo "os-release=$(. /etc/os-release && echo "${ID}-${VERSION_ID}")" >> "$GITHUB_OUTPUT"
+        # GitHub sets ImageVersion on its hosted runners; a new image can
+        # carry newer libraries than the .deb files cached on an older one
+        echo "image=${ImageVersion:-unknown}" >> "$GITHUB_OUTPUT"
     - name: Cache Playwright browsers
       uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
@@ -42,13 +45,16 @@ runs:
       run: bash "$GITHUB_ACTION_PATH/install.sh" browser
     - name: Cache font packages
       # the .deb files from the first successful apt install, per runner
-      # image and Playwright version, so later runs install them without
-      # reaching the Ubuntu mirrors
+      # image version and Playwright version, so later runs install them
+      # without reaching the Ubuntu mirrors. The image version is in the
+      # key because a cache saved on one image can hold a package that
+      # breaks a library another image has installed (libasound2-data
+      # against an older libasound2t64), and a cache key is never rewritten
       if: inputs.fonts == 'true'
       uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ~/.cache/playwright-font-debs
-        key: ${{ steps.version.outputs.os-release }}-${{ runner.arch }}-playwright-font-debs-${{ steps.version.outputs.version }}
+        key: ${{ steps.version.outputs.os-release }}-${{ steps.version.outputs.image }}-${{ runner.arch }}-playwright-font-debs-${{ steps.version.outputs.version }}
     - name: Install system packages
       shell: bash
       env:
