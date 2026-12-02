@@ -29,12 +29,16 @@ In HAX it runs from Merlin: *Developer mode: goggles by camera* (`>developer/gog
 | `inline` | sit in the page instead of floating in the corner |
 | `show-tracking` | draw the face points and the places the detectors read |
 | `model-src` | the MediaPipe face landmarker model file |
-| `wasm-path` | the folder holding MediaPipe's wasm files (defaults to `@mediapipe/tasks-vision/wasm` beside this package) |
+| `wasm-path` | the folder holding MediaPipe's wasm files (defaults to the one beside the bundle that loaded) |
 
 ### Events
 
 - `future-traveler-ar-changed`, detail `{ traveler, goggles }`, when either changes. Call `preventDefault()` to show goggles mode yourself; otherwise the element draws goggle rims around the page.
 - `future-traveler-ar-stopped` when the camera stops.
+
+## Where MediaPipe and the model come from
+
+MediaPipe (`@mediapipe/tasks-vision`) loads from beside this package first. Until the HAX CDN serves it, that fails and a copy pinned to the same version loads from jsDelivr instead. The face model defaults to Google's copy; point `model-src` at a self-hosted one.
 
 ## How it sees
 

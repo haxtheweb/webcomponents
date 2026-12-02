@@ -40,6 +40,14 @@ const ERA_EVENT = "hax-future-traveler-era-changed";
 /** the face model; a site can point model-src at its own copy */
 const MODEL =
   "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task";
+/**
+ * Where MediaPipe comes from when this package's own copy is not served
+ * beside it (a CDN build that does not carry @mediapipe/tasks-vision yet).
+ * Pinned to the version in package.json. Temporary: once the HAX CDN serves
+ * it, the local copy is found first and this is never fetched.
+ */
+const TASKS_VISION_FALLBACK =
+  "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.3";
 const DETECTS = ["auto", "gear", "goggles", "glasses"];
 // pixels the detectors read: small, so each frame is cheap
 const WORK_W = 160;
@@ -212,15 +220,30 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
     super.disconnectedCallback();
   }
 
-  /** the wasm folder: set, or beside this package in node_modules */
-  _wasmPath() {
-    if (this.wasmPath) {
-      return this.wasmPath;
-    }
+  /** the package's own folder: beside this package in node_modules */
+  _localVision() {
     const base = globalThis.WCGlobalBasePath
       ? globalThis.WCGlobalBasePath
       : new URL("./future-traveler-ar.js", import.meta.url).href + "/../../../";
-    return base + "@mediapipe/tasks-vision/wasm";
+    return base + "@mediapipe/tasks-vision";
+  }
+
+  /**
+   * MediaPipe's bundle and the wasm folder that goes with it: this
+   * package's own copy when it is served, else the pinned fallback.
+   * wasm-path, when set, is used whichever bundle loaded.
+   */
+  async _loadVision() {
+    const tries = [this._localVision(), TASKS_VISION_FALLBACK];
+    for (const from of tries) {
+      try {
+        const vision = await import(from + "/vision_bundle.mjs");
+        return { vision: vision, wasm: this.wasmPath || from + "/wasm" };
+      } catch {
+        // not served there: try the next place
+      }
+    }
+    throw new Error("MediaPipe tasks-vision could not load");
   }
 
   /** load the face landmarker once, the first time the camera starts */
@@ -228,8 +251,9 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
     if (this._landmarker) {
       return this._landmarker;
     }
-    const vision = await import("@mediapipe/tasks-vision");
-    const files = await vision.FilesetResolver.forVisionTasks(this._wasmPath());
+    const loaded = await this._loadVision();
+    const vision = loaded.vision;
+    const files = await vision.FilesetResolver.forVisionTasks(loaded.wasm);
     const make = (delegate) =>
       vision.FaceLandmarker.createFromOptions(files, {
         baseOptions: { modelAssetPath: this.modelSrc, delegate: delegate },
