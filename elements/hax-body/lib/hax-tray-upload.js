@@ -44,6 +44,7 @@ class HaxTrayUpload extends HaxUploadField {
     this.__imageBatchTotal = 0;
     this.__imageBatch = [];
     this.__imageBatchPlaceHolder = null;
+    this.__imageBatchTarget = null;
     this.__winEvents = this.__winEvents || {};
     this.__winEvents = {
       ...this.__winEvents,
@@ -182,9 +183,10 @@ class HaxTrayUpload extends HaxUploadField {
         }
       }
 
-      // #3066: Handle batch image uploads into a <image-gallery>. Only triggered
-      // when the user dropped 2+ image files together; a single drop falls
-      // through to in-place replace via insertLogicFromValues.
+      // Batch image uploads: 2+ image files dropped together. Dropped onto
+      // an existing image they are asked about (add below / gallery);
+      // otherwise they become one <image-gallery>. A single image goes
+      // through insertLogicFromValues.
       if (this.__imageBatchTotal > 0) {
         const file = e.detail.file;
         const isImage =
@@ -197,6 +199,26 @@ class HaxTrayUpload extends HaxUploadField {
             name: file.name,
             type: file.type,
           });
+          if (
+            this.__imageBatch.length >= this.__imageBatchTotal &&
+            this.__imageBatchTarget &&
+            this.__imageBatchTarget.isConnected
+          ) {
+            HAXStore.activePlaceHolder = this.__imageBatchPlaceHolder;
+            HAXStore._offerImageDropChoice(
+              this.__imageBatchTarget,
+              this.__imageBatch.map((item) => ({
+                source: item.url,
+                name: item.name,
+              })),
+            );
+            this.__imageBatchTotal = 0;
+            this.__imageBatch = [];
+            this.__imageBatchPlaceHolder = null;
+            this.__imageBatchTarget = null;
+            this.option = "fileupload";
+            return;
+          }
           if (this.__imageBatch.length >= this.__imageBatchTotal) {
             const gallery = globalThis.document.createElement("image-gallery");
             // Clone properties from any pre-existing media-image already inside
@@ -250,6 +272,7 @@ class HaxTrayUpload extends HaxUploadField {
             this.__imageBatchTotal = 0;
             this.__imageBatch = [];
             this.__imageBatchPlaceHolder = null;
+            this.__imageBatchTarget = null;
             this.option = "fileupload";
             return;
           }
@@ -365,6 +388,7 @@ class HaxTrayUpload extends HaxUploadField {
     this.__mediaBatch = [];
     this.__imageBatchTotal = 0;
     this.__imageBatch = [];
+    this.__imageBatchTarget = null;
     this.option = "fileupload";
   }
   /**
@@ -453,8 +477,8 @@ class HaxTrayUpload extends HaxUploadField {
       this.__mediaBatch = [];
       this.__mediaBatchPlaceHolder = null;
     }
-    // #3066: a single replacement image falls through to in-place replace
-    // in HAXStore.insertLogicFromValues; no auto-gallery is created.
+    // a single image dropped on an image is asked about in
+    // HAXStore.insertLogicFromValues; no auto-gallery is created.
     const imageFiles = files.filter((f) => {
       const type = f.type || "";
       const name = f.name || "";
@@ -469,10 +493,21 @@ class HaxTrayUpload extends HaxUploadField {
       this.__imageBatchTotal = imageFiles.length;
       this.__imageBatch = [];
       this.__imageBatchPlaceHolder = placeholder;
+      // a page drop onto an existing image (not one inside a gallery, which
+      // takes the files itself): ask what to do once they are uploaded
+      const dropTarget = placeholder ? HAXStore.activeNode : null;
+      this.__imageBatchTarget =
+        dropTarget &&
+        dropTarget.tagName !== "PLACE-HOLDER" &&
+        HAXStore._isImageElement(dropTarget) &&
+        !(dropTarget.closest && dropTarget.closest("image-gallery"))
+          ? dropTarget
+          : null;
     } else {
       this.__imageBatchTotal = 0;
       this.__imageBatch = [];
       this.__imageBatchPlaceHolder = null;
+      this.__imageBatchTarget = null;
     }
   }
   /**

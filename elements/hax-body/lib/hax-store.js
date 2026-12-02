@@ -351,7 +351,6 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
     }
     // reset this after
     this.activePlaceHolderOperationType = null;
-    let typeName = type;
     // we want to simplify insert but if we get wildcard... do whatever
     let preferExclusive = true;
     if (type == "*") {
@@ -360,7 +359,6 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
         return false;
       }
       preferExclusive = false;
-      typeName = "link";
     }
     let haxElements = this.guessGizmo(type, values, false, preferExclusive);
 
@@ -399,7 +397,15 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
           ? this.activeNode
           : null;
       if (imageTarget) {
-        this._replaceImageInPlace(imageTarget, values);
+        // a <place-holder type="image"> is waiting to be filled, so fill it.
+        // A real image gets asked about: replace it, add below, or gallery.
+        if (imageTarget.tagName && imageTarget.tagName === "PLACE-HOLDER") {
+          this._replaceImageInPlace(imageTarget, values);
+        } else {
+          this._offerImageDropChoice(imageTarget, [
+            { source: values.source, name: this._fileNameFrom(values) },
+          ]);
+        }
         return true;
       }
 
@@ -490,13 +496,30 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
             }),
           );
         }
+      } else if (type === "*") {
+        // we could not tell what this is; a link to it is the honest answer.
+        // Offering every element that takes a URL made people pick from a
+        // list that mostly did not fit what they had.
+        const link = haxElements.find((item) => item && item.tag === "a");
+        if (!link) {
+          this.toast(this.t.cantHandleLinkType);
+          return false;
+        }
+        context.dispatchEvent(
+          new CustomEvent("hax-insert-content", {
+            bubbles: true,
+            cancelable: true,
+            composed: true,
+            detail: link,
+          }),
+        );
       } else {
         // @todo this should somehow get it's options passed to and from merlin
         // hand off to hax-app-picker to deal with the rest of this
         this.haxAppPicker.presentOptions(
           haxElements,
           type,
-          this.t.pickHowToPresent.replace("{type}", () => typeName),
+          this.t.pickHowToPresent.replace("{type}", () => type),
           "gizmo",
         );
       }
@@ -824,9 +847,133 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
   }
 
   /**
+   * A readable file name for the drop chooser's heading.
+   */
+  _fileNameFrom(values) {
+    const raw = String(
+      (values && (values.name || values.title || values.source)) || "",
+    );
+    const clean = raw.split("?")[0].split("#")[0];
+    return clean.substring(clean.lastIndexOf("/") + 1) || raw;
+  }
+  /**
+   * Image file(s) landed on an existing image. Ask, right beside it, whether
+   * to replace it, add the new image(s) below it, or make a gallery of them.
+   * `files` is [{ source, name }]; replace is only offered for one file.
+   */
+  async _offerImageDropChoice(imageTarget, files) {
+    const placeHolder = this.activePlaceHolder;
+    // the upload already finished; keep the drop's placeholder and target
+    // for the choice, and clear the store's pointers so a second drop or
+    // paste in the meantime starts clean
+    this.activePlaceHolder = null;
+    await import("./hax-image-drop-choice.js");
+    let chooser = globalThis.document.querySelector("hax-image-drop-choice");
+    if (!chooser) {
+      chooser = globalThis.document.createElement("hax-image-drop-choice");
+      globalThis.document.body.appendChild(chooser);
+    }
+    const choice = await chooser.present(imageTarget, files, {
+      imagesDropped: this.t.imagesDropped,
+      whatShouldHappen: this.t.whatShouldHappenWithImage,
+      replaceImage: this.t.replaceImage,
+      replaceImageDesc: this.t.replaceImageDesc,
+      addBelow: this.t.addBelow,
+      addBelowDesc: this.t.addBelowDesc,
+      addThemBelow: this.t.addThemBelow,
+      addThemBelowDesc: this.t.addThemBelowDesc,
+      makeGallery: this.t.makeGallery,
+      makeGalleryDesc: this.t.makeGalleryDesc,
+      makeGalleryManyDesc: this.t.makeGalleryManyDesc,
+      cancel: this.t.cancel,
+    });
+    this._applyImageDropChoice(choice, imageTarget, files, placeHolder);
+    return choice;
+  }
+  /**
+   * Carry out what was picked in the image drop chooser.
+   */
+  _applyImageDropChoice(choice, imageTarget, files, placeHolder) {
+    const sources = (files || []).map((f) => f.source);
+    // the helpers below clean up the drop's temporary placeholder
+    this.activePlaceHolder = placeHolder || null;
+    if (!imageTarget || !imageTarget.isConnected || !sources.length) {
+      choice = "cancel";
+    }
+    if (choice === "replace" && sources.length === 1) {
+      this._replaceImageInPlace(imageTarget, { source: sources[0] });
+      this.toast(this.t.imageReplacedCheckAlt, 4000);
+    } else if (choice === "below") {
+      this._insertImagesAfter(imageTarget, sources);
+    } else if (choice === "gallery") {
+      this._createImageGallery(imageTarget, sources);
+    } else {
+      this._removeDropPlaceHolder();
+      this.toast(this.t.imageDropCancelled, 4000);
+    }
+  }
+  /**
+   * Put new images right after `imageTarget`, in the same slot and with the
+   * same treatment, then drop the temporary placeholder.
+   */
+  _insertImagesAfter(imageTarget, sources) {
+    const isMediaImage =
+      imageTarget.tagName &&
+      imageTarget.tagName.toLowerCase() === "media-image";
+    let after = imageTarget;
+    let last = null;
+    sources.forEach((src) => {
+      const img = globalThis.document.createElement("media-image");
+      img.source = src;
+      img.alt = "";
+      if (imageTarget.getAttribute("slot")) {
+        img.setAttribute("slot", imageTarget.getAttribute("slot"));
+      }
+      if (isMediaImage) {
+        ["card", "box", "round", "size", "offset"].forEach((prop) => {
+          if (imageTarget[prop] !== undefined && imageTarget[prop] !== null) {
+            img[prop] = imageTarget[prop];
+          }
+        });
+      }
+      after.parentNode.insertBefore(img, after.nextSibling);
+      after = img;
+      last = img;
+    });
+    this._removeDropPlaceHolder();
+    if (last) {
+      this.activeNode = last;
+    }
+    this.toast(
+      sources.length > 1 ? this.t.imagesAddedBelow : this.t.imageAddedBelow,
+      4000,
+    );
+  }
+  /**
+   * Take away the temporary <p> hax-body put in for a file drop.
+   */
+  _removeDropPlaceHolder() {
+    const ph = this.activePlaceHolder;
+    if (
+      ph &&
+      ph.parentNode &&
+      ph.tagName &&
+      ph.tagName.toLowerCase() === "p" &&
+      ph.textContent.trim() === "" &&
+      ph.children.length === 0
+    ) {
+      ph.parentNode.removeChild(ph);
+    }
+    this.activePlaceHolder = null;
+  }
+  /**
    * Create an image gallery by wrapping the original image and adding the new image
    */
   _createImageGallery(originalImageElement, newImageSource) {
+    // one source or a list of them (several files dropped at once)
+    const newSources = (
+      Array.isArray(newImageSource) ? newImageSource : [newImageSource]
+    ).filter((src) => typeof src === "string" && src !== "");
     // Create the image-gallery element
     const gallery = globalThis.document.createElement("image-gallery");
 
@@ -835,36 +982,32 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
       gallery.setAttribute("slot", originalImageElement.getAttribute("slot"));
     }
 
-    // Clone the original image element
+    // Clone the original image element. The gallery carries any slot now,
+    // so the clone must not, or it would not render inside the gallery.
     const originalImageClone = originalImageElement.cloneNode(true);
-
-    // Create the new image element
-    let newImage;
-    if (originalImageElement.tagName.toLowerCase() === "media-image") {
-      // If original is media-image, create matching element
-      newImage = globalThis.document.createElement("media-image");
-      newImage.source = newImageSource;
-      newImage.alt = "";
-
-      // Copy relevant properties from original for consistency
-      ["card", "box", "round", "size", "offset"].forEach((prop) => {
-        if (
-          originalImageElement[prop] !== undefined &&
-          originalImageElement[prop] !== null
-        ) {
-          newImage[prop] = originalImageElement[prop];
-        }
-      });
-    } else {
-      // For other image types, create a media-image
-      newImage = globalThis.document.createElement("media-image");
-      newImage.source = newImageSource;
-      newImage.alt = "";
-    }
-
-    // Add both images to the gallery
+    originalImageClone.removeAttribute("slot");
     gallery.appendChild(originalImageClone);
-    gallery.appendChild(newImage);
+
+    // Add the new images, matching the original's treatment when it is a
+    // media-image so the gallery reads as one set
+    const isMediaImage =
+      originalImageElement.tagName.toLowerCase() === "media-image";
+    newSources.forEach((src) => {
+      const newImage = globalThis.document.createElement("media-image");
+      newImage.source = src;
+      newImage.alt = "";
+      if (isMediaImage) {
+        ["card", "box", "round", "size", "offset"].forEach((prop) => {
+          if (
+            originalImageElement[prop] !== undefined &&
+            originalImageElement[prop] !== null
+          ) {
+            newImage[prop] = originalImageElement[prop];
+          }
+        });
+      }
+      gallery.appendChild(newImage);
+    });
 
     // Replace the original image with the gallery
     if (this.activeHaxBody && originalImageElement.parentNode) {
@@ -1181,14 +1324,18 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
         source.indexOf(".webm") !== -1 ||
         source.indexOf(".mov") !== -1 ||
         source.indexOf(".mkv") !== -1 ||
-        source.indexOf(".avi") !== -1 ||
+        // .avi but not .avif (an image)
+        /\.avi(?![a-z0-9])/.test(source) ||
         source.indexOf(".m4v") !== -1
       ) {
         return "video";
       } else if (
         source.indexOf(".png") !== -1 ||
         source.indexOf(".jpg") !== -1 ||
-        source.indexOf(".jpeg") !== -1
+        source.indexOf(".jpeg") !== -1 ||
+        source.indexOf(".webp") !== -1 ||
+        source.indexOf(".avif") !== -1 ||
+        source.indexOf(".bmp") !== -1
       ) {
         return "image";
       } else if (source.indexOf(".gif") !== -1) {
@@ -1229,10 +1376,28 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
       }
       // if it's external we can't assume what it actually is
       else if (
+        globalThis.MediaBehaviors &&
+        globalThis.MediaBehaviors.Video &&
         globalThis.MediaBehaviors.Video.getVideoType(source) != "external"
       ) {
         return "video";
       }
+    }
+    // no telling extension: fall back to the file's MIME type when we have it
+    const mime =
+      typeof guess.type === "string" ? guess.type.toLowerCase().trim() : "";
+    if (mime === "image/gif") {
+      return "gif";
+    } else if (mime === "image/svg+xml") {
+      return "svg";
+    } else if (mime.startsWith("image/")) {
+      return "image";
+    } else if (mime.startsWith("audio/")) {
+      return "audio";
+    } else if (mime.startsWith("video/")) {
+      return "video";
+    } else if (mime === "application/pdf") {
+      return "pdf";
     }
     // we don't know how to handle this so let's just
     // try ANYTHING that matches
@@ -3411,6 +3576,24 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
       transformFailedFileLink:
         "Post-upload transform failed; inserted a file link.",
       imageReplaced: "Image replaced",
+      imageReplacedCheckAlt:
+        "Image replaced. Check that its alternative text still fits.",
+      imagesDropped: "{count} images dropped",
+      whatShouldHappenWithImage: "What should happen with this image?",
+      replaceImage: "Replace image",
+      replaceImageDesc: "Keeps caption, citation and style",
+      addBelow: "Add below",
+      addBelowDesc: "A new image right after this one",
+      addThemBelow: "Add them below",
+      addThemBelowDesc: "Each as its own image after this one",
+      makeGallery: "Make a gallery",
+      makeGalleryDesc: "This image plus the new one",
+      makeGalleryManyDesc: "This image plus the {count} new ones",
+      imageAddedBelow: "Image added below. Give it alternative text.",
+      imagesAddedBelow: "Images added below. Give each one alternative text.",
+      cancel: "Cancel",
+      imageDropCancelled:
+        "The image was uploaded to your site files but not placed on the page.",
       imageGalleryCreated: "Image gallery created successfully!",
       imageAddedToGallery: "Image added to gallery successfully!",
       mediaPlaylistCreated: "Media playlist created successfully!",

@@ -433,25 +433,74 @@ describe("hax-store helpers round 4 (gizmo matching + insertion logic)", () => {
       delete HAXStore._addImageToImageGallery;
     });
 
-    it("replaces an image in place when the placeholder is an image", () => {
+    it("asks what to do when an image lands on a real image", () => {
       const host = globalThis.document.createElement("div");
       const img = globalThis.document.createElement("media-image");
       img.setAttribute("source", "files/old.jpg");
       host.appendChild(img);
       HAXStore.activePlaceHolder = img;
-      const calls = [];
-      HAXStore._replaceImageInPlace = (target, values) => {
-        calls.push([target, values]);
-        return true;
+      const offered = [];
+      const replaced = [];
+      HAXStore._offerImageDropChoice = (target, files) => {
+        offered.push([target, files]);
       };
+      HAXStore._replaceImageInPlace = (target) => replaced.push(target);
+      const result = HAXStore.insertLogicFromValues(
+        { source: "files/new.webp" },
+        globalThis.document.createElement("div"),
+      );
+      expect(result).to.equal(true);
+      expect(replaced.length).to.equal(0);
+      expect(offered.length).to.equal(1);
+      expect(offered[0][0]).to.equal(img);
+      expect(offered[0][1]).to.deep.equal([
+        { source: "files/new.webp", name: "new.webp" },
+      ]);
+      delete HAXStore._offerImageDropChoice;
+      delete HAXStore._replaceImageInPlace;
+    });
+
+    it("fills an image place-holder without asking", () => {
+      const host = globalThis.document.createElement("div");
+      const ph = globalThis.document.createElement("place-holder");
+      ph.setAttribute("type", "image");
+      host.appendChild(ph);
+      HAXStore.activePlaceHolder = ph;
+      const offered = [];
+      const replaced = [];
+      HAXStore._offerImageDropChoice = () => offered.push(true);
+      HAXStore._replaceImageInPlace = (target) => replaced.push(target);
       const result = HAXStore.insertLogicFromValues(
         { source: "files/new.jpg" },
         globalThis.document.createElement("div"),
       );
       expect(result).to.equal(true);
-      expect(calls.length).to.equal(1);
-      expect(calls[0][0]).to.equal(img);
+      expect(offered.length).to.equal(0);
+      expect(replaced[0]).to.equal(ph);
+      delete HAXStore._offerImageDropChoice;
       delete HAXStore._replaceImageInPlace;
+    });
+
+    it("inserts a plain link for an unknown type instead of the picker", async () => {
+      HAXStore.gizmoList = [
+        { tag: "a", handles: [{ type: "link", source: "href" }] },
+        { tag: "video-player", handles: [{ type: "link", source: "source" }] },
+        { tag: "citation-element", handles: [{ type: "link", source: "url" }] },
+      ];
+      const presented = [];
+      HAXStore.haxAppPicker = {
+        presentOptions: (...args) => presented.push(args),
+      };
+      const context = globalThis.document.createElement("div");
+      const listener = oneEvent(context, "hax-insert-content");
+      const result = HAXStore.insertLogicFromValues(
+        { source: "https://example.com/thing" },
+        context,
+      );
+      expect(result).to.equal(true);
+      const e = await listener;
+      expect(e.detail.tag).to.equal("a");
+      expect(presented.length).to.equal(0);
     });
 
     it("adds an image to a play-list container", () => {
