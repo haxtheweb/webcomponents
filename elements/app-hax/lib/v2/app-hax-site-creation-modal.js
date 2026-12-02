@@ -5,7 +5,10 @@
 import { LitElement, html, css } from "lit";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import { HaxUiAdminTokens } from "@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js";
-import { HaxUiDialogTitlebarStyles } from "@haxtheweb/d-d-d/lib/HaxUiDialogFrame.js";
+import {
+  HaxUiDialogTitlebarStyles,
+  presentWebDialogSurface,
+} from "@haxtheweb/d-d-d/lib/HaxUiDialogFrame.js";
 import { HaxUiAdminSimpleFields } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import "web-dialog/index.js";
@@ -854,12 +857,8 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
     }
     const label = this._getDialogLabel();
     modal.setAttribute("aria-label", label);
-    if (modal.shadowRoot) {
-      const dialogFocusTrap = modal.shadowRoot.querySelector("#dialog");
-      if (dialogFocusTrap) {
-        dialogFocusTrap.setAttribute("aria-label", label);
-      }
-    }
+    // the named web-dialog is the dialog; its inner surface is not a second one
+    presentWebDialogSurface(modal);
   }
 
   _getNameParamFromUrl() {

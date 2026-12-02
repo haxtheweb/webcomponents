@@ -7,6 +7,7 @@ import {
   HaxUiDialogConfirm,
   HaxUiDialogTitlebarStyles,
   haxUiDialogVars,
+  presentWebDialogSurface,
 } from "../lib/HaxUiDialogFrame.js";
 import * as entry from "../lib/HaxUiAdminStyles.js";
 
@@ -85,5 +86,41 @@ describe("HAX UI dialog frame", () => {
     expect(getComputedStyle(title).fontSize).to.equal("16px");
     expect(getComputedStyle(close).width).to.equal("32px");
     expect(getComputedStyle(close).height).to.equal("32px");
+  });
+});
+
+// a stand-in with web-dialog's shape: role="alertdialog" on #dialog in its shadow root
+class FakeWebDialog extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: "open" }).innerHTML =
+      '<div id="dialog" role="alertdialog" aria-label="old"><slot></slot></div>';
+  }
+}
+if (!globalThis.customElements.get("fake-web-dialog")) {
+  globalThis.customElements.define("fake-web-dialog", FakeWebDialog);
+}
+
+describe("presentWebDialogSurface", () => {
+  it("makes the inner surface presentational, so the named web-dialog is the only dialog", async () => {
+    const el = await fixture(
+      html`<fake-web-dialog
+        role="dialog"
+        aria-label="Named"
+      ></fake-web-dialog>`,
+    );
+    presentWebDialogSurface(el);
+    const inner = el.shadowRoot.querySelector("#dialog");
+    expect(inner.getAttribute("role")).to.equal("none");
+    expect(inner.hasAttribute("aria-label")).to.equal(false);
+    expect(el.getAttribute("role")).to.equal("dialog");
+    expect(el.getAttribute("aria-label")).to.equal("Named");
+  });
+
+  it("does nothing for a missing dialog or one without a shadow root", () => {
+    expect(() => presentWebDialogSurface(null)).to.not.throw();
+    expect(() =>
+      presentWebDialogSurface(globalThis.document.createElement("div")),
+    ).to.not.throw();
   });
 });
