@@ -18,6 +18,7 @@ import { keyed } from "lit/directives/keyed.js";
 import { loadFontFamily } from "@haxtheweb/d-d-d/lib/fonts.js";
 import { I18NManagerStore } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import "./lib/pocket-sheet.js";
+import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
 
 /**
  * @title Pocket
@@ -1130,13 +1131,15 @@ class PocketTheme extends HAXCMSLitElementTheme {
         <div class="rail">
           ${
             this._home
-              ? html`<a class="brand" href="${this._home.slug}">
-                  <simple-icon-lite
-                    icon="av:queue-music"
-                    aria-hidden="true"
-                  ></simple-icon-lite>
-                  <span>${this.siteTitle}</span>
-                </a>`
+              ? html`<haxcms-in-place address="site:title"
+                  ><a class="brand" href="${this._home.slug}">
+                    <simple-icon-lite
+                      icon="av:queue-music"
+                      aria-hidden="true"
+                    ></simple-icon-lite>
+                    <span data-in-place-text>${this.siteTitle}</span>
+                  </a></haxcms-in-place
+                >`
               : ""
           }
           <pocket-sheet

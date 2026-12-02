@@ -103,7 +103,7 @@ describe("TwentySixTheme behavior", () => {
     element.siteDescription = "A blog about web components";
     await element.updateComplete;
     expect(
-      element.shadowRoot.querySelector(".site-description").textContent,
+      element.shadowRoot.querySelector(".site-description").textContent.trim(),
     ).to.equal("A blog about web components");
     element.siteDescription = "";
     await element.updateComplete;
@@ -328,7 +328,7 @@ describe("TwentySixTheme behavior", () => {
     expect(element.activeId).to.equal("home");
     expect(element.siteDescription).to.equal("A blog about web components");
     expect(
-      element.shadowRoot.querySelector(".site-description").textContent,
+      element.shadowRoot.querySelector(".site-description").textContent.trim(),
     ).to.equal("A blog about web components");
     expect(element.activeTags).to.equal("one, two");
     expect(element.pageCreated).to.equal(1700000000);

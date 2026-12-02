@@ -9,6 +9,7 @@ import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import { autorun, toJS } from "mobx";
 import { applyFromStore } from "@haxtheweb/haxcms-elements/lib/core/utils/storeApply.js";
+import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
 /**
  * `glossy-portfolio-home`
  *
@@ -176,7 +177,13 @@ export class GlossyPortfolioHome extends DDDSuper(I18NMixin(LitElement)) {
 
             <div class="title-container">
               <!-- centralize title vertically -->
-              <div class="title">${this.siteDescription}</div>
+              <div class="title">
+                <haxcms-in-place address="site:description"
+                  ><span data-in-place-text
+                    >${this.siteDescription}</span
+                  ></haxcms-in-place
+                >
+              </div>
             </div>
           </div>
         </div>

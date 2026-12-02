@@ -231,10 +231,10 @@ describe("simple-blog listing route", () => {
     expect(header.icon).to.equal("icons:record-voice-over");
     expect(header.author.name).to.equal("Blog Author");
     expect(
-      header.shadowRoot.querySelector("h1.site-title").textContent,
+      header.shadowRoot.querySelector("h1.site-title").textContent.trim(),
     ).to.equal("Test Blog");
     expect(
-      header.shadowRoot.querySelector("p.blog-description").textContent,
+      header.shadowRoot.querySelector("p.blog-description").textContent.trim(),
     ).to.equal("A blog for testing");
     expect(
       header.shadowRoot

@@ -12,6 +12,7 @@ import { I18NManagerStore } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { DDDVariables } from "@haxtheweb/d-d-d/lib/DDDStyles.js";
 import { autorun, toJS } from "mobx";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
+import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
 
 /**
  * `resume-theme`
@@ -558,7 +559,13 @@ export class ResumeTheme extends DDDSuper(HAXCMSLitElementTheme) {
               ? html`<h1 class="name" part="name">${this.authorName}</h1>`
               : ``
           }
-          <p class="subtitle" part="subtitle">${this.siteDescription}</p>
+          <p class="subtitle" part="subtitle">
+            <haxcms-in-place address="site:description"
+              ><span data-in-place-text
+                >${this.siteDescription}</span
+              ></haxcms-in-place
+            >
+          </p>
 
           <div class="contact-ring" part="contact-ring">
             ${

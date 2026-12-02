@@ -2676,17 +2676,10 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
           detail: true,
         }),
       );
-      store.toast(
-        (e.detail && e.detail.successMessage) || this.t.operationCompleted,
-        3000,
-        {
-          hat: "construction",
-          tone: "success",
-        },
-      );
       // If this operation changed the active page's slug, redirect to the
       // new URL so the browser doesn't sit on a stale slug that no longer
-      // resolves. Mirrors _handleOutlineResponse's redirect behavior.
+      // resolves. Mirrors _handleOutlineResponse's redirect behavior. This
+      // comes before the toast: a change of address hides any toast.
       if (
         data &&
         data.id &&
@@ -2699,6 +2692,14 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
         globalThis.history.replaceState({}, null, data.slug);
         globalThis.dispatchEvent(new PopStateEvent("popstate"));
       }
+      store.toast(
+        (e.detail && e.detail.successMessage) || this.t.operationCompleted,
+        3000,
+        {
+          hat: "construction",
+          tone: "success",
+        },
+      );
     }, 300);
   }
   /**

@@ -7,6 +7,7 @@ import { SimpleColors } from "@haxtheweb/simple-colors/simple-colors.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import { autorun, toJS } from "mobx";
 import { varGet } from "@haxtheweb/utils/lib/object-path.js";
+import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
 /**
  * `simple-blog-header`
  * `A simple blog header to the front of the site`
@@ -157,10 +158,26 @@ class SimpleBlogHeader extends SimpleColors {
       </div>
       <div class="blog-header">
         <simple-icon class="blog-logo" icon="${this.icon}"></simple-icon>
-        ${this.title ? html`<h1 class="site-title">${this.title}</h1>` : ``}
         ${
           this.title
-            ? html`<p class="blog-description">${this.description}</p>`
+            ? html`<h1 class="site-title">
+                <haxcms-in-place address="site:title"
+                  ><span data-in-place-text
+                    >${this.title}</span
+                  ></haxcms-in-place
+                >
+              </h1>`
+            : ``
+        }
+        ${
+          this.title
+            ? html`<p class="blog-description">
+                <haxcms-in-place address="site:description"
+                  ><span data-in-place-text
+                    >${this.description}</span
+                  ></haxcms-in-place
+                >
+              </p>`
             : ``
         }
         <div class="custom-links">

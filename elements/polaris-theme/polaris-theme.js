@@ -23,6 +23,7 @@ import "@haxtheweb/haxcms-elements/lib/ui-components/blocks/site-children-block.
 import { autorun, toJS } from "mobx";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import { loadFontFamily } from "@haxtheweb/d-d-d/lib/fonts.js";
+import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
 /**
  * @title Polaris
  * `A HAXcms inspired by an old wordpress theme
@@ -479,7 +480,11 @@ class PolarisTheme extends HAXCMSOperationButtons(
               </p>
 
               <p class="site-description" itemprop="description">
-                ${this.siteDescription}
+                <haxcms-in-place address="site:description"
+                  ><span data-in-place-text
+                    >${this.siteDescription}</span
+                  ></haxcms-in-place
+                >
               </p>
             </div>
           </slot>

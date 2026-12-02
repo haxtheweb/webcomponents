@@ -1464,8 +1464,20 @@ class JourneyTheme extends HAXCMSLitElementTheme {
                   : ``
               }
             </a>
-            <div class="h1">${this.manifest.title}</div>
-            <div class="h2">${this.manifest.description}</div>
+            <div class="h1">
+              <haxcms-in-place address="site:title"
+                ><span data-in-place-text
+                  >${this.manifest.title}</span
+                ></haxcms-in-place
+              >
+            </div>
+            <div class="h2">
+              <haxcms-in-place address="site:description"
+                ><span data-in-place-text
+                  >${this.manifest.description}</span
+                ></haxcms-in-place
+              >
+            </div>
             <div>
               ${
                 this.pageCurrent > 0
