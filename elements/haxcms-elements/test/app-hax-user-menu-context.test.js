@@ -1,0 +1,75 @@
+import { fixture, expect, html, waitUntil } from "@open-wc/testing";
+import "../lib/core/ui/app-hax-user-menu.js";
+import "../lib/core/haxcms-site-editor-ui.js";
+import { store } from "../lib/core/haxcms-site-store.js";
+
+describe("app-hax-user-menu heading", () => {
+  it("shows only the label when no context is given", async () => {
+    const el = await fixture(
+      html`<app-hax-user-menu label="admin"></app-hax-user-menu>`,
+    );
+    const header = el.shadowRoot.querySelector(".menu-header");
+    expect(header.classList.contains("context")).to.be.false;
+    expect(header.textContent.trim()).to.equal("admin");
+  });
+
+  it("shows what you are doing, where, then who", async () => {
+    const el = await fixture(
+      html`<app-hax-user-menu
+        label="admin"
+        doing="Editing"
+        where="Office of Digital Learning"
+        shortcut="Ctrl⇧1"
+      ></app-hax-user-menu>`,
+    );
+    const header = el.shadowRoot.querySelector(".menu-header.context");
+    expect(header).to.exist;
+    const lines = [...header.querySelectorAll(".context-lines > span")].map(
+      (s) => s.textContent.trim(),
+    );
+    expect(lines).to.deep.equal([
+      "Editing",
+      "Office of Digital Learning",
+      "admin",
+    ]);
+    const where = header.querySelector(".context-where");
+    expect(where.getAttribute("title")).to.equal("Office of Digital Learning");
+    expect(header.querySelector("kbd").textContent.trim()).to.equal("Ctrl⇧1");
+  });
+});
+
+describe("haxcms-site-editor-ui user menu context", () => {
+  let savedManifest;
+  let savedEditMode;
+  beforeEach(() => {
+    savedManifest = store.manifest;
+    savedEditMode = store.editMode;
+  });
+  afterEach(() => {
+    store.manifest = savedManifest;
+    store.editMode = savedEditMode;
+  });
+
+  it("names the site, says Viewing or Editing, and links back to My Workbench", async () => {
+    store.manifest = {
+      id: "t",
+      title: "My Test Site",
+      metadata: { platform: {}, theme: { variables: {} } },
+      items: [],
+    };
+    const element = await fixture(
+      html`<haxcms-site-editor-ui></haxcms-site-editor-ui>`,
+    );
+    const menu = element.shadowRoot.querySelector("#user-menu");
+    await waitUntil(
+      () => menu.where === "My Test Site",
+      "site title reaches the menu",
+    );
+    expect(menu.doing).to.equal("Viewing");
+    element.editMode = true;
+    await element.updateComplete;
+    expect(menu.doing).to.equal("Editing");
+    const back = element.shadowRoot.querySelector('[part="mysitesbtn"]');
+    expect(back.getAttribute("label")).to.equal("My Workbench");
+  });
+});
