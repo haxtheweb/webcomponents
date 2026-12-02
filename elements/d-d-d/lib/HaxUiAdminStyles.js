@@ -54,6 +54,7 @@ export {
   HaxUiDialogConfirm,
   HaxUiDialogTitlebarStyles,
   haxUiDialogVars,
+  presentWebDialogSurface,
 } from "./HaxUiDialogFrame.js";
 
 /**
