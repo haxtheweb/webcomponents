@@ -1169,12 +1169,21 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
             min-width: 0;
           }
           .topbar-center-group {
-            padding: 0 var(--hax-ui-gap-md, 8px);
+            padding: 0 var(--hax-ui-gap, 4px);
             min-width: 0;
             justify-content: flex-end;
           }
           super-daemon-search.merlin::part(filter) {
             display: none;
+          }
+          /* folded to a button, the hidden popover anchor gives its 40px
+             back to the page tools (the bar's button min-width otherwise
+             holds it open); opening Merlin across the bar restores it
+             before the popover is placed, and the field still starts 16px
+             after the anchor's end, so the open layout is unchanged */
+          :host(:not([merlin-phone-open])) .merlin-anchor-button {
+            min-width: 0 !important;
+            width: 0 !important;
           }
           /* folded to a button there is no room for the Alt⇧ chip */
           super-daemon-search.merlin::part(shortcut) {
@@ -1226,8 +1235,20 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
           :host([merlin-phone-open]) super-daemon-search.merlin::part(filter) {
             display: flex;
           }
-          /* edit: the tools swipe sideways; Cancel and Save (and Merlin,
-             in his own column) never move */
+          /* the tools swipe sideways; Edit (Save and Cancel in edit
+             mode, and Merlin, in his own column) never move, so the way
+             into editing can't be pushed off a phone's bar by whatever
+             else the bar grows (goggles, audit, preview) */
+          /* half gaps on the left: at 412px (with goggles and audit on
+             the right) you, the house, Add page and Edit all still fit;
+             narrower than that the house and Add page swipe under Edit */
+          .topbar-left-group,
+          .left-toolbar-buttons {
+            gap: var(--hax-ui-gap, 4px);
+          }
+          .topbar-left-group {
+            padding-left: var(--hax-ui-gap-md, 8px);
+          }
           .left-toolbar-buttons {
             min-width: 0;
             overflow-x: auto;
@@ -1242,13 +1263,13 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
             flex: none;
           }
           :host([edit-mode]) #cancelbutton,
-          :host([edit-mode]) #editbutton {
+          #editbutton {
             position: sticky;
             z-index: 1;
             background-color: var(--ddd-theme-default-coalyGray);
             box-shadow: 0 0 0 4px var(--ddd-theme-default-coalyGray);
           }
-          :host([edit-mode]) #editbutton {
+          #editbutton {
             right: 0;
           }
           :host([edit-mode]) #cancelbutton {

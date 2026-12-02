@@ -70,4 +70,43 @@ describe("haxcms-site-editor-ui top bar fit", () => {
     expect(m.fieldWidth).to.equal(40);
     expect(m.fieldRight).to.be.at.most(m.rightLeft + 1);
   });
+
+  // a phone's bar in view mode, with the developer tools (goggles, audit)
+  // and Preview on the right: Edit is the way in, so it is never pushed
+  // off the bar, and at 412px the house and Add page fit beside it
+  const editShowing = () => {
+    const root = el.shadowRoot;
+    const group = root
+      .querySelector(".left-toolbar-buttons")
+      .getBoundingClientRect();
+    const edit = root.querySelector("#editbutton").getBoundingClientRect();
+    return {
+      edit: edit,
+      inside:
+        edit.width > 0 &&
+        Math.round(edit.left) >= Math.round(group.left) &&
+        Math.round(edit.right) <= Math.round(group.right),
+    };
+  };
+  [412, 390, 360, 320].forEach((width) => {
+    it(`Edit stays on a ${width}px phone's bar with the dev tools`, async () => {
+      el.editMode = false;
+      el.developerMode = true;
+      await el.updateComplete;
+      await setViewport({ width: width, height: 800 });
+      // the switch out of edit mode slides the bar's buttons for 300ms
+      await settle(500);
+      expect(editShowing().inside).to.equal(true);
+    });
+  });
+  it("the house and Add page fit beside Edit at 412px", async () => {
+    el.editMode = false;
+    el.developerMode = true;
+    await el.updateComplete;
+    await setViewport({ width: 412, height: 800 });
+    await settle(500);
+    const root = el.shadowRoot;
+    const group = root.querySelector(".left-toolbar-buttons");
+    expect(group.scrollWidth).to.be.at.most(group.clientWidth + 1);
+  });
 });
