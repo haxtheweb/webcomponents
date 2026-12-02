@@ -457,7 +457,7 @@ export function buildPublicTools(getManifest, fetchImpl = globalThis.fetch) {
     {
       name: "remix_site",
       description:
-        "Open a copy of this site in HAX (browser.hax.cloud) in the visitor's tab to remix it. Navigation only: nothing is made until the person confirms there, and only when the site's license allows derivatives (see get_remix_options).",
+        "Open a copy of this site in Make, HAX in the browser (browser.hax.cloud), in the visitor's tab to remix it. Navigation only: nothing is made until the person confirms there, and only when the site's license allows derivatives (see get_remix_options).",
       inputSchema: { type: "object", properties: {} },
       annotations: { readOnlyHint: true },
       execute: async () => {

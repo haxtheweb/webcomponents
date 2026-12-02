@@ -826,6 +826,35 @@ describe("hax-network motion record", () => {
   });
 });
 
+describe("hax-network-bar product names", () => {
+  it("shows product names as written in every language, and translates the rest", async () => {
+    const { haxNetworkLabel } = await import("../lib/hax-network.js");
+    const t = {
+      web: "HAXTheWeb (fr)",
+      cloud: "PRAW (fr)",
+      try: "Créer maintenant",
+      learn: "Apprendre",
+    };
+    expect(haxNetworkLabel("try", t)).to.equal("Make");
+    expect(haxNetworkLabel("web", t)).to.equal("HAXTheWeb");
+    expect(haxNetworkLabel("cloud", t)).to.equal("PRAW");
+    expect(haxNetworkLabel("learn", t)).to.equal("Apprendre");
+    expect(haxNetworkLabel("lab", {})).to.equal("Lab");
+    expect(haxNetworkLabel("nope", t)).to.equal("");
+  });
+  it("never draws a translated product name in the bar", async () => {
+    const el = await fixture(html`<hax-network-bar></hax-network-bar>`);
+    await el.updateComplete;
+    el.t = { ...el.t, try: "Créer maintenant" };
+    await el.updateComplete;
+    const names = [...el.shadowRoot.querySelectorAll("nav.props a .name")].map(
+      (n) => n.textContent.trim(),
+    );
+    expect(names).to.include("Make");
+    expect(names).to.not.include("Créer maintenant");
+  });
+});
+
 describe("hax-network-bar finds its site by address", () => {
   it("names the property a host belongs to, and none for other hosts", async () => {
     const { haxNetworkPropertyAt } = await import("../lib/hax-network.js");

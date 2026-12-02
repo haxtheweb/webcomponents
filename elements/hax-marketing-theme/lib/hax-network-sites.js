@@ -8,6 +8,7 @@ import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import {
   HAX_NETWORK,
   haxNetworkGlyph,
+  haxNetworkLabel,
   HaxNetworkGlyphStyles,
 } from "@haxtheweb/hax-network-bar/lib/hax-network.js";
 
@@ -186,7 +187,7 @@ class HaxNetworkSites extends I18NMixin(DDD) {
             data-site="${id}"
             style="--prop:var(--ddd-theme-default-${p.color})"
             ><span class="mark">${haxNetworkGlyph(id)}</span
-            ><span class="name">${this.t[id]}</span
+            ><span class="name">${haxNetworkLabel(id, this.t)}</span
             ><span class="host"
               >${p.url.replace("https://", "").replace(/\/$/, "")}</span
             ><span class="purpose">${this.t[`${id}About`]}</span></a
