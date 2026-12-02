@@ -7,6 +7,7 @@ import { RichTextEditorToolbarBehaviors } from "@haxtheweb/rich-text-editor/lib/
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "./hax-text-editor-button.js";
 import { HAXStore } from "./hax-store.js";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 import { HaxContextBehaviors } from "./hax-context-behaviors.js";
 import "./hax-text-editor-paste-button.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
@@ -1621,10 +1622,14 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
     if (link) {
       link.setAttribute("href", href);
     } else {
-      globalThis.document.execCommand("createLink", false, href);
+      const made = globalThis.document.execCommand("createLink", false, href);
       const sel = this.getSelection ? this.getSelection() : null;
       const r = sel && sel.rangeCount ? sel.getRangeAt(0) : null;
-      link = r ? this._linkFromRange(r) : null;
+      link = made && r ? this._linkFromRange(r) : null;
+      // WebKit cannot put the document selection back inside shadow DOM,
+      // so the restore above leaves nothing selected and createLink does
+      // nothing; wrap the saved range in the link directly instead
+      if (!link) link = this._wrapRangeInLink(edit.range, href);
     }
     if (link) {
       // caret after the link shows its address with Edit and Remove Link
@@ -1642,6 +1647,26 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
         );
       }
     }
+  }
+  /**
+   * wraps a range in <a href> without the selection, for engines where
+   * execCommand cannot reach it (WebKit with content in shadow DOM)
+   */
+  _wrapRangeInLink(range, href) {
+    // href already passed _safeHref; this also refuses script URLs here
+    const safe = sanitizeURLValue(href, "");
+    if (!range || range.collapsed || !safe) return null;
+    const link = globalThis.document.createElement("a");
+    link.href = safe;
+    try {
+      range.surroundContents(link);
+    } catch {
+      // the range crosses element edges: move its contents into the link
+      link.appendChild(range.extractContents());
+      range.insertNode(link);
+    }
+    if (link.parentNode) link.parentNode.normalize();
+    return link;
   }
   _endLinkEdit(restore) {
     const edit = this.__linkEdit;
