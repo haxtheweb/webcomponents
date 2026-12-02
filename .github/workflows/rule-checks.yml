@@ -78,6 +78,9 @@ jobs:
       - name: No TypeScript
         if: always()
         run: node scripts/rule-checks.mjs typescript
+      - name: No per-element bundler config
+        if: always()
+        run: node scripts/rule-checks.mjs element-bundlers
       - name: Node.js latest LTS
         if: always()
         run: node scripts/rule-checks.mjs node-version

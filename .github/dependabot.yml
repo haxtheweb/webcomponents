@@ -20,9 +20,6 @@ updates:
     versioning-strategy: "increase-if-necessary"
     ignore:
       - dependency-name: "@haxtheweb/*"
-      # pinned on purpose for the ubiquity build; see package.json resolutions
-      - dependency-name: "polymer-cli"
-      - dependency-name: "polymer-build"
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
     groups:

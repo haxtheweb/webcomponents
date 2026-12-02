@@ -5,8 +5,9 @@
  * Consolidates OSS license attribution for the ubiquity-built node_modules tree
  * into a single THIRD_PARTY_LICENSES.md file that ships with the build.
  *
- * `polymer build` (the first step of the `ubiquity` npm script) copies only the
- * JS/CSS/SVG/source-map files listed in polymer.json `extraDependencies` into
+ * `hax-unbundled-build build` (the first step of the `ubiquity` npm script)
+ * copies only the files the import graph reaches and the files listed in
+ * unbundled-build.config.json `extraDependencies` into
  * build/es6/node_modules. License files and package.json metadata are NOT in
  * that list, so every permissive license's "retain the copyright notice and
  * license text" obligation (MIT s1, BSD s2, Apache-2.0 s4c) would otherwise be

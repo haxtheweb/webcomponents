@@ -49,7 +49,7 @@ const REPOSITORY = "haxtheweb/webcomponents";
 const ADVISORY_URL =
   "https://registry.npmjs.org/-/npm/v1/security/advisories/bulk";
 // files whose change can alter every compiled asset
-const TOOLCHAIN = ["polymer.json", "gulpfile.mjs"];
+const TOOLCHAIN = ["unbundled-build.config.json", "gulpfile.mjs"];
 const LIST_LIMIT = 25;
 
 const defaultRoot = path.resolve(
@@ -107,10 +107,11 @@ export function splitAssetPath(rel) {
 }
 
 /**
- * The polymer.json extraDependencies rules for @haxtheweb packages, as a
- * predicate on a path inside an element folder. Only used to notice source
- * files that are new since the build; files it matches that a build leaves out
- * are recorded as "unshipped", so a mismatch with polymer never reports noise.
+ * The unbundled-build.config.json extraDependencies rules for @haxtheweb
+ * packages, as a predicate on a path inside an element folder. Only used to
+ * notice source files that are new since the build; files it matches that a
+ * build leaves out are recorded as "unshipped", so a mismatch with the build
+ * never reports noise.
  */
 export function shippableSource(dirName, rel) {
   const base = rel.split("/").pop();
@@ -279,15 +280,21 @@ export function buildManifest({ root = defaultRoot, build } = {}) {
       src && isTracked(src) ? [built, hashFile(path.join(root, src))] : [built];
   }
 
-  // source files the shipping rules match that this build left out
+  // source files the shipping rules match that this build left out. The
+  // tracked files are grouped by element folder once, so each package looks
+  // only at its own files instead of scanning every tracked path.
+  const trackedByDir = new Map();
+  for (const f of tracked || []) {
+    const m = /^(elements\/[^/]+)\/(.+)$/.exec(f);
+    if (!m) continue;
+    if (!trackedByDir.has(m[1])) trackedByDir.set(m[1], []);
+    trackedByDir.get(m[1]).push(m[2]);
+  }
   for (const pkg of Object.values(packages)) {
     if (!pkg.source) continue;
     const dirName = pkg.source.split("/").pop();
-    const prefix = `${pkg.source}/`;
     const unshipped = [];
-    for (const f of tracked || []) {
-      if (!f.startsWith(prefix)) continue;
-      const inner = f.slice(prefix.length);
+    for (const inner of trackedByDir.get(pkg.source) || []) {
       if (!pkg.files[inner] && shippableSource(dirName, inner))
         unshipped.push(inner);
     }

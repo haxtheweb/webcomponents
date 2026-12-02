@@ -1856,8 +1856,16 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
       p.constructor !== globalThis.HTMLElement &&
       chain.length < 5
     ) {
-      const n = p.constructor.name;
-      if (n && n.length > 2 && chain.indexOf(n) === -1 && n !== "Object") {
+      // a class is named by its own static tag: class names are shortened
+      // when the release build minifies, the tag is data and survives
+      const own = Object.getOwnPropertyDescriptor(p.constructor, "tag");
+      let n = "";
+      try {
+        n = own ? (own.get ? own.get.call(p.constructor) : own.value) : "";
+      } catch {
+        n = "";
+      }
+      if (typeof n === "string" && n !== "" && chain.indexOf(n) === -1) {
         chain.push(n);
       }
       p = Object.getPrototypeOf(p);

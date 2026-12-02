@@ -257,7 +257,9 @@ describe("event-badge test", () => {
 
   describe("Color System Integration", () => {
     it("should extend SimpleColors", () => {
-      expect(element.constructor.name).to.equal("EventBadge");
+      expect(element.constructor).to.equal(
+        globalThis.customElements.get("event-badge"),
+      );
       expect(element.accentColor).to.exist;
     });
 

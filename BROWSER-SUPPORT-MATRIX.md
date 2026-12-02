@@ -1,6 +1,6 @@
 # Browser/Device Support Matrix — haxtheweb/webcomponents
 
-**Last updated:** October 2026  
+**Last updated:** November 2026  
 **Scope:** All 250+ web components in the HAX monorepo  
 **Standard:** Evergreen browser support — auto-update channels only
 
@@ -19,6 +19,15 @@ HAX components support **all evergreen browsers** with auto-update enabled. We d
 | **Safari** | Desktop (macOS) | Latest version | Full suite run outside CI (`yarn test:all:webkit`) + Manual |
 | **Safari** | Mobile (iOS/iPadOS) | Latest version | Responsive testing |
 | **Edge** | Desktop (Windows) | Latest -1 version | Covered by Chromium CI (same engine) + Manual |
+
+## Build floor
+
+Built output targets **Chrome 126, Edge 126, Firefox 128 and Safari 17.5**, and nothing older:
+
+- the release build minifies with esbuild at this target (`target` in `unbundled-build.config.json`, `@haxtheweb/unbundled-build`);
+- new elements scaffolded with `hax webcomponent` (haxtheweb/create) start with it.
+
+The floor is what the build may assume. Syntax these versions support is shipped as written; anything newer is lowered where esbuild can, and a file it cannot lower fails the build. It is not a promise to test these exact versions: the table above says what is tested. Raise both places together.
 
 ## Testing Methodology
 

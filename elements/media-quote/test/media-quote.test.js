@@ -28,7 +28,9 @@ describe("MediaQuote test", () => {
   });
 
   it("extends DDD correctly", async () => {
-    expect(element.constructor.name).to.equal("MediaQuote");
+    expect(element.constructor).to.equal(
+      globalThis.customElements.get("media-quote"),
+    );
     // I18NMixin wraps DDD, so DDD is further up the prototype chain
     expect(element).to.be.instanceOf(DDD);
   });

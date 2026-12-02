@@ -93,6 +93,10 @@ jobs:
       # in CI before, which let a broken conformance test go unnoticed
       - name: Script tests
         run: yarn test:scripts
+      # node --test suites for the build tools in tools/ (the unbundled build
+      # ubiquity runs, haxtheweb/issues#994)
+      - name: Tool tests
+        run: yarn test:tools
       - name: Stylelint check
         run: npx stylelint **/*.css
       - name: Install Playwright Chromium

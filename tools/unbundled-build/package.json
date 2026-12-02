@@ -1,0 +1,47 @@
+{
+  "name": "@haxtheweb/unbundled-build",
+  "version": "26.11.0",
+  "description": "Unbundled, in-place build of HAX web components for the magic script and CDN: every file at its own path, only import specifiers rewritten, minified with esbuild per file.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/haxtheweb/webcomponents.git",
+    "directory": "tools/unbundled-build"
+  },
+  "type": "module",
+  "bin": {
+    "hax-unbundled-build": "bin/hax-unbundled-build.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "SPEC.md"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "author": {
+    "name": "haxtheweb",
+    "url": "https://hax.psu.edu/"
+  },
+  "license": "Apache-2.0",
+  "private": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "es-module-lexer": "^1.7.0",
+    "esbuild": "^0.28.2"
+  },
+  "devDependencies": {
+    "acorn": "^8.15.0"
+  }
+}

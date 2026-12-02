@@ -51,7 +51,9 @@ describe("audio-player test", function () {
     });
 
     it("should extend VideoPlayer", () => {
-      expect(element.constructor.name).to.equal("AudioPlayer");
+      expect(element.constructor).to.equal(
+        globalThis.customElements.get("audio-player"),
+      );
       expect(element).to.be.instanceOf(
         globalThis.customElements.get("video-player") || Object,
       );

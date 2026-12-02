@@ -1,5 +1,5 @@
 import { fixture, expect, html } from "@open-wc/testing";
-import "@haxtheweb/multiple-choice/lib/QuestionElement.js";
+import { QuestionElement } from "@haxtheweb/multiple-choice/lib/QuestionElement.js";
 import "../tagging-question.js";
 import { render } from "lit";
 
@@ -33,9 +33,11 @@ describe("TaggingQuestion test", () => {
   });
 
   it("extends QuestionElement correctly", async () => {
-    expect(element.constructor.name).to.equal("TaggingQuestion");
-    expect(Object.getPrototypeOf(element.constructor).name).to.equal(
-      "QuestionElement",
+    expect(element.constructor).to.equal(
+      globalThis.customElements.get("tagging-question"),
+    );
+    expect(Object.getPrototypeOf(element.constructor)).to.equal(
+      QuestionElement,
     );
   });
 

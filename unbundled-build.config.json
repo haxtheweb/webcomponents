@@ -1,5 +1,5 @@
 {
-  "entrypoint": "dist/build.html",
+  "entrypoints": ["dist/build.html"],
   "extraDependencies": [
     "node_modules/marked/lib/marked.esm.js",
     "node_modules/modern-screenshot/dist/index.mjs",
@@ -84,27 +84,15 @@
     "!*.amd.js",
     "!*.es6.js"
   ],
-  "sources": [],
-  "builds": [
-    {
-      "name": "es6",
-      "browserCapabilities": ["es2018", "modules"],
-      "js": {
-        "minify": false,
-        "transformImportMeta": true
-      },
-      "css": {
-        "minify": false
-      },
-      "html": {
-        "minify": false
-      },
-      "bundle": false
-    }
-  ],
-  "moduleResolution": "node",
-  "npm": true,
-  "lint": {
-    "rules": ["polymer-3"]
+  "outDir": "build/es6",
+  "target": ["chrome126", "edge126", "firefox128", "safari17.5"],
+  "minify": {
+    "exclude": [
+      "node_modules/monaco-editor",
+      "node_modules/h5p-standalone",
+      "node_modules/mathjax",
+      "node_modules/@mathjax",
+      "node_modules/@haxtheweb/mermaid-diagram/lib/mermaid/mermaid.min.js"
+    ]
   }
 }

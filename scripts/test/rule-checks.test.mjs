@@ -22,6 +22,7 @@ import {
   modelCallFindings,
   registryFindings,
   blockFindings,
+  elementBundlerFindings,
 } from "../rule-checks.mjs";
 
 test("typescript: flags .ts, .tsx, .mts and .cts, allows .d.ts and .js", () => {
@@ -35,6 +36,20 @@ test("typescript: flags .ts, .tsx, .mts and .cts, allows .d.ts and .js", () => {
   ]);
   assert.equal(got.length, 4);
   assert.ok(got[0].startsWith("elements/b/b.ts:"));
+});
+
+test("element-bundlers: flags a bundler config at the top of an element only", () => {
+  const got = elementBundlerFindings([
+    "elements/a/a.js",
+    "elements/a/rollup.config.js",
+    "elements/b/vite.config.mjs",
+    "elements/c/webpack.config.cjs",
+    "elements/a/demo/custom/rollup.config.js",
+    "elements/a/web-dev-server.config.mjs",
+    "rollup.config.js",
+  ]);
+  assert.equal(got.length, 3);
+  assert.ok(got[0].startsWith("elements/a/rollup.config.js:"));
 });
 
 test("node-version: what names the LTS", () => {

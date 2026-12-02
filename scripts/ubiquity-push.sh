@@ -64,7 +64,7 @@ git commit -m "ubiquity publish"
 # run new build routine in webcomponents
 enter ~/haxtheweb/webcomponents
 # this makes a new build available
-# a release is built from scratch: no stored transform or terser results
+# a release is built from scratch: no stored minify results
 HAX_BUILD_CACHE=0 yarn run ubiquity
 # .version now holds the release version (version-match). Stop here, before
 # anything is copied into the sibling repos, unless it is past every package
