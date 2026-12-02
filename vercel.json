@@ -35,6 +35,14 @@
       "destination": "/_vendor/node_modules/@mediapipe/:path*"
     },
     {
+      "source": "/elements/haxcms-elements/demo/:route((?!.*\\.[A-Za-z0-9]+$).+)",
+      "destination": "/elements/haxcms-elements/demo/index.html"
+    },
+    {
+      "source": "/elements/app-hax/demo/:route((?!.*\\.[A-Za-z0-9]+$).+)",
+      "destination": "/elements/app-hax/demo/index.html"
+    },
+    {
       "source": "/elements/:element/demo/node_modules/:path*",
       "destination": "https://cdn.hax.cloud/cdn/build/es6/node_modules/:path*"
     },
