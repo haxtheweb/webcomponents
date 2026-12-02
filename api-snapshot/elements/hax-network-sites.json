@@ -1,0 +1,28 @@
+{
+  "tag": "hax-network-sites",
+  "package": "@haxtheweb/hax-marketing-theme",
+  "source": "elements/hax-marketing-theme/lib/hax-network-sites.js",
+  "attributes": {
+    "accent-color": "accentColor",
+    "dark": "dark",
+    "is-safari": "isSafari",
+    "sites": "sites",
+    "t": "t"
+  },
+  "slots": [],
+  "events": [],
+  "cssParts": [],
+  "cssProperties": [],
+  "hax": {
+    "schema": "elements/hax-marketing-theme/lib/hax-network-sites.haxProperties.json",
+    "gizmo": true,
+    "properties": [
+      "sites"
+    ],
+    "attributes": [],
+    "slots": [],
+    "demoTags": [
+      "hax-network-sites"
+    ]
+  }
+}

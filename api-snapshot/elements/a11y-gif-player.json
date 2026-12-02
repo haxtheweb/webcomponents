@@ -22,7 +22,8 @@
   "cssParts": [
     "caption",
     "frame",
-    "frame-header"
+    "frame-header",
+    "longdesc"
   ],
   "cssProperties": [],
   "hax": {

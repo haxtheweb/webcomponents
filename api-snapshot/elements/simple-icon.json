@@ -8,6 +8,8 @@
     "dark": "dark",
     "dir": "dir",
     "icon": "icon",
+    "motion": "motion",
+    "motion-active": "motionActive",
     "no-colorize": "noColorize",
     "src": "src"
   },

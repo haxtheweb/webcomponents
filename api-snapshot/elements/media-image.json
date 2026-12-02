@@ -23,6 +23,7 @@
     "schemaresourceid": "schemaResourceID",
     "size": "size",
     "source": "source",
+    "t": "t",
     "thumbnail": "thumbnail",
     "typeof": "typeof"
   },

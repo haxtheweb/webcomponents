@@ -1,0 +1,28 @@
+{
+  "tag": "ecosystem-growth",
+  "package": "@haxtheweb/ecosystem-growth",
+  "source": "elements/ecosystem-growth/ecosystem-growth.js",
+  "attributes": {
+    "is-safari": "isSafari",
+    "src": "src",
+    "t": "t",
+    "view": "view"
+  },
+  "slots": [],
+  "events": [],
+  "cssParts": [],
+  "cssProperties": [],
+  "hax": {
+    "schema": "elements/ecosystem-growth/lib/ecosystem-growth.haxProperties.json",
+    "gizmo": true,
+    "properties": [
+      "src",
+      "view"
+    ],
+    "attributes": [],
+    "slots": [],
+    "demoTags": [
+      "ecosystem-growth"
+    ]
+  }
+}

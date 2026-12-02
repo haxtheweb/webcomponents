@@ -12,7 +12,9 @@
   },
   "slots": [],
   "events": [],
-  "cssParts": [],
+  "cssParts": [
+    "link"
+  ],
   "cssProperties": [],
   "hax": {
     "schema": "elements/linkedin-embed/lib/linkedin-embed.haxProperties.json",
