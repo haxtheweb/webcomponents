@@ -295,4 +295,15 @@ describe("hax-tray-files", () => {
     await el.updateComplete;
     await expect(el).to.be.accessible();
   });
+
+  it("is accessible with files selected in dark mode", async () => {
+    const el = await make();
+    // the HAX UI tokens are light-dark() pairs keyed on color-scheme
+    el.style.setProperty("--hax-ui-color-scheme", "dark");
+    el.style.backgroundColor = "var(--hax-ui-surface)";
+    el.shadowRoot.querySelector(".tile").click();
+    await el.updateComplete;
+    expect(getComputedStyle(el).colorScheme).to.equal("dark");
+    await expect(el).to.be.accessible();
+  });
 });
