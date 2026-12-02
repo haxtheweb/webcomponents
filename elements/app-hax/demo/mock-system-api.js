@@ -457,6 +457,27 @@
   );
   route(
     "POST",
+    "/archived-sites/{archivedName}/download",
+    "downloadArchivedSite",
+    USER,
+    async (req) => {
+      await loadArchived();
+      if (
+        !archivedSites.some((a) => a.archivedName === req.path.archivedName)
+      ) {
+        return notFound("Site not found");
+      }
+      return [
+        200,
+        ok({
+          link: `${DEMO_DIR}downloadSite.json`,
+          name: `${req.path.archivedName}.zip`,
+        }),
+      ];
+    },
+  );
+  route(
+    "POST",
     "/sites/{siteName}/download",
     "downloadSite",
     USER,

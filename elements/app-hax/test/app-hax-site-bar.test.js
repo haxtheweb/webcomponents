@@ -498,7 +498,7 @@ describe("AppHaxSiteBars site status (haxtheweb/issues#3455)", () => {
     expect(rows[0].classList.contains("not-run")).to.be.true;
     expect(rows[0].querySelector(".ddd-indicator")).to.equal(null);
   });
-  it("marks an archived site, keeps its page check, and offers only Restore", async () => {
+  it("marks an archived site, keeps its page check, and offers only Restore and Download", async () => {
     const { fixture: fx, html: h } = await import("@open-wc/testing");
     const el = await fx(h`<app-hax-site-bar
       archived
@@ -516,8 +516,59 @@ describe("AppHaxSiteBars site status (haxtheweb/issues#3455)", () => {
         "simple-context-menu simple-toolbar-button",
       ),
     ).map((b) => b.getAttribute("label"));
-    expect(labels).to.deep.equal(["Restore"]);
+    expect(labels).to.deep.equal(["Restore", "Download"]);
     expect(el.shadowRoot.querySelector("a.imageLink")).to.equal(null);
+  });
+  it("downloads an archived site by its folder name without restoring it", async () => {
+    const prevApi = store.AppHaxAPI;
+    const calls = [];
+    store.AppHaxAPI = {
+      makeCall: async (call, data) => {
+        calls.push([call, data]);
+        return {
+          status: 200,
+          data: { link: "/x/old-1-abc.zip", name: "old-1.zip" },
+        };
+      },
+    };
+    const el = createSiteBar();
+    el.archived = true;
+    el.archivedName = "old-1";
+    const opened = [];
+    el.openDownloadLink = (link, name) => opened.push([link, name]);
+    try {
+      await el.downloadArchivedSite();
+    } finally {
+      store.AppHaxAPI = prevApi;
+    }
+    expect(calls).to.deep.equal([
+      ["downloadArchivedSite", { archivedName: "old-1" }],
+    ]);
+    expect(opened).to.deep.equal([["/x/old-1-abc.zip", "old-1.zip"]]);
+  });
+  it("opens no link when an archived download fails", async () => {
+    const prevApi = store.AppHaxAPI;
+    const prevToast = store.toast;
+    const toasts = [];
+    store.AppHaxAPI = {
+      makeCall: async () => ({
+        status: 404,
+        data: { message: "Site not found" },
+      }),
+    };
+    store.toast = (msg) => toasts.push(msg);
+    const el = createSiteBar();
+    el.archivedName = "gone";
+    const opened = [];
+    el.openDownloadLink = (link) => opened.push(link);
+    try {
+      await el.downloadArchivedSite();
+    } finally {
+      store.AppHaxAPI = prevApi;
+      store.toast = prevToast;
+    }
+    expect(opened).to.deep.equal([]);
+    expect(toasts.length).to.equal(1);
   });
   it("offers Run page check on a live site", async () => {
     const { fixture: fx, html: h } = await import("@open-wc/testing");

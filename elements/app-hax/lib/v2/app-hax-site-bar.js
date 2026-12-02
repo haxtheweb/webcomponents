@@ -82,6 +82,7 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
       restore: "Restore",
       siteRestored: "{siteName} restored",
       siteRestoreFailed: "Unable to restore {siteName}",
+      siteDownloadFailed: "Unable to download {siteName}",
     };
     this.registerLocalization({
       context: this,
@@ -556,19 +557,7 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
               response,
             );
           } else if (response && response.data && response.data.link) {
-            const link = response.data.link;
-            const name = response.data.name || "";
-            // Use an anchor element so this is treated as a real navigation
-            // and not blocked as a popup by the browser.
-            const a = globalThis.document.createElement("a");
-            a.href = link;
-            if (name) {
-              a.setAttribute("download", name);
-            }
-            a.style.display = "none";
-            globalThis.document.body.appendChild(a);
-            a.click();
-            globalThis.document.body.removeChild(a);
+            this.openDownloadLink(response.data.link, response.data.name);
           } else {
             console.error("downloadSite response missing data.link:", response);
           }
@@ -911,13 +900,21 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
                 ${
                   this.archived
                     ? html`<simple-toolbar-button
-                        icon="icons:unarchive"
-                        icon-position="left"
-                        align-horizontal="left"
-                        show-text-label
-                        label="${this.t.restore}"
-                        @click=${this.restoreSite}
-                      ></simple-toolbar-button>`
+                          icon="icons:unarchive"
+                          icon-position="left"
+                          align-horizontal="left"
+                          show-text-label
+                          label="${this.t.restore}"
+                          @click=${this.restoreSite}
+                        ></simple-toolbar-button>
+                        <simple-toolbar-button
+                          icon="file-download"
+                          icon-position="left"
+                          align-horizontal="left"
+                          show-text-label
+                          label="${this.t.download}"
+                          @click=${this.downloadArchivedSite}
+                        ></simple-toolbar-button>`
                     : html`
                         <simple-toolbar-button
                           icon="content-copy"
@@ -1074,6 +1071,56 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
     const url = new URL(this.siteUrl, globalThis.location.href);
     url.searchParams.set("admin", "reports-accessibility");
     globalThis.location.href = url.href;
+  }
+
+  /**
+   * Follow a download link with an anchor so it is treated as a real
+   * navigation and not blocked as a popup by the browser.
+   */
+  openDownloadLink(link, name) {
+    const a = globalThis.document.createElement("a");
+    a.href = link;
+    if (name) {
+      a.setAttribute("download", name);
+    }
+    a.style.display = "none";
+    globalThis.document.body.appendChild(a);
+    a.click();
+    globalThis.document.body.removeChild(a);
+  }
+
+  /** download an archived site as a zip; it stays archived */
+  async downloadArchivedSite() {
+    const name = this.title || this.archivedName;
+    const api = store.AppHaxAPI;
+    if (!this.archivedName || !api || typeof api.makeCall !== "function") {
+      return;
+    }
+    let response = null;
+    try {
+      response = await api.makeCall("downloadArchivedSite", {
+        archivedName: this.archivedName,
+      });
+    } catch (e) {
+      response = { status: 500, data: { message: String(e) } };
+    }
+    const failed =
+      !response ||
+      (typeof response.status === "number" && response.status >= 400) ||
+      !response.data ||
+      !response.data.link;
+    if (failed) {
+      store.toast(
+        haxcmsApiMessage(
+          response,
+          this.t.siteDownloadFailed.replace("{siteName}", () => name),
+        ),
+        4000,
+        { hat: "random" },
+      );
+      return;
+    }
+    this.openDownloadLink(response.data.link, response.data.name);
   }
 
   /** move an archived site back among the live ones */

@@ -68,6 +68,11 @@ const APP_HAX_SYSTEM_CALL_ALIASES = {
     method: "POST",
     pathParams: ["archivedName"],
   },
+  downloadArchivedSite: {
+    operationId: "downloadArchivedSite",
+    method: "POST",
+    pathParams: ["archivedName"],
+  },
   skeletonsList: {
     operationId: "systemSkeletonsGet",
     method: "GET",
