@@ -198,7 +198,6 @@ class HaxorSlevin extends I18NMixin(
         .article-link-bottom {
           text-decoration: none;
           opacity: 0.9;
-          -webkit-filter: saturate(30%);
           filter: saturate(30%);
           transition:
             var(--ddd-duration-normal, 0.3s) ease-in-out opacity,
@@ -206,29 +205,23 @@ class HaxorSlevin extends I18NMixin(
           cursor: pointer;
         }
         .article-link:nth-of-type(1) {
-          -webkit-filter: saturate(80%);
           filter: saturate(80%);
         }
         .article-link:nth-of-type(2n) {
-          -webkit-filter: saturate(30%);
           filter: saturate(30%);
         }
         .article-link accent-card::part(image) {
-          -webkit-filter: saturate(0%);
           filter: saturate(0%);
           transition: var(--ddd-duration-normal, 0.3s) ease-in-out all;
         }
         .article-link:nth-of-type(1) accent-card::part(image) {
-          -webkit-filter: saturate(80%);
           filter: saturate(80%);
         }
         .article-link:nth-of-type(2n) accent-card::part(image) {
-          -webkit-filter: saturate(30%);
           filter: saturate(30%);
         }
         .article-link:focus accent-card::part(image),
         .article-link:hover accent-card::part(image) {
-          -webkit-filter: saturate(200%);
           filter: saturate(200%);
         }
         .article-link-bottom:focus,
@@ -236,7 +229,6 @@ class HaxorSlevin extends I18NMixin(
         .article-link:focus,
         .article-link:hover {
           opacity: 1;
-          -webkit-filter: saturate(100%);
           filter: saturate(100%);
         }
         .article-link:hover span {

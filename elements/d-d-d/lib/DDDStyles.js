@@ -2477,11 +2477,13 @@ const DDDResetEnd = css`
 
   [data-instructional-action]::before {
     content: "";
-    display: inline-flex;
+    /* an empty box has no text baseline, and engines invent different ones
+       for an empty inline-flex box (Firefox put the heading text below the
+       icon); inline-block plus an explicit offset centers the icon on the
+       text the same way everywhere */
+    display: inline-block;
+    vertical-align: calc(var(--ddd-icon-sm) / -2);
     position: relative;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
     padding: 12px 0 0;
     margin: 8px 4px 0 0;
     z-index: 2;

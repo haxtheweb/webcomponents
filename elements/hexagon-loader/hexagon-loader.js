@@ -67,9 +67,7 @@ class HexagonLoader extends LitElement {
           width: var(--hexagon-width, 30px);
           height: var(--hexagon-height, 18px);
           color: #9fb475;
-          -webkit-transform: translate(-50%, -50%);
           transform: translate(-50%, -50%);
-          -webkit-transform-origin: 0 0;
           transform-origin: 0 0;
         }
 
@@ -98,9 +96,7 @@ class HexagonLoader extends LitElement {
           display: block;
           margin-left: calc(100% * 1.5 / 7);
           margin-top: 0%;
-          -webkit-animation: scaleIt 1.5s ease-in-out infinite both;
           animation: scaleIt 1.5s ease-in-out infinite both;
-          -webkit-animation-delay: 0s;
           animation-delay: 0s;
         }
 
@@ -108,9 +104,7 @@ class HexagonLoader extends LitElement {
           display: block;
           margin-left: calc(100% * 2.5 / 7);
           margin-top: 0%;
-          -webkit-animation: scaleIt 1.5s ease-in-out infinite both;
           animation: scaleIt 1.5s ease-in-out infinite both;
-          -webkit-animation-delay: 0.05s;
           animation-delay: 0.05s;
         }
 
@@ -118,9 +112,7 @@ class HexagonLoader extends LitElement {
           display: block;
           margin-left: calc(100% * 3.5 / 7);
           margin-top: 0%;
-          -webkit-animation: scaleIt 1.5s ease-in-out infinite both;
           animation: scaleIt 1.5s ease-in-out infinite both;
-          -webkit-animation-delay: 0.1s;
           animation-delay: 0.1s;
         }
 
@@ -128,9 +120,7 @@ class HexagonLoader extends LitElement {
           display: block;
           margin-left: calc(100% * 4.5 / 7);
           margin-top: 0%;
-          -webkit-animation: scaleIt 1.5s ease-in-out infinite both;
           animation: scaleIt 1.5s ease-in-out infinite both;
-          -webkit-animation-delay: 0.15s;
           animation-delay: 0.15s;
         }
 
@@ -138,9 +128,7 @@ class HexagonLoader extends LitElement {
           display: block;
           margin-left: calc(100% * 1 / 7);
           margin-top: calc(100% * 1 / 7);
-          -webkit-animation: scaleIt 1.5s ease-in-out infinite both;
           animation: scaleIt 1.5s ease-in-out infinite both;
-          -webkit-animation-delay: 0s;
           animation-delay: 0s;
         }
 
@@ -148,9 +136,7 @@ class HexagonLoader extends LitElement {
           display: block;
           margin-left: calc(100% * 2 / 7);
           margin-top: calc(100% * 1 / 7);
-          -webkit-animation: scaleIt 1.5s ease-in-out infinite both;
           animation: scaleIt 1.5s ease-in-out infinite both;
-          -webkit-animation-delay: 0.05s;
           animation-delay: 0.05s;
         }
 
@@ -158,9 +144,7 @@ class HexagonLoader extends LitElement {
           display: block;
           margin-left: var(--hexagon-margin-left, calc(100% * 3 / 7));
           margin-top: calc(100% * 1 / 7);
-          -webkit-animation: scaleIt 1.5s ease-in-out infinite both;
           animation: scaleIt 1.5s ease-in-out infinite both;
-          -webkit-animation-delay: 0.1s;
           animation-delay: 0.1s;
         }
 
@@ -168,9 +152,7 @@ class HexagonLoader extends LitElement {
           display: block;
           margin-left: var(--hexagon-margin-left, calc(100% * 4 / 7));
           margin-top: calc(100% * 1 / 7);
-          -webkit-animation: scaleIt 1.5s ease-in-out infinite both;
           animation: scaleIt 1.5s ease-in-out infinite both;
-          -webkit-animation-delay: 0.15s;
           animation-delay: 0.15s;
         }
 
@@ -178,9 +160,7 @@ class HexagonLoader extends LitElement {
           display: block;
           margin-left: var(--hexagon-margin-left, calc(100% * 5 / 7));
           margin-top: calc(100% * 1 / 7);
-          -webkit-animation: scaleIt 1.5s ease-in-out infinite both;
           animation: scaleIt 1.5s ease-in-out infinite both;
-          -webkit-animation-delay: 0.2s;
           animation-delay: 0.2s;
         }
 
@@ -188,9 +168,7 @@ class HexagonLoader extends LitElement {
           display: block;
           margin-left: var(--hexagon-margin-left, calc(100% * 0.5 / 7));
           margin-top: calc(100% * 2 / 7);
-          -webkit-animation: scaleIt 1.5s ease-in-out infinite both;
           animation: scaleIt 1.5s ease-in-out infinite both;
-          -webkit-animation-delay: 0s;
           animation-delay: 0s;
         }
 
@@ -198,9 +176,7 @@ class HexagonLoader extends LitElement {
           display: block;
           margin-left: var(--hexagon-margin-left, calc(100% * 1.5 / 7));
           margin-top: calc(100% * 2 / 7);
-          -webkit-animation: scaleIt 1.5s ease-in-out infinite both;
           animation: scaleIt 1.5s ease-in-out infinite both;
-          -webkit-animation-delay: 0.05s;
           animation-delay: 0.05s;
         }
 
@@ -208,9 +184,7 @@ class HexagonLoader extends LitElement {
           display: block;
           margin-left: var(--hexagon-margin-left, calc(100% * 2.5 / 7));
           margin-top: calc(100% * 2 / 7);
-          -webkit-animation: scaleIt 1.5s ease-in-out infinite both;
           animation: scaleIt 1.5s ease-in-out infinite both;
-          -webkit-animation-delay: 0.1s;
           animation-delay: 0.1s;
         }
 
@@ -218,9 +192,7 @@ class HexagonLoader extends LitElement {
           display: block;
           margin-left: var(--hexagon-margin-left, calc(100% * 3.5 / 7));
           margin-top: calc(100% * 2 / 7);
-          -webkit-animation: scaleIt 1.5s ease-in-out infinite both;
           animation: scaleIt 1.5s ease-in-out infinite both;
-          -webkit-animation-delay: 0.15s;
           animation-delay: 0.15s;
         }
 
@@ -228,9 +200,7 @@ class HexagonLoader extends LitElement {
           display: block;
           margin-left: var(--hexagon-margin-left, calc(100% * 4.5 / 7));
           margin-top: calc(100% * 2 / 7);
-          -webkit-animation: scaleIt 1.5s ease-in-out infinite both;
           animation: scaleIt 1.5s ease-in-out infinite both;
-          -webkit-animation-delay: 0.2s;
           animation-delay: 0.2s;
         }
 
@@ -238,9 +208,7 @@ class HexagonLoader extends LitElement {
           display: block;
           margin-left: var(--hexagon-margin-left, calc(100% * 5.5 / 7));
           margin-top: calc(100% * 2 / 7);
-          -webkit-animation: scaleIt 1.5s ease-in-out infinite both;
           animation: scaleIt 1.5s ease-in-out infinite both;
-          -webkit-animation-delay: 0.25s;
           animation-delay: 0.25s;
         }
 
@@ -248,9 +216,7 @@ class HexagonLoader extends LitElement {
           display: block;
           margin-left: 0%;
           margin-top: calc(100% * 3 / 7);
-          -webkit-animation: scaleIt 1.5s ease-in-out infinite both;
           animation: scaleIt 1.5s ease-in-out infinite both;
-          -webkit-animation-delay: 0s;
           animation-delay: 0s;
         }
 
@@ -258,9 +224,7 @@ class HexagonLoader extends LitElement {
           display: block;
           margin-left: var(--hexagon-margin-left, calc(100% * 1 / 7));
           margin-top: calc(100% * 3 / 7);
-          -webkit-animation: scaleIt 1.5s ease-in-out infinite both;
           animation: scaleIt 1.5s ease-in-out infinite both;
-          -webkit-animation-delay: 0.05s;
           animation-delay: 0.05s;
         }
 
@@ -268,9 +232,7 @@ class HexagonLoader extends LitElement {
           display: block;
           margin-left: var(--hexagon-margin-left, calc(100% * 2 / 7));
           margin-top: calc(100% * 3 / 7);
-          -webkit-animation: scaleIt 1.5s ease-in-out infinite both;
           animation: scaleIt 1.5s ease-in-out infinite both;
-          -webkit-animation-delay: 0.1s;
           animation-delay: 0.1s;
         }
 
@@ -278,9 +240,7 @@ class HexagonLoader extends LitElement {
           display: block;
           margin-left: var(--hexagon-margin-left, calc(100% * 3 / 7));
           margin-top: calc(100% * 3 / 7);
-          -webkit-animation: scaleIt 1.5s ease-in-out infinite both;
           animation: scaleIt 1.5s ease-in-out infinite both;
-          -webkit-animation-delay: 0.15s;
           animation-delay: 0.15s;
         }
 
@@ -288,9 +248,7 @@ class HexagonLoader extends LitElement {
           display: block;
           margin-left: var(--hexagon-margin-left, calc(100% * 4 / 7));
           margin-top: calc(100% * 3 / 7);
-          -webkit-animation: scaleIt 1.5s ease-in-out infinite both;
           animation: scaleIt 1.5s ease-in-out infinite both;
-          -webkit-animation-delay: 0.2s;
           animation-delay: 0.2s;
         }
 
@@ -298,9 +256,7 @@ class HexagonLoader extends LitElement {
           display: block;
           margin-left: var(--hexagon-margin-left, calc(100% * 5 / 7));
           margin-top: calc(100% * 3 / 7);
-          -webkit-animation: scaleIt 1.5s ease-in-out infinite both;
           animation: scaleIt 1.5s ease-in-out infinite both;
-          -webkit-animation-delay: 0.25s;
           animation-delay: 0.25s;
         }
 
@@ -308,9 +264,7 @@ class HexagonLoader extends LitElement {
           display: block;
           margin-left: var(--hexagon-margin-left, calc(100% * 6 / 7));
           margin-top: calc(100% * 3 / 7);
-          -webkit-animation: scaleIt 1.5s ease-in-out infinite both;
           animation: scaleIt 1.5s ease-in-out infinite both;
-          -webkit-animation-delay: 0.3s;
           animation-delay: 0.3s;
         }
 
@@ -318,9 +272,7 @@ class HexagonLoader extends LitElement {
           display: block;
           margin-left: var(--hexagon-margin-left, calc(100% * 0.5 / 7));
           margin-top: calc(100% * 4 / 7);
-          -webkit-animation: scaleIt 1.5s ease-in-out infinite both;
           animation: scaleIt 1.5s ease-in-out infinite both;
-          -webkit-animation-delay: 0s;
           animation-delay: 0s;
         }
 
@@ -328,9 +280,7 @@ class HexagonLoader extends LitElement {
           display: block;
           margin-left: var(--hexagon-margin-left, calc(100% * 1.5 / 7));
           margin-top: calc(100% * 4 / 7);
-          -webkit-animation: scaleIt 1.5s ease-in-out infinite both;
           animation: scaleIt 1.5s ease-in-out infinite both;
-          -webkit-animation-delay: 0.05s;
           animation-delay: 0.05s;
         }
 
@@ -338,9 +288,7 @@ class HexagonLoader extends LitElement {
           display: block;
           margin-left: var(--hexagon-margin-left, calc(100% * 2.5 / 7));
           margin-top: calc(100% * 4 / 7);
-          -webkit-animation: scaleIt 1.5s ease-in-out infinite both;
           animation: scaleIt 1.5s ease-in-out infinite both;
-          -webkit-animation-delay: 0.1s;
           animation-delay: 0.1s;
         }
 
@@ -348,9 +296,7 @@ class HexagonLoader extends LitElement {
           display: block;
           margin-left: var(--hexagon-margin-left, calc(100% * 3.5 / 7));
           margin-top: calc(100% * 4 / 7);
-          -webkit-animation: scaleIt 1.5s ease-in-out infinite both;
           animation: scaleIt 1.5s ease-in-out infinite both;
-          -webkit-animation-delay: 0.15s;
           animation-delay: 0.15s;
         }
 
@@ -358,9 +304,7 @@ class HexagonLoader extends LitElement {
           display: block;
           margin-left: var(--hexagon-margin-left, calc(100% * 4.5 / 7));
           margin-top: calc(100% * 4 / 7);
-          -webkit-animation: scaleIt 1.5s ease-in-out infinite both;
           animation: scaleIt 1.5s ease-in-out infinite both;
-          -webkit-animation-delay: 0.2s;
           animation-delay: 0.2s;
         }
 
@@ -368,9 +312,7 @@ class HexagonLoader extends LitElement {
           display: block;
           margin-left: var(--hexagon-margin-left, calc(100% * 5.5 / 7));
           margin-top: calc(100% * 4 / 7);
-          -webkit-animation: scaleIt 1.5s ease-in-out infinite both;
           animation: scaleIt 1.5s ease-in-out infinite both;
-          -webkit-animation-delay: 0.25s;
           animation-delay: 0.25s;
         }
 
@@ -378,9 +320,7 @@ class HexagonLoader extends LitElement {
           display: block;
           margin-left: var(--hexagon-margin-left, calc(100% * 1 / 7));
           margin-top: calc(100% * 5 / 7);
-          -webkit-animation: scaleIt 1.5s ease-in-out infinite both;
           animation: scaleIt 1.5s ease-in-out infinite both;
-          -webkit-animation-delay: 0s;
           animation-delay: 0s;
         }
 
@@ -388,9 +328,7 @@ class HexagonLoader extends LitElement {
           display: block;
           margin-left: var(--hexagon-margin-left, calc(100% * 2 / 7));
           margin-top: calc(100% * 5 / 7);
-          -webkit-animation: scaleIt 1.5s ease-in-out infinite both;
           animation: scaleIt 1.5s ease-in-out infinite both;
-          -webkit-animation-delay: 0.05s;
           animation-delay: 0.05s;
         }
 
@@ -398,9 +336,7 @@ class HexagonLoader extends LitElement {
           display: block;
           margin-left: var(--hexagon-margin-left, calc(100% * 3 / 7));
           margin-top: calc(100% * 5 / 7);
-          -webkit-animation: scaleIt 1.5s ease-in-out infinite both;
           animation: scaleIt 1.5s ease-in-out infinite both;
-          -webkit-animation-delay: 0.1s;
           animation-delay: 0.1s;
         }
 
@@ -408,9 +344,7 @@ class HexagonLoader extends LitElement {
           display: block;
           margin-left: var(--hexagon-margin-left, calc(100% * 4 / 7));
           margin-top: calc(100% * 5 / 7);
-          -webkit-animation: scaleIt 1.5s ease-in-out infinite both;
           animation: scaleIt 1.5s ease-in-out infinite both;
-          -webkit-animation-delay: 0.15s;
           animation-delay: 0.15s;
         }
 
@@ -418,9 +352,7 @@ class HexagonLoader extends LitElement {
           display: block;
           margin-left: var(--hexagon-margin-left, calc(100% * 5 / 7));
           margin-top: calc(100% * 5 / 7);
-          -webkit-animation: scaleIt 1.5s ease-in-out infinite both;
           animation: scaleIt 1.5s ease-in-out infinite both;
-          -webkit-animation-delay: 0.2s;
           animation-delay: 0.2s;
         }
 
@@ -428,9 +360,7 @@ class HexagonLoader extends LitElement {
           display: block;
           margin-left: var(--hexagon-margin-left, calc(100% * 1.5 / 7));
           margin-top: calc(100% * 6 / 7);
-          -webkit-animation: scaleIt 1.5s ease-in-out infinite both;
           animation: scaleIt 1.5s ease-in-out infinite both;
-          -webkit-animation-delay: 0s;
           animation-delay: 0s;
         }
 
@@ -438,9 +368,7 @@ class HexagonLoader extends LitElement {
           display: block;
           margin-left: var(--hexagon-margin-left, calc(100% * 2.5 / 7));
           margin-top: calc(100% * 6 / 7);
-          -webkit-animation: scaleIt 1.5s ease-in-out infinite both;
           animation: scaleIt 1.5s ease-in-out infinite both;
-          -webkit-animation-delay: 0.05s;
           animation-delay: 0.05s;
         }
 
@@ -448,9 +376,7 @@ class HexagonLoader extends LitElement {
           display: block;
           margin-left: var(--hexagon-margin-left, calc(100% * 3.5 / 7));
           margin-top: calc(100% * 6 / 7);
-          -webkit-animation: scaleIt 1.5s ease-in-out infinite both;
           animation: scaleIt 1.5s ease-in-out infinite both;
-          -webkit-animation-delay: 0.1s;
           animation-delay: 0.1s;
         }
 
@@ -458,9 +384,7 @@ class HexagonLoader extends LitElement {
           display: block;
           margin-left: var(--hexagon-margin-left, calc(100% * 4.5 / 7));
           margin-top: calc(100% * 6 / 7);
-          -webkit-animation: scaleIt 1.5s ease-in-out infinite both;
           animation: scaleIt 1.5s ease-in-out infinite both;
-          -webkit-animation-delay: 0.15s;
           animation-delay: 0.15s;
         }
 
@@ -488,12 +412,10 @@ class HexagonLoader extends LitElement {
         @-webkit-keyframes scaleIt {
           25%,
           100% {
-            -webkit-transform: scale(1) translate(-50%, -50%);
             transform: scale(1) translate(-50%, -50%);
           }
 
           50% {
-            -webkit-transform: scale(0) translate(-50%, -50%);
             transform: scale(0) translate(-50%, -50%);
           }
         }
@@ -501,12 +423,10 @@ class HexagonLoader extends LitElement {
         @keyframes scaleIt {
           25%,
           100% {
-            -webkit-transform: scale(1) translate(-50%, -50%);
             transform: scale(1) translate(-50%, -50%);
           }
 
           50% {
-            -webkit-transform: scale(0) translate(-50%, -50%);
             transform: scale(0) translate(-50%, -50%);
           }
         }
@@ -658,8 +578,11 @@ class HexagonLoader extends LitElement {
    * Color changed
    */
   _colorChanged(newValue, _oldValue) {
-    if (newValue && globalThis.ShadyCSS) {
-      globalThis.ShadyCSS.styleSubtree(this, { "--hexagon-color": newValue });
+    // the hexagons read --hexagon-color, which inherits through their shadow roots
+    if (newValue) {
+      this.style.setProperty("--hexagon-color", newValue);
+    } else {
+      this.style.removeProperty("--hexagon-color");
     }
   }
 }

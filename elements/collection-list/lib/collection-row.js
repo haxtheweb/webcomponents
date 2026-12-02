@@ -108,7 +108,6 @@ class CollectionRow extends DDD {
           outline-offset: var(--ddd-spacing-1);
         }
         :host([saturate]) .image-wrap {
-          -webkit-filter: saturate(30%);
           filter: saturate(30%);
         }
 

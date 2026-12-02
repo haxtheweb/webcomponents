@@ -120,7 +120,6 @@ class CollectionItem extends DDD {
             var(--ddd-duration-normal, 0.3s) ease-in-out filter;
         }
         :host([saturate]) a.link {
-          -webkit-filter: saturate(30%);
           filter: saturate(30%);
         }
         a.link:focus-within,

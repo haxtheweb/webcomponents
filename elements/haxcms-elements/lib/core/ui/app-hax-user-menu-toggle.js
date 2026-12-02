@@ -176,7 +176,6 @@ export class AppHaxUserMenuToggle extends DDDSuper(LitElement) {
             var(--ddd-theme-default-coalyGray, #222),
             var(--ddd-theme-default-white, #fff)
           );
-          -webkit-appearance: none;
           appearance: none;
           min-height: var(--top-bar-height, 64px);
           font-family: var(--ddd-font-primary, sans-serif);

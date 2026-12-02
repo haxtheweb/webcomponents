@@ -104,7 +104,6 @@ class RetroCard extends SimpleColors {
         }
 
         .img {
-          -webkit-filter: grayscale(1);
           filter: grayscale(1);
           mix-blend-mode: screen;
           border: 0;

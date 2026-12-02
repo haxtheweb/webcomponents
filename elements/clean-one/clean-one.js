@@ -259,8 +259,6 @@ class CleanOne extends LTIResizingMixin(
         }
 
         * {
-          -webkit-box-sizing: border-box;
-          -moz-box-sizing: border-box;
           box-sizing: border-box;
           -webkit-overflow-scrolling: touch;
           -webkit-tap-highlight-color: transparent;
@@ -327,7 +325,6 @@ class CleanOne extends LTIResizingMixin(
         }
         .main-content ::slotted(*) {
           box-sizing: border-box;
-          -webkit-box-sizing: border-box;
           font-size: inherit;
         }
         @media (prefers-reduced-motion: reduce) {

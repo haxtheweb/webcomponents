@@ -82,9 +82,6 @@ class TypeWriter extends IntersectionObserverMixin(LitElement) {
 
         :host([typing]) #cursor {
           display: inline;
-          -webkit-animation: flickerAnimation 1s infinite;
-          -moz-animation: flickerAnimation 1s infinite;
-          -o-animation: flickerAnimation 1s infinite;
           animation: flickerAnimation 1s infinite;
         }
 

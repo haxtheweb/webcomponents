@@ -942,11 +942,6 @@ class SimpleModal extends I18NMixin(LitElement) {
       wd.$previousActiveElement = this.invokedBy;
     }
     this.opened = false;
-    if (globalThis.ShadyCSS && !globalThis.ShadyCSS.nativeShadow) {
-      this.shadowRoot
-        .querySelector("web-dialog")
-        .shadowRoot.querySelector("#backdrop").style.position = "relative";
-    }
   }
   open() {
     this.opened = true;
@@ -961,23 +956,6 @@ class SimpleModal extends I18NMixin(LitElement) {
         capture: true,
         passive: true,
       });
-    }
-    if (globalThis.ShadyCSS && !globalThis.ShadyCSS.nativeShadow) {
-      this.shadowRoot
-        .querySelector("web-dialog")
-        .shadowRoot.querySelector("#backdrop").style.position = "fixed";
-      this.shadowRoot
-        .querySelector("web-dialog")
-        .shadowRoot.querySelector("#backdrop").style.top = 0;
-      this.shadowRoot
-        .querySelector("web-dialog")
-        .shadowRoot.querySelector("#backdrop").style.bottom = 0;
-      this.shadowRoot
-        .querySelector("web-dialog")
-        .shadowRoot.querySelector("#backdrop").style.left = 0;
-      this.shadowRoot
-        .querySelector("web-dialog")
-        .shadowRoot.querySelector("#backdrop").style.right = 0;
     }
   }
   // Observer opened for changes

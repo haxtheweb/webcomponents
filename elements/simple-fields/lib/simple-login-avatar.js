@@ -23,11 +23,6 @@ class SimpleLoginAvatar extends HTMLElement {
       this.render();
     }
   }
-  connectedCallback() {
-    if (globalThis.ShadyCSS) {
-      globalThis.ShadyCSS.styleElement(this);
-    }
-  }
   _copyAttribute(name, to) {
     const recipients = this.shadowRoot.querySelectorAll(to);
     const value = this.getAttribute(name);
@@ -41,9 +36,6 @@ class SimpleLoginAvatar extends HTMLElement {
     this.shadowRoot.innerHTML = null;
     // eslint-disable-next-line haxtheweb-html/unsanitized-html-sink -- this element's own static template (fixed markup and shipped translations, no author data)
     this.template.innerHTML = this.html;
-    if (globalThis.ShadyCSS) {
-      globalThis.ShadyCSS.prepareTemplate(this.template, this.tag);
-    }
     this.shadowRoot.appendChild(this.template.content.cloneNode(true));
   }
   get html() {

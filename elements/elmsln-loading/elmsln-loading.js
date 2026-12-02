@@ -41,14 +41,11 @@ class ElmslnLoading extends I18NMixin(SimpleColors) {
         }
         @keyframes spin {
           100% {
-            -webkit-transform: rotate(60deg);
             transform: rotate(60deg);
           }
         }
         :host simple-icon {
           display: block;
-          -webkit-animation: spin 1.25s ease-out infinite;
-          -moz-animation: spin 1.25s ease-out infinite;
           animation: spin 1.25s ease-out infinite;
         }
         :host([size="tiny"]) simple-icon {
@@ -56,35 +53,26 @@ class ElmslnLoading extends I18NMixin(SimpleColors) {
           --simple-icon-height: 16px;
           -webkit-animation: spin var(--ddd-duration-slow, 0.6s) ease-out
             infinite;
-          -moz-animation: spin 0.6s ease-out infinite;
           animation: spin var(--ddd-duration-slow, 0.6s) ease-out infinite;
         }
         :host([size="small"]) simple-icon {
           --simple-icon-width: 32px;
           --simple-icon-height: 32px;
-          -webkit-animation: spin 1s ease-out infinite;
-          -moz-animation: spin 1s ease-out infinite;
           animation: spin 1s ease-out infinite;
         }
         :host([size="medium"]) simple-icon {
           --simple-icon-width: 64px;
           --simple-icon-height: 64px;
-          -webkit-animation: spin 1.25s ease-out infinite;
-          -moz-animation: spin 1.25s ease-out infinite;
           animation: spin 1.25s ease-out infinite;
         }
         :host([size="large"]) simple-icon {
           --simple-icon-width: 80px;
           --simple-icon-height: 80px;
-          -webkit-animation: spin 1.25s ease-out infinite;
-          -moz-animation: spin 1.25s ease-out infinite;
           animation: spin 1.25s ease-out infinite;
         }
         :host([size="epic"]) simple-icon {
           --simple-icon-width: 400px;
           --simple-icon-height: 400px;
-          -webkit-animation: spin 2s ease-out infinite;
-          -moz-animation: spin 2s ease-out infinite;
           animation: spin 2s ease-out infinite;
         }
 

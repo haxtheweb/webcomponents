@@ -44,16 +44,12 @@ class ResponsiveGridRow extends LitElement {
           width: 100%;
           margin-right: auto;
           margin-left: auto;
-          -webkit-box-sizing: border-box;
-          -moz-box-sizing: border-box;
           box-sizing: border-box;
         }
         :host:before,
         :host:after {
           content: " ";
           display: table;
-          -webkit-box-sizing: border-box;
-          -moz-box-sizing: border-box;
           box-sizing: border-box;
         }
         #row-inner {
@@ -70,8 +66,6 @@ class ResponsiveGridRow extends LitElement {
         }
         :host #row-inner:before,
         :host #row-inner:after {
-          -webkit-box-sizing: border-box;
-          -moz-box-sizing: border-box;
           box-sizing: border-box;
         }
         #row-inner[screen="xs"] ::slotted(responsive-grid-clear[xs]),
