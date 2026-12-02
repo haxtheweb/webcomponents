@@ -84,6 +84,7 @@ class JourneyTheme extends HAXCMSLitElementTheme {
       pageOfTotal: "Page {current} of {total}",
       siteGenerated: "Site generated: {date}",
       licenseGraphic: "{license} graphic",
+      addBanner: "Add a banner",
     };
     // no I18NMixin in this class chain, so register with the store directly
     I18NManagerStore.registerLocalization({
@@ -283,7 +284,17 @@ class JourneyTheme extends HAXCMSLitElementTheme {
     const banner = this._bannerSaved;
     const image = this._bannerImage;
     if (!image) {
-      return ``;
+      // no banner yet: someone who can set one gets a band to set it from
+      return this._editsInPlace
+        ? html`<div class="site-banner empty" part="banner">
+            <haxcms-in-place address="site:image" .value="${""}" .alt="${""}"
+              ><span class="banner-add"
+                ><simple-icon-lite icon="image:add-a-photo"></simple-icon-lite
+                ><span>${this.t.addBanner}</span></span
+              ></haxcms-in-place
+            >
+          </div>`
+        : ``;
     }
     const img = html`<img
       src="${image}"
@@ -963,6 +974,29 @@ class JourneyTheme extends HAXCMSLitElementTheme {
           display: block;
           height: 100%;
         }
+        /* no banner yet: a slim band, for editors only, that says one can
+           be added; its pencil opens the same banner panel */
+        .site-banner.empty {
+          height: auto;
+          overflow: visible;
+          padding: var(--ddd-spacing-2);
+          color: var(--journey-on-palette-1);
+          background-color: var(--ddd-palette-1);
+          box-sizing: border-box;
+        }
+        .banner-add {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: var(--ddd-spacing-2);
+          min-height: var(--ddd-spacing-12);
+          font-family: var(--ddd-font-navigation);
+          font-size: var(--ddd-font-size-xs);
+          font-weight: var(--ddd-font-weight-bold);
+          border: var(--ddd-border-sm);
+          border-style: dashed;
+          border-radius: var(--ddd-radius-sm);
+        }
         /* the home page's own body, above the timeline */
         article.home {
           /* above the fixed center line, in and out of edit mode */
@@ -1086,7 +1120,8 @@ class JourneyTheme extends HAXCMSLitElementTheme {
           /* the stop's icon is not drawn on a phone: hide its link with it,
              or an empty, nameless link stays in the page (the card's Read
              more link goes to the same page) */
-          .articles a.article-link-icon {
+          .articles a.article-link-icon,
+          .articles article > haxcms-in-place {
             display: none;
           }
           .article-wrap simple-cta {

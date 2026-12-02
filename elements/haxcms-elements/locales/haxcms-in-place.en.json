@@ -5,6 +5,7 @@
   "pageDescription": "Page description",
   "editField": "Edit {field}",
   "editingHint": "Enter saves, Escape cancels",
+  "addField": "Add {field}",
   "saving": "Saving",
   "required": "Enter a {field}.",
   "notSaved": "Not saved. Enter tries again.",

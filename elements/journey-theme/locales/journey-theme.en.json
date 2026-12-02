@@ -7,5 +7,6 @@
   "siteSections": "Site sections",
   "pageOfTotal": "Page {current} of {total}",
   "siteGenerated": "Site generated: {date}",
-  "licenseGraphic": "{license} graphic"
+  "licenseGraphic": "{license} graphic",
+  "addBanner": "Add a banner"
 }

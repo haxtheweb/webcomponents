@@ -80,7 +80,14 @@ describe("haxcms-in-place", () => {
     await waitUntil(() => el.available);
     const chip = el.shadowRoot.querySelector(".chip");
     expect(chip.getAttribute("aria-label")).to.equal("Edit site title");
-    expect(chip.textContent.trim()).to.equal("Site title");
+    // the page actions pencil, with its name drawn beside it
+    expect(
+      chip.querySelector("simple-icon-lite").getAttribute("icon"),
+    ).to.equal("icons:create");
+    expect(chip.querySelector(".tip").textContent.trim()).to.equal(
+      "Site title",
+    );
+    expect(getComputedStyle(chip).borderRadius).to.equal("50%");
     store.editMode = true;
     await waitUntil(() => !el.available);
     store.editMode = false;
@@ -111,6 +118,15 @@ describe("haxcms-in-place", () => {
     await waitUntil(() => el.open);
     const input = el.shadowRoot.querySelector(".edit");
     expect(input.getAttribute("contenteditable")).to.equal("plaintext-only");
+    // its Save / Cancel sit in the top layer, where no theme can clip them
+    await waitUntil(() =>
+      el.shadowRoot.querySelector(".panel").matches(":popover-open"),
+    );
+    const panel = el.shadowRoot.querySelector(".panel").getBoundingClientRect();
+    expect(panel.left >= 8).to.equal(true);
+    expect(panel.right <= document.documentElement.clientWidth - 8).to.equal(
+      true,
+    );
     expect(input.textContent).to.equal("Old");
     expect(el.shadowRoot.querySelector(".value").hidden).to.equal(true);
     input.textContent = "Changed";
@@ -219,14 +235,15 @@ describe("haxcms-in-place", () => {
     expect(seen).to.deep.equal([]);
   });
 
-  it("marks an empty text value and names it faintly", async () => {
+  it("says what an empty value takes, so it can be found", async () => {
     login();
     const el = await text("site:description", "");
     await waitUntil(() => el.available);
     expect(el.empty).to.equal(true);
-    expect(el.shadowRoot.querySelector(".ghost").textContent).to.equal(
-      "Site description",
-    );
+    const ghost = el.shadowRoot.querySelector(".ghost");
+    expect(ghost.textContent.trim()).to.equal("Add site description");
+    // shown at rest, not only while pointed at
+    expect(getComputedStyle(ghost).opacity).to.equal("1");
     el.querySelector("[data-in-place-text]").textContent = "Now set";
     await waitUntil(() => !el.empty);
   });
@@ -243,9 +260,9 @@ describe("haxcms-in-place", () => {
     );
     const field = el.querySelector("haxcms-in-place");
     await waitUntil(() => field.available);
-    expect(field.shadowRoot.querySelector(".chip").textContent.trim()).to.equal(
-      "Page icon",
-    );
+    expect(
+      field.shadowRoot.querySelector(".chip .tip").textContent.trim(),
+    ).to.equal("Page icon");
     field.shadowRoot.querySelector(".chip").click();
     await waitUntil(() => field.shadowRoot.querySelector("simple-icon-select"));
     // the drawn value stays while picking

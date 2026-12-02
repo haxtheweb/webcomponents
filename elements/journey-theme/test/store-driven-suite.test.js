@@ -331,6 +331,31 @@ describe("journey-theme store-driven rendering", () => {
     delete store.manifest.metadata.theme;
   });
 
+  it("offers an editor a band to add a banner when there is none", async () => {
+    store.location = { route: { name: "home" } };
+    delete store.manifest.metadata.theme;
+    const element = await fixture(html`<journey-theme></journey-theme>`);
+    const root = element.shadowRoot;
+    await element.updateComplete;
+    // a visitor sees nothing where a banner would be
+    expect(root.querySelector(".site-banner")).to.equal(null);
+    element.isLoggedIn = true;
+    await waitUntil(() => root.querySelector(".site-banner.empty"));
+    const field = root.querySelector(".site-banner.empty haxcms-in-place");
+    expect(field.getAttribute("address")).to.equal("site:image");
+    expect(field.value).to.equal("");
+    expect(field.textContent.trim()).to.equal("Add a banner");
+    // the hero is not treated as sitting under a banner
+    expect(
+      root.querySelector("header").classList.contains("has-banner"),
+    ).to.equal(false);
+    // edit mode hands editing to HAX: the band goes
+    element.editMode = true;
+    await waitUntil(() => !root.querySelector(".site-banner"));
+    element.editMode = false;
+    element.isLoggedIn = false;
+  });
+
   it("draws the site banner across the top as an in-place field", async () => {
     store.location = { route: { name: "home" } };
     store.manifest.metadata.theme = {

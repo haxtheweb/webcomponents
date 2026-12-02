@@ -38,9 +38,11 @@ const TYPE_PROPS = [
  *   </haxcms-in-place>
  *
  * Every value looks and works the same way:
- * - at rest nothing is added to the page
+ * - at rest nothing is added to the page, except that an empty value says
+ *   what it takes ("Add site description")
  * - pointing at the value (or tabbing to it) outlines it and shows one
- *   small control naming it, with a pencil ("Site title")
+ *   control on its top end corner: the page actions pencil, named beside
+ *   it ("Site title"); on a touch screen the pencil stays shown
  * - the control opens the value for typing where it is, in its own type;
  *   Enter saves, Escape puts it back
  * - the save is one single-field operation; the field says Saving while it
@@ -73,10 +75,7 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
       available: { type: Boolean, reflect: true },
       open: { type: Boolean, reflect: true },
       below: { type: Boolean, reflect: true },
-      end: { type: Boolean, reflect: true },
       inside: { type: Boolean, reflect: true },
-      // a value too small to put the name over (an icon in a clipped strip)
-      small: { type: Boolean, reflect: true },
       // the drawn text value is empty: it keeps a spot to point at
       empty: { type: Boolean, reflect: true },
       _status: { type: String, attribute: false },
@@ -96,9 +95,7 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
     this.available = false;
     this.open = false;
     this.below = false;
-    this.end = false;
     this.inside = false;
-    this.small = false;
     this._status = "";
     this._error = false;
     this._saving = false;
@@ -112,6 +109,7 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
       ...IN_PLACE_FIELD_LABELS,
       editField: "Edit {field}",
       editingHint: "Enter saves, Escape cancels",
+      addField: "Add {field}",
       saving: "Saving",
       required: "Enter a {field}.",
       notSaved: "Not saved. Enter tries again.",
@@ -127,6 +125,7 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
           .href + "/../",
     });
     this.__disposer = [];
+    this._placePanel = this._placePanel.bind(this);
   }
 
   connectedCallback() {
@@ -142,6 +141,8 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
     // place the control before it shows
     this.addEventListener("pointerenter", this._place);
     this.addEventListener("focusin", this._place);
+    this._placeAtRest = this._placeAtRest.bind(this);
+    globalThis.addEventListener("resize", this._placeAtRest);
     this.__disposer.push(
       autorun(() => {
         this._loggedIn = !!toJS(store.isLoggedIn) && !toJS(store.previewMode);
@@ -169,6 +170,8 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
     }
     this.removeEventListener("pointerenter", this._place);
     this.removeEventListener("focusin", this._place);
+    globalThis.removeEventListener("resize", this._placeAtRest);
+    this._stopPlacing();
     this.__disposer.forEach((d) => d());
     this.__disposer = [];
     super.disconnectedCallback();
@@ -182,9 +185,9 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
   }
 
   /**
-   * The control sits on the value's top edge unless something fixed or
-   * sticky that is not around the value (the editor's top bar, a theme's
-   * pinned header) covers that spot; then it sits under the value.
+   * The control sits on the value's top end corner, like the page actions
+   * pencil, unless that corner is clipped by the theme or covered by a
+   * fixed or sticky bar; then it sits just inside the corner.
    */
   _place() {
     if (!this.available || this.open) {
@@ -195,32 +198,110 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
 
   _placeNow() {
     const box = this.getBoundingClientRect();
-    // near the right edge the control and its panel line up with the
-    // value's end instead, so they stay on screen
-    this.end = box.left + 360 > globalThis.innerWidth;
-    const x = this.end ? box.right - 8 : box.left + 8;
-    // above the value, else under it, else inside its own box (a theme
-    // that clips the area around the value, or pins a bar over it)
-    if (this._spotOpen(x, box.top - 18)) {
-      this.below = false;
-      this.inside = false;
-    } else if (this._spotOpen(x, box.bottom + 18)) {
-      this.below = true;
-      this.inside = false;
-    } else {
-      this.below = false;
-      this.inside = true;
+    const rtl = globalThis.getComputedStyle(this).direction === "rtl";
+    // the pencil's far edge, past the value's corner
+    const x = rtl ? box.left - 26 : box.right + 26;
+    // on a touch screen the pencil is always shown, so only what does not
+    // change with scrolling counts (a bar pinned over it scrolls away)
+    this.inside = !this._spotOpen(x, box.top - 14, this._touch);
+  }
+
+  /** a touch screen shows the pencil without pointing: place it up front */
+  _placeAtRest() {
+    if (this._touch && this.available && !this.open) {
+      this._placeNow();
     }
-    this.small = this.inside && box.width < 120;
+  }
+
+  /**
+   * Once a panel is drawn it goes to the top layer (the Popover API), so no
+   * theme can clip it or stack over it (a drawer, a scrolling strip): it is
+   * placed at the value's end, above it or under it, and kept on screen.
+   * Without the Popover API it stays beside the value and is nudged on
+   * screen instead.
+   */
+  async _fitPanel() {
+    await this.updateComplete;
+    const panel = this.shadowRoot.querySelector(".panel");
+    if (!panel) {
+      return;
+    }
+    if (typeof panel.showPopover === "function") {
+      if (!panel.matches(":popover-open")) {
+        panel.showPopover();
+        globalThis.addEventListener("scroll", this._placePanel, true);
+        globalThis.addEventListener("resize", this._placePanel);
+      }
+      this._placePanel();
+      return;
+    }
+    panel.style.transform = "";
+    let r = panel.getBoundingClientRect();
+    if (!this.below && r.top < 8) {
+      this.below = true;
+      await this.updateComplete;
+      r = panel.getBoundingClientRect();
+    }
+    const width = globalThis.document.documentElement.clientWidth;
+    let shift = 0;
+    if (r.right > width - 8) {
+      shift = width - 8 - r.right;
+    }
+    if (r.left + shift < 8) {
+      shift = 8 - r.left;
+    }
+    if (shift) {
+      panel.style.transform = `translateX(${Math.round(shift)}px)`;
+    }
+    if (r.bottom > globalThis.innerHeight - 8 || r.top < 0) {
+      panel.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+  }
+
+  /** place the open panel (in the top layer) against the value */
+  _placePanel() {
+    const panel = this.shadowRoot && this.shadowRoot.querySelector(".panel");
+    if (!panel || !panel.matches(":popover-open")) {
+      return;
+    }
+    const input = this._kind === "text" ? this._input : null;
+    const box = (input || this).getBoundingClientRect();
+    const p = panel.getBoundingClientRect();
+    const width = globalThis.document.documentElement.clientWidth;
+    const height = globalThis.innerHeight;
+    const rtl = globalThis.getComputedStyle(this).direction === "rtl";
+    let left = rtl ? box.left : box.right - p.width;
+    left = Math.max(8, Math.min(left, width - 8 - p.width));
+    const gap = 8;
+    let top = box.top - p.height - gap;
+    if (top < 8) {
+      top = box.bottom + gap;
+    }
+    if (top + p.height > height - 8) {
+      if (!this.__scrolledFor) {
+        // no room either way (a picker low on a phone): bring the value
+        // up once, then place again from the scroll
+        this.__scrolledFor = true;
+        this.scrollIntoView({ block: "start" });
+        return;
+      }
+      top = Math.max(8, height - 8 - p.height);
+    }
+    panel.style.left = `${Math.round(left)}px`;
+    panel.style.top = `${Math.round(top)}px`;
   }
 
   /**
    * Whether a point would show this element's control: on screen, inside
    * every box that clips this element, and not under anything fixed or
-   * sticky that is not around the value.
+   * sticky that is not around the value. At rest only the screen's width
+   * and clipping boxes count, not where the page is scrolled to.
    */
-  _spotOpen(x, y) {
-    if (y < 0 || y > globalThis.innerHeight || x < 0) {
+  _spotOpen(x, y, atRest = false) {
+    if (x < 0 || x > globalThis.document.documentElement.clientWidth) {
+      return false;
+    }
+    if (!atRest && (y < 0 || y > globalThis.innerHeight)) {
       return false;
     }
     // clipped by an ancestor (overflow other than visible)?
@@ -239,6 +320,9 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
           }
         }
       }
+    }
+    if (atRest) {
+      return true;
     }
     // covered by a fixed or sticky layer (look inside shadow roots: a top
     // bar draws its fixed bar there)?
@@ -298,6 +382,13 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
     return this.querySelector("[data-in-place-text]") || this.firstElementChild;
   }
 
+  get _touch() {
+    return (
+      typeof globalThis.matchMedia === "function" &&
+      globalThis.matchMedia("(pointer: coarse)").matches
+    );
+  }
+
   get _input() {
     return this.shadowRoot ? this.shadowRoot.querySelector(".edit") : null;
   }
@@ -325,7 +416,8 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
           (p) => `${p}:${cs.getPropertyValue(p)}`,
         ).join(";");
       }
-      this._status = this.t.editingHint;
+      // a touch screen has no Escape key to name
+      this._status = this._touch ? "" : this.t.editingHint;
     } else {
       // icon and image: the drawn value stays; the pick happens in the panel
       this._original = this.value || "";
@@ -334,7 +426,7 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
       this._status = "";
     }
     this._draft = this._original;
-    this._placeNow();
+    this.below = false;
     this._error = false;
     this._saving = false;
     const ready =
@@ -355,6 +447,7 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
         return this.updateComplete;
       })
       .then(() => {
+        this._fitPanel();
         if (kind !== "text") {
           const first = this.shadowRoot.querySelector("[data-first]");
           if (first) {
@@ -387,7 +480,14 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
     );
   }
 
+  _stopPlacing() {
+    globalThis.removeEventListener("scroll", this._placePanel, true);
+    globalThis.removeEventListener("resize", this._placePanel);
+    this.__scrolledFor = false;
+  }
+
   _close(refocus = true) {
+    this._stopPlacing();
     const wasPicking = this.open && this._kind !== "text";
     this.open = false;
     this._saving = false;
@@ -542,7 +642,7 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
   _renderOpen(label) {
     const kind = this._kind;
     const status = html`<span
-      class="status ${this._error ? "error" : ""}"
+      class="status ${this._error ? "error" : ""} ${this._status ? "" : "none"}"
       role="status"
       >${this._status}</span
     >`;
@@ -550,6 +650,7 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
       return html`<span
         class="panel wide"
         part="panel"
+        popover="manual"
         role="group"
         aria-label="${label}"
         @keydown="${this._keydown}"
@@ -568,6 +669,7 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
       return html`<span
         class="panel wide"
         part="panel"
+        popover="manual"
         role="group"
         aria-label="${label}"
         @keydown="${this._keydown}"
@@ -606,9 +708,18 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
         style="${this._typeStyle}"
         @keydown="${this._keydown}"
       ></span
-      ><span class="panel" part="panel"
+      ><span class="panel" part="panel" popover="manual"
         >${status}${this._renderActions(false)}</span
       >`;
+  }
+
+  updated(changed) {
+    if (changed.has("available") && this.available) {
+      globalThis.requestAnimationFrame(() => this._placeAtRest());
+    }
+    if (this.open && (changed.has("_status") || changed.has("_error"))) {
+      this._fitPanel();
+    }
   }
 
   render() {
@@ -622,7 +733,11 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
     return html`<span class="value" ?hidden="${hideValue}"
         ><slot></slot>${
           this.empty && !this.open
-            ? html`<span class="ghost" aria-hidden="true">${label}</span>`
+            ? html`<span class="ghost" aria-hidden="true"
+                >${this.t.addField.replace("{field}", () =>
+                  label.toLowerCase(),
+                )}</span
+              >`
             : ``
         }</span
       >${
@@ -637,16 +752,8 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
               )}"
               @click="${this._start}"
             >
-              <simple-icon-lite
-                icon="${
-                  this._kind === "icon"
-                    ? "image:style"
-                    : this._kind === "image"
-                      ? "image:image"
-                      : "editor:mode-edit"
-                }"
-              ></simple-icon-lite
-              ><span class="chip-label">${label}</span>
+              <simple-icon-lite icon="icons:create"></simple-icon-lite
+              ><span class="tip" aria-hidden="true">${label}</span>
             </button>`
       }`;
   }
@@ -670,19 +777,16 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
         [hidden] {
           display: none !important;
         }
-        /* an empty value keeps a spot to point at; its name shows faintly
-           only while it is pointed at or has focus */
+        /* an empty value keeps a spot to point at and says what it takes,
+           so there is something to find before anything is set */
         :host([available][empty]) {
           min-width: 12ch;
           min-height: 1.2em;
+          outline: 1px dashed currentColor;
+          outline-offset: 4px;
         }
         .ghost {
-          opacity: 0;
           font-style: italic;
-        }
-        :host(:hover) .ghost,
-        :host(:focus-within) .ghost {
-          opacity: 0.6;
         }
         /* pointing at the value, or tabbing to its control: an outline
            says which value the control changes */
@@ -691,15 +795,58 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
           outline: 2px dashed var(--hax-ui-primary, currentColor);
           outline-offset: 4px;
         }
-        /* the one control: the field's name and a pencil, sat on the
-           value's top edge; it takes no space and is only drawn while the
-           value is pointed at or the control has focus */
-        .chip,
+        /* the one control is the page actions pencil: a round sky blue
+           button on the value's top end corner, clear of the words it
+           changes. It takes no space and shows while the value is pointed
+           at or the control has focus; its name shows beside it */
+        .chip {
+          position: absolute;
+          /* just past the corner, so it sits clear of the last letters */
+          inset-block-start: -16px;
+          inset-inline-end: -28px;
+          z-index: 2;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          box-sizing: border-box;
+          width: 24px;
+          height: 24px;
+          margin: 0;
+          padding: 0;
+          cursor: pointer;
+          color: var(--ddd-theme-default-white, #ffffff);
+          background-color: var(--ddd-theme-default-skyBlue, #009cde);
+          border: var(--ddd-border-xs, 1px solid #dddddd);
+          border-radius: var(--ddd-radius-circle, 50%);
+          box-shadow: var(
+            --ddd-boxShadow-sm,
+            rgba(0, 3, 33, 0.063) 0px 4px 8px 0px
+          );
+          --simple-icon-height: 14px;
+          --simple-icon-width: 14px;
+          opacity: 0;
+          pointer-events: none;
+        }
+        :host([inside]) .chip {
+          inset-block-start: 2px;
+          inset-inline-end: 2px;
+        }
+        :host(:hover) .chip,
+        .chip:focus {
+          opacity: 1;
+          pointer-events: auto;
+        }
+        .chip:focus-visible {
+          outline: 2px solid var(--ddd-theme-default-skyBlue, #009cde);
+          outline-offset: 2px;
+        }
+        /* the control's name, drawn like a tooltip above the pencil (under
+           it when the pencil sits inside the corner); the button's own
+           label is what is read out */
+        .tip,
         .panel {
           color-scheme: dark;
           position: absolute;
-          inset-block-end: calc(100% + 6px);
-          inset-inline-start: 0;
           z-index: 2;
           display: inline-flex;
           align-items: center;
@@ -713,85 +860,56 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
           white-space: nowrap;
           border-radius: var(--hax-ui-radius, 4px);
         }
-        .chip {
-          min-height: 24px;
-          padding: 2px var(--hax-ui-gap-md, 8px) 2px var(--hax-ui-gap, 4px);
-          margin: 0;
-          cursor: pointer;
-          color: var(--hax-ui-on-primary);
-          background-color: var(--hax-ui-primary);
-          border: 1px solid var(--hax-ui-on-primary);
-          --simple-icon-height: 16px;
-          --simple-icon-width: 16px;
-          opacity: 0;
-          pointer-events: none;
-        }
-        :host([end]) .chip,
-        :host([end]) .panel {
-          inset-inline-start: auto;
+        .tip {
+          inset-block-end: calc(100% + 4px);
           inset-inline-end: 0;
+          padding: 2px var(--hax-ui-gap-md, 8px);
+          color: var(--hax-ui-text);
+          background-color: var(--hax-ui-surface);
+          border: 1px solid var(--hax-ui-line-strong);
+          pointer-events: none;
+          opacity: 0;
         }
+        :host([inside]) .tip {
+          inset-block-end: auto;
+          inset-block-start: calc(100% + 4px);
+        }
+        .chip:hover .tip,
+        .chip:focus-visible .tip {
+          opacity: 1;
+        }
+        /* a touch screen has no pointer to hover with: the pencil stays on
+           the value's corner, and its name is read out */
+        @media (pointer: coarse) {
+          .chip {
+            opacity: 1;
+            pointer-events: auto;
+          }
+          .tip {
+            display: none;
+          }
+        }
+        /* the panel lines up with the value's end, where the pencil was;
+           above the value, or under it when there is no room above */
         .panel {
+          inset-block-end: calc(100% + 6px);
+          inset-inline-end: 0;
           flex-wrap: wrap;
           white-space: normal;
           width: max-content;
           max-width: min(360px, calc(100vw - 16px));
         }
-        :host([below]) .chip,
         :host([below]) .panel {
           inset-block-end: auto;
           inset-block-start: calc(100% + 6px);
         }
-        :host([inside]) .chip,
-        :host([inside]) .panel {
-          inset-block-end: auto;
-          inset-block-start: 2px;
-        }
-        /* inside a small value the name would cover it (and what it links
-           to): a pencil in its corner, the name read out instead */
-        :host([inside][small]) .chip {
-          inset-block-start: 0;
-          inset-inline-start: auto;
-          inset-inline-end: 0;
-          min-width: 24px;
-          justify-content: center;
-          padding: 2px;
-        }
-        :host([inside][small]) .chip-label {
-          position: absolute;
-          width: 1px;
-          height: 1px;
-          overflow: hidden;
-          clip-path: inset(50%);
-          white-space: nowrap;
-        }
-        :host(:hover) .chip,
-        .chip:focus {
-          opacity: 1;
-          pointer-events: auto;
-        }
-        .chip:focus-visible {
-          outline: 2px solid var(--hax-ui-primary);
-          outline-offset: 2px;
-        }
-        /* a touch screen has no pointer to hover with: a quiet pencil stays
-           on the value's edge, the name is read out instead of drawn */
-        @media (pointer: coarse) {
-          .chip {
-            opacity: 0.85;
-            pointer-events: auto;
-            min-width: 24px;
-            justify-content: center;
-            padding: 2px;
-          }
-          .chip-label {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            overflow: hidden;
-            clip-path: inset(50%);
-            white-space: nowrap;
-          }
+        /* in the top layer the panel is placed from script, against the
+           value; a picker's own list may run past the panel */
+        .panel:popover-open {
+          position: fixed;
+          inset: auto;
+          margin: 0;
+          overflow: visible;
         }
         /* open: the value is typed where it is, in its own type */
         .edit {
@@ -835,6 +953,9 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
         }
         .status {
           padding: 0 var(--hax-ui-gap, 4px);
+        }
+        .status.none {
+          padding: 0;
         }
         .status.error {
           color: var(--hax-ui-danger);
