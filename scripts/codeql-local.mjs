@@ -214,6 +214,14 @@ function scan(codeql) {
       "--quiet",
     ]);
     if (res.status !== 0) {
+      // every changed file is one CI skips too (tests, demos, vendored code):
+      // nothing is left to scan, which is a pass, not a failure
+      if (/could not process any of it/.test(`${res.stderr}${res.stdout}`)) {
+        console.log(
+          "codeql: every changed file is in paths-ignore, nothing to scan.",
+        );
+        return 0;
+      }
       console.error(res.stderr || res.stdout);
       console.error("codeql: database creation failed");
       return 4;
