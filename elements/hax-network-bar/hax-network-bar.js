@@ -365,6 +365,7 @@ export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
     this.installMethod = "";
     this.menuOpen = false;
     this.demo = false;
+    this.appOpen = false;
     this.compact = false;
     this.hasPre = false;
     this._copied = "";
@@ -398,6 +399,7 @@ export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
       x: "X",
       demoLabel: "About this demo",
       demoTag: "Demo",
+      demoOptions: "Demo options",
       demoNotice: "There's no backend here, so nothing you change is saved.",
       demoNoticeShort: "Nothing is saved.",
       githubLink: "HAX on GitHub",
@@ -567,6 +569,12 @@ export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
        * sits under it.
        */
       demo: { type: Boolean, reflect: true },
+      /**
+       * On a phone the demo bar folds the page's own controls and the
+       * notice behind its Demo button (as browser.hax.cloud's mini bar
+       * keeps to one row); open shows them on a second row
+       */
+      appOpen: { type: Boolean, attribute: "app-open", reflect: true },
       /**
        * The mini bar, for a page whose editor already has Merlin and the
        * Future Traveler (HAXcms in the browser): shorter, with the same
@@ -1677,6 +1685,56 @@ export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
             line-height: 1.15;
           }
         }
+        /* the Demo button: on a phone the demo bar is one row, like
+           browser.hax.cloud's mini bar; the page's own controls and the
+           notice fold behind it and open on a second row */
+        .app-toggle {
+          display: none;
+          align-items: center;
+          gap: var(--ddd-spacing-1);
+          box-sizing: border-box;
+          height: 32px;
+          padding: 0 var(--ddd-spacing-1) 0 var(--ddd-spacing-2);
+          border: 1px solid var(--hax-ui-line-strong);
+          border-radius: var(--hax-ui-radius);
+          background-color: transparent;
+          color: var(--hax-ui-on-titlebar, white);
+          font: inherit;
+          cursor: pointer;
+          --simple-icon-width: 20px;
+          --simple-icon-height: 20px;
+        }
+        .app-toggle:hover,
+        .app-toggle[aria-expanded="true"] {
+          background-color: var(--hax-ui-hover);
+        }
+        .app-toggle:focus-visible {
+          outline: var(--hax-ui-focus-width) solid var(--hax-ui-focus);
+          outline-offset: 2px;
+        }
+        .app-toggle .tag {
+          padding: 2px var(--ddd-spacing-2);
+          border-radius: var(--hax-ui-radius);
+          background-color: var(--ddd-theme-default-keystoneYellow);
+          color: var(--ddd-theme-default-coalyGray);
+          font-size: var(--hax-ui-admin-font-size-xs);
+          font-weight: var(--ddd-font-weight-bold);
+          letter-spacing: 0.04em;
+          text-transform: uppercase;
+        }
+        @media (max-width: 600px) {
+          :host([demo]) .app-toggle {
+            display: inline-flex;
+          }
+          :host([demo]:not([app-open])) .app {
+            display: none;
+          }
+          /* open, the Demo button already says so: the notice keeps only
+             its words */
+          :host([demo]) .notice .tag {
+            display: none;
+          }
+        }
       `,
     ];
   }
@@ -1707,7 +1765,7 @@ export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
           </div>
           ${
             this.mini
-              ? html`<div class="app">
+              ? html`<div class="app" id="app">
                   <slot name="pre" @slotchange="${this._preSlotChanged}"></slot>
                   ${this.demo ? this._renderDemoNotice() : ``}
                 </div>`
@@ -1733,6 +1791,27 @@ export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
                 </button>`
           }
           <div class="end">
+            ${
+              this.demo
+                ? html`<button
+                    class="app-toggle"
+                    type="button"
+                    aria-controls="app"
+                    aria-expanded="${this.appOpen ? "true" : "false"}"
+                    aria-label="${this.t.demoOptions}"
+                    aria-describedby="demo-notice"
+                    title="${this.t.demoOptions}"
+                    @click="${this.toggleApp}"
+                  >
+                    <span class="tag">${this.t.demoTag}</span>
+                    <simple-icon-lite
+                      icon="${
+                        this.appOpen ? "icons:expand-less" : "icons:expand-more"
+                      }"
+                    ></simple-icon-lite>
+                  </button>`
+                : ``
+            }
             <a
               class="community discord"
               href="${HAX_COMMUNITY_LINKS[0].href}"
@@ -2111,13 +2190,23 @@ export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
 
   /** In a demo: nothing you change is saved (the whole sentence when there is room) */
   _renderDemoNotice() {
-    return html`<p class="notice" role="note" aria-label="${this.t.demoLabel}">
+    return html`<p
+      class="notice"
+      id="demo-notice"
+      role="note"
+      aria-label="${this.t.demoLabel}"
+    >
       <span class="tag">${this.t.demoTag}</span>
       <span class="text"
         ><span class="long">${this.t.demoNotice}</span
         ><span class="short">${this.t.demoNoticeShort}</span></span
       >
     </p>`;
+  }
+
+  /** show or fold the demo's own controls (the Demo button, on a phone) */
+  toggleApp() {
+    this.appOpen = !this.appOpen;
   }
 
   _preSlotChanged(e) {

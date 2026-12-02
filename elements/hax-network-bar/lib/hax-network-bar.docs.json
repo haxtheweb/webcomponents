@@ -19,7 +19,7 @@
       "property": "current",
       "type": "string",
       "default": "\"\"",
-      "description": "Which site this is: web, try, learn, elements, art or cloud (what it was called before, browser and docs, still works). A tool that lives within a property names itself and lights that property: rpg (RPG me) lights Art.",
+      "description": "Which site this is: web, try, learn, elements, art or cloud (what it was called before, browser and docs, still works). A tool that lives within a property names itself and lights that property: rpg (RPG me) lights Art. Left out, the bar finds it from the page's address (lab.hax.cloud is lab); on any other site none is marked.",
       "hax": null
     },
     {
@@ -52,6 +52,14 @@
       "type": "boolean",
       "default": "false",
       "description": "A HAXcms demo with no backend (demo.hax.cloud, the haxcms-elements demo): the mini bar (as compact) with a notice that nothing is saved, pinned above the HAXcms editor bar. It keeps --haxcms-top-offset on the page set to its height so the editor bar sits under it.",
+      "hax": null
+    },
+    {
+      "name": "app-open",
+      "property": "appOpen",
+      "type": "boolean",
+      "default": "false",
+      "description": "On a phone the demo bar folds the page's own controls and the notice behind its Demo button (as browser.hax.cloud's mini bar keeps to one row); open shows them on a second row",
       "hax": null
     },
     {
@@ -88,7 +96,7 @@
     "hax-network-merlin"
   ],
   "hax": {},
-  "surfaceHash": "775ee0d5159d",
+  "surfaceHash": "5ad17b5bb27f",
   "walkthroughs": [],
   "videos": [],
   "motion": {
