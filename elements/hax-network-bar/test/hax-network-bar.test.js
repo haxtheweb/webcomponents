@@ -644,7 +644,7 @@ describe("hax-network-bar", () => {
     expect(getComputedStyle(long).display).to.equal("none");
   });
 
-  it("folds a demo's own controls behind its Demo button on a phone, like the mini bar", async () => {
+  it("folds a demo's own controls behind its Demo button on tablets and phones, like the mini bar", async () => {
     const root = document.documentElement;
     const demo = await fixture(
       html`<hax-network-bar demo
@@ -663,6 +663,11 @@ describe("hax-network-bar", () => {
       await settle();
       expect(getComputedStyle(toggle).display).to.equal("none");
       expect(getComputedStyle(app).display).to.not.equal("none");
+      // a tablet: where the controls would wrap, they fold behind Demo
+      await setViewport({ width: 1000, height: 800 });
+      await settle();
+      expect(getComputedStyle(toggle).display).to.not.equal("none");
+      expect(getComputedStyle(app).display).to.equal("none");
       // a phone: one row, the controls folded behind Demo
       await setViewport({ width: 412, height: 800 });
       await settle();
