@@ -7,6 +7,7 @@ import { HomageThemeBase } from "@haxtheweb/papermod-theme/lib/HomageThemeBase.j
 import "@haxtheweb/haxcms-elements/lib/ui-components/navigation/site-menu.js";
 import "@haxtheweb/haxcms-elements/lib/ui-components/navigation/site-menu-content.js";
 import "@haxtheweb/haxcms-elements/lib/ui-components/navigation/site-top-menu.js";
+import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
 
 // the sidebar stacks over the page at and below this width
 const STACK_QUERY = "(max-width: 900px)";
@@ -248,7 +249,13 @@ class HomageSidebarTheme extends HomageThemeBase {
               }
               ${
                 this.siteDescription
-                  ? html`<p class="description">${this.siteDescription}</p>`
+                  ? html`<p class="description">
+                      <haxcms-in-place address="site:description"
+                        ><span data-in-place-text
+                          >${this.siteDescription}</span
+                        ></haxcms-in-place
+                      >
+                    </p>`
                   : ``
               }
             </div>

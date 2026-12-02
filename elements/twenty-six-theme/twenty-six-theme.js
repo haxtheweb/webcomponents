@@ -15,6 +15,7 @@ import "@haxtheweb/haxcms-elements/lib/ui-components/navigation/site-menu-button
 import "@haxtheweb/haxcms-elements/lib/ui-components/query/site-query.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
+import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
 
 /**
  * @title Twenty Six
@@ -619,7 +620,13 @@ class TwentySixTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
             ></site-title>
             ${
               this.siteDescription
-                ? html`<p class="site-description">${this.siteDescription}</p>`
+                ? html`<p class="site-description">
+                    <haxcms-in-place address="site:description"
+                      ><span data-in-place-text
+                        >${this.siteDescription}</span
+                      ></haxcms-in-place
+                    >
+                  </p>`
                 : ``
             }
             <nav

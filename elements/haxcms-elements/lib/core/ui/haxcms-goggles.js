@@ -2226,7 +2226,7 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
       markup: "```html\n" + i.markup + "\n```",
       replay:
         r && r.packed && r.packed.length <= INLINE_BUNDLE
-          ? "Open on browser.hax.cloud: " + replayLink(r.packed)
+          ? "Open in Make (browser.hax.cloud): " + replayLink(r.packed)
           : "",
     });
   }

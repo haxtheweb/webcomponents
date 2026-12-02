@@ -50,7 +50,7 @@
  *   #   sourceNodeModules = node_modules
  *   #   outFile = build/THIRD_PARTY_LICENSES.md  (two levels above builtNodeModules)
  *
- * Standalone, no dependencies. No optional chaining (toolchain constraint).
+ * Standalone, no dependencies.
  */
 const fs = require("fs");
 const path = require("path");

@@ -22,6 +22,7 @@ import "@haxtheweb/haxcms-elements/lib/ui-components/navigation/site-menu-conten
 import { HAXCMSThemeParts } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSThemeParts.js";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
+import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
 
 /**
  * @title Design docs
@@ -968,7 +969,13 @@ export class HaxmaTheme extends I18NMixin(
             <div class="footer-brand">
               <div class="brand-title">${siteTitle || "HAXma"}</div>
               <div class="brand-description">
-                ${manifest.description || this.t.defaultSiteDescription}
+                <haxcms-in-place address="site:description"
+                  ><span data-in-place-text
+                    >${
+                      manifest.description || this.t.defaultSiteDescription
+                    }</span
+                  ></haxcms-in-place
+                >
               </div>
             </div>
 

@@ -58,6 +58,7 @@
     "@haxtheweb/file-system-broker": "^26.11.0",
     "@haxtheweb/full-width-image": "^26.11.0",
     "@haxtheweb/future-terminal-text": "^26.11.0",
+    "@haxtheweb/future-traveler-ar": "^26.11.0",
     "@haxtheweb/git-corner": "^26.11.0",
     "@haxtheweb/github-preview": "^26.11.0",
     "@haxtheweb/grid-plate": "^26.11.0",

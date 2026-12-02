@@ -25,6 +25,7 @@ import "@haxtheweb/accent-card/accent-card.js";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import "@haxtheweb/haxcms-elements/lib/ui-components/active-item/site-active-title.js";
+import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
 /**
  * @title Haxor blog
  * `A theme for blogs and personal sites`
@@ -402,7 +403,11 @@ class HaxorSlevin extends I18NMixin(
       </header>
       <main class="wrapper">
         <div id="home">
-          <h1 class="home-title">${this.title}</h1>
+          <h1 class="home-title">
+            <haxcms-in-place address="site:title"
+              ><span data-in-place-text>${this.title}</span></haxcms-in-place
+            >
+          </h1>
           <site-query
             @result-changed="${this.__mainPostsChanged}"
             limit="10"

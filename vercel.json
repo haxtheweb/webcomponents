@@ -23,6 +23,18 @@
       "destination": "/_vendor/node_modules/@mathjax/:path*"
     },
     {
+      "source": "/node_modules/@mediapipe/:path*",
+      "destination": "/_vendor/node_modules/@mediapipe/:path*"
+    },
+    {
+      "source": "/@mediapipe/:path*",
+      "destination": "/_vendor/node_modules/@mediapipe/:path*"
+    },
+    {
+      "source": "/elements/:element/demo/node_modules/@mediapipe/:path*",
+      "destination": "/_vendor/node_modules/@mediapipe/:path*"
+    },
+    {
       "source": "/elements/:element/demo/node_modules/:path*",
       "destination": "https://cdn.hax.cloud/cdn/build/es6/node_modules/:path*"
     },

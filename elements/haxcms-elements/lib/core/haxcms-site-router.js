@@ -146,13 +146,23 @@ class HAXCMSSiteRouter extends HTMLElement {
         }),
       );
     }
-    globalThis.dispatchEvent(
-      new CustomEvent("haxcms-toast-hide", {
-        bubbles: true,
-        cancelable: true,
-        detail: {},
-      }),
-    );
+    // a toast belongs to the page it was shown on: hide it when the address
+    // changes, not when the same address resolves again (new routes after a
+    // save rebuild the router), or a save's own "saved" toast is hidden
+    const where = `${e.detail.location.pathname || ""}${
+      e.detail.location.search || ""
+    }`;
+    const samePlace = this.__lastWhere === where;
+    this.__lastWhere = where;
+    if (!samePlace) {
+      globalThis.dispatchEvent(
+        new CustomEvent("haxcms-toast-hide", {
+          bubbles: true,
+          cancelable: true,
+          detail: {},
+        }),
+      );
+    }
     globalThis.dispatchEvent(
       new CustomEvent("super-daemon-close", {
         bubbles: true,

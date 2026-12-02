@@ -43,6 +43,27 @@ describe("hax-store helpers round 5 (app store + editor command logic)", () => {
       HAXStore._handleDynamicImports = () => {};
     });
 
+    it("runs one load at a time so apps are not registered twice", async () => {
+      stash("_loadAppStoreDataNow");
+      let calls = 0;
+      let finish;
+      HAXStore._loadAppStoreDataNow = () => {
+        calls++;
+        return new Promise((resolve) => {
+          finish = resolve;
+        });
+      };
+      const first = HAXStore._loadAppStoreData({ apps: [] });
+      const second = HAXStore._loadAppStoreData({ apps: [] });
+      expect(calls).to.equal(1);
+      finish();
+      await Promise.all([first, second]);
+      const third = HAXStore._loadAppStoreData({ apps: [] });
+      expect(calls).to.equal(2);
+      finish();
+      await third;
+    });
+
     it("does nothing for a null response", async () => {
       await HAXStore._loadAppStoreData(null);
       expect(HAXStore.appStoreLoaded).to.equal(false);

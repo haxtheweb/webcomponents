@@ -244,7 +244,30 @@ function updateThemeScreenshot(themeKey) {
 }
 
 /**
- * Setup the page to hide editing UI by removing the editor element
+ * Elements that are not part of a theme and must never show in a theme
+ * screenshot: the HAXcms editor bar, Merlin (super-daemon), and the demo
+ * page's hax-network-bar strip (with the theme / palette / design system
+ * switcher in it). Removing the bar also drops the room it holds and the
+ * --haxcms-top-offset it sets, so the theme renders from the top of the page.
+ * Runs in the page via page.evaluate, so it must be self-contained.
+ * @returns {string[]} tag names that were removed
+ */
+function stripDemoChrome() {
+  const removed = [];
+  ["haxcms-site-editor-ui", "super-daemon", "hax-network-bar"].forEach(
+    (tag) => {
+      document.querySelectorAll(tag).forEach((el) => {
+        el.remove();
+        removed.push(tag);
+      });
+    },
+  );
+  document.documentElement.style.removeProperty("--haxcms-top-offset");
+  return removed;
+}
+
+/**
+ * Setup the page to hide editing UI and demo-only chrome
  */
 async function setupNonEditingView(page) {
   console.log("    → Setting up non-editing view (removing editor UI)...");
@@ -254,27 +277,13 @@ async function setupNonEditingView(page) {
     console.log("    → Waiting 3 seconds for page to fully load...");
     await new Promise((resolve) => setTimeout(resolve, 3000));
 
-    // Remove the haxcms-site-editor-ui element from the DOM
-    const removed = await page.evaluate(() => {
-      const superDaemon = document.querySelector("super-daemon");
-      if (superDaemon) {
-        superDaemon.remove();
-      }
-      const editorUI = document.querySelector("haxcms-site-editor-ui");
-      if (editorUI) {
-        editorUI.remove();
-        console.log("Successfully removed haxcms-site-editor-ui element");
-        return true;
-      } else {
-        console.log("haxcms-site-editor-ui element not found");
-        return false;
-      }
-    });
-
-    if (removed) {
-      console.log("    ✓ Editor UI element removed from DOM");
+    const removed = await page.evaluate(stripDemoChrome);
+    if (removed.length) {
+      console.log(`    ✓ Removed from the page: ${removed.join(", ")}`);
     } else {
-      console.log("    ⚠ Editor UI element not found (may already be hidden)");
+      console.log(
+        "    ⚠ No editor or demo chrome found (may already be hidden)",
+      );
     }
 
     // Wait a moment for any visual changes to take effect
@@ -404,17 +413,8 @@ async function captureThemeScreenshot(page, themeElement) {
         { timeout: CONFIG.timeout },
       );
 
-      // Re-remove the editor UI after refresh
-      await page.evaluate(() => {
-        const editorUI = document.querySelector("haxcms-site-editor-ui");
-        if (editorUI) {
-          editorUI.remove();
-        }
-        const superDaemon = document.querySelector("super-daemon");
-        if (superDaemon) {
-          superDaemon.remove();
-        }
-      });
+      // Strip the editor and demo-only chrome again after refresh
+      await page.evaluate(stripDemoChrome);
 
       console.log(`    ✓ Browser refreshed and cleaned for next theme`);
       return true;

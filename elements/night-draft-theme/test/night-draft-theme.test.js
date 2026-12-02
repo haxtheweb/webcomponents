@@ -70,7 +70,7 @@ describe("night-draft-theme", () => {
     await element.updateComplete;
     const root = element.shadowRoot;
     expect(element.isHome).to.be.false;
-    expect(root.querySelector(".banner h1").textContent).to.equal(
+    expect(root.querySelector(".banner h1").textContent.trim()).to.equal(
       "First Letter",
     );
     expect(root.querySelector(".banner").getAttribute("style")).to.contain(

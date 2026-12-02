@@ -159,7 +159,7 @@ export function findByMark(host, mark) {
   return mark && mark.length && node !== host ? node : null;
 }
 
-/** the link that opens a packed replay on browser.hax.cloud */
+/** the link that opens a packed replay in Make (browser.hax.cloud) */
 export function replayLink(packed) {
   return REPLAY_HOME + "#replay=" + packed;
 }

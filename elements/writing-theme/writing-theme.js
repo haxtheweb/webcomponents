@@ -9,6 +9,7 @@ import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NManagerStore } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { autorun, toJS } from "mobx";
 import "@haxtheweb/haxcms-elements/lib/ui-components/active-item/site-active-title.js";
+import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
 
 // how many posts the home page lists before pointing to the archive
 const RECENT_COUNT = 10;
@@ -359,7 +360,11 @@ class WritingTheme extends DDDSuper(HAXCMSLitElementTheme) {
       <a class="skip-link" href="#contentcontainer">${this.t.skipToContent}</a>
       <div class="col">
         <header>
-          <a class="brand" href="${store.homeLink}">${this.siteTitle}</a>
+          <haxcms-in-place address="site:title"
+            ><a class="brand" href="${store.homeLink}"
+              ><span data-in-place-text>${this.siteTitle}</span></a
+            ></haxcms-in-place
+          >
           ${
             this.topLevel.length
               ? html`<nav aria-label="${this.t.site}">

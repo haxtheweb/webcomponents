@@ -114,7 +114,7 @@ describe("ResumeTheme behavior", () => {
     expect(placeholder.textContent.trim()).to.equal("R");
     // no name → no h1
     expect(root.querySelector("h1.name")).to.equal(null);
-    expect(root.querySelector("p.subtitle").textContent).to.equal("");
+    expect(root.querySelector("p.subtitle").textContent.trim()).to.equal("");
     // no contact data → no contact items
     expect(root.querySelectorAll("div.contact-item").length).to.equal(0);
     expect(
@@ -165,8 +165,10 @@ describe("ResumeTheme behavior", () => {
     const avatar = root.querySelector("img.avatar[part='avatar']");
     expect(avatar.getAttribute("src")).to.equal("jane.jpg");
     expect(avatar.getAttribute("alt")).to.equal("Jane Doe");
-    expect(root.querySelector("h1.name").textContent).to.equal("Jane Doe");
-    expect(root.querySelector("p.subtitle").textContent).to.equal(
+    expect(root.querySelector("h1.name").textContent.trim()).to.equal(
+      "Jane Doe",
+    );
+    expect(root.querySelector("p.subtitle").textContent.trim()).to.equal(
       "Senior rocket scientist",
     );
     // all seven contact items render

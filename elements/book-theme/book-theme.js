@@ -20,6 +20,7 @@ import "@haxtheweb/haxcms-elements/lib/ui-components/navigation/site-menu-conten
 import "@haxtheweb/simple-icon/simple-icon.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-button-lite.js";
+import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
 
 // the site menu overlays the page at and below this width
 const MENU_OVERLAY_QUERY = "(max-width: 900px)";
@@ -599,7 +600,11 @@ class BookTheme extends HAXCMSOperationButtons(
           aria-controls="menu"
           @click="${this.toggleMenu}"
         ></simple-icon-button-lite>
-        <div class="header-title">${this.siteTitle}</div>
+        <div class="header-title">
+          <haxcms-in-place address="site:title"
+            ><span data-in-place-text>${this.siteTitle}</span></haxcms-in-place
+          >
+        </div>
         ${this.bookLayout === "topbar" ? this.renderTools() : ``}
       </header>
       <div class="container">

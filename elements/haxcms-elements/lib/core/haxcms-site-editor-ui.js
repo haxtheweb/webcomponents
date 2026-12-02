@@ -3811,6 +3811,9 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       developerModeGogglesDescription:
         "Adds the goggles to the top bar: see how any part of HAX is made, who made it, and flag what needs fixing",
       developerModeOn: "Developer mode on: the goggles are in the top bar",
+      gogglesCamera: "Developer mode: goggles by camera",
+      gogglesCameraDescription:
+        "Put on the Future Traveler's hat and goggles (or any glasses) in front of your camera: goggles down puts the goggles on, goggles up takes them off",
       developerModeOff: "Developer mode off",
       gogglesPutOn: "Put on the goggles",
       gogglesTakeOff: "Take off the goggles",
@@ -6037,6 +6040,32 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       value: {
         target: this,
         method: "toggleDeveloperMode",
+        args: [],
+      },
+    });
+    // the goggles by camera: put the real hat and goggles on and HAX sees
+    // it (future-traveler-ar); nothing of it loads until it is run
+    SuperDaemonInstance.defineOption({
+      i18n: { context: this, title: "gogglesCamera" },
+      title: this.t.gogglesCamera,
+      icon: "hax:goggles",
+      tags: [
+        "Developer",
+        "goggles",
+        "camera",
+        "augmented reality",
+        "AR",
+        "hat",
+        "glasses",
+        "future traveler",
+      ],
+      eventName: "super-daemon-element-method",
+      path: ">developer/goggles-camera",
+      context: [">"],
+      more: html`<span>${this.t.gogglesCameraDescription}</span>`,
+      value: {
+        target: this,
+        method: "gogglesByCamera",
         args: [],
       },
     });
@@ -8482,6 +8511,45 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       change.person = null;
     }
     GogglesState.set(change);
+  }
+  /**
+   * Merlin's "goggles by camera": the camera picture in picture
+   * (future-traveler-ar) in the corner. The hat or goggles going on puts the
+   * real goggles on, coming off or stopping takes them off. It is removed
+   * once stopped, so nothing keeps running; when the camera or tracking
+   * could not start it stays, to say why.
+   */
+  async gogglesByCamera() {
+    await import("@haxtheweb/future-traveler-ar/future-traveler-ar.js");
+    let cam = globalThis.document.querySelector("future-traveler-ar");
+    if (!cam) {
+      cam = globalThis.document.createElement("future-traveler-ar");
+      cam.addEventListener("future-traveler-ar-changed", (e) => {
+        // the editor shows goggles mode: its own goggles and top bar buttons
+        e.preventDefault();
+        if (e.detail.goggles) {
+          this.contributeWithGoggles();
+        } else {
+          this._gogglesOff();
+        }
+      });
+      cam.addEventListener("future-traveler-ar-stopped", (e) => {
+        this._gogglesOff();
+        if (e.detail && e.detail.reason === "user" && cam.parentNode) {
+          cam.remove();
+        }
+      });
+      globalThis.document.body.appendChild(cam);
+    }
+    cam.start();
+  }
+  /** the goggles off, when they are on */
+  _gogglesOff() {
+    if (this.gogglesOn) {
+      import("./ui/haxcms-goggles.js").then((m) =>
+        m.GogglesState.set({ on: false }),
+      );
+    }
   }
   /** this page with ?goggles=<lens>, which puts the goggles on as it loads */
   _gogglesLinkHref(lens) {

@@ -20,6 +20,7 @@ import {
 } from "@haxtheweb/d-d-d/lib/DDDStyles.js";
 import { licenseList } from "@haxtheweb/license-element/license-element.js";
 import { UserScaffoldInstance } from "@haxtheweb/user-scaffold/user-scaffold.js";
+import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
 
 /**
  * @title Clean Portfolio
@@ -1674,14 +1675,16 @@ export class CleanPortfolioTheme extends DDDSuper(HAXCMSLitElementTheme) {
       <a class="skip-link" href="#contentcontainer">${this.t.skipToContent}</a>
       <header>
         <div class="header-inner">
-          <a
-            tabindex="${this.editMode ? "-1" : "0"}"
-            ?disabled="${this.editMode}"
-            id="site-title"
-            aria-label="${this.siteTitle || this.t.siteHome}"
-            @click="${this.testEditMode}"
-            href="${this.homeLink}"
-            >${this.siteTitle}</a
+          <haxcms-in-place address="site:title"
+            ><a
+              tabindex="${this.editMode ? "-1" : "0"}"
+              ?disabled="${this.editMode}"
+              id="site-title"
+              aria-label="${this.siteTitle || this.t.siteHome}"
+              @click="${this.testEditMode}"
+              href="${this.homeLink}"
+              ><span data-in-place-text>${this.siteTitle}</span></a
+            ></haxcms-in-place
           >
           <nav aria-label="${this.t.mainNavigation}">
             ${this.topItems.map(

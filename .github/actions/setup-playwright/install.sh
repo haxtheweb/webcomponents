@@ -92,21 +92,85 @@ use_direct_mirror() {
 
 # .deb files saved from an earlier successful install (the action caches
 # DEB_DIR per runner image and Playwright version), so a mirror outage does
-# not stop the jobs that need the fonts
+# not stop the jobs that need the fonts.
+#
+# The cache key cannot see a runner image update or an Ubuntu security
+# update, so a cache saved on one runner can hold library versions another
+# runner already has, is missing, or has older (libasound2t64 and
+# libasound2-data, whose versions Break each other's older ones). So the
+# cached set is installed with apt, which orders the unpacking by
+# Depends/Breaks and checks the whole set before changing anything, and
+# never with dpkg -i, which unpacked a library without its -data package
+# and left it half-installed for the apt fallback to fail on. Only the
+# newest file per package is used, and only where it is newer than what
+# the runner has, so the cache never downgrades the image.
+cached_debs_needed() {
+  local deb fields pkg arch ver have key
+  declare -A best_ver=()
+  declare -A best_deb=()
+  for deb in "$DEB_DIR"/*.deb; do
+    fields=$(dpkg-deb -f "$deb" Package Architecture Version 2>/dev/null) ||
+      continue
+    pkg=$(printf '%s\n' "$fields" | sed -n 's/^Package: //p')
+    arch=$(printf '%s\n' "$fields" | sed -n 's/^Architecture: //p')
+    ver=$(printf '%s\n' "$fields" | sed -n 's/^Version: //p')
+    [ -n "$pkg" ] && [ -n "$ver" ] || continue
+    key="$pkg:$arch"
+    if [ -z "${best_ver[$key]:-}" ] ||
+      dpkg --compare-versions "$ver" gt "${best_ver[$key]}"; then
+      best_ver[$key]="$ver"
+      best_deb[$key]="$deb"
+    fi
+  done
+  for key in "${!best_deb[@]}"; do
+    pkg="${key%%:*}"
+    arch="${key#*:}"
+    if [ "$arch" = "all" ]; then
+      have=$(dpkg-query -W -f='${db:Status-Status} ${Version}\n' "$pkg" 2>/dev/null |
+        awk '$1 == "installed" { print $2; exit }')
+    else
+      have=$(dpkg-query -W -f='${db:Status-Status} ${Version}\n' "$pkg:$arch" 2>/dev/null |
+        awk '$1 == "installed" { print $2; exit }')
+    fi
+    if [ -n "$have" ] && dpkg --compare-versions "$have" ge "${best_ver[$key]}"; then
+      continue
+    fi
+    printf '%s\n' "${best_deb[$key]}"
+  done
+}
+
 install_cached_debs() {
   [ -n "$DEB_DIR" ] || return 1
   compgen -G "$DEB_DIR/*.deb" >/dev/null || return 1
+  local needed=()
+  mapfile -t needed < <(cached_debs_needed)
   echo "::group::Install cached system packages"
-  sudo dpkg -i "$DEB_DIR"/*.deb 2>&1 | log
-  local status=${PIPESTATUS[0]}
+  local status=0
+  if [ "${#needed[@]}" -eq 0 ]; then
+    echo "The runner already has every cached package at that version or newer" | log
+  else
+    echo "Installing ${#needed[@]} cached packages the runner is missing or has older" | log
+    # the files are local; a dependency the set lacks would come from
+    # the mirror, capped by apt_fail_fast
+    apt_fail_fast
+    sudo apt-get install -y --no-install-recommends "${needed[@]}" 2>&1 | log
+    status=${PIPESTATUS[0]}
+  fi
   echo "::endgroup::"
-  [ "$status" -eq 0 ] && can_launch 2>&1 | log
+  if [ "$status" -ne 0 ]; then
+    echo "The cached packages do not fit this runner image; installing through apt instead" | log
+    return 1
+  fi
+  can_launch 2>&1 | log
 }
 
 save_debs() {
   [ -n "$DEB_DIR" ] || return 0
   mkdir -p "$DEB_DIR"
   if compgen -G "/var/cache/apt/archives/*.deb" >/dev/null; then
+    # a fresh set, not added to a restored one: two versions of a package
+    # side by side would both be offered to apt next time
+    rm -f "$DEB_DIR"/*.deb
     cp /var/cache/apt/archives/*.deb "$DEB_DIR"/
     echo "Saved $(find "$DEB_DIR" -name '*.deb' | wc -l) packages for later runs" | log
   fi
@@ -129,7 +193,7 @@ install_packages() {
     save_debs
     return 0
   fi
-  echo "::error title=Playwright system packages::apt could not install the packages Chromium needs from the runner's mirrors or archive.ubuntu.com. If the log shows \"Temporary failure resolving\", the GitHub runner's network is the problem; re-run the job once it clears. After one successful run the packages are cached and later runs do not need apt."
+  echo "::error title=Playwright system packages::apt could not install the packages Chromium needs, from the runner's mirrors or from archive.ubuntu.com. If the log shows \"Temporary failure resolving\", the runner's network is the problem: re-run the job once it clears. If it shows \"unmet dependencies\" or a dpkg error, the packages do not fit this runner image and a re-run will not help: see .github/actions/setup-playwright/install.sh."
   exit 1
 }
 
