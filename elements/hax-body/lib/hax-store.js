@@ -2165,12 +2165,16 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
       if (propName == "appStore" && this[propName]) {
         this._appStoreChanged(this[propName], oldValue);
       }
-      // composite observation
+      // composite observation; like the edit mode and forceAppStoreLoad
+      // triggers, only until the app store has loaded. A second response
+      // landing after that (two fetches on a cold load) would register
+      // every app and stax again
       if (
         ["ready", "__appStoreData", "haxAutoloader"].includes(propName) &&
         this.ready &&
         this.__appStoreData &&
-        this.haxAutoloader
+        this.haxAutoloader &&
+        !this.appStoreLoaded
       ) {
         clearTimeout(this.__readyToProcessAppStoreData);
         this.__readyToProcessAppStoreData = setTimeout(() => {
@@ -2250,6 +2254,12 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
     if (url === "") {
       return;
     }
+    // the appStore setting and edit mode turning on (via forceAppStoreLoad)
+    // can both ask before the first response lands; one request per url
+    if (this.__appStoreFetchingUrl === url) {
+      return;
+    }
+    this.__appStoreFetchingUrl = url;
     fetch(url, {
       method: this.method,
       headers: appStoreHeaders,
@@ -2259,6 +2269,11 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
       })
       .then((json) => {
         this.__appStoreData = json;
+      })
+      .finally(() => {
+        if (this.__appStoreFetchingUrl === url) {
+          this.__appStoreFetchingUrl = null;
+        }
       });
   }
   /**
@@ -4135,6 +4150,7 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
     this.skipExitTrap = false;
     this.appStoreLoaded = false;
     this.__appStoreLoading = null;
+    this.__appStoreFetchingUrl = null;
     this.elementList = {};
     // live verdicts under Configure fields, by property (see
     // registerFieldFeedback)
