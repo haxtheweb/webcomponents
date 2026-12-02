@@ -46,19 +46,34 @@ import { sceneFor } from "./lib/future-traveler-ar-scenes.js";
 /** where HAX keeps the Future Traveler era you are on, and how it says it changed */
 const ERA_KEY = "hax-future-traveler-era";
 const ERA_EVENT = "hax-future-traveler-era-changed";
-/** the face model; a site can point model-src at its own copy */
-const MODEL =
+/**
+ * The models ship in this package (lib/models/, Apache-2.0, MediaPipe's
+ * float16 builds), so wherever the element is served they are beside it.
+ * Google's copies are only tried when ours cannot be read. A site can point
+ * model-src / scene-model-src at its own copies instead.
+ */
+const MODEL = new URL("./lib/models/face_landmarker.task", import.meta.url)
+  .href;
+const MODEL_FALLBACK =
   "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task";
 /**
  * Where MediaPipe comes from when this package's own copy is not served
- * beside it (a CDN build that does not carry @mediapipe/tasks-vision yet).
- * Pinned to the version in package.json. Temporary: once the HAX CDN serves
- * it, the local copy is found first and this is never fetched.
+ * beside it. Pinned to the version in package.json.
+ *
+ * Privacy: @mediapipe/tasks-vision stays on 0.10.35. From 1.0.0 every task
+ * posts usage metrics to Google (odml.pa.googleapis.com) with no way to turn
+ * it off, and Google's MediaPipe privacy notice leaves user consent to the
+ * site. 0.10.35 makes no network calls of its own; do not move past it
+ * until a release can be run without that logging.
  */
 const TASKS_VISION_FALLBACK =
-  "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.3";
-/** the person cut-out model, for scenes; a site can point scene-model-src at its own copy */
-const SCENE_MODEL =
+  "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.35";
+/** the person cut-out model, for scenes */
+const SCENE_MODEL = new URL(
+  "./lib/models/selfie_segmenter.tflite",
+  import.meta.url,
+).href;
+const SCENE_MODEL_FALLBACK =
   "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite";
 const DETECTS = ["auto", "gear", "goggles", "glasses"];
 const LOOKS = ["traveler", "pixel"];
@@ -306,17 +321,17 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
     const loaded = await this._loadVision();
     const vision = loaded.vision;
     const files = await vision.FilesetResolver.forVisionTasks(loaded.wasm);
-    const make = (delegate) =>
-      vision.FaceLandmarker.createFromOptions(files, {
-        baseOptions: { modelAssetPath: this.modelSrc, delegate: delegate },
-        runningMode: "VIDEO",
-        numFaces: 1,
-      });
-    try {
-      this._landmarker = await make("GPU");
-    } catch {
-      this._landmarker = await make("CPU");
-    }
+    this._landmarker = await this._create(
+      (model, delegate) =>
+        vision.FaceLandmarker.createFromOptions(files, {
+          baseOptions: { modelAssetPath: model, delegate: delegate },
+          runningMode: "VIDEO",
+          numFaces: 1,
+        }),
+      this.modelSrc,
+      MODEL,
+      MODEL_FALLBACK,
+    );
     return this._landmarker;
   }
 
@@ -328,19 +343,39 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
     const loaded = await this._loadVision();
     const vision = loaded.vision;
     const files = await vision.FilesetResolver.forVisionTasks(loaded.wasm);
-    const make = (delegate) =>
-      vision.ImageSegmenter.createFromOptions(files, {
-        baseOptions: { modelAssetPath: this.sceneModelSrc, delegate: delegate },
-        runningMode: "VIDEO",
-        outputCategoryMask: false,
-        outputConfidenceMasks: true,
-      });
-    try {
-      this._segmenter = await make("GPU");
-    } catch {
-      this._segmenter = await make("CPU");
-    }
+    this._segmenter = await this._create(
+      (model, delegate) =>
+        vision.ImageSegmenter.createFromOptions(files, {
+          baseOptions: { modelAssetPath: model, delegate: delegate },
+          runningMode: "VIDEO",
+          outputCategoryMask: false,
+          outputConfidenceMasks: true,
+        }),
+      this.sceneModelSrc,
+      SCENE_MODEL,
+      SCENE_MODEL_FALLBACK,
+    );
     return this._segmenter;
+  }
+
+  /**
+   * Make a MediaPipe task: on the GPU where it can, else the CPU. A model
+   * set on the element is the only one tried. Otherwise this package's copy
+   * comes first and Google's only when ours cannot be read.
+   */
+  async _create(make, chosen, ours, fallback) {
+    const models = chosen && chosen !== ours ? [chosen] : [ours, fallback];
+    let last;
+    for (const model of models) {
+      for (const delegate of ["GPU", "CPU"]) {
+        try {
+          return await make(model, delegate);
+        } catch (e) {
+          last = e;
+        }
+      }
+    }
+    throw last;
   }
 
   /** start the camera and watch for the gear */

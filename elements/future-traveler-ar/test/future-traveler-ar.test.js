@@ -452,3 +452,68 @@ describe("future-traveler-ar looks", () => {
     expect(el.scene).to.equal("off");
   });
 });
+
+describe("future-traveler-ar models", () => {
+  it("uses the models that ship in this package", async () => {
+    const el = await fixture(
+      html`<future-traveler-ar inline></future-traveler-ar>`,
+    );
+    expect(el.modelSrc).to.match(/\/lib\/models\/face_landmarker\.task$/);
+    expect(el.sceneModelSrc).to.match(
+      /\/lib\/models\/selfie_segmenter\.tflite$/,
+    );
+    for (const src of [el.modelSrc, el.sceneModelSrc]) {
+      const res = await fetch(src, { method: "HEAD" });
+      expect(res.ok, src).to.equal(true);
+    }
+  });
+
+  it("tries our model first, then Google's, each on the GPU then the CPU", async () => {
+    const el = await fixture(
+      html`<future-traveler-ar inline></future-traveler-ar>`,
+    );
+    const tried = [];
+    const made = await el._create(
+      async (model, delegate) => {
+        tried.push(model + ":" + delegate);
+        if (model === "google" && delegate === "CPU") {
+          return "task";
+        }
+        throw new Error("no");
+      },
+      "ours",
+      "ours",
+      "google",
+    );
+    expect(made).to.equal("task");
+    expect(tried).to.deep.equal([
+      "ours:GPU",
+      "ours:CPU",
+      "google:GPU",
+      "google:CPU",
+    ]);
+  });
+
+  it("tries only the model a site sets", async () => {
+    const el = await fixture(
+      html`<future-traveler-ar inline></future-traveler-ar>`,
+    );
+    const tried = [];
+    let failed = false;
+    try {
+      await el._create(
+        async (model) => {
+          tried.push(model);
+          throw new Error("no");
+        },
+        "mine",
+        "ours",
+        "google",
+      );
+    } catch {
+      failed = true;
+    }
+    expect(failed).to.equal(true);
+    expect(tried).to.deep.equal(["mine", "mine"]);
+  });
+});

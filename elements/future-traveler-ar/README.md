@@ -46,9 +46,13 @@ In HAX it runs from Merlin: *Developer mode: goggles by camera* (`>developer/gog
 - `future-traveler-ar-stopped`, detail `{ reason }`: `user` (the button or Escape), `failed` (the camera or tracking could not start; the card stays to say why) or `removed`.
 - `future-traveler-ar-closed` when the floating card's Close is pressed.
 
-## Where MediaPipe and the model come from
+## Where MediaPipe and the models come from
 
-MediaPipe (`@mediapipe/tasks-vision`) loads from beside this package first (pull request previews serve the branch's own copy). Where it is not served, a copy pinned to the same version loads from jsDelivr instead. The face model defaults to Google's copy; point `model-src` at a self-hosted one.
+Everything ships with HAX:
+
+- **The models** are in this package, `lib/models/`: `face_landmarker.task` (face tracking, 3.6 MB) and `selfie_segmenter.tflite` (the person cut-out for scenes, 250 KB). They are MediaPipe's float16 builds, Apache-2.0, unchanged from Google's model storage (sha256 `64184e22…0bc9ff` and `191ac952…6658b`). Google's copies are only tried if ours cannot be read; set `model-src` / `scene-model-src` to use your own.
+- **MediaPipe** (`@mediapipe/tasks-vision`, pinned to **0.10.35**) loads from beside this package; the HAX release ships its bundle and wasm. Where it is not served, a copy pinned to the same version loads from jsDelivr.
+- **Why 0.10.35:** from 1.0.0, every MediaPipe task sends usage metrics to Google (`odml.pa.googleapis.com`) with no setting to turn it off, and [Google's MediaPipe privacy notice](https://developers.google.com/edge/mediapipe/solutions/privacy) leaves user consent to the site. 0.10.35 has every API this element uses and makes no network calls of its own. Stay on it until a newer release can run without that logging.
 
 ## How it sees
 
