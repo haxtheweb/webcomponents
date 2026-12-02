@@ -475,9 +475,11 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
           gap: var(--hax-ui-gap-md, 8px);
           padding-right: var(--hax-ui-gap-lg, 12px);
         }
+        /* the field keeps a gap from the page tools as it narrows */
         .topbar-center-group {
           justify-content: center;
           min-width: 0;
+          padding: 0 var(--hax-ui-gap-md, 8px);
         }
         .center-toolbar-buttons,
         super-daemon-search.merlin {
@@ -612,6 +614,18 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
           height: 1px !important;
           width: 1px !important;
           margin: 0 !important;
+        }
+        /* the hidden popover anchor takes no room in the bar: the bar's
+           button min-width otherwise held it open at 40px, invisible,
+           squeezing the search field (and on a phone, the page tools). It
+           tucks back over the field's 16px lead-in, so the field still
+           starts exactly 16px after the anchor's end and the popover opens
+           right over it. Opened across a phone's bar (merlin-phone-open,
+           below) the anchor is laid out its own way. */
+        :host(:not([merlin-phone-open])) .merlin-anchor-button {
+          min-width: 0 !important;
+          width: 0 !important;
+          margin-left: calc(-1 * (var(--ddd-spacing-4, 16px) + 1px)) !important;
         }
         /* one button shape: 40px squares, no border at rest, the HAX UI
            hover wash; the name and shortcut live in the tooltip */
@@ -1179,21 +1193,6 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
           }
           super-daemon-search.merlin::part(filter) {
             display: none;
-          }
-          /* folded to a button, the hidden popover anchor gives its 40px
-             back to the page tools (the bar's button min-width otherwise
-             holds it open); opening Merlin across the bar restores it
-             before the popover is placed, and the field still starts 16px
-             after the anchor's end, so the open layout is unchanged */
-          :host(:not([merlin-phone-open])) .merlin-anchor-button {
-            min-width: 0 !important;
-            width: 0 !important;
-            /* and it tucks back over the field's 16px lead-in, so the
-               folded button takes only its own 40px while the field still
-               starts exactly 16px after the anchor's end */
-            margin-left: calc(
-              -1 * (var(--ddd-spacing-4, 16px) + 1px)
-            ) !important;
           }
           /* folded to a button there is no room for the Alt⇧ chip */
           super-daemon-search.merlin::part(shortcut) {
@@ -7707,7 +7706,19 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     // Merlin's popover covers its field exactly
     this.__boundSyncMerlinPopover = this._syncMerlinPopover.bind(this);
     globalThis.addEventListener("resize", this.__boundSyncMerlinPopover);
-    this.updateComplete.then(() => this._syncMerlinPopover());
+    this.updateComplete.then(() => {
+      this._syncMerlinPopover();
+      // the field's width also moves without a resize (the bar's tools and
+      // the page's fonts settle after first paint): follow the field itself
+      const search =
+        this.shadowRoot && this.shadowRoot.querySelector("#search");
+      if (search && globalThis.ResizeObserver && !this.__merlinFieldObserver) {
+        this.__merlinFieldObserver = new globalThis.ResizeObserver(
+          this.__boundSyncMerlinPopover,
+        );
+        this.__merlinFieldObserver.observe(search);
+      }
+    });
     // shortcut suffixes on labels and tooltips are dropped on a phone; redo
     // them when the viewport crosses that line (rotation, resize)
     if (globalThis.matchMedia) {
@@ -7930,6 +7941,10 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     // Unregister keyboard shortcuts
     HAXCMSKeyboardShortcutsInstance.disable();
     globalThis.removeEventListener("resize", this.__boundSyncMerlinPopover);
+    if (this.__merlinFieldObserver) {
+      this.__merlinFieldObserver.disconnect();
+      this.__merlinFieldObserver = null;
+    }
     globalThis.removeEventListener(
       "hax-tray-files-manage",
       this.__boundTrayFilesManage,
