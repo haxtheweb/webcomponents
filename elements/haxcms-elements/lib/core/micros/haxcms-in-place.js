@@ -74,8 +74,9 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
       alt: { type: String },
       available: { type: Boolean, reflect: true },
       open: { type: Boolean, reflect: true },
+      // an image file is being dragged over an image value
+      dropping: { type: Boolean, reflect: true },
       below: { type: Boolean, reflect: true },
-      inside: { type: Boolean, reflect: true },
       // the drawn text value is empty: it keeps a spot to point at
       empty: { type: Boolean, reflect: true },
       _status: { type: String, attribute: false },
@@ -95,7 +96,6 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
     this.available = false;
     this.open = false;
     this.below = false;
-    this.inside = false;
     this._status = "";
     this._error = false;
     this._saving = false;
@@ -126,6 +126,91 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
     });
     this.__disposer = [];
     this._placePanel = this._placePanel.bind(this);
+    this.dropping = false;
+    // an image or icon value also opens on a double click, and an image
+    // value takes an image file dropped on it
+    this.addEventListener("dblclick", (e) => this._onDblClick(e));
+    this.addEventListener("dragover", (e) => this._onDragOver(e));
+    this.addEventListener("dragleave", (e) => this._onDragLeave(e));
+    this.addEventListener("drop", (e) => this._onDrop(e));
+  }
+
+  _onDblClick(e) {
+    if (!this.available || this.open || this._kind === "text") {
+      return;
+    }
+    this._start(e);
+  }
+
+  // an image file dragged over an image value someone can change
+  _takesDrop(e) {
+    const types = e && e.dataTransfer ? e.dataTransfer.types : null;
+    return (
+      this.available &&
+      this._kind === "image" &&
+      !this._saving &&
+      !!types &&
+      Array.prototype.indexOf.call(types, "Files") !== -1
+    );
+  }
+
+  _onDragOver(e) {
+    if (!this._takesDrop(e)) {
+      return;
+    }
+    e.preventDefault();
+    e.stopPropagation();
+    e.dataTransfer.dropEffect = "copy";
+    this.dropping = true;
+  }
+
+  _onDragLeave(e) {
+    if (!e.relatedTarget || !this.contains(e.relatedTarget)) {
+      this.dropping = false;
+    }
+  }
+
+  /**
+   * A dropped image goes straight up and is saved: the panel opens to show
+   * the upload, and the save and its toast follow once the file is there
+   */
+  async _onDrop(e) {
+    if (!this._takesDrop(e)) {
+      return;
+    }
+    e.preventDefault();
+    e.stopPropagation();
+    this.dropping = false;
+    const file = Array.prototype.find.call(
+      e.dataTransfer.files || [],
+      (f) => f && /^image\//.test(f.type),
+    );
+    if (!file) {
+      return;
+    }
+    if (!this.open) {
+      await this._start();
+    }
+    await this.updateComplete;
+    const field = this.shadowRoot.querySelector("hax-upload-field");
+    if (!field) {
+      return;
+    }
+    await field.updateComplete;
+    const fields = field.shadowRoot.querySelector("#fileupload");
+    if (fields && fields.updateComplete) {
+      await fields.updateComplete;
+    }
+    const uploader =
+      fields && fields.shadowRoot
+        ? fields.shadowRoot.querySelector("simple-file-upload")
+        : null;
+    if (!uploader || typeof uploader.addFile !== "function") {
+      return;
+    }
+    this._saveOnUpload = true;
+    uploader.addFile(file);
+    uploader.uploadFiles();
   }
 
   connectedCallback() {
@@ -139,19 +224,20 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
     });
     this._checkEmpty();
     // place the control before it shows
-    this.addEventListener("pointerenter", this._place);
-    this.addEventListener("focusin", this._place);
-    this._placeAtRest = this._placeAtRest.bind(this);
-    globalThis.addEventListener("resize", this._placeAtRest);
     this.__disposer.push(
       autorun(() => {
         this._loggedIn = !!toJS(store.isLoggedIn) && !toJS(store.previewMode);
         this._editMode = !!toJS(store.editMode);
         const manifest = toJS(store.manifest);
         this._items = manifest && manifest.items ? manifest.items : [];
-        this._outlineAllowed =
+        const allows = (capability) =>
           typeof store.platformAllows !== "function" ||
-          store.platformAllows("outlineDesigner");
+          store.platformAllows(capability);
+        this._outlineAllowed = allows("outlineDesigner");
+        // a field that belongs to a settings form the platform turned off
+        const field = this._field;
+        this._capabilityAllowed =
+          !field || !field.capability || allows(field.capability);
         this._updateAvailable();
       }),
     );
@@ -168,9 +254,6 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
     if (this.__observer) {
       this.__observer.disconnect();
     }
-    this.removeEventListener("pointerenter", this._place);
-    this.removeEventListener("focusin", this._place);
-    globalThis.removeEventListener("resize", this._placeAtRest);
     this._stopPlacing();
     this.__disposer.forEach((d) => d());
     this.__disposer = [];
@@ -181,35 +264,6 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
     if (changed.has("address")) {
       this._updateAvailable();
       this._checkEmpty();
-    }
-  }
-
-  /**
-   * The control sits on the value's top end corner, like the page actions
-   * pencil, unless that corner is clipped by the theme or covered by a
-   * fixed or sticky bar; then it sits just inside the corner.
-   */
-  _place() {
-    if (!this.available || this.open) {
-      return;
-    }
-    this._placeNow();
-  }
-
-  _placeNow() {
-    const box = this.getBoundingClientRect();
-    const rtl = globalThis.getComputedStyle(this).direction === "rtl";
-    // the pencil's far edge, past the value's corner
-    const x = rtl ? box.left - 26 : box.right + 26;
-    // on a touch screen the pencil is always shown, so only what does not
-    // change with scrolling counts (a bar pinned over it scrolls away)
-    this.inside = !this._spotOpen(x, box.top - 14, this._touch);
-  }
-
-  /** a touch screen shows the pencil without pointing: place it up front */
-  _placeAtRest() {
-    if (this._touch && this.available && !this.open) {
-      this._placeNow();
     }
   }
 
@@ -291,72 +345,17 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
     panel.style.top = `${Math.round(top)}px`;
   }
 
-  /**
-   * Whether a point would show this element's control: on screen, inside
-   * every box that clips this element, and not under anything fixed or
-   * sticky that is not around the value. At rest only the screen's width
-   * and clipping boxes count, not where the page is scrolled to.
-   */
-  _spotOpen(x, y, atRest = false) {
-    if (x < 0 || x > globalThis.document.documentElement.clientWidth) {
-      return false;
-    }
-    if (!atRest && (y < 0 || y > globalThis.innerHeight)) {
-      return false;
-    }
-    // clipped by an ancestor (overflow other than visible)?
-    let node = this;
-    while (node) {
-      node =
-        node.parentElement ||
-        (node.getRootNode() && node.getRootNode().host) ||
-        null;
-      if (node && node.nodeType === 1) {
-        const cs = globalThis.getComputedStyle(node);
-        if (cs.overflowX !== "visible" || cs.overflowY !== "visible") {
-          const r = node.getBoundingClientRect();
-          if (y < r.top || y > r.bottom || x < r.left || x > r.right) {
-            return false;
-          }
-        }
-      }
-    }
-    if (atRest) {
-      return true;
-    }
-    // covered by a fixed or sticky layer (look inside shadow roots: a top
-    // bar draws its fixed bar there)?
-    let hit = globalThis.document.elementFromPoint(x, y);
-    while (hit && hit.shadowRoot) {
-      const inner = hit.shadowRoot.elementFromPoint(x, y);
-      if (!inner || inner === hit) {
-        break;
-      }
-      hit = inner;
-    }
-    while (hit) {
-      if (hit === this || hit.contains(this)) {
-        return true;
-      }
-      const pos = globalThis.getComputedStyle(hit).position;
-      if (pos === "fixed" || pos === "sticky") {
-        return false;
-      }
-      hit =
-        hit.parentElement ||
-        (hit.getRootNode() && hit.getRootNode().host) ||
-        null;
-    }
-    return true;
-  }
-
   get _field() {
     return inPlaceField(this.address);
   }
 
   _updateAvailable() {
     const field = this._field;
-    let ok = !!field && this._loggedIn && !this._editMode;
+    let ok =
+      !!field &&
+      this._loggedIn &&
+      !this._editMode &&
+      this._capabilityAllowed !== false;
     if (ok && field.scope === "page") {
       const item = this._items.find((i) => i.id === field.id);
       ok =
@@ -441,7 +440,7 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
     if (store && typeof store.playSound === "function") {
       store.playSound("click");
     }
-    ready
+    return ready
       .then(() => {
         this.open = true;
         return this.updateComplete;
@@ -487,6 +486,7 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
   }
 
   _close(refocus = true) {
+    this._saveOnUpload = false;
     this._stopPlacing();
     const wasPicking = this.open && this._kind !== "text";
     this.open = false;
@@ -534,6 +534,11 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
     this._draft = value;
     this._emitDraft(value);
     this.requestUpdate();
+    // a dropped file saves as soon as it is uploaded
+    if (this._saveOnUpload && value) {
+      this._saveOnUpload = false;
+      this._save();
+    }
   }
 
   _altChanged(e) {
@@ -580,6 +585,7 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
     const changed = value !== this._original;
     const altChanged =
       kind === "image" &&
+      !!field.altField &&
       remove !== true &&
       value !== "" &&
       (this._altDraft || "").trim() !== this._altOriginal;
@@ -596,7 +602,10 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
     }
     // the banner's alt text is its own single-field save, after the image
     if (ok && altChanged) {
-      ok = await this._send("site:imageAlt", (this._altDraft || "").trim());
+      ok = await this._send(
+        `site:${field.altField}`,
+        (this._altDraft || "").trim(),
+      );
     }
     if (!this.open) {
       return;
@@ -684,14 +693,18 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
           .value="${this._draft || ""}"
           @value-changed="${this._draftChanged}"
         ></hax-upload-field>
-        <simple-fields-field
-          class="hax-ui-simple-field"
-          type="textfield"
-          label="${this.t.bannerAlt}"
-          description="${this.t.altHint}"
-          .value="${this._altDraft || ""}"
-          @value-changed="${this._altChanged}"
-        ></simple-fields-field>
+        ${
+          this._field && this._field.altField
+            ? html`<simple-fields-field
+                class="hax-ui-simple-field"
+                type="textfield"
+                label="${this.t.bannerAlt}"
+                description="${this.t.altHint}"
+                .value="${this._altDraft || ""}"
+                @value-changed="${this._altChanged}"
+              ></simple-fields-field>`
+            : ""
+        }
         <span class="row"
           >${status}${this._renderActions(!!this._original)}</span
         >
@@ -714,9 +727,6 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
   }
 
   updated(changed) {
-    if (changed.has("available") && this.available) {
-      globalThis.requestAnimationFrame(() => this._placeAtRest());
-    }
     if (this.open && (changed.has("_status") || changed.has("_error"))) {
       this._fitPanel();
     }
@@ -795,41 +805,45 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
           outline: 2px dashed var(--hax-ui-primary, currentColor);
           outline-offset: 4px;
         }
-        /* the one control is the page actions pencil: a round sky blue
-           button on the value's top end corner, clear of the words it
-           changes. It takes no space and shows while the value is pointed
-           at or the control has focus; its name shows beside it */
+        /* an image file held over an image value: let go to use it */
+        :host([dropping]) {
+          outline: 3px solid var(--hax-ui-primary, currentColor);
+          outline-offset: 4px;
+        }
+        /* the one control: a rounded square pencil, the editor's top bar
+           primary button, inside the value's top end corner. Inside, so
+           the pointer stays on the value on its way to it; it takes no
+           space and shows while the value is pointed at or the control
+           has focus; its name shows beside it */
         .chip {
           position: absolute;
-          /* just past the corner, so it sits clear of the last letters */
-          inset-block-start: -16px;
-          inset-inline-end: -28px;
+          inset-block-start: 4px;
+          inset-inline-end: 4px;
           z-index: 2;
           display: inline-flex;
           align-items: center;
           justify-content: center;
           box-sizing: border-box;
-          width: 24px;
-          height: 24px;
+          width: 32px;
+          height: 32px;
           margin: 0;
           padding: 0;
           cursor: pointer;
-          color: var(--ddd-theme-default-white, #ffffff);
-          background-color: var(--ddd-theme-default-skyBlue, #009cde);
-          border: var(--ddd-border-xs, 1px solid #dddddd);
-          border-radius: var(--ddd-radius-circle, 50%);
+          color: var(--hax-ui-on-primary);
+          background-color: var(--hax-ui-primary);
+          border: 1px solid var(--hax-ui-on-primary);
+          border-radius: var(--hax-ui-radius-lg, 8px);
           box-shadow: var(
             --ddd-boxShadow-sm,
             rgba(0, 3, 33, 0.063) 0px 4px 8px 0px
           );
-          --simple-icon-height: 14px;
-          --simple-icon-width: 14px;
+          --simple-icon-height: 18px;
+          --simple-icon-width: 18px;
           opacity: 0;
           pointer-events: none;
         }
-        :host([inside]) .chip {
-          inset-block-start: 2px;
-          inset-inline-end: 2px;
+        .chip:hover {
+          background-color: var(--hax-ui-primary-hover);
         }
         :host(:hover) .chip,
         .chip:focus {
@@ -837,12 +851,11 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
           pointer-events: auto;
         }
         .chip:focus-visible {
-          outline: 2px solid var(--ddd-theme-default-skyBlue, #009cde);
+          outline: var(--hax-ui-focus-width, 2px) solid var(--hax-ui-focus);
           outline-offset: 2px;
         }
-        /* the control's name, drawn like a tooltip above the pencil (under
-           it when the pencil sits inside the corner); the button's own
-           label is what is read out */
+        /* the control's name, drawn like a tooltip under the pencil; the
+           button's own label is what is read out */
         .tip,
         .panel {
           color-scheme: dark;
@@ -861,7 +874,7 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
           border-radius: var(--hax-ui-radius, 4px);
         }
         .tip {
-          inset-block-end: calc(100% + 4px);
+          inset-block-start: calc(100% + 4px);
           inset-inline-end: 0;
           padding: 2px var(--hax-ui-gap-md, 8px);
           color: var(--hax-ui-text);
@@ -869,10 +882,6 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
           border: 1px solid var(--hax-ui-line-strong);
           pointer-events: none;
           opacity: 0;
-        }
-        :host([inside]) .tip {
-          inset-block-end: auto;
-          inset-block-start: calc(100% + 4px);
         }
         .chip:hover .tip,
         .chip:focus-visible .tip {

@@ -56,6 +56,29 @@ class SimpleBlogHeader extends SimpleColors {
         .teaserimage-image:hover {
           opacity: 1;
         }
+        /* the banner's in-place field fills the banner */
+        .teaserimage haxcms-in-place[available] {
+          position: absolute;
+          inset: 0;
+          z-index: 1;
+          display: block;
+        }
+        /* the logo's in-place field takes the logo's place so the pencil
+           sits on the logo */
+        .blog-header haxcms-in-place.logo-field[available] {
+          position: absolute;
+          width: 96px;
+          height: 96px;
+          margin-top: -48px;
+          right: 50%;
+          margin-right: -48px;
+          z-index: 99;
+          border-radius: 50%;
+        }
+        .logo-field[available] .blog-logo {
+          position: static;
+          margin: 0;
+        }
         .blog-logo {
           width: 96px;
           height: 96px;
@@ -138,6 +161,11 @@ class SimpleBlogHeader extends SimpleColors {
   }
   constructor() {
     super();
+    this._inPlaceDrafts = {};
+    // a picked banner or icon, drawn before it is saved
+    this.addEventListener("haxcms-in-place-draft", (e) =>
+      this._onInPlaceDraft(e),
+    );
     // prettier-ignore
     import(
       "@haxtheweb/haxcms-elements/lib/ui-components/site/site-title.js"
@@ -151,13 +179,30 @@ class SimpleBlogHeader extends SimpleColors {
   render() {
     return html`
       <div class="teaserimage">
-        <div
-          class="teaserimage-image"
-          style="background-image: url(${this.image});"
-        ></div>
+        <haxcms-in-place
+          class="banner-field"
+          address="site:image"
+          .value="${this._savedImage || ""}"
+          .alt="${this._savedImageAlt || ""}"
+          ><div
+            class="teaserimage-image"
+            style="background-image: url(${this._draft(
+              "site:image",
+              this.image,
+            )});"
+          ></div
+        ></haxcms-in-place>
       </div>
       <div class="blog-header">
-        <simple-icon class="blog-logo" icon="${this.icon}"></simple-icon>
+        <haxcms-in-place
+          class="logo-field"
+          address="site:icon"
+          .value="${this._savedIcon || ""}"
+          ><simple-icon
+            class="blog-logo"
+            icon="${this._draft("site:icon", this.icon)}"
+          ></simple-icon
+        ></haxcms-in-place>
         ${
           this.title
             ? html`<h1 class="site-title">
@@ -200,10 +245,31 @@ class SimpleBlogHeader extends SimpleColors {
       icon: {
         type: String,
       },
+      _savedImage: { type: String },
+      _savedImageAlt: { type: String },
+      _savedIcon: { type: String },
+      _inPlaceDrafts: { type: Object },
       title: {
         type: String,
       },
     };
+  }
+  /** a picked image or icon is drawn before it is saved */
+  _draft(address, drawn) {
+    const drafts = this._inPlaceDrafts || {};
+    return Object.prototype.hasOwnProperty.call(drafts, address)
+      ? drafts[address] || drawn
+      : drawn;
+  }
+  _onInPlaceDraft(e) {
+    const d = e && e.detail ? e.detail : {};
+    const drafts = { ...(this._inPlaceDrafts || {}) };
+    if (d.value === null || typeof d.value === "undefined") {
+      delete drafts[d.address];
+    } else {
+      drafts[d.address] = d.value;
+    }
+    this._inPlaceDrafts = drafts;
   }
   connectedCallback() {
     super.connectedCallback();
@@ -228,6 +294,23 @@ class SimpleBlogHeader extends SimpleColors {
             manifest,
             "metadata.theme.variables.icon",
             "icons:record-voice-over",
+          );
+          // what is saved, for the in-place fields (the defaults above are
+          // only what is drawn when nothing is)
+          this._savedImage = varGet(
+            manifest,
+            "metadata.theme.variables.image",
+            "",
+          );
+          this._savedImageAlt = varGet(
+            manifest,
+            "metadata.theme.variables.imageAlt",
+            "",
+          );
+          this._savedIcon = varGet(
+            manifest,
+            "metadata.theme.variables.icon",
+            "",
           );
           this.author = varGet(manifest, "metadata.author", {});
         });

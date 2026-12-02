@@ -29,6 +29,15 @@ export class ResumeTheme extends DDDSuper(HAXCMSLitElementTheme) {
 
   constructor() {
     super();
+    this._nameAddress = "site:title";
+    this._draftImage = "";
+    // a picked portrait is drawn before it is saved
+    this.addEventListener("haxcms-in-place-draft", (e) => {
+      const d = e && e.detail ? e.detail : {};
+      if (d.address === "site:authorImage") {
+        this._draftImage = d.value || "";
+      }
+    });
     this.t = this.t || {};
     this.t = {
       ...this.t,
@@ -68,8 +77,13 @@ export class ResumeTheme extends DDDSuper(HAXCMSLitElementTheme) {
             const author = this.manifest.metadata.author || {};
             // the site's title, not its machine name (site.name is the slug)
             this.siteTitle = this.manifest.title || site.name || "";
-            this.siteDescription = site.description || "";
+            // the site description is the manifest's (what in-place edits
+            // and the Details form save); metadata.site.description is older
+            this.siteDescription =
+              this.manifest.description || site.description || "";
             this.authorName = author.name || this.siteTitle;
+            // the name shown is the author's when set, else the site title
+            this._nameAddress = author.name ? "site:authorName" : "site:title";
             this.authorImage = author.image || "";
             this.authorEmail = author.email || "";
             this.authorPhone = author.phone || "";
@@ -99,6 +113,8 @@ export class ResumeTheme extends DDDSuper(HAXCMSLitElementTheme) {
       siteDescription: { type: String },
       authorName: { type: String },
       authorImage: { type: String },
+      _nameAddress: { type: String },
+      _draftImage: { type: String },
       authorEmail: { type: String },
       authorPhone: { type: String },
       authorLocation: { type: String },
@@ -167,6 +183,14 @@ export class ResumeTheme extends DDDSuper(HAXCMSLitElementTheme) {
           align-self: center;
         }
 
+        /* the portrait's in-place field fills the portrait */
+        .avatar-wrapper haxcms-in-place[available] {
+          display: block;
+          width: 100%;
+          height: 100%;
+          border-radius: var(--ddd-radius-circle);
+        }
+
         .avatar-wrapper::before {
           content: "";
           position: absolute;
@@ -228,6 +252,8 @@ export class ResumeTheme extends DDDSuper(HAXCMSLitElementTheme) {
           margin: var(--ddd-spacing-4) 0 var(--ddd-spacing-2) 0;
           color: var(--ddd-theme-default-white);
           line-height: 1.2;
+          /* a long one-word name wraps rather than running off the screen */
+          overflow-wrap: anywhere;
         }
 
         .subtitle {
@@ -528,35 +554,47 @@ export class ResumeTheme extends DDDSuper(HAXCMSLitElementTheme) {
           aria-label="${this.t.contactInformation}"
         >
           <div class="avatar-wrapper" part="avatar-wrapper">
-            ${
-              this.authorImage
-                ? html`<img
-                    class="avatar"
-                    src="${this.authorImage}"
-                    alt="${this.authorName}"
-                    part="avatar"
-                    fetchpriority="high"
-                  />`
-                : html`<div
-                    class="avatar-placeholder"
-                    part="avatar"
-                    aria-label="${this.authorName}"
-                  >
-                    ${
-                      this.authorName
-                        ? this.authorName
-                            .split(" ")
-                            .map((n) => n[0])
-                            .join("")
-                            .slice(0, 2)
-                        : "R"
-                    }
-                  </div>`
-            }
+            <haxcms-in-place
+              address="site:authorImage"
+              .value="${this.authorImage || ""}"
+            >
+              ${
+                this._draftImage || this.authorImage
+                  ? html`<img
+                      class="avatar"
+                      src="${this._draftImage || this.authorImage}"
+                      alt="${this.authorName}"
+                      part="avatar"
+                      fetchpriority="high"
+                    />`
+                  : html`<div
+                      class="avatar-placeholder"
+                      part="avatar"
+                      aria-label="${this.authorName}"
+                    >
+                      ${
+                        this.authorName
+                          ? this.authorName
+                              .split(" ")
+                              .map((n) => n[0])
+                              .join("")
+                              .slice(0, 2)
+                          : "R"
+                      }
+                    </div>`
+              }
+            </haxcms-in-place>
           </div>
           ${
             this.authorName
-              ? html`<h1 class="name" part="name">${this.authorName}</h1>`
+              ? html`<h1 class="name" part="name">
+                  <haxcms-in-place
+                    address="${this._nameAddress || "site:title"}"
+                    ><span data-in-place-text
+                      >${this.authorName}</span
+                    ></haxcms-in-place
+                  >
+                </h1>`
               : ``
           }
           <p class="subtitle" part="subtitle">

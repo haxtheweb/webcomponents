@@ -853,6 +853,8 @@ class NightDraftTheme extends DDDSuper(HAXCMSLitElementTheme) {
           letter-spacing: 0.22em;
           text-transform: uppercase;
           color: var(--night-draft-moon);
+          /* a long one-word title wraps rather than running off the screen */
+          overflow-wrap: anywhere;
         }
         .hint {
           margin: var(--ddd-spacing-0);
@@ -1296,7 +1298,14 @@ class NightDraftTheme extends DDDSuper(HAXCMSLitElementTheme) {
               style="${image ? `background-image: ${image}` : ""}"
             >
               <div class="banner-copy">
-                <h1>${item.title}</h1>
+                <h1>
+                  <haxcms-in-place
+                    address="${item.id ? `page:title:${item.id}` : ""}"
+                    ><span data-in-place-text
+                      >${item.title}</span
+                    ></haxcms-in-place
+                  >
+                </h1>
                 <span class="when">${this._date(item)}</span>
               </div>
               <div class="flash" aria-hidden="true"></div>

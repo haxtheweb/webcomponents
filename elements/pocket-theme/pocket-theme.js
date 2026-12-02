@@ -1243,7 +1243,14 @@ class PocketTheme extends HAXCMSLitElementTheme {
         }
         <div class="titles">
           ${kind === "home" ? html`<span class="pill">${this.t.welcomeTo}</span>` : ""}
-          <h1>${kind === "home" ? this.siteTitle : item.title}</h1>
+          <h1>
+            <haxcms-in-place
+              address="${kind === "home" ? "site:title" : `page:title:${item.id}`}"
+              ><span data-in-place-text
+                >${kind === "home" ? this.siteTitle : item.title}</span
+              ></haxcms-in-place
+            >
+          </h1>
         </div>
       </header>
     `;
@@ -1268,7 +1275,11 @@ class PocketTheme extends HAXCMSLitElementTheme {
       </div>
       <div class="stop-head">
         ${img ? html`<div class="art" style="background-image:url('${img}')" role="presentation"></div>` : ""}
-        <h1>${item.title}</h1>
+        <h1>
+          <haxcms-in-place address="page:title:${item.id}"
+            ><span data-in-place-text>${item.title}</span></haxcms-in-place
+          >
+        </h1>
       </div>
     `;
   }

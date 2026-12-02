@@ -165,7 +165,9 @@ describe("ResumeTheme behavior", () => {
     const avatar = root.querySelector("img.avatar[part='avatar']");
     expect(avatar.getAttribute("src")).to.equal("jane.jpg");
     expect(avatar.getAttribute("alt")).to.equal("Jane Doe");
-    expect(root.querySelector("h1.name").textContent).to.equal("Jane Doe");
+    expect(root.querySelector("h1.name").textContent.trim()).to.equal(
+      "Jane Doe",
+    );
     expect(root.querySelector("p.subtitle").textContent.trim()).to.equal(
       "Senior rocket scientist",
     );

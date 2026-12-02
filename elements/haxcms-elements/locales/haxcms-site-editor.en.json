@@ -57,5 +57,7 @@
   "inPlaceFieldSiteIcon": "Site icon",
   "inPlaceFieldPageIcon": "Page icon",
   "inPlaceFieldBanner": "Banner",
-  "inPlaceFieldBannerAlt": "Banner alt text"
+  "inPlaceFieldBannerAlt": "Banner alt text",
+  "inPlaceFieldAuthorName": "Author name",
+  "inPlaceFieldAuthorImage": "Author image"
 }

@@ -79,9 +79,34 @@ describe("HAXCMSInPlaceFields", () => {
     expect(inPlaceOperations("nope")).to.deep.equal([]);
   });
 
+  it("takes the author's name and portrait as site fields", () => {
+    expect(inPlaceField("site:authorName")).to.include({
+      operation: "setAuthorName",
+      kind: "text",
+    });
+    expect(inPlaceField("site:authorImage")).to.include({
+      operation: "setAuthorImage",
+      kind: "image",
+    });
+    // a portrait's alt text is the author's name, not a field of its own
+    expect(inPlaceField("site:authorImage").altField).to.equal(undefined);
+    expect(SITE_DETAIL_OPERATIONS).to.include.members([
+      "setAuthorName",
+      "setAuthorImage",
+    ]);
+  });
+
   it("has an English name for every field", () => {
     ["site", "page"].forEach((scope) => {
-      ["title", "description", "icon", "image", "imageAlt"].forEach((f) => {
+      [
+        "title",
+        "description",
+        "icon",
+        "image",
+        "imageAlt",
+        "authorName",
+        "authorImage",
+      ].forEach((f) => {
         const field = inPlaceField(
           scope === "site" ? `site:${f}` : `page:${f}:p`,
         );
