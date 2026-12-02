@@ -48,6 +48,17 @@ export class SiteActiveMediaBanner extends I18NMixin(DDDSuper(LitElement)) {
     });
 
     this.__disposer = this.__disposer ? this.__disposer : [];
+    // a picked image shows in the banner before it is saved
+    this._draftImage = "";
+    this.addEventListener("haxcms-in-place-draft", (e) => {
+      const d = e && e.detail ? e.detail : {};
+      if (
+        typeof d.address === "string" &&
+        d.address.startsWith("page:image:")
+      ) {
+        this._draftImage = typeof d.value === "string" ? d.value : "";
+      }
+    });
 
     this.__disposer.push(
       autorun((_reaction) => {
@@ -67,9 +78,11 @@ export class SiteActiveMediaBanner extends I18NMixin(DDDSuper(LitElement)) {
         const _mobx_val_0 = toJS(store.activeItem);
         applyFromStore(_reaction, () => {
           let activeItem = _mobx_val_0;
+          // the page's id names its in-place values (image, description)
+          // whether or not it has a description yet
+          this._activeId = activeItem && activeItem.id ? activeItem.id : "";
           if (activeItem && activeItem.description) {
             this.description = activeItem.description;
-            this._activeId = activeItem.id || "";
           }
         });
       }),
@@ -94,6 +107,7 @@ export class SiteActiveMediaBanner extends I18NMixin(DDDSuper(LitElement)) {
       icon: { type: String },
       description: { type: String },
       _activeId: { type: String, attribute: false },
+      _draftImage: { type: String, attribute: false },
     };
   }
 
@@ -131,6 +145,23 @@ export class SiteActiveMediaBanner extends I18NMixin(DDDSuper(LitElement)) {
           width: 100%;
           height: 100%;
           z-index: -1;
+        }
+        /* logged in, outside edit mode: the image's in-place wrapper is the
+           whole banner, and the title block lets the pointer through to it
+           except over its own values (to anyone else the wrapper is not
+           there) */
+        .image-field[available] {
+          position: absolute;
+          inset: 0;
+          display: block;
+          max-width: none;
+          border-radius: 0;
+        }
+        .media-banner:has(.image-field[available]) .content {
+          pointer-events: none;
+        }
+        .media-banner:has(.image-field[available]) .content * {
+          pointer-events: auto;
         }
         .content {
           position: relative;
@@ -254,12 +285,16 @@ export class SiteActiveMediaBanner extends I18NMixin(DDDSuper(LitElement)) {
       ${
         this.mediaType === "image"
           ? html` <div class="media-banner">
-              <img
-                crossorigin="anonymous"
-                src="${this.mediaSource}"
-                alt=""
-                fetchpriority="high"
-              />
+              <haxcms-in-place
+                class="image-field"
+                address="${this._activeId ? `page:image:${this._activeId}` : ""}"
+                .value="${this.mediaSource}"
+                ><img
+                  crossorigin="anonymous"
+                  src="${this._draftImage || this.mediaSource}"
+                  alt=""
+                  fetchpriority="high"
+              /></haxcms-in-place>
               ${
                 this.fileExt === "gif"
                   ? html`<div class="content">

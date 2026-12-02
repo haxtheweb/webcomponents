@@ -86,10 +86,14 @@ class SiteActiveTitle extends I18NMixin(LitElement) {
                   ${
                     this.icon
                       ? html`
-                          <simple-icon-lite
-                            class="site-active-title-icon"
-                            icon="${this.icon}"
-                          ></simple-icon-lite>
+                          <haxcms-in-place
+                            address="${this._inPlaceIconAddress()}"
+                            .value="${this.icon}"
+                            ><simple-icon-lite
+                              class="site-active-title-icon"
+                              icon="${this._draftIcon || this.icon}"
+                            ></simple-icon-lite
+                          ></haxcms-in-place>
                         `
                       : ``
                   }
@@ -118,6 +122,14 @@ class SiteActiveTitle extends I18NMixin(LitElement) {
       return `page:title:${this._activeId}`;
     }
     return "";
+  }
+  /**
+   * The icon beside the title is the active page's own icon (metadata.icon)
+   * when the heading shows the active page's own title.
+   */
+  _inPlaceIconAddress() {
+    const title = this._inPlaceAddress();
+    return title ? title.replace("page:title:", "page:icon:") : "";
   }
   /**
    * LitElement life cycle - property changed
@@ -232,6 +244,7 @@ class SiteActiveTitle extends I18NMixin(LitElement) {
   static get properties() {
     return {
       _activeId: { type: String, attribute: false },
+      _draftIcon: { type: String, attribute: false },
       __title: {
         type: String,
       },
@@ -302,6 +315,15 @@ class SiteActiveTitle extends I18NMixin(LitElement) {
     this.dynamicMethodology = "active";
     this.__title = "";
     this.icon = null;
+    this._draftIcon = "";
+    // a picked icon shows beside the title before it is saved (null: the
+    // saved one again)
+    this.addEventListener("haxcms-in-place-draft", (e) => {
+      const d = e && e.detail ? e.detail : {};
+      if (typeof d.address === "string" && d.address.startsWith("page:icon:")) {
+        this._draftIcon = typeof d.value === "string" ? d.value : "";
+      }
+    });
     this.hideTitle = false;
     this._activeHideTitle = false;
     this.activePageBreak = store.platformAllows("pageBreak");

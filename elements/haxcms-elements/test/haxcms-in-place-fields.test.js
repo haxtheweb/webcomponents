@@ -53,7 +53,6 @@ describe("HAXCMSInPlaceFields", () => {
       "site:title:extra",
       "page:title",
       "page:title:",
-      "page:image:item-1",
       "page:title:../../etc",
       "page:title:a b",
       "page:title:<img>",
@@ -75,6 +74,7 @@ describe("HAXCMSInPlaceFields", () => {
       "setTitle",
       "setDescription",
       "setIcon",
+      "setImage",
     ]);
     expect(inPlaceOperations("nope")).to.deep.equal([]);
   });

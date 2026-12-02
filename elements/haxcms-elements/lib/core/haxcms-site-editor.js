@@ -72,12 +72,15 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       itemUpdateEndpointUnavailable: "Item update endpoint is not available.",
       inPlaceSaved: "{field} saved",
       inPlaceRefused: "That value cannot be changed in place.",
+      inPlaceWhileEditing:
+        "Save or cancel your page edits first, then change this in place.",
       inPlaceFieldSiteTitle: "Site title",
       inPlaceFieldSiteDescription: "Site description",
       inPlaceFieldPageTitle: "Page title",
       inPlaceFieldPageDescription: "Page description",
       inPlaceFieldSiteIcon: "Site icon",
       inPlaceFieldPageIcon: "Page icon",
+      inPlaceFieldPageImage: "Page image",
       inPlaceFieldBanner: "Banner",
       inPlaceFieldBannerAlt: "Banner alt text",
       inPlaceFieldAuthorName: "Author name",
@@ -3185,6 +3188,12 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
    * the allow-list (HAXCMSInPlaceFields.js): same scope, same operation and
    * the same page, or nothing is sent. The sender's respond(ok) hears how
    * it went; an in-place save's toast names the field.
+   *
+   * No in-place save while the page is open in HAX (edit mode): the editor
+   * owns the page then, and its page-break carries the title, description
+   * and icon it will save, so a change from outside would rewrite what the
+   * person is editing (and could undo a title they just typed). Saves
+   * without an address (the editor's own page details) are not affected.
    */
   async _detailsSave(e, scope) {
     const detail =
@@ -3196,6 +3205,17 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     delete clean.address;
     let successMessage = null;
     if (Object.prototype.hasOwnProperty.call(detail, "address")) {
+      if (toJS(store.editMode)) {
+        store.toast(this.t.inPlaceWhileEditing, 3000, {
+          fire: true,
+          tone: "danger",
+        });
+        store.playSound("error");
+        if (respond) {
+          respond(false);
+        }
+        return false;
+      }
       const field = inPlaceField(detail.address);
       const pageId = String(detail.id || detail.idOrSlug || "");
       if (

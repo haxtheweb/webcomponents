@@ -1197,16 +1197,25 @@ class JourneyTheme extends HAXCMSLitElementTheme {
   }
 
   _renderAuthorImage() {
-    return this.manifest.metadata.author.image
-      ? html` <img
-          class="author-image"
-          loading="lazy"
-          decoding="async"
-          fetchpriority="low"
-          src="${this.manifest.metadata.author.image}"
-          alt="${this.manifest.metadata.author.name}"
-        />`
-      : ``;
+    const saved = this.manifest.metadata.author.image;
+    if (!saved) {
+      return ``;
+    }
+    const img = html`<img
+      class="author-image"
+      loading="lazy"
+      decoding="async"
+      fetchpriority="low"
+      src="${this._draft("site:authorImage", saved)}"
+      alt="${this.manifest.metadata.author.name}"
+    />`;
+    // the header portrait changes in place when the header is not a link
+    // (a link is never wrapped from inside)
+    return this._editsInPlace
+      ? html`<haxcms-in-place address="site:authorImage" .value="${saved}"
+          >${img}</haxcms-in-place
+        >`
+      : img;
   }
 
   _renderSiteHeading() {
@@ -1472,20 +1481,27 @@ class JourneyTheme extends HAXCMSLitElementTheme {
       <footer>
         <div class="author">
           <div class="spacing">
-            <a href="${this.basePath}" title="${this.t.home}"
-              >${
-                this.manifest.metadata.author.image
-                  ? html` <img
-                      class="author-image"
-                      loading="lazy"
-                      decoding="async"
-                      fetchpriority="low"
-                      src="${this.manifest.metadata.author.image}"
-                      alt="${this.manifest.metadata.author.name}"
-                    />`
-                  : ``
-              }
-            </a>
+            <haxcms-in-place
+              address="${this.manifest.metadata.author.image ? "site:authorImage" : ""}"
+              .value="${this.manifest.metadata.author.image}"
+              ><a href="${this.basePath}" title="${this.t.home}"
+                >${
+                  this.manifest.metadata.author.image
+                    ? html` <img
+                        class="author-image"
+                        loading="lazy"
+                        decoding="async"
+                        fetchpriority="low"
+                        src="${this._draft(
+                          "site:authorImage",
+                          this.manifest.metadata.author.image,
+                        )}"
+                        alt="${this.manifest.metadata.author.name}"
+                      />`
+                    : ``
+                }
+              </a></haxcms-in-place
+            >
             <div class="h1">
               <haxcms-in-place address="site:title"
                 ><span data-in-place-text

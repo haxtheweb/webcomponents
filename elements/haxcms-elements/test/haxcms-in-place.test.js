@@ -103,6 +103,24 @@ describe("haxcms-in-place", () => {
     await waitUntil(() => !el.available);
   });
 
+  it("closes without saving when edit mode starts, and cannot send in it", async () => {
+    login();
+    const el = await text("site:title", "Site");
+    await waitUntil(() => el.available);
+    el.shadowRoot.querySelector(".chip").click();
+    await waitUntil(() => el.open);
+    el.shadowRoot.querySelector(".edit").textContent = "Changed";
+    store.editMode = true;
+    await waitUntil(() => !el.open && !el.available);
+    // a save called anyway (a key press already queued) sends nothing
+    await el._save();
+    // neither does a double click or a drop
+    el.dispatchEvent(new MouseEvent("dblclick", { bubbles: true }));
+    expect(el.open).to.equal(false);
+    expect(seen).to.deep.equal([]);
+    store.editMode = false;
+  });
+
   it("offers nothing for an address that is not on the list", async () => {
     login();
     const el = await text("site:content", "x");

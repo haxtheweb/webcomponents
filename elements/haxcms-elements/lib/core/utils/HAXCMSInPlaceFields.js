@@ -106,6 +106,14 @@ const FIELDS = {
       required: false,
       label: "pageIcon",
     },
+    // metadata.image, through updateItem setImage (both backends)
+    image: {
+      operation: "setImage",
+      key: "image",
+      kind: "image",
+      required: false,
+      label: "pageImage",
+    },
   },
 };
 
@@ -117,6 +125,7 @@ export const IN_PLACE_FIELD_LABELS = {
   pageDescription: "Page description",
   siteIcon: "Site icon",
   pageIcon: "Page icon",
+  pageImage: "Page image",
   banner: "Banner",
   bannerAlt: "Banner alt text",
   authorName: "Author name",

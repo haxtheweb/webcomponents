@@ -559,6 +559,11 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
     if (this._saving) {
       return;
     }
+    // never sends once the control is gone (edit mode started, logged out)
+    if (!this.available) {
+      this._close(false);
+      return;
+    }
     const field = this._field;
     if (!field) {
       this._close();

@@ -196,6 +196,33 @@ describe("haxcms-site-editor in-place saves", () => {
     expect(toasts).to.deep.equal(["That value cannot be changed in place."]);
   });
 
+  it("refuses every in-place save while the page is open in HAX", async () => {
+    const editMode = store.editMode;
+    store.editMode = true;
+    const answers = [];
+    const ok = await save(
+      {
+        operation: "setTitle",
+        address: "page:title:about",
+        title: "x",
+        id: "about",
+        idOrSlug: "about",
+        respond: (r) => answers.push(r),
+      },
+      "page",
+    );
+    expect(ok).to.equal(false);
+    expect(answers).to.deep.equal([false]);
+    expect(sent).to.deep.equal([]);
+    expect(toasts).to.deep.equal([
+      "Save or cancel your page edits first, then change this in place.",
+    ]);
+    // the editor's own saves (no address) still go through
+    await save({ operation: "setDescription", description: "d" }, "site");
+    expect(sent.length).to.equal(1);
+    store.editMode = editMode;
+  });
+
   it("keeps saves without an address working as before", async () => {
     await save({ operation: "setDescription", description: "d" }, "site");
     expect(sent).to.deep.equal([
