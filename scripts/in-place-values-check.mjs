@@ -264,13 +264,38 @@ async function findUnwrapped(patience) {
     }
     return parts.join(" > ");
   };
+  // text drawn inside a picture (an element with role="img", like a TV
+  // screen's title sequence) is part of that picture, not a value to type
+  // into; it passes when the same value is also drawn, wrapped, elsewhere
+  // on the page, and is a finding when it is not
+  const pictured = (el) => {
+    let n = el;
+    while (n && n !== theme) {
+      if (n.getAttribute && n.getAttribute("role") === "img") {
+        return true;
+      }
+      // follow the drawn (flattened) tree: a slotted program sits in the
+      // slot it is drawn in, inside the picture
+      n = n.assignedSlot || n.parentNode || n.host;
+      if (n && n.nodeType === 11) {
+        n = n.host;
+      }
+    }
+    return false;
+  };
+  const wrappedSeen = {};
+  const inPicture = {};
   // every value seen drawn, wrapped or not: a theme that shows none of
   // them was not measured (the markers did not reach it)
   const seen = {};
   const note = (field, el) => {
     if (el && shown(el) && !skip(el)) {
       seen[field] = 1;
-      if (!wrapped(el)) {
+      if (wrapped(el)) {
+        wrappedSeen[field] = 1;
+      } else if (pictured(el)) {
+        inPicture[field] = inPicture[field] || describe(el);
+      } else {
         found[field] = 1;
         where[field] = where[field] || describe(el);
       }
@@ -334,6 +359,12 @@ async function findUnwrapped(patience) {
   for (let i = 0; i < 6; i++) {
     await wait(500);
     look();
+  }
+  for (const [field, at] of Object.entries(inPicture)) {
+    if (!wrappedSeen[field]) {
+      found[field] = 1;
+      where[field] = where[field] || `${at} (in a picture, and not wrapped anywhere else)`;
+    }
   }
   return { found, where, seen: Object.keys(seen), stuck: true };
 }

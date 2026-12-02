@@ -65,6 +65,10 @@ const TYPE_PROPS = [
  *   written to: typing happens in this element's own field
  * - a required value is never saved blank
  *
+ * A text value drawn inside a picture (role="img": a title in an animated
+ * screen) wraps the picture with the `panel` attribute and passes the text
+ * as .value: the pencil opens a text field in a panel.
+ *
  * @element haxcms-in-place
  */
 export class HAXCMSInPlace extends I18NMixin(LitElement) {
@@ -87,6 +91,13 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
        * full-bleed banner), where an outline around it would be off screen
        */
       inset: { type: Boolean, reflect: true },
+      /**
+       * a text value drawn inside a picture (a title in an animated
+       * screen): it is typed into a field in a panel, as the license and
+       * email are, rather than over the picture; pass the saved text as
+       * .value
+       */
+      panel: { type: Boolean, reflect: true },
       open: { type: Boolean, reflect: true },
       // an image file is being dragged over an image value
       dropping: { type: Boolean, reflect: true },
@@ -109,6 +120,7 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
     this._altOriginal = "";
     this.available = false;
     this.open = false;
+    this.panel = false;
     this.below = false;
     this._status = "";
     this._error = false;
@@ -472,6 +484,9 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
 
   get _kind() {
     const field = this._field;
+    if (field && field.kind === "text" && this.panel) {
+      return "field";
+    }
     return field ? field.kind : "text";
   }
 
@@ -664,7 +679,7 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
       this._close();
       return;
     }
-    const kind = field.kind;
+    const kind = this._kind;
     let value;
     if (kind === "text") {
       const input = this._input;

@@ -503,6 +503,53 @@ describe("haxcms-in-place", () => {
     ]);
   });
 
+  it("types a text value drawn in a picture into a panel field", async () => {
+    login();
+    const el = await fixture(
+      html`<haxcms-in-place address="page:title:about" panel value="About"
+        ><div role="img" aria-label="Title sequence for About">
+          <span>ABOUT</span>
+        </div></haxcms-in-place
+      >`,
+    );
+    await waitUntil(() => el.available);
+    el.shadowRoot.querySelector(".chip").click();
+    await waitUntil(
+      () => el.open && el.shadowRoot.querySelector("simple-fields-field"),
+      "panel opens",
+      { timeout: 5000 },
+    );
+    // nothing is typed over the picture
+    expect(el.shadowRoot.querySelector(".edit")).to.equal(null);
+    const field = el.shadowRoot.querySelector("simple-fields-field");
+    expect(field.getAttribute("type")).to.equal("text");
+    expect(field.value).to.equal("About");
+    // a page title is never saved blank
+    field.dispatchEvent(
+      new CustomEvent("value-changed", { detail: { value: " " } }),
+    );
+    el.shadowRoot.querySelector(".act").click();
+    await el.updateComplete;
+    expect(el.open).to.equal(true);
+    expect(seen.length).to.equal(0);
+    field.dispatchEvent(
+      new CustomEvent("value-changed", { detail: { value: "About us" } }),
+    );
+    await field.updateComplete;
+    field.shadowRoot.querySelector("input").dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: "Enter",
+        bubbles: true,
+        composed: true,
+      }),
+    );
+    await waitUntil(() => !el.open);
+    expect(seen.length).to.equal(1);
+    expect(seen[0][0]).to.equal("haxcms-save-node-details");
+    expect(seen[0][1].address).to.equal("page:title:about");
+    expect(seen[0][1].title).to.equal("About us");
+  });
+
   it("offers the value on top: over the text, the text; elsewhere, the image", async () => {
     login();
     const outer = await fixture(

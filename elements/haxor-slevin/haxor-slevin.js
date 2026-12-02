@@ -66,6 +66,35 @@ class HaxorSlevin extends I18NMixin(
         .article-link {
           display: block;
         }
+        /* logged in: a post card is not one link. The title is the post's
+           link, a cover link under the values opens the post from the rest
+           of the card, and the title and description sit above it so their
+           pencils can be reached; elsewhere on the card is its image's */
+        .in-place-card {
+          position: relative;
+          display: block;
+        }
+        .in-place-card > .card-image[available] {
+          display: block;
+          max-width: none;
+          border-radius: 0;
+        }
+        .in-place-card a.cover {
+          position: absolute;
+          inset: 0;
+          z-index: 1;
+        }
+        .in-place-card accent-card haxcms-in-place[available] {
+          z-index: 2;
+        }
+        .in-place-card a.card-title {
+          color: inherit;
+          text-decoration: none;
+        }
+        .in-place-card:hover a.card-title {
+          text-decoration: underline;
+        }
+        .in-place-card a.card-title:focus-visible,
         .article-link:focus-visible {
           outline: 2px solid
             light-dark(
@@ -141,6 +170,7 @@ class HaxorSlevin extends I18NMixin(
           text-align: center;
           margin: 0 0 var(--ddd-spacing-6);
           padding: 0 var(--ddd-spacing-4);
+          overflow-wrap: anywhere;
         }
         :host([selected-page="1"]) #home {
           display: none;
@@ -429,34 +459,31 @@ class HaxorSlevin extends I18NMixin(
             limit="10"
             sort='{"created": "ASC"}'
           ></site-query>
-          ${this.__mainPosts.map(
-            (post) =>
-              html` <a class="article-link" href="${post.slug}">
-                <accent-card
-                  image-align="center"
-                  image-valign="top"
-                  accent-background
-                  accent-color="${this.color}"
-                  accent-heading
-                  horizontal
-                  image-src="${
-                    post.metadata && post.metadata.image
-                      ? post.metadata.image
-                      : this.image
-                  }"
-                  image-alt="${post.title}"
-                >
-                  <div slot="heading"><h2>${post.title}</h2></div>
-                  <p slot="content">
-                    <date-chip
-                      unix
-                      timestamp="${post.metadata.created}"
-                      accent-color="${this.color}"
-                    ></date-chip>
-                    ${post.description}
-                  </p>
-                </accent-card></a
-              >`,
+          ${this.__mainPosts.map((post) =>
+            this.editsInPlace
+              ? this._inPlaceCard(post, "article-link")
+              : html` <a class="article-link" href="${post.slug}">
+                  <accent-card
+                    image-align="center"
+                    image-valign="top"
+                    accent-background
+                    accent-color="${this.color}"
+                    accent-heading
+                    horizontal
+                    image-src="${this._postImage(post)}"
+                    image-alt="${post.title}"
+                  >
+                    <div slot="heading"><h2>${post.title}</h2></div>
+                    <p slot="content">
+                      <date-chip
+                        unix
+                        timestamp="${post.metadata.created}"
+                        accent-color="${this.color}"
+                      ></date-chip>
+                      ${post.description}
+                    </p>
+                  </accent-card></a
+                >`,
           )}
           <site-region name="footerPrimary"></site-region>
         </div>
@@ -494,36 +521,34 @@ class HaxorSlevin extends I18NMixin(
             start-index="${this.activeManifestIndexCounter}"
             sort='{"created": "ASC"}'
           ></site-query>
-          ${this.__followUpPosts.map(
-            (post) => html`
-              <a class="article-link-bottom" href="${post.slug}">
-                <accent-card
-                  image-align="center"
-                  image-valign="top"
-                  accent-background
-                  accent-color="${this.color}"
-                  accent-heading
-                  horizontal
-                  image-src="${
-                    post.metadata && post.metadata.image
-                      ? post.metadata.image
-                      : this.image
-                  }"
-                  image-alt="${post.title}"
-                >
-                  <div slot="heading"><h2>${post.title}</h2></div>
-                  <div slot="subheading">
-                    <simple-datetime
-                      unix
-                      timestamp="${post.metadata.created}"
-                    ></simple-datetime>
-                  </div>
-                  <div slot="content">
-                    <p>${post.description}</p>
-                  </div>
-                </accent-card></a
-              >
-            `,
+          ${this.__followUpPosts.map((post) =>
+            this.editsInPlace
+              ? this._inPlaceCard(post, "article-link-bottom")
+              : html`
+                  <a class="article-link-bottom" href="${post.slug}">
+                    <accent-card
+                      image-align="center"
+                      image-valign="top"
+                      accent-background
+                      accent-color="${this.color}"
+                      accent-heading
+                      horizontal
+                      image-src="${this._postImage(post)}"
+                      image-alt="${post.title}"
+                    >
+                      <div slot="heading"><h2>${post.title}</h2></div>
+                      <div slot="subheading">
+                        <simple-datetime
+                          unix
+                          timestamp="${post.metadata.created}"
+                        ></simple-datetime>
+                      </div>
+                      <div slot="content">
+                        <p>${post.description}</p>
+                      </div>
+                    </accent-card></a
+                  >
+                `,
           )}
           <nav
             class="social-float hide-small ${this.stateClass}"
@@ -608,6 +633,84 @@ class HaxorSlevin extends I18NMixin(
    * Store the tag name to make it easier to obtain directly.
    * @notice function name must be here for tooling to operate correctly
    */
+  /**
+   * A post's card image: its own, else the site's
+   */
+  _postImage(post) {
+    return post.metadata && post.metadata.image
+      ? post.metadata.image
+      : this.image;
+  }
+  /**
+   * A post card for a logged-in person outside edit mode: the card is not
+   * one link, so the post's title, description and image each change in
+   * place. The title is the post's link, and a cover link under the values
+   * makes the rest of the card open the post. The image is addressed to
+   * what is drawn: the post's own, else the site's.
+   */
+  _inPlaceCard(post, linkClass) {
+    const own = !!(post.metadata && post.metadata.image);
+    const bottom = linkClass === "article-link-bottom";
+    // the same structure the visitor's card has, the description wrapped
+    const description = html`<haxcms-in-place
+      address="page:description:${post.id}"
+      ><span data-in-place-text>${post.description}</span></haxcms-in-place
+    >`;
+    return html`<div class="${linkClass} in-place-card">
+      <haxcms-in-place
+        class="card-image"
+        address="${own ? `page:image:${post.id}` : "site:image"}"
+        .value="${this._postImage(post)}"
+        ><accent-card
+          image-align="center"
+          image-valign="top"
+          accent-background
+          accent-color="${this.color}"
+          accent-heading
+          horizontal
+          image-src="${this._postImage(post)}"
+          image-alt="${post.title}"
+        >
+          <div slot="heading">
+            <h2>
+              <haxcms-in-place address="page:title:${post.id}"
+                ><a class="card-title" href="${post.slug}"
+                  ><span data-in-place-text>${post.title}</span></a
+                ></haxcms-in-place
+              >
+            </h2>
+          </div>
+          ${
+            bottom
+              ? html`<div slot="subheading">
+                  <simple-datetime
+                    unix
+                    timestamp="${post.metadata.created}"
+                  ></simple-datetime>
+                </div>`
+              : ``
+          }
+          ${
+            bottom
+              ? html`<div slot="content"><p>${description}</p></div>`
+              : html`<p slot="content">
+                  <date-chip
+                    unix
+                    timestamp="${post.metadata.created}"
+                    accent-color="${this.color}"
+                  ></date-chip>
+                  ${description}
+                </p>`
+          }</accent-card
+        ><a
+          class="cover"
+          href="${post.slug}"
+          tabindex="-1"
+          aria-hidden="true"
+        ></a
+      ></haxcms-in-place>
+    </div>`;
+  }
   static get tag() {
     return "haxor-slevin";
   }

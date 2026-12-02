@@ -903,6 +903,15 @@ class JourneyTheme extends HAXCMSLitElementTheme {
           line-height: normal;
           margin: var(--ddd-spacing-4);
         }
+        /* logged in: the avatar's wrapper takes the link's margin, so its
+           outline and pencil sit on the image */
+        .child-pages-container haxcms-in-place[available] {
+          margin: var(--ddd-spacing-4);
+        }
+        .child-pages-container haxcms-in-place[available] > .child-page-link {
+          display: block;
+          margin: 0;
+        }
         .child-page-link img {
           width: var(--ddd-spacing-20);
           height: var(--ddd-spacing-20);
@@ -1429,35 +1438,47 @@ class JourneyTheme extends HAXCMSLitElementTheme {
                                       position="bottom"
                                       >${child.title}</simple-tooltip
                                     >
-                                    <a
-                                      id="v-${child.id}"
-                                      href="${child.slug}"
-                                      aria-label="${child.title}"
-                                      class="child-page-link"
-                                      >${
+                                    <haxcms-in-place
+                                      address="${
                                         child.metadata.image
-                                          ? html`<img
-                                              src="${child.metadata.image}"
-                                              loading="lazy"
-                                              decoding="async"
-                                              fetchpriority="low"
-                                              alt="${child.title}"
-                                            />`
-                                          : html`<img
-                                              loading="lazy"
-                                              decoding="async"
-                                              fetchpriority="low"
-                                              src="${
-                                                this.manifest.metadata.author
-                                                  .image
-                                              }"
-                                              alt="${
-                                                this.manifest.metadata.author
-                                                  .name
-                                              }"
-                                            />`
-                                      }
-                                    </a>
+                                          ? `page:image:${child.id}`
+                                          : "site:authorImage"
+                                      }"
+                                      .value="${
+                                        child.metadata.image
+                                          ? child.metadata.image
+                                          : this.manifest.metadata.author.image
+                                      }"
+                                      ><a
+                                        id="v-${child.id}"
+                                        href="${child.slug}"
+                                        aria-label="${child.title}"
+                                        class="child-page-link"
+                                        >${
+                                          child.metadata.image
+                                            ? html`<img
+                                                src="${child.metadata.image}"
+                                                loading="lazy"
+                                                decoding="async"
+                                                fetchpriority="low"
+                                                alt="${child.title}"
+                                              />`
+                                            : html`<img
+                                                loading="lazy"
+                                                decoding="async"
+                                                fetchpriority="low"
+                                                src="${
+                                                  this.manifest.metadata.author
+                                                    .image
+                                                }"
+                                                alt="${
+                                                  this.manifest.metadata.author
+                                                    .name
+                                                }"
+                                              />`
+                                        }
+                                      </a></haxcms-in-place
+                                    >
                                   `,
                                 )}
                               </div>`
