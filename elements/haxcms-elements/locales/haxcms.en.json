@@ -824,5 +824,7 @@
   "noSiteImagesFound": "No images in this site's files match. Type a web address to use one.",
   "saveSiteBannerAltValue": "Save banner alt text: {alt}",
   "saveSiteBannerAltEmpty": "Save an empty alt text (decorative banner)",
-  "noSiteBanner": "This site has no banner yet. Add one with Update site banner."
+  "noSiteBanner": "This site has no banner yet. Add one with Update site banner.",
+  "gogglesCamera": "Developer mode: goggles by camera",
+  "gogglesCameraDescription": "Put on the Future Traveler's hat and goggles (or any glasses) in front of your camera: goggles down puts the goggles on, goggles up takes them off"
 }

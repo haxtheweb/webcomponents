@@ -1,0 +1,125 @@
+{
+  "tag": "future-traveler-ar",
+  "folder": "future-traveler-ar",
+  "package": "@haxtheweb/future-traveler-ar",
+  "version": "26.11.0",
+  "license": "Apache-2.0",
+  "title": "future-traveler-ar",
+  "description": "Put on the Future Traveler hat and goggles in front of your camera and HAX sees it: goggles mode follows the goggles",
+  "icon": "",
+  "tags": [],
+  "haxCapable": false,
+  "import": "@haxtheweb/future-traveler-ar/future-traveler-ar.js",
+  "cdn": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/future-traveler-ar/future-traveler-ar.js",
+  "install": "npm i @haxtheweb/future-traveler-ar",
+  "demoHtml": "",
+  "attributes": [
+    {
+      "name": "active",
+      "property": "active",
+      "type": "boolean",
+      "default": "false",
+      "description": "the camera is on and watching",
+      "hax": null
+    },
+    {
+      "name": "detect",
+      "property": "detect",
+      "type": "string",
+      "default": "\"auto\"",
+      "description": "what to watch for: auto, gear (hat and goggles), goggles, glasses",
+      "hax": null
+    },
+    {
+      "name": "era",
+      "property": "era",
+      "type": "string",
+      "default": "",
+      "description": "the Future Traveler era to draw; follows the one HAX is on",
+      "hax": null
+    },
+    {
+      "name": "traveler",
+      "property": "traveler",
+      "type": "boolean",
+      "default": "false",
+      "description": "you are the Future Traveler (the hat is on)",
+      "hax": null
+    },
+    {
+      "name": "goggles",
+      "property": "goggles",
+      "type": "boolean",
+      "default": "false",
+      "description": "goggles mode is on",
+      "hax": null
+    },
+    {
+      "name": "show-tracking",
+      "property": "showTracking",
+      "type": "boolean",
+      "default": "false",
+      "description": "draw what the tracking sees: face points, the ring and hat bands",
+      "hax": null
+    },
+    {
+      "name": "inline",
+      "property": "inline",
+      "type": "boolean",
+      "default": "false",
+      "description": "sit in the page instead of floating in the corner",
+      "hax": null
+    },
+    {
+      "name": "model-src",
+      "property": "modelSrc",
+      "type": "string",
+      "default": "MODEL",
+      "description": "the face landmarker model file",
+      "hax": null
+    },
+    {
+      "name": "wasm-path",
+      "property": "wasmPath",
+      "type": "string",
+      "default": "\"\"",
+      "description": "the folder holding MediaPipe's wasm files",
+      "hax": null
+    },
+    {
+      "name": "rims-only",
+      "property": "rimsOnly",
+      "type": "boolean",
+      "default": "false",
+      "description": "goggles mode as rims around the page only, never HAX's real goggles",
+      "hax": null
+    },
+    {
+      "name": "phase",
+      "property": "phase",
+      "type": "string",
+      "default": "\"idle\"",
+      "description": "",
+      "hax": null
+    }
+  ],
+  "slots": [],
+  "events": [
+    "future-traveler-ar-changed",
+    "future-traveler-ar-closed",
+    "future-traveler-ar-stopped"
+  ],
+  "hax": {},
+  "surfaceHash": "623cc9b7cf75",
+  "walkthroughs": [],
+  "videos": [],
+  "motion": {
+    "file": "",
+    "status": "none"
+  },
+  "video": null,
+  "source": {
+    "path": "elements/future-traveler-ar",
+    "file": "future-traveler-ar.js"
+  }
+}
