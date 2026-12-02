@@ -14,7 +14,8 @@
     "designSystem": null,
     "inspiredBy": "Jekyll",
     "inspiredByTheme": "al-folio",
-    "acceptsDesignSystems": true
+    "acceptsDesignSystems": true,
+    "screenshotGenerated": "2026-12-02T18:40:57.532Z"
   },
   "app-hax-theme": {
     "element": "app-hax-theme",
@@ -31,7 +32,8 @@
     "designSystem": null,
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:41:04.378Z"
   },
   "astro-cactus-theme": {
     "element": "astro-cactus-theme",
@@ -48,7 +50,8 @@
     "designSystem": null,
     "inspiredBy": "Astro",
     "inspiredByTheme": "Cactus",
-    "acceptsDesignSystems": true
+    "acceptsDesignSystems": true,
+    "screenshotGenerated": "2026-12-02T18:41:10.991Z"
   },
   "astrofy-theme": {
     "element": "astrofy-theme",
@@ -65,7 +68,8 @@
     "designSystem": null,
     "inspiredBy": "Astro",
     "inspiredByTheme": "Astrofy",
-    "acceptsDesignSystems": true
+    "acceptsDesignSystems": true,
+    "screenshotGenerated": "2026-12-02T18:41:17.685Z"
   },
   "astropaper-theme": {
     "element": "astropaper-theme",
@@ -82,7 +86,8 @@
     "designSystem": null,
     "inspiredBy": "Astro",
     "inspiredByTheme": "AstroPaper",
-    "acceptsDesignSystems": true
+    "acceptsDesignSystems": true,
+    "screenshotGenerated": "2026-12-02T18:41:24.271Z"
   },
   "astrowind-theme": {
     "element": "astrowind-theme",
@@ -99,7 +104,8 @@
     "designSystem": null,
     "inspiredBy": "Astro",
     "inspiredByTheme": "AstroWind",
-    "acceptsDesignSystems": true
+    "acceptsDesignSystems": true,
+    "screenshotGenerated": "2026-12-02T18:41:31.106Z"
   },
   "book-theme": {
     "element": "book-theme",
@@ -116,7 +122,8 @@
     "designSystem": null,
     "inspiredBy": "Hugo",
     "inspiredByTheme": "Book",
-    "acceptsDesignSystems": true
+    "acceptsDesignSystems": true,
+    "screenshotGenerated": "2026-12-02T18:41:37.971Z"
   },
   "bootstrap-theme": {
     "element": "bootstrap-theme",
@@ -133,7 +140,8 @@
     "designSystem": "Bootstrap",
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:41:44.661Z"
   },
   "carbon-theme": {
     "element": "carbon-theme",
@@ -150,7 +158,8 @@
     "designSystem": "Carbon",
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:41:51.509Z"
   },
   "chamfer-theme": {
     "element": "chamfer-theme",
@@ -167,7 +176,8 @@
     "designSystem": null,
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:41:58.314Z"
   },
   "chirpy-theme": {
     "element": "chirpy-theme",
@@ -184,7 +194,8 @@
     "designSystem": null,
     "inspiredBy": "Jekyll",
     "inspiredByTheme": "Chirpy",
-    "acceptsDesignSystems": true
+    "acceptsDesignSystems": true,
+    "screenshotGenerated": "2026-12-02T18:42:05.122Z"
   },
   "clean-one": {
     "element": "clean-one",
@@ -201,7 +212,8 @@
     "designSystem": null,
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": true
+    "acceptsDesignSystems": true,
+    "screenshotGenerated": "2026-12-02T18:42:11.993Z"
   },
   "clean-portfolio-theme": {
     "element": "clean-portfolio-theme",
@@ -218,7 +230,8 @@
     "designSystem": null,
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:42:18.820Z"
   },
   "clean-two": {
     "element": "clean-two",
@@ -235,7 +248,8 @@
     "designSystem": null,
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:42:25.669Z"
   },
   "coder-theme": {
     "element": "coder-theme",
@@ -252,7 +266,8 @@
     "designSystem": null,
     "inspiredBy": "Hugo",
     "inspiredByTheme": "Coder",
-    "acceptsDesignSystems": true
+    "acceptsDesignSystems": true,
+    "screenshotGenerated": "2026-12-02T18:42:32.519Z"
   },
   "collections-theme": {
     "element": "collections-theme",
@@ -269,7 +284,8 @@
     "designSystem": null,
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:42:39.272Z"
   },
   "ddd-brochure-theme": {
     "element": "ddd-brochure-theme",
@@ -286,7 +302,8 @@
     "designSystem": null,
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:42:46.186Z"
   },
   "ecosystem-theme": {
     "element": "ecosystem-theme",
@@ -303,7 +320,8 @@
     "designSystem": null,
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:42:53.034Z"
   },
   "fluent-theme": {
     "element": "fluent-theme",
@@ -320,7 +338,8 @@
     "designSystem": "Fluent",
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:42:59.902Z"
   },
   "glossy-portfolio-theme": {
     "element": "glossy-portfolio-theme",
@@ -337,7 +356,8 @@
     "designSystem": null,
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:43:06.768Z"
   },
   "guidebook-theme": {
     "element": "guidebook-theme",
@@ -354,7 +374,8 @@
     "designSystem": null,
     "inspiredBy": "Astro",
     "inspiredByTheme": "Starlight",
-    "acceptsDesignSystems": true
+    "acceptsDesignSystems": true,
+    "screenshotGenerated": "2026-12-02T18:43:13.652Z"
   },
   "handbook-theme": {
     "element": "handbook-theme",
@@ -371,7 +392,8 @@
     "designSystem": null,
     "inspiredBy": "Hugo",
     "inspiredByTheme": "Docsy",
-    "acceptsDesignSystems": true
+    "acceptsDesignSystems": true,
+    "screenshotGenerated": "2026-12-02T18:43:20.434Z"
   },
   "hax-marketing-theme": {
     "element": "hax-marketing-theme",
@@ -388,7 +410,8 @@
     "designSystem": "Future Traveler",
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": true
+    "acceptsDesignSystems": true,
+    "screenshotGenerated": "2026-12-02T18:43:27.201Z"
   },
   "haxcms-blank-theme": {
     "element": "haxcms-blank-theme",
@@ -405,7 +428,8 @@
     "designSystem": null,
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:43:34.434Z"
   },
   "haxcms-json-theme": {
     "element": "haxcms-json-theme",
@@ -422,7 +446,8 @@
     "designSystem": null,
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:43:41.436Z"
   },
   "haxcms-print-theme": {
     "element": "haxcms-print-theme",
@@ -439,7 +464,8 @@
     "designSystem": null,
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:43:48.453Z"
   },
   "haxma-theme": {
     "element": "haxma-theme",
@@ -456,7 +482,8 @@
     "designSystem": null,
     "inspiredBy": "Figma",
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:43:55.467Z"
   },
   "haxor-slevin": {
     "element": "haxor-slevin",
@@ -473,7 +500,8 @@
     "designSystem": null,
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:44:02.249Z"
   },
   "hyde-theme": {
     "element": "hyde-theme",
@@ -490,7 +518,8 @@
     "designSystem": null,
     "inspiredBy": "Jekyll",
     "inspiredByTheme": "Hyde",
-    "acceptsDesignSystems": true
+    "acceptsDesignSystems": true,
+    "screenshotGenerated": "2026-12-02T18:44:09.548Z"
   },
   "journey-sidebar-theme": {
     "element": "journey-sidebar-theme",
@@ -507,7 +536,8 @@
     "designSystem": null,
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:44:16.504Z"
   },
   "journey-theme": {
     "element": "journey-theme",
@@ -524,7 +554,8 @@
     "designSystem": null,
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:44:23.770Z"
   },
   "journey-topbar-theme": {
     "element": "journey-topbar-theme",
@@ -541,7 +572,8 @@
     "designSystem": null,
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:44:30.731Z"
   },
   "just-the-docs-theme": {
     "element": "just-the-docs-theme",
@@ -558,7 +590,8 @@
     "designSystem": null,
     "inspiredBy": "Jekyll",
     "inspiredByTheme": "Just the Docs",
-    "acceptsDesignSystems": true
+    "acceptsDesignSystems": true,
+    "screenshotGenerated": "2026-12-02T18:44:37.799Z"
   },
   "learn-two-theme": {
     "element": "learn-two-theme",
@@ -575,7 +608,8 @@
     "designSystem": null,
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": true
+    "acceptsDesignSystems": true,
+    "screenshotGenerated": "2026-12-02T18:44:44.798Z"
   },
   "link-card-theme": {
     "element": "link-card-theme",
@@ -592,7 +626,8 @@
     "designSystem": null,
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:44:52.030Z"
   },
   "manual-theme": {
     "element": "manual-theme",
@@ -609,7 +644,8 @@
     "designSystem": null,
     "inspiredBy": "Docusaurus",
     "inspiredByTheme": null,
-    "acceptsDesignSystems": true
+    "acceptsDesignSystems": true,
+    "screenshotGenerated": "2026-12-02T18:44:59.348Z"
   },
   "material-theme": {
     "element": "material-theme",
@@ -626,7 +662,8 @@
     "designSystem": "Material",
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:45:06.515Z"
   },
   "minima-theme": {
     "element": "minima-theme",
@@ -643,7 +680,8 @@
     "designSystem": null,
     "inspiredBy": "Jekyll",
     "inspiredByTheme": "Minima",
-    "acceptsDesignSystems": true
+    "acceptsDesignSystems": true,
+    "screenshotGenerated": "2026-12-02T18:45:13.612Z"
   },
   "minimal-mistakes-theme": {
     "element": "minimal-mistakes-theme",
@@ -660,7 +698,8 @@
     "designSystem": null,
     "inspiredBy": "Jekyll",
     "inspiredByTheme": "Minimal Mistakes",
-    "acceptsDesignSystems": true
+    "acceptsDesignSystems": true,
+    "screenshotGenerated": "2026-12-02T18:45:20.932Z"
   },
   "night-draft-theme": {
     "element": "night-draft-theme",
@@ -677,7 +716,8 @@
     "designSystem": null,
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:45:28.029Z"
   },
   "outline-player": {
     "element": "outline-player",
@@ -694,7 +734,8 @@
     "designSystem": null,
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:45:35.383Z"
   },
   "papermod-theme": {
     "element": "papermod-theme",
@@ -711,7 +752,8 @@
     "designSystem": null,
     "inspiredBy": "Hugo",
     "inspiredByTheme": "PaperMod",
-    "acceptsDesignSystems": true
+    "acceptsDesignSystems": true,
+    "screenshotGenerated": "2026-12-02T18:45:42.712Z"
   },
   "patternfly-theme": {
     "element": "patternfly-theme",
@@ -728,7 +770,8 @@
     "designSystem": "PatternFly",
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:45:49.911Z"
   },
   "pocket-theme": {
     "element": "pocket-theme",
@@ -745,7 +788,8 @@
     "designSystem": null,
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:45:57.248Z"
   },
   "polaris-flex-sidebar": {
     "element": "polaris-flex-sidebar",
@@ -762,7 +806,8 @@
     "designSystem": null,
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:46:04.395Z"
   },
   "polaris-flex-theme": {
     "element": "polaris-flex-theme",
@@ -779,7 +824,8 @@
     "designSystem": null,
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:46:11.710Z"
   },
   "polaris-invent-theme": {
     "element": "polaris-invent-theme",
@@ -796,7 +842,8 @@
     "designSystem": null,
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:46:19.012Z"
   },
   "polaris-theme": {
     "element": "polaris-theme",
@@ -813,7 +860,8 @@
     "designSystem": null,
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:46:26.179Z"
   },
   "primer-theme": {
     "element": "primer-theme",
@@ -830,7 +878,8 @@
     "designSystem": "Primer",
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:46:33.276Z"
   },
   "resume-theme": {
     "element": "resume-theme",
@@ -847,7 +896,8 @@
     "designSystem": null,
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:46:40.610Z"
   },
   "shadcn-theme": {
     "element": "shadcn-theme",
@@ -864,7 +914,8 @@
     "designSystem": "shadcn/ui",
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:46:47.761Z"
   },
   "simple-blog": {
     "element": "simple-blog",
@@ -881,7 +932,8 @@
     "designSystem": null,
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:46:55.591Z"
   },
   "spacebook-theme": {
     "element": "spacebook-theme",
@@ -898,7 +950,8 @@
     "designSystem": null,
     "inspiredBy": "11ty",
     "inspiredByTheme": "SpaceBook",
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:47:02.929Z"
   },
   "spectrum-theme": {
     "element": "spectrum-theme",
@@ -915,7 +968,8 @@
     "designSystem": "Spectrum",
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:47:10.242Z"
   },
   "tailwind-theme": {
     "element": "tailwind-theme",
@@ -932,7 +986,8 @@
     "designSystem": "Tailwind",
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:47:18.026Z"
   },
   "terminal-theme": {
     "element": "terminal-theme",
@@ -949,7 +1004,8 @@
     "designSystem": null,
     "inspiredBy": "Hugo",
     "inspiredByTheme": "Terminal",
-    "acceptsDesignSystems": true
+    "acceptsDesignSystems": true,
+    "screenshotGenerated": "2026-12-02T18:47:25.778Z"
   },
   "terrible-best-themes": {
     "element": "terrible-best-themes",
@@ -966,7 +1022,8 @@
     "designSystem": null,
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:47:33.592Z"
   },
   "terrible-outlet-themes": {
     "element": "terrible-outlet-themes",
@@ -983,7 +1040,8 @@
     "designSystem": null,
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:47:41.179Z"
   },
   "terrible-productionz-themes": {
     "element": "terrible-productionz-themes",
@@ -1000,7 +1058,8 @@
     "designSystem": null,
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:47:48.670Z"
   },
   "terrible-resume-themes": {
     "element": "terrible-resume-themes",
@@ -1017,7 +1076,8 @@
     "designSystem": null,
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:47:56.041Z"
   },
   "terrible-themes": {
     "element": "terrible-themes",
@@ -1034,7 +1094,8 @@
     "designSystem": null,
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:48:03.291Z"
   },
   "training-theme": {
     "element": "training-theme",
@@ -1051,7 +1112,8 @@
     "designSystem": null,
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:48:10.624Z"
   },
   "twenty-six-theme": {
     "element": "twenty-six-theme",
@@ -1068,7 +1130,8 @@
     "designSystem": null,
     "inspiredBy": "WordPress",
     "inspiredByTheme": "Twenty Fifteen",
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:48:18.027Z"
   },
   "uswds-theme": {
     "element": "uswds-theme",
@@ -1085,7 +1148,8 @@
     "designSystem": "USWDS",
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:48:25.797Z"
   },
   "vhs-blog-theme": {
     "element": "vhs-blog-theme",
@@ -1102,7 +1166,8 @@
     "designSystem": null,
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:48:33.495Z"
   },
   "webawesome-theme": {
     "element": "webawesome-theme",
@@ -1119,7 +1184,8 @@
     "designSystem": "Web Awesome",
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:48:41.256Z"
   },
   "writing-theme": {
     "element": "writing-theme",
@@ -1136,7 +1202,8 @@
     "designSystem": null,
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": false,
+    "screenshotGenerated": "2026-12-02T18:48:48.609Z"
   },
   "wysiwyg96-theme": {
     "element": "wysiwyg96-theme",
@@ -1153,6 +1220,7 @@
     "designSystem": null,
     "inspiredBy": "Classic web editors",
     "inspiredByTheme": "1995-96 WYSIWYG editors",
-    "acceptsDesignSystems": true
+    "acceptsDesignSystems": true,
+    "screenshotGenerated": "2026-12-02T18:48:56.005Z"
   }
 }
