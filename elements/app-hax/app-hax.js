@@ -13,6 +13,7 @@ import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
 import { store } from "./lib/v2/AppHaxStore.js";
+import "./lib/v2/app-hax-attention.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { AppHaxAPI } from "./lib/v2/AppHaxBackendAPI.js";
 import { SuperDaemonInstance } from "@haxtheweb/super-daemon/super-daemon.js";
@@ -2932,6 +2933,9 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
           </div>
 
           <div slot="right" class="right-group">
+            <!-- what needs your attention across your sites
+                 (haxtheweb/issues#3455) -->
+            <app-hax-attention></app-hax-attention>
             <!-- a deployment's own mark (an institution logo, say), just
                  before the HAX mark -->
             <slot

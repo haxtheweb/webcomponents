@@ -202,7 +202,7 @@ describe("app-hax: Merlin in the dashboard bar", () => {
     el.remove();
   });
 
-  it("puts app-header-pre after the character and app-header-post before the HAX mark", () => {
+  it("puts app-header-pre after the character, and the status bell then app-header-post before the HAX mark", () => {
     const left = el.shadowRoot.querySelector(".left-group");
     const leftOrder = Array.from(left.children).map(
       (n) => n.getAttribute("name") || n.localName,
@@ -214,7 +214,11 @@ describe("app-hax: Merlin in the dashboard bar", () => {
     const rightOrder = Array.from(right.children).map(
       (n) => n.getAttribute("name") || n.className || n.localName,
     );
-    expect(rightOrder).to.deep.equal(["app-header-post", "haxLogo"]);
+    expect(rightOrder).to.deep.equal([
+      "app-hax-attention",
+      "app-header-post",
+      "haxLogo",
+    ]);
   });
 
   it("lists the dashboard operations before Community, with no Editor group", () => {

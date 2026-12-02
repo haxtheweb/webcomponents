@@ -24,6 +24,7 @@ import {
   SITE_API_STATE_KEY,
 } from "../utils/site-api-auth-fetch.js";
 import { runInsights } from "./insights-worker.js";
+import { reportPageCheckFromHtml } from "../utils/haxcms-page-check-report.js";
 
 let specPromise = null;
 
@@ -413,6 +414,8 @@ export async function loadInsightsPages(opts = {}) {
  * @param {number} [opts.now] ms clock for ages (default Date.now())
  * @param {"auto"|"worker"|"main"} [opts.mode] see runInsights()
  * @param {number} [opts.concurrency] per-page requests at once (default 4)
+ * @param {boolean} [opts.reportPageCheck] report each page's page check to
+ *   the backend for the workbench (default true)
  */
 export async function loadInsights(opts = {}) {
   const scope = opts.scope === "branch" ? "branch" : "site";
@@ -473,6 +476,14 @@ export async function loadInsights(opts = {}) {
   });
 
   const extras = await extrasPromise;
+  // the workbench shows each site's page check: report every page this
+  // scan read (haxtheweb/issues#3455); never in the way of the scan
+  if (opts.reportPageCheck !== false) {
+    reportPageCheckFromHtml(
+      pages.map((page) => ({ id: page.id, html: page.html })),
+      "insights",
+    ).catch(() => {});
+  }
   const results = await runInsights({
     pages,
     manifest,

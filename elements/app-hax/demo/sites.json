@@ -46,6 +46,16 @@
               "publishPagesOn": true,
               "forceUpgrade": true,
               "sw": false
+            },
+            "status": {
+              "pageCheck": {
+                "state": "fix",
+                "fix": 2,
+                "check": 1,
+                "pagesChecked": 3,
+                "pagesTotal": 5,
+                "checked": 1764600000
+              }
             }
           },
           "theme": {
@@ -103,6 +113,16 @@
               "vendor": "",
               "publicRepoUrl": "",
               "url": ""
+            },
+            "status": {
+              "pageCheck": {
+                "state": "check",
+                "fix": 0,
+                "check": 2,
+                "pagesChecked": 3,
+                "pagesTotal": 5,
+                "checked": 1764600000
+              }
             }
           },
           "theme": {
@@ -210,7 +230,17 @@
             "created": 1635276018,
             "updated": 1635276048,
             "category": ["Brochure"],
-            "git": {}
+            "git": {},
+            "status": {
+              "pageCheck": {
+                "state": "fix",
+                "fix": 4,
+                "check": 0,
+                "pagesChecked": 3,
+                "pagesTotal": 5,
+                "checked": 1764600000
+              }
+            }
           },
           "theme": {
             "element": "clean-one",
@@ -396,6 +426,16 @@
               "publishPagesOn": false,
               "sw": false,
               "forceUpgrade": false
+            },
+            "status": {
+              "pageCheck": {
+                "state": "check",
+                "fix": 0,
+                "check": 1,
+                "pagesChecked": 3,
+                "pagesTotal": 5,
+                "checked": 1764600000
+              }
             }
           },
           "theme": {
@@ -434,7 +474,17 @@
             "created": 1644856484,
             "updated": 1644856484,
             "category": ["Course"],
-            "git": {}
+            "git": {},
+            "status": {
+              "pageCheck": {
+                "state": "clear",
+                "fix": 0,
+                "check": 0,
+                "pagesChecked": 3,
+                "pagesTotal": 5,
+                "checked": 1764600000
+              }
+            }
           },
           "theme": {
             "element": "clean-one",

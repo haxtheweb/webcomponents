@@ -28,5 +28,17 @@
   "unableToDownloadSkeleton": "Unable to download the site as a Kit.",
   "saveTemplateNotConfigured": "Save Kit endpoint is not configured.",
   "savedToTemplates": "{siteName} saved to Kits!",
-  "unableToSaveTemplate": "Unable to save site as a Kit."
+  "unableToSaveTemplate": "Unable to save site as a Kit.",
+  "siteStatus": "Site status",
+  "pageCheckFix": "{count} to fix",
+  "pageCheckReview": "{count} to review",
+  "pageCheckClear": "Page check clear",
+  "unpublishedChanges": "{count} unpublished",
+  "published": "Published",
+  "pageCheckNotRun": "Page check not run",
+  "runPageCheck": "Run page check",
+  "archived": "Archived",
+  "restore": "Restore",
+  "siteRestored": "{siteName} restored",
+  "siteRestoreFailed": "Unable to restore {siteName}"
 }

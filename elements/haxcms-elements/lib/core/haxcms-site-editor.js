@@ -30,6 +30,7 @@ import {
   IN_PLACE_FIELD_LABELS,
 } from "./utils/HAXCMSInPlaceFields.js";
 import { ensureItemPageBreak } from "./utils/page-content-html.js";
+import { reportPageCheckFromHtml } from "./utils/haxcms-page-check-report.js";
 
 /**
  * `haxcms-site-editor`
@@ -3172,6 +3173,11 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
             value: response,
           },
         });
+        // the workbench shows each site's page check: report what was
+        // saved (haxtheweb/issues#3455); never in the way of the save
+        reportPageCheckFromHtml([{ id: itemId, html: body }], "save").catch(
+          () => {},
+        );
       },
     });
   }

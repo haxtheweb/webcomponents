@@ -10,6 +10,7 @@ import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
 import { store } from "./AppHaxStore.js";
 import { HaxUiAdminTokens } from "@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js";
+import { HaxUiAdminControls } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
 import { adminPrompt } from "@haxtheweb/haxcms-elements/lib/core/admin/haxcms-admin-confirm.js";
 import { askImportUrl, isImportUrl } from "./app-hax-import-url-dialog.js";
 import "./app-hax-use-case.js";
@@ -35,9 +36,6 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
       import: "Import",
       importContentFromExistingSource: "Import content from an existing source",
       importContent: "Import content",
-      blankKit: "Blank Kit",
-      blankKitDescription:
-        "A theme and one blank Home page. Pick the theme next.",
       quickCreateOptions: "Quick create options",
       filterAndSearchSiteTemplates: "Filter and search Kits",
       search: "Search",
@@ -50,7 +48,11 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
       leastRecentlyUpdated: "Least recently updated",
       themeName: "Theme name",
       clearFiltersHelp: "Clear all active filters and search terms",
-      returnTo: "Return to...",
+      returnTo: "Continue building...",
+      siteView: "Which sites to show",
+      activeSites: "Active",
+      archivedSites: "Archived",
+      archivedSitesFailed: "Unable to load archived sites",
       previouslyCreatedSites: "Previously created sites",
       createNewSite: "Create New Site",
       browseAllStartingPoints: "All ways to start",
@@ -62,9 +64,6 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
       usedOnYourSites: "Used on your sites",
       templateBasedStarters: "Kits",
       noTemplatesMatchFilters: "No Kits match your current filters.",
-      fromScratchUsingTheme: "Blank Kit: pick a theme",
-      themeBasedStarters: "Blank Kits by theme",
-      noThemesMatchFilters: "No themes match your current filters.",
       fromExistingSource: "From Existing Source",
       importOptions: "Import options",
       noImportOptionsMatchFilters:
@@ -204,6 +203,8 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
     this.loading = false;
     this.selectedCardIndex = null;
     this.returningSites = [];
+    this.siteView = "active";
+    this.archivedSites = [];
     this.allFilters = new Set();
     this.dark = false;
     this.isMobile = false;
@@ -329,6 +330,9 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
       loading: { type: Boolean },
       selectedCardIndex: { type: Number },
       returningSites: { type: Array },
+      /** "active" or "archived": which sites Continue building... shows */
+      siteView: { type: String, attribute: false },
+      archivedSites: { type: Array, attribute: false },
       allFilters: { attribute: false },
       dark: { type: Boolean, reflect: true },
       isMobile: { type: Boolean, attribute: false },
@@ -343,7 +347,19 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
   static get styles() {
     return [
       ...HaxUiAdminTokens,
+      ...HaxUiAdminControls,
       css`
+        /* Continue building... heading with the Active / Archived switch */
+        .returnTo-head {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: var(--hax-ui-gap-lg);
+        }
+        .returnTo-head h2 {
+          margin-bottom: 0;
+        }
         :root {
           --page-column-width: 800px;
         }
@@ -1214,9 +1230,6 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
             if (template.dataType === "skeleton") {
               this.scrollToGroup("from-template-heading", "skeleton");
             }
-            if (template.dataType === "blank") {
-              this.scrollToGroup("from-scratch-heading", "blank");
-            }
             if (template.dataType === "import") {
               this.scrollToGroup("from-existing-heading", "import");
             }
@@ -1324,11 +1337,27 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
     }
   }
 
+  /**
+   * The Kits on the Create New Site row: the workbench leads with Kits
+   * (haxtheweb/issues#3455), these three first, then the next by priority
+   * @param {Array} skeletons skeleton items, in priority order
+   * @returns {Array} at most three
+   */
+  quickKits(skeletons) {
+    const list = Array.isArray(skeletons) ? skeletons : [];
+    const featured = ["club-website", "online-course", "blog"];
+    return featured
+      .map((name) => list.find((i) => i && i.machineName === name))
+      .filter((i) => i)
+      .concat(list.filter((i) => i && !featured.includes(i.machineName)))
+      .slice(0, 3);
+  }
+
   render() {
     const skeletons = Array.isArray(this.items)
       ? this.items.filter((i) => i && i.dataType === "skeleton")
       : [];
-    const quickSkeletons = skeletons.slice(0, 3);
+    const quickSkeletons = this.quickKits(skeletons);
 
     return html`
       <div class="contentSection">
@@ -1339,17 +1368,6 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
             role="list"
             aria-label="${this.t.quickCreateOptions}"
           >
-            <div role="listitem">
-              <app-hax-use-case
-                .source=${""}
-                .title=${this.t.blankKit}
-                .description=${this.t.blankKitDescription}
-                .iconImage=${[{ icon: "hax:bricks", tooltip: this.t.blankKit }]}
-                ?dark="${this.dark}"
-                @click=${() => this.openDesignBrowser("blank")}
-              ></app-hax-use-case>
-            </div>
-
             ${quickSkeletons.map(
               (item) => html`
                 <div role="listitem">
@@ -1510,7 +1528,37 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
             class="returnTo"
             aria-labelledby="return-to-heading"
           >
-            <h2 id="return-to-heading">${this.t.returnTo}</h2>
+            <div class="returnTo-head">
+              <h2 id="return-to-heading">${this.t.returnTo}</h2>
+              <div
+                class="hax-ui-seg"
+                role="group"
+                aria-label="${this.t.siteView}"
+              >
+                <button
+                  type="button"
+                  aria-pressed="${this.siteView !== "archived" ? "true" : "false"}"
+                  @click=${() => this.setSiteView("active")}
+                >
+                  <simple-icon-lite
+                    icon="icons:dashboard"
+                    aria-hidden="true"
+                  ></simple-icon-lite
+                  >${this.t.activeSites}
+                </button>
+                <button
+                  type="button"
+                  aria-pressed="${this.siteView === "archived" ? "true" : "false"}"
+                  @click=${() => this.setSiteView("archived")}
+                >
+                  <simple-icon-lite
+                    icon="icons:archive"
+                    aria-hidden="true"
+                  ></simple-icon-lite
+                  >${this.t.archivedSites}
+                </button>
+              </div>
+            </div>
             <div class="decorative-line"></div>
             <div
               role="region"
@@ -1518,7 +1566,12 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
               aria-live="polite"
             >
               <app-hax-search-results
-                .displayItems=${this.filteredSites}
+                .displayItems=${
+                  this.siteView === "archived"
+                    ? this._archivedForDisplay()
+                    : this.filteredSites
+                }
+                ?archived="${this.siteView === "archived"}"
                 .searchTerm=${this.searchTerm}
                 .sortOption=${this.sortOption}
                 ?dark="${this.dark}"
@@ -1548,14 +1601,10 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
               this.filteredItems.length > 0
                 ? (() => {
                     const skeletonEntries = [];
-                    const blankEntries = [];
                     const importEntries = [];
                     this.filteredItems.forEach((item, index) => {
                       if (item && item.dataType === "skeleton") {
                         skeletonEntries.push({ item, index });
-                      }
-                      if (item && item.dataType === "blank") {
-                        blankEntries.push({ item, index });
                       }
                       if (item && item.dataType === "import") {
                         importEntries.push({ item, index });
@@ -1660,38 +1709,6 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
                                 aria-live="polite"
                               >
                                 ${this.t.noTemplatesMatchFilters}
-                              </p>`
-                        }
-                      </div>
-
-                      <div
-                        class="template-group"
-                        role="region"
-                        aria-labelledby="from-scratch-heading"
-                        aria-live="polite"
-                      >
-                        <h3
-                          id="from-scratch-heading"
-                          class="template-group-heading"
-                        >
-                          ${this.t.fromScratchUsingTheme}
-                        </h3>
-                        ${
-                          blankEntries.length > 0
-                            ? html`<div
-                                class="template-results"
-                                role="list"
-                                aria-label="${this.t.themeBasedStarters}"
-                                aria-describedby="template-count"
-                              >
-                                ${shelf(blankEntries, "blank")}
-                              </div>`
-                            : html`<p
-                                role="status"
-                                class="no-results"
-                                aria-live="polite"
-                              >
-                                ${this.t.noThemesMatchFilters}
                               </p>`
                         }
                       </div>
@@ -2196,6 +2213,59 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
 
     this._boundOutsideSortClick = this._handleOutsideSortClick.bind(this);
     document.addEventListener("click", this._boundOutsideSortClick);
+    // a restored site leaves the archive and joins the live sites
+    this.addEventListener(
+      "app-hax-site-restored",
+      () => {
+        this.loadArchivedSites();
+      },
+      { signal: this.windowControllers.signal },
+    );
+  }
+
+  /** show the live sites or the archived ones */
+  setSiteView(view) {
+    this.siteView = view === "archived" ? "archived" : "active";
+    if (this.siteView === "archived") {
+      this.loadArchivedSites();
+    }
+  }
+
+  async loadArchivedSites() {
+    const api = store.AppHaxAPI;
+    if (!api || typeof api.makeCall !== "function") {
+      return;
+    }
+    let response = null;
+    try {
+      response = await api.makeCall("getArchivedSites", { _t: Date.now() });
+    } catch {
+      response = null;
+    }
+    const items =
+      response && response.data && Array.isArray(response.data.items)
+        ? response.data.items
+        : null;
+    if (!items) {
+      store.toast(this.t.archivedSitesFailed, 3000, { hat: "random" });
+      return;
+    }
+    this.archivedSites = items;
+  }
+
+  /** archived sites matching the search, by title or description */
+  _archivedForDisplay() {
+    const query = String(this.searchTerm || "").toLowerCase();
+    return (this.archivedSites || []).filter(
+      (item) =>
+        !query ||
+        String(item.title || "")
+          .toLowerCase()
+          .includes(query) ||
+        String(item.description || "")
+          .toLowerCase()
+          .includes(query),
+    );
   }
 
   disconnectedCallback() {
