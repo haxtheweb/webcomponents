@@ -3,8 +3,8 @@
  * @license Apache-2.0, see LICENSE for full text.
  *
  * `build` on the fixture against what the old builder wrote for it
- * (test/fixture/old-build.expected.json, recorded by
- * harness/record-fixture.mjs), with the parity comparer.
+ * (test/fixture/old-build.expected.json, recorded from polymer-build 3.1.4
+ * before it was removed; kept as a frozen record), with the parity comparer.
  */
 import assert from "node:assert/strict";
 import fs from "node:fs";

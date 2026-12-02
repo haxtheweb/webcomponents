@@ -6,7 +6,7 @@ relative paths; nothing else is merged, renamed, hashed or reprinted. Files
 therefore dedupe by path, and `video-player.js` still defines
 `<video-player>` from wherever the autoloader imports it.
 
-It replaces `polymer build` and the terser step in the `webcomponents`
+It replaced `polymer build` and the terser step in the `webcomponents`
 release chain
 ([haxtheweb/issues#994](https://github.com/haxtheweb/issues/issues/994)).
 [SPEC.md](./SPEC.md) describes exactly what it does and where that matches or

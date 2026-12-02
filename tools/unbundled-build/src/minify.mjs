@@ -3,9 +3,9 @@
  * @license Apache-2.0, see LICENSE for full text.
  *
  * `hax-unbundled-build minify <dir>`: minify every .js and .mjs file under a
- * folder in place, one file at a time, with esbuild. It replaces
- * scripts/terser-build.mjs at the same point in the release chain and keeps
- * what that step guaranteed:
+ * folder in place, one file at a time, with esbuild. It replaced the terser
+ * step (scripts/terser-build.mjs) at the same point in the release chain and
+ * keeps what that step guaranteed:
  *
  * - each file is minified on its own, so nothing is merged or renamed and
  *   import specifiers are written back exactly as they were;

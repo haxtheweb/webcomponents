@@ -1,10 +1,9 @@
 /**
  * Copy every element's locales/*.json into the build, as they are.
  *
- * Locale files are most of the files in a build (tens of thousands) and the
- * polymer build only ever passed them through unchanged, one at a time,
- * through its whole stream pipeline. polymer.json leaves them out now and
- * this copies them straight across, which writes the same bytes far faster.
+ * Locale files are most of the files in a build (tens of thousands) and pass
+ * through unchanged. unbundled-build.config.json leaves them out and this
+ * copies them straight across.
  *
  *   node scripts/copy-locales.mjs [build/es6]
  */

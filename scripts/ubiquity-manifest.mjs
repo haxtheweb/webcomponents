@@ -49,7 +49,7 @@ const REPOSITORY = "haxtheweb/webcomponents";
 const ADVISORY_URL =
   "https://registry.npmjs.org/-/npm/v1/security/advisories/bulk";
 // files whose change can alter every compiled asset
-const TOOLCHAIN = ["polymer.json", "gulpfile.mjs"];
+const TOOLCHAIN = ["unbundled-build.config.json", "gulpfile.mjs"];
 const LIST_LIMIT = 25;
 
 const defaultRoot = path.resolve(
@@ -107,10 +107,11 @@ export function splitAssetPath(rel) {
 }
 
 /**
- * The polymer.json extraDependencies rules for @haxtheweb packages, as a
- * predicate on a path inside an element folder. Only used to notice source
- * files that are new since the build; files it matches that a build leaves out
- * are recorded as "unshipped", so a mismatch with polymer never reports noise.
+ * The unbundled-build.config.json extraDependencies rules for @haxtheweb
+ * packages, as a predicate on a path inside an element folder. Only used to
+ * notice source files that are new since the build; files it matches that a
+ * build leaves out are recorded as "unshipped", so a mismatch with the build
+ * never reports noise.
  */
 export function shippableSource(dirName, rel) {
   const base = rel.split("/").pop();
