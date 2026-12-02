@@ -1,0 +1,20 @@
+{
+  "siteTitle": "Site title",
+  "siteDescription": "Site description",
+  "pageTitle": "Page title",
+  "pageDescription": "Page description",
+  "editField": "Edit {field}",
+  "editingHint": "Enter saves, Escape cancels",
+  "addField": "Add {field}",
+  "saving": "Saving",
+  "required": "Enter a {field}.",
+  "notSaved": "Not saved. Enter tries again.",
+  "save": "Save",
+  "cancel": "Cancel",
+  "siteIcon": "Site icon",
+  "pageIcon": "Page icon",
+  "banner": "Banner",
+  "bannerAlt": "Banner alt text",
+  "remove": "Remove",
+  "altHint": "Describe the banner, or leave empty if it is decorative"
+}

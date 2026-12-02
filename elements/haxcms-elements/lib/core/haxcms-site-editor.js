@@ -24,6 +24,11 @@ import {
   waitForHAXCMSSiteApiRegistryReady,
 } from "./utils/haxcms-site-api-registry.js";
 import { findTagAttrValue } from "@haxtheweb/utils/lib/safe-html.js";
+import {
+  inPlaceField,
+  SITE_DETAIL_OPERATIONS,
+  IN_PLACE_FIELD_LABELS,
+} from "./utils/HAXCMSInPlaceFields.js";
 import { ensureItemPageBreak } from "./utils/page-content-html.js";
 
 /**
@@ -65,6 +70,16 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       unableToCompleteMissingOperation:
         "Unable to complete operation: missing operation",
       itemUpdateEndpointUnavailable: "Item update endpoint is not available.",
+      inPlaceSaved: "{field} saved",
+      inPlaceRefused: "That value cannot be changed in place.",
+      inPlaceFieldSiteTitle: "Site title",
+      inPlaceFieldSiteDescription: "Site description",
+      inPlaceFieldPageTitle: "Page title",
+      inPlaceFieldPageDescription: "Page description",
+      inPlaceFieldSiteIcon: "Site icon",
+      inPlaceFieldPageIcon: "Page icon",
+      inPlaceFieldBanner: "Banner",
+      inPlaceFieldBannerAlt: "Banner alt text",
       siteDetailsEndpointUnavailable:
         "Site details update endpoint is not available.",
       unableToCompleteOperation: "Unable to complete operation",
@@ -1703,14 +1718,14 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
 
     globalThis.addEventListener(
       "haxcms-save-node-details",
-      this.saveNodeDetails.bind(this),
+      (e) => this._detailsSave(e, "page"),
       {
         signal: this.windowControllers.signal,
       },
     );
     globalThis.addEventListener(
       "haxcms-save-site-details",
-      this.saveSiteDetails.bind(this),
+      (e) => this._detailsSave(e, "site"),
       {
         signal: this.windowControllers.signal,
       },
@@ -2661,10 +2676,14 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
           detail: true,
         }),
       );
-      store.toast(this.t.operationCompleted, 3000, {
-        hat: "construction",
-        tone: "success",
-      });
+      store.toast(
+        (e.detail && e.detail.successMessage) || this.t.operationCompleted,
+        3000,
+        {
+          hat: "construction",
+          tone: "success",
+        },
+      );
       // If this operation changed the active page's slug, redirect to the
       // new URL so the browser doesn't sit on a stale slug that no longer
       // resolves. Mirrors _handleOutlineResponse's redirect behavior.
@@ -3157,7 +3176,65 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
    * are patched into the store in place (no manifest reload), so whatever
    * shows them (a theme, Merlin) updates where it is.
    */
-  async saveSiteDetails(e) {
+  /**
+   * One single-field save (site or page), from Merlin, a theme's controls
+   * or an in-place field. A save that names an in-place address must match
+   * the allow-list (HAXCMSInPlaceFields.js): same scope, same operation and
+   * the same page, or nothing is sent. The sender's respond(ok) hears how
+   * it went; an in-place save's toast names the field.
+   */
+  async _detailsSave(e, scope) {
+    const detail =
+      e && e.detail && typeof e.detail === "object" ? e.detail : {};
+    const respond =
+      typeof detail.respond === "function" ? detail.respond : null;
+    const clean = Object.assign({}, detail);
+    delete clean.respond;
+    delete clean.address;
+    let successMessage = null;
+    if (Object.prototype.hasOwnProperty.call(detail, "address")) {
+      const field = inPlaceField(detail.address);
+      const pageId = String(detail.id || detail.idOrSlug || "");
+      if (
+        !field ||
+        field.scope !== scope ||
+        field.operation !== detail.operation ||
+        (scope === "page" && field.id !== pageId)
+      ) {
+        store.toast(this.t.inPlaceRefused, 3000, {
+          fire: true,
+          tone: "danger",
+        });
+        store.playSound("error");
+        if (respond) {
+          respond(false);
+        }
+        return false;
+      }
+      const key =
+        "inPlaceField" +
+        field.label.charAt(0).toUpperCase() +
+        field.label.substring(1);
+      successMessage = this.t.inPlaceSaved.replace(
+        "{field}",
+        () => this.t[key] || IN_PLACE_FIELD_LABELS[field.label],
+      );
+    }
+    let ok = false;
+    try {
+      ok =
+        scope === "site"
+          ? await this.saveSiteDetails({ detail: clean }, successMessage)
+          : await this.saveNodeDetails({ detail: clean }, successMessage);
+    } finally {
+      if (respond) {
+        respond(ok === true);
+      }
+    }
+    return ok === true;
+  }
+
+  async saveSiteDetails(e, successMessage = null) {
     const detail =
       e && e.detail && typeof e.detail === "object" ? e.detail : {};
     const operation =
@@ -3168,7 +3245,16 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
         tone: "danger",
       });
       store.playSound("error");
-      return;
+      return false;
+    }
+    // only the site operations the backends define are ever sent
+    if (SITE_DETAIL_OPERATIONS.indexOf(operation) === -1) {
+      store.toast(this.t.inPlaceRefused, 3000, {
+        fire: true,
+        tone: "danger",
+      });
+      store.playSound("error");
+      return false;
     }
     this.setProcessingVisual();
     await waitForHAXCMSSiteApiRegistryReady();
@@ -3239,11 +3325,11 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
           });
         }
         store.playSound("coin");
-        store.toast(this.t.operationCompleted, 3000, {
+        store.toast(successMessage || this.t.operationCompleted, 3000, {
           hat: "construction",
           tone: "success",
         });
-        return;
+        return true;
       }
       store.toast(
         haxcmsApiMessage(
@@ -3270,7 +3356,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
    * Save node event
    */
 
-  async saveNodeDetails(e) {
+  async saveNodeDetails(e, successMessage = null) {
     // Check platform configuration before allowing outline operations
     if (!store.platformAllows("outlineDesigner")) {
       store.toast(this.t.outlineOperationsDisabled, 3000, {
@@ -3353,9 +3439,10 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
         this._handleNodeDetailsResponse({
           detail: {
             response: response,
+            successMessage: successMessage,
           },
         });
-        return;
+        return true;
       }
       const message = haxcmsApiMessage(
         response,

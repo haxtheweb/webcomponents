@@ -13,6 +13,7 @@ import { autorun, toJS } from "mobx";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { applyFromStore } from "../../core/utils/storeApply.js";
+import "../../core/micros/haxcms-in-place.js";
 
 export class SiteActiveMediaBanner extends I18NMixin(DDDSuper(LitElement)) {
   static get tag() {
@@ -68,6 +69,7 @@ export class SiteActiveMediaBanner extends I18NMixin(DDDSuper(LitElement)) {
           let activeItem = _mobx_val_0;
           if (activeItem && activeItem.description) {
             this.description = activeItem.description;
+            this._activeId = activeItem.id || "";
           }
         });
       }),
@@ -91,6 +93,7 @@ export class SiteActiveMediaBanner extends I18NMixin(DDDSuper(LitElement)) {
       canPlay: { type: Boolean, attribute: "can-play" },
       icon: { type: String },
       description: { type: String },
+      _activeId: { type: String, attribute: false },
     };
   }
 
@@ -264,7 +267,12 @@ export class SiteActiveMediaBanner extends I18NMixin(DDDSuper(LitElement)) {
                         <site-active-title
                           part="page-title"
                         ></site-active-title>
-                        ${this.description}
+                        <haxcms-in-place
+                          address="${this._activeId ? `page:description:${this._activeId}` : ""}"
+                          ><span data-in-place-text
+                            >${this.description}</span
+                          ></haxcms-in-place
+                        >
                       </div>
                     </div>`
                   : html``
@@ -290,7 +298,12 @@ export class SiteActiveMediaBanner extends I18NMixin(DDDSuper(LitElement)) {
                   <div class="content">
                     <div class="page-title">
                       <site-active-title part="page-title"></site-active-title>
-                      ${this.description}
+                      <haxcms-in-place
+                        address="${this._activeId ? `page:description:${this._activeId}` : ""}"
+                        ><span data-in-place-text
+                          >${this.description}</span
+                        ></haxcms-in-place
+                      >
                     </div>
                   </div>
                   <simple-icon-button-lite

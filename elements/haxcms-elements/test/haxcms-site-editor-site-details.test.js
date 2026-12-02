@@ -87,3 +87,119 @@ describe("haxcms-site-editor saveSiteDetails", () => {
     expect(variables()).to.deep.equal({ icon: "icons:home" });
   });
 });
+
+// haxcms-site-editor._detailsSave(): a save that names an in-place address
+// must match the allow-list (scope, operation, page) or nothing is sent; a
+// matching one is toasted with the field's name and answered through respond.
+describe("haxcms-site-editor in-place saves", () => {
+  let toasts;
+  let toast;
+  let playSound;
+  let sent;
+  const editor = {
+    t: new HAXCMSSiteEditor().t,
+    saveSiteDetails: async (e, message) => {
+      sent.push(["site", e.detail, message]);
+      return true;
+    },
+    saveNodeDetails: async (e, message) => {
+      sent.push(["page", e.detail, message]);
+      return false;
+    },
+  };
+  const save = (detail, scope) =>
+    HAXCMSSiteEditor.prototype._detailsSave.call(editor, { detail }, scope);
+
+  beforeEach(() => {
+    toasts = [];
+    sent = [];
+    toast = store.toast;
+    playSound = store.playSound;
+    store.toast = (msg) => toasts.push(msg);
+    store.playSound = () => {};
+  });
+  afterEach(() => {
+    store.toast = toast;
+    store.playSound = playSound;
+  });
+
+  it("sends an allowed address and names the field in the toast", async () => {
+    const answers = [];
+    const ok = await save(
+      {
+        operation: "setTitle",
+        address: "site:title",
+        title: "New",
+        respond: (r) => answers.push(r),
+      },
+      "site",
+    );
+    expect(ok).to.equal(true);
+    expect(answers).to.deep.equal([true]);
+    expect(sent).to.deep.equal([
+      ["site", { operation: "setTitle", title: "New" }, "Site title saved"],
+    ]);
+    // a failed page save is answered false
+    const pageAnswers = [];
+    await save(
+      {
+        operation: "setDescription",
+        address: "page:description:about",
+        description: "x",
+        id: "about",
+        idOrSlug: "about",
+        respond: (r) => pageAnswers.push(r),
+      },
+      "page",
+    );
+    expect(pageAnswers).to.deep.equal([false]);
+    expect(sent[1][2]).to.equal("Page description saved");
+  });
+
+  it("refuses an address that does not match what it sends", async () => {
+    const refused = [
+      [{ operation: "setTitle", address: "site:content", title: "x" }, "site"],
+      // operation smuggled under an allowed address
+      [{ operation: "setImage", address: "site:title", image: "x" }, "site"],
+      // page address sent as a site save
+      [
+        { operation: "setTitle", address: "page:title:about", title: "x" },
+        "site",
+      ],
+      // a different page than the address names
+      [
+        {
+          operation: "setTitle",
+          address: "page:title:about",
+          title: "x",
+          id: "other",
+          idOrSlug: "other",
+        },
+        "page",
+      ],
+    ];
+    for (const [detail, scope] of refused) {
+      const answers = [];
+      detail.respond = (r) => answers.push(r);
+      expect(await save(detail, scope)).to.equal(false);
+      expect(answers).to.deep.equal([false]);
+    }
+    expect(sent).to.deep.equal([]);
+    expect(toasts.length).to.equal(refused.length);
+  });
+
+  it("never sends a site operation the backends do not define", async () => {
+    const ok = await HAXCMSSiteEditor.prototype.saveSiteDetails.call(editor, {
+      detail: { operation: "setContent", content: "x" },
+    });
+    expect(ok).to.equal(false);
+    expect(toasts).to.deep.equal(["That value cannot be changed in place."]);
+  });
+
+  it("keeps saves without an address working as before", async () => {
+    await save({ operation: "setDescription", description: "d" }, "site");
+    expect(sent).to.deep.equal([
+      ["site", { operation: "setDescription", description: "d" }, null],
+    ]);
+  });
+});
