@@ -1,4 +1,11 @@
-import { html, fixture, expect, oneEvent, aTimeout } from "@open-wc/testing";
+import {
+  html,
+  fixture,
+  expect,
+  oneEvent,
+  aTimeout,
+  waitUntil,
+} from "@open-wc/testing";
 import { setViewport } from "@web/test-runner-commands";
 import {
   HAX_NETWORK_DESTINATIONS,
@@ -651,21 +658,25 @@ describe("hax-network-bar", () => {
         ><button slot="pre" type="button">Theme</button></hax-network-bar
       >`,
     );
-    await new Promise((resolve) => setTimeout(resolve, 0));
+    // slotchange is async: wait for the slotted control to be seen
+    await waitUntil(() => demo.hasPre, "the pre slot is filled");
     await demo.updateComplete;
     const toggle = demo.shadowRoot.querySelector(".app-toggle");
     const app = demo.shadowRoot.querySelector(".app");
     const frame = demo.shadowRoot.querySelector(".frame");
-    const settle = () => new Promise((r) => setTimeout(r, 100));
+    const shown = (el) => getComputedStyle(el).display !== "none";
+    const offset = () => root.style.getPropertyValue("--haxcms-top-offset");
+    const frameHeight = () =>
+      `${Math.ceil(frame.getBoundingClientRect().height)}px`;
     try {
       // wide: no button, the controls show
       await setViewport({ width: 1280, height: 800 });
-      await settle();
+      await waitUntil(() => !shown(toggle), "wide: no Demo button");
       expect(getComputedStyle(toggle).display).to.equal("none");
       expect(getComputedStyle(app).display).to.not.equal("none");
       // a phone: one row, the controls folded behind Demo
       await setViewport({ width: 412, height: 800 });
-      await settle();
+      await waitUntil(() => shown(toggle), "phone: the Demo button shows");
       expect(getComputedStyle(toggle).display).to.not.equal("none");
       expect(toggle.getAttribute("aria-expanded")).to.equal("false");
       expect(toggle.getAttribute("aria-controls")).to.equal("app");
@@ -676,7 +687,10 @@ describe("hax-network-bar", () => {
       // open: a second row, and the editor bar moves down under it
       toggle.click();
       await demo.updateComplete;
-      await settle();
+      await waitUntil(
+        () => shown(app) && offset() === frameHeight(),
+        "open: the controls show and the offset follows the taller bar",
+      );
       expect(demo.appOpen).to.be.true;
       expect(toggle.getAttribute("aria-expanded")).to.equal("true");
       expect(getComputedStyle(app).display).to.not.equal("none");
@@ -686,7 +700,10 @@ describe("hax-network-bar", () => {
       );
       toggle.click();
       await demo.updateComplete;
-      await settle();
+      await waitUntil(
+        () => !shown(app) && offset() === `${Math.ceil(folded)}px`,
+        "closed: folded again",
+      );
       expect(getComputedStyle(app).display).to.equal("none");
       expect(root.style.getPropertyValue("--haxcms-top-offset")).to.equal(
         `${Math.ceil(folded)}px`,
