@@ -826,9 +826,13 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
           --simple-tooltip-max-width: none;
           font-family: var(--hax-ui-admin-font-family);
           white-space: nowrap;
-          /* an edge so it holds on a dark page as well as a light one */
-          outline: 1px solid var(--hax-ui-line-strong);
           border-radius: var(--hax-ui-radius);
+        }
+        /* an edge so it holds on a dark page as well as a light one; only
+           while it shows, or the hidden 0px tooltip draws its outline as a
+           stray dot on the bar beside the audit button */
+        #auditmenu simple-tooltip[data-showing] {
+          outline: 1px solid var(--hax-ui-line-strong);
         }
         .audit-button .audit-count {
           display: none;
@@ -1169,12 +1173,27 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
             min-width: 0;
           }
           .topbar-center-group {
-            padding: 0 var(--hax-ui-gap-md, 8px);
+            padding: 0 var(--hax-ui-gap, 4px);
             min-width: 0;
             justify-content: flex-end;
           }
           super-daemon-search.merlin::part(filter) {
             display: none;
+          }
+          /* folded to a button, the hidden popover anchor gives its 40px
+             back to the page tools (the bar's button min-width otherwise
+             holds it open); opening Merlin across the bar restores it
+             before the popover is placed, and the field still starts 16px
+             after the anchor's end, so the open layout is unchanged */
+          :host(:not([merlin-phone-open])) .merlin-anchor-button {
+            min-width: 0 !important;
+            width: 0 !important;
+            /* and it tucks back over the field's 16px lead-in, so the
+               folded button takes only its own 40px while the field still
+               starts exactly 16px after the anchor's end */
+            margin-left: calc(
+              -1 * (var(--ddd-spacing-4, 16px) + 1px)
+            ) !important;
           }
           /* folded to a button there is no room for the Alt⇧ chip */
           super-daemon-search.merlin::part(shortcut) {
@@ -1226,8 +1245,20 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
           :host([merlin-phone-open]) super-daemon-search.merlin::part(filter) {
             display: flex;
           }
-          /* edit: the tools swipe sideways; Cancel and Save (and Merlin,
-             in his own column) never move */
+          /* the tools swipe sideways; Edit (Save and Cancel in edit
+             mode, and Merlin, in his own column) never move, so the way
+             into editing can't be pushed off a phone's bar by whatever
+             else the bar grows (goggles, audit, preview) */
+          /* half gaps on the left: at 412px (with goggles and audit on
+             the right) you, the house, Add page and Edit all still fit;
+             narrower than that the house and Add page swipe under Edit */
+          .topbar-left-group,
+          .left-toolbar-buttons {
+            gap: var(--hax-ui-gap, 4px);
+          }
+          .topbar-left-group {
+            padding-left: var(--hax-ui-gap-md, 8px);
+          }
           .left-toolbar-buttons {
             min-width: 0;
             overflow-x: auto;
@@ -1242,19 +1273,34 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
             flex: none;
           }
           :host([edit-mode]) #cancelbutton,
-          :host([edit-mode]) #editbutton {
+          #editbutton {
             position: sticky;
             z-index: 1;
             background-color: var(--ddd-theme-default-coalyGray);
             box-shadow: 0 0 0 4px var(--ddd-theme-default-coalyGray);
           }
-          :host([edit-mode]) #editbutton {
+          #editbutton {
             right: 0;
           }
+          /* one phone gap (above) left of Save, so Cancel never rides
+             over the tool beside it */
           :host([edit-mode]) #cancelbutton {
             right: calc(
-              var(--ddd-control-height-sm, 40px) + var(--hax-ui-gap-md, 8px)
+              var(--ddd-control-height-sm, 40px) + var(--hax-ui-gap, 4px)
             );
+          }
+          /* editing on a phone the bar is the edit tools, Cancel and Save,
+             Merlin, the audit and Preview: the goggles wait for view mode */
+          :host([edit-mode]) #gogglesbutton {
+            display: none;
+          }
+        }
+        /* a small phone (iPhone SE / mini, most Androids at 360px) keeps
+           the edit tools whole beside Cancel and Save: the audit waits for
+           view mode too, instead of the tools swiping half under Cancel */
+        @media (max-width: 400px) {
+          :host([edit-mode]) #auditmenu {
+            display: none;
           }
         }
       `,
