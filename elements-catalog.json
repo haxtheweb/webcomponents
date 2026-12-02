@@ -384,6 +384,16 @@
       "walkthrough": true
     },
     {
+      "tag": "app-hax-attention",
+      "title": "",
+      "description": "The workbench's status in the top bar (haxtheweb/issues#3455): a bell with a DDD indicator in its corner saying how your sites are doing, and a menu of what needs your attention. Same button, icon size and badge placement as the editor's page check button (haxtheweb/issues#3437). Reads listSites...",
+      "package": "@haxtheweb/app-hax",
+      "import": "@haxtheweb/app-hax/lib/v2/app-hax-attention.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
       "tag": "app-hax-backend-api",
       "title": "",
       "description": "",
@@ -1813,6 +1823,16 @@
       "tags": []
     },
     {
+      "tag": "future-traveler-ar",
+      "title": "",
+      "description": "Put on the Future Traveler's hat and goggles in front of your camera and HAX sees it: the hat on your head turns goggles mode on (its goggles ride on the brim), and so do goggles pulled down over your eyes, or any glasses once they have been shown to the camera. Take them off and it turns off. Wh...",
+      "package": "@haxtheweb/future-traveler-ar",
+      "import": "@haxtheweb/future-traveler-ar/future-traveler-ar.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
       "tag": "git-corner",
       "title": "",
       "description": "display a quick link with styling to a repo to help with contributions",
@@ -2293,6 +2313,16 @@
       "description": "Crop an image in the browser (haxtheweb/issues#1149). Shows the image with a crop box (drag it, drag a handle, or use the arrow keys), an aspect choice and X / Y / Width / Height in image pixels. It only edits; the host puts its own buttons in the actions slot and calls toBlob() or download(). Us...",
       "package": "@haxtheweb/hax-body",
       "import": "@haxtheweb/hax-body/lib/hax-image-crop.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
+      "tag": "hax-image-drop-choice",
+      "title": "",
+      "description": "Asks what to do with image files dropped onto an existing image, right next to that image: replace it, add the new image(s) below it, or make a gallery of it and the new image(s). hax-store opens it through present(target, files, labels), which resolves with \"replace\", \"below\", \"gallery\" or \"canc...",
+      "package": "@haxtheweb/hax-body",
+      "import": "@haxtheweb/hax-body/lib/hax-image-drop-choice.js",
       "type": "element",
       "haxCapable": false,
       "tags": []

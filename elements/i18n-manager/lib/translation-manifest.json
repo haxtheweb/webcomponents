@@ -1,8 +1,8 @@
 {
   "_meta": {
-    "elementsScanned": 268,
-    "elementsWithTranslations": 186,
-    "translationFilesFound": 49966,
+    "elementsScanned": 269,
+    "elementsWithTranslations": 187,
+    "translationFilesFound": 49968,
     "languagesSupported": [
       "af",
       "am",
@@ -455,6 +455,7 @@
     "ai-usage-license": 1,
     "ai-usage-license.haxProperties": 0,
     "app-hax": 2,
+    "app-hax-attention": 3,
     "app-hax-confirmation-modal": 1,
     "app-hax-filter-tag": 1,
     "app-hax-getting-started": 3,
@@ -584,6 +585,7 @@
     "fluent-theme": 1,
     "full-width-image": 1,
     "full-width-image.haxProperties": 0,
+    "future-traveler-ar": 3,
     "github-preview": 1,
     "github-preview.haxProperties": 0,
     "github-rpg-contributors": 1,
