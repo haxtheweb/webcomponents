@@ -23,6 +23,17 @@
       import "@haxtheweb/simple-cta/simple-cta.js";
       import "@haxtheweb/future-terminal-text/future-terminal-text.js";
       import "../future-traveler-ar.js";
+      // a shared link can bring your RPG character and pick the opt-in
+      // looks: ?rpg=<code from rpg-me or the HAX user menu>&seed=<name>
+      // &look=rpg&scene=era
+      const params = new URLSearchParams(globalThis.location.search);
+      const cam = globalThis.document.querySelector("future-traveler-ar");
+      if (cam) {
+        if (params.get("rpg")) cam.rpgCode = params.get("rpg");
+        if (params.get("seed")) cam.rpgSeed = params.get("seed");
+        if (params.get("look") === "rpg") cam.look = "rpg";
+        if (params.get("scene") === "era") cam.scene = "era";
+      }
     </script>
     <style>
       body {
@@ -68,6 +79,11 @@
             With the goggles on, point at anything on this page, the camera
             view included, to see the code behind it and who made it. Press
             Escape to rest the lenses so the page works as usual.
+          </p>
+          <p>
+            Opt in from the card: Look puts your RPG character over you (it
+            talks, blinks and smiles when you do), Scene puts you in the
+            era's HAX poster.
           </p>
           <p>
             The camera stays in this browser: frames are read and dropped,

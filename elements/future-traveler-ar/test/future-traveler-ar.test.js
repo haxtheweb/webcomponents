@@ -4,6 +4,11 @@ import "../future-traveler-ar.js";
 import {
   artPlacement,
   centroid,
+  coverRect,
+  expressionOf,
+  rpgPlacement,
+  sceneFor,
+  SCENES,
   createLatch,
   eyesOf,
   glassesScore,
@@ -331,5 +336,108 @@ describe("future-traveler-ar detection", () => {
     expect(Math.abs(64 - (place.x + 8.2 * scale))).to.be.lessThan(3.4 * scale);
     // no head width: guessed from the eyes
     expect(artPlacement(eyes, 0).size).to.be.greaterThan(0);
+  });
+
+  it("places the RPG character with its eyes on yours", () => {
+    const eyes = eyesOf(face(), 160, 120);
+    const place = rpgPlacement(eyes);
+    // the art's eyes (35.5 and 70.5 across, 64.5 down) land on the real ones
+    // once scaled around the point between them
+    const at = (ax, ay) => ({
+      x: place.x + place.originX + (ax - place.originX) * place.scale,
+      y: place.y + place.originY + (ay - place.originY) * place.scale,
+    });
+    expect(at(35.5, 64.5).x).to.be.closeTo(64, 0.01);
+    expect(at(70.5, 64.5).x).to.be.closeTo(96, 0.01);
+    expect(at(35.5, 64.5).y).to.be.closeTo(70, 0.01);
+    expect(rpgPlacement(null)).to.equal(null);
+    // given the head's width, its head covers yours, eye line still on yours
+    const head = headWidthOf(face(), 160, 120);
+    const big = rpgPlacement(eyes, head);
+    expect(70 * big.scale).to.be.at.least(head * 1.25 - 0.01);
+    const y = big.y + big.originY + (64.5 - big.originY) * big.scale;
+    expect(y).to.be.closeTo(70, 0.01);
+  });
+
+  it("reads the face into an RPG expression", () => {
+    const shapes = (o) => ({
+      categories: Object.keys(o).map((k) => ({ categoryName: k, score: o[k] })),
+    });
+    expect(expressionOf(null)).to.equal("none");
+    expect(expressionOf(shapes({}))).to.equal("none");
+    expect(expressionOf(shapes({ jawOpen: 0.3 }))).to.equal("talking");
+    expect(expressionOf(shapes({ jawOpen: 0.6, browInnerUp: 0.6 }))).to.equal(
+      "surprised",
+    );
+    expect(
+      expressionOf(
+        shapes({ eyeBlinkLeft: 0.8, eyeBlinkRight: 0.8, jawOpen: 0.5 }),
+      ),
+    ).to.equal("blink");
+    expect(
+      expressionOf(shapes({ eyeBlinkLeft: 0.8, eyeBlinkRight: 0.1 })),
+    ).to.equal("wink");
+    expect(
+      expressionOf(shapes({ mouthSmileLeft: 0.7, mouthSmileRight: 0.6 })),
+    ).to.equal("happy");
+    expect(
+      expressionOf(shapes({ mouthFrownLeft: 0.5, mouthFrownRight: 0.5 })),
+    ).to.equal("sad");
+  });
+
+  it("gives every era a scene, the bulletin board where it has no poster", () => {
+    expect(sceneFor("steam").file).to.contain("1880s");
+    expect(sceneFor("no-such-era")).to.equal(SCENES.now);
+    Object.values(SCENES).forEach((scene) => {
+      expect(scene.file).to.match(/\.webp$/);
+      expect(scene.y).to.be.within(0, 1);
+    });
+  });
+
+  it("crops a scene to fill the view without leaving gaps", () => {
+    // a portrait poster in a 4:3 view, centered 40% down
+    const r = coverRect(1080, 1350, 400, 300, 0.4);
+    expect(r.w).to.be.closeTo(400, 0.01);
+    expect(r.x).to.be.closeTo(0, 0.01);
+    expect(r.y).to.be.at.most(0);
+    expect(r.y + r.h).to.be.at.least(300);
+    // the very top and bottom stay inside the image
+    expect(coverRect(1080, 1350, 400, 300, 0).y).to.equal(0);
+    const bottom = coverRect(1080, 1350, 400, 300, 1);
+    expect(bottom.y + bottom.h).to.be.closeTo(300, 0.01);
+  });
+});
+
+describe("future-traveler-ar looks and scenes", () => {
+  it("is the Future Traveler and your room by default; the RPG look and scenes are opt in", async () => {
+    const el = await fixture(
+      html`<future-traveler-ar inline></future-traveler-ar>`,
+    );
+    expect(el.look).to.equal("traveler");
+    expect(el.scene).to.equal("off");
+  });
+
+  it("draws your RPG character, wearing the Future Traveler hat while the real one is on, with your face's expression", async () => {
+    const el = await fixture(
+      html`<future-traveler-ar
+        inline
+        look="rpg"
+        rpg-seed="btopro"
+      ></future-traveler-ar>`,
+    );
+    await waitUntil(() => el._rpg === true);
+    el.active = true;
+    el._apply({ traveler: true, goggles: true, art: true });
+    el._rpgAt = rpgPlacement(eyesOf(face(), 160, 120));
+    el._expression = "talking";
+    el.requestUpdate();
+    await el.updateComplete;
+    const rpg = el.shadowRoot.querySelector(".rpg rpg-character");
+    expect(rpg).to.exist;
+    expect(rpg.seed).to.equal("btopro");
+    expect(rpg.hat).to.equal("future-traveler");
+    expect(rpg.expression).to.equal("talking");
+    expect(el.shadowRoot.querySelector(".art")).to.not.exist;
+    el._apply({ traveler: false, goggles: false, art: false });
   });
 });

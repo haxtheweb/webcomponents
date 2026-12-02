@@ -194,7 +194,9 @@
           "surprised": "Surprised",
           "angry": "Angry",
           "sleepy": "Sleepy",
-          "wink": "Wink"
+          "wink": "Wink",
+          "talking": "Talking",
+          "blink": "Eyes closed"
         }
       },
       {

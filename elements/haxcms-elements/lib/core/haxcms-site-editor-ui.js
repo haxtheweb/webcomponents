@@ -28,6 +28,7 @@ import "./ui/app-hax-user-menu.js";
 import "./ui/app-hax-user-menu-button.js";
 import "./ui/hax-future-traveler-mark.js";
 import { openCharacterBuilder } from "./ui/app-hax-user-menu-toggle.js";
+import { loadAvatarCode } from "@haxtheweb/rpg-character/lib/rpg-character-avatar.js";
 import "./ui/hax-confirm-dialog.js";
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
 import { HaxUiAdminIcons } from "@haxtheweb/d-d-d/lib/HaxUiAdminIcons.js";
@@ -8524,6 +8525,14 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     let cam = globalThis.document.querySelector("future-traveler-ar");
     if (!cam) {
       cam = globalThis.document.createElement("future-traveler-ar");
+      // the person's own RPG character, for the opt-in RPG look: the
+      // same one their user menu shows
+      const user = store.userData ? toJS(store.userData) : {};
+      const userName = user && user.userName ? String(user.userName) : "";
+      cam.rpgSeed = userName;
+      cam.rpgCode = loadAvatarCode(userName, {
+        avatarCode: user && user.avatarCode ? user.avatarCode : "",
+      });
       cam.addEventListener("future-traveler-ar-changed", (e) => {
         // the editor shows goggles mode: its own goggles and top bar buttons
         e.preventDefault();

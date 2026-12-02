@@ -427,3 +427,140 @@ export function headWidthOf(lms, w, h) {
   }
   return dist(px(lms, LM.cheekRight, w, h), px(lms, LM.cheekLeft, w, h));
 }
+
+/**
+ * Where an rpg-character goes so it becomes you: its eye line on your eye
+ * line, its head covering yours (and a hat) and its body hanging below your
+ * face. The character is drawn in a 113 by 142 art space with its eyes at
+ * (35.5, 64.5) and (70.5, 64.5) and a head about 70 units wide. It is sized
+ * by whichever is larger: its eyes on your eyes, or its head a quarter wider
+ * than yours (cheek to cheek). Returns the scale from art units to pixels,
+ * the art's top-left corner before scaling, the point it scales and turns
+ * around (between its eyes) and the rotation.
+ */
+export const RPG = {
+  w: 113,
+  h: 142,
+  eyeL: 35.5,
+  eyeR: 70.5,
+  eyeY: 64.5,
+  head: 70,
+  cover: 1.25,
+};
+export function rpgPlacement(eyes, headWidth) {
+  if (!eyes) {
+    return null;
+  }
+  const scale = Math.max(
+    eyes.span / (RPG.eyeR - RPG.eyeL),
+    headWidth > 0 ? (headWidth * RPG.cover) / RPG.head : 0,
+  );
+  const midX = (RPG.eyeL + RPG.eyeR) / 2;
+  return {
+    scale,
+    x: eyes.center.x - midX,
+    y: eyes.center.y - RPG.eyeY,
+    originX: midX,
+    originY: RPG.eyeY,
+    angle: eyes.angle,
+  };
+}
+
+/** a blendshape's score by name, 0 when the landmarker did not give it */
+export function shape(blendshapes, name) {
+  if (!blendshapes || !blendshapes.categories) {
+    return 0;
+  }
+  for (const c of blendshapes.categories) {
+    if (c.categoryName === name) {
+      return c.score;
+    }
+  }
+  return 0;
+}
+
+/**
+ * Your face as an rpg-character expression, from MediaPipe's face
+ * blendshapes (in your own left and right). Eyes first, since a blink is
+ * short: both shut is blink, one shut is wink. Then the mouth: open with
+ * brows up is surprised, open is talking (it flips with each syllable),
+ * a smile is happy, a frown is sad.
+ */
+export function expressionOf(blendshapes) {
+  if (!blendshapes) {
+    return "none";
+  }
+  const left = shape(blendshapes, "eyeBlinkLeft");
+  const right = shape(blendshapes, "eyeBlinkRight");
+  if (left > 0.5 && right > 0.5) {
+    return "blink";
+  }
+  if (Math.abs(left - right) > 0.35 && Math.max(left, right) > 0.55) {
+    return "wink";
+  }
+  const jaw = shape(blendshapes, "jawOpen");
+  const brows = shape(blendshapes, "browInnerUp");
+  if (jaw > 0.45 && brows > 0.45) {
+    return "surprised";
+  }
+  if (jaw > 0.18) {
+    return "talking";
+  }
+  const smile =
+    (shape(blendshapes, "mouthSmileLeft") +
+      shape(blendshapes, "mouthSmileRight")) /
+    2;
+  if (smile > 0.45) {
+    return "happy";
+  }
+  const frown =
+    (shape(blendshapes, "mouthFrownLeft") +
+      shape(blendshapes, "mouthFrownRight")) /
+    2;
+  if (frown > 0.4) {
+    return "sad";
+  }
+  return "none";
+}
+
+/**
+ * An era's scene: a HAX poster from the art repo (web-sized copies), and
+ * how far down to center it when it is cropped to fill the camera view.
+ * Eras with no poster of their own show the bulletin board, HAX's
+ * landscape scene of every era together.
+ */
+export const SCENES = {
+  now: { file: "hax_bulletin_board-1600w.webp", y: 0.5 },
+  steam: { file: "social/hax_1880s_poster-1600w.webp", y: 0.42 },
+  nouveau: { file: "social/hax_1900s_poster-1600w.webp", y: 0.42 },
+  deco: { file: "social/hax_1920s_poster-1600w.webp", y: 0.42 },
+  tomorrow: { file: "social/hax_tomorrow_all_poster-1600w.webp", y: 0.5 },
+  rainbow: { file: "social/hax_1970s_poster-1600w.webp", y: 0.45 },
+  stripes: { file: "social/hax_1980s_poster-1600w.webp", y: 0.45 },
+  neon: { file: "social/hax_1980s_cyberpunk_poster-1600w.webp", y: 0.42 },
+  handheld: { file: "social/hax_gameboy_poster-1600w.webp", y: 0.4 },
+  web: { file: "social/hax_1990s_poster-1600w.webp", y: 0.42 },
+  polygon: { file: "social/hax_ps_poster-1600w.webp", y: 0.42 },
+  flash: { file: "social/hax_gba_poster-1600w.webp", y: 0.4 },
+  terminal: { file: "social/hax_hacker_poster-1600w.webp", y: 0.42 },
+};
+export function sceneFor(era) {
+  return SCENES[era] || SCENES.now;
+}
+
+/**
+ * Where an image of w by h goes to fill a box of W by H (cropped, like
+ * background-size: cover), centered across and at `y` (0 top, 1 bottom)
+ * down. Returns the rectangle to draw it in.
+ */
+export function coverRect(w, h, W, H, y = 0.5) {
+  const scale = Math.max(W / w, H / h);
+  const dw = w * scale;
+  const dh = h * scale;
+  return {
+    x: (W - dw) / 2,
+    y: Math.min(0, Math.max(H - dh, H / 2 - dh * y)),
+    w: dw,
+    h: dh,
+  };
+}

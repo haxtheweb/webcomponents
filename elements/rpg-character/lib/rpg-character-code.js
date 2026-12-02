@@ -299,7 +299,17 @@ export const codeSlots = [
   { name: "circle", values: [false, true] },
   {
     name: "expression",
-    values: ["none", "happy", "sad", "surprised", "angry", "sleepy", "wink"],
+    values: [
+      "none",
+      "happy",
+      "sad",
+      "surprised",
+      "angry",
+      "sleepy",
+      "wink",
+      "talking",
+      "blink",
+    ],
   },
   { name: "pose", values: ["none", "wave", "cheer"] },
   { name: "seasonal", values: [false, true] },

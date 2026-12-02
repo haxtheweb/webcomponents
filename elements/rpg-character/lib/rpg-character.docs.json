@@ -557,7 +557,9 @@
           "surprised": "Surprised",
           "angry": "Angry",
           "sleepy": "Sleepy",
-          "wink": "Wink"
+          "wink": "Wink",
+          "talking": "Talking",
+          "blink": "Eyes closed"
         }
       }
     },
@@ -835,7 +837,9 @@
             "surprised": "Surprised",
             "angry": "Angry",
             "sleepy": "Sleepy",
-            "wink": "Wink"
+            "wink": "Wink",
+            "talking": "Talking",
+            "blink": "Eyes closed"
           }
         },
         {
@@ -1060,7 +1064,7 @@
       }
     ]
   },
-  "surfaceHash": "6cacf6eebb15",
+  "surfaceHash": "a788c943cd16",
   "walkthroughs": [
     {
       "id": "",
@@ -1068,13 +1072,13 @@
       "order": 0,
       "src": "rpg-character.motion.json",
       "file": "lib/rpg-character.motion.json",
-      "status": "awaiting"
+      "status": "stale"
     }
   ],
   "videos": [],
   "motion": {
     "file": "lib/rpg-character.motion.json",
-    "status": "awaiting"
+    "status": "stale"
   },
   "video": null,
   "source": {

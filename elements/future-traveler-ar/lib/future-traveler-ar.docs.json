@@ -87,6 +87,54 @@
       "hax": null
     },
     {
+      "name": "look",
+      "property": "look",
+      "type": "string",
+      "default": "\"traveler\"",
+      "description": "how you look while it is on: traveler (default) or rpg",
+      "hax": null
+    },
+    {
+      "name": "scene",
+      "property": "scene",
+      "type": "string",
+      "default": "\"off\"",
+      "description": "what is behind you: off (your room, default) or era (the era's HAX poster)",
+      "hax": null
+    },
+    {
+      "name": "rpg-code",
+      "property": "rpgCode",
+      "type": "string",
+      "default": "\"\"",
+      "description": "your RPG character's code (from rpg-me or the HAX user menu)",
+      "hax": null
+    },
+    {
+      "name": "rpg-seed",
+      "property": "rpgSeed",
+      "type": "string",
+      "default": "\"\"",
+      "description": "your RPG character's seed, when there is no code",
+      "hax": null
+    },
+    {
+      "name": "scene-model-src",
+      "property": "sceneModelSrc",
+      "type": "string",
+      "default": "SCENE_MODEL",
+      "description": "the person cut-out model, for scenes",
+      "hax": null
+    },
+    {
+      "name": "scene-base",
+      "property": "sceneBase",
+      "type": "string",
+      "default": "SCENE_BASE",
+      "description": "the folder holding the scene posters",
+      "hax": null
+    },
+    {
       "name": "rims-only",
       "property": "rimsOnly",
       "type": "boolean",
@@ -110,7 +158,7 @@
     "future-traveler-ar-stopped"
   ],
   "hax": {},
-  "surfaceHash": "623cc9b7cf75",
+  "surfaceHash": "d87488fde020",
   "walkthroughs": [],
   "videos": [],
   "motion": {
