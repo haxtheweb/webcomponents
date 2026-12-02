@@ -8,8 +8,20 @@
     />
     <title>future-traveler-ar: see what the Future Traveler sees</title>
     <script src="../../../node_modules/@haxtheweb/deduping-fix/deduping-fix.js"></script>
+    <script>
+      // the real goggles bring mobx, which reads process.env when unbundled
+      globalThis.process = globalThis.process || {
+        env: { NODE_ENV: "production" },
+      };
+      // where node_modules is served, as the HAXcms and app-hax demos set it
+      globalThis.WCGlobalBasePath = "/node_modules/";
+    </script>
     <script type="module">
       import "@haxtheweb/d-d-d/d-d-d.js";
+      import "@haxtheweb/rpg-character/rpg-character.js";
+      import "@haxtheweb/a11y-collapse/a11y-collapse.js";
+      import "@haxtheweb/simple-cta/simple-cta.js";
+      import "@haxtheweb/future-terminal-text/future-terminal-text.js";
       import "../future-traveler-ar.js";
     </script>
     <style>
@@ -28,6 +40,12 @@
         gap: var(--ddd-spacing-6, 24px);
         align-items: start;
       }
+      .pieces {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: var(--ddd-spacing-6, 24px);
+        align-items: start;
+      }
       @media (max-width: 720px) {
         .split {
           grid-template-columns: 1fr;
@@ -41,24 +59,47 @@
       <div class="split">
         <div>
           <p>
-            Put on the hat and you are the Future Traveler. Pull the goggles
-            down and goggles mode turns on; push them back up and it turns
-            off. No hat? Any glasses work once you show them to the camera.
+            Put on the hat and you are the Future Traveler: the goggles go on
+            and you see how this page is made. Take it off and they come off.
+            No hat? Pull goggles down over your eyes, or show it any glasses
+            with Teach it my glasses.
+          </p>
+          <p>
+            With the goggles on, point at anything on this page, the camera
+            view included, to see the code behind it and who made it. Press
+            Escape to rest the lenses so the page works as usual.
           </p>
           <p>
             The camera stays in this browser: frames are read and dropped,
-            never saved or sent. Press Take off goggles, or Escape, to stop.
+            never saved or sent.
           </p>
         </div>
-        <future-traveler-ar
-          inline
-        ></future-traveler-ar>
+        <future-traveler-ar inline></future-traveler-ar>
       </div>
-      <h2>Floating, as it runs inside HAX</h2>
-      <p>
-        Inside HAX it floats in the corner as a picture in picture, and the
-        editor puts on the real goggles when yours go down.
-      </p>
+      <h2>Things to look at through the goggles</h2>
+      <div class="pieces">
+        <rpg-character seed="future-traveler" walking></rpg-character>
+        <a11y-collapse heading-button>
+          <p slot="heading">What are the goggles?</p>
+          <div slot="content">
+            <p>
+              The Future Traveler's goggles are how you see into HAX: every
+              piece on a page can show how it is made and who made it.
+            </p>
+          </div>
+        </a11y-collapse>
+        <div>
+          <p>
+            <future-terminal-text glitch
+              >We will build a better tomorrow</future-terminal-text
+            >
+          </p>
+          <simple-cta
+            link="https://haxtheweb.org"
+            label="Start your journey"
+          ></simple-cta>
+        </div>
+      </div>
     </main>
   </body>
 </html>

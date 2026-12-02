@@ -87,6 +87,14 @@
       "hax": null
     },
     {
+      "name": "rims-only",
+      "property": "rimsOnly",
+      "type": "boolean",
+      "default": "false",
+      "description": "goggles mode as rims around the page only, never HAX's real goggles",
+      "hax": null
+    },
+    {
       "name": "phase",
       "property": "phase",
       "type": "string",
@@ -98,10 +106,11 @@
   "slots": [],
   "events": [
     "future-traveler-ar-changed",
+    "future-traveler-ar-closed",
     "future-traveler-ar-stopped"
   ],
   "hax": {},
-  "surfaceHash": "ab4756fa54d3",
+  "surfaceHash": "623cc9b7cf75",
   "walkthroughs": [],
   "videos": [],
   "motion": {

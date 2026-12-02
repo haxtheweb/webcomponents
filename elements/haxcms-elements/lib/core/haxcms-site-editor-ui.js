@@ -8514,9 +8514,10 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
   }
   /**
    * Merlin's "goggles by camera": the camera picture in picture
-   * (future-traveler-ar) in the corner. Its goggles going down puts the real
-   * goggles on, going up or stopping takes them off; it is removed once
-   * stopped, so nothing keeps running.
+   * (future-traveler-ar) in the corner. The hat or goggles going on puts the
+   * real goggles on, coming off or stopping takes them off. It is removed
+   * once stopped, so nothing keeps running; when the camera or tracking
+   * could not start it stays, to say why.
    */
   async gogglesByCamera() {
     await import("@haxtheweb/future-traveler-ar/future-traveler-ar.js");
@@ -8524,7 +8525,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     if (!cam) {
       cam = globalThis.document.createElement("future-traveler-ar");
       cam.addEventListener("future-traveler-ar-changed", (e) => {
-        // the editor shows goggles mode: the real goggles, not the rims
+        // the editor shows goggles mode: its own goggles and top bar buttons
         e.preventDefault();
         if (e.detail.goggles) {
           this.contributeWithGoggles();
@@ -8532,9 +8533,9 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
           this._gogglesOff();
         }
       });
-      cam.addEventListener("future-traveler-ar-stopped", () => {
+      cam.addEventListener("future-traveler-ar-stopped", (e) => {
         this._gogglesOff();
-        if (cam.parentNode) {
+        if (e.detail && e.detail.reason === "user" && cam.parentNode) {
           cam.remove();
         }
       });

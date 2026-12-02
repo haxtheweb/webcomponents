@@ -50,5 +50,13 @@
   "publishConfig": {
     "access": "public"
   },
-  "customElements": "custom-elements.json"
+  "customElements": "custom-elements.json",
+  "peerDependencies": {
+    "@haxtheweb/haxcms-elements": ">=26.8.0"
+  },
+  "peerDependenciesMeta": {
+    "@haxtheweb/haxcms-elements": {
+      "optional": true
+    }
+  }
 }

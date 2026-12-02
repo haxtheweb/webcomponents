@@ -1,4 +1,5 @@
-import { html, fixture, expect } from "@open-wc/testing";
+import { html, fixture, expect, waitUntil } from "@open-wc/testing";
+import { GogglesState } from "@haxtheweb/haxcms-elements/lib/core/ui/haxcms-goggles.js";
 import "../future-traveler-ar.js";
 import {
   artPlacement,
@@ -8,6 +9,7 @@ import {
   glassesScore,
   gogglesScore,
   hatScore,
+  headWidthOf,
   hsv,
   normalize,
   travelerState,
@@ -95,34 +97,92 @@ describe("future-traveler-ar", () => {
     ).to.equal("neon");
   });
 
-  it("tells the page when goggles mode changes, and draws rims when no one else does", async () => {
+  it("tells the page when goggles mode changes, and draws rims with rims-only", async () => {
+    element.rimsOnly = true;
     let told = null;
     element.addEventListener("future-traveler-ar-changed", (e) => {
       told = e.detail;
     });
-    element._apply({ traveler: true, goggles: true, art: false, glow: true });
+    element._apply({ traveler: true, goggles: true, art: true });
     await element.updateComplete;
     expect(told).to.deep.equal({ traveler: true, goggles: true });
     expect(element.shadowRoot.querySelector(".rims")).to.exist;
+    expect(GogglesState.on).to.equal(false);
   });
 
-  it("leaves the rims to whoever cancels the change", async () => {
+  it("puts on HAX's real goggles when no one else shows goggles mode, and takes them off", async () => {
+    element._apply({ traveler: true, goggles: true, art: true });
+    await waitUntil(() => GogglesState.on === true);
+    expect(element.shadowRoot.querySelector(".rims")).to.not.exist;
+    element._apply({ traveler: false, goggles: false, art: false });
+    await waitUntil(() => GogglesState.on === false);
+  });
+
+  it("leaves goggles mode to whoever cancels the change", async () => {
     element.addEventListener("future-traveler-ar-changed", (e) =>
       e.preventDefault(),
     );
-    element._apply({ traveler: false, goggles: true, art: true, glow: false });
+    element._apply({ traveler: false, goggles: true, art: true });
     await element.updateComplete;
     expect(element.goggles).to.equal(true);
     expect(element.shadowRoot.querySelector(".rims")).to.not.exist;
+    expect(GogglesState.on).to.equal(false);
   });
 
-  it("stopping takes goggles mode off", async () => {
-    element._apply({ traveler: true, goggles: true, art: false, glow: true });
+  it("stopping takes goggles mode off and says why", async () => {
+    element.rimsOnly = true;
+    let why = null;
+    element.addEventListener("future-traveler-ar-stopped", (e) => {
+      why = e.detail.reason;
+    });
+    element._apply({ traveler: true, goggles: true, art: true });
     element.stop();
     await element.updateComplete;
     expect(element.goggles).to.equal(false);
     expect(element.traveler).to.equal(false);
     expect(element.active).to.equal(false);
+    expect(why).to.equal("user");
+  });
+
+  it("stays to say why when the camera or tracking cannot start", async () => {
+    let why = null;
+    element.addEventListener("future-traveler-ar-stopped", (e) => {
+      why = e.detail.reason;
+    });
+    element._fail(element.t.noModel);
+    await element.updateComplete;
+    expect(why).to.equal("failed");
+    expect(element.isConnected).to.equal(true);
+    expect(element.shadowRoot.querySelector(".status").textContent).to.contain(
+      element.t.noModel,
+    );
+  });
+
+  it("Escape stops it from inside the card only", async () => {
+    element.rimsOnly = true;
+    element.active = true;
+    await element.updateComplete;
+    globalThis.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    expect(element.active).to.equal(true);
+    element.shadowRoot.querySelector("button.primary").dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: "Escape",
+        bubbles: true,
+        composed: true,
+      }),
+    );
+    expect(element.active).to.equal(false);
+  });
+
+  it("offers Close when floating, not when inline", async () => {
+    expect(element.shadowRoot.querySelector("button.ghost")).to.not.exist;
+    const floating = await fixture(
+      html`<future-traveler-ar></future-traveler-ar>`,
+    );
+    const close = floating.shadowRoot.querySelector("button.ghost");
+    expect(close.textContent).to.contain(floating.t.close);
+    close.click();
+    expect(floating.isConnected).to.equal(false);
   });
 
   describe("dark mode", () => {
@@ -165,20 +225,34 @@ describe("future-traveler-ar detection", () => {
     expect(eyesOf(mirrored, 160, 120).angle).to.be.closeTo(0, 0.001);
   });
 
-  it("sees the red hat above the forehead, not a bare head", () => {
+  it("sees the red hat on top of the head, not a bare head", () => {
     const bare = frame(160, 120, SKIN);
     expect(hatScore(bare, face()).score).to.equal(0);
+    // the hat as it is worn: red crown with white spots, a black brim and
+    // goggles resting on it
     const hat = frame(160, 120, SKIN);
-    paint(hat, (x, y) => y < 46, [205, 25, 40]);
+    paint(hat, (x, y) => y < 40 && x > 44 && x < 116, [205, 40, 10]);
+    paint(hat, (x, y) => y < 22 && x > 60 && x < 74, [240, 236, 232]);
+    paint(hat, (x, y) => y >= 30 && y < 40 && x > 52 && x < 108, [20, 16, 18]);
+    paint(hat, (x, y) => y >= 40 && y < 50 && x > 44 && x < 116, [20, 16, 18]);
     const read = hatScore(hat, face());
     expect(read.score).to.be.greaterThan(0.6);
     expect(read.seen).to.be.greaterThan(0.3);
   });
 
-  it("does not take a red shirt below the face for the hat", () => {
+  it("does not take a white wall, a red wall or a red shirt for the hat", () => {
+    const white = frame(160, 120, [235, 235, 232]);
+    expect(hatScore(white, face()).score).to.equal(0);
+    const redWall = frame(160, 120, SKIN);
+    paint(redWall, (x, y) => y < 46, [205, 25, 40]);
+    expect(hatScore(redWall, face()).score).to.be.lessThan(0.22);
     const shirt = frame(160, 120, SKIN);
     paint(shirt, (x, y) => y > 95, [205, 25, 40]);
     expect(hatScore(shirt, face()).score).to.equal(0);
+    // an orange door behind the head is not the hat's red
+    const door = frame(160, 120, SKIN);
+    paint(door, (x, y) => y < 46 && x > 44 && x < 116, [255, 156, 74]);
+    expect(hatScore(door, face()).score).to.equal(0);
   });
 
   it("sees goggle rims around both eyes, not eyebrows alone", () => {
@@ -220,33 +294,42 @@ describe("future-traveler-ar detection", () => {
     expect(latch.feed(0.5, 2000)).to.equal(false);
   });
 
-  it("adds the readings up: hat is the traveler, goggles down is goggles mode", () => {
+  it("adds the readings up: the hat alone turns goggles mode on", () => {
     expect(
       travelerState("auto", { hat: true, goggles: false, glasses: null }),
-    ).to.deep.equal({
-      traveler: true,
-      goggles: false,
-      art: false,
-      glow: false,
-    });
+    ).to.deep.equal({ traveler: true, goggles: true, art: true });
     expect(
-      travelerState("auto", { hat: true, goggles: true, glasses: null }),
-    ).to.deep.equal({ traveler: true, goggles: true, art: false, glow: true });
-    // glasses with no hat: draw the 2D Future Traveler
+      travelerState("auto", { hat: false, goggles: true, glasses: null }),
+    ).to.deep.equal({ traveler: false, goggles: true, art: true });
     expect(
-      travelerState("glasses", { hat: true, goggles: true, glasses: true }),
-    ).to.deep.equal({ traveler: false, goggles: true, art: true, glow: false });
-    // goggles only ignores the hat
+      travelerState("auto", { hat: false, goggles: false, glasses: null }),
+    ).to.deep.equal({ traveler: false, goggles: false, art: false });
+    // each detect setting reads only its own gear
     expect(
-      travelerState("goggles", { hat: true, goggles: true, glasses: false }),
-    ).to.deep.equal({ traveler: false, goggles: true, art: true, glow: false });
+      travelerState("glasses", { hat: true, goggles: true, glasses: false }),
+    ).to.deep.equal({ traveler: false, goggles: false, art: false });
+    expect(
+      travelerState("goggles", { hat: true, goggles: false, glasses: true }),
+    ).to.deep.equal({ traveler: false, goggles: false, art: false });
+    expect(
+      travelerState("glasses", { hat: false, goggles: false, glasses: true }),
+    ).to.deep.equal({ traveler: false, goggles: true, art: true });
   });
 
-  it("places the art so its lenses sit on the eyes", () => {
-    const place = artPlacement(eyesOf(face(), 160, 120));
+  it("places the Future Traveler over the head: his goggle line on the eyes, his helmet as wide as the head and hat", () => {
+    const lms = face();
+    const eyes = eyesOf(lms, 160, 120);
+    const head = headWidthOf(lms, 160, 120);
+    const place = artPlacement(eyes, head);
     const scale = place.size / 24;
-    expect(place.x + 8.2 * scale).to.be.closeTo(64, 0.01);
-    expect(place.x + 15.8 * scale).to.be.closeTo(96, 0.01);
+    // centered between the eyes, lens line on the eye line
+    expect(place.x + 12 * scale).to.be.closeTo(80, 0.01);
     expect(place.y + 16.6 * scale).to.be.closeTo(70, 0.01);
+    // the helmet covers the head with room for a hat
+    expect(17.6 * scale).to.be.greaterThan(head * 1.3);
+    // your eyes land inside his lenses (radius 3.4 around 8.2 and 15.8)
+    expect(Math.abs(64 - (place.x + 8.2 * scale))).to.be.lessThan(3.4 * scale);
+    // no head width: guessed from the eyes
+    expect(artPlacement(eyes, 0).size).to.be.greaterThan(0);
   });
 });

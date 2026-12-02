@@ -101,4 +101,24 @@ describe("haxcms-site-editor-ui: contributing with the goggles", function () {
       mod.FutureTravelerAr.prototype.start = start;
     }
   });
+
+  it("keeps the camera card when it could not start, so it can say why", async () => {
+    const mod =
+      await import("@haxtheweb/future-traveler-ar/future-traveler-ar.js");
+    const start = mod.FutureTravelerAr.prototype.start;
+    mod.FutureTravelerAr.prototype.start = function () {};
+    try {
+      await element.gogglesByCamera();
+      const cam = globalThis.document.querySelector("future-traveler-ar");
+      cam._fail(cam.t.noCamera);
+      await cam.updateComplete;
+      expect(cam.isConnected).to.be.true;
+      expect(cam.shadowRoot.querySelector(".status").textContent).to.contain(
+        cam.t.noCamera,
+      );
+      cam.remove();
+    } finally {
+      mod.FutureTravelerAr.prototype.start = start;
+    }
+  });
 });

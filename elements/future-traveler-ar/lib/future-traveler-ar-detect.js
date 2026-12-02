@@ -89,8 +89,10 @@ export function hsv(r, g, b) {
   return { h: hue, s: max === 0 ? 0 : d / max, v: max / 255 };
 }
 
-const isRed = (c) => (c.h <= 18 || c.h >= 335) && c.s >= 0.45 && c.v >= 0.22;
-const isWhite = (c) => c.s <= 0.22 && c.v >= 0.62;
+// the hat's red through a webcam sits at hue 0 to 15, strongly saturated;
+// an orange wall or door starts near hue 25, so the cut stays under 20
+const isRed = (c) => (c.h <= 19 || c.h >= 335) && c.s >= 0.55 && c.v >= 0.25;
+const isWhite = (c) => c.s <= 0.22 && c.v >= 0.55;
 const isDark = (c, below) => c.v <= below;
 
 /** the color at x, y, or null outside the frame */
@@ -104,48 +106,56 @@ const at = (img, x, y) => {
   return hsv(img.data[o], img.data[o + 1], img.data[o + 2]);
 };
 
+// the hat band, in eye spans: rows from just above the brow to past the
+// crown, as wide as the head; the same rows further out show what is behind
+export const HAT_BAND = { from: 0.9, to: 2.6, half: 1.1, rows: 10, cols: 13 };
+
 /**
- * The hat: a band above the forehead, as wide as the head, mostly red with
- * white spots. Sampled in the head's own frame (it tilts with the head), so a
- * red wall beside you or a red shirt below you is not counted. Returns
- * { score, seen }: score is the red share (white spots count half), seen the
- * share of the band that is inside the frame at all.
+ * The hat: red on top of the head. The band is placed from the eyes (a brim
+ * hides the forehead, the eyes stay in view) and read row by row in the
+ * head's own frame, so it follows a tilted head. A row counts by its red
+ * share, its white spots too once the row is clearly red; goggles resting
+ * on the brim and the brim itself only darken some rows, so the score is
+ * the best three rows. The same rows beside the head are taken away: a red
+ * wall behind you is red there too, a hat is not. A red shirt is below the
+ * band and never read. Returns { score, seen }: seen is the share of the
+ * band inside the frame at all.
  */
 export function hatScore(img, lms) {
   const eyes = eyesOf(lms, img.width, img.height);
   if (!eyes) {
     return { score: 0, seen: 0 };
   }
-  const top = px(lms, LM.forehead, img.width, img.height);
-  const width = dist(
-    px(lms, LM.cheekRight, img.width, img.height),
-    px(lms, LM.cheekLeft, img.width, img.height),
-  );
-  // "up" in the head's frame, so the band follows a tilted head
+  const B = HAT_BAND;
+  // "up" and "across" in the head's frame
   const ux = Math.sin(eyes.angle);
   const uy = -Math.cos(eyes.angle);
   const ax = Math.cos(eyes.angle);
   const ay = Math.sin(eyes.angle);
-  let red = 0;
-  let white = 0;
+  const read = (up, across) =>
+    at(
+      img,
+      eyes.center.x + ux * up + ax * across,
+      eyes.center.y + uy * up + ay * across,
+    );
+  const rows = [];
   let inside = 0;
   let total = 0;
-  const cols = 14;
-  const rows = 6;
-  for (let r = 0; r < rows; r++) {
-    // from just above the hairline to about two thirds of a face up
-    const up = width * (0.08 + (0.6 * r) / (rows - 1));
-    for (let c = 0; c < cols; c++) {
-      const across = width * (-0.5 + c / (cols - 1));
+  for (let r = 0; r < B.rows; r++) {
+    const up = eyes.span * (B.from + ((B.to - B.from) * r) / (B.rows - 1));
+    let red = 0;
+    let white = 0;
+    let seen = 0;
+    for (let c = 0; c < B.cols; c++) {
       total++;
-      const color = at(
-        img,
-        top.x + ux * up + ax * across,
-        top.y + uy * up + ay * across,
+      const color = read(
+        up,
+        eyes.span * B.half * (-1 + (2 * c) / (B.cols - 1)),
       );
       if (!color) {
         continue;
       }
+      seen++;
       inside++;
       if (isRed(color)) {
         red++;
@@ -153,11 +163,33 @@ export function hatScore(img, lms) {
         white++;
       }
     }
+    // what is behind the head on this row, well clear of the hat
+    let around = 0;
+    let aroundSeen = 0;
+    [-2.4, -2.1, -1.9, 1.9, 2.1, 2.4].forEach((k) => {
+      const color = read(up, eyes.span * k);
+      if (color) {
+        aroundSeen++;
+        if (isRed(color)) {
+          around++;
+        }
+      }
+    });
+    if (seen >= B.cols / 2) {
+      const share = red / seen;
+      const hat = share >= 0.25 ? (red + white) / seen : share;
+      rows.push(Math.max(0, hat - (aroundSeen ? around / aroundSeen : 0)));
+    }
   }
-  if (!inside) {
+  if (!rows.length) {
     return { score: 0, seen: 0 };
   }
-  return { score: (red + white * 0.5) / inside, seen: inside / total };
+  rows.sort((x, y) => y - x);
+  const best = rows.slice(0, 3);
+  return {
+    score: best.reduce((n, x) => n + x, 0) / best.length,
+    seen: inside / total,
+  };
 }
 
 /**
@@ -344,9 +376,9 @@ export function createLatch({ on = 0.6, off = 0.4, holdMs = 400 } = {}) {
 /**
  * What the readings add up to, for one detect setting:
  * - traveler: the hat is on (you are the Future Traveler)
- * - goggles: goggles mode is on (goggles down, or glasses on)
- * - art: draw the 2D hat and goggles over the head (no real hat to show)
- * - glow: light the lenses of the real goggles
+ * - goggles: goggles mode is on. The hat alone turns it on (its goggles ride
+ *   on the brim), and so do goggles down over the eyes, or glasses.
+ * - art: draw the Future Traveler over the head (whenever goggles mode is on)
  * @param {string} detect auto | gear | goggles | glasses
  * @param {object} seen { hat, goggles, glasses } latched booleans (null = not read)
  */
@@ -358,33 +390,40 @@ export function travelerState(detect, seen) {
       : false;
   const glasses =
     detect === "auto" || detect === "glasses" ? !!seen.glasses : false;
-  const goggles = down || glasses;
-  return {
-    traveler: hat,
-    goggles,
-    art: goggles && !hat,
-    glow: goggles && hat && down,
-  };
+  const goggles = hat || down || glasses;
+  return { traveler: hat, goggles, art: goggles };
 }
 
 /**
- * Where the Future Traveler art goes so its goggles sit on your eyes. The
- * art is 24 units square with its lenses at (8.2, 16.6) and (15.8, 16.6).
- * Returns the art's size in pixels, its top-left corner and its rotation.
+ * Where the Future Traveler art goes so you become him: his goggle line on
+ * your eye line, his helmet over your head and hat. The art is 24 units
+ * square, its lenses at (8.2, 16.6) and (15.8, 16.6), its helmet 17.6 wide.
+ * It is sized from the head (cheek to cheek), so the helmet covers a real
+ * hat, and your eyes land inside his lenses. Returns the art's size in
+ * pixels, its top-left corner and its rotation.
+ * @param {object} eyes from eyesOf
+ * @param {number} headWidth cheek to cheek in pixels; guessed from the eyes when missing
  */
-export const ART_LENSES = { left: 8.2, right: 15.8, y: 16.6, box: 24 };
-export function artPlacement(eyes) {
+export const ART = { lensY: 16.6, box: 24, helmet: 17.6, cover: 1.45 };
+export function artPlacement(eyes, headWidth) {
   if (!eyes) {
     return null;
   }
-  const size =
-    (eyes.span * ART_LENSES.box) / (ART_LENSES.right - ART_LENSES.left);
-  const scale = size / ART_LENSES.box;
+  const head = headWidth > eyes.span ? headWidth : eyes.span * 2.1;
+  const scale = (head * ART.cover) / ART.helmet;
   return {
-    size,
-    x: eyes.center.x - 12 * scale,
-    y: eyes.center.y - ART_LENSES.y * scale,
+    size: ART.box * scale,
+    x: eyes.center.x - (ART.box / 2) * scale,
+    y: eyes.center.y - ART.lensY * scale,
     angle: eyes.angle,
-    originY: ART_LENSES.y / ART_LENSES.box,
+    originY: ART.lensY / ART.box,
   };
+}
+
+/** cheek to cheek, in pixels of a frame w by h */
+export function headWidthOf(lms, w, h) {
+  if (!lms || lms.length < 468) {
+    return 0;
+  }
+  return dist(px(lms, LM.cheekRight, w, h), px(lms, LM.cheekLeft, w, h));
 }

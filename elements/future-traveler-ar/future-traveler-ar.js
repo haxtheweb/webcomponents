@@ -30,7 +30,9 @@ import {
   eyeStrip,
   glassesScore,
   gogglesScore,
+  HAT_BAND,
   hatScore,
+  headWidthOf,
   travelerState,
 } from "./lib/future-traveler-ar-detect.js";
 
@@ -67,11 +69,12 @@ const readEra = () => {
 /**
  * `future-traveler-ar`
  * Put on the Future Traveler's hat and goggles in front of your camera and
- * HAX sees it: the hat makes you the Future Traveler, pulling the goggles
- * down turns goggles mode on, pushing them back up turns it off. Any glasses
- * work too once they have been shown to the camera, and then the 2D Future
- * Traveler (in the era you are on) is drawn over your head. A small picture
- * in picture keeps the camera in the corner while it runs.
+ * HAX sees it: the hat on your head turns goggles mode on (its goggles ride
+ * on the brim), and so do goggles pulled down over your eyes, or any glasses
+ * once they have been shown to the camera. Take them off and it turns off.
+ * While it is on you are the Future Traveler: he is drawn over your head,
+ * hat and eyes in the era you are on, and changes as the era does. A small
+ * picture in picture keeps the camera in the corner while it runs.
  *
  * Everything happens in this browser: frames are read and dropped, never
  * stored or sent. Nothing loads (the face model included) until it is
@@ -79,8 +82,9 @@ const readEra = () => {
  *
  * It fires `future-traveler-ar-changed` ({ traveler, goggles }) when the
  * state changes. Cancel that event to show goggles mode yourself (the HAX
- * editor puts on the real goggles); otherwise it draws goggle rims around
- * the page.
+ * editor does). Otherwise it puts on HAX's real goggles (the lenses that
+ * show how the page is made), or draws goggle rims around the page where
+ * those are not installed or `rims-only` is set.
  *
  * @demo demo/index.html
  * @element future-traveler-ar
@@ -115,6 +119,8 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
       modelSrc: { type: String, attribute: "model-src" },
       /** the folder holding MediaPipe's wasm files */
       wasmPath: { type: String, attribute: "wasm-path" },
+      /** goggles mode as rims around the page only, never HAX's real goggles */
+      rimsOnly: { type: Boolean, reflect: true, attribute: "rims-only" },
       phase: { type: String, reflect: true },
       _status: { state: true },
       _faceSeen: { state: true },
@@ -135,15 +141,16 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
     this.inline = false;
     this.modelSrc = MODEL;
     this.wasmPath = "";
+    this.rimsOnly = false;
     this.phase = "idle";
     this._status = "";
     this._faceSeen = false;
     this._calibrated = false;
     this._art = null;
     this._ownRims = false;
-    this._state = { traveler: false, goggles: false, art: false, glow: false };
+    this._state = { traveler: false, goggles: false, art: false };
     this._latches = {
-      hat: createLatch({ on: 0.32, off: 0.16 }),
+      hat: createLatch({ on: 0.45, off: 0.22 }),
       goggles: createLatch({ on: 0.8, off: 0.55 }),
       glasses: createLatch({ on: 0.7, off: 0.3 }),
     };
@@ -158,6 +165,7 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
       startAbout:
         "Uses your camera to see when you put on the Future Traveler's hat and goggles, or any glasses. Frames stay in this browser.",
       stop: "Take off goggles",
+      close: "Close",
       detect: "Detect",
       detectAuto: "Auto",
       detectGear: "Hat and goggles",
@@ -172,12 +180,13 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
         "The camera could not start. Allow camera access for this site and try again.",
       noModel:
         "The face tracking could not load. Check the connection and try again.",
-      watching: "Watching. Put on the hat or pull the goggles down.",
+      watching: "Watching. Put on the hat, or pull the goggles down.",
       watchingGlasses: "Watching. Put your glasses on.",
       noFace: "Looking for your face...",
-      travelerOn: "Hat on: you are the Future Traveler.",
-      gogglesOn: "Goggles down: you see what the Future Traveler sees.",
-      gogglesOff: "Goggles up: goggles mode is off.",
+      travelerOn:
+        "Hat on: you are the Future Traveler, and you see what he sees.",
+      gogglesOn: "Goggles on: you see what the Future Traveler sees.",
+      gogglesOff: "Goggles off.",
       calOff: "Take your glasses off and look at the camera.",
       calOn: "Now put your glasses on and look at the camera.",
       calDone: "Got it. Glasses on turns goggles mode on.",
@@ -196,8 +205,11 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
         this.era = e.detail.era;
       }
     };
+    // Escape stops it only from inside the card: everywhere else Escape
+    // belongs to the page (Merlin, dialogs, the goggles' own lenses)
     this._keys = (e) => {
       if (e.key === "Escape" && this.active) {
+        e.stopPropagation();
         this.stop();
       }
     };
@@ -206,13 +218,13 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
   connectedCallback() {
     super.connectedCallback();
     globalThis.addEventListener(ERA_EVENT, this._followEra);
-    globalThis.addEventListener("keydown", this._keys);
+    this.addEventListener("keydown", this._keys);
   }
 
   disconnectedCallback() {
     globalThis.removeEventListener(ERA_EVENT, this._followEra);
-    globalThis.removeEventListener("keydown", this._keys);
-    this.stop(true);
+    this.removeEventListener("keydown", this._keys);
+    this.stop("removed");
     if (this._landmarker && this._landmarker.close) {
       this._landmarker.close();
     }
@@ -276,6 +288,11 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
     this.active = true;
     this.phase = "loading";
     this._status = this.t.loading;
+    // the face tracking loads while the camera is asked for
+    const tracking = this._loadLandmarker().then(
+      () => true,
+      () => false,
+    );
     await this.updateComplete;
     try {
       this._stream = await globalThis.navigator.mediaDevices.getUserMedia({
@@ -286,21 +303,22 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
       this._fail(this.t.noCamera);
       return;
     }
-    try {
-      await this._loadLandmarker();
-    } catch {
+    if (!this.active) {
+      this._release();
+      return;
+    }
+    // the picture shows right away; the goggles wake up behind it
+    const video = this.shadowRoot.querySelector("video");
+    video.srcObject = this._stream;
+    video.play().catch(() => {
+      // a muted inline camera may autoplay; if not, frames still arrive
+    });
+    if (!(await tracking)) {
       this._fail(this.t.noModel);
       return;
     }
     if (!this.active) {
       return;
-    }
-    const video = this.shadowRoot.querySelector("video");
-    video.srcObject = this._stream;
-    try {
-      await video.play();
-    } catch {
-      // autoplay of a muted inline camera is allowed; if not, frames still arrive
     }
     this._work = globalThis.document.createElement("canvas");
     this._work.width = WORK_W;
@@ -314,8 +332,8 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
     this._frame = globalThis.requestAnimationFrame(this._loop);
   }
 
-  /** take the goggles off: goggles mode off, camera off */
-  stop(quiet) {
+  /** let go of the camera */
+  _release() {
     if (this._frame) {
       globalThis.cancelAnimationFrame(this._frame);
       this._frame = null;
@@ -328,27 +346,50 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
     if (video) {
       video.srcObject = null;
     }
+  }
+
+  /**
+   * Take the goggles off: goggles mode off, camera off.
+   * @param {string} reason why, told in future-traveler-ar-stopped: "user"
+   *   (the button, Escape), "failed" (camera or tracking would not start;
+   *   the card stays to say so) or "removed" (taken out of the page)
+   */
+  stop(reason) {
+    const why = reason === "failed" || reason === "removed" ? reason : "user";
+    this._release();
     this._cal = null;
     const was = this.active;
     this.active = false;
     this.phase = "idle";
     this._art = null;
     this._faceSeen = false;
-    this._apply({ traveler: false, goggles: false, art: false, glow: false });
-    if (was && quiet !== true) {
+    this._apply({ traveler: false, goggles: false, art: false });
+    if (was && why === "user") {
       this._status = this.t.stopped;
     }
     this.dispatchEvent(
       new CustomEvent("future-traveler-ar-stopped", {
         bubbles: true,
         composed: true,
+        detail: { reason: why },
       }),
     );
   }
 
   _fail(message) {
-    this.stop(true);
+    this.stop("failed");
     this._status = message;
+  }
+
+  /** the floating card, closed: out of the page */
+  close() {
+    this.dispatchEvent(
+      new CustomEvent("future-traveler-ar-closed", {
+        bubbles: true,
+        composed: true,
+      }),
+    );
+    this.remove();
   }
 
   /** teach it one pair of glasses: a look without them, then with them */
@@ -477,8 +518,38 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
         detail: { traveler: next.traveler, goggles: next.goggles },
       }),
     );
-    // nobody showed goggles mode for us: draw the rims ourselves
-    this._ownRims = told && next.goggles;
+    if (told && next.goggles !== before.goggles) {
+      this._showGoggles(next.goggles);
+    } else if (!told) {
+      this._ownRims = false;
+    }
+  }
+
+  /**
+   * Nobody showed goggles mode for us: put on HAX's real goggles (their
+   * lenses show how the page is made), loaded the first time they are
+   * wanted. Where they are not installed, or with rims-only, goggle rims
+   * are drawn around the page instead.
+   */
+  _showGoggles(on) {
+    this._gogglesWanted = on;
+    if (this.rimsOnly || (!on && !this._realGoggles)) {
+      this._ownRims = on;
+      return;
+    }
+    import("@haxtheweb/haxcms-elements/lib/core/ui/haxcms-goggles.js").then(
+      (m) => {
+        this._realGoggles = m.GogglesState;
+        if (m.GogglesState.on !== this._gogglesWanted) {
+          m.GogglesState.set(
+            this._gogglesWanted ? { on: true, lensOn: true } : { on: false },
+          );
+        }
+      },
+      () => {
+        this._ownRims = this._gogglesWanted;
+      },
+    );
   }
 
   /**
@@ -507,7 +578,7 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
     };
   }
 
-  /** the art over the head, the lens glow, and the tracking view */
+  /** the Future Traveler over the head, and the tracking view */
   _draw(lms, video) {
     const fx = this.shadowRoot.querySelector("canvas.fx");
     if (!fx) {
@@ -530,29 +601,12 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
       return { x: q.x / m.W, y: q.y / m.H };
     });
     const eyes = eyesOf(onStage, m.W, m.H);
-    this._art = this._state.art ? artPlacement(eyes) : null;
-    if (this._state.glow && eyes) {
-      this._glow(ctx, eyes);
-    }
+    this._art = this._state.art
+      ? artPlacement(eyes, headWidthOf(onStage, m.W, m.H))
+      : null;
     if (this.showTracking) {
       this._tracking(ctx, onStage, eyes, m);
     }
-  }
-
-  /** the real goggles' lenses, lit in the era's lens color */
-  _glow(ctx, eyes) {
-    const lens = this._lensColor();
-    const r = eyes.span * 0.42;
-    [eyes.left, eyes.right].forEach((c) => {
-      const g = ctx.createRadialGradient(c.x, c.y, r * 0.2, c.x, c.y, r);
-      g.addColorStop(0, lens + "aa");
-      g.addColorStop(0.7, lens + "55");
-      g.addColorStop(1, lens + "00");
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.arc(c.x, c.y, r, 0, Math.PI * 2);
-      ctx.fill();
-    });
   }
 
   /** the face points and the places the detectors read */
@@ -586,23 +640,15 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
       eyes.span * 1.9,
       eyes.span * 0.9,
     );
-    // the band the hat detector reads, above the forehead
-    ctx.strokeStyle = s.hat && s.hat.score >= 0.32 ? "#bc204b" : accent;
+    // the band the hat detector reads, on top of the head
+    ctx.strokeStyle = s.hat && s.hat.score >= 0.45 ? "#ffd100" : accent;
     ctx.strokeRect(
-      -eyes.span * 1.4,
-      -eyes.span * 2.9,
-      eyes.span * 2.8,
-      eyes.span * 1.6,
+      -eyes.span * HAT_BAND.half,
+      -eyes.span * HAT_BAND.to,
+      eyes.span * HAT_BAND.half * 2,
+      eyes.span * (HAT_BAND.to - HAT_BAND.from),
     );
     ctx.restore();
-  }
-
-  /** the lens color of the era's Future Traveler, as drawn in the badge */
-  _lensColor() {
-    const lens =
-      this.shadowRoot && this.shadowRoot.querySelector(".badge .ft-lens");
-    const fill = lens ? lens.getAttribute("fill") : "";
-    return /^#[0-9a-f]{6}$/i.test(fill || "") ? fill : "#2fd3e0";
   }
 
   _detectChanged(e) {
@@ -736,6 +782,20 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
             : html`
                 <p class="about">${this.t.startAbout}</p>
                 <div class="actions">
+                  ${
+                    this.inline
+                      ? nothing
+                      : html`<button
+                          type="button"
+                          class="hax-ui-btn ghost"
+                          @click="${this.close}"
+                        >
+                          <simple-icon-lite
+                            icon="icons:close"
+                          ></simple-icon-lite>
+                          <span>${this.t.close}</span>
+                        </button>`
+                  }
                   <button
                     type="button"
                     class="hax-ui-btn primary"
@@ -850,6 +910,10 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
           width: 100%;
           height: 100%;
           overflow: visible;
+        }
+        /* his lenses are glass here: your eyes show through them */
+        .art .ft-lens {
+          fill-opacity: 0.35;
         }
         .controls {
           display: grid;
