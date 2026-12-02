@@ -110,23 +110,168 @@ describe("hax-tray-files", () => {
     expect(source.value).to.equal("1");
   });
 
-  it("a file tile inserts the block the store picks for it", async () => {
-    const el = await make();
+  const fakeGuess = () => {
     const guess = HAXStore.guessGizmo;
-    const asked = [];
-    HAXStore.guessGizmo = (type, map) => {
-      asked.push(type);
-      return [{ tag: "media-image", properties: { source: map.source } }];
+    HAXStore.guessGizmo = (type, map, skip, exclusive) => {
+      const image = {
+        tag: "media-image",
+        properties: { source: map.source },
+        gizmo: { title: "Image", icon: "editor:insert-photo" },
+      };
+      const link = {
+        tag: "a",
+        properties: { href: map.source },
+        gizmo: { title: "Link", icon: "editor:insert-link" },
+      };
+      if (type !== "image") return exclusive ? [link] : [link];
+      return exclusive ? [image] : [link, image];
     };
+    return () => {
+      HAXStore.guessGizmo = guess;
+    };
+  };
+  // catch the insert at the element, before the store (no editor here)
+  const insertedBlocks = (el) =>
+    new Promise((resolve) => {
+      el.addEventListener(
+        "hax-insert-content-array",
+        (e) => {
+          e.stopPropagation();
+          resolve(e);
+        },
+        { once: true },
+      );
+    });
+  const actionButtons = (el) => [
+    ...el.shadowRoot.querySelectorAll(".selection-actions button"),
+  ];
+
+  it("a click selects a file instead of inserting it", async () => {
+    const el = await make();
+    let inserted = 0;
+    el.addEventListener("hax-tray-button-click", () => inserted++);
     const tile = el.shadowRoot.querySelector(".tile");
-    expect(tile.getAttribute("aria-label")).to.equal("Insert lake.jpg");
-    setTimeout(() => tile.click());
-    const e = await oneEvent(el, "hax-tray-button-click");
-    expect(e.detail.eventName).to.equal("insert-tag");
-    HAXStore.guessGizmo = guess;
-    expect(asked).to.deep.equal(["image"]);
-    expect(e.detail.value).to.equal("media-image");
-    expect(e.detail.properties.source).to.equal("files/lake.jpg");
+    expect(tile.getAttribute("aria-pressed")).to.equal("false");
+    tile.click();
+    await el.updateComplete;
+    expect(inserted).to.equal(0);
+    expect(tile.getAttribute("aria-pressed")).to.equal("true");
+    expect(el.shadowRoot.querySelector(".selection").textContent).to.include(
+      "1 selected",
+    );
+    tile.click();
+    await el.updateComplete;
+    expect(tile.getAttribute("aria-pressed")).to.equal("false");
+    expect(el.shadowRoot.querySelector(".selection")).to.equal(null);
+  });
+
+  it("one selected file offers every block that can show it, best guess first", async () => {
+    const restoreGuess = fakeGuess();
+    try {
+      const el = await make();
+      el.shadowRoot.querySelector(".tile").click();
+      await el.updateComplete;
+      const labels = actionButtons(el).map((b) => b.textContent.trim());
+      expect(labels).to.deep.equal(["Insert as Image", "Insert as Link"]);
+      setTimeout(() => actionButtons(el)[1].click());
+      const e = await oneEvent(el, "hax-tray-button-click");
+      expect(e.detail.eventName).to.equal("insert-tag");
+      expect(e.detail.value).to.equal("a");
+      expect(e.detail.properties.href).to.equal("files/lake.jpg");
+      await el.updateComplete;
+      expect(el.selected).to.deep.equal([]);
+    } finally {
+      restoreGuess();
+    }
+  });
+
+  it("offers Set as page media for an image on a HAXcms page", async () => {
+    const restoreGuess = fakeGuess();
+    const hadStore = Object.prototype.hasOwnProperty.call(globalThis, "store");
+    const store = globalThis.store;
+    globalThis.store = { activeItem: { id: "item-1" } };
+    const toast = HAXStore.toast;
+    HAXStore.toast = () => {};
+    try {
+      const el = await make();
+      el.shadowRoot.querySelector(".tile").click();
+      await el.updateComplete;
+      const media = actionButtons(el).find((b) =>
+        b.textContent.includes("Set as page media"),
+      );
+      expect(media).to.exist;
+      setTimeout(() => media.click());
+      const e = await oneEvent(globalThis, "haxcms-save-node-details");
+      expect(e.detail).to.deep.equal({
+        id: "item-1",
+        operation: "setMedia",
+        media: "files/lake.jpg",
+      });
+    } finally {
+      HAXStore.toast = toast;
+      if (hadStore) globalThis.store = store;
+      else delete globalThis.store;
+      restoreGuess();
+    }
+  });
+
+  it("several images go in as one gallery, in the order picked", async () => {
+    const el = await make();
+    el.items = [
+      ...el.items,
+      {
+        title: "dock.png",
+        image: "files/dock.png",
+        type: "image",
+        map: { source: "files/dock.png", title: "dock.png" },
+      },
+    ];
+    await el.updateComplete;
+    const tiles = el.shadowRoot.querySelectorAll(".tile");
+    tiles[2].click();
+    tiles[0].click();
+    await el.updateComplete;
+    const labels = actionButtons(el).map((b) => b.textContent.trim());
+    expect(labels).to.deep.equal(["Insert as image gallery", "Insert all"]);
+    const caught = insertedBlocks(el);
+    actionButtons(el)[0].click();
+    const e = await caught;
+    expect(e.detail.length).to.equal(1);
+    expect(e.detail[0].tag).to.equal("image-gallery");
+    const holder = globalThis.document.createElement("div");
+    holder.innerHTML = e.detail[0].content;
+    expect(
+      [...holder.querySelectorAll("media-image")].map((i) =>
+        i.getAttribute("source"),
+      ),
+    ).to.deep.equal(["files/dock.png", "files/lake.jpg"]);
+  });
+
+  it("a mixed selection inserts each file as its own block", async () => {
+    const restoreGuess = fakeGuess();
+    try {
+      const el = await make();
+      const tiles = el.shadowRoot.querySelectorAll(".tile");
+      tiles[0].click();
+      tiles[1].click();
+      await el.updateComplete;
+      const labels = actionButtons(el).map((b) => b.textContent.trim());
+      expect(labels).to.deep.equal(["Insert all"]);
+      const caught = insertedBlocks(el);
+      actionButtons(el)[0].click();
+      const e = await caught;
+      expect(e.detail.map((b) => b.tag)).to.deep.equal(["media-image", "a"]);
+    } finally {
+      restoreGuess();
+    }
+  });
+
+  it("changing the source clears the selection", async () => {
+    const el = await make();
+    el.shadowRoot.querySelector(".tile").click();
+    await el.updateComplete;
+    el._sourceChanged({ detail: { value: "0" } });
+    expect(el.selected).to.deep.equal([]);
   });
 
   it("Manage files asks for Files admin", async () => {
@@ -141,6 +286,13 @@ describe("hax-tray-files", () => {
 
   it("is accessible", async () => {
     const el = await make();
+    await expect(el).to.be.accessible();
+  });
+
+  it("is accessible with files selected", async () => {
+    const el = await make();
+    el.shadowRoot.querySelector(".tile").click();
+    await el.updateComplete;
     await expect(el).to.be.accessible();
   });
 });

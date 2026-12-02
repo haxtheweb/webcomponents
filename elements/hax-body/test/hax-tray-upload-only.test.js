@@ -118,3 +118,95 @@ describe("hax-tray-files after an upload", () => {
     }
   });
 });
+
+describe("hax-tray-upload batches picked together (Blocks view)", () => {
+  const file = (name, type) => new File(["x"], name, { type });
+  let body;
+  beforeEach(() => {
+    body = HAXStore.activeHaxBody;
+    const host = globalThis.document.createElement("div");
+    globalThis.document.body.appendChild(host);
+    HAXStore.activeHaxBody = {
+      host,
+      haxInsert: (tag) => {
+        const node = globalThis.document.createElement(tag);
+        host.appendChild(node);
+        return node;
+      },
+    };
+    HAXStore.activePlaceHolder = null;
+  });
+  afterEach(() => {
+    HAXStore.activeHaxBody.host.remove();
+    HAXStore.activeHaxBody = body;
+  });
+
+  it("two or more images picked in the field become one gallery batch", async () => {
+    const el = await fixture(html`<hax-tray-upload></hax-tray-upload>`);
+    const queue = el.shadowRoot.querySelector("#fileupload");
+    queue.dispatchEvent(
+      new CustomEvent("upload-queue", {
+        bubbles: true,
+        composed: true,
+        detail: {
+          files: [file("a.jpg", "image/jpeg"), file("b.png", "image/png")],
+        },
+      }),
+    );
+    expect(el.__imageBatchTotal).to.equal(2);
+    expect(el.__imageBatchPlaceHolder.tagName).to.equal("P");
+    expect(el.__imageBatchPlaceHolder.isConnected).to.equal(true);
+  });
+
+  it("a single file and an upload-only copy are not batched", async () => {
+    const el = await fixture(html`<hax-tray-upload></hax-tray-upload>`);
+    el._uploadQueued({ detail: { files: [file("a.jpg", "image/jpeg")] } });
+    expect(el.__imageBatchTotal).to.equal(0);
+    const only = await fixture(
+      html`<hax-tray-upload upload-only></hax-tray-upload>`,
+    );
+    only._uploadQueued({
+      detail: {
+        files: [file("a.jpg", "image/jpeg"), file("b.jpg", "image/jpeg")],
+      },
+    });
+    expect(only.__imageBatchTotal).to.equal(0);
+  });
+
+  it("leaves a batch a page drop already started alone", async () => {
+    const el = await fixture(html`<hax-tray-upload></hax-tray-upload>`);
+    const dropped = globalThis.document.createElement("p");
+    el._startBatches(
+      [file("a.jpg", "image/jpeg"), file("b.jpg", "image/jpeg")],
+      dropped,
+    );
+    el._uploadQueued({
+      detail: {
+        files: [
+          file("a.jpg", "image/jpeg"),
+          file("b.jpg", "image/jpeg"),
+          file("c.jpg", "image/jpeg"),
+        ],
+      },
+    });
+    expect(el.__imageBatchTotal).to.equal(2);
+    expect(el.__imageBatchPlaceHolder).to.equal(dropped);
+  });
+
+  it("images and media picked together each get their own block", async () => {
+    const el = await fixture(html`<hax-tray-upload></hax-tray-upload>`);
+    el._uploadQueued({
+      detail: {
+        files: [
+          file("a.jpg", "image/jpeg"),
+          file("b.jpg", "image/jpeg"),
+          file("c.mp4", "video/mp4"),
+          file("d.mp3", "audio/mpeg"),
+        ],
+      },
+    });
+    expect(el.__imageBatchTotal).to.equal(2);
+    expect(el.__mediaBatchTotal).to.equal(2);
+    expect(el.__mediaBatchPlaceHolder).to.not.equal(el.__imageBatchPlaceHolder);
+  });
+});
