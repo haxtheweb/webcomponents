@@ -1026,6 +1026,26 @@ describe("hax-store primitives + registration wiring", () => {
       expect(preconnect.length).to.be.greaterThan(0);
     });
 
+    it("ignores a second registration of the same app", () => {
+      SuperDaemonInstance.defineOption = () => {};
+      HAXStore._haxStoreRegisterApp({
+        detail: makeApp(),
+        target: makeHostedTarget(),
+      });
+      HAXStore._haxStoreRegisterApp({
+        detail: makeApp(),
+        target: makeHostedTarget(),
+      });
+      expect(HAXStore.appList.length).to.equal(1);
+      const other = makeApp();
+      other.connection.url = "files.example.com";
+      HAXStore._haxStoreRegisterApp({
+        detail: other,
+        target: makeHostedTarget(),
+      });
+      expect(HAXStore.appList.length).to.equal(2);
+    });
+
     it("defaults the gizmo type to media without a resultMap default", () => {
       const captured = [];
       SuperDaemonInstance.defineOption = (option) => {

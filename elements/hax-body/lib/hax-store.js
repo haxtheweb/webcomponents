@@ -1844,6 +1844,20 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
    * Load and attach items from the app store.
    */
   async _loadAppStoreData(appDataResponse) {
+    // the ready timer, edit mode turning on and forceAppStoreLoad can each
+    // start a load while another is still importing; one at a time, or
+    // every app and stax registers twice (two identical upload targets)
+    if (this.__appStoreLoading) {
+      return this.__appStoreLoading;
+    }
+    this.__appStoreLoading = this._loadAppStoreDataNow(appDataResponse);
+    try {
+      return await this.__appStoreLoading;
+    } finally {
+      this.__appStoreLoading = null;
+    }
+  }
+  async _loadAppStoreDataNow(appDataResponse) {
     if (appDataResponse != null) {
       let items = {};
       // autoload elements
@@ -4120,6 +4134,7 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
     this.editMode = false;
     this.skipExitTrap = false;
     this.appStoreLoaded = false;
+    this.__appStoreLoading = null;
     this.elementList = {};
     // live verdicts under Configure fields, by property (see
     // registerFieldFeedback)
@@ -5730,11 +5745,35 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
   }
 
   /**
+   * What makes two app store entries the same app: its name and where and
+   * how it connects. Null when the entry has no connection to compare.
+   */
+  _appIdentity(app) {
+    if (!app || !app.connection) {
+      return null;
+    }
+    const details = app.details || {};
+    return JSON.stringify([
+      details.title || "",
+      app.connection.protocol || "",
+      app.connection.url || "",
+      app.connection.operations || {},
+    ]);
+  }
+  /**
    * Notice that an app was set in HAX; register it
    */
   _haxStoreRegisterApp(e) {
     if (e.detail) {
       const app = e.detail;
+      // an app store loaded again registers the same apps again; keep one
+      const key = this._appIdentity(app);
+      if (
+        key &&
+        this.appList.some((existing) => this._appIdentity(existing) === key)
+      ) {
+        return;
+      }
       app.index = this.appList.length;
       this.appList = [...this.appList, app];
       this.write("appList", toJS(this.appList), this);
