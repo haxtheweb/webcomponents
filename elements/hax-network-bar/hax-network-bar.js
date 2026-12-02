@@ -21,6 +21,7 @@ import {
   haxNetworkPropertyAt,
   HAX_NETWORK,
   haxNetworkGlyph,
+  haxNetworkLabel,
   HaxNetworkGlyphStyles,
 } from "./lib/hax-network.js";
 import { gogglesContributeOption } from "./lib/hax-goggles-contribute.js";
@@ -429,12 +430,12 @@ export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
       installBrowserAbout:
         "HAXcms running in this browser tab. Nothing to install.",
       installBrowserBest: "Trying HAX right now",
-      installBrowserStep1: "Open browser.hax.cloud.",
+      installBrowserStep1: "Open Make at browser.hax.cloud.",
       installBrowserStep2:
         "Pick a folder on your computer when it asks; your sites and uploads are saved there, never on our servers.",
       installBrowserStep3:
         "Make a site and edit it like any HAXcms site. When you outgrow the tab, open the same folder with any other way here.",
-      installBrowserGo: "Open HAXcms in your browser",
+      installBrowserGo: "Open Make",
       installCli: "HAX CLI",
       installCliAbout:
         "One command line for making, serving and publishing sites.",
@@ -1907,7 +1908,7 @@ export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
     const p = HAX_NETWORK.properties[id];
     return html`<div class="card" role="tooltip" id="card-${id}">
       <span class="card-head">
-        <strong>${this.t[id]}</strong>
+        <strong>${haxNetworkLabel(id, this.t)}</strong>
         <span class="host">${p.url.replace("https://", "")}</span>
       </span>
       <span class="purpose">${this.t[`${id}About`]}</span>
@@ -1928,7 +1929,9 @@ export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
         aria-current="${id === here ? "page" : "false"}"
         aria-describedby="card-${id}"
       >
-        ${haxNetworkGlyph(id)}<span class="name">${this.t[id]}</span>
+        ${haxNetworkGlyph(id)}<span class="name"
+          >${haxNetworkLabel(id, this.t)}</span
+        >
       </a>
       ${this._renderCard(id, here)}
     </li>`;
@@ -1949,7 +1952,9 @@ export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
             ? haxNetworkGlyph(here)
             : html`<simple-icon-lite icon="icons:menu"></simple-icon-lite>`
         }
-        <span class="label">${this.t[here] || this.t.network}</span>
+        <span class="label"
+          >${haxNetworkLabel(here, this.t) || this.t.network}</span
+        >
         <simple-icon-lite
           class="caret"
           icon="icons:expand-more"
@@ -1968,7 +1973,7 @@ export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
                 >
                   <span class="tile">${haxNetworkGlyph(id)}</span>
                   <span class="text"
-                    ><strong>${this.t[id]}</strong
+                    ><strong>${haxNetworkLabel(id, this.t)}</strong
                     ><span>${this.t[`${id}About`]}</span></span
                   >
                 </a>
