@@ -644,6 +644,59 @@ describe("hax-network-bar", () => {
     expect(getComputedStyle(long).display).to.equal("none");
   });
 
+  it("folds a demo's own controls behind its Demo button on a phone, like the mini bar", async () => {
+    const root = document.documentElement;
+    const demo = await fixture(
+      html`<hax-network-bar demo
+        ><button slot="pre" type="button">Theme</button></hax-network-bar
+      >`,
+    );
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await demo.updateComplete;
+    const toggle = demo.shadowRoot.querySelector(".app-toggle");
+    const app = demo.shadowRoot.querySelector(".app");
+    const frame = demo.shadowRoot.querySelector(".frame");
+    const settle = () => new Promise((r) => setTimeout(r, 100));
+    try {
+      // wide: no button, the controls show
+      await setViewport({ width: 1280, height: 800 });
+      await settle();
+      expect(getComputedStyle(toggle).display).to.equal("none");
+      expect(getComputedStyle(app).display).to.not.equal("none");
+      // a phone: one row, the controls folded behind Demo
+      await setViewport({ width: 412, height: 800 });
+      await settle();
+      expect(getComputedStyle(toggle).display).to.not.equal("none");
+      expect(toggle.getAttribute("aria-expanded")).to.equal("false");
+      expect(toggle.getAttribute("aria-controls")).to.equal("app");
+      expect(toggle.getAttribute("aria-describedby")).to.equal("demo-notice");
+      expect(toggle.textContent.trim()).to.equal(demo.t.demoTag);
+      expect(getComputedStyle(app).display).to.equal("none");
+      const folded = frame.getBoundingClientRect().height;
+      // open: a second row, and the editor bar moves down under it
+      toggle.click();
+      await demo.updateComplete;
+      await settle();
+      expect(demo.appOpen).to.be.true;
+      expect(toggle.getAttribute("aria-expanded")).to.equal("true");
+      expect(getComputedStyle(app).display).to.not.equal("none");
+      expect(frame.getBoundingClientRect().height).to.be.above(folded);
+      expect(root.style.getPropertyValue("--haxcms-top-offset")).to.equal(
+        `${Math.ceil(frame.getBoundingClientRect().height)}px`,
+      );
+      toggle.click();
+      await demo.updateComplete;
+      await settle();
+      expect(getComputedStyle(app).display).to.equal("none");
+      expect(root.style.getPropertyValue("--haxcms-top-offset")).to.equal(
+        `${Math.ceil(folded)}px`,
+      );
+    } finally {
+      await setViewport({ width: 1280, height: 800 });
+      demo.remove();
+    }
+  });
+
   it("keeps --haxcms-top-offset at the demo bar's height while it is on the page", async () => {
     const root = document.documentElement;
     const demo = await fixture(html`<hax-network-bar demo></hax-network-bar>`);
