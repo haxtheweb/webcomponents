@@ -247,6 +247,40 @@ describe("hax-store helper methods", () => {
     it("returns * when no source property", () => {
       expect(HAXStore.guessGizmoType({})).to.equal("*");
     });
+
+    it("returns image for .webp, .avif and .bmp", () => {
+      expect(HAXStore.guessGizmoType({ source: "beans.webp" })).to.equal(
+        "image",
+      );
+      expect(HAXStore.guessGizmoType({ source: "files/A.WEBP" })).to.equal(
+        "image",
+      );
+      expect(HAXStore.guessGizmoType({ source: "photo.avif" })).to.equal(
+        "image",
+      );
+      expect(HAXStore.guessGizmoType({ source: "scan.bmp" })).to.equal("image");
+    });
+
+    it("falls back to the MIME type when the name says nothing", () => {
+      expect(
+        HAXStore.guessGizmoType({ source: "blob", type: "image/webp" }),
+      ).to.equal("image");
+      expect(
+        HAXStore.guessGizmoType({ source: "blob", type: "image/gif" }),
+      ).to.equal("gif");
+      expect(
+        HAXStore.guessGizmoType({ source: "blob", type: "image/svg+xml" }),
+      ).to.equal("svg");
+      expect(
+        HAXStore.guessGizmoType({ source: "blob", type: "audio/mpeg" }),
+      ).to.equal("audio");
+      expect(
+        HAXStore.guessGizmoType({ source: "blob", type: "application/pdf" }),
+      ).to.equal("pdf");
+      expect(
+        HAXStore.guessGizmoType({ source: "blob", type: "text/x-weird" }),
+      ).to.equal("*");
+    });
   });
 
   describe("isTextElement", () => {
