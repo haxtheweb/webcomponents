@@ -1,0 +1,32 @@
+{
+  "tag": "hax-consent-gate",
+  "package": "@haxtheweb/hax-consent-gate",
+  "source": "elements/hax-consent-gate/hax-consent-gate.js",
+  "attributes": {
+    "host": "host",
+    "is-safari": "isSafari",
+    "service": "service",
+    "t": "t",
+    "variant": "variant"
+  },
+  "slots": [],
+  "events": [
+    "hax-consent-gate-closed"
+  ],
+  "cssParts": [],
+  "cssProperties": [
+    "--hax-consent-gate-aspect",
+    "--hax-consent-gate-backdrop",
+    "--hax-consent-gate-padding"
+  ],
+  "hax": {
+    "schema": "elements/hax-consent-gate/lib/hax-consent-gate.haxProperties.json",
+    "gizmo": true,
+    "properties": [],
+    "attributes": [],
+    "slots": [],
+    "demoTags": [
+      "hax-consent-gate"
+    ]
+  }
+}

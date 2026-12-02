@@ -570,8 +570,9 @@ export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
        */
       demo: { type: Boolean, reflect: true },
       /**
-       * On a phone the demo bar folds the page's own controls and the
-       * notice behind its Demo button (as browser.hax.cloud's mini bar
+       * At 1100px and under (where they would wrap to a second row) the
+       * demo bar folds the page's own controls and the notice behind its
+       * Demo button (as browser.hax.cloud's mini bar
        * keeps to one row); open shows them on a second row
        */
       appOpen: { type: Boolean, attribute: "app-open", reflect: true },
@@ -1685,9 +1686,10 @@ export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
             line-height: 1.15;
           }
         }
-        /* the Demo button: on a phone the demo bar is one row, like
-           browser.hax.cloud's mini bar; the page's own controls and the
-           notice fold behind it and open on a second row */
+        /* the Demo button: wherever the demo's own controls would wrap to
+           a second row (1100px and under: tablets and phones) the demo bar
+           is one row, like browser.hax.cloud's mini bar; the controls and
+           the notice fold behind it and open on that second row */
         .app-toggle {
           display: none;
           align-items: center;
@@ -1722,7 +1724,7 @@ export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
           letter-spacing: 0.04em;
           text-transform: uppercase;
         }
-        @media (max-width: 600px) {
+        @media (max-width: 1100px) {
           :host([demo]) .app-toggle {
             display: inline-flex;
           }

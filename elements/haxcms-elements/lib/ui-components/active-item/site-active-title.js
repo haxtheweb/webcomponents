@@ -11,6 +11,7 @@ import { autorun, toJS } from "mobx";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { applyFromStore } from "../../core/utils/storeApply.js";
+import "../../core/micros/haxcms-in-place.js";
 
 /**
  * `site-active-title`
@@ -92,13 +93,31 @@ class SiteActiveTitle extends I18NMixin(LitElement) {
                         `
                       : ``
                   }
-                  ${this.__title}
+                  <haxcms-in-place address="${this._inPlaceAddress()}"
+                    ><span data-in-place-text
+                      >${this.__title}</span
+                    ></haxcms-in-place
+                  >
                 </div>
               </h1>
             `
           : ``
       }
     `;
+  }
+  /**
+   * The page title can be changed where it is drawn only when the heading
+   * shows the active page's own title (not a parent's or ancestor's).
+   */
+  _inPlaceAddress() {
+    if (
+      this.dynamicMethodology === "active" &&
+      this._activeId &&
+      this.__title === this.activeTitle
+    ) {
+      return `page:title:${this._activeId}`;
+    }
+    return "";
   }
   /**
    * LitElement life cycle - property changed
@@ -212,6 +231,7 @@ class SiteActiveTitle extends I18NMixin(LitElement) {
    */
   static get properties() {
     return {
+      _activeId: { type: String, attribute: false },
       __title: {
         type: String,
       },
@@ -303,6 +323,7 @@ class SiteActiveTitle extends I18NMixin(LitElement) {
         const _mobx_val_0 = toJS(store.activeItem);
         applyFromStore(_reaction, () => {
           const activeItem = _mobx_val_0;
+          this._activeId = activeItem && activeItem.id ? activeItem.id : "";
           this._activeHideTitle = !!(
             activeItem &&
             activeItem.metadata &&

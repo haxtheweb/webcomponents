@@ -2,6 +2,7 @@
  * Copyright 2019 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
  */
+import "../../core/micros/haxcms-in-place.js";
 import { LitElement, html, css } from "lit";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import { autorun, toJS } from "mobx";
@@ -110,28 +111,35 @@ class SiteTitle extends HAXCMSThemeParts(HAXCMSI18NMixin(LitElement)) {
    * LitElement
    */
   render() {
+    // logged in and not editing, the site title can be changed where it is
+    // drawn (haxcms-in-place draws nothing extra for anyone else)
     return html`
-      <a
-        href="${this.homeLink}"
-        title="${this.t.home}"
-        @click="${this._editClick}"
-        .part="${this.editMode ? `edit-mode-active` : ``}"
-        ?disabled="${this.disabled || this.editMode}"
-        ?inert="${this.disabled || this.editMode}"
-        aria-disabled="${this.disabled || this.editMode ? `true` : `false`}"
+      <haxcms-in-place address="${this.notitle ? "" : "site:title"}"
+        ><a
+          href="${this.homeLink}"
+          title="${this.t.home}"
+          @click="${this._editClick}"
+          .part="${this.editMode ? `edit-mode-active` : ``}"
+          ?disabled="${this.disabled || this.editMode}"
+          ?inert="${this.disabled || this.editMode}"
+          aria-disabled="${this.disabled || this.editMode ? `true` : `false`}"
+        >
+          <simple-icon-lite
+            ?hidden="${this.icon ? false : true}"
+            icon="${this.icon}"
+          ></simple-icon-lite>
+          ${
+            this.notitle
+              ? ``
+              : html` <span
+                  class="site-name"
+                  part="site-name"
+                  data-in-place-text
+                  >${this.siteTitle}</span
+                >`
+          }
+        </a></haxcms-in-place
       >
-        <simple-icon-lite
-          ?hidden="${this.icon ? false : true}"
-          icon="${this.icon}"
-        ></simple-icon-lite>
-        ${
-          this.notitle
-            ? ``
-            : html` <span class="site-name" part="site-name"
-                >${this.siteTitle}</span
-              >`
-        }
-      </a>
     `;
   }
   /**
