@@ -1,5 +1,6 @@
 // Browser dependencies are bundled ahead of time, never by the HAX server.
 import { build } from "esbuild";
+import { Buffer } from "node:buffer";
 import { URL, fileURLToPath } from "node:url";
 import { readFile, writeFile } from "node:fs/promises";
 const root = new URL("../", import.meta.url);
