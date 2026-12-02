@@ -109,4 +109,25 @@ describe("haxcms-site-editor-ui top bar fit", () => {
     const group = root.querySelector(".left-toolbar-buttons");
     expect(group.scrollWidth).to.be.at.most(group.clientWidth + 1);
   });
+
+  // editing on a phone: the tools sit whole beside Cancel and Save, none
+  // half under Cancel, and the goggles wait for view mode
+  [412, 360].forEach((width) => {
+    it(`edit tools sit whole beside Cancel at ${width}px`, async () => {
+      el.developerMode = true;
+      await el.updateComplete;
+      await setViewport({ width: width, height: 800 });
+      await settle(500);
+      const root = el.shadowRoot;
+      const group = root.querySelector(".left-toolbar-buttons");
+      expect(group.scrollWidth).to.be.at.most(group.clientWidth + 1);
+      const tool = root.querySelector("#content-edit").getBoundingClientRect();
+      const cancel = root
+        .querySelector("#cancelbutton")
+        .getBoundingClientRect();
+      expect(Math.round(cancel.left)).to.be.at.least(Math.round(tool.right));
+      const goggles = root.querySelector("#gogglesbutton");
+      expect(goggles.getBoundingClientRect().width).to.equal(0);
+    });
+  });
 });
