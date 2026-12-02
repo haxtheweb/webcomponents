@@ -14,11 +14,24 @@ class HaxTrayUpload extends HaxUploadField {
   static get tag() {
     return "hax-tray-upload";
   }
+  static get properties() {
+    return {
+      ...super.properties,
+      /**
+       * Upload into the media library only: nothing is inserted into the
+       * page, and the copy reports each finished file with a
+       * hax-tray-upload-response event so a file list can refresh. Used by
+       * the tray's Files view, where clicking a file is how it is inserted.
+       */
+      uploadOnly: { type: Boolean, reflect: true, attribute: "upload-only" },
+    };
+  }
   /**
    * HTMLElement
    */
   constructor() {
     super();
+    this.uploadOnly = false;
     this.hideInput = true;
     // Enable screen recording for the tray upload
     this.noScreenRecord = false;
@@ -44,6 +57,18 @@ class HaxTrayUpload extends HaxUploadField {
       });
     });
   }
+  connectedCallback() {
+    // Drops and uploads aimed at the page are window events. Only one tray
+    // upload may answer them, or each file is uploaded and inserted once
+    // per copy, so an upload-only copy leaves them to the other one.
+    if (this.uploadOnly || this.hasAttribute("upload-only")) {
+      const events = { ...this.__winEvents };
+      delete events["place-holder-file-drop"];
+      delete events["hax-file-upload"];
+      this.__winEvents = events;
+    }
+    super.connectedCallback();
+  }
   willUpdate(changedProperties) {
     if (super.willUpdate) super.willUpdate(changedProperties);
     // Derive label from the i18n t object in willUpdate so it batches into
@@ -68,6 +93,10 @@ class HaxTrayUpload extends HaxUploadField {
    */
   async _fileUploadResponse(e) {
     super._fileUploadResponse(e);
+    if (this.uploadOnly) {
+      this._uploadOnlyResponse(e);
+      return;
+    }
     // if we don't have a URL we shouldn't do asset configuration
     // the super class if successful will have set the #url field to a parsed value
     if (e.detail.xhr.status === 200 && this.shadowRoot.querySelector("#url")) {
@@ -311,6 +340,50 @@ class HaxTrayUpload extends HaxUploadField {
    * take back the empty block that was waiting for the file.
    */
   _uploadFailed(e) {
+    this._toastUploadFailed(e);
+    const placeholder = HAXStore.activePlaceHolder;
+    if (
+      placeholder &&
+      placeholder.parentNode &&
+      (placeholder.hasAttribute("uploading") ||
+        (placeholder.tagName === "P" &&
+          placeholder.textContent.trim() === "" &&
+          placeholder.children.length === 0))
+    ) {
+      placeholder.remove();
+    }
+    HAXStore.activePlaceHolder = null;
+    HAXStore.activePlaceHolderCallback = null;
+    this.__mediaBatchTotal = 0;
+    this.__mediaBatch = [];
+    this.__imageBatchTotal = 0;
+    this.__imageBatch = [];
+    this.option = "fileupload";
+  }
+  /**
+   * An upload-only copy puts files in the library and never touches the
+   * page: no insert, no placeholder, so a refused file is only reported.
+   * Every finished file (a refusal too) is announced so the list showing
+   * the library can catch up. A 403 is not finished: the base class
+   * refreshes the token and sends the file again.
+   */
+  _uploadOnlyResponse(e) {
+    const xhr = e.detail.xhr;
+    if (!xhr || xhr.status === 403) return;
+    const ok = xhr.status === 200;
+    if (!ok) this._toastUploadFailed(e);
+    this.option = "fileupload";
+    this.dispatchEvent(
+      new CustomEvent("hax-tray-upload-response", {
+        bubbles: true,
+        composed: true,
+        cancelable: false,
+        detail: { file: e.detail.file, ok },
+      }),
+    );
+  }
+  /** Say which file failed and why, where the user is looking */
+  _toastUploadFailed(e) {
     const file = e.detail.file;
     const name = file && file.name ? file.name : "";
     const queue = this.shadowRoot
@@ -331,24 +404,6 @@ class HaxTrayUpload extends HaxUploadField {
         .replace("{reason}", () => reason || this.t.uploadFailedReason),
       6000,
     );
-    const placeholder = HAXStore.activePlaceHolder;
-    if (
-      placeholder &&
-      placeholder.parentNode &&
-      (placeholder.hasAttribute("uploading") ||
-        (placeholder.tagName === "P" &&
-          placeholder.textContent.trim() === "" &&
-          placeholder.children.length === 0))
-    ) {
-      placeholder.remove();
-    }
-    HAXStore.activePlaceHolder = null;
-    HAXStore.activePlaceHolderCallback = null;
-    this.__mediaBatchTotal = 0;
-    this.__mediaBatch = [];
-    this.__imageBatchTotal = 0;
-    this.__imageBatch = [];
-    this.option = "fileupload";
   }
 
   _canUpload() {
