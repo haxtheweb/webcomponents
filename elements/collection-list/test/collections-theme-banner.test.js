@@ -24,9 +24,9 @@ describe("collections-theme-banner", () => {
     const wrap = el.shadowRoot.querySelector(".wrap");
     expect(wrap === null).to.equal(false);
     expect(wrap.getAttribute("style").includes("banner.jpg")).to.equal(true);
-    expect(el.shadowRoot.querySelector(".image-text h1").textContent).to.equal(
-      "Page Title",
-    );
+    expect(
+      el.shadowRoot.querySelector(".image-text h1").textContent.trim(),
+    ).to.equal("Page Title");
   });
 
   it("renders the logo and site name in the branding bar", async () => {
@@ -41,9 +41,9 @@ describe("collections-theme-banner", () => {
     expect(logo === null).to.equal(false);
     expect(logo.getAttribute("src")).to.equal("logo.png");
     expect(logo.getAttribute("alt")).to.equal("Collections Site");
-    expect(el.shadowRoot.querySelector(".company h2").textContent).to.equal(
-      "Collections Site",
-    );
+    expect(
+      el.shadowRoot.querySelector(".company h2").textContent.trim(),
+    ).to.equal("Collections Site");
     expect(el.shadowRoot.querySelector(".branding") === null).to.equal(false);
   });
 

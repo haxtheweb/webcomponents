@@ -967,7 +967,13 @@ export class HaxmaTheme extends I18NMixin(
           <div class="footer-content">
             <!-- Brand Section -->
             <div class="footer-brand">
-              <div class="brand-title">${siteTitle || "HAXma"}</div>
+              <div class="brand-title">
+                <haxcms-in-place address="site:title"
+                  ><span data-in-place-text
+                    >${siteTitle || "HAXma"}</span
+                  ></haxcms-in-place
+                >
+              </div>
               <div class="brand-description">
                 <haxcms-in-place address="site:description"
                   ><span data-in-place-text

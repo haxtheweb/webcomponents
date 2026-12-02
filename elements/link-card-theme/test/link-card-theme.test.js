@@ -102,7 +102,7 @@ describe("LinkCardTheme behavior", () => {
     expect(
       fallback.querySelector("simple-icon-lite").getAttribute("icon"),
     ).to.equal("account-circle");
-    expect(root.querySelector("h1").textContent).to.equal("My profile");
+    expect(root.querySelector("h1").textContent.trim()).to.equal("My profile");
     expect(root.querySelector("p.description")).to.equal(null);
     expect(
       root.querySelector("nav.primary-links").getAttribute("aria-label"),
@@ -226,8 +226,8 @@ describe("LinkCardTheme behavior", () => {
     const img = root.querySelector("img.profile-image");
     expect(img.getAttribute("src")).to.equal("profile.jpg");
     expect(img.getAttribute("alt")).to.equal("Jane Doe profile image");
-    expect(root.querySelector("h1").textContent).to.equal("Jane Doe");
-    expect(root.querySelector("p.description").textContent).to.equal(
+    expect(root.querySelector("h1").textContent.trim()).to.equal("Jane Doe");
+    expect(root.querySelector("p.description").textContent.trim()).to.equal(
       "Product designer and open web advocate",
     );
     const buttons = [

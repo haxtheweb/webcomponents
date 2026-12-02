@@ -923,6 +923,13 @@ class NightDraftTheme extends DDDSuper(HAXCMSLitElementTheme) {
           padding: var(--ddd-spacing-0) 0.4em;
         }
 
+        /* logged in: the letter's image is the banner; its in-place wrapper
+           keeps the banner's full width (the title on it has its own) */
+        .banner-field[available] {
+          display: block;
+          max-width: none;
+          border-radius: 0;
+        }
         .banner {
           background-size: cover;
           background-position: center;
@@ -1293,32 +1300,39 @@ class NightDraftTheme extends DDDSuper(HAXCMSLitElementTheme) {
                 ></simple-icon-lite>
               </button>
             </header>`
-          : html`<header
-              class="room banner"
-              style="${image ? `background-image: ${image}` : ""}"
-            >
-              <div class="banner-copy">
-                <h1>
-                  <haxcms-in-place
-                    address="${item.id ? `page:title:${item.id}` : ""}"
-                    ><span data-in-place-text
-                      >${item.title}</span
-                    ></haxcms-in-place
-                  >
-                </h1>
-                <span class="when">${this._date(item)}</span>
-              </div>
-              <div class="flash" aria-hidden="true"></div>
-              <button
-                class="nudge"
-                @click="${this._toPaper}"
-                aria-label="${this.t.read}"
+          : html`<haxcms-in-place
+              class="banner-field"
+              inset
+              address="${item.id ? `page:image:${item.id}` : ""}"
+              .value="${
+                item.metadata && item.metadata.image ? item.metadata.image : ""
+              }"
+              ><header
+                class="room banner"
+                style="${image ? `background-image: ${image}` : ""}"
               >
-                <simple-icon-lite
-                  icon="hardware:keyboard-arrow-down"
-                ></simple-icon-lite>
-              </button>
-            </header>`
+                <div class="banner-copy">
+                  <h1>
+                    <haxcms-in-place
+                      address="${item.id ? `page:title:${item.id}` : ""}"
+                      ><span data-in-place-text
+                        >${item.title}</span
+                      ></haxcms-in-place
+                    >
+                  </h1>
+                  <span class="when">${this._date(item)}</span>
+                </div>
+                <div class="flash" aria-hidden="true"></div>
+                <button
+                  class="nudge"
+                  @click="${this._toPaper}"
+                  aria-label="${this.t.read}"
+                >
+                  <simple-icon-lite
+                    icon="hardware:keyboard-arrow-down"
+                  ></simple-icon-lite>
+                </button></header
+            ></haxcms-in-place>`
       }
       <main>
         <article
@@ -1347,7 +1361,14 @@ class NightDraftTheme extends DDDSuper(HAXCMSLitElementTheme) {
               <span class="caret" aria-hidden="true"></span>
             </div>
             <footer class="sig">
-              <p class="ttl">${item.title || ""}</p>
+              <p class="ttl">
+                <haxcms-in-place
+                  address="${item.id ? `page:title:${item.id}` : ""}"
+                  ><span data-in-place-text
+                    >${item.title || ""}</span
+                  ></haxcms-in-place
+                >
+              </p>
               <p>
                 <time datetime="${this._iso(item)}">${this._date(item)}</time>
               </p>

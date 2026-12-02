@@ -1960,23 +1960,30 @@ export class CleanPortfolioTheme extends DDDSuper(HAXCMSLitElementTheme) {
           ${
             this.licenseImage
               ? html`
-                  <a
-                    class="big-license-link"
-                    target="_blank"
-                    href="${this.licenseLink}"
-                    rel="noopener noreferrer"
-                  >
-                    <img
-                      loading="lazy"
-                      decoding="async"
-                      fetchpriority="low"
-                      alt="${this.t.licenseGraphic.replace(
-                        "{license}",
-                        () => this.licenseName,
-                      )}"
-                      src="${this.licenseImage}"
-                    />
-                  </a>
+                  <haxcms-in-place
+                    address="site:license"
+                    .value="${
+                      this.manifest && this.manifest.license
+                        ? this.manifest.license
+                        : ""
+                    }"
+                    ><a
+                      class="big-license-link"
+                      target="_blank"
+                      href="${this.licenseLink}"
+                      rel="noopener noreferrer"
+                    >
+                      <img
+                        loading="lazy"
+                        decoding="async"
+                        fetchpriority="low"
+                        alt="${this.t.licenseGraphic.replace(
+                          "{license}",
+                          () => this.licenseName,
+                        )}"
+                        src="${this.licenseImage}"
+                      /> </a
+                  ></haxcms-in-place>
                 `
               : ``
           }

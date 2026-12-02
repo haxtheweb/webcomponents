@@ -458,15 +458,19 @@ class PolarisTheme extends HAXCMSOperationButtons(
             <div id="mark">
               ${
                 this.image
-                  ? html`<a href="${this.imageLink}">
-                      <img
-                        src="${this.image}"
-                        alt="${this.imageAlt || this.t.home}"
-                        loading="lazy"
-                        decoding="async"
-                        fetchpriority="low"
-                      />
-                    </a>`
+                  ? html`<haxcms-in-place
+                      address="site:image"
+                      .value="${this.image}"
+                      .alt="${this.imageAlt}"
+                      ><a href="${this.imageLink}">
+                        <img
+                          src="${this.image}"
+                          alt="${this.imageAlt || this.t.home}"
+                          loading="lazy"
+                          decoding="async"
+                          fetchpriority="low"
+                        /> </a
+                    ></haxcms-in-place>`
                   : ``
               }
             </div>

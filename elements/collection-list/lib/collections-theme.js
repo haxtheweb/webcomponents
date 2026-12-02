@@ -52,6 +52,8 @@ class CollectionsTheme extends HAXCMSOperationButtons(
     return {
       ...super.properties,
       image: { type: String },
+      _activeId: { type: String, state: true },
+      _imageAddress: { type: String, state: true },
       title: { type: String },
       color: { type: String },
       icon: { type: String },
@@ -324,6 +326,8 @@ class CollectionsTheme extends HAXCMSOperationButtons(
       </nav>
       <collections-theme-banner
         image="${this.image}"
+        image-address="${this._imageAddress || ""}"
+        title-address="${this._activeId ? `page:title:${this._activeId}` : ""}"
         sitename="${this.title}"
         pagetitle="${this.activeTitle}"
         logo="${this.logo}"
@@ -398,11 +402,8 @@ class CollectionsTheme extends HAXCMSOperationButtons(
           let manifest = _mobx_val_0;
           this.color = this._getColor(manifest);
           this.title = varGet(manifest, "title", "");
-          this.image = varGet(
-            manifest,
-            "metadata.theme.variables.image",
-            "assets/banner.jpg",
-          );
+          // the banner image is chosen with the active page (its own image,
+          // else the site's) in the autorun below, so the two never race
           this.logo = varGet(
             manifest,
             "metadata.site.logo",
@@ -417,9 +418,14 @@ class CollectionsTheme extends HAXCMSOperationButtons(
         const _mobx_val_1 = toJS(store.manifest);
         Promise.resolve().then(() => {
           let activeItem = _mobx_val_0;
+          this._activeId = activeItem && activeItem.id ? activeItem.id : "";
+          // the banner shows the page's own image, else the site's: it
+          // changes whichever one it shows
           if (activeItem && activeItem.metadata && activeItem.metadata.image) {
             this.image = activeItem.metadata.image;
+            this._imageAddress = `page:image:${activeItem.id}`;
           } else {
+            this._imageAddress = "site:image";
             let manifest = _mobx_val_1;
             this.image = varGet(
               manifest,

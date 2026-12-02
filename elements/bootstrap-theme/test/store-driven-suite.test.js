@@ -104,7 +104,7 @@ describe("bootstrap-theme store-driven content", () => {
       element.shadowRoot.querySelector(".site-img").getAttribute("src"),
     ).to.equal("assets/author.png");
     expect(
-      element.shadowRoot.querySelector(".page-title").textContent,
+      element.shadowRoot.querySelector(".page-title").textContent.trim(),
     ).to.equal("Child page");
   });
 

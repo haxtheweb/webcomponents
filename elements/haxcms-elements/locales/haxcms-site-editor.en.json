@@ -61,5 +61,11 @@
   "inPlaceFieldBanner": "Banner",
   "inPlaceFieldBannerAlt": "Banner alt text",
   "inPlaceFieldAuthorName": "Author name",
-  "inPlaceFieldAuthorImage": "Author image"
+  "inPlaceFieldAuthorImage": "Author image",
+  "inPlaceFieldLogo": "Logo",
+  "inPlaceFieldLicense": "License",
+  "inPlaceFieldAuthorEmail": "Author email",
+  "inPlaceFieldAuthorSocialLink": "Social link",
+  "inPlaceFieldAuthorSocialLink2": "Second social link",
+  "inPlaceFieldPageTags": "Page tags"
 }

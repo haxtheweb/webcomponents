@@ -378,6 +378,162 @@ describe("haxcms-in-place", () => {
     expect(el.shadowRoot.querySelector("simple-fields-field")).to.equal(null);
   });
 
+  it("changes a field kind in its panel: a license from the list, never empty", async () => {
+    login();
+    const el = await fixture(
+      html`<haxcms-in-place address="site:license" value="by-sa"
+        ><span>CC BY-SA</span></haxcms-in-place
+      >`,
+    );
+    await waitUntil(() => el.available);
+    el.shadowRoot.querySelector(".chip").click();
+    await waitUntil(
+      () => el.open && el.shadowRoot.querySelector("simple-fields-field"),
+      "panel opens",
+      { timeout: 5000 },
+    );
+    const field = el.shadowRoot.querySelector("simple-fields-field");
+    expect(field.getAttribute("type")).to.equal("select");
+    // the choices are the license list
+    expect(field.options).to.have.property("cc0");
+    expect(field.options).to.have.property("by-sa");
+    // required: no Remove
+    const labels = Array.from(el.shadowRoot.querySelectorAll(".act")).map((b) =>
+      b.textContent.trim(),
+    );
+    expect(labels).to.not.include("Remove");
+    field.dispatchEvent(
+      new CustomEvent("value-changed", { detail: { value: "cc0" } }),
+    );
+    el.shadowRoot.querySelector(".act").click();
+    await waitUntil(() => !el.open);
+    expect(seen).to.deep.equal([
+      [
+        "haxcms-save-site-details",
+        { operation: "setLicense", address: "site:license", license: "cc0" },
+      ],
+    ]);
+  });
+
+  it("saves a typed field on Enter, and Remove empties it", async () => {
+    login();
+    const el = await fixture(
+      html`<haxcms-in-place address="site:authorEmail" value="old@example.com"
+        ><a href="mailto:old@example.com">old@example.com</a></haxcms-in-place
+      >`,
+    );
+    await waitUntil(() => el.available);
+    // a double click is for images and icons, not a value that is a link
+    el.dispatchEvent(new MouseEvent("dblclick", { bubbles: true }));
+    expect(el.open).to.equal(false);
+    el.shadowRoot.querySelector(".chip").click();
+    await waitUntil(
+      () => el.open && el.shadowRoot.querySelector("simple-fields-field"),
+      "panel opens",
+      { timeout: 5000 },
+    );
+    const field = el.shadowRoot.querySelector("simple-fields-field");
+    expect(field.getAttribute("type")).to.equal("email");
+    field.dispatchEvent(
+      new CustomEvent("value-changed", {
+        detail: { value: "new@example.com" },
+      }),
+    );
+    await field.updateComplete;
+    const input = field.shadowRoot.querySelector("input");
+    input.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: "Enter",
+        bubbles: true,
+        composed: true,
+      }),
+    );
+    await waitUntil(() => !el.open);
+    expect(seen.map((x) => x[1].authorEmail)).to.deep.equal([
+      "new@example.com",
+    ]);
+    // Remove sends it empty
+    el.value = "new@example.com";
+    el.shadowRoot.querySelector(".chip").click();
+    await waitUntil(() => el.open);
+    const remove = Array.from(el.shadowRoot.querySelectorAll(".act")).find(
+      (b) => b.textContent.trim() === "Remove",
+    );
+    remove.click();
+    await waitUntil(() => !el.open);
+    expect(seen[1][1]).to.deep.equal({
+      operation: "setAuthorEmail",
+      address: "site:authorEmail",
+      authorEmail: "",
+    });
+  });
+
+  it("saves page tags as the comma separated list", async () => {
+    login();
+    const el = await fixture(
+      html`<haxcms-in-place address="page:tags:about" value="one,two"
+        ><span>one, two</span></haxcms-in-place
+      >`,
+    );
+    await waitUntil(() => el.available);
+    el.shadowRoot.querySelector(".chip").click();
+    await waitUntil(
+      () => el.open && el.shadowRoot.querySelector("simple-fields-field"),
+      "panel opens",
+      { timeout: 5000 },
+    );
+    const field = el.shadowRoot.querySelector("simple-fields-field");
+    expect(field.getAttribute("description")).to.equal(
+      "Separate tags with commas",
+    );
+    field.dispatchEvent(
+      new CustomEvent("value-changed", { detail: { value: "one,two,three" } }),
+    );
+    el.shadowRoot.querySelector(".act").click();
+    await waitUntil(() => !el.open);
+    expect(seen[0]).to.deep.equal([
+      "haxcms-save-node-details",
+      {
+        operation: "setTags",
+        address: "page:tags:about",
+        tags: "one,two,three",
+        id: "about",
+        idOrSlug: "about",
+      },
+    ]);
+  });
+
+  it("offers the value on top: over the text, the text; elsewhere, the image", async () => {
+    login();
+    const outer = await fixture(
+      html`<haxcms-in-place address="site:image" value="files/b.jpg"
+        ><div style="width:400px;height:200px;padding:60px">
+          <haxcms-in-place address="site:title"
+            ><span data-in-place-text>Site</span></haxcms-in-place
+          >
+        </div></haxcms-in-place
+      >`,
+    );
+    const inner = outer.querySelector("haxcms-in-place");
+    await waitUntil(() => outer.available && inner.available);
+    inner
+      .querySelector("span")
+      .dispatchEvent(
+        new PointerEvent("pointerover", { bubbles: true, composed: true }),
+      );
+    expect(outer.covered).to.equal(true);
+    await outer.updateComplete;
+    expect(outer.hasAttribute("covered")).to.equal(true);
+    // the image itself: the image is offered again
+    outer.firstElementChild.dispatchEvent(
+      new PointerEvent("pointerover", { bubbles: true, composed: true }),
+    );
+    expect(outer.covered).to.equal(false);
+    // keyboard: focus on the title's pencil covers the image's
+    inner.shadowRoot.querySelector(".chip").focus();
+    expect(outer.covered).to.equal(true);
+  });
+
   it("saves a banner and then its alt text, or removes it", async () => {
     login();
     const el = await fixture(

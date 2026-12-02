@@ -7,6 +7,7 @@ import { LitElement, html, css } from "lit";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
+import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
 import { autorun, toJS } from "mobx";
 import { applyFromStore } from "@haxtheweb/haxcms-elements/lib/core/utils/storeApply.js";
 /**
@@ -318,32 +319,43 @@ export class GlossyPortfolioHeader extends DDDSuper(I18NMixin(LitElement)) {
         @mouseleave="${this.halfOpacity}"
       >
         <div class="logo-hamburger desktop">
-          <a
-            class="logo-link desktop"
-            href="${this.homeLink}"
-            aria-label="${this.t.siteNameHome.replace("{name}", () =>
+          <haxcms-in-place
+            address="site:logo"
+            .value="${
               store.manifest &&
               store.manifest.metadata &&
               store.manifest.metadata.site &&
-              store.manifest.metadata.site.name
-                ? store.manifest.metadata.site.name
-                : this.t.home,
-            )}"
-            @focus=${this.fullOpacity}
+              store.manifest.metadata.site.logo
+                ? store.manifest.metadata.site.logo
+                : ""
+            }"
           >
-            <img
-              class="logo desktop"
-              src="${
+            <a
+              class="logo-link desktop"
+              href="${this.homeLink}"
+              aria-label="${this.t.siteNameHome.replace("{name}", () =>
                 store.manifest &&
                 store.manifest.metadata &&
-                store.manifest.metadata.site
-                  ? store.manifest.metadata.site.logo
-                  : ""
-              }"
-              @error=${this.handleImageError}
-              alt=""
-            />
-          </a>
+                store.manifest.metadata.site &&
+                store.manifest.metadata.site.name
+                  ? store.manifest.metadata.site.name
+                  : this.t.home,
+              )}"
+              @focus=${this.fullOpacity}
+            >
+              <img
+                class="logo desktop"
+                src="${
+                  store.manifest &&
+                  store.manifest.metadata &&
+                  store.manifest.metadata.site
+                    ? store.manifest.metadata.site.logo
+                    : ""
+                }"
+                @error=${this.handleImageError}
+                alt=""
+              /> </a
+          ></haxcms-in-place>
         </div>
         <nav aria-label="${this.t.site}">
           <ul class="nav-links desktop">
@@ -367,32 +379,43 @@ export class GlossyPortfolioHeader extends DDDSuper(I18NMixin(LitElement)) {
       <!-- -----------MOBILE HEADER--------------- -->
       <div class="container mobile">
         <div class="logo-hamburger mobile">
-          <a
-            class="logo-link mobile"
-            href="${this.homeLink}"
-            aria-label="${this.t.siteNameHome.replace("{name}", () =>
+          <haxcms-in-place
+            address="site:logo"
+            .value="${
               store.manifest &&
               store.manifest.metadata &&
               store.manifest.metadata.site &&
-              store.manifest.metadata.site.name
-                ? store.manifest.metadata.site.name
-                : this.t.home,
-            )}"
-            @click="${this.closeHamburger}"
+              store.manifest.metadata.site.logo
+                ? store.manifest.metadata.site.logo
+                : ""
+            }"
           >
-            <img
-              class="logo mobile"
-              src="${
+            <a
+              class="logo-link mobile"
+              href="${this.homeLink}"
+              aria-label="${this.t.siteNameHome.replace("{name}", () =>
                 store.manifest &&
                 store.manifest.metadata &&
-                store.manifest.metadata.site
-                  ? store.manifest.metadata.site.logo
-                  : ""
-              }"
-              @error=${this.handleImageError}
-              alt=""
-            />
-          </a>
+                store.manifest.metadata.site &&
+                store.manifest.metadata.site.name
+                  ? store.manifest.metadata.site.name
+                  : this.t.home,
+              )}"
+              @click="${this.closeHamburger}"
+            >
+              <img
+                class="logo mobile"
+                src="${
+                  store.manifest &&
+                  store.manifest.metadata &&
+                  store.manifest.metadata.site
+                    ? store.manifest.metadata.site.logo
+                    : ""
+                }"
+                @error=${this.handleImageError}
+                alt=""
+              /> </a
+          ></haxcms-in-place>
 
           <!-- hamburger/close button -->
           <button

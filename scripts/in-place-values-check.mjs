@@ -9,8 +9,9 @@
  *
  * Invariant (praw RULES.md, "HAXcms Themes Make the Values They Draw
  * Editable In Place"): a site or page value a theme shows (site title,
- * description, icon, banner image, author name and image; the active page's
- * title, description, icon and image) sits inside an available
+ * description, icon, banner image, logo, author name, image, email and
+ * social links; the active page's title, description, icon, image and
+ * tags) sits inside an available
  * haxcms-in-place, outside edit mode. Navigation (menus, breadcrumbs, the
  * pager, child page lists) and the page's own content are not values a
  * theme draws and are not checked.
@@ -121,6 +122,8 @@ async function findUnwrapped(patience) {
     "site:title": "MkSiteTitleQ",
     "site:description": "MkSiteDescQ",
     "site:authorName": "MkAuthorNameQ",
+    "site:authorEmail": "mkauthorq@example.com",
+    "page:tags": "MkTagQ",
     "page:title": "MkPageTitleQ",
     "page:description": "MkPageDescQ",
   };
@@ -128,6 +131,13 @@ async function findUnwrapped(patience) {
     "site:image": "mk-banner",
     "site:authorImage": "mk-author",
     "page:image": "mk-page",
+    "site:logo": "mk-logo",
+  };
+  // values a theme usually draws as a link (an icon or a word that links)
+  const HREF = {
+    "site:authorEmail": "mkauthorq@example.com",
+    "site:authorSocialLink": "mk-social-one",
+    "site:authorSocialLink2": "mk-social-two",
   };
   const ICON = {
     "site:icon": "icons:account-balance",
@@ -140,6 +150,12 @@ async function findUnwrapped(patience) {
   m.metadata.author = Object.assign({}, m.metadata.author, {
     name: M["site:authorName"],
     image: "files/mk-author.jpg",
+    email: M["site:authorEmail"],
+    socialLink: "https://example.com/mk-social-one",
+    socialLink2: "https://example.com/mk-social-two",
+  });
+  m.metadata.site = Object.assign({}, m.metadata.site, {
+    logo: "files/mk-logo.png",
   });
   m.metadata.theme.variables = Object.assign({}, m.metadata.theme.variables, {
     image: "files/mk-banner.jpg",
@@ -153,6 +169,7 @@ async function findUnwrapped(patience) {
           metadata: Object.assign({}, i.metadata, {
             image: "files/mk-page.jpg",
             icon: ICON["page:icon"],
+            tags: [M["page:tags"], "MkTagTwo"],
           }),
         })
       : i,
@@ -271,9 +288,19 @@ async function findUnwrapped(patience) {
         }
         continue;
       }
-      const src = `${n.getAttribute("src") || ""} ${n.getAttribute("image") || ""} ${globalThis.getComputedStyle(n).backgroundImage || ""}`;
+      // an element with its own shadow tree only passes src / image on to
+      // what it draws inside, which the walk reaches; its attributes are not
+      // the drawn value
+      const passes = !!n.shadowRoot;
+      const src = `${passes ? "" : n.getAttribute("src") || ""} ${passes ? "" : n.getAttribute("image") || ""} ${globalThis.getComputedStyle(n).backgroundImage || ""}`;
       for (const [field, v] of Object.entries(IMG)) {
         if (src.includes(v)) {
+          note(field, n);
+        }
+      }
+      const href = n.getAttribute("href") || "";
+      for (const [field, v] of Object.entries(HREF)) {
+        if (href.includes(v)) {
           note(field, n);
         }
       }
