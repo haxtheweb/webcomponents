@@ -32,10 +32,17 @@ const TYPE_ICON = {
  * the site API (@site/listFiles: paged, filtered by name on the server);
  * every other source goes through the broker Merlin's media search uses
  * (HAXStore.appSearch). Either way HAXStore.guessGizmo picks the block. A
- * click inserts below the active block; a drag uses the tray's drag path
+ * click selects it (several can be selected) and the selection bar offers
+ * what to do: a single file lists every block that can show it ("Insert
+ * as ...", and "Set as page media" for an image on a HAXcms page); several
+ * are inserted together, two or more images as one image-gallery and two
+ * or more audio/video files as one media-playlist. A drag still inserts
+ * straight away and uses the tray's drag path
  * (HAXStore.__dragTarget), so a file dropped on an image makes a gallery.
  * Whatever slots into after-filter (the tray's upload field) shows under
- * the filter for the site's files only.
+ * the filter for the site's files only. That field is upload-only: it puts
+ * files in the library without inserting them, and the list reloads as
+ * each one lands (hax-tray-upload-response).
  */
 class HaxTrayFiles extends I18NMixin(LitElement) {
   static get tag() {
@@ -51,6 +58,7 @@ class HaxTrayFiles extends I18NMixin(LitElement) {
       loading: { type: Boolean, reflect: true },
       error: { type: String },
       hidden: { type: Boolean, reflect: true },
+      selected: { type: Array },
     };
   }
   constructor() {
@@ -63,12 +71,12 @@ class HaxTrayFiles extends I18NMixin(LitElement) {
     this.loading = false;
     this.error = "";
     this.hidden = false;
+    this.selected = [];
     this.t = {
       source: "Source",
       siteFiles: "Site files",
       filterFiles: "Filter files",
       searchSource: "Search {source}",
-      insertFile: "Insert {name}",
       fileCount: "{n} files",
       fileCountOne: "1 file",
       fileCountOf: "{n} of {total} files",
@@ -78,11 +86,50 @@ class HaxTrayFiles extends I18NMixin(LitElement) {
       loadingFiles: "Loading files",
       couldNotReach: "Could not reach {source}",
       manageFiles: "Manage files",
+      selectedCount: "{count} selected",
+      selectedFiles: "Selected files",
+      clearSelection: "Clear selection",
+      insertAs: "Insert as {element}",
+      insertAll: "Insert all",
+      insertAsGallery: "Insert as image gallery",
+      insertAsPlaylist: "Insert as media playlist",
+      setPageMedia: "Set as page media",
+      pageMediaSet: "Page media updated",
+      fileUploadedCount: "1 file uploaded",
+      filesUploadedCount: "{n} files uploaded",
     };
     this.registerLocalization({
       context: this,
       namespace: "hax",
     });
+    // the upload field in after-filter is upload-only: it reports each
+    // finished file so the list shows it without leaving the view
+    this.__uploaded = 0;
+    this.addEventListener("hax-tray-upload-response", (e) =>
+      this._uploadResponse(e),
+    );
+  }
+  /**
+   * A file finished uploading from the field above the list. Files go up
+   * one at a time, so the list reloads as each lands and one toast keeps
+   * a running count for the batch.
+   */
+  _uploadResponse(e) {
+    if (!e.detail || !e.detail.ok) return;
+    this.__uploaded += 1;
+    HAXStore.toast(
+      this.__uploaded === 1
+        ? this.t.fileUploadedCount
+        : this.t.filesUploadedCount.replace("{n}", () => this.__uploaded),
+    );
+    clearTimeout(this.__uploadedReset);
+    this.__uploadedReset = setTimeout(() => {
+      this.__uploaded = 0;
+    }, 5000);
+    clearTimeout(this.__debounce);
+    this.__debounce = setTimeout(() => {
+      if (this.isSiteFiles) this._load();
+    }, 150);
   }
   connectedCallback() {
     super.connectedCallback();
@@ -99,6 +146,8 @@ class HaxTrayFiles extends I18NMixin(LitElement) {
     });
   }
   disconnectedCallback() {
+    clearTimeout(this.__debounce);
+    clearTimeout(this.__uploadedReset);
     if (this.__appListDisposer) {
       this.__appListDisposer();
       this.__appListDisposer = null;
@@ -260,6 +309,78 @@ class HaxTrayFiles extends I18NMixin(LitElement) {
           outline: var(--hax-ui-focus-width) solid var(--hax-ui-focus);
           outline-offset: 1px;
         }
+        .tile {
+          position: relative;
+        }
+        .tile[aria-pressed="true"] {
+          background-color: var(--hax-ui-selected);
+          border-color: var(--hax-ui-accent);
+        }
+        .check {
+          position: absolute;
+          top: var(--hax-ui-gap);
+          right: var(--hax-ui-gap);
+          z-index: 1;
+          border-radius: 50%;
+          background-color: var(--hax-ui-surface);
+          color: var(--hax-ui-accent-strong);
+          --simple-icon-width: 20px;
+          --simple-icon-height: 20px;
+        }
+        /* stays in view while the grid scrolls under it */
+        .selection {
+          position: sticky;
+          bottom: 0;
+          z-index: 2;
+          display: flex;
+          flex-direction: column;
+          gap: var(--hax-ui-gap-md);
+          padding: var(--hax-ui-gap-md) var(--hax-ui-gap-lg);
+          border-top: 1px solid var(--hax-ui-line-strong);
+          background-color: var(--hax-ui-surface);
+        }
+        .selection-head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: var(--hax-ui-gap-md);
+          font-weight: var(--ddd-font-weight-bold, 700);
+        }
+        .selection-actions {
+          display: flex;
+          flex-direction: column;
+          gap: var(--hax-ui-gap);
+        }
+        .selection button {
+          display: inline-flex;
+          align-items: center;
+          gap: var(--hax-ui-gap);
+          min-height: 32px;
+          padding: 0 var(--hax-ui-gap-md);
+          border: 1px solid var(--hax-ui-line-strong);
+          border-radius: var(--hax-ui-radius);
+          background-color: var(--hax-ui-surface);
+          color: var(--hax-ui-text);
+          font-family: inherit;
+          font-size: var(--hax-ui-admin-font-size-xs);
+          text-align: start;
+          cursor: pointer;
+          --simple-icon-width: 16px;
+          --simple-icon-height: 16px;
+        }
+        .selection-actions button span {
+          overflow: hidden;
+          white-space: nowrap;
+          text-overflow: ellipsis;
+        }
+        .selection button:hover,
+        .selection button:focus-visible {
+          background-color: var(--hax-ui-hover);
+        }
+        .selection button:focus-visible {
+          outline: var(--hax-ui-focus-width) solid var(--hax-ui-focus);
+          outline-offset: 1px;
+        }
         .thumb {
           display: flex;
           align-items: center;
@@ -389,7 +510,7 @@ class HaxTrayFiles extends I18NMixin(LitElement) {
         </simple-fields-field>
       </div>
       ${this.isSiteFiles ? html`<slot name="after-filter"></slot>` : nothing}
-      ${this._listTemplate(shown)}
+      ${this._listTemplate(shown)} ${this._selectionTemplate()}
       ${this.isSiteFiles ? this._footTemplate(shown) : nothing}
     `;
   }
@@ -417,10 +538,19 @@ class HaxTrayFiles extends I18NMixin(LitElement) {
               type="button"
               class="tile"
               draggable="true"
-              aria-label="${this.t.insertFile.replace("{name}", item.title)}"
-              @click="${(e) => this._insert(e, item)}"
+              aria-pressed="${this._isSelected(item) ? "true" : "false"}"
+              @click="${() => this._toggle(item)}"
               @dragstart="${(e) => this._dragStart(e, item)}"
             >
+              ${
+                this._isSelected(item)
+                  ? html`<simple-icon-lite
+                      class="check"
+                      icon="icons:check-circle"
+                      aria-hidden="true"
+                    ></simple-icon-lite>`
+                  : nothing
+              }
               <span class="thumb" aria-hidden="true"
                 >${
                   item.image
@@ -437,6 +567,84 @@ class HaxTrayFiles extends I18NMixin(LitElement) {
           </li>`,
       )}
     </ul>`;
+  }
+  /**
+   * What to do with the selected files. One file: every block that can
+   * show it, best guess first, as Merlin offers for an upload. Several:
+   * insert them all, as one gallery or playlist when they are all images
+   * or all audio/video.
+   */
+  _selectionTemplate() {
+    const picked = this.selected;
+    if (!picked.length) return nothing;
+    const actions = [];
+    if (picked.length === 1) {
+      const item = picked[0];
+      this._options(item).forEach((option) => {
+        actions.push({
+          icon: option.icon,
+          label: this.t.insertAs.replace("{element}", () => option.title),
+          run: (e) => this._insertOption(e, option.element),
+        });
+      });
+      if (this._canSetPageMedia(item)) {
+        actions.push({
+          icon: "image:photo-library",
+          label: this.t.setPageMedia,
+          run: () => this._setPageMedia(item),
+        });
+      }
+    } else {
+      const kind = this._batchKind(picked);
+      if (kind === "image") {
+        actions.push({
+          icon: "image:photo-library",
+          label: this.t.insertAsGallery,
+          run: () => this._insertMany(picked, "image-gallery"),
+        });
+      } else if (kind === "media") {
+        actions.push({
+          icon: "av:playlist-play",
+          label: this.t.insertAsPlaylist,
+          run: () => this._insertMany(picked, "media-playlist"),
+        });
+      }
+      actions.push({
+        icon: "icons:add",
+        label: this.t.insertAll,
+        run: () => this._insertMany(picked, ""),
+      });
+    }
+    return html`<div
+      class="selection"
+      role="group"
+      aria-label="${this.t.selectedFiles}"
+    >
+      <div class="selection-head">
+        <span role="status"
+          >${this.t.selectedCount.replace("{count}", () => picked.length)}</span
+        >
+        <button type="button" @click="${this._clearSelection}">
+          <simple-icon-lite
+            icon="icons:clear"
+            aria-hidden="true"
+          ></simple-icon-lite
+          >${this.t.clearSelection}
+        </button>
+      </div>
+      <div class="selection-actions">
+        ${actions.map(
+          (action) =>
+            html`<button type="button" @click="${action.run}">
+              <simple-icon-lite
+                icon="${action.icon || "icons:add"}"
+                aria-hidden="true"
+              ></simple-icon-lite
+              ><span>${action.label}</span>
+            </button>`,
+        )}
+      </div>
+    </div>`;
   }
   _footTemplate(shown) {
     const total = Math.max(this.total, shown.length);
@@ -493,6 +701,7 @@ class HaxTrayFiles extends I18NMixin(LitElement) {
       this.like = "";
       this.items = [];
       this.total = 0;
+      this.selected = [];
       this.appIndex = next;
     }
   }
@@ -637,9 +846,40 @@ class HaxTrayFiles extends I18NMixin(LitElement) {
     const found = HAXStore.guessGizmo(item.type, item.map, false, true);
     return found && found[0] ? found[0] : null;
   }
-  _insert(e, item) {
-    const el = this._element(item);
-    if (!el) return;
+  _key(item) {
+    return (item.map && item.map.source) || item.title || "";
+  }
+  _isSelected(item) {
+    const key = this._key(item);
+    return this.selected.some((picked) => this._key(picked) === key);
+  }
+  _toggle(item) {
+    const key = this._key(item);
+    this.selected = this._isSelected(item)
+      ? this.selected.filter((picked) => this._key(picked) !== key)
+      : [...this.selected, item];
+  }
+  _clearSelection() {
+    this.selected = [];
+  }
+  /** every block that can show this file, the best guess first */
+  _options(item) {
+    const best = this._element(item);
+    const all = HAXStore.guessGizmo(item.type, item.map, false, false) || [];
+    const list = best ? [best] : [];
+    all.forEach((element) => {
+      if (!list.some((known) => known.tag === element.tag)) list.push(element);
+    });
+    return list.map((element) => {
+      const gizmo = element.gizmo || {};
+      return {
+        element: element,
+        title: gizmo.title || element.tag,
+        icon: gizmo.icon || "icons:add",
+      };
+    });
+  }
+  _insertOption(e, element) {
     e.currentTarget.dispatchEvent(
       new CustomEvent("hax-tray-button-click", {
         bubbles: true,
@@ -647,11 +887,99 @@ class HaxTrayFiles extends I18NMixin(LitElement) {
         composed: true,
         detail: {
           eventName: "insert-tag",
-          value: el.tag,
-          properties: el.properties,
+          value: element.tag,
+          properties: element.properties,
         },
       }),
     );
+    this.selected = [];
+  }
+  /** "image" when all are raster images, "media" when all audio/video */
+  _batchKind(items) {
+    if (items.every((item) => ["image", "gif"].includes(item.type))) {
+      return "image";
+    }
+    if (items.every((item) => ["video", "audio"].includes(item.type))) {
+      return "media";
+    }
+    return "";
+  }
+  /**
+   * Insert the selected files in the order they were picked: wrapped in
+   * one image-gallery / media-playlist, or each as its own block.
+   */
+  _insertMany(items, wrapper) {
+    let blocks = [];
+    if (wrapper) {
+      const holder = globalThis.document.createElement("div");
+      items.forEach((item) => {
+        const source = item.map.source;
+        let child;
+        if (wrapper === "image-gallery") {
+          child = globalThis.document.createElement("media-image");
+          child.setAttribute("alt", "");
+        } else {
+          child = globalThis.document.createElement(
+            item.type === "audio" ? "audio-player" : "video-player",
+          );
+          child.setAttribute("media-title", item.title || "");
+        }
+        child.setAttribute("source", source || "");
+        holder.appendChild(child);
+      });
+      // built with createElement / setAttribute, so every value is escaped
+      blocks = [{ tag: wrapper, properties: {}, content: holder.innerHTML }];
+    } else {
+      items.forEach((item) => {
+        const element = this._element(item);
+        if (element) {
+          blocks.push({
+            tag: element.tag,
+            properties: element.properties,
+            content: element.content || "",
+          });
+        }
+      });
+    }
+    if (!blocks.length) return;
+    this.dispatchEvent(
+      new CustomEvent("hax-insert-content-array", {
+        bubbles: true,
+        cancelable: true,
+        composed: true,
+        detail: blocks,
+      }),
+    );
+    this.selected = [];
+  }
+  /** HAXcms: the open page can take an image as its media, like Merlin */
+  _canSetPageMedia(item) {
+    const store = globalThis.store;
+    return (
+      ["image", "gif"].includes(item.type) &&
+      this.isSiteFiles &&
+      !!store &&
+      !!store.activeItem &&
+      !!store.activeItem.id
+    );
+  }
+  _setPageMedia(item) {
+    const store = globalThis.store;
+    if (!this._canSetPageMedia(item)) return;
+    globalThis.dispatchEvent(
+      new CustomEvent("haxcms-save-node-details", {
+        bubbles: true,
+        composed: true,
+        cancelable: true,
+        detail: {
+          id: store.activeItem.id,
+          operation: "setMedia",
+          media: item.map.source,
+        },
+      }),
+    );
+    HAXStore.toast(this.t.pageMediaSet);
+    this.selected = [];
   }
   _dragStart(e, item) {
     const el = this._element(item);

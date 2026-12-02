@@ -571,6 +571,18 @@ class SimpleFileUpload extends I18NMixin(DDD) {
     const pending = this.files.filter(
       (f) => !f.complete && !f.abort && !f.error && !f.xhr,
     );
+    // announce the batch before the first file goes, so a consumer can
+    // treat files picked or dropped together as one (a gallery, say)
+    if (pending.length) {
+      this.dispatchEvent(
+        new CustomEvent("upload-queue", {
+          bubbles: true,
+          composed: true,
+          cancelable: false,
+          detail: { files: pending.map((f) => f._file) },
+        }),
+      );
+    }
     for (let i = 0; i < pending.length; i++) {
       await this._uploadFile(pending[i]);
     }

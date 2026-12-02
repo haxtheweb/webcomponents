@@ -14,11 +14,24 @@ class HaxTrayUpload extends HaxUploadField {
   static get tag() {
     return "hax-tray-upload";
   }
+  static get properties() {
+    return {
+      ...super.properties,
+      /**
+       * Upload into the media library only: nothing is inserted into the
+       * page, and the copy reports each finished file with a
+       * hax-tray-upload-response event so a file list can refresh. Used by
+       * the tray's Files view, where clicking a file is how it is inserted.
+       */
+      uploadOnly: { type: Boolean, reflect: true, attribute: "upload-only" },
+    };
+  }
   /**
    * HTMLElement
    */
   constructor() {
     super();
+    this.uploadOnly = false;
     this.hideInput = true;
     // Enable screen recording for the tray upload
     this.noScreenRecord = false;
@@ -44,6 +57,25 @@ class HaxTrayUpload extends HaxUploadField {
       });
     });
   }
+  connectedCallback() {
+    // Drops and uploads aimed at the page are window events. Only one tray
+    // upload may answer them, or each file is uploaded and inserted once
+    // per copy, so an upload-only copy leaves them to the other one.
+    if (this.uploadOnly || this.hasAttribute("upload-only")) {
+      const events = { ...this.__winEvents };
+      delete events["place-holder-file-drop"];
+      delete events["hax-file-upload"];
+      this.__winEvents = events;
+    }
+    super.connectedCallback();
+  }
+  firstUpdated(changedProperties) {
+    if (super.firstUpdated) super.firstUpdated(changedProperties);
+    const queue = this.shadowRoot.querySelector("#fileupload");
+    if (queue) {
+      queue.addEventListener("upload-queue", (e) => this._uploadQueued(e));
+    }
+  }
   willUpdate(changedProperties) {
     if (super.willUpdate) super.willUpdate(changedProperties);
     // Derive label from the i18n t object in willUpdate so it batches into
@@ -68,6 +100,10 @@ class HaxTrayUpload extends HaxUploadField {
    */
   async _fileUploadResponse(e) {
     super._fileUploadResponse(e);
+    if (this.uploadOnly) {
+      this._uploadOnlyResponse(e);
+      return;
+    }
     // if we don't have a URL we shouldn't do asset configuration
     // the super class if successful will have set the #url field to a parsed value
     if (e.detail.xhr.status === 200 && this.shadowRoot.querySelector("#url")) {
@@ -311,6 +347,50 @@ class HaxTrayUpload extends HaxUploadField {
    * take back the empty block that was waiting for the file.
    */
   _uploadFailed(e) {
+    this._toastUploadFailed(e);
+    const placeholder = HAXStore.activePlaceHolder;
+    if (
+      placeholder &&
+      placeholder.parentNode &&
+      (placeholder.hasAttribute("uploading") ||
+        (placeholder.tagName === "P" &&
+          placeholder.textContent.trim() === "" &&
+          placeholder.children.length === 0))
+    ) {
+      placeholder.remove();
+    }
+    HAXStore.activePlaceHolder = null;
+    HAXStore.activePlaceHolderCallback = null;
+    this.__mediaBatchTotal = 0;
+    this.__mediaBatch = [];
+    this.__imageBatchTotal = 0;
+    this.__imageBatch = [];
+    this.option = "fileupload";
+  }
+  /**
+   * An upload-only copy puts files in the library and never touches the
+   * page: no insert, no placeholder, so a refused file is only reported.
+   * Every finished file (a refusal too) is announced so the list showing
+   * the library can catch up. A 403 is not finished: the base class
+   * refreshes the token and sends the file again.
+   */
+  _uploadOnlyResponse(e) {
+    const xhr = e.detail.xhr;
+    if (!xhr || xhr.status === 403) return;
+    const ok = xhr.status === 200;
+    if (!ok) this._toastUploadFailed(e);
+    this.option = "fileupload";
+    this.dispatchEvent(
+      new CustomEvent("hax-tray-upload-response", {
+        bubbles: true,
+        composed: true,
+        cancelable: false,
+        detail: { file: e.detail.file, ok },
+      }),
+    );
+  }
+  /** Say which file failed and why, where the user is looking */
+  _toastUploadFailed(e) {
     const file = e.detail.file;
     const name = file && file.name ? file.name : "";
     const queue = this.shadowRoot
@@ -331,24 +411,6 @@ class HaxTrayUpload extends HaxUploadField {
         .replace("{reason}", () => reason || this.t.uploadFailedReason),
       6000,
     );
-    const placeholder = HAXStore.activePlaceHolder;
-    if (
-      placeholder &&
-      placeholder.parentNode &&
-      (placeholder.hasAttribute("uploading") ||
-        (placeholder.tagName === "P" &&
-          placeholder.textContent.trim() === "" &&
-          placeholder.children.length === 0))
-    ) {
-      placeholder.remove();
-    }
-    HAXStore.activePlaceHolder = null;
-    HAXStore.activePlaceHolderCallback = null;
-    this.__mediaBatchTotal = 0;
-    this.__mediaBatch = [];
-    this.__imageBatchTotal = 0;
-    this.__imageBatch = [];
-    this.option = "fileupload";
   }
 
   _canUpload() {
@@ -366,15 +428,13 @@ class HaxTrayUpload extends HaxUploadField {
     HAXStore.insertLogicFromValues(values, this);
   }
   /**
-   * A file event was detected from a drag and drop in the interface, most likely
-   * from a place-holder tag
+   * Files that go up together become one block where that makes sense, the
+   * same for a page drop and for this field: 2+ audio/video files a
+   * media-playlist, 2+ images (not svg) an image-gallery, filled in at
+   * placeholder once the last of them lands. Anything else is inserted
+   * file by file.
    */
-  _placeHolderFileDrop(e) {
-    // reference the active place holder element since place holders are
-    // the only things possible for seeing these
-    HAXStore.activePlaceHolder = e.detail.placeHolderElement;
-    // Check for multiple media files to batch into a media-playlist
-    const files = Array.from(e.detail.dataTransfer.files || []);
+  _startBatches(files, placeholder) {
     const mediaFiles = files.filter((f) => {
       const type = f.type || "";
       const name = f.name || "";
@@ -387,15 +447,14 @@ class HaxTrayUpload extends HaxUploadField {
     if (mediaFiles.length >= 2) {
       this.__mediaBatchTotal = mediaFiles.length;
       this.__mediaBatch = [];
-      this.__mediaBatchPlaceHolder = HAXStore.activePlaceHolder;
+      this.__mediaBatchPlaceHolder = placeholder;
     } else {
       this.__mediaBatchTotal = 0;
       this.__mediaBatch = [];
       this.__mediaBatchPlaceHolder = null;
     }
-    // #3066: Check for multiple image files to batch into an <image-gallery>.
-    // A single replacement image falls through to in-place replace in
-    // HAXStore.insertLogicFromValues — no auto-gallery created.
+    // #3066: a single replacement image falls through to in-place replace
+    // in HAXStore.insertLogicFromValues; no auto-gallery is created.
     const imageFiles = files.filter((f) => {
       const type = f.type || "";
       const name = f.name || "";
@@ -409,12 +468,55 @@ class HaxTrayUpload extends HaxUploadField {
     if (imageFiles.length >= 2) {
       this.__imageBatchTotal = imageFiles.length;
       this.__imageBatch = [];
-      this.__imageBatchPlaceHolder = HAXStore.activePlaceHolder;
+      this.__imageBatchPlaceHolder = placeholder;
     } else {
       this.__imageBatchTotal = 0;
       this.__imageBatch = [];
       this.__imageBatchPlaceHolder = null;
     }
+  }
+  /**
+   * This field's own queue (browse or a drop on the field) is about to
+   * upload. Several images or several media files picked together are
+   * added to the page as one block, the way a page drop adds them; a page
+   * drop has already set its batch up, and the field re-runs its queue
+   * while files go up, so a batch in progress is left alone. An
+   * upload-only copy never inserts, so it has nothing to batch.
+   */
+  _uploadQueued(e) {
+    if (this.uploadOnly) return;
+    if (this.__imageBatchTotal > 0 || this.__mediaBatchTotal > 0) return;
+    const files = (e.detail && e.detail.files) || [];
+    if (files.length < 2 || !HAXStore.activeHaxBody) return;
+    this._startBatches(files, null);
+    if (this.__imageBatchTotal > 0 || this.__mediaBatchTotal > 0) {
+      // the batch fills in an empty block below the active one
+      // (one each when the pick holds both images and media)
+      const body = HAXStore.activeHaxBody;
+      let placeholder =
+        HAXStore.activePlaceHolder || body.haxInsert("p", "", {});
+      if (this.__imageBatchTotal > 0) {
+        this.__imageBatchPlaceHolder = placeholder;
+        placeholder = null;
+      }
+      if (this.__mediaBatchTotal > 0) {
+        this.__mediaBatchPlaceHolder =
+          placeholder || body.haxInsert("p", "", {});
+      }
+    }
+  }
+  /**
+   * A file event was detected from a drag and drop in the interface, most likely
+   * from a place-holder tag
+   */
+  _placeHolderFileDrop(e) {
+    // reference the active place holder element since place holders are
+    // the only things possible for seeing these
+    HAXStore.activePlaceHolder = e.detail.placeHolderElement;
+    this._startBatches(
+      Array.from(e.detail.dataTransfer.files || []),
+      HAXStore.activePlaceHolder,
+    );
     // ! I can't believe this actually works. This takes the event
     // ! that was a drop event else where on the page and then repoints
     // ! it to simulate the drop event using the same event structure that
