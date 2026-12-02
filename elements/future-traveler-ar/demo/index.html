@@ -21,7 +21,6 @@
       import "@haxtheweb/rpg-character/rpg-character.js";
       import "@haxtheweb/a11y-collapse/a11y-collapse.js";
       import "@haxtheweb/simple-cta/simple-cta.js";
-      import "@haxtheweb/future-terminal-text/future-terminal-text.js";
       import "../future-traveler-ar.js";
       // a shared link can pick the opt-in looks: ?look=pixel&scene=era
       const params = new URLSearchParams(globalThis.location.search);
@@ -40,6 +39,10 @@
       main {
         max-width: 960px;
         margin-inline: auto;
+      }
+      .split > *,
+      .pieces > * {
+        min-width: 0;
       }
       .split {
         display: grid;
@@ -101,11 +104,7 @@
           </div>
         </a11y-collapse>
         <div>
-          <p>
-            <future-terminal-text glitch
-              >We will build a better tomorrow</future-terminal-text
-            >
-          </p>
+          <p>We will build a better tomorrow.</p>
           <simple-cta
             link="https://haxtheweb.org"
             label="Start your journey"

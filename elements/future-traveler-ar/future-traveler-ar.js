@@ -1062,7 +1062,9 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
           position: relative;
           inset: auto;
           z-index: auto;
+          width: auto;
           max-width: 100%;
+          min-width: 0;
         }
         [hidden] {
           display: none !important;
@@ -1155,7 +1157,7 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
         }
         .controls {
           display: grid;
-          grid-template-columns: 1fr 1fr;
+          grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
           gap: var(--hax-ui-gap);
         }
         .actions {
