@@ -93,15 +93,8 @@ export default [
     rules: {
       ...litPlugin.configs.recommended.rules,
       ...wcPlugin.configs.recommended.rules,
-      // Team convention: the current toolchain has issues with optional
-      // chaining syntax, so it's banned outright.
       "no-restricted-syntax": [
         "error",
-        {
-          selector: "ChainExpression",
-          message:
-            "Optional chaining (?.) is banned; this toolchain has issues with it. Use explicit null checks instead.",
-        },
         // Team convention: imports of our own code (@haxtheweb/* packages and
         // relative paths) must name the exact file, extension included, e.g.
         // "@haxtheweb/simple-icon/lib/simple-icon-lite.js". Servers that do not
