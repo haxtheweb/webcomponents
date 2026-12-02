@@ -154,6 +154,45 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
     }
   }
 
+  /**
+   * The getting started tour: five happy stops through what HAX does, with
+   * the person's own character in every scene. Its code loads the first
+   * time it opens.
+   * @param {boolean} quiet open without the opening sound (the automatic
+   *   first showing, before the person has done anything on the page)
+   */
+  async openGettingStarted(quiet = false) {
+    await import("./lib/v2/app-hax-getting-started.js");
+    let tour = this.shadowRoot.querySelector("app-hax-getting-started");
+    if (!tour) {
+      tour = globalThis.document.createElement("app-hax-getting-started");
+      this.shadowRoot.appendChild(tour);
+    }
+    tour.openTour(0, quiet);
+    return tour;
+  }
+
+  /**
+   * Show the tour once to everyone who has not seen it, new or returning,
+   * when nothing else was asked for in the address (a shared design browser,
+   * site name or admin link opens that instead)
+   */
+  async _maybeShowGettingStarted() {
+    if (this.__gettingStartedChecked || !this.isConnected) {
+      return;
+    }
+    this.__gettingStartedChecked = true;
+    const params = new URLSearchParams(globalThis.location.search);
+    if (["browse", "name", "admin"].some((p) => params.has(p))) {
+      return;
+    }
+    const { hasSeenGettingStarted } =
+      await import("./lib/v2/app-hax-getting-started.js");
+    if (!hasSeenGettingStarted(store.user.name)) {
+      this.openGettingStarted(true);
+    }
+  }
+
   _openExternalLink(link) {
     globalThis.open(link, "_blank");
   }
@@ -239,6 +278,16 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
 
   connectedCallback() {
     super.connectedCallback();
+    // first visit for this person: the getting started tour, once
+    this.__gettingStartedDispose = autorun(() => {
+      const ready = toJS(store.appReady);
+      const loggedIn = toJS(store.isLoggedIn);
+      const name = toJS(store.user.name);
+      if (ready && loggedIn && name) {
+        // after the loading screen has dissolved
+        setTimeout(() => this._maybeShowGettingStarted(), 900);
+      }
+    });
     // Merlin sits above the admin dialog and the bar, on the layer a site's
     // base.css gives it (the dashboard does not load base.css); a value the
     // page already set wins
@@ -363,6 +412,10 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
   }
 
   disconnectedCallback() {
+    if (this.__gettingStartedDispose) {
+      this.__gettingStartedDispose();
+      this.__gettingStartedDispose = null;
+    }
     this.windowControllers.abort();
     super.disconnectedCallback();
   }
@@ -429,6 +482,7 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       showHiddenTemplates: "Show hidden Kits",
       goToSite: "Go to site",
       systemSettings: "System Settings",
+      gettingStartedTour: "Getting started tour",
       joinHaxCommunity: "Join HAX community",
       userTutorials: "User Tutorials",
       gogglesContribute: "Contribute with the goggles",
@@ -597,6 +651,30 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
         name: "Go to site",
         program: async (input) => goToSiteRows(this, store, input),
       },
+      context: ["*", "/"],
+    });
+    // the getting started tour, any time from Search and commands
+    SuperDaemonInstance.defineOption({
+      i18n: { context: this, title: "gettingStartedTour" },
+      title: this.t.gettingStartedTour,
+      icon: "hax:future-traveler",
+      tags: [
+        "Dashboard",
+        "tour",
+        "help",
+        "welcome",
+        "getting started",
+        "new",
+        "learn",
+      ],
+      value: {
+        target: this,
+        method: "openGettingStarted",
+        args: [],
+      },
+      eventName: "super-daemon-element-method",
+      path: "Dashboard/Getting started tour",
+      priority: -20,
       context: ["*", "/"],
     });
     SuperDaemonInstance.defineOption({

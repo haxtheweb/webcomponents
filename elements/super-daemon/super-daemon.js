@@ -15,7 +15,10 @@ import {
   HaxUiAdminScheme,
 } from "@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js";
 import { HaxUiAdminIcons } from "@haxtheweb/d-d-d/lib/HaxUiAdminIcons.js";
-import { HaxUiDialogTitlebarStyles } from "@haxtheweb/d-d-d/lib/HaxUiDialogFrame.js";
+import {
+  HaxUiDialogTitlebarStyles,
+  presentWebDialogSurface,
+} from "@haxtheweb/d-d-d/lib/HaxUiDialogFrame.js";
 import {
   MerlinDarkScheme,
   MerlinWandStyles,
@@ -1442,6 +1445,8 @@ class SuperDaemon extends I18NMixin(SimpleColors) {
     this.items = this.filterItems(this.allItems, this.context);
     const wd = this.shadowRoot.querySelector("web-dialog");
     if (wd) {
+      // the named web-dialog is the dialog; its inner surface is not a second one
+      presentWebDialogSurface(wd);
       // modal mode kills off the ability to close the dialog
       if (wd.$backdrop && wd.onBackdropClick) {
         wd.$backdrop.removeEventListener("click", wd.onBackdropClick);

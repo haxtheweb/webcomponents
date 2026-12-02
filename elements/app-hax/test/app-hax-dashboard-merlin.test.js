@@ -236,6 +236,22 @@ describe("app-hax: Merlin in the dashboard bar", () => {
     expect(copy.priority).to.be.lessThan(0);
   });
 
+  it("runs the getting started tour from Search and commands, any time", async () => {
+    const tour = SuperDaemonInstance.allItems.find(
+      (o) => o.path === "Dashboard/Getting started tour",
+    );
+    expect(tour.title).to.equal("Getting started tour");
+    expect(tour.context).to.include("*");
+    expect(tour.value.method).to.equal("openGettingStarted");
+    const opened = await el.openGettingStarted(true);
+    try {
+      expect(opened.open).to.equal(true);
+      expect(opened.getRootNode()).to.equal(el.shadowRoot);
+    } finally {
+      opened.closeTour();
+    }
+  });
+
   it("puts Merlin's field where the title was", () => {
     const center = el.shadowRoot.querySelector('[slot="center"]');
     expect(center.querySelector("super-daemon-search#merlinsearch")).to.exist;
