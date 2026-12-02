@@ -34,5 +34,11 @@
   "pageCheckReview": "{count} to review",
   "pageCheckClear": "Page check clear",
   "unpublishedChanges": "{count} unpublished",
-  "published": "Published"
+  "published": "Published",
+  "pageCheckNotRun": "Page check not run",
+  "runPageCheck": "Run page check",
+  "archived": "Archived",
+  "restore": "Restore",
+  "siteRestored": "{siteName} restored",
+  "siteRestoreFailed": "Unable to restore {siteName}"
 }

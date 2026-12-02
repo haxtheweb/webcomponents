@@ -106,6 +106,15 @@ export class AppHaxAttention extends I18NMixin(DDD) {
              right, so a 280px menu runs off a 320px screen */
           --app-hax-user-menu-width: min(280px, calc(100vw - 80px));
         }
+        /* level with the bar's other items, like the editor's page check
+           menu: its toggle centers the button in the 64px bar */
+        app-hax-user-menu {
+          height: var(--top-bar-height, 64px);
+        }
+        app-hax-user-menu::part(menuToggle) {
+          display: flex;
+          align-items: center;
+        }
         /* the editor's page check button (haxtheweb/issues#3437):
            status by default; hover, focus and the open menu show the count */
         .attention-button {

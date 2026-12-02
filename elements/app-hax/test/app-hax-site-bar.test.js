@@ -489,10 +489,47 @@ describe("AppHaxSiteBars pure logic", () => {
 });
 
 describe("AppHaxSiteBars site status (haxtheweb/issues#3455)", () => {
-  it("renders nothing without a status", async () => {
+  it("says page check has not run without a status, so every card has a status line", async () => {
     const { fixture: fx, html: h } = await import("@open-wc/testing");
     const el = await fx(h`<app-hax-site-bar></app-hax-site-bar>`);
-    expect(el.shadowRoot.querySelector(".status")).to.equal(null);
+    const rows = el.shadowRoot.querySelectorAll(".status li");
+    expect(rows.length).to.equal(1);
+    expect(rows[0].textContent).to.contain("Page check not run");
+    expect(rows[0].classList.contains("not-run")).to.be.true;
+    expect(rows[0].querySelector(".ddd-indicator")).to.equal(null);
+  });
+  it("marks an archived site, keeps its page check, and offers only Restore", async () => {
+    const { fixture: fx, html: h } = await import("@open-wc/testing");
+    const el = await fx(h`<app-hax-site-bar
+      archived
+      archived-name="old-1"
+      .status=${{ archived: true, pageCheck: { state: "check", check: 2 } }}
+    ></app-hax-site-bar>`);
+    const rows = el.shadowRoot.querySelectorAll(".status li");
+    expect(rows[0].textContent).to.contain("Archived");
+    expect(
+      rows[0].querySelector(".ddd-indicator").getAttribute("data-shape"),
+    ).to.equal("ring");
+    expect(rows[1].textContent).to.contain("2 to review");
+    const labels = Array.from(
+      el.shadowRoot.querySelectorAll(
+        "simple-context-menu simple-toolbar-button",
+      ),
+    ).map((b) => b.getAttribute("label"));
+    expect(labels).to.deep.equal(["Restore"]);
+    expect(el.shadowRoot.querySelector("a.imageLink")).to.equal(null);
+  });
+  it("offers Run page check on a live site", async () => {
+    const { fixture: fx, html: h } = await import("@open-wc/testing");
+    const el = await fx(h`<app-hax-site-bar></app-hax-site-bar>`);
+    const labels = Array.from(
+      el.shadowRoot.querySelectorAll(
+        "simple-context-menu simple-toolbar-button",
+      ),
+    ).map((b) => b.getAttribute("label"));
+    expect(labels).to.include("Run page check");
+    expect(labels).to.include("Archive");
+    expect(labels).to.not.include("Restore");
   });
   it("shows page check in words with a DDD indicator, and no publish line unless reported", async () => {
     const { fixture: fx, html: h } = await import("@open-wc/testing");

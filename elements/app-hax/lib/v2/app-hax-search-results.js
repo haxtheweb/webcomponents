@@ -34,6 +34,7 @@ export class AppHaxSearchResults extends I18NMixin(SimpleColors) {
       viewNextSites: "View next sites in the carousel",
       noResults: "No results",
       noResultsCreateNewSite: "No results, Create a new site!",
+      noArchivedSites: "No archived sites",
     };
     this.registerLocalization({
       context: this,
@@ -49,6 +50,7 @@ export class AppHaxSearchResults extends I18NMixin(SimpleColors) {
     this.totalItems = 0;
     // Default carousel order: sites most recently updated first
     this.sortOption = "newest";
+    this.archived = false;
     autorun(() => {
       const _mobx_val_0 = toJS(store.searchTerm);
       Promise.resolve().then(() => {
@@ -89,6 +91,8 @@ export class AppHaxSearchResults extends I18NMixin(SimpleColors) {
       currentIndex: { type: Number },
       totalItems: { type: Number },
       sortOption: { type: String, attribute: "sort-option" },
+      /** the items are archived sites: shown to restore, not to open */
+      archived: { type: Boolean, reflect: true },
     };
   }
 
@@ -430,6 +434,8 @@ export class AppHaxSearchResults extends I18NMixin(SimpleColors) {
                     html` <li>
                       <app-hax-site-bar
                         ?dark="${this.dark}"
+                        ?archived="${this.archived}"
+                        archived-name="${item.archivedName || ""}"
                         site-id="${item.id}"
                         .siteUrl="${item.slug}"
                         .slug="${item.slug}"
@@ -448,14 +454,20 @@ export class AppHaxSearchResults extends I18NMixin(SimpleColors) {
                           .replace("--simple-colors-default-theme-", "")
                           .replace("-7", "")}"
                       >
-                        <a
-                          slot="heading"
-                          href="${item.slug}"
-                          tabindex="-1"
-                          title="${item.title}"
-                        >
-                          ${item.title}
-                        </a>
+                        ${
+                          this.archived
+                            ? html`<span slot="heading" title="${item.title}"
+                                >${item.title}</span
+                              >`
+                            : html`<a
+                                slot="heading"
+                                href="${item.slug}"
+                                tabindex="-1"
+                                title="${item.title}"
+                              >
+                                ${item.title}
+                              </a>`
+                        }
                         <span slot="subHeading">${item.author}</span>
                         <app-hax-site-details
                           slot="band"
@@ -480,7 +492,9 @@ export class AppHaxSearchResults extends I18NMixin(SimpleColors) {
                     ? html`${this.t.noResults}<strong
                           >"${this.searchTerm}"</strong
                         >`
-                    : this.t.noResultsCreateNewSite
+                    : this.archived
+                      ? this.t.noArchivedSites
+                      : this.t.noResultsCreateNewSite
                 }
               </div>`
             : ``

@@ -10,6 +10,7 @@ import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
 import { store } from "./AppHaxStore.js";
 import { HaxUiAdminTokens } from "@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js";
+import { HaxUiAdminControls } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
 import { adminPrompt } from "@haxtheweb/haxcms-elements/lib/core/admin/haxcms-admin-confirm.js";
 import { askImportUrl, isImportUrl } from "./app-hax-import-url-dialog.js";
 import "./app-hax-use-case.js";
@@ -48,6 +49,10 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
       themeName: "Theme name",
       clearFiltersHelp: "Clear all active filters and search terms",
       returnTo: "Continue building...",
+      siteView: "Which sites to show",
+      activeSites: "Active",
+      archivedSites: "Archived",
+      archivedSitesFailed: "Unable to load archived sites",
       previouslyCreatedSites: "Previously created sites",
       createNewSite: "Create New Site",
       browseAllStartingPoints: "All ways to start",
@@ -198,6 +203,8 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
     this.loading = false;
     this.selectedCardIndex = null;
     this.returningSites = [];
+    this.siteView = "active";
+    this.archivedSites = [];
     this.allFilters = new Set();
     this.dark = false;
     this.isMobile = false;
@@ -323,6 +330,9 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
       loading: { type: Boolean },
       selectedCardIndex: { type: Number },
       returningSites: { type: Array },
+      /** "active" or "archived": which sites Continue building... shows */
+      siteView: { type: String, attribute: false },
+      archivedSites: { type: Array, attribute: false },
       allFilters: { attribute: false },
       dark: { type: Boolean, reflect: true },
       isMobile: { type: Boolean, attribute: false },
@@ -337,7 +347,19 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
   static get styles() {
     return [
       ...HaxUiAdminTokens,
+      ...HaxUiAdminControls,
       css`
+        /* Continue building... heading with the Active / Archived switch */
+        .returnTo-head {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: var(--hax-ui-gap-lg);
+        }
+        .returnTo-head h2 {
+          margin-bottom: 0;
+        }
         :root {
           --page-column-width: 800px;
         }
@@ -1506,7 +1528,37 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
             class="returnTo"
             aria-labelledby="return-to-heading"
           >
-            <h2 id="return-to-heading">${this.t.returnTo}</h2>
+            <div class="returnTo-head">
+              <h2 id="return-to-heading">${this.t.returnTo}</h2>
+              <div
+                class="hax-ui-seg"
+                role="group"
+                aria-label="${this.t.siteView}"
+              >
+                <button
+                  type="button"
+                  aria-pressed="${this.siteView !== "archived" ? "true" : "false"}"
+                  @click=${() => this.setSiteView("active")}
+                >
+                  <simple-icon-lite
+                    icon="icons:dashboard"
+                    aria-hidden="true"
+                  ></simple-icon-lite
+                  >${this.t.activeSites}
+                </button>
+                <button
+                  type="button"
+                  aria-pressed="${this.siteView === "archived" ? "true" : "false"}"
+                  @click=${() => this.setSiteView("archived")}
+                >
+                  <simple-icon-lite
+                    icon="icons:archive"
+                    aria-hidden="true"
+                  ></simple-icon-lite
+                  >${this.t.archivedSites}
+                </button>
+              </div>
+            </div>
             <div class="decorative-line"></div>
             <div
               role="region"
@@ -1514,7 +1566,12 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
               aria-live="polite"
             >
               <app-hax-search-results
-                .displayItems=${this.filteredSites}
+                .displayItems=${
+                  this.siteView === "archived"
+                    ? this._archivedForDisplay()
+                    : this.filteredSites
+                }
+                ?archived="${this.siteView === "archived"}"
                 .searchTerm=${this.searchTerm}
                 .sortOption=${this.sortOption}
                 ?dark="${this.dark}"
@@ -2156,6 +2213,59 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
 
     this._boundOutsideSortClick = this._handleOutsideSortClick.bind(this);
     document.addEventListener("click", this._boundOutsideSortClick);
+    // a restored site leaves the archive and joins the live sites
+    this.addEventListener(
+      "app-hax-site-restored",
+      () => {
+        this.loadArchivedSites();
+      },
+      { signal: this.windowControllers.signal },
+    );
+  }
+
+  /** show the live sites or the archived ones */
+  setSiteView(view) {
+    this.siteView = view === "archived" ? "archived" : "active";
+    if (this.siteView === "archived") {
+      this.loadArchivedSites();
+    }
+  }
+
+  async loadArchivedSites() {
+    const api = store.AppHaxAPI;
+    if (!api || typeof api.makeCall !== "function") {
+      return;
+    }
+    let response = null;
+    try {
+      response = await api.makeCall("getArchivedSites", { _t: Date.now() });
+    } catch {
+      response = null;
+    }
+    const items =
+      response && response.data && Array.isArray(response.data.items)
+        ? response.data.items
+        : null;
+    if (!items) {
+      store.toast(this.t.archivedSitesFailed, 3000, { hat: "random" });
+      return;
+    }
+    this.archivedSites = items;
+  }
+
+  /** archived sites matching the search, by title or description */
+  _archivedForDisplay() {
+    const query = String(this.searchTerm || "").toLowerCase();
+    return (this.archivedSites || []).filter(
+      (item) =>
+        !query ||
+        String(item.title || "")
+          .toLowerCase()
+          .includes(query) ||
+        String(item.description || "")
+          .toLowerCase()
+          .includes(query),
+    );
   }
 
   disconnectedCallback() {

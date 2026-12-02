@@ -395,6 +395,42 @@ describe("AppHaxUseCaseFilter pure logic", () => {
     });
   });
 
+  describe("archived sites (haxtheweb/issues#3455)", () => {
+    it("loads archived sites when switched to Archived and filters them by the search", async () => {
+      const el = createFilter();
+      const calls = [];
+      const prevApi = store.AppHaxAPI;
+      store.AppHaxAPI = {
+        makeCall: async (call) => {
+          calls.push(call);
+          return {
+            status: 200,
+            data: {
+              items: [
+                { id: "a", title: "Old course", description: "fall" },
+                { id: "b", title: "Blog", description: "notes" },
+              ],
+            },
+          };
+        },
+      };
+      try {
+        expect(el.siteView).to.equal("active");
+        el.setSiteView("archived");
+        expect(el.siteView).to.equal("archived");
+        await el.loadArchivedSites();
+        expect(calls).to.include("getArchivedSites");
+        expect(el.archivedSites.length).to.equal(2);
+        el.searchTerm = "course";
+        expect(el._archivedForDisplay().map((i) => i.id)).to.deep.equal(["a"]);
+        el.setSiteView("active");
+        expect(el.siteView).to.equal("active");
+      } finally {
+        store.AppHaxAPI = prevApi;
+      }
+    });
+  });
+
   describe("quickKits (haxtheweb/issues#3455)", () => {
     it("leads with Club Website, Online Course and Blog, then the rest", () => {
       const el = createFilter();
