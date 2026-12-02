@@ -2,7 +2,7 @@
  * Copyright 2026 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
  */
-import { LitElement, html, css, svg } from "lit";
+import { LitElement, html, css } from "lit";
 import { keyed } from "lit/directives/keyed.js";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
@@ -25,20 +25,27 @@ import {
   HAX_TRAVELER_ERAS,
 } from "@haxtheweb/hax-network-bar/lib/hax-future-traveler.js";
 import { store } from "./AppHaxStore.js";
+import { UserScaffoldInstance } from "@haxtheweb/user-scaffold/user-scaffold.js";
 import { SuperDaemonInstance } from "@haxtheweb/super-daemon/super-daemon.js";
 
-/** where the tour remembers it was finished or skipped, per person */
-export const GETTING_STARTED_KEY = "app-hax-getting-started";
-
 /**
- * The storage key for one person: the tour is shown once to everyone who
- * has not seen it, new or returning, and each person on a shared browser
- * gets their own.
- * @param {string} userName
- * @returns {string}
+ * Where the tour remembers it was finished or skipped: a preference in the
+ * user-scaffold profile, with the browser's other HAX settings, so seeing
+ * or clearing every setting covers it. One entry per person, so each person
+ * on a shared browser gets the tour once: { [userName]: "done" | "skipped" }
  */
-export function gettingStartedKey(userName) {
-  return `${GETTING_STARTED_KEY}:${userName || ""}`;
+export const GETTING_STARTED_PREFERENCE = "gettingStarted";
+
+function gettingStartedRecord() {
+  try {
+    const seen = UserScaffoldInstance.readPreference(
+      GETTING_STARTED_PREFERENCE,
+      {},
+    );
+    return seen && typeof seen === "object" ? seen : {};
+  } catch {
+    return {};
+  }
 }
 
 /**
@@ -48,10 +55,25 @@ export function gettingStartedKey(userName) {
  * @returns {boolean}
  */
 export function hasSeenGettingStarted(userName) {
+  return !!gettingStartedRecord()[userName || ""];
+}
+
+/**
+ * Remember that this person finished or skipped the tour, or forget it
+ * @param {string} userName
+ * @param {string} how "done", "skipped", or "" to forget
+ */
+export function markGettingStarted(userName, how) {
+  const seen = { ...gettingStartedRecord() };
+  if (how) {
+    seen[userName || ""] = how;
+  } else {
+    delete seen[userName || ""];
+  }
   try {
-    return !!globalThis.localStorage.getItem(gettingStartedKey(userName));
+    UserScaffoldInstance.writePreference(GETTING_STARTED_PREFERENCE, seen);
   } catch {
-    return false;
+    // storage can be off; the tour then just opens again next time
   }
 }
 
@@ -105,6 +127,9 @@ export class AppHaxGettingStarted extends I18NMixin(DDDSuper(LitElement)) {
     this.goggled = false;
     this.small = false;
     this._play = 0;
+    // from the traveler's hand to the person's head, measured once drawn
+    this._handoff = { dx: -220, dy: 0 };
+    this._era = "now";
     this.t = {
       ...(this.t || {}),
       gettingStarted: "Getting started",
@@ -121,7 +146,7 @@ export class AppHaxGettingStarted extends I18NMixin(DDDSuper(LitElement)) {
       welcomeBody:
         "Welcome to HAX, {name}! This is where you build, remix and share websites without needing to know how the web works. Grab your goggles: here are five quick things to get you going.",
       welcomeScene:
-        "The Future Traveler hands a pair of goggles to your character. Once they are on, the lenses show the World of Tomorrow.",
+        "The Future Traveler hands your character his headset and it goes on like his own. Once it is on, the lenses show the World of Tomorrow.",
       welcomeBubble: "Try these on!",
       customizeCharacter: "Customize my character",
       kitsTitle: "Start with a Kit",
@@ -149,7 +174,7 @@ export class AppHaxGettingStarted extends I18NMixin(DDDSuper(LitElement)) {
       gogglesKeys: "Press {keys} to open it from anywhere.",
       gogglesVoice: 'Got a mic? Just say "Ok Future".',
       gogglesScene:
-        "The Future Traveler's goggles light up and commands float out of the lenses, while your character wears a pair too.",
+        "The Future Traveler's goggles light up and commands float out of the lenses, while your character wears the headset too.",
       tryIt: "Try it now",
       crewTitle: "Join the crew",
       crewBody:
@@ -220,6 +245,15 @@ export class AppHaxGettingStarted extends I18NMixin(DDDSuper(LitElement)) {
   openTour(step = 0, quiet = false) {
     this.step = Math.max(0, Math.min(STEPS.length - 1, Number(step) || 0));
     this.goggled = false;
+    // the headset is drawn in the era the person last left the Future
+    // Traveler in, as site creation does
+    try {
+      // HAX_TRAVELER_ERA_KEY in haxcms-elements' hax-future-traveler-mark
+      this._era =
+        globalThis.localStorage.getItem("hax-future-traveler-era") || "now";
+    } catch {
+      this._era = "now";
+    }
     this._avatarCode = loadAvatarCode(this._name, {
       avatarCode: store.user ? store.user.avatarCode : "",
     });
@@ -240,11 +274,7 @@ export class AppHaxGettingStarted extends I18NMixin(DDDSuper(LitElement)) {
    */
   closeTour(how = "") {
     if (how) {
-      try {
-        globalThis.localStorage.setItem(gettingStartedKey(this._name), how);
-      } catch {
-        // storage can be off; the tour then just opens again next time
-      }
+      markGettingStarted(this._name, how);
     }
     this.open = false;
   }
@@ -693,23 +723,50 @@ export class AppHaxGettingStarted extends I18NMixin(DDDSuper(LitElement)) {
         :host([small]) .welcome .bubble.gone {
           display: none;
         }
-        .fly {
-          left: calc(14% + 70px);
-          bottom: 120px;
-          width: 54px;
-          height: 30px;
+        /* the person, drawn 4:5 like site creation, and the Future
+           Traveler's headset on their head (sized and placed from the
+           character's height the way site creation places it) */
+        .wearer {
+          width: var(--w);
+          height: var(--h);
+        }
+        .wearer rpg-character {
+          position: absolute;
+          left: 0;
+          bottom: 0;
+        }
+        .headset {
+          position: absolute;
           z-index: 3;
-          offset-path: path("M0 0 C 70 -90, 190 -90, 245 -6");
-          offset-rotate: 0deg;
-          animation: gs-fly 1100ms cubic-bezier(0.45, 0, 0.25, 1) 1100ms both;
+          width: calc(var(--h) * 128 / 150);
+          left: calc(50% - var(--h) * 65.5 / 150);
+          top: calc(var(--h) * -32 / 150);
+          pointer-events: none;
         }
-        :host([small]) .fly {
-          left: calc(14% + 44px);
-          bottom: 92px;
-          offset-path: path("M0 0 C 40 -70, 120 -70, 150 -6");
+        .headset svg {
+          display: block;
+          width: 100%;
+          height: auto;
+          overflow: visible;
         }
-        .fly.done {
+        /* the handheld era is drawn on its screen; on a head he goes
+           without it */
+        .headset svg[data-era="handheld"] g > rect[width="24"] {
           display: none;
+        }
+        /* handed over: it shows up in the traveler's hand, arcs across,
+           comes down onto the head like a headset going on, and the eyes
+           light up because they can see the future now */
+        .headset.handoff {
+          animation: gs-handoff 2000ms cubic-bezier(0.3, 0.7, 0.3, 1) 1100ms
+            both;
+        }
+        .headset.landed .ft-eyes {
+          animation: gs-see 500ms ease-out both;
+        }
+        .headset.on .ft-eyes {
+          filter: brightness(1.45)
+            drop-shadow(0 0 1px var(--ddd-theme-default-white));
         }
         .spark {
           z-index: 3;
@@ -728,17 +785,19 @@ export class AppHaxGettingStarted extends I18NMixin(DDDSuper(LitElement)) {
           );
           animation: gs-spark 700ms ease-out var(--d, 0ms) both;
         }
+        /* what the lenses show, beside the head so the headset stays in
+           view */
         .lensview {
           z-index: 2;
-          right: calc(16% + 70px);
-          top: 18px;
+          right: calc(16% + 132px);
+          top: 14px;
           width: 168px;
           height: 86px;
           animation: gs-pop 600ms var(--bounce) 250ms both;
         }
         :host([small]) .lensview {
-          right: calc(16% + 34px);
-          top: 12px;
+          right: calc(16% + 72px);
+          top: 0;
           transform: scale(0.8);
           transform-origin: top right;
         }
@@ -751,23 +810,23 @@ export class AppHaxGettingStarted extends I18NMixin(DDDSuper(LitElement)) {
         .thought.t1 {
           width: 10px;
           height: 10px;
-          right: calc(16% + 60px);
-          top: 112px;
+          right: calc(16% + 108px);
+          top: 108px;
         }
         .thought.t2 {
           width: 15px;
           height: 15px;
-          right: calc(16% + 76px);
-          top: 96px;
+          right: calc(16% + 122px);
+          top: 92px;
           animation-delay: 120ms;
         }
         :host([small]) .thought.t1 {
-          right: calc(16% + 36px);
-          top: 84px;
+          right: calc(16% + 80px);
+          top: 80px;
         }
         :host([small]) .thought.t2 {
-          right: calc(16% + 48px);
-          top: 72px;
+          right: calc(16% + 90px);
+          top: 68px;
         }
         .lensview .band {
           position: absolute;
@@ -1224,19 +1283,37 @@ export class AppHaxGettingStarted extends I18NMixin(DDDSuper(LitElement)) {
             rotate: 3deg;
           }
         }
-        @keyframes gs-fly {
+        @keyframes gs-handoff {
           0% {
-            offset-distance: 0%;
-            rotate: 0deg;
             opacity: 0;
+            transform: translate(var(--dx), var(--dy)) scale(0.5);
           }
-          10% {
+          12% {
             opacity: 1;
+            transform: translate(var(--dx), var(--dy)) scale(0.5);
+          }
+          55% {
+            transform: translate(
+                calc(var(--dx) * 0.4),
+                calc(var(--dy) * 0.4 - 90px)
+              )
+              scale(0.8) rotate(-8deg);
+          }
+          80% {
+            transform: translate(0, -56px) scale(1) rotate(0deg);
           }
           100% {
-            offset-distance: 100%;
-            rotate: 360deg;
             opacity: 1;
+            transform: translate(0, 0) scale(1);
+          }
+        }
+        @keyframes gs-see {
+          from {
+            filter: brightness(0.6);
+          }
+          to {
+            filter: brightness(1.45)
+              drop-shadow(0 0 1px var(--ddd-theme-default-white));
           }
         }
         @keyframes gs-spark {
@@ -1382,8 +1459,7 @@ export class AppHaxGettingStarted extends I18NMixin(DDDSuper(LitElement)) {
             animation-iteration-count: 1 !important;
           }
           .confetti,
-          .spark,
-          .fly {
+          .spark {
             display: none;
           }
         }
@@ -1407,22 +1483,36 @@ export class AppHaxGettingStarted extends I18NMixin(DDDSuper(LitElement)) {
       pose="${extra.pose || ""}"
       expression="${extra.expression || "happy"}"
       height="${h}"
-      width="${h}"
+      width="${extra.width || h}"
       style="${extra.style || ""}"
       aria-hidden="true"
     ></rpg-character>`;
   }
 
-  _goggleSvg() {
-    return html`<svg viewBox="0 0 54 30" aria-hidden="true">
-      ${svg`<rect x="0" y="11" width="54" height="8" rx="4" fill="#154c21"></rect>
-      <circle cx="15" cy="15" r="13" fill="#154c21"></circle>
-      <circle cx="39" cy="15" r="13" fill="#154c21"></circle>
-      <circle cx="15" cy="15" r="8.5" fill="#00ffff"></circle>
-      <circle cx="39" cy="15" r="8.5" fill="#00ffff"></circle>
-      <circle cx="12" cy="12" r="2.5" fill="#ffffff"></circle>
-      <circle cx="36" cy="12" r="2.5" fill="#ffffff"></circle>`}
-    </svg>`;
+  /**
+   * The person's character wearing the Future Traveler's headset, the same
+   * mark site creation lowers onto them: the character is drawn 4:5 like
+   * there, so the headset sits on the head the same way.
+   * @param {string} cls classes for the wearer (placement, motion)
+   * @param {number} h the character's height
+   * @param {Object} extra passed to the character
+   * @param {string} headset "handoff" (handed over, then put on), "on" or ""
+   */
+  _wearer(cls, h, extra = {}, headset = "on") {
+    const w = Math.round(h * 0.8);
+    return html`<span class="wearer ${cls}" style="--h:${h}px;--w:${w}px">
+      ${this._you("", h, { ...extra, hat: "none", width: w })}
+      ${
+        headset
+          ? html`<span
+              class="headset ${headset}"
+              style="--dx:${this._handoff.dx}px;--dy:${this._handoff.dy}px"
+              @animationend="${this._gogglesLanded}"
+              >${futureTraveler(this._era)}</span
+            >`
+          : ""
+      }
+    </span>`;
   }
 
   _sceneWelcome() {
@@ -1456,16 +1546,15 @@ export class AppHaxGettingStarted extends I18NMixin(DDDSuper(LitElement)) {
       <span class="bubble ${this.goggled ? "gone" : ""}"
         >${this.t.welcomeBubble}</span
       >
-      <span
-        class="fly ${this.goggled ? "done" : ""}"
-        @animationend="${this._gogglesLanded}"
-        >${this._goggleSvg()}</span
-      >
-      ${this._you(`you ${this.goggled ? "on" : ""}`, h, {
-        hat: this.goggled ? "goggles" : "none",
-        expression: this.goggled ? "happy" : "surprised",
-        pose: this.goggled ? "cheer" : "",
-      })}
+      ${this._wearer(
+        `you ${this.goggled ? "on" : ""}`,
+        h,
+        {
+          expression: this.goggled ? "happy" : "surprised",
+          pose: this.goggled ? "cheer" : "",
+        },
+        this.goggled ? "on landed" : "handoff",
+      )}
       ${
         this.goggled
           ? html`<span class="thought t1"></span><span class="thought t2"></span
@@ -1493,8 +1582,37 @@ export class AppHaxGettingStarted extends I18NMixin(DDDSuper(LitElement)) {
     </div>`;
   }
 
+  /**
+   * The headset starts in the Future Traveler's hand: measure from his hand
+   * to where it ends on the person's head (layout boxes, so the walk-in and
+   * hop motion don't skew it)
+   */
+  _measureHandoff() {
+    const scene = this.shadowRoot && this.shadowRoot.querySelector(".welcome");
+    if (!scene) {
+      return;
+    }
+    const traveler = scene.querySelector(".traveler");
+    const wearer = scene.querySelector(".wearer");
+    const headset = wearer && wearer.querySelector(".headset");
+    if (!traveler || !headset || !traveler.offsetWidth) {
+      return;
+    }
+    const handX = traveler.offsetLeft + traveler.offsetWidth * 0.78;
+    const handY = traveler.offsetTop + traveler.offsetHeight * 0.5;
+    const toX =
+      wearer.offsetLeft + headset.offsetLeft + headset.offsetWidth / 2;
+    const toY = wearer.offsetTop + headset.offsetTop + headset.offsetHeight / 2;
+    const dx = Math.round(handX - toX);
+    const dy = Math.round(handY - toY);
+    if (dx !== this._handoff.dx || dy !== this._handoff.dy) {
+      this._handoff = { dx: dx, dy: dy };
+      this.requestUpdate();
+    }
+  }
+
   _gogglesLanded(e) {
-    if (e.animationName === "gs-fly") {
+    if (e.animationName === "gs-handoff") {
       this.goggled = true;
       this._sound("coin");
     }
@@ -1655,7 +1773,7 @@ export class AppHaxGettingStarted extends I18NMixin(DDDSuper(LitElement)) {
           ? html`<span class="voice bubble">${this.t.okFuture}</span>`
           : ""
       }
-      ${this.small ? "" : this._you("scientist", h, { hat: "goggles" })}
+      ${this.small ? "" : this._wearer("scientist", h)}
     </div>`;
   }
 
@@ -2019,6 +2137,9 @@ export class AppHaxGettingStarted extends I18NMixin(DDDSuper(LitElement)) {
     // the named web-dialog is the dialog; its inner surface is not a second one
     if (this.open) {
       presentWebDialogSurface(this.shadowRoot.querySelector("web-dialog"));
+    }
+    if (this.open && STEPS[this.step] === "welcome" && !this.goggled) {
+      globalThis.requestAnimationFrame(() => this._measureHandoff());
     }
     if (changed.has("small")) {
       if (this.small) {

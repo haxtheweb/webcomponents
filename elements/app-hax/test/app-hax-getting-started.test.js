@@ -1,9 +1,11 @@
 import { fixture, expect, html, waitUntil } from "@open-wc/testing";
 import { store } from "../lib/v2/AppHaxStore.js";
 import {
-  gettingStartedKey,
+  GETTING_STARTED_PREFERENCE,
   hasSeenGettingStarted,
+  markGettingStarted,
 } from "../lib/v2/app-hax-getting-started.js";
+import { UserScaffoldInstance } from "@haxtheweb/user-scaffold/user-scaffold.js";
 
 const NAME = "tour-tester";
 
@@ -21,7 +23,7 @@ describe("app-hax-getting-started", () => {
   beforeEach(async () => {
     previousUser = store.user;
     store.user = { name: NAME, avatarCode: "" };
-    globalThis.localStorage.removeItem(gettingStartedKey(NAME));
+    markGettingStarted(NAME, "");
     el = await fixture(
       html`<app-hax-getting-started></app-hax-getting-started>`,
     );
@@ -31,18 +33,30 @@ describe("app-hax-getting-started", () => {
     if (el.open) {
       el.closeTour();
     }
-    globalThis.localStorage.removeItem(gettingStartedKey(NAME));
+    markGettingStarted(NAME, "");
     store.user = previousUser;
   });
 
-  it("remembers per person whether the tour was seen", () => {
-    expect(gettingStartedKey(NAME)).to.equal(
-      "app-hax-getting-started:tour-tester",
-    );
+  it("remembers per person, in the user-scaffold profile, whether the tour was seen", () => {
     expect(hasSeenGettingStarted(NAME)).to.equal(false);
-    globalThis.localStorage.setItem(gettingStartedKey(NAME), "done");
+    markGettingStarted(NAME, "done");
     expect(hasSeenGettingStarted(NAME)).to.equal(true);
     expect(hasSeenGettingStarted("someone-else")).to.equal(false);
+    // kept with the browser's other HAX settings, not a key of its own
+    expect(
+      UserScaffoldInstance.readPreference(GETTING_STARTED_PREFERENCE, {})[NAME],
+    ).to.equal("done");
+    expect(
+      Object.keys(globalThis.localStorage).filter(
+        (k) => k.indexOf("app-hax-getting-started") === 0,
+      ),
+    ).to.deep.equal([]);
+  });
+
+  it("shows again after every setting on this browser is cleared", async () => {
+    markGettingStarted(NAME, "done");
+    await UserScaffoldInstance.clearAll();
+    expect(hasSeenGettingStarted(NAME)).to.equal(false);
   });
 
   it("renders nothing until opened", () => {
@@ -74,6 +88,27 @@ describe("app-hax-getting-started", () => {
     }
   });
 
+  it("hands over the Future Traveler's headset and puts it on the person", async () => {
+    el.openTour(0, true);
+    await el.updateComplete;
+    const wearer = scene(el).querySelector(".wearer");
+    // the person's own character, under the full Future Traveler mark
+    expect(wearer.querySelector(`rpg-character[seed="${NAME}"]`)).to.exist;
+    expect(you(el).getAttribute("hat")).to.equal("none");
+    const headset = wearer.querySelector(".headset.handoff");
+    expect(headset.querySelector("svg.future-traveler")).to.exist;
+    // it starts in the traveler's hand, to the left of the person
+    await waitUntil(() => el._handoff.dx !== -220);
+    expect(el._handoff.dx < 0).to.equal(true);
+    // once it lands it stays on, eyes lit
+    headset.dispatchEvent(
+      new AnimationEvent("animationend", { animationName: "gs-handoff" }),
+    );
+    await el.updateComplete;
+    expect(el.goggled).to.equal(true);
+    expect(scene(el).querySelector(".wearer .headset.on")).to.exist;
+  });
+
   it("steps with Next, Back and the step dots, and says where you are", async () => {
     el.openTour(0, true);
     await el.updateComplete;
@@ -98,15 +133,15 @@ describe("app-hax-getting-started", () => {
     await el.updateComplete;
     expect(el.open).to.equal(false);
     expect(hasSeenGettingStarted(NAME)).to.equal(true);
-    globalThis.localStorage.removeItem(gettingStartedKey(NAME));
+    markGettingStarted(NAME, "");
     el.openTour(4, true);
     await el.updateComplete;
     expect(primary(el).textContent.trim()).to.equal("Let's go!");
     primary(el).click();
     await el.updateComplete;
-    expect(globalThis.localStorage.getItem(gettingStartedKey(NAME))).to.equal(
-      "done",
-    );
+    expect(
+      UserScaffoldInstance.readPreference(GETTING_STARTED_PREFERENCE, {})[NAME],
+    ).to.equal("done");
   });
 
   it("closing for an action does not mark it seen", async () => {
