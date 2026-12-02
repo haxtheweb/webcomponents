@@ -35,9 +35,6 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
       import: "Import",
       importContentFromExistingSource: "Import content from an existing source",
       importContent: "Import content",
-      blankKit: "Blank Kit",
-      blankKitDescription:
-        "A theme and one blank Home page. Pick the theme next.",
       quickCreateOptions: "Quick create options",
       filterAndSearchSiteTemplates: "Filter and search Kits",
       search: "Search",
@@ -50,7 +47,7 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
       leastRecentlyUpdated: "Least recently updated",
       themeName: "Theme name",
       clearFiltersHelp: "Clear all active filters and search terms",
-      returnTo: "Return to...",
+      returnTo: "Continue building...",
       previouslyCreatedSites: "Previously created sites",
       createNewSite: "Create New Site",
       browseAllStartingPoints: "All ways to start",
@@ -62,9 +59,6 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
       usedOnYourSites: "Used on your sites",
       templateBasedStarters: "Kits",
       noTemplatesMatchFilters: "No Kits match your current filters.",
-      fromScratchUsingTheme: "Blank Kit: pick a theme",
-      themeBasedStarters: "Blank Kits by theme",
-      noThemesMatchFilters: "No themes match your current filters.",
       fromExistingSource: "From Existing Source",
       importOptions: "Import options",
       noImportOptionsMatchFilters:
@@ -1214,9 +1208,6 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
             if (template.dataType === "skeleton") {
               this.scrollToGroup("from-template-heading", "skeleton");
             }
-            if (template.dataType === "blank") {
-              this.scrollToGroup("from-scratch-heading", "blank");
-            }
             if (template.dataType === "import") {
               this.scrollToGroup("from-existing-heading", "import");
             }
@@ -1324,11 +1315,27 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
     }
   }
 
+  /**
+   * The Kits on the Create New Site row: the workbench leads with Kits
+   * (haxtheweb/issues#3455), these three first, then the next by priority
+   * @param {Array} skeletons skeleton items, in priority order
+   * @returns {Array} at most three
+   */
+  quickKits(skeletons) {
+    const list = Array.isArray(skeletons) ? skeletons : [];
+    const featured = ["club-website", "online-course", "blog"];
+    return featured
+      .map((name) => list.find((i) => i && i.machineName === name))
+      .filter((i) => i)
+      .concat(list.filter((i) => i && !featured.includes(i.machineName)))
+      .slice(0, 3);
+  }
+
   render() {
     const skeletons = Array.isArray(this.items)
       ? this.items.filter((i) => i && i.dataType === "skeleton")
       : [];
-    const quickSkeletons = skeletons.slice(0, 3);
+    const quickSkeletons = this.quickKits(skeletons);
 
     return html`
       <div class="contentSection">
@@ -1339,17 +1346,6 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
             role="list"
             aria-label="${this.t.quickCreateOptions}"
           >
-            <div role="listitem">
-              <app-hax-use-case
-                .source=${""}
-                .title=${this.t.blankKit}
-                .description=${this.t.blankKitDescription}
-                .iconImage=${[{ icon: "hax:bricks", tooltip: this.t.blankKit }]}
-                ?dark="${this.dark}"
-                @click=${() => this.openDesignBrowser("blank")}
-              ></app-hax-use-case>
-            </div>
-
             ${quickSkeletons.map(
               (item) => html`
                 <div role="listitem">
@@ -1548,14 +1544,10 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
               this.filteredItems.length > 0
                 ? (() => {
                     const skeletonEntries = [];
-                    const blankEntries = [];
                     const importEntries = [];
                     this.filteredItems.forEach((item, index) => {
                       if (item && item.dataType === "skeleton") {
                         skeletonEntries.push({ item, index });
-                      }
-                      if (item && item.dataType === "blank") {
-                        blankEntries.push({ item, index });
                       }
                       if (item && item.dataType === "import") {
                         importEntries.push({ item, index });
@@ -1660,38 +1652,6 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
                                 aria-live="polite"
                               >
                                 ${this.t.noTemplatesMatchFilters}
-                              </p>`
-                        }
-                      </div>
-
-                      <div
-                        class="template-group"
-                        role="region"
-                        aria-labelledby="from-scratch-heading"
-                        aria-live="polite"
-                      >
-                        <h3
-                          id="from-scratch-heading"
-                          class="template-group-heading"
-                        >
-                          ${this.t.fromScratchUsingTheme}
-                        </h3>
-                        ${
-                          blankEntries.length > 0
-                            ? html`<div
-                                class="template-results"
-                                role="list"
-                                aria-label="${this.t.themeBasedStarters}"
-                                aria-describedby="template-count"
-                              >
-                                ${shelf(blankEntries, "blank")}
-                              </div>`
-                            : html`<p
-                                role="status"
-                                class="no-results"
-                                aria-live="polite"
-                              >
-                                ${this.t.noThemesMatchFilters}
                               </p>`
                         }
                       </div>

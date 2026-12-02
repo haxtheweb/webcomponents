@@ -11,6 +11,10 @@ import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { HaxUiAdminTokens } from "@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js";
 import { SITE_ADMIN_TITLEBAR_STYLES } from "@haxtheweb/haxcms-elements/lib/core/admin/site-admin-sections.js";
 import { HaxUiAdminIcons } from "@haxtheweb/d-d-d/lib/HaxUiAdminIcons.js";
+import {
+  DDDIndicatorStyles,
+  renderDDDIndicator,
+} from "@haxtheweb/d-d-d/lib/DDDIndicator.js";
 import "@haxtheweb/simple-toolbar/lib/simple-toolbar-button.js";
 import "@haxtheweb/simple-fields/lib/simple-context-menu.js";
 import { toJS } from "mobx";
@@ -66,6 +70,12 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
       saveTemplateNotConfigured: "Save Kit endpoint is not configured.",
       savedToTemplates: "{siteName} saved to Kits!",
       unableToSaveTemplate: "Unable to save site as a Kit.",
+      siteStatus: "Site status",
+      pageCheckFix: "{count} to fix",
+      pageCheckReview: "{count} to review",
+      pageCheckClear: "Page check clear",
+      unpublishedChanges: "{count} unpublished",
+      published: "Published",
     };
     this.registerLocalization({
       context: this,
@@ -80,6 +90,7 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
     this.returnFocusTo = null;
     this.description = "";
     this.lastUpdatedTime = 0;
+    this.status = null;
     this.moreOptionsId = `moreOptions-${appHaxSiteBarInstanceCount}`;
     appHaxSiteBarInstanceCount += 1;
   }
@@ -101,6 +112,12 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
       image: { type: String },
       lastUpdatedTime: { type: Number, attribute: "last-updated-time" },
       moreOptionsId: { type: String },
+      /**
+       * what needs attention on this site, from listSites
+       * metadata.site.status (haxtheweb/issues#3455):
+       * { pageCheck: { state, fix, check }, publish: { changes } }
+       */
+      status: { type: Object, attribute: false },
     };
   }
 
@@ -598,7 +615,42 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
     return [
       super.styles,
       ...HaxUiAdminTokens,
+      ...DDDIndicatorStyles,
       css`
+        /* site status: an icon with the DDD indicator in its corner and the
+           state in words (haxtheweb/issues#3437), small enough that the
+           badge sits on the icon's corner instead of covering it */
+        .status {
+          display: flex;
+          flex-direction: column;
+          gap: var(--hax-ui-gap);
+          margin: var(--hax-ui-gap) 0 0;
+          padding: 0;
+          list-style: none;
+          font-size: var(--app-hax-site-date-font-size);
+          color: var(--hax-ui-text);
+          --ddd-indicator-ring: var(--hax-ui-surface);
+          --ddd-indicator-size: 12px;
+          --ddd-indicator-dot-size: 10px;
+        }
+        .status li {
+          display: flex;
+          align-items: center;
+          gap: var(--hax-ui-gap);
+          line-height: var(--ddd-lh-120, 1.2);
+        }
+        .status .ddd-indicator-anchor {
+          align-items: center;
+          justify-content: center;
+          flex: none;
+          width: 24px;
+          height: 24px;
+        }
+        .status simple-icon {
+          --simple-icon-color: var(--hax-ui-text-muted);
+          --simple-icon-width: 18px;
+          --simple-icon-height: 18px;
+        }
         /* a dashboard record card in the HAX UI admin layer: token surface,
            1px line, 8px corners, 14px title over a 12px muted date */
         :host {
@@ -881,9 +933,78 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
               </simple-context-menu>
             </div>
           </div>
+          ${this.renderStatus()}
         </div>
       </div>
     `;
+  }
+
+  /** page check (and, once a backend reports it, publish) state */
+  renderStatus() {
+    const s = this.status;
+    const check = s && s.pageCheck ? s.pageCheck : null;
+    const publish = s && s.publish ? s.publish : null;
+    if (!check && !publish) {
+      return "";
+    }
+    const count = (n) => String(Number(n) || 0);
+    let checkWords = this.t.pageCheckClear;
+    if (check && check.state === "fix") {
+      checkWords = this.t.pageCheckFix.replace("{count}", () =>
+        count(check.fix),
+      );
+    } else if (check && check.state === "check") {
+      checkWords = this.t.pageCheckReview.replace("{count}", () =>
+        count(check.check),
+      );
+    }
+    const changes = publish ? Number(publish.changes) || 0 : 0;
+    return html`<ul class="status" aria-label="${this.t.siteStatus}">
+      ${
+        check
+          ? html`<li>
+              <span class="ddd-indicator-anchor"
+                ><simple-icon
+                  icon="hax:admin-page"
+                  aria-hidden="true"
+                ></simple-icon
+                >${renderDDDIndicator({
+                  state: ["fix", "check"].includes(check.state)
+                    ? check.state
+                    : "clear",
+                })}</span
+              >${checkWords}
+            </li>`
+          : ""
+      }
+      ${
+        publish
+          ? html`<li>
+              <span class="ddd-indicator-anchor"
+                ><simple-icon
+                  icon="${changes > 0 ? "icons:cloud-upload" : "icons:cloud-done"}"
+                  aria-hidden="true"
+                ></simple-icon
+                >${
+                  changes > 0
+                    ? renderDDDIndicator({
+                        state: "count",
+                        tone: "info",
+                        count: changes,
+                      })
+                    : renderDDDIndicator({ state: "clear" })
+                }</span
+              >${
+                changes > 0
+                  ? this.t.unpublishedChanges.replace("{count}", () =>
+                      count(changes),
+                    )
+                  : this.t.published
+              }
+            </li>`
+          : ""
+      }
+    </ul>`;
   }
 
   // HAX specific callback

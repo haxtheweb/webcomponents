@@ -434,6 +434,7 @@ export class AppHaxSearchResults extends I18NMixin(SimpleColors) {
                         .siteUrl="${item.slug}"
                         .slug="${item.slug}"
                         .image="${this.getThemeImage(item)}"
+                        .status="${varGet(item, "metadata.site.status", null)}"
                         last-updated-time="${varGet(
                           item,
                           "metadata.site.updated",

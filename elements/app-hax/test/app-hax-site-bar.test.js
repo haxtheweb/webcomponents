@@ -487,3 +487,41 @@ describe("AppHaxSiteBars pure logic", () => {
     });
   });
 });
+
+describe("AppHaxSiteBars site status (haxtheweb/issues#3455)", () => {
+  it("renders nothing without a status", async () => {
+    const { fixture: fx, html: h } = await import("@open-wc/testing");
+    const el = await fx(h`<app-hax-site-bar></app-hax-site-bar>`);
+    expect(el.shadowRoot.querySelector(".status")).to.equal(null);
+  });
+  it("shows page check in words with a DDD indicator, and no publish line unless reported", async () => {
+    const { fixture: fx, html: h } = await import("@open-wc/testing");
+    const el = await fx(h`<app-hax-site-bar
+      .status=${{ pageCheck: { state: "fix", fix: 2, check: 1 } }}
+    ></app-hax-site-bar>`);
+    const rows = el.shadowRoot.querySelectorAll(".status li");
+    expect(rows.length).to.equal(1);
+    expect(rows[0].textContent).to.contain("2 to fix");
+    const badge = rows[0].querySelector(".ddd-indicator");
+    expect(badge).to.exist;
+    expect(badge.getAttribute("data-tone")).to.equal("error");
+    expect(badge.getAttribute("aria-hidden")).to.equal("true");
+  });
+  it("says review and clear states, and a reported publish state", async () => {
+    const { fixture: fx, html: h } = await import("@open-wc/testing");
+    const el = await fx(h`<app-hax-site-bar
+      .status=${{
+        pageCheck: { state: "check", fix: 0, check: 3 },
+        publish: { changes: 4 },
+      }}
+    ></app-hax-site-bar>`);
+    const rows = el.shadowRoot.querySelectorAll(".status li");
+    expect(rows[0].textContent).to.contain("3 to review");
+    expect(rows[1].textContent).to.contain("4 unpublished");
+    el.status = { pageCheck: { state: "clear" } };
+    await el.updateComplete;
+    expect(el.shadowRoot.querySelector(".status li").textContent).to.contain(
+      "Page check clear",
+    );
+  });
+});

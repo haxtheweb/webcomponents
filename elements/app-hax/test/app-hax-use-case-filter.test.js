@@ -395,6 +395,30 @@ describe("AppHaxUseCaseFilter pure logic", () => {
     });
   });
 
+  describe("quickKits (haxtheweb/issues#3455)", () => {
+    it("leads with Club Website, Online Course and Blog, then the rest", () => {
+      const el = createFilter();
+      const kit = (machineName) => ({ dataType: "skeleton", machineName });
+      expect(
+        el
+          .quickKits([
+            kit("studio-user-template"),
+            kit("blog"),
+            kit("portfolio"),
+            kit("online-course"),
+            kit("club-website"),
+          ])
+          .map((i) => i.machineName),
+      ).to.deep.equal(["club-website", "online-course", "blog"]);
+      expect(
+        el
+          .quickKits([kit("blog"), kit("portfolio"), kit("docs")])
+          .map((i) => i.machineName),
+      ).to.deep.equal(["blog", "portfolio", "docs"]);
+      expect(el.quickKits(null)).to.deep.equal([]);
+    });
+  });
+
   describe("applyFilters", () => {
     let el;
     beforeEach(() => {
@@ -1509,7 +1533,12 @@ describe("AppHaxUseCaseFilter template cards", () => {
     ];
     await el.updateComplete;
     const lists = el.shadowRoot.querySelectorAll(".template-results");
-    expect(lists.length).to.equal(2);
+    // Kits only: themes (blank Kits) are picked in the design browser, not
+    // on a dashboard shelf (haxtheweb/issues#3455)
+    expect(lists.length).to.equal(1);
+    expect(
+      el.shadowRoot.querySelector('app-hax-use-case[data-data-type="blank"]'),
+    ).to.equal(null);
     lists.forEach((list) => {
       // a grid needs rows and arrow-key movement; these are cards in a list
       expect(list.getAttribute("role")).to.equal("list");
