@@ -4,7 +4,8 @@
  */
 import { LitElement, html, css } from "lit";
 import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
-class CollectionsThemeBanner extends LitElement {
+import { HAXCMSInPlaceDrafts } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSInPlaceDrafts.js";
+class CollectionsThemeBanner extends HAXCMSInPlaceDrafts(LitElement) {
   static get properties() {
     return {
       image: { type: String },
@@ -166,7 +167,13 @@ class CollectionsThemeBanner extends LitElement {
         inset
         address="${this.imageAddress || ""}"
         .value="${this.image}"
-        ><div class="wrap" style="background-image:url('${this.image}')">
+        ><div
+          class="wrap"
+          style="background-image:url('${this.inPlaceDraft(
+            this.imageAddress,
+            this.image,
+          )}')"
+        >
           <div class="image-text">
             ${
               this.pagetitle
@@ -186,7 +193,7 @@ class CollectionsThemeBanner extends LitElement {
         <div class="logo">
           <haxcms-in-place address="site:logo" .value="${this.logo}"
             ><img
-              src="${this.logo}"
+              src="${this.inPlaceDraft("site:logo", this.logo)}"
               alt="${this.sitename}"
               decoding="async"
               fetchpriority="low"

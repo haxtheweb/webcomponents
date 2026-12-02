@@ -1250,6 +1250,8 @@ class PocketTheme extends HAXCMSLitElementTheme {
   renderHero(item, kind) {
     if (!item) return "";
     const img = this._image(item);
+    // a picked image is drawn before it is saved
+    const shown = this.inPlaceDraft(this._imageAddress(item), img);
     const parent = item.parent ? this._item(item.parent) : null;
     // the hero is the image; the title on it changes on its own
     return html`
@@ -1260,7 +1262,7 @@ class PocketTheme extends HAXCMSLitElementTheme {
         .value="${img || ""}"
         ><header
           class="hero ${kind}"
-          style="${img ? `background-image:url('${img}')` : ""}"
+          style="${shown ? `background-image:url('${shown}')` : ""}"
         >
           ${
             parent
@@ -1314,7 +1316,10 @@ class PocketTheme extends HAXCMSLitElementTheme {
                 .value="${img}"
                 ><div
                   class="art"
-                  style="background-image:url('${img}')"
+                  style="background-image:url('${this.inPlaceDraft(
+                    this._imageAddress(item),
+                    img,
+                  )}')"
                   role="presentation"
                 ></div
               ></haxcms-in-place>`

@@ -10,15 +10,24 @@ import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js"
 import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
 import { autorun, toJS } from "mobx";
 import { applyFromStore } from "@haxtheweb/haxcms-elements/lib/core/utils/storeApply.js";
+import { HAXCMSInPlaceDrafts } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSInPlaceDrafts.js";
 /**
  * `glossy-portfolio-header`
  *
  * @demo index.html
  * @element glossy-portfolio-header
  */
-export class GlossyPortfolioHeader extends DDDSuper(I18NMixin(LitElement)) {
+export class GlossyPortfolioHeader extends HAXCMSInPlaceDrafts(
+  DDDSuper(I18NMixin(LitElement)),
+) {
   static get tag() {
     return "glossy-portfolio-header";
+  }
+
+  /** the saved logo; a picked one is drawn before it is saved */
+  get _savedLogo() {
+    const m = store.manifest && store.manifest.metadata;
+    return m && m.site && m.site.logo ? m.site.logo : "";
   }
 
   constructor() {
@@ -319,17 +328,7 @@ export class GlossyPortfolioHeader extends DDDSuper(I18NMixin(LitElement)) {
         @mouseleave="${this.halfOpacity}"
       >
         <div class="logo-hamburger desktop">
-          <haxcms-in-place
-            address="site:logo"
-            .value="${
-              store.manifest &&
-              store.manifest.metadata &&
-              store.manifest.metadata.site &&
-              store.manifest.metadata.site.logo
-                ? store.manifest.metadata.site.logo
-                : ""
-            }"
-          >
+          <haxcms-in-place address="site:logo" .value="${this._savedLogo}">
             <a
               class="logo-link desktop"
               href="${this.homeLink}"
@@ -345,13 +344,7 @@ export class GlossyPortfolioHeader extends DDDSuper(I18NMixin(LitElement)) {
             >
               <img
                 class="logo desktop"
-                src="${
-                  store.manifest &&
-                  store.manifest.metadata &&
-                  store.manifest.metadata.site
-                    ? store.manifest.metadata.site.logo
-                    : ""
-                }"
+                src="${this.inPlaceDraft("site:logo", this._savedLogo)}"
                 @error=${this.handleImageError}
                 alt=""
               /> </a
@@ -379,17 +372,7 @@ export class GlossyPortfolioHeader extends DDDSuper(I18NMixin(LitElement)) {
       <!-- -----------MOBILE HEADER--------------- -->
       <div class="container mobile">
         <div class="logo-hamburger mobile">
-          <haxcms-in-place
-            address="site:logo"
-            .value="${
-              store.manifest &&
-              store.manifest.metadata &&
-              store.manifest.metadata.site &&
-              store.manifest.metadata.site.logo
-                ? store.manifest.metadata.site.logo
-                : ""
-            }"
-          >
+          <haxcms-in-place address="site:logo" .value="${this._savedLogo}">
             <a
               class="logo-link mobile"
               href="${this.homeLink}"
@@ -405,13 +388,7 @@ export class GlossyPortfolioHeader extends DDDSuper(I18NMixin(LitElement)) {
             >
               <img
                 class="logo mobile"
-                src="${
-                  store.manifest &&
-                  store.manifest.metadata &&
-                  store.manifest.metadata.site
-                    ? store.manifest.metadata.site.logo
-                    : ""
-                }"
+                src="${this.inPlaceDraft("site:logo", this._savedLogo)}"
                 @error=${this.handleImageError}
                 alt=""
               /> </a

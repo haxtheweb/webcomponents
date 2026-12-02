@@ -57,12 +57,6 @@ class JourneyTheme extends HAXCMSLitElementTheme {
   // set defaults or tie into the store
   constructor() {
     super();
-    this._inPlaceDrafts = {};
-    // an icon or banner being picked in place is drawn before it is saved
-    this.addEventListener("haxcms-in-place-draft", (e) =>
-      this._onInPlaceDraft(e),
-    );
-
     const storedPalette = UserScaffoldInstance
       ? UserScaffoldInstance.readMemory("HAXCMSSitePalette")
       : null;
@@ -225,9 +219,9 @@ class JourneyTheme extends HAXCMSLitElementTheme {
 
   /** the site icon lives in theme.variables (older sites: metadata.icon) */
   get _siteIcon() {
-    const drafts = this._inPlaceDrafts || {};
-    if (drafts["site:icon"]) {
-      return drafts["site:icon"];
+    const picked = this.inPlaceDraft("site:icon", "");
+    if (picked) {
+      return picked;
     }
     const m = this.manifest && this.manifest.metadata;
     if (m && m.theme && m.theme.variables && m.theme.variables.icon) {
@@ -237,25 +231,41 @@ class JourneyTheme extends HAXCMSLitElementTheme {
   }
 
   /**
-   * Values someone is picking in an in-place field (an icon, a banner),
-   * drawn before they are saved; keyed by address
+   * A child page's avatar on the home timeline: its own image, else the
+   * author's (each changed in place, a pick drawn before it is saved), else
+   * the first letter of its title rather than a broken image. The wrapper
+   * sits outside the link, so no button is in a link.
    */
-  _onInPlaceDraft(e) {
-    const d = e && e.detail ? e.detail : {};
-    const drafts = Object.assign({}, this._inPlaceDrafts || {});
-    if (d.value === null || typeof d.value === "undefined") {
-      delete drafts[d.address];
-    } else {
-      drafts[d.address] = d.value;
-    }
-    this._inPlaceDrafts = drafts;
-  }
-
-  _draft(address, saved) {
-    const drafts = this._inPlaceDrafts || {};
-    return Object.prototype.hasOwnProperty.call(drafts, address)
-      ? drafts[address]
-      : saved;
+  _childAvatar(child) {
+    const meta = child.metadata || {};
+    const author =
+      this.manifest && this.manifest.metadata && this.manifest.metadata.author
+        ? this.manifest.metadata.author
+        : {};
+    const address = meta.image ? `page:image:${child.id}` : "site:authorImage";
+    const saved = meta.image || author.image || "";
+    const src = this.inPlaceDraft(address, saved);
+    return html`<haxcms-in-place address="${address}" .value="${saved}"
+      ><a
+        id="v-${child.id}"
+        href="${child.slug}"
+        aria-label="${child.title}"
+        class="child-page-link"
+        >${
+          src
+            ? html`<img
+                src="${src}"
+                loading="lazy"
+                decoding="async"
+                fetchpriority="low"
+                alt="${meta.image ? child.title : author.name || ""}"
+              />`
+            : html`<span class="child-page-initial" aria-hidden="true"
+                >${(child.title || "").trim().charAt(0)}</span
+              >`
+        }</a
+      ></haxcms-in-place
+    >`;
   }
 
   /** logged in and not editing: values are changed where they are drawn */
@@ -278,27 +288,15 @@ class JourneyTheme extends HAXCMSLitElementTheme {
   }
 
   get _bannerImage() {
-    return this._draft("site:image", this._bannerSaved.image);
+    return this.inPlaceDraft("site:image", this._bannerSaved.image);
   }
 
   _renderBanner() {
     const banner = this._bannerSaved;
     const image = this._bannerImage;
-    if (!image) {
-      // no banner yet: someone who can set one gets a band to set it from
-      return this._editsInPlace
-        ? html`<div class="site-banner empty" part="banner">
-            <haxcms-in-place address="site:image" .value="${""}" .alt="${""}"
-              ><span class="banner-add"
-                ><simple-icon-lite icon="image:add-a-photo"></simple-icon-lite
-                ><span class="banner-add-text"
-                  ><strong>${this.t.addBanner}</strong
-                  ><span>${this.t.addBannerHint}</span></span
-                ></span
-              ></haxcms-in-place
-            >
-          </div>`
-        : ``;
+    // no banner and no one to set it: nothing
+    if (!image && !this._editsInPlace) {
+      return ``;
     }
     const img = html`<img
       src="${image}"
@@ -306,17 +304,26 @@ class JourneyTheme extends HAXCMSLitElementTheme {
       decoding="async"
       fetchpriority="high"
     />`;
-    // a linked banner is a link only for visitors; an editor points at it
-    // to change it
-    return html`<div class="site-banner" part="banner">
+    // one wrapper whether there is a banner or the band to add one, so a
+    // pick drawn in place of the band keeps its panel open. A linked banner
+    // is a link only for visitors; an editor points at it to change it
+    return html`<div class="site-banner ${image ? "" : "empty"}" part="banner">
       <haxcms-in-place
         address="site:image"
         .value="${banner.image}"
         .alt="${banner.alt}"
         >${
-          banner.link && !this._editsInPlace
-            ? html`<a href="${banner.link}">${img}</a>`
-            : img
+          !image
+            ? html`<span class="banner-add"
+                ><simple-icon-lite icon="image:add-a-photo"></simple-icon-lite
+                ><span class="banner-add-text"
+                  ><strong>${this.t.addBanner}</strong
+                  ><span>${this.t.addBannerHint}</span></span
+                ></span
+              >`
+            : banner.link && !this._editsInPlace
+              ? html`<a href="${banner.link}">${img}</a>`
+              : img
         }</haxcms-in-place
       >
     </div>`;
@@ -351,7 +358,6 @@ class JourneyTheme extends HAXCMSLitElementTheme {
     return {
       ...super.properties,
       _items: { type: Array },
-      _inPlaceDrafts: { type: Object, attribute: false },
       activeItem: { type: Object },
       ancestorItem: { type: Object },
       location: { type: Object },
@@ -912,14 +918,30 @@ class JourneyTheme extends HAXCMSLitElementTheme {
           display: block;
           margin: 0;
         }
-        .child-page-link img {
+        .child-page-link img,
+        .child-page-initial {
+          box-sizing: border-box;
           width: var(--ddd-spacing-20);
           height: var(--ddd-spacing-20);
           border: 4px solid var(--ddd-palette-2);
           transition: var(--haxcms-site-transition);
         }
+        /* no image anywhere: the page's first letter, never a broken image */
+        .child-page-initial {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-family: var(--ddd-font-navigation);
+          font-size: var(--ddd-font-size-l);
+          font-weight: var(--ddd-font-weight-bold);
+          text-transform: uppercase;
+          color: var(--journey-on-palette-2);
+          background-color: var(--ddd-palette-2);
+        }
         .child-page-link img:hover,
-        .child-page-link:focus-within img {
+        .child-page-link:focus-within img,
+        .child-page-link:hover .child-page-initial,
+        .child-page-link:focus-within .child-page-initial {
           border-radius: 50%;
           transform: scale(1.1);
         }
@@ -1215,7 +1237,7 @@ class JourneyTheme extends HAXCMSLitElementTheme {
       loading="lazy"
       decoding="async"
       fetchpriority="low"
-      src="${this._draft("site:authorImage", saved)}"
+      src="${this.inPlaceDraft("site:authorImage", saved)}"
       alt="${this.manifest.metadata.author.name}"
     />`;
     // the header portrait changes in place when the header is not a link
@@ -1397,13 +1419,13 @@ class JourneyTheme extends HAXCMSLitElementTheme {
                             id="v-${item.id}"
                             label="${item.title}"
                             class="article ${this._iconClass(
-                              this._draft(
+                              this.inPlaceDraft(
                                 `page:icon:${item.id}`,
                                 item.metadata.icon,
                               ),
                             )}"
                             icon="${
-                              this._draft(
+                              this.inPlaceDraft(
                                 `page:icon:${item.id}`,
                                 item.metadata.icon,
                               ) || "av:album"
@@ -1438,47 +1460,7 @@ class JourneyTheme extends HAXCMSLitElementTheme {
                                       position="bottom"
                                       >${child.title}</simple-tooltip
                                     >
-                                    <haxcms-in-place
-                                      address="${
-                                        child.metadata.image
-                                          ? `page:image:${child.id}`
-                                          : "site:authorImage"
-                                      }"
-                                      .value="${
-                                        child.metadata.image
-                                          ? child.metadata.image
-                                          : this.manifest.metadata.author.image
-                                      }"
-                                      ><a
-                                        id="v-${child.id}"
-                                        href="${child.slug}"
-                                        aria-label="${child.title}"
-                                        class="child-page-link"
-                                        >${
-                                          child.metadata.image
-                                            ? html`<img
-                                                src="${child.metadata.image}"
-                                                loading="lazy"
-                                                decoding="async"
-                                                fetchpriority="low"
-                                                alt="${child.title}"
-                                              />`
-                                            : html`<img
-                                                loading="lazy"
-                                                decoding="async"
-                                                fetchpriority="low"
-                                                src="${
-                                                  this.manifest.metadata.author
-                                                    .image
-                                                }"
-                                                alt="${
-                                                  this.manifest.metadata.author
-                                                    .name
-                                                }"
-                                              />`
-                                        }
-                                      </a></haxcms-in-place
-                                    >
+                                    ${this._childAvatar(child)}
                                   `,
                                 )}
                               </div>`
@@ -1513,7 +1495,7 @@ class JourneyTheme extends HAXCMSLitElementTheme {
                         loading="lazy"
                         decoding="async"
                         fetchpriority="low"
-                        src="${this._draft(
+                        src="${this.inPlaceDraft(
                           "site:authorImage",
                           this.manifest.metadata.author.image,
                         )}"

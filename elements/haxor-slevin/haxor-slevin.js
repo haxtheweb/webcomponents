@@ -431,7 +431,7 @@ class HaxorSlevin extends I18NMixin(
               class="backbutton"
               label="${this.t.home}"
               @click="${this._goBack}"
-              icon="${this.icon}"
+              icon="${this.inPlaceDraft("site:icon", this.icon)}"
             >
               <span class="hide-small">${this.t.home}</span>
             </simple-icon-button-lite></haxcms-in-place
@@ -493,7 +493,10 @@ class HaxorSlevin extends I18NMixin(
                     address="page:image:${this.activeItem.id}"
                     .value="${this.activeItem.metadata.image}"
                     ><full-width-image
-                      source="${this.activeItem.metadata.image}"
+                      source="${this.inPlaceDraft(
+                        `page:image:${this.activeItem.id}`,
+                        this.activeItem.metadata.image,
+                      )}"
                       caption="${this.activeItem.title}"
                     ></full-width-image
                   ></haxcms-in-place>`
@@ -660,7 +663,10 @@ class HaxorSlevin extends I18NMixin(
           accent-color="${this.color}"
           accent-heading
           horizontal
-          image-src="${this._postImage(post)}"
+          image-src="${this.inPlaceDraft(
+            own ? `page:image:${post.id}` : "site:image",
+            this._postImage(post),
+          )}"
           image-alt="${post.title}"
         >
           <div slot="heading">

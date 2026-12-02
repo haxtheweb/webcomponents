@@ -1266,7 +1266,9 @@ class HaxMarketingTheme extends HAXCMSThemeParts(
                   ? html`<haxcms-in-place
                       address="site:logo"
                       .value="${this._logo}"
-                      ><img src="${this._logo}" alt=""
+                      ><img
+                        src="${this.inPlaceDraft("site:logo", this._logo)}"
+                        alt=""
                     /></haxcms-in-place>`
                   : ``
             }
