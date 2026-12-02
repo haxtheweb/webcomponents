@@ -1,4 +1,4 @@
-import { fixture, expect, html } from "@open-wc/testing";
+import { fixture, expect, html, waitUntil } from "@open-wc/testing";
 import { render } from "lit";
 import "../lib/core/haxcms-site-editor-ui.js";
 import { SuperDaemonInstance } from "@haxtheweb/super-daemon/super-daemon.js";
@@ -64,5 +64,41 @@ describe("haxcms-site-editor-ui: contributing with the goggles", function () {
     expect(a.getAttribute("href")).to.contain("goggles=flag");
     expect(a.getAttribute("href")).to.not.contain("haxtheweb/issues");
     holder.remove();
+  });
+
+  it("lists the goggles by camera with the developer programs", () => {
+    const cam = SuperDaemonInstance.allItems.find(
+      (o) => o.path === ">developer/goggles-camera",
+    );
+    expect(cam).to.exist;
+    expect(cam.value.method).to.equal("gogglesByCamera");
+  });
+
+  it("puts the real goggles on when the camera sees them go down, and off when they go up or it stops", async () => {
+    // no camera in tests: start does nothing here, the events are the contract
+    const mod =
+      await import("@haxtheweb/future-traveler-ar/future-traveler-ar.js");
+    const start = mod.FutureTravelerAr.prototype.start;
+    mod.FutureTravelerAr.prototype.start = function () {};
+    try {
+      await element.gogglesByCamera();
+      const cam = globalThis.document.querySelector("future-traveler-ar");
+      expect(cam).to.exist;
+      cam._apply({ traveler: true, goggles: true, art: false, glow: true });
+      await waitUntil(() => GogglesState.on === true);
+      // the editor shows goggles mode, so the camera draws no rims of its own
+      await cam.updateComplete;
+      expect(cam.shadowRoot.querySelector(".rims")).to.not.exist;
+      cam._apply({ traveler: true, goggles: false, art: false, glow: false });
+      await waitUntil(() => GogglesState.on === false);
+      cam._apply({ traveler: true, goggles: true, art: false, glow: true });
+      await waitUntil(() => GogglesState.on === true);
+      cam.stop();
+      await waitUntil(() => GogglesState.on === false);
+      expect(globalThis.document.querySelector("future-traveler-ar")).to.not
+        .exist;
+    } finally {
+      mod.FutureTravelerAr.prototype.start = start;
+    }
   });
 });

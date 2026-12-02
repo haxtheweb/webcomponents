@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, minimum-scale=1, initial-scale=1, user-scalable=yes"
+    />
+    <title>future-traveler-ar: see what the Future Traveler sees</title>
+    <script src="../../../node_modules/@haxtheweb/deduping-fix/deduping-fix.js"></script>
+    <script type="module">
+      import "@haxtheweb/d-d-d/d-d-d.js";
+      import "../future-traveler-ar.js";
+    </script>
+    <style>
+      body {
+        margin: var(--ddd-spacing-0);
+        padding: var(--ddd-spacing-6, 24px);
+        font-family: var(--ddd-font-primary, sans-serif);
+      }
+      main {
+        max-width: 960px;
+        margin-inline: auto;
+      }
+      .split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
+        gap: var(--ddd-spacing-6, 24px);
+        align-items: start;
+      }
+      @media (max-width: 720px) {
+        .split {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>See what the Future Traveler sees</h1>
+      <div class="split">
+        <div>
+          <p>
+            Put on the hat and you are the Future Traveler. Pull the goggles
+            down and goggles mode turns on; push them back up and it turns
+            off. No hat? Any glasses work once you show them to the camera.
+          </p>
+          <p>
+            The camera stays in this browser: frames are read and dropped,
+            never saved or sent. Press Take off goggles, or Escape, to stop.
+          </p>
+        </div>
+        <future-traveler-ar
+          inline
+          wasm-path="../../../node_modules/@mediapipe/tasks-vision/wasm"
+        ></future-traveler-ar>
+      </div>
+      <h2>Floating, as it runs inside HAX</h2>
+      <p>
+        Inside HAX it floats in the corner as a picture in picture, and the
+        editor puts on the real goggles when yours go down.
+      </p>
+    </main>
+  </body>
+</html>
