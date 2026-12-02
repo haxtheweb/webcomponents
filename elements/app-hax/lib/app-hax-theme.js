@@ -74,8 +74,6 @@ class AppHaxTheme extends HAXCMSRememberRoute(
           color: var(--haxcms-user-styles-color-theme-color-1);
         }
         * {
-          -webkit-box-sizing: border-box;
-          -moz-box-sizing: border-box;
           box-sizing: border-box;
           -webkit-overflow-scrolling: touch;
           -webkit-tap-highlight-color: transparent;
@@ -166,7 +164,6 @@ class AppHaxTheme extends HAXCMSRememberRoute(
         .main-content *,
         .main-content ::slotted(*) {
           box-sizing: border-box;
-          -webkit-box-sizing: border-box;
           font-size: inherit;
         }
         @media (prefers-reduced-motion: reduce) {
@@ -364,7 +361,6 @@ class AppHaxTheme extends HAXCMSRememberRoute(
         }
         .main-content * {
           box-sizing: border-box;
-          -webkit-box-sizing: border-box;
           font-size: inherit;
         }
         .page-wrapper {

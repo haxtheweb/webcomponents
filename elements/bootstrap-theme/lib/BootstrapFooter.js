@@ -43,8 +43,6 @@ class BootstrapFooter extends I18NMixin(LitElement) {
           background-color: #e9ecef;
           border-radius: 5px;
           padding: 10px;
-          -moz-box-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 10%);
-          -webkit-box-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 10%);
           box-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 10%);
         }
 

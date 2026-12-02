@@ -159,7 +159,6 @@ class a11yCompareImage extends LitElement {
           opacity: 0;
           cursor: ew-resize;
           touch-action: pan-y;
-          -webkit-appearance: none;
           appearance: none;
           background: transparent;
         }
@@ -167,7 +166,6 @@ class a11yCompareImage extends LitElement {
           height: 100%;
         }
         .overlay #slider::-webkit-slider-thumb {
-          -webkit-appearance: none;
           appearance: none;
           width: var(--a11y-compare-image-handle);
           height: 100%;
@@ -342,7 +340,6 @@ class a11yCompareImage extends LitElement {
           padding: 0;
           cursor: pointer;
           background: transparent;
-          -webkit-appearance: none;
           appearance: none;
         }
         :host(:dir(rtl)) .track #slider {
@@ -363,7 +360,6 @@ class a11yCompareImage extends LitElement {
           background: var(--a11y-compare-image-track-fill);
         }
         .track #slider::-webkit-slider-thumb {
-          -webkit-appearance: none;
           appearance: none;
           box-sizing: border-box;
           width: var(--ddd-icon-3xs);

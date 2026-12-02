@@ -1582,7 +1582,6 @@ class VhsBlogTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
         .face {
           grid-area: 1 / 1;
           backface-visibility: hidden;
-          -webkit-backface-visibility: hidden;
         }
         .face-back {
           transform: rotateY(180deg);
@@ -1629,7 +1628,6 @@ class VhsBlogTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
           }
           .face {
             backface-visibility: visible;
-            -webkit-backface-visibility: visible;
             transition: opacity 0.15s;
           }
           .face-back,

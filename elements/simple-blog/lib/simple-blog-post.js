@@ -40,8 +40,6 @@ class SimpleBlogPost extends SimpleColors {
           width: 100%;
           max-width: 900px;
           margin: 0 auto;
-          -webkit-box-sizing: border-box;
-          -moz-box-sizing: border-box;
           box-sizing: border-box;
           opacity: 1;
           visibility: visible;
@@ -105,8 +103,6 @@ class SimpleBlogPost extends SimpleColors {
             Arial,
             Helvetica,
             sans-serif;
-          -webkit-box-sizing: border-box;
-          -moz-box-sizing: border-box;
           box-sizing: border-box;
         }
         /**

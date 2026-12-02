@@ -98,10 +98,6 @@ class JsonOutlineSchema extends HTMLElement {
    * life cycle, element is afixed to the DOM
    */
   connectedCallback() {
-    if (globalThis.ShadyCSS) {
-      globalThis.ShadyCSS.styleElement(this);
-    }
-
     globalThis.addEventListener(
       "json-outline-schema-debug-toggle",
       this._toggleDebug.bind(this),
@@ -144,9 +140,6 @@ class JsonOutlineSchema extends HTMLElement {
     // eslint-disable-next-line haxtheweb-html/unsanitized-html-sink -- this element's own static template (fixed markup and shipped translations, no author data)
     this.template.innerHTML = this.html;
 
-    if (globalThis.ShadyCSS) {
-      globalThis.ShadyCSS.prepareTemplate(this.template, this.tag);
-    }
     if (this.template.content) {
       this.shadowRoot.appendChild(this.template.content.cloneNode(true));
     }

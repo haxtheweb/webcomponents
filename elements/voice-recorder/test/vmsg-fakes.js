@@ -196,7 +196,6 @@ export function installFakeMediaEnvironment() {
     webkitGetUserMedia: navigator.webkitGetUserMedia,
     mozGetUserMedia: navigator.mozGetUserMedia,
     AudioContext: globalThis.AudioContext,
-    webkitAudioContext: globalThis.webkitAudioContext,
     Worker: globalThis.Worker,
     Audio: globalThis.Audio,
   };
@@ -207,7 +206,6 @@ export function installFakeMediaEnvironment() {
     configurable: true,
   });
   globalThis.AudioContext = FakeAudioContext;
-  globalThis.webkitAudioContext = FakeAudioContext;
   globalThis.Worker = FakeWorker;
   globalThis.Audio = FakeAudioElement;
   const restore = () => {
@@ -230,7 +228,6 @@ export function installFakeMediaEnvironment() {
       navigator.mozGetUserMedia = saved.mozGetUserMedia;
     }
     globalThis.AudioContext = saved.AudioContext;
-    globalThis.webkitAudioContext = saved.webkitAudioContext;
     globalThis.Worker = saved.Worker;
     globalThis.Audio = saved.Audio;
   };

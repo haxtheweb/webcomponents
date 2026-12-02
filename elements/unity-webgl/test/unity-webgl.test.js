@@ -208,31 +208,6 @@ describe("unity-webgl", () => {
     expect(el.background).to.equal("#000000");
   });
 
-  it("styles through ShadyCSS when it is present", async () => {
-    const styled = [];
-    const prepared = [];
-    globalThis.ShadyCSS = {
-      styleElement(element) {
-        styled.push(element);
-      },
-      prepareTemplate(template, tag) {
-        prepared.push(tag);
-      },
-    };
-    try {
-      const el = await fixture(
-        html`<unity-webgl target="shady-build" width="460px"></unity-webgl>`,
-      );
-      await waitUntil(() => frameOf(el), "no player frame");
-    } finally {
-      delete globalThis.ShadyCSS;
-    }
-    expect(styled.length).to.be.greaterThan(0);
-    // render() prepares the template with the element tag so ShadyCSS scopes
-    // the styles to unity-webgl instances
-    expect(prepared[0]).to.equal("unity-webgl");
-  });
-
   it("passes the a11y audit", async () => {
     const el = await fixture(
       html`<unity-webgl

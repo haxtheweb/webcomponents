@@ -79,9 +79,7 @@ class CsvRender extends I18NMixin(IntersectionObserverMixin(DDD)) {
           position: relative;
           height: 48px;
           transition-duration: var(--ddd-duration-normal, 0.3s);
-          -webkit-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
           transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-          -webkit-transition-property: background-color;
           transition-property: background-color;
         }
         .table tbody tr:hover {

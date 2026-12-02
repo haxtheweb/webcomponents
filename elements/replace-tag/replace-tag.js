@@ -327,9 +327,6 @@ class ReplaceTag extends ReplaceTagSuper(HTMLElement) {
       // eslint-disable-next-line haxtheweb-html/unsanitized-html-sink -- this element's own static markup; author text is set with textContent below
       this.template.innerHTML = this.html;
 
-      if (globalThis.ShadyCSS) {
-        globalThis.ShadyCSS.prepareTemplate(this.template, this.tag);
-      }
       this.shadowRoot.appendChild(this.template.content.cloneNode(true));
       // security (JS-XSS): importing-text is author data, written as text
       this.shadowRoot.querySelector("#importing-text").textContent =

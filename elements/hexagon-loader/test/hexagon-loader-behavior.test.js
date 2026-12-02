@@ -3,11 +3,6 @@ import { Hexagon } from "../lib/hex-a-gon.js";
 import "../hexagon-loader.js";
 
 describe("hex-a-gon", () => {
-  afterEach(() => {
-    if ("ShadyCSS" in globalThis) {
-      delete globalThis.ShadyCSS;
-    }
-  });
   it("registers as a custom element", async () => {
     const el = await fixture(html`<hex-a-gon></hex-a-gon>`);
     expect(el.tagName).to.equal("HEX-A-GON");
@@ -50,31 +45,9 @@ describe("hex-a-gon", () => {
     expect(el.customProp).to.equal("hello");
     expect(el._queue.length).to.equal(0);
   });
-  it("calls ShadyCSS hooks when present", async () => {
-    let styleElementCalls = 0;
-    let prepareTemplateCalls = 0;
-    globalThis.ShadyCSS = {
-      styleElement: () => {
-        styleElementCalls++;
-      },
-      prepareTemplate: () => {
-        prepareTemplateCalls++;
-      },
-    };
-    const el = await fixture(html`<hex-a-gon></hex-a-gon>`);
-    expect(styleElementCalls).to.be.greaterThan(0);
-    el.render();
-    expect(prepareTemplateCalls).to.be.greaterThan(0);
-    expect(el.shadowRoot.querySelector("div")).to.exist;
-  });
 });
 
 describe("hexagon-loader behavior", () => {
-  afterEach(() => {
-    if ("ShadyCSS" in globalThis) {
-      delete globalThis.ShadyCSS;
-    }
-  });
   it("defaults to 37 items", async () => {
     const el = await fixture(html`<hexagon-loader></hexagon-loader>`);
     expect(el.itemCount).to.equal(37);
@@ -137,21 +110,19 @@ describe("hexagon-loader behavior", () => {
     expect(el.getAttribute("item-count")).to.equal("1");
     expect(el.shadowRoot.querySelectorAll("hex-a-gon").length).to.equal(1);
   });
-  it("applies color via ShadyCSS when available", async () => {
-    let subtreeStyles = [];
-    globalThis.ShadyCSS = {
-      styleSubtree: (element, style) => {
-        subtreeStyles.push(style);
-      },
-      prepareTemplate: () => {},
-      styleElement: () => {},
-    };
+  it("applies color through the --hexagon-color custom property", async () => {
     const el = await fixture(
-      html`<hexagon-loader color="orange"></hexagon-loader>`,
+      html`<hexagon-loader color="orange" loading></hexagon-loader>`,
     );
     await elementUpdated(el);
-    expect(subtreeStyles.length).to.be.greaterThan(0);
-    expect(subtreeStyles[0]["--hexagon-color"]).to.equal("orange");
+    expect(el.style.getPropertyValue("--hexagon-color")).to.equal("orange");
+    const hex = el.shadowRoot.querySelector("hex-a-gon");
+    expect(
+      getComputedStyle(hex).getPropertyValue("--hexagon-color").trim(),
+    ).to.equal("orange");
+    el.color = "";
+    await elementUpdated(el);
+    expect(el.style.getPropertyValue("--hexagon-color")).to.equal("");
   });
   it("meets a11y standards while loading", async () => {
     const el = await fixture(

@@ -69,8 +69,7 @@ describe("simple-login-avatar", () => {
     expect(globalThis.customElements.get("simple-login-avatar")).to.exist;
   });
 
-  it("connectedCallback handles ShadyCSS gracefully", () => {
-    // should not throw even if ShadyCSS is not present
+  it("attaches and detaches without throwing", () => {
     expect(() => {
       document.body.appendChild(el);
       document.body.removeChild(el);

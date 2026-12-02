@@ -319,23 +319,6 @@ describe("simple-modal behavior", () => {
     el.close();
   });
 
-  it("runs the ShadyCSS backdrop branches in open and close", async () => {
-    const el = await fixture(html`<simple-modal></simple-modal>`);
-    globalThis.ShadyCSS = { nativeShadow: false };
-    try {
-      el.show("T", "m", { content: makeContent("<p>hi</p>") }, null);
-      await settleDialog(el);
-      const wd = el.shadowRoot.querySelector("#dialog");
-      const backdrop = wd.shadowRoot.querySelector("#backdrop");
-      expect(backdrop.style.position).to.equal("fixed");
-      el.close();
-      expect(el.opened).to.be.false;
-      expect(backdrop.style.position).to.equal("relative");
-    } finally {
-      delete globalThis.ShadyCSS;
-    }
-  });
-
   it("renders a title icon inline with the title", async () => {
     const el = await fixture(html`<simple-modal></simple-modal>`);
     el.show(

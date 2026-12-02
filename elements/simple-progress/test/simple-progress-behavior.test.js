@@ -62,41 +62,6 @@ describe("simple-progress behavior", () => {
     );
   });
 
-  it("wires into ShadyCSS when present", async () => {
-    const original = globalThis.ShadyCSS;
-    const calls = [];
-    globalThis.ShadyCSS = {
-      styleElement: (el) => calls.push(["styleElement", el]),
-      prepareTemplate: (template, tag) => calls.push(["prepareTemplate", tag]),
-    };
-    try {
-      const el = globalThis.document.createElement("simple-progress");
-      globalThis.document.body.appendChild(el);
-      await flush();
-      const styles = calls.filter(
-        (call) => call[0] === "styleElement" && call[1] === el,
-      );
-      expect(styles.length).to.equal(1);
-      const prepared = calls.filter((call) => call[0] === "prepareTemplate");
-      expect(prepared.length).to.be.above(0);
-      // FIXED(simple-progress.js:142): render() passes the static tag so
-      // ShadyCSS.prepareTemplate receives the real element name
-      expect(prepared[prepared.length - 1][1]).to.equal("simple-progress");
-      el.render();
-      const preparedAfter = calls.filter(
-        (call) => call[0] === "prepareTemplate",
-      );
-      expect(preparedAfter.length).to.equal(prepared.length + 1);
-      el.remove();
-    } finally {
-      if (original === undefined) {
-        delete globalThis.ShadyCSS;
-      } else {
-        globalThis.ShadyCSS = original;
-      }
-    }
-  });
-
   it("passes the a11y audit while disabled", async () => {
     const el = await fixture(
       html`<simple-progress disabled></simple-progress>`,

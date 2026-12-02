@@ -49,11 +49,9 @@ div:before, div:after {
   height: var(--hexagon-height, 18px);
 }
 div:before {
-  -webkit-transform: rotate(60deg);
           transform: rotate(60deg);
 }
 div:after {
-  -webkit-transform: rotate(-60deg);
           transform: rotate(-60deg);
 }
 
@@ -101,10 +99,6 @@ div:after {
    * life cycle, element is afixed to the DOM
    */
   connectedCallback() {
-    if (globalThis.ShadyCSS) {
-      globalThis.ShadyCSS.styleElement(this);
-    }
-
     if (this._queue.length) {
       this._processQueue();
     }
@@ -140,9 +134,6 @@ div:after {
     // eslint-disable-next-line haxtheweb-html/unsanitized-html-sink -- this element's own static template (fixed markup and shipped translations, no author data)
     this.template.innerHTML = this.html;
 
-    if (globalThis.ShadyCSS) {
-      globalThis.ShadyCSS.prepareTemplate(this.template, this.tag);
-    }
     this.shadowRoot.appendChild(this.template.content.cloneNode(true));
   }
 }

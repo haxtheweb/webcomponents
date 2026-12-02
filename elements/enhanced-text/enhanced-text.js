@@ -301,10 +301,7 @@ class EnhancedText extends LitElement {
           height: 4px;
           border-radius: 50%;
           position: absolute;
-          -webkit-animation: load5 1.1s infinite ease;
           animation: load5 1.1s infinite ease;
-          -webkit-transform: translateZ(0);
-          -ms-transform: translateZ(0);
           transform: translateZ(0);
         }
         @-webkit-keyframes load5 {

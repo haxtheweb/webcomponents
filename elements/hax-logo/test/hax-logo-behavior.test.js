@@ -5,11 +5,6 @@ import { fixture, expect, html } from "@open-wc/testing";
 import { HaxLogo } from "../hax-logo.js";
 
 describe("hax-logo behavior", () => {
-  afterEach(() => {
-    if ("ShadyCSS" in globalThis) {
-      delete globalThis.ShadyCSS;
-    }
-  });
   it("exposes tag and haxProperties file url", () => {
     expect(HaxLogo.tag).to.equal("hax-logo");
     expect(HaxLogo.haxProperties).to.include("lib/hax-logo.haxProperties.json");
@@ -60,22 +55,6 @@ describe("hax-logo behavior", () => {
     expect(el.shadowRoot.querySelectorAll(".wrap").length).to.equal(1);
     expect(el.shadowRoot.querySelectorAll("style").length).to.equal(1);
     expect(el.shadowRoot.textContent).to.not.include("null");
-  });
-  it("calls ShadyCSS hooks when present", async () => {
-    let styleElementCalls = 0;
-    let prepareTemplateCalls = 0;
-    globalThis.ShadyCSS = {
-      styleElement: () => {
-        styleElementCalls++;
-      },
-      prepareTemplate: () => {
-        prepareTemplateCalls++;
-      },
-    };
-    const el = await fixture(html`<hax-logo></hax-logo>`);
-    expect(styleElementCalls).to.be.greaterThan(0);
-    expect(prepareTemplateCalls).to.be.greaterThan(0);
-    expect(el.shadowRoot.querySelector(".wrap")).to.exist;
   });
   it("meets a11y standards", async () => {
     const el = await fixture(html`<hax-logo size="mini" toupper></hax-logo>`);

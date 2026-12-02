@@ -38,11 +38,9 @@ const ChartistRenderSuper = function (SuperClass) {
 
           .ct-label.ct-horizontal.ct-start {
             -webkit-box-align: flex-end;
-            -webkit-align-items: flex-end;
             -ms-flex-align: flex-end;
             align-items: flex-end;
             -webkit-box-pack: flex-start;
-            -webkit-justify-content: flex-start;
             -ms-flex-pack: flex-start;
             justify-content: flex-start;
             text-align: left;
@@ -51,11 +49,9 @@ const ChartistRenderSuper = function (SuperClass) {
 
           .ct-label.ct-horizontal.ct-end {
             -webkit-box-align: flex-start;
-            -webkit-align-items: flex-start;
             -ms-flex-align: flex-start;
             align-items: flex-start;
             -webkit-box-pack: flex-start;
-            -webkit-justify-content: flex-start;
             -ms-flex-pack: flex-start;
             justify-content: flex-start;
             text-align: left;
@@ -64,11 +60,9 @@ const ChartistRenderSuper = function (SuperClass) {
 
           .ct-label.ct-vertical.ct-start {
             -webkit-box-align: flex-end;
-            -webkit-align-items: flex-end;
             -ms-flex-align: flex-end;
             align-items: flex-end;
             -webkit-box-pack: flex-end;
-            -webkit-justify-content: flex-end;
             -ms-flex-pack: flex-end;
             justify-content: flex-end;
             text-align: right;
@@ -77,11 +71,9 @@ const ChartistRenderSuper = function (SuperClass) {
 
           .ct-label.ct-vertical.ct-end {
             -webkit-box-align: flex-end;
-            -webkit-align-items: flex-end;
             -ms-flex-align: flex-end;
             align-items: flex-end;
             -webkit-box-pack: flex-start;
-            -webkit-justify-content: flex-start;
             -ms-flex-pack: flex-start;
             justify-content: flex-start;
             text-align: left;
@@ -90,11 +82,9 @@ const ChartistRenderSuper = function (SuperClass) {
 
           .ct-chart-bar .ct-label.ct-horizontal.ct-start {
             -webkit-box-align: flex-end;
-            -webkit-align-items: flex-end;
             -ms-flex-align: flex-end;
             align-items: flex-end;
             -webkit-box-pack: center;
-            -webkit-justify-content: center;
             -ms-flex-pack: center;
             justify-content: center;
             text-align: center;
@@ -103,11 +93,9 @@ const ChartistRenderSuper = function (SuperClass) {
 
           .ct-chart-bar .ct-label.ct-horizontal.ct-end {
             -webkit-box-align: flex-start;
-            -webkit-align-items: flex-start;
             -ms-flex-align: flex-start;
             align-items: flex-start;
             -webkit-box-pack: center;
-            -webkit-justify-content: center;
             -ms-flex-pack: center;
             justify-content: center;
             text-align: center;
@@ -116,11 +104,9 @@ const ChartistRenderSuper = function (SuperClass) {
 
           .ct-chart-bar.ct-horizontal-bars .ct-label.ct-horizontal.ct-start {
             -webkit-box-align: flex-end;
-            -webkit-align-items: flex-end;
             -ms-flex-align: flex-end;
             align-items: flex-end;
             -webkit-box-pack: flex-start;
-            -webkit-justify-content: flex-start;
             -ms-flex-pack: flex-start;
             justify-content: flex-start;
             text-align: left;
@@ -129,11 +115,9 @@ const ChartistRenderSuper = function (SuperClass) {
 
           .ct-chart-bar.ct-horizontal-bars .ct-label.ct-horizontal.ct-end {
             -webkit-box-align: flex-start;
-            -webkit-align-items: flex-start;
             -ms-flex-align: flex-start;
             align-items: flex-start;
             -webkit-box-pack: flex-start;
-            -webkit-justify-content: flex-start;
             -ms-flex-pack: flex-start;
             justify-content: flex-start;
             text-align: left;
@@ -142,11 +126,9 @@ const ChartistRenderSuper = function (SuperClass) {
 
           .ct-chart-bar.ct-horizontal-bars .ct-label.ct-vertical.ct-start {
             -webkit-box-align: center;
-            -webkit-align-items: center;
             -ms-flex-align: center;
             align-items: center;
             -webkit-box-pack: flex-end;
-            -webkit-justify-content: flex-end;
             -ms-flex-pack: flex-end;
             justify-content: flex-end;
             text-align: right;
@@ -155,11 +137,9 @@ const ChartistRenderSuper = function (SuperClass) {
 
           .ct-chart-bar.ct-horizontal-bars .ct-label.ct-vertical.ct-end {
             -webkit-box-align: center;
-            -webkit-align-items: center;
             -ms-flex-align: center;
             align-items: center;
             -webkit-box-pack: flex-start;
-            -webkit-justify-content: flex-start;
             -ms-flex-pack: flex-start;
             justify-content: flex-start;
             text-align: left;

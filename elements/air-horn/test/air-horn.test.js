@@ -2,11 +2,6 @@ import { fixture, expect, html } from "@open-wc/testing";
 import { AirHorn } from "../air-horn.js";
 
 describe("air-horn", () => {
-  afterEach(() => {
-    if ("ShadyCSS" in globalThis) {
-      delete globalThis.ShadyCSS;
-    }
-  });
   it("registers as a custom element with the expected tag", async () => {
     const el = await fixture(html`<air-horn></air-horn>`);
     expect(el.tagName).to.equal("AIR-HORN");
@@ -38,17 +33,6 @@ describe("air-horn", () => {
     expect(el.shadowRoot.querySelectorAll("slot").length).to.equal(1);
     expect(el.shadowRoot.querySelectorAll("style").length).to.equal(1);
     expect(el.shadowRoot.textContent).to.not.include("null");
-  });
-  it("calls ShadyCSS prepareTemplate when present", async () => {
-    let prepareTemplateCalls = 0;
-    globalThis.ShadyCSS = {
-      prepareTemplate: () => {
-        prepareTemplateCalls++;
-      },
-    };
-    const el = await fixture(html`<air-horn></air-horn>`);
-    expect(prepareTemplateCalls).to.be.greaterThan(0);
-    expect(el.shadowRoot.querySelector("slot")).to.exist;
   });
   it("plays the air horn sound on click without real audio", async () => {
     const played = [];

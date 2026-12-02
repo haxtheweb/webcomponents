@@ -2584,8 +2584,7 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
         return this.retrieveImageFromClipboardAsBlob(e, (imageBlob) => {
           // If there's an image, display it in the canvas
           if (imageBlob) {
-            // Crossbrowser support for URL
-            let URLObj = globalThis.URL || globalThis.webkitURL;
+            let URLObj = globalThis.URL;
             let img = globalThis.document.createElement("img");
             // turn blob into a url to visualize locally, this is just temporary
             const blobUrl = URLObj.createObjectURL(imageBlob);
