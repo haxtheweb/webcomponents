@@ -20,6 +20,7 @@ import {
   syncThemeAttributes,
 } from "./utils/HAXCMSEditModeContentStyles.js";
 import { applyFromStore } from "./utils/storeApply.js";
+import { HAXCMSInPlaceDrafts } from "./utils/HAXCMSInPlaceDrafts.js";
 
 // create the edit mode content sheet before any editor (h-a-x) exists, so
 // h-a-x finds it among the document's .hax sheets when it first renders
@@ -28,8 +29,8 @@ getEditModeContentSheet();
 /**
  * LitElement Version of HAXCMSTheme
  */
-class HAXCMSLitElementTheme extends HAXCMSTheme(
-  ResponsiveUtilityBehaviors(LitElement),
+class HAXCMSLitElementTheme extends HAXCMSInPlaceDrafts(
+  HAXCMSTheme(ResponsiveUtilityBehaviors(LitElement)),
 ) {
   constructor() {
     super();

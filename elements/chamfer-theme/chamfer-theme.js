@@ -332,7 +332,7 @@ class ChamferTheme extends HAXCMSThemeParts(
                       .alt="${this.imageAlt}"
                       ><a href="${this.imageLink}">
                         <img
-                          src="${this.image}"
+                          src="${this.inPlaceDraft("site:image", this.image)}"
                           alt="${this.imageAlt}"
                           loading="lazy"
                           decoding="async"

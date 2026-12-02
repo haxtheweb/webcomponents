@@ -30,14 +30,6 @@ export class ResumeTheme extends DDDSuper(HAXCMSLitElementTheme) {
   constructor() {
     super();
     this._nameAddress = "site:title";
-    this._draftImage = "";
-    // a picked portrait is drawn before it is saved
-    this.addEventListener("haxcms-in-place-draft", (e) => {
-      const d = e && e.detail ? e.detail : {};
-      if (d.address === "site:authorImage") {
-        this._draftImage = d.value || "";
-      }
-    });
     this.t = this.t || {};
     this.t = {
       ...this.t,
@@ -114,7 +106,6 @@ export class ResumeTheme extends DDDSuper(HAXCMSLitElementTheme) {
       authorName: { type: String },
       authorImage: { type: String },
       _nameAddress: { type: String },
-      _draftImage: { type: String },
       authorEmail: { type: String },
       authorPhone: { type: String },
       authorLocation: { type: String },
@@ -566,10 +557,13 @@ export class ResumeTheme extends DDDSuper(HAXCMSLitElementTheme) {
               .value="${this.authorImage || ""}"
             >
               ${
-                this._draftImage || this.authorImage
+                this.inPlaceDraft("site:authorImage", this.authorImage)
                   ? html`<img
                       class="avatar"
-                      src="${this._draftImage || this.authorImage}"
+                      src="${this.inPlaceDraft(
+                        "site:authorImage",
+                        this.authorImage,
+                      )}"
                       alt="${this.authorName}"
                       part="avatar"
                       fetchpriority="high"

@@ -631,10 +631,13 @@ export class LinkCardTheme extends HAXCMSThemeParts(
             address="${this._imageAddress || ""}"
             .value="${this.profileImage}"
             >${
-              this.profileImage
+              this.inPlaceDraft(this._imageAddress, this.profileImage)
                 ? html`<img
                     class="profile-image"
-                    src="${this.profileImage}"
+                    src="${this.inPlaceDraft(
+                      this._imageAddress,
+                      this.profileImage,
+                    )}"
                     alt="${profileAlt}"
                     loading="lazy"
                     decoding="async"

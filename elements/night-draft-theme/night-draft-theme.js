@@ -1247,8 +1247,12 @@ class NightDraftTheme extends DDDSuper(HAXCMSLitElementTheme) {
     const home = this.isHome;
     const item = this.activeItem || {};
     const next = this.nextItem;
+    // a picked banner is drawn before it is saved
     const image = cssUrl(
-      item.metadata && item.metadata.image ? item.metadata.image : "",
+      this.inPlaceDraft(
+        `page:image:${item.id}`,
+        item.metadata && item.metadata.image ? item.metadata.image : "",
+      ),
     );
     const desk = this.items.length ? this.items[0] : null;
     return html`
