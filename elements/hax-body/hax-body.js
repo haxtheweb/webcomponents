@@ -6243,6 +6243,7 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
       case "hax-plate-delete":
         if (this.activeNode != null) {
           const doomed = this.activeNode;
+          this._sound("delete");
           this._motionHatch(null, false);
           await this._motionCollapse(doomed);
           this.haxDeleteNode(doomed);
@@ -6275,6 +6276,7 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
         break;
       // the bar's Remove was pressed once: show what would go
       case "hax-plate-delete-arm":
+        this._sound("warn");
         this._motionHatch(this.activeNode, true);
         break;
       case "hax-plate-delete-disarm":
@@ -6578,7 +6580,14 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
       node.scrollIntoView(options);
     }, 100);
   }
+  /** ask whoever plays HAX's sounds (the HAXcms store) to play one */
+  _sound(sound) {
+    globalThis.dispatchEvent(
+      new CustomEvent("playaudio", { detail: { sound: sound } }),
+    );
+  }
   undo() {
+    this._sound("undo");
     super.undo();
     setTimeout(() => {
       let active = this.querySelector("[data-hax-active]");
@@ -6591,6 +6600,7 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
     }, 0);
   }
   redo() {
+    this._sound("redo");
     super.redo();
     setTimeout(() => {
       let active = this.querySelector("[data-hax-active]");

@@ -811,6 +811,13 @@ export class UserScaffold extends HTMLElement {
       act.maxAttempts = maxAttempts;
     }
     if (result.completion === true || DONE_VERBS.includes(verb)) {
+      // a small achievement: something new finished here (a video watched
+      // to the end, a quiz passed), not reading a page, an import or replay
+      if (!act.done && !meta.replay && !meta.imported && !meta.reading) {
+        globalThis.dispatchEvent(
+          new CustomEvent("playaudio", { detail: { sound: "achievement" } }),
+        );
+      }
       act.done = true;
     }
     // how far through, kept at its highest (progress never goes back)

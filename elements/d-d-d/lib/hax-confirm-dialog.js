@@ -42,6 +42,15 @@ class HAXConfirmDialog extends I18NMixin(DDD) {
       super.firstUpdated(changedProperties);
     }
     setTimeout(() => this._focusInitialAction(), 300);
+    // something is about to be lost: whoever plays HAX's sounds warns
+    if (this.destructive) {
+      this._sound("warn");
+    }
+  }
+  _sound(sound) {
+    globalThis.dispatchEvent(
+      new CustomEvent("playaudio", { detail: { sound: sound } }),
+    );
   }
 
   static get properties() {
@@ -250,6 +259,9 @@ class HAXConfirmDialog extends I18NMixin(DDD) {
   }
 
   _confirmTap(event) {
+    if (this.destructive) {
+      this._sound("delete");
+    }
     this._runCallback(this.confirmCallback, event);
     this.dispatchEvent(
       new CustomEvent("hax-confirm-dialog-confirm", {

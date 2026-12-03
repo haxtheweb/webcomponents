@@ -10800,7 +10800,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
    * delete active item
    */
   _deleteActive(_e) {
-    store.playSound("click");
+    // the confirm dialog played the delete sound
     const evt = new CustomEvent("haxcms-delete-node", {
       bubbles: true,
       composed: true,

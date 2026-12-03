@@ -564,7 +564,7 @@
   },
   "elements/haxcms-elements/lib/core/haxcms-site-store.js": {
     "eqeqeq": {
-      "count": 13
+      "count": 12
     },
     "haxtheweb-leaks/autorun-in-constructor": {
       "count": 5
