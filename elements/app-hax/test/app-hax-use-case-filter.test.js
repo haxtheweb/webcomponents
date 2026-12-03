@@ -1,4 +1,4 @@
-import { expect } from "@open-wc/testing";
+import { expect, waitUntil } from "@open-wc/testing";
 
 globalThis.appSettings = {};
 
@@ -1021,10 +1021,13 @@ describe("AppHaxUseCaseFilter pure logic", () => {
       expect(el.returningSites[0].useCaseTag).to.include("tag1");
       expect(el.returningSites[0].useCaseTag).to.include("tag2");
     });
-    it('sets "No Sites Found" when items empty', () => {
+    it("leaves errorMessage empty when there are no sites", () => {
+      // the results list shows its own empty state; errorMessage is what the
+      // Kits area shows when no Kits load
       store.manifest = { items: [] };
       el.updateSiteResults();
-      expect(el.errorMessage).to.include("No Sites Found");
+      expect(el.filteredSites).to.deep.equal([]);
+      expect(el.errorMessage).to.equal("");
     });
     it("sets loading false after processing", () => {
       store.manifest = { items: [] };
@@ -1631,5 +1634,34 @@ describe("AppHaxUseCaseFilter use-case deep link", () => {
     }
     expect(toasts.length).to.equal(1);
     expect(toasts[0]).to.contain("no-such-kit");
+  });
+});
+
+describe("AppHaxUseCaseFilter site list", () => {
+  it("drops the last site's card when the list becomes empty", async () => {
+    const original = store.manifest;
+    const el = createFilter();
+    try {
+      const site = {
+        id: "s1",
+        title: "Only site",
+        metadata: { site: { name: "only-site" } },
+      };
+      store.manifest = { items: [site] };
+      await waitUntil(
+        () => el.filteredSites.length === 1,
+        "the site is listed",
+      );
+      // archiving or deleting the last site leaves an empty list
+      store.manifest = { items: [] };
+      await waitUntil(
+        () => el.filteredSites.length === 0,
+        "the archived site's card is dropped",
+      );
+      expect(el.returningSites).to.deep.equal([]);
+      expect(el.errorMessage).to.equal("");
+    } finally {
+      store.manifest = original;
+    }
   });
 });
