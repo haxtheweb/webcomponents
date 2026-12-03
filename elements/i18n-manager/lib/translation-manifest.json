@@ -1,8 +1,8 @@
 {
   "_meta": {
-    "elementsScanned": 262,
+    "elementsScanned": 269,
     "elementsWithTranslations": 189,
-    "translationFilesFound": 52838,
+    "translationFilesFound": 52841,
     "languagesSupported": [
       "af",
       "am",
@@ -319,7 +319,8 @@
       "zh",
       "zu"
     ],
-    ["ar", "en", "es", "hi", "zh"]
+    ["ar", "en", "es", "hi", "zh"],
+    ["en"]
   ],
   "manifest": {
     "a.haxProperties": 0,
@@ -544,6 +545,7 @@
     "haxcms-editor-settings-dialog-ui": 1,
     "haxcms-files-admin-dialog": 1,
     "haxcms-goggles": 1,
+    "haxcms-goggles-voice": 3,
     "haxcms-in-place": 1,
     "haxcms-language-picker": 1,
     "haxcms-page-operations": 1,
@@ -757,6 +759,8 @@
     "site-available-themes.haxProperties": 0,
     "site-children-block.haxProperties": 0,
     "site-citation": 1,
+    "site-lost-page": 3,
+    "site-lost-page-lens": 3,
     "site-menu": 1,
     "site-menu-content": 1,
     "site-modal": 1,

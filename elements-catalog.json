@@ -2909,6 +2909,16 @@
       "tags": []
     },
     {
+      "tag": "haxcms-goggles-voice",
+      "title": "",
+      "description": "",
+      "package": "@haxtheweb/haxcms-elements",
+      "import": "@haxtheweb/haxcms-elements/lib/core/ui/haxcms-goggles-voice.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
       "tag": "haxcms-in-place",
       "title": "",
       "description": "One value a theme draws (the site title, a page title), made changeable where it is drawn. The element that draws the value wraps it: <haxcms-in-place address=\"site:title\"> <a href=\"...\"><span data-in-place-text>My site</span></a> </haxcms-in-place> Every value looks and works the same way: - at...",
@@ -6578,6 +6588,26 @@
       "tags": []
     },
     {
+      "tag": "site-lost-page",
+      "title": "",
+      "description": "What the router shows for an address the site doesn't have, in any theme. The Future Traveler's flashlight sweeps up a dark hieroglyph wall to a carved 404; the beam then follows the pointer (the cursor over the wall is the goggles), and a tap moves it on touch. Under it, a short list of ways bac...",
+      "package": "@haxtheweb/haxcms-elements",
+      "import": "@haxtheweb/haxcms-elements/lib/core/ui/site-lost-page.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
+      "tag": "site-lost-page-lens",
+      "title": "",
+      "description": "The goggles panel for the Lost page lens, put on from the 404. It shows the address that was missed and where the visitor came from; with the lens on they can point at the link or menu item that sent them, add a few words, and open a new issue: in the site's own repository when site.json names on...",
+      "package": "@haxtheweb/haxcms-elements",
+      "import": "@haxtheweb/haxcms-elements/lib/core/ui/site-lost-page-lens.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
       "tag": "site-menu",
       "title": "",
       "description": "Menu hierarchy Learner progress is not drawn here: My learning (progress/my-learning-button.js) is where a theme that presents it shows it, so menus carry no progress code.",
@@ -7172,7 +7202,7 @@
     {
       "tag": "training-theme",
       "title": "",
-      "description": "theme for training content",
+      "description": "theme for training content in HAXcms",
       "package": "@haxtheweb/training-theme",
       "import": "@haxtheweb/training-theme/training-theme.js",
       "type": "element",
