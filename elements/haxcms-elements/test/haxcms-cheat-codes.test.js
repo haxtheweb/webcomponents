@@ -23,7 +23,6 @@ describe("haxcms cheat codes", () => {
       m.remove();
     }
     globalThis.document.body.style.filter = "";
-    delete globalThis.document.body.dataset.cheatTimeTravelFilter;
   });
 
   it("finds the avatar in the user menu toggle", () => {
@@ -47,12 +46,37 @@ describe("haxcms cheat codes", () => {
     expect(!!avatar.character.code).to.equal(false);
   });
 
-  it("TIMETRAVEL toggles on and back to the page's own filter exactly", () => {
+  it("TIMETRAVEL steps the Future Traveler to the next era and leaves the page alone", () => {
+    globalThis.localStorage.removeItem("hax-future-traveler-era");
     globalThis.document.body.style.filter = "blur(0px)";
+    const seen = [];
+    const hear = (e) => seen.push(e.detail.era);
+    globalThis.addEventListener("hax-future-traveler-era-changed", hear);
     el._executeCheatTimeTravel();
-    expect(globalThis.document.body.style.filter).to.contain("sepia(1)");
     el._executeCheatTimeTravel();
+    globalThis.removeEventListener("hax-future-traveler-era-changed", hear);
+    // today, then the cave walls, then Egypt
+    expect(seen).to.deep.equal(["cave", "egypt"]);
+    expect(globalThis.localStorage.getItem("hax-future-traveler-era")).to.equal(
+      "egypt",
+    );
     expect(globalThis.document.body.style.filter).to.equal("blur(0px)");
+    globalThis.localStorage.removeItem("hax-future-traveler-era");
+  });
+
+  it("FUTURETRAVELER replaces WORLDCHANGER, which still finds it", () => {
+    const sdi = globalThis.SuperDaemonManager.requestAvailability();
+    defineCheatCodes(el, sdi);
+    const all = sdi.allItems || [];
+    const ft = all.find((i) => i.title === "FUTURETRAVELER");
+    expect(ft).to.exist;
+    expect(ft.tags).to.include("worldchanger");
+    expect(all.some((i) => i.title === "WORLDCHANGER")).to.equal(false);
+    expect(typeof el._executeCheatFutureTraveler).to.equal("function");
+    el._executeCheatFutureTraveler();
+    const fx = globalThis.document.getElementById("futuretraveler-effect");
+    expect(fx).to.exist;
+    fx.remove();
   });
 
   it("DARKWEB covers the page at once and toggles off", () => {

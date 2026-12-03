@@ -557,6 +557,461 @@ export const ERA_SCENES = {
       ctx.fillText("[ skip intro ]", W - h, H - h * 0.5);
     },
   },
+  // cave walls: firelit rock, handprints, a fire glow that breathes
+  cave: {
+    back(ctx, W, H, t) {
+      vertical(ctx, W, H, ["#24190f", "#3a2a1e", "#5a4130"]);
+      // the fire's light rises and falls slowly, never flickers
+      const glow = 0.28 + Math.sin(t * 1.2) * 0.06;
+      const g = ctx.createRadialGradient(W / 2, H, 0, W / 2, H, H);
+      g.addColorStop(0, `rgba(242,163,58,${glow})`);
+      g.addColorStop(1, "rgba(242,163,58,0)");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "rgba(194,85,45,0.55)";
+      [
+        [0.1, 0.22, -0.3],
+        [0.9, 0.2, 0.3],
+        [0.14, 0.7, 0.2],
+        [0.86, 0.68, -0.2],
+      ].forEach(([x, y, r]) => {
+        ctx.save();
+        ctx.translate(W * x, H * y);
+        ctx.rotate(r);
+        const s = H * 0.05;
+        ctx.beginPath();
+        ctx.ellipse(0, s * 0.4, s * 0.62, s * 0.7, 0, 0, TAU);
+        ctx.fill();
+        [-0.5, -0.2, 0.1, 0.4].forEach((fx, i) => {
+          ctx.fillRect(fx * s, -s * (0.9 + (i % 2) * 0.25), s * 0.22, s);
+        });
+        ctx.restore();
+      });
+      STARS.forEach(([a, b], i) => {
+        ctx.fillStyle = i % 3 ? "rgba(194,85,45,0.4)" : "rgba(242,163,58,0.35)";
+        ctx.fillRect(a * W, b * H, 3, 3);
+      });
+    },
+    front(ctx, W, H) {
+      title(ctx, W, H, {
+        color: "#f2a33a",
+        font: "Impact, sans-serif",
+        weight: "normal",
+        text: "HAX WAS HERE",
+      });
+      caption(ctx, W, H, {
+        bg: "rgba(36,25,15,0.88)",
+        rule: "#c2552d",
+        color: "#f0dfc2",
+        font: "sans-serif",
+        text: "The first idea that outlived its maker",
+      });
+    },
+  },
+  // Egypt: sandstone, the sun disc rising over the river, painted bands
+  egypt: {
+    back(ctx, W, H, t) {
+      vertical(ctx, W, H, ["#f2c56b", "#e8d5a3"]);
+      const sunY = H * (0.42 - Math.min(1, t / 8) * 0.12);
+      ctx.fillStyle = "#c9a227";
+      ctx.beginPath();
+      ctx.arc(W / 2, sunY, H * 0.2, 0, TAU);
+      ctx.fill();
+      ctx.fillStyle = "#c8401f";
+      ctx.beginPath();
+      ctx.arc(W / 2, sunY, H * 0.17, 0, TAU);
+      ctx.fill();
+      // pyramids on the far bank, the river in front
+      ctx.fillStyle = "#c9a96b";
+      [
+        [0.18, 0.3],
+        [0.36, 0.2],
+        [0.78, 0.26],
+      ].forEach(([x, s]) => {
+        ctx.beginPath();
+        ctx.moveTo(W * x - H * s, H * 0.72);
+        ctx.lineTo(W * x, H * (0.72 - s));
+        ctx.lineTo(W * x + H * s, H * 0.72);
+        ctx.fill();
+      });
+      ctx.fillStyle = "#1f5fa8";
+      ctx.fillRect(0, H * 0.72, W, H * 0.28);
+      ctx.strokeStyle = "rgba(255,255,255,0.35)";
+      ctx.lineWidth = Math.max(2, H * 0.006);
+      for (let row = 0; row < 3; row++) {
+        ctx.beginPath();
+        const y = H * (0.78 + row * 0.06);
+        for (let x = 0; x <= W; x += 8) {
+          const yy = y + Math.sin(x / (W * 0.04) + t * 0.8 + row) * H * 0.008;
+          if (x === 0) ctx.moveTo(x, yy);
+          else ctx.lineTo(x, yy);
+        }
+        ctx.stroke();
+      }
+    },
+    front(ctx, W, H) {
+      const band = Math.max(6, H * 0.03);
+      for (let x = 0; x < W; x += band * 3) {
+        ["#1f5fa8", "#c9a227", "#c8401f"].forEach((c, i) => {
+          ctx.fillStyle = c;
+          ctx.fillRect(x + i * band, 0, band, band);
+        });
+      }
+      title(ctx, W, H, {
+        color: "#1a2b4a",
+        font: "Georgia, serif",
+        text: "HAX OF THE NILE",
+      });
+      caption(ctx, W, H, {
+        bg: "#1a2b4a",
+        rule: "#c9a227",
+        color: "#e8d5a3",
+        font: "Georgia, serif",
+        text: "Ideas that travel",
+      });
+    },
+  },
+  // Phoenicia: a trading ship on rolling waves under a purple sail
+  phoenicia: {
+    back(ctx, W, H, t) {
+      vertical(ctx, W, H, ["#efe6d6", "#c9dde6"]);
+      const sea = H * 0.62;
+      const bob = Math.sin(t * 0.9) * H * 0.012;
+      // the ship crosses slowly
+      const x = ((0.45 + t * 0.02) % 1.4) * W - W * 0.2;
+      ctx.fillStyle = "#6b4a2e";
+      ctx.beginPath();
+      ctx.moveTo(x - W * 0.12, sea - H * 0.04 + bob);
+      ctx.lineTo(x + W * 0.12, sea - H * 0.04 + bob);
+      ctx.lineTo(x + W * 0.08, sea + bob);
+      ctx.lineTo(x - W * 0.08, sea + bob);
+      ctx.fill();
+      ctx.fillRect(x - 2, sea - H * 0.3 + bob, 4, H * 0.27);
+      ctx.fillStyle = "#6a2c70";
+      ctx.fillRect(x - W * 0.07, sea - H * 0.28 + bob, W * 0.14, H * 0.18);
+      ctx.fillStyle = "#1e7fa3";
+      ctx.fillRect(0, sea, W, H - sea);
+      ctx.strokeStyle = "rgba(239,230,214,0.6)";
+      ctx.lineWidth = Math.max(2, H * 0.008);
+      for (let row = 0; row < 4; row++) {
+        ctx.beginPath();
+        const y = sea + H * (0.05 + row * 0.08);
+        for (let px = 0; px <= W; px += 8) {
+          const yy = y + Math.sin(px / (W * 0.05) + t * 1.1 + row) * H * 0.014;
+          if (px === 0) ctx.moveTo(px, yy);
+          else ctx.lineTo(px, yy);
+        }
+        ctx.stroke();
+      }
+    },
+    front(ctx, W, H) {
+      title(ctx, W, H, {
+        color: "#6a2c70",
+        font: "cursive",
+        text: "Hax, by sea",
+      });
+      caption(ctx, W, H, {
+        bg: "#2a1f3d",
+        color: "#efe6d6",
+        font: "Georgia, serif",
+        text: "Letters anyone can learn",
+      });
+    },
+  },
+  // Rome: marble columns, a road that runs to the horizon
+  rome: {
+    back(ctx, W, H, t) {
+      vertical(ctx, W, H, ["#cfe2ef", "#f1ece4"]);
+      // the road, its stones moving toward you
+      ctx.fillStyle = "#b9ad9b";
+      ctx.beginPath();
+      ctx.moveTo(W * 0.46, H * 0.5);
+      ctx.lineTo(W * 0.54, H * 0.5);
+      ctx.lineTo(W * 0.9, H);
+      ctx.lineTo(W * 0.1, H);
+      ctx.fill();
+      ctx.strokeStyle = "#8d8170";
+      ctx.lineWidth = 2;
+      for (let i = 0; i < 8; i++) {
+        const k = ((i / 8 + t * 0.05) % 1) ** 2;
+        const y = H * 0.5 + k * H * 0.5;
+        const half = W * (0.04 + k * 0.36);
+        ctx.beginPath();
+        ctx.moveTo(W / 2 - half, y);
+        ctx.lineTo(W / 2 + half, y);
+        ctx.stroke();
+      }
+      [0.06, 0.18, 0.82, 0.94].forEach((x) => {
+        ctx.fillStyle = "#f7f3ec";
+        ctx.fillRect(W * x - W * 0.035, H * 0.18, W * 0.07, H * 0.82);
+        ctx.fillStyle = "#ddd3c4";
+        ctx.fillRect(W * x - W * 0.05, H * 0.15, W * 0.1, H * 0.04);
+        ctx.strokeStyle = "#ddd3c4";
+        for (let f = -1; f <= 1; f++) {
+          ctx.beginPath();
+          ctx.moveTo(W * x + f * W * 0.012, H * 0.2);
+          ctx.lineTo(W * x + f * W * 0.012, H);
+          ctx.stroke();
+        }
+      });
+    },
+    front(ctx, W, H) {
+      frameBorder(ctx, W, H, "#9b1c1c", Math.max(3, W * 0.008));
+      title(ctx, W, H, {
+        color: "#3b2a2a",
+        font: "Georgia, serif",
+        text: "S·P·Q·HAX",
+      });
+      caption(ctx, W, H, {
+        bg: "#9b1c1c",
+        rule: "#c9a227",
+        color: "#f7f3ec",
+        font: "Georgia, serif",
+        text: "All roads carry ideas",
+      });
+    },
+  },
+  // scholars and scribes: a candlelit page, an illuminated border
+  scribes: {
+    back(ctx, W, H, t) {
+      fill(ctx, "#3f2d22", W, H);
+      const glow = 0.5 + Math.sin(t * 1.3) * 0.05;
+      const g = ctx.createRadialGradient(
+        W * 0.85,
+        H * 0.3,
+        0,
+        W * 0.85,
+        H * 0.3,
+        W * 0.6,
+      );
+      g.addColorStop(0, `rgba(255,214,140,${glow})`);
+      g.addColorStop(1, "rgba(255,214,140,0)");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+      // ruled lines of a page, written out slowly
+      ctx.fillStyle = "rgba(243,233,207,0.16)";
+      const lines = 9;
+      const done = (t * 0.6) % (lines + 2);
+      for (let i = 0; i < lines; i++) {
+        const w = Math.max(0, Math.min(1, done - i)) * W * 0.5;
+        ctx.fillRect(W * 0.08, H * (0.2 + i * 0.06), w, H * 0.012);
+      }
+    },
+    front(ctx, W, H) {
+      const b = Math.max(6, W * 0.02);
+      ctx.strokeStyle = "#d9ad3c";
+      ctx.lineWidth = b * 0.4;
+      ctx.strokeRect(b, b, W - b * 2, H - b * 2);
+      ctx.fillStyle = "#1e3f8a";
+      ctx.fillRect(b * 2, b * 2, H * 0.1, H * 0.1);
+      ctx.fillStyle = "#d9ad3c";
+      ctx.font = `bold ${Math.round(H * 0.08)}px Georgia, serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("H", b * 2 + H * 0.05, b * 2 + H * 0.053);
+      caption(ctx, W, H, {
+        bg: "#f3e9cf",
+        rule: "#b3261e",
+        color: "#2b1d14",
+        font: "Georgia, serif",
+        weight: "italic bold",
+        text: "Save it, translate it, pass it on",
+      });
+    },
+  },
+  // printing press: newsprint, a red second impression, a headline
+  press: {
+    back(ctx, W, H, t) {
+      fill(ctx, "#efe7d8", W, H);
+      ctx.fillStyle = "rgba(26,26,26,0.12)";
+      const cols = 4;
+      for (let c = 0; c < cols; c++) {
+        for (let r = 0; r < 14; r++) {
+          const w = (0.7 + ((c * 7 + r * 3) % 5) / 20) * (W / cols - W * 0.04);
+          ctx.fillRect(
+            W * 0.02 + c * (W / cols),
+            H * (0.24 + r * 0.045),
+            w,
+            H * 0.012,
+          );
+        }
+      }
+      // the roller passes now and then, leaving the page as it was
+      const x = ((t * 0.12) % 1.6) * W - W * 0.3;
+      ctx.fillStyle = "rgba(179,38,30,0.12)";
+      ctx.fillRect(x, 0, W * 0.08, H);
+    },
+    front(ctx, W, H) {
+      const h = Math.round(H * 0.14);
+      ctx.fillStyle = "#efe7d8";
+      ctx.fillRect(0, 0, W, h);
+      ctx.fillStyle = "#1a1a1a";
+      ctx.fillRect(0, h - 4, W, 4);
+      ctx.font = `bold ${Math.round(h * 0.6)}px Georgia, serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = "rgba(179,38,30,0.85)";
+      ctx.fillText(
+        "THE DAILY HAX",
+        W / 2 + h * 0.04,
+        h * 0.52 + h * 0.03,
+        W * 0.9,
+      );
+      ctx.fillStyle = "#1a1a1a";
+      ctx.fillText("THE DAILY HAX", W / 2, h * 0.52, W * 0.9);
+      caption(ctx, W, H, {
+        bg: "#1a1a1a",
+        color: "#efe7d8",
+        font: "Georgia, serif",
+        text: "Set it once, share it with everyone",
+      });
+    },
+  },
+  // Renaissance: a red chalk notebook, a wing being sketched
+  renaissance: {
+    back(ctx, W, H, t) {
+      vertical(ctx, W, H, ["#f1e2bf", "#e6d2a8", "#cdb27e"]);
+      ctx.strokeStyle = "rgba(138,59,34,0.45)";
+      ctx.lineWidth = Math.max(1.5, W * 0.003);
+      ctx.beginPath();
+      ctx.arc(W / 2, H * 0.45, H * 0.36, 0, TAU);
+      ctx.stroke();
+      ctx.strokeRect(W / 2 - H * 0.36, H * 0.09, H * 0.72, H * 0.72);
+      // the wing's ribs are drawn in one at a time, then start again
+      const ribs = 7;
+      const shown = Math.floor((t * 0.8) % (ribs + 3));
+      [-1, 1].forEach((side) => {
+        const ox = W / 2 + side * W * 0.42;
+        ctx.beginPath();
+        ctx.moveTo(ox, H * 0.3);
+        ctx.quadraticCurveTo(
+          W / 2 + side * W * 0.25,
+          H * 0.12,
+          W / 2 + side * W * 0.12,
+          H * 0.3,
+        );
+        ctx.stroke();
+        for (let i = 0; i < Math.min(ribs, shown); i++) {
+          const k = i / (ribs - 1);
+          const x = ox - side * k * W * 0.3;
+          ctx.beginPath();
+          ctx.moveTo(x, H * (0.3 - Math.sin(k * Math.PI) * 0.1));
+          ctx.lineTo(x - side * W * 0.02, H * 0.46);
+          ctx.stroke();
+        }
+      });
+    },
+    front(ctx, W, H) {
+      title(ctx, W, H, {
+        color: "#8a3b22",
+        font: "cursive",
+        weight: "italic bold",
+        text: "Codex HAX",
+      });
+      caption(ctx, W, H, {
+        bg: "rgba(230,210,168,0.9)",
+        rule: "#8a3b22",
+        color: "#5a3a22",
+        font: "cursive",
+        weight: "italic bold",
+        text: "Sketch it before it's possible",
+      });
+    },
+  },
+  // 1990s Gen X: a photocopied flyer, tape, a basement stage light
+  genx: {
+    back(ctx, W, H, t) {
+      fill(ctx, "#2a2a28", W, H);
+      // one stage light sweeping slowly
+      const a = Math.sin(t * 0.5) * 0.5;
+      ctx.save();
+      ctx.translate(W / 2, -H * 0.1);
+      ctx.rotate(a);
+      const g = ctx.createLinearGradient(0, 0, 0, H * 1.2);
+      g.addColorStop(0, "rgba(210,38,48,0.35)");
+      g.addColorStop(1, "rgba(210,38,48,0)");
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.moveTo(-W * 0.03, 0);
+      ctx.lineTo(W * 0.03, 0);
+      ctx.lineTo(W * 0.3, H * 1.2);
+      ctx.lineTo(-W * 0.3, H * 1.2);
+      ctx.fill();
+      ctx.restore();
+      ctx.fillStyle = "rgba(255,255,255,0.03)";
+      for (let y = 0; y < H; y += 5) {
+        ctx.fillRect(0, y, W, 2);
+      }
+    },
+    front(ctx, W, H) {
+      ctx.fillStyle = "rgba(233,228,216,0.55)";
+      [
+        [0, 0, -0.5],
+        [W, 0, 0.5],
+      ].forEach(([x, y, r]) => {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(r);
+        ctx.fillRect(-W * 0.09, H * 0.02, W * 0.18, H * 0.05);
+        ctx.restore();
+      });
+      title(ctx, W, H, {
+        color: "#d22630",
+        font: "Impact, sans-serif",
+        weight: "normal",
+        text: "HAX  ·  LIVE IN THE BASEMENT",
+      });
+      caption(ctx, W, H, {
+        bg: "#e9e4d8",
+        color: "#2a2a28",
+        font: "'Courier New', monospace",
+        text: "Some things are worth saving",
+      });
+    },
+  },
+  // the future we build: stars rushing past, streaks of red, gold and cyan
+  future: {
+    back(ctx, W, H, t) {
+      vertical(ctx, W, H, ["#05071a", "#0b1030", "#26306e"]);
+      STARS.forEach(([a, b], i) => {
+        // stars stream outward from the center
+        const k = (b + t * 0.08 * (1 + (i % 3))) % 1;
+        const x = W / 2 + (a - 0.5) * W * k * 2;
+        const y = H / 2 + (((i * 0.37) % 1) - 0.5) * H * k * 2;
+        ctx.fillStyle = `rgba(232,240,255,${0.3 + k * 0.7})`;
+        ctx.fillRect(x, y, 1 + k * 3, 1 + k * 3);
+      });
+      ["#bc204b", "#ffd21f", "#2fd3e0"].forEach((c, i) => {
+        ctx.save();
+        ctx.translate(0, H * (0.6 + i * 0.05));
+        ctx.rotate(-0.3);
+        const g = ctx.createLinearGradient(0, 0, W * 1.2, 0);
+        g.addColorStop(0, "rgba(0,0,0,0)");
+        g.addColorStop(0.5, c);
+        g.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.globalAlpha = 0.45;
+        ctx.fillStyle = g;
+        ctx.fillRect(-W * 0.1, 0, W * 1.3, H * 0.025);
+        ctx.restore();
+      });
+      ctx.globalAlpha = 1;
+    },
+    front(ctx, W, H) {
+      title(ctx, W, H, {
+        color: "#e8f0ff",
+        font: "sans-serif",
+        glow: "#2fd3e0",
+        text: "NEXT STOP: TOMORROW",
+      });
+      caption(ctx, W, H, {
+        bg: "rgba(11,16,48,0.88)",
+        rule: "#ffd21f",
+        color: "#ffd21f",
+        font: "sans-serif",
+        text: "We will build a better tomorrow",
+      });
+    },
+  },
   // terminal: green code rain and a prompt
   terminal: {
     back(ctx, W, H, t) {
