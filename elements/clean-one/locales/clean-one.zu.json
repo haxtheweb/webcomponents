@@ -1,4 +1,8 @@
 {
   "searchSiteContent": "Sesula okuqukethwe kwesayithi",
-  "typeToSearch": "Thayipha ukuze usesule"
+  "typeToSearch": "Thayipha ukuze usesule",
+  "skipToContent": "Yeqela kokuqukethwe",
+  "siteMenu": "Imenyu yesayithi",
+  "pageNavigation": "Ukuzulazula kwekhasi",
+  "backToTop": "Buyela phezulu"
 }

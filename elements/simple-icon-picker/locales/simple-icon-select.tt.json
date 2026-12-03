@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Иконаны сайлагыз",
+  "searchIcons": "Иконаларны эзләү",
+  "noIcon": "Икона юк",
+  "noIconsFoundFor": "\"{search}\" буенча иконалар табылмады",
+  "noIconsAvailable": "Иконалар юк",
+  "showingIcons": "{total} иконадан {shown}"
+}

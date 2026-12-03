@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Ba a iya loda saitunan SEO ba.",
   "noSeoSettings": "Babu saitunan SEO.",
   "normalizeSlugs": "Daidaita slugs",
-  "save": "Ajiye"
+  "save": "Ajiye",
+  "changed": "an canza",
+  "hasChanges": "yana da canje-canje",
+  "off": "A kashe",
+  "on": "A kunne",
+  "seo": "SEO"
 }

@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Сайттын скелетин жүктөп алуу мүмкүн болбоду.",
   "saveTemplateNotConfigured": "Шаблонду сактоо чекити конфигурацияланган эмес.",
   "savedToTemplates": "{siteName} шаблондорго сакталды!",
-  "unableToSaveTemplate": "Сайтты шаблон катары сактоо мүмкүн болбоду."
+  "unableToSaveTemplate": "Сайтты шаблон катары сактоо мүмкүн болбоду.",
+  "siteStatus": "Сайттын абалы",
+  "pageCheckFix": "Оңдой турган {count}",
+  "pageCheckReview": "Карап чыга турган {count}",
+  "pageCheckClear": "Баракты текшерүү: таза",
+  "unpublishedChanges": "Жарыялана элек {count}",
+  "published": "Жарыяланган",
+  "pageCheckNotRun": "Баракты текшерүү жүргүзүлгөн жок",
+  "runPageCheck": "Баракты текшерүү",
+  "archived": "Архивделген",
+  "restore": "Калыбына келтирүү",
+  "siteRestored": "{siteName} калыбына келтирилди",
+  "siteRestoreFailed": "{siteName} калыбына келтирилбей калды",
+  "siteDownloadFailed": "{siteName} жүктөлүп алынбай калды"
 }

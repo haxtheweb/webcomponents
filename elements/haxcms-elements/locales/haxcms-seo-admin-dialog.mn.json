@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "SEO тохиргоог ачаалж чадсангүй.",
   "noSeoSettings": "SEO тохиргоо байхгүй.",
   "normalizeSlugs": "Slug-уудыг хэвжүүлэх",
-  "save": "Хадгалах"
+  "save": "Хадгалах",
+  "changed": "өөрчлөгдсөн",
+  "hasChanges": "өөрчлөлттэй",
+  "off": "Унтраасан",
+  "on": "Асаасан",
+  "seo": "SEO"
 }

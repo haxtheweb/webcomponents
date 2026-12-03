@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "د پاڼې له کړنو، د خاکې کړنو او اړوندو اداري بهیرونو څخه د پاڼو د ړنګولو اجازه ورکوي.",
   "outlineDesignerFeatureLabel": "د خاکې ډیزاینر",
   "outlineDesignerFeatureDescription": "د سایټ د جوړښت وسیلې فعالوي، په ګډون د خاکې کړنو او د جوړښت اداري عملیاتو.",
-  "styleGuideFeatureLabel": "د سټایل لارښود",
-  "styleGuideFeatureDescription": "په اداري وسیلو او د قوماندې لټون لنډلارو کې د سټایل لارښود ته لاسرسی ښیي.",
   "insightsFeatureLabel": "راپورونه",
   "insightsFeatureDescription": "په اداره او د قوماندې لټون کې راپورونه فعالوي ترڅو د تحلیل او بصیرت لیدونه شتون ولري.",
   "siteManifestFeatureLabel": "د سایټ تنظیمات",
   "siteManifestFeatureDescription": "د جزیاتو، بلاکونو او سمونګر تنظیماتو لپاره د سایټ تنظیماتو برخې کنټرولوي.",
   "themeManifestFeatureLabel": "د بڼې تنظیمات",
   "themeManifestFeatureDescription": "د سایټ په اداره کې د بڼې/تیم تنظیماتو برخه فعالوي.",
+  "paletteFeatureLabel": "رنګ‌ټولګه بدله کړئ",
+  "paletteFeatureDescription": "د سایټ خاوندانو ته اجازه ورکوي چې د رنګونو ټولګه بدله کړي. د کټ ټاکلې رنګ‌ټولګې ساتلو لپاره یې بند کړئ.",
   "authorManifestFeatureLabel": "د لیکوال تنظیمات",
   "authorManifestFeatureDescription": "د سایټ په اداره کې د لیکوال پروفایل او د لیکوال میټاډېټا تنظیمات فعالوي.",
   "seoManifestFeatureLabel": "د SEO تنظیمات",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "آنلاین رسنیو لټون",
   "onlineMediaFeatureDescription": "آنلاین رسنیز ادغامونه او د لرې رسنیو د لټون سرچینې فعالوي.",
   "communityFeatureLabel": "ټولنیز لاسرسی",
-  "communityFeatureDescription": "د ټولنې اړوند د قوماندې لټون شرایط او د لاسرسي پر بنسټ کړنې فعالوي."
+  "communityFeatureDescription": "د ټولنې اړوند د قوماندې لټون شرایط او د لاسرسي پر بنسټ کړنې فعالوي.",
+  "changed": "بدل شوی",
+  "featureOff": "{label} بند",
+  "featureOn": "{label} فعال",
+  "featuresOnCount": "له {total} څخه {on} فعال"
 }

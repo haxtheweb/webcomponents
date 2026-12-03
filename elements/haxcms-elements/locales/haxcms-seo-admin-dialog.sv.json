@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Det gick inte att läsa in SEO-inställningar.",
   "noSeoSettings": "Inga SEO-inställningar är tillgängliga.",
   "normalizeSlugs": "Normalisera slugs",
-  "save": "Spara"
+  "save": "Spara",
+  "changed": "ändrad",
+  "hasChanges": "har ändringar",
+  "off": "Av",
+  "on": "På",
+  "seo": "SEO"
 }

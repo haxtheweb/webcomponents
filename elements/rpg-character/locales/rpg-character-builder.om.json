@@ -148,15 +148,5 @@
   "hair6": "Cuquliisa magariisa",
   "hair7": "Cuquliisa dukkanaa'aa",
   "hair8": "Magaala",
-  "hair9": "Boora",
-  "look": "Bifa",
-  "style": "Haalaa",
-  "gear": "Meeshaalee",
-  "extras": "Dabalataa",
-  "body": "Qaama",
-  "faceItem": "Ispeektaakilii",
-  "accessory": "Miidhagsa morma",
-  "previous": "{name} kan duraa",
-  "next": "{name} itti aanu",
-  "variant": "{total} keessaa {current}"
+  "hair9": "Boora"
 }

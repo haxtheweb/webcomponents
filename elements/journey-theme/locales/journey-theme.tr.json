@@ -7,5 +7,7 @@
   "siteSections": "Site bölümleri",
   "pageOfTotal": "Sayfa {current} / {total}",
   "siteGenerated": "Site oluşturulma tarihi: {date}",
-  "licenseGraphic": "{license} grafiği"
+  "licenseGraphic": "{license} grafiği",
+  "addBanner": "Afiş ekle",
+  "addBannerHint": "Çift tıklayın veya buraya bir görsel bırakın"
 }

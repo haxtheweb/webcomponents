@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Zure arreta behar du",
+  "needsAttentionLabel": "Zure arreta behar du: {summary}",
+  "pageCheck": "Orri-egiaztapena",
+  "notPublished": "Oraindik argitaratu gabe",
+  "sitesToFix": "{count} gune konpontzeko",
+  "siteToFix": "Gune 1 konpontzeko",
+  "sitesToReview": "{count} berrikusteko",
+  "sitesUnpublished": "{count} argitaratu gabeko aldaketekin",
+  "allClear": "Zure gune guztiak ondo daude",
+  "nothingYet": "Ezerk ez du zure arreta behar",
+  "pageCheckFix": "Orri-egiaztapena: {count} konpontzeko",
+  "pageCheckReview": "Orri-egiaztapena: {count} berrikusteko",
+  "unpublishedChange": "Argitaratu gabeko aldaketa 1",
+  "unpublishedChanges": "Argitaratu gabeko {count} aldaketa"
+}

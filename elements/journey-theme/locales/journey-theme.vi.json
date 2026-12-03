@@ -7,5 +7,7 @@
   "siteSections": "Các mục của trang web",
   "pageOfTotal": "Trang {current} / {total}",
   "siteGenerated": "Trang web được tạo: {date}",
-  "licenseGraphic": "Hình {license}"
+  "licenseGraphic": "Hình {license}",
+  "addBanner": "Thêm biểu ngữ",
+  "addBannerHint": "Nhấp đúp, hoặc thả hình vào đây"
 }

@@ -7,5 +7,8 @@
   "toggleDarkMode": "Вклучи/исклучи темен режим",
   "pageNavigation": "Навигација низ страници",
   "menu": "Мени",
-  "close": "Затвори"
+  "close": "Затвори",
+  "footerNavigation": "Навигација во подножјето",
+  "primaryNavigation": "Главна навигација",
+  "returnToTop": "Врати се на врвот"
 }

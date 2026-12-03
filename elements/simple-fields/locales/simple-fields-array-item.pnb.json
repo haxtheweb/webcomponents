@@ -2,7 +2,8 @@
   "reorderThisItem": "ایس آئٹم دی ترتیب بدلو",
   "up": "اُتے",
   "down": "تھلے",
-  "toggleExpand": "کھولو/بند کرو",
+  "showItemFields": "ایس شے دے سارے خانے وکھاؤ",
+  "hideItemFields": "ایس شے دے خانے لکاؤ",
   "copyThisItem": "ایہہ آئٹم کاپی کرو",
   "remove": "ہٹاؤ"
 }

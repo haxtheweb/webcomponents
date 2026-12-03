@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Sahypa hereketlerinden, meýilnama hereketlerinden we degişli admin akymlaryndan sahypalary pozmaga rugsat berýär.",
   "outlineDesignerFeatureLabel": "Meýilnama dizaýneri",
   "outlineDesignerFeatureDescription": "Meýilnama hereketleri we Gurluş admin amallary ýaly saýt gurluşy gurallaryny açýar.",
-  "styleGuideFeatureLabel": "Stil gollanmasy",
-  "styleGuideFeatureDescription": "Admin gurallarynda we buýruk gözleg gysga ýollarynda Stil gollanmasyna girişi görkezýär.",
   "insightsFeatureLabel": "Hasabatlar",
   "insightsFeatureDescription": "Analitika we içgin görnüşler elýeterli bolar ýaly, adminde we buýruk gözleginde Hasabatlary açýar.",
   "siteManifestFeatureLabel": "Saýt sazlamalary",
   "siteManifestFeatureDescription": "Jikme-jiklikler, Bloklar we Redaktor konfigurasiýasy üçin Saýt sazlamalary bölümlerini dolandyrýar.",
   "themeManifestFeatureLabel": "Tema sazlamalary",
   "themeManifestFeatureDescription": "Saýt administrirlemesinde Daşky görnüş/Tema sazlamalary bölümini açýar.",
+  "paletteFeatureLabel": "Palitrany üýtget",
+  "paletteFeatureDescription": "Saýt eýelerine reňk palitrasyny üýtgetmäge mümkinçilik berýär. Toplumyň bellän palitrasyny saklamak üçin öçüriň.",
   "authorManifestFeatureLabel": "Awtor sazlamalary",
   "authorManifestFeatureDescription": "Saýt administrirlemesinde awtor profilini we awtor metamaglumatlary sazlamalaryny açýar.",
   "seoManifestFeatureLabel": "SEO sazlamalary",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Onlaýn media gözlegi",
   "onlineMediaFeatureDescription": "Onlaýn media integrasiýalaryny we uzakdaky media gözleg çeşmelerini açýar.",
   "communityFeatureLabel": "Jemgyýetçilik bilen işleşmek",
-  "communityFeatureDescription": "Jemgyýet bilen bagly buýruk gözleg kontekstini we jemgyýete gönükdirilen hereketleri açýar."
+  "communityFeatureDescription": "Jemgyýet bilen bagly buýruk gözleg kontekstini we jemgyýete gönükdirilen hereketleri açýar.",
+  "changed": "üýtgedildi",
+  "featureOff": "{label} öçük",
+  "featureOn": "{label} açyk",
+  "featuresOnCount": "{total} sanydan {on} açyk"
 }

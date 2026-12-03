@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Скелетът на сайта не може да бъде изтеглен.",
   "saveTemplateNotConfigured": "Крайната точка за запазване на шаблон не е конфигурирана.",
   "savedToTemplates": "{siteName} е запазен в шаблоните!",
-  "unableToSaveTemplate": "Сайтът не може да бъде запазен като шаблон."
+  "unableToSaveTemplate": "Сайтът не може да бъде запазен като шаблон.",
+  "siteStatus": "Състояние на сайта",
+  "pageCheckFix": "{count} за поправяне",
+  "pageCheckReview": "{count} за преглед",
+  "pageCheckClear": "Проверката на страницата е чиста",
+  "unpublishedChanges": "{count} непубликувани",
+  "published": "Публикуван",
+  "pageCheckNotRun": "Проверката на страницата не е изпълнявана",
+  "runPageCheck": "Изпълнение на проверка на страницата",
+  "archived": "Архивиран",
+  "restore": "Възстановяване",
+  "siteRestored": "{siteName} е възстановен",
+  "siteRestoreFailed": "{siteName} не може да бъде възстановен",
+  "siteDownloadFailed": "{siteName} не може да бъде изтеглен"
 }

@@ -148,15 +148,5 @@
   "hair6": "Blágrænt",
   "hair7": "Indígó",
   "hair8": "Brúnt",
-  "hair9": "Ljóst",
-  "look": "Útlit",
-  "style": "Stíll",
-  "gear": "Búnaður",
-  "extras": "Aukahlutir",
-  "body": "Líkami",
-  "faceItem": "Gleraugu",
-  "accessory": "Hálsskart",
-  "previous": "Fyrri {name}",
-  "next": "Næsta {name}",
-  "variant": "{current} af {total}"
+  "hair9": "Ljóst"
 }

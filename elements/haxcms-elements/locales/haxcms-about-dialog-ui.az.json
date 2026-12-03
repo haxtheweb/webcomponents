@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Sayt API müqaviləsini {openapi} ünvanında araşdırın.",
   "learnMoreInTheHaxEcosystem": "HAX ekosistemində ətraflı öyrənin:",
   "dataFormatsGuide": "Məlumat formatları bələdçisi",
-  "haxAiOverview": "HAX AI icmalı"
+  "haxAiOverview": "HAX AI icmalı",
+  "shortcutContextLabel": "Qısayol konteksti"
 }

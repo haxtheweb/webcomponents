@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Berî barkirina ezmûna malperê gerokên evergreen bixwaze.",
   "unableToLoadSiteDetails": "Hûrgiliyên malperê nayên barkirin.",
   "noSiteDetails": "Tu hûrgiliyên malperê berdest nînin.",
-  "save": "Tomar bike"
+  "save": "Tomar bike",
+  "changed": "guherî",
+  "off": "Girtî",
+  "on": "Vekirî",
+  "titleRequired": "Ji bo malperê sernavekî binivîse."
 }

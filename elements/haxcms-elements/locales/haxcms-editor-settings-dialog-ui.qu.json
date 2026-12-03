@@ -9,5 +9,6 @@
   "novice": "Qallariq",
   "expert": "Yachaysapa",
   "toolbarPreviewAlt": "{audience} allichay barrap qhawarichiynin",
-  "savingEditorSettingsFailed": "Allichaq churanakunata waqaychay pantarqan: {error}"
+  "savingEditorSettingsFailed": "Allichaq churanakunata waqaychay pantarqan: {error}",
+  "changed": "tikrasqa"
 }

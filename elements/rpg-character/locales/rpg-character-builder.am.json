@@ -148,15 +148,5 @@
   "hair6": "ሰማያዊ አረንጓዴ",
   "hair7": "ኢንዲጎ",
   "hair8": "ቡናማ",
-  "hair9": "ወርቃማ",
-  "look": "ገጽታ",
-  "style": "ዘይቤ",
-  "gear": "መሳሪያ",
-  "extras": "ተጨማሪዎች",
-  "body": "አካል",
-  "faceItem": "መነጽር",
-  "accessory": "የአንገት ጌጥ",
-  "previous": "ቀዳሚ {name}",
-  "next": "ቀጣይ {name}",
-  "variant": "{current} ከ{total}"
+  "hair9": "ወርቃማ"
 }

@@ -148,15 +148,5 @@
   "hair6": "Tiri",
   "hair7": "Indigo",
   "hair8": "Shava",
-  "hair9": "Bhuronde",
-  "look": "Chitarisiko",
-  "style": "Maitiro",
-  "gear": "Zvishandiso",
-  "extras": "Zvimwe",
-  "body": "Muviri",
-  "faceItem": "Magirazi",
-  "accessory": "Chekupfeka pamutsipa",
-  "previous": "{name} yapfuura",
-  "next": "{name} inotevera",
-  "variant": "{current} kubva pa{total}"
+  "hair9": "Bhuronde"
 }

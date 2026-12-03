@@ -1,4 +1,8 @@
 {
   "searchSiteContent": "സൈറ്റ് ഉള്ളടക്കം തിരയുക",
-  "typeToSearch": "തിരയാൻ ടൈപ്പ് ചെയ്യുക"
+  "typeToSearch": "തിരയാൻ ടൈപ്പ് ചെയ്യുക",
+  "skipToContent": "ഉള്ളടക്കത്തിലേക്ക് പോകുക",
+  "siteMenu": "സൈറ്റ് മെനു",
+  "pageNavigation": "പേജ് നാവിഗേഷൻ",
+  "backToTop": "മുകളിലേക്ക് മടങ്ങുക"
 }

@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "要求使用常青浏览器才能加载站点体验。",
   "unableToLoadSiteDetails": "无法加载站点详细信息。",
   "noSiteDetails": "没有可用的站点详细信息。",
-  "save": "保存"
+  "save": "保存",
+  "changed": "已更改",
+  "off": "关",
+  "on": "开",
+  "titleRequired": "请输入站点标题。"
 }

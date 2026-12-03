@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Aktuelle (Evergreen-)Browser verlangen, bevor die Website geladen wird.",
   "unableToLoadSiteDetails": "Website-Details konnten nicht geladen werden.",
   "noSiteDetails": "Keine Website-Details verfügbar.",
-  "save": "Speichern"
+  "save": "Speichern",
+  "changed": "geändert",
+  "off": "Aus",
+  "on": "An",
+  "titleRequired": "Geben Sie einen Titel für die Website ein."
 }

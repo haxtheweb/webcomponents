@@ -148,15 +148,5 @@
   "hair6": "Blågrøn",
   "hair7": "Indigo",
   "hair8": "Brun",
-  "hair9": "Blond",
-  "look": "Udseende",
-  "style": "Stil",
-  "gear": "Udstyr",
-  "extras": "Ekstra",
-  "body": "Krop",
-  "faceItem": "Briller",
-  "accessory": "Halsudstyr",
-  "previous": "Forrige {name}",
-  "next": "Næste {name}",
-  "variant": "{current} af {total}"
+  "hair9": "Blond"
 }

@@ -43,5 +43,7 @@
   "appearanceNote": "Konfiguratu zure gunearen gaia, paleta, marka eta diseinu-eskualdeak.",
   "noAppearanceSettings": "Ez dago itxura-ezarpenik erabilgarri.",
   "themePreview": "Gaiaren aurrebista",
-  "save": "Gorde"
+  "save": "Gorde",
+  "accentNone": "Bat ere ez",
+  "changed": "aldatuta"
 }

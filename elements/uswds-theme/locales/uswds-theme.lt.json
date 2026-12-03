@@ -7,5 +7,8 @@
   "toggleDarkMode": "Perjungti tamsųjį režimą",
   "pageNavigation": "Puslapių naršymas",
   "menu": "Meniu",
-  "close": "Uždaryti"
+  "close": "Uždaryti",
+  "footerNavigation": "Poraštės naršymas",
+  "primaryNavigation": "Pagrindinis naršymas",
+  "returnToTop": "Grįžti į viršų"
 }

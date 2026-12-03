@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "Paleti iri kushanda uye yakasarudzwa",
   "currentlyActivePalette": "Paleti iri kushanda",
   "selectedPaletteToApply": "Paleti yakasarudzwa kuti ishandiswe",
-  "paletteNumber": "Paleti {number}"
+  "paletteNumber": "Paleti {number}",
+  "activePaletteLabel": "Paleti iri kushanda",
+  "colorNumber": "Ruvara {number}"
 }

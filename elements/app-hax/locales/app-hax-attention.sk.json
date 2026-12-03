@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Vyžaduje vašu pozornosť",
+  "needsAttentionLabel": "Vyžaduje vašu pozornosť: {summary}",
+  "pageCheck": "Kontrola stránok",
+  "notPublished": "Zatiaľ nezverejnené",
+  "sitesToFix": "Weby na opravu: {count}",
+  "siteToFix": "1 web na opravu",
+  "sitesToReview": "Na kontrolu: {count}",
+  "sitesUnpublished": "S nezverejnenými zmenami: {count}",
+  "allClear": "Všetky vaše weby sú v poriadku",
+  "nothingYet": "Nič nevyžaduje vašu pozornosť",
+  "pageCheckFix": "Kontrola stránok: na opravu {count}",
+  "pageCheckReview": "Kontrola stránok: na kontrolu {count}",
+  "unpublishedChange": "1 nezverejnená zmena",
+  "unpublishedChanges": "Nezverejnené zmeny: {count}"
+}

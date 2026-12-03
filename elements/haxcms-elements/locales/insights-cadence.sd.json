@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "اهم انگ",
+  "flow": "وهڪرو",
+  "flowNote": "پنجن حصن مان، {n} سبقن ۾",
+  "cadences": "سبق جيڪي پورا ٿين ٿا",
+  "cadencesNote": "اصلي ڪيڊنس تي ختم ٿين ٿا",
+  "rests": "وقفا",
+  "restsNote": "خالي صفحا، خاموشي طور وڄايل",
+  "blankPages": "سبق جا خالي صفحا",
+  "blankNote": "ڪو مواد ناهي ۽ انهن هيٺ ڪجهه به ناهي",
+  "lessonLevel": "سبق خاڪي جي سطح تي آهن",
+  "lessonLevelAuto": "خودڪار (سطح {n})",
+  "lessonLevelN": "سطح {n}"
+}

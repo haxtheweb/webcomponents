@@ -2,7 +2,8 @@
   "reorderThisItem": "Erġa' ordna dan l-oġġett",
   "up": "Fuq",
   "down": "Isfel",
-  "toggleExpand": "Aqleb l-espansjoni",
+  "showItemFields": "Uri l-oqsma kollha għal dan l-oġġett",
+  "hideItemFields": "Aħbi l-oqsma għal dan l-oġġett",
   "copyThisItem": "Ikkopja dan l-oġġett",
   "remove": "Neħħi"
 }

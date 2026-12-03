@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "Η τρέχουσα ενεργή και επιλεγμένη παλέτα",
   "currentlyActivePalette": "Η τρέχουσα ενεργή παλέτα",
   "selectedPaletteToApply": "Επιλεγμένη παλέτα προς εφαρμογή",
-  "paletteNumber": "Παλέτα {number}"
+  "paletteNumber": "Παλέτα {number}",
+  "activePaletteLabel": "Ενεργή παλέτα",
+  "colorNumber": "Χρώμα {number}"
 }

@@ -14,5 +14,13 @@
   "selectAllButton": "Họrọ ha niile",
   "deselectAllButton": "Wepụ nhọrọ niile",
   "selectedOfAvailable": "Ahọrọ {selected} / {total} dị",
-  "savingBlocksFailed": "Ichekwa ngọngọ dara: {error}"
+  "savingBlocksFailed": "Ichekwa ngọngọ dara: {error}",
+  "blockOff": "{title} agbanyụọ",
+  "blockOn": "{title} agbanye",
+  "blocksChanged": "Ngọngọ {count}",
+  "changed": "gbanwere",
+  "closePreview": "Mechie nlele mbụ",
+  "groupActions": "Ngọngọ {category}",
+  "groupCount": "{selected} n'ime {total} agbanye",
+  "previewOf": "Lelee {title}"
 }

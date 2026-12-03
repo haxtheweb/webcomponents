@@ -43,5 +43,7 @@
   "appearanceNote": "Nakonfigurujte motiv, paletu, branding a oblasti rozvržení svého webu.",
   "noAppearanceSettings": "Nejsou k dispozici žádná nastavení vzhledu.",
   "themePreview": "Náhled motivu",
-  "save": "Uložit"
+  "save": "Uložit",
+  "accentNone": "Žádný",
+  "changed": "změněno"
 }

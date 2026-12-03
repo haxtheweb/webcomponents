@@ -14,5 +14,13 @@
   "selectAllButton": "ሁሉንም ምረጥ",
   "deselectAllButton": "ሁሉንም አትምረጥ",
   "selectedOfAvailable": "{selected} ተመርጠዋል / {total} ይገኛሉ",
-  "savingBlocksFailed": "ብሎኮችን ማስቀመጥ አልተሳካም: {error}"
+  "savingBlocksFailed": "ብሎኮችን ማስቀመጥ አልተሳካም: {error}",
+  "blockOff": "{title} ጠፍቷል",
+  "blockOn": "{title} በርቷል",
+  "blocksChanged": "{count} ብሎኮች",
+  "changed": "ተቀይሯል",
+  "closePreview": "ቅድመ-ዕይታን ዝጋ",
+  "groupActions": "የ{category} ብሎኮች",
+  "groupCount": "ከ{total} {selected} በርተዋል",
+  "previewOf": "የ{title} ቅድመ-ዕይታ"
 }

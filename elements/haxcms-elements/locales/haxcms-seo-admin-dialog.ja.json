@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "SEO 設定を読み込めません。",
   "noSeoSettings": "利用できる SEO 設定はありません。",
   "normalizeSlugs": "スラッグを正規化",
-  "save": "保存"
+  "save": "保存",
+  "changed": "変更あり",
+  "hasChanges": "変更あり",
+  "off": "オフ",
+  "on": "オン",
+  "seo": "SEO"
 }

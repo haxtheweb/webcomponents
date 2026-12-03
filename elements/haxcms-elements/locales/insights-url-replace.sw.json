@@ -1,0 +1,17 @@
+{
+  "heading": "Badilisha URL",
+  "hint": "Badilisha mwanzo wa viungo na vyanzo vya media vinavyolingana",
+  "find": "URL inaanza na",
+  "findHelp": "Kwa mfano https://media.example.edu/",
+  "replace": "Badilisha kwa",
+  "replaceHelp": "Acha tupu ili URL zianze na sehemu iliyobaki",
+  "preview": "Tafuta URL",
+  "matches": "URL {n} kwenye kurasa {pages} zinaanza na {find}.",
+  "matchesOne": "URL 1 kwenye ukurasa 1 inaanza na {find}.",
+  "matchesOnePage": "URL {n} kwenye ukurasa 1 zinaanza na {find}.",
+  "none": "Hakuna URL ambazo tovuti inaweza kubadilisha zinazoanza na {find}.",
+  "value": "URL ya zamani na mpya",
+  "save": "Badilisha URL",
+  "caption": "URL za kubadilisha",
+  "checkFirst": "URL mpya hazikaguliwi kabla ya kuhifadhi; endesha ukaguzi wa viungo vya nje baada ya kuhifadhi ili kuthibitisha kuwa zinajibu."
+}

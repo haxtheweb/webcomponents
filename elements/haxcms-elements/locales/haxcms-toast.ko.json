@@ -1,0 +1,10 @@
+{
+  "close": "닫기",
+  "info": "정보",
+  "success": "완료",
+  "warning": "경고",
+  "danger": "문제",
+  "working": "작업 중",
+  "incorrect": "틀림",
+  "assistant": "Future"
+}

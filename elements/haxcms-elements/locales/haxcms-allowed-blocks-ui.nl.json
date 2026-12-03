@@ -14,5 +14,13 @@
   "selectAllButton": "Alles selecteren",
   "deselectAllButton": "Alles deselecteren",
   "selectedOfAvailable": "{selected} geselecteerd / {total} beschikbaar",
-  "savingBlocksFailed": "Opslaan van blokken mislukt: {error}"
+  "savingBlocksFailed": "Opslaan van blokken mislukt: {error}",
+  "blockOff": "{title} uit",
+  "blockOn": "{title} aan",
+  "blocksChanged": "{count} blokken",
+  "changed": "gewijzigd",
+  "closePreview": "Voorbeeld sluiten",
+  "groupActions": "Blokken voor {category}",
+  "groupCount": "{selected} van {total} aan",
+  "previewOf": "Voorbeeld van {title}"
 }

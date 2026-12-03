@@ -32,5 +32,8 @@
   "answered": "Kutichisqa",
   "done": "Tukusqa",
   "percentComplete": "{percent}% tukusqa",
-  "complete": "Tukusqa"
+  "complete": "Tukusqa",
+  "editorTools": "Allichaqpa llamk'anankuna",
+  "showTracked": "Ima qatipasqata rikuchiy",
+  "showTrackedDetail": "Panqapi sapa blukita unanchan: ima ñawpaqman riypaq yupakun, ima willakuykunata kachan, ima mana pipas willasqan. Kay kitita allichayta atiqkunallam kayta rikunku."
 }

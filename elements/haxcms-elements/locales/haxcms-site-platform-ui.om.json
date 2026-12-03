@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Gochaalee fuulaa, gochaalee qabiyyee fi adeemsa bulchiinsaa walqabatan irraa fuulota haquu hayyama.",
   "outlineDesignerFeatureLabel": "Dizaayinara qabiyyee",
   "outlineDesignerFeatureDescription": "Meeshaalee caasaa marsariitii, gochaalee qabiyyee fi hojiiwwan bulchiinsa Caasaa dabalatee, dandeessisa.",
-  "styleGuideFeatureLabel": "Qajeelfama haala",
-  "styleGuideFeatureDescription": "Meeshaalee bulchiinsaa fi karaa gabaabduu barbaacha ajajaa keessatti argannoo Qajeelfama Haalaa agarsiisa.",
   "insightsFeatureLabel": "Gabaasota",
   "insightsFeatureDescription": "Ilaalchi xiinxalaa fi hubannoo akka argamuuf Gabaasota bulchiinsaa fi barbaacha ajajaa keessatti dandeessisa.",
   "siteManifestFeatureLabel": "Qindaa'ina marsariitii",
   "siteManifestFeatureDescription": "Kutaalee Qindaa'ina Marsariitii Bal'inaa, Boolokiiwwanii fi qindaa'ina Gulaalaatiif to'ata.",
   "themeManifestFeatureLabel": "Qindaa'ina teemii",
   "themeManifestFeatureDescription": "Bulchiinsa marsariitii keessatti kutaa qindaa'ina Bifaa/Teemii dandeessisa.",
+  "paletteFeatureLabel": "Paaleetii jijjiiri",
+  "paletteFeatureDescription": "Abbootiin marsariitii paaleetii halluu akka jijjiiran hayyama. Paaleetii Kiitiin kaa'e eeguuf dhaamsi.",
   "authorManifestFeatureLabel": "Qindaa'ina barreessaa",
   "authorManifestFeatureDescription": "Bulchiinsa marsariitii keessatti piroofaayilii barreessaa fi qindaa'ina metaadaataa barreessaa dandeessisa.",
   "seoManifestFeatureLabel": "Qindaa'ina SEO",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Barbaacha miidiyaa toora interneetii",
   "onlineMediaFeatureDescription": "Walitti hidhamiinsa miidiyaa toora interneetii fi madda barbaacha miidiyaa fagoo dandeessisa.",
   "communityFeatureLabel": "Gahumsa hawaasaa",
-  "communityFeatureDescription": "Haala barbaacha ajajaa hawaasa wajjin walqabatu fi gochaalee gahumsa irratti xiyyeeffatan dandeessisa."
+  "communityFeatureDescription": "Haala barbaacha ajajaa hawaasa wajjin walqabatu fi gochaalee gahumsa irratti xiyyeeffatan dandeessisa.",
+  "changed": "jijjiirame",
+  "featureOff": "{label} dhaameera",
+  "featureOn": "{label} baneera",
+  "featuresOnCount": "{total} keessaa {on} banaa"
 }

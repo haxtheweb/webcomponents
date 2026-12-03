@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Zaɓi alama",
+  "searchIcons": "Nemi alamomi",
+  "noIcon": "Babu alama",
+  "noIconsFoundFor": "Ba a sami alamomi don \"{search}\" ba",
+  "noIconsAvailable": "Babu alamomin da ake da su",
+  "showingIcons": "Alamomi {shown} daga {total}"
+}

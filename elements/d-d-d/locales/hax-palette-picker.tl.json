@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "Kasalukuyang aktibo at napiling palette",
   "currentlyActivePalette": "Kasalukuyang aktibong palette",
   "selectedPaletteToApply": "Napiling palette na ilalapat",
-  "paletteNumber": "Palette {number}"
+  "paletteNumber": "Palette {number}",
+  "activePaletteLabel": "Aktibong paleta",
+  "colorNumber": "Kulay {number}"
 }

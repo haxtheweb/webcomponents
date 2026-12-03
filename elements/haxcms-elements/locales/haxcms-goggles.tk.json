@@ -7,7 +7,7 @@
   "lensFlagSay": "Bellik linzasy. Habar bermek ýa-da arzuw etmek isleýän bölegiňizi saýlaň.",
   "lensesOffSay": "Linzalar öçük. Ulgam adatdakysy ýaly işleýär; gyralary äýnegiň entek dakylgydygyny görkezýär.",
   "followingSay": "{name} yzarlanýar: onuň ýasan ähli zatlary çyzykly görkezilýär. Başga kimiň ýasandygyny görmek üçin islendik bölege basyň.",
-  "putOnSay": "Siz Future Traveler-iň görýän zatlaryny görýärsiňiz. Nähili ýasalandygyny görmek üçin islendik zada gönükdiriň.",
+  "putOnSay": "Siz Future Traveler-iň görýän zadyny görýärsiňiz. {lens}",
   "takeOffSay": "Äýnek çykaryldy.",
   "holdingSay": "{tag} üstünde saklanýar. Goýbermek üçin Escape basyň.",
   "seeItAlone": "Ýeke özüni gör",

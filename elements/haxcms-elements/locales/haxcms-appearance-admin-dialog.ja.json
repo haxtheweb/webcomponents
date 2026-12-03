@@ -43,5 +43,7 @@
   "appearanceNote": "サイトのテーマ、パレット、ブランディング、レイアウト領域を設定します。",
   "noAppearanceSettings": "利用できる外観設定はありません。",
   "themePreview": "テーマのプレビュー",
-  "save": "保存"
+  "save": "保存",
+  "accentNone": "なし",
+  "changed": "変更あり"
 }

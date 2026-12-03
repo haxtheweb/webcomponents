@@ -7,5 +7,8 @@
   "toggleDarkMode": "ダークモードの切り替え",
   "pageNavigation": "ページナビゲーション",
   "menu": "メニュー",
-  "close": "閉じる"
+  "close": "閉じる",
+  "footerNavigation": "フッターナビゲーション",
+  "primaryNavigation": "メインナビゲーション",
+  "returnToTop": "トップへ戻る"
 }

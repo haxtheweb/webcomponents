@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "தள எலும்புக்கூட்டைப் பதிவிறக்க முடியவில்லை.",
   "saveTemplateNotConfigured": "வார்ப்புரு சேமிப்பு endpoint உள்ளமைக்கப்படவில்லை.",
   "savedToTemplates": "{siteName} வார்ப்புருக்களில் சேமிக்கப்பட்டது!",
-  "unableToSaveTemplate": "தளத்தை வார்ப்புருவாகச் சேமிக்க முடியவில்லை."
+  "unableToSaveTemplate": "தளத்தை வார்ப்புருவாகச் சேமிக்க முடியவில்லை.",
+  "siteStatus": "தள நிலை",
+  "pageCheckFix": "சரிசெய்ய {count}",
+  "pageCheckReview": "மதிப்பாய்வு செய்ய {count}",
+  "pageCheckClear": "பக்கச் சரிபார்ப்பு சரி",
+  "unpublishedChanges": "{count} வெளியிடப்படவில்லை",
+  "published": "வெளியிடப்பட்டது",
+  "pageCheckNotRun": "பக்கச் சரிபார்ப்பு இயக்கப்படவில்லை",
+  "runPageCheck": "பக்கச் சரிபார்ப்பை இயக்கு",
+  "archived": "காப்பகப்படுத்தப்பட்டது",
+  "restore": "மீட்டமை",
+  "siteRestored": "{siteName} மீட்டமைக்கப்பட்டது",
+  "siteRestoreFailed": "{siteName} ஐ மீட்டமைக்க முடியவில்லை",
+  "siteDownloadFailed": "{siteName} ஐப் பதிவிறக்க முடியவில்லை"
 }

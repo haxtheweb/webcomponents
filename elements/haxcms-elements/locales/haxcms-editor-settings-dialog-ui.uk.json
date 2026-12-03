@@ -9,5 +9,6 @@
   "novice": "Початківець",
   "expert": "Експерт",
   "toolbarPreviewAlt": "Попередній перегляд панелі редагування для аудиторії {audience}",
-  "savingEditorSettingsFailed": "Не вдалося зберегти налаштування редактора: {error}"
+  "savingEditorSettingsFailed": "Не вдалося зберегти налаштування редактора: {error}",
+  "changed": "змінено"
 }

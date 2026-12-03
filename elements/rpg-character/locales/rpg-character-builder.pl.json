@@ -148,15 +148,5 @@
   "hair6": "Morskie",
   "hair7": "Indygo",
   "hair8": "Brązowe",
-  "hair9": "Blond",
-  "look": "Wygląd",
-  "style": "Styl",
-  "gear": "Wyposażenie",
-  "extras": "Dodatki",
-  "body": "Sylwetka",
-  "faceItem": "Okulary",
-  "accessory": "Dodatek na szyję",
-  "previous": "Poprzedni: {name}",
-  "next": "Następny: {name}",
-  "variant": "{current} z {total}"
+  "hair9": "Blond"
 }

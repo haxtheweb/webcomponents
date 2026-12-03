@@ -9,5 +9,6 @@
   "novice": "Жаңыдан баштоочу",
   "expert": "Эксперт",
   "toolbarPreviewAlt": "{audience} түзөтүү куралдар панелинин алдын ала көрүнүшү",
-  "savingEditorSettingsFailed": "Редактор жөндөөлөрүн сактоо ишке ашкан жок: {error}"
+  "savingEditorSettingsFailed": "Редактор жөндөөлөрүн сактоо ишке ашкан жок: {error}",
+  "changed": "өзгөргөн"
 }

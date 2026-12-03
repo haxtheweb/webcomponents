@@ -1,0 +1,17 @@
+{
+  "heading": "URL's ferfange",
+  "hint": "It begjin fan oerienkommende keppelings en mediaboarnen feroarje",
+  "find": "URL begjint mei",
+  "findHelp": "Bygelyks https://media.example.edu/",
+  "replace": "Ferfange troch",
+  "replaceHelp": "Lit leech om de URL's mei de rest begjinne te litten",
+  "preview": "URL's fine",
+  "matches": "{n} URL's op {pages} siden begjinne mei {find}.",
+  "matchesOne": "1 URL op 1 side begjint mei {find}.",
+  "matchesOnePage": "{n} URL's op 1 side begjinne mei {find}.",
+  "none": "Gjin URL's dy't de webstek feroarje kin begjinne mei {find}.",
+  "value": "Âlde en nije URL",
+  "save": "URL's ferfange",
+  "caption": "URL's om te ferfangen",
+  "checkFirst": "Nije URL's wurde foar it bewarjen net kontrolearre; fier nei it bewarjen de kontrôle fan eksterne keppelings út om te befêstigjen dat se antwurd jouwe."
+}

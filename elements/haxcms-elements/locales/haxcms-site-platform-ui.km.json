@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "អនុញ្ញាតឱ្យលុបទំព័រពីសកម្មភាពទំព័រ សកម្មភាពគ្រោង និងលំហូររដ្ឋបាលពាក់ព័ន្ធ។",
   "outlineDesignerFeatureLabel": "អ្នករចនាគ្រោង",
   "outlineDesignerFeatureDescription": "បើកឧបករណ៍រចនាសម្ព័ន្ធគេហទំព័រ រួមទាំងសកម្មភាពគ្រោង និងប្រតិបត្តិការរដ្ឋបាលរចនាសម្ព័ន្ធ។",
-  "styleGuideFeatureLabel": "មគ្គុទ្ទេសក៍រចនាបថ",
-  "styleGuideFeatureDescription": "បង្ហាញការចូលប្រើមគ្គុទ្ទេសក៍រចនាប័ទ្មនៅក្នុងឧបករណ៍រដ្ឋបាល និងផ្លូវកាត់ស្វែងរកពាក្យបញ្ជា។",
   "insightsFeatureLabel": "របាយការណ៍",
   "insightsFeatureDescription": "បើករបាយការណ៍នៅក្នុងរដ្ឋបាល និងការស្វែងរកពាក្យបញ្ជា ដើម្បីឱ្យទិដ្ឋភាពវិភាគ និងការយល់ដឹងអាចប្រើបាន។",
   "siteManifestFeatureLabel": "ការកំណត់គេហទំព័រ",
   "siteManifestFeatureDescription": "គ្រប់គ្រងផ្នែកការកំណត់គេហទំព័រសម្រាប់ព័ត៌មានលម្អិត ប្លុក និងការកំណត់រចនាសម្ព័ន្ធកម្មវិធីកែសម្រួល។",
   "themeManifestFeatureLabel": "ការកំណត់រូបរាង",
   "themeManifestFeatureDescription": "បើកផ្នែកការកំណត់រូបរាង/ធីមនៅក្នុងរដ្ឋបាលគេហទំព័រ។",
+  "paletteFeatureLabel": "ប្តូរក្ដារពណ៌",
+  "paletteFeatureDescription": "អនុញ្ញាតឱ្យម្ចាស់គេហទំព័រប្តូរក្ដារពណ៌។ បិទដើម្បីរក្សាក្ដារពណ៌ដែលកញ្ចប់កំណត់។",
   "authorManifestFeatureLabel": "ការកំណត់អ្នកនិពន្ធ",
   "authorManifestFeatureDescription": "បើកការកំណត់ប្រវត្តិរូបអ្នកនិពន្ធ និងទិន្នន័យមេតាអ្នកនិពន្ធនៅក្នុងរដ្ឋបាលគេហទំព័រ។",
   "seoManifestFeatureLabel": "ការកំណត់ SEO",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "ការស្វែងរកមេឌៀតាមអ៊ីនធឺណិត",
   "onlineMediaFeatureDescription": "បើកការរួមបញ្ចូលមេឌៀតាមអ៊ីនធឺណិត និងប្រភពស្វែងរកមេឌៀពីចម្ងាយ។",
   "communityFeatureLabel": "ការផ្សព្វផ្សាយសហគមន៍",
-  "communityFeatureDescription": "បើកបរិបទស្វែងរកពាក្យបញ្ជាទាក់ទងនឹងសហគមន៍ និងសកម្មភាពតម្រង់ទិសការផ្សព្វផ្សាយ។"
+  "communityFeatureDescription": "បើកបរិបទស្វែងរកពាក្យបញ្ជាទាក់ទងនឹងសហគមន៍ និងសកម្មភាពតម្រង់ទិសការផ្សព្វផ្សាយ។",
+  "changed": "បានផ្លាស់ប្តូរ",
+  "featureOff": "{label} បិទ",
+  "featureOn": "{label} បើក",
+  "featuresOnCount": "{on} ក្នុងចំណោម {total} បើក"
 }

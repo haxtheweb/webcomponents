@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} tudalen",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% wedi'i gwblhau",
-  "outlineComplete": "Wedi'i gwblhau"
+  "outlineComplete": "Wedi'i gwblhau",
+  "mapNothingTracked": "Does dim ar y dudalen hon yn cael ei dracio, felly mae'n ymddangos fel un yr ymwelwyd â hi, nid un wedi'i gorffen.",
+  "mapOutlineKey": "Rhan o",
+  "mapRelatedKey": "Tudalennau cysylltiedig",
+  "mapRelatedTo": "Yn gysylltiedig â: {names}",
+  "mapShowRelated": "Dangos tudalennau cysylltiedig",
+  "tableRelated": "Tudalennau cysylltiedig",
+  "zoom": "Chwyddo",
+  "zoomFit": "Ffitio'r map cyfan",
+  "zoomIn": "Chwyddo i mewn",
+  "zoomOut": "Chwyddo allan"
 }

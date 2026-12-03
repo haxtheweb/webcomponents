@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "Учурда активдүү жана тандалган палитра",
   "currentlyActivePalette": "Учурда активдүү палитра",
   "selectedPaletteToApply": "Колдонуу үчүн тандалган палитра",
-  "paletteNumber": "Палитра {number}"
+  "paletteNumber": "Палитра {number}",
+  "activePaletteLabel": "Активдүү палитра",
+  "colorNumber": "Түс {number}"
 }

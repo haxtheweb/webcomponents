@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Lejon fshirjen e faqeve nga veprimet e faqes, veprimet e strukturës dhe rrjedhat përkatëse të administrimit.",
   "outlineDesignerFeatureLabel": "Projektuesi i strukturës",
   "outlineDesignerFeatureDescription": "Aktivizon mjetet e strukturës së sajtit, përfshirë veprimet e strukturës dhe operacionet e administrimit të strukturës.",
-  "styleGuideFeatureLabel": "Udhëzuesi i stilit",
-  "styleGuideFeatureDescription": "Shfaq qasjen te udhëzuesi i stilit në mjetet e administrimit dhe në shkurtoret e kërkimit të komandave.",
   "insightsFeatureLabel": "Raportet",
   "insightsFeatureDescription": "Aktivizon raportet në administrim dhe në kërkimin e komandave, që pamjet e analitikës dhe të njohurive të jenë të disponueshme.",
   "siteManifestFeatureLabel": "Cilësimet e sajtit",
   "siteManifestFeatureDescription": "Kontrollon seksionet e cilësimeve të sajtit për detajet, blloqet dhe konfigurimin e redaktorit.",
   "themeManifestFeatureLabel": "Cilësimet e temës",
   "themeManifestFeatureDescription": "Aktivizon seksionin e cilësimeve të pamjes/temës në administrimin e sajtit.",
+  "paletteFeatureLabel": "Ndrysho paletën",
+  "paletteFeatureDescription": "U lejon pronarëve të sajtit të ndryshojnë paletën e ngjyrave. Çaktivizojeni për të mbajtur paletën që cakton kompleti.",
   "authorManifestFeatureLabel": "Cilësimet e autorit",
   "authorManifestFeatureDescription": "Aktivizon cilësimet e profilit dhe të metadatave të autorit në administrimin e sajtit.",
   "seoManifestFeatureLabel": "Cilësimet SEO",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Kërkimi i medias në internet",
   "onlineMediaFeatureDescription": "Aktivizon integrimet e medias në internet dhe burimet e kërkimit të medias së largët.",
   "communityFeatureLabel": "Shtrirja në komunitet",
-  "communityFeatureDescription": "Aktivizon kontekstin e kërkimit të komandave lidhur me komunitetin dhe veprimet e orientuara drejt shtrirjes."
+  "communityFeatureDescription": "Aktivizon kontekstin e kërkimit të komandave lidhur me komunitetin dhe veprimet e orientuara drejt shtrirjes.",
+  "changed": "ndryshuar",
+  "featureOff": "{label} joaktiv",
+  "featureOn": "{label} aktiv",
+  "featuresOnCount": "{on} nga {total} aktive"
 }

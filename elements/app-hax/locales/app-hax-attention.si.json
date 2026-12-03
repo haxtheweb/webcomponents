@@ -1,0 +1,16 @@
+{
+  "needsAttention": "ඔබේ අවධානය අවශ්‍යයි",
+  "needsAttentionLabel": "ඔබේ අවධානය අවශ්‍යයි: {summary}",
+  "pageCheck": "පිටු පරීක්ෂාව",
+  "notPublished": "තවම ප්‍රකාශ කර නැත",
+  "sitesToFix": "නිවැරදි කළ යුතු අඩවි {count}",
+  "siteToFix": "නිවැරදි කළ යුතු අඩවි 1",
+  "sitesToReview": "සමාලෝචනයට {count}",
+  "sitesUnpublished": "ප්‍රකාශ නොකළ වෙනස්කම් සහිත {count}",
+  "allClear": "ඔබේ සියලු අඩවි හොඳ තත්ත්වයේ ඇත",
+  "nothingYet": "කිසිවකට ඔබේ අවධානය අවශ්‍ය නැත",
+  "pageCheckFix": "පිටු පරීක්ෂාව: නිවැරදි කිරීමට {count}",
+  "pageCheckReview": "පිටු පරීක්ෂාව: සමාලෝචනයට {count}",
+  "unpublishedChange": "ප්‍රකාශ නොකළ වෙනස්කම් 1",
+  "unpublishedChanges": "ප්‍රකාශ නොකළ වෙනස්කම් {count}"
+}

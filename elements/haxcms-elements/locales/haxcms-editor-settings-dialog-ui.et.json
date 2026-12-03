@@ -9,5 +9,6 @@
   "novice": "Algaja",
   "expert": "Ekspert",
   "toolbarPreviewAlt": "{audience} muutmistööriistariba eelvaade",
-  "savingEditorSettingsFailed": "Redaktori seadete salvestamine ebaõnnestus: {error}"
+  "savingEditorSettingsFailed": "Redaktori seadete salvestamine ebaõnnestus: {error}",
+  "changed": "muudetud"
 }

@@ -1,0 +1,17 @@
+{
+  "heading": "Beddel URL-yada",
+  "hint": "Beddel bilowga xiriiriyeyaasha iyo ilaha warbaahinta ee isku eg",
+  "find": "URL wuxuu ku bilaabmaa",
+  "findHelp": "Tusaale ahaan https://media.example.edu/",
+  "replace": "Ku beddel",
+  "replaceHelp": "Banneeyso si URL-yadu ugu bilaabmaan inta kale",
+  "preview": "Hel URL-yada",
+  "matches": "{n} URL oo ku jira {pages} bog ayaa ku bilaabma {find}.",
+  "matchesOne": "1 URL oo ku jira 1 bog ayaa ku bilaabma {find}.",
+  "matchesOnePage": "{n} URL oo ku jira 1 bog ayaa ku bilaabma {find}.",
+  "none": "Ma jiraan URL-yo goobtu beddeli karto oo ku bilaabma {find}.",
+  "value": "URL hore iyo mid cusub",
+  "save": "Beddel URL-yada",
+  "caption": "URL-yada la beddelayo",
+  "checkFirst": "URL-yada cusub lama hubiyo kahor kaydinta; socodsii hubinta xiriiriyeyaasha dibadda kadib kaydinta si aad u xaqiijiso inay jawaabaan."
+}

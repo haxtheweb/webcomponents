@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Impossible de télécharger le squelette du site.",
   "saveTemplateNotConfigured": "Le point de terminaison d'enregistrement des modèles n'est pas configuré.",
   "savedToTemplates": "{siteName} enregistré dans les modèles !",
-  "unableToSaveTemplate": "Impossible d'enregistrer le site comme modèle."
+  "unableToSaveTemplate": "Impossible d'enregistrer le site comme modèle.",
+  "siteStatus": "État du site",
+  "pageCheckFix": "{count} à corriger",
+  "pageCheckReview": "{count} à vérifier",
+  "pageCheckClear": "Vérification des pages : rien à signaler",
+  "unpublishedChanges": "{count} non publiées",
+  "published": "Publié",
+  "pageCheckNotRun": "Vérification des pages non lancée",
+  "runPageCheck": "Lancer la vérification des pages",
+  "archived": "Archivé",
+  "restore": "Restaurer",
+  "siteRestored": "{siteName} restauré",
+  "siteRestoreFailed": "Impossible de restaurer {siteName}",
+  "siteDownloadFailed": "Impossible de télécharger {siteName}"
 }

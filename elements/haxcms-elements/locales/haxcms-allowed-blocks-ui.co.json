@@ -14,5 +14,13 @@
   "selectAllButton": "Selezziunà tuttu",
   "deselectAllButton": "Deselezziunà tuttu",
   "selectedOfAvailable": "{selected} selezziunati / {total} dispunibuli",
-  "savingBlocksFailed": "Fiascu di u salvamentu di i blocchi: {error}"
+  "savingBlocksFailed": "Fiascu di u salvamentu di i blocchi: {error}",
+  "blockOff": "{title} disattivatu",
+  "blockOn": "{title} attivatu",
+  "blocksChanged": "{count} blocchi",
+  "changed": "cambiatu",
+  "closePreview": "Chjode l'antevista",
+  "groupActions": "Blocchi {category}",
+  "groupCount": "{selected} attivati nant'à {total}",
+  "previewOf": "Antevista di {title}"
 }

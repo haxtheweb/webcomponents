@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} pàgines",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% completat",
-  "outlineComplete": "Completat"
+  "outlineComplete": "Completat",
+  "mapNothingTracked": "No es registra res d'aquesta pàgina, així que es mostra com a visitada, no com a feta.",
+  "mapOutlineKey": "Part de",
+  "mapRelatedKey": "Pàgines relacionades",
+  "mapRelatedTo": "Relacionada amb: {names}",
+  "mapShowRelated": "Mostra les pàgines relacionades",
+  "tableRelated": "Pàgines relacionades",
+  "zoom": "Zoom",
+  "zoomFit": "Ajusta tot el mapa",
+  "zoomIn": "Amplia",
+  "zoomOut": "Redueix"
 }

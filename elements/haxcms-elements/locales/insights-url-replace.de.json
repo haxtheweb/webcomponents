@@ -1,0 +1,17 @@
+{
+  "heading": "URLs ersetzen",
+  "hint": "Den Anfang passender Links und Medienquellen ändern",
+  "find": "URL beginnt mit",
+  "findHelp": "Zum Beispiel https://media.example.edu/",
+  "replace": "Ersetzen durch",
+  "replaceHelp": "Leer lassen, damit die URLs mit dem Rest beginnen",
+  "preview": "URLs finden",
+  "matches": "{n} URLs auf {pages} Seiten beginnen mit {find}.",
+  "matchesOne": "1 URL auf 1 Seite beginnt mit {find}.",
+  "matchesOnePage": "{n} URLs auf 1 Seite beginnen mit {find}.",
+  "none": "Keine URLs, die die Website ändern kann, beginnen mit {find}.",
+  "value": "Alte und neue URL",
+  "save": "URLs ersetzen",
+  "caption": "Zu ersetzende URLs",
+  "checkFirst": "Neue URLs werden vor dem Speichern nicht geprüft; führen Sie nach dem Speichern die Prüfung externer Links aus, um zu bestätigen, dass sie antworten."
+}

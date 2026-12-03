@@ -22,6 +22,7 @@
   "didWhat": "Commits: {commits}. Eröffnete Issues: {opened}. Geschlossene Issues: {closed}.",
   "peopleCount": "{n} Personen · {active} aktiv im {date}",
   "profile": "{name} auf GitHub",
+  "story": "Geschichte und Verbindungen von {name}",
   "agentsText": "Commits, die KI-Agenten seit {date} in HAX-Repositorys geschrieben haben, gemeinsam mit den Menschen, die sie einsetzen. Sie werden hier zusammen gezählt, nicht als Personen.",
   "noPeople": "Keine Daten zu Mitwirkenden in dieser Quelle.",
   "play": "Abspielen",

@@ -1,0 +1,16 @@
+{
+  "needsAttention": "საჭიროებს თქვენს ყურადღებას",
+  "needsAttentionLabel": "საჭიროებს თქვენს ყურადღებას: {summary}",
+  "pageCheck": "გვერდის შემოწმება",
+  "notPublished": "ჯერ არ გამოქვეყნებულა",
+  "sitesToFix": "გასასწორებელი საიტები: {count}",
+  "siteToFix": "1 საიტი გასასწორებელია",
+  "sitesToReview": "გადასახედი: {count}",
+  "sitesUnpublished": "{count} გამოუქვეყნებელი ცვლილებებით",
+  "allClear": "თქვენს ყველა საიტთან ყველაფერი რიგზეა",
+  "nothingYet": "არაფერი საჭიროებს თქვენს ყურადღებას",
+  "pageCheckFix": "გვერდის შემოწმება: გასასწორებელი {count}",
+  "pageCheckReview": "გვერდის შემოწმება: გადასახედი {count}",
+  "unpublishedChange": "1 გამოუქვეყნებელი ცვლილება",
+  "unpublishedChanges": "{count} გამოუქვეყნებელი ცვლილება"
+}

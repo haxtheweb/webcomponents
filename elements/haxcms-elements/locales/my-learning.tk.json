@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} sahypa",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% tamamlandy",
-  "outlineComplete": "Tamamlandy"
+  "outlineComplete": "Tamamlandy",
+  "mapNothingTracked": "Bu sahypadaky hiç zat yzarlanmaýar, şonuň üçin ol tamamlanan däl-de, görlen hökmünde görkezilýär.",
+  "mapOutlineKey": "Bölegi",
+  "mapRelatedKey": "Baglanyşykly sahypalar",
+  "mapRelatedTo": "Baglanyşykly: {names}",
+  "mapShowRelated": "Baglanyşykly sahypalary görkez",
+  "tableRelated": "Baglanyşykly sahypalar",
+  "zoom": "Masştab",
+  "zoomFit": "Bütin kartany sygdyr",
+  "zoomIn": "Ulalt",
+  "zoomOut": "Kiçelt"
 }

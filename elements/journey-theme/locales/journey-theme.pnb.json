@@ -7,5 +7,7 @@
   "siteSections": "سائٹ دے حصے",
   "pageOfTotal": "صفحہ {total} وچوں {current}",
   "siteGenerated": "سائٹ بݨی: {date}",
-  "licenseGraphic": "{license} گرافک"
+  "licenseGraphic": "{license} گرافک",
+  "addBanner": "بینر جوڑو",
+  "addBannerHint": "ڈبل کلک کرو، یا ایتھے تصویر سٹو"
 }

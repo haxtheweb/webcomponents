@@ -1,4 +1,8 @@
 {
   "searchSiteContent": "Sök på webbplatsens innehåll",
-  "typeToSearch": "Skriv för att söka"
+  "typeToSearch": "Skriv för att söka",
+  "skipToContent": "Hoppa till innehållet",
+  "siteMenu": "Webbplatsmeny",
+  "pageNavigation": "Sidnavigering",
+  "backToTop": "Tillbaka till toppen"
 }

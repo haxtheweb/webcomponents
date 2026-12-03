@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "主な数値",
+  "flow": "流れ",
+  "flowNote": "5 つのパートのうち ({n} レッスン全体)",
+  "cadences": "締めくくりのあるレッスン",
+  "cadencesNote": "正格終止で終わる",
+  "rests": "休符",
+  "restsNote": "空のページ (無音として扱う)",
+  "blankPages": "空のレッスンページ",
+  "blankNote": "コンテンツがなく、下位にも何もない",
+  "lessonLevel": "レッスンのアウトライン階層",
+  "lessonLevelAuto": "自動 (階層 {n})",
+  "lessonLevelN": "階層 {n}"
+}

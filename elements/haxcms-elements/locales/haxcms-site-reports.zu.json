@@ -1,0 +1,20 @@
+{
+  "scope": "Ububanzi",
+  "wholeSite": "Isayithi lonke",
+  "thisPageAndBelow": "Leli khasi nangaphansi",
+  "rescan": "Skena futhi",
+  "exportCsv": "Thumela i-CSV",
+  "density": "Ukuminyana kwemigqa",
+  "densityCompact": "Okuminyene",
+  "densityDefault": "Okunethezekile",
+  "densityRoomy": "Okunesikhala",
+  "scanning": "Kuskenwa angu-{done} kwangu-{total}…",
+  "loadingRules": "Kulayishwa imithetho…",
+  "scanned": "Kuskenwe amakhasi angu-{pages} kubhrawuza yakho {when} · imiphumela ayilondolozwa",
+  "scannedOne": "Kuskenwe ikhasi eli-1 kubhrawuza yakho {when} · imiphumela ayilondolozwa",
+  "justNow": "manje nje",
+  "minutesAgo": "imizuzu engu-{n} edlule",
+  "scanFailed": "Ukuskena akuqedanga.",
+  "tryAgain": "Zama futhi",
+  "noScreen": "Lesi sikrini asikatholakali."
+}

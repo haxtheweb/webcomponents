@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Kostru webu nelze stáhnout.",
   "saveTemplateNotConfigured": "Koncový bod pro uložení šablony není nakonfigurován.",
   "savedToTemplates": "{siteName} uložen do šablon!",
-  "unableToSaveTemplate": "Web nelze uložit jako šablonu."
+  "unableToSaveTemplate": "Web nelze uložit jako šablonu.",
+  "siteStatus": "Stav webu",
+  "pageCheckFix": "K opravě: {count}",
+  "pageCheckReview": "Ke kontrole: {count}",
+  "pageCheckClear": "Kontrola stránek bez nálezů",
+  "unpublishedChanges": "Nepublikováno: {count}",
+  "published": "Publikováno",
+  "pageCheckNotRun": "Kontrola stránek neproběhla",
+  "runPageCheck": "Spustit kontrolu stránek",
+  "archived": "Archivováno",
+  "restore": "Obnovit",
+  "siteRestored": "{siteName} obnoven",
+  "siteRestoreFailed": "{siteName} nelze obnovit",
+  "siteDownloadFailed": "{siteName} nelze stáhnout"
 }

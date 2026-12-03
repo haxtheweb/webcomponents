@@ -22,6 +22,7 @@
   "didWhat": "Commit-yo: {commits}. Arrimo la furay: {opened}. Arrimo la xiray: {closed}.",
   "peopleCount": "{n} qof · {active} firfircoon {date}",
   "profile": "{name} ee GitHub",
+  "story": "Sheekada iyo xiriirrada {name}",
   "agentsText": "Commit-yo ay qoreen wakiillo AI ah, oo ka shaqeeya kaydadka HAX iyagoo la jira dadka maamula, tan iyo {date}. Halkan waxaa lagu tiriyaa wadar ahaan, ma aha dad ahaan.",
   "noPeople": "Ma jiro xog ka-qaybgale ah oo ku jirta isha.",
   "play": "Ciyaar",

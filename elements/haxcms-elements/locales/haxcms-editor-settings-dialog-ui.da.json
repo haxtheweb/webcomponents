@@ -9,5 +9,6 @@
   "novice": "Begynder",
   "expert": "Ekspert",
   "toolbarPreviewAlt": "Forhåndsvisning af redigeringsværktøjslinje for {audience}",
-  "savingEditorSettingsFailed": "Kunne ikke gemme editorindstillinger: {error}"
+  "savingEditorSettingsFailed": "Kunne ikke gemme editorindstillinger: {error}",
+  "changed": "ændret"
 }

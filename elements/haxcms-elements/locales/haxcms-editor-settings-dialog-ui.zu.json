@@ -9,5 +9,6 @@
   "novice": "Oqalayo",
   "expert": "Uchwepheshe",
   "toolbarPreviewAlt": "Ukubuka kuqala kwebha yamathuluzi okuhlela ye-{audience}",
-  "savingEditorSettingsFailed": "Ukugcina izilungiselelo zesihleli kwehlulekile: {error}"
+  "savingEditorSettingsFailed": "Ukugcina izilungiselelo zesihleli kwehlulekile: {error}",
+  "changed": "kushintshiwe"
 }

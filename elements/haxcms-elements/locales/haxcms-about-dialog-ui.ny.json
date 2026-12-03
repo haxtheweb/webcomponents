@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Fufuzani pangano la API ya webusayiti pa {openapi}.",
   "learnMoreInTheHaxEcosystem": "Phunzirani zambiri m'chilengedwe cha HAX:",
   "dataFormatsGuide": "Kalozera wa mitundu ya deta",
-  "haxAiOverview": "Chidule cha HAX AI"
+  "haxAiOverview": "Chidule cha HAX AI",
+  "shortcutContextLabel": "Malo a njira yachidule"
 }

@@ -9,5 +9,6 @@
   "novice": "Αρχάριος",
   "expert": "Έμπειρος",
   "toolbarPreviewAlt": "Προεπισκόπηση γραμμής εργαλείων επεξεργασίας για {audience}",
-  "savingEditorSettingsFailed": "Η αποθήκευση ρυθμίσεων επεξεργαστή απέτυχε: {error}"
+  "savingEditorSettingsFailed": "Η αποθήκευση ρυθμίσεων επεξεργαστή απέτυχε: {error}",
+  "changed": "αλλάχθηκε"
 }

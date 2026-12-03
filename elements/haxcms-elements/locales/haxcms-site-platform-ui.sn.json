@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Inobvumira kudzima mapeji kubva pazviito zvepeji, zviito zverondedzero, nemamwe maitiro eadmin.",
   "outlineDesignerFeatureLabel": "Mugadziri werondedzero",
   "outlineDesignerFeatureDescription": "Inobatidza maturusi echimiro chesaiti, kusanganisira zviito zverondedzero nemabasa eadmin eChimiro.",
-  "styleGuideFeatureLabel": "Gwara remaitiro",
-  "styleGuideFeatureDescription": "Inoratidza kuwana Gwara reMaitiro mumaturusi eadmin nemapfupiso ekutsvaga mirairo.",
   "insightsFeatureLabel": "Mishumo",
   "insightsFeatureDescription": "Inobatidza Mishumo muadmin nekutsvaga mirairo kuitira kuti maonero ekuongorora neruzivo awanikwe.",
   "siteManifestFeatureLabel": "Marongerwo esaiti",
   "siteManifestFeatureDescription": "Inodzora zvikamu zveMarongerwo eSaiti zveRuzivo, Mabhuroko, nemarongerwo eMugadziri.",
   "themeManifestFeatureLabel": "Marongerwo edingindira",
   "themeManifestFeatureDescription": "Inobatidza chikamu chemarongerwo eChitarisiko/Dingindira mukutonga saiti.",
+  "paletteFeatureLabel": "Chinja paleti",
+  "paletteFeatureDescription": "Inobvumira varidzi vesaiti kuchinja paleti yemavara. Dzima kuti uchengete paleti yakaiswa neKiti.",
   "authorManifestFeatureLabel": "Marongerwo emunyori",
   "authorManifestFeatureDescription": "Inobatidza purofaira yemunyori nemarongerwo emetadata yemunyori mukutonga saiti.",
   "seoManifestFeatureLabel": "Marongerwo eSEO",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Kutsvaga midhiya paindaneti",
   "onlineMediaFeatureDescription": "Inobatidza kubatanidza midhiya yepaindaneti nesosi dzekutsvaga midhiya yekure.",
   "communityFeatureLabel": "Kusvika munharaunda",
-  "communityFeatureDescription": "Inobatidza mamiriro ekutsvaga mirairo ane chekuita nenharaunda nezviito zvekusvika vanhu."
+  "communityFeatureDescription": "Inobatidza mamiriro ekutsvaga mirairo ane chekuita nenharaunda nezviito zvekusvika vanhu.",
+  "changed": "zvachinjwa",
+  "featureOff": "{label} yakadzimwa",
+  "featureOn": "{label} yakabatidzwa",
+  "featuresOnCount": "{on} pa{total} zvakabatidzwa"
 }

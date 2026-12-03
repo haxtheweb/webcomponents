@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Galvenie skaitļi",
+  "flow": "Plūsma",
+  "flowNote": "no piecām daļām, nodarbībās: {n}",
+  "cadences": "Nodarbības, kas noslēdzas",
+  "cadencesNote": "beidzas ar autentisku kadenci",
+  "rests": "Pauzes",
+  "restsNote": "tukšas lapas, atskaņotas kā klusums",
+  "blankPages": "Tukšas nodarbību lapas",
+  "blankNote": "bez satura un bez nekā zem tām",
+  "lessonLevel": "Nodarbības ir struktūras līmenī",
+  "lessonLevelAuto": "Automātiski ({n}. līmenis)",
+  "lessonLevelN": "{n}. līmenis"
+}

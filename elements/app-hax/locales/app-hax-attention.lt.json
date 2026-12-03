@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Reikia jūsų dėmesio",
+  "needsAttentionLabel": "Reikia jūsų dėmesio: {summary}",
+  "pageCheck": "Puslapio patikra",
+  "notPublished": "Dar nepaskelbta",
+  "sitesToFix": "Taisytinų svetainių: {count}",
+  "siteToFix": "1 taisytina svetainė",
+  "sitesToReview": "Peržiūrėtinų: {count}",
+  "sitesUnpublished": "Su nepaskelbtais pakeitimais: {count}",
+  "allClear": "Visose jūsų svetainėse viskas tvarkoje",
+  "nothingYet": "Niekam nereikia jūsų dėmesio",
+  "pageCheckFix": "Puslapio patikra: taisytinų {count}",
+  "pageCheckReview": "Puslapio patikra: peržiūrėtinų {count}",
+  "unpublishedChange": "1 nepaskelbtas pakeitimas",
+  "unpublishedChanges": "Nepaskelbtų pakeitimų: {count}"
+}

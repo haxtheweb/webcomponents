@@ -22,6 +22,7 @@
   "didWhat": "Commit: {commits}. Vấn đề đã mở: {opened}. Vấn đề đã đóng: {closed}.",
   "peopleCount": "{n} người · {active} hoạt động vào {date}",
   "profile": "{name} trên GitHub",
+  "story": "Câu chuyện và kết nối của {name}",
   "agentsText": "Các commit do tác tử AI viết, làm việc trong các kho HAX cùng với những người vận hành chúng, kể từ {date}. Ở đây chúng được tính chung, không tính như người.",
   "noPeople": "Không có dữ liệu người đóng góp trong nguồn này.",
   "play": "Phát",

@@ -7,5 +7,6 @@
   "nextSites": "შემდეგი საიტები",
   "viewNextSites": "შემდეგი საიტების ნახვა კარუსელში",
   "noResults": "შედეგები არ არის",
-  "noResultsCreateNewSite": "შედეგები არ არის, შექმენით ახალი საიტი!"
+  "noResultsCreateNewSite": "შედეგები არ არის, შექმენით ახალი საიტი!",
+  "noArchivedSites": "დაარქივებული საიტები არ არის"
 }

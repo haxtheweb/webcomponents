@@ -1,0 +1,20 @@
+{
+  "scope": "ขอบเขต",
+  "wholeSite": "ทั้งไซต์",
+  "thisPageAndBelow": "หน้านี้และหน้าย่อย",
+  "rescan": "สแกนอีกครั้ง",
+  "exportCsv": "ส่งออก CSV",
+  "density": "ความหนาแน่นของแถว",
+  "densityCompact": "กะทัดรัด",
+  "densityDefault": "สบายตา",
+  "densityRoomy": "กว้างขวาง",
+  "scanning": "กำลังสแกน {done} จาก {total}…",
+  "loadingRules": "กำลังโหลดกฎ…",
+  "scanned": "สแกน {pages} หน้าในเบราว์เซอร์ของคุณ {when} · ผลลัพธ์จะไม่ถูกบันทึก",
+  "scannedOne": "สแกน 1 หน้าในเบราว์เซอร์ของคุณ {when} · ผลลัพธ์จะไม่ถูกบันทึก",
+  "justNow": "เมื่อสักครู่",
+  "minutesAgo": "{n} นาทีที่แล้ว",
+  "scanFailed": "การสแกนไม่เสร็จสมบูรณ์",
+  "tryAgain": "ลองอีกครั้ง",
+  "noScreen": "หน้าจอนี้ยังไม่พร้อมใช้งาน"
+}

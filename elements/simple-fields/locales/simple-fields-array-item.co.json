@@ -2,7 +2,8 @@
   "reorderThisItem": "Riurdinà st'elementu",
   "up": "Sopra",
   "down": "Sottu",
-  "toggleExpand": "Cummutà a spiegatura",
+  "showItemFields": "Mustrà tutti i campi di st'elementu",
+  "hideItemFields": "Piattà i campi di st'elementu",
   "copyThisItem": "Cupià st'elementu",
   "remove": "Caccià"
 }

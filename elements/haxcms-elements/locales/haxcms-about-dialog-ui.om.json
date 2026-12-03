@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Waliigaltee API marsariitii {openapi} irratti qoradhu.",
   "learnMoreInTheHaxEcosystem": "Ekosistemii HAX keessatti dabalataan baradhu:",
   "dataFormatsGuide": "Qajeelfama foormaatii daataa",
-  "haxAiOverview": "Ilaalcha waliigalaa HAX AI"
+  "haxAiOverview": "Ilaalcha waliigalaa HAX AI",
+  "shortcutContextLabel": "Haala furtuu gabaabduu"
 }

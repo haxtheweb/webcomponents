@@ -1,0 +1,16 @@
+{
+  "needsAttention": "דאַרף אײַער אויפֿמערקזאַמקייט",
+  "needsAttentionLabel": "דאַרף אײַער אויפֿמערקזאַמקייט: {summary}",
+  "pageCheck": "בלאַט־קאָנטראָל",
+  "notPublished": "נאָך נישט פּובליקירט",
+  "sitesToFix": "{count} וועבזײַטלעך צו פֿאַרריכטן",
+  "siteToFix": "1 וועבזײַטל צו פֿאַרריכטן",
+  "sitesToReview": "{count} איבערצוקוקן",
+  "sitesUnpublished": "{count} מיט נישט־פּובליקירטע ענדערונגען",
+  "allClear": "אַלע אײַערע וועבזײַטלעך זײַנען אין אָרדענונג",
+  "nothingYet": "גאָרנישט דאַרף אײַער אויפֿמערקזאַמקייט",
+  "pageCheckFix": "בלאַט־קאָנטראָל: {count} צו פֿאַרריכטן",
+  "pageCheckReview": "בלאַט־קאָנטראָל: {count} איבערצוקוקן",
+  "unpublishedChange": "1 נישט־פּובליקירטע ענדערונג",
+  "unpublishedChanges": "{count} נישט־פּובליקירטע ענדערונגען"
+}

@@ -43,5 +43,7 @@
   "appearanceNote": "Stilltu þema, litaspjald, vörumerki og útlitssvæði vefsins þíns.",
   "noAppearanceSettings": "Engar útlitsstillingar eru tiltækar.",
   "themePreview": "Forskoðun þema",
-  "save": "Vista"
+  "save": "Vista",
+  "accentNone": "Ekkert",
+  "changed": "breytt"
 }

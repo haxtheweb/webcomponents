@@ -148,15 +148,5 @@
   "hair6": "Хөх ногоон",
   "hair7": "Индиго",
   "hair8": "Бор",
-  "hair9": "Шар",
-  "look": "Төрх",
-  "style": "Хэв маяг",
-  "gear": "Хэрэгсэл",
-  "extras": "Нэмэлт",
-  "body": "Бие",
-  "faceItem": "Нүдний шил",
-  "accessory": "Хүзүүний гоёл",
-  "previous": "Өмнөх {name}",
-  "next": "Дараагийн {name}",
-  "variant": "{total}-ийн {current}"
+  "hair9": "Шар"
 }

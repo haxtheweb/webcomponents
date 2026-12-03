@@ -148,15 +148,5 @@
   "hair6": "Bleu canard",
   "hair7": "Indigo",
   "hair8": "Châtain",
-  "hair9": "Blond",
-  "look": "Apparence",
-  "style": "Tenue",
-  "gear": "Équipement",
-  "extras": "Extras",
-  "body": "Corps",
-  "faceItem": "Lunettes",
-  "accessory": "Accessoire de cou",
-  "previous": "{name} précédent",
-  "next": "{name} suivant",
-  "variant": "{current} sur {total}"
+  "hair9": "Blond"
 }

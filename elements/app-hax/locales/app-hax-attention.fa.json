@@ -1,0 +1,16 @@
+{
+  "needsAttention": "نیازمند توجه شما",
+  "needsAttentionLabel": "نیازمند توجه شما: {summary}",
+  "pageCheck": "بررسی صفحه",
+  "notPublished": "هنوز منتشر نشده",
+  "sitesToFix": "{count} سایت برای اصلاح",
+  "siteToFix": "۱ سایت برای اصلاح",
+  "sitesToReview": "{count} مورد برای بازبینی",
+  "sitesUnpublished": "{count} مورد با تغییرات منتشرنشده",
+  "allClear": "همهٔ سایت‌های شما مشکلی ندارند",
+  "nothingYet": "چیزی نیازمند توجه شما نیست",
+  "pageCheckFix": "بررسی صفحه: {count} مورد برای اصلاح",
+  "pageCheckReview": "بررسی صفحه: {count} مورد برای بازبینی",
+  "unpublishedChange": "۱ تغییر منتشرنشده",
+  "unpublishedChanges": "{count} تغییر منتشرنشده"
+}

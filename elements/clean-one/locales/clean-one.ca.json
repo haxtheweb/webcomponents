@@ -1,4 +1,8 @@
 {
   "searchSiteContent": "Cerca contingut del lloc",
-  "typeToSearch": "Escriviu per cercar"
+  "typeToSearch": "Escriviu per cercar",
+  "skipToContent": "Salta al contingut",
+  "siteMenu": "Menú del lloc",
+  "pageNavigation": "Navegació de la pàgina",
+  "backToTop": "Torna a dalt"
 }

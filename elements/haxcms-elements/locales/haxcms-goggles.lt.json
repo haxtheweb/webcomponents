@@ -7,7 +7,7 @@
   "lensFlagSay": "Žymės lęšis. Pasirinkite dalį, apie kurią norite pranešti ar kurios norėtumėte.",
   "lensesOffSay": "Lęšiai išjungti. Sistema veikia kaip įprasta; rėmeliai rodo, kad akiniai vis dar uždėti.",
   "followingSay": "Sekama {name}: viskas, ką sukūrė, apvesta. Spustelėkite bet kurią dalį, kad pamatytumėte, kas dar ją kūrė.",
-  "putOnSay": "Matote tai, ką mato Future Traveler. Nukreipkite į bet ką, kad pamatytumėte, kaip tai sukurta.",
+  "putOnSay": "Matote tai, ką mato Future Traveler. {lens}",
   "takeOffSay": "Akiniai nuimti.",
   "holdingSay": "Laikoma ties {tag}. Paspauskite Escape, kad paleistumėte.",
   "seeItAlone": "Žiūrėti atskirai",

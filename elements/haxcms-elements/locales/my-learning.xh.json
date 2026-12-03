@@ -136,5 +136,15 @@
   "outlinePagesCount": "amaphepha ama-{count}",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% kugqityiwe",
-  "outlineComplete": "Kugqityiwe"
+  "outlineComplete": "Kugqityiwe",
+  "mapNothingTracked": "Akukho nto kweli phepha ilandelelwayo, ngoko liboniswa njengelityelelweyo, hayi njengeligqityiweyo.",
+  "mapOutlineKey": "Inxalenye ye",
+  "mapRelatedKey": "Amaphepha anxulumeneyo",
+  "mapRelatedTo": "Inxulumene no: {names}",
+  "mapShowRelated": "Bonisa amaphepha anxulumeneyo",
+  "tableRelated": "Amaphepha anxulumeneyo",
+  "zoom": "Sondeza",
+  "zoomFit": "Lingana nemaphu yonke",
+  "zoomIn": "Sondeza",
+  "zoomOut": "Hlehlisa"
 }

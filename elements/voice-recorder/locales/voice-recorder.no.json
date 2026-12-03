@@ -1,0 +1,12 @@
+{
+  "starting": "Starter mikrofonen",
+  "record": "Ta opp",
+  "stop": "Stopp",
+  "recordAgain": "Ta opp på nytt",
+  "preview": "Forhåndsvis",
+  "pausePreview": "Pause",
+  "save": "Lagre",
+  "recordingTime": "Opptakstid",
+  "recordingStarted": "Opptaket har startet",
+  "recordingStopped": "Opptaket er stoppet"
+}

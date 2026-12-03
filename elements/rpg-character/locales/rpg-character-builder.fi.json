@@ -148,15 +148,5 @@
   "hair6": "Sinivihreä",
   "hair7": "Indigo",
   "hair8": "Ruskea",
-  "hair9": "Vaalea",
-  "look": "Ulkonäkö",
-  "style": "Tyyli",
-  "gear": "Varusteet",
-  "extras": "Lisät",
-  "body": "Vartalo",
-  "faceItem": "Silmälasit",
-  "accessory": "Kaulakoru",
-  "previous": "Edellinen {name}",
-  "next": "Seuraava {name}",
-  "variant": "{current} / {total}"
+  "hair9": "Vaalea"
 }

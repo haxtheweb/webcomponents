@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Yana ba da damar share shafuka daga ayyukan shafi, ayyukan tsari, da hanyoyin gudanarwa masu alaƙa.",
   "outlineDesignerFeatureLabel": "Mai ƙirar tsari",
   "outlineDesignerFeatureDescription": "Yana kunna kayan aikin tsarin gidan yanar gizo, gami da ayyukan tsari da ayyukan gudanarwar Tsari.",
-  "styleGuideFeatureLabel": "Jagorar salo",
-  "styleGuideFeatureDescription": "Yana nuna damar shiga Jagorar Salo a kayan aikin gudanarwa da gajerun hanyoyin binciken umarni.",
   "insightsFeatureLabel": "Rahotanni",
   "insightsFeatureDescription": "Yana kunna Rahotanni a gudanarwa da binciken umarni don kallon nazari da fahimta su kasance.",
   "siteManifestFeatureLabel": "Saitunan gidan yanar gizo",
   "siteManifestFeatureDescription": "Yana sarrafa sassan Saitunan Gidan Yanar Gizo don Cikakkun bayanai, Tubala, da tsarin Edita.",
   "themeManifestFeatureLabel": "Saitunan jigo",
   "themeManifestFeatureDescription": "Yana kunna sashen saitunan Kamanni/Jigo a gudanarwar gidan yanar gizo.",
+  "paletteFeatureLabel": "Canza jerin launuka",
+  "paletteFeatureDescription": "Yana bar masu gidan yanar gizo su canza jerin launuka. Kashe don riƙe jerin launukan da Kunshi ya saita.",
   "authorManifestFeatureLabel": "Saitunan marubuci",
   "authorManifestFeatureDescription": "Yana kunna bayanin martabar marubuci da saitunan bayanan marubuci a gudanarwar gidan yanar gizo.",
   "seoManifestFeatureLabel": "Saitunan SEO",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Binciken kafofin watsa labarai na kan layi",
   "onlineMediaFeatureDescription": "Yana kunna haɗin kafofin watsa labarai na kan layi da tushen binciken kafofin watsa labarai na nesa.",
   "communityFeatureLabel": "Isar da saƙo ga al'umma",
-  "communityFeatureDescription": "Yana kunna mahallin binciken umarni mai alaƙa da al'umma da ayyukan isar da saƙo."
+  "communityFeatureDescription": "Yana kunna mahallin binciken umarni mai alaƙa da al'umma da ayyukan isar da saƙo.",
+  "changed": "an canza",
+  "featureOff": "{label} a kashe",
+  "featureOn": "{label} a kunne",
+  "featuresOnCount": "{on} daga {total} a kunne"
 }

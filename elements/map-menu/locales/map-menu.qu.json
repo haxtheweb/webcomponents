@@ -1,8 +1,3 @@
 {
-  "pageIsUnpublished": "Rapiqa mana rikuchisqachu",
-  "progressDone": "Tukusqa",
-  "progressInProgress": "Rinanpi",
-  "progressVisited": "Watukusqa",
-  "progressPercentComplete": "{percent}% tukusqa",
-  "progressComplete": "Tukusqa"
+  "pageIsUnpublished": "Rapiqa mana rikuchisqachu"
 }

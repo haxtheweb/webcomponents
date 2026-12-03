@@ -7,5 +7,7 @@
   "siteSections": "د سایټ برخې",
   "pageOfTotal": "پاڼه {current} له {total} څخه",
   "siteGenerated": "سایټ جوړ شوی: {date}",
-  "licenseGraphic": "د {license} ګرافیک"
+  "licenseGraphic": "د {license} ګرافیک",
+  "addBanner": "بینر زیات کړئ",
+  "addBannerHint": "دوه ځله کلیک وکړئ، یا دلته یو انځور وغورځوئ"
 }

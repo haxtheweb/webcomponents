@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Destûrê dide jêbirina rûpelan ji kiryarên rûpelê, kiryarên xêzkirinê û herikînên rêveberiyê yên têkildar.",
   "outlineDesignerFeatureLabel": "Sêwirînerê xêzkirinê",
   "outlineDesignerFeatureDescription": "Amûrên avahiya malperê, di nav de kiryarên xêzkirinê û kiryarên rêveberiya Avahiyê, çalak dike.",
-  "styleGuideFeatureLabel": "Rêbera şêwazê",
-  "styleGuideFeatureDescription": "Gihîştina Rêbera Şêweyê di amûrên rêveberiyê û kurtebirên lêgerîna fermanan de nîşan dide.",
   "insightsFeatureLabel": "Rapor",
   "insightsFeatureDescription": "Raporan di rêveberî û lêgerîna fermanan de çalak dike da ku dîtinên analîtîk û têgihîştinê hebin.",
   "siteManifestFeatureLabel": "Mîhengên malperê",
   "siteManifestFeatureDescription": "Beşên Mîhengên Malperê ji bo Hûrgilî, Blok û mîhengên Guherînerê kontrol dike.",
   "themeManifestFeatureLabel": "Mîhengên temayê",
   "themeManifestFeatureDescription": "Beşa mîhengên Xuyang/Temayê di rêveberiya malperê de çalak dike.",
+  "paletteFeatureLabel": "Paletê biguherîne",
+  "paletteFeatureDescription": "Dihêle xwediyên malperê paleta rengan biguherînin. Ji bo parastina paleta ku Kît destnîşan dike bigire.",
   "authorManifestFeatureLabel": "Mîhengên nivîskar",
   "authorManifestFeatureDescription": "Mîhengên profîla nivîskar û metadaneyên nivîskar di rêveberiya malperê de çalak dike.",
   "seoManifestFeatureLabel": "Mîhengên SEO",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Lêgerîna medyayê ya serhêl",
   "onlineMediaFeatureDescription": "Entegrasyonên medyayê yên serhêl û çavkaniyên lêgerîna medyayê ya ji dûr çalak dike.",
   "communityFeatureLabel": "Gihîştina civakê",
-  "communityFeatureDescription": "Çarçoveya lêgerîna fermanan a têkildarî civakê û kiryarên ber bi gihîştinê ve çalak dike."
+  "communityFeatureDescription": "Çarçoveya lêgerîna fermanan a têkildarî civakê û kiryarên ber bi gihîştinê ve çalak dike.",
+  "changed": "guherî",
+  "featureOff": "{label} girtî",
+  "featureOn": "{label} vekirî",
+  "featuresOnCount": "{on} ji {total} vekirî"
 }

@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Methu llwytho'r gosodiadau SEO.",
   "noSeoSettings": "Nid oes gosodiadau SEO ar gael.",
   "normalizeSlugs": "Normaleiddio slugs",
-  "save": "Cadw"
+  "save": "Cadw",
+  "changed": "wedi newid",
+  "hasChanges": "mae newidiadau",
+  "off": "I ffwrdd",
+  "on": "Ymlaen",
+  "seo": "SEO"
 }

@@ -1,0 +1,16 @@
+{
+  "needsAttention": "İlginizi bekliyor",
+  "needsAttentionLabel": "İlginizi bekliyor: {summary}",
+  "pageCheck": "Sayfa denetimi",
+  "notPublished": "Henüz yayımlanmadı",
+  "sitesToFix": "Düzeltilecek {count} site",
+  "siteToFix": "Düzeltilecek 1 site",
+  "sitesToReview": "İncelenecek {count} öğe",
+  "sitesUnpublished": "Yayımlanmamış değişikliği olan {count} site",
+  "allClear": "Tüm siteleriniz sorunsuz",
+  "nothingYet": "İlginizi bekleyen bir şey yok",
+  "pageCheckFix": "Sayfa denetimi: düzeltilecek {count} öğe",
+  "pageCheckReview": "Sayfa denetimi: incelenecek {count} öğe",
+  "unpublishedChange": "1 yayımlanmamış değişiklik",
+  "unpublishedChanges": "{count} yayımlanmamış değişiklik"
+}

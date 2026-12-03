@@ -43,5 +43,7 @@
   "appearanceNote": "Configureer het thema, palet, de huisstijl en de lay-outregio's van je site.",
   "noAppearanceSettings": "Er zijn geen instellingen voor uiterlijk beschikbaar.",
   "themePreview": "Themavoorbeeld",
-  "save": "Opslaan"
+  "save": "Opslaan",
+  "accentNone": "Geen",
+  "changed": "gewijzigd"
 }

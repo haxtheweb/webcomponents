@@ -1,0 +1,20 @@
+{
+  "scope": "Umfang",
+  "wholeSite": "Allur vefurinn",
+  "thisPageAndBelow": "Þessi síða og undirsíður",
+  "rescan": "Skanna aftur",
+  "exportCsv": "Flytja út CSV",
+  "density": "Línuþéttleiki",
+  "densityCompact": "Þétt",
+  "densityDefault": "Þægilegt",
+  "densityRoomy": "Rúmgott",
+  "scanning": "Skannar {done} af {total}…",
+  "loadingRules": "Hleður reglum…",
+  "scanned": "{pages} síður skannaðar í vafranum þínum {when} · niðurstöður eru ekki vistaðar",
+  "scannedOne": "1 síða skönnuð í vafranum þínum {when} · niðurstöður eru ekki vistaðar",
+  "justNow": "rétt í þessu",
+  "minutesAgo": "fyrir {n} mín.",
+  "scanFailed": "Skönnuninni lauk ekki.",
+  "tryAgain": "Reyna aftur",
+  "noScreen": "Þessi skjár er ekki tiltækur enn."
+}

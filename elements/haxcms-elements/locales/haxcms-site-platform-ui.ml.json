@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "പേജ് പ്രവർത്തനങ്ങൾ, ഔട്ട്‌ലൈൻ പ്രവർത്തനങ്ങൾ, ബന്ധപ്പെട്ട അഡ്മിൻ ഫ്ലോകൾ എന്നിവയിൽ നിന്ന് പേജുകൾ ഇല്ലാതാക്കാൻ അനുവദിക്കുന്നു.",
   "outlineDesignerFeatureLabel": "ഔട്ട്‌ലൈൻ ഡിസൈനർ",
   "outlineDesignerFeatureDescription": "ഔട്ട്‌ലൈൻ പ്രവർത്തനങ്ങളും Structure അഡ്മിൻ പ്രവർത്തനങ്ങളും ഉൾപ്പെടെയുള്ള സൈറ്റ് ഘടനാ ടൂളുകൾ പ്രവർത്തനക്ഷമമാക്കുന്നു.",
-  "styleGuideFeatureLabel": "സ്റ്റൈൽ ഗൈഡ്",
-  "styleGuideFeatureDescription": "അഡ്മിൻ ടൂളുകളിലും കമാൻഡ് സെർച്ച് കുറുക്കുവഴികളിലും സ്റ്റൈൽ ഗൈഡ് ആക്സസ് കാണിക്കുന്നു.",
   "insightsFeatureLabel": "റിപ്പോർട്ടുകൾ",
   "insightsFeatureDescription": "അനലിറ്റിക്സ്, ഇൻസൈറ്റ് വ്യൂകൾ ലഭ്യമാകാൻ അഡ്മിനിലും കമാൻഡ് സെർച്ചിലും റിപ്പോർട്ടുകൾ പ്രവർത്തനക്ഷമമാക്കുന്നു.",
   "siteManifestFeatureLabel": "സൈറ്റ് ക്രമീകരണങ്ങൾ",
   "siteManifestFeatureDescription": "വിശദാംശങ്ങൾ, ബ്ലോക്കുകൾ, എഡിറ്റർ കോൺഫിഗറേഷൻ എന്നിവയ്ക്കുള്ള സൈറ്റ് ക്രമീകരണ വിഭാഗങ്ങൾ നിയന്ത്രിക്കുന്നു.",
   "themeManifestFeatureLabel": "തീം ക്രമീകരണങ്ങൾ",
   "themeManifestFeatureDescription": "സൈറ്റ് അഡ്മിനിസ്ട്രേഷനിൽ രൂപഭാവം/തീം ക്രമീകരണ വിഭാഗം പ്രവർത്തനക്ഷമമാക്കുന്നു.",
+  "paletteFeatureLabel": "നിറക്കൂട്ട് മാറ്റുക",
+  "paletteFeatureDescription": "സൈറ്റ് ഉടമകൾക്ക് നിറക്കൂട്ട് മാറ്റാൻ അനുവദിക്കുന്നു. കിറ്റ് സജ്ജമാക്കുന്ന നിറക്കൂട്ട് നിലനിർത്താൻ ഓഫാക്കുക.",
   "authorManifestFeatureLabel": "രചയിതാവ് ക്രമീകരണങ്ങൾ",
   "authorManifestFeatureDescription": "സൈറ്റ് അഡ്മിനിസ്ട്രേഷനിൽ രചയിതാവിന്റെ പ്രൊഫൈലും മെറ്റാഡാറ്റ ക്രമീകരണങ്ങളും പ്രവർത്തനക്ഷമമാക്കുന്നു.",
   "seoManifestFeatureLabel": "SEO ക്രമീകരണങ്ങൾ",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "ഓൺലൈൻ മീഡിയ തിരയൽ",
   "onlineMediaFeatureDescription": "ഓൺലൈൻ മീഡിയ ഇന്റഗ്രേഷനുകളും റിമോട്ട് മീഡിയ തിരയൽ ഉറവിടങ്ങളും പ്രവർത്തനക്ഷമമാക്കുന്നു.",
   "communityFeatureLabel": "കമ്മ്യൂണിറ്റി ഇടപെടൽ",
-  "communityFeatureDescription": "കമ്മ്യൂണിറ്റിയുമായി ബന്ധപ്പെട്ട കമാൻഡ് സെർച്ച് സന്ദർഭവും ഇടപെടൽ അധിഷ്ഠിത പ്രവർത്തനങ്ങളും പ്രവർത്തനക്ഷമമാക്കുന്നു."
+  "communityFeatureDescription": "കമ്മ്യൂണിറ്റിയുമായി ബന്ധപ്പെട്ട കമാൻഡ് സെർച്ച് സന്ദർഭവും ഇടപെടൽ അധിഷ്ഠിത പ്രവർത്തനങ്ങളും പ്രവർത്തനക്ഷമമാക്കുന്നു.",
+  "changed": "മാറ്റി",
+  "featureOff": "{label} ഓഫ്",
+  "featureOn": "{label} ഓൺ",
+  "featuresOnCount": "{total}-ൽ {on} ഓൺ"
 }

@@ -9,5 +9,6 @@
   "novice": "초보자",
   "expert": "전문가",
   "toolbarPreviewAlt": "{audience} 편집 도구 모음 미리보기",
-  "savingEditorSettingsFailed": "편집기 설정 저장 실패: {error}"
+  "savingEditorSettingsFailed": "편집기 설정 저장 실패: {error}",
+  "changed": "변경됨"
 }

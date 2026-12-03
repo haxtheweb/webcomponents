@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Põhinäitajad",
+  "flow": "Voog",
+  "flowNote": "viiest osast, {n} õppetunnis",
+  "cadences": "Lõpetatud õppetunnid",
+  "cadencesNote": "lõpevad autentse kadentsiga",
+  "rests": "Pausid",
+  "restsNote": "tühjad lehed, mängitakse vaikusena",
+  "blankPages": "Tühjad õppetunnilehed",
+  "blankNote": "sisu pole ja nende all pole midagi",
+  "lessonLevel": "Õppetunnid on struktuuri tasemel",
+  "lessonLevelAuto": "Automaatne (tase {n})",
+  "lessonLevelN": "Tase {n}"
+}

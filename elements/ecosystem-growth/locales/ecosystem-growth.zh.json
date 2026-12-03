@@ -22,6 +22,7 @@
   "didWhat": "提交：{commits}。提出的问题：{opened}。关闭的问题：{closed}。",
   "peopleCount": "{n} 人 · {date} 有 {active} 人活跃",
   "profile": "{name} 的 GitHub",
+  "story": "{name} 的故事和关联",
   "agentsText": "自 {date} 起，AI 智能体与运行它们的人一起在 HAX 仓库中编写的提交。它们在此合并统计，不计为人。",
   "noPeople": "此数据源中没有贡献者数据。",
   "play": "播放",

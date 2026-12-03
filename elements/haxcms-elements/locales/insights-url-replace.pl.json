@@ -1,0 +1,17 @@
+{
+  "heading": "Zastąp adresy URL",
+  "hint": "Zmień początek pasujących łączy i źródeł multimediów",
+  "find": "URL zaczyna się od",
+  "findHelp": "Na przykład https://media.example.edu/",
+  "replace": "Zastąp przez",
+  "replaceHelp": "Pozostaw puste, aby adresy URL zaczynały się od reszty",
+  "preview": "Znajdź adresy URL",
+  "matches": "Adresy URL zaczynające się od {find}: {n} na stronach: {pages}.",
+  "matchesOne": "1 URL na 1 stronie zaczyna się od {find}.",
+  "matchesOnePage": "Adresy URL zaczynające się od {find}: {n} na 1 stronie.",
+  "none": "Żaden adres URL, który witryna może zmienić, nie zaczyna się od {find}.",
+  "value": "Stary i nowy URL",
+  "save": "Zastąp adresy URL",
+  "caption": "Adresy URL do zastąpienia",
+  "checkFirst": "Nowe adresy URL nie są sprawdzane przed zapisem; po zapisaniu uruchom sprawdzanie łączy zewnętrznych, aby potwierdzić, że odpowiadają."
+}

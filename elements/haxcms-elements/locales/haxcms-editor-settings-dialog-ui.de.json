@@ -9,5 +9,6 @@
   "novice": "Anfänger",
   "expert": "Experte",
   "toolbarPreviewAlt": "Vorschau der Bearbeitungsleiste für {audience}",
-  "savingEditorSettingsFailed": "Speichern der Editor-Einstellungen fehlgeschlagen: {error}"
+  "savingEditorSettingsFailed": "Speichern der Editor-Einstellungen fehlgeschlagen: {error}",
+  "changed": "geändert"
 }

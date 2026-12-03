@@ -1,0 +1,17 @@
+{
+  "heading": "URLkunata tikray",
+  "hint": "Tupaq t'inkikunapa media pukyukunapa qallariyninta tikray",
+  "find": "URL kaywan qallarin",
+  "findHelp": "Kay hina https://media.example.edu/",
+  "replace": "Kaywan tikray",
+  "replaceHelp": "Ch'usaqta saqiy URLkuna puchukayninwan qallarinanpaq",
+  "preview": "URLkunata tariy",
+  "matches": "{n} URLkuna {pages} panqakunapi {find} wan qallarinku.",
+  "matchesOne": "1 URL 1 panqapi {find} wan qallarin.",
+  "matchesOnePage": "{n} URLkuna 1 panqapi {find} wan qallarinku.",
+  "none": "Kiti tikrayta atisqan manam ima URL pas {find} wan qallarinchu.",
+  "value": "Mawk'a musuq URLpas",
+  "save": "URLkunata tikray",
+  "caption": "Tikranapaq URLkuna",
+  "checkFirst": "Musuq URLkunaqa manam waqaychanamanta ñawpaqta qhawarisqachu; waqaychasqa qhipata hawa t'inki qhawariyta ruway kutichisqankuta chiqanchanapaq."
+}

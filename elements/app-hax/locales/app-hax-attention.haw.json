@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Pono kou nānā",
+  "needsAttentionLabel": "Pono kou nānā: {summary}",
+  "pageCheck": "Nānā ʻaoʻao",
+  "notPublished": "ʻAʻole i paʻi ʻia",
+  "sitesToFix": "{count} pūnaewele e hoʻoponopono",
+  "siteToFix": "1 pūnaewele e hoʻoponopono",
+  "sitesToReview": "{count} e nānā",
+  "sitesUnpublished": "{count} me nā loli i paʻi ʻole ʻia",
+  "allClear": "Maikaʻi kāu mau pūnaewele a pau",
+  "nothingYet": "ʻAʻohe mea e pono ai kou nānā",
+  "pageCheckFix": "Nānā ʻaoʻao: {count} e hoʻoponopono",
+  "pageCheckReview": "Nānā ʻaoʻao: {count} e nānā",
+  "unpublishedChange": "1 loli i paʻi ʻole ʻia",
+  "unpublishedChanges": "{count} loli i paʻi ʻole ʻia"
+}

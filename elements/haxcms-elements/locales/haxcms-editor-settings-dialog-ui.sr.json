@@ -9,5 +9,6 @@
   "novice": "Почетник",
   "expert": "Стручњак",
   "toolbarPreviewAlt": "Преглед траке за уређивање за публику {audience}",
-  "savingEditorSettingsFailed": "Чување подешавања уређивача није успело: {error}"
+  "savingEditorSettingsFailed": "Чување подешавања уређивача није успело: {error}",
+  "changed": "измењено"
 }

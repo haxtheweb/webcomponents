@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} бит",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% әзер",
-  "outlineComplete": "Әзер"
+  "outlineComplete": "Әзер",
+  "mapNothingTracked": "Бу биттә бернәрсә дә күзәтелми, шуңа күрә ул үтәлгән түгел, кергән дип күрсәтелә.",
+  "mapOutlineKey": "Өлеше",
+  "mapRelatedKey": "Бәйле битләр",
+  "mapRelatedTo": "Бәйле: {names}",
+  "mapShowRelated": "Бәйле битләрне күрсәтү",
+  "tableRelated": "Бәйле битләр",
+  "zoom": "Масштаб",
+  "zoomFit": "Бөтен картаны сыйдыру",
+  "zoomIn": "Зурайту",
+  "zoomOut": "Кечерәйтү"
 }

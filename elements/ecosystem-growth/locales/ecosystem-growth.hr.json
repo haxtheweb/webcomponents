@@ -22,6 +22,7 @@
   "didWhat": "Commitovi: {commits}. Otvoreni problemi: {opened}. Zatvoreni problemi: {closed}.",
   "peopleCount": "{n} ljudi · {active} aktivnih u {date}",
   "profile": "{name} na GitHubu",
+  "story": "Priča i veze: {name}",
   "agentsText": "Commitovi koje su napisali AI agenti, radeći u HAX repozitorijima s ljudima koji ih pokreću, od {date}. Ovdje se broje zajedno, ne kao ljudi.",
   "noPeople": "Nema podataka o suradnicima u ovom izvoru.",
   "play": "Reproduciraj",

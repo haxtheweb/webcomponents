@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Kerncijfers",
+  "flow": "Verloop",
+  "flowNote": "van de vijf delen, over {n} lessen",
+  "cadences": "Lessen die afsluiten",
+  "cadencesNote": "eindigen op een authentieke cadens",
+  "rests": "Rusten",
+  "restsNote": "lege pagina's, gespeeld als stilte",
+  "blankPages": "Lege lespagina's",
+  "blankNote": "geen inhoud en niets eronder",
+  "lessonLevel": "Lessen staan op overzichtsniveau",
+  "lessonLevelAuto": "Automatisch (niveau {n})",
+  "lessonLevelN": "Niveau {n}"
+}

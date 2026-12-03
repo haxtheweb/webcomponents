@@ -22,6 +22,7 @@
   "didWhat": "Commits: {commits}. Saker åpnet: {opened}. Saker lukket: {closed}.",
   "peopleCount": "{n} personer · {active} aktive i {date}",
   "profile": "{name} på GitHub",
+  "story": "Historien og forbindelsene til {name}",
   "agentsText": "Commits skrevet av KI-agenter som jobber i HAX-repositorier sammen med menneskene som kjører dem, siden {date}. De telles samlet her, ikke som personer.",
   "noPeople": "Ingen bidragsyterdata i denne kilden.",
   "play": "Spill av",

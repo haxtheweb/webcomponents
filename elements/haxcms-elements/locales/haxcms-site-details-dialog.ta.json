@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "தள அனுபவத்தை ஏற்றும் முன் evergreen உலாவிகள் தேவை.",
   "unableToLoadSiteDetails": "தள விவரங்களை ஏற்ற முடியவில்லை.",
   "noSiteDetails": "தள விவரங்கள் எதுவும் கிடைக்கவில்லை.",
-  "save": "சேமி"
+  "save": "சேமி",
+  "changed": "மாற்றப்பட்டது",
+  "off": "அணை",
+  "on": "இயக்கு",
+  "titleRequired": "தளத்திற்கு ஒரு தலைப்பை உள்ளிடவும்."
 }

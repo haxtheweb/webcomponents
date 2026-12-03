@@ -23,6 +23,7 @@
   "x": "X",
   "demoLabel": "इस डेमो के बारे में",
   "demoTag": "डेमो",
+  "demoOptions": "डेमो विकल्प",
   "demoNotice": "यहाँ कोई बैकएंड नहीं है, इसलिए आपका कोई भी बदलाव सहेजा नहीं जाता।",
   "demoNoticeShort": "कुछ भी सहेजा नहीं जाता।",
   "githubLink": "GitHub पर HAX",

@@ -9,5 +9,6 @@
   "novice": "Начинаещ",
   "expert": "Експерт",
   "toolbarPreviewAlt": "Преглед на лентата за редактиране за {audience}",
-  "savingEditorSettingsFailed": "Запазването на настройките на редактора е неуспешно: {error}"
+  "savingEditorSettingsFailed": "Запазването на настройките на редактора е неуспешно: {error}",
+  "changed": "променено"
 }

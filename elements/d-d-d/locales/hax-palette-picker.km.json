@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "ក្ដារពណ៌ដែលសកម្ម និងបានជ្រើសរើសបច្ចុប្បន្ន",
   "currentlyActivePalette": "ក្ដារពណ៌ដែលសកម្មបច្ចុប្បន្ន",
   "selectedPaletteToApply": "ក្ដារពណ៌ដែលបានជ្រើសរើសដើម្បីអនុវត្ត",
-  "paletteNumber": "ក្ដារពណ៌ {number}"
+  "paletteNumber": "ក្ដារពណ៌ {number}",
+  "activePaletteLabel": "ក្ដារពណ៌សកម្ម",
+  "colorNumber": "ពណ៌ {number}"
 }

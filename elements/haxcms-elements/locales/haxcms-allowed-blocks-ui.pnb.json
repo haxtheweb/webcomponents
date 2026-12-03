@@ -14,5 +14,13 @@
   "selectAllButton": "سارے چݨو",
   "deselectAllButton": "سارے اَن چݨے کرو",
   "selectedOfAvailable": "{selected} چݨے / {total} دستیاب",
-  "savingBlocksFailed": "بلاک سانبھݨ ناکام: {error}"
+  "savingBlocksFailed": "بلاک سانبھݨ ناکام: {error}",
+  "blockOff": "{title} بند",
+  "blockOn": "{title} چالو",
+  "blocksChanged": "{count} بلاک",
+  "changed": "بدلیا",
+  "closePreview": "جھلک بند کرو",
+  "groupActions": "{category} بلاک",
+  "groupCount": "{total} وچوں {selected} چالو",
+  "previewOf": "{title} دی جھلک"
 }

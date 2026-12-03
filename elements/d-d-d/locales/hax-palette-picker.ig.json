@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "Paleti na-arụ ọrụ ugbu a ma ahọrọ",
   "currentlyActivePalette": "Paleti na-arụ ọrụ ugbu a",
   "selectedPaletteToApply": "Paleti ahọrọ a ga-etinye",
-  "paletteNumber": "Paleti {number}"
+  "paletteNumber": "Paleti {number}",
+  "activePaletteLabel": "Ụcha na-arụ ọrụ",
+  "colorNumber": "Agba {number}"
 }

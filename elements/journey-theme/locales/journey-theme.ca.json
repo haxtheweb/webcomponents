@@ -7,5 +7,7 @@
   "siteSections": "Seccions del lloc",
   "pageOfTotal": "Pàgina {current} de {total}",
   "siteGenerated": "Lloc generat: {date}",
-  "licenseGraphic": "Gràfic de {license}"
+  "licenseGraphic": "Gràfic de {license}",
+  "addBanner": "Afegeix un bàner",
+  "addBannerHint": "Fes doble clic o deixa anar una imatge aquí"
 }

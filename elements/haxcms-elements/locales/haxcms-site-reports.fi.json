@@ -1,0 +1,20 @@
+{
+  "scope": "Laajuus",
+  "wholeSite": "Koko sivusto",
+  "thisPageAndBelow": "Tämä sivu ja alasivut",
+  "rescan": "Tarkista uudelleen",
+  "exportCsv": "Vie CSV",
+  "density": "Rivitiheys",
+  "densityCompact": "Tiivis",
+  "densityDefault": "Mukava",
+  "densityRoomy": "Väljä",
+  "scanning": "Tarkistetaan {done}/{total}…",
+  "loadingRules": "Ladataan sääntöjä…",
+  "scanned": "Tarkistettiin {pages} sivua selaimessasi {when} · tuloksia ei tallenneta",
+  "scannedOne": "Tarkistettiin 1 sivu selaimessasi {when} · tuloksia ei tallenneta",
+  "justNow": "juuri nyt",
+  "minutesAgo": "{n} min sitten",
+  "scanFailed": "Tarkistus ei valmistunut.",
+  "tryAgain": "Yritä uudelleen",
+  "noScreen": "Tämä näkymä ei ole vielä käytettävissä."
+}

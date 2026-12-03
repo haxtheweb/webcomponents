@@ -2,7 +2,8 @@
   "reorderThisItem": "Aildrefnu'r eitem hon",
   "up": "I fyny",
   "down": "I lawr",
-  "toggleExpand": "Toglo ehangu",
+  "showItemFields": "Dangos pob maes ar gyfer yr eitem hon",
+  "hideItemFields": "Cuddio meysydd yr eitem hon",
   "copyThisItem": "Copïo'r eitem hon",
   "remove": "Tynnu"
 }

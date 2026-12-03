@@ -148,15 +148,5 @@
   "hair6": "Shuɗi-kore",
   "hair7": "Shuɗi mai duhu",
   "hair8": "Ruwan kasa",
-  "hair9": "Gashi mai haske",
-  "look": "Kamanni",
-  "style": "Salo",
-  "gear": "Kayan aiki",
-  "extras": "Karin abubuwa",
-  "body": "Jiki",
-  "faceItem": "Tabarau",
-  "accessory": "Abin wuya",
-  "previous": "{name} na baya",
-  "next": "{name} na gaba",
-  "variant": "{current} cikin {total}"
+  "hair9": "Gashi mai haske"
 }

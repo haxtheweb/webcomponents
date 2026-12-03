@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Requereix navegadors actualitzats abans de carregar l'experiència del lloc.",
   "unableToLoadSiteDetails": "No s'han pogut carregar els detalls del lloc.",
   "noSiteDetails": "No hi ha detalls del lloc disponibles.",
-  "save": "Desa"
+  "save": "Desa",
+  "changed": "canviat",
+  "off": "Desactivat",
+  "on": "Activat",
+  "titleRequired": "Introdueix un títol per al lloc."
 }

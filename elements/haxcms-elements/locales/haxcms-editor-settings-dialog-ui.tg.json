@@ -9,5 +9,6 @@
   "novice": "Навкор",
   "expert": "Коршинос",
   "toolbarPreviewAlt": "Пешнамоиши панели таҳрири {audience}",
-  "savingEditorSettingsFailed": "Нигоҳ доштани танзимоти муҳаррир муяссар нашуд: {error}"
+  "savingEditorSettingsFailed": "Нигоҳ доштани танзимоти муҳаррир муяссар нашуд: {error}",
+  "changed": "тағйир ёфт"
 }

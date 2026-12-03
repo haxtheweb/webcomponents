@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "לא ניתן לטעון את הגדרות ה-SEO.",
   "noSeoSettings": "אין הגדרות SEO זמינות.",
   "normalizeSlugs": "נרמול slugs",
-  "save": "שמירה"
+  "save": "שמירה",
+  "changed": "השתנה",
+  "hasChanges": "יש שינויים",
+  "off": "כבוי",
+  "on": "מופעל",
+  "seo": "SEO"
 }

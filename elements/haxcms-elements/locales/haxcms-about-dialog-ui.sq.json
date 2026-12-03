@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Eksploro kontratën API të sajtit te {openapi}.",
   "learnMoreInTheHaxEcosystem": "Mëso më shumë në ekosistemin HAX:",
   "dataFormatsGuide": "Udhëzues për formatet e të dhënave",
-  "haxAiOverview": "Përmbledhje e HAX AI"
+  "haxAiOverview": "Përmbledhje e HAX AI",
+  "shortcutContextLabel": "Konteksti i shkurtores"
 }

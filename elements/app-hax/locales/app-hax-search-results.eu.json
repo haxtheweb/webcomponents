@@ -7,5 +7,6 @@
   "nextSites": "Hurrengo guneak",
   "viewNextSites": "Ikusi karruselaren hurrengo guneak",
   "noResults": "Emaitzarik ez",
-  "noResultsCreateNewSite": "Emaitzarik ez. Sortu gune berri bat!"
+  "noResultsCreateNewSite": "Emaitzarik ez. Sortu gune berri bat!",
+  "noArchivedSites": "Ez dago artxibatutako gunerik"
 }

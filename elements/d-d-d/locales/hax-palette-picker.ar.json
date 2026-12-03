@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "لوحة الألوان النشطة والمحددة حاليًا",
   "currentlyActivePalette": "لوحة الألوان النشطة حاليًا",
   "selectedPaletteToApply": "لوحة الألوان المحددة للتطبيق",
-  "paletteNumber": "لوحة الألوان {number}"
+  "paletteNumber": "لوحة الألوان {number}",
+  "activePaletteLabel": "اللوحة النشطة",
+  "colorNumber": "اللون {number}"
 }

@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "SEO sozlamalarini yuklab boʻlmadi.",
   "noSeoSettings": "SEO sozlamalari mavjud emas.",
   "normalizeSlugs": "Sluglarni normallashtirish",
-  "save": "Saqlash"
+  "save": "Saqlash",
+  "changed": "oʻzgartirildi",
+  "hasChanges": "oʻzgarishlar bor",
+  "off": "Oʻchiq",
+  "on": "Yoqilgan",
+  "seo": "SEO"
 }

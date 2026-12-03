@@ -7,5 +7,7 @@
   "siteSections": "ส่วนต่างๆ ของไซต์",
   "pageOfTotal": "หน้า {current} จาก {total}",
   "siteGenerated": "สร้างไซต์เมื่อ: {date}",
-  "licenseGraphic": "กราฟิก {license}"
+  "licenseGraphic": "กราฟิก {license}",
+  "addBanner": "เพิ่มแบนเนอร์",
+  "addBannerHint": "ดับเบิลคลิก หรือวางรูปภาพที่นี่"
 }

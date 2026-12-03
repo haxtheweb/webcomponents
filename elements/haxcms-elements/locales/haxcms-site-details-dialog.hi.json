@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "साइट अनुभव लोड करने से पहले एवरग्रीन ब्राउज़र आवश्यक करें।",
   "unableToLoadSiteDetails": "साइट विवरण लोड नहीं हो सके।",
   "noSiteDetails": "कोई साइट विवरण उपलब्ध नहीं है।",
-  "save": "सहेजें"
+  "save": "सहेजें",
+  "changed": "बदला गया",
+  "off": "बंद",
+  "on": "चालू",
+  "titleRequired": "साइट के लिए शीर्षक दर्ज करें।"
 }

@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Krefjast sísuppfærðra vafra áður en vefurinn er hlaðinn.",
   "unableToLoadSiteDetails": "Ekki tókst að hlaða upplýsingum um vefinn.",
   "noSiteDetails": "Engar upplýsingar um vefinn eru tiltækar.",
-  "save": "Vista"
+  "save": "Vista",
+  "changed": "breytt",
+  "off": "Slökkt",
+  "on": "Kveikt",
+  "titleRequired": "Sláðu inn titil fyrir vefinn."
 }

@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων SEO.",
   "noSeoSettings": "Δεν υπάρχουν διαθέσιμες ρυθμίσεις SEO.",
   "normalizeSlugs": "Κανονικοποίηση slug",
-  "save": "Αποθήκευση"
+  "save": "Αποθήκευση",
+  "changed": "αλλάχθηκε",
+  "hasChanges": "έχει αλλαγές",
+  "off": "Ανενεργό",
+  "on": "Ενεργό",
+  "seo": "SEO"
 }

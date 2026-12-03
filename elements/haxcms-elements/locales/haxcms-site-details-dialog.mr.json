@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "साइट अनुभव लोड करण्यापूर्वी अद्ययावत (evergreen) ब्राउझर आवश्यक करा.",
   "unableToLoadSiteDetails": "साइट तपशील लोड करता आले नाहीत.",
   "noSiteDetails": "कोणतेही साइट तपशील उपलब्ध नाहीत.",
-  "save": "जतन करा"
+  "save": "जतन करा",
+  "changed": "बदलले",
+  "off": "बंद",
+  "on": "चालू",
+  "titleRequired": "साइटसाठी शीर्षक प्रविष्ट करा."
 }

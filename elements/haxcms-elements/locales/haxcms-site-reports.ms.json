@@ -1,0 +1,20 @@
+{
+  "scope": "Skop",
+  "wholeSite": "Seluruh laman",
+  "thisPageAndBelow": "Halaman ini dan di bawahnya",
+  "rescan": "Imbas semula",
+  "exportCsv": "Eksport CSV",
+  "density": "Kepadatan baris",
+  "densityCompact": "Padat",
+  "densityDefault": "Selesa",
+  "densityRoomy": "Lapang",
+  "scanning": "Mengimbas {done} daripada {total}…",
+  "loadingRules": "Memuatkan peraturan…",
+  "scanned": "{pages} halaman diimbas dalam pelayar anda {when} · keputusan tidak disimpan",
+  "scannedOne": "1 halaman diimbas dalam pelayar anda {when} · keputusan tidak disimpan",
+  "justNow": "sebentar tadi",
+  "minutesAgo": "{n} minit lalu",
+  "scanFailed": "Imbasan tidak selesai.",
+  "tryAgain": "Cuba lagi",
+  "noScreen": "Skrin ini belum tersedia."
+}

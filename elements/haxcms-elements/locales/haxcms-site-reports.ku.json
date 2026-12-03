@@ -1,0 +1,20 @@
+{
+  "scope": "Qad",
+  "wholeSite": "Tevahiya malperê",
+  "thisPageAndBelow": "Ev rûpel û yên jêr",
+  "rescan": "Dîsa venêre",
+  "exportCsv": "CSV derxe",
+  "density": "Dendika rêzan",
+  "densityCompact": "Kompakt",
+  "densityDefault": "Rehet",
+  "densityRoomy": "Fireh",
+  "scanning": "{done} ji {total} tên venêrîn…",
+  "loadingRules": "Rêgez tên barkirin…",
+  "scanned": "{pages} rûpel di geroka te de {when} hatin venêrîn · encam nayên tomarkirin",
+  "scannedOne": "1 rûpel di geroka te de {when} hate venêrîn · encam nayên tomarkirin",
+  "justNow": "niha",
+  "minutesAgo": "{n} deq berê",
+  "scanFailed": "Venêrîn neqediya.",
+  "tryAgain": "Dîsa biceribîne",
+  "noScreen": "Ev ekran hîn ne berdest e."
+}

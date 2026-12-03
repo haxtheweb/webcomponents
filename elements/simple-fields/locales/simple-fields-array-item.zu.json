@@ -2,7 +2,8 @@
   "reorderThisItem": "Hlela kabusha le nto",
   "up": "Phezulu",
   "down": "Phansi",
-  "toggleExpand": "Shintsha ukunweba",
+  "showItemFields": "Bonisa zonke izinkambu zale nto",
+  "hideItemFields": "Fihla izinkambu zale nto",
   "copyThisItem": "Kopisha le nto",
   "remove": "Susa"
 }

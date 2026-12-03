@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "સાઇટ અનુભવ લોડ કરતાં પહેલાં અદ્યતન (evergreen) બ્રાઉઝર આવશ્યક બનાવો.",
   "unableToLoadSiteDetails": "સાઇટ વિગતો લોડ કરી શકાઈ નથી.",
   "noSiteDetails": "કોઈ સાઇટ વિગતો ઉપલબ્ધ નથી.",
-  "save": "સાચવો"
+  "save": "સાચવો",
+  "changed": "બદલાયું",
+  "off": "બંધ",
+  "on": "ચાલુ",
+  "titleRequired": "સાઇટ માટે શીર્ષક દાખલ કરો."
 }

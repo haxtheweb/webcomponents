@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "No s'ha pogut baixar l'esquelet del lloc.",
   "saveTemplateNotConfigured": "El punt final per desar plantilles no està configurat.",
   "savedToTemplates": "{siteName} s'ha desat a les plantilles!",
-  "unableToSaveTemplate": "No s'ha pogut desar el lloc com a plantilla."
+  "unableToSaveTemplate": "No s'ha pogut desar el lloc com a plantilla.",
+  "siteStatus": "Estat del lloc",
+  "pageCheckFix": "{count} per corregir",
+  "pageCheckReview": "{count} per revisar",
+  "pageCheckClear": "Revisió de pàgina correcta",
+  "unpublishedChanges": "{count} sense publicar",
+  "published": "Publicat",
+  "pageCheckNotRun": "Revisió de pàgina no executada",
+  "runPageCheck": "Executa la revisió de pàgina",
+  "archived": "Arxivat",
+  "restore": "Restaura",
+  "siteRestored": "S'ha restaurat {siteName}",
+  "siteRestoreFailed": "No s'ha pogut restaurar {siteName}",
+  "siteDownloadFailed": "No s'ha pogut baixar {siteName}"
 }

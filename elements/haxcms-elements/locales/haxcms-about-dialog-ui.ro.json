@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Explorează contractul API al site-ului la {openapi}.",
   "learnMoreInTheHaxEcosystem": "Află mai multe în ecosistemul HAX:",
   "dataFormatsGuide": "Ghidul formatelor de date",
-  "haxAiOverview": "Prezentare generală HAX AI"
+  "haxAiOverview": "Prezentare generală HAX AI",
+  "shortcutContextLabel": "Contextul comenzii rapide"
 }

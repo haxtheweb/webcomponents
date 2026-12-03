@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Require a túa atención",
+  "needsAttentionLabel": "Require a túa atención: {summary}",
+  "pageCheck": "Revisión da páxina",
+  "notPublished": "Aínda sen publicar",
+  "sitesToFix": "{count} sitios por corrixir",
+  "siteToFix": "1 sitio por corrixir",
+  "sitesToReview": "{count} por revisar",
+  "sitesUnpublished": "{count} con cambios sen publicar",
+  "allClear": "Todos os teus sitios están en orde",
+  "nothingYet": "Nada require a túa atención",
+  "pageCheckFix": "Revisión da páxina: {count} por corrixir",
+  "pageCheckReview": "Revisión da páxina: {count} por revisar",
+  "unpublishedChange": "1 cambio sen publicar",
+  "unpublishedChanges": "{count} cambios sen publicar"
+}

@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} rûpel",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% qediya",
-  "outlineComplete": "Qediya"
+  "outlineComplete": "Qediya",
+  "mapNothingTracked": "Tiştek li ser vê rûpelê nayê şopandin, ji ber vê wek serdankirî xuya dike, ne qediyayî.",
+  "mapOutlineKey": "Beşek ji",
+  "mapRelatedKey": "Rûpelên têkildar",
+  "mapRelatedTo": "Têkildarî: {names}",
+  "mapShowRelated": "Rûpelên têkildar nîşan bide",
+  "tableRelated": "Rûpelên têkildar",
+  "zoom": "Mezinkirin",
+  "zoomFit": "Tevahiya nexşeyê bîne ber çavan",
+  "zoomIn": "Nêzîk bike",
+  "zoomOut": "Dûr bike"
 }

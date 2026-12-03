@@ -2,7 +2,8 @@
   "reorderThisItem": "Promijeni redoslijed ove stavke",
   "up": "Gore",
   "down": "Dolje",
-  "toggleExpand": "Proširi/sklopi",
+  "showItemFields": "Prikaži sva polja ove stavke",
+  "hideItemFields": "Sakrij polja ove stavke",
   "copyThisItem": "Kopiraj ovu stavku",
   "remove": "Ukloni"
 }

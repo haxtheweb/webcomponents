@@ -7,7 +7,7 @@
   "lensFlagSay": "Čočka hlášení. Vyberte část, kterou chcete nahlásit nebo si k ní něco přejete.",
   "lensesOffSay": "Čočky vypnuty. Systém funguje jako obvykle; obroučky ukazují, že brýle máte stále nasazené.",
   "followingSay": "Sledujete {name}: vše, co vytvořil(a), je zvýrazněno. Klikněte na libovolnou část a uvidíte, kdo další ji vytvořil.",
-  "putOnSay": "Vidíte to, co vidí Future Traveler. Ukažte na cokoli a uvidíte, jak je to vyrobené.",
+  "putOnSay": "Vidíte, co vidí Future Traveler. {lens}",
   "takeOffSay": "Brýle sundány.",
   "holdingSay": "Držím na {tag}. Stiskem Escape pustíte.",
   "seeItAlone": "Zobrazit samostatně",

@@ -7,5 +7,7 @@
   "siteSections": "Nettstedsseksjoner",
   "pageOfTotal": "Side {current} av {total}",
   "siteGenerated": "Nettstedet generert: {date}",
-  "licenseGraphic": "Grafikk for {license}"
+  "licenseGraphic": "Grafikk for {license}",
+  "addBanner": "Legg til et banner",
+  "addBannerHint": "Dobbeltklikk, eller slipp et bilde her"
 }

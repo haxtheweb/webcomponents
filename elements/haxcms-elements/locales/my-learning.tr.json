@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} sayfa",
   "outlinePercent": "%{percent}",
   "outlinePercentComplete": "%{percent} tamamlandı",
-  "outlineComplete": "Tamamlandı"
+  "outlineComplete": "Tamamlandı",
+  "mapNothingTracked": "Bu sayfada hiçbir şey izlenmiyor, bu yüzden tamamlandı değil, ziyaret edildi olarak görünür.",
+  "mapOutlineKey": "Şunun parçası",
+  "mapRelatedKey": "İlgili sayfalar",
+  "mapRelatedTo": "İlgili: {names}",
+  "mapShowRelated": "İlgili sayfaları göster",
+  "tableRelated": "İlgili sayfalar",
+  "zoom": "Yakınlaştırma",
+  "zoomFit": "Haritanın tamamını sığdır",
+  "zoomIn": "Yakınlaştır",
+  "zoomOut": "Uzaklaştır"
 }

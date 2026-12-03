@@ -1,0 +1,20 @@
+{
+  "scope": "Obseg",
+  "wholeSite": "Celotno spletišče",
+  "thisPageAndBelow": "Ta stran in podstrani",
+  "rescan": "Ponovno preglej",
+  "exportCsv": "Izvozi CSV",
+  "density": "Gostota vrstic",
+  "densityCompact": "Strnjeno",
+  "densityDefault": "Udobno",
+  "densityRoomy": "Prostorno",
+  "scanning": "Pregledovanje {done} od {total} …",
+  "loadingRules": "Nalaganje pravil …",
+  "scanned": "Pregledane strani v brskalniku: {pages} {when} · rezultati se ne shranijo",
+  "scannedOne": "Pregledana 1 stran v brskalniku {when} · rezultati se ne shranijo",
+  "justNow": "pravkar",
+  "minutesAgo": "pred {n} min",
+  "scanFailed": "Pregled se ni dokončal.",
+  "tryAgain": "Poskusi znova",
+  "noScreen": "Ta zaslon še ni na voljo."
+}

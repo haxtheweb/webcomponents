@@ -42,5 +42,6 @@
   "loadFailed": "Nepodarilo sa načítať",
   "reviewed": "Sprievodca skontrolovaný",
   "awaitingReview": "Sprievodca čaká na kontrolu",
-  "stale": "Sprievodca môže byť zastaraný"
+  "stale": "Sprievodca môže byť zastaraný",
+  "topics": "Témy"
 }

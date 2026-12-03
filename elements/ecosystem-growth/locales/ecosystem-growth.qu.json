@@ -22,6 +22,7 @@
   "didWhat": "Commitkuna: {commits}. Kichasqa sasachakuykuna: {opened}. Wichq'asqa sasachakuykuna: {closed}.",
   "peopleCount": "{n} runakuna · {active} llamk'aqkuna {date}-pi",
   "profile": "{name} GitHub-pi",
+  "story": "{name} pa willakuynin t'inkiykunanpas",
   "agentsText": "IA agentekunap qillqasqan commitkuna, HAX repositoriokunapi paykunata purichiq runakunawan kuska llamk'aspa, {date}-manta. Kaypiqa kuskam yupasqa kanku, manam runakuna hinachu.",
   "noPeople": "Kay pukyupi manam yanapaqkunamanta willakuy kanchu.",
   "play": "Puriy",

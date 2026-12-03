@@ -9,5 +9,6 @@
   "novice": "Nóibhíseach",
   "expert": "Saineolaí",
   "toolbarPreviewAlt": "Réamhamharc ar bharra uirlisí eagarthóireachta {audience}",
-  "savingEditorSettingsFailed": "Theip ar shábháil socruithe an eagarthóra: {error}"
+  "savingEditorSettingsFailed": "Theip ar shábháil socruithe an eagarthóra: {error}",
+  "changed": "athraithe"
 }

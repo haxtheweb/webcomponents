@@ -148,15 +148,5 @@
   "hair6": "నీలి పచ్చ",
   "hair7": "ఇండిగో",
   "hair8": "గోధుమ",
-  "hair9": "బంగారు వర్ణం",
-  "look": "రూపం",
-  "style": "శైలి",
-  "gear": "సామగ్రి",
-  "extras": "అదనపు",
-  "body": "శరీరం",
-  "faceItem": "కళ్లజోడు",
-  "accessory": "మెడ అలంకరణ",
-  "previous": "మునుపటి {name}",
-  "next": "తదుపరి {name}",
-  "variant": "{total} లో {current}"
+  "hair9": "బంగారు వర్ణం"
 }

@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Hlola isivumelwano se-API yesayithi ku-{openapi}.",
   "learnMoreInTheHaxEcosystem": "Funda kabanzi ku-ecosystem ye-HAX:",
   "dataFormatsGuide": "Umhlahlandlela wamafomethi wedatha",
-  "haxAiOverview": "Uhlolojikelele lwe-HAX AI"
+  "haxAiOverview": "Uhlolojikelele lwe-HAX AI",
+  "shortcutContextLabel": "Isimo sesinqamuleli"
 }

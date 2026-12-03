@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Không thể tải bộ khung trang web.",
   "saveTemplateNotConfigured": "Chưa cấu hình điểm cuối lưu mẫu.",
   "savedToTemplates": "Đã lưu {siteName} vào mẫu!",
-  "unableToSaveTemplate": "Không thể lưu trang web thành mẫu."
+  "unableToSaveTemplate": "Không thể lưu trang web thành mẫu.",
+  "siteStatus": "Trạng thái trang web",
+  "pageCheckFix": "{count} cần sửa",
+  "pageCheckReview": "{count} cần xem lại",
+  "pageCheckClear": "Kiểm tra trang không có vấn đề",
+  "unpublishedChanges": "{count} chưa xuất bản",
+  "published": "Đã xuất bản",
+  "pageCheckNotRun": "Chưa chạy kiểm tra trang",
+  "runPageCheck": "Chạy kiểm tra trang",
+  "archived": "Đã lưu trữ",
+  "restore": "Khôi phục",
+  "siteRestored": "Đã khôi phục {siteName}",
+  "siteRestoreFailed": "Không thể khôi phục {siteName}",
+  "siteDownloadFailed": "Không thể tải xuống {siteName}"
 }

@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Kan ikke indlæse SEO-indstillinger.",
   "noSeoSettings": "Der er ingen tilgængelige SEO-indstillinger.",
   "normalizeSlugs": "Normalisér slugs",
-  "save": "Gem"
+  "save": "Gem",
+  "changed": "ændret",
+  "hasChanges": "har ændringer",
+  "off": "Fra",
+  "on": "Til",
+  "seo": "SEO"
 }

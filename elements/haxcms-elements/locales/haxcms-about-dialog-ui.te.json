@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "సైట్ API ఒప్పందాన్ని {openapi}లో అన్వేషించండి.",
   "learnMoreInTheHaxEcosystem": "HAX ఎకోసిస్టమ్‌లో మరింత తెలుసుకోండి:",
   "dataFormatsGuide": "డేటా ఫార్మాట్‌ల మార్గదర్శి",
-  "haxAiOverview": "HAX AI అవలోకనం"
+  "haxAiOverview": "HAX AI అవలోకనం",
+  "shortcutContextLabel": "షార్ట్‌కట్ సందర్భం"
 }

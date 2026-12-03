@@ -23,6 +23,7 @@
   "x": "X",
   "demoLabel": "このデモについて",
   "demoTag": "デモ",
+  "demoOptions": "デモのオプション",
   "demoNotice": "ここにはバックエンドがないため、変更は保存されません。",
   "demoNoticeShort": "何も保存されません。",
   "githubLink": "GitHub の HAX",

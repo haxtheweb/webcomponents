@@ -7,5 +7,7 @@
   "siteSections": "Կայքի բաժիններ",
   "pageOfTotal": "Էջ {current}՝ {total}-ից",
   "siteGenerated": "Կայքը ստեղծվել է՝ {date}",
-  "licenseGraphic": "{license} պատկեր"
+  "licenseGraphic": "{license} պատկեր",
+  "addBanner": "Ավելացնել պաստառ",
+  "addBannerHint": "Կրկնակի սեղմեք կամ քաշեք պատկերն այստեղ"
 }

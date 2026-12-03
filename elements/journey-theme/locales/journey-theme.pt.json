@@ -7,5 +7,7 @@
   "siteSections": "Seções do site",
   "pageOfTotal": "Página {current} de {total}",
   "siteGenerated": "Site gerado em: {date}",
-  "licenseGraphic": "Selo {license}"
+  "licenseGraphic": "Selo {license}",
+  "addBanner": "Adicionar um banner",
+  "addBannerHint": "Clique duas vezes ou solte uma imagem aqui"
 }

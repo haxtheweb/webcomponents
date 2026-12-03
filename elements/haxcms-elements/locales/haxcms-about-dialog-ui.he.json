@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "עיינו בחוזה ה-API של האתר בכתובת {openapi}.",
   "learnMoreInTheHaxEcosystem": "למידע נוסף במערכת האקולוגית של HAX:",
   "dataFormatsGuide": "מדריך תבניות נתונים",
-  "haxAiOverview": "סקירת AI של HAX"
+  "haxAiOverview": "סקירת AI של HAX",
+  "shortcutContextLabel": "הקשר קיצור הדרך"
 }

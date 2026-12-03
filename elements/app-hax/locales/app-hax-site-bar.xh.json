@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Ayikwazi ukukhuphela amathambo esayithi.",
   "saveTemplateNotConfigured": "Indawo yokugcina itemplate ayilungiselelwanga.",
   "savedToTemplates": "I-{siteName} igcinwe kwiitemplate!",
-  "unableToSaveTemplate": "Ayikwazi ukugcina isayithi njengetemplate."
+  "unableToSaveTemplate": "Ayikwazi ukugcina isayithi njengetemplate.",
+  "siteStatus": "Imeko yesiza",
+  "pageCheckFix": "Ezingu-{count} ezifuna ukulungiswa",
+  "pageCheckReview": "Ezingu-{count} ezifuna ukuphononongwa",
+  "pageCheckClear": "Ukujonga iphepha kucocekile",
+  "unpublishedChanges": "Ezingu-{count} ezingapapashwanga",
+  "published": "Ipapashiwe",
+  "pageCheckNotRun": "Ukujonga iphepha akukaqhutywa",
+  "runPageCheck": "Qhuba ukujonga iphepha",
+  "archived": "Kuvimba",
+  "restore": "Buyisela",
+  "siteRestored": "{siteName} sibuyiselwe",
+  "siteRestoreFailed": "Akukwazeki ukubuyisela {siteName}",
+  "siteDownloadFailed": "Akukwazeki ukukhuphela {siteName}"
 }

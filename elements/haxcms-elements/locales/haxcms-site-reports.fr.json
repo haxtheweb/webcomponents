@@ -1,0 +1,20 @@
+{
+  "scope": "Portée",
+  "wholeSite": "Tout le site",
+  "thisPageAndBelow": "Cette page et ses sous-pages",
+  "rescan": "Relancer l'analyse",
+  "exportCsv": "Exporter en CSV",
+  "density": "Densité des lignes",
+  "densityCompact": "Compacte",
+  "densityDefault": "Confortable",
+  "densityRoomy": "Aérée",
+  "scanning": "Analyse de {done} sur {total}…",
+  "loadingRules": "Chargement des règles…",
+  "scanned": "{pages} pages analysées dans votre navigateur {when} · les résultats ne sont pas enregistrés",
+  "scannedOne": "1 page analysée dans votre navigateur {when} · les résultats ne sont pas enregistrés",
+  "justNow": "à l'instant",
+  "minutesAgo": "il y a {n} min",
+  "scanFailed": "L'analyse ne s'est pas terminée.",
+  "tryAgain": "Réessayer",
+  "noScreen": "Cet écran n'est pas encore disponible."
+}

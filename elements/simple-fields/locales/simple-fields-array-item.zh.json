@@ -2,7 +2,8 @@
   "reorderThisItem": "重新排序此项目",
   "up": "上移",
   "down": "下移",
-  "toggleExpand": "切换展开",
+  "showItemFields": "显示此项目的所有字段",
+  "hideItemFields": "隐藏此项目的字段",
   "copyThisItem": "复制此项目",
   "remove": "删除"
 }

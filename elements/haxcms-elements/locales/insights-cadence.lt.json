@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Pagrindiniai skaičiai",
+  "flow": "Eiga",
+  "flowNote": "iš penkių dalių, per pamokas: {n}",
+  "cadences": "Užsibaigiančios pamokos",
+  "cadencesNote": "baigiasi autentiška kadencija",
+  "rests": "Pauzės",
+  "restsNote": "tušti puslapiai, grojami kaip tyla",
+  "blankPages": "Tušti pamokų puslapiai",
+  "blankNote": "be turinio ir be nieko po jais",
+  "lessonLevel": "Pamokos yra struktūros lygyje",
+  "lessonLevelAuto": "Automatiškai ({n} lygis)",
+  "lessonLevelN": "{n} lygis"
+}

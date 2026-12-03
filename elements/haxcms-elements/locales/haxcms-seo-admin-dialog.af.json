@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Kan nie SEO-instellings laai nie.",
   "noSeoSettings": "Geen SEO-instellings is beskikbaar nie.",
   "normalizeSlugs": "Normaliseer slugs",
-  "save": "Stoor"
+  "save": "Stoor",
+  "changed": "verander",
+  "hasChanges": "het veranderinge",
+  "off": "Af",
+  "on": "Aan",
+  "seo": "SEO"
 }

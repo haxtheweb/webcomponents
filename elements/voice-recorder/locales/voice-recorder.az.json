@@ -1,0 +1,12 @@
+{
+  "starting": "Mikrofon işə salınır",
+  "record": "Yaz",
+  "stop": "Dayandır",
+  "recordAgain": "Yenidən yaz",
+  "preview": "Önbaxış",
+  "pausePreview": "Fasilə",
+  "save": "Saxla",
+  "recordingTime": "Yazı vaxtı",
+  "recordingStarted": "Yazı başladı",
+  "recordingStopped": "Yazı dayandı"
+}

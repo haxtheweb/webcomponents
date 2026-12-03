@@ -1,4 +1,8 @@
 {
   "searchSiteContent": "Сайт мазмұнын іздеу",
-  "typeToSearch": "Іздеу үшін теріңіз"
+  "typeToSearch": "Іздеу үшін теріңіз",
+  "skipToContent": "Мазмұнға өту",
+  "siteMenu": "Сайт мәзірі",
+  "pageNavigation": "Бет навигациясы",
+  "backToTop": "Жоғарыға оралу"
 }

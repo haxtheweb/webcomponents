@@ -1,0 +1,12 @@
+{
+  "starting": "جارٍ تشغيل الميكروفون",
+  "record": "تسجيل",
+  "stop": "إيقاف",
+  "recordAgain": "التسجيل مجددًا",
+  "preview": "معاينة",
+  "pausePreview": "إيقاف مؤقت",
+  "save": "حفظ",
+  "recordingTime": "وقت التسجيل",
+  "recordingStarted": "بدأ التسجيل",
+  "recordingStopped": "توقف التسجيل"
+}

@@ -148,15 +148,5 @@
   "hair6": "ਫਿਰੋਜ਼ੀ",
   "hair7": "ਨੀਲ",
   "hair8": "ਭੂਰੇ",
-  "hair9": "ਸੁਨਹਿਰੀ",
-  "look": "ਦਿੱਖ",
-  "style": "ਸ਼ੈਲੀ",
-  "gear": "ਸਾਮਾਨ",
-  "extras": "ਵਾਧੂ",
-  "body": "ਸਰੀਰ",
-  "faceItem": "ਐਨਕ",
-  "accessory": "ਗਲੇ ਦੀ ਸਜਾਵਟ",
-  "previous": "ਪਿਛਲਾ {name}",
-  "next": "ਅਗਲਾ {name}",
-  "variant": "{total} ਵਿੱਚੋਂ {current}"
+  "hair9": "ਸੁਨਹਿਰੀ"
 }

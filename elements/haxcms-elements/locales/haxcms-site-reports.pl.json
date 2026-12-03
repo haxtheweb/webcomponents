@@ -1,0 +1,20 @@
+{
+  "scope": "Zakres",
+  "wholeSite": "Cała witryna",
+  "thisPageAndBelow": "Ta strona i podstrony",
+  "rescan": "Skanuj ponownie",
+  "exportCsv": "Eksportuj CSV",
+  "density": "Gęstość wierszy",
+  "densityCompact": "Kompaktowa",
+  "densityDefault": "Wygodna",
+  "densityRoomy": "Przestronna",
+  "scanning": "Skanowanie {done} z {total}…",
+  "loadingRules": "Wczytywanie reguł…",
+  "scanned": "Przeskanowano strony ({pages}) w przeglądarce {when} · wyniki nie są zapisywane",
+  "scannedOne": "Przeskanowano 1 stronę w przeglądarce {when} · wyniki nie są zapisywane",
+  "justNow": "przed chwilą",
+  "minutesAgo": "{n} min temu",
+  "scanFailed": "Skanowanie nie zostało ukończone.",
+  "tryAgain": "Spróbuj ponownie",
+  "noScreen": "Ten ekran nie jest jeszcze dostępny."
+}

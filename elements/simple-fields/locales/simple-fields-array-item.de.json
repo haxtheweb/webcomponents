@@ -2,7 +2,8 @@
   "reorderThisItem": "Dieses Element neu anordnen",
   "up": "Nach oben",
   "down": "Nach unten",
-  "toggleExpand": "Ausklappen umschalten",
+  "showItemFields": "Alle Felder dieses Eintrags anzeigen",
+  "hideItemFields": "Felder dieses Eintrags ausblenden",
   "copyThisItem": "Dieses Element kopieren",
   "remove": "Entfernen"
 }

@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Nu se pot încărca setările SEO.",
   "noSeoSettings": "Nu există setări SEO disponibile.",
   "normalizeSlugs": "Normalizează slug-urile",
-  "save": "Salvează"
+  "save": "Salvează",
+  "changed": "modificat",
+  "hasChanges": "are modificări",
+  "off": "Dezactivat",
+  "on": "Activat",
+  "seo": "SEO"
 }

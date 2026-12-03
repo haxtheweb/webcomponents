@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Site deneyimini yüklemeden önce sürekli güncellenen tarayıcılar gerektir.",
   "unableToLoadSiteDetails": "Site ayrıntıları yüklenemedi.",
   "noSiteDetails": "Kullanılabilir site ayrıntısı yok.",
-  "save": "Kaydet"
+  "save": "Kaydet",
+  "changed": "değişti",
+  "off": "Kapalı",
+  "on": "Açık",
+  "titleRequired": "Site için bir başlık girin."
 }

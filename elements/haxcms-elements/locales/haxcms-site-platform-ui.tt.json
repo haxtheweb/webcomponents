@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Бит гамәлләреннән, структура гамәлләреннән һәм бәйле админ процессларыннан битләрне бетерүгә рөхсәт итә.",
   "outlineDesignerFeatureLabel": "Структура дизайнеры",
   "outlineDesignerFeatureDescription": "Сайт структурасы коралларын, шул исәптән структура гамәлләрен һәм Структура админ операцияләрен кабыза.",
-  "styleGuideFeatureLabel": "Стиль кулланмасы",
-  "styleGuideFeatureDescription": "Админ коралларында һәм боерык эзләү кыскартуларында Стиль кулланмасына керүне күрсәтә.",
   "insightsFeatureLabel": "Хисаплар",
   "insightsFeatureDescription": "Аналитика һәм күзәтү күренешләре мөмкин булсын өчен админ һәм боерык эзләүдә Хисапларны кабыза.",
   "siteManifestFeatureLabel": "Сайт көйләүләре",
   "siteManifestFeatureDescription": "Мәгълүмат, Блоклар һәм Мөхәррир конфигурациясе өчен Сайт көйләүләре бүлекләре белән идарә итә.",
   "themeManifestFeatureLabel": "Тема көйләүләре",
   "themeManifestFeatureDescription": "Сайт идарәсендә Тышкы күренеш/Тема көйләүләре бүлеген кабыза.",
+  "paletteFeatureLabel": "Палитраны үзгәртү",
+  "paletteFeatureDescription": "Сайт хуҗаларына төс палитрасын үзгәртергә мөмкинлек бирә. Җыелма куйган палитраны саклау өчен сүндерегез.",
   "authorManifestFeatureLabel": "Автор көйләүләре",
   "authorManifestFeatureDescription": "Сайт идарәсендә автор профилен һәм автор метамәгълүматы көйләүләрен кабыза.",
   "seoManifestFeatureLabel": "SEO көйләүләре",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Онлайн медиа эзләү",
   "onlineMediaFeatureDescription": "Онлайн медиа интеграцияләрен һәм читтәге медиа эзләү чыганакларын кабыза.",
   "communityFeatureLabel": "Җәмгыять белән элемтә",
-  "communityFeatureDescription": "Җәмгыятькә бәйле боерык эзләү контекстын һәм элемтәгә юнәлтелгән гамәлләрне кабыза."
+  "communityFeatureDescription": "Җәмгыятькә бәйле боерык эзләү контекстын һәм элемтәгә юнәлтелгән гамәлләрне кабыза.",
+  "changed": "үзгәргән",
+  "featureOff": "{label} сүнгән",
+  "featureOn": "{label} кабызылган",
+  "featuresOnCount": "{total} арасыннан {on} кабызылган"
 }

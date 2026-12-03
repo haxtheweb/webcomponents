@@ -32,5 +32,8 @@
   "answered": "Svarað",
   "done": "Liðugt",
   "percentComplete": "{percent}% liðugt",
-  "complete": "Liðugt"
+  "complete": "Liðugt",
+  "editorTools": "Ritilsamboð",
+  "showTracked": "Vís, hvat verður sporað",
+  "showTrackedDetail": "Merkir hvønn blokk á síðuni: hvat telur við í framgongdini, hvat sendir dátur og hvat eingin hevur kunngjørt. Bert fólk, sum kunnu rætta hesa heimasíðuna, síggja hetta."
 }

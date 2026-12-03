@@ -7,5 +7,8 @@
   "toggleDarkMode": "Bật/tắt chế độ tối",
   "pageNavigation": "Điều hướng trang",
   "menu": "Menu",
-  "close": "Đóng"
+  "close": "Đóng",
+  "footerNavigation": "Điều hướng chân trang",
+  "primaryNavigation": "Điều hướng chính",
+  "returnToTop": "Về đầu trang"
 }

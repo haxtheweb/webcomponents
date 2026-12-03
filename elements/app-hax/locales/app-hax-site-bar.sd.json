@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "سائيٽ جو ڍانچو ڊائونلوڊ نه ٿي سگهيو.",
   "saveTemplateNotConfigured": "سانچو محفوظ ڪرڻ وارو اينڊ پوائنٽ ترتيب ڏنل ناهي.",
   "savedToTemplates": "{siteName} سانچن ۾ محفوظ ٿي وئي!",
-  "unableToSaveTemplate": "سائيٽ کي سانچي طور محفوظ نه ڪري سگهيا."
+  "unableToSaveTemplate": "سائيٽ کي سانچي طور محفوظ نه ڪري سگهيا.",
+  "siteStatus": "سائيٽ جي صورتحال",
+  "pageCheckFix": "{count} درست ڪرڻا",
+  "pageCheckReview": "{count} جائزي لاءِ",
+  "pageCheckClear": "صفحي جي جانچ ٺيڪ",
+  "unpublishedChanges": "{count} اڻ شايع ٿيل",
+  "published": "شايع ٿيل",
+  "pageCheckNotRun": "صفحي جي جانچ نه هلي",
+  "runPageCheck": "صفحي جي جانچ هلايو",
+  "archived": "آرڪائيو ٿيل",
+  "restore": "بحال ڪريو",
+  "siteRestored": "{siteName} بحال ٿي وئي",
+  "siteRestoreFailed": "{siteName} بحال نه ٿي سگهي",
+  "siteDownloadFailed": "{siteName} ڊائونلوڊ نه ٿي سگهي"
 }

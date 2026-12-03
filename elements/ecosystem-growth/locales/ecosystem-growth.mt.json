@@ -22,6 +22,7 @@
   "didWhat": "Commits: {commits}. Kwistjonijiet miftuħa: {opened}. Kwistjonijiet magħluqa: {closed}.",
   "peopleCount": "{n} persuni · {active} attivi f’{date}",
   "profile": "{name} fuq GitHub",
+  "story": "L-istorja u l-konnessjonijiet ta' {name}",
   "agentsText": "Commits li kitbu aġenti tal-IA, li jaħdmu f’repożitorji ta’ HAX man-nies li jħaddmuhom, minn {date}. Huma magħduda flimkien hawn, mhux bħala nies.",
   "noPeople": "L-ebda data dwar kontributuri f’din is-sors.",
   "play": "Ħaddem",

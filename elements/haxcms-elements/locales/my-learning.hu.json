@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} oldal",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% kész",
-  "outlineComplete": "Kész"
+  "outlineComplete": "Kész",
+  "mapNothingTracked": "Ezen az oldalon semmi sincs követve, ezért megtekintettként jelenik meg, nem befejezettként.",
+  "mapOutlineKey": "Része ennek:",
+  "mapRelatedKey": "Kapcsolódó oldalak",
+  "mapRelatedTo": "Kapcsolódik: {names}",
+  "mapShowRelated": "Kapcsolódó oldalak megjelenítése",
+  "tableRelated": "Kapcsolódó oldalak",
+  "zoom": "Nagyítás",
+  "zoomFit": "Teljes térkép megjelenítése",
+  "zoomIn": "Nagyítás",
+  "zoomOut": "Kicsinyítés"
 }

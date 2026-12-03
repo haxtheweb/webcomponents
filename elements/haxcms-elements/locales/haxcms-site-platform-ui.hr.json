@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Omogućuje brisanje stranica iz radnji stranice, radnji strukture i povezanih administrativnih tijekova.",
   "outlineDesignerFeatureLabel": "Dizajner strukture",
   "outlineDesignerFeatureDescription": "Omogućuje alate za strukturu mjesta, uključujući radnje strukture i administrativne operacije strukture.",
-  "styleGuideFeatureLabel": "Vodič za stil",
-  "styleGuideFeatureDescription": "Prikazuje pristup vodiču za stil u administrativnim alatima i prečacima naredbenog pretraživanja.",
   "insightsFeatureLabel": "Izvješća",
   "insightsFeatureDescription": "Omogućuje izvješća u administraciji i naredbenom pretraživanju kako bi prikazi analitike i uvida bili dostupni.",
   "siteManifestFeatureLabel": "Postavke mjesta",
   "siteManifestFeatureDescription": "Upravlja odjeljcima postavki mjesta za pojedinosti, blokove i konfiguraciju uređivača.",
   "themeManifestFeatureLabel": "Postavke teme",
   "themeManifestFeatureDescription": "Omogućuje odjeljak postavki izgleda/teme u administraciji mjesta.",
+  "paletteFeatureLabel": "Promjena palete",
+  "paletteFeatureDescription": "Omogućuje vlasnicima web-mjesta promjenu palete boja. Isključite da biste zadržali paletu koju postavlja komplet.",
   "authorManifestFeatureLabel": "Postavke autora",
   "authorManifestFeatureDescription": "Omogućuje postavke profila autora i metapodataka autora u administraciji mjesta.",
   "seoManifestFeatureLabel": "SEO postavke",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Mrežno pretraživanje medija",
   "onlineMediaFeatureDescription": "Omogućuje mrežne integracije medija i izvore za pretraživanje udaljenih medija.",
   "communityFeatureLabel": "Rad sa zajednicom",
-  "communityFeatureDescription": "Omogućuje kontekst naredbenog pretraživanja povezan sa zajednicom i radnje usmjerene na rad sa zajednicom."
+  "communityFeatureDescription": "Omogućuje kontekst naredbenog pretraživanja povezan sa zajednicom i radnje usmjerene na rad sa zajednicom.",
+  "changed": "promijenjeno",
+  "featureOff": "{label} isključeno",
+  "featureOn": "{label} uključeno",
+  "featuresOnCount": "Uključeno {on} od {total}"
 }

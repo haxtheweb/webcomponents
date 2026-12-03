@@ -14,5 +14,13 @@
   "selectAllButton": "Selectează tot",
   "deselectAllButton": "Deselectează tot",
   "selectedOfAvailable": "{selected} selectate / {total} disponibile",
-  "savingBlocksFailed": "Salvarea blocurilor a eșuat: {error}"
+  "savingBlocksFailed": "Salvarea blocurilor a eșuat: {error}",
+  "blockOff": "{title} dezactivat",
+  "blockOn": "{title} activat",
+  "blocksChanged": "{count} blocuri",
+  "changed": "modificat",
+  "closePreview": "Închide previzualizarea",
+  "groupActions": "Blocuri {category}",
+  "groupCount": "{selected} din {total} activate",
+  "previewOf": "Previzualizează {title}"
 }

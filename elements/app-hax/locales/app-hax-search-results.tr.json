@@ -7,5 +7,6 @@
   "nextSites": "Sonraki siteler",
   "viewNextSites": "Karuselde sonraki siteleri görüntüle",
   "noResults": "Sonuç yok",
-  "noResultsCreateNewSite": "Sonuç yok, yeni bir site oluşturun!"
+  "noResultsCreateNewSite": "Sonuç yok, yeni bir site oluşturun!",
+  "noArchivedSites": "Arşivlenmiş site yok"
 }

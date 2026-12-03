@@ -32,5 +32,8 @@
   "answered": "Dijawab",
   "done": "Selesai",
   "percentComplete": "{percent}% selesai",
-  "complete": "Selesai"
+  "complete": "Selesai",
+  "editorTools": "Alat penyunting",
+  "showTracked": "Tunjukkan apa yang dijejak",
+  "showTrackedDetail": "Menandakan setiap blok pada halaman: apa yang dikira untuk kemajuan, apa yang menghantar data dan apa yang tidak diisytiharkan oleh sesiapa. Hanya orang yang boleh menyunting laman ini melihatnya."
 }

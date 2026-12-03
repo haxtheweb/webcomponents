@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Elektu piktogramon",
+  "searchIcons": "Serĉi piktogramojn",
+  "noIcon": "Neniu piktogramo",
+  "noIconsFoundFor": "Neniuj piktogramoj trovitaj por „{search}“",
+  "noIconsAvailable": "Neniuj piktogramoj disponeblaj",
+  "showingIcons": "{shown} el {total} piktogramoj"
+}

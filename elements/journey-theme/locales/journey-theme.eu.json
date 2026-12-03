@@ -7,5 +7,7 @@
   "siteSections": "Gunearen atalak",
   "pageOfTotal": "{current}. orria / {total}",
   "siteGenerated": "Gunea sortua: {date}",
-  "licenseGraphic": "{license} grafikoa"
+  "licenseGraphic": "{license} grafikoa",
+  "addBanner": "Gehitu bandera bat",
+  "addBannerHint": "Egin klik bikoitza, edo jaregin irudi bat hemen"
 }

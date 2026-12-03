@@ -42,5 +42,6 @@
   "loadFailed": "Nie udało się wczytać",
   "reviewed": "Przewodnik zweryfikowany",
   "awaitingReview": "Przewodnik czeka na weryfikację",
-  "stale": "Przewodnik może być nieaktualny"
+  "stale": "Przewodnik może być nieaktualny",
+  "topics": "Tematy"
 }

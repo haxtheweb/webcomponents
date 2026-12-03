@@ -9,5 +9,6 @@
   "novice": "ጀማሪ",
   "expert": "ባለሙያ",
   "toolbarPreviewAlt": "የ{audience} የአርትዖት መሣሪያ አሞሌ ቅድመ እይታ",
-  "savingEditorSettingsFailed": "የአርታዒ ቅንብሮችን ማስቀመጥ አልተሳካም: {error}"
+  "savingEditorSettingsFailed": "የአርታዒ ቅንብሮችን ማስቀመጥ አልተሳካም: {error}",
+  "changed": "ተቀይሯል"
 }

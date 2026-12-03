@@ -1,0 +1,17 @@
+{
+  "heading": "Skift URL út",
+  "hint": "Broyt byrjanina á samsvarandi leinkjum og miðlakeldum",
+  "find": "URL byrjar við",
+  "findHelp": "Til dømis https://media.example.edu/",
+  "replace": "Skift út við",
+  "replaceHelp": "Lat vera tómt, so at URL byrja við restini",
+  "preview": "Finn URL",
+  "matches": "{n} URL á {pages} síðum byrja við {find}.",
+  "matchesOne": "1 URL á 1 síðu byrjar við {find}.",
+  "matchesOnePage": "{n} URL á 1 síðu byrja við {find}.",
+  "none": "Eingi URL, sum heimasíðan kann broyta, byrja við {find}.",
+  "value": "Gamalt og nýtt URL",
+  "save": "Skift URL út",
+  "caption": "URL at skifta út",
+  "checkFirst": "Nýggj URL verða ikki kannað áðrenn goymslu; koyr kanningina av leinkjum út aftaná goymslu fyri at vátta, at tey svara."
+}

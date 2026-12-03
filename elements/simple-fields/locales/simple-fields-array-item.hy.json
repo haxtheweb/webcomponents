@@ -2,7 +2,8 @@
   "reorderThisItem": "Վերադասավորել այս տարրը",
   "up": "Վեր",
   "down": "Վար",
-  "toggleExpand": "Բացել/ծալել",
+  "showItemFields": "Ցույց տալ այս տարրի բոլոր դաշտերը",
+  "hideItemFields": "Թաքցնել այս տարրի դաշտերը",
   "copyThisItem": "Պատճենել այս տարրը",
   "remove": "Հեռացնել"
 }

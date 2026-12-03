@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Pinapayagan ang pagbura ng mga pahina mula sa mga aksyon sa pahina, mga aksyon sa balangkas, at mga kaugnay na admin flow.",
   "outlineDesignerFeatureLabel": "Designer ng balangkas",
   "outlineDesignerFeatureDescription": "Ina-enable ang mga tool sa istruktura ng site, kabilang ang mga aksyon sa balangkas at mga operasyon sa Structure admin.",
-  "styleGuideFeatureLabel": "Gabay sa estilo",
-  "styleGuideFeatureDescription": "Ipinapakita ang access sa Gabay sa Estilo sa mga admin tool at command search shortcut.",
   "insightsFeatureLabel": "Mga Ulat",
   "insightsFeatureDescription": "Ina-enable ang Mga Ulat sa admin at command search para maging available ang mga view ng analytics at insight.",
   "siteManifestFeatureLabel": "Mga setting ng site",
   "siteManifestFeatureDescription": "Kinokontrol ang mga seksyon ng Mga Setting ng Site para sa Mga Detalye, Mga Block, at pagsasaayos ng Editor.",
   "themeManifestFeatureLabel": "Mga setting ng tema",
   "themeManifestFeatureDescription": "Ina-enable ang seksyon ng mga setting ng Hitsura/Tema sa administrasyon ng site.",
+  "paletteFeatureLabel": "Palitan ang paleta",
+  "paletteFeatureDescription": "Pinapayagan ang mga may-ari ng site na palitan ang paleta ng kulay. I-off para panatilihin ang paletang itinakda ng Kit.",
   "authorManifestFeatureLabel": "Mga setting ng may-akda",
   "authorManifestFeatureDescription": "Ina-enable ang profile ng may-akda at mga setting ng metadata ng may-akda sa administrasyon ng site.",
   "seoManifestFeatureLabel": "Mga setting ng SEO",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Online na paghahanap ng media",
   "onlineMediaFeatureDescription": "Ina-enable ang mga online na integrasyon ng media at mga remote na pinagmulan ng paghahanap ng media.",
   "communityFeatureLabel": "Pakikipag-ugnayan sa komunidad",
-  "communityFeatureDescription": "Ina-enable ang kontekstong may kaugnayan sa komunidad sa command search at mga aksyong nakatuon sa outreach."
+  "communityFeatureDescription": "Ina-enable ang kontekstong may kaugnayan sa komunidad sa command search at mga aksyong nakatuon sa outreach.",
+  "changed": "binago",
+  "featureOff": "Naka-off ang {label}",
+  "featureOn": "Naka-on ang {label}",
+  "featuresOnCount": "{on} sa {total} ang naka-on"
 }

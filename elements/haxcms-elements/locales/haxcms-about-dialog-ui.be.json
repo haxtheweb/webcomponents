@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Азнаёмцеся з кантрактам API сайта па адрасе {openapi}.",
   "learnMoreInTheHaxEcosystem": "Даведайцеся больш у экасістэме HAX:",
   "dataFormatsGuide": "Даведнік па фарматах даных",
-  "haxAiOverview": "Агляд ШІ ў HAX"
+  "haxAiOverview": "Агляд ШІ ў HAX",
+  "shortcutContextLabel": "Кантэкст спалучэння клавіш"
 }

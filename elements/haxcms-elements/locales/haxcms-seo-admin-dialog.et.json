@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "SEO seadeid ei õnnestunud laadida.",
   "noSeoSettings": "SEO seadeid pole saadaval.",
   "normalizeSlugs": "Normaliseeri slugid",
-  "save": "Salvesta"
+  "save": "Salvesta",
+  "changed": "muudetud",
+  "hasChanges": "on muudatusi",
+  "off": "Väljas",
+  "on": "Sees",
+  "seo": "SEO"
 }

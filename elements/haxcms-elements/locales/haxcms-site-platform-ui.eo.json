@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Permesas forigi paĝojn el paĝaj agoj, skizaj agoj kaj rilataj administraj fluoj.",
   "outlineDesignerFeatureLabel": "Skiza dezajnilo",
   "outlineDesignerFeatureDescription": "Ŝaltas ilojn por reteja strukturo, inkluzive de skizaj agoj kaj strukturaj administraj operacioj.",
-  "styleGuideFeatureLabel": "Stilgvidilo",
-  "styleGuideFeatureDescription": "Montras aliron al la stilgvidilo en administraj iloj kaj komandserĉaj ŝparvojoj.",
   "insightsFeatureLabel": "Raportoj",
   "insightsFeatureDescription": "Ŝaltas raportojn en administrado kaj komandserĉo, por ke analizaj kaj sciaj vidoj disponeblu.",
   "siteManifestFeatureLabel": "Retejaj agordoj",
   "siteManifestFeatureDescription": "Regas la sekciojn de retejaj agordoj por detaloj, blokoj kaj redaktila agordo.",
   "themeManifestFeatureLabel": "Etosaj agordoj",
   "themeManifestFeatureDescription": "Ŝaltas la sekcion de aspektaj/etosaj agordoj en reteja administrado.",
+  "paletteFeatureLabel": "Ŝanĝi paletron",
+  "paletteFeatureDescription": "Permesas al retejaj posedantoj ŝanĝi la kolorpaletron. Malŝaltu por konservi la paletron, kiun la ilaro difinas.",
   "authorManifestFeatureLabel": "Aŭtoraj agordoj",
   "authorManifestFeatureDescription": "Ŝaltas agordojn de aŭtora profilo kaj aŭtoraj metadatumoj en reteja administrado.",
   "seoManifestFeatureLabel": "SEO-agordoj",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Reta aŭdvidaĵa serĉo",
   "onlineMediaFeatureDescription": "Ŝaltas retajn aŭdvidaĵajn integriĝojn kaj forajn aŭdvidaĵajn serĉfontojn.",
   "communityFeatureLabel": "Komunuma kontaktado",
-  "communityFeatureDescription": "Ŝaltas komunum-rilatan komandserĉan kuntekston kaj kontakt-orientitajn agojn."
+  "communityFeatureDescription": "Ŝaltas komunum-rilatan komandserĉan kuntekston kaj kontakt-orientitajn agojn.",
+  "changed": "ŝanĝita",
+  "featureOff": "{label} malŝaltita",
+  "featureOn": "{label} ŝaltita",
+  "featuresOnCount": "{on} el {total} ŝaltitaj"
 }

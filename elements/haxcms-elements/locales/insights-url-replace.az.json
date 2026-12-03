@@ -1,0 +1,17 @@
+{
+  "heading": "URL-ləri əvəz et",
+  "hint": "Uyğun keçidlərin və media mənbələrinin başlanğıcını dəyişin",
+  "find": "URL bununla başlayır",
+  "findHelp": "Məsələn, https://media.example.edu/",
+  "replace": "Bununla əvəz et",
+  "replaceHelp": "URL-lərin qalan hissə ilə başlaması üçün boş saxlayın",
+  "preview": "URL-ləri tap",
+  "matches": "{pages} səhifədə {n} URL {find} ilə başlayır.",
+  "matchesOne": "1 səhifədə 1 URL {find} ilə başlayır.",
+  "matchesOnePage": "1 səhifədə {n} URL {find} ilə başlayır.",
+  "none": "Saytın dəyişə biləcəyi heç bir URL {find} ilə başlamır.",
+  "value": "Köhnə və yeni URL",
+  "save": "URL-ləri əvəz et",
+  "caption": "Əvəz ediləcək URL-lər",
+  "checkFirst": "Yeni URL-lər saxlamadan əvvəl yoxlanılmır; cavab verdiklərini təsdiqləmək üçün saxladıqdan sonra xarici keçid yoxlamasını işə salın."
+}

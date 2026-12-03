@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Није могуће преузети скелет сајта.",
   "saveTemplateNotConfigured": "Крајња тачка за чување шаблона није конфигурисана.",
   "savedToTemplates": "{siteName} је сачуван у шаблоне!",
-  "unableToSaveTemplate": "Није могуће сачувати сајт као шаблон."
+  "unableToSaveTemplate": "Није могуће сачувати сајт као шаблон.",
+  "siteStatus": "Статус сајта",
+  "pageCheckFix": "За исправку: {count}",
+  "pageCheckReview": "За преглед: {count}",
+  "pageCheckClear": "Провера странице без проблема",
+  "unpublishedChanges": "Необјављено: {count}",
+  "published": "Објављено",
+  "pageCheckNotRun": "Провера странице није покренута",
+  "runPageCheck": "Покрени проверу странице",
+  "archived": "Архивирано",
+  "restore": "Врати",
+  "siteRestored": "Сајт {siteName} је враћен",
+  "siteRestoreFailed": "Није могуће вратити сајт {siteName}",
+  "siteDownloadFailed": "Није могуће преузети сајт {siteName}"
 }

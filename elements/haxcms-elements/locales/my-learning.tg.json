@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} саҳифа",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% анҷом ёфт",
-  "outlineComplete": "Анҷом ёфт"
+  "outlineComplete": "Анҷом ёфт",
+  "mapNothingTracked": "Дар ин саҳифа ҳеҷ чиз пайгирӣ намешавад, бинобар ин он ҳамчун боздидшуда нишон дода мешавад, на анҷомёфта.",
+  "mapOutlineKey": "Қисми",
+  "mapRelatedKey": "Саҳифаҳои марбут",
+  "mapRelatedTo": "Марбут ба: {names}",
+  "mapShowRelated": "Нишон додани саҳифаҳои марбут",
+  "tableRelated": "Саҳифаҳои марбут",
+  "zoom": "Миқёс",
+  "zoomFit": "Ҷойгир кардани тамоми харита",
+  "zoomIn": "Калон кардан",
+  "zoomOut": "Хурд кардан"
 }

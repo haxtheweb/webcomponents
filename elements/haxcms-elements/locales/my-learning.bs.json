@@ -136,5 +136,15 @@
   "outlinePagesCount": "Stranica: {count}",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% završeno",
-  "outlineComplete": "Završeno"
+  "outlineComplete": "Završeno",
+  "mapNothingTracked": "Ništa na ovoj stranici se ne prati, pa se prikazuje kao posjećeno, a ne završeno.",
+  "mapOutlineKey": "Dio od",
+  "mapRelatedKey": "Povezane stranice",
+  "mapRelatedTo": "Povezano s: {names}",
+  "mapShowRelated": "Prikaži povezane stranice",
+  "tableRelated": "Povezane stranice",
+  "zoom": "Zumiranje",
+  "zoomFit": "Prilagodi cijelu mapu",
+  "zoomIn": "Uvećaj",
+  "zoomOut": "Umanji"
 }

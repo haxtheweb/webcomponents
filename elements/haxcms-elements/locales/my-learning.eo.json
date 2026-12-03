@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} paĝoj",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% kompletigita",
-  "outlineComplete": "Kompletigita"
+  "outlineComplete": "Kompletigita",
+  "mapNothingTracked": "Nenio en ĉi tiu paĝo estas spurata, do ĝi montriĝas kiel vizitita, ne kiel farita.",
+  "mapOutlineKey": "Parto de",
+  "mapRelatedKey": "Rilataj paĝoj",
+  "mapRelatedTo": "Rilata al: {names}",
+  "mapShowRelated": "Montri rilatajn paĝojn",
+  "tableRelated": "Rilataj paĝoj",
+  "zoom": "Zomo",
+  "zoomFit": "Adapti la tutan mapon",
+  "zoomIn": "Zomi",
+  "zoomOut": "Malzomi"
 }

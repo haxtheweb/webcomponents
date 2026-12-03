@@ -1,4 +1,8 @@
 {
   "searchSiteContent": "Otsi saidi sisust",
-  "typeToSearch": "Tippige otsimiseks"
+  "typeToSearch": "Tippige otsimiseks",
+  "skipToContent": "Liigu sisu juurde",
+  "siteMenu": "Saidi menüü",
+  "pageNavigation": "Lehe navigeerimine",
+  "backToTop": "Tagasi üles"
 }

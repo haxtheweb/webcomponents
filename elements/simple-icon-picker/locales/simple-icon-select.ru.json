@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Выберите значок",
+  "searchIcons": "Поиск значков",
+  "noIcon": "Без значка",
+  "noIconsFoundFor": "По запросу «{search}» значки не найдены",
+  "noIconsAvailable": "Нет доступных значков",
+  "showingIcons": "Значков: {shown} из {total}"
+}

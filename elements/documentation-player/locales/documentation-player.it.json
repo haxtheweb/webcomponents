@@ -42,5 +42,6 @@
   "loadFailed": "Impossibile caricare",
   "reviewed": "Tour revisionato",
   "awaitingReview": "Tour in attesa di revisione",
-  "stale": "Il tour potrebbe essere obsoleto"
+  "stale": "Il tour potrebbe essere obsoleto",
+  "topics": "Argomenti"
 }

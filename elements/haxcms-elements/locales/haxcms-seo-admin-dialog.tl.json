@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Hindi ma-load ang mga setting ng SEO.",
   "noSeoSettings": "Walang available na setting ng SEO.",
   "normalizeSlugs": "I-normalize ang mga slug",
-  "save": "I-save"
+  "save": "I-save",
+  "changed": "binago",
+  "hasChanges": "may mga pagbabago",
+  "off": "Naka-off",
+  "on": "Naka-on",
+  "seo": "SEO"
 }

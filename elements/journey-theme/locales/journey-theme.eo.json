@@ -7,5 +7,7 @@
   "siteSections": "Retejaj sekcioj",
   "pageOfTotal": "Paĝo {current} el {total}",
   "siteGenerated": "Retejo generita: {date}",
-  "licenseGraphic": "Grafikaĵo de {license}"
+  "licenseGraphic": "Grafikaĵo de {license}",
+  "addBanner": "Aldoni standardon",
+  "addBannerHint": "Duoble klaku, aŭ demetu bildon ĉi tien"
 }

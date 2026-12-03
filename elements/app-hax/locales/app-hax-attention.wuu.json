@@ -1,0 +1,16 @@
+{
+  "needsAttention": "要侬关注",
+  "needsAttentionLabel": "要侬关注：{summary}",
+  "pageCheck": "页面检查",
+  "notPublished": "还呒没发布",
+  "sitesToFix": "{count} 个站点要修",
+  "siteToFix": "1 个站点要修",
+  "sitesToReview": "{count} 个要审阅",
+  "sitesUnpublished": "{count} 个有呒没发布个改动",
+  "allClear": "侬所有个站点侪呒没问题",
+  "nothingYet": "呒没啥要侬关注个",
+  "pageCheckFix": "页面检查：{count} 个要修",
+  "pageCheckReview": "页面检查：{count} 个要审阅",
+  "unpublishedChange": "1 个呒没发布个改动",
+  "unpublishedChanges": "{count} 个呒没发布个改动"
+}

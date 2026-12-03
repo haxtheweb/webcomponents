@@ -1,0 +1,10 @@
+{
+  "close": "Tutup",
+  "info": "Info",
+  "success": "Selesai",
+  "warning": "Peringatan",
+  "danger": "Masalah",
+  "working": "Memproses",
+  "incorrect": "Salah",
+  "assistant": "Future"
+}

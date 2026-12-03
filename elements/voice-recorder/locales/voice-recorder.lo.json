@@ -1,0 +1,12 @@
+{
+  "starting": "ກຳລັງເປີດໄມໂຄຣໂຟນ",
+  "record": "ບັນທຶກສຽງ",
+  "stop": "ຢຸດ",
+  "recordAgain": "ບັນທຶກສຽງອີກຄັ້ງ",
+  "preview": "ຟັງຕົວຢ່າງ",
+  "pausePreview": "ຢຸດຊົ່ວຄາວ",
+  "save": "ບັນທຶກ",
+  "recordingTime": "ເວລາບັນທຶກສຽງ",
+  "recordingStarted": "ເລີ່ມບັນທຶກສຽງແລ້ວ",
+  "recordingStopped": "ຢຸດບັນທຶກສຽງແລ້ວ"
+}

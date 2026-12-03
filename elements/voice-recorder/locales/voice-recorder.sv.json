@@ -1,0 +1,12 @@
+{
+  "starting": "Startar mikrofonen",
+  "record": "Spela in",
+  "stop": "Stoppa",
+  "recordAgain": "Spela in igen",
+  "preview": "Förhandslyssna",
+  "pausePreview": "Pausa",
+  "save": "Spara",
+  "recordingTime": "Inspelningstid",
+  "recordingStarted": "Inspelningen startade",
+  "recordingStopped": "Inspelningen stoppades"
+}

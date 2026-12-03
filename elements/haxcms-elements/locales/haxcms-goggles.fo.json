@@ -7,7 +7,7 @@
   "lensFlagSay": "Merkislinsa. Vel tann partin, sum tú vilt boða frá ella ynskja tær.",
   "lensesOffSay": "Linsur sløktar. Kervið virkar sum vant; rammurnar vísa, at brillurnar enn eru á.",
   "followingSay": "Fylgir {name}: alt, sum tey gjørdu, er umrammað. Klikk á ein part fyri at síggja, hvør annars gjørdi hann.",
-  "putOnSay": "Tú sært tað, sum Future Traveler sær. Peika á hvat sum helst fyri at síggja, hvussu tað er gjørt.",
+  "putOnSay": "Tú sært tað, Future Traveler sær. {lens}",
   "takeOffSay": "Brillur av.",
   "holdingSay": "Heldur still á {tag}. Trýst á Escape fyri at sleppa.",
   "seeItAlone": "Sí tað einsamalt",

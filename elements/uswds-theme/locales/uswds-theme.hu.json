@@ -7,5 +7,8 @@
   "toggleDarkMode": "Sötét mód be/ki",
   "pageNavigation": "Oldalnavigáció",
   "menu": "Menü",
-  "close": "Bezárás"
+  "close": "Bezárás",
+  "footerNavigation": "Lábléc-navigáció",
+  "primaryNavigation": "Elsődleges navigáció",
+  "returnToTop": "Vissza a tetejére"
 }

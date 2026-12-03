@@ -42,5 +42,6 @@
   "loadFailed": "Imeshindwa kupakia",
   "reviewed": "Ziara imekaguliwa",
   "awaitingReview": "Ziara inasubiri ukaguzi",
-  "stale": "Ziara huenda imepitwa na wakati"
+  "stale": "Ziara huenda imepitwa na wakati",
+  "topics": "Mada"
 }

@@ -2,7 +2,8 @@
   "reorderThisItem": "Rongazve chinhu ichi",
   "up": "Kumusoro",
   "down": "Pasi",
-  "toggleExpand": "Batidza/dzima kuwedzera",
+  "showItemFields": "Ratidza minda yese yechinhu ichi",
+  "hideItemFields": "Vanza minda yechinhu ichi",
   "copyThisItem": "Kopa chinhu ichi",
   "remove": "Bvisa"
 }

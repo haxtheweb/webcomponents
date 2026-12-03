@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "استكشف عقد API للموقع في {openapi}.",
   "learnMoreInTheHaxEcosystem": "تعرّف على المزيد في منظومة HAX:",
   "dataFormatsGuide": "دليل صيغ البيانات",
-  "haxAiOverview": "نظرة عامة على HAX AI"
+  "haxAiOverview": "نظرة عامة على HAX AI",
+  "shortcutContextLabel": "سياق الاختصار"
 }

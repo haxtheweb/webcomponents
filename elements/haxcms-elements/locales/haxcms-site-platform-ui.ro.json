@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Permite ștergerea paginilor din acțiunile paginii, acțiunile structurii și fluxurile de administrare asociate.",
   "outlineDesignerFeatureLabel": "Designer de structură",
   "outlineDesignerFeatureDescription": "Activează instrumentele pentru structura site-ului, inclusiv acțiunile structurii și operațiunile de administrare a structurii.",
-  "styleGuideFeatureLabel": "Ghid de stil",
-  "styleGuideFeatureDescription": "Afișează accesul la Ghidul de stil în instrumentele de administrare și în scurtăturile căutării de comenzi.",
   "insightsFeatureLabel": "Rapoarte",
   "insightsFeatureDescription": "Activează Rapoartele în administrare și în căutarea de comenzi, astfel încât vizualizările de analiză și informații să fie disponibile.",
   "siteManifestFeatureLabel": "Setările site-ului",
   "siteManifestFeatureDescription": "Controlează secțiunile Setărilor site-ului pentru Detalii, Blocuri și configurarea Editorului.",
   "themeManifestFeatureLabel": "Setările temei",
   "themeManifestFeatureDescription": "Activează secțiunea de setări Aspect/Temă în administrarea site-ului.",
+  "paletteFeatureLabel": "Schimbă paleta",
+  "paletteFeatureDescription": "Permite proprietarilor de site să schimbe paleta de culori. Dezactivează pentru a păstra paleta stabilită de kit.",
   "authorManifestFeatureLabel": "Setările autorului",
   "authorManifestFeatureDescription": "Activează setările profilului de autor și ale metadatelor autorului în administrarea site-ului.",
   "seoManifestFeatureLabel": "Setări SEO",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Căutare media online",
   "onlineMediaFeatureDescription": "Activează integrările media online și sursele de căutare media la distanță.",
   "communityFeatureLabel": "Implicarea comunității",
-  "communityFeatureDescription": "Activează contextul de căutare de comenzi legat de comunitate și acțiunile orientate spre implicare."
+  "communityFeatureDescription": "Activează contextul de căutare de comenzi legat de comunitate și acțiunile orientate spre implicare.",
+  "changed": "modificat",
+  "featureOff": "{label} dezactivat",
+  "featureOn": "{label} activat",
+  "featuresOnCount": "{on} din {total} activate"
 }

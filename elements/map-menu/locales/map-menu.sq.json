@@ -1,8 +1,3 @@
 {
-  "pageIsUnpublished": "Faqja nuk është publikuar",
-  "progressDone": "Përfunduar",
-  "progressInProgress": "Në vazhdim",
-  "progressVisited": "Vizituar",
-  "progressPercentComplete": "{percent}% e përfunduar",
-  "progressComplete": "E përfunduar"
+  "pageIsUnpublished": "Faqja nuk është publikuar"
 }

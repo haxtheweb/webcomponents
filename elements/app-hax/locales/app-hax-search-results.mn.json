@@ -7,5 +7,6 @@
   "nextSites": "Дараагийн сайтууд",
   "viewNextSites": "Карусель дахь дараагийн сайтуудыг харах",
   "noResults": "Үр дүн алга",
-  "noResultsCreateNewSite": "Үр дүн алга, шинэ сайт үүсгээрэй!"
+  "noResultsCreateNewSite": "Үр дүн алга, шинэ сайт үүсгээрэй!",
+  "noArchivedSites": "Архивласан сайт алга"
 }

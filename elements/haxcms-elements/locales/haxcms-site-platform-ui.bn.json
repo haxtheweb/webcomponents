@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "পেজ অ্যাকশন, আউটলাইন অ্যাকশন ও সম্পর্কিত অ্যাডমিন প্রক্রিয়া থেকে পেজ মুছে ফেলার অনুমতি দেয়।",
   "outlineDesignerFeatureLabel": "আউটলাইন ডিজাইনার",
   "outlineDesignerFeatureDescription": "আউটলাইন অ্যাকশন ও Structure অ্যাডমিন অপারেশনসহ সাইট কাঠামোর টুল চালু করে।",
-  "styleGuideFeatureLabel": "স্টাইল গাইড",
-  "styleGuideFeatureDescription": "অ্যাডমিন টুল ও কমান্ড সার্চ শর্টকাটে স্টাইল গাইডের অ্যাক্সেস দেখায়।",
   "insightsFeatureLabel": "রিপোর্ট",
   "insightsFeatureDescription": "অ্যাডমিন ও কমান্ড সার্চে রিপোর্ট চালু করে যাতে অ্যানালিটিক্স ও ইনসাইট ভিউ পাওয়া যায়।",
   "siteManifestFeatureLabel": "সাইট সেটিংস",
   "siteManifestFeatureDescription": "বিবরণ, ব্লক ও এডিটর কনফিগারেশনের জন্য সাইট সেটিংসের সেকশনগুলো নিয়ন্ত্রণ করে।",
   "themeManifestFeatureLabel": "থিম সেটিংস",
   "themeManifestFeatureDescription": "সাইট অ্যাডমিনিস্ট্রেশনে চেহারা/থিম সেটিংস সেকশন চালু করে।",
+  "paletteFeatureLabel": "প্যালেট বদলান",
+  "paletteFeatureDescription": "সাইটের মালিকদের রঙের প্যালেট বদলাতে দেয়। কিট যে প্যালেট ঠিক করে তা রাখতে বন্ধ করুন।",
   "authorManifestFeatureLabel": "লেখক সেটিংস",
   "authorManifestFeatureDescription": "সাইট অ্যাডমিনিস্ট্রেশনে লেখকের প্রোফাইল ও লেখক মেটাডেটা সেটিংস চালু করে।",
   "seoManifestFeatureLabel": "SEO সেটিংস",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "অনলাইন মিডিয়া সার্চ",
   "onlineMediaFeatureDescription": "অনলাইন মিডিয়া ইন্টিগ্রেশন ও রিমোট মিডিয়া সার্চের উৎস চালু করে।",
   "communityFeatureLabel": "কমিউনিটি সংযোগ",
-  "communityFeatureDescription": "কমিউনিটি-সম্পর্কিত কমান্ড সার্চ প্রসঙ্গ ও সংযোগমূলক অ্যাকশন চালু করে।"
+  "communityFeatureDescription": "কমিউনিটি-সম্পর্কিত কমান্ড সার্চ প্রসঙ্গ ও সংযোগমূলক অ্যাকশন চালু করে।",
+  "changed": "বদলেছে",
+  "featureOff": "{label} বন্ধ",
+  "featureOn": "{label} চালু",
+  "featuresOnCount": "{total}টির মধ্যে {on}টি চালু"
 }

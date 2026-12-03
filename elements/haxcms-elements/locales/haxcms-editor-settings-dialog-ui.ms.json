@@ -9,5 +9,6 @@
   "novice": "Pemula",
   "expert": "Pakar",
   "toolbarPreviewAlt": "Pratonton bar alat penyuntingan {audience}",
-  "savingEditorSettingsFailed": "Menyimpan tetapan editor gagal: {error}"
+  "savingEditorSettingsFailed": "Menyimpan tetapan editor gagal: {error}",
+  "changed": "berubah"
 }

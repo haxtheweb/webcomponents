@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Ndaikatúi oñemyenyhẽ SEO ñemboheko.",
   "noSeoSettings": "Ndaipóri SEO ñemboheko.",
   "normalizeSlugs": "Emohenda slug",
-  "save": "Ñongatu"
+  "save": "Ñongatu",
+  "changed": "oñemoambue",
+  "hasChanges": "oguereko ñemoambue",
+  "off": "Oñembogue",
+  "on": "Oñemyandy",
+  "seo": "SEO"
 }

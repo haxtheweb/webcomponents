@@ -7,5 +7,7 @@
   "siteSections": "የድረ-ገጽ ክፍሎች",
   "pageOfTotal": "ገጽ {current} ከ{total}",
   "siteGenerated": "ድረ-ገጹ የመነጨው: {date}",
-  "licenseGraphic": "የ{license} ምስል"
+  "licenseGraphic": "የ{license} ምስል",
+  "addBanner": "ሰንደቅ አክል",
+  "addBannerHint": "ሁለቴ ጠቅ ያድርጉ፣ ወይም ምስል እዚህ ይጣሉ"
 }

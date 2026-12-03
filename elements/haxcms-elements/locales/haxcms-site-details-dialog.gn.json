@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Ejerure kundahára ipyahúva tenda ñemyenyhẽ mboyve.",
   "unableToLoadSiteDetails": "Ndaikatúi oñemyenyhẽ tenda mba'emimi.",
   "noSiteDetails": "Ndaipóri tenda mba'emimi.",
-  "save": "Ñongatu"
+  "save": "Ñongatu",
+  "changed": "oñemoambue",
+  "off": "Oñembogue",
+  "on": "Oñemyandy",
+  "titleRequired": "Ehai peteĩ téra tendápe g̃uarã."
 }

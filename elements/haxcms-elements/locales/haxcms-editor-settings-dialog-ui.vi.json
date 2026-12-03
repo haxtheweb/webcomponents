@@ -9,5 +9,6 @@
   "novice": "Người mới",
   "expert": "Chuyên gia",
   "toolbarPreviewAlt": "Xem trước thanh công cụ chỉnh sửa cho {audience}",
-  "savingEditorSettingsFailed": "Lưu cài đặt trình chỉnh sửa thất bại: {error}"
+  "savingEditorSettingsFailed": "Lưu cài đặt trình chỉnh sửa thất bại: {error}",
+  "changed": "đã thay đổi"
 }

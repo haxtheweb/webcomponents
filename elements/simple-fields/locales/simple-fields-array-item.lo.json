@@ -2,7 +2,8 @@
   "reorderThisItem": "ຈັດລຽງລາຍການນີ້ໃໝ່",
   "up": "ຂຶ້ນ",
   "down": "ລົງ",
-  "toggleExpand": "ສະຫຼັບການຂະຫຍາຍ",
+  "showItemFields": "ສະແດງທຸກຊ່ອງຂໍ້ມູນຂອງລາຍການນີ້",
+  "hideItemFields": "ເຊື່ອງຊ່ອງຂໍ້ມູນຂອງລາຍການນີ້",
   "copyThisItem": "ສຳເນົາລາຍການນີ້",
   "remove": "ລຶບອອກ"
 }

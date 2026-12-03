@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "ជ្រើសរូបតំណាង",
+  "searchIcons": "ស្វែងរករូបតំណាង",
+  "noIcon": "គ្មានរូបតំណាង",
+  "noIconsFoundFor": "រកមិនឃើញរូបតំណាងសម្រាប់ \"{search}\" ទេ",
+  "noIconsAvailable": "គ្មានរូបតំណាងអាចប្រើបាន",
+  "showingIcons": "រូបតំណាង {shown} ក្នុងចំណោម {total}"
+}

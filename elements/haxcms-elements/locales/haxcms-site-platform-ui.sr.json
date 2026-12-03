@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Омогућава брисање страница из радњи странице, радњи структуре и повезаних административних токова.",
   "outlineDesignerFeatureLabel": "Дизајнер структуре",
   "outlineDesignerFeatureDescription": "Омогућава алате за структуру сајта, укључујући радње структуре и административне операције структуре.",
-  "styleGuideFeatureLabel": "Водич за стил",
-  "styleGuideFeatureDescription": "Приказује приступ водичу за стил у административним алатима и пречицама претраге команди.",
   "insightsFeatureLabel": "Извештаји",
   "insightsFeatureDescription": "Омогућава извештаје у администрацији и претрази команди како би били доступни прикази аналитике и увида.",
   "siteManifestFeatureLabel": "Подешавања сајта",
   "siteManifestFeatureDescription": "Контролише одељке подешавања сајта за детаље, блокове и конфигурацију уређивача.",
   "themeManifestFeatureLabel": "Подешавања теме",
   "themeManifestFeatureDescription": "Омогућава одељак подешавања изгледа/теме у администрацији сајта.",
+  "paletteFeatureLabel": "Промени палету",
+  "paletteFeatureDescription": "Омогућава власницима сајта да промене палету боја. Искључите да бисте задржали палету коју поставља комплет.",
   "authorManifestFeatureLabel": "Подешавања аутора",
   "authorManifestFeatureDescription": "Омогућава подешавања ауторског профила и метаподатака аутора у администрацији сајта.",
   "seoManifestFeatureLabel": "SEO подешавања",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Претрага медија на мрежи",
   "onlineMediaFeatureDescription": "Омогућава интеграције медија на мрежи и изворе претраге удаљених медија.",
   "communityFeatureLabel": "Рад са заједницом",
-  "communityFeatureDescription": "Омогућава контекст претраге команди везан за заједницу и радње усмерене на рад са заједницом."
+  "communityFeatureDescription": "Омогућава контекст претраге команди везан за заједницу и радње усмерене на рад са заједницом.",
+  "changed": "измењено",
+  "featureOff": "{label} искључено",
+  "featureOn": "{label} укључено",
+  "featuresOnCount": "Укључено {on} од {total}"
 }

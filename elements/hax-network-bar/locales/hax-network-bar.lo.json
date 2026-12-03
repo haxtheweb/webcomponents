@@ -23,6 +23,7 @@
   "x": "X",
   "demoLabel": "ກ່ຽວກັບການສາທິດນີ້",
   "demoTag": "ສາທິດ",
+  "demoOptions": "ຕົວເລືອກຕົວຢ່າງ",
   "demoNotice": "ບ່ອນນີ້ບໍ່ມີ backend, ສະນັ້ນສິ່ງທີ່ທ່ານປ່ຽນຈະບໍ່ຖືກບັນທຶກ.",
   "demoNoticeShort": "ບໍ່ມີຫຍັງຖືກບັນທຶກ.",
   "githubLink": "HAX ໃນ GitHub",

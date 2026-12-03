@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "ไม่สามารถโหลดการตั้งค่า SEO ได้",
   "noSeoSettings": "ไม่มีการตั้งค่า SEO",
   "normalizeSlugs": "ปรับ slug ให้เป็นมาตรฐาน",
-  "save": "บันทึก"
+  "save": "บันทึก",
+  "changed": "เปลี่ยนแปลงแล้ว",
+  "hasChanges": "มีการเปลี่ยนแปลง",
+  "off": "ปิด",
+  "on": "เปิด",
+  "seo": "SEO"
 }

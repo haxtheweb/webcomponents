@@ -1,0 +1,16 @@
+{
+  "needsAttention": "ต้องการความสนใจของคุณ",
+  "needsAttentionLabel": "ต้องการความสนใจของคุณ: {summary}",
+  "pageCheck": "ตรวจหน้า",
+  "notPublished": "ยังไม่เผยแพร่",
+  "sitesToFix": "{count} ไซต์ที่ต้องแก้ไข",
+  "siteToFix": "1 ไซต์ที่ต้องแก้ไข",
+  "sitesToReview": "{count} รายการที่ต้องตรวจทาน",
+  "sitesUnpublished": "{count} รายการที่มีการเปลี่ยนแปลงที่ยังไม่เผยแพร่",
+  "allClear": "ไซต์ทั้งหมดของคุณไม่มีปัญหา",
+  "nothingYet": "ไม่มีอะไรที่ต้องการความสนใจของคุณ",
+  "pageCheckFix": "ตรวจหน้า: {count} รายการที่ต้องแก้ไข",
+  "pageCheckReview": "ตรวจหน้า: {count} รายการที่ต้องตรวจทาน",
+  "unpublishedChange": "การเปลี่ยนแปลงที่ยังไม่เผยแพร่ 1 รายการ",
+  "unpublishedChanges": "การเปลี่ยนแปลงที่ยังไม่เผยแพร่ {count} รายการ"
+}

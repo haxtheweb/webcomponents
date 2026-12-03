@@ -43,5 +43,7 @@
   "appearanceNote": "I-configure ang tema, palette, branding, at mga rehiyon ng layout para sa iyong site.",
   "noAppearanceSettings": "Walang available na setting ng hitsura.",
   "themePreview": "Preview ng Tema",
-  "save": "I-save"
+  "save": "I-save",
+  "accentNone": "Wala",
+  "changed": "binago"
 }

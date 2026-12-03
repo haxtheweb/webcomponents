@@ -7,5 +7,8 @@
   "toggleDarkMode": "ડાર્ક મોડ ટૉગલ કરો",
   "pageNavigation": "પેજ નેવિગેશન",
   "menu": "મેનૂ",
-  "close": "બંધ કરો"
+  "close": "બંધ કરો",
+  "footerNavigation": "ફૂટર નેવિગેશન",
+  "primaryNavigation": "મુખ્ય નેવિગેશન",
+  "returnToTop": "ટોચ પર પાછા જાઓ"
 }

@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Назарыңызды қажет етеді",
+  "needsAttentionLabel": "Назарыңызды қажет етеді: {summary}",
+  "pageCheck": "Бет тексерісі",
+  "notPublished": "Әлі жарияланбаған",
+  "sitesToFix": "Түзетуді қажет ететін {count} сайт",
+  "siteToFix": "Түзетуді қажет ететін 1 сайт",
+  "sitesToReview": "Қарап шығуға {count}",
+  "sitesUnpublished": "Жарияланбаған өзгерістері бар {count}",
+  "allClear": "Барлық сайттарыңыз ретті",
+  "nothingYet": "Назар аударуды қажет ететін ештеңе жоқ",
+  "pageCheckFix": "Бет тексерісі: түзетуге {count}",
+  "pageCheckReview": "Бет тексерісі: қарап шығуға {count}",
+  "unpublishedChange": "1 жарияланбаған өзгеріс",
+  "unpublishedChanges": "{count} жарияланбаған өзгеріс"
+}

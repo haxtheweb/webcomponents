@@ -1,8 +1,3 @@
 {
-  "pageIsUnpublished": "Síðan er ikki útgivin",
-  "progressDone": "Liðugt",
-  "progressInProgress": "Í gerð",
-  "progressVisited": "Vitjað",
-  "progressPercentComplete": "{percent}% liðugt",
-  "progressComplete": "Liðugt"
+  "pageIsUnpublished": "Síðan er ikki útgivin"
 }

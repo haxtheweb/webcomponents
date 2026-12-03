@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "Paleti amilifu na iliyochaguliwa kwa sasa",
   "currentlyActivePalette": "Paleti amilifu kwa sasa",
   "selectedPaletteToApply": "Paleti iliyochaguliwa kutumika",
-  "paletteNumber": "Paleti {number}"
+  "paletteNumber": "Paleti {number}",
+  "activePaletteLabel": "Paleti inayotumika",
+  "colorNumber": "Rangi {number}"
 }

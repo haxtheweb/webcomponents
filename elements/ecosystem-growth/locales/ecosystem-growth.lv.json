@@ -22,6 +22,7 @@
   "didWhat": "Komiti: {commits}. Atvērtās problēmas: {opened}. Aizvērtās problēmas: {closed}.",
   "peopleCount": "Cilvēki: {n} · aktīvi {date}: {active}",
   "profile": "{name} vietnē GitHub",
+  "story": "{name}: stāsts un saiknes",
   "agentsText": "Komiti, ko kopš {date} rakstījuši MI aģenti, strādājot HAX repozitorijos kopā ar cilvēkiem, kas tos darbina. Šeit tie tiek skaitīti kopā, nevis kā cilvēki.",
   "noPeople": "Šajā avotā nav līdzautoru datu.",
   "play": "Atskaņot",

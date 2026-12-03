@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Hautatu ikono bat",
+  "searchIcons": "Bilatu ikonoak",
+  "noIcon": "Ikonorik ez",
+  "noIconsFoundFor": "Ez da ikonorik aurkitu \"{search}\" bilaketarako",
+  "noIconsAvailable": "Ez dago ikonorik erabilgarri",
+  "showingIcons": "{total} ikonotik {shown}"
+}

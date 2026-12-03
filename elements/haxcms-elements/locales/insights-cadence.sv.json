@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Nyckeltal",
+  "flow": "Flöde",
+  "flowNote": "av de fem delarna, över {n} lektioner",
+  "cadences": "Lektioner som avslutas",
+  "cadencesNote": "slutar på en hel kadens",
+  "rests": "Pauser",
+  "restsNote": "tomma sidor, spelade som tystnad",
+  "blankPages": "Tomma lektionssidor",
+  "blankNote": "inget innehåll och inget under dem",
+  "lessonLevel": "Lektionerna ligger på dispositionsnivå",
+  "lessonLevelAuto": "Automatiskt (nivå {n})",
+  "lessonLevelN": "Nivå {n}"
+}

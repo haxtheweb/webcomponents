@@ -9,5 +9,6 @@
   "novice": "Începător",
   "expert": "Expert",
   "toolbarPreviewAlt": "Previzualizarea barei de editare pentru {audience}",
-  "savingEditorSettingsFailed": "Salvarea setărilor editorului a eșuat: {error}"
+  "savingEditorSettingsFailed": "Salvarea setărilor editorului a eșuat: {error}",
+  "changed": "modificat"
 }

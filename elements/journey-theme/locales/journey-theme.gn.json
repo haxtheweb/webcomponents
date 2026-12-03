@@ -7,5 +7,7 @@
   "siteSections": "Tenda pehẽ",
   "pageOfTotal": "Kuatiarogue {current} {total}-gui",
   "siteGenerated": "Tenda oñemoheñói: {date}",
-  "licenseGraphic": "{license} ta'ãnga"
+  "licenseGraphic": "{license} ta'ãnga",
+  "addBanner": "Mbojoapy peteĩ pancarta",
+  "addBannerHint": "Eikutu mokõi jey, térã emombo peteĩ ta'ãnga ko'ápe"
 }

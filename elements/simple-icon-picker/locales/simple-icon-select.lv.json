@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Atlasiet ikonu",
+  "searchIcons": "Meklēt ikonas",
+  "noIcon": "Bez ikonas",
+  "noIconsFoundFor": "Vaicājumam “{search}” nav atrasta neviena ikona",
+  "noIconsAvailable": "Nav pieejamu ikonu",
+  "showingIcons": "{shown} no {total} ikonām"
+}

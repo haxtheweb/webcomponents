@@ -7,7 +7,7 @@
   "lensFlagSay": "Leča zastavice. Izberite del, ki ga želite prijaviti ali si ga želite.",
   "lensesOffSay": "Leče izklopljene. Sistem deluje kot običajno; okvirji kažejo, da so očala še vedno na glavi.",
   "followingSay": "Sledite {name}: vse, kar je ustvaril_a, je obrobljeno. Kliknite kateri koli del in poglejte, kdo ga je še ustvaril.",
-  "putOnSay": "Vidite, kar vidi Future Traveler. Pokažite na kar koli in poglejte, kako je narejeno.",
+  "putOnSay": "Vidite, kar vidi Future Traveler. {lens}",
   "takeOffSay": "Očala sneta.",
   "holdingSay": "Zadržano na {tag}. Pritisnite Escape, da spustite.",
   "seeItAlone": "Oglej si posamezno",

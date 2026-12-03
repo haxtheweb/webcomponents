@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "ਸਾਈਟ ਤਜਰਬਾ ਲੋਡ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਸਦਾ-ਨਵੇਂ ਬ੍ਰਾਊਜ਼ਰ ਲਾਜ਼ਮੀ ਕਰੋ।",
   "unableToLoadSiteDetails": "ਸਾਈਟ ਵੇਰਵੇ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੇ।",
   "noSiteDetails": "ਕੋਈ ਸਾਈਟ ਵੇਰਵੇ ਉਪਲਬਧ ਨਹੀਂ।",
-  "save": "ਸੰਭਾਲੋ"
+  "save": "ਸੰਭਾਲੋ",
+  "changed": "ਬਦਲਿਆ",
+  "off": "ਬੰਦ",
+  "on": "ਚਾਲੂ",
+  "titleRequired": "ਸਾਈਟ ਲਈ ਸਿਰਲੇਖ ਦਰਜ ਕਰੋ।"
 }

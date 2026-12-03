@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "पेज क्रियाओं, रूपरेखा क्रियाओं और संबंधित एडमिन प्रक्रियाओं से पेज हटाने देता है।",
   "outlineDesignerFeatureLabel": "रूपरेखा डिज़ाइनर",
   "outlineDesignerFeatureDescription": "साइट संरचना टूल सक्षम करता है, जिनमें रूपरेखा क्रियाएँ और संरचना एडमिन ऑपरेशन शामिल हैं।",
-  "styleGuideFeatureLabel": "स्टाइल गाइड",
-  "styleGuideFeatureDescription": "एडमिन टूल और कमांड खोज शॉर्टकट में स्टाइल गाइड की पहुँच दिखाता है।",
   "insightsFeatureLabel": "रिपोर्ट",
   "insightsFeatureDescription": "एडमिन और कमांड खोज में रिपोर्ट सक्षम करता है ताकि एनालिटिक्स और इनसाइट व्यू उपलब्ध हों।",
   "siteManifestFeatureLabel": "साइट सेटिंग्स",
   "siteManifestFeatureDescription": "विवरण, ब्लॉक और संपादक कॉन्फ़िगरेशन के लिए साइट सेटिंग्स अनुभागों को नियंत्रित करता है।",
   "themeManifestFeatureLabel": "थीम सेटिंग्स",
   "themeManifestFeatureDescription": "साइट प्रशासन में रूप-रंग/थीम सेटिंग्स अनुभाग सक्षम करता है।",
+  "paletteFeatureLabel": "पैलेट बदलें",
+  "paletteFeatureDescription": "साइट मालिकों को रंग पैलेट बदलने देता है। किट द्वारा तय पैलेट बनाए रखने के लिए बंद करें।",
   "authorManifestFeatureLabel": "लेखक सेटिंग्स",
   "authorManifestFeatureDescription": "साइट प्रशासन में लेखक प्रोफ़ाइल और लेखक मेटाडेटा सेटिंग्स सक्षम करता है।",
   "seoManifestFeatureLabel": "SEO सेटिंग्स",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "ऑनलाइन मीडिया खोज",
   "onlineMediaFeatureDescription": "ऑनलाइन मीडिया इंटीग्रेशन और रिमोट मीडिया खोज स्रोत सक्षम करता है।",
   "communityFeatureLabel": "सामुदायिक संपर्क",
-  "communityFeatureDescription": "समुदाय-संबंधी कमांड खोज संदर्भ और संपर्क-उन्मुख क्रियाएँ सक्षम करता है।"
+  "communityFeatureDescription": "समुदाय-संबंधी कमांड खोज संदर्भ और संपर्क-उन्मुख क्रियाएँ सक्षम करता है।",
+  "changed": "बदला गया",
+  "featureOff": "{label} बंद",
+  "featureOn": "{label} चालू",
+  "featuresOnCount": "{total} में से {on} चालू"
 }

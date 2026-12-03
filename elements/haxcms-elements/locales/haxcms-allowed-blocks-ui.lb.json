@@ -14,5 +14,13 @@
   "selectAllButton": "Alles auswielen",
   "deselectAllButton": "Auswiel ophiewen",
   "selectedOfAvailable": "{selected} ausgewielt / {total} disponibel",
-  "savingBlocksFailed": "Späichere vun de Bléck ass feelgeschloen: {error}"
+  "savingBlocksFailed": "Späichere vun de Bléck ass feelgeschloen: {error}",
+  "blockOff": "{title} aus",
+  "blockOn": "{title} un",
+  "blocksChanged": "{count} Blocken",
+  "changed": "geännert",
+  "closePreview": "Viraussiicht zoumaachen",
+  "groupActions": "{category}-Blocken",
+  "groupCount": "{selected} vun {total} un",
+  "previewOf": "Viraussiicht vun {title}"
 }

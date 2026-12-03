@@ -9,5 +9,6 @@
   "novice": "Nybörjare",
   "expert": "Expert",
   "toolbarPreviewAlt": "Förhandsvisning av redigeringsverktygsfältet för {audience}",
-  "savingEditorSettingsFailed": "Det gick inte att spara redigerarinställningar: {error}"
+  "savingEditorSettingsFailed": "Det gick inte att spara redigerarinställningar: {error}",
+  "changed": "ändrad"
 }

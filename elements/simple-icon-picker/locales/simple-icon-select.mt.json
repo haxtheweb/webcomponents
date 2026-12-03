@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Agħżel ikona",
+  "searchIcons": "Fittex ikoni",
+  "noIcon": "L-ebda ikona",
+  "noIconsFoundFor": "Ma nstabet l-ebda ikona għal \"{search}\"",
+  "noIconsAvailable": "L-ebda ikona disponibbli",
+  "showingIcons": "{shown} minn {total} ikoni"
+}

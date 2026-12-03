@@ -7,5 +7,7 @@
   "siteSections": "Раздели на сайта",
   "pageOfTotal": "Страница {current} от {total}",
   "siteGenerated": "Сайтът е генериран: {date}",
-  "licenseGraphic": "Графика на {license}"
+  "licenseGraphic": "Графика на {license}",
+  "addBanner": "Добавяне на банер",
+  "addBannerHint": "Щракнете два пъти или пуснете изображение тук"
 }

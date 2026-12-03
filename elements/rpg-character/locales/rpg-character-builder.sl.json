@@ -148,15 +148,5 @@
   "hair6": "Turkizna",
   "hair7": "Indigo",
   "hair8": "Rjava",
-  "hair9": "Blond",
-  "look": "Videz",
-  "style": "Slog",
-  "gear": "Oprema",
-  "extras": "Dodatki",
-  "body": "Telo",
-  "faceItem": "Očala",
-  "accessory": "Vratni okras",
-  "previous": "Prejšnji: {name}",
-  "next": "Naslednji: {name}",
-  "variant": "{current} od {total}"
+  "hair9": "Blond"
 }

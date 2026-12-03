@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Yêu cầu trình duyệt luôn cập nhật trước khi tải trải nghiệm trang web.",
   "unableToLoadSiteDetails": "Không thể tải chi tiết trang web.",
   "noSiteDetails": "Không có chi tiết trang web nào.",
-  "save": "Lưu"
+  "save": "Lưu",
+  "changed": "đã thay đổi",
+  "off": "Tắt",
+  "on": "Bật",
+  "titleRequired": "Nhập tiêu đề cho trang web."
 }

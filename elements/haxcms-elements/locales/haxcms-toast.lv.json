@@ -1,0 +1,10 @@
+{
+  "close": "Aizvērt",
+  "info": "Informācija",
+  "success": "Gatavs",
+  "warning": "Brīdinājums",
+  "danger": "Problēma",
+  "working": "Notiek darbs",
+  "incorrect": "Nepareizi",
+  "assistant": "Future"
+}

@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} صفحا",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% مڪمل",
-  "outlineComplete": "مڪمل"
+  "outlineComplete": "مڪمل",
+  "mapNothingTracked": "هن صفحي تي ڪجهه به ٽريڪ نٿو ٿئي، تنهن ڪري اهو ڏٺل طور ڏيکاريو وڃي ٿو، مڪمل طور نه.",
+  "mapOutlineKey": "حصو",
+  "mapRelatedKey": "لاڳاپيل صفحا",
+  "mapRelatedTo": "لاڳاپيل: {names}",
+  "mapShowRelated": "لاڳاپيل صفحا ڏيکاريو",
+  "tableRelated": "لاڳاپيل صفحا",
+  "zoom": "زوم",
+  "zoomFit": "سڄو نقشو سمايو",
+  "zoomIn": "وڏو ڪريو",
+  "zoomOut": "ننڍو ڪريو"
 }

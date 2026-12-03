@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Veldu tákn",
+  "searchIcons": "Leita að táknum",
+  "noIcon": "Ekkert tákn",
+  "noIconsFoundFor": "Engin tákn fundust fyrir „{search}“",
+  "noIconsAvailable": "Engin tákn tiltæk",
+  "showingIcons": "{shown} af {total} táknum"
+}

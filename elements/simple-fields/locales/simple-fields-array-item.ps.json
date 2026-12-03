@@ -2,7 +2,8 @@
   "reorderThisItem": "د دې توکي ترتیب بدل کړئ",
   "up": "پورته",
   "down": "ښکته",
-  "toggleExpand": "پراخول بدل کړئ",
+  "showItemFields": "د دې توکي ټول ډګرونه وښیئ",
+  "hideItemFields": "د دې توکي ډګرونه پټ کړئ",
   "copyThisItem": "دا توکی کاپي کړئ",
   "remove": "لرې کول"
 }

@@ -7,5 +7,8 @@
   "toggleDarkMode": "Dunkelmodus umschalten",
   "pageNavigation": "Seitennavigation",
   "menu": "Menü",
-  "close": "Schließen"
+  "close": "Schließen",
+  "footerNavigation": "Fußzeilennavigation",
+  "primaryNavigation": "Hauptnavigation",
+  "returnToTop": "Zurück nach oben"
 }

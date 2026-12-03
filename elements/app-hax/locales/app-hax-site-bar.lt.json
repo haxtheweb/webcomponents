@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Nepavyko atsisiųsti svetainės šablono.",
   "saveTemplateNotConfigured": "Šablono išsaugojimo galinis taškas nesukonfigūruotas.",
   "savedToTemplates": "{siteName} išsaugota šablonuose!",
-  "unableToSaveTemplate": "Nepavyko išsaugoti svetainės kaip šablono."
+  "unableToSaveTemplate": "Nepavyko išsaugoti svetainės kaip šablono.",
+  "siteStatus": "Svetainės būsena",
+  "pageCheckFix": "Taisytinų: {count}",
+  "pageCheckReview": "Peržiūrėtinų: {count}",
+  "pageCheckClear": "Puslapio patikra be pastabų",
+  "unpublishedChanges": "Nepaskelbtų: {count}",
+  "published": "Paskelbta",
+  "pageCheckNotRun": "Puslapio patikra nevykdyta",
+  "runPageCheck": "Vykdyti puslapio patikrą",
+  "archived": "Archyvuota",
+  "restore": "Atkurti",
+  "siteRestored": "{siteName} atkurta",
+  "siteRestoreFailed": "Nepavyko atkurti {siteName}",
+  "siteDownloadFailed": "Nepavyko atsisiųsti {siteName}"
 }

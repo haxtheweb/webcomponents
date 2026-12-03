@@ -1,4 +1,8 @@
 {
   "searchSiteContent": "Ieškoti svetainės turinio",
-  "typeToSearch": "Rašykite, kad ieškotumėte"
+  "typeToSearch": "Rašykite, kad ieškotumėte",
+  "skipToContent": "Pereiti prie turinio",
+  "siteMenu": "Svetainės meniu",
+  "pageNavigation": "Puslapio naršymas",
+  "backToTop": "Grįžti į viršų"
 }

@@ -43,5 +43,7 @@
   "appearanceNote": "Konfigurearje tema, palet, branding en opmaakregio's foar jo webstee.",
   "noAppearanceSettings": "Der binne gjin uterlikynstellings beskikber.",
   "themePreview": "Temafoarbyld",
-  "save": "Bewarje"
+  "save": "Bewarje",
+  "accentNone": "Gjin",
+  "changed": "feroare"
 }

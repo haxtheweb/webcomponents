@@ -43,5 +43,7 @@
   "appearanceNote": "Konfigurera tema, palett, varumärke och layoutregioner för din webbplats.",
   "noAppearanceSettings": "Inga utseendeinställningar är tillgängliga.",
   "themePreview": "Förhandsvisning av tema",
-  "save": "Spara"
+  "save": "Spara",
+  "accentNone": "Ingen",
+  "changed": "ändrad"
 }

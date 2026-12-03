@@ -1,4 +1,8 @@
 {
   "searchSiteContent": "البحث في محتوى الموقع",
-  "typeToSearch": "اكتب للبحث"
+  "typeToSearch": "اكتب للبحث",
+  "skipToContent": "تخطَّ إلى المحتوى",
+  "siteMenu": "قائمة الموقع",
+  "pageNavigation": "التنقل في الصفحة",
+  "backToTop": "العودة إلى الأعلى"
 }

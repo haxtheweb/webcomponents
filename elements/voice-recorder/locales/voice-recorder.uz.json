@@ -1,0 +1,12 @@
+{
+  "starting": "Mikrofon ishga tushirilmoqda",
+  "record": "Yozib olish",
+  "stop": "Toʻxtatish",
+  "recordAgain": "Qayta yozib olish",
+  "preview": "Oldindan tinglash",
+  "pausePreview": "Pauza",
+  "save": "Saqlash",
+  "recordingTime": "Yozib olish vaqti",
+  "recordingStarted": "Yozib olish boshlandi",
+  "recordingStopped": "Yozib olish toʻxtatildi"
+}

@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Не удалось скачать каркас сайта.",
   "saveTemplateNotConfigured": "Адрес для сохранения шаблона не настроен.",
   "savedToTemplates": "{siteName} сохранён в шаблоны!",
-  "unableToSaveTemplate": "Не удалось сохранить сайт как шаблон."
+  "unableToSaveTemplate": "Не удалось сохранить сайт как шаблон.",
+  "siteStatus": "Состояние сайта",
+  "pageCheckFix": "Исправить: {count}",
+  "pageCheckReview": "Проверить: {count}",
+  "pageCheckClear": "Проверка страницы пройдена",
+  "unpublishedChanges": "Не опубликовано: {count}",
+  "published": "Опубликовано",
+  "pageCheckNotRun": "Проверка страницы не запускалась",
+  "runPageCheck": "Запустить проверку страницы",
+  "archived": "В архиве",
+  "restore": "Восстановить",
+  "siteRestored": "Сайт {siteName} восстановлен",
+  "siteRestoreFailed": "Не удалось восстановить {siteName}",
+  "siteDownloadFailed": "Не удалось скачать {siteName}"
 }

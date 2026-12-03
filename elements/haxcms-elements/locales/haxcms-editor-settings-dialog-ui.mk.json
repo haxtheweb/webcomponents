@@ -9,5 +9,6 @@
   "novice": "Почетник",
   "expert": "Експерт",
   "toolbarPreviewAlt": "Преглед на лентата за уредување за {audience}",
-  "savingEditorSettingsFailed": "Зачувувањето на поставките на уредувачот не успеа: {error}"
+  "savingEditorSettingsFailed": "Зачувувањето на поставките на уредувачот не успеа: {error}",
+  "changed": "променето"
 }

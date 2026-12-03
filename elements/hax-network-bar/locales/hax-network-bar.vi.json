@@ -23,6 +23,7 @@
   "x": "X",
   "demoLabel": "Về bản demo này",
   "demoTag": "Demo",
+  "demoOptions": "Tùy chọn demo",
   "demoNotice": "Ở đây không có backend, nên mọi thay đổi của bạn không được lưu.",
   "demoNoticeShort": "Không có gì được lưu.",
   "githubLink": "HAX trên GitHub",

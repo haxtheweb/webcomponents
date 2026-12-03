@@ -7,7 +7,7 @@
   "lensFlagSay": "Bayraq linzası. Bildirmək və ya arzulamaq istədiyiniz hissəni seçin.",
   "lensesOffSay": "Linzalar söndürülüb. Sistem adi qaydada işləyir; çərçivələr eynəyin hələ taxılı olduğunu göstərir.",
   "followingSay": "{name} izlənilir: onun hazırladığı hər şey konturlanıb. Başqa kimin hazırladığını görmək üçün istənilən hissəyə klikləyin.",
-  "putOnSay": "Future Traveler-in gördüyünü görürsünüz. Necə hazırlandığını görmək üçün istənilən şeyə yönəldin.",
+  "putOnSay": "Future Traveler-in gördüyünü görürsünüz. {lens}",
   "takeOffSay": "Eynək çıxarıldı.",
   "holdingSay": "{tag} üzərində sabit qalır. Buraxmaq üçün Escape basın.",
   "seeItAlone": "Ayrıca bax",

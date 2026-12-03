@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "قرارداد API سایت را در {openapi} کاوش کنید.",
   "learnMoreInTheHaxEcosystem": "در اکوسیستم HAX بیشتر بیاموزید:",
   "dataFormatsGuide": "راهنمای قالب‌های داده",
-  "haxAiOverview": "نمای کلی AI در HAX"
+  "haxAiOverview": "نمای کلی AI در HAX",
+  "shortcutContextLabel": "زمینهٔ میان‌بر"
 }

@@ -7,5 +7,7 @@
   "siteSections": "අඩවි කොටස්",
   "pageOfTotal": "පිටුව {total} න් {current}",
   "siteGenerated": "අඩවිය උත්පාදනය කළේ: {date}",
-  "licenseGraphic": "{license} ග්‍රැෆිකය"
+  "licenseGraphic": "{license} ග්‍රැෆිකය",
+  "addBanner": "බැනරයක් එක් කරන්න",
+  "addBannerHint": "දෙවරක් ක්ලික් කරන්න, නැතහොත් රූපයක් මෙහි දමන්න"
 }

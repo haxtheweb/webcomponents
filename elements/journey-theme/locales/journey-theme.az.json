@@ -7,5 +7,7 @@
   "siteSections": "Sayt bölmələri",
   "pageOfTotal": "Səhifə {current} / {total}",
   "siteGenerated": "Saytın yaradılma tarixi: {date}",
-  "licenseGraphic": "{license} qrafikası"
+  "licenseGraphic": "{license} qrafikası",
+  "addBanner": "Banner əlavə et",
+  "addBannerHint": "İki dəfə klikləyin və ya şəkli buraya atın"
 }

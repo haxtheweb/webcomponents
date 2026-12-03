@@ -1,4 +1,8 @@
 {
   "searchSiteContent": "Iskanje po vsebini spletnega mesta",
-  "typeToSearch": "Vnesite za iskanje"
+  "typeToSearch": "Vnesite za iskanje",
+  "skipToContent": "Preskoči na vsebino",
+  "siteMenu": "Meni spletišča",
+  "pageNavigation": "Navigacija po strani",
+  "backToTop": "Nazaj na vrh"
 }

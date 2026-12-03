@@ -23,6 +23,7 @@
   "x": "X",
   "demoLabel": "Tentang demo ini",
   "demoTag": "Demo",
+  "demoOptions": "Pilihan demo",
   "demoNotice": "Tiada backend di sini, jadi apa sahaja yang anda ubah tidak disimpan.",
   "demoNoticeShort": "Tiada apa yang disimpan.",
   "githubLink": "HAX di GitHub",

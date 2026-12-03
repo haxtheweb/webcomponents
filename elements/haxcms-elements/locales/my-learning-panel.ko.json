@@ -32,5 +32,8 @@
   "answered": "답변함",
   "done": "완료",
   "percentComplete": "{percent}% 완료",
-  "complete": "완료"
+  "complete": "완료",
+  "editorTools": "편집자 도구",
+  "showTracked": "추적 항목 표시",
+  "showTrackedDetail": "페이지의 모든 블록에 표시합니다. 진도에 포함되는 것, 데이터를 보내는 것, 아무도 선언하지 않은 것을 구분합니다. 이 사이트를 편집할 수 있는 사람만 볼 수 있습니다."
 }

@@ -136,5 +136,15 @@
   "outlinePagesCount": "Kurasa {count}",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% imekamilika",
-  "outlineComplete": "Imekamilika"
+  "outlineComplete": "Imekamilika",
+  "mapNothingTracked": "Hakuna kitu kwenye ukurasa huu kinachofuatiliwa, kwa hiyo unaonyeshwa kama umetembelewa, si umekamilika.",
+  "mapOutlineKey": "Sehemu ya",
+  "mapRelatedKey": "Kurasa zinazohusiana",
+  "mapRelatedTo": "Unahusiana na: {names}",
+  "mapShowRelated": "Onyesha kurasa zinazohusiana",
+  "tableRelated": "Kurasa zinazohusiana",
+  "zoom": "Ukuzaji",
+  "zoomFit": "Onyesha ramani nzima",
+  "zoomIn": "Kuza",
+  "zoomOut": "Fifiza"
 }

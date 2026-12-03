@@ -9,5 +9,6 @@
   "novice": "ආධුනික",
   "expert": "විශේෂඥ",
   "toolbarPreviewAlt": "{audience} සංස්කරණ මෙවලම් තීරු පෙරදසුන",
-  "savingEditorSettingsFailed": "සංස්කාරක සැකසුම් සුරැකීම අසාර්ථක විය: {error}"
+  "savingEditorSettingsFailed": "සංස්කාරක සැකසුම් සුරැකීම අසාර්ථක විය: {error}",
+  "changed": "වෙනස් විය"
 }

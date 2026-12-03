@@ -148,15 +148,5 @@
   "hair6": "Тиркизна",
   "hair7": "Индиго",
   "hair8": "Кафеава",
-  "hair9": "Руса",
-  "look": "Изглед",
-  "style": "Стил",
-  "gear": "Опрема",
-  "extras": "Додатоци",
-  "body": "Тело",
-  "faceItem": "Очила",
-  "accessory": "Додаток за врат",
-  "previous": "Претходно: {name}",
-  "next": "Следно: {name}",
-  "variant": "{current} од {total}"
+  "hair9": "Руса"
 }

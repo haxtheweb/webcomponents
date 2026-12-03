@@ -1,8 +1,3 @@
 {
-  "pageIsUnpublished": "ገጹ አልታተመም",
-  "progressDone": "ተጠናቋል",
-  "progressInProgress": "በሂደት ላይ",
-  "progressVisited": "ተጎብኝቷል",
-  "progressPercentComplete": "{percent}% ተጠናቋል",
-  "progressComplete": "ተጠናቋል"
+  "pageIsUnpublished": "ገጹ አልታተመም"
 }

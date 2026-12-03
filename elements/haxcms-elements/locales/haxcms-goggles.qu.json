@@ -7,7 +7,7 @@
   "lensFlagSay": "Señalay lente. Willakuyta utaq munayta munasqayki t'aqata akllay.",
   "lensesOffSay": "Lentekuna wañusqa. Sistemaqa hinallam llamk'an; patakunam rikuchin gafas churasqallaraq kasqanta.",
   "followingSay": "{name} qatispa: paykunap rurasqan llapanmi muyurisqa. Mayqin t'aqatapas ñit'iy pikunam hukkunapas rurasqanta rikunaykipaq.",
-  "putOnSay": "Future Traveler-pa rikusqantam rikuchkanki. Imamanpas rikuchiy imaynatam rurasqa kasqanta rikunaykipaq.",
+  "putOnSay": "Future Traveler rikusqantam rikuchkanki. {lens}",
   "takeOffSay": "Gafas hurqusqa.",
   "holdingSay": "{tag} nisqapi sayachisqa. Esc ñit'iy kacharinaykipaq.",
   "seeItAlone": "Sapallanta qhaway",

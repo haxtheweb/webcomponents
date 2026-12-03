@@ -1,0 +1,16 @@
+{
+  "needsAttention": "تہاڈے دھیان دی لوڑ اے",
+  "needsAttentionLabel": "تہاڈے دھیان دی لوڑ اے: {summary}",
+  "pageCheck": "صفحے دی جانچ",
+  "notPublished": "حالے شائع نہیں ہویا",
+  "sitesToFix": "ٹھیک کرن لئی {count} سائٹاں",
+  "siteToFix": "ٹھیک کرن لئی 1 سائٹ",
+  "sitesToReview": "ویکھن لئی {count}",
+  "sitesUnpublished": "{count} وچ غیر شائع تبدیلیاں",
+  "allClear": "تہاڈیاں ساریاں سائٹاں ٹھیک نیں",
+  "nothingYet": "کسے شے نوں تہاڈے دھیان دی لوڑ نہیں",
+  "pageCheckFix": "صفحے دی جانچ: ٹھیک کرن لئی {count}",
+  "pageCheckReview": "صفحے دی جانچ: ویکھن لئی {count}",
+  "unpublishedChange": "1 غیر شائع تبدیلی",
+  "unpublishedChanges": "{count} غیر شائع تبدیلیاں"
+}

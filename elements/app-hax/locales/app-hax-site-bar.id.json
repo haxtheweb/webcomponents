@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Tidak dapat mengunduh kerangka situs.",
   "saveTemplateNotConfigured": "Endpoint simpan templat belum dikonfigurasi.",
   "savedToTemplates": "{siteName} disimpan ke templat!",
-  "unableToSaveTemplate": "Tidak dapat menyimpan situs sebagai templat."
+  "unableToSaveTemplate": "Tidak dapat menyimpan situs sebagai templat.",
+  "siteStatus": "Status situs",
+  "pageCheckFix": "{count} perlu diperbaiki",
+  "pageCheckReview": "{count} perlu ditinjau",
+  "pageCheckClear": "Pemeriksaan halaman bersih",
+  "unpublishedChanges": "{count} belum diterbitkan",
+  "published": "Diterbitkan",
+  "pageCheckNotRun": "Pemeriksaan halaman belum dijalankan",
+  "runPageCheck": "Jalankan pemeriksaan halaman",
+  "archived": "Diarsipkan",
+  "restore": "Pulihkan",
+  "siteRestored": "{siteName} dipulihkan",
+  "siteRestoreFailed": "Tidak dapat memulihkan {siteName}",
+  "siteDownloadFailed": "Tidak dapat mengunduh {siteName}"
 }

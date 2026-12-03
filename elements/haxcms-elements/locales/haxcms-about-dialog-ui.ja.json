@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "サイトの API コントラクトは {openapi} で確認できます。",
   "learnMoreInTheHaxEcosystem": "HAX エコシステムで詳しく学ぶ:",
   "dataFormatsGuide": "データ形式ガイド",
-  "haxAiOverview": "HAX AI の概要"
+  "haxAiOverview": "HAX AI の概要",
+  "shortcutContextLabel": "ショートカットのコンテキスト"
 }

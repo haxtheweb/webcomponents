@@ -22,6 +22,7 @@
   "didWhat": "Commits: {commits}. Mál opnað: {opened}. Mál latin aftur: {closed}.",
   "peopleCount": "{n} fólk · {active} virkin í {date}",
   "profile": "{name} á GitHub",
+  "story": "Søgan og sambond hjá {name}",
   "agentsText": "Commits, sum KV-agentar hava skrivað, meðan teir arbeiddu í HAX-goymslum saman við fólkunum, sum stýra teimum, síðan {date}. Teir verða taldir saman her, ikki sum fólk.",
   "noPeople": "Ongar íkastaradátur í hesi keldu.",
   "play": "Spæl",

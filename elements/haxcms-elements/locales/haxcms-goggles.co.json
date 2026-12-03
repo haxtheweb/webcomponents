@@ -7,7 +7,7 @@
   "lensFlagSay": "Lente di segnalazione. Sceglite u pezzu chì vulete segnalà o per u quale avete un desideriu.",
   "lensesOffSay": "Lente spente. U sistema funziona cum'è di solitu; i bordi mostranu chì l'occhjali sò sempre messi.",
   "followingSay": "Seguitendu {name}: tuttu ciò ch'ellu hà fattu hè cuntornatu. Cliccate nant'à un pezzu per vede quale altru l'hà fattu.",
-  "putOnSay": "Vidite ciò chì vede u Future Traveler. Indicate qualcosa per vede cumu hè fatta.",
+  "putOnSay": "Vidite ciò chì u Future Traveler vede. {lens}",
   "takeOffSay": "Occhjali cacciati.",
   "holdingSay": "Fermu nant'à {tag}. Pressate Escape per lascià.",
   "seeItAlone": "Vede lu solu",

@@ -14,5 +14,13 @@
   "selectAllButton": "ជ្រើសរើសទាំងអស់",
   "deselectAllButton": "ដោះការជ្រើសរើសទាំងអស់",
   "selectedOfAvailable": "បានជ្រើសរើស {selected} / មាន {total}",
-  "savingBlocksFailed": "ការរក្សាទុកប្លុកបានបរាជ័យ៖ {error}"
+  "savingBlocksFailed": "ការរក្សាទុកប្លុកបានបរាជ័យ៖ {error}",
+  "blockOff": "{title} បិទ",
+  "blockOn": "{title} បើក",
+  "blocksChanged": "{count} ប្លុក",
+  "changed": "បានផ្លាស់ប្តូរ",
+  "closePreview": "បិទការមើលជាមុន",
+  "groupActions": "ប្លុក {category}",
+  "groupCount": "{selected} ក្នុងចំណោម {total} បើក",
+  "previewOf": "មើល {title} ជាមុន"
 }

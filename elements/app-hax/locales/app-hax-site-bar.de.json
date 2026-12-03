@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Website-Gerüst konnte nicht heruntergeladen werden.",
   "saveTemplateNotConfigured": "Endpunkt zum Speichern von Vorlagen ist nicht konfiguriert.",
   "savedToTemplates": "{siteName} in Vorlagen gespeichert!",
-  "unableToSaveTemplate": "Website konnte nicht als Vorlage gespeichert werden."
+  "unableToSaveTemplate": "Website konnte nicht als Vorlage gespeichert werden.",
+  "siteStatus": "Website-Status",
+  "pageCheckFix": "{count} zu korrigieren",
+  "pageCheckReview": "{count} zu überprüfen",
+  "pageCheckClear": "Seitenprüfung in Ordnung",
+  "unpublishedChanges": "{count} unveröffentlicht",
+  "published": "Veröffentlicht",
+  "pageCheckNotRun": "Seitenprüfung nicht ausgeführt",
+  "runPageCheck": "Seitenprüfung ausführen",
+  "archived": "Archiviert",
+  "restore": "Wiederherstellen",
+  "siteRestored": "{siteName} wiederhergestellt",
+  "siteRestoreFailed": "{siteName} konnte nicht wiederhergestellt werden",
+  "siteDownloadFailed": "{siteName} konnte nicht heruntergeladen werden"
 }

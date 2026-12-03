@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "{openapi} හි අඩවි API ගිවිසුම ගවේෂණය කරන්න.",
   "learnMoreInTheHaxEcosystem": "HAX පරිසර පද්ධතියේ වැඩිදුර ඉගෙන ගන්න:",
   "dataFormatsGuide": "දත්ත ආකෘති මාර්ගෝපදේශය",
-  "haxAiOverview": "HAX AI දළ විශ්ලේෂණය"
+  "haxAiOverview": "HAX AI දළ විශ්ලේෂණය",
+  "shortcutContextLabel": "කෙටිමං සන්දර්භය"
 }

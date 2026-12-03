@@ -14,5 +14,13 @@
   "selectAllButton": "בחירת הכול",
   "deselectAllButton": "ביטול בחירת הכול",
   "selectedOfAvailable": "{selected} נבחרו / {total} זמינים",
-  "savingBlocksFailed": "שמירת הבלוקים נכשלה: {error}"
+  "savingBlocksFailed": "שמירת הבלוקים נכשלה: {error}",
+  "blockOff": "{title} כבוי",
+  "blockOn": "{title} מופעל",
+  "blocksChanged": "{count} בלוקים",
+  "changed": "השתנה",
+  "closePreview": "סגירת התצוגה המקדימה",
+  "groupActions": "בלוקים של {category}",
+  "groupCount": "{selected} מתוך {total} מופעלים",
+  "previewOf": "תצוגה מקדימה של {title}"
 }

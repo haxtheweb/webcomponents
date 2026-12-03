@@ -148,15 +148,5 @@
   "hair6": "Kékeszöld",
   "hair7": "Indigó",
   "hair8": "Barna",
-  "hair9": "Szőke",
-  "look": "Megjelenés",
-  "style": "Stílus",
-  "gear": "Felszerelés",
-  "extras": "Extrák",
-  "body": "Test",
-  "faceItem": "Szemüveg",
-  "accessory": "Nyakbaváló",
-  "previous": "Előző: {name}",
-  "next": "Következő: {name}",
-  "variant": "{current} / {total}"
+  "hair9": "Szőke"
 }

@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Kudinga ukunaka kwakho",
+  "needsAttentionLabel": "Kudinga ukunaka kwakho: {summary}",
+  "pageCheck": "Ukuhlola ikhasi",
+  "notPublished": "Akukashicilelwa",
+  "sitesToFix": "Amasayithi angu-{count} okufanele alungiswe",
+  "siteToFix": "Isayithi eli-1 okufanele lilungiswe",
+  "sitesToReview": "Angu-{count} okufanele abuyekezwe",
+  "sitesUnpublished": "Angu-{count} anezinguquko ezingashicilelwanga",
+  "allClear": "Wonke amasayithi akho akanankinga",
+  "nothingYet": "Akukho okudinga ukunaka kwakho",
+  "pageCheckFix": "Ukuhlola ikhasi: angu-{count} okufanele alungiswe",
+  "pageCheckReview": "Ukuhlola ikhasi: angu-{count} okufanele abuyekezwe",
+  "unpublishedChange": "Ushintsho olu-1 olungashicilelwanga",
+  "unpublishedChanges": "Izinguquko ezingu-{count} ezingashicilelwanga"
+}

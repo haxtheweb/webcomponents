@@ -7,7 +7,7 @@
   "lensFlagSay": "Ilensi yefulegi. Khetha ingxenye ofuna ukuyibika noma ofisa ngayo okuthile.",
   "lensesOffSay": "Amalensi avaliwe. Isistimu isebenza njengenjwayelo; imiphetho ibonisa ukuthi izibuko zisagqokiwe.",
   "followingSay": "Kulandelwa u-{name}: konke akwenzile kudwetshelwe umugqa. Chofoza noma iyiphi ingxenye ukuze ubone ukuthi ubani omunye oyenzile.",
-  "putOnSay": "Ubona lokho okubonwa yi-Future Traveler. Khomba noma yini ukuze ubone ukuthi yenziwe kanjani.",
+  "putOnSay": "Ubona lokho i-Future Traveler ekubonayo. {lens}",
   "takeOffSay": "Izibuko zivaliwe.",
   "holdingSay": "Kumile ku-{tag}. Cindezela u-Escape ukuze uyiyeke.",
   "seeItAlone": "Kubone kukodwa",

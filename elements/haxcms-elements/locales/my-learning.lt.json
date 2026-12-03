@@ -136,5 +136,15 @@
   "outlinePagesCount": "Puslapių: {count}",
   "outlinePercent": "{percent} %",
   "outlinePercentComplete": "Užbaigta {percent} %",
-  "outlineComplete": "Užbaigta"
+  "outlineComplete": "Užbaigta",
+  "mapNothingTracked": "Šiame puslapyje niekas nesekama, todėl jis rodomas kaip aplankytas, o ne atliktas.",
+  "mapOutlineKey": "Dalis",
+  "mapRelatedKey": "Susiję puslapiai",
+  "mapRelatedTo": "Susiję su: {names}",
+  "mapShowRelated": "Rodyti susijusius puslapius",
+  "tableRelated": "Susiję puslapiai",
+  "zoom": "Mastelis",
+  "zoomFit": "Talpinti visą žemėlapį",
+  "zoomIn": "Priartinti",
+  "zoomOut": "Nutolinti"
 }

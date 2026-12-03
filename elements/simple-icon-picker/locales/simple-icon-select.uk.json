@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Виберіть піктограму",
+  "searchIcons": "Шукати піктограми",
+  "noIcon": "Без піктограми",
+  "noIconsFoundFor": "Не знайдено піктограм для \"{search}\"",
+  "noIconsAvailable": "Немає доступних піктограм",
+  "showingIcons": "{shown} з {total} піктограм"
+}

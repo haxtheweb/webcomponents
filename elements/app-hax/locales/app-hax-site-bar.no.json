@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Kan ikke laste ned nettstedsskjelett.",
   "saveTemplateNotConfigured": "Endepunkt for lagring av mal er ikke konfigurert.",
   "savedToTemplates": "{siteName} er lagret i maler!",
-  "unableToSaveTemplate": "Kan ikke lagre nettstedet som mal."
+  "unableToSaveTemplate": "Kan ikke lagre nettstedet som mal.",
+  "siteStatus": "Status for nettstedet",
+  "pageCheckFix": "{count} å rette",
+  "pageCheckReview": "{count} å gjennomgå",
+  "pageCheckClear": "Sidesjekk i orden",
+  "unpublishedChanges": "{count} upublisert",
+  "published": "Publisert",
+  "pageCheckNotRun": "Sidesjekk ikke kjørt",
+  "runPageCheck": "Kjør sidesjekk",
+  "archived": "Arkivert",
+  "restore": "Gjenopprett",
+  "siteRestored": "{siteName} er gjenopprettet",
+  "siteRestoreFailed": "Kan ikke gjenopprette {siteName}",
+  "siteDownloadFailed": "Kan ikke laste ned {siteName}"
 }

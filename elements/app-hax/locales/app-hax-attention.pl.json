@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Wymaga Twojej uwagi",
+  "needsAttentionLabel": "Wymaga Twojej uwagi: {summary}",
+  "pageCheck": "Kontrola strony",
+  "notPublished": "Jeszcze nieopublikowane",
+  "sitesToFix": "Witryny do poprawy: {count}",
+  "siteToFix": "1 witryna do poprawy",
+  "sitesToReview": "Do przejrzenia: {count}",
+  "sitesUnpublished": "Z nieopublikowanymi zmianami: {count}",
+  "allClear": "Wszystkie Twoje witryny są w porządku",
+  "nothingYet": "Nic nie wymaga Twojej uwagi",
+  "pageCheckFix": "Kontrola strony: do poprawy: {count}",
+  "pageCheckReview": "Kontrola strony: do przejrzenia: {count}",
+  "unpublishedChange": "1 nieopublikowana zmiana",
+  "unpublishedChanges": "Nieopublikowane zmiany: {count}"
+}

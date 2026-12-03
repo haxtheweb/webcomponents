@@ -7,5 +7,8 @@
   "toggleDarkMode": "Pārslēgt tumšo režīmu",
   "pageNavigation": "Lapas navigācija",
   "menu": "Izvēlne",
-  "close": "Aizvērt"
+  "close": "Aizvērt",
+  "footerNavigation": "Kājenes navigācija",
+  "primaryNavigation": "Galvenā navigācija",
+  "returnToTop": "Atgriezties augšā"
 }

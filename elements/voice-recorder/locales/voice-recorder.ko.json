@@ -1,0 +1,12 @@
+{
+  "starting": "마이크를 시작하는 중",
+  "record": "녹음",
+  "stop": "중지",
+  "recordAgain": "다시 녹음",
+  "preview": "미리 듣기",
+  "pausePreview": "일시 정지",
+  "save": "저장",
+  "recordingTime": "녹음 시간",
+  "recordingStarted": "녹음이 시작되었습니다",
+  "recordingStopped": "녹음이 중지되었습니다"
+}

@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Krev sígrønar kagar, áðrenn vevstaðurin verður innlisin.",
   "unableToLoadSiteDetails": "Kundi ikki innlesa smálutir um vevstaðin.",
   "noSiteDetails": "Eingir smálutir um vevstaðin eru tøkir.",
-  "save": "Goym"
+  "save": "Goym",
+  "changed": "broytt",
+  "off": "Sløkt",
+  "on": "Tendrað",
+  "titleRequired": "Skriva eitt heiti til heimasíðuna."
 }

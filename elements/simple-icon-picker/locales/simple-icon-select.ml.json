@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "ഒരു ഐക്കൺ തിരഞ്ഞെടുക്കുക",
+  "searchIcons": "ഐക്കണുകൾ തിരയുക",
+  "noIcon": "ഐക്കൺ ഇല്ല",
+  "noIconsFoundFor": "\"{search}\" എന്നതിന് ഐക്കണുകളൊന്നും കണ്ടെത്തിയില്ല",
+  "noIconsAvailable": "ഐക്കണുകളൊന്നും ലഭ്യമല്ല",
+  "showingIcons": "{total} ഐക്കണുകളിൽ {shown}"
+}

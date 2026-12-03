@@ -1,0 +1,20 @@
+{
+  "scope": "Cwmpas",
+  "wholeSite": "Y wefan gyfan",
+  "thisPageAndBelow": "Y dudalen hon ac islaw",
+  "rescan": "Sganio eto",
+  "exportCsv": "Allforio CSV",
+  "density": "Dwysedd rhesi",
+  "densityCompact": "Cryno",
+  "densityDefault": "Cyfforddus",
+  "densityRoomy": "Eang",
+  "scanning": "Yn sganio {done} o {total}…",
+  "loadingRules": "Yn llwytho rheolau…",
+  "scanned": "Wedi sganio {pages} tudalen yn eich porwr {when} · dydy'r canlyniadau ddim yn cael eu cadw",
+  "scannedOne": "Wedi sganio 1 dudalen yn eich porwr {when} · dydy'r canlyniadau ddim yn cael eu cadw",
+  "justNow": "newydd ddigwydd",
+  "minutesAgo": "{n} munud yn ôl",
+  "scanFailed": "Ni orffennodd y sgan.",
+  "tryAgain": "Rhoi cynnig arall arni",
+  "noScreen": "Dydy'r sgrin hon ddim ar gael eto."
+}

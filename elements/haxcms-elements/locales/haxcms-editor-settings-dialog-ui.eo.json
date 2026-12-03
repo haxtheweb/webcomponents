@@ -9,5 +9,6 @@
   "novice": "Komencanto",
   "expert": "Spertulo",
   "toolbarPreviewAlt": "Antaŭrigardo de redakta ilobreto por {audience}",
-  "savingEditorSettingsFailed": "Konservado de redaktilaj agordoj malsukcesis: {error}"
+  "savingEditorSettingsFailed": "Konservado de redaktilaj agordoj malsukcesis: {error}",
+  "changed": "ŝanĝita"
 }

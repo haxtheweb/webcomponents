@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "साइट सांगाडा डाउनलोड करता आला नाही.",
   "saveTemplateNotConfigured": "टेम्पलेट जतन एंडपॉइंट कॉन्फिगर केलेला नाही.",
   "savedToTemplates": "{siteName} टेम्पलेटमध्ये जतन केली!",
-  "unableToSaveTemplate": "साइट टेम्पलेट म्हणून जतन करता आली नाही."
+  "unableToSaveTemplate": "साइट टेम्पलेट म्हणून जतन करता आली नाही.",
+  "siteStatus": "साइटची स्थिती",
+  "pageCheckFix": "दुरुस्त करण्यासाठी {count}",
+  "pageCheckReview": "पुनरावलोकनासाठी {count}",
+  "pageCheckClear": "पृष्ठ तपासणी ठीक",
+  "unpublishedChanges": "{count} अप्रकाशित",
+  "published": "प्रकाशित",
+  "pageCheckNotRun": "पृष्ठ तपासणी चालवलेली नाही",
+  "runPageCheck": "पृष्ठ तपासणी चालवा",
+  "archived": "संग्रहित",
+  "restore": "पुनर्संचयित करा",
+  "siteRestored": "{siteName} पुनर्संचयित केली",
+  "siteRestoreFailed": "{siteName} पुनर्संचयित करता आली नाही",
+  "siteDownloadFailed": "{siteName} डाउनलोड करता आली नाही"
 }

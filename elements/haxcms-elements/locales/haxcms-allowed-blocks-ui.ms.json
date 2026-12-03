@@ -14,5 +14,13 @@
   "selectAllButton": "Pilih Semua",
   "deselectAllButton": "Nyahpilih Semua",
   "selectedOfAvailable": "{selected} dipilih / {total} tersedia",
-  "savingBlocksFailed": "Menyimpan blok gagal: {error}"
+  "savingBlocksFailed": "Menyimpan blok gagal: {error}",
+  "blockOff": "{title} dimatikan",
+  "blockOn": "{title} dihidupkan",
+  "blocksChanged": "{count} blok",
+  "changed": "berubah",
+  "closePreview": "Tutup pratonton",
+  "groupActions": "Blok {category}",
+  "groupCount": "{selected} daripada {total} dihidupkan",
+  "previewOf": "Pratonton {title}"
 }

@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "ອະນຸຍາດໃຫ້ລຶບໜ້າຈາກການດຳເນີນການໜ້າ, ການດຳເນີນການໂຄງຮ່າງ ແລະ ຂັ້ນຕອນຜູ້ດູແລທີ່ກ່ຽວຂ້ອງ.",
   "outlineDesignerFeatureLabel": "ຕົວອອກແບບໂຄງຮ່າງ",
   "outlineDesignerFeatureDescription": "ເປີດໃຊ້ເຄື່ອງມືໂຄງສ້າງເວັບໄຊ, ລວມທັງການດຳເນີນການໂຄງຮ່າງ ແລະ ການດຳເນີນການຜູ້ດູແລໂຄງສ້າງ.",
-  "styleGuideFeatureLabel": "ຄູ່ມືຮູບແບບ",
-  "styleGuideFeatureDescription": "ສະແດງການເຂົ້າເຖິງຄູ່ມືຮູບແບບໃນເຄື່ອງມືຜູ້ດູແລ ແລະ ທາງລັດຄົ້ນຫາຄຳສັ່ງ.",
   "insightsFeatureLabel": "ລາຍງານ",
   "insightsFeatureDescription": "ເປີດໃຊ້ລາຍງານໃນສ່ວນຜູ້ດູແລ ແລະ ການຄົ້ນຫາຄຳສັ່ງ ເພື່ອໃຫ້ມຸມມອງການວິເຄາະ ແລະ ຂໍ້ມູນເຊີງເລິກພ້ອມໃຊ້.",
   "siteManifestFeatureLabel": "ການຕັ້ງຄ່າເວັບໄຊ",
   "siteManifestFeatureDescription": "ຄວບຄຸມສ່ວນການຕັ້ງຄ່າເວັບໄຊສຳລັບລາຍລະອຽດ, ບລັອກ ແລະ ການຕັ້ງຄ່າຕົວແກ້ໄຂ.",
   "themeManifestFeatureLabel": "ການຕັ້ງຄ່າທີມ",
   "themeManifestFeatureDescription": "ເປີດໃຊ້ສ່ວນການຕັ້ງຄ່າຮູບລັກສະນະ/ທີມ ໃນການຈັດການເວັບໄຊ.",
+  "paletteFeatureLabel": "ປ່ຽນຊຸດສີ",
+  "paletteFeatureDescription": "ໃຫ້ເຈົ້າຂອງເວັບໄຊປ່ຽນຊຸດສີໄດ້. ປິດໄວ້ເພື່ອຮັກສາຊຸດສີທີ່ຊຸດກຳນົດ.",
   "authorManifestFeatureLabel": "ການຕັ້ງຄ່າຜູ້ຂຽນ",
   "authorManifestFeatureDescription": "ເປີດໃຊ້ການຕັ້ງຄ່າໂປຣໄຟລ໌ຜູ້ຂຽນ ແລະ ຂໍ້ມູນເມຕາຜູ້ຂຽນ ໃນການຈັດການເວັບໄຊ.",
   "seoManifestFeatureLabel": "ການຕັ້ງຄ່າ SEO",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "ຄົ້ນຫາສື່ອອນລາຍ",
   "onlineMediaFeatureDescription": "ເປີດໃຊ້ການເຊື່ອມຕໍ່ສື່ອອນລາຍ ແລະ ແຫຼ່ງຄົ້ນຫາສື່ທາງໄກ.",
   "communityFeatureLabel": "ການເຂົ້າເຖິງຊຸມຊົນ",
-  "communityFeatureDescription": "ເປີດໃຊ້ບໍລິບົດການຄົ້ນຫາຄຳສັ່ງທີ່ກ່ຽວກັບຊຸມຊົນ ແລະ ການດຳເນີນການທີ່ມຸ່ງເນັ້ນການເຂົ້າເຖິງ."
+  "communityFeatureDescription": "ເປີດໃຊ້ບໍລິບົດການຄົ້ນຫາຄຳສັ່ງທີ່ກ່ຽວກັບຊຸມຊົນ ແລະ ການດຳເນີນການທີ່ມຸ່ງເນັ້ນການເຂົ້າເຖິງ.",
+  "changed": "ປ່ຽນແປງແລ້ວ",
+  "featureOff": "{label} ປິດ",
+  "featureOn": "{label} ເປີດ",
+  "featuresOnCount": "ເປີດ {on} ຈາກ {total}"
 }

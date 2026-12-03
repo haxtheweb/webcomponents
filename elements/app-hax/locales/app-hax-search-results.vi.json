@@ -7,5 +7,6 @@
   "nextSites": "Các trang web tiếp theo",
   "viewNextSites": "Xem các trang web tiếp theo trong băng chuyền",
   "noResults": "Không có kết quả",
-  "noResultsCreateNewSite": "Không có kết quả, hãy tạo trang web mới!"
+  "noResultsCreateNewSite": "Không có kết quả, hãy tạo trang web mới!",
+  "noArchivedSites": "Không có trang web nào được lưu trữ"
 }

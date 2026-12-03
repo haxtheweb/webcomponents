@@ -7,5 +7,6 @@
   "nextSites": "Site-urile următoare",
   "viewNextSites": "Vezi site-urile următoare din carusel",
   "noResults": "Niciun rezultat",
-  "noResultsCreateNewSite": "Niciun rezultat. Creează un site nou!"
+  "noResultsCreateNewSite": "Niciun rezultat. Creează un site nou!",
+  "noArchivedSites": "Niciun site arhivat"
 }

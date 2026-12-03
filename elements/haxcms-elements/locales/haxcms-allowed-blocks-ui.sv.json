@@ -14,5 +14,13 @@
   "selectAllButton": "Markera alla",
   "deselectAllButton": "Avmarkera alla",
   "selectedOfAvailable": "{selected} valda / {total} tillgängliga",
-  "savingBlocksFailed": "Det gick inte att spara block: {error}"
+  "savingBlocksFailed": "Det gick inte att spara block: {error}",
+  "blockOff": "{title} av",
+  "blockOn": "{title} på",
+  "blocksChanged": "{count} block",
+  "changed": "ändrad",
+  "closePreview": "Stäng förhandsvisningen",
+  "groupActions": "Block i {category}",
+  "groupCount": "{selected} av {total} på",
+  "previewOf": "Förhandsgranska {title}"
 }

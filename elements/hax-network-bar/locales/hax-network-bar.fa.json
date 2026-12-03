@@ -23,6 +23,7 @@
   "x": "X",
   "demoLabel": "دربارهٔ این نمایش",
   "demoTag": "نمایشی",
+  "demoOptions": "گزینه‌های نمایشی",
   "demoNotice": "اینجا backend وجود ندارد، پس هیچ تغییری ذخیره نمی‌شود.",
   "demoNoticeShort": "چیزی ذخیره نمی‌شود.",
   "githubLink": "HAX در GitHub",

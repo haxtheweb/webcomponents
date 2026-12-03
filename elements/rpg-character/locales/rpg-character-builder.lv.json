@@ -148,15 +148,5 @@
   "hair6": "Zilganzaļi",
   "hair7": "Indigo",
   "hair8": "Brūni",
-  "hair9": "Blondi",
-  "look": "Izskats",
-  "style": "Stils",
-  "gear": "Aprīkojums",
-  "extras": "Papildus",
-  "body": "Ķermenis",
-  "faceItem": "Brilles",
-  "accessory": "Kakla aksesuārs",
-  "previous": "Iepriekšējais: {name}",
-  "next": "Nākamais: {name}",
-  "variant": "{current} no {total}"
+  "hair9": "Blondi"
 }

@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Gör det möjligt att radera sidor från sidåtgärder, strukturåtgärder och relaterade adminflöden.",
   "outlineDesignerFeatureLabel": "Strukturdesigner",
   "outlineDesignerFeatureDescription": "Aktiverar verktyg för webbplatsstruktur, inklusive strukturåtgärder och adminåtgärder för struktur.",
-  "styleGuideFeatureLabel": "Stilguide",
-  "styleGuideFeatureDescription": "Visar åtkomst till stilguiden i adminverktyg och genvägar i kommandosökningen.",
   "insightsFeatureLabel": "Rapporter",
   "insightsFeatureDescription": "Aktiverar rapporter i admin och kommandosökning så att analys- och insiktsvyer är tillgängliga.",
   "siteManifestFeatureLabel": "Webbplatsinställningar",
   "siteManifestFeatureDescription": "Styr avsnitten i webbplatsinställningarna för detaljer, block och redigerarkonfiguration.",
   "themeManifestFeatureLabel": "Temainställningar",
   "themeManifestFeatureDescription": "Aktiverar avsnittet för utseende/tema i webbplatsadministrationen.",
+  "paletteFeatureLabel": "Byt palett",
+  "paletteFeatureDescription": "Låter webbplatsägare byta färgpalett. Stäng av för att behålla paletten som kitet anger.",
   "authorManifestFeatureLabel": "Författarinställningar",
   "authorManifestFeatureDescription": "Aktiverar inställningar för författarprofil och författarmetadata i webbplatsadministrationen.",
   "seoManifestFeatureLabel": "SEO-inställningar",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Sök media online",
   "onlineMediaFeatureDescription": "Aktiverar onlinemediaintegrationer och källor för fjärrmediesökning.",
   "communityFeatureLabel": "Community-engagemang",
-  "communityFeatureDescription": "Aktiverar communityrelaterad kontext i kommandosökningen och engagemangsinriktade åtgärder."
+  "communityFeatureDescription": "Aktiverar communityrelaterad kontext i kommandosökningen och engagemangsinriktade åtgärder.",
+  "changed": "ändrad",
+  "featureOff": "{label} av",
+  "featureOn": "{label} på",
+  "featuresOnCount": "{on} av {total} på"
 }

@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "SEO ترتیباں لوڈ نئیں ہو سکیاں۔",
   "noSeoSettings": "کوئی SEO ترتیب دستیاب نئیں۔",
   "normalizeSlugs": "slugs اکسار کرو",
-  "save": "محفوظ کرو"
+  "save": "محفوظ کرو",
+  "changed": "بدلیا",
+  "hasChanges": "تبدیلیاں نیں",
+  "off": "بند",
+  "on": "چالو",
+  "seo": "SEO"
 }
