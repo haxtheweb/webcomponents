@@ -32,6 +32,32 @@ enter() {
   }
 }
 
+# Make the tag just pushed the repo's Latest GitHub Release. Tags alone are
+# not Releases: the backends' update check (workbench, system status) reads
+# api.github.com/repos/haxtheweb/<repo>/releases/latest, which only answers
+# with a published Release. Repos that need one say "githubRelease": true in
+# scripts/ubiquity-network.json (preflight checks gh is logged in first).
+# The body is left empty on purpose: each repo's own release workflow fills an
+# empty body (haxcms-nodejs from CHANGELOG.md, haxcms-php from generated
+# notes) and attaches its archives and SHA256SUMS. Created with your gh login,
+# so those release-published workflows fire. Safe to re-run: a Release that
+# already exists (e.g. haxcms-php's tag workflow got there first) is only
+# marked Latest. The tags are already out by now, so a failure warns with the
+# command to finish by hand rather than stopping the rest of the release.
+github_release() {
+  local repo="haxtheweb/$1"
+  local tag="v$version"
+  if gh release view "$tag" --repo "$repo" >/dev/null 2>&1; then
+    gh release edit "$tag" --repo "$repo" --draft=false --latest && return 0
+  else
+    gh release create "$tag" --repo "$repo" --verify-tag --latest \
+      --title "$version" --notes "" && return 0
+  fi
+  echo "WARNING: $repo: could not make $tag the Latest GitHub Release. Finish by hand:"
+  echo "  gh release create $tag --repo $repo --verify-tag --latest --title $version --notes ''"
+  echo "  (or, if it exists: gh release edit $tag --repo $repo --draft=false --latest)"
+}
+
 ## RESUME: UBIQUITY_RESUME=6 yarn run ubiquity-publish picks up at STEP 6
 # (haxcms-desktop onward) after a run stopped there, without rebuilding,
 # re-tagging or re-publishing what already went out.
@@ -307,6 +333,7 @@ git add -A
 git commit -m "ubiquity publish"
 ./node_modules/.bin/commit-and-tag-version --release-as $version
 git push --follow-tags origin master || { echo "ERROR: git push failed in $PWD; stopping"; exit 1; }
+github_release haxcms-php
 
 enter ~/haxtheweb/haxcms-nodejs/
 git pull --no-rebase --no-edit --autostash origin main || { echo "ERROR: git pull failed in $PWD; stopping"; exit 1; }
@@ -315,6 +342,7 @@ git commit -m "ubiquity publish"
 npm run build
 ./node_modules/.bin/commit-and-tag-version --release-as $version
 git push --follow-tags origin main || { echo "ERROR: git push failed in $PWD; stopping"; exit 1; }
+github_release haxcms-nodejs
 npm publish
 # haxcms-desktop, haxcms-browser and create (STEP 6) install this release from
 # npm. A fresh publish can take minutes to be served, and `npm update` would

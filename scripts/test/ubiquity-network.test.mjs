@@ -171,3 +171,96 @@ test("satellites stops at a missing checkout, before touching the rest", () => {
   assert.equal(r.status, 1);
   assert.match(r.out, /no checkout/);
 });
+
+const PUSH = fs.readFileSync(
+  path.join(WC, "scripts", "ubiquity-push.sh"),
+  "utf8",
+);
+
+test("every githubRelease repo gets github_release right after its tag push, and only those", () => {
+  const flagged = NETWORK.repos
+    .filter((e) => e.githubRelease)
+    .map((e) => e.repo);
+  assert.ok(flagged.includes("haxcms-nodejs"));
+  assert.ok(flagged.includes("haxcms-php"));
+  const called = [...PUSH.matchAll(/^github_release (\S+)$/gm)].map(
+    (m) => m[1],
+  );
+  assert.deepEqual([...called].sort(), [...flagged].sort());
+  flagged.forEach((repo) => {
+    const entry = NETWORK.repos.find((e) => e.repo === repo);
+    assert.notEqual(entry.tag, "none", `${repo} has no tag to release`);
+    // the call comes after that repo's tag is pushed, before the next repo
+    const start = PUSH.indexOf(`enter ~/haxtheweb/${repo}/`);
+    const call = PUSH.indexOf(`github_release ${repo}\n`);
+    const next = PUSH.indexOf("enter ~/haxtheweb/", start + 1);
+    assert.ok(start > -1 && call > start && call < next, repo);
+    const push = PUSH.lastIndexOf("git push --follow-tags", call);
+    assert.ok(push > start, `${repo}: github_release before its tag push`);
+  });
+});
+
+/** run ubiquity-push.sh's github_release against a fake gh */
+function runGithubRelease(ghScript) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ubiquity-gh-"));
+  const log = path.join(dir, "gh.log");
+  fs.mkdirSync(path.join(dir, "bin"));
+  fs.writeFileSync(
+    path.join(dir, "bin", "gh"),
+    `#!/bin/bash\necho "$*" >> "${log}"\n${ghScript}\n`,
+    { mode: 0o755 },
+  );
+  const fn = PUSH.match(/^github_release\(\) \{[\s\S]*?^\}$/m)[0];
+  const r = spawnSync(
+    "bash",
+    [
+      "-c",
+      `${fn}\nversion=26.12.0\ngithub_release haxcms-nodejs\necho "status $?"`,
+    ],
+    {
+      encoding: "utf8",
+      env: Object.assign({}, process.env, {
+        PATH: `${path.join(dir, "bin")}:${process.env.PATH}`,
+      }),
+    },
+  );
+  const calls = fs.existsSync(log)
+    ? fs.readFileSync(log, "utf8").trim().split("\n")
+    : [];
+  return { out: r.stdout, calls };
+}
+
+test("github_release creates a Latest Release when there is none", () => {
+  const { out, calls } = runGithubRelease(
+    '[ "$1 $2" = "release view" ] && exit 1; exit 0',
+  );
+  assert.equal(calls.length, 2);
+  assert.match(
+    calls[1],
+    /^release create v26\.12\.0 --repo haxtheweb\/haxcms-nodejs --verify-tag --latest --title 26\.12\.0 --notes/,
+  );
+  assert.match(out, /status 0/);
+  assert.doesNotMatch(out, /WARNING/);
+});
+
+test("github_release only marks an existing Release Latest", () => {
+  const { calls } = runGithubRelease("exit 0");
+  assert.equal(calls.length, 2);
+  assert.equal(
+    calls[1],
+    "release edit v26.12.0 --repo haxtheweb/haxcms-nodejs --draft=false --latest",
+  );
+});
+
+test("github_release warns with the command to finish, and lets the release go on", () => {
+  const { out } = runGithubRelease("exit 1");
+  assert.match(
+    out,
+    /WARNING: haxtheweb\/haxcms-nodejs: could not make v26\.12\.0 the Latest GitHub Release/,
+  );
+  assert.match(
+    out,
+    /gh release create v26\.12\.0 --repo haxtheweb\/haxcms-nodejs --verify-tag --latest/,
+  );
+  assert.match(out, /status 0/);
+});
