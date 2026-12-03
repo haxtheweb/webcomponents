@@ -1,0 +1,10 @@
+{
+  "close": "Close",
+  "info": "Info",
+  "success": "Done",
+  "warning": "Warning",
+  "danger": "Problem",
+  "working": "Working",
+  "incorrect": "Incorrect",
+  "assistant": "Future"
+}
