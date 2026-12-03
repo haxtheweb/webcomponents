@@ -444,7 +444,7 @@ const ERA = {
   // flips from white on dark to dark on white
   stripes: () => {
     const id = `ft-stripes-${++made}`;
-    return svg`<g class="ft-flip"><rect class="ft-plate" x="-2" y="-2" width="28" height="28" rx="3"></rect>${parts(
+    return svg`<g class="ft-flip" style="color:var(--ft-flip-ink, #ffffff)"><rect class="ft-plate" x="-2" y="-2" width="28" height="28" rx="3" style="fill:var(--ft-flip-plate, none)"></rect>${parts(
       {
         back: svg`<defs><clipPath id="${id}"><path d="${HELMET}"></path></clipPath></defs>`,
         stalk: "currentColor",
@@ -711,13 +711,6 @@ export const HaxFutureTravelerStyles = css`
   }
   svg.future-traveler[data-era="handheld"] {
     image-rendering: pixelated;
-  }
-  /* the home computer's mark: white on nothing, until it flips */
-  .ft-flip {
-    color: var(--ft-flip-ink, #ffffff);
-  }
-  .ft-flip .ft-plate {
-    fill: var(--ft-flip-plate, none);
   }
   /* lights coming on are a change of state, not motion */
   .ft-lit,
