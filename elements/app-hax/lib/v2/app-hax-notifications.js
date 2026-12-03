@@ -106,20 +106,32 @@ export function prepareEntries(feed, translations = null) {
   const items = (feed.items || [])
     .filter((e) => e && e.uuid && e.label && known.has(e.type))
     .map(over)
-    .map((e) =>
-      e.visual && e.visual.mode === "screenshot" && e.visual.file
-        ? {
-            ...e,
-            visual: {
-              ...e.visual,
-              src: new URL(
-                `../whats-new/visuals/${encodeURIComponent(e.visual.file)}`,
-                import.meta.url,
-              ).href,
-            },
-          }
-        : e,
-    );
+    .map((e) => {
+      const v = e.visual;
+      if (!v || v.mode !== "screenshot") {
+        return e;
+      }
+      // a backend or runtime's own picture (checked there and here), else
+      // one of app-hax's captured screenshots by file name
+      const src = safeHref(v.src);
+      if (src) {
+        return { ...e, visual: { ...v, src } };
+      }
+      if (v.file && /^[a-z0-9][a-z0-9-]*\.(webp|png|jpg|svg)$/.test(v.file)) {
+        return {
+          ...e,
+          visual: {
+            ...v,
+            src: new URL(`../whats-new/visuals/${v.file}`, import.meta.url)
+              .href,
+          },
+        };
+      }
+      // nothing safe to show: the entry, without its picture
+      const rest = { ...e };
+      delete rest.visual;
+      return rest;
+    });
   return { types, items };
 }
 

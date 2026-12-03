@@ -66,6 +66,8 @@ export function readSource(dir = SOURCE_DIR) {
     releases: fs.existsSync(path.join(dir, "releases.json"))
       ? read("releases.json")
       : [],
+    // screenshots other layers name by file (a backend's own tips)
+    shots: fs.existsSync(path.join(dir, "shots.json")) ? read("shots.json") : [],
     items: read("announcements.json"),
     locales,
   };
@@ -157,6 +159,15 @@ export function validate(src, opts = {}) {
     } else if (/^new\b/i.test(e.label)) {
       out.push(`${at}: label should not start with "New"`);
     }
+    // a tip shows the thing in use, so people can connect it to what they
+    // can do
+    if (
+      e.kind === "tip" &&
+      e.status === "ready" &&
+      !(e.visual && e.visual.mode === "screenshot")
+    ) {
+      out.push(`${at}: a tip needs a screenshot of it in use`);
+    }
     if (!e.description) {
       out.push(`${at}: description is required`);
     } else if (e.description.length > MAX_DESCRIPTION) {
@@ -186,6 +197,21 @@ export function validate(src, opts = {}) {
         out.push(`${at}: links[${j}] needs a title and an https url`);
       }
     });
+  });
+  const shotFiles = new Set();
+  (src.shots || []).forEach((shot, i) => {
+    const at = `shots[${i}]${shot && shot.file ? ` (${shot.file})` : ""}`;
+    if (!FILE.test((shot && shot.file) || "")) {
+      out.push(`${at}: file must be a kebab-case image file name`);
+    } else if (shotFiles.has(shot.file)) {
+      out.push(`${at}: duplicate file`);
+    } else if (!visualExists(shot.file)) {
+      out.push(`${at}: lib/whats-new/visuals/${shot.file} is missing (run capture)`);
+    }
+    shotFiles.add(shot && shot.file);
+    if (!shot || !shot.capture || !shot.capture.path) {
+      out.push(`${at}: needs a capture recipe`);
+    }
   });
   for (const [lang, entries] of Object.entries(src.locales || {})) {
     for (const id of Object.keys(entries || {})) {
@@ -343,7 +369,10 @@ export function check(dir = SOURCE_DIR, outDir = OUT_DIR) {
  * Screenshot each ready entry that has a capture recipe, against a running
  * demo server, into lib/whats-new/visuals/<file> (webp, 1280 wide).
  * Recipe: { path, viewport?: [w, h], colorScheme?, steps?: [{ waitFor },
- * { click }, { eval }, { pause }] }. Selectors pierce shadow roots.
+ * { click }, { type }, { press }, { mouse: [x, y] }, { eval },
+ * { script: "<file in whats-new/capture>" }, { pause }] }. Selectors
+ * pierce shadow roots. shots.json lists screenshots other layers name by
+ * file (a backend's own tips), each with a recipe.
  */
 async function cmdCapture(args) {
   const at = args.indexOf("--base");
@@ -352,17 +381,26 @@ async function cmdCapture(args) {
   const { chromium } = await import("playwright");
   const sharp = (await import("sharp")).default;
   const src = readSource();
-  const todo = src.items.filter(
-    (e) =>
-      e.visual &&
-      e.visual.capture &&
-      (!only.length || only.includes(e.slug)),
-  );
+  // entries' own screenshots, and the ones other layers name by file
+  const todo = [
+    ...src.items
+      .filter((e) => e.visual && e.visual.capture)
+      .map((e) => ({
+        name: e.slug,
+        file: e.visual.file,
+        capture: e.visual.capture,
+      })),
+    ...(src.shots || []).map((shot) => ({
+      name: shot.file.replace(/\.[a-z]+$/, ""),
+      file: shot.file,
+      capture: shot.capture,
+    })),
+  ].filter((t) => !only.length || only.includes(t.name));
   const browser = await chromium.launch();
   const problems = [];
   try {
     for (const e of todo) {
-      const c = e.visual.capture;
+      const c = e.capture;
       const [w, h] = c.viewport || [1280, 800];
       const page = await browser.newPage({
         viewport: { width: w, height: h },
@@ -382,21 +420,32 @@ async function cmdCapture(args) {
             await page.click(s.click);
           } else if (s.eval) {
             await page.evaluate(s.eval);
+          } else if (s.script) {
+            // a helper in whats-new/capture/, run in the page
+            const file = path.join(SOURCE_DIR, "capture", path.basename(s.script));
+            await page.evaluate(fs.readFileSync(file, "utf8"));
+          } else if (s.type) {
+            await page.keyboard.type(String(s.type), { delay: 20 });
+          } else if (s.press) {
+            await page.keyboard.press(String(s.press));
+          } else if (s.mouse) {
+            // park the pointer (hide hover tooltips)
+            await page.mouse.move(Number(s.mouse[0]) || 0, Number(s.mouse[1]) || 0);
           } else if (s.pause) {
             // a recipe step, not a test: lets an entrance animation settle
             await page.waitForTimeout(Number(s.pause));
           }
         }
         const png = await page.screenshot();
-        const out = path.join(OUT_DIR, "visuals", e.visual.file);
+        const out = path.join(OUT_DIR, "visuals", e.file);
         fs.mkdirSync(path.dirname(out), { recursive: true });
         await sharp(png)
           .resize({ width: 1280, withoutEnlargement: true })
           .webp({ quality: 80 })
           .toFile(out);
-        console.log(`whats-new: captured ${e.slug} -> ${e.visual.file}`);
+        console.log(`whats-new: captured ${e.name} -> ${e.file}`);
       } catch (err) {
-        problems.push(`${e.slug}: capture failed: ${err.message}`);
+        problems.push(`${e.name}: capture failed: ${err.message}`);
       } finally {
         await page.close();
       }

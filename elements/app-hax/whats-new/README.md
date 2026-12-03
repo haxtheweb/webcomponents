@@ -7,6 +7,8 @@ whats-new/                      source (not shipped)
   types.json                    the six types: icon, DDD color, text color
   releases.json                 each release version and its uuid
   announcements.json            the entries: release updates and tips
+  shots.json                    screenshots other layers name by file (a backend's own tips)
+  capture/<name>.js             helpers a capture recipe runs in the page (sample data)
   locales/<lang>.json           translations: { "<uuid>": { label, description, alt } }
   whats-new.mjs                 validate | build | check | capture
 lib/whats-new/                  output (in every build; both backends read it from theirs)
@@ -36,7 +38,7 @@ lib/whats-new/                  output (in every build; both backends read it fr
    | `status` | `draft` until approved, then `ready`. Only `ready` entries are built |
    | `label` | short title, no "New" prefix, 80 characters at most |
    | `description` | one or two sentences, 240 characters at most |
-   | `visual` | optional, see below. With none, the dialog shows the type's mark |
+   | `visual` | optional for updates, required for a `ready` tip (see below). With none, the dialog shows the type's mark |
    | `links` | optional `[{ title, url }]` to tutorials or docs people can read (https) |
    | `notes` | optional, for reviewers (PRs, issues); never shipped |
 
@@ -59,7 +61,7 @@ lib/whats-new/                  output (in every build; both backends read it fr
    }
    ```
 
-   Steps are `waitFor` (a selector, attached), `click`, `eval` (script in the page) and `pause` (milliseconds, for an animation to settle). Selectors reach into shadow roots. `viewport` (default `[1280, 800]`) and `colorScheme` (default `light`) are optional. An `element` visual (`{ "mode": "element", "tag": "sheet-music" }`) is accepted for new blocks; the dialog shows the type's mark until it can render the block's demo live.
+   Steps are `waitFor` (a selector, attached), `click`, `eval` (script in the page), `script` (a file in `capture/`, run in the page, for sample data a demo doesn't have), `type` (`{ "type": "text", "into": selector }`), `press` (a key), `mouse` (`[x, y]`, to show a hover) and `pause` (milliseconds, for an animation to settle). Selectors reach into shadow roots. `viewport` (default `[1280, 800]`) and `colorScheme` (default `light`) are optional. An `element` visual (`{ "mode": "element", "tag": "sheet-music" }`) is accepted for new blocks; the dialog shows the type's mark until it can render the block's demo live.
 
 3. Run from `elements/app-hax`, with a demo server running at the repo root:
 
@@ -73,6 +75,25 @@ lib/whats-new/                  output (in every build; both backends read it fr
 4. Commit the source, `lib/whats-new/` and the picture in one PR.
 
 `yarn lint:rules` (CI's rule-checks) runs `whats-new`: it fails on an invalid entry, a `ready` screenshot that was never captured, or a `lib/whats-new/` that doesn't match the source.
+
+## Tips show the real thing
+
+A tip points at a real part of the UI and shows it in use: the validator fails a `ready` tip without a screenshot. Use the words the UI uses ("Page history", "Search and commands"), so people can find what the picture shows.
+
+## Layers: core, platform, install, plugins
+
+What ships here is the core layer. Each backend merges more on top, by uuid, so a later layer replaces an entry (or type) with the same uuid and adds new ones:
+
+| Layer | Where | For |
+|---|---|---|
+| core | this build's `lib/whats-new/` | what every HAX has |
+| platform | the backend's `coreConfig/entities/notifications/*.json` (haxcms-nodejs `src/coreConfig/…`, haxcms-php `system/coreConfig/…`) | what that backend has; the git-backed Page history tip lives in both |
+| install | the site's `_config/entities/notifications/*.json` | one install's own tips or announcements |
+| plugins | `registerNotificationAlter(id, fn)` (Node) / `Notifications::registerAlter($id, $fn)` (PHP) | pruning or adding in code, for a runtime that lacks a feature |
+
+Each layer file is `{ "types"?, "releases"?, "tips"? }`, with entries in the format above, split into as many key-named files as is easy to keep (`tips.json`, `logging.json`). Everything listed is shown; a platform that lacks a feature takes the entry out in its alter (haxcms-browser has no git, so its small plugin drops the Page history tip and adds one about saving sites to a folder).
+
+Pictures: core entries name a `file` in `lib/whats-new/visuals/`. A platform or install entry can name one too (capture it here through `shots.json`), or carry its own same-origin or https `visual.src`. The backend and the bell both check `src`, and an entry with no safe picture is shown without one.
 
 ## Before a release
 

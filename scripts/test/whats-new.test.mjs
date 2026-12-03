@@ -164,11 +164,14 @@ test("translations ship only for served entries", () => {
   const src = {
     types: [TYPE],
     releases: RELEASES,
-    items: [entry(), entry({
-      uuid: "9c250f30-dc39-4127-ba2b-52ee8f3ac431",
-      slug: "draft",
-      status: "draft",
-    })],
+    items: [
+      entry(),
+      entry({
+        uuid: "9c250f30-dc39-4127-ba2b-52ee8f3ac431",
+        slug: "draft",
+        status: "draft",
+      }),
+    ],
     locales: {
       es: {
         "8d80b1ee-82b8-4a37-9912-e0c430195761": { label: "Tu banco" },
@@ -186,4 +189,39 @@ test("the committed source reads", () => {
   assert.equal(src.types.length, 6);
   assert.ok(src.items.length > 0);
   assert.ok(src.releases.length > 0);
+});
+
+test("a ready tip needs a screenshot of it in use", () => {
+  const tip = (over) =>
+    entry({
+      uuid: "df67c908-db56-48b4-a7f9-1246cf3c485e",
+      slug: "a-tip",
+      kind: "tip",
+      version: undefined,
+      ...over,
+    });
+  const bare = validate({ types: [TYPE], items: [tip()] });
+  assert.ok(bare.some((p) => p.includes("needs a screenshot")));
+  // a draft can wait for its picture
+  const draft = validate({ types: [TYPE], items: [tip({ status: "draft" })] });
+  assert.ok(!draft.some((p) => p.includes("needs a screenshot")));
+});
+
+test("shots other layers name are captured files with a recipe", () => {
+  const problems = validate(
+    {
+      types: [TYPE],
+      items: [],
+      shots: [
+        { file: "Not-Kebab.webp", capture: { path: "/x" } },
+        { file: "never-captured.webp" },
+      ],
+    },
+    { visualExists: (file) => file !== "never-captured.webp" },
+  );
+  assert.ok(problems.some((p) => p.includes("kebab-case image file name")));
+  assert.ok(
+    problems.some((p) => p.includes("visuals/never-captured.webp is missing")),
+  );
+  assert.ok(problems.some((p) => p.includes("needs a capture recipe")));
 });

@@ -216,6 +216,27 @@ describe("notifications data (haxtheweb/issues#3172)", () => {
     expect(items.map((e) => e.uuid)).to.deep.equal(["a"]);
     expect(items[0].visual.src).to.contain("/lib/whats-new/visuals/a.webp");
   });
+
+  it("keeps a platform's own screenshot and drops unsafe pictures", () => {
+    const shot = (visual) => ({
+      uuid: visual.alt,
+      type: "f",
+      label: visual.alt,
+      visual: { mode: "screenshot", ...visual },
+    });
+    const { items } = notify.prepareEntries({
+      types: [{ uuid: "f", label: "Feature" }],
+      items: [
+        shot({ alt: "own", src: "/assets/tips/folders.webp", file: "x.webp" }),
+        shot({ alt: "script", src: "javascript:alert(1)" }),
+        shot({ alt: "climb", file: "../secret.webp" }),
+      ],
+    });
+    expect(items[0].visual.src).to.equal("/assets/tips/folders.webp");
+    // nothing safe to show: the entry stays, without its picture
+    expect(items[1].visual).to.equal(undefined);
+    expect(items[2].visual).to.equal(undefined);
+  });
 });
 
 describe("app-hax-attention (haxtheweb/issues#3172)", () => {

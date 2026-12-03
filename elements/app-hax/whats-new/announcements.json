@@ -112,6 +112,31 @@
     "status": "ready",
     "label": "Just say \"Ok Future\"",
     "description": "Got a mic? Say \"Ok Future\" and tell Search and commands what you want: a Kit, a site or a setting.",
+    "visual": {
+      "mode": "screenshot",
+      "file": "ok-future.webp",
+      "alt": "Search and commands open, with the microphone button in the search field",
+      "capture": {
+        "path": "/elements/app-hax/demo/index.html?demo-login=auto",
+        "steps": [
+          {
+            "waitFor": "app-hax-getting-started[open]"
+          },
+          {
+            "eval": "document.querySelector('app-hax').shadowRoot.querySelector('app-hax-getting-started').closeTour('')"
+          },
+          {
+            "pause": 800
+          },
+          {
+            "click": "super-daemon-search#merlinsearch"
+          },
+          {
+            "pause": 700
+          }
+        ]
+      }
+    },
     "links": []
   },
   {
@@ -122,6 +147,28 @@
     "status": "ready",
     "label": "Drop a file to start a site",
     "description": "Drop a Word doc, PDF, slides, a spreadsheet or Markdown anywhere on your workbench and HAX turns it into a site.",
+    "visual": {
+      "mode": "screenshot",
+      "file": "drop-a-file.webp",
+      "alt": "The workbench, with Search or drop a file across the top bar",
+      "capture": {
+        "path": "/elements/app-hax/demo/index.html?demo-login=auto",
+        "steps": [
+          {
+            "waitFor": "app-hax-getting-started[open]"
+          },
+          {
+            "eval": "document.querySelector('app-hax').shadowRoot.querySelector('app-hax-getting-started').closeTour('')"
+          },
+          {
+            "pause": 800
+          },
+          {
+            "mouse": [640, 780]
+          }
+        ]
+      }
+    },
     "links": []
   },
   {
@@ -132,6 +179,11 @@
     "status": "ready",
     "label": "Archived isn't gone",
     "description": "Switch Continue building to Archived to bring a site back, or download it without restoring it.",
+    "visual": {
+      "mode": "screenshot",
+      "file": "archived-sites.webp",
+      "alt": "The workbench's Continue building row switched to Archived, listing archived sites"
+    },
     "links": []
   },
   {
@@ -142,6 +194,34 @@
     "status": "ready",
     "label": "Check a page before you share it",
     "description": "Page check lists what to fix and what to review on a page, and your workbench shows which sites still need it.",
+    "visual": {
+      "mode": "screenshot",
+      "file": "page-check-statuses.webp",
+      "alt": "Site cards under Continue building, each showing its page check status",
+      "capture": {
+        "path": "/elements/app-hax/demo/index.html?demo-login=auto",
+        "steps": [
+          {
+            "waitFor": "app-hax-getting-started[open]"
+          },
+          {
+            "eval": "document.querySelector('app-hax').shadowRoot.querySelector('app-hax-getting-started').closeTour('')"
+          },
+          {
+            "pause": 800
+          },
+          {
+            "eval": "document.querySelector('app-hax').shadowRoot.querySelector('app-hax-use-case-filter').scrollIntoView({block:'start'})"
+          },
+          {
+            "pause": 600
+          },
+          {
+            "mouse": [640, 10]
+          }
+        ]
+      }
+    },
     "links": []
   },
   {
@@ -152,6 +232,11 @@
     "status": "ready",
     "label": "Pick up where you left off",
     "description": "Continue building on your workbench keeps the sites you worked on last within reach.",
+    "visual": {
+      "mode": "screenshot",
+      "file": "my-workbench.webp",
+      "alt": "My Workbench with the Kits row, the Continue building row of site cards and the bell in the top bar"
+    },
     "links": []
   },
   {
@@ -162,6 +247,37 @@
     "status": "ready",
     "label": "Spot a problem? Flag it",
     "description": "Choose Contribute with the goggles in Search and commands, then point at the part of the page you mean. Your report includes a screenshot.",
+    "visual": {
+      "mode": "screenshot",
+      "file": "goggles-search.webp",
+      "alt": "Search and commands showing Contribute with the goggles and what it does",
+      "capture": {
+        "path": "/elements/app-hax/demo/index.html?demo-login=auto",
+        "steps": [
+          {
+            "waitFor": "app-hax-getting-started[open]"
+          },
+          {
+            "eval": "document.querySelector('app-hax').shadowRoot.querySelector('app-hax-getting-started').closeTour('')"
+          },
+          {
+            "pause": 800
+          },
+          {
+            "click": "super-daemon-search#merlinsearch"
+          },
+          {
+            "pause": 700
+          },
+          {
+            "type": "goggles"
+          },
+          {
+            "pause": 900
+          }
+        ]
+      }
+    },
     "links": []
   },
   {
@@ -172,6 +288,37 @@
     "status": "ready",
     "label": "Take the tour again",
     "description": "The getting started tour is always in Search and commands, if you want a refresher.",
+    "visual": {
+      "mode": "screenshot",
+      "file": "tour-search.webp",
+      "alt": "Search and commands showing the Getting started tour",
+      "capture": {
+        "path": "/elements/app-hax/demo/index.html?demo-login=auto",
+        "steps": [
+          {
+            "waitFor": "app-hax-getting-started[open]"
+          },
+          {
+            "eval": "document.querySelector('app-hax').shadowRoot.querySelector('app-hax-getting-started').closeTour('')"
+          },
+          {
+            "pause": 800
+          },
+          {
+            "click": "super-daemon-search#merlinsearch"
+          },
+          {
+            "pause": 700
+          },
+          {
+            "type": "tour"
+          },
+          {
+            "pause": 900
+          }
+        ]
+      }
+    },
     "links": []
   },
   {
@@ -182,6 +329,37 @@
     "status": "ready",
     "label": "Catch up on what's new",
     "description": "Dismissed the welcome? What's new in Search and commands still opens this release's changes.",
+    "visual": {
+      "mode": "screenshot",
+      "file": "whats-new-search.webp",
+      "alt": "Search and commands showing What's new",
+      "capture": {
+        "path": "/elements/app-hax/demo/index.html?demo-login=auto",
+        "steps": [
+          {
+            "waitFor": "app-hax-getting-started[open]"
+          },
+          {
+            "eval": "document.querySelector('app-hax').shadowRoot.querySelector('app-hax-getting-started').closeTour('')"
+          },
+          {
+            "pause": 800
+          },
+          {
+            "click": "super-daemon-search#merlinsearch"
+          },
+          {
+            "pause": 700
+          },
+          {
+            "type": "what's new"
+          },
+          {
+            "pause": 900
+          }
+        ]
+      }
+    },
     "links": []
   },
   {
@@ -192,6 +370,34 @@
     "status": "ready",
     "label": "Hide what can wait",
     "description": "Already working on a site's page check? Dismiss it from the bell and it stays out of the way for a week.",
+    "visual": {
+      "mode": "screenshot",
+      "file": "bell-dismiss.webp",
+      "alt": "The bell's menu, each notification with a button to hide it",
+      "capture": {
+        "path": "/elements/app-hax/demo/index.html?demo-login=auto",
+        "steps": [
+          {
+            "waitFor": "app-hax-getting-started[open]"
+          },
+          {
+            "eval": "document.querySelector('app-hax').shadowRoot.querySelector('app-hax-getting-started').closeTour('')"
+          },
+          {
+            "pause": 800
+          },
+          {
+            "click": "#attentionbutton"
+          },
+          {
+            "pause": 600
+          },
+          {
+            "mouse": [300, 600]
+          }
+        ]
+      }
+    },
     "links": []
   },
   {
@@ -202,6 +408,40 @@
     "status": "ready",
     "label": "Swipe to hide on your phone",
     "description": "On a touch screen, swipe a notification sideways to hide it. The button next to it does the same.",
+    "visual": {
+      "mode": "screenshot",
+      "file": "bell-swipe.webp",
+      "alt": "A notification sliding sideways out of the bell's menu",
+      "capture": {
+        "path": "/elements/app-hax/demo/index.html?demo-login=auto",
+        "steps": [
+          {
+            "waitFor": "app-hax-getting-started[open]"
+          },
+          {
+            "eval": "document.querySelector('app-hax').shadowRoot.querySelector('app-hax-getting-started').closeTour('')"
+          },
+          {
+            "pause": 800
+          },
+          {
+            "click": "#attentionbutton"
+          },
+          {
+            "pause": 600
+          },
+          {
+            "mouse": [300, 600]
+          },
+          {
+            "eval": "(() => { const a = document.querySelector('app-hax').shadowRoot.querySelector('app-hax-attention'); const v = a.visible[0]; a._swipe = { id: v.id, x: 0, y: 0, dx: 140, width: 360, active: true }; })()"
+          },
+          {
+            "pause": 300
+          }
+        ]
+      }
+    },
     "links": []
   }
 ]
