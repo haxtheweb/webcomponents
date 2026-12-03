@@ -44,6 +44,18 @@
         margin: var(--ddd-spacing-0);
         padding: var(--ddd-spacing-6, 24px);
         font-family: var(--ddd-font-primary, sans-serif);
+        color-scheme: light dark;
+        background-color: light-dark(
+          var(--ddd-theme-default-white),
+          var(--ddd-theme-default-coalyGray)
+        );
+      }
+      a {
+        color: light-dark(
+          var(--ddd-theme-default-link),
+          var(--ddd-theme-default-linkLight)
+        );
+        font-weight: var(--ddd-font-weight-bold);
       }
       main {
         max-width: 960px;
