@@ -11,7 +11,11 @@ import {
 } from "@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js";
 import { HaxUiAdminSimpleFields } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
 import "@haxtheweb/simple-fields/lib/simple-fields-field.js";
-import { futureTraveler } from "@haxtheweb/hax-network-bar/lib/hax-future-traveler.js";
+import {
+  futureTraveler,
+  HAX_TRAVELER_ERAS,
+} from "@haxtheweb/hax-network-bar/lib/hax-future-traveler.js";
+import { applyEraFeel, eraFeel, speakFor } from "./haxcms-goggles-eras.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/rpg-character/rpg-character.js";
@@ -337,6 +341,24 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
       followingSay:
         "Following {name}: everything they made is outlined. Click any piece to see who else made it.",
       putOnSay: "You are seeing what the Future Traveler sees. {lens}",
+      timePeriod: "Time period",
+      timePeriodNext: "Time period: {era}. Travel to the next one",
+      timePeriodSay:
+        "Traveled to {era}. The goggles and the system's sounds are from that time now.",
+      eraNow: "Today",
+      eraSteam: "1880s",
+      eraNouveau: "1900s",
+      eraDeco: "1920s",
+      eraWartime: "1940s",
+      eraTomorrow: "1960s",
+      eraRainbow: "1970s",
+      eraStripes: "1980s",
+      eraNeon: "80s neon",
+      eraHandheld: "Handheld",
+      eraWeb: "1990s",
+      eraPolygon: "32-bit",
+      eraFlash: "2000s",
+      eraTerminal: "Terminal",
       takeOffSay: "Goggles off.",
       holdingSay: "Holding still on {tag}. Press Escape to let go.",
       seeItAlone: "See it alone",
@@ -543,6 +565,8 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
     this._reflow = this._reflow.bind(this);
     this._sync = this._sync.bind(this);
     this._caught = this._caught.bind(this);
+    this._eraMoved = this._eraMoved.bind(this);
+    this._eraStored = this._eraStored.bind(this);
     this._errors = [];
     this._docs = {};
   }
@@ -558,6 +582,7 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
     this._holdLang(false);
     this._watch(false);
     this._markAway(false);
+    speakFor("now");
     super.disconnectedCallback();
   }
   /** the page listeners exist only while the goggles are worn */
@@ -577,6 +602,9 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
     // errors while the goggles are on ride along in a report
     w[method]("error", this._caught);
     w[method]("unhandledrejection", this._caught);
+    // the time period can change while they are on (the pod, or the mark)
+    w[method]("hax-future-traveler-era-changed", this._eraMoved);
+    w[method]("storage", this._eraStored);
     clearInterval(this._timer);
     if (on) {
       this._timer = setInterval(this._reflow, 700);
@@ -669,16 +697,78 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
     walk(globalThis.document, 0);
     return best;
   }
+  /** the era kept by the Future Traveler's mark (hax-future-traveler-mark) */
+  _storedEra() {
+    try {
+      return (
+        globalThis.localStorage.getItem("hax-future-traveler-era") || "now"
+      );
+    } catch {
+      return "now";
+    }
+  }
+  /*
+   * Working in a time period should feel like it: the era tints the goggles
+   * (band, glass, lens and the pod's buttons) and, while they are on, the
+   * system's sounds (button push, save, cancel) are played that era's way.
+   */
+  _setEra(era) {
+    this._era = HAX_TRAVELER_ERAS.find((e) => e.id === era) ? era : "now";
+    applyEraFeel(this, this._era);
+    speakFor(this._era);
+    this.requestUpdate();
+  }
+  /** another era picked while they are on: from the pod or the mark */
+  _eraMoved(e) {
+    const era = (e.detail && e.detail.era) || this._storedEra();
+    if (era === this._era || this.phase === "takeoff") {
+      return;
+    }
+    this._setEra(era);
+    this._status = this.t.timePeriodSay.replace("{era}", this._eraName());
+    // hear where you landed
+    store.playSound("click");
+  }
+  _eraStored(e) {
+    if (e.key === "hax-future-traveler-era") {
+      this._eraMoved({ detail: { era: e.newValue || "now" } });
+    }
+  }
+  _eraName(era = this._era) {
+    return this.t[eraFeel(era).short] || era;
+  }
+  /**
+   * Travel to the next era: the mark does it when it is on screen (so he
+   * glitches into it), otherwise the era is kept and announced the same way.
+   */
+  _nextEra() {
+    const mark = this._findMark();
+    if (mark && typeof mark.remix === "function") {
+      mark.remix();
+      return;
+    }
+    const ids = HAX_TRAVELER_ERAS.map((e) => e.id);
+    const era = ids[(ids.indexOf(this._era) + 1) % ids.length];
+    try {
+      if (era === "now") {
+        globalThis.localStorage.removeItem("hax-future-traveler-era");
+      } else {
+        globalThis.localStorage.setItem("hax-future-traveler-era", era);
+      }
+    } catch {
+      // storage can be off: the era still changes for as long as they are on
+    }
+    globalThis.dispatchEvent(
+      new CustomEvent("hax-future-traveler-era-changed", {
+        detail: { era: era, source: this },
+      }),
+    );
+  }
   _travelerFrom() {
     const mark = this._findMark();
     let era = mark && mark.era ? mark.era : "";
     if (!era) {
-      try {
-        era =
-          globalThis.localStorage.getItem("hax-future-traveler-era") || "now";
-      } catch {
-        era = "now";
-      }
+      era = this._storedEra();
     }
     this._era = era;
     // where his goggles sit on the icon, as a share of its height
@@ -724,6 +814,8 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
       this._travelerFrom();
       this._markAway(true);
     }
+    // the era he was left in tints the goggles and voices the system
+    this._setEra(still ? this._storedEra() : this._era);
     this.on = true;
     this._watch(true);
     this.phase = still ? "" : "puton";
@@ -759,6 +851,8 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
       this._markAway(true);
     }
     this._watch(false);
+    // sounds go back to today's as soon as they come off
+    speakFor("now");
     this.pinned = false;
     this._target = null;
     this._box = null;
@@ -809,7 +903,12 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
     const path = e.composedPath ? e.composedPath() : [];
     for (let i = 0; i < path.length; i++) {
       const n = path[i];
-      if (n === this || n.id === "gogglesbutton") {
+      // the Future Traveler in the corner still time-travels when clicked
+      if (
+        n === this ||
+        n.id === "gogglesbutton" ||
+        n.localName === "hax-future-traveler-mark"
+      ) {
         return true;
       }
     }
@@ -3604,6 +3703,16 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
         <span class="pod-split" aria-hidden="true"></span>
         <button
           type="button"
+          class="lens era"
+          aria-label="${this.t.timePeriodNext.replace("{era}", this._eraName())}"
+          title="${this.t.timePeriod}"
+          @click="${this._nextEra}"
+        >
+          <simple-icon-lite icon="icons:history"></simple-icon-lite
+          ><span>${this._eraName()}</span>
+        </button>
+        <button
+          type="button"
           class="lens"
           @click="${() => GogglesState.set({ lensOn: !this.lensOn })}"
         >
@@ -3691,6 +3800,9 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
           /* the mascot's own goggle colors (hax:future-traveler): band and lit lens */
           --haxcms-goggles-band: #1d5e3c;
           --haxcms-goggles-lens: #2fd3e0;
+          /* the pod's buttons; the era being worked in tints all four (haxcms-goggles-eras.js) */
+          --haxcms-goggles-button: var(--ddd-theme-default-coalyGray, #262626);
+          --haxcms-goggles-button-ink: var(--ddd-theme-default-white, #fff);
           --haxcms-goggles-rim: var(--ddd-spacing-2, 8px);
           position: fixed;
           inset: 0;
@@ -4526,19 +4638,28 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
           flex-direction: column;
           gap: 0;
           padding: var(--ddd-spacing-1, 4px) var(--ddd-spacing-2, 8px);
-          background: var(--ddd-theme-default-coalyGray, #262626);
-          color: var(--ddd-theme-default-white, #fff);
-          border: 1px solid var(--ddd-theme-default-white, #fff);
+          background: var(--haxcms-goggles-button);
+          color: var(--haxcms-goggles-button-ink);
+          border: 1px solid var(--haxcms-goggles-button-ink);
           font-size: var(--hax-ui-admin-font-size-xs, 12px);
           white-space: nowrap;
+          transition:
+            background-color 300ms,
+            color 300ms,
+            border-color 300ms;
         }
         .pod .lens:hover {
-          background: var(--ddd-theme-default-black, #000);
+          background: color-mix(
+            in srgb,
+            var(--haxcms-goggles-button) 70%,
+            var(--ddd-theme-default-black, #000)
+          );
         }
+        /* pressed: the button's colors swap, so it reads in every era */
         .pod .lens[aria-pressed="true"] {
-          background: var(--ddd-theme-default-white, #fff);
-          color: var(--ddd-theme-default-black, #000);
-          border-color: var(--ddd-theme-default-black, #000);
+          background: var(--haxcms-goggles-button-ink);
+          color: var(--haxcms-goggles-button);
+          border-color: var(--haxcms-goggles-button);
           font-weight: var(--ddd-font-weight-bold, 700);
           box-shadow: 0 0 0 2px var(--haxcms-goggles-lens);
         }
@@ -4907,6 +5028,7 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
         }
         @media (prefers-reduced-motion: reduce) {
           .glass,
+          .pod .lens,
           details.fold summary::before {
             transition: none;
           }

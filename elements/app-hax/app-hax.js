@@ -211,6 +211,14 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
   playSound(sound = "coin2") {
     return new Promise((resolve) => {
       if (store.soundStatus && store.appReady) {
+        // the goggles are on in another era: it plays the sound its own way
+        const lasts = globalThis.HAXGogglesVoice
+          ? globalThis.HAXGogglesVoice.play(sound)
+          : 0;
+        if (lasts > 0) {
+          setTimeout(resolve, lasts);
+          return;
+        }
         let playSound = [
           "click",
           "click2",

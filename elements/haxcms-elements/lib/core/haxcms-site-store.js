@@ -453,6 +453,13 @@ class Store {
 
   playSound(sound) {
     if (this.soundStatus && this.appReady) {
+      // the goggles are on in another era: it plays the sound its own way
+      if (
+        globalThis.HAXGogglesVoice &&
+        globalThis.HAXGogglesVoice.play(sound) > 0
+      ) {
+        return;
+      }
       try {
         switch (sound) {
           case "click":
