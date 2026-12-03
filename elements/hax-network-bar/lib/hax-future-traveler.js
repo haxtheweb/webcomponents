@@ -160,9 +160,11 @@ const ERA = {
       band: "#8a6a3a",
       lens: "#e9d8b4",
       lensLine: "#3d2b1f",
-      front: svg`<g class="ft-spin" fill="none" stroke="#b8862f" stroke-width="1" stroke-dasharray=".9 1.03">
-        <circle cx="8.2" cy="16.6" r="3.9"></circle>
-        <circle cx="15.8" cy="16.6" r="3.9"></circle>
+      // each brass rim is its own bezel turning on its own lens, like
+      // focusing binoculars, so the goggles never orbit as a pair
+      front: svg`<g fill="none" stroke="#b8862f" stroke-width="1" stroke-dasharray=".9 1.03">
+        <circle class="ft-dial" cx="8.2" cy="16.6" r="3.9"></circle>
+        <circle class="ft-dial ft-dial-alt" cx="15.8" cy="16.6" r="3.9"></circle>
       </g>`,
     }),
   // art nouveau: cream, teal and gold, with whiplash curves
@@ -402,7 +404,7 @@ export const HaxFutureTravelerStyles = css`
   .ft-bulb,
   .ft-eyes,
   .ft-glow,
-  .ft-spin,
+  .ft-dial,
   .ft-rays,
   .ft-orbit,
   .ft-sway,
@@ -424,9 +426,13 @@ export const HaxFutureTravelerStyles = css`
     .ft-host:focus-visible .ft-bulb {
       animation: ft-blink 1.1s ease-in-out infinite;
     }
-    .ft-host:hover .ft-spin,
-    .ft-host:focus-visible .ft-spin {
-      animation: ft-turn 0.5s steps(4, end) infinite;
+    .ft-host:hover .ft-dial,
+    .ft-host:focus-visible .ft-dial {
+      animation: ft-focus 1.6s ease-in-out infinite;
+    }
+    .ft-host:hover .ft-dial-alt,
+    .ft-host:focus-visible .ft-dial-alt {
+      animation: ft-focus-alt 1.3s ease-in-out infinite;
     }
     .ft-host:hover .ft-rays,
     .ft-host:focus-visible .ft-rays {
@@ -504,9 +510,20 @@ export const HaxFutureTravelerStyles = css`
       opacity: 0.45;
     }
   }
-  @keyframes ft-turn {
-    100% {
-      transform: rotate(90deg);
+  @keyframes ft-focus {
+    35% {
+      transform: rotate(60deg);
+    }
+    70% {
+      transform: rotate(-25deg);
+    }
+  }
+  @keyframes ft-focus-alt {
+    40% {
+      transform: rotate(-50deg);
+    }
+    75% {
+      transform: rotate(30deg);
     }
   }
   @keyframes ft-fan {
