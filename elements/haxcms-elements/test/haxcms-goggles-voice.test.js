@@ -6,6 +6,7 @@ import {
   HaxcmsGogglesVoice,
   WAKE_WORD,
   findOnPage,
+  stripWake,
   wakePhrase,
 } from "../lib/core/ui/haxcms-goggles-voice.js";
 import { halCommandToRegExp } from "@haxtheweb/hal-9000/lib/hal-9000-listener.js";
@@ -112,50 +113,76 @@ describe("haxcms-goggles-voice (point, then speak)", () => {
     }
   });
 
-  it("says every command in hal-9000's grammar, with or without the wake word", () => {
+  it("says every command in hal-9000's grammar, with or without Hey / Ok Future", () => {
     const ids = GOGGLES_VOICE_COMMANDS.map((c) => c.id);
     expect(new Set(ids).size).to.equal(ids.length);
     const el = new HaxcmsGogglesVoice();
-    const all = [];
+    // what hal-9000 does: the first phrase that fits runs
+    const table = [];
     GOGGLES_VOICE_COMMANDS.forEach((cmd) => {
       expect(el.t[cmd.id], cmd.id).to.be.a("string");
       cmd.say.forEach((say) => {
-        const re = halCommandToRegExp(wakePhrase(say));
+        table.push([cmd.id, halCommandToRegExp(wakePhrase(say, cmd.bare))]);
+      });
+    });
+    const runs = (said) => {
+      const hit = table.find(([, re]) => re.test(said));
+      return hit ? hit[0] : null;
+    };
+    GOGGLES_VOICE_COMMANDS.filter((c) => !c.bare).forEach((cmd) => {
+      cmd.say.forEach((say) => {
         // the phrase with its optional words left out, a find with words
         const plain = say
           .replace(/\s*\([^)]*\)\s*/g, " ")
-          .replace("*what", "the video")
+          .replace("*what", "my learning")
           .trim();
-        expect(re.test(WAKE_WORD + " " + plain), say).to.equal(true);
-        // "future" is optional while listening
-        expect(re.test(plain), say).to.equal(true);
-        all.push([cmd.id, re]);
+        ["", "future ", "ok future ", "okay future ", "hey future "].forEach(
+          (lead) => expect(runs(lead + plain), lead + plain).to.equal(cmd.id),
+        );
       });
     });
-    // one thing said is one command: no phrase is taken by two
-    const said = [
-      "future up a level",
-      "future drill in",
-      "future next",
-      "future back",
-      "future who made this",
-      "future show me the repo",
-      "future open issues",
-      "future flag this",
-      "future let go",
-      "future find the video",
-      "up a level",
-      "drill in",
-      "who made this",
-      "find the video",
-      "camera on",
-      "camera off",
-      "turn on the camera",
-    ];
-    said.forEach((s) => {
-      const ids = new Set(all.filter(([, re]) => re.test(s)).map(([id]) => id));
-      expect(ids.size, s).to.equal(1);
+    // what is said, and the command it runs
+    const said = {
+      "ok future": "hello",
+      "hey future": "hello",
+      future: "hello",
+      "up a level": "up",
+      "future drill in": "down",
+      "what is this": "what",
+      "what's that": "what",
+      "what is my learning": "whatIs",
+      "x-ray": "lensXray",
+      "x-ray my learning": "whatIs",
+      "who made this": "who",
+      "who made my learning": "whoMade",
+      "select my learning": "find",
+      "show my learning": "find",
+      "show me the code": "what",
+      "show me the repo": "repo",
+      "show commands": "help",
+      "go to sleep": "sleep",
+      "go to my learning": "find",
+      "lenses off": "lensesOff",
+      "ok future lenses on": "lensesOn",
+      makers: "lensMakers",
+      "flag this": "flag",
+      "flag lens": "lensFlag",
+      "camera on": "arOn",
+      "camera off": "arOff",
+      "voice off": "sleep",
+      "take off the goggles": "gogglesOff",
+      "ok future my learning": "pick",
+      "hey future the video": "pick",
+    };
+    Object.keys(said).forEach((s) => expect(runs(s), s).to.equal(said[s]));
+    // talk that is not for the goggles runs nothing
+    expect(runs("pass the salt")).to.equal(null);
+    // the wake words come off what is shown
+    expect(stripWake("Okay Future, up a level")).to.deep.equal({
+      wake: true,
+      rest: "up a level",
     });
+    expect(stripWake("up a level").wake).to.equal(false);
   });
 
   it("finds pieces by kind, by tag said out loud, and by their words", async () => {
@@ -213,11 +240,16 @@ describe("haxcms-goggles-voice (point, then speak)", () => {
     expect(v.listening).to.equal(false);
     expect(mic.textContent.trim()).to.equal(v.t.notListening);
     await expect(v).shadowDom.to.be.accessible();
-    // the goggles keep their readout clear of it
-    await waitUntil(() => g.voiceRoom > 0, "the strip reports its height");
+    // it sits at the top, and the goggles keep their readout below it
+    const strip = v.shadowRoot.querySelector(".strip").getBoundingClientRect();
+    expect(strip.top).to.be.below(globalThis.innerHeight / 3);
+    await waitUntil(
+      () => g.voiceTop > strip.bottom,
+      "the strip says where it ends",
+    );
     await g.updateComplete;
-    expect(g.style.getPropertyValue("--haxcms-goggles-voice-room")).to.equal(
-      g.voiceRoom + "px",
+    expect(g.style.getPropertyValue("--haxcms-goggles-voice-top")).to.equal(
+      g.voiceTop + "px",
     );
     // Commands opens and folds the list
     v.shadowRoot.querySelector(".toggle").click();
@@ -331,9 +363,7 @@ describe("haxcms-goggles-voice (point, then speak)", () => {
     expect(hal.auto).to.equal(true);
     const phrases = Object.keys(hal.commands);
     expect(phrases.length).to.be.greaterThan(20);
-    phrases.forEach((p) =>
-      expect(p.startsWith("(" + WAKE_WORD + ") "), p).to.equal(true),
-    );
+    phrases.forEach((p) => expect(p, p).to.contain(WAKE_WORD));
     expect(phrases).to.not.include("future *search");
     // stopping gives hal-9000 back as it was
     v.stopListening();
@@ -347,8 +377,8 @@ describe("haxcms-goggles-voice (point, then speak)", () => {
     await waitUntil(() => v.listening, "listening starts");
     const hal = merlin.hal;
     // it says hello when it starts listening
-    expect(hal.spoken).to.deep.equal([v.t.hello]);
-    expect(hal.toasts).to.deep.equal([v.t.hello]);
+    expect(hal.spoken).to.deep.equal([v.t.greeting]);
+    expect(hal.toasts).to.deep.equal([v.t.greeting]);
     const outer = await fixture(
       html`<voice-test-outer
         ><voice-test-inner>one</voice-test-inner></voice-test-outer
@@ -440,6 +470,46 @@ describe("haxcms-goggles-voice (point, then speak)", () => {
     expect(GogglesState.ar).to.equal(false);
   });
 
+  it("runs the pod's buttons by voice, and picks pieces by their words", async () => {
+    const page = await fixture(html`
+      <voice-test-outer>
+        <voice-test-inner>My learning</voice-test-inner>
+        <voice-test-inner>Calvin cycle</voice-test-inner>
+      </voice-test-outer>
+    `);
+    const [mine] = page.querySelectorAll("voice-test-inner");
+    const v = await withVoice();
+    const g = goggles();
+    v.run("lensesOff");
+    expect(GogglesState.lensOn).to.equal(false);
+    v.run("lensesOn");
+    expect(GogglesState.lensOn).to.equal(true);
+    v.run("lensMakers");
+    expect(GogglesState.lens).to.equal("makers");
+    v.run("lensFlag");
+    expect(GogglesState.lens).to.equal("flag");
+    v.run("lensXray");
+    expect(GogglesState.lens).to.equal("code");
+    // "What is my learning": found, held, shown in X-ray
+    v.run("whatIs", "", "my learning");
+    expect(g.pointedAt).to.equal(mine);
+    expect(g.pinned).to.equal(true);
+    expect(GogglesState.lens).to.equal("code");
+    v.run("whoMade", "", "calvin cycle");
+    expect(g.pointedAt.textContent).to.equal("Calvin cycle");
+    expect(GogglesState.lens).to.equal("makers");
+    // "Ok Future, my learning" picks it; words that match nothing open the list
+    v.run("pick", "", "my learning");
+    expect(g.pointedAt).to.equal(mine);
+    v.run("pick", "", "make it purple");
+    expect(v.expanded).to.equal(true);
+    expect(v._trying).to.equal(true);
+    // and the goggles come off
+    v.run("gogglesOff");
+    expect(GogglesState.on).to.equal(false);
+    await waitUntil(() => !goggles(), "the goggles come off");
+  });
+
   it("turns the camera on and off by voice", async () => {
     const v = await withVoice();
     v.run("arOn");
@@ -449,19 +519,19 @@ describe("haxcms-goggles-voice (point, then speak)", () => {
     expect(GogglesState.ar).to.equal(false);
   });
 
-  it("shows what is said in the bubble over the strip, and lets it go", async () => {
+  it("shows what is said in the bubble under the strip, and lets it go", async () => {
     const v = await withVoice();
     v._interim({ detail: { text: "future who made" } });
     await v.updateComplete;
     const bubble = () => v.shadowRoot.querySelector(".bubble");
     expect(bubble().textContent).to.contain("future who made");
     expect(bubble().classList.contains("live")).to.equal(true);
-    // it sits over the strip, and the readout keeps clear of both
+    // it hangs under the strip, and the readout keeps below both
     const b = bubble().getBoundingClientRect();
     const strip = v.shadowRoot.querySelector(".strip").getBoundingClientRect();
-    expect(b.bottom).to.be.at.most(strip.top);
+    expect(b.top).to.be.at.least(strip.bottom);
     await waitUntil(
-      () => goggles().voiceRoom >= strip.height + (strip.top - b.top),
+      () => goggles().voiceTop >= b.bottom,
       "room is kept for the bubble",
     );
     v._matched({ detail: { transcript: "future who made this" } });

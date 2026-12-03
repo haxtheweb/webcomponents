@@ -288,8 +288,8 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
       pinned: { type: Boolean, reflect: true },
       /** the voice layer is on (GogglesState.voice) */
       voice: { type: Boolean, reflect: true },
-      /** how tall the voice strip docked on the pod is; the readout keeps clear of it */
-      voiceRoom: { type: Number, attribute: false },
+      /** where the voice strip at the top ends (px from the top, its speech bubble included); the readout keeps below it */
+      voiceTop: { type: Number, attribute: false },
       /** the camera shows you as the Future Traveler (GogglesState.ar) */
       ar: { type: Boolean, reflect: true },
       _box: { state: true },
@@ -318,7 +318,7 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
     this.phase = "";
     this.pinned = false;
     this.voice = false;
-    this.voiceRoom = 0;
+    this.voiceTop = 0;
     this.ar = false;
     this._box = null;
     this._target = null;
@@ -944,9 +944,7 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
       this._cam.style.setProperty("inset-inline-end", "var(--ddd-spacing-4)");
       this._cam.style.setProperty(
         "inset-block-end",
-        "calc(" +
-          (84 + (this.voice ? this.voiceRoom : 0)) +
-          "px + var(--ddd-spacing-2))",
+        "calc(" + 84 + "px + var(--ddd-spacing-2))",
       );
     }
   }
@@ -993,12 +991,11 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
     if (super.willUpdate) {
       super.willUpdate(changed);
     }
-    if (changed.has("voiceRoom") || changed.has("voice")) {
+    if (changed.has("voiceTop") || changed.has("voice")) {
       this.style.setProperty(
-        "--haxcms-goggles-voice-room",
-        (this.voice ? this.voiceRoom : 0) + "px",
+        "--haxcms-goggles-voice-top",
+        (this.voice ? this.voiceTop : 0) + "px",
       );
-      this._placeCamera();
     }
     // the caption repeats the latest status for a few seconds (with Voice
     // on, the voice strip shows it instead, in the same place as what is said)
@@ -2753,12 +2750,13 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
         ? "right:" + Math.max(vw - p.x + 18, 16) + "px;"
         : "left:" + Math.max(p.x + 18, 16) + "px;";
     // above or below the pointer, whichever has more room between the top
-    // bar and the lens pod (and the voice strip on it)
-    const pod = 84 + (this.voice ? this.voiceRoom : 0);
-    const above = p.y - 18 - 76;
+    // bar (and the voice strip under it) and the lens pod
+    const pod = 84;
+    const top = Math.max(76, this.voice ? this.voiceTop : 0);
+    const above = p.y - 18 - top;
     const below = vh - p.y - 18 - pod;
     if (Math.max(above, below) < 300) {
-      return side + "top:76px;max-height:" + (vh - 76 - pod) + "px;";
+      return side + "top:" + top + "px;max-height:" + (vh - top - pod) + "px;";
     }
     return (
       side +
@@ -4154,7 +4152,7 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
         }
         .panel {
           position: absolute;
-          top: 76px;
+          top: max(76px, var(--haxcms-goggles-voice-top, 0px));
           right: var(--ddd-spacing-4, 16px);
           bottom: 92px;
           width: min(380px, calc(100vw - 32px));
@@ -4802,7 +4800,7 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
         .caption {
           position: absolute;
           left: 50%;
-          bottom: calc(84px + var(--haxcms-goggles-voice-room, 0px));
+          bottom: 84px;
           transform: translateX(-50%);
           width: max-content;
           max-width: calc(100vw - 48px);
@@ -5160,7 +5158,7 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
           .card {
             left: 12px;
             right: 12px;
-            bottom: calc(84px + var(--haxcms-goggles-voice-room, 0px));
+            bottom: 84px;
             width: auto;
             max-height: 52dvh;
           }
@@ -5168,13 +5166,13 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
             top: auto;
             left: 12px;
             right: 12px;
-            bottom: calc(84px + var(--haxcms-goggles-voice-room, 0px));
+            bottom: 84px;
             width: auto;
             max-height: 50dvh;
           }
           .issue {
-            top: 68px;
-            bottom: calc(84px + var(--haxcms-goggles-voice-room, 0px));
+            top: max(68px, var(--haxcms-goggles-voice-top, 0px));
+            bottom: 84px;
             left: 12px;
             right: 12px;
             width: auto;
