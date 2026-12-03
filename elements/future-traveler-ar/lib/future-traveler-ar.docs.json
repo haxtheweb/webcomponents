@@ -127,6 +127,14 @@
       "hax": null
     },
     {
+      "name": "view-only",
+      "property": "viewOnly",
+      "type": "boolean",
+      "default": "false",
+      "description": "only draw you as the Future Traveler; goggles mode is left alone",
+      "hax": null
+    },
+    {
       "name": "phase",
       "property": "phase",
       "type": "string",
@@ -142,7 +150,7 @@
     "future-traveler-ar-stopped"
   ],
   "hax": {},
-  "surfaceHash": "438542b6bf35",
+  "surfaceHash": "303a812c1a63",
   "walkthroughs": [],
   "videos": [],
   "motion": {

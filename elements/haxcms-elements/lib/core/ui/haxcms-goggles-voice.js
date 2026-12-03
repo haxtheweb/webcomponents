@@ -9,14 +9,17 @@
  *   [● Listening]  what you said, always here  [ddd-card · held]  [Commands]
  *
  * Pick a piece by clicking it (the goggles hold still on it), or by saying
- * "Future, find" and words on the page or the kind of piece ("Future, find
- * the video"). Then say "Future" and a command, or press it under
- * Commands. A command that is not understood opens the list of things to
- * try; it folds away again as soon as you start talking.
+ * "find" and words on the page or the kind of piece ("find the video").
+ * Then say a command, or press it under Commands. While it listens,
+ * "Future" in front is optional ("Future, up a level" and "up a level" do
+ * the same). Something that starts with "Future" and is not a command
+ * opens the list of things to try; it folds away again as soon as you
+ * start talking.
  *
  * Listening uses Merlin's own speech (hal-9000): the same consent gate,
  * the same on-device recognition when the browser has it. It listens
- * without Merlin's card, so the strip is the one place it shows.
+ * without Merlin's card. The Future Traveler answers each command out
+ * loud with Merlin's voice and its toast.
  */
 import { html, css, nothing } from "lit";
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
@@ -29,7 +32,7 @@ import { openIssuesUrl } from "./haxcms-goggles-report.js";
 /** room kept above the strip for the speech bubble, in px */
 const BUBBLE_LANE = 56;
 
-/** said before every command */
+/** may be said before a command; never needed while listening */
 export const WAKE_WORD = "future";
 
 /**
@@ -144,6 +147,21 @@ export const GOGGLES_VOICE_COMMANDS = [
     icon: "icons:close",
   },
   {
+    id: "arOn",
+    say: [
+      "camera (on)",
+      "turn on (the) camera",
+      "augmented reality",
+      "show me as the future traveler",
+    ],
+    icon: "image:camera-front",
+  },
+  {
+    id: "arOff",
+    say: ["camera off", "turn off (the) camera"],
+    icon: "image:camera-front",
+  },
+  {
     id: "help",
     say: ["help", "what can i say", "commands", "show commands"],
     icon: "icons:help-outline",
@@ -155,8 +173,11 @@ export const GOGGLES_VOICE_COMMANDS = [
   },
 ];
 
-/** a command's phrase with the wake word in front, for hal-9000 */
-export const wakePhrase = (say) => WAKE_WORD + " " + say;
+/** a command's phrase, "future" in front optional, for hal-9000 */
+export const wakePhrase = (say) => "(" + WAKE_WORD + ") " + say;
+
+/** a tag as it is spoken: "ddd-card" says "ddd card" */
+const spoken = (tag) => String(tag || "").replace(/-/g, " ");
 
 /** words to compare: lower case, letters and digits, single spaces */
 const words = (text) =>
@@ -293,10 +314,10 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
       onDevice: "Speech is recognized on this device.",
       byBrowser: "Speech is recognized by your browser's speech service.",
       commands: "Commands",
-      idle: 'Say "Future", then a command.',
+      idle: 'Say a command, like "up a level".',
       idleOff: "Click a piece, then pick a command.",
       notUnderstood: "Not a command. Try one of these:",
-      tryTitle: 'Say "Future", then:',
+      tryTitle: 'Say one of these ("Future" first is optional):',
       nothing: "Nothing picked",
       held: "{tag} · held",
       pointing: "{tag}",
@@ -315,8 +336,10 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
       release: "Let go",
       help: "Help",
       sleep: "Stop listening",
+      arOn: "Camera",
+      arOff: "Camera off",
       sayFind: "find the video",
-      pointFirst: 'Click a piece first, or say "Future, find" and its words.',
+      pointFirst: 'Click a piece first, or say "find" and its words.',
       foundOne: "Found {what}.",
       foundSome: "Found {what}: {n} of {total}. Say it again for the next.",
       foundNone: 'Nothing on the page matches "{what}".',
@@ -327,6 +350,20 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
       blocked: "The microphone is blocked for this page.",
       speechStaysOff: "Speech stays off. Every command is under Commands.",
       unavailable: "This browser cannot recognize speech.",
+      // what the Future Traveler says back, out loud and in Merlin's toast
+      hello: "I'm listening. Point at a piece, or tell me what to find.",
+      movedTo: "{tag}.",
+      showCode: "Here is how {tag} is made.",
+      showMakers: "Here is who made {tag}.",
+      openRepo: "Opening the repo for {tag}.",
+      openIssues: "Opening the open issues for {tag}.",
+      translateOn: "Translate lens on. Point at what you would translate.",
+      flagging: "Flagging {tag}. Tell us what is wrong.",
+      helpSay: "Here is what you can say.",
+      missedSay: "I did not catch that. Here is what you can say.",
+      goodbye: "I'll stop listening.",
+      cameraOn: "Camera on. Look at it and you are the Future Traveler.",
+      cameraOff: "Camera off.",
     };
     this.registerLocalization({
       context: this,
@@ -412,6 +449,8 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
     if (heard) {
       this._say("heard", heard);
     }
+    const g = this.goggles;
+    const tagOf = () => spoken(g && g.pointedAt ? g.pointedAt.localName : "");
     switch (id) {
       case "find":
         this._find(what);
@@ -429,39 +468,84 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
         this._step((g, el) => g.siblingOf(el, -1), "nothingBeside");
         break;
       case "what":
-        this._lens("code");
+        if (this._lens("code")) {
+          this._answer(this.t.showCode.replace("{tag}", tagOf()));
+        }
         break;
       case "who":
-        this._lens("makers");
+        if (this._lens("makers")) {
+          this._answer(this.t.showMakers.replace("{tag}", tagOf()));
+        }
         break;
       case "repo":
-        this._open(
-          (el) => this.goggles.readmeOf(el) || openIssuesUrl(el.localName),
-        );
+        if (
+          this._open(
+            (el) => this.goggles.readmeOf(el) || openIssuesUrl(el.localName),
+          )
+        ) {
+          this._answer(this.t.openRepo.replace("{tag}", tagOf()));
+        }
         break;
       case "issues":
-        this._open((el) => openIssuesUrl(el.localName));
+        if (this._open((el) => openIssuesUrl(el.localName))) {
+          this._answer(this.t.openIssues.replace("{tag}", tagOf()));
+        }
         break;
       case "translate":
         this._state({ lens: "translate", lensOn: true, person: null });
+        this._answer(this.t.translateOn);
         break;
       case "flag":
-        this._flag();
+        if (this._flag()) {
+          this._answer(this.t.flagging.replace("{tag}", tagOf()));
+        }
+        break;
+      case "arOn":
+        this._state({ ar: true });
+        this._answer(this.t.cameraOn);
+        break;
+      case "arOff":
+        this._state({ ar: false });
+        this._answer(this.t.cameraOff);
         break;
       case "release":
-        if (this.goggles) {
-          this.goggles.letGo();
-          this._say("note", this.t.letGo);
+        if (g) {
+          g.letGo();
+          this._answer(this.t.letGo);
         }
         break;
       case "help":
         this.expanded = true;
         this._trying = false;
+        this._answer(this.t.helpSay, true);
         break;
       case "sleep":
+        this._answer(this.t.goodbye, true);
         this.stopListening();
         break;
     }
+  }
+  /**
+   * The Future Traveler answers: in the strip, and while listening out loud
+   * in Merlin's voice with Merlin's toast. `voiceOnly` keeps the strip's
+   * line as it is (help, goodbye).
+   */
+  _answer(text, voiceOnly = false) {
+    if (!voiceOnly) {
+      this._say("note", text);
+    }
+    const hal = this._hal;
+    if (!hal || !text) {
+      return;
+    }
+    // the toast is sent here, never by speak() (its own is a "Listening"
+    // card with Merlin's stop button), and closes on its own timer: speech
+    // that ends at once (a muted voice) must not take it down unread
+    hal.setToast(text, false, false);
+    const halToast = hal.toast;
+    hal.toast = false;
+    hal.speak(text, false, true);
+    hal.toast = halToast;
   }
   _say(kind, text) {
     this._line = { kind: kind, text: text };
@@ -489,7 +573,7 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
     const g = this.goggles;
     const el = g ? g.pointedAt : null;
     if (!el) {
-      this._say("note", this.t.pointFirst);
+      this._answer(this.t.pointFirst);
       return null;
     }
     if (!g.pinned) {
@@ -505,8 +589,9 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
     const next = to(this.goggles, el);
     if (next) {
       this.goggles.holdOn(next);
+      this._answer(this.t.movedTo.replace("{tag}", spoken(next.localName)));
     } else {
-      this._say("note", this.t[none]);
+      this._answer(this.t[none]);
     }
   }
   _lens(id) {
@@ -515,12 +600,14 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
       this._state({ lens: id, lensOn: true, person: null });
       this.goggles.holdOn(el);
     }
+    return !!el;
   }
   _open(url) {
     const el = this._hold();
     if (el) {
       globalThis.open(url(el), "_blank", "noopener");
     }
+    return !!el;
   }
   _flag() {
     const el = this._hold();
@@ -528,6 +615,7 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
       this._state({ lens: "flag", lensOn: true, person: null });
       this.goggles.flag(el);
     }
+    return !!el;
   }
   /** pick a piece by what it says or what kind it is; again for the next one */
   _find(what) {
@@ -549,15 +637,14 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
     }
     const { list, at } = this._found;
     if (!list.length) {
-      this._say("note", this.t.foundNone.replace("{what}", what));
+      this._answer(this.t.foundNone.replace("{what}", what));
       return;
     }
     if (g.lens !== "code" && g.lens !== "makers") {
       this._state({ lens: "code", lensOn: true, person: null });
     }
     g.holdOn(list[at]);
-    this._say(
-      "note",
+    this._answer(
       list.length === 1
         ? this.t.foundOne.replace("{what}", what)
         : this.t.foundSome
@@ -618,6 +705,7 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
         ? listener.onDevice
         : null;
     this._say("idle", "");
+    this._answer(this.t.hello, true);
   }
   stopListening() {
     const hal = this._hal;
@@ -694,6 +782,7 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
       this._trying = true;
       this.expanded = true;
     }
+    this._answer(this.t.missedSay, true);
   }
   _halState(e) {
     const state = e.detail && e.detail.state;
@@ -729,7 +818,9 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
     >`;
   }
   _tryList() {
-    return GOGGLES_VOICE_COMMANDS.filter((c) => c.id !== "sleep").map((c) =>
+    return GOGGLES_VOICE_COMMANDS.filter(
+      (c) => c.id !== "sleep" && c.id !== "arOff",
+    ).map((c) =>
       c.id === "find" ? this.t.sayFind : c.say[0].replace(/[()]/g, ""),
     );
   }
@@ -772,7 +863,7 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
                     ? html`<p class="try-title">${this.t.notUnderstood}</p>
                         <p class="try">
                           ${this._tryList().map(
-                            (s) => html`<span>“${WAKE_WORD} ${s}”</span>`,
+                            (s) => html`<span>“${s}”</span>`,
                           )}
                         </p>`
                     : html`${
@@ -786,7 +877,11 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
                           aria-label="${this.t.commands}"
                         >
                           ${GOGGLES_VOICE_COMMANDS.filter(
-                            (c) => c.id !== "help" && c.id !== "sleep",
+                            (c) =>
+                              c.id !== "help" &&
+                              c.id !== "sleep" &&
+                              c.id !== "arOn" &&
+                              c.id !== "arOff",
                           ).map(
                             (c) =>
                               html`<button

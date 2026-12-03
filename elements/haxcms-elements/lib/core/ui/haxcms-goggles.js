@@ -226,6 +226,8 @@ export const GogglesState = Object.assign(
     lensOn: true,
     // the voice layer (haxcms-goggles-voice), off until asked for
     voice: false,
+    // the camera showing you as the Future Traveler (future-traveler-ar)
+    ar: false,
   },
   remembered(),
   {
@@ -284,6 +286,8 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
       voice: { type: Boolean, reflect: true },
       /** how tall the voice strip docked on the pod is; the readout keeps clear of it */
       voiceRoom: { type: Number, attribute: false },
+      /** the camera shows you as the Future Traveler (GogglesState.ar) */
+      ar: { type: Boolean, reflect: true },
       _box: { state: true },
       _target: { state: true },
       _pins: { state: true },
@@ -311,6 +315,7 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
     this.pinned = false;
     this.voice = false;
     this.voiceRoom = 0;
+    this.ar = false;
     this._box = null;
     this._target = null;
     this._pins = [];
@@ -336,9 +341,11 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
       ...this.t,
       lensXray: "X-ray",
       lensVoice: "Voice",
-      voiceOnSay:
-        "Voice on. Say Future and a command, or press one in the bar.",
+      voiceOnSay: "Voice on. Say a command, or press one in the bar.",
       voiceOffSay: "Voice off.",
+      lensAr: "AR",
+      arOnSay: "AR on. The camera shows you as the Future Traveler.",
+      arOffSay: "AR off. The camera is off.",
       lensMakers: "Makers",
       lensFlag: "Flag",
       lensXraySay: "X-ray lens. Point at anything to see how it is made.",
@@ -570,6 +577,7 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
     this._holdLang(false);
     this._watch(false);
     this._markAway(false);
+    this._camera(false);
     super.disconnectedCallback();
   }
   /** the page listeners exist only while the goggles are worn */
@@ -615,6 +623,14 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
       }
       if (s.on && was) {
         this._status = voice ? this.t.voiceOnSay : this.t.voiceOffSay;
+      }
+    }
+    const ar = !!(s.ar && s.on);
+    if (ar !== this.ar) {
+      this.ar = ar;
+      this._camera(ar);
+      if (s.on && was) {
+        this._status = ar ? this.t.arOnSay : this.t.arOffSay;
       }
     }
     if (s.on && !was) {
@@ -774,6 +790,70 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
       still ? 0 : 1700,
     );
   }
+  /**
+   * AR: the camera picture in picture (future-traveler-ar, view-only)
+   * shows you as the Future Traveler. The goggles are already on, so what
+   * it sees never turns them on or off. Nothing of it loads until AR is
+   * first turned on, and turning it off lets go of the camera.
+   */
+  async _camera(on) {
+    this._camWanted = on;
+    if (!on) {
+      const cam = this._cam;
+      this._cam = null;
+      if (cam) {
+        if (cam.active) {
+          cam.stop("removed");
+        }
+        cam.remove();
+      }
+      return;
+    }
+    if (this._cam) {
+      return;
+    }
+    await import("@haxtheweb/future-traveler-ar/future-traveler-ar.js");
+    if (!this._camWanted || this._cam) {
+      return;
+    }
+    const cam = globalThis.document.createElement("future-traveler-ar");
+    this._cam = cam;
+    cam.viewOnly = true;
+    cam.detect = "face";
+    // a small picture in picture by default: the camera and two buttons
+    cam.cameraSize = "small";
+    // its own Camera off button, or closing its card, turns AR off
+    cam.addEventListener("future-traveler-ar-stopped", (e) => {
+      if (e.detail && e.detail.reason === "user" && this._cam === cam) {
+        GogglesState.set({ ar: false });
+      }
+    });
+    cam.addEventListener("future-traveler-ar-closed", () => {
+      if (this._cam === cam) {
+        this._cam = null;
+        GogglesState.set({ ar: false });
+      }
+    });
+    this._placeCamera();
+    globalThis.document.body.appendChild(cam);
+    cam.start();
+  }
+  /**
+   * The camera floats bottom right (the readout card and the issue form
+   * open on the left), above the lens pod and the voice strip
+   */
+  _placeCamera() {
+    if (this._cam) {
+      this._cam.style.setProperty("inset-inline-start", "auto");
+      this._cam.style.setProperty("inset-inline-end", "var(--ddd-spacing-4)");
+      this._cam.style.setProperty(
+        "inset-block-end",
+        "calc(" +
+          (84 + (this.voice ? this.voiceRoom : 0)) +
+          "px + var(--ddd-spacing-2))",
+      );
+    }
+  }
   /** taking them off plays the put-on in reverse, then the overlay removes itself */
   _takeOff() {
     const still = this._still();
@@ -782,6 +862,10 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
       this._markAway(true);
     }
     this._watch(false);
+    // taking the goggles off turns the camera off too
+    GogglesState.ar = false;
+    this.ar = false;
+    this._camera(false);
     this.pinned = false;
     this._target = null;
     this._box = null;
@@ -817,6 +901,7 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
         "--haxcms-goggles-voice-room",
         (this.voice ? this.voiceRoom : 0) + "px",
       );
+      this._placeCamera();
     }
     // the caption repeats the latest status for a few seconds (with Voice
     // on, the voice strip shows it instead, in the same place as what is said)
@@ -3688,6 +3773,15 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
         >
           <simple-icon-lite icon="av:mic"></simple-icon-lite
           ><span>${this.t.lensVoice}</span>
+        </button>
+        <button
+          type="button"
+          class="lens"
+          aria-pressed="${this.ar ? "true" : "false"}"
+          @click="${() => GogglesState.set({ ar: !this.ar })}"
+        >
+          <simple-icon-lite icon="image:camera-front"></simple-icon-lite
+          ><span>${this.t.lensAr}</span>
         </button>
         <button
           type="button"

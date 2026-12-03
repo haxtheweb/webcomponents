@@ -10,6 +10,7 @@ import {
 } from "../lib/core/ui/haxcms-goggles-voice.js";
 import { halCommandToRegExp } from "@haxtheweb/hal-9000/lib/hal-9000-listener.js";
 import "@haxtheweb/super-daemon/super-daemon.js";
+import { FutureTravelerAr } from "@haxtheweb/future-traveler-ar/future-traveler-ar.js";
 
 /** a stand-in for Merlin and its hal-9000, to see what listening asks of them */
 const fakeMerlin = (consent) => {
@@ -21,6 +22,16 @@ const fakeMerlin = (consent) => {
     commands: { "future close": () => {} },
     listener: { onDevice: false },
     needsSpeechConsent: async () => consent.needed,
+    // what the Future Traveler says back, out loud and in the toast
+    spoken: [],
+    toasts: [],
+    speak(text) {
+      this.spoken.push(text);
+      return Promise.resolve();
+    },
+    setToast(text) {
+      this.toasts.push(text);
+    },
   });
   return {
     voiceSearch: false,
@@ -54,7 +65,13 @@ const putOn = async () => {
   await goggles().updateComplete;
 };
 const takeOff = async () => {
-  GogglesState.set({ on: false, voice: false, lens: "code", person: null });
+  GogglesState.set({
+    on: false,
+    voice: false,
+    ar: false,
+    lens: "code",
+    person: null,
+  });
   await waitUntil(() => !goggles(), "the goggles come off");
 };
 const withVoice = async () => {
@@ -69,9 +86,15 @@ describe("haxcms-goggles-voice (point, then speak)", () => {
   const consent = { needed: false };
   let merlin;
   let realMerlin;
+  let realStart;
   before(async () => {
     await emulateMedia({ reducedMotion: "reduce" });
     realMerlin = globalThis.SuperDaemonManager.requestAvailability;
+    // no real camera in a test: starting only marks it running
+    realStart = FutureTravelerAr.prototype.start;
+    FutureTravelerAr.prototype.start = function () {
+      this.active = true;
+    };
   });
   beforeEach(() => {
     consent.needed = false;
@@ -80,6 +103,7 @@ describe("haxcms-goggles-voice (point, then speak)", () => {
   });
   after(async () => {
     globalThis.SuperDaemonManager.requestAvailability = realMerlin;
+    FutureTravelerAr.prototype.start = realStart;
     await emulateMedia({ reducedMotion: "no-preference" });
   });
   afterEach(async () => {
@@ -88,7 +112,7 @@ describe("haxcms-goggles-voice (point, then speak)", () => {
     }
   });
 
-  it("says every command in hal-9000's grammar, only after the wake word", () => {
+  it("says every command in hal-9000's grammar, with or without the wake word", () => {
     const ids = GOGGLES_VOICE_COMMANDS.map((c) => c.id);
     expect(new Set(ids).size).to.equal(ids.length);
     const el = new HaxcmsGogglesVoice();
@@ -103,7 +127,8 @@ describe("haxcms-goggles-voice (point, then speak)", () => {
           .replace("*what", "the video")
           .trim();
         expect(re.test(WAKE_WORD + " " + plain), say).to.equal(true);
-        expect(re.test(plain), say).to.equal(false);
+        // "future" is optional while listening
+        expect(re.test(plain), say).to.equal(true);
         all.push([cmd.id, re]);
       });
     });
@@ -119,6 +144,13 @@ describe("haxcms-goggles-voice (point, then speak)", () => {
       "future flag this",
       "future let go",
       "future find the video",
+      "up a level",
+      "drill in",
+      "who made this",
+      "find the video",
+      "camera on",
+      "camera off",
+      "turn on the camera",
     ];
     said.forEach((s) => {
       const ids = new Set(all.filter(([, re]) => re.test(s)).map(([id]) => id));
@@ -300,7 +332,7 @@ describe("haxcms-goggles-voice (point, then speak)", () => {
     const phrases = Object.keys(hal.commands);
     expect(phrases.length).to.be.greaterThan(20);
     phrases.forEach((p) =>
-      expect(p.startsWith(WAKE_WORD + " "), p).to.equal(true),
+      expect(p.startsWith("(" + WAKE_WORD + ") "), p).to.equal(true),
     );
     expect(phrases).to.not.include("future *search");
     // stopping gives hal-9000 back as it was
@@ -308,6 +340,40 @@ describe("haxcms-goggles-voice (point, then speak)", () => {
     expect(hal.enabled).to.equal(false);
     expect(hal.toast).to.equal(true);
     expect(Object.keys(hal.commands)).to.deep.equal(["future close"]);
+  });
+
+  it("answers out loud in Merlin's voice and toast while listening", async () => {
+    const v = await withVoice();
+    await waitUntil(() => v.listening, "listening starts");
+    const hal = merlin.hal;
+    // it says hello when it starts listening
+    expect(hal.spoken).to.deep.equal([v.t.hello]);
+    expect(hal.toasts).to.deep.equal([v.t.hello]);
+    const outer = await fixture(
+      html`<voice-test-outer
+        ><voice-test-inner>one</voice-test-inner></voice-test-outer
+      >`,
+    );
+    goggles().holdOn(outer.querySelector("voice-test-inner"));
+    v.run("up");
+    expect(hal.spoken.at(-1)).to.equal(
+      v.t.movedTo.replace("{tag}", "voice test outer"),
+    );
+    expect(hal.toasts.at(-1)).to.equal(hal.spoken.at(-1));
+    expect(v._line.text).to.equal(hal.spoken.at(-1));
+    v.run("who");
+    expect(hal.spoken.at(-1)).to.equal(
+      v.t.showMakers.replace("{tag}", "voice test outer"),
+    );
+    // something for the goggles that was not a command
+    v._noMatch({ detail: { alternatives: ["future make it purple"] } });
+    expect(hal.spoken.at(-1)).to.equal(v.t.missedSay);
+    // not listening: the strip says it, nothing is spoken
+    v.stopListening();
+    const said = hal.spoken.length;
+    v.run("release");
+    expect(hal.spoken.length).to.equal(said);
+    expect(v._line.text).to.equal(v.t.letGo);
   });
 
   it("asks for speech consent in the strip, then listens once allowed", async () => {
@@ -338,6 +404,49 @@ describe("haxcms-goggles-voice (point, then speak)", () => {
     );
     expect(v.listening).to.equal(false);
     expect(v._line.text).to.equal(v.t.speechStaysOff);
+  });
+
+  it("turns the AR camera on and off from the pod, and never the goggles", async () => {
+    await putOn();
+    const g = goggles();
+    const arButton = () =>
+      [...g.shadowRoot.querySelectorAll(".pod button.lens")].find((b) =>
+        b.textContent.includes(g.t.lensAr),
+      );
+    expect(arButton().getAttribute("aria-pressed")).to.equal("false");
+    expect(arButton().querySelector("simple-icon-lite")).to.not.equal(null);
+    arButton().click();
+    const cam = () => globalThis.document.querySelector("future-traveler-ar");
+    await waitUntil(() => cam() && cam().active, "the camera starts");
+    await g.updateComplete;
+    expect(arButton().getAttribute("aria-pressed")).to.equal("true");
+    expect(cam().viewOnly).to.equal(true);
+    expect(cam().detect).to.equal("face");
+    // above the pod, not under it
+    expect(cam().style.getPropertyValue("inset-block-end")).to.contain("84px");
+    // what it sees never takes the goggles off
+    cam()._apply({ traveler: false, goggles: false, art: false });
+    expect(GogglesState.on).to.equal(true);
+    // its own Camera off button turns AR off
+    cam().stop();
+    await waitUntil(() => !cam(), "the camera card goes");
+    expect(GogglesState.ar).to.equal(false);
+    expect(GogglesState.on).to.equal(true);
+    // taking the goggles off turns the camera off too
+    GogglesState.set({ ar: true });
+    await waitUntil(() => cam() && cam().active, "the camera starts again");
+    await takeOff();
+    expect(cam()).to.equal(null);
+    expect(GogglesState.ar).to.equal(false);
+  });
+
+  it("turns the camera on and off by voice", async () => {
+    const v = await withVoice();
+    v.run("arOn");
+    expect(GogglesState.ar).to.equal(true);
+    expect(v._line.text).to.equal(v.t.cameraOn);
+    v.run("arOff");
+    expect(GogglesState.ar).to.equal(false);
   });
 
   it("shows what is said in the bubble over the strip, and lets it go", async () => {

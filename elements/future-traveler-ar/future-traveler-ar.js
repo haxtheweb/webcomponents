@@ -120,6 +120,10 @@ const readEra = () => {
  * stored or sent. Nothing loads (the face model included) until it is
  * started, and stopping it lets go of the camera.
  *
+ * With view-only it only draws you as the Future Traveler: goggles mode
+ * is left as it is and its buttons say Camera (the goggles' own AR button
+ * uses this, since their goggles are already on).
+ *
  * It fires `future-traveler-ar-changed` ({ traveler, goggles }) when the
  * state changes. Cancel that event to show goggles mode yourself (the HAX
  * editor does). Otherwise it puts on HAX's real goggles (the lenses that
@@ -171,6 +175,8 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
       _tone: { state: true },
       /** goggles mode as rims around the page only, never HAX's real goggles */
       rimsOnly: { type: Boolean, reflect: true, attribute: "rims-only" },
+      /** only draw you as the Future Traveler; goggles mode is left alone */
+      viewOnly: { type: Boolean, reflect: true, attribute: "view-only" },
       phase: { type: String, reflect: true },
       _status: { state: true },
       _faceSeen: { state: true },
@@ -197,6 +203,7 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
     this.modelSrc = MODEL;
     this.wasmPath = "";
     this.rimsOnly = false;
+    this.viewOnly = false;
     this.look = "traveler";
     this.scene = "off";
     this.sceneModelSrc = SCENE_MODEL;
@@ -268,6 +275,15 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
       calDone: "Got it. Glasses on turns goggles mode on.",
       calNeeded: "Show it your glasses first: press Teach it my glasses.",
       stopped: "Goggles off. The camera is off.",
+      // view-only: the goggles are already on, the camera only draws you
+      viewStart: "Camera on",
+      viewAbout:
+        "Uses your camera to show you as the Future Traveler. Frames stay in this browser.",
+      viewStop: "Camera off",
+      viewLoading: "Waking up the camera...",
+      viewWatching: "Look at the camera: you are the Future Traveler.",
+      viewOn: "You are the Future Traveler.",
+      viewStopped: "The camera is off.",
     };
     this.registerLocalization({
       context: this,
@@ -406,7 +422,7 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
     }
     this.active = true;
     this.phase = "loading";
-    this._status = this.t.loading;
+    this._status = this.viewOnly ? this.t.viewLoading : this.t.loading;
     // the face tracking loads while the camera is asked for
     const tracking = this._loadLandmarker().then(
       () => true,
@@ -484,7 +500,7 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
     this._faceSeen = false;
     this._apply({ traveler: false, goggles: false, art: false });
     if (was && why === "user") {
-      this._status = this.t.stopped;
+      this._status = this.viewOnly ? this.t.viewStopped : this.t.stopped;
     }
     this.dispatchEvent(
       new CustomEvent("future-traveler-ar-stopped", {
@@ -728,6 +744,13 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
     if (before.traveler === next.traveler && before.goggles === next.goggles) {
       return;
     }
+    if (this.viewOnly) {
+      // drawing only: goggles mode is someone else's to change
+      if (this.active && !this._cal) {
+        this._status = next.goggles ? this.t.viewOn : this._watchingText();
+      }
+      return;
+    }
     if (this.active && !this._cal) {
       if (next.goggles !== before.goggles) {
         this._status = next.goggles ? this.t.gogglesOn : this.t.gogglesOff;
@@ -897,6 +920,9 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
   }
 
   _watchingText() {
+    if (this.viewOnly && this.detect === "face") {
+      return this.t.viewWatching;
+    }
     return this.detect === "glasses"
       ? this.t.watchingGlasses
       : this.detect === "face"
@@ -1110,13 +1136,19 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
                     class="hax-ui-btn primary"
                     @click="${() => this.stop()}"
                   >
-                    <simple-icon-lite icon="hax:goggles"></simple-icon-lite>
-                    <span>${this.t.stop}</span>
+                    <simple-icon-lite
+                      icon="${this.viewOnly ? "image:camera-front" : "hax:goggles"}"
+                    ></simple-icon-lite>
+                    <span
+                      >${this.viewOnly ? this.t.viewStop : this.t.stop}</span
+                    >
                   </button>
                 </div>
               `
             : html`
-                <p class="about">${this.t.startAbout}</p>
+                <p class="about">
+                  ${this.viewOnly ? this.t.viewAbout : this.t.startAbout}
+                </p>
                 <div class="actions">
                   ${
                     this.inline
@@ -1137,8 +1169,12 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
                     class="hax-ui-btn primary"
                     @click="${this.start}"
                   >
-                    <simple-icon-lite icon="hax:goggles"></simple-icon-lite>
-                    <span>${this.t.start}</span>
+                    <simple-icon-lite
+                      icon="${this.viewOnly ? "image:camera-front" : "hax:goggles"}"
+                    ></simple-icon-lite>
+                    <span
+                      >${this.viewOnly ? this.t.viewStart : this.t.start}</span
+                    >
                   </button>
                 </div>
               `

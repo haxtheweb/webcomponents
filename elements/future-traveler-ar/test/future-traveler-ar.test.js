@@ -137,6 +137,30 @@ describe("future-traveler-ar", () => {
     expect(GogglesState.on).to.equal(false);
   });
 
+  it("view-only draws you as the Future Traveler and leaves goggles mode alone", async () => {
+    element.viewOnly = true;
+    await element.updateComplete;
+    const start = element.shadowRoot.querySelector("button.primary");
+    expect(start.textContent).to.contain(element.t.viewStart);
+    let told = 0;
+    element.addEventListener("future-traveler-ar-changed", () => told++);
+    element.active = true;
+    element._apply({ traveler: false, goggles: true, art: true });
+    await element.updateComplete;
+    expect(told).to.equal(0);
+    expect(element.goggles).to.equal(true);
+    expect(element._status).to.equal(element.t.viewOn);
+    expect(element.shadowRoot.querySelector(".rims")).to.not.exist;
+    expect(GogglesState.on).to.equal(false);
+    expect(
+      element.shadowRoot.querySelector("button.primary").textContent,
+    ).to.contain(element.t.viewStop);
+    element.stop();
+    await element.updateComplete;
+    expect(told).to.equal(0);
+    expect(element._status).to.equal(element.t.viewStopped);
+  });
+
   it("stopping takes goggles mode off and says why", async () => {
     element.rimsOnly = true;
     let why = null;
