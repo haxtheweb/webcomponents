@@ -61,7 +61,6 @@
   "startWithBlankSiteUsingTheme": "A blank Kit: this theme and one blank Home page",
   "noTemplatesFound": "No Kits Found",
   "failedToLoadData": "Failed to load data: {error}",
-  "noSitesFound": "No Sites Found",
   "templateMissingSkeletonUrl": "This Kit isn't configured yet (missing Kit URL).",
   "templateInvalidSkeletonUrl": "This Kit isn't configured yet (invalid Kit URL).",
   "failedToLoadTemplateSkeleton": "Failed to load the Kit.",

@@ -99,7 +99,6 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
         "A blank Kit: this theme and one blank Home page",
       noTemplatesFound: "No Kits Found",
       failedToLoadData: "Failed to load data: {error}",
-      noSitesFound: "No Sites Found",
       templateMissingSkeletonUrl:
         "This Kit isn't configured yet (missing Kit URL).",
       templateInvalidSkeletonUrl:
@@ -299,12 +298,14 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
             }
           });
         });
-        // Watch for manifest changes and update site results
+        // Watch for manifest changes and update site results. An empty list
+        // counts: after the last site is archived or deleted the cards must
+        // go, or the next render hands the stale sites back to the results.
         autorun(() => {
           const _mobx_val_0 = toJS(store.manifest);
           Promise.resolve().then(() => {
             const manifest = _mobx_val_0;
-            if (manifest && manifest.items && manifest.items.length > 0) {
+            if (manifest && Array.isArray(manifest.items)) {
               this.updateSiteResults();
             }
           });
@@ -1192,6 +1193,16 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
       if (!browse) {
         this.__useCaseParamHandled = true;
       }
+      return;
+    }
+
+    // The blank Kit is not in the Kit list: continueAction(-1) writes
+    // use-case=blank-site while its dialog is open, so a reload or a shared
+    // link reopens that same dialog instead of reporting an unknown Kit.
+    if (this._normalizeUseCaseMachineName(useCaseParam) === "blank-site") {
+      this.__useCaseParamHandled = true;
+      await this.updateComplete;
+      await this.continueAction(-1);
       return;
     }
 
@@ -2906,10 +2917,8 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
       this.returningSites = [...siteItems];
       this.filters = Array.from(this.allFilters).sort(); // Set AFTER all items
       this.filteredSites = [...siteItems];
-
-      if (siteItems.length === 0 && !this.errorMessage) {
-        this.errorMessage = this.t.noSitesFound;
-      }
+      // No sites is not an error: the results list shows its own empty state.
+      // errorMessage is what the Kits area shows when no Kits load.
 
       this.requestUpdate();
       this.loading = false;
