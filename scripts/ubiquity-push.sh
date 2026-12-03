@@ -379,9 +379,10 @@ git tag -a "v$version" -m "v$version"
 git push --follow-tags origin master || { echo "ERROR: git push failed in $PWD; stopping"; exit 1; }
 
 # STEP 5.5 SCHEMA / SPEC PACKAGES
-# validators used by `hax audit schema` (create) and by agents; versioned with
+# validators used by `hax audit schema` (create) and by agents, and the
+# Waypoint and Kit specs; versioned with
 # the ecosystem so every package shares one version number
-for spec in json-outline-schema:master hax-schema:main hax-element-schema:master merlin-schema:main appstore-spec:master; do
+for spec in json-outline-schema:master hax-schema:main hax-element-schema:master merlin-schema:main appstore-spec:master waypoint-schema:main kit-schema:main; do
   repo=${spec%%:*}
   branch=${spec#*:}
   enter ~/haxtheweb/$repo

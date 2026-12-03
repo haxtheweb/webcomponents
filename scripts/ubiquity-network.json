@@ -106,6 +106,22 @@
       "publish": "@haxtheweb/appstore-spec"
     },
     {
+      "repo": "waypoint-schema",
+      "branch": "main",
+      "phase": "core",
+      "versionFile": "package.json",
+      "tag": "commit-and-tag-version",
+      "publish": "@haxtheweb/waypoint-schema"
+    },
+    {
+      "repo": "kit-schema",
+      "branch": "main",
+      "phase": "core",
+      "versionFile": "package.json",
+      "tag": "commit-and-tag-version",
+      "publish": "@haxtheweb/kit-schema"
+    },
+    {
       "repo": "haxcms-desktop",
       "branch": "master",
       "phase": "core",
@@ -206,8 +222,8 @@
       "reason": "deprecated: create and the backends convert content in-process now, so nothing depends on @haxtheweb/open-apis"
     },
     {
-      "repo": "haxcms-plugin-examples",
-      "reason": "not roped into releases yet"
+      "repo": "haxcms-plugins",
+      "reason": "not roped into releases yet (renamed from haxcms-plugin-examples)"
     }
   ]
 }
