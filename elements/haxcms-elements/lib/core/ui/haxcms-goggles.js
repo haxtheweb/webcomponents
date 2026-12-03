@@ -224,7 +224,7 @@ export const GogglesState = Object.assign(
   {
     on: false,
     lensOn: true,
-    // the voice and gaze layer (haxcms-goggles-voice), off until asked for
+    // the voice layer (haxcms-goggles-voice), off until asked for
     voice: false,
   },
   remembered(),
@@ -280,10 +280,10 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
       lens: { type: String, reflect: true },
       phase: { type: String, reflect: true },
       pinned: { type: Boolean, reflect: true },
-      /** the voice and gaze layer is on (GogglesState.voice) */
+      /** the voice layer is on (GogglesState.voice) */
       voice: { type: Boolean, reflect: true },
-      /** the eyes move the lens (hax-goggles-gaze), until a command locks it */
-      followGaze: { type: Boolean, attribute: false },
+      /** how tall the voice strip docked on the pod is; the readout keeps clear of it */
+      voiceRoom: { type: Number, attribute: false },
       _box: { state: true },
       _target: { state: true },
       _pins: { state: true },
@@ -310,7 +310,7 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
     this.phase = "";
     this.pinned = false;
     this.voice = false;
-    this.followGaze = false;
+    this.voiceRoom = 0;
     this._box = null;
     this._target = null;
     this._pins = [];
@@ -555,7 +555,6 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
     this._reflow = this._reflow.bind(this);
     this._sync = this._sync.bind(this);
     this._caught = this._caught.bind(this);
-    this._gaze = this._gaze.bind(this);
     this._errors = [];
     this._docs = {};
   }
@@ -587,8 +586,6 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
     w[method]("keydown", this._keys, true);
     w[method]("scroll", this._reflow, { capture: true, passive: true });
     w[method]("resize", this._reflow);
-    // where the eyes are, from future-traveler-ar's gaze
-    w[method]("hax-goggles-gaze", this._gaze);
     // errors while the goggles are on ride along in a report
     w[method]("error", this._caught);
     w[method]("unhandledrejection", this._caught);
@@ -615,8 +612,6 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
       if (voice) {
         // loaded the first time it is asked for, so it costs nothing until then
         import("./haxcms-goggles-voice.js");
-      } else {
-        this.followGaze = false;
       }
       if (s.on && was) {
         this._status = voice ? this.t.voiceOnSay : this.t.voiceOffSay;
@@ -817,7 +812,14 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
     if (super.willUpdate) {
       super.willUpdate(changed);
     }
-    // the caption repeats the latest status for a few seconds
+    if (changed.has("voiceRoom") || changed.has("voice")) {
+      this.style.setProperty(
+        "--haxcms-goggles-voice-room",
+        (this.voice ? this.voiceRoom : 0) + "px",
+      );
+    }
+    // the caption repeats the latest status for a few seconds (with Voice
+    // on, the voice strip shows it instead, in the same place as what is said)
     if (changed.has("_status") && this._status) {
       this._say = this._status;
       clearTimeout(this._sayTimer);
@@ -1169,7 +1171,7 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
     });
     return out;
   }
-  /* ---------- for voice and gaze (haxcms-goggles-voice) ---------- */
+  /* ---------- for the voice layer (haxcms-goggles-voice) ---------- */
   /** the element the lens points at now, or null */
   get pointedAt() {
     if (!this._target) {
@@ -1181,7 +1183,7 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
   holdOn(el) {
     this._go(el);
   }
-  /** stop holding still: the pointer (or the eyes) move the lens again */
+  /** stop holding still: the pointer moves the lens again */
   letGo() {
     this.pinned = false;
   }
@@ -1215,44 +1217,6 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
     const r = el.getBoundingClientRect();
     this._choose({ node: el, comp: el }, { x: r.left + 12, y: r.bottom });
   }
-  /**
-   * Point the lens at what is at x, y (viewport pixels), the way the
-   * pointer does, unless it is holding still. Returns whether it moved.
-   */
-  lookAt(x, y) {
-    if (!this.looking || this.pinned || this.lens === "translate") {
-      return false;
-    }
-    let hit = globalThis.document.elementFromPoint(x, y);
-    while (hit && hit.shadowRoot) {
-      const inner = hit.shadowRoot.elementFromPoint(x, y);
-      if (!inner || inner === hit) {
-        break;
-      }
-      hit = inner;
-    }
-    const path = [];
-    for (let n = hit; n; n = n.assignedSlot || n.parentNode || n.host) {
-      if (n === this) {
-        // the goggles' own chrome is not something to look at
-        return false;
-      }
-      path.push(n);
-    }
-    const found = path.length ? this._pick({ composedPath: () => path }) : null;
-    if (!found) {
-      return false;
-    }
-    this._look(found, { x: x, y: y });
-    return true;
-  }
-  _gaze(e) {
-    const d = e.detail || {};
-    if (this.followGaze && typeof d.x === "number") {
-      this.lookAt(d.x, d.y);
-    }
-  }
-
   /** hold still on another element: scroll it into view and move the readout to it */
   _go(el) {
     if (!el || !el.isConnected) {
@@ -2601,11 +2565,13 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
       p.x > vw / 2
         ? "right:" + Math.max(vw - p.x + 18, 16) + "px;"
         : "left:" + Math.max(p.x + 18, 16) + "px;";
-    // above or below the pointer, whichever has more room between the top bar and the lens pod
+    // above or below the pointer, whichever has more room between the top
+    // bar and the lens pod (and the voice strip on it)
+    const pod = 84 + (this.voice ? this.voiceRoom : 0);
     const above = p.y - 18 - 76;
-    const below = vh - p.y - 18 - 84;
+    const below = vh - p.y - 18 - pod;
     if (Math.max(above, below) < 300) {
-      return side + "top:76px;max-height:" + (vh - 76 - 84) + "px;";
+      return side + "top:76px;max-height:" + (vh - 76 - pod) + "px;";
     }
     return (
       side +
@@ -3741,7 +3707,7 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
           ><span>${this.t.takeOff}</span>
         </button>
       </div>
-      ${this._say && !this.pinned && !this._issue && !this._tx && !(this.lens === "person" && globalThis.innerWidth < 720) ? html`<p class="caption" aria-hidden="true">${this._say}</p>` : nothing}`;
+      ${this._say && !this.voice && !this.pinned && !this._issue && !this._tx && !(this.lens === "person" && globalThis.innerWidth < 720) ? html`<p class="caption" aria-hidden="true">${this._say}</p>` : nothing}`;
   }
   render() {
     const b = this._box;
@@ -4626,7 +4592,7 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
         .caption {
           position: absolute;
           left: 50%;
-          bottom: 84px;
+          bottom: calc(84px + var(--haxcms-goggles-voice-room, 0px));
           transform: translateX(-50%);
           width: max-content;
           max-width: calc(100vw - 48px);
@@ -4975,7 +4941,7 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
           .card {
             left: 12px;
             right: 12px;
-            bottom: 84px;
+            bottom: calc(84px + var(--haxcms-goggles-voice-room, 0px));
             width: auto;
             max-height: 52dvh;
           }
@@ -4983,13 +4949,13 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
             top: auto;
             left: 12px;
             right: 12px;
-            bottom: 84px;
+            bottom: calc(84px + var(--haxcms-goggles-voice-room, 0px));
             width: auto;
             max-height: 50dvh;
           }
           .issue {
             top: 68px;
-            bottom: 84px;
+            bottom: calc(84px + var(--haxcms-goggles-voice-room, 0px));
             left: 12px;
             right: 12px;
             width: auto;

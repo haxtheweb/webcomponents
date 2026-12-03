@@ -3,86 +3,236 @@
  * @license Apache-2.0, see LICENSE for full text.
  *
  * haxcms-goggles-voice
- * Look, then speak. A layer the goggles draw inside themselves when Voice is
- * on in their pod: say "Future" and a command (Merlin listens, in Santa
- * mode), or press the same command in the bar. Every command drives what
- * the goggles already do: lenses, holding still, moving up and down the
- * elements, flagging an issue.
+ * Point, then speak. One slim strip the goggles dock on top of their pod
+ * when Voice is on there:
  *
- * Picking a target: the pointer by default; "Follow my gaze" lets your eyes
- * pick (the camera, through future-traveler-ar). The first command after
- * that locks the target, and only commands move it until "Follow my gaze"
- * is said again: the highlight never wanders on its own.
+ *   [● Listening]  what you said, always here  [ddd-card · held]  [Commands]
  *
- * Nothing is on by default. Clicking stays the way in; the microphone and
- * the camera each wait for their own yes here, then the browser's prompt,
- * and Merlin asks before any speech would leave the device.
+ * Pick a piece by clicking it (the goggles hold still on it), or by saying
+ * "Future, find" and words on the page or the kind of piece ("Future, find
+ * the video"). Then say "Future" and a command, or press it under
+ * Commands. A command that is not understood opens the list of things to
+ * try; it folds away again as soon as you start talking.
+ *
+ * Listening uses Merlin's own speech (hal-9000): the same consent gate,
+ * the same on-device recognition when the browser has it. It listens
+ * without Merlin's card, so the strip is the one place it shows.
  */
 import { html, css, nothing } from "lit";
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
-import { HaxUiDialogTitlebarStyles } from "@haxtheweb/d-d-d/lib/HaxUiDialogFrame.js";
 import "@haxtheweb/simple-fields/lib/simple-fields-field.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import { openIssuesUrl } from "./haxcms-goggles-report.js";
 
+/** said before every command */
+export const WAKE_WORD = "future";
+
 /**
- * What can be said, in Merlin's phrase grammar ((word) is optional), each
- * with the button that does the same. `run` names the method below.
+ * What can be said, in hal-9000's phrase grammar: (word) is optional,
+ * *name takes the rest of what was said. The first phrase of each is the
+ * one shown in the list of things to try.
  */
 export const GOGGLES_VOICE_COMMANDS = [
   {
-    id: "gaze",
-    say: ["follow my gaze", "follow my eyes"],
-    icon: "image:remove-red-eye",
+    id: "find",
+    say: [
+      "find *what",
+      "go to *what",
+      "select *what",
+      "jump to *what",
+      "where is *what",
+    ],
+    icon: "icons:search",
   },
   {
     id: "up",
-    say: ["(go) up (a level)", "parent"],
+    say: [
+      "up (a level)",
+      "go up (a level)",
+      "parent",
+      "outside",
+      "go out",
+      "zoom out",
+      "bigger",
+    ],
     icon: "icons:arrow-upward",
   },
   {
     id: "down",
-    say: ["drill in", "drill into that", "drill down", "(go) down (a level)"],
+    say: [
+      "drill in",
+      "drill into (that)",
+      "drill down",
+      "down (a level)",
+      "go down (a level)",
+      "inside",
+      "go in",
+      "zoom in",
+      "child",
+    ],
     icon: "icons:arrow-downward",
   },
-  { id: "next", say: ["next (one)"], icon: "icons:arrow-forward" },
-  { id: "back", say: ["back", "previous (one)"], icon: "icons:arrow-back" },
-  { id: "what", say: ["what is this", "what is that"], icon: "icons:code" },
+  {
+    id: "next",
+    say: ["next (one)", "right", "after (that)", "forward"],
+    icon: "icons:arrow-forward",
+  },
+  {
+    id: "back",
+    say: ["back", "previous (one)", "left", "before (that)"],
+    icon: "icons:arrow-back",
+  },
+  {
+    id: "what",
+    say: [
+      "what is this",
+      "what is that",
+      "x-ray",
+      "x ray",
+      "show (me) the code",
+      "explain (this)",
+    ],
+    icon: "icons:code",
+  },
   {
     id: "who",
-    say: ["who made this", "who built this", "who made that"],
+    say: [
+      "who made this",
+      "who made that",
+      "who built this",
+      "who built that",
+      "makers",
+      "credits",
+    ],
     icon: "social:group",
   },
-  { id: "repo", say: ["show (me) the repo"], icon: "icons:open-in-new" },
-  { id: "issues", say: ["show (me) open issues"], icon: "icons:bug-report" },
+  {
+    id: "repo",
+    say: ["show (me) the repo", "repo", "source", "github"],
+    icon: "icons:open-in-new",
+  },
+  {
+    id: "issues",
+    say: ["open issues", "show (me) open issues", "issues", "known problems"],
+    icon: "icons:bug-report",
+  },
   {
     id: "translate",
-    say: ["what can i translate (here)", "translate this"],
+    say: ["translate (this)", "what can i translate (here)", "translation"],
     icon: "icons:translate",
   },
-  { id: "flag", say: ["flag this", "flag that"], icon: "icons:flag" },
+  {
+    id: "flag",
+    say: [
+      "flag this",
+      "flag that",
+      "report (this)",
+      "this is a problem",
+      "there is a problem",
+      "report a problem",
+    ],
+    icon: "icons:flag",
+  },
+  {
+    id: "release",
+    say: ["let go", "release", "unlock", "deselect"],
+    icon: "icons:close",
+  },
+  {
+    id: "help",
+    say: ["help", "what can i say", "commands", "show commands"],
+    icon: "icons:help-outline",
+  },
+  {
+    id: "sleep",
+    say: ["stop listening", "mic off", "go to sleep"],
+    icon: "av:mic-off",
+  },
 ];
 
-/** the Merlin phrase for a command, with the wake word in front */
-export const wakePhrase = (say) => ":name: " + say;
+/** a command's phrase with the wake word in front, for hal-9000 */
+export const wakePhrase = (say) => WAKE_WORD + " " + say;
 
-const ASKED = "haxcms-goggles-voice-asked";
-const remembered = () => {
-  try {
-    return globalThis.sessionStorage.getItem(ASKED) === "1";
-  } catch {
-    return false;
-  }
+/** words to compare: lower case, letters and digits, single spaces */
+const words = (text) =>
+  String(text || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+
+/** the kinds of piece people name, and the tags that are that kind */
+const KINDS = {
+  video: ["video-player", "video", "iframe"],
+  image: ["media-image", "img", "image", "simple-img", "figure"],
+  picture: ["media-image", "img", "image", "simple-img", "figure"],
+  heading: ["h1", "h2", "h3", "h4", "h5", "h6"],
+  title: ["h1", "h2", "h3"],
+  card: ["ddd-card", "card"],
+  tabs: ["a11y-tabs"],
+  tab: ["a11y-tab"],
+  paragraph: ["p"],
+  table: ["editable-table", "table"],
+  list: ["ul", "ol"],
+  quote: ["blockquote", "media-quote"],
+  link: ["a"],
+  button: ["button", "simple-cta"],
+  quiz: ["multiple-choice", "true-false-question", "short-answer-question"],
+  menu: ["site-menu", "nav"],
 };
-const remember = () => {
-  try {
-    globalThis.sessionStorage.setItem(ASKED, "1");
-  } catch {
-    // a private window: asked again next visit
+
+/**
+ * Pieces on the page that fit what was said, best first: the kind of
+ * piece ("video", "card", or a tag said out loud, "grid plate"), else
+ * the smallest piece holding those words. `skip` returns true for
+ * anything that is not page content (the goggles themselves).
+ */
+export function findOnPage(said, root, skip) {
+  const want = words(said)
+    .replace(/^(the|a|an|that|this|my)\s+/, "")
+    .trim();
+  if (!want || !root) {
+    return [];
   }
-};
+  const all = [];
+  const walk = (node) => {
+    for (const el of node.children || []) {
+      if (skip && skip(el)) {
+        continue;
+      }
+      all.push(el);
+      walk(el);
+      if (el.shadowRoot && el.localName.includes("-")) {
+        // a piece's own inside counts too, when it is open
+        walk(el.shadowRoot);
+      }
+    }
+  };
+  walk(root);
+  const visible = (el) => {
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  };
+  // the kind of piece, or its tag said out loud
+  const single = want.replace(/s$/, "");
+  const tags = KINDS[want] || KINDS[single] || [];
+  const byKind = all.filter(
+    (el) =>
+      visible(el) &&
+      (tags.includes(el.localName) ||
+        words(el.localName) === want ||
+        words(el.localName) === single),
+  );
+  if (byKind.length) {
+    return byKind;
+  }
+  // words on the page: the smallest piece that holds them all
+  const holds = all.filter(
+    (el) => visible(el) && words(el.textContent).includes(want),
+  );
+  return holds.filter((el) => !holds.some((o) => o !== el && el.contains(o)));
+}
 
 export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
   static get tag() {
@@ -92,18 +242,20 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
     return {
       /** the haxcms-goggles drawing this */
       goggles: { type: Object, attribute: false },
-      /** Merlin is listening for "Future" */
+      /** listening for "Future" */
       listening: { type: Boolean, reflect: true },
-      /** speech is recognized on this device (null: not known yet) */
+      /** speech is recognized on this device (null: not known) */
       onDevice: { type: Boolean, attribute: false },
-      /** the eyes pick the target */
-      gazeOn: { type: Boolean, reflect: true, attribute: "gaze-on" },
-      _heard: { state: true },
-      _said: { state: true },
-      _box: { state: true },
-      _parent: { state: true },
-      _locked: { state: true },
-      _bar: { state: true },
+      /** the list of commands is open */
+      expanded: { type: Boolean, reflect: true },
+      /** what the line in the strip shows: { kind, text } */
+      _line: { state: true },
+      /** the list opened by itself because something was not understood */
+      _trying: { state: true },
+      _target: { state: true },
+      _held: { state: true },
+      _lift: { state: true },
+      _finding: { state: true },
     };
   }
   constructor() {
@@ -111,22 +263,32 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
     this.goggles = null;
     this.listening = false;
     this.onDevice = null;
-    this.gazeOn = false;
-    this._heard = [];
-    this._said = "";
-    this._box = null;
-    this._parent = null;
-    this._locked = false;
-    this._bar = 0;
+    this.expanded = false;
+    this._line = null;
+    this._trying = false;
+    this._target = "";
+    this._held = false;
+    this._lift = 0;
+    this._finding = false;
+    this._found = { said: "", list: [], at: 0 };
     this.t = this.t || {};
     this.t = {
       ...this.t,
-      barLabel: "Future voice commands",
+      strip: "Voice",
+      listening: "Listening",
+      notListening: "Listen",
+      onDevice: "Speech is recognized on this device.",
+      byBrowser: "Speech is recognized by your browser's speech service.",
       commands: "Commands",
-      ready: "FUTURE · READY",
-      listeningNow: "FUTURE · LISTENING",
-      hint: 'Say "Future", then a command, or press one below.',
-      gaze: "Follow my gaze",
+      idle: 'Say "Future", then a command.',
+      idleOff: "Click a piece, then pick a command.",
+      notUnderstood: "Not a command. Try one of these:",
+      tryTitle: 'Say "Future", then:',
+      nothing: "Nothing picked",
+      held: "{tag} · held",
+      pointing: "{tag}",
+      find: "Find",
+      findLabel: "Words on the page, or a kind of piece (video, card)",
       up: "Up a level",
       down: "Drill in",
       next: "Next",
@@ -135,40 +297,22 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
       who: "Who made this",
       repo: "Show the repo",
       issues: "Open issues",
-      translate: "What can I translate",
+      translate: "Translate",
       flag: "Flag this",
-      listen: "Listen",
-      stopListening: "Stop listening",
-      micOff: "Mic off",
-      micOn: "Mic on",
-      micOnDevice: "Mic on, speech on this device",
-      micBrowser: "Mic on, speech by your browser's service",
-      gazeIsOn: "Gaze on",
-      gazeIsOff: "Gaze off",
-      locked: "Target locked",
-      free: "Target free",
-      targetLocked: "TARGET · {tag} · LOCKED",
-      targetFree: "TARGET · {tag} · FREE",
-      parentOf: "{tag} · parent",
-      pointFirst: "Point at something first, then try again.",
+      release: "Let go",
+      help: "Help",
+      sleep: "Stop listening",
+      sayFind: "find the video",
+      pointFirst: 'Click a piece first, or say "Future, find" and its words.',
+      foundOne: "Found {what}.",
+      foundSome: "Found {what}: {n} of {total}. Say it again for the next.",
+      foundNone: 'Nothing on the page matches "{what}".',
       nothingAbove: "Nothing above this.",
-      nothingInside: "Nothing inside this to drill into.",
+      nothingInside: "Nothing inside this.",
       nothingBeside: "Nothing next to this.",
-      followingGaze: "Following your gaze. The first command locks the target.",
-      followingPointer:
-        "Following your pointer. The first command locks the target.",
-      askTitle: "Contribute with your voice and eyes?",
-      askAbout:
-        "Optional: every command here also works by clicking. You can turn either one off at any time.",
-      askMic: 'Listen for "Future" (microphone)',
-      askMicAbout:
-        "Speech is recognized on this device when your browser can. If it would have to leave the device, you are asked first.",
-      askGaze: "Follow my gaze (webcam)",
-      askGazeAbout:
-        "The camera's frames stay in this browser. A few dots on the screen teach it where you look.",
-      close: "Close",
-      notNow: "Not now",
-      continue: "Continue",
+      letGo: "Let go. Point at something, or find it.",
+      blocked: "The microphone is blocked for this page.",
+      unavailable: "This browser cannot recognize speech.",
     };
     this.registerLocalization({
       context: this,
@@ -179,276 +323,271 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
         ).href + "/../",
     });
     this._frame = this._frame.bind(this);
-    this._consented = this._consented.bind(this);
+    this._interim = this._interim.bind(this);
+    this._matched = this._matched.bind(this);
+    this._noMatch = this._noMatch.bind(this);
+    this._halState = this._halState.bind(this);
   }
   connectedCallback() {
     super.connectedCallback();
     this._raf = globalThis.requestAnimationFrame(this._frame);
-    globalThis.addEventListener("hax-consent-changed", this._consented);
   }
   disconnectedCallback() {
     globalThis.cancelAnimationFrame(this._raf);
-    globalThis.removeEventListener("hax-consent-changed", this._consented);
     this.stopListening();
-    this.stopGaze();
     super.disconnectedCallback();
-  }
-  firstUpdated(changedProperties) {
-    if (super.firstUpdated) {
-      super.firstUpdated(changedProperties);
-    }
-    if (!remembered()) {
-      this.ask();
-    }
   }
 
   /* ---------- following the goggles ---------- */
-  /** each frame: where the target and its parent are, and room for the bar */
   _frame() {
     this._raf = globalThis.requestAnimationFrame(this._frame);
     const g = this.goggles;
     const el = g ? g.pointedAt : null;
-    const box = (n) => {
-      if (!n || !n.isConnected) {
-        return null;
-      }
-      const r = n.getBoundingClientRect();
-      return { x: r.left, y: r.top, w: r.width, h: r.height, tag: n.localName };
-    };
-    const same = (a, b) =>
-      (!a && !b) ||
-      (!!a &&
-        !!b &&
-        a.tag === b.tag &&
-        Math.round(a.x) === Math.round(b.x) &&
-        Math.round(a.y) === Math.round(b.y) &&
-        Math.round(a.w) === Math.round(b.w) &&
-        Math.round(a.h) === Math.round(b.h));
-    const t = box(el);
-    const p = el ? box(g.parentOf(el)) : null;
-    if (!same(t, this._box)) {
-      this._box = t;
+    const tag = el ? el.localName : "";
+    if (tag !== this._target) {
+      this._target = tag;
     }
-    if (!same(p, this._parent)) {
-      this._parent = p;
-    }
-    const locked = !!(g && g.pinned);
-    if (locked !== this._locked) {
-      this._locked = locked;
+    const held = !!(g && g.pinned && el);
+    if (held !== this._held) {
+      this._held = held;
     }
     const pod = g && g.shadowRoot ? g.shadowRoot.querySelector(".pod") : null;
     const lift = pod ? Math.round(pod.getBoundingClientRect().height) : 0;
-    if (lift !== this._bar) {
-      this._bar = lift;
+    if (lift !== this._lift) {
+      this._lift = lift;
     }
+    // the readout keeps clear of the strip
+    const strip = this.shadowRoot
+      ? this.shadowRoot.querySelector(".strip")
+      : null;
+    const room = strip ? Math.round(strip.getBoundingClientRect().height) : 0;
+    if (g && g.voiceRoom !== room) {
+      g.voiceRoom = room;
+    }
+    // what the goggles say shows in the strip's line, where speech shows
+    const status = g ? g._say : "";
+    if (
+      status &&
+      status !== this._status &&
+      !(globalThis.performance.now() < (this._quietUntil || 0))
+    ) {
+      this._line = { kind: "note", text: status };
+    }
+    this._status = status;
   }
 
   /* ---------- the commands ---------- */
-  /** run one command by id; `heard` is what was said, for the line in the bar */
-  run(id, heard) {
-    const cmd = GOGGLES_VOICE_COMMANDS.find((c) => c.id === id);
-    if (!cmd) {
-      return;
+  /** run a command; `heard` is the words that asked for it, `what` a find's words */
+  run(id, heard, what) {
+    if (heard) {
+      this._say("heard", heard);
     }
-    this._said = "";
-    this._heard = [...this._heard, heard || this.t[id]].slice(-4);
     switch (id) {
-      case "gaze":
-        this.followGaze();
+      case "find":
+        this._find(what);
         break;
       case "up":
-        this._up();
+        this._step((g, el) => g.parentOf(el), "nothingAbove");
         break;
       case "down":
-        this._down();
+        this._step((g, el) => g.childOf(el), "nothingInside");
         break;
       case "next":
-        this._sibling(1);
+        this._step((g, el) => g.siblingOf(el, 1), "nothingBeside");
         break;
       case "back":
-        this._sibling(-1);
+        this._step((g, el) => g.siblingOf(el, -1), "nothingBeside");
         break;
       case "what":
-        this._lensOn("code");
+        this._lens("code");
         break;
       case "who":
-        this._lensOn("makers");
+        this._lens("makers");
         break;
       case "repo":
-        this._repo();
+        this._open(
+          (el) => this.goggles.readmeOf(el) || openIssuesUrl(el.localName),
+        );
         break;
       case "issues":
-        this._issues();
+        this._open((el) => openIssuesUrl(el.localName));
         break;
       case "translate":
-        this._translate();
+        this._state({ lens: "translate", lensOn: true, person: null });
         break;
       case "flag":
         this._flag();
         break;
+      case "release":
+        if (this.goggles) {
+          this.goggles.letGo();
+          this._say("note", this.t.letGo);
+        }
+        break;
+      case "help":
+        this.expanded = true;
+        this._trying = false;
+        break;
+      case "sleep":
+        this.stopListening();
+        break;
     }
   }
-  /** the target, held still: a command locks it first */
-  _lock() {
+  _say(kind, text) {
+    this._line = { kind: kind, text: text };
+    // what a command says is not covered by the goggles' own "holding still"
+    this._quietUntil =
+      kind === "idle" ? 0 : globalThis.performance.now() + 1500;
+  }
+  _state(next) {
+    this.goggles.constructor.state.set(next);
+  }
+  /** what the goggles point at, held still: a command holds it first */
+  _hold() {
     const g = this.goggles;
     const el = g ? g.pointedAt : null;
     if (!el) {
-      this._said = this.t.pointFirst;
+      this._say("note", this.t.pointFirst);
       return null;
     }
-    g.followGaze = false;
     if (!g.pinned) {
       g.holdOn(el);
     }
     return el;
   }
-  _move(el, none) {
-    if (el) {
-      this.goggles.holdOn(el);
-    } else {
-      this._said = none;
-    }
-  }
-  followGaze() {
-    const g = this.goggles;
-    if (!g) {
+  _step(to, none) {
+    const el = this._hold();
+    if (!el) {
       return;
     }
-    g.letGo();
-    g.followGaze = this.gazeOn;
-    this._said = this.gazeOn ? this.t.followingGaze : this.t.followingPointer;
-  }
-  _up() {
-    const el = this._lock();
-    if (el) {
-      this._move(this.goggles.parentOf(el), this.t.nothingAbove);
-    }
-  }
-  _down() {
-    const el = this._lock();
-    if (el) {
-      this._move(this.goggles.childOf(el), this.t.nothingInside);
-    }
-  }
-  _sibling(step) {
-    const el = this._lock();
-    if (el) {
-      this._move(this.goggles.siblingOf(el, step), this.t.nothingBeside);
+    const next = to(this.goggles, el);
+    if (next) {
+      this.goggles.holdOn(next);
+    } else {
+      this._say("note", this.t[none]);
     }
   }
   _lens(id) {
-    const el = this._lock();
-    if (!el) {
-      return null;
-    }
-    const State = this.goggles.constructor.state;
-    State.set({ lens: id, lensOn: true, person: null });
-    return el;
-  }
-  _lensOn(id) {
-    const el = this._lens(id);
+    const el = this._hold();
     if (el) {
+      this._state({ lens: id, lensOn: true, person: null });
       this.goggles.holdOn(el);
     }
   }
-  _repo() {
-    const el = this._lock();
+  _open(url) {
+    const el = this._hold();
     if (el) {
-      globalThis.open(
-        this.goggles.readmeOf(el) || openIssuesUrl(el.localName),
-        "_blank",
-        "noopener",
-      );
+      globalThis.open(url(el), "_blank", "noopener");
     }
-  }
-  _issues() {
-    const el = this._lock();
-    if (el) {
-      globalThis.open(openIssuesUrl(el.localName), "_blank", "noopener");
-    }
-  }
-  _translate() {
-    this.goggles.constructor.state.set({
-      lens: "translate",
-      lensOn: true,
-      person: null,
-    });
   }
   _flag() {
-    const el = this._lens("flag");
+    const el = this._hold();
     if (el) {
+      this._state({ lens: "flag", lensOn: true, person: null });
       this.goggles.flag(el);
     }
   }
-
-  /* ---------- Merlin listening ---------- */
-  /** the commands, said after "Future", in Merlin's list */
-  _register(merlin) {
-    GOGGLES_VOICE_COMMANDS.forEach((cmd) => {
-      // Merlin calls context[callback]; one small context per command
-      const heard = { run: () => this.run(cmd.id, this.t[cmd.id]) };
-      cmd.say.forEach((say) => {
-        merlin.addVoiceCommand(wakePhrase(say), heard, "run");
-      });
-    });
-    if (merlin.hal) {
-      merlin.hal.commands = { ...merlin.voiceCommands };
+  /** pick a piece by what it says or what kind it is; again for the next one */
+  _find(what) {
+    const g = this.goggles;
+    const said = words(what);
+    if (!g || !said) {
+      this.expanded = true;
+      return;
     }
+    if (said !== this._found.said) {
+      const list = findOnPage(
+        said,
+        globalThis.document.body,
+        (el) => el === g || el.localName === "haxcms-goggles",
+      );
+      this._found = { said: said, list: list, at: 0 };
+    } else {
+      this._found.at = (this._found.at + 1) % (this._found.list.length || 1);
+    }
+    const { list, at } = this._found;
+    if (!list.length) {
+      this._say("note", this.t.foundNone.replace("{what}", what));
+      return;
+    }
+    if (g.lens !== "code" && g.lens !== "makers") {
+      this._state({ lens: "code", lensOn: true, person: null });
+    }
+    g.holdOn(list[at]);
+    this._say(
+      "note",
+      list.length === 1
+        ? this.t.foundOne.replace("{what}", what)
+        : this.t.foundSome
+            .replace("{what}", what)
+            .replace("{n}", at + 1)
+            .replace("{total}", list.length),
+    );
   }
+
+  /* ---------- listening, through Merlin's hal-9000 ---------- */
   async listen() {
     await import("@haxtheweb/super-daemon/super-daemon.js");
     const merlin = globalThis.SuperDaemonManager.requestAvailability();
-    this._merlin = merlin;
     merlin.voiceSearch = true;
     await merlin.updateComplete;
     // hal-9000 loads the first time voice is wanted
     for (let i = 0; i < 40 && !merlin.hal; i++) {
       await new Promise((r) => setTimeout(r, 50));
     }
-    if (!merlin.hal) {
+    const hal = merlin.hal;
+    if (!hal) {
+      this._say("note", this.t.unavailable);
       return;
     }
-    this._register(merlin);
-    if (await merlin.hal.needsSpeechConsent()) {
-      // Merlin's own panel asks; listening starts once it is allowed
-      this._waitingForConsent = true;
+    if (await hal.needsSpeechConsent()) {
+      // Merlin's consent panel asks first; press Listen again once allowed
       merlin.startListening();
       return;
     }
-    this._santa(true);
-  }
-  _consented(e) {
-    if (
-      this._waitingForConsent &&
-      e.detail &&
-      e.detail.service === "speech" &&
-      e.detail.value === "allow"
-    ) {
-      this._waitingForConsent = false;
-      setTimeout(() => this._santa(true), 0);
-    }
-  }
-  /** Santa mode: always listening, for "Future" and a command */
-  _santa(on) {
-    const merlin = this._merlin;
-    if (!merlin || !merlin.hal) {
-      return;
-    }
-    if (!!merlin.santaMode !== on) {
-      merlin.toggleSantaMode();
-    }
-    this.listening = on;
-    const listener = merlin.hal.listener;
+    this._hal = hal;
+    this._halWas = { toast: hal.toast, auto: hal.auto, commands: hal.commands };
+    const commands = { ...merlin.voiceCommands };
+    GOGGLES_VOICE_COMMANDS.forEach((cmd) => {
+      cmd.say.forEach((say) => {
+        // a find's words are the last thing it caught
+        commands[wakePhrase(say)] = (...caught) =>
+          this.run(cmd.id, "", caught[caught.length - 1]);
+      });
+    });
+    hal.addEventListener("hal-9000-interim", this._interim);
+    hal.addEventListener("hal-9000-matched", this._matched);
+    hal.addEventListener("hal-9000-no-match", this._noMatch);
+    hal.addEventListener("hal-9000-listening-state", this._halState);
+    // the strip is where listening shows: no Merlin card
+    hal.toast = false;
+    hal.auto = true;
+    hal.commands = commands;
+    hal.enabled = true;
+    this.listening = true;
+    const listener = hal.listener;
     this.onDevice =
-      on && listener && typeof listener.onDevice === "boolean"
+      listener && typeof listener.onDevice === "boolean"
         ? listener.onDevice
         : null;
+    this._say("idle", "");
   }
   stopListening() {
-    if (this.listening) {
-      this._santa(false);
+    const hal = this._hal;
+    if (hal) {
+      hal.removeEventListener("hal-9000-interim", this._interim);
+      hal.removeEventListener("hal-9000-matched", this._matched);
+      hal.removeEventListener("hal-9000-no-match", this._noMatch);
+      hal.removeEventListener("hal-9000-listening-state", this._halState);
+      hal.enabled = false;
+      if (this._halWas) {
+        hal.toast = this._halWas.toast;
+        hal.auto = this._halWas.auto;
+        hal.commands = this._halWas.commands;
+      }
     }
-    this._waitingForConsent = false;
+    this._hal = null;
+    this.listening = false;
   }
   _toggleListening() {
     if (this.listening) {
@@ -457,222 +596,225 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
       this.listen();
     }
   }
-
-  /* ---------- the camera, for the eyes ---------- */
-  async startGaze() {
-    await import("@haxtheweb/future-traveler-ar/future-traveler-ar.js");
-    // the goggles by camera may already be running: its eyes are used too
-    let cam = globalThis.document.querySelector("future-traveler-ar");
-    if (!cam) {
-      cam = globalThis.document.createElement("future-traveler-ar");
-      cam.gazeOnly = true;
-      cam.addEventListener("future-traveler-ar-stopped", () => {
-        this.gazeOn = false;
-        if (this.goggles) {
-          this.goggles.followGaze = false;
-        }
-      });
-      globalThis.document.body.appendChild(cam);
-      this._ownCam = cam;
-    }
-    cam.gaze = true;
-    this.gazeOn = true;
-    if (cam.active) {
-      cam.calibrateGaze();
-    } else {
-      cam.start();
-    }
-  }
-  stopGaze() {
-    if (this._ownCam) {
-      this._ownCam.stop();
-      this._ownCam.remove();
-      this._ownCam = null;
-    } else {
-      const cam = globalThis.document.querySelector("future-traveler-ar");
-      if (cam) {
-        cam.gaze = false;
+  /** words so far: they show live, and the list of things to try folds away */
+  _interim(e) {
+    const text = e.detail && e.detail.text;
+    if (text) {
+      this._say("live", text);
+      if (this._trying) {
+        this._trying = false;
+        this.expanded = false;
       }
     }
-    this.gazeOn = false;
-    if (this.goggles) {
-      this.goggles.followGaze = false;
+  }
+  /** a command was heard: what was said shows, without the wake word */
+  _matched(e) {
+    const said = words(e.detail && e.detail.transcript);
+    this._say(
+      "heard",
+      said.startsWith(WAKE_WORD) ? said.slice(WAKE_WORD.length).trim() : said,
+    );
+  }
+  /** something was said that no command took */
+  _noMatch(e) {
+    const heard = ((e.detail && e.detail.alternatives) || [])[0] || "";
+    const said = words(heard);
+    // talk that is not for the goggles is left alone
+    if (!said.startsWith(WAKE_WORD)) {
+      this._say("idle", "");
+      return;
+    }
+    this._say("missed", heard);
+    if (!this.expanded) {
+      this._trying = true;
+      this.expanded = true;
     }
   }
-
-  /* ---------- asking ---------- */
-  ask() {
-    const d = this.shadowRoot.querySelector("dialog");
-    if (d && !d.open) {
-      d.showModal();
+  _halState(e) {
+    const state = e.detail && e.detail.state;
+    if (state === "blocked" || state === "unavailable") {
+      this.stopListening();
+      this._say("note", this.t[state]);
     }
-  }
-  _answer(yes) {
-    remember();
-    const d = this.shadowRoot.querySelector("dialog");
-    if (yes) {
-      const mic = this.shadowRoot.querySelector("#mic");
-      const gaze = this.shadowRoot.querySelector("#gaze");
-      if (mic && mic.value) {
-        this.listen();
-      }
-      if (gaze && gaze.value) {
-        this.startGaze();
-      }
-    }
-    d.close();
   }
 
   /* ---------- drawing ---------- */
-  _micWords() {
-    if (!this.listening) {
-      return this.t.micOff;
+  _renderLine() {
+    const line = this._line;
+    if (!line || line.kind === "idle" || !line.text) {
+      return html`<span class="line quiet"
+        >${this.listening ? this.t.idle : this.t.idleOff}</span
+      >`;
     }
-    if (this.onDevice === true) {
-      return this.t.micOnDevice;
-    }
-    if (this.onDevice === false) {
-      return this.t.micBrowser;
-    }
-    return this.t.micOn;
+    return html`<span class="line ${line.kind}"
+      >${
+        line.kind === "live" || line.kind === "heard" || line.kind === "missed"
+          ? html`“${line.text}”`
+          : line.text
+      }</span
+    >`;
+  }
+  _tryList() {
+    return GOGGLES_VOICE_COMMANDS.filter((c) => c.id !== "sleep").map((c) =>
+      c.id === "find" ? this.t.sayFind : c.say[0].replace(/[()]/g, ""),
+    );
   }
   render() {
-    const b = this._box;
-    const p = this._parent;
+    const target = this._target
+      ? (this._held ? this.t.held : this.t.pointing).replace(
+          "{tag}",
+          this._target,
+        )
+      : this.t.nothing;
     return html`
-      <dialog aria-labelledby="ask-title">
-        <div class="hax-ui-dialog-titlebar">
-          <h2 id="ask-title" class="hax-ui-dialog-title">${this.t.askTitle}</h2>
-          <button
-            type="button"
-            class="hax-ui-dialog-close"
-            aria-label="${this.t.close}"
-            @click="${() => this._answer(false)}"
-          >
-            <simple-icon-lite icon="hax:admin-close"></simple-icon-lite>
-          </button>
-        </div>
-        <div class="ask">
-          <p>${this.t.askAbout}</p>
-          <simple-fields-field
-            id="mic"
-            type="checkbox"
-            label="${this.t.askMic}"
-            description="${this.t.askMicAbout}"
-            .value="${true}"
-          ></simple-fields-field>
-          <simple-fields-field
-            id="gaze"
-            type="checkbox"
-            label="${this.t.askGaze}"
-            description="${this.t.askGazeAbout}"
-          ></simple-fields-field>
-          <div class="row end">
-            <button
-              type="button"
-              class="ghost"
-              @click="${() => this._answer(false)}"
-            >
-              ${this.t.notNow}
-            </button>
-            <button
-              type="button"
-              class="solid"
-              @click="${() => this._answer(true)}"
-            >
-              ${this.t.continue}
-            </button>
-          </div>
-        </div>
-      </dialog>
-      ${
-        p
-          ? html`<div
-              class="parent"
-              aria-hidden="true"
-              style="left:${p.x - 8}px;top:${p.y - 8}px;width:${p.w + 16}px;height:${p.h + 16}px"
-            >
-              <span>${this.t.parentOf.replace("{tag}", p.tag)}</span>
-            </div>`
-          : nothing
-      }
-      ${
-        b
-          ? html`<div
-              class="target"
-              aria-hidden="true"
-              style="left:${b.x - 6}px;top:${b.y - 6}px;width:${b.w + 12}px;height:${b.h + 12}px"
-            >
-              <span
-                >${(this._locked
-                  ? this.t.targetLocked
-                  : this.t.targetFree
-                ).replace("{tag}", b.tag)}</span
-              >
-            </div>`
-          : nothing
-      }
       <section
-        class="bar"
-        style="bottom:${this._bar}px"
-        aria-label="${this.t.barLabel}"
+        class="strip"
+        style="bottom:${Math.max(0, this._lift - 2)}px"
+        aria-label="${this.t.strip}"
       >
-        <div class="row status">
-          <span
-            class="dot ${this.listening ? "live" : ""}"
-            aria-hidden="true"
-          ></span>
-          <span class="mono state"
-            >${this.listening ? this.t.listeningNow : this.t.ready}</span
-          >
-          <span class="heard" role="status" aria-live="polite"
-            >${
-              this._said
-                ? this._said
-                : this._heard.length
-                  ? this._heard.map((h) => `"${h}"`).join(" → ")
-                  : this.t.hint
-            }</span
-          >
-          <span class="mono sensors"
-            >${this._micWords()} ·
-            ${this.gazeOn ? this.t.gazeIsOn : this.t.gazeIsOff} ·
-            ${this._locked ? this.t.locked : this.t.free}</span
-          >
-        </div>
-        <div class="row chips" role="toolbar" aria-label="${this.t.commands}">
-          ${GOGGLES_VOICE_COMMANDS.map(
-            (c) =>
-              html`<button
-                type="button"
-                class="chip"
-                @click="${() => this.run(c.id)}"
-              >
-                <simple-icon-lite icon="${c.icon}"></simple-icon-lite
-                ><span>${this.t[c.id]}</span>
-              </button>`,
-          )}
+        ${
+          this.expanded
+            ? html`<div class="more" id="more">
+                ${
+                  this._trying
+                    ? html`<p class="try-title">${this.t.notUnderstood}</p>
+                        <p class="try">
+                          ${this._tryList().map(
+                            (s) => html`<span>“${WAKE_WORD} ${s}”</span>`,
+                          )}
+                        </p>`
+                    : html`${
+                          this.listening
+                            ? html`<p class="try-title">${this.t.tryTitle}</p>`
+                            : nothing
+                        }
+                        <div
+                          class="cmds"
+                          role="toolbar"
+                          aria-label="${this.t.commands}"
+                        >
+                          ${GOGGLES_VOICE_COMMANDS.filter(
+                            (c) => c.id !== "help" && c.id !== "sleep",
+                          ).map(
+                            (c) =>
+                              html`<button
+                                type="button"
+                                class="cmd"
+                                aria-pressed="${
+                                  c.id === "find"
+                                    ? this._finding
+                                      ? "true"
+                                      : "false"
+                                    : nothing
+                                }"
+                                @click="${() =>
+                                  c.id === "find"
+                                    ? this._askFind()
+                                    : this.run(c.id, this.t[c.id])}"
+                              >
+                                <simple-icon-lite
+                                  icon="${c.icon}"
+                                ></simple-icon-lite
+                                ><span>${this.t[c.id]}</span>
+                              </button>`,
+                          )}
+                        </div>
+                        ${
+                          this._finding
+                            ? html`<div
+                                class="findrow"
+                                @keydown="${this._typedFind}"
+                              >
+                                <simple-fields-field
+                                  id="findtext"
+                                  type="textfield"
+                                  label="${this.t.findLabel}"
+                                ></simple-fields-field>
+                                <button
+                                  type="button"
+                                  class="cmd"
+                                  @click="${this._typedFind}"
+                                >
+                                  <simple-icon-lite
+                                    icon="icons:search"
+                                  ></simple-icon-lite
+                                  ><span>${this.t.find}</span>
+                                </button>
+                              </div>`
+                            : nothing
+                        }`
+                }
+              </div>`
+            : nothing
+        }
+        <div class="row">
           <button
             type="button"
-            class="chip"
+            class="chip mic"
             aria-pressed="${this.listening ? "true" : "false"}"
+            title="${
+              this.listening
+                ? this.onDevice === false
+                  ? this.t.byBrowser
+                  : this.onDevice === true
+                    ? this.t.onDevice
+                    : ""
+                : ""
+            }"
             @click="${this._toggleListening}"
           >
-            <simple-icon-lite
-              icon="${this.listening ? "av:mic-off" : "av:mic"}"
-            ></simple-icon-lite
+            <span class="dot" aria-hidden="true"></span
             ><span
-              >${this.listening ? this.t.stopListening : this.t.listen}</span
+              >${this.listening ? this.t.listening : this.t.notListening}</span
             >
+          </button>
+          <div class="said" role="status" aria-live="polite">
+            ${this._renderLine()}
+          </div>
+          <span class="target ${this._held ? "held" : ""}">${target}</span>
+          <button
+            type="button"
+            class="chip toggle"
+            aria-expanded="${this.expanded ? "true" : "false"}"
+            aria-controls="more"
+            @click="${() => {
+              this.expanded = !this.expanded;
+              this._trying = false;
+            }}"
+          >
+            <simple-icon-lite
+              icon="${this.expanded ? "icons:expand-more" : "icons:expand-less"}"
+            ></simple-icon-lite
+            ><span>${this.t.commands}</span>
           </button>
         </div>
       </section>
     `;
   }
+  /** Find by click: a field opens to type what to look for */
+  async _askFind() {
+    this._finding = !this._finding;
+    if (this._finding) {
+      await this.updateComplete;
+      const field = this.shadowRoot.querySelector("#findtext");
+      if (field) {
+        field.focus();
+      }
+    }
+  }
+  _typedFind(e) {
+    if (e.key && e.key !== "Enter") {
+      return;
+    }
+    const field = this.shadowRoot.querySelector("#findtext");
+    const what = field ? String(field.value || "").trim() : "";
+    if (what) {
+      this.run("find", "", what);
+    }
+  }
   static get styles() {
     return [
       super.styles,
-      ...HaxUiDialogTitlebarStyles,
       css`
         :host {
           position: fixed;
@@ -680,201 +822,170 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
           pointer-events: none;
           display: block;
           font-family: var(--ddd-font-navigation);
-          --gv-navy: var(--ddd-theme-default-nittanyNavy);
-          --gv-yellow: var(--ddd-theme-default-keystoneYellow);
-          --gv-blue: var(--ddd-theme-default-pughBlue);
-          --gv-beaver: var(--ddd-theme-default-beaverBlue);
-          --gv-white: var(--ddd-theme-default-white);
+          color: var(--ddd-theme-default-white, #fff);
         }
-        .mono {
-          font-family: var(--ddd-font-mono, monospace);
-          letter-spacing: 0.06em;
-        }
-        .target,
-        .parent {
+        .strip {
           position: fixed;
-          box-sizing: border-box;
-          border-radius: var(--ddd-radius-md);
-        }
-        .target {
-          border: var(--ddd-border-size-md) solid var(--gv-yellow);
-          box-shadow: 0 0 0 1px var(--gv-navy);
-        }
-        .parent {
-          border: var(--ddd-border-size-sm) dashed var(--gv-beaver);
-          box-shadow: 0 0 0 1px var(--gv-white);
-        }
-        .target span,
-        .parent span {
-          position: absolute;
-          font-family: var(--ddd-font-mono, monospace);
-          font-size: var(--ddd-font-size-4xs);
-          line-height: 1.2;
-          padding: var(--ddd-spacing-1) var(--ddd-spacing-2);
-          border-radius: var(--ddd-radius-xs);
-          white-space: nowrap;
-        }
-        .target span {
-          right: 0;
-          bottom: calc(100% + var(--ddd-spacing-1));
-          background: var(--gv-yellow);
-          color: var(--gv-navy);
-          font-weight: var(--ddd-font-weight-bold);
-        }
-        .parent span {
-          left: var(--ddd-spacing-3);
-          top: calc(100% + var(--ddd-spacing-1));
-          background: var(--gv-white);
-          color: var(--gv-beaver);
-        }
-        .bar {
-          position: fixed;
-          left: var(--ddd-spacing-4);
-          right: var(--ddd-spacing-4);
-          max-height: 45dvh;
-          overflow-y: auto;
-          overscroll-behavior: contain;
+          left: 50%;
+          transform: translateX(-50%);
+          width: min(760px, calc(100vw - 16px));
           box-sizing: border-box;
           pointer-events: auto;
-          background: var(--gv-navy);
-          color: var(--gv-white);
-          border: var(--ddd-border-size-sm) solid var(--gv-yellow);
+          background: var(--haxcms-goggles-band);
+          border: var(--ddd-border-size-sm, 2px) solid
+            var(--haxcms-goggles-lens);
           border-bottom: 0;
-          border-radius: var(--ddd-radius-lg) var(--ddd-radius-lg) 0 0;
-          padding: var(--ddd-spacing-3) var(--ddd-spacing-4);
-          display: flex;
-          flex-direction: column;
-          gap: var(--ddd-spacing-2);
+          border-radius: var(--ddd-radius-md, 12px) var(--ddd-radius-md, 12px) 0
+            0;
+          padding: var(--ddd-spacing-1, 4px) var(--ddd-spacing-2, 8px);
         }
         .row {
           display: flex;
           align-items: center;
-          gap: var(--ddd-spacing-3);
-          flex-wrap: wrap;
+          gap: var(--ddd-spacing-2, 8px);
+          min-height: 32px;
         }
-        .row.end {
-          justify-content: flex-end;
-        }
-        .dot {
-          width: var(--ddd-spacing-3);
-          height: var(--ddd-spacing-3);
-          border-radius: 50%;
-          border: var(--ddd-border-size-sm) solid var(--gv-yellow);
-          box-sizing: border-box;
-        }
-        .dot.live {
-          background: var(--gv-yellow);
-        }
-        .state {
-          color: var(--gv-yellow);
-          font-size: var(--ddd-font-size-4xs);
-        }
-        .heard {
-          flex: 1 1 280px;
-          font-size: var(--ddd-font-size-4xs);
-        }
-        .sensors {
-          color: var(--gv-blue);
-          font-size: var(--ddd-font-size-4xs);
-        }
-        .chips {
-          gap: var(--ddd-spacing-2);
-        }
-        .chip {
+        .chip,
+        .cmd {
           display: inline-flex;
           align-items: center;
-          gap: var(--ddd-spacing-1);
-          min-height: var(--ddd-spacing-10);
-          padding: 0 var(--ddd-spacing-3);
-          border-radius: var(--ddd-radius-rounded);
-          border: var(--ddd-border-size-xs) solid var(--gv-blue);
-          background: transparent;
-          color: var(--gv-white);
+          gap: var(--ddd-spacing-1, 4px);
+          min-height: 32px;
+          padding: 0 var(--ddd-spacing-2, 8px);
+          border-radius: var(--ddd-radius-rounded, 999px);
+          border: 1px solid var(--ddd-theme-default-white, #fff);
+          background: var(--ddd-theme-default-coalyGray, #262626);
+          color: var(--ddd-theme-default-white, #fff);
           font-family: var(--ddd-font-navigation);
-          font-size: var(--ddd-font-size-4xs);
+          font-size: var(--hax-ui-admin-font-size-xs, 12px);
+          white-space: nowrap;
           cursor: pointer;
+          flex: none;
         }
         .chip:hover,
-        .chip:focus-visible,
-        .chip[aria-pressed="true"] {
-          border-color: var(--gv-yellow);
-          border-width: var(--ddd-border-size-sm);
+        .cmd:hover {
+          background: var(--ddd-theme-default-black, #000);
         }
         .chip:focus-visible,
-        dialog button:focus-visible {
-          outline: var(--ddd-border-size-sm) solid var(--gv-yellow);
+        .cmd:focus-visible {
+          outline: 2px solid var(--haxcms-goggles-lens);
           outline-offset: 2px;
         }
-        .chip simple-icon-lite {
-          --simple-icon-width: var(--ddd-icon-4xs);
-          --simple-icon-height: var(--ddd-icon-4xs);
+        .mic[aria-pressed="true"] {
+          background: var(--ddd-theme-default-white, #fff);
+          color: var(--ddd-theme-default-black, #000);
+          border-color: var(--ddd-theme-default-black, #000);
+          font-weight: var(--ddd-font-weight-bold, 700);
+          box-shadow: 0 0 0 2px var(--haxcms-goggles-lens);
+        }
+        .dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          border: 2px solid currentColor;
+        }
+        .mic[aria-pressed="true"] .dot {
+          background: var(--ddd-theme-default-original87Pink, #e4007c);
+          border-color: var(--ddd-theme-default-original87Pink, #e4007c);
+        }
+        @media (prefers-reduced-motion: no-preference) {
+          .mic[aria-pressed="true"] .dot {
+            animation: live 1.6s ease-in-out infinite;
+          }
+        }
+        @keyframes live {
+          50% {
+            opacity: 0.35;
+          }
+        }
+        .said {
+          flex: 1 1 auto;
+          min-width: 0;
+          overflow: hidden;
+        }
+        .line {
+          display: block;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+          font-size: var(--ddd-font-size-4xs, 16px);
+        }
+        .line.quiet,
+        .line.live {
+          font-style: italic;
+        }
+        .line.heard {
+          font-weight: var(--ddd-font-weight-bold, 700);
+        }
+        .target {
+          flex: none;
+          max-width: 30%;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+          font-family: var(--ddd-font-mono, monospace);
+          font-size: var(--hax-ui-admin-font-size-xs, 12px);
+        }
+        .target.held {
+          font-weight: var(--ddd-font-weight-bold, 700);
+        }
+        .more {
+          border-bottom: 1px solid
+            color-mix(
+              in srgb,
+              var(--ddd-theme-default-white, #fff) 40%,
+              transparent
+            );
+          padding: var(--ddd-spacing-1, 4px) 0 var(--ddd-spacing-2, 8px);
+          margin-bottom: var(--ddd-spacing-1, 4px);
+          max-height: 40dvh;
+          overflow-y: auto;
+          overscroll-behavior: contain;
+        }
+        .try-title {
+          margin: 0 0 var(--ddd-spacing-1, 4px);
+          font-size: var(--hax-ui-admin-font-size-xs, 12px);
+          font-weight: var(--ddd-font-weight-bold, 700);
+        }
+        .try {
+          margin: 0;
+          display: flex;
+          flex-wrap: wrap;
+          gap: var(--ddd-spacing-1, 4px) var(--ddd-spacing-3, 12px);
+          font-family: var(--ddd-font-mono, monospace);
+          font-size: var(--hax-ui-admin-font-size-xs, 12px);
+        }
+        .cmd[aria-pressed="true"] {
+          background: var(--ddd-theme-default-white, #fff);
+          color: var(--ddd-theme-default-black, #000);
+        }
+        .findrow {
+          display: flex;
+          align-items: flex-end;
+          gap: var(--ddd-spacing-2, 8px);
+          margin-top: var(--ddd-spacing-2, 8px);
+          padding: var(--ddd-spacing-2, 8px);
+          background: var(--hax-ui-surface, #fff);
+          color: var(--hax-ui-text, #000);
+          border-radius: var(--hax-ui-radius, 4px);
+        }
+        .findrow simple-fields-field {
+          flex: 1 1 auto;
+        }
+        .cmds {
+          display: flex;
+          flex-wrap: wrap;
+          gap: var(--ddd-spacing-1, 4px);
+        }
+        .chip simple-icon-lite,
+        .cmd simple-icon-lite {
+          --simple-icon-width: 16px;
+          --simple-icon-height: 16px;
           --simple-icon-color: currentColor;
         }
-        dialog {
-          pointer-events: auto;
-          max-width: min(560px, calc(100vw - 32px));
-          max-height: calc(100dvh - 32px);
-          overflow-y: auto;
-          box-sizing: border-box;
-          border: 0;
-          border-radius: 8px;
-          padding: 0;
-          background: var(--gv-white);
-          color: var(--ddd-theme-default-coalyGray);
-          color-scheme: light;
-          font-family: var(--ddd-font-primary);
-        }
-        dialog::backdrop {
-          background: rgba(0, 30, 68, 0.6);
-        }
-        .ask {
-          padding: var(--ddd-spacing-6);
-        }
-        dialog p {
-          margin: 0 0 var(--ddd-spacing-4);
-          font-size: var(--ddd-font-size-4xs);
-          line-height: 1.5;
-        }
-        dialog button {
-          min-height: 44px;
-          padding: 0 var(--ddd-spacing-5);
-          border-radius: var(--ddd-radius-rounded);
-          font-family: var(--ddd-font-navigation);
-          font-size: var(--ddd-font-size-4xs);
-          font-weight: var(--ddd-font-weight-bold);
-          cursor: pointer;
-        }
-        dialog .ghost {
-          border: var(--ddd-border-size-sm) solid var(--gv-navy);
-          background: var(--gv-white);
-          color: var(--gv-navy);
-        }
-        dialog .solid {
-          border: var(--ddd-border-size-sm) solid var(--gv-navy);
-          background: var(--gv-navy);
-          color: var(--gv-white);
-        }
-        dialog .solid:hover,
-        dialog .solid:focus-visible {
-          background: var(--gv-beaver);
-        }
         @media (max-width: 600px) {
-          .bar {
-            left: 0;
-            right: 0;
-            padding: var(--ddd-spacing-2) var(--ddd-spacing-3);
-          }
-          .sensors {
-            flex-basis: 100%;
-          }
-          .chips {
-            flex-wrap: nowrap;
-            overflow-x: auto;
-            overscroll-behavior-x: contain;
-            padding-bottom: var(--ddd-spacing-1);
-          }
-          .chip {
-            flex: none;
+          .target {
+            display: none;
           }
         }
       `,

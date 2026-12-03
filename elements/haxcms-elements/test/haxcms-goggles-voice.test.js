@@ -4,11 +4,13 @@ import { GogglesState } from "../lib/core/ui/haxcms-goggles.js";
 import {
   GOGGLES_VOICE_COMMANDS,
   HaxcmsGogglesVoice,
+  WAKE_WORD,
+  findOnPage,
   wakePhrase,
 } from "../lib/core/ui/haxcms-goggles-voice.js";
 import { halCommandToRegExp } from "@haxtheweb/hal-9000/lib/hal-9000-listener.js";
 
-// plain custom elements to look at: an outer one holding three
+// plain custom elements to point at: an outer one holding three
 class VoiceTestOuter extends HTMLElement {}
 class VoiceTestInner extends HTMLElement {}
 if (!globalThis.customElements.get("voice-test-outer")) {
@@ -31,16 +33,20 @@ const takeOff = async () => {
   GogglesState.set({ on: false, voice: false, lens: "code", person: null });
   await waitUntil(() => !goggles(), "the goggles come off");
 };
+const withVoice = async () => {
+  GogglesState.set({ voice: true });
+  await putOn();
+  await waitUntil(() => voice(), "the voice strip is drawn");
+  await voice().updateComplete;
+  return voice();
+};
 
-describe("haxcms-goggles-voice (look, then speak)", () => {
+describe("haxcms-goggles-voice (point, then speak)", () => {
   before(async () => {
     await emulateMedia({ reducedMotion: "reduce" });
-    // these tests are not about the opt-in: it was answered
-    globalThis.sessionStorage.setItem("haxcms-goggles-voice-asked", "1");
   });
   after(async () => {
     await emulateMedia({ reducedMotion: "no-preference" });
-    globalThis.sessionStorage.removeItem("haxcms-goggles-voice-asked");
   });
   afterEach(async () => {
     if (GogglesState.on) {
@@ -48,30 +54,77 @@ describe("haxcms-goggles-voice (look, then speak)", () => {
     }
   });
 
-  it("says every command in Merlin's grammar, after the wake word", () => {
+  it("says every command in hal-9000's grammar, only after the wake word", () => {
     const ids = GOGGLES_VOICE_COMMANDS.map((c) => c.id);
     expect(new Set(ids).size).to.equal(ids.length);
     const el = new HaxcmsGogglesVoice();
+    const all = [];
     GOGGLES_VOICE_COMMANDS.forEach((cmd) => {
       expect(el.t[cmd.id], cmd.id).to.be.a("string");
       cmd.say.forEach((say) => {
-        const re = halCommandToRegExp(
-          wakePhrase(say).replace(":name:", "future"),
-        );
-        // the phrase with its optional words left out
-        const plain = say.replace(/\s*\([^)]*\)\s*/g, " ").trim();
-        expect(re.test("future " + plain), say).to.equal(true);
+        const re = halCommandToRegExp(wakePhrase(say));
+        // the phrase with its optional words left out, a find with words
+        const plain = say
+          .replace(/\s*\([^)]*\)\s*/g, " ")
+          .replace("*what", "the video")
+          .trim();
+        expect(re.test(WAKE_WORD + " " + plain), say).to.equal(true);
         expect(re.test(plain), say).to.equal(false);
+        all.push([cmd.id, re]);
       });
     });
-    expect(
-      halCommandToRegExp("future (go) up (a level)").test(
-        "future go up a level",
-      ),
-    ).to.equal(true);
+    // one thing said is one command: no phrase is taken by two
+    const said = [
+      "future up a level",
+      "future drill in",
+      "future next",
+      "future back",
+      "future who made this",
+      "future show me the repo",
+      "future open issues",
+      "future flag this",
+      "future let go",
+      "future find the video",
+    ];
+    said.forEach((s) => {
+      const ids = new Set(all.filter(([, re]) => re.test(s)).map(([id]) => id));
+      expect(ids.size, s).to.equal(1);
+    });
   });
 
-  it("comes on from the pod and goes off with it", async () => {
+  it("finds pieces by kind, by tag said out loud, and by their words", async () => {
+    const page = await fixture(html`
+      <div>
+        <voice-test-outer>
+          <voice-test-inner>Light reactions</voice-test-inner>
+          <voice-test-inner>Calvin cycle</voice-test-inner>
+        </voice-test-outer>
+        <h2>Photosynthesis basics</h2>
+        <p>Plants turn light into sugar.</p>
+      </div>
+    `);
+    const inner = page.querySelectorAll("voice-test-inner");
+    expect(findOnPage("the heading", page)).to.deep.equal([
+      page.querySelector("h2"),
+    ]);
+    expect(findOnPage("voice test inner", page)).to.deep.equal([...inner]);
+    expect(findOnPage("calvin cycle", page)).to.deep.equal([inner[1]]);
+    // the smallest piece holding the words, not everything around it
+    expect(findOnPage("into sugar", page)).to.deep.equal([
+      page.querySelector("p"),
+    ]);
+    expect(findOnPage("banana", page)).to.deep.equal([]);
+    expect(findOnPage("", page)).to.deep.equal([]);
+    expect(
+      findOnPage(
+        "calvin cycle",
+        page,
+        (el) => el.localName === "voice-test-outer",
+      ),
+    ).to.deep.equal([]);
+  });
+
+  it("comes on from the pod as one strip, and goes off with it", async () => {
     await putOn();
     const g = goggles();
     const button = [...g.shadowRoot.querySelectorAll(".pod button")].find(
@@ -79,17 +132,35 @@ describe("haxcms-goggles-voice (look, then speak)", () => {
     );
     expect(button.getAttribute("aria-pressed")).to.equal("false");
     button.click();
-    await waitUntil(() => voice(), "the voice layer is drawn");
-    expect(GogglesState.voice).to.equal(true);
+    await waitUntil(() => voice(), "the voice strip is drawn");
+    const v = voice();
+    await v.updateComplete;
+    // folded: one row, the mic chip off, the list closed
+    expect(v.expanded).to.equal(false);
+    expect(v.listening).to.equal(false);
+    const mic = v.shadowRoot.querySelector(".mic");
+    expect(mic.getAttribute("aria-pressed")).to.equal("false");
+    expect(mic.textContent.trim()).to.equal(v.t.notListening);
+    await expect(v).shadowDom.to.be.accessible();
+    // the goggles keep their readout clear of it
+    await waitUntil(() => g.voiceRoom > 0, "the strip reports its height");
     await g.updateComplete;
-    expect(button.getAttribute("aria-pressed")).to.equal("true");
-    await voice().updateComplete;
-    await expect(voice()).shadowDom.to.be.accessible();
+    expect(g.style.getPropertyValue("--haxcms-goggles-voice-room")).to.equal(
+      g.voiceRoom + "px",
+    );
+    // Commands opens and folds the list
+    v.shadowRoot.querySelector(".toggle").click();
+    await v.updateComplete;
+    expect(v.shadowRoot.querySelectorAll(".cmd").length).to.be.greaterThan(8);
+    await expect(v).shadowDom.to.be.accessible();
+    v.shadowRoot.querySelector(".toggle").click();
+    await v.updateComplete;
+    expect(v.shadowRoot.querySelector(".more")).to.equal(null);
     button.click();
-    await waitUntil(() => !voice(), "the voice layer goes away");
+    await waitUntil(() => !voice(), "the voice strip goes away");
   });
 
-  it("moves the goggles by command, locking the target first", async () => {
+  it("moves the goggles by command, holding the piece first", async () => {
     const page = await fixture(html`
       <voice-test-outer>
         <voice-test-inner id="a">A</voice-test-inner>
@@ -98,16 +169,14 @@ describe("haxcms-goggles-voice (look, then speak)", () => {
       </voice-test-outer>
     `);
     const [a, b, c] = page.querySelectorAll("voice-test-inner");
-    GogglesState.set({ voice: true });
-    await putOn();
-    await waitUntil(() => voice(), "the voice layer is drawn");
+    const v = await withVoice();
     const g = goggles();
-    const v = voice();
+    g.letGo();
+    g._target = null;
     v.run("up");
-    expect(v._said).to.equal(v.t.pointFirst);
+    expect(v._line.text).to.equal(v.t.pointFirst);
     g.holdOn(b);
     g.letGo();
-    expect(g.pinned).to.equal(false);
     v.run("next");
     expect(g.pinned).to.equal(true);
     expect(g.pointedAt).to.equal(c);
@@ -120,64 +189,63 @@ describe("haxcms-goggles-voice (look, then speak)", () => {
     v.run("down");
     expect(g.pointedAt).to.equal(a);
     v.run("down");
-    expect(v._said).to.equal(v.t.nothingInside);
-    expect(v._heard.length).to.equal(4);
+    expect(v._line.text).to.equal(v.t.nothingInside);
+    v.run("release");
+    expect(g.pinned).to.equal(false);
   });
 
-  it("follows the eyes only after Follow my gaze, until a command locks", async () => {
+  it("finds a piece by name, and the next one when asked again", async () => {
     const page = await fixture(html`
-      <voice-test-outer style="display:block;padding:40px">
-        <voice-test-inner style="display:block;height:60px">A</voice-test-inner>
-        <voice-test-inner style="display:block;height:60px">B</voice-test-inner>
+      <voice-test-outer>
+        <voice-test-inner>Light reactions</voice-test-inner>
+        <voice-test-inner>Calvin cycle</voice-test-inner>
       </voice-test-outer>
     `);
-    const [a, b] = page.querySelectorAll("voice-test-inner");
-    GogglesState.set({ voice: true });
-    await putOn();
-    await waitUntil(() => voice(), "the voice layer is drawn");
+    const inner = page.querySelectorAll("voice-test-inner");
+    const v = await withVoice();
     const g = goggles();
-    const v = voice();
-    const lookAt = (el) => {
-      const r = el.getBoundingClientRect();
-      globalThis.dispatchEvent(
-        new CustomEvent("hax-goggles-gaze", {
-          detail: { x: r.left + 10, y: r.top + 10 },
-        }),
-      );
-    };
-    // the eyes do nothing until asked
-    lookAt(a);
-    expect(g.pointedAt).to.not.equal(a);
-    v.gazeOn = true;
-    v.run("gaze");
-    expect(g.followGaze).to.equal(true);
-    lookAt(a);
-    expect(g.pointedAt).to.equal(a);
-    lookAt(b);
-    expect(g.pointedAt).to.equal(b);
-    // a command locks it: the eyes no longer move it
-    v.run("what");
+    v.run("find", "", "voice test inner");
     expect(g.pinned).to.equal(true);
-    expect(g.followGaze).to.equal(false);
-    lookAt(a);
-    expect(g.pointedAt).to.equal(b);
+    expect(g.pointedAt).to.equal(inner[0]);
+    v.run("find", "", "voice test inner");
+    expect(g.pointedAt).to.equal(inner[1]);
+    expect(v._line.text).to.contain("2");
+    v.run("find", "", "calvin cycle");
+    expect(g.pointedAt).to.equal(inner[1]);
+    v.run("find", "", "nothing like this");
+    expect(v._line.text).to.equal(
+      v.t.foundNone.replace("{what}", "nothing like this"),
+    );
   });
 
-  it("asks before the microphone or camera, once", async () => {
-    globalThis.sessionStorage.removeItem("haxcms-goggles-voice-asked");
-    GogglesState.set({ voice: true });
-    await putOn();
-    await waitUntil(() => voice(), "the voice layer is drawn");
-    const v = voice();
+  it("shows what was said in one place, and what to try when it was not a command", async () => {
+    const v = await withVoice();
+    const line = () => v.shadowRoot.querySelector(".said .line");
+    v._interim({ detail: { text: "future up a" } });
     await v.updateComplete;
-    const d = v.shadowRoot.querySelector("dialog");
-    expect(d.open).to.equal(true);
-    v.shadowRoot.querySelector("dialog .ghost").click();
-    expect(d.open).to.equal(false);
-    expect(v.listening).to.equal(false);
-    expect(v.gazeOn).to.equal(false);
-    expect(
-      globalThis.sessionStorage.getItem("haxcms-goggles-voice-asked"),
-    ).to.equal("1");
+    expect(line().textContent).to.contain("future up a");
+    v._matched({ detail: { transcript: "Future up a level" } });
+    await v.updateComplete;
+    expect(line().textContent).to.contain("up a level");
+    expect(line().textContent).to.not.contain("future");
+    // talk that does not start with the wake word is not for the goggles
+    v._noMatch({ detail: { alternatives: ["pass the salt"] } });
+    await v.updateComplete;
+    expect(v.expanded).to.equal(false);
+    // a command that was not understood opens the list of things to try
+    v._noMatch({ detail: { alternatives: ["future make it purple"] } });
+    await v.updateComplete;
+    expect(v.expanded).to.equal(true);
+    expect(v.shadowRoot.querySelector(".try")).to.not.equal(null);
+    expect(line().textContent).to.contain("future make it purple");
+    // and it folds away once talking starts again
+    v._interim({ detail: { text: "future who" } });
+    await v.updateComplete;
+    expect(v.expanded).to.equal(false);
+    // opened on purpose, it stays open while talking
+    v.run("help");
+    v._interim({ detail: { text: "future who made" } });
+    await v.updateComplete;
+    expect(v.expanded).to.equal(true);
   });
 });
