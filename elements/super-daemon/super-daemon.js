@@ -1935,6 +1935,13 @@ class SuperDaemon extends I18NMixin(SimpleColors) {
     if (super.updated) {
       super.updated(changedProperties);
     }
+    // opening and closing, quietly (not the first render)
+    if (
+      changedProperties.has("opened") &&
+      changedProperties.get("opened") !== undefined
+    ) {
+      this.playSound(this.opened ? "open" : "close");
+    }
     // wand hasa to forcibly be near the target
     if (
       changedProperties.has("activeNode") &&

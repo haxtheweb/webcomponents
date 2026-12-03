@@ -211,32 +211,74 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
   playSound(sound = "coin2") {
     return new Promise((resolve) => {
       if (store.soundStatus && store.appReady) {
-        let playSound = [
-          "click",
-          "click2",
-          "coin",
-          "coin2",
-          "hit",
-          "success",
-        ].includes(sound)
-          ? sound
-          : "hit";
-        this.audio = new Audio(
-          new URL(`./lib/assets/sounds/${playSound}.mp3`, import.meta.url).href,
-        );
-        this.audio.volume = 0.1;
-        this.audio.onended = (_event) => {
-          resolve();
-        };
-        this.audio.play();
-        // resolve after 1s if sound failed to load
-        setTimeout(() => {
-          resolve();
-        }, 1000);
+        // in another time period (the Future Traveler's era, goggles on or
+        // off) the era plays it; today plays the recordings, and makes the
+        // sounds it has no recording of
+        let era = "now";
+        try {
+          era =
+            globalThis.localStorage.getItem("hax-future-traveler-era") || "now";
+        } catch {
+          era = "now";
+        }
+        if (
+          era !== "now" ||
+          [
+            "open",
+            "close",
+            "undo",
+            "redo",
+            "warn",
+            "delete",
+            "achievement",
+            "travel",
+            "goggles-on",
+            "goggles-off",
+          ].includes(sound)
+        ) {
+          import("@haxtheweb/haxcms-elements/lib/core/ui/haxcms-goggles-eras.js")
+            .then((m) => {
+              const lasts = m.playHaxSound(sound);
+              if (lasts > 0) {
+                setTimeout(resolve, lasts);
+              } else {
+                this._playRecorded(sound, resolve);
+              }
+            })
+            .catch(() => this._playRecorded(sound, resolve));
+          return;
+        }
+        this._playRecorded(sound, resolve);
       } else {
         resolve();
       }
     });
+  }
+
+  /** one of HAX's recorded sounds; resolves when it ends (or after 1s) */
+  _playRecorded(sound, resolve) {
+    let playSound = [
+      "click",
+      "click2",
+      "coin",
+      "coin2",
+      "hit",
+      "success",
+    ].includes(sound)
+      ? sound
+      : "hit";
+    this.audio = new Audio(
+      new URL(`./lib/assets/sounds/${playSound}.mp3`, import.meta.url).href,
+    );
+    this.audio.volume = 0.1;
+    this.audio.onended = (_event) => {
+      resolve();
+    };
+    this.audio.play();
+    // resolve after 1s if sound failed to load
+    setTimeout(() => {
+      resolve();
+    }, 1000);
   }
 
   /**

@@ -468,8 +468,18 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
       // the HTML parser closed the <p> before the <ul>; keep that structure
       frag.appendChild(p);
       frag.appendChild(ul);
+      // the lost page: the Future Traveler's flashlight and ways back. The
+      // plain list above is its light DOM, shown until it loads (or if it
+      // can't) and to anything reading the page without running it
+      const view = doc.createElement("site-lost-page");
+      view.missed = route.replace(/^\/+/, "");
+      view.from = this.__lastPage || null;
+      view.appendChild(frag);
       wipeSlot(store.themeElement, "*");
-      store.themeElement.appendChild(frag);
+      store.themeElement.appendChild(view);
+      import("./ui/site-lost-page.js").catch(() => {
+        // the plain list stays
+      });
       this._setThemeBusyState(false);
     }
   }
@@ -1038,6 +1048,10 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
       if (typeof this._networkBar === "function") {
         this._networkBar(newValue);
       }
+      // a new theme has no content; the 404 is drawn here, not fetched
+      if (store.activeId === "404") {
+        this.display404Error();
+      }
     }
   }
   /**
@@ -1589,6 +1603,13 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
           const _mobx_val_0 = toJS(store.activeItem);
           Promise.resolve().then(() => {
             const activeItem = _mobx_val_0;
+            // the last real page, so the 404 can say where a visitor came from
+            if (activeItem && activeItem.id && !activeItem._internalRoute) {
+              this.__lastPage = {
+                title: activeItem.title,
+                slug: activeItem.slug,
+              };
+            }
             if (!activeItem || !activeItem.id) {
               this.__activeItemId = null;
             } else if (activeItem.id !== this.__activeItemId) {
