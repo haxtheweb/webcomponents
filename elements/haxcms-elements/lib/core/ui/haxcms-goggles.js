@@ -3753,6 +3753,7 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
                 // under the readout card and the pod, so neither is covered
                 this.voice && !this.phase
                   ? html`<haxcms-goggles-voice
+                      auto-listen
                       .goggles="${this}"
                     ></haxcms-goggles-voice>`
                   : nothing

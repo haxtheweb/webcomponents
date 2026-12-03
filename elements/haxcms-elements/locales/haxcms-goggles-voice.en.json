@@ -37,5 +37,6 @@
   "nothingBeside": "Nothing next to this.",
   "letGo": "Let go. Point at something, or find it.",
   "blocked": "The microphone is blocked for this page.",
+  "speechStaysOff": "Speech stays off. Every command is under Commands.",
   "unavailable": "This browser cannot recognize speech."
 }

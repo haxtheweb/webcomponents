@@ -26,6 +26,9 @@ import "@haxtheweb/simple-icon/lib/simple-icons.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import { openIssuesUrl } from "./haxcms-goggles-report.js";
 
+/** room kept above the strip for the speech bubble, in px */
+const BUBBLE_LANE = 56;
+
 /** said before every command */
 export const WAKE_WORD = "future";
 
@@ -256,6 +259,12 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
       _held: { state: true },
       _lift: { state: true },
       _finding: { state: true },
+      /** the speech consent panel is showing */
+      _asking: { state: true },
+      /** the speech bubble is showing */
+      _bubble: { state: true },
+      /** start listening as soon as the strip is drawn (Voice turned on) */
+      autoListen: { type: Boolean, attribute: "auto-listen" },
     };
   }
   constructor() {
@@ -270,6 +279,10 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
     this._held = false;
     this._lift = 0;
     this._finding = false;
+    this._asking = false;
+    this._bubble = false;
+    this._speech = null;
+    this.autoListen = false;
     this._found = { said: "", list: [], at: 0 };
     this.t = this.t || {};
     this.t = {
@@ -312,6 +325,7 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
       nothingBeside: "Nothing next to this.",
       letGo: "Let go. Point at something, or find it.",
       blocked: "The microphone is blocked for this page.",
+      speechStaysOff: "Speech stays off. Every command is under Commands.",
       unavailable: "This browser cannot recognize speech.",
     };
     this.registerLocalization({
@@ -323,6 +337,7 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
         ).href + "/../",
     });
     this._frame = this._frame.bind(this);
+    this._consent = this._consent.bind(this);
     this._interim = this._interim.bind(this);
     this._matched = this._matched.bind(this);
     this._noMatch = this._noMatch.bind(this);
@@ -331,9 +346,21 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
   connectedCallback() {
     super.connectedCallback();
     this._raf = globalThis.requestAnimationFrame(this._frame);
+    globalThis.addEventListener("hax-consent-changed", this._consent);
+  }
+  firstUpdated(changedProperties) {
+    if (super.firstUpdated) {
+      super.firstUpdated(changedProperties);
+    }
+    // turning Voice on is asking to be listened to
+    if (this.autoListen) {
+      this.listen();
+    }
   }
   disconnectedCallback() {
     globalThis.cancelAnimationFrame(this._raf);
+    globalThis.removeEventListener("hax-consent-changed", this._consent);
+    clearTimeout(this._bubbleTimer);
     this.stopListening();
     super.disconnectedCallback();
   }
@@ -360,7 +387,10 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
     const strip = this.shadowRoot
       ? this.shadowRoot.querySelector(".strip")
       : null;
-    const room = strip ? Math.round(strip.getBoundingClientRect().height) : 0;
+    // the strip, and the lane above it where the speech bubble shows
+    const room = strip
+      ? Math.round(strip.getBoundingClientRect().height) + BUBBLE_LANE
+      : 0;
     if (g && g.voiceRoom !== room) {
       g.voiceRoom = room;
     }
@@ -435,6 +465,18 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
   }
   _say(kind, text) {
     this._line = { kind: kind, text: text };
+    // what is said shows in the bubble over the strip: while talking, then
+    // for a moment after
+    if (kind === "live" || kind === "heard" || kind === "missed") {
+      this._speech = { kind: kind, text: text };
+      this._bubble = true;
+      clearTimeout(this._bubbleTimer);
+      if (kind !== "live") {
+        this._bubbleTimer = setTimeout(() => {
+          this._bubble = false;
+        }, 3500);
+      }
+    }
     // what a command says is not covered by the goggles' own "holding still"
     this._quietUntil =
       kind === "idle" ? 0 : globalThis.performance.now() + 1500;
@@ -541,13 +583,18 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
       return;
     }
     if (await hal.needsSpeechConsent()) {
-      // Merlin's consent panel asks first; press Listen again once allowed
-      merlin.startListening();
+      // the same consent panel Merlin shows, here in the strip; listening
+      // starts once it is allowed, and Merlin itself never opens
+      await import("@haxtheweb/hax-consent-gate/hax-consent-gate.js");
+      this._asking = true;
       return;
     }
+    this._asking = false;
     this._hal = hal;
     this._halWas = { toast: hal.toast, auto: hal.auto, commands: hal.commands };
-    const commands = { ...merlin.voiceCommands };
+    // only the goggles' commands while Voice listens: nothing said here
+    // reaches Merlin's search or its other commands
+    const commands = {};
     GOGGLES_VOICE_COMMANDS.forEach((cmd) => {
       cmd.say.forEach((say) => {
         // a find's words are the last thing it caught
@@ -589,7 +636,25 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
     this._hal = null;
     this.listening = false;
   }
+  /** the consent panel in the strip was answered */
+  _consent(e) {
+    const d = e.detail || {};
+    if (!this._asking || d.service !== "speech") {
+      return;
+    }
+    this._asking = false;
+    if (d.value === "allow") {
+      this.listen();
+    } else {
+      this._say("note", this.t.speechStaysOff);
+    }
+  }
   _toggleListening() {
+    if (this._asking) {
+      // pressed again while asking: not now
+      this._asking = false;
+      return;
+    }
     if (this.listening) {
       this.stopListening();
     } else {
@@ -641,6 +706,15 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
   /* ---------- drawing ---------- */
   _renderLine() {
     const line = this._line;
+    const speech =
+      line &&
+      (line.kind === "live" || line.kind === "heard" || line.kind === "missed");
+    // what was said is shown in the bubble; the line keeps it for screen readers
+    if (speech && this._bubble) {
+      return html`<span class="line quiet"
+          >${line.kind === "missed" ? this.t.notUnderstood : this.t.idle}</span
+        ><span class="sr-only">“${line.text}”</span>`;
+    }
     if (!line || line.kind === "idle" || !line.text) {
       return html`<span class="line quiet"
         >${this.listening ? this.t.idle : this.t.idleOff}</span
@@ -672,6 +746,24 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
         style="bottom:${Math.max(0, this._lift - 2)}px"
         aria-label="${this.t.strip}"
       >
+        ${
+          this._bubble && this._speech
+            ? html`<div class="bubble ${this._speech.kind}" aria-hidden="true">
+                <span class="bars"><i></i><i></i><i></i></span>
+                <span class="words">“${this._speech.text}”</span>
+              </div>`
+            : nothing
+        }
+        ${
+          this._asking
+            ? html`<div class="ask">
+                <hax-consent-gate
+                  variant="panel"
+                  service="speech"
+                ></hax-consent-gate>
+              </div>`
+            : nothing
+        }
         ${
           this.expanded
             ? html`<div class="more" id="more">
@@ -839,6 +931,108 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
             0;
           padding: var(--ddd-spacing-1, 4px) var(--ddd-spacing-2, 8px);
         }
+        .sr-only {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip: rect(0 0 0 0);
+          white-space: nowrap;
+        }
+        .bubble {
+          position: absolute;
+          left: 50%;
+          bottom: calc(100% + var(--ddd-spacing-3, 12px));
+          transform: translateX(-50%);
+          max-width: calc(100% - 16px);
+          box-sizing: border-box;
+          display: flex;
+          align-items: center;
+          gap: var(--ddd-spacing-3, 12px);
+          padding: var(--ddd-spacing-2, 8px) var(--ddd-spacing-4, 16px);
+          background: var(--hax-ui-surface, #1a1a1a);
+          color: var(--hax-ui-text, #fff);
+          border: var(--ddd-border-size-sm, 2px) solid
+            var(--haxcms-goggles-lens);
+          border-radius: var(--ddd-radius-md, 12px);
+          box-shadow: var(--ddd-boxShadow-md);
+          pointer-events: none;
+        }
+        .bubble::after {
+          content: "";
+          position: absolute;
+          left: 50%;
+          top: 100%;
+          width: 12px;
+          height: 12px;
+          background: inherit;
+          border-right: inherit;
+          border-bottom: inherit;
+          transform: translate(-50%, -6px) rotate(45deg);
+        }
+        .bubble .words {
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+          font-size: var(--ddd-font-size-xs, 20px);
+          font-weight: var(--ddd-font-weight-bold, 700);
+        }
+        .bubble.live .words {
+          font-style: italic;
+          font-weight: var(--ddd-font-weight-regular, 400);
+        }
+        .bubble.missed {
+          border-style: dashed;
+        }
+        .bars {
+          display: inline-flex;
+          align-items: center;
+          gap: 2px;
+          height: 16px;
+          flex: none;
+        }
+        .bars i {
+          display: block;
+          width: 3px;
+          height: 100%;
+          background: var(--haxcms-goggles-lens);
+          border-radius: 2px;
+        }
+        .bars i:nth-child(2) {
+          height: 60%;
+        }
+        .bars i:nth-child(3) {
+          height: 80%;
+        }
+        @media (prefers-reduced-motion: no-preference) {
+          .bubble.live .bars i {
+            animation: talk 0.9s ease-in-out infinite;
+          }
+          .bubble.live .bars i:nth-child(2) {
+            animation-delay: 0.15s;
+          }
+          .bubble.live .bars i:nth-child(3) {
+            animation-delay: 0.3s;
+          }
+        }
+        @keyframes talk {
+          50% {
+            transform: scaleY(0.35);
+          }
+        }
+        .ask {
+          margin-bottom: var(--ddd-spacing-2, 8px);
+          padding: var(--ddd-spacing-2, 8px);
+          background: var(--hax-ui-surface, #fff);
+          color: var(--hax-ui-text, #000);
+          border-radius: var(--hax-ui-radius, 4px);
+        }
+        /* sized like Merlin's: the strip is the frame, no second backdrop */
+        .ask hax-consent-gate {
+          --hax-consent-gate-aspect: auto;
+          --hax-consent-gate-backdrop: transparent;
+          --hax-consent-gate-padding: 0;
+        }
         .row {
           display: flex;
           align-items: center;
@@ -861,6 +1055,13 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
           white-space: nowrap;
           cursor: pointer;
           flex: none;
+          /* a pressed state swaps ink and fill at once: no in-between where
+             dark text sits on a dark fill */
+          transition: none;
+        }
+        .chip *,
+        .cmd * {
+          transition: none;
         }
         .chip:hover,
         .cmd:hover {
