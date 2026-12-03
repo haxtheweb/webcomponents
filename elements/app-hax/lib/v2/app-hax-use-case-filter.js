@@ -1195,6 +1195,16 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
       return;
     }
 
+    // The blank Kit is not in the Kit list: continueAction(-1) writes
+    // use-case=blank-site while its dialog is open, so a reload or a shared
+    // link reopens that same dialog instead of reporting an unknown Kit.
+    if (this._normalizeUseCaseMachineName(useCaseParam) === "blank-site") {
+      this.__useCaseParamHandled = true;
+      await this.updateComplete;
+      await this.continueAction(-1);
+      return;
+    }
+
     if (
       (!Array.isArray(this.items) || this.items.length === 0) &&
       (!Array.isArray(this.__allItems) || this.__allItems.length === 0)

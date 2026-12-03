@@ -1586,3 +1586,50 @@ describe("AppHaxUseCaseFilter template cards", () => {
     el.remove();
   });
 });
+
+describe("AppHaxUseCaseFilter use-case deep link", () => {
+  function linkedFilter(param) {
+    const el = createFilter();
+    el.__importLinkHandled = true;
+    el._getUseCaseParamFromUrl = () => param;
+    Object.defineProperty(el, "updateComplete", {
+      get: () => Promise.resolve(true),
+    });
+    return el;
+  }
+
+  it("reopens the blank Kit dialog for use-case=blank-site", async () => {
+    const el = linkedFilter("blank-site");
+    const opened = [];
+    el.continueAction = async (index) => opened.push(index);
+    const toasts = [];
+    const originalToast = store.toast;
+    store.toast = (msg) => toasts.push(msg);
+    try {
+      await el._maybeAutoOpenUseCaseFromUrl();
+    } finally {
+      store.toast = originalToast;
+    }
+    expect(opened).to.deep.equal([-1]);
+    expect(toasts).to.deep.equal([]);
+    expect(el.__useCaseParamHandled).to.equal(true);
+  });
+
+  it("still reports a Kit that does not exist", async () => {
+    const el = linkedFilter("no-such-kit");
+    el.items = [{ machineName: "course", useCaseTitle: "Course" }];
+    el.continueAction = async () => {
+      throw new Error("continueAction should not run");
+    };
+    const toasts = [];
+    const originalToast = store.toast;
+    store.toast = (msg) => toasts.push(msg);
+    try {
+      await el._maybeAutoOpenUseCaseFromUrl();
+    } finally {
+      store.toast = originalToast;
+    }
+    expect(toasts.length).to.equal(1);
+    expect(toasts[0]).to.contain("no-such-kit");
+  });
+});
