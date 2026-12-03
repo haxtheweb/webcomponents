@@ -40,5 +40,12 @@
   "calOn": "Now put your glasses on and look at the camera.",
   "calDone": "Got it. Glasses on turns goggles mode on.",
   "calNeeded": "Show it your glasses first: press Teach it my glasses.",
-  "stopped": "Goggles off. The camera is off."
+  "stopped": "Goggles off. The camera is off.",
+  "viewStart": "Camera on",
+  "viewAbout": "Uses your camera to show you as the Future Traveler. Frames stay in this browser.",
+  "viewStop": "Camera off",
+  "viewLoading": "Waking up the camera...",
+  "viewWatching": "Look at the camera: you are the Future Traveler.",
+  "viewOn": "You are the Future Traveler.",
+  "viewStopped": "The camera is off."
 }

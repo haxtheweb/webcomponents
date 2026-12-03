@@ -1,5 +1,11 @@
 {
   "lensXray": "X-ray",
+  "lensVoice": "Voice",
+  "voiceOnSay": "Voice on. Say a command, or press one in the bar.",
+  "voiceOffSay": "Voice off.",
+  "lensAr": "AR",
+  "arOnSay": "AR on. The camera shows you as the Future Traveler.",
+  "arOffSay": "AR off. The camera is off.",
   "lensMakers": "Makers",
   "lensFlag": "Flag",
   "lensXraySay": "X-ray lens. Point at anything to see how it is made.",

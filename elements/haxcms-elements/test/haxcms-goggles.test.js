@@ -113,6 +113,34 @@ describe("haxcms-goggles (developer mode)", () => {
     target.remove();
   });
 
+  it("closes the flag form when another lens is picked, and keeps its buttons in view", async () => {
+    const target = globalThis.document.createElement("goggles-test-flag");
+    globalThis.document.body.appendChild(target);
+    GogglesState.set({ on: true, lensOn: true, lens: "flag" });
+    const g = overlay();
+    g.phase = "";
+    g._openIssue(target);
+    await g.updateComplete;
+    const form = g.shadowRoot.querySelector(".issue");
+    // the buttons stay in view while the form scrolls
+    const actions = form.querySelector(":scope > .actions");
+    expect(globalThis.getComputedStyle(actions).position).to.equal("sticky");
+    const box = form.getBoundingClientRect();
+    expect(box.bottom).to.be.at.most(globalThis.innerHeight);
+    expect(actions.getBoundingClientRect().bottom).to.be.at.most(
+      box.bottom + 1,
+    );
+    // the pod sits at the very top of the window
+    expect(
+      g.shadowRoot.querySelector(".pod").getBoundingClientRect().top,
+    ).to.equal(0);
+    GogglesState.set({ lens: "makers" });
+    await g.updateComplete;
+    expect(g._issue).to.equal(null);
+    expect(g.shadowRoot.querySelector(".issue")).to.equal(null);
+    target.remove();
+  });
+
   it("grows the flag into bug, idea, docs and accessibility reports", async () => {
     const target = globalThis.document.createElement("goggles-test-flag");
     target.attachShadow({ mode: "open" }).innerHTML =

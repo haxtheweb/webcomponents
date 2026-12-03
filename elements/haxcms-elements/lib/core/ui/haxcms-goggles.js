@@ -228,6 +228,10 @@ export const GogglesState = Object.assign(
   {
     on: false,
     lensOn: true,
+    // the voice layer (haxcms-goggles-voice), off until asked for
+    voice: false,
+    // the camera showing you as the Future Traveler (future-traveler-ar)
+    ar: false,
   },
   remembered(),
   {
@@ -282,6 +286,12 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
       lens: { type: String, reflect: true },
       phase: { type: String, reflect: true },
       pinned: { type: Boolean, reflect: true },
+      /** the voice layer is on (GogglesState.voice) */
+      voice: { type: Boolean, reflect: true },
+      /** where the voice strip at the top ends (px from the top, its speech bubble included); the readout keeps below it */
+      voiceTop: { type: Number, attribute: false },
+      /** the camera shows you as the Future Traveler (GogglesState.ar) */
+      ar: { type: Boolean, reflect: true },
       _box: { state: true },
       _target: { state: true },
       _pins: { state: true },
@@ -307,6 +317,9 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
     this.lens = "code";
     this.phase = "";
     this.pinned = false;
+    this.voice = false;
+    this.voiceTop = 0;
+    this.ar = false;
     this._box = null;
     this._target = null;
     this._pins = [];
@@ -331,6 +344,12 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
     this.t = {
       ...this.t,
       lensXray: "X-ray",
+      lensVoice: "Voice",
+      voiceOnSay: "Voice on. Say a command, or press one in the bar.",
+      voiceOffSay: "Voice off.",
+      lensAr: "AR",
+      arOnSay: "AR on. The camera shows you as the Future Traveler.",
+      arOffSay: "AR off. The camera is off.",
       lensMakers: "Makers",
       lensFlag: "Flag",
       lensXraySay: "X-ray lens. Point at anything to see how it is made.",
@@ -582,6 +601,7 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
     this._holdLang(false);
     this._watch(false);
     this._markAway(false);
+    this._camera(false);
     super.disconnectedCallback();
   }
   /** the page listeners exist only while the goggles are worn */
@@ -621,6 +641,25 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
     this.person = s.person;
     this.lensOn = s.lensOn;
     this.lens = s.lens;
+    const voice = !!s.voice;
+    if (voice !== this.voice) {
+      this.voice = voice;
+      if (voice) {
+        // loaded the first time it is asked for, so it costs nothing until then
+        import("./haxcms-goggles-voice.js");
+      }
+      if (s.on && was) {
+        this._status = voice ? this.t.voiceOnSay : this.t.voiceOffSay;
+      }
+    }
+    const ar = !!(s.ar && s.on);
+    if (ar !== this.ar) {
+      this.ar = ar;
+      this._camera(ar);
+      if (s.on && was) {
+        this._status = ar ? this.t.arOnSay : this.t.arOffSay;
+      }
+    }
     if (s.on && !was) {
       this._putOn();
     } else if (!s.on && was) {
@@ -639,6 +678,10 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
       if (this.lens !== "translate" || !this.lensOn) {
         this._tx = null;
         this._txMarks = [];
+      }
+      // a form belongs to its lens: another lens closes it
+      if (this.lens !== "flag" || !this.lensOn) {
+        this._closeIssue();
       }
       this._holdLang(this.lens === "translate");
       if (this.lens === "translate" && this.lensOn) {
@@ -847,6 +890,65 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
       still ? 0 : 1700,
     );
   }
+  /**
+   * AR: the camera picture in picture (future-traveler-ar, view-only)
+   * shows you as the Future Traveler. The goggles are already on, so what
+   * it sees never turns them on or off. Nothing of it loads until AR is
+   * first turned on, and turning it off lets go of the camera.
+   */
+  async _camera(on) {
+    this._camWanted = on;
+    if (!on) {
+      const cam = this._cam;
+      this._cam = null;
+      if (cam) {
+        if (cam.active) {
+          cam.stop("removed");
+        }
+        cam.remove();
+      }
+      return;
+    }
+    if (this._cam) {
+      return;
+    }
+    await import("@haxtheweb/future-traveler-ar/future-traveler-ar.js");
+    if (!this._camWanted || this._cam) {
+      return;
+    }
+    const cam = globalThis.document.createElement("future-traveler-ar");
+    this._cam = cam;
+    cam.viewOnly = true;
+    cam.detect = "face";
+    // a small picture in picture by default: the camera and two buttons
+    cam.cameraSize = "small";
+    // its own Camera off button, or closing its card, turns AR off
+    cam.addEventListener("future-traveler-ar-stopped", (e) => {
+      if (e.detail && e.detail.reason === "user" && this._cam === cam) {
+        GogglesState.set({ ar: false });
+      }
+    });
+    cam.addEventListener("future-traveler-ar-closed", () => {
+      if (this._cam === cam) {
+        this._cam = null;
+        GogglesState.set({ ar: false });
+      }
+    });
+    this._placeCamera();
+    globalThis.document.body.appendChild(cam);
+    cam.start();
+  }
+  /**
+   * The camera floats bottom right (the readout card and the issue form
+   * open on the left), above the lens pod and the voice strip
+   */
+  _placeCamera() {
+    if (this._cam) {
+      this._cam.style.setProperty("inset-inline-start", "auto");
+      this._cam.style.setProperty("inset-inline-end", "var(--ddd-spacing-4)");
+      this._cam.style.setProperty("inset-block-end", "var(--ddd-spacing-4)");
+    }
+  }
   /** taking them off plays the put-on in reverse, then the overlay removes itself */
   _takeOff() {
     const still = this._still();
@@ -856,6 +958,10 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
     }
     this._watch(false);
     this._chime("goggles-off");
+    // taking the goggles off turns the camera off too
+    GogglesState.ar = false;
+    this.ar = false;
+    this._camera(false);
     this.pinned = false;
     this._target = null;
     this._box = null;
@@ -886,7 +992,14 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
     if (super.willUpdate) {
       super.willUpdate(changed);
     }
-    // the caption repeats the latest status for a few seconds
+    if (changed.has("voiceTop") || changed.has("voice")) {
+      this.style.setProperty(
+        "--haxcms-goggles-voice-top",
+        (this.voice ? this.voiceTop : 0) + "px",
+      );
+    }
+    // the caption repeats the latest status for a few seconds (with Voice
+    // on, the voice strip shows it instead, in the same place as what is said)
     if (changed.has("_status") && this._status) {
       this._say = this._status;
       clearTimeout(this._sayTimer);
@@ -1242,6 +1355,52 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
       }
     });
     return out;
+  }
+  /* ---------- for the voice layer (haxcms-goggles-voice) ---------- */
+  /** the element the lens points at now, or null */
+  get pointedAt() {
+    if (!this._target) {
+      return null;
+    }
+    return this.lens === "code" ? this._target.node : this._target.comp;
+  }
+  /** hold still on el: scroll it into view and move the readout to it */
+  holdOn(el) {
+    this._go(el);
+  }
+  /** stop holding still: the pointer moves the lens again */
+  letGo() {
+    this.pinned = false;
+  }
+  /** the nearest element el sits inside, or null */
+  parentOf(el) {
+    return el ? this._above(el)[0] || null : null;
+  }
+  /** the first element inside el, or null */
+  childOf(el) {
+    return el ? this._below(el)[0] || null : null;
+  }
+  /** the element `step` places from el among its parent's elements (wrapping), or null */
+  siblingOf(el, step) {
+    const parent = this.parentOf(el);
+    const kin = parent ? this._below(parent) : [];
+    const at = kin.indexOf(el);
+    if (at === -1 || kin.length < 2) {
+      return null;
+    }
+    return kin[(((at + step) % kin.length) + kin.length) % kin.length];
+  }
+  /** the element's README on GitHub, or "" */
+  readmeOf(el) {
+    return el ? this._readmeUrl(el.localName) : "";
+  }
+  /** start a report on el (the flag lens's form) */
+  flag(el) {
+    if (!el) {
+      return;
+    }
+    const r = el.getBoundingClientRect();
+    this._choose({ node: el, comp: el }, { x: r.left + 12, y: r.bottom });
   }
   /** hold still on another element: scroll it into view and move the readout to it */
   _go(el) {
@@ -2591,11 +2750,14 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
       p.x > vw / 2
         ? "right:" + Math.max(vw - p.x + 18, 16) + "px;"
         : "left:" + Math.max(p.x + 18, 16) + "px;";
-    // above or below the pointer, whichever has more room between the top bar and the lens pod
-    const above = p.y - 18 - 76;
-    const below = vh - p.y - 18 - 84;
+    // above or below the pointer, whichever has more room between the top
+    // bars (the lens pod and the voice strip sit up there) and the bottom
+    const pod = 16;
+    const top = Math.max(76, this.voice ? this.voiceTop : 0);
+    const above = p.y - 18 - top;
+    const below = vh - p.y - 18 - pod;
     if (Math.max(above, below) < 300) {
-      return side + "top:76px;max-height:" + (vh - 76 - 84) + "px;";
+      return side + "top:" + top + "px;max-height:" + (vh - top - pod) + "px;";
     }
     return (
       side +
@@ -3653,11 +3815,6 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
         role="toolbar"
         aria-label="${this.t.gogglesLenses}"
       >
-        <simple-icon-lite
-          class="pod-mark"
-          icon="hax:goggles"
-          aria-hidden="true"
-        ></simple-icon-lite>
         ${LENSES.map(
           (l) =>
             html`<button
@@ -3717,6 +3874,24 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
         <button
           type="button"
           class="lens"
+          aria-pressed="${this.voice ? "true" : "false"}"
+          @click="${() => GogglesState.set({ voice: !this.voice })}"
+        >
+          <simple-icon-lite icon="av:mic"></simple-icon-lite
+          ><span>${this.t.lensVoice}</span>
+        </button>
+        <button
+          type="button"
+          class="lens"
+          aria-pressed="${this.ar ? "true" : "false"}"
+          @click="${() => GogglesState.set({ ar: !this.ar })}"
+        >
+          <simple-icon-lite icon="image:camera-front"></simple-icon-lite
+          ><span>${this.t.lensAr}</span>
+        </button>
+        <button
+          type="button"
+          class="lens"
           @click="${() => GogglesState.set({ lensOn: !this.lensOn })}"
         >
           ${lensIcon(!this.lensOn)}<span
@@ -3732,7 +3907,7 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
           ><span>${this.t.takeOff}</span>
         </button>
       </div>
-      ${this._say && !this.pinned && !this._issue && !this._tx && !(this.lens === "person" && globalThis.innerWidth < 720) ? html`<p class="caption" aria-hidden="true">${this._say}</p>` : nothing}`;
+      ${this._say && !this.voice && !this.pinned && !this._issue && !this._tx && !(this.lens === "person" && globalThis.innerWidth < 720) ? html`<p class="caption" aria-hidden="true">${this._say}</p>` : nothing}`;
   }
   render() {
     const b = this._box;
@@ -3772,6 +3947,15 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
                       aria-hidden="true"
                       style="left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px"
                     ></div>`
+                  : nothing
+              }
+              ${
+                // under the readout card and the pod, so neither is covered
+                this.voice && !this.phase
+                  ? html`<haxcms-goggles-voice
+                      auto-listen
+                      .goggles="${this}"
+                    ></haxcms-goggles-voice>`
                   : nothing
               }
               ${this._renderMarks()} ${this._renderPins()} ${this._renderCard()}
@@ -3964,9 +4148,9 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
         }
         .panel {
           position: absolute;
-          top: 76px;
+          top: max(76px, var(--haxcms-goggles-voice-top, 0px));
           right: var(--ddd-spacing-4, 16px);
-          bottom: 92px;
+          bottom: var(--ddd-spacing-4, 16px);
           width: min(380px, calc(100vw - 32px));
           box-sizing: border-box;
           overflow-y: auto;
@@ -4211,12 +4395,46 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
         .card:focus {
           outline: none;
         }
+        /* the forms open under the top bars (the pod, the voice strip),
+           compact, with their buttons always in view */
         .issue {
+          --haxcms-goggles-form-top: max(
+            76px,
+            calc(var(--haxcms-goggles-voice-top, 0px) + 8px)
+          );
           left: 50%;
-          top: 50%;
-          transform: translate(-50%, -50%);
-          width: min(560px, calc(100vw - 32px));
-          max-height: calc(100dvh - 150px);
+          top: var(--haxcms-goggles-form-top);
+          transform: translateX(-50%);
+          width: min(520px, calc(100vw - 32px));
+          max-height: calc(100dvh - var(--haxcms-goggles-form-top) - 16px);
+          padding: var(--ddd-spacing-3, 12px);
+        }
+        .issue h2 {
+          font-size: var(--ddd-font-size-xs, 20px);
+        }
+        .issue button,
+        .issue .actions a {
+          min-height: 32px;
+          padding: 0 var(--ddd-spacing-2, 8px);
+          font-size: var(--hax-ui-admin-font-size-xs, 12px);
+        }
+        .issue > .actions {
+          position: sticky;
+          bottom: calc(-1 * var(--ddd-spacing-3, 12px));
+          z-index: 1;
+          margin: var(--ddd-spacing-3, 12px)
+            calc(-1 * var(--ddd-spacing-3, 12px)) 0;
+          padding: var(--ddd-spacing-2, 8px) var(--ddd-spacing-3, 12px);
+          background: var(--hax-ui-surface);
+          border-top: 1px solid var(--hax-ui-line-strong);
+        }
+        .issue .evidence {
+          gap: var(--ddd-spacing-2, 8px);
+          margin-top: var(--ddd-spacing-2, 8px);
+          font-size: var(--hax-ui-admin-font-size-xs, 12px);
+        }
+        .issue .shot img {
+          max-height: 140px;
         }
         h2,
         h3,
@@ -4401,7 +4619,7 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
         }
         /* the issue's fields are HAX UI simple-fields (HaxUiAdminSimpleFields) */
         .issue simple-fields-field {
-          margin-top: var(--ddd-spacing-3, 12px);
+          margin-top: var(--ddd-spacing-2, 8px);
         }
         .issue simple-fields-field.notes {
           padding-top: var(--ddd-spacing-2, 8px);
@@ -4561,25 +4779,25 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
         }
 
         /* the bridge of the goggles: where the lenses are picked */
+        /* at the very top of the window, one slim row */
         .pod {
           position: absolute;
           left: 50%;
-          bottom: 0;
+          top: 0;
           transform: translateX(-50%);
           display: flex;
           align-items: center;
           gap: var(--ddd-spacing-1, 4px);
           max-width: calc(100vw - 16px);
           box-sizing: border-box;
-          padding: var(--ddd-spacing-2, 8px) var(--ddd-spacing-3, 12px)
-            var(--ddd-spacing-3, 12px);
+          padding: var(--ddd-spacing-1, 4px) var(--ddd-spacing-2, 8px);
           pointer-events: auto;
           background: var(--haxcms-goggles-band);
           border: var(--ddd-border-size-sm, 2px) solid
             var(--haxcms-goggles-lens);
-          border-bottom: 0;
-          border-radius: var(--ddd-radius-lg, 20px) var(--ddd-radius-lg, 20px) 0
-            0;
+          border-top: 0;
+          border-radius: 0 0 var(--ddd-radius-md, 12px)
+            var(--ddd-radius-md, 12px);
           animation: pod-in 380ms 200ms var(--hax-ui-easing, ease-out) both;
         }
         :host(:not([lens-on])) .pod {
@@ -4588,15 +4806,6 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
             var(--haxcms-goggles-band) 60%,
             var(--ddd-theme-default-white, #fff)
           );
-        }
-        .pod-mark {
-          --simple-icon-width: var(--ddd-icon-xs, 32px);
-          --simple-icon-height: var(--ddd-icon-xs, 32px);
-          --simple-icon-color: var(--haxcms-goggles-lens);
-          margin-right: var(--ddd-spacing-1, 4px);
-        }
-        :host(:not([lens-on])) .pod-mark {
-          --simple-icon-color: var(--ddd-theme-default-limestoneGray, #a2aaad);
         }
         .lens-icon .lit {
           fill: var(--haxcms-goggles-lens);
@@ -4612,7 +4821,7 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
         .caption {
           position: absolute;
           left: 50%;
-          bottom: 84px;
+          bottom: var(--ddd-spacing-4, 16px);
           transform: translateX(-50%);
           width: max-content;
           max-width: calc(100vw - 48px);
@@ -4636,11 +4845,10 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
           );
         }
         .pod .lens {
-          min-width: var(--ddd-control-height-md, 48px);
-          min-height: var(--ddd-control-height-md, 48px);
-          flex-direction: column;
-          gap: 0;
-          padding: var(--ddd-spacing-1, 4px) var(--ddd-spacing-2, 8px);
+          min-height: 32px;
+          flex-direction: row;
+          gap: var(--ddd-spacing-1, 4px);
+          padding: 0 var(--ddd-spacing-2, 8px);
           background: var(--haxcms-goggles-button);
           color: var(--haxcms-goggles-button-ink);
           border: 1px solid var(--haxcms-goggles-button-ink);
@@ -4668,7 +4876,7 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
         }
         @keyframes pod-in {
           from {
-            transform: translate(-50%, 100%);
+            transform: translate(-50%, -100%);
           }
           to {
             transform: translate(-50%, 0);
@@ -4970,7 +5178,7 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
           .card {
             left: 12px;
             right: 12px;
-            bottom: 84px;
+            bottom: 12px;
             width: auto;
             max-height: 52dvh;
           }
@@ -4978,13 +5186,13 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
             top: auto;
             left: 12px;
             right: 12px;
-            bottom: 84px;
+            bottom: 12px;
             width: auto;
             max-height: 50dvh;
           }
           .issue {
-            top: 68px;
-            bottom: 84px;
+            top: max(68px, var(--haxcms-goggles-voice-top, 0px));
+            bottom: 12px;
             left: 12px;
             right: 12px;
             width: auto;
@@ -4996,7 +5204,6 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
             padding: var(--ddd-spacing-1, 4px) var(--ddd-spacing-2, 8px)
               var(--ddd-spacing-2, 8px);
           }
-          .pod-mark,
           .pod-split {
             display: none;
           }
@@ -5010,17 +5217,17 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
         }
         /* five lenses and the switches fit a phone: the switches keep their
            icon and their name for screen readers */
-        @media (max-width: 420px) {
+        @media (max-width: 480px) {
           .pod {
             gap: 2px;
             padding-inline: var(--ddd-spacing-1, 4px);
           }
           .pod .lens {
-            min-width: 40px;
-            padding: var(--ddd-spacing-1, 4px) 2px;
-            font-size: 10px;
+            min-width: 32px;
+            padding: 0 4px;
+            font-size: 11px;
           }
-          .pod .lens:not([aria-pressed]) > span:not(.count) {
+          .pod .lens:not([aria-pressed="true"]) > span:not(.count) {
             position: absolute;
             width: 1px;
             height: 1px;
