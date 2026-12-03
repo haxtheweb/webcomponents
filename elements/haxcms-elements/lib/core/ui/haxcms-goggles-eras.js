@@ -169,8 +169,10 @@ export function applyEraFeel(host, era) {
 
 /**
  * The sounds HAX plays, folded to the ones an era voices: a button push
- * (click), a save (success), a cancel or failure (error), a coin, and the
- * goggles going on (goggles-on) and coming off (goggles-off).
+ * (click), a save (success), a cancel or failure (error), a coin, the
+ * goggles going on (goggles-on) and off (goggles-off), arriving in a time
+ * period (travel), opening and closing (quiet), undo, redo, a warning,
+ * a delete and a small achievement.
  */
 export function soundKind(sound) {
   switch (sound) {
@@ -178,6 +180,19 @@ export function soundKind(sound) {
       return "on";
     case "goggles-off":
       return "off";
+    case "travel":
+    case "time-travel":
+      return "travel";
+    case "open":
+    case "close":
+    case "undo":
+    case "redo":
+    case "delete":
+    case "achievement":
+      return sound;
+    case "warn":
+    case "warning":
+      return "warn";
     case "click":
     case "click2":
       return "click";
@@ -405,53 +420,10 @@ const VOICES = {
         { vib: 6 },
       ),
   },
-  wartime: {
-    // a telegraph key: one dit
-    click: (c, o) =>
-      tone(c, o, { type: "square", f: 700, len: 0.06, vol: 0.5 }),
-    // dit dah dit: received
-    success: (c, o) => {
-      tone(c, o, { type: "square", f: 700, len: 0.07, vol: 0.5 });
-      tone(c, o, { type: "square", f: 700, at: 0.11, len: 0.22, vol: 0.5 });
-      return tone(c, o, {
-        type: "square",
-        f: 700,
-        at: 0.37,
-        len: 0.07,
-        vol: 0.5,
-      });
-    },
-    // the signal drops to static
-    error: (c, o) =>
-      Math.max(
-        noise(c, o, { f: 1800, q: 0.5, len: 0.4, vol: 0.8 }),
-        tone(c, o, { type: "sawtooth", f: 110, len: 0.3, vol: 0.3 }),
-      ),
-    coin: (c, o) => {
-      tone(c, o, { type: "square", f: 880, len: 0.06, vol: 0.5 });
-      return tone(c, o, {
-        type: "square",
-        f: 880,
-        at: 0.1,
-        len: 0.06,
-        vol: 0.5,
-      });
-    },
-  },
   tomorrow: {
     // a theremin blip
     click: (c, o) =>
       tone(c, o, { f: 880, to: 1320, len: 0.12, vib: 7, depth: 12 }),
-    // gliding up into orbit
-    success: (c, o) =>
-      tone(c, o, {
-        f: 440,
-        to: 1760,
-        len: 0.8,
-        vib: 6,
-        depth: 18,
-        attack: 0.05,
-      }),
     // falling back to earth
     error: (c, o) =>
       tone(c, o, {
@@ -870,24 +842,6 @@ const ENGAGE = {
         { type: "triangle", vol: 0.7 },
       ) + 0.3,
   },
-  // the set warms up and tunes in; off: the switch, and static fading
-  wartime: {
-    on: (c, o) => {
-      noise(c, o, { f: 800, to: 3000, q: 0.6, len: 0.45, vol: 0.6 });
-      tone(c, o, { f: 300, to: 1000, len: 0.45, vol: 0.25 });
-      return tone(c, o, {
-        type: "square",
-        f: 700,
-        at: 0.5,
-        len: 0.25,
-        vol: 0.45,
-      });
-    },
-    off: (c, o) => {
-      tone(c, o, { type: "square", f: 120, len: 0.04, vol: 0.5 });
-      return noise(c, o, { f: 2000, to: 400, q: 0.5, len: 0.6, vol: 0.6 });
-    },
-  },
   // the theremin whoops into orbit, two beeps; off: it powers down
   tomorrow: {
     on: (c, o) => {
@@ -1106,6 +1060,620 @@ const ENGAGE = {
   },
 };
 
+/*
+ * The rest of an era's sounds, from its instrument: opening and closing
+ * (quiet), undo and redo, a warning, a delete, and a small achievement.
+ * Each era plays them on the instrument it already voices with.
+ */
+const INSTRUMENT = {
+  now: { root: 72, vol: 0.6 },
+  steam: { root: 72, bell: 2.76 },
+  nouveau: { root: 79, type: "triangle" },
+  deco: { root: 67, vib: 5, depth: 4 },
+  tomorrow: { root: 72, vib: 6, depth: 10 },
+  rainbow: {
+    root: 57,
+    type: "sawtooth",
+    filter: { type: "bandpass", f: 700, to: 2600, q: 4 },
+  },
+  stripes: { root: 72, bell: 4 },
+  neon: {
+    root: 69,
+    type: "sawtooth",
+    filter: { f: 3200, to: 800 },
+    echo: [0.15, 0.3],
+    vol: 0.7,
+  },
+  handheld: { root: 72, type: "square", vol: 0.4 },
+  web: { root: 72, type: "triangle" },
+  polygon: { root: 69, bell: 3.5, echo: [0.2, 0.4], vol: 0.7 },
+  flash: { root: 72, slide: true },
+  terminal: { root: 76, type: "square", vol: 0.3 },
+};
+
+/** notes on an era's instrument: [midi, seconds], starting at `at` */
+function play(c, out, I, notes, o = {}) {
+  const dest = I.echo ? echo(c, out, I.echo[0], I.echo[1]) : out;
+  let at = o.at || 0;
+  notes.forEach(([n, len]) => {
+    const f = note(n);
+    const v = (I.vol || 1) * (o.vol || 1);
+    tone(c, dest, {
+      type: I.type || "sine",
+      f: I.slide ? f * 0.75 : f,
+      to: I.slide ? f : undefined,
+      at: at,
+      len: len * 1.6,
+      vol: v,
+      vib: I.vib,
+      depth: I.depth,
+      filter: I.filter,
+    });
+    if (I.bell) {
+      tone(c, dest, { f: f * I.bell, at: at, len: 0.05, vol: v * 0.3 });
+    }
+    at += len;
+  });
+  return at + (I.echo ? 0.4 : 0.1);
+}
+
+function fromInstrument(era, kind) {
+  const I = INSTRUMENT[era];
+  if (!I) {
+    return null;
+  }
+  const r = I.root;
+  switch (kind) {
+    // a quiet step up, a quiet step down
+    case "open":
+      return (c, o) =>
+        play(
+          c,
+          o,
+          I,
+          [
+            [r + 12, 0.05],
+            [r + 19, 0.08],
+          ],
+          { vol: 0.45 },
+        );
+    case "close":
+      return (c, o) =>
+        play(
+          c,
+          o,
+          I,
+          [
+            [r + 19, 0.05],
+            [r + 12, 0.08],
+          ],
+          { vol: 0.45 },
+        );
+    // stepping back, stepping forward
+    case "undo":
+      return (c, o) =>
+        play(
+          c,
+          o,
+          I,
+          [
+            [r + 16, 0.06],
+            [r + 12, 0.06],
+            [r + 7, 0.1],
+          ],
+          { vol: 0.6 },
+        );
+    case "redo":
+      return (c, o) =>
+        play(
+          c,
+          o,
+          I,
+          [
+            [r + 7, 0.06],
+            [r + 12, 0.06],
+            [r + 16, 0.1],
+          ],
+          { vol: 0.6 },
+        );
+    // a minor third, twice: careful
+    case "warn":
+      return (c, o) =>
+        play(c, o, I, [
+          [r + 19, 0.12],
+          [r + 16, 0.12],
+          [r + 19, 0.12],
+          [r + 16, 0.2],
+        ]);
+    // swept away, then a low thunk
+    case "delete":
+      return (c, o) => {
+        noise(c, o, { f: 3500, to: 300, q: 0.8, len: 0.3, vol: 0.5 });
+        return play(c, o, I, [[r - 12, 0.15]], { at: 0.26 });
+      };
+    // a small bright run and a sparkle
+    case "achievement":
+      return (c, o) => {
+        const end = play(c, o, I, [
+          [r + 12, 0.06],
+          [r + 16, 0.06],
+          [r + 19, 0.06],
+          [r + 24, 0.25],
+        ]);
+        tone(c, o, { f: note(r + 36), at: 0.2, len: 0.3, vol: 0.25 });
+        return end;
+      };
+    default:
+      return null;
+  }
+}
+
+/* 1940s: the war effort. A bugle, a field drum, a field radio, a siren. */
+// a bugle plays only its harmonics: C4 G4 C5 E5 G5 C6
+const bugle = (c, out, notes, o = {}) => {
+  let at = o.at || 0;
+  notes.forEach(([n, len, cents]) => {
+    const f = note(n) * Math.pow(2, (cents || 0) / 1200);
+    tone(c, out, {
+      type: "sawtooth",
+      f: f,
+      at: at,
+      len: len * 1.3,
+      attack: 0.03,
+      vib: 5,
+      depth: 3,
+      vol: 0.55 * (o.vol || 1),
+      filter: { f: 1700, q: 1.2 },
+    });
+    tone(c, out, {
+      type: "square",
+      f: f,
+      at: at,
+      len: len * 1.3,
+      attack: 0.03,
+      vol: 0.12 * (o.vol || 1),
+      filter: { f: 1200 },
+    });
+    at += len;
+  });
+  return at + 0.1;
+};
+// one stroke of a field drum
+const snare = (c, out, at = 0, vol = 1) => {
+  noise(c, out, { f: 2200, q: 0.6, len: 0.09, at: at, vol: 0.9 * vol });
+  return tone(c, out, {
+    type: "triangle",
+    f: 200,
+    to: 150,
+    at: at,
+    len: 0.06,
+    vol: 0.5 * vol,
+  });
+};
+// a roll that builds
+const roll = (c, out, len = 0.5, at = 0) => {
+  const hits = Math.round(len / 0.035);
+  for (let i = 0; i < hits; i++) {
+    snare(c, out, at + i * 0.035, 0.3 + (0.7 * i) / hits);
+  }
+  return at + len;
+};
+// metal on metal: dog tags, a medal
+const clink = (c, out, at = 0, vol = 1) => {
+  tone(c, out, { f: 3150, at: at, len: 0.18, vol: 0.4 * vol });
+  return tone(c, out, { f: 4730, at: at, len: 0.12, vol: 0.25 * vol });
+};
+// Morse on the field radio: "." and "-"
+const morse = (c, out, code, at = 0, f = 650) => {
+  code.split("").forEach((s) => {
+    const len = s === "-" ? 0.18 : 0.06;
+    tone(c, out, {
+      type: "square",
+      f: f,
+      at: at,
+      len: len,
+      vol: 0.35,
+      filter: { f: 1400 },
+    });
+    at += len + 0.06;
+  });
+  return at;
+};
+const WARTIME = {
+  // a field drum stroke
+  click: (c, o) => snare(c, o, 0, 0.8) + 0.05,
+  // a flam, then the bugle sounds the charge up to a held top note
+  success: (c, o) => {
+    snare(c, o, 0, 0.6);
+    snare(c, o, 0.03, 1);
+    return bugle(
+      c,
+      o,
+      [
+        [67, 0.11],
+        [72, 0.11],
+        [76, 0.11],
+        [79, 0.45],
+      ],
+      { at: 0.08 },
+    );
+  },
+  // the bugle falls, sour at the bottom, and a muffled drum
+  error: (c, o) => {
+    const end = bugle(c, o, [
+      [76, 0.16],
+      [72, 0.16],
+      [67, 0.4, -45],
+    ]);
+    noise(c, o, { type: "lowpass", f: 300, len: 0.25, at: 0.5, vol: 0.7 });
+    return end;
+  },
+  // dog tags
+  coin: (c, o) => {
+    clink(c, o, 0);
+    return clink(c, o, 0.08, 0.8) + 0.05;
+  },
+  // the field radio's tubes warm up, then Morse for V: dot dot dot dash
+  on: (c, o) => {
+    tone(c, o, {
+      type: "sawtooth",
+      f: 60,
+      to: 120,
+      len: 0.5,
+      attack: 0.2,
+      vol: 0.25,
+      filter: { f: 300 },
+    });
+    noise(c, o, { f: 1500, q: 1.5, len: 0.2, at: 0.3, vol: 0.4 });
+    return morse(c, o, "...-", 0.45);
+  },
+  // squelch, then the tubes power down
+  off: (c, o) => {
+    noise(c, o, { f: 1500, q: 1.5, len: 0.15, vol: 0.6 });
+    return tone(c, o, {
+      type: "sawtooth",
+      f: 220,
+      to: 50,
+      at: 0.12,
+      len: 0.5,
+      vol: 0.3,
+      filter: { f: 600 },
+    });
+  },
+  // the air raid siren, wound up and down
+  warn: (c, o) => {
+    const t = c.currentTime;
+    const osc = c.createOscillator();
+    const env = c.createGain();
+    osc.type = "sawtooth";
+    osc.frequency.setValueAtTime(280, t);
+    osc.frequency.exponentialRampToValueAtTime(720, t + 0.55);
+    osc.frequency.exponentialRampToValueAtTime(300, t + 1.2);
+    const f = c.createBiquadFilter();
+    f.type = "lowpass";
+    f.frequency.value = 1500;
+    env.gain.setValueAtTime(0.0001, t);
+    env.gain.exponentialRampToValueAtTime(LOUD * 0.5, t + 0.2);
+    env.gain.exponentialRampToValueAtTime(0.0001, t + 1.2);
+    osc.connect(f).connect(env).connect(o);
+    osc.start(t);
+    osc.stop(t + 1.25);
+    return 1.25;
+  },
+  // a far-off artillery thump
+  delete: (c, o) => {
+    noise(c, o, { type: "lowpass", f: 400, to: 80, len: 0.5, vol: 1 });
+    return tone(c, o, { f: 90, to: 35, len: 0.45, vol: 0.9 });
+  },
+  // a footlocker latch, a quiet one
+  open: (c, o) =>
+    noise(c, o, { type: "highpass", f: 3000, len: 0.03, vol: 0.4 }) + 0.05,
+  close: (c, o) => {
+    noise(c, o, { type: "highpass", f: 2500, len: 0.03, vol: 0.4 });
+    return (
+      noise(c, o, {
+        type: "highpass",
+        f: 2500,
+        len: 0.03,
+        at: 0.05,
+        vol: 0.3,
+      }) + 0.05
+    );
+  },
+  // two bugle notes, back and forward
+  undo: (c, o) =>
+    bugle(
+      c,
+      o,
+      [
+        [72, 0.09],
+        [67, 0.14],
+      ],
+      { vol: 0.6 },
+    ),
+  redo: (c, o) =>
+    bugle(
+      c,
+      o,
+      [
+        [67, 0.09],
+        [72, 0.14],
+      ],
+      { vol: 0.6 },
+    ),
+  // a medal: the bugle's top three and a clink
+  achievement: (c, o) => {
+    const end = bugle(
+      c,
+      o,
+      [
+        [72, 0.08],
+        [76, 0.08],
+        [79, 0.25],
+      ],
+      { vol: 0.7 },
+    );
+    clink(c, o, 0.3, 0.8);
+    return end;
+  },
+};
+
+/* 1960s: the World's Fair. A brass pickup, celesta over an organ chord. */
+const worldsFair = (c, out, big = false) => {
+  const wet = echo(c, out, 0.2, 0.35);
+  // ba-da-DAAH
+  [
+    [67, 0, 0.1],
+    [67, 0.12, 0.1],
+    [72, 0.24, big ? 0.9 : 0.6],
+  ].forEach(([n, at, len]) =>
+    tone(c, wet, {
+      type: "sawtooth",
+      f: note(n),
+      at: at,
+      len: len,
+      attack: 0.02,
+      vol: 0.45,
+      filter: { f: 2200, q: 1 },
+    }),
+  );
+  // the organ: a major ninth, with a slow wobble
+  [60, 64, 67, 71, 74].forEach((n) => {
+    [1, 2, 3].forEach((h, i) =>
+      tone(c, wet, {
+        f: note(n) * h,
+        at: 0.24,
+        len: big ? 1.6 : 1.2,
+        attack: 0.08,
+        vib: 6,
+        depth: 2,
+        vol: [0.22, 0.1, 0.05][i],
+      }),
+    );
+  });
+  // the celesta runs up over it, and one high star
+  [72, 76, 79, 83, 86, 88].forEach((n, i) => {
+    tone(c, wet, { f: note(n), at: 0.3 + i * 0.07, len: 0.35, vol: 0.4 });
+    tone(c, wet, {
+      f: note(n) * 4,
+      at: 0.3 + i * 0.07,
+      len: 0.05,
+      vol: 0.15,
+    });
+  });
+  tone(c, wet, { f: note(96), at: 0.8, len: 0.6, vol: 0.3 });
+  return big ? 2.2 : 1.7;
+};
+
+/*
+ * Traveling to an era: the sound of arriving there as the Future Traveler,
+ * played when the time period changes.
+ */
+const TRAVEL = {
+  now: (c, o) => {
+    tone(c, o, { f: 400, to: 1600, len: 0.4, attack: 0.05, vol: 0.5 });
+    return run(
+      c,
+      o,
+      [
+        [84, 0.06],
+        [88, 0.06],
+        [91, 0.06],
+        [96, 0.3],
+      ],
+      { at: 0.3, vol: 0.5 },
+    );
+  },
+  // a steam locomotive's whistle, and the engine chuffing in
+  steam: (c, o) => {
+    [0, 0.18, 0.36].forEach((at, i) =>
+      noise(c, o, { f: 900, q: 1, len: 0.12, at: at, vol: 0.3 + i * 0.15 }),
+    );
+    [440, 554, 659].forEach((f) =>
+      tone(c, o, {
+        f: f,
+        at: 0.5,
+        len: 0.9,
+        attack: 0.08,
+        vib: 5,
+        depth: 4,
+        vol: 0.35,
+      }),
+    );
+    return 1.45;
+  },
+  // a carousel's music box flourish, up and back
+  nouveau: (c, o) =>
+    run(
+      c,
+      o,
+      [79, 83, 86, 91, 95, 91, 86, 91].map((n) => [n, 0.07]),
+      { type: "triangle" },
+    ) + 0.3,
+  // a jazz piano "ta-da" with a horn rip
+  deco: (c, o) => {
+    tone(c, o, {
+      type: "sawtooth",
+      f: note(55),
+      to: note(67),
+      len: 0.25,
+      vol: 0.5,
+      filter: { f: 1500, q: 2 },
+    });
+    [60, 64, 67, 70, 74].forEach((n) =>
+      tone(c, o, { type: "triangle", f: note(n), at: 0.25, len: 1, vib: 5 }),
+    );
+    return 1.3;
+  },
+  // a drum roll into the bugle
+  wartime: (c, o) => {
+    roll(c, o, 0.5);
+    return bugle(
+      c,
+      o,
+      [
+        [60, 0.12],
+        [67, 0.12],
+        [72, 0.12],
+        [76, 0.12],
+        [79, 0.5],
+      ],
+      { at: 0.5 },
+    );
+  },
+  // the World of Tomorrow, in full
+  tomorrow: (c, o) => worldsFair(c, o, true),
+  // disco: two kicks and a wah chord
+  rainbow: (c, o) => {
+    [0, 0.25].forEach((at) =>
+      tone(c, o, { f: 150, to: 45, at: at, len: 0.2, vol: 1 }),
+    );
+    [57, 61, 64, 69].forEach((n) =>
+      tone(c, o, {
+        type: "sawtooth",
+        f: note(n),
+        at: 0.5,
+        len: 0.7,
+        vol: 0.4,
+        filter: { type: "bandpass", f: 500, to: 3000, q: 4 },
+      }),
+    );
+    return 1.25;
+  },
+  // a station ID: marimba over a synth bass
+  stripes: (c, o) => {
+    run(
+      c,
+      o,
+      [
+        [36, 0.2],
+        [43, 0.2],
+        [48, 0.4],
+      ],
+      { type: "square", vol: 0.3, filter: { f: 600 } },
+    );
+    [72, 76, 79, 84, 88].forEach((n, i) => {
+      tone(c, o, { f: note(n), at: i * 0.1, len: 0.4 });
+      tone(c, o, { f: note(n) * 4, at: i * 0.1, len: 0.04, vol: 0.3 });
+    });
+    return 0.95;
+  },
+  // a laser zap into an arpeggio, echoing
+  neon: (c, o) => {
+    tone(c, o, { type: "sawtooth", f: 3000, to: 200, len: 0.2, vol: 0.4 });
+    const wet = echo(c, o, 0.14, 0.35);
+    run(
+      c,
+      wet,
+      [57, 60, 64, 69, 72, 76, 81].map((n) => [n, 0.06]),
+      { type: "sawtooth", filter: { f: 4000, to: 900 }, vol: 0.6, at: 0.2 },
+    );
+    return 1.2;
+  },
+  // a cartridge clicks in, then a fast chip sweep up
+  handheld: (c, o) => {
+    noise(c, o, { type: "highpass", f: 2000, len: 0.04, vol: 0.5 });
+    return run(
+      c,
+      o,
+      [60, 64, 67, 72, 76, 79, 84, 88].map((n) => [n, 0.04]),
+      { type: "square", vol: 0.35, at: 0.12 },
+    );
+  },
+  // a modem connects, and a ding
+  web: (c, o) => {
+    noise(c, o, { f: 2400, q: 0.4, len: 0.4, vol: 0.35 });
+    [1650, 1850, 1650, 1850].forEach((f, i) =>
+      tone(c, o, { f: f, at: i * 0.08, len: 0.08, vol: 0.3 }),
+    );
+    tone(c, o, { f: note(88), at: 0.45, len: 0.6, vol: 0.6 });
+    return 1.05;
+  },
+  // a disc spins up into a choir-like chord
+  polygon: (c, o) => {
+    const wet = echo(c, o, 0.25, 0.4);
+    tone(c, wet, {
+      type: "triangle",
+      f: 80,
+      to: 900,
+      len: 0.5,
+      vol: 0.4,
+    });
+    [57, 64, 69, 73, 76].forEach((n) =>
+      tone(c, wet, {
+        type: "sawtooth",
+        f: note(n),
+        at: 0.45,
+        len: 1,
+        attack: 0.15,
+        vol: 0.25,
+        filter: { f: 1400 },
+      }),
+    );
+    return 1.9;
+  },
+  // rewound: zip-zip, a pop and a boing
+  flash: (c, o) => {
+    tone(c, o, { f: 2400, to: 400, len: 0.1 });
+    tone(c, o, { f: 2400, to: 400, at: 0.12, len: 0.1 });
+    tone(c, o, { f: 1400, to: 300, at: 0.26, len: 0.07 });
+    return tone(c, o, {
+      type: "triangle",
+      f: 300,
+      to: 150,
+      at: 0.36,
+      len: 0.4,
+      vib: 14,
+      depth: 40,
+    });
+  },
+  // typing fast at the prompt, then the beep
+  terminal: (c, o) => {
+    for (let i = 0; i < 8; i++) {
+      noise(c, o, {
+        type: "highpass",
+        f: 3000,
+        len: 0.02,
+        at: i * 0.05 + (i % 3) * 0.01,
+        vol: 0.4,
+      });
+    }
+    return tone(c, o, {
+      type: "square",
+      f: 1000,
+      at: 0.5,
+      len: 0.12,
+      vol: 0.3,
+    });
+  },
+};
+
+/** sounds an era plays its own way, ahead of everything else */
+const OVERRIDES = {
+  wartime: WARTIME,
+  tomorrow: { success: (c, o) => worldsFair(c, o) },
+};
+
 /**
  * What each sound is meant to be, so a soundboard (or a person) can judge
  * whether it lands: one short line per era and sound.
@@ -1118,6 +1686,14 @@ export const HAX_GOGGLES_ERA_SOUND_ABOUT = {
     coin: "Recorded coin",
     on: "A soft shimmer up",
     off: "The shimmer back down",
+    travel: "A shimmer and a bright run",
+    open: "A quiet step up",
+    close: "A quiet step down",
+    undo: "Three notes back",
+    redo: "Three notes forward",
+    warn: "A minor third, twice",
+    delete: "Swept away, then a low thunk",
+    achievement: "A small bright run and a sparkle",
   },
   steam: {
     click: "A typewriter key",
@@ -1126,6 +1702,14 @@ export const HAX_GOGGLES_ERA_SOUND_ABOUT = {
     coin: "A register drawer and bell",
     on: "Brass clamps shut, the boiler builds",
     off: "The boiler vents",
+    travel: "A locomotive chuffs in, whistle blowing",
+    open: "A quiet step up",
+    close: "A quiet step down",
+    undo: "Three notes back",
+    redo: "Three notes forward",
+    warn: "A minor third, twice",
+    delete: "Swept away, then a low thunk",
+    achievement: "A small bright run and a sparkle",
   },
   nouveau: {
     click: "One music box tine",
@@ -1134,6 +1718,14 @@ export const HAX_GOGGLES_ERA_SOUND_ABOUT = {
     coin: "Two tines",
     on: "Wound up, then it plays",
     off: "Winding down",
+    travel: "A carousel flourish",
+    open: "A quiet step up",
+    close: "A quiet step down",
+    undo: "Three notes back",
+    redo: "Three notes forward",
+    warn: "A minor third, twice",
+    delete: "Swept away, then a low thunk",
+    achievement: "A small bright run and a sparkle",
   },
   deco: {
     click: "A vibraphone bar",
@@ -1142,22 +1734,46 @@ export const HAX_GOGGLES_ERA_SOUND_ABOUT = {
     coin: "Two vibraphone notes",
     on: "A harp glissando up",
     off: "The glissando down",
+    travel: "A horn rip into a jazz chord",
+    open: "A quiet step up",
+    close: "A quiet step down",
+    undo: "Three notes back",
+    redo: "Three notes forward",
+    warn: "A minor third, twice",
+    delete: "Swept away, then a low thunk",
+    achievement: "A small bright run and a sparkle",
   },
   wartime: {
-    click: "A telegraph dit",
-    success: "Dit dah dit: received",
-    error: "Radio static",
-    coin: "Two dits",
-    on: "The set warms up and tunes in",
-    off: "The switch, static fading",
+    click: "A field drum stroke",
+    success: "A drum flam, the bugle sounds the charge",
+    error: "The bugle falls, sour, a muffled drum",
+    coin: "Dog tags",
+    on: "Field radio tubes warm up, Morse V for victory",
+    off: "Squelch, the tubes power down",
+    travel: "A drum roll into the bugle",
+    open: "A footlocker latch",
+    close: "The latch, twice",
+    undo: "Two bugle notes down",
+    redo: "Two bugle notes up",
+    warn: "The air raid siren",
+    delete: "A far-off artillery thump",
+    achievement: "A bugle and a medal's clink",
   },
   tomorrow: {
     click: "A theremin blip",
-    success: "Gliding up into orbit",
+    success: "The World of Tomorrow: brass pickup, celesta over an organ chord",
     error: "Falling back to earth",
     coin: "A quick whoop",
     on: "Whoop into orbit, two beeps",
     off: "Powering down",
+    travel: "The World of Tomorrow, in full",
+    open: "A quiet step up",
+    close: "A quiet step down",
+    undo: "Three notes back",
+    redo: "Three notes forward",
+    warn: "A minor third, twice",
+    delete: "Swept away, then a low thunk",
+    achievement: "A small bright run and a sparkle",
   },
   rainbow: {
     click: "A clavinet through a wah",
@@ -1166,6 +1782,14 @@ export const HAX_GOGGLES_ERA_SOUND_ABOUT = {
     coin: "Two wah notes",
     on: "A wah chord opens",
     off: "The wah chord closes",
+    travel: "Disco kicks and a wah chord",
+    open: "A quiet step up",
+    close: "A quiet step down",
+    undo: "Three notes back",
+    redo: "Three notes forward",
+    warn: "A minor third, twice",
+    delete: "Swept away, then a low thunk",
+    achievement: "A small bright run and a sparkle",
   },
   stripes: {
     click: "An FM marimba",
@@ -1174,6 +1798,14 @@ export const HAX_GOGGLES_ERA_SOUND_ABOUT = {
     coin: "Two high marimba notes",
     on: "The tube set thumps on, a jingle",
     off: "The picture shrinks to a dot",
+    travel: "A station ID over synth bass",
+    open: "A quiet step up",
+    close: "A quiet step down",
+    undo: "Three notes back",
+    redo: "Three notes forward",
+    warn: "A minor third, twice",
+    delete: "Swept away, then a low thunk",
+    achievement: "A small bright run and a sparkle",
   },
   neon: {
     click: "Detuned saws",
@@ -1182,6 +1814,14 @@ export const HAX_GOGGLES_ERA_SOUND_ABOUT = {
     coin: "Two notes with an echo",
     on: "A synth riser",
     off: "The filter falls shut",
+    travel: "A laser zap into an arpeggio",
+    open: "A quiet step up",
+    close: "A quiet step down",
+    undo: "Three notes back",
+    redo: "Three notes forward",
+    warn: "A minor third, twice",
+    delete: "Swept away, then a low thunk",
+    achievement: "A small bright run and a sparkle",
   },
   handheld: {
     click: "A square-wave tick",
@@ -1190,6 +1830,14 @@ export const HAX_GOGGLES_ERA_SOUND_ABOUT = {
     coin: "Two notes up",
     on: "The power switch, a boot chirp",
     off: "A blip down as the screen fades",
+    travel: "A cartridge clicks in, a chip sweep",
+    open: "A quiet step up",
+    close: "A quiet step down",
+    undo: "Three notes back",
+    redo: "Three notes forward",
+    warn: "A minor third, twice",
+    delete: "Swept away, then a low thunk",
+    achievement: "A small bright run and a sparkle",
   },
   web: {
     click: "A MIDI woodblock",
@@ -1198,6 +1846,14 @@ export const HAX_GOGGLES_ERA_SOUND_ABOUT = {
     coin: "Two MIDI notes",
     on: "Dialing in",
     off: "Hanging up",
+    travel: "A modem connects, and a ding",
+    open: "A quiet step up",
+    close: "A quiet step down",
+    undo: "Three notes back",
+    redo: "Three notes forward",
+    warn: "A minor third, twice",
+    delete: "Swept away, then a low thunk",
+    achievement: "A small bright run and a sparkle",
   },
   polygon: {
     click: "A glassy bell",
@@ -1206,6 +1862,14 @@ export const HAX_GOGGLES_ERA_SOUND_ABOUT = {
     coin: "Two bells with an echo",
     on: "A deep whoosh into a bell chord",
     off: "The room empties",
+    travel: "A disc spins up into a choir chord",
+    open: "A quiet step up",
+    close: "A quiet step down",
+    undo: "Three notes back",
+    redo: "Three notes forward",
+    warn: "A minor third, twice",
+    delete: "Swept away, then a low thunk",
+    achievement: "A small bright run and a sparkle",
   },
   flash: {
     click: "A cartoon pop",
@@ -1214,6 +1878,14 @@ export const HAX_GOGGLES_ERA_SOUND_ABOUT = {
     coin: "Two quick zips",
     on: "A zip up and a pop",
     off: "A zip down",
+    travel: "Rewound: zip-zip, pop, boing",
+    open: "A quiet step up",
+    close: "A quiet step down",
+    undo: "Three notes back",
+    redo: "Three notes forward",
+    warn: "A minor third, twice",
+    delete: "Swept away, then a low thunk",
+    achievement: "A small bright run and a sparkle",
   },
   terminal: {
     click: "A key",
@@ -1222,6 +1894,14 @@ export const HAX_GOGGLES_ERA_SOUND_ABOUT = {
     coin: "Three quick beeps",
     on: "A power hum, the ready beep",
     off: "A beep, then quiet",
+    travel: "Fast typing, then the beep",
+    open: "A quiet step up",
+    close: "A quiet step down",
+    undo: "Three notes back",
+    redo: "Three notes forward",
+    warn: "A minor third, twice",
+    delete: "Swept away, then a low thunk",
+    achievement: "A small bright run and a sparkle",
   },
 };
 
@@ -1233,23 +1913,36 @@ export const HAX_GOGGLES_SOUND_KINDS = [
   "coin",
   "on",
   "off",
+  "travel",
+  "open",
+  "close",
+  "undo",
+  "redo",
+  "warn",
+  "delete",
+  "achievement",
 ];
 
 /** the recipe for a sound in an era, if it has one */
 function recipe(era, kind) {
-  const everyday = VOICES[era];
-  if (everyday && everyday[kind]) {
-    return everyday[kind];
+  const look = [OVERRIDES[era], VOICES[era], ENGAGE[era]];
+  for (const set of look) {
+    if (set && set[kind]) {
+      return set[kind];
+    }
   }
-  return ENGAGE[era] ? ENGAGE[era][kind] : null;
+  if (kind === "travel") {
+    return TRAVEL[era] || null;
+  }
+  return fromInstrument(era, kind);
 }
 
 /**
  * Whether an era has its own everyday sounds (push, save, cancel, coin).
- * Today plays the recorded ones; only its goggles on/off are made here.
+ * Today plays the recorded ones for those; everything else it makes here.
  */
 export function eraHasVoice(era) {
-  return !!VOICES[era];
+  return era !== "now" && !!recipe(era, "click");
 }
 
 /**

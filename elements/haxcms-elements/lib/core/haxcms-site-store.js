@@ -17,6 +17,20 @@ import { DeviceDetails } from "@haxtheweb/replace-tag/lib/PerformanceDetect.js";
 import { SimpleIconsetStore } from "@haxtheweb/simple-icon/lib/simple-iconset.js";
 import { parsePreviewFrameName } from "./utils/HAXCMSPreview.js";
 import { I18NManagerStore } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
+// sounds with no recording (app-hax/lib/assets/sounds): the goggles' era
+// sounds make them (lib/core/ui/haxcms-goggles-eras.js)
+const MADE_SOUNDS = [
+  "open",
+  "close",
+  "undo",
+  "redo",
+  "warn",
+  "delete",
+  "achievement",
+  "travel",
+  "goggles-on",
+  "goggles-off",
+];
 configure({ enforceActions: false }); // strict mode off
 /**
  * A JSON Outline Schema item id (or parent) as a string: a whole number
@@ -451,13 +465,27 @@ class Store {
     }
   }
 
-  playSound(sound) {
+  /**
+   * Play a HAX sound. With the goggles on in another era, that era plays it.
+   * Sounds HAX has no recording of (open, close, undo, redo, warn, delete,
+   * achievement, travel, goggles-on/off) are made by the goggles' era
+   * sounds, loaded the first time one is wanted. `era` plays it in that
+   * era instead (travel names the era being arrived in).
+   */
+  playSound(sound, era) {
     if (this.soundStatus && this.appReady) {
       // the goggles are on in another era: it plays the sound its own way
       if (
+        !era &&
         globalThis.HAXGogglesVoice &&
         globalThis.HAXGogglesVoice.play(sound) > 0
       ) {
+        return;
+      }
+      if (era || MADE_SOUNDS.includes(sound)) {
+        import("./ui/haxcms-goggles-eras.js")
+          .then((m) => m.playEraSound(era || "now", sound))
+          .catch(() => {});
         return;
       }
       try {
@@ -1735,6 +1763,12 @@ class HAXCMSSiteStore extends HTMLElement {
     // source for reading in the store if different than default site.json
     this.source = "";
     globalThis.addEventListener("playaudio", this.playSoundEvent.bind(this));
+    // arriving in another time period as the Future Traveler: its sound
+    globalThis.addEventListener("hax-future-traveler-era-changed", (e) => {
+      if (e.detail && e.detail.era) {
+        this.store.playSound("travel", e.detail.era);
+      }
+    });
     globalThis.addEventListener(
       "hax-tray-status-changed",
       this.trayStatusChanged.bind(this),
@@ -1942,11 +1976,20 @@ class HAXCMSSiteStore extends HTMLElement {
     });
   }
   trayStatusChanged(e) {
+    const was = this.store.trayStatus;
     this.store.trayStatus = e.detail;
+    // the block tray opening and closing, quietly
+    if (was !== undefined && was !== e.detail) {
+      if (e.detail === "collapsed") {
+        this.store.playSound("close");
+      } else if (was === "collapsed") {
+        this.store.playSound("open");
+      }
+    }
   }
   // play sound on event
   playSoundEvent(e) {
-    this.store.playSound(e.detail.sound);
+    this.store.playSound(e.detail.sound, e.detail.era);
   }
   connectedCallback() {
     globalThis.document.body.appendChild(this.store.themeStyleElement);

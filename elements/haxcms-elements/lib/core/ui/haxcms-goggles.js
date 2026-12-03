@@ -736,9 +736,8 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
       return;
     }
     this._setEra(era);
+    // the store plays arriving in the era (travel) for every era change
     this._status = this.t.timePeriodSay.replace("{era}", this._eraName());
-    // hear where you landed
-    store.playSound("click");
   }
   _eraStored(e) {
     if (e.key === "hax-future-traveler-era") {

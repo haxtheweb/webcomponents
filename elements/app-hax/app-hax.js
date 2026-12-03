@@ -219,6 +219,27 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
           setTimeout(resolve, lasts);
           return;
         }
+        // no recording of it (open, close, undo, redo, warn, delete,
+        // achievement, travel): made by the goggles' era sounds, in today's
+        if (
+          [
+            "open",
+            "close",
+            "undo",
+            "redo",
+            "warn",
+            "delete",
+            "achievement",
+            "travel",
+            "goggles-on",
+            "goggles-off",
+          ].includes(sound)
+        ) {
+          import("@haxtheweb/haxcms-elements/lib/core/ui/haxcms-goggles-eras.js")
+            .then((m) => setTimeout(resolve, m.playEraSound("now", sound)))
+            .catch(() => resolve());
+          return;
+        }
         let playSound = [
           "click",
           "click2",

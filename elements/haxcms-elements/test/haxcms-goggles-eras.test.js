@@ -99,6 +99,21 @@ describe("haxcms-goggles eras: each time period's tint and sounds", () => {
     });
   });
 
+  it("plays every sound it lists in every era, today's recordings aside", () => {
+    const recorded = ["click", "success", "error", "coin"];
+    HAX_TRAVELER_ERAS.forEach((e) => {
+      HAX_GOGGLES_SOUND_KINDS.forEach((k) => {
+        if (e.id === "now" && recorded.includes(k)) {
+          return;
+        }
+        const name = { on: "goggles-on", off: "goggles-off" }[k] || k;
+        expect(playEraSound(e.id, name), `${e.id} ${k}`).to.be.above(0);
+      });
+    });
+    expect(soundKind("warning")).to.equal("warn");
+    expect(soundKind("time-travel")).to.equal("travel");
+  });
+
   it("says what every sound in every era is meant to be", () => {
     HAX_TRAVELER_ERAS.forEach((e) => {
       HAX_GOGGLES_SOUND_KINDS.forEach((k) => {

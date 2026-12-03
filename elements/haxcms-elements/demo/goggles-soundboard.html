@@ -164,6 +164,13 @@
         border: 2px solid #111;
         border-radius: 50%;
       }
+      .era h3 {
+        margin: 4px 0 -4px;
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-on-band);
+      }
       .pads {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
@@ -321,7 +328,24 @@
         coin: { label: "Coin", sound: "coin" },
         on: { label: "Goggles on", sound: "goggles-on" },
         off: { label: "Goggles off", sound: "goggles-off" },
+        travel: { label: "Time travel here", sound: "travel" },
+        open: { label: "Open", sound: "open" },
+        close: { label: "Close", sound: "close" },
+        undo: { label: "Undo", sound: "undo" },
+        redo: { label: "Redo", sound: "redo" },
+        warn: { label: "Warning", sound: "warn" },
+        delete: { label: "Delete", sound: "delete" },
+        achievement: { label: "Achievement", sound: "achievement" },
       };
+      // how the pads are grouped on a card
+      const GROUPS = [
+        { label: "Everyday", kinds: ["click", "success", "error", "coin"] },
+        { label: "Goggles and travel", kinds: ["on", "off", "travel"] },
+        {
+          label: "Status",
+          kinds: ["open", "close", "undo", "redo", "warn", "delete", "achievement"],
+        },
+      ];
       // today plays HAX's recordings for the everyday sounds
       const RECORDED = {
         click: "click.mp3",
@@ -406,43 +430,46 @@
               </div>
             </div>
           </header>
-          <ul class="pads">
-            ${HAX_GOGGLES_SOUND_KINDS.map(
-              (kind) =>
-                html`<li class="pad">
-                  <button
-                    type="button"
-                    class="play"
-                    data-kind="${kind}"
-                    @click="${(ev) =>
-                      play(e.id, kind, ev.target.closest(".era"))}"
-                  >
-                    <span class="kind">${PADS[kind].label}</span>
-                    <span class="about">${about[kind]}</span>
-                  </button>
-                  <button
-                    type="button"
-                    class="flag"
-                    aria-pressed="${flagged.has(`${e.id}:${kind}`)}"
-                    aria-label="Needs work: ${e.label}, ${PADS[kind].label}"
-                    @click="${() => toggleFlag(e.id, kind)}"
-                  >
-                    Needs work
-                  </button>
-                </li>`,
-            )}
-          </ul>
+          ${GROUPS.map(
+            (g) => html`<h3>${g.label}</h3>
+              <ul class="pads">
+                ${g.kinds.map(
+                  (kind) =>
+                    html`<li class="pad">
+                      <button
+                        type="button"
+                        class="play"
+                        data-kind="${kind}"
+                        @click="${(ev) =>
+                          play(e.id, kind, ev.target.closest(".era"))}"
+                      >
+                        <span class="kind">${PADS[kind].label}</span>
+                        <span class="about">${about[kind]}</span>
+                      </button>
+                      <button
+                        type="button"
+                        class="flag"
+                        aria-pressed="${flagged.has(`${e.id}:${kind}`)}"
+                        aria-label="Needs work: ${e.label}, ${PADS[kind].label}"
+                        @click="${() => toggleFlag(e.id, kind)}"
+                      >
+                        Needs work
+                      </button>
+                    </li>`,
+                )}
+              </ul>`,
+          )}
           <button
             type="button"
             class="small"
             @click="${(ev) => playAll(e.id, ev.target.closest(".era"))}"
           >
-            Play all six
+            Play them all
           </button>
           ${e.id === "now"
             ? html`<p class="recorded">
-                Today's push, save, cancel and coin are HAX's recordings. Its
-                goggles on and off are made like every other era's.
+                Today's push, save, cancel and coin are HAX's recordings. The
+                rest of today's sounds are made like every other era's.
               </p>`
             : ""}
         </section>`;
