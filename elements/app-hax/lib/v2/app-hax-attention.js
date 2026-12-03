@@ -38,8 +38,9 @@ const MENU_UPDATES = 4;
  * publish: { changes } } (publish only where a backend reports it).
  * Below those, What's New (haxtheweb/issues#3172): the latest updates from
  * the feed built by elements/app-hax/whats-new, today's tip, and a way into
- * all of them. Updates you haven't opened count as new; with nothing wrong
- * on your sites, the bell shows that count.
+ * all of them. The bell's badge counts everything in the menu: sites to
+ * fix or review, unpublished changes and updates not opened yet, in the
+ * tone of the worst one; with nothing to count it shows the overall state.
  */
 export class AppHaxAttention extends I18NMixin(DDD) {
   static get tag() {
@@ -202,21 +203,6 @@ export class AppHaxAttention extends I18NMixin(DDD) {
           outline: var(--hax-ui-focus-width) solid var(--hax-ui-focus);
           outline-offset: 2px;
         }
-        .attention-button .attention-count {
-          display: none;
-        }
-        .attention-button:is(:hover, :focus-visible, [aria-expanded="true"])
-          .attention-count {
-          display: inline-block;
-        }
-        .attention-button[data-has-count]:is(
-            :hover,
-            :focus-visible,
-            [aria-expanded="true"]
-          )
-          .attention-status {
-          display: none;
-        }
         simple-tooltip {
           --simple-tooltip-width: max-content;
           --simple-tooltip-max-width: none;
@@ -371,13 +357,14 @@ export class AppHaxAttention extends I18NMixin(DDD) {
   render() {
     const findings = this.findings;
     const status = this.overall;
-    const count = findings.length;
+    // one count across everything in the menu: sites to fix or review,
+    // unpublished changes and updates not opened yet, in the worst one's tone
+    const count = findings.length + this.unseen;
     const summary = this.summary(findings);
-    const tone = status === "fix" ? "error" : "warning";
+    const tone =
+      status === "fix" ? "error" : status === "check" ? "warning" : "info";
     const sites = findings.filter((f) => f.status !== "info");
     const publish = findings.filter((f) => f.status === "info");
-    // a problem on a site outranks news; otherwise the bell counts what's new
-    const showNew = this.unseen > 0 && status !== "fix" && status !== "check";
     const updates = (this.messages || []).filter((m) => m.kind === "update");
     const tip = tipOfTheDay(this.messages);
     const seen = seenWhatsNew(this._userName);
@@ -407,26 +394,15 @@ export class AppHaxAttention extends I18NMixin(DDD) {
           aria-hidden="true"
         ></simple-icon-lite>
         ${
-          showNew
-            ? html`<span class="attention-new"
-                >${renderDDDIndicator({
-                  state: "count",
-                  tone: "info",
-                  count: this.unseen,
-                })}</span
+          count > 0
+            ? html`<span class="attention-count"
+                >${renderDDDIndicator({ state: "count", tone, count })}</span
               >`
             : status
               ? html`<span class="attention-status"
                   >${renderDDDIndicator({ state: status })}</span
                 >`
               : ""
-        }
-        ${
-          count > 0 && !showNew
-            ? html`<span class="attention-count"
-                >${renderDDDIndicator({ state: "count", tone, count })}</span
-              >`
-            : ""
         }
       </button>
       <simple-tooltip

@@ -190,12 +190,15 @@ describe("app-hax-attention with What's New", () => {
   it("counts new updates on the bell when the sites are fine", async () => {
     const el = await bell();
     expect(el.unseen).to.equal(3);
-    const badge = el.shadowRoot.querySelector(".attention-new .ddd-indicator");
+    const badge = el.shadowRoot.querySelector(
+      ".attention-count .ddd-indicator",
+    );
     expect(badge.getAttribute("data-tone")).to.equal("info");
+    expect(badge.textContent.trim()).to.equal("3");
     expect(el.summary(el.findings)).to.equal("What's new: 3 new");
   });
 
-  it("lets a site problem outrank news", async () => {
+  it("adds news to the site count, in the site problem's tone", async () => {
     const el = await bell([
       {
         id: "x",
@@ -204,8 +207,11 @@ describe("app-hax-attention with What's New", () => {
         metadata: { site: { status: { pageCheck: { state: "fix", fix: 1 } } } },
       },
     ]);
-    expect(el.shadowRoot.querySelector(".attention-new")).to.equal(null);
-    expect(el.shadowRoot.querySelector(".attention-status")).to.not.equal(null);
+    const badge = el.shadowRoot.querySelector(
+      ".attention-count .ddd-indicator",
+    );
+    expect(badge.getAttribute("data-tone")).to.equal("error");
+    expect(badge.textContent.trim()).to.equal("4");
     expect(el.summary(el.findings)).to.equal(
       "1 site to fix. What's new: 3 new",
     );
@@ -234,6 +240,6 @@ describe("app-hax-attention with What's New", () => {
     data.markWhatsNewSeen("", ["a", "b", "c"], FEED.items);
     await el.updateComplete;
     expect(el.unseen).to.equal(0);
-    expect(el.shadowRoot.querySelector(".attention-new")).to.equal(null);
+    expect(el.shadowRoot.querySelector(".attention-count")).to.equal(null);
   });
 });
