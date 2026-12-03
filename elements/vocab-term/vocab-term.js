@@ -9,6 +9,7 @@ import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
 import "@haxtheweb/simple-popover/simple-popover.js";
 import "@haxtheweb/simple-modal/lib/simple-modal-template.js";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 import {
   activityId,
   buildStatement,
@@ -253,6 +254,27 @@ class VocabTerm extends SchemaBehaviors(I18NMixin(LitElement)) {
     ];
   }
   /**
+   * The links with a href that is safe to follow. `links` packs "title,url"
+   * pairs into one attribute (and light DOM or a property can set them too),
+   * so each href is checked here before it reaches an <a>: a javascript:,
+   * vbscript: or data: link is left out.
+   * security (JS-URL): validate the scheme before a link is rendered
+   */
+  get _safeLinks() {
+    if (!Array.isArray(this.links)) {
+      return [];
+    }
+    return this.links
+      .map((link) => ({
+        title: link && link.title,
+        href:
+          link && typeof link.href === "string"
+            ? sanitizeURLValue(link.href, "")
+            : "",
+      }))
+      .filter((link) => link.href !== "");
+  }
+  /**
    * LitElement render callback
    */
   render() {
@@ -273,9 +295,9 @@ class VocabTerm extends SchemaBehaviors(I18NMixin(LitElement)) {
                   ${this.information}
                 </p>
                 ${
-                  this.links && this.links.length > 0 && this.links.map
+                  this._safeLinks.length > 0
                     ? html` <ul slot="content">
-                        ${this.links.map(
+                        ${this._safeLinks.map(
                           (el) => html`
                             <li>
                               <a
@@ -308,10 +330,10 @@ class VocabTerm extends SchemaBehaviors(I18NMixin(LitElement)) {
                   <p property="oer:description">${this.information}</p>
                   <div part="links">
                     ${
-                      this.links && this.links.length > 0 && this.links.map
+                      this._safeLinks.length > 0
                         ? html`
                             <ul>
-                              ${this.links.map(
+                              ${this._safeLinks.map(
                                 (el) => html`
                                   <li>
                                     <a

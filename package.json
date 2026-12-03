@@ -238,12 +238,19 @@
     "@haxtheweb/json-outline-schema": "26.11.0",
     "@haxtheweb/utils": "26.11.0",
     "micromatch": "^4.0.8",
-    "cross-spawn": "^7.0.6",
+    "cross-spawn": "^7.1.2",
     "uuid": "^11.1.1",
     "**/meow/trim-newlines": "^3.0.1",
     "**/yeoman-environment/diff": "^3.5.1",
     "**/@octokit/rest/@octokit/request": "^8.4.1",
-    "**/@octokit/rest/@octokit/request-error": "^5.1.1"
+    "**/@octokit/rest/@octokit/request-error": "^5.1.1",
+    "**/readdir-glob/minimatch": "^11.0.10",
+    "**/editorconfig/minimatch": "^11.0.10",
+    "**/twig/minimatch": "^11.0.10",
+    "**/@npmcli/arborist/minimatch": "^11.0.10",
+    "**/@stryker-mutator/core/minimatch": "^11.0.10",
+    "**/js-beautify/glob": "^14.0.7",
+    "**/npm-packlist/glob": "^14.0.7"
   },
   "lint-staged": {
     "*.js": [
