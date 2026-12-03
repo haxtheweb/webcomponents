@@ -383,6 +383,11 @@ export function createLatch({ on = 0.6, off = 0.4, holdMs = 400 } = {}) {
  * @param {object} seen { hat, goggles, glasses } latched booleans (null = not read)
  */
 export function travelerState(detect, seen) {
+  // face: anyone in front of the camera has the goggles on
+  if (detect === "face") {
+    const goggles = !!seen.face;
+    return { traveler: false, goggles, art: goggles };
+  }
   const hat = detect === "auto" || detect === "gear" ? !!seen.hat : false;
   const down =
     detect === "auto" || detect === "gear" || detect === "goggles"
