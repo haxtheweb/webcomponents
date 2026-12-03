@@ -362,6 +362,9 @@ export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
     this._eras = null;
     this._remixTimer = null;
     this._eraPinned = false;
+    this._mix = null;
+    this._mixTints = [];
+    this._lit = false;
     this.installOpen = false;
     this.installMethod = "";
     this.menuOpen = false;
@@ -588,15 +591,18 @@ export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
       hasPre: { type: Boolean, attribute: "has-pre", reflect: true },
       _copied: { type: String, state: true },
       /**
-       * The era the Future Traveler is drawn in: now, steam, nouveau, deco,
-       * tomorrow, rainbow, stripes, neon, handheld, web, polygon or terminal
-       * (HAX_TRAVELER_ERAS in lib/hax-future-traveler.js).
+       * The era the Future Traveler is drawn in: now, or any era in
+       * HAX_TRAVELER_ERAS (lib/hax-future-traveler.js), cave to future.
        */
       travelerEra: { type: String, attribute: "traveler-era", reflect: true },
       /** the traveler is tearing between two eras */
       _tearing: { type: Boolean, state: true },
       /** the eras have loaded */
       _eras: { type: Object, state: true },
+      /** today's remix in progress: an era for each block of the grid */
+      _mix: { type: Array, state: true },
+      /** today, drawn so his bulb can light while he is hovered */
+      _lit: { type: Boolean, state: true },
     };
   }
 
@@ -770,8 +776,9 @@ export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
           background-color: var(--hax-ui-hover);
         }
         /* the Future Traveler: decorative, top right as in every HAX UI */
-        /* the Future Traveler: hover flips him through every era he has
-           been to, a click keeps the next one */
+        /* the Future Traveler: hovered today, he remixes the other eras a
+           block at a time and lands lit; hovered in another era, that era
+           plays its own small motion; a click keeps the next era */
         .traveler {
           flex: none;
           display: inline-grid;
@@ -1861,12 +1868,18 @@ export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
                     @click="${this.remix}"
                   >
                     ${
-                      this._eras && this.travelerEra !== "now"
-                        ? this._eras.futureTraveler(this.travelerEra)
-                        : html`<simple-icon-lite
-                            icon="hax:future-traveler"
-                            no-colorize
-                          ></simple-icon-lite>`
+                      this._eras && this._mix
+                        ? this._eras.futureTravelerMix(
+                            this._mix,
+                            this._mixTints,
+                          )
+                        : this._eras &&
+                            (this.travelerEra !== "now" || this._lit)
+                          ? this._eras.futureTraveler(this.travelerEra)
+                          : html`<simple-icon-lite
+                              icon="hax:future-traveler"
+                              no-colorize
+                            ></simple-icon-lite>`
                     }
                   </button>`
             }
@@ -2231,8 +2244,7 @@ export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
     globalThis.removeEventListener("hashchange", this._onHash);
     globalThis.document.removeEventListener("keydown", this._onKey);
     this._syncTopOffset(true);
-    globalThis.clearInterval(this._remixTimer);
-    this._remixTimer = null;
+    this._remixHalt();
     super.disconnectedCallback();
   }
 
@@ -2329,10 +2341,7 @@ export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
 
   /** tear from the era showing to another: the swap happens mid-glitch */
   _tearTo(era) {
-    if (
-      globalThis.matchMedia &&
-      globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
+    if (this._stillMotion()) {
       this.travelerEra = era;
       return;
     }
@@ -2345,26 +2354,93 @@ export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
     }, 330);
   }
 
-  /** hover or focus: he flips through every era he has been to */
+  _stillMotion() {
+    return (
+      globalThis.matchMedia &&
+      globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches
+    );
+  }
+
+  /**
+   * Hover or focus. Today remixes the eras he has been to a block at a time,
+   * like turning a puzzle cube, then every block comes back to today, row by
+   * row, and he stays lit. No more than three blocks change a second and
+   * nothing flashes. Any other era plays its own small motion (CSS).
+   */
   async _remixStart() {
     await this._loadEras();
-    if (
-      this._remixTimer ||
-      (globalThis.matchMedia &&
-        globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches)
-    ) {
+    if (this._remixTimer || this.travelerEra !== "now") {
       return;
     }
-    this._tearTo(this._nextEra());
-    this._remixTimer = globalThis.setInterval(() => {
-      this._tearTo(this._nextEra());
-    }, 1200);
+    if (this._stillMotion()) {
+      this._lit = true;
+      return;
+    }
+    const eras = this._eras;
+    const n = eras.HAX_TRAVELER_REMIX_GRID;
+    const ids = eras.HAX_TRAVELER_ERAS.map((e) => e.id).filter(
+      (id) => id !== "now",
+    );
+    const tints = Object.keys(eras.HAX_TRAVELER_PILLAR_TINTS);
+    const pick = (list) => list[Math.floor(Math.random() * list.length)];
+    const cells = Array.from({ length: n * n }, (_, i) => i);
+    let steps = 5 + Math.floor(Math.random() * 4);
+    let row = 0;
+    this._mix = cells.map(() => "now");
+    this._mixTints = cells.map(() => pick(tints));
+    const set = (which, era) => {
+      const mix = [...this._mix];
+      which.forEach((i) => {
+        mix[i] = era;
+      });
+      this._mix = mix;
+    };
+    const tick = () => {
+      if (steps-- > 0) {
+        const k = Math.floor(Math.random() * n);
+        const turn = Math.random();
+        if (turn < 0.2) {
+          set(
+            cells.filter((i) => Math.floor(i / n) === k),
+            pick(ids),
+          );
+        } else if (turn < 0.35) {
+          set(
+            cells.filter((i) => i % n === k),
+            pick(ids),
+          );
+        } else {
+          set([pick(cells)], pick(ids));
+        }
+        this._remixTimer = globalThis.setTimeout(tick, 380);
+        return;
+      }
+      if (row < n) {
+        set(
+          cells.filter((i) => Math.floor(i / n) === row),
+          "now",
+        );
+        row++;
+        this._remixTimer = globalThis.setTimeout(tick, 340);
+        return;
+      }
+      this._mix = null;
+      this._lit = true;
+      this._remixTimer = null;
+    };
+    this._remixTimer = globalThis.setTimeout(tick, 250);
+  }
+
+  _remixHalt() {
+    globalThis.clearTimeout(this._remixTimer);
+    this._remixTimer = null;
+    this._mix = null;
   }
 
   /** he goes back to today, unless a click chose the era he is in */
   _remixStop() {
-    globalThis.clearInterval(this._remixTimer);
-    this._remixTimer = null;
+    this._remixHalt();
+    this._lit = false;
     if (!this._eraPinned && this.travelerEra !== "now") {
       this._tearTo("now");
     }
@@ -2373,8 +2449,7 @@ export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
   /** Click to remix: the next era, and he stays in it */
   async remix() {
     await this._loadEras();
-    globalThis.clearInterval(this._remixTimer);
-    this._remixTimer = null;
+    this._remixHalt();
     const era = this._nextEra();
     this._eraPinned = era !== "now";
     this._tearTo(era);

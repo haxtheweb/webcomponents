@@ -41,13 +41,13 @@ describe("hax-future-traveler-mark", () => {
     el.click();
     await waitUntil(() => el.era !== "now", "era changed", { timeout: 2000 });
     await settle();
-    expect(el.era).to.equal("steam");
+    expect(el.era).to.equal("cave");
     expect(globalThis.localStorage.getItem(HAX_TRAVELER_ERA_KEY)).to.equal(
-      "steam",
+      "cave",
     );
     const svg = el.shadowRoot.querySelector("svg.future-traveler");
     expect(svg).to.exist;
-    expect(svg.getAttribute("data-era")).to.equal("steam");
+    expect(svg.getAttribute("data-era")).to.equal("cave");
     expect(svg.getAttribute("aria-hidden")).to.equal("true");
   });
 
@@ -74,13 +74,14 @@ describe("hax-future-traveler-mark", () => {
     const a = wrap.querySelector("#a");
     const b = wrap.querySelector("#b");
     a.click();
-    await waitUntil(() => b.era === "steam", "b followed", { timeout: 2000 });
+    await waitUntil(() => b.era === "cave", "b followed", { timeout: 2000 });
     await settle();
-    expect(a.era).to.equal("steam");
+    expect(a.era).to.equal("cave");
   });
 
   it("cycling back to today forgets the era", async () => {
-    globalThis.localStorage.setItem(HAX_TRAVELER_ERA_KEY, "terminal");
+    // the future we build is the last era before today comes round again
+    globalThis.localStorage.setItem(HAX_TRAVELER_ERA_KEY, "future");
     const el = await fixture(
       html`<hax-future-traveler-mark></hax-future-traveler-mark>`,
     );

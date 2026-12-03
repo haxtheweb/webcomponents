@@ -12,6 +12,10 @@
 
 import { HAXStore } from "@haxtheweb/hax-body/lib/hax-store.js";
 import { store } from "./haxcms-site-store.js";
+import {
+  defineEraCheatCodes,
+  addEraCheatCodeMethods,
+} from "./haxcms-era-cheat-codes.js";
 
 // English defaults for cheat code toasts and Merlin speech. These methods are
 // attached to haxcms-site-editor-ui, so translations come from its this.t
@@ -485,6 +489,9 @@ export function defineCheatCodes(editorInstance, SuperDaemonInstance) {
       args: [],
     },
   });
+
+  // one more for every era the Future Traveler visits
+  defineEraCheatCodes(editorInstance, SuperDaemonInstance);
 
   console.log(
     `🎮 Cheat codes defined! Total allItems: ${SuperDaemonInstance.allItems.length}`,
@@ -3025,6 +3032,9 @@ export function addCheatCodeMethods(editorInstance, SuperDaemonInstance) {
     );
     SuperDaemonInstance.close();
   };
+
+  // every era's code, and GEOCITIES / DARKWEB traveling to theirs
+  addEraCheatCodeMethods(editorInstance, SuperDaemonInstance);
 
   console.log("🎮 All cheat code methods added to editor instance");
 }

@@ -105,7 +105,7 @@
   "elements/hax-marketing-theme/test/hax-marketing-theme.test.js": 1,
   "elements/hax-marketing-theme/test/hax-style-switcher.test.js": 1,
   "elements/hax-marketing-theme/test/hax-use-case-picker.test.js": 1,
-  "elements/hax-network-bar/test/hax-network-bar.test.js": 5,
+  "elements/hax-network-bar/test/hax-network-bar.test.js": 2,
   "elements/haxcms-elements/test/HAXCMSLitElementTheme.test.js": 2,
   "elements/haxcms-elements/test/HAXCMSPreview.test.js": 1,
   "elements/haxcms-elements/test/HAXCMSRememberRoute.test.js": 1,
