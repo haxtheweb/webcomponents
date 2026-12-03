@@ -1,6 +1,8 @@
 // The What's New pipeline (elements/app-hax/whats-new): entries are
-// validated, only ready ones reach the feed, and source-only fields
-// (version, status, notes, the capture recipe) never ship.
+// validated, only ready ones reach the output the backends serve, release
+// entries are grouped by release and tips pooled separately, and
+// source-only fields (version, status, notes, the capture recipe) never
+// ship.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
@@ -37,8 +39,25 @@ test("the committed entries are valid and the shipped feed matches them", () => 
   assert.deepEqual(check(), []);
 });
 
+const RELEASES = [
+  { version: "26.11.0", uuid: "0b6f2d84-6a37-4b0b-9a1e-36f6a1f3b2c1" },
+  { version: "26.12.0", uuid: "6f1c2b0e-3d4a-4e8f-9a51-7c2d8b6e0f13" },
+];
+
 test("a clean source has no problems", () => {
-  assert.deepEqual(validate({ types: [TYPE], items: [entry()] }), []);
+  assert.deepEqual(
+    validate({ types: [TYPE], releases: RELEASES, items: [entry()] }),
+    [],
+  );
+});
+
+test("an update's release must be named in releases.json", () => {
+  const problems = validate({
+    types: [TYPE],
+    releases: RELEASES,
+    items: [entry({ version: "27.1.0" })],
+  });
+  assert.ok(problems.some((p) => p.includes("not in releases.json")));
 });
 
 test("updates need a version, tips must not have one", () => {
@@ -88,9 +107,10 @@ test("unknown types, duplicate slugs and New prefixes are caught", () => {
   assert.ok(problems.some((p) => p.includes("not a type uuid")));
 });
 
-test("the feed has ready entries only, newest release first, tips last, no version", () => {
-  const { feed } = buildFeed({
+test("releases group ready updates newest first; tips are pooled; no version", () => {
+  const { whatsNew, tips } = buildFeed({
     types: [TYPE],
+    releases: RELEASES,
     items: [
       entry({ slug: "older", version: "26.11.0" }),
       entry({
@@ -119,14 +139,21 @@ test("the feed has ready entries only, newest release first, tips last, no versi
     ],
   });
   assert.deepEqual(
-    feed.items.map((e) => e.slug),
-    ["newer", "older", "a-tip"],
+    whatsNew.releases.map((r) => [r.uuid, r.items.map((e) => e.slug)]),
+    [
+      [RELEASES[1].uuid, ["newer"]],
+      [RELEASES[0].uuid, ["older"]],
+    ],
   );
-  const text = JSON.stringify(feed);
+  assert.deepEqual(
+    tips.items.map((e) => e.slug),
+    ["a-tip"],
+  );
+  const text = JSON.stringify({ whatsNew, tips });
   for (const hidden of ["version", "status", "notes", "capture", "26.1"]) {
-    assert.ok(!text.includes(hidden), `${hidden} leaked into the feed`);
+    assert.ok(!text.includes(hidden), `${hidden} leaked into the output`);
   }
-  assert.deepEqual(feed.items[0].visual, {
+  assert.deepEqual(whatsNew.releases[0].items[0].visual, {
     mode: "screenshot",
     file: "newer.webp",
     alt: "A picture",
@@ -136,6 +163,7 @@ test("the feed has ready entries only, newest release first, tips last, no versi
 test("translations ship only for served entries", () => {
   const src = {
     types: [TYPE],
+    releases: RELEASES,
     items: [entry(), entry({
       uuid: "9c250f30-dc39-4127-ba2b-52ee8f3ac431",
       slug: "draft",
@@ -157,4 +185,5 @@ test("the committed source reads", () => {
   const src = readSource();
   assert.equal(src.types.length, 6);
   assert.ok(src.items.length > 0);
+  assert.ok(src.releases.length > 0);
 });

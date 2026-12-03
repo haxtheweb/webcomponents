@@ -14,24 +14,39 @@ import "web-dialog/index.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
 import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
-import { store } from "./AppHaxStore.js";
 import {
-  loadWhatsNew,
-  markWhatsNewSeen,
-  seenWhatsNew,
-} from "./app-hax-whats-new-data.js";
+  fetchWhatsNew,
+  fetchTips,
+  prepareEntries,
+  loadEntryTranslations,
+} from "./app-hax-notifications.js";
 
 /** past this many entries the dots give way to the "3 of 12" label alone */
 const MAX_DOTS = 8;
 
+/** a new order each time (Fisher-Yates over crypto randomness) */
+function shuffle(list) {
+  const out = [...list];
+  const rand = new Uint32Array(out.length || 1);
+  globalThis.crypto.getRandomValues(rand);
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = rand[i] % (i + 1);
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
 /**
  * `app-hax-whats-new`
- * What's New on the workbench (haxtheweb/issues#3172): one entry at a time,
- * each a screenshot (or its type's mark), a type chip, a short title and
- * description and its links, stepped through like the getting started
- * tour. Entries come from the feed built by elements/app-hax/whats-new;
- * each one shown is remembered as seen, which clears its "new" mark in
- * the bell. Opened from the bell and from Search and commands.
+ * What's New and tips on the workbench (haxtheweb/issues#3172): one entry
+ * at a time, each a screenshot (or its type's mark), a type chip, a short
+ * title and description and its links, stepped through like the getting
+ * started tour. Every step is the same size, so Back and Next stay put.
+ * What's New is the newest release's entries (GET notifications/whats-new,
+ * opened by the release welcome in the bell or "What's new" in Search and
+ * commands); tips are the tip pool (GET notifications/tips, opened by the
+ * tip of the day or "Tip of the day"), today's first, then the rest in a
+ * new order each time.
  * @element app-hax-whats-new
  */
 export class AppHaxWhatsNew extends I18NMixin(DDDSuper(LitElement)) {
@@ -45,19 +60,21 @@ export class AppHaxWhatsNew extends I18NMixin(DDDSuper(LitElement)) {
     this.index = 0;
     this.items = [];
     this.types = [];
-    this._seen = [];
+    this.mode = "whatsNew";
+    this.version = "";
     this.t = {
       ...(this.t || {}),
       whatsNew: "What's new",
-      close: "Close What's new",
+      whatsNewIn: "What's new in HAX {version}",
+      didYouKnow: "Did you know?",
+      close: "Close",
       entryOf: "{step} of {total}",
       goToEntry: "Go to {step}: {title}",
       next: "Next",
       back: "Back",
       done: "Done",
-      newLabel: "New",
-      tip: "Tip",
       nothingNew: "Nothing new yet. Check back after the next update.",
+      noTips: "No tips yet.",
       opensInNewTab: "{title} (opens in a new tab)",
     };
     this.registerLocalization({
@@ -75,42 +92,56 @@ export class AppHaxWhatsNew extends I18NMixin(DDDSuper(LitElement)) {
       index: { type: Number },
       items: { type: Array, attribute: false },
       types: { type: Array, attribute: false },
-      _seen: { type: Array, attribute: false, state: true },
+      /** whatsNew or tips */
+      mode: { type: String, reflect: true },
+      version: { type: String },
     };
   }
 
-  get _name() {
-    return store.user && store.user.name ? store.user.name : "";
+  /**
+   * Open What's New (the newest release), at an entry or its first
+   * @param {string} [uuid]
+   */
+  async openWhatsNew(uuid = "") {
+    const [feed, text] = await Promise.all([
+      fetchWhatsNew(),
+      loadEntryTranslations(),
+    ]);
+    const { types, items } = prepareEntries(feed, text);
+    this.mode = "whatsNew";
+    this.version = feed.version;
+    this._show(types, items, uuid);
   }
 
   /**
-   * Open at an entry (its uuid) or the first one
+   * Open the tips: the one asked for (or today's) first, then the rest
    * @param {string} [uuid]
    */
-  async openAt(uuid = "") {
-    if (!this.items.length) {
-      const feed = await loadWhatsNew();
-      this.items = feed.items;
-      this.types = feed.types;
-    }
-    // what was new when it opened stays marked new while it is open
-    this._seen = seenWhatsNew(this._name);
-    const at = this.items.findIndex((e) => e.uuid === uuid);
+  async openTips(uuid = "") {
+    const [pool, text] = await Promise.all([
+      fetchTips(),
+      loadEntryTranslations(),
+    ]);
+    const { types, items } = prepareEntries(pool, text);
+    const first = uuid || pool.today;
+    const lead = items.filter((e) => e.uuid === first);
+    const rest = shuffle(items.filter((e) => e.uuid !== first));
+    this.mode = "tips";
+    this.version = "";
+    this._show(types, [...lead, ...rest], first);
+  }
+
+  _show(types, items, uuid) {
+    this.types = types;
+    this.items = items;
+    const at = items.findIndex((e) => e.uuid === uuid);
     this.index = at === -1 ? 0 : at;
     this.open = true;
-    this._markCurrent();
     this.updateComplete.then(() => setTimeout(() => this._focusHeading(), 120));
   }
 
   close() {
     this.open = false;
-  }
-
-  _markCurrent() {
-    const e = this.items[this.index];
-    if (e) {
-      markWhatsNewSeen(this._name, [e.uuid], this.items);
-    }
   }
 
   _go(i) {
@@ -119,7 +150,6 @@ export class AppHaxWhatsNew extends I18NMixin(DDDSuper(LitElement)) {
       return;
     }
     this.index = next;
-    this._markCurrent();
     this.updateComplete.then(() => this._focusHeading());
   }
 
@@ -214,11 +244,15 @@ export class AppHaxWhatsNew extends I18NMixin(DDDSuper(LitElement)) {
           object-fit: cover;
           object-position: top center;
         }
-        /* no picture: a short band with the type's mark in its color */
+        /* no picture: the type's mark in its color, in the same box as the
+           pictures, so a step never changes the dialog's size; a set with
+           no pictures at all (most tips) gets a short band instead */
         .visual.mark {
           display: flex;
           align-items: center;
           justify-content: center;
+        }
+        .body:not(.has-pictures) .visual {
           aspect-ratio: auto;
           height: 140px;
         }
@@ -234,7 +268,10 @@ export class AppHaxWhatsNew extends I18NMixin(DDDSuper(LitElement)) {
           --simple-icon-height: 48px;
           --simple-icon-color: var(--entry-ink);
         }
+        /* a fixed height for the words too: longer ones scroll inside it */
         .copy {
+          height: 12rem;
+          overflow-y: auto;
           padding: var(--ddd-spacing-4, 16px) var(--ddd-spacing-5, 20px)
             var(--ddd-spacing-5, 20px);
           box-sizing: border-box;
@@ -262,13 +299,6 @@ export class AppHaxWhatsNew extends I18NMixin(DDDSuper(LitElement)) {
           --simple-icon-width: 16px;
           --simple-icon-height: 16px;
           --simple-icon-color: var(--entry-ink);
-        }
-        .flag {
-          font-size: var(--hax-ui-admin-font-size-xs);
-          font-weight: var(--ddd-font-weight-bold, 700);
-          color: var(--hax-ui-accent-strong);
-          text-transform: uppercase;
-          letter-spacing: 0.04em;
         }
         .step-label {
           margin-inline-start: auto;
@@ -396,22 +426,30 @@ export class AppHaxWhatsNew extends I18NMixin(DDDSuper(LitElement)) {
     const e = this.items[this.index];
     const type = e ? this._type(e) : null;
     const last = this.index >= total - 1;
-    const isNew = e && e.kind === "update" && !this._seen.includes(e.uuid);
+    const tips = this.mode === "tips";
+    const title = tips
+      ? this.t.didYouKnow
+      : this.version
+        ? this.t.whatsNewIn.replace("{version}", () => this.version)
+        : this.t.whatsNew;
+    const pictures = this.items.some(
+      (i) => i.visual && i.visual.mode === "screenshot" && i.visual.src,
+    );
     return html`<web-dialog
       .open="${this.open}"
       center
       role="dialog"
-      aria-label="${this.t.whatsNew}"
+      aria-label="${title}"
       @close="${this._onClose}"
       @keydown="${this._onKey}"
     >
       <div class="hax-ui-dialog-titlebar">
         <h2 class="hax-ui-dialog-title">
           <simple-icon-lite
-            icon="social:notifications"
+            icon="${tips ? "icons:lightbulb-outline" : "icons:stars"}"
             aria-hidden="true"
           ></simple-icon-lite
-          >${this.t.whatsNew}
+          >${title}
         </h2>
         <button
           class="hax-ui-dialog-close"
@@ -425,7 +463,7 @@ export class AppHaxWhatsNew extends I18NMixin(DDDSuper(LitElement)) {
           ></simple-icon-lite>
         </button>
       </div>
-      <div class="body">
+      <div class="body ${pictures ? "has-pictures" : ""}">
         ${
           e
             ? html`<div
@@ -445,13 +483,6 @@ export class AppHaxWhatsNew extends I18NMixin(DDDSuper(LitElement)) {
                             >${type.label}</span
                           >`
                         : ""
-                    }
-                    ${
-                      e.kind === "tip"
-                        ? html`<span class="flag">${this.t.tip}</span>`
-                        : isNew
-                          ? html`<span class="flag">${this.t.newLabel}</span>`
-                          : ""
                     }
                     <span class="step-label" aria-live="polite"
                       >${this.t.entryOf
@@ -507,7 +538,9 @@ export class AppHaxWhatsNew extends I18NMixin(DDDSuper(LitElement)) {
                   }
                 </div>
               </div>`
-            : html`<div class="copy"><p>${this.t.nothingNew}</p></div>`
+            : html`<div class="copy">
+                <p>${tips ? this.t.noTips : this.t.nothingNew}</p>
+              </div>`
         }
       </div>
       <div class="button-group">

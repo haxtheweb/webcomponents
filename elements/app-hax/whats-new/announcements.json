@@ -123,5 +123,85 @@
     "label": "Drop a file to start a site",
     "description": "Drop a Word doc, PDF, slides, a spreadsheet or Markdown anywhere on your workbench and HAX turns it into a site.",
     "links": []
+  },
+  {
+    "uuid": "002164ca-e9e3-449c-81de-64fabcab3bcd",
+    "slug": "archived-not-gone",
+    "kind": "tip",
+    "type": "1d0d9f37-8a0d-4b35-98c5-5a2612df1370",
+    "status": "ready",
+    "label": "Archived isn't gone",
+    "description": "Switch Continue building to Archived to bring a site back, or download it without restoring it.",
+    "links": []
+  },
+  {
+    "uuid": "61d3b42a-f48c-4fe8-a9df-bffa337197f2",
+    "slug": "page-check-first",
+    "kind": "tip",
+    "type": "1d0d9f37-8a0d-4b35-98c5-5a2612df1370",
+    "status": "ready",
+    "label": "Check a page before you share it",
+    "description": "Page check lists what to fix and what to review on a page, and your workbench shows which sites still need it.",
+    "links": []
+  },
+  {
+    "uuid": "85476ea2-5bde-448d-ab64-5bdb50b9be79",
+    "slug": "pick-up-where-you-left-off",
+    "kind": "tip",
+    "type": "1d0d9f37-8a0d-4b35-98c5-5a2612df1370",
+    "status": "ready",
+    "label": "Pick up where you left off",
+    "description": "Continue building on your workbench keeps the sites you worked on last within reach.",
+    "links": []
+  },
+  {
+    "uuid": "9098ae70-ca7a-4fc8-9b0c-1e580e5feb3b",
+    "slug": "flag-it-with-the-goggles",
+    "kind": "tip",
+    "type": "3f1357e7-55af-485c-ba2f-7d034407cdc6",
+    "status": "ready",
+    "label": "Spot a problem? Flag it",
+    "description": "Choose Contribute with the goggles in Search and commands, then point at the part of the page you mean. Your report includes a screenshot.",
+    "links": []
+  },
+  {
+    "uuid": "bb5770c2-3615-40ad-a818-8ea38b8c3acf",
+    "slug": "tour-any-time",
+    "kind": "tip",
+    "type": "1d0d9f37-8a0d-4b35-98c5-5a2612df1370",
+    "status": "ready",
+    "label": "Take the tour again",
+    "description": "The getting started tour is always in Search and commands, if you want a refresher.",
+    "links": []
+  },
+  {
+    "uuid": "4d706f43-8285-49a3-bada-027a5e4b9106",
+    "slug": "whats-new-any-time",
+    "kind": "tip",
+    "type": "1d0d9f37-8a0d-4b35-98c5-5a2612df1370",
+    "status": "ready",
+    "label": "Catch up on what's new",
+    "description": "Dismissed the welcome? What's new in Search and commands still opens this release's changes.",
+    "links": []
+  },
+  {
+    "uuid": "6f202548-8dc9-4a21-b2a4-ff80376492b7",
+    "slug": "hide-what-can-wait",
+    "kind": "tip",
+    "type": "00755a31-d075-4cbf-b77b-c32024fce8af",
+    "status": "ready",
+    "label": "Hide what can wait",
+    "description": "Already working on a site's page check? Dismiss it from the bell and it stays out of the way for a week.",
+    "links": []
+  },
+  {
+    "uuid": "38d83491-8da9-4417-ad30-83177b037691",
+    "slug": "swipe-to-hide",
+    "kind": "tip",
+    "type": "00755a31-d075-4cbf-b77b-c32024fce8af",
+    "status": "ready",
+    "label": "Swipe to hide on your phone",
+    "description": "On a touch screen, swipe a notification sideways to hide it. The button next to it does the same.",
+    "links": []
   }
 ]

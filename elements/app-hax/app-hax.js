@@ -173,20 +173,39 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
     return tour;
   }
 
-  /**
-   * What's New (haxtheweb/issues#3172): updates and tips with a picture,
-   * one at a time. Opened from the bell and Search and commands, never on
-   * its own. Its code loads the first time it opens.
-   * @param {string} [uuid] the entry to open at
-   */
-  async openWhatsNew(uuid = "") {
+  /** the What's New / tips dialog; its code loads the first time it opens */
+  async _whatsNewDialog() {
     await import("./lib/v2/app-hax-whats-new.js");
     let dialog = this.shadowRoot.querySelector("app-hax-whats-new");
     if (!dialog) {
       dialog = globalThis.document.createElement("app-hax-whats-new");
       this.shadowRoot.appendChild(dialog);
     }
-    await dialog.openAt(typeof uuid === "string" ? uuid : "");
+    return dialog;
+  }
+
+  /**
+   * What's New (haxtheweb/issues#3172): the newest release's entries with a
+   * picture, one at a time. Opened by the release welcome in the bell and
+   * by Search and commands (even after the welcome is dismissed), never on
+   * its own.
+   * @param {string} [uuid] the entry to open at
+   */
+  async openWhatsNew(uuid = "") {
+    const dialog = await this._whatsNewDialog();
+    await dialog.openWhatsNew(typeof uuid === "string" ? uuid : "");
+    return dialog;
+  }
+
+  /**
+   * Tips (haxtheweb/issues#3172): today's tip (or the one asked for) first,
+   * then the rest of the pool. Opened by the tip of the day in the bell and
+   * by Search and commands.
+   * @param {string} [uuid] the tip to open at
+   */
+  async openTips(uuid = "") {
+    const dialog = await this._whatsNewDialog();
+    await dialog.openTips(typeof uuid === "string" ? uuid : "");
     return dialog;
   }
 
@@ -502,6 +521,7 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       systemSettings: "System Settings",
       gettingStartedTour: "Getting started tour",
       whatsNew: "What's new",
+      tipOfTheDay: "Tip of the day",
       joinHaxCommunity: "Join HAX community",
       userTutorials: "User Tutorials",
       gogglesContribute: "Contribute with the goggles",
@@ -698,12 +718,36 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       priority: -20,
       context: ["*", "/"],
     });
-    // What's New, the same as the bell's "See everything new"
+    // tips teach the system, so they rank above the tour
+    SuperDaemonInstance.defineOption({
+      i18n: { context: this, title: "tipOfTheDay" },
+      title: this.t.tipOfTheDay,
+      icon: "icons:lightbulb-outline",
+      tags: [
+        "Dashboard",
+        "tips",
+        "tip",
+        "did you know",
+        "help",
+        "learn",
+        "random",
+      ],
+      value: {
+        target: this,
+        method: "openTips",
+        args: [],
+      },
+      eventName: "super-daemon-element-method",
+      path: "Dashboard/Tip of the day",
+      priority: -25,
+      context: ["*", "/"],
+    });
+    // What's New, the same as the release welcome in the bell
     SuperDaemonInstance.defineOption({
       i18n: { context: this, title: "whatsNew" },
       title: this.t.whatsNew,
-      icon: "social:notifications",
-      tags: ["Dashboard", "new", "updates", "release", "tips", "help", "learn"],
+      icon: "icons:stars",
+      tags: ["Dashboard", "new", "updates", "release", "help", "learn"],
       value: {
         target: this,
         method: "openWhatsNew",

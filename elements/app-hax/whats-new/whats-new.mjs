@@ -3,8 +3,9 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 /**
- * What's New pipeline (haxtheweb/issues#3172): authored entries in this
- * folder become the feed the workbench bell reads.
+ * What's New pipeline (haxtheweb/issues#3172): authored release entries and
+ * tips in this folder become the data the HAXcms backends serve through
+ * their notifications endpoints (whatsNew, tips).
  *
  *   node whats-new/whats-new.mjs validate        check the entries
  *   node whats-new/whats-new.mjs build           write lib/whats-new/
@@ -13,16 +14,20 @@
  *                                                screenshot entries that
  *                                                carry a capture recipe
  *
- * Source (not shipped): types.json, announcements.json, locales/<lang>.json.
- * Output (shipped with app-hax, so the CDN and both backends carry it):
- * lib/whats-new/feed.json, lib/whats-new/locales/<lang>.json and the
- * screenshots in lib/whats-new/visuals/.
+ * Source (not shipped): types.json, releases.json, announcements.json,
+ * locales/<lang>.json.
+ * Output (in app-hax's lib, so every build carries it and both backends
+ * read it from their own build folder): lib/whats-new/whats-new.json (release
+ * entries, newest release first), lib/whats-new/tips.json (the tip pool),
+ * lib/whats-new/locales/<lang>.json and the screenshots in
+ * lib/whats-new/visuals/.
  *
  * The data is the announcements plugin's format (haxcms-plugins, core
  * plugin "announcements"), so the entries move there unchanged once the
  * plugin platform lands. Source-only fields (status, version, notes, the
- * capture recipe) never reach the feed: the feed carries no version, so a
- * site serving it says nothing about which release it runs.
+ * capture recipe) never reach the output: a release is named by its uuid,
+ * never its version, so the build files say nothing about which release a
+ * site runs. The backend adds its own version where it greets you.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -58,6 +63,9 @@ export function readSource(dir = SOURCE_DIR) {
   }
   return {
     types: read("types.json"),
+    releases: fs.existsSync(path.join(dir, "releases.json"))
+      ? read("releases.json")
+      : [],
     items: read("announcements.json"),
     locales,
   };
@@ -102,6 +110,21 @@ export function validate(src, opts = {}) {
       out.push(`${at}: ink must be black or white (text on the color)`);
     }
   });
+  const releaseVersions = new Set();
+  const releaseIds = new Set();
+  (src.releases || []).forEach((r, i) => {
+    const at = `releases[${i}]`;
+    if (!VERSION.test((r && r.version) || "")) {
+      out.push(`${at}: version must be like 26.12.0`);
+    }
+    if (!UUID.test((r && r.uuid) || "")) out.push(`${at}: uuid is not a uuid`);
+    if (releaseVersions.has(r.version)) {
+      out.push(`${at}: duplicate version ${r.version}`);
+    }
+    if (releaseIds.has(r.uuid)) out.push(`${at}: duplicate uuid ${r.uuid}`);
+    releaseVersions.add(r.version);
+    releaseIds.add(r.uuid);
+  });
   const ids = new Set();
   const slugs = new Set();
   (src.items || []).forEach((e, i) => {
@@ -121,6 +144,8 @@ export function validate(src, opts = {}) {
     }
     if (e.kind === "update" && !VERSION.test(e.version || "")) {
       out.push(`${at}: an update needs the release version it ships in`);
+    } else if (e.kind === "update" && !releaseVersions.has(e.version)) {
+      out.push(`${at}: release ${e.version} is not in releases.json`);
     }
     if (e.kind === "tip" && e.version) {
       out.push(`${at}: tips have no version`);
@@ -173,18 +198,12 @@ export function validate(src, opts = {}) {
 }
 
 /**
- * The feed as the bell reads it: ready entries only, updates newest
- * release first (source order within a release), then tips. No version,
- * status, notes or capture recipe.
+ * What the backends serve: ready entries only, release entries grouped by
+ * release (newest first, source order within one) and the tip pool. No
+ * version, status, notes or capture recipe.
  */
 export function buildFeed(src) {
   const ready = (src.items || []).filter((e) => e.status === "ready");
-  const updates = ready
-    .map((e, i) => ({ e, i }))
-    .filter(({ e }) => e.kind === "update")
-    .sort((a, b) => compareVersions(b.e.version, a.e.version) || a.i - b.i)
-    .map(({ e }) => e);
-  const tips = ready.filter((e) => e.kind === "tip");
   const item = (e) => {
     const out = {
       uuid: e.uuid,
@@ -219,7 +238,19 @@ export function buildFeed(src) {
       color: t.color,
       ink: t.ink,
     }));
-  const served = new Set([...updates, ...tips].map((e) => e.uuid));
+  const releases = [...(src.releases || [])]
+    .sort((a, b) => compareVersions(b.version, a.version))
+    .map((r) => ({
+      uuid: r.uuid,
+      items: ready
+        .filter((e) => e.kind === "update" && e.version === r.version)
+        .map(item),
+    }))
+    .filter((r) => r.items.length);
+  const tips = ready.filter((e) => e.kind === "tip").map(item);
+  const served = new Set();
+  releases.forEach((r) => r.items.forEach((e) => served.add(e.uuid)));
+  tips.forEach((e) => served.add(e.uuid));
   types.forEach((t) => served.add(t.uuid));
   const locales = {};
   for (const [lang, entries] of Object.entries(src.locales || {})) {
@@ -234,7 +265,8 @@ export function buildFeed(src) {
     }
   }
   return {
-    feed: { types, items: [...updates, ...tips].map(item) },
+    whatsNew: { types, releases },
+    tips: { types, items: tips },
     locales,
   };
 }
@@ -243,8 +275,11 @@ const json = (o) => JSON.stringify(o, null, 2) + "\n";
 
 /** the files build writes, relative to OUT_DIR, and their text */
 export function outputFiles(src) {
-  const { feed, locales } = buildFeed(src);
-  const files = { "feed.json": json(feed) };
+  const { whatsNew, tips, locales } = buildFeed(src);
+  const files = {
+    "whats-new.json": json(whatsNew),
+    "tips.json": json(tips),
+  };
   for (const [lang, text] of Object.entries(locales)) {
     files[`locales/${lang}.json`] = json(text);
   }
@@ -269,6 +304,8 @@ function cmdBuild() {
     return problems;
   }
   const files = outputFiles(readSource());
+  // the single-file feed of the first draft is gone
+  fs.rmSync(path.join(OUT_DIR, "feed.json"), { force: true });
   const localeDir = path.join(OUT_DIR, "locales");
   if (fs.existsSync(localeDir)) {
     for (const f of fs.readdirSync(localeDir)) {
