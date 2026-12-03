@@ -324,6 +324,29 @@ describe("future-traveler-ar detection", () => {
     ).to.deep.equal({ traveler: false, goggles: true, art: true });
   });
 
+  it("puts the goggles on for any face in face mode, whatever the gear", () => {
+    expect(travelerState("face", { face: true })).to.deep.equal({
+      traveler: false,
+      goggles: true,
+      art: true,
+    });
+    expect(
+      travelerState("face", { face: false, hat: true, goggles: true }),
+    ).to.deep.equal({ traveler: false, goggles: false, art: false });
+  });
+
+  it("keeps the goggles on through a face lost for a moment", () => {
+    const latch = createLatch({ on: 0.5, off: 0.5, holdMs: 700 });
+    latch.feed(1, 0);
+    expect(latch.feed(1, 800)).to.equal(true);
+    // a turn of the head
+    expect(latch.feed(0, 900)).to.equal(true);
+    expect(latch.feed(1, 1200)).to.equal(true);
+    // gone for good
+    latch.feed(0, 2000);
+    expect(latch.feed(0, 2800)).to.equal(false);
+  });
+
   it("places the Future Traveler over the head: his goggle line on the eyes, his helmet as wide as the head and hat", () => {
     const lms = face();
     const eyes = eyesOf(lms, 160, 120);
@@ -515,5 +538,57 @@ describe("future-traveler-ar models", () => {
     }
     expect(failed).to.equal(true);
     expect(tried).to.deep.equal(["mine", "mine"]);
+  });
+});
+
+describe("future-traveler-ar camera size", () => {
+  it("cycles small, medium and large from a button with an icon and a name", async () => {
+    const el = await fixture(
+      html`<future-traveler-ar camera-size="medium"></future-traveler-ar>`,
+    );
+    el.active = true;
+    await el.updateComplete;
+    const button = () => el.shadowRoot.querySelector(".actions .size");
+    expect(button().querySelector("simple-icon-lite")).to.exist;
+    expect(button().textContent.trim()).to.equal("Medium");
+    button().click();
+    await el.updateComplete;
+    expect(el.getAttribute("camera-size")).to.equal("large");
+    button().click();
+    await el.updateComplete;
+    expect(el.cameraSize).to.equal("small");
+    expect(button().textContent.trim()).to.equal("Small");
+    el.active = false;
+    await el.updateComplete;
+  });
+
+  it("shows only the camera, its size and Take off when small", async () => {
+    const el = await fixture(
+      html`<future-traveler-ar camera-size="small"></future-traveler-ar>`,
+    );
+    el.active = true;
+    await el.updateComplete;
+    const shown = (sel) =>
+      globalThis.getComputedStyle(el.shadowRoot.querySelector(sel)).display !==
+      "none";
+    expect(el.getBoundingClientRect().width).to.be.below(200);
+    expect(shown(".controls")).to.equal(false);
+    expect(shown(".actions .tracking")).to.equal(false);
+    expect(shown(".actions .size")).to.equal(true);
+    expect(shown(".actions .primary")).to.equal(true);
+    await expect(el).shadowDom.to.be.accessible();
+    el.active = false;
+    await el.updateComplete;
+  });
+
+  it("has no size button sitting in the page", async () => {
+    const el = await fixture(
+      html`<future-traveler-ar inline></future-traveler-ar>`,
+    );
+    el.active = true;
+    await el.updateComplete;
+    expect(el.shadowRoot.querySelector(".actions .size")).to.equal(null);
+    el.active = false;
+    await el.updateComplete;
   });
 });

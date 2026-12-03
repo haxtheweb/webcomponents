@@ -75,7 +75,8 @@ const SCENE_MODEL = new URL(
 ).href;
 const SCENE_MODEL_FALLBACK =
   "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite";
-const DETECTS = ["auto", "gear", "goggles", "glasses"];
+const DETECTS = ["auto", "gear", "goggles", "glasses", "face"];
+const CAMERA_SIZES = ["small", "medium", "large"];
 const LOOKS = ["traveler", "pixel"];
 const SCENES_ON = ["off", "era"];
 // pixels the detectors read: small, so each frame is cheap
@@ -101,7 +102,11 @@ const readEra = () => {
  * once they have been shown to the camera. Take them off and it turns off.
  * While it is on you are the Future Traveler: he is drawn over your head,
  * hat and eyes in the era you are on, and changes as the era does. A small
- * picture in picture keeps the camera in the corner while it runs.
+ * picture in picture keeps the camera in the corner while it runs; its
+ * Camera size button makes it small (just the camera and two buttons,
+ * the default on phones), medium or large. With detect="face" no gear is
+ * needed: a face in front of the camera puts the goggles on, and leaving
+ * the frame takes them off.
  *
  * Two looks are opt in. look="pixel" turns your face into pixel art in the
  * rpg-character style, traced from your own face (its shape, nose, mouth and
@@ -134,7 +139,7 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
       ...super.properties,
       /** the camera is on and watching */
       active: { type: Boolean, reflect: true },
-      /** what to watch for: auto, gear (hat and goggles), goggles, glasses */
+      /** what to watch for: auto, gear (hat and goggles), goggles, glasses, face (anyone in view) */
       detect: { type: String, reflect: true },
       /** the Future Traveler era to draw; follows the one HAX is on */
       era: { type: String, reflect: true },
@@ -148,6 +153,8 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
         reflect: true,
         attribute: "show-tracking",
       },
+      /** how big the camera floats: small, medium or large; small by default on phones */
+      cameraSize: { type: String, reflect: true, attribute: "camera-size" },
       /** sit in the page instead of floating in the corner */
       inline: { type: Boolean, reflect: true },
       /** the face landmarker model file */
@@ -182,6 +189,11 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
     this.goggles = false;
     this.showTracking = false;
     this.inline = false;
+    this.cameraSize =
+      globalThis.matchMedia &&
+      globalThis.matchMedia("(max-width: 600px)").matches
+        ? "small"
+        : "medium";
     this.modelSrc = MODEL;
     this.wasmPath = "";
     this.rimsOnly = false;
@@ -201,6 +213,8 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
       hat: createLatch({ on: 0.45, off: 0.22 }),
       goggles: createLatch({ on: 0.8, off: 0.55 }),
       glasses: createLatch({ on: 0.7, off: 0.3 }),
+      // a face lost for a moment (a turn of the head) keeps them on
+      face: createLatch({ on: 0.5, off: 0.5, holdMs: 700 }),
     };
     this._learned = null;
     this._cal = null;
@@ -219,6 +233,12 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
       detectGear: "Hat and goggles",
       detectGoggles: "Goggles only",
       detectGlasses: "Any glasses",
+      detectFace: "My face",
+      cameraSize: "Camera size",
+      cameraSmall: "Small",
+      cameraMedium: "Medium",
+      cameraLarge: "Large",
+      cameraSizeIs: "Camera size: {size}. Change it",
       era: "Era",
       calibrate: "Teach it my glasses",
       look: "Look",
@@ -237,6 +257,7 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
         "The face tracking could not load. Check the connection and try again.",
       watching: "Watching. Put on the hat, or pull the goggles down.",
       watchingGlasses: "Watching. Put your glasses on.",
+      watchingFace: "Watching. Look at the camera and the goggles go on.",
       noFace: "Looking for your face...",
       travelerOn:
         "Hat on: you are the Future Traveler, and you see what he sees.",
@@ -424,8 +445,7 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
     this._workCtx = this._work.getContext("2d", { willReadFrequently: true });
     Object.values(this._latches).forEach((l) => l.reset());
     this.phase = "watching";
-    this._status =
-      this.detect === "glasses" ? this.t.watchingGlasses : this.t.watching;
+    this._status = this._watchingText();
     this._lastTime = -1;
     this._toneTick = 0;
     this._frame = globalThis.requestAnimationFrame(this._loop);
@@ -531,6 +551,13 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
         ? result.faceLandmarks[0]
         : null;
     this._faceSeen = !!lms;
+    if (this.detect === "face" && !this._cal) {
+      this._apply(
+        travelerState("face", {
+          face: this._latches.face.feed(lms ? 1 : 0, now),
+        }),
+      );
+    }
     if (!lms) {
       // a lost face keeps what was last seen: thick goggles can hide it
       this._draw(null, null);
@@ -545,6 +572,11 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
       this._calibrating(img, lms, now);
     }
     const wants = this.detect;
+    if (wants === "face") {
+      this._draw(lms, video);
+      this._drawScene(video, now);
+      return;
+    }
     const scores = {
       hat: wants === "auto" || wants === "gear" ? hatScore(img, lms) : null,
       goggles: wants !== "glasses" ? gogglesScore(img, lms) : null,
@@ -860,10 +892,32 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
       this._status =
         value === "glasses" && !this._learned
           ? this.t.calNeeded
-          : value === "glasses"
-            ? this.t.watchingGlasses
-            : this.t.watching;
+          : this._watchingText();
     }
+  }
+
+  _watchingText() {
+    return this.detect === "glasses"
+      ? this.t.watchingGlasses
+      : this.detect === "face"
+        ? this.t.watchingFace
+        : this.t.watching;
+  }
+
+  /** small, medium, large, and round again */
+  nextCameraSize() {
+    const i = CAMERA_SIZES.indexOf(this.cameraSize);
+    this.cameraSize = CAMERA_SIZES[(i + 1) % CAMERA_SIZES.length];
+  }
+
+  _cameraSizeName() {
+    return (
+      {
+        small: this.t.cameraSmall,
+        medium: this.t.cameraMedium,
+        large: this.t.cameraLarge,
+      }[this.cameraSize] || this.t.cameraMedium
+    );
   }
 
   _lookChanged(e) {
@@ -965,6 +1019,7 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
                       { value: "gear", text: this.t.detectGear },
                       { value: "goggles", text: this.t.detectGoggles },
                       { value: "glasses", text: this.t.detectGlasses },
+                      { value: "face", text: this.t.detectFace },
                     ]}"
                     @value-changed="${this._detectChanged}"
                   ></simple-fields-field>
@@ -1007,7 +1062,7 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
                     this.detect === "auto" || this.detect === "glasses"
                       ? html`<button
                           type="button"
-                          class="hax-ui-btn"
+                          class="hax-ui-btn calibrate"
                           @click="${this.calibrate}"
                           ?disabled="${!!this._cal}"
                         >
@@ -1018,9 +1073,32 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
                         </button>`
                       : nothing
                   }
+                  ${
+                    this.inline
+                      ? nothing
+                      : html`<button
+                          type="button"
+                          class="hax-ui-btn ghost size"
+                          aria-label="${this.t.cameraSizeIs.replace(
+                            "{size}",
+                            this._cameraSizeName(),
+                          )}"
+                          title="${this.t.cameraSize}"
+                          @click="${this.nextCameraSize}"
+                        >
+                          <simple-icon-lite
+                            icon="${
+                              this.cameraSize === "large"
+                                ? "image:photo-size-select-large"
+                                : "image:photo-size-select-small"
+                            }"
+                          ></simple-icon-lite>
+                          <span>${this._cameraSizeName()}</span>
+                        </button>`
+                  }
                   <button
                     type="button"
-                    class="hax-ui-btn ghost"
+                    class="hax-ui-btn ghost tracking"
                     aria-pressed="${this.showTracking ? "true" : "false"}"
                     @click="${() => (this.showTracking = !this.showTracking)}"
                   >
@@ -1092,6 +1170,40 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
           max-width: calc(100vw - 2 * var(--ddd-spacing-4));
           font-family: var(--hax-ui-admin-font-family);
           color: var(--hax-ui-text);
+        }
+        /* the camera's size, floating: medium is the card as it was */
+        :host(:not([inline])[active][camera-size="small"]) {
+          width: var(--future-traveler-ar-small-width, 184px);
+        }
+        :host(:not([inline])[active][camera-size="large"]) {
+          width: var(--future-traveler-ar-large-width, 560px);
+        }
+        /* small: just the camera, its size and taking them off */
+        :host(:not([inline])[active][camera-size="small"]) .card {
+          gap: var(--hax-ui-gap-sm, var(--ddd-spacing-1));
+          padding: var(--hax-ui-gap);
+        }
+        :host(:not([inline])[active][camera-size="small"]) header,
+        :host(:not([inline])[active][camera-size="small"]) .controls,
+        :host(:not([inline])[active][camera-size="small"]) .actions .calibrate,
+        :host(:not([inline])[active][camera-size="small"]) .actions .tracking {
+          display: none;
+        }
+        :host(:not([inline])[active][camera-size="small"]) .actions {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        :host(:not([inline])[active][camera-size="small"]) .actions .primary {
+          margin-inline-start: 0;
+        }
+        /* still told to screen readers, just not drawn under a small camera */
+        :host(:not([inline])[active][camera-size="small"]) .status {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+          white-space: nowrap;
         }
         :host([inline]) {
           position: relative;
