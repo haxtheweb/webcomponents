@@ -31,6 +31,62 @@ export const HAX_GOGGLES_ERA_FEEL = {
     button: "#262626",
     ink: "#ffffff",
   },
+  // torchlight on stone: ochre and fire
+  cave: {
+    short: "eraCave",
+    band: "#3a2a1e",
+    lens: "#f2a33a",
+    button: "#5a3a22",
+    ink: "#f0dfc2",
+  },
+  // painted gold, lapis and the sun disc of Ra
+  egypt: {
+    short: "eraEgypt",
+    band: "#1a2b4a",
+    lens: "#e8b33a",
+    button: "#1f5fa8",
+    ink: "#ffffff",
+  },
+  // royal purple and the sea
+  phoenicia: {
+    short: "eraPhoenicia",
+    band: "#2a1f3d",
+    lens: "#4aa8c9",
+    button: "#6a2c70",
+    ink: "#fff6e0",
+  },
+  // dressed stone, laurel gold and imperial red
+  rome: {
+    short: "eraRome",
+    band: "#4a3d2c",
+    lens: "#c9a227",
+    button: "#9b1c1c",
+    ink: "#f6efdd",
+  },
+  // dark wood, gold leaf and an illuminated blue
+  scribes: {
+    short: "eraScribes",
+    band: "#3f2d22",
+    lens: "#d9ad3c",
+    button: "#1f4e8c",
+    ink: "#f3e9cf",
+  },
+  // black ink and the red second color
+  press: {
+    short: "eraPress",
+    band: "#1a1a1a",
+    lens: "#e05a4f",
+    button: "#b3261e",
+    ink: "#ffffff",
+  },
+  // red chalk on toned paper
+  renaissance: {
+    short: "eraRenaissance",
+    band: "#5a3a22",
+    lens: "#e6d2a8",
+    button: "#8a3b22",
+    ink: "#fff3dc",
+  },
   // sepia paper and brass: typewriter keys, a bell, a burst of steam
   steam: {
     short: "eraSteam",
@@ -103,6 +159,14 @@ export const HAX_GOGGLES_ERA_FEEL = {
     button: "#306230",
     ink: "#e0f8d0",
   },
+  // a red cap and dark shades: a guitar through a loud amp
+  genx: {
+    short: "eraGenx",
+    band: "#2a2a28",
+    lens: "#ff4a55",
+    button: "#101317",
+    ink: "#ffffff",
+  },
   // navy, highlighter yellow and gray bevel buttons: MIDI and a modem
   web: {
     short: "eraWeb",
@@ -134,6 +198,14 @@ export const HAX_GOGGLES_ERA_FEEL = {
     lens: "#33ff66",
     button: "#0a1f0d",
     ink: "#33ff66",
+  },
+  // today's colors heading into deep space
+  future: {
+    short: "eraFuture",
+    band: "#0b1030",
+    lens: "#2fd3e0",
+    button: "#bc204b",
+    ink: "#ffffff",
   },
 };
 
@@ -1090,6 +1162,29 @@ const INSTRUMENT = {
   polygon: { root: 69, bell: 3.5, echo: [0.2, 0.4], vol: 0.7 },
   flash: { root: 72, slide: true },
   terminal: { root: 76, type: "square", vol: 0.3 },
+  cave: { root: 69, type: "triangle", vib: 5, depth: 3 },
+  egypt: { root: 69, type: "triangle", bell: 2 },
+  phoenicia: { root: 67, type: "triangle", vib: 4, depth: 2 },
+  rome: {
+    root: 60,
+    type: "sawtooth",
+    filter: { f: 900, to: 1800, q: 2 },
+    vol: 0.6,
+  },
+  scribes: { root: 62, vib: 4, depth: 2 },
+  press: { root: 72, bell: 3 },
+  renaissance: {
+    root: 67,
+    type: "triangle",
+    filter: { f: 2400, to: 900 },
+  },
+  genx: {
+    root: 52,
+    type: "sawtooth",
+    filter: { f: 1400, to: 600 },
+    vol: 0.6,
+  },
+  future: { root: 76, echo: [0.12, 0.25], vol: 0.6 },
 };
 
 /** notes on an era's instrument: [midi, seconds], starting at `at` */
@@ -1669,10 +1764,547 @@ const TRAVEL = {
   },
 };
 
+/*
+ * The eras before the steam age, Gen X and the future we build (the era
+ * contract, haxtheweb/issues#3462). Each plays every everyday sound its own
+ * way, goes on and off, and arrives.
+ */
+// stone on stone, low
+const knock = (c, out, at = 0, vol = 1) => {
+  noise(c, out, { f: 420, q: 1.4, len: 0.07, at: at, vol: 0.9 * vol });
+  return tone(c, out, {
+    type: "triangle",
+    f: 110,
+    to: 80,
+    at: at,
+    len: 0.08,
+    vol: 0.6 * vol,
+  });
+};
+// a hide drum
+const drum = (c, out, at = 0, vol = 1) =>
+  tone(c, out, {
+    f: 120,
+    to: 55,
+    at: at,
+    len: 0.3,
+    attack: 0.003,
+    vol: 1.2 * vol,
+  });
+// a fire's crackle: scattered pops
+const crackle = (c, out, len = 0.6, at = 0, vol = 1) => {
+  const pops = [0.02, 0.09, 0.13, 0.22, 0.31, 0.36, 0.47, 0.55];
+  pops
+    .filter((p) => p < len)
+    .forEach((p, i) =>
+      noise(c, out, {
+        f: 2500 + (i % 3) * 900,
+        q: 2,
+        len: 0.025,
+        at: at + p,
+        vol: 0.5 * vol,
+      }),
+    );
+  return at + len;
+};
+// a bone flute: soft triangle, breathy vibrato
+const flute = (c, out, notes, o = {}) =>
+  run(c, out, notes, {
+    type: "triangle",
+    vib: 5,
+    depth: 4,
+    attack: 0.03,
+    vol: 0.7,
+    ...o,
+  });
+// the sistrum, shaken
+const sistrum = (c, out, at = 0, n = 3) => {
+  for (let i = 0; i < n; i++) {
+    noise(c, out, { f: 7000, q: 3, len: 0.05, at: at + i * 0.06, vol: 0.5 });
+  }
+  return at + n * 0.06;
+};
+// a harp or lyre string: plucked, a quick fall
+const pluck = (c, out, n, at = 0, vol = 1, len = 0.5) =>
+  tone(c, out, {
+    type: "triangle",
+    f: note(n),
+    at: at,
+    len: len,
+    attack: 0.003,
+    vol: 0.9 * vol,
+    filter: { f: 3200, to: 900 },
+  });
+const strum = (c, out, notes, step = 0.07, o = {}) => {
+  let end = 0;
+  notes.forEach((n, i) => {
+    end = pluck(c, out, n, (o.at || 0) + i * step, o.vol || 1, o.len || 0.5);
+  });
+  return end;
+};
+// the sea: a swell of filtered noise
+const swell = (c, out, up = true, at = 0, len = 0.9) =>
+  noise(c, out, {
+    type: "lowpass",
+    f: up ? 300 : 1400,
+    to: up ? 1400 : 250,
+    q: 0.7,
+    len: len,
+    at: at,
+    vol: 0.7,
+  });
+// a Roman cornu: a bright brass call
+const cornu = (c, out, notes, o = {}) =>
+  run(c, out, notes, {
+    type: "sawtooth",
+    attack: 0.025,
+    vol: 0.5,
+    filter: { f: 1400, q: 1.5 },
+    ...o,
+  });
+// a coin: two high rings
+const ring = (c, out, at = 0) => {
+  tone(c, out, { f: 2637, at: at, len: 0.25, vol: 0.45 });
+  return tone(c, out, { f: 3951, at: at + 0.05, len: 0.3, vol: 0.3 });
+};
+// a quill across vellum
+const scratch = (c, out, at = 0, len = 0.12) =>
+  noise(c, out, {
+    f: 5200,
+    to: 3600,
+    q: 4,
+    len: len,
+    at: at,
+    vol: 0.55,
+  });
+// a monastery bell
+const bell = (c, out, n, at = 0, len = 1.2, vol = 1) => {
+  tone(c, out, { f: note(n), at: at, len: len, vol: 0.7 * vol });
+  tone(c, out, { f: note(n) * 2.4, at: at, len: len * 0.6, vol: 0.25 * vol });
+  return tone(c, out, {
+    f: note(n) * 3.0,
+    at: at,
+    len: len * 0.4,
+    vol: 0.15 * vol,
+  });
+};
+// a chant: two voices a fifth apart, slow to speak
+const chant = (c, out, notes, o = {}) => {
+  const at = o.at || 0;
+  run(c, out, notes, { attack: 0.08, vib: 4, depth: 2, vol: 0.5, at: at });
+  return run(
+    c,
+    out,
+    notes.map(([n, len]) => [n - 7, len]),
+    { attack: 0.08, vol: 0.35, at: at },
+  );
+};
+// a press: the platen comes down on the type
+const clack = (c, out, at = 0, vol = 1) => {
+  noise(c, out, { f: 1800, q: 1.2, len: 0.05, at: at, vol: 0.9 * vol });
+  return tone(c, out, {
+    type: "square",
+    f: 180,
+    to: 120,
+    at: at,
+    len: 0.05,
+    vol: 0.35 * vol,
+    filter: { f: 900 },
+  });
+};
+// a lute: plucked, nasal and short
+const lute = (c, out, n, at = 0, vol = 1) =>
+  tone(c, out, {
+    type: "sawtooth",
+    f: note(n),
+    at: at,
+    len: 0.4,
+    attack: 0.002,
+    vol: 0.5 * vol,
+    filter: { f: 2600, to: 700, q: 2 },
+  });
+// a recorder: pure and a little breathy
+const recorder = (c, out, notes, o = {}) => {
+  noise(c, out, {
+    f: 3000,
+    q: 1,
+    len: 0.06,
+    at: o.at || 0,
+    vol: 0.15,
+  });
+  return run(c, out, notes, { attack: 0.02, vib: 5, depth: 3, ...o });
+};
+// a guitar through a loud amp: a chug, a power chord
+const chug = (c, out, n, at = 0, len = 0.09, vol = 1) => {
+  tone(c, out, {
+    type: "sawtooth",
+    f: note(n),
+    at: at,
+    len: len,
+    vol: 0.6 * vol,
+    filter: { f: 520, q: 3 },
+  });
+  return tone(c, out, {
+    type: "square",
+    f: note(n) / 2,
+    at: at,
+    len: len,
+    vol: 0.3 * vol,
+    filter: { f: 300 },
+  });
+};
+const powerChord = (c, out, n, at = 0, len = 0.9, vol = 1) => {
+  [n, n + 7, n + 12].forEach((m, i) =>
+    tone(c, out, {
+      type: "sawtooth",
+      f: note(m) * (1 + i * 0.002),
+      at: at,
+      len: len,
+      attack: 0.004,
+      vol: 0.45 * vol,
+      filter: { f: 1800, to: 700, q: 1.5 },
+    }),
+  );
+  return at + len;
+};
+// a quick snare-and-kick fill
+const fill = (c, out, at = 0) => {
+  [0, 0.08, 0.16, 0.24].forEach((t) =>
+    noise(c, out, { f: 2400, q: 0.7, len: 0.07, at: at + t, vol: 0.7 }),
+  );
+  tone(c, out, { f: 110, to: 50, at: at + 0.32, len: 0.2, vol: 1 });
+  return at + 0.36;
+};
+// the future: clean glass and air
+const ping = (c, out, n, at = 0, vol = 1) =>
+  tone(c, out, { f: note(n), at: at, len: 0.35, attack: 0.004, vol: vol });
+const whoosh = (c, out, up = true, at = 0, len = 0.5) =>
+  noise(c, out, {
+    type: "highpass",
+    f: up ? 500 : 5000,
+    to: up ? 5000 : 500,
+    q: 0.6,
+    len: len,
+    at: at,
+    vol: 0.45,
+  });
+
+const CAST = {
+  // stone, fire and a bone flute
+  cave: {
+    click: (c, o) => knock(c, o) + 0.02,
+    success: (c, o) =>
+      flute(c, o, [
+        [69, 0.12],
+        [72, 0.12],
+        [74, 0.12],
+        [76, 0.4],
+      ]),
+    error: (c, o) => {
+      drum(c, o, 0, 0.9);
+      return drum(c, o, 0.22, 0.7);
+    },
+    coin: (c, o) => {
+      knock(c, o, 0, 0.6);
+      return knock(c, o, 0.09, 0.9) + 0.05;
+    },
+    on: (c, o) => {
+      crackle(c, o, 0.6);
+      return flute(c, o, [[76, 0.5]], { at: 0.3 });
+    },
+    off: (c, o) => crackle(c, o, 0.5, 0, 0.6) + 0.1,
+    travel: (c, o) => {
+      [0, 0.25, 0.5, 0.62].forEach((t) => drum(c, o, t, 0.8));
+      return flute(
+        c,
+        o,
+        [
+          [72, 0.12],
+          [76, 0.12],
+          [81, 0.45],
+        ],
+        { at: 0.8 },
+      );
+    },
+  },
+  // the sistrum and a harp
+  egypt: {
+    click: (c, o) => sistrum(c, o, 0, 1) + 0.02,
+    success: (c, o) => strum(c, o, [64, 65, 68, 71, 76], 0.08),
+    error: (c, o) => strum(c, o, [71, 68, 65, 64], 0.12, { len: 0.6 }),
+    coin: (c, o) => {
+      sistrum(c, o, 0, 2);
+      return pluck(c, o, 76, 0.1);
+    },
+    on: (c, o) => strum(c, o, [57, 60, 64, 65, 69, 72, 76], 0.045),
+    off: (c, o) => strum(c, o, [76, 72, 69, 65, 64, 60], 0.045),
+    travel: (c, o) => {
+      sistrum(c, o, 0, 4);
+      return strum(c, o, [64, 68, 71, 76, 80], 0.09, { at: 0.3 });
+    },
+  },
+  // a lyre on board, and the sea
+  phoenicia: {
+    click: (c, o) =>
+      tone(c, o, {
+        type: "square",
+        f: 220,
+        len: 0.04,
+        vol: 0.4,
+        filter: { f: 700 },
+      }) + 0.02,
+    success: (c, o) => strum(c, o, [67, 71, 74, 79], 0.09),
+    error: (c, o) => swell(c, o, false, 0, 0.6),
+    coin: (c, o) => strum(c, o, [79, 86], 0.08, { len: 0.35 }),
+    on: (c, o) => {
+      swell(c, o, true, 0, 0.7);
+      return strum(c, o, [67, 74, 79], 0.08, { at: 0.5 });
+    },
+    off: (c, o) => swell(c, o, false, 0, 0.8),
+    travel: (c, o) => {
+      swell(c, o, true, 0, 0.9);
+      return strum(c, o, [62, 67, 71, 74, 79], 0.08, { at: 0.6 });
+    },
+  },
+  // the forum: a chisel, a cornu, a coin
+  rome: {
+    click: (c, o) => {
+      noise(c, o, { f: 6000, q: 3, len: 0.03, vol: 0.6 });
+      return tone(c, o, { f: 1900, len: 0.06, vol: 0.25 }) + 0.02;
+    },
+    success: (c, o) =>
+      cornu(c, o, [
+        [67, 0.1],
+        [72, 0.1],
+        [76, 0.1],
+        [79, 0.4],
+      ]),
+    error: (c, o) =>
+      cornu(c, o, [
+        [67, 0.18],
+        [60, 0.4],
+      ]),
+    coin: (c, o) => ring(c, o),
+    on: (c, o) =>
+      cornu(c, o, [
+        [72, 0.12],
+        [79, 0.45],
+      ]),
+    off: (c, o) =>
+      cornu(c, o, [
+        [67, 0.12],
+        [60, 0.4],
+      ]),
+    travel: (c, o) => {
+      [0, 0.15, 0.3].forEach((t) => drum(c, o, t, 0.6));
+      return cornu(
+        c,
+        o,
+        [
+          [67, 0.1],
+          [72, 0.1],
+          [76, 0.1],
+          [79, 0.1],
+          [84, 0.45],
+        ],
+        { at: 0.45 },
+      );
+    },
+  },
+  // the scriptorium: a quill, a bell, a chant
+  scribes: {
+    click: (c, o) => scratch(c, o) + 0.02,
+    success: (c, o) =>
+      chant(c, o, [
+        [69, 0.25],
+        [71, 0.25],
+        [74, 0.6],
+      ]),
+    error: (c, o) => bell(c, o, 50, 0, 1.2, 0.9),
+    coin: (c, o) => bell(c, o, 86, 0, 0.6, 0.6),
+    on: (c, o) => {
+      bell(c, o, 74, 0, 1.2, 0.6);
+      return chant(c, o, [[74, 0.7]], { at: 0.3 });
+    },
+    off: (c, o) => chant(c, o, [[69, 0.6]]),
+    travel: (c, o) => {
+      [79, 76, 74, 71].forEach((n, i) => bell(c, o, n, i * 0.25, 1, 0.5));
+      return chant(
+        c,
+        o,
+        [
+          [67, 0.3],
+          [74, 0.6],
+        ],
+        { at: 1.0 },
+      );
+    },
+  },
+  // movable type and the press
+  press: {
+    click: (c, o) => clack(c, o, 0, 0.7) + 0.02,
+    success: (c, o) => {
+      clack(c, o, 0, 0.6);
+      clack(c, o, 0.14, 1);
+      return tone(c, o, { f: 1568, at: 0.3, len: 0.7, vol: 0.5 });
+    },
+    error: (c, o) =>
+      tone(c, o, {
+        type: "square",
+        f: 90,
+        to: 60,
+        len: 0.3,
+        vol: 0.6,
+        filter: { f: 500 },
+      }),
+    coin: (c, o) => {
+      clack(c, o, 0, 0.6);
+      return clack(c, o, 0.08, 0.8) + 0.05;
+    },
+    on: (c, o) => {
+      noise(c, o, { f: 500, to: 2500, q: 1, len: 0.3, vol: 0.5 });
+      return clack(c, o, 0.32, 1) + 0.05;
+    },
+    off: (c, o) => {
+      clack(c, o, 0, 0.8);
+      return noise(c, o, { f: 2500, to: 400, q: 1, len: 0.35, at: 0.06 });
+    },
+    travel: (c, o) => {
+      [0, 0.24, 0.42, 0.56, 0.66, 0.74].forEach((t) => clack(c, o, t, 0.8));
+      return tone(c, o, { f: 1568, at: 0.85, len: 0.8, vol: 0.5 });
+    },
+  },
+  // a lute and a recorder in a workshop
+  renaissance: {
+    click: (c, o) => lute(c, o, 74, 0, 0.7) + 0.02,
+    success: (c, o) => {
+      [67, 71, 74, 79].forEach((n, i) => lute(c, o, n, i * 0.08));
+      return 0.75;
+    },
+    error: (c, o) => {
+      lute(c, o, 70, 0);
+      return lute(c, o, 63, 0.16) + 0.1;
+    },
+    coin: (c, o) => {
+      lute(c, o, 79, 0, 0.8);
+      return lute(c, o, 86, 0.08, 0.8);
+    },
+    on: (c, o) =>
+      recorder(c, o, [
+        [74, 0.09],
+        [76, 0.09],
+        [79, 0.3],
+      ]),
+    off: (c, o) =>
+      recorder(c, o, [
+        [79, 0.09],
+        [76, 0.09],
+        [72, 0.3],
+      ]),
+    travel: (c, o) => {
+      [67, 71, 74, 79, 83].forEach((n, i) => lute(c, o, n, i * 0.07));
+      return recorder(
+        c,
+        o,
+        [
+          [79, 0.12],
+          [83, 0.12],
+          [86, 0.4],
+        ],
+        { at: 0.45 },
+      );
+    },
+  },
+  // a guitar through a loud amp, a basement show
+  genx: {
+    click: (c, o) => chug(c, o, 40, 0, 0.07, 0.8) + 0.02,
+    success: (c, o) => {
+      chug(c, o, 40, 0);
+      chug(c, o, 40, 0.1);
+      return powerChord(c, o, 45, 0.22, 0.8);
+    },
+    error: (c, o) =>
+      tone(c, o, {
+        type: "sawtooth",
+        f: note(47),
+        to: note(40),
+        len: 0.5,
+        vol: 0.55,
+        filter: { f: 900, to: 300 },
+      }),
+    coin: (c, o) => {
+      chug(c, o, 47, 0, 0.07);
+      return chug(c, o, 52, 0.09, 0.09) + 0.05;
+    },
+    on: (c, o) => {
+      tone(c, o, { f: 60, len: 0.3, vol: 0.5 });
+      return powerChord(c, o, 40, 0.2, 0.6, 0.9);
+    },
+    off: (c, o) => {
+      powerChord(c, o, 40, 0, 0.25, 0.6);
+      return noise(c, o, { f: 300, q: 0.8, len: 0.06, at: 0.3, vol: 0.8 });
+    },
+    travel: (c, o) => {
+      const at = fill(c, o, 0);
+      return powerChord(c, o, 40, at, 1.0);
+    },
+  },
+  // the future: glass, air, a chord that keeps rising
+  future: {
+    click: (c, o) => ping(c, o, 96, 0, 0.5) + 0.02,
+    success: (c, o) => {
+      [76, 81, 84, 88].forEach((n, i) => ping(c, o, n, i * 0.06, 0.7));
+      return tone(c, o, {
+        f: note(100),
+        at: 0.26,
+        len: 0.5,
+        vol: 0.3,
+      });
+    },
+    error: (c, o) =>
+      tone(c, o, {
+        f: note(76),
+        to: note(64),
+        len: 0.4,
+        attack: 0.01,
+        vol: 0.6,
+      }),
+    coin: (c, o) => {
+      ping(c, o, 91, 0, 0.6);
+      return ping(c, o, 98, 0.07, 0.6);
+    },
+    on: (c, o) => {
+      whoosh(c, o, true, 0, 0.45);
+      [76, 83, 88].forEach((n) =>
+        tone(c, o, { f: note(n), at: 0.35, len: 0.6, attack: 0.05, vol: 0.4 }),
+      );
+      return 1.0;
+    },
+    off: (c, o) => {
+      whoosh(c, o, false, 0, 0.45);
+      return ping(c, o, 76, 0.4, 0.5);
+    },
+    travel: (c, o) => {
+      whoosh(c, o, true, 0, 0.6);
+      [64, 71, 76, 83, 88].forEach((n, i) =>
+        tone(c, o, {
+          f: note(n),
+          at: 0.4 + i * 0.07,
+          len: 0.8,
+          attack: 0.04,
+          vol: 0.35,
+        }),
+      );
+      return 1.5;
+    },
+  },
+};
+
 /** sounds an era plays its own way, ahead of everything else */
 const OVERRIDES = {
   wartime: WARTIME,
   tomorrow: { success: (c, o) => worldsFair(c, o) },
+  ...CAST,
 };
 
 /**
@@ -1680,6 +2312,150 @@ const OVERRIDES = {
  * whether it lands: one short line per era and sound.
  */
 export const HAX_GOGGLES_ERA_SOUND_ABOUT = {
+  cave: {
+    click: "Stone knocks on stone",
+    success: "A bone flute runs up",
+    error: "Two hide drum beats",
+    coin: "Two stones clack",
+    on: "A fire crackles, one flute note",
+    off: "The fire dies down",
+    travel: "Drums, then the flute",
+    open: "A quiet step up",
+    close: "A quiet step down",
+    undo: "Three notes back",
+    redo: "Three notes forward",
+    warn: "A minor third, twice",
+    delete: "Swept away, then a low thunk",
+    achievement: "A small bright run and a sparkle",
+  },
+  egypt: {
+    click: "A sistrum shake",
+    success: "A harp arpeggio",
+    error: "The harp falls",
+    coin: "A sistrum and one harp string",
+    on: "A harp glissando up",
+    off: "The glissando down",
+    travel: "The sistrum, then the harp",
+    open: "A quiet step up",
+    close: "A quiet step down",
+    undo: "Three notes back",
+    redo: "Three notes forward",
+    warn: "A minor third, twice",
+    delete: "Swept away, then a low thunk",
+    achievement: "A small bright run and a sparkle",
+  },
+  phoenicia: {
+    click: "An oar knocks the hull",
+    success: "A lyre runs up",
+    error: "A wave washes back",
+    coin: "Two lyre strings",
+    on: "A wave swells, the lyre answers",
+    off: "The wave goes out",
+    travel: "A swell, then the lyre",
+    open: "A quiet step up",
+    close: "A quiet step down",
+    undo: "Three notes back",
+    redo: "Three notes forward",
+    warn: "A minor third, twice",
+    delete: "Swept away, then a low thunk",
+    achievement: "A small bright run and a sparkle",
+  },
+  rome: {
+    click: "A chisel on stone",
+    success: "A cornu calls up to a held note",
+    error: "The cornu falls",
+    coin: "A coin rings",
+    on: "Two cornu notes",
+    off: "The cornu, low",
+    travel: "Marching drums into a fanfare",
+    open: "A quiet step up",
+    close: "A quiet step down",
+    undo: "Three notes back",
+    redo: "Three notes forward",
+    warn: "A minor third, twice",
+    delete: "Swept away, then a low thunk",
+    achievement: "A small bright run and a sparkle",
+  },
+  scribes: {
+    click: "A quill scratches",
+    success: "A chant in fifths",
+    error: "A low bell tolls",
+    coin: "A handbell",
+    on: "A bell, then a held chant",
+    off: "The chant settles",
+    travel: "Bells peal, then the chant",
+    open: "A quiet step up",
+    close: "A quiet step down",
+    undo: "Three notes back",
+    redo: "Three notes forward",
+    warn: "A minor third, twice",
+    delete: "Swept away, then a low thunk",
+    achievement: "A small bright run and a sparkle",
+  },
+  press: {
+    click: "A piece of type set",
+    success: "The press comes down, and a bell",
+    error: "The press jams",
+    coin: "Two clacks",
+    on: "The lever pulled, the platen down",
+    off: "The platen lifts",
+    travel: "The press speeds up, then the bell",
+    open: "A quiet step up",
+    close: "A quiet step down",
+    undo: "Three notes back",
+    redo: "Three notes forward",
+    warn: "A minor third, twice",
+    delete: "Swept away, then a low thunk",
+    achievement: "A small bright run and a sparkle",
+  },
+  renaissance: {
+    click: "A lute string",
+    success: "A lute arpeggio",
+    error: "Two lute notes, falling",
+    coin: "Two high lute notes",
+    on: "A recorder runs up",
+    off: "The recorder runs down",
+    travel: "A lute flourish and the recorder",
+    open: "A quiet step up",
+    close: "A quiet step down",
+    undo: "Three notes back",
+    redo: "Three notes forward",
+    warn: "A minor third, twice",
+    delete: "Swept away, then a low thunk",
+    achievement: "A small bright run and a sparkle",
+  },
+  genx: {
+    click: "A muted guitar chug",
+    success: "Two chugs into a power chord",
+    error: "A bent note sliding down",
+    coin: "Two chugs up",
+    on: "The amp hums on, a power chord",
+    off: "A short chord, the amp pops off",
+    travel: "A drum fill into a power chord",
+    open: "A quiet step up",
+    close: "A quiet step down",
+    undo: "Three notes back",
+    redo: "Three notes forward",
+    warn: "A minor third, twice",
+    delete: "Swept away, then a low thunk",
+    achievement: "A small bright run and a sparkle",
+  },
+  future: {
+    click: "A glass tick",
+    success: "Bright pings rising",
+    error: "One soft note gliding down",
+    coin: "Two high pings",
+    on: "A whoosh up into a chord",
+    off: "A whoosh down, one ping",
+    travel: "A whoosh into a rising chord",
+    open: "A quiet step up",
+    close: "A quiet step down",
+    undo: "Three notes back",
+    redo: "Three notes forward",
+    warn: "A minor third, twice",
+    delete: "Swept away, then a low thunk",
+    achievement: "A small bright run and a sparkle",
+  },
   now: {
     click: "Recorded click",
     success: "Recorded success",

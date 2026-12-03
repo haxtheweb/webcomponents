@@ -27,7 +27,11 @@
             rgb(255 255 255 / 0.05) 0deg 8deg,
             transparent 8deg 16deg
           ),
-          radial-gradient(circle at 50% -10%, var(--sb-sky-2), var(--sb-sky) 70%);
+          radial-gradient(
+            circle at 50% -10%,
+            var(--sb-sky-2),
+            var(--sb-sky) 70%
+          );
         background-attachment: fixed;
       }
       header.top {
@@ -114,8 +118,7 @@
         border: 4px solid #111;
         border-radius: 22px;
         background:
-          linear-gradient(rgb(255 255 255 / 0.14), transparent 45%),
-          var(--band);
+          linear-gradient(rgb(255 255 255 / 0.14), transparent 45%), var(--band);
         box-shadow:
           inset 0 0 0 3px var(--lens),
           6px 6px 0 #111;
@@ -132,7 +135,11 @@
         padding: 6px;
         border-radius: 50%;
         border: 3px solid #111;
-        background: radial-gradient(circle, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.55));
+        background: radial-gradient(
+          circle,
+          rgb(255 255 255 / 0.9),
+          rgb(255 255 255 / 0.55)
+        );
         transform-origin: 50% 90%;
       }
       .pic {
@@ -152,6 +159,20 @@
         font-size: 13px;
         opacity: 0.9;
         color: var(--ink-on-band);
+      }
+      .era .phrase {
+        margin: 6px 0 2px;
+        font-weight: 700;
+        font-size: 15px;
+        color: var(--ink-on-band);
+      }
+      .era .meta {
+        margin: 0;
+        font-size: 12px;
+        color: var(--ink-on-band);
+      }
+      .era .meta code {
+        font-weight: 700;
       }
       .swatches {
         display: flex;
@@ -309,6 +330,11 @@
         futureTraveler,
       } from "@haxtheweb/hax-network-bar/lib/hax-future-traveler.js";
       import {
+        HAX_TRAVELER_REGISTRY,
+        HAX_TRAVELER_LEAPS,
+        HAX_TRAVELER_PILLARS,
+      } from "@haxtheweb/hax-network-bar/lib/hax-future-traveler-registry.js";
+      import {
         HAX_GOGGLES_ERA_FEEL,
         HAX_GOGGLES_ERA_SOUND_ABOUT,
         HAX_GOGGLES_SOUND_KINDS,
@@ -343,7 +369,15 @@
         { label: "Goggles and travel", kinds: ["on", "off", "travel"] },
         {
           label: "Status",
-          kinds: ["open", "close", "undo", "redo", "warn", "delete", "achievement"],
+          kinds: [
+            "open",
+            "close",
+            "undo",
+            "redo",
+            "warn",
+            "delete",
+            "achievement",
+          ],
         },
       ];
       // today plays HAX's recordings for the everyday sounds
@@ -358,7 +392,13 @@
         import.meta.url,
       ).href;
       const flagged = new Set();
-      let only = "";
+      // ?era=<id> opens on one era, so a page about an era can link here
+      const asked = new URLSearchParams(globalThis.location.search).get("era");
+      let only = HAX_TRAVELER_ERAS.some((e) => e.id === asked) ? asked : "";
+      const leapName = (id) =>
+        (HAX_TRAVELER_LEAPS.find((l) => l[0] === id) || [id, id])[1];
+      const pillarName = (id) =>
+        id === "all" ? "All pillars" : (HAX_TRAVELER_PILLARS[id] || {}).label;
 
       const lit = (el, attr, ms) => {
         el.setAttribute(attr, "");
@@ -412,6 +452,7 @@
       function eraCard(e) {
         const feel = HAX_GOGGLES_ERA_FEEL[e.id];
         const about = HAX_GOGGLES_ERA_SOUND_ABOUT[e.id];
+        const rec = HAX_TRAVELER_REGISTRY[e.id];
         return html`<section
           class="era"
           aria-labelledby="era-${e.id}"
@@ -422,6 +463,16 @@
             <div>
               <h2 id="era-${e.id}">${e.label}</h2>
               <span class="id">${e.id}</span>
+              ${
+                rec
+                  ? html`<p class="phrase">${rec.phrase}</p>
+                      <p class="meta">
+                        Pillar: ${pillarName(rec.pillar)} · Leap:
+                        ${leapName(rec.leap)} · Cheat code:
+                        <code>${rec.cheat.code}</code>
+                      </p>`
+                  : ""
+              }
               <div class="swatches" aria-hidden="true">
                 <span style="background:${feel.band}" title="band"></span>
                 <span style="background:${feel.lens}" title="lens"></span>
@@ -431,33 +482,34 @@
             </div>
           </header>
           ${GROUPS.map(
-            (g) => html`<h3>${g.label}</h3>
-              <ul class="pads">
-                ${g.kinds.map(
-                  (kind) =>
-                    html`<li class="pad">
-                      <button
-                        type="button"
-                        class="play"
-                        data-kind="${kind}"
-                        @click="${(ev) =>
-                          play(e.id, kind, ev.target.closest(".era"))}"
-                      >
-                        <span class="kind">${PADS[kind].label}</span>
-                        <span class="about">${about[kind]}</span>
-                      </button>
-                      <button
-                        type="button"
-                        class="flag"
-                        aria-pressed="${flagged.has(`${e.id}:${kind}`)}"
-                        aria-label="Needs work: ${e.label}, ${PADS[kind].label}"
-                        @click="${() => toggleFlag(e.id, kind)}"
-                      >
-                        Needs work
-                      </button>
-                    </li>`,
-                )}
-              </ul>`,
+            (g) =>
+              html`<h3>${g.label}</h3>
+                <ul class="pads">
+                  ${g.kinds.map(
+                    (kind) =>
+                      html`<li class="pad">
+                        <button
+                          type="button"
+                          class="play"
+                          data-kind="${kind}"
+                          @click="${(ev) =>
+                            play(e.id, kind, ev.target.closest(".era"))}"
+                        >
+                          <span class="kind">${PADS[kind].label}</span>
+                          <span class="about">${about[kind]}</span>
+                        </button>
+                        <button
+                          type="button"
+                          class="flag"
+                          aria-pressed="${flagged.has(`${e.id}:${kind}`)}"
+                          aria-label="Needs work: ${e.label}, ${PADS[kind].label}"
+                          @click="${() => toggleFlag(e.id, kind)}"
+                        >
+                          Needs work
+                        </button>
+                      </li>`,
+                  )}
+                </ul>`,
           )}
           <button
             type="button"
@@ -466,12 +518,14 @@
           >
             Play them all
           </button>
-          ${e.id === "now"
-            ? html`<p class="recorded">
-                Today's push, save, cancel and coin are HAX's recordings. The
-                rest of today's sounds are made like every other era's.
-              </p>`
-            : ""}
+          ${
+            e.id === "now"
+              ? html`<p class="recorded">
+                  Today's push, save, cancel and coin are HAX's recordings. The
+                  rest of today's sounds are made like every other era's.
+                </p>`
+              : ""
+          }
         </section>`;
       }
 

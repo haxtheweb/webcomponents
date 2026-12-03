@@ -208,7 +208,7 @@ describe("haxcms-goggles eras: each time period's tint and sounds", () => {
     );
     expect(
       g.shadowRoot.querySelector(".pod .lens.era").textContent.trim(),
-    ).to.equal("1880s");
+    ).to.equal("Cave walls");
     await expect(g).shadowDom.to.be.accessible({
       ignoredRules: ["color-contrast"],
     });
