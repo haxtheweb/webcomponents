@@ -1422,10 +1422,10 @@
     "@open-wc/scoped-elements" "^2.0.0"
     lit "^2.2.5"
 
-"@mediapipe/tasks-vision@1.2.3":
-  version "1.2.3"
-  resolved "https://registry.yarnpkg.com/@mediapipe/tasks-vision/-/tasks-vision-1.2.3.tgz#269f616515f3e244c9812e7738aa71551cbd9822"
-  integrity sha512-sxJyfhbN+EamexhaaCmUlw7v8vWWMum7VDsORe6d4c8Dk/xlI4qiIgoSw9cE9hpvYhVRRVLIA8y605FbqWkNeQ==
+"@mediapipe/tasks-vision@0.10.35":
+  version "0.10.35"
+  resolved "https://registry.yarnpkg.com/@mediapipe/tasks-vision/-/tasks-vision-0.10.35.tgz#ae1ff52d68550e0a4dd971ac6f67ef9aad7f946f"
+  integrity sha512-HOvadwVRE6JC+45nyYhmnywnr5h/J8KZvOeUNVOG9q/0875pZgItznFB9bRTvLc264YSJqiZ1NsIpCStJw/egg==
 
 "@monogrid/gainmap-js@^3.1.0":
   version "3.7.4"
