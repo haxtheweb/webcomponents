@@ -475,6 +475,12 @@ describe("future-traveler-ar era scenes", () => {
     expect(sceneFor("no-such-era")).to.equal(ERA_SCENES.now);
   });
 
+  it("gives every era the Future Traveler visits a scene of its own", () => {
+    HAX_TRAVELER_ERAS.forEach((era) => {
+      expect(Object.keys(ERA_SCENES), era.id).to.include(era.id);
+    });
+  });
+
   it("draws every scene and its chrome without throwing", () => {
     const canvas = document.createElement("canvas");
     canvas.width = 320;

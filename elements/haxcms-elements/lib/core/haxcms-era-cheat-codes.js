@@ -18,6 +18,7 @@
  */
 
 import { HAXStore } from "@haxtheweb/hax-body/lib/hax-store.js";
+import { HAX_TRAVELER_ERAS } from "@haxtheweb/hax-network-bar/lib/hax-future-traveler.js";
 
 // English defaults; translations come from the editor's this.t (haxcms
 // namespace) when present, as the other cheat codes do
@@ -105,6 +106,24 @@ export function travelTo(era) {
   globalThis.dispatchEvent(
     new CustomEvent(ERA_EVENT, { detail: { era: era, source: "cheat" } }),
   );
+}
+
+/** the era the Future Traveler is in now ("now" when none is saved) */
+export function currentEra() {
+  try {
+    return globalThis.localStorage.getItem(ERA_KEY) || "now";
+  } catch {
+    return "now";
+  }
+}
+
+/** send the Future Traveler one era on, from today through every era in
+ * order and back around; returns the era he arrived in */
+export function travelToNextEra() {
+  const at = HAX_TRAVELER_ERAS.findIndex((e) => e.id === currentEra());
+  const next = HAX_TRAVELER_ERAS[(at + 1) % HAX_TRAVELER_ERAS.length];
+  travelTo(next.id);
+  return next;
 }
 
 const still = () =>
