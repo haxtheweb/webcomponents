@@ -244,7 +244,15 @@ export class GlossyPortfolioHeader extends HAXCMSInPlaceDrafts(
           justify-content: center;
           width: 100%;
           text-align: center; /* Centers the text horizontally */
-          height: 80px;
+          min-height: 80px;
+        }
+        /* a long page title wraps inside the row instead of running past the
+           edge; "all: unset" on links resets box-sizing, so set it again
+           for the padding to stay inside the row */
+        a.right-side-item.mobile {
+          box-sizing: border-box;
+          padding: var(--ddd-spacing-2) var(--ddd-spacing-6);
+          overflow-wrap: anywhere;
         }
 
         a.right-side-item.mobile:active,
@@ -259,6 +267,13 @@ export class GlossyPortfolioHeader extends HAXCMSInPlaceDrafts(
           overflow-y: auto;
           overflow-x: hidden;
           height: calc(100vh - var(--nav-bar-height));
+        }
+        /* The open menu is a flex row, so without a width its nav shrinks to
+           its longest label and sits at the left edge: every item then
+           centers in that narrow column and a long title is cut off. The
+           nav fills the menu so items center across the whole screen. */
+        .nav-menu nav {
+          width: 100%;
         }
 
         /* Extra small devices (phones) */
@@ -502,6 +517,10 @@ export class GlossyPortfolioHeader extends HAXCMSInPlaceDrafts(
     let nav = this.renderRoot.querySelector(".nav-menu");
     this.isOpen = true; //
     nav.style.display = "flex"; // Show the mobile menu
+    // the page can't scroll while the menu is open, so the menu ends at the
+    // bottom of the screen wherever it starts (a bar above it, like the HAX
+    // network bar, pushes it down) and scrolls inside itself
+    nav.style.height = `${Math.max(0, globalThis.innerHeight - nav.getBoundingClientRect().top)}px`;
     globalThis.document.body.classList.add("no-scroll"); // Disable scrolling on the body
   }
   closeHamburger() {
