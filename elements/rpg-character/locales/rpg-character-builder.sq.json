@@ -148,15 +148,5 @@
   "hair6": "Blu e gjelbër",
   "hair7": "Indigo",
   "hair8": "Kafe",
-  "hair9": "Bionde",
-  "look": "Pamja",
-  "style": "Stili",
-  "gear": "Pajisjet",
-  "extras": "Shtesa",
-  "body": "Trupi",
-  "faceItem": "Syzet",
-  "accessory": "Aksesor qafe",
-  "previous": "{name} i mëparshëm",
-  "next": "{name} i radhës",
-  "variant": "{current} nga {total}"
+  "hair9": "Bionde"
 }

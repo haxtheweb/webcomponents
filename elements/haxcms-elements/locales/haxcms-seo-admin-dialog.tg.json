@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Боркунии танзимоти SEO имконнопазир аст.",
   "noSeoSettings": "Ягон танзимоти SEO дастрас нест.",
   "normalizeSlugs": "Мӯътадил кардани slug-ҳо",
-  "save": "Нигоҳ доштан"
+  "save": "Нигоҳ доштан",
+  "changed": "тағйир ёфт",
+  "hasChanges": "тағйирот дорад",
+  "off": "Хомӯш",
+  "on": "Фаъол",
+  "seo": "SEO"
 }

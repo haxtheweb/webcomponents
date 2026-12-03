@@ -14,5 +14,13 @@
   "selectAllButton": "Kies alles",
   "deselectAllButton": "Ontkies alles",
   "selectedOfAvailable": "{selected} gekies / {total} beskikbaar",
-  "savingBlocksFailed": "Stoor van blokke het misluk: {error}"
+  "savingBlocksFailed": "Stoor van blokke het misluk: {error}",
+  "blockOff": "{title} af",
+  "blockOn": "{title} aan",
+  "blocksChanged": "{count} blokke",
+  "changed": "verander",
+  "closePreview": "Sluit voorskou",
+  "groupActions": "{category}-blokke",
+  "groupCount": "{selected} van {total} aan",
+  "previewOf": "Voorskou {title}"
 }

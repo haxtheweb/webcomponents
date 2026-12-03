@@ -22,6 +22,7 @@
   "didWhat": "Ii-commit: {commits}. Imiba evuliweyo: {opened}. Imiba evaliweyo: {closed}.",
   "peopleCount": "Abantu abangu-{n} · {active} abasebenzayo ngo-{date}",
   "profile": "{name} kwi-GitHub",
+  "story": "Ibali lika-{name} nonxibelelwano",
   "agentsText": "Ii-commit ezibhalwe ziiarhente ze-AI, ezisebenza kwiindawo zokugcina ze-HAX kunye nabantu abazisebenzisayo, ukususela ngo-{date}. Apha zibalwa kunye, hayi njengabantu.",
   "noPeople": "Akukho datha yabanikeli kulo mthombo.",
   "play": "Dlala",

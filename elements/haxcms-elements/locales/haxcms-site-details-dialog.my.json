@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "ဆိုက် အတွေ့အကြုံကို မဖွင့်မီ evergreen ဘရောက်ဆာများ လိုအပ်စေရန်။",
   "unableToLoadSiteDetails": "ဆိုက် အသေးစိတ်ကို ဖွင့်၍ မရပါ။",
   "noSiteDetails": "ဆိုက် အသေးစိတ် မရှိပါ။",
-  "save": "သိမ်းရန်"
+  "save": "သိမ်းရန်",
+  "changed": "ပြောင်းလဲထားသည်",
+  "off": "ပိတ်",
+  "on": "ဖွင့်",
+  "titleRequired": "ဆိုက်အတွက် ခေါင်းစဉ်တစ်ခု ထည့်ပါ။"
 }

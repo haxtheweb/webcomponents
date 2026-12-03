@@ -14,5 +14,13 @@
   "selectAllButton": "全选",
   "deselectAllButton": "取消全选",
   "selectedOfAvailable": "已选 {selected} / 可用 {total}",
-  "savingBlocksFailed": "保存区块失败：{error}"
+  "savingBlocksFailed": "保存区块失败：{error}",
+  "blockOff": "{title} 已关闭",
+  "blockOn": "{title} 已开启",
+  "blocksChanged": "{count} 个区块",
+  "changed": "已更改",
+  "closePreview": "关闭预览",
+  "groupActions": "{category}区块",
+  "groupCount": "已开启 {selected} / {total}",
+  "previewOf": "预览 {title}"
 }

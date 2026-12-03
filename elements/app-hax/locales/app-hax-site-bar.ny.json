@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Sitinathe kutsitsa mafupa a webusayiti.",
   "saveTemplateNotConfigured": "Malo osungira template sanakonzedwe.",
   "savedToTemplates": "{siteName} yasungidwa m'ma template!",
-  "unableToSaveTemplate": "Sitinathe kusunga webusayiti ngati template."
+  "unableToSaveTemplate": "Sitinathe kusunga webusayiti ngati template.",
+  "siteStatus": "Momwe webusayiti ilili",
+  "pageCheckFix": "{count} zoti mukonze",
+  "pageCheckReview": "{count} zoti muwunikenso",
+  "pageCheckClear": "Kuyang'ana tsamba kwatha bwino",
+  "unpublishedChanges": "{count} zosasindikizidwa",
+  "published": "Yasindikizidwa",
+  "pageCheckNotRun": "Kuyang'ana tsamba sikunachitike",
+  "runPageCheck": "Yang'anani tsamba",
+  "archived": "Yosungidwa",
+  "restore": "Bwezeretsani",
+  "siteRestored": "{siteName} yabwezeretsedwa",
+  "siteRestoreFailed": "Sitinathe kubwezeretsa {siteName}",
+  "siteDownloadFailed": "Sitinathe kutsitsa {siteName}"
 }

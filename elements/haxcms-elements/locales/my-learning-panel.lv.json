@@ -32,5 +32,8 @@
   "answered": "Atbildēts",
   "done": "Gatavs",
   "percentComplete": "Pabeigts {percent}%",
-  "complete": "Pabeigts"
+  "complete": "Pabeigts",
+  "editorTools": "Redaktora rīki",
+  "showTracked": "Rādīt, kas tiek izsekots",
+  "showTrackedDetail": "Atzīmē katru lapas bloku: kas ieskaitās progresā, kas sūta datus un ko neviens nav deklarējis. To redz tikai cilvēki, kuri var rediģēt šo vietni."
 }

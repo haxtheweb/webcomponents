@@ -148,15 +148,5 @@
   "hair6": "Hijau kebiruan",
   "hair7": "Nila",
   "hair8": "Coklat",
-  "hair9": "Perang muda",
-  "look": "Penampilan",
-  "style": "Gaya",
-  "gear": "Peralatan",
-  "extras": "Tambahan",
-  "body": "Badan",
-  "faceItem": "Cermin mata",
-  "accessory": "Aksesori leher",
-  "previous": "{name} sebelumnya",
-  "next": "{name} seterusnya",
-  "variant": "{current} daripada {total}"
+  "hair9": "Perang muda"
 }

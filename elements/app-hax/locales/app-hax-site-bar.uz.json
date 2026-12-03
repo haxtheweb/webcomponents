@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Sayt skeletini yuklab boʻlmadi.",
   "saveTemplateNotConfigured": "Shablonni saqlash manzili sozlanmagan.",
   "savedToTemplates": "{siteName} shablonlarga saqlandi!",
-  "unableToSaveTemplate": "Saytni shablon sifatida saqlab boʻlmadi."
+  "unableToSaveTemplate": "Saytni shablon sifatida saqlab boʻlmadi.",
+  "siteStatus": "Sayt holati",
+  "pageCheckFix": "Tuzatish uchun {count} ta",
+  "pageCheckReview": "Koʻrib chiqish uchun {count} ta",
+  "pageCheckClear": "Sahifa tekshiruvi toza",
+  "unpublishedChanges": "{count} ta nashr qilinmagan",
+  "published": "Nashr qilingan",
+  "pageCheckNotRun": "Sahifa tekshiruvi oʻtkazilmagan",
+  "runPageCheck": "Sahifa tekshiruvini ishga tushirish",
+  "archived": "Arxivlangan",
+  "restore": "Tiklash",
+  "siteRestored": "{siteName} tiklandi",
+  "siteRestoreFailed": "{siteName} ni tiklab boʻlmadi",
+  "siteDownloadFailed": "{siteName} ni yuklab olib boʻlmadi"
 }

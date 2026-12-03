@@ -22,6 +22,7 @@
   "didWhat": "Nā commit: {commits}. Nā pilikia i wehe ʻia: {opened}. Nā pilikia i pani ʻia: {closed}.",
   "peopleCount": "{n} kānaka · {active} hana ʻeleu i {date}",
   "profile": "{name} ma GitHub",
+  "story": "Ka moʻolelo a me nā pilina o {name}",
   "agentsText": "Nā commit i kākau ʻia e nā ʻelele AI, e hana pū ana ma nā waihona HAX me nā kānaka e hoʻohana ana iā lākou, mai {date} mai. Helu pū ʻia lākou ma ʻaneʻi, ʻaʻole ma ke ʻano he kānaka.",
   "noPeople": "ʻAʻohe ʻikepili mea kōkua ma kēia kumu.",
   "play": "Pāʻani",

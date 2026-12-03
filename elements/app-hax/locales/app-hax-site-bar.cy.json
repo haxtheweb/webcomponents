@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Methu llwytho sgerbwd y wefan i lawr.",
   "saveTemplateNotConfigured": "Nid yw'r pwynt terfyn ar gyfer cadw templed wedi'i ffurfweddu.",
   "savedToTemplates": "{siteName} wedi'i chadw i'r templedi!",
-  "unableToSaveTemplate": "Methu cadw'r wefan fel templed."
+  "unableToSaveTemplate": "Methu cadw'r wefan fel templed.",
+  "siteStatus": "Statws y wefan",
+  "pageCheckFix": "{count} i'w trwsio",
+  "pageCheckReview": "{count} i'w hadolygu",
+  "pageCheckClear": "Gwiriad tudalennau'n glir",
+  "unpublishedChanges": "{count} heb eu cyhoeddi",
+  "published": "Wedi'i chyhoeddi",
+  "pageCheckNotRun": "Gwiriad tudalennau heb ei redeg",
+  "runPageCheck": "Rhedeg gwiriad tudalennau",
+  "archived": "Wedi'i harchifo",
+  "restore": "Adfer",
+  "siteRestored": "{siteName} wedi'i hadfer",
+  "siteRestoreFailed": "Methu adfer {siteName}",
+  "siteDownloadFailed": "Methu llwytho {siteName} i lawr"
 }

@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "یو آیکن وټاکئ",
+  "searchIcons": "آیکنونه ولټوئ",
+  "noIcon": "آیکن نشته",
+  "noIconsFoundFor": "د \"{search}\" لپاره هیڅ آیکن ونه موندل شو",
+  "noIconsAvailable": "هیڅ آیکن شتون نه لري",
+  "showingIcons": "له {total} څخه {shown} آیکنونه"
+}

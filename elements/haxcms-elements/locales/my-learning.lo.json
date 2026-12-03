@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} ໜ້າ",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "ສຳເລັດ {percent}%",
-  "outlineComplete": "ສຳເລັດ"
+  "outlineComplete": "ສຳເລັດ",
+  "mapNothingTracked": "ບໍ່ມີຫຍັງໃນໜ້ານີ້ຖືກຕິດຕາມ, ສະນັ້ນມັນຈະສະແດງເປັນ ເຂົ້າຊົມແລ້ວ, ບໍ່ແມ່ນ ສຳເລັດ.",
+  "mapOutlineKey": "ສ່ວນໜຶ່ງຂອງ",
+  "mapRelatedKey": "ໜ້າທີ່ກ່ຽວຂ້ອງ",
+  "mapRelatedTo": "ກ່ຽວຂ້ອງກັບ: {names}",
+  "mapShowRelated": "ສະແດງໜ້າທີ່ກ່ຽວຂ້ອງ",
+  "tableRelated": "ໜ້າທີ່ກ່ຽວຂ້ອງ",
+  "zoom": "ຊູມ",
+  "zoomFit": "ພໍດີກັບແຜນທີ່ທັງໝົດ",
+  "zoomIn": "ຂະຫຍາຍ",
+  "zoomOut": "ຫຍໍ້"
 }

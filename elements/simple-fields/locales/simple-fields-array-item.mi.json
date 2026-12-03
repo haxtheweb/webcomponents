@@ -2,7 +2,8 @@
   "reorderThisItem": "Whakaraupapa anō i tēnei tūemi",
   "up": "Ake",
   "down": "Iho",
-  "toggleExpand": "Whakakā/whakaweto whakawhānui",
+  "showItemFields": "Whakaaturia ngā āpure katoa mō tēnei tūemi",
+  "hideItemFields": "Hunaia ngā āpure mō tēnei tūemi",
   "copyThisItem": "Tārua i tēnei tūemi",
   "remove": "Tango"
 }

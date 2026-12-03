@@ -22,6 +22,7 @@
   "didWhat": "Commits: {commits}. Incidencias abertas: {opened}. Incidencias pechadas: {closed}.",
   "peopleCount": "{n} persoas · {active} activas en {date}",
   "profile": "{name} en GitHub",
+  "story": "Historia e conexións de {name}",
   "agentsText": "Commits escritos por axentes de IA, traballando en repositorios de HAX coas persoas que os dirixen, desde {date}. Aquí cóntanse xuntos, non como persoas.",
   "noPeople": "Non hai datos de colaboradores nesta fonte.",
   "play": "Reproducir",

@@ -22,6 +22,7 @@
   "didWhat": "Įsipareigojimai: {commits}. Atidaryti klausimai: {opened}. Uždaryti klausimai: {closed}.",
   "peopleCount": "Žmonių: {n} · aktyvių {date}: {active}",
   "profile": "{name} GitHub'e",
+  "story": "{name} istorija ir ryšiai",
   "agentsText": "Įsipareigojimai, kuriuos parašė DI agentai, dirbantys HAX saugyklose kartu su juos valdančiais žmonėmis, nuo {date}. Čia jie skaičiuojami kartu, ne kaip žmonės.",
   "noPeople": "Šiame šaltinyje nėra bendraautorių duomenų.",
   "play": "Leisti",

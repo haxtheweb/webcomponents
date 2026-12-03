@@ -148,15 +148,5 @@
   "hair6": "Blágrønt",
   "hair7": "Indigo",
   "hair8": "Brúnt",
-  "hair9": "Ljóst",
-  "look": "Útsjónd",
-  "style": "Stílur",
-  "gear": "Útgerð",
-  "extras": "Eyka",
-  "body": "Likam",
-  "faceItem": "Gleraugu",
-  "accessory": "Hálsprýði",
-  "previous": "Undanfarna {name}",
-  "next": "Næsta {name}",
-  "variant": "{current} av {total}"
+  "hair9": "Ljóst"
 }

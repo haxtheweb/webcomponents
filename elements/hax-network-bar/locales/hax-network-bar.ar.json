@@ -23,6 +23,7 @@
   "x": "X",
   "demoLabel": "حول هذا العرض التوضيحي",
   "demoTag": "عرض توضيحي",
+  "demoOptions": "خيارات العرض التوضيحي",
   "demoNotice": "لا توجد خلفية (backend) هنا، لذا لن يُحفظ أي شيء تغيّره.",
   "demoNoticeShort": "لا يُحفظ أي شيء.",
   "githubLink": "HAX على GitHub",

@@ -7,7 +7,7 @@
   "lensFlagSay": "Poyvi tesa'ã. Eiporavo pehẽ remombe'usetéva térã rehaarõséva.",
   "lensesOffSay": "Tesa'ã ojeiko'ỹ. Sistema omba'apo jepiveguáicha; jyke ohechauka tesa'ã oĩha gueteri.",
   "followingSay": "Ojeho {name} rapykuéri: opa mba'e ojapova'ekue oñembojerePa. Eikutu oimeraẽ pehẽ rehecha hag̃ua máva avei ojapo.",
-  "putOnSay": "Rehecha mba'e Future Traveler ohecháva. Ehechauka oimeraẽ mba'e rehecha hag̃ua mba'éichapa ojejapo.",
+  "putOnSay": "Rehecha Future Traveler ohecháva. {lens}",
   "takeOffSay": "Tesa'ã oñenohẽma.",
   "holdingSay": "Opyta {tag}-pe. Eikutu Escape eheja hag̃ua.",
   "seeItAlone": "Ehecha ha'eñoháme",

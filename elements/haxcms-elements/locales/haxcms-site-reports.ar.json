@@ -1,0 +1,20 @@
+{
+  "scope": "النطاق",
+  "wholeSite": "الموقع بأكمله",
+  "thisPageAndBelow": "هذه الصفحة وما تحتها",
+  "rescan": "إعادة الفحص",
+  "exportCsv": "تصدير CSV",
+  "density": "كثافة الصفوف",
+  "densityCompact": "مضغوطة",
+  "densityDefault": "مريحة",
+  "densityRoomy": "واسعة",
+  "scanning": "جارٍ فحص {done} من {total}…",
+  "loadingRules": "جارٍ تحميل القواعد…",
+  "scanned": "تم فحص {pages} صفحات في متصفحك {when} · لا تُحفظ النتائج",
+  "scannedOne": "تم فحص صفحة واحدة في متصفحك {when} · لا تُحفظ النتائج",
+  "justNow": "الآن",
+  "minutesAgo": "قبل {n} دقيقة",
+  "scanFailed": "لم يكتمل الفحص.",
+  "tryAgain": "حاول مجددًا",
+  "noScreen": "هذه الشاشة غير متاحة بعد."
+}

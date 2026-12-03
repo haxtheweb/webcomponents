@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Бара ваше внимание",
+  "needsAttentionLabel": "Бара ваше внимание: {summary}",
+  "pageCheck": "Проверка на страници",
+  "notPublished": "Сè уште не е објавено",
+  "sitesToFix": "{count} сајтови за поправка",
+  "siteToFix": "1 сајт за поправка",
+  "sitesToReview": "{count} за преглед",
+  "sitesUnpublished": "{count} со необјавени промени",
+  "allClear": "Сите ваши сајтови се во ред",
+  "nothingYet": "Ништо не бара ваше внимание",
+  "pageCheckFix": "Проверка на страници: {count} за поправка",
+  "pageCheckReview": "Проверка на страници: {count} за преглед",
+  "unpublishedChange": "1 необјавена промена",
+  "unpublishedChanges": "{count} необјавени промени"
+}

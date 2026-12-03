@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Erlaubt das Löschen von Seiten über Seitenaktionen, Gliederungsaktionen und zugehörige Admin-Abläufe.",
   "outlineDesignerFeatureLabel": "Gliederungs-Designer",
   "outlineDesignerFeatureDescription": "Aktiviert Werkzeuge für die Website-Struktur, einschließlich Gliederungsaktionen und Admin-Operationen für die Struktur.",
-  "styleGuideFeatureLabel": "Styleguide",
-  "styleGuideFeatureDescription": "Zeigt den Zugriff auf den Styleguide in Admin-Werkzeugen und Befehlssuche-Verknüpfungen.",
   "insightsFeatureLabel": "Berichte",
   "insightsFeatureDescription": "Aktiviert Berichte in der Verwaltung und Befehlssuche, sodass Analyse- und Auswertungsansichten verfügbar sind.",
   "siteManifestFeatureLabel": "Website-Einstellungen",
   "siteManifestFeatureDescription": "Steuert die Bereiche der Website-Einstellungen für Details, Blöcke und Editor-Konfiguration.",
   "themeManifestFeatureLabel": "Theme-Einstellungen",
   "themeManifestFeatureDescription": "Aktiviert den Einstellungsbereich Erscheinungsbild/Theme in der Website-Verwaltung.",
+  "paletteFeatureLabel": "Palette ändern",
+  "paletteFeatureDescription": "Ermöglicht Website-Inhabern, die Farbpalette zu ändern. Ausschalten, um die vom Kit festgelegte Palette beizubehalten.",
   "authorManifestFeatureLabel": "Autoreneinstellungen",
   "authorManifestFeatureDescription": "Aktiviert Einstellungen für Autorenprofil und Autoren-Metadaten in der Website-Verwaltung.",
   "seoManifestFeatureLabel": "SEO-Einstellungen",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Online-Mediensuche",
   "onlineMediaFeatureDescription": "Aktiviert Online-Medienintegrationen und externe Medienquellen für die Suche.",
   "communityFeatureLabel": "Community-Kontakt",
-  "communityFeatureDescription": "Aktiviert Community-bezogenen Kontext in der Befehlssuche und kontaktorientierte Aktionen."
+  "communityFeatureDescription": "Aktiviert Community-bezogenen Kontext in der Befehlssuche und kontaktorientierte Aktionen.",
+  "changed": "geändert",
+  "featureOff": "{label} aus",
+  "featureOn": "{label} an",
+  "featuresOnCount": "{on} von {total} an"
 }

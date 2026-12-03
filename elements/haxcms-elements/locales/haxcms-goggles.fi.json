@@ -7,7 +7,7 @@
   "lensFlagSay": "Merkintälinssi. Valitse osa, josta haluat ilmoittaa tai jota toivot.",
   "lensesOffSay": "Linssit pois. Järjestelmä toimii tavalliseen tapaan; kehykset näyttävät, että lasit ovat yhä päässä.",
   "followingSay": "Seurataan: {name}: kaikki hänen tekemänsä on ääriviivattu. Napsauta mitä tahansa osaa nähdäksesi, kuka muu sen teki.",
-  "putOnSay": "Näet sen, mitä Future Traveler näkee. Osoita mitä tahansa nähdäksesi, miten se on tehty.",
+  "putOnSay": "Näet sen, minkä Future Traveler näkee. {lens}",
   "takeOffSay": "Lasit pois.",
   "holdingSay": "Pysytään kohteessa {tag}. Vapauta painamalla Esc.",
   "seeItAlone": "Näytä yksinään",

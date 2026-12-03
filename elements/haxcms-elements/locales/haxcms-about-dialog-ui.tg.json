@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Шартномаи API-и сомонаро дар {openapi} омӯзед.",
   "learnMoreInTheHaxEcosystem": "Дар экосистемаи HAX бештар омӯзед:",
   "dataFormatsGuide": "Роҳнамои форматҳои маълумот",
-  "haxAiOverview": "Шарҳи AI-и HAX"
+  "haxAiOverview": "Шарҳи AI-и HAX",
+  "shortcutContextLabel": "Муҳити миёнбур"
 }

@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Cifre chjave",
+  "flow": "Flussu",
+  "flowNote": "di e cinque parti, in {n} lezzioni",
+  "cadences": "Lezzioni chì si chjudenu",
+  "cadencesNote": "finiscenu cù una cadenza perfetta",
+  "rests": "Pause",
+  "restsNote": "pagine bianche, sunate cum'è silenziu",
+  "blankPages": "Pagine di lezzione bianche",
+  "blankNote": "nisunu cuntenutu è nunda sottu",
+  "lessonLevel": "E lezzioni sò à u livellu di u schema",
+  "lessonLevelAuto": "Autumaticu (livellu {n})",
+  "lessonLevelN": "Livellu {n}"
+}

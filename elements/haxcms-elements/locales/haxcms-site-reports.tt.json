@@ -1,0 +1,20 @@
+{
+  "scope": "Колач",
+  "wholeSite": "Бөтен сайт",
+  "thisPageAndBelow": "Бу бит һәм астагылар",
+  "rescan": "Кабат тикшерү",
+  "exportCsv": "CSV экспорт",
+  "density": "Юл тыгызлыгы",
+  "densityCompact": "Тыгыз",
+  "densityDefault": "Уңайлы",
+  "densityRoomy": "Иркен",
+  "scanning": "{total} арасыннан {done} тикшерелә…",
+  "loadingRules": "Кагыйдәләр йөкләнә…",
+  "scanned": "{pages} бит браузерыгызда {when} тикшерелде · нәтиҗәләр сакланмый",
+  "scannedOne": "1 бит браузерыгызда {when} тикшерелде · нәтиҗәләр сакланмый",
+  "justNow": "әле генә",
+  "minutesAgo": "{n} мин элек",
+  "scanFailed": "Тикшерү тәмамланмады.",
+  "tryAgain": "Кабат тырышу",
+  "noScreen": "Бу экран әлегә мөмкин түгел."
+}

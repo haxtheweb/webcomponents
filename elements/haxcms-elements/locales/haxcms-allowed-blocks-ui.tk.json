@@ -14,5 +14,13 @@
   "selectAllButton": "Hemmesini saýla",
   "deselectAllButton": "Hemmesiniň saýlanyşyny aýyr",
   "selectedOfAvailable": "{selected} saýlandy / {total} elýeterli",
-  "savingBlocksFailed": "Bloklary ýatda saklamak şowsuz boldy: {error}"
+  "savingBlocksFailed": "Bloklary ýatda saklamak şowsuz boldy: {error}",
+  "blockOff": "{title} öçük",
+  "blockOn": "{title} açyk",
+  "blocksChanged": "{count} blok",
+  "changed": "üýtgedildi",
+  "closePreview": "Öňünden görmegi ýap",
+  "groupActions": "{category} bloklary",
+  "groupCount": "{total} sanydan {selected} açyk",
+  "previewOf": "{title} öňünden gör"
 }

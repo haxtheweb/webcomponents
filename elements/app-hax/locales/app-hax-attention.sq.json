@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Kërkon vëmendjen tuaj",
+  "needsAttentionLabel": "Kërkon vëmendjen tuaj: {summary}",
+  "pageCheck": "Kontrolli i faqes",
+  "notPublished": "Ende i papublikuar",
+  "sitesToFix": "{count} sajte për t'u rregulluar",
+  "siteToFix": "1 sajt për t'u rregulluar",
+  "sitesToReview": "{count} për t'u shqyrtuar",
+  "sitesUnpublished": "{count} me ndryshime të papublikuara",
+  "allClear": "Të gjitha sajtet tuaja janë në rregull",
+  "nothingYet": "Asgjë nuk kërkon vëmendjen tuaj",
+  "pageCheckFix": "Kontrolli i faqes: {count} për t'u rregulluar",
+  "pageCheckReview": "Kontrolli i faqes: {count} për t'u shqyrtuar",
+  "unpublishedChange": "1 ndryshim i papublikuar",
+  "unpublishedChanges": "{count} ndryshime të papublikuara"
+}

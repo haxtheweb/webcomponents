@@ -23,6 +23,7 @@
   "x": "X",
   "demoLabel": "Despre această demonstrație",
   "demoTag": "Demo",
+  "demoOptions": "Opțiuni demo",
   "demoNotice": "Nu există backend aici, așa că nimic din ce schimbați nu se salvează.",
   "demoNoticeShort": "Nimic nu se salvează.",
   "githubLink": "HAX pe GitHub",

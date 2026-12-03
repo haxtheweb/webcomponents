@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Pasirinkite piktogramą",
+  "searchIcons": "Ieškoti piktogramų",
+  "noIcon": "Be piktogramos",
+  "noIconsFoundFor": "Pagal „{search}“ piktogramų nerasta",
+  "noIconsAvailable": "Piktogramų nėra",
+  "showingIcons": "{shown} iš {total} piktogramų"
+}

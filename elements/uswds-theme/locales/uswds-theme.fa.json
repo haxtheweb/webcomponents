@@ -7,5 +7,8 @@
   "toggleDarkMode": "تغییر حالت تیره",
   "pageNavigation": "ناوبری صفحه",
   "menu": "منو",
-  "close": "بستن"
+  "close": "بستن",
+  "footerNavigation": "پیمایش پانویس",
+  "primaryNavigation": "پیمایش اصلی",
+  "returnToTop": "بازگشت به بالا"
 }

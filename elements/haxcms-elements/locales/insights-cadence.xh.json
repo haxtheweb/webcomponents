@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Amanani aphambili",
+  "flow": "Ukuqukuqela",
+  "flowNote": "yeenxalenye ezintlanu, kwizifundo ezingu-{n}",
+  "cadences": "Izifundo ezivalayo",
+  "cadencesNote": "ziphela ngesiphelo esipheleleyo",
+  "rests": "Amakhefu",
+  "restsNote": "amaphepha angenanto, adlalwa njengokuthula",
+  "blankPages": "Amaphepha esifundo angenanto",
+  "blankNote": "akukho mxholo kwaye akukho nto ngaphantsi kwawo",
+  "lessonLevel": "Izifundo zikwinqanaba lesicwangciso",
+  "lessonLevelAuto": "Ngokuzenzekelayo (inqanaba {n})",
+  "lessonLevelN": "Inqanaba {n}"
+}

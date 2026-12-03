@@ -7,5 +7,8 @@
   "toggleDarkMode": "切换深色模式",
   "pageNavigation": "页面导航",
   "menu": "菜单",
-  "close": "关脱"
+  "close": "关脱",
+  "footerNavigation": "页脚导航",
+  "primaryNavigation": "主导航",
+  "returnToTop": "回到顶头"
 }

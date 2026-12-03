@@ -9,5 +9,6 @@
   "novice": "Iniciante",
   "expert": "Especialista",
   "toolbarPreviewAlt": "Pré-visualização da barra de ferramentas de edição para {audience}",
-  "savingEditorSettingsFailed": "Falha ao salvar as configurações do editor: {error}"
+  "savingEditorSettingsFailed": "Falha ao salvar as configurações do editor: {error}",
+  "changed": "alterado"
 }

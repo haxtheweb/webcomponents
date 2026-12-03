@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "ไม่สามารถดาวน์โหลดโครงร่างไซต์ได้",
   "saveTemplateNotConfigured": "ยังไม่ได้กำหนดค่าปลายทางสำหรับบันทึกเทมเพลต",
   "savedToTemplates": "บันทึก {siteName} ลงในเทมเพลตแล้ว!",
-  "unableToSaveTemplate": "ไม่สามารถบันทึกไซต์เป็นเทมเพลตได้"
+  "unableToSaveTemplate": "ไม่สามารถบันทึกไซต์เป็นเทมเพลตได้",
+  "siteStatus": "สถานะไซต์",
+  "pageCheckFix": "{count} รายการที่ต้องแก้ไข",
+  "pageCheckReview": "{count} รายการที่ต้องตรวจทาน",
+  "pageCheckClear": "ตรวจหน้าแล้วไม่มีปัญหา",
+  "unpublishedChanges": "{count} รายการที่ยังไม่เผยแพร่",
+  "published": "เผยแพร่แล้ว",
+  "pageCheckNotRun": "ยังไม่ได้ตรวจหน้า",
+  "runPageCheck": "เรียกใช้การตรวจหน้า",
+  "archived": "เก็บถาวรแล้ว",
+  "restore": "กู้คืน",
+  "siteRestored": "กู้คืน {siteName} แล้ว",
+  "siteRestoreFailed": "ไม่สามารถกู้คืน {siteName} ได้",
+  "siteDownloadFailed": "ไม่สามารถดาวน์โหลด {siteName} ได้"
 }

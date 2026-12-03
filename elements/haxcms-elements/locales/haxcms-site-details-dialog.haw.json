@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Koi i nā polokalamu mākaʻikaʻi hou mau ma mua o ka hoʻouka ʻana i ka pūnaewele.",
   "unableToLoadSiteDetails": "ʻAʻole hiki ke hoʻouka i nā kikoʻī pūnaewele.",
   "noSiteDetails": "ʻAʻohe kikoʻī pūnaewele i loaʻa.",
-  "save": "Mālama"
+  "save": "Mālama",
+  "changed": "loli",
+  "off": "Pio",
+  "on": "Ā",
+  "titleRequired": "E hoʻokomo i poʻo inoa no ka pūnaewele."
 }

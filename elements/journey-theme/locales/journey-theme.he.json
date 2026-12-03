@@ -7,5 +7,7 @@
   "siteSections": "מקטעי האתר",
   "pageOfTotal": "עמוד {current} מתוך {total}",
   "siteGenerated": "האתר נוצר: {date}",
-  "licenseGraphic": "סמל {license}"
+  "licenseGraphic": "סמל {license}",
+  "addBanner": "הוספת באנר",
+  "addBannerHint": "לחיצה כפולה, או שחררו כאן תמונה"
 }

@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Vali ikoon",
+  "searchIcons": "Otsi ikoone",
+  "noIcon": "Ikoon puudub",
+  "noIconsFoundFor": "Päringule \"{search}\" ikoone ei leitud",
+  "noIconsAvailable": "Ikoone pole saadaval",
+  "showingIcons": "{shown} / {total} ikooni"
+}

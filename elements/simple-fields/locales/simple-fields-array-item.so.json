@@ -2,7 +2,8 @@
   "reorderThisItem": "Dib u habee shaygan",
   "up": "Kor",
   "down": "Hoos",
-  "toggleExpand": "Beddel ballaadhinta",
+  "showItemFields": "Muuji dhammaan goobaha shaygan",
+  "hideItemFields": "Qari goobaha shaygan",
   "copyThisItem": "Koobi shaygan",
   "remove": "Ka saar"
 }

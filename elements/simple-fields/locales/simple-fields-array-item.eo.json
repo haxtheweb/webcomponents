@@ -2,7 +2,8 @@
   "reorderThisItem": "Reordigi ĉi tiun eron",
   "up": "Supren",
   "down": "Malsupren",
-  "toggleExpand": "Baskuligi malfaldon",
+  "showItemFields": "Montri ĉiujn kampojn por ĉi tiu ero",
+  "hideItemFields": "Kaŝi kampojn por ĉi tiu ero",
   "copyThisItem": "Kopii ĉi tiun eron",
   "remove": "Forigi"
 }

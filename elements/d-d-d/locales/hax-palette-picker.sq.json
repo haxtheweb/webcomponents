@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "Paleta aktuale aktive dhe e përzgjedhur",
   "currentlyActivePalette": "Paleta aktuale aktive",
   "selectedPaletteToApply": "Paleta e përzgjedhur për t'u zbatuar",
-  "paletteNumber": "Paleta {number}"
+  "paletteNumber": "Paleta {number}",
+  "activePaletteLabel": "Paleta aktive",
+  "colorNumber": "Ngjyra {number}"
 }

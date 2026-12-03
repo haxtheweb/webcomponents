@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Eskatu beti eguneratutako nabigatzaileak gunearen esperientzia kargatu aurretik.",
   "unableToLoadSiteDetails": "Ezin dira gunearen xehetasunak kargatu.",
   "noSiteDetails": "Ez dago gunearen xehetasunik erabilgarri.",
-  "save": "Gorde"
+  "save": "Gorde",
+  "changed": "aldatuta",
+  "off": "Desaktibatuta",
+  "on": "Aktibatuta",
+  "titleRequired": "Idatzi gunearen izenburua."
 }

@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} halaman",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% selesai",
-  "outlineComplete": "Selesai"
+  "outlineComplete": "Selesai",
+  "mapNothingTracked": "Tidak ada yang dilacak di halaman ini, jadi halaman ini ditampilkan sebagai dikunjungi, bukan selesai.",
+  "mapOutlineKey": "Bagian dari",
+  "mapRelatedKey": "Halaman terkait",
+  "mapRelatedTo": "Terkait dengan: {names}",
+  "mapShowRelated": "Tampilkan halaman terkait",
+  "tableRelated": "Halaman terkait",
+  "zoom": "Zoom",
+  "zoomFit": "Sesuaikan seluruh peta",
+  "zoomIn": "Perbesar",
+  "zoomOut": "Perkecil"
 }

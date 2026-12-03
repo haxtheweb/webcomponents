@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} ಪುಟಗಳು",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% ಪೂರ್ಣಗೊಂಡಿದೆ",
-  "outlineComplete": "ಪೂರ್ಣಗೊಂಡಿದೆ"
+  "outlineComplete": "ಪೂರ್ಣಗೊಂಡಿದೆ",
+  "mapNothingTracked": "ಈ ಪುಟದಲ್ಲಿ ಏನನ್ನೂ ಟ್ರ್ಯಾಕ್ ಮಾಡಲಾಗುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ ಇದು ಮುಗಿದಿದೆ ಎಂದಲ್ಲ, ಭೇಟಿ ನೀಡಲಾಗಿದೆ ಎಂದು ತೋರಿಸುತ್ತದೆ.",
+  "mapOutlineKey": "ಇದರ ಭಾಗ",
+  "mapRelatedKey": "ಸಂಬಂಧಿತ ಪುಟಗಳು",
+  "mapRelatedTo": "ಇವುಗಳಿಗೆ ಸಂಬಂಧಿಸಿದೆ: {names}",
+  "mapShowRelated": "ಸಂಬಂಧಿತ ಪುಟಗಳನ್ನು ತೋರಿಸಿ",
+  "tableRelated": "ಸಂಬಂಧಿತ ಪುಟಗಳು",
+  "zoom": "ಜೂಮ್",
+  "zoomFit": "ಸಂಪೂರ್ಣ ನಕ್ಷೆಯನ್ನು ಹೊಂದಿಸಿ",
+  "zoomIn": "ಹಿಗ್ಗಿಸಿ",
+  "zoomOut": "ಕುಗ್ಗಿಸಿ"
 }

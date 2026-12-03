@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Saýty ýüklemezden öň hemişe täzelenýän brauzerleri talap et.",
   "unableToLoadSiteDetails": "Saýtyň maglumatlaryny ýükläp bolmady.",
   "noSiteDetails": "Saýtyň maglumatlary ýok.",
-  "save": "Ýatda saklamak"
+  "save": "Ýatda saklamak",
+  "changed": "üýtgedildi",
+  "off": "Öçük",
+  "on": "Açyk",
+  "titleRequired": "Saýt üçin at giriziň."
 }

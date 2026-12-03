@@ -1,0 +1,12 @@
+{
+  "starting": "Iniciando o micrófono",
+  "record": "Gravar",
+  "stop": "Deter",
+  "recordAgain": "Gravar de novo",
+  "preview": "Escoitar",
+  "pausePreview": "Pausa",
+  "save": "Gardar",
+  "recordingTime": "Tempo de gravación",
+  "recordingStarted": "Gravación iniciada",
+  "recordingStopped": "Gravación detida"
+}

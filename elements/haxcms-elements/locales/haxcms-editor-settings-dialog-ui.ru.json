@@ -9,5 +9,6 @@
   "novice": "Новичок",
   "expert": "Эксперт",
   "toolbarPreviewAlt": "Предпросмотр панели редактирования: {audience}",
-  "savingEditorSettingsFailed": "Не удалось сохранить настройки редактора: {error}"
+  "savingEditorSettingsFailed": "Не удалось сохранить настройки редактора: {error}",
+  "changed": "изменено"
 }

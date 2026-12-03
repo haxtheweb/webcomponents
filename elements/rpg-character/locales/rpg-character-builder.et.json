@@ -148,15 +148,5 @@
   "hair6": "Sinakasroheline",
   "hair7": "Indigo",
   "hair8": "Pruun",
-  "hair9": "Blond",
-  "look": "Välimus",
-  "style": "Stiil",
-  "gear": "Varustus",
-  "extras": "Lisad",
-  "body": "Keha",
-  "faceItem": "Prillid",
-  "accessory": "Kaelaehe",
-  "previous": "Eelmine: {name}",
-  "next": "Järgmine: {name}",
-  "variant": "{current} / {total}"
+  "hair9": "Blond"
 }

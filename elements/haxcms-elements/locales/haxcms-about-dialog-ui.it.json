@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Esplora il contratto API del sito su {openapi}.",
   "learnMoreInTheHaxEcosystem": "Scopri di più nell'ecosistema HAX:",
   "dataFormatsGuide": "Guida ai formati di dati",
-  "haxAiOverview": "Panoramica sull'AI di HAX"
+  "haxAiOverview": "Panoramica sull'AI di HAX",
+  "shortcutContextLabel": "Contesto della scorciatoia"
 }

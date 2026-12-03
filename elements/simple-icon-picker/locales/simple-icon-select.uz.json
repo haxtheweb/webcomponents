@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Belgi tanlang",
+  "searchIcons": "Belgilarni qidirish",
+  "noIcon": "Belgi yoʻq",
+  "noIconsFoundFor": "\"{search}\" uchun belgilar topilmadi",
+  "noIconsAvailable": "Mavjud belgilar yoʻq",
+  "showingIcons": "{total} ta belgidan {shown} tasi"
+}

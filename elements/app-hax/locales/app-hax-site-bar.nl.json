@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Kan siteskelet niet downloaden.",
   "saveTemplateNotConfigured": "Eindpunt voor sjabloon opslaan is niet geconfigureerd.",
   "savedToTemplates": "{siteName} opgeslagen bij sjablonen!",
-  "unableToSaveTemplate": "Kan site niet opslaan als sjabloon."
+  "unableToSaveTemplate": "Kan site niet opslaan als sjabloon.",
+  "siteStatus": "Sitestatus",
+  "pageCheckFix": "{count} te herstellen",
+  "pageCheckReview": "{count} te bekijken",
+  "pageCheckClear": "Paginacontrole in orde",
+  "unpublishedChanges": "{count} niet gepubliceerd",
+  "published": "Gepubliceerd",
+  "pageCheckNotRun": "Paginacontrole niet uitgevoerd",
+  "runPageCheck": "Paginacontrole uitvoeren",
+  "archived": "Gearchiveerd",
+  "restore": "Herstellen",
+  "siteRestored": "{siteName} hersteld",
+  "siteRestoreFailed": "Kan {siteName} niet herstellen",
+  "siteDownloadFailed": "Kan {siteName} niet downloaden"
 }

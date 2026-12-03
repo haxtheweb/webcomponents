@@ -2,7 +2,8 @@
   "reorderThisItem": "Panga upya kipengee hiki",
   "up": "Juu",
   "down": "Chini",
-  "toggleExpand": "Panua/kunja",
+  "showItemFields": "Onyesha sehemu zote za kipengee hiki",
+  "hideItemFields": "Ficha sehemu za kipengee hiki",
   "copyThisItem": "Nakili kipengee hiki",
   "remove": "Ondoa"
 }

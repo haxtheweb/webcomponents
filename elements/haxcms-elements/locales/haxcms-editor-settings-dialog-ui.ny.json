@@ -9,5 +9,6 @@
   "novice": "Woyamba kumene",
   "expert": "Katswiri",
   "toolbarPreviewAlt": "Chithunzithunzi cha bala la zida zosinthira la {audience}",
-  "savingEditorSettingsFailed": "Kusunga zokonda za mkonzi kwalephera: {error}"
+  "savingEditorSettingsFailed": "Kusunga zokonda za mkonzi kwalephera: {error}",
+  "changed": "zasinthidwa"
 }

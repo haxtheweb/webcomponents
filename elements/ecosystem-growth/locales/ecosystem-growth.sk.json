@@ -22,6 +22,7 @@
   "didWhat": "Commity: {commits}. Otvorené problémy: {opened}. Uzavreté problémy: {closed}.",
   "peopleCount": "Ľudí: {n} · aktívnych v {date}: {active}",
   "profile": "{name} na GitHube",
+  "story": "Príbeh a prepojenia: {name}",
   "agentsText": "Commity, ktoré napísali agenti AI pri práci v repozitároch HAX s ľuďmi, ktorí ich spúšťajú, od {date}. Sú tu započítaní spolu, nie ako ľudia.",
   "noPeople": "V tomto zdroji nie sú žiadne údaje o prispievateľoch.",
   "play": "Prehrať",

@@ -1,0 +1,10 @@
+{
+  "close": "დახურვა",
+  "info": "ინფორმაცია",
+  "success": "მზადაა",
+  "warning": "გაფრთხილება",
+  "danger": "პრობლემა",
+  "working": "მუშავდება",
+  "incorrect": "არასწორი",
+  "assistant": "Future"
+}

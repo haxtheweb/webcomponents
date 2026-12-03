@@ -43,5 +43,7 @@
   "appearanceNote": "Konfigūruokite svetainės temą, paletę, prekės ženklą ir maketo sritis.",
   "noAppearanceSettings": "Išvaizdos nustatymų nėra.",
   "themePreview": "Temos peržiūra",
-  "save": "Išsaugoti"
+  "save": "Išsaugoti",
+  "accentNone": "Nėra",
+  "changed": "pakeista"
 }

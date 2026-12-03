@@ -7,5 +7,7 @@
   "siteSections": "Vietnes sadaļas",
   "pageOfTotal": "Lapa {current} no {total}",
   "siteGenerated": "Vietne ģenerēta: {date}",
-  "licenseGraphic": "{license} grafika"
+  "licenseGraphic": "{license} grafika",
+  "addBanner": "Pievienot reklāmkarogu",
+  "addBannerHint": "Veiciet dubultklikšķi vai ievelciet attēlu šeit"
 }

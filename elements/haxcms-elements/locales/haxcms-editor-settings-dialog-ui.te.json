@@ -9,5 +9,6 @@
   "novice": "ప్రారంభకులు",
   "expert": "నిపుణులు",
   "toolbarPreviewAlt": "{audience} సవరణ టూల్‌బార్ ప్రివ్యూ",
-  "savingEditorSettingsFailed": "ఎడిటర్ సెట్టింగ్‌లను సేవ్ చేయడం విఫలమైంది: {error}"
+  "savingEditorSettingsFailed": "ఎడిటర్ సెట్టింగ్‌లను సేవ్ చేయడం విఫలమైంది: {error}",
+  "changed": "మార్చబడింది"
 }

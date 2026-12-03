@@ -1,4 +1,8 @@
 {
   "searchSiteContent": "Искать содержимое сайта",
-  "typeToSearch": "Введите для поиска"
+  "typeToSearch": "Введите для поиска",
+  "skipToContent": "Перейти к содержимому",
+  "siteMenu": "Меню сайта",
+  "pageNavigation": "Навигация по страницам",
+  "backToTop": "Наверх"
 }

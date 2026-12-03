@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Selecciona unha icona",
+  "searchIcons": "Buscar iconas",
+  "noIcon": "Sen icona",
+  "noIconsFoundFor": "Non se atoparon iconas para \"{search}\"",
+  "noIconsAvailable": "Non hai iconas dispoñibles",
+  "showingIcons": "{shown} de {total} iconas"
+}

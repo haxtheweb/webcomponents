@@ -23,6 +23,7 @@
   "x": "X",
   "demoLabel": "Over deze demo",
   "demoTag": "Demo",
+  "demoOptions": "Demo-opties",
   "demoNotice": "Er is hier geen backend, dus niets wat je wijzigt wordt opgeslagen.",
   "demoNoticeShort": "Er wordt niets opgeslagen.",
   "githubLink": "HAX op GitHub",

@@ -14,5 +14,13 @@
   "selectAllButton": "Vybrať všetko",
   "deselectAllButton": "Zrušiť výber všetkého",
   "selectedOfAvailable": "Vybrané: {selected} / dostupné: {total}",
-  "savingBlocksFailed": "Ukladanie blokov zlyhalo: {error}"
+  "savingBlocksFailed": "Ukladanie blokov zlyhalo: {error}",
+  "blockOff": "{title} vypnuté",
+  "blockOn": "{title} zapnuté",
+  "blocksChanged": "Bloky: {count}",
+  "changed": "zmenené",
+  "closePreview": "Zavrieť ukážku",
+  "groupActions": "Bloky: {category}",
+  "groupCount": "Zapnuté: {selected} z {total}",
+  "previewOf": "Ukážka: {title}"
 }

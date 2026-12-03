@@ -1,0 +1,17 @@
+{
+  "heading": "Pani i nā URL",
+  "hint": "Hoʻololi i ka hoʻomaka o nā loulou a me nā kumu media kūlike",
+  "find": "Hoʻomaka ka URL me",
+  "findHelp": "No ka laʻana https://media.example.edu/",
+  "replace": "Pani me",
+  "replaceHelp": "E waiho hakahaka e hoʻomaka ai nā URL me ke koena",
+  "preview": "ʻImi i nā URL",
+  "matches": "Hoʻomaka {n} URL ma {pages} ʻaoʻao me {find}.",
+  "matchesOne": "Hoʻomaka 1 URL ma 1 ʻaoʻao me {find}.",
+  "matchesOnePage": "Hoʻomaka {n} URL ma 1 ʻaoʻao me {find}.",
+  "none": "ʻAʻohe URL hiki i ka pūnaewele ke hoʻololi e hoʻomaka ana me {find}.",
+  "value": "URL kahiko a hou",
+  "save": "Pani i nā URL",
+  "caption": "Nā URL e pani ai",
+  "checkFirst": "ʻAʻole nānā ʻia nā URL hou ma mua o ka mālama ʻana; e holo i ka nānā loulou o waho ma hope o ka mālama ʻana e hōʻoia ai e pane ana lākou."
+}

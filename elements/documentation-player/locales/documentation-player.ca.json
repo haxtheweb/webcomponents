@@ -42,5 +42,6 @@
   "loadFailed": "No s'ha pogut carregar",
   "reviewed": "Visita guiada revisada",
   "awaitingReview": "Visita guiada pendent de revisió",
-  "stale": "La visita guiada pot estar desfasada"
+  "stale": "La visita guiada pot estar desfasada",
+  "topics": "Temes"
 }

@@ -7,5 +7,7 @@
   "siteSections": "Webbplatsens avsnitt",
   "pageOfTotal": "Sida {current} av {total}",
   "siteGenerated": "Webbplatsen genererad: {date}",
-  "licenseGraphic": "Grafik för {license}"
+  "licenseGraphic": "Grafik för {license}",
+  "addBanner": "Lägg till en banner",
+  "addBannerHint": "Dubbelklicka, eller släpp en bild här"
 }

@@ -43,5 +43,7 @@
   "appearanceNote": "사이트의 테마, 팔레트, 브랜딩 및 레이아웃 영역을 구성하세요.",
   "noAppearanceSettings": "사용 가능한 모양 설정이 없습니다.",
   "themePreview": "테마 미리보기",
-  "save": "저장"
+  "save": "저장",
+  "accentNone": "없음",
+  "changed": "변경됨"
 }

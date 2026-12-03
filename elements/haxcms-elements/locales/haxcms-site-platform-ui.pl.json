@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Umożliwia usuwanie stron z akcji strony, akcji konspektu i powiązanych procesów administracyjnych.",
   "outlineDesignerFeatureLabel": "Projektant konspektu",
   "outlineDesignerFeatureDescription": "Włącza narzędzia struktury witryny, w tym akcje konspektu i operacje administracyjne struktury.",
-  "styleGuideFeatureLabel": "Przewodnik stylu",
-  "styleGuideFeatureDescription": "Pokazuje dostęp do przewodnika stylu w narzędziach administracyjnych i skrótach wyszukiwania poleceń.",
   "insightsFeatureLabel": "Raporty",
   "insightsFeatureDescription": "Włącza raporty w panelu administracyjnym i wyszukiwaniu poleceń, udostępniając widoki analiz i statystyk.",
   "siteManifestFeatureLabel": "Ustawienia witryny",
   "siteManifestFeatureDescription": "Steruje sekcjami ustawień witryny: szczegóły, bloki i konfiguracja edytora.",
   "themeManifestFeatureLabel": "Ustawienia motywu",
   "themeManifestFeatureDescription": "Włącza sekcję ustawień wyglądu/motywu w administracji witryną.",
+  "paletteFeatureLabel": "Zmiana palety",
+  "paletteFeatureDescription": "Pozwala właścicielom witryn zmieniać paletę kolorów. Wyłącz, aby zachować paletę ustawioną przez zestaw.",
   "authorManifestFeatureLabel": "Ustawienia autora",
   "authorManifestFeatureDescription": "Włącza ustawienia profilu autora i metadanych autora w administracji witryną.",
   "seoManifestFeatureLabel": "Ustawienia SEO",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Wyszukiwanie multimediów online",
   "onlineMediaFeatureDescription": "Włącza integracje multimediów online i zdalne źródła wyszukiwania multimediów.",
   "communityFeatureLabel": "Działania społecznościowe",
-  "communityFeatureDescription": "Włącza kontekst społecznościowy w wyszukiwaniu poleceń i akcje związane z działaniami społecznościowymi."
+  "communityFeatureDescription": "Włącza kontekst społecznościowy w wyszukiwaniu poleceń i akcje związane z działaniami społecznościowymi.",
+  "changed": "zmieniono",
+  "featureOff": "{label} wyłączone",
+  "featureOn": "{label} włączone",
+  "featuresOnCount": "Włączone: {on} z {total}"
 }

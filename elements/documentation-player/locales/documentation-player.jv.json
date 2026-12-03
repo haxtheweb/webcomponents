@@ -42,5 +42,6 @@
   "loadFailed": "Ora bisa dimuat",
   "reviewed": "Pandhuan wis dipriksa",
   "awaitingReview": "Pandhuan lagi ngenteni pamriksa",
-  "stale": "Pandhuan bisa uga wis lawas"
+  "stale": "Pandhuan bisa uga wis lawas",
+  "topics": "Topik"
 }

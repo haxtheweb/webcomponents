@@ -1,0 +1,20 @@
+{
+  "scope": "Shtrirja",
+  "wholeSite": "I gjithë sajti",
+  "thisPageAndBelow": "Kjo faqe dhe ato poshtë saj",
+  "rescan": "Skano përsëri",
+  "exportCsv": "Eksporto CSV",
+  "density": "Dendësia e rreshtave",
+  "densityCompact": "Kompakte",
+  "densityDefault": "Komode",
+  "densityRoomy": "E gjerë",
+  "scanning": "Po skanohet {done} nga {total}…",
+  "loadingRules": "Po ngarkohen rregullat…",
+  "scanned": "U skanuan {pages} faqe në shfletuesin tuaj {when} · rezultatet nuk ruhen",
+  "scannedOne": "U skanua 1 faqe në shfletuesin tuaj {when} · rezultatet nuk ruhen",
+  "justNow": "tani",
+  "minutesAgo": "{n} min më parë",
+  "scanFailed": "Skanimi nuk përfundoi.",
+  "tryAgain": "Provo përsëri",
+  "noScreen": "Ky ekran ende nuk është i disponueshëm."
+}

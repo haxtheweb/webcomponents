@@ -7,5 +7,8 @@
   "toggleDarkMode": "สลับโหมดมืด",
   "pageNavigation": "การนำทางหน้า",
   "menu": "เมนู",
-  "close": "ปิด"
+  "close": "ปิด",
+  "footerNavigation": "การนำทางส่วนท้าย",
+  "primaryNavigation": "การนำทางหลัก",
+  "returnToTop": "กลับไปด้านบน"
 }

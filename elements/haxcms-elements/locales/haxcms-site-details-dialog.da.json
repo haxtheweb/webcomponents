@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Kræv opdaterede browsere, før webstedsoplevelsen indlæses.",
   "unableToLoadSiteDetails": "Kan ikke indlæse webstedsdetaljer.",
   "noSiteDetails": "Der er ingen tilgængelige webstedsdetaljer.",
-  "save": "Gem"
+  "save": "Gem",
+  "changed": "ændret",
+  "off": "Fra",
+  "on": "Til",
+  "titleRequired": "Angiv en titel til webstedet."
 }

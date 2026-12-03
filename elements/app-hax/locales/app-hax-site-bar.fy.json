@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Kin websteeskelet net downloade.",
   "saveTemplateNotConfigured": "Einpunt foar it bewarjen fan sjabloanen is net konfigurearre.",
   "savedToTemplates": "{siteName} by sjabloanen bewarre!",
-  "unableToSaveTemplate": "Kin webstee net as sjabloan bewarje."
+  "unableToSaveTemplate": "Kin webstee net as sjabloan bewarje.",
+  "siteStatus": "Status fan de webstek",
+  "pageCheckFix": "{count} te ferhelpen",
+  "pageCheckReview": "{count} nei te sjen",
+  "pageCheckClear": "Sidekontrôle: alles yn oarder",
+  "unpublishedChanges": "{count} net publisearre",
+  "published": "Publisearre",
+  "pageCheckNotRun": "Sidekontrôle net útfierd",
+  "runPageCheck": "Sidekontrôle útfiere",
+  "archived": "Argivearre",
+  "restore": "Werstelle",
+  "siteRestored": "{siteName} wersteld",
+  "siteRestoreFailed": "Kin {siteName} net werstelle",
+  "siteDownloadFailed": "Kin {siteName} net downloade"
 }

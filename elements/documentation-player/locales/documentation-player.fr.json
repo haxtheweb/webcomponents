@@ -42,5 +42,6 @@
   "loadFailed": "Chargement impossible",
   "reviewed": "Visite guidée relue",
   "awaitingReview": "Visite guidée en attente de relecture",
-  "stale": "La visite guidée est peut-être obsolète"
+  "stale": "La visite guidée est peut-être obsolète",
+  "topics": "Sujets"
 }

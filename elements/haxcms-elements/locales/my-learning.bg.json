@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} страници",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% завършено",
-  "outlineComplete": "Завършено"
+  "outlineComplete": "Завършено",
+  "mapNothingTracked": "Нищо на тази страница не се проследява, затова тя се показва като посетена, а не като завършена.",
+  "mapOutlineKey": "Част от",
+  "mapRelatedKey": "Свързани страници",
+  "mapRelatedTo": "Свързана с: {names}",
+  "mapShowRelated": "Показване на свързаните страници",
+  "tableRelated": "Свързани страници",
+  "zoom": "Мащаб",
+  "zoomFit": "Побиране на цялата карта",
+  "zoomIn": "Увеличаване",
+  "zoomOut": "Намаляване"
 }

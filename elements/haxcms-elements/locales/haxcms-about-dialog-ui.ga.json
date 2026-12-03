@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Fiosraigh conradh API an tsuímh ag {openapi}.",
   "learnMoreInTheHaxEcosystem": "Foghlaim tuilleadh in éiceachóras HAX:",
   "dataFormatsGuide": "Treoir ar fhormáidí sonraí",
-  "haxAiOverview": "Forbhreathnú ar AI HAX"
+  "haxAiOverview": "Forbhreathnú ar AI HAX",
+  "shortcutContextLabel": "Comhthéacs an aicearra"
 }

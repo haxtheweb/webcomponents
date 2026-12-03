@@ -42,5 +42,6 @@
   "loadFailed": "Doedd dim modd llwytho",
   "reviewed": "Taith dywys wedi'i hadolygu",
   "awaitingReview": "Taith dywys yn aros am adolygiad",
-  "stale": "Gall y daith dywys fod yn hen"
+  "stale": "Gall y daith dywys fod yn hen",
+  "topics": "Pynciau"
 }

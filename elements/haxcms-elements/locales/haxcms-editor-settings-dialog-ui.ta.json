@@ -9,5 +9,6 @@
   "novice": "தொடக்கநிலையாளர்",
   "expert": "நிபுணர்",
   "toolbarPreviewAlt": "{audience} திருத்தக் கருவிப்பட்டி முன்னோட்டம்",
-  "savingEditorSettingsFailed": "திருத்தி அமைப்புகளைச் சேமிப்பது தோல்வியடைந்தது: {error}"
+  "savingEditorSettingsFailed": "திருத்தி அமைப்புகளைச் சேமிப்பது தோல்வியடைந்தது: {error}",
+  "changed": "மாற்றப்பட்டது"
 }

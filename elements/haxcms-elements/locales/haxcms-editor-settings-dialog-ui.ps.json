@@ -9,5 +9,6 @@
   "novice": "نوی زده کوونکی",
   "expert": "متخصص",
   "toolbarPreviewAlt": "د {audience} سمون وسیلو پټې مخکتنه",
-  "savingEditorSettingsFailed": "د سمونګر تنظیماتو خوندي کول ناکام شول: {error}"
+  "savingEditorSettingsFailed": "د سمونګر تنظیماتو خوندي کول ناکام شول: {error}",
+  "changed": "بدل شوی"
 }

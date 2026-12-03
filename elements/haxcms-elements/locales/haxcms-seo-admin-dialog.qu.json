@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Mana atikunchu SEO churanakunata apamuyta.",
   "noSeoSettings": "Mana SEO churanakuna kanchu.",
   "normalizeSlugs": "Slugkunata kikinchay",
-  "save": "Waqaychay"
+  "save": "Waqaychay",
+  "changed": "tikrasqa",
+  "hasChanges": "tikraykunayuq",
+  "off": "Wañusqa",
+  "on": "Kawsachisqa",
+  "seo": "SEO"
 }

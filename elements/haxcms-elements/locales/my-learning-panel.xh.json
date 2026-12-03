@@ -32,5 +32,8 @@
   "answered": "Kuphendulwe",
   "done": "Kugqityiwe",
   "percentComplete": "{percent}% kugqityiwe",
-  "complete": "Kugqityiwe"
+  "complete": "Kugqityiwe",
+  "editorTools": "Izixhobo zomhleli",
+  "showTracked": "Bonisa okulandelelwayo",
+  "showTrackedDetail": "Iphawula yonke ibhloko ephepheni: yintoni ebalelwa kwinkqubela, yintoni ethumela idatha nento engachazwanga mntu. Ngabantu abanokuhlela esi siza kuphela abakubonayo oku."
 }

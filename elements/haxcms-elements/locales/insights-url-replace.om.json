@@ -1,0 +1,17 @@
+{
+  "heading": "URL bakka buusi",
+  "hint": "Jalqaba liinkiiwwan walsimanii fi maddoota miidiyaa jijjiiri",
+  "find": "URL kanaan jalqaba",
+  "findHelp": "Fakkeenyaaf https://media.example.edu/",
+  "replace": "Kanaan bakka buusi",
+  "replaceHelp": "URL-n hafteedhaan akka jalqaban gochuuf duwwaa dhiisi",
+  "preview": "URL barbaadi",
+  "matches": "URL {n} fuulota {pages} irratti {find}n jalqabu.",
+  "matchesOne": "URL 1 fuula 1 irratti {find}n jalqaba.",
+  "matchesOnePage": "URL {n} fuula 1 irratti {find}n jalqabu.",
+  "none": "URL marsariitiin jijjiiruu danda'u kamiyyuu {find}n hin jalqabu.",
+  "value": "URL durii fi haaraa",
+  "save": "URL bakka buusi",
+  "caption": "URL bakka bu'uu qaban",
+  "checkFirst": "URL haaraan osoo hin olkaa'amin dura hin mirkanaa'an; akka deebisan mirkaneessuuf erga olkaa'ttee booda qorannoo liinkii alaa hojjechiisi."
+}

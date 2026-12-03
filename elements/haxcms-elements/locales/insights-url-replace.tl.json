@@ -1,0 +1,17 @@
+{
+  "heading": "Palitan ang mga URL",
+  "hint": "Baguhin ang simula ng mga tumutugmang link at pinagmulan ng media",
+  "find": "Nagsisimula ang URL sa",
+  "findHelp": "Halimbawa https://media.example.edu/",
+  "replace": "Palitan ng",
+  "replaceHelp": "Iwanang walang laman para magsimula ang mga URL sa natitirang bahagi",
+  "preview": "Hanapin ang mga URL",
+  "matches": "{n} URL sa {pages} pahina ang nagsisimula sa {find}.",
+  "matchesOne": "1 URL sa 1 pahina ang nagsisimula sa {find}.",
+  "matchesOnePage": "{n} URL sa 1 pahina ang nagsisimula sa {find}.",
+  "none": "Walang URL na mababago ng site na nagsisimula sa {find}.",
+  "value": "Luma at bagong URL",
+  "save": "Palitan ang mga URL",
+  "caption": "Mga URL na papalitan",
+  "checkFirst": "Hindi sinusuri ang mga bagong URL bago i-save; patakbuhin ang pagsusuri ng panlabas na link pagkatapos mag-save para matiyak na sumasagot ang mga ito."
+}

@@ -1,0 +1,20 @@
+{
+  "scope": "दायरा",
+  "wholeSite": "पूरी साइट",
+  "thisPageAndBelow": "यह पेज और इसके नीचे के पेज",
+  "rescan": "फिर से स्कैन करें",
+  "exportCsv": "CSV निर्यात करें",
+  "density": "पंक्ति घनत्व",
+  "densityCompact": "सघन",
+  "densityDefault": "आरामदायक",
+  "densityRoomy": "खुला",
+  "scanning": "{total} में से {done} स्कैन हो रहे हैं…",
+  "loadingRules": "नियम लोड हो रहे हैं…",
+  "scanned": "{when} आपके ब्राउज़र में {pages} पेज स्कैन किए गए · परिणाम सहेजे नहीं जाते",
+  "scannedOne": "{when} आपके ब्राउज़र में 1 पेज स्कैन किया गया · परिणाम सहेजे नहीं जाते",
+  "justNow": "अभी-अभी",
+  "minutesAgo": "{n} मिनट पहले",
+  "scanFailed": "स्कैन पूरा नहीं हुआ।",
+  "tryAgain": "फिर से कोशिश करें",
+  "noScreen": "यह स्क्रीन अभी उपलब्ध नहीं है।"
+}

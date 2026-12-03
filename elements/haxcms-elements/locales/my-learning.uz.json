@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} ta sahifa",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% bajarildi",
-  "outlineComplete": "Bajarildi"
+  "outlineComplete": "Bajarildi",
+  "mapNothingTracked": "Bu sahifada hech narsa kuzatilmaydi, shuning uchun u bajarilgan emas, tashrif buyurilgan deb koʻrsatiladi.",
+  "mapOutlineKey": "Tarkibida",
+  "mapRelatedKey": "Bogʻliq sahifalar",
+  "mapRelatedTo": "Bogʻliq: {names}",
+  "mapShowRelated": "Bogʻliq sahifalarni koʻrsatish",
+  "tableRelated": "Bogʻliq sahifalar",
+  "zoom": "Masshtab",
+  "zoomFit": "Butun xaritani sigʻdirish",
+  "zoomIn": "Kattalashtirish",
+  "zoomOut": "Kichraytirish"
 }

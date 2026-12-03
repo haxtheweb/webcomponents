@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Ó ń gbà láàyè píparẹ́ àwọn ojú-ìwé láti àwọn ìṣe ojú-ìwé, àwọn ìṣe ìlapa, àti àwọn ìlànà alábòójútó tó jọmọ́.",
   "outlineDesignerFeatureLabel": "Aṣètò ìlapa",
   "outlineDesignerFeatureDescription": "Ó ń tan àwọn irinṣẹ́ ìṣètò ojú òpó, pẹ̀lú àwọn ìṣe ìlapa àti àwọn iṣẹ́ alábòójútó Ìṣètò.",
-  "styleGuideFeatureLabel": "Ìtọ́sọ́nà ara",
-  "styleGuideFeatureDescription": "Ó ń fi ìwọlé sí Ìtọ́sọ́nà Ara hàn nínú àwọn irinṣẹ́ alábòójútó àti àwọn ọ̀nà-àbùjá ìwákiri àṣẹ.",
   "insightsFeatureLabel": "Àwọn ìjábọ̀",
   "insightsFeatureDescription": "Ó ń tan Àwọn Ìjábọ̀ nínú alábòójútó àti ìwákiri àṣẹ kí àwọn ìwò ìtúpalẹ̀ àti òye lè wà.",
   "siteManifestFeatureLabel": "Àwọn ètò ojú òpó",
   "siteManifestFeatureDescription": "Ó ń darí àwọn abala Ètò Ojú Òpó fún Àwọn Àlàyé, Àwọn Búlọ́ọ̀kù, àti ìṣètò Olóòtú.",
   "themeManifestFeatureLabel": "Àwọn ètò àkòrí",
   "themeManifestFeatureDescription": "Ó ń tan abala ètò Ìrísí/Àkòrí nínú ìṣàkóso ojú òpó.",
+  "paletteFeatureLabel": "Yí àkójọ àwọ̀ padà",
+  "paletteFeatureDescription": "Ó ń jẹ́ kí àwọn olóhun ojú-òpó yí àkójọ àwọ̀ padà. Pa á láti pa àkójọ àwọ̀ tí àkójọ náà ṣètò mọ́.",
   "authorManifestFeatureLabel": "Àwọn ètò òǹkọ̀wé",
   "authorManifestFeatureDescription": "Ó ń tan àwọn ètò àkọsílẹ̀ òǹkọ̀wé àti dátà òǹkọ̀wé nínú ìṣàkóso ojú òpó.",
   "seoManifestFeatureLabel": "Àwọn ètò SEO",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Ìwákiri mídíà lórí ayélujára",
   "onlineMediaFeatureDescription": "Ó ń tan àwọn ìsopọ̀ mídíà orí ayélujára àti àwọn orísun ìwákiri mídíà láti ọ̀nà jíjìn.",
   "communityFeatureLabel": "Ìnàgà sí àwùjọ",
-  "communityFeatureDescription": "Ó ń tan ọ̀rọ̀-àyíká ìwákiri àṣẹ tó jọmọ́ àwùjọ àti àwọn ìṣe ìnàgà."
+  "communityFeatureDescription": "Ó ń tan ọ̀rọ̀-àyíká ìwákiri àṣẹ tó jọmọ́ àwùjọ àti àwọn ìṣe ìnàgà.",
+  "changed": "ó ti yí padà",
+  "featureOff": "{label} wà ní pípa",
+  "featureOn": "{label} wà ní títàn",
+  "featuresOnCount": "{on} nínú {total} wà ní títàn"
 }

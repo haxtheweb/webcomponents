@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Aktuell Browser verlaangen, ier de Site gelueden gëtt.",
   "unableToLoadSiteDetails": "Site-Detailer konnten net geluede ginn.",
   "noSiteDetails": "Et sinn keng Site-Detailer disponibel.",
-  "save": "Späicheren"
+  "save": "Späicheren",
+  "changed": "geännert",
+  "off": "Aus",
+  "on": "Un",
+  "titleRequired": "Gitt en Titel fir d'Websäit an."
 }

@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Saidi skeleti allalaadimine ebaõnnestus.",
   "saveTemplateNotConfigured": "Malli salvestamise lõpp-punkt pole seadistatud.",
   "savedToTemplates": "{siteName} salvestati mallide hulka!",
-  "unableToSaveTemplate": "Saidi salvestamine mallina ebaõnnestus."
+  "unableToSaveTemplate": "Saidi salvestamine mallina ebaõnnestus.",
+  "siteStatus": "Saidi olek",
+  "pageCheckFix": "{count} parandada",
+  "pageCheckReview": "{count} üle vaadata",
+  "pageCheckClear": "Lehe kontroll on korras",
+  "unpublishedChanges": "{count} avaldamata",
+  "published": "Avaldatud",
+  "pageCheckNotRun": "Lehe kontrolli pole tehtud",
+  "runPageCheck": "Käivita lehe kontroll",
+  "archived": "Arhiveeritud",
+  "restore": "Taasta",
+  "siteRestored": "{siteName} taastatud",
+  "siteRestoreFailed": "Saiti {siteName} ei saanud taastada",
+  "siteDownloadFailed": "Saiti {siteName} ei saanud alla laadida"
 }

@@ -1,0 +1,17 @@
+{
+  "heading": "Whakakapia ngā URL",
+  "hint": "Panonitia te tīmatanga o ngā hononga me ngā pūtake pāpāho e ōrite ana",
+  "find": "Ka tīmata te URL ki",
+  "findHelp": "Hei tauira https://media.example.edu/",
+  "replace": "Whakakapia ki",
+  "replaceHelp": "Waiho pātea kia tīmata ngā URL ki te toenga",
+  "preview": "Kimihia ngā URL",
+  "matches": "{n} URL i ngā whārangi {pages} ka tīmata ki {find}.",
+  "matchesOne": "1 URL i te 1 whārangi ka tīmata ki {find}.",
+  "matchesOnePage": "{n} URL i te 1 whārangi ka tīmata ki {find}.",
+  "none": "Kāore he URL ka taea e te pae te panoni e tīmata ana ki {find}.",
+  "value": "URL tawhito me te URL hou",
+  "save": "Whakakapia ngā URL",
+  "caption": "Ngā URL hei whakakapi",
+  "checkFirst": "Kāore ngā URL hou e arowhaitia i mua i te tiaki; whakahaerehia te arowhai hononga ā-waho i muri i te tiaki hei whakaū ka whakautu rātou."
+}

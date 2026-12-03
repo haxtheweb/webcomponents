@@ -14,5 +14,13 @@
   "selectAllButton": "Вибрати все",
   "deselectAllButton": "Скасувати вибір усього",
   "selectedOfAvailable": "Вибрано {selected} / доступно {total}",
-  "savingBlocksFailed": "Не вдалося зберегти блоки: {error}"
+  "savingBlocksFailed": "Не вдалося зберегти блоки: {error}",
+  "blockOff": "{title} вимкнено",
+  "blockOn": "{title} увімкнено",
+  "blocksChanged": "Блоків: {count}",
+  "changed": "змінено",
+  "closePreview": "Закрити попередній перегляд",
+  "groupActions": "Блоки: {category}",
+  "groupCount": "Увімкнено {selected} з {total}",
+  "previewOf": "Попередній перегляд {title}"
 }

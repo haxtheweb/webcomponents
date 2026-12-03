@@ -148,15 +148,5 @@
   "hair6": "Xanh mòng két",
   "hair7": "Chàm",
   "hair8": "Nâu",
-  "hair9": "Vàng hoe",
-  "look": "Diện mạo",
-  "style": "Phong cách",
-  "gear": "Trang bị",
-  "extras": "Thêm",
-  "body": "Thân hình",
-  "faceItem": "Kính",
-  "accessory": "Phụ kiện cổ",
-  "previous": "{name} trước",
-  "next": "{name} tiếp theo",
-  "variant": "{current}/{total}"
+  "hair9": "Vàng hoe"
 }

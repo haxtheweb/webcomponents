@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Chọrọ nlebara anya gị",
+  "needsAttentionLabel": "Chọrọ nlebara anya gị: {summary}",
+  "pageCheck": "Nlele ibe",
+  "notPublished": "E bipụtabeghị ya",
+  "sitesToFix": "Saịtị {count} a ga-edozi",
+  "siteToFix": "Saịtị 1 a ga-edozi",
+  "sitesToReview": "{count} a ga-enyocha",
+  "sitesUnpublished": "{count} nwere mgbanwe e bipụtabeghị",
+  "allClear": "Saịtị gị niile dị mma",
+  "nothingYet": "Ọ dịghị ihe chọrọ nlebara anya gị",
+  "pageCheckFix": "Nlele ibe: {count} a ga-edozi",
+  "pageCheckReview": "Nlele ibe: {count} a ga-enyocha",
+  "unpublishedChange": "Mgbanwe 1 e bipụtabeghị",
+  "unpublishedChanges": "Mgbanwe {count} e bipụtabeghị"
+}

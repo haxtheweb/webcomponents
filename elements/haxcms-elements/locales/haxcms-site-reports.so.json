@@ -1,0 +1,20 @@
+{
+  "scope": "Baaxadda",
+  "wholeSite": "Goobta oo dhan",
+  "thisPageAndBelow": "Boggan iyo waxa ka hooseeya",
+  "rescan": "Dib u baadh",
+  "exportCsv": "Dhoofi CSV",
+  "density": "Cufnaanta safafka",
+  "densityCompact": "Is-haysta",
+  "densityDefault": "Raaxo leh",
+  "densityRoomy": "Ballaaran",
+  "scanning": "Waa la baadhayaa {done} ka mid ah {total}…",
+  "loadingRules": "Xeerarka waa la soo rarayaa…",
+  "scanned": "{pages} bog ayaa lagu baadhay browser-kaaga {when} · natiijooyinka lama kaydiyo",
+  "scannedOne": "1 bog ayaa lagu baadhay browser-kaaga {when} · natiijooyinka lama kaydiyo",
+  "justNow": "hadda uun",
+  "minutesAgo": "{n} daqiiqo ka hor",
+  "scanFailed": "Baadhitaanku ma dhammaan.",
+  "tryAgain": "Mar kale isku day",
+  "noScreen": "Shaashaddan weli lama heli karo."
+}

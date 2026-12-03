@@ -42,5 +42,6 @@
   "loadFailed": "Ýükläp bolmady",
   "reviewed": "Gollanma gözden geçirildi",
   "awaitingReview": "Gollanma gözden geçirilmegine garaşýar",
-  "stale": "Gollanma könelen bolmagy mümkin"
+  "stale": "Gollanma könelen bolmagy mümkin",
+  "topics": "Temalar"
 }

@@ -42,5 +42,6 @@
   "loadFailed": "Nalaganje ni uspelo",
   "reviewed": "Vodič pregledan",
   "awaitingReview": "Vodič čaka na pregled",
-  "stale": "Vodič je morda zastarel"
+  "stale": "Vodič je morda zastarel",
+  "topics": "Teme"
 }

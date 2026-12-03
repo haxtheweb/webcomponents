@@ -2,7 +2,8 @@
   "reorderThisItem": "Sake tsara wannan abu",
   "up": "Sama",
   "down": "Ƙasa",
-  "toggleExpand": "Sauya faɗaɗawa",
+  "showItemFields": "Nuna duk filayen wannan abu",
+  "hideItemFields": "Ɓoye filayen wannan abu",
   "copyThisItem": "Kwafi wannan abu",
   "remove": "Cire"
 }

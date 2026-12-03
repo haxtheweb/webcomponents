@@ -7,5 +7,8 @@
   "toggleDarkMode": "ڈارک موڈ تبدیل کریں",
   "pageNavigation": "صفحہ نیویگیشن",
   "menu": "مینو",
-  "close": "بند کریں"
+  "close": "بند کریں",
+  "footerNavigation": "فوٹر نیویگیشن",
+  "primaryNavigation": "بنیادی نیویگیشن",
+  "returnToTop": "اوپر واپس جائیں"
 }

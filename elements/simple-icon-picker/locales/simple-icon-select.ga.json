@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Roghnaigh deilbhín",
+  "searchIcons": "Cuardaigh deilbhíní",
+  "noIcon": "Gan deilbhín",
+  "noIconsFoundFor": "Níor aimsíodh aon deilbhíní do \"{search}\"",
+  "noIconsAvailable": "Níl aon deilbhíní ar fáil",
+  "showingIcons": "{shown} as {total} deilbhín"
+}

@@ -7,5 +7,7 @@
   "siteSections": "Bagean situs",
   "pageOfTotal": "Kaca {current} saka {total}",
   "siteGenerated": "Situs digawe: {date}",
-  "licenseGraphic": "Gambar {license}"
+  "licenseGraphic": "Gambar {license}",
+  "addBanner": "Tambah spanduk",
+  "addBannerHint": "Klik kaping pindho, utawa selehna gambar ing kéné"
 }

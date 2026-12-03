@@ -1,0 +1,20 @@
+{
+  "scope": "ساحه",
+  "wholeSite": "ټول سایټ",
+  "thisPageAndBelow": "دا پاڼه او لاندې",
+  "rescan": "بیا سکین کړئ",
+  "exportCsv": "CSV صادر کړئ",
+  "density": "د قطار ګڼوالی",
+  "densityCompact": "ګڼ",
+  "densityDefault": "آرام",
+  "densityRoomy": "پراخ",
+  "scanning": "له {total} څخه {done} سکین کېږي…",
+  "loadingRules": "قواعد پورته کېږي…",
+  "scanned": "{pages} پاڼې ستاسو په براوزر کې {when} سکین شوې · پایلې نه خوندي کېږي",
+  "scannedOne": "۱ پاڼه ستاسو په براوزر کې {when} سکین شوه · پایلې نه خوندي کېږي",
+  "justNow": "همدا اوس",
+  "minutesAgo": "{n} دقیقې مخکې",
+  "scanFailed": "سکین پای ته ونه رسېد.",
+  "tryAgain": "بیا هڅه وکړئ",
+  "noScreen": "دا پرده لا شتون نه لري."
+}

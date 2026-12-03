@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "Tans aktiewe en gekose palet",
   "currentlyActivePalette": "Tans aktiewe palet",
   "selectedPaletteToApply": "Gekose palet om toe te pas",
-  "paletteNumber": "Palet {number}"
+  "paletteNumber": "Palet {number}",
+  "activePaletteLabel": "Aktiewe palet",
+  "colorNumber": "Kleur {number}"
 }

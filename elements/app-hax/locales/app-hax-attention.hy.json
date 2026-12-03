@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Պահանջում է ձեր ուշադրությունը",
+  "needsAttentionLabel": "Պահանջում է ձեր ուշադրությունը՝ {summary}",
+  "pageCheck": "Էջի ստուգում",
+  "notPublished": "Դեռ հրապարակված չէ",
+  "sitesToFix": "Ուղղման ենթակա {count} կայք",
+  "siteToFix": "Ուղղման ենթակա 1 կայք",
+  "sitesToReview": "{count}-ը՝ վերանայման",
+  "sitesUnpublished": "{count}-ը՝ չհրապարակված փոփոխություններով",
+  "allClear": "Ձեր բոլոր կայքերը կարգին են",
+  "nothingYet": "Ոչինչ ձեր ուշադրությունը չի պահանջում",
+  "pageCheckFix": "Էջի ստուգում՝ {count}-ը ուղղելու",
+  "pageCheckReview": "Էջի ստուգում՝ {count}-ը վերանայելու",
+  "unpublishedChange": "1 չհրապարակված փոփոխություն",
+  "unpublishedChanges": "{count} չհրապարակված փոփոխություն"
+}

@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Hewceyî baldariya te ye",
+  "needsAttentionLabel": "Hewceyî baldariya te ye: {summary}",
+  "pageCheck": "Kontrola rûpelê",
+  "notPublished": "Hîn nehatiye weşandin",
+  "sitesToFix": "{count} malper ji bo sererastkirinê",
+  "siteToFix": "1 malper ji bo sererastkirinê",
+  "sitesToReview": "{count} ji bo nirxandinê",
+  "sitesUnpublished": "{count} bi guhertinên neweşandî",
+  "allClear": "Hemû malperên te bê pirsgirêk in",
+  "nothingYet": "Tiştek hewceyî baldariya te nîne",
+  "pageCheckFix": "Kontrola rûpelê: {count} ji bo sererastkirinê",
+  "pageCheckReview": "Kontrola rûpelê: {count} ji bo nirxandinê",
+  "unpublishedChange": "1 guhertina neweşandî",
+  "unpublishedChanges": "{count} guhertinên neweşandî"
+}

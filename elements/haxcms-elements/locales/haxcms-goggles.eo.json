@@ -7,7 +7,7 @@
   "lensFlagSay": "Flaga lenso. Elektu la pecon, kiun vi volas raporti aŭ pri kiu vi deziras ion.",
   "lensesOffSay": "Lensoj malŝaltitaj. La sistemo funkcias kiel kutime; la randoj montras, ke la okulvitroj ankoraŭ surhavataj.",
   "followingSay": "Sekvante {name}: ĉio, kion ri faris, estas konturita. Alklaku ajnan pecon por vidi, kiu alia faris ĝin.",
-  "putOnSay": "Vi vidas tion, kion la Future Traveler vidas. Montru al io ajn por vidi, kiel ĝi estas farita.",
+  "putOnSay": "Vi vidas tion, kion la Future Traveler vidas. {lens}",
   "takeOffSay": "Okulvitroj demetitaj.",
   "holdingSay": "Tenante senmove sur {tag}. Premu Esc por malteni.",
   "seeItAlone": "Vidi ĝin sola",

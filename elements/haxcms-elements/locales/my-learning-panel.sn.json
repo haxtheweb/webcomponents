@@ -32,5 +32,8 @@
   "answered": "Yapindurwa",
   "done": "Yapera",
   "percentComplete": "{percent}% yapera",
-  "complete": "Yapera"
+  "complete": "Yapera",
+  "editorTools": "Maturusi emupepeti",
+  "showTracked": "Ratidza zvinoteverwa",
+  "showTrackedDetail": "Inoratidza bhuroko rega rega papeji: chinoverengerwa kufambira mberi, chinotumira data uye chisina kuziviswa nemunhu. Vanhu chete vanogona kugadzirisa saiti iyi ndivo vanoona izvi."
 }

@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Δεν ήταν δυνατή η λήψη του σκελετού ιστοτόπου.",
   "saveTemplateNotConfigured": "Το τελικό σημείο αποθήκευσης προτύπου δεν έχει διαμορφωθεί.",
   "savedToTemplates": "Το {siteName} αποθηκεύτηκε στα πρότυπα!",
-  "unableToSaveTemplate": "Δεν ήταν δυνατή η αποθήκευση του ιστοτόπου ως προτύπου."
+  "unableToSaveTemplate": "Δεν ήταν δυνατή η αποθήκευση του ιστοτόπου ως προτύπου.",
+  "siteStatus": "Κατάσταση ιστότοπου",
+  "pageCheckFix": "{count} για διόρθωση",
+  "pageCheckReview": "{count} για έλεγχο",
+  "pageCheckClear": "Ο έλεγχος σελίδας είναι εντάξει",
+  "unpublishedChanges": "{count} αδημοσίευτες",
+  "published": "Δημοσιευμένο",
+  "pageCheckNotRun": "Ο έλεγχος σελίδας δεν έχει εκτελεστεί",
+  "runPageCheck": "Εκτέλεση ελέγχου σελίδας",
+  "archived": "Αρχειοθετημένο",
+  "restore": "Επαναφορά",
+  "siteRestored": "Έγινε επαναφορά του {siteName}",
+  "siteRestoreFailed": "Δεν ήταν δυνατή η επαναφορά του {siteName}",
+  "siteDownloadFailed": "Δεν ήταν δυνατή η λήψη του {siteName}"
 }

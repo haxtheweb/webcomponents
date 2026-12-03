@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "Palet sing lagi aktif lan dipilih",
   "currentlyActivePalette": "Palet sing lagi aktif",
   "selectedPaletteToApply": "Palet sing dipilih kanggo ditrapake",
-  "paletteNumber": "Palet {number}"
+  "paletteNumber": "Palet {number}",
+  "activePaletteLabel": "Palèt aktif",
+  "colorNumber": "Warna {number}"
 }

@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Kërko shfletues të përditësuar para ngarkimit të përvojës së sajtit.",
   "unableToLoadSiteDetails": "Detajet e sajtit nuk mund të ngarkohen.",
   "noSiteDetails": "Nuk ka detaje sajti të disponueshme.",
-  "save": "Ruaj"
+  "save": "Ruaj",
+  "changed": "ndryshuar",
+  "off": "Joaktiv",
+  "on": "Aktiv",
+  "titleRequired": "Shkruani një titull për sajtin."
 }

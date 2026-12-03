@@ -1,0 +1,17 @@
+{
+  "heading": "URL-ek cseréje",
+  "hint": "Az egyező hivatkozások és médiaforrások elejének módosítása",
+  "find": "Az URL kezdete",
+  "findHelp": "Például https://media.example.edu/",
+  "replace": "Csere erre",
+  "replaceHelp": "Hagyja üresen, hogy az URL-ek a maradékkal kezdődjenek",
+  "preview": "URL-ek keresése",
+  "matches": "{pages} oldalon {n} URL kezdődik ezzel: {find}.",
+  "matchesOne": "1 oldalon 1 URL kezdődik ezzel: {find}.",
+  "matchesOnePage": "1 oldalon {n} URL kezdődik ezzel: {find}.",
+  "none": "Nincs a webhely által módosítható URL, amely ezzel kezdődik: {find}.",
+  "value": "Régi és új URL",
+  "save": "URL-ek cseréje",
+  "caption": "Cserélendő URL-ek",
+  "checkFirst": "Az új URL-ek mentés előtt nincsenek ellenőrizve; mentés után futtassa a külső hivatkozások ellenőrzését, hogy megbizonyosodjon arról, hogy válaszolnak."
+}

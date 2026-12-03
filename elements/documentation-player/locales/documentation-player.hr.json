@@ -42,5 +42,6 @@
   "loadFailed": "Učitavanje nije uspjelo",
   "reviewed": "Obilazak pregledan",
   "awaitingReview": "Obilazak čeka pregled",
-  "stale": "Obilazak je možda zastario"
+  "stale": "Obilazak je možda zastario",
+  "topics": "Teme"
 }

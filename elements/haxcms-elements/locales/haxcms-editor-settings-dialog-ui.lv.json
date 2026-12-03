@@ -9,5 +9,6 @@
   "novice": "Iesācējs",
   "expert": "Eksperts",
   "toolbarPreviewAlt": "{audience} rediģēšanas rīkjoslas priekšskatījums",
-  "savingEditorSettingsFailed": "Redaktora iestatījumu saglabāšana neizdevās: {error}"
+  "savingEditorSettingsFailed": "Redaktora iestatījumu saglabāšana neizdevās: {error}",
+  "changed": "mainīts"
 }

@@ -32,5 +32,8 @@
   "answered": "Atsakyta",
   "done": "Atlikta",
   "percentComplete": "Užbaigta {percent} %",
-  "complete": "Užbaigta"
+  "complete": "Užbaigta",
+  "editorTools": "Redaktoriaus įrankiai",
+  "showTracked": "Rodyti, kas sekama",
+  "showTrackedDetail": "Pažymi kiekvieną puslapio bloką: kas įskaitoma į pažangą, kas siunčia duomenis ir ko niekas nedeklaravo. Tai mato tik žmonės, galintys redaguoti šią svetainę."
 }

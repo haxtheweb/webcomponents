@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Tirooyinka muhiimka ah",
+  "flow": "Socod",
+  "flowNote": "ee shanta qaybood, {n} cashar oo dhan",
+  "cadences": "Casharrada xirma",
+  "cadencesNote": "waxay ku dhammaadaan dhammaad dhab ah",
+  "rests": "Nasasho",
+  "restsNote": "bogag bannaan, oo loo ciyaaro sida aamusnaan",
+  "blankPages": "Bogag cashar oo bannaan",
+  "blankNote": "nuxur ma laha waxna kama hooseeyaan",
+  "lessonLevel": "Casharradu waxay ku jiraan heerka dulmarka",
+  "lessonLevelAuto": "Toos (heerka {n})",
+  "lessonLevelN": "Heerka {n}"
+}

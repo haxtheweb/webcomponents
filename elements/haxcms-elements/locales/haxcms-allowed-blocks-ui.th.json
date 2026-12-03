@@ -14,5 +14,13 @@
   "selectAllButton": "เลือกทั้งหมด",
   "deselectAllButton": "ยกเลิกการเลือกทั้งหมด",
   "selectedOfAvailable": "เลือก {selected} / มีทั้งหมด {total}",
-  "savingBlocksFailed": "บันทึกบล็อกไม่สำเร็จ: {error}"
+  "savingBlocksFailed": "บันทึกบล็อกไม่สำเร็จ: {error}",
+  "blockOff": "{title} ปิด",
+  "blockOn": "{title} เปิด",
+  "blocksChanged": "{count} บล็อก",
+  "changed": "เปลี่ยนแปลงแล้ว",
+  "closePreview": "ปิดตัวอย่าง",
+  "groupActions": "บล็อก {category}",
+  "groupCount": "เปิด {selected} จาก {total}",
+  "previewOf": "ดูตัวอย่าง {title}"
 }

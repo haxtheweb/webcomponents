@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "Aktuell aktiv a gewielt Palett",
   "currentlyActivePalette": "Aktuell aktiv Palett",
   "selectedPaletteToApply": "Gewielt Palett fir unzewenden",
-  "paletteNumber": "Palett {number}"
+  "paletteNumber": "Palett {number}",
+  "activePaletteLabel": "Aktiv Palett",
+  "colorNumber": "Faarf {number}"
 }

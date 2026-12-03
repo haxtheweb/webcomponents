@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Ma setax jitgħabba l-issettjar tal-SEO.",
   "noSeoSettings": "M'hemm l-ebda issettjar tal-SEO disponibbli.",
   "normalizeSlugs": "Normalizza s-slugs",
-  "save": "Issejvja"
+  "save": "Issejvja",
+  "changed": "mibdul",
+  "hasChanges": "għandu bidliet",
+  "off": "Mitfi",
+  "on": "Mixgħul",
+  "seo": "SEO"
 }

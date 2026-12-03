@@ -148,15 +148,5 @@
   "hair6": "Blauwgroen",
   "hair7": "Indigo",
   "hair8": "Bruin",
-  "hair9": "Blond",
-  "look": "Uiterlijk",
-  "style": "Stijl",
-  "gear": "Uitrusting",
-  "extras": "Extra's",
-  "body": "Lichaam",
-  "faceItem": "Bril",
-  "accessory": "Halsaccessoire",
-  "previous": "Vorige {name}",
-  "next": "Volgende {name}",
-  "variant": "{current} van {total}"
+  "hair9": "Blond"
 }

@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "آئیکن منتخب کریں",
+  "searchIcons": "آئیکنز تلاش کریں",
+  "noIcon": "کوئی آئیکن نہیں",
+  "noIconsFoundFor": "\"{search}\" کے لیے کوئی آئیکن نہیں ملا",
+  "noIconsAvailable": "کوئی آئیکن دستیاب نہیں",
+  "showingIcons": "{total} میں سے {shown} آئیکنز"
+}

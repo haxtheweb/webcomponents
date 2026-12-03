@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Көңүл бурууңузду талап кылат",
+  "needsAttentionLabel": "Көңүл бурууңузду талап кылат: {summary}",
+  "pageCheck": "Баракты текшерүү",
+  "notPublished": "Азырынча жарыяланган жок",
+  "sitesToFix": "Оңдой турган {count} сайт",
+  "siteToFix": "Оңдой турган 1 сайт",
+  "sitesToReview": "Карап чыга турган {count}",
+  "sitesUnpublished": "Жарыялана элек өзгөртүүлөрү бар {count}",
+  "allClear": "Бардык сайттарыңыз таза",
+  "nothingYet": "Эч нерсе көңүл бурууну талап кылбайт",
+  "pageCheckFix": "Баракты текшерүү: оңдой турган {count}",
+  "pageCheckReview": "Баракты текшерүү: карап чыга турган {count}",
+  "unpublishedChange": "Жарыялана элек 1 өзгөртүү",
+  "unpublishedChanges": "Жарыялана элек {count} өзгөртүү"
+}

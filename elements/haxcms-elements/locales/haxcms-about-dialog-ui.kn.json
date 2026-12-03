@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "{openapi} ನಲ್ಲಿ ಸೈಟ್ API ಒಪ್ಪಂದವನ್ನು ಅನ್ವೇಷಿಸಿ.",
   "learnMoreInTheHaxEcosystem": "HAX ಪರಿಸರ ವ್ಯವಸ್ಥೆಯಲ್ಲಿ ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ:",
   "dataFormatsGuide": "ಡೇಟಾ ಸ್ವರೂಪಗಳ ಮಾರ್ಗದರ್ಶಿ",
-  "haxAiOverview": "HAX AI ಅವಲೋಕನ"
+  "haxAiOverview": "HAX AI ಅವಲೋಕನ",
+  "shortcutContextLabel": "ಶಾರ್ಟ್‌ಕಟ್ ಸಂದರ್ಭ"
 }

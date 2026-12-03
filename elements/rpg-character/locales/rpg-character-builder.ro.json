@@ -148,15 +148,5 @@
   "hair6": "Turcoaz",
   "hair7": "Indigo",
   "hair8": "Șaten",
-  "hair9": "Blond",
-  "look": "Aspect",
-  "style": "Stil",
-  "gear": "Echipament",
-  "extras": "Extra",
-  "body": "Corp",
-  "faceItem": "Ochelari",
-  "accessory": "Accesoriu pentru gât",
-  "previous": "{name} anterior",
-  "next": "{name} următor",
-  "variant": "{current} din {total}"
+  "hair9": "Blond"
 }

@@ -1,0 +1,17 @@
+{
+  "heading": "Ordeztu URLak",
+  "hint": "Aldatu bat datozen esteken eta multimedia-iturrien hasiera",
+  "find": "URLa honela hasten da",
+  "findHelp": "Adibidez https://media.example.edu/",
+  "replace": "Ordeztu honekin",
+  "replaceHelp": "Utzi hutsik URLak gainerakoarekin has daitezen",
+  "preview": "Bilatu URLak",
+  "matches": "{pages} orritako {n} URL {find}(e)kin hasten dira.",
+  "matchesOne": "Orri 1eko URL 1 {find}(e)kin hasten da.",
+  "matchesOnePage": "Orri 1eko {n} URL {find}(e)kin hasten dira.",
+  "none": "Guneak alda ditzakeen URLetatik bat ere ez da {find}(e)kin hasten.",
+  "value": "URL zaharra eta berria",
+  "save": "Ordeztu URLak",
+  "caption": "Ordezteko URLak",
+  "checkFirst": "URL berriak ez dira egiaztatzen gorde aurretik; exekutatu kanpo-esteken egiaztapena gorde ondoren erantzuten dutela berresteko."
+}

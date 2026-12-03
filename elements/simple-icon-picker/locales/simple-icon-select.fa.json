@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "یک نماد انتخاب کنید",
+  "searchIcons": "جستجوی نمادها",
+  "noIcon": "بدون نماد",
+  "noIconsFoundFor": "هیچ نمادی برای «{search}» پیدا نشد",
+  "noIconsAvailable": "نمادی در دسترس نیست",
+  "showingIcons": "{shown} از {total} نماد"
+}

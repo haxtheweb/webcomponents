@@ -43,5 +43,7 @@
   "appearanceNote": "Konfigurišite temu, paletu, brendiranje i regije rasporeda za svoj sajt.",
   "noAppearanceSettings": "Nema dostupnih postavki izgleda.",
   "themePreview": "Pregled teme",
-  "save": "Sačuvaj"
+  "save": "Sačuvaj",
+  "accentNone": "Nijedan",
+  "changed": "izmijenjeno"
 }

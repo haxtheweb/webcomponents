@@ -7,5 +7,7 @@
   "siteSections": "Sezzioni di u situ",
   "pageOfTotal": "Pagina {current} nant'à {total}",
   "siteGenerated": "Situ generatu: {date}",
-  "licenseGraphic": "Graficu di {license}"
+  "licenseGraphic": "Graficu di {license}",
+  "addBanner": "Aghjunghje un banner",
+  "addBannerHint": "Cliccate duie volte, o lasciate cascà una maghjina quì"
 }

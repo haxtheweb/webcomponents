@@ -7,5 +7,8 @@
   "toggleDarkMode": "Tungi rejimni almashtirish",
   "pageNavigation": "Sahifa navigatsiyasi",
   "menu": "Menyu",
-  "close": "Yopish"
+  "close": "Yopish",
+  "footerNavigation": "Pastki navigatsiya",
+  "primaryNavigation": "Asosiy navigatsiya",
+  "returnToTop": "Yuqoriga qaytish"
 }

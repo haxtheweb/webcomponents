@@ -42,5 +42,6 @@
   "loadFailed": "Enweghị ike ibudata",
   "reviewed": "Enyochala ntụziaka ngosi",
   "awaitingReview": "Ntụziaka ngosi na-eche nyocha",
-  "stale": "Ntụziaka ngosi nwere ike ịbụ nke ochie"
+  "stale": "Ntụziaka ngosi nwere ike ịbụ nke ochie",
+  "topics": "Isiokwu ndị a na-atụle"
 }

@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "រុករកកិច្ចសន្យា API របស់គេហទំព័រនៅ {openapi}។",
   "learnMoreInTheHaxEcosystem": "ស្វែងយល់បន្ថែមនៅក្នុងប្រព័ន្ធអេកូ HAX៖",
   "dataFormatsGuide": "មគ្គុទ្ទេសក៍ទម្រង់ទិន្នន័យ",
-  "haxAiOverview": "ទិដ្ឋភាពទូទៅ HAX AI"
+  "haxAiOverview": "ទិដ្ឋភាពទូទៅ HAX AI",
+  "shortcutContextLabel": "បរិបទផ្លូវកាត់"
 }

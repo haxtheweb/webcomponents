@@ -2,7 +2,8 @@
   "reorderThisItem": "តម្រៀបធាតុនេះឡើងវិញ",
   "up": "ឡើងលើ",
   "down": "ចុះក្រោម",
-  "toggleExpand": "បិទ/បើកការពង្រីក",
+  "showItemFields": "បង្ហាញវាលទាំងអស់សម្រាប់ធាតុនេះ",
+  "hideItemFields": "លាក់វាលសម្រាប់ធាតុនេះ",
   "copyThisItem": "ចម្លងធាតុនេះ",
   "remove": "ដកចេញ"
 }

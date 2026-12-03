@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Poznaj kontrakt API witryny pod adresem {openapi}.",
   "learnMoreInTheHaxEcosystem": "Dowiedz się więcej w ekosystemie HAX:",
   "dataFormatsGuide": "Przewodnik po formatach danych",
-  "haxAiOverview": "Przegląd AI w HAX"
+  "haxAiOverview": "Przegląd AI w HAX",
+  "shortcutContextLabel": "Kontekst skrótu"
 }

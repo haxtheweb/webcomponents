@@ -1,4 +1,8 @@
 {
   "searchSiteContent": "Որոնել կայքի բովանդակությունը",
-  "typeToSearch": "Մուտքագրեք՝ որոնելու համար"
+  "typeToSearch": "Մուտքագրեք՝ որոնելու համար",
+  "skipToContent": "Անցնել բովանդակությանը",
+  "siteMenu": "Կայքի ընտրացանկ",
+  "pageNavigation": "Էջի նավարկում",
+  "backToTop": "Վերադառնալ վերև"
 }

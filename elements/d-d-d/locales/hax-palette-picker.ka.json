@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "ამჟამად აქტიური და არჩეული პალიტრა",
   "currentlyActivePalette": "ამჟამად აქტიური პალიტრა",
   "selectedPaletteToApply": "გამოსაყენებლად არჩეული პალიტრა",
-  "paletteNumber": "პალიტრა {number}"
+  "paletteNumber": "პალიტრა {number}",
+  "activePaletteLabel": "აქტიური პალიტრა",
+  "colorNumber": "ფერი {number}"
 }

@@ -2,7 +2,8 @@
   "reorderThisItem": "Zmeniť poradie tejto položky",
   "up": "Hore",
   "down": "Dole",
-  "toggleExpand": "Prepnúť rozbalenie",
+  "showItemFields": "Zobraziť všetky polia tejto položky",
+  "hideItemFields": "Skryť polia tejto položky",
   "copyThisItem": "Kopírovať túto položku",
   "remove": "Odstrániť"
 }

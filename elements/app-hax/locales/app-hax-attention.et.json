@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Vajab sinu tähelepanu",
+  "needsAttentionLabel": "Vajab sinu tähelepanu: {summary}",
+  "pageCheck": "Lehe kontroll",
+  "notPublished": "Pole veel avaldatud",
+  "sitesToFix": "{count} saiti parandada",
+  "siteToFix": "1 sait parandada",
+  "sitesToReview": "{count} üle vaadata",
+  "sitesUnpublished": "{count} avaldamata muudatustega",
+  "allClear": "Kõik sinu saidid on korras",
+  "nothingYet": "Miski ei vaja sinu tähelepanu",
+  "pageCheckFix": "Lehe kontroll: {count} parandada",
+  "pageCheckReview": "Lehe kontroll: {count} üle vaadata",
+  "unpublishedChange": "1 avaldamata muudatus",
+  "unpublishedChanges": "{count} avaldamata muudatust"
+}

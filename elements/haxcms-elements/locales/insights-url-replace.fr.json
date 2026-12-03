@@ -1,0 +1,17 @@
+{
+  "heading": "Remplacer des URL",
+  "hint": "Modifier le début des liens et des sources de médias correspondants",
+  "find": "L'URL commence par",
+  "findHelp": "Par exemple https://media.example.edu/",
+  "replace": "Remplacer par",
+  "replaceHelp": "Laissez vide pour que les URL commencent par le reste",
+  "preview": "Trouver les URL",
+  "matches": "{n} URL sur {pages} pages commencent par {find}.",
+  "matchesOne": "1 URL sur 1 page commence par {find}.",
+  "matchesOnePage": "{n} URL sur 1 page commencent par {find}.",
+  "none": "Aucune URL modifiable par le site ne commence par {find}.",
+  "value": "Ancienne et nouvelle URL",
+  "save": "Remplacer les URL",
+  "caption": "URL à remplacer",
+  "checkFirst": "Les nouvelles URL ne sont pas vérifiées avant l'enregistrement ; lancez la vérification des liens externes après l'enregistrement pour confirmer qu'elles répondent."
+}

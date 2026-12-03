@@ -1,4 +1,8 @@
 {
   "searchSiteContent": "Kërko në përmbajtjen e faqes",
-  "typeToSearch": "Shkruani për të kërkuar"
+  "typeToSearch": "Shkruani për të kërkuar",
+  "skipToContent": "Kalo te përmbajtja",
+  "siteMenu": "Menyja e sajtit",
+  "pageNavigation": "Navigimi i faqes",
+  "backToTop": "Kthehu në krye"
 }

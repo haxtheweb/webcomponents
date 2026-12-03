@@ -1,0 +1,20 @@
+{
+  "scope": "Cakupan",
+  "wholeSite": "Seluruh situs",
+  "thisPageAndBelow": "Halaman ini dan di bawahnya",
+  "rescan": "Pindai ulang",
+  "exportCsv": "Ekspor CSV",
+  "density": "Kerapatan baris",
+  "densityCompact": "Ringkas",
+  "densityDefault": "Nyaman",
+  "densityRoomy": "Lega",
+  "scanning": "Memindai {done} dari {total}…",
+  "loadingRules": "Memuat aturan…",
+  "scanned": "{pages} halaman dipindai di browser Anda {when} · hasil tidak disimpan",
+  "scannedOne": "1 halaman dipindai di browser Anda {when} · hasil tidak disimpan",
+  "justNow": "baru saja",
+  "minutesAgo": "{n} menit yang lalu",
+  "scanFailed": "Pemindaian tidak selesai.",
+  "tryAgain": "Coba lagi",
+  "noScreen": "Layar ini belum tersedia."
+}

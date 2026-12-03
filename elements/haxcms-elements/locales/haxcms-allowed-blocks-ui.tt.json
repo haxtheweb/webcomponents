@@ -14,5 +14,13 @@
   "selectAllButton": "Барысын да сайлау",
   "deselectAllButton": "Барысыннан да сайлауны алу",
   "selectedOfAvailable": "{selected} сайланды / {total} бар",
-  "savingBlocksFailed": "Блокларны саклау барып чыкмады: {error}"
+  "savingBlocksFailed": "Блокларны саклау барып чыкмады: {error}",
+  "blockOff": "{title} сүндерелгән",
+  "blockOn": "{title} кабызылган",
+  "blocksChanged": "{count} блок",
+  "changed": "үзгәргән",
+  "closePreview": "Алдан карауны ябу",
+  "groupActions": "{category} блоклары",
+  "groupCount": "{total} арасыннан {selected} кабызылган",
+  "previewOf": "{title} алдан карау"
 }

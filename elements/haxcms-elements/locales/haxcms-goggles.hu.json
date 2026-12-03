@@ -7,7 +7,7 @@
   "lensFlagSay": "Jelölés lencse. Válassza ki a részt, amelyet jelenteni szeretne, vagy amelyről kívánsága van.",
   "lensesOffSay": "Lencsék kikapcsolva. A rendszer a szokásos módon működik; a keretek mutatják, hogy a szemüveg még fent van.",
   "followingSay": "{name} követése: minden, amit készített, körvonalazva van. Kattintson bármelyik részre, hogy lássa, ki más készítette még.",
-  "putOnSay": "Azt látja, amit a Future Traveler lát. Mutasson bármire, hogy lássa, hogyan készült.",
+  "putOnSay": "Azt látja, amit a Future Traveler. {lens}",
   "takeOffSay": "Szemüveg levéve.",
   "holdingSay": "Rögzítve ezen: {tag}. Az elengedéshez nyomja meg az Escape billentyűt.",
   "seeItAlone": "Megtekintés önmagában",

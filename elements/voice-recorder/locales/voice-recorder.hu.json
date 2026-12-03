@@ -1,0 +1,12 @@
+{
+  "starting": "A mikrofon indítása",
+  "record": "Felvétel",
+  "stop": "Leállítás",
+  "recordAgain": "Új felvétel",
+  "preview": "Előnézet",
+  "pausePreview": "Szünet",
+  "save": "Mentés",
+  "recordingTime": "Felvétel ideje",
+  "recordingStarted": "A felvétel elindult",
+  "recordingStopped": "A felvétel leállt"
+}

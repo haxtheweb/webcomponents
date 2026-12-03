@@ -23,6 +23,7 @@
   "x": "X",
   "demoLabel": "关于此演示",
   "demoTag": "演示",
+  "demoOptions": "演示选项",
   "demoNotice": "这里没有后端，因此您所做的任何更改都不会保存。",
   "demoNoticeShort": "不会保存任何内容。",
   "githubLink": "GitHub 上的 HAX",

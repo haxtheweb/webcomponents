@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Archwiliwch gontract API y wefan yn {openapi}.",
   "learnMoreInTheHaxEcosystem": "Dysgwch ragor yn ecosystem HAX:",
   "dataFormatsGuide": "Canllaw fformatau data",
-  "haxAiOverview": "Trosolwg AI HAX"
+  "haxAiOverview": "Trosolwg AI HAX",
+  "shortcutContextLabel": "Cyd-destun y llwybr byr"
 }

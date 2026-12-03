@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Sitinathe kutsegula zokonda za SEO.",
   "noSeoSettings": "Palibe zokonda za SEO zomwe zilipo.",
   "normalizeSlugs": "Konzani ma slug",
-  "save": "Sungani"
+  "save": "Sungani",
+  "changed": "zasinthidwa",
+  "hasChanges": "ili ndi zosintha",
+  "off": "Yazimitsidwa",
+  "on": "Yayatsidwa",
+  "seo": "SEO"
 }

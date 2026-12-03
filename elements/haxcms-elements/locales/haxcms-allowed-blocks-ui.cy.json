@@ -14,5 +14,13 @@
   "selectAllButton": "Dewis y Cyfan",
   "deselectAllButton": "Dad-ddewis y Cyfan",
   "selectedOfAvailable": "{selected} wedi'u dewis / {total} ar gael",
-  "savingBlocksFailed": "Methodd cadw'r blociau: {error}"
+  "savingBlocksFailed": "Methodd cadw'r blociau: {error}",
+  "blockOff": "{title} i ffwrdd",
+  "blockOn": "{title} ymlaen",
+  "blocksChanged": "{count} bloc",
+  "changed": "wedi newid",
+  "closePreview": "Cau'r rhagolwg",
+  "groupActions": "Blociau {category}",
+  "groupCount": "{selected} o {total} ymlaen",
+  "previewOf": "Rhagweld {title}"
 }

@@ -2,7 +2,8 @@
   "reorderThisItem": "Reordonează acest element",
   "up": "Sus",
   "down": "Jos",
-  "toggleExpand": "Comută extinderea",
+  "showItemFields": "Arată toate câmpurile pentru acest element",
+  "hideItemFields": "Ascunde câmpurile pentru acest element",
   "copyThisItem": "Copiază acest element",
   "remove": "Elimină"
 }

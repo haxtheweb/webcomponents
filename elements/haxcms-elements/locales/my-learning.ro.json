@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} pagini",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% finalizat",
-  "outlineComplete": "Finalizat"
+  "outlineComplete": "Finalizat",
+  "mapNothingTracked": "Nimic de pe această pagină nu este urmărit, așa că apare ca vizitată, nu finalizată.",
+  "mapOutlineKey": "Parte din",
+  "mapRelatedKey": "Pagini asociate",
+  "mapRelatedTo": "Asociată cu: {names}",
+  "mapShowRelated": "Arată paginile asociate",
+  "tableRelated": "Pagini asociate",
+  "zoom": "Zoom",
+  "zoomFit": "Încadrează întreaga hartă",
+  "zoomIn": "Mărește",
+  "zoomOut": "Micșorează"
 }

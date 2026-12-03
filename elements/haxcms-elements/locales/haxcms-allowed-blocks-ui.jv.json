@@ -14,5 +14,13 @@
   "selectAllButton": "Pilih Kabeh",
   "deselectAllButton": "Batalake Pilihan Kabeh",
   "selectedOfAvailable": "{selected} dipilih / {total} kasedhiya",
-  "savingBlocksFailed": "Gagal nyimpen blok: {error}"
+  "savingBlocksFailed": "Gagal nyimpen blok: {error}",
+  "blockOff": "{title} mati",
+  "blockOn": "{title} urip",
+  "blocksChanged": "{count} blok",
+  "changed": "diowahi",
+  "closePreview": "Tutup pratinjau",
+  "groupActions": "Blok {category}",
+  "groupCount": "{selected} saka {total} urip",
+  "previewOf": "Pratinjau {title}"
 }

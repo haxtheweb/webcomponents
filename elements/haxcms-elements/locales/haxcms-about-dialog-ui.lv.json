@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Izpētiet vietnes API līgumu: {openapi}.",
   "learnMoreInTheHaxEcosystem": "Uzziniet vairāk HAX ekosistēmā:",
   "dataFormatsGuide": "Datu formātu ceļvedis",
-  "haxAiOverview": "HAX AI pārskats"
+  "haxAiOverview": "HAX AI pārskats",
+  "shortcutContextLabel": "Īsinājumtaustiņu konteksts"
 }

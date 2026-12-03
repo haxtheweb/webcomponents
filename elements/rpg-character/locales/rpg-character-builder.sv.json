@@ -148,15 +148,5 @@
   "hair6": "Blågrönt",
   "hair7": "Indigo",
   "hair8": "Brunt",
-  "hair9": "Blont",
-  "look": "Utseende",
-  "style": "Stil",
-  "gear": "Utrustning",
-  "extras": "Extra",
-  "body": "Kropp",
-  "faceItem": "Glasögon",
-  "accessory": "Halsaccessoar",
-  "previous": "Föregående {name}",
-  "next": "Nästa {name}",
-  "variant": "{current} av {total}"
+  "hair9": "Blont"
 }

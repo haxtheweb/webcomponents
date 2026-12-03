@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Nije moguće preuzeti kostur sajta.",
   "saveTemplateNotConfigured": "Krajnja tačka za čuvanje šablona nije konfigurisana.",
   "savedToTemplates": "{siteName} sačuvan u šablone!",
-  "unableToSaveTemplate": "Nije moguće sačuvati sajt kao šablon."
+  "unableToSaveTemplate": "Nije moguće sačuvati sajt kao šablon.",
+  "siteStatus": "Status sajta",
+  "pageCheckFix": "Za popravku: {count}",
+  "pageCheckReview": "Za pregled: {count}",
+  "pageCheckClear": "Provjera stranice bez problema",
+  "unpublishedChanges": "Neobjavljeno: {count}",
+  "published": "Objavljeno",
+  "pageCheckNotRun": "Provjera stranice nije pokrenuta",
+  "runPageCheck": "Pokreni provjeru stranice",
+  "archived": "Arhivirano",
+  "restore": "Vrati",
+  "siteRestored": "{siteName} je vraćen",
+  "siteRestoreFailed": "Nije moguće vratiti {siteName}",
+  "siteDownloadFailed": "Nije moguće preuzeti {siteName}"
 }

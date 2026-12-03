@@ -2,7 +2,8 @@
   "reorderThisItem": "이 항목 순서 변경",
   "up": "위로",
   "down": "아래로",
-  "toggleExpand": "펼치기 전환",
+  "showItemFields": "이 항목의 모든 필드 표시",
+  "hideItemFields": "이 항목의 필드 숨기기",
   "copyThisItem": "이 항목 복사",
   "remove": "제거"
 }

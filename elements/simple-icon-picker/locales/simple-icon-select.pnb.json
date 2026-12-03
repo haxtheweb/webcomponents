@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "آئیکن چنو",
+  "searchIcons": "آئیکن لبھو",
+  "noIcon": "کوئی آئیکن نہیں",
+  "noIconsFoundFor": "\"{search}\" لئی کوئی آئیکن نہیں ملیا",
+  "noIconsAvailable": "کوئی آئیکن دستیاب نہیں",
+  "showingIcons": "{total} وچوں {shown} آئیکن"
+}

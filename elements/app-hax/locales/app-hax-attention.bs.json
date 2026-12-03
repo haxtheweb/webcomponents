@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Potrebna je vaša pažnja",
+  "needsAttentionLabel": "Potrebna je vaša pažnja: {summary}",
+  "pageCheck": "Provjera stranice",
+  "notPublished": "Još nije objavljeno",
+  "sitesToFix": "Sajtova za popravku: {count}",
+  "siteToFix": "1 sajt za popravku",
+  "sitesToReview": "Za pregled: {count}",
+  "sitesUnpublished": "S neobjavljenim izmjenama: {count}",
+  "allClear": "Svi vaši sajtovi su u redu",
+  "nothingYet": "Ništa ne zahtijeva vašu pažnju",
+  "pageCheckFix": "Provjera stranice: za popravku {count}",
+  "pageCheckReview": "Provjera stranice: za pregled {count}",
+  "unpublishedChange": "1 neobjavljena izmjena",
+  "unpublishedChanges": "Neobjavljenih izmjena: {count}"
+}

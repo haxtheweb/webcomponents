@@ -9,5 +9,6 @@
   "novice": "Mwanzilishi",
   "expert": "Mtaalamu",
   "toolbarPreviewAlt": "Onyesho la kukagua upau wa zana wa kuhariri wa {audience}",
-  "savingEditorSettingsFailed": "Kuhifadhi mipangilio ya kihariri kumeshindwa: {error}"
+  "savingEditorSettingsFailed": "Kuhifadhi mipangilio ya kihariri kumeshindwa: {error}",
+  "changed": "imebadilishwa"
 }

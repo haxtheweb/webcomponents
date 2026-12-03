@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Enweghị ike ibudata ọkpụkpụ saịtị.",
   "saveTemplateNotConfigured": "Ahazighị ebe njedebe nchekwa ndebiri.",
   "savedToTemplates": "Echekwala {siteName} na ndebiri!",
-  "unableToSaveTemplate": "Enweghị ike ichekwa saịtị dị ka ndebiri."
+  "unableToSaveTemplate": "Enweghị ike ichekwa saịtị dị ka ndebiri.",
+  "siteStatus": "Ọnọdụ saịtị",
+  "pageCheckFix": "{count} a ga-edozi",
+  "pageCheckReview": "{count} a ga-enyocha",
+  "pageCheckClear": "Nlele ibe dị mma",
+  "unpublishedChanges": "{count} e bipụtabeghị",
+  "published": "E bipụtala",
+  "pageCheckNotRun": "E mebeghị nlele ibe",
+  "runPageCheck": "Mee nlele ibe",
+  "archived": "Edobere n'ebe nchekwa",
+  "restore": "Weghachi",
+  "siteRestored": "E weghachila {siteName}",
+  "siteRestoreFailed": "Enweghị ike iweghachi {siteName}",
+  "siteDownloadFailed": "Enweghị ike ibudata {siteName}"
 }

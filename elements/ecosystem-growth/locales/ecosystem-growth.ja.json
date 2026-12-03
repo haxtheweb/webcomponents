@@ -22,6 +22,7 @@
   "didWhat": "コミット: {commits}。作成した課題: {opened}。クローズした課題: {closed}。",
   "peopleCount": "{n} 人 · {date} にアクティブ {active} 人",
   "profile": "GitHub の {name}",
+  "story": "{name} のストーリーとつながり",
   "agentsText": "{date} 以降、AI エージェントが HAX のリポジトリでそれを動かす人たちと共に書いたコミット。ここでは人としてではなく、まとめて数えています。",
   "noPeople": "このソースにはコントリビューターのデータがありません。",
   "play": "再生",

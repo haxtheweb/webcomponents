@@ -7,5 +7,6 @@
   "nextSites": "နောက် ဆိုက်များ",
   "viewNextSites": "ကာရိုဆယ်တွင် နောက် ဆိုက်များကို ကြည့်ရန်",
   "noResults": "ရလဒ် မရှိပါ",
-  "noResultsCreateNewSite": "ရလဒ် မရှိပါ၊ ဆိုက်အသစ် ဖန်တီးပါ!"
+  "noResultsCreateNewSite": "ရလဒ် မရှိပါ၊ ဆိုက်အသစ် ဖန်တီးပါ!",
+  "noArchivedSites": "သိမ်းဆည်းထားသော ဆိုက် မရှိပါ"
 }

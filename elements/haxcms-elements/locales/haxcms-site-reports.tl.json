@@ -1,0 +1,20 @@
+{
+  "scope": "Saklaw",
+  "wholeSite": "Buong site",
+  "thisPageAndBelow": "Ang pahinang ito at ang nasa ilalim",
+  "rescan": "I-scan muli",
+  "exportCsv": "I-export ang CSV",
+  "density": "Densidad ng hilera",
+  "densityCompact": "Siksik",
+  "densityDefault": "Komportable",
+  "densityRoomy": "Maluwag",
+  "scanning": "Sina-scan ang {done} sa {total}…",
+  "loadingRules": "Nilo-load ang mga panuntunan…",
+  "scanned": "Na-scan ang {pages} pahina sa iyong browser {when} · hindi sine-save ang mga resulta",
+  "scannedOne": "Na-scan ang 1 pahina sa iyong browser {when} · hindi sine-save ang mga resulta",
+  "justNow": "ngayon lang",
+  "minutesAgo": "{n} min ang nakalipas",
+  "scanFailed": "Hindi natapos ang scan.",
+  "tryAgain": "Subukang muli",
+  "noScreen": "Hindi pa available ang screen na ito."
+}

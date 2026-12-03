@@ -1,4 +1,8 @@
 {
   "searchSiteContent": "Hledat obsah webu",
-  "typeToSearch": "Pište pro hledání"
+  "typeToSearch": "Pište pro hledání",
+  "skipToContent": "Přeskočit na obsah",
+  "siteMenu": "Nabídka webu",
+  "pageNavigation": "Navigace stránkou",
+  "backToTop": "Zpět nahoru"
 }

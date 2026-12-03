@@ -14,5 +14,13 @@
   "selectAllButton": "എല്ലാം തിരഞ്ഞെടുക്കുക",
   "deselectAllButton": "എല്ലാം തിരഞ്ഞെടുപ്പ് മാറ്റുക",
   "selectedOfAvailable": "{selected} തിരഞ്ഞെടുത്തു / {total} ലഭ്യം",
-  "savingBlocksFailed": "ബ്ലോക്കുകൾ സേവ് ചെയ്യുന്നത് പരാജയപ്പെട്ടു: {error}"
+  "savingBlocksFailed": "ബ്ലോക്കുകൾ സേവ് ചെയ്യുന്നത് പരാജയപ്പെട്ടു: {error}",
+  "blockOff": "{title} ഓഫ്",
+  "blockOn": "{title} ഓൺ",
+  "blocksChanged": "{count} ബ്ലോക്കുകൾ",
+  "changed": "മാറ്റി",
+  "closePreview": "പ്രിവ്യൂ അടയ്ക്കുക",
+  "groupActions": "{category} ബ്ലോക്കുകൾ",
+  "groupCount": "{total}-ൽ {selected} ഓൺ",
+  "previewOf": "{title} പ്രിവ്യൂ ചെയ്യുക"
 }

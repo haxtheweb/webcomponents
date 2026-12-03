@@ -32,5 +32,8 @@
   "answered": "נענה",
   "done": "הושלם",
   "percentComplete": "{percent}% הושלמו",
-  "complete": "הושלם"
+  "complete": "הושלם",
+  "editorTools": "כלי עורך",
+  "showTracked": "הצגת מה נמדד",
+  "showTrackedDetail": "מסמן כל בלוק בדף: מה נספר להתקדמות, מה שולח נתונים ומה אף אחד לא הצהיר עליו. רק מי שיכול לערוך את האתר הזה רואה את זה."
 }

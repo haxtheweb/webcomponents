@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "সাইট স্কেলেটন ডাউনলোড করা যায়নি।",
   "saveTemplateNotConfigured": "টেমপ্লেট সেভের এন্ডপয়েন্ট কনফিগার করা নেই।",
   "savedToTemplates": "{siteName} টেমপ্লেটে সেভ হয়েছে!",
-  "unableToSaveTemplate": "সাইটটি টেমপ্লেট হিসেবে সেভ করা যায়নি।"
+  "unableToSaveTemplate": "সাইটটি টেমপ্লেট হিসেবে সেভ করা যায়নি।",
+  "siteStatus": "সাইটের অবস্থা",
+  "pageCheckFix": "ঠিক করতে হবে {count}টি",
+  "pageCheckReview": "পর্যালোচনা করতে হবে {count}টি",
+  "pageCheckClear": "পৃষ্ঠা পরীক্ষায় কোনো সমস্যা নেই",
+  "unpublishedChanges": "{count}টি অপ্রকাশিত",
+  "published": "প্রকাশিত",
+  "pageCheckNotRun": "পৃষ্ঠা পরীক্ষা চালানো হয়নি",
+  "runPageCheck": "পৃষ্ঠা পরীক্ষা চালান",
+  "archived": "আর্কাইভ করা",
+  "restore": "পুনরুদ্ধার করুন",
+  "siteRestored": "{siteName} পুনরুদ্ধার করা হয়েছে",
+  "siteRestoreFailed": "{siteName} পুনরুদ্ধার করা যায়নি",
+  "siteDownloadFailed": "{siteName} ডাউনলোড করা যায়নি"
 }

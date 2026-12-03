@@ -7,5 +7,6 @@
   "nextSites": "Næstu vefir",
   "viewNextSites": "Skoða næstu vefi í hringekjunni",
   "noResults": "Engar niðurstöður",
-  "noResultsCreateNewSite": "Engar niðurstöður, búðu til nýjan vef!"
+  "noResultsCreateNewSite": "Engar niðurstöður, búðu til nýjan vef!",
+  "noArchivedSites": "Engir vefir í safni"
 }

@@ -9,5 +9,6 @@
   "novice": "Boshlovchi",
   "expert": "Tajribali",
   "toolbarPreviewAlt": "{audience} uchun tahrirlash asboblar paneli koʻrinishi",
-  "savingEditorSettingsFailed": "Muharrir sozlamalarini saqlab boʻlmadi: {error}"
+  "savingEditorSettingsFailed": "Muharrir sozlamalarini saqlab boʻlmadi: {error}",
+  "changed": "oʻzgartirildi"
 }

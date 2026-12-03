@@ -14,5 +14,13 @@
   "selectAllButton": "Alles selektearje",
   "deselectAllButton": "Alles deselektearje",
   "selectedOfAvailable": "{selected} selektearre / {total} beskikber",
-  "savingBlocksFailed": "Bewarjen fan blokken mislearre: {error}"
+  "savingBlocksFailed": "Bewarjen fan blokken mislearre: {error}",
+  "blockOff": "{title} út",
+  "blockOn": "{title} oan",
+  "blocksChanged": "{count} blokken",
+  "changed": "feroare",
+  "closePreview": "Foarbyld slute",
+  "groupActions": "{category}-blokken",
+  "groupCount": "{selected} fan {total} oan",
+  "previewOf": "Foarbyld fan {title}"
 }

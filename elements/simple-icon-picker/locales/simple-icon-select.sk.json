@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Vyberte ikonu",
+  "searchIcons": "Hľadať ikony",
+  "noIcon": "Bez ikony",
+  "noIconsFoundFor": "Pre „{search}“ sa nenašli žiadne ikony",
+  "noIconsAvailable": "Nie sú k dispozícii žiadne ikony",
+  "showingIcons": "{shown} z {total} ikon"
+}

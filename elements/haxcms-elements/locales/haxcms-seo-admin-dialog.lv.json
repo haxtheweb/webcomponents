@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Nevar ielādēt SEO iestatījumus.",
   "noSeoSettings": "Nav pieejamu SEO iestatījumu.",
   "normalizeSlugs": "Normalizēt slug",
-  "save": "Saglabāt"
+  "save": "Saglabāt",
+  "changed": "mainīts",
+  "hasChanges": "ir izmaiņas",
+  "off": "Izslēgts",
+  "on": "Ieslēgts",
+  "seo": "SEO"
 }

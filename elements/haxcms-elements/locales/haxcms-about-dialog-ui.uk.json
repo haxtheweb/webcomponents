@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Ознайомтеся з контрактом API сайту за адресою {openapi}.",
   "learnMoreInTheHaxEcosystem": "Дізнайтеся більше в екосистемі HAX:",
   "dataFormatsGuide": "Посібник із форматів даних",
-  "haxAiOverview": "Огляд HAX AI"
+  "haxAiOverview": "Огляд HAX AI",
+  "shortcutContextLabel": "Контекст сполучення клавіш"
 }

@@ -1,0 +1,17 @@
+{
+  "heading": "Asenda URL-id",
+  "hint": "Muuda vastavate linkide ja meediumiallikate algust",
+  "find": "URL algab",
+  "findHelp": "Näiteks https://media.example.edu/",
+  "replace": "Asenda väärtusega",
+  "replaceHelp": "Jäta tühjaks, et URL-id algaksid ülejäänud osaga",
+  "preview": "Leia URL-id",
+  "matches": "{n} URL-i {pages} lehel algavad väärtusega {find}.",
+  "matchesOne": "1 URL 1 lehel algab väärtusega {find}.",
+  "matchesOnePage": "{n} URL-i 1 lehel algavad väärtusega {find}.",
+  "none": "Ükski URL, mida sait saab muuta, ei alga väärtusega {find}.",
+  "value": "Vana ja uus URL",
+  "save": "Asenda URL-id",
+  "caption": "Asendatavad URL-id",
+  "checkFirst": "Uusi URL-e enne salvestamist ei kontrollita; käivita pärast salvestamist välislinkide kontroll, et veenduda nende vastamises."
+}

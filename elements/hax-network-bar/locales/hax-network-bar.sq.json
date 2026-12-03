@@ -23,6 +23,7 @@
   "x": "X",
   "demoLabel": "Rreth këtij demonstrimi",
   "demoTag": "Demo",
+  "demoOptions": "Opsionet e demonstrimit",
   "demoNotice": "Këtu nuk ka backend, ndaj asgjë që ndryshon nuk ruhet.",
   "demoNoticeShort": "Asgjë nuk ruhet.",
   "githubLink": "HAX në GitHub",

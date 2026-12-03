@@ -9,5 +9,6 @@
   "novice": "Tauhou",
   "expert": "Tohunga",
   "toolbarPreviewAlt": "Arokite paeutauta whakatika {audience}",
-  "savingEditorSettingsFailed": "I rahua te tiaki tautuhinga ētita: {error}"
+  "savingEditorSettingsFailed": "I rahua te tiaki tautuhinga ētita: {error}",
+  "changed": "kua panonitia"
 }

@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Solicită browsere actualizate automat înainte de încărcarea experienței site-ului.",
   "unableToLoadSiteDetails": "Nu se pot încărca detaliile site-ului.",
   "noSiteDetails": "Nu există detalii ale site-ului disponibile.",
-  "save": "Salvează"
+  "save": "Salvează",
+  "changed": "modificat",
+  "off": "Dezactivat",
+  "on": "Activat",
+  "titleRequired": "Introdu un titlu pentru site."
 }

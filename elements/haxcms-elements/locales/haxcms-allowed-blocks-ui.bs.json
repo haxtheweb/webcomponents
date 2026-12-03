@@ -14,5 +14,13 @@
   "selectAllButton": "Odaberi sve",
   "deselectAllButton": "Poništi odabir svih",
   "selectedOfAvailable": "Odabrano: {selected} / dostupno: {total}",
-  "savingBlocksFailed": "Čuvanje blokova nije uspjelo: {error}"
+  "savingBlocksFailed": "Čuvanje blokova nije uspjelo: {error}",
+  "blockOff": "{title} isključen",
+  "blockOn": "{title} uključen",
+  "blocksChanged": "Blokova: {count}",
+  "changed": "izmijenjeno",
+  "closePreview": "Zatvori pregled",
+  "groupActions": "Blokovi: {category}",
+  "groupCount": "Uključeno {selected} od {total}",
+  "previewOf": "Pregledaj {title}"
 }

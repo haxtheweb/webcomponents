@@ -7,5 +7,8 @@
   "toggleDarkMode": "డార్క్ మోడ్‌ను టోగుల్ చేయి",
   "pageNavigation": "పేజీ నావిగేషన్",
   "menu": "మెనూ",
-  "close": "మూసివేయి"
+  "close": "మూసివేయి",
+  "footerNavigation": "ఫుటర్ నావిగేషన్",
+  "primaryNavigation": "ప్రాథమిక నావిగేషన్",
+  "returnToTop": "పైకి తిరిగి వెళ్ళు"
 }

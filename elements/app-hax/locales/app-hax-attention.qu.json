@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Qhawanaykim tiyan",
+  "needsAttentionLabel": "Qhawanaykim tiyan: {summary}",
+  "pageCheck": "Panqa qhawariy",
+  "notPublished": "Manaraq rikuchisqachu",
+  "sitesToFix": "{count} kitikuna allichanapaq",
+  "siteToFix": "1 kiti allichanapaq",
+  "sitesToReview": "{count} qhawapanapaq",
+  "sitesUnpublished": "{count} mana rikuchisqa tikraykunawan",
+  "allClear": "Llapan kitikunayki allinmi",
+  "nothingYet": "Manam imapas qhawanaykita munanchu",
+  "pageCheckFix": "Panqa qhawariy: {count} allichanapaq",
+  "pageCheckReview": "Panqa qhawariy: {count} qhawapanapaq",
+  "unpublishedChange": "1 mana rikuchisqa tikray",
+  "unpublishedChanges": "{count} mana rikuchisqa tikraykuna"
+}

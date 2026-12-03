@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Skeleti i sajtit nuk mund të shkarkohet.",
   "saveTemplateNotConfigured": "Pika fundore e ruajtjes së shabllonit nuk është konfiguruar.",
   "savedToTemplates": "{siteName} u ruajt te shabllonet!",
-  "unableToSaveTemplate": "Sajti nuk mund të ruhet si shabllon."
+  "unableToSaveTemplate": "Sajti nuk mund të ruhet si shabllon.",
+  "siteStatus": "Gjendja e sajtit",
+  "pageCheckFix": "{count} për t'u rregulluar",
+  "pageCheckReview": "{count} për t'u shqyrtuar",
+  "pageCheckClear": "Kontrolli i faqes në rregull",
+  "unpublishedChanges": "{count} të papublikuara",
+  "published": "I publikuar",
+  "pageCheckNotRun": "Kontrolli i faqes nuk është kryer",
+  "runPageCheck": "Kryej kontrollin e faqes",
+  "archived": "I arkivuar",
+  "restore": "Rikthe",
+  "siteRestored": "{siteName} u rikthye",
+  "siteRestoreFailed": "{siteName} nuk mund të rikthehej",
+  "siteDownloadFailed": "{siteName} nuk mund të shkarkohej"
 }

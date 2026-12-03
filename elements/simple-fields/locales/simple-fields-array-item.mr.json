@@ -2,7 +2,8 @@
   "reorderThisItem": "हा आयटम पुनर्क्रमित करा",
   "up": "वर",
   "down": "खाली",
-  "toggleExpand": "विस्तार टॉगल करा",
+  "showItemFields": "या घटकासाठी सर्व फील्ड दाखवा",
+  "hideItemFields": "या घटकासाठी फील्ड लपवा",
   "copyThisItem": "हा आयटम कॉपी करा",
   "remove": "काढा"
 }

@@ -32,5 +32,8 @@
   "answered": "Wis dijawab",
   "done": "Rampung",
   "percentComplete": "{percent}% rampung",
-  "complete": "Rampung"
+  "complete": "Rampung",
+  "editorTools": "Piranti editor",
+  "showTracked": "Tuduhaké apa sing dilacak",
+  "showTrackedDetail": "Nandhani saben blok ing kaca: apa sing diétung kanggo kemajuan, apa sing ngirim data lan apa sing durung diumumaké sapa waé. Mung wong sing bisa ngowahi situs iki sing bisa ndeleng."
 }

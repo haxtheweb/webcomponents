@@ -1,4 +1,8 @@
 {
   "searchSiteContent": "Webhely tartalmának keresése",
-  "typeToSearch": "Gépeljen a kereséshez"
+  "typeToSearch": "Gépeljen a kereséshez",
+  "skipToContent": "Ugrás a tartalomhoz",
+  "siteMenu": "Webhely menü",
+  "pageNavigation": "Oldalnavigáció",
+  "backToTop": "Vissza a tetejére"
 }

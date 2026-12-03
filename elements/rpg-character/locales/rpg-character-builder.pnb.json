@@ -148,15 +148,5 @@
   "hair6": "فیروزی",
   "hair7": "نیل",
   "hair8": "بھورے",
-  "hair9": "سنہری",
-  "look": "شکل",
-  "style": "انداز",
-  "gear": "سامان",
-  "extras": "اضافی",
-  "body": "جسم",
-  "faceItem": "عینک",
-  "accessory": "گل دی سجاوٹ",
-  "previous": "پچھلا {name}",
-  "next": "اگلا {name}",
-  "variant": "{total} وچوں {current}"
+  "hair9": "سنہری"
 }

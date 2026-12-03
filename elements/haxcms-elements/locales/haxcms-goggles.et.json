@@ -7,7 +7,7 @@
   "lensFlagSay": "Märgistuslääts. Vali tükk, millest tahad teatada või mille kohta soovi avaldada.",
   "lensesOffSay": "Läätsed välja lülitatud. Süsteem töötab tavapäraselt; raamid näitavad, et prillid on endiselt ees.",
   "followingSay": "Jälgid kasutajat {name}: kõik, mida ta tegi, on esile tõstetud. Klõpsa mis tahes tükil, et näha, kes veel selle tegi.",
-  "putOnSay": "Näed seda, mida näeb Future Traveler. Osuta millelegi, et näha, kuidas see on tehtud.",
+  "putOnSay": "Sa näed seda, mida Future Traveler näeb. {lens}",
   "takeOffSay": "Prillid eest võetud.",
   "holdingSay": "Hoitakse paigal elemendil {tag}. Vabastamiseks vajuta Esc.",
   "seeItAlone": "Vaata seda eraldi",

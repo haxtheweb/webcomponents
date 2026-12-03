@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Cilësimet SEO nuk mund të ngarkohen.",
   "noSeoSettings": "Nuk ka cilësime SEO të disponueshme.",
   "normalizeSlugs": "Normalizo slug-et",
-  "save": "Ruaj"
+  "save": "Ruaj",
+  "changed": "ndryshuar",
+  "hasChanges": "ka ndryshime",
+  "off": "Joaktiv",
+  "on": "Aktiv",
+  "seo": "SEO"
 }

@@ -14,5 +14,13 @@
   "selectAllButton": "Khetha Konke",
   "deselectAllButton": "Ungakhethi Lutho",
   "selectedOfAvailable": "{selected} kukhethiwe / {total} kuyatholakala",
-  "savingBlocksFailed": "Ukugcina amabhulokhi kwehlulekile: {error}"
+  "savingBlocksFailed": "Ukugcina amabhulokhi kwehlulekile: {error}",
+  "blockOff": "{title} kuvaliwe",
+  "blockOn": "{title} kuvuliwe",
+  "blocksChanged": "Amabhulokhi angu-{count}",
+  "changed": "kushintshiwe",
+  "closePreview": "Vala ukubuka kuqala",
+  "groupActions": "Amabhulokhi e-{category}",
+  "groupCount": "Angu-{selected} kwangu-{total} avuliwe",
+  "previewOf": "Buka kuqala i-{title}"
 }

@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "Häzirki işjeň we saýlanan palitra",
   "currentlyActivePalette": "Häzirki işjeň palitra",
   "selectedPaletteToApply": "Ulanmak üçin saýlanan palitra",
-  "paletteNumber": "Palitra {number}"
+  "paletteNumber": "Palitra {number}",
+  "activePaletteLabel": "Işjeň palitra",
+  "colorNumber": "Reňk {number}"
 }

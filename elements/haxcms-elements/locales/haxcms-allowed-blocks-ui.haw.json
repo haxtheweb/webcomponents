@@ -14,5 +14,13 @@
   "selectAllButton": "Koho i nā mea a pau",
   "deselectAllButton": "Wehe i ke koho ʻana i nā mea a pau",
   "selectedOfAvailable": "{selected} i koho ʻia / {total} i loaʻa",
-  "savingBlocksFailed": "Ua hāʻule ka mālama ʻana i nā poloka: {error}"
+  "savingBlocksFailed": "Ua hāʻule ka mālama ʻana i nā poloka: {error}",
+  "blockOff": "{title} pio",
+  "blockOn": "{title} ā",
+  "blocksChanged": "{count} poloka",
+  "changed": "loli",
+  "closePreview": "Pani i ka nānā mua",
+  "groupActions": "Nā poloka {category}",
+  "groupCount": "{selected} o {total} ā",
+  "previewOf": "Nānā mua iā {title}"
 }

@@ -43,5 +43,7 @@
   "appearanceNote": "Atur tema, palet, branding, lan wilayah tata letak kanggo situsmu.",
   "noAppearanceSettings": "Ora ana setelan tampilan sing kasedhiya.",
   "themePreview": "Pratinjau Tema",
-  "save": "Simpen"
+  "save": "Simpen",
+  "accentNone": "Ora ana",
+  "changed": "diowahi"
 }

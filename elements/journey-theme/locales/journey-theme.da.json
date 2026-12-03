@@ -7,5 +7,7 @@
   "siteSections": "Webstedssektioner",
   "pageOfTotal": "Side {current} af {total}",
   "siteGenerated": "Websted genereret: {date}",
-  "licenseGraphic": "Grafik for {license}"
+  "licenseGraphic": "Grafik for {license}",
+  "addBanner": "Tilføj et banner",
+  "addBannerHint": "Dobbeltklik, eller slip et billede her"
 }

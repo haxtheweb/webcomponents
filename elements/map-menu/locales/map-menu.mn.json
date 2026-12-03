@@ -1,8 +1,3 @@
 {
-  "pageIsUnpublished": "Хуудас нийтлэгдээгүй",
-  "progressDone": "Дууссан",
-  "progressInProgress": "Явагдаж байна",
-  "progressVisited": "Зочилсон",
-  "progressPercentComplete": "{percent}% гүйцэтгэсэн",
-  "progressComplete": "Дууссан"
+  "pageIsUnpublished": "Хуудас нийтлэгдээгүй"
 }

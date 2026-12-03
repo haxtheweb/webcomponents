@@ -7,5 +7,7 @@
   "siteSections": "Sekcie webu",
   "pageOfTotal": "Stránka {current} z {total}",
   "siteGenerated": "Web vygenerovaný: {date}",
-  "licenseGraphic": "Grafika {license}"
+  "licenseGraphic": "Grafika {license}",
+  "addBanner": "Pridať banner",
+  "addBannerHint": "Dvakrát kliknite alebo sem pretiahnite obrázok"
 }

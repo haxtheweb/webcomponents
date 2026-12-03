@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "اختر أيقونة",
+  "searchIcons": "البحث في الأيقونات",
+  "noIcon": "بلا أيقونة",
+  "noIconsFoundFor": "لم يُعثر على أيقونات لـ \"{search}\"",
+  "noIconsAvailable": "لا توجد أيقونات متاحة",
+  "showingIcons": "{shown} من {total} أيقونات"
+}

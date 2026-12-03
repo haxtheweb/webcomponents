@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Imeshindwa kupakia mipangilio ya SEO.",
   "noSeoSettings": "Hakuna mipangilio ya SEO inayopatikana.",
   "normalizeSlugs": "Sawazisha slug",
-  "save": "Hifadhi"
+  "save": "Hifadhi",
+  "changed": "imebadilishwa",
+  "hasChanges": "ina mabadiliko",
+  "off": "Imezimwa",
+  "on": "Imewashwa",
+  "seo": "SEO"
 }

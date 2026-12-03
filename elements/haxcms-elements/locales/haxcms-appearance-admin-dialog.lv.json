@@ -43,5 +43,7 @@
   "appearanceNote": "Konfigurējiet vietnes motīvu, paleti, zīmolu un izkārtojuma reģionus.",
   "noAppearanceSettings": "Nav pieejamu izskata iestatījumu.",
   "themePreview": "Motīva priekšskatījums",
-  "save": "Saglabāt"
+  "save": "Saglabāt",
+  "accentNone": "Nav",
+  "changed": "mainīts"
 }

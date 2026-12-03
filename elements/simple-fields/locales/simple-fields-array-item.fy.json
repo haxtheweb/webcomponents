@@ -2,7 +2,8 @@
   "reorderThisItem": "Dit item opnij oarderje",
   "up": "Omheech",
   "down": "Omleech",
-  "toggleExpand": "Utklappe skeakelje",
+  "showItemFields": "Alle fjilden foar dit item sjen litte",
+  "hideItemFields": "Fjilden foar dit item ferbergje",
   "copyThisItem": "Dit item kopiearje",
   "remove": "Fuortsmite"
 }

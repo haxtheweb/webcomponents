@@ -1,8 +1,3 @@
 {
-  "pageIsUnpublished": "Сторінку не опубліковано",
-  "progressDone": "Виконано",
-  "progressInProgress": "У процесі",
-  "progressVisited": "Відвідано",
-  "progressPercentComplete": "Завершено {percent}%",
-  "progressComplete": "Завершено"
+  "pageIsUnpublished": "Сторінку не опубліковано"
 }

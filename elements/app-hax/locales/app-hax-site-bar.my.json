@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "ဆိုက် အရိုးစုပုံစံကို ဒေါင်းလုဒ်လုပ်၍ မရပါ။",
   "saveTemplateNotConfigured": "ပုံစံပလိတ် သိမ်းရန် endpoint ကို ပြင်ဆင်မထားပါ။",
   "savedToTemplates": "{siteName} ကို ပုံစံပလိတ်များတွင် သိမ်းပြီးပါပြီ!",
-  "unableToSaveTemplate": "ဆိုက်ကို ပုံစံပလိတ်အဖြစ် သိမ်း၍ မရပါ။"
+  "unableToSaveTemplate": "ဆိုက်ကို ပုံစံပလိတ်အဖြစ် သိမ်း၍ မရပါ။",
+  "siteStatus": "ဆိုက် အခြေအနေ",
+  "pageCheckFix": "ပြင်ရန် {count} ခု",
+  "pageCheckReview": "ပြန်လည်သုံးသပ်ရန် {count} ခု",
+  "pageCheckClear": "စာမျက်နှာ စစ်ဆေးချက် ပြဿနာမရှိ",
+  "unpublishedChanges": "မထုတ်ဝေရသေး {count} ခု",
+  "published": "ထုတ်ဝေပြီး",
+  "pageCheckNotRun": "စာမျက်နှာ စစ်ဆေးချက် မလုပ်ရသေးပါ",
+  "runPageCheck": "စာမျက်နှာ စစ်ဆေးချက် လုပ်ပါ",
+  "archived": "သိမ်းဆည်းထားသည်",
+  "restore": "ပြန်ယူပါ",
+  "siteRestored": "{siteName} ကို ပြန်ယူပြီးပါပြီ",
+  "siteRestoreFailed": "{siteName} ကို ပြန်ယူ၍ မရပါ",
+  "siteDownloadFailed": "{siteName} ကို ဒေါင်းလုဒ်လုပ်၍ မရပါ"
 }

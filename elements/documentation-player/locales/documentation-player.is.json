@@ -42,5 +42,6 @@
   "loadFailed": "Ekki tókst að hlaða",
   "reviewed": "Leiðsögn yfirfarin",
   "awaitingReview": "Leiðsögn bíður yfirferðar",
-  "stale": "Leiðsögnin gæti verið úrelt"
+  "stale": "Leiðsögnin gæti verið úrelt",
+  "topics": "Efnisatriði"
 }

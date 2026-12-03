@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Ba a iya sauke kwarangwal na gidan yanar gizo ba.",
   "saveTemplateNotConfigured": "Ba a saita wurin adana samfuri ba.",
   "savedToTemplates": "An adana {siteName} a samfura!",
-  "unableToSaveTemplate": "Ba a iya adana gidan yanar gizo a matsayin samfuri ba."
+  "unableToSaveTemplate": "Ba a iya adana gidan yanar gizo a matsayin samfuri ba.",
+  "siteStatus": "Matsayin gidan yanar gizo",
+  "pageCheckFix": "{count} da za a gyara",
+  "pageCheckReview": "{count} da za a duba",
+  "pageCheckClear": "Duba shafi lafiya",
+  "unpublishedChanges": "{count} ba a wallafa ba",
+  "published": "An wallafa",
+  "pageCheckNotRun": "Ba a gudanar da duba shafi ba",
+  "runPageCheck": "Gudanar da duba shafi",
+  "archived": "An adana",
+  "restore": "Maido",
+  "siteRestored": "An maido da {siteName}",
+  "siteRestoreFailed": "Ba a iya maido da {siteName} ba",
+  "siteDownloadFailed": "Ba a iya sauke {siteName} ba"
 }

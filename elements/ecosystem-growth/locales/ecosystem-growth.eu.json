@@ -22,6 +22,7 @@
   "didWhat": "Commitak: {commits}. Irekitako arazoak: {opened}. Itxitako arazoak: {closed}.",
   "peopleCount": "{n} pertsona · {active} aktibo {date}",
   "profile": "{name} GitHuben",
+  "story": "{name}(r)en istorioa eta loturak",
   "agentsText": "AA agenteek idatzitako commitak, HAX biltegietan haiek gidatzen dituzten pertsonekin lanean, {date}-(e)tik aurrera. Hemen batera zenbatzen dira, ez pertsona gisa.",
   "noPeople": "Ez dago laguntzaileen daturik iturri honetan.",
   "play": "Erreproduzitu",

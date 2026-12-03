@@ -7,5 +7,8 @@
   "toggleDarkMode": "Tutayaq laya tikray",
   "pageNavigation": "P'anqap puriynin",
   "menu": "Menú",
-  "close": "Wichq'ay"
+  "close": "Wichq'ay",
+  "footerNavigation": "Uran puriy",
+  "primaryNavigation": "Hatun puriy",
+  "returnToTop": "Hanaqman kutiy"
 }

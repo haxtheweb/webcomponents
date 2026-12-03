@@ -148,15 +148,5 @@
   "hair6": "Aħdar fil-blu",
   "hair7": "Indigo",
   "hair8": "Kannella",
-  "hair9": "Blond",
-  "look": "Dehra",
-  "style": "Stil",
-  "gear": "Tagħmir",
-  "extras": "Żejda",
-  "body": "Ġisem",
-  "faceItem": "Nuċċali",
-  "accessory": "Aċċessorju tal-għonq",
-  "previous": "{name} preċedenti",
-  "next": "{name} li jmiss",
-  "variant": "{current} minn {total}"
+  "hair9": "Blond"
 }

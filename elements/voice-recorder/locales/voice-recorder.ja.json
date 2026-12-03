@@ -1,0 +1,12 @@
+{
+  "starting": "マイクを起動中",
+  "record": "録音",
+  "stop": "停止",
+  "recordAgain": "もう一度録音",
+  "preview": "プレビュー",
+  "pausePreview": "一時停止",
+  "save": "保存",
+  "recordingTime": "録音時間",
+  "recordingStarted": "録音を開始しました",
+  "recordingStopped": "録音を停止しました"
+}

@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "SEO کی ترتیبات لوڈ نہیں ہو سکیں۔",
   "noSeoSettings": "کوئی SEO ترتیبات دستیاب نہیں۔",
   "normalizeSlugs": "سلگز کو معیاری بنائیں",
-  "save": "محفوظ کریں"
+  "save": "محفوظ کریں",
+  "changed": "تبدیل شدہ",
+  "hasChanges": "تبدیلیاں ہیں",
+  "off": "بند",
+  "on": "آن",
+  "seo": "SEO"
 }

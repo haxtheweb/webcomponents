@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "سائٹ کا ڈھانچہ ڈاؤن لوڈ نہیں ہو سکا۔",
   "saveTemplateNotConfigured": "سانچہ محفوظ کرنے کا اینڈ پوائنٹ ترتیب نہیں دیا گیا۔",
   "savedToTemplates": "{siteName} سانچوں میں محفوظ ہو گئی!",
-  "unableToSaveTemplate": "سائٹ کو سانچے کے طور پر محفوظ نہیں کیا جا سکا۔"
+  "unableToSaveTemplate": "سائٹ کو سانچے کے طور پر محفوظ نہیں کیا جا سکا۔",
+  "siteStatus": "سائٹ کی حالت",
+  "pageCheckFix": "درست کرنے کے لیے {count}",
+  "pageCheckReview": "جائزے کے لیے {count}",
+  "pageCheckClear": "صفحہ جانچ میں سب ٹھیک",
+  "unpublishedChanges": "{count} غیر شائع شدہ",
+  "published": "شائع شدہ",
+  "pageCheckNotRun": "صفحہ جانچ نہیں چلائی گئی",
+  "runPageCheck": "صفحہ جانچ چلائیں",
+  "archived": "محفوظ شدہ",
+  "restore": "بحال کریں",
+  "siteRestored": "{siteName} بحال ہو گئی",
+  "siteRestoreFailed": "{siteName} بحال نہیں ہو سکی",
+  "siteDownloadFailed": "{siteName} ڈاؤن لوڈ نہیں ہو سکی"
 }

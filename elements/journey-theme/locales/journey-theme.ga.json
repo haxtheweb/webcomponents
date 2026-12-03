@@ -7,5 +7,7 @@
   "siteSections": "Rannóga an tsuímh",
   "pageOfTotal": "Leathanach {current} as {total}",
   "siteGenerated": "Suíomh ginte: {date}",
-  "licenseGraphic": "Grafaic {license}"
+  "licenseGraphic": "Grafaic {license}",
+  "addBanner": "Cuir meirge leis",
+  "addBannerHint": "Déchliceáil, nó scaoil íomhá anseo"
 }

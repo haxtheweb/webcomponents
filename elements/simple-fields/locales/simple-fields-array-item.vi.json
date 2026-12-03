@@ -2,7 +2,8 @@
   "reorderThisItem": "Sắp xếp lại mục này",
   "up": "Lên",
   "down": "Xuống",
-  "toggleExpand": "Bật/tắt mở rộng",
+  "showItemFields": "Hiện tất cả các trường của mục này",
+  "hideItemFields": "Ẩn các trường của mục này",
   "copyThisItem": "Sao chép mục này",
   "remove": "Xóa"
 }

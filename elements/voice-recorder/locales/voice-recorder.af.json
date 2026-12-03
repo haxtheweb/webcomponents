@@ -1,0 +1,12 @@
+{
+  "starting": "Begin die mikrofoon",
+  "record": "Neem op",
+  "stop": "Stop",
+  "recordAgain": "Neem weer op",
+  "preview": "Voorskou",
+  "pausePreview": "Pouseer",
+  "save": "Stoor",
+  "recordingTime": "Opnametyd",
+  "recordingStarted": "Opname begin",
+  "recordingStopped": "Opname gestop"
+}

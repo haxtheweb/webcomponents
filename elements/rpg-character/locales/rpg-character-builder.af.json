@@ -148,15 +148,5 @@
   "hair6": "Blougroen",
   "hair7": "Indigo",
   "hair8": "Bruin",
-  "hair9": "Blond",
-  "look": "Voorkoms",
-  "style": "Styl",
-  "gear": "Toerusting",
-  "extras": "Ekstras",
-  "body": "Lyf",
-  "faceItem": "Bril",
-  "accessory": "Halsstuk",
-  "previous": "Vorige {name}",
-  "next": "Volgende {name}",
-  "variant": "{current} van {total}"
+  "hair9": "Blond"
 }

@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "Sa'y ñembyaty hekovéva ha poravopyre ko'ágã",
   "currentlyActivePalette": "Sa'y ñembyaty hekovéva ko'ágã",
   "selectedPaletteToApply": "Sa'y ñembyaty poravopyre ojepuru hag̃ua",
-  "paletteNumber": "Paleta {number}"
+  "paletteNumber": "Paleta {number}",
+  "activePaletteLabel": "Sa'y aty omba'apóva",
+  "colorNumber": "Sa'y {number}"
 }

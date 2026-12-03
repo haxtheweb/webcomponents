@@ -148,15 +148,5 @@
   "hair6": "Şînkesk",
   "hair7": "Çivîtî",
   "hair8": "Qehweyî",
-  "hair9": "Kej",
-  "look": "Xuya",
-  "style": "Şêwaz",
-  "gear": "Amûr",
-  "extras": "Zêde",
-  "body": "Beden",
-  "faceItem": "Berçavk",
-  "accessory": "Xemla stûyê",
-  "previous": "{name} ya berê",
-  "next": "{name} ya piştî",
-  "variant": "{current} ji {total}"
+  "hair9": "Kej"
 }

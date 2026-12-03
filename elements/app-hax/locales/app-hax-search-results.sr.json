@@ -7,5 +7,6 @@
   "nextSites": "Следећи сајтови",
   "viewNextSites": "Прикажи следеће сајтове у вртешци",
   "noResults": "Нема резултата",
-  "noResultsCreateNewSite": "Нема резултата, направите нови сајт!"
+  "noResultsCreateNewSite": "Нема резултата, направите нови сајт!",
+  "noArchivedSites": "Нема архивираних сајтова"
 }

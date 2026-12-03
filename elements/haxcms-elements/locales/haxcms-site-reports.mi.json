@@ -1,0 +1,20 @@
+{
+  "scope": "Korahi",
+  "wholeSite": "Te pae katoa",
+  "thisPageAndBelow": "Tēnei whārangi me ngā mea i raro",
+  "rescan": "Matawai anō",
+  "exportCsv": "Kaweatu CSV",
+  "density": "Kiato rārangi",
+  "densityCompact": "Kiato",
+  "densityDefault": "Āhuru",
+  "densityRoomy": "Wātea",
+  "scanning": "E matawai ana i te {done} o te {total}…",
+  "loadingRules": "E uta ana i ngā ture…",
+  "scanned": "I matawaitia ngā whārangi {pages} i tō pūtirotiro {when} · kāore ngā hua e tiakina",
+  "scannedOne": "I matawaitia te 1 whārangi i tō pūtirotiro {when} · kāore ngā hua e tiakina",
+  "justNow": "nā tata nei",
+  "minutesAgo": "{n} meneti ki muri",
+  "scanFailed": "Kāore i oti te matawai.",
+  "tryAgain": "Whakamātau anō",
+  "noScreen": "Kāore anō tēnei mata kia wātea."
+}

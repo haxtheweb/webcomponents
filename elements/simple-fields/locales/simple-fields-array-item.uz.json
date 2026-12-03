@@ -2,7 +2,8 @@
   "reorderThisItem": "Bu elementning tartibini oʻzgartirish",
   "up": "Yuqoriga",
   "down": "Pastga",
-  "toggleExpand": "Yoyishni almashtirish",
+  "showItemFields": "Bu element uchun barcha maydonlarni koʻrsatish",
+  "hideItemFields": "Bu element maydonlarini yashirish",
   "copyThisItem": "Bu elementni nusxalash",
   "remove": "Olib tashlash"
 }

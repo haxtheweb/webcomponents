@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} бет",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% аяктады",
-  "outlineComplete": "Аяктады"
+  "outlineComplete": "Аяктады",
+  "mapNothingTracked": "Бул баракта эч нерсе көзөмөлдөнбөйт, ошондуктан ал аткарылган эмес, кирилген катары көрсөтүлөт.",
+  "mapOutlineKey": "Бөлүгү:",
+  "mapRelatedKey": "Байланышкан барактар",
+  "mapRelatedTo": "Байланышкан: {names}",
+  "mapShowRelated": "Байланышкан барактарды көрсөтүү",
+  "tableRelated": "Байланышкан барактар",
+  "zoom": "Масштаб",
+  "zoomFit": "Бүт картаны батыруу",
+  "zoomIn": "Чоңойтуу",
+  "zoomOut": "Кичирейтүү"
 }

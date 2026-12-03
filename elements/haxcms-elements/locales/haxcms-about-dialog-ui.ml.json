@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "സൈറ്റ് API കരാർ {openapi}-ൽ പര്യവേക്ഷണം ചെയ്യുക.",
   "learnMoreInTheHaxEcosystem": "HAX ഇക്കോസിസ്റ്റത്തിൽ കൂടുതലറിയുക:",
   "dataFormatsGuide": "ഡാറ്റ ഫോർമാറ്റ് ഗൈഡ്",
-  "haxAiOverview": "HAX AI അവലോകനം"
+  "haxAiOverview": "HAX AI അവലോകനം",
+  "shortcutContextLabel": "കുറുക്കുവഴി സന്ദർഭം"
 }

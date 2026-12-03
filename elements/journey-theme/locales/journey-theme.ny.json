@@ -7,5 +7,7 @@
   "siteSections": "Zigawo za webusayiti",
   "pageOfTotal": "Tsamba {current} mwa {total}",
   "siteGenerated": "Webusayiti yapangidwa: {date}",
-  "licenseGraphic": "Chithunzi cha {license}"
+  "licenseGraphic": "Chithunzi cha {license}",
+  "addBanner": "Onjezani chikwangwani",
+  "addBannerHint": "Dinani kawiri, kapena ponyani chithunzi pano"
 }

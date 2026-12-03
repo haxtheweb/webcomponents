@@ -14,5 +14,13 @@
   "selectAllButton": "Yan Gbogbo Rẹ̀",
   "deselectAllButton": "Yọ Gbogbo Yíyàn Kúrò",
   "selectedOfAvailable": "A yan {selected} / {total} ló wà",
-  "savingBlocksFailed": "Fífi àwọn búlọ́ọ̀kù pamọ́ kùnà: {error}"
+  "savingBlocksFailed": "Fífi àwọn búlọ́ọ̀kù pamọ́ kùnà: {error}",
+  "blockOff": "{title} wà ní pípa",
+  "blockOn": "{title} wà ní títàn",
+  "blocksChanged": "Búlọ́ọ̀kù {count}",
+  "changed": "ó ti yí padà",
+  "closePreview": "Pa àkọ́wò dé",
+  "groupActions": "Àwọn búlọ́ọ̀kù {category}",
+  "groupCount": "{selected} nínú {total} wà ní títàn",
+  "previewOf": "Ṣe àkọ́wò {title}"
 }

@@ -14,5 +14,13 @@
   "selectAllButton": "Velja allt",
   "deselectAllButton": "Afvelja allt",
   "selectedOfAvailable": "{selected} valdir / {total} tiltækir",
-  "savingBlocksFailed": "Vistun bálka mistókst: {error}"
+  "savingBlocksFailed": "Vistun bálka mistókst: {error}",
+  "blockOff": "Slökkt á {title}",
+  "blockOn": "Kveikt á {title}",
+  "blocksChanged": "{count} kubbar",
+  "changed": "breytt",
+  "closePreview": "Loka forskoðun",
+  "groupActions": "{category} kubbar",
+  "groupCount": "{selected} af {total} virkir",
+  "previewOf": "Forskoða {title}"
 }

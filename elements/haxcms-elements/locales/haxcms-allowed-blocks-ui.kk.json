@@ -14,5 +14,13 @@
   "selectAllButton": "Барлығын таңдау",
   "deselectAllButton": "Барлық таңдауды алу",
   "selectedOfAvailable": "{selected} таңдалды / {total} қолжетімді",
-  "savingBlocksFailed": "Блоктарды сақтау сәтсіз аяқталды: {error}"
+  "savingBlocksFailed": "Блоктарды сақтау сәтсіз аяқталды: {error}",
+  "blockOff": "{title} өшірулі",
+  "blockOn": "{title} қосулы",
+  "blocksChanged": "{count} блок",
+  "changed": "өзгертілді",
+  "closePreview": "Алдын ала қарауды жабу",
+  "groupActions": "{category} блоктары",
+  "groupCount": "{total} ішінен {selected} қосулы",
+  "previewOf": "{title} алдын ала қарау"
 }

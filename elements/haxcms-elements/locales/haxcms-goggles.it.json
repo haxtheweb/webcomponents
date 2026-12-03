@@ -7,7 +7,7 @@
   "lensFlagSay": "Lente segnalazione. Scegli l'elemento che vuoi segnalare o per cui hai un desiderio.",
   "lensesOffSay": "Lenti disattivate. Il sistema funziona come al solito; i bordi mostrano che gli occhialoni sono ancora indossati.",
   "followingSay": "Stai seguendo {name}: tutto ciò che ha creato è evidenziato. Fai clic su un elemento per vedere chi altro l'ha creato.",
-  "putOnSay": "Stai vedendo ciò che vede il Future Traveler. Punta qualsiasi cosa per vedere com'è fatta.",
+  "putOnSay": "Stai vedendo ciò che vede il Future Traveler. {lens}",
   "takeOffSay": "Occhialoni tolti.",
   "holdingSay": "Fermo su {tag}. Premi Esc per rilasciare.",
   "seeItAlone": "Vedilo da solo",

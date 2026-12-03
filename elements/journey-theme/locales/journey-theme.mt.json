@@ -7,5 +7,7 @@
   "siteSections": "Sezzjonijiet tas-sit",
   "pageOfTotal": "Paġna {current} minn {total}",
   "siteGenerated": "Sit iġġenerat: {date}",
-  "licenseGraphic": "Grafika ta' {license}"
+  "licenseGraphic": "Grafika ta' {license}",
+  "addBanner": "Żid banner",
+  "addBannerHint": "Agħmel double-click, jew itfa' immaġni hawn"
 }

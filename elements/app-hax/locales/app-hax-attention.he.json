@@ -1,0 +1,16 @@
+{
+  "needsAttention": "דורש את תשומת לבך",
+  "needsAttentionLabel": "דורש את תשומת לבך: {summary}",
+  "pageCheck": "בדיקת דף",
+  "notPublished": "עדיין לא פורסם",
+  "sitesToFix": "{count} אתרים לתיקון",
+  "siteToFix": "אתר אחד לתיקון",
+  "sitesToReview": "{count} לבדיקה",
+  "sitesUnpublished": "{count} עם שינויים שלא פורסמו",
+  "allClear": "כל האתרים שלך תקינים",
+  "nothingYet": "אין דבר שדורש את תשומת לבך",
+  "pageCheckFix": "בדיקת דף: {count} לתיקון",
+  "pageCheckReview": "בדיקת דף: {count} לבדיקה",
+  "unpublishedChange": "שינוי אחד שלא פורסם",
+  "unpublishedChanges": "{count} שינויים שלא פורסמו"
+}

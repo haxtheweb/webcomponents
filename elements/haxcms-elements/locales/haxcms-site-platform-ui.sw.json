@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Huruhusu kufuta kurasa kutoka vitendo vya ukurasa, vitendo vya muhtasari, na michakato inayohusiana ya usimamizi.",
   "outlineDesignerFeatureLabel": "Kibunifu cha muhtasari",
   "outlineDesignerFeatureDescription": "Huwezesha zana za muundo wa tovuti, ikijumuisha vitendo vya muhtasari na operesheni za usimamizi wa Muundo.",
-  "styleGuideFeatureLabel": "Mwongozo wa mtindo",
-  "styleGuideFeatureDescription": "Huonyesha ufikiaji wa Mwongozo wa Mtindo katika zana za usimamizi na mikato ya utafutaji wa amri.",
   "insightsFeatureLabel": "Ripoti",
   "insightsFeatureDescription": "Huwezesha Ripoti katika usimamizi na utafutaji wa amri ili mionekano ya uchanganuzi na maarifa ipatikane.",
   "siteManifestFeatureLabel": "Mipangilio ya tovuti",
   "siteManifestFeatureDescription": "Hudhibiti sehemu za Mipangilio ya Tovuti kwa Maelezo, Vizuizi, na usanidi wa Kihariri.",
   "themeManifestFeatureLabel": "Mipangilio ya mandhari",
   "themeManifestFeatureDescription": "Huwezesha sehemu ya mipangilio ya Mwonekano/Mandhari katika usimamizi wa tovuti.",
+  "paletteFeatureLabel": "Badilisha paleti",
+  "paletteFeatureDescription": "Huruhusu wamiliki wa tovuti kubadilisha paleti ya rangi. Zima ili kubakiza paleti iliyowekwa na kifurushi.",
   "authorManifestFeatureLabel": "Mipangilio ya mwandishi",
   "authorManifestFeatureDescription": "Huwezesha mipangilio ya wasifu wa mwandishi na metadata ya mwandishi katika usimamizi wa tovuti.",
   "seoManifestFeatureLabel": "Mipangilio ya SEO",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Utafutaji wa midia mtandaoni",
   "onlineMediaFeatureDescription": "Huwezesha miunganisho ya midia mtandaoni na vyanzo vya utafutaji wa midia ya mbali.",
   "communityFeatureLabel": "Ufikiaji wa jumuiya",
-  "communityFeatureDescription": "Huwezesha muktadha wa utafutaji wa amri unaohusiana na jumuiya na vitendo vya kufikia jumuiya."
+  "communityFeatureDescription": "Huwezesha muktadha wa utafutaji wa amri unaohusiana na jumuiya na vitendo vya kufikia jumuiya.",
+  "changed": "imebadilishwa",
+  "featureOff": "{label} imezimwa",
+  "featureOn": "{label} imewashwa",
+  "featuresOnCount": "{on} kati ya {total} zimewashwa"
 }

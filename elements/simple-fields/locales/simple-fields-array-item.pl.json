@@ -2,7 +2,8 @@
   "reorderThisItem": "Zmień kolejność tego elementu",
   "up": "W górę",
   "down": "W dół",
-  "toggleExpand": "Przełącz rozwinięcie",
+  "showItemFields": "Pokaż wszystkie pola tego elementu",
+  "hideItemFields": "Ukryj pola tego elementu",
   "copyThisItem": "Kopiuj ten element",
   "remove": "Usuń"
 }

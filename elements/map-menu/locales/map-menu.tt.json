@@ -1,8 +1,3 @@
 {
-  "pageIsUnpublished": "Бит бастырылмаган",
-  "progressDone": "Үтәлде",
-  "progressInProgress": "Бара",
-  "progressVisited": "Каралды",
-  "progressPercentComplete": "{percent}% әзер",
-  "progressComplete": "Әзер"
+  "pageIsUnpublished": "Бит бастырылмаган"
 }

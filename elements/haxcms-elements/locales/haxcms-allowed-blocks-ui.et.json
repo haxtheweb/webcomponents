@@ -14,5 +14,13 @@
   "selectAllButton": "Vali kõik",
   "deselectAllButton": "Tühista kõigi valik",
   "selectedOfAvailable": "{selected} valitud / {total} saadaval",
-  "savingBlocksFailed": "Plokkide salvestamine ebaõnnestus: {error}"
+  "savingBlocksFailed": "Plokkide salvestamine ebaõnnestus: {error}",
+  "blockOff": "{title} väljas",
+  "blockOn": "{title} sees",
+  "blocksChanged": "{count} plokki",
+  "changed": "muudetud",
+  "closePreview": "Sulge eelvaade",
+  "groupActions": "Kategooria {category} plokid",
+  "groupCount": "{selected} / {total} sees",
+  "previewOf": "Eelvaade: {title}"
 }

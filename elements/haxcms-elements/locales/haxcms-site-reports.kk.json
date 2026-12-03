@@ -1,0 +1,20 @@
+{
+  "scope": "Ауқым",
+  "wholeSite": "Бүкіл сайт",
+  "thisPageAndBelow": "Осы бет және төменгілері",
+  "rescan": "Қайта сканерлеу",
+  "exportCsv": "CSV экспорттау",
+  "density": "Жол тығыздығы",
+  "densityCompact": "Ықшам",
+  "densityDefault": "Ыңғайлы",
+  "densityRoomy": "Кең",
+  "scanning": "{total} ішінен {done} сканерленуде…",
+  "loadingRules": "Ережелер жүктелуде…",
+  "scanned": "Браузеріңізде {pages} бет сканерленді {when} · нәтижелер сақталмайды",
+  "scannedOne": "Браузеріңізде 1 бет сканерленді {when} · нәтижелер сақталмайды",
+  "justNow": "дәл қазір",
+  "minutesAgo": "{n} мин бұрын",
+  "scanFailed": "Сканерлеу аяқталмады.",
+  "tryAgain": "Қайталап көру",
+  "noScreen": "Бұл экран әлі қолжетімсіз."
+}

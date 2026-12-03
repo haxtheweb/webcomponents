@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Nyşan saýlaň",
+  "searchIcons": "Nyşanlary gözle",
+  "noIcon": "Nyşan ýok",
+  "noIconsFoundFor": "\"{search}\" üçin nyşan tapylmady",
+  "noIconsAvailable": "Elýeterli nyşan ýok",
+  "showingIcons": "{total} nyşandan {shown}"
+}

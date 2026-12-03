@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Ferkenje it API-kontrakt fan de webstee by {openapi}.",
   "learnMoreInTheHaxEcosystem": "Lear mear yn it HAX-ekosysteem:",
   "dataFormatsGuide": "Gids foar gegevensformaten",
-  "haxAiOverview": "HAX AI-oersjoch"
+  "haxAiOverview": "HAX AI-oersjoch",
+  "shortcutContextLabel": "Kontekst fan fluchtoets"
 }

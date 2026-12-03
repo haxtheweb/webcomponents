@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} Säiten",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% fäerdeg",
-  "outlineComplete": "Fäerdeg"
+  "outlineComplete": "Fäerdeg",
+  "mapNothingTracked": "Näischt op dëser Säit gëtt erfaasst, dofir gëtt se als besicht ugewisen, net als fäerdeg.",
+  "mapOutlineKey": "Deel vun",
+  "mapRelatedKey": "Verbonne Säiten",
+  "mapRelatedTo": "Verbonne mat: {names}",
+  "mapShowRelated": "Verbonne Säite weisen",
+  "tableRelated": "Verbonne Säiten",
+  "zoom": "Zoom",
+  "zoomFit": "Ganz Kaart upassen",
+  "zoomIn": "Vergréisseren",
+  "zoomOut": "Verklengeren"
 }

@@ -43,5 +43,7 @@
   "appearanceNote": "Konfigureer tema, palet, handelsmerk en uitlegstreke vir jou webwerf.",
   "noAppearanceSettings": "Geen voorkomsinstellings is beskikbaar nie.",
   "themePreview": "Temavoorskou",
-  "save": "Stoor"
+  "save": "Stoor",
+  "accentNone": "Geen",
+  "changed": "verander"
 }

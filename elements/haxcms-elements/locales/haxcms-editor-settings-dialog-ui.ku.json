@@ -9,5 +9,6 @@
   "novice": "Destpêker",
   "expert": "Pispor",
   "toolbarPreviewAlt": "Pêşdîtina darikê amûrên guherandinê yê {audience}",
-  "savingEditorSettingsFailed": "Tomarkirina mîhengên edîtorê bi ser neket: {error}"
+  "savingEditorSettingsFailed": "Tomarkirina mîhengên edîtorê bi ser neket: {error}",
+  "changed": "guherî"
 }

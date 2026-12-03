@@ -23,6 +23,7 @@
   "x": "X",
   "demoLabel": "Apie šią demonstraciją",
   "demoTag": "Demonstracija",
+  "demoOptions": "Demonstracinės parinktys",
   "demoNotice": "Čia nėra serverinės dalies, todėl niekas, ką pakeisite, neišsaugoma.",
   "demoNoticeShort": "Niekas neišsaugoma.",
   "githubLink": "HAX GitHub platformoje",

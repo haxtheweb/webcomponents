@@ -1,4 +1,8 @@
 {
   "searchSiteContent": "Søk i nettstedsinnhold",
-  "typeToSearch": "Skriv for å søke"
+  "typeToSearch": "Skriv for å søke",
+  "skipToContent": "Gå til innholdet",
+  "siteMenu": "Nettstedsmeny",
+  "pageNavigation": "Sidenavigasjon",
+  "backToTop": "Tilbake til toppen"
 }

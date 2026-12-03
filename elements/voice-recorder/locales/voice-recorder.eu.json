@@ -1,0 +1,12 @@
+{
+  "starting": "Mikrofonoa abiarazten",
+  "record": "Grabatu",
+  "stop": "Gelditu",
+  "recordAgain": "Grabatu berriro",
+  "preview": "Aurreikusi",
+  "pausePreview": "Pausatu",
+  "save": "Gorde",
+  "recordingTime": "Grabazio-denbora",
+  "recordingStarted": "Grabazioa hasi da",
+  "recordingStopped": "Grabazioa gelditu da"
+}

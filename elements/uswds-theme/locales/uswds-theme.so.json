@@ -7,5 +7,8 @@
   "toggleDarkMode": "Beddel qaabka mugdiga",
   "pageNavigation": "Hagidda bogga",
   "menu": "Menu",
-  "close": "Xir"
+  "close": "Xir",
+  "footerNavigation": "Socodka cagta",
+  "primaryNavigation": "Socodka koowaad",
+  "returnToTop": "Ku noqo kor"
 }

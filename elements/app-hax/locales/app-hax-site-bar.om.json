@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Lafee marsariitii buufachuu hin dandeenye.",
   "saveTemplateNotConfigured": "Qabduun olkaa'insa moodelaa hin qindoofne.",
   "savedToTemplates": "{siteName} moodelota keessatti olkaa'ameera!",
-  "unableToSaveTemplate": "Marsariitii akka moodelaatti olkaa'uu hin dandeenye."
+  "unableToSaveTemplate": "Marsariitii akka moodelaatti olkaa'uu hin dandeenye.",
+  "siteStatus": "Haala marsariitii",
+  "pageCheckFix": "{count} sirreeffamuu qaban",
+  "pageCheckReview": "{count} gamaggamamuu qaban",
+  "pageCheckClear": "Qorannoon fuulaa qulqulluudha",
+  "unpublishedChanges": "{count} hin maxxanfamne",
+  "published": "Maxxanfame",
+  "pageCheckNotRun": "Qorannoon fuulaa hin hojjenne",
+  "runPageCheck": "Qorannoo fuulaa hojjechiisi",
+  "archived": "Kuufame",
+  "restore": "Deebisi",
+  "siteRestored": "{siteName} deebi'eera",
+  "siteRestoreFailed": "{siteName} deebisuun hin danda'amne",
+  "siteDownloadFailed": "{siteName} buusuun hin danda'amne"
 }

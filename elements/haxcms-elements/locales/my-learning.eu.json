@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} orri",
   "outlinePercent": "%{percent}",
   "outlinePercentComplete": "%{percent} osatuta",
-  "outlineComplete": "Osatuta"
+  "outlineComplete": "Osatuta",
+  "mapNothingTracked": "Orri honetan ez da ezer jarraitzen, beraz bisitatutzat agertzen da, ez amaitutzat.",
+  "mapOutlineKey": "Honen zati da",
+  "mapRelatedKey": "Erlazionatutako orriak",
+  "mapRelatedTo": "Honekin erlazionatua: {names}",
+  "mapShowRelated": "Erakutsi erlazionatutako orriak",
+  "tableRelated": "Erlazionatutako orriak",
+  "zoom": "Zooma",
+  "zoomFit": "Doitu mapa osoa",
+  "zoomIn": "Handiagotu",
+  "zoomOut": "Txikiagotu"
 }

@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Pumili ng icon",
+  "searchIcons": "Maghanap ng icon",
+  "noIcon": "Walang icon",
+  "noIconsFoundFor": "Walang nakitang icon para sa \"{search}\"",
+  "noIconsAvailable": "Walang available na icon",
+  "showingIcons": "{shown} sa {total} icon"
+}

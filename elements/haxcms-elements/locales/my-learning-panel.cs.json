@@ -32,5 +32,8 @@
   "answered": "Zodpovězeno",
   "done": "Hotovo",
   "percentComplete": "Dokončeno {percent} %",
-  "complete": "Dokončeno"
+  "complete": "Dokončeno",
+  "editorTools": "Nástroje editoru",
+  "showTracked": "Zobrazit, co se sleduje",
+  "showTrackedDetail": "Označí každý blok na stránce: co se započítává do postupu, co odesílá data a co nikdo nedeklaroval. Vidí to jen lidé, kteří mohou tento web upravovat."
 }

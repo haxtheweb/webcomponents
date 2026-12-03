@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "აირჩიეთ ხატულა",
+  "searchIcons": "ხატულების ძიება",
+  "noIcon": "ხატულის გარეშე",
+  "noIconsFoundFor": "\"{search}\"-ისთვის ხატულები ვერ მოიძებნა",
+  "noIconsAvailable": "ხატულები მიუწვდომელია",
+  "showingIcons": "{shown} ხატულა {total}-დან"
+}

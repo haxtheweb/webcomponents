@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Hindi ma-download ang skeleton ng site.",
   "saveTemplateNotConfigured": "Hindi naka-configure ang endpoint para sa pag-save ng template.",
   "savedToTemplates": "Na-save ang {siteName} sa mga template!",
-  "unableToSaveTemplate": "Hindi ma-save ang site bilang template."
+  "unableToSaveTemplate": "Hindi ma-save ang site bilang template.",
+  "siteStatus": "Status ng site",
+  "pageCheckFix": "{count} na aayusin",
+  "pageCheckReview": "{count} na susuriin",
+  "pageCheckClear": "Maayos ang pagsusuri ng pahina",
+  "unpublishedChanges": "{count} hindi pa nai-publish",
+  "published": "Nai-publish",
+  "pageCheckNotRun": "Hindi pa napapatakbo ang pagsusuri ng pahina",
+  "runPageCheck": "Patakbuhin ang pagsusuri ng pahina",
+  "archived": "Naka-archive",
+  "restore": "Ibalik",
+  "siteRestored": "Naibalik ang {siteName}",
+  "siteRestoreFailed": "Hindi maibalik ang {siteName}",
+  "siteDownloadFailed": "Hindi ma-download ang {siteName}"
 }

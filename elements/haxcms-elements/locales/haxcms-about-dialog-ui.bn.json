@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "{openapi}-এ সাইটের API চুক্তি ঘুরে দেখুন।",
   "learnMoreInTheHaxEcosystem": "HAX ইকোসিস্টেমে আরও জানুন:",
   "dataFormatsGuide": "ডেটা ফরম্যাট গাইড",
-  "haxAiOverview": "HAX AI সারসংক্ষেপ"
+  "haxAiOverview": "HAX AI সারসংক্ষেপ",
+  "shortcutContextLabel": "শর্টকাটের প্রসঙ্গ"
 }

@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} whārangi",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% kua oti",
-  "outlineComplete": "Kua oti"
+  "outlineComplete": "Kua oti",
+  "mapNothingTracked": "Kāore he mea i tēnei whārangi e aroturukihia ana, nō reira ka whakaaturia kua torohia, ehara i te kua oti.",
+  "mapOutlineKey": "He wāhanga o",
+  "mapRelatedKey": "Ngā whārangi e hāngai ana",
+  "mapRelatedTo": "E hāngai ana ki: {names}",
+  "mapShowRelated": "Whakaaturia ngā whārangi e hāngai ana",
+  "tableRelated": "Ngā whārangi e hāngai ana",
+  "zoom": "Topa",
+  "zoomFit": "Whakaurua te mahere katoa",
+  "zoomIn": "Topa atu",
+  "zoomOut": "Topa mai"
 }

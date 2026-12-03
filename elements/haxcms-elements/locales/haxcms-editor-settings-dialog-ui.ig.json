@@ -9,5 +9,6 @@
   "novice": "Onye mbido",
   "expert": "Ọkachamara",
   "toolbarPreviewAlt": "Nlele ogwe ngwaọrụ edezi {audience}",
-  "savingEditorSettingsFailed": "Ichekwa ntọala ndezi dara: {error}"
+  "savingEditorSettingsFailed": "Ichekwa ntọala ndezi dara: {error}",
+  "changed": "gbanwere"
 }

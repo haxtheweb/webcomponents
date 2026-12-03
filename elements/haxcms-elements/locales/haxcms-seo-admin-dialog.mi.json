@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Kāore e taea te uta i ngā tautuhinga SEO.",
   "noSeoSettings": "Kāore he tautuhinga SEO e wātea ana.",
   "normalizeSlugs": "Whakarite ōrite i ngā slug",
-  "save": "Tiaki"
+  "save": "Tiaki",
+  "changed": "kua panonitia",
+  "hasChanges": "he panonitanga",
+  "off": "Weto",
+  "on": "Kā",
+  "seo": "SEO"
 }

@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Dooro astaan",
+  "searchIcons": "Raadi astaamaha",
+  "noIcon": "Astaan ma jirto",
+  "noIconsFoundFor": "Lama helin astaamo \"{search}\"",
+  "noIconsAvailable": "Ma jiraan astaamo la heli karo",
+  "showingIcons": "{shown} ka mid ah {total} astaamood"
+}

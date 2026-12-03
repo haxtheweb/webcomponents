@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Nastavitev SEO ni mogoče naložiti.",
   "noSeoSettings": "Ni razpoložljivih nastavitev SEO.",
   "normalizeSlugs": "Normaliziraj sluge",
-  "save": "Shrani"
+  "save": "Shrani",
+  "changed": "spremenjeno",
+  "hasChanges": "ima spremembe",
+  "off": "Izklopljeno",
+  "on": "Vklopljeno",
+  "seo": "SEO"
 }

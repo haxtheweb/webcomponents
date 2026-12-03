@@ -1,0 +1,17 @@
+{
+  "heading": "URL-lary çalyş",
+  "hint": "Gabat gelýän baglanyşyklaryň we media çeşmeleriniň başyny üýtget",
+  "find": "URL şuňa başlaýar",
+  "findHelp": "Mysal üçin https://media.example.edu/",
+  "replace": "Şuňa çalyş",
+  "replaceHelp": "URL-lary galan bölegi bilen başlatmak üçin boş goýuň",
+  "preview": "URL-lary tap",
+  "matches": "{pages} sahypadaky {n} URL {find} bilen başlaýar.",
+  "matchesOne": "1 sahypadaky 1 URL {find} bilen başlaýar.",
+  "matchesOnePage": "1 sahypadaky {n} URL {find} bilen başlaýar.",
+  "none": "Saýtyň üýtgedip bilýän hiç bir URL-y {find} bilen başlamaýar.",
+  "value": "Köne we täze URL",
+  "save": "URL-lary çalyş",
+  "caption": "Çalyşmaly URL-lar",
+  "checkFirst": "Täze URL-lar ýatda saklamazdan öň barlanmaýar; olaryň jogap berýändigini tassyklamak üçin ýatda saklanyňyzdan soň daşky baglanyşyk barlagyny işlediň."
+}

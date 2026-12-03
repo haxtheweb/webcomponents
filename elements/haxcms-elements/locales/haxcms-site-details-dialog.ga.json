@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Éiligh brabhsálaithe síorghlasa sula lódáiltear taithí an tsuímh.",
   "unableToLoadSiteDetails": "Ní féidir sonraí an tsuímh a lódáil.",
   "noSiteDetails": "Níl sonraí suímh ar fáil.",
-  "save": "Sábháil"
+  "save": "Sábháil",
+  "changed": "athraithe",
+  "off": "Múchta",
+  "on": "Ar siúl",
+  "titleRequired": "Cuir isteach teideal don suíomh."
 }

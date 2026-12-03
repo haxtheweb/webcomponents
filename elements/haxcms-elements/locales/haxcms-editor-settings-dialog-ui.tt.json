@@ -9,5 +9,6 @@
   "novice": "Башлангыч",
   "expert": "Эксперт",
   "toolbarPreviewAlt": "{audience} мөхәррирләү кораллары панелен алдан карау",
-  "savingEditorSettingsFailed": "Мөхәррир көйләүләрен саклау барып чыкмады: {error}"
+  "savingEditorSettingsFailed": "Мөхәррир көйләүләрен саклау барып чыкмады: {error}",
+  "changed": "үзгәргән"
 }

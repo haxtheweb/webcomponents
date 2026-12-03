@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "Tavolozza attualmente attiva e selezionata",
   "currentlyActivePalette": "Tavolozza attualmente attiva",
   "selectedPaletteToApply": "Tavolozza selezionata da applicare",
-  "paletteNumber": "Tavolozza {number}"
+  "paletteNumber": "Tavolozza {number}",
+  "activePaletteLabel": "Tavolozza attiva",
+  "colorNumber": "Colore {number}"
 }

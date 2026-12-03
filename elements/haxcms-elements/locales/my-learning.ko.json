@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count}페이지",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% 완료",
-  "outlineComplete": "완료"
+  "outlineComplete": "완료",
+  "mapNothingTracked": "이 페이지에는 추적되는 항목이 없으므로 완료가 아닌 방문함으로 표시됩니다.",
+  "mapOutlineKey": "상위 항목",
+  "mapRelatedKey": "관련 페이지",
+  "mapRelatedTo": "관련 항목: {names}",
+  "mapShowRelated": "관련 페이지 표시",
+  "tableRelated": "관련 페이지",
+  "zoom": "확대/축소",
+  "zoomFit": "전체 맵 맞추기",
+  "zoomIn": "확대",
+  "zoomOut": "축소"
 }

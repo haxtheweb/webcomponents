@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Kostru webu sa nepodarilo stiahnuť.",
   "saveTemplateNotConfigured": "Koncový bod na uloženie šablóny nie je nakonfigurovaný.",
   "savedToTemplates": "{siteName} bol uložený do šablón!",
-  "unableToSaveTemplate": "Web sa nepodarilo uložiť ako šablónu."
+  "unableToSaveTemplate": "Web sa nepodarilo uložiť ako šablónu.",
+  "siteStatus": "Stav webu",
+  "pageCheckFix": "Na opravu: {count}",
+  "pageCheckReview": "Na kontrolu: {count}",
+  "pageCheckClear": "Kontrola stránok bez nálezov",
+  "unpublishedChanges": "Nezverejnené: {count}",
+  "published": "Zverejnené",
+  "pageCheckNotRun": "Kontrola stránok nebola spustená",
+  "runPageCheck": "Spustiť kontrolu stránok",
+  "archived": "Archivované",
+  "restore": "Obnoviť",
+  "siteRestored": "Web {siteName} bol obnovený",
+  "siteRestoreFailed": "Web {siteName} sa nepodarilo obnoviť",
+  "siteDownloadFailed": "Web {siteName} sa nepodarilo stiahnuť"
 }

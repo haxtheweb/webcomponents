@@ -2,7 +2,8 @@
   "reorderThisItem": "Athordaigh an mhír seo",
   "up": "Suas",
   "down": "Síos",
-  "toggleExpand": "Scoránaigh leathnú",
+  "showItemFields": "Taispeáin gach réimse don mhír seo",
+  "hideItemFields": "Folaigh réimsí don mhír seo",
   "copyThisItem": "Cóipeáil an mhír seo",
   "remove": "Bain"
 }

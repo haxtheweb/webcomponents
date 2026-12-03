@@ -43,5 +43,7 @@
   "appearanceNote": "Seadista oma saidi teema, palett, bränding ja paigutuse piirkonnad.",
   "noAppearanceSettings": "Välimuse seadeid pole saadaval.",
   "themePreview": "Teema eelvaade",
-  "save": "Salvesta"
+  "save": "Salvesta",
+  "accentNone": "Puudub",
+  "changed": "muudetud"
 }

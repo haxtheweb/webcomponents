@@ -7,5 +7,6 @@
   "nextSites": "Naslednja spletna mesta",
   "viewNextSites": "Prikaži naslednja spletna mesta v vrtiljaku",
   "noResults": "Ni rezultatov",
-  "noResultsCreateNewSite": "Ni rezultatov. Ustvarite novo spletno mesto!"
+  "noResultsCreateNewSite": "Ni rezultatov. Ustvarite novo spletno mesto!",
+  "noArchivedSites": "Ni arhiviranih spletišč"
 }

@@ -42,5 +42,6 @@
   "loadFailed": "加载勿出",
   "reviewed": "演示已经审核",
   "awaitingReview": "演示等待审核",
-  "stale": "演示可能已经过期"
+  "stale": "演示可能已经过期",
+  "topics": "主题"
 }

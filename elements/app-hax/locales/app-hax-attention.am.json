@@ -1,0 +1,16 @@
+{
+  "needsAttention": "ትኩረትዎን ይፈልጋል",
+  "needsAttentionLabel": "ትኩረትዎን ይፈልጋል፦ {summary}",
+  "pageCheck": "የገጽ ፍተሻ",
+  "notPublished": "ገና አልታተመም",
+  "sitesToFix": "የሚስተካከሉ {count} ጣቢያዎች",
+  "siteToFix": "የሚስተካከል 1 ጣቢያ",
+  "sitesToReview": "የሚገመገሙ {count}",
+  "sitesUnpublished": "ያልታተሙ ለውጦች ያሏቸው {count}",
+  "allClear": "ሁሉም ጣቢያዎችዎ ደህና ናቸው",
+  "nothingYet": "ትኩረትዎን የሚፈልግ ነገር የለም",
+  "pageCheckFix": "የገጽ ፍተሻ፦ የሚስተካከሉ {count}",
+  "pageCheckReview": "የገጽ ፍተሻ፦ የሚገመገሙ {count}",
+  "unpublishedChange": "1 ያልታተመ ለውጥ",
+  "unpublishedChanges": "{count} ያልታተሙ ለውጦች"
+}

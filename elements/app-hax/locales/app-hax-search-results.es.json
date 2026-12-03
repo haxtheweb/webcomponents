@@ -7,5 +7,6 @@
   "nextSites": "Sitios siguientes",
   "viewNextSites": "Ver los sitios siguientes en el carrusel",
   "noResults": "Sin resultados",
-  "noResultsCreateNewSite": "Sin resultados, ¡crea un sitio nuevo!"
+  "noResultsCreateNewSite": "Sin resultados, ¡crea un sitio nuevo!",
+  "noArchivedSites": "No hay sitios archivados"
 }

@@ -7,7 +7,7 @@
   "lensFlagSay": "Flöggunarlinsa. Veldu hlutinn sem þú vilt tilkynna eða óska eftir.",
   "lensesOffSay": "Slökkt á linsum. Kerfið virkar eins og venjulega; rammarnir sýna að gleraugun eru enn á.",
   "followingSay": "Fylgir {name}: allt sem viðkomandi bjó til er afmarkað. Smelltu á hvaða hlut sem er til að sjá hverjir aðrir bjuggu hann til.",
-  "putOnSay": "Þú sérð það sem Future Traveler sér. Bentu á hvað sem er til að sjá hvernig það er gert.",
+  "putOnSay": "Þú sérð það sem Future Traveler sér. {lens}",
   "takeOffSay": "Gleraugun tekin af.",
   "holdingSay": "Haldið kyrru á {tag}. Ýttu á Esc til að sleppa.",
   "seeItAlone": "Sjá það eitt og sér",

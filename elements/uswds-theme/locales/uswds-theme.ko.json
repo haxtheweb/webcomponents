@@ -7,5 +7,8 @@
   "toggleDarkMode": "다크 모드 전환",
   "pageNavigation": "페이지 탐색",
   "menu": "메뉴",
-  "close": "닫기"
+  "close": "닫기",
+  "footerNavigation": "바닥글 탐색",
+  "primaryNavigation": "주 탐색",
+  "returnToTop": "맨 위로 돌아가기"
 }

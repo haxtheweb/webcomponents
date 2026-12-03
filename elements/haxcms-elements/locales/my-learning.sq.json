@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} faqe",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% e përfunduar",
-  "outlineComplete": "E përfunduar"
+  "outlineComplete": "E përfunduar",
+  "mapNothingTracked": "Asgjë në këtë faqe nuk gjurmohet, ndaj shfaqet si e vizituar, jo e kryer.",
+  "mapOutlineKey": "Pjesë e",
+  "mapRelatedKey": "Faqe të lidhura",
+  "mapRelatedTo": "E lidhur me: {names}",
+  "mapShowRelated": "Shfaq faqet e lidhura",
+  "tableRelated": "Faqe të lidhura",
+  "zoom": "Zmadhimi",
+  "zoomFit": "Përshtat të gjithë hartën",
+  "zoomIn": "Zmadho",
+  "zoomOut": "Zvogëlo"
 }

@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} páginas",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% concluído",
-  "outlineComplete": "Concluído"
+  "outlineComplete": "Concluído",
+  "mapNothingTracked": "Nada nesta página é rastreado, então ela aparece como visitada, não concluída.",
+  "mapOutlineKey": "Parte de",
+  "mapRelatedKey": "Páginas relacionadas",
+  "mapRelatedTo": "Relacionada a: {names}",
+  "mapShowRelated": "Mostrar páginas relacionadas",
+  "tableRelated": "Páginas relacionadas",
+  "zoom": "Zoom",
+  "zoomFit": "Ajustar o mapa inteiro",
+  "zoomIn": "Aumentar zoom",
+  "zoomOut": "Diminuir zoom"
 }

@@ -9,5 +9,6 @@
   "novice": "Débutant",
   "expert": "Expert",
   "toolbarPreviewAlt": "Aperçu de la barre d'outils d'édition {audience}",
-  "savingEditorSettingsFailed": "Échec de l'enregistrement des paramètres de l'éditeur : {error}"
+  "savingEditorSettingsFailed": "Échec de l'enregistrement des paramètres de l'éditeur : {error}",
+  "changed": "modifié"
 }

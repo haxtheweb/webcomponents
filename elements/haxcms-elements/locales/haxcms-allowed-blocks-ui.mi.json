@@ -14,5 +14,13 @@
   "selectAllButton": "Tīpako Katoa",
   "deselectAllButton": "Wetetīpako Katoa",
   "selectedOfAvailable": "{selected} kua tīpakohia / {total} e wātea ana",
-  "savingBlocksFailed": "I rahua te tiaki poraka: {error}"
+  "savingBlocksFailed": "I rahua te tiaki poraka: {error}",
+  "blockOff": "{title} kua weto",
+  "blockOn": "{title} kua kā",
+  "blocksChanged": "{count} paraka",
+  "changed": "kua panonitia",
+  "closePreview": "Katia te arokite",
+  "groupActions": "Ngā paraka {category}",
+  "groupCount": "{selected} o te {total} kua kā",
+  "previewOf": "Arokite i a {title}"
 }

@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Бет әрекеттерінен, құрылым әрекеттерінен және қатысты әкімшілік процестерден беттерді жоюға мүмкіндік береді.",
   "outlineDesignerFeatureLabel": "Құрылым конструкторы",
   "outlineDesignerFeatureDescription": "Сайт құрылымы құралдарын, соның ішінде құрылым әрекеттерін және «Құрылым» әкімшілік операцияларын қосады.",
-  "styleGuideFeatureLabel": "Стиль нұсқаулығы",
-  "styleGuideFeatureDescription": "Әкімшілік құралдарында және пәрмен іздеу жарлықтарында стиль нұсқаулығына қолжетімділікті көрсетеді.",
   "insightsFeatureLabel": "Есептер",
   "insightsFeatureDescription": "Әкімшілік бөлімі мен пәрмен іздеуде есептерді қосады, осылайша аналитика мен түйінді деректер көріністері қолжетімді болады.",
   "siteManifestFeatureLabel": "Сайт параметрлері",
   "siteManifestFeatureDescription": "Мәліметтер, Блоктар және Өңдегіш конфигурациясы үшін сайт параметрлері бөлімдерін басқарады.",
   "themeManifestFeatureLabel": "Тақырып параметрлері",
   "themeManifestFeatureDescription": "Сайт әкімшілігінде Сыртқы түр/Тақырып параметрлері бөлімін қосады.",
+  "paletteFeatureLabel": "Палитраны өзгерту",
+  "paletteFeatureDescription": "Сайт иелеріне түс палитрасын өзгертуге мүмкіндік береді. Жинақ орнатқан палитраны сақтау үшін өшіріңіз.",
   "authorManifestFeatureLabel": "Автор параметрлері",
   "authorManifestFeatureDescription": "Сайт әкімшілігінде автор профилі мен автор метадеректері параметрлерін қосады.",
   "seoManifestFeatureLabel": "SEO параметрлері",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Онлайн медиа іздеу",
   "onlineMediaFeatureDescription": "Онлайн медиа интеграцияларын және қашықтағы медиа іздеу көздерін қосады.",
   "communityFeatureLabel": "Қауымдастықпен байланыс",
-  "communityFeatureDescription": "Қауымдастыққа қатысты пәрмен іздеу контекстін және байланысқа бағытталған әрекеттерді қосады."
+  "communityFeatureDescription": "Қауымдастыққа қатысты пәрмен іздеу контекстін және байланысқа бағытталған әрекеттерді қосады.",
+  "changed": "өзгертілді",
+  "featureOff": "{label} өшірулі",
+  "featureOn": "{label} қосулы",
+  "featuresOnCount": "{total} ішінен {on} қосулы"
 }

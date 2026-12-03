@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Mbutuhake browser evergreen sadurunge ngemot pengalaman situs.",
   "unableToLoadSiteDetails": "Ora bisa ngemot rincian situs.",
   "noSiteDetails": "Ora ana rincian situs sing kasedhiya.",
-  "save": "Simpen"
+  "save": "Simpen",
+  "changed": "diowahi",
+  "off": "Mati",
+  "on": "Urip",
+  "titleRequired": "Lebokaké irah-irahan kanggo situs."
 }

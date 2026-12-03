@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Symbol auswählen",
+  "searchIcons": "Symbole suchen",
+  "noIcon": "Kein Symbol",
+  "noIconsFoundFor": "Keine Symbole für \"{search}\" gefunden",
+  "noIconsAvailable": "Keine Symbole verfügbar",
+  "showingIcons": "{shown} von {total} Symbolen"
+}

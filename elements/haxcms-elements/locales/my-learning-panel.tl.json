@@ -32,5 +32,8 @@
   "answered": "Nasagot",
   "done": "Tapos na",
   "percentComplete": "{percent}% kumpleto",
-  "complete": "Kumpleto"
+  "complete": "Kumpleto",
+  "editorTools": "Mga tool ng editor",
+  "showTracked": "Ipakita ang tina-track",
+  "showTrackedDetail": "Fina-flag ang bawat bloke sa pahina: kung ano ang binibilang sa progreso, kung ano ang nagpapadala ng data at kung ano ang walang nagdeklara. Ang mga taong maaaring mag-edit ng site na ito lang ang nakakakita nito."
 }

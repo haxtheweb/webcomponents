@@ -136,5 +136,15 @@
   "outlinePagesCount": "Mapeji {count}",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% yapera",
-  "outlineComplete": "Yapera"
+  "outlineComplete": "Yapera",
+  "mapNothingTracked": "Hapana chinoteverwa papeji iri, saka rinoratidzwa serakashanyirwa, kwete serapera.",
+  "mapOutlineKey": "Chikamu che",
+  "mapRelatedKey": "Mapeji ane hukama",
+  "mapRelatedTo": "Ane hukama ne: {names}",
+  "mapShowRelated": "Ratidza mapeji ane hukama",
+  "tableRelated": "Mapeji ane hukama",
+  "zoom": "Swededza",
+  "zoomFit": "Kodzeresa mepu yese",
+  "zoomIn": "Swedera",
+  "zoomOut": "Buda kure"
 }

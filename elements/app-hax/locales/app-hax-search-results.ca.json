@@ -7,5 +7,6 @@
   "nextSites": "Llocs següents",
   "viewNextSites": "Mostra els llocs següents del carrusel",
   "noResults": "No hi ha resultats",
-  "noResultsCreateNewSite": "No hi ha resultats. Crea un lloc nou!"
+  "noResultsCreateNewSite": "No hi ha resultats. Crea un lloc nou!",
+  "noArchivedSites": "No hi ha llocs arxivats"
 }

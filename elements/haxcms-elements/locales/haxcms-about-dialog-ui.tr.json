@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Site API sözleşmesini {openapi} adresinde keşfedin.",
   "learnMoreInTheHaxEcosystem": "HAX ekosisteminde daha fazla bilgi edinin:",
   "dataFormatsGuide": "Veri biçimleri kılavuzu",
-  "haxAiOverview": "HAX AI'ya genel bakış"
+  "haxAiOverview": "HAX AI'ya genel bakış",
+  "shortcutContextLabel": "Kısayol bağlamı"
 }

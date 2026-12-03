@@ -1,0 +1,10 @@
+{
+  "close": "ปิด",
+  "info": "ข้อมูล",
+  "success": "เสร็จแล้ว",
+  "warning": "คำเตือน",
+  "danger": "ปัญหา",
+  "working": "กำลังทำงาน",
+  "incorrect": "ไม่ถูกต้อง",
+  "assistant": "Future"
+}

@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Kundi ikki taka grind vevstaðsins niður.",
   "saveTemplateNotConfigured": "Endapunkt til goyming av fyrimynd er ikki uppsett.",
   "savedToTemplates": "{siteName} goymdur í fyrimyndum!",
-  "unableToSaveTemplate": "Kundi ikki goyma vevstað sum fyrimynd."
+  "unableToSaveTemplate": "Kundi ikki goyma vevstað sum fyrimynd.",
+  "siteStatus": "Støða heimasíðunnar",
+  "pageCheckFix": "{count} at rætta",
+  "pageCheckReview": "{count} at eftirkanna",
+  "pageCheckClear": "Síðukanning í lagi",
+  "unpublishedChanges": "{count} óútgivnar",
+  "published": "Útgivið",
+  "pageCheckNotRun": "Síðukanning ikki koyrd",
+  "runPageCheck": "Koyr síðukanning",
+  "archived": "Skjalfest",
+  "restore": "Endurskapa",
+  "siteRestored": "{siteName} endurskapað",
+  "siteRestoreFailed": "Tað bar ikki til at endurskapa {siteName}",
+  "siteDownloadFailed": "Tað bar ikki til at taka {siteName} niður"
 }

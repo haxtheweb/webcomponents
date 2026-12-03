@@ -1,0 +1,20 @@
+{
+  "scope": "Raon",
+  "wholeSite": "An suíomh iomlán",
+  "thisPageAndBelow": "An leathanach seo agus a bhfuil faoi",
+  "rescan": "Athscan",
+  "exportCsv": "Easpórtáil CSV",
+  "density": "Dlús na sraitheanna",
+  "densityCompact": "Dlúth",
+  "densityDefault": "Compordach",
+  "densityRoomy": "Fairsing",
+  "scanning": "{done} as {total} á scanadh…",
+  "loadingRules": "Rialacha á lódáil…",
+  "scanned": "Scanadh {pages} leathanach i do bhrabhsálaí {when} · ní shábháiltear na torthaí",
+  "scannedOne": "Scanadh 1 leathanach i do bhrabhsálaí {when} · ní shábháiltear na torthaí",
+  "justNow": "díreach anois",
+  "minutesAgo": "{n} nóim. ó shin",
+  "scanFailed": "Níor chríochnaigh an scanadh.",
+  "tryAgain": "Bain triail eile as",
+  "noScreen": "Níl an scáileán seo ar fáil fós."
+}

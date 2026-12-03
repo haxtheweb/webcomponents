@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "නිරූපකයක් තෝරන්න",
+  "searchIcons": "නිරූපක සොයන්න",
+  "noIcon": "නිරූපකයක් නැත",
+  "noIconsFoundFor": "\"{search}\" සඳහා නිරූපක හමු නොවීය",
+  "noIconsAvailable": "නිරූපක ලබා ගත නොහැක",
+  "showingIcons": "නිරූපක {total} න් {shown}"
+}

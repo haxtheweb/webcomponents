@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} siden",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% klear",
-  "outlineComplete": "Klear"
+  "outlineComplete": "Klear",
+  "mapNothingTracked": "Neat op dizze side wurdt folge, dus it stiet as besocht, net as klear.",
+  "mapOutlineKey": "Ûnderdiel fan",
+  "mapRelatedKey": "Besibbe siden",
+  "mapRelatedTo": "Besibbe oan: {names}",
+  "mapShowRelated": "Besibbe siden sjen litte",
+  "tableRelated": "Besibbe siden",
+  "zoom": "Zoome",
+  "zoomFit": "De hiele kaart passend meitsje",
+  "zoomIn": "Ynzoome",
+  "zoomOut": "Útzoome"
 }

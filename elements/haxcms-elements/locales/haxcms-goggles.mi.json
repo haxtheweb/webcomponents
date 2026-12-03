@@ -7,7 +7,7 @@
   "lensFlagSay": "Arotahi haki. Kōwhiria te wāhanga e hiahia ana koe ki te pūrongo, ki te tono rānei.",
   "lensesOffSay": "Kua weto ngā arotahi. Ka mahi te pūnaha pērā i te tikanga; e whakaatu ana ngā taitapa kei te mau tonu ngā mōwhiti.",
   "followingSay": "E whai ana i a {name}: kua tāhuhia ngā mea katoa i hangaia e rātou. Pāwhiritia tētahi wāhanga kia kite ko wai anō i hanga.",
-  "putOnSay": "Kei te kite koe i ngā mea e kitea ana e te Future Traveler. Tohua tētahi mea kia kite i te āhua o tōna hanga.",
+  "putOnSay": "Kei te kite koe i tā te Future Traveler e kite ai. {lens}",
   "takeOffSay": "Kua tangohia ngā mōwhiti.",
   "holdingSay": "E pupuri ana i {tag}. Pēhia te Escape hei tuku.",
   "seeItAlone": "Tirohia ko ia anake",

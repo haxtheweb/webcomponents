@@ -7,5 +7,7 @@
   "siteSections": "Webhelyszakaszok",
   "pageOfTotal": "{current}. oldal / {total}",
   "siteGenerated": "Webhely generálva: {date}",
-  "licenseGraphic": "{license} ábra"
+  "licenseGraphic": "{license} ábra",
+  "addBanner": "Szalagcím hozzáadása",
+  "addBannerHint": "Kattintson duplán, vagy húzzon ide egy képet"
 }

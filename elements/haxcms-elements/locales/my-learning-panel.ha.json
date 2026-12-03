@@ -32,5 +32,8 @@
   "answered": "An amsa",
   "done": "An gama",
   "percentComplete": "{percent}% an kammala",
-  "complete": "An kammala"
+  "complete": "An kammala",
+  "editorTools": "Kayan aikin edita",
+  "showTracked": "Nuna abin da ake bibiya",
+  "showTrackedDetail": "Yana yi wa kowane tubali a shafi alama: abin da ke ƙirgawa zuwa ci gaba, abin da ke aika bayanai da abin da babu wanda ya bayyana. Mutanen da za su iya gyara wannan gidan yanar gizo kaɗai ke ganin wannan."
 }

@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "מאפשר מחיקת דפים מפעולות הדף, מפעולות המתווה ומתהליכי ניהול קשורים.",
   "outlineDesignerFeatureLabel": "מעצב המתווה",
   "outlineDesignerFeatureDescription": "מפעיל כלים למבנה האתר, כולל פעולות מתווה ופעולות ניהול מבנה.",
-  "styleGuideFeatureLabel": "מדריך סגנון",
-  "styleGuideFeatureDescription": "מציג גישה למדריך הסגנון בכלי הניהול ובקיצורי חיפוש הפקודות.",
   "insightsFeatureLabel": "דוחות",
   "insightsFeatureDescription": "מפעיל דוחות בניהול ובחיפוש הפקודות כך שתצוגות אנליטיקה ותובנות יהיו זמינות.",
   "siteManifestFeatureLabel": "הגדרות האתר",
   "siteManifestFeatureDescription": "שולט במקטעי הגדרות האתר עבור פרטים, בלוקים ותצורת העורך.",
   "themeManifestFeatureLabel": "הגדרות ערכת הנושא",
   "themeManifestFeatureDescription": "מפעיל את מקטע הגדרות המראה/ערכת הנושא בניהול האתר.",
+  "paletteFeatureLabel": "שינוי ערכת הצבעים",
+  "paletteFeatureDescription": "מאפשר לבעלי האתר לשנות את ערכת הצבעים. כבו כדי לשמור על ערכת הצבעים שהערכה קובעת.",
   "authorManifestFeatureLabel": "הגדרות מחבר",
   "authorManifestFeatureDescription": "מפעיל הגדרות פרופיל מחבר ומטא-נתוני מחבר בניהול האתר.",
   "seoManifestFeatureLabel": "הגדרות SEO",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "חיפוש מדיה מקוון",
   "onlineMediaFeatureDescription": "מפעיל שילובי מדיה מקוונים ומקורות חיפוש מדיה מרוחקים.",
   "communityFeatureLabel": "פנייה לקהילה",
-  "communityFeatureDescription": "מפעיל הקשר חיפוש פקודות הקשור לקהילה ופעולות פנייה."
+  "communityFeatureDescription": "מפעיל הקשר חיפוש פקודות הקשור לקהילה ופעולות פנייה.",
+  "changed": "השתנה",
+  "featureOff": "{label} כבוי",
+  "featureOn": "{label} מופעל",
+  "featuresOnCount": "{on} מתוך {total} מופעלים"
 }

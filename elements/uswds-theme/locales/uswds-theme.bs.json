@@ -7,5 +7,8 @@
   "toggleDarkMode": "Uključi/isključi tamni način",
   "pageNavigation": "Navigacija po stranicama",
   "menu": "Meni",
-  "close": "Zatvori"
+  "close": "Zatvori",
+  "footerNavigation": "Navigacija u podnožju",
+  "primaryNavigation": "Glavna navigacija",
+  "returnToTop": "Povratak na vrh"
 }

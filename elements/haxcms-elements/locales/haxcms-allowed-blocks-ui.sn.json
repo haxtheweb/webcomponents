@@ -14,5 +14,13 @@
   "selectAllButton": "Sarudza Zvose",
   "deselectAllButton": "Bvisa Kusarudza Zvose",
   "selectedOfAvailable": "{selected} zvasarudzwa / {total} zviripo",
-  "savingBlocksFailed": "Kuchengetedza mabhuroko kwakundikana: {error}"
+  "savingBlocksFailed": "Kuchengetedza mabhuroko kwakundikana: {error}",
+  "blockOff": "{title} rakadzimwa",
+  "blockOn": "{title} rakabatidzwa",
+  "blocksChanged": "Mabhuroko {count}",
+  "changed": "zvachinjwa",
+  "closePreview": "Vhara kuona",
+  "groupActions": "Mabhuroko e{category}",
+  "groupCount": "{selected} pa{total} akabatidzwa",
+  "previewOf": "Ona {title}"
 }

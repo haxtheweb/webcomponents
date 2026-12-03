@@ -14,5 +14,13 @@
   "selectAllButton": "Agħżel Kollox",
   "deselectAllButton": "Neħħi l-Għażla minn Kollox",
   "selectedOfAvailable": "{selected} magħżula / {total} disponibbli",
-  "savingBlocksFailed": "Is-salvataġġ tal-blokki falla: {error}"
+  "savingBlocksFailed": "Is-salvataġġ tal-blokki falla: {error}",
+  "blockOff": "{title} mitfi",
+  "blockOn": "{title} mixgħul",
+  "blocksChanged": "{count} blokki",
+  "changed": "mibdul",
+  "closePreview": "Agħlaq id-dehra",
+  "groupActions": "Blokki {category}",
+  "groupCount": "{selected} minn {total} mixgħula",
+  "previewOf": "Ara {title}"
 }

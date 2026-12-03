@@ -32,5 +32,8 @@
   "answered": "Imwieġeb",
   "done": "Lest",
   "percentComplete": "{percent}% komplut",
-  "complete": "Komplut"
+  "complete": "Komplut",
+  "editorTools": "Għodod tal-editur",
+  "showTracked": "Uri x'qed jiġi traċċat",
+  "showTrackedDetail": "Jimmarka kull blokk fuq il-paġna: x'jgħodd għall-progress, x'jibgħat data u x'ħadd ma ddikjara. Jarawh biss in-nies li jistgħu jeditjaw dan is-sit."
 }

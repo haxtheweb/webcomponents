@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Key numbers",
+  "flow": "Flow",
+  "flowNote": "of the five parts, across {n} lessons",
+  "cadences": "Lessons that close",
+  "cadencesNote": "end on an authentic cadence",
+  "rests": "Rests",
+  "restsNote": "blank pages, played as silence",
+  "blankPages": "Blank lesson pages",
+  "blankNote": "no content and nothing below them",
+  "lessonLevel": "Lessons are at outline level",
+  "lessonLevelAuto": "Automatic (level {n})",
+  "lessonLevelN": "Level {n}"
+}

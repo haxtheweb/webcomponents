@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} p'anqa",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% tukusqa",
-  "outlineComplete": "Tukusqa"
+  "outlineComplete": "Tukusqa",
+  "mapNothingTracked": "Kay panqapi manam imapas qatipasqachu, chayrayku watukusqa hina rikhurin, manam tukusqa hinachu.",
+  "mapOutlineKey": "Kaypa t'aqan",
+  "mapRelatedKey": "T'inkisqa panqakuna",
+  "mapRelatedTo": "Kaywan t'inkisqa: {names}",
+  "mapShowRelated": "T'inkisqa panqakunata rikuchiy",
+  "tableRelated": "T'inkisqa panqakuna",
+  "zoom": "Hatunyachiy",
+  "zoomFit": "Llapan mapata tupachiy",
+  "zoomIn": "Hatunyachiy",
+  "zoomOut": "Huch'uyyachiy"
 }

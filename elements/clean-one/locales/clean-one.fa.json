@@ -1,4 +1,8 @@
 {
   "searchSiteContent": "جستجوی محتوای سایت",
-  "typeToSearch": "برای جستجو تایپ کنید"
+  "typeToSearch": "برای جستجو تایپ کنید",
+  "skipToContent": "رفتن به محتوا",
+  "siteMenu": "منوی سایت",
+  "pageNavigation": "پیمایش صفحه",
+  "backToTop": "بازگشت به بالا"
 }

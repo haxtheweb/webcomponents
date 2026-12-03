@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "صفحے کے ایکشنز، آؤٹ لائن ایکشنز اور متعلقہ ایڈمن عمل سے صفحات حذف کرنے کی اجازت دیتا ہے۔",
   "outlineDesignerFeatureLabel": "آؤٹ لائن ڈیزائنر",
   "outlineDesignerFeatureDescription": "سائٹ کے ڈھانچے کے ٹولز فعال کرتا ہے، بشمول آؤٹ لائن ایکشنز اور ڈھانچے کے ایڈمن آپریشنز۔",
-  "styleGuideFeatureLabel": "اسٹائل گائیڈ",
-  "styleGuideFeatureDescription": "ایڈمن ٹولز اور کمانڈ سرچ شارٹ کٹس میں اسٹائل گائیڈ تک رسائی دکھاتا ہے۔",
   "insightsFeatureLabel": "رپورٹس",
   "insightsFeatureDescription": "ایڈمن اور کمانڈ سرچ میں رپورٹس فعال کرتا ہے تاکہ تجزیات اور بصیرت کے ویوز دستیاب ہوں۔",
   "siteManifestFeatureLabel": "سائٹ کی ترتیبات",
   "siteManifestFeatureDescription": "تفصیلات، بلاکس اور ایڈیٹر کی ترتیب کے لیے سائٹ کی ترتیبات کے حصوں کو کنٹرول کرتا ہے۔",
   "themeManifestFeatureLabel": "تھیم کی ترتیبات",
   "themeManifestFeatureDescription": "سائٹ انتظامیہ میں ظاہری شکل/تھیم کی ترتیبات کا حصہ فعال کرتا ہے۔",
+  "paletteFeatureLabel": "پیلیٹ بدلیں",
+  "paletteFeatureDescription": "سائٹ مالکان کو رنگوں کا پیلیٹ بدلنے دیتا ہے۔ کٹ کا مقرر کردہ پیلیٹ برقرار رکھنے کے لیے بند کریں۔",
   "authorManifestFeatureLabel": "مصنف کی ترتیبات",
   "authorManifestFeatureDescription": "سائٹ انتظامیہ میں مصنف کی پروفائل اور مصنف کے میٹا ڈیٹا کی ترتیبات فعال کرتا ہے۔",
   "seoManifestFeatureLabel": "SEO کی ترتیبات",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "آن لائن میڈیا تلاش",
   "onlineMediaFeatureDescription": "آن لائن میڈیا انضمام اور ریموٹ میڈیا تلاش کے ذرائع فعال کرتا ہے۔",
   "communityFeatureLabel": "کمیونٹی رابطہ",
-  "communityFeatureDescription": "کمیونٹی سے متعلق کمانڈ سرچ سیاق و سباق اور رابطے پر مبنی ایکشنز فعال کرتا ہے۔"
+  "communityFeatureDescription": "کمیونٹی سے متعلق کمانڈ سرچ سیاق و سباق اور رابطے پر مبنی ایکشنز فعال کرتا ہے۔",
+  "changed": "تبدیل شدہ",
+  "featureOff": "{label} بند",
+  "featureOn": "{label} آن",
+  "featuresOnCount": "{total} میں سے {on} آن"
 }

@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Tiyanata manaraq apamuchkaspa evergreen navegadorkunata mañay.",
   "unableToLoadSiteDetails": "Mana atikunchu tiyanap detallenkunata apamuyta.",
   "noSiteDetails": "Mana tiyanap detallenkuna kanchu.",
-  "save": "Waqaychay"
+  "save": "Waqaychay",
+  "changed": "tikrasqa",
+  "off": "Wañusqa",
+  "on": "Kawsachisqa",
+  "titleRequired": "Kitipaq huk sutita qillqay."
 }

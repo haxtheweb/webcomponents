@@ -23,6 +23,7 @@
   "x": "X",
   "demoLabel": "Sobre aquesta demostració",
   "demoTag": "Demo",
+  "demoOptions": "Opcions de demostració",
   "demoNotice": "Aquí no hi ha cap servidor, així que res del que canviïs es desa.",
   "demoNoticeShort": "No es desa res.",
   "githubLink": "HAX a GitHub",

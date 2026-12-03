@@ -23,6 +23,7 @@
   "x": "X",
   "demoLabel": "Om denne demo",
   "demoTag": "Demo",
+  "demoOptions": "Demoindstillinger",
   "demoNotice": "Der er ingen backend her, så intet, du ændrer, bliver gemt.",
   "demoNoticeShort": "Intet bliver gemt.",
   "githubLink": "HAX på GitHub",

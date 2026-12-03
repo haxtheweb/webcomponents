@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "アイコンを選択",
+  "searchIcons": "アイコンを検索",
+  "noIcon": "アイコンなし",
+  "noIconsFoundFor": "「{search}」に一致するアイコンは見つかりませんでした",
+  "noIconsAvailable": "利用できるアイコンはありません",
+  "showingIcons": "{total} 個中 {shown} 個のアイコン"
+}

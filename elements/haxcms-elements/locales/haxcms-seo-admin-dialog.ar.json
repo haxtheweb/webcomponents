@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "تعذّر تحميل إعدادات SEO.",
   "noSeoSettings": "لا توجد إعدادات SEO متاحة.",
   "normalizeSlugs": "توحيد المسارات المختصرة",
-  "save": "حفظ"
+  "save": "حفظ",
+  "changed": "تغيّر",
+  "hasChanges": "به تغييرات",
+  "off": "متوقف",
+  "on": "مفعّل",
+  "seo": "SEO"
 }

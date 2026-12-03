@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "Trenutačno aktivna i odabrana paleta",
   "currentlyActivePalette": "Trenutačno aktivna paleta",
   "selectedPaletteToApply": "Odabrana paleta za primjenu",
-  "paletteNumber": "Paleta {number}"
+  "paletteNumber": "Paleta {number}",
+  "activePaletteLabel": "Aktivna paleta",
+  "colorNumber": "Boja {number}"
 }

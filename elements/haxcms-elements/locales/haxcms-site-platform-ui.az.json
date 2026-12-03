@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Səhifə əməliyyatlarından, struktur əməliyyatlarından və əlaqəli idarəetmə proseslərindən səhifələri silməyə imkan verir.",
   "outlineDesignerFeatureLabel": "Struktur dizayneri",
   "outlineDesignerFeatureDescription": "Struktur əməliyyatları və Struktur idarəetmə əməliyyatları daxil olmaqla sayt strukturu alətlərini aktivləşdirir.",
-  "styleGuideFeatureLabel": "Üslub bələdçisi",
-  "styleGuideFeatureDescription": "İdarəetmə alətlərində və əmr axtarışı qısayollarında Üslub bələdçisinə girişi göstərir.",
   "insightsFeatureLabel": "Hesabatlar",
   "insightsFeatureDescription": "Analitika və təhlil görünüşlərinin əlçatan olması üçün idarəetmədə və əmr axtarışında Hesabatları aktivləşdirir.",
   "siteManifestFeatureLabel": "Sayt parametrləri",
   "siteManifestFeatureDescription": "Təfərrüatlar, Bloklar və Redaktor konfiqurasiyası üçün Sayt parametrləri bölmələrini idarə edir.",
   "themeManifestFeatureLabel": "Mövzu parametrləri",
   "themeManifestFeatureDescription": "Sayt idarəetməsində Görünüş/Mövzu parametrləri bölməsini aktivləşdirir.",
+  "paletteFeatureLabel": "Palitranı dəyiş",
+  "paletteFeatureDescription": "Sayt sahiblərinə rəng palitrasını dəyişməyə imkan verir. Dəstin təyin etdiyi palitranı saxlamaq üçün söndürün.",
   "authorManifestFeatureLabel": "Müəllif parametrləri",
   "authorManifestFeatureDescription": "Sayt idarəetməsində müəllif profili və müəllif metaməlumatları parametrlərini aktivləşdirir.",
   "seoManifestFeatureLabel": "SEO parametrləri",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Onlayn media axtarışı",
   "onlineMediaFeatureDescription": "Onlayn media inteqrasiyalarını və uzaq media axtarış mənbələrini aktivləşdirir.",
   "communityFeatureLabel": "İcma ilə əlaqə",
-  "communityFeatureDescription": "İcma ilə bağlı əmr axtarışı kontekstini və əlaqəyönümlü əməliyyatları aktivləşdirir."
+  "communityFeatureDescription": "İcma ilə bağlı əmr axtarışı kontekstini və əlaqəyönümlü əməliyyatları aktivləşdirir.",
+  "changed": "dəyişib",
+  "featureOff": "{label} söndürülüb",
+  "featureOn": "{label} yandırılıb",
+  "featuresOnCount": "{total} funksiyadan {on} aktivdir"
 }

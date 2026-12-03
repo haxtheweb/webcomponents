@@ -14,5 +14,13 @@
   "selectAllButton": "Zaznacz wszystko",
   "deselectAllButton": "Odznacz wszystko",
   "selectedOfAvailable": "Wybrano {selected} / dostępnych {total}",
-  "savingBlocksFailed": "Zapisywanie bloków nie powiodło się: {error}"
+  "savingBlocksFailed": "Zapisywanie bloków nie powiodło się: {error}",
+  "blockOff": "{title} wyłączony",
+  "blockOn": "{title} włączony",
+  "blocksChanged": "Bloki: {count}",
+  "changed": "zmieniono",
+  "closePreview": "Zamknij podgląd",
+  "groupActions": "Bloki: {category}",
+  "groupCount": "Włączone: {selected} z {total}",
+  "previewOf": "Podgląd: {title}"
 }

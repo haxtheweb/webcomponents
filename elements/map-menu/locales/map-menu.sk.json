@@ -1,8 +1,3 @@
 {
-  "pageIsUnpublished": "Stránka nie je zverejnená",
-  "progressDone": "Hotovo",
-  "progressInProgress": "Prebieha",
-  "progressVisited": "Navštívené",
-  "progressPercentComplete": "Dokončené na {percent} %",
-  "progressComplete": "Dokončené"
+  "pageIsUnpublished": "Stránka nie je zverejnená"
 }

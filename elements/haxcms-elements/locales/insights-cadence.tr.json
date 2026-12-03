@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Temel sayılar",
+  "flow": "Akış",
+  "flowNote": "beş bölümden, {n} ders boyunca",
+  "cadences": "Kapanan dersler",
+  "cadencesNote": "tam kadansla biter",
+  "rests": "Suslar",
+  "restsNote": "boş sayfalar, sessizlik olarak çalınır",
+  "blankPages": "Boş ders sayfaları",
+  "blankNote": "içerik yok ve altında hiçbir şey yok",
+  "lessonLevel": "Derslerin ana hat düzeyi",
+  "lessonLevelAuto": "Otomatik (düzey {n})",
+  "lessonLevelN": "Düzey {n}"
+}

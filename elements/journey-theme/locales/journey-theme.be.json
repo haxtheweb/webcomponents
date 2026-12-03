@@ -7,5 +7,7 @@
   "siteSections": "Раздзелы сайта",
   "pageOfTotal": "Старонка {current} з {total}",
   "siteGenerated": "Сайт згенераваны: {date}",
-  "licenseGraphic": "Значок {license}"
+  "licenseGraphic": "Значок {license}",
+  "addBanner": "Дадаць банер",
+  "addBannerHint": "Двойчы пстрыкніце або перацягніце выяву сюды"
 }

@@ -148,15 +148,5 @@
   "hair6": "فیروزی",
   "hair7": "نیل",
   "hair8": "بھورا",
-  "hair9": "سنہرا",
-  "look": "ظاہری شکل",
-  "style": "انداز",
-  "gear": "سازوسامان",
-  "extras": "اضافی",
-  "body": "جسم",
-  "faceItem": "چشمہ",
-  "accessory": "گلے کا زیور",
-  "previous": "پچھلا {name}",
-  "next": "اگلا {name}",
-  "variant": "{total} میں سے {current}"
+  "hair9": "سنہرا"
 }

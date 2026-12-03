@@ -43,5 +43,7 @@
   "appearanceNote": "Theme, Palette, Branding und Layoutbereiche deiner Website konfigurieren.",
   "noAppearanceSettings": "Keine Einstellungen zum Erscheinungsbild verfügbar.",
   "themePreview": "Theme-Vorschau",
-  "save": "Speichern"
+  "save": "Speichern",
+  "accentNone": "Keine",
+  "changed": "geändert"
 }

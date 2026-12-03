@@ -148,15 +148,5 @@
   "hair6": "Firuzəyi",
   "hair7": "İndiqo",
   "hair8": "Qəhvəyi",
-  "hair9": "Sarışın",
-  "look": "Görünüş",
-  "style": "Stil",
-  "gear": "Avadanlıq",
-  "extras": "Əlavələr",
-  "body": "Bədən",
-  "faceItem": "Eynək",
-  "accessory": "Boyun aksesuarı",
-  "previous": "Əvvəlki {name}",
-  "next": "Növbəti {name}",
-  "variant": "{total} içindən {current}"
+  "hair9": "Sarışın"
 }

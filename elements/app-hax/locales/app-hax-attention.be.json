@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Патрабуе вашай увагі",
+  "needsAttentionLabel": "Патрабуе вашай увагі: {summary}",
+  "pageCheck": "Праверка старонкі",
+  "notPublished": "Яшчэ не апублікавана",
+  "sitesToFix": "Сайтаў для выпраўлення: {count}",
+  "siteToFix": "1 сайт для выпраўлення",
+  "sitesToReview": "Для прагляду: {count}",
+  "sitesUnpublished": "З неапублікаванымі зменамі: {count}",
+  "allClear": "З усімі вашымі сайтамі ўсё ў парадку",
+  "nothingYet": "Нічога не патрабуе вашай увагі",
+  "pageCheckFix": "Праверка старонкі: выправіць {count}",
+  "pageCheckReview": "Праверка старонкі: праглядзець {count}",
+  "unpublishedChange": "1 неапублікаваная змена",
+  "unpublishedChanges": "Неапублікаваных змен: {count}"
+}

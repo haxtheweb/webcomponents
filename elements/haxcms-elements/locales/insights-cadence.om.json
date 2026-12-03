@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Lakkoofsota ijoo",
+  "flow": "Yaa'insa",
+  "flowNote": "kutaalee shanan keessaa, barnoota {n} keessatti",
+  "cadences": "Barnoota cufaman",
+  "cadencesNote": "xumura dhugaatiin xumuramu",
+  "rests": "Boqonnaawwan",
+  "restsNote": "fuulota duwwaa, akka callisaatti taphataman",
+  "blankPages": "Fuulota barnootaa duwwaa",
+  "blankNote": "qabiyyee hin qaban, homaa isaan jala hin jiru",
+  "lessonLevel": "Barnoonni sadarkaa karooraa irra jiru",
+  "lessonLevelAuto": "Ofumaan (sadarkaa {n})",
+  "lessonLevelN": "Sadarkaa {n}"
+}

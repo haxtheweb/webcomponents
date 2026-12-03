@@ -1,0 +1,20 @@
+{
+  "scope": "વ્યાપ",
+  "wholeSite": "આખી સાઇટ",
+  "thisPageAndBelow": "આ પાનું અને નીચેનાં",
+  "rescan": "ફરી સ્કૅન કરો",
+  "exportCsv": "CSV નિકાસ કરો",
+  "density": "પંક્તિની ઘનતા",
+  "densityCompact": "સંક્ષિપ્ત",
+  "densityDefault": "આરામદાયક",
+  "densityRoomy": "મોકળું",
+  "scanning": "{total} માંથી {done} સ્કૅન કરી રહ્યાં છીએ…",
+  "loadingRules": "નિયમો લોડ થઈ રહ્યા છે…",
+  "scanned": "{when} તમારા બ્રાઉઝરમાં {pages} પાનાં સ્કૅન કર્યાં · પરિણામો સાચવાતાં નથી",
+  "scannedOne": "{when} તમારા બ્રાઉઝરમાં 1 પાનું સ્કૅન કર્યું · પરિણામો સાચવાતાં નથી",
+  "justNow": "હમણાં જ",
+  "minutesAgo": "{n} મિનિટ પહેલાં",
+  "scanFailed": "સ્કૅન પૂર્ણ થયું નહીં.",
+  "tryAgain": "ફરી પ્રયાસ કરો",
+  "noScreen": "આ સ્ક્રીન હજી ઉપલબ્ધ નથી."
+}

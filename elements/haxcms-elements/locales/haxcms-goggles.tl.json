@@ -7,7 +7,7 @@
   "lensFlagSay": "Flag lens. Piliin ang bahaging gusto mong i-ulat o hilingin.",
   "lensesOffSay": "Naka-off ang mga lens. Gumagana ang sistema gaya ng dati; ipinapakita ng mga gilid na suot pa rin ang goggles.",
   "followingSay": "Sinusundan si {name}: naka-outline ang lahat ng ginawa nila. I-click ang anumang bahagi para makita kung sino pa ang gumawa nito.",
-  "putOnSay": "Nakikita mo ang nakikita ng Future Traveler. Ituro sa kahit ano para makita kung paano ito ginawa.",
+  "putOnSay": "Nakikita mo ang nakikita ng Future Traveler. {lens}",
   "takeOffSay": "Tinanggal ang goggles.",
   "holdingSay": "Nakahinto sa {tag}. Pindutin ang Escape para bitawan.",
   "seeItAlone": "Tingnan ito nang mag-isa",

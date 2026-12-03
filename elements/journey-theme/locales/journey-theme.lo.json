@@ -7,5 +7,7 @@
   "siteSections": "ພາກສ່ວນເວັບໄຊ",
   "pageOfTotal": "ໜ້າ {current} ຈາກ {total}",
   "siteGenerated": "ສ້າງເວັບໄຊເມື່ອ: {date}",
-  "licenseGraphic": "ກຣາຟິກ {license}"
+  "licenseGraphic": "ກຣາຟິກ {license}",
+  "addBanner": "ເພີ່ມປ້າຍໂຄສະນາ",
+  "addBannerHint": "ຄລິກສອງເທື່ອ, ຫຼື ວາງຮູບບ່ອນນີ້"
 }

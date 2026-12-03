@@ -7,5 +7,7 @@
   "siteSections": "וועבזײַטל־אָפּטיילן",
   "pageOfTotal": "זײַט {current} פֿון {total}",
   "siteGenerated": "וועבזײַטל גענערירט: {date}",
-  "licenseGraphic": "גראַפֿיק פֿון {license}"
+  "licenseGraphic": "גראַפֿיק פֿון {license}",
+  "addBanner": "צולייגן אַ באַנער",
+  "addBannerHint": "טאָפּל־קליקט, אָדער וואַרפֿט אַהער אַ בילד"
 }

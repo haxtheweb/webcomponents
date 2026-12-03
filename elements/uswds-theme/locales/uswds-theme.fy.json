@@ -7,5 +7,8 @@
   "toggleDarkMode": "Tsjustere modus wikselje",
   "pageNavigation": "Sidenavigaasje",
   "menu": "Menu",
-  "close": "Slute"
+  "close": "Slute",
+  "footerNavigation": "Navigaasje yn de foettekst",
+  "primaryNavigation": "Haadnavigaasje",
+  "returnToTop": "Werom nei boppe"
 }

@@ -7,7 +7,7 @@
   "lensFlagSay": "Lensa tandai. Pilih bagian yang ingin Anda laporkan atau harapkan.",
   "lensesOffSay": "Lensa mati. Sistem bekerja seperti biasa; bingkainya menunjukkan kacamata masih terpasang.",
   "followingSay": "Mengikuti {name}: semua yang mereka buat diberi garis tepi. Klik bagian mana pun untuk melihat siapa lagi yang membuatnya.",
-  "putOnSay": "Anda melihat apa yang dilihat Future Traveler. Arahkan ke apa saja untuk melihat cara pembuatannya.",
+  "putOnSay": "Anda melihat apa yang dilihat Future Traveler. {lens}",
   "takeOffSay": "Kacamata dilepas.",
   "holdingSay": "Tertahan pada {tag}. Tekan Escape untuk melepas.",
   "seeItAlone": "Lihat tersendiri",

@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} પૃષ્ઠો",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% પૂર્ણ",
-  "outlineComplete": "પૂર્ણ"
+  "outlineComplete": "પૂર્ણ",
+  "mapNothingTracked": "આ પાના પર કંઈ ટ્રૅક થતું નથી, તેથી તે મુલાકાત લીધેલું દેખાય છે, પૂર્ણ નહીં.",
+  "mapOutlineKey": "આનો ભાગ",
+  "mapRelatedKey": "સંબંધિત પાનાં",
+  "mapRelatedTo": "આની સાથે સંબંધિત: {names}",
+  "mapShowRelated": "સંબંધિત પાનાં બતાવો",
+  "tableRelated": "સંબંધિત પાનાં",
+  "zoom": "ઝૂમ",
+  "zoomFit": "આખો નકશો બંધબેસાડો",
+  "zoomIn": "ઝૂમ ઇન",
+  "zoomOut": "ઝૂમ આઉટ"
 }

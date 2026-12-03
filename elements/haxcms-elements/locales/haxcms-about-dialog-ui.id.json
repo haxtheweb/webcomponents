@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Jelajahi kontrak API situs di {openapi}.",
   "learnMoreInTheHaxEcosystem": "Pelajari lebih lanjut di ekosistem HAX:",
   "dataFormatsGuide": "Panduan format data",
-  "haxAiOverview": "Ikhtisar AI HAX"
+  "haxAiOverview": "Ikhtisar AI HAX",
+  "shortcutContextLabel": "Konteks pintasan"
 }

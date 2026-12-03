@@ -32,5 +32,8 @@
   "answered": "Atebwyd",
   "done": "Wedi'i wneud",
   "percentComplete": "{percent}% wedi'i gwblhau",
-  "complete": "Wedi'i gwblhau"
+  "complete": "Wedi'i gwblhau",
+  "editorTools": "Offer golygydd",
+  "showTracked": "Dangos beth sy'n cael ei dracio",
+  "showTrackedDetail": "Yn nodi pob bloc ar y dudalen: beth sy'n cyfrif tuag at gynnydd, beth sy'n anfon data a beth nad oes neb wedi'i ddatgan. Dim ond pobl sy'n gallu golygu'r wefan hon sy'n gweld hyn."
 }

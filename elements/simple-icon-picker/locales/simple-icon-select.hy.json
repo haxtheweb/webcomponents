@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Ընտրեք պատկերակ",
+  "searchIcons": "Որոնել պատկերակներ",
+  "noIcon": "Առանց պատկերակի",
+  "noIconsFoundFor": "«{search}»-ի համար պատկերակներ չեն գտնվել",
+  "noIconsAvailable": "Պատկերակներ հասանելի չեն",
+  "showingIcons": "{shown}՝ {total} պատկերակից"
+}

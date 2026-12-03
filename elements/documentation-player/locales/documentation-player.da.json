@@ -42,5 +42,6 @@
   "loadFailed": "Kunne ikke indlæses",
   "reviewed": "Rundvisning gennemgået",
   "awaitingReview": "Rundvisning afventer gennemgang",
-  "stale": "Rundvisningen kan være forældet"
+  "stale": "Rundvisningen kan være forældet",
+  "topics": "Emner"
 }

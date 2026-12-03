@@ -7,5 +7,7 @@
   "siteSections": "Seksionet e sajtit",
   "pageOfTotal": "Faqja {current} nga {total}",
   "siteGenerated": "Sajti u gjenerua: {date}",
-  "licenseGraphic": "Grafika e {license}"
+  "licenseGraphic": "Grafika e {license}",
+  "addBanner": "Shto një baner",
+  "addBannerHint": "Klikoni dy herë ose hidhni një imazh këtu"
 }

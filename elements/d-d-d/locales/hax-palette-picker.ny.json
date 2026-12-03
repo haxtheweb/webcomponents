@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "Mitundu yomwe ikugwira ntchito ndi yosankhidwa",
   "currentlyActivePalette": "Mitundu yomwe ikugwira ntchito",
   "selectedPaletteToApply": "Mitundu yosankhidwa kuti iikidwe",
-  "paletteNumber": "Mitundu {number}"
+  "paletteNumber": "Mitundu {number}",
+  "activePaletteLabel": "Mitundu yogwira ntchito",
+  "colorNumber": "Mtundu {number}"
 }

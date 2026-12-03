@@ -23,6 +23,7 @@
   "x": "X",
   "demoLabel": "O ovoj demonstraciji",
   "demoTag": "Demo",
+  "demoOptions": "Mogućnosti demonstracije",
   "demoNotice": "Ovdje nema pozadinskog sustava, pa se ništa što promijenite ne sprema.",
   "demoNoticeShort": "Ništa se ne sprema.",
   "githubLink": "HAX na GitHubu",

@@ -9,5 +9,6 @@
   "novice": "מתחיל",
   "expert": "מומחה",
   "toolbarPreviewAlt": "תצוגה מקדימה של סרגל העריכה עבור {audience}",
-  "savingEditorSettingsFailed": "שמירת הגדרות העורך נכשלה: {error}"
+  "savingEditorSettingsFailed": "שמירת הגדרות העורך נכשלה: {error}",
+  "changed": "השתנה"
 }

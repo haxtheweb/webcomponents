@@ -148,15 +148,5 @@
   "hair6": "청록",
   "hair7": "남색",
   "hair8": "갈색",
-  "hair9": "금발",
-  "look": "외모",
-  "style": "스타일",
-  "gear": "장비",
-  "extras": "추가 옵션",
-  "body": "체형",
-  "faceItem": "안경",
-  "accessory": "목 장식",
-  "previous": "이전 {name}",
-  "next": "다음 {name}",
-  "variant": "{total}개 중 {current}번째"
+  "hair9": "금발"
 }

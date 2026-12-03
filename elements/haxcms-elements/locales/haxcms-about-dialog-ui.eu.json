@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Arakatu gunearen API kontratua hemen: {openapi}.",
   "learnMoreInTheHaxEcosystem": "Ikasi gehiago HAX ekosisteman:",
   "dataFormatsGuide": "Datu-formatuen gida",
-  "haxAiOverview": "HAX AI ikuspegi orokorra"
+  "haxAiOverview": "HAX AI ikuspegi orokorra",
+  "shortcutContextLabel": "Lasterbidearen testuingurua"
 }

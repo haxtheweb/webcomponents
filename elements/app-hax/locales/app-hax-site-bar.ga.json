@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Ní féidir creatlach an tsuímh a íoslódáil.",
   "saveTemplateNotConfigured": "Níl críochphointe sábhála an teimpléid cumraithe.",
   "savedToTemplates": "{siteName} sábháilte sna teimpléid!",
-  "unableToSaveTemplate": "Ní féidir an suíomh a shábháil mar theimpléad."
+  "unableToSaveTemplate": "Ní féidir an suíomh a shábháil mar theimpléad.",
+  "siteStatus": "Stádas an tsuímh",
+  "pageCheckFix": "{count} le deisiú",
+  "pageCheckReview": "{count} le hathbhreithniú",
+  "pageCheckClear": "Seiceáil leathanaigh in ord",
+  "unpublishedChanges": "{count} neamhfhoilsithe",
+  "published": "Foilsithe",
+  "pageCheckNotRun": "Níor ritheadh seiceáil leathanaigh",
+  "runPageCheck": "Rith seiceáil leathanaigh",
+  "archived": "Cartlannaithe",
+  "restore": "Athchóirigh",
+  "siteRestored": "Athchóiríodh {siteName}",
+  "siteRestoreFailed": "Ní féidir {siteName} a athchóiriú",
+  "siteDownloadFailed": "Ní féidir {siteName} a íoslódáil"
 }

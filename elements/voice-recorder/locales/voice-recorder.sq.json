@@ -1,0 +1,12 @@
+{
+  "starting": "Po niset mikrofoni",
+  "record": "Regjistro",
+  "stop": "Ndalo",
+  "recordAgain": "Regjistro përsëri",
+  "preview": "Dëgjo paraprakisht",
+  "pausePreview": "Pauzë",
+  "save": "Ruaj",
+  "recordingTime": "Koha e regjistrimit",
+  "recordingStarted": "Regjistrimi filloi",
+  "recordingStopped": "Regjistrimi u ndal"
+}

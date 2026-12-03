@@ -148,15 +148,5 @@
   "hair6": "سبزآبی",
   "hair7": "نیلی",
   "hair8": "قهوه‌ای",
-  "hair9": "بور",
-  "look": "ظاهر",
-  "style": "سبک",
-  "gear": "تجهیزات",
-  "extras": "موارد اضافی",
-  "body": "بدن",
-  "faceItem": "عینک",
-  "accessory": "اکسسوری گردن",
-  "previous": "{name} قبلی",
-  "next": "{name} بعدی",
-  "variant": "{current} از {total}"
+  "hair9": "بور"
 }

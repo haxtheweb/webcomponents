@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Nije moguće učitati SEO postavke.",
   "noSeoSettings": "Nema dostupnih SEO postavki.",
   "normalizeSlugs": "Normaliziraj slugove",
-  "save": "Spremi"
+  "save": "Spremi",
+  "changed": "promijenjeno",
+  "hasChanges": "ima promjene",
+  "off": "Isključeno",
+  "on": "Uključeno",
+  "seo": "SEO"
 }

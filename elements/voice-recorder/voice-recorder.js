@@ -5,6 +5,7 @@
 import { LitElement, html, css, nothing } from "lit";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import { DDDBlockStyles } from "@haxtheweb/d-d-d/lib/DDDBlock.js";
+import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { Recorder } from "./lib/vmsg-fork.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
@@ -28,7 +29,7 @@ export function recordingTime(msecs) {
  *   the MP3 Blob
  * @fires vmsg-ready - the microphone and encoder are ready to record
  */
-class VoiceRecorder extends DDDSuper(LitElement) {
+class VoiceRecorder extends I18NMixin(DDDSuper(LitElement)) {
   static get tag() {
     return "voice-recorder";
   }
@@ -62,6 +63,7 @@ class VoiceRecorder extends DDDSuper(LitElement) {
     this._preview = null;
     this._timer = null;
     this.t = {
+      ...this.t,
       starting: "Starting the microphone",
       record: "Record",
       stop: "Stop",
@@ -73,6 +75,12 @@ class VoiceRecorder extends DDDSuper(LitElement) {
       recordingStarted: "Recording started",
       recordingStopped: "Recording stopped",
     };
+    this.registerLocalization({
+      context: this,
+      localesPath:
+        new URL("./locales/voice-recorder.en.json", import.meta.url).href +
+        "/../",
+    });
   }
 
   static get styles() {

@@ -9,5 +9,6 @@
   "novice": "Nybegynner",
   "expert": "Ekspert",
   "toolbarPreviewAlt": "Forhåndsvisning av redigeringsverktøylinjen for {audience}",
-  "savingEditorSettingsFailed": "Lagring av editorinnstillinger mislyktes: {error}"
+  "savingEditorSettingsFailed": "Lagring av editorinnstillinger mislyktes: {error}",
+  "changed": "endret"
 }

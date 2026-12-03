@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "ဆိုက် API စာချုပ်ကို {openapi} တွင် စူးစမ်းပါ။",
   "learnMoreInTheHaxEcosystem": "HAX ecosystem တွင် ပိုမိုလေ့လာပါ:",
   "dataFormatsGuide": "ဒေတာ ဖော်မတ် လမ်းညွှန်",
-  "haxAiOverview": "HAX AI ခြုံငုံသုံးသပ်ချက်"
+  "haxAiOverview": "HAX AI ခြုံငုံသုံးသပ်ချက်",
+  "shortcutContextLabel": "ဖြတ်လမ်း အခြေအနေ"
 }

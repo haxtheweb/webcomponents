@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Galugarin ang API contract ng site sa {openapi}.",
   "learnMoreInTheHaxEcosystem": "Matuto pa sa HAX ecosystem:",
   "dataFormatsGuide": "Gabay sa mga format ng data",
-  "haxAiOverview": "Pangkalahatang-ideya ng HAX AI"
+  "haxAiOverview": "Pangkalahatang-ideya ng HAX AI",
+  "shortcutContextLabel": "Konteksto ng shortcut"
 }

@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "Bảng màu đang dùng và đã chọn",
   "currentlyActivePalette": "Bảng màu đang dùng",
   "selectedPaletteToApply": "Bảng màu đã chọn để áp dụng",
-  "paletteNumber": "Bảng màu {number}"
+  "paletteNumber": "Bảng màu {number}",
+  "activePaletteLabel": "Bảng màu đang dùng",
+  "colorNumber": "Màu {number}"
 }

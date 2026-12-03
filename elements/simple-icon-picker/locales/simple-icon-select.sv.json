@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Välj en ikon",
+  "searchIcons": "Sök ikoner",
+  "noIcon": "Ingen ikon",
+  "noIconsFoundFor": "Inga ikoner hittades för \"{search}\"",
+  "noIconsAvailable": "Inga ikoner tillgängliga",
+  "showingIcons": "{shown} av {total} ikoner"
+}

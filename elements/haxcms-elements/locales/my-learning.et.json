@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} lehte",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% valmis",
-  "outlineComplete": "Valmis"
+  "outlineComplete": "Valmis",
+  "mapNothingTracked": "Sellel lehel ei jälgita midagi, seega kuvatakse see külastatuna, mitte tehtuna.",
+  "mapOutlineKey": "Osa",
+  "mapRelatedKey": "Seotud lehed",
+  "mapRelatedTo": "Seotud: {names}",
+  "mapShowRelated": "Näita seotud lehti",
+  "tableRelated": "Seotud lehed",
+  "zoom": "Suum",
+  "zoomFit": "Mahuta kogu kaart",
+  "zoomIn": "Suurenda",
+  "zoomOut": "Vähenda"
 }

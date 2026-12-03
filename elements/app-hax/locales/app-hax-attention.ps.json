@@ -1,0 +1,16 @@
+{
+  "needsAttention": "ستاسو پاملرنې ته اړتیا لري",
+  "needsAttentionLabel": "ستاسو پاملرنې ته اړتیا لري: {summary}",
+  "pageCheck": "د پاڼې کتنه",
+  "notPublished": "لا خپره شوې نه ده",
+  "sitesToFix": "د سمولو لپاره {count} سایټونه",
+  "siteToFix": "د سمولو لپاره ۱ سایټ",
+  "sitesToReview": "د بیاکتنې لپاره {count}",
+  "sitesUnpublished": "{count} له ناخپرو بدلونونو سره",
+  "allClear": "ستاسو ټول سایټونه سم دي",
+  "nothingYet": "هیڅ شی ستاسو پاملرنې ته اړتیا نه لري",
+  "pageCheckFix": "د پاڼې کتنه: د سمولو لپاره {count}",
+  "pageCheckReview": "د پاڼې کتنه: د بیاکتنې لپاره {count}",
+  "unpublishedChange": "۱ ناخپور بدلون",
+  "unpublishedChanges": "{count} ناخپاره بدلونونه"
+}

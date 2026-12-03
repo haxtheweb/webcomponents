@@ -23,6 +23,7 @@
   "x": "X",
   "demoLabel": "이 데모 정보",
   "demoTag": "데모",
+  "demoOptions": "데모 옵션",
   "demoNotice": "여기에는 백엔드가 없으므로 변경한 내용은 저장되지 않습니다.",
   "demoNoticeShort": "아무것도 저장되지 않습니다.",
   "githubLink": "GitHub의 HAX",

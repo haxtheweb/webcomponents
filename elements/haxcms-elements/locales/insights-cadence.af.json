@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Sleutelgetalle",
+  "flow": "Vloei",
+  "flowNote": "van die vyf dele, oor {n} lesse",
+  "cadences": "Lesse wat afsluit",
+  "cadencesNote": "eindig op 'n outentieke kadens",
+  "rests": "Rustekens",
+  "restsNote": "leë bladsye, as stilte gespeel",
+  "blankPages": "Leë lesbladsye",
+  "blankNote": "geen inhoud en niks onder hulle nie",
+  "lessonLevel": "Lesse is op raamwerkvlak",
+  "lessonLevelAuto": "Outomaties (vlak {n})",
+  "lessonLevelN": "Vlak {n}"
+}

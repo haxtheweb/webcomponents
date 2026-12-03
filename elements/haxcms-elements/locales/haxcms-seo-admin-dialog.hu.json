@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Nem sikerült betölteni a SEO-beállításokat.",
   "noSeoSettings": "Nincsenek elérhető SEO-beállítások.",
   "normalizeSlugs": "Slugok normalizálása",
-  "save": "Mentés"
+  "save": "Mentés",
+  "changed": "módosítva",
+  "hasChanges": "módosítások vannak",
+  "off": "Ki",
+  "on": "Be",
+  "seo": "SEO"
 }

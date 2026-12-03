@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Funa izikhangeli ezihlala zihlaziyiwe ngaphambi kokulayisha amava esayithi.",
   "unableToLoadSiteDetails": "Ayikwazi ukulayisha iinkcukacha zesayithi.",
   "noSiteDetails": "Akukho nkcukacha zesayithi zikhoyo.",
-  "save": "Gcina"
+  "save": "Gcina",
+  "changed": "kutshintshiwe",
+  "off": "Kuvaliwe",
+  "on": "Kuvuliwe",
+  "titleRequired": "Faka isihloko sesiza."
 }

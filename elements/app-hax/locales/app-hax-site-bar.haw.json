@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "ʻAʻole hiki ke hoʻoiho i ka iwi pūnaewele.",
   "saveTemplateNotConfigured": "ʻAʻole i hoʻonohonoho ʻia ka wēlau mālama kumu hoʻohālike.",
   "savedToTemplates": "Ua mālama ʻia ʻo {siteName} i nā kumu hoʻohālike!",
-  "unableToSaveTemplate": "ʻAʻole hiki ke mālama i ka pūnaewele ma ke ʻano kumu hoʻohālike."
+  "unableToSaveTemplate": "ʻAʻole hiki ke mālama i ka pūnaewele ma ke ʻano kumu hoʻohālike.",
+  "siteStatus": "Kūlana pūnaewele",
+  "pageCheckFix": "{count} e hoʻoponopono",
+  "pageCheckReview": "{count} e nānā",
+  "pageCheckClear": "Maikaʻi ka nānā ʻaoʻao",
+  "unpublishedChanges": "{count} i paʻi ʻole ʻia",
+  "published": "Paʻi ʻia",
+  "pageCheckNotRun": "ʻAʻole i holo ka nānā ʻaoʻao",
+  "runPageCheck": "Holo i ka nānā ʻaoʻao",
+  "archived": "Waihona ʻia",
+  "restore": "Hoʻihoʻi",
+  "siteRestored": "Ua hoʻihoʻi ʻia ʻo {siteName}",
+  "siteRestoreFailed": "ʻAʻole hiki ke hoʻihoʻi iā {siteName}",
+  "siteDownloadFailed": "ʻAʻole hiki ke hoʻoiho iā {siteName}"
 }

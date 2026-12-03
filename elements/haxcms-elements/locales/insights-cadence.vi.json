@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Số liệu chính",
+  "flow": "Dòng chảy",
+  "flowNote": "trong năm phần, qua {n} bài học",
+  "cadences": "Bài học có kết",
+  "cadencesNote": "kết thúc bằng một kết chính cách",
+  "rests": "Dấu lặng",
+  "restsNote": "trang trống, được chơi như khoảng lặng",
+  "blankPages": "Trang bài học trống",
+  "blankNote": "không có nội dung và không có gì bên dưới",
+  "lessonLevel": "Bài học ở cấp dàn ý",
+  "lessonLevelAuto": "Tự động (cấp {n})",
+  "lessonLevelN": "Cấp {n}"
+}

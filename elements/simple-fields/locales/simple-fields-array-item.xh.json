@@ -2,7 +2,8 @@
   "reorderThisItem": "Lungelelanisa kwakhona le nto",
   "up": "Phezulu",
   "down": "Ezantsi",
-  "toggleExpand": "Tshintsha ukwandisa",
+  "showItemFields": "Bonisa zonke iintsimi zale nto",
+  "hideItemFields": "Fihla iintsimi zale nto",
   "copyThisItem": "Kopa le nto",
   "remove": "Susa"
 }

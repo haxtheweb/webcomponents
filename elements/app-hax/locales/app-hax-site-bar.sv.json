@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Det gick inte att ladda ner webbplatsens stomme.",
   "saveTemplateNotConfigured": "Slutpunkt för att spara mall är inte konfigurerad.",
   "savedToTemplates": "{siteName} sparades bland mallar!",
-  "unableToSaveTemplate": "Det gick inte att spara webbplatsen som mall."
+  "unableToSaveTemplate": "Det gick inte att spara webbplatsen som mall.",
+  "siteStatus": "Webbplatsstatus",
+  "pageCheckFix": "{count} att åtgärda",
+  "pageCheckReview": "{count} att granska",
+  "pageCheckClear": "Sidkontroll utan anmärkning",
+  "unpublishedChanges": "{count} opublicerade",
+  "published": "Publicerad",
+  "pageCheckNotRun": "Sidkontroll inte körd",
+  "runPageCheck": "Kör sidkontroll",
+  "archived": "Arkiverad",
+  "restore": "Återställ",
+  "siteRestored": "{siteName} har återställts",
+  "siteRestoreFailed": "Det gick inte att återställa {siteName}",
+  "siteDownloadFailed": "Det gick inte att ladda ner {siteName}"
 }

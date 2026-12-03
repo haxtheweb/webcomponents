@@ -1,0 +1,20 @@
+{
+  "scope": "Hatókör",
+  "wholeSite": "Teljes webhely",
+  "thisPageAndBelow": "Ez az oldal és az alatta lévők",
+  "rescan": "Újravizsgálat",
+  "exportCsv": "CSV exportálása",
+  "density": "Sorsűrűség",
+  "densityCompact": "Tömör",
+  "densityDefault": "Kényelmes",
+  "densityRoomy": "Tágas",
+  "scanning": "Vizsgálat: {done} / {total}…",
+  "loadingRules": "Szabályok betöltése…",
+  "scanned": "{pages} oldal megvizsgálva a böngészőben {when} · az eredmények nincsenek mentve",
+  "scannedOne": "1 oldal megvizsgálva a böngészőben {when} · az eredmények nincsenek mentve",
+  "justNow": "épp most",
+  "minutesAgo": "{n} perce",
+  "scanFailed": "A vizsgálat nem fejeződött be.",
+  "tryAgain": "Újra",
+  "noScreen": "Ez a képernyő még nem érhető el."
+}

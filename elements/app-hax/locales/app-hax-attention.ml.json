@@ -1,0 +1,16 @@
+{
+  "needsAttention": "നിങ്ങളുടെ ശ്രദ്ധ ആവശ്യമാണ്",
+  "needsAttentionLabel": "നിങ്ങളുടെ ശ്രദ്ധ ആവശ്യമാണ്: {summary}",
+  "pageCheck": "പേജ് പരിശോധന",
+  "notPublished": "ഇതുവരെ പ്രസിദ്ധീകരിച്ചിട്ടില്ല",
+  "sitesToFix": "ശരിയാക്കാൻ {count} സൈറ്റുകൾ",
+  "siteToFix": "ശരിയാക്കാൻ 1 സൈറ്റ്",
+  "sitesToReview": "അവലോകനം ചെയ്യാൻ {count}",
+  "sitesUnpublished": "പ്രസിദ്ധീകരിക്കാത്ത മാറ്റങ്ങളുള്ളവ {count}",
+  "allClear": "നിങ്ങളുടെ എല്ലാ സൈറ്റുകളും ശരിയാണ്",
+  "nothingYet": "ഒന്നിനും നിങ്ങളുടെ ശ്രദ്ധ ആവശ്യമില്ല",
+  "pageCheckFix": "പേജ് പരിശോധന: ശരിയാക്കാൻ {count}",
+  "pageCheckReview": "പേജ് പരിശോധന: അവലോകനം ചെയ്യാൻ {count}",
+  "unpublishedChange": "പ്രസിദ്ധീകരിക്കാത്ത 1 മാറ്റം",
+  "unpublishedChanges": "പ്രസിദ്ധീകരിക്കാത്ത {count} മാറ്റങ്ങൾ"
+}

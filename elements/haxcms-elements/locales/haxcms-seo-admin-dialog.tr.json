@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "SEO ayarları yüklenemedi.",
   "noSeoSettings": "Kullanılabilir SEO ayarı yok.",
   "normalizeSlugs": "Slug'ları normalleştir",
-  "save": "Kaydet"
+  "save": "Kaydet",
+  "changed": "değişti",
+  "hasChanges": "değişiklik var",
+  "off": "Kapalı",
+  "on": "Açık",
+  "seo": "SEO"
 }

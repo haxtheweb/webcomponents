@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Não foi possível carregar as configurações de SEO.",
   "noSeoSettings": "Nenhuma configuração de SEO está disponível.",
   "normalizeSlugs": "Normalizar slugs",
-  "save": "Salvar"
+  "save": "Salvar",
+  "changed": "alterado",
+  "hasChanges": "tem alterações",
+  "off": "Desativado",
+  "on": "Ativado",
+  "seo": "SEO"
 }

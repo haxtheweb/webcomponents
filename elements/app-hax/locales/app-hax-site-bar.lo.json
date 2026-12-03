@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "ບໍ່ສາມາດດາວໂຫຼດໂຄງຮ່າງເວັບໄຊໄດ້.",
   "saveTemplateNotConfigured": "ບໍ່ໄດ້ຕັ້ງຄ່າ endpoint ບັນທຶກແມ່ແບບ.",
   "savedToTemplates": "ບັນທຶກ {siteName} ໄວ້ໃນແມ່ແບບແລ້ວ!",
-  "unableToSaveTemplate": "ບໍ່ສາມາດບັນທຶກເວັບໄຊເປັນແມ່ແບບໄດ້."
+  "unableToSaveTemplate": "ບໍ່ສາມາດບັນທຶກເວັບໄຊເປັນແມ່ແບບໄດ້.",
+  "siteStatus": "ສະຖານະເວັບໄຊ",
+  "pageCheckFix": "{count} ທີ່ຕ້ອງແກ້ໄຂ",
+  "pageCheckReview": "{count} ທີ່ຕ້ອງກວດທານ",
+  "pageCheckClear": "ການກວດໜ້າບໍ່ມີບັນຫາ",
+  "unpublishedChanges": "{count} ຍັງບໍ່ໄດ້ເຜີຍແຜ່",
+  "published": "ເຜີຍແຜ່ແລ້ວ",
+  "pageCheckNotRun": "ຍັງບໍ່ໄດ້ກວດໜ້າ",
+  "runPageCheck": "ເລີ່ມການກວດໜ້າ",
+  "archived": "ເກັບຖາວອນ",
+  "restore": "ກູ້ຄືນ",
+  "siteRestored": "ກູ້ຄືນ {siteName} ແລ້ວ",
+  "siteRestoreFailed": "ບໍ່ສາມາດກູ້ຄືນ {siteName} ໄດ້",
+  "siteDownloadFailed": "ບໍ່ສາມາດດາວໂຫຼດ {siteName} ໄດ້"
 }

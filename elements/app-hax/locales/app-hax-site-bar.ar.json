@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "تعذّر تنزيل هيكل الموقع.",
   "saveTemplateNotConfigured": "نقطة نهاية حفظ القالب غير مُعدّة.",
   "savedToTemplates": "تم حفظ {siteName} في القوالب!",
-  "unableToSaveTemplate": "تعذّر حفظ الموقع كقالب."
+  "unableToSaveTemplate": "تعذّر حفظ الموقع كقالب.",
+  "siteStatus": "حالة الموقع",
+  "pageCheckFix": "{count} للإصلاح",
+  "pageCheckReview": "{count} للمراجعة",
+  "pageCheckClear": "فحص الصفحة سليم",
+  "unpublishedChanges": "{count} غير منشورة",
+  "published": "منشور",
+  "pageCheckNotRun": "لم يُشغَّل فحص الصفحة",
+  "runPageCheck": "تشغيل فحص الصفحة",
+  "archived": "مؤرشف",
+  "restore": "استعادة",
+  "siteRestored": "تمت استعادة {siteName}",
+  "siteRestoreFailed": "تعذّرت استعادة {siteName}",
+  "siteDownloadFailed": "تعذّر تنزيل {siteName}"
 }

@@ -7,5 +7,8 @@
   "toggleDarkMode": "Пераключыць цёмны рэжым",
   "pageNavigation": "Навігацыя па старонцы",
   "menu": "Меню",
-  "close": "Закрыць"
+  "close": "Закрыць",
+  "footerNavigation": "Навігацыя ў ніжнім калонтытуле",
+  "primaryNavigation": "Асноўная навігацыя",
+  "returnToTop": "Вярнуцца ўверх"
 }

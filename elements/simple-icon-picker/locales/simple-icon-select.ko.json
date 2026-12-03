@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "아이콘 선택",
+  "searchIcons": "아이콘 검색",
+  "noIcon": "아이콘 없음",
+  "noIconsFoundFor": "\"{search}\"에 대한 아이콘이 없습니다",
+  "noIconsAvailable": "사용할 수 있는 아이콘이 없습니다",
+  "showingIcons": "아이콘 {total}개 중 {shown}개"
+}
