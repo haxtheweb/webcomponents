@@ -8,10 +8,12 @@ import {
   applyEraFeel,
   eraHasVoice,
   playEraSound,
+  playHaxSound,
   soundKind,
-  speakFor,
+  travelerEra,
 } from "../lib/core/ui/haxcms-goggles-eras.js";
 import { GogglesState } from "../lib/core/ui/haxcms-goggles.js";
+import { store } from "../lib/core/haxcms-site-store.js";
 
 const ERA_KEY = "hax-future-traveler-era";
 const overlay = () => globalThis.document.querySelector("haxcms-goggles");
@@ -39,7 +41,6 @@ describe("haxcms-goggles eras: each time period's tint and sounds", () => {
   after(async () => {
     await emulateMedia({ reducedMotion: "no-preference" });
     globalThis.localStorage.removeItem(ERA_KEY);
-    speakFor("now");
   });
   afterEach(async () => {
     if (GogglesState.on) {
@@ -137,15 +138,48 @@ describe("haxcms-goggles eras: each time period's tint and sounds", () => {
     expect(el.style.getPropertyValue("--haxcms-goggles-band")).to.equal("");
   });
 
-  it("speaks for an era only while asked to", () => {
-    speakFor("terminal");
-    expect(globalThis.HAXGogglesVoice.era).to.equal("terminal");
-    expect(globalThis.HAXGogglesVoice.play("click")).to.be.above(0);
-    speakFor("now");
-    expect(globalThis.HAXGogglesVoice).to.equal(undefined);
+  it("plays HAX's sounds in the era he was left in, goggles on or off", () => {
+    globalThis.localStorage.setItem(ERA_KEY, "terminal");
+    expect(travelerEra()).to.equal("terminal");
+    ["click", "success", "error", "coin"].forEach((s) =>
+      expect(playHaxSound(s), s).to.be.above(0),
+    );
+    // today leaves its recordings to the store, and makes the rest
+    globalThis.localStorage.removeItem(ERA_KEY);
+    expect(travelerEra()).to.equal("now");
+    expect(playHaxSound("success")).to.equal(0);
+    expect(playHaxSound("undo")).to.be.above(0);
+    // a named era wins over the stored one
+    expect(playHaxSound("click", "flash")).to.be.above(0);
   });
 
-  it("puts the goggles on in the era he was left in, and gives the sounds back on take off", async () => {
+  it("has the HAXcms store play the era's sound, not the recording, out of the goggles", async () => {
+    const was = { status: store.soundStatus, ready: store.appReady };
+    store.soundStatus = true;
+    store.appReady = true;
+    let recorded = 0;
+    const real = store._playRecorded;
+    store._playRecorded = () => recorded++;
+    try {
+      globalThis.localStorage.setItem(ERA_KEY, "wartime");
+      store.playSound("success");
+      store.playSound("error");
+      // the era sounds are loaded and played them: no recording
+      await import("../lib/core/ui/haxcms-goggles-eras.js");
+      await Promise.resolve();
+      expect(recorded).to.equal(0);
+      // today: the recordings
+      globalThis.localStorage.removeItem(ERA_KEY);
+      store.playSound("success");
+      expect(recorded).to.equal(1);
+    } finally {
+      store._playRecorded = real;
+      store.soundStatus = was.status;
+      store.appReady = was.ready;
+    }
+  });
+
+  it("puts the goggles on in the era he was left in", async () => {
     globalThis.localStorage.setItem(ERA_KEY, "deco");
     GogglesState.set({ on: true, lensOn: true, lens: "code" });
     const g = overlay();
@@ -154,10 +188,8 @@ describe("haxcms-goggles eras: each time period's tint and sounds", () => {
     expect(g.style.getPropertyValue("--haxcms-goggles-lens")).to.equal(
       HAX_GOGGLES_ERA_FEEL.deco.lens,
     );
-    expect(globalThis.HAXGogglesVoice.era).to.equal("deco");
     GogglesState.set({ on: false });
     await takenOff();
-    expect(globalThis.HAXGogglesVoice).to.equal(undefined);
   });
 
   it("travels to the next time period from the pod, with an icon and a name", async () => {
@@ -174,7 +206,6 @@ describe("haxcms-goggles eras: each time period's tint and sounds", () => {
     expect(globalThis.localStorage.getItem(ERA_KEY)).to.equal(
       HAX_TRAVELER_ERAS[1].id,
     );
-    expect(globalThis.HAXGogglesVoice.era).to.equal(HAX_TRAVELER_ERAS[1].id);
     expect(
       g.shadowRoot.querySelector(".pod .lens.era").textContent.trim(),
     ).to.equal("1880s");

@@ -4,16 +4,17 @@
  */
 
 /**
- * How each era feels through the goggles. The Future Traveler's mark keeps
- * the era he was left in (hax-future-traveler-mark); with the goggles on,
- * that era tints them (band, glass and lens, and the buttons on the pod)
- * and gives the system its sounds: a button push, a save, a cancel and a
- * coin are played the way that era would have played them.
+ * How each era feels. The Future Traveler's mark keeps the era he was left
+ * in (hax-future-traveler-mark). That era gives the system its sounds,
+ * goggles on or off: a button push, a save, a cancel, a coin and the rest
+ * are played the way that era would have played them (playHaxSound). With
+ * the goggles on, it also tints them (band, glass and lens, and the
+ * buttons on the pod).
  *
- * Today ("now") is the goggles as they ship: the mascot's own colors and
- * HAX's recorded sounds. Every other era is synthesized here with the Web
- * Audio API, so there are no audio files to ship or license, and nothing
- * loads until the goggles go on.
+ * Today ("now") is HAX as it ships: the mascot's own colors and HAX's
+ * recorded sounds. Every other era is synthesized here with the Web Audio
+ * API, so there are no audio files to ship or license, and nothing loads
+ * until a sound in another era (or one with no recording) is wanted.
  *
  * Colors per era:
  * - band: the strap and frame around the whole system (behind the pod)
@@ -1968,18 +1969,36 @@ export function playEraSound(era, sound) {
   }
 }
 
-/**
- * Where the sound players look while the goggles are on. haxcms-site-store
- * and app-hax check globalThis.HAXGogglesVoice before playing a recorded
- * sound, so they need nothing from this file until the goggles put it there.
- */
-export function speakFor(era) {
-  if (eraHasVoice(era)) {
-    globalThis.HAXGogglesVoice = {
-      era: era,
-      play: (sound) => playEraSound(era, sound),
-    };
-  } else {
-    delete globalThis.HAXGogglesVoice;
+/** the era the Future Traveler was left in (hax-future-traveler-mark) */
+export function travelerEra() {
+  try {
+    return globalThis.localStorage.getItem("hax-future-traveler-era") || "now";
+  } catch {
+    return "now";
   }
+}
+
+// sounds HAX has recordings of (app-hax/lib/assets/sounds), for today
+const RECORDED = [
+  "click",
+  "click2",
+  "coin",
+  "coin2",
+  "hit",
+  "success",
+  "error",
+];
+
+/**
+ * Play a HAX sound in the time period being worked in: the era the Future
+ * Traveler is in, with or without the goggles on (or `era`, when given).
+ * Returns how long it lasts in milliseconds, or 0 when today should play
+ * its recording of it instead (haxcms-site-store and app-hax do).
+ */
+export function playHaxSound(sound, era) {
+  const playIn = era || travelerEra();
+  if (playIn === "now" && RECORDED.includes(sound)) {
+    return 0;
+  }
+  return playEraSound(playIn, sound);
 }

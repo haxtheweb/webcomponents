@@ -211,17 +211,18 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
   playSound(sound = "coin2") {
     return new Promise((resolve) => {
       if (store.soundStatus && store.appReady) {
-        // the goggles are on in another era: it plays the sound its own way
-        const lasts = globalThis.HAXGogglesVoice
-          ? globalThis.HAXGogglesVoice.play(sound)
-          : 0;
-        if (lasts > 0) {
-          setTimeout(resolve, lasts);
-          return;
+        // in another time period (the Future Traveler's era, goggles on or
+        // off) the era plays it; today plays the recordings, and makes the
+        // sounds it has no recording of
+        let era = "now";
+        try {
+          era =
+            globalThis.localStorage.getItem("hax-future-traveler-era") || "now";
+        } catch {
+          era = "now";
         }
-        // no recording of it (open, close, undo, redo, warn, delete,
-        // achievement, travel): made by the goggles' era sounds, in today's
         if (
+          era !== "now" ||
           [
             "open",
             "close",
@@ -236,36 +237,48 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
           ].includes(sound)
         ) {
           import("@haxtheweb/haxcms-elements/lib/core/ui/haxcms-goggles-eras.js")
-            .then((m) => setTimeout(resolve, m.playEraSound("now", sound)))
-            .catch(() => resolve());
+            .then((m) => {
+              const lasts = m.playHaxSound(sound);
+              if (lasts > 0) {
+                setTimeout(resolve, lasts);
+              } else {
+                this._playRecorded(sound, resolve);
+              }
+            })
+            .catch(() => this._playRecorded(sound, resolve));
           return;
         }
-        let playSound = [
-          "click",
-          "click2",
-          "coin",
-          "coin2",
-          "hit",
-          "success",
-        ].includes(sound)
-          ? sound
-          : "hit";
-        this.audio = new Audio(
-          new URL(`./lib/assets/sounds/${playSound}.mp3`, import.meta.url).href,
-        );
-        this.audio.volume = 0.1;
-        this.audio.onended = (_event) => {
-          resolve();
-        };
-        this.audio.play();
-        // resolve after 1s if sound failed to load
-        setTimeout(() => {
-          resolve();
-        }, 1000);
+        this._playRecorded(sound, resolve);
       } else {
         resolve();
       }
     });
+  }
+
+  /** one of HAX's recorded sounds; resolves when it ends (or after 1s) */
+  _playRecorded(sound, resolve) {
+    let playSound = [
+      "click",
+      "click2",
+      "coin",
+      "coin2",
+      "hit",
+      "success",
+    ].includes(sound)
+      ? sound
+      : "hit";
+    this.audio = new Audio(
+      new URL(`./lib/assets/sounds/${playSound}.mp3`, import.meta.url).href,
+    );
+    this.audio.volume = 0.1;
+    this.audio.onended = (_event) => {
+      resolve();
+    };
+    this.audio.play();
+    // resolve after 1s if sound failed to load
+    setTimeout(() => {
+      resolve();
+    }, 1000);
   }
 
   /**
