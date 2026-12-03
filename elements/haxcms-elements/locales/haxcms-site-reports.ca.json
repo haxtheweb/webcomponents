@@ -1,0 +1,20 @@
+{
+  "scope": "Abast",
+  "wholeSite": "Tot el lloc",
+  "thisPageAndBelow": "Aquesta pàgina i les de sota",
+  "rescan": "Torna a analitzar",
+  "exportCsv": "Exporta en CSV",
+  "density": "Densitat de les files",
+  "densityCompact": "Compacta",
+  "densityDefault": "Còmoda",
+  "densityRoomy": "Àmplia",
+  "scanning": "S'està analitzant {done} de {total}…",
+  "loadingRules": "S'estan carregant les regles…",
+  "scanned": "S'han analitzat {pages} pàgines al navegador {when} · els resultats no es desen",
+  "scannedOne": "S'ha analitzat 1 pàgina al navegador {when} · els resultats no es desen",
+  "justNow": "ara mateix",
+  "minutesAgo": "fa {n} min",
+  "scanFailed": "L'anàlisi no ha acabat.",
+  "tryAgain": "Torna-ho a provar",
+  "noScreen": "Aquesta pantalla encara no està disponible."
+}

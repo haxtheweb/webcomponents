@@ -1,0 +1,17 @@
+{
+  "heading": "Replace URLs",
+  "hint": "Change the start of matching links and media sources",
+  "find": "URL starts with",
+  "findHelp": "For example https://media.example.edu/",
+  "replace": "Replace with",
+  "replaceHelp": "Leave empty to make the URLs start with the rest",
+  "preview": "Find URLs",
+  "matches": "{n} URLs on {pages} pages start with {find}.",
+  "matchesOne": "1 URL on 1 page starts with {find}.",
+  "matchesOnePage": "{n} URLs on 1 page start with {find}.",
+  "none": "No URLs the site can change start with {find}.",
+  "value": "Old and new URL",
+  "save": "Replace URLs",
+  "caption": "URLs to replace",
+  "checkFirst": "New URLs are not checked before saving; run the outside link check after saving to confirm they answer."
+}

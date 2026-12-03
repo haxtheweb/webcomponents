@@ -22,6 +22,7 @@
   "didWhat": "Commits: {commits}. Geopende issues: {opened}. Gesloten issues: {closed}.",
   "peopleCount": "{n} mensen · {active} actief in {date}",
   "profile": "{name} op GitHub",
+  "story": "Verhaal en verbindingen van {name}",
   "agentsText": "Commits die AI-agents schreven, werkend in HAX-repositories met de mensen die ze aansturen, sinds {date}. Ze worden hier samen geteld, niet als mensen.",
   "noPeople": "Geen bijdragersgegevens in deze bron.",
   "play": "Afspelen",

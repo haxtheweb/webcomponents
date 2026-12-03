@@ -148,15 +148,5 @@
   "hair6": "Verde turchinu",
   "hair7": "Indacu",
   "hair8": "Castagnu",
-  "hair9": "Biondu",
-  "look": "Aspettu",
-  "style": "Stile",
-  "gear": "Equipaghjamentu",
-  "extras": "Extra",
-  "body": "Corpu",
-  "faceItem": "Ochjali",
-  "accessory": "Accessoriu di u collu",
-  "previous": "{name} precedente",
-  "next": "{name} seguente",
-  "variant": "{current} nant'à {total}"
+  "hair9": "Biondu"
 }

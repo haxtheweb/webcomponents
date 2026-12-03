@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "הפלטה הפעילה והנבחרת כעת",
   "currentlyActivePalette": "הפלטה הפעילה כעת",
   "selectedPaletteToApply": "הפלטה שנבחרה להחלה",
-  "paletteNumber": "פלטה {number}"
+  "paletteNumber": "פלטה {number}",
+  "activePaletteLabel": "ערכת צבעים פעילה",
+  "colorNumber": "צבע {number}"
 }

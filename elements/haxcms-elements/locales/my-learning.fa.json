@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} صفحه",
   "outlinePercent": "{percent}٪",
   "outlinePercentComplete": "{percent}٪ تکمیل شده",
-  "outlineComplete": "تکمیل شده"
+  "outlineComplete": "تکمیل شده",
+  "mapNothingTracked": "هیچ چیزی در این صفحه ردیابی نمی‌شود، پس به‌صورت بازدیدشده نمایش داده می‌شود، نه تکمیل‌شده.",
+  "mapOutlineKey": "بخشی از",
+  "mapRelatedKey": "صفحه‌های مرتبط",
+  "mapRelatedTo": "مرتبط با: {names}",
+  "mapShowRelated": "نمایش صفحه‌های مرتبط",
+  "tableRelated": "صفحه‌های مرتبط",
+  "zoom": "بزرگ‌نمایی",
+  "zoomFit": "نمایش کل نقشه",
+  "zoomIn": "بزرگ‌نمایی",
+  "zoomOut": "کوچک‌نمایی"
 }

@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Perlu perhatian Anda",
+  "needsAttentionLabel": "Perlu perhatian Anda: {summary}",
+  "pageCheck": "Pemeriksaan halaman",
+  "notPublished": "Belum diterbitkan",
+  "sitesToFix": "{count} situs perlu diperbaiki",
+  "siteToFix": "1 situs perlu diperbaiki",
+  "sitesToReview": "{count} perlu ditinjau",
+  "sitesUnpublished": "{count} dengan perubahan yang belum diterbitkan",
+  "allClear": "Semua situs Anda aman",
+  "nothingYet": "Tidak ada yang perlu perhatian Anda",
+  "pageCheckFix": "Pemeriksaan halaman: {count} perlu diperbaiki",
+  "pageCheckReview": "Pemeriksaan halaman: {count} perlu ditinjau",
+  "unpublishedChange": "1 perubahan belum diterbitkan",
+  "unpublishedChanges": "{count} perubahan belum diterbitkan"
+}

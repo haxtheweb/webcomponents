@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Nie można pobrać szkieletu witryny.",
   "saveTemplateNotConfigured": "Punkt końcowy zapisywania szablonu nie jest skonfigurowany.",
   "savedToTemplates": "Zapisano {siteName} w szablonach!",
-  "unableToSaveTemplate": "Nie można zapisać witryny jako szablonu."
+  "unableToSaveTemplate": "Nie można zapisać witryny jako szablonu.",
+  "siteStatus": "Stan witryny",
+  "pageCheckFix": "Do poprawy: {count}",
+  "pageCheckReview": "Do przejrzenia: {count}",
+  "pageCheckClear": "Kontrola strony bez uwag",
+  "unpublishedChanges": "Nieopublikowane: {count}",
+  "published": "Opublikowano",
+  "pageCheckNotRun": "Kontrola strony nie została uruchomiona",
+  "runPageCheck": "Uruchom kontrolę strony",
+  "archived": "Zarchiwizowano",
+  "restore": "Przywróć",
+  "siteRestored": "Przywrócono {siteName}",
+  "siteRestoreFailed": "Nie można przywrócić {siteName}",
+  "siteDownloadFailed": "Nie można pobrać {siteName}"
 }

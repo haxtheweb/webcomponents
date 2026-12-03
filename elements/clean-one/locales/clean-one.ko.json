@@ -1,4 +1,8 @@
 {
   "searchSiteContent": "사이트 콘텐츠 검색",
-  "typeToSearch": "검색하려면 입력하세요"
+  "typeToSearch": "검색하려면 입력하세요",
+  "skipToContent": "본문으로 건너뛰기",
+  "siteMenu": "사이트 메뉴",
+  "pageNavigation": "페이지 탐색",
+  "backToTop": "맨 위로"
 }

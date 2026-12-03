@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} sivua",
   "outlinePercent": "{percent} %",
   "outlinePercentComplete": "{percent} % valmis",
-  "outlineComplete": "Valmis"
+  "outlineComplete": "Valmis",
+  "mapNothingTracked": "Mitään tällä sivulla ei seurata, joten se näkyy vierailtuna, ei valmiina.",
+  "mapOutlineKey": "Osa kohdetta",
+  "mapRelatedKey": "Liittyvät sivut",
+  "mapRelatedTo": "Liittyy: {names}",
+  "mapShowRelated": "Näytä liittyvät sivut",
+  "tableRelated": "Liittyvät sivut",
+  "zoom": "Zoomaus",
+  "zoomFit": "Sovita koko kartta",
+  "zoomIn": "Lähennä",
+  "zoomOut": "Loitonna"
 }

@@ -43,5 +43,7 @@
   "appearanceNote": "Cấu hình giao diện, bảng màu, thương hiệu và các vùng bố cục cho trang web của bạn.",
   "noAppearanceSettings": "Không có cài đặt diện mạo nào.",
   "themePreview": "Xem trước giao diện",
-  "save": "Lưu"
+  "save": "Lưu",
+  "accentNone": "Không",
+  "changed": "đã thay đổi"
 }

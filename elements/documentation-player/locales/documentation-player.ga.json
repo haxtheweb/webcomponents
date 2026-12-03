@@ -42,5 +42,6 @@
   "loadFailed": "Níorbh fhéidir a luchtú",
   "reviewed": "Siúlóid treoraithe athbhreithnithe",
   "awaitingReview": "Siúlóid treoraithe ag fanacht le hathbhreithniú",
-  "stale": "D'fhéadfadh an tsiúlóid treoraithe a bheith as dáta"
+  "stale": "D'fhéadfadh an tsiúlóid treoraithe a bheith as dáta",
+  "topics": "Ábhair"
 }

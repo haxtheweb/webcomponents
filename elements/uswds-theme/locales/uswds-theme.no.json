@@ -7,5 +7,8 @@
   "toggleDarkMode": "Slå mørk modus av/på",
   "pageNavigation": "Sidenavigasjon",
   "menu": "Meny",
-  "close": "Lukk"
+  "close": "Lukk",
+  "footerNavigation": "Navigasjon i bunnteksten",
+  "primaryNavigation": "Hovednavigasjon",
+  "returnToTop": "Tilbake til toppen"
 }

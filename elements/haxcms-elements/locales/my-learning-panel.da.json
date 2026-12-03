@@ -32,5 +32,8 @@
   "answered": "Besvaret",
   "done": "Færdig",
   "percentComplete": "{percent}% gennemført",
-  "complete": "Gennemført"
+  "complete": "Gennemført",
+  "editorTools": "Redigeringsværktøjer",
+  "showTracked": "Vis, hvad der spores",
+  "showTrackedDetail": "Markerer hver blok på siden: hvad der tæller med i fremskridtet, hvad der sender data, og hvad ingen har erklæret. Kun personer, der kan redigere dette websted, ser dette."
 }

@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "साइट API करार {openapi} येथे पाहा.",
   "learnMoreInTheHaxEcosystem": "HAX परिसंस्थेत अधिक जाणून घ्या:",
   "dataFormatsGuide": "डेटा स्वरूप मार्गदर्शक",
-  "haxAiOverview": "HAX AI आढावा"
+  "haxAiOverview": "HAX AI आढावा",
+  "shortcutContextLabel": "शॉर्टकट संदर्भ"
 }

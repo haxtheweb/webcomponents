@@ -42,5 +42,6 @@
   "loadFailed": "Nuk mund të ngarkohej",
   "reviewed": "Turi u shqyrtua",
   "awaitingReview": "Turi në pritje të shqyrtimit",
-  "stale": "Turi mund të jetë i vjetruar"
+  "stale": "Turi mund të jetë i vjetruar",
+  "topics": "Temat e diskutimit"
 }

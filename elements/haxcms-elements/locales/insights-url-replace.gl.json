@@ -1,0 +1,17 @@
+{
+  "heading": "Substituír URL",
+  "hint": "Cambia o comezo das ligazóns e fontes multimedia que coincidan",
+  "find": "O URL comeza por",
+  "findHelp": "Por exemplo https://media.example.edu/",
+  "replace": "Substituír por",
+  "replaceHelp": "Déixao baleiro para que os URL comecen polo resto",
+  "preview": "Buscar URL",
+  "matches": "{n} URL en {pages} páxinas comezan por {find}.",
+  "matchesOne": "1 URL en 1 páxina comeza por {find}.",
+  "matchesOnePage": "{n} URL en 1 páxina comezan por {find}.",
+  "none": "Ningún URL que o sitio poida cambiar comeza por {find}.",
+  "value": "URL antigo e novo",
+  "save": "Substituír URL",
+  "caption": "URL que substituír",
+  "checkFirst": "Os URL novos non se comproban antes de gardar; executa a comprobación de ligazóns externas despois de gardar para confirmar que responden."
+}

@@ -708,3 +708,29 @@ describe("DocumentationPlayer live demo import allow-list", () => {
     expect(stub.liveState).to.equal("fail");
   });
 });
+
+describe("documentation-player tutorial link", () => {
+  it("keeps an http(s) tutorial link and drops a script one", async () => {
+    const el = await fixture(
+      html`<documentation-player></documentation-player>`,
+    );
+    el.docs = {
+      videos: [
+        {
+          id: "a",
+          source: "https://example.com/a.mp4",
+          tutorial: "https://example.com/t",
+        },
+        {
+          id: "b",
+          source: "https://example.com/b.mp4",
+          tutorial: " javascript:alert(1)",
+        },
+      ],
+    };
+    el.topic = "a";
+    expect(el.video.tutorial).to.equal("https://example.com/t");
+    el.topic = "b";
+    expect(el.video.tutorial).to.equal("");
+  });
+});

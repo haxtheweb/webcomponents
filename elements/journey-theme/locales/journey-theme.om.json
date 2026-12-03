@@ -7,5 +7,7 @@
   "siteSections": "Kutaalee marsariitii",
   "pageOfTotal": "Fuula {total} keessaa {current}",
   "siteGenerated": "Marsariitiin kan uumame: {date}",
-  "licenseGraphic": "Fakkii {license}"
+  "licenseGraphic": "Fakkii {license}",
+  "addBanner": "Baanaraa dabali",
+  "addBannerHint": "Al lama cuqaasi, ykn fakkii asitti gadi lakkisi"
 }

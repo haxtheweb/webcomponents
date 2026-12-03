@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "በአሁኑ ጊዜ ንቁ እና የተመረጠ የቀለም ስብስብ",
   "currentlyActivePalette": "በአሁኑ ጊዜ ንቁ የቀለም ስብስብ",
   "selectedPaletteToApply": "ለመተግበር የተመረጠ የቀለም ስብስብ",
-  "paletteNumber": "ቤተ-ቀለም {number}"
+  "paletteNumber": "ቤተ-ቀለም {number}",
+  "activePaletteLabel": "ንቁ ቤተ-ስዕል",
+  "colorNumber": "ቀለም {number}"
 }

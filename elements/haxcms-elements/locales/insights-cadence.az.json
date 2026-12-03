@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Əsas göstəricilər",
+  "flow": "Axın",
+  "flowNote": "beş hissədən, {n} dərs üzrə",
+  "cadences": "Yekunlaşan dərslər",
+  "cadencesNote": "autentik kadansla bitir",
+  "rests": "Pauzalar",
+  "restsNote": "boş səhifələr, sükut kimi səslənir",
+  "blankPages": "Boş dərs səhifələri",
+  "blankNote": "məzmunu yoxdur və altında heç nə yoxdur",
+  "lessonLevel": "Dərslərin struktur səviyyəsi",
+  "lessonLevelAuto": "Avtomatik (səviyyə {n})",
+  "lessonLevelN": "Səviyyə {n}"
+}

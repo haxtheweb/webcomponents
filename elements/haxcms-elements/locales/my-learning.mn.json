@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} хуудас",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% гүйцэтгэсэн",
-  "outlineComplete": "Дууссан"
+  "outlineComplete": "Дууссан",
+  "mapNothingTracked": "Энэ хуудсанд мөрдөгдөх зүйл алга тул дууссан биш, зочилсон гэж харагдана.",
+  "mapOutlineKey": "Хамаарах хэсэг",
+  "mapRelatedKey": "Холбогдох хуудсууд",
+  "mapRelatedTo": "Холбогдох: {names}",
+  "mapShowRelated": "Холбогдох хуудсуудыг харуулах",
+  "tableRelated": "Холбогдох хуудсууд",
+  "zoom": "Томруулалт",
+  "zoomFit": "Бүх зураглалыг багтаах",
+  "zoomIn": "Томруулах",
+  "zoomOut": "Жижигрүүлэх"
 }

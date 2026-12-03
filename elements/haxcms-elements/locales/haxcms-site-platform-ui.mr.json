@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "पान क्रिया, रूपरेषा क्रिया आणि संबंधित प्रशासन प्रवाहांमधून पाने हटवण्यास परवानगी देते.",
   "outlineDesignerFeatureLabel": "रूपरेषा डिझायनर",
   "outlineDesignerFeatureDescription": "रूपरेषा क्रिया आणि रचना प्रशासन क्रियांसह साइट रचना साधने सक्षम करते.",
-  "styleGuideFeatureLabel": "शैली मार्गदर्शक",
-  "styleGuideFeatureDescription": "प्रशासन साधनांमध्ये आणि कमांड शोध शॉर्टकटमध्ये शैली मार्गदर्शक प्रवेश दाखवते.",
   "insightsFeatureLabel": "अहवाल",
   "insightsFeatureDescription": "प्रशासन आणि कमांड शोधात अहवाल सक्षम करते जेणेकरून विश्लेषण आणि अंतर्दृष्टी दृश्ये उपलब्ध होतील.",
   "siteManifestFeatureLabel": "साइट सेटिंग्ज",
   "siteManifestFeatureDescription": "तपशील, ब्लॉक आणि संपादक संरचनेसाठी साइट सेटिंग्ज विभाग नियंत्रित करते.",
   "themeManifestFeatureLabel": "थीम सेटिंग्ज",
   "themeManifestFeatureDescription": "साइट प्रशासनातील स्वरूप/थीम सेटिंग्ज विभाग सक्षम करते.",
+  "paletteFeatureLabel": "रंगसंगती बदला",
+  "paletteFeatureDescription": "साइट मालकांना रंगसंगती बदलू देते. किटने सेट केलेली रंगसंगती ठेवण्यासाठी बंद करा.",
   "authorManifestFeatureLabel": "लेखक सेटिंग्ज",
   "authorManifestFeatureDescription": "साइट प्रशासनात लेखक प्रोफाइल आणि लेखक मेटाडेटा सेटिंग्ज सक्षम करते.",
   "seoManifestFeatureLabel": "SEO सेटिंग्ज",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "ऑनलाइन माध्यम शोध",
   "onlineMediaFeatureDescription": "ऑनलाइन माध्यम एकत्रीकरणे आणि दूरस्थ माध्यम शोध स्रोत सक्षम करते.",
   "communityFeatureLabel": "समुदाय संपर्क",
-  "communityFeatureDescription": "समुदायाशी संबंधित कमांड शोध संदर्भ आणि संपर्क-केंद्रित क्रिया सक्षम करते."
+  "communityFeatureDescription": "समुदायाशी संबंधित कमांड शोध संदर्भ आणि संपर्क-केंद्रित क्रिया सक्षम करते.",
+  "changed": "बदलले",
+  "featureOff": "{label} बंद",
+  "featureOn": "{label} चालू",
+  "featuresOnCount": "{total} पैकी {on} चालू"
 }

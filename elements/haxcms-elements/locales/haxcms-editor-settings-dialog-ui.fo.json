@@ -9,5 +9,6 @@
   "novice": "Byrjari",
   "expert": "Serfrøðingur",
   "toolbarPreviewAlt": "Forsýning av rættingaramboðsstong fyri {audience}",
-  "savingEditorSettingsFailed": "Goyming av ritstjórastillingum miseydnaðist: {error}"
+  "savingEditorSettingsFailed": "Goyming av ritstjórastillingum miseydnaðist: {error}",
+  "changed": "broytt"
 }

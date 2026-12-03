@@ -22,6 +22,7 @@
   "didWhat": "Ma commit: {commits}. Nkhani zotsegulidwa: {opened}. Nkhani zotsekedwa: {closed}.",
   "peopleCount": "Anthu {n} · {active} ogwira ntchito mu {date}",
   "profile": "{name} pa GitHub",
+  "story": "Nkhani ndi maulumikizidwe a {name}",
   "agentsText": "Ma commit olembedwa ndi ma AI agent, omwe amagwira ntchito m'nkhokwe za HAX pamodzi ndi anthu amene amawayendetsa, kuyambira {date}. Pano amawerengedwa pamodzi, osati ngati anthu.",
   "noPeople": "Palibe deta ya othandizira m'gwero ili.",
   "play": "Sewerani",

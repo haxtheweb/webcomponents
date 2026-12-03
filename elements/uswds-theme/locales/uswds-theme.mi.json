@@ -7,5 +7,8 @@
   "toggleDarkMode": "Takahuri aratau pōuri",
   "pageNavigation": "Whakatere whārangi",
   "menu": "Tahua",
-  "close": "Kati"
+  "close": "Kati",
+  "footerNavigation": "Whakatere hiku",
+  "primaryNavigation": "Whakatere matua",
+  "returnToTop": "Hoki ki runga"
 }

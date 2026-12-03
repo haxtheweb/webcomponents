@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "آئڪن چونڊيو",
+  "searchIcons": "آئڪن ڳوليو",
+  "noIcon": "ڪو آئڪن ناهي",
+  "noIconsFoundFor": "\"{search}\" لاءِ ڪي آئڪن نه مليا",
+  "noIconsAvailable": "ڪي آئڪن دستياب ناهن",
+  "showingIcons": "{total} مان {shown} آئڪن"
+}

@@ -7,5 +7,8 @@
   "toggleDarkMode": "მუქი რეჟიმის გადართვა",
   "pageNavigation": "გვერდის ნავიგაცია",
   "menu": "მენიუ",
-  "close": "დახურვა"
+  "close": "დახურვა",
+  "footerNavigation": "ქვედა კოლონტიტულის ნავიგაცია",
+  "primaryNavigation": "მთავარი ნავიგაცია",
+  "returnToTop": "თავში დაბრუნება"
 }

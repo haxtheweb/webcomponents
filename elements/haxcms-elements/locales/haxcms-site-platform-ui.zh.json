@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "允许从页面操作、大纲操作及相关管理流程中删除页面。",
   "outlineDesignerFeatureLabel": "大纲设计器",
   "outlineDesignerFeatureDescription": "启用站点结构工具，包括大纲操作和结构管理操作。",
-  "styleGuideFeatureLabel": "样式指南",
-  "styleGuideFeatureDescription": "在管理工具和命令搜索快捷方式中显示样式指南入口。",
   "insightsFeatureLabel": "报告",
   "insightsFeatureDescription": "在管理界面和命令搜索中启用报告，以便使用分析和洞察视图。",
   "siteManifestFeatureLabel": "站点设置",
   "siteManifestFeatureDescription": "控制站点设置中的详细信息、区块和编辑器配置部分。",
   "themeManifestFeatureLabel": "主题设置",
   "themeManifestFeatureDescription": "在站点管理中启用外观/主题设置部分。",
+  "paletteFeatureLabel": "更改配色方案",
+  "paletteFeatureDescription": "允许站点所有者更改配色方案。关闭后将保留套件设定的配色方案。",
   "authorManifestFeatureLabel": "作者设置",
   "authorManifestFeatureDescription": "在站点管理中启用作者资料和作者元数据设置。",
   "seoManifestFeatureLabel": "SEO 设置",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "在线媒体搜索",
   "onlineMediaFeatureDescription": "启用在线媒体集成和远程媒体搜索来源。",
   "communityFeatureLabel": "社区互动",
-  "communityFeatureDescription": "启用与社区相关的命令搜索上下文和面向社区互动的操作。"
+  "communityFeatureDescription": "启用与社区相关的命令搜索上下文和面向社区互动的操作。",
+  "changed": "已更改",
+  "featureOff": "{label} 已关闭",
+  "featureOn": "{label} 已开启",
+  "featuresOnCount": "已开启 {on} / {total}"
 }

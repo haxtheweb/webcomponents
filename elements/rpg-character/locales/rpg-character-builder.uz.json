@@ -148,15 +148,5 @@
   "hair6": "Moviy-yashil",
   "hair7": "Indigo",
   "hair8": "Jigarrang",
-  "hair9": "Sariq",
-  "look": "Tashqi ko‘rinish",
-  "style": "Uslub",
-  "gear": "Jihozlar",
-  "extras": "Qo‘shimcha",
-  "body": "Tana",
-  "faceItem": "Ko‘zoynak",
-  "accessory": "Bo‘yin aksessuari",
-  "previous": "Oldingi {name}",
-  "next": "Keyingi {name}",
-  "variant": "{total} tadan {current}"
+  "hair9": "Sariq"
 }

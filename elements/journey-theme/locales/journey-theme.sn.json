@@ -7,5 +7,7 @@
   "siteSections": "Zvikamu zvesaiti",
   "pageOfTotal": "Peji {current} pa{total}",
   "siteGenerated": "Saiti yakagadzirwa: {date}",
-  "licenseGraphic": "Mufananidzo we{license}"
+  "licenseGraphic": "Mufananidzo we{license}",
+  "addBanner": "Wedzera mureza",
+  "addBannerHint": "Dzvanya kaviri, kana isa mufananidzo pano"
 }

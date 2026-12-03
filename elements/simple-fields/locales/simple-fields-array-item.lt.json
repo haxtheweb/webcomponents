@@ -2,7 +2,8 @@
   "reorderThisItem": "Pertvarkyti šį elementą",
   "up": "Aukštyn",
   "down": "Žemyn",
-  "toggleExpand": "Perjungti išskleidimą",
+  "showItemFields": "Rodyti visus šio elemento laukus",
+  "hideItemFields": "Slėpti šio elemento laukus",
   "copyThisItem": "Kopijuoti šį elementą",
   "remove": "Pašalinti"
 }

@@ -1,8 +1,3 @@
 {
-  "pageIsUnpublished": "Η σελίδα δεν έχει δημοσιευτεί",
-  "progressDone": "Ολοκληρώθηκε",
-  "progressInProgress": "Σε εξέλιξη",
-  "progressVisited": "Επισκέφθηκε",
-  "progressPercentComplete": "{percent}% ολοκληρώθηκε",
-  "progressComplete": "Ολοκληρώθηκε"
+  "pageIsUnpublished": "Η σελίδα δεν έχει δημοσιευτεί"
 }

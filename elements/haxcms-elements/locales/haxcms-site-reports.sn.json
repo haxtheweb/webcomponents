@@ -1,0 +1,20 @@
+{
+  "scope": "Hupamhi",
+  "wholeSite": "Saiti yese",
+  "thisPageAndBelow": "Peji iri nezviri pazasi paro",
+  "rescan": "Ongorora zvakare",
+  "exportCsv": "Buritsa CSV",
+  "density": "Kuwandisa kwemitsara",
+  "densityCompact": "Zvakamanikana",
+  "densityDefault": "Zvakanaka",
+  "densityRoomy": "Zvakafara",
+  "scanning": "Kuongorora {done} pa{total}…",
+  "loadingRules": "Kurodha mitemo…",
+  "scanned": "Mapeji {pages} aongororwa mubrowser yako {when} · zvabuda hazvichengetedzwi",
+  "scannedOne": "Peji 1 raongororwa mubrowser yako {when} · zvabuda hazvichengetedzwi",
+  "justNow": "izvozvi",
+  "minutesAgo": "maminitsi {n} apfuura",
+  "scanFailed": "Kuongorora hakuna kupera.",
+  "tryAgain": "Edza zvakare",
+  "noScreen": "Skrini iyi haisati yawanikwa."
+}

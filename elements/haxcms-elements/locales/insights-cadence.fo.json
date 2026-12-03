@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Lyklatøl",
+  "flow": "Gongd",
+  "flowNote": "av teimum fimm pørtunum, í {n} lestrum",
+  "cadences": "Lestrar, sum enda",
+  "cadencesNote": "enda við eini ekta kadensu",
+  "rests": "Steðgir",
+  "restsNote": "tómar síður, spældar sum tøgn",
+  "blankPages": "Tómar lestrarsíður",
+  "blankNote": "einki innihald og einki undir teimum",
+  "lessonLevel": "Lestrar eru á stigi í uppbygging",
+  "lessonLevelAuto": "Sjálvvirkið (stig {n})",
+  "lessonLevelN": "Stig {n}"
+}

@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Боргирии скелети сомона имконнопазир аст.",
   "saveTemplateNotConfigured": "Нуқтаи ниҳоии нигоҳдории қолиб танзим нашудааст.",
   "savedToTemplates": "{siteName} дар қолибҳо нигоҳ дошта шуд!",
-  "unableToSaveTemplate": "Нигоҳ доштани сомона ҳамчун қолиб имконнопазир аст."
+  "unableToSaveTemplate": "Нигоҳ доштани сомона ҳамчун қолиб имконнопазир аст.",
+  "siteStatus": "Ҳолати сомона",
+  "pageCheckFix": "{count} барои ислоҳ",
+  "pageCheckReview": "{count} барои баррасӣ",
+  "pageCheckClear": "Санҷиши саҳифа бе мушкил",
+  "unpublishedChanges": "{count} нашрнашуда",
+  "published": "Нашршуда",
+  "pageCheckNotRun": "Санҷиши саҳифа иҷро нашудааст",
+  "runPageCheck": "Иҷрои санҷиши саҳифа",
+  "archived": "Бойгонишуда",
+  "restore": "Барқарор кардан",
+  "siteRestored": "{siteName} барқарор шуд",
+  "siteRestoreFailed": "{siteName}-ро барқарор кардан ғайриимкон аст",
+  "siteDownloadFailed": "{siteName}-ро боргирӣ кардан ғайриимкон аст"
 }

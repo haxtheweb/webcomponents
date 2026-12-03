@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Baadh heshiiska API-ga goobta ee {openapi}.",
   "learnMoreInTheHaxEcosystem": "Wax badan ka baro nidaamka-deegaanka HAX:",
   "dataFormatsGuide": "Hagaha qaababka xogta",
-  "haxAiOverview": "Guudmarka AI ee HAX"
+  "haxAiOverview": "Guudmarka AI ee HAX",
+  "shortcutContextLabel": "Xaaladda gaaban-wadka"
 }

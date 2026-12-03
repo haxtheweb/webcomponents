@@ -23,6 +23,7 @@
   "x": "X",
   "demoLabel": "Энэ демогийн тухай",
   "demoTag": "Демо",
+  "demoOptions": "Демо сонголтууд",
   "demoNotice": "Энд backend байхгүй тул таны өөрчилсөн зүйл хадгалагдахгүй.",
   "demoNoticeShort": "Юу ч хадгалагдахгүй.",
   "githubLink": "GitHub дээрх HAX",

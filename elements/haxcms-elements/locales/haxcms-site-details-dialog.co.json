@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Esige navigatori sempre à ghjornu nanzu di caricà u situ.",
   "unableToLoadSiteDetails": "Impussibule di caricà i dettagli di u situ.",
   "noSiteDetails": "Nisunu dettagliu di u situ hè dispunibule.",
-  "save": "Salvà"
+  "save": "Salvà",
+  "changed": "cambiatu",
+  "off": "Disattivatu",
+  "on": "Attivatu",
+  "titleRequired": "Scrivite un titulu per u situ."
 }

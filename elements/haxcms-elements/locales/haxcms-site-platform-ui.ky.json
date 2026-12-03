@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Барак аракеттеринен, түзүм аракеттеринен жана тиешелүү башкаруу агымдарынан барактарды өчүрүүгө мүмкүндүк берет.",
   "outlineDesignerFeatureLabel": "Түзүм дизайнери",
   "outlineDesignerFeatureDescription": "Сайттын түзүм куралдарын, анын ичинде түзүм аракеттерин жана Түзүм башкаруу операцияларын иштетет.",
-  "styleGuideFeatureLabel": "Стиль колдонмосу",
-  "styleGuideFeatureDescription": "Башкаруу куралдарында жана буйрук издөө кыска жолдорунда Стиль колдонмосуна кирүүнү көрсөтөт.",
   "insightsFeatureLabel": "Отчеттор",
   "insightsFeatureDescription": "Башкарууда жана буйрук издөөдө Отчетторду иштетет, ошентип аналитика жана талдоо көрүнүштөрү жеткиликтүү болот.",
   "siteManifestFeatureLabel": "Сайт жөндөөлөрү",
   "siteManifestFeatureDescription": "Сайт жөндөөлөрүнүн Маалымат, Блоктор жана Редактор конфигурациясы бөлүмдөрүн башкарат.",
   "themeManifestFeatureLabel": "Тема жөндөөлөрү",
   "themeManifestFeatureDescription": "Сайтты башкарууда Тышкы көрүнүш/Тема жөндөөлөрү бөлүмүн иштетет.",
+  "paletteFeatureLabel": "Палитраны өзгөртүү",
+  "paletteFeatureDescription": "Сайт ээлерине түс палитрасын өзгөртүүгө уруксат берет. Топтом койгон палитраны сактоо үчүн өчүрүңүз.",
   "authorManifestFeatureLabel": "Автор жөндөөлөрү",
   "authorManifestFeatureDescription": "Сайтты башкарууда автордун профилин жана автордук метамаалымат жөндөөлөрүн иштетет.",
   "seoManifestFeatureLabel": "SEO жөндөөлөрү",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Онлайн медиа издөө",
   "onlineMediaFeatureDescription": "Онлайн медиа интеграцияларын жана алыскы медиа издөө булактарын иштетет.",
   "communityFeatureLabel": "Коомчулук менен байланыш",
-  "communityFeatureDescription": "Коомчулукка байланыштуу буйрук издөө контекстин жана байланышка багытталган аракеттерди иштетет."
+  "communityFeatureDescription": "Коомчулукка байланыштуу буйрук издөө контекстин жана байланышка багытталган аракеттерди иштетет.",
+  "changed": "өзгөргөн",
+  "featureOff": "{label} өчүк",
+  "featureOn": "{label} күйүк",
+  "featuresOnCount": "{total} ичинен {on} күйүк"
 }

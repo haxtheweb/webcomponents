@@ -1,0 +1,20 @@
+{
+  "scope": "Chiqan",
+  "wholeSite": "Llapan kiti",
+  "thisPageAndBelow": "Kay panqa uranpi kaqkunapas",
+  "rescan": "Hukmanta qhawariy",
+  "exportCsv": "CSV hurquy",
+  "density": "Siqi huntasqa kay",
+  "densityCompact": "Huñusqa",
+  "densityDefault": "Allin",
+  "densityRoomy": "Kinraysapa",
+  "scanning": "Qhawarichkan {done} {total} manta…",
+  "loadingRules": "Kamachiykuna cargakuchkan…",
+  "scanned": "{pages} panqakuna navegadorniykipi qhawarisqa {when} · tukusqakunaqa manam waqaychasqachu",
+  "scannedOne": "1 panqa navegadorniykipi qhawarisqa {when} · tukusqakunaqa manam waqaychasqachu",
+  "justNow": "kunallan",
+  "minutesAgo": "{n} min ñawpaqta",
+  "scanFailed": "Qhawariyqa manam tukurqanchu.",
+  "tryAgain": "Hukmanta ruway",
+  "noScreen": "Kay pantallaqa manaraq kanchu."
+}

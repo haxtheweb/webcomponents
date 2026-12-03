@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} paġni",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% komplut",
-  "outlineComplete": "Komplut"
+  "outlineComplete": "Komplut",
+  "mapNothingTracked": "Xejn f'din il-paġna mhu traċċat, għalhekk tidher bħala miżjura, mhux lesta.",
+  "mapOutlineKey": "Parti minn",
+  "mapRelatedKey": "Paġni relatati",
+  "mapRelatedTo": "Relatata ma': {names}",
+  "mapShowRelated": "Uri l-paġni relatati",
+  "tableRelated": "Paġni relatati",
+  "zoom": "Żum",
+  "zoomFit": "Daħħal il-mappa kollha",
+  "zoomIn": "Kabbar",
+  "zoomOut": "Ċekken"
 }

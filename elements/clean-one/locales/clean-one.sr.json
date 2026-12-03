@@ -1,4 +1,8 @@
 {
   "searchSiteContent": "Претражи садржај сајта",
-  "typeToSearch": "Укуцај за претрагу"
+  "typeToSearch": "Укуцај за претрагу",
+  "skipToContent": "Прескочи на садржај",
+  "siteMenu": "Мени сајта",
+  "pageNavigation": "Навигација странице",
+  "backToTop": "Назад на врх"
 }

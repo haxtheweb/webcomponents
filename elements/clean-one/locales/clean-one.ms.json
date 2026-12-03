@@ -1,4 +1,8 @@
 {
   "searchSiteContent": "Cari kandungan laman",
-  "typeToSearch": "Taip untuk mencari"
+  "typeToSearch": "Taip untuk mencari",
+  "skipToContent": "Langkau ke kandungan",
+  "siteMenu": "Menu laman",
+  "pageNavigation": "Navigasi halaman",
+  "backToTop": "Kembali ke atas"
 }

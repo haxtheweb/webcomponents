@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Gør det muligt at slette sider fra sidehandlinger, dispositionshandlinger og relaterede administrationsforløb.",
   "outlineDesignerFeatureLabel": "Dispositionsdesigner",
   "outlineDesignerFeatureDescription": "Aktiverer værktøjer til webstedsstruktur, herunder dispositionshandlinger og administrationshandlinger under Struktur.",
-  "styleGuideFeatureLabel": "Stilguide",
-  "styleGuideFeatureDescription": "Viser adgang til Stilguide i administrationsværktøjer og genveje i kommandosøgning.",
   "insightsFeatureLabel": "Rapporter",
   "insightsFeatureDescription": "Aktiverer Rapporter i administration og kommandosøgning, så visninger af analyser og indsigter er tilgængelige.",
   "siteManifestFeatureLabel": "Webstedsindstillinger",
   "siteManifestFeatureDescription": "Styrer sektionerne i Webstedsindstillinger for Detaljer, Blokke og Editor-konfiguration.",
   "themeManifestFeatureLabel": "Temaindstillinger",
   "themeManifestFeatureDescription": "Aktiverer sektionen Udseende/Tema-indstillinger i webstedsadministrationen.",
+  "paletteFeatureLabel": "Skift palet",
+  "paletteFeatureDescription": "Lader webstedsejere ændre farvepaletten. Slå fra for at beholde den palet, kittet angiver.",
   "authorManifestFeatureLabel": "Forfatterindstillinger",
   "authorManifestFeatureDescription": "Aktiverer indstillinger for forfatterprofil og forfattermetadata i webstedsadministrationen.",
   "seoManifestFeatureLabel": "SEO-indstillinger",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Onlinemediesøgning",
   "onlineMediaFeatureDescription": "Aktiverer onlinemedieintegrationer og eksterne kilder til mediesøgning.",
   "communityFeatureLabel": "Fællesskabsopsøgning",
-  "communityFeatureDescription": "Aktiverer fællesskabsrelateret kontekst i kommandosøgning og opsøgende handlinger."
+  "communityFeatureDescription": "Aktiverer fællesskabsrelateret kontekst i kommandosøgning og opsøgende handlinger.",
+  "changed": "ændret",
+  "featureOff": "{label} fra",
+  "featureOn": "{label} til",
+  "featuresOnCount": "{on} af {total} slået til"
 }

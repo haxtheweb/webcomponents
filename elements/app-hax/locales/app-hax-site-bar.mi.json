@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Kāore e taea te tikiake i te anga pae.",
   "saveTemplateNotConfigured": "Kāore i te whirihorahia te pito tiaki tauira.",
   "savedToTemplates": "Kua tiakina a {siteName} ki ngā tauira!",
-  "unableToSaveTemplate": "Kāore e taea te tiaki i te pae hei tauira."
+  "unableToSaveTemplate": "Kāore e taea te tiaki i te pae hei tauira.",
+  "siteStatus": "Tūnga pae",
+  "pageCheckFix": "{count} hei whakatika",
+  "pageCheckReview": "{count} hei arotake",
+  "pageCheckClear": "Kua mārama te arowhai whārangi",
+  "unpublishedChanges": "{count} kāore anō kia whakaputaina",
+  "published": "Kua whakaputaina",
+  "pageCheckNotRun": "Kāore anō te arowhai whārangi kia whakahaerehia",
+  "runPageCheck": "Whakahaerehia te arowhai whārangi",
+  "archived": "Kua pūrangatia",
+  "restore": "Whakaora",
+  "siteRestored": "Kua whakaorangia a {siteName}",
+  "siteRestoreFailed": "Kāore e taea te whakaora i a {siteName}",
+  "siteDownloadFailed": "Kāore e taea te tikiake i a {siteName}"
 }

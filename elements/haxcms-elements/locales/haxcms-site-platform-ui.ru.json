@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Позволяет удалять страницы через действия со страницей, действия со структурой и связанные административные процессы.",
   "outlineDesignerFeatureLabel": "Конструктор структуры",
   "outlineDesignerFeatureDescription": "Включает инструменты структуры сайта, в том числе действия со структурой и административные операции раздела «Структура».",
-  "styleGuideFeatureLabel": "Руководство по стилю",
-  "styleGuideFeatureDescription": "Показывает доступ к руководству по стилю в инструментах администратора и в ярлыках командного поиска.",
   "insightsFeatureLabel": "Отчёты",
   "insightsFeatureDescription": "Включает отчёты в администрировании и командном поиске, чтобы были доступны аналитика и сводки.",
   "siteManifestFeatureLabel": "Настройки сайта",
   "siteManifestFeatureDescription": "Управляет разделами настроек сайта «Сведения», «Блоки» и «Редактор».",
   "themeManifestFeatureLabel": "Настройки темы",
   "themeManifestFeatureDescription": "Включает раздел настроек «Внешний вид/Тема» в администрировании сайта.",
+  "paletteFeatureLabel": "Смена палитры",
+  "paletteFeatureDescription": "Позволяет владельцам сайта менять цветовую палитру. Отключите, чтобы сохранить палитру, заданную набором.",
   "authorManifestFeatureLabel": "Настройки автора",
   "authorManifestFeatureDescription": "Включает настройки профиля автора и метаданных автора в администрировании сайта.",
   "seoManifestFeatureLabel": "Настройки SEO",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Поиск медиа в интернете",
   "onlineMediaFeatureDescription": "Включает интеграции с онлайн-медиа и удалённые источники поиска медиа.",
   "communityFeatureLabel": "Работа с сообществом",
-  "communityFeatureDescription": "Включает связанный с сообществом контекст командного поиска и действия для взаимодействия."
+  "communityFeatureDescription": "Включает связанный с сообществом контекст командного поиска и действия для взаимодействия.",
+  "changed": "изменено",
+  "featureOff": "{label}: выкл.",
+  "featureOn": "{label}: вкл.",
+  "featuresOnCount": "Включено {on} из {total}"
 }

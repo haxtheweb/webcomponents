@@ -32,5 +32,8 @@
   "answered": "Respost",
   "done": "Fet",
   "percentComplete": "{percent}% completat",
-  "complete": "Completat"
+  "complete": "Completat",
+  "editorTools": "Eines de l'editor",
+  "showTracked": "Mostra què es registra",
+  "showTrackedDetail": "Marca cada bloc de la pàgina: què compta per al progrés, què envia dades i què no ha declarat ningú. Només ho veuen les persones que poden editar aquest lloc."
 }

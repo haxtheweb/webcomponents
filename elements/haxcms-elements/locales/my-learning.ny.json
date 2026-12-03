@@ -136,5 +136,15 @@
   "outlinePagesCount": "Masamba {count}",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% yatha",
-  "outlineComplete": "Yatha"
+  "outlineComplete": "Yatha",
+  "mapNothingTracked": "Palibe chomwe chikutsatidwa patsamba ili, choncho chikuwonetsedwa ngati chochezeredwa, osati chatheka.",
+  "mapOutlineKey": "Gawo la",
+  "mapRelatedKey": "Masamba ogwirizana",
+  "mapRelatedTo": "Zogwirizana ndi: {names}",
+  "mapShowRelated": "Onetsani masamba ogwirizana",
+  "tableRelated": "Masamba ogwirizana",
+  "zoom": "Kukula",
+  "zoomFit": "Onetsani mapu onse",
+  "zoomIn": "Kulitsani",
+  "zoomOut": "Chepetsani"
 }

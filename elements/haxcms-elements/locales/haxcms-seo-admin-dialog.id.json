@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Tidak dapat memuat pengaturan SEO.",
   "noSeoSettings": "Tidak ada pengaturan SEO yang tersedia.",
   "normalizeSlugs": "Normalisasi slug",
-  "save": "Simpan"
+  "save": "Simpan",
+  "changed": "diubah",
+  "hasChanges": "ada perubahan",
+  "off": "Nonaktif",
+  "on": "Aktif",
+  "seo": "SEO"
 }

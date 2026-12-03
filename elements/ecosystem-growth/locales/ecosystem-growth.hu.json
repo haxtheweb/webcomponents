@@ -22,6 +22,7 @@
   "didWhat": "Commitok: {commits}. Megnyitott hibajegyek: {opened}. Lezárt hibajegyek: {closed}.",
   "peopleCount": "{n} ember · {active} aktív ekkor: {date}",
   "profile": "{name} a GitHubon",
+  "story": "{name} története és kapcsolatai",
   "agentsText": "MI-ügynökök által írt commitok, amelyek HAX tárolókban dolgoznak az őket futtató emberekkel, {date} óta. Itt együtt számoljuk őket, nem emberekként.",
   "noPeople": "Nincsenek közreműködői adatok ebben a forrásban.",
   "play": "Lejátszás",

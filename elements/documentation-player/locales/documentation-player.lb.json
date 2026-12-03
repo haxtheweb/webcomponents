@@ -42,5 +42,6 @@
   "loadFailed": "Konnt net geluede ginn",
   "reviewed": "Rundgang iwwerpréift",
   "awaitingReview": "Rundgang waart op Iwwerpréiwung",
-  "stale": "Rundgang ass méiglecherweis net méi aktuell"
+  "stale": "Rundgang ass méiglecherweis net méi aktuell",
+  "topics": "Sujeten"
 }

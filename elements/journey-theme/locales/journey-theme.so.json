@@ -7,5 +7,7 @@
   "siteSections": "Qaybaha goobta",
   "pageOfTotal": "Bogga {current} ka mid ah {total}",
   "siteGenerated": "Goobta waxaa la sameeyay: {date}",
-  "licenseGraphic": "Sawirka {license}"
+  "licenseGraphic": "Sawirka {license}",
+  "addBanner": "Ku dar calan",
+  "addBannerHint": "Laba jeer guji, ama halkan ku tuur sawir"
 }

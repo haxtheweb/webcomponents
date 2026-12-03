@@ -1,0 +1,20 @@
+{
+  "scope": "Berik",
+  "wholeSite": "Hiele webstek",
+  "thisPageAndBelow": "Dizze side en ûnderlizzende",
+  "rescan": "Opnij scanne",
+  "exportCsv": "CSV eksportearje",
+  "density": "Rigeltichtens",
+  "densityCompact": "Kompakt",
+  "densityDefault": "Noflik",
+  "densityRoomy": "Rom",
+  "scanning": "{done} fan {total} wurde scand…",
+  "loadingRules": "Regels wurde laden…",
+  "scanned": "{pages} siden scand yn jo browser {when} · resultaten wurde net bewarre",
+  "scannedOne": "1 side scand yn jo browser {when} · resultaten wurde net bewarre",
+  "justNow": "krekt",
+  "minutesAgo": "{n} min lyn",
+  "scanFailed": "De scan is net ôfrûn.",
+  "tryAgain": "Besykje it opnij",
+  "noScreen": "Dit skerm is noch net beskikber."
+}

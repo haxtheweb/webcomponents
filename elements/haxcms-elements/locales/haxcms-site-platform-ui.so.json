@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Waxay oggolaataa tirtirka bogagga ficillada bogga, ficillada dulmarka, iyo socodka maamulka ee la xidhiidha.",
   "outlineDesignerFeatureLabel": "Naqshadeeyaha dulmarka",
   "outlineDesignerFeatureDescription": "Waxay daartaa qalabka qaab-dhismeedka goobta, oo ay ku jiraan ficillada dulmarka iyo hawlgallada maamulka Qaab-dhismeedka.",
-  "styleGuideFeatureLabel": "Hagaha qaabka",
-  "styleGuideFeatureDescription": "Waxay muujisaa gelitaanka Hagaha Qaabka ee qalabka maamulka iyo gaagaabiyeyaasha raadinta amarrada.",
   "insightsFeatureLabel": "Warbixinno",
   "insightsFeatureDescription": "Waxay daartaa Warbixinnada maamulka iyo raadinta amarrada si muuqaallada falanqaynta iyo aragtiyaha loo helo.",
   "siteManifestFeatureLabel": "Dejimaha goobta",
   "siteManifestFeatureDescription": "Waxay maamushaa qaybaha Dejimaha Goobta ee Faahfaahinta, Qaybaha, iyo habaynta Tifaftiraha.",
   "themeManifestFeatureLabel": "Dejimaha naqshadda",
   "themeManifestFeatureDescription": "Waxay daartaa qaybta dejimaha Muuqaalka/Naqshadda ee maamulka goobta.",
+  "paletteFeatureLabel": "Beddel baalka",
+  "paletteFeatureDescription": "Wuxuu u oggolaanayaa milkiilayaasha goobta inay beddelaan baalka midabka. Dami si aad u haysato baalka ay Xirmadu dejisay.",
   "authorManifestFeatureLabel": "Dejimaha qoraaga",
   "authorManifestFeatureDescription": "Waxay daartaa astaanta qoraaga iyo dejimaha xogta-sharaxa qoraaga ee maamulka goobta.",
   "seoManifestFeatureLabel": "Dejimaha SEO",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Raadinta warbaahinta onlaynka",
   "onlineMediaFeatureDescription": "Waxay daartaa isku-xidhka warbaahinta onlaynka iyo ilaha raadinta warbaahinta fog.",
   "communityFeatureLabel": "Gaadhsiinta bulshada",
-  "communityFeatureDescription": "Waxay daartaa macnaha raadinta amarrada ee bulshada iyo ficillada ku wajahan gaadhsiinta."
+  "communityFeatureDescription": "Waxay daartaa macnaha raadinta amarrada ee bulshada iyo ficillada ku wajahan gaadhsiinta.",
+  "changed": "la beddelay",
+  "featureOff": "{label} waa dansan yahay",
+  "featureOn": "{label} waa shidan yahay",
+  "featuresOnCount": "{on} ka mid ah {total} waa shidan yihiin"
 }

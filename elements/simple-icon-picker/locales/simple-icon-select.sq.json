@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Zgjidhni një ikonë",
+  "searchIcons": "Kërko ikona",
+  "noIcon": "Pa ikonë",
+  "noIconsFoundFor": "Nuk u gjetën ikona për \"{search}\"",
+  "noIconsAvailable": "Nuk ka ikona të disponueshme",
+  "showingIcons": "{shown} nga {total} ikona"
+}

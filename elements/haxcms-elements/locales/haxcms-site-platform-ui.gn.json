@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Omoneĩ kuatiarogue ñemboguete kuatiarogue rembiapo, ñemohenda rembiapo ha ñangarekohára tape ojoajúva rupive.",
   "outlineDesignerFeatureLabel": "Ñemohenda apohára",
   "outlineDesignerFeatureDescription": "Omyendy tenda rysýi tembiporu, oguerekóva ñemohenda rembiapo ha Rysýi ñangarekohára rembiapo.",
-  "styleGuideFeatureLabel": "Jeguakaha rape",
-  "styleGuideFeatureDescription": "Ohechauka Jeguakaha Rape jeike ñangarekohára tembiporúpe ha heka jeike pya'épe.",
   "insightsFeatureLabel": "Marandu",
   "insightsFeatureDescription": "Omyendy Marandu ñangarekohára ha jehekápe ikatu hag̃uáicha oĩ ñehesa'ỹijo ha jehechakuaa jehecha.",
   "siteManifestFeatureLabel": "Tenda ñemboheko",
   "siteManifestFeatureDescription": "Oñangareko Tenda Ñemboheko pehẽre Mba'emimi, Pehẽ ha Mbosako'iha ñembohekópe g̃uarã.",
   "themeManifestFeatureLabel": "Jeguakaha ñemboheko",
   "themeManifestFeatureDescription": "Omyendy Jehechapy/Jeguakaha ñemboheko pehẽ tenda ñangarekópe.",
+  "paletteFeatureLabel": "Moambue sa'y aty",
+  "paletteFeatureDescription": "Oheja tenda jára omoambue sa'y aty. Embogue reñongatu hag̃ua sa'y aty Kit omoĩva.",
   "authorManifestFeatureLabel": "Apohára ñemboheko",
   "authorManifestFeatureDescription": "Omyendy apohára ra'ãnga ha apohára mba'ekuaarã ñemboheko tenda ñangarekópe.",
   "seoManifestFeatureLabel": "SEO ñemboheko",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Momarandu ñemyasãi jeheka ñandutípe",
   "onlineMediaFeatureDescription": "Omyendy momarandu ñemyasãi ñandutigua ñembojoaju ha jeheka ypykue mombyrygua.",
   "communityFeatureLabel": "Atyguasu ñemboaje",
-  "communityFeatureDescription": "Omyendy atyguasu rehegua heka rembiapo ha ñemboaje rembiapo."
+  "communityFeatureDescription": "Omyendy atyguasu rehegua heka rembiapo ha ñemboaje rembiapo.",
+  "changed": "oñemoambue",
+  "featureOff": "{label} oñembogue",
+  "featureOn": "{label} oñemyandy",
+  "featuresOnCount": "{on} {total} apytégui oñemyandy"
 }

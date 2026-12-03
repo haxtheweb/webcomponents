@@ -7,5 +7,7 @@
   "siteSections": "Сайт бүлекләре",
   "pageOfTotal": "Бит {current} / {total}",
   "siteGenerated": "Сайт ясалды: {date}",
-  "licenseGraphic": "{license} графикасы"
+  "licenseGraphic": "{license} графикасы",
+  "addBanner": "Баннер өстәү",
+  "addBannerHint": "Ике тапкыр басыгыз яки рәсемне монда ташлагыз"
 }

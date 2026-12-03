@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Kò ṣeé ṣe láti gbé àwọn ètò SEO wọlé.",
   "noSeoSettings": "Kò sí ètò SEO kankan.",
   "normalizeSlugs": "Ṣe àwọn slug ní ìlànà",
-  "save": "Fi pamọ́"
+  "save": "Fi pamọ́",
+  "changed": "ó ti yí padà",
+  "hasChanges": "ó ní àwọn àyípadà",
+  "off": "Pípa",
+  "on": "Títàn",
+  "seo": "SEO"
 }

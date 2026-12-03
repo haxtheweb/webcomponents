@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Ezin dira SEO ezarpenak kargatu.",
   "noSeoSettings": "Ez dago SEO ezarpenik erabilgarri.",
   "normalizeSlugs": "Normalizatu slug-ak",
-  "save": "Gorde"
+  "save": "Gorde",
+  "changed": "aldatuta",
+  "hasChanges": "aldaketak ditu",
+  "off": "Desaktibatuta",
+  "on": "Aktibatuta",
+  "seo": "SEO"
 }

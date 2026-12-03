@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Требовать современный (evergreen) браузер перед загрузкой сайта.",
   "unableToLoadSiteDetails": "Не удалось загрузить сведения о сайте.",
   "noSiteDetails": "Нет доступных сведений о сайте.",
-  "save": "Сохранить"
+  "save": "Сохранить",
+  "changed": "изменено",
+  "off": "Выкл.",
+  "on": "Вкл.",
+  "titleRequired": "Введите название сайта."
 }

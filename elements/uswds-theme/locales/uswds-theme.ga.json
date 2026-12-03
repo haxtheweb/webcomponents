@@ -7,5 +7,8 @@
   "toggleDarkMode": "Scoránaigh mód dorcha",
   "pageNavigation": "Nascleanúint leathanaigh",
   "menu": "Roghchlár",
-  "close": "Dún"
+  "close": "Dún",
+  "footerNavigation": "Nascleanúint an bhuntásca",
+  "primaryNavigation": "Príomh-nascleanúint",
+  "returnToTop": "Fill ar an mbarr"
 }

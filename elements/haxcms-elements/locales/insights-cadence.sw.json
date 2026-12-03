@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Takwimu muhimu",
+  "flow": "Mtiririko",
+  "flowNote": "ya sehemu tano, katika masomo {n}",
+  "cadences": "Masomo yanayofunga",
+  "cadencesNote": "yanaishia kwenye kadensi halisi",
+  "rests": "Mapumziko",
+  "restsNote": "kurasa tupu, zinachezwa kama ukimya",
+  "blankPages": "Kurasa tupu za masomo",
+  "blankNote": "hazina maudhui wala kitu chochote chini yake",
+  "lessonLevel": "Masomo yako katika kiwango cha muhtasari",
+  "lessonLevelAuto": "Otomatiki (kiwango {n})",
+  "lessonLevelN": "Kiwango {n}"
+}

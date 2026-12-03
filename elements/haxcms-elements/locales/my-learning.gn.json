@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} kuatiarogue",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% opapyre",
-  "outlineComplete": "Opapyre"
+  "outlineComplete": "Opapyre",
+  "mapNothingTracked": "Mba'eve ko kuatiaroguépe ndojesarekói, upévare ojehechauka ojeikeva'ekue ramo, ndaha'éi oĩmbáva ramo.",
+  "mapOutlineKey": "Pehẽ",
+  "mapRelatedKey": "Kuatiarogue ojoajúva",
+  "mapRelatedTo": "Ojoaju: {names}",
+  "mapShowRelated": "Ehechauka kuatiarogue ojoajúva",
+  "tableRelated": "Kuatiarogue ojoajúva",
+  "zoom": "Tuichakue",
+  "zoomFit": "Mohenda ta'ãnga yvy pukukue",
+  "zoomIn": "Mbotuicha",
+  "zoomOut": "Momichĩ"
 }

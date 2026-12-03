@@ -148,15 +148,5 @@
   "hair6": "Verd blavós",
   "hair7": "Anyil",
   "hair8": "Castany",
-  "hair9": "Ros",
-  "look": "Aspecte",
-  "style": "Estil",
-  "gear": "Equipament",
-  "extras": "Extres",
-  "body": "Cos",
-  "faceItem": "Ulleres",
-  "accessory": "Complement del coll",
-  "previous": "{name} anterior",
-  "next": "{name} següent",
-  "variant": "{current} de {total}"
+  "hair9": "Ros"
 }

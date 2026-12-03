@@ -1,0 +1,10 @@
+{
+  "close": "Bezárás",
+  "info": "Információ",
+  "success": "Kész",
+  "warning": "Figyelmeztetés",
+  "danger": "Probléma",
+  "working": "Folyamatban",
+  "incorrect": "Helytelen",
+  "assistant": "Future"
+}

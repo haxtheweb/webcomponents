@@ -1,0 +1,20 @@
+{
+  "scope": "Daangaa",
+  "wholeSite": "Marsariitii guutuu",
+  "thisPageAndBelow": "Fuula kana fi kan isa jala jiran",
+  "rescan": "Irra deebi'ii sakatta'i",
+  "exportCsv": "CSV baasi",
+  "density": "Hiriirina tarreewwanii",
+  "densityCompact": "Walitti qabamaa",
+  "densityDefault": "Mijataa",
+  "densityRoomy": "Bal'aa",
+  "scanning": "{total} keessaa {done} sakatta'aa jira…",
+  "loadingRules": "Seerota fe'aa jira…",
+  "scanned": "Fuulonni {pages} biraawzara kee keessatti {when} sakatta'aman · bu'aan hin olkaa'amu",
+  "scannedOne": "Fuulli 1 biraawzara kee keessatti {when} sakatta'ame · bu'aan hin olkaa'amu",
+  "justNow": "amma dura",
+  "minutesAgo": "daqiiqaa {n} dura",
+  "scanFailed": "Sakatta'iinsi hin xumuramne.",
+  "tryAgain": "Irra deebi'ii yaali",
+  "noScreen": "Iskiriiniin kun ammallee hin argamu."
+}

@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Necesită atenția ta",
+  "needsAttentionLabel": "Necesită atenția ta: {summary}",
+  "pageCheck": "Verificarea paginii",
+  "notPublished": "Încă nepublicat",
+  "sitesToFix": "Site-uri de reparat: {count}",
+  "siteToFix": "1 site de reparat",
+  "sitesToReview": "De revizuit: {count}",
+  "sitesUnpublished": "Cu modificări nepublicate: {count}",
+  "allClear": "Toate site-urile tale sunt în regulă",
+  "nothingYet": "Nimic nu necesită atenția ta",
+  "pageCheckFix": "Verificarea paginii: {count} de reparat",
+  "pageCheckReview": "Verificarea paginii: {count} de revizuit",
+  "unpublishedChange": "1 modificare nepublicată",
+  "unpublishedChanges": "Modificări nepublicate: {count}"
+}

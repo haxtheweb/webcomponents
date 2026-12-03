@@ -1,0 +1,17 @@
+{
+  "heading": "URLen ersetzen",
+  "hint": "Den Ufank vu passende Linken a Medienquellen änneren",
+  "find": "URL fänkt un mat",
+  "findHelp": "Zum Beispill https://media.example.edu/",
+  "replace": "Ersetzen duerch",
+  "replaceHelp": "Eidel loossen, fir datt d'URLe mam Rescht ufänken",
+  "preview": "URLe sichen",
+  "matches": "{n} URLen op {pages} Säite fänken un mat {find}.",
+  "matchesOne": "1 URL op 1 Säit fänkt un mat {find}.",
+  "matchesOnePage": "{n} URLen op 1 Säit fänken un mat {find}.",
+  "none": "Keng URLen, déi d'Websäit ännere kann, fänken un mat {find}.",
+  "value": "Al an nei URL",
+  "save": "URLen ersetzen",
+  "caption": "URLen ze ersetzen",
+  "checkFirst": "Nei URLe ginn net virum Späichere gepréift; lancéiert no dem Späicheren d'Préifung vun den externe Linken, fir ze bestätegen, datt se äntweren."
+}

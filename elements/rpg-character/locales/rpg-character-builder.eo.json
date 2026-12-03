@@ -148,15 +148,5 @@
   "hair6": "Bluverda",
   "hair7": "Indiga",
   "hair8": "Bruna",
-  "hair9": "Blonda",
-  "look": "Aspekto",
-  "style": "Stilo",
-  "gear": "Ekipaĵo",
-  "extras": "Aldonoj",
-  "body": "Korpo",
-  "faceItem": "Okulvitroj",
-  "accessory": "Kolornamo",
-  "previous": "Antaŭa {name}",
-  "next": "Sekva {name}",
-  "variant": "{current} el {total}"
+  "hair9": "Blonda"
 }

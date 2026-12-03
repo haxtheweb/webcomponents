@@ -7,7 +7,7 @@
   "lensFlagSay": "Lionsa brataí. Roghnaigh an píosa is mian leat a thuairisciú nó ar mian leat rud dó.",
   "lensesOffSay": "Lionsaí múchta. Oibríonn an córas mar is gnách; taispeánann na himill go bhfuil na gloiní fós ort.",
   "followingSay": "Ag leanúint {name}: tá imlíne ar gach rud a rinne siad. Cliceáil ar phíosa ar bith le feiceáil cé eile a rinne é.",
-  "putOnSay": "Tá tú ag feiceáil an rud a fheiceann an Future Traveler. Dírigh ar rud ar bith le feiceáil conas a dhéantar é.",
+  "putOnSay": "Tá tú ag feiceáil an ruda a fheiceann an Future Traveler. {lens}",
   "takeOffSay": "Gloiní bainte.",
   "holdingSay": "Ag fanacht socair ar {tag}. Brúigh Escape chun scaoileadh.",
   "seeItAlone": "Féach ina aonar é",

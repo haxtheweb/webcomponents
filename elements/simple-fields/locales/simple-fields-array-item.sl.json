@@ -2,7 +2,8 @@
   "reorderThisItem": "Prerazporedi ta element",
   "up": "Gor",
   "down": "Dol",
-  "toggleExpand": "Preklopi razširitev",
+  "showItemFields": "Pokaži vsa polja tega elementa",
+  "hideItemFields": "Skrij polja tega elementa",
   "copyThisItem": "Kopiraj ta element",
   "remove": "Odstrani"
 }

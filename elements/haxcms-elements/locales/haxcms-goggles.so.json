@@ -7,7 +7,7 @@
   "lensFlagSay": "Muraayadda calanka. Dooro qaybta aad rabto inaad soo sheegto ama aad u rajayso.",
   "lensesOffSay": "Muraayadaha waa la damiyay. Nidaamku sida caadiga ah ayuu u shaqeeyaa; geesahu waxay muujinayaan in muraayadaha weli la xiran yahay.",
   "followingSay": "Raacitaanka {name}: wax kasta oo ay sameeyeen waa la xariiqay. Guji qayb kasta si aad u aragto cidda kale ee samaysay.",
-  "putOnSay": "Waxaad aragtaa waxa Future Traveler arko. Tilmaan wax kasta si aad u aragto sida loo sameeyay.",
+  "putOnSay": "Waxaad aragtaa waxa Future Traveler arko. {lens}",
   "takeOffSay": "Muraayadaha waa la furay.",
   "holdingSay": "Wuxuu ku joogsaday {tag}. Riix Escape si aad u sii daayo.",
   "seeItAlone": "Keligiis eeg",

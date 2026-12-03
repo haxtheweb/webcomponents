@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Sayt API shartnomasini {openapi} da oʻrganing.",
   "learnMoreInTheHaxEcosystem": "HAX ekotizimida batafsil oʻrganing:",
   "dataFormatsGuide": "Maʼlumot formatlari qoʻllanmasi",
-  "haxAiOverview": "HAX AI sharhi"
+  "haxAiOverview": "HAX AI sharhi",
+  "shortcutContextLabel": "Tezkor tugma konteksti"
 }

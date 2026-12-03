@@ -9,5 +9,6 @@
   "novice": "Acemi",
   "expert": "Uzman",
   "toolbarPreviewAlt": "{audience} düzenleme araç çubuğu önizlemesi",
-  "savingEditorSettingsFailed": "Düzenleyici ayarları kaydedilemedi: {error}"
+  "savingEditorSettingsFailed": "Düzenleyici ayarları kaydedilemedi: {error}",
+  "changed": "değişti"
 }

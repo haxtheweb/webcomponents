@@ -32,5 +32,8 @@
   "answered": "Đã trả lời",
   "done": "Xong",
   "percentComplete": "Hoàn thành {percent}%",
-  "complete": "Hoàn thành"
+  "complete": "Hoàn thành",
+  "editorTools": "Công cụ biên tập",
+  "showTracked": "Hiện những gì được theo dõi",
+  "showTrackedDetail": "Đánh dấu mọi khối trên trang: cái gì được tính vào tiến độ, cái gì gửi dữ liệu và cái gì chưa ai khai báo. Chỉ những người có thể sửa trang web này mới thấy."
 }

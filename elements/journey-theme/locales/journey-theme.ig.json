@@ -7,5 +7,7 @@
   "siteSections": "Ngalaba saịtị",
   "pageOfTotal": "Ibe {current} n'ime {total}",
   "siteGenerated": "Emepụtara saịtị: {date}",
-  "licenseGraphic": "Eserese {license}"
+  "licenseGraphic": "Eserese {license}",
+  "addBanner": "Tinye ọkọlọtọ",
+  "addBannerHint": "Pịa ugboro abụọ, ma ọ bụ tụba foto ebe a"
 }

@@ -42,5 +42,6 @@
   "loadFailed": "Hazvina kukwanisa kutakurwa",
   "reviewed": "Rokwa rakacherechedzwa",
   "awaitingReview": "Rokwa rakamirira kucherechedzwa",
-  "stale": "Rokwa rinogona kunge rakare"
+  "stale": "Rokwa rinogona kunge rakare",
+  "topics": "Misoro"
 }

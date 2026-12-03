@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Сөлөкөт тандаңыз",
+  "searchIcons": "Сөлөкөттөрдү издөө",
+  "noIcon": "Сөлөкөт жок",
+  "noIconsFoundFor": "\"{search}\" боюнча сөлөкөттөр табылган жок",
+  "noIconsAvailable": "Жеткиликтүү сөлөкөттөр жок",
+  "showingIcons": "{total} ичинен {shown} сөлөкөт"
+}

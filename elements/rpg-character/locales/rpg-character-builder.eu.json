@@ -148,15 +148,5 @@
   "hair6": "Berde-urdina",
   "hair7": "Indigoa",
   "hair8": "Marroia",
-  "hair9": "Ilehoria",
-  "look": "Itxura",
-  "style": "Estiloa",
-  "gear": "Ekipamendua",
-  "extras": "Osagarriak",
-  "body": "Gorputza",
-  "faceItem": "Betaurrekoak",
-  "accessory": "Lepoko osagarria",
-  "previous": "Aurreko {name}",
-  "next": "Hurrengo {name}",
-  "variant": "{total}tik {current}"
+  "hair9": "Ilehoria"
 }

@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "ຕ້ອງໃຊ້ບຣາວເຊີທີ່ອັບເດດຢູ່ສະເໝີກ່ອນໂຫຼດເວັບໄຊ.",
   "unableToLoadSiteDetails": "ບໍ່ສາມາດໂຫຼດລາຍລະອຽດເວັບໄຊໄດ້.",
   "noSiteDetails": "ບໍ່ມີລາຍລະອຽດເວັບໄຊ.",
-  "save": "ບັນທຶກ"
+  "save": "ບັນທຶກ",
+  "changed": "ປ່ຽນແປງແລ້ວ",
+  "off": "ປິດ",
+  "on": "ເປີດ",
+  "titleRequired": "ປ້ອນຫົວຂໍ້ສຳລັບເວັບໄຊ."
 }

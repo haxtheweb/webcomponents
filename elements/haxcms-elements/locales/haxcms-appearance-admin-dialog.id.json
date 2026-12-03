@@ -43,5 +43,7 @@
   "appearanceNote": "Konfigurasikan tema, palet, branding, dan wilayah tata letak untuk situs Anda.",
   "noAppearanceSettings": "Tidak ada pengaturan tampilan yang tersedia.",
   "themePreview": "Pratinjau Tema",
-  "save": "Simpan"
+  "save": "Simpan",
+  "accentNone": "Tidak ada",
+  "changed": "diubah"
 }

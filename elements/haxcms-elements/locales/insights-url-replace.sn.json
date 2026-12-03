@@ -1,0 +1,17 @@
+{
+  "heading": "Tsiva ma-URL",
+  "hint": "Chinja kutanga kwezvinongedzo zvinoenderana nekwakabva midhiya",
+  "find": "URL inotanga ne",
+  "findHelp": "Semuenzaniso https://media.example.edu/",
+  "replace": "Tsiva ne",
+  "replaceHelp": "Siya pasina chinhu kuti ma-URL atange nezvasara",
+  "preview": "Tsvaga ma-URL",
+  "matches": "Ma-URL {n} pamapeji {pages} anotanga ne{find}.",
+  "matchesOne": "URL 1 papeji 1 inotanga ne{find}.",
+  "matchesOnePage": "Ma-URL {n} papeji 1 anotanga ne{find}.",
+  "none": "Hapana ma-URL anogona kuchinjwa nesaiti anotanga ne{find}.",
+  "value": "URL yekare neitsva",
+  "save": "Tsiva ma-URL",
+  "caption": "Ma-URL ekutsiva",
+  "checkFirst": "Ma-URL matsva haatariswe asati achengetedzwa; ita kuongorora zvinongedzo zvekunze mushure mekuchengetedza kuti usimbise kuti anopindura."
+}

@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Kò ṣeé ṣe láti ṣe ìgbàsílẹ̀ egungun ojú òpó.",
   "saveTemplateNotConfigured": "A kò tíì ṣètò ibi ìfipamọ́ àwòṣe.",
   "savedToTemplates": "A ti fi {siteName} pamọ́ sí àwọn àwòṣe!",
-  "unableToSaveTemplate": "Kò ṣeé ṣe láti fi ojú òpó pamọ́ bí àwòṣe."
+  "unableToSaveTemplate": "Kò ṣeé ṣe láti fi ojú òpó pamọ́ bí àwòṣe.",
+  "siteStatus": "Ipò ojú-òpó",
+  "pageCheckFix": "{count} láti tún ṣe",
+  "pageCheckReview": "{count} láti ṣàyẹ̀wò",
+  "pageCheckClear": "Àyẹ̀wò ojú-ìwé mọ́",
+  "unpublishedChanges": "{count} tí a kò tíì ṣàtẹ̀jáde",
+  "published": "A ti ṣàtẹ̀jáde",
+  "pageCheckNotRun": "A kò tíì ṣe àyẹ̀wò ojú-ìwé",
+  "runPageCheck": "Ṣe àyẹ̀wò ojú-ìwé",
+  "archived": "A ti fi pamọ́",
+  "restore": "Mú padà",
+  "siteRestored": "A ti mú {siteName} padà",
+  "siteRestoreFailed": "Kò ṣeé ṣe láti mú {siteName} padà",
+  "siteDownloadFailed": "Kò ṣeé ṣe láti ṣe ìgbàsílẹ̀ {siteName}"
 }

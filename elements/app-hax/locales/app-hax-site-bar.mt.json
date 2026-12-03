@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Ma setax jitniżżel l-iskeletru tas-sit.",
   "saveTemplateNotConfigured": "L-endpoint għas-salvataġġ tal-mudell mhuwiex ikkonfigurat.",
   "savedToTemplates": "{siteName} ġie ssejvjat fil-mudelli!",
-  "unableToSaveTemplate": "Ma setax jiġi ssejvjat is-sit bħala mudell."
+  "unableToSaveTemplate": "Ma setax jiġi ssejvjat is-sit bħala mudell.",
+  "siteStatus": "Status tas-sit",
+  "pageCheckFix": "{count} x'jissewwew",
+  "pageCheckReview": "{count} x'jiġu riveduti",
+  "pageCheckClear": "Kontroll tal-paġna nadif",
+  "unpublishedChanges": "{count} mhux ippubblikati",
+  "published": "Ippubblikat",
+  "pageCheckNotRun": "Il-kontroll tal-paġna ma sarx",
+  "runPageCheck": "Agħmel kontroll tal-paġna",
+  "archived": "Arkivjat",
+  "restore": "Irrestawra",
+  "siteRestored": "{siteName} ġie rrestawrat",
+  "siteRestoreFailed": "Ma setax jiġi rrestawrat {siteName}",
+  "siteDownloadFailed": "Ma setax jitniżżel {siteName}"
 }

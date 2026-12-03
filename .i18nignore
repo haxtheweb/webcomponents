@@ -1,0 +1,2 @@
+# test fixtures render throwaway markup, not UI people read
+/test-setup

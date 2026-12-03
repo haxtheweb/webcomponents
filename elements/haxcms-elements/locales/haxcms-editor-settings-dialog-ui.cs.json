@@ -9,5 +9,6 @@
   "novice": "Začátečník",
   "expert": "Expert",
   "toolbarPreviewAlt": "Náhled panelu nástrojů úprav pro {audience}",
-  "savingEditorSettingsFailed": "Uložení nastavení editoru se nezdařilo: {error}"
+  "savingEditorSettingsFailed": "Uložení nastavení editoru se nezdařilo: {error}",
+  "changed": "změněno"
 }

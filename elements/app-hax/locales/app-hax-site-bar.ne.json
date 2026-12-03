@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "साइट ढाँचा डाउनलोड गर्न सकिएन।",
   "saveTemplateNotConfigured": "टेम्प्लेट सेभ endpoint कन्फिगर गरिएको छैन।",
   "savedToTemplates": "{siteName} टेम्प्लेटहरूमा सेभ भयो!",
-  "unableToSaveTemplate": "साइटलाई टेम्प्लेटको रूपमा सेभ गर्न सकिएन।"
+  "unableToSaveTemplate": "साइटलाई टेम्प्लेटको रूपमा सेभ गर्न सकिएन।",
+  "siteStatus": "साइटको स्थिति",
+  "pageCheckFix": "सुधार्नुपर्ने {count}",
+  "pageCheckReview": "समीक्षा गर्नुपर्ने {count}",
+  "pageCheckClear": "पृष्ठ जाँच ठीक छ",
+  "unpublishedChanges": "{count} अप्रकाशित",
+  "published": "प्रकाशित",
+  "pageCheckNotRun": "पृष्ठ जाँच चलाइएको छैन",
+  "runPageCheck": "पृष्ठ जाँच चलाउनुहोस्",
+  "archived": "संग्रहित",
+  "restore": "पुनर्स्थापना गर्नुहोस्",
+  "siteRestored": "{siteName} पुनर्स्थापना भयो",
+  "siteRestoreFailed": "{siteName} पुनर्स्थापना गर्न सकिएन",
+  "siteDownloadFailed": "{siteName} डाउनलोड गर्न सकिएन"
 }

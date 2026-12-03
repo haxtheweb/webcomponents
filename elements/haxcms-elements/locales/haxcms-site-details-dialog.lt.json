@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Prieš įkeliant svetainę reikalauti nuolat atnaujinamų naršyklių.",
   "unableToLoadSiteDetails": "Nepavyko įkelti svetainės informacijos.",
   "noSiteDetails": "Svetainės informacijos nėra.",
-  "save": "Išsaugoti"
+  "save": "Išsaugoti",
+  "changed": "pakeista",
+  "off": "Išjungta",
+  "on": "Įjungta",
+  "titleRequired": "Įveskite svetainės pavadinimą."
 }

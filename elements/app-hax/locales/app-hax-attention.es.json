@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Requiere tu atención",
+  "needsAttentionLabel": "Requiere tu atención: {summary}",
+  "pageCheck": "Revisión de página",
+  "notPublished": "Aún no publicado",
+  "sitesToFix": "{count} sitios por corregir",
+  "siteToFix": "1 sitio por corregir",
+  "sitesToReview": "{count} por revisar",
+  "sitesUnpublished": "{count} con cambios sin publicar",
+  "allClear": "Todos tus sitios están en orden",
+  "nothingYet": "Nada requiere tu atención",
+  "pageCheckFix": "Revisión de página: {count} por corregir",
+  "pageCheckReview": "Revisión de página: {count} por revisar",
+  "unpublishedChange": "1 cambio sin publicar",
+  "unpublishedChanges": "{count} cambios sin publicar"
+}

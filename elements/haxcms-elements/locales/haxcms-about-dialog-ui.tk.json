@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Saýt API şertnamasyny {openapi} salgysynda öwreniň.",
   "learnMoreInTheHaxEcosystem": "HAX ekoulgamynda has köp öwreniň:",
   "dataFormatsGuide": "Maglumat formatlary gollanmasy",
-  "haxAiOverview": "HAX AI barada umumy maglumat"
+  "haxAiOverview": "HAX AI barada umumy maglumat",
+  "shortcutContextLabel": "Gysga ýol konteksti"
 }

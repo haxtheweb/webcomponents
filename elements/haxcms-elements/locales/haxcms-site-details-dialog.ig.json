@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Chọọ ihe nchọgharị evergreen tupu ebudata ahụmịhe saịtị.",
   "unableToLoadSiteDetails": "Enweghị ike ibudata nkọwa saịtị.",
   "noSiteDetails": "Enweghị nkọwa saịtị dị.",
-  "save": "Chekwaa"
+  "save": "Chekwaa",
+  "changed": "gbanwere",
+  "off": "Agbanyụọ",
+  "on": "Agbanye",
+  "titleRequired": "Tinye aha maka saịtị ahụ."
 }

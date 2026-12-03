@@ -1,8 +1,3 @@
 {
-  "pageIsUnpublished": "Sivua ei ole julkaistu",
-  "progressDone": "Valmis",
-  "progressInProgress": "Kesken",
-  "progressVisited": "Vierailtu",
-  "progressPercentComplete": "{percent} % valmis",
-  "progressComplete": "Valmis"
+  "pageIsUnpublished": "Sivua ei ole julkaistu"
 }

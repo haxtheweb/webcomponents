@@ -148,15 +148,5 @@
   "hair6": "Teal",
   "hair7": "Indigo",
   "hair8": "Kayumanggi",
-  "hair9": "Blonde",
-  "look": "Hitsura",
-  "style": "Istilo",
-  "gear": "Gamit",
-  "extras": "Dagdag",
-  "body": "Katawan",
-  "faceItem": "Salamin sa mata",
-  "accessory": "Pangleeg",
-  "previous": "Nakaraang {name}",
-  "next": "Susunod na {name}",
-  "variant": "{current} sa {total}"
+  "hair9": "Blonde"
 }

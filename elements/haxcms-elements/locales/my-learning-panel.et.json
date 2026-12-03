@@ -32,5 +32,8 @@
   "answered": "Vastatud",
   "done": "Tehtud",
   "percentComplete": "{percent}% valmis",
-  "complete": "Valmis"
+  "complete": "Valmis",
+  "editorTools": "Redaktori tööriistad",
+  "showTracked": "Näita, mida jälgitakse",
+  "showTrackedDetail": "Märgib iga lehe ploki: mis arvestatakse edenemise hulka, mis saadab andmeid ja mida keegi pole deklareerinud. Seda näevad ainult need, kes saavad seda saiti muuta."
 }

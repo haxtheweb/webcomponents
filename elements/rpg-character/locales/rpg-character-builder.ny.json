@@ -148,15 +148,5 @@
   "hair6": "Buluu wobiriwira",
   "hair7": "Buluu wakuda",
   "hair8": "Lofiirira",
-  "hair9": "Lachikasu",
-  "look": "Maonekedwe",
-  "style": "Kavalidwe",
-  "gear": "Zida",
-  "extras": "Zowonjezera",
-  "body": "Thupi",
-  "faceItem": "Magalasi",
-  "accessory": "Chovala cha pakhosi",
-  "previous": "{name} yapitayi",
-  "next": "{name} yotsatira",
-  "variant": "{current} mwa {total}"
+  "hair9": "Lachikasu"
 }

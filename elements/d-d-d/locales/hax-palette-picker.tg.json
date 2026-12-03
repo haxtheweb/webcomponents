@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "Палитраи ҳоло фаъол ва интихобшуда",
   "currentlyActivePalette": "Палитраи ҳоло фаъол",
   "selectedPaletteToApply": "Палитраи интихобшуда барои татбиқ",
-  "paletteNumber": "Палитраи {number}"
+  "paletteNumber": "Палитраи {number}",
+  "activePaletteLabel": "Палитраи фаъол",
+  "colorNumber": "Ранги {number}"
 }

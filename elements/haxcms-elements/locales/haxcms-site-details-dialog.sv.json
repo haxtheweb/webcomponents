@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Kräv ständigt uppdaterade webbläsare innan webbplatsen läses in.",
   "unableToLoadSiteDetails": "Det gick inte att läsa in webbplatsdetaljer.",
   "noSiteDetails": "Inga webbplatsdetaljer är tillgängliga.",
-  "save": "Spara"
+  "save": "Spara",
+  "changed": "ändrad",
+  "off": "Av",
+  "on": "På",
+  "titleRequired": "Ange en titel för webbplatsen."
 }

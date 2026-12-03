@@ -43,5 +43,7 @@
   "appearanceNote": "Ffurfweddu thema, palet, brandio, a rhanbarthau cynllun eich gwefan.",
   "noAppearanceSettings": "Nid oes gosodiadau golwg ar gael.",
   "themePreview": "Rhagolwg Thema",
-  "save": "Cadw"
+  "save": "Cadw",
+  "accentNone": "Dim",
+  "changed": "wedi newid"
 }

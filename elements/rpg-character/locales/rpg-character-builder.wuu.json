@@ -148,15 +148,5 @@
   "hair6": "青色",
   "hair7": "靛蓝",
   "hair8": "咖啡色",
-  "hair9": "金色",
-  "look": "外貌",
-  "style": "风格",
-  "gear": "装备",
-  "extras": "其他",
-  "body": "身体",
-  "faceItem": "眼镜",
-  "accessory": "颈饰",
-  "previous": "上一个{name}",
-  "next": "下一个{name}",
-  "variant": "第 {current} 个，一共 {total} 个"
+  "hair9": "金色"
 }

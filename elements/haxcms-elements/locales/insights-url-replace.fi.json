@@ -1,0 +1,17 @@
+{
+  "heading": "Korvaa URL-osoitteet",
+  "hint": "Muuta vastaavien linkkien ja medialähteiden alkuosaa",
+  "find": "URL alkaa",
+  "findHelp": "Esimerkiksi https://media.example.edu/",
+  "replace": "Korvaa tällä",
+  "replaceHelp": "Jätä tyhjäksi, jotta URL-osoitteet alkavat loppuosalla",
+  "preview": "Etsi URL-osoitteet",
+  "matches": "{n} URL-osoitetta {pages} sivulla alkaa {find}.",
+  "matchesOne": "1 URL-osoite 1 sivulla alkaa {find}.",
+  "matchesOnePage": "{n} URL-osoitetta 1 sivulla alkaa {find}.",
+  "none": "Mikään sivuston muutettavissa oleva URL-osoite ei ala {find}.",
+  "value": "Vanha ja uusi URL",
+  "save": "Korvaa URL-osoitteet",
+  "caption": "Korvattavat URL-osoitteet",
+  "checkFirst": "Uusia URL-osoitteita ei tarkisteta ennen tallennusta; aja ulkoisten linkkien tarkistus tallennuksen jälkeen varmistaaksesi, että ne vastaavat."
+}

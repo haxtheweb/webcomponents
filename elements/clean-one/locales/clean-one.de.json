@@ -1,4 +1,8 @@
 {
   "searchSiteContent": "Suchen von Websiteinhalten",
-  "typeToSearch": "Typ für die Suche"
+  "typeToSearch": "Typ für die Suche",
+  "skipToContent": "Zum Inhalt springen",
+  "siteMenu": "Website-Menü",
+  "pageNavigation": "Seitennavigation",
+  "backToTop": "Nach oben"
 }

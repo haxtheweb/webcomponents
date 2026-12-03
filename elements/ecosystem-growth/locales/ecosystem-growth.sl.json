@@ -22,6 +22,7 @@
   "didWhat": "Commiti: {commits}. Odprte težave: {opened}. Zaprte težave: {closed}.",
   "peopleCount": "Ljudi: {n} · aktivnih v {date}: {active}",
   "profile": "{name} na GitHubu",
+  "story": "Zgodba in povezave: {name}",
   "agentsText": "Commiti, ki so jih napisali agenti UI, ko delajo v repozitorijih HAX z ljudmi, ki jih poganjajo, od {date}. Tu so šteti skupaj, ne kot ljudje.",
   "noPeople": "V tem viru ni podatkov o sodelavcih.",
   "play": "Predvajaj",

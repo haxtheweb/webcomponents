@@ -148,15 +148,5 @@
   "hair6": "فيروزي",
   "hair7": "نيرا ڳاڙها",
   "hair8": "ناسي",
-  "hair9": "سونهري",
-  "look": "نظارو",
-  "style": "انداز",
-  "gear": "سامان",
-  "extras": "اضافي",
-  "body": "جسم",
-  "faceItem": "چشما",
-  "accessory": "ڳچيءَ جو سينگار",
-  "previous": "اڳيون {name}",
-  "next": "ايندڙ {name}",
-  "variant": "{total} مان {current}"
+  "hair9": "سونهري"
 }

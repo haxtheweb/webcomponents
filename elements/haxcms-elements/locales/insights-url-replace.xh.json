@@ -1,0 +1,17 @@
+{
+  "heading": "Tshintsha ii-URL",
+  "hint": "Tshintsha isiqalo samakhonkco ahambelanayo nemithombo yemidiya",
+  "find": "I-URL iqala nge",
+  "findHelp": "Umzekelo https://media.example.edu/",
+  "replace": "Tshintsha nge",
+  "replaceHelp": "Shiya kungenanto ukuze ii-URL ziqale ngentsalela",
+  "preview": "Fumana ii-URL",
+  "matches": "Ii-URL ezingu-{n} kumaphepha angu-{pages} ziqala nge-{find}.",
+  "matchesOne": "I-URL e-1 kwiphepha eli-1 iqala nge-{find}.",
+  "matchesOnePage": "Ii-URL ezingu-{n} kwiphepha eli-1 ziqala nge-{find}.",
+  "none": "Akukho zi-URL isiza esinokuzitshintsha eziqala nge-{find}.",
+  "value": "I-URL endala nentsha",
+  "save": "Tshintsha ii-URL",
+  "caption": "Ii-URL ekufuneka zitshintshwe",
+  "checkFirst": "Ii-URL ezintsha azijongwa phambi kokugcina; qhuba ukujonga amakhonkco angaphandle emva kokugcina ukuze uqinisekise ukuba ziyaphendula."
+}

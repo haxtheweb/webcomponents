@@ -7,5 +7,7 @@
   "siteSections": "سائٹ کے حصے",
   "pageOfTotal": "صفحہ {current} از {total}",
   "siteGenerated": "سائٹ تیار کی گئی: {date}",
-  "licenseGraphic": "{license} گرافک"
+  "licenseGraphic": "{license} گرافک",
+  "addBanner": "بینر شامل کریں",
+  "addBannerHint": "ڈبل کلک کریں، یا یہاں تصویر چھوڑیں"
 }

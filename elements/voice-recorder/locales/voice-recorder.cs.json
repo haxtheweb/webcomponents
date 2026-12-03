@@ -1,0 +1,12 @@
+{
+  "starting": "Spouštění mikrofonu",
+  "record": "Nahrát",
+  "stop": "Zastavit",
+  "recordAgain": "Nahrát znovu",
+  "preview": "Náhled",
+  "pausePreview": "Pozastavit",
+  "save": "Uložit",
+  "recordingTime": "Doba nahrávání",
+  "recordingStarted": "Nahrávání zahájeno",
+  "recordingStopped": "Nahrávání zastaveno"
+}

@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Mangailangan ng mga evergreen na browser bago i-load ang karanasan sa site.",
   "unableToLoadSiteDetails": "Hindi ma-load ang mga detalye ng site.",
   "noSiteDetails": "Walang available na detalye ng site.",
-  "save": "I-save"
+  "save": "I-save",
+  "changed": "binago",
+  "off": "Naka-off",
+  "on": "Naka-on",
+  "titleRequired": "Maglagay ng pamagat para sa site."
 }

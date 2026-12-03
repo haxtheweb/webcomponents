@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} pahina",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% kumpleto",
-  "outlineComplete": "Kumpleto"
+  "outlineComplete": "Kumpleto",
+  "mapNothingTracked": "Walang tina-track sa pahinang ito, kaya ipinapakita itong nabisita, hindi tapos.",
+  "mapOutlineKey": "Bahagi ng",
+  "mapRelatedKey": "Mga kaugnay na pahina",
+  "mapRelatedTo": "Kaugnay ng: {names}",
+  "mapShowRelated": "Ipakita ang mga kaugnay na pahina",
+  "tableRelated": "Mga kaugnay na pahina",
+  "zoom": "Mag-zoom",
+  "zoomFit": "Ipagkasya ang buong mapa",
+  "zoomIn": "Mag-zoom in",
+  "zoomOut": "Mag-zoom out"
 }

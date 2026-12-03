@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Fedezd fel a webhely API-szerződését itt: {openapi}.",
   "learnMoreInTheHaxEcosystem": "További információ a HAX ökoszisztémában:",
   "dataFormatsGuide": "Adatformátum-útmutató",
-  "haxAiOverview": "HAX AI áttekintés"
+  "haxAiOverview": "HAX AI áttekintés",
+  "shortcutContextLabel": "Billentyűparancs környezete"
 }

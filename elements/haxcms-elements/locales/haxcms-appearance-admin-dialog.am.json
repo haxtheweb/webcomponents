@@ -43,5 +43,7 @@
   "appearanceNote": "ለድረ-ገጽዎ ገጽታን፣ የቀለም ስብስብን፣ የምርት ስም መለያን እና የአቀማመጥ ክልሎችን ያዋቅሩ።",
   "noAppearanceSettings": "ምንም የመልክ ቅንብሮች የሉም።",
   "themePreview": "የገጽታ ቅድመ እይታ",
-  "save": "አስቀምጥ"
+  "save": "አስቀምጥ",
+  "accentNone": "ምንም",
+  "changed": "ተቀይሯል"
 }

@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Yn caniatáu dileu tudalennau o weithredoedd tudalen, gweithredoedd yr amlinelliad, a llifoedd gweinyddu cysylltiedig.",
   "outlineDesignerFeatureLabel": "Dylunydd amlinelliad",
   "outlineDesignerFeatureDescription": "Yn galluogi offer strwythur y wefan, gan gynnwys gweithredoedd yr amlinelliad a gweithrediadau gweinyddu Strwythur.",
-  "styleGuideFeatureLabel": "Canllaw arddull",
-  "styleGuideFeatureDescription": "Yn dangos mynediad i'r Canllaw Arddull mewn offer gweinyddu a llwybrau byr chwilio gorchmynion.",
   "insightsFeatureLabel": "Adroddiadau",
   "insightsFeatureDescription": "Yn galluogi Adroddiadau yn y gweinyddu a chwilio gorchmynion fel bod golygon dadansoddeg a mewnwelediadau ar gael.",
   "siteManifestFeatureLabel": "Gosodiadau'r wefan",
   "siteManifestFeatureDescription": "Yn rheoli adrannau Gosodiadau'r Wefan ar gyfer ffurfweddiad Manylion, Blociau, a'r Golygydd.",
   "themeManifestFeatureLabel": "Gosodiadau'r thema",
   "themeManifestFeatureDescription": "Yn galluogi adran gosodiadau Golwg/Thema yng ngweinyddiad y wefan.",
+  "paletteFeatureLabel": "Newid y palet",
+  "paletteFeatureDescription": "Yn gadael i berchnogion gwefannau newid y palet lliw. Diffoddwch i gadw'r palet mae'r Pecyn yn ei osod.",
   "authorManifestFeatureLabel": "Gosodiadau awdur",
   "authorManifestFeatureDescription": "Yn galluogi gosodiadau proffil awdur a metadata awdur yng ngweinyddiad y wefan.",
   "seoManifestFeatureLabel": "Gosodiadau SEO",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Chwilio cyfryngau ar-lein",
   "onlineMediaFeatureDescription": "Yn galluogi integreiddiadau cyfryngau ar-lein a ffynonellau chwilio cyfryngau o bell.",
   "communityFeatureLabel": "Allgymorth cymunedol",
-  "communityFeatureDescription": "Yn galluogi cyd-destun chwilio gorchmynion sy'n gysylltiedig â'r gymuned a gweithredoedd sy'n canolbwyntio ar allgymorth."
+  "communityFeatureDescription": "Yn galluogi cyd-destun chwilio gorchmynion sy'n gysylltiedig â'r gymuned a gweithredoedd sy'n canolbwyntio ar allgymorth.",
+  "changed": "wedi newid",
+  "featureOff": "{label} i ffwrdd",
+  "featureOn": "{label} ymlaen",
+  "featuresOnCount": "{on} o {total} ymlaen"
 }

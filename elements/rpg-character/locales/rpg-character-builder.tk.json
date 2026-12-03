@@ -148,15 +148,5 @@
   "hair6": "Gök-ýaşyl",
   "hair7": "Indigo",
   "hair8": "Goňur",
-  "hair9": "Sary",
-  "look": "Daş görnüşi",
-  "style": "Stil",
-  "gear": "Enjamlar",
-  "extras": "Goşmaça",
-  "body": "Beden",
-  "faceItem": "Äýnek",
-  "accessory": "Boýun bezegi",
-  "previous": "Öňki {name}",
-  "next": "Indiki {name}",
-  "variant": "{total} içinden {current}"
+  "hair9": "Sary"
 }

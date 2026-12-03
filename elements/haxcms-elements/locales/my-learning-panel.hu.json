@@ -32,5 +32,8 @@
   "answered": "Megválaszolva",
   "done": "Kész",
   "percentComplete": "{percent}% kész",
-  "complete": "Kész"
+  "complete": "Kész",
+  "editorTools": "Szerkesztőeszközök",
+  "showTracked": "Mit követünk megjelenítése",
+  "showTrackedDetail": "Megjelöl minden blokkot az oldalon: mi számít bele a haladásba, mi küld adatot, és mit nem deklarált senki. Ezt csak azok látják, akik szerkeszthetik ezt a webhelyet."
 }

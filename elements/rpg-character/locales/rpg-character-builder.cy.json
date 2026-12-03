@@ -148,15 +148,5 @@
   "hair6": "Gwyrddlas",
   "hair7": "Indigo",
   "hair8": "Brown",
-  "hair9": "Melyn golau",
-  "look": "Golwg",
-  "style": "Arddull",
-  "gear": "Offer",
-  "extras": "Ychwanegion",
-  "body": "Corff",
-  "faceItem": "Sbectol",
-  "accessory": "Gwisg gwddf",
-  "previous": "{name} blaenorol",
-  "next": "{name} nesaf",
-  "variant": "{current} o {total}"
+  "hair9": "Melyn golau"
 }

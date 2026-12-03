@@ -7,5 +7,7 @@
   "siteSections": "Websteeseksjes",
   "pageOfTotal": "Side {current} fan {total}",
   "siteGenerated": "Webstee generearre: {date}",
-  "licenseGraphic": "Ofbylding fan {license}"
+  "licenseGraphic": "Ofbylding fan {license}",
+  "addBanner": "In banner tafoegje",
+  "addBannerHint": "Dûbelklik, of sleep hjir in ôfbylding hinne"
 }

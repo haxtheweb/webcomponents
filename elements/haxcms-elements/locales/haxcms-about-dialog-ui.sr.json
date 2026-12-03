@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Истражите API уговор сајта на {openapi}.",
   "learnMoreInTheHaxEcosystem": "Сазнајте више у HAX екосистему:",
   "dataFormatsGuide": "Водич за формате података",
-  "haxAiOverview": "Преглед HAX AI"
+  "haxAiOverview": "Преглед HAX AI",
+  "shortcutContextLabel": "Контекст пречице"
 }

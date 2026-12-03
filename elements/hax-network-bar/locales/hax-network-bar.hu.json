@@ -23,6 +23,7 @@
   "x": "X",
   "demoLabel": "A bemutatóról",
   "demoTag": "Bemutató",
+  "demoOptions": "Bemutató beállításai",
   "demoNotice": "Itt nincs háttérrendszer, így semmilyen módosítás nem lesz mentve.",
   "demoNoticeShort": "Semmi sem kerül mentésre.",
   "githubLink": "A HAX a GitHubon",

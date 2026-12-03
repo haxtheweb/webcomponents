@@ -9,5 +9,6 @@
   "novice": "مبتدی",
   "expert": "حرفه‌ای",
   "toolbarPreviewAlt": "پیش‌نمایش نوار ابزار ویرایش {audience}",
-  "savingEditorSettingsFailed": "ذخیره تنظیمات ویرایشگر ناموفق بود: {error}"
+  "savingEditorSettingsFailed": "ذخیره تنظیمات ویرایشگر ناموفق بود: {error}",
+  "changed": "تغییر کرده"
 }

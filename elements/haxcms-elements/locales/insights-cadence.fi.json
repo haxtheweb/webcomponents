@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Tunnusluvut",
+  "flow": "Kulku",
+  "flowNote": "viidestä osasta, {n} oppitunnissa",
+  "cadences": "Päättyvät oppitunnit",
+  "cadencesNote": "päättyvät autenttiseen kadenssiin",
+  "rests": "Tauot",
+  "restsNote": "tyhjät sivut, soitetaan hiljaisuutena",
+  "blankPages": "Tyhjät oppituntisivut",
+  "blankNote": "ei sisältöä eikä mitään niiden alla",
+  "lessonLevel": "Oppitunnit ovat rakenteen tasolla",
+  "lessonLevelAuto": "Automaattinen (taso {n})",
+  "lessonLevelN": "Taso {n}"
+}

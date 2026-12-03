@@ -1,0 +1,12 @@
+{
+  "starting": "正在启动麦克风",
+  "record": "录制",
+  "stop": "停止",
+  "recordAgain": "重新录制",
+  "preview": "预览",
+  "pausePreview": "暂停",
+  "save": "保存",
+  "recordingTime": "录制时间",
+  "recordingStarted": "已开始录制",
+  "recordingStopped": "已停止录制"
+}

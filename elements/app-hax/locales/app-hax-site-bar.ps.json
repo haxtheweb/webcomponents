@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "د سایټ کينډۍ نه شي ښکته کېدای.",
   "saveTemplateNotConfigured": "د کينډۍ د خوندي کولو پای ټکی نه دی تنظیم شوی.",
   "savedToTemplates": "{siteName} په کينډیو کې خوندي شو!",
-  "unableToSaveTemplate": "سایټ د کينډۍ په توګه نه شي خوندي کېدای."
+  "unableToSaveTemplate": "سایټ د کينډۍ په توګه نه شي خوندي کېدای.",
+  "siteStatus": "د سایټ حالت",
+  "pageCheckFix": "د سمولو لپاره {count}",
+  "pageCheckReview": "د بیاکتنې لپاره {count}",
+  "pageCheckClear": "د پاڼې کتنه پاکه ده",
+  "unpublishedChanges": "{count} ناخپاره",
+  "published": "خپور شوی",
+  "pageCheckNotRun": "د پاڼې کتنه نه ده چلېدلې",
+  "runPageCheck": "د پاڼې کتنه وچلوئ",
+  "archived": "آرشیف شوی",
+  "restore": "بېرته راګرځول",
+  "siteRestored": "{siteName} بېرته راوګرځول شو",
+  "siteRestoreFailed": "{siteName} بېرته نه شو راګرځول کېدای",
+  "siteDownloadFailed": "{siteName} نه شو ښکته کېدای"
 }

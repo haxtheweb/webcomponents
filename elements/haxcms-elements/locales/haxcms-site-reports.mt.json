@@ -1,0 +1,20 @@
+{
+  "scope": "Ambitu",
+  "wholeSite": "Is-sit kollu",
+  "thisPageAndBelow": "Din il-paġna u ta' taħtha",
+  "rescan": "Erġa' skennja",
+  "exportCsv": "Esporta CSV",
+  "density": "Densità tar-ringieli",
+  "densityCompact": "Kompatta",
+  "densityDefault": "Komda",
+  "densityRoomy": "Spazjuża",
+  "scanning": "Qed jiġu skennjati {done} minn {total}…",
+  "loadingRules": "Qed jitgħabbew ir-regoli…",
+  "scanned": "Ġew skennjati {pages} paġni fil-browser tiegħek {when} · ir-riżultati ma jiġux issejvjati",
+  "scannedOne": "Ġiet skennjata paġna 1 fil-browser tiegħek {when} · ir-riżultati ma jiġux issejvjati",
+  "justNow": "bħalissa",
+  "minutesAgo": "{n} min ilu",
+  "scanFailed": "L-iskennjar ma lestiex.",
+  "tryAgain": "Erġa' pprova",
+  "noScreen": "Dan l-iskrin għadu mhux disponibbli."
+}

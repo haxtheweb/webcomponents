@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Tīpakohia he tohu",
+  "searchIcons": "Rapua ngā tohu",
+  "noIcon": "Kāore he tohu",
+  "noIconsFoundFor": "Kāore he tohu i kitea mō \"{search}\"",
+  "noIconsAvailable": "Kāore he tohu e wātea ana",
+  "showingIcons": "{shown} o ngā tohu {total}"
+}

@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Сайт скелетын йөкләп алып булмады.",
   "saveTemplateNotConfigured": "Шаблонны саклау ноктасы көйләнмәгән.",
   "savedToTemplates": "{siteName} шаблоннарга сакланды!",
-  "unableToSaveTemplate": "Сайтны шаблон итеп саклап булмады."
+  "unableToSaveTemplate": "Сайтны шаблон итеп саклап булмады.",
+  "siteStatus": "Сайт халәте",
+  "pageCheckFix": "Төзәтәсе {count}",
+  "pageCheckReview": "Карыйсы {count}",
+  "pageCheckClear": "Бит тикшерүе: тәртиптә",
+  "unpublishedChanges": "{count} бастырылмаган",
+  "published": "Бастырылган",
+  "pageCheckNotRun": "Бит тикшерүе үткәрелмәгән",
+  "runPageCheck": "Бит тикшерүен башлау",
+  "archived": "Архивланган",
+  "restore": "Кайтару",
+  "siteRestored": "{siteName} кайтарылды",
+  "siteRestoreFailed": "{siteName} кайтарып булмады",
+  "siteDownloadFailed": "{siteName} йөкләп алып булмады"
 }

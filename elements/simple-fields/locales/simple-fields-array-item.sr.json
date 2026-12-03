@@ -2,7 +2,8 @@
   "reorderThisItem": "Промени редослед ове ставке",
   "up": "Горе",
   "down": "Доле",
-  "toggleExpand": "Прошири/скупи",
+  "showItemFields": "Прикажи сва поља за ову ставку",
+  "hideItemFields": "Сакриј поља за ову ставку",
   "copyThisItem": "Копирај ову ставку",
   "remove": "Уклони"
 }

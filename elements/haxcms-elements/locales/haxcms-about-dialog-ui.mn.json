@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Сайтын API гэрээг {openapi}-аас судлаарай.",
   "learnMoreInTheHaxEcosystem": "HAX экосистемээс дэлгэрэнгүй сураарай:",
   "dataFormatsGuide": "Өгөгдлийн форматын гарын авлага",
-  "haxAiOverview": "HAX AI тойм"
+  "haxAiOverview": "HAX AI тойм",
+  "shortcutContextLabel": "Товчлолын хүрээ"
 }

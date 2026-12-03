@@ -7,5 +7,7 @@
   "siteSections": "Ενότητες ιστοτόπου",
   "pageOfTotal": "Σελίδα {current} από {total}",
   "siteGenerated": "Ο ιστότοπος δημιουργήθηκε: {date}",
-  "licenseGraphic": "Γραφικό {license}"
+  "licenseGraphic": "Γραφικό {license}",
+  "addBanner": "Προσθήκη banner",
+  "addBannerHint": "Κάντε διπλό κλικ ή αποθέστε μια εικόνα εδώ"
 }

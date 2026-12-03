@@ -7,5 +7,6 @@
   "nextSites": "Situs berikutnya",
   "viewNextSites": "Lihat situs berikutnya di korsel",
   "noResults": "Tidak ada hasil",
-  "noResultsCreateNewSite": "Tidak ada hasil, buat situs baru!"
+  "noResultsCreateNewSite": "Tidak ada hasil, buat situs baru!",
+  "noArchivedSites": "Tidak ada situs yang diarsipkan"
 }

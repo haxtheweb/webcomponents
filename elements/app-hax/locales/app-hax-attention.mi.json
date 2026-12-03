@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Me aro mai koe",
+  "needsAttentionLabel": "Me aro mai koe: {summary}",
+  "pageCheck": "Arowhai whārangi",
+  "notPublished": "Kāore anō kia whakaputaina",
+  "sitesToFix": "{count} pae hei whakatika",
+  "siteToFix": "1 pae hei whakatika",
+  "sitesToReview": "{count} hei arotake",
+  "sitesUnpublished": "{count} he panonitanga kāore anō kia whakaputaina",
+  "allClear": "Kua mārama katoa ō pae",
+  "nothingYet": "Kāore he mea e hiahia ana kia aro mai koe",
+  "pageCheckFix": "Arowhai whārangi: {count} hei whakatika",
+  "pageCheckReview": "Arowhai whārangi: {count} hei arotake",
+  "unpublishedChange": "1 panonitanga kāore anō kia whakaputaina",
+  "unpublishedChanges": "{count} panonitanga kāore anō kia whakaputaina"
+}

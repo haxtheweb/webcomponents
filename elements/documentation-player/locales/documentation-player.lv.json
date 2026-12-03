@@ -42,5 +42,6 @@
   "loadFailed": "Neizdevās ielādēt",
   "reviewed": "Pārskats pārbaudīts",
   "awaitingReview": "Pārskats gaida pārbaudi",
-  "stale": "Pārskats varētu būt novecojis"
+  "stale": "Pārskats varētu būt novecojis",
+  "topics": "Tēmas"
 }

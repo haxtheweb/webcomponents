@@ -43,5 +43,7 @@
   "appearanceNote": "A webhelyed témájának, palettájának, arculatának és elrendezési régióinak beállítása.",
   "noAppearanceSettings": "Nincsenek elérhető megjelenési beállítások.",
   "themePreview": "Téma előnézete",
-  "save": "Mentés"
+  "save": "Mentés",
+  "accentNone": "Nincs",
+  "changed": "módosítva"
 }

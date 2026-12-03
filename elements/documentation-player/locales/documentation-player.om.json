@@ -42,5 +42,6 @@
   "loadFailed": "Fe'uun hin danda'amne",
   "reviewed": "Daawwannaan ibsaa sakatta'ameera",
   "awaitingReview": "Daawwannaan ibsaa sakatta'amuu eegaa jira",
-  "stale": "Daawwannaan ibsaa kan dulloomee ta'uu danda'a"
+  "stale": "Daawwannaan ibsaa kan dulloomee ta'uu danda'a",
+  "topics": "Mata dureewwan"
 }

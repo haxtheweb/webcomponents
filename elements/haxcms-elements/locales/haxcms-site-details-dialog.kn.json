@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "ಸೈಟ್ ಅನುಭವವನ್ನು ಲೋಡ್ ಮಾಡುವ ಮೊದಲು ಆಧುನಿಕ (evergreen) ಬ್ರೌಸರ್‌ಗಳನ್ನು ಕಡ್ಡಾಯಗೊಳಿಸಿ.",
   "unableToLoadSiteDetails": "ಸೈಟ್ ವಿವರಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.",
   "noSiteDetails": "ಯಾವುದೇ ಸೈಟ್ ವಿವರಗಳು ಲಭ್ಯವಿಲ್ಲ.",
-  "save": "ಉಳಿಸಿ"
+  "save": "ಉಳಿಸಿ",
+  "changed": "ಬದಲಾಗಿದೆ",
+  "off": "ಆಫ್",
+  "on": "ಆನ್",
+  "titleRequired": "ಸೈಟ್‌ಗೆ ಶೀರ್ಷಿಕೆ ನಮೂದಿಸಿ."
 }

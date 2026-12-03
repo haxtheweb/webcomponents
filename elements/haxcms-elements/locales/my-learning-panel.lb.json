@@ -32,5 +32,8 @@
   "answered": "Beäntwert",
   "done": "Fäerdeg",
   "percentComplete": "{percent}% fäerdeg",
-  "complete": "Fäerdeg"
+  "complete": "Fäerdeg",
+  "editorTools": "Editor-Tools",
+  "showTracked": "Weisen, wat erfaasst gëtt",
+  "showTrackedDetail": "Markéiert all Block op der Säit: wat zum Fortschrëtt zielt, wat Date schéckt a wat keen deklaréiert huet. Nëmme Leit, déi dës Websäit ännere kënnen, gesinn dat."
 }

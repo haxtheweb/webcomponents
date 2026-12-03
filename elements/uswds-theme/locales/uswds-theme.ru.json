@@ -7,5 +7,8 @@
   "toggleDarkMode": "Переключить тёмный режим",
   "pageNavigation": "Навигация по странице",
   "menu": "Меню",
-  "close": "Закрыть"
+  "close": "Закрыть",
+  "footerNavigation": "Навигация в нижнем колонтитуле",
+  "primaryNavigation": "Основная навигация",
+  "returnToTop": "Наверх"
 }

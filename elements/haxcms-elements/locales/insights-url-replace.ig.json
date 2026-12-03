@@ -1,0 +1,17 @@
+{
+  "heading": "Dochie URL",
+  "hint": "Gbanwee mmalite njikọ dabara na isi mmalite mgbasa ozi",
+  "find": "URL na-amalite na",
+  "findHelp": "Dịka ọmụmaatụ https://media.example.edu/",
+  "replace": "Dochie na",
+  "replaceHelp": "Hapụ ya efu ka URL ndị ahụ malite na ihe fọdụrụ",
+  "preview": "Chọta URL",
+  "matches": "URL {n} n'ibe {pages} na-amalite na {find}.",
+  "matchesOne": "URL 1 n'ibe 1 na-amalite na {find}.",
+  "matchesOnePage": "URL {n} n'ibe 1 na-amalite na {find}.",
+  "none": "Ọ dịghị URL saịtị nwere ike ịgbanwe na-amalite na {find}.",
+  "value": "URL ochie na nke ọhụrụ",
+  "save": "Dochie URL",
+  "caption": "URL a ga-edochi",
+  "checkFirst": "A naghị elele URL ọhụrụ tupu ichekwa; mee nlele njikọ n'èzí mgbe ichekwachara iji gbaa akaebe na ha na-aza."
+}

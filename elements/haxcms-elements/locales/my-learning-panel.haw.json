@@ -32,5 +32,8 @@
   "answered": "Ua pane ʻia",
   "done": "Ua pau",
   "percentComplete": "{percent}% i pau",
-  "complete": "Ua pau"
+  "complete": "Ua pau",
+  "editorTools": "Nā mea hana hoʻoponopono",
+  "showTracked": "Hōʻike i ka mea i hahai ʻia",
+  "showTrackedDetail": "Kaha i kēlā me kēia poloka ma ka ʻaoʻao: ka mea e helu ʻia no ka holomua, ka mea e hoʻouna ana i ka ʻikepili a me ka mea ʻaʻohe i haʻi. ʻO ka poʻe hiki ke hoʻoponopono i kēia pūnaewele wale nō ka mea e ʻike ai i kēia."
 }

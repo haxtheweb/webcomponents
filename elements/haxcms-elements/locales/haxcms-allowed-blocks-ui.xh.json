@@ -14,5 +14,13 @@
   "selectAllButton": "Khetha Zonke",
   "deselectAllButton": "Ungakhethi Nanye",
   "selectedOfAvailable": "{selected} ezikhethiweyo / {total} ezikhoyo",
-  "savingBlocksFailed": "Ukugcina iibhloko akuphumelelanga: {error}"
+  "savingBlocksFailed": "Ukugcina iibhloko akuphumelelanga: {error}",
+  "blockOff": "{title} icinyiwe",
+  "blockOn": "{title} ivuliwe",
+  "blocksChanged": "Iibhloko ezingu-{count}",
+  "changed": "kutshintshiwe",
+  "closePreview": "Vala ukujonga kuqala",
+  "groupActions": "Iibhloko ze-{category}",
+  "groupCount": "{selected} kwezingu-{total} zivuliwe",
+  "previewOf": "Jonga kuqala {title}"
 }

@@ -136,5 +136,15 @@
   "outlinePagesCount": "Fuulawwan {count}",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% xumurameera",
-  "outlineComplete": "Xumurameera"
+  "outlineComplete": "Xumurameera",
+  "mapNothingTracked": "Fuula kana irratti wanti hordofamu hin jiru, kanaaf akka daawwatametti agarsiifama, akka xumurametti miti.",
+  "mapOutlineKey": "Kutaa",
+  "mapRelatedKey": "Fuulota walqabatan",
+  "mapRelatedTo": "Kan walqabatu: {names}",
+  "mapShowRelated": "Fuulota walqabatan agarsiisi",
+  "tableRelated": "Fuulota walqabatan",
+  "zoom": "Guddisa",
+  "zoomFit": "Kaartaa guutuu agarsiisi",
+  "zoomIn": "Guddisi",
+  "zoomOut": "Xiqqeessi"
 }

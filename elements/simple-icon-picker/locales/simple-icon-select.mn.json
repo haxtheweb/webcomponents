@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Дүрс тэмдэг сонгох",
+  "searchIcons": "Дүрс тэмдэг хайх",
+  "noIcon": "Дүрс тэмдэггүй",
+  "noIconsFoundFor": "\"{search}\"-д тохирох дүрс тэмдэг олдсонгүй",
+  "noIconsAvailable": "Боломжтой дүрс тэмдэг алга",
+  "showingIcons": "{total} дүрс тэмдгээс {shown}"
+}

@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Cho phép xóa trang từ thao tác trang, thao tác dàn ý và các luồng quản trị liên quan.",
   "outlineDesignerFeatureLabel": "Trình thiết kế dàn ý",
   "outlineDesignerFeatureDescription": "Bật công cụ cấu trúc trang web, bao gồm thao tác dàn ý và các thao tác quản trị Cấu trúc.",
-  "styleGuideFeatureLabel": "Hướng dẫn phong cách",
-  "styleGuideFeatureDescription": "Hiển thị quyền truy cập Hướng dẫn phong cách trong công cụ quản trị và lối tắt tìm kiếm lệnh.",
   "insightsFeatureLabel": "Báo cáo",
   "insightsFeatureDescription": "Bật Báo cáo trong quản trị và tìm kiếm lệnh để có thể xem phân tích và thông tin chi tiết.",
   "siteManifestFeatureLabel": "Cài đặt trang web",
   "siteManifestFeatureDescription": "Điều khiển các mục Cài đặt trang web cho Chi tiết, Khối và cấu hình Trình chỉnh sửa.",
   "themeManifestFeatureLabel": "Cài đặt giao diện",
   "themeManifestFeatureDescription": "Bật mục cài đặt Diện mạo/Giao diện trong quản trị trang web.",
+  "paletteFeatureLabel": "Đổi bảng màu",
+  "paletteFeatureDescription": "Cho phép chủ trang web đổi bảng màu. Tắt để giữ bảng màu mà bộ mẫu đặt.",
   "authorManifestFeatureLabel": "Cài đặt tác giả",
   "authorManifestFeatureDescription": "Bật cài đặt hồ sơ tác giả và siêu dữ liệu tác giả trong quản trị trang web.",
   "seoManifestFeatureLabel": "Cài đặt SEO",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Tìm kiếm phương tiện trực tuyến",
   "onlineMediaFeatureDescription": "Bật tích hợp phương tiện trực tuyến và các nguồn tìm kiếm phương tiện từ xa.",
   "communityFeatureLabel": "Tiếp cận cộng đồng",
-  "communityFeatureDescription": "Bật ngữ cảnh tìm kiếm lệnh liên quan đến cộng đồng và các thao tác hướng đến tiếp cận cộng đồng."
+  "communityFeatureDescription": "Bật ngữ cảnh tìm kiếm lệnh liên quan đến cộng đồng và các thao tác hướng đến tiếp cận cộng đồng.",
+  "changed": "đã thay đổi",
+  "featureOff": "{label} tắt",
+  "featureOn": "{label} bật",
+  "featuresOnCount": "{on} trên {total} đang bật"
 }

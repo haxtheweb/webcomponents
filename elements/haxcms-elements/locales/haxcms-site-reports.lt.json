@@ -1,0 +1,20 @@
+{
+  "scope": "Apimtis",
+  "wholeSite": "Visa svetainė",
+  "thisPageAndBelow": "Šis puslapis ir žemiau",
+  "rescan": "Nuskaityti iš naujo",
+  "exportCsv": "Eksportuoti CSV",
+  "density": "Eilučių tankis",
+  "densityCompact": "Kompaktiškas",
+  "densityDefault": "Patogus",
+  "densityRoomy": "Erdvus",
+  "scanning": "Nuskaitoma {done} iš {total}…",
+  "loadingRules": "Įkeliamos taisyklės…",
+  "scanned": "Jūsų naršyklėje {when} nuskaityta puslapių: {pages} · rezultatai neišsaugomi",
+  "scannedOne": "Jūsų naršyklėje {when} nuskaitytas 1 puslapis · rezultatai neišsaugomi",
+  "justNow": "ką tik",
+  "minutesAgo": "prieš {n} min.",
+  "scanFailed": "Nuskaitymas nebaigtas.",
+  "tryAgain": "Bandyti dar kartą",
+  "noScreen": "Šis ekranas dar nepasiekiamas."
+}

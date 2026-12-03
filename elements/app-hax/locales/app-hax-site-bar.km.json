@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "មិនអាចទាញយកគ្រោងឆ្អឹងគេហទំព័របានទេ។",
   "saveTemplateNotConfigured": "ចំណុចបញ្ចប់រក្សាទុកគំរូមិនត្រូវបានកំណត់រចនាសម្ព័ន្ធទេ។",
   "savedToTemplates": "បានរក្សាទុក {siteName} ទៅគំរូ!",
-  "unableToSaveTemplate": "មិនអាចរក្សាទុកគេហទំព័រជាគំរូបានទេ។"
+  "unableToSaveTemplate": "មិនអាចរក្សាទុកគេហទំព័រជាគំរូបានទេ។",
+  "siteStatus": "ស្ថានភាពគេហទំព័រ",
+  "pageCheckFix": "{count} ត្រូវជួសជុល",
+  "pageCheckReview": "{count} ត្រូវពិនិត្យ",
+  "pageCheckClear": "ការពិនិត្យទំព័រគ្មានបញ្ហា",
+  "unpublishedChanges": "{count} មិនទាន់បោះផ្សាយ",
+  "published": "បានបោះផ្សាយ",
+  "pageCheckNotRun": "មិនទាន់ដំណើរការការពិនិត្យទំព័រ",
+  "runPageCheck": "ដំណើរការការពិនិត្យទំព័រ",
+  "archived": "បានទុកក្នុងបណ្ណសារ",
+  "restore": "ស្តារ",
+  "siteRestored": "បានស្តារ {siteName}",
+  "siteRestoreFailed": "មិនអាចស្តារ {siteName} បានទេ",
+  "siteDownloadFailed": "មិនអាចទាញយក {siteName} បានទេ"
 }

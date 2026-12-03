@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} страница",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% завршено",
-  "outlineComplete": "Завршено"
+  "outlineComplete": "Завршено",
+  "mapNothingTracked": "Ништа на овој страници се не прати, па се приказује као посећено, а не завршено.",
+  "mapOutlineKey": "Део од",
+  "mapRelatedKey": "Повезане странице",
+  "mapRelatedTo": "Повезано са: {names}",
+  "mapShowRelated": "Прикажи повезане странице",
+  "tableRelated": "Повезане странице",
+  "zoom": "Зум",
+  "zoomFit": "Уклопи целу мапу",
+  "zoomIn": "Увећај",
+  "zoomOut": "Умањи"
 }

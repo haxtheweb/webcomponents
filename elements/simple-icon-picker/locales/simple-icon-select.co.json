@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Selezziunà un'icona",
+  "searchIcons": "Circà icone",
+  "noIcon": "Nisuna icona",
+  "noIconsFoundFor": "Nisuna icona trova per \"{search}\"",
+  "noIconsAvailable": "Nisuna icona dispunibule",
+  "showingIcons": "{shown} icone nant'à {total}"
+}

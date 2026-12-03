@@ -9,5 +9,6 @@
   "novice": "নবীন",
   "expert": "বিশেষজ্ঞ",
   "toolbarPreviewAlt": "{audience} এডিটিং টুলবারের প্রিভিউ",
-  "savingEditorSettingsFailed": "এডিটর সেটিংস সেভ করা যায়নি: {error}"
+  "savingEditorSettingsFailed": "এডিটর সেটিংস সেভ করা যায়নি: {error}",
+  "changed": "বদলেছে"
 }

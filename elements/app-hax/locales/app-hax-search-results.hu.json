@@ -7,5 +7,6 @@
   "nextSites": "Következő webhelyek",
   "viewNextSites": "Következő webhelyek megtekintése a körhintában",
   "noResults": "Nincs találat",
-  "noResultsCreateNewSite": "Nincs találat, hozz létre új webhelyet!"
+  "noResultsCreateNewSite": "Nincs találat, hozz létre új webhelyet!",
+  "noArchivedSites": "Nincsenek archivált webhelyek"
 }

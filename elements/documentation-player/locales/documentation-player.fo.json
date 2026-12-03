@@ -42,5 +42,6 @@
   "loadFailed": "Kundi ikki heintast",
   "reviewed": "Gjøgnumgongd viðgjørd",
   "awaitingReview": "Gjøgnumgongd bíðar eftir viðgerð",
-  "stale": "Gjøgnumgongdin kann vera gamal"
+  "stale": "Gjøgnumgongdin kann vera gamal",
+  "topics": "Evni"
 }

@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Hitaji vivinjari vinavyojisasisha kabla ya kupakia uzoefu wa tovuti.",
   "unableToLoadSiteDetails": "Imeshindwa kupakia maelezo ya tovuti.",
   "noSiteDetails": "Hakuna maelezo ya tovuti yanayopatikana.",
-  "save": "Hifadhi"
+  "save": "Hifadhi",
+  "changed": "imebadilishwa",
+  "off": "Imezimwa",
+  "on": "Imewashwa",
+  "titleRequired": "Weka kichwa cha tovuti."
 }

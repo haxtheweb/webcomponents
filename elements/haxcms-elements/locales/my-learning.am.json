@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} ገጾች",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% ተጠናቋል",
-  "outlineComplete": "ተጠናቋል"
+  "outlineComplete": "ተጠናቋል",
+  "mapNothingTracked": "በዚህ ገጽ ላይ ምንም የሚከታተል ነገር የለም፣ ስለዚህ እንደ ተጠናቀቀ ሳይሆን እንደ ተጎበኘ ይታያል።",
+  "mapOutlineKey": "አካል የሆነበት",
+  "mapRelatedKey": "ተዛማጅ ገጾች",
+  "mapRelatedTo": "ተዛማጅ ከ፦ {names}",
+  "mapShowRelated": "ተዛማጅ ገጾችን አሳይ",
+  "tableRelated": "ተዛማጅ ገጾች",
+  "zoom": "አጉላ",
+  "zoomFit": "ሙሉውን ካርታ አስማማ",
+  "zoomIn": "አጉላ",
+  "zoomOut": "አሳንስ"
 }

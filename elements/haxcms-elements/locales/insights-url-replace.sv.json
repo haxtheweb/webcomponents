@@ -1,0 +1,17 @@
+{
+  "heading": "Ersätt URL:er",
+  "hint": "Ändra början på matchande länkar och mediekällor",
+  "find": "URL:en börjar med",
+  "findHelp": "Till exempel https://media.example.edu/",
+  "replace": "Ersätt med",
+  "replaceHelp": "Lämna tomt för att låta URL:erna börja med resten",
+  "preview": "Hitta URL:er",
+  "matches": "{n} URL:er på {pages} sidor börjar med {find}.",
+  "matchesOne": "1 URL på 1 sida börjar med {find}.",
+  "matchesOnePage": "{n} URL:er på 1 sida börjar med {find}.",
+  "none": "Inga URL:er som webbplatsen kan ändra börjar med {find}.",
+  "value": "Gammal och ny URL",
+  "save": "Ersätt URL:er",
+  "caption": "URL:er att ersätta",
+  "checkFirst": "Nya URL:er kontrolleras inte innan de sparas; kör kontrollen av externa länkar efteråt för att bekräfta att de svarar."
+}

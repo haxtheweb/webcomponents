@@ -22,6 +22,7 @@
   "didWhat": "Commitit: {commits}. Avatut tiketit: {opened}. Suljetut tiketit: {closed}.",
   "peopleCount": "{n} ihmistä · {active} aktiivisena {date}",
   "profile": "{name} GitHubissa",
+  "story": "Käyttäjän {name} tarina ja yhteydet",
   "agentsText": "Tekoälyagenttien kirjoittamat commitit, tehty HAX-repositorioissa niitä ohjaavien ihmisten kanssa, {date} alkaen. Ne lasketaan tässä yhdessä, ei ihmisinä.",
   "noPeople": "Tässä lähteessä ei ole osallistujatietoja.",
   "play": "Toista",

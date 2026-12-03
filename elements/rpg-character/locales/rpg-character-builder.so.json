@@ -148,15 +148,5 @@
   "hair6": "Buluug-cagaar",
   "hair7": "Indigo",
   "hair8": "Bunni",
-  "hair9": "Timo-dahab",
-  "look": "Muuqaal",
-  "style": "Qaab",
-  "gear": "Qalab",
-  "extras": "Dheeraad",
-  "body": "Jirka",
-  "faceItem": "Muraayadaha",
-  "accessory": "Qoryaha lagu xidho",
-  "previous": "{name} hore",
-  "next": "{name} xiga",
-  "variant": "{current} ka mid ah {total}"
+  "hair9": "Timo-dahab"
 }

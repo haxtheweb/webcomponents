@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Sarudza aikoni",
+  "searchIcons": "Tsvaga maaikoni",
+  "noIcon": "Hapana aikoni",
+  "noIconsFoundFor": "Hapana maaikoni awanikwa e\"{search}\"",
+  "noIconsAvailable": "Hapana maaikoni aripo",
+  "showingIcons": "{shown} pamaaikoni {total}"
+}

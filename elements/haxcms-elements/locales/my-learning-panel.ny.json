@@ -32,5 +32,8 @@
   "answered": "Ayankhidwa",
   "done": "Zatha",
   "percentComplete": "{percent}% yatha",
-  "complete": "Yatha"
+  "complete": "Yatha",
+  "editorTools": "Zida za wokonza",
+  "showTracked": "Onetsani zomwe zikutsatidwa",
+  "showTrackedDetail": "Imalemba chigawo chilichonse patsamba: zomwe zimawerengedwa ku kupita patsogolo, zomwe zimatumiza deta ndi zomwe palibe amene walengeza. Anthu okhawo omwe angasinthe webusayiti iyi ndiwo amaziwona."
 }

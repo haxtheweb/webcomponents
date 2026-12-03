@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Mynnu porwyr bytholwyrdd cyn llwytho profiad y wefan.",
   "unableToLoadSiteDetails": "Methu llwytho manylion y wefan.",
   "noSiteDetails": "Nid oes manylion gwefan ar gael.",
-  "save": "Cadw"
+  "save": "Cadw",
+  "changed": "wedi newid",
+  "off": "I ffwrdd",
+  "on": "Ymlaen",
+  "titleRequired": "Rhowch deitl i'r wefan."
 }

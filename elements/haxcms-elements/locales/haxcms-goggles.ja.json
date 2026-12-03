@@ -7,7 +7,7 @@
   "lensFlagSay": "フラグレンズ。報告したい部分や要望のある部分を選んでください。",
   "lensesOffSay": "レンズはオフです。システムは通常どおり動作し、縁はゴーグルがまだ着用中であることを示します。",
   "followingSay": "{name} をフォロー中: その人が作ったものすべてに輪郭が付いています。どれかをクリックすると、ほかに誰が作ったかがわかります。",
-  "putOnSay": "Future Traveler が見ているものを見ています。何かを指すと、その作り方がわかります。",
+  "putOnSay": "Future Traveler が見ているものを見ています。{lens}",
   "takeOffSay": "ゴーグルを外しました。",
   "holdingSay": "{tag} で固定中。Esc を押すと解除します。",
   "seeItAlone": "単独で見る",

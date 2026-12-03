@@ -22,6 +22,7 @@
   "didWhat": "Commit: {commits}. Batutuwan da aka buɗe: {opened}. Batutuwan da aka rufe: {closed}.",
   "peopleCount": "Mutane {n} · {active} masu aiki a {date}",
   "profile": "{name} a GitHub",
+  "story": "Labarin {name} da alaƙoƙinsa",
   "agentsText": "Commit da wakilan AI suka rubuta, suna aiki a ma'ajiyoyin HAX tare da mutanen da ke tafiyar da su, tun daga {date}. Ana ƙirga su tare a nan, ba a matsayin mutane ba.",
   "noPeople": "Babu bayanan masu ba da gudummawa a wannan tushe.",
   "play": "Kunna",

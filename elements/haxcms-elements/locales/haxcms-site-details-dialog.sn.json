@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Da mabhurawuza anogara achivandudzwa usati warodha saiti.",
   "unableToLoadSiteDetails": "Hazvigoneke kurodha ruzivo rwesaiti.",
   "noSiteDetails": "Hapana ruzivo rwesaiti rwuripo.",
-  "save": "Chengeta"
+  "save": "Chengeta",
+  "changed": "zvachinjwa",
+  "off": "Zvakadzimwa",
+  "on": "Zvakabatidzwa",
+  "titleRequired": "Nyora zita resaiti."
 }

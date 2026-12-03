@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "ቁልፍ ቁጥሮች",
+  "flow": "ፍሰት",
+  "flowNote": "ከአምስቱ ክፍሎች፣ በ{n} ትምህርቶች ውስጥ",
+  "cadences": "የሚዘጉ ትምህርቶች",
+  "cadencesNote": "በእውነተኛ ካዳንስ ያበቃሉ",
+  "rests": "እረፍቶች",
+  "restsNote": "ባዶ ገጾች፣ እንደ ጸጥታ የሚጫወቱ",
+  "blankPages": "ባዶ የትምህርት ገጾች",
+  "blankNote": "ይዘት የሌላቸውና ከሥራቸው ምንም የሌላቸው",
+  "lessonLevel": "ትምህርቶች በማውጫ ደረጃ ላይ ናቸው",
+  "lessonLevelAuto": "ራስ-ሰር (ደረጃ {n})",
+  "lessonLevelN": "ደረጃ {n}"
+}

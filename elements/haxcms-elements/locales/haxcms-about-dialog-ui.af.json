@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Verken die webwerf se API-kontrak by {openapi}.",
   "learnMoreInTheHaxEcosystem": "Leer meer in die HAX-ekosisteem:",
   "dataFormatsGuide": "Gids tot dataformate",
-  "haxAiOverview": "HAX AI-oorsig"
+  "haxAiOverview": "HAX AI-oorsig",
+  "shortcutContextLabel": "Kortpadkonteks"
 }

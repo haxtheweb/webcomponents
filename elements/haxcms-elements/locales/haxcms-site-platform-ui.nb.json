@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Gjør det mulig å slette sider fra sidehandlinger, disposisjonshandlinger og tilknyttede administrasjonsflyter.",
   "outlineDesignerFeatureLabel": "Disposisjonsverktøy",
   "outlineDesignerFeatureDescription": "Aktiverer verktøy for nettstedsstruktur, inkludert disposisjonshandlinger og administrasjonsoperasjoner for struktur.",
-  "styleGuideFeatureLabel": "Stilguide",
-  "styleGuideFeatureDescription": "Viser tilgang til stilguiden i administrasjonsverktøy og snarveier i kommandosøket.",
   "insightsFeatureLabel": "Rapporter",
   "insightsFeatureDescription": "Aktiverer rapporter i administrasjon og kommandosøk slik at analyse- og innsiktsvisninger er tilgjengelige.",
   "siteManifestFeatureLabel": "Nettstedsinnstillinger",
   "siteManifestFeatureDescription": "Styrer delene av nettstedsinnstillingene for detaljer, blokker og redigeringskonfigurasjon.",
   "themeManifestFeatureLabel": "Temainnstillinger",
   "themeManifestFeatureDescription": "Aktiverer innstillingsdelen for utseende/tema i nettstedsadministrasjonen.",
+  "paletteFeatureLabel": "Endre palett",
+  "paletteFeatureDescription": "Lar nettstedseiere endre fargepaletten. Slå av for å beholde paletten settet angir.",
   "authorManifestFeatureLabel": "Forfatterinnstillinger",
   "authorManifestFeatureDescription": "Aktiverer innstillinger for forfatterprofil og forfattermetadata i nettstedsadministrasjonen.",
   "seoManifestFeatureLabel": "SEO-innstillinger",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Søk etter medier på nett",
   "onlineMediaFeatureDescription": "Aktiverer medieintegrasjoner på nett og eksterne mediesøkekilder.",
   "communityFeatureLabel": "Fellesskapsarbeid",
-  "communityFeatureDescription": "Aktiverer fellesskapsrelatert kontekst i kommandosøket og utadrettede handlinger."
+  "communityFeatureDescription": "Aktiverer fellesskapsrelatert kontekst i kommandosøket og utadrettede handlinger.",
+  "changed": "endret",
+  "featureOff": "{label} av",
+  "featureOn": "{label} på",
+  "featuresOnCount": "{on} av {total} på"
 }

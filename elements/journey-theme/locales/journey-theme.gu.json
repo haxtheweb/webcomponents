@@ -7,5 +7,7 @@
   "siteSections": "સાઇટ વિભાગો",
   "pageOfTotal": "પેજ {total} માંથી {current}",
   "siteGenerated": "સાઇટ જનરેટ કરી: {date}",
-  "licenseGraphic": "{license} ગ્રાફિક"
+  "licenseGraphic": "{license} ગ્રાફિક",
+  "addBanner": "બૅનર ઉમેરો",
+  "addBannerHint": "ડબલ-ક્લિક કરો, અથવા અહીં છબી મૂકો"
 }

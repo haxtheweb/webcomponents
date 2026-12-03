@@ -148,15 +148,5 @@
   "hair6": "Кабуду сабз",
   "hair7": "Нилӣ",
   "hair8": "Қаҳваранг",
-  "hair9": "Малла",
-  "look": "Намуд",
-  "style": "Услуб",
-  "gear": "Таҷҳизот",
-  "extras": "Иловагӣ",
-  "body": "Бадан",
-  "faceItem": "Айнак",
-  "accessory": "Ороиши гардан",
-  "previous": "{name}-и қаблӣ",
-  "next": "{name}-и баъдӣ",
-  "variant": "{current} аз {total}"
+  "hair9": "Малла"
 }

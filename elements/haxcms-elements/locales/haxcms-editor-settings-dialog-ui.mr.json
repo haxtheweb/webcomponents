@@ -9,5 +9,6 @@
   "novice": "नवशिका",
   "expert": "तज्ञ",
   "toolbarPreviewAlt": "{audience} संपादन टूलबार पूर्वावलोकन",
-  "savingEditorSettingsFailed": "संपादक सेटिंग्ज जतन करणे अयशस्वी: {error}"
+  "savingEditorSettingsFailed": "संपादक सेटिंग्ज जतन करणे अयशस्वी: {error}",
+  "changed": "बदलले"
 }

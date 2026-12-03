@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Richiedi browser sempre aggiornati prima di caricare il sito.",
   "unableToLoadSiteDetails": "Impossibile caricare i dettagli del sito.",
   "noSiteDetails": "Nessun dettaglio del sito disponibile.",
-  "save": "Salva"
+  "save": "Salva",
+  "changed": "modificato",
+  "off": "Disattivato",
+  "on": "Attivato",
+  "titleRequired": "Inserisci un titolo per il sito."
 }

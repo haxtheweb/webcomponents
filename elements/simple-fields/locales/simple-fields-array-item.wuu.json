@@ -2,7 +2,8 @@
   "reorderThisItem": "重排搿只项目",
   "up": "上",
   "down": "下",
-  "toggleExpand": "切换展开",
+  "showItemFields": "显示搿项个所有字段",
+  "hideItemFields": "隐藏搿项个字段",
   "copyThisItem": "复制搿只项目",
   "remove": "移脱"
 }

@@ -1,0 +1,20 @@
+{
+  "scope": "Omfang",
+  "wholeSite": "Hele nettstedet",
+  "thisPageAndBelow": "Denne siden og undersider",
+  "rescan": "Skann på nytt",
+  "exportCsv": "Eksporter CSV",
+  "density": "Radtetthet",
+  "densityCompact": "Kompakt",
+  "densityDefault": "Komfortabel",
+  "densityRoomy": "Romslig",
+  "scanning": "Skanner {done} av {total} …",
+  "loadingRules": "Laster inn regler …",
+  "scanned": "Skannet {pages} sider i nettleseren {when} · resultatene lagres ikke",
+  "scannedOne": "Skannet 1 side i nettleseren {when} · resultatene lagres ikke",
+  "justNow": "akkurat nå",
+  "minutesAgo": "for {n} min siden",
+  "scanFailed": "Skanningen ble ikke fullført.",
+  "tryAgain": "Prøv igjen",
+  "noScreen": "Denne skjermen er ikke tilgjengelig ennå."
+}

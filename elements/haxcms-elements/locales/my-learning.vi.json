@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} trang",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "Hoàn thành {percent}%",
-  "outlineComplete": "Hoàn thành"
+  "outlineComplete": "Hoàn thành",
+  "mapNothingTracked": "Không có gì trên trang này được theo dõi, nên trang hiển thị là đã xem, không phải đã hoàn thành.",
+  "mapOutlineKey": "Thuộc về",
+  "mapRelatedKey": "Trang liên quan",
+  "mapRelatedTo": "Liên quan đến: {names}",
+  "mapShowRelated": "Hiện trang liên quan",
+  "tableRelated": "Trang liên quan",
+  "zoom": "Thu phóng",
+  "zoomFit": "Vừa toàn bộ bản đồ",
+  "zoomIn": "Phóng to",
+  "zoomOut": "Thu nhỏ"
 }

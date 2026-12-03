@@ -22,6 +22,7 @@
   "didWhat": "Commits: {commits}. Issues a agorwyd: {opened}. Issues a gaewyd: {closed}.",
   "peopleCount": "{n} o bobl · {active} yn weithgar yn {date}",
   "profile": "{name} ar GitHub",
+  "story": "Stori a chysylltiadau {name}",
   "agentsText": "Commits a ysgrifennwyd gan asiantau AI, yn gweithio mewn ystorfeydd HAX gyda'r bobl sy'n eu rhedeg, ers {date}. Maen nhw'n cael eu cyfrif gyda'i gilydd yma, nid fel pobl.",
   "noPeople": "Dim data cyfranwyr yn y ffynhonnell hon.",
   "play": "Chwarae",

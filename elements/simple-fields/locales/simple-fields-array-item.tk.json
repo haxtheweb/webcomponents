@@ -2,7 +2,8 @@
   "reorderThisItem": "Bu elementiň ornuny üýtget",
   "up": "Ýokary",
   "down": "Aşak",
-  "toggleExpand": "Giňeltmäni aç/ýap",
+  "showItemFields": "Bu element üçin ähli meýdanlary görkez",
+  "hideItemFields": "Bu element üçin meýdanlary gizle",
   "copyThisItem": "Bu elementi göçür",
   "remove": "Aýyr"
 }

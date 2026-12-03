@@ -1,0 +1,17 @@
+{
+  "heading": "URL manzillarini almashtirish",
+  "hint": "Mos havolalar va media manbalarining boshini oʻzgartirish",
+  "find": "URL quyidagi bilan boshlanadi",
+  "findHelp": "Masalan, https://media.example.edu/",
+  "replace": "Bunga almashtirish",
+  "replaceHelp": "URL manzillari qolgan qism bilan boshlanishi uchun boʻsh qoldiring",
+  "preview": "URL manzillarini topish",
+  "matches": "{pages} ta sahifadagi {n} ta URL {find} bilan boshlanadi.",
+  "matchesOne": "1 ta sahifadagi 1 ta URL {find} bilan boshlanadi.",
+  "matchesOnePage": "1 ta sahifadagi {n} ta URL {find} bilan boshlanadi.",
+  "none": "Sayt oʻzgartira oladigan hech bir URL {find} bilan boshlanmaydi.",
+  "value": "Eski va yangi URL",
+  "save": "URL manzillarini almashtirish",
+  "caption": "Almashtiriladigan URL manzillari",
+  "checkFirst": "Yangi URL manzillari saqlashdan oldin tekshirilmaydi; ular javob berishini tasdiqlash uchun saqlagandan keyin tashqi havolalar tekshiruvini ishga tushiring."
+}

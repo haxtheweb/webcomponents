@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Imeshindwa kupakua muundo msingi wa tovuti.",
   "saveTemplateNotConfigured": "Sehemu ya mwisho ya kuhifadhi kiolezo haijasanidiwa.",
   "savedToTemplates": "{siteName} imehifadhiwa kwenye violezo!",
-  "unableToSaveTemplate": "Imeshindwa kuhifadhi tovuti kama kiolezo."
+  "unableToSaveTemplate": "Imeshindwa kuhifadhi tovuti kama kiolezo.",
+  "siteStatus": "Hali ya tovuti",
+  "pageCheckFix": "{count} za kurekebisha",
+  "pageCheckReview": "{count} za kukagua",
+  "pageCheckClear": "Ukaguzi wa ukurasa uko sawa",
+  "unpublishedChanges": "{count} hazijachapishwa",
+  "published": "Imechapishwa",
+  "pageCheckNotRun": "Ukaguzi wa ukurasa haujaendeshwa",
+  "runPageCheck": "Endesha ukaguzi wa ukurasa",
+  "archived": "Kwenye kumbukumbu",
+  "restore": "Rejesha",
+  "siteRestored": "{siteName} imerejeshwa",
+  "siteRestoreFailed": "Imeshindwa kurejesha {siteName}",
+  "siteDownloadFailed": "Imeshindwa kupakua {siteName}"
 }

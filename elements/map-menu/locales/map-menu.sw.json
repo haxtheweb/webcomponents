@@ -1,8 +1,3 @@
 {
-  "pageIsUnpublished": "Ukurasa haujachapishwa",
-  "progressDone": "Imekamilika",
-  "progressInProgress": "Inaendelea",
-  "progressVisited": "Imetembelewa",
-  "progressPercentComplete": "{percent}% imekamilika",
-  "progressComplete": "Imekamilika"
+  "pageIsUnpublished": "Ukurasa haujachapishwa"
 }

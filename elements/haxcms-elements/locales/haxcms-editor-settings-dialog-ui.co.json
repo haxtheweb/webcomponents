@@ -9,5 +9,6 @@
   "novice": "Principiante",
   "expert": "Espertu",
   "toolbarPreviewAlt": "Anteprima di a barra di mudifica {audience}",
-  "savingEditorSettingsFailed": "Fiascu di u salvamentu di i parametri di l'editore: {error}"
+  "savingEditorSettingsFailed": "Fiascu di u salvamentu di i parametri di l'editore: {error}",
+  "changed": "cambiatu"
 }

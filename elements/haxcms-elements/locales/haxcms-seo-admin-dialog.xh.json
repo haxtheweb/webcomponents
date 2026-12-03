@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Ayikwazi ukulayisha iisetingi ze-SEO.",
   "noSeoSettings": "Akukho setingi ze-SEO zikhoyo.",
   "normalizeSlugs": "Yenza ii-slug zibe ziqhelekileyo",
-  "save": "Gcina"
+  "save": "Gcina",
+  "changed": "kutshintshiwe",
+  "hasChanges": "inotshintsho",
+  "off": "Kuvaliwe",
+  "on": "Kuvuliwe",
+  "seo": "SEO"
 }

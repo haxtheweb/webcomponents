@@ -1,4 +1,8 @@
 {
   "searchSiteContent": "Search site content",
-  "typeToSearch": "Type to search"
+  "typeToSearch": "Type to search",
+  "skipToContent": "Skip to content",
+  "siteMenu": "Site menu",
+  "pageNavigation": "Page navigation",
+  "backToTop": "Back to top"
 }

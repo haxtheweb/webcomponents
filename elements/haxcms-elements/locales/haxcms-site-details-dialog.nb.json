@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Krev oppdaterte nettlesere før nettstedet lastes.",
   "unableToLoadSiteDetails": "Kan ikke laste nettstedsdetaljer.",
   "noSiteDetails": "Ingen nettstedsdetaljer er tilgjengelige.",
-  "save": "Lagre"
+  "save": "Lagre",
+  "changed": "endret",
+  "off": "Av",
+  "on": "På",
+  "titleRequired": "Skriv inn en tittel for nettstedet."
 }

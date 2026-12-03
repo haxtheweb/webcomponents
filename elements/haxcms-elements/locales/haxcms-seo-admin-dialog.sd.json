@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "SEO سيٽنگون لوڊ نه ٿي سگهيون.",
   "noSeoSettings": "SEO جون ڪي سيٽنگون موجود ناهن.",
   "normalizeSlugs": "سلگ معياري ڪريو",
-  "save": "محفوظ ڪريو"
+  "save": "محفوظ ڪريو",
+  "changed": "بدليل",
+  "hasChanges": "۾ تبديليون آهن",
+  "off": "بند",
+  "on": "چالو",
+  "seo": "SEO"
 }

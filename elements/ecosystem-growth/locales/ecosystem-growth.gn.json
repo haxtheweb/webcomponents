@@ -22,6 +22,7 @@
   "didWhat": "Commit: {commits}. Apañuãi ojepe'áva: {opened}. Apañuãi oñembotýva: {closed}.",
   "peopleCount": "{n} tapicha · {active} omba'apóva {date}-pe",
   "profile": "{name} GitHub-pe",
+  "story": "{name} rembiasakue ha joaju",
   "agentsText": "Commit ohaíva IA agente, omba'apóva HAX ñongatuhápe umi tapicha omoñe'ẽva chupekuéra ndive, {date} guive. Ko'ápe ojepapa oñondive, ndaha'éi tapicha ramo.",
   "noPeople": "Ndaipóri pytyvõhára marandu ko ypykuépe.",
   "play": "Mboguata",

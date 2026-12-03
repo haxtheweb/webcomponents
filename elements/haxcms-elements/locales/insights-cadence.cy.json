@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Ffigurau allweddol",
+  "flow": "Llif",
+  "flowNote": "o'r pum rhan, ar draws {n} gwers",
+  "cadences": "Gwersi sy'n cau",
+  "cadencesNote": "yn gorffen ar ddiweddeb berffaith",
+  "rests": "Tawelnodau",
+  "restsNote": "tudalennau gwag, wedi'u chwarae fel tawelwch",
+  "blankPages": "Tudalennau gwersi gwag",
+  "blankNote": "dim cynnwys a dim byd oddi tanyn nhw",
+  "lessonLevel": "Mae'r gwersi ar lefel yr amlinelliad",
+  "lessonLevelAuto": "Awtomatig (lefel {n})",
+  "lessonLevelN": "Lefel {n}"
+}

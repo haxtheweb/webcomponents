@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "İkon seçin",
+  "searchIcons": "İkonları axtar",
+  "noIcon": "İkon yoxdur",
+  "noIconsFoundFor": "\"{search}\" üçün ikon tapılmadı",
+  "noIconsAvailable": "Əlçatan ikon yoxdur",
+  "showingIcons": "{total} ikondan {shown}"
+}

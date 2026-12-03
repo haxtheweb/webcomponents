@@ -42,5 +42,6 @@
   "loadFailed": "Nepavyko įkelti",
   "reviewed": "Apžvalga peržiūrėta",
   "awaitingReview": "Apžvalga laukia peržiūros",
-  "stale": "Apžvalga gali būti pasenusi"
+  "stale": "Apžvalga gali būti pasenusi",
+  "topics": "Temos"
 }

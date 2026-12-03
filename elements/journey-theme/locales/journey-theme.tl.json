@@ -7,5 +7,7 @@
   "siteSections": "Mga seksyon ng site",
   "pageOfTotal": "Pahina {current} sa {total}",
   "siteGenerated": "Nabuo ang site: {date}",
-  "licenseGraphic": "Grapiko ng {license}"
+  "licenseGraphic": "Grapiko ng {license}",
+  "addBanner": "Magdagdag ng banner",
+  "addBannerHint": "I-double click, o mag-drop ng larawan dito"
 }

@@ -14,5 +14,13 @@
   "selectAllButton": "すべて選択",
   "deselectAllButton": "すべて選択解除",
   "selectedOfAvailable": "{selected} 件選択 / {total} 件利用可能",
-  "savingBlocksFailed": "ブロックの保存に失敗しました: {error}"
+  "savingBlocksFailed": "ブロックの保存に失敗しました: {error}",
+  "blockOff": "{title} オフ",
+  "blockOn": "{title} オン",
+  "blocksChanged": "{count} 個のブロック",
+  "changed": "変更あり",
+  "closePreview": "プレビューを閉じる",
+  "groupActions": "{category} ブロック",
+  "groupCount": "{total} 個中 {selected} 個がオン",
+  "previewOf": "{title} をプレビュー"
 }

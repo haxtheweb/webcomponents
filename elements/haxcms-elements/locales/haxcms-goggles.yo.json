@@ -7,7 +7,7 @@
   "lensFlagSay": "Lẹ́ńsì àsíá. Yan apá tí o fẹ́ jábọ̀ tàbí tí o fẹ́ kí ó yàtọ̀.",
   "lensesOffSay": "Lẹ́ńsì ti wà ní pípa. Ètò náà ń ṣiṣẹ́ bí ó ṣe máa ń ṣe; etí rẹ̀ fihàn pé ìgò ojú ṣì wà lójú.",
   "followingSay": "Ó ń tẹ̀lé {name}: gbogbo ohun tí wọ́n ṣe ni a ti fi ìlà yí ká. Tẹ apá èyíkéyìí láti rí àwọn mìíràn tó ṣe é.",
-  "putOnSay": "O ń rí ohun tí Future Traveler ń rí. Tọ́ka sí ohunkóhun láti rí bí a ṣe ṣe é.",
+  "putOnSay": "O ń rí ohun tí Future Traveler ń rí. {lens}",
   "takeOffSay": "Ìgò ojú ti wà ní pípa.",
   "holdingSay": "Ó dúró sórí {tag}. Tẹ Escape láti fi sílẹ̀.",
   "seeItAlone": "Wò ó nìkan",

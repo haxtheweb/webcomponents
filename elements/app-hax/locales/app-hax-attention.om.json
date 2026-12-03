@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Xiyyeeffannaa kee barbaada",
+  "needsAttentionLabel": "Xiyyeeffannaa kee barbaada: {summary}",
+  "pageCheck": "Qorannoo fuulaa",
+  "notPublished": "Ammallee hin maxxanfamne",
+  "sitesToFix": "Marsariitiiwwan {count} sirreeffamuu qaban",
+  "siteToFix": "Marsariitii 1 sirreeffamuu qabu",
+  "sitesToReview": "{count} gamaggamamuu qaban",
+  "sitesUnpublished": "{count} jijjiirama hin maxxanfamne qaban",
+  "allClear": "Marsariitiiwwan kee hundi qulqulluudha",
+  "nothingYet": "Wanti xiyyeeffannaa kee barbaadu hin jiru",
+  "pageCheckFix": "Qorannoo fuulaa: {count} sirreeffamuu qaban",
+  "pageCheckReview": "Qorannoo fuulaa: {count} gamaggamamuu qaban",
+  "unpublishedChange": "Jijjiirama 1 hin maxxanfamne",
+  "unpublishedChanges": "Jijjiiramoota {count} hin maxxanfamne"
+}

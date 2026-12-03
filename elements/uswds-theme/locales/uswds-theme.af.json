@@ -7,5 +7,8 @@
   "toggleDarkMode": "Wissel donker modus",
   "pageNavigation": "Bladsynavigasie",
   "menu": "Kieslys",
-  "close": "Maak toe"
+  "close": "Maak toe",
+  "footerNavigation": "Voetskrifnavigasie",
+  "primaryNavigation": "Primêre navigasie",
+  "returnToTop": "Terug na bo"
 }

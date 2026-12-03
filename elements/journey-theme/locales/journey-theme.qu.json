@@ -7,5 +7,7 @@
   "siteSections": "Tiyanap t'aqankuna",
   "pageOfTotal": "{total}manta {current} p'anqa",
   "siteGenerated": "Tiyana rurasqa: {date}",
-  "licenseGraphic": "{license} siq'i"
+  "licenseGraphic": "{license} siq'i",
+  "addBanner": "Huk bannerta yapay",
+  "addBannerHint": "Iskay kutita ñit'iy, utaq huk rikch'ata kayman wikch'uy"
 }

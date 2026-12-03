@@ -2,7 +2,8 @@
   "reorderThisItem": "Sinthani malo a chinthu ichi",
   "up": "Mmwamba",
   "down": "Pansi",
-  "toggleExpand": "Sinthani kutambasula",
+  "showItemFields": "Onetsani magawo onse a chinthu ichi",
+  "hideItemFields": "Bisani magawo a chinthu ichi",
   "copyThisItem": "Koperani chinthu ichi",
   "remove": "Chotsani"
 }

@@ -1,0 +1,17 @@
+{
+  "heading": "URLs ተካ",
+  "hint": "የሚዛመዱ አገናኞችንና የሚዲያ ምንጮችን መጀመሪያ ቀይር",
+  "find": "URL የሚጀምረው በ",
+  "findHelp": "ለምሳሌ https://media.example.edu/",
+  "replace": "ተካ በ",
+  "replaceHelp": "URLs በቀሪው እንዲጀምሩ ባዶ ይተዉት",
+  "preview": "URLs አግኝ",
+  "matches": "በ{pages} ገጾች ላይ {n} URLs በ{find} ይጀምራሉ።",
+  "matchesOne": "በ1 ገጽ ላይ 1 URL በ{find} ይጀምራል።",
+  "matchesOnePage": "በ1 ገጽ ላይ {n} URLs በ{find} ይጀምራሉ።",
+  "none": "ጣቢያው ሊቀይራቸው የሚችል በ{find} የሚጀምሩ URLs የሉም።",
+  "value": "አሮጌና አዲስ URL",
+  "save": "URLs ተካ",
+  "caption": "የሚተኩ URLs",
+  "checkFirst": "አዲስ URLs ከመቀመጣቸው በፊት አይፈተሹም፤ መልስ እንደሚሰጡ ለማረጋገጥ ካስቀመጡ በኋላ የውጫዊ አገናኝ ፍተሻውን ያካሂዱ።"
+}

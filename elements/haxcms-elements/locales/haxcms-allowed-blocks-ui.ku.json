@@ -14,5 +14,13 @@
   "selectAllButton": "Hemûyan Hilbijêre",
   "deselectAllButton": "Hilbijartina Hemûyan Rake",
   "selectedOfAvailable": "{selected} hilbijartî / {total} berdest",
-  "savingBlocksFailed": "Tomarkirina blokan bi ser neket: {error}"
+  "savingBlocksFailed": "Tomarkirina blokan bi ser neket: {error}",
+  "blockOff": "{title} girtî",
+  "blockOn": "{title} vekirî",
+  "blocksChanged": "{count} blok",
+  "changed": "guherî",
+  "closePreview": "Pêşdîtinê bigire",
+  "groupActions": "Blokên {category}",
+  "groupCount": "{selected} ji {total} vekirî",
+  "previewOf": "Pêşdîtina {title}"
 }

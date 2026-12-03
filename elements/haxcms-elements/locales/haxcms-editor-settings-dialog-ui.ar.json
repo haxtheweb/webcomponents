@@ -9,5 +9,6 @@
   "novice": "مبتدئ",
   "expert": "خبير",
   "toolbarPreviewAlt": "معاينة شريط أدوات التحرير لـ {audience}",
-  "savingEditorSettingsFailed": "فشل حفظ إعدادات المحرر: {error}"
+  "savingEditorSettingsFailed": "فشل حفظ إعدادات المحرر: {error}",
+  "changed": "تغيّر"
 }

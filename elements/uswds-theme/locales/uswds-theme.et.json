@@ -7,5 +7,8 @@
   "toggleDarkMode": "Lülita tume režiim",
   "pageNavigation": "Lehe navigatsioon",
   "menu": "Menüü",
-  "close": "Sulge"
+  "close": "Sulge",
+  "footerNavigation": "Jaluse navigeerimine",
+  "primaryNavigation": "Peamine navigeerimine",
+  "returnToTop": "Tagasi üles"
 }

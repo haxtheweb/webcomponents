@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Nije moguće preuzeti kostur mjesta.",
   "saveTemplateNotConfigured": "Krajnja točka za spremanje predloška nije konfigurirana.",
   "savedToTemplates": "{siteName} spremljeno u predloške!",
-  "unableToSaveTemplate": "Nije moguće spremiti mjesto kao predložak."
+  "unableToSaveTemplate": "Nije moguće spremiti mjesto kao predložak.",
+  "siteStatus": "Stanje web-mjesta",
+  "pageCheckFix": "Za popravak: {count}",
+  "pageCheckReview": "Za pregled: {count}",
+  "pageCheckClear": "Provjera stranice je u redu",
+  "unpublishedChanges": "Neobjavljeno: {count}",
+  "published": "Objavljeno",
+  "pageCheckNotRun": "Provjera stranice nije pokrenuta",
+  "runPageCheck": "Pokreni provjeru stranice",
+  "archived": "Arhivirano",
+  "restore": "Vrati",
+  "siteRestored": "{siteName} je vraćeno",
+  "siteRestoreFailed": "Nije moguće vratiti {siteName}",
+  "siteDownloadFailed": "Nije moguće preuzeti {siteName}"
 }

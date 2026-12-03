@@ -1,0 +1,20 @@
+{
+  "scope": "Qamrov",
+  "wholeSite": "Butun sayt",
+  "thisPageAndBelow": "Shu sahifa va quyidagilar",
+  "rescan": "Qayta skanerlash",
+  "exportCsv": "CSV eksport qilish",
+  "density": "Qator zichligi",
+  "densityCompact": "Ixcham",
+  "densityDefault": "Qulay",
+  "densityRoomy": "Keng",
+  "scanning": "{total} tadan {done} tasi skanerlanmoqda…",
+  "loadingRules": "Qoidalar yuklanmoqda…",
+  "scanned": "Brauzeringizda {when} {pages} ta sahifa skanerlandi · natijalar saqlanmaydi",
+  "scannedOne": "Brauzeringizda {when} 1 ta sahifa skanerlandi · natijalar saqlanmaydi",
+  "justNow": "hozirgina",
+  "minutesAgo": "{n} daqiqa oldin",
+  "scanFailed": "Skanerlash tugallanmadi.",
+  "tryAgain": "Qayta urinish",
+  "noScreen": "Bu ekran hali mavjud emas."
+}

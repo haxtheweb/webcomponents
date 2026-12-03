@@ -1,4 +1,8 @@
 {
   "searchSiteContent": "Cuardaigh ábhar an tsuímh",
-  "typeToSearch": "Clóscríobh chun cuardach a dhéanamh"
+  "typeToSearch": "Clóscríobh chun cuardach a dhéanamh",
+  "skipToContent": "Léim chuig an ábhar",
+  "siteMenu": "Roghchlár an tsuímh",
+  "pageNavigation": "Nascleanúint leathanaigh",
+  "backToTop": "Ar ais go barr"
 }

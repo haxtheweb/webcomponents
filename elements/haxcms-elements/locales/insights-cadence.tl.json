@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Mahahalagang numero",
+  "flow": "Daloy",
+  "flowNote": "sa limang bahagi, sa {n} aralin",
+  "cadences": "Mga araling nagsasara",
+  "cadencesNote": "nagtatapos sa ganap na kadensiya",
+  "rests": "Mga pahinga",
+  "restsNote": "mga blangkong pahina, tinutugtog bilang katahimikan",
+  "blankPages": "Mga blangkong pahina ng aralin",
+  "blankNote": "walang nilalaman at walang nasa ilalim",
+  "lessonLevel": "Nasa antas na ito ng outline ang mga aralin",
+  "lessonLevelAuto": "Awtomatiko (antas {n})",
+  "lessonLevelN": "Antas {n}"
+}

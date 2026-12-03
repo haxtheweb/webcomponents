@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "ਪੰਨਾ ਕਾਰਵਾਈਆਂ, ਰੂਪ-ਰੇਖਾ ਕਾਰਵਾਈਆਂ ਅਤੇ ਸੰਬੰਧਿਤ ਪ੍ਰਬੰਧਕ ਪ੍ਰਵਾਹਾਂ ਤੋਂ ਪੰਨੇ ਮਿਟਾਉਣ ਦੀ ਇਜਾਜ਼ਤ ਦਿੰਦਾ ਹੈ।",
   "outlineDesignerFeatureLabel": "ਰੂਪ-ਰੇਖਾ ਡਿਜ਼ਾਈਨਰ",
   "outlineDesignerFeatureDescription": "ਰੂਪ-ਰੇਖਾ ਕਾਰਵਾਈਆਂ ਅਤੇ ਢਾਂਚਾ ਪ੍ਰਬੰਧਕ ਕਾਰਵਾਈਆਂ ਸਮੇਤ ਸਾਈਟ ਢਾਂਚਾ ਟੂਲ ਚਾਲੂ ਕਰਦਾ ਹੈ।",
-  "styleGuideFeatureLabel": "ਸ਼ੈਲੀ ਗਾਈਡ",
-  "styleGuideFeatureDescription": "ਪ੍ਰਬੰਧਕ ਟੂਲਾਂ ਅਤੇ ਕਮਾਂਡ ਖੋਜ ਸ਼ਾਰਟਕੱਟਾਂ ਵਿੱਚ ਸ਼ੈਲੀ ਗਾਈਡ ਪਹੁੰਚ ਦਿਖਾਉਂਦਾ ਹੈ।",
   "insightsFeatureLabel": "ਰਿਪੋਰਟਾਂ",
   "insightsFeatureDescription": "ਪ੍ਰਬੰਧਕ ਅਤੇ ਕਮਾਂਡ ਖੋਜ ਵਿੱਚ ਰਿਪੋਰਟਾਂ ਚਾਲੂ ਕਰਦਾ ਹੈ ਤਾਂ ਜੋ ਵਿਸ਼ਲੇਸ਼ਣ ਅਤੇ ਸੂਝ ਦ੍ਰਿਸ਼ ਉਪਲਬਧ ਹੋਣ।",
   "siteManifestFeatureLabel": "ਸਾਈਟ ਸੈਟਿੰਗਾਂ",
   "siteManifestFeatureDescription": "ਵੇਰਵੇ, ਬਲਾਕ ਅਤੇ ਸੰਪਾਦਕ ਸੰਰਚਨਾ ਲਈ ਸਾਈਟ ਸੈਟਿੰਗਾਂ ਭਾਗਾਂ ਨੂੰ ਨਿਯੰਤਰਿਤ ਕਰਦਾ ਹੈ।",
   "themeManifestFeatureLabel": "ਥੀਮ ਸੈਟਿੰਗਾਂ",
   "themeManifestFeatureDescription": "ਸਾਈਟ ਪ੍ਰਸ਼ਾਸਨ ਵਿੱਚ ਦਿੱਖ/ਥੀਮ ਸੈਟਿੰਗਾਂ ਭਾਗ ਚਾਲੂ ਕਰਦਾ ਹੈ।",
+  "paletteFeatureLabel": "ਪੈਲੇਟ ਬਦਲੋ",
+  "paletteFeatureDescription": "ਸਾਈਟ ਮਾਲਕਾਂ ਨੂੰ ਰੰਗ ਪੈਲੇਟ ਬਦਲਣ ਦਿੰਦਾ ਹੈ। ਕਿੱਟ ਵੱਲੋਂ ਸੈੱਟ ਪੈਲੇਟ ਰੱਖਣ ਲਈ ਬੰਦ ਕਰੋ।",
   "authorManifestFeatureLabel": "ਲੇਖਕ ਸੈਟਿੰਗਾਂ",
   "authorManifestFeatureDescription": "ਸਾਈਟ ਪ੍ਰਸ਼ਾਸਨ ਵਿੱਚ ਲੇਖਕ ਪ੍ਰੋਫ਼ਾਈਲ ਅਤੇ ਲੇਖਕ ਮੈਟਾਡਾਟਾ ਸੈਟਿੰਗਾਂ ਚਾਲੂ ਕਰਦਾ ਹੈ।",
   "seoManifestFeatureLabel": "SEO ਸੈਟਿੰਗਾਂ",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "ਔਨਲਾਈਨ ਮੀਡੀਆ ਖੋਜ",
   "onlineMediaFeatureDescription": "ਔਨਲਾਈਨ ਮੀਡੀਆ ਏਕੀਕਰਨ ਅਤੇ ਰਿਮੋਟ ਮੀਡੀਆ ਖੋਜ ਸਰੋਤ ਚਾਲੂ ਕਰਦਾ ਹੈ।",
   "communityFeatureLabel": "ਭਾਈਚਾਰਕ ਸੰਪਰਕ",
-  "communityFeatureDescription": "ਭਾਈਚਾਰੇ ਨਾਲ ਸੰਬੰਧਿਤ ਕਮਾਂਡ ਖੋਜ ਸੰਦਰਭ ਅਤੇ ਸੰਪਰਕ-ਕੇਂਦਰਿਤ ਕਾਰਵਾਈਆਂ ਚਾਲੂ ਕਰਦਾ ਹੈ।"
+  "communityFeatureDescription": "ਭਾਈਚਾਰੇ ਨਾਲ ਸੰਬੰਧਿਤ ਕਮਾਂਡ ਖੋਜ ਸੰਦਰਭ ਅਤੇ ਸੰਪਰਕ-ਕੇਂਦਰਿਤ ਕਾਰਵਾਈਆਂ ਚਾਲੂ ਕਰਦਾ ਹੈ।",
+  "changed": "ਬਦਲਿਆ",
+  "featureOff": "{label} ਬੰਦ",
+  "featureOn": "{label} ਚਾਲੂ",
+  "featuresOnCount": "{total} ਵਿੱਚੋਂ {on} ਚਾਲੂ"
 }

@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Enweghị ike ibudata ntọala SEO.",
   "noSeoSettings": "Enweghị ntọala SEO dị.",
   "normalizeSlugs": "Hazie slug",
-  "save": "Chekwaa"
+  "save": "Chekwaa",
+  "changed": "gbanwere",
+  "hasChanges": "nwere mgbanwe",
+  "off": "Agbanyụọ",
+  "on": "Agbanye",
+  "seo": "SEO"
 }

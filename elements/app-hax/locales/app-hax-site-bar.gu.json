@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "સાઇટ સ્કેલેટન ડાઉનલોડ કરી શકાયું નથી.",
   "saveTemplateNotConfigured": "ટેમ્પલેટ સાચવવાનો એન્ડપોઇન્ટ રૂપરેખાંકિત નથી.",
   "savedToTemplates": "{siteName} ટેમ્પલેટ્સમાં સાચવ્યું!",
-  "unableToSaveTemplate": "સાઇટને ટેમ્પલેટ તરીકે સાચવી શકાઈ નથી."
+  "unableToSaveTemplate": "સાઇટને ટેમ્પલેટ તરીકે સાચવી શકાઈ નથી.",
+  "siteStatus": "સાઇટની સ્થિતિ",
+  "pageCheckFix": "સુધારવા માટે {count}",
+  "pageCheckReview": "સમીક્ષા માટે {count}",
+  "pageCheckClear": "પાના તપાસ બરાબર",
+  "unpublishedChanges": "{count} અપ્રકાશિત",
+  "published": "પ્રકાશિત",
+  "pageCheckNotRun": "પાના તપાસ ચલાવી નથી",
+  "runPageCheck": "પાના તપાસ ચલાવો",
+  "archived": "આર્કાઇવ કરેલ",
+  "restore": "પુનઃસ્થાપિત કરો",
+  "siteRestored": "{siteName} પુનઃસ્થાપિત થઈ",
+  "siteRestoreFailed": "{siteName} પુનઃસ્થાપિત કરી શકાઈ નહીં",
+  "siteDownloadFailed": "{siteName} ડાઉનલોડ કરી શકાઈ નહીં"
 }

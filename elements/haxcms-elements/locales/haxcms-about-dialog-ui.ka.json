@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "გაეცანით საიტის API კონტრაქტს მისამართზე {openapi}.",
   "learnMoreInTheHaxEcosystem": "შეიტყვეთ მეტი HAX-ის ეკოსისტემაში:",
   "dataFormatsGuide": "მონაცემთა ფორმატების სახელმძღვანელო",
-  "haxAiOverview": "HAX AI-ის მიმოხილვა"
+  "haxAiOverview": "HAX AI-ის მიმოხილვა",
+  "shortcutContextLabel": "მალსახმობის კონტექსტი"
 }

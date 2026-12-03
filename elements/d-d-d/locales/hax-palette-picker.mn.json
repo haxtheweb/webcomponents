@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "Одоо идэвхтэй бөгөөд сонгосон палитр",
   "currentlyActivePalette": "Одоо идэвхтэй палитр",
   "selectedPaletteToApply": "Хэрэглэхээр сонгосон палитр",
-  "paletteNumber": "Палитр {number}"
+  "paletteNumber": "Палитр {number}",
+  "activePaletteLabel": "Идэвхтэй палитр",
+  "colorNumber": "Өнгө {number}"
 }

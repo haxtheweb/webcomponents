@@ -148,15 +148,5 @@
   "hair6": "فیروزه يي",
   "hair7": "نیلي",
   "hair8": "نسواري",
-  "hair9": "ژېړ",
-  "look": "بڼه",
-  "style": "سټایل",
-  "gear": "توکي",
-  "extras": "اضافي",
-  "body": "بدن",
-  "faceItem": "عینکې",
-  "accessory": "د غاړې سینګار",
-  "previous": "پخوانی {name}",
-  "next": "راتلونکی {name}",
-  "variant": "له {total} څخه {current}"
+  "hair9": "ژېړ"
 }

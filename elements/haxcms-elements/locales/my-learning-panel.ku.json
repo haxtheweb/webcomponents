@@ -32,5 +32,8 @@
   "answered": "Hate bersivandin",
   "done": "Qediya",
   "percentComplete": "{percent}% qediya",
-  "complete": "Qediya"
+  "complete": "Qediya",
+  "editorTools": "Amûrên edîtorê",
+  "showTracked": "Nîşan bide çi tê şopandin",
+  "showTrackedDetail": "Her blokê li ser rûpelê nîşan dike: çi ji bo pêşveçûnê tê hesibandin, çi daneyan dişîne û çi kesî ranegihandiye. Tenê kesên ku dikarin vê malperê biguherînin vê dibînin."
 }

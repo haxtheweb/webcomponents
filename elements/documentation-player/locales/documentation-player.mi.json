@@ -42,5 +42,6 @@
   "loadFailed": "Kāore i taea te uta",
   "reviewed": "Kua arotakengia te arotakenga whakaatu",
   "awaitingReview": "E tatari ana te arotakenga whakaatu ki te arotake",
-  "stale": "Tērā pea kua tawhito te arotakenga whakaatu"
+  "stale": "Tērā pea kua tawhito te arotakenga whakaatu",
+  "topics": "Ngā kaupapa"
 }

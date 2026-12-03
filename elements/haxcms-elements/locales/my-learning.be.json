@@ -136,5 +136,15 @@
   "outlinePagesCount": "Старонак: {count}",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "Завершана на {percent}%",
-  "outlineComplete": "Завершана"
+  "outlineComplete": "Завершана",
+  "mapNothingTracked": "На гэтай старонцы нічога не адсочваецца, таму яна паказваецца як наведаная, а не выкананая.",
+  "mapOutlineKey": "Частка",
+  "mapRelatedKey": "Звязаныя старонкі",
+  "mapRelatedTo": "Звязана з: {names}",
+  "mapShowRelated": "Паказаць звязаныя старонкі",
+  "tableRelated": "Звязаныя старонкі",
+  "zoom": "Маштаб",
+  "zoomFit": "Паказаць усю карту",
+  "zoomIn": "Павялічыць",
+  "zoomOut": "Паменшыць"
 }

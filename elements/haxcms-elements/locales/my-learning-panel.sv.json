@@ -32,5 +32,8 @@
   "answered": "Besvarad",
   "done": "Klar",
   "percentComplete": "{percent} % klart",
-  "complete": "Klart"
+  "complete": "Klart",
+  "editorTools": "Redigeringsverktyg",
+  "showTracked": "Visa vad som spåras",
+  "showTrackedDetail": "Flaggar varje block på sidan: vad som räknas mot förloppet, vad som skickar data och vad ingen har deklarerat. Bara personer som kan redigera den här webbplatsen ser detta."
 }

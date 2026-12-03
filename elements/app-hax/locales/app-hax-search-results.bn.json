@@ -7,5 +7,6 @@
   "nextSites": "পরের সাইটগুলো",
   "viewNextSites": "ক্যারোসেলে পরের সাইটগুলো দেখুন",
   "noResults": "কোনো ফলাফল নেই",
-  "noResultsCreateNewSite": "কোনো ফলাফল নেই, একটি নতুন সাইট তৈরি করুন!"
+  "noResultsCreateNewSite": "কোনো ফলাফল নেই, একটি নতুন সাইট তৈরি করুন!",
+  "noArchivedSites": "কোনো আর্কাইভ করা সাইট নেই"
 }

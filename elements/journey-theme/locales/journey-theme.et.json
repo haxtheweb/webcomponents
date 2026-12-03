@@ -7,5 +7,7 @@
   "siteSections": "Saidi jaotised",
   "pageOfTotal": "Lehekülg {current} / {total}",
   "siteGenerated": "Sait genereeritud: {date}",
-  "licenseGraphic": "{license} graafika"
+  "licenseGraphic": "{license} graafika",
+  "addBanner": "Lisa bänner",
+  "addBannerHint": "Topeltklõpsa või lohista pilt siia"
 }

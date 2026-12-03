@@ -28,15 +28,6 @@
       if (cam) {
         if (params.get("look") === "pixel") cam.look = "pixel";
         if (params.get("scene") === "era") cam.scene = "era";
-        // ?gaze: also follow your eyes, after a few calibration dots
-        if (params.has("gaze")) cam.gaze = true;
-      }
-      // ?voice: the goggles come on with the voice and gaze layer
-      // (say "Future" and a command, or press it in the bar)
-      if (params.has("voice")) {
-        import("@haxtheweb/haxcms-elements/lib/core/ui/haxcms-goggles.js").then(
-          (m) => m.GogglesState.set({ voice: true }),
-        );
       }
     </script>
     <style>
@@ -44,18 +35,6 @@
         margin: var(--ddd-spacing-0);
         padding: var(--ddd-spacing-6, 24px);
         font-family: var(--ddd-font-primary, sans-serif);
-        color-scheme: light dark;
-        background-color: light-dark(
-          var(--ddd-theme-default-white),
-          var(--ddd-theme-default-coalyGray)
-        );
-      }
-      a {
-        color: light-dark(
-          var(--ddd-theme-default-link),
-          var(--ddd-theme-default-linkLight)
-        );
-        font-weight: var(--ddd-font-weight-bold);
       }
       main {
         max-width: 960px;
@@ -104,14 +83,6 @@
             Opt in from the card: Look turns your face into pixel art under
             the helmet (it talks and blinks when you do), Scene stands you in
             an animated scene from the era.
-          </p>
-          <p>
-            Look, then speak: open this page with
-            <a href="?gaze&amp;voice">?gaze&amp;voice</a> and the goggles
-            come on with Voice. Follow the dots to calibrate your eyes, say
-            "Future, follow my gaze", look at a piece below, then say
-            "Future, who made this" or "Future, up a level". Every command is
-            also a button in the bar.
           </p>
           <p>
             The camera stays in this browser: frames are read and dropped,

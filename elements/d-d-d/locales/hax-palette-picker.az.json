@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "Hazırda aktiv və seçilmiş palitra",
   "currentlyActivePalette": "Hazırda aktiv palitra",
   "selectedPaletteToApply": "Tətbiq ediləcək seçilmiş palitra",
-  "paletteNumber": "Palitra {number}"
+  "paletteNumber": "Palitra {number}",
+  "activePaletteLabel": "Aktiv palitra",
+  "colorNumber": "Rəng {number}"
 }

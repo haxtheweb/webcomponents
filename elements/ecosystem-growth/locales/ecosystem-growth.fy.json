@@ -22,6 +22,7 @@
   "didWhat": "Commits: {commits}. Issues iepene: {opened}. Issues sletten: {closed}.",
   "peopleCount": "{n} minsken · {active} aktyf yn {date}",
   "profile": "{name} op GitHub",
+  "story": "It ferhaal en de ferbinings fan {name}",
   "agentsText": "Commits skreaun troch KI-aginten, oan it wurk yn HAX-repositories mei de minsken dy't se oanstjoere, sûnt {date}. Se wurde hjir byinoar teld, net as minsken.",
   "noPeople": "Gjin bydragersgegevens yn dizze boarne.",
   "play": "Ofspylje",

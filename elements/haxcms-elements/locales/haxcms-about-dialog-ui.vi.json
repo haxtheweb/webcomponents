@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Khám phá hợp đồng API của trang web tại {openapi}.",
   "learnMoreInTheHaxEcosystem": "Tìm hiểu thêm trong hệ sinh thái HAX:",
   "dataFormatsGuide": "Hướng dẫn định dạng dữ liệu",
-  "haxAiOverview": "Tổng quan về HAX AI"
+  "haxAiOverview": "Tổng quan về HAX AI",
+  "shortcutContextLabel": "Ngữ cảnh phím tắt"
 }

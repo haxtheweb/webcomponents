@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Ne eblas elŝuti retejan skeleton.",
   "saveTemplateNotConfigured": "Finpunkto por konservi ŝablonon ne estas agordita.",
   "savedToTemplates": "{siteName} konservita al ŝablonoj!",
-  "unableToSaveTemplate": "Ne eblas konservi retejon kiel ŝablonon."
+  "unableToSaveTemplate": "Ne eblas konservi retejon kiel ŝablonon.",
+  "siteStatus": "Stato de retejo",
+  "pageCheckFix": "{count} riparendaj",
+  "pageCheckReview": "{count} reviziendaj",
+  "pageCheckClear": "Paĝokontrolo en ordo",
+  "unpublishedChanges": "{count} nepublikigitaj",
+  "published": "Publikigita",
+  "pageCheckNotRun": "Paĝokontrolo ne plenumita",
+  "runPageCheck": "Plenumi paĝokontrolon",
+  "archived": "Arkivita",
+  "restore": "Restarigi",
+  "siteRestored": "{siteName} restarigita",
+  "siteRestoreFailed": "Ne eblas restarigi {siteName}",
+  "siteDownloadFailed": "Ne eblas elŝuti {siteName}"
 }

@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Sankhani chizindikiro",
+  "searchIcons": "Sakani zizindikiro",
+  "noIcon": "Palibe chizindikiro",
+  "noIconsFoundFor": "Palibe zizindikiro zopezeka za \"{search}\"",
+  "noIconsAvailable": "Palibe zizindikiro zomwe zilipo",
+  "showingIcons": "Zizindikiro {shown} mwa {total}"
+}

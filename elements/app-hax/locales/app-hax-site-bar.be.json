@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Не ўдалося спампаваць каркас сайта.",
   "saveTemplateNotConfigured": "Адрас для захавання шаблона не наладжаны.",
   "savedToTemplates": "{siteName} захаваны ў шаблоны!",
-  "unableToSaveTemplate": "Не ўдалося захаваць сайт як шаблон."
+  "unableToSaveTemplate": "Не ўдалося захаваць сайт як шаблон.",
+  "siteStatus": "Стан сайта",
+  "pageCheckFix": "Выправіць: {count}",
+  "pageCheckReview": "Праглядзець: {count}",
+  "pageCheckClear": "Праверка старонкі пройдзена",
+  "unpublishedChanges": "Неапублікавана: {count}",
+  "published": "Апублікавана",
+  "pageCheckNotRun": "Праверка старонкі не запускалася",
+  "runPageCheck": "Запусціць праверку старонкі",
+  "archived": "У архіве",
+  "restore": "Аднавіць",
+  "siteRestored": "{siteName} адноўлены",
+  "siteRestoreFailed": "Не ўдалося аднавіць {siteName}",
+  "siteDownloadFailed": "Не ўдалося спампаваць {siteName}"
 }

@@ -1,0 +1,20 @@
+{
+  "scope": "範囲",
+  "wholeSite": "サイト全体",
+  "thisPageAndBelow": "このページと下位ページ",
+  "rescan": "再スキャン",
+  "exportCsv": "CSV をエクスポート",
+  "density": "行の密度",
+  "densityCompact": "コンパクト",
+  "densityDefault": "標準",
+  "densityRoomy": "ゆったり",
+  "scanning": "スキャン中 {done}/{total}…",
+  "loadingRules": "ルールを読み込み中…",
+  "scanned": "{when} にブラウザーで {pages} ページをスキャン · 結果は保存されません",
+  "scannedOne": "{when} にブラウザーで 1 ページをスキャン · 結果は保存されません",
+  "justNow": "たった今",
+  "minutesAgo": "{n} 分前",
+  "scanFailed": "スキャンが完了しませんでした。",
+  "tryAgain": "再試行",
+  "noScreen": "この画面はまだ利用できません。"
+}

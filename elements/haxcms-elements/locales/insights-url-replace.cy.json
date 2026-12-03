@@ -1,0 +1,17 @@
+{
+  "heading": "Amnewid URLs",
+  "hint": "Newid dechrau dolenni a ffynonellau cyfryngau sy'n cyfateb",
+  "find": "URL yn dechrau gyda",
+  "findHelp": "Er enghraifft https://media.example.edu/",
+  "replace": "Amnewid gyda",
+  "replaceHelp": "Gadewch yn wag i wneud i'r URLs ddechrau gyda'r gweddill",
+  "preview": "Canfod URLs",
+  "matches": "Mae {n} URL ar {pages} tudalen yn dechrau gyda {find}.",
+  "matchesOne": "Mae 1 URL ar 1 dudalen yn dechrau gyda {find}.",
+  "matchesOnePage": "Mae {n} URL ar 1 dudalen yn dechrau gyda {find}.",
+  "none": "Does dim URLs y gall y wefan eu newid yn dechrau gyda {find}.",
+  "value": "Hen URL ac URL newydd",
+  "save": "Amnewid URLs",
+  "caption": "URLs i'w hamnewid",
+  "checkFirst": "Dydy URLs newydd ddim yn cael eu gwirio cyn cadw; rhedwch y gwiriad dolenni allanol ar ôl cadw i gadarnhau eu bod yn ateb."
+}

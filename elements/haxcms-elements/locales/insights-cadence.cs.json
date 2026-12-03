@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Klíčová čísla",
+  "flow": "Plynulost",
+  "flowNote": "z pěti částí, napříč lekcemi: {n}",
+  "cadences": "Lekce, které se uzavírají",
+  "cadencesNote": "končí autentickou kadencí",
+  "rests": "Pauzy",
+  "restsNote": "prázdné stránky hrané jako ticho",
+  "blankPages": "Prázdné stránky lekcí",
+  "blankNote": "bez obsahu a bez ničeho pod nimi",
+  "lessonLevel": "Lekce jsou na úrovni osnovy",
+  "lessonLevelAuto": "Automaticky (úroveň {n})",
+  "lessonLevelN": "Úroveň {n}"
+}

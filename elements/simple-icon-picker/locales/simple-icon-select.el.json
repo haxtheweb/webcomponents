@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Επιλέξτε εικονίδιο",
+  "searchIcons": "Αναζήτηση εικονιδίων",
+  "noIcon": "Χωρίς εικονίδιο",
+  "noIconsFoundFor": "Δεν βρέθηκαν εικονίδια για «{search}»",
+  "noIconsAvailable": "Δεν υπάρχουν διαθέσιμα εικονίδια",
+  "showingIcons": "{shown} από {total} εικονίδια"
+}

@@ -32,5 +32,8 @@
   "answered": "Imejibiwa",
   "done": "Imekamilika",
   "percentComplete": "{percent}% imekamilika",
-  "complete": "Imekamilika"
+  "complete": "Imekamilika",
+  "editorTools": "Zana za mhariri",
+  "showTracked": "Onyesha kinachofuatiliwa",
+  "showTrackedDetail": "Huweka alama kwenye kila kipande cha ukurasa: kinachohesabiwa katika maendeleo, kinachotuma data na kile ambacho hakuna aliyekitangaza. Watu wanaoweza kuhariri tovuti hii pekee ndio wanaoona hili."
 }

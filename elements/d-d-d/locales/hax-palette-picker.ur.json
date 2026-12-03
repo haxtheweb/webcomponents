@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "فی الحال فعال اور منتخب پیلیٹ",
   "currentlyActivePalette": "فی الحال فعال پیلیٹ",
   "selectedPaletteToApply": "لاگو کرنے کے لیے منتخب پیلیٹ",
-  "paletteNumber": "پیلیٹ {number}"
+  "paletteNumber": "پیلیٹ {number}",
+  "activePaletteLabel": "فعال پیلیٹ",
+  "colorNumber": "رنگ {number}"
 }

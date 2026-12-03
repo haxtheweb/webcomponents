@@ -7,7 +7,7 @@
   "lensFlagSay": "Leća za označavanje. Odaberite dio koji želite prijaviti ili za koji imate želju.",
   "lensesOffSay": "Leće isključene. Sustav radi kao inače; okviri pokazuju da su naočale još uvijek na vama.",
   "followingSay": "Pratite {name}: sve što su izradili je obrubljeno. Kliknite bilo koji dio da vidite tko ga je još izradio.",
-  "putOnSay": "Vidite ono što vidi Future Traveler. Pokažite na bilo što da vidite kako je izrađeno.",
+  "putOnSay": "Vidite ono što vidi Future Traveler. {lens}",
   "takeOffSay": "Naočale skinute.",
   "holdingSay": "Zadržano na {tag}. Pritisnite Escape za otpuštanje.",
   "seeItAlone": "Pogledaj zasebno",

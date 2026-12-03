@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Vaadi ajantasainen selain ennen sivustokokemuksen lataamista.",
   "unableToLoadSiteDetails": "Sivuston tietoja ei voitu ladata.",
   "noSiteDetails": "Sivuston tietoja ei ole saatavilla.",
-  "save": "Tallenna"
+  "save": "Tallenna",
+  "changed": "muutettu",
+  "off": "Pois",
+  "on": "Käytössä",
+  "titleRequired": "Anna sivustolle otsikko."
 }

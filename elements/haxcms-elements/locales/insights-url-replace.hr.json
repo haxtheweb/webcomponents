@@ -1,0 +1,17 @@
+{
+  "heading": "Zamjena URL-ova",
+  "hint": "Promijenite početak odgovarajućih poveznica i izvora medija",
+  "find": "URL počinje s",
+  "findHelp": "Na primjer https://media.example.edu/",
+  "replace": "Zamijeni s",
+  "replaceHelp": "Ostavite prazno da URL-ovi počinju s ostatkom",
+  "preview": "Pronađi URL-ove",
+  "matches": "{n} URL-ova na {pages} stranica počinje s {find}.",
+  "matchesOne": "1 URL na 1 stranici počinje s {find}.",
+  "matchesOnePage": "{n} URL-ova na 1 stranici počinje s {find}.",
+  "none": "Nijedan URL koji web-mjesto može promijeniti ne počinje s {find}.",
+  "value": "Stari i novi URL",
+  "save": "Zamijeni URL-ove",
+  "caption": "URL-ovi za zamjenu",
+  "checkFirst": "Novi URL-ovi ne provjeravaju se prije spremanja; nakon spremanja pokrenite provjeru vanjskih poveznica da biste potvrdili da odgovaraju."
+}

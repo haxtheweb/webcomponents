@@ -14,5 +14,13 @@
   "selectAllButton": "සියල්ල තෝරන්න",
   "deselectAllButton": "සියල්ල තේරීම ඉවත් කරන්න",
   "selectedOfAvailable": "{selected} ක් තෝරා ඇත / {total} ක් ඇත",
-  "savingBlocksFailed": "කොටස් සුරැකීම අසාර්ථක විය: {error}"
+  "savingBlocksFailed": "කොටස් සුරැකීම අසාර්ථක විය: {error}",
+  "blockOff": "{title} අක්‍රියයි",
+  "blockOn": "{title} සක්‍රියයි",
+  "blocksChanged": "කොටස් {count}",
+  "changed": "වෙනස් විය",
+  "closePreview": "පෙරදසුන වසන්න",
+  "groupActions": "{category} කොටස්",
+  "groupCount": "{total} න් {selected} ක් සක්‍රියයි",
+  "previewOf": "{title} පෙරදසුන් කරන්න"
 }

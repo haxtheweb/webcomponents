@@ -32,5 +32,8 @@
   "answered": "Beantwurde",
   "done": "Klear",
   "percentComplete": "{percent}% klear",
-  "complete": "Klear"
+  "complete": "Klear",
+  "editorTools": "Bewurkersark",
+  "showTracked": "Sjen litte wat folge wurdt",
+  "showTrackedDetail": "Markearret elk blok op de side: wat meitelt foar de foarútgong, wat gegevens stjoert en wat nimmen oanjûn hat. Allinnich minsken dy't dizze webstek bewurkje kinne, sjogge dit."
 }

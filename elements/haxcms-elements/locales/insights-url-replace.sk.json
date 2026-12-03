@@ -1,0 +1,17 @@
+{
+  "heading": "Nahradiť URL",
+  "hint": "Zmeniť začiatok zodpovedajúcich odkazov a zdrojov médií",
+  "find": "URL začína na",
+  "findHelp": "Napríklad https://media.example.edu/",
+  "replace": "Nahradiť za",
+  "replaceHelp": "Nechajte prázdne, ak majú URL začínať zvyškom",
+  "preview": "Nájsť URL",
+  "matches": "Adresy URL ({n}) na stránkach ({pages}) začínajú na {find}.",
+  "matchesOne": "1 URL na 1 stránke začína na {find}.",
+  "matchesOnePage": "Adresy URL ({n}) na 1 stránke začínajú na {find}.",
+  "none": "Žiadne URL, ktoré môže web zmeniť, nezačínajú na {find}.",
+  "value": "Stará a nová URL",
+  "save": "Nahradiť URL",
+  "caption": "URL na nahradenie",
+  "checkFirst": "Nové URL sa pred uložením nekontrolujú; po uložení spustite kontrolu externých odkazov a overte, či odpovedajú."
+}

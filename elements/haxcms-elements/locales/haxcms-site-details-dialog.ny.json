@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Funani asakatuli osinthidwa nthawi zonse musanatsegule webusayiti.",
   "unableToLoadSiteDetails": "Sitinathe kutsegula zambiri za webusayiti.",
   "noSiteDetails": "Palibe zambiri za webusayiti zomwe zilipo.",
-  "save": "Sungani"
+  "save": "Sungani",
+  "changed": "zasinthidwa",
+  "off": "Yazimitsidwa",
+  "on": "Yayatsidwa",
+  "titleRequired": "Lowetsani mutu wa webusayiti."
 }

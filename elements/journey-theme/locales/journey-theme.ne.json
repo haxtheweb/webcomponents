@@ -7,5 +7,7 @@
   "siteSections": "साइट खण्डहरू",
   "pageOfTotal": "{total} मध्ये पेज {current}",
   "siteGenerated": "साइट उत्पन्न मिति: {date}",
-  "licenseGraphic": "{license} ग्राफिक"
+  "licenseGraphic": "{license} ग्राफिक",
+  "addBanner": "ब्यानर थप्नुहोस्",
+  "addBannerHint": "डबल-क्लिक गर्नुहोस्, वा यहाँ तस्बिर खसाल्नुहोस्"
 }

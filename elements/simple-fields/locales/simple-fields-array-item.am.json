@@ -2,7 +2,8 @@
   "reorderThisItem": "ይህን ንጥል እንደገና አደራጅ",
   "up": "ወደ ላይ",
   "down": "ወደ ታች",
-  "toggleExpand": "መዘርጋትን ቀያይር",
+  "showItemFields": "ለዚህ ንጥል ሁሉንም መስኮች አሳይ",
+  "hideItemFields": "ለዚህ ንጥል መስኮችን ደብቅ",
   "copyThisItem": "ይህን ንጥል ቅዳ",
   "remove": "አስወግድ"
 }

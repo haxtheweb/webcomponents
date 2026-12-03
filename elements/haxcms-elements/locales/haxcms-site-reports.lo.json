@@ -1,0 +1,20 @@
+{
+  "scope": "ຂອບເຂດ",
+  "wholeSite": "ທັງເວັບໄຊ",
+  "thisPageAndBelow": "ໜ້ານີ້ ແລະ ໜ້າຍ່ອຍ",
+  "rescan": "ສະແກນໃໝ່",
+  "exportCsv": "ສົ່ງອອກ CSV",
+  "density": "ຄວາມໜາແໜ້ນຂອງແຖວ",
+  "densityCompact": "ກະທັດຮັດ",
+  "densityDefault": "ສະບາຍ",
+  "densityRoomy": "ກວ້າງຂວາງ",
+  "scanning": "ກຳລັງສະແກນ {done} ຈາກ {total}…",
+  "loadingRules": "ກຳລັງໂຫຼດກົດ…",
+  "scanned": "ສະແກນ {pages} ໜ້າໃນບຣາວເຊີຂອງທ່ານ {when} · ຜົນບໍ່ໄດ້ຖືກບັນທຶກ",
+  "scannedOne": "ສະແກນ 1 ໜ້າໃນບຣາວເຊີຂອງທ່ານ {when} · ຜົນບໍ່ໄດ້ຖືກບັນທຶກ",
+  "justNow": "ຫາກໍ່ນີ້",
+  "minutesAgo": "{n} ນາທີກ່ອນ",
+  "scanFailed": "ການສະແກນບໍ່ສຳເລັດ.",
+  "tryAgain": "ລອງໃໝ່",
+  "noScreen": "ໜ້າຈໍນີ້ຍັງບໍ່ພ້ອມໃຊ້ງານ."
+}

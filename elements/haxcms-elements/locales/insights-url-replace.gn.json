@@ -1,0 +1,17 @@
+{
+  "heading": "Myengovia URL",
+  "hint": "Emoambue joaju ha ñandu ypykue ojojoguáva ñepyrũ",
+  "find": "URL oñepyrũ ko'ãvape",
+  "findHelp": "Techapyrã https://media.example.edu/",
+  "replace": "Myengovia ko'ãva rupi",
+  "replaceHelp": "Eheja nandi URL oñepyrũ hag̃ua hembyrépe",
+  "preview": "Juhu URL",
+  "matches": "{n} URL {pages} kuatiaroguépe oñepyrũ {find}-pe.",
+  "matchesOne": "1 URL 1 kuatiaroguépe oñepyrũ {find}-pe.",
+  "matchesOnePage": "{n} URL 1 kuatiaroguépe oñepyrũ {find}-pe.",
+  "none": "Ndaipóri URL tenda ikatúva omoambue oñepyrũva {find}-pe.",
+  "value": "URL tuja ha pyahu",
+  "save": "Myengovia URL",
+  "caption": "URL oñemyengovia va'erã",
+  "checkFirst": "URL pyahu ndojehechajeýi oñeñongatu mboyve; emboguata joaju okaguáva jehechajey reñongatu rire rehecha hag̃ua ombohovaipa."
+}

@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} bladsye",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% voltooi",
-  "outlineComplete": "Voltooi"
+  "outlineComplete": "Voltooi",
+  "mapNothingTracked": "Niks op hierdie bladsy word nagespoor nie, so dit wys as besoek, nie klaar nie.",
+  "mapOutlineKey": "Deel van",
+  "mapRelatedKey": "Verwante bladsye",
+  "mapRelatedTo": "Verwant aan: {names}",
+  "mapShowRelated": "Wys verwante bladsye",
+  "tableRelated": "Verwante bladsye",
+  "zoom": "Zoem",
+  "zoomFit": "Pas die hele kaart",
+  "zoomIn": "Zoem in",
+  "zoomOut": "Zoem uit"
 }

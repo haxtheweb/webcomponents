@@ -1,0 +1,17 @@
+{
+  "heading": "Aizstāt URL",
+  "hint": "Mainīt atbilstošo saišu un multivides avotu sākumu",
+  "find": "URL sākas ar",
+  "findHelp": "Piemēram, https://media.example.edu/",
+  "replace": "Aizstāt ar",
+  "replaceHelp": "Atstājiet tukšu, lai URL sāktos ar atlikušo daļu",
+  "preview": "Atrast URL",
+  "matches": "{n} URL lapās ({pages}) sākas ar {find}.",
+  "matchesOne": "1 URL 1 lapā sākas ar {find}.",
+  "matchesOnePage": "{n} URL 1 lapā sākas ar {find}.",
+  "none": "Nav vietnes maināmu URL, kas sākas ar {find}.",
+  "value": "Vecais un jaunais URL",
+  "save": "Aizstāt URL",
+  "caption": "Aizstājamie URL",
+  "checkFirst": "Jaunie URL pirms saglabāšanas netiek pārbaudīti; pēc saglabāšanas palaidiet ārējo saišu pārbaudi, lai pārliecinātos, ka tie atbild."
+}

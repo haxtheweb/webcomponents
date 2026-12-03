@@ -148,15 +148,5 @@
   "hair6": "Q'umir anqas",
   "hair7": "Añil",
   "hair8": "Ch'umpi",
-  "hair9": "Q'illu",
-  "look": "Rikch'ay",
-  "style": "Churakuy",
-  "gear": "Hap'inakuna",
-  "extras": "Yapaykuna",
-  "body": "Kurku",
-  "faceItem": "Ñawi qhawana",
-  "accessory": "Kunka rikch'ana",
-  "previous": "Ñawpaq {name}",
-  "next": "Qatiq {name}",
-  "variant": "{total}manta {current}"
+  "hair9": "Q'illu"
 }

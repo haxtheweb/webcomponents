@@ -7,7 +7,7 @@
   "lensFlagSay": "Markierungslinse. Wähle das Teil, das du melden oder dir wünschen möchtest.",
   "lensesOffSay": "Linsen aus. Das System funktioniert wie gewohnt; der Rand zeigt, dass die Brille noch auf ist.",
   "followingSay": "Du folgst {name}: Alles, was diese Person gemacht hat, ist umrandet. Klicke auf ein Teil, um zu sehen, wer es noch gemacht hat.",
-  "putOnSay": "Du siehst, was der Future Traveler sieht. Zeige auf etwas, um zu sehen, wie es gemacht ist.",
+  "putOnSay": "Sie sehen, was der Future Traveler sieht. {lens}",
   "takeOffSay": "Brille ab.",
   "holdingSay": "{tag} wird festgehalten. Drücke Escape zum Loslassen.",
   "seeItAlone": "Einzeln ansehen",

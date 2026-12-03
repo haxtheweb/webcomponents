@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Béèrè fún àwọn aṣàwárí tó ń ṣe ìmúdójúìwọ̀n ara wọn kí a tó gbé ìrírí ojú òpó wọlé.",
   "unableToLoadSiteDetails": "Kò ṣeé ṣe láti gbé àwọn àlàyé ojú òpó wọlé.",
   "noSiteDetails": "Kò sí àlàyé ojú òpó kankan.",
-  "save": "Fi pamọ́"
+  "save": "Fi pamọ́",
+  "changed": "ó ti yí padà",
+  "off": "Pípa",
+  "on": "Títàn",
+  "titleRequired": "Tẹ àkọlé kan fún ojú-òpó náà."
 }

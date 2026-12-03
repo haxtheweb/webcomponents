@@ -32,5 +32,8 @@
   "answered": "Svarað",
   "done": "Lokið",
   "percentComplete": "{percent}% lokið",
-  "complete": "Lokið"
+  "complete": "Lokið",
+  "editorTools": "Verkfæri ritils",
+  "showTracked": "Sýna hvað er rakið",
+  "showTrackedDetail": "Merkir alla kubba á síðunni: hvað telur til framvindu, hvað sendir gögn og hvað enginn hefur tilgreint. Aðeins þeir sem geta breytt þessum vef sjá þetta."
 }

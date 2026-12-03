@@ -22,6 +22,7 @@
   "didWhat": "Commit: {commits}. Mál opnuð: {opened}. Mál lokuð: {closed}.",
   "peopleCount": "{n} manns · {active} virk í {date}",
   "profile": "{name} á GitHub",
+  "story": "Saga og tengsl {name}",
   "agentsText": "Commit sem gervigreindarfulltrúar skrifuðu, að störfum í HAX-geymslum með fólkinu sem stýrir þeim, frá {date}. Þeir eru taldir saman hér, ekki sem fólk.",
   "noPeople": "Engin gögn um þátttakendur í þessum gagnagjafa.",
   "play": "Spila",

@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Nhamba dzakakosha",
+  "flow": "Kuyerera",
+  "flowNote": "yezvikamu zvishanu, muzvidzidzo {n}",
+  "cadences": "Zvidzidzo zvinovhara",
+  "cadencesNote": "zvinopera nekupera kwechokwadi",
+  "rests": "Zororo",
+  "restsNote": "mapeji asina chinhu, anoridzwa sekunyarara",
+  "blankPages": "Mapeji ezvidzidzo asina chinhu",
+  "blankNote": "hapana zvirimo uye hapana chiri pazasi pawo",
+  "lessonLevel": "Zvidzidzo zviri padanho rerondedzero",
+  "lessonLevelAuto": "Otomatiki (danho {n})",
+  "lessonLevelN": "Danho {n}"
+}

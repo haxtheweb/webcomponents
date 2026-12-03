@@ -1,8 +1,3 @@
 {
-  "pageIsUnpublished": "Az oldal nincs közzétéve",
-  "progressDone": "Kész",
-  "progressInProgress": "Folyamatban",
-  "progressVisited": "Meglátogatva",
-  "progressPercentComplete": "{percent}% kész",
-  "progressComplete": "Kész"
+  "pageIsUnpublished": "Az oldal nincs közzétéve"
 }

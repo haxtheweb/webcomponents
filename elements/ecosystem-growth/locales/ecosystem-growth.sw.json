@@ -22,6 +22,7 @@
   "didWhat": "Commits: {commits}. Masuala yaliyofunguliwa: {opened}. Masuala yaliyofungwa: {closed}.",
   "peopleCount": "Watu {n} · {active} hai mwezi {date}",
   "profile": "{name} kwenye GitHub",
+  "story": "Hadithi na miunganisho ya {name}",
   "agentsText": "Commits zilizoandikwa na mawakala wa AI, wakifanya kazi katika hazina za HAX pamoja na watu wanaowaendesha, tangu {date}. Wanahesabiwa pamoja hapa, si kama watu.",
   "noPeople": "Hakuna data ya wachangiaji katika chanzo hiki.",
   "play": "Cheza",

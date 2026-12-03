@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Phonononga isivumelwano se-API sesayithi ku-{openapi}.",
   "learnMoreInTheHaxEcosystem": "Funda ngakumbi kwi-ecosystem ye-HAX:",
   "dataFormatsGuide": "Isikhokelo seefomathi zedatha",
-  "haxAiOverview": "Isishwankathelo se-HAX AI"
+  "haxAiOverview": "Isishwankathelo se-HAX AI",
+  "shortcutContextLabel": "Imeko yesinqumlisi"
 }

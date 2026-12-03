@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Ogrodja spletnega mesta ni mogoče prenesti.",
   "saveTemplateNotConfigured": "Končna točka za shranjevanje predloge ni konfigurirana.",
   "savedToTemplates": "{siteName} je shranjeno med predloge!",
-  "unableToSaveTemplate": "Spletnega mesta ni mogoče shraniti kot predlogo."
+  "unableToSaveTemplate": "Spletnega mesta ni mogoče shraniti kot predlogo.",
+  "siteStatus": "Stanje spletišča",
+  "pageCheckFix": "Za popravek: {count}",
+  "pageCheckReview": "Za pregled: {count}",
+  "pageCheckClear": "Preverjanje strani brez težav",
+  "unpublishedChanges": "Neobjavljeno: {count}",
+  "published": "Objavljeno",
+  "pageCheckNotRun": "Preverjanje strani ni bilo zagnano",
+  "runPageCheck": "Zaženi preverjanje strani",
+  "archived": "Arhivirano",
+  "restore": "Obnovi",
+  "siteRestored": "Spletišče {siteName} je obnovljeno",
+  "siteRestoreFailed": "Spletišča {siteName} ni mogoče obnoviti",
+  "siteDownloadFailed": "Spletišča {siteName} ni mogoče prenesti"
 }

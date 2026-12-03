@@ -8,5 +8,6 @@
   "pageOfTotal": "第 {current} 页，共 {total} 页",
   "siteGenerated": "站点生成于：{date}",
   "licenseGraphic": "{license} 图标",
-  "title": "标题"
+  "addBanner": "添加横幅",
+  "addBannerHint": "双击，或将图片拖放到此处"
 }

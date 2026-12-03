@@ -14,5 +14,13 @@
   "selectAllButton": "Vælg alle",
   "deselectAllButton": "Fravælg alle",
   "selectedOfAvailable": "{selected} valgt / {total} tilgængelige",
-  "savingBlocksFailed": "Kunne ikke gemme blokke: {error}"
+  "savingBlocksFailed": "Kunne ikke gemme blokke: {error}",
+  "blockOff": "{title} fra",
+  "blockOn": "{title} til",
+  "blocksChanged": "{count} blokke",
+  "changed": "ændret",
+  "closePreview": "Luk forhåndsvisning",
+  "groupActions": "{category}-blokke",
+  "groupCount": "{selected} af {total} slået til",
+  "previewOf": "Forhåndsvis {title}"
 }

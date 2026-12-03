@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Me whai pūtirotiro hou i mua i te uta i te wheako pae.",
   "unableToLoadSiteDetails": "Kāore e taea te uta i ngā taipitopito pae.",
   "noSiteDetails": "Kāore he taipitopito pae e wātea ana.",
-  "save": "Tiaki"
+  "save": "Tiaki",
+  "changed": "kua panonitia",
+  "off": "Weto",
+  "on": "Kā",
+  "titleRequired": "Tāurua he taitara mō te pae."
 }

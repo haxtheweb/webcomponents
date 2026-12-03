@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Барај најнови (evergreen) прелистувачи пред да се вчита сајтот.",
   "unableToLoadSiteDetails": "Не може да се вчитаат деталите за сајтот.",
   "noSiteDetails": "Нема достапни детали за сајтот.",
-  "save": "Зачувај"
+  "save": "Зачувај",
+  "changed": "променето",
+  "off": "Исклучено",
+  "on": "Вклучено",
+  "titleRequired": "Внесете наслов за сајтот."
 }

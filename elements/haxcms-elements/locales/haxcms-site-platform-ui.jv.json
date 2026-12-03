@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Ngidinake mbusak kaca saka aksi kaca, aksi outline, lan alur admin sing gegandhengan.",
   "outlineDesignerFeatureLabel": "Perancang outline",
   "outlineDesignerFeatureDescription": "Ngaktifake piranti struktur situs, kalebu aksi outline lan operasi admin Struktur.",
-  "styleGuideFeatureLabel": "Pandhuan gaya",
-  "styleGuideFeatureDescription": "Nampilake akses Pandhuan Gaya ing piranti admin lan trabasan telusuran printah.",
   "insightsFeatureLabel": "Laporan",
   "insightsFeatureDescription": "Ngaktifake Laporan ing admin lan telusuran printah supaya tampilan analitik lan wawasan kasedhiya.",
   "siteManifestFeatureLabel": "Setelan situs",
   "siteManifestFeatureDescription": "Ngontrol bagean Setelan Situs kanggo Rincian, Blok, lan konfigurasi Panyunting.",
   "themeManifestFeatureLabel": "Setelan tema",
   "themeManifestFeatureDescription": "Ngaktifake bagean setelan Tampilan/Tema ing administrasi situs.",
+  "paletteFeatureLabel": "Ganti palèt",
+  "paletteFeatureDescription": "Ngidinaké pamilik situs ngganti palèt warna. Patèni kanggo njaga palèt sing disetel Paket.",
   "authorManifestFeatureLabel": "Setelan penulis",
   "authorManifestFeatureDescription": "Ngaktifake setelan profil penulis lan metadata penulis ing administrasi situs.",
   "seoManifestFeatureLabel": "Setelan SEO",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Telusuran media online",
   "onlineMediaFeatureDescription": "Ngaktifake integrasi media online lan sumber telusuran media jarak adoh.",
   "communityFeatureLabel": "Jangkauan komunitas",
-  "communityFeatureDescription": "Ngaktifake konteks telusuran printah sing gegandhengan karo komunitas lan aksi jangkauan."
+  "communityFeatureDescription": "Ngaktifake konteks telusuran printah sing gegandhengan karo komunitas lan aksi jangkauan.",
+  "changed": "diowahi",
+  "featureOff": "{label} mati",
+  "featureOn": "{label} urip",
+  "featuresOnCount": "{on} saka {total} urip"
 }

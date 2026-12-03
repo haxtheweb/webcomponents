@@ -23,6 +23,7 @@
   "x": "X",
   "demoLabel": "Об этом демо",
   "demoTag": "Демо",
+  "demoOptions": "Параметры демо",
   "demoNotice": "Здесь нет серверной части, поэтому ваши изменения не сохраняются.",
   "demoNoticeShort": "Ничего не сохраняется.",
   "githubLink": "HAX на GitHub",

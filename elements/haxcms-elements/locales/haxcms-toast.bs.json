@@ -1,0 +1,10 @@
+{
+  "close": "Zatvori",
+  "info": "Informacija",
+  "success": "Gotovo",
+  "warning": "Upozorenje",
+  "danger": "Problem",
+  "working": "U toku",
+  "incorrect": "Netačno",
+  "assistant": "Future"
+}

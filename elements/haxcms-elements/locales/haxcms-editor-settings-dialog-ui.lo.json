@@ -9,5 +9,6 @@
   "novice": "ຜູ້ເລີ່ມຕົ້ນ",
   "expert": "ຜູ້ຊ່ຽວຊານ",
   "toolbarPreviewAlt": "ຕົວຢ່າງແຖບເຄື່ອງມືແກ້ໄຂສຳລັບ {audience}",
-  "savingEditorSettingsFailed": "ການບັນທຶກການຕັ້ງຄ່າຕົວແກ້ໄຂລົ້ມເຫຼວ: {error}"
+  "savingEditorSettingsFailed": "ການບັນທຶກການຕັ້ງຄ່າຕົວແກ້ໄຂລົ້ມເຫຼວ: {error}",
+  "changed": "ປ່ຽນແປງແລ້ວ"
 }

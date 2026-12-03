@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Cifras clave",
+  "flow": "Fluxo",
+  "flowNote": "das cinco partes, en {n} leccións",
+  "cadences": "Leccións que pechan",
+  "cadencesNote": "rematan nunha cadencia auténtica",
+  "rests": "Silencios",
+  "restsNote": "páxinas en branco, interpretadas como silencio",
+  "blankPages": "Páxinas de lección en branco",
+  "blankNote": "sen contido e sen nada debaixo",
+  "lessonLevel": "As leccións están no nivel do esquema",
+  "lessonLevelAuto": "Automático (nivel {n})",
+  "lessonLevelN": "Nivel {n}"
+}

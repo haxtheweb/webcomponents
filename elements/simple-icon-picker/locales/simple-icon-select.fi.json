@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Valitse kuvake",
+  "searchIcons": "Hae kuvakkeita",
+  "noIcon": "Ei kuvaketta",
+  "noIconsFoundFor": "Kuvakkeita ei löytynyt haulla \"{search}\"",
+  "noIconsAvailable": "Kuvakkeita ei ole saatavilla",
+  "showingIcons": "{shown}/{total} kuvaketta"
+}

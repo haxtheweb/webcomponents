@@ -1,0 +1,20 @@
+{
+  "scope": "Laulā",
+  "wholeSite": "Ka pūnaewele holoʻokoʻa",
+  "thisPageAndBelow": "Kēia ʻaoʻao a ma lalo",
+  "rescan": "Nānā hou",
+  "exportCsv": "Hoʻopuka CSV",
+  "density": "Paʻapū lālani",
+  "densityCompact": "Paʻapū",
+  "densityDefault": "ʻOluʻolu",
+  "densityRoomy": "Ākea",
+  "scanning": "Ke nānā nei i {done} o {total}…",
+  "loadingRules": "Ke hoʻouka nei i nā lula…",
+  "scanned": "Ua nānā ʻia {pages} ʻaoʻao ma kāu polokalamu kele {when} · ʻaʻole mālama ʻia nā hopena",
+  "scannedOne": "Ua nānā ʻia 1 ʻaoʻao ma kāu polokalamu kele {when} · ʻaʻole mālama ʻia nā hopena",
+  "justNow": "i kēia manawa iho",
+  "minutesAgo": "{n} minuke i hala",
+  "scanFailed": "ʻAʻole i pau ka nānā ʻana.",
+  "tryAgain": "Hoʻāʻo hou",
+  "noScreen": "ʻAʻole loaʻa kēia pākū i kēia manawa."
+}

@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Kuvumela ukususa amakhasi kusuka ezenzweni zekhasi, ezenzweni zohlaka, nezinqubo zokuphatha ezihlobene.",
   "outlineDesignerFeatureLabel": "Umklami wohlaka",
   "outlineDesignerFeatureDescription": "Kuvula amathuluzi esakhiwo sesayithi, kufaka phakathi izenzo zohlaka nokusebenza kokuphatha Isakhiwo.",
-  "styleGuideFeatureLabel": "Umhlahlandlela wesitayela",
-  "styleGuideFeatureDescription": "Kubonisa ukufinyelela Kumhlahlandlela Wesitayela kumathuluzi okuphatha nasezinqamuleni zosesho lwemiyalo.",
   "insightsFeatureLabel": "Imibiko",
   "insightsFeatureDescription": "Kuvula Imibiko ekuphatheni nasekusesheni kwemiyalo ukuze ukubuka kokuhlaziya nemininingwane kutholakale.",
   "siteManifestFeatureLabel": "Izilungiselelo zesayithi",
   "siteManifestFeatureDescription": "Kulawula izigaba Zezilungiselelo Zesayithi zeMininingwane, Amabhulokhi, nokulungiselelwa Kwesihleli.",
   "themeManifestFeatureLabel": "Izilungiselelo zethimu",
   "themeManifestFeatureDescription": "Kuvula isigaba sezilungiselelo Zokubukeka/Zethimu ekuphathweni kwesayithi.",
+  "paletteFeatureLabel": "Shintsha iphalethi",
+  "paletteFeatureDescription": "Ivumela abanikazi besayithi ukuthi bashintshe iphalethi yombala. Vala ukuze ugcine iphalethi esethwe yiKhithi.",
   "authorManifestFeatureLabel": "Izilungiselelo zombhali",
   "authorManifestFeatureDescription": "Kuvula iphrofayela yombhali nezilungiselelo zemethadatha yombhali ekuphathweni kwesayithi.",
   "seoManifestFeatureLabel": "Izilungiselelo ze-SEO",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Ukusesha imidiya ku-inthanethi",
   "onlineMediaFeatureDescription": "Kuvula ukuhlanganiswa kwemidiya ku-inthanethi nemithombo yokusesha imidiya ekude.",
   "communityFeatureLabel": "Ukufinyelela emphakathini",
-  "communityFeatureDescription": "Kuvula umongo wosesho lwemiyalo ohlobene nomphakathi nezenzo ezigxile ekufinyeleleni."
+  "communityFeatureDescription": "Kuvula umongo wosesho lwemiyalo ohlobene nomphakathi nezenzo ezigxile ekufinyeleleni.",
+  "changed": "kushintshiwe",
+  "featureOff": "{label} kuvaliwe",
+  "featureOn": "{label} kuvuliwe",
+  "featuresOnCount": "Angu-{on} kwangu-{total} avuliwe"
 }

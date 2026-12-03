@@ -1,0 +1,20 @@
+{
+  "scope": "Vídd",
+  "wholeSite": "Øll heimasíðan",
+  "thisPageAndBelow": "Henda síðan og undirsíður",
+  "rescan": "Skanna aftur",
+  "exportCsv": "Útflyt CSV",
+  "density": "Raðtættleiki",
+  "densityCompact": "Tætt",
+  "densityDefault": "Hugaligt",
+  "densityRoomy": "Rúmligt",
+  "scanning": "Skannar {done} av {total}…",
+  "loadingRules": "Heintar reglur…",
+  "scanned": "Skannaði {pages} síður í kaga tínum {when} · úrslitini verða ikki goymd",
+  "scannedOne": "Skannaði 1 síðu í kaga tínum {when} · úrslitini verða ikki goymd",
+  "justNow": "júst nú",
+  "minutesAgo": "fyri {n} min. síðan",
+  "scanFailed": "Skanningin gjørdist ikki liðug.",
+  "tryAgain": "Royn aftur",
+  "noScreen": "Henda síðan er ikki tøk enn."
+}

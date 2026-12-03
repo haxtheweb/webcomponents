@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "SEO 设置载勿进来。",
   "noSeoSettings": "呒没可用个 SEO 设置。",
   "normalizeSlugs": "规范化短网址",
-  "save": "保存"
+  "save": "保存",
+  "changed": "改过",
+  "hasChanges": "有改动",
+  "off": "关",
+  "on": "开",
+  "seo": "SEO"
 }

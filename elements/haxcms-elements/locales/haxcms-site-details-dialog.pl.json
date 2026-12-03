@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Wymagaj aktualnych przeglądarek przed wczytaniem witryny.",
   "unableToLoadSiteDetails": "Nie można wczytać szczegółów witryny.",
   "noSiteDetails": "Brak dostępnych szczegółów witryny.",
-  "save": "Zapisz"
+  "save": "Zapisz",
+  "changed": "zmieniono",
+  "off": "Wyłączone",
+  "on": "Włączone",
+  "titleRequired": "Wpisz tytuł witryny."
 }

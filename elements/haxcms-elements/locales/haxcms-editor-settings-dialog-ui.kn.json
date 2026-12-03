@@ -9,5 +9,6 @@
   "novice": "ಆರಂಭಿಕ",
   "expert": "ಪರಿಣತ",
   "toolbarPreviewAlt": "{audience} ಸಂಪಾದನೆ ಟೂಲ್‌ಬಾರ್ ಪೂರ್ವವೀಕ್ಷಣೆ",
-  "savingEditorSettingsFailed": "ಸಂಪಾದಕ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಉಳಿಸುವುದು ವಿಫಲವಾಗಿದೆ: {error}"
+  "savingEditorSettingsFailed": "ಸಂಪಾದಕ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಉಳಿಸುವುದು ವಿಫಲವಾಗಿದೆ: {error}",
+  "changed": "ಬದಲಾಗಿದೆ"
 }

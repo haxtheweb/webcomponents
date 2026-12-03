@@ -1,0 +1,20 @@
+{
+  "scope": "Əhatə",
+  "wholeSite": "Bütün sayt",
+  "thisPageAndBelow": "Bu səhifə və aşağıdakılar",
+  "rescan": "Yenidən skan et",
+  "exportCsv": "CSV ixrac et",
+  "density": "Sətir sıxlığı",
+  "densityCompact": "Yığcam",
+  "densityDefault": "Rahat",
+  "densityRoomy": "Geniş",
+  "scanning": "{total} səhifədən {done} skan edilir…",
+  "loadingRules": "Qaydalar yüklənir…",
+  "scanned": "{pages} səhifə brauzerinizdə {when} skan edildi · nəticələr saxlanılmır",
+  "scannedOne": "1 səhifə brauzerinizdə {when} skan edildi · nəticələr saxlanılmır",
+  "justNow": "indicə",
+  "minutesAgo": "{n} dəq əvvəl",
+  "scanFailed": "Skan başa çatmadı.",
+  "tryAgain": "Yenidən cəhd et",
+  "noScreen": "Bu ekran hələ əlçatan deyil."
+}

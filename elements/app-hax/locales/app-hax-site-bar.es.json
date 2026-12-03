@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "No se pudo descargar el esqueleto del sitio.",
   "saveTemplateNotConfigured": "El endpoint para guardar plantillas no está configurado.",
   "savedToTemplates": "¡{siteName} guardado en plantillas!",
-  "unableToSaveTemplate": "No se pudo guardar el sitio como plantilla."
+  "unableToSaveTemplate": "No se pudo guardar el sitio como plantilla.",
+  "siteStatus": "Estado del sitio",
+  "pageCheckFix": "{count} por corregir",
+  "pageCheckReview": "{count} por revisar",
+  "pageCheckClear": "Revisión de página sin problemas",
+  "unpublishedChanges": "{count} sin publicar",
+  "published": "Publicado",
+  "pageCheckNotRun": "Revisión de página no ejecutada",
+  "runPageCheck": "Ejecutar revisión de página",
+  "archived": "Archivado",
+  "restore": "Restaurar",
+  "siteRestored": "{siteName} restaurado",
+  "siteRestoreFailed": "No se pudo restaurar {siteName}",
+  "siteDownloadFailed": "No se pudo descargar {siteName}"
 }

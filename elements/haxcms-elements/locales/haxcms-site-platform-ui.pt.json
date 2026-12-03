@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Permite excluir páginas a partir das ações da página, das ações do esboço e dos fluxos administrativos relacionados.",
   "outlineDesignerFeatureLabel": "Designer de esboço",
   "outlineDesignerFeatureDescription": "Ativa as ferramentas de estrutura do site, incluindo ações do esboço e operações administrativas de Estrutura.",
-  "styleGuideFeatureLabel": "Guia de estilo",
-  "styleGuideFeatureDescription": "Mostra o acesso ao Guia de estilo nas ferramentas administrativas e nos atalhos da pesquisa de comandos.",
   "insightsFeatureLabel": "Relatórios",
   "insightsFeatureDescription": "Ativa os Relatórios na administração e na pesquisa de comandos para que as visualizações de análises e insights fiquem disponíveis.",
   "siteManifestFeatureLabel": "Configurações do site",
   "siteManifestFeatureDescription": "Controla as seções de Configurações do site para Detalhes, Blocos e configuração do Editor.",
   "themeManifestFeatureLabel": "Configurações do tema",
   "themeManifestFeatureDescription": "Ativa a seção de configurações de Aparência/Tema na administração do site.",
+  "paletteFeatureLabel": "Mudar paleta",
+  "paletteFeatureDescription": "Permite que os donos do site mudem a paleta de cores. Desative para manter a paleta definida pelo kit.",
   "authorManifestFeatureLabel": "Configurações do autor",
   "authorManifestFeatureDescription": "Ativa as configurações de perfil e metadados do autor na administração do site.",
   "seoManifestFeatureLabel": "Configurações de SEO",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Pesquisa de mídia online",
   "onlineMediaFeatureDescription": "Ativa integrações de mídia online e fontes de pesquisa de mídia remota.",
   "communityFeatureLabel": "Divulgação na comunidade",
-  "communityFeatureDescription": "Ativa o contexto de pesquisa de comandos relacionado à comunidade e ações voltadas à divulgação."
+  "communityFeatureDescription": "Ativa o contexto de pesquisa de comandos relacionado à comunidade e ações voltadas à divulgação.",
+  "changed": "alterado",
+  "featureOff": "{label} desativado",
+  "featureOn": "{label} ativado",
+  "featuresOnCount": "{on} de {total} ativados"
 }

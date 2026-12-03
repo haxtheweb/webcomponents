@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Selectează o pictogramă",
+  "searchIcons": "Caută pictograme",
+  "noIcon": "Fără pictogramă",
+  "noIconsFoundFor": "Nu s-au găsit pictograme pentru „{search}”",
+  "noIconsAvailable": "Nu există pictograme disponibile",
+  "showingIcons": "{shown} din {total} pictograme"
+}

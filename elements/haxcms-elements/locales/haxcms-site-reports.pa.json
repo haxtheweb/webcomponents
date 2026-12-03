@@ -1,0 +1,20 @@
+{
+  "scope": "ਦਾਇਰਾ",
+  "wholeSite": "ਪੂਰੀ ਸਾਈਟ",
+  "thisPageAndBelow": "ਇਹ ਪੰਨਾ ਅਤੇ ਹੇਠਲੇ",
+  "rescan": "ਦੁਬਾਰਾ ਸਕੈਨ ਕਰੋ",
+  "exportCsv": "CSV ਨਿਰਯਾਤ ਕਰੋ",
+  "density": "ਕਤਾਰ ਘਣਤਾ",
+  "densityCompact": "ਸੰਖੇਪ",
+  "densityDefault": "ਆਰਾਮਦਾਇਕ",
+  "densityRoomy": "ਖੁੱਲ੍ਹੀ",
+  "scanning": "{total} ਵਿੱਚੋਂ {done} ਸਕੈਨ ਹੋ ਰਹੇ ਹਨ…",
+  "loadingRules": "ਨਿਯਮ ਲੋਡ ਹੋ ਰਹੇ ਹਨ…",
+  "scanned": "ਤੁਹਾਡੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ {when} {pages} ਪੰਨੇ ਸਕੈਨ ਕੀਤੇ · ਨਤੀਜੇ ਸੰਭਾਲੇ ਨਹੀਂ ਜਾਂਦੇ",
+  "scannedOne": "ਤੁਹਾਡੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ {when} 1 ਪੰਨਾ ਸਕੈਨ ਕੀਤਾ · ਨਤੀਜੇ ਸੰਭਾਲੇ ਨਹੀਂ ਜਾਂਦੇ",
+  "justNow": "ਹੁਣੇ ਹੀ",
+  "minutesAgo": "{n} ਮਿੰਟ ਪਹਿਲਾਂ",
+  "scanFailed": "ਸਕੈਨ ਪੂਰਾ ਨਹੀਂ ਹੋਇਆ।",
+  "tryAgain": "ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ",
+  "noScreen": "ਇਹ ਸਕ੍ਰੀਨ ਹਾਲੇ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।"
+}

@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Qindaa'ina SEO fe'uu hin dandeenye.",
   "noSeoSettings": "Qindaa'inni SEO hin jiru.",
   "normalizeSlugs": "Slug idileessi",
-  "save": "Olkaa'i"
+  "save": "Olkaa'i",
+  "changed": "jijjiirame",
+  "hasChanges": "jijjiirama qaba",
+  "off": "Dhaamsame",
+  "on": "Banaa",
+  "seo": "SEO"
 }

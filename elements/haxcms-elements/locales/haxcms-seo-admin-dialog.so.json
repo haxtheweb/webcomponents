@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Dejimaha SEO lama soo rari karo.",
   "noSeoSettings": "Dejimo SEO lama heli karo.",
   "normalizeSlugs": "Caadee slug-yada",
-  "save": "Kaydi"
+  "save": "Kaydi",
+  "changed": "la beddelay",
+  "hasChanges": "wuxuu leeyahay isbeddello",
+  "off": "Dansan",
+  "on": "Shidan",
+  "seo": "SEO"
 }

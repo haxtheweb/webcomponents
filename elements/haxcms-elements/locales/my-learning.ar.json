@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} صفحات",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "اكتمل {percent}%",
-  "outlineComplete": "مكتمل"
+  "outlineComplete": "مكتمل",
+  "mapNothingTracked": "لا شيء في هذه الصفحة متتبَّع، لذا تظهر كمُزارة لا كمكتملة.",
+  "mapOutlineKey": "جزء من",
+  "mapRelatedKey": "صفحات ذات صلة",
+  "mapRelatedTo": "ذات صلة بـ: {names}",
+  "mapShowRelated": "إظهار الصفحات ذات الصلة",
+  "tableRelated": "صفحات ذات صلة",
+  "zoom": "التكبير",
+  "zoomFit": "ملاءمة الخريطة بأكملها",
+  "zoomIn": "تكبير",
+  "zoomOut": "تصغير"
 }

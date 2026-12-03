@@ -1,0 +1,20 @@
+{
+  "scope": "Omvang",
+  "wholeSite": "Hele werf",
+  "thisPageAndBelow": "Hierdie bladsy en onder",
+  "rescan": "Skandeer weer",
+  "exportCsv": "Voer CSV uit",
+  "density": "Rydigtheid",
+  "densityCompact": "Kompak",
+  "densityDefault": "Gemaklik",
+  "densityRoomy": "Ruim",
+  "scanning": "Skandeer {done} van {total}…",
+  "loadingRules": "Laai reëls…",
+  "scanned": "{pages} bladsye {when} in jou blaaier geskandeer · resultate word nie gestoor nie",
+  "scannedOne": "1 bladsy {when} in jou blaaier geskandeer · resultate word nie gestoor nie",
+  "justNow": "sopas",
+  "minutesAgo": "{n} min gelede",
+  "scanFailed": "Die skandering het nie klaargemaak nie.",
+  "tryAgain": "Probeer weer",
+  "noScreen": "Hierdie skerm is nog nie beskikbaar nie."
+}

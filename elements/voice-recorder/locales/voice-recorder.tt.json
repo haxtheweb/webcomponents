@@ -1,0 +1,12 @@
+{
+  "starting": "Микрофон кабызыла",
+  "record": "Язу",
+  "stop": "Туктату",
+  "recordAgain": "Кабат язу",
+  "preview": "Алдан тыңлау",
+  "pausePreview": "Туктатып тору",
+  "save": "Саклау",
+  "recordingTime": "Язу вакыты",
+  "recordingStarted": "Язу башланды",
+  "recordingStopped": "Язу туктады"
+}

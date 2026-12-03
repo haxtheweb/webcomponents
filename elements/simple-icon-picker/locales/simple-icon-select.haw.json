@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Koho i ikona",
+  "searchIcons": "Huli i nā ikona",
+  "noIcon": "ʻAʻohe ikona",
+  "noIconsFoundFor": "ʻAʻohe ikona i loaʻa no \"{search}\"",
+  "noIconsAvailable": "ʻAʻohe ikona i loaʻa",
+  "showingIcons": "{shown} o {total} ikona"
+}

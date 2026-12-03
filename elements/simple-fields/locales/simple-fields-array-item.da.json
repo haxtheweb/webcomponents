@@ -2,7 +2,8 @@
   "reorderThisItem": "Omarranger dette element",
   "up": "Op",
   "down": "Ned",
-  "toggleExpand": "Udvid/skjul",
+  "showItemFields": "Vis alle felter for dette element",
+  "hideItemFields": "Skjul felter for dette element",
   "copyThisItem": "Kopiér dette element",
   "remove": "Fjern"
 }

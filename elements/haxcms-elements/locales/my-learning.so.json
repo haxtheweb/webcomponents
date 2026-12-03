@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} bog",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% dhammaystiran",
-  "outlineComplete": "Dhammaystiran"
+  "outlineComplete": "Dhammaystiran",
+  "mapNothingTracked": "Waxba boggan laguma raadraaco, sidaa darteed wuxuu u muuqdaa mid la booqday, ma aha mid la dhammeeyay.",
+  "mapOutlineKey": "Qayb ka mid ah",
+  "mapRelatedKey": "Bogag la xiriira",
+  "mapRelatedTo": "La xiriira: {names}",
+  "mapShowRelated": "Muuji bogagga la xiriira",
+  "tableRelated": "Bogag la xiriira",
+  "zoom": "Weyneyn",
+  "zoomFit": "Ku habee khariidadda oo dhan",
+  "zoomIn": "Weyneey",
+  "zoomOut": "Yaree"
 }

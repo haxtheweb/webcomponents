@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Shifrat kryesore",
+  "flow": "Rrjedha",
+  "flowNote": "nga pesë pjesët, në {n} mësime",
+  "cadences": "Mësime që mbyllen",
+  "cadencesNote": "mbarojnë me një kadencë autentike",
+  "rests": "Pushimet",
+  "restsNote": "faqe bosh, të luajtura si heshtje",
+  "blankPages": "Faqe mësimi bosh",
+  "blankNote": "pa përmbajtje dhe pa asgjë poshtë tyre",
+  "lessonLevel": "Mësimet janë në nivelin e skemës",
+  "lessonLevelAuto": "Automatik (niveli {n})",
+  "lessonLevelN": "Niveli {n}"
+}

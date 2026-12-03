@@ -7,5 +7,7 @@
   "siteSections": "సైట్ విభాగాలు",
   "pageOfTotal": "పేజీ {total}లో {current}",
   "siteGenerated": "సైట్ రూపొందించబడింది: {date}",
-  "licenseGraphic": "{license} గ్రాఫిక్"
+  "licenseGraphic": "{license} గ్రాఫిక్",
+  "addBanner": "బ్యానర్ జోడించు",
+  "addBannerHint": "డబుల్-క్లిక్ చేయండి, లేదా ఒక చిత్రాన్ని ఇక్కడ వదలండి"
 }

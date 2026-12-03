@@ -22,6 +22,7 @@
   "didWhat": "提交：{commits}。开个问题：{opened}。关个问题：{closed}。",
   "peopleCount": "{n} 个人 · {date} 有 {active} 个活跃",
   "profile": "GitHub 浪个 {name}",
+  "story": "{name} 个故事搭联系",
   "agentsText": "从 {date} 起，AI 智能体搭运行伊拉个人一道在 HAX 仓库里做生活写个提交。搿搭伊拉是一道算个，勿当人算。",
   "noPeople": "搿个来源里没贡献者数据。",
   "play": "播放",

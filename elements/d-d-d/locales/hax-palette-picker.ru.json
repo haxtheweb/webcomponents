@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "Активная и выбранная палитра",
   "currentlyActivePalette": "Активная палитра",
   "selectedPaletteToApply": "Палитра, выбранная для применения",
-  "paletteNumber": "Палитра {number}"
+  "paletteNumber": "Палитра {number}",
+  "activePaletteLabel": "Активная палитра",
+  "colorNumber": "Цвет {number}"
 }

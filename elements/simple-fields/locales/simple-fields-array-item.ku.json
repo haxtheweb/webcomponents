@@ -2,7 +2,8 @@
   "reorderThisItem": "Rêza vî tiştî biguherîne",
   "up": "Jor",
   "down": "Jêr",
-  "toggleExpand": "Fireh bike/bigire",
+  "showItemFields": "Hemû qadên vê hêmanê nîşan bide",
+  "hideItemFields": "Qadên vê hêmanê veşêre",
   "copyThisItem": "Vî tiştî kopî bike",
   "remove": "Rake"
 }

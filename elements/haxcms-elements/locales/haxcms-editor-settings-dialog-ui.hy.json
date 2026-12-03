@@ -9,5 +9,6 @@
   "novice": "Սկսնակ",
   "expert": "Փորձառու",
   "toolbarPreviewAlt": "{audience} խմբագրման գործիքագոտու նախադիտում",
-  "savingEditorSettingsFailed": "Խմբագրիչի կարգավորումների պահպանումը ձախողվեց՝ {error}"
+  "savingEditorSettingsFailed": "Խմբագրիչի կարգավորումների պահպանումը ձախողվեց՝ {error}",
+  "changed": "փոփոխված"
 }

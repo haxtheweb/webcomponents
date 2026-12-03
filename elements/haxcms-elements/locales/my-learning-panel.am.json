@@ -32,5 +32,8 @@
   "answered": "ተመልሷል",
   "done": "ተጠናቋል",
   "percentComplete": "{percent}% ተጠናቋል",
-  "complete": "ተጠናቋል"
+  "complete": "ተጠናቋል",
+  "editorTools": "የአርታዒ መሣሪያዎች",
+  "showTracked": "የሚከታተለውን አሳይ",
+  "showTrackedDetail": "በገጹ ላይ ያለውን እያንዳንዱን ብሎክ ይጠቁማል፦ ለሂደት የሚቆጠረውን፣ መረጃ የሚልከውንና ማንም ያልገለጸውን። ይህን የሚያዩት ይህን ጣቢያ ማርትዕ የሚችሉ ሰዎች ብቻ ናቸው።"
 }

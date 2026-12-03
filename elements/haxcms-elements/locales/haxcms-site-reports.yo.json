@@ -1,0 +1,20 @@
+{
+  "scope": "Ààlà",
+  "wholeSite": "Gbogbo ojú-òpó",
+  "thisPageAndBelow": "Ojú-ìwé yìí àti èyí tó wà nísàlẹ̀ rẹ̀",
+  "rescan": "Tún ṣàyẹ̀wò",
+  "exportCsv": "Kó CSV jáde",
+  "density": "Ìpọ̀ ìlà",
+  "densityCompact": "Kíkún pọ̀",
+  "densityDefault": "Ìtura",
+  "densityRoomy": "Aláyè",
+  "scanning": "Ó ń ṣàyẹ̀wò {done} nínú {total}…",
+  "loadingRules": "Ó ń gbé àwọn òfin wọlé…",
+  "scanned": "A ṣàyẹ̀wò ojú-ìwé {pages} nínú aṣàwákiri rẹ {when} · a kò fi àwọn àbájáde pamọ́",
+  "scannedOne": "A ṣàyẹ̀wò ojú-ìwé 1 nínú aṣàwákiri rẹ {when} · a kò fi àwọn àbájáde pamọ́",
+  "justNow": "nísinsìnyí",
+  "minutesAgo": "ní ìṣẹ́jú {n} sẹ́yìn",
+  "scanFailed": "Àyẹ̀wò náà kò parí.",
+  "tryAgain": "Tún gbìyànjú",
+  "noScreen": "Ojú-ìbojú yìí kò tíì wà."
+}

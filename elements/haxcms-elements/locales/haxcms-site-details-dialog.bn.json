@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "সাইট লোড করার আগে আধুনিক (evergreen) ব্রাউজার আবশ্যক করুন।",
   "unableToLoadSiteDetails": "সাইটের বিবরণ লোড করা যায়নি।",
   "noSiteDetails": "সাইটের কোনো বিবরণ উপলভ্য নেই।",
-  "save": "সংরক্ষণ করুন"
+  "save": "সংরক্ষণ করুন",
+  "changed": "বদলেছে",
+  "off": "বন্ধ",
+  "on": "চালু",
+  "titleRequired": "সাইটের জন্য একটি শিরোনাম লিখুন।"
 }

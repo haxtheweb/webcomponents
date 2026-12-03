@@ -14,5 +14,13 @@
   "selectAllButton": "Llapanta Akllay",
   "deselectAllButton": "Llapanta Mana Akllay",
   "selectedOfAvailable": "{selected} akllasqa / {total} kachkaq",
-  "savingBlocksFailed": "T'aqakunata waqaychay pantarqan: {error}"
+  "savingBlocksFailed": "T'aqakunata waqaychay pantarqan: {error}",
+  "blockOff": "{title} wañusqa",
+  "blockOn": "{title} kawsachisqa",
+  "blocksChanged": "{count} blukikuna",
+  "changed": "tikrasqa",
+  "closePreview": "Ñawpaq qhawariyta wichq'ay",
+  "groupActions": "{category} blukikuna",
+  "groupCount": "{selected} {total} manta kawsachisqa",
+  "previewOf": "{title} ñawpaqta qhaway"
 }

@@ -32,5 +32,8 @@
   "answered": "Kua whakautua",
   "done": "Kua oti",
   "percentComplete": "{percent}% kua oti",
-  "complete": "Kua oti"
+  "complete": "Kua oti",
+  "editorTools": "Ngā utauta ētita",
+  "showTracked": "Whakaaturia ngā mea e aroturukihia ana",
+  "showTrackedDetail": "Ka tohu i ia paraka i te whārangi: ngā mea ka tatauria ki te kokenga, ngā mea ka tuku raraunga me ngā mea kāore anō tētahi kia whakapuaki. Ko te hunga anake ka taea te whakatika i tēnei pae ka kite i tēnei."
 }

@@ -42,5 +42,6 @@
   "loadFailed": "Caricamentu impussibule",
   "reviewed": "Visita guidata verificata",
   "awaitingReview": "Visita guidata in attesa di verificazione",
-  "stale": "A visita guidata pò esse sorpassata"
+  "stale": "A visita guidata pò esse sorpassata",
+  "topics": "Sughjetti"
 }

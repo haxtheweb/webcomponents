@@ -14,5 +14,13 @@
   "selectAllButton": "Alle auswählen",
   "deselectAllButton": "Auswahl aufheben",
   "selectedOfAvailable": "{selected} ausgewählt / {total} verfügbar",
-  "savingBlocksFailed": "Speichern der Blöcke fehlgeschlagen: {error}"
+  "savingBlocksFailed": "Speichern der Blöcke fehlgeschlagen: {error}",
+  "blockOff": "{title} aus",
+  "blockOn": "{title} an",
+  "blocksChanged": "{count} Blöcke",
+  "changed": "geändert",
+  "closePreview": "Vorschau schließen",
+  "groupActions": "Blöcke: {category}",
+  "groupCount": "{selected} von {total} an",
+  "previewOf": "Vorschau von {title}"
 }

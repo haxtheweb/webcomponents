@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Prozkoumejte kontrakt API webu na {openapi}.",
   "learnMoreInTheHaxEcosystem": "Více se dozvíte v ekosystému HAX:",
   "dataFormatsGuide": "Průvodce datovými formáty",
-  "haxAiOverview": "Přehled HAX AI"
+  "haxAiOverview": "Přehled HAX AI",
+  "shortcutContextLabel": "Kontext zkratky"
 }

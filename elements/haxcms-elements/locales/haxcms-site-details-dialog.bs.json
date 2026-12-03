@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Zahtijevaj stalno ažurirane preglednike prije učitavanja sajta.",
   "unableToLoadSiteDetails": "Nije moguće učitati detalje sajta.",
   "noSiteDetails": "Nema dostupnih detalja sajta.",
-  "save": "Sačuvaj"
+  "save": "Sačuvaj",
+  "changed": "izmijenjeno",
+  "off": "Isključeno",
+  "on": "Uključeno",
+  "titleRequired": "Unesite naslov sajta."
 }

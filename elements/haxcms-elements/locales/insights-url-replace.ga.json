@@ -1,0 +1,17 @@
+{
+  "heading": "Cuir URLanna in ionad",
+  "hint": "Athraigh tús na nasc agus na bhfoinsí meán a thagann leis",
+  "find": "Tosaíonn an URL le",
+  "findHelp": "Mar shampla https://media.example.edu/",
+  "replace": "Cuir in ionad le",
+  "replaceHelp": "Fág folamh é chun go dtosóidh na URLanna leis an gcuid eile",
+  "preview": "Aimsigh URLanna",
+  "matches": "Tosaíonn {n} URL ar {pages} leathanach le {find}.",
+  "matchesOne": "Tosaíonn 1 URL ar 1 leathanach le {find}.",
+  "matchesOnePage": "Tosaíonn {n} URL ar 1 leathanach le {find}.",
+  "none": "Níl aon URLanna is féidir leis an suíomh a athrú ag tosú le {find}.",
+  "value": "URL sean agus nua",
+  "save": "Cuir URLanna in ionad",
+  "caption": "URLanna le cur in ionad",
+  "checkFirst": "Ní sheiceáiltear URLanna nua roimh shábháil; rith seiceáil na nasc seachtrach tar éis sábháil chun a dheimhniú go bhfreagraíonn siad."
+}

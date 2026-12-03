@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Evergreen-browsers vereisen voordat de site wordt geladen.",
   "unableToLoadSiteDetails": "Kan sitedetails niet laden.",
   "noSiteDetails": "Er zijn geen sitedetails beschikbaar.",
-  "save": "Opslaan"
+  "save": "Opslaan",
+  "changed": "gewijzigd",
+  "off": "Uit",
+  "on": "Aan",
+  "titleRequired": "Voer een titel in voor de site."
 }

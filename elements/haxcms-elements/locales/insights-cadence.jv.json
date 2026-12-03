@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Angka utama",
+  "flow": "Alur",
+  "flowNote": "saka limang bagéan, ing {n} pelajaran",
+  "cadences": "Pelajaran sing nutup",
+  "cadencesNote": "rampung ing kadens otentik",
+  "rests": "Ngaso",
+  "restsNote": "kaca kosong, diputer minangka sepi",
+  "blankPages": "Kaca pelajaran kosong",
+  "blankNote": "ora ana isi lan ora ana apa-apa ing ngisoré",
+  "lessonLevel": "Pelajaran ana ing tingkat kerangka",
+  "lessonLevelAuto": "Otomatis (tingkat {n})",
+  "lessonLevelN": "Tingkat {n}"
+}

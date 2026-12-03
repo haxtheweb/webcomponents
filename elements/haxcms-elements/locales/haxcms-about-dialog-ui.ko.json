@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "{openapi}에서 사이트 API 계약을 살펴보세요.",
   "learnMoreInTheHaxEcosystem": "HAX 생태계에서 더 알아보기:",
   "dataFormatsGuide": "데이터 형식 가이드",
-  "haxAiOverview": "HAX AI 개요"
+  "haxAiOverview": "HAX AI 개요",
+  "shortcutContextLabel": "단축키 사용 환경"
 }

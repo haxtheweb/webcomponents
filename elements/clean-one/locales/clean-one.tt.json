@@ -1,4 +1,8 @@
 {
   "searchSiteContent": "Сайт эчтәлеген эзлә",
-  "typeToSearch": "Эзләү өчен яз"
+  "typeToSearch": "Эзләү өчен яз",
+  "skipToContent": "Эчтәлеккә күчү",
+  "siteMenu": "Сайт менюсы",
+  "pageNavigation": "Бит навигациясе",
+  "backToTop": "Башка кайту"
 }

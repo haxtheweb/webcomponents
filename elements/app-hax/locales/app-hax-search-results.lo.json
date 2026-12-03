@@ -7,5 +7,6 @@
   "nextSites": "ເວັບໄຊຖັດໄປ",
   "viewNextSites": "ເບິ່ງເວັບໄຊຖັດໄປໃນຄາຣູເຊວ",
   "noResults": "ບໍ່ມີຜົນ",
-  "noResultsCreateNewSite": "ບໍ່ມີຜົນ, ສ້າງເວັບໄຊໃໝ່ເລີຍ!"
+  "noResultsCreateNewSite": "ບໍ່ມີຜົນ, ສ້າງເວັບໄຊໃໝ່ເລີຍ!",
+  "noArchivedSites": "ບໍ່ມີເວັບໄຊທີ່ເກັບຖາວອນ"
 }

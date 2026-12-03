@@ -42,5 +42,6 @@
   "loadFailed": "Laden nicht möglich",
   "reviewed": "Rundgang geprüft",
   "awaitingReview": "Rundgang wartet auf Prüfung",
-  "stale": "Der Rundgang ist möglicherweise veraltet"
+  "stale": "Der Rundgang ist möglicherweise veraltet",
+  "topics": "Themen"
 }

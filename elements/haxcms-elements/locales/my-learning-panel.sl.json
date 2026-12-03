@@ -32,5 +32,8 @@
   "answered": "Odgovorjeno",
   "done": "Končano",
   "percentComplete": "Dokončano {percent} %",
-  "complete": "Dokončano"
+  "complete": "Dokončano",
+  "editorTools": "Orodja urejevalnika",
+  "showTracked": "Pokaži, kaj se spremlja",
+  "showTrackedDetail": "Označi vsak blok na strani: kaj se šteje v napredek, kaj pošilja podatke in česa nihče ni deklariral. To vidijo samo ljudje, ki lahko urejajo to spletišče."
 }

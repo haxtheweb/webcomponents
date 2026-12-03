@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "سائٹ دا ڈھانچہ ڈاؤن لوڈ نئیں ہو سکیا۔",
   "saveTemplateNotConfigured": "ٹیمپلیٹ سانبھن والا ایںڈ پوائنٹ ترتیب نئیں دتا گیا۔",
   "savedToTemplates": "{siteName} ٹیمپلیٹاں وچ سانبھی گئی!",
-  "unableToSaveTemplate": "سائٹ ٹیمپلیٹ وجوں نئیں سانبھی جا سکی۔"
+  "unableToSaveTemplate": "سائٹ ٹیمپلیٹ وجوں نئیں سانبھی جا سکی۔",
+  "siteStatus": "سائٹ دی حالت",
+  "pageCheckFix": "ٹھیک کرن لئی {count}",
+  "pageCheckReview": "ویکھن لئی {count}",
+  "pageCheckClear": "صفحے دی جانچ صاف",
+  "unpublishedChanges": "{count} غیر شائع",
+  "published": "شائع ہو گیا",
+  "pageCheckNotRun": "صفحے دی جانچ نہیں چلی",
+  "runPageCheck": "صفحے دی جانچ چلاؤ",
+  "archived": "محفوظ شدہ",
+  "restore": "بحال کرو",
+  "siteRestored": "{siteName} بحال ہو گئی",
+  "siteRestoreFailed": "{siteName} بحال نہیں ہو سکی",
+  "siteDownloadFailed": "{siteName} ڈاؤن لوڈ نہیں ہو سکی"
 }

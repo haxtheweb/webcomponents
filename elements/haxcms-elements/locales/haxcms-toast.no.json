@@ -1,0 +1,10 @@
+{
+  "close": "Lukk",
+  "info": "Info",
+  "success": "Ferdig",
+  "warning": "Advarsel",
+  "danger": "Problem",
+  "working": "Jobber",
+  "incorrect": "Feil",
+  "assistant": "Future"
+}

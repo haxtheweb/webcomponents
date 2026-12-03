@@ -7,5 +7,7 @@
   "siteSections": "Ngā wāhanga pae",
   "pageOfTotal": "Whārangi {current} o te {total}",
   "siteGenerated": "I hangaia te pae: {date}",
-  "licenseGraphic": "Whakairoiro {license}"
+  "licenseGraphic": "Whakairoiro {license}",
+  "addBanner": "Tāpiri kara",
+  "addBannerHint": "Pāwhiri-rua, tukuna rānei he whakaahua ki konei"
 }

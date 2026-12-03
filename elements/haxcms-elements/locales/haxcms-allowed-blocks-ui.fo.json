@@ -14,5 +14,13 @@
   "selectAllButton": "Vel øll",
   "deselectAllButton": "Fráveld øll",
   "selectedOfAvailable": "{selected} vald / {total} tøk",
-  "savingBlocksFailed": "Goyming av blokkum miseydnaðist: {error}"
+  "savingBlocksFailed": "Goyming av blokkum miseydnaðist: {error}",
+  "blockOff": "{title} sløkt",
+  "blockOn": "{title} tendrað",
+  "blocksChanged": "{count} blokkar",
+  "changed": "broytt",
+  "closePreview": "Lat forskoðan aftur",
+  "groupActions": "{category} blokkar",
+  "groupCount": "{selected} av {total} tendraðir",
+  "previewOf": "Forskoða {title}"
 }

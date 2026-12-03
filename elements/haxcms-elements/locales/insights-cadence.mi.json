@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Ngā tau matua",
+  "flow": "Rere",
+  "flowNote": "o ngā wāhanga e rima, puta noa i ngā akoranga {n}",
+  "cadences": "Ngā akoranga ka kati",
+  "cadencesNote": "ka mutu ki tētahi whakamutunga tūturu",
+  "rests": "Ngā okiokinga",
+  "restsNote": "ngā whārangi pātea, ka whakatangihia hei wahangū",
+  "blankPages": "Ngā whārangi akoranga pātea",
+  "blankNote": "kāore he ihirangi, kāore he mea i raro i a rātou",
+  "lessonLevel": "Kei te taumata mahere ngā akoranga",
+  "lessonLevelAuto": "Aunoa (taumata {n})",
+  "lessonLevelN": "Taumata {n}"
+}

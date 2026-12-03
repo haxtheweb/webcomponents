@@ -7,5 +7,7 @@
   "siteSections": "サイトのセクション",
   "pageOfTotal": "{current} / {total} ページ",
   "siteGenerated": "サイト生成日: {date}",
-  "licenseGraphic": "{license} のグラフィック"
+  "licenseGraphic": "{license} のグラフィック",
+  "addBanner": "バナーを追加",
+  "addBannerHint": "ダブルクリックするか、ここに画像をドロップ"
 }

@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Nu se poate descărca scheletul site-ului.",
   "saveTemplateNotConfigured": "Endpointul de salvare a șablonului nu este configurat.",
   "savedToTemplates": "{siteName} a fost salvat în șabloane!",
-  "unableToSaveTemplate": "Nu se poate salva site-ul ca șablon."
+  "unableToSaveTemplate": "Nu se poate salva site-ul ca șablon.",
+  "siteStatus": "Starea site-ului",
+  "pageCheckFix": "{count} de reparat",
+  "pageCheckReview": "{count} de revizuit",
+  "pageCheckClear": "Verificarea paginii fără probleme",
+  "unpublishedChanges": "{count} nepublicate",
+  "published": "Publicat",
+  "pageCheckNotRun": "Verificarea paginii nu a rulat",
+  "runPageCheck": "Rulează verificarea paginii",
+  "archived": "Arhivat",
+  "restore": "Restaurează",
+  "siteRestored": "{siteName} a fost restaurat",
+  "siteRestoreFailed": "{siteName} nu a putut fi restaurat",
+  "siteDownloadFailed": "{siteName} nu a putut fi descărcat"
 }

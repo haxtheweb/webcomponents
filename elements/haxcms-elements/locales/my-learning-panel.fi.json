@@ -32,5 +32,8 @@
   "answered": "Vastattu",
   "done": "Valmis",
   "percentComplete": "{percent} % valmis",
-  "complete": "Valmis"
+  "complete": "Valmis",
+  "editorTools": "Editorin työkalut",
+  "showTracked": "Näytä, mitä seurataan",
+  "showTrackedDetail": "Merkitsee jokaisen sivun lohkon: mikä lasketaan edistymiseen, mikä lähettää tietoja ja mitä kukaan ei ole ilmoittanut. Vain tätä sivustoa muokkaamaan pystyvät näkevät tämän."
 }

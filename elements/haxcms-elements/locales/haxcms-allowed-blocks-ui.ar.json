@@ -14,5 +14,13 @@
   "selectAllButton": "تحديد الكل",
   "deselectAllButton": "إلغاء تحديد الكل",
   "selectedOfAvailable": "{selected} محدد / {total} متاح",
-  "savingBlocksFailed": "فشل حفظ الكتل: {error}"
+  "savingBlocksFailed": "فشل حفظ الكتل: {error}",
+  "blockOff": "{title} متوقف",
+  "blockOn": "{title} مفعّل",
+  "blocksChanged": "{count} كتل",
+  "changed": "تغيّر",
+  "closePreview": "إغلاق المعاينة",
+  "groupActions": "كتل {category}",
+  "groupCount": "{selected} من {total} مفعّلة",
+  "previewOf": "معاينة {title}"
 }

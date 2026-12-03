@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Zahtijevaj stalno ažurirane preglednike prije učitavanja mjesta.",
   "unableToLoadSiteDetails": "Nije moguće učitati pojedinosti mjesta.",
   "noSiteDetails": "Nema dostupnih pojedinosti mjesta.",
-  "save": "Spremi"
+  "save": "Spremi",
+  "changed": "promijenjeno",
+  "off": "Isključeno",
+  "on": "Uključeno",
+  "titleRequired": "Unesite naslov web-mjesta."
 }

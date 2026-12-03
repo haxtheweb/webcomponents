@@ -23,6 +23,7 @@
   "x": "X",
   "demoLabel": "O tym demo",
   "demoTag": "Demo",
+  "demoOptions": "Opcje demonstracji",
   "demoNotice": "Tu nie ma zaplecza serwerowego, więc żadne zmiany nie są zapisywane.",
   "demoNoticeShort": "Nic nie jest zapisywane.",
   "githubLink": "HAX na GitHub",

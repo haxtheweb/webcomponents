@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "صفحہ کارروائیاں، خاکہ کارروائیاں تے متعلقہ ایڈمن کماں توں صفحے مٹاؤن دی اجازت دیندا اے۔",
   "outlineDesignerFeatureLabel": "خاکہ ڈیزائنر",
   "outlineDesignerFeatureDescription": "سائٹ ڈھانچے دے اوزار چالو کردا اے، خاکہ کارروائیاں تے ڈھانچہ ایڈمن کارروائیاں سمیت۔",
-  "styleGuideFeatureLabel": "سٹائل گائیڈ",
-  "styleGuideFeatureDescription": "ایڈمن اوزاراں تے کمانڈ سرچ شارٹ کٹاں وچ سٹائل گائیڈ تک رسائی وکھاندا اے۔",
   "insightsFeatureLabel": "رپورٹاں",
   "insightsFeatureDescription": "ایڈمن تے کمانڈ سرچ وچ رپورٹاں چالو کردا اے تاں جے تجزیے تے بصیرت والے ویو دستیاب ہوݨ۔",
   "siteManifestFeatureLabel": "سائٹ ترتیباں",
   "siteManifestFeatureDescription": "تفصیلاں، بلاکاں تے ایڈیٹر ترتیب لئی سائٹ ترتیباں دے حصے کنٹرول کردا اے۔",
   "themeManifestFeatureLabel": "تھیم ترتیباں",
   "themeManifestFeatureDescription": "سائٹ انتظام وچ دِکھ/تھیم ترتیباں والا حصہ چالو کردا اے۔",
+  "paletteFeatureLabel": "پیلٹ بدلو",
+  "paletteFeatureDescription": "سائٹ مالکاں نوں رنگ پیلٹ بدلن دیندا اے۔ کِٹ والا پیلٹ رکھن لئی بند کرو۔",
   "authorManifestFeatureLabel": "لکھاری ترتیباں",
   "authorManifestFeatureDescription": "سائٹ انتظام وچ لکھاری پروفائل تے لکھاری میٹا ڈیٹا ترتیباں چالو کردا اے۔",
   "seoManifestFeatureLabel": "SEO ترتیباں",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "آن لائن میڈیا سرچ",
   "onlineMediaFeatureDescription": "آن لائن میڈیا انٹیگریشناں تے دور دے میڈیا سرچ ذریعے چالو کردا اے۔",
   "communityFeatureLabel": "برادری تک رسائی",
-  "communityFeatureDescription": "برادری نال جڑیا کمانڈ سرچ پس منظر تے رسائی والیاں کارروائیاں چالو کردا اے۔"
+  "communityFeatureDescription": "برادری نال جڑیا کمانڈ سرچ پس منظر تے رسائی والیاں کارروائیاں چالو کردا اے۔",
+  "changed": "بدلیا",
+  "featureOff": "{label} بند",
+  "featureOn": "{label} چالو",
+  "featuresOnCount": "{total} وچوں {on} چالو"
 }

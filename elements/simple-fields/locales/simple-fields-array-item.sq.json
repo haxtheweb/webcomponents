@@ -2,7 +2,8 @@
   "reorderThisItem": "Rirendit këtë element",
   "up": "Lart",
   "down": "Poshtë",
-  "toggleExpand": "Hap/palos",
+  "showItemFields": "Shfaq të gjitha fushat për këtë element",
+  "hideItemFields": "Fshih fushat për këtë element",
   "copyThisItem": "Kopjo këtë element",
   "remove": "Hiq"
 }

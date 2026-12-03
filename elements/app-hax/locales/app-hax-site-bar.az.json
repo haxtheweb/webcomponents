@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Sayt skeletini endirmək mümkün olmadı.",
   "saveTemplateNotConfigured": "Şablonu saxlama son nöqtəsi konfiqurasiya edilməyib.",
   "savedToTemplates": "{siteName} şablonlarda saxlanıldı!",
-  "unableToSaveTemplate": "Saytı şablon kimi saxlamaq mümkün olmadı."
+  "unableToSaveTemplate": "Saytı şablon kimi saxlamaq mümkün olmadı.",
+  "siteStatus": "Saytın statusu",
+  "pageCheckFix": "Düzəldilməli {count}",
+  "pageCheckReview": "Nəzərdən keçirilməli {count}",
+  "pageCheckClear": "Səhifə yoxlaması qaydasındadır",
+  "unpublishedChanges": "{count} dərc olunmayıb",
+  "published": "Dərc olunub",
+  "pageCheckNotRun": "Səhifə yoxlaması işə salınmayıb",
+  "runPageCheck": "Səhifə yoxlamasını işə sal",
+  "archived": "Arxivləşdirilib",
+  "restore": "Bərpa et",
+  "siteRestored": "{siteName} bərpa olundu",
+  "siteRestoreFailed": "{siteName} bərpa oluna bilmədi",
+  "siteDownloadFailed": "{siteName} endirilə bilmədi"
 }

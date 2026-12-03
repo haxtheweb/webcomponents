@@ -43,5 +43,7 @@
   "appearanceNote": "Konfigurirajte temu, paletu, robnu marku i regije rasporeda za svoje mjesto.",
   "noAppearanceSettings": "Nema dostupnih postavki izgleda.",
   "themePreview": "Pretpregled teme",
-  "save": "Spremi"
+  "save": "Spremi",
+  "accentNone": "Nijedan",
+  "changed": "promijenjeno"
 }

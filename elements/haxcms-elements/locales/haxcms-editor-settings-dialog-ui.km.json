@@ -9,5 +9,6 @@
   "novice": "អ្នកចាប់ផ្ដើម",
   "expert": "អ្នកជំនាញ",
   "toolbarPreviewAlt": "ការមើលជាមុនរបារឧបករណ៍កែសម្រួលសម្រាប់ {audience}",
-  "savingEditorSettingsFailed": "ការរក្សាទុកការកំណត់កម្មវិធីកែសម្រួលបានបរាជ័យ៖ {error}"
+  "savingEditorSettingsFailed": "ការរក្សាទុកការកំណត់កម្មវិធីកែសម្រួលបានបរាជ័យ៖ {error}",
+  "changed": "បានផ្លាស់ប្តូរ"
 }

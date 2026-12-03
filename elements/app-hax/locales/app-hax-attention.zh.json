@@ -1,0 +1,16 @@
+{
+  "needsAttention": "需要你处理",
+  "needsAttentionLabel": "需要你处理：{summary}",
+  "pageCheck": "页面检查",
+  "notPublished": "尚未发布",
+  "sitesToFix": "{count} 个站点需要修复",
+  "siteToFix": "1 个站点需要修复",
+  "sitesToReview": "{count} 个需要审阅",
+  "sitesUnpublished": "{count} 个有未发布的更改",
+  "allClear": "你的所有站点都没有问题",
+  "nothingYet": "没有需要你处理的事项",
+  "pageCheckFix": "页面检查：{count} 个需要修复",
+  "pageCheckReview": "页面检查：{count} 个需要审阅",
+  "unpublishedChange": "1 项未发布的更改",
+  "unpublishedChanges": "{count} 项未发布的更改"
+}

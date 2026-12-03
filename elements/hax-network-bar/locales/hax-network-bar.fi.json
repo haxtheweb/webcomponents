@@ -23,6 +23,7 @@
   "x": "X",
   "demoLabel": "Tietoja tästä demosta",
   "demoTag": "Demo",
+  "demoOptions": "Esittelyasetukset",
   "demoNotice": "Täällä ei ole taustajärjestelmää, joten mitään muutoksiasi ei tallenneta.",
   "demoNoticeShort": "Mitään ei tallenneta.",
   "githubLink": "HAX GitHubissa",

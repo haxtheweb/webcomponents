@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Jeħtieġ l-attenzjoni tiegħek",
+  "needsAttentionLabel": "Jeħtieġ l-attenzjoni tiegħek: {summary}",
+  "pageCheck": "Kontroll tal-paġna",
+  "notPublished": "Għadu mhux ippubblikat",
+  "sitesToFix": "{count} siti x'jissewwew",
+  "siteToFix": "Sit 1 x'jissewwa",
+  "sitesToReview": "{count} x'jiġu riveduti",
+  "sitesUnpublished": "{count} b'bidliet mhux ippubblikati",
+  "allClear": "Is-siti kollha tiegħek huma f'posthom",
+  "nothingYet": "Xejn ma jeħtieġ l-attenzjoni tiegħek",
+  "pageCheckFix": "Kontroll tal-paġna: {count} x'jissewwew",
+  "pageCheckReview": "Kontroll tal-paġna: {count} x'jiġu riveduti",
+  "unpublishedChange": "Bidla 1 mhux ippubblikata",
+  "unpublishedChanges": "{count} bidliet mhux ippubblikati"
+}

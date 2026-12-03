@@ -7,5 +7,6 @@
   "nextSites": "Келесі сайттар",
   "viewNextSites": "Каруселдегі келесі сайттарды қарау",
   "noResults": "Нәтиже жоқ",
-  "noResultsCreateNewSite": "Нәтиже жоқ, жаңа сайт жасаңыз!"
+  "noResultsCreateNewSite": "Нәтиже жоқ, жаңа сайт жасаңыз!",
+  "noArchivedSites": "Мұрағатталған сайттар жоқ"
 }

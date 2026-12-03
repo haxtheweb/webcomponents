@@ -42,5 +42,6 @@
   "loadFailed": "Yüklenemedi",
   "reviewed": "Tanıtım gözden geçirildi",
   "awaitingReview": "Tanıtım gözden geçirilmeyi bekliyor",
-  "stale": "Tanıtım güncel olmayabilir"
+  "stale": "Tanıtım güncel olmayabilir",
+  "topics": "Konular"
 }

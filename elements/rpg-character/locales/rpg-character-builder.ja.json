@@ -148,15 +148,5 @@
   "hair6": "ティール",
   "hair7": "インディゴ",
   "hair8": "茶",
-  "hair9": "ブロンド",
-  "look": "外見",
-  "style": "スタイル",
-  "gear": "持ち物",
-  "extras": "おまけ",
-  "body": "体型",
-  "faceItem": "メガネ",
-  "accessory": "首まわり",
-  "previous": "前の{name}",
-  "next": "次の{name}",
-  "variant": "{current}/{total}"
+  "hair9": "ブロンド"
 }

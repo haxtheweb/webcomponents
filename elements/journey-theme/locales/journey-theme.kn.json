@@ -7,5 +7,7 @@
   "siteSections": "ಸೈಟ್ ವಿಭಾಗಗಳು",
   "pageOfTotal": "ಪುಟ {total} ರಲ್ಲಿ {current}",
   "siteGenerated": "ಸೈಟ್ ರಚಿಸಿದ್ದು: {date}",
-  "licenseGraphic": "{license} ಗ್ರಾಫಿಕ್"
+  "licenseGraphic": "{license} ಗ್ರಾಫಿಕ್",
+  "addBanner": "ಬ್ಯಾನರ್ ಸೇರಿಸಿ",
+  "addBannerHint": "ಡಬಲ್-ಕ್ಲಿಕ್ ಮಾಡಿ, ಅಥವಾ ಚಿತ್ರವನ್ನು ಇಲ್ಲಿ ಬಿಡಿ"
 }

@@ -7,5 +7,6 @@
   "nextSites": "Järgmised saidid",
   "viewNextSites": "Vaata karussellis järgmisi saite",
   "noResults": "Tulemusi pole",
-  "noResultsCreateNewSite": "Tulemusi pole, loo uus sait!"
+  "noResultsCreateNewSite": "Tulemusi pole, loo uus sait!",
+  "noArchivedSites": "Arhiveeritud saite pole"
 }

@@ -1,0 +1,17 @@
+{
+  "heading": "替换 URL",
+  "hint": "更改匹配的链接和媒体来源的开头部分",
+  "find": "URL 开头为",
+  "findHelp": "例如 https://media.example.edu/",
+  "replace": "替换为",
+  "replaceHelp": "留空则让 URL 以剩余部分开头",
+  "preview": "查找 URL",
+  "matches": "{pages} 个页面上有 {n} 个 URL 以 {find} 开头。",
+  "matchesOne": "1 个页面上有 1 个 URL 以 {find} 开头。",
+  "matchesOnePage": "1 个页面上有 {n} 个 URL 以 {find} 开头。",
+  "none": "没有站点可更改的、以 {find} 开头的 URL。",
+  "value": "旧 URL 和新 URL",
+  "save": "替换 URL",
+  "caption": "要替换的 URL",
+  "checkFirst": "新 URL 在保存前不会被检查；保存后请运行外部链接检查，确认它们有响应。"
+}

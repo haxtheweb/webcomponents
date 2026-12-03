@@ -1,4 +1,8 @@
 {
   "searchSiteContent": "חפש תוכן באתר",
-  "typeToSearch": "הקלד לחיפוש"
+  "typeToSearch": "הקלד לחיפוש",
+  "skipToContent": "דילוג לתוכן",
+  "siteMenu": "תפריט האתר",
+  "pageNavigation": "ניווט בדף",
+  "backToTop": "חזרה למעלה"
 }

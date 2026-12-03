@@ -7,5 +7,8 @@
   "toggleDarkMode": "အမှောင်မုဒ် ဖွင့်/ပိတ်ရန်",
   "pageNavigation": "စာမျက်နှာလမ်းညွှန်",
   "menu": "မီနူး",
-  "close": "ပိတ်ရန်"
+  "close": "ပိတ်ရန်",
+  "footerNavigation": "အောက်ခြေ လမ်းညွှန်",
+  "primaryNavigation": "အဓိက လမ်းညွှန်",
+  "returnToTop": "ထိပ်သို့ ပြန်သွားပါ"
 }

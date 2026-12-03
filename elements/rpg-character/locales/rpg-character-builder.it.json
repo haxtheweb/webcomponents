@@ -148,15 +148,5 @@
   "hair6": "Verde acqua",
   "hair7": "Indaco",
   "hair8": "Castano",
-  "hair9": "Biondo",
-  "look": "Aspetto",
-  "style": "Stile",
-  "gear": "Equipaggiamento",
-  "extras": "Extra",
-  "body": "Corpo",
-  "faceItem": "Occhiali",
-  "accessory": "Accessorio da collo",
-  "previous": "{name} precedente",
-  "next": "{name} successivo",
-  "variant": "{current} di {total}"
+  "hair9": "Biondo"
 }

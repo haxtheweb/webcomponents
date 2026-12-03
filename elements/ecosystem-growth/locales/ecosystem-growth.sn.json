@@ -22,6 +22,7 @@
   "didWhat": "Macommit: {commits}. Nyaya dzakavhurwa: {opened}. Nyaya dzakavharwa: {closed}.",
   "peopleCount": "Vanhu {n} · {active} vanoshanda mu{date}",
   "profile": "{name} paGitHub",
+  "story": "Nyaya nehukama hwa{name}",
   "agentsText": "Macommit akanyorwa nevamiriri veAI, vachishanda mumarepository eHAX nevanhu vanovashandisa, kubvira {date}. Pano vanoverengerwa pamwe chete, kwete sevanhu.",
   "noPeople": "Hapana data revabatsiri mune ino sosi.",
   "play": "Tamba",

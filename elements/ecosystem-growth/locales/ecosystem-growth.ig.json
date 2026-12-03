@@ -22,6 +22,7 @@
   "didWhat": "Commit: {commits}. Okwu e mepere: {opened}. Okwu e mechiri: {closed}.",
   "peopleCount": "Mmadụ {n} · {active} na-arụ ọrụ na {date}",
   "profile": "{name} na GitHub",
+  "story": "Akụkọ na njikọ nke {name}",
   "agentsText": "Commit ndị ọrụ AI dere, na-arụ ọrụ n'ebe nchekwa HAX ya na ndị na-eji ha, kemgbe {date}. A na-agụkọ ha ọnụ ebe a, ọ bụghị dị ka mmadụ.",
   "noPeople": "Enweghị data ndị nyere aka n'isi iyi a.",
   "play": "Kpọọ",

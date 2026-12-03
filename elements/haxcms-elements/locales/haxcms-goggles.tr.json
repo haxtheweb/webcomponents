@@ -7,7 +7,7 @@
   "lensFlagSay": "İşaretleme merceği. Bildirmek veya dilekte bulunmak istediğiniz parçayı seçin.",
   "lensesOffSay": "Mercekler kapalı. Sistem her zamanki gibi çalışır; kenarlar gözlüğün hâlâ takılı olduğunu gösterir.",
   "followingSay": "{name} takip ediliyor: yaptığı her şeyin çevresi çizildi. Başka kimlerin yaptığını görmek için herhangi bir parçaya tıklayın.",
-  "putOnSay": "Future Traveler'ın gördüğünü görüyorsunuz. Nasıl yapıldığını görmek için herhangi bir şeyin üzerine gelin.",
+  "putOnSay": "Future Traveler'ın gördüğünü görüyorsunuz. {lens}",
   "takeOffSay": "Gözlük çıkarıldı.",
   "holdingSay": "{tag} üzerinde sabit duruluyor. Bırakmak için Escape'e basın.",
   "seeItAlone": "Tek başına gör",

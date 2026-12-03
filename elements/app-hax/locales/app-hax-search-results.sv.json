@@ -7,5 +7,6 @@
   "nextSites": "Nästa webbplatser",
   "viewNextSites": "Visa nästa webbplatser i karusellen",
   "noResults": "Inga resultat",
-  "noResultsCreateNewSite": "Inga resultat, skapa en ny webbplats!"
+  "noResultsCreateNewSite": "Inga resultat, skapa en ny webbplats!",
+  "noArchivedSites": "Inga arkiverade webbplatser"
 }

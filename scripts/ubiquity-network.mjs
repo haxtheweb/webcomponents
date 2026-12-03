@@ -312,6 +312,30 @@ function cmdPreflight() {
     }
   });
   if (!which("uv")) errors.push("haxcms-mcp: uv is not on PATH");
+  // ubiquity-push.sh's github_release marks these repos' tags as the Latest
+  // GitHub Release, which the backends' update check reads
+  const releases = NETWORK.repos.filter((e) => e.githubRelease);
+  if (releases.length) {
+    const names = releases.map((e) => e.repo).join(", ");
+    if (!which("gh")) {
+      errors.push(
+        `gh is not on PATH: the GitHub Releases for ${names} need it`,
+      );
+    } else {
+      try {
+        execFileSync("gh", ["auth", "status"], {
+          stdio: "ignore",
+          env: Object.assign({}, process.env, {
+            PATH: process.env.UBIQUITY_REAL_PATH || process.env.PATH,
+          }),
+        });
+      } catch (e) {
+        errors.push(
+          `gh auth status failed: run gh auth login, the GitHub Releases for ${names} need it`,
+        );
+      }
+    }
+  }
   if (NETWORK.repos.some((e) => e.publish)) {
     try {
       execFileSync("npm", ["whoami"], { stdio: "ignore" });

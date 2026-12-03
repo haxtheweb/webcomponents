@@ -43,5 +43,7 @@
   "appearanceNote": "Saytınız üçün mövzunu, palitranı, brendinqi və maket bölgələrini konfiqurasiya edin.",
   "noAppearanceSettings": "Heç bir görünüş parametri mövcud deyil.",
   "themePreview": "Mövzu önizləməsi",
-  "save": "Saxla"
+  "save": "Saxla",
+  "accentNone": "Heç biri",
+  "changed": "dəyişib"
 }
