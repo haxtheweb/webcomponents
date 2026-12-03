@@ -1,5 +1,8 @@
 {
   "lensXray": "X-ray",
+  "lensVoice": "Voice",
+  "voiceOnSay": "Voice on. Say Future and a command, or press one in the bar.",
+  "voiceOffSay": "Voice off.",
   "lensMakers": "Makers",
   "lensFlag": "Flag",
   "lensXraySay": "X-ray lens. Point at anything to see how it is made.",

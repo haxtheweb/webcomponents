@@ -42,6 +42,13 @@ import {
   tracePixelFace,
 } from "./lib/future-traveler-ar-pixel.js";
 import { sceneFor } from "./lib/future-traveler-ar-scenes.js";
+import {
+  GAZE_TARGETS,
+  createSmoother,
+  fitGaze,
+  gazeFeatures,
+  mapGaze,
+} from "./lib/future-traveler-ar-gaze.js";
 
 /** where HAX keeps the Future Traveler era you are on, and how it says it changed */
 const ERA_KEY = "hax-future-traveler-era";
@@ -84,6 +91,11 @@ const WORK_H = 120;
 // how long each calibration pose is watched, and how long to settle first
 const CAL_SETTLE = 900;
 const CAL_WATCH = 1600;
+// how long each gaze calibration dot waits for the eyes to land, then is watched
+const GAZE_SETTLE = 700;
+const GAZE_WATCH = 1100;
+/** where the eyes are on the screen, for the goggles (detail: { x, y } in px, or { on: false }) */
+export const GAZE_EVENT = "hax-goggles-gaze";
 
 const readEra = () => {
   try {
@@ -170,6 +182,13 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
       _calibrated: { state: true },
       _art: { state: true },
       _ownRims: { state: true },
+      /** also follow where you look on the screen, after a short calibration, and tell the page (hax-goggles-gaze) */
+      gaze: { type: Boolean, reflect: true },
+      /** watch the eyes only: no hat or goggles detection, goggles mode is left to the page */
+      gazeOnly: { type: Boolean, reflect: true, attribute: "gaze-only" },
+      _gazeStep: { state: true },
+      _gazeAt: { state: true },
+      _gazeReady: { state: true },
     };
   }
 
@@ -196,6 +215,13 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
     this._calibrated = false;
     this._art = null;
     this._ownRims = false;
+    this.gaze = false;
+    this.gazeOnly = false;
+    this._gazeStep = null;
+    this._gazeAt = null;
+    this._gazeReady = false;
+    this._gazeFit = null;
+    this._gazeSmooth = createSmoother();
     this._state = { traveler: false, goggles: false, art: false };
     this._latches = {
       hat: createLatch({ on: 0.45, off: 0.22 }),
@@ -247,6 +273,17 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
       calDone: "Got it. Glasses on turns goggles mode on.",
       calNeeded: "Show it your glasses first: press Teach it my glasses.",
       stopped: "Goggles off. The camera is off.",
+      gazeAbout:
+        "Uses your camera to follow where you look, so the goggles can pick what you are looking at. Frames stay in this browser.",
+      gazeStart: "Follow my eyes",
+      gazeStop: "Turn the camera off",
+      gazeCalibrate: "Calibrate my eyes",
+      gazeLook: "Look at the dot and keep your head still.",
+      gazeDot: "Dot {n} of {total}",
+      gazeCancel: "Stop calibrating",
+      gazeReady:
+        "Your eyes are calibrated. The goggles follow them when you say Follow my gaze.",
+      gazeNotReady: "That calibration did not take. Try again in better light.",
     };
     this.registerLocalization({
       context: this,
@@ -426,6 +463,9 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
     this.phase = "watching";
     this._status =
       this.detect === "glasses" ? this.t.watchingGlasses : this.t.watching;
+    if (this.gaze && !this._gazeFit) {
+      this.calibrateGaze();
+    }
     this._lastTime = -1;
     this._toneTick = 0;
     this._frame = globalThis.requestAnimationFrame(this._loop);
@@ -457,6 +497,12 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
     const why = reason === "failed" || reason === "removed" ? reason : "user";
     this._release();
     this._cal = null;
+    this._gazeStep = null;
+    this._gazeAt = null;
+    this._gazeSmooth.reset();
+    globalThis.dispatchEvent(
+      new CustomEvent(GAZE_EVENT, { detail: { on: false } }),
+    );
     const was = this.active;
     this.active = false;
     this.phase = "idle";
@@ -537,6 +583,13 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
       if (!this._cal && !this._state.goggles && !this._state.traveler) {
         this._status = this.t.noFace;
       }
+      return;
+    }
+    if (this.gaze) {
+      this._gazeFrame(lms, now);
+    }
+    if (this.gazeOnly) {
+      this._draw(lms, video);
       return;
     }
     this._workCtx.drawImage(video, 0, 0, WORK_W, WORK_H);
@@ -687,6 +740,68 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
     }
   }
 
+  /**
+   * Teach it where you look: a dot moves around the screen, you look at
+   * each one, and a map from your eyes to the screen is fit from what the
+   * camera saw. Held for this visit only.
+   */
+  calibrateGaze() {
+    if (!this.active) {
+      return;
+    }
+    this._gazeFit = null;
+    this._gazeReady = false;
+    this._gazeSmooth.reset();
+    this._gazeSamples = [];
+    this._gazeFrom = null;
+    this._gazeStep = 0;
+    this._status = this.t.gazeLook;
+  }
+
+  _cancelGaze() {
+    this._gazeStep = null;
+    this._status = this._gazeReady ? this.t.gazeReady : "";
+  }
+
+  /** one frame for the eyes: collect while calibrating, else tell the page where they look */
+  _gazeFrame(lms, now) {
+    const f = gazeFeatures(lms);
+    if (this._gazeStep !== null) {
+      if (this._gazeFrom === null) {
+        this._gazeFrom = now;
+      }
+      const since = now - this._gazeFrom;
+      const target = GAZE_TARGETS[this._gazeStep];
+      if (f && since > GAZE_SETTLE && since <= GAZE_SETTLE + GAZE_WATCH) {
+        this._gazeSamples.push({ f: f, x: target.x, y: target.y });
+      } else if (since > GAZE_SETTLE + GAZE_WATCH) {
+        this._gazeFrom = now;
+        if (this._gazeStep < GAZE_TARGETS.length - 1) {
+          this._gazeStep = this._gazeStep + 1;
+        } else {
+          this._gazeStep = null;
+          this._gazeFit = fitGaze(this._gazeSamples);
+          this._gazeSamples = [];
+          this._gazeReady = !!this._gazeFit;
+          this._status = this._gazeReady
+            ? this.t.gazeReady
+            : this.t.gazeNotReady;
+        }
+      }
+      return;
+    }
+    const p = this._gazeSmooth.feed(mapGaze(this._gazeFit, f));
+    if (!p) {
+      return;
+    }
+    const x = Math.round(p.x * globalThis.innerWidth);
+    const y = Math.round(p.y * globalThis.innerHeight);
+    this._gazeAt = { x: x, y: y };
+    globalThis.dispatchEvent(
+      new CustomEvent(GAZE_EVENT, { detail: { x: x, y: y } }),
+    );
+  }
+
   /** take on a new state; tell the page when traveler or goggles change */
   _apply(next) {
     const before = this._state;
@@ -711,7 +826,9 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
         detail: { traveler: next.traveler, goggles: next.goggles },
       }),
     );
-    if (told && next.goggles !== before.goggles) {
+    if (this.gazeOnly) {
+      // the page that asked for the eyes keeps goggles mode
+    } else if (told && next.goggles !== before.goggles) {
       this._showGoggles(next.goggles);
     } else if (!told) {
       this._ownRims = false;
@@ -918,10 +1035,67 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
     );
   }
 
+  _gazeButton() {
+    return html`<button
+      type="button"
+      class="hax-ui-btn"
+      @click="${this.calibrateGaze}"
+      ?disabled="${this._gazeStep !== null}"
+    >
+      <simple-icon-lite icon="image:remove-red-eye"></simple-icon-lite>
+      <span>${this.t.gazeCalibrate}</span>
+    </button>`;
+  }
+
+  /** the calibration dots, then a ring where the eyes are */
+  _renderGaze() {
+    if (!this.gaze || !this.active) {
+      return nothing;
+    }
+    if (this._gazeStep !== null) {
+      const t = GAZE_TARGETS[this._gazeStep];
+      return html`<div
+        class="gaze-cal"
+        role="dialog"
+        aria-labelledby="gaze-say"
+      >
+        <span
+          class="gaze-target"
+          aria-hidden="true"
+          style="left:${t.x * 100}%;top:${t.y * 100}%"
+        ></span>
+        <div class="gaze-say">
+          <p id="gaze-say">${this.t.gazeLook}</p>
+          <p>
+            ${this.t.gazeDot
+              .replace("{n}", this._gazeStep + 1)
+              .replace("{total}", GAZE_TARGETS.length)}
+          </p>
+          <button
+            type="button"
+            class="hax-ui-btn ghost"
+            @click="${this._cancelGaze}"
+          >
+            <simple-icon-lite icon="icons:close"></simple-icon-lite>
+            <span>${this.t.gazeCancel}</span>
+          </button>
+        </div>
+      </div>`;
+    }
+    return this._gazeAt
+      ? html`<span
+          class="gaze-ring"
+          aria-hidden="true"
+          style="left:${this._gazeAt.x}px;top:${this._gazeAt.y}px"
+        ></span>`
+      : nothing;
+  }
+
   render() {
     const art = this._art;
     return html`
       ${this._ownRims ? html`<div class="rims" aria-hidden="true"></div>` : nothing}
+      ${this._renderGaze()}
       <section class="card" aria-labelledby="title">
         <header>
           <span class="badge ft-host" ?data-lit="${this.traveler}"
@@ -952,118 +1126,146 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
           <canvas class="chrome" aria-hidden="true"></canvas>
         </div>
         ${
-          this.active
-            ? html`
-                <div class="controls">
-                  <simple-fields-field
-                    class="hax-ui-simple-field compact"
-                    type="select"
-                    label="${this.t.detect}"
-                    .value="${this.detect}"
-                    .itemsList="${[
-                      { value: "auto", text: this.t.detectAuto },
-                      { value: "gear", text: this.t.detectGear },
-                      { value: "goggles", text: this.t.detectGoggles },
-                      { value: "glasses", text: this.t.detectGlasses },
-                    ]}"
-                    @value-changed="${this._detectChanged}"
-                  ></simple-fields-field>
-                  <simple-fields-field
-                    class="hax-ui-simple-field compact"
-                    type="select"
-                    label="${this.t.era}"
-                    .value="${this.era}"
-                    .itemsList="${HAX_TRAVELER_ERAS.map((e) => ({
-                      value: e.id,
-                      text: e.label,
-                    }))}"
-                    @value-changed="${this._eraChanged}"
-                  ></simple-fields-field>
-                  <simple-fields-field
-                    class="hax-ui-simple-field compact"
-                    type="select"
-                    label="${this.t.look}"
-                    .value="${this.look}"
-                    .itemsList="${[
-                      { value: "traveler", text: this.t.lookTraveler },
-                      { value: "pixel", text: this.t.lookPixel },
-                    ]}"
-                    @value-changed="${this._lookChanged}"
-                  ></simple-fields-field>
-                  <simple-fields-field
-                    class="hax-ui-simple-field compact"
-                    type="select"
-                    label="${this.t.scene}"
-                    .value="${this.scene}"
-                    .itemsList="${[
-                      { value: "off", text: this.t.sceneOff },
-                      { value: "era", text: this.t.sceneEra },
-                    ]}"
-                    @value-changed="${this._sceneChanged}"
-                  ></simple-fields-field>
-                </div>
-                <div class="actions">
-                  ${
-                    this.detect === "auto" || this.detect === "glasses"
-                      ? html`<button
-                          type="button"
-                          class="hax-ui-btn"
-                          @click="${this.calibrate}"
-                          ?disabled="${!!this._cal}"
-                        >
-                          <simple-icon-lite
-                            icon="image:remove-red-eye"
-                          ></simple-icon-lite>
-                          <span>${this.t.calibrate}</span>
-                        </button>`
-                      : nothing
-                  }
-                  <button
-                    type="button"
-                    class="hax-ui-btn ghost"
-                    aria-pressed="${this.showTracking ? "true" : "false"}"
-                    @click="${() => (this.showTracking = !this.showTracking)}"
-                  >
-                    <simple-icon-lite icon="image:grid-on"></simple-icon-lite>
-                    <span>${this.t.showTracking}</span>
-                  </button>
-                  <button
-                    type="button"
-                    class="hax-ui-btn primary"
-                    @click="${() => this.stop()}"
-                  >
-                    <simple-icon-lite icon="hax:goggles"></simple-icon-lite>
-                    <span>${this.t.stop}</span>
-                  </button>
-                </div>
-              `
-            : html`
-                <p class="about">${this.t.startAbout}</p>
-                <div class="actions">
-                  ${
-                    this.inline
-                      ? nothing
-                      : html`<button
-                          type="button"
-                          class="hax-ui-btn ghost"
-                          @click="${this.close}"
-                        >
-                          <simple-icon-lite
-                            icon="icons:close"
-                          ></simple-icon-lite>
-                          <span>${this.t.close}</span>
-                        </button>`
-                  }
-                  <button
-                    type="button"
-                    class="hax-ui-btn primary"
-                    @click="${this.start}"
-                  >
-                    <simple-icon-lite icon="hax:goggles"></simple-icon-lite>
-                    <span>${this.t.start}</span>
-                  </button>
-                </div>
-              `
+          this.active && this.gazeOnly
+            ? html`<div class="actions">
+                ${this._gazeButton()}
+                <button
+                  type="button"
+                  class="hax-ui-btn ghost"
+                  aria-pressed="${this.showTracking ? "true" : "false"}"
+                  @click="${() => (this.showTracking = !this.showTracking)}"
+                >
+                  <simple-icon-lite icon="image:grid-on"></simple-icon-lite>
+                  <span>${this.t.showTracking}</span>
+                </button>
+                <button
+                  type="button"
+                  class="hax-ui-btn primary"
+                  @click="${() => this.stop()}"
+                >
+                  <simple-icon-lite icon="av:videocam-off"></simple-icon-lite>
+                  <span>${this.t.gazeStop}</span>
+                </button>
+              </div>`
+            : this.active
+              ? html`
+                  <div class="controls">
+                    <simple-fields-field
+                      class="hax-ui-simple-field compact"
+                      type="select"
+                      label="${this.t.detect}"
+                      .value="${this.detect}"
+                      .itemsList="${[
+                        { value: "auto", text: this.t.detectAuto },
+                        { value: "gear", text: this.t.detectGear },
+                        { value: "goggles", text: this.t.detectGoggles },
+                        { value: "glasses", text: this.t.detectGlasses },
+                      ]}"
+                      @value-changed="${this._detectChanged}"
+                    ></simple-fields-field>
+                    <simple-fields-field
+                      class="hax-ui-simple-field compact"
+                      type="select"
+                      label="${this.t.era}"
+                      .value="${this.era}"
+                      .itemsList="${HAX_TRAVELER_ERAS.map((e) => ({
+                        value: e.id,
+                        text: e.label,
+                      }))}"
+                      @value-changed="${this._eraChanged}"
+                    ></simple-fields-field>
+                    <simple-fields-field
+                      class="hax-ui-simple-field compact"
+                      type="select"
+                      label="${this.t.look}"
+                      .value="${this.look}"
+                      .itemsList="${[
+                        { value: "traveler", text: this.t.lookTraveler },
+                        { value: "pixel", text: this.t.lookPixel },
+                      ]}"
+                      @value-changed="${this._lookChanged}"
+                    ></simple-fields-field>
+                    <simple-fields-field
+                      class="hax-ui-simple-field compact"
+                      type="select"
+                      label="${this.t.scene}"
+                      .value="${this.scene}"
+                      .itemsList="${[
+                        { value: "off", text: this.t.sceneOff },
+                        { value: "era", text: this.t.sceneEra },
+                      ]}"
+                      @value-changed="${this._sceneChanged}"
+                    ></simple-fields-field>
+                  </div>
+                  <div class="actions">
+                    ${this.gaze ? this._gazeButton() : nothing}
+                    ${
+                      this.detect === "auto" || this.detect === "glasses"
+                        ? html`<button
+                            type="button"
+                            class="hax-ui-btn"
+                            @click="${this.calibrate}"
+                            ?disabled="${!!this._cal}"
+                          >
+                            <simple-icon-lite
+                              icon="image:remove-red-eye"
+                            ></simple-icon-lite>
+                            <span>${this.t.calibrate}</span>
+                          </button>`
+                        : nothing
+                    }
+                    <button
+                      type="button"
+                      class="hax-ui-btn ghost"
+                      aria-pressed="${this.showTracking ? "true" : "false"}"
+                      @click="${() => (this.showTracking = !this.showTracking)}"
+                    >
+                      <simple-icon-lite icon="image:grid-on"></simple-icon-lite>
+                      <span>${this.t.showTracking}</span>
+                    </button>
+                    <button
+                      type="button"
+                      class="hax-ui-btn primary"
+                      @click="${() => this.stop()}"
+                    >
+                      <simple-icon-lite icon="hax:goggles"></simple-icon-lite>
+                      <span>${this.t.stop}</span>
+                    </button>
+                  </div>
+                `
+              : html`
+                  <p class="about">
+                    ${this.gazeOnly ? this.t.gazeAbout : this.t.startAbout}
+                  </p>
+                  <div class="actions">
+                    ${
+                      this.inline
+                        ? nothing
+                        : html`<button
+                            type="button"
+                            class="hax-ui-btn ghost"
+                            @click="${this.close}"
+                          >
+                            <simple-icon-lite
+                              icon="icons:close"
+                            ></simple-icon-lite>
+                            <span>${this.t.close}</span>
+                          </button>`
+                    }
+                    <button
+                      type="button"
+                      class="hax-ui-btn primary"
+                      @click="${this.start}"
+                    >
+                      <simple-icon-lite
+                        icon="${this.gazeOnly ? "image:remove-red-eye" : "hax:goggles"}"
+                      ></simple-icon-lite>
+                      <span
+                        >${this.gazeOnly ? this.t.gazeStart : this.t.start}</span
+                      >
+                    </button>
+                  </div>
+                `
         }
         <p class="status" role="status" aria-live="polite">${this._status}</p>
       </section>
@@ -1213,6 +1415,51 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
           display: none;
         }
         /* goggles mode with no one else showing it: rims around the page */
+        .gaze-cal {
+          position: fixed;
+          inset: 0;
+          z-index: 1;
+          background: rgba(0, 30, 68, 0.88);
+        }
+        .gaze-target {
+          position: fixed;
+          width: var(--ddd-spacing-6);
+          height: var(--ddd-spacing-6);
+          margin: calc(-1 * var(--ddd-spacing-3)) 0 0
+            calc(-1 * var(--ddd-spacing-3));
+          border-radius: 50%;
+          background: var(--ddd-theme-default-keystoneYellow);
+          box-shadow: 0 0 0 var(--ddd-spacing-2) rgba(255, 209, 0, 0.35);
+        }
+        .gaze-say {
+          position: fixed;
+          left: 50%;
+          top: 30%;
+          transform: translateX(-50%);
+          max-width: min(420px, calc(100vw - 32px));
+          text-align: center;
+          color: var(--ddd-theme-default-white);
+          font-size: var(--ddd-font-size-4xs);
+        }
+        .gaze-ring {
+          position: fixed;
+          width: var(--ddd-spacing-10);
+          height: var(--ddd-spacing-10);
+          margin: calc(-1 * var(--ddd-spacing-5)) 0 0
+            calc(-1 * var(--ddd-spacing-5));
+          border-radius: 50%;
+          border: var(--ddd-border-size-sm) dashed
+            var(--ddd-theme-default-keystoneYellow);
+          box-shadow: 0 0 0 1px var(--ddd-theme-default-nittanyNavy);
+          pointer-events: none;
+        }
+        @media (prefers-reduced-motion: no-preference) {
+          .gaze-ring {
+            transition:
+              left 80ms linear,
+              top 80ms linear;
+          }
+        }
         .rims {
           position: fixed;
           inset: var(--ddd-spacing-0);

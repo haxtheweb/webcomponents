@@ -125,6 +125,22 @@
       "default": "\"idle\"",
       "description": "",
       "hax": null
+    },
+    {
+      "name": "gaze",
+      "property": "gaze",
+      "type": "boolean",
+      "default": "false",
+      "description": "also follow where you look on the screen, after a short calibration, and tell the page (hax-goggles-gaze)",
+      "hax": null
+    },
+    {
+      "name": "gaze-only",
+      "property": "gazeOnly",
+      "type": "boolean",
+      "default": "false",
+      "description": "watch the eyes only: no hat or goggles detection, goggles mode is left to the page",
+      "hax": null
     }
   ],
   "slots": [],
@@ -134,7 +150,7 @@
     "future-traveler-ar-stopped"
   ],
   "hax": {},
-  "surfaceHash": "a8afc2a9df1c",
+  "surfaceHash": "3722776ed6dd",
   "walkthroughs": [],
   "videos": [],
   "motion": {

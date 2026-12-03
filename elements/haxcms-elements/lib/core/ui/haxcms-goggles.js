@@ -224,6 +224,8 @@ export const GogglesState = Object.assign(
   {
     on: false,
     lensOn: true,
+    // the voice and gaze layer (haxcms-goggles-voice), off until asked for
+    voice: false,
   },
   remembered(),
   {
@@ -278,6 +280,10 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
       lens: { type: String, reflect: true },
       phase: { type: String, reflect: true },
       pinned: { type: Boolean, reflect: true },
+      /** the voice and gaze layer is on (GogglesState.voice) */
+      voice: { type: Boolean, reflect: true },
+      /** the eyes move the lens (hax-goggles-gaze), until a command locks it */
+      followGaze: { type: Boolean, attribute: false },
       _box: { state: true },
       _target: { state: true },
       _pins: { state: true },
@@ -303,6 +309,8 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
     this.lens = "code";
     this.phase = "";
     this.pinned = false;
+    this.voice = false;
+    this.followGaze = false;
     this._box = null;
     this._target = null;
     this._pins = [];
@@ -327,6 +335,10 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
     this.t = {
       ...this.t,
       lensXray: "X-ray",
+      lensVoice: "Voice",
+      voiceOnSay:
+        "Voice on. Say Future and a command, or press one in the bar.",
+      voiceOffSay: "Voice off.",
       lensMakers: "Makers",
       lensFlag: "Flag",
       lensXraySay: "X-ray lens. Point at anything to see how it is made.",
@@ -543,6 +555,7 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
     this._reflow = this._reflow.bind(this);
     this._sync = this._sync.bind(this);
     this._caught = this._caught.bind(this);
+    this._gaze = this._gaze.bind(this);
     this._errors = [];
     this._docs = {};
   }
@@ -574,6 +587,8 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
     w[method]("keydown", this._keys, true);
     w[method]("scroll", this._reflow, { capture: true, passive: true });
     w[method]("resize", this._reflow);
+    // where the eyes are, from future-traveler-ar's gaze
+    w[method]("hax-goggles-gaze", this._gaze);
     // errors while the goggles are on ride along in a report
     w[method]("error", this._caught);
     w[method]("unhandledrejection", this._caught);
@@ -594,6 +609,19 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
     this.person = s.person;
     this.lensOn = s.lensOn;
     this.lens = s.lens;
+    const voice = !!s.voice;
+    if (voice !== this.voice) {
+      this.voice = voice;
+      if (voice) {
+        // loaded the first time it is asked for, so it costs nothing until then
+        import("./haxcms-goggles-voice.js");
+      } else {
+        this.followGaze = false;
+      }
+      if (s.on && was) {
+        this._status = voice ? this.t.voiceOnSay : this.t.voiceOffSay;
+      }
+    }
     if (s.on && !was) {
       this._putOn();
     } else if (!s.on && was) {
@@ -1141,6 +1169,90 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
     });
     return out;
   }
+  /* ---------- for voice and gaze (haxcms-goggles-voice) ---------- */
+  /** the element the lens points at now, or null */
+  get pointedAt() {
+    if (!this._target) {
+      return null;
+    }
+    return this.lens === "code" ? this._target.node : this._target.comp;
+  }
+  /** hold still on el: scroll it into view and move the readout to it */
+  holdOn(el) {
+    this._go(el);
+  }
+  /** stop holding still: the pointer (or the eyes) move the lens again */
+  letGo() {
+    this.pinned = false;
+  }
+  /** the nearest element el sits inside, or null */
+  parentOf(el) {
+    return el ? this._above(el)[0] || null : null;
+  }
+  /** the first element inside el, or null */
+  childOf(el) {
+    return el ? this._below(el)[0] || null : null;
+  }
+  /** the element `step` places from el among its parent's elements (wrapping), or null */
+  siblingOf(el, step) {
+    const parent = this.parentOf(el);
+    const kin = parent ? this._below(parent) : [];
+    const at = kin.indexOf(el);
+    if (at === -1 || kin.length < 2) {
+      return null;
+    }
+    return kin[(((at + step) % kin.length) + kin.length) % kin.length];
+  }
+  /** the element's README on GitHub, or "" */
+  readmeOf(el) {
+    return el ? this._readmeUrl(el.localName) : "";
+  }
+  /** start a report on el (the flag lens's form) */
+  flag(el) {
+    if (!el) {
+      return;
+    }
+    const r = el.getBoundingClientRect();
+    this._choose({ node: el, comp: el }, { x: r.left + 12, y: r.bottom });
+  }
+  /**
+   * Point the lens at what is at x, y (viewport pixels), the way the
+   * pointer does, unless it is holding still. Returns whether it moved.
+   */
+  lookAt(x, y) {
+    if (!this.looking || this.pinned || this.lens === "translate") {
+      return false;
+    }
+    let hit = globalThis.document.elementFromPoint(x, y);
+    while (hit && hit.shadowRoot) {
+      const inner = hit.shadowRoot.elementFromPoint(x, y);
+      if (!inner || inner === hit) {
+        break;
+      }
+      hit = inner;
+    }
+    const path = [];
+    for (let n = hit; n; n = n.assignedSlot || n.parentNode || n.host) {
+      if (n === this) {
+        // the goggles' own chrome is not something to look at
+        return false;
+      }
+      path.push(n);
+    }
+    const found = path.length ? this._pick({ composedPath: () => path }) : null;
+    if (!found) {
+      return false;
+    }
+    this._look(found, { x: x, y: y });
+    return true;
+  }
+  _gaze(e) {
+    const d = e.detail || {};
+    if (this.followGaze && typeof d.x === "number") {
+      this.lookAt(d.x, d.y);
+    }
+  }
+
   /** hold still on another element: scroll it into view and move the readout to it */
   _go(el) {
     if (!el || !el.isConnected) {
@@ -3605,6 +3717,15 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
         <button
           type="button"
           class="lens"
+          aria-pressed="${this.voice ? "true" : "false"}"
+          @click="${() => GogglesState.set({ voice: !this.voice })}"
+        >
+          <simple-icon-lite icon="av:mic"></simple-icon-lite
+          ><span>${this.t.lensVoice}</span>
+        </button>
+        <button
+          type="button"
+          class="lens"
           @click="${() => GogglesState.set({ lensOn: !this.lensOn })}"
         >
           ${lensIcon(!this.lensOn)}<span
@@ -3660,6 +3781,14 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
                       aria-hidden="true"
                       style="left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px"
                     ></div>`
+                  : nothing
+              }
+              ${
+                // under the readout card and the pod, so neither is covered
+                this.voice && !this.phase
+                  ? html`<haxcms-goggles-voice
+                      .goggles="${this}"
+                    ></haxcms-goggles-voice>`
                   : nothing
               }
               ${this._renderMarks()} ${this._renderPins()} ${this._renderCard()}
