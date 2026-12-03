@@ -3,6 +3,8 @@ import { emulateMedia } from "@web/test-runner-commands";
 import { HAX_TRAVELER_ERAS } from "@haxtheweb/hax-network-bar/lib/hax-future-traveler.js";
 import {
   HAX_GOGGLES_ERA_FEEL,
+  HAX_GOGGLES_ERA_SOUND_ABOUT,
+  HAX_GOGGLES_SOUND_KINDS,
   applyEraFeel,
   eraHasVoice,
   playEraSound,
@@ -84,6 +86,25 @@ describe("haxcms-goggles eras: each time period's tint and sounds", () => {
     HAX_TRAVELER_ERAS.filter((e) => e.id !== "now").forEach((e) => {
       ["click", "success", "error", "coin"].forEach((s) => {
         expect(playEraSound(e.id, s), `${e.id} ${s}`).to.be.above(0);
+      });
+    });
+  });
+
+  it("plays the goggles going on and coming off in every era, today too", () => {
+    expect(soundKind("goggles-on")).to.equal("on");
+    expect(soundKind("goggles-off")).to.equal("off");
+    HAX_TRAVELER_ERAS.forEach((e) => {
+      expect(playEraSound(e.id, "goggles-on"), `${e.id} on`).to.be.above(0);
+      expect(playEraSound(e.id, "goggles-off"), `${e.id} off`).to.be.above(0);
+    });
+  });
+
+  it("says what every sound in every era is meant to be", () => {
+    HAX_TRAVELER_ERAS.forEach((e) => {
+      HAX_GOGGLES_SOUND_KINDS.forEach((k) => {
+        expect(HAX_GOGGLES_ERA_SOUND_ABOUT[e.id][k], `${e.id} ${k}`).to.be.a(
+          "string",
+        );
       });
     });
   });

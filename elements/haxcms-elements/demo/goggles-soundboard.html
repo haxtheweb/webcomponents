@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Future Traveler soundboard: every era's goggles sounds</title>
+    <style>
+      /* a 2000s web-cartoon soundboard: starburst, glossy buttons, chunky type */
+      :root {
+        color-scheme: dark;
+        --sb-ink: #fffbe6;
+        --sb-sky: #0b1d4a;
+        --sb-sky-2: #1b3f8f;
+        --sb-sun: #ffe14d;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--sb-ink);
+        font-family: "Trebuchet MS", Verdana, Tahoma, sans-serif;
+        background:
+          repeating-conic-gradient(
+            from 0deg at 50% -10%,
+            rgb(255 255 255 / 0.05) 0deg 8deg,
+            transparent 8deg 16deg
+          ),
+          radial-gradient(circle at 50% -10%, var(--sb-sky-2), var(--sb-sky) 70%);
+        background-attachment: fixed;
+      }
+      header.top {
+        text-align: center;
+        padding: 24px 16px 8px;
+      }
+      h1 {
+        margin: 0;
+        font-family: "Arial Black", "Trebuchet MS", Impact, sans-serif;
+        font-size: clamp(28px, 6vw, 56px);
+        letter-spacing: 0.02em;
+        color: var(--sb-sun);
+        text-shadow:
+          3px 3px 0 #111,
+          -1px -1px 0 #111,
+          1px -1px 0 #111,
+          -1px 1px 0 #111;
+        transform: rotate(-2deg);
+      }
+      header.top p {
+        max-width: 60ch;
+        margin: 12px auto 0;
+        line-height: 1.5;
+      }
+      .bar {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 12px;
+        background: rgb(11 29 74 / 0.95);
+        border-bottom: 3px solid #111;
+      }
+      .pills {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        max-width: 100%;
+        padding: 2px;
+      }
+      button.pill {
+        --future-traveler-size: 20px;
+        display: inline-flex;
+        flex: none;
+        gap: 6px;
+        align-items: center;
+        padding: 4px 10px;
+        border: 2px solid #111;
+        border-radius: 999px;
+        font: inherit;
+        font-size: 13px;
+        color: #111;
+        background: #fffbe6;
+        cursor: pointer;
+      }
+      button.pill[aria-pressed="true"] {
+        color: #111;
+        background: var(--sb-sun);
+        box-shadow: inset 0 0 0 2px #111;
+      }
+      button.pill:focus-visible {
+        outline: 3px solid var(--sb-sun);
+        outline-offset: 2px;
+      }
+      main {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+        padding: 20px;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+      /* each era wears its goggles colors (haxcms-goggles-eras.js) */
+      .era {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px;
+        border: 4px solid #111;
+        border-radius: 22px;
+        background:
+          linear-gradient(rgb(255 255 255 / 0.14), transparent 45%),
+          var(--band);
+        box-shadow:
+          inset 0 0 0 3px var(--lens),
+          6px 6px 0 #111;
+      }
+      .era header {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .pic {
+        flex: 0 0 auto;
+        width: 96px;
+        height: 96px;
+        padding: 6px;
+        border-radius: 50%;
+        border: 3px solid #111;
+        background: radial-gradient(circle, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.55));
+        transform-origin: 50% 90%;
+      }
+      .pic {
+        --future-traveler-size: 80px;
+        display: grid;
+        place-items: center;
+      }
+      .era h2 {
+        margin: 0;
+        font-family: "Arial Black", "Trebuchet MS", sans-serif;
+        font-size: 20px;
+        line-height: 1.15;
+        color: var(--ink-on-band);
+        text-shadow: 2px 2px 0 #111;
+      }
+      .era .id {
+        font-size: 13px;
+        opacity: 0.9;
+        color: var(--ink-on-band);
+      }
+      .swatches {
+        display: flex;
+        gap: 4px;
+        margin-top: 6px;
+      }
+      .swatches span {
+        width: 18px;
+        height: 18px;
+        border: 2px solid #111;
+        border-radius: 50%;
+      }
+      .pads {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .pad {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      /* the glossy Flash button */
+      button.play {
+        position: relative;
+        width: 100%;
+        min-height: 56px;
+        padding: 8px 10px;
+        border: 3px solid #111;
+        border-radius: 16px;
+        font: inherit;
+        font-weight: bold;
+        font-size: 16px;
+        color: var(--ink);
+        /* the gloss is a rim of light, so ink sits on the era's own button
+           color and keeps the contrast the eras module tests */
+        background: var(--button);
+        box-shadow:
+          inset 0 3px 0 rgb(255 255 255 / 0.45),
+          inset 0 -3px 0 rgb(0 0 0 / 0.25),
+          0 4px 0 #111;
+        cursor: pointer;
+        text-align: left;
+      }
+      button.play:hover {
+        filter: brightness(1.12);
+      }
+      button.play:active,
+      button.play[data-playing] {
+        transform: translateY(3px);
+        box-shadow:
+          inset 0 3px 0 rgb(255 255 255 / 0.45),
+          0 1px 0 #111;
+        outline: 3px solid var(--lens);
+        outline-offset: 2px;
+      }
+      button.play:focus-visible {
+        outline: 3px solid var(--sb-sun);
+        outline-offset: 3px;
+      }
+      button.play .kind {
+        display: block;
+      }
+      button.play .about {
+        display: block;
+        margin-top: 2px;
+        font-size: 12px;
+        font-weight: normal;
+        line-height: 1.3;
+      }
+      button.flag,
+      button.small {
+        align-self: flex-start;
+        padding: 3px 8px;
+        border: 2px solid #111;
+        border-radius: 999px;
+        font: inherit;
+        font-size: 12px;
+        color: #111;
+        background: #fffbe6;
+        cursor: pointer;
+      }
+      button.flag[aria-pressed="true"] {
+        color: #fffbe6;
+        background: #b3261e;
+      }
+      button.flag:focus-visible,
+      button.small:focus-visible {
+        outline: 3px solid var(--sb-sun);
+        outline-offset: 2px;
+      }
+      .recorded {
+        margin: 0;
+        font-size: 13px;
+        color: var(--ink-on-band);
+      }
+      .notes {
+        max-width: 1400px;
+        margin: 0 auto 40px;
+        padding: 0 20px;
+      }
+      .notes pre {
+        white-space: pre-wrap;
+        padding: 12px;
+        border: 3px solid #111;
+        border-radius: 12px;
+        background: #fffbe6;
+        color: #111;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .pic[data-bounce] {
+          animation: bounce 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+        }
+        @keyframes bounce {
+          30% {
+            transform: scale(1.15, 0.85) rotate(-4deg);
+          }
+          60% {
+            transform: scale(0.92, 1.1) rotate(3deg);
+          }
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <h1>Future Traveler soundboard!</h1>
+      <p>
+        Every time period the goggles can travel to, and every sound it plays
+        while you work there. Press a pad to hear it. Flag the ones that need
+        work, then copy your notes at the bottom.
+      </p>
+    </header>
+    <div class="bar" id="bar"></div>
+    <main id="board"></main>
+    <section class="notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">Needs work</h2>
+      <div id="notes"></div>
+    </section>
+    <script type="module">
+      import { html, render } from "lit";
+      import {
+        HAX_TRAVELER_ERAS,
+        HaxFutureTravelerStyles,
+        futureTraveler,
+      } from "@haxtheweb/hax-network-bar/lib/hax-future-traveler.js";
+      import {
+        HAX_GOGGLES_ERA_FEEL,
+        HAX_GOGGLES_ERA_SOUND_ABOUT,
+        HAX_GOGGLES_SOUND_KINDS,
+        playEraSound,
+      } from "../lib/core/ui/haxcms-goggles-eras.js";
+
+      globalThis.document.adoptedStyleSheets = [
+        ...globalThis.document.adoptedStyleSheets,
+        HaxFutureTravelerStyles.styleSheet,
+      ];
+
+      // what each pad is called, and the HAX sound name that plays it
+      const PADS = {
+        click: { label: "Button push", sound: "click" },
+        success: { label: "Save", sound: "success" },
+        error: { label: "Cancel / error", sound: "error" },
+        coin: { label: "Coin", sound: "coin" },
+        on: { label: "Goggles on", sound: "goggles-on" },
+        off: { label: "Goggles off", sound: "goggles-off" },
+      };
+      // today plays HAX's recordings for the everyday sounds
+      const RECORDED = {
+        click: "click.mp3",
+        success: "success.mp3",
+        error: "hit.mp3",
+        coin: "coin.mp3",
+      };
+      const soundsAt = new URL(
+        "../../app-hax/lib/assets/sounds/",
+        import.meta.url,
+      ).href;
+      const flagged = new Set();
+      let only = "";
+
+      const lit = (el, attr, ms) => {
+        el.setAttribute(attr, "");
+        setTimeout(() => el.removeAttribute(attr), ms);
+      };
+
+      function play(era, kind, card) {
+        let ms = 0;
+        if (era === "now" && RECORDED[kind]) {
+          const a = new Audio(soundsAt + RECORDED[kind]);
+          a.volume = 0.3;
+          a.play().catch(() => {});
+          ms = 400;
+        } else {
+          ms = playEraSound(era, PADS[kind].sound);
+        }
+        const pad = card.querySelector(`[data-kind="${kind}"]`);
+        const pic = card.querySelector(".pic");
+        if (pad) lit(pad, "data-playing", Math.max(ms, 200));
+        if (pic) {
+          pic.removeAttribute("data-bounce");
+          void pic.offsetWidth;
+          lit(pic, "data-bounce", 450);
+        }
+        return ms;
+      }
+
+      async function playAll(era, card) {
+        for (const kind of HAX_GOGGLES_SOUND_KINDS) {
+          const ms = play(era, kind, card);
+          await new Promise((r) => setTimeout(r, Math.max(ms, 400) + 250));
+        }
+      }
+
+      function toggleFlag(era, kind) {
+        const key = `${era}:${kind}`;
+        flagged.has(key) ? flagged.delete(key) : flagged.add(key);
+        draw();
+      }
+
+      function notesText() {
+        return [...flagged]
+          .map((key) => {
+            const [era, kind] = key.split(":");
+            const label = HAX_TRAVELER_ERAS.find((e) => e.id === era).label;
+            return `- ${label} / ${PADS[kind].label} (${HAX_GOGGLES_ERA_SOUND_ABOUT[era][kind]}): `;
+          })
+          .join("\n");
+      }
+
+      function eraCard(e) {
+        const feel = HAX_GOGGLES_ERA_FEEL[e.id];
+        const about = HAX_GOGGLES_ERA_SOUND_ABOUT[e.id];
+        return html`<section
+          class="era"
+          aria-labelledby="era-${e.id}"
+          style="--band:${feel.band};--lens:${feel.lens};--button:${feel.button};--ink:${feel.ink};--ink-on-band:#fffbe6"
+        >
+          <header>
+            <span class="pic ft-host">${futureTraveler(e.id)}</span>
+            <div>
+              <h2 id="era-${e.id}">${e.label}</h2>
+              <span class="id">${e.id}</span>
+              <div class="swatches" aria-hidden="true">
+                <span style="background:${feel.band}" title="band"></span>
+                <span style="background:${feel.lens}" title="lens"></span>
+                <span style="background:${feel.button}" title="button"></span>
+                <span style="background:${feel.ink}" title="ink"></span>
+              </div>
+            </div>
+          </header>
+          <ul class="pads">
+            ${HAX_GOGGLES_SOUND_KINDS.map(
+              (kind) =>
+                html`<li class="pad">
+                  <button
+                    type="button"
+                    class="play"
+                    data-kind="${kind}"
+                    @click="${(ev) =>
+                      play(e.id, kind, ev.target.closest(".era"))}"
+                  >
+                    <span class="kind">${PADS[kind].label}</span>
+                    <span class="about">${about[kind]}</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="flag"
+                    aria-pressed="${flagged.has(`${e.id}:${kind}`)}"
+                    aria-label="Needs work: ${e.label}, ${PADS[kind].label}"
+                    @click="${() => toggleFlag(e.id, kind)}"
+                  >
+                    Needs work
+                  </button>
+                </li>`,
+            )}
+          </ul>
+          <button
+            type="button"
+            class="small"
+            @click="${(ev) => playAll(e.id, ev.target.closest(".era"))}"
+          >
+            Play all six
+          </button>
+          ${e.id === "now"
+            ? html`<p class="recorded">
+                Today's push, save, cancel and coin are HAX's recordings. Its
+                goggles on and off are made like every other era's.
+              </p>`
+            : ""}
+        </section>`;
+      }
+
+      function draw() {
+        render(
+          html`<div class="pills" role="group" aria-label="Show an era">
+              ${[{ id: "", label: "All of them" }, ...HAX_TRAVELER_ERAS].map(
+                (e) =>
+                  html`<button
+                    type="button"
+                    class="pill ft-host"
+                    aria-pressed="${only === e.id}"
+                    @click="${() => {
+                      only = e.id;
+                      draw();
+                    }}"
+                  >
+                    ${e.id ? futureTraveler(e.id) : ""}<span>${e.label}</span>
+                  </button>`,
+              )}
+            </div>
+            <span>${flagged.size} flagged</span>`,
+          globalThis.document.getElementById("bar"),
+        );
+        render(
+          HAX_TRAVELER_ERAS.filter((e) => !only || e.id === only).map(eraCard),
+          globalThis.document.getElementById("board"),
+        );
+        render(
+          flagged.size
+            ? html`<pre>${notesText()}</pre>
+                <button
+                  type="button"
+                  class="small"
+                  @click="${() =>
+                    globalThis.navigator.clipboard.writeText(notesText())}"
+                >
+                  Copy notes
+                </button>`
+            : html`<p>Nothing flagged yet.</p>`,
+          globalThis.document.getElementById("notes"),
+        );
+      }
+      draw();
+    </script>
+  </body>
+</html>

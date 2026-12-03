@@ -15,7 +15,12 @@ import {
   futureTraveler,
   HAX_TRAVELER_ERAS,
 } from "@haxtheweb/hax-network-bar/lib/hax-future-traveler.js";
-import { applyEraFeel, eraFeel, speakFor } from "./haxcms-goggles-eras.js";
+import {
+  applyEraFeel,
+  eraFeel,
+  playEraSound,
+  speakFor,
+} from "./haxcms-goggles-eras.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/rpg-character/rpg-character.js";
@@ -718,6 +723,12 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
     speakFor(this._era);
     this.requestUpdate();
   }
+  /** the goggles going on or off, in the era's voice, when sounds are on */
+  _chime(sound) {
+    if (store.soundStatus) {
+      playEraSound(this._era, sound);
+    }
+  }
   /** another era picked while they are on: from the pod or the mark */
   _eraMoved(e) {
     const era = (e.detail && e.detail.era) || this._storedEra();
@@ -816,6 +827,7 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
     }
     // the era he was left in tints the goggles and voices the system
     this._setEra(still ? this._storedEra() : this._era);
+    this._chime("goggles-on");
     this.on = true;
     this._watch(true);
     this.phase = still ? "" : "puton";
@@ -851,6 +863,7 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
       this._markAway(true);
     }
     this._watch(false);
+    this._chime("goggles-off");
     // sounds go back to today's as soon as they come off
     speakFor("now");
     this.pinned = false;
