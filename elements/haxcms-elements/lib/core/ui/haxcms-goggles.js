@@ -679,6 +679,10 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
         this._tx = null;
         this._txMarks = [];
       }
+      // a form belongs to its lens: another lens closes it
+      if (this.lens !== "flag" || !this.lensOn) {
+        this._closeIssue();
+      }
       this._holdLang(this.lens === "translate");
       if (this.lens === "translate" && this.lensOn) {
         this._txBegin();
@@ -942,10 +946,7 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
     if (this._cam) {
       this._cam.style.setProperty("inset-inline-start", "auto");
       this._cam.style.setProperty("inset-inline-end", "var(--ddd-spacing-4)");
-      this._cam.style.setProperty(
-        "inset-block-end",
-        "calc(" + 84 + "px + var(--ddd-spacing-2))",
-      );
+      this._cam.style.setProperty("inset-block-end", "var(--ddd-spacing-4)");
     }
   }
   /** taking them off plays the put-on in reverse, then the overlay removes itself */
@@ -2750,8 +2751,8 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
         ? "right:" + Math.max(vw - p.x + 18, 16) + "px;"
         : "left:" + Math.max(p.x + 18, 16) + "px;";
     // above or below the pointer, whichever has more room between the top
-    // bar (and the voice strip under it) and the lens pod
-    const pod = 84;
+    // bars (the lens pod and the voice strip sit up there) and the bottom
+    const pod = 16;
     const top = Math.max(76, this.voice ? this.voiceTop : 0);
     const above = p.y - 18 - top;
     const below = vh - p.y - 18 - pod;
@@ -3814,11 +3815,6 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
         role="toolbar"
         aria-label="${this.t.gogglesLenses}"
       >
-        <simple-icon-lite
-          class="pod-mark"
-          icon="hax:goggles"
-          aria-hidden="true"
-        ></simple-icon-lite>
         ${LENSES.map(
           (l) =>
             html`<button
@@ -4154,7 +4150,7 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
           position: absolute;
           top: max(76px, var(--haxcms-goggles-voice-top, 0px));
           right: var(--ddd-spacing-4, 16px);
-          bottom: 92px;
+          bottom: var(--ddd-spacing-4, 16px);
           width: min(380px, calc(100vw - 32px));
           box-sizing: border-box;
           overflow-y: auto;
@@ -4399,12 +4395,46 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
         .card:focus {
           outline: none;
         }
+        /* the forms open under the top bars (the pod, the voice strip),
+           compact, with their buttons always in view */
         .issue {
+          --haxcms-goggles-form-top: max(
+            76px,
+            calc(var(--haxcms-goggles-voice-top, 0px) + 8px)
+          );
           left: 50%;
-          top: 50%;
-          transform: translate(-50%, -50%);
-          width: min(560px, calc(100vw - 32px));
-          max-height: calc(100dvh - 150px);
+          top: var(--haxcms-goggles-form-top);
+          transform: translateX(-50%);
+          width: min(520px, calc(100vw - 32px));
+          max-height: calc(100dvh - var(--haxcms-goggles-form-top) - 16px);
+          padding: var(--ddd-spacing-3, 12px);
+        }
+        .issue h2 {
+          font-size: var(--ddd-font-size-xs, 20px);
+        }
+        .issue button,
+        .issue .actions a {
+          min-height: 32px;
+          padding: 0 var(--ddd-spacing-2, 8px);
+          font-size: var(--hax-ui-admin-font-size-xs, 12px);
+        }
+        .issue > .actions {
+          position: sticky;
+          bottom: calc(-1 * var(--ddd-spacing-3, 12px));
+          z-index: 1;
+          margin: var(--ddd-spacing-3, 12px)
+            calc(-1 * var(--ddd-spacing-3, 12px)) 0;
+          padding: var(--ddd-spacing-2, 8px) var(--ddd-spacing-3, 12px);
+          background: var(--hax-ui-surface);
+          border-top: 1px solid var(--hax-ui-line-strong);
+        }
+        .issue .evidence {
+          gap: var(--ddd-spacing-2, 8px);
+          margin-top: var(--ddd-spacing-2, 8px);
+          font-size: var(--hax-ui-admin-font-size-xs, 12px);
+        }
+        .issue .shot img {
+          max-height: 140px;
         }
         h2,
         h3,
@@ -4589,7 +4619,7 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
         }
         /* the issue's fields are HAX UI simple-fields (HaxUiAdminSimpleFields) */
         .issue simple-fields-field {
-          margin-top: var(--ddd-spacing-3, 12px);
+          margin-top: var(--ddd-spacing-2, 8px);
         }
         .issue simple-fields-field.notes {
           padding-top: var(--ddd-spacing-2, 8px);
@@ -4749,25 +4779,25 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
         }
 
         /* the bridge of the goggles: where the lenses are picked */
+        /* at the very top of the window, one slim row */
         .pod {
           position: absolute;
           left: 50%;
-          bottom: 0;
+          top: 0;
           transform: translateX(-50%);
           display: flex;
           align-items: center;
           gap: var(--ddd-spacing-1, 4px);
           max-width: calc(100vw - 16px);
           box-sizing: border-box;
-          padding: var(--ddd-spacing-2, 8px) var(--ddd-spacing-3, 12px)
-            var(--ddd-spacing-3, 12px);
+          padding: var(--ddd-spacing-1, 4px) var(--ddd-spacing-2, 8px);
           pointer-events: auto;
           background: var(--haxcms-goggles-band);
           border: var(--ddd-border-size-sm, 2px) solid
             var(--haxcms-goggles-lens);
-          border-bottom: 0;
-          border-radius: var(--ddd-radius-lg, 20px) var(--ddd-radius-lg, 20px) 0
-            0;
+          border-top: 0;
+          border-radius: 0 0 var(--ddd-radius-md, 12px)
+            var(--ddd-radius-md, 12px);
           animation: pod-in 380ms 200ms var(--hax-ui-easing, ease-out) both;
         }
         :host(:not([lens-on])) .pod {
@@ -4776,15 +4806,6 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
             var(--haxcms-goggles-band) 60%,
             var(--ddd-theme-default-white, #fff)
           );
-        }
-        .pod-mark {
-          --simple-icon-width: var(--ddd-icon-xs, 32px);
-          --simple-icon-height: var(--ddd-icon-xs, 32px);
-          --simple-icon-color: var(--haxcms-goggles-lens);
-          margin-right: var(--ddd-spacing-1, 4px);
-        }
-        :host(:not([lens-on])) .pod-mark {
-          --simple-icon-color: var(--ddd-theme-default-limestoneGray, #a2aaad);
         }
         .lens-icon .lit {
           fill: var(--haxcms-goggles-lens);
@@ -4800,7 +4821,7 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
         .caption {
           position: absolute;
           left: 50%;
-          bottom: 84px;
+          bottom: var(--ddd-spacing-4, 16px);
           transform: translateX(-50%);
           width: max-content;
           max-width: calc(100vw - 48px);
@@ -4824,11 +4845,10 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
           );
         }
         .pod .lens {
-          min-width: var(--ddd-control-height-md, 48px);
-          min-height: var(--ddd-control-height-md, 48px);
-          flex-direction: column;
-          gap: 0;
-          padding: var(--ddd-spacing-1, 4px) var(--ddd-spacing-2, 8px);
+          min-height: 32px;
+          flex-direction: row;
+          gap: var(--ddd-spacing-1, 4px);
+          padding: 0 var(--ddd-spacing-2, 8px);
           background: var(--haxcms-goggles-button);
           color: var(--haxcms-goggles-button-ink);
           border: 1px solid var(--haxcms-goggles-button-ink);
@@ -4856,7 +4876,7 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
         }
         @keyframes pod-in {
           from {
-            transform: translate(-50%, 100%);
+            transform: translate(-50%, -100%);
           }
           to {
             transform: translate(-50%, 0);
@@ -5158,7 +5178,7 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
           .card {
             left: 12px;
             right: 12px;
-            bottom: 84px;
+            bottom: 12px;
             width: auto;
             max-height: 52dvh;
           }
@@ -5166,13 +5186,13 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
             top: auto;
             left: 12px;
             right: 12px;
-            bottom: 84px;
+            bottom: 12px;
             width: auto;
             max-height: 50dvh;
           }
           .issue {
             top: max(68px, var(--haxcms-goggles-voice-top, 0px));
-            bottom: 84px;
+            bottom: 12px;
             left: 12px;
             right: 12px;
             width: auto;
@@ -5184,7 +5204,6 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
             padding: var(--ddd-spacing-1, 4px) var(--ddd-spacing-2, 8px)
               var(--ddd-spacing-2, 8px);
           }
-          .pod-mark,
           .pod-split {
             display: none;
           }
@@ -5198,17 +5217,17 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
         }
         /* five lenses and the switches fit a phone: the switches keep their
            icon and their name for screen readers */
-        @media (max-width: 420px) {
+        @media (max-width: 480px) {
           .pod {
             gap: 2px;
             padding-inline: var(--ddd-spacing-1, 4px);
           }
           .pod .lens {
-            min-width: 40px;
-            padding: var(--ddd-spacing-1, 4px) 2px;
-            font-size: 10px;
+            min-width: 32px;
+            padding: 0 4px;
+            font-size: 11px;
           }
-          .pod .lens:not([aria-pressed]) > span:not(.count) {
+          .pod .lens:not([aria-pressed="true"]) > span:not(.count) {
             position: absolute;
             width: 1px;
             height: 1px;

@@ -56,7 +56,13 @@ const WAKE_PREFIX =
 export const GOGGLES_VOICE_COMMANDS = [
   {
     id: "hello",
-    say: [WAKE_LEADS.map((w) => "(" + w + ")").join(" ") + " " + WAKE_WORD],
+    say: [
+      WAKE_LEADS.map((w) => "(" + w + ")").join(" ") + " " + WAKE_WORD,
+      "hey",
+      "hello (future)",
+      "hi (future)",
+      "hey there",
+    ],
     bare: true,
     icon: "av:mic",
   },
@@ -215,13 +221,37 @@ export const GOGGLES_VOICE_COMMANDS = [
     lens: true,
   },
   {
+    id: "travel",
+    say: [
+      "time travel",
+      "travel (in) time",
+      "travel time",
+      "change (the) era",
+      "next era",
+      "new era",
+      "change (the) time period",
+      "change (the) traveler",
+      "next traveler",
+    ],
+    icon: "icons:history",
+    lens: true,
+  },
+  {
     id: "release",
     say: ["let go", "release", "unlock", "deselect"],
     icon: "icons:close",
   },
   {
     id: "help",
-    say: ["help", "what can i say", "commands", "show (me) (the) commands"],
+    say: [
+      "help",
+      "what can i do (here)",
+      "what can i say",
+      "what do i say",
+      "what can you do",
+      "commands",
+      "show (me) (the) commands",
+    ],
     icon: "icons:help-outline",
   },
   {
@@ -325,7 +355,33 @@ const words = (text) =>
     .trim();
 
 /** the kinds of piece people name, and the tags that are that kind */
+const MAIN = ["main", "[role=main]", "#contentcontainer", "article"];
+const BANNER = ["header", "[role=banner]"];
+const FOOTER = ["footer", "[role=contentinfo]"];
+const NAV = ["nav", "[role=navigation]", "site-menu"];
+const ASIDE = ["aside", "[role=complementary]"];
+/** a tag, or a [role] / #id selector */
+const isA = (el, t) =>
+  t.startsWith("[") || t.startsWith("#") ? el.matches(t) : el.localName === t;
 const KINDS = {
+  // the parts of the page first: "body" and "content" are the content
+  // area, the easy place to drill down from
+  body: MAIN,
+  content: MAIN,
+  "content area": MAIN,
+  page: MAIN,
+  main: MAIN,
+  "main content": MAIN,
+  header: BANNER,
+  banner: BANNER,
+  footer: FOOTER,
+  navigation: NAV,
+  nav: NAV,
+  sidebar: ASIDE,
+  aside: ASIDE,
+  article: ["article"],
+  section: ["section"],
+  breadcrumb: ["site-breadcrumb"],
   video: ["video-player", "video", "iframe"],
   image: ["media-image", "img", "image", "simple-img", "figure"],
   picture: ["media-image", "img", "image", "simple-img", "figure"],
@@ -379,14 +435,21 @@ export function findOnPage(said, root, skip) {
   // the kind of piece, or its tag said out loud
   const single = want.replace(/s$/, "");
   const tags = KINDS[want] || KINDS[single] || [];
+  const kindOf = (el) => tags.findIndex((t) => isA(el, t));
   const byKind = all.filter(
     (el) =>
       visible(el) &&
-      (tags.includes(el.localName) ||
+      (kindOf(el) !== -1 ||
         words(el.localName) === want ||
         words(el.localName) === single),
   );
   if (byKind.length) {
+    // the kind listed first wins: "main" over an "article" inside it
+    const ranks = byKind.map(kindOf).filter((i) => i !== -1);
+    if (ranks.length) {
+      const best = Math.min(...ranks);
+      return byKind.filter((el) => kindOf(el) === best);
+    }
     return byKind;
   }
   // words on the page: the smallest piece that holds them all
@@ -489,6 +552,7 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
       lensesOn: "Lenses on",
       lensesOff: "Lenses off",
       gogglesOff: "Take off goggles",
+      travel: "Time travel",
       pointFirst: 'Click a piece first, or say "find" and its words.',
       foundOne: "Found {what}.",
       foundSome: "Found {what}: {n} of {total}. Say it again for the next.",
@@ -520,6 +584,7 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
       lensesOnSay: "Lenses on.",
       lensesOffSay: "Lenses off. The page works as usual.",
       gogglesOffSay: "Taking off the goggles.",
+      travelSay: "Time traveling.",
     };
     this.registerLocalization({
       context: this,
@@ -619,6 +684,13 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
    * slide down from it.
    */
   _anchorTop() {
+    // never under the goggles' pod, which sits at the very top
+    const g = this.goggles;
+    const pod = g && g.shadowRoot ? g.shadowRoot.querySelector(".pod") : null;
+    const below = pod ? Math.round(pod.getBoundingClientRect().bottom) + 6 : 8;
+    return Math.max(below, this._wantedTop());
+  }
+  _wantedTop() {
     const ui = globalThis.document.querySelector("haxcms-site-editor-ui");
     const search =
       ui && ui.shadowRoot
@@ -722,6 +794,12 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
       case "lensesOff":
         this._state({ lensOn: false });
         this._answer(this.t.lensesOffSay);
+        break;
+      case "travel":
+        if (g) {
+          g._nextEra();
+          this._answer(this.t.travelSay, true);
+        }
         break;
       case "gogglesOff":
         this._answer(this.t.gogglesOffSay, true);
@@ -1404,12 +1482,13 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
           display: inline-flex;
           align-items: center;
           gap: var(--ddd-spacing-1, 4px);
-          min-height: 32px;
+          min-height: 28px;
           padding: 0 var(--ddd-spacing-2, 8px);
           border-radius: var(--ddd-radius-rounded, 999px);
-          border: 1px solid var(--ddd-theme-default-white, #fff);
-          background: var(--ddd-theme-default-coalyGray, #262626);
-          color: var(--ddd-theme-default-white, #fff);
+          /* the era's button colors, like the pod's */
+          border: 1px solid var(--haxcms-goggles-button-ink, #fff);
+          background: var(--haxcms-goggles-button, #262626);
+          color: var(--haxcms-goggles-button-ink, #fff);
           font-family: var(--ddd-font-navigation);
           font-size: var(--hax-ui-admin-font-size-xs, 12px);
           white-space: nowrap;
@@ -1425,17 +1504,22 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
         }
         .chip:hover,
         .cmd:hover {
-          background: var(--ddd-theme-default-black, #000);
+          background: color-mix(
+            in srgb,
+            var(--haxcms-goggles-button, #262626) 70%,
+            var(--ddd-theme-default-black, #000)
+          );
         }
         .chip:focus-visible,
         .cmd:focus-visible {
           outline: 2px solid var(--haxcms-goggles-lens);
           outline-offset: 2px;
         }
-        .mic[aria-pressed="true"] {
-          background: var(--ddd-theme-default-white, #fff);
-          color: var(--ddd-theme-default-black, #000);
-          border-color: var(--ddd-theme-default-black, #000);
+        .mic[aria-pressed="true"],
+        .cmd[aria-pressed="true"] {
+          background: var(--haxcms-goggles-button-ink, #fff);
+          color: var(--haxcms-goggles-button, #000);
+          border-color: var(--haxcms-goggles-button, #000);
           font-weight: var(--ddd-font-weight-bold, 700);
           box-shadow: 0 0 0 2px var(--haxcms-goggles-lens);
         }
@@ -1516,10 +1600,6 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
           font-family: var(--ddd-font-mono, monospace);
           font-size: var(--hax-ui-admin-font-size-xs, 12px);
         }
-        .cmd[aria-pressed="true"] {
-          background: var(--ddd-theme-default-white, #fff);
-          color: var(--ddd-theme-default-black, #000);
-        }
         .findrow {
           display: flex;
           align-items: flex-end;
@@ -1536,12 +1616,17 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
         .cmds {
           display: flex;
           flex-wrap: wrap;
-          gap: var(--ddd-spacing-1, 4px);
+          gap: 4px;
+        }
+        .cmds .cmd {
+          min-height: 26px;
+          padding: 0 6px;
+          font-size: 11px;
         }
         .chip simple-icon-lite,
         .cmd simple-icon-lite {
-          --simple-icon-width: 16px;
-          --simple-icon-height: 16px;
+          --simple-icon-width: 14px;
+          --simple-icon-height: 14px;
           --simple-icon-color: currentColor;
         }
         @media (max-width: 600px) {

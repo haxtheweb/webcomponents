@@ -4,7 +4,6 @@ import { GogglesState } from "../lib/core/ui/haxcms-goggles.js";
 import {
   GOGGLES_VOICE_COMMANDS,
   HaxcmsGogglesVoice,
-  WAKE_WORD,
   findOnPage,
   stripWake,
   wakePhrase,
@@ -144,6 +143,17 @@ describe("haxcms-goggles-voice (point, then speak)", () => {
     // what is said, and the command it runs
     const said = {
       "ok future": "hello",
+      hey: "hello",
+      hello: "hello",
+      "what can i do": "help",
+      "what can i do here": "help",
+      "select body": "find",
+      "select the header": "find",
+      "time travel": "travel",
+      "travel time": "travel",
+      "change the era": "travel",
+      "change traveler": "travel",
+      "next era": "travel",
       "hey future": "hello",
       future: "hello",
       "up a level": "up",
@@ -207,6 +217,32 @@ describe("haxcms-goggles-voice (point, then speak)", () => {
       page.querySelector("p"),
     ]);
     expect(findOnPage("banana", page)).to.deep.equal([]);
+    // the parts of the page, as someone who knows its structure names them
+    const doc = await fixture(html`
+      <div>
+        <header>Site name</header>
+        <nav>Menu</nav>
+        <main><article>Lesson</article></main>
+        <aside>More</aside>
+        <footer>Credits</footer>
+      </div>
+    `);
+    const main = doc.querySelector("main");
+    ["body", "the body", "content", "content area", "main", "page"].forEach(
+      (w) => expect(findOnPage(w, doc), w).to.deep.equal([main]),
+    );
+    expect(findOnPage("header", doc)).to.deep.equal([
+      doc.querySelector("header"),
+    ]);
+    expect(findOnPage("footer", doc)).to.deep.equal([
+      doc.querySelector("footer"),
+    ]);
+    expect(findOnPage("navigation", doc)).to.deep.equal([
+      doc.querySelector("nav"),
+    ]);
+    expect(findOnPage("sidebar", doc)).to.deep.equal([
+      doc.querySelector("aside"),
+    ]);
     expect(findOnPage("", page)).to.deep.equal([]);
     expect(
       findOnPage(
@@ -363,7 +399,11 @@ describe("haxcms-goggles-voice (point, then speak)", () => {
     expect(hal.auto).to.equal(true);
     const phrases = Object.keys(hal.commands);
     expect(phrases.length).to.be.greaterThan(20);
-    phrases.forEach((p) => expect(p, p).to.contain(WAKE_WORD));
+    // every phrase is one of the goggles' own
+    const own = GOGGLES_VOICE_COMMANDS.flatMap((c) =>
+      c.say.map((say) => wakePhrase(say, c.bare)),
+    );
+    expect(phrases).to.deep.equal(own);
     expect(phrases).to.not.include("future *search");
     // stopping gives hal-9000 back as it was
     v.stopListening();
@@ -452,8 +492,10 @@ describe("haxcms-goggles-voice (point, then speak)", () => {
     expect(arButton().getAttribute("aria-pressed")).to.equal("true");
     expect(cam().viewOnly).to.equal(true);
     expect(cam().detect).to.equal("face");
-    // above the pod, not under it
-    expect(cam().style.getPropertyValue("inset-block-end")).to.contain("84px");
+    // bottom right, clear of the pod at the top
+    expect(cam().getBoundingClientRect().left).to.be.above(
+      globalThis.innerWidth / 2,
+    );
     // what it sees never takes the goggles off
     cam()._apply({ traveler: false, goggles: false, art: false });
     expect(GogglesState.on).to.equal(true);
@@ -490,6 +532,18 @@ describe("haxcms-goggles-voice (point, then speak)", () => {
     expect(GogglesState.lens).to.equal("flag");
     v.run("lensXray");
     expect(GogglesState.lens).to.equal("code");
+    // time travel: the next era
+    let era = null;
+    const told = (e) => (era = e.detail.era);
+    globalThis.addEventListener("hax-future-traveler-era-changed", told);
+    v.run("travel");
+    globalThis.removeEventListener("hax-future-traveler-era-changed", told);
+    expect(era).to.be.a("string");
+    try {
+      globalThis.localStorage.removeItem("hax-future-traveler-era");
+    } catch {
+      // storage can be off
+    }
     // "What is my learning": found, held, shown in X-ray
     v.run("whatIs", "", "my learning");
     expect(g.pointedAt).to.equal(mine);

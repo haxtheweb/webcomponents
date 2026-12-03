@@ -40,6 +40,7 @@
   "lensesOn": "Lenses on",
   "lensesOff": "Lenses off",
   "gogglesOff": "Take off goggles",
+  "travel": "Time travel",
   "pointFirst": "Click a piece first, or say \"find\" and its words.",
   "foundOne": "Found {what}.",
   "foundSome": "Found {what}: {n} of {total}. Say it again for the next.",
@@ -69,5 +70,6 @@
   "flagOn": "Flag lens. Point at what is wrong.",
   "lensesOnSay": "Lenses on.",
   "lensesOffSay": "Lenses off. The page works as usual.",
-  "gogglesOffSay": "Taking off the goggles."
+  "gogglesOffSay": "Taking off the goggles.",
+  "travelSay": "Time traveling."
 }
