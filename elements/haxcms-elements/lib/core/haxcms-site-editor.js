@@ -22,7 +22,18 @@ import {
 import {
   configureHAXCMSSiteApiRegistry,
   waitForHAXCMSSiteApiRegistryReady,
+  haxcmsSiteApiRegistryLastError,
 } from "./utils/haxcms-site-api-registry.js";
+import {
+  startPageDraft,
+  stopPageDraft,
+  flushPageDraft,
+  markPageDraftSaved,
+  readPageDraft,
+  clearPageDraft,
+  listSitePageDrafts,
+  comparablePageHTML,
+} from "./utils/HAXCMSPageDrafts.js";
 import { findTagAttrValue } from "@haxtheweb/utils/lib/safe-html.js";
 import {
   inPlaceField,
@@ -162,6 +173,15 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       aPreviousPage: "a previous page",
       restoredUnsavedEdits: "Restored unsaved edits to {title}",
       thisPage: "this page",
+      restoreDraftTitle: "Restore unsaved edits?",
+      restoreDraftMessage:
+        "This browser kept edits to {title} from {time} that were never saved. Restore them to keep editing, or keep the saved version.",
+      restoreDraftNewer: "The saved page has changed since then.",
+      restoreDraftConfirm: "Restore edits",
+      restoreDraftCancel: "Keep saved version",
+      connectionLost:
+        "Lost the connection to the server, so this was not saved. Your edits are kept in this browser.",
+      reconnect: "Reconnect",
       pageSaved: "Page saved!",
       outlineSaved: "Outline saved!",
       saveTimedOut:
@@ -191,8 +211,8 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     this.saveTimeout = 60000;
     // admin saves waiting on a token refresh: request target -> give up
     this.__refreshWaitingSaves = new Map();
-    // recovered-edit snapshot (sessionStorage safety net) once restored
-    this.__pendingRestore = null;
+    // the page whose unsaved edits are being kept in this browser
+    this.__draftKey = null;
     this.method = "POST";
     this.editMode = false;
     this.getUserDataHeaders = {};
@@ -222,11 +242,12 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
           // force import on editMode enabled
           if (this.editMode && _mobx_val_1) {
             HAXStore.activeHaxBody.importContent(_mobx_val_2);
-            // if we recovered unsaved edits from a prior session, apply them
-            // after the saved content has been imported into the body
-            if (this.__pendingRestore) {
-              setTimeout(() => this._applyPendingRestoreIfMatch(), 0);
-            }
+            // keep a copy of unsaved edits in this browser, and offer back
+            // one kept earlier (haxtheweb/issues#1306)
+            this._startPageDraft(HAXStore.activeHaxBody);
+          } else if (!this.editMode) {
+            stopPageDraft();
+            this.__draftKey = null;
           }
         });
       }),
@@ -1350,11 +1371,16 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     let response = operationResult.response;
     if (!response) {
       if (operationResult.unavailable && unavailableMessage) {
-        store.toast(unavailableMessage, 3000, {
-          fire: true,
-          tone: "warning",
-        });
-        store.playSound("error");
+        // the site API never connected (see waitForHAXCMSSiteApiRegistryReady)
+        if (haxcmsSiteApiRegistryLastError() !== "") {
+          this._showConnectionLost();
+        } else {
+          store.toast(unavailableMessage, 3000, {
+            fire: true,
+            tone: "warning",
+          });
+          store.playSound("error");
+        }
       }
       return null;
     }
@@ -1413,7 +1439,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
           // no credentials at all -> genuine logged-out state
           if (!this.jwt || this.jwt === "" || this.jwt === "null") {
             this._clearAllRefreshRetryCounts();
-            this._snapshotPendingEditForLogout();
+            this._keepPageDraft();
             this._jwtLogout();
             return;
           }
@@ -1421,7 +1447,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
           if (retryMeta.retryCount > this.__maxRefreshRetries) {
             this._clearRefreshRetryCount(retryMeta.retryKey);
             this._clearAllRefreshRetryCounts();
-            this._snapshotPendingEditForLogout();
+            this._keepPageDraft();
             this._jwtLogout();
             return;
           }
@@ -1668,7 +1694,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       } catch {
         // intentionally empty
       }
-      this._snapshotPendingEditForLogout();
+      this._keepPageDraft();
     }
     this._jwtLogout();
   }
@@ -2189,123 +2215,151 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     if (event && event.detail) {
       // JWT is now transmitted exclusively via Authorization header
     }
-    // offer to restore any unsaved edits recovered from a prior session
-    this._offerPendingEditRestore();
+    // say where unsaved edits from an earlier visit are waiting
+    this._notePageDrafts();
   }
   /**
-   * Snapshot the in-memory HAX body into sessionStorage so that a hard
-   * logout redirect (real auth failure) doesn't silently destroy the edits
-   * the user was working on. Best-effort; only when actively editing.
+   * Take a copy of the page being edited now (before a forced log out, a
+   * save, or a reload), so it can be restored next time. Best effort.
    */
-  _snapshotPendingEditForLogout() {
-    try {
-      if (!this.editMode) {
-        return;
-      }
-      const activeItem = toJS(store.activeItem);
-      if (!activeItem || !activeItem.id) {
-        return;
-      }
-      const body = HAXStore.activeHaxBody;
-      if (!body) {
-        return;
-      }
-      const content = body.innerHTML;
-      if (!content || content.trim() === "") {
-        return;
-      }
-      const snapshot = {
-        itemId: String(activeItem.id),
-        slug: activeItem.slug || "",
-        title: activeItem.title || "",
-        content: content,
-        savedAt: Date.now(),
+  _keepPageDraft() {
+    if (!this.editMode) {
+      return Promise.resolve(false);
+    }
+    return flushPageDraft();
+  }
+  /**
+   * When the editor starts, say where unsaved edits from an earlier visit
+   * are waiting; they are offered back when that page is edited.
+   */
+  async _notePageDrafts() {
+    const manifest = toJS(store.manifest);
+    const siteName =
+      this._siteName() ||
+      (manifest && manifest.metadata && manifest.metadata.site
+        ? String(manifest.metadata.site.name || "")
+        : "");
+    if (!siteName) {
+      return;
+    }
+    const drafts = await listSitePageDrafts(siteName);
+    if (drafts.length === 0) {
+      return;
+    }
+    const meta = drafts[0].meta || {};
+    const title = meta.title || this.t.aPreviousPage;
+    store.toast(
+      this.t.recoveredUnsavedEdits.replace("{title}", () => title),
+      6000,
+      { fire: true, hat: "save", tone: "info" },
+    );
+  }
+  /**
+   * The page just opened for editing: once its saved content is in the
+   * body, offer back edits this browser kept for it, then keep a copy of
+   * new edits while it is open (haxtheweb/issues#1306).
+   */
+  async _startPageDraft(body) {
+    const item = toJS(store.activeItem);
+    const siteName = this._siteName();
+    if (!body || !item || !item.id || !siteName) {
+      return;
+    }
+    const key = `${siteName}|${item.id}`;
+    // still the same page (its content was re-imported, e.g. after a save)
+    if (this.__draftKey === key) {
+      return;
+    }
+    this.__draftKey = key;
+    await new Promise((resolve) => {
+      const done = () => {
+        clearTimeout(timer);
+        body.removeEventListener("hax-body-content-ready", done);
+        resolve();
       };
-      globalThis.sessionStorage.setItem(
-        "haxcms-pending-edit",
-        JSON.stringify(snapshot),
-      );
-    } catch {
-      // intentionally empty
+      const timer = setTimeout(done, 3000);
+      body.addEventListener("hax-body-content-ready", done);
+    });
+    if (this.__draftKey !== key || !this.editMode) {
+      return;
     }
+    const draft = await readPageDraft(siteName, item.id);
+    startPageDraft({ siteName, item, body });
+    if (
+      !draft ||
+      typeof draft.value !== "string" ||
+      comparablePageHTML(draft.value) === comparablePageHTML(body.innerHTML)
+    ) {
+      if (draft) {
+        clearPageDraft(siteName, item.id);
+      }
+      return;
+    }
+    const title = item.title || this.t.thisPage;
+    let message = this.t.restoreDraftMessage
+      .replace("{title}", () => title)
+      .replace("{time}", () =>
+        new Date(draft.savedAt).toLocaleString(undefined, {
+          dateStyle: "medium",
+          timeStyle: "short",
+        }),
+      );
+    const draftUpdated = draft.meta ? draft.meta.updated : null;
+    const savedUpdated =
+      item.metadata && typeof item.metadata.updated === "number"
+        ? item.metadata.updated
+        : null;
+    if (
+      typeof draftUpdated === "number" &&
+      savedUpdated !== null &&
+      savedUpdated > draftUpdated
+    ) {
+      message += ` ${this.t.restoreDraftNewer}`;
+    }
+    const { adminConfirm } = await import("./admin/haxcms-admin-confirm.js");
+    const restore = await adminConfirm({
+      title: this.t.restoreDraftTitle,
+      message,
+      confirmLabel: this.t.restoreDraftConfirm,
+      cancelLabel: this.t.restoreDraftCancel,
+    });
+    if (this.__draftKey !== key || !this.editMode) {
+      return;
+    }
+    if (!restore) {
+      clearPageDraft(siteName, item.id);
+      return;
+    }
+    // an ordinary change: undo takes it back to the saved page, and the
+    // copy is kept again from here
+    body.importContent(draft.value);
+    store.toast(
+      this.t.restoredUnsavedEdits.replace("{title}", () => title),
+      4000,
+      { fire: true, hat: "save", tone: "info" },
+    );
   }
   /**
-   * On editor startup, look for a recovered-edit snapshot and notify the
-   * user. The snapshot is applied automatically when they enter edit mode
-   * on the matching page (see the editMode autorun + _applyPendingRestoreIfMatch).
+   * The site API could not be reached for a save, even after trying again:
+   * say so, keep the edits in this browser, and offer a reload that
+   * reconnects (the edits are offered back when the page is edited again).
    */
-  _offerPendingEditRestore() {
-    try {
-      const snapRaw = globalThis.sessionStorage.getItem("haxcms-pending-edit");
-      if (!snapRaw) {
-        return;
-      }
-      const snapshot = JSON.parse(snapRaw);
-      if (!snapshot || !snapshot.itemId || !snapshot.content) {
-        globalThis.sessionStorage.removeItem("haxcms-pending-edit");
-        return;
-      }
-      // Phase 4 (L1): enforce a retention TTL so stale snapshots from a
-      // long-closed session are not offered indefinitely. Default 30 minutes.
-      let maxAgeMs = 30 * 60 * 1000;
-      if (
-        typeof snapshot.savedAt === "number" &&
-        Date.now() - snapshot.savedAt > maxAgeMs
-      ) {
-        globalThis.sessionStorage.removeItem("haxcms-pending-edit");
-        return;
-      }
-      this.__pendingRestore = snapshot;
-      const title = snapshot.title || this.t.aPreviousPage;
-      store.toast(
-        this.t.recoveredUnsavedEdits.replace("{title}", () => title),
-        6000,
-        { fire: true, hat: "save", tone: "info" },
-      );
-    } catch {
-      // intentionally empty
-    }
-  }
-  /**
-   * Apply a recovered-edit snapshot when the user is editing the page it
-   * belonged to. Called after the saved content is imported into the body.
-   */
-  _applyPendingRestoreIfMatch() {
-    if (!this.__pendingRestore) {
-      return;
-    }
-    const snapshot = this.__pendingRestore;
-    const activeItem = toJS(store.activeItem);
-    if (!activeItem || !activeItem.id) {
-      return;
-    }
-    if (String(activeItem.id) !== String(snapshot.itemId)) {
-      return;
-    }
-    if (!this.editMode || !HAXStore.activeHaxBody) {
-      return;
-    }
-    HAXStore.activeHaxBody.importContent(snapshot.content);
-    this.__pendingRestore = null;
-    try {
-      globalThis.sessionStorage.removeItem("haxcms-pending-edit");
-    } catch {
-      // intentionally empty
-    }
-    try {
-      const title = snapshot.title || this.t.thisPage;
-      store.toast(
-        this.t.restoredUnsavedEdits.replace("{title}", () => title),
-        4000,
-        {
-          fire: true,
-          hat: "save",
-          tone: "danger",
-        },
-      );
-    } catch {
-      // intentionally empty
-    }
+  _showConnectionLost() {
+    this._keepPageDraft();
+    const reconnect = globalThis.document.createElement("button");
+    reconnect.type = "button";
+    reconnect.textContent = this.t.reconnect;
+    reconnect.addEventListener("click", async () => {
+      reconnect.disabled = true;
+      await this._keepPageDraft();
+      globalThis.location.reload();
+    });
+    store.toast(this.t.connectionLost, 0, {
+      fire: true,
+      tone: "danger",
+      slot: reconnect,
+    });
+    store.playSound("error");
   }
 
   /**
@@ -2421,19 +2475,9 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
         }
       }
     }
-    // clear a recovered-edit snapshot when its page is successfully saved
-    try {
-      const snapRaw = globalThis.sessionStorage.getItem("haxcms-pending-edit");
-      if (snapRaw) {
-        const snap = JSON.parse(snapRaw);
-        const currentId = this.activeItem && this.activeItem.id;
-        if (snap && String(snap.itemId) === String(currentId)) {
-          globalThis.sessionStorage.removeItem("haxcms-pending-edit");
-          this.__pendingRestore = null;
-        }
-      }
-    } catch {
-      // intentionally empty
+    // saved: the copy kept in this browser is no longer needed
+    if (this.activeItem && this.activeItem.id) {
+      markPageDraftSaved(this._siteName(), this.activeItem.id);
     }
     setTimeout(() => {
       store.playSound("coin");
@@ -3192,6 +3236,8 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     });
     const schema = await HAXStore.htmlToHaxElements(body);
     const itemId = String(this.activeItem.id);
+    // if the save never lands, the edits are still in this browser
+    await this._keepPageDraft();
     this.setProcessingVisual();
     await this._requestJson({
       requestId: "nodeupdateajax",

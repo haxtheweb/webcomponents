@@ -1,0 +1,149 @@
+import { expect, waitUntil } from "@open-wc/testing";
+import {
+  pageDraftKey,
+  comparablePageHTML,
+  startPageDraft,
+  stopPageDraft,
+  flushPageDraft,
+  markPageDraftSaved,
+  readPageDraft,
+  clearPageDraft,
+  listSitePageDrafts,
+  clearAllPageDrafts,
+} from "../lib/core/utils/HAXCMSPageDrafts.js";
+import { saveUnsavedWork } from "@haxtheweb/utils/lib/data-loss-trap.js";
+
+// Unsaved page edits kept in this browser (haxtheweb/issues#1306).
+
+// stands in for hax-body: light DOM content, an undo history that says
+// whether anything changed, and the stack-changed event it fires
+function fakeBody(html = "<p>saved</p>") {
+  const body = globalThis.document.createElement("div");
+  // eslint-disable-next-line haxtheweb-html/unsanitized-html-sink -- static test markup
+  body.innerHTML = html;
+  body.changes = 0;
+  body.undoStack = { canUndo: () => body.changes > 0 };
+  body.edit = (next) => {
+    // eslint-disable-next-line haxtheweb-html/unsanitized-html-sink -- static test markup
+    body.innerHTML = next;
+    body.changes++;
+    body.dispatchEvent(new CustomEvent("stack-changed"));
+  };
+  globalThis.document.body.appendChild(body);
+  return body;
+}
+
+const item = {
+  id: "item-1",
+  title: "Lesson 1",
+  slug: "lesson-1",
+  metadata: { updated: 100 },
+};
+
+describe("HAXCMSPageDrafts", () => {
+  let body;
+  afterEach(async () => {
+    stopPageDraft();
+    await clearAllPageDrafts();
+    if (body) {
+      body.remove();
+      body = null;
+    }
+  });
+
+  it("keys drafts by site and page", () => {
+    expect(pageDraftKey("my site", "a|b")).to.equal(
+      "haxcms-page|my%20site|a%7Cb",
+    );
+  });
+
+  it("ignores editor-only attributes when comparing", () => {
+    expect(
+      comparablePageHTML(
+        '<p data-hax-active="" contenteditable="true">x</p><img draggable>',
+      ),
+    ).to.equal("<p>x</p><img>");
+  });
+
+  it("keeps a copy after an edit goes quiet", async () => {
+    body = fakeBody();
+    startPageDraft({ siteName: "site", item, body, idleMs: 20 });
+    body.edit("<p>edited</p>");
+    await waitUntil(
+      async () => (await readPageDraft("site", "item-1")) !== null,
+      "draft kept",
+    );
+    const draft = await readPageDraft("site", "item-1");
+    expect(draft.value).to.equal("<p>edited</p>");
+    expect(draft.meta.title).to.equal("Lesson 1");
+    expect(draft.meta.itemId).to.equal("item-1");
+    expect(draft.meta.updated).to.equal(100);
+  });
+
+  it("keeps nothing when nothing changed", async () => {
+    body = fakeBody();
+    startPageDraft({ siteName: "site", item, body, idleMs: 100000 });
+    // a selection change fires no stack-changed and leaves canUndo false
+    body.firstElementChild.setAttribute("data-hax-active", "");
+    expect(await flushPageDraft()).to.be.false;
+    expect(await readPageDraft("site", "item-1")).to.equal(null);
+  });
+
+  it("drops the copy when every change is undone", async () => {
+    body = fakeBody();
+    startPageDraft({ siteName: "site", item, body, idleMs: 100000 });
+    body.edit("<p>edited</p>");
+    await flushPageDraft();
+    expect(await readPageDraft("site", "item-1")).to.not.equal(null);
+    body.changes = 0;
+    body.dispatchEvent(new CustomEvent("stack-changed"));
+    await flushPageDraft();
+    expect(await readPageDraft("site", "item-1")).to.equal(null);
+  });
+
+  it("drops the copy on save and does not copy the saved page again", async () => {
+    body = fakeBody();
+    startPageDraft({ siteName: "site", item, body, idleMs: 100000 });
+    body.edit("<p>edited</p>");
+    await flushPageDraft();
+    await markPageDraftSaved("site", "item-1");
+    expect(await readPageDraft("site", "item-1")).to.equal(null);
+    // still editing; the undo history still has steps, but the body is
+    // what was saved, apart from a selection attribute
+    body.firstElementChild.setAttribute("data-hax-active", "");
+    body.dispatchEvent(new CustomEvent("stack-changed"));
+    await flushPageDraft();
+    expect(await readPageDraft("site", "item-1")).to.equal(null);
+    // a later edit is kept again
+    body.edit("<p>edited again</p>");
+    await flushPageDraft();
+    expect((await readPageDraft("site", "item-1")).value).to.equal(
+      "<p>edited again</p>",
+    );
+  });
+
+  it("stops listening once stopped, keeping the copy it has", async () => {
+    body = fakeBody();
+    startPageDraft({ siteName: "site", item, body, idleMs: 100000 });
+    body.edit("<p>edited</p>");
+    await flushPageDraft();
+    stopPageDraft();
+    body.edit("<p>after stop</p>");
+    expect(await flushPageDraft()).to.be.false;
+    expect((await readPageDraft("site", "item-1")).value).to.equal(
+      "<p>edited</p>",
+    );
+  });
+
+  it("lists one site's drafts and clears everything on log out", async () => {
+    await saveUnsavedWork(pageDraftKey("site", "1"), "a", { itemId: "1" });
+    await saveUnsavedWork(pageDraftKey("site", "2"), "b", { itemId: "2" });
+    await saveUnsavedWork(pageDraftKey("other", "1"), "c", { itemId: "1" });
+    expect(await listSitePageDrafts("site")).to.have.length(2);
+    await clearPageDraft("site", "1");
+    expect(await listSitePageDrafts("site")).to.have.length(1);
+    await clearAllPageDrafts();
+    expect(await listSitePageDrafts("site")).to.have.length(0);
+    expect(await listSitePageDrafts("other")).to.have.length(0);
+  });
+});
