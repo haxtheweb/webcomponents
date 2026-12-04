@@ -4,6 +4,7 @@
  */
 import { html, css } from "lit";
 import { HAXCMSLitElementTheme } from "@haxtheweb/haxcms-elements/lib/core/HAXCMSLitElementTheme.js";
+import { HAXCMSReadingSettingsMixin } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSReadingSettingsMixin.js";
 import { HAXCMSThemeParts } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSThemeParts.js";
 import { HAXCMSOperationButtons } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSOperationButtons.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
@@ -29,8 +30,8 @@ import "@haxtheweb/papermod-theme/lib/homage-page-list.js";
  *
  * Not a theme by itself and not registered as an element.
  */
-class HomageThemeBase extends HAXCMSOperationButtons(
-  HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)),
+class HomageThemeBase extends HAXCMSReadingSettingsMixin(
+  HAXCMSOperationButtons(HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme))),
 ) {
   // the chrome reads only --ddd-* tokens, so a site can pair any of these
   // layouts with any design system
@@ -85,7 +86,8 @@ class HomageThemeBase extends HAXCMSOperationButtons(
     // how homage-page-list draws the pages under the active page
     this.listVariant = "rows";
     this.hasPageList = false;
-    // a theme that is dark by design hides the switch
+    // Text settings (size, page colour, dark mode); a theme that is dark
+    // by design leaves them out (terminal)
     this.darkModeSwitch = true;
     this._dark = false;
     this.__homageDisposers = [];
@@ -230,6 +232,11 @@ class HomageThemeBase extends HAXCMSOperationButtons(
           align-items: center;
           gap: var(--ddd-spacing-1);
         }
+        /* Text settings (HAXCMSReadingSettingsMixin) in the page's text
+           colour, like the other tools */
+        :host .reading-settings-btn {
+          color: var(--homage-text);
+        }
         .tool,
         site-modal {
           --simple-icon-width: var(--ddd-icon-xxs);
@@ -367,16 +374,7 @@ class HomageThemeBase extends HAXCMSOperationButtons(
         </site-modal>
         ${
           this.darkModeSwitch
-            ? html`<simple-icon-button-lite
-                class="tool"
-                icon="${
-                  this._dark ? "image:brightness-7" : "image:brightness-3"
-                }"
-                title="${this.t.toggleDarkMode}"
-                aria-pressed="${this._dark ? "true" : "false"}"
-                @click="${this.toggleDarkMode}"
-                part="dark-mode-btn"
-              ></simple-icon-button-lite>`
+            ? html`${this.ReadingSettingsButton("left", "below")}`
             : ``
         }
       </div>

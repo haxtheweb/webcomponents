@@ -1,4 +1,9 @@
 import { expect } from "@open-wc/testing";
+import {
+  readPreference,
+  writePreference,
+  clearPreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 import { emulateMedia } from "@web/test-runner-commands";
 import { LitElement } from "lit";
 import {
@@ -24,7 +29,7 @@ describe("haxcms-goggles (developer mode)", () => {
   });
   after(async () => {
     await emulateMedia({ reducedMotion: "no-preference" });
-    globalThis.localStorage.removeItem(GOGGLES_LENS_KEY);
+    clearPreference(GOGGLES_LENS_KEY);
   });
   afterEach(async () => {
     if (GogglesState.on) {
@@ -331,20 +336,19 @@ describe("haxcms-goggles (developer mode)", () => {
     GogglesState.set({ lensOn: true });
     expect(overlay().lens).to.equal("makers");
     // kept for the next visit, with the person when following someone
-    expect(
-      JSON.parse(globalThis.localStorage.getItem(GOGGLES_LENS_KEY)).lens,
-    ).to.equal("makers");
+    expect(readPreference(GOGGLES_LENS_KEY).lens).to.equal("makers");
     GogglesState.set({ lens: "person", person: "btopro" });
-    expect(
-      JSON.parse(globalThis.localStorage.getItem(GOGGLES_LENS_KEY)),
-    ).to.deep.equal({ lens: "person", person: "btopro" });
+    expect(readPreference(GOGGLES_LENS_KEY)).to.deep.equal({
+      lens: "person",
+      person: "btopro",
+    });
     await takeOff();
   });
 
   it("warps out the goggles of the era the Future Traveler mark was left in", async () => {
     GogglesState.set({ on: true, lensOn: true, lens: "code" });
     const g = overlay();
-    globalThis.localStorage.setItem("hax-future-traveler-era", "steam");
+    writePreference("hax.travelerEra", "steam");
     // no mark on this page: the era comes from where the mark keeps it
     g._travelerFrom();
     expect(g._era).to.equal("steam");
@@ -368,7 +372,7 @@ describe("haxcms-goggles (developer mode)", () => {
     g._markAway(false);
     expect(mark.style.visibility).to.equal("");
     mark.remove();
-    globalThis.localStorage.removeItem("hax-future-traveler-era");
+    clearPreference("hax.travelerEra");
   });
 });
 

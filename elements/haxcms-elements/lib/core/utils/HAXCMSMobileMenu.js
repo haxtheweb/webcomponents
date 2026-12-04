@@ -11,9 +11,9 @@ import "@haxtheweb/simple-icon/lib/simple-icon-button-lite.js";
 import "@haxtheweb/simple-tooltip/simple-tooltip.js";
 import { autorun, toJS } from "mobx";
 import {
-  localStorageSet,
-  localStorageGet,
-} from "@haxtheweb/utils/lib/storage.js";
+  readPreference,
+  writePreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 
 const HAXCMSMobileMenuMixin = function (SuperClass) {
   return class extends HAXCMSI18NMixin(SuperClass) {
@@ -29,7 +29,7 @@ const HAXCMSMobileMenuMixin = function (SuperClass) {
         ...this.t,
         siteNavigation: "Site navigation",
       };
-      let status = localStorageGet("hax-mobile-menu-menuOpen", null);
+      let status = readPreference("haxcms-mobile-menu.open", null);
       if (status !== null) {
         if (status === true) {
           this.menuOpen = true;
@@ -123,8 +123,8 @@ const HAXCMSMobileMenuMixin = function (SuperClass) {
     }
     __HAXCMSMobileMenuClickToggle() {
       this.__HAXCMSMobileMenuToggle();
-      //set local storage when clicking by the user
-      localStorageSet("hax-mobile-menu-menuOpen", this.menuOpen);
+      // remembered when the person clicks it
+      writePreference("haxcms-mobile-menu.open", this.menuOpen);
     }
     __HAXCMSMobileMenuToggle() {
       if (this.menuOpen) {

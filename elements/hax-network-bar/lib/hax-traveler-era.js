@@ -6,12 +6,13 @@
 /**
  * The era the Future Traveler is in, kept once for every HAX surface.
  *
- * Each page reads the era from localStorage under `hax-future-traveler-era`,
- * as the goggles, the HAXcms store, app-hax and the cheat codes already do,
- * and hears about a change through `hax-future-traveler-era-changed`. This
- * module adds what one page cannot do alone:
+ * Each page keeps the era as the `hax.travelerEra` setting (user-preferences,
+ * in the user-scaffold profile), as the goggles, the HAXcms store, app-hax and
+ * the cheat codes do, and hears about a change through
+ * `hax-future-traveler-era-changed`. This module adds what one page cannot do
+ * alone:
  *
- * - The sites under hax.cloud share the era. localStorage belongs to one
+ * - The sites under hax.cloud share the era. Browser storage belongs to one
  *   origin, so the era also rides in a first-party cookie set for
  *   `.hax.cloud`. It holds only the era's id (a functional preference, nothing
  *   personal) and is read back on load: a page whose stored era differs takes
@@ -24,7 +25,13 @@
  * Import it once from anything that shows or changes the Future Traveler;
  * importing it again does nothing more.
  */
-export const HAX_TRAVELER_ERA_KEY = "hax-future-traveler-era";
+import {
+  readPreference,
+  writePreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
+
+/** the setting the era is kept in (@haxtheweb/utils/lib/user-preferences.js) */
+export const HAX_TRAVELER_ERA_KEY = "hax.travelerEra";
 export const HAX_TRAVELER_ERA_EVENT = "hax-future-traveler-era-changed";
 const COOKIE = "hax-future-traveler-era";
 const SHARED_DOMAIN = "hax.cloud";
@@ -46,11 +53,7 @@ export function sharedEraDomain(
 
 /** the era stored on this page's origin */
 export function storedEra() {
-  try {
-    return clean(globalThis.localStorage.getItem(HAX_TRAVELER_ERA_KEY));
-  } catch {
-    return "now";
-  }
+  return clean(readPreference(HAX_TRAVELER_ERA_KEY, "now"));
 }
 
 function sharedCookieEra() {
@@ -70,16 +73,9 @@ function writeSharedCookie(era) {
   globalThis.document.cookie = `${COOKIE}=${encodeURIComponent(era)}; Domain=.${domain}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
 }
 
+// storage can be off (private windows, sandboxed frames): the page still changes
 function writeLocal(era) {
-  try {
-    if (era === "now") {
-      globalThis.localStorage.removeItem(HAX_TRAVELER_ERA_KEY);
-    } else {
-      globalThis.localStorage.setItem(HAX_TRAVELER_ERA_KEY, era);
-    }
-  } catch {
-    // storage refused (private window, blocked): the page still changes
-  }
+  writePreference(HAX_TRAVELER_ERA_KEY, era === "now" ? undefined : era);
 }
 
 /**

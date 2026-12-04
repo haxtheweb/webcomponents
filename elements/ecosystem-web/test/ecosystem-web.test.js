@@ -1,4 +1,8 @@
 import { html, fixture, expect, oneEvent, waitUntil } from "@open-wc/testing";
+import {
+  readPreference,
+  clearPreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 import "../ecosystem-web.js";
 
 const BUNDLE = {
@@ -159,13 +163,11 @@ describe("ecosystem-web", () => {
     await element.updateComplete;
     expect(element.getAttribute("data-layout")).to.equal("below");
     expect(below.getAttribute("aria-pressed")).to.equal("true");
-    expect(globalThis.localStorage.getItem("ecosystem-web-layout")).to.equal(
-      "below",
-    );
+    expect(readPreference("ecosystem-web.layout")).to.equal("below");
     side.click();
     await element.updateComplete;
     expect(element.getAttribute("data-layout")).to.equal("side");
-    globalThis.localStorage.removeItem("ecosystem-web-layout");
+    clearPreference("ecosystem-web.layout");
   });
 
   it("offers the same web as lists", async () => {

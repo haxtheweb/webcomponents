@@ -57,6 +57,7 @@
  * progress is done pages / pages in the outline, percent the average of the
  * page percents.
  */
+import { clearAllPreferences } from "@haxtheweb/utils/lib/user-preferences.js";
 import { autorun, toJS } from "mobx";
 import { store } from "./haxcms-site-store.js";
 import { HAXCMSReadingProgress } from "./haxcms-reading-progress.js";
@@ -201,20 +202,6 @@ class HAXCMSLearnerProgress {
       }),
     );
     this._disposers.push(() => this._watchContent(null));
-    this._disposers.push(
-      autorun(() => {
-        const dark = store.darkMode;
-        const sound = store.soundStatus;
-        Promise.resolve().then(() => {
-          if (typeof dark === "boolean") {
-            this.profile.writePreference("darkMode", dark);
-          }
-          if (typeof sound === "boolean") {
-            this.profile.writePreference("soundStatus", sound);
-          }
-        });
-      }),
-    );
     this._disposers.push(
       autorun(() => {
         if (store.isLoggedIn) {
@@ -858,11 +845,12 @@ class HAXCMSLearnerProgress {
   }
   /**
    * Forget the learner profile and statements of every site on this device,
-   * and every site's bullet-check-list ticks. Preference keys that elements
-   * still own (video-player audio description, app-hax dark mode / sound)
-   * are left alone; they are the settings those elements use today.
+   * every site's bullet-check-list ticks and every setting this browser
+   * remembers (clearAllPreferences: open elements hear each one go, and old
+   * per-element keys are removed too).
    */
   async clearDevice() {
+    clearAllPreferences();
     await this.profile.clearAll();
     this._removeLocalKeys("bullet-check-list:v1:");
     this._afterClear("device");

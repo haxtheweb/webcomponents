@@ -7,6 +7,7 @@ import { HAXCMSLitElementTheme } from "@haxtheweb/haxcms-elements/lib/core/HAXCM
 import { HAXCMSThemeParts } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSThemeParts.js";
 import { HAXCMSRememberRoute } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSRememberRoute.js";
 import { QRCodeMixin } from "@haxtheweb/haxcms-elements/lib/core/utils/QRCodeMixin.js";
+import { HAXCMSReadingSettingsMixin } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSReadingSettingsMixin.js";
 import { HAXCMSMobileMenuMixin } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSMobileMenu.js";
 import { LTIResizingMixin } from "@haxtheweb/haxcms-elements/lib/core/utils/LTIResizingMixin.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
@@ -61,10 +62,12 @@ class CleanOne extends LTIResizingMixin(
   PrintBranchMixin(
     PDFPageMixin(
       QRCodeMixin(
-        HAXCMSThemeParts(
-          HAXCMSMobileMenuMixin(
-            HAXCMSRememberRoute(
-              HAXCMSLearnerProgressMixin(DDDSuper(HAXCMSLitElementTheme)),
+        HAXCMSReadingSettingsMixin(
+          HAXCMSThemeParts(
+            HAXCMSMobileMenuMixin(
+              HAXCMSRememberRoute(
+                HAXCMSLearnerProgressMixin(DDDSuper(HAXCMSLitElementTheme)),
+              ),
             ),
           ),
         ),
@@ -310,6 +313,10 @@ class CleanOne extends LTIResizingMixin(
           gap: 12px;
           align-items: center;
         }
+        /* the phone tray's Text settings; shown with the tray (below) */
+        footer .reading-tray {
+          display: none;
+        }
         .pull-left {
           display: flex;
           gap: 12px;
@@ -449,6 +456,15 @@ class CleanOne extends LTIResizingMixin(
           }
           site-breadcrumb {
             display: none;
+          }
+          /* Text settings move from the hidden top bar to the tray */
+          footer .reading-tray {
+            display: inline-flex;
+            pointer-events: auto;
+            color: light-dark(
+              var(--ddd-theme-default-coalyGray),
+              var(--ddd-theme-default-white)
+            );
           }
           /* the wrapper goes too, so no empty landmark is left behind */
           .back-to-top {
@@ -783,7 +799,7 @@ class CleanOne extends LTIResizingMixin(
                           ></site-print-button>
                         `
                   }
-                  ${this.QRCodeButton()}
+                  ${this.ReadingSettingsButton()} ${this.QRCodeButton()}
                   <site-git-corner
                     size="small"
                     part="git-corner-btn"
@@ -791,7 +807,7 @@ class CleanOne extends LTIResizingMixin(
                 </div>
               </div>
             </header>
-            <main class="page-wrapper" role="main">
+            <main class="page-wrapper haxcms-reading-page" role="main">
               <article class="main-content page-inner">
                 <site-breadcrumb
                   part="page-breadcrumb ${
@@ -845,6 +861,9 @@ class CleanOne extends LTIResizingMixin(
                 class="navigation"
                 ?hide-label="${["xs", "sm"].includes(this.responsiveSize)}"
               ></site-menu-button>
+              <span class="reading-tray"
+                >${this.ReadingSettingsButton("left", null, "tray")}</span
+              >
               ${
                 ["xs", "sm"].includes(this.responsiveSize)
                   ? this.HAXCMSMobileMenuButton("top")

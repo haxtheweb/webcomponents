@@ -6,10 +6,14 @@ import {
   sharedEraDomain,
   storedEra,
 } from "../lib/hax-traveler-era.js";
+import {
+  clearPreference,
+  writePreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 
 describe("hax-traveler-era", () => {
   afterEach(() => {
-    globalThis.localStorage.removeItem(HAX_TRAVELER_ERA_KEY);
+    clearPreference(HAX_TRAVELER_ERA_KEY);
   });
 
   it("shares the era only across hax.cloud", () => {
@@ -34,7 +38,8 @@ describe("hax-traveler-era", () => {
 
   it("treats anything that is not an era id as today", () => {
     expect(setTravelerEra("<b>x</b>")).to.equal("now");
-    globalThis.localStorage.setItem(HAX_TRAVELER_ERA_KEY, "a b; c");
+    // the setting refuses a value that is not an era id
+    expect(writePreference(HAX_TRAVELER_ERA_KEY, "a b; c")).to.equal(false);
     expect(storedEra()).to.equal("now");
   });
 

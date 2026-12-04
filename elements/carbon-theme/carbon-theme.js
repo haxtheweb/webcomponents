@@ -4,6 +4,7 @@
  */
 import { html, css } from "lit";
 import { HAXCMSLitElementTheme } from "@haxtheweb/haxcms-elements/lib/core/HAXCMSLitElementTheme.js";
+import { HAXCMSReadingSettingsMixin } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSReadingSettingsMixin.js";
 import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
 import { HAXCMSThemeParts } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSThemeParts.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
@@ -34,7 +35,9 @@ import "@haxtheweb/simple-icon/lib/simple-icon-button-lite.js";
  * @demo demo/index.html
  * @element carbon-theme
  */
-class CarbonTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
+class CarbonTheme extends HAXCMSReadingSettingsMixin(
+  HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)),
+) {
   static get tag() {
     return "carbon-theme";
   }
@@ -184,6 +187,11 @@ class CarbonTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
             var(--cds-text-primary)
           );
           color: var(--cds-icon-primary, var(--cds-text-primary));
+        }
+        /* Text settings (HAXCMSReadingSettingsMixin): an icon and a word,
+           in the header text colour */
+        :host .reading-settings-btn {
+          color: var(--cds-text-primary);
         }
         .header-action {
           width: var(--carbon-theme-header-height);
@@ -429,14 +437,7 @@ class CarbonTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
           >
             <site-search></site-search>
           </site-modal>
-          <simple-icon-button-lite
-            class="header-action"
-            icon="${this._dark ? "image:brightness-7" : "image:brightness-3"}"
-            title="${this.t.toggleDarkMode}"
-            aria-pressed="${this._dark ? "true" : "false"}"
-            @click="${this.toggleDarkMode}"
-            part="dark-mode-btn"
-          ></simple-icon-button-lite>
+          ${this.ReadingSettingsButton("left", "below")}
         </div>
       </header>
       <div class="shell">
@@ -451,7 +452,7 @@ class CarbonTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
           </nav>
         </div>
         <div class="main-col">
-          <main>
+          <main class="haxcms-reading-page">
             <div class="page-header" part="page-header">
               <div>
                 <site-breadcrumb part="page-breadcrumb"></site-breadcrumb>
@@ -471,7 +472,7 @@ class CarbonTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
               }
             </div>
             <div class="content">
-              <article id="contentcontainer">
+              <article id="contentcontainer" class="ddd-reading">
                 <section id="slot"><slot></slot></section>
               </article>
             </div>

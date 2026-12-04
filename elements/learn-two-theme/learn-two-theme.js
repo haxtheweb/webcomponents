@@ -18,6 +18,7 @@ import {
 } from "@haxtheweb/d-d-d/lib/DDDReading.js";
 import { I18NManagerStore } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { HAXCMSLearnerProgressMixin } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSLearnerProgressMixin.js";
+import { HAXCMSReadingSettingsMixin } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSReadingSettingsMixin.js";
 /**
  * @title Learn2
  * @haxcms-theme-category Website, Course, Documentation
@@ -28,7 +29,9 @@ import { HAXCMSLearnerProgressMixin } from "@haxtheweb/haxcms-elements/lib/core/
  * @demo demo/index.html
  */
 class LearnTwoTheme extends LTIResizingMixin(
-  HAXCMSLearnerProgressMixin(DDDSuper(HAXCMSLitElementTheme)),
+  HAXCMSReadingSettingsMixin(
+    HAXCMSLearnerProgressMixin(DDDSuper(HAXCMSLitElementTheme)),
+  ),
 ) {
   //styles function
   static get styles() {
@@ -591,6 +594,7 @@ class LearnTwoTheme extends LTIResizingMixin(
                 position="top"
                 part="print-btn"
               ></site-print-button>
+              ${this.ReadingSettingsButton("right", "below")}
             </div>
           </header>
           <nav aria-label="${this.t.siteNavigation}">
@@ -602,7 +606,7 @@ class LearnTwoTheme extends LTIResizingMixin(
           role="presentation"
           @click="${this._closeDrawer}"
         ></div>
-        <main>
+        <main class="haxcms-reading-page">
           <site-menu-button type="prev"></site-menu-button>
           <article id="contentcontainer" class="ddd-reading">
             <site-git-corner part="git-corner-btn"></site-git-corner>

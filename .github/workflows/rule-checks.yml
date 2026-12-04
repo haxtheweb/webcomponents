@@ -183,6 +183,16 @@ jobs:
           else
             node scripts/rule-checks.mjs link-rewrites
           fi
+      - name: Browser settings in one place
+        if: always()
+        env:
+          BASE_REF: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}
+        run: |
+          if [ -n "$BASE_REF" ]; then
+            node scripts/rule-checks.mjs preference-keys --base "$BASE_REF"
+          else
+            node scripts/rule-checks.mjs preference-keys
+          fi
       - name: Model calls
         if: always()
         run: node scripts/rule-checks.mjs model-calls

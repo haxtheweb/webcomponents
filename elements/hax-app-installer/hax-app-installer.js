@@ -5,6 +5,10 @@
  */
 import { LitElement, html, css } from "lit";
 import {
+  readPreference,
+  writePreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
+import {
   HaxUiAdminStyles,
   HaxUiAdminIcons,
 } from "@haxtheweb/d-d-d/lib/HaxUiAdminStyles.js";
@@ -65,9 +69,9 @@ const TV_GAME = 2;
 const TIP_START = { 1: 0, 2: 1, 3: 4, 4: 0 };
 /** the kit's colorways, from the Future Traveler */
 const KITS = ["helmet", "goggle", "bulb"];
-/** where the viewer's TV choices are kept */
-const TV_MIN_KEY = "hax-app-installer-tv-min";
-const KIT_KEY = "hax-app-installer-kit";
+/** the settings that keep the viewer's TV choices */
+const TV_MIN_KEY = "hax-app-installer.tvMinimized";
+const KIT_KEY = "hax-app-installer.kit";
 
 /**
  * `hax-app-installer`
@@ -1512,21 +1516,17 @@ export class HaxAppInstaller extends I18NMixin(LitElement) {
     super.connectedCallback();
     globalThis.addEventListener("keydown", this.__onKeydown);
     // the viewer's TV choices: minimized (phones start minimized) and colorway
-    try {
-      const min = globalThis.localStorage.getItem(TV_MIN_KEY);
-      this._tvMin =
-        min === null
-          ? !!(
-              globalThis.matchMedia &&
-              globalThis.matchMedia("(max-width: 620px)").matches
-            )
-          : min === "1";
-      const kit = globalThis.localStorage.getItem(KIT_KEY);
-      if (KITS.includes(kit)) {
-        this._kit = kit;
-      }
-    } catch {
-      // storage can be missing or blocked; the defaults stand
+    const min = readPreference(TV_MIN_KEY, null);
+    this._tvMin =
+      typeof min !== "boolean"
+        ? !!(
+            globalThis.matchMedia &&
+            globalThis.matchMedia("(max-width: 620px)").matches
+          )
+        : min;
+    const kit = readPreference(KIT_KEY, "");
+    if (KITS.includes(kit)) {
+      this._kit = kit;
     }
   }
 
@@ -1688,20 +1688,12 @@ export class HaxAppInstaller extends I18NMixin(LitElement) {
 
   _setMin(min) {
     this._tvMin = min;
-    try {
-      globalThis.localStorage.setItem(TV_MIN_KEY, min ? "1" : "0");
-    } catch {
-      // storage can be missing or blocked
-    }
+    writePreference(TV_MIN_KEY, !!min);
   }
 
   _setKit(kit) {
     this._kit = kit;
-    try {
-      globalThis.localStorage.setItem(KIT_KEY, kit);
-    } catch {
-      // storage can be missing or blocked
-    }
+    writePreference(KIT_KEY, kit);
   }
 
   _onTvPower(e) {

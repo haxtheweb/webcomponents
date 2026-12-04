@@ -8,9 +8,9 @@ import { encapScript, findTagsInHTML } from "@haxtheweb/utils/lib/safe-html.js";
 import { wipeSlot } from "@haxtheweb/utils/lib/slot.js";
 import { varExists } from "@haxtheweb/utils/lib/object-path.js";
 import {
-  localStorageSet,
-  localStorageGet,
-} from "@haxtheweb/utils/lib/storage.js";
+  readPreference,
+  writePreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 import { buildPageContentHTML } from "./utils/page-content-html.js";
 import { removeEditorArtifacts } from "./utils/editor-artifacts.js";
 import {
@@ -19,7 +19,11 @@ import {
   sanitizeNodeTree,
 } from "@haxtheweb/utils/lib/sanitize.js";
 import { autorun, toJS } from "mobx";
-import { store, HAXcmsStore } from "./haxcms-site-store.js";
+import {
+  store,
+  HAXcmsStore,
+  applySiteColorScheme,
+} from "./haxcms-site-store.js";
 import { HaxConsent } from "@haxtheweb/utils/lib/hax-consent.js";
 import {
   adoptHeldIframes,
@@ -1377,7 +1381,7 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
     // in-case we miss the initial state as opposed to a change event.
     // Only apply the platform preference on a first-ever visit (no stored
     // choice) so we never clobber an explicit light/dark override.
-    if (localStorageGet("app-hax-darkMode", null) === null) {
+    if (readPreference("hax.darkMode", null) === null) {
       store.darkMode = globalThis.matchMedia
         ? globalThis.matchMedia("(prefers-color-scheme: dark)").matches
         : false;
@@ -1398,13 +1402,9 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
       Promise.resolve().then(() => {
         // preview's light / dark switch is for the preview only; never save it
         if (!store.previewMode && !store.inPreviewFrame) {
-          localStorageSet("app-hax-darkMode", _mobx_val_0);
+          writePreference("hax.darkMode", _mobx_val_0);
         }
-        if (_mobx_val_1) {
-          globalThis.document.body.classList.add("dark-mode");
-        } else {
-          globalThis.document.body.classList.remove("dark-mode");
-        }
+        applySiteColorScheme(_mobx_val_1);
         this._checkSvgContrast();
       });
     });

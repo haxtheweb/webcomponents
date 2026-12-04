@@ -4,6 +4,7 @@
  */
 import { html, css } from "lit";
 import { HAXCMSLitElementTheme } from "@haxtheweb/haxcms-elements/lib/core/HAXCMSLitElementTheme.js";
+import { HAXCMSReadingSettingsMixin } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSReadingSettingsMixin.js";
 import { HAXCMSThemeParts } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSThemeParts.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
@@ -33,7 +34,9 @@ import "@haxtheweb/simple-icon/lib/simple-icon-button-lite.js";
  * @demo demo/index.html
  * @element shadcn-theme
  */
-class ShadcnTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
+class ShadcnTheme extends HAXCMSReadingSettingsMixin(
+  HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)),
+) {
   static get tag() {
     return "shadcn-theme";
   }
@@ -291,6 +294,11 @@ class ShadcnTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
           align-items: center;
           gap: var(--ddd-spacing-1);
         }
+        /* Text settings (HAXCMSReadingSettingsMixin): an icon and a word,
+           in the header text colour */
+        :host .reading-settings-btn {
+          color: var(--foreground);
+        }
         .icon-button {
           --simple-icon-width: 16px;
           --simple-icon-height: 16px;
@@ -404,10 +412,10 @@ class ShadcnTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
             <site-breadcrumb part="page-breadcrumb"></site-breadcrumb>
             ${this.renderActions()}
           </header>
-          <main>
+          <main class="haxcms-reading-page">
             <div class="content">
               <site-active-title part="page-title"></site-active-title>
-              <article id="contentcontainer">
+              <article id="contentcontainer" class="ddd-reading">
                 <section id="slot"><slot></slot></section>
               </article>
             </div>
@@ -444,14 +452,7 @@ class ShadcnTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
       >
         <site-search></site-search>
       </site-modal>
-      <simple-icon-button-lite
-        class="icon-button"
-        icon="${this._dark ? "image:brightness-7" : "image:brightness-3"}"
-        title="${this.t.toggleDarkMode}"
-        aria-pressed="${this._dark ? "true" : "false"}"
-        @click="${this.toggleDarkMode}"
-        part="dark-mode-btn"
-      ></simple-icon-button-lite>
+      ${this.ReadingSettingsButton("left", "below")}
     </div>`;
   }
 

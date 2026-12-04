@@ -1,4 +1,8 @@
 import { html, fixture, expect, oneEvent } from "@open-wc/testing";
+import {
+  readPreferenceEntry,
+  writePreferenceEntry,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 import "../retro-tv.js";
 import "../lib/programs/retro-tv-title-sequence.js";
 import "../lib/programs/retro-tv-hax-tv.js";
@@ -18,11 +22,7 @@ const settle = async (el) => {
 describe("retro-tv", () => {
   let element;
   beforeEach(async () => {
-    try {
-      globalThis.localStorage.removeItem("retro-tv-test");
-    } catch {
-      // storage may be unavailable
-    }
+    writePreferenceEntry("retro-tv.power", "retro-tv-test", undefined);
     element = await fixture(html`
       <retro-tv channel="4" controls>
         <retro-tv-sign-on channel="1"></retro-tv-sign-on>
@@ -164,7 +164,9 @@ describe("retro-tv", () => {
     await settle(el);
     el.togglePower();
     await settle(el);
-    expect(globalThis.localStorage.getItem("retro-tv-test")).to.equal("off");
+    expect(readPreferenceEntry("retro-tv.power", "retro-tv-test")).to.equal(
+      "off",
+    );
     const again = await fixture(html`
       <retro-tv channel="4" remember-power="retro-tv-test">
         <retro-tv-hax-tv channel="4"></retro-tv-hax-tv>
@@ -172,6 +174,18 @@ describe("retro-tv", () => {
     `);
     await settle(again);
     expect(again.power).to.be.false;
+  });
+
+  it("moves power remembered under the old key into the setting", async () => {
+    globalThis.localStorage.setItem("retro-tv-test", "off");
+    const el = await fixture(html`
+      <retro-tv channel="4" remember-power="retro-tv-test">
+        <retro-tv-hax-tv channel="4"></retro-tv-hax-tv>
+      </retro-tv>
+    `);
+    await settle(el);
+    expect(el.power).to.be.false;
+    expect(globalThis.localStorage.getItem("retro-tv-test")).to.equal(null);
   });
 
   it("replay restarts the program on air", async () => {

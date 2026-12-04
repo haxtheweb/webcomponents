@@ -5,33 +5,30 @@
 import { LitElement, html, css } from "lit";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
+import {
+  readPreference,
+  writePreference,
+  PREFERENCE_EVENT,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 // the era is shared with every hax.cloud site, and shown as the tab's icon
 import "@haxtheweb/hax-network-bar/lib/hax-traveler-era.js";
 
-/** where the era you landed on is kept, so every HAX screen shows him in it */
-export const HAX_TRAVELER_ERA_KEY = "hax-future-traveler-era";
+/**
+ * the setting that keeps the era you landed on, so every HAX screen shows
+ * him in it (@haxtheweb/utils/lib/user-preferences.js)
+ */
+export const HAX_TRAVELER_ERA_KEY = "hax.travelerEra";
 /** fired on globalThis when one mark changes era, so the others follow */
 const ERA_EVENT = "hax-future-traveler-era-changed";
 
 function readEra() {
-  try {
-    return globalThis.localStorage.getItem(HAX_TRAVELER_ERA_KEY) || "now";
-  } catch {
-    return "now";
-  }
+  return readPreference(HAX_TRAVELER_ERA_KEY, "now") || "now";
 }
 
+// storage can be off (private windows, sandboxed frames): he just forgets,
+// which is fine for an easter egg
 function writeEra(era) {
-  try {
-    if (era === "now") {
-      globalThis.localStorage.removeItem(HAX_TRAVELER_ERA_KEY);
-    } else {
-      globalThis.localStorage.setItem(HAX_TRAVELER_ERA_KEY, era);
-    }
-  } catch {
-    // storage can be off (private windows, sandboxed frames): he just
-    // forgets, which is fine for an easter egg
-  }
+  writePreference(HAX_TRAVELER_ERA_KEY, era === "now" ? undefined : era);
 }
 
 function reducedMotion() {
@@ -100,9 +97,14 @@ export class HaxFutureTravelerMark extends LitElement {
         this._tearTo(era || "now");
       }
     };
+    // another tab moved him, or the setting was cleared
     this._followStorage = (e) => {
-      if (e.key === HAX_TRAVELER_ERA_KEY) {
-        this._tearTo(e.newValue || "now");
+      const d = e && e.detail;
+      if (d && d.key === HAX_TRAVELER_ERA_KEY && d.source !== "write") {
+        const era = d.value || "now";
+        if (era !== this.era) {
+          this._tearTo(era);
+        }
       }
     };
     this.addEventListener("click", this.remix);
@@ -114,12 +116,12 @@ export class HaxFutureTravelerMark extends LitElement {
     // himself so a new placement can't forget
     this.setAttribute("aria-hidden", "true");
     globalThis.addEventListener(ERA_EVENT, this._follow);
-    globalThis.addEventListener("storage", this._followStorage);
+    globalThis.addEventListener(PREFERENCE_EVENT, this._followStorage);
   }
 
   disconnectedCallback() {
     globalThis.removeEventListener(ERA_EVENT, this._follow);
-    globalThis.removeEventListener("storage", this._followStorage);
+    globalThis.removeEventListener(PREFERENCE_EVENT, this._followStorage);
     clearTimeout(this._swapTimer);
     clearTimeout(this._tearTimer);
     super.disconnectedCallback();

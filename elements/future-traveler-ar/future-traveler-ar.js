@@ -3,6 +3,10 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { html, css, nothing } from "lit";
+import {
+  readPreference,
+  writePreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import {
@@ -43,8 +47,8 @@ import {
 } from "./lib/future-traveler-ar-pixel.js";
 import { sceneFor } from "./lib/future-traveler-ar-scenes.js";
 
-/** where HAX keeps the Future Traveler era you are on, and how it says it changed */
-const ERA_KEY = "hax-future-traveler-era";
+/** the setting that keeps the Future Traveler era you are on, and how it says it changed */
+const ERA_KEY = "hax.travelerEra";
 const ERA_EVENT = "hax-future-traveler-era-changed";
 /**
  * The models ship in this package (lib/models/, Apache-2.0, MediaPipe's
@@ -86,13 +90,7 @@ const WORK_H = 120;
 const CAL_SETTLE = 900;
 const CAL_WATCH = 1600;
 
-const readEra = () => {
-  try {
-    return globalThis.localStorage.getItem(ERA_KEY) || "now";
-  } catch {
-    return "now";
-  }
-};
+const readEra = () => readPreference(ERA_KEY, "now") || "now";
 
 /**
  * `future-traveler-ar`
@@ -984,15 +982,8 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
       return;
     }
     this.era = value;
-    try {
-      if (value === "now") {
-        globalThis.localStorage.removeItem(ERA_KEY);
-      } else {
-        globalThis.localStorage.setItem(ERA_KEY, value);
-      }
-    } catch {
-      // storage off: the era holds for this visit
-    }
+    // storage off: the era holds for this visit
+    writePreference(ERA_KEY, value === "now" ? undefined : value);
     globalThis.dispatchEvent(
       new CustomEvent(ERA_EVENT, { detail: { era: value, source: this } }),
     );

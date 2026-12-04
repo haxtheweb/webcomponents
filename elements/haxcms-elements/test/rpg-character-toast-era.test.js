@@ -1,7 +1,11 @@
 import { fixture, expect, html, waitUntil } from "@open-wc/testing";
 import "../lib/core/ui/rpg-character-toast/rpg-character-toast.js";
+import {
+  clearPreference,
+  writePreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 
-const KEY = "hax-future-traveler-era";
+const KEY = "hax.travelerEra";
 const show = () =>
   globalThis.dispatchEvent(
     new CustomEvent("rpg-character-toast-show", {
@@ -10,7 +14,7 @@ const show = () =>
   );
 
 describe("rpg-character-toast in the Future Traveler's era", () => {
-  afterEach(() => globalThis.localStorage.removeItem(KEY));
+  afterEach(() => clearPreference(KEY));
 
   it("wears its own hat today", async () => {
     const el = await fixture(html`<rpg-character-toast></rpg-character-toast>`);
@@ -23,7 +27,7 @@ describe("rpg-character-toast in the Future Traveler's era", () => {
   });
 
   it("wears his helmet and goggles in the era he is in", async () => {
-    globalThis.localStorage.setItem(KEY, "cave");
+    writePreference(KEY, "cave");
     const el = await fixture(html`<rpg-character-toast></rpg-character-toast>`);
     show();
     await waitUntil(

@@ -5,6 +5,7 @@
 import { css, html, unsafeCSS } from "lit";
 import { SimpleToastEl } from "@haxtheweb/simple-toast/lib/simple-toast-el.js";
 import "@haxtheweb/rpg-character/rpg-character.js";
+import { readPreference } from "@haxtheweb/utils/lib/user-preferences.js";
 import "@haxtheweb/future-terminal-text/future-terminal-text.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-button-lite.js";
 import "@haxtheweb/simple-tooltip/simple-tooltip.js";
@@ -427,12 +428,7 @@ export class RPGCharacterToast extends SimpleToastEl {
    * helmet and goggles, drawn in that era, take the place of the hat
    */
   async _eraHelmet() {
-    let era = "now";
-    try {
-      era = globalThis.localStorage.getItem("hax-future-traveler-era") || "now";
-    } catch {
-      era = "now";
-    }
+    const era = readPreference("hax.travelerEra", "now") || "now";
     if (era === "now") {
       this._traveler = null;
       return;

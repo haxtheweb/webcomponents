@@ -279,7 +279,7 @@ class HomageSidebarTheme extends HomageThemeBase {
           </nav>
           ${this.masthead ? `` : this.renderTools()}
         </aside>
-        <main>
+        <main class="haxcms-reading-page">
           ${
             this.withToc && this._folded
               ? html`<div class="page-top">

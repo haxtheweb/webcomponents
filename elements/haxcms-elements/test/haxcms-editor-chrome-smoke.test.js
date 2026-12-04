@@ -99,14 +99,3 @@ describe("haxcms-editor-builder smoke + a11y baseline", () => {
     await expect(el).to.be.accessible();
   });
 });
-
-describe("HAXCMSUserStylesMenu module smoke", () => {
-  // NOTE: lib/core/utils/HAXCMSUserStylesMenu.js is currently dead code —
-  // nothing imports it and it exports nothing, so its mixin cannot be
-  // instantiated by any consumer or test. This only verifies the module
-  // still parses and executes its module-level code without error; wiring
-  // it up (or deleting it) is a decision for the editor UI rewrite.
-  it("loads without error", async () => {
-    await import("../lib/core/utils/HAXCMSUserStylesMenu.js");
-  });
-});

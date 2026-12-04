@@ -137,7 +137,7 @@ class HomageColumnTheme extends HomageThemeBase {
           ${this.renderTools()}
         </div>
       </header>
-      <main class="inner">
+      <main class="inner haxcms-reading-page">
         ${this.renderPageHead()} ${this.renderContent()}
         ${this.renderPageFoot()}
       </main>

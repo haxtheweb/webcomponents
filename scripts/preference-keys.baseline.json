@@ -1,0 +1,10 @@
+{
+  "elements/bullet-check-list/bullet-check-list.js": 1,
+  "elements/ecosystem-theme/lib/ecosystem-connect.js": 2,
+  "elements/hax-body/lib/hax-store.js": 1,
+  "elements/haxcms-elements/lib/core/HAXCMSThemeWiring.js": 1,
+  "elements/haxcms-elements/lib/core/ui/haxcms-goggles.js": 1,
+  "elements/haxcms-elements/lib/core/utils/HAXCMSRememberRoute.js": 1,
+  "elements/lrs-elements/lib/lrs-bridge.js": 1,
+  "elements/user-scaffold/lib/user-scaffold-storage.js": 1
+}

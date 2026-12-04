@@ -2,6 +2,7 @@
  * Copyright 2026 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
  */
+import { readPreference } from "@haxtheweb/utils/lib/user-preferences.js";
 
 /**
  * How each era feels. The Future Traveler's mark keeps the era he was left
@@ -2747,11 +2748,7 @@ export function playEraSound(era, sound) {
 
 /** the era the Future Traveler was left in (hax-future-traveler-mark) */
 export function travelerEra() {
-  try {
-    return globalThis.localStorage.getItem("hax-future-traveler-era") || "now";
-  } catch {
-    return "now";
-  }
+  return readPreference("hax.travelerEra", "now") || "now";
 }
 
 // sounds HAX has recordings of (app-hax/lib/assets/sounds), for today

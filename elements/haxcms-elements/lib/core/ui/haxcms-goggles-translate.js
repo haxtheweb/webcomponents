@@ -20,8 +20,10 @@
  */
 import { I18NManagerStore } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 
+// the translator's unsent list: their work, kept in this browser
 export const TRANSLATE_LIST_KEY = "haxcms-goggles-translate-list";
-export const TRANSLATE_LANG_KEY = "haxcms-goggles-translate-lang";
+// the language they translate into: a setting (user-preferences.js)
+export const TRANSLATE_LANG_KEY = "goggles.language";
 export const TRANSLATE_FORMAT = "hax-i18n/1";
 // the lenses a link can put on (?goggles=<lens>)
 export const LINK_LENSES = ["code", "makers", "flag", "translate"];

@@ -18,6 +18,7 @@ import {
   countRedIncorrect,
   countUndeclaredTracking,
   countLinkRewrites,
+  countStorageWrites,
   secretFindings,
   modelCallFindings,
   registryFindings,
@@ -340,6 +341,20 @@ test("link-rewrites: rewriting http links or upgrading requests counts", () => {
     1,
   );
   assert.equal(countLinkRewrites("const u = new URL(href, base);"), 0);
+});
+
+test("preference-keys: an element's own localStorage writes count", () => {
+  assert.equal(
+    countStorageWrites('globalThis.localStorage.setItem("my-pref", "1");'),
+    1,
+  );
+  assert.equal(countStorageWrites('localStorageSet("my-pref", true);'), 1);
+  assert.equal(
+    countStorageWrites("export function localStorageSet(name, newItem) {"),
+    0,
+  );
+  assert.equal(countStorageWrites('writePreference("myPref", true);'), 0);
+  assert.equal(countStorageWrites('localStorage.getItem("my-pref");'), 0);
 });
 
 test("secrets: high-confidence shapes, allow-listed by hash only", () => {

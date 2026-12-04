@@ -4,12 +4,17 @@
 // mobx store is populated with an in-memory manifest before each fixture so
 // the theme's constructor autoruns (themeData.variables etc.) resolve.
 import { fixture, expect, html } from "@open-wc/testing";
+import {
+  readPreference,
+  writePreference,
+  clearPreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 import "@haxtheweb/replace-tag/replace-tag.js";
 import "../lib/polaris-flex-theme.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import { forceThemeReveal } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSThemeA11yTestHelpers.js";
 
-const LS_KEY = "hax-mobile-menu-menuOpen";
+const LS_KEY = "haxcms-mobile-menu.open";
 
 function makeManifest() {
   return {
@@ -85,7 +90,7 @@ describe("polaris-flex-theme", () => {
       editMode: store.editMode,
       trayStatus: store.trayStatus,
     };
-    savedLS = globalThis.localStorage.getItem(LS_KEY);
+    savedLS = readPreference(LS_KEY, null);
     store.activeId = null;
     store.editMode = false;
     store.trayStatus = "";
@@ -100,9 +105,9 @@ describe("polaris-flex-theme", () => {
     store.editMode = saved.editMode;
     store.trayStatus = saved.trayStatus;
     if (savedLS === null) {
-      globalThis.localStorage.removeItem(LS_KEY);
+      clearPreference(LS_KEY);
     } else {
-      globalThis.localStorage.setItem(LS_KEY, savedLS);
+      writePreference(LS_KEY, savedLS);
     }
   });
 

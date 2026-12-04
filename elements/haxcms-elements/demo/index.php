@@ -185,15 +185,24 @@
     (function () {
       try {
         var ls = globalThis.localStorage;
-        var stored = ls ? ls.getItem('app-hax-darkMode') : null;
-        var dark = stored !== null
-          ? stored === 'true'
-          : !!(globalThis.matchMedia && globalThis.matchMedia('(prefers-color-scheme: dark)').matches);
-        if (dark) {
-          document.body.classList.add('dark-mode');
-        } else {
-          document.body.classList.remove('dark-mode');
+        var dark = null;
+        // the site's own choice: hax.darkMode in the user-scaffold profile
+        try {
+          var m = JSON.parse((ls && ls.getItem('user-scaffold-ltMemory')) || '{}');
+          var p = m && m.profile && m.profile.preferences;
+          if (p && typeof p['hax.darkMode'] === 'boolean') {
+            dark = p['hax.darkMode'];
+          }
+        } catch (e) {}
+        // the key it was kept under before
+        if (dark === null && ls && ls.getItem('app-hax-darkMode') !== null) {
+          dark = ls.getItem('app-hax-darkMode') === 'true';
         }
+        if (dark === null) {
+          dark = !!(globalThis.matchMedia && globalThis.matchMedia('(prefers-color-scheme: dark)').matches);
+        }
+        document.body.classList.toggle('dark-mode', dark);
+        document.body.classList.toggle('light-mode', !dark);
       } catch (e) {}
     })();
   window.HAXCMSContext="php";document.body.removeAttribute('no-js');window.__appCDN="<?php print $HAXCMS->getCDNForDynamic($site);?>";window.__appForceUpgrade=<?php print $site->getForceUpgrade();?>;</script>

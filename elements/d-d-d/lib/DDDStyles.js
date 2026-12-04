@@ -1217,9 +1217,17 @@ export const DDDGlobalStyles = css`
     font-weight: var(--ddd-font-weight-regular);
     letter-spacing: normal;
   }
+  /* a site's own light / dark choice wins over the system's, all the way
+     out to the window (the system can be dark while the site is light) */
+  :root:has(> body.dark-mode),
   body.dark-mode .haxcms-theme-element,
   body.dark-mode {
     color-scheme: only dark;
+  }
+  :root:has(> body.light-mode),
+  body.light-mode .haxcms-theme-element,
+  body.light-mode {
+    color-scheme: only light;
   }
   /* a footnote whose element has not loaded (or never will) still reads as
      a note where it was written, instead of running into the sentence */
