@@ -166,6 +166,21 @@ const APP_HAX_SYSTEM_CALL_ALIASES = {
     operationId: "saveEnabledBlocksPatch",
     method: "PATCH",
   },
+  // the plugin registry (haxcms-nodejs / haxcms-php plugin platform)
+  listSystemPlugins: {
+    operationId: "listSystemPlugins",
+    method: "GET",
+  },
+  enableSystemPlugin: {
+    operationId: "enableSystemPlugin",
+    method: "POST",
+    pathParams: ["plugin"],
+  },
+  disableSystemPlugin: {
+    operationId: "disableSystemPlugin",
+    method: "POST",
+    pathParams: ["plugin"],
+  },
   haxiamAddUserAccess: {
     operationId: "haxiamAddUserAccess",
     method: "POST",

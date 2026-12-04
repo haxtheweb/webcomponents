@@ -236,5 +236,12 @@
   "updates": "Updates",
   "uploaded": "Uploaded",
   "uploads": "Uploads",
-  "warningsCount": "{count} warnings"
+  "warningsCount": "{count} warnings",
+  "extend": "Extend",
+  "plugins": "Plugins",
+  "pluginsDescription": "Turn plugins on and off",
+  "pluginsIntro": "Plugins add features to HAXcms. Turning one on also turns on what it requires; you review every change before it is saved.",
+  "suppliers": "Suppliers",
+  "suppliersDescription": "Install from trusted suppliers",
+  "suppliersIntro": "Trusted places to install plugins, Kits and themes from, and what they offer."
 }
