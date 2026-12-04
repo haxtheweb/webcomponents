@@ -17,7 +17,7 @@ import {
  * service, preconnects and thumbnails included, until it is true.
  *
  * Choices are kept in the consent setting (./user-preferences.js, with the
- * browser's other settings, so Settings on this browser lists and clears
+ * browser's other settings, so My Settings lists and clears
  * them) when storage works, and in memory when it does not. Every change,
  * also one made in another tab or by clearing the setting, fires
  * `hax-consent-changed` on globalThis with `{ service, value }` so open

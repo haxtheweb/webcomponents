@@ -87,7 +87,7 @@ export const PREFERENCE_KEY_PATTERN =
 
 /**
  * Every setting a HAX browser remembers. Each one declares:
- * - group: where the Settings on this browser view lists it
+ * - group: where the My Settings view lists it
  * - sync: "person" (a choice about how this person reads, listens and works;
  *   it may follow them to another device once a backend keeps settings) or
  *   "device" (about this screen or this shared browser: panel positions,
@@ -969,7 +969,7 @@ function ensure(key) {
 }
 
 /**
- * Bring in every old key now (the Settings on this browser view lists them)
+ * Bring in every old key now (the My Settings view lists them)
  */
 export function migrateAllPreferences() {
   Object.keys(HAX_PREFERENCES).forEach((k) => ensure(k));
@@ -1123,7 +1123,7 @@ function adoptEntry(key, sub, legacyKey) {
 }
 
 /**
- * Every setting this browser remembers, for the Settings on this browser
+ * Every setting this browser remembers, for My Settings (Saved on this browser)
  * view: [{ key, group, value }], registered settings first, in registry
  * order, then any the registry does not name.
  */

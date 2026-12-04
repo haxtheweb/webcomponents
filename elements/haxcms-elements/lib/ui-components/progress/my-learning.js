@@ -1317,7 +1317,7 @@ export class MyLearning extends I18NMixin(DDDSuper(LitElement)) {
       clearDevice: "Clear everything on this device",
       clearDeviceDetail:
         "Every site, plus every setting on this browser, such as colour scheme and audio description",
-      settingsOnThisBrowser: "Settings on this browser",
+      changeInMySettings: "Change or clear these in My Settings.",
       cancel: "Cancel",
       clearedSite: "Your learning data for {site} was cleared.",
       clearedDevice: "All learning data on this device was cleared.",
@@ -1382,7 +1382,6 @@ export class MyLearning extends I18NMixin(DDDSuper(LitElement)) {
       _statements: { type: Array, state: true },
       _confirming: { type: Boolean, state: true },
       _clearChoice: { type: String, state: true },
-      _settingsReady: { type: Boolean, state: true },
       _message: { type: String, state: true },
       _wide: { type: Boolean, state: true },
       _allPages: { type: Boolean, state: true },
@@ -2529,9 +2528,6 @@ export class MyLearning extends I18NMixin(DDDSuper(LitElement)) {
         }
         .note {
           margin: var(--ddd-spacing-3) 0 0;
-        }
-        .browser-settings haxcms-browser-settings {
-          margin-top: var(--ddd-spacing-2);
         }
         details summary {
           cursor: pointer;
@@ -4822,23 +4818,8 @@ export class MyLearning extends I18NMixin(DDDSuper(LitElement)) {
         <dd>${last ? this._when(last) : this.t.noValue}</dd>
       </dl>
       <p class="note">${this.t.savedOnDevice}</p>
-      <details class="browser-settings" @toggle="${this._settingsToggled}">
-        <summary>${this.t.settingsOnThisBrowser}</summary>
-        ${
-          this._settingsReady
-            ? html`<haxcms-browser-settings></haxcms-browser-settings>`
-            : nothing
-        }
-      </details>
+      <p class="note">${this.t.changeInMySettings}</p>
     </div>`;
-  }
-  // every setting this browser remembers, to see and clear: loaded the
-  // first time it is opened
-  async _settingsToggled(e) {
-    if (e.target.open && !this._settingsReady) {
-      await import("../../core/ui/haxcms-browser-settings.js");
-      this._settingsReady = true;
-    }
   }
   // a time as "5 minutes ago" / "yesterday", or the date for older ones
   _when(iso) {

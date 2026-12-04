@@ -2662,8 +2662,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       userMenuFor: "User menu for {name}",
       customizeCharacter: "My Character",
       myLearning: "My Learning",
-      settingsOnThisBrowser: "Settings on this browser",
-      privacyChoices: "My Privacy",
+      mySettings: "My Settings",
       toggleSoundEffectsOff: "Toggle sound effects off",
       toggleSoundEffectsOn: "Toggle sound effects on",
       soundEffects: "Sound effects",
@@ -4451,11 +4450,11 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
             ></app-hax-user-menu-button>
             <app-hax-user-menu-button
               slot="main-menu"
-              icon="icons:verified-user"
-              part="privacychoicesbtn"
-              id="privacychoicesbtn"
-              label="${this.t.privacyChoices}"
-              @click="${this._openPrivacyChoicesGuarded}"
+              icon="icons:settings"
+              part="mysettingsbtn"
+              id="mysettingsbtn"
+              label="${this.t.mySettings}"
+              @click="${this._openMySettingsGuarded}"
             ></app-hax-user-menu-button>
             <app-hax-user-menu-button
               slot="main-menu"
@@ -5154,65 +5153,25 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
   }
 
   /**
-   * Settings on this browser (Merlin): every setting HAX remembers here, to
-   * see and clear (ui/haxcms-browser-settings.js, loaded on first use)
+   * My Settings (user menu, Merlin): what HAX keeps about the person using
+   * this browser, Privacy (third-party services) and Saved on this browser
+   * (every remembered setting, to clear), in the same site admin dialog as
+   * My Learning. ui/haxcms-my-settings.js is loaded on first use.
+   * @param {Event} [e]
+   * @param {string} [view] "privacy" (default) or "saved"
    */
-  async _openBrowserSettings(e) {
-    if (e) {
+  async _openMySettings(e, view = "privacy") {
+    if (e && e.preventDefault) {
       e.preventDefault();
       e.stopPropagation();
     }
     this.closeMenu();
-    const { openBrowserSettings } =
-      await import("./ui/haxcms-browser-settings.js");
-    return openBrowserSettings(this, { title: this.t.settingsOnThisBrowser });
-  }
-
-  /**
-   * "My Privacy" in the user menu: every third-party service in the
-   * one consent store (HaxConsent), to change or withdraw, in the same site
-   * admin dialog as My Learning. privacy-choices is loaded on first use.
-   */
-  async _openPrivacyChoices(e) {
-    if (e) {
-      e.preventDefault();
-      e.stopPropagation();
-    }
-    this.closeMenu();
-    await import("@haxtheweb/privacy-choices/privacy-choices.js");
-    const el = globalThis.document.createElement("privacy-choices");
-    // the list scrolls inside, the action bar stays at the bottom
-    el.inDialog = true;
-    const gap = "clamp(0px, 2vw - 8px, 32px)";
-    this.dispatchEvent(
-      new CustomEvent("simple-modal-show", {
-        bubbles: true,
-        composed: true,
-        cancelable: false,
-        detail: {
-          title: this.t.privacyChoices,
-          titleIcon: HaxUiAdminIcons.lock,
-          elements: { content: el },
-          invokedBy: this,
-          clone: false,
-          modal: true,
-          showClose: true,
-          styles: {
-            ...SITE_ADMIN_TITLEBAR_STYLES,
-            ...SITE_ADMIN_MODAL_SIZE,
-            "--simple-modal-width": `min(720px, calc(100vw - 2 * ${gap}))`,
-            "--simple-modal-max-width": "720px",
-            "--simple-modal-height": `min(760px, calc(100dvh - 2 * ${gap}))`,
-            "--simple-modal-max-height": "760px",
-            "--simple-modal-content-padding": "0",
-            "--simple-modal-content-container-background":
-              "light-dark(var(--ddd-theme-default-white), var(--ddd-theme-default-coalyGray))",
-            "--simple-modal-z-index": "100000000",
-          },
-        },
-      }),
-    );
-    return el;
+    const { openMySettings } = await import("./ui/haxcms-my-settings.js");
+    return openMySettings(this, {
+      title: this.t.mySettings,
+      view: view,
+      styles: { ...SITE_ADMIN_TITLEBAR_STYLES, ...SITE_ADMIN_MODAL_SIZE },
+    });
   }
 
   /**
@@ -5644,28 +5603,31 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       context: ["CMS"],
     });
 
-    // every setting this browser remembers, to see and clear
+    // what HAX keeps about the person on this browser: privacy choices and
+    // every remembered setting, to see, change and clear
     SuperDaemonInstance.defineOption({
-      i18n: { context: this, title: "settingsOnThisBrowser" },
-      title: this.t.settingsOnThisBrowser,
-      icon: "settings",
+      i18n: { context: this, title: "mySettings" },
+      title: this.t.mySettings,
+      icon: "icons:settings",
       tags: [
         "CMS",
         "settings",
+        "my settings",
+        "privacy",
+        "consent",
         "browser",
         "preferences",
         "clear",
         "dark mode",
         "sound",
-        "privacy",
       ],
       value: {
         target: this,
-        method: "_openBrowserSettings",
-        args: [],
+        method: "_openMySettings",
+        args: [null, "privacy"],
       },
       eventName: "super-daemon-element-method",
-      path: "CMS/user/settings-on-this-browser",
+      path: "CMS/user/my-settings",
       context: ["CMS"],
     });
 
@@ -11328,8 +11290,8 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
   _openMyLearningGuarded(e) {
     this._siteAdminGuard(() => this._openMyLearning(e));
   }
-  _openPrivacyChoicesGuarded(e) {
-    this._siteAdminGuard(() => this._openPrivacyChoices(e));
+  _openMySettingsGuarded(e) {
+    this._siteAdminGuard(() => this._openMySettings(e));
   }
   _openCharacterBuilderGuarded(e) {
     this._siteAdminGuard(() => this._openCharacterBuilder(e));

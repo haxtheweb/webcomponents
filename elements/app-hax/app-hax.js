@@ -156,13 +156,15 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
   }
 
   /**
-   * Settings on this browser: every setting HAX remembers here, to see and
-   * clear (loaded on first use)
+   * My Settings: what HAX keeps about the person on this browser, Privacy
+   * (third-party services) and Saved on this browser (every remembered
+   * setting, to clear); loaded on first use
+   * @param {string} [view] "privacy" (default) or "saved"
    */
-  async openBrowserSettings() {
-    const { openBrowserSettings } =
-      await import("@haxtheweb/haxcms-elements/lib/core/ui/haxcms-browser-settings.js");
-    return openBrowserSettings(this, { title: this.t.settingsOnThisBrowser });
+  async openMySettings(view = "privacy") {
+    const { openMySettings } =
+      await import("@haxtheweb/haxcms-elements/lib/core/ui/haxcms-my-settings.js");
+    return openMySettings(this, { title: this.t.mySettings, view: view });
   }
 
   /**
@@ -530,7 +532,7 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       goToSite: "Go to site",
       systemSettings: "System Settings",
       gettingStartedTour: "Getting started tour",
-      settingsOnThisBrowser: "Settings on this browser",
+      mySettings: "My Settings",
       joinHaxCommunity: "Join HAX community",
       userTutorials: "User Tutorials",
       gogglesContribute: "Contribute with the goggles",
@@ -727,28 +729,31 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       priority: -20,
       context: ["*", "/"],
     });
-    // every setting this browser remembers, to see and clear
+    // what HAX keeps about the person on this browser: privacy choices and
+    // every remembered setting, to see, change and clear
     SuperDaemonInstance.defineOption({
-      i18n: { context: this, title: "settingsOnThisBrowser" },
-      title: this.t.settingsOnThisBrowser,
-      icon: "settings",
+      i18n: { context: this, title: "mySettings" },
+      title: this.t.mySettings,
+      icon: "icons:settings",
       tags: [
         "Dashboard",
         "settings",
+        "my settings",
+        "privacy",
+        "consent",
         "browser",
         "preferences",
         "clear",
         "dark mode",
         "sound",
-        "privacy",
       ],
       value: {
         target: this,
-        method: "openBrowserSettings",
-        args: [],
+        method: "openMySettings",
+        args: ["privacy"],
       },
       eventName: "super-daemon-element-method",
-      path: "Dashboard/Settings on this browser",
+      path: "Dashboard/My Settings",
       priority: -15,
       context: ["*", "/"],
     });
@@ -2161,6 +2166,15 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
     this._systemSettingsGuard(() => this._openCharacterBuilder());
   }
 
+  _openMySettingsMenuTap(e) {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    this.closeMenu();
+    this._systemSettingsGuard(() => this.openMySettings("privacy"));
+  }
+
   _logoutGuarded() {
     this.closeMenu();
     this._systemSettingsGuard(() => this.logout());
@@ -2962,6 +2976,14 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
                   ></span>
                 </button>
               </div>
+              <app-hax-user-menu-button
+                slot="main-menu"
+                icon="icons:settings"
+                id="mysettingsbtn"
+                part="mysettingsbtn"
+                label="${this.t.mySettings}"
+                @click="${this._openMySettingsMenuTap}"
+              ></app-hax-user-menu-button>
               <app-hax-user-menu-button
                 slot="main-menu"
                 icon="face"

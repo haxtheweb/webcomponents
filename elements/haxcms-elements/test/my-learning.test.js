@@ -1263,24 +1263,15 @@ describe("my-learning dashboard", () => {
     ).to.equal("All learning data on this device was cleared.");
   });
 
-  it("opens Settings on this browser from the preferences", async () => {
-    writePreference("hax.darkMode", true);
+  it("points to My Settings to change or clear the preferences", async () => {
     const el = await make(
       html`<my-learning scope="site" preferences></my-learning>`,
     );
-    const details = el.shadowRoot.querySelector("details.browser-settings");
-    expect(details).to.exist;
-    expect(details.querySelector("summary").textContent.trim()).to.equal(
-      "Settings on this browser",
+    expect(el.shadowRoot.querySelector("details.browser-settings")).to.not
+      .exist;
+    expect(el.shadowRoot.textContent).to.contain(
+      "Change or clear these in My Settings.",
     );
-    details.open = true;
-    await waitUntil(
-      () => el.shadowRoot.querySelector("haxcms-browser-settings"),
-      "settings view drawn",
-    );
-    const view = el.shadowRoot.querySelector("haxcms-browser-settings");
-    await view.updateComplete;
-    expect(view.shadowRoot.textContent).to.contain("Dark mode");
   });
 
   it("updates live when a statement is recorded", async () => {

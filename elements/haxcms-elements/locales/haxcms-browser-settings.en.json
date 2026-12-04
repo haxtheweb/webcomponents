@@ -1,12 +1,11 @@
 {
-  "settingsOnThisBrowser": "Settings on this browser",
   "intro": "HAX remembers these choices in this browser only. Clearing one puts it back to how it starts.",
   "nothingRemembered": "This browser does not remember any HAX settings.",
   "clear": "Clear",
   "clearSetting": "Clear {setting}",
   "clearAll": "Clear all",
   "clearAllConfirm": "Clear every setting on this browser?",
-  "clearAllDetail": "Dark mode, sounds, reading, layouts and the rest go back to how they start. Learning progress is kept.",
+  "clearAllDetail": "Dark mode, sounds, reading, layouts and the rest go back to how they start, and privacy choices are asked again. Learning progress is kept.",
   "cancel": "Cancel",
   "cleared": "{setting} cleared.",
   "clearedAll": "Every setting on this browser was cleared.",
