@@ -84,16 +84,16 @@
           "name": "Sound effects"
         },
         {
-          "name": "Settings"
+          "name": "My Character"
         },
         {
-          "name": "Customize character"
+          "name": "Workbench Settings"
         },
         {
           "name": "Log out"
         }
       ],
-      "active": [[3.8, 1]]
+      "active": [[3.8, 2]]
     },
     {
       "type": "text",
@@ -310,8 +310,8 @@
     {
       "t": 0.3,
       "out": 4.6,
-      "title": "Open Settings",
-      "text": "The user menu has sound effects, Settings, your character and Log out."
+      "title": "Open Workbench Settings",
+      "text": "The user menu has sound effects, your character, Workbench Settings and Log out."
     },
     {
       "t": 4.8,

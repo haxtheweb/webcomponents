@@ -118,6 +118,12 @@ export const DDDSuper = function (SuperClass) {
               },
             },
           },
+          // HAX's own templates for the editor's Templates tab, loaded only
+          // in the editor (lib/DesignSystemTemplates.js, issues#3040)
+          templates: {
+            importer: () => import("@haxtheweb/d-d-d/lib/DDDPatternLibrary.js"),
+            exportName: "dddTemplates",
+          },
           onload: () => {
             // check for css feature support
             if (!CSS.supports("initial-letter", "1")) {
@@ -193,19 +199,23 @@ export { DDD };
 
 export { DDDFonts };
 
-// DDD Atomic Design pattern library -> HAX stax rail activation.
-// DISABLED for now: the publish-into-stax wiring exists in
-// lib/DDDPatternStax.js (see DDDPatternLibrary.js), but we are not
-// populating the stax rail yet. The next step is designing the page-level
-// compositions to turn into patterns before re-enabling this.
-// Follow-up: https://github.com/haxtheweb/issues/issues/3040
-// (parent: https://github.com/haxtheweb/issues/issues/3039)
-//
-// To re-enable, lazy-load and call activateDDDPatternStax() only when the
-// HAX editor is available so sites that just use DDD variables don't pay
-// the registry cost, e.g.:
-//   import("./lib/DDDPatternStax.js").then(
-//     ({ activateDDDPatternStax }) => activateDDDPatternStax(),
-//     () => {},
-//   );
-// gated on globalThis.HaxStore / the "hax-store-ready" event.
+// Design system templates -> the HAX editor's Templates tab
+// (https://github.com/haxtheweb/issues/issues/3040). Each design system names
+// its templates when it registers (DDD's are above); this lists those of the
+// active system, and of the systems it extends, while the editor is open.
+// Nothing loads until a HAX store exists, so sites that only use DDD for
+// styling never fetch the template lists.
+if (globalThis.document && globalThis.addEventListener) {
+  const activateTemplates = () =>
+    import("./lib/DesignSystemTemplates.js").then(
+      ({ activateDesignSystemTemplates }) => activateDesignSystemTemplates(),
+      () => {},
+    );
+  if (globalThis.HaxStore && globalThis.HaxStore.instance) {
+    activateTemplates();
+  } else {
+    globalThis.addEventListener("hax-store-ready", activateTemplates, {
+      once: true,
+    });
+  }
+}

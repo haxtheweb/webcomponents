@@ -498,7 +498,7 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       delete: "Delete page",
       siteSettings: "Site Settings",
       close: "Close",
-      settings: "Settings",
+      settings: "Workbench Settings",
       edit: "Edit",
       configureBlock: "Configure block",
       configure: "Configure",
@@ -606,7 +606,7 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       manageUserAccess: "Manage user access to a site…",
       manageUserAccessName: "Manage user access",
       userMenuFor: "User menu for {name}",
-      customizeCharacter: "Customize character",
+      customizeCharacter: "My Character",
       menuDreaming: "Dreaming",
       myWorkbench: "My Workbench",
       toggleSoundEffectsOff: "Toggle sound effects off",
@@ -2962,6 +2962,12 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
                   ></span>
                 </button>
               </div>
+              <app-hax-user-menu-button
+                slot="main-menu"
+                icon="face"
+                label="${this.t.customizeCharacter}"
+                @click="${this._openCharacterBuilderGuarded}"
+              ></app-hax-user-menu-button>
               ${
                 this._allowSystemSettings()
                   ? html`
@@ -2975,12 +2981,6 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
                     `
                   : ""
               }
-              <app-hax-user-menu-button
-                slot="main-menu"
-                icon="face"
-                label="${this.t.customizeCharacter}"
-                @click="${this._openCharacterBuilderGuarded}"
-              ></app-hax-user-menu-button>
               <app-hax-user-menu-button
                 slot="post-menu"
                 class="logout"

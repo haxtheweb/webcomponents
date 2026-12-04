@@ -1041,7 +1041,7 @@ const boolConverter = {
 
 /**
  * Open my-learning for the whole site in a simple-modal dialog, with the
- * site admin titlebar (the user menu "My learning" item).
+ * site admin titlebar (the user menu "My Learning" item).
  * @param {HTMLElement} origin element the modal events dispatch from
  * @param {Object} [options] { title, scope }
  * @returns {HTMLElement} the my-learning element
@@ -1166,7 +1166,7 @@ export class MyLearning extends I18NMixin(DDDSuper(LitElement)) {
     this._mapRelated = true;
     this.t = {
       ...this.t,
-      myLearning: "My learning",
+      myLearning: "My Learning",
       downloadMyData: "Download my data (xAPI JSON)",
       clear: "Clear",
       clearMyData: "Clear my learning data",

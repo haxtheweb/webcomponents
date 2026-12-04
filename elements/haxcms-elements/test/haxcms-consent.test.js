@@ -61,7 +61,7 @@ describe("haxcms-site-builder Google Analytics consent", () => {
   });
 });
 
-describe("haxcms-site-editor-ui Privacy choices menu item", () => {
+describe("haxcms-site-editor-ui My Privacy menu item", () => {
   let element;
   beforeEach(async () => {
     element = await fixture(
@@ -70,19 +70,22 @@ describe("haxcms-site-editor-ui Privacy choices menu item", () => {
     await aTimeout(0);
   });
 
-  it("sits in the main menu after the character", () => {
+  it("sits in the main menu between My Learning and My Character", () => {
     const menu = element.shadowRoot.querySelector("#user-menu");
     const items = [...menu.querySelectorAll('[slot="main-menu"]')].map(
       (n) => n.getAttribute("part") || n.tagName.toLowerCase(),
     );
     expect(items.indexOf("privacychoicesbtn")).to.equal(
-      items.indexOf("customizecharacterbtn") + 1,
+      items.indexOf("mylearningbtn") + 1,
+    );
+    expect(items.indexOf("customizecharacterbtn")).to.equal(
+      items.indexOf("privacychoicesbtn") + 1,
     );
     expect(
       element.shadowRoot
         .querySelector("#privacychoicesbtn")
         .getAttribute("label"),
-    ).to.equal("Privacy choices");
+    ).to.equal("My Privacy");
   });
 
   it("opens privacy-choices in a dialog", async () => {
@@ -103,7 +106,7 @@ describe("haxcms-site-editor-ui Privacy choices menu item", () => {
       });
     }
     expect(detail).to.not.equal(null);
-    expect(detail.title).to.equal("Privacy choices");
+    expect(detail.title).to.equal("My Privacy");
     expect(detail.modal).to.equal(true);
     expect(detail.elements.content.tagName.toLowerCase()).to.equal(
       "privacy-choices",

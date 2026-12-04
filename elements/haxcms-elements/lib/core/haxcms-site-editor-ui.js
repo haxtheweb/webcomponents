@@ -2660,10 +2660,10 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       pasteUrlInSearchBoxAboveAndPressEnter:
         "Paste URL in search box above and press Enter",
       userMenuFor: "User menu for {name}",
-      customizeCharacter: "Customize character",
-      myLearning: "My learning",
+      customizeCharacter: "My Character",
+      myLearning: "My Learning",
       settingsOnThisBrowser: "Settings on this browser",
-      privacyChoices: "Privacy choices",
+      privacyChoices: "My Privacy",
       toggleSoundEffectsOff: "Toggle sound effects off",
       toggleSoundEffectsOn: "Toggle sound effects on",
       soundEffects: "Sound effects",
@@ -4441,6 +4441,29 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
               slot="main-menu"
               name="haxcms-site-editor-ui-main-menu"
             ></slot>
+            <app-hax-user-menu-button
+              slot="main-menu"
+              icon="social:school"
+              part="mylearningbtn"
+              id="mylearningbtn"
+              label="${this.t.myLearning}"
+              @click="${this._openMyLearningGuarded}"
+            ></app-hax-user-menu-button>
+            <app-hax-user-menu-button
+              slot="main-menu"
+              icon="icons:verified-user"
+              part="privacychoicesbtn"
+              id="privacychoicesbtn"
+              label="${this.t.privacyChoices}"
+              @click="${this._openPrivacyChoicesGuarded}"
+            ></app-hax-user-menu-button>
+            <app-hax-user-menu-button
+              slot="main-menu"
+              icon="face"
+              part="customizecharacterbtn"
+              label="${this.t.customizeCharacter}"
+              @click="${this._openCharacterBuilderGuarded}"
+            ></app-hax-user-menu-button>
             <!-- the row's own button is the one tab stop (it follows this
                  link on click / Enter); the link itself stays out of the
                  tab order so the item isn't focused twice -->
@@ -4458,29 +4481,6 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
                 part="mysitesbtn"
               ></app-hax-user-menu-button>
             </a>
-            <app-hax-user-menu-button
-              slot="main-menu"
-              icon="social:school"
-              part="mylearningbtn"
-              id="mylearningbtn"
-              label="${this.t.myLearning}"
-              @click="${this._openMyLearningGuarded}"
-            ></app-hax-user-menu-button>
-            <app-hax-user-menu-button
-              slot="main-menu"
-              icon="face"
-              part="customizecharacterbtn"
-              label="${this.t.customizeCharacter}"
-              @click="${this._openCharacterBuilderGuarded}"
-            ></app-hax-user-menu-button>
-            <app-hax-user-menu-button
-              slot="main-menu"
-              icon="icons:verified-user"
-              part="privacychoicesbtn"
-              id="privacychoicesbtn"
-              label="${this.t.privacyChoices}"
-              @click="${this._openPrivacyChoicesGuarded}"
-            ></app-hax-user-menu-button>
             <slot
               slot="post-menu"
               name="haxcms-site-editor-ui-post-menu"
@@ -5137,7 +5137,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
   }
 
   /**
-   * "My learning" in the user menu: the learner dashboard for the whole
+   * "My Learning" in the user menu: the learner dashboard for the whole
    * site in a dialog (my-learning, loaded on first use)
    */
   async _openMyLearning(e) {
@@ -5169,9 +5169,9 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
   }
 
   /**
-   * "Privacy choices" in the user menu: every third-party service in the
+   * "My Privacy" in the user menu: every third-party service in the
    * one consent store (HaxConsent), to change or withdraw, in the same site
-   * admin dialog as My learning. privacy-choices is loaded on first use.
+   * admin dialog as My Learning. privacy-choices is loaded on first use.
    */
   async _openPrivacyChoices(e) {
     if (e) {

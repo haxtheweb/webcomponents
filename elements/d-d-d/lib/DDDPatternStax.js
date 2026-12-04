@@ -25,6 +25,7 @@ import {
   HAX_CAPABILITY,
   resolveHaxCapabilityReport,
 } from "./DDDPatternLibrary.js";
+import { activateDesignSystemTemplates } from "./DesignSystemTemplates.js";
 
 /**
  * Build the stax details metadata (title, description, tags, etc).
@@ -55,50 +56,6 @@ function patternPassesGate(pattern) {
   return (pattern.components || []).every(
     (tag) => HAX_CAPABILITY[tag] === true,
   );
-}
-
-/**
- * Get the HaxStore if available.
- * @returns {object|null}
- */
-function getHaxStore() {
-  if (
-    globalThis.HaxStore &&
-    typeof globalThis.HaxStore.requestAvailability === "function"
-  ) {
-    try {
-      return globalThis.HaxStore.requestAvailability();
-    } catch {
-      return null;
-    }
-  }
-  return null;
-}
-
-/**
- * Is DDD the active design system? Only publish DDD patterns when it is.
- * @returns {boolean}
- */
-function isDDDActive() {
-  if (
-    globalThis.DesignSystemManager &&
-    typeof globalThis.DesignSystemManager.requestAvailability === "function"
-  ) {
-    try {
-      const manager = globalThis.DesignSystemManager.requestAvailability();
-      if (!manager) {
-        return false;
-      }
-      // DDD-capable dialects (systems that extend "ddd") keep DDD patterns
-      if (typeof manager.isActiveCompatible === "function") {
-        return manager.isActiveCompatible("ddd");
-      }
-      return manager.active === "ddd";
-    } catch {
-      return false;
-    }
-  }
-  return false;
 }
 
 /**
@@ -250,26 +207,15 @@ export async function publishDDDPatternsToHax(store) {
 }
 
 /**
- * One-time activation. Waits for the HAX store to be ready and DDD to be the
- * active design system, then publishes. Safe to call multiple times; the
- * store flag prevents double-registration.
+ * Activation for the editor's templates. DDD's templates now publish through
+ * the path every design system shares (DesignSystemTemplates.js), so this
+ * starts that path; d-d-d.js already does when a HAX store appears. The
+ * other publish types in this module (block organisms, demoSchema
+ * overrides) are left as recipes and are not listed in the editor.
  * @returns {void}
  */
 export function activateDDDPatternStax() {
-  const KEY = "__dddPatternStaxPublished";
-  async function tryPublish() {
-    const store = getHaxStore();
-    if (!store || store[KEY] || !isDDDActive()) {
-      return;
-    }
-    store[KEY] = true;
-    await publishDDDPatternsToHax(store);
-  }
-  tryPublish();
-  if (globalThis.addEventListener) {
-    globalThis.addEventListener("hax-store-ready", tryPublish, { once: true });
-    globalThis.addEventListener("design-system-active-changed", tryPublish);
-  }
+  activateDesignSystemTemplates();
 }
 
 /**
