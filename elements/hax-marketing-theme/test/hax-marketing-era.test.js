@@ -35,4 +35,23 @@ describe("hax-marketing-era", () => {
     expect(paintEra(host, "now")).to.equal(false);
     expect(host.style.getPropertyValue("--ddd-palette-color-1")).to.equal("");
   });
+  it("gives back a theme's own palette for today", () => {
+    const host = document.createElement("div");
+    host.style.setProperty("--ddd-palette-color-1", "rebeccapurple");
+    paintEra(host, "cave");
+    expect(host.style.getPropertyValue("--ddd-palette-color-1")).to.not.equal(
+      "rebeccapurple",
+    );
+    // the theme changes its own color while he is away
+    host.style.setProperty("--ddd-palette-color-4", "teal");
+    paintEra(host, "egypt");
+    paintEra(host, "now");
+    expect(host.style.getPropertyValue("--ddd-palette-color-1")).to.equal(
+      "rebeccapurple",
+    );
+    expect(host.style.getPropertyValue("--ddd-palette-color-4")).to.equal(
+      "teal",
+    );
+    expect(host.style.getPropertyValue("--ddd-palette-color-2")).to.equal("");
+  });
 });

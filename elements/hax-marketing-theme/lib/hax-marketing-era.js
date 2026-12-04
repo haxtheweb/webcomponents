@@ -53,19 +53,39 @@ export function eraPaletteSlots(era) {
 }
 
 const SLOTS = [1, 2, 3, 4, 5, 6, 7].map((n) => `--ddd-palette-color-${n}`);
+// per host: the values the era wrote, and what was there before it (a theme
+// that extends this one may set its own palette slots on the host)
+const WROTE = new WeakMap();
+const BEFORE = new WeakMap();
 
 /**
- * Put the era's palette on `host` (and so on everything inside it), or take
- * it off for today. Returns whether an era palette is now showing.
+ * Put the era's palette on `host` (and so on everything inside it), or put
+ * back what was there before for today. A value someone else sets on the
+ * host while an era shows is kept, and is what today brings back.
+ * Returns whether an era palette is now showing.
  */
 export function paintEra(host, era) {
   const slots = eraPaletteSlots(era);
+  const wrote = WROTE.get(host) || {};
+  const before = BEFORE.get(host) || {};
   SLOTS.forEach((name) => {
+    const now = host.style.getPropertyValue(name).trim();
+    if (now !== wrote[name]) {
+      before[name] = now;
+    }
     if (slots) {
       host.style.setProperty(name, slots[name]);
+      wrote[name] = slots[name];
     } else {
-      host.style.removeProperty(name);
+      if (before[name]) {
+        host.style.setProperty(name, before[name]);
+      } else {
+        host.style.removeProperty(name);
+      }
+      delete wrote[name];
     }
   });
+  WROTE.set(host, wrote);
+  BEFORE.set(host, before);
   return !!slots;
 }
