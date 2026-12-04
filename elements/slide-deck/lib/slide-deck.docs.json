@@ -2,7 +2,7 @@
   "tag": "slide-deck",
   "folder": "slide-deck",
   "package": "@haxtheweb/slide-deck",
-  "version": "26.11.0",
+  "version": "26.12.0",
   "license": "Apache-2.0",
   "title": "Slide deck",
   "description": "Present an imported PowerPoint deck slide by slide, with speaker notes and optional narration recorded per slide.",

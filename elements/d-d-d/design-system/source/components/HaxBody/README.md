@@ -2,7 +2,7 @@
 
 A full on Headless authoring experience as a single tag. The ultimate.
 
-- Package `@haxtheweb/hax-body` 26.11.0
+- Package `@haxtheweb/hax-body` 26.12.0
 
 ## Usage
 

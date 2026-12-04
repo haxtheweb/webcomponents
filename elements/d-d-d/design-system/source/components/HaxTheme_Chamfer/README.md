@@ -2,7 +2,7 @@
 
 Fixed-width HAXcms theme with a left navigation column and a chamfered.
 
-- Package `@haxtheweb/chamfer-theme` 26.11.0
+- Package `@haxtheweb/chamfer-theme` 26.12.0
 
 ## Using it
 

@@ -2,7 +2,7 @@
 
 A customizable toolbar.
 
-- Package `@haxtheweb/simple-toolbar` 26.11.0
+- Package `@haxtheweb/simple-toolbar` 26.12.0
 
 ## Usage
 
