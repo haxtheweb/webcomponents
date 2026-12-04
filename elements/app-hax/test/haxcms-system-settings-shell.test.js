@@ -20,12 +20,9 @@ describe("haxcms-system-settings HAX UI shell", () => {
     const keys = (group) =>
       el.panelList.filter((p) => p.group === group).map((p) => p.key);
     // Blocks stays where it is in the primary list
-    expect(keys("primary")).to.deep.equal([
-      "status",
-      "skeletons",
-      "themes",
-      "blocks",
-    ]);
+    expect(keys("primary")).to.deep.equal(["status", "themes", "blocks"]);
+    // Extend: Plugins first, then Kits, then Suppliers (coming soon)
+    expect(keys("extend")).to.deep.equal(["plugins", "skeletons", "suppliers"]);
     expect(keys("advanced")).to.deep.equal([
       "media",
       "configuration",

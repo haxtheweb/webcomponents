@@ -1,0 +1,219 @@
+import { expect, fixture, html } from "@open-wc/testing";
+import "../lib/v2/admin/haxcms-system-extend.js";
+
+/** a registry like GET /system/api/v1/plugins answers, with each case */
+function registry() {
+  return [
+    { id: "outline", title: "Outline", enabled: true, required: true },
+    { id: "log", title: "Log", enabled: true, locked: true },
+    {
+      id: "quick-poll",
+      title: "Quick poll",
+      enabled: true,
+      dependencies: ["poll-results"],
+    },
+    { id: "poll-results", title: "Poll results", enabled: true },
+    {
+      id: "comments",
+      title: "Page comments",
+      enabled: false,
+      dependencies: ["comments-store@^0.9"],
+      suggests: ["notify-editors"],
+    },
+    { id: "comments-store", title: "Comment storage", enabled: false },
+    { id: "notify-editors", title: "Notify editors", enabled: false },
+    {
+      id: "lti",
+      title: "LTI 1.3",
+      enabled: false,
+      dependencies: ["oauth-keys"],
+    },
+    {
+      id: "answer-guard",
+      title: "Answer guard",
+      enabled: false,
+      dependencies: ["lti"],
+    },
+    { id: "stripe", title: "Stripe", enabled: false, blocked: true },
+  ].map((p) =>
+    Object.assign({ status: p.enabled ? "active" : "available" }, p),
+  );
+}
+
+/** stands in for app-hax's backend API: records calls, answers like the backend */
+function fakeApi(fail = []) {
+  const calls = [];
+  globalThis.AppHaxAPI = {
+    instance: {
+      async makeCall(key, data) {
+        calls.push([key, data && data.plugin]);
+        if (key === "listSystemPlugins") {
+          return { status: 200, data: registry() };
+        }
+        if (fail.includes(data.plugin)) {
+          return { status: 500, data: { message: "install hook failed" } };
+        }
+        return { status: 200, data: { id: data.plugin, status: "active" } };
+      },
+    },
+  };
+  return calls;
+}
+
+async function make(fail = []) {
+  const calls = fakeApi(fail);
+  const el = await fixture(
+    html`<haxcms-system-extend view="plugins"></haxcms-system-extend>`,
+  );
+  await el.load(true);
+  await el.updateComplete;
+  return { el, calls };
+}
+
+const p = (el, id) => el.items.find((x) => x.id === id);
+
+describe("haxcms-system-extend: plugins", () => {
+  afterEach(() => {
+    delete globalThis.AppHaxAPI;
+  });
+
+  it("lists the registry with a switch per plugin", async () => {
+    const { el } = await make();
+    expect(el.items.length).to.equal(10);
+    const switches = el.shadowRoot.querySelectorAll(
+      'li.plugin [role="switch"]',
+    );
+    expect(switches.length).to.equal(10);
+    expect(switches[0].getAttribute("aria-label")).to.equal("Turn off Outline");
+  });
+
+  it("turning a plugin on turns on what it requires", async () => {
+    const { el } = await make();
+    el._toggle(p(el, "comments"));
+    expect(el._isOn("comments")).to.be.true;
+    expect(el._isOn("comments-store")).to.be.true;
+    expect(el._staged).to.deep.equal({
+      comments: true,
+      "comments-store": true,
+    });
+    // and what it pulled on cannot be turned off while it is on
+    const lock = el._lock(p(el, "comments-store"));
+    expect(lock.reason).to.contain("Page comments depends on it");
+    // turning it back off releases what it pulled on
+    el._toggle(p(el, "comments"));
+    expect(el._staged).to.deep.equal({});
+    expect(el.dirty).to.be.false;
+  });
+
+  it("refuses to turn on a plugin whose requirements are not installed", async () => {
+    const { el } = await make();
+    expect(el._lock(p(el, "lti")).reason).to.contain("oauth-keys");
+    // the chain: answer-guard needs lti, which needs oauth-keys
+    expect(el._lock(p(el, "answer-guard")).reason).to.contain("oauth-keys");
+    el._toggle(p(el, "lti"));
+    expect(el.dirty).to.be.false;
+  });
+
+  it("keeps on what an enabled plugin depends on", async () => {
+    const { el } = await make();
+    expect(el._lock(p(el, "poll-results")).reason).to.contain("Quick poll");
+    // turning the dependent off first frees it
+    el._toggle(p(el, "quick-poll"));
+    expect(el._lock(p(el, "poll-results"))).to.equal(null);
+  });
+
+  it("never moves required, locked or blocked plugins", async () => {
+    const { el } = await make();
+    ["outline", "log", "stripe"].forEach((id) => {
+      el._toggle(p(el, id));
+      expect(el._lock(p(el, id))).to.not.equal(null);
+    });
+    expect(el.dirty).to.be.false;
+  });
+
+  it("offers what works well with a plugin, without forcing it", async () => {
+    const { el } = await make();
+    el._toggle(p(el, "comments"));
+    expect(el._recommendations()).to.deep.equal({
+      "notify-editors": ["comments"],
+    });
+    expect(el._isOn("notify-editors")).to.be.false;
+  });
+
+  it("saves in order: what is needed first, dependents off first", async () => {
+    const { el, calls } = await make();
+    el._toggle(p(el, "comments"));
+    el._toggle(p(el, "quick-poll"));
+    el._toggle(p(el, "poll-results"));
+    const saved = el.save();
+    await el.updateComplete;
+    expect(el.shadowRoot.querySelector("dialog#review").open).to.be.true;
+    el._picks = { "notify-editors": true };
+    await el._confirm();
+    expect(await saved).to.be.true;
+    const changes = calls.filter((c) => c[0] !== "listSystemPlugins");
+    expect(changes).to.deep.equal([
+      ["disableSystemPlugin", "quick-poll"],
+      ["disableSystemPlugin", "poll-results"],
+      ["enableSystemPlugin", "comments-store"],
+      ["enableSystemPlugin", "comments"],
+      ["enableSystemPlugin", "notify-editors"],
+    ]);
+    expect(el.dirty).to.be.false;
+  });
+
+  it("stops at a failure, says so and keeps what the registry reports", async () => {
+    const { el, calls } = await make(["comments-store"]);
+    const reads = () =>
+      calls.filter((c) => c[0] === "listSystemPlugins").length;
+    const before = reads();
+    el._toggle(p(el, "comments"));
+    const saved = el.save();
+    await el.updateComplete;
+    await el._confirm();
+    expect(el._progress.map((s) => s.state)).to.deep.equal([
+      "failed",
+      "skipped",
+    ]);
+    expect(el._notice.tone).to.equal("danger");
+    expect(el._notice.text).to.contain("install hook failed");
+    // the list was read again
+    expect(reads()).to.equal(before + 1);
+    el._closeReview(false);
+    expect(await saved).to.be.false;
+  });
+
+  it("tells the settings dialog when it has unsaved changes", async () => {
+    const { el } = await make();
+    let dirty = null;
+    el.addEventListener("haxcms-extend-dirty", (e) => {
+      dirty = e.detail.dirty;
+    });
+    el._toggle(p(el, "comments"));
+    await el.updateComplete;
+    expect(dirty).to.be.true;
+    el.discard();
+    await el.updateComplete;
+    expect(dirty).to.be.false;
+  });
+
+  it("is accessible", async () => {
+    const { el } = await make();
+    el._expanded = { comments: true };
+    await el.updateComplete;
+    await expect(el).shadowDom.to.be.accessible();
+  });
+});
+
+describe("haxcms-system-extend: suppliers", () => {
+  it("shows what is coming, with every control off", async () => {
+    const el = await fixture(
+      html`<haxcms-system-extend view="suppliers"></haxcms-system-extend>`,
+    );
+    expect(el.shadowRoot.textContent).to.contain("Coming soon");
+    const buttons = [...el.shadowRoot.querySelectorAll("button, input")];
+    expect(buttons.length).to.be.greaterThan(0);
+    buttons.forEach((b) => expect(b.disabled).to.be.true);
+    await expect(el).shadowDom.to.be.accessible();
+  });
+});

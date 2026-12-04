@@ -30,6 +30,7 @@ import {
 import { MicroFrontendRegistry } from "@haxtheweb/micro-frontend-registry/micro-frontend-registry.js";
 import { waitForAppHAXSystemApiRegistryReady } from "../app-hax-system-api-registry.js";
 import "./haxcms-system-allowed-blocks.js";
+import "./haxcms-system-extend.js";
 // imported here rather than left to simple-fields' dynamic import, whose
 // base path only resolves in the published node_modules layout
 // (https://github.com/haxtheweb/issues/issues/3208)
@@ -310,6 +311,16 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
       systemSettingsSections: "System settings sections",
       advanced: "Advanced",
       soon: "Soon",
+      extend: "Extend",
+      plugins: "Plugins",
+      pluginsDescription: "Turn plugins on and off",
+      pluginsIntro:
+        "Plugins add features to HAXcms. Turning one on also turns on what it requires; you review every change before it is saved.",
+      suppliers: "Suppliers",
+      suppliersDescription: "Install from trusted suppliers",
+      suppliersIntro:
+        "Trusted places to install plugins, Kits and themes from, and what they offer.",
+
       collapse: "Collapse",
       expand: "Expand",
       collapseMenu: "Collapse menu",
@@ -1212,15 +1223,6 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
         panelType: "status",
       },
       {
-        key: "skeletons",
-        label: this.t.skeletons,
-        icon: HaxUiAdminIcons.structure,
-        group: "primary",
-        description: this.t.availableStarterStructures,
-        intro: this.t.skeletonsIntro,
-        panelType: "skeletons",
-      },
-      {
         key: "themes",
         label: this.t.themes,
         icon: HaxUiAdminIcons.theme,
@@ -1238,6 +1240,34 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
         intro: this.t.blocksPanelIntro,
         panelType: "blocks",
         disabled: true,
+      },
+      {
+        key: "plugins",
+        label: this.t.plugins,
+        icon: HaxUiAdminIcons.components,
+        group: "extend",
+        description: this.t.pluginsDescription,
+        intro: this.t.pluginsIntro,
+        panelType: "extend",
+      },
+      {
+        key: "skeletons",
+        label: this.t.skeletons,
+        icon: HaxUiAdminIcons.structure,
+        group: "extend",
+        description: this.t.availableStarterStructures,
+        intro: this.t.skeletonsIntro,
+        panelType: "skeletons",
+      },
+      {
+        key: "suppliers",
+        label: this.t.suppliers,
+        icon: HaxUiAdminIcons.community,
+        group: "extend",
+        description: this.t.suppliersDescription,
+        intro: this.t.suppliersIntro,
+        panelType: "extend",
+        soon: true,
       },
       {
         key: "media",
@@ -1890,7 +1920,10 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
     if (!panel) {
       return false;
     }
-    return !["status", "blocks"].includes(panel.key);
+    // the Extend panels keep their own action bar and review
+    return (
+      !["status", "blocks"].includes(panel.key) && panel.panelType !== "extend"
+    );
   }
 
   _buildSavePayload(panelKey, values) {
@@ -1939,6 +1972,13 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
   async _saveActivePanel() {
     const panelKey = this.activePanel;
     if (!panelKey || this.panelSaving) {
+      return;
+    }
+    if (panelKey === "plugins") {
+      // plugins save through their own review, which lists every change
+      const extend = this._extendElement();
+      const saved = extend ? await extend.save() : false;
+      this._saveTone = saved ? "saved" : "";
       return;
     }
     const panel = this._getPanelByKey(panelKey);
@@ -3620,6 +3660,9 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
   }
 
   _isPanelDirty(panelKey = "") {
+    if (panelKey === "plugins") {
+      return !!this._extendDirty;
+    }
     if (!panelKey || !this.__loadedPanelValues) {
       return false;
     }
@@ -3699,6 +3742,14 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
   }
 
   _discardPanel(panelKey = this.activePanel) {
+    if (panelKey === "plugins") {
+      const extend = this._extendElement();
+      if (extend) {
+        extend.discard();
+      }
+      this._extendDirty = false;
+      return;
+    }
     if (!this.__loadedPanelValues || !this.__loadedPanelValues[panelKey]) {
       return;
     }
@@ -3714,6 +3765,18 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
   /* ------------------------------------------------------------------
    * Navigation
    * ---------------------------------------------------------------- */
+
+  /** the Extend element on the open panel, when there is one */
+  _extendElement() {
+    return this.shadowRoot
+      ? this.shadowRoot.querySelector("haxcms-system-extend")
+      : null;
+  }
+
+  _onExtendDirty(e) {
+    this._extendDirty = !!(e && e.detail && e.detail.dirty);
+    this.requestUpdate();
+  }
 
   _navigatePanel(panelKey = "", e = null) {
     if (e) {
@@ -4129,7 +4192,7 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
    * ---------------------------------------------------------------- */
 
   _railBadge(panel) {
-    if (panel.disabled) {
+    if (panel.disabled || (panel.soon && !this._isPanelDirty(panel.key))) {
       return html`<span class="rail-badge" data-tone="soon"
         >${this.t.soon}</span
       >`;
@@ -4238,6 +4301,7 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
 
   _renderRail() {
     const primary = this.panelList.filter((panel) => panel.group === "primary");
+    const extend = this.panelList.filter((panel) => panel.group === "extend");
     const advanced = this.panelList.filter(
       (panel) => panel.group === "advanced",
     );
@@ -4269,6 +4333,16 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
         <ul>
           ${primary.map((panel) => this._renderRailItem(panel))}
         </ul>
+        ${
+          extend.length
+            ? html`<div class="rail-label">
+                  <span class="label">${this.t.extend}</span>
+                </div>
+                <ul>
+                  ${extend.map((panel) => this._renderRailItem(panel))}
+                </ul>`
+            : nothing
+        }
         <div class="rail-label">
           <span class="label">${this.t.advanced}</span>
         </div>
@@ -5418,6 +5492,12 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
     }
     if (panel.panelType === "blocks") {
       return this._renderBlocksPanel();
+    }
+    if (panel.panelType === "extend") {
+      return html`<haxcms-system-extend
+        view="${panel.key}"
+        @haxcms-extend-dirty="${this._onExtendDirty}"
+      ></haxcms-system-extend>`;
     }
     if (panel.panelType === "custom-code") {
       return this._renderCustomCodePanel();
