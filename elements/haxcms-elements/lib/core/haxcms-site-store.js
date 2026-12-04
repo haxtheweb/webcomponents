@@ -76,6 +76,19 @@ export function normalizeOutlineId(value) {
  * @param {Array} items manifest items (mutated as described above)
  * @returns {Array<string|symbol>} ids in order
  */
+/**
+ * Mark the page light or dark from the site's own choice: always one of
+ * body.dark-mode / body.light-mode, so a light site stays light when the
+ * system is dark (DDDGlobalStyles sets color-scheme from them)
+ * @param {boolean} dark
+ */
+export function applySiteColorScheme(dark) {
+  const body = globalThis.document && globalThis.document.body;
+  if (body) {
+    body.classList.toggle("dark-mode", !!dark);
+    body.classList.toggle("light-mode", !dark);
+  }
+}
 export const OUTLINE_NO_ID = Symbol("outline item with an empty id");
 export function outlineOrderIds(items) {
   const tree = JsonOutlineSchema.prototype.unflattenItems.call(
@@ -252,12 +265,15 @@ class Store {
     this.jwt = null;
     this.connectionValidated = false;
     this.soundStatus = getDefaultSoundStatus();
-    this.darkMode = !readPreference("hax.darkMode", null)
-      ? !!(
-          globalThis.matchMedia &&
-          globalThis.matchMedia("(prefers-color-scheme: dark)").matches
-        )
-      : true;
+    // the person's choice, light or dark; with none, the system's
+    const savedDark = readPreference("hax.darkMode", null);
+    this.darkMode =
+      typeof savedDark === "boolean"
+        ? savedDark
+        : !!(
+            globalThis.matchMedia &&
+            globalThis.matchMedia("(prefers-color-scheme: dark)").matches
+          );
     // dark mode and sound are one setting for the dashboard and every
     // site: follow a change made elsewhere (another tab, Settings on this
     // browser). Clearing leaves this page as it is until the next visit.

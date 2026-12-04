@@ -19,7 +19,11 @@ import {
   sanitizeNodeTree,
 } from "@haxtheweb/utils/lib/sanitize.js";
 import { autorun, toJS } from "mobx";
-import { store, HAXcmsStore } from "./haxcms-site-store.js";
+import {
+  store,
+  HAXcmsStore,
+  applySiteColorScheme,
+} from "./haxcms-site-store.js";
 import { HaxConsent } from "@haxtheweb/utils/lib/hax-consent.js";
 import {
   adoptHeldIframes,
@@ -1400,11 +1404,7 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
         if (!store.previewMode && !store.inPreviewFrame) {
           writePreference("hax.darkMode", _mobx_val_0);
         }
-        if (_mobx_val_1) {
-          globalThis.document.body.classList.add("dark-mode");
-        } else {
-          globalThis.document.body.classList.remove("dark-mode");
-        }
+        applySiteColorScheme(_mobx_val_1);
         this._checkSvgContrast();
       });
     });

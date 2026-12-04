@@ -187,12 +187,15 @@ class Store {
       this.site.license = null;
     }
     this.step = this.stepTest(null);
-    this.darkMode = !readPreference("hax.darkMode", null)
-      ? !!(
-          globalThis.matchMedia &&
-          globalThis.matchMedia("(prefers-color-scheme: dark)").matches
-        )
-      : true;
+    // the person's choice, light or dark; with none, the system's
+    const savedDark = readPreference("hax.darkMode", null);
+    this.darkMode =
+      typeof savedDark === "boolean"
+        ? savedDark
+        : !!(
+            globalThis.matchMedia &&
+            globalThis.matchMedia("(prefers-color-scheme: dark)").matches
+          );
     // dark mode and sound are one setting for the dashboard and every
     // site: follow a change made elsewhere (another tab, Settings on this
     // browser). Clearing leaves this page as it is until the next visit.

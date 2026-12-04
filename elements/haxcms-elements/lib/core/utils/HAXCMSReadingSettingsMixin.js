@@ -820,8 +820,10 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
       }
       const place = this.__readingPlaces[this.__readingAt] || {};
       const b = btn.getBoundingClientRect();
+      // its natural height first; capped again below when it can't fit
+      panel.style.maxHeight = "";
       const w = panel.offsetWidth;
-      const h = panel.offsetHeight;
+      let h = panel.offsetHeight;
       const vw = globalThis.innerWidth || 0;
       const vh = globalThis.innerHeight || 0;
       let left;
@@ -834,10 +836,19 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
         top = b.top;
       } else {
         left = place.direction === "right" ? b.left : b.right - w;
-        top = b.bottom + GAP;
-        if (top + h > vh - GAP && b.top - GAP - h >= GAP) {
-          top = b.top - GAP - h;
+        const below = vh - b.bottom - 2 * GAP;
+        const above = b.top - 2 * GAP;
+        // below, else above; when neither fits, the roomier side scrolls,
+        // so the panel never covers the button that closes it
+        if (h > below && h > above) {
+          h = Math.max(below, above);
+          panel.style.maxHeight = `${Math.round(h)}px`;
         }
+        top = h <= below ? b.bottom + GAP : b.top - GAP - h;
+        panel.style.top = `${Math.round(top)}px`;
+        left = Math.max(GAP, Math.min(left, vw - w - GAP));
+        panel.style.left = `${Math.round(left)}px`;
+        return;
       }
       left = Math.max(GAP, Math.min(left, vw - w - GAP));
       top = Math.max(GAP, Math.min(top, vh - h - GAP));

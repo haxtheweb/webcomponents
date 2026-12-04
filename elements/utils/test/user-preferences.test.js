@@ -15,6 +15,9 @@ import {
   HAX_PREFERENCES,
   PREFERENCE_KEY_PATTERN,
   MEDIA_TRANSCRIPT_PLACEMENT,
+  registryProblems,
+  describePreferences,
+  matchesSchema,
 } from "../lib/user-preferences.js";
 
 // a Storage of its own so the real one is never touched
@@ -84,7 +87,8 @@ describe("user-preferences", () => {
     // the first old key found wins, and every one is removed
     s.setItem("haxcms-site-admin-rail-collapsed", "1");
     s.setItem("haxcms-system-settings-rail-collapsed", "0");
-    expect(readPreference("admin.railCollapsed")).to.equal(false);
+    // false is the default: nothing stored, and the later "1" is not taken
+    expect(readPreference("admin.railCollapsed", false)).to.equal(false);
     expect(s.getItem("haxcms-site-admin-rail-collapsed")).to.equal(null);
     expect(s.getItem("haxcms-system-settings-rail-collapsed")).to.equal(null);
   });
@@ -170,9 +174,60 @@ describe("user-preferences", () => {
     Object.keys(HAX_PREFERENCES).forEach((key) =>
       expect(PREFERENCE_KEY_PATTERN.test(key), key).to.equal(true),
     );
-    expect(registerPreference("myThing", {})).to.equal(false);
-    expect(registerPreference("my-element.some-thing", {})).to.equal(false);
-    expect(registerPreference("my-element.someThing", {})).to.equal(true);
+    const def = { sync: "person", default: null, schema: { type: "boolean" } };
+    expect(registerPreference("myThing", def)).to.equal(false);
+    expect(registerPreference("my-element.some-thing", def)).to.equal(false);
+    // sync, default and schema are required, and the default must fit
+    expect(registerPreference("my-element.someThing", {})).to.equal(false);
+    expect(
+      registerPreference("my-element.someThing", { ...def, sync: "cloud" }),
+    ).to.equal(false);
+    expect(
+      registerPreference("my-element.someThing", { ...def, default: "yes" }),
+    ).to.equal(false);
+    expect(registerPreference("my-element.someThing", def)).to.equal(true);
+    expect(registryProblems()).to.deep.equal([]);
+  });
+
+  it("writes only values that fit, and forgets the default", () => {
+    expect(writePreference("not-registered.thing", 1)).to.equal(false);
+    expect(writePreference("reading.size", 9)).to.equal(false);
+    expect(writePreference("reading.page", "neon")).to.equal(false);
+    expect(
+      writePreference("media.transcriptPlacement", { layout: "side", x: 1 }),
+    ).to.equal(false);
+    expect(readPreference("reading.size")).to.equal(null);
+    expect(writePreference("reading.size", 2)).to.equal(true);
+    expect(readPreference("reading.size")).to.equal(2);
+    // the default is not kept
+    writePreference("reading.size", 1);
+    expect(profileIn(s).preferences).to.not.have.property("reading.size");
+    // a stored value that doesn't fit reads as unset
+    const m = JSON.parse(s.getItem(LT_MEMORY_KEY));
+    m.profile.preferences["reading.page"] = "neon";
+    s.setItem(LT_MEMORY_KEY, JSON.stringify(m));
+    expect(readPreference("reading.page", "light")).to.equal("light");
+    // an old value that doesn't fit is dropped with its key
+    s.setItem("hax-tray-elementAlign", JSON.stringify("middle"));
+    expect(readPreference("hax-tray.align")).to.equal(null);
+    expect(s.getItem("hax-tray-elementAlign")).to.equal(null);
+  });
+
+  it("describes every setting as plain JSON for a backend", () => {
+    const all = describePreferences();
+    expect(Object.keys(all)).to.deep.equal(Object.keys(HAX_PREFERENCES));
+    Object.values(all).forEach((d) => {
+      expect(["person", "device"]).to.include(d.sync);
+      expect(d).to.have.property("default");
+      expect(JSON.parse(JSON.stringify(d))).to.deep.equal(d);
+    });
+    expect(all["reading.page"].schema.enum).to.include("sepia");
+    expect(matchesSchema({ a: "on" }, all["retro-tv.power"].schema)).to.equal(
+      true,
+    );
+    expect(matchesSchema({ a: "up" }, all["retro-tv.power"].schema)).to.equal(
+      false,
+    );
   });
 
   it("an old key replaces a profile copy once where it is newer", () => {
@@ -181,7 +236,10 @@ describe("user-preferences", () => {
       JSON.stringify({
         profile: {
           v: 1,
-          preferences: { "hax.darkMode": false, "admin.listDensity": "x" },
+          preferences: {
+            "hax.darkMode": false,
+            "admin.listDensity": "compact",
+          },
         },
       }),
     );
@@ -189,7 +247,7 @@ describe("user-preferences", () => {
     s.setItem("outline-designer-density", "roomy");
     expect(readPreference("hax.darkMode")).to.equal(true);
     // the profile wins for the rest
-    expect(readPreference("admin.listDensity")).to.equal("x");
+    expect(readPreference("admin.listDensity")).to.equal("compact");
     expect(s.getItem("outline-designer-density")).to.equal(null);
   });
 
@@ -249,7 +307,12 @@ describe("user-preferences", () => {
   });
 
   it("lists every setting, registered ones first, and clears them all", () => {
-    registerPreference("my-site.thing", { group: "other" });
+    registerPreference("my-element.thing", {
+      group: "other",
+      sync: "device",
+      default: null,
+      schema: { type: "integer" },
+    });
     writePreference("my-element.thing", 1);
     writePreference("hax.sound", false);
     s.setItem("hax-future-traveler-era", "egypt");
@@ -262,6 +325,7 @@ describe("user-preferences", () => {
     expect(list[1]).to.deep.equal({
       key: "hax.travelerEra",
       group: "display",
+      sync: "person",
       value: "egypt",
     });
     const cleared = [];

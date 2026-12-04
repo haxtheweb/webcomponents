@@ -141,19 +141,13 @@ describe("spacebook-theme search and dark mode", () => {
     }
   });
 
-  it("renders the dark mode toggle only when the system prefers light", async () => {
+  it("offers Text settings in place of a dark mode toggle", async () => {
     const el = await fixture(html`<spacebook-theme></spacebook-theme>`);
     await el.updateComplete;
-    const toggle = el.shadowRoot.querySelector(".dark-mode-toggle");
-    if (el.systemPrefersDark) {
-      expect(el.showDarkModeToggle).to.be.false;
-      expect(toggle).to.be.null;
-    } else {
-      expect(el.showDarkModeToggle).to.be.true;
-      expect(toggle).to.exist;
-      expect(toggle.getAttribute("aria-label")).to.equal("Toggle dark mode");
-      expect(toggle.getAttribute("title")).to.equal("Toggle dark mode");
-    }
+    expect(el.shadowRoot.querySelector(".dark-mode-toggle")).to.be.null;
+    const btn = el.shadowRoot.querySelector(".reading-settings-btn");
+    expect(btn).to.exist;
+    expect(btn.textContent).to.contain("Text");
   });
 });
 

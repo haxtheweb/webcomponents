@@ -3,7 +3,7 @@ globalThis.process = globalThis.process || {
     NODE_ENV: "development",
   },
 };
-import { fixture, expect, html } from "@open-wc/testing";
+import { fixture, expect, html, waitUntil } from "@open-wc/testing";
 import { unsafeStatic, html as staticHtml } from "lit/static-html.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import "../papermod-theme.js";
@@ -68,6 +68,11 @@ async function make(tag) {
     });
 
     it("passes the a11y audit", async () => {
+      // the theme fades in on first paint; read colours once it has
+      await waitUntil(
+        () => globalThis.getComputedStyle(element).opacity === "1",
+        "theme never finished fading in",
+      );
       // with no site loaded the site title is empty, and axe can't follow a
       // skip link into the shadow root; both are covered in a loaded site
       await expect(element).shadowDom.to.be.accessible({
@@ -84,12 +89,14 @@ describe("single column layout", () => {
       .exist;
   });
 
-  it("hides the dark mode switch in a theme that is dark by design", async () => {
+  it("offers Text settings, except in a theme that is dark by design", async () => {
     const terminal = await make("terminal-theme");
-    expect(terminal.shadowRoot.querySelector("[part='dark-mode-btn']")).to.not
-      .exist;
+    expect(terminal.shadowRoot.querySelector("[part='reading-settings-btn']"))
+      .to.not.exist;
     const papermod = await make("papermod-theme");
-    expect(papermod.shadowRoot.querySelector("[part='dark-mode-btn']")).to
+    expect(papermod.shadowRoot.querySelector("[part='reading-settings-btn']"))
+      .to.exist;
+    expect(papermod.shadowRoot.querySelector("[part='dark-mode-btn']")).to.not
       .exist;
   });
 });

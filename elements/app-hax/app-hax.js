@@ -984,12 +984,14 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
         requestAnimationFrame(() => {
           if (_mobx_val_1) {
             globalThis.document.body.classList.add("dark-mode");
+            globalThis.document.body.classList.remove("light-mode");
             store.toast(this.t.scaredOfTheDark, 2000, { fire: true });
             this.dark = true;
             SuperDaemonInstance.dark = true;
             SuperDaemonInstance.toastInstance.darkMode = true;
           } else {
             globalThis.document.body.classList.remove("dark-mode");
+            globalThis.document.body.classList.add("light-mode");
             store.toast(this.t.sunnyDayItIs, 2000, { hat: "random" });
             this.dark = false;
             SuperDaemonInstance.dark = false;

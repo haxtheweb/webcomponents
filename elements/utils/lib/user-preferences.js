@@ -63,6 +63,18 @@ const prefixed = (prefix, read) => ({
   read,
 });
 
+/* ---------- what a value may be: a JSON Schema subset ---------- */
+const BOOLEAN = { type: "boolean" };
+// an id-like name: an era, a lens, an admin group
+const NAME = { type: "string", pattern: "^[a-z0-9][a-z0-9-]*$", maxLength: 64 };
+const oneOf = (...values) => ({ type: "string", enum: values });
+// one entry per thing (a person, a panel, a TV, a service)
+const mapOf = (schema) => ({
+  type: "object",
+  additionalProperties: schema,
+  maxProperties: 200,
+});
+
 /**
  * How a setting is named: `<namespace>.<name>`. The namespace is the
  * element's tag when one element owns it (`hax-tray.align`)
@@ -74,8 +86,19 @@ export const PREFERENCE_KEY_PATTERN =
   /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*\.[a-z][a-zA-Z0-9]*$/;
 
 /**
- * Every setting a HAX browser remembers. group sorts the Settings on this
- * browser view; legacy lists where it was kept before (old localStorage
+ * Every setting a HAX browser remembers. Each one declares:
+ * - group: where the Settings on this browser view lists it
+ * - sync: "person" (a choice about how this person reads, listens and works;
+ *   it may follow them to another device once a backend keeps settings) or
+ *   "device" (about this screen or this shared browser: panel positions,
+ *   open rails, a map keyed by several people's names)
+ * - default: the value with nothing stored. Writing it forgets the setting,
+ *   so only real choices are kept; null means the element decides
+ * - schema: what a value may be (a JSON Schema subset, matchesSchema), so a
+ *   backend can check the same values later; a value that doesn't match is
+ *   not written, and a stored one that doesn't match reads as unset
+ *
+ * legacy lists where it was kept before (old localStorage
  * keys, or an older name in the profile; first one found wins); a map
  * setting keeps one entry per thing (person, panel, TV) and `entries` says
  * how each entry was kept before. preferLegacy: the old key is newer than a
@@ -85,11 +108,17 @@ export const HAX_PREFERENCES = {
   // HAX as a whole: the dashboard and every site
   "hax.darkMode": {
     group: "display",
+    sync: "person",
+    default: null,
+    schema: BOOLEAN,
     preferLegacy: true,
     legacy: [json("app-hax-darkMode"), profile("darkMode")],
   },
   "hax.sound": {
     group: "display",
+    sync: "person",
+    default: null,
+    schema: BOOLEAN,
     preferLegacy: true,
     legacy: [
       json("app-hax-soundStatus"),
@@ -99,11 +128,17 @@ export const HAX_PREFERENCES = {
   },
   "hax.travelerEra": {
     group: "display",
+    sync: "person",
+    default: "now",
+    schema: NAME,
     legacy: [text("hax-future-traveler-era")],
   },
   // reading: every theme that offers Text settings (HAXCMSReadingSettingsMixin)
   "reading.size": {
     group: "reading",
+    sync: "person",
+    default: 1,
+    schema: { type: "integer", minimum: 0, maximum: 3 },
     // the older menus had five steps (0-4, 1 normal); reading has four
     legacy: [
       {
@@ -118,16 +153,32 @@ export const HAX_PREFERENCES = {
   },
   "reading.font": {
     group: "reading",
+    sync: "person",
+    default: "",
+    schema: oneOf("", "serif", "sans"),
     legacy: [
       indexed("haxcms-userPref-fontFamily", ["serif", "sans"]),
       indexed("haxcms-bootstrap-userPref-fontFamily", ["sans", "sans"]),
     ],
   },
-  "reading.width": { group: "reading" },
-  "reading.spacing": { group: "reading" },
+  "reading.width": {
+    group: "reading",
+    sync: "person",
+    default: "medium",
+    schema: oneOf("narrow", "medium", "wide"),
+  },
+  "reading.spacing": {
+    group: "reading",
+    sync: "person",
+    default: "normal",
+    schema: oneOf("normal", "relaxed"),
+  },
   // light, paper or sepia; dark is hax.darkMode
   "reading.page": {
     group: "reading",
+    sync: "person",
+    default: "light",
+    schema: oneOf("light", "paper", "sepia"),
     legacy: [
       indexed("haxcms-userPref-colorTheme", ["light", "sepia", undefined]),
       indexed("haxcms-bootstrap-userPref-colorTheme", [
@@ -137,12 +188,30 @@ export const HAX_PREFERENCES = {
       ]),
     ],
   },
-  "reading.dim": { group: "reading" },
-  "reading.texture": { group: "reading" },
-  "reading.textureStrength": { group: "reading" },
+  "reading.dim": {
+    group: "reading",
+    sync: "person",
+    default: 0,
+    schema: { type: "number", minimum: 0, maximum: 1 },
+  },
+  "reading.texture": {
+    group: "reading",
+    sync: "person",
+    default: false,
+    schema: BOOLEAN,
+  },
+  "reading.textureStrength": {
+    group: "reading",
+    sync: "person",
+    default: 1,
+    schema: { type: "number", minimum: 0.25, maximum: 1.5 },
+  },
   // video and audio
   "media.audioDescription": {
     group: "media",
+    sync: "person",
+    default: null,
+    schema: BOOLEAN,
     // was one choice per video: on if it was on for any of them
     legacy: [
       profile("audioDescription", (v) =>
@@ -161,6 +230,17 @@ export const HAX_PREFERENCES = {
   // "hidden" (slide-deck only), side "left" | "right"
   [MEDIA_TRANSCRIPT_PLACEMENT]: {
     group: "media",
+    sync: "person",
+    default: null,
+    schema: {
+      type: "object",
+      properties: {
+        layout: oneOf("side", "below", "hidden"),
+        side: oneOf("left", "right"),
+      },
+      required: ["layout"],
+      additionalProperties: false,
+    },
     legacy: [
       json("a11y-media-transcript-layout"),
       profile("a11y-media-transcript-layout"),
@@ -180,6 +260,9 @@ export const HAX_PREFERENCES = {
   },
   "slide-deck.narrationSpeed": {
     group: "media",
+    sync: "person",
+    default: 1,
+    schema: { type: "number", minimum: 0.25, maximum: 4 },
     legacy: [
       {
         key: "slide-deck-narration",
@@ -192,6 +275,9 @@ export const HAX_PREFERENCES = {
   },
   "retro-tv.power": {
     group: "media",
+    sync: "device",
+    default: null,
+    schema: mapOf(oneOf("on", "off")),
     map: true,
     // the page author named each TV's old key (remember-power)
     entries: { match: () => null, entry: (sub) => sub, read: (raw) => raw },
@@ -199,19 +285,31 @@ export const HAX_PREFERENCES = {
   // the editor
   "hax-tray.align": {
     group: "editor",
+    sync: "person",
+    default: null,
+    schema: oneOf("left", "right"),
     legacy: [json("hax-tray-elementAlign")],
   },
   "hax-body.blockBarMore": {
     group: "editor",
+    sync: "person",
+    default: false,
+    schema: BOOLEAN,
     legacy: [flag("hax-block-bar-more")],
   },
   "hax-view-source.format": {
     group: "editor",
+    sync: "person",
+    default: "html",
+    schema: oneOf("html", "markdown"),
     legacy: [text("hax-view-source-format")],
   },
   // layout: admin screens share density and the rail
   "admin.listDensity": {
     group: "layout",
+    sync: "person",
+    default: "default",
+    schema: oneOf("compact", "default", "roomy"),
     legacy: [
       text("outline-designer-density"),
       text("haxcms-site-reports-density"),
@@ -219,6 +317,9 @@ export const HAX_PREFERENCES = {
   },
   "admin.railCollapsed": {
     group: "layout",
+    sync: "device",
+    default: false,
+    schema: BOOLEAN,
     legacy: [
       flag("haxcms-system-settings-rail-collapsed"),
       flag("haxcms-site-admin-rail-collapsed"),
@@ -228,39 +329,78 @@ export const HAX_PREFERENCES = {
   // whole rail)
   "haxcms-site-admin.railGroupsOpen": {
     group: "layout",
+    sync: "device",
+    default: null,
+    schema: { type: "array", items: NAME, maxItems: 50 },
     legacy: [json("haxcms-site-admin-rail-open")],
   },
   "haxcms-mobile-menu.open": {
     group: "layout",
+    sync: "device",
+    default: null,
+    schema: BOOLEAN,
     legacy: [json("hax-mobile-menu-menuOpen")],
   },
   "hax-app-installer.tvMinimized": {
     group: "layout",
+    sync: "device",
+    default: null,
+    schema: BOOLEAN,
     legacy: [flag("hax-app-installer-tv-min")],
   },
   "hax-app-installer.kit": {
     group: "layout",
+    sync: "person",
+    default: null,
+    schema: oneOf("helmet", "goggle", "bulb"),
     legacy: [text("hax-app-installer-kit")],
   },
   "ecosystem-web.layout": {
     group: "layout",
+    sync: "device",
+    default: "side",
+    schema: oneOf("side", "below"),
     legacy: [text("ecosystem-web-layout")],
   },
   // the goggles
   "goggles.developerMode": {
     group: "goggles",
+    sync: "person",
+    default: false,
+    schema: BOOLEAN,
     legacy: [json("haxcms-developer-mode")],
   },
   "goggles.lens": {
     group: "goggles",
+    sync: "person",
+    default: null,
+    schema: {
+      type: "object",
+      properties: {
+        lens: NAME,
+        person: { type: ["string", "null"], maxLength: 64 },
+      },
+      required: ["lens"],
+      additionalProperties: false,
+    },
     legacy: [json("haxcms-goggles-lens")],
   },
   "goggles.language": {
     group: "goggles",
+    sync: "person",
+    default: null,
+    schema: { type: "string", pattern: "^[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*$" },
     legacy: [json("haxcms-goggles-translate-lang")],
   },
   "goggles.panels": {
     group: "goggles",
+    sync: "device",
+    default: null,
+    schema: mapOf({
+      type: ["object", "null"],
+      properties: { x: { type: "number" }, y: { type: "number" } },
+      additionalProperties: false,
+    }),
     map: true,
     entries: {
       match: (k) => {
@@ -277,36 +417,53 @@ export const HAX_PREFERENCES = {
   },
   "rpg-character.avatars": {
     group: "people",
+    sync: "device",
+    default: null,
+    schema: mapOf({ type: "string", maxLength: 200 }),
     map: true,
     entries: prefixed("rpg-character-avatar:", (raw) => raw || undefined),
   },
   // seen once
   "app-hax.gettingStarted": {
     group: "seen",
+    sync: "device",
+    default: null,
+    schema: mapOf(oneOf("done", "skipped")),
     legacy: [profile("gettingStarted")],
   },
   "page-break.pageDetailsIntro": {
     group: "seen",
+    sync: "person",
+    default: false,
+    schema: BOOLEAN,
     legacy: [{ key: "haxcms-page-details-intro", read: (r) => r === "seen" }],
   },
   "haxcms-system-settings.versionSeen": {
     group: "seen",
+    sync: "person",
+    default: null,
+    schema: { type: "string", maxLength: 64 },
     legacy: [text("haxcms-system-settings-last-version")],
   },
   // privacy
   "hax.consent": {
     group: "privacy",
+    sync: "device",
+    default: null,
+    schema: mapOf(oneOf("allow", "deny")),
     legacy: [json("hax-consent")],
   },
 };
 
 /**
  * Add a setting to the registry (a site's own element, a plugin). Its old
- * keys migrate the same way. A key already registered, or one that isn't
- * named `<tag-or-system>.<camelCaseName>` (PREFERENCE_KEY_PATTERN), is left
- * out.
+ * keys migrate the same way. Left out: a key already registered, one that
+ * isn't named `<tag-or-system>.<camelCaseName>` (PREFERENCE_KEY_PATTERN),
+ * or one that doesn't declare sync ("person" | "device"), default and
+ * schema (registryProblems).
  * @param {string} key
- * @param {object} def { group, legacy, map, entries, preferLegacy }
+ * @param {object} def { group, sync, default, schema, legacy, map, entries,
+ *   preferLegacy }
  * @returns {boolean} whether it was added
  */
 export function registerPreference(key, def = {}) {
@@ -319,8 +476,159 @@ export function registerPreference(key, def = {}) {
     );
     return false;
   }
-  HAX_PREFERENCES[key] = Object.assign({ group: "other" }, def);
+  const entry = Object.assign({ group: "other" }, def);
+  const problems = entryProblems(key, entry);
+  if (problems.length) {
+    globalThis.console?.warn?.(`registerPreference: ${problems.join("; ")}`);
+    return false;
+  }
+  HAX_PREFERENCES[key] = entry;
   return true;
+}
+
+function entryProblems(key, def) {
+  const out = [];
+  if (!PREFERENCE_KEY_PATTERN.test(key)) {
+    out.push(`"${key}" is not <tag-or-system>.<camelCaseName>`);
+  }
+  if (def.sync !== "person" && def.sync !== "device") {
+    out.push(`"${key}" needs sync: "person" or "device"`);
+  }
+  if (!("default" in def)) {
+    out.push(`"${key}" needs a default (null: the element decides)`);
+  }
+  if (!def.schema || typeof def.schema !== "object") {
+    out.push(`"${key}" needs a schema`);
+  } else if (
+    def.default !== null &&
+    def.default !== undefined &&
+    !matchesSchema(def.default, def.schema)
+  ) {
+    out.push(`"${key}" default does not fit its schema`);
+  }
+  return out;
+}
+/**
+ * What is wrong with the registry, one line per problem (tests and the
+ * rule check run this; empty means every setting is well formed)
+ * @returns {string[]}
+ */
+export function registryProblems() {
+  return Object.keys(HAX_PREFERENCES).flatMap((k) =>
+    entryProblems(k, HAX_PREFERENCES[k]),
+  );
+}
+
+/* ---------- checking values ---------- */
+const typeOf = (v) =>
+  v === null
+    ? "null"
+    : Array.isArray(v)
+      ? "array"
+      : Number.isInteger(v)
+        ? "integer"
+        : typeof v;
+/**
+ * Whether a value fits a schema: the JSON Schema keywords the registry uses
+ * (type, enum, minimum, maximum, pattern, maxLength, items, maxItems,
+ * properties, required, additionalProperties, maxProperties)
+ * @param {*} value
+ * @param {object} schema
+ * @returns {boolean}
+ */
+export function matchesSchema(value, schema) {
+  if (!schema || typeof schema !== "object") {
+    return true;
+  }
+  const t = typeOf(value);
+  if (schema.type) {
+    const types = [].concat(schema.type);
+    const ok = types.some(
+      (want) => want === t || (want === "number" && t === "integer"),
+    );
+    if (!ok || (t === "number" && !Number.isFinite(value))) {
+      return false;
+    }
+  }
+  if (schema.enum && !schema.enum.some((e) => same(e, value))) {
+    return false;
+  }
+  if (t === "number" || t === "integer") {
+    if (schema.minimum !== undefined && value < schema.minimum) return false;
+    if (schema.maximum !== undefined && value > schema.maximum) return false;
+  }
+  if (t === "string") {
+    if (schema.maxLength !== undefined && value.length > schema.maxLength) {
+      return false;
+    }
+    if (schema.pattern && !new RegExp(schema.pattern).test(value)) {
+      return false;
+    }
+  }
+  if (t === "array") {
+    if (schema.maxItems !== undefined && value.length > schema.maxItems) {
+      return false;
+    }
+    if (schema.items && !value.every((v) => matchesSchema(v, schema.items))) {
+      return false;
+    }
+  }
+  if (t === "object") {
+    const keys = Object.keys(value);
+    const props = schema.properties || {};
+    if (
+      schema.maxProperties !== undefined &&
+      keys.length > schema.maxProperties
+    ) {
+      return false;
+    }
+    if ((schema.required || []).some((k) => !(k in value))) {
+      return false;
+    }
+    for (const k of keys) {
+      if (props[k]) {
+        if (!matchesSchema(value[k], props[k])) return false;
+      } else if (schema.additionalProperties === false) {
+        return false;
+      } else if (
+        schema.additionalProperties &&
+        !matchesSchema(value[k], schema.additionalProperties)
+      ) {
+        return false;
+      }
+    }
+  }
+  return true;
+}
+/**
+ * Whether a value may be stored for a setting (undefined forgets, always ok)
+ * @param {string} key
+ * @param {*} value
+ * @returns {boolean}
+ */
+export function preferenceValueOk(key, value) {
+  const def = HAX_PREFERENCES[key];
+  return (
+    Boolean(def) && (value === undefined || matchesSchema(value, def.schema))
+  );
+}
+/**
+ * The registry as plain JSON: each setting's group, sync, default and
+ * schema. What a backend needs to check or keep settings for a person.
+ * @returns {object}
+ */
+export function describePreferences() {
+  const out = {};
+  Object.keys(HAX_PREFERENCES).forEach((key) => {
+    const { group, sync, schema } = HAX_PREFERENCES[key];
+    out[key] = copy({
+      group,
+      sync,
+      default: HAX_PREFERENCES[key].default,
+      schema,
+    });
+  });
+  return out;
 }
 
 /* ---------- storage ---------- */
@@ -538,7 +846,11 @@ export function adoptLegacy(prefs, key, storage) {
         if (!(sub in map)) {
           try {
             const v = def.entries.read(get(k));
-            if (v !== undefined) {
+            const fits =
+              !def.schema ||
+              !def.schema.additionalProperties ||
+              matchesSchema(v, def.schema.additionalProperties);
+            if (v !== undefined && fits) {
               map[sub] = v;
               out.changed = true;
             }
@@ -554,6 +866,7 @@ export function adoptLegacy(prefs, key, storage) {
     }
     return out;
   }
+  let taken = false;
   (def.legacy || []).forEach((old) => {
     let raw = null;
     if (old.profile) {
@@ -583,11 +896,19 @@ export function adoptLegacy(prefs, key, storage) {
       }
     }
     const have = key in prefs && prefs[key] !== undefined;
-    // first old place found wins; preferLegacy lets it replace a profile copy once
-    if ((!have || def.preferLegacy) && !out.changed) {
+    // first old place found wins (even when it holds the default);
+    // preferLegacy lets it replace a profile copy once
+    if ((!have || def.preferLegacy) && !taken) {
+      taken = true;
       try {
         const v = old.read(raw);
-        if (v !== undefined && !same(prefs[key], v)) {
+        // an old value that doesn't fit is dropped with its key
+        if (
+          v !== undefined &&
+          matchesSchema(v, def.schema) &&
+          !same(prefs[key], v) &&
+          !same(v, def.default)
+        ) {
           prefs[key] = v;
           out.changed = true;
         }
@@ -663,20 +984,48 @@ export function migrateAllPreferences() {
 export function readPreference(key, fallback = null) {
   ensure(key);
   const prefs = allPreferences();
-  return key in prefs && prefs[key] !== undefined ? copy(prefs[key]) : fallback;
+  if (!(key in prefs) || prefs[key] === undefined) {
+    return fallback;
+  }
+  // a stored value that doesn't fit (hand edited, an older shape) is unset
+  const def = HAX_PREFERENCES[key];
+  if (def && !matchesSchema(prefs[key], def.schema)) {
+    return fallback;
+  }
+  return copy(prefs[key]);
 }
 
 /**
- * Remember a setting; undefined or null forgets it (the default returns)
+ * Remember a setting; undefined, null or its default forgets it. A key that
+ * isn't registered (HAX_PREFERENCES, registerPreference) or a value that
+ * doesn't fit its schema is not written.
  * @param {string} key
  * @param {*} value
+ * @returns {boolean} false when the value was refused
  */
 export function writePreference(key, value) {
+  const def = HAX_PREFERENCES[key];
+  let v = value === null ? undefined : value;
+  if (!def) {
+    globalThis.console?.warn?.(
+      `writePreference: "${key}" is not registered (registerPreference)`,
+    );
+    return false;
+  }
+  if (v !== undefined && same(v, def.default)) {
+    v = undefined;
+  }
+  if (!preferenceValueOk(key, v)) {
+    globalThis.console?.warn?.(
+      `writePreference: value for "${key}" does not fit its schema`,
+    );
+    return false;
+  }
   ensure(key);
-  const v = value === null ? undefined : value;
   if (put(key, v)) {
     announce(key, v, "write");
   }
+  return true;
 }
 
 /** Forget one setting (and anything left under its old keys) */
@@ -792,6 +1141,7 @@ export function listPreferences() {
     .map((key) => ({
       key,
       group: (HAX_PREFERENCES[key] && HAX_PREFERENCES[key].group) || "other",
+      sync: (HAX_PREFERENCES[key] && HAX_PREFERENCES[key].sync) || "device",
       value: copy(prefs[key]),
     }));
 }

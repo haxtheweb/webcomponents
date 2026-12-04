@@ -899,7 +899,8 @@ describe("haxcms-site-admin collapsible rail", () => {
     await shell.updateComplete;
     expect(root.querySelector(".section").classList.contains("rail-collapsed"))
       .to.be.false;
-    expect(readPreference("admin.railCollapsed")).to.equal(false);
+    // open is the default: nothing is kept
+    expect(readPreference("admin.railCollapsed")).to.equal(null);
   });
 
   it("names an icon in a tooltip on hover and focus while collapsed", async () => {

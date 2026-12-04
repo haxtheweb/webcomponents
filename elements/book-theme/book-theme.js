@@ -4,6 +4,7 @@
  */
 import { html, css } from "lit";
 import { HAXCMSLitElementTheme } from "@haxtheweb/haxcms-elements/lib/core/HAXCMSLitElementTheme.js";
+import { HAXCMSReadingSettingsMixin } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSReadingSettingsMixin.js";
 import { HAXCMSThemeParts } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSThemeParts.js";
 import { HAXCMSOperationButtons } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSOperationButtons.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
@@ -45,8 +46,8 @@ const TOC_FOLD_QUERY = "(max-width: 1200px)";
  * @demo demo/index.html
  * @element book-theme
  */
-class BookTheme extends HAXCMSOperationButtons(
-  HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)),
+class BookTheme extends HAXCMSReadingSettingsMixin(
+  HAXCMSOperationButtons(HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme))),
 ) {
   static get tag() {
     return "book-theme";
@@ -627,7 +628,7 @@ class BookTheme extends HAXCMSOperationButtons(
             <site-menu part="site-menu"></site-menu>
           </nav>
         </aside>
-        <main>
+        <main class="haxcms-reading-page">
           <div class="page-top">
             <site-breadcrumb part="page-breadcrumb"></site-breadcrumb>
             ${
@@ -720,14 +721,7 @@ class BookTheme extends HAXCMSOperationButtons(
         >
           <site-search></site-search>
         </site-modal>
-        <simple-icon-button-lite
-          class="tool"
-          icon="${this._dark ? "image:brightness-7" : "image:brightness-3"}"
-          title="${this.t.toggleDarkMode}"
-          aria-pressed="${this._dark ? "true" : "false"}"
-          @click="${this.toggleDarkMode}"
-          part="dark-mode-btn"
-        ></simple-icon-button-lite>
+        ${this.ReadingSettingsButton("right", "below")}
       </div>
     `;
   }
