@@ -667,7 +667,7 @@ export const ERA_SCENES = {
         rule: "#c9a227",
         color: "#e8d5a3",
         font: "Georgia, serif",
-        text: "Ideas that travel",
+        text: "Written ideas that travel",
       });
     },
   },
@@ -714,7 +714,7 @@ export const ERA_SCENES = {
         bg: "#2a1f3d",
         color: "#efe6d6",
         font: "Georgia, serif",
-        text: "Letters anyone can learn",
+        text: "Letters to simplify language",
       });
     },
   },
@@ -914,7 +914,7 @@ export const ERA_SCENES = {
         color: "#5a3a22",
         font: "cursive",
         weight: "italic bold",
-        text: "Sketch it before it's possible",
+        text: "Dreaming the future of man and machine",
       });
     },
   },
@@ -965,7 +965,7 @@ export const ERA_SCENES = {
         bg: "#e9e4d8",
         color: "#2a2a28",
         font: "'Courier New', monospace",
-        text: "Some things are worth saving",
+        text: "Break to fix, right to repair",
       });
     },
   },
@@ -1008,7 +1008,7 @@ export const ERA_SCENES = {
         rule: "#ffd21f",
         color: "#ffd21f",
         font: "sans-serif",
-        text: "We will build a better tomorrow",
+        text: "We build, own, remix, and share, together",
       });
     },
   },
