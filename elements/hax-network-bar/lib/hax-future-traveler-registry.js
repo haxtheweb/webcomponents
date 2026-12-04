@@ -104,10 +104,10 @@ export const HAX_TRAVELER_REGISTRY = {
     status: "approved",
     leap: "record",
     pillar: "sustainable",
-    phrase: "The first idea that outlived its maker.",
+    phrase: "The first idea that outlived its maker",
     innovation: {
-      then: "People painted what they knew on stone. For the first time, knowledge survived the person who held it.",
-      now: "A HAX site is plain files that outlast any one tool, host or author.",
+      then: "People painted what they knew on stone, and it outlasted them",
+      now: "Plain files that outlast any one tool, host or author, AI or not",
       sources: [],
     },
     threads: {
@@ -150,10 +150,10 @@ export const HAX_TRAVELER_REGISTRY = {
     status: "approved",
     leap: "carry",
     pillar: "agnostic",
-    phrase: "Ideas that travel.",
+    phrase: "Written ideas that travel",
     innovation: {
-      then: "Papyrus made writing light enough to roll up and carry. Ideas could leave the wall and cross a kingdom.",
-      now: "A HAX site is a folder you can pick up and move to any host, and it still works.",
+      then: "Papyrus made writing light enough to roll up and carry anywhere, allowing ideas to travel distances",
+      now: "Your site is a folder you can move to any host, and it still works",
       sources: [],
     },
     threads: {
@@ -196,10 +196,10 @@ export const HAX_TRAVELER_REGISTRY = {
     status: "approved",
     leap: "standardize",
     pillar: "accessible",
-    phrase: "Letters anyone can learn.",
+    phrase: "Letters to simplify language",
     innovation: {
-      then: "Traders spread an alphabet of 22 signs, simple enough that reading was no longer only for scribes.",
-      now: "HAX builds on web standards, so what you make can be read anywhere, by any person and any tool.",
+      then: "A simple alphabet of 22 letters meant reading was no longer only for scribes",
+      now: "HAX is built on web and schema standards, so any person and any tool can read it",
       sources: [],
     },
     threads: {
@@ -244,10 +244,10 @@ export const HAX_TRAVELER_REGISTRY = {
     status: "approved",
     leap: "connect",
     pillar: "ubiquity",
-    phrase: "All roads carry ideas.",
+    phrase: "All roads carry ideas",
     innovation: {
-      then: "Paved roads tied far places together, so messages, laws and people moved faster than ever before.",
-      now: "One site reaches every device, host and network from the same source.",
+      then: "Roads tied far places together, so messages and people moved faster than ever",
+      now: "Sites reach every device, host and network on any Waypoint",
       sources: [],
     },
     threads: {
@@ -290,10 +290,10 @@ export const HAX_TRAVELER_REGISTRY = {
     status: "approved",
     leap: "preserve",
     pillar: "open",
-    phrase: "Save it, translate it, pass it on.",
+    phrase: "Save it, translate it, pass it on",
     innovation: {
-      then: "Scholars translated the world's knowledge, monks copied books by hand, and choirs learned to write sound down as notes.",
-      now: "Open formats, locale files and a translator lens keep work readable across languages and generations.",
+      then: "Scholars translated and copied books by hand so knowledge wasn't lost",
+      now: "Open formats and translation keep work readable for generations; content abstract of design",
       sources: [],
     },
     threads: {
@@ -337,10 +337,10 @@ export const HAX_TRAVELER_REGISTRY = {
     status: "approved",
     leap: "copy",
     pillar: "efficient",
-    phrase: "Set it once, share it with everyone.",
+    phrase: "Set it once, share it with everyone",
     innovation: {
-      then: "Movable type, first in China and Korea and then in Europe, turned one page into thousands of identical copies.",
-      now: "Write once and publish everywhere: one source builds the site, its feeds and the copy agents read.",
+      then: "Movable type turned one page into thousands of identical copies",
+      now: "Write it once, and HAX publishes the site and the copy agents read",
       sources: [],
     },
     threads: {
@@ -384,10 +384,10 @@ export const HAX_TRAVELER_REGISTRY = {
     status: "approved",
     leap: "imagine",
     pillar: "remixable",
-    phrase: "Sketch it before it's possible.",
+    phrase: "Dreaming the future of man and machine",
     innovation: {
-      then: "Painters, philosophers and dreamers filled notebooks with machines that could not be built yet, and mixed art with science.",
-      now: "Every page and element can be opened, changed and combined into something new.",
+      then: "Dreamers drew flying machines centuries before anyone could build one",
+      now: "Art and code mix freely: every page and element can become something new and is future proof",
       sources: [],
     },
     threads: {
@@ -431,10 +431,10 @@ export const HAX_TRAVELER_REGISTRY = {
     status: "shipped",
     leap: "mechanize",
     pillar: "extensible",
-    phrase: "Build it from parts.",
+    phrase: "Build from reusable mechanical parts",
     innovation: {
-      then: "Factories learned to build from standard, interchangeable parts, and steam presses put a newspaper in every hand.",
-      now: "Web components are small standard parts that snap together into anything.",
+      then: "Factories built machines from standard parts that fit together to improve maintenance, distribution, quality",
+      now: "Web components are standard parts that snap together into anything and easily accessible",
       sources: [],
     },
     threads: {
@@ -477,10 +477,10 @@ export const HAX_TRAVELER_REGISTRY = {
     status: "shipped",
     leap: "connect",
     pillar: "ubiquity",
-    phrase: "Ideas at the speed of a wire.",
+    phrase: "Ideas at the speed of a wire",
     innovation: {
-      then: "The telegraph and telephone carried a message, then a voice, across a continent in an instant.",
-      now: "A change you publish is live for everyone at once.",
+      then: "The telegraph and telephone sent words across a continent in an instant connecting vast distances",
+      now: "Small, fast, portable, publish a change to a Waypoint and it's live instantly",
       sources: [],
     },
     threads: {
@@ -524,10 +524,10 @@ export const HAX_TRAVELER_REGISTRY = {
     status: "shipped",
     leap: "broadcast",
     pillar: "accessible",
-    phrase: "One voice, every living room.",
+    phrase: "Mass communication standards in your living room",
     innovation: {
-      then: "Radio and cinema brought the same music, news and stories to people who could never have traveled to hear them.",
-      now: "The same content reaches every person, however they read, hear or navigate.",
+      then: "Radio brought the same music, news and stories into every home transforming culture through media",
+      now: "Your content reaches every person, however they read, hear or navigate in a forever format",
       sources: [],
     },
     threads: {
@@ -571,10 +571,10 @@ export const HAX_TRAVELER_REGISTRY = {
     status: "shipped",
     leap: "compute",
     pillar: "sustainable",
-    phrase: "We saw the worst of us and chose to rebuild together.",
+    phrase: "Together we can overcome any obstacle",
     innovation: {
-      then: "A global threat demanded cooperation on a scale never tried. Codebreakers built the first computers, and afterward nations chose rebuilding and reconciliation.",
-      now: "A platform built by cooperation and meant to last, owned by the people who make it.",
+      then: "A world at war learned to cooperate, break codes with early computers and rebuilt a more integrated world",
+      now: "A platform built by people working together, made to last, with no problem too big to solve",
       sources: [],
     },
     threads: {
@@ -617,10 +617,10 @@ export const HAX_TRAVELER_REGISTRY = {
     status: "shipped",
     leap: "broadcast",
     pillar: "all",
-    phrase: "The whole world watched at once.",
+    phrase: "A shared vision of the future of humanity",
     innovation: {
-      then: "Television and satellites let hundreds of millions watch one event live, and room-sized computers helped take people to the moon.",
-      now: "The future needs every pillar, so this era is drawn in each pillar's color.",
+      then: "The world gathered at fairs and around the TV to picture tomorrow together, inspired by rockets and tech",
+      now: "The vision of this age creates the foundation for every pillar as future building blocks",
       sources: [],
     },
     threads: {
@@ -664,10 +664,10 @@ export const HAX_TRAVELER_REGISTRY = {
     status: "shipped",
     leap: "express",
     pillar: "remixable",
-    phrase: "Everybody on the floor.",
+    phrase: "Remix is born, home games",
     innovation: {
-      then: "Funk and disco were built by layering and reworking each other's grooves, and the first home video games moved play into the living room.",
-      now: "Remixing is how culture gets made, so everything in HAX can be remixed.",
+      then: "Cassettes let anyone record, mix and share their own tapes while children marvel at home video games",
+      now: "Everything in HAX can be copied, remixed and passed along with a flair for joy",
       sources: [],
     },
     threads: {
@@ -711,10 +711,10 @@ export const HAX_TRAVELER_REGISTRY = {
     status: "shipped",
     leap: "personalize",
     pillar: "open",
-    phrase: "Built in a garage.",
+    phrase: "Built in the garage, anyone can dream",
     innovation: {
-      then: "Hobbyists built computers on workbenches and in garages, swapped designs at club meetings, and put a machine in the home.",
-      now: "The tools are yours to open up, learn from and rebuild. With the right tools you can build anything.",
+      then: "Hobbyists built computers in their garages and brought ideas from wires to every home",
+      now: "Open tools you can take apart, learn from and grow. With the right tools you can build anything",
       sources: [],
     },
     threads: {
@@ -759,10 +759,10 @@ export const HAX_TRAVELER_REGISTRY = {
     status: "shipped",
     leap: "imagine",
     pillar: "ubiquity",
-    phrase: "We imagined the network before we built it.",
+    phrase: "Envisioning computer networks",
     innovation: {
-      then: "Writers and filmmakers pictured a world of connected screens years before most people were online, and arcades glowed on every main street.",
-      now: "That imagined network is real. HAX exists so everyone can build on it.",
+      then: "Stories pictured a world of connected screens before it existed, while arcades inspired creativity",
+      now: "HAX lets everyone build on the open internet together the way arcade controls became ubiquitous",
       sources: [],
     },
     threads: {
@@ -807,10 +807,10 @@ export const HAX_TRAVELER_REGISTRY = {
     status: "shipped",
     leap: "carry",
     pillar: "agnostic",
-    phrase: "Take it with you. Link up with a friend.",
+    phrase: "Portable entertainment in your hands",
     innovation: {
-      then: "Games left the living room and fit in a pocket, and a cable between two handhelds let friends trade and play face to face.",
-      now: "The same site works on whatever you carry.",
+      then: "Games fit in a pocket, and a link cable let friends play together",
+      now: "The same site works on whatever you carry with mobile editing tools that are efficient and easy",
       sources: [],
     },
     threads: {
@@ -853,10 +853,10 @@ export const HAX_TRAVELER_REGISTRY = {
     status: "shipped",
     leap: "express",
     pillar: "remixable",
-    phrase: "Some things are worth saving.",
+    phrase: "Break to fix, right to repair",
     innovation: {
-      then: "A generation asked what the point of it all was, loudly. Old certainties were smashed, and the release showed what still mattered: things worth saving, defending, building and growing.",
-      now: "Break it apart, keep what matters, rebuild it better. That is a remix, and it is how HAX was built.",
+      then: "A generation smashed old certainties to find new realities in music, media and technology",
+      now: "Pick content apart, break it down, keep what matters, rebuild and remix it, you always own it",
       sources: [],
     },
     threads: {
@@ -899,10 +899,10 @@ export const HAX_TRAVELER_REGISTRY = {
     status: "shipped",
     leap: "network",
     pillar: "open",
-    phrase: "Everyone gets a page.",
+    phrase: "Everyone gets a bright space online",
     innovation: {
-      then: "The web gave anyone with a modem a page of their own and a way to link it to everyone else's.",
-      now: "Your site is HTML you own, on standards nobody can take away.",
+      then: "The web gave anyone a home page, fan site, movie listing, passion projects all as shiny links others could see",
+      now: "Your site is HTML you own, on standards nobody can take away that works forever",
       sources: [],
     },
     threads: {
@@ -941,14 +941,14 @@ export const HAX_TRAVELER_REGISTRY = {
     kind: "medium",
     when: "1996",
     years: [1995, 2001],
-    label: "32-bit polygons",
+    label: "64-bit polygons",
     status: "shipped",
     leap: "connect",
     pillar: "extensible",
-    phrase: "Four controllers, one couch.",
+    phrase: "Seeing in three dimensions",
     innovation: {
-      then: "Consoles shipped with four controller ports so a whole room could play together on one screen.",
-      now: "There is always another port. Add an element, a theme or a plugin and everyone gets to play.",
+      then: "Games opened into 3D worlds, with four controllers on one couch to collaborate around media locally",
+      now: "There's always another controller port: add elements, themes and plugins and share with friends",
       sources: [],
     },
     threads: {
@@ -968,7 +968,7 @@ export const HAX_TRAVELER_REGISTRY = {
       accent: "#1aa7a0",
       glow: "#ffe14a",
     },
-    medium: "Game disc",
+    medium: "Cartridge",
     poster: "hax_ps_poster",
     sound: {
       caption: "A console boot chord.",
@@ -991,10 +991,10 @@ export const HAX_TRAVELER_REGISTRY = {
     status: "shipped",
     leap: "imagine",
     pillar: "open",
-    phrase: "See the code behind the world.",
+    phrase: "Code powers the world",
     innovation: {
-      then: "As the decade closed, films and philosophy asked what was real, and a generation learned the world they used was made of code they could read.",
-      now: "View source is a right. The goggles' x-ray lens shows the code under any part of HAX.",
+      then: "A generation learned the world they used runs on code they could read and more enter the field to participate",
+      now: "Future Traveler's goggles show how everything is made in the HAX ecosystem; View Source, forever",
       sources: [],
     },
     threads: {
@@ -1037,10 +1037,10 @@ export const HAX_TRAVELER_REGISTRY = {
     status: "shipped",
     leap: "personalize",
     pillar: "efficient",
-    phrase: "One person, one cartoon, the whole internet.",
+    phrase: "Artistic expression online expanded",
     innovation: {
-      then: "One person with one tool could draw, animate and publish a cartoon that millions watched and quoted to each other.",
-      now: "One person with HAX can ship what used to take a team.",
+      then: "One person with one tool could animate a cartoon and publish it to millions using film style tools",
+      now: "HAX is standards-based and like tools then is fun, easy, and expands creativity for the masses",
       sources: [],
     },
     threads: {
@@ -1084,10 +1084,10 @@ export const HAX_TRAVELER_REGISTRY = {
     status: "shipped",
     leap: "network",
     pillar: "all",
-    phrase: "Dream it, remix it, have it, share it.",
+    phrase: "Dream, remix, own, share, endlessly",
     innovation: {
-      then: "Everything the Traveler carried forward is in one pack.",
-      now: "Author, remix and publish without needing to understand the web.",
+      then: "Every idea the Traveler gathered across time fits in one pack",
+      now: "Make, remix and publish without needing to know how the web works. Let creativity flow",
       sources: [],
     },
     threads: {
@@ -1127,14 +1127,14 @@ export const HAX_TRAVELER_REGISTRY = {
     kind: "era",
     when: "Next",
     years: [2027, null],
-    label: "The future we build",
+    label: "A ubiquitous future",
     status: "approved",
     leap: "co-construct",
     pillar: "all",
-    phrase: "We will build a better tomorrow.",
+    phrase: "We build, own, remix, and share, together",
     innovation: {
-      then: "Not written yet.",
-      now: "A bright, vibrant, accessible, open, fun and remixable future where we co-construct knowledge and technologies to enhance the human condition.",
+      then: "Not written yet; ours to chart our own course. The next chapter in human history empowered by technology",
+      now: "Together we build knowledge and tools for a bright, open future that all can participate in",
       sources: [],
     },
     threads: {

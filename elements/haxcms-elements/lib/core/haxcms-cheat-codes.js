@@ -50,7 +50,7 @@ const CHEAT_CODES_T = {
   cheatNyanCatSpeak:
     "Nyan nyan nyan! Rainbow cats are taking over the internet!",
   cheatFutureTravelerActivated: "🌍 FUTURE TRAVELER! Bring your ideas to life.",
-  cheatFutureTravelerSpeak: "Dream it, remix it, have it, share it.",
+  cheatFutureTravelerSpeak: "Dream, remix, own, share, endlessly.",
   cheatTechnoPartyStopped: "🎵 Techno party stopped!",
   cheatTechnoTime: "🎵 TECHNO TIME! Get ready to party!",
   cheatTechnoSpeak: "The system is down!",

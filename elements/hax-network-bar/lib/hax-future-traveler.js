@@ -50,10 +50,10 @@ export const HAX_TRAVELER_ERAS = [
   },
   { id: "genx", label: "1990s Gen X", from: "" },
   { id: "web", label: "1990s early web", from: "hax_1990s_poster" },
-  { id: "polygon", label: "32-bit polygons", from: "hax_ps_poster" },
+  { id: "polygon", label: "64-bit polygons", from: "hax_ps_poster" },
   { id: "terminal", label: "1999 terminal", from: "hax_hacker_poster" },
   { id: "flash", label: "2000s web cartoon", from: "" },
-  { id: "future", label: "The future we build", from: "" },
+  { id: "future", label: "A ubiquitous future", from: "" },
 ];
 
 /**
