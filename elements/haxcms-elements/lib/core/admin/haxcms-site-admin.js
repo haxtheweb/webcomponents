@@ -960,6 +960,10 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
               )
           );
           min-height: 320px;
+          /* the admin is exactly the dialog's size: nothing a section draws
+             may grow the dialog's own scroll (clip, not hidden, so nothing
+             can scroll the host either) */
+          overflow: clip;
           font-family: var(--hax-ui-admin-font-family);
           font-size: var(--hax-ui-admin-font-size);
           color: var(--hax-ui-text);
