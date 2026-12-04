@@ -5,6 +5,10 @@
 import { LitElement, html, css, nothing } from "lit";
 import { retroTvLoadFace } from "./lib/retro-tv-program.js";
 import {
+  readPreferenceEntry,
+  writePreferenceEntry,
+} from "@haxtheweb/utils/lib/user-preferences.js";
+import {
   RetroTvControlStyles,
   retroTvDial,
   retroTvPower,
@@ -56,7 +60,7 @@ export class RetroTv extends LitElement {
       channelPrefix: { type: String, attribute: "channel-prefix" },
       /** fade the on-screen channel number a moment after tuning */
       osdFade: { type: Boolean, attribute: "osd-fade" },
-      /** localStorage key that remembers power for this viewer */
+      /** name this TV's power is remembered under for this viewer (an entry of the retroTvPower setting) */
       rememberPower: { type: String, attribute: "remember-power" },
       /** accessible names for the controls (pass translated text) */
       nextChannelLabel: { type: String, attribute: "next-channel-label" },
@@ -97,15 +101,19 @@ export class RetroTv extends LitElement {
     super.connectedCallback();
     retroTvLoadFace("VT323");
     this.addEventListener("retro-tv-program-updated", this.__onProgramUpdate);
-    if (this.rememberPower) {
-      try {
-        const saved = globalThis.localStorage.getItem(this.rememberPower);
-        if (saved === "off") {
-          this.power = false;
-        }
-      } catch {
-        // storage can be missing or blocked; power keeps its attribute
-      }
+    // storage can be missing or blocked: power keeps its attribute. Before
+    // the shared settings the name was itself a localStorage key; that value
+    // is moved in the first time
+    if (
+      this.rememberPower &&
+      readPreferenceEntry(
+        "retroTvPower",
+        this.rememberPower,
+        null,
+        this.rememberPower,
+      ) === "off"
+    ) {
+      this.power = false;
     }
   }
 
@@ -261,14 +269,12 @@ export class RetroTv extends LitElement {
       changedProperties.get("power") !== undefined
     ) {
       if (this.rememberPower) {
-        try {
-          globalThis.localStorage.setItem(
-            this.rememberPower,
-            this.power ? "on" : "off",
-          );
-        } catch {
-          // storage can be missing or blocked
-        }
+        writePreferenceEntry(
+          "retroTvPower",
+          this.rememberPower,
+          this.power ? "on" : "off",
+          this.rememberPower,
+        );
       }
       this.dispatchEvent(
         new CustomEvent("retro-tv-power-changed", {

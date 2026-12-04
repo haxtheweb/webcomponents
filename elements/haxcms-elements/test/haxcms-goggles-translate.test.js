@@ -1,4 +1,5 @@
 import { expect } from "@open-wc/testing";
+import { clearPreference } from "@haxtheweb/utils/lib/user-preferences.js";
 import { emulateMedia } from "@web/test-runner-commands";
 import {
   cleanLang,
@@ -171,15 +172,15 @@ describe("haxcms-goggles Translate lens: the page's language", () => {
   });
   after(async () => {
     await emulateMedia({ reducedMotion: "no-preference" });
-    globalThis.localStorage.removeItem(GOGGLES_LENS_KEY);
-    globalThis.localStorage.removeItem(TRANSLATE_LANG_KEY);
+    clearPreference(GOGGLES_LENS_KEY);
+    clearPreference(TRANSLATE_LANG_KEY);
     globalThis.localStorage.removeItem(TRANSLATE_LIST_KEY);
   });
 
   it("asks which language first, holds it while on, and gives the page back", async () => {
     const root = globalThis.document.documentElement;
     root.setAttribute("lang", "en");
-    globalThis.localStorage.removeItem(TRANSLATE_LANG_KEY);
+    clearPreference(TRANSLATE_LANG_KEY);
     GogglesState.set({ on: true, lensOn: true, lens: "translate" });
     const g = overlay();
     g.phase = "";

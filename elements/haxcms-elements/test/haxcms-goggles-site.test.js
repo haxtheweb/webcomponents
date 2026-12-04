@@ -1,4 +1,5 @@
 import { fixture, expect, html, waitUntil } from "@open-wc/testing";
+import { readPreferenceEntry } from "@haxtheweb/utils/lib/user-preferences.js";
 import {
   siteLens,
   toggleGoggles,
@@ -129,10 +130,10 @@ describe("haxcms-goggles-site", function () {
     expect(Math.round(el.getBoundingClientRect().left)).to.be.below(
       Math.round(before),
     );
-    expect(globalThis.localStorage.getItem("test-lens-panel-place")).to.exist;
+    expect(readPreferenceEntry("gogglesPanels", "test-lens-panel")).to.exist;
     btn.dispatchEvent(new KeyboardEvent("keydown", { key: "Home" }));
     expect(el.hasAttribute("placed")).to.be.false;
-    expect(globalThis.localStorage.getItem("test-lens-panel-place")).to.equal(
+    expect(readPreferenceEntry("gogglesPanels", "test-lens-panel")).to.equal(
       null,
     );
   });

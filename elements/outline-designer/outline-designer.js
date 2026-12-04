@@ -30,6 +30,10 @@ import {
   sanitizeHTMLString,
 } from "@haxtheweb/utils/utils.js";
 import { safeNavigateHref } from "@haxtheweb/utils/lib/sanitize.js";
+import {
+  readPreference,
+  writePreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 
 // pointer travel (px) before a mouse or pen press becomes a drag
 const DRAG_THRESHOLD = 5;
@@ -41,7 +45,8 @@ const FOLD_HOLD_MS = 700;
 const AUTOSCROLL_EDGE = 40;
 const MAX_DEPTH = 20;
 const DENSITIES = ["compact", "default", "roomy"];
-const DENSITY_KEY = "outline-designer-density";
+// a setting shared with the site reports (one list density per browser)
+const DENSITY_KEY = "listDensity";
 // how much to show after a change, by the input that made it: a drag
 // already showed a mouse user where things went, so mouse stays light;
 // touch, where a finger hides the spot, gets the most
@@ -1401,13 +1406,9 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
     this.showHints = false;
     this.hostActions = false;
     this._optionsOpen = false;
-    try {
-      const saved = globalThis.localStorage.getItem(DENSITY_KEY);
-      if (DENSITIES.includes(saved)) {
-        this.density = saved;
-      }
-    } catch {
-      // storage can be blocked; the default density is fine
+    const saved = readPreference(DENSITY_KEY, "default");
+    if (DENSITIES.includes(saved)) {
+      this.density = saved;
     }
     this.t = {
       selectTarget: "Select target",
@@ -2458,11 +2459,8 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
       return;
     }
     this.density = density;
-    try {
-      globalThis.localStorage.setItem(DENSITY_KEY, density);
-    } catch {
-      // storage can be blocked; the choice still applies until reload
-    }
+    // storage can be blocked; the choice still applies until reload
+    writePreference(DENSITY_KEY, density);
   }
 
   // A row's menu entries are rendered only once its menu is opened: they

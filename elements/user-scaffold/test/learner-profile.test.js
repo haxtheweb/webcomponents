@@ -258,10 +258,12 @@ describe("user-scaffold learner profile", () => {
     expect(us.readSite("other")).to.not.equal(null);
   });
 
-  it("imports legacy preference keys once and leaves them in place", () => {
+  it("moves legacy preference keys into the profile and removes them", () => {
     const store = new Map([
       ["video-player-ad-https://v.test/a.mp4", "true"],
       ["app-hax-darkMode", "true"],
+      ["haxcms-userPref-colorTheme", "1"],
+      ["outline-designer-density", "roomy"],
       ["unrelated", "1"],
     ]);
     const fake = {
@@ -270,14 +272,17 @@ describe("user-scaffold learner profile", () => {
       },
       key: (i) => Array.from(store.keys())[i],
       getItem: (k) => (store.has(k) ? store.get(k) : null),
+      removeItem: (k) => store.delete(k),
     };
     expect(us.importLegacyPreferences(fake)).to.equal(true);
     expect(us.readPreference("audioDescription")).to.deep.equal({
       "https://v.test/a.mp4": true,
     });
     expect(us.readPreference("darkMode")).to.equal(true);
+    expect(us.readPreference("readingColors")).to.equal("sepia");
+    expect(us.readPreference("listDensity")).to.equal("roomy");
     expect(us.importLegacyPreferences(fake)).to.equal(false);
-    expect(store.size).to.equal(3);
+    expect(Array.from(store.keys())).to.deep.equal(["unrelated"]);
   });
 
   it("deleting one long-term key keeps the rest (the profile)", () => {

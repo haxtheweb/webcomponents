@@ -4,6 +4,10 @@
  */
 import { LitElement, html, svg, css, nothing } from "lit";
 import { repeat } from "lit/directives/repeat.js";
+import {
+  readPreference,
+  writePreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import { isDDDBlockFullscreen } from "@haxtheweb/d-d-d/lib/DDDBlock.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
@@ -66,16 +70,11 @@ const LINK_LABEL = {
   slides: "Slides",
 };
 
-const LAYOUT_KEY = "ecosystem-web-layout";
+// the setting that keeps where the details go
+const LAYOUT_KEY = "ecosystemWebLayout";
 /** The remembered place for the details; storage can be missing or refuse (private windows). */
 function readLayout() {
-  try {
-    return globalThis.localStorage.getItem(LAYOUT_KEY) === "below"
-      ? "below"
-      : "side";
-  } catch {
-    return "side";
-  }
+  return readPreference(LAYOUT_KEY, "side") === "below" ? "below" : "side";
 }
 
 /** Up to three initials of a label, as a stand-in for art. */
@@ -2756,11 +2755,8 @@ export class EcosystemWeb extends DDDSuper(I18NMixin(LitElement)) {
    */
   setLayout(layout) {
     this._layout = layout === "below" ? "below" : "side";
-    try {
-      globalThis.localStorage.setItem(LAYOUT_KEY, this._layout);
-    } catch {
-      // nothing to keep it in; the layout still changes on this page
-    }
+    // nothing to keep it in: the layout still changes on this page
+    writePreference(LAYOUT_KEY, this._layout);
   }
   /** Fill the screen with the web (full screen where the browser allows it). */
   present(on) {

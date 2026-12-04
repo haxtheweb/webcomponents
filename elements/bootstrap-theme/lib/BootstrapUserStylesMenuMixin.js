@@ -3,13 +3,24 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { css, html } from "lit";
+import { normalizeEventPath } from "@haxtheweb/utils/utils.js";
 import {
-  normalizeEventPath,
-  localStorageGet,
-  localStorageSet,
-} from "@haxtheweb/utils/utils.js";
+  readPreference,
+  writePreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 import { autorun, toJS } from "mobx";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
+
+/*
+ * The reading settings (readingFontSize, readingFont, readingColors) are
+ * shared with HAXcms's text settings, so they keep the choice by name; this
+ * menu's buttons are numbered: data-font 0 sans, 1 monospace; data-theme
+ * 0 light, 1 dark, 2 palenight.
+ */
+const READING_FONTS = ["sans", "mono"];
+const READING_COLORS = ["day", "night", "palenight"];
+const choiceIndex = (choices, key) =>
+  Math.max(0, choices.indexOf(readPreference(key, choices[0])));
 
 const BootstrapUserStylesMenuMixin = function (SuperClass) {
   return class extends SuperClass {
@@ -34,25 +45,16 @@ const BootstrapUserStylesMenuMixin = function (SuperClass) {
         themeDark: "Dark",
       };
       this.hideUserStylesMenu = true;
-      this.fontSize = localStorageGet("haxcms-bootstrap-userPref-fontSize", 1);
-      this.fontFamily = localStorageGet(
-        "haxcms-bootstrap-userPref-fontFamily",
-        0,
-      );
-      this.colorTheme = localStorageGet(
-        "haxcms-bootstrap-userPref-colorTheme",
-        0,
-      );
+      this.fontSize = readPreference("readingFontSize", 1);
+      this.fontFamily = choiceIndex(READING_FONTS, "readingFont");
+      this.colorTheme = choiceIndex(READING_COLORS, "readingColors");
       this._bootstrapPath = this._resolveBootstrapStylesheetPath();
       this.addEventListener("click", this.checkUserStylesMenuOpen.bind(this));
       autorun(() => {
         const _mobx_val_0 = toJS(store.darkMode);
         Promise.resolve().then(() => {
           const darkMode = _mobx_val_0;
-          const localColorTheme = localStorageGet(
-            "haxcms-bootstrap-userPref-colorTheme",
-            0,
-          );
+          const localColorTheme = choiceIndex(READING_COLORS, "readingColors");
           if (darkMode) {
             this.colorTheme = 1;
           } else if (localColorTheme === 1) {
@@ -532,13 +534,13 @@ const BootstrapUserStylesMenuMixin = function (SuperClass) {
     UserStylesSizeDown(_e) {
       if (this.fontSize > 0) {
         this.fontSize = this.fontSize - 1;
-        localStorageSet("haxcms-bootstrap-userPref-fontSize", this.fontSize);
+        writePreference("readingFontSize", this.fontSize);
       }
     }
     UserStylesSizeUp(_e) {
       if (this.fontSize < 4) {
         this.fontSize = this.fontSize + 1;
-        localStorageSet("haxcms-bootstrap-userPref-fontSize", this.fontSize);
+        writePreference("readingFontSize", this.fontSize);
       }
     }
     UserStylesFontFamilyChange(e) {
@@ -547,7 +549,7 @@ const BootstrapUserStylesMenuMixin = function (SuperClass) {
         return;
       }
       this.fontFamily = parseInt(target.getAttribute("data-font"), 10);
-      localStorageSet("haxcms-bootstrap-userPref-fontFamily", this.fontFamily);
+      writePreference("readingFont", READING_FONTS[this.fontFamily]);
     }
     UserStylesColorThemeChange(e) {
       const target = this._eventPathButtonTarget(e);
@@ -555,7 +557,7 @@ const BootstrapUserStylesMenuMixin = function (SuperClass) {
         return;
       }
       this.colorTheme = parseInt(target.getAttribute("data-theme"), 10);
-      localStorageSet("haxcms-bootstrap-userPref-colorTheme", this.colorTheme);
+      writePreference("readingColors", READING_COLORS[this.colorTheme]);
     }
   };
 };

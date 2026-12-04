@@ -59,6 +59,7 @@ import "@haxtheweb/editable-table/editable-table.js";
 import "@haxtheweb/iframe-loader/iframe-loader.js";
 import "@haxtheweb/hax-iconset/lib/hax-iconset-manifest.js";
 import { UserScaffoldInstance } from "@haxtheweb/user-scaffold/user-scaffold.js";
+import { readPreference } from "@haxtheweb/utils/lib/user-preferences.js";
 import "./hax-app.js";
 
 /**
@@ -4154,8 +4155,8 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
     // live verdicts under Configure fields, by property (see
     // registerFieldFeedback)
     this.__fieldFeedback = {};
-    //if hax-tray-elementAlign exists use that other wise left
-    this.elementAlign = localStorageGet("hax-tray-elementAlign");
+    // the tray side this browser remembers (trayAlign), otherwise left
+    this.elementAlign = readPreference("trayAlign", "");
     if (!this.elementAlign || this.elementAlign == null) {
       this.elementAlign = "left";
     }

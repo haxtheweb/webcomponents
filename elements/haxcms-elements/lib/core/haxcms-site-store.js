@@ -12,6 +12,10 @@ import {
 } from "mobx";
 import { varExists, varGet } from "@haxtheweb/utils/lib/object-path.js";
 import { localStorageGet } from "@haxtheweb/utils/lib/storage.js";
+import {
+  readPreference,
+  onPreferenceChanged,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 import { JsonOutlineSchema } from "@haxtheweb/json-outline-schema/json-outline-schema.js";
 import { DeviceDetails } from "@haxtheweb/replace-tag/lib/PerformanceDetect.js";
 import { SimpleIconsetStore } from "@haxtheweb/simple-icon/lib/simple-iconset.js";
@@ -24,13 +28,7 @@ const eraSounds = () =>
   eraSoundsLoading ||
   (eraSoundsLoading = import("./ui/haxcms-goggles-eras.js"));
 // the era the Future Traveler was left in (hax-future-traveler-mark)
-const storedTravelerEra = () => {
-  try {
-    return globalThis.localStorage.getItem("hax-future-traveler-era") || "now";
-  } catch {
-    return "now";
-  }
-};
+const storedTravelerEra = () => readPreference("travelerEra", "now") || "now";
 const MADE_SOUNDS = [
   "open",
   "close",
@@ -96,19 +94,15 @@ export function outlineOrderIds(items) {
   walk(tree);
   return ids;
 }
+// whether this browser remembers a sound setting
 function hasStoredSoundPreference() {
-  try {
-    return globalThis.localStorage.getItem("app-hax-soundStatus") !== null;
-  } catch {
-    return false;
-  }
+  return typeof readPreference("soundStatus", null) === "boolean";
 }
 
+// the sound setting this browser remembers, or on unless on a phone
 function getDefaultSoundStatus() {
-  if (hasStoredSoundPreference()) {
-    return localStorageGet("app-hax-soundStatus", true);
-  }
-  return !DeviceDetails.mobileDevice();
+  const saved = readPreference("soundStatus", null);
+  return typeof saved === "boolean" ? saved : !DeviceDetails.mobileDevice();
 }
 
 export function iconFromPageType(type) {
@@ -257,12 +251,26 @@ class Store {
     this.jwt = null;
     this.connectionValidated = false;
     this.soundStatus = getDefaultSoundStatus();
-    this.darkMode = !localStorageGet("app-hax-darkMode")
+    this.darkMode = !readPreference("darkMode", null)
       ? !!(
           globalThis.matchMedia &&
           globalThis.matchMedia("(prefers-color-scheme: dark)").matches
         )
-      : localStorageGet("app-hax-darkMode");
+      : true;
+    // dark mode and sound are one setting for the dashboard and every
+    // site: follow a change made elsewhere (another tab, Settings on this
+    // browser). Clearing leaves this page as it is until the next visit.
+    onPreferenceChanged("darkMode", (v) => {
+      if (typeof v === "boolean" && v !== this.darkMode) {
+        this.darkMode = v;
+      }
+    });
+    onPreferenceChanged("soundStatus", (v) => {
+      if (typeof v === "boolean" && v !== this.soundStatus) {
+        this.soundStatus = v;
+      }
+    });
+
     this.responsiveSize = "";
     // preview: an author who is logged in sees the site as a visitor would.
     // Login state does not change; only what is drawn does. A page loaded in

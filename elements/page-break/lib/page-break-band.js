@@ -3,6 +3,10 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { html, css, supportsAdoptingStyleSheets } from "lit";
+import {
+  readPreference,
+  writePreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 import "@haxtheweb/simple-toolbar/lib/simple-toolbar-button.js";
 
 /**
@@ -808,25 +812,18 @@ function renderPageDetailsIntro(host) {
 }
 
 /**
- * localStorage key for "the callout has explained page details"; it is
+ * the setting for "the callout has explained page details"; it is
  * remembered per browser once either callout button is used
  */
-export const PAGE_DETAILS_INTRO_KEY = "haxcms-page-details-intro";
+export const PAGE_DETAILS_INTRO_KEY = "pageDetailsIntro";
 
 function pageDetailsIntroSeen() {
-  try {
-    return globalThis.localStorage.getItem(PAGE_DETAILS_INTRO_KEY) === "seen";
-  } catch {
-    return false;
-  }
+  return readPreference(PAGE_DETAILS_INTRO_KEY, false) === true;
 }
 
+// storage can be off or full; the callout then shows again next time
 function rememberPageDetailsIntro() {
-  try {
-    globalThis.localStorage.setItem(PAGE_DETAILS_INTRO_KEY, "seen");
-  } catch {
-    // storage can be off or full; the callout then shows again next time
-  }
+  writePreference(PAGE_DETAILS_INTRO_KEY, true);
 }
 
 /**

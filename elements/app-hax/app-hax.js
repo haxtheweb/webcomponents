@@ -4,11 +4,11 @@
  */
 import { css, html } from "lit";
 import { toJS, autorun } from "mobx";
+import { safeNavigateHref } from "@haxtheweb/utils/utils.js";
 import {
-  localStorageSet,
-  localStorageGet,
-  safeNavigateHref,
-} from "@haxtheweb/utils/utils.js";
+  readPreference,
+  writePreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
@@ -71,7 +71,7 @@ function darkToggle(e) {
 
 function soundToggle() {
   store.soundStatus = !toJS(store.soundStatus);
-  localStorageSet("app-hax-soundStatus", toJS(store.soundStatus));
+  writePreference("soundStatus", toJS(store.soundStatus));
   store.appEl.playSound("click");
 }
 
@@ -156,6 +156,16 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
   }
 
   /**
+   * Settings on this browser: every setting HAX remembers here, to see and
+   * clear (loaded on first use)
+   */
+  async openBrowserSettings() {
+    const { openBrowserSettings } =
+      await import("@haxtheweb/haxcms-elements/lib/core/ui/haxcms-browser-settings.js");
+    return openBrowserSettings(this, { title: this.t.settingsOnThisBrowser });
+  }
+
+  /**
    * The getting started tour: five happy stops through what HAX does, with
    * the person's own character in every scene. Its code loads the first
    * time it opens.
@@ -214,13 +224,7 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
         // in another time period (the Future Traveler's era, goggles on or
         // off) the era plays it; today plays the recordings, and makes the
         // sounds it has no recording of
-        let era = "now";
-        try {
-          era =
-            globalThis.localStorage.getItem("hax-future-traveler-era") || "now";
-        } catch {
-          era = "now";
-        }
+        const era = readPreference("travelerEra", "now") || "now";
         if (
           era !== "now" ||
           [
@@ -526,6 +530,7 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       goToSite: "Go to site",
       systemSettings: "System Settings",
       gettingStartedTour: "Getting started tour",
+      settingsOnThisBrowser: "Settings on this browser",
       joinHaxCommunity: "Join HAX community",
       userTutorials: "User Tutorials",
       gogglesContribute: "Contribute with the goggles",
@@ -720,6 +725,31 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       eventName: "super-daemon-element-method",
       path: "Dashboard/Getting started tour",
       priority: -20,
+      context: ["*", "/"],
+    });
+    // every setting this browser remembers, to see and clear
+    SuperDaemonInstance.defineOption({
+      i18n: { context: this, title: "settingsOnThisBrowser" },
+      title: this.t.settingsOnThisBrowser,
+      icon: "settings",
+      tags: [
+        "Dashboard",
+        "settings",
+        "browser",
+        "preferences",
+        "clear",
+        "dark mode",
+        "sound",
+        "privacy",
+      ],
+      value: {
+        target: this,
+        method: "openBrowserSettings",
+        args: [],
+      },
+      eventName: "super-daemon-element-method",
+      path: "Dashboard/Settings on this browser",
+      priority: -15,
       context: ["*", "/"],
     });
     SuperDaemonInstance.defineOption({
@@ -941,7 +971,7 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
     });
     // manage dark mode
     // only set this initially if we don't have an app state of our own
-    if (localStorageGet("app-hax-darkMode", null) === null) {
+    if (readPreference("darkMode", null) === null) {
       store.darkMode = globalThis.matchMedia(
         "(prefers-color-scheme: dark)",
       ).matches;
@@ -950,7 +980,7 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       const _mobx_val_0 = toJS(store.darkMode);
       const _mobx_val_1 = toJS(store.darkMode);
       Promise.resolve().then(() => {
-        localStorageSet("app-hax-darkMode", _mobx_val_0);
+        writePreference("darkMode", _mobx_val_0);
         requestAnimationFrame(() => {
           if (_mobx_val_1) {
             globalThis.document.body.classList.add("dark-mode");

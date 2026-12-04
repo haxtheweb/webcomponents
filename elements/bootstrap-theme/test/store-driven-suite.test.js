@@ -1,4 +1,9 @@
 import { fixture, expect, html } from "@open-wc/testing";
+import {
+  readPreference,
+  writePreference,
+  clearPreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 import { LitElement, html as litHtml } from "lit";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import { DesignSystemManager } from "@haxtheweb/d-d-d/lib/DesignSystemManager.js";
@@ -73,11 +78,9 @@ after(() => {
   } else {
     globalThis.HaxStore = savedHaxStore;
   }
-  [
-    "haxcms-bootstrap-userPref-fontSize",
-    "haxcms-bootstrap-userPref-fontFamily",
-    "haxcms-bootstrap-userPref-colorTheme",
-  ].forEach((k) => localStorage.removeItem(k));
+  ["readingFontSize", "readingFont", "readingColors"].forEach((k) =>
+    clearPreference(k),
+  );
 });
 
 describe("bootstrap-theme store-driven content", () => {
@@ -367,9 +370,7 @@ describe("BootstrapUserStylesMenuMixin behavior", () => {
     element.fontSize = 2;
     element.UserStylesSizeDown();
     expect(element.fontSize).to.equal(1);
-    expect(localStorage.getItem("haxcms-bootstrap-userPref-fontSize")).to.equal(
-      "1",
-    );
+    expect(readPreference("readingFontSize")).to.equal(1);
     element.UserStylesSizeUp();
     expect(element.fontSize).to.equal(2);
     element.fontSize = 0;
@@ -385,9 +386,8 @@ describe("BootstrapUserStylesMenuMixin behavior", () => {
       composedPath: () => [{ tagName: "BUTTON", getAttribute: () => "1" }],
     });
     expect(element.fontFamily).to.equal(1);
-    expect(
-      localStorage.getItem("haxcms-bootstrap-userPref-fontFamily"),
-    ).to.equal("1");
+    // the shared setting keeps the choice by name: 1 is monospace here
+    expect(readPreference("readingFont")).to.equal("mono");
     element.fontFamily = 0;
     element.UserStylesFontFamilyChange({
       composedPath: () => [globalThis.document.body],
@@ -400,9 +400,8 @@ describe("BootstrapUserStylesMenuMixin behavior", () => {
       composedPath: () => [{ tagName: "BUTTON", getAttribute: () => "2" }],
     });
     expect(element.colorTheme).to.equal(2);
-    expect(
-      localStorage.getItem("haxcms-bootstrap-userPref-colorTheme"),
-    ).to.equal("2");
+    // the shared setting keeps the choice by name: 2 is palenight here
+    expect(readPreference("readingColors")).to.equal("palenight");
     // no button in the path is a no-op
     element.UserStylesColorThemeChange({ composedPath: () => [] });
     expect(element.colorTheme).to.equal(2);
@@ -432,7 +431,7 @@ describe("BootstrapUserStylesMenuMixin behavior", () => {
   });
 
   it("store dark mode switches the theme to dark and back", async () => {
-    localStorage.removeItem("haxcms-bootstrap-userPref-colorTheme");
+    clearPreference("readingColors");
     store.darkMode = true;
     await wait(80);
     expect(element.colorTheme).to.equal(1);
@@ -442,18 +441,18 @@ describe("BootstrapUserStylesMenuMixin behavior", () => {
   });
 
   it("an explicit light preference resets a dark scheme to light", async () => {
-    localStorage.setItem("haxcms-bootstrap-userPref-colorTheme", "1");
+    writePreference("readingColors", "night");
     // the autorun only re-fires on an actual darkMode change
     store.darkMode = true;
     await wait(80);
     store.darkMode = false;
     await wait(80);
     expect(element.colorTheme).to.equal(0);
-    localStorage.removeItem("haxcms-bootstrap-userPref-colorTheme");
+    clearPreference("readingColors");
   });
 
   it("without a stored preference the local value is used as-is", async () => {
-    localStorage.removeItem("haxcms-bootstrap-userPref-colorTheme");
+    clearPreference("readingColors");
     store.darkMode = true;
     await wait(80);
     store.darkMode = false;
@@ -462,9 +461,9 @@ describe("BootstrapUserStylesMenuMixin behavior", () => {
   });
 
   it("falls back to a direct stylesheet path when no vendor resolver exists", () => {
-    localStorage.removeItem("haxcms-bootstrap-userPref-fontSize");
-    localStorage.removeItem("haxcms-bootstrap-userPref-fontFamily");
-    localStorage.removeItem("haxcms-bootstrap-userPref-colorTheme");
+    clearPreference("readingFontSize");
+    clearPreference("readingFont");
+    clearPreference("readingColors");
     class PlainUserStylesHost extends BootstrapUserStylesMenuMixin(LitElement) {
       static get tag() {
         return "plain-user-styles-host";

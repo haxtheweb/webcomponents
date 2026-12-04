@@ -1,4 +1,8 @@
 import { expect } from "@open-wc/testing";
+import {
+  writePreference,
+  clearPreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 import "../lib/v2/admin/haxcms-system-settings.js";
 
 // Status ▸ Updates (https://github.com/haxtheweb/issues/issues/1768): the
@@ -169,19 +173,12 @@ describe("haxcms-system-settings Status ▸ Updates", () => {
   });
 
   it("notes an update once per browser", () => {
-    try {
-      globalThis.localStorage.setItem(
-        "haxcms-system-settings-last-version",
-        "26.8.1",
-      );
-    } catch {
-      return;
-    }
+    writePreference("systemSettingsVersion", "26.8.1");
     el._checkUpdatedNotice("26.9.0");
     expect(el._updatedNotice).to.equal("26.9.0");
     const next = document.createElement("haxcms-system-settings");
     next._checkUpdatedNotice("26.9.0");
     expect(next._updatedNotice).to.equal("");
-    globalThis.localStorage.removeItem("haxcms-system-settings-last-version");
+    clearPreference("systemSettingsVersion");
   });
 });

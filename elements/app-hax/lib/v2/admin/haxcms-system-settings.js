@@ -36,11 +36,15 @@ import "./haxcms-system-allowed-blocks.js";
 import "@haxtheweb/haxcms-elements/lib/core/haxcms-language-picker.js";
 import { haxcmsApiMessage } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSApiMessages.js";
 import { trimChars } from "@haxtheweb/utils/lib/safe-html.js";
+import {
+  readPreference,
+  writePreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 
-/** whether the section rail is collapsed to icons, per browser */
-const RAIL_COLLAPSED_KEY = "haxcms-system-settings-rail-collapsed";
+/** whether the section rail is collapsed to icons: one setting for every admin rail */
+const RAIL_COLLAPSED_KEY = "adminRailCollapsed";
 /** the HAXcms version this browser last saw, for the one-time "updated" note */
-const LAST_SEEN_VERSION_KEY = "haxcms-system-settings-last-version";
+const LAST_SEEN_VERSION_KEY = "systemSettingsVersion";
 /** links from the update report must point at our own GitHub org */
 const TRUSTED_UPDATE_URL = "https://github.com/haxtheweb/";
 /** a release version, the only thing interpolated into update commands */
@@ -447,12 +451,7 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
     this._railCollapsed = false;
     this._narrow = false;
     this.__resizeObserver = null;
-    try {
-      this._railCollapsed =
-        globalThis.localStorage.getItem(RAIL_COLLAPSED_KEY) === "1";
-    } catch {
-      // storage can be blocked; the rail starts open
-    }
+    this._railCollapsed = readPreference(RAIL_COLLAPSED_KEY, false) === true;
     this.statusSummary = {};
     this.statusLoading = false;
     this.statusError = "";
@@ -3230,18 +3229,15 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
     if (!this._releaseVersion(currentVersion)) {
       return;
     }
-    try {
-      const lastSeen = globalThis.localStorage.getItem(LAST_SEEN_VERSION_KEY);
-      if (
-        this._releaseVersion(lastSeen) &&
-        this._compareVersion(lastSeen, currentVersion) < 0
-      ) {
-        this._updatedNotice = currentVersion;
-      }
-      globalThis.localStorage.setItem(LAST_SEEN_VERSION_KEY, currentVersion);
-    } catch {
-      // storage can be blocked; the note is a convenience only
+    // storage can be blocked; the note is a convenience only
+    const lastSeen = readPreference(LAST_SEEN_VERSION_KEY, "");
+    if (
+      this._releaseVersion(lastSeen) &&
+      this._compareVersion(lastSeen, currentVersion) < 0
+    ) {
+      this._updatedNotice = currentVersion;
     }
+    writePreference(LAST_SEEN_VERSION_KEY, currentVersion);
   }
 
   async _loadStatusData(force = false) {
@@ -3817,14 +3813,8 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
       e.preventDefault();
     }
     this._railCollapsed = !this._railCollapsed;
-    try {
-      globalThis.localStorage.setItem(
-        RAIL_COLLAPSED_KEY,
-        this._railCollapsed ? "1" : "0",
-      );
-    } catch {
-      // storage can be blocked; the rail still toggles for this visit
-    }
+    // storage can be blocked; the rail still toggles for this visit
+    writePreference(RAIL_COLLAPSED_KEY, this._railCollapsed);
   }
 
   _scrollToAnchor(anchor = "", e = null) {

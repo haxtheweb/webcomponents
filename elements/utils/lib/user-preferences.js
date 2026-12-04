@@ -1,0 +1,710 @@
+/**
+ * Copyright 2026 The Pennsylvania State University
+ * @license Apache-2.0, see LICENSE for full text.
+ *
+ * One place for every setting a browser remembers (haxtheweb/issues#3454).
+ *
+ * Settings live in the user-scaffold learner profile, in
+ * `profile.preferences` inside long-term memory (localStorage key
+ * `user-scaffold-ltMemory`). When the user-scaffold element is on the page
+ * every read and write goes through it, so its in-memory copy never writes a
+ * stale profile over a change; without it, this module reads and writes the
+ * same storage itself. Either way it is synchronous, so first paint can read
+ * a setting.
+ *
+ * HAX_PREFERENCES names every setting and the old localStorage keys it
+ * replaces. The first time a setting is read on a page its old key's value
+ * is copied in (when the profile has none yet) and the old key removed, so
+ * nobody loses a choice and nothing is left behind.
+ *
+ * Every change is announced on globalThis as `hax-preference-changed`
+ * (detail: { key, value, source }), also when another tab changed it
+ * (source "storage") or it was cleared (value undefined, source "clear"),
+ * so one setting is read the same everywhere it overlaps.
+ *
+ * Kept elsewhere on purpose: the sign-in token, learner progress and
+ * checklist ticks (they clear with My learning), wizard state and editor
+ * data. `yarn lint:rules` (preference-keys) stops new code from adding its
+ * own localStorage key for a preference.
+ */
+
+/** where user-scaffold keeps long-term memory; the profile lives inside */
+export const LT_MEMORY_KEY = "user-scaffold-ltMemory";
+/** the profile's shape version (user-scaffold USER_PROFILE_VERSION) */
+export const USER_PROFILE_VERSION = 1;
+/** announced on globalThis whenever a setting changes */
+export const PREFERENCE_EVENT = "hax-preference-changed";
+
+const PROFILE_KEY = "profile";
+
+/* ---------- how an old key's text becomes the setting's value ---------- */
+// JSON written by localStorageSet
+const json = (key) => ({ key, read: (raw) => JSON.parse(raw) });
+// plain text written by localStorage.setItem
+const text = (key) => ({ key, read: (raw) => raw || undefined });
+// "1" / "0"
+const flag = (key) => ({ key, read: (raw) => raw === "1" });
+// "true" / "false"
+const bool = (key) => ({ key, read: (raw) => raw === "true" });
+// a number that indexed a list of choices; the setting keeps the choice
+const indexed = (key, choices) => ({
+  key,
+  read: (raw) => choices[JSON.parse(raw)],
+});
+// a map setting whose entries were each kept under their own key
+const prefixed = (prefix, read) => ({
+  match: (k) => (k.indexOf(prefix) === 0 ? k.slice(prefix.length) : null),
+  entry: (sub) => prefix + sub,
+  read,
+});
+
+/**
+ * Every setting a HAX browser remembers. group sorts the Settings on this
+ * browser view; legacy lists the old keys (first one found wins); a map
+ * setting keeps one entry per thing (video, person, panel) and `entries`
+ * says how each entry was kept before. preferLegacy: the old key is newer
+ * than a copy the profile may already hold, so it wins once.
+ */
+export const HAX_PREFERENCES = {
+  darkMode: {
+    group: "display",
+    preferLegacy: true,
+    legacy: [json("app-hax-darkMode")],
+  },
+  soundStatus: {
+    group: "display",
+    preferLegacy: true,
+    legacy: [
+      json("app-hax-soundStatus"),
+      bool("awesome-explosion-sound-enabled"),
+    ],
+  },
+  readingFontSize: {
+    group: "reading",
+    legacy: [
+      json("haxcms-userPref-fontSize"),
+      json("haxcms-bootstrap-userPref-fontSize"),
+    ],
+  },
+  readingFont: {
+    group: "reading",
+    legacy: [
+      indexed("haxcms-userPref-fontFamily", ["serif", "sans"]),
+      indexed("haxcms-bootstrap-userPref-fontFamily", ["sans", "mono"]),
+    ],
+  },
+  readingColors: {
+    group: "reading",
+    legacy: [
+      indexed("haxcms-userPref-colorTheme", ["day", "sepia", "night"]),
+      indexed("haxcms-bootstrap-userPref-colorTheme", [
+        "day",
+        "night",
+        "palenight",
+      ]),
+    ],
+  },
+  travelerEra: {
+    group: "display",
+    legacy: [text("hax-future-traveler-era")],
+  },
+  audioDescription: {
+    group: "media",
+    map: true,
+    entries: prefixed("video-player-ad-", (raw) => raw === "true"),
+  },
+  // the profile key the media player already used, kept as it is
+  "a11y-media-transcript-layout": {
+    group: "media",
+    legacy: [json("a11y-media-transcript-layout")],
+  },
+  slideDeckNarration: {
+    group: "media",
+    legacy: [json("slide-deck-narration")],
+  },
+  retroTvPower: {
+    group: "media",
+    map: true,
+    // the page author named each TV's old key (remember-power)
+    entries: { match: () => null, entry: (sub) => sub, read: (raw) => raw },
+  },
+  trayAlign: {
+    group: "editor",
+    legacy: [json("hax-tray-elementAlign")],
+  },
+  blockBarMore: {
+    group: "editor",
+    legacy: [flag("hax-block-bar-more")],
+  },
+  viewSourceFormat: {
+    group: "editor",
+    legacy: [text("hax-view-source-format")],
+  },
+  listDensity: {
+    group: "layout",
+    legacy: [
+      text("outline-designer-density"),
+      text("haxcms-site-reports-density"),
+    ],
+  },
+  adminRailCollapsed: {
+    group: "layout",
+    legacy: [
+      flag("haxcms-system-settings-rail-collapsed"),
+      flag("haxcms-site-admin-rail-collapsed"),
+    ],
+  },
+  adminRailOpen: {
+    group: "layout",
+    legacy: [json("haxcms-site-admin-rail-open")],
+  },
+  mobileMenuOpen: {
+    group: "layout",
+    legacy: [json("hax-mobile-menu-menuOpen")],
+  },
+  appInstallerTvMin: {
+    group: "layout",
+    legacy: [flag("hax-app-installer-tv-min")],
+  },
+  appInstallerKit: {
+    group: "layout",
+    legacy: [text("hax-app-installer-kit")],
+  },
+  ecosystemWebLayout: {
+    group: "layout",
+    legacy: [text("ecosystem-web-layout")],
+  },
+  developerMode: {
+    group: "goggles",
+    legacy: [json("haxcms-developer-mode")],
+  },
+  gogglesLens: {
+    group: "goggles",
+    legacy: [json("haxcms-goggles-lens")],
+  },
+  gogglesLanguage: {
+    group: "goggles",
+    legacy: [json("haxcms-goggles-translate-lang")],
+  },
+  gogglesPanels: {
+    group: "goggles",
+    map: true,
+    entries: {
+      match: (k) => {
+        // the goggles' lens panels (haxcms-goggles-panel subclasses)
+        const m =
+          /^(ecosystem-connect|site-lost-page-lens|haxcms-goggles-[a-z0-9-]+)-place$/.exec(
+            k,
+          );
+        return m ? m[1] : null;
+      },
+      entry: (sub) => sub + "-place",
+      read: (raw) => JSON.parse(raw),
+    },
+  },
+  avatars: {
+    group: "people",
+    map: true,
+    entries: prefixed("rpg-character-avatar:", (raw) => raw || undefined),
+  },
+  gettingStarted: {
+    group: "seen",
+  },
+  pageDetailsIntro: {
+    group: "seen",
+    legacy: [{ key: "haxcms-page-details-intro", read: (r) => r === "seen" }],
+  },
+  systemSettingsVersion: {
+    group: "seen",
+    legacy: [text("haxcms-system-settings-last-version")],
+  },
+  consent: {
+    group: "privacy",
+    legacy: [json("hax-consent")],
+  },
+};
+
+/**
+ * Add a setting to the registry (a site's own element, a plugin). Its old
+ * keys migrate the same way. A key already registered is left as it is.
+ * @param {string} key
+ * @param {object} def { group, legacy, map, entries, preferLegacy }
+ */
+export function registerPreference(key, def = {}) {
+  if (key && !HAX_PREFERENCES[key]) {
+    HAX_PREFERENCES[key] = Object.assign({ group: "other" }, def);
+  }
+}
+
+/* ---------- storage ---------- */
+let storageOverride = null;
+/**
+ * Use another Storage (tests); null goes back to localStorage
+ * @param {Storage|null} storage
+ */
+export function setPreferenceStorage(storage) {
+  storageOverride = storage || null;
+  migrated.clear();
+}
+function store() {
+  if (storageOverride) {
+    return storageOverride;
+  }
+  try {
+    return globalThis.localStorage || null;
+  } catch {
+    // blocked (sandboxed frames, some private windows)
+    return null;
+  }
+}
+// the user-scaffold element when it is on the page; never imported here
+function scaffold() {
+  if (storageOverride) {
+    return null;
+  }
+  const us = globalThis.UserScaffold;
+  const inst = us && us.instance;
+  return inst &&
+    typeof inst.readProfile === "function" &&
+    typeof inst.writePreference === "function"
+    ? inst
+    : null;
+}
+const copy = (v) =>
+  v === undefined || v === null || typeof v !== "object"
+    ? v
+    : JSON.parse(JSON.stringify(v));
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+// parsed long-term memory, reused while the stored text is unchanged
+let cachedRaw = null;
+let cachedMemory = {};
+function readMemory() {
+  const s = store();
+  let raw = null;
+  try {
+    raw = s ? s.getItem(LT_MEMORY_KEY) : null;
+  } catch {
+    raw = null;
+  }
+  if (raw !== cachedRaw) {
+    cachedRaw = raw;
+    try {
+      const parsed = raw ? JSON.parse(raw) : {};
+      cachedMemory = parsed && typeof parsed === "object" ? parsed : {};
+    } catch {
+      cachedMemory = {};
+    }
+  }
+  return cachedMemory;
+}
+function writeMemory(memory) {
+  const s = store();
+  if (!s) {
+    return false;
+  }
+  try {
+    const raw = JSON.stringify(memory);
+    s.setItem(LT_MEMORY_KEY, raw);
+    cachedRaw = raw;
+    cachedMemory = memory;
+    return true;
+  } catch {
+    // full or blocked: the setting applies until the page closes
+    return false;
+  }
+}
+// the same new profile user-scaffold makes (user-scaffold.js _profile)
+function newProfile() {
+  return {
+    v: USER_PROFILE_VERSION,
+    preferences: {},
+    session: {},
+    sites: {},
+    migrations: { readingProgress: new Date().toISOString() },
+  };
+}
+
+/** a plain copy of every stored setting */
+function allPreferences() {
+  const inst = scaffold();
+  if (inst) {
+    try {
+      const p = inst.readProfile();
+      return (p && p.preferences) || {};
+    } catch {
+      return {};
+    }
+  }
+  const p = readMemory()[PROFILE_KEY];
+  return p && p.v === USER_PROFILE_VERSION && p.preferences
+    ? copy(p.preferences)
+    : {};
+}
+// store one setting (undefined removes it); true when something changed
+function put(key, value) {
+  const inst = scaffold();
+  if (inst) {
+    const before = allPreferences()[key];
+    if (same(before, value)) {
+      return false;
+    }
+    if (value === undefined) {
+      if (typeof inst.deletePreference === "function") {
+        inst.deletePreference(key);
+      } else {
+        inst.writePreference(key, undefined);
+      }
+    } else {
+      inst.writePreference(key, copy(value));
+    }
+    return true;
+  }
+  const memory = copy(readMemory()) || {};
+  let p = memory[PROFILE_KEY];
+  if (!p || typeof p !== "object" || p.v !== USER_PROFILE_VERSION) {
+    if (value === undefined) {
+      return false;
+    }
+    p = memory[PROFILE_KEY] = newProfile();
+  }
+  p.preferences = p.preferences || {};
+  if (same(p.preferences[key], value)) {
+    return false;
+  }
+  if (value === undefined) {
+    delete p.preferences[key];
+  } else {
+    p.preferences[key] = copy(value);
+  }
+  writeMemory(memory);
+  return true;
+}
+function announce(key, value, source) {
+  try {
+    globalThis.dispatchEvent(
+      new CustomEvent(PREFERENCE_EVENT, {
+        detail: { key, value: copy(value), source },
+      }),
+    );
+  } catch {
+    // no window (server render)
+  }
+}
+function removeKey(s, k) {
+  try {
+    s.removeItem(k);
+  } catch {
+    // blocked
+  }
+}
+function keysOf(s) {
+  const out = [];
+  try {
+    for (let i = 0; i < s.length; i++) {
+      const k = s.key(i);
+      if (k) {
+        out.push(k);
+      }
+    }
+  } catch {
+    // blocked
+  }
+  return out;
+}
+
+/* ---------- moving old keys in ---------- */
+const migrated = new Set();
+
+/**
+ * Copy the old keys of one setting into a preferences object and list the
+ * keys to remove. Pure apart from reading `storage`, so user-scaffold can run
+ * it on its own profile (importLegacyPreferences).
+ * @param {object} prefs the profile's preferences (changed in place)
+ * @param {string} key the setting
+ * @param {Storage} storage
+ * @returns {{changed: boolean, remove: string[]}}
+ */
+export function adoptLegacy(prefs, key, storage) {
+  const def = HAX_PREFERENCES[key];
+  const out = { changed: false, remove: [] };
+  if (!def || !storage) {
+    return out;
+  }
+  const get = (k) => {
+    try {
+      return storage.getItem(k);
+    } catch {
+      return null;
+    }
+  };
+  if (def.map && def.entries) {
+    const found = keysOf(storage)
+      .map((k) => [k, def.entries.match(k)])
+      .filter(([, sub]) => sub);
+    if (found.length) {
+      const map = {
+        ...(prefs[key] && typeof prefs[key] === "object" ? prefs[key] : {}),
+      };
+      found.forEach(([k, sub]) => {
+        if (!(sub in map)) {
+          try {
+            const v = def.entries.read(get(k));
+            if (v !== undefined) {
+              map[sub] = v;
+              out.changed = true;
+            }
+          } catch {
+            // unreadable; dropped with its key
+          }
+        }
+        out.remove.push(k);
+      });
+      if (out.changed) {
+        prefs[key] = map;
+      }
+    }
+    return out;
+  }
+  (def.legacy || []).forEach((old) => {
+    const raw = get(old.key);
+    if (raw === null) {
+      return;
+    }
+    out.remove.push(old.key);
+    const have = key in prefs && prefs[key] !== undefined;
+    // first old key found wins; preferLegacy lets it replace a profile copy once
+    if ((!have || def.preferLegacy) && !out.changed) {
+      try {
+        const v = old.read(raw);
+        if (v !== undefined && !same(prefs[key], v)) {
+          prefs[key] = v;
+          out.changed = true;
+        }
+      } catch {
+        // not readable; the default stands
+      }
+    }
+  });
+  return out;
+}
+
+// bring a setting's old keys in. A plain setting looks for them on every
+// read (one getItem per old key), so a key an older copy of an element
+// writes later is still moved; a map setting scans storage once per page.
+function ensure(key) {
+  const s = store();
+  const def = HAX_PREFERENCES[key];
+  if (!s || !def || (!def.legacy && !def.entries)) {
+    return;
+  }
+  if (def.map) {
+    if (migrated.has(key)) {
+      return;
+    }
+    migrated.add(key);
+  } else {
+    const found = def.legacy.some((old) => {
+      try {
+        return s.getItem(old.key) !== null;
+      } catch {
+        return false;
+      }
+    });
+    if (!found) {
+      return;
+    }
+  }
+  const prefs = allPreferences();
+  const { changed, remove } = adoptLegacy(prefs, key, s);
+  if (changed) {
+    put(key, prefs[key]);
+  }
+  remove.forEach((k) => removeKey(s, k));
+}
+
+/**
+ * Bring in every old key now (the Settings on this browser view lists them)
+ */
+export function migrateAllPreferences() {
+  Object.keys(HAX_PREFERENCES).forEach((k) => ensure(k));
+}
+
+/* ---------- reading and writing ---------- */
+/**
+ * A setting, or fallback when this browser has none
+ * @param {string} key
+ * @param {*} fallback
+ */
+export function readPreference(key, fallback = null) {
+  ensure(key);
+  const prefs = allPreferences();
+  return key in prefs && prefs[key] !== undefined ? copy(prefs[key]) : fallback;
+}
+
+/**
+ * Remember a setting; undefined or null forgets it (the default returns)
+ * @param {string} key
+ * @param {*} value
+ */
+export function writePreference(key, value) {
+  ensure(key);
+  const v = value === null ? undefined : value;
+  if (put(key, v)) {
+    announce(key, v, "write");
+  }
+}
+
+/** Forget one setting (and anything left under its old keys) */
+export function clearPreference(key) {
+  const s = store();
+  if (s) {
+    // old keys go too, read or not
+    const def = HAX_PREFERENCES[key];
+    if (def && def.legacy) {
+      def.legacy.forEach((old) => removeKey(s, old.key));
+    }
+    if (def && def.map && def.entries) {
+      keysOf(s)
+        .filter((k) => def.entries.match(k))
+        .forEach((k) => removeKey(s, k));
+    }
+  }
+  if (put(key, undefined)) {
+    announce(key, undefined, "clear");
+  }
+  // old entries that turn up again (an older copy of an element) are read
+  // the next time
+  migrated.delete(key);
+}
+
+/** Forget every setting this browser remembers */
+export function clearAllPreferences() {
+  const keys = new Set([
+    ...Object.keys(HAX_PREFERENCES),
+    ...Object.keys(allPreferences()),
+  ]);
+  keys.forEach((k) => clearPreference(k));
+}
+
+/**
+ * One entry of a map setting (a video's audio description, a person's
+ * avatar), or fallback. legacyKey: the exact old key this entry was kept
+ * under when it cannot be found by its name (an author-named key).
+ */
+export function readPreferenceEntry(key, sub, fallback = null, legacyKey = "") {
+  adoptEntry(key, sub, legacyKey);
+  const map = readPreference(key, {});
+  return map && typeof map === "object" && sub in map ? map[sub] : fallback;
+}
+/** Remember one entry of a map setting; undefined or null forgets it */
+export function writePreferenceEntry(key, sub, value, legacyKey = "") {
+  adoptEntry(key, sub, legacyKey);
+  const map = { ...(readPreference(key, {}) || {}) };
+  if (value === undefined || value === null) {
+    delete map[sub];
+  } else {
+    map[sub] = value;
+  }
+  writePreference(key, Object.keys(map).length ? map : undefined);
+}
+function adoptEntry(key, sub, legacyKey) {
+  const def = HAX_PREFERENCES[key];
+  const s = store();
+  if (!def || !def.entries || !s || !sub) {
+    return;
+  }
+  const k = legacyKey || def.entries.entry(sub);
+  let raw = null;
+  try {
+    raw = s.getItem(k);
+  } catch {
+    raw = null;
+  }
+  if (raw === null) {
+    return;
+  }
+  removeKey(s, k);
+  const map = { ...(allPreferences()[key] || {}) };
+  if (!(sub in map)) {
+    try {
+      const v = def.entries.read(raw);
+      if (v !== undefined) {
+        map[sub] = v;
+        put(key, map);
+      }
+    } catch {
+      // unreadable; dropped
+    }
+  }
+}
+
+/**
+ * Every setting this browser remembers, for the Settings on this browser
+ * view: [{ key, group, value }], registered settings first, in registry
+ * order, then any the registry does not name.
+ */
+export function listPreferences() {
+  migrateAllPreferences();
+  const prefs = allPreferences();
+  const order = Object.keys(HAX_PREFERENCES);
+  return Object.keys(prefs)
+    .filter((k) => prefs[k] !== undefined)
+    .sort((a, b) => {
+      const ia = order.indexOf(a);
+      const ib = order.indexOf(b);
+      return (ia === -1 ? 1e6 : ia) - (ib === -1 ? 1e6 : ib);
+    })
+    .map((key) => ({
+      key,
+      group: (HAX_PREFERENCES[key] && HAX_PREFERENCES[key].group) || "other",
+      value: copy(prefs[key]),
+    }));
+}
+
+/**
+ * Call back whenever a setting changes, here or in another tab
+ * @param {string} key one setting, or "*" for all
+ * @param {Function} callback (value, detail)
+ * @returns {Function} stop listening
+ */
+export function onPreferenceChanged(key, callback) {
+  const handler = (e) => {
+    const d = e && e.detail;
+    if (d && (key === "*" || d.key === key)) {
+      callback(d.value, d);
+    }
+  };
+  globalThis.addEventListener(PREFERENCE_EVENT, handler);
+  return () => globalThis.removeEventListener(PREFERENCE_EVENT, handler);
+}
+
+// another tab changed long-term memory: announce the settings it changed
+function prefsIn(raw) {
+  try {
+    const m = raw ? JSON.parse(raw) : {};
+    const p = m && m[PROFILE_KEY];
+    return (p && p.preferences) || {};
+  } catch {
+    return {};
+  }
+}
+if (globalThis.addEventListener && !globalThis.__haxPreferencesStorage) {
+  globalThis.__haxPreferencesStorage = true;
+  globalThis.addEventListener("storage", (e) => {
+    if (!e || e.key !== LT_MEMORY_KEY) {
+      return;
+    }
+    const before = prefsIn(e.oldValue);
+    const after = prefsIn(e.newValue);
+    // after user-scaffold (when on the page) has taken the new copy, so a
+    // listener that reads the setting again gets the new value
+    Promise.resolve().then(() =>
+      new Set([...Object.keys(before), ...Object.keys(after)]).forEach((k) => {
+        if (!same(before[k], after[k])) {
+          announce(k, after[k], "storage");
+        }
+      }),
+    );
+  });
+}

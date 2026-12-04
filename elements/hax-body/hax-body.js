@@ -36,14 +36,18 @@ import "@haxtheweb/image-gallery/image-gallery.js";
 import "@haxtheweb/media-image/media-image.js";
 import { SuperDaemonInstance } from "@haxtheweb/super-daemon/super-daemon.js";
 import { replaceLazyRun } from "@haxtheweb/utils/lib/safe-html.js";
+import {
+  readPreference,
+  writePreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 import { HaxOutlineMarks } from "./lib/hax-outline-marks.js";
 
 // variables required as part of the gravity drag and scroll
 let gravityScrollTimer = null;
 const maxStep = 25;
 const edgeSize = 200;
-// per-browser memory of whether More tools is open on the block bar
-const HAX_BLOCK_BAR_MORE_KEY = "hax-block-bar-more";
+// the setting that remembers whether More tools is open on the block bar
+const HAX_BLOCK_BAR_MORE_KEY = "blockBarMore";
 const HAX_MOTION_EASE = "cubic-bezier(0.2, 0, 0, 1)";
 // inline text formatting: clicking inside one of these activates the block
 // around it (a link is edited from the selection bubble, not as a block)
@@ -1319,13 +1323,7 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
     this.___moveLock = false;
     this.__addAbove = true;
     this.viewSourceToggle = false;
-    this.barMore = false;
-    try {
-      this.barMore =
-        globalThis.localStorage.getItem(HAX_BLOCK_BAR_MORE_KEY) === "1";
-    } catch {
-      // storage can be unavailable (private mode, blocked site data)
-    }
+    this.barMore = readPreference(HAX_BLOCK_BAR_MORE_KEY, false) === true;
     this._blockDragMove = this._blockDragMove.bind(this);
     this._blockDragEnd = this._blockDragEnd.bind(this);
     this._blockDragKey = this._blockDragKey.bind(this);
@@ -1838,14 +1836,8 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
    */
   _handleBarMore(e) {
     this.barMore = !!(e.detail && e.detail.open);
-    try {
-      globalThis.localStorage.setItem(
-        HAX_BLOCK_BAR_MORE_KEY,
-        this.barMore ? "1" : "0",
-      );
-    } catch {
-      // storage can be unavailable (private mode, blocked site data)
-    }
+    // storage can be unavailable (private mode): it applies until reload
+    writePreference(HAX_BLOCK_BAR_MORE_KEY, this.barMore);
   }
   // ---------- block motion ----------
   get _reducedMotion() {

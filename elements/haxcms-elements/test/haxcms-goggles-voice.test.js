@@ -1,4 +1,5 @@
 import { expect, fixture, html, waitUntil } from "@open-wc/testing";
+import { clearPreference } from "@haxtheweb/utils/lib/user-preferences.js";
 import { emulateMedia } from "@web/test-runner-commands";
 import { GogglesState } from "../lib/core/ui/haxcms-goggles.js";
 import {
@@ -539,11 +540,7 @@ describe("haxcms-goggles-voice (point, then speak)", () => {
     v.run("travel");
     globalThis.removeEventListener("hax-future-traveler-era-changed", told);
     expect(era).to.be.a("string");
-    try {
-      globalThis.localStorage.removeItem("hax-future-traveler-era");
-    } catch {
-      // storage can be off
-    }
+    clearPreference("travelerEra");
     // "What is my learning": found, held, shown in X-ray
     v.run("whatIs", "", "my learning");
     expect(g.pointedAt).to.equal(mine);

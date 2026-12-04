@@ -41,6 +41,11 @@ import {
   localStorageGet,
   localStorageSet,
 } from "@haxtheweb/utils/lib/storage.js";
+import {
+  readPreference,
+  writePreference,
+  PREFERENCE_EVENT,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 import "../haxcms-language-picker.js";
 import {
   TRANSLATE_LIST_KEY,
@@ -93,7 +98,7 @@ export function registerLens(def) {
   }
   LENSES.push(Object.assign({ label: "", say: "" }, def));
   LENS_IDS.push(def.id);
-  const saved = localStorageGet(GOGGLES_LENS_KEY, null);
+  const saved = readPreference(GOGGLES_LENS_KEY, null);
   if (saved && saved.lens === def.id) {
     GogglesState.lens = def.id;
   }
@@ -204,10 +209,10 @@ const withoutComments = (text) => {
  * lenses back on, uses it, here and after a reload. Only the developer's own
  * browser keeps it, next to the developer mode switch.
  */
-export const GOGGLES_LENS_KEY = "haxcms-goggles-lens";
+export const GOGGLES_LENS_KEY = "gogglesLens";
 const LENS_IDS = ["code", "makers", "flag", "translate", "person"];
 const remembered = () => {
-  const saved = localStorageGet(GOGGLES_LENS_KEY, null);
+  const saved = readPreference(GOGGLES_LENS_KEY, null);
   if (!saved || LENS_IDS.indexOf(saved.lens) === -1) {
     return { lens: "code", person: null };
   }
@@ -240,7 +245,7 @@ export const GogglesState = Object.assign(
       const personBefore = this.person;
       Object.assign(this, change);
       if (this.lens !== lensBefore || this.person !== personBefore) {
-        localStorageSet(GOGGLES_LENS_KEY, {
+        writePreference(GOGGLES_LENS_KEY, {
           lens: this.lens,
           person: this.lens === "person" ? this.person : null,
         });
@@ -632,7 +637,7 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
     w[method]("unhandledrejection", this._caught);
     // the time period can change while they are on (the pod, or the mark)
     w[method]("hax-future-traveler-era-changed", this._eraMoved);
-    w[method]("storage", this._eraStored);
+    w[method](PREFERENCE_EVENT, this._eraStored);
     clearInterval(this._timer);
     if (on) {
       this._timer = setInterval(this._reflow, 700);
@@ -750,13 +755,7 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
   }
   /** the era kept by the Future Traveler's mark (hax-future-traveler-mark) */
   _storedEra() {
-    try {
-      return (
-        globalThis.localStorage.getItem("hax-future-traveler-era") || "now"
-      );
-    } catch {
-      return "now";
-    }
+    return readPreference("travelerEra", "now") || "now";
   }
   /*
    * Working in a time period should feel like it: the era tints the goggles
@@ -784,9 +783,11 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
     // the store plays arriving in the era (travel) for every era change
     this._status = this.t.timePeriodSay.replace("{era}", this._eraName());
   }
+  // another tab moved him (hax-preference-changed from that tab's storage)
   _eraStored(e) {
-    if (e.key === "hax-future-traveler-era") {
-      this._eraMoved({ detail: { era: e.newValue || "now" } });
+    const d = e && e.detail;
+    if (d && d.key === "travelerEra" && d.source === "storage") {
+      this._eraMoved({ detail: { era: d.value || "now" } });
     }
   }
   _eraName(era = this._era) {
@@ -804,15 +805,8 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
     }
     const ids = HAX_TRAVELER_ERAS.map((e) => e.id);
     const era = ids[(ids.indexOf(this._era) + 1) % ids.length];
-    try {
-      if (era === "now") {
-        globalThis.localStorage.removeItem("hax-future-traveler-era");
-      } else {
-        globalThis.localStorage.setItem("hax-future-traveler-era", era);
-      }
-    } catch {
-      // storage can be off: the era still changes for as long as they are on
-    }
+    // storage can be off: the era still changes for as long as they are on
+    writePreference("travelerEra", era === "now" ? undefined : era);
     globalThis.dispatchEvent(
       new CustomEvent("hax-future-traveler-era-changed", {
         detail: { era: era, source: this },
@@ -3156,7 +3150,7 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
       if (this._langBefore === null) {
         this._langBefore = root.getAttribute("lang") || "";
       }
-      const saved = cleanLang(localStorageGet(TRANSLATE_LANG_KEY, ""));
+      const saved = cleanLang(readPreference(TRANSLATE_LANG_KEY, ""));
       if (saved && saved !== this._txLang) {
         this._txLang = saved;
       }
@@ -3245,7 +3239,7 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
     if (!lang) {
       return;
     }
-    localStorageSet(TRANSLATE_LANG_KEY, lang);
+    writePreference(TRANSLATE_LANG_KEY, lang);
     this._txLang = lang;
     this._holdLang(true);
     this._tx = null;

@@ -14,6 +14,10 @@ import "./hax-tray-button.js";
 import { MicroFrontendRegistry } from "@haxtheweb/micro-frontend-registry/micro-frontend-registry.js";
 import { trimLineEdges } from "@haxtheweb/utils/lib/safe-html.js";
 import {
+  readPreference,
+  writePreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
+import {
   htmlToMarkdown,
   markdownToHTML,
   restoreManagedAttributes,
@@ -24,8 +28,8 @@ import {
   HaxUiAdminScheme,
 } from "@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js";
 
-// remembered per browser so Source opens in the format last used
-const FORMAT_KEY = "hax-view-source-format";
+// a setting, so Source opens in the format last used
+const FORMAT_KEY = "viewSourceFormat";
 // same width the tool row turns icon-only at
 const NARROW = "(max-width: 800px)";
 // marked options: headings keep the ids HAX gives them, emails stay readable
@@ -658,11 +662,8 @@ class HaxViewSource extends I18NMixin(LitElement) {
     }
     this.helpOpen = false;
     this.sourceFormat = next;
-    try {
-      globalThis.localStorage.setItem(FORMAT_KEY, next);
-    } catch {
-      // storage blocked: the choice just is not remembered
-    }
+    // storage blocked: the choice just is not remembered
+    writePreference(FORMAT_KEY, next);
     if (editor) {
       editor.editorValue = "";
       setTimeout(() => {
@@ -1136,12 +1137,8 @@ class HaxViewSource extends I18NMixin(LitElement) {
   constructor() {
     super();
     this.sourceFormat = "html";
-    try {
-      if (globalThis.localStorage.getItem(FORMAT_KEY) === "markdown") {
-        this.sourceFormat = "markdown";
-      }
-    } catch {
-      // storage blocked: start in HTML
+    if (readPreference(FORMAT_KEY, "html") === "markdown") {
+      this.sourceFormat = "markdown";
     }
     this.markdownView = "write";
     this.helpOpen = false;

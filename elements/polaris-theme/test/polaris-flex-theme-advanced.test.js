@@ -1,4 +1,9 @@
 import { fixture, expect, html } from "@open-wc/testing";
+import {
+  readPreference,
+  writePreference,
+  clearPreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 import { PolarisFlexTheme } from "../lib/polaris-flex-theme.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import { forceThemeReveal } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSThemeA11yTestHelpers.js";
@@ -63,8 +68,8 @@ describe("polaris-flex-theme store wiring", () => {
   let SiteActiveTags;
   let origSiteActiveTagsUpdated;
 
-  const LS_KEY = "hax-mobile-menu-menuOpen";
-  const TRAY_KEY = "hax-tray-elementAlign";
+  const LS_KEY = "mobileMenuOpen";
+  const TRAY_KEY = "trayAlign";
 
   before(() => {
     savedManifest = store.manifest;
@@ -91,9 +96,9 @@ describe("polaris-flex-theme store wiring", () => {
   };
 
   beforeEach(async () => {
-    savedLS = globalThis.localStorage.getItem(LS_KEY);
+    savedLS = readPreference(LS_KEY, null);
     // guarantee the constructor default (menu open) regardless of leftovers
-    globalThis.localStorage.removeItem(LS_KEY);
+    clearPreference(LS_KEY);
     store.activeId = null;
     element = await fixture(html`<polaris-flex-theme></polaris-flex-theme>`);
     await forceThemeReveal(element);
@@ -102,9 +107,9 @@ describe("polaris-flex-theme store wiring", () => {
 
   afterEach(() => {
     if (savedLS === null) {
-      globalThis.localStorage.removeItem(LS_KEY);
+      clearPreference(LS_KEY);
     } else {
-      globalThis.localStorage.setItem(LS_KEY, savedLS);
+      writePreference(LS_KEY, savedLS);
     }
   });
 
@@ -202,29 +207,39 @@ describe("polaris-flex-theme store wiring", () => {
     expect(element.menuOpen).to.equal(false);
   });
 
-  it("restores the tray alignment from localStorage when set", async () => {
-    globalThis.localStorage.setItem(TRAY_KEY, '"right"');
+  it("restores the remembered tray side", async () => {
+    writePreference(TRAY_KEY, "right");
     const aligned = await fixture(
       html`<polaris-flex-theme></polaris-flex-theme>`,
     );
     await aligned.updateComplete;
     expect(aligned.haxTrayAlignment).to.equal("right");
     expect(aligned.getAttribute("hax-tray-alignment")).to.equal("right");
-    globalThis.localStorage.removeItem(TRAY_KEY);
+    clearPreference(TRAY_KEY);
   });
 
-  it("falls back to a false alignment on unparsable localStorage", async () => {
-    globalThis.localStorage.setItem(TRAY_KEY, "{not-json");
+  it("moves the old tray key in and ignores an unparsable one", async () => {
+    globalThis.localStorage.setItem("hax-tray-elementAlign", '"right"');
+    const moved = await fixture(
+      html`<polaris-flex-theme></polaris-flex-theme>`,
+    );
+    await moved.updateComplete;
+    expect(moved.haxTrayAlignment).to.equal("right");
+    expect(globalThis.localStorage.getItem("hax-tray-elementAlign")).to.equal(
+      null,
+    );
+    clearPreference(TRAY_KEY);
+    globalThis.localStorage.setItem("hax-tray-elementAlign", "{not-json");
     const aligned = await fixture(
       html`<polaris-flex-theme></polaris-flex-theme>`,
     );
     await aligned.updateComplete;
-    expect(aligned.haxTrayAlignment).to.equal(false);
-    globalThis.localStorage.removeItem(TRAY_KEY);
+    expect(aligned.haxTrayAlignment).to.equal("");
+    clearPreference(TRAY_KEY);
   });
 
-  it("defaults the tray alignment when localStorage is empty", () => {
-    globalThis.localStorage.removeItem(TRAY_KEY);
+  it("defaults the tray alignment when nothing is remembered", () => {
+    clearPreference(TRAY_KEY);
     expect(element.haxTrayAlignment).to.equal("");
   });
 

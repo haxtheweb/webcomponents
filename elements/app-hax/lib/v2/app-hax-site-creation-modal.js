@@ -3,6 +3,7 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { LitElement, html, css } from "lit";
+import { readPreference } from "@haxtheweb/utils/lib/user-preferences.js";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import { HaxUiAdminTokens } from "@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js";
 import {
@@ -2102,13 +2103,8 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
   async _suitUp() {
     if (this._suit) return;
     this._suit = "arriving";
-    let era = "now";
-    try {
-      // HAX_TRAVELER_ERA_KEY in haxcms-elements' hax-future-traveler-mark
-      era = globalThis.localStorage.getItem("hax-future-traveler-era") || "now";
-    } catch {
-      era = "now";
-    }
+    // the era setting (HAX_TRAVELER_ERA_KEY in hax-future-traveler-mark)
+    const era = readPreference("travelerEra", "now") || "now";
     try {
       const { futureTraveler } =
         await import("@haxtheweb/hax-network-bar/lib/hax-future-traveler.js");

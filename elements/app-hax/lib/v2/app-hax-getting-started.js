@@ -25,7 +25,10 @@ import {
   HAX_TRAVELER_ERAS,
 } from "@haxtheweb/hax-network-bar/lib/hax-future-traveler.js";
 import { store } from "./AppHaxStore.js";
-import { UserScaffoldInstance } from "@haxtheweb/user-scaffold/user-scaffold.js";
+import {
+  readPreference,
+  writePreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 import { SuperDaemonInstance } from "@haxtheweb/super-daemon/super-daemon.js";
 
 /**
@@ -37,15 +40,8 @@ import { SuperDaemonInstance } from "@haxtheweb/super-daemon/super-daemon.js";
 export const GETTING_STARTED_PREFERENCE = "gettingStarted";
 
 function gettingStartedRecord() {
-  try {
-    const seen = UserScaffoldInstance.readPreference(
-      GETTING_STARTED_PREFERENCE,
-      {},
-    );
-    return seen && typeof seen === "object" ? seen : {};
-  } catch {
-    return {};
-  }
+  const seen = readPreference(GETTING_STARTED_PREFERENCE, {});
+  return seen && typeof seen === "object" ? seen : {};
 }
 
 /**
@@ -70,11 +66,11 @@ export function markGettingStarted(userName, how) {
   } else {
     delete seen[userName || ""];
   }
-  try {
-    UserScaffoldInstance.writePreference(GETTING_STARTED_PREFERENCE, seen);
-  } catch {
-    // storage can be off; the tour then just opens again next time
-  }
+  // storage can be off; the tour then just opens again next time
+  writePreference(
+    GETTING_STARTED_PREFERENCE,
+    Object.keys(seen).length ? seen : undefined,
+  );
 }
 
 /** the five stops, in order */
@@ -247,13 +243,8 @@ export class AppHaxGettingStarted extends I18NMixin(DDDSuper(LitElement)) {
     this.goggled = false;
     // the headset is drawn in the era the person last left the Future
     // Traveler in, as site creation does
-    try {
-      // HAX_TRAVELER_ERA_KEY in haxcms-elements' hax-future-traveler-mark
-      this._era =
-        globalThis.localStorage.getItem("hax-future-traveler-era") || "now";
-    } catch {
-      this._era = "now";
-    }
+    // the era setting (HAX_TRAVELER_ERA_KEY in hax-future-traveler-mark)
+    this._era = readPreference("travelerEra", "now") || "now";
     this._avatarCode = loadAvatarCode(this._name, {
       avatarCode: store.user ? store.user.avatarCode : "",
     });

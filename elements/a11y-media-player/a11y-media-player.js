@@ -54,8 +54,12 @@ const MEDIA_END_WINDOW_MAX = 3;
 // xAPI video profile extension: share of the media watched, 0 to 1
 export const XAPI_MEDIA_PROGRESS =
   "https://w3id.org/xapi/video/extensions/progress";
-// learner profile / browser storage key for the viewer's transcript placement
+// the setting that keeps the viewer's transcript placement
 export const A11Y_MEDIA_LAYOUT_PREFERENCE = "a11y-media-transcript-layout";
+import {
+  readPreference,
+  writePreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 import "@haxtheweb/absolute-position-behavior/absolute-position-behavior.js";
 import "@haxtheweb/simple-tooltip/simple-tooltip.js";
 import "@haxtheweb/simple-search/simple-search.js";
@@ -5353,43 +5357,13 @@ class A11yMediaPlayer extends SchemaBehaviors(
     this._writeLayoutPreference();
   }
 
-  // user-scaffold singleton when the page has one; never imported here so
-  // a player on its own page does not load it
-  _learnerProfile() {
-    const us = globalThis.UserScaffold;
-    const inst = us && us.instance;
-    return inst &&
-      typeof inst.readPreference === "function" &&
-      typeof inst.writePreference === "function"
-      ? inst
-      : null;
-  }
-
   /**
-   * reads the viewer's transcript placement: the learner profile first,
-   * then this browser's storage
+   * the viewer's saved transcript placement: a setting this browser keeps
+   * (@haxtheweb/utils/lib/user-preferences.js)
    * @returns {object|null} { layout, side }
    */
   _readLayoutPreference() {
-    let pref = null;
-    const profile = this._learnerProfile();
-    if (profile) {
-      try {
-        pref = profile.readPreference(A11Y_MEDIA_LAYOUT_PREFERENCE, null);
-      } catch {
-        pref = null;
-      }
-    }
-    if (!pref) {
-      try {
-        const stored = globalThis.localStorage
-          ? globalThis.localStorage.getItem(A11Y_MEDIA_LAYOUT_PREFERENCE)
-          : null;
-        pref = stored ? JSON.parse(stored) : null;
-      } catch {
-        pref = null;
-      }
-    }
+    const pref = readPreference(A11Y_MEDIA_LAYOUT_PREFERENCE, null);
     return pref && typeof pref === "object" ? pref : null;
   }
 
@@ -5415,24 +5389,8 @@ class A11yMediaPlayer extends SchemaBehaviors(
       layout: this.transcriptLayout,
       side: this.transcriptSide,
     };
-    try {
-      if (globalThis.localStorage) {
-        globalThis.localStorage.setItem(
-          A11Y_MEDIA_LAYOUT_PREFERENCE,
-          JSON.stringify(pref),
-        );
-      }
-    } catch {
-      // storage is blocked or full; the choice just is not remembered
-    }
-    const profile = this._learnerProfile();
-    if (profile) {
-      try {
-        profile.writePreference(A11Y_MEDIA_LAYOUT_PREFERENCE, pref);
-      } catch {
-        // the profile could not save; this browser's storage still has it
-      }
-    }
+    // storage is blocked or full: the choice just is not remembered
+    writePreference(A11Y_MEDIA_LAYOUT_PREFERENCE, pref);
     if (globalThis.dispatchEvent) {
       globalThis.dispatchEvent(
         new CustomEvent("a11y-media-layout-preference", {

@@ -1,6 +1,10 @@
 import { fixture, expect, html, waitUntil } from "@open-wc/testing";
 
 import { A11Y_MEDIA_LAYOUT_PREFERENCE } from "../a11y-media-player.js";
+import {
+  readPreference,
+  clearPreference as forgetPreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 import { shortCueTime } from "../lib/a11y-media-transcript-cue.js";
 import { installOfflineYouTubeStubs } from "./offline-stubs.js";
 
@@ -9,13 +13,7 @@ installOfflineYouTubeStubs();
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-const clearPreference = () => {
-  try {
-    globalThis.localStorage.removeItem(A11Y_MEDIA_LAYOUT_PREFERENCE);
-  } catch {
-    // storage blocked: nothing to clear
-  }
-};
+const clearPreference = () => forgetPreference(A11Y_MEDIA_LAYOUT_PREFERENCE);
 
 /**
  * A player with two real cues (no .vtt fetch) at a desktop width
@@ -435,9 +433,10 @@ describe("a11y-media-player transcript layout preference", () => {
     expect(
       el.shadowRoot.querySelector("#body").getAttribute("data-layout"),
     ).to.equal("below");
-    expect(
-      JSON.parse(globalThis.localStorage.getItem(A11Y_MEDIA_LAYOUT_PREFERENCE)),
-    ).to.deep.equal({ layout: "below", side: "right" });
+    expect(readPreference(A11Y_MEDIA_LAYOUT_PREFERENCE)).to.deep.equal({
+      layout: "below",
+      side: "right",
+    });
     // a player made later reads it back
     const next = await playerWithCues();
     expect(next.transcriptLayout).to.equal("below");
@@ -457,9 +456,10 @@ describe("a11y-media-player transcript layout preference", () => {
     expect(transcript.getBoundingClientRect().left).to.be.below(
       media.getBoundingClientRect().left,
     );
-    expect(
-      JSON.parse(globalThis.localStorage.getItem(A11Y_MEDIA_LAYOUT_PREFERENCE)),
-    ).to.deep.equal({ layout: "side", side: "left" });
+    expect(readPreference(A11Y_MEDIA_LAYOUT_PREFERENCE)).to.deep.equal({
+      layout: "side",
+      side: "left",
+    });
   });
 
   it("other players on the page follow the change", async () => {
@@ -474,6 +474,7 @@ describe("a11y-media-player transcript layout preference", () => {
     const prefs = {};
     globalThis.UserScaffold = {
       instance: {
+        readProfile: () => ({ preferences: { ...prefs } }),
         readPreference: (key, fallback) =>
           key in prefs ? prefs[key] : fallback,
         writePreference: (key, value) => {
@@ -492,7 +493,17 @@ describe("a11y-media-player transcript layout preference", () => {
     });
   });
 
-  it("ignores broken stored values", async () => {
+  it("moves the old key in, and ignores a broken one", async () => {
+    globalThis.localStorage.setItem(
+      A11Y_MEDIA_LAYOUT_PREFERENCE,
+      JSON.stringify({ layout: "below", side: "left" }),
+    );
+    const moved = await playerWithCues();
+    expect(moved.transcriptLayout).to.equal("below");
+    expect(
+      globalThis.localStorage.getItem(A11Y_MEDIA_LAYOUT_PREFERENCE),
+    ).to.equal(null);
+    clearPreference();
     globalThis.localStorage.setItem(A11Y_MEDIA_LAYOUT_PREFERENCE, "{oops");
     const el = await playerWithCues();
     expect(el.transcriptLayout).to.equal("side");

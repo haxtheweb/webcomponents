@@ -4,6 +4,7 @@
  */
 import { LitElement, html, css } from "lit";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
+import { readPreference } from "@haxtheweb/utils/lib/user-preferences.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 /**
  * `awesome-explosion`
@@ -433,12 +434,10 @@ class AwesomeExplosion extends I18NMixin(DDDSuper(LitElement)) {
       ? globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches
       : false;
 
-    // Check for user sound preference (could be stored in localStorage)
-    const userSoundPref =
-      globalThis.localStorage &&
-      globalThis.localStorage.getItem("awesome-explosion-sound-enabled");
-    if (userSoundPref !== null) {
-      this.soundEnabled = userSoundPref === "true";
+    // the sound setting HAX's other sounds follow, when this browser has one
+    const userSoundPref = readPreference("soundStatus", null);
+    if (typeof userSoundPref === "boolean") {
+      this.soundEnabled = userSoundPref;
     }
 
     // Disable sound on hover if reduced motion is preferred

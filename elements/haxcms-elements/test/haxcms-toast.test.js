@@ -1,5 +1,6 @@
 // Tests for haxcms-toast — the HAXcms toast notification element.
 // Direct import so istanbul instruments haxcms-toast.js.
+import { writePreferenceEntry } from "@haxtheweb/utils/lib/user-preferences.js";
 import { fixture, expect, html } from "@open-wc/testing";
 import { haxcmsToastTone } from "../lib/core/haxcms-toast.js";
 import { store } from "../lib/core/haxcms-site-store.js";
@@ -280,7 +281,7 @@ describe("haxcms-toast", () => {
       const knight = encodeCharacter({ preset: "knight", hat: "crown" });
       const character = () => element.shadowRoot.querySelector("rpg-character");
       afterEach(() => {
-        globalThis.localStorage.removeItem("rpg-character-avatar:testuser");
+        writePreferenceEntry("avatars", "testuser", undefined);
       });
 
       it("draws the seed character when none is saved", async () => {
@@ -294,10 +295,7 @@ describe("haxcms-toast", () => {
       });
 
       it("draws the character saved in this browser", async () => {
-        globalThis.localStorage.setItem(
-          "rpg-character-avatar:testuser",
-          knight,
-        );
+        writePreferenceEntry("avatars", "testuser", knight);
         element.userName = "other";
         await element.updateComplete;
         element.userName = "testuser";

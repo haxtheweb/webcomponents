@@ -1,4 +1,8 @@
 import { html, fixture, expect } from "@open-wc/testing";
+import {
+  readPreference,
+  clearPreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 import "../hax-app-installer.js";
 import { loadLanguageRegistry } from "@haxtheweb/i18n-manager/lib/LanguageRegistry.js";
 
@@ -1626,11 +1630,9 @@ describe("HaxAppInstaller HAX UI, HAX TV and keyboard", () => {
     expect(
       element.shadowRoot.querySelector("retro-controller").colorway,
     ).to.equal("goggle");
-    expect(globalThis.localStorage.getItem("hax-app-installer-kit")).to.equal(
-      "goggle",
-    );
-    globalThis.localStorage.removeItem("hax-app-installer-kit");
-    globalThis.localStorage.removeItem("hax-app-installer-tv-min");
+    expect(readPreference("appInstallerKit")).to.equal("goggle");
+    clearPreference("appInstallerKit");
+    clearPreference("appInstallerTvMin");
   });
 
   it("plays a loading screen while a request runs, then goes back", async () => {

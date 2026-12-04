@@ -5,6 +5,10 @@
  */
 import { LitElement, html, css, nothing } from "lit";
 import { unsafeHTML } from "lit/directives/unsafe-html.js";
+import {
+  readPreference,
+  writePreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 import { keyed } from "lit/directives/keyed.js";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import {
@@ -40,7 +44,8 @@ export const SLIDE_DECK_MILESTONES = [0.25, 0.5, 0.75];
 
 // seconds a slide with nothing recorded stays up while the lecture plays
 export const SLIDE_DECK_SILENT_SECONDS = 10;
-const NARRATION_PREFS_KEY = "slide-deck-narration";
+// the setting that keeps the viewer's speed and transcript place
+const NARRATION_PREFS_KEY = "slideDeckNarration";
 
 /**
  * `slide-deck`
@@ -787,37 +792,26 @@ export class SlideDeck extends DDDSuper(I18NMixin(LitElement)) {
   }
 
   _readNarrationPrefs() {
-    try {
-      const prefs = JSON.parse(
-        globalThis.localStorage.getItem(NARRATION_PREFS_KEY) || "{}",
-      );
-      if (Number(prefs.speed) > 0) {
-        this.speed = Number(prefs.speed);
-      }
-      if (["below", "side", "hidden"].includes(prefs.layout)) {
-        this._layout = prefs.layout;
-      }
-      if (["left", "right"].includes(prefs.side)) {
-        this._side = prefs.side;
-      }
-    } catch {
-      // storage blocked or unreadable: the defaults stand
+    // storage blocked or unreadable: the defaults stand
+    const prefs = readPreference(NARRATION_PREFS_KEY, {}) || {};
+    if (Number(prefs.speed) > 0) {
+      this.speed = Number(prefs.speed);
+    }
+    if (["below", "side", "hidden"].includes(prefs.layout)) {
+      this._layout = prefs.layout;
+    }
+    if (["left", "right"].includes(prefs.side)) {
+      this._side = prefs.side;
     }
   }
 
   _saveNarrationPrefs() {
-    try {
-      globalThis.localStorage.setItem(
-        NARRATION_PREFS_KEY,
-        JSON.stringify({
-          speed: this.speed,
-          layout: this._layout,
-          side: this._side,
-        }),
-      );
-    } catch {
-      // storage blocked: the choice lasts for this visit
-    }
+    // storage blocked: the choice lasts for this visit
+    writePreference(NARRATION_PREFS_KEY, {
+      speed: this.speed,
+      layout: this._layout,
+      side: this._side,
+    });
   }
 
   /**

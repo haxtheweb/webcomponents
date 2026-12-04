@@ -11,9 +11,9 @@ import {
   sanitizeEmbeddableURL,
   wipeSlot,
   normalizeEventPath,
-  localStorageSet,
   sanitizeHTMLString,
 } from "@haxtheweb/utils/utils.js";
+import { writePreference } from "@haxtheweb/utils/lib/user-preferences.js";
 import {
   HaxSchematizer,
   HaxElementizer,
@@ -1359,7 +1359,7 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
       globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const commit = () => {
       HAXStore.elementAlign = direction;
-      localStorageSet("hax-tray-elementAlign", direction);
+      writePreference("trayAlign", direction);
     };
     if (
       this.__sliding ||

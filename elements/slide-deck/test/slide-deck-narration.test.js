@@ -1,4 +1,8 @@
 import { html, fixture, expect, waitUntil } from "@open-wc/testing";
+import {
+  readPreference,
+  clearPreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 import "../slide-deck.js";
 
 const MANIFEST = "/elements/slide-deck/test/fixtures/no-pptx.json";
@@ -216,7 +220,7 @@ describe("slide-deck narration: learners", () => {
   });
 
   it("puts the narration below, beside or out of sight", async () => {
-    globalThis.localStorage.removeItem("slide-deck-narration");
+    clearPreference("slideDeckNarration");
     const element = await narratedDeck();
     const presentation = () => shadow(element, ".presentation");
     expect(presentation().dataset.layout).to.equal("below");
@@ -246,15 +250,12 @@ describe("slide-deck narration: learners", () => {
       "Play lecture",
     );
     // the choice is the learner's, kept for the next visit
-    expect(
-      JSON.parse(globalThis.localStorage.getItem("slide-deck-narration"))
-        .layout,
-    ).to.equal("hidden");
-    globalThis.localStorage.removeItem("slide-deck-narration");
+    expect(readPreference("slideDeckNarration").layout).to.equal("hidden");
+    clearPreference("slideDeckNarration");
   });
 
   it("takes the author's layout until the learner picks one", async () => {
-    globalThis.localStorage.removeItem("slide-deck-narration");
+    clearPreference("slideDeckNarration");
     const element = await narratedDeck();
     element.narrationLayout = "side";
     await element.updateComplete;
@@ -266,7 +267,7 @@ describe("slide-deck narration: learners", () => {
     element._layout = "hidden";
     element.editing = true;
     expect(element.narrationPlacement).to.equal("below");
-    globalThis.localStorage.removeItem("slide-deck-narration");
+    clearPreference("slideDeckNarration");
   });
 
   it("offers no layout on a deck without narration", async () => {
@@ -292,7 +293,7 @@ describe("slide-deck narration: learners", () => {
     expect(element.speed).to.equal(1);
     fromPlayer(player, 1.5);
     expect(element.speed).to.equal(1.5);
-    globalThis.localStorage.removeItem("slide-deck-narration");
+    clearPreference("slideDeckNarration");
   });
 
   it("holds a silent slide for silent-seconds, 10 when unset", async () => {

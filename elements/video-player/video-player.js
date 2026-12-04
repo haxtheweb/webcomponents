@@ -17,6 +17,10 @@ import { MediaBehaviorsVideo } from "@haxtheweb/media-behaviors/media-behaviors.
 import { SchemaBehaviors } from "@haxtheweb/schema-behaviors/schema-behaviors.js";
 import { copyToClipboard } from "@haxtheweb/utils/lib/clipboard.js";
 import { removeThroughLast } from "@haxtheweb/utils/lib/safe-html.js";
+import {
+  readPreferenceEntry,
+  writePreferenceEntry,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
 import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
@@ -1625,66 +1629,30 @@ class VideoPlayer extends IntersectionObserverMixin(
   }
 
   /**
-   * Load audio description preference from localStorage
+   * Load this video's audio description setting (the audioDescription
+   * setting, one entry per source; @haxtheweb/utils/lib/user-preferences.js).
+   * willUpdate also runs on the server, where nothing is stored.
    */
   _loadAudioDescriptionPreference() {
     if (this.source && this.audioDescriptionSource) {
-      const key = `video-player-ad-${this.source}`;
-      // willUpdate also runs when the element is rendered on the server,
-      // where there is no localStorage, and storage can be blocked in browsers
-      let stored = null;
-      try {
-        stored = globalThis.localStorage
-          ? globalThis.localStorage.getItem(key)
-          : null;
-      } catch {
-        stored = null;
-      }
-      // the learner profile (user-scaffold) is read first when it is on the
-      // page; the old per-source key stays readable for existing visitors
-      const profile = this._learnerProfile();
-      const prefs = profile
-        ? profile.readPreference("audioDescription", null)
-        : null;
-      if (prefs && typeof prefs[this.source] === "boolean") {
-        this.audioDescriptionEnabled = prefs[this.source];
-      } else if (stored !== null) {
-        this.audioDescriptionEnabled = stored === "true";
+      const saved = readPreferenceEntry("audioDescription", this.source, null);
+      if (typeof saved === "boolean") {
+        this.audioDescriptionEnabled = saved;
       }
     }
   }
 
-  // user-scaffold singleton when the page has one; never imported here so
-  // a video on its own page does not load it
-  _learnerProfile() {
-    const us = globalThis.UserScaffold;
-    const inst = us && us.instance;
-    return inst && typeof inst.readPreference === "function" ? inst : null;
-  }
-
   /**
-   * Save audio description preference to localStorage
+   * Remember this video's audio description setting
    */
   _saveAudioDescriptionPreference() {
     if (this.source && this.audioDescriptionSource) {
-      const key = `video-player-ad-${this.source}`;
-      // Coerce to a boolean so we never call toString on null/undefined
-      const enabled = !!this.audioDescriptionEnabled;
-      try {
-        if (globalThis.localStorage) {
-          globalThis.localStorage.setItem(key, enabled.toString());
-        }
-      } catch {
-        // storage is blocked or full; the preference just is not remembered
-      }
-      const profile = this._learnerProfile();
-      if (profile) {
-        const prefs = profile.readPreference("audioDescription", {}) || {};
-        profile.writePreference("audioDescription", {
-          ...prefs,
-          [this.source]: enabled,
-        });
-      }
+      // Coerce to a boolean so we never store null/undefined
+      writePreferenceEntry(
+        "audioDescription",
+        this.source,
+        !!this.audioDescriptionEnabled,
+      );
     }
   }
 

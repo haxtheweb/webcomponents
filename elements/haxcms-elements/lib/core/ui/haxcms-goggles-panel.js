@@ -31,10 +31,9 @@ import "@haxtheweb/simple-icon/lib/simple-icons.js";
 import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import {
-  localStorageGet,
-  localStorageSet,
-  localStorageDelete,
-} from "@haxtheweb/utils/lib/storage.js";
+  readPreferenceEntry,
+  writePreferenceEntry,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 
 // a lens panel module builds its templates with the same lit
 export { html, css, nothing };
@@ -78,9 +77,9 @@ export class HaxcmsGogglesPanel extends DDD {
   get panelIcon() {
     return "hax:goggles";
   }
-  /** where this panel's place is remembered */
+  /** this panel's entry in the gogglesPanels setting (where it was put) */
   get placeKey() {
-    return this.localName + "-place";
+    return this.localName;
   }
   /** what follows the title in the bar (the thing being worked on) */
   renderSubtitle() {
@@ -320,7 +319,7 @@ export class HaxcmsGogglesPanel extends DDD {
 
   firstUpdated(changed) {
     if (super.firstUpdated) super.firstUpdated(changed);
-    const p = localStorageGet(this.placeKey, null);
+    const p = readPreferenceEntry("gogglesPanels", this.placeKey, null);
     this._place =
       p && typeof p.x === "number" && typeof p.y === "number" ? p : null;
     this._applyPlace();
@@ -356,11 +355,7 @@ export class HaxcmsGogglesPanel extends DDD {
   /** move the panel to {x, y} (null: its place on the right), and remember it */
   _putAt(p) {
     this._place = p;
-    if (p) {
-      localStorageSet(this.placeKey, p);
-    } else {
-      localStorageDelete(this.placeKey);
-    }
+    writePreferenceEntry("gogglesPanels", this.placeKey, p);
     this._applyPlace();
   }
 

@@ -9,9 +9,11 @@ import { HAXStore } from "@haxtheweb/hax-body/lib/hax-store.js";
 import { autorun, toJS } from "mobx";
 import { ResponsiveUtilityBehaviors } from "@haxtheweb/responsive-utility/lib/responsive-utility-behaviors.js";
 import {
-  localStorageGet,
-  localStorageSet,
-  localStorageDelete,
+  readPreference,
+  writePreference,
+  clearPreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
+import {
   winEventsElement,
   validURL,
   sanitizeHTMLForImport,
@@ -135,7 +137,6 @@ Object.keys(ADMIN_ROUTE_QUERY_PATHS).forEach((routePath) => {
 
 const ADMIN_ROUTE_PATHS = new Set(Object.keys(ADMIN_ROUTE_QUERY_PATHS));
 
-// localStorage key for developer mode (the goggles), kept per browser
 // Ctrl+Shift chords. A chord means one thing: edit-mode chords (the tray
 // panels) and view-mode chords (top bar menus) never share a key, so muscle
 // memory from one mode does nothing surprising in the other
@@ -159,9 +160,11 @@ export const CMS_CHORDS = {
 };
 const chord = (name) => "Ctrl⇧" + CMS_CHORDS[name];
 
-const DEVELOPER_MODE_KEY = "haxcms-developer-mode";
-// the lens the goggles remember (ui/haxcms-goggles.js); forgotten with developer mode
-const GOGGLES_LENS_KEY = "haxcms-goggles-lens";
+// developer mode (the goggles) and the lens they remember
+// (ui/haxcms-goggles.js), settings this browser keeps; the lens is
+// forgotten with developer mode
+const DEVELOPER_MODE_KEY = "developerMode";
+const GOGGLES_LENS_KEY = "gogglesLens";
 
 /**
  * `haxcms-site-editor-ui`
@@ -2659,6 +2662,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       userMenuFor: "User menu for {name}",
       customizeCharacter: "Customize character",
       myLearning: "My learning",
+      settingsOnThisBrowser: "Settings on this browser",
       privacyChoices: "Privacy choices",
       toggleSoundEffectsOff: "Toggle sound effects off",
       toggleSoundEffectsOn: "Toggle sound effects on",
@@ -3904,7 +3908,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     this.backLink = "../../";
     this.activeTagName = "";
     this.previewMode = false;
-    this.developerMode = localStorageGet(DEVELOPER_MODE_KEY, false) === true;
+    this.developerMode = readPreference(DEVELOPER_MODE_KEY, false) === true;
     this.gogglesOn = false;
     this.previewDevice = "window";
     this.previewSideways = false;
@@ -4127,7 +4131,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
   soundToggle() {
     const status = !toJS(store.soundStatus);
     store.soundStatus = status;
-    localStorageSet("app-hax-soundStatus", status);
+    writePreference("soundStatus", status);
     if (!status) {
       store.toast(this.t.soundOffToast, 2000, { fire: true });
     } else {
@@ -5150,6 +5154,21 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
   }
 
   /**
+   * Settings on this browser (Merlin): every setting HAX remembers here, to
+   * see and clear (ui/haxcms-browser-settings.js, loaded on first use)
+   */
+  async _openBrowserSettings(e) {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    this.closeMenu();
+    const { openBrowserSettings } =
+      await import("./ui/haxcms-browser-settings.js");
+    return openBrowserSettings(this, { title: this.t.settingsOnThisBrowser });
+  }
+
+  /**
    * "Privacy choices" in the user menu: every third-party service in the
    * one consent store (HaxConsent), to change or withdraw, in the same site
    * admin dialog as My learning. privacy-choices is loaded on first use.
@@ -5622,6 +5641,31 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       },
       eventName: "super-daemon-element-click",
       path: "CMS/action/sound",
+      context: ["CMS"],
+    });
+
+    // every setting this browser remembers, to see and clear
+    SuperDaemonInstance.defineOption({
+      i18n: { context: this, title: "settingsOnThisBrowser" },
+      title: this.t.settingsOnThisBrowser,
+      icon: "settings",
+      tags: [
+        "CMS",
+        "settings",
+        "browser",
+        "preferences",
+        "clear",
+        "dark mode",
+        "sound",
+        "privacy",
+      ],
+      value: {
+        target: this,
+        method: "_openBrowserSettings",
+        args: [],
+      },
+      eventName: "super-daemon-element-method",
+      path: "CMS/user/settings-on-this-browser",
       context: ["CMS"],
     });
 
@@ -8493,11 +8537,11 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
   toggleDeveloperMode() {
     this.developerMode = !this.developerMode;
     if (this.developerMode) {
-      localStorageSet(DEVELOPER_MODE_KEY, true);
+      writePreference(DEVELOPER_MODE_KEY, true);
       this._watchGoggles(true);
     } else {
-      localStorageDelete(DEVELOPER_MODE_KEY);
-      localStorageDelete(GOGGLES_LENS_KEY);
+      clearPreference(DEVELOPER_MODE_KEY);
+      clearPreference(GOGGLES_LENS_KEY);
       this._watchGoggles(false);
       if (this.gogglesOn) {
         import("./ui/haxcms-goggles.js").then((m) =>
@@ -8628,7 +8672,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       this._watchGoggles(true);
     }
     if (asked.lang) {
-      localStorageSet(TRANSLATE_LANG_KEY, asked.lang);
+      writePreference(TRANSLATE_LANG_KEY, asked.lang);
     }
     const { GogglesState } = await import("./ui/haxcms-goggles.js");
     GogglesState.set({

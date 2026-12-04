@@ -3,14 +3,25 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { css, html } from "lit";
+import { normalizeEventPath } from "@haxtheweb/utils/utils.js";
 import {
-  normalizeEventPath,
-  localStorageGet,
-  localStorageSet,
-} from "@haxtheweb/utils/utils.js";
+  readPreference,
+  writePreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 import { HAXCMSI18NMixin } from "./HAXCMSI18NMixin.js";
 import { toJS, autorun } from "mobx";
 import { store } from "../haxcms-site-store.js";
+
+/*
+ * The reading settings (readingFontSize, readingFont, readingColors) are
+ * shared with every theme's text settings, so they keep the choice by name;
+ * this menu's buttons are numbered: data-font 0 serif, 1 sans; data-theme
+ * 0 day, 1 sepia, 2 night.
+ */
+const READING_FONTS = ["serif", "sans"];
+const READING_COLORS = ["day", "sepia", "night"];
+const choiceIndex = (choices, key) =>
+  Math.max(0, choices.indexOf(readPreference(key, choices[0])));
 
 const HAXCMSUserStylesMenuMixin = function (SuperClass) {
   return class extends HAXCMSI18NMixin(SuperClass) {
@@ -28,15 +39,15 @@ const HAXCMSUserStylesMenuMixin = function (SuperClass) {
       this.t.night = "Night";
       this.t.textSettings = "Text settings";
       this.hideUserStylesMenu = true;
-      this.fontSize = localStorageGet("haxcms-userPref-fontSize", 1);
-      this.fontFamily = localStorageGet("haxcms-userPref-fontFamily", 0);
-      this.colorTheme = localStorageGet("haxcms-userPref-colorTheme", 0);
+      this.fontSize = readPreference("readingFontSize", 1);
+      this.fontFamily = choiceIndex(READING_FONTS, "readingFont");
+      this.colorTheme = choiceIndex(READING_COLORS, "readingColors");
       this.addEventListener("click", this.checkUserStylesMenuOpen.bind(this));
       autorun(() => {
         const _mobx_val_0 = toJS(store.darkMode);
         Promise.resolve().then(() => {
           const dark = _mobx_val_0;
-          let local = localStorageGet("haxcms-userPref-colorTheme", 0);
+          let local = choiceIndex(READING_COLORS, "readingColors");
           if (dark) {
             this.colorTheme = 2;
           } else {
@@ -472,24 +483,24 @@ const HAXCMSUserStylesMenuMixin = function (SuperClass) {
     UserStylesSizeDown(_e) {
       if (this.fontSize > 0) {
         this.fontSize = this.fontSize - 1;
-        localStorageSet("haxcms-userPref-fontSize", this.fontSize);
+        writePreference("readingFontSize", this.fontSize);
       }
     }
     UserStylesSizeUp(_e) {
       if (this.fontSize < 4) {
         this.fontSize = this.fontSize + 1;
-        localStorageSet("haxcms-userPref-fontSize", this.fontSize);
+        writePreference("readingFontSize", this.fontSize);
       }
     }
     UserStylesFontFamilyChange(e) {
       let target = normalizeEventPath(e)[0];
       this.fontFamily = parseInt(target.getAttribute("data-font"));
-      localStorageSet("haxcms-userPref-fontFamily", this.fontFamily);
+      writePreference("readingFont", READING_FONTS[this.fontFamily]);
     }
     UserStylesColorThemeChange(e) {
       let target = normalizeEventPath(e)[0];
       this.colorTheme = parseInt(target.getAttribute("data-theme"));
-      localStorageSet("haxcms-userPref-colorTheme", this.colorTheme);
+      writePreference("readingColors", READING_COLORS[this.colorTheme]);
     }
   };
 };

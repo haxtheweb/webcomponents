@@ -4,6 +4,10 @@ import "../video-player.js";
 import "@haxtheweb/page-contents-menu/page-contents-menu.js";
 import { activityKey } from "@haxtheweb/user-action/lib/xapi.js";
 import { HaxConsent } from "@haxtheweb/utils/lib/hax-consent.js";
+import {
+  readPreferenceEntry,
+  writePreferenceEntry,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 
 // HAX schemas ship as JSON next to the element; read one whether the class
 // returns the object or the URL of its file
@@ -562,7 +566,19 @@ describe("video-player audio description preference", () => {
     globalThis.localStorage.clear();
   });
 
-  it("_loadAudioDescriptionPreference reads from localStorage", () => {
+  it("_loadAudioDescriptionPreference reads the audioDescription setting", () => {
+    el.source = "https://example.com/video.mp4";
+    el.audioDescriptionSource = "https://example.com/audio.mp3";
+    writePreferenceEntry(
+      "audioDescription",
+      "https://example.com/video.mp4",
+      true,
+    );
+    el._loadAudioDescriptionPreference();
+    expect(el.audioDescriptionEnabled).to.equal(true);
+  });
+
+  it("moves the old per-video key into the setting and removes it", () => {
     el.source = "https://example.com/video.mp4";
     el.audioDescriptionSource = "https://example.com/audio.mp3";
     globalThis.localStorage.setItem(
@@ -571,17 +587,21 @@ describe("video-player audio description preference", () => {
     );
     el._loadAudioDescriptionPreference();
     expect(el.audioDescriptionEnabled).to.equal(true);
+    expect(
+      globalThis.localStorage.getItem(
+        "video-player-ad-https://example.com/video.mp4",
+      ),
+    ).to.equal(null);
   });
 
-  it("_saveAudioDescriptionPreference writes to localStorage", () => {
+  it("_saveAudioDescriptionPreference writes the setting", () => {
     el.source = "https://example.com/video.mp4";
     el.audioDescriptionSource = "https://example.com/audio.mp3";
     el.audioDescriptionEnabled = true;
     el._saveAudioDescriptionPreference();
-    const stored = globalThis.localStorage.getItem(
-      "video-player-ad-https://example.com/video.mp4",
-    );
-    expect(stored).to.equal("true");
+    expect(
+      readPreferenceEntry("audioDescription", "https://example.com/video.mp4"),
+    ).to.equal(true);
   });
 
   it("_saveAudioDescriptionPreference coerces null to false", () => {
@@ -589,10 +609,9 @@ describe("video-player audio description preference", () => {
     el.audioDescriptionSource = "https://example.com/audio.mp3";
     el.audioDescriptionEnabled = null;
     el._saveAudioDescriptionPreference();
-    const stored = globalThis.localStorage.getItem(
-      "video-player-ad-https://example.com/video.mp4",
-    );
-    expect(stored).to.equal("false");
+    expect(
+      readPreferenceEntry("audioDescription", "https://example.com/video.mp4"),
+    ).to.equal(false);
   });
 
   it("toggleAudioDescription toggles and saves", () => {
@@ -601,10 +620,9 @@ describe("video-player audio description preference", () => {
     el.audioDescriptionEnabled = false;
     el.toggleAudioDescription();
     expect(el.audioDescriptionEnabled).to.equal(true);
-    const stored = globalThis.localStorage.getItem(
-      "video-player-ad-https://example.com/video.mp4",
-    );
-    expect(stored).to.equal("true");
+    expect(
+      readPreferenceEntry("audioDescription", "https://example.com/video.mp4"),
+    ).to.equal(true);
   });
 
   it("_handleAudioDescriptionToggle sets enabled from event", () => {
@@ -782,8 +800,7 @@ describe("video-player audio description storage", () => {
   });
 
   it("reads the remembered preference", async () => {
-    Storage.prototype.getItem = (key) =>
-      key === "video-player-ad-https://example.com/v.mp4" ? "true" : null;
+    writePreferenceEntry("audioDescription", "https://example.com/v.mp4", true);
     const el = await fixture(
       html`<video-player
         source="https://example.com/v.mp4"
