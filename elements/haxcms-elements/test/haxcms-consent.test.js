@@ -61,7 +61,7 @@ describe("haxcms-site-builder Google Analytics consent", () => {
   });
 });
 
-describe("haxcms-site-editor-ui Privacy choices menu item", () => {
+describe("haxcms-site-editor-ui My Privacy menu item", () => {
   let element;
   beforeEach(async () => {
     element = await fixture(
@@ -82,7 +82,7 @@ describe("haxcms-site-editor-ui Privacy choices menu item", () => {
       element.shadowRoot
         .querySelector("#privacychoicesbtn")
         .getAttribute("label"),
-    ).to.equal("Privacy choices");
+    ).to.equal("My Privacy");
   });
 
   it("opens privacy-choices in a dialog", async () => {
@@ -103,7 +103,7 @@ describe("haxcms-site-editor-ui Privacy choices menu item", () => {
       });
     }
     expect(detail).to.not.equal(null);
-    expect(detail.title).to.equal("Privacy choices");
+    expect(detail.title).to.equal("My Privacy");
     expect(detail.modal).to.equal(true);
     expect(detail.elements.content.tagName.toLowerCase()).to.equal(
       "privacy-choices",

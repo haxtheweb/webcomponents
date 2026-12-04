@@ -601,7 +601,7 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       manageUserAccess: "Manage user access to a site…",
       manageUserAccessName: "Manage user access",
       userMenuFor: "User menu for {name}",
-      customizeCharacter: "Customize character",
+      customizeCharacter: "My Character",
       menuDreaming: "Dreaming",
       myWorkbench: "My Workbench",
       toggleSoundEffectsOff: "Toggle sound effects off",

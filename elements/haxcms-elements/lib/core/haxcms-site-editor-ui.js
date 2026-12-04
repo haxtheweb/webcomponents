@@ -2657,9 +2657,9 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       pasteUrlInSearchBoxAboveAndPressEnter:
         "Paste URL in search box above and press Enter",
       userMenuFor: "User menu for {name}",
-      customizeCharacter: "Customize character",
+      customizeCharacter: "My Character",
       myLearning: "My learning",
-      privacyChoices: "Privacy choices",
+      privacyChoices: "My Privacy",
       toggleSoundEffectsOff: "Toggle sound effects off",
       toggleSoundEffectsOn: "Toggle sound effects on",
       soundEffects: "Sound effects",
@@ -5150,7 +5150,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
   }
 
   /**
-   * "Privacy choices" in the user menu: every third-party service in the
+   * "My Privacy" in the user menu: every third-party service in the
    * one consent store (HaxConsent), to change or withdraw, in the same site
    * admin dialog as My learning. privacy-choices is loaded on first use.
    */
