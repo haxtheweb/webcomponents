@@ -11,17 +11,17 @@ describe("haxcms-site-editor-ui My learning menu item", () => {
     await aTimeout(0);
   });
 
-  it("sits in the main menu after the sites dashboard, before the character", () => {
+  it("sits first in the main menu: My Learning, My Settings, My Workbench", () => {
     const menu = element.shadowRoot.querySelector("#user-menu");
     const items = [...menu.querySelectorAll('[slot="main-menu"]')].map(
       (n) => n.getAttribute("part") || n.tagName.toLowerCase(),
     );
     const at = items.indexOf("mylearningbtn");
     expect(at).to.be.greaterThan(-1);
-    // My Learning, My Settings, My Character, My Workbench
+    // My Learning, My Settings (the character is in there), My Workbench
     expect(items.indexOf("mysettingsbtn")).to.equal(at + 1);
-    expect(items.indexOf("customizecharacterbtn")).to.equal(at + 2);
-    expect(items.indexOf("mysiteslink")).to.equal(at + 3);
+    expect(items.indexOf("mysiteslink")).to.equal(at + 2);
+    expect(items.indexOf("customizecharacterbtn")).to.equal(-1);
     const btn = element.shadowRoot.querySelector("#mylearningbtn");
     expect(btn.getAttribute("label")).to.equal("My Learning");
   });

@@ -5,31 +5,25 @@
 // dependencies / things imported
 import { LitElement, html, css } from "lit";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
-import { HaxUiAdminIcons } from "@haxtheweb/d-d-d/lib/HaxUiAdminIcons.js";
 import "@haxtheweb/rpg-character/rpg-character.js";
 import {
   loadAvatarCode,
-  saveAvatarCode,
   AVATAR_EVENT,
 } from "@haxtheweb/rpg-character/lib/rpg-character-avatar.js";
-import {
-  SITE_ADMIN_TITLEBAR_STYLES,
-  SITE_ADMIN_MODAL_SIZE,
-} from "../admin/site-admin-sections.js";
 
 /**
- * Open rpg-character-builder in a simple-modal so a person can design their
- * avatar. Save stores it (see rpg-character-avatar.js) and every menu
- * toggle for that user updates.
- * @param {HTMLElement} origin element the modal events dispatch from
- * @param {Object} options { userName, avatarCode, title, saveLabel, cancelLabel }
- * The dialog uses the site admin titlebar and the builder's own action bar
- * (Cancel, Save), so it reads like any other admin screen.
+ * A rpg-character-builder for one person, with its own HAX UI action bar
+ * (changes are staged; Save stays quiet until something changes). It opens
+ * on their saved avatar, else the look their name gives them. My Settings
+ * shows it as its Character view (haxcms-my-settings.js); the caller
+ * listens for rpg-character-builder-save / -cancel and stores the code with
+ * saveAvatarCode, so every menu toggle for that person updates.
+ * @param {Object} options { userName, avatarCode, saveLabel, cancelLabel }
+ * @returns {Promise<HTMLElement>}
  */
-export async function openCharacterBuilder(origin, options) {
-  const { userName, avatarCode, title, saveLabel, cancelLabel } = options;
+export async function createCharacterBuilder(options = {}) {
+  const { userName, avatarCode, saveLabel, cancelLabel } = options;
   await import("@haxtheweb/rpg-character/lib/rpg-character-builder.js");
-  await import("@haxtheweb/simple-modal/simple-modal.js");
   const builder = globalThis.document.createElement("rpg-character-builder");
   const current = loadAvatarCode(userName, { avatarCode });
   if (current) {
@@ -37,60 +31,10 @@ export async function openCharacterBuilder(origin, options) {
   } else {
     builder.seed = userName || "";
   }
-  // the builder draws its own HAX UI action bar: changes are staged and
-  // Save stays quiet until something changes, like the site admin dialog
   builder.actions = true;
   builder.saveLabel = saveLabel || "";
   builder.cancelLabel = cancelLabel || "";
-  const hide = () =>
-    origin.dispatchEvent(
-      new CustomEvent("simple-modal-hide", {
-        bubbles: true,
-        composed: true,
-        cancelable: true,
-        detail: {},
-      }),
-    );
-  builder.addEventListener("rpg-character-builder-save", (e) => {
-    saveAvatarCode(
-      userName,
-      e.detail && e.detail.code ? e.detail.code : builder.code,
-    );
-    hide();
-  });
-  builder.addEventListener("rpg-character-builder-cancel", hide);
-  // the site admin dialog's titlebar, at a size that suits one character:
-  // full screen on a phone, up to 1100 x 820 on a desktop
-  const gap = "clamp(0px, 2vw - 8px, 32px)";
-  origin.dispatchEvent(
-    new CustomEvent("simple-modal-show", {
-      bubbles: true,
-      composed: true,
-      cancelable: false,
-      detail: {
-        title,
-        titleIcon: HaxUiAdminIcons.author,
-        elements: { content: builder },
-        invokedBy: origin,
-        clone: false,
-        modal: true,
-        // the titlebar X closes without saving, same as Cancel
-        showClose: true,
-        styles: {
-          ...SITE_ADMIN_TITLEBAR_STYLES,
-          ...SITE_ADMIN_MODAL_SIZE,
-          "--simple-modal-width": `min(1100px, calc(100vw - 2 * ${gap}))`,
-          "--simple-modal-max-width": "1100px",
-          "--simple-modal-height": `min(820px, calc(100dvh - 2 * ${gap}))`,
-          "--simple-modal-max-height": "820px",
-          "--simple-modal-content-padding": "0",
-          "--simple-modal-content-container-background":
-            "light-dark(var(--ddd-theme-default-white), var(--ddd-theme-default-coalyGray))",
-          "--simple-modal-z-index": "100000000",
-        },
-      },
-    }),
-  );
+  return builder;
 }
 
 export class AppHaxUserMenuToggle extends DDDSuper(LitElement) {

@@ -8,6 +8,17 @@ import {
   writePreference,
   clearAllPreferences,
 } from "@haxtheweb/utils/lib/user-preferences.js";
+import { loadAvatarCode } from "@haxtheweb/rpg-character/lib/rpg-character-avatar.js";
+import { encodeCharacter } from "@haxtheweb/rpg-character/lib/rpg-character-code.js";
+
+// a real character code, different from the one "ada" opens with
+const SAVED = encodeCharacter({ base: 1, hair: 3, hat: 2 });
+
+const DRAWN = {
+  character: "rpg-character-builder",
+  privacy: "privacy-choices",
+  saved: "haxcms-browser-settings",
+};
 
 const shown = (el) =>
   [...el.shadowRoot.querySelectorAll(".panel")].find((p) => !p.hidden);
@@ -16,9 +27,79 @@ describe("haxcms-my-settings", () => {
   beforeEach(() => clearAllPreferences());
   after(() => clearAllPreferences());
 
-  it("opens on Privacy, with Saved on this browser one press away", async () => {
+  it("opens on the person's character: Character, Privacy, Saved on this browser", async () => {
+    expect(MY_SETTINGS_VIEWS).to.deep.equal(["character", "privacy", "saved"]);
+    const el = await fixture(
+      html`<haxcms-my-settings user-name="ada"></haxcms-my-settings>`,
+    );
+    const labels = [
+      ...el.shadowRoot.querySelectorAll(".hax-ui-seg button"),
+    ].map((b) => b.textContent.trim());
+    expect(labels).to.deep.equal([
+      "Character",
+      "Privacy",
+      "Saved on this browser",
+    ]);
+    expect(
+      el.shadowRoot
+        .querySelector("#show-character")
+        .getAttribute("aria-pressed"),
+    ).to.equal("true");
+    await waitUntil(
+      () => el.shadowRoot.querySelector("rpg-character-builder"),
+      "character builder drawn",
+    );
+    expect(shown(el).id).to.equal("panel-character");
+  });
+
+  it("Save keeps the character, Cancel undoes what was not saved", async () => {
+    const el = await fixture(
+      html`<haxcms-my-settings user-name="ada"></haxcms-my-settings>`,
+    );
+    await waitUntil(
+      () => el.shadowRoot.querySelector("rpg-character-builder"),
+      "character builder drawn",
+    );
+    const first = el.shadowRoot.querySelector("rpg-character-builder");
+    expect(first.actions).to.equal(true);
+    expect(first.seed).to.equal("ada");
+    const opened = first.code;
+    first.dispatchEvent(
+      new CustomEvent("rpg-character-builder-save", {
+        bubbles: true,
+        composed: true,
+        detail: { code: SAVED },
+      }),
+    );
+    // a fresh builder on what was saved, so Save goes quiet again
+    await waitUntil(
+      () => el.shadowRoot.querySelector("rpg-character-builder") !== first,
+      "builder renewed after Save",
+    );
+    expect(loadAvatarCode("ada", {})).to.equal(SAVED);
+    const second = el.shadowRoot.querySelector("rpg-character-builder");
+    expect(second.code).to.equal(SAVED);
+    second.code = opened;
+    second.dispatchEvent(
+      new CustomEvent("rpg-character-builder-cancel", {
+        bubbles: true,
+        composed: true,
+        detail: { code: opened },
+      }),
+    );
+    await waitUntil(
+      () => el.shadowRoot.querySelector("rpg-character-builder") !== second,
+      "builder renewed after Cancel",
+    );
+    expect(el.shadowRoot.querySelector("rpg-character-builder").code).to.equal(
+      SAVED,
+    );
+    expect(loadAvatarCode("ada", {})).to.equal(SAVED);
+  });
+
+  it("with nobody signed in: Privacy first, Saved on this browser one press away", async () => {
     const el = await fixture(html`<haxcms-my-settings></haxcms-my-settings>`);
-    expect(MY_SETTINGS_VIEWS).to.deep.equal(["privacy", "saved"]);
+    expect(el.shadowRoot.querySelector("#show-character")).to.not.exist;
     const privacy = el.shadowRoot.querySelector("#show-privacy");
     const saved = el.shadowRoot.querySelector("#show-saved");
     // an icon and a word on each, like every HAX view switcher
@@ -59,7 +140,17 @@ describe("haxcms-my-settings", () => {
     expect(list.shadowRoot.querySelector("#group-privacy")).to.not.exist;
   });
 
-  it("arrow keys move between the two views", async () => {
+  it("arrow keys move between the views, and wrap", async () => {
+    const withUser = await fixture(
+      html`<haxcms-my-settings user-name="ada"></haxcms-my-settings>`,
+    );
+    const char = withUser.shadowRoot.querySelector("#show-character");
+    char.focus();
+    char.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }),
+    );
+    await withUser.updateComplete;
+    expect(withUser.view).to.equal("saved");
     const el = await fixture(html`<haxcms-my-settings></haxcms-my-settings>`);
     const privacy = el.shadowRoot.querySelector("#show-privacy");
     privacy.focus();
@@ -93,21 +184,19 @@ describe("haxcms-my-settings", () => {
     expect(detail.elements.content.inDialog).to.equal(true);
   });
 
-  it("is accessible in both views, on a phone too", async () => {
+  it("is accessible in every view, on a phone too", async () => {
     writePreference("reading.size", 2);
     for (const width of [1280, 360]) {
       await setViewport({ width, height: 720 });
       for (const view of MY_SETTINGS_VIEWS) {
         const el = await fixture(
-          html`<haxcms-my-settings view="${view}"></haxcms-my-settings>`,
+          html`<haxcms-my-settings
+            user-name="ada"
+            view="${view}"
+          ></haxcms-my-settings>`,
         );
         await waitUntil(
-          () =>
-            el.shadowRoot.querySelector(
-              view === "privacy"
-                ? "privacy-choices"
-                : "haxcms-browser-settings",
-            ),
+          () => el.shadowRoot.querySelector(DRAWN[view]),
           `${view} drawn`,
         );
         const seg = el.shadowRoot.querySelector(".hax-ui-seg");

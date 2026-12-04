@@ -3,6 +3,7 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { html, css } from "lit";
+import "./ui/app-hax-user-menu-toggle.js";
 import { adminPrompt } from "./admin/haxcms-admin-confirm.js";
 import { store } from "./haxcms-site-store.js";
 import { HAXStore } from "@haxtheweb/hax-body/lib/hax-store.js";
@@ -29,7 +30,6 @@ import "./ui/app-hax-top-bar.js";
 import "./ui/app-hax-user-menu.js";
 import "./ui/app-hax-user-menu-button.js";
 import "./ui/hax-future-traveler-mark.js";
-import { openCharacterBuilder } from "./ui/app-hax-user-menu-toggle.js";
 import "./ui/hax-confirm-dialog.js";
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
 import { HaxUiAdminIcons } from "@haxtheweb/d-d-d/lib/HaxUiAdminIcons.js";
@@ -2660,7 +2660,6 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       pasteUrlInSearchBoxAboveAndPressEnter:
         "Paste URL in search box above and press Enter",
       userMenuFor: "User menu for {name}",
-      customizeCharacter: "My Character",
       myLearning: "My Learning",
       mySettings: "My Settings",
       toggleSoundEffectsOff: "Toggle sound effects off",
@@ -4456,13 +4455,6 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
               label="${this.t.mySettings}"
               @click="${this._openMySettingsGuarded}"
             ></app-hax-user-menu-button>
-            <app-hax-user-menu-button
-              slot="main-menu"
-              icon="face"
-              part="customizecharacterbtn"
-              label="${this.t.customizeCharacter}"
-              @click="${this._openCharacterBuilderGuarded}"
-            ></app-hax-user-menu-button>
             <!-- the row's own button is the one tab stop (it follows this
                  link on click / Enter); the link itself stays out of the
                  tab order so the item isn't focused twice -->
@@ -5120,19 +5112,13 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     }
   }
 
+  /**
+   * Their character: the Character view of My Settings (the getting
+   * started checklist and older callers still ask for it by this name)
+   * @param {Event} [e]
+   */
   _openCharacterBuilder(e) {
-    if (e) {
-      e.preventDefault();
-      e.stopPropagation();
-    }
-    this.closeMenu();
-    openCharacterBuilder(this, {
-      userName: this.userName,
-      avatarCode: this.userAvatarCode,
-      title: this.t.customizeCharacter,
-      saveLabel: this.t.save,
-      cancelLabel: this.t.cancel,
-    });
+    return this._openMySettings(e, "character");
   }
 
   /**
@@ -5153,14 +5139,15 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
   }
 
   /**
-   * My Settings (user menu, Merlin): what HAX keeps about the person using
-   * this browser, Privacy (third-party services) and Saved on this browser
-   * (every remembered setting, to clear), in the same site admin dialog as
-   * My Learning. ui/haxcms-my-settings.js is loaded on first use.
+   * My Settings (user menu, Merlin): what HAX keeps about the person,
+   * Character (their avatar), Privacy (third-party services) and Saved on
+   * this browser (every remembered setting, to clear), in the same site
+   * admin dialog as My Learning. ui/haxcms-my-settings.js is loaded on
+   * first use.
    * @param {Event} [e]
-   * @param {string} [view] "privacy" (default) or "saved"
+   * @param {string} [view] "character" (default), "privacy" or "saved"
    */
-  async _openMySettings(e, view = "privacy") {
+  async _openMySettings(e, view = "character") {
     if (e && e.preventDefault) {
       e.preventDefault();
       e.stopPropagation();
@@ -5170,6 +5157,10 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     return openMySettings(this, {
       title: this.t.mySettings,
       view: view,
+      userName: this.userName,
+      avatarCode: this.userAvatarCode,
+      saveLabel: this.t.save,
+      cancelLabel: this.t.cancel,
       styles: { ...SITE_ADMIN_TITLEBAR_STYLES, ...SITE_ADMIN_MODAL_SIZE },
     });
   }
@@ -5613,6 +5604,8 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
         "CMS",
         "settings",
         "my settings",
+        "character",
+        "avatar",
         "privacy",
         "consent",
         "browser",
@@ -5624,7 +5617,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       value: {
         target: this,
         method: "_openMySettings",
-        args: [null, "privacy"],
+        args: [null, "character"],
       },
       eventName: "super-daemon-element-method",
       path: "CMS/user/my-settings",
