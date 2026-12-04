@@ -26,10 +26,117 @@ esac
 # A step that cannot get into its repo stops the release, rather than running
 # that repo's git commands in whichever repo the last step left us in.
 enter() {
-  cd "$1" || {
-    echo "ERROR: $1 is missing; stopping. Run: node scripts/ubiquity-network.mjs preflight"
-    exit 1
-  }
+  cd "$1" || stop "$1 is missing" "node scripts/ubiquity-network.mjs preflight"
+  UBIQUITY_AT=$(basename "${1%/}")
+}
+
+## WHEN SOMETHING STOPS THE RUN
+# Every stop says what happened, how to fix it, and the one command that
+# picks the release up again from where it stopped (UBIQUITY_RESUME below).
+# Nothing is pushed before STEP 5, so a stop before then is a plain rerun.
+UBIQUITY_AT="setup"
+UBIQUITY_PUSHED=""
+UBIQUITY_STOPPED=""
+resume_hint() {
+  if [ -n "$UBIQUITY_PUSHED" ]; then
+    echo "  then pick up from here: UBIQUITY_RESUME=$UBIQUITY_AT yarn run ubiquity-publish"
+  else
+    echo "  then run it again: yarn run ubiquity-publish (nothing has been pushed yet)"
+  fi
+}
+# stop "<what happened>" ["<how to fix>" ...]
+stop() {
+  UBIQUITY_STOPPED=1
+  echo
+  echo "ubiquity STOPPED in $UBIQUITY_AT: $1"
+  shift
+  for fix in "$@"; do echo "  fix: $fix"; done
+  resume_hint
+  exit 1
+}
+trap 'rc=$?; if [ "$rc" -ne 0 ] && [ -z "$UBIQUITY_STOPPED" ]; then echo; echo "ubiquity STOPPED in $UBIQUITY_AT (exit $rc): see the error above."; resume_hint; fi' EXIT
+
+# push <branch>: a push that gets no answer stops with the likely cause
+# instead of waiting forever (a desktop keyring dialog asking to use the SSH
+# key can open behind other windows). Big pushes (the backends carry the
+# whole build) get UBIQUITY_PUSH_TIMEOUT seconds, 900 by default.
+push() {
+  local limit="${UBIQUITY_PUSH_TIMEOUT:-900}" rc
+  timeout "$limit" git push --follow-tags origin "$1"
+  rc=$?
+  [ "$rc" -eq 0 ] && return 0
+  if [ "$rc" -eq 124 ]; then
+    stop "git push to origin $1 got no answer in ${limit}s" \
+      "look for an SSH key or keyring dialog on the desktop (it can open behind other windows) and approve it" \
+      "check the key answers: ssh -T git@github.com" \
+      "or push by hand: cd $PWD && git push --follow-tags origin $1"
+  fi
+  stop "git push to origin $1 failed (exit $rc)" \
+    "cd $PWD && git pull --no-rebase origin $1, fix any conflict, then git push --follow-tags origin $1"
+}
+
+# npm_publish: publish this repo's package. A version npm already has counts
+# as published (a rerun, or a publish that went out but answered late);
+# network and server errors are retried; anything else stops with the fix.
+npm_publish() {
+  local log attempt rc why fix
+  log=$(mktemp)
+  for attempt in 1 2 3; do
+    npm publish 2>&1 | tee "$log"
+    rc=${PIPESTATUS[0]}
+    if [ "$rc" -eq 0 ]; then
+      rm -f "$log"
+      return 0
+    fi
+    if grep -q "cannot publish over the previously published version" "$log"; then
+      echo "ubiquity: $(basename "$PWD") $version is already on npm; going on"
+      rm -f "$log"
+      return 0
+    fi
+    grep -qE "EOTP|one-time pass|E401|ENEEDAUTH|E403|E413" "$log" && break
+    if [ "$attempt" -lt 3 ] && grep -qiE "ETIMEDOUT|ECONNRESET|EAI_AGAIN|ENOTFOUND|E429|E5[0-9][0-9]|socket hang up|network" "$log"; then
+      echo "ubiquity: npm publish hit a network or server error; retrying in $((attempt * 30))s"
+      sleep $((attempt * 30))
+      continue
+    fi
+    break
+  done
+  why="npm publish failed (exit $rc); its error is above"
+  fix="cd $PWD && npm publish"
+  if grep -qE "EOTP|one-time pass" "$log"; then
+    why="npm publish needs a one-time password"
+    fix="cd $PWD && npm publish --otp=<code from your authenticator>"
+  elif grep -qE "E401|ENEEDAUTH" "$log"; then
+    why="npm publish was refused: npm is not logged in"
+    fix="npm login, then cd $PWD && npm publish"
+  elif grep -qE "E403" "$log"; then
+    why="npm publish was refused (403): this npm account cannot publish $(basename "$PWD")"
+    fix="check the account with npm whoami and its access to the @haxtheweb scope, then cd $PWD && npm publish"
+  elif grep -qE "E413" "$log"; then
+    why="npm publish was refused: the package is too large"
+  fi
+  rm -f "$log"
+  stop "$why" "$fix"
+}
+
+# check_access: every login the release needs answers now, at the start,
+# where a password or key prompt is seen, not in the middle of the run.
+check_access() {
+  local url out
+  url=$(cd ~/haxtheweb/webcomponents && git remote get-url origin 2>/dev/null)
+  case "$url" in
+    git@*|ssh://*)
+      out=$(timeout 60 ssh -T git@github.com 2>&1)
+      case "$out" in
+        *"successfully authenticated"*) ;;
+        *) stop "GitHub did not accept the SSH key (ssh -T git@github.com: ${out:-no answer in 60s; look for a keyring dialog})" \
+          "ssh-add, then ssh -T git@github.com until it greets you" ;;
+      esac ;;
+  esac
+  npm whoami >/dev/null 2>&1 ||
+    stop "npm is not logged in; every npm publish below would fail" "npm login"
+  gh auth status >/dev/null 2>&1 ||
+    echo "WARNING: gh is not logged in; the GitHub Releases below will need finishing by hand (gh auth login)"
 }
 
 # Make the tag just pushed the repo's Latest GitHub Release. Tags alone are
@@ -58,13 +165,39 @@ github_release() {
   echo "  (or, if it exists: gh release edit $tag --repo $repo --draft=false --latest)"
 }
 
-## RESUME: UBIQUITY_RESUME=6 yarn run ubiquity-publish picks up at STEP 6
-# (haxcms-desktop onward) after a run stopped there, without rebuilding,
-# re-tagging or re-publishing what already went out.
-if [ "${UBIQUITY_RESUME:-}" = "6" ]; then
+## RESUME: pick a stopped release up again without redoing what went out
+#   UBIQUITY_RESUME=<repo> yarn run ubiquity-publish   from that repo's step in
+#       STEP 5-6 (haxcms-nodejs, haxsite, psucdn, kit-schema, create, ...)
+#   UBIQUITY_RESUME=6           from STEP 6 (haxcms-desktop onward)
+#   UBIQUITY_RESUME=satellites  from STEP 7
+# A stop prints the line to use. Running a repo's step again is safe: an
+# empty commit is skipped, an existing tag stays, and a version npm already
+# has counts as published.
+if [ -n "${UBIQUITY_RESUME:-}" ]; then
   version=$(cat ~/haxtheweb/webcomponents/.version)
-  echo "ubiquity: resuming at STEP 6 for $version"
-  eval "$(sed -n '/^# STEP 6 /,$p' "${BASH_SOURCE[0]}")"
+  UBIQUITY_PUSHED=1
+  UBIQUITY_AT="$UBIQUITY_RESUME"
+  self="${BASH_SOURCE[0]}"
+  case "$UBIQUITY_RESUME" in
+    *[!A-Za-z0-9._-]*) stop "UBIQUITY_RESUME=$UBIQUITY_RESUME is not a repo name" "use a repo name like haxsite, 6, or satellites" ;;
+  esac
+  case "$UBIQUITY_RESUME" in
+    6) from='^# STEP 6 ' ;;
+    7 | satellites) from='^## STEP 7 ' ;;
+    *)
+      if grep -qE "^for spec in .*[ ]${UBIQUITY_RESUME}:" "$self"; then
+        from='^# STEP 5.5 '
+        export UBIQUITY_SCHEMA_FROM="$UBIQUITY_RESUME"
+      else
+        from="^enter ~/haxtheweb/${UBIQUITY_RESUME}/\\?\$"
+      fi ;;
+  esac
+  body=$(sed -n '/^## STEP 5 /,$p' "$self" | sed -n "\|${from}|,\$p")
+  [ -n "$body" ] || stop "UBIQUITY_RESUME=$UBIQUITY_RESUME is not a step or a repo this script releases" \
+    "use a repo from STEP 5 or 6 (e.g. haxsite, kit-schema, create), 6, or satellites"
+  echo "ubiquity: resuming at $UBIQUITY_RESUME for $version"
+  check_access
+  eval "$body"
   exit $?
 fi
 
@@ -72,6 +205,7 @@ fi
 ## and every checkout is there, on its release branch, with the tools it needs
 enter ~/haxtheweb/webcomponents
 node scripts/ubiquity-network.mjs preflight || exit 1
+check_access
 
 ## STEP 0 EVERY ELEMENT IS ON NPM AT THE RELEASE VERSION
 # Versioning and publishing the elements happen before this script, as two
@@ -294,8 +428,8 @@ node scripts/release-references.mjs check --repos webcomponents,praw,haxcms-node
 # the snapshots in create (--update-golden), review and commit them, rerun.
 enter ~/haxtheweb/create
 if ! npm run test:parity:release -- --nodejs ~/haxtheweb/haxcms-nodejs --php ~/haxtheweb/haxcms-php --build --link-cli --old-sites; then
-  echo "ERROR: release gate failed, nothing was committed or tagged. Report: ~/haxtheweb/create/parity-results/release-gate.md"
-  exit 1
+  stop "the release gate failed; nothing was committed or tagged" \
+    "read \"What to do\" at the end of the gate output or in ~/haxtheweb/create/parity-results/release-gate.md: it says whether the snapshots are out of date (with the command that re-records them) or the backends disagree"
 fi
 
 
@@ -305,6 +439,8 @@ yarn run build-gallery
 
 
 ## STEP 5 VERSION CONTROL ALL THE THINGS AND TAG
+# from here on repos are pushed, so a stop names the repo to resume from
+UBIQUITY_PUSHED=1
 # read in version from file
 version=$(cat ~/haxtheweb/webcomponents/.version 2>/dev/null || cat ~/haxtheweb/webcomponents/VERSION.txt)
 # only a dry run can preview a version .version does not hold yet
@@ -316,7 +452,7 @@ enter ~/haxtheweb/webcomponents
 git pull --no-rebase --no-edit --autostash origin master || { echo "ERROR: git pull failed in $PWD; stopping"; exit 1; }
 git add -A
 git commit -m "ubiquity publish"
-git push --follow-tags origin master || { echo "ERROR: git push failed in $PWD; stopping"; exit 1; }
+push master
 
 # praw (its CLI pin, .version, and the agent-skills index written in STEP
 # 1.5) is committed, tagged and pushed in STEP 7: hax.cloud builds from
@@ -328,14 +464,14 @@ git pull --no-rebase --no-edit --autostash origin master || { echo "ERROR: git p
 git add -A
 git commit -m "ubiquity publish"
 ./node_modules/.bin/commit-and-tag-version --release-as $version
-git push --follow-tags origin master || { echo "ERROR: git push failed in $PWD; stopping"; exit 1; }
+push master
 
 enter ~/haxtheweb/haxcms-php/
 git pull --no-rebase --no-edit --autostash origin master || { echo "ERROR: git pull failed in $PWD; stopping"; exit 1; }
 git add -A
 git commit -m "ubiquity publish"
 ./node_modules/.bin/commit-and-tag-version --release-as $version
-git push --follow-tags origin master || { echo "ERROR: git push failed in $PWD; stopping"; exit 1; }
+push master
 github_release haxcms-php
 
 enter ~/haxtheweb/haxcms-nodejs/
@@ -344,14 +480,11 @@ git add -A
 git commit -m "ubiquity publish"
 npm run build
 ./node_modules/.bin/commit-and-tag-version --release-as $version
-git push --follow-tags origin main || { echo "ERROR: git push failed in $PWD; stopping"; exit 1; }
+push main
 github_release haxcms-nodejs
-npm publish
-# haxcms-desktop, haxcms-browser and create (STEP 6) install this release from
-# npm. A fresh publish can take minutes to be served, and `npm update` would
-# quietly keep the old version, so wait until npm serves it (a failed publish
-# stops here too).
-node ~/haxtheweb/webcomponents/scripts/ubiquity-network.mjs landed --version "$version" --package @haxtheweb/haxcms-nodejs --timeout 900 --interval 15 || exit 1
+npm_publish
+# Only STEP 6 installs this from npm, so the wait for npm to serve it is at
+# the start of STEP 6: haxsite, HAXiam, psucdn and the schemas go out meanwhile.
 
 enter ~/haxtheweb/haxsite/
 git pull --no-rebase --no-edit --autostash origin main || { echo "ERROR: git pull failed in $PWD; stopping"; exit 1; }
@@ -365,13 +498,13 @@ git pull --no-rebase --no-edit --autostash origin main || { echo "ERROR: git pul
 node ~/haxtheweb/webcomponents/scripts/refresh-haxsite.mjs --haxsite ~/haxtheweb/haxsite --haxcms ~/haxtheweb/haxcms-nodejs || echo "WARNING: haxsite refresh failed; pushing build artifacts only"
 git add -A
 git commit -m "ubiquity publish"
-git push --follow-tags origin main || { echo "ERROR: git push failed in $PWD; stopping"; exit 1; }
+push main
 
 enter ~/haxtheweb/HAXiam/
 git pull --no-rebase --no-edit --autostash origin master || { echo "ERROR: git pull failed in $PWD; stopping"; exit 1; }
 git add -A
 git commit -m "ubiquity publish"
-git push --follow-tags origin master || { echo "ERROR: git push failed in $PWD; stopping"; exit 1; }
+push master
 
 enter ~/haxtheweb/psucdn/
 git pull --no-rebase --no-edit --autostash origin master || { echo "ERROR: git pull failed in $PWD; stopping"; exit 1; }
@@ -379,7 +512,7 @@ git add -A
 git commit -m "ubiquity publish"
 # psucdn has no package.json; it is tagged directly, as praw is
 git tag -a "v$version" -m "v$version"
-git push --follow-tags origin master || { echo "ERROR: git push failed in $PWD; stopping"; exit 1; }
+push master
 
 # STEP 5.5 SCHEMA / SPEC PACKAGES
 # validators used by `hax audit schema` (create) and by agents, and the
@@ -388,17 +521,29 @@ git push --follow-tags origin master || { echo "ERROR: git push failed in $PWD; 
 for spec in json-outline-schema:master hax-schema:main hax-element-schema:master merlin-schema:main appstore-spec:master waypoint-schema:main kit-schema:main; do
   repo=${spec%%:*}
   branch=${spec#*:}
+  # UBIQUITY_RESUME=<schema repo> starts the loop at that repo
+  if [ -n "${UBIQUITY_SCHEMA_FROM:-}" ]; then
+    [ "$repo" = "$UBIQUITY_SCHEMA_FROM" ] || continue
+    UBIQUITY_SCHEMA_FROM=""
+  fi
   enter ~/haxtheweb/$repo
   git pull --no-rebase --no-edit --autostash origin $branch || { echo "ERROR: git pull failed in $PWD; stopping"; exit 1; }
   git add -A
   git commit -m "ubiquity publish"
   npm test
   ./node_modules/.bin/commit-and-tag-version --release-as $version
-  git push --follow-tags origin $branch || { echo "ERROR: git push failed in $PWD; stopping"; exit 1; }
-  npm publish
+  push $branch
+  npm_publish
 done
 
 # STEP 6 THESE NEED THEIR PACKAGE UPDATED FOR NODEJS VERSION INTERNALLY
+# haxcms-desktop, haxcms-browser and create install the haxcms-nodejs release
+# from npm. A fresh publish of a package that size can take many minutes to be
+# served, and `npm update` would quietly keep the old version, so wait here.
+node ~/haxtheweb/webcomponents/scripts/ubiquity-network.mjs landed --version "$version" --package @haxtheweb/haxcms-nodejs --timeout 1800 --interval 20 ||
+  stop "npm still does not serve @haxtheweb/haxcms-nodejs@$version after 30 minutes" \
+    "check: npm view @haxtheweb/haxcms-nodejs@$version version" \
+    "if it is missing, publish it: cd ~/haxtheweb/haxcms-nodejs && npm publish"
 
 # haxcms-desktop (renamed from desktop): Electron wrapper around the
 # haxcms-nodejs release published above
@@ -409,7 +554,7 @@ git add -A
 git commit -m "ubiquity publish"
 npm run build
 ./node_modules/.bin/commit-and-tag-version --release-as $version
-git push --follow-tags origin master || { echo "ERROR: git push failed in $PWD; stopping"; exit 1; }
+push master
 
 # haxcms-browser: haxcms-nodejs bundled to run in a browser Worker. Built from
 # the haxcms-nodejs checkout tagged above (HAXCMS_NODEJS_SRC) so the published
@@ -424,8 +569,8 @@ HAXCMS_NODEJS_SRC=~/haxtheweb/haxcms-nodejs/src npm run build
 # devDependency: its tree includes a CC-BY-3.0 data package that the repo's
 # license gate does not allow
 npx --yes commit-and-tag-version@12.7.3 --release-as $version
-git push --follow-tags origin main || { echo "ERROR: git push failed in $PWD; stopping"; exit 1; }
-npm publish
+push main
+npm_publish
 
 # haxcms-mcp (Python): vendor the OpenAPI specs of the haxcms-nodejs release
 # tagged above, regenerate the routes/tools/docs built from them, then version
@@ -443,7 +588,7 @@ node -e 'const fs=require("fs");const [v,d]=process.argv.slice(1);const t=fs.rea
 git add -A
 git commit -m "ubiquity publish"
 git tag -a "v$version" -m "v$version"
-git push --follow-tags origin main || { echo "ERROR: git push failed in $PWD; stopping"; exit 1; }
+push main
 
 
 enter ~/haxtheweb/create/
@@ -453,8 +598,8 @@ git add -A
 git commit -m "ubiquity publish"
 npm run build
 ./node_modules/.bin/commit-and-tag-version --release-as $version
-git push --follow-tags origin main || { echo "ERROR: git push failed in $PWD; stopping"; exit 1; }
-npm publish
+push main
+npm_publish
 
 ## STEP 7 SATELLITES, ONCE THE RELEASE IS PUBLIC
 # Sites that load HAX from cdn.hax.cloud or build from what was just
@@ -465,7 +610,11 @@ npm publish
 #   node scripts/ubiquity-network.mjs satellites --version <version>
 # once `node scripts/ubiquity-network.mjs landed --once` passes.
 enter ~/haxtheweb/webcomponents
-node scripts/ubiquity-network.mjs landed --version "$version" || exit 1
+UBIQUITY_AT=satellites
+node scripts/ubiquity-network.mjs landed --version "$version" ||
+  stop "not everything this release published is served yet (listed above)" \
+    "a package npm lacks: publish it from its repo (cd ~/haxtheweb/<repo> && npm publish)" \
+    "a brand-new package can take a while to appear; wait, then resume"
 node scripts/ubiquity-network.mjs satellites --version "$version" || exit 1
 
 ## STEP 8 WHAT STILL NAMES THE LAST RELEASE (report only)
