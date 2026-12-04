@@ -10,6 +10,25 @@
     <script src="../../../node_modules/@haxtheweb/deduping-fix/deduping-fix.js"></script>
     <script type="module">
       import "../hax-network-bar.js";
+      import { HAX_WORKBENCH_ERAS } from "../lib/hax-workbench-mark.js";
+      import { HAX_TRAVELER_REGISTRY } from "../lib/hax-future-traveler-registry.js";
+      // My Workbench in every era, with what it is made of
+      const grid = document.getElementById("workbenches");
+      Object.keys(HAX_WORKBENCH_ERAS).forEach((id) => {
+        const era = HAX_TRAVELER_REGISTRY[id];
+        const fig = document.createElement("figure");
+        const mark = document.createElement("hax-workbench-mark");
+        mark.setAttribute("fixed", "");
+        mark.setAttribute("era", id);
+        const cap = document.createElement("figcaption");
+        const name = document.createElement("strong");
+        name.textContent = era.label;
+        const what = document.createElement("span");
+        what.textContent = `${era.workbench.desk} · ${era.workbench.light}`;
+        cap.append(name, what);
+        fig.append(mark, cap);
+        grid.append(fig);
+      });
     </script>
     <style>
       body {
@@ -28,6 +47,33 @@
       .status {
         color: #ffffff;
         font-size: 14px;
+      }
+      .workbenches {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 16px;
+        margin: 16px 32px;
+      }
+      .workbenches figure {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+        padding: 12px;
+        border: 1px solid #a2aaad;
+        border-radius: 8px;
+        text-align: center;
+        font-size: 13px;
+        --hax-workbench-mark-size: 64px;
+      }
+      .workbenches figcaption {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .generic simple-icon-lite {
+        margin-right: 8px;
       }
       .fn {
         height: 32px;
@@ -76,5 +122,19 @@
       <a href="#install">Open Install HAX (#install)</a> ·
       <a href="#install/agent">Ask your agent (#install/agent)</a>
     </p>
+    <p>
+      My Workbench: the generic icon (<code>hax:workbench</code>) for every
+      link to it, at 16, 24 and 40px
+    </p>
+    <p class="generic">
+      <simple-icon-lite icon="hax:workbench" style="--simple-icon-width:16px;--simple-icon-height:16px"></simple-icon-lite>
+      <simple-icon-lite icon="hax:workbench" style="--simple-icon-width:24px;--simple-icon-height:24px"></simple-icon-lite>
+      <simple-icon-lite icon="hax:workbench" style="--simple-icon-width:40px;--simple-icon-height:40px"></simple-icon-lite>
+    </p>
+    <p>
+      My Workbench in every era (<code>hax-workbench-mark</code>), the "you
+      are here" version. Hover one to play its motion.
+    </p>
+    <div class="workbenches" id="workbenches"></div>
   </body>
 </html>

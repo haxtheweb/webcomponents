@@ -71,5 +71,7 @@ describe("haxcms-site-editor-ui user menu context", () => {
     expect(menu.doing).to.equal("Editing");
     const back = element.shadowRoot.querySelector('[part="mysitesbtn"]');
     expect(back.getAttribute("label")).to.equal("My Workbench");
+    // a link to the workbench: the generic icon, not the Future Traveler
+    expect(back.getAttribute("icon")).to.equal("hax:workbench");
   });
 });

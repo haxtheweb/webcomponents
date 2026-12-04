@@ -22,6 +22,7 @@ const VOCABULARY = [
   ["color", "CMS/admin/appearance"],
   ["palette", "CMS/admin/appearance"],
   ["dashboard", "CMS/admin/reports"],
+  ["workbench", "CMS/user/workbench"],
   ["download", "CMS/export/page"],
   ["shortcuts", "CMS/help/keyboard-shortcuts"],
 ];

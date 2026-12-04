@@ -107,6 +107,13 @@ describe("hax-iconset — the Future Traveler", () => {
     expect(hax).to.not.include("world-traveler-plain");
   });
 
+  it("has a workbench of its own, apart from the goggles", () => {
+    const hax = HaxIconsetManifest.find((set) => set.name === "hax").icons;
+    expect(hax).to.include("workbench");
+    const url = SimpleIconsetStore.getIcon("hax:workbench");
+    expect(url).to.match(/\/svgs\/hax\/workbench\.svg$/);
+  });
+
   it("still draws content that uses the old names", async () => {
     for (const name of ["hax:world-traveler", "hax:world-traveler-plain"]) {
       const url = SimpleIconsetStore.getIcon(name);

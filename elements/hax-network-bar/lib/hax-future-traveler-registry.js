@@ -29,6 +29,10 @@
  *    to the era and plays one short effect that ends by itself.
  * 9. Goggles: the era tints the goggles and voices the system's sounds;
  *    `goggles.spoken` are the names "Future, travel to ..." listens for.
+ * 10. Workbench: a desk from the era with the light that lit up ideas then,
+ *    in the same shape in every era (hax-workbench-mark.js draws it). The
+ *    light alone names the era at 24px. Links to the workbench use the
+ *    generic hax:workbench icon, never the era drawing.
  *
  * Status is "shipped" for eras drawn before the contract, "approved" for
  * eras the contract added. `kind` is "era" for a period of history and
@@ -121,6 +125,12 @@ export const HAX_TRAVELER_REGISTRY = {
       motion: "The flame flickers.",
       reducedMotion: "still",
     },
+    workbench: {
+      desk: "Stone slab",
+      light: "Campfire",
+      motion: "The flame flickers.",
+      reducedMotion: "still",
+    },
     palette: {
       bg: "#3a2a1e",
       ink: "#f0dfc2",
@@ -165,6 +175,12 @@ export const HAX_TRAVELER_REGISTRY = {
     traveler: {
       bulb: "Sun disc of Ra",
       motion: "The sun disc glows and dims.",
+      reducedMotion: "still",
+    },
+    workbench: {
+      desk: "Scribe table with papyrus",
+      light: "Winged sun disk of Ra",
+      motion: "The sun disk pulses.",
       reducedMotion: "still",
     },
     palette: {
@@ -214,6 +230,12 @@ export const HAX_TRAVELER_REGISTRY = {
       motion: "Endless waves roll under him and he bobs on them.",
       reducedMotion: "still",
     },
+    workbench: {
+      desk: "Plank table on the waves",
+      light: "Purple oil lamp",
+      motion: "The lamp sways and the waves bob.",
+      reducedMotion: "still",
+    },
     palette: {
       bg: "#efe6d6",
       ink: "#2a1f3d",
@@ -259,6 +281,12 @@ export const HAX_TRAVELER_REGISTRY = {
     traveler: {
       bulb: "Laurel-wreathed emblem",
       motion: "The laurel wreath rustles.",
+      reducedMotion: "still",
+    },
+    workbench: {
+      desk: "Stone block on columns, with laurel",
+      light: "Terracotta oil lamp",
+      motion: "The lamp sways.",
       reducedMotion: "still",
     },
     palette: {
@@ -307,6 +335,12 @@ export const HAX_TRAVELER_REGISTRY = {
       motion: "The quill writes and the candle flame leans.",
       reducedMotion: "still",
     },
+    workbench: {
+      desk: "Monk's copy desk with a quill",
+      light: "Candle",
+      motion: "The flame flickers.",
+      reducedMotion: "still",
+    },
     palette: {
       bg: "#3f2d22",
       ink: "#f3e9cf",
@@ -352,6 +386,12 @@ export const HAX_TRAVELER_REGISTRY = {
     traveler: {
       bulb: "Lantern",
       motion: "The red ink layer slips out of register and back.",
+      reducedMotion: "still",
+    },
+    workbench: {
+      desk: "Press bed with a printed sheet",
+      light: "Lantern",
+      motion: "The platen presses down.",
       reducedMotion: "still",
     },
     palette: {
@@ -402,6 +442,12 @@ export const HAX_TRAVELER_REGISTRY = {
       motion: "The flying-machine wings flap.",
       reducedMotion: "still",
     },
+    workbench: {
+      desk: "Drafting trestle",
+      light: "Candle, with flying-machine wings",
+      motion: "The wings flap.",
+      reducedMotion: "still",
+    },
     palette: {
       bg: "#e6d2a8",
       ink: "#5a3a22",
@@ -448,6 +494,12 @@ export const HAX_TRAVELER_REGISTRY = {
       motion: "Smoke puffs from the stack and the knurled goggle rims turn.",
       reducedMotion: "still",
     },
+    workbench: {
+      desk: "Railcar bench",
+      light: "Incandescent bulb",
+      motion: "The wheels roll.",
+      reducedMotion: "still",
+    },
     palette: {
       bg: "#d9c39a",
       ink: "#3d2b1f",
@@ -492,6 +544,12 @@ export const HAX_TRAVELER_REGISTRY = {
     traveler: {
       bulb: "Carbon-filament bulb",
       motion: "The filament glows and the gold curves sway.",
+      reducedMotion: "still",
+    },
+    workbench: {
+      desk: "Wooden bench",
+      light: "Film projector beam",
+      motion: "The reels turn and the beam glows.",
       reducedMotion: "still",
     },
     palette: {
@@ -541,6 +599,12 @@ export const HAX_TRAVELER_REGISTRY = {
       motion: "The gold sunburst fans out.",
       reducedMotion: "still",
     },
+    workbench: {
+      desk: "Wooden bench",
+      light: "Art deco pendant",
+      motion: "The pendant sways.",
+      reducedMotion: "still",
+    },
     palette: {
       bg: "#101010",
       ink: "#d4af37",
@@ -586,6 +650,12 @@ export const HAX_TRAVELER_REGISTRY = {
     traveler: {
       bulb: "Gold star",
       motion: "The star gleams and the chin strap sways.",
+      reducedMotion: "still",
+    },
+    workbench: {
+      desk: "Steel bench with a service star",
+      light: "Caged work lamp",
+      motion: "The lamp sways.",
       reducedMotion: "still",
     },
     palette: {
@@ -634,6 +704,12 @@ export const HAX_TRAVELER_REGISTRY = {
       motion: "The orbit ring tilts.",
       reducedMotion: "still",
     },
+    workbench: {
+      desk: "Splayed-leg table",
+      light: "Atomic orbit light",
+      motion: "The orbits turn.",
+      reducedMotion: "still",
+    },
     palette: {
       bg: "#f3e6c4",
       ink: "#1a2a44",
@@ -679,6 +755,12 @@ export const HAX_TRAVELER_REGISTRY = {
     traveler: {
       bulb: "Arcade joystick knob",
       motion: "The red joystick knob rocks side to side.",
+      reducedMotion: "still",
+    },
+    workbench: {
+      desk: "Living-room table with a game console",
+      light: "Red joystick ball",
+      motion: "The joystick wobbles.",
       reducedMotion: "still",
     },
     palette: {
@@ -729,6 +811,12 @@ export const HAX_TRAVELER_REGISTRY = {
       motion: "The whole mark flips from white on black to black on white.",
       reducedMotion: "still",
     },
+    workbench: {
+      desk: "Computer desk",
+      light: "Glowing home computer",
+      motion: "The screen glows.",
+      reducedMotion: "still",
+    },
     palette: {
       bg: "#262626",
       ink: "#ffffff",
@@ -775,6 +863,12 @@ export const HAX_TRAVELER_REGISTRY = {
     traveler: {
       bulb: "Neon tube",
       motion: "The neon tubes hum.",
+      reducedMotion: "still",
+    },
+    workbench: {
+      desk: "Arcade counter",
+      light: "Neon tube sign",
+      motion: "The neon glows.",
       reducedMotion: "still",
     },
     palette: {
@@ -824,6 +918,12 @@ export const HAX_TRAVELER_REGISTRY = {
       motion: "His pixel eyes blink and the bulb flips on and off.",
       reducedMotion: "still",
     },
+    workbench: {
+      desk: "Wooden bench",
+      light: "Green-tint handheld",
+      motion: "A pixel blinks.",
+      reducedMotion: "still",
+    },
     palette: {
       bg: "#9bbc0f",
       ink: "#0f380f",
@@ -870,6 +970,12 @@ export const HAX_TRAVELER_REGISTRY = {
       motion: "He shatters like broken glass, then snaps back together.",
       reducedMotion: "still",
     },
+    workbench: {
+      desk: "Wooden bench with a red cap",
+      light: "Spotlit microphone",
+      motion: "Sound waves ripple out.",
+      reducedMotion: "still",
+    },
     palette: {
       bg: "#2a2a28",
       ink: "#e9e4d8",
@@ -913,6 +1019,12 @@ export const HAX_TRAVELER_REGISTRY = {
     },
     traveler: {
       bulb: "Ribbed starburst",
+      motion: "The starburst pulses.",
+      reducedMotion: "still",
+    },
+    workbench: {
+      desk: "Computer desk with a tower",
+      light: "CRT with a starburst",
       motion: "The starburst pulses.",
       reducedMotion: "still",
     },
@@ -962,6 +1074,12 @@ export const HAX_TRAVELER_REGISTRY = {
       motion: "He floats up and down.",
       reducedMotion: "still",
     },
+    workbench: {
+      desk: "Living-room table",
+      light: "TV with a floating polygon",
+      motion: "The polygon floats.",
+      reducedMotion: "still",
+    },
     palette: {
       bg: "#1c1c28",
       ink: "#ef5b82",
@@ -1005,6 +1123,12 @@ export const HAX_TRAVELER_REGISTRY = {
     },
     traveler: {
       bulb: "Phosphor glow",
+      motion: "The cursor blinks.",
+      reducedMotion: "still",
+    },
+    workbench: {
+      desk: "Computer desk",
+      light: "Terminal prompt",
       motion: "The cursor blinks.",
       reducedMotion: "still",
     },
@@ -1055,6 +1179,12 @@ export const HAX_TRAVELER_REGISTRY = {
       motion: "His eyes roll around.",
       reducedMotion: "still",
     },
+    workbench: {
+      desk: "Plain desk",
+      light: "Laptop with cartoon eyes",
+      motion: "The eyes roll.",
+      reducedMotion: "still",
+    },
     palette: {
       bg: "#ffffff",
       ink: "#111111",
@@ -1102,6 +1232,12 @@ export const HAX_TRAVELER_REGISTRY = {
         "He remixes in chunks, one block of the grid at a time, then snaps back with Eureka! lit.",
       reducedMotion: "still",
     },
+    workbench: {
+      desk: "Plain desk",
+      light: "Eureka bulb",
+      motion: "The rays pulse.",
+      reducedMotion: "still",
+    },
     palette: {
       bg: "#f4f6f8",
       ink: "#1d5e3c",
@@ -1147,6 +1283,12 @@ export const HAX_TRAVELER_REGISTRY = {
       bulb: "Eureka!, lit",
       motion:
         "Today's Traveler tilts up and drifts forward through the stars, trailing his colors.",
+      reducedMotion: "still",
+    },
+    workbench: {
+      desk: "Hoverboard desk",
+      light: "Rising sun",
+      motion: "The desk hovers and the sun rises.",
       reducedMotion: "still",
     },
     palette: {
