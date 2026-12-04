@@ -2829,6 +2829,16 @@
       "tags": []
     },
     {
+      "tag": "haxcms-browser-settings",
+      "title": "",
+      "description": "Saved on this browser (in My Settings): every setting this browser remembers for HAX (dark mode, sounds, reading font and colours, the traveler's era, tray side, rail and panel states, the goggles, list density, avatars, things already seen, privacy choices), each with Clear, and Clear all. They...",
+      "package": "@haxtheweb/haxcms-elements",
+      "import": "@haxtheweb/haxcms-elements/lib/core/ui/haxcms-browser-settings.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
       "tag": "haxcms-button-add",
       "title": "",
       "description": "",
@@ -2954,6 +2964,16 @@
       "description": "The Learning activity report of site Insights: what on the selected pages can send learner statements (xAPI), counted from page content against the generated xAPI vocabulary. Works with no learner data; learner results stay an empty state until a server or LRS adapter exists. Self-contained so it...",
       "package": "@haxtheweb/haxcms-elements",
       "import": "@haxtheweb/haxcms-elements/lib/core/insights/learning-activity-report.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
+      "tag": "haxcms-my-settings",
+      "title": "",
+      "description": "My Settings: what HAX keeps about the person using it, in one place. Character is their avatar (rpg-character-builder; Save stores it and every menu toggle for them updates); Privacy holds their choices for third-party services (privacy-choices); Saved on this browser lists every setting HAX reme...",
+      "package": "@haxtheweb/haxcms-elements",
+      "import": "@haxtheweb/haxcms-elements/lib/core/ui/haxcms-my-settings.js",
       "type": "element",
       "haxCapable": false,
       "tags": []
