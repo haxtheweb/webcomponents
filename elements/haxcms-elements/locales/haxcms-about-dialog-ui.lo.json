@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "ສຳຫຼວດຂໍ້ຕົກລົງ API ຂອງເວັບໄຊທີ່ {openapi}.",
   "learnMoreInTheHaxEcosystem": "ຮຽນຮູ້ເພີ່ມເຕີມໃນລະບົບນິເວດ HAX:",
   "dataFormatsGuide": "ຄູ່ມືຮູບແບບຂໍ້ມູນ",
-  "haxAiOverview": "ພາບລວມ HAX AI"
+  "haxAiOverview": "ພາບລວມ HAX AI",
+  "shortcutContextLabel": "ບໍລິບົດຂອງປຸ່ມລັດ"
 }

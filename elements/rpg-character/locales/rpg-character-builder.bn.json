@@ -148,15 +148,5 @@
   "hair6": "নীলচে সবুজ",
   "hair7": "ইন্ডিগো",
   "hair8": "বাদামি",
-  "hair9": "সোনালি",
-  "look": "চেহারা",
-  "style": "স্টাইল",
-  "gear": "সরঞ্জাম",
-  "extras": "অতিরিক্ত",
-  "body": "শরীর",
-  "faceItem": "চশমা",
-  "accessory": "গলার অলংকার",
-  "previous": "আগের {name}",
-  "next": "পরের {name}",
-  "variant": "{total}-এর মধ্যে {current}"
+  "hair9": "সোনালি"
 }

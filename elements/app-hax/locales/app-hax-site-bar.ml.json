@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "സൈറ്റ് സ്കെലിറ്റൺ ഡൗൺലോഡ് ചെയ്യാനായില്ല.",
   "saveTemplateNotConfigured": "ടെംപ്ലേറ്റ് സേവ് എൻഡ്‌പോയിന്റ് കോൺഫിഗർ ചെയ്തിട്ടില്ല.",
   "savedToTemplates": "{siteName} ടെംപ്ലേറ്റുകളിലേക്ക് സേവ് ചെയ്തു!",
-  "unableToSaveTemplate": "സൈറ്റ് ടെംപ്ലേറ്റായി സേവ് ചെയ്യാനായില്ല."
+  "unableToSaveTemplate": "സൈറ്റ് ടെംപ്ലേറ്റായി സേവ് ചെയ്യാനായില്ല.",
+  "siteStatus": "സൈറ്റ് നില",
+  "pageCheckFix": "ശരിയാക്കാൻ {count}",
+  "pageCheckReview": "അവലോകനം ചെയ്യാൻ {count}",
+  "pageCheckClear": "പേജ് പരിശോധന ശരി",
+  "unpublishedChanges": "പ്രസിദ്ധീകരിക്കാത്തവ {count}",
+  "published": "പ്രസിദ്ധീകരിച്ചു",
+  "pageCheckNotRun": "പേജ് പരിശോധന നടത്തിയിട്ടില്ല",
+  "runPageCheck": "പേജ് പരിശോധന നടത്തുക",
+  "archived": "ആർക്കൈവ് ചെയ്തു",
+  "restore": "പുനഃസ്ഥാപിക്കുക",
+  "siteRestored": "{siteName} പുനഃസ്ഥാപിച്ചു",
+  "siteRestoreFailed": "{siteName} പുനഃസ്ഥാപിക്കാൻ കഴിഞ്ഞില്ല",
+  "siteDownloadFailed": "{siteName} ഡൗൺലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല"
 }

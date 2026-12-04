@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Vereis immergroen blaaiers voordat die webwerfervaring gelaai word.",
   "unableToLoadSiteDetails": "Kan nie webwerfbesonderhede laai nie.",
   "noSiteDetails": "Geen webwerfbesonderhede is beskikbaar nie.",
-  "save": "Stoor"
+  "save": "Stoor",
+  "changed": "verander",
+  "off": "Af",
+  "on": "Aan",
+  "titleRequired": "Voer 'n titel vir die werf in."
 }

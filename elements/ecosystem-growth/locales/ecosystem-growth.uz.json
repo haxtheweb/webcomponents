@@ -22,6 +22,7 @@
   "didWhat": "Kommitlar: {commits}. Ochilgan masalalar: {opened}. Yopilgan masalalar: {closed}.",
   "peopleCount": "{n} kishi · {date} da {active} faol",
   "profile": "GitHub’da {name}",
+  "story": "{name} hikoyasi va aloqalari",
   "agentsText": "{date} dan beri HAX repozitoriylarida ularni ishga tushiradigan odamlar bilan birga ishlayotgan sun’iy intellekt agentlari yozgan kommitlar. Bu yerda ular odam sifatida emas, birgalikda hisoblanadi.",
   "noPeople": "Bu manbada hissa qo‘shganlar haqida ma’lumot yo‘q.",
   "play": "Ijro etish",

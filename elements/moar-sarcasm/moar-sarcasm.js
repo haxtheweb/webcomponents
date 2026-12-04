@@ -98,9 +98,6 @@ class MoarSarcasm extends I18NMixin(HTMLElement) {
   connectedCallback() {
     // I18NMixin registers again with the i18n manager when re-attached
     super.connectedCallback();
-    if (globalThis.ShadyCSS) {
-      globalThis.ShadyCSS.styleElement(this);
-    }
     if (!this.hasAttribute("a11y")) {
       // remember the default so it can follow the language until set
       this.__a11yDefault = this.t.followingIsSarcastic;
@@ -144,9 +141,6 @@ class MoarSarcasm extends I18NMixin(HTMLElement) {
     if (this.template) {
       // eslint-disable-next-line haxtheweb-html/unsanitized-html-sink -- this element's own static template (fixed markup and shipped translations, no author data)
       this.template.innerHTML = this.html;
-    }
-    if (globalThis.ShadyCSS && this.template) {
-      globalThis.ShadyCSS.prepareTemplate(this.template, this.tag);
     }
     if (this.shadowRoot && this.template) {
       this.shadowRoot.appendChild(this.template.content.cloneNode(true));

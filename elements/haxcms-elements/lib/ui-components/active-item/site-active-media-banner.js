@@ -287,6 +287,7 @@ export class SiteActiveMediaBanner extends I18NMixin(DDDSuper(LitElement)) {
           ? html` <div class="media-banner">
               <haxcms-in-place
                 class="image-field"
+                inset
                 address="${this._activeId ? `page:image:${this._activeId}` : ""}"
                 .value="${this.mediaSource}"
                 ><img

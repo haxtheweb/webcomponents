@@ -42,5 +42,6 @@
   "loadFailed": "Não foi possível carregar",
   "reviewed": "Passo a passo revisado",
   "awaitingReview": "Passo a passo aguardando revisão",
-  "stale": "O passo a passo pode estar desatualizado"
+  "stale": "O passo a passo pode estar desatualizado",
+  "topics": "Tópicos"
 }

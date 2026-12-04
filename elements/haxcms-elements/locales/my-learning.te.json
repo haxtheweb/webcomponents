@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} పేజీలు",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% పూర్తయింది",
-  "outlineComplete": "పూర్తయింది"
+  "outlineComplete": "పూర్తయింది",
+  "mapNothingTracked": "ఈ పేజీలో ఏదీ ట్రాక్ చేయబడదు, కాబట్టి ఇది పూర్తయినట్లు కాకుండా సందర్శించినట్లు చూపబడుతుంది.",
+  "mapOutlineKey": "దీనిలో భాగం",
+  "mapRelatedKey": "సంబంధిత పేజీలు",
+  "mapRelatedTo": "దీనికి సంబంధించినది: {names}",
+  "mapShowRelated": "సంబంధిత పేజీలను చూపించు",
+  "tableRelated": "సంబంధిత పేజీలు",
+  "zoom": "జూమ్",
+  "zoomFit": "మొత్తం మ్యాప్‌ను సరిపెట్టు",
+  "zoomIn": "జూమ్ ఇన్",
+  "zoomOut": "జూమ్ అవుట్"
 }

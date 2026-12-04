@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Yan àmì kan",
+  "searchIcons": "Wá àwọn àmì",
+  "noIcon": "Kò sí àmì",
+  "noIconsFoundFor": "A kò rí àmì kankan fún \"{search}\"",
+  "noIconsAvailable": "Kò sí àmì kankan",
+  "showingIcons": "Àmì {shown} nínú {total}"
+}

@@ -67,6 +67,9 @@ export const HAX_CAPABILITY = {
   "figure-label": true,
   "block-quote": true,
   "learning-component": true,
+  "ddd-hero": true,
+  "bullet-check-list": true,
+  "lrndesign-sidenote": true,
   // Previously non-HAX-capable; external haxProperties JSON now wired
   "count-up": true,
   // simple-fields pill/tag element; external haxProperties JSON now wired
@@ -445,7 +448,7 @@ const MOLECULES = [
     components: ["author-card"],
     tokens: ["data-primary", "data-accent", "data-border-radius"],
     darkMode: "supported",
-    html: '<author-card name="Bryan Ollendieck" title="Product Owner, HAX" description="Builds open authoring tools for the web." image="https://raw.githubusercontent.com/haxtheweb/art/main/future-traveler/funny-traveler-03.png" profile-url="https://hax.psu.edu" social-link="https://x.com/btopro" social-handle="@btopro" data-primary="1" data-accent="2"></author-card>',
+    html: '<author-card name="Bryan Ollendyke" title="Product Owner, HAX" description="Builds open authoring tools for the web." image="https://raw.githubusercontent.com/haxtheweb/art/main/future-traveler/funny-traveler-03.png" profile-url="https://hax.psu.edu" social-link="https://x.com/btopro" social-handle="@btopro" data-primary="1" data-accent="2"></author-card>',
     hax: { publish: "demoSchemaOverride", targetTag: "author-card" },
   },
   {
@@ -1012,7 +1015,7 @@ const ORGANISMS = [
     darkMode: "supported",
     html:
       '<h1 data-design-treatment="vert" data-primary="2">A new approach to open authoring</h1>\n' +
-      '<p class="byline" data-design-treatment="horz-10p" data-primary="8">By Bryan Ollendieck</p>\n' +
+      '<p class="byline" data-design-treatment="horz-10p" data-primary="8">By Bryan Ollendyke</p>\n' +
       '<date-card month="Sep" date="10" day="Wednesday" title="Published" accent-color="light-blue"></date-card>\n' +
       '<media-image source="https://raw.githubusercontent.com/haxtheweb/art/main/future-traveler/funny-traveler-01.jpeg" figure-label-title="Featured" figure-label-description="Hero image" alt="Featured article image"><div slot="caption">The HAX authoring workspace.</div></media-image>',
     hax: { publish: "stax-area", templateType: "area" },
@@ -1228,6 +1231,182 @@ const ORGANISMS = [
 ];
 
 /**
+ * DDD template set (haxtheweb/issues#3040): HAX's own templates, listed in
+ * the editor's Templates tab while DDD or a dialect of it is active. Page
+ * templates fill a new page; block templates drop into one. The copy in
+ * each recipe tells the author what to write there, so a template reads as
+ * a guide until it is filled in.
+ */
+const DDD_HERO_DEMO_IMAGE =
+  "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/ddd-hero-demo.svg";
+const DDD_TEMPLATE_VIDEO = "https://www.youtube.com/watch?v=LrS7dqokTLE";
+
+const DDD_TEMPLATE_SET = [
+  {
+    id: "ddd-tpl-landing-page",
+    level: "template",
+    title: "Landing page",
+    description:
+      "Front door for a site or course: a hero with the one-line pitch, three cards for where to go next, and a closing call to action.",
+    components: [
+      "ddd-hero",
+      "grid-plate",
+      "ddd-card",
+      "page-section",
+      "simple-cta",
+    ],
+    tokens: ["preset antihero-light"],
+    darkMode: "supported",
+    html:
+      `<ddd-hero source="${DDD_HERO_DEMO_IMAGE}" alt="" heading="Say what this is in a few words" fade="bottom" height="medium">\n` +
+      "  <p>One sentence on who this is for and what they get from it.</p>\n" +
+      "</ddd-hero>\n" +
+      "<h2>Where to start</h2>\n" +
+      '<grid-plate layout="1-1-1">\n' +
+      '  <ddd-card slot="col-1" title="First place to go" href="#"><p>A sentence on what someone finds there and why they would go.</p></ddd-card>\n' +
+      '  <ddd-card slot="col-2" title="Second place to go" href="#"><p>A sentence on what someone finds there and why they would go.</p></ddd-card>\n' +
+      '  <ddd-card slot="col-3" title="Third place to go" href="#"><p>A sentence on what someone finds there and why they would go.</p></ddd-card>\n' +
+      "</grid-plate>\n" +
+      '<page-section preset="antihero-light">\n' +
+      "  <h2>Ready to begin?</h2>\n" +
+      "  <hr />\n" +
+      "  <p>Tell people the one thing to do next.</p>\n" +
+      '  <simple-cta slot="buttons" link="#" filled>Get started</simple-cta>\n' +
+      "</page-section>",
+    hax: {
+      publish: "stax-page",
+      templateType: "page",
+      designSystemTemplate: true,
+    },
+  },
+  {
+    id: "ddd-tpl-lesson-overview",
+    level: "template",
+    title: "Lesson overview",
+    description:
+      "Opens a lesson: what it covers and why, the learning objectives, what to have ready, how long it takes, and the order of what comes next.",
+    components: [
+      "learning-component",
+      "grid-plate",
+      "bullet-check-list",
+      "lrndesign-sidenote",
+    ],
+    tokens: [],
+    darkMode: "supported",
+    html:
+      "<p>In two or three sentences, say what this lesson covers and why it matters to the learner.</p>\n" +
+      '<learning-component type="objectives">\n' +
+      "  <ul>\n" +
+      "    <li>Explain the main idea of the lesson in your own words</li>\n" +
+      "    <li>Apply it to a new example</li>\n" +
+      "    <li>Decide when it is the right approach</li>\n" +
+      "  </ul>\n" +
+      "</learning-component>\n" +
+      '<grid-plate layout="1-1">\n' +
+      `  <bullet-check-list slot="col-1" title="Before you begin" items='[{"label":"Finish the previous lesson"},{"label":"Open the reading for this lesson"},{"label":"Have somewhere to take notes"}]'></bullet-check-list>\n` +
+      '  <lrndesign-sidenote slot="col-2" label="Time and materials" icon="icons:book">\n' +
+      "    <ul>\n" +
+      "      <li>About 45 minutes</li>\n" +
+      "      <li>The reading, the lecture video and the practice activity</li>\n" +
+      "    </ul>\n" +
+      "  </lrndesign-sidenote>\n" +
+      "</grid-plate>\n" +
+      "<h2>In this lesson</h2>\n" +
+      "<ol>\n" +
+      "  <li>Read the background</li>\n" +
+      "  <li>Watch the lecture</li>\n" +
+      "  <li>Practice with the activity</li>\n" +
+      "  <li>Check your understanding</li>\n" +
+      "</ol>",
+    hax: {
+      publish: "stax-page",
+      templateType: "page",
+      designSystemTemplate: true,
+    },
+  },
+  {
+    id: "ddd-tpl-lecture",
+    level: "template",
+    title: "Lecture",
+    description:
+      "A recorded lecture with the reading around it: a short introduction, the video, the key ideas written out, takeaways and a self check.",
+    components: ["video-player", "learning-component", "self-check"],
+    tokens: [],
+    darkMode: "supported",
+    html:
+      "<p>Introduce the lecture: what it covers and what to listen for.</p>\n" +
+      `<video-player source="${DDD_TEMPLATE_VIDEO}" media-title="Lecture title"></video-player>\n` +
+      "<h2>Key ideas</h2>\n" +
+      "<h3>First idea</h3>\n" +
+      "<p>Restate the first idea from the lecture in a short paragraph, with an example.</p>\n" +
+      "<h3>Second idea</h3>\n" +
+      "<p>Restate the second idea the same way, and say how it connects to the first.</p>\n" +
+      '<learning-component type="takeaways">\n' +
+      "  <ul>\n" +
+      "    <li>The one thing to remember from the first idea</li>\n" +
+      "    <li>The one thing to remember from the second idea</li>\n" +
+      "  </ul>\n" +
+      "</learning-component>\n" +
+      '<self-check title="Check your understanding">\n' +
+      '  <p slot="question">Ask one question the lecture answers.</p>\n' +
+      "  <p>Give the answer, and say where in the lecture it comes up.</p>\n" +
+      "</self-check>",
+    hax: {
+      publish: "stax-page",
+      templateType: "page",
+      designSystemTemplate: true,
+    },
+  },
+  {
+    id: "ddd-tpl-steps-to-complete",
+    level: "template",
+    title: "Steps to complete",
+    description:
+      "A task broken into numbered steps, then a checklist the learner ticks off before handing it in.",
+    components: ["ddd-steps-list", "ddd-steps-list-item", "bullet-check-list"],
+    tokens: [],
+    darkMode: "supported",
+    html:
+      "<h3>Steps to complete</h3>\n" +
+      "<p>Say what the learner will have made or done once these steps are finished.</p>\n" +
+      "<ddd-steps-list>\n" +
+      '  <ddd-steps-list-item title="Get set up"><p>What to open or gather before starting.</p></ddd-steps-list-item>\n' +
+      '  <ddd-steps-list-item title="Do the work"><p>The main task, in one or two sentences.</p></ddd-steps-list-item>\n' +
+      '  <ddd-steps-list-item title="Hand it in"><p>Where to submit, and in what form.</p></ddd-steps-list-item>\n' +
+      "</ddd-steps-list>\n" +
+      `<bullet-check-list title="Before you submit" items='[{"label":"Every step above is done"},{"label":"Your name is on your work"},{"label":"You read it over once"}]'></bullet-check-list>`,
+    hax: {
+      publish: "stax-area",
+      templateType: "area",
+      designSystemTemplate: true,
+    },
+  },
+  {
+    id: "ddd-tpl-self-check-exposition",
+    level: "template",
+    title: "Self check with exposition",
+    description:
+      "Explain an idea, work one example, then ask a self check question whose answer points back to the explanation.",
+    components: ["self-check"],
+    tokens: [],
+    darkMode: "supported",
+    html:
+      "<h3>Name the idea</h3>\n" +
+      "<p>Explain the idea in plain words: what it is and why it matters.</p>\n" +
+      "<p>Work through one example step by step, so the learner sees the idea in use before being asked about it.</p>\n" +
+      '<self-check title="Check your understanding">\n' +
+      '  <p slot="question">Ask a question the explanation above prepares the learner to answer.</p>\n' +
+      "  <p>Give the answer, then say why it is right, pointing back to the example.</p>\n" +
+      "</self-check>",
+    hax: {
+      publish: "stax-area",
+      templateType: "area",
+      designSystemTemplate: true,
+    },
+  },
+];
+
+/**
  * Templates (5-6): full-page or full-area compositions. Publish as stax-page.
  */
 const TEMPLATES = [
@@ -1266,7 +1445,7 @@ const TEMPLATES = [
     darkMode: "supported",
     html:
       '<h1 data-design-treatment="vert" data-primary="2">A new approach to open authoring</h1>\n' +
-      '<p class="byline" data-design-treatment="horz-10p" data-primary="8">By Bryan Ollendieck</p>\n' +
+      '<p class="byline" data-design-treatment="horz-10p" data-primary="8">By Bryan Ollendyke</p>\n' +
       "<p>Body paragraph one.</p>\n" +
       '<block-quote citation="A reader" data-primary="2"><span slot="quote">This changed how I build courses.</span></block-quote>\n' +
       '<media-image source="https://raw.githubusercontent.com/haxtheweb/art/main/future-traveler/funny-traveler-02.png" figure-label-title="1.1" figure-label-description="Workflow" alt="Authoring workflow diagram"><div slot="caption">The HAX authoring loop.</div></media-image>\n' +
@@ -1288,7 +1467,7 @@ const TEMPLATES = [
       "    <li>State the core problem</li>\n" +
       "  </ul>\n" +
       "</learning-component>\n" +
-      "<h2 //>Read</h2>\n" +
+      "<h2>Read</h2>\n" +
       "<p>Background reading on the problem space.</p>\n" +
       '<self-check title="Check your understanding" data-primary="17"><span slot="question">Who is the audience?</span>The people who will use what you build.</self-check>',
     hax: { publish: "stax-page", templateType: "page" },
@@ -1302,7 +1481,7 @@ const TEMPLATES = [
     tokens: ["data-primary", "data-accent"],
     darkMode: "supported",
     html:
-      '<author-card name="Bryan Ollendieck" title="Product Owner, HAX" description="Builds open authoring tools." image="https://raw.githubusercontent.com/haxtheweb/art/main/future-traveler/funny-traveler-03.png" profile-url="https://hax.psu.edu" data-primary="1" data-accent="2"></author-card>\n' +
+      '<author-card name="Bryan Ollendyke" title="Product Owner, HAX" description="Builds open authoring tools." image="https://raw.githubusercontent.com/haxtheweb/art/main/future-traveler/funny-traveler-03.png" profile-url="https://hax.psu.edu" data-primary="1" data-accent="2"></author-card>\n' +
       '<media-image source="https://raw.githubusercontent.com/haxtheweb/art/main/future-traveler/funny-traveler-03.png" figure-label-title="Workspace" figure-label-description="Where it happens" alt="Workspace photo"><div slot="caption">The desk where HAX is built.</div></media-image>\n' +
       '<grid-plate layout="1-1-1">\n' +
       '  <div slot="col-1" class="b-xs p-4 r-md bs-sm" style="text-align:center"><div style="font-size: var(--ddd-font-size-3xl); font-weight: var(--ddd-font-weight-bold)" data-primary="10">250+</div><div class="label">Components</div></div>\n' +
@@ -1756,7 +1935,23 @@ export const INTERNAL_CONTRACTS = [
 /**
  * Full pattern list (atoms + molecules + organisms + templates).
  */
-export const DDDPATTERNS = [...ATOMS, ...MOLECULES, ...ORGANISMS, ...TEMPLATES];
+export const DDDPATTERNS = [
+  ...ATOMS,
+  ...MOLECULES,
+  ...ORGANISMS,
+  ...DDD_TEMPLATE_SET,
+  ...TEMPLATES,
+];
+
+/**
+ * The templates DDD ships to the HAX editor's Templates tab. Registered as
+ * DDD's templates entry with the DesignSystemManager and published by
+ * DesignSystemTemplates.js while DDD (or a dialect of it) is active.
+ * @returns {object[]}
+ */
+export function dddTemplates() {
+  return DDD_TEMPLATE_SET;
+}
 
 /**
  * Helper: get patterns by level.

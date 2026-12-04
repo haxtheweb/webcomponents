@@ -1,0 +1,17 @@
+{
+  "heading": "Ganti URL",
+  "hint": "Ubah awalan tautan dan sumber media yang cocok",
+  "find": "URL diawali dengan",
+  "findHelp": "Misalnya https://media.example.edu/",
+  "replace": "Ganti dengan",
+  "replaceHelp": "Biarkan kosong agar URL diawali dengan sisanya",
+  "preview": "Temukan URL",
+  "matches": "{n} URL di {pages} halaman diawali dengan {find}.",
+  "matchesOne": "1 URL di 1 halaman diawali dengan {find}.",
+  "matchesOnePage": "{n} URL di 1 halaman diawali dengan {find}.",
+  "none": "Tidak ada URL yang dapat diubah situs yang diawali dengan {find}.",
+  "value": "URL lama dan baru",
+  "save": "Ganti URL",
+  "caption": "URL yang akan diganti",
+  "checkFirst": "URL baru tidak diperiksa sebelum disimpan; jalankan pemeriksaan tautan luar setelah menyimpan untuk memastikan URL tersebut menjawab."
+}

@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "ʻAe i ka holoi ʻana i nā ʻaoʻao mai nā hana ʻaoʻao, nā hana kiʻina, a me nā kaʻina luna pili.",
   "outlineDesignerFeatureLabel": "Mea hoʻolālā kiʻina",
   "outlineDesignerFeatureDescription": "Hoʻā i nā mea hana kūkulu pūnaewele, me nā hana kiʻina a me nā hana luna Kūkulu.",
-  "styleGuideFeatureLabel": "Alakaʻi kaila",
-  "styleGuideFeatureDescription": "Hōʻike i ke komo ʻana i ke Alakaʻi kaila ma nā mea hana luna a me nā pōkole huli kauoha.",
   "insightsFeatureLabel": "Nā hōʻike",
   "insightsFeatureDescription": "Hoʻā i nā Hōʻike ma ka luna a me ka huli kauoha i loaʻa nā hiʻohiʻona kālailai a me ka ʻike.",
   "siteManifestFeatureLabel": "Nā hoʻonohonoho pūnaewele",
   "siteManifestFeatureDescription": "Hoʻomalu i nā māhele Hoʻonohonoho Pūnaewele no nā Kikoʻī, nā Poloka, a me ka hoʻonohonoho Mea Hoʻoponopono.",
   "themeManifestFeatureLabel": "Nā hoʻonohonoho kumuhana",
   "themeManifestFeatureDescription": "Hoʻā i ka māhele hoʻonohonoho Helehelena/Kumuhana ma ka hoʻokele pūnaewele.",
+  "paletteFeatureLabel": "Hoʻololi i ka papa kala",
+  "paletteFeatureDescription": "ʻAe i nā mea nona ka pūnaewele e hoʻololi i ka papa kala. E hoʻopio e mālama ai i ka papa kala a ka Pūʻolo i hoʻonoho ai.",
   "authorManifestFeatureLabel": "Nā hoʻonohonoho mea kākau",
   "authorManifestFeatureDescription": "Hoʻā i nā hoʻonohonoho moʻolelo pilikino mea kākau a me ka metadata mea kākau ma ka hoʻokele pūnaewele.",
   "seoManifestFeatureLabel": "Nā hoʻonohonoho SEO",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Huli media pūnaewele",
   "onlineMediaFeatureDescription": "Hoʻā i nā hoʻohui media pūnaewele a me nā kumu huli media mamao.",
   "communityFeatureLabel": "Hoʻolaha kaiāulu",
-  "communityFeatureDescription": "Hoʻā i ka pōʻaiapili huli kauoha pili i ke kaiāulu a me nā hana hoʻolaha."
+  "communityFeatureDescription": "Hoʻā i ka pōʻaiapili huli kauoha pili i ke kaiāulu a me nā hana hoʻolaha.",
+  "changed": "loli",
+  "featureOff": "{label} pio",
+  "featureOn": "{label} ā",
+  "featuresOnCount": "{on} o {total} ā"
 }

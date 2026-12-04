@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Kundi ikki innlesa SEO-stillingar.",
   "noSeoSettings": "Ongar SEO-stillingar eru tøkar.",
   "normalizeSlugs": "Normalisera slugs",
-  "save": "Goym"
+  "save": "Goym",
+  "changed": "broytt",
+  "hasChanges": "hevur broytingar",
+  "off": "Sløkt",
+  "on": "Tendrað",
+  "seo": "SEO"
 }

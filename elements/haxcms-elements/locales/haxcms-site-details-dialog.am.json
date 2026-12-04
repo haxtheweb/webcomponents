@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "የድረ-ገጹን ተሞክሮ ከመጫንዎ በፊት ዘወትር የሚዘምኑ አሳሾችን ይጠይቁ።",
   "unableToLoadSiteDetails": "የድረ-ገጽ ዝርዝሮችን መጫን አልተቻለም።",
   "noSiteDetails": "ምንም የድረ-ገጽ ዝርዝሮች የሉም።",
-  "save": "አስቀምጥ"
+  "save": "አስቀምጥ",
+  "changed": "ተቀይሯል",
+  "off": "ጠፍቷል",
+  "on": "በርቷል",
+  "titleRequired": "ለጣቢያው ርዕስ ያስገቡ።"
 }

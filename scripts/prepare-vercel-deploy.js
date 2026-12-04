@@ -162,6 +162,9 @@ Object.keys(thirdParty).forEach(function (pkg) {
 });
 // anything else under /node_modules/ (wc-autoload, demos' ./node_modules/)
 imports["/node_modules/"] = CDN_BASE;
+// MediaPipe is loaded by path (future-traveler-ar finds it beside its own
+// package) and served from this deploy, see VENDORED below
+imports["/node_modules/@mediapipe/"] = "/_vendor/node_modules/@mediapipe/";
 
 // a demo that reaches node_modules through a path relative to its own
 // folder (the haxcms-elements demo links its own node_modules) gets the same
@@ -335,6 +338,40 @@ console.log(
     mathjaxCopied +
     " of " +
     mathjaxFiles.length +
+    " runtime paths into _vendor/node_modules",
+);
+// VENDORED: MediaPipe's vision tasks (future-traveler-ar) are loaded by path
+// from beside the element's package, wasm included. Like MathJax, this
+// deploy does not upload node_modules and the CDN only has the package after
+// a ubiquity release, so the bundle and its wasm are copied into
+// _vendor/node_modules/; vercel.json sends /node_modules/@mediapipe/ and
+// /@mediapipe/ there, so a preview runs the MediaPipe this branch depends on.
+var mediapipeFrom = path.join("node_modules", "@mediapipe", "tasks-vision");
+// the same files unbundled-build.config.json ships to the CDN: the bundle and
+// the one wasm pair FilesetResolver.forVisionTasks loads (not the _module_
+// variant)
+var mediapipeFiles = [
+  "vision_bundle.mjs",
+  "wasm/vision_wasm_internal.js",
+  "wasm/vision_wasm_internal.wasm",
+];
+var mediapipeCopied = 0;
+mediapipeFiles.forEach(function (rel) {
+  var from = path.join(mediapipeFrom, rel);
+  if (!fs.existsSync(from)) {
+    console.warn("MediaPipe: missing " + from);
+    return;
+  }
+  var to = path.join("_vendor", mediapipeFrom, rel);
+  fs.mkdirSync(path.dirname(to), { recursive: true });
+  fs.cpSync(from, to, { recursive: true });
+  mediapipeCopied++;
+});
+console.log(
+  "MediaPipe: copied " +
+    mediapipeCopied +
+    " of " +
+    mediapipeFiles.length +
     " runtime paths into _vendor/node_modules",
 );
 // --- Crawler and agent discovery: robots.txt and sitemap.xml ---

@@ -1,5 +1,5 @@
 {
-  "myLearning": "My learning",
+  "myLearning": "My Learning",
   "close": "Close",
   "thisPage": "This page",
   "allPages": "All pages",
@@ -8,7 +8,7 @@
   "pagesCount": "{count} pages",
   "percent": "{percent}%",
   "goTo": "Go to {name}",
-  "openMyLearning": "Open My learning",
+  "openMyLearning": "Open My Learning",
   "savedOnDevice": "Saved on this device only. Your instructor can't see it unless your course connects a learning record store.",
   "reading": "Reading",
   "video": "Video",

@@ -7,5 +7,8 @@
   "toggleDarkMode": "Moda tarî veke/bigire",
   "pageNavigation": "Navîgasyona rûpelê",
   "menu": "Menu",
-  "close": "Bigire"
+  "close": "Bigire",
+  "footerNavigation": "Navîgasyona binê rûpelê",
+  "primaryNavigation": "Navîgasyona sereke",
+  "returnToTop": "Vegere jor"
 }

@@ -23,6 +23,7 @@
   "x": "X",
   "demoLabel": "Babagan demo iki",
   "demoTag": "Demo",
+  "demoOptions": "Pilihan demo",
   "demoNotice": "Ing kene ora ana backend, mula owahan apa wae ora disimpen.",
   "demoNoticeShort": "Ora ana sing disimpen.",
   "githubLink": "HAX ing GitHub",

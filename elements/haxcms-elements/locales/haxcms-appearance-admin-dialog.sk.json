@@ -43,5 +43,7 @@
   "appearanceNote": "Nakonfigurujte tému, paletu, branding a oblasti rozloženia svojho webu.",
   "noAppearanceSettings": "Nie sú dostupné žiadne nastavenia vzhľadu.",
   "themePreview": "Náhľad témy",
-  "save": "Uložiť"
+  "save": "Uložiť",
+  "accentNone": "Žiadny",
+  "changed": "zmenené"
 }

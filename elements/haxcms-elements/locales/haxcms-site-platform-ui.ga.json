@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Ceadaíonn sé leathanaigh a scriosadh ó ghníomhartha leathanaigh, ó ghníomhartha imlíne agus ó shreafaí riaracháin gaolmhara.",
   "outlineDesignerFeatureLabel": "Dearthóir imlíne",
   "outlineDesignerFeatureDescription": "Cumasaíonn sé uirlisí struchtúir an tsuímh, lena n-áirítear gníomhartha imlíne agus oibríochtaí riaracháin Struchtúir.",
-  "styleGuideFeatureLabel": "Treoir stíle",
-  "styleGuideFeatureDescription": "Taispeánann sé rochtain ar an Treoir Stíle in uirlisí riaracháin agus in aicearraí cuardaigh orduithe.",
   "insightsFeatureLabel": "Tuairiscí",
   "insightsFeatureDescription": "Cumasaíonn sé Tuairiscí sa riarachán agus i gcuardach orduithe ionas go mbeidh amharcanna anailísíochta agus léargas ar fáil.",
   "siteManifestFeatureLabel": "Socruithe an tsuímh",
   "siteManifestFeatureDescription": "Rialaíonn sé rannóga Shocruithe an tSuímh do Shonraí, do Bhlocanna agus do chumraíocht an Eagarthóra.",
   "themeManifestFeatureLabel": "Socruithe téama",
   "themeManifestFeatureDescription": "Cumasaíonn sé rannóg socruithe Cuma/Téama i riarachán an tsuímh.",
+  "paletteFeatureLabel": "Athraigh an pailéad",
+  "paletteFeatureDescription": "Ligeann sé d'úinéirí suímh pailéad na ndathanna a athrú. Múch é chun an pailéad a shocraíonn an Trealamh a choinneáil.",
   "authorManifestFeatureLabel": "Socruithe údair",
   "authorManifestFeatureDescription": "Cumasaíonn sé socruithe próifíle údair agus meiteashonraí údair i riarachán an tsuímh.",
   "seoManifestFeatureLabel": "Socruithe SEO",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Cuardach meán ar líne",
   "onlineMediaFeatureDescription": "Cumasaíonn sé comhtháthuithe meán ar líne agus foinsí cianda cuardaigh meán.",
   "communityFeatureLabel": "For-rochtain pobail",
-  "communityFeatureDescription": "Cumasaíonn sé comhthéacs cuardaigh orduithe a bhaineann leis an bpobal agus gníomhartha dírithe ar for-rochtain."
+  "communityFeatureDescription": "Cumasaíonn sé comhthéacs cuardaigh orduithe a bhaineann leis an bpobal agus gníomhartha dírithe ar for-rochtain.",
+  "changed": "athraithe",
+  "featureOff": "{label} múchta",
+  "featureOn": "{label} ar siúl",
+  "featuresOnCount": "{on} as {total} ar siúl"
 }

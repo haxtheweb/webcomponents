@@ -7,5 +7,8 @@
   "toggleDarkMode": "Växla mörkt läge",
   "pageNavigation": "Sidnavigering",
   "menu": "Meny",
-  "close": "Stäng"
+  "close": "Stäng",
+  "footerNavigation": "Sidfotsnavigering",
+  "primaryNavigation": "Huvudnavigering",
+  "returnToTop": "Tillbaka till toppen"
 }

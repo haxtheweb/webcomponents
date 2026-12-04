@@ -9,9 +9,11 @@ import { HAXStore } from "@haxtheweb/hax-body/lib/hax-store.js";
 import { autorun, toJS } from "mobx";
 import { ResponsiveUtilityBehaviors } from "@haxtheweb/responsive-utility/lib/responsive-utility-behaviors.js";
 import {
-  localStorageGet,
-  localStorageSet,
-  localStorageDelete,
+  readPreference,
+  writePreference,
+  clearPreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
+import {
   winEventsElement,
   validURL,
   sanitizeHTMLForImport,
@@ -135,7 +137,6 @@ Object.keys(ADMIN_ROUTE_QUERY_PATHS).forEach((routePath) => {
 
 const ADMIN_ROUTE_PATHS = new Set(Object.keys(ADMIN_ROUTE_QUERY_PATHS));
 
-// localStorage key for developer mode (the goggles), kept per browser
 // Ctrl+Shift chords. A chord means one thing: edit-mode chords (the tray
 // panels) and view-mode chords (top bar menus) never share a key, so muscle
 // memory from one mode does nothing surprising in the other
@@ -159,9 +160,11 @@ export const CMS_CHORDS = {
 };
 const chord = (name) => "Ctrl⇧" + CMS_CHORDS[name];
 
-const DEVELOPER_MODE_KEY = "haxcms-developer-mode";
-// the lens the goggles remember (ui/haxcms-goggles.js); forgotten with developer mode
-const GOGGLES_LENS_KEY = "haxcms-goggles-lens";
+// developer mode (the goggles) and the lens they remember
+// (ui/haxcms-goggles.js), settings this browser keeps; the lens is
+// forgotten with developer mode
+const DEVELOPER_MODE_KEY = "goggles.developerMode";
+const GOGGLES_LENS_KEY = "goggles.lens";
 
 /**
  * `haxcms-site-editor-ui`
@@ -2657,9 +2660,9 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       pasteUrlInSearchBoxAboveAndPressEnter:
         "Paste URL in search box above and press Enter",
       userMenuFor: "User menu for {name}",
-      customizeCharacter: "Customize character",
-      myLearning: "My learning",
-      privacyChoices: "Privacy choices",
+      customizeCharacter: "My Character",
+      myLearning: "My Learning",
+      mySettings: "My Settings",
       toggleSoundEffectsOff: "Toggle sound effects off",
       toggleSoundEffectsOn: "Toggle sound effects on",
       soundEffects: "Sound effects",
@@ -3811,6 +3814,9 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       developerModeGogglesDescription:
         "Adds the goggles to the top bar: see how any part of HAX is made, who made it, and flag what needs fixing",
       developerModeOn: "Developer mode on: the goggles are in the top bar",
+      gogglesCamera: "Developer mode: goggles by camera",
+      gogglesCameraDescription:
+        "Put on the Future Traveler's hat and goggles (or any glasses) in front of your camera: goggles down puts the goggles on, goggles up takes them off",
       developerModeOff: "Developer mode off",
       gogglesPutOn: "Put on the goggles",
       gogglesTakeOff: "Take off the goggles",
@@ -3824,7 +3830,9 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       gogglesLinkCode: "HAX on GitHub: the code",
       previewDialogOpen: "Close the open dialog to preview the site",
       shortcutPreview: "Preview the site as a visitor sees it",
-      siteDashboard: "Sites Dashboard",
+      siteDashboard: "My Workbench",
+      menuViewing: "Viewing",
+      menuEditing: "Editing",
       cancel: "Cancel",
       unsavedPageChangesWillBeLost:
         "Your unsaved changes to this page will be lost.",
@@ -3899,7 +3907,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     this.backLink = "../../";
     this.activeTagName = "";
     this.previewMode = false;
-    this.developerMode = localStorageGet(DEVELOPER_MODE_KEY, false) === true;
+    this.developerMode = readPreference(DEVELOPER_MODE_KEY, false) === true;
     this.gogglesOn = false;
     this.previewDevice = "window";
     this.previewSideways = false;
@@ -3920,6 +3928,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     this.activeNode = null;
     this.activeDrag = false;
     this.activeType = null;
+    this.siteTitle = "";
     this.__haxcmsButtonAddReady = false;
     this.__haxcmsButtonAddImporting = false;
     if (globalThis.appSettings && globalThis.appSettings.backLink) {
@@ -4121,7 +4130,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
   soundToggle() {
     const status = !toJS(store.soundStatus);
     store.soundStatus = status;
-    localStorageSet("app-hax-soundStatus", status);
+    writePreference("hax.sound", status);
     if (!status) {
       store.toast(this.t.soundOffToast, 2000, { fire: true });
     } else {
@@ -4357,6 +4366,8 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
             part="app-hax-user-menu"
             align="start"
             label="${this.userName}"
+            doing="${this.editMode ? this.t.menuEditing : this.t.menuViewing}"
+            where="${this.siteTitle || ""}"
             shortcut="${chord("userMenu")}"
             data-menu="user"
             ?is-open="${this.userMenuOpen}"
@@ -4429,6 +4440,29 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
               slot="main-menu"
               name="haxcms-site-editor-ui-main-menu"
             ></slot>
+            <app-hax-user-menu-button
+              slot="main-menu"
+              icon="social:school"
+              part="mylearningbtn"
+              id="mylearningbtn"
+              label="${this.t.myLearning}"
+              @click="${this._openMyLearningGuarded}"
+            ></app-hax-user-menu-button>
+            <app-hax-user-menu-button
+              slot="main-menu"
+              icon="icons:settings"
+              part="mysettingsbtn"
+              id="mysettingsbtn"
+              label="${this.t.mySettings}"
+              @click="${this._openMySettingsGuarded}"
+            ></app-hax-user-menu-button>
+            <app-hax-user-menu-button
+              slot="main-menu"
+              icon="face"
+              part="customizecharacterbtn"
+              label="${this.t.customizeCharacter}"
+              @click="${this._openCharacterBuilderGuarded}"
+            ></app-hax-user-menu-button>
             <!-- the row's own button is the one tab stop (it follows this
                  link on click / Enter); the link itself stays out of the
                  tab order so the item isn't focused twice -->
@@ -4446,29 +4480,6 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
                 part="mysitesbtn"
               ></app-hax-user-menu-button>
             </a>
-            <app-hax-user-menu-button
-              slot="main-menu"
-              icon="social:school"
-              part="mylearningbtn"
-              id="mylearningbtn"
-              label="${this.t.myLearning}"
-              @click="${this._openMyLearningGuarded}"
-            ></app-hax-user-menu-button>
-            <app-hax-user-menu-button
-              slot="main-menu"
-              icon="face"
-              part="customizecharacterbtn"
-              label="${this.t.customizeCharacter}"
-              @click="${this._openCharacterBuilderGuarded}"
-            ></app-hax-user-menu-button>
-            <app-hax-user-menu-button
-              slot="main-menu"
-              icon="icons:verified-user"
-              part="privacychoicesbtn"
-              id="privacychoicesbtn"
-              label="${this.t.privacyChoices}"
-              @click="${this._openPrivacyChoicesGuarded}"
-            ></app-hax-user-menu-button>
             <slot
               slot="post-menu"
               name="haxcms-site-editor-ui-post-menu"
@@ -5125,7 +5136,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
   }
 
   /**
-   * "My learning" in the user menu: the learner dashboard for the whole
+   * "My Learning" in the user menu: the learner dashboard for the whole
    * site in a dialog (my-learning, loaded on first use)
    */
   async _openMyLearning(e) {
@@ -5142,50 +5153,25 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
   }
 
   /**
-   * "Privacy choices" in the user menu: every third-party service in the
-   * one consent store (HaxConsent), to change or withdraw, in the same site
-   * admin dialog as My learning. privacy-choices is loaded on first use.
+   * My Settings (user menu, Merlin): what HAX keeps about the person using
+   * this browser, Privacy (third-party services) and Saved on this browser
+   * (every remembered setting, to clear), in the same site admin dialog as
+   * My Learning. ui/haxcms-my-settings.js is loaded on first use.
+   * @param {Event} [e]
+   * @param {string} [view] "privacy" (default) or "saved"
    */
-  async _openPrivacyChoices(e) {
-    if (e) {
+  async _openMySettings(e, view = "privacy") {
+    if (e && e.preventDefault) {
       e.preventDefault();
       e.stopPropagation();
     }
     this.closeMenu();
-    await import("@haxtheweb/privacy-choices/privacy-choices.js");
-    const el = globalThis.document.createElement("privacy-choices");
-    // the list scrolls inside, the action bar stays at the bottom
-    el.inDialog = true;
-    const gap = "clamp(0px, 2vw - 8px, 32px)";
-    this.dispatchEvent(
-      new CustomEvent("simple-modal-show", {
-        bubbles: true,
-        composed: true,
-        cancelable: false,
-        detail: {
-          title: this.t.privacyChoices,
-          titleIcon: HaxUiAdminIcons.lock,
-          elements: { content: el },
-          invokedBy: this,
-          clone: false,
-          modal: true,
-          showClose: true,
-          styles: {
-            ...SITE_ADMIN_TITLEBAR_STYLES,
-            ...SITE_ADMIN_MODAL_SIZE,
-            "--simple-modal-width": `min(720px, calc(100vw - 2 * ${gap}))`,
-            "--simple-modal-max-width": "720px",
-            "--simple-modal-height": `min(760px, calc(100dvh - 2 * ${gap}))`,
-            "--simple-modal-max-height": "760px",
-            "--simple-modal-content-padding": "0",
-            "--simple-modal-content-container-background":
-              "light-dark(var(--ddd-theme-default-white), var(--ddd-theme-default-coalyGray))",
-            "--simple-modal-z-index": "100000000",
-          },
-        },
-      }),
-    );
-    return el;
+    const { openMySettings } = await import("./ui/haxcms-my-settings.js");
+    return openMySettings(this, {
+      title: this.t.mySettings,
+      view: view,
+      styles: { ...SITE_ADMIN_TITLEBAR_STYLES, ...SITE_ADMIN_MODAL_SIZE },
+    });
   }
 
   /**
@@ -5617,6 +5603,34 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       context: ["CMS"],
     });
 
+    // what HAX keeps about the person on this browser: privacy choices and
+    // every remembered setting, to see, change and clear
+    SuperDaemonInstance.defineOption({
+      i18n: { context: this, title: "mySettings" },
+      title: this.t.mySettings,
+      icon: "icons:settings",
+      tags: [
+        "CMS",
+        "settings",
+        "my settings",
+        "privacy",
+        "consent",
+        "browser",
+        "preferences",
+        "clear",
+        "dark mode",
+        "sound",
+      ],
+      value: {
+        target: this,
+        method: "_openMySettings",
+        args: [null, "privacy"],
+      },
+      eventName: "super-daemon-element-method",
+      path: "CMS/user/my-settings",
+      context: ["CMS"],
+    });
+
     if (store.platformAllows("outlineDesigner")) {
       SuperDaemonInstance.defineOption({
         title: this.t.adminSection.replace(
@@ -6037,6 +6051,32 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       value: {
         target: this,
         method: "toggleDeveloperMode",
+        args: [],
+      },
+    });
+    // the goggles by camera: put the real hat and goggles on and HAX sees
+    // it (future-traveler-ar); nothing of it loads until it is run
+    SuperDaemonInstance.defineOption({
+      i18n: { context: this, title: "gogglesCamera" },
+      title: this.t.gogglesCamera,
+      icon: "hax:goggles",
+      tags: [
+        "Developer",
+        "goggles",
+        "camera",
+        "augmented reality",
+        "AR",
+        "hat",
+        "glasses",
+        "future traveler",
+      ],
+      eventName: "super-daemon-element-method",
+      path: ">developer/goggles-camera",
+      context: [">"],
+      more: html`<span>${this.t.gogglesCameraDescription}</span>`,
+      value: {
+        target: this,
+        method: "gogglesByCamera",
         args: [],
       },
     });
@@ -7467,6 +7507,8 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
         type: Object,
       },
       rpgWalk: { type: Boolean },
+      /** the site's title, shown in the user menu (it is not in the editor UI otherwise) */
+      siteTitle: { type: String, attribute: false },
       userName: {
         type: String,
         attribute: "user-name",
@@ -7784,6 +7826,17 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       }),
     );
 
+    this.__disposer.push(
+      autorun(() => {
+        const title =
+          store.manifest && store.manifest.title
+            ? String(toJS(store.manifest.title))
+            : "";
+        Promise.resolve().then(() => {
+          this.siteTitle = title;
+        });
+      }),
+    );
     this.__disposer.push(
       autorun((_reaction) => {
         const _mobx_val_0 = toJS(store.userData.userName);
@@ -8446,11 +8499,11 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
   toggleDeveloperMode() {
     this.developerMode = !this.developerMode;
     if (this.developerMode) {
-      localStorageSet(DEVELOPER_MODE_KEY, true);
+      writePreference(DEVELOPER_MODE_KEY, true);
       this._watchGoggles(true);
     } else {
-      localStorageDelete(DEVELOPER_MODE_KEY);
-      localStorageDelete(GOGGLES_LENS_KEY);
+      clearPreference(DEVELOPER_MODE_KEY);
+      clearPreference(GOGGLES_LENS_KEY);
       this._watchGoggles(false);
       if (this.gogglesOn) {
         import("./ui/haxcms-goggles.js").then((m) =>
@@ -8482,6 +8535,45 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       change.person = null;
     }
     GogglesState.set(change);
+  }
+  /**
+   * Merlin's "goggles by camera": the camera picture in picture
+   * (future-traveler-ar) in the corner. The hat or goggles going on puts the
+   * real goggles on, coming off or stopping takes them off. It is removed
+   * once stopped, so nothing keeps running; when the camera or tracking
+   * could not start it stays, to say why.
+   */
+  async gogglesByCamera() {
+    await import("@haxtheweb/future-traveler-ar/future-traveler-ar.js");
+    let cam = globalThis.document.querySelector("future-traveler-ar");
+    if (!cam) {
+      cam = globalThis.document.createElement("future-traveler-ar");
+      cam.addEventListener("future-traveler-ar-changed", (e) => {
+        // the editor shows goggles mode: its own goggles and top bar buttons
+        e.preventDefault();
+        if (e.detail.goggles) {
+          this.contributeWithGoggles();
+        } else {
+          this._gogglesOff();
+        }
+      });
+      cam.addEventListener("future-traveler-ar-stopped", (e) => {
+        this._gogglesOff();
+        if (e.detail && e.detail.reason === "user" && cam.parentNode) {
+          cam.remove();
+        }
+      });
+      globalThis.document.body.appendChild(cam);
+    }
+    cam.start();
+  }
+  /** the goggles off, when they are on */
+  _gogglesOff() {
+    if (this.gogglesOn) {
+      import("./ui/haxcms-goggles.js").then((m) =>
+        m.GogglesState.set({ on: false }),
+      );
+    }
   }
   /** this page with ?goggles=<lens>, which puts the goggles on as it loads */
   _gogglesLinkHref(lens) {
@@ -8542,7 +8634,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       this._watchGoggles(true);
     }
     if (asked.lang) {
-      localStorageSet(TRANSLATE_LANG_KEY, asked.lang);
+      writePreference(TRANSLATE_LANG_KEY, asked.lang);
     }
     const { GogglesState } = await import("./ui/haxcms-goggles.js");
     GogglesState.set({
@@ -10714,7 +10806,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
    * delete active item
    */
   _deleteActive(_e) {
-    store.playSound("click");
+    // the confirm dialog played the delete sound
     const evt = new CustomEvent("haxcms-delete-node", {
       bubbles: true,
       composed: true,
@@ -11198,8 +11290,8 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
   _openMyLearningGuarded(e) {
     this._siteAdminGuard(() => this._openMyLearning(e));
   }
-  _openPrivacyChoicesGuarded(e) {
-    this._siteAdminGuard(() => this._openPrivacyChoices(e));
+  _openMySettingsGuarded(e) {
+    this._siteAdminGuard(() => this._openMySettings(e));
   }
   _openCharacterBuilderGuarded(e) {
     this._siteAdminGuard(() => this._openCharacterBuilder(e));

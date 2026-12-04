@@ -1,0 +1,17 @@
+{
+  "heading": "Sinthanitsani ma URL",
+  "hint": "Sinthani chiyambi cha maulalo ofanana ndi magwero a zosewera",
+  "find": "URL imayamba ndi",
+  "findHelp": "Mwachitsanzo https://media.example.edu/",
+  "replace": "Sinthanitsani ndi",
+  "replaceHelp": "Siyani chopanda kanthu kuti ma URL ayambe ndi zotsalazo",
+  "preview": "Pezani ma URL",
+  "matches": "Ma URL {n} pa masamba {pages} amayamba ndi {find}.",
+  "matchesOne": "URL 1 pa tsamba 1 imayamba ndi {find}.",
+  "matchesOnePage": "Ma URL {n} pa tsamba 1 amayamba ndi {find}.",
+  "none": "Palibe ma URL omwe webusayiti ingasinthe amayamba ndi {find}.",
+  "value": "URL yakale ndi yatsopano",
+  "save": "Sinthanitsani ma URL",
+  "caption": "Ma URL oti asinthanitsidwe",
+  "checkFirst": "Ma URL atsopano sayang'anidwa musanasunge; mukasunga yang'anani maulalo akunja kuti mutsimikize kuti amayankha."
+}

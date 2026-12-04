@@ -43,5 +43,7 @@
   "appearanceNote": "הגדרת ערכת נושא, פלטה, מיתוג ואזורי פריסה לאתר שלכם.",
   "noAppearanceSettings": "אין הגדרות מראה זמינות.",
   "themePreview": "תצוגה מקדימה של ערכת הנושא",
-  "save": "שמירה"
+  "save": "שמירה",
+  "accentNone": "ללא",
+  "changed": "השתנה"
 }

@@ -208,7 +208,8 @@ describe("ResumeTheme behavior", () => {
         .querySelector(
           "div.contact-item a[href='https://www.linkedin.com/in/jane']",
         )
-        .parentNode.parentNode.querySelector("simple-icon-lite")
+        .closest("div.contact-item")
+        .querySelector("simple-icon-lite")
         .getAttribute("icon"),
     ).to.equal("mdi-social:linkedin");
     const socialLink2 = root.querySelector(

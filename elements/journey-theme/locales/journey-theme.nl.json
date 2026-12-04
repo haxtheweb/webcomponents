@@ -7,5 +7,7 @@
   "siteSections": "Sitesecties",
   "pageOfTotal": "Pagina {current} van {total}",
   "siteGenerated": "Site gegenereerd: {date}",
-  "licenseGraphic": "Afbeelding van {license}"
+  "licenseGraphic": "Afbeelding van {license}",
+  "addBanner": "Banner toevoegen",
+  "addBannerHint": "Dubbelklik, of sleep hier een afbeelding naartoe"
 }

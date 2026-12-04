@@ -22,6 +22,7 @@
   "didWhat": "Commits: {commits}. Öppnade ärenden: {opened}. Stängda ärenden: {closed}.",
   "peopleCount": "{n} personer · {active} aktiva i {date}",
   "profile": "{name} på GitHub",
+  "story": "{name}s berättelse och kopplingar",
   "agentsText": "Commits som AI-agenter har skrivit, när de arbetat i HAX-repositories tillsammans med personerna som kör dem, sedan {date}. De räknas här tillsammans, inte som personer.",
   "noPeople": "Inga bidragsgivardata i den här källan.",
   "play": "Spela",

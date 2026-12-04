@@ -8,9 +8,9 @@ import { encapScript, findTagsInHTML } from "@haxtheweb/utils/lib/safe-html.js";
 import { wipeSlot } from "@haxtheweb/utils/lib/slot.js";
 import { varExists } from "@haxtheweb/utils/lib/object-path.js";
 import {
-  localStorageSet,
-  localStorageGet,
-} from "@haxtheweb/utils/lib/storage.js";
+  readPreference,
+  writePreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 import { buildPageContentHTML } from "./utils/page-content-html.js";
 import { removeEditorArtifacts } from "./utils/editor-artifacts.js";
 import {
@@ -19,7 +19,11 @@ import {
   sanitizeNodeTree,
 } from "@haxtheweb/utils/lib/sanitize.js";
 import { autorun, toJS } from "mobx";
-import { store, HAXcmsStore } from "./haxcms-site-store.js";
+import {
+  store,
+  HAXcmsStore,
+  applySiteColorScheme,
+} from "./haxcms-site-store.js";
 import { HaxConsent } from "@haxtheweb/utils/lib/hax-consent.js";
 import {
   adoptHeldIframes,
@@ -468,8 +472,18 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
       // the HTML parser closed the <p> before the <ul>; keep that structure
       frag.appendChild(p);
       frag.appendChild(ul);
+      // the lost page: the Future Traveler's flashlight and ways back. The
+      // plain list above is its light DOM, shown until it loads (or if it
+      // can't) and to anything reading the page without running it
+      const view = doc.createElement("site-lost-page");
+      view.missed = route.replace(/^\/+/, "");
+      view.from = this.__lastPage || null;
+      view.appendChild(frag);
       wipeSlot(store.themeElement, "*");
-      store.themeElement.appendChild(frag);
+      store.themeElement.appendChild(view);
+      import("./ui/site-lost-page.js").catch(() => {
+        // the plain list stays
+      });
       this._setThemeBusyState(false);
     }
   }
@@ -1038,6 +1052,10 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
       if (typeof this._networkBar === "function") {
         this._networkBar(newValue);
       }
+      // a new theme has no content; the 404 is drawn here, not fetched
+      if (store.activeId === "404") {
+        this.display404Error();
+      }
     }
   }
   /**
@@ -1363,7 +1381,7 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
     // in-case we miss the initial state as opposed to a change event.
     // Only apply the platform preference on a first-ever visit (no stored
     // choice) so we never clobber an explicit light/dark override.
-    if (localStorageGet("app-hax-darkMode", null) === null) {
+    if (readPreference("hax.darkMode", null) === null) {
       store.darkMode = globalThis.matchMedia
         ? globalThis.matchMedia("(prefers-color-scheme: dark)").matches
         : false;
@@ -1384,13 +1402,9 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
       Promise.resolve().then(() => {
         // preview's light / dark switch is for the preview only; never save it
         if (!store.previewMode && !store.inPreviewFrame) {
-          localStorageSet("app-hax-darkMode", _mobx_val_0);
+          writePreference("hax.darkMode", _mobx_val_0);
         }
-        if (_mobx_val_1) {
-          globalThis.document.body.classList.add("dark-mode");
-        } else {
-          globalThis.document.body.classList.remove("dark-mode");
-        }
+        applySiteColorScheme(_mobx_val_1);
         this._checkSvgContrast();
       });
     });
@@ -1589,6 +1603,13 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
           const _mobx_val_0 = toJS(store.activeItem);
           Promise.resolve().then(() => {
             const activeItem = _mobx_val_0;
+            // the last real page, so the 404 can say where a visitor came from
+            if (activeItem && activeItem.id && !activeItem._internalRoute) {
+              this.__lastPage = {
+                title: activeItem.title,
+                slug: activeItem.slug,
+              };
+            }
             if (!activeItem || !activeItem.id) {
               this.__activeItemId = null;
             } else if (activeItem.id !== this.__activeItemId) {

@@ -1,4 +1,9 @@
 import { expect } from "@open-wc/testing";
+import {
+  readPreference,
+  writePreference,
+  clearPreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 import { emulateMedia } from "@web/test-runner-commands";
 import { LitElement } from "lit";
 import {
@@ -24,7 +29,7 @@ describe("haxcms-goggles (developer mode)", () => {
   });
   after(async () => {
     await emulateMedia({ reducedMotion: "no-preference" });
-    globalThis.localStorage.removeItem(GOGGLES_LENS_KEY);
+    clearPreference(GOGGLES_LENS_KEY);
   });
   afterEach(async () => {
     if (GogglesState.on) {
@@ -110,6 +115,34 @@ describe("haxcms-goggles (developer mode)", () => {
     expect(form.querySelector("#issue-notes").label).to.equal(
       g.t.whatDoYouWish,
     );
+    target.remove();
+  });
+
+  it("closes the flag form when another lens is picked, and keeps its buttons in view", async () => {
+    const target = globalThis.document.createElement("goggles-test-flag");
+    globalThis.document.body.appendChild(target);
+    GogglesState.set({ on: true, lensOn: true, lens: "flag" });
+    const g = overlay();
+    g.phase = "";
+    g._openIssue(target);
+    await g.updateComplete;
+    const form = g.shadowRoot.querySelector(".issue");
+    // the buttons stay in view while the form scrolls
+    const actions = form.querySelector(":scope > .actions");
+    expect(globalThis.getComputedStyle(actions).position).to.equal("sticky");
+    const box = form.getBoundingClientRect();
+    expect(box.bottom).to.be.at.most(globalThis.innerHeight);
+    expect(actions.getBoundingClientRect().bottom).to.be.at.most(
+      box.bottom + 1,
+    );
+    // the pod sits at the very top of the window
+    expect(
+      g.shadowRoot.querySelector(".pod").getBoundingClientRect().top,
+    ).to.equal(0);
+    GogglesState.set({ lens: "makers" });
+    await g.updateComplete;
+    expect(g._issue).to.equal(null);
+    expect(g.shadowRoot.querySelector(".issue")).to.equal(null);
     target.remove();
   });
 
@@ -303,20 +336,19 @@ describe("haxcms-goggles (developer mode)", () => {
     GogglesState.set({ lensOn: true });
     expect(overlay().lens).to.equal("makers");
     // kept for the next visit, with the person when following someone
-    expect(
-      JSON.parse(globalThis.localStorage.getItem(GOGGLES_LENS_KEY)).lens,
-    ).to.equal("makers");
+    expect(readPreference(GOGGLES_LENS_KEY).lens).to.equal("makers");
     GogglesState.set({ lens: "person", person: "btopro" });
-    expect(
-      JSON.parse(globalThis.localStorage.getItem(GOGGLES_LENS_KEY)),
-    ).to.deep.equal({ lens: "person", person: "btopro" });
+    expect(readPreference(GOGGLES_LENS_KEY)).to.deep.equal({
+      lens: "person",
+      person: "btopro",
+    });
     await takeOff();
   });
 
   it("warps out the goggles of the era the Future Traveler mark was left in", async () => {
     GogglesState.set({ on: true, lensOn: true, lens: "code" });
     const g = overlay();
-    globalThis.localStorage.setItem("hax-future-traveler-era", "steam");
+    writePreference("hax.travelerEra", "steam");
     // no mark on this page: the era comes from where the mark keeps it
     g._travelerFrom();
     expect(g._era).to.equal("steam");
@@ -340,7 +372,7 @@ describe("haxcms-goggles (developer mode)", () => {
     g._markAway(false);
     expect(mark.style.visibility).to.equal("");
     mark.remove();
-    globalThis.localStorage.removeItem("hax-future-traveler-era");
+    clearPreference("hax.travelerEra");
   });
 });
 

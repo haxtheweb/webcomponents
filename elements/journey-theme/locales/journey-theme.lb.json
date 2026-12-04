@@ -7,5 +7,7 @@
   "siteSections": "Site-Rubriken",
   "pageOfTotal": "Säit {current} vun {total}",
   "siteGenerated": "Site generéiert: {date}",
-  "licenseGraphic": "Grafik {license}"
+  "licenseGraphic": "Grafik {license}",
+  "addBanner": "E Banner derbäisetzen",
+  "addBannerHint": "Duebelklicken, oder e Bild heihinner zéien"
 }

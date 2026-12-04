@@ -9,5 +9,6 @@
   "novice": "Fillestar",
   "expert": "Ekspert",
   "toolbarPreviewAlt": "Pamje paraprake e shiritit të redaktimit për {audience}",
-  "savingEditorSettingsFailed": "Ruajtja e cilësimeve të redaktorit dështoi: {error}"
+  "savingEditorSettingsFailed": "Ruajtja e cilësimeve të redaktorit dështoi: {error}",
+  "changed": "ndryshuar"
 }

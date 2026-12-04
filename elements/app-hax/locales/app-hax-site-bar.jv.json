@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Ora bisa ngundhuh kerangka situs.",
   "saveTemplateNotConfigured": "Endpoint simpen cithakan durung dikonfigurasi.",
   "savedToTemplates": "{siteName} wis disimpen ing cithakan!",
-  "unableToSaveTemplate": "Ora bisa nyimpen situs minangka cithakan."
+  "unableToSaveTemplate": "Ora bisa nyimpen situs minangka cithakan.",
+  "siteStatus": "Status situs",
+  "pageCheckFix": "{count} kudu didandani",
+  "pageCheckReview": "{count} kudu ditliti",
+  "pageCheckClear": "Pamriksan kaca rapi",
+  "unpublishedChanges": "{count} durung diterbitaké",
+  "published": "Wis diterbitaké",
+  "pageCheckNotRun": "Pamriksan kaca durung dilakokaké",
+  "runPageCheck": "Lakokaké pamriksan kaca",
+  "archived": "Diarsipaké",
+  "restore": "Pulihaké",
+  "siteRestored": "{siteName} wis dipulihaké",
+  "siteRestoreFailed": "Ora bisa mulihaké {siteName}",
+  "siteDownloadFailed": "Ora bisa ngundhuh {siteName}"
 }

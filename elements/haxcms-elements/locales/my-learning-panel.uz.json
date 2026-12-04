@@ -32,5 +32,8 @@
   "answered": "Javob berildi",
   "done": "Tayyor",
   "percentComplete": "{percent}% bajarildi",
-  "complete": "Bajarildi"
+  "complete": "Bajarildi",
+  "editorTools": "Muharrir vositalari",
+  "showTracked": "Nima kuzatilishini koʻrsatish",
+  "showTrackedDetail": "Sahifadagi har bir blokni belgilaydi: nima jarayonga hisoblanadi, nima maʼlumot yuboradi va nimani hech kim eʼlon qilmagan. Buni faqat bu saytni tahrirlay oladiganlar koʻradi."
 }

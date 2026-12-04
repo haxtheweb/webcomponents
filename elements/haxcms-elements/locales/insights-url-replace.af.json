@@ -1,0 +1,17 @@
+{
+  "heading": "Vervang URL's",
+  "hint": "Verander die begin van passende skakels en mediabronne",
+  "find": "URL begin met",
+  "findHelp": "Byvoorbeeld https://media.example.edu/",
+  "replace": "Vervang met",
+  "replaceHelp": "Laat leeg om die URL's met die res te laat begin",
+  "preview": "Vind URL's",
+  "matches": "{n} URL's op {pages} bladsye begin met {find}.",
+  "matchesOne": "1 URL op 1 bladsy begin met {find}.",
+  "matchesOnePage": "{n} URL's op 1 bladsy begin met {find}.",
+  "none": "Geen URL's wat die werf kan verander, begin met {find} nie.",
+  "value": "Ou en nuwe URL",
+  "save": "Vervang URL's",
+  "caption": "URL's om te vervang",
+  "checkFirst": "Nuwe URL's word nie voor stoor gekontroleer nie; voer ná stoor die kontrole van eksterne skakels uit om te bevestig dat hulle antwoord."
+}

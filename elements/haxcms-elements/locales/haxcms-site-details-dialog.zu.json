@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Dinga iziphequluli ezihlala zibuyekezwa ngaphambi kokulayisha okuhlangenwe nakho kwesayithi.",
   "unableToLoadSiteDetails": "Ayikwazi ukulayisha imininingwane yesayithi.",
   "noSiteDetails": "Ayikho imininingwane yesayithi etholakalayo.",
-  "save": "Londoloza"
+  "save": "Londoloza",
+  "changed": "kushintshiwe",
+  "off": "Kuvaliwe",
+  "on": "Kuvuliwe",
+  "titleRequired": "Faka isihloko sesayithi."
 }

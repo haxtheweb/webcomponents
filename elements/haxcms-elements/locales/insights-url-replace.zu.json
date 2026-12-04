@@ -1,0 +1,17 @@
+{
+  "heading": "Shintsha ama-URL",
+  "hint": "Shintsha ukuqala kwezixhumanisi ezifanayo nemithombo yemidiya",
+  "find": "I-URL iqala nge",
+  "findHelp": "Isibonelo https://media.example.edu/",
+  "replace": "Shintsha nge",
+  "replaceHelp": "Shiya kungenalutho ukuze ama-URL aqale ngokusele",
+  "preview": "Thola ama-URL",
+  "matches": "Ama-URL angu-{n} emakhasini angu-{pages} aqala nge-{find}.",
+  "matchesOne": "I-URL e-1 ekhasini eli-1 iqala nge-{find}.",
+  "matchesOnePage": "Ama-URL angu-{n} ekhasini eli-1 aqala nge-{find}.",
+  "none": "Awekho ama-URL isayithi elingawashintsha aqala nge-{find}.",
+  "value": "I-URL endala nentsha",
+  "save": "Shintsha ama-URL",
+  "caption": "Ama-URL okufanele ashintshwe",
+  "checkFirst": "Ama-URL amasha awahlolwa ngaphambi kokulondoloza; qalisa ukuhlolwa kwezixhumanisi zangaphandle ngemuva kokulondoloza ukuze uqinisekise ukuthi ayaphendula."
+}

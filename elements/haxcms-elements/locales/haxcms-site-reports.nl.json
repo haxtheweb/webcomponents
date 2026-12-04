@@ -1,0 +1,20 @@
+{
+  "scope": "Bereik",
+  "wholeSite": "Hele site",
+  "thisPageAndBelow": "Deze pagina en onderliggende",
+  "rescan": "Opnieuw scannen",
+  "exportCsv": "CSV exporteren",
+  "density": "Rijdichtheid",
+  "densityCompact": "Compact",
+  "densityDefault": "Comfortabel",
+  "densityRoomy": "Ruim",
+  "scanning": "{done} van {total} scannen…",
+  "loadingRules": "Regels laden…",
+  "scanned": "{pages} pagina's gescand in je browser {when} · resultaten worden niet opgeslagen",
+  "scannedOne": "1 pagina gescand in je browser {when} · resultaten worden niet opgeslagen",
+  "justNow": "zojuist",
+  "minutesAgo": "{n} min geleden",
+  "scanFailed": "De scan is niet voltooid.",
+  "tryAgain": "Opnieuw proberen",
+  "noScreen": "Dit scherm is nog niet beschikbaar."
+}

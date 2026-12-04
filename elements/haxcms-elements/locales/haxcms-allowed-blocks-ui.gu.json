@@ -14,5 +14,13 @@
   "selectAllButton": "બધું પસંદ કરો",
   "deselectAllButton": "બધું નાપસંદ કરો",
   "selectedOfAvailable": "{selected} પસંદ કર્યા / {total} ઉપલબ્ધ",
-  "savingBlocksFailed": "બ્લોક્સ સાચવવામાં નિષ્ફળ: {error}"
+  "savingBlocksFailed": "બ્લોક્સ સાચવવામાં નિષ્ફળ: {error}",
+  "blockOff": "{title} બંધ",
+  "blockOn": "{title} ચાલુ",
+  "blocksChanged": "{count} બ્લોક",
+  "changed": "બદલાયું",
+  "closePreview": "પૂર્વાવલોકન બંધ કરો",
+  "groupActions": "{category} બ્લોક",
+  "groupCount": "{total} માંથી {selected} ચાલુ",
+  "previewOf": "{title} નું પૂર્વાવલોકન"
 }

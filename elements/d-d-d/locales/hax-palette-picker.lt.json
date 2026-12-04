@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "Šiuo metu aktyvi ir pasirinkta paletė",
   "currentlyActivePalette": "Šiuo metu aktyvi paletė",
   "selectedPaletteToApply": "Pritaikyti pasirinkta paletė",
-  "paletteNumber": "Paletė {number}"
+  "paletteNumber": "Paletė {number}",
+  "activePaletteLabel": "Aktyvi paletė",
+  "colorNumber": "Spalva {number}"
 }

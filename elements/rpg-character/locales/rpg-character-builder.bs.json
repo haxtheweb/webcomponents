@@ -148,15 +148,5 @@
   "hair6": "Tirkizna",
   "hair7": "Indigo",
   "hair8": "Smeđa",
-  "hair9": "Plava",
-  "look": "Izgled",
-  "style": "Stil",
-  "gear": "Oprema",
-  "extras": "Dodaci",
-  "body": "Tijelo",
-  "faceItem": "Naočale",
-  "accessory": "Ukras za vrat",
-  "previous": "Prethodni {name}",
-  "next": "Sljedeći {name}",
-  "variant": "{current} od {total}"
+  "hair9": "Plava"
 }

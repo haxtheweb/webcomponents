@@ -148,15 +148,5 @@
   "hair6": "I-teal",
   "hair7": "I-indigo",
   "hair8": "Okunsundu",
-  "hair9": "Okumhlophe okusagolide",
-  "look": "Ukubukeka",
-  "style": "Isitayela",
-  "gear": "Izinto zokusebenza",
-  "extras": "Okwengeziwe",
-  "body": "Umzimba",
-  "faceItem": "Izingilazi",
-  "accessory": "Umhlobiso wentamo",
-  "previous": "{name} yangaphambilini",
-  "next": "{name} elandelayo",
-  "variant": "{current} kwangu-{total}"
+  "hair9": "Okumhlophe okusagolide"
 }

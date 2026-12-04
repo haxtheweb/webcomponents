@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "กำหนดให้ใช้เบราว์เซอร์ที่อัปเดตอยู่เสมอก่อนโหลดไซต์",
   "unableToLoadSiteDetails": "ไม่สามารถโหลดรายละเอียดไซต์ได้",
   "noSiteDetails": "ไม่มีรายละเอียดไซต์",
-  "save": "บันทึก"
+  "save": "บันทึก",
+  "changed": "เปลี่ยนแปลงแล้ว",
+  "off": "ปิด",
+  "on": "เปิด",
+  "titleRequired": "ป้อนชื่อไซต์"
 }

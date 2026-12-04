@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Exigir navegadores atualizados antes de carregar a experiência do site.",
   "unableToLoadSiteDetails": "Não foi possível carregar os detalhes do site.",
   "noSiteDetails": "Nenhum detalhe do site está disponível.",
-  "save": "Salvar"
+  "save": "Salvar",
+  "changed": "alterado",
+  "off": "Desativado",
+  "on": "Ativado",
+  "titleRequired": "Digite um título para o site."
 }

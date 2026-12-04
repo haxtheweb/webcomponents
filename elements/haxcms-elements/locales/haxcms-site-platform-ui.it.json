@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Consente di eliminare pagine dalle azioni della pagina, dalle azioni sulla struttura e dai relativi flussi di amministrazione.",
   "outlineDesignerFeatureLabel": "Designer della struttura",
   "outlineDesignerFeatureDescription": "Attiva gli strumenti per la struttura del sito, incluse le azioni sulla struttura e le operazioni di amministrazione della struttura.",
-  "styleGuideFeatureLabel": "Guida di stile",
-  "styleGuideFeatureDescription": "Mostra l'accesso alla guida di stile negli strumenti di amministrazione e nelle scorciatoie della ricerca comandi.",
   "insightsFeatureLabel": "Report",
   "insightsFeatureDescription": "Attiva i report nell'amministrazione e nella ricerca comandi, rendendo disponibili le viste di analisi e approfondimenti.",
   "siteManifestFeatureLabel": "Impostazioni del sito",
   "siteManifestFeatureDescription": "Controlla le sezioni delle impostazioni del sito per dettagli, blocchi e configurazione dell'editor.",
   "themeManifestFeatureLabel": "Impostazioni del tema",
   "themeManifestFeatureDescription": "Attiva la sezione delle impostazioni di aspetto/tema nell'amministrazione del sito.",
+  "paletteFeatureLabel": "Cambia tavolozza",
+  "paletteFeatureDescription": "Consente ai proprietari del sito di cambiare la tavolozza di colori. Disattiva per mantenere la tavolozza impostata dal kit.",
   "authorManifestFeatureLabel": "Impostazioni dell'autore",
   "authorManifestFeatureDescription": "Attiva le impostazioni del profilo e dei metadati dell'autore nell'amministrazione del sito.",
   "seoManifestFeatureLabel": "Impostazioni SEO",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Ricerca di media online",
   "onlineMediaFeatureDescription": "Attiva le integrazioni di media online e le fonti di ricerca di media remoti.",
   "communityFeatureLabel": "Coinvolgimento della community",
-  "communityFeatureDescription": "Attiva il contesto della ricerca comandi relativo alla community e le azioni di coinvolgimento."
+  "communityFeatureDescription": "Attiva il contesto della ricerca comandi relativo alla community e le azioni di coinvolgimento.",
+  "changed": "modificato",
+  "featureOff": "{label} disattivato",
+  "featureOn": "{label} attivato",
+  "featuresOnCount": "{on} di {total} attivi"
 }

@@ -7,5 +7,7 @@
   "siteSections": "Website-Bereiche",
   "pageOfTotal": "Seite {current} von {total}",
   "siteGenerated": "Website erzeugt: {date}",
-  "licenseGraphic": "Grafik zu {license}"
+  "licenseGraphic": "Grafik zu {license}",
+  "addBanner": "Banner hinzufügen",
+  "addBannerHint": "Doppelklicken oder ein Bild hier ablegen"
 }

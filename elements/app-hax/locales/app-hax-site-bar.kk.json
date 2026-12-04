@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Сайт қаңқасын жүктеп алу мүмкін болмады.",
   "saveTemplateNotConfigured": "Үлгіні сақтау нүктесі бапталмаған.",
   "savedToTemplates": "{siteName} үлгілерге сақталды!",
-  "unableToSaveTemplate": "Сайтты үлгі ретінде сақтау мүмкін болмады."
+  "unableToSaveTemplate": "Сайтты үлгі ретінде сақтау мүмкін болмады.",
+  "siteStatus": "Сайт күйі",
+  "pageCheckFix": "Түзетуге {count}",
+  "pageCheckReview": "Қарап шығуға {count}",
+  "pageCheckClear": "Бет тексерісі таза",
+  "unpublishedChanges": "{count} жарияланбаған",
+  "published": "Жарияланған",
+  "pageCheckNotRun": "Бет тексерісі іске қосылмаған",
+  "runPageCheck": "Бет тексерісін іске қосу",
+  "archived": "Мұрағатталған",
+  "restore": "Қалпына келтіру",
+  "siteRestored": "{siteName} қалпына келтірілді",
+  "siteRestoreFailed": "{siteName} қалпына келтіру мүмкін болмады",
+  "siteDownloadFailed": "{siteName} жүктеп алу мүмкін болмады"
 }

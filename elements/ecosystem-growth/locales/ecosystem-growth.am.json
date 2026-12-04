@@ -22,6 +22,7 @@
   "didWhat": "ኮሚቶች፦ {commits}። የተከፈቱ ጉዳዮች፦ {opened}። የተዘጉ ጉዳዮች፦ {closed}።",
   "peopleCount": "{n} ሰዎች · {active} በ{date} ንቁ",
   "profile": "{name} በ GitHub ላይ",
+  "story": "የ{name} ታሪክና ግንኙነቶች",
   "agentsText": "ከ{date} ጀምሮ ከሚያስኬዷቸው ሰዎች ጋር በ HAX ማከማቻዎች ውስጥ እየሠሩ የ AI ወኪሎች የጻፏቸው ኮሚቶች። እዚህ እንደ ሰዎች ሳይሆን በአንድ ላይ ተቆጥረዋል።",
   "noPeople": "በዚህ ምንጭ ውስጥ የአስተዋጽኦ አድራጊ ውሂብ የለም።",
   "play": "አጫውት",

@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Manambala ofunikira",
+  "flow": "Kayendedwe",
+  "flowNote": "mwa mbali zisanu, m'maphunziro {n}",
+  "cadences": "Maphunziro omwe amatseka",
+  "cadencesNote": "amatha ndi kutseka kwenikweni",
+  "rests": "Mipumulo",
+  "restsNote": "masamba opanda kanthu, oseweredwa ngati chete",
+  "blankPages": "Masamba a maphunziro opanda kanthu",
+  "blankNote": "palibe zomwe zili mkati ndipo palibe kanthu pansi pawo",
+  "lessonLevel": "Maphunziro ali pa mlingo wa ndondomeko",
+  "lessonLevelAuto": "Zokha (mlingo {n})",
+  "lessonLevelN": "Mlingo {n}"
+}

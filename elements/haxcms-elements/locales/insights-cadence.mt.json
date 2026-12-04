@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Numri ewlenin",
+  "flow": "Fluss",
+  "flowNote": "mill-ħames partijiet, f'{n} lezzjonijiet",
+  "cadences": "Lezzjonijiet li jagħlqu",
+  "cadencesNote": "jispiċċaw b'kadenza awtentika",
+  "rests": "Pawżi",
+  "restsNote": "paġni vojta, indaqqu bħala skiet",
+  "blankPages": "Paġni tal-lezzjoni vojta",
+  "blankNote": "l-ebda kontenut u xejn taħthom",
+  "lessonLevel": "Il-lezzjonijiet huma fil-livell tal-iskema",
+  "lessonLevelAuto": "Awtomatiku (livell {n})",
+  "lessonLevelN": "Livell {n}"
+}

@@ -14,5 +14,13 @@
   "selectAllButton": "Seleziona tutto",
   "deselectAllButton": "Deseleziona tutto",
   "selectedOfAvailable": "{selected} selezionati / {total} disponibili",
-  "savingBlocksFailed": "Salvataggio dei blocchi non riuscito: {error}"
+  "savingBlocksFailed": "Salvataggio dei blocchi non riuscito: {error}",
+  "blockOff": "{title} disattivato",
+  "blockOn": "{title} attivato",
+  "blocksChanged": "{count} blocchi",
+  "changed": "modificato",
+  "closePreview": "Chiudi anteprima",
+  "groupActions": "Blocchi {category}",
+  "groupCount": "{selected} di {total} attivi",
+  "previewOf": "Anteprima di {title}"
 }

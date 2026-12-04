@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} صفحے",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% مکمل",
-  "outlineComplete": "مکمل"
+  "outlineComplete": "مکمل",
+  "mapNothingTracked": "ایس صفحے اُتے کجھ وی ٹریک نہیں ہوندا، ایس لئی ایہ ویکھیا ہویا دسدا اے، مکمل نہیں۔",
+  "mapOutlineKey": "ایہدا حصہ",
+  "mapRelatedKey": "متعلقہ صفحے",
+  "mapRelatedTo": "ایہناں نال متعلق: {names}",
+  "mapShowRelated": "متعلقہ صفحے وکھاؤ",
+  "tableRelated": "متعلقہ صفحے",
+  "zoom": "زوم",
+  "zoomFit": "پورا نقشہ فٹ کرو",
+  "zoomIn": "وڈا کرو",
+  "zoomOut": "چھوٹا کرو"
 }

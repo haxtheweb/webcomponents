@@ -1,0 +1,17 @@
+{
+  "heading": "Ibdel l-URLs",
+  "hint": "Ibdel il-bidu tal-links u tas-sorsi tal-midja li jaqblu",
+  "find": "L-URL jibda b'",
+  "findHelp": "Pereżempju https://media.example.edu/",
+  "replace": "Ibdel b'",
+  "replaceHelp": "Ħallih vojt biex l-URLs jibdew bil-bqija",
+  "preview": "Sib l-URLs",
+  "matches": "{n} URLs f'{pages} paġni jibdew b'{find}.",
+  "matchesOne": "URL 1 f'paġna 1 jibda b'{find}.",
+  "matchesOnePage": "{n} URLs f'paġna 1 jibdew b'{find}.",
+  "none": "L-ebda URL li s-sit jista' jbiddel ma jibda b'{find}.",
+  "value": "URL qadim u ġdid",
+  "save": "Ibdel l-URLs",
+  "caption": "URLs x'jinbidlu",
+  "checkFirst": "L-URLs il-ġodda ma jiġux iċċekkjati qabel is-sejvjar; agħmel il-kontroll tal-links esterni wara s-sejvjar biex tikkonferma li jwieġbu."
+}

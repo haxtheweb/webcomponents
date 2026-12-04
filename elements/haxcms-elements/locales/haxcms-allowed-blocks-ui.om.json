@@ -14,5 +14,13 @@
   "selectAllButton": "Hunda Fili",
   "deselectAllButton": "Filannoo Hunda Haqi",
   "selectedOfAvailable": "{selected} filatame / {total} ni argama",
-  "savingBlocksFailed": "Boolokiiwwan olkaa'uun hin milkoofne: {error}"
+  "savingBlocksFailed": "Boolokiiwwan olkaa'uun hin milkoofne: {error}",
+  "blockOff": "{title} dhaameera",
+  "blockOn": "{title} baneera",
+  "blocksChanged": "Kutaalee {count}",
+  "changed": "jijjiirame",
+  "closePreview": "Dursa-ilaalcha cufi",
+  "groupActions": "Kutaalee {category}",
+  "groupCount": "{total} keessaa {selected} banaa",
+  "previewOf": "{title} dursii ilaali"
 }

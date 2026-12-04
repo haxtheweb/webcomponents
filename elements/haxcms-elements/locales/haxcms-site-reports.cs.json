@@ -1,0 +1,20 @@
+{
+  "scope": "Rozsah",
+  "wholeSite": "Celý web",
+  "thisPageAndBelow": "Tato stránka a stránky pod ní",
+  "rescan": "Znovu prohledat",
+  "exportCsv": "Exportovat CSV",
+  "density": "Hustota řádků",
+  "densityCompact": "Kompaktní",
+  "densityDefault": "Pohodlná",
+  "densityRoomy": "Prostorná",
+  "scanning": "Prohledávání {done} z {total}…",
+  "loadingRules": "Načítání pravidel…",
+  "scanned": "Prohledané stránky ve vašem prohlížeči: {pages}, {when} · výsledky se neukládají",
+  "scannedOne": "Prohledána 1 stránka ve vašem prohlížeči {when} · výsledky se neukládají",
+  "justNow": "právě teď",
+  "minutesAgo": "před {n} min",
+  "scanFailed": "Prohledávání nebylo dokončeno.",
+  "tryAgain": "Zkusit znovu",
+  "noScreen": "Tato obrazovka zatím není k dispozici."
+}

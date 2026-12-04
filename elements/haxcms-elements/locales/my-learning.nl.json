@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} pagina's",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% voltooid",
-  "outlineComplete": "Voltooid"
+  "outlineComplete": "Voltooid",
+  "mapNothingTracked": "Niets op deze pagina wordt bijgehouden, dus ze wordt getoond als bezocht, niet als klaar.",
+  "mapOutlineKey": "Onderdeel van",
+  "mapRelatedKey": "Gerelateerde pagina's",
+  "mapRelatedTo": "Gerelateerd aan: {names}",
+  "mapShowRelated": "Gerelateerde pagina's tonen",
+  "tableRelated": "Gerelateerde pagina's",
+  "zoom": "Zoomen",
+  "zoomFit": "Hele kaart passend maken",
+  "zoomIn": "Inzoomen",
+  "zoomOut": "Uitzoomen"
 }

@@ -11,6 +11,10 @@ import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { HaxUiAdminTokens } from "@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js";
 import { SITE_ADMIN_TITLEBAR_STYLES } from "@haxtheweb/haxcms-elements/lib/core/admin/site-admin-sections.js";
 import { HaxUiAdminIcons } from "@haxtheweb/d-d-d/lib/HaxUiAdminIcons.js";
+import {
+  DDDIndicatorStyles,
+  renderDDDIndicator,
+} from "@haxtheweb/d-d-d/lib/DDDIndicator.js";
 import "@haxtheweb/simple-toolbar/lib/simple-toolbar-button.js";
 import "@haxtheweb/simple-fields/lib/simple-context-menu.js";
 import { toJS } from "mobx";
@@ -66,6 +70,19 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
       saveTemplateNotConfigured: "Save Kit endpoint is not configured.",
       savedToTemplates: "{siteName} saved to Kits!",
       unableToSaveTemplate: "Unable to save site as a Kit.",
+      siteStatus: "Site status",
+      pageCheckFix: "{count} to fix",
+      pageCheckReview: "{count} to review",
+      pageCheckClear: "Page check clear",
+      unpublishedChanges: "{count} unpublished",
+      published: "Published",
+      pageCheckNotRun: "Page check not run",
+      runPageCheck: "Run page check",
+      archived: "Archived",
+      restore: "Restore",
+      siteRestored: "{siteName} restored",
+      siteRestoreFailed: "Unable to restore {siteName}",
+      siteDownloadFailed: "Unable to download {siteName}",
     };
     this.registerLocalization({
       context: this,
@@ -80,6 +97,10 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
     this.returnFocusTo = null;
     this.description = "";
     this.lastUpdatedTime = 0;
+    this.status = null;
+    this.archived = false;
+    this.archivedName = "";
+    this._imageFailed = false;
     this.moreOptionsId = `moreOptions-${appHaxSiteBarInstanceCount}`;
     appHaxSiteBarInstanceCount += 1;
   }
@@ -101,6 +122,18 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
       image: { type: String },
       lastUpdatedTime: { type: Number, attribute: "last-updated-time" },
       moreOptionsId: { type: String },
+      /**
+       * what needs attention on this site, from listSites
+       * metadata.site.status (haxtheweb/issues#3455):
+       * { pageCheck: { state, fix, check }, publish: { changes } }
+       */
+      status: { type: Object, attribute: false },
+      /** an archived site: shown to restore, not to open */
+      archived: { type: Boolean, reflect: true },
+      /** the archived site's folder name, for restore */
+      archivedName: { type: String, attribute: "archived-name" },
+      /** the screenshot did not load, so the placeholder shows */
+      _imageFailed: { type: Boolean, state: true },
     };
   }
 
@@ -527,19 +560,7 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
               response,
             );
           } else if (response && response.data && response.data.link) {
-            const link = response.data.link;
-            const name = response.data.name || "";
-            // Use an anchor element so this is treated as a real navigation
-            // and not blocked as a popup by the browser.
-            const a = globalThis.document.createElement("a");
-            a.href = link;
-            if (name) {
-              a.setAttribute("download", name);
-            }
-            a.style.display = "none";
-            globalThis.document.body.appendChild(a);
-            a.click();
-            globalThis.document.body.removeChild(a);
+            this.openDownloadLink(response.data.link, response.data.name);
           } else {
             console.error("downloadSite response missing data.link:", response);
           }
@@ -598,7 +619,45 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
     return [
       super.styles,
       ...HaxUiAdminTokens,
+      ...DDDIndicatorStyles,
       css`
+        /* site status: an icon with the DDD indicator in its corner and the
+           state in words (haxtheweb/issues#3437), small enough that the
+           badge sits on the icon's corner instead of covering it */
+        .status {
+          display: flex;
+          flex-direction: column;
+          gap: var(--hax-ui-gap);
+          margin: var(--hax-ui-gap) 0 0;
+          padding: 0;
+          list-style: none;
+          font-size: var(--app-hax-site-date-font-size);
+          color: var(--hax-ui-text);
+          --ddd-indicator-ring: var(--hax-ui-surface);
+          --ddd-indicator-size: 12px;
+          --ddd-indicator-dot-size: 10px;
+        }
+        .status li {
+          display: flex;
+          align-items: center;
+          gap: var(--hax-ui-gap);
+          line-height: var(--ddd-lh-120, 1.2);
+        }
+        .status .ddd-indicator-anchor {
+          align-items: center;
+          justify-content: center;
+          flex: none;
+          width: 24px;
+          height: 24px;
+        }
+        .status li.not-run {
+          color: var(--hax-ui-text-muted);
+        }
+        .status simple-icon {
+          --simple-icon-color: var(--hax-ui-text-muted);
+          --simple-icon-width: 18px;
+          --simple-icon-height: 18px;
+        }
         /* a dashboard record card in the HAX UI admin layer: token surface,
            1px line, 8px corners, 14px title over a 12px muted date */
         :host {
@@ -755,6 +814,23 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
           outline: none;
         }
 
+        /* no screenshot: the same 4:3 area, so the card keeps its shape */
+        .image-placeholder {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 100%;
+          height: 100%;
+          color: var(--hax-ui-text-muted);
+          background-color: var(--hax-ui-sunken);
+        }
+
+        .image-placeholder simple-icon {
+          --simple-icon-color: var(--hax-ui-text-muted);
+          --simple-icon-width: var(--ddd-icon-md, 48px);
+          --simple-icon-height: var(--ddd-icon-md, 48px);
+        }
+
         @media (max-width: 640px) {
           :host {
             --app-hax-site-card-width: clamp(120px, 30vw, 148px);
@@ -770,14 +846,53 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
     ];
   }
 
+  /**
+   * The card's picture: the theme screenshot, or, when there is none or it
+   * fails to load, a placeholder of the same size so every card in the row
+   * lines up and still reads as a site.
+   */
+  _renderPreview() {
+    if (this.image && !this._imageFailed) {
+      return html`<img
+        src="${this.image}"
+        alt="${this.t.siteThemeScreenshot.replace(
+          "{title}",
+          () => this.title || this.t.site,
+        )}"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        @error="${this._imageError}"
+      />`;
+    }
+    return html`<span class="image-placeholder" aria-hidden="true"
+      ><simple-icon icon="av:web-asset"></simple-icon
+    ></span>`;
+  }
+
+  _imageError() {
+    this._imageFailed = true;
+  }
+
+  willUpdate(changedProperties) {
+    if (super.willUpdate) {
+      super.willUpdate(changedProperties);
+    }
+    // a new screenshot gets its own chance to load
+    if (changedProperties.has("image")) {
+      this._imageFailed = false;
+    }
+  }
+
   // HTML - specific to Lit
   render() {
     return html`
       <div id="mainCard">
         <div class="cardImage">
           ${
-            this.image
-              ? html`
+            this.archived
+              ? html`<span class="imageLink">${this._renderPreview()}</span>`
+              : html`
                   <a
                     class="imageLink"
                     href="${this.siteUrl}"
@@ -785,20 +900,9 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
                       "{title}",
                       () => this.title || this.t.site,
                     )}"
+                    >${this._renderPreview()}</a
                   >
-                    <img
-                      src="${this.image}"
-                      alt="${this.t.siteThemeScreenshot.replace(
-                        "{title}",
-                        () => this.title || this.t.site,
-                      )}"
-                      loading="lazy"
-                      decoding="async"
-                      fetchpriority="low"
-                    />
-                  </a>
                 `
-              : ""
           }
         </div>
         <div class="cardContent">
@@ -829,61 +933,274 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
                 title="${this.t.options}"
               ></simple-icon-button-lite>
               <simple-context-menu title="${this.t.options}">
-                <simple-toolbar-button
-                  icon="content-copy"
-                  icon-position="left"
-                  align-horizontal="left"
-                  show-text-label
-                  label="${this.t.copy}"
-                  @click=${this.copySite}
-                ></simple-toolbar-button>
-                <simple-toolbar-button
-                  icon="file-download"
-                  icon-position="left"
-                  align-horizontal="left"
-                  show-text-label
-                  label="${this.t.download}"
-                  @click=${this.downloadSite}
-                ></simple-toolbar-button>
-                <simple-toolbar-button
-                  icon="icons:add-circle"
-                  icon-position="left"
-                  align-horizontal="left"
-                  show-text-label
-                  label="${this.t.createTemplate}"
-                  @click=${this.createTemplate}
-                ></simple-toolbar-button>
-                <simple-toolbar-button
-                  icon="archive"
-                  icon-position="left"
-                  align-horizontal="left"
-                  show-text-label
-                  label="${this.t.archive}"
-                  @click=${this.archiveSite}
-                ></simple-toolbar-button>
                 ${
-                  store &&
-                  store.AppHaxAPI &&
-                  typeof store.AppHaxAPI.supportsCall === "function" &&
-                  store.AppHaxAPI.supportsCall("haxiamAddUserAccess")
-                    ? html`
-                        <simple-toolbar-button
-                          icon="account-circle"
+                  this.archived
+                    ? html`<simple-toolbar-button
+                          icon="icons:unarchive"
                           icon-position="left"
                           align-horizontal="left"
                           show-text-label
-                          label="${this.t.userAccess}"
-                          @click=${this.openUserAccess}
+                          label="${this.t.restore}"
+                          @click=${this.restoreSite}
                         ></simple-toolbar-button>
+                        <simple-toolbar-button
+                          icon="file-download"
+                          icon-position="left"
+                          align-horizontal="left"
+                          show-text-label
+                          label="${this.t.download}"
+                          @click=${this.downloadArchivedSite}
+                        ></simple-toolbar-button>`
+                    : html`
+                        <simple-toolbar-button
+                          icon="content-copy"
+                          icon-position="left"
+                          align-horizontal="left"
+                          show-text-label
+                          label="${this.t.copy}"
+                          @click=${this.copySite}
+                        ></simple-toolbar-button>
+                        <simple-toolbar-button
+                          icon="file-download"
+                          icon-position="left"
+                          align-horizontal="left"
+                          show-text-label
+                          label="${this.t.download}"
+                          @click=${this.downloadSite}
+                        ></simple-toolbar-button>
+                        <simple-toolbar-button
+                          icon="icons:add-circle"
+                          icon-position="left"
+                          align-horizontal="left"
+                          show-text-label
+                          label="${this.t.createTemplate}"
+                          @click=${this.createTemplate}
+                        ></simple-toolbar-button>
+                        <simple-toolbar-button
+                          icon="hax:admin-page"
+                          icon-position="left"
+                          align-horizontal="left"
+                          show-text-label
+                          label="${this.t.runPageCheck}"
+                          @click=${this.runPageCheck}
+                        ></simple-toolbar-button>
+                        <simple-toolbar-button
+                          icon="archive"
+                          icon-position="left"
+                          align-horizontal="left"
+                          show-text-label
+                          label="${this.t.archive}"
+                          @click=${this.archiveSite}
+                        ></simple-toolbar-button>
+                        ${
+                          store &&
+                          store.AppHaxAPI &&
+                          typeof store.AppHaxAPI.supportsCall === "function" &&
+                          store.AppHaxAPI.supportsCall("haxiamAddUserAccess")
+                            ? html`
+                                <simple-toolbar-button
+                                  icon="account-circle"
+                                  icon-position="left"
+                                  align-horizontal="left"
+                                  show-text-label
+                                  label="${this.t.userAccess}"
+                                  @click=${this.openUserAccess}
+                                ></simple-toolbar-button>
+                              `
+                            : ""
+                        }
                       `
-                    : ""
                 }
               </simple-context-menu>
             </div>
           </div>
+          ${this.renderStatus()}
         </div>
       </div>
     `;
+  }
+
+  /**
+   * archived, page check (or that it has not run) and, once a backend
+   * reports it, publish state; always one line at least, so every card in
+   * the carousel is the same height
+   */
+  renderStatus() {
+    const s = this.status;
+    const check = s && s.pageCheck ? s.pageCheck : null;
+    const publish = s && s.publish ? s.publish : null;
+    const count = (n) => String(Number(n) || 0);
+    let checkWords = this.t.pageCheckNotRun;
+    let checkState = "";
+    if (check) {
+      checkState = ["fix", "check"].includes(check.state)
+        ? check.state
+        : "clear";
+      checkWords =
+        checkState === "fix"
+          ? this.t.pageCheckFix.replace("{count}", () => count(check.fix))
+          : checkState === "check"
+            ? this.t.pageCheckReview.replace("{count}", () =>
+                count(check.check),
+              )
+            : this.t.pageCheckClear;
+    }
+    const changes = publish ? Number(publish.changes) || 0 : 0;
+    return html`<ul class="status" aria-label="${this.t.siteStatus}">
+      ${
+        this.archived
+          ? html`<li>
+              <span class="ddd-indicator-anchor"
+                ><simple-icon
+                  icon="icons:archive"
+                  aria-hidden="true"
+                ></simple-icon
+                >${renderDDDIndicator({ state: "off" })}</span
+              >${this.t.archived}
+            </li>`
+          : ""
+      }
+      <li class="${checkState ? "" : "not-run"}">
+        <span class="ddd-indicator-anchor"
+          ><simple-icon icon="hax:admin-page" aria-hidden="true"></simple-icon
+          >${checkState ? renderDDDIndicator({ state: checkState }) : ""}</span
+        >${checkWords}
+      </li>
+      ${
+        publish && !this.archived
+          ? html`<li>
+              <span class="ddd-indicator-anchor"
+                ><simple-icon
+                  icon="${changes > 0 ? "icons:cloud-upload" : "icons:cloud-done"}"
+                  aria-hidden="true"
+                ></simple-icon
+                >${
+                  changes > 0
+                    ? renderDDDIndicator({
+                        state: "count",
+                        tone: "info",
+                        count: changes,
+                      })
+                    : renderDDDIndicator({ state: "clear" })
+                }</span
+              >${
+                changes > 0
+                  ? this.t.unpublishedChanges.replace("{count}", () =>
+                      count(changes),
+                    )
+                  : this.t.published
+              }
+            </li>`
+          : ""
+      }
+    </ul>`;
+  }
+
+  /**
+   * Open this site's Reports, which runs page check over every page and
+   * stores the result for this card (haxtheweb/issues#3455)
+   */
+  runPageCheck() {
+    if (!this.siteUrl) {
+      return;
+    }
+    const url = new URL(this.siteUrl, globalThis.location.href);
+    url.searchParams.set("admin", "reports-accessibility");
+    globalThis.location.href = url.href;
+  }
+
+  /**
+   * Follow a download link with an anchor so it is treated as a real
+   * navigation and not blocked as a popup by the browser.
+   */
+  openDownloadLink(link, name) {
+    const a = globalThis.document.createElement("a");
+    a.href = link;
+    if (name) {
+      a.setAttribute("download", name);
+    }
+    a.style.display = "none";
+    globalThis.document.body.appendChild(a);
+    a.click();
+    globalThis.document.body.removeChild(a);
+  }
+
+  /** download an archived site as a zip; it stays archived */
+  async downloadArchivedSite() {
+    const name = this.title || this.archivedName;
+    const api = store.AppHaxAPI;
+    if (!this.archivedName || !api || typeof api.makeCall !== "function") {
+      return;
+    }
+    let response = null;
+    try {
+      response = await api.makeCall("downloadArchivedSite", {
+        archivedName: this.archivedName,
+      });
+    } catch (e) {
+      response = { status: 500, data: { message: String(e) } };
+    }
+    const failed =
+      !response ||
+      (typeof response.status === "number" && response.status >= 400) ||
+      !response.data ||
+      !response.data.link;
+    if (failed) {
+      store.toast(
+        haxcmsApiMessage(
+          response,
+          this.t.siteDownloadFailed.replace("{siteName}", () => name),
+        ),
+        4000,
+        { hat: "random" },
+      );
+      return;
+    }
+    this.openDownloadLink(response.data.link, response.data.name);
+  }
+
+  /** move an archived site back among the live ones */
+  async restoreSite() {
+    const name = this.title || this.archivedName;
+    const api = store.AppHaxAPI;
+    if (!this.archivedName || !api || typeof api.makeCall !== "function") {
+      return;
+    }
+    let response = null;
+    try {
+      response = await api.makeCall("restoreArchivedSite", {
+        archivedName: this.archivedName,
+      });
+    } catch (e) {
+      response = { status: 500, data: { message: String(e) } };
+    }
+    const failed =
+      !response ||
+      (typeof response.status === "number" && response.status >= 400);
+    if (failed) {
+      store.toast(
+        haxcmsApiMessage(
+          response,
+          this.t.siteRestoreFailed.replace("{siteName}", () => name),
+        ),
+        4000,
+        { hat: "random" },
+      );
+      return;
+    }
+    store.toast(
+      this.t.siteRestored.replace("{siteName}", () => name),
+      3000,
+      { hat: "random" },
+    );
+    store.refreshSiteListing();
+    this.dispatchEvent(
+      new CustomEvent("app-hax-site-restored", {
+        bubbles: true,
+        composed: true,
+        detail: { archivedName: this.archivedName },
+      }),
+    );
   }
 
   // HAX specific callback

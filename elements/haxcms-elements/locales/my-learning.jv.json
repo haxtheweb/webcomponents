@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} kaca",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% rampung",
-  "outlineComplete": "Rampung"
+  "outlineComplete": "Rampung",
+  "mapNothingTracked": "Ora ana sing dilacak ing kaca iki, dadi ditampilaké minangka wis dibukak, dudu rampung.",
+  "mapOutlineKey": "Bagéan saka",
+  "mapRelatedKey": "Kaca sing gegandhèngan",
+  "mapRelatedTo": "Gegandhèngan karo: {names}",
+  "mapShowRelated": "Tuduhaké kaca sing gegandhèngan",
+  "tableRelated": "Kaca sing gegandhèngan",
+  "zoom": "Skala",
+  "zoomFit": "Pas karo peta sakabèhé",
+  "zoomIn": "Gedhèkaké",
+  "zoomOut": "Cilikaké"
 }

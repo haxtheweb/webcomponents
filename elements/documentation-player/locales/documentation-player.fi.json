@@ -42,5 +42,6 @@
   "loadFailed": "Lataus epäonnistui",
   "reviewed": "Esittelykierros tarkistettu",
   "awaitingReview": "Esittelykierros odottaa tarkistusta",
-  "stale": "Esittelykierros voi olla vanhentunut"
+  "stale": "Esittelykierros voi olla vanhentunut",
+  "topics": "Aiheet"
 }

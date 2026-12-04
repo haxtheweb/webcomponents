@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Pieprasīt pastāvīgi atjauninātus pārlūkus pirms vietnes ielādes.",
   "unableToLoadSiteDetails": "Nevar ielādēt vietnes detaļas.",
   "noSiteDetails": "Nav pieejamu vietnes detaļu.",
-  "save": "Saglabāt"
+  "save": "Saglabāt",
+  "changed": "mainīts",
+  "off": "Izslēgts",
+  "on": "Ieslēgts",
+  "titleRequired": "Ievadiet vietnes nosaukumu."
 }

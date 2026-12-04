@@ -148,15 +148,5 @@
   "hair6": "නිල්-කොළ",
   "hair7": "ඉන්ඩිගෝ",
   "hair8": "දුඹුරු",
-  "hair9": "රන්වන්",
-  "look": "පෙනුම",
-  "style": "ශෛලිය",
-  "gear": "උපකරණ",
-  "extras": "අමතර",
-  "body": "ශරීරය",
-  "faceItem": "කණ්ණාඩි",
-  "accessory": "ගෙල ආභරණ",
-  "previous": "කලින් {name}",
-  "next": "ඊළඟ {name}",
-  "variant": "{total} න් {current}"
+  "hair9": "රන්වන්"
 }

@@ -13,6 +13,14 @@ test("changed elements scan their whole folder, once", () => {
   );
 });
 
+test("any changed element also scans utils, where its sanitizers live", () => {
+  assert.deepEqual(scanTargets(["elements/hax-body/lib/hax-store.js"]), [
+    "elements/hax-body",
+    "elements/utils",
+  ]);
+  assert.deepEqual(scanTargets(["scripts/precheck.mjs"]), ["scripts"]);
+});
+
 test("files outside elements/ scan their own folder", () => {
   assert.deepEqual(
     scanTargets(["scripts/test-setup/fuzz-env.mjs", "scripts/precheck.mjs"]),

@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Vaatii huomiotasi",
+  "needsAttentionLabel": "Vaatii huomiotasi: {summary}",
+  "pageCheck": "Sivutarkistus",
+  "notPublished": "Ei vielä julkaistu",
+  "sitesToFix": "{count} sivustoa korjattavana",
+  "siteToFix": "1 sivusto korjattavana",
+  "sitesToReview": "{count} tarkistettavana",
+  "sitesUnpublished": "{count} julkaisemattomia muutoksia sisältävää",
+  "allClear": "Kaikki sivustosi ovat kunnossa",
+  "nothingYet": "Mikään ei vaadi huomiotasi",
+  "pageCheckFix": "Sivutarkistus: {count} korjattavana",
+  "pageCheckReview": "Sivutarkistus: {count} tarkistettavana",
+  "unpublishedChange": "1 julkaisematon muutos",
+  "unpublishedChanges": "{count} julkaisematonta muutosta"
+}

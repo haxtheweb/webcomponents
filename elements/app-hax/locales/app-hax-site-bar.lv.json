@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Nevar lejupielādēt vietnes skeletu.",
   "saveTemplateNotConfigured": "Veidnes saglabāšanas galapunkts nav konfigurēts.",
   "savedToTemplates": "{siteName} saglabāta veidnēs!",
-  "unableToSaveTemplate": "Nevar saglabāt vietni kā veidni."
+  "unableToSaveTemplate": "Nevar saglabāt vietni kā veidni.",
+  "siteStatus": "Vietnes statuss",
+  "pageCheckFix": "Labojami: {count}",
+  "pageCheckReview": "Pārskatāmi: {count}",
+  "pageCheckClear": "Lapas pārbaude bez piezīmēm",
+  "unpublishedChanges": "Nepublicēti: {count}",
+  "published": "Publicēts",
+  "pageCheckNotRun": "Lapas pārbaude nav veikta",
+  "runPageCheck": "Veikt lapas pārbaudi",
+  "archived": "Arhivēts",
+  "restore": "Atjaunot",
+  "siteRestored": "{siteName} atjaunota",
+  "siteRestoreFailed": "Neizdevās atjaunot {siteName}",
+  "siteDownloadFailed": "Neizdevās lejupielādēt {siteName}"
 }

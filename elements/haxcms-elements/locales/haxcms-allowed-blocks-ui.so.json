@@ -14,5 +14,13 @@
   "selectAllButton": "Dooro Dhammaan",
   "deselectAllButton": "Ka Saar Doorashada Dhammaan",
   "selectedOfAvailable": "{selected} la doortay / {total} la heli karo",
-  "savingBlocksFailed": "Kaydinta qaybaha way fashilantay: {error}"
+  "savingBlocksFailed": "Kaydinta qaybaha way fashilantay: {error}",
+  "blockOff": "{title} waa dansan yahay",
+  "blockOn": "{title} waa shidan yahay",
+  "blocksChanged": "{count} xabbadood",
+  "changed": "la beddelay",
+  "closePreview": "Xir horudhaca",
+  "groupActions": "Xabbadaha {category}",
+  "groupCount": "{selected} ka mid ah {total} waa shidan yihiin",
+  "previewOf": "Horudhac {title}"
 }

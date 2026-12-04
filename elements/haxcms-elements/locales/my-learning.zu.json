@@ -136,5 +136,15 @@
   "outlinePagesCount": "amakhasi angu-{count}",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% kuqediwe",
-  "outlineComplete": "Kuqediwe"
+  "outlineComplete": "Kuqediwe",
+  "mapNothingTracked": "Akukho okulandelelwayo kuleli khasi, ngakho libonakala livakashelwe, hhayi liqediwe.",
+  "mapOutlineKey": "Ingxenye ye-",
+  "mapRelatedKey": "Amakhasi ahlobene",
+  "mapRelatedTo": "Kuhlobene no: {names}",
+  "mapShowRelated": "Bonisa amakhasi ahlobene",
+  "tableRelated": "Amakhasi ahlobene",
+  "zoom": "Sondeza",
+  "zoomFit": "Lingana nemephu yonke",
+  "zoomIn": "Sondeza",
+  "zoomOut": "Hlehlisa"
 }

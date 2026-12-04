@@ -302,9 +302,6 @@ class UnityWebgl extends I18NMixin(HTMLElement) {
     if (super.connectedCallback) {
       super.connectedCallback();
     }
-    if (globalThis.ShadyCSS) {
-      globalThis.ShadyCSS.styleElement(this);
-    }
     // set initial values based on attributes in dom node; a missing one
     // stays missing (writing it back would store the string "null")
     ATTRS.forEach((a) => {
@@ -342,9 +339,6 @@ class UnityWebgl extends I18NMixin(HTMLElement) {
     // eslint-disable-next-line haxtheweb-html/unsanitized-html-sink -- this element's own template; author attributes pass _escape / _cssValue in the html getter
     this.template.innerHTML = this.html;
 
-    if (globalThis.ShadyCSS) {
-      globalThis.ShadyCSS.prepareTemplate(this.template, this.constructor.tag);
-    }
     this.shadowRoot.appendChild(this.template.content.cloneNode(true));
     const fullscreenButton = this.shadowRoot.querySelector(".ddd-block-action");
     if (fullscreenButton) {

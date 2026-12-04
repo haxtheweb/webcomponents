@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Hazvigoneke kudhaunirodha mapfupa esaiti.",
   "saveTemplateNotConfigured": "Endpoint yekuchengetedza tembureti haina kurongwa.",
   "savedToTemplates": "{siteName} yachengetedzwa mumatembureti!",
-  "unableToSaveTemplate": "Hazvigoneke kuchengetedza saiti setembureti."
+  "unableToSaveTemplate": "Hazvigoneke kuchengetedza saiti setembureti.",
+  "siteStatus": "Mamiriro esaiti",
+  "pageCheckFix": "{count} zvekugadzirisa",
+  "pageCheckReview": "{count} zvekuongorora",
+  "pageCheckClear": "Kuongorora peji kwakanaka",
+  "unpublishedChanges": "{count} zvisati zvaburitswa",
+  "published": "Zvakaburitswa",
+  "pageCheckNotRun": "Kuongorora peji hakusati kwaitwa",
+  "runPageCheck": "Ita kuongorora peji",
+  "archived": "Zvakachengetwa munhoroondo",
+  "restore": "Dzorera",
+  "siteRestored": "{siteName} yadzorerwa",
+  "siteRestoreFailed": "Hazvina kukwanisika kudzorera {siteName}",
+  "siteDownloadFailed": "Hazvina kukwanisika kudhaunirodha {siteName}"
 }

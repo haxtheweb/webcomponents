@@ -43,5 +43,7 @@
   "appearanceNote": "Ronga dingindira, paleti, brand, nenzvimbo dzemarongerwo esaiti yako.",
   "noAppearanceSettings": "Hapana marongerwo echitarisiko aripo.",
   "themePreview": "Ongororo yeDingindira",
-  "save": "Chengeta"
+  "save": "Chengeta",
+  "accentNone": "Hapana",
+  "changed": "zvachinjwa"
 }

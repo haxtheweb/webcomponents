@@ -136,5 +136,15 @@
   "outlinePagesCount": "පිටු {count}",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% සම්පූර්ණයි",
-  "outlineComplete": "සම්පූර්ණයි"
+  "outlineComplete": "සම්පූර්ණයි",
+  "mapNothingTracked": "මෙම පිටුවේ කිසිවක් ලුහුබඳින්නේ නැත, එබැවින් එය අවසන් ලෙස නොව, පිවිසි ලෙස පෙන්වයි.",
+  "mapOutlineKey": "අයත් වන්නේ",
+  "mapRelatedKey": "අදාළ පිටු",
+  "mapRelatedTo": "අදාළ: {names}",
+  "mapShowRelated": "අදාළ පිටු පෙන්වන්න",
+  "tableRelated": "අදාළ පිටු",
+  "zoom": "විශාලනය",
+  "zoomFit": "සම්පූර්ණ සිතියම ගළපන්න",
+  "zoomIn": "විශාලනය කරන්න",
+  "zoomOut": "කුඩා කරන්න"
 }

@@ -7,5 +7,6 @@
   "nextSites": "Киләсе сайтлар",
   "viewNextSites": "Каруселдә киләсе сайтларны карау",
   "noResults": "Нәтиҗәләр юк",
-  "noResultsCreateNewSite": "Нәтиҗәләр юк, яңа сайт булдырыгыз!"
+  "noResultsCreateNewSite": "Нәтиҗәләр юк, яңа сайт булдырыгыз!",
+  "noArchivedSites": "Архивланган сайтлар юк"
 }

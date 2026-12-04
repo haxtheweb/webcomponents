@@ -1137,11 +1137,6 @@ class SuperDaemon extends I18NMixin(SimpleColors) {
         wd.removeEventListener("keydown", wd.onKeyDown, true);
       }
     }
-    if (globalThis.ShadyCSS && !globalThis.ShadyCSS.nativeShadow) {
-      this.shadowRoot
-        .querySelector("web-dialog")
-        .shadowRoot.querySelector("#backdrop").style.position = "relative";
-    }
     this._restoreFocus();
   }
   /**
@@ -1458,23 +1453,6 @@ class SuperDaemon extends I18NMixin(SimpleColors) {
           capture: true,
           passive: true,
         });
-      }
-      if (globalThis.ShadyCSS && !globalThis.ShadyCSS.nativeShadow) {
-        this.shadowRoot
-          .querySelector("web-dialog")
-          .shadowRoot.querySelector("#backdrop").style.position = "fixed";
-        this.shadowRoot
-          .querySelector("web-dialog")
-          .shadowRoot.querySelector("#backdrop").style.top = 0;
-        this.shadowRoot
-          .querySelector("web-dialog")
-          .shadowRoot.querySelector("#backdrop").style.bottom = 0;
-        this.shadowRoot
-          .querySelector("web-dialog")
-          .shadowRoot.querySelector("#backdrop").style.left = 0;
-        this.shadowRoot
-          .querySelector("web-dialog")
-          .shadowRoot.querySelector("#backdrop").style.right = 0;
       }
     }
     this.windowControllers2.abort();
@@ -1956,6 +1934,13 @@ class SuperDaemon extends I18NMixin(SimpleColors) {
   updated(changedProperties) {
     if (super.updated) {
       super.updated(changedProperties);
+    }
+    // opening and closing, quietly (not the first render)
+    if (
+      changedProperties.has("opened") &&
+      changedProperties.get("opened") !== undefined
+    ) {
+      this.playSound(this.opened ? "open" : "close");
     }
     // wand hasa to forcibly be near the target
     if (

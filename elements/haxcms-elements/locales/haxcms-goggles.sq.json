@@ -7,7 +7,7 @@
   "lensFlagSay": "Thjerrëza e flamurit. Zgjidh pjesën që dëshiron të raportosh ose të dëshirosh.",
   "lensesOffSay": "Thjerrëzat u fikën. Sistemi punon si zakonisht; kornizat tregojnë se syzet janë ende vënë.",
   "followingSay": "Po ndjek {name}: gjithçka që kanë bërë është e konturuar. Kliko çdo pjesë për të parë kush tjetër e ka bërë.",
-  "putOnSay": "Po sheh atë që sheh Future Traveler. Drejto te çdo gjë për të parë si është bërë.",
+  "putOnSay": "Po shihni atë që sheh Future Traveler. {lens}",
   "takeOffSay": "Syzet u hoqën.",
   "holdingSay": "Po qëndron mbi {tag}. Shtyp Escape për ta lëshuar.",
   "seeItAlone": "Shikoje veçmas",

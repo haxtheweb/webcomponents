@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Sivuston runkoa ei voitu ladata.",
   "saveTemplateNotConfigured": "Mallin tallennuksen päätepistettä ei ole määritetty.",
   "savedToTemplates": "{siteName} tallennettu malleihin!",
-  "unableToSaveTemplate": "Sivustoa ei voitu tallentaa mallina."
+  "unableToSaveTemplate": "Sivustoa ei voitu tallentaa mallina.",
+  "siteStatus": "Sivuston tila",
+  "pageCheckFix": "{count} korjattavana",
+  "pageCheckReview": "{count} tarkistettavana",
+  "pageCheckClear": "Sivutarkistus kunnossa",
+  "unpublishedChanges": "{count} julkaisematonta",
+  "published": "Julkaistu",
+  "pageCheckNotRun": "Sivutarkistusta ei ole ajettu",
+  "runPageCheck": "Aja sivutarkistus",
+  "archived": "Arkistoitu",
+  "restore": "Palauta",
+  "siteRestored": "{siteName} palautettu",
+  "siteRestoreFailed": "Sivuston {siteName} palauttaminen epäonnistui",
+  "siteDownloadFailed": "Sivuston {siteName} lataaminen epäonnistui"
 }

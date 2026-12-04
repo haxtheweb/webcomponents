@@ -44,8 +44,6 @@ class BootstrapBreadcrumb extends I18NMixin(LitElement) {
         }
 
         .breadcrumb {
-          -moz-box-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 10%);
-          -webkit-box-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 10%);
           box-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 10%);
           list-style-type: none;
           display: flex;
@@ -70,8 +68,7 @@ class BootstrapBreadcrumb extends I18NMixin(LitElement) {
             var(--bootstrap-theme-breadcrumb-active-color-dark, #adb5bd)
           );
         }
-        :host([color-theme="1"]) .breadcrumb-item.active,
-        :host([color-theme="2"]) .breadcrumb-item.active {
+        :host([dark-mode]) .breadcrumb-item.active {
           color: var(--bootstrap-theme-breadcrumb-active-color-dark, #adb5bd);
         }
 
@@ -84,15 +81,15 @@ class BootstrapBreadcrumb extends I18NMixin(LitElement) {
         }
 
         /* dark mode */
-        :host([color-theme="1"]) {
+        :host([dark-mode]) {
           --simple-icon-color: #b8b8b8;
         }
 
-        :host([color-theme="1"]) simple-icon-lite:hover {
+        :host([dark-mode]) simple-icon-lite:hover {
           --simple-icon-color: #fff;
         }
 
-        :host([color-theme="1"]) .breadcrumb {
+        :host([dark-mode]) .breadcrumb {
           background-color: var(
             --bootstrap-dark-theme-secondary-background-color
           );
@@ -104,53 +101,18 @@ class BootstrapBreadcrumb extends I18NMixin(LitElement) {
             rgb(var(--bootstrap-theme-light-secondary-background-color), 0.7);
         }
 
-        :host([color-theme="1"]) .container {
+        :host([dark-mode]) .container {
           background-color: var(
             --bootstrap-dark-theme-secondary-background-color
           );
         }
 
-        :host([color-theme="1"]) a {
+        :host([dark-mode]) a {
           color: #b8b8b8;
         }
 
-        :host([color-theme="1"]) a:hover {
+        :host([dark-mode]) a:hover {
           color: #fff;
-        }
-
-        /* palenight theme */
-        :host([color-theme="2"]) {
-          --simple-icon-color: var(--bootstrap-theme-palenight-color);
-        }
-
-        :host([color-theme="2"]) simple-icon-lite:hover {
-          --simple-icon-color: var(--bootstrap-theme-palenight-color);
-        }
-
-        :host([color-theme="2"]) .breadcrumb {
-          background-color: var(
-            --bootstrap-theme-palenight-secondary-background-color
-          );
-          -moz-box-shadow: inset 0 2px 4px 0
-            rgb(var(--bootstrap-theme-light-secondary-background-color), 0.7);
-          -webkit-box-shadow: inset 0 2px 4px 0
-            rgb(var(--bootstrap-theme-light-secondary-background-color), 0.7);
-          box-shadow: inset 0 2px 4px 0
-            rgb(var(--bootstrap-theme-light-secondary-background-color), 0.7);
-        }
-
-        :host([color-theme="2"]) .container {
-          background-color: var(
-            --bootstrap-theme-palenight-secondary-background-color
-          );
-        }
-
-        :host([color-theme="2"]) a {
-          color: var(--bootstrap-theme-palenight-color);
-        }
-
-        :host([color-theme="2"]) a:hover {
-          color: var(--bootstrap-theme-palenight-color);
         }
 
         .visually-hidden {
@@ -180,10 +142,11 @@ class BootstrapBreadcrumb extends I18NMixin(LitElement) {
       homeItem: {
         type: Object,
       },
-      colorTheme: {
-        type: String,
+      // the site is in dark mode (bootstrap-theme sets it)
+      darkMode: {
+        type: Boolean,
         reflect: true,
-        attribute: "color-theme",
+        attribute: "dark-mode",
       },
     };
   }

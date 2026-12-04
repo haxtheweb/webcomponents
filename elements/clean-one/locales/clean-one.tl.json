@@ -1,4 +1,8 @@
 {
   "searchSiteContent": "Maghanap sa nilalaman ng site",
-  "typeToSearch": "I-type para maghanap"
+  "typeToSearch": "I-type para maghanap",
+  "skipToContent": "Lumaktaw sa nilalaman",
+  "siteMenu": "Menu ng site",
+  "pageNavigation": "Nabigasyon ng pahina",
+  "backToTop": "Bumalik sa itaas"
 }

@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Pred nalaganjem spletnega mesta zahtevaj sodobne (evergreen) brskalnike.",
   "unableToLoadSiteDetails": "Podrobnosti spletnega mesta ni mogoče naložiti.",
   "noSiteDetails": "Ni razpoložljivih podrobnosti spletnega mesta.",
-  "save": "Shrani"
+  "save": "Shrani",
+  "changed": "spremenjeno",
+  "off": "Izklopljeno",
+  "on": "Vklopljeno",
+  "titleRequired": "Vnesite naslov spletišča."
 }

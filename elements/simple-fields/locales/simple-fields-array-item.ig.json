@@ -2,7 +2,8 @@
   "reorderThisItem": "Hazigharịa ihe a",
   "up": "Elu",
   "down": "Ala",
-  "toggleExpand": "Gbanwee ịgbasa",
+  "showItemFields": "Gosi ubi niile maka ihe a",
+  "hideItemFields": "Zoo ubi maka ihe a",
   "copyThisItem": "Detuo ihe a",
   "remove": "Wepụ"
 }

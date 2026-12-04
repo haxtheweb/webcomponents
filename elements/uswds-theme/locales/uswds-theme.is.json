@@ -7,5 +7,8 @@
   "toggleDarkMode": "Kveikja/slökkva á dökkri stillingu",
   "pageNavigation": "Leiðsögn síðu",
   "menu": "Valmynd",
-  "close": "Loka"
+  "close": "Loka",
+  "footerNavigation": "Leiðsögn í síðufæti",
+  "primaryNavigation": "Aðalleiðsögn",
+  "returnToTop": "Aftur efst"
 }

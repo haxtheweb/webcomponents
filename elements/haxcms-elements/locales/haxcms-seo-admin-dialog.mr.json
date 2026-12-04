@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "SEO सेटिंग्ज लोड करता आल्या नाहीत.",
   "noSeoSettings": "कोणत्याही SEO सेटिंग्ज उपलब्ध नाहीत.",
   "normalizeSlugs": "स्लग सामान्यीकृत करा",
-  "save": "जतन करा"
+  "save": "जतन करा",
+  "changed": "बदलले",
+  "hasChanges": "बदल आहेत",
+  "off": "बंद",
+  "on": "चालू",
+  "seo": "SEO"
 }

@@ -148,15 +148,5 @@
   "hair6": "મોરપીંછ",
   "hair7": "ગળી",
   "hair8": "બદામી",
-  "hair9": "સોનેરી",
-  "look": "દેખાવ",
-  "style": "શૈલી",
-  "gear": "સાધનો",
-  "extras": "વધારાનું",
-  "body": "શરીર",
-  "faceItem": "ચશ્માં",
-  "accessory": "ગળાનો શણગાર",
-  "previous": "પહેલાનું {name}",
-  "next": "આગલું {name}",
-  "variant": "{total} માંથી {current}"
+  "hair9": "સોનેરી"
 }

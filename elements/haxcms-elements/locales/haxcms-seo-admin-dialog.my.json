@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "SEO ဆက်တင်များ ဖွင့်၍ မရပါ။",
   "noSeoSettings": "SEO ဆက်တင်များ မရှိပါ။",
   "normalizeSlugs": "Slug များကို ပုံမှန်ပြုရန်",
-  "save": "သိမ်းရန်"
+  "save": "သိမ်းရန်",
+  "changed": "ပြောင်းလဲထားသည်",
+  "hasChanges": "ပြောင်းလဲမှုများ ရှိသည်",
+  "off": "ပိတ်",
+  "on": "ဖွင့်",
+  "seo": "SEO"
 }

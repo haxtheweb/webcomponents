@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Cifre cheie",
+  "flow": "Flux",
+  "flowNote": "din cele cinci părți, în {n} lecții",
+  "cadences": "Lecții care se închid",
+  "cadencesNote": "se încheie cu o cadență autentică",
+  "rests": "Pauze",
+  "restsNote": "pagini goale, redate ca tăcere",
+  "blankPages": "Pagini de lecție goale",
+  "blankNote": "fără conținut și nimic sub ele",
+  "lessonLevel": "Lecțiile sunt la nivelul de cuprins",
+  "lessonLevelAuto": "Automat (nivelul {n})",
+  "lessonLevelN": "Nivelul {n}"
+}

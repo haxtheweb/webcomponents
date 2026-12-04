@@ -1217,9 +1217,17 @@ export const DDDGlobalStyles = css`
     font-weight: var(--ddd-font-weight-regular);
     letter-spacing: normal;
   }
+  /* a site's own light / dark choice wins over the system's, all the way
+     out to the window (the system can be dark while the site is light) */
+  :root:has(> body.dark-mode),
   body.dark-mode .haxcms-theme-element,
   body.dark-mode {
     color-scheme: only dark;
+  }
+  :root:has(> body.light-mode),
+  body.light-mode .haxcms-theme-element,
+  body.light-mode {
+    color-scheme: only light;
   }
   /* a footnote whose element has not loaded (or never will) still reads as
      a note where it was written, instead of running into the sentence */
@@ -2477,11 +2485,13 @@ const DDDResetEnd = css`
 
   [data-instructional-action]::before {
     content: "";
-    display: inline-flex;
+    /* an empty box has no text baseline, and engines invent different ones
+       for an empty inline-flex box (Firefox put the heading text below the
+       icon); inline-block plus an explicit offset centers the icon on the
+       text the same way everywhere */
+    display: inline-block;
+    vertical-align: calc(var(--ddd-icon-sm) / -2);
     position: relative;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
     padding: 12px 0 0;
     margin: 8px 4px 0 0;
     z-index: 2;

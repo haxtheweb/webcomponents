@@ -32,5 +32,8 @@
   "answered": "Deebifameera",
   "done": "Xumurameera",
   "percentComplete": "{percent}% xumurameera",
-  "complete": "Xumurameera"
+  "complete": "Xumurameera",
+  "editorTools": "Meeshaalee gulaalaa",
+  "showTracked": "Waan hordofamu agarsiisi",
+  "showTrackedDetail": "Kutaa fuula irra jiru hunda mallatteessa: waan adeemsaaf lakkaa'amu, waan daataa ergu fi waan eenyullee hin labsine. Namoota marsariitii kana gulaaluu danda'an qofatu kana arga."
 }

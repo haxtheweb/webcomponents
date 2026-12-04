@@ -148,15 +148,5 @@
   "hair6": "Ijo toska",
   "hair7": "Nila",
   "hair8": "Coklat",
-  "hair9": "Pirang",
-  "look": "Tampilan",
-  "style": "Gaya",
-  "gear": "Piranti",
-  "extras": "Tambahan",
-  "body": "Awak",
-  "faceItem": "Kacamata",
-  "accessory": "Aksesoris gulu",
-  "previous": "{name} sadurunge",
-  "next": "{name} sabanjure",
-  "variant": "{current} saka {total}"
+  "hair9": "Pirang"
 }

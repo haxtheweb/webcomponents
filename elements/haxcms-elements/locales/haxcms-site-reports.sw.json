@@ -1,0 +1,20 @@
+{
+  "scope": "Upeo",
+  "wholeSite": "Tovuti nzima",
+  "thisPageAndBelow": "Ukurasa huu na vilivyo chini yake",
+  "rescan": "Changanua tena",
+  "exportCsv": "Hamisha CSV",
+  "density": "Msongamano wa safu",
+  "densityCompact": "Iliyobanwa",
+  "densityDefault": "Starehe",
+  "densityRoomy": "Nafasi pana",
+  "scanning": "Inachanganua {done} kati ya {total}…",
+  "loadingRules": "Inapakia kanuni…",
+  "scanned": "Kurasa {pages} zimechanganuliwa kwenye kivinjari chako {when} · matokeo hayahifadhiwi",
+  "scannedOne": "Ukurasa 1 umechanganuliwa kwenye kivinjari chako {when} · matokeo hayahifadhiwi",
+  "justNow": "sasa hivi",
+  "minutesAgo": "dakika {n} zilizopita",
+  "scanFailed": "Uchanganuzi haukukamilika.",
+  "tryAgain": "Jaribu tena",
+  "noScreen": "Skrini hii bado haipatikani."
+}

@@ -19,5 +19,12 @@
   "remove": "Remove",
   "altHint": "Describe the banner, or leave empty if it is decorative",
   "authorName": "Author name",
-  "authorImage": "Author image"
+  "authorImage": "Author image",
+  "logo": "Logo",
+  "license": "License",
+  "authorEmail": "Author email",
+  "authorSocialLink": "Social link",
+  "authorSocialLink2": "Second social link",
+  "pageTags": "Page tags",
+  "tagsHint": "Separate tags with commas"
 }

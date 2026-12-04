@@ -2,7 +2,8 @@
   "reorderThisItem": "Elem átrendezése",
   "up": "Fel",
   "down": "Le",
-  "toggleExpand": "Kibontás váltása",
+  "showItemFields": "Az elem összes mezőjének megjelenítése",
+  "hideItemFields": "Az elem mezőinek elrejtése",
   "copyThisItem": "Elem másolása",
   "remove": "Eltávolítás"
 }

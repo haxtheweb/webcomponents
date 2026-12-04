@@ -47,7 +47,8 @@ describe("iframe-loader behaviors", () => {
       const loadingScreen = el.shadowRoot.querySelector("#loading-screen");
       expect(loadingScreen.getAttribute("style")).to.include("500px");
       const slot = el.shadowRoot.querySelector("#slot");
-      expect(slot.getAttribute("style")).to.include("none");
+      // rendered under the loading screen, not display:none, and inert
+      expect(slot.inert).to.equal(true);
       const indicator = el.shadowRoot.querySelector("loading-indicator");
       expect(indicator).to.exist;
       expect(indicator.loading).to.equal(true);
@@ -228,9 +229,7 @@ describe("iframe-loader behaviors", () => {
       expect(el.shadowRoot.querySelector("#container").className).to.equal(
         "loaded",
       );
-      expect(
-        el.shadowRoot.querySelector("#slot").getAttribute("style"),
-      ).to.include("block");
+      expect(el.shadowRoot.querySelector("#slot").inert).to.equal(false);
       const indicator = el.shadowRoot.querySelector("loading-indicator");
       expect(indicator.loading).to.equal(false);
     });
@@ -268,8 +267,7 @@ describe("iframe-loader behaviors", () => {
       expect(frame.hasAttribute("sandbox")).to.equal(false);
     });
     it("ignores iframe attribute mutations while it loads hidden", async () => {
-      // while loading the slotted iframe is not rendered (#slot is
-      // display:none) so its offsetHeight is 0 and nothing is adopted
+      // the frame's own attributes never resize the loader while it loads
       const el = await fixture(html`<iframe-loader></iframe-loader>`);
       el.height = 400;
       await elementUpdated(el);

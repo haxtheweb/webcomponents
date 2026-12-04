@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "No s'ha pogut carregar la configuració SEO.",
   "noSeoSettings": "No hi ha configuració SEO disponible.",
   "normalizeSlugs": "Normalitza els slugs",
-  "save": "Desa"
+  "save": "Desa",
+  "changed": "canviat",
+  "hasChanges": "té canvis",
+  "off": "Desactivat",
+  "on": "Activat",
+  "seo": "SEO"
 }

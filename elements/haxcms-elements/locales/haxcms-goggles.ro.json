@@ -7,7 +7,7 @@
   "lensFlagSay": "Lentila semnalare. Alegeți piesa pe care vreți să o raportați sau pentru care aveți o dorință.",
   "lensesOffSay": "Lentile oprite. Sistemul funcționează ca de obicei; ramele arată că ochelarii sunt încă puși.",
   "followingSay": "Urmăriți pe {name}: tot ce a făcut este conturat. Faceți clic pe orice piesă pentru a vedea cine altcineva a făcut-o.",
-  "putOnSay": "Vedeți ce vede Future Traveler. Indicați orice pentru a vedea cum este făcut.",
+  "putOnSay": "Vezi ce vede Future Traveler. {lens}",
   "takeOffSay": "Ochelari scoși.",
   "holdingSay": "Fixat pe {tag}. Apăsați Escape pentru a elibera.",
   "seeItAlone": "Vedeți-l separat",

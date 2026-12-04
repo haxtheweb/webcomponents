@@ -7,5 +7,7 @@
   "siteSections": "Разделы сайта",
   "pageOfTotal": "Страница {current} из {total}",
   "siteGenerated": "Сайт сгенерирован: {date}",
-  "licenseGraphic": "Значок {license}"
+  "licenseGraphic": "Значок {license}",
+  "addBanner": "Добавить баннер",
+  "addBannerHint": "Дважды щёлкните или перетащите сюда изображение"
 }

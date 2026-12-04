@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Izinombolo ezibalulekile",
+  "flow": "Ukugeleza",
+  "flowNote": "kwezingxenye ezinhlanu, ezifundweni ezingu-{n}",
+  "cadences": "Izifundo eziphethayo",
+  "cadencesNote": "ziphetha nge-cadence yangempela",
+  "rests": "Ukuphumula",
+  "restsNote": "amakhasi angenalutho, adlalwa njengokuthula",
+  "blankPages": "Amakhasi ezifundo angenalutho",
+  "blankNote": "akukho okuqukethwe futhi akukho lutho ngaphansi kwawo",
+  "lessonLevel": "Izifundo zisezingeni lohlaka",
+  "lessonLevelAuto": "Okuzenzakalelayo (izinga {n})",
+  "lessonLevelN": "Izinga {n}"
+}

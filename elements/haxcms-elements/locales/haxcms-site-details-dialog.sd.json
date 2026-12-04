@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "سائيٽ جو تجربو لوڊ ڪرڻ کان اڳ جديد براؤزر لازمي ڪريو.",
   "unableToLoadSiteDetails": "سائيٽ جا تفصيل لوڊ نه ٿي سگهيا.",
   "noSiteDetails": "سائيٽ جا ڪي تفصيل موجود ناهن.",
-  "save": "محفوظ ڪريو"
+  "save": "محفوظ ڪريو",
+  "changed": "بدليل",
+  "off": "بند",
+  "on": "چالو",
+  "titleRequired": "سائيٽ لاءِ عنوان داخل ڪريو."
 }

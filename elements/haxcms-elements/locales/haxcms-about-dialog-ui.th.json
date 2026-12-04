@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "สำรวจข้อกำหนด API ของไซต์ได้ที่ {openapi}",
   "learnMoreInTheHaxEcosystem": "เรียนรู้เพิ่มเติมในระบบนิเวศ HAX:",
   "dataFormatsGuide": "คู่มือรูปแบบข้อมูล",
-  "haxAiOverview": "ภาพรวม AI ของ HAX"
+  "haxAiOverview": "ภาพรวม AI ของ HAX",
+  "shortcutContextLabel": "บริบทของทางลัด"
 }

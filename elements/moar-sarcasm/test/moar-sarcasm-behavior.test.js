@@ -2,11 +2,6 @@ import { fixture, expect, html } from "@open-wc/testing";
 import { MoarSarcasm } from "../moar-sarcasm.js";
 
 describe("moar-sarcasm behavior", () => {
-  afterEach(() => {
-    if ("ShadyCSS" in globalThis) {
-      delete globalThis.ShadyCSS;
-    }
-  });
   it("exposes tag and haxProperties file url", () => {
     expect(MoarSarcasm.tag).to.equal("moar-sarcasm");
     expect(MoarSarcasm.haxProperties).to.include(
@@ -65,24 +60,6 @@ describe("moar-sarcasm behavior", () => {
     expect(slot.querySelector("slot")).to.exist;
     const visuallyHidden = el.shadowRoot.querySelector(".sarcastic");
     expect(visuallyHidden.getAttribute("aria-hidden")).to.equal("true");
-  });
-  it("calls ShadyCSS hooks when present", async () => {
-    let styleElementCalls = 0;
-    let prepareTemplateCalls = 0;
-    globalThis.ShadyCSS = {
-      styleElement: () => {
-        styleElementCalls++;
-      },
-      prepareTemplate: () => {
-        prepareTemplateCalls++;
-      },
-    };
-    const el = await fixture(html`<moar-sarcasm>shady times</moar-sarcasm>`);
-    expect(styleElementCalls).to.be.greaterThan(0);
-    expect(prepareTemplateCalls).to.be.greaterThan(0);
-    expect(el.shadowRoot.querySelector(".sarcastic").textContent).to.equal(
-      "shady times",
-    );
   });
   it("meets a11y standards", async () => {
     const el = await fixture(

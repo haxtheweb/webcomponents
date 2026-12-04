@@ -76,6 +76,11 @@ describe("uswds-theme", () => {
   });
 
   it("passes the a11y audit", async () => {
+    // the theme fades in on first paint; read colours once it has
+    await waitUntil(
+      () => globalThis.getComputedStyle(element).opacity === "1",
+      "theme never finished fading in",
+    );
     // the base theme fades in on first load; axe blends half-faded colors,
     // so wait until the theme is fully shown before measuring contrast
     await waitUntil(

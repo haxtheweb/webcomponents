@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Không thể tải cài đặt SEO.",
   "noSeoSettings": "Không có cài đặt SEO nào.",
   "normalizeSlugs": "Chuẩn hóa slug",
-  "save": "Lưu"
+  "save": "Lưu",
+  "changed": "đã thay đổi",
+  "hasChanges": "có thay đổi",
+  "off": "Tắt",
+  "on": "Bật",
+  "seo": "SEO"
 }

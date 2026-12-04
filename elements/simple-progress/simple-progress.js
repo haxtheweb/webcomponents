@@ -141,14 +141,6 @@ class SimpleProgress extends HTMLElement {
     this.shadowRoot.querySelector("#primaryProgress").classList.add("finished");
   }
   /**
-   * life cycle, element is afixed to the DOM
-   */
-  connectedCallback() {
-    if (globalThis.ShadyCSS) {
-      globalThis.ShadyCSS.styleElement(this);
-    }
-  }
-  /**
    * Render / rerender the shadowRoot
    */
   render() {
@@ -156,11 +148,6 @@ class SimpleProgress extends HTMLElement {
     // eslint-disable-next-line haxtheweb-html/unsanitized-html-sink -- this element's own static template (fixed markup and shipped translations, no author data)
     this.template.innerHTML = this.html;
 
-    if (globalThis.ShadyCSS) {
-      // tag is a static getter, so read it off the class; instances see
-      // undefined through this.tag and ShadyCSS would key the template wrong
-      globalThis.ShadyCSS.prepareTemplate(this.template, SimpleProgress.tag);
-    }
     this.shadowRoot.appendChild(this.template.content.cloneNode(true));
   }
   attributeChangedCallback() {

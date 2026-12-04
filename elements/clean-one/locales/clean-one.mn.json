@@ -1,4 +1,8 @@
 {
   "searchSiteContent": "Сайтын агуулгыг хайх",
-  "typeToSearch": "Хайхын тулд бичнэ үү"
+  "typeToSearch": "Хайхын тулд бичнэ үү",
+  "skipToContent": "Агуулга руу шилжих",
+  "siteMenu": "Сайтын цэс",
+  "pageNavigation": "Хуудасны навигаци",
+  "backToTop": "Дээш буцах"
 }

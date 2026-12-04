@@ -7,7 +7,7 @@
   "lensFlagSay": "Lenzi yemureza. Sarudza chikamu chaunoda kutaura kana kushuvira.",
   "lensesOffSay": "Malenzi adzimwa. Hurongwa hunoshanda sezvakajairwa; mipendero inoratidza kuti magirazi achiri pameso.",
   "followingSay": "Kutevera {name}: zvese zvavakagadzira zvakatenderedzwa. Dzvanya chero chikamu kuti uone kuti ndiani mumwe akachigadzira.",
-  "putOnSay": "Uri kuona zvinoona Future Traveler. Nongedza chero chinhu kuti uone kuti chakagadzirwa sei.",
+  "putOnSay": "Uri kuona zvinoonekwa naFuture Traveler. {lens}",
   "takeOffSay": "Magirazi abviswa.",
   "holdingSay": "Wakamira pa{tag}. Dzvanya Escape kuti urege.",
   "seeItAlone": "Chiona chega",

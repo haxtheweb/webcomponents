@@ -7,7 +7,7 @@
   "lensFlagSay": "Fändellëns. Wielt dat Stéck, dat Dir mellen oder Iech wënsche wëllt.",
   "lensesOffSay": "Lënsen aus. De System funktionéiert wéi gewinnt; de Rand weist, datt d'Brëll nach un ass.",
   "followingSay": "{name} gëtt gefollegt: alles, wat si gemaach hunn, ass ëmrannt. Klickt op e Stéck, fir ze gesinn, wien et nach gemaach huet.",
-  "putOnSay": "Dir gesitt, wat de Future Traveler gesäit. Weist op alles, fir ze gesinn, wéi et gemaach ass.",
+  "putOnSay": "Dir gesitt, wat de Future Traveler gesäit. {lens}",
   "takeOffSay": "Brëll of.",
   "holdingSay": "Bleift op {tag} stoen. Dréckt Escape, fir lasszeloossen.",
   "seeItAlone": "Eleng kucken",

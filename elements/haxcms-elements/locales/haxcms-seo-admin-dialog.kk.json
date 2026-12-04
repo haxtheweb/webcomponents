@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "SEO параметрлерін жүктеу мүмкін емес.",
   "noSeoSettings": "SEO параметрлері жоқ.",
   "normalizeSlugs": "Slug-тарды қалыпқа келтіру",
-  "save": "Сақтау"
+  "save": "Сақтау",
+  "changed": "өзгертілді",
+  "hasChanges": "өзгерістер бар",
+  "off": "Өшірулі",
+  "on": "Қосулы",
+  "seo": "SEO"
 }

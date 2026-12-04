@@ -74,6 +74,7 @@ describe("HAXCMSInPlaceFields", () => {
       "setTitle",
       "setDescription",
       "setIcon",
+      "setTags",
       "setImage",
     ]);
     expect(inPlaceOperations("nope")).to.deep.equal([]);

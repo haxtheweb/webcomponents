@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} பக்கங்கள்",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% முடிந்தது",
-  "outlineComplete": "முடிந்தது"
+  "outlineComplete": "முடிந்தது",
+  "mapNothingTracked": "இந்தப் பக்கத்தில் எதுவும் கண்காணிக்கப்படவில்லை, எனவே இது முடிந்ததாக அல்ல, பார்வையிட்டதாகக் காட்டப்படுகிறது.",
+  "mapOutlineKey": "இதன் பகுதி",
+  "mapRelatedKey": "தொடர்புடைய பக்கங்கள்",
+  "mapRelatedTo": "தொடர்புடையது: {names}",
+  "mapShowRelated": "தொடர்புடைய பக்கங்களைக் காட்டு",
+  "tableRelated": "தொடர்புடைய பக்கங்கள்",
+  "zoom": "பெரிதாக்கல்",
+  "zoomFit": "முழு வரைபடத்தையும் பொருத்து",
+  "zoomIn": "பெரிதாக்கு",
+  "zoomOut": "சிறிதாக்கு"
 }

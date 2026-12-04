@@ -23,6 +23,7 @@
   "x": "X",
   "demoLabel": "О овој демонстрацији",
   "demoTag": "Демо",
+  "demoOptions": "Опције демонстрације",
   "demoNotice": "Овде нема бекенда, па се ништа што промените не чува.",
   "demoNoticeShort": "Ништа се не чува.",
   "githubLink": "HAX на GitHub-у",

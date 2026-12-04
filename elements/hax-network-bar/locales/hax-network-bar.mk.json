@@ -23,6 +23,7 @@
   "x": "X",
   "demoLabel": "За ова демо",
   "demoTag": "Демо",
+  "demoOptions": "Опции за демо",
   "demoNotice": "Тука нема бекенд, па ништо што ќе смените не се зачувува.",
   "demoNoticeShort": "Ништо не се зачувува.",
   "githubLink": "HAX на GitHub",

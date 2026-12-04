@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Entdeckt de Site-API-Kontrakt ënner {openapi}.",
   "learnMoreInTheHaxEcosystem": "Méi am HAX-Ökosystem gewuer ginn:",
   "dataFormatsGuide": "Guide fir Dateformater",
-  "haxAiOverview": "HAX AI-Iwwersiicht"
+  "haxAiOverview": "HAX AI-Iwwersiicht",
+  "shortcutContextLabel": "Kontext vun der Ofkierzung"
 }

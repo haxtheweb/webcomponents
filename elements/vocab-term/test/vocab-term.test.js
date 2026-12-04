@@ -350,3 +350,39 @@ describe("vocab-term trigger cue", () => {
     expect(getComputedStyle(summary).textDecorationStyle).to.equal("dotted");
   });
 });
+
+describe("vocab-term links", () => {
+  it("renders safe links and leaves out script links", async () => {
+    const el = await fixture(html`
+      <vocab-term
+        term="breaching"
+        popover-mode
+        links="Docs,https://example.com/docs
+Bad, javascript:alert(1)
+Worse,vbscript:x"
+        >A whale thing</vocab-term
+      >
+    `);
+    await el.updateComplete;
+    const anchors = el.shadowRoot.querySelectorAll('[part="links"] a');
+    expect(anchors.length).to.equal(1);
+    expect(anchors[0].getAttribute("href")).to.equal(
+      "https://example.com/docs",
+    );
+  });
+
+  it("checks links set by property", async () => {
+    const el = await fixture(html`
+      <vocab-term term="breaching" popover-mode>A whale thing</vocab-term>
+    `);
+    el.links = [
+      { title: "Ok", href: "files/term.pdf" },
+      { title: "Bad", href: "JaVaScRiPt:alert(1)" },
+      { title: "Data", href: "data:text/html,hi" },
+    ];
+    await el.updateComplete;
+    const anchors = el.shadowRoot.querySelectorAll('[part="links"] a');
+    expect(anchors.length).to.equal(1);
+    expect(anchors[0].getAttribute("href")).to.equal("files/term.pdf");
+  });
+});

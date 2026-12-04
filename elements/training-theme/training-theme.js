@@ -20,6 +20,7 @@ import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js"
 import "@haxtheweb/haxcms-elements/lib/ui-components/active-item/site-active-title.js";
 import "@haxtheweb/haxcms-elements/lib/ui-components/navigation/site-menu-button.js";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
+import { I18NManagerStore } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { autorun, toJS } from "mobx";
 
 import "./lib/training-button.js";
@@ -62,6 +63,14 @@ class TrainingTheme extends HAXCMSOperationButtons(
     this.t.trainingTopics = "Training topics";
     this.t.support = "Support";
     this.t.skipToContent = "Skip to content";
+    // no I18NMixin in this class chain, so register with the store directly
+    I18NManagerStore.registerLocalization({
+      context: this,
+      namespace: "training-theme",
+      localesPath:
+        new URL("./locales/training-theme.en.json", import.meta.url).href +
+        "/../",
+    });
     this.maxIndex = 0;
     this.activeId = null; // To keep track of the active index
     autorun(() => {
@@ -624,7 +633,13 @@ class TrainingTheme extends HAXCMSOperationButtons(
         <aside class="training-column">
           <div class="sidebar-header">
             <div class="sidebar-top-row">
-              <div class="eyebrow">${authorName}</div>
+              <div class="eyebrow">
+                <haxcms-in-place address="site:authorName"
+                  ><span data-in-place-text
+                    >${authorName}</span
+                  ></haxcms-in-place
+                >
+              </div>
               ${
                 ["xs", "sm"].includes(this.responsiveSize)
                   ? this.HAXCMSMobileMenuButton("bottom")
@@ -721,7 +736,13 @@ class TrainingTheme extends HAXCMSOperationButtons(
                   <div class="sidebar-footer">
                     ${
                       authorName
-                        ? html`<div class="footer-name">${authorName}</div>`
+                        ? html`<div class="footer-name">
+                            <haxcms-in-place address="site:authorName"
+                              ><span data-in-place-text
+                                >${authorName}</span
+                              ></haxcms-in-place
+                            >
+                          </div>`
                         : ``
                     }
                     ${
@@ -729,7 +750,13 @@ class TrainingTheme extends HAXCMSOperationButtons(
                         ? html`
                             <div class="footer-support">
                               ${this.t.support}:
-                              <a href="mailto:${authorEmail}">${authorEmail}</a>
+                              <haxcms-in-place
+                                address="site:authorEmail"
+                                .value="${authorEmail}"
+                                ><a href="mailto:${authorEmail}"
+                                  >${authorEmail}</a
+                                ></haxcms-in-place
+                              >
                             </div>
                           `
                         : ``

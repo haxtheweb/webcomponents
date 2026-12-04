@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Verken het API-contract van de site op {openapi}.",
   "learnMoreInTheHaxEcosystem": "Lees meer in het HAX-ecosysteem:",
   "dataFormatsGuide": "Gids voor gegevensformaten",
-  "haxAiOverview": "Overzicht van HAX AI"
+  "haxAiOverview": "Overzicht van HAX AI",
+  "shortcutContextLabel": "Context van sneltoets"
 }

@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "דרישת דפדפנים מתעדכנים לפני טעינת חוויית האתר.",
   "unableToLoadSiteDetails": "לא ניתן לטעון את פרטי האתר.",
   "noSiteDetails": "אין פרטי אתר זמינים.",
-  "save": "שמירה"
+  "save": "שמירה",
+  "changed": "השתנה",
+  "off": "כבוי",
+  "on": "מופעל",
+  "titleRequired": "הזינו כותרת לאתר."
 }

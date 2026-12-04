@@ -1,10 +1,14 @@
 import { fixture, expect, html, aTimeout } from "@open-wc/testing";
 import { AwesomeExplosion } from "../awesome-explosion.js";
+import {
+  writePreference,
+  clearPreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 
 describe("awesome-explosion test", () => {
   let element;
   beforeEach(async () => {
-    globalThis.localStorage.removeItem("awesome-explosion-sound-enabled");
+    clearPreference("hax.sound");
     delete globalThis.audio;
     element = await fixture(html`<awesome-explosion></awesome-explosion>`);
     // the constructor wires its event listeners inside a setTimeout
@@ -256,22 +260,29 @@ describe("awesome-explosion test", () => {
   });
 
   describe("User preferences", () => {
-    it("reads sound preference from localStorage", async () => {
-      globalThis.localStorage.setItem(
-        "awesome-explosion-sound-enabled",
-        "false",
-      );
+    it("follows the browser's sound setting", async () => {
+      writePreference("hax.sound", false);
       const elOff = await fixture(
         html`<awesome-explosion></awesome-explosion>`,
       );
       expect(elOff.soundEnabled).to.be.false;
-      globalThis.localStorage.setItem(
-        "awesome-explosion-sound-enabled",
-        "true",
-      );
+      writePreference("hax.sound", true);
       const elOn = await fixture(html`<awesome-explosion></awesome-explosion>`);
       expect(elOn.soundEnabled).to.be.true;
-      globalThis.localStorage.removeItem("awesome-explosion-sound-enabled");
+      clearPreference("hax.sound");
+    });
+
+    it("moves its old sound key into the shared setting", async () => {
+      globalThis.localStorage.setItem(
+        "awesome-explosion-sound-enabled",
+        "false",
+      );
+      const el = await fixture(html`<awesome-explosion></awesome-explosion>`);
+      expect(el.soundEnabled).to.be.false;
+      expect(
+        globalThis.localStorage.getItem("awesome-explosion-sound-enabled"),
+      ).to.equal(null);
+      clearPreference("hax.sound");
     });
 
     it("respects prefers-reduced-motion", async () => {

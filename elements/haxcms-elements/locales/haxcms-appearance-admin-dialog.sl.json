@@ -43,5 +43,7 @@
   "appearanceNote": "Konfigurirajte temo, paleto, blagovno znamko in območja postavitve za svoje spletno mesto.",
   "noAppearanceSettings": "Ni razpoložljivih nastavitev videza.",
   "themePreview": "Predogled teme",
-  "save": "Shrani"
+  "save": "Shrani",
+  "accentNone": "Brez",
+  "changed": "spremenjeno"
 }

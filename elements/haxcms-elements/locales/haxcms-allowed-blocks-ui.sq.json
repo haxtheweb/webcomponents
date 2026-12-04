@@ -14,5 +14,13 @@
   "selectAllButton": "Përzgjidh të gjitha",
   "deselectAllButton": "Hiq përzgjedhjen nga të gjitha",
   "selectedOfAvailable": "{selected} të përzgjedhura / {total} të disponueshme",
-  "savingBlocksFailed": "Ruajtja e blloqeve dështoi: {error}"
+  "savingBlocksFailed": "Ruajtja e blloqeve dështoi: {error}",
+  "blockOff": "{title} joaktiv",
+  "blockOn": "{title} aktiv",
+  "blocksChanged": "{count} blloqe",
+  "changed": "ndryshuar",
+  "closePreview": "Mbyll pamjen paraprake",
+  "groupActions": "Blloqet {category}",
+  "groupCount": "{selected} nga {total} aktive",
+  "previewOf": "Pamje paraprake e {title}"
 }

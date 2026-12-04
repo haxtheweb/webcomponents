@@ -148,15 +148,5 @@
   "hair6": "Blågrønn",
   "hair7": "Indigo",
   "hair8": "Brun",
-  "hair9": "Blond",
-  "look": "Utseende",
-  "style": "Stil",
-  "gear": "Utstyr",
-  "extras": "Ekstra",
-  "body": "Kropp",
-  "faceItem": "Briller",
-  "accessory": "Halspynt",
-  "previous": "Forrige {name}",
-  "next": "Neste {name}",
-  "variant": "{current} av {total}"
+  "hair9": "Blond"
 }

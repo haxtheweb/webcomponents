@@ -32,5 +32,8 @@
   "answered": "Rispostu",
   "done": "Fattu",
   "percentComplete": "{percent}% cumpletu",
-  "complete": "Cumpletu"
+  "complete": "Cumpletu",
+  "editorTools": "Attrezzi di l'editore",
+  "showTracked": "Mustrà ciò chì hè seguitu",
+  "showTrackedDetail": "Marca ogni bloccu di a pagina: ciò chì conta per u prugressu, ciò chì manda dati è ciò chì nimu hà dichjaratu. Solu e persone chì ponu mudificà stu situ vedenu quessa."
 }

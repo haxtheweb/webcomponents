@@ -1,0 +1,16 @@
+{
+  "needsAttention": "మీ శ్రద్ధ అవసరం",
+  "needsAttentionLabel": "మీ శ్రద్ధ అవసరం: {summary}",
+  "pageCheck": "పేజీ తనిఖీ",
+  "notPublished": "ఇంకా ప్రచురించబడలేదు",
+  "sitesToFix": "సరిచేయాల్సిన {count} సైట్‌లు",
+  "siteToFix": "సరిచేయాల్సిన 1 సైట్",
+  "sitesToReview": "సమీక్షించాల్సినవి {count}",
+  "sitesUnpublished": "ప్రచురించని మార్పులతో {count}",
+  "allClear": "మీ సైట్‌లన్నీ సరిగ్గా ఉన్నాయి",
+  "nothingYet": "దేనికీ మీ శ్రద్ధ అవసరం లేదు",
+  "pageCheckFix": "పేజీ తనిఖీ: సరిచేయాల్సినవి {count}",
+  "pageCheckReview": "పేజీ తనిఖీ: సమీక్షించాల్సినవి {count}",
+  "unpublishedChange": "1 ప్రచురించని మార్పు",
+  "unpublishedChanges": "{count} ప్రచురించని మార్పులు"
+}

@@ -1,4 +1,4 @@
-import { expect } from "@open-wc/testing";
+import { expect, waitUntil } from "@open-wc/testing";
 
 globalThis.appSettings = {};
 
@@ -392,6 +392,66 @@ describe("AppHaxUseCaseFilter pure logic", () => {
       el.removeFilter({ detail: "course" });
       expect(el.activeFilters).to.not.include("course");
       expect(el.activeFilters).to.include("blog");
+    });
+  });
+
+  describe("archived sites (haxtheweb/issues#3455)", () => {
+    it("loads archived sites when switched to Archived and filters them by the search", async () => {
+      const el = createFilter();
+      const calls = [];
+      const prevApi = store.AppHaxAPI;
+      store.AppHaxAPI = {
+        makeCall: async (call) => {
+          calls.push(call);
+          return {
+            status: 200,
+            data: {
+              items: [
+                { id: "a", title: "Old course", description: "fall" },
+                { id: "b", title: "Blog", description: "notes" },
+              ],
+            },
+          };
+        },
+      };
+      try {
+        expect(el.siteView).to.equal("active");
+        el.setSiteView("archived");
+        expect(el.siteView).to.equal("archived");
+        await el.loadArchivedSites();
+        expect(calls).to.include("getArchivedSites");
+        expect(el.archivedSites.length).to.equal(2);
+        el.searchTerm = "course";
+        expect(el._archivedForDisplay().map((i) => i.id)).to.deep.equal(["a"]);
+        el.setSiteView("active");
+        expect(el.siteView).to.equal("active");
+      } finally {
+        store.AppHaxAPI = prevApi;
+      }
+    });
+  });
+
+  describe("quickKits (haxtheweb/issues#3455)", () => {
+    it("leads with Club Website, Online Course and Blog, then the rest", () => {
+      const el = createFilter();
+      const kit = (machineName) => ({ dataType: "skeleton", machineName });
+      expect(
+        el
+          .quickKits([
+            kit("studio-user-template"),
+            kit("blog"),
+            kit("portfolio"),
+            kit("online-course"),
+            kit("club-website"),
+          ])
+          .map((i) => i.machineName),
+      ).to.deep.equal(["club-website", "online-course", "blog"]);
+      expect(
+        el
+          .quickKits([kit("blog"), kit("portfolio"), kit("docs")])
+          .map((i) => i.machineName),
+      ).to.deep.equal(["blog", "portfolio", "docs"]);
+      expect(el.quickKits(null)).to.deep.equal([]);
     });
   });
 
@@ -961,10 +1021,13 @@ describe("AppHaxUseCaseFilter pure logic", () => {
       expect(el.returningSites[0].useCaseTag).to.include("tag1");
       expect(el.returningSites[0].useCaseTag).to.include("tag2");
     });
-    it('sets "No Sites Found" when items empty', () => {
+    it("leaves errorMessage empty when there are no sites", () => {
+      // the results list shows its own empty state; errorMessage is what the
+      // Kits area shows when no Kits load
       store.manifest = { items: [] };
       el.updateSiteResults();
-      expect(el.errorMessage).to.include("No Sites Found");
+      expect(el.filteredSites).to.deep.equal([]);
+      expect(el.errorMessage).to.equal("");
     });
     it("sets loading false after processing", () => {
       store.manifest = { items: [] };
@@ -1509,7 +1572,12 @@ describe("AppHaxUseCaseFilter template cards", () => {
     ];
     await el.updateComplete;
     const lists = el.shadowRoot.querySelectorAll(".template-results");
-    expect(lists.length).to.equal(2);
+    // Kits only: themes (blank Kits) are picked in the design browser, not
+    // on a dashboard shelf (haxtheweb/issues#3455)
+    expect(lists.length).to.equal(1);
+    expect(
+      el.shadowRoot.querySelector('app-hax-use-case[data-data-type="blank"]'),
+    ).to.equal(null);
     lists.forEach((list) => {
       // a grid needs rows and arrow-key movement; these are cards in a list
       expect(list.getAttribute("role")).to.equal("list");
@@ -1519,5 +1587,81 @@ describe("AppHaxUseCaseFilter template cards", () => {
     });
     expect(el.shadowRoot.querySelector('[role="gridcell"]')).to.equal(null);
     el.remove();
+  });
+});
+
+describe("AppHaxUseCaseFilter use-case deep link", () => {
+  function linkedFilter(param) {
+    const el = createFilter();
+    el.__importLinkHandled = true;
+    el._getUseCaseParamFromUrl = () => param;
+    Object.defineProperty(el, "updateComplete", {
+      get: () => Promise.resolve(true),
+    });
+    return el;
+  }
+
+  it("reopens the blank Kit dialog for use-case=blank-site", async () => {
+    const el = linkedFilter("blank-site");
+    const opened = [];
+    el.continueAction = async (index) => opened.push(index);
+    const toasts = [];
+    const originalToast = store.toast;
+    store.toast = (msg) => toasts.push(msg);
+    try {
+      await el._maybeAutoOpenUseCaseFromUrl();
+    } finally {
+      store.toast = originalToast;
+    }
+    expect(opened).to.deep.equal([-1]);
+    expect(toasts).to.deep.equal([]);
+    expect(el.__useCaseParamHandled).to.equal(true);
+  });
+
+  it("still reports a Kit that does not exist", async () => {
+    const el = linkedFilter("no-such-kit");
+    el.items = [{ machineName: "course", useCaseTitle: "Course" }];
+    el.continueAction = async () => {
+      throw new Error("continueAction should not run");
+    };
+    const toasts = [];
+    const originalToast = store.toast;
+    store.toast = (msg) => toasts.push(msg);
+    try {
+      await el._maybeAutoOpenUseCaseFromUrl();
+    } finally {
+      store.toast = originalToast;
+    }
+    expect(toasts.length).to.equal(1);
+    expect(toasts[0]).to.contain("no-such-kit");
+  });
+});
+
+describe("AppHaxUseCaseFilter site list", () => {
+  it("drops the last site's card when the list becomes empty", async () => {
+    const original = store.manifest;
+    const el = createFilter();
+    try {
+      const site = {
+        id: "s1",
+        title: "Only site",
+        metadata: { site: { name: "only-site" } },
+      };
+      store.manifest = { items: [site] };
+      await waitUntil(
+        () => el.filteredSites.length === 1,
+        "the site is listed",
+      );
+      // archiving or deleting the last site leaves an empty list
+      store.manifest = { items: [] };
+      await waitUntil(
+        () => el.filteredSites.length === 0,
+        "the archived site's card is dropped",
+      );
+      expect(el.returningSites).to.deep.equal([]);
+      expect(el.errorMessage).to.equal("");
+    } finally {
+      store.manifest = original;
+    }
   });
 });

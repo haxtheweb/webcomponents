@@ -7,5 +7,6 @@
   "nextSites": "Seuraavat sivustot",
   "viewNextSites": "Näytä seuraavat sivustot karusellissa",
   "noResults": "Ei tuloksia",
-  "noResultsCreateNewSite": "Ei tuloksia – luo uusi sivusto!"
+  "noResultsCreateNewSite": "Ei tuloksia – luo uusi sivusto!",
+  "noArchivedSites": "Ei arkistoituja sivustoja"
 }

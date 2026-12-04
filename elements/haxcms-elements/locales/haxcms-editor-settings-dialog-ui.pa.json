@@ -9,5 +9,6 @@
   "novice": "ਨਵਾਂ ਸਿੱਖਣ ਵਾਲਾ",
   "expert": "ਮਾਹਰ",
   "toolbarPreviewAlt": "{audience} ਸੰਪਾਦਨ ਟੂਲਬਾਰ ਪ੍ਰੀਵਿਊ",
-  "savingEditorSettingsFailed": "ਸੰਪਾਦਕ ਸੈਟਿੰਗਾਂ ਸੰਭਾਲਣਾ ਅਸਫਲ: {error}"
+  "savingEditorSettingsFailed": "ਸੰਪਾਦਕ ਸੈਟਿੰਗਾਂ ਸੰਭਾਲਣਾ ਅਸਫਲ: {error}",
+  "changed": "ਬਦਲਿਆ"
 }

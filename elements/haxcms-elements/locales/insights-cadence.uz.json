@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Asosiy raqamlar",
+  "flow": "Oqim",
+  "flowNote": "beshta qismdan, {n} ta dars boʻylab",
+  "cadences": "Yakunlanadigan darslar",
+  "cadencesNote": "haqiqiy kadans bilan tugaydi",
+  "rests": "Pauzalar",
+  "restsNote": "boʻsh sahifalar, sukunat sifatida ijro etiladi",
+  "blankPages": "Boʻsh dars sahifalari",
+  "blankNote": "kontent yoʻq va ostida hech narsa yoʻq",
+  "lessonLevel": "Darslar tuzilma darajasida",
+  "lessonLevelAuto": "Avtomatik ({n}-daraja)",
+  "lessonLevelN": "{n}-daraja"
+}

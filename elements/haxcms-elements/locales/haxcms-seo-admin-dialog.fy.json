@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Kin SEO-ynstellings net lade.",
   "noSeoSettings": "Der binne gjin SEO-ynstellings beskikber.",
   "normalizeSlugs": "Slugs normalisearje",
-  "save": "Bewarje"
+  "save": "Bewarje",
+  "changed": "feroare",
+  "hasChanges": "hat wizigings",
+  "off": "Út",
+  "on": "Oan",
+  "seo": "SEO"
 }

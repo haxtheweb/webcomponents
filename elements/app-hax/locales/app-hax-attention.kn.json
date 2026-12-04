@@ -1,0 +1,16 @@
+{
+  "needsAttention": "ನಿಮ್ಮ ಗಮನ ಬೇಕಿದೆ",
+  "needsAttentionLabel": "ನಿಮ್ಮ ಗಮನ ಬೇಕಿದೆ: {summary}",
+  "pageCheck": "ಪುಟ ಪರಿಶೀಲನೆ",
+  "notPublished": "ಇನ್ನೂ ಪ್ರಕಟಿಸಲಾಗಿಲ್ಲ",
+  "sitesToFix": "ಸರಿಪಡಿಸಬೇಕಾದ {count} ಸೈಟ್‌ಗಳು",
+  "siteToFix": "ಸರಿಪಡಿಸಬೇಕಾದ 1 ಸೈಟ್",
+  "sitesToReview": "ಪರಿಶೀಲಿಸಬೇಕಾದವು {count}",
+  "sitesUnpublished": "ಪ್ರಕಟಿಸದ ಬದಲಾವಣೆಗಳಿರುವವು {count}",
+  "allClear": "ನಿಮ್ಮ ಎಲ್ಲಾ ಸೈಟ್‌ಗಳು ಸರಿಯಾಗಿವೆ",
+  "nothingYet": "ಯಾವುದಕ್ಕೂ ನಿಮ್ಮ ಗಮನ ಬೇಕಿಲ್ಲ",
+  "pageCheckFix": "ಪುಟ ಪರಿಶೀಲನೆ: ಸರಿಪಡಿಸಬೇಕಾದವು {count}",
+  "pageCheckReview": "ಪುಟ ಪರಿಶೀಲನೆ: ಪರಿಶೀಲಿಸಬೇಕಾದವು {count}",
+  "unpublishedChange": "ಪ್ರಕಟಿಸದ 1 ಬದಲಾವಣೆ",
+  "unpublishedChanges": "ಪ್ರಕಟಿಸದ {count} ಬದಲಾವಣೆಗಳು"
+}

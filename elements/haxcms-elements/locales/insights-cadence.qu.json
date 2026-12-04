@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Hatun yupaykuna",
+  "flow": "Puriynin",
+  "flowNote": "pichqa t'aqakunamanta, {n} yachachiykunapi",
+  "cadences": "Wichq'akuq yachachiykuna",
+  "cadencesNote": "chiqap cadenciapi tukunku",
+  "rests": "Samaykuna",
+  "restsNote": "ch'usaq panqakuna, upallay hina takisqa",
+  "blankPages": "Ch'usaq yachachiy panqakuna",
+  "blankNote": "mana imayuq, uranpipas mana imayuq",
+  "lessonLevel": "Yachachiykunaqa siq'ipa patanpim kanku",
+  "lessonLevelAuto": "Kikinmanta (pata {n})",
+  "lessonLevelN": "Pata {n}"
+}

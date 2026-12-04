@@ -259,7 +259,6 @@ class CleanTwo extends LTIResizingMixin(
           padding: 0;
           transition: margin-bottom var(--ddd-duration-normal, 0.3s) ease;
           align-items: stretch;
-          -moz-transition: margin-bottom 0.3s ease;
           -webkit-box-align: stretch;
           overflow-x: hidden;
           contain: layout paint;

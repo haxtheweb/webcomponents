@@ -7,17 +7,27 @@ import { LitElement, html, css } from "lit";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
+import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
 import { autorun, toJS } from "mobx";
 import { applyFromStore } from "@haxtheweb/haxcms-elements/lib/core/utils/storeApply.js";
+import { HAXCMSInPlaceDrafts } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSInPlaceDrafts.js";
 /**
  * `glossy-portfolio-header`
  *
  * @demo index.html
  * @element glossy-portfolio-header
  */
-export class GlossyPortfolioHeader extends DDDSuper(I18NMixin(LitElement)) {
+export class GlossyPortfolioHeader extends HAXCMSInPlaceDrafts(
+  DDDSuper(I18NMixin(LitElement)),
+) {
   static get tag() {
     return "glossy-portfolio-header";
+  }
+
+  /** the saved logo; a picked one is drawn before it is saved */
+  get _savedLogo() {
+    const m = store.manifest && store.manifest.metadata;
+    return m && m.site && m.site.logo ? m.site.logo : "";
   }
 
   constructor() {
@@ -234,7 +244,15 @@ export class GlossyPortfolioHeader extends DDDSuper(I18NMixin(LitElement)) {
           justify-content: center;
           width: 100%;
           text-align: center; /* Centers the text horizontally */
-          height: 80px;
+          min-height: 80px;
+        }
+        /* a long page title wraps inside the row instead of running past the
+           edge; "all: unset" on links resets box-sizing, so set it again
+           for the padding to stay inside the row */
+        a.right-side-item.mobile {
+          box-sizing: border-box;
+          padding: var(--ddd-spacing-2) var(--ddd-spacing-6);
+          overflow-wrap: anywhere;
         }
 
         a.right-side-item.mobile:active,
@@ -249,6 +267,13 @@ export class GlossyPortfolioHeader extends DDDSuper(I18NMixin(LitElement)) {
           overflow-y: auto;
           overflow-x: hidden;
           height: calc(100vh - var(--nav-bar-height));
+        }
+        /* The open menu is a flex row, so without a width its nav shrinks to
+           its longest label and sits at the left edge: every item then
+           centers in that narrow column and a long title is cut off. The
+           nav fills the menu so items center across the whole screen. */
+        .nav-menu nav {
+          width: 100%;
         }
 
         /* Extra small devices (phones) */
@@ -318,32 +343,27 @@ export class GlossyPortfolioHeader extends DDDSuper(I18NMixin(LitElement)) {
         @mouseleave="${this.halfOpacity}"
       >
         <div class="logo-hamburger desktop">
-          <a
-            class="logo-link desktop"
-            href="${this.homeLink}"
-            aria-label="${this.t.siteNameHome.replace("{name}", () =>
-              store.manifest &&
-              store.manifest.metadata &&
-              store.manifest.metadata.site &&
-              store.manifest.metadata.site.name
-                ? store.manifest.metadata.site.name
-                : this.t.home,
-            )}"
-            @focus=${this.fullOpacity}
-          >
-            <img
-              class="logo desktop"
-              src="${
+          <haxcms-in-place address="site:logo" .value="${this._savedLogo}">
+            <a
+              class="logo-link desktop"
+              href="${this.homeLink}"
+              aria-label="${this.t.siteNameHome.replace("{name}", () =>
                 store.manifest &&
                 store.manifest.metadata &&
-                store.manifest.metadata.site
-                  ? store.manifest.metadata.site.logo
-                  : ""
-              }"
-              @error=${this.handleImageError}
-              alt=""
-            />
-          </a>
+                store.manifest.metadata.site &&
+                store.manifest.metadata.site.name
+                  ? store.manifest.metadata.site.name
+                  : this.t.home,
+              )}"
+              @focus=${this.fullOpacity}
+            >
+              <img
+                class="logo desktop"
+                src="${this.inPlaceDraft("site:logo", this._savedLogo)}"
+                @error=${this.handleImageError}
+                alt=""
+              /> </a
+          ></haxcms-in-place>
         </div>
         <nav aria-label="${this.t.site}">
           <ul class="nav-links desktop">
@@ -367,32 +387,27 @@ export class GlossyPortfolioHeader extends DDDSuper(I18NMixin(LitElement)) {
       <!-- -----------MOBILE HEADER--------------- -->
       <div class="container mobile">
         <div class="logo-hamburger mobile">
-          <a
-            class="logo-link mobile"
-            href="${this.homeLink}"
-            aria-label="${this.t.siteNameHome.replace("{name}", () =>
-              store.manifest &&
-              store.manifest.metadata &&
-              store.manifest.metadata.site &&
-              store.manifest.metadata.site.name
-                ? store.manifest.metadata.site.name
-                : this.t.home,
-            )}"
-            @click="${this.closeHamburger}"
-          >
-            <img
-              class="logo mobile"
-              src="${
+          <haxcms-in-place address="site:logo" .value="${this._savedLogo}">
+            <a
+              class="logo-link mobile"
+              href="${this.homeLink}"
+              aria-label="${this.t.siteNameHome.replace("{name}", () =>
                 store.manifest &&
                 store.manifest.metadata &&
-                store.manifest.metadata.site
-                  ? store.manifest.metadata.site.logo
-                  : ""
-              }"
-              @error=${this.handleImageError}
-              alt=""
-            />
-          </a>
+                store.manifest.metadata.site &&
+                store.manifest.metadata.site.name
+                  ? store.manifest.metadata.site.name
+                  : this.t.home,
+              )}"
+              @click="${this.closeHamburger}"
+            >
+              <img
+                class="logo mobile"
+                src="${this.inPlaceDraft("site:logo", this._savedLogo)}"
+                @error=${this.handleImageError}
+                alt=""
+              /> </a
+          ></haxcms-in-place>
 
           <!-- hamburger/close button -->
           <button
@@ -502,6 +517,10 @@ export class GlossyPortfolioHeader extends DDDSuper(I18NMixin(LitElement)) {
     let nav = this.renderRoot.querySelector(".nav-menu");
     this.isOpen = true; //
     nav.style.display = "flex"; // Show the mobile menu
+    // the page can't scroll while the menu is open, so the menu ends at the
+    // bottom of the screen wherever it starts (a bar above it, like the HAX
+    // network bar, pushes it down) and scrolls inside itself
+    nav.style.height = `${Math.max(0, globalThis.innerHeight - nav.getBoundingClientRect().top)}px`;
     globalThis.document.body.classList.add("no-scroll"); // Disable scrolling on the body
   }
   closeHamburger() {

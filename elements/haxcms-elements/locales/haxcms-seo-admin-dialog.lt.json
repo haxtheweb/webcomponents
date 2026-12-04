@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Nepavyko įkelti SEO nustatymų.",
   "noSeoSettings": "SEO nustatymų nėra.",
   "normalizeSlugs": "Normalizuoti trumpuosius adresus",
-  "save": "Išsaugoti"
+  "save": "Išsaugoti",
+  "changed": "pakeista",
+  "hasChanges": "yra pakeitimų",
+  "off": "Išjungta",
+  "on": "Įjungta",
+  "seo": "SEO"
 }

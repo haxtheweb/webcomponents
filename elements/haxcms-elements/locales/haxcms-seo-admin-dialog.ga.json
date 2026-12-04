@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Ní féidir socruithe SEO a lódáil.",
   "noSeoSettings": "Níl socruithe SEO ar fáil.",
   "normalizeSlugs": "Normalaigh slugeanna",
-  "save": "Sábháil"
+  "save": "Sábháil",
+  "changed": "athraithe",
+  "hasChanges": "tá athruithe ann",
+  "off": "Múchta",
+  "on": "Ar siúl",
+  "seo": "SEO"
 }

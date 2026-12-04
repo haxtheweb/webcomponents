@@ -39,5 +39,12 @@
   "audioHelp": "Record it here or upload an mp3.",
   "captionsFile": "Captions file (WebVTT)",
   "captionsFileHelp": "Optional: timed captions from a .vtt file.",
-  "silentNote": "Slides with nothing recorded stay up for {seconds} seconds when the lecture plays."
+  "silentNote": "Slides with nothing recorded stay up for {seconds} seconds when the lecture plays.",
+  "playLecture": "Play lecture",
+  "layout": "Layout",
+  "narrationLayout": "Narration layout",
+  "below": "Below",
+  "besideLeft": "Left",
+  "besideRight": "Right",
+  "hideNarration": "Hide"
 }

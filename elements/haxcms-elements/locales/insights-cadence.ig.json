@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Ọnụọgụ ndị bụ isi",
+  "flow": "Nsonye",
+  "flowNote": "n'ime akụkụ ise ahụ, n'ihe ọmụmụ {n}",
+  "cadences": "Ihe ọmụmụ na-emechi",
+  "cadencesNote": "na-ejedebe n'ezigbo njedebe egwu",
+  "rests": "Ezumike",
+  "restsNote": "ibe efu, a na-akpọ ha dị ka ịgbachi nkịtị",
+  "blankPages": "Ibe ihe ọmụmụ efu",
+  "blankNote": "enweghị ọdịnaya, ọ dịghịkwa ihe n'okpuru ha",
+  "lessonLevel": "Ihe ọmụmụ dị n'ọkwa usoro",
+  "lessonLevelAuto": "Na-akpaghị aka (ọkwa {n})",
+  "lessonLevelN": "Ọkwa {n}"
+}

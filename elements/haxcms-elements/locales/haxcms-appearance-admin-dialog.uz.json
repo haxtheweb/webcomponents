@@ -43,5 +43,7 @@
   "appearanceNote": "Saytingiz uchun mavzu, palitra, brending va maket hududlarini sozlang.",
   "noAppearanceSettings": "Tashqi koʻrinish sozlamalari mavjud emas.",
   "themePreview": "Mavzuni oldindan koʻrish",
-  "save": "Saqlash"
+  "save": "Saqlash",
+  "accentNone": "Yoʻq",
+  "changed": "oʻzgartirildi"
 }

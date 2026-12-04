@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "SEO parametrlərini yükləmək mümkün olmadı.",
   "noSeoSettings": "Heç bir SEO parametri mövcud deyil.",
   "normalizeSlugs": "Slug-ları normallaşdır",
-  "save": "Saxla"
+  "save": "Saxla",
+  "changed": "dəyişib",
+  "hasChanges": "dəyişikliklər var",
+  "off": "Söndürülüb",
+  "on": "Yandırılıb",
+  "seo": "SEO"
 }

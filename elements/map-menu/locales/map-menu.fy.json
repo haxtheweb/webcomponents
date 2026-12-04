@@ -1,8 +1,3 @@
 {
-  "pageIsUnpublished": "Side is net publisearre",
-  "progressDone": "Klear",
-  "progressInProgress": "Dwaande",
-  "progressVisited": "Besocht",
-  "progressPercentComplete": "{percent}% klear",
-  "progressComplete": "Klear"
+  "pageIsUnpublished": "Side is net publisearre"
 }

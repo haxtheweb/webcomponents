@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} ਪੰਨੇ",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% ਪੂਰਾ",
-  "outlineComplete": "ਪੂਰਾ"
+  "outlineComplete": "ਪੂਰਾ",
+  "mapNothingTracked": "ਇਸ ਪੰਨੇ 'ਤੇ ਕੁਝ ਵੀ ਟ੍ਰੈਕ ਨਹੀਂ ਹੁੰਦਾ, ਇਸ ਲਈ ਇਹ ਦੇਖਿਆ ਵਜੋਂ ਦਿਖਦਾ ਹੈ, ਪੂਰਾ ਵਜੋਂ ਨਹੀਂ।",
+  "mapOutlineKey": "ਇਸਦਾ ਹਿੱਸਾ",
+  "mapRelatedKey": "ਸਬੰਧਿਤ ਪੰਨੇ",
+  "mapRelatedTo": "ਇਸ ਨਾਲ ਸਬੰਧਿਤ: {names}",
+  "mapShowRelated": "ਸਬੰਧਿਤ ਪੰਨੇ ਦਿਖਾਓ",
+  "tableRelated": "ਸਬੰਧਿਤ ਪੰਨੇ",
+  "zoom": "ਜ਼ੂਮ",
+  "zoomFit": "ਪੂਰਾ ਨਕਸ਼ਾ ਫਿੱਟ ਕਰੋ",
+  "zoomIn": "ਜ਼ੂਮ ਇਨ",
+  "zoomOut": "ਜ਼ੂਮ ਆਊਟ"
 }

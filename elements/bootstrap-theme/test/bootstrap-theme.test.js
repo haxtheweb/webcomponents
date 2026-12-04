@@ -127,8 +127,6 @@ describe("bootstrap-theme test", () => {
       // verify the default is intended to be open.
       element.menuOpen = true;
       expect(element.menuOpen).to.be.true;
-      // colorTheme is a Number property, so the constructor sets 0 (not "0")
-      expect(element.colorTheme).to.equal(0);
       expect(element.searchTerm).to.equal("");
       // __siteTitle and __pageTitle are set via MobX autorun reading from
       // the haxcms-site-store. The test mocks globalThis.store but the
@@ -190,34 +188,22 @@ describe("bootstrap-theme test", () => {
       });
     });
 
-    describe("colorTheme property", () => {
-      it("should handle different color themes and maintain accessibility", async () => {
-        const themes = ["0", "1", "2"]; // Light, Dark, Palenight
-
-        for (const theme of themes) {
-          element.colorTheme = theme;
+    describe("dark mode", () => {
+      it("passes dark mode to its search, breadcrumb and footer", async () => {
+        for (const dark of [false, true]) {
+          element.darkMode = dark;
           await element.updateComplete;
-
-          expect(element.colorTheme).to.equal(theme);
-          expect(element.getAttribute("color-theme")).to.equal(theme);
-          await expect(element).shadowDom.to.be.accessible();
+          ["bootstrap-search", "bootstrap-breadcrumb", "bootstrap-footer"]
+            .map((tag) => element.shadowRoot.querySelector(tag))
+            .filter(Boolean)
+            .forEach((child) =>
+              expect(child.hasAttribute("dark-mode"), child.localName).to.equal(
+                dark,
+              ),
+            );
         }
-      });
-
-      it("should apply correct theme styles", async () => {
-        // Test dark theme
-        element.colorTheme = "1";
+        element.darkMode = false;
         await element.updateComplete;
-
-        globalThis.getComputedStyle(element);
-        // Dark theme should change background color
-        expect(element.getAttribute("color-theme")).to.equal("1");
-
-        // Test palenight theme
-        element.colorTheme = "2";
-        await element.updateComplete;
-
-        expect(element.getAttribute("color-theme")).to.equal("2");
       });
     });
 
@@ -399,7 +385,7 @@ describe("bootstrap-theme test", () => {
 
     it("should display page title", async () => {
       const pageTitle = element.shadowRoot.querySelector(".page-title");
-      expect(pageTitle.textContent).to.equal("Test Page");
+      expect(pageTitle.textContent.trim()).to.equal("Test Page");
     });
 
     it("should have main content slot", () => {
@@ -430,13 +416,13 @@ describe("bootstrap-theme test", () => {
   });
 
   describe("Theme parts and mixins", () => {
-    it("should include user styles menu", () => {
-      // BootstrapUserStylesMenu renders a simple-icon-button-lite with
-      // id haxcmsuserstylesmenupopover. Check for the rendered element.
-      const button = element.shadowRoot.querySelector(
-        "#haxcmsuserstylesmenupopover",
-      );
+    it("offers Text settings (HAXCMSReadingSettingsMixin)", () => {
+      const button = element.shadowRoot.querySelector("#readingsettingsbtn");
       expect(button).to.exist;
+      expect(button.textContent).to.contain("Text");
+      // the content and the page behind it take the reader's settings
+      expect(element.shadowRoot.querySelector(".ddd-reading")).to.exist;
+      expect(element.shadowRoot.querySelector(".haxcms-reading-page")).to.exist;
     });
 
     it("should have theme settings", () => {
@@ -452,14 +438,14 @@ describe("bootstrap-theme test", () => {
   });
 
   describe("Accessibility scenarios", () => {
-    it("should remain accessible with different color themes", async () => {
-      const themes = ["0", "1", "2"];
-
-      for (const theme of themes) {
-        element.colorTheme = theme;
+    it("should remain accessible in light and dark mode", async () => {
+      for (const dark of [false, true]) {
+        element.darkMode = dark;
         await element.updateComplete;
         await expect(element).shadowDom.to.be.accessible();
       }
+      element.darkMode = false;
+      await element.updateComplete;
     });
 
     it("should remain accessible when menu is closed", async () => {
@@ -544,15 +530,6 @@ describe("bootstrap-theme test", () => {
       await expect(newElement).shadowDom.to.be.accessible();
     });
 
-    it("should handle invalid color theme values", async () => {
-      element.colorTheme = "invalid";
-      await element.updateComplete;
-
-      expect(element.colorTheme).to.equal("invalid");
-      expect(element.getAttribute("color-theme")).to.equal("invalid");
-      await expect(element).shadowDom.to.be.accessible();
-    });
-
     it("should handle long search terms", async () => {
       const longSearch = "a".repeat(1000);
       element.searchTerm = longSearch;
@@ -577,7 +554,6 @@ describe("bootstrap-theme test", () => {
       const newElement = new element.constructor();
 
       expect(newElement.menuOpen).to.be.true;
-      expect(newElement.colorTheme).to.equal(0);
       expect(newElement.searchTerm).to.equal("");
       expect(newElement.HAXCMSThemeSettings.autoScroll).to.be.true;
     });
@@ -606,7 +582,7 @@ describe("bootstrap-theme test", () => {
         return originalUpdated(changedProperties);
       };
 
-      element.colorTheme = "1";
+      element.searchTerm = "updated";
       await element.updateComplete;
 
       expect(updateCalled).to.be.true;
@@ -631,12 +607,7 @@ describe("bootstrap-theme test", () => {
       element.menuOpen = true;
       await element.updateComplete;
       expect(element.menuOpen).to.be.true;
-      expect(element.colorTheme).to.equal(0);
       expect(element.searchTerm).to.equal("");
-
-      // Change to dark theme
-      element.colorTheme = "1";
-      await element.updateComplete;
 
       // Open search; searchChanged awaits the dynamic import itself
       await element.searchChanged({ detail: { searchText: "test search" } });
@@ -654,9 +625,6 @@ describe("bootstrap-theme test", () => {
 
       expect(element.searchTerm).to.equal("");
       expect(element.menuOpen).to.be.false;
-      // colorTheme was set as a string "1" via JS; Lit only converts types
-      // on attribute deserialization, not property assignment.
-      expect(String(element.colorTheme)).to.equal("1");
 
       await expect(element).shadowDom.to.be.accessible();
     });
@@ -683,15 +651,14 @@ describe("bootstrap-theme test", () => {
       // Rapid changes (no wall-clock budget: 10 updates under 1s measured
       // runner load, not the theme; the end state below is the real check)
       for (let i = 0; i < 10; i++) {
-        element.colorTheme = (i % 3).toString();
         element.menuOpen = i % 2 === 0;
         element.searchTerm = i % 2 === 0 ? `search ${i}` : "";
         await element.updateComplete;
       }
 
-      // colorTheme values are set as strings (e.g. "0", "1", "2") and Lit
-      // reflects them to the attribute. (9 % 3).toString() is "0".
-      expect(String(element.colorTheme)).to.equal("0");
+      // the last change (i = 9) wins
+      expect(element.menuOpen).to.equal(false);
+      expect(element.searchTerm).to.equal("");
     });
 
     it("should cleanup resources on disconnect", () => {

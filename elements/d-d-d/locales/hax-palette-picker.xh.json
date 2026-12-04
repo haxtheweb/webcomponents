@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "Iphalethi esebenzayo nekhethiweyo ngoku",
   "currentlyActivePalette": "Iphalethi esebenzayo ngoku",
   "selectedPaletteToApply": "Iphalethi ekhethiweyo eza kusetyenziswa",
-  "paletteNumber": "Ipaleti {number}"
+  "paletteNumber": "Ipaleti {number}",
+  "activePaletteLabel": "Iphalethi esebenzayo",
+  "colorNumber": "Umbala {number}"
 }

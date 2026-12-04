@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Buƙaci burauzoji masu sabuntawa koyaushe kafin a loda ƙwarewar gidan yanar gizo.",
   "unableToLoadSiteDetails": "Ba a iya loda cikakkun bayanan gidan yanar gizo ba.",
   "noSiteDetails": "Babu cikakkun bayanan gidan yanar gizo.",
-  "save": "Ajiye"
+  "save": "Ajiye",
+  "changed": "an canza",
+  "off": "A kashe",
+  "on": "A kunne",
+  "titleRequired": "Shigar da take don gidan yanar gizo."
 }

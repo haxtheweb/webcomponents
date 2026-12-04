@@ -32,5 +32,8 @@
   "answered": "回答済み",
   "done": "完了",
   "percentComplete": "{percent}%完了",
-  "complete": "完了"
+  "complete": "完了",
+  "editorTools": "エディターツール",
+  "showTracked": "記録される内容を表示",
+  "showTrackedDetail": "ページ上のすべてのブロックにフラグを表示します: 進捗に加算されるもの、データを送信するもの、誰も宣言していないもの。このサイトを編集できる人だけに表示されます。"
 }

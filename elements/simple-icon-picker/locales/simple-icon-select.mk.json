@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Изберете икона",
+  "searchIcons": "Пребарај икони",
+  "noIcon": "Без икона",
+  "noIconsFoundFor": "Не се најдени икони за \"{search}\"",
+  "noIconsAvailable": "Нема достапни икони",
+  "showingIcons": "{shown} од {total} икони"
+}

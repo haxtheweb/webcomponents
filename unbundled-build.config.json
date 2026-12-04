@@ -3,6 +3,9 @@
   "extraDependencies": [
     "node_modules/marked/lib/marked.esm.js",
     "node_modules/modern-screenshot/dist/index.mjs",
+    "node_modules/@mediapipe/tasks-vision/vision_bundle.mjs",
+    "node_modules/@mediapipe/tasks-vision/wasm/vision_wasm_internal.js",
+    "node_modules/@mediapipe/tasks-vision/wasm/vision_wasm_internal.wasm",
     "node_modules/@google/model-viewer/dist/model-viewer.js",
     "node_modules/@vowo/chart-elements/*.js",
     "node_modules/intl-messageformat/src/*.js",
@@ -92,6 +95,7 @@
       "node_modules/h5p-standalone",
       "node_modules/mathjax",
       "node_modules/@mathjax",
+      "node_modules/@mediapipe",
       "node_modules/@haxtheweb/mermaid-diagram/lib/mermaid/mermaid.min.js"
     ]
   }

@@ -1,0 +1,17 @@
+{
+  "heading": "Erstatt URL-er",
+  "hint": "Endre begynnelsen på samsvarende lenker og mediekilder",
+  "find": "URL begynner med",
+  "findHelp": "For eksempel https://media.example.edu/",
+  "replace": "Erstatt med",
+  "replaceHelp": "La feltet stå tomt for å la URL-ene begynne med resten",
+  "preview": "Finn URL-er",
+  "matches": "{n} URL-er på {pages} sider begynner med {find}.",
+  "matchesOne": "1 URL på 1 side begynner med {find}.",
+  "matchesOnePage": "{n} URL-er på 1 side begynner med {find}.",
+  "none": "Ingen URL-er som nettstedet kan endre, begynner med {find}.",
+  "value": "Gammel og ny URL",
+  "save": "Erstatt URL-er",
+  "caption": "URL-er som skal erstattes",
+  "checkFirst": "Nye URL-er sjekkes ikke før lagring; kjør sjekken av eksterne lenker etter lagring for å bekrefte at de svarer."
+}

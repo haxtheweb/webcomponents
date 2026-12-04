@@ -1,0 +1,12 @@
+{
+  "starting": "Се вклучува микрофонот",
+  "record": "Снимај",
+  "stop": "Запри",
+  "recordAgain": "Сними повторно",
+  "preview": "Преслушај",
+  "pausePreview": "Пауза",
+  "save": "Зачувај",
+  "recordingTime": "Време на снимање",
+  "recordingStarted": "Снимањето започна",
+  "recordingStopped": "Снимањето запре"
+}

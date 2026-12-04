@@ -2,7 +2,8 @@
   "reorderThisItem": "Réorganiser cet élément",
   "up": "Haut",
   "down": "Bas",
-  "toggleExpand": "Déplier/replier",
+  "showItemFields": "Afficher tous les champs de cet élément",
+  "hideItemFields": "Masquer les champs de cet élément",
   "copyThisItem": "Copier cet élément",
   "remove": "Supprimer"
 }

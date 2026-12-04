@@ -148,15 +148,5 @@
   "hair6": "Uliuli ʻōmaʻomaʻo",
   "hair7": "ʻInikō",
   "hair8": "Palaunu",
-  "hair9": "ʻEhu",
-  "look": "Helehelena",
-  "style": "Ke kūlana",
-  "gear": "Nā mea lawe",
-  "extras": "Nā mea hou",
-  "body": "Kino",
-  "faceItem": "Mākaʻikaʻi",
-  "accessory": "Lei ʻā",
-  "previous": "{name} ma mua",
-  "next": "{name} aʻe",
-  "variant": "{current} o {total}"
+  "hair9": "ʻEhu"
 }

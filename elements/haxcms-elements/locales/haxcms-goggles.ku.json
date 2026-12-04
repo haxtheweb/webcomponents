@@ -7,7 +7,7 @@
   "lensFlagSay": "Lensa alê. Beşa ku tu dixwazî ragihînî an jê hêvî dikî hilbijêre.",
   "lensesOffSay": "Lens girtî ne. Pergal wekî her car dixebite; çarçove nîşan didin ku gogil hêj li ser in.",
   "followingSay": "{name} tê şopandin: her tiştê ku wî/wê çêkiriye xêzkirî ye. Li ser her beşê bitikîne da ku bibînî kê din çêkiriye.",
-  "putOnSay": "Tu tiştê ku Future Traveler dibîne dibînî. Nîşanî her tiştî bide da ku bibînî çawa hatiye çêkirin.",
+  "putOnSay": "Tu tiştê ku Future Traveler dibîne dibînî. {lens}",
   "takeOffSay": "Gogil hatin derxistin.",
   "holdingSay": "Li ser {tag} sabît dimîne. Ji bo berdanê Escape bitikîne.",
   "seeItAlone": "Bi tenê bibîne",

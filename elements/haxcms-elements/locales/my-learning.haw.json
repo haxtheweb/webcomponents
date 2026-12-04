@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} ʻaoʻao",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% i pau",
-  "outlineComplete": "Ua pau"
+  "outlineComplete": "Ua pau",
+  "mapNothingTracked": "ʻAʻohe mea ma kēia ʻaoʻao i hahai ʻia, no laila hōʻike ʻia ua kipa ʻia, ʻaʻole pau.",
+  "mapOutlineKey": "Hapa o",
+  "mapRelatedKey": "Nā ʻaoʻao pili",
+  "mapRelatedTo": "Pili i: {names}",
+  "mapShowRelated": "Hōʻike i nā ʻaoʻao pili",
+  "tableRelated": "Nā ʻaoʻao pili",
+  "zoom": "Hoʻonui",
+  "zoomFit": "Hoʻokūpono i ka palapala ʻāina holoʻokoʻa",
+  "zoomIn": "Hoʻonui",
+  "zoomOut": "Hoʻēmi"
 }

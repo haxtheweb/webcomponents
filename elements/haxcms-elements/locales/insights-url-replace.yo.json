@@ -1,0 +1,17 @@
+{
+  "heading": "Rọ́pò àwọn URL",
+  "hint": "Yí ìbẹ̀rẹ̀ àwọn ìjápọ̀ àti orísun mídíà tó bá a mu padà",
+  "find": "URL bẹ̀rẹ̀ pẹ̀lú",
+  "findHelp": "Fún àpẹẹrẹ https://media.example.edu/",
+  "replace": "Rọ́pò pẹ̀lú",
+  "replaceHelp": "Fi í sílẹ̀ ní òfìfo kí àwọn URL lè bẹ̀rẹ̀ pẹ̀lú ìyókù",
+  "preview": "Wá àwọn URL",
+  "matches": "URL {n} lórí ojú-ìwé {pages} bẹ̀rẹ̀ pẹ̀lú {find}.",
+  "matchesOne": "URL 1 lórí ojú-ìwé 1 bẹ̀rẹ̀ pẹ̀lú {find}.",
+  "matchesOnePage": "URL {n} lórí ojú-ìwé 1 bẹ̀rẹ̀ pẹ̀lú {find}.",
+  "none": "Kò sí URL tí ojú-òpó lè yí padà tó bẹ̀rẹ̀ pẹ̀lú {find}.",
+  "value": "URL àtijọ́ àti tuntun",
+  "save": "Rọ́pò àwọn URL",
+  "caption": "Àwọn URL láti rọ́pò",
+  "checkFirst": "A kì í ṣàyẹ̀wò àwọn URL tuntun kí a tó fi pamọ́; ṣe àyẹ̀wò ìjápọ̀ òde lẹ́yìn fífi pamọ́ láti rí i dájú pé wọ́n ń dáhùn."
+}

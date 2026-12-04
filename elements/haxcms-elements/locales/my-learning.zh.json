@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} 页",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "已完成 {percent}%",
-  "outlineComplete": "已完成"
+  "outlineComplete": "已完成",
+  "mapNothingTracked": "此页面上没有任何内容被追踪，因此显示为已访问，而非已完成。",
+  "mapOutlineKey": "所属部分",
+  "mapRelatedKey": "相关页面",
+  "mapRelatedTo": "相关：{names}",
+  "mapShowRelated": "显示相关页面",
+  "tableRelated": "相关页面",
+  "zoom": "缩放",
+  "zoomFit": "显示完整地图",
+  "zoomIn": "放大",
+  "zoomOut": "缩小"
 }

@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Makket it mooglik om siden te wiskjen fia sideaksjes, oersjochaksjes en besibbe behearstappen.",
   "outlineDesignerFeatureLabel": "Oersjochûntwerper",
   "outlineDesignerFeatureDescription": "Skeakelet ark foar websteestruktuer yn, ynklusyf oersjochaksjes en behearoperaasjes foar struktuer.",
-  "styleGuideFeatureLabel": "Stylgids",
-  "styleGuideFeatureDescription": "Toant tagong ta de stylgids yn behearark en fluchkeppelings fan kommando-sykjen.",
   "insightsFeatureLabel": "Rapporten",
   "insightsFeatureDescription": "Skeakelet rapporten yn behear en kommando-sykjen yn, sadat analyze- en ynsjochwerjeften beskikber binne.",
   "siteManifestFeatureLabel": "Websteeynstellings",
   "siteManifestFeatureDescription": "Beheart de seksjes fan websteeynstellings foar details, blokken en bewurkerkonfiguraasje.",
   "themeManifestFeatureLabel": "Temaynstellings",
   "themeManifestFeatureDescription": "Skeakelet de seksje Uterlik/Tema-ynstellings yn it websteebehear yn.",
+  "paletteFeatureLabel": "Palet feroarje",
+  "paletteFeatureDescription": "Lit eigners fan de webstek it kleurpalet feroarje. Set út om it palet te hâlden dat de bouset ynstelt.",
   "authorManifestFeatureLabel": "Auteursynstellings",
   "authorManifestFeatureDescription": "Skeakelet ynstellings foar auteursprofyl en auteursmetadata yn it websteebehear yn.",
   "seoManifestFeatureLabel": "SEO-ynstellings",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Online media sykje",
   "onlineMediaFeatureDescription": "Skeakelet online media-yntegraasjes en mediaboarnen op ôfstân yn.",
   "communityFeatureLabel": "Mienskipsútrin",
-  "communityFeatureDescription": "Skeakelet mienskipsrelatearre kommando-sykkontekst en op útrin rjochte aksjes yn."
+  "communityFeatureDescription": "Skeakelet mienskipsrelatearre kommando-sykkontekst en op útrin rjochte aksjes yn.",
+  "changed": "feroare",
+  "featureOff": "{label} út",
+  "featureOn": "{label} oan",
+  "featuresOnCount": "{on} fan {total} oan"
 }

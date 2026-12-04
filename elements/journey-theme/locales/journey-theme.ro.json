@@ -7,5 +7,7 @@
   "siteSections": "Secțiunile site-ului",
   "pageOfTotal": "Pagina {current} din {total}",
   "siteGenerated": "Site generat: {date}",
-  "licenseGraphic": "Grafica {license}"
+  "licenseGraphic": "Grafica {license}",
+  "addBanner": "Adaugă un banner",
+  "addBannerHint": "Fă dublu clic sau plasează o imagine aici"
 }

@@ -14,5 +14,13 @@
   "selectAllButton": "Sankhani Zonse",
   "deselectAllButton": "Osasankha Zonse",
   "selectedOfAvailable": "{selected} zasankhidwa / {total} zilipo",
-  "savingBlocksFailed": "Kusunga zipika kwalephera: {error}"
+  "savingBlocksFailed": "Kusunga zipika kwalephera: {error}",
+  "blockOff": "{title} yazimitsidwa",
+  "blockOn": "{title} yayatsidwa",
+  "blocksChanged": "Zigawo {count}",
+  "changed": "zasinthidwa",
+  "closePreview": "Tsekani chiwonetsero",
+  "groupActions": "Zigawo za {category}",
+  "groupCount": "{selected} mwa {total} zayatsidwa",
+  "previewOf": "Onani {title}"
 }

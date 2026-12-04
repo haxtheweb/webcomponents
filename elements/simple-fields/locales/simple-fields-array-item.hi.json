@@ -2,7 +2,8 @@
   "reorderThisItem": "इस आइटम का क्रम बदलें",
   "up": "ऊपर",
   "down": "नीचे",
-  "toggleExpand": "विस्तार टॉगल करें",
+  "showItemFields": "इस आइटम के सभी फ़ील्ड दिखाएँ",
+  "hideItemFields": "इस आइटम के फ़ील्ड छिपाएँ",
   "copyThisItem": "इस आइटम की प्रतिलिपि बनाएँ",
   "remove": "हटाएँ"
 }

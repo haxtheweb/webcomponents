@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Nõua enne saidi laadimist pidevalt uuenevat brauserit.",
   "unableToLoadSiteDetails": "Saidi üksikasju ei õnnestunud laadida.",
   "noSiteDetails": "Saidi üksikasju pole saadaval.",
-  "save": "Salvesta"
+  "save": "Salvesta",
+  "changed": "muudetud",
+  "off": "Väljas",
+  "on": "Sees",
+  "titleRequired": "Sisesta saidi pealkiri."
 }

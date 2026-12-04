@@ -165,6 +165,19 @@
     return fixtureCache[name].then((d) => JSON.parse(JSON.stringify(d)));
   }
   let sitesState = null;
+  // archived sites: the fixture's, plus any archived in this visit
+  const archivedSites = [];
+  let archivedLoaded = null;
+  function loadArchived() {
+    if (!archivedLoaded) {
+      archivedLoaded = fixture("archivedSites.json").then((d) => {
+        const items =
+          d && d.data && Array.isArray(d.data.items) ? d.data.items : [];
+        items.forEach((item) => archivedSites.push(item));
+      });
+    }
+    return archivedLoaded;
+  }
   async function sites() {
     if (!sitesState) {
       sitesState = await fixture(
@@ -366,8 +379,101 @@
       if (index === -1) {
         return notFound("Site not found");
       }
-      items.splice(index, 1);
-      return [200, ok({ detail: "Site archived", name: req.path.siteName })];
+      await loadArchived();
+      const archived = items.splice(index, 1)[0];
+      // the archive keeps it, under name, name-1 ... like the backends
+      let archivedName = req.path.siteName;
+      for (
+        let i = 1;
+        archivedSites.some((a) => a.archivedName === archivedName);
+        i++
+      ) {
+        archivedName = `${req.path.siteName}-${i}`;
+      }
+      archived.archivedName = archivedName;
+      archived.metadata.site.status = Object.assign(
+        {},
+        archived.metadata.site.status || {},
+        { archived: true },
+      );
+      archivedSites.push(archived);
+      return [
+        200,
+        ok({ detail: "Site archived", name: req.path.siteName, archivedName }),
+      ];
+    },
+  );
+  // --- archived sites (haxtheweb/issues#3455) --------------------------------
+  route("GET", "/archived-sites", "listArchivedSites", USER, async () => {
+    await loadArchived();
+    return [
+      200,
+      ok({
+        id: "archived-sites",
+        title: "Archived sites",
+        metadata: { pageCount: 0 },
+        items: JSON.parse(JSON.stringify(archivedSites)),
+      }),
+    ];
+  });
+  route(
+    "POST",
+    "/archived-sites/{archivedName}/restore",
+    "restoreArchivedSite",
+    USER,
+    async (req) => {
+      await loadArchived();
+      const state = await sites();
+      const index = archivedSites.findIndex(
+        (a) => a.archivedName === req.path.archivedName,
+      );
+      if (index === -1) {
+        return notFound("Site not found");
+      }
+      const site = archivedSites[index];
+      const name = site.metadata.site.name;
+      if (findSite(state, name)) {
+        return [
+          409,
+          {
+            status: 409,
+            data: { message: `A site named "${name}" already exists` },
+          },
+        ];
+      }
+      archivedSites.splice(index, 1);
+      delete site.archivedName;
+      delete site.metadata.site.status.archived;
+      siteItems(state).push(site);
+      return [
+        200,
+        ok({
+          detail: "Site restored",
+          name,
+          archivedName: req.path.archivedName,
+        }),
+      ];
+    },
+  );
+  route(
+    "POST",
+    "/archived-sites/{archivedName}/download",
+    "downloadArchivedSite",
+    USER,
+    async (req) => {
+      await loadArchived();
+      if (
+        !archivedSites.some((a) => a.archivedName === req.path.archivedName)
+      ) {
+        return notFound("Site not found");
+      }
+      return [
+        200,
+        ok({
+          link: `${DEMO_DIR}downloadSite.json`,
+          name: `${req.path.archivedName}.zip`,
+        }),
+      ];
     },
   );
   route(

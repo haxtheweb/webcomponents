@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "საიტის ჩონჩხის ჩამოტვირთვა ვერ მოხერხდა.",
   "saveTemplateNotConfigured": "შაბლონის შენახვის endpoint არ არის კონფიგურირებული.",
   "savedToTemplates": "{siteName} შენახულია შაბლონებში!",
-  "unableToSaveTemplate": "საიტის შაბლონად შენახვა ვერ მოხერხდა."
+  "unableToSaveTemplate": "საიტის შაბლონად შენახვა ვერ მოხერხდა.",
+  "siteStatus": "საიტის სტატუსი",
+  "pageCheckFix": "გასასწორებელი: {count}",
+  "pageCheckReview": "გადასახედი: {count}",
+  "pageCheckClear": "გვერდის შემოწმება წარმატებულია",
+  "unpublishedChanges": "გამოუქვეყნებელი: {count}",
+  "published": "გამოქვეყნებულია",
+  "pageCheckNotRun": "გვერდის შემოწმება არ ჩატარებულა",
+  "runPageCheck": "გვერდის შემოწმების გაშვება",
+  "archived": "დაარქივებული",
+  "restore": "აღდგენა",
+  "siteRestored": "{siteName} აღდგენილია",
+  "siteRestoreFailed": "{siteName}-ის აღდგენა ვერ მოხერხდა",
+  "siteDownloadFailed": "{siteName}-ის ჩამოტვირთვა ვერ მოხერხდა"
 }

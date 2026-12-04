@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Белгішені таңдаңыз",
+  "searchIcons": "Белгішелерді іздеу",
+  "noIcon": "Белгіше жоқ",
+  "noIconsFoundFor": "\"{search}\" үшін белгішелер табылмады",
+  "noIconsAvailable": "Қолжетімді белгішелер жоқ",
+  "showingIcons": "{total} белгішенің {shown}"
+}

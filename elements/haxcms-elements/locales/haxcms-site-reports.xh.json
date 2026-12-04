@@ -1,0 +1,20 @@
+{
+  "scope": "Ububanzi",
+  "wholeSite": "Isiza sonke",
+  "thisPageAndBelow": "Eli phepha nangaphantsi",
+  "rescan": "Skena kwakhona",
+  "exportCsv": "Thumela ngaphandle i-CSV",
+  "density": "Ukuxinana kwemiqolo",
+  "densityCompact": "Ixinene",
+  "densityDefault": "Ikhululekile",
+  "densityRoomy": "Inendawo eninzi",
+  "scanning": "Kuskenwa {done} kwezingu-{total}…",
+  "loadingRules": "Kulayishwa imithetho…",
+  "scanned": "Kuskenwe amaphepha angu-{pages} kwibhrawuza yakho {when} · iziphumo azigcinwa",
+  "scannedOne": "Kuskenwe iphepha eli-1 kwibhrawuza yakho {when} · iziphumo azigcinwa",
+  "justNow": "kanye ngoku",
+  "minutesAgo": "kwimizuzu engu-{n} edlulileyo",
+  "scanFailed": "Ukuskena akugqitywanga.",
+  "tryAgain": "Zama kwakhona",
+  "noScreen": "Esi sikrini asikafumaneki."
+}

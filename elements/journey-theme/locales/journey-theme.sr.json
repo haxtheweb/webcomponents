@@ -7,5 +7,7 @@
   "siteSections": "Одељци сајта",
   "pageOfTotal": "Страница {current} од {total}",
   "siteGenerated": "Сајт генерисан: {date}",
-  "licenseGraphic": "Графика лиценце {license}"
+  "licenseGraphic": "Графика лиценце {license}",
+  "addBanner": "Додај банер",
+  "addBannerHint": "Двапут кликните или превуците слику овде"
 }

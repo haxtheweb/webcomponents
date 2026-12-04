@@ -32,5 +32,8 @@
   "answered": "Besvart",
   "done": "Ferdig",
   "percentComplete": "{percent} % fullført",
-  "complete": "Fullført"
+  "complete": "Fullført",
+  "editorTools": "Redigeringsverktøy",
+  "showTracked": "Vis hva som spores",
+  "showTrackedDetail": "Flagger hver blokk på siden: hva som teller for fremdriften, hva som sender data og hva ingen har deklarert. Bare personer som kan redigere dette nettstedet, ser dette."
 }

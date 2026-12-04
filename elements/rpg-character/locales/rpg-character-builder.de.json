@@ -148,15 +148,5 @@
   "hair6": "Blaugrün",
   "hair7": "Indigo",
   "hair8": "Braun",
-  "hair9": "Blond",
-  "look": "Aussehen",
-  "style": "Outfit",
-  "gear": "Ausrüstung",
-  "extras": "Extras",
-  "body": "Körper",
-  "faceItem": "Brille",
-  "accessory": "Halsschmuck",
-  "previous": "Vorheriges {name}",
-  "next": "Nächstes {name}",
-  "variant": "{current} von {total}"
+  "hair9": "Blond"
 }

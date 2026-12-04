@@ -32,5 +32,8 @@
   "answered": "Dijawab",
   "done": "Selesai",
   "percentComplete": "{percent}% selesai",
-  "complete": "Selesai"
+  "complete": "Selesai",
+  "editorTools": "Alat editor",
+  "showTracked": "Tampilkan yang dilacak",
+  "showTrackedDetail": "Menandai setiap blok di halaman: apa yang dihitung untuk kemajuan, apa yang mengirim data, dan apa yang belum dideklarasikan siapa pun. Hanya orang yang dapat mengedit situs ini yang melihatnya."
 }

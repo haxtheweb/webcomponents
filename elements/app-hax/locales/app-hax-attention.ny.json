@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Zikufunika chidwi chanu",
+  "needsAttentionLabel": "Zikufunika chidwi chanu: {summary}",
+  "pageCheck": "Kuyang'ana tsamba",
+  "notPublished": "Sizinasindikizidwe panobe",
+  "sitesToFix": "Mawebusayiti {count} oti mukonze",
+  "siteToFix": "Webusayiti 1 yoti mukonze",
+  "sitesToReview": "{count} zoti muwunikenso",
+  "sitesUnpublished": "{count} zokhala ndi zosintha zosasindikizidwa",
+  "allClear": "Mawebusayiti anu onse ali bwino",
+  "nothingYet": "Palibe chomwe chikufunika chidwi chanu",
+  "pageCheckFix": "Kuyang'ana tsamba: {count} zoti mukonze",
+  "pageCheckReview": "Kuyang'ana tsamba: {count} zoti muwunikenso",
+  "unpublishedChange": "Kusintha 1 kosasindikizidwa",
+  "unpublishedChanges": "Zosintha {count} zosasindikizidwa"
+}

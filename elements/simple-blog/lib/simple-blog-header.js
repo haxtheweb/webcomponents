@@ -92,8 +92,6 @@ class SimpleBlogHeader extends SimpleColors {
           text-indent: -9999px;
           border: 3px solid light-dark(white, var(--ddd-accent-6, #f5f5f5));
           background-color: light-dark(white, #111);
-          -webkit-box-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
-          -moz-box-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
           box-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
           /* force logo icon color to be visible on both light and dark backgrounds */
           --simple-icon-color: light-dark(#111111, #f5f5f5);

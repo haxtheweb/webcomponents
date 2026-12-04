@@ -3,13 +3,19 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { LitElement, html, css } from "lit";
-class CollectionsThemeBanner extends LitElement {
+import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
+import { HAXCMSInPlaceDrafts } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSInPlaceDrafts.js";
+class CollectionsThemeBanner extends HAXCMSInPlaceDrafts(LitElement) {
   static get properties() {
     return {
       image: { type: String },
       sitename: { type: String },
       pagetitle: { type: String },
       logo: { type: String },
+      // in-place addresses of what the banner shows (set by the theme):
+      // the image is the page's own or the site's, the title the page's
+      imageAddress: { type: String, attribute: "image-address" },
+      titleAddress: { type: String, attribute: "title-address" },
     };
   }
 
@@ -19,6 +25,8 @@ class CollectionsThemeBanner extends LitElement {
     this.sitename = "";
     this.pagetitle = "";
     this.logo = null;
+    this.imageAddress = "";
+    this.titleAddress = "";
   }
 
   static get styles() {
@@ -49,6 +57,12 @@ class CollectionsThemeBanner extends LitElement {
           }
         }
 
+        /* logged in: the image's in-place wrapper is the banner itself */
+        .image-field[available] {
+          display: block;
+          max-width: none;
+          border-radius: 0;
+        }
         .image-text {
           /* DDD navy panel (the .company precedent) instead of a raw rgba */
           background: var(--ddd-theme-default-nittanyNavy, #001e44);
@@ -148,22 +162,55 @@ class CollectionsThemeBanner extends LitElement {
 
   render() {
     return html`
-      <div class="wrap" style="background-image:url('${this.image}')">
-        <div class="image-text">
-          ${this.pagetitle ? html`<h1>${this.pagetitle}</h1>` : ``}
-        </div>
-      </div>
+      <haxcms-in-place
+        class="image-field"
+        inset
+        address="${this.imageAddress || ""}"
+        .value="${this.image}"
+        ><div
+          class="wrap"
+          style="background-image:url('${this.inPlaceDraft(
+            this.imageAddress,
+            this.image,
+          )}')"
+        >
+          <div class="image-text">
+            ${
+              this.pagetitle
+                ? html`<h1>
+                    <haxcms-in-place address="${this.titleAddress || ""}"
+                      ><span data-in-place-text
+                        >${this.pagetitle}</span
+                      ></haxcms-in-place
+                    >
+                  </h1>`
+                : ``
+            }
+          </div>
+        </div></haxcms-in-place
+      >
       <div class="branding">
         <div class="logo">
-          <img
-            src="${this.logo}"
-            alt="${this.sitename}"
-            decoding="async"
-            fetchpriority="low"
-          />
+          <haxcms-in-place address="site:logo" .value="${this.logo}"
+            ><img
+              src="${this.inPlaceDraft("site:logo", this.logo)}"
+              alt="${this.sitename}"
+              decoding="async"
+              fetchpriority="low"
+          /></haxcms-in-place>
         </div>
         <div class="company">
-          ${this.sitename ? html`<h2>${this.sitename}</h2>` : ``}
+          ${
+            this.sitename
+              ? html`<h2>
+                  <haxcms-in-place address="site:title"
+                    ><span data-in-place-text
+                      >${this.sitename}</span
+                    ></haxcms-in-place
+                  >
+                </h2>`
+              : ``
+          }
         </div>
       </div>
     `;

@@ -7,5 +7,7 @@
   "siteSections": "Amacandelo esayithi",
   "pageOfTotal": "Iphepha {current} kwezi {total}",
   "siteGenerated": "Isayithi yenziwe: {date}",
-  "licenseGraphic": "Umfanekiso we-{license}"
+  "licenseGraphic": "Umfanekiso we-{license}",
+  "addBanner": "Yongeza ibhena",
+  "addBannerHint": "Cofa kabini, okanye uwise umfanekiso apha"
 }

@@ -1,0 +1,12 @@
+{
+  "starting": "Käynnistetään mikrofonia",
+  "record": "Tallenna",
+  "stop": "Pysäytä",
+  "recordAgain": "Tallenna uudelleen",
+  "preview": "Esikuuntele",
+  "pausePreview": "Tauko",
+  "save": "Tallenna",
+  "recordingTime": "Tallennusaika",
+  "recordingStarted": "Tallennus aloitettu",
+  "recordingStopped": "Tallennus pysäytetty"
+}

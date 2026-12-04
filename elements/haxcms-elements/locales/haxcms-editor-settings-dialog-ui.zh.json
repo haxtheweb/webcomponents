@@ -9,5 +9,6 @@
   "novice": "新手",
   "expert": "专家",
   "toolbarPreviewAlt": "{audience}编辑工具栏预览",
-  "savingEditorSettingsFailed": "保存编辑器设置失败：{error}"
+  "savingEditorSettingsFailed": "保存编辑器设置失败：{error}",
+  "changed": "已更改"
 }

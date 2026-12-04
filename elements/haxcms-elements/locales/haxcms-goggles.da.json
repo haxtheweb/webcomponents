@@ -7,7 +7,7 @@
   "lensFlagSay": "Flaglinse. Vælg den del, du vil rapportere eller ønske noget for.",
   "lensesOffSay": "Linser slået fra. Systemet virker som normalt; kanterne viser, at brillerne stadig er på.",
   "followingSay": "Følger {name}: alt, hvad de har lavet, er fremhævet. Klik på en hvilken som helst del for at se, hvem der ellers har lavet den.",
-  "putOnSay": "Du ser det, Future Traveler ser. Peg på hvad som helst for at se, hvordan det er lavet.",
+  "putOnSay": "Du ser, hvad Future Traveler ser. {lens}",
   "takeOffSay": "Briller af.",
   "holdingSay": "Holder fast på {tag}. Tryk på Escape for at give slip.",
   "seeItAlone": "Se den alene",

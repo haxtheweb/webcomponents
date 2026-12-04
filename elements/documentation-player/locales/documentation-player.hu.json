@@ -42,5 +42,6 @@
   "loadFailed": "Nem sikerült betölteni",
   "reviewed": "Bemutató ellenőrizve",
   "awaitingReview": "Bemutató ellenőrzésre vár",
-  "stale": "A bemutató elavult lehet"
+  "stale": "A bemutató elavult lehet",
+  "topics": "Témakörök"
 }

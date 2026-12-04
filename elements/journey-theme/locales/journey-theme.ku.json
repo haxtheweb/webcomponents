@@ -7,5 +7,7 @@
   "siteSections": "Beşên malperê",
   "pageOfTotal": "Rûpel {current} ji {total}",
   "siteGenerated": "Malper hat çêkirin: {date}",
-  "licenseGraphic": "Grafîka {license}"
+  "licenseGraphic": "Grafîka {license}",
+  "addBanner": "Banerekê zêde bike",
+  "addBannerHint": "Du caran bitikîne, an wêneyekî bavêje vir"
 }

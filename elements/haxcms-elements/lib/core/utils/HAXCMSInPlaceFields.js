@@ -83,6 +83,54 @@ const FIELDS = {
       label: "authorImage",
       capability: "authorManifest",
     },
+    // the site's logo (the SEO settings' "Favicon"), sized into the site's
+    // icons by the backends
+    logo: {
+      operation: "setLogo",
+      key: "logo",
+      kind: "image",
+      required: false,
+      label: "logo",
+      capability: "seoManifest",
+    },
+    // a field kind is changed in its panel, with one simple-fields input
+    license: {
+      operation: "setLicense",
+      key: "license",
+      kind: "field",
+      input: "select",
+      options: "licenses",
+      required: true,
+      label: "license",
+      capability: "authorManifest",
+    },
+    authorEmail: {
+      operation: "setAuthorEmail",
+      key: "authorEmail",
+      kind: "field",
+      input: "email",
+      required: false,
+      label: "authorEmail",
+      capability: "authorManifest",
+    },
+    authorSocialLink: {
+      operation: "setAuthorSocialLink",
+      key: "authorSocialLink",
+      kind: "field",
+      input: "url",
+      required: false,
+      label: "authorSocialLink",
+      capability: "authorManifest",
+    },
+    authorSocialLink2: {
+      operation: "setAuthorSocialLink2",
+      key: "authorSocialLink2",
+      kind: "field",
+      input: "url",
+      required: false,
+      label: "authorSocialLink2",
+      capability: "authorManifest",
+    },
   },
   page: {
     title: {
@@ -105,6 +153,15 @@ const FIELDS = {
       kind: "icon",
       required: false,
       label: "pageIcon",
+    },
+    // metadata.tags, a comma separated list, through updateItem setTags
+    tags: {
+      operation: "setTags",
+      key: "tags",
+      kind: "field",
+      input: "tags",
+      required: false,
+      label: "pageTags",
     },
     // metadata.image, through updateItem setImage (both backends)
     image: {
@@ -130,6 +187,12 @@ export const IN_PLACE_FIELD_LABELS = {
   bannerAlt: "Banner alt text",
   authorName: "Author name",
   authorImage: "Author image",
+  logo: "Logo",
+  license: "License",
+  authorEmail: "Author email",
+  authorSocialLink: "Social link",
+  authorSocialLink2: "Second social link",
+  pageTags: "Page tags",
 };
 
 // every operation @site/updateSiteDetails accepts (the backends hold the
@@ -142,6 +205,11 @@ export const SITE_DETAIL_OPERATIONS = [
   "setImageAlt",
   "setAuthorName",
   "setAuthorImage",
+  "setLogo",
+  "setLicense",
+  "setAuthorEmail",
+  "setAuthorSocialLink",
+  "setAuthorSocialLink2",
 ];
 
 const SCOPE_EVENT = {

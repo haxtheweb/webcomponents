@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Не ўдалося загрузіць налады SEO.",
   "noSeoSettings": "Няма даступных налад SEO.",
   "normalizeSlugs": "Нармалізаваць slug",
-  "save": "Захаваць"
+  "save": "Захаваць",
+  "changed": "зменена",
+  "hasChanges": "ёсць змены",
+  "off": "Выкл.",
+  "on": "Укл.",
+  "seo": "SEO"
 }

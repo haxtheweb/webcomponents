@@ -23,6 +23,7 @@
   "x": "X",
   "demoLabel": "Bu demo haqqında",
   "demoTag": "Demo",
+  "demoOptions": "Demo seçimləri",
   "demoNotice": "Burada backend yoxdur, ona görə etdiyiniz heç bir dəyişiklik saxlanmır.",
   "demoNoticeShort": "Heç nə saxlanmır.",
   "githubLink": "GitHub-da HAX",

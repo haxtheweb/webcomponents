@@ -9,5 +9,6 @@
   "novice": "Prinċipjant",
   "expert": "Espert",
   "toolbarPreviewAlt": "Preview tat-toolbar tal-editjar għal {audience}",
-  "savingEditorSettingsFailed": "Is-salvataġġ tal-issettjar tal-editur falla: {error}"
+  "savingEditorSettingsFailed": "Is-salvataġġ tal-issettjar tal-editur falla: {error}",
+  "changed": "mibdul"
 }

@@ -688,25 +688,33 @@ class TwentySixTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
                                     icon="icons:folder-open"
                                     aria-hidden="true"
                                   ></simple-icon-lite>
-                                  <span class="category-list">
-                                    ${tags.map(
-                                      (tag, index) => html`
-                                        <a
-                                          href="${this._tagLink(tag)}"
-                                          @click="${this._preventInEditMode}"
-                                        >
-                                          ${tag}
-                                        </a>
-                                        ${
-                                          index < tags.length - 1
-                                            ? html`<span class="separator"
-                                                >,</span
-                                              >`
-                                            : ``
-                                        }
-                                      `,
-                                    )}
-                                  </span>
+                                  <haxcms-in-place
+                                    address="${
+                                      this.activeId
+                                        ? `page:tags:${this.activeId}`
+                                        : ""
+                                    }"
+                                    .value="${tags.join(",")}"
+                                    ><span class="category-list">
+                                      ${tags.map(
+                                        (tag, index) => html`
+                                          <a
+                                            href="${this._tagLink(tag)}"
+                                            @click="${this._preventInEditMode}"
+                                          >
+                                            ${tag}
+                                          </a>
+                                          ${
+                                            index < tags.length - 1
+                                              ? html`<span class="separator"
+                                                  >,</span
+                                                >`
+                                              : ``
+                                          }
+                                        `,
+                                      )}
+                                    </span></haxcms-in-place
+                                  >
                                 </span>
                               `
                             : ``

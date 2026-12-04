@@ -1,4 +1,5 @@
 import { fixture, expect, html, waitUntil } from "@open-wc/testing";
+import { render } from "lit";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import { UserScaffoldInstance } from "@haxtheweb/user-scaffold/user-scaffold.js";
 import "../journey-theme.js";
@@ -248,7 +249,19 @@ describe("journey-theme store-driven rendering", () => {
       "page:title:about",
       "page:description:about",
       "page:title:guide",
+      // a child page's avatar: its own image
+      "page:image:about-team",
     ]);
+    // the avatar's wrapper sits outside its link, so no button is in a link
+    const avatar = root.querySelector(
+      'haxcms-in-place[address="page:image:about-team"]',
+    );
+    expect(
+      avatar.firstElementChild.classList.contains("child-page-link"),
+    ).to.equal(true);
+    expect(root.querySelector("a.child-page-link haxcms-in-place")).to.equal(
+      null,
+    );
     // the hero heading is not a link while its values can be edited, so a
     // click on the title edits it rather than going home
     expect(root.querySelector("header .author > a")).to.equal(null);
@@ -269,6 +282,46 @@ describe("journey-theme store-driven rendering", () => {
     store.jwt = savedLogin.jwt;
     store.appSettings = savedLogin.appSettings;
     element.isLoggedIn = false;
+  });
+
+  it("draws a child page's avatar: its image, a pick, else its first letter", async () => {
+    const element = await fixture(html`<journey-theme></journey-theme>`);
+    await element.updateComplete;
+    const box = document.createElement("div");
+    const draw = (child) => {
+      render(element._childAvatar(child), box);
+      return box.querySelector("haxcms-in-place");
+    };
+    const team = { id: "about-team", title: "Team", slug: "team" };
+    // its own image, addressed to the page
+    let field = draw({ ...team, metadata: { image: "assets/team.png" } });
+    expect(field.getAttribute("address")).to.equal("page:image:about-team");
+    expect(box.querySelector("img").getAttribute("src")).to.equal(
+      "assets/team.png",
+    );
+    // a picked image is drawn before it is saved
+    element._inPlaceDrafts = { "page:image:about-team": "assets/new.png" };
+    draw({ ...team, metadata: { image: "assets/team.png" } });
+    expect(box.querySelector("img").getAttribute("src")).to.equal(
+      "assets/new.png",
+    );
+    element._inPlaceDrafts = {};
+    // no image of its own: the author's
+    field = draw({ ...team, metadata: {} });
+    expect(field.getAttribute("address")).to.equal("site:authorImage");
+    expect(box.querySelector("img").getAttribute("src")).to.equal(
+      "assets/author.png",
+    );
+    // no image anywhere: the first letter, never a broken image
+    const savedAuthor = element.manifest.metadata.author;
+    element.manifest.metadata.author = { name: "Journey Author" };
+    draw({ ...team, metadata: {} });
+    expect(box.querySelector("img")).to.equal(null);
+    const initial = box.querySelector(".child-page-initial");
+    expect(initial.textContent).to.equal("T");
+    expect(initial.getAttribute("aria-hidden")).to.equal("true");
+    expect(box.querySelector("a").getAttribute("aria-label")).to.equal("Team");
+    element.manifest.metadata.author = savedAuthor;
   });
 
   it("draws a picked icon before it is saved", async () => {

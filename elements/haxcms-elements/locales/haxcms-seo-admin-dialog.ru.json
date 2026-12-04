@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Не удалось загрузить настройки SEO.",
   "noSeoSettings": "Нет доступных настроек SEO.",
   "normalizeSlugs": "Нормализовать slug",
-  "save": "Сохранить"
+  "save": "Сохранить",
+  "changed": "изменено",
+  "hasChanges": "есть изменения",
+  "off": "Выкл.",
+  "on": "Вкл.",
+  "seo": "SEO"
 }

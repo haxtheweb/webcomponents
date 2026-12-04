@@ -2,7 +2,8 @@
   "reorderThisItem": "จัดลำดับรายการนี้ใหม่",
   "up": "ขึ้น",
   "down": "ลง",
-  "toggleExpand": "สลับการขยาย",
+  "showItemFields": "แสดงฟิลด์ทั้งหมดของรายการนี้",
+  "hideItemFields": "ซ่อนฟิลด์ของรายการนี้",
   "copyThisItem": "คัดลอกรายการนี้",
   "remove": "นำออก"
 }

@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Hazvigoneke kurodha marongerwo eSEO.",
   "noSeoSettings": "Hapana marongerwo eSEO aripo.",
   "normalizeSlugs": "Ruramisa ma slug",
-  "save": "Chengeta"
+  "save": "Chengeta",
+  "changed": "zvachinjwa",
+  "hasChanges": "ine shanduko",
+  "off": "Zvakadzimwa",
+  "on": "Zvakabatidzwa",
+  "seo": "SEO"
 }

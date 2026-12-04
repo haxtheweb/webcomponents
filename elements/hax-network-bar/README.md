@@ -39,28 +39,41 @@ Below 900px, and on touch screens where there is no hover, the icons fold into o
 The bar is playful on purpose, and all of it answers hover and keyboard focus alike. Nothing moves for a visitor who asks for less motion; the colors still change.
 
 - **Discord** talks and **GitHub** pushes, each taking a color; **Install HAX** pops and its arrow drops in.
-- **The Future Traveler** tears through every era he has been to while you hover, and goes back to today when you leave. A click keeps the next era (`remix()`, or set `traveler-era`).
+- **The Future Traveler**, hovered today, remixes the other eras a block at a time, like turning a puzzle cube, then every block comes back to today and his bulb lights. Hovered in another era, he plays that era's own small motion. A click keeps the next era (`remix()`, or set `traveler-era`). Nothing flashes or changes faster than three times a second.
 
 ### The Future Traveler across time
 
-He has collected the best ideas of every era, so the same icon can be drawn the way each era would have drawn it. `lib/hax-future-traveler.js` holds them (`HAX_TRAVELER_ERAS`, `futureTraveler(era, tint)`, `HaxFutureTravelerStyles`), one for each style HAX's posters tell the story of the pillars in ([haxtheweb/art](https://github.com/haxtheweb/art/tree/main/haxtheweb/posters)), plus two that have no poster yet (`wartime` and `flash`), drawn for the periods learn.hax.cloud teaches in:
+He has collected the best ideas of every era, so the same icon can be drawn the way each era would have drawn it. Every era follows the era contract ([haxtheweb/issues#3462](https://github.com/haxtheweb/issues/issues/3462)): it keeps his five parts (helmet, wordmark, goggle band, lenses, bulb) and lens centers, names the HAX pillar it stands on and its leap in how people share ideas, and its cultural callbacks are things people gathered around.
 
-| `traveler-era` | Era                                            |
-| -------------- | ---------------------------------------------- |
-| `now`          | Today, the icon as it ships                    |
-| `steam`        | 1880s steam age                                |
-| `nouveau`      | 1900s modern marvel                            |
-| `deco`         | 1920s roaring twenties                         |
-| `wartime`      | 1940s home front poster                        |
-| `tomorrow`     | 1960s world of tomorrow, in any pillar's color |
-| `rainbow`      | 1970s rainbow                                  |
-| `stripes`      | 1980s corporate                                |
-| `neon`         | 1980s cyberpunk                                |
-| `handheld`     | Handheld, four greens                          |
-| `web`          | 1990s early web                                |
-| `polygon`      | 32-bit polygons                                |
-| `flash`        | 2000s web cartoon                              |
-| `terminal`     | Terminal                                       |
+- `lib/hax-future-traveler.js`: the drawings and motion (`HAX_TRAVELER_ERAS`, `futureTraveler(era, tint)`, `futureTravelerMix(cells, tints)` for today's remix, `HaxFutureTravelerStyles`)
+- `lib/hax-future-traveler-registry.js`: each era's full record (phrase, then and now, threads, palette, cheat code, the names goggles voice listens for), for pages that explain the eras; the bar never loads it
+- the sounds and goggles tint for each era are in `@haxtheweb/haxcms-elements/lib/core/ui/haxcms-goggles-eras.js`, auditioned in its soundboard demo (`demo/goggles-soundboard.html?era=<id>`)
+
+| `traveler-era` | Era                         | Pillar            | Leap         | Cheat code      |
+| -------------- | --------------------------- | ----------------- | ------------ | --------------- |
+| `now`          | Today, the icon as it ships | All               | Network      | `REMIX`         |
+| `cave`         | Cave walls                  | Sustainable       | Record       | `FIRELIGHT`     |
+| `egypt`        | Egypt                       | Platform agnostic | Carry        | `PAPYRUS`       |
+| `phoenicia`    | Phoenicia                   | Accessible        | Standardize  | `SETSAIL`       |
+| `rome`         | Rome                        | Ubiquity          | Connect      | `ALLROADS`      |
+| `scribes`      | Scholars and scribes        | Free and open     | Preserve     | `SCRIPTORIUM`   |
+| `press`        | Printing press              | Efficient         | Copy         | `MOVABLETYPE`   |
+| `renaissance`  | Renaissance                 | Remixable         | Imagine      | `FLYINGMACHINE` |
+| `steam`        | 1880s steam age             | Extensible        | Mechanize    | `FULLSTEAM`     |
+| `nouveau`      | 1900s modern marvel         | Ubiquity          | Connect      | `DOTDASH`       |
+| `deco`         | 1920s roaring twenties      | Accessible        | Broadcast    | `ONAIR`         |
+| `wartime`      | 1940s home front            | Sustainable       | Compute      | `CODEBREAKER`   |
+| `tomorrow`     | 1960s world of tomorrow     | All               | Broadcast    | `LIFTOFF`       |
+| `rainbow`      | 1970s rainbow               | Remixable         | Express      | `DISCO`         |
+| `stripes`      | 1980s home computer         | Free and open     | Personalize  | `GARAGE`        |
+| `neon`         | 1980s cyberpunk             | Ubiquity          | Imagine      | `INSERTCOIN`    |
+| `handheld`     | Handheld, four greens       | Platform agnostic | Carry        | `LINKCABLE`     |
+| `genx`         | 1990s Gen X                 | Remixable         | Express      | `REBUILD`       |
+| `web`          | 1990s early web             | Free and open     | Network      | `GEOCITIES`     |
+| `polygon`      | 64-bit polygons             | Extensible        | Connect      | `FOURPLAYER`    |
+| `terminal`     | 1999 terminal               | Free and open     | Imagine      | `DARKWEB`       |
+| `flash`        | 2000s web cartoon           | Efficient         | Personalize  | `PRELOADER`     |
+| `future`       | A ubiquitous future         | All               | Co-construct | `WARPSPEED`     |
 
 The bar loads that file, and adopts its styles, the first time the traveler is hovered, focused or clicked, so a page that never touches him never downloads it.
 

@@ -61,7 +61,6 @@
   "displayMode1": "Modo 1",
   "displayMode2": "Modo 2",
   "twoWindows": "Dos ventanas",
-  "debugData": "Depurar datos",
   "notGraded": "Sin calificar",
   "gradeValue": "{score} de {points}",
   "studentPosition": "Estudiante {current} / {total}",

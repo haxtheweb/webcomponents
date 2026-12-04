@@ -32,5 +32,8 @@
   "answered": "Përgjigjur",
   "done": "Bërë",
   "percentComplete": "{percent}% e përfunduar",
-  "complete": "E përfunduar"
+  "complete": "E përfunduar",
+  "editorTools": "Mjetet e redaktorit",
+  "showTracked": "Shfaq çfarë gjurmohet",
+  "showTrackedDetail": "Sinjalizon çdo bllok në faqe: çfarë llogaritet për progresin, çfarë dërgon të dhëna dhe çfarë nuk e ka deklaruar askush. Këtë e shohin vetëm ata që mund ta redaktojnë këtë sajt."
 }

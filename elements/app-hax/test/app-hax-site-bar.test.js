@@ -487,3 +487,173 @@ describe("AppHaxSiteBars pure logic", () => {
     });
   });
 });
+
+describe("AppHaxSiteBars site status (haxtheweb/issues#3455)", () => {
+  it("says page check has not run without a status, so every card has a status line", async () => {
+    const { fixture: fx, html: h } = await import("@open-wc/testing");
+    const el = await fx(h`<app-hax-site-bar></app-hax-site-bar>`);
+    const rows = el.shadowRoot.querySelectorAll(".status li");
+    expect(rows.length).to.equal(1);
+    expect(rows[0].textContent).to.contain("Page check not run");
+    expect(rows[0].classList.contains("not-run")).to.be.true;
+    expect(rows[0].querySelector(".ddd-indicator")).to.equal(null);
+  });
+  it("marks an archived site, keeps its page check, and offers only Restore and Download", async () => {
+    const { fixture: fx, html: h } = await import("@open-wc/testing");
+    const el = await fx(h`<app-hax-site-bar
+      archived
+      archived-name="old-1"
+      .status=${{ archived: true, pageCheck: { state: "check", check: 2 } }}
+    ></app-hax-site-bar>`);
+    const rows = el.shadowRoot.querySelectorAll(".status li");
+    expect(rows[0].textContent).to.contain("Archived");
+    expect(
+      rows[0].querySelector(".ddd-indicator").getAttribute("data-shape"),
+    ).to.equal("ring");
+    expect(rows[1].textContent).to.contain("2 to review");
+    const labels = Array.from(
+      el.shadowRoot.querySelectorAll(
+        "simple-context-menu simple-toolbar-button",
+      ),
+    ).map((b) => b.getAttribute("label"));
+    expect(labels).to.deep.equal(["Restore", "Download"]);
+    expect(el.shadowRoot.querySelector("a.imageLink")).to.equal(null);
+  });
+  it("downloads an archived site by its folder name without restoring it", async () => {
+    const prevApi = store.AppHaxAPI;
+    const calls = [];
+    store.AppHaxAPI = {
+      makeCall: async (call, data) => {
+        calls.push([call, data]);
+        return {
+          status: 200,
+          data: { link: "/x/old-1-abc.zip", name: "old-1.zip" },
+        };
+      },
+    };
+    const el = createSiteBar();
+    el.archived = true;
+    el.archivedName = "old-1";
+    const opened = [];
+    el.openDownloadLink = (link, name) => opened.push([link, name]);
+    try {
+      await el.downloadArchivedSite();
+    } finally {
+      store.AppHaxAPI = prevApi;
+    }
+    expect(calls).to.deep.equal([
+      ["downloadArchivedSite", { archivedName: "old-1" }],
+    ]);
+    expect(opened).to.deep.equal([["/x/old-1-abc.zip", "old-1.zip"]]);
+  });
+  it("opens no link when an archived download fails", async () => {
+    const prevApi = store.AppHaxAPI;
+    const prevToast = store.toast;
+    const toasts = [];
+    store.AppHaxAPI = {
+      makeCall: async () => ({
+        status: 404,
+        data: { message: "Site not found" },
+      }),
+    };
+    store.toast = (msg) => toasts.push(msg);
+    const el = createSiteBar();
+    el.archivedName = "gone";
+    const opened = [];
+    el.openDownloadLink = (link) => opened.push(link);
+    try {
+      await el.downloadArchivedSite();
+    } finally {
+      store.AppHaxAPI = prevApi;
+      store.toast = prevToast;
+    }
+    expect(opened).to.deep.equal([]);
+    expect(toasts.length).to.equal(1);
+  });
+  it("offers Run page check on a live site", async () => {
+    const { fixture: fx, html: h } = await import("@open-wc/testing");
+    const el = await fx(h`<app-hax-site-bar></app-hax-site-bar>`);
+    const labels = Array.from(
+      el.shadowRoot.querySelectorAll(
+        "simple-context-menu simple-toolbar-button",
+      ),
+    ).map((b) => b.getAttribute("label"));
+    expect(labels).to.include("Run page check");
+    expect(labels).to.include("Archive");
+    expect(labels).to.not.include("Restore");
+  });
+  it("shows page check in words with a DDD indicator, and no publish line unless reported", async () => {
+    const { fixture: fx, html: h } = await import("@open-wc/testing");
+    const el = await fx(h`<app-hax-site-bar
+      .status=${{ pageCheck: { state: "fix", fix: 2, check: 1 } }}
+    ></app-hax-site-bar>`);
+    const rows = el.shadowRoot.querySelectorAll(".status li");
+    expect(rows.length).to.equal(1);
+    expect(rows[0].textContent).to.contain("2 to fix");
+    const badge = rows[0].querySelector(".ddd-indicator");
+    expect(badge).to.exist;
+    expect(badge.getAttribute("data-tone")).to.equal("error");
+    expect(badge.getAttribute("aria-hidden")).to.equal("true");
+  });
+  it("says review and clear states, and a reported publish state", async () => {
+    const { fixture: fx, html: h } = await import("@open-wc/testing");
+    const el = await fx(h`<app-hax-site-bar
+      .status=${{
+        pageCheck: { state: "check", fix: 0, check: 3 },
+        publish: { changes: 4 },
+      }}
+    ></app-hax-site-bar>`);
+    const rows = el.shadowRoot.querySelectorAll(".status li");
+    expect(rows[0].textContent).to.contain("3 to review");
+    expect(rows[1].textContent).to.contain("4 unpublished");
+    el.status = { pageCheck: { state: "clear" } };
+    await el.updateComplete;
+    expect(el.shadowRoot.querySelector(".status li").textContent).to.contain(
+      "Page check clear",
+    );
+  });
+});
+
+describe("AppHaxSiteBars preview without a screenshot", () => {
+  it("draws a placeholder in the picture area when there is no image", async () => {
+    const { fixture: fx, html: h } = await import("@open-wc/testing");
+    const el = await fx(
+      h`<app-hax-site-bar site-url="/sites/my-site/"></app-hax-site-bar>`,
+    );
+    const link = el.shadowRoot.querySelector("a.imageLink");
+    expect(link).to.exist;
+    expect(link.getAttribute("href")).to.equal("/sites/my-site/");
+    expect(link.querySelector("img")).to.equal(null);
+    const placeholder = link.querySelector(".image-placeholder");
+    expect(placeholder).to.exist;
+    expect(placeholder.getAttribute("aria-hidden")).to.equal("true");
+  });
+  it("swaps a screenshot that fails to load for the placeholder, and retries a new one", async () => {
+    const {
+      fixture: fx,
+      html: h,
+      waitUntil,
+    } = await import("@open-wc/testing");
+    const el = await fx(
+      h`<app-hax-site-bar image="./does-not-exist.png"></app-hax-site-bar>`,
+    );
+    const img = el.shadowRoot.querySelector(".imageLink img");
+    expect(img).to.exist;
+    img.dispatchEvent(new Event("error"));
+    await waitUntil(
+      () => el.shadowRoot.querySelector(".imageLink .image-placeholder"),
+      "placeholder after the image failed",
+    );
+    expect(el.shadowRoot.querySelector(".imageLink img")).to.equal(null);
+    el.image = "./another.png";
+    await el.updateComplete;
+    expect(el.shadowRoot.querySelector(".imageLink img")).to.exist;
+  });
+  it("keeps the placeholder for an archived site without a link", async () => {
+    const { fixture: fx, html: h } = await import("@open-wc/testing");
+    const el = await fx(h`<app-hax-site-bar archived></app-hax-site-bar>`);
+    expect(el.shadowRoot.querySelector("a.imageLink")).to.equal(null);
+    expect(el.shadowRoot.querySelector("span.imageLink .image-placeholder")).to
+      .exist;
+  });
+});

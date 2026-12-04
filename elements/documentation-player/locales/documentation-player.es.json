@@ -42,5 +42,6 @@
   "loadFailed": "No se pudo cargar",
   "reviewed": "Recorrido revisado",
   "awaitingReview": "Recorrido pendiente de revisión",
-  "stale": "Es posible que el recorrido esté desactualizado"
+  "stale": "Es posible que el recorrido esté desactualizado",
+  "topics": "Temas"
 }

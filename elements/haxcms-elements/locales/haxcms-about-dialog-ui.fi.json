@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Tutustu sivuston API-sopimukseen osoitteessa {openapi}.",
   "learnMoreInTheHaxEcosystem": "Lue lisää HAX-ekosysteemistä:",
   "dataFormatsGuide": "Datamuotojen opas",
-  "haxAiOverview": "HAX AI -yleiskatsaus"
+  "haxAiOverview": "HAX AI -yleiskatsaus",
+  "shortcutContextLabel": "Pikanäppäimen konteksti"
 }

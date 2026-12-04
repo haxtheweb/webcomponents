@@ -14,5 +14,13 @@
   "selectAllButton": "Ҳамаро интихоб кардан",
   "deselectAllButton": "Бекор кардани интихоби ҳама",
   "selectedOfAvailable": "{selected} интихобшуда / {total} дастрас",
-  "savingBlocksFailed": "Нигоҳ доштани блокҳо муяссар нашуд: {error}"
+  "savingBlocksFailed": "Нигоҳ доштани блокҳо муяссар нашуд: {error}",
+  "blockOff": "{title} хомӯш",
+  "blockOn": "{title} фаъол",
+  "blocksChanged": "{count} блок",
+  "changed": "тағйир ёфт",
+  "closePreview": "Бастани пешнамоиш",
+  "groupActions": "Блокҳои {category}",
+  "groupCount": "{selected} аз {total} фаъол",
+  "previewOf": "Пешнамоиши {title}"
 }

@@ -2,7 +2,8 @@
   "reorderThisItem": "આ આઇટમનો ક્રમ બદલો",
   "up": "ઉપર",
   "down": "નીચે",
-  "toggleExpand": "વિસ્તૃત ટૉગલ કરો",
+  "showItemFields": "આ આઇટમનાં બધાં ક્ષેત્રો બતાવો",
+  "hideItemFields": "આ આઇટમનાં ક્ષેત્રો છુપાવો",
   "copyThisItem": "આ આઇટમની નકલ કરો",
   "remove": "દૂર કરો"
 }

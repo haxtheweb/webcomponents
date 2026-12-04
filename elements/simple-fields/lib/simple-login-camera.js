@@ -74,9 +74,6 @@ class SimpleLoginCamera extends HTMLElement {
     // eslint-disable-next-line haxtheweb-html/unsanitized-html-sink -- this element's own static template (fixed markup and shipped translations, no author data)
     this.template.innerHTML = this.html;
 
-    if (globalThis.ShadyCSS) {
-      globalThis.ShadyCSS.prepareTemplate(this.template, this.tag);
-    }
     this._shadow.appendChild(this.template.content.cloneNode(true));
   }
 

@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "사이트 스켈레톤을 다운로드할 수 없습니다.",
   "saveTemplateNotConfigured": "템플릿 저장 엔드포인트가 구성되지 않았습니다.",
   "savedToTemplates": "{siteName}이(가) 템플릿에 저장되었습니다!",
-  "unableToSaveTemplate": "사이트를 템플릿으로 저장할 수 없습니다."
+  "unableToSaveTemplate": "사이트를 템플릿으로 저장할 수 없습니다.",
+  "siteStatus": "사이트 상태",
+  "pageCheckFix": "수정할 항목 {count}개",
+  "pageCheckReview": "검토할 항목 {count}개",
+  "pageCheckClear": "페이지 점검 이상 없음",
+  "unpublishedChanges": "게시 안 됨 {count}개",
+  "published": "게시됨",
+  "pageCheckNotRun": "페이지 점검 미실행",
+  "runPageCheck": "페이지 점검 실행",
+  "archived": "보관됨",
+  "restore": "복원",
+  "siteRestored": "{siteName} 복원됨",
+  "siteRestoreFailed": "{siteName}을(를) 복원할 수 없습니다",
+  "siteDownloadFailed": "{siteName}을(를) 다운로드할 수 없습니다"
 }

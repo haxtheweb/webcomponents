@@ -1,0 +1,20 @@
+{
+  "scope": "دامنه",
+  "wholeSite": "کل سایت",
+  "thisPageAndBelow": "این صفحه و زیرصفحه‌ها",
+  "rescan": "پویش دوباره",
+  "exportCsv": "برون‌بری CSV",
+  "density": "تراکم ردیف‌ها",
+  "densityCompact": "فشرده",
+  "densityDefault": "راحت",
+  "densityRoomy": "جادار",
+  "scanning": "در حال پویش {done} از {total}…",
+  "loadingRules": "در حال بارگذاری قواعد…",
+  "scanned": "{pages} صفحه {when} در مرورگر شما پویش شد · نتایج ذخیره نمی‌شوند",
+  "scannedOne": "۱ صفحه {when} در مرورگر شما پویش شد · نتایج ذخیره نمی‌شوند",
+  "justNow": "همین حالا",
+  "minutesAgo": "{n} دقیقه پیش",
+  "scanFailed": "پویش کامل نشد.",
+  "tryAgain": "تلاش دوباره",
+  "noScreen": "این صفحه هنوز در دسترس نیست."
+}

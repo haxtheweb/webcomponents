@@ -32,5 +32,8 @@
   "answered": "Beantwoord",
   "done": "Klaar",
   "percentComplete": "{percent}% voltooid",
-  "complete": "Voltooid"
+  "complete": "Voltooid",
+  "editorTools": "Editortools",
+  "showTracked": "Tonen wat wordt bijgehouden",
+  "showTrackedDetail": "Markeert elk blok op de pagina: wat meetelt voor de voortgang, wat gegevens verzendt en wat niemand heeft gedeclareerd. Alleen mensen die deze site kunnen bewerken zien dit."
 }

@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Fő számok",
+  "flow": "Folyam",
+  "flowNote": "az öt részből, {n} leckén át",
+  "cadences": "Lezáruló leckék",
+  "cadencesNote": "autentikus zárlattal végződnek",
+  "rests": "Szünetek",
+  "restsNote": "üres oldalak, csendként játszva",
+  "blankPages": "Üres leckeoldalak",
+  "blankNote": "nincs tartalmuk, és semmi sincs alattuk",
+  "lessonLevel": "A leckék vázlatszintje",
+  "lessonLevelAuto": "Automatikus ({n}. szint)",
+  "lessonLevelN": "{n}. szint"
+}

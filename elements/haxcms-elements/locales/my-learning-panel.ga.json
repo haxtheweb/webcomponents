@@ -32,5 +32,8 @@
   "answered": "Freagartha",
   "done": "Déanta",
   "percentComplete": "{percent}% críochnaithe",
-  "complete": "Críochnaithe"
+  "complete": "Críochnaithe",
+  "editorTools": "Uirlisí eagarthóra",
+  "showTracked": "Taispeáin cad a rianaítear",
+  "showTrackedDetail": "Cuireann sé bratach ar gach bloc ar an leathanach: cad a áirítear i dtreo dul chun cinn, cad a sheolann sonraí agus cad nár fhógair aon duine. Ní fheiceann ach daoine atá in ann an suíomh seo a chur in eagar é seo."
 }

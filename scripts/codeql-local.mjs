@@ -45,6 +45,8 @@ const BUNDLE_URLS = {
   darwin: BUNDLE_URL.replace("linux64", "osx64"),
   win32: BUNDLE_URL.replace("linux64", "win64"),
 };
+// always scanned with any element, see scanTargets
+const SHARED_HELPERS = "elements/utils";
 const SCANNED = /\.(m?js|cjs|html?)$/;
 
 const cacheDir = path.join(
@@ -135,18 +137,25 @@ function changedFiles() {
 // "." for a root file (package.json scripts, web-test-runner.config.mjs) would
 // build a database of the entire monorepo.
 export function scanTargets(changed) {
-  return [
-    ...new Set(
-      changed.map((f) => {
-        const m = f.match(/^elements\/[^/]+/);
-        if (m) {
-          return m[0];
-        }
-        const dir = path.posix.dirname(f);
-        return dir === "." ? f : dir;
-      }),
-    ),
-  ];
+  const dirs = new Set(
+    changed.map((f) => {
+      const m = f.match(/^elements\/[^/]+/);
+      if (m) {
+        return m[0];
+      }
+      const dir = path.posix.dirname(f);
+      return dir === "." ? f : dir;
+    }),
+  );
+  // Elements import their URL and HTML sanitizers from utils. CI's database
+  // holds the whole repo, so it follows a value through those helpers; a
+  // database without utils sees an unknown call, loses the taint there and
+  // misses the alert CI then reports (js/xss-through-dom through
+  // sanitizeURLValue, for one)
+  if ([...dirs].some((d) => d.startsWith("elements/"))) {
+    dirs.add(SHARED_HELPERS);
+  }
+  return [...dirs];
 }
 
 // --ram for CodeQL, in MB: CODEQL_RAM if set, otherwise 60% of total memory
@@ -205,6 +214,14 @@ function scan(codeql) {
       "--quiet",
     ]);
     if (res.status !== 0) {
+      // every changed file is one CI skips too (tests, demos, vendored code):
+      // nothing is left to scan, which is a pass, not a failure
+      if (/could not process any of it/.test(`${res.stderr}${res.stdout}`)) {
+        console.log(
+          "codeql: every changed file is in paths-ignore, nothing to scan.",
+        );
+        return 0;
+      }
       console.error(res.stderr || res.stdout);
       console.error("codeql: database creation failed");
       return 4;

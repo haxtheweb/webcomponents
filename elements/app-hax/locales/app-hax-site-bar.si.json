@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "අඩවි ඇටසැකිල්ල බාගත නොහැක.",
   "saveTemplateNotConfigured": "අච්චු සුරැකීමේ අන්ත ලක්ෂ්‍යය වින්‍යාස කර නැත.",
   "savedToTemplates": "{siteName} අච්චුවලට සුරකින ලදී!",
-  "unableToSaveTemplate": "අඩවිය අච්චුවක් ලෙස සුරැකිය නොහැක."
+  "unableToSaveTemplate": "අඩවිය අච්චුවක් ලෙස සුරැකිය නොහැක.",
+  "siteStatus": "අඩවි තත්ත්වය",
+  "pageCheckFix": "නිවැරදි කිරීමට {count}",
+  "pageCheckReview": "සමාලෝචනයට {count}",
+  "pageCheckClear": "පිටු පරීක්ෂාව හොඳයි",
+  "unpublishedChanges": "ප්‍රකාශ නොකළ {count}",
+  "published": "ප්‍රකාශිතයි",
+  "pageCheckNotRun": "පිටු පරීක්ෂාව ධාවනය කර නැත",
+  "runPageCheck": "පිටු පරීක්ෂාව ධාවනය කරන්න",
+  "archived": "සංරක්ෂිත",
+  "restore": "ප්‍රතිසාධනය කරන්න",
+  "siteRestored": "{siteName} ප්‍රතිසාධනය කළා",
+  "siteRestoreFailed": "{siteName} ප්‍රතිසාධනය කළ නොහැක",
+  "siteDownloadFailed": "{siteName} බාගත කළ නොහැක"
 }

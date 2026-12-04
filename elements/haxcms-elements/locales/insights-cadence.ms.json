@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Angka utama",
+  "flow": "Aliran",
+  "flowNote": "daripada lima bahagian, merentas {n} pelajaran",
+  "cadences": "Pelajaran yang ditutup",
+  "cadencesNote": "berakhir dengan kadens autentik",
+  "rests": "Rehat",
+  "restsNote": "halaman kosong, dimainkan sebagai senyap",
+  "blankPages": "Halaman pelajaran kosong",
+  "blankNote": "tiada kandungan dan tiada apa-apa di bawahnya",
+  "lessonLevel": "Pelajaran berada pada aras rangka",
+  "lessonLevelAuto": "Automatik (aras {n})",
+  "lessonLevelN": "Aras {n}"
+}

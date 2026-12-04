@@ -82,6 +82,11 @@ export const HAXCMS_API_MESSAGES_EN = Object.freeze({
   SITE_CLONE_FAILED: "Unable to copy the site.",
   SITE_ARCHIVED: "Site archived.",
   SITE_ARCHIVE_FAILED: "Unable to archive the site.",
+  SITE_RESTORED: "Site restored.",
+  SITE_RESTORE_CONFLICT:
+    "A site named {name} already exists. Rename or archive it, then restore this one, or download this one instead.",
+  SITE_RESTORE_FAILED: "Unable to restore the site.",
+  SITE_DOWNLOAD_FAILED: "Unable to download the site.",
   TEMPLATE_SAVE_FAILED: "Unable to save the site as a Kit.",
   TEMPLATE_NOT_FOUND: "Kit not found.",
   KIT_CHOICES_MALFORMED:

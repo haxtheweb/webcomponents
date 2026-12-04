@@ -32,5 +32,8 @@
   "answered": "Jogap berildi",
   "done": "Tamamlandy",
   "percentComplete": "{percent}% tamamlandy",
-  "complete": "Tamamlandy"
+  "complete": "Tamamlandy",
+  "editorTools": "Redaktor gurallary",
+  "showTracked": "Näme yzarlanýandygyny görkez",
+  "showTrackedDetail": "Sahypadaky her bloky belleýär: näme ösüşe hasaplanýar, näme maglumat iberýär we nämäni hiç kim yglan etmedi. Muny diňe bu saýty redaktirläp bilýän adamlar görýär."
 }

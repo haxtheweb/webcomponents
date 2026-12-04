@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "ページ操作、アウトライン操作、関連する管理フローからページを削除できるようにします。",
   "outlineDesignerFeatureLabel": "アウトラインデザイナー",
   "outlineDesignerFeatureDescription": "アウトライン操作や構造管理の操作など、サイト構造ツールを有効にします。",
-  "styleGuideFeatureLabel": "スタイルガイド",
-  "styleGuideFeatureDescription": "管理ツールとコマンド検索のショートカットにスタイルガイドへのアクセスを表示します。",
   "insightsFeatureLabel": "レポート",
   "insightsFeatureDescription": "管理画面とコマンド検索でレポートを有効にし、分析とインサイトのビューを利用できるようにします。",
   "siteManifestFeatureLabel": "サイト設定",
   "siteManifestFeatureDescription": "サイト設定の詳細、ブロック、エディター構成の各セクションを制御します。",
   "themeManifestFeatureLabel": "テーマ設定",
   "themeManifestFeatureDescription": "サイト管理で外観/テーマ設定セクションを有効にします。",
+  "paletteFeatureLabel": "パレットを変更",
+  "paletteFeatureDescription": "サイトの所有者がカラーパレットを変更できるようにします。オフにすると、キットで設定されたパレットが維持されます。",
   "authorManifestFeatureLabel": "作成者設定",
   "authorManifestFeatureDescription": "サイト管理で作成者プロフィールと作成者メタデータの設定を有効にします。",
   "seoManifestFeatureLabel": "SEO 設定",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "オンラインメディア検索",
   "onlineMediaFeatureDescription": "オンラインメディア連携とリモートのメディア検索ソースを有効にします。",
   "communityFeatureLabel": "コミュニティへの働きかけ",
-  "communityFeatureDescription": "コミュニティ関連のコマンド検索コンテキストとアウトリーチ向けの操作を有効にします。"
+  "communityFeatureDescription": "コミュニティ関連のコマンド検索コンテキストとアウトリーチ向けの操作を有効にします。",
+  "changed": "変更あり",
+  "featureOff": "{label} オフ",
+  "featureOn": "{label} オン",
+  "featuresOnCount": "{total} 個中 {on} 個がオン"
 }

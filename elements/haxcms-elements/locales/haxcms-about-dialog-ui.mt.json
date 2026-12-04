@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Esplora l-kuntratt tal-API tas-sit f'{openapi}.",
   "learnMoreInTheHaxEcosystem": "Itgħallem aktar fl-ekosistema HAX:",
   "dataFormatsGuide": "Gwida għall-formati tad-data",
-  "haxAiOverview": "Ħarsa ġenerali lejn HAX AI"
+  "haxAiOverview": "Ħarsa ġenerali lejn HAX AI",
+  "shortcutContextLabel": "Kuntest tal-shortcut"
 }

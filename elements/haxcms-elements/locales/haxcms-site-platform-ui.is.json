@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Leyfir að eyða síðum úr síðuaðgerðum, efnisyfirlitsaðgerðum og tengdum stjórnunarferlum.",
   "outlineDesignerFeatureLabel": "Hönnun efnisyfirlits",
   "outlineDesignerFeatureDescription": "Virkjar verkfæri fyrir uppbyggingu vefsins, þar á meðal efnisyfirlitsaðgerðir og stjórnunaraðgerðir uppbyggingar.",
-  "styleGuideFeatureLabel": "Stílleiðbeiningar",
-  "styleGuideFeatureDescription": "Sýnir aðgang að stílleiðbeiningum í stjórnunarverkfærum og flýtileiðum skipanaleitar.",
   "insightsFeatureLabel": "Skýrslur",
   "insightsFeatureDescription": "Virkjar skýrslur í stjórnun og skipanaleit svo greiningar- og innsýnaryfirlit séu tiltæk.",
   "siteManifestFeatureLabel": "Vefstillingar",
   "siteManifestFeatureDescription": "Stýrir hlutum vefstillinga fyrir upplýsingar, bálka og stillingar ritils.",
   "themeManifestFeatureLabel": "Þemastillingar",
   "themeManifestFeatureDescription": "Virkjar hluta útlits-/þemastillinga í vefstjórnun.",
+  "paletteFeatureLabel": "Breyta litaspjaldi",
+  "paletteFeatureDescription": "Leyfir eigendum vefs að breyta litaspjaldinu. Slökktu á til að halda litaspjaldinu sem pakkinn setur.",
   "authorManifestFeatureLabel": "Höfundastillingar",
   "authorManifestFeatureDescription": "Virkjar stillingar höfundarsniðs og lýsigagna höfundar í vefstjórnun.",
   "seoManifestFeatureLabel": "SEO-stillingar",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Miðlaleit á netinu",
   "onlineMediaFeatureDescription": "Virkjar samþættingar við netmiðla og ytri miðlaleitarveitur.",
   "communityFeatureLabel": "Samfélagstengsl",
-  "communityFeatureDescription": "Virkjar samfélagstengt samhengi í skipanaleit og aðgerðir sem snúa að samfélagstengslum."
+  "communityFeatureDescription": "Virkjar samfélagstengt samhengi í skipanaleit og aðgerðir sem snúa að samfélagstengslum.",
+  "changed": "breytt",
+  "featureOff": "Slökkt á {label}",
+  "featureOn": "Kveikt á {label}",
+  "featuresOnCount": "{on} af {total} virkir"
 }

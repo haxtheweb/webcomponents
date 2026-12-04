@@ -9,5 +9,6 @@
   "novice": "დამწყები",
   "expert": "ექსპერტი",
   "toolbarPreviewAlt": "{audience} — რედაქტირების ხელსაწყოთა ზოლის გადახედვა",
-  "savingEditorSettingsFailed": "რედაქტორის პარამეტრების შენახვა ვერ მოხერხდა: {error}"
+  "savingEditorSettingsFailed": "რედაქტორის პარამეტრების შენახვა ვერ მოხერხდა: {error}",
+  "changed": "შეცვლილია"
 }

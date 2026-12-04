@@ -10,7 +10,7 @@ The choice of view is remembered on the viewer's device. Pages that are not part
 Above both views:
 
 - **The HAX network strip** ([`<hax-network-bar>`](../hax-network-bar)), with Merlin. On hax.cloud Merlin can jump to every web, tile and tour of the site as well as across the network.
-- **One row under it**, in the look of the haxtheweb.org marketing theme (a midnight band on a yellow rule, slab type for the site name, sticker-weight controls): the site's name, which opens a menu of its places (`nav`); the breadcrumb; the two views; and the link to this view, whose address is the Copy button. HAXTheWeb, Build now and Web components are not repeated in it, since the network bar links them.
+- **One row under it**, in the look of the haxtheweb.org marketing theme (a midnight band on a yellow rule, slab type for the site name, sticker-weight controls): the site's name, which opens a menu of its places (`nav`); the breadcrumb; the two views; and the link to this view, whose address is the Copy button. HAXTheWeb, Make and Web components are not repeated in it, since the network bar links them.
 - **The welcome**, on the home page in the Network view, when the site sets `welcome`: a greeting, a button that starts a tour and one that opens Merlin.
 
 ## Embed

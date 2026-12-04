@@ -83,7 +83,7 @@
       "property": "travelerEra",
       "type": "string",
       "default": "\"now\"",
-      "description": "The era the Future Traveler is drawn in: now, steam, nouveau, deco, tomorrow, rainbow, stripes, neon, handheld, web, polygon or terminal (HAX_TRAVELER_ERAS in lib/hax-future-traveler.js).",
+      "description": "The era the Future Traveler is drawn in: now, or any era in HAX_TRAVELER_ERAS (lib/hax-future-traveler.js), cave to future.",
       "hax": null
     }
   ],

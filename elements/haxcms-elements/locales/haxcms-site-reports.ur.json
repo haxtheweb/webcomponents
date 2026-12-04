@@ -1,0 +1,20 @@
+{
+  "scope": "دائرہ",
+  "wholeSite": "پوری سائٹ",
+  "thisPageAndBelow": "یہ صفحہ اور اس سے نیچے",
+  "rescan": "دوبارہ اسکین کریں",
+  "exportCsv": "CSV برآمد کریں",
+  "density": "قطار کی کثافت",
+  "densityCompact": "گنجان",
+  "densityDefault": "آرام دہ",
+  "densityRoomy": "کشادہ",
+  "scanning": "{total} میں سے {done} اسکین ہو رہے ہیں…",
+  "loadingRules": "قواعد لوڈ ہو رہے ہیں…",
+  "scanned": "آپ کے براؤزر میں {when} {pages} صفحات اسکین کیے · نتائج محفوظ نہیں ہوتے",
+  "scannedOne": "آپ کے براؤزر میں {when} 1 صفحہ اسکین کیا · نتائج محفوظ نہیں ہوتے",
+  "justNow": "ابھی ابھی",
+  "minutesAgo": "{n} منٹ پہلے",
+  "scanFailed": "اسکین مکمل نہیں ہوا۔",
+  "tryAgain": "دوبارہ کوشش کریں",
+  "noScreen": "یہ اسکرین ابھی دستیاب نہیں۔"
+}

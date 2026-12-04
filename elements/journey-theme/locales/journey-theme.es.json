@@ -8,5 +8,6 @@
   "pageOfTotal": "Página {current} de {total}",
   "siteGenerated": "Sitio generado: {date}",
   "licenseGraphic": "Gráfico de {license}",
-  "title": "título"
+  "addBanner": "Añadir un banner",
+  "addBannerHint": "Haz doble clic o suelta una imagen aquí"
 }

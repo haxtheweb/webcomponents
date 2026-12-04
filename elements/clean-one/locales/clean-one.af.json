@@ -1,4 +1,8 @@
 {
   "searchSiteContent": "Soek werf-inhoud",
-  "typeToSearch": "Tik om te soek"
+  "typeToSearch": "Tik om te soek",
+  "skipToContent": "Slaan oor na inhoud",
+  "siteMenu": "Werfkieslys",
+  "pageNavigation": "Bladsynavigasie",
+  "backToTop": "Terug na bo"
 }

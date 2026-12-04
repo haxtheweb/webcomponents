@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Impussibule di scaricà u scheletru di u situ.",
   "saveTemplateNotConfigured": "U puntu d'accessu di salvamentu di mudellu ùn hè micca cunfiguratu.",
   "savedToTemplates": "{siteName} salvatu in i mudelli!",
-  "unableToSaveTemplate": "Impussibule di salvà u situ cum'è mudellu."
+  "unableToSaveTemplate": "Impussibule di salvà u situ cum'è mudellu.",
+  "siteStatus": "Statu di u situ",
+  "pageCheckFix": "{count} à currege",
+  "pageCheckReview": "{count} à rivede",
+  "pageCheckClear": "Verificazione di pagina in ordine",
+  "unpublishedChanges": "{count} micca publicati",
+  "published": "Publicatu",
+  "pageCheckNotRun": "Verificazione di pagina micca lanciata",
+  "runPageCheck": "Lancià a verificazione di pagina",
+  "archived": "Archiviatu",
+  "restore": "Risturà",
+  "siteRestored": "{siteName} risturatu",
+  "siteRestoreFailed": "Impussibule di risturà {siteName}",
+  "siteDownloadFailed": "Impussibule di scaricà {siteName}"
 }

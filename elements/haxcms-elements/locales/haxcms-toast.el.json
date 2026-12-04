@@ -1,0 +1,10 @@
+{
+  "close": "Κλείσιμο",
+  "info": "Πληροφορίες",
+  "success": "Ολοκληρώθηκε",
+  "warning": "Προειδοποίηση",
+  "danger": "Πρόβλημα",
+  "working": "Σε εξέλιξη",
+  "incorrect": "Λάθος",
+  "assistant": "Future"
+}

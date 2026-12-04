@@ -29,7 +29,45 @@ import {
   SITE_DETAIL_OPERATIONS,
   IN_PLACE_FIELD_LABELS,
 } from "./utils/HAXCMSInPlaceFields.js";
+
+// every value updateSiteDetails takes, by the name the backends use
+const SITE_DETAIL_VALUE_KEYS = [
+  "title",
+  "description",
+  "icon",
+  "image",
+  "imageAlt",
+  "authorName",
+  "authorImage",
+  "logo",
+  "license",
+  "authorEmail",
+  "authorSocialLink",
+  "authorSocialLink2",
+];
+
+// where a site operation's saved value lives in site.json, outside the
+// title, description and theme variables: { from: response key, in:
+// metadata object (none: the manifest itself), key }
+const SITE_DETAIL_PLACES = {
+  setAuthorName: { from: "authorName", in: "author", key: "name" },
+  setAuthorImage: { from: "authorImage", in: "author", key: "image" },
+  setAuthorEmail: { from: "authorEmail", in: "author", key: "email" },
+  setAuthorSocialLink: {
+    from: "authorSocialLink",
+    in: "author",
+    key: "socialLink",
+  },
+  setAuthorSocialLink2: {
+    from: "authorSocialLink2",
+    in: "author",
+    key: "socialLink2",
+  },
+  setLogo: { from: "logo", in: "site", key: "logo" },
+  setLicense: { from: "license", key: "license" },
+};
 import { ensureItemPageBreak } from "./utils/page-content-html.js";
+import { reportPageCheckFromHtml } from "./utils/haxcms-page-check-report.js";
 
 /**
  * `haxcms-site-editor`
@@ -85,6 +123,12 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       inPlaceFieldBannerAlt: "Banner alt text",
       inPlaceFieldAuthorName: "Author name",
       inPlaceFieldAuthorImage: "Author image",
+      inPlaceFieldLogo: "Logo",
+      inPlaceFieldLicense: "License",
+      inPlaceFieldAuthorEmail: "Author email",
+      inPlaceFieldAuthorSocialLink: "Social link",
+      inPlaceFieldAuthorSocialLink2: "Second social link",
+      inPlaceFieldPageTags: "Page tags",
       siteDetailsEndpointUnavailable:
         "Site details update endpoint is not available.",
       unableToCompleteOperation: "Unable to complete operation",
@@ -3172,6 +3216,11 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
             value: response,
           },
         });
+        // the workbench shows each site's page check: report what was
+        // saved (haxtheweb/issues#3455); never in the way of the save
+        reportPageCheckFromHtml([{ id: itemId, html: body }], "save").catch(
+          () => {},
+        );
       },
     });
   }
@@ -3294,8 +3343,10 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       store.playSound("error");
       return;
     }
+    // the operation's own value goes with it (every field the backends
+    // define for updateSiteDetails; nothing else is sent)
     const payload = { operation: operation };
-    ["title", "description", "icon", "image", "imageAlt"].forEach((key) => {
+    SITE_DETAIL_VALUE_KEYS.forEach((key) => {
       if (Object.prototype.hasOwnProperty.call(detail, key)) {
         payload[key] = detail[key];
       }
@@ -3346,6 +3397,25 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
               delete variables[key];
             }
           });
+        }
+        // values kept elsewhere in site.json: the author, the logo, the
+        // license (an empty value removes the key, as the backends do)
+        const metadata = store.manifest.metadata;
+        const place = SITE_DETAIL_PLACES[operation];
+        if (place && metadata) {
+          const value = data[place.from];
+          let target = store.manifest;
+          if (place.in) {
+            if (!metadata[place.in] || typeof metadata[place.in] !== "object") {
+              metadata[place.in] = {};
+            }
+            target = metadata[place.in];
+          }
+          if (typeof value === "string" && value !== "") {
+            target[place.key] = value;
+          } else {
+            delete target[place.key];
+          }
         }
         store.playSound("coin");
         store.toast(successMessage || this.t.operationCompleted, 3000, {

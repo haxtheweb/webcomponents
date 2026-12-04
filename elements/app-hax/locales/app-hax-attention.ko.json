@@ -1,0 +1,16 @@
+{
+  "needsAttention": "확인이 필요합니다",
+  "needsAttentionLabel": "확인이 필요합니다: {summary}",
+  "pageCheck": "페이지 점검",
+  "notPublished": "아직 게시되지 않음",
+  "sitesToFix": "수정할 사이트 {count}개",
+  "siteToFix": "수정할 사이트 1개",
+  "sitesToReview": "검토할 항목 {count}개",
+  "sitesUnpublished": "게시되지 않은 변경 사항이 있는 사이트 {count}개",
+  "allClear": "모든 사이트에 문제가 없습니다",
+  "nothingYet": "확인이 필요한 항목이 없습니다",
+  "pageCheckFix": "페이지 점검: 수정할 항목 {count}개",
+  "pageCheckReview": "페이지 점검: 검토할 항목 {count}개",
+  "unpublishedChange": "게시되지 않은 변경 사항 1개",
+  "unpublishedChanges": "게시되지 않은 변경 사항 {count}개"
+}

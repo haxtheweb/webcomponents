@@ -136,5 +136,15 @@
   "outlinePagesCount": "Strani: {count}",
   "outlinePercent": "{percent} %",
   "outlinePercentComplete": "Dokončano {percent} %",
-  "outlineComplete": "Dokončano"
+  "outlineComplete": "Dokončano",
+  "mapNothingTracked": "Na tej strani se nič ne spremlja, zato je prikazana kot obiskana, ne kot dokončana.",
+  "mapOutlineKey": "Del",
+  "mapRelatedKey": "Sorodne strani",
+  "mapRelatedTo": "Povezano z: {names}",
+  "mapShowRelated": "Pokaži sorodne strani",
+  "tableRelated": "Sorodne strani",
+  "zoom": "Povečava",
+  "zoomFit": "Prilagodi celoten zemljevid",
+  "zoomIn": "Povečaj",
+  "zoomOut": "Pomanjšaj"
 }

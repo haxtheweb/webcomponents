@@ -1,0 +1,20 @@
+{
+  "scope": "Tuichakue",
+  "wholeSite": "Tenda pukukue",
+  "thisPageAndBelow": "Ko kuatiarogue ha iguýpe",
+  "rescan": "Ehechajey",
+  "exportCsv": "Mondo CSV",
+  "density": "Tysýi pohýi",
+  "densityCompact": "Ñembyatypa",
+  "densityDefault": "Hekoporã",
+  "densityRoomy": "Ipy'ũ'ỹ",
+  "scanning": "Ojehechajey {done} {total} apytégui…",
+  "loadingRules": "Ojehupi ñemboguatarã…",
+  "scanned": "Ojehechajey {pages} kuatiarogue nde kundahárape {when} · tembiapokue noñeñongatúi",
+  "scannedOne": "Ojehechajey 1 kuatiarogue nde kundahárape {when} · tembiapokue noñeñongatúi",
+  "justNow": "ko'ag̃aite",
+  "minutesAgo": "{n} min ohasava'ekue",
+  "scanFailed": "Jehechajey ndopái.",
+  "tryAgain": "Eñeha'ãjey",
+  "noScreen": "Ko mba'erechaha ndaipóri gueteri."
+}

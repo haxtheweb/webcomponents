@@ -14,5 +14,13 @@
   "selectAllButton": "Tümünü Seç",
   "deselectAllButton": "Tüm Seçimleri Kaldır",
   "selectedOfAvailable": "{selected} seçili / {total} kullanılabilir",
-  "savingBlocksFailed": "Bloklar kaydedilemedi: {error}"
+  "savingBlocksFailed": "Bloklar kaydedilemedi: {error}",
+  "blockOff": "{title} kapalı",
+  "blockOn": "{title} açık",
+  "blocksChanged": "{count} blok",
+  "changed": "değişti",
+  "closePreview": "Önizlemeyi kapat",
+  "groupActions": "{category} blokları",
+  "groupCount": "{total} bloktan {selected} tanesi açık",
+  "previewOf": "{title} önizlemesi"
 }

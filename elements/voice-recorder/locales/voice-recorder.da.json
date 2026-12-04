@@ -1,0 +1,12 @@
+{
+  "starting": "Starter mikrofonen",
+  "record": "Optag",
+  "stop": "Stop",
+  "recordAgain": "Optag igen",
+  "preview": "Forhåndsvis",
+  "pausePreview": "Pause",
+  "save": "Gem",
+  "recordingTime": "Optagetid",
+  "recordingStarted": "Optagelsen er startet",
+  "recordingStopped": "Optagelsen er stoppet"
+}

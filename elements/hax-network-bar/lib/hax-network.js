@@ -25,7 +25,9 @@ import { DDDMotionGlyphKeyframes } from "@haxtheweb/d-d-d/lib/DDDMotion.js";
  * `glyphMotions` names the DDD glyph motions (DDDMotionGlyphNames in
  * @haxtheweb/d-d-d/lib/DDDMotion.js) the property's own glyph plays on hover
  * or focus. `label` and `purpose` are the English the bar's own strings
- * start from; the bar translates them through its `t`.
+ * start from; the bar translates them through its `t`. `brand` marks a
+ * label that is a product name (HAXTheWeb, PRAW, Make): it reads the same
+ * in every language and is never translated (see haxNetworkLabel).
  */
 export const HAX_NETWORK = {
   order: ["web", "cloud", "try", "learn", "lab", "elements", "art"],
@@ -38,6 +40,7 @@ export const HAX_NETWORK = {
       motion: "pop",
       glyphMotions: ["spread-left", "spread-right", "pop"],
       label: "HAXTheWeb",
+      brand: true,
       purpose: "Why HAX is for you, and every way to get it.",
       relation: "The front door. It sends people to try, learn and install.",
     },
@@ -49,6 +52,7 @@ export const HAX_NETWORK = {
       motion: "nudge",
       glyphMotions: ["blink", "nudge"],
       label: "Make",
+      brand: true,
       purpose: "Use HAX right now in this browser tab. Nothing to install.",
       relation:
         "The platform itself, live. Install HAX is how you take it with you.",
@@ -97,6 +101,7 @@ export const HAX_NETWORK = {
       motion: "glow",
       glyphMotions: ["signal", "fire", "float"],
       label: "PRAW",
+      brand: true,
       purpose:
         "The brain of the HAX ecosystem: every person, pillar and project, and how they connect.",
       relation:
@@ -144,6 +149,25 @@ export const HAX_NETWORK = {
   },
   install: { details: "https://haxtheweb.org/installation" },
 };
+
+/**
+ * The name a property is shown under: a product name (`brand`) exactly as
+ * the record writes it, in every language; any other label through the
+ * caller's translated strings, falling back to the record's English.
+ * @param {string} id a property id, e.g. "try"
+ * @param {object} t the caller's `this.t`
+ * @returns {string}
+ */
+export function haxNetworkLabel(id, t) {
+  const p = HAX_NETWORK.properties[id];
+  if (!p) {
+    return "";
+  }
+  if (p.brand) {
+    return p.label;
+  }
+  return (t && t[id]) || p.label;
+}
 
 /**
  * The network's own icons, one per property, on a 24 grid. Two tones: the

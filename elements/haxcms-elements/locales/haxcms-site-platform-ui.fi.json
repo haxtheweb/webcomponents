@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Sallii sivujen poistamisen sivun toiminnoista, jäsennyksen toiminnoista ja niihin liittyvistä ylläpitotoiminnoista.",
   "outlineDesignerFeatureLabel": "Jäsennyksen suunnittelija",
   "outlineDesignerFeatureDescription": "Ottaa käyttöön sivuston rakennetyökalut, mukaan lukien jäsennyksen toiminnot ja rakenteen ylläpitotoiminnot.",
-  "styleGuideFeatureLabel": "Tyyliopas",
-  "styleGuideFeatureDescription": "Näyttää tyylioppaan ylläpitotyökaluissa ja komentohaun pikavalinnoissa.",
   "insightsFeatureLabel": "Raportit",
   "insightsFeatureDescription": "Ottaa raportit käyttöön ylläpidossa ja komentohaussa, jotta analytiikka- ja oivallusnäkymät ovat saatavilla.",
   "siteManifestFeatureLabel": "Sivuston asetukset",
   "siteManifestFeatureDescription": "Hallitsee sivuston asetusten osioita: tiedot, lohkot ja editorin määritykset.",
   "themeManifestFeatureLabel": "Teeman asetukset",
   "themeManifestFeatureDescription": "Ottaa käyttöön ulkoasun/teeman asetusosion sivuston ylläpidossa.",
+  "paletteFeatureLabel": "Vaihda palettia",
+  "paletteFeatureDescription": "Antaa sivuston omistajien vaihtaa väripaletin. Poista käytöstä säilyttääksesi paketin asettaman paletin.",
   "authorManifestFeatureLabel": "Tekijäasetukset",
   "authorManifestFeatureDescription": "Ottaa käyttöön tekijäprofiilin ja tekijän metatietojen asetukset sivuston ylläpidossa.",
   "seoManifestFeatureLabel": "SEO-asetukset",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Verkkomedian haku",
   "onlineMediaFeatureDescription": "Ottaa käyttöön verkkomedian integraatiot ja etämedian hakulähteet.",
   "communityFeatureLabel": "Yhteisöviestintä",
-  "communityFeatureDescription": "Ottaa käyttöön yhteisöön liittyvän komentohaun kontekstin ja yhteisöviestintään suuntautuvat toiminnot."
+  "communityFeatureDescription": "Ottaa käyttöön yhteisöön liittyvän komentohaun kontekstin ja yhteisöviestintään suuntautuvat toiminnot.",
+  "changed": "muutettu",
+  "featureOff": "{label} pois",
+  "featureOn": "{label} käytössä",
+  "featuresOnCount": "{on}/{total} käytössä"
 }

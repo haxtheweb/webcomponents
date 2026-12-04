@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "ఒక చిహ్నాన్ని ఎంచుకోండి",
+  "searchIcons": "చిహ్నాలను శోధించు",
+  "noIcon": "చిహ్నం లేదు",
+  "noIconsFoundFor": "\"{search}\" కోసం చిహ్నాలు ఏవీ కనుగొనబడలేదు",
+  "noIconsAvailable": "చిహ్నాలు ఏవీ అందుబాటులో లేవు",
+  "showingIcons": "{total} లో {shown} చిహ్నాలు"
+}

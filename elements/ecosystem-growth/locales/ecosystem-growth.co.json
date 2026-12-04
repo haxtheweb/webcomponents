@@ -22,6 +22,7 @@
   "didWhat": "Commits: {commits}. Issues aperte: {opened}. Issues chjose: {closed}.",
   "peopleCount": "{n} persone · {active} attive in {date}",
   "profile": "{name} nant'à GitHub",
+  "story": "Storia è cunnessioni di {name}",
   "agentsText": "Commits scritti da agenti IA, chì travaglianu in i repositorii HAX cù e persone chì i guidanu, dapoi {date}. Quì sò cuntati inseme, micca cum'è persone.",
   "noPeople": "Nisun datu di cuntributori in sta fonte.",
   "play": "Lettura",

@@ -7,5 +7,6 @@
   "nextSites": "Наступні сайти",
   "viewNextSites": "Переглянути наступні сайти в каруселі",
   "noResults": "Немає результатів",
-  "noResultsCreateNewSite": "Немає результатів. Створіть новий сайт!"
+  "noResultsCreateNewSite": "Немає результатів. Створіть новий сайт!",
+  "noArchivedSites": "Немає архівних сайтів"
 }

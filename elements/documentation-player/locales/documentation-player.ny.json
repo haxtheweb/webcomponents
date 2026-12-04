@@ -42,5 +42,6 @@
   "loadFailed": "Sizinathe kunyamulidwa",
   "reviewed": "Ulendo wowonetsa wawunikidwa",
   "awaitingReview": "Ulendo wowonetsa ukudikira kuunikidwa",
-  "stale": "Ulendo wowonetsa ukhoza kukhala wakale"
+  "stale": "Ulendo wowonetsa ukhoza kukhala wakale",
+  "topics": "Mitu"
 }

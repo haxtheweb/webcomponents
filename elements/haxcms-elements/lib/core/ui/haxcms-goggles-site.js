@@ -26,10 +26,11 @@
  * and an optional `fromLink(params)` for the rest of a ?goggles= link.
  */
 import { html } from "lit";
-import { localStorageGet } from "@haxtheweb/utils/lib/storage.js";
+import { readPreference } from "@haxtheweb/utils/lib/user-preferences.js";
 import { store } from "../haxcms-site-store.js";
 
-const LENS_KEY = "haxcms-goggles-lens";
+// the lens the goggles remember (GOGGLES_LENS_KEY in haxcms-goggles.js)
+const LENS_KEY = "goggles.lens";
 const BUILT_IN = ["code", "makers", "flag", "translate"];
 export const GOGGLES_COMMAND = ">developer/goggles";
 const T = {
@@ -100,7 +101,7 @@ export async function toggleGoggles(lens) {
   }
   const first =
     lens || (lenses.size ? lenses.keys().next().value : BUILT_IN[0]);
-  const remembered = localStorageGet(LENS_KEY, null);
+  const remembered = readPreference(LENS_KEY, null);
   s.set(
     remembered && !lens
       ? { on: true, lensOn: true }

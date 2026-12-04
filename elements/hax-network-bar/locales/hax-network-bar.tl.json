@@ -23,6 +23,7 @@
   "x": "X",
   "demoLabel": "Tungkol sa demo na ito",
   "demoTag": "Demo",
+  "demoOptions": "Mga opsyon sa demo",
   "demoNotice": "Walang backend dito, kaya walang nase-save sa anumang binago mo.",
   "demoNoticeShort": "Walang nase-save.",
   "githubLink": "HAX sa GitHub",

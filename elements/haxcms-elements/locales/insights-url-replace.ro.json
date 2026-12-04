@@ -1,0 +1,17 @@
+{
+  "heading": "Înlocuiește URL-uri",
+  "hint": "Schimbă începutul legăturilor și surselor media care corespund",
+  "find": "URL-ul începe cu",
+  "findHelp": "De exemplu https://media.example.edu/",
+  "replace": "Înlocuiește cu",
+  "replaceHelp": "Lasă gol ca URL-urile să înceapă cu restul",
+  "preview": "Găsește URL-uri",
+  "matches": "{n} URL-uri de pe {pages} pagini încep cu {find}.",
+  "matchesOne": "1 URL de pe 1 pagină începe cu {find}.",
+  "matchesOnePage": "{n} URL-uri de pe 1 pagină încep cu {find}.",
+  "none": "Niciun URL pe care site-ul îl poate modifica nu începe cu {find}.",
+  "value": "URL vechi și nou",
+  "save": "Înlocuiește URL-urile",
+  "caption": "URL-uri de înlocuit",
+  "checkFirst": "URL-urile noi nu sunt verificate înainte de salvare; rulează verificarea legăturilor externe după salvare ca să confirmi că răspund."
+}

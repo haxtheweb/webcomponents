@@ -14,5 +14,13 @@
   "selectAllButton": "Chagua Zote",
   "deselectAllButton": "Ondoa Uteuzi Wote",
   "selectedOfAvailable": "{selected} zimechaguliwa / {total} zinapatikana",
-  "savingBlocksFailed": "Kuhifadhi vizuizi kumeshindwa: {error}"
+  "savingBlocksFailed": "Kuhifadhi vizuizi kumeshindwa: {error}",
+  "blockOff": "{title} kimezimwa",
+  "blockOn": "{title} kimewashwa",
+  "blocksChanged": "Vipande {count}",
+  "changed": "imebadilishwa",
+  "closePreview": "Funga onyesho la kukagua",
+  "groupActions": "Vipande vya {category}",
+  "groupCount": "{selected} kati ya {total} vimewashwa",
+  "previewOf": "Hakiki {title}"
 }

@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "איצט אַקטיווע און אויסגעקליבענע פּאַליטרע",
   "currentlyActivePalette": "איצט אַקטיווע פּאַליטרע",
   "selectedPaletteToApply": "אויסגעקליבענע פּאַליטרע צו אָנווענדן",
-  "paletteNumber": "פּאַליטרע {number}"
+  "paletteNumber": "פּאַליטרע {number}",
+  "activePaletteLabel": "אַקטיווע פּאַליטרע",
+  "colorNumber": "קאָליר {number}"
 }

@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Teastaíonn d'aird",
+  "needsAttentionLabel": "Teastaíonn d'aird: {summary}",
+  "pageCheck": "Seiceáil leathanaigh",
+  "notPublished": "Gan foilsiú fós",
+  "sitesToFix": "{count} suíomh le deisiú",
+  "siteToFix": "1 suíomh le deisiú",
+  "sitesToReview": "{count} le hathbhreithniú",
+  "sitesUnpublished": "{count} le hathruithe neamhfhoilsithe",
+  "allClear": "Tá do shuíomhanna go léir in ord",
+  "nothingYet": "Níl aon rud ag teastáil d'aird",
+  "pageCheckFix": "Seiceáil leathanaigh: {count} le deisiú",
+  "pageCheckReview": "Seiceáil leathanaigh: {count} le hathbhreithniú",
+  "unpublishedChange": "1 athrú neamhfhoilsithe",
+  "unpublishedChanges": "{count} athrú neamhfhoilsithe"
+}

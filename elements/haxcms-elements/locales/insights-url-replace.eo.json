@@ -1,0 +1,17 @@
+{
+  "heading": "Anstataŭigi URL-ojn",
+  "hint": "Ŝanĝi la komencon de kongruaj ligiloj kaj aŭdvidaj fontoj",
+  "find": "URL komenciĝas per",
+  "findHelp": "Ekzemple https://media.example.edu/",
+  "replace": "Anstataŭigi per",
+  "replaceHelp": "Lasu malplena por ke la URL-oj komenciĝu per la resto",
+  "preview": "Trovi URL-ojn",
+  "matches": "{n} URL-oj en {pages} paĝoj komenciĝas per {find}.",
+  "matchesOne": "1 URL en 1 paĝo komenciĝas per {find}.",
+  "matchesOnePage": "{n} URL-oj en 1 paĝo komenciĝas per {find}.",
+  "none": "Neniuj URL-oj, kiujn la retejo povas ŝanĝi, komenciĝas per {find}.",
+  "value": "Malnova kaj nova URL",
+  "save": "Anstataŭigi URL-ojn",
+  "caption": "URL-oj anstataŭigendaj",
+  "checkFirst": "Novaj URL-oj ne estas kontrolataj antaŭ konservado; rulu la kontrolon de eksteraj ligiloj post konservado por konfirmi, ke ili respondas."
+}

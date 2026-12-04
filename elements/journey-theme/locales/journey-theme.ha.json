@@ -7,5 +7,7 @@
   "siteSections": "Sassan gidan yanar gizo",
   "pageOfTotal": "Shafi {current} cikin {total}",
   "siteGenerated": "An samar da gidan yanar gizo: {date}",
-  "licenseGraphic": "Hoton {license}"
+  "licenseGraphic": "Hoton {license}",
+  "addBanner": "Ƙara tuta",
+  "addBannerHint": "Danna sau biyu, ko jefa hoto nan"
 }

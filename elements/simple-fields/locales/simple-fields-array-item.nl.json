@@ -2,7 +2,8 @@
   "reorderThisItem": "Dit item verplaatsen",
   "up": "Omhoog",
   "down": "Omlaag",
-  "toggleExpand": "Uitklappen aan/uit",
+  "showItemFields": "Alle velden voor dit item tonen",
+  "hideItemFields": "Velden voor dit item verbergen",
   "copyThisItem": "Dit item kopiëren",
   "remove": "Verwijderen"
 }

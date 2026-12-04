@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Игътибарыгызны көтә",
+  "needsAttentionLabel": "Игътибарыгызны көтә: {summary}",
+  "pageCheck": "Бит тикшерүе",
+  "notPublished": "Әле бастырылмаган",
+  "sitesToFix": "Төзәтәсе {count} сайт",
+  "siteToFix": "Төзәтәсе 1 сайт",
+  "sitesToReview": "Карыйсы {count}",
+  "sitesUnpublished": "Бастырылмаган үзгәрешләре булган {count} сайт",
+  "allClear": "Барлык сайтларыгыз да тәртиптә",
+  "nothingYet": "Игътибар таләп иткән нәрсә юк",
+  "pageCheckFix": "Бит тикшерүе: төзәтәсе {count}",
+  "pageCheckReview": "Бит тикшерүе: карыйсы {count}",
+  "unpublishedChange": "1 бастырылмаган үзгәреш",
+  "unpublishedChanges": "{count} бастырылмаган үзгәреш"
+}

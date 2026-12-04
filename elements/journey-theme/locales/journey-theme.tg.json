@@ -7,5 +7,7 @@
   "siteSections": "Бахшҳои сомона",
   "pageOfTotal": "Саҳифаи {current} аз {total}",
   "siteGenerated": "Сомона тавлид шуд: {date}",
-  "licenseGraphic": "Тасвири {license}"
+  "licenseGraphic": "Тасвири {license}",
+  "addBanner": "Илова кардани баннер",
+  "addBannerHint": "Ду бор пахш кунед ё тасвирро ин ҷо партоед"
 }

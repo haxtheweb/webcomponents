@@ -42,5 +42,6 @@
   "loadFailed": "Ayikwazanga ukulayisha",
   "reviewed": "Uhambo luhlaziyiwe",
   "awaitingReview": "Uhambo lulinde ukuhlaziywa",
-  "stale": "Uhambo lunokuba ludala"
+  "stale": "Uhambo lunokuba ludala",
+  "topics": "Izihloko"
 }

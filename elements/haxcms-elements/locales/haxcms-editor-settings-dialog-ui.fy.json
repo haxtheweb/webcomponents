@@ -9,5 +9,6 @@
   "novice": "Begjinner",
   "expert": "Saakkundige",
   "toolbarPreviewAlt": "Foarbyld fan bewurkingsarkbalke foar {audience}",
-  "savingEditorSettingsFailed": "Bewarjen fan bewurkerynstellings mislearre: {error}"
+  "savingEditorSettingsFailed": "Bewarjen fan bewurkerynstellings mislearre: {error}",
+  "changed": "feroare"
 }

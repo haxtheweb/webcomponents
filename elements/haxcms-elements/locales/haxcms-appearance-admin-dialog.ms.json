@@ -43,5 +43,7 @@
   "appearanceNote": "Konfigurasikan tema, palet, penjenamaan dan kawasan susun atur untuk laman anda.",
   "noAppearanceSettings": "Tiada tetapan penampilan tersedia.",
   "themePreview": "Pratonton Tema",
-  "save": "Simpan"
+  "save": "Simpan",
+  "accentNone": "Tiada",
+  "changed": "berubah"
 }

@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Eng Ikon auswielen",
+  "searchIcons": "Ikone sichen",
+  "noIcon": "Keng Ikon",
+  "noIconsFoundFor": "Keng Ikone fonnt fir \"{search}\"",
+  "noIconsAvailable": "Keng Ikonen disponibel",
+  "showingIcons": "{shown} vun {total} Ikonen"
+}

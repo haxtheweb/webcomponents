@@ -50,7 +50,7 @@
           {
             "callout": "Try it now",
             "site": "try",
-            "alt": "Try it now, at browser.hax.cloud"
+            "alt": "Try it now in Make, at browser.hax.cloud"
           },
           {
             "src": "files/traveler-27.webp",
@@ -217,7 +217,9 @@
             "story": "web-component-stack",
             "about": "the web component standard"
           }
-        ]
+        ],
+        "eraPalette": true,
+        "eraLogo": true
       }
     },
     "node": {

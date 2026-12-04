@@ -1,0 +1,20 @@
+{
+  "scope": "היקף",
+  "wholeSite": "כל האתר",
+  "thisPageAndBelow": "הדף הזה והדפים שמתחתיו",
+  "rescan": "סריקה מחדש",
+  "exportCsv": "ייצוא CSV",
+  "density": "צפיפות שורות",
+  "densityCompact": "צפוף",
+  "densityDefault": "נוח",
+  "densityRoomy": "מרווח",
+  "scanning": "סורק {done} מתוך {total}…",
+  "loadingRules": "הכללים נטענים…",
+  "scanned": "נסרקו {pages} דפים בדפדפן שלך {when} · התוצאות לא נשמרות",
+  "scannedOne": "נסרק דף אחד בדפדפן שלך {when} · התוצאות לא נשמרות",
+  "justNow": "זה עתה",
+  "minutesAgo": "לפני {n} דק׳",
+  "scanFailed": "הסריקה לא הסתיימה.",
+  "tryAgain": "ניסיון חוזר",
+  "noScreen": "המסך הזה עדיין לא זמין."
+}

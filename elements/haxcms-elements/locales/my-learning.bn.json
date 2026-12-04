@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count}টি পৃষ্ঠা",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% সম্পন্ন",
-  "outlineComplete": "সম্পন্ন"
+  "outlineComplete": "সম্পন্ন",
+  "mapNothingTracked": "এই পৃষ্ঠার কিছুই ট্র্যাক করা হয় না, তাই এটি সম্পন্ন নয়, দেখা হয়েছে হিসেবে দেখায়।",
+  "mapOutlineKey": "যার অংশ",
+  "mapRelatedKey": "সম্পর্কিত পৃষ্ঠা",
+  "mapRelatedTo": "সম্পর্কিত: {names}",
+  "mapShowRelated": "সম্পর্কিত পৃষ্ঠা দেখান",
+  "tableRelated": "সম্পর্কিত পৃষ্ঠা",
+  "zoom": "জুম",
+  "zoomFit": "পুরো মানচিত্র মানিয়ে নিন",
+  "zoomIn": "জুম ইন",
+  "zoomOut": "জুম আউট"
 }

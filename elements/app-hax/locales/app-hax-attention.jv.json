@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Butuh kawigatèn panjenengan",
+  "needsAttentionLabel": "Butuh kawigatèn panjenengan: {summary}",
+  "pageCheck": "Pamriksan kaca",
+  "notPublished": "Durung diterbitaké",
+  "sitesToFix": "{count} situs kudu didandani",
+  "siteToFix": "1 situs kudu didandani",
+  "sitesToReview": "{count} kudu ditliti",
+  "sitesUnpublished": "{count} kanthi owahan sing durung diterbitaké",
+  "allClear": "Kabèh situs panjenengan wis rapi",
+  "nothingYet": "Ora ana sing butuh kawigatèn panjenengan",
+  "pageCheckFix": "Pamriksan kaca: {count} kudu didandani",
+  "pageCheckReview": "Pamriksan kaca: {count} kudu ditliti",
+  "unpublishedChange": "1 owahan durung diterbitaké",
+  "unpublishedChanges": "{count} owahan durung diterbitaké"
+}

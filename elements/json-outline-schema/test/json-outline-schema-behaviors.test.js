@@ -58,30 +58,6 @@ describe("json-outline-schema behaviors", () => {
     });
   });
 
-  describe("shadycss support", () => {
-    let originalShadyCSS;
-    beforeEach(() => {
-      originalShadyCSS = globalThis.ShadyCSS;
-    });
-    afterEach(() => {
-      if (originalShadyCSS === undefined) {
-        delete globalThis.ShadyCSS;
-      } else {
-        globalThis.ShadyCSS = originalShadyCSS;
-      }
-    });
-    it("styles the element and prepares the template when ShadyCSS exists", async () => {
-      const calls = [];
-      globalThis.ShadyCSS = {
-        styleElement: (el) => calls.push("style:" + el.tagName.toLowerCase()),
-        prepareTemplate: (t, tag) => calls.push("prepare:" + tag),
-      };
-      await fixture(html`<json-outline-schema></json-outline-schema>`);
-      expect(calls).to.include("style:json-outline-schema");
-      expect(calls).to.include("prepare:json-outline-schema");
-    });
-  });
-
   describe("internal helpers", () => {
     it("_setProperty assigns plain object values", async () => {
       const el = await fixture(

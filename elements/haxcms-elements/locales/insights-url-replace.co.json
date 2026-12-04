@@ -1,0 +1,17 @@
+{
+  "heading": "Rimpiazzà l'URL",
+  "hint": "Cambià u principiu di i ligami è di e fonti media chì currispondenu",
+  "find": "L'URL principia cù",
+  "findHelp": "Per esempiu https://media.example.edu/",
+  "replace": "Rimpiazzà cù",
+  "replaceHelp": "Lasciate viotu per chì l'URL principianu cù u restu",
+  "preview": "Truvà l'URL",
+  "matches": "{n} URL nant'à {pages} pagine principianu cù {find}.",
+  "matchesOne": "1 URL nant'à 1 pagina principia cù {find}.",
+  "matchesOnePage": "{n} URL nant'à 1 pagina principianu cù {find}.",
+  "none": "Nisunu URL chì u situ pò cambià principia cù {find}.",
+  "value": "URL vechju è novu",
+  "save": "Rimpiazzà l'URL",
+  "caption": "URL à rimpiazzà",
+  "checkFirst": "I novi URL ùn sò micca verificati nanzu d'arregistrà; lanciate a verificazione di i ligami esterni dopu avè arregistratu per cunfirmà ch'elli rispondenu."
+}

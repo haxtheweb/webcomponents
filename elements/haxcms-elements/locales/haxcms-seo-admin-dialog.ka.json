@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "SEO პარამეტრების ჩატვირთვა ვერ მოხერხდა.",
   "noSeoSettings": "SEO პარამეტრები არ არის ხელმისაწვდომი.",
   "normalizeSlugs": "slug-ების ნორმალიზება",
-  "save": "შენახვა"
+  "save": "შენახვა",
+  "changed": "შეცვლილია",
+  "hasChanges": "აქვს ცვლილებები",
+  "off": "გამორთული",
+  "on": "ჩართული",
+  "seo": "SEO"
 }

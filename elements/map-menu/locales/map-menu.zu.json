@@ -1,8 +1,3 @@
 {
-  "pageIsUnpublished": "Ikhasi alishicilelwe",
-  "progressDone": "Kuqediwe",
-  "progressInProgress": "Kuyaqhubeka",
-  "progressVisited": "Kuvakashiwe",
-  "progressPercentComplete": "{percent}% kuqediwe",
-  "progressComplete": "Kuqediwe"
+  "pageIsUnpublished": "Ikhasi alishicilelwe"
 }

@@ -7,5 +7,8 @@
   "toggleDarkMode": "Toglo modd tywyll",
   "pageNavigation": "Llywio'r dudalen",
   "menu": "Dewislen",
-  "close": "Cau"
+  "close": "Cau",
+  "footerNavigation": "Llywio'r troedyn",
+  "primaryNavigation": "Prif lywio",
+  "returnToTop": "Yn ôl i'r brig"
 }

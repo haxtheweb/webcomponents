@@ -9,5 +9,6 @@
   "novice": "Kezdő",
   "expert": "Szakértő",
   "toolbarPreviewAlt": "{audience} szerkesztő-eszköztár előnézete",
-  "savingEditorSettingsFailed": "A szerkesztőbeállítások mentése sikertelen: {error}"
+  "savingEditorSettingsFailed": "A szerkesztőbeállítások mentése sikertelen: {error}",
+  "changed": "módosítva"
 }

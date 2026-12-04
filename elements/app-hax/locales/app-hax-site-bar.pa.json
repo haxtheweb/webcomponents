@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "ਸਾਈਟ ਢਾਂਚਾ ਡਾਊਨਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ।",
   "saveTemplateNotConfigured": "ਟੈਂਪਲੇਟ ਸੰਭਾਲਣ ਵਾਲਾ ਐਂਡਪੁਆਇੰਟ ਸੰਰਚਿਤ ਨਹੀਂ ਹੈ।",
   "savedToTemplates": "{siteName} ਟੈਂਪਲੇਟਾਂ ਵਿੱਚ ਸੰਭਾਲੀ ਗਈ!",
-  "unableToSaveTemplate": "ਸਾਈਟ ਨੂੰ ਟੈਂਪਲੇਟ ਵਜੋਂ ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।"
+  "unableToSaveTemplate": "ਸਾਈਟ ਨੂੰ ਟੈਂਪਲੇਟ ਵਜੋਂ ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।",
+  "siteStatus": "ਸਾਈਟ ਸਥਿਤੀ",
+  "pageCheckFix": "ਠੀਕ ਕਰਨ ਲਈ {count}",
+  "pageCheckReview": "ਸਮੀਖਿਆ ਲਈ {count}",
+  "pageCheckClear": "ਪੰਨਾ ਜਾਂਚ ਠੀਕ ਹੈ",
+  "unpublishedChanges": "{count} ਅਪ੍ਰਕਾਸ਼ਿਤ",
+  "published": "ਪ੍ਰਕਾਸ਼ਿਤ",
+  "pageCheckNotRun": "ਪੰਨਾ ਜਾਂਚ ਨਹੀਂ ਚਲਾਈ ਗਈ",
+  "runPageCheck": "ਪੰਨਾ ਜਾਂਚ ਚਲਾਓ",
+  "archived": "ਪੁਰਾਲੇਖਿਤ",
+  "restore": "ਬਹਾਲ ਕਰੋ",
+  "siteRestored": "{siteName} ਬਹਾਲ ਹੋ ਗਈ",
+  "siteRestoreFailed": "{siteName} ਨੂੰ ਬਹਾਲ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ",
+  "siteDownloadFailed": "{siteName} ਨੂੰ ਡਾਊਨਲੋਡ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ"
 }

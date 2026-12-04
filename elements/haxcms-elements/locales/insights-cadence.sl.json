@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Ključne številke",
+  "flow": "Tok",
+  "flowNote": "od petih delov, v lekcijah: {n}",
+  "cadences": "Lekcije, ki se zaključijo",
+  "cadencesNote": "končajo s pristno kadenco",
+  "rests": "Pavze",
+  "restsNote": "prazne strani, predvajane kot tišina",
+  "blankPages": "Prazne strani lekcij",
+  "blankNote": "brez vsebine in brez ničesar pod njimi",
+  "lessonLevel": "Lekcije so na ravni orisa",
+  "lessonLevelAuto": "Samodejno (raven {n})",
+  "lessonLevelN": "Raven {n}"
+}

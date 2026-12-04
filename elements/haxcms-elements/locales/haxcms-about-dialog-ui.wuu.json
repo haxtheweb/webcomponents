@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "到 {openapi} 去看网站 API 约定。",
   "learnMoreInTheHaxEcosystem": "到 HAX 生态里了解更多:",
   "dataFormatsGuide": "数据格式指南",
-  "haxAiOverview": "HAX AI 概览"
+  "haxAiOverview": "HAX AI 概览",
+  "shortcutContextLabel": "快捷键场景"
 }

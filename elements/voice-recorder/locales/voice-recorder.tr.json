@@ -1,0 +1,12 @@
+{
+  "starting": "Mikrofon başlatılıyor",
+  "record": "Kaydet",
+  "stop": "Durdur",
+  "recordAgain": "Yeniden kaydet",
+  "preview": "Önizle",
+  "pausePreview": "Duraklat",
+  "save": "Kaydet",
+  "recordingTime": "Kayıt süresi",
+  "recordingStarted": "Kayıt başladı",
+  "recordingStopped": "Kayıt durdu"
+}

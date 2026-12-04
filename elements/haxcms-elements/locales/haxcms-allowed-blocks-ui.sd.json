@@ -14,5 +14,13 @@
   "selectAllButton": "سڀ چونڊيو",
   "deselectAllButton": "سڀ اڻ چونڊيو",
   "selectedOfAvailable": "{selected} چونڊيل / {total} موجود",
-  "savingBlocksFailed": "بلاڪ محفوظ ڪرڻ ناڪام: {error}"
+  "savingBlocksFailed": "بلاڪ محفوظ ڪرڻ ناڪام: {error}",
+  "blockOff": "{title} بند",
+  "blockOn": "{title} چالو",
+  "blocksChanged": "{count} بلاڪ",
+  "changed": "بدليل",
+  "closePreview": "پيش منظر بند ڪريو",
+  "groupActions": "{category} بلاڪ",
+  "groupCount": "{total} مان {selected} چالو",
+  "previewOf": "{title} جو پيش منظر"
 }

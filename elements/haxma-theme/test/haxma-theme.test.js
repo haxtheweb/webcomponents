@@ -1,4 +1,4 @@
-import { html, fixture, expect } from "@open-wc/testing";
+import { html, fixture, expect, waitUntil } from "@open-wc/testing";
 import "../haxma-theme.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 
@@ -70,6 +70,23 @@ describe("HaxmaTheme test", () => {
     expect(brand.textContent.trim()).to.equal("HAXma Test Site");
     const footer = element.shadowRoot.querySelector(".brand-title");
     expect(footer.textContent.trim()).to.equal("HAXma Test Site");
+  });
+
+  it("wraps each footer page title outside its link", async () => {
+    // the footer's page list fills from the store a microtask after render
+    await waitUntil(() =>
+      element.shadowRoot.querySelector(
+        '.footer-page-grid haxcms-in-place[address="page:title:p1"]',
+      ),
+    );
+    const field = element.shadowRoot.querySelector(
+      '.footer-page-grid haxcms-in-place[address="page:title:p1"]',
+    );
+    const link = field.querySelector("a.footer-page-link");
+    expect(link.getAttribute("href")).to.equal("page-one");
+    expect(link.querySelector("[data-in-place-text]").textContent).to.equal(
+      "Page One",
+    );
   });
 
   it("keeps the skip link inside a landmark, first in the header", async () => {

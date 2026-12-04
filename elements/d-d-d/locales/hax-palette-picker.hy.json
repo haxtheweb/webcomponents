@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "Ներկայումս ակտիվ և ընտրված պալիտրա",
   "currentlyActivePalette": "Ներկայումս ակտիվ պալիտրա",
   "selectedPaletteToApply": "Կիրառման համար ընտրված պալիտրա",
-  "paletteNumber": "Գունապնակ {number}"
+  "paletteNumber": "Գունապնակ {number}",
+  "activePaletteLabel": "Ակտիվ գունապնակ",
+  "colorNumber": "Գույն {number}"
 }

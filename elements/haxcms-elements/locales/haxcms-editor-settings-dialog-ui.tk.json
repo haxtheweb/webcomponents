@@ -9,5 +9,6 @@
   "novice": "Täze başlaýan",
   "expert": "Hünärmen",
   "toolbarPreviewAlt": "{audience} redaktirleme gural paneliniň deslapky görnüşi",
-  "savingEditorSettingsFailed": "Redaktor sazlamalaryny ýatda saklamak şowsuz boldy: {error}"
+  "savingEditorSettingsFailed": "Redaktor sazlamalaryny ýatda saklamak şowsuz boldy: {error}",
+  "changed": "üýtgedildi"
 }

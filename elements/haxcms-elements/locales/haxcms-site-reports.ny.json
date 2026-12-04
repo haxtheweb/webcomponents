@@ -1,0 +1,20 @@
+{
+  "scope": "Kukula kwa kuyang'ana",
+  "wholeSite": "Webusayiti yonse",
+  "thisPageAndBelow": "Tsamba ili ndi la pansi pake",
+  "rescan": "Yang'ananinso",
+  "exportCsv": "Tumizani kunja CSV",
+  "density": "Kuchulukana kwa mizere",
+  "densityCompact": "Yothithikana",
+  "densityDefault": "Yabwino",
+  "densityRoomy": "Yotakasuka",
+  "scanning": "Tikuyang'ana {done} mwa {total}…",
+  "loadingRules": "Tikutsegula malamulo…",
+  "scanned": "Masamba {pages} ayang'anidwa mu msakatuli wanu {when} · zotsatira sizisungidwa",
+  "scannedOne": "Tsamba 1 layang'anidwa mu msakatuli wanu {when} · zotsatira sizisungidwa",
+  "justNow": "pompano",
+  "minutesAgo": "mphindi {n} zapitazo",
+  "scanFailed": "Kuyang'ana sikunathe.",
+  "tryAgain": "Yesaninso",
+  "noScreen": "Sikirini iyi sikupezeka panobe."
+}

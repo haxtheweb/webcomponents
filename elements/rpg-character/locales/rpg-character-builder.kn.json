@@ -148,15 +148,5 @@
   "hair6": "ಹಸಿರುನೀಲಿ",
   "hair7": "ಇಂಡಿಗೊ",
   "hair8": "ಕಂದು",
-  "hair9": "ಹೊಂಬಣ್ಣ",
-  "look": "ರೂಪ",
-  "style": "ಶೈಲಿ",
-  "gear": "ಸಾಧನಗಳು",
-  "extras": "ಹೆಚ್ಚುವರಿ",
-  "body": "ದೇಹ",
-  "faceItem": "ಕನ್ನಡಕ",
-  "accessory": "ಕುತ್ತಿಗೆ ಆಭರಣ",
-  "previous": "ಹಿಂದಿನ {name}",
-  "next": "ಮುಂದಿನ {name}",
-  "variant": "{total} ರಲ್ಲಿ {current}"
+  "hair9": "ಹೊಂಬಣ್ಣ"
 }

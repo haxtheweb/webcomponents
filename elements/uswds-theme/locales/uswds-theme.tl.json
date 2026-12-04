@@ -7,5 +7,8 @@
   "toggleDarkMode": "I-toggle ang dark mode",
   "pageNavigation": "Nabigasyon ng pahina",
   "menu": "Menu",
-  "close": "Isara"
+  "close": "Isara",
+  "footerNavigation": "Nabigasyon sa footer",
+  "primaryNavigation": "Pangunahing nabigasyon",
+  "returnToTop": "Bumalik sa itaas"
 }

@@ -7,7 +7,7 @@
   "lensFlagSay": "Kanta bendera. Pilih bahagian yang ingin anda laporkan atau hajati.",
   "lensesOffSay": "Kanta dimatikan. Sistem berfungsi seperti biasa; bingkai menunjukkan gogal masih dipakai.",
   "followingSay": "Mengikuti {name}: semua yang mereka buat digariskan. Klik mana-mana bahagian untuk melihat siapa lagi yang membuatnya.",
-  "putOnSay": "Anda sedang melihat apa yang dilihat oleh Future Traveler. Tuding pada apa-apa untuk melihat cara ia dibuat.",
+  "putOnSay": "Anda melihat apa yang Future Traveler lihat. {lens}",
   "takeOffSay": "Gogal ditanggalkan.",
   "holdingSay": "Kekal pada {tag}. Tekan Escape untuk melepaskan.",
   "seeItAlone": "Lihat secara tersendiri",

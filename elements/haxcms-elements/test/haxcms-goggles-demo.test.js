@@ -2,6 +2,7 @@ import { expect } from "@open-wc/testing";
 import { emulateMedia } from "@web/test-runner-commands";
 import {
   demoSlug,
+  demoVoice,
   docsUrl,
   gogglesDemo,
   loadDemo,
@@ -118,5 +119,11 @@ describe("haxcms-goggles review demo (?goggles-demo=)", () => {
 
   it("does nothing for a link that names no demo", async () => {
     expect(await gogglesDemo("?goggles=code")).to.equal(false);
+  });
+
+  it("turns the voice and gaze layer on only when the link asks", () => {
+    expect(demoVoice("?goggles-demo=ddd-card&goggles-voice")).to.equal(true);
+    expect(demoVoice("?goggles-demo=ddd-card")).to.equal(false);
+    expect(demoVoice("")).to.equal(false);
   });
 });

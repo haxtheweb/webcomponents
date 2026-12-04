@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Ուսումնասիրեք կայքի API պայմանագիրը {openapi} հասցեում.",
   "learnMoreInTheHaxEcosystem": "Իմացեք ավելին HAX էկոհամակարգում՝",
   "dataFormatsGuide": "Տվյալների ձևաչափերի ուղեցույց",
-  "haxAiOverview": "HAX AI ակնարկ"
+  "haxAiOverview": "HAX AI ակնարկ",
+  "shortcutContextLabel": "Դյուրանցման համատեքստ"
 }

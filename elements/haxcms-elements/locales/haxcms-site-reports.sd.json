@@ -1,0 +1,20 @@
+{
+  "scope": "دائرو",
+  "wholeSite": "سڄي سائيٽ",
+  "thisPageAndBelow": "هي صفحو ۽ ان کان هيٺ",
+  "rescan": "ٻيهر اسڪين ڪريو",
+  "exportCsv": "CSV برآمد ڪريو",
+  "density": "قطار جي گنجائش",
+  "densityCompact": "ٺوس",
+  "densityDefault": "آرامده",
+  "densityRoomy": "ڪشادو",
+  "scanning": "{total} مان {done} اسڪين ٿي رهيا آهن…",
+  "loadingRules": "قاعدا لوڊ ٿي رهيا آهن…",
+  "scanned": "{when} توهان جي برائوزر ۾ {pages} صفحا اسڪين ٿيا · نتيجا محفوظ نٿا ٿين",
+  "scannedOne": "{when} توهان جي برائوزر ۾ 1 صفحو اسڪين ٿيو · نتيجا محفوظ نٿا ٿين",
+  "justNow": "هاڻي ئي",
+  "minutesAgo": "{n} منٽ اڳ",
+  "scanFailed": "اسڪين مڪمل نه ٿيو.",
+  "tryAgain": "ٻيهر ڪوشش ڪريو",
+  "noScreen": "هيءَ اسڪرين اڃا دستياب ناهي."
+}

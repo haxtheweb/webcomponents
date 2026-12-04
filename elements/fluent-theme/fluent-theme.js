@@ -4,6 +4,8 @@
  */
 import { html, css } from "lit";
 import { HAXCMSLitElementTheme } from "@haxtheweb/haxcms-elements/lib/core/HAXCMSLitElementTheme.js";
+import { HAXCMSReadingSettingsMixin } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSReadingSettingsMixin.js";
+import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
 import { HAXCMSThemeParts } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSThemeParts.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
@@ -34,7 +36,9 @@ import "@haxtheweb/simple-icon/lib/simple-icon-button-lite.js";
  * @demo demo/index.html
  * @element fluent-theme
  */
-class FluentTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
+class FluentTheme extends HAXCMSReadingSettingsMixin(
+  HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)),
+) {
   static get tag() {
     return "fluent-theme";
   }
@@ -117,6 +121,7 @@ class FluentTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
       _mobile: { type: Boolean, state: true },
       _dark: { type: Boolean, state: true },
       _lead: { type: String, state: true },
+      _leadId: { type: String, state: true },
     };
   }
 
@@ -185,6 +190,11 @@ class FluentTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
           color: var(--colorNeutralForeground2);
         }
         /* Fluent subtle icon button: 32px, transparent until hovered */
+        /* Text settings (HAXCMSReadingSettingsMixin): an icon and a word,
+           in the header text colour */
+        :host .reading-settings-btn {
+          color: var(--colorNeutralForeground1);
+        }
         .header-action {
           width: 40px;
           height: 40px;
@@ -431,14 +441,7 @@ class FluentTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
           >
             <site-search></site-search>
           </site-modal>
-          <simple-icon-button-lite
-            class="header-action"
-            icon="${this._dark ? "image:brightness-7" : "image:brightness-3"}"
-            title="${this.t.toggleDarkMode}"
-            aria-pressed="${this._dark ? "true" : "false"}"
-            @click="${this.toggleDarkMode}"
-            part="dark-mode-btn"
-          ></simple-icon-button-lite>
+          ${this.ReadingSettingsButton("left", "below")}
         </div>
       </header>
       <div class="shell">
@@ -448,15 +451,26 @@ class FluentTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
           </nav>
         </div>
         <div class="main-col">
-          <main>
+          <main class="haxcms-reading-page">
             <div class="surface">
               <div class="page-header" part="page-header">
                 <site-breadcrumb part="page-breadcrumb"></site-breadcrumb>
                 <site-active-title part="page-title"></site-active-title>
-                ${this._lead ? html`<p class="lead">${this._lead}</p>` : ""}
+                ${
+                  this._lead || (this._leadId && this.editsInPlace)
+                    ? html`<p class="lead">
+                        <haxcms-in-place
+                          address="${this._leadId ? `page:description:${this._leadId}` : ""}"
+                          ><span data-in-place-text
+                            >${this._lead}</span
+                          ></haxcms-in-place
+                        >
+                      </p>`
+                    : ""
+                }
               </div>
               <div class="content">
-                <article id="contentcontainer">
+                <article id="contentcontainer" class="ddd-reading">
                   <section id="slot"><slot></slot></section>
                 </article>
               </div>
@@ -500,6 +514,7 @@ class FluentTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
         // the page description is the page header's lead text
         const item = toJS(store.activeItem);
         this._lead = item && item.description ? item.description : "";
+        this._leadId = item && item.id ? item.id : "";
       }),
     );
     this.__fluentDisposers.push(

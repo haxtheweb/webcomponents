@@ -1,0 +1,20 @@
+{
+  "scope": "Domeniu",
+  "wholeSite": "Întregul site",
+  "thisPageAndBelow": "Această pagină și cele de sub ea",
+  "rescan": "Scanează din nou",
+  "exportCsv": "Exportă CSV",
+  "density": "Densitatea rândurilor",
+  "densityCompact": "Compactă",
+  "densityDefault": "Confortabilă",
+  "densityRoomy": "Spațioasă",
+  "scanning": "Se scanează {done} din {total}…",
+  "loadingRules": "Se încarcă regulile…",
+  "scanned": "{pages} pagini scanate în browser {when} · rezultatele nu sunt salvate",
+  "scannedOne": "1 pagină scanată în browser {when} · rezultatele nu sunt salvate",
+  "justNow": "chiar acum",
+  "minutesAgo": "acum {n} min",
+  "scanFailed": "Scanarea nu s-a încheiat.",
+  "tryAgain": "Încearcă din nou",
+  "noScreen": "Acest ecran nu este încă disponibil."
+}

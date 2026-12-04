@@ -1107,6 +1107,17 @@ class VhsBlogTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
             --vhs-den-zoom: 0.6;
           }
         }
+        /* logged in on the shelf: the TV keeps its width in its wrapper,
+           and the wrapper undoes the set's zoom so its pencil and panel
+           are full size (24px targets) while the TV keeps the set's */
+        .tv-field[available] {
+          display: block;
+          border-radius: 0;
+          zoom: calc(1 / var(--vhs-den-zoom));
+        }
+        .tv-field[available] > vhs-blog-tv {
+          zoom: var(--vhs-den-zoom);
+        }
         vhs-blog-console {
           flex: 0 1 860px;
           min-width: 0;
@@ -1583,7 +1594,6 @@ class VhsBlogTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
         .face {
           grid-area: 1 / 1;
           backface-visibility: hidden;
-          -webkit-backface-visibility: hidden;
         }
         .face-back {
           transform: rotateY(180deg);
@@ -1630,7 +1640,6 @@ class VhsBlogTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
           }
           .face {
             backface-visibility: visible;
-            -webkit-backface-visibility: visible;
             transition: opacity 0.15s;
           }
           .face-back,
@@ -1923,34 +1932,44 @@ class VhsBlogTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
               miniature
               @retro-controller-press="${this._onPad}"
             ></retro-controller>
-            <vhs-blog-tv
-              bare
-              tunable
-              channel="${this.channel}"
-              ?held="${this.staticHeld}"
-              seek="${seek}"
-              .cast="${tower.slice(0, CAST_SIZE).map((i) => i.title)}"
-              change-label="${this.t.changeChannel}"
-              static-label="${this.t.channelStatic}"
-              off-air-label="${this.t.noSignal}"
-              @vhs-blog-tv-channel="${this._channel}"
-              @vhs-blog-tv-read="${this._readPost}"
-              read-label="${showPost ? this.t.readPost : ""}"
-              read-cue="${this.t.readCue}"
-              ?off="${!this.tvPower || (this.channel === 3 && !playing)}"
-              off-label="${this.t.tvOff}"
-              crawl-title="${active.title || ""}"
-              presenter="${this.siteTitle}"
-              kicker="${this.t.feature}"
-              runtime="${this._readtime(active)}"
-              runtime-label="${this.t.runningTime}"
-              min-label="${this.t.min}"
-              play-label="${this.t.play}"
-              channel-label="${this.t.channel}"
-              sequence-label="${this.t.titleSequenceFor}"
-              presents-label="${this.t.presents}"
-              ?still="${this.editMode}"
-            ></vhs-blog-tv>
+            <!-- on the shelf the TV's title sequence is the only place the
+              featured page's title is drawn: it changes from the TV, in a
+              panel; with the post open its heading is the control -->
+            <haxcms-in-place
+              class="tv-field"
+              inset
+              panel
+              address="${!showPost && saved.id ? `page:title:${saved.id}` : ""}"
+              .value="${saved.title || ""}"
+              ><vhs-blog-tv
+                bare
+                tunable
+                channel="${this.channel}"
+                ?held="${this.staticHeld}"
+                seek="${seek}"
+                .cast="${tower.slice(0, CAST_SIZE).map((i) => i.title)}"
+                change-label="${this.t.changeChannel}"
+                static-label="${this.t.channelStatic}"
+                off-air-label="${this.t.noSignal}"
+                @vhs-blog-tv-channel="${this._channel}"
+                @vhs-blog-tv-read="${this._readPost}"
+                read-label="${showPost ? this.t.readPost : ""}"
+                read-cue="${this.t.readCue}"
+                ?off="${!this.tvPower || (this.channel === 3 && !playing)}"
+                off-label="${this.t.tvOff}"
+                crawl-title="${active.title || ""}"
+                presenter="${this.siteTitle}"
+                kicker="${this.t.feature}"
+                runtime="${this._readtime(active)}"
+                runtime-label="${this.t.runningTime}"
+                min-label="${this.t.min}"
+                play-label="${this.t.play}"
+                channel-label="${this.t.channel}"
+                sequence-label="${this.t.titleSequenceFor}"
+                presents-label="${this.t.presents}"
+                ?still="${this.editMode}"
+              ></vhs-blog-tv
+            ></haxcms-in-place>
           </vhs-blog-console>
           <div class="stand">
             <retro-vcr

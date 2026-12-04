@@ -43,8 +43,6 @@ class BootstrapFooter extends I18NMixin(LitElement) {
           background-color: #e9ecef;
           border-radius: 5px;
           padding: 10px;
-          -moz-box-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 10%);
-          -webkit-box-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 10%);
           box-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 10%);
         }
 
@@ -69,71 +67,26 @@ class BootstrapFooter extends I18NMixin(LitElement) {
           outline-offset: 2px;
         }
         /* dark theme */
-        :host([color-theme="1"]) {
+        :host([dark-mode]) {
           --simple-icon-color: var(--bootstrap-theme-dark-color);
         }
 
-        :host([color-theme="1"]) .btn {
+        :host([dark-mode]) .btn {
           color: var(--bootstrap-theme-dark-color);
           background-color: transparent;
           background-image: none;
           border-color: #adb5bd;
         }
 
-        :host([color-theme="1"]) .btn:hover {
+        :host([dark-mode]) .btn:hover {
           color: var(--bootstrap-theme-dark-color);
           background-color: #6c757d;
           border-color: #6c757d;
         }
 
-        :host([color-theme="1"]) .container {
+        :host([dark-mode]) .container {
           background-color: var(
             --bootstrap-theme-dark-secondary-background-color
-          );
-          -moz-box-shadow: inset 0 2px 4px 0
-            rgb(var(--bootstrap-theme-light-secondary-background-color), 0.7);
-          -webkit-box-shadow: inset 0 2px 4px 0
-            rgb(var(--bootstrap-theme-light-secondary-background-color), 0.7);
-          box-shadow: inset 0 2px 4px 0
-            rgb(var(--bootstrap-theme-light-secondary-background-color), 0.7);
-        }
-
-        /* OS dark mode with the default light theme inherits white text from
-           the theme host, so the light footer container and its button text
-           have to re-theme the same way the color-theme 1 treatment does */
-        @media (prefers-color-scheme: dark) {
-          :host([color-theme="0"]) .container {
-            background-color: var(
-              --bootstrap-theme-dark-secondary-background-color
-            );
-          }
-
-          :host([color-theme="0"]) .btn {
-            color: var(--bootstrap-theme-dark-color);
-            border-color: #adb5bd;
-          }
-        }
-        /* palenight theme */
-        :host([color-theme="2"]) {
-          --simple-icon-color: var(--bootstrap-theme-palenight-color);
-        }
-
-        :host([color-theme="2"]) .btn {
-          color: var(--bootstrap-theme-palenight-color);
-          background-color: transparent;
-          background-image: none;
-          border-color: #adb5bd;
-        }
-
-        :host([color-theme="2"]) .btn:hover {
-          color: var(--bootstrap-theme-palenight-color);
-          background-color: #6c757d;
-          border-color: #6c757d;
-        }
-
-        :host([color-theme="2"]) .container {
-          background-color: var(
-            --bootstrap-theme-palenight-secondary-background-color
           );
           -moz-box-shadow: inset 0 2px 4px 0
             rgb(var(--bootstrap-theme-light-secondary-background-color), 0.7);
@@ -165,9 +118,11 @@ class BootstrapFooter extends I18NMixin(LitElement) {
       _forwardItem: {
         type: Object,
       },
-      colorTheme: {
-        type: String,
-        attribute: "color-theme",
+      // the site is in dark mode (bootstrap-theme sets it)
+      darkMode: {
+        type: Boolean,
+        reflect: true,
+        attribute: "dark-mode",
       },
     };
   }

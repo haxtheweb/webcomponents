@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Ayikwazi ukulayisha izilungiselelo ze-SEO.",
   "noSeoSettings": "Azikho izilungiselelo ze-SEO ezitholakalayo.",
   "normalizeSlugs": "Jwayelekisa ama-slug",
-  "save": "Londoloza"
+  "save": "Londoloza",
+  "changed": "kushintshiwe",
+  "hasChanges": "kunezinguquko",
+  "off": "Kuvaliwe",
+  "on": "Kuvuliwe",
+  "seo": "SEO"
 }

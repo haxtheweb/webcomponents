@@ -1,0 +1,10 @@
+{
+  "close": "Затваряне",
+  "info": "Информация",
+  "success": "Готово",
+  "warning": "Предупреждение",
+  "danger": "Проблем",
+  "working": "В процес",
+  "incorrect": "Неправилно",
+  "assistant": "Future"
+}

@@ -2,7 +2,8 @@
   "reorderThisItem": "ਇਸ ਆਈਟਮ ਦਾ ਕ੍ਰਮ ਬਦਲੋ",
   "up": "ਉੱਪਰ",
   "down": "ਹੇਠਾਂ",
-  "toggleExpand": "ਫੈਲਾਓ ਟੌਗਲ ਕਰੋ",
+  "showItemFields": "ਇਸ ਆਈਟਮ ਦੇ ਸਾਰੇ ਖੇਤਰ ਦਿਖਾਓ",
+  "hideItemFields": "ਇਸ ਆਈਟਮ ਦੇ ਖੇਤਰ ਲੁਕਾਓ",
   "copyThisItem": "ਇਹ ਆਈਟਮ ਕਾਪੀ ਕਰੋ",
   "remove": "ਹਟਾਓ"
 }

@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Ó nílò àfiyèsí rẹ",
+  "needsAttentionLabel": "Ó nílò àfiyèsí rẹ: {summary}",
+  "pageCheck": "Àyẹ̀wò ojú-ìwé",
+  "notPublished": "A kò tíì ṣàtẹ̀jáde rẹ̀",
+  "sitesToFix": "Ojú-òpó {count} láti tún ṣe",
+  "siteToFix": "Ojú-òpó 1 láti tún ṣe",
+  "sitesToReview": "{count} láti ṣàyẹ̀wò",
+  "sitesUnpublished": "{count} pẹ̀lú àwọn àyípadà tí a kò tíì ṣàtẹ̀jáde",
+  "allClear": "Gbogbo ojú-òpó rẹ wà ní mímọ́",
+  "nothingYet": "Kò sí ohun tó nílò àfiyèsí rẹ",
+  "pageCheckFix": "Àyẹ̀wò ojú-ìwé: {count} láti tún ṣe",
+  "pageCheckReview": "Àyẹ̀wò ojú-ìwé: {count} láti ṣàyẹ̀wò",
+  "unpublishedChange": "Àyípadà 1 tí a kò tíì ṣàtẹ̀jáde",
+  "unpublishedChanges": "Àwọn àyípadà {count} tí a kò tíì ṣàtẹ̀jáde"
+}

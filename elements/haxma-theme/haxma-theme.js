@@ -705,6 +705,13 @@ export class HaxmaTheme extends I18NMixin(
           white-space: nowrap;
         }
 
+        /* a logged-in person gets each page's title in place; the wrapper
+           keeps the grid cell and the link's ellipsis */
+        .footer-page-grid haxcms-in-place[available] {
+          display: block;
+          min-width: 0;
+        }
+
         .footer-page-link:hover {
           color: var(--haxma-primary);
         }
@@ -967,7 +974,13 @@ export class HaxmaTheme extends I18NMixin(
           <div class="footer-content">
             <!-- Brand Section -->
             <div class="footer-brand">
-              <div class="brand-title">${siteTitle || "HAXma"}</div>
+              <div class="brand-title">
+                <haxcms-in-place address="site:title"
+                  ><span data-in-place-text
+                    >${siteTitle || "HAXma"}</span
+                  ></haxcms-in-place
+                >
+              </div>
               <div class="brand-description">
                 <haxcms-in-place address="site:description"
                   ><span data-in-place-text
@@ -985,9 +998,11 @@ export class HaxmaTheme extends I18NMixin(
               <div class="footer-page-grid">
                 ${this._items.map(
                   (item) => html`
-                    <a href="${item.slug}" class="footer-page-link">
-                      ${item.title}
-                    </a>
+                    <haxcms-in-place address="page:title:${item.id}"
+                      ><a href="${item.slug}" class="footer-page-link"
+                        ><span data-in-place-text>${item.title}</span></a
+                      ></haxcms-in-place
+                    >
                   `,
                 )}
               </div>

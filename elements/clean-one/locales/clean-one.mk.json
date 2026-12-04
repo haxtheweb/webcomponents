@@ -1,4 +1,8 @@
 {
   "searchSiteContent": "Пребарувај содржина на сајтот",
-  "typeToSearch": "Пиши за да пребаруваш"
+  "typeToSearch": "Пиши за да пребаруваш",
+  "skipToContent": "Прескокни до содржината",
+  "siteMenu": "Мени на сајтот",
+  "pageNavigation": "Навигација низ страници",
+  "backToTop": "Назад на врвот"
 }

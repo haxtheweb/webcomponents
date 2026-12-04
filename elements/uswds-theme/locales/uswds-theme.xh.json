@@ -7,5 +7,8 @@
   "toggleDarkMode": "Tshintsha imowudi emnyama",
   "pageNavigation": "Ukuhamba kwiphepha",
   "menu": "Imenyu",
-  "close": "Vala"
+  "close": "Vala",
+  "footerNavigation": "Ukuhamba kwasezantsi",
+  "primaryNavigation": "Ukuhamba okuphambili",
+  "returnToTop": "Buyela phezulu"
 }

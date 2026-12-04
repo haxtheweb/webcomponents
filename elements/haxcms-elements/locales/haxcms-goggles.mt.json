@@ -7,7 +7,7 @@
   "lensFlagSay": "Lenti tal-bandiera. Agħżel il-biċċa li trid tirrapporta jew tixtieq.",
   "lensesOffSay": "Lentijiet mitfija. Is-sistema taħdem bħas-soltu; it-truf juru li n-nuċċali għadhom fuq.",
   "followingSay": "Qed issegwi lil {name}: kull ma għamlu huwa mdawwar. Ikklikkja kwalunkwe biċċa biex tara min għamilha wkoll.",
-  "putOnSay": "Qed tara dak li jara l-Future Traveler. Ipponta lejn kwalunkwe ħaġa biex tara kif inhi magħmula.",
+  "putOnSay": "Qed tara dak li jara l-Future Traveler. {lens}",
   "takeOffSay": "Nuċċali mneħħija.",
   "holdingSay": "Wieqaf fuq {tag}. Agħfas Escape biex titlaq.",
   "seeItAlone": "Araha waħedha",

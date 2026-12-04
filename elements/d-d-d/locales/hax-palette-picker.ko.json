@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "현재 활성화되어 선택된 팔레트",
   "currentlyActivePalette": "현재 활성 팔레트",
   "selectedPaletteToApply": "적용할 선택된 팔레트",
-  "paletteNumber": "팔레트 {number}"
+  "paletteNumber": "팔레트 {number}",
+  "activePaletteLabel": "활성 팔레트",
+  "colorNumber": "색상 {number}"
 }

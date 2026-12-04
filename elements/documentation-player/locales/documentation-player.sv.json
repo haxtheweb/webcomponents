@@ -42,5 +42,6 @@
   "loadFailed": "Kunde inte läsas in",
   "reviewed": "Genomgången granskad",
   "awaitingReview": "Genomgången väntar på granskning",
-  "stale": "Genomgången kan vara föråldrad"
+  "stale": "Genomgången kan vara föråldrad",
+  "topics": "Ämnen"
 }

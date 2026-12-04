@@ -77,6 +77,15 @@
  *     link-rewrites: no http link rewrite or upgrade-insecure-requests
  *       (RULES.md f54de8cb)
  *
+ *   node scripts/rule-checks.mjs preference-keys [--base <ref>] [--update-baseline]
+ *     One place for browser settings (haxtheweb/issues#3454): counts, per
+ *     element file, writes to localStorage (localStorage.setItem,
+ *     localStorageSet). A setting goes through
+ *     @haxtheweb/utils/lib/user-preferences.js so My Settings
+ *     lists and clears it. The writes that stay (sign-in token, learner
+ *     progress, checklist ticks, wizard state, editor data) are in
+ *     scripts/preference-keys.baseline.json.
+ *
  *   node scripts/rule-checks.mjs model-calls
  *     the AI Content rules (praw RULES.md): no element calls a model (a
  *     hosted provider's API or SDK, or a browser built-in model) unless
@@ -469,6 +478,17 @@ export function countUndeclaredTracking(text) {
 /* ---------- User-authored links are always respected ---------- */
 // code that rewrites http:// links or turns on upgrade-insecure-requests
 // (praw RULES.md f54de8cb: authored http links keep working)
+/* ---------- One place for browser settings (haxtheweb/issues#3454) ---------- */
+// a write to localStorage under a key of the element's own; settings go
+// through @haxtheweb/utils/lib/user-preferences.js instead
+export function countStorageWrites(text) {
+  return (
+    text.match(
+      /\blocalStorage\s*\.\s*setItem\s*\(|(?<!function\s)\blocalStorageSet\s*\(/g,
+    ) || []
+  ).length;
+}
+
 export function countLinkRewrites(text) {
   return (
     text.match(
@@ -651,6 +671,17 @@ const COUNTED = {
     skip: /\.(min|umd)\.js$|\/lib\/[^/]*vendor|\/test\/|\/demo\//,
     noun: "file that sends xAPI without declaring static get xapiVocabulary()",
     fix: "declare what it sends so the What's tracked view and My learning can show it (praw RULES.md ea643795)",
+  },
+  "preference-keys": {
+    globs: [
+      "elements/*/*.js",
+      "elements/*/lib/**/*.js",
+      "elements/*/src/**/*.js",
+    ],
+    count: countStorageWrites,
+    skip: /\.(min|umd)\.js$|\/lib\/[^/]*vendor|\/test\/|\/demo\/|latex2html5\.js$|elements\/utils\/lib\/(storage|user-preferences)\.js$/,
+    noun: "localStorage write(s) under the element's own key",
+    fix: "keep a setting in @haxtheweb/utils/lib/user-preferences.js (writePreference, and name it in HAX_PREFERENCES with any old key it replaces) so My Settings lists and clears it (haxtheweb/issues#3454)",
   },
   "link-rewrites": {
     globs: ["elements/*/*.js", "elements/*/lib/**/*.js"],

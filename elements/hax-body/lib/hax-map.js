@@ -327,7 +327,8 @@ class HaxMap extends I18NMixin(SimpleColors) {
           gap: 2px;
         }
         li:hover .acts,
-        li:focus-within .acts {
+        li:focus-within .acts,
+        li.armed .acts {
           display: inline-flex;
         }
         .row-btn {
@@ -355,6 +356,48 @@ class HaxMap extends I18NMixin(SimpleColors) {
         .row-btn.danger {
           color: var(--hax-ui-danger);
           border-color: var(--hax-ui-danger);
+        }
+        /* Confirm delete: solid fill and a white label so it reads at a
+           glance, as Remove does on the block toolbar */
+        .bar-btn.danger[data-confirm],
+        .row-btn.danger[data-confirm] {
+          width: auto;
+          gap: var(--hax-ui-gap, 4px);
+          padding: 0 var(--hax-ui-gap-md, 8px) 0 var(--hax-ui-gap, 4px);
+          border-color: var(--hax-ui-danger);
+          background-color: var(--hax-ui-danger);
+          color: var(--ddd-theme-default-white, #fff);
+          font-family: inherit;
+          font-size: var(--hax-ui-admin-font-size-xs, 12px);
+          font-weight: 700;
+          white-space: nowrap;
+        }
+        .bar-btn.danger[data-confirm] {
+          padding: 0 var(--hax-ui-gap-lg, 12px) 0 var(--hax-ui-gap-md, 8px);
+        }
+        /* hover deepens the fill, so the white label only gains contrast */
+        .bar-btn.danger[data-confirm]:hover,
+        .row-btn.danger[data-confirm]:hover {
+          background-color: color-mix(
+            in srgb,
+            var(--hax-ui-danger) 82%,
+            var(--ddd-theme-default-potentialMidnight, #000321)
+          );
+        }
+        [data-confirm] .lbl {
+          animation: hax-map-lbl-in 200ms var(--hax-ui-easing-move, ease) 60ms
+            backwards;
+        }
+        @keyframes hax-map-lbl-in {
+          from {
+            opacity: 0;
+            transform: translateX(-6px);
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          [data-confirm] .lbl {
+            animation: none;
+          }
         }
         .row-btn[disabled] {
           opacity: var(--ddd-opacity-40, 0.4);
@@ -445,6 +488,9 @@ class HaxMap extends I18NMixin(SimpleColors) {
     this.__flashNodes = new Set();
     this.__rowTops = null;
     this.showKeys = false;
+    // a Delete pressed once: what it would remove, waiting for a second press
+    this.__armed = null;
+    this._onArmedOutside = this._onArmedOutside.bind(this);
     this.__mapMutationObserver = null;
     this.__mapMutationObserverTarget = null;
     this.__mapRefreshDebounce = null;
@@ -466,6 +512,10 @@ class HaxMap extends I18NMixin(SimpleColors) {
       lockedSkips: "{count} locked: Delete skips them",
       lockUnlock: "Lock / Unlock",
       delete: "Delete",
+      confirmDelete: "Confirm delete",
+      confirmHint: "Click again to remove, Escape to keep",
+      armedClick: "Remove {what}? Click Confirm delete, or Escape to keep it",
+      armedKey: "Remove {what}? Press Delete again, or Escape to keep it",
       dragToReorder: "Drag to reorder",
       column: "Column",
       andOne: "{name} and 1 block",
@@ -493,7 +543,7 @@ class HaxMap extends I18NMixin(SimpleColors) {
       keySelectAll: "Check all blocks",
       keyMove: "Move up or down",
       keyInOut: "Move into the layout above, or out of a layout",
-      keyDelete: "Delete",
+      keyDelete: "Delete (press twice)",
       keyLock: "Lock or unlock",
       keyGo: "Go to it on the page",
       keyClear: "Clear checks",
@@ -528,6 +578,7 @@ class HaxMap extends I18NMixin(SimpleColors) {
     }
   }
   disconnectedCallback() {
+    this._disarmDelete();
     this._disconnectBodyObserver();
     this._endDrag();
     this._clearMarks();
@@ -543,6 +594,7 @@ class HaxMap extends I18NMixin(SimpleColors) {
     }
     if (changedProperties.has("hidden")) {
       if (this.hidden) {
+        this._disarmDelete();
         this._disconnectBodyObserver();
         this._endDrag();
         this._clearMarks();
@@ -580,6 +632,7 @@ class HaxMap extends I18NMixin(SimpleColors) {
     const tree = drag ? null : this._treeInfo();
     marks.set({
       selected: this._selectedNodes(),
+      doomed: this.__armed ? this.__armed.nodes : [],
       tree: tree ? tree.nodes : [],
       moving: drag ? drag.nodes : [],
       drop:
@@ -797,6 +850,13 @@ class HaxMap extends I18NMixin(SimpleColors) {
       const { name, icon } = this._nameFor(row.tag);
       return { ...row, icon, name, excerpt: this.excerptFor(row.node) };
     });
+    // a Delete waiting on blocks that left the page backs out
+    if (
+      this.__armed &&
+      this.__armed.nodes.some((node) => !body.contains(node))
+    ) {
+      this._disarmDelete();
+    }
     // checked rows that left the page are no longer checked
     [...this.__selected].forEach((node) => {
       if (!body.contains(node)) {
@@ -902,15 +962,12 @@ class HaxMap extends I18NMixin(SimpleColors) {
                 >
                   <simple-icon-lite icon="hax:admin-unlock"></simple-icon-lite>
                 </button>
-                <button
-                  type="button"
-                  class="bar-btn danger"
-                  aria-label="${this.t.deleteSelected}"
-                  title="${this.t.deleteSelected}"
-                  @click="${this.deleteSelected}"
-                >
-                  <simple-icon-lite icon="hax:admin-delete"></simple-icon-lite>
-                </button>
+                ${this._deleteButton(
+                  "bar-btn",
+                  this._isArmed("bulk"),
+                  this.t.deleteSelected,
+                  this._bulkDeleteClick,
+                )}
                 <button
                   type="button"
                   class="bar-btn ghost"
@@ -1036,8 +1093,10 @@ class HaxMap extends I18NMixin(SimpleColors) {
       !!tree &&
       (index !== tree.index || dragging) &&
       tree.nodes.some((n) => n === row.node || n.contains(row.node));
+    const armed = row.kind !== "column" && this._isArmed("row", row.node);
     const classes = [
       row.kind,
+      armed ? "armed" : "",
       row.node === this.activeNode && row.kind !== "column" ? "active" : "",
       dragging ? "dragging" : "",
       inTree ? "in-tree" : "",
@@ -1105,17 +1164,13 @@ class HaxMap extends I18NMixin(SimpleColors) {
       ${
         row.kind === "item"
           ? html`<span class="acts">
-              <button
-                type="button"
-                class="row-btn danger"
-                tabindex="-1"
-                aria-label="${this.t.delete}"
-                title="${this.t.delete}"
-                ?disabled="${locked}"
-                @click="${(e) => this._rowOp(e, index, "delete")}"
-              >
-                <simple-icon-lite icon="hax:admin-delete"></simple-icon-lite>
-              </button>
+              ${this._deleteButton(
+                "row-btn",
+                armed,
+                this.t.delete,
+                (e) => this._rowOp(e, index, "delete"),
+                locked,
+              )}
             </span>`
           : ``
       }
@@ -1135,17 +1190,13 @@ class HaxMap extends I18NMixin(SimpleColors) {
                   icon="${ownLock ? "hax:admin-lock" : "hax:admin-unlock"}"
                 ></simple-icon-lite>
               </button>
-              <button
-                type="button"
-                class="row-btn danger"
-                tabindex="-1"
-                aria-label="${this.t.delete}"
-                title="${this.t.delete}"
-                ?disabled="${locked}"
-                @click="${(e) => this._rowOp(e, index, "delete")}"
-              >
-                <simple-icon-lite icon="hax:admin-delete"></simple-icon-lite>
-              </button>
+              ${this._deleteButton(
+                "row-btn",
+                armed,
+                this.t.delete,
+                (e) => this._rowOp(e, index, "delete"),
+                locked,
+              )}
             </span>`
           : ``
       }
@@ -1153,7 +1204,158 @@ class HaxMap extends I18NMixin(SimpleColors) {
   }
   _rowOp(e, index, action) {
     e.stopPropagation();
+    if (action === "delete") {
+      this._rowDeleteClick(index);
+      return;
+    }
     this.itemOp(index, action);
+  }
+  /**
+   * A Delete button: one press arms it (Confirm delete, solid danger fill,
+   * the blocks it would remove hatched on the page, the warn sound), a
+   * second press removes them. Escape, a press elsewhere or focus leaving
+   * backs out. The same pattern as Remove on the block toolbar.
+   */
+  _deleteButton(cls, armed, label, onClick, disabled = false) {
+    return html`<button
+      type="button"
+      class="${cls} danger"
+      tabindex="${cls === "row-btn" ? "-1" : nothing}"
+      ?data-confirm="${armed}"
+      aria-label="${armed ? this.t.confirmDelete : label}"
+      title="${armed ? this.t.confirmHint : label}"
+      ?disabled="${disabled}"
+      @click="${onClick}"
+      @keydown="${this._armedButtonKey}"
+      @blur="${this._armedButtonBlur}"
+    >
+      <simple-icon-lite icon="hax:admin-delete"></simple-icon-lite>${
+        armed ? html`<span class="lbl">${this.t.confirmDelete}</span>` : nothing
+      }
+    </button>`;
+  }
+  /** ask whoever plays HAX's sounds (the HAXcms store) to play one */
+  _sound(sound) {
+    globalThis.dispatchEvent(
+      new CustomEvent("playaudio", { detail: { sound: sound } }),
+    );
+  }
+  /** where: "bulk" (toolbar), "row" (a row's button, node = its block), "key" */
+  _isArmed(where, node) {
+    const armed = this.__armed;
+    return (
+      !!armed &&
+      armed.where === where &&
+      (node === undefined || armed.node === node)
+    );
+  }
+  /**
+   * First press of a Delete: marks what it would remove (only what Delete
+   * will really take: locked blocks are skipped, a block inside another
+   * one goes with it) and waits for a second press.
+   */
+  _armDelete(where, picked, node = null) {
+    const nodes = this._deletable(picked);
+    if (nodes.length === 0) {
+      this._disarmDelete();
+      return false;
+    }
+    this.__armed = { where, node, nodes };
+    this._sound("warn");
+    this.status = this._format(
+      where === "key" ? this.t.armedKey : this.t.armedClick,
+      { what: this._whatLabel(nodes) },
+    );
+    globalThis.document.addEventListener(
+      "pointerdown",
+      this._onArmedOutside,
+      true,
+    );
+    this.requestUpdate();
+    return true;
+  }
+  _disarmDelete() {
+    globalThis.document.removeEventListener(
+      "pointerdown",
+      this._onArmedOutside,
+      true,
+    );
+    if (!this.__armed) {
+      return;
+    }
+    this.__armed = null;
+    this.status = "";
+    this.requestUpdate();
+  }
+  // second press: remove what was marked, if it is all still there
+  _confirmDelete() {
+    const body = this._body;
+    const nodes = this.__armed.nodes.filter(
+      (node) => node.isConnected && body && body.contains(node),
+    );
+    this._disarmDelete();
+    if (nodes.length > 0) {
+      this._sound("delete");
+      this._delete(nodes);
+    }
+  }
+  _bulkDeleteClick() {
+    if (this._isArmed("bulk")) {
+      this._confirmDelete();
+    } else {
+      this._armDelete("bulk", this._selectedNodes());
+    }
+  }
+  _rowDeleteClick(index) {
+    const row = this.elementList[index];
+    if (!row || !row.node || row.kind === "column") {
+      return;
+    }
+    if (this._isArmed("row", row.node)) {
+      this._confirmDelete();
+    } else if (!isLocked(row.node, this._body)) {
+      this._armDelete("row", [row.node], row.node);
+    }
+  }
+  // a press anywhere but the armed button backs out
+  _onArmedOutside(e) {
+    if (
+      this.shadowRoot &&
+      e
+        .composedPath()
+        .some(
+          (el) =>
+            el.getRootNode &&
+            el.getRootNode() === this.shadowRoot &&
+            el.hasAttribute &&
+            el.hasAttribute("data-confirm"),
+        )
+    ) {
+      return;
+    }
+    this._disarmDelete();
+  }
+  _armedButtonKey(e) {
+    if (e.key === "Escape" && this.__armed) {
+      e.preventDefault();
+      e.stopPropagation();
+      this._disarmDelete();
+    }
+  }
+  _armedButtonBlur() {
+    setTimeout(() => {
+      if (
+        this.__armed &&
+        this.__armed.where !== "key" &&
+        !(
+          this.shadowRoot &&
+          this.shadowRoot.activeElement &&
+          this.shadowRoot.activeElement.hasAttribute("data-confirm")
+        )
+      ) {
+        this._disarmDelete();
+      }
+    }, 0);
   }
   _toggleKeys() {
     this.showKeys = !this.showKeys;
@@ -1185,6 +1387,9 @@ class HaxMap extends I18NMixin(SimpleColors) {
   _onTreeBlur(e) {
     const ul = e.currentTarget;
     if (!e.relatedTarget || !ul.contains(e.relatedTarget)) {
+      if (this._isArmed("key")) {
+        this._disarmDelete();
+      }
       this.__treeFocused = false;
       this.requestUpdate();
     }
@@ -1223,6 +1428,7 @@ class HaxMap extends I18NMixin(SimpleColors) {
       this.__selected.add(row.node);
     }
     this.__anchor = row.node;
+    this._disarmDelete();
     this.status = "";
     this.requestUpdate();
   }
@@ -1235,6 +1441,7 @@ class HaxMap extends I18NMixin(SimpleColors) {
       this._toggleRow(index);
       return;
     }
+    this._disarmDelete();
     const on = this.__selected.has(this.__anchor);
     const level = this._rangeLevel(anchorIndex);
     const [from, to] =
@@ -1259,6 +1466,7 @@ class HaxMap extends I18NMixin(SimpleColors) {
     return (row) => row.selectable && (row.kind === "item") === items;
   }
   _toggleAll(e) {
+    this._disarmDelete();
     const rows = this._selectableRows();
     if (e.target.checked) {
       rows.forEach((row) => this.__selected.add(row.node));
@@ -1269,6 +1477,7 @@ class HaxMap extends I18NMixin(SimpleColors) {
     this.requestUpdate();
   }
   clearSelection() {
+    this._disarmDelete();
     this.__selected.clear();
     this.status = "";
     this.requestUpdate();
@@ -1321,12 +1530,17 @@ class HaxMap extends I18NMixin(SimpleColors) {
    * single Undo restores; a block inside another deleted block goes with
    * it. Focus moves to the row after them.
    */
-  _delete(picked) {
+  // what deleting picked really removes: not locked ones, and not a block
+  // inside another one that goes
+  _deletable(picked) {
     const body = this._body;
-    let nodes = picked.filter((node) => !isLocked(node, body));
-    nodes = nodes.filter(
+    const nodes = picked.filter((node) => !isLocked(node, body));
+    return nodes.filter(
       (node) => !nodes.some((other) => other !== node && other.contains(node)),
     );
+  }
+  _delete(picked) {
+    const nodes = this._deletable(picked);
     if (nodes.length === 0) {
       return;
     }
@@ -1597,6 +1811,19 @@ class HaxMap extends I18NMixin(SimpleColors) {
       return;
     }
     const mod = e.ctrlKey || e.metaKey;
+    const deleteKey = e.key === "Delete" || e.key === "Backspace";
+    if (this.__armed && !["Shift", "Control", "Alt", "Meta"].includes(e.key)) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        this._disarmDelete();
+        return;
+      }
+      // any other key backs out; Delete again confirms one the keyboard armed
+      if (!(deleteKey && !mod && !e.altKey && this._isArmed("key"))) {
+        this._disarmDelete();
+      }
+    }
     const moves = {
       ArrowUp: -1,
       ArrowDown: 1,
@@ -1641,10 +1868,15 @@ class HaxMap extends I18NMixin(SimpleColors) {
       }
     } else if (e.key === "Enter") {
       this.goToItem(index);
-    } else if (e.key === "Delete" || e.key === "Backspace") {
-      const group = this._keyboardGroup(row);
-      if (row.kind === "block" || row.kind === "item" || group.length > 1) {
-        this._delete(group);
+    } else if (deleteKey) {
+      // first press marks what would go, the second removes it
+      if (this._isArmed("key")) {
+        this._confirmDelete();
+      } else {
+        const group = this._keyboardGroup(row);
+        if (row.kind === "block" || row.kind === "item" || group.length > 1) {
+          this._armDelete("key", group);
+        }
       }
     } else if (e.key === "l" || e.key === "L") {
       this._toggleLockKey(row);

@@ -43,5 +43,7 @@
   "appearanceNote": "Configurează tema, paleta, identitatea vizuală și regiunile de machetă ale site-ului tău.",
   "noAppearanceSettings": "Nu există setări de aspect disponibile.",
   "themePreview": "Previzualizare temă",
-  "save": "Salvează"
+  "save": "Salvează",
+  "accentNone": "Niciunul",
+  "changed": "modificat"
 }

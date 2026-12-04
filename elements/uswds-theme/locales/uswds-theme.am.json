@@ -7,5 +7,8 @@
   "toggleDarkMode": "ጨለማ ሁነታን ቀያይር",
   "pageNavigation": "የገጽ አሰሳ",
   "menu": "ምናሌ",
-  "close": "ዝጋ"
+  "close": "ዝጋ",
+  "footerNavigation": "የግርጌ አሰሳ",
+  "primaryNavigation": "ዋና አሰሳ",
+  "returnToTop": "ወደ ላይ ተመለስ"
 }

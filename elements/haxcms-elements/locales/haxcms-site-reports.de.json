@@ -1,0 +1,20 @@
+{
+  "scope": "Umfang",
+  "wholeSite": "Gesamte Website",
+  "thisPageAndBelow": "Diese Seite und darunter",
+  "rescan": "Erneut prüfen",
+  "exportCsv": "CSV exportieren",
+  "density": "Zeilendichte",
+  "densityCompact": "Kompakt",
+  "densityDefault": "Komfortabel",
+  "densityRoomy": "Großzügig",
+  "scanning": "{done} von {total} werden geprüft…",
+  "loadingRules": "Regeln werden geladen…",
+  "scanned": "{pages} Seiten {when} in Ihrem Browser geprüft · Ergebnisse werden nicht gespeichert",
+  "scannedOne": "1 Seite {when} in Ihrem Browser geprüft · Ergebnisse werden nicht gespeichert",
+  "justNow": "gerade eben",
+  "minutesAgo": "vor {n} Min.",
+  "scanFailed": "Die Prüfung wurde nicht abgeschlossen.",
+  "tryAgain": "Erneut versuchen",
+  "noScreen": "Diese Ansicht ist noch nicht verfügbar."
+}

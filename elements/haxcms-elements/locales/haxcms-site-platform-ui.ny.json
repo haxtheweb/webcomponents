@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Imalola kuchotsa masamba kuchokera ku zochita za tsamba, zochita za ndondomeko, ndi njira zina za woyang'anira.",
   "outlineDesignerFeatureLabel": "Wopanga ndondomeko",
   "outlineDesignerFeatureDescription": "Imayatsa zida za kapangidwe ka webusayiti, kuphatikizapo zochita za ndondomeko ndi ntchito za woyang'anira za Kapangidwe.",
-  "styleGuideFeatureLabel": "Kalozera wa kalembedwe",
-  "styleGuideFeatureDescription": "Imaonetsa kufikira kwa Kalozera wa Kalembedwe m'zida za woyang'anira ndi njira zachidule zosaka malamulo.",
   "insightsFeatureLabel": "Malipoti",
   "insightsFeatureDescription": "Imayatsa Malipoti mwa woyang'anira ndi kusaka malamulo kuti mawonekedwe a ziwerengero ndi kumvetsetsa apezeke.",
   "siteManifestFeatureLabel": "Zokonda za webusayiti",
   "siteManifestFeatureDescription": "Imawongolera magawo a Zokonda za Webusayiti a Zambiri, Zipika, ndi kakonzedwe ka Mkonzi.",
   "themeManifestFeatureLabel": "Zokonda za mawonekedwe",
   "themeManifestFeatureDescription": "Imayatsa gawo la zokonda za Maonekedwe/Mawonekedwe mu kuyang'anira webusayiti.",
+  "paletteFeatureLabel": "Sinthani mitundu",
+  "paletteFeatureDescription": "Imalola eni webusayiti kusintha mitundu ya mitundu. Zimitsani kuti musunge mitundu yomwe Kiti imaika.",
   "authorManifestFeatureLabel": "Zokonda za wolemba",
   "authorManifestFeatureDescription": "Imayatsa mbiri ya wolemba ndi zokonda za zambiri za wolemba mu kuyang'anira webusayiti.",
   "seoManifestFeatureLabel": "Zokonda za SEO",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Kusaka zofalitsa pa intaneti",
   "onlineMediaFeatureDescription": "Imayatsa kulumikizana kwa zofalitsa za pa intaneti ndi magwero osakira zofalitsa zakutali.",
   "communityFeatureLabel": "Kufikira anthu a m'gulu",
-  "communityFeatureDescription": "Imayatsa nkhani zosaka malamulo zokhudza gulu ndi zochita zofikira anthu."
+  "communityFeatureDescription": "Imayatsa nkhani zosaka malamulo zokhudza gulu ndi zochita zofikira anthu.",
+  "changed": "zasinthidwa",
+  "featureOff": "{label} yazimitsidwa",
+  "featureOn": "{label} yayatsidwa",
+  "featuresOnCount": "{on} mwa {total} zayatsidwa"
 }

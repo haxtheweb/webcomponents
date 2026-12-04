@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Príomhfhigiúirí",
+  "flow": "Sreabhadh",
+  "flowNote": "de na cúig chuid, thar {n} ceacht",
+  "cadences": "Ceachtanna a dhúnann",
+  "cadencesNote": "críochnaíonn siad ar chadans barántúil",
+  "rests": "Sosanna",
+  "restsNote": "leathanaigh bhána, seinnte mar chiúnas",
+  "blankPages": "Leathanaigh cheachta bhána",
+  "blankNote": "gan ábhar agus gan aon rud fúthu",
+  "lessonLevel": "Tá ceachtanna ag leibhéal imlíne",
+  "lessonLevelAuto": "Uathoibríoch (leibhéal {n})",
+  "lessonLevelN": "Leibhéal {n}"
+}

@@ -3,7 +3,7 @@ globalThis.process = globalThis.process || {
     NODE_ENV: "development",
   },
 };
-import { fixture, expect, html } from "@open-wc/testing";
+import { fixture, expect, html, waitUntil } from "@open-wc/testing";
 import { WebawesomeTheme } from "../webawesome-theme.js";
 import { DesignSystemManager } from "@haxtheweb/d-d-d/lib/DesignSystemManager.js";
 import { WEBAWESOME_SYSTEM } from "../lib/WebawesomeDesignSystem.js";
@@ -83,12 +83,17 @@ describe("webawesome-theme", () => {
     expect(links[0].getAttribute("aria-current")).to.equal("false");
     expect(links[1].getAttribute("aria-current")).to.equal("true");
     expect(root.querySelectorAll(".tags li").length).to.equal(2);
-    expect(root.querySelector(".lead").textContent).to.equal(
+    expect(root.querySelector(".lead").textContent.trim()).to.equal(
       "A lead paragraph.",
     );
   });
 
   it("passes the a11y audit", async () => {
+    // the theme fades in on first paint; read colours once it has
+    await waitUntil(
+      () => globalThis.getComputedStyle(element).opacity === "1",
+      "theme never finished fading in",
+    );
     // with no site loaded the site title is empty, and axe can't follow a
     // skip link into the shadow root; both are covered in a loaded site
     await expect(element).shadowDom.to.be.accessible({

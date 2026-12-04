@@ -22,6 +22,7 @@
   "didWhat": "Commituri: {commits}. Probleme deschise: {opened}. Probleme închise: {closed}.",
   "peopleCount": "{n} persoane · {active} active în {date}",
   "profile": "{name} pe GitHub",
+  "story": "Povestea și conexiunile lui {name}",
   "agentsText": "Commituri scrise de agenți AI, lucrând în depozitele HAX alături de oamenii care îi rulează, din {date}. Sunt numărate împreună aici, nu ca persoane.",
   "noPeople": "Nu există date despre contribuitori în această sursă.",
   "play": "Redare",

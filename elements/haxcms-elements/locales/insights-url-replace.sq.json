@@ -1,0 +1,17 @@
+{
+  "heading": "Zëvendëso URL-të",
+  "hint": "Ndrysho fillimin e lidhjeve dhe burimeve të medias që përputhen",
+  "find": "URL fillon me",
+  "findHelp": "Për shembull https://media.example.edu/",
+  "replace": "Zëvendëso me",
+  "replaceHelp": "Lëreni bosh që URL-të të fillojnë me pjesën tjetër",
+  "preview": "Gjej URL-të",
+  "matches": "{n} URL në {pages} faqe fillojnë me {find}.",
+  "matchesOne": "1 URL në 1 faqe fillon me {find}.",
+  "matchesOnePage": "{n} URL në 1 faqe fillojnë me {find}.",
+  "none": "Asnjë URL që sajti mund të ndryshojë nuk fillon me {find}.",
+  "value": "URL e vjetër dhe e re",
+  "save": "Zëvendëso URL-të",
+  "caption": "URL për t'u zëvendësuar",
+  "checkFirst": "URL-të e reja nuk kontrollohen para ruajtjes; pas ruajtjes kryeni kontrollin e lidhjeve të jashtme për të konfirmuar që përgjigjen."
+}

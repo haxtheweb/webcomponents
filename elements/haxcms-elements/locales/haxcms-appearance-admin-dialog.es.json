@@ -43,5 +43,7 @@
   "appearanceNote": "Configura el tema, la paleta, la marca y las regiones de diseño de tu sitio.",
   "noAppearanceSettings": "No hay configuración de apariencia disponible.",
   "themePreview": "Vista previa del tema",
-  "save": "Guardar"
+  "save": "Guardar",
+  "accentNone": "Ninguno",
+  "changed": "modificado"
 }

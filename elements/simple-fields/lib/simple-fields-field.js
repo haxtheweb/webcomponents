@@ -312,8 +312,6 @@ const SimpleFieldsFieldBehaviors = function (SuperClass) {
               --simple-fields-input-background-color,
               transparent
             );
-            -webkit-appearance: none;
-            -moz-appearance: none;
             appearance: none;
             cursor: pointer;
             color-scheme: inherit;

@@ -242,6 +242,71 @@ describe("HaxorSlevin theme", function () {
     ).to.equal(true);
   });
 
+  it("draws post cards with their values in place for a logged-in person", async () => {
+    element.image = TINY_IMG;
+    element.isLoggedIn = true;
+    element.editMode = false;
+    element.__mainPostsChanged({
+      detail: {
+        value: [
+          {
+            id: "p1",
+            title: "Post One",
+            slug: "post-one",
+            description: "First post body",
+            metadata: { image: TINY_IMG, created: 1700000000 },
+          },
+          {
+            id: "p2",
+            title: "Post Two",
+            slug: "post-two",
+            description: "Second post body",
+            metadata: { created: 1600000000 },
+          },
+        ],
+      },
+    });
+    await element.updateComplete;
+    const root = element.shadowRoot;
+    // the card is not one link: no control sits in a link
+    expect(root.querySelector("a.article-link")).to.equal(null);
+    const cards = root.querySelectorAll("div.article-link.in-place-card");
+    expect(cards.length).to.equal(2);
+    const addresses = (card) =>
+      [...card.querySelectorAll("haxcms-in-place")].map((f) =>
+        f.getAttribute("address"),
+      );
+    // the image is addressed to what is drawn: the post's own, else the site's
+    expect(addresses(cards[0])).to.deep.equal([
+      "page:image:p1",
+      "page:title:p1",
+      "page:description:p1",
+    ]);
+    expect(addresses(cards[1])[0]).to.equal("site:image");
+    // the title is the post's link, outside which its wrapper sits
+    const title = cards[0].querySelector(
+      'haxcms-in-place[address="page:title:p1"] > a.card-title',
+    );
+    expect(title.getAttribute("href")).to.equal("post-one");
+    expect(title.textContent.trim()).to.equal("Post One");
+    // the rest of the card opens the post through a cover link that is
+    // not read out or reached by keyboard
+    const cover = cards[0].querySelector("a.cover");
+    expect(cover.getAttribute("href")).to.equal("post-one");
+    expect(cover.getAttribute("tabindex")).to.equal("-1");
+    expect(cover.getAttribute("aria-hidden")).to.equal("true");
+    expect(cards[0].querySelector("a a, a haxcms-in-place")).to.equal(null);
+    // edit mode draws the visitor's card again
+    element.editMode = true;
+    await element.updateComplete;
+    expect(root.querySelector('a.article-link[href="post-one"]')).to.not.equal(
+      null,
+    );
+    element.editMode = false;
+    element.isLoggedIn = false;
+    await element.updateComplete;
+  });
+
   it("renders follow-up posts from the query result", async () => {
     // #3107: data URI default so the fallback card never fetches
     element.image = TINY_IMG;

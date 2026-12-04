@@ -7,5 +7,7 @@
   "siteSections": "Sayt boʻlimlari",
   "pageOfTotal": "Sahifa {current} / {total}",
   "siteGenerated": "Sayt yaratilgan sana: {date}",
-  "licenseGraphic": "{license} belgisi"
+  "licenseGraphic": "{license} belgisi",
+  "addBanner": "Banner qoʻshish",
+  "addBannerHint": "Ikki marta bosing yoki rasmni shu yerga tashlang"
 }

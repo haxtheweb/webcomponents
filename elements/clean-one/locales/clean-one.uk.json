@@ -1,4 +1,8 @@
 {
   "searchSiteContent": "Шукати вміст сайту",
-  "typeToSearch": "Введіть для пошуку"
+  "typeToSearch": "Введіть для пошуку",
+  "skipToContent": "Перейти до вмісту",
+  "siteMenu": "Меню сайту",
+  "pageNavigation": "Навігація сторінкою",
+  "backToTop": "Угору"
 }

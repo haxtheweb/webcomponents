@@ -22,6 +22,7 @@
   "didWhat": "Commit'ler: {commits}. Açılan sorunlar: {opened}. Kapatılan sorunlar: {closed}.",
   "peopleCount": "{n} kişi · {date} tarihinde {active} etkin",
   "profile": "GitHub'da {name}",
+  "story": "{name} hikâyesi ve bağlantıları",
   "agentsText": "{date} tarihinden beri, onları çalıştıran insanlarla birlikte HAX depolarında çalışan yapay zekâ ajanlarının yazdığı commit'ler. Burada kişi olarak değil, birlikte sayılırlar.",
   "noPeople": "Bu kaynakta katkıda bulunan verisi yok.",
   "play": "Oynat",

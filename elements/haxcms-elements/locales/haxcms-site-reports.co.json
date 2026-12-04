@@ -1,0 +1,20 @@
+{
+  "scope": "Portata",
+  "wholeSite": "Situ sanu",
+  "thisPageAndBelow": "Sta pagina è quelle sottu",
+  "rescan": "Analizà torna",
+  "exportCsv": "Esportà in CSV",
+  "density": "Densità di e linee",
+  "densityCompact": "Cumpatta",
+  "densityDefault": "Cumuda",
+  "densityRoomy": "Larga",
+  "scanning": "Analisi {done} nant'à {total}…",
+  "loadingRules": "Caricamentu di e regule…",
+  "scanned": "{pages} pagine analizate in u vostru navigatore {when} · i risultati ùn sò micca arregistrati",
+  "scannedOne": "1 pagina analizata in u vostru navigatore {when} · i risultati ùn sò micca arregistrati",
+  "justNow": "avà avà",
+  "minutesAgo": "{n} min fà",
+  "scanFailed": "L'analisi ùn hè finita.",
+  "tryAgain": "Pruvà torna",
+  "noScreen": "Stu screnu ùn hè ancu dispunibule."
+}

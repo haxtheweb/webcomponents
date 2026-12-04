@@ -2,7 +2,8 @@
   "reorderThisItem": "Wanta kana irra deebi'ii tartiibessi",
   "up": "Ol",
   "down": "Gadi",
-  "toggleExpand": "Bal'isuu jijjiiri",
+  "showItemFields": "Dirreewwan wanta kanaa hunda agarsiisi",
+  "hideItemFields": "Dirreewwan wanta kanaa dhoksi",
   "copyThisItem": "Wanta kana garagalchi",
   "remove": "Balleessi"
 }

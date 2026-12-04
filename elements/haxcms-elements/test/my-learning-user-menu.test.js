@@ -18,10 +18,12 @@ describe("haxcms-site-editor-ui My learning menu item", () => {
     );
     const at = items.indexOf("mylearningbtn");
     expect(at).to.be.greaterThan(-1);
-    expect(items.indexOf("mysiteslink")).to.equal(at - 1);
-    expect(items.indexOf("customizecharacterbtn")).to.equal(at + 1);
+    // My Learning, My Settings, My Character, My Workbench
+    expect(items.indexOf("mysettingsbtn")).to.equal(at + 1);
+    expect(items.indexOf("customizecharacterbtn")).to.equal(at + 2);
+    expect(items.indexOf("mysiteslink")).to.equal(at + 3);
     const btn = element.shadowRoot.querySelector("#mylearningbtn");
-    expect(btn.getAttribute("label")).to.equal("My learning");
+    expect(btn.getAttribute("label")).to.equal("My Learning");
   });
 
   it("opens my-learning for the whole site in a dialog", async () => {
@@ -42,7 +44,7 @@ describe("haxcms-site-editor-ui My learning menu item", () => {
       });
     }
     expect(detail).to.not.equal(null);
-    expect(detail.title).to.equal("My learning");
+    expect(detail.title).to.equal("My Learning");
     expect(detail.modal).to.equal(true);
     const el = detail.elements.content;
     expect(el.tagName.toLowerCase()).to.equal("my-learning");

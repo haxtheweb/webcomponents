@@ -14,5 +14,13 @@
   "selectAllButton": "سب منتخب کریں",
   "deselectAllButton": "سب غیر منتخب کریں",
   "selectedOfAvailable": "{selected} منتخب / {total} دستیاب",
-  "savingBlocksFailed": "بلاکس محفوظ کرنا ناکام: {error}"
+  "savingBlocksFailed": "بلاکس محفوظ کرنا ناکام: {error}",
+  "blockOff": "{title} بند",
+  "blockOn": "{title} آن",
+  "blocksChanged": "{count} بلاکس",
+  "changed": "تبدیل شدہ",
+  "closePreview": "پیش منظر بند کریں",
+  "groupActions": "{category} بلاکس",
+  "groupCount": "{total} میں سے {selected} آن",
+  "previewOf": "{title} کا پیش منظر"
 }

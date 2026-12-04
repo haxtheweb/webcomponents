@@ -14,5 +14,13 @@
   "selectAllButton": "모두 선택",
   "deselectAllButton": "모두 선택 해제",
   "selectedOfAvailable": "{selected}개 선택됨 / {total}개 사용 가능",
-  "savingBlocksFailed": "블록 저장 실패: {error}"
+  "savingBlocksFailed": "블록 저장 실패: {error}",
+  "blockOff": "{title} 꺼짐",
+  "blockOn": "{title} 켜짐",
+  "blocksChanged": "블록 {count}개",
+  "changed": "변경됨",
+  "closePreview": "미리 보기 닫기",
+  "groupActions": "{category} 블록",
+  "groupCount": "{total}개 중 {selected}개 켜짐",
+  "previewOf": "{title} 미리 보기"
 }

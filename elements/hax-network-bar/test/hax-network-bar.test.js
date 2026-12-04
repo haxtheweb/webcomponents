@@ -270,28 +270,58 @@ describe("hax-network-bar", () => {
     const eras = await import("../lib/hax-future-traveler.js");
     const ids = eras.HAX_TRAVELER_ERAS.map((e) => e.id);
     expect(ids[0]).to.equal("now");
-    expect(ids.length).to.equal(14);
+    expect(ids.length).to.equal(23);
     const seen = [];
     for (let i = 0; i < ids.length; i++) {
+      const want = ids[(i + 1) % ids.length];
       await element.remix();
-      await aTimeout(400);
-      await element.updateComplete;
+      await waitUntil(
+        () => element.travelerEra === want && !element._tearing,
+        `never reached ${want}`,
+      );
       seen.push(element.travelerEra);
     }
     expect(seen).to.deep.equal([...ids.slice(1), "now"]);
     expect(element._eras).to.not.equal(null);
     await element.remix();
-    await aTimeout(400);
+    await waitUntil(() => element.travelerEra === "cave" && !element._tearing);
     await element.updateComplete;
-    expect(element.getAttribute("traveler-era")).to.equal("steam");
+    expect(element.getAttribute("traveler-era")).to.equal("cave");
     expect(btn.getAttribute("aria-pressed")).to.equal("true");
     const drawn = btn.querySelector("svg.future-traveler");
-    expect(drawn.getAttribute("data-era")).to.equal("steam");
+    expect(drawn.getAttribute("data-era")).to.equal("cave");
     // a click chose this era, so leaving does not send him back to today
     btn.dispatchEvent(new MouseEvent("mouseleave"));
-    await aTimeout(400);
-    expect(element.travelerEra).to.equal("steam");
+    await element.updateComplete;
+    expect(element.travelerEra).to.equal("cave");
     await expect(element).shadowDom.to.be.accessible();
+  });
+
+  it("remixes today a block at a time on hover, then lands back on today, lit", async () => {
+    const btn = element.shadowRoot.querySelector("button.traveler");
+    element.travelerEra = "now";
+    element._eraPinned = false;
+    await element._remixStart();
+    expect(element._mix).to.have.length(9);
+    await waitUntil(
+      () => element._mix && element._mix.some((e) => e !== "now"),
+      "no block ever changed era",
+      { timeout: 4000 },
+    );
+    await element.updateComplete;
+    expect(
+      btn.querySelector("svg.future-traveler").getAttribute("data-era"),
+    ).to.equal("remix");
+    await waitUntil(() => element._lit && !element._mix, "never landed", {
+      timeout: 8000,
+    });
+    await element.updateComplete;
+    expect(element.travelerEra).to.equal("now");
+    expect(btn.querySelector("circle.ft-lit")).to.exist;
+    element._remixStop();
+    await element.updateComplete;
+    expect(element._lit).to.equal(false);
+    expect(btn.querySelector("simple-icon-lite")).to.exist;
   });
 
   it("draws every era, and the world of tomorrow in every pillar's color", async () => {
@@ -312,6 +342,22 @@ describe("hax-network-bar", () => {
         p,
       ).to.equal(eras.HAX_TRAVELER_PILLAR_TINTS[p]);
     });
+    // today's remix: one block per era, cut on a grid
+    const cells = [
+      "cave",
+      "egypt",
+      "rome",
+      "now",
+      "genx",
+      "web",
+      "press",
+      "neon",
+      "future",
+    ];
+    render(eras.futureTravelerMix(cells), box);
+    const mixed = box.querySelector("svg.future-traveler");
+    expect(mixed.getAttribute("data-era")).to.equal("remix");
+    expect(mixed.querySelectorAll("clipPath")).to.have.length.of.at.least(9);
     render(eras.futureTraveler("no-such-era"), box);
     expect(
       box.querySelector("svg.future-traveler").getAttribute("data-era"),
@@ -823,6 +869,35 @@ describe("hax-network motion record", () => {
       expect(name.startsWith("ddd-glyph-"), name).to.be.true;
       expect(DDDMotionGlyphNames).to.include(name.slice("ddd-glyph-".length));
     }
+  });
+});
+
+describe("hax-network-bar product names", () => {
+  it("shows product names as written in every language, and translates the rest", async () => {
+    const { haxNetworkLabel } = await import("../lib/hax-network.js");
+    const t = {
+      web: "HAXTheWeb (fr)",
+      cloud: "PRAW (fr)",
+      try: "Créer maintenant",
+      learn: "Apprendre",
+    };
+    expect(haxNetworkLabel("try", t)).to.equal("Make");
+    expect(haxNetworkLabel("web", t)).to.equal("HAXTheWeb");
+    expect(haxNetworkLabel("cloud", t)).to.equal("PRAW");
+    expect(haxNetworkLabel("learn", t)).to.equal("Apprendre");
+    expect(haxNetworkLabel("lab", {})).to.equal("Lab");
+    expect(haxNetworkLabel("nope", t)).to.equal("");
+  });
+  it("never draws a translated product name in the bar", async () => {
+    const el = await fixture(html`<hax-network-bar></hax-network-bar>`);
+    await el.updateComplete;
+    el.t = { ...el.t, try: "Créer maintenant" };
+    await el.updateComplete;
+    const names = [...el.shadowRoot.querySelectorAll("nav.props a .name")].map(
+      (n) => n.textContent.trim(),
+    );
+    expect(names).to.include("Make");
+    expect(names).to.not.include("Créer maintenant");
   });
 });
 

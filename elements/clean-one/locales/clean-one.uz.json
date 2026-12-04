@@ -1,4 +1,8 @@
 {
   "searchSiteContent": "Sayt mazmunini qidirish",
-  "typeToSearch": "Qidirish uchun yozing"
+  "typeToSearch": "Qidirish uchun yozing",
+  "skipToContent": "Kontentga oʻtish",
+  "siteMenu": "Sayt menyusi",
+  "pageNavigation": "Sahifa navigatsiyasi",
+  "backToTop": "Yuqoriga qaytish"
 }

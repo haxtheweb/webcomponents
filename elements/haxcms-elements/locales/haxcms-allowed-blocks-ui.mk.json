@@ -14,5 +14,13 @@
   "selectAllButton": "Избери ги сите",
   "deselectAllButton": "Поништи го изборот на сите",
   "selectedOfAvailable": "{selected} избрани / {total} достапни",
-  "savingBlocksFailed": "Зачувувањето на блоковите не успеа: {error}"
+  "savingBlocksFailed": "Зачувувањето на блоковите не успеа: {error}",
+  "blockOff": "{title} исклучено",
+  "blockOn": "{title} вклучено",
+  "blocksChanged": "{count} блокови",
+  "changed": "променето",
+  "closePreview": "Затвори го прегледот",
+  "groupActions": "Блокови: {category}",
+  "groupCount": "{selected} од {total} вклучени",
+  "previewOf": "Преглед на {title}"
 }

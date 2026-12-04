@@ -7,5 +7,7 @@
   "siteSections": "Сайттын бөлүмдөрү",
   "pageOfTotal": "{total} ичинен {current}-барак",
   "siteGenerated": "Сайт түзүлгөн: {date}",
-  "licenseGraphic": "{license} сүрөтү"
+  "licenseGraphic": "{license} сүрөтү",
+  "addBanner": "Баннер кошуу",
+  "addBannerHint": "Эки жолу басыңыз же сүрөттү бул жерге таштаңыз"
 }

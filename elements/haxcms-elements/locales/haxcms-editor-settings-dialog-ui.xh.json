@@ -9,5 +9,6 @@
   "novice": "Umqalisi",
   "expert": "Ingcali",
   "toolbarPreviewAlt": "Umboniso webha yezixhobo zokuhlela ye-{audience}",
-  "savingEditorSettingsFailed": "Ukugcina iisetingi zomhleli akuphumelelanga: {error}"
+  "savingEditorSettingsFailed": "Ukugcina iisetingi zomhleli akuphumelelanga: {error}",
+  "changed": "kutshintshiwe"
 }

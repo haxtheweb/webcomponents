@@ -7,5 +7,7 @@
   "siteSections": "사이트 섹션",
   "pageOfTotal": "{total}페이지 중 {current}페이지",
   "siteGenerated": "사이트 생성일: {date}",
-  "licenseGraphic": "{license} 그래픽"
+  "licenseGraphic": "{license} 그래픽",
+  "addBanner": "배너 추가",
+  "addBannerHint": "두 번 클릭하거나 이미지를 여기에 놓으세요"
 }

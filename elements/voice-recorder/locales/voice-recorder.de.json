@@ -1,0 +1,12 @@
+{
+  "starting": "Mikrofon wird gestartet",
+  "record": "Aufnehmen",
+  "stop": "Stopp",
+  "recordAgain": "Erneut aufnehmen",
+  "preview": "Vorschau",
+  "pausePreview": "Pause",
+  "save": "Speichern",
+  "recordingTime": "Aufnahmezeit",
+  "recordingStarted": "Aufnahme gestartet",
+  "recordingStopped": "Aufnahme beendet"
+}

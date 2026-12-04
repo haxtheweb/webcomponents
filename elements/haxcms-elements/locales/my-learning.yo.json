@@ -136,5 +136,15 @@
   "outlinePagesCount": "ojú-ìwé {count}",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% ti parí",
-  "outlineComplete": "Ti parí"
+  "outlineComplete": "Ti parí",
+  "mapNothingTracked": "Kò sí ohun tí a ń tọpinpin lórí ojú-ìwé yìí, nítorí náà ó ń hàn bí èyí tí a ṣàbẹ̀wò, kì í ṣe èyí tó ti parí.",
+  "mapOutlineKey": "Apá kan",
+  "mapRelatedKey": "Àwọn ojú-ìwé tó jọmọ́",
+  "mapRelatedTo": "Ó jọmọ́: {names}",
+  "mapShowRelated": "Fi àwọn ojú-ìwé tó jọmọ́ hàn",
+  "tableRelated": "Àwọn ojú-ìwé tó jọmọ́",
+  "zoom": "Ìsúnmọ́",
+  "zoomFit": "Fi gbogbo àwòrán-ilẹ̀ hàn",
+  "zoomIn": "Sún mọ́",
+  "zoomOut": "Sún jìnnà"
 }

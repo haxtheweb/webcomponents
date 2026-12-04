@@ -148,15 +148,5 @@
   "hair6": "Glasghorm",
   "hair7": "Indeagó",
   "hair8": "Donn",
-  "hair9": "Fionn",
-  "look": "Cuma",
-  "style": "Stíl",
-  "gear": "Trealamh",
-  "extras": "Breiseáin",
-  "body": "Corp",
-  "faceItem": "Spéaclaí",
-  "accessory": "Earra muiníl",
-  "previous": "{name} roimhe seo",
-  "next": "{name} eile",
-  "variant": "{current} as {total}"
+  "hair9": "Fionn"
 }

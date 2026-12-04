@@ -83,7 +83,7 @@
       "property": "rememberPower",
       "type": "string",
       "default": "\"\"",
-      "description": "localStorage key that remembers power for this viewer",
+      "description": "name this TV's power is remembered under for this viewer (an entry of the retroTvPower setting)",
       "hax": null
     },
     {

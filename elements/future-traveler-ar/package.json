@@ -1,0 +1,63 @@
+{
+  "name": "@haxtheweb/future-traveler-ar",
+  "version": "26.11.0",
+  "description": "Put on the Future Traveler hat and goggles in front of your camera and HAX sees it: goggles mode follows the goggles",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "haxtheweb"
+  },
+  "keywords": [
+    "webcomponents",
+    "lit",
+    "haxtheweb",
+    "goggles",
+    "augmented reality",
+    "camera"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/haxtheweb/webcomponents.git"
+  },
+  "type": "module",
+  "main": "future-traveler-ar.js",
+  "module": "future-traveler-ar.js",
+  "scripts": {
+    "start": "yarn run dev",
+    "build": "prettier --ignore-path ../../.prettierignore --write \"**/*.{js,json}\" && cem analyze --litelement --exclude \"(public|*.stories.js)\" --globs \"{*,lib/**}.js\" && node ../../scripts/extract-element-docs.mjs --write .",
+    "dev": "concurrently --kill-others \"yarn run watch\" \"yarn run serve\"",
+    "watch": "gulp dev --gulpfile=gulpfile.cjs",
+    "serve": "web-dev-server -c ../../web-dev-server.config.mjs",
+    "test": "web-test-runner \"test/**/*.test.js\" --node-resolve --config=../../web-test-runner.config.mjs --playwright --browsers chromium"
+  },
+  "dependencies": {
+    "@haxtheweb/d-d-d": "^26.11.0",
+    "@haxtheweb/hax-iconset": "^26.11.0",
+    "@haxtheweb/hax-network-bar": "^26.11.0",
+    "@haxtheweb/i18n-manager": "^26.11.0",
+    "@haxtheweb/simple-fields": "^26.11.0",
+    "@haxtheweb/simple-icon": "^26.11.0",
+    "@haxtheweb/utils": "^26.11.0",
+    "@mediapipe/tasks-vision": "0.10.35",
+    "lit": "3.3.3"
+  },
+  "devDependencies": {
+    "@custom-elements-manifest/analyzer": "0.11.0",
+    "@haxtheweb/deduping-fix": "^26.11.0",
+    "@web/dev-server": "0.4.6",
+    "concurrently": "9.2.5",
+    "@open-wc/testing": "4.0.0"
+  },
+  "private": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "customElements": "custom-elements.json",
+  "peerDependencies": {
+    "@haxtheweb/haxcms-elements": ">=26.8.0"
+  },
+  "peerDependenciesMeta": {
+    "@haxtheweb/haxcms-elements": {
+      "optional": true
+    }
+  }
+}

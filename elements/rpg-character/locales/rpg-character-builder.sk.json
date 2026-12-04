@@ -148,15 +148,5 @@
   "hair6": "Tyrkysové",
   "hair7": "Indigové",
   "hair8": "Hnedé",
-  "hair9": "Blond",
-  "look": "Vzhľad",
-  "style": "Štýl",
-  "gear": "Výbava",
-  "extras": "Extra",
-  "body": "Telo",
-  "faceItem": "Okuliare",
-  "accessory": "Doplnok na krk",
-  "previous": "Predchádzajúce: {name}",
-  "next": "Ďalšie: {name}",
-  "variant": "{current} z {total}"
+  "hair9": "Blond"
 }

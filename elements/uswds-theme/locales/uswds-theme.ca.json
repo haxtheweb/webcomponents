@@ -7,5 +7,8 @@
   "toggleDarkMode": "Commuta el mode fosc",
   "pageNavigation": "Navegació de pàgines",
   "menu": "Menú",
-  "close": "Tanca"
+  "close": "Tanca",
+  "footerNavigation": "Navegació del peu de pàgina",
+  "primaryNavigation": "Navegació principal",
+  "returnToTop": "Torna a dalt"
 }

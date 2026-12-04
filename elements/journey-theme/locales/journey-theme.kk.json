@@ -7,5 +7,7 @@
   "siteSections": "Сайт бөлімдері",
   "pageOfTotal": "Бет {current} / {total}",
   "siteGenerated": "Сайт жасалған уақыты: {date}",
-  "licenseGraphic": "{license} графикасы"
+  "licenseGraphic": "{license} графикасы",
+  "addBanner": "Баннер қосу",
+  "addBannerHint": "Екі рет басыңыз немесе суретті осында тастаңыз"
 }

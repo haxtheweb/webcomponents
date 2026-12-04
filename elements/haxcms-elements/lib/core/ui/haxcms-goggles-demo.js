@@ -18,6 +18,19 @@ import { store } from "../haxcms-site-store.js";
 import { contentMark } from "./haxcms-goggles-report.js";
 
 export const DEMO_PARAM = "goggles-demo";
+/** add this to the link (&goggles-voice) to review with the voice and gaze layer on */
+export const VOICE_PARAM = "goggles-voice";
+
+/** whether the link asks for the voice and gaze layer */
+export function demoVoice(search) {
+  try {
+    return new URLSearchParams(
+      typeof search === "string" ? search : globalThis.location.search,
+    ).has(VOICE_PARAM);
+  } catch {
+    return false;
+  }
+}
 
 /** the element folder a link names, or "" for anything else */
 export function demoSlug(search) {
@@ -115,6 +128,7 @@ export async function gogglesDemo(search) {
     return false;
   }
   const { GogglesState } = await import("./haxcms-goggles.js");
+  const voice = demoVoice(search);
   let placed = [];
   let watcher = null;
   let times = 0;
@@ -124,7 +138,13 @@ export async function gogglesDemo(search) {
     times++;
     const mark = placeDemo(host, demo);
     placed = Array.from(host.children);
-    GogglesState.set({ on: true, lens: "code", lensOn: true, person: null });
+    GogglesState.set({
+      on: true,
+      lens: "code",
+      lensOn: true,
+      person: null,
+      ...(voice ? { voice: true } : {}),
+    });
     const goggles = globalThis.document.querySelector("haxcms-goggles");
     if (goggles && mark) {
       goggles.holdAt(mark);

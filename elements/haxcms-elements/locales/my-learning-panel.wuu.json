@@ -32,5 +32,8 @@
   "answered": "回答过了",
   "done": "做好了",
   "percentComplete": "完成了 {percent}%",
-  "complete": "完成"
+  "complete": "完成",
+  "editorTools": "编辑者工具",
+  "showTracked": "显示追踪内容",
+  "showTrackedDetail": "标出页面浪每个块：啥算进度、啥会发数据、啥呒没人声明过。只有好编辑搿个站点个人看得到。"
 }

@@ -7,7 +7,7 @@
   "lensFlagSay": "Lent de marcatge. Tria la peça de la qual vols informar o que vols demanar.",
   "lensesOffSay": "Lents desactivades. El sistema funciona com sempre; les vores mostren que encara portes les ulleres.",
   "followingSay": "Seguint {name}: tot el que ha fet està ressaltat. Fes clic a qualsevol peça per veure qui més l'ha feta.",
-  "putOnSay": "Estàs veient el que veu el Future Traveler. Apunta a qualsevol cosa per veure com està feta.",
+  "putOnSay": "Estàs veient el que veu el Future Traveler. {lens}",
   "takeOffSay": "Ulleres fora.",
   "holdingSay": "Aturat a {tag}. Prem Esc per deixar-ho anar.",
   "seeItAlone": "Mira-ho sol",

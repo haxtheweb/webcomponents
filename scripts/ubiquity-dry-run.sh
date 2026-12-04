@@ -80,6 +80,19 @@ exit 0
 EOF
 chmod +x "$SB/bin/npm"
 
+# gh: lookups run (release view, auth status); creating or editing a Release
+# is logged
+REAL_GH="$(command -v gh || echo gh)"
+cat >"$SB/bin/gh" <<EOF
+#!/bin/bash
+case "\$1 \${2:-}" in
+  "release view"|"auth status"|"--version "*) exec "$REAL_GH" "\$@" ;;
+esac
+echo "[\$(basename "\$PWD")] gh \$*" >>"\$UBIQUITY_TRACE"
+exit 0
+EOF
+chmod +x "$SB/bin/gh"
+
 # node: the release network checks and the site refresh run (the refresh in its
 # own --dry-run); the landed check reports once and never stops the preview;
 # every other script is logged

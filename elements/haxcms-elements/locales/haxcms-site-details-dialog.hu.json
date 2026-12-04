@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Folyamatosan frissülő böngészők megkövetelése a webhely betöltése előtt.",
   "unableToLoadSiteDetails": "Nem sikerült betölteni a webhely részleteit.",
   "noSiteDetails": "Nincsenek elérhető webhelyrészletek.",
-  "save": "Mentés"
+  "save": "Mentés",
+  "changed": "módosítva",
+  "off": "Ki",
+  "on": "Be",
+  "titleRequired": "Adjon meg címet a webhelynek."
 }

@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "د سایټ API تړون په {openapi} کې وپلټئ.",
   "learnMoreInTheHaxEcosystem": "د HAX په ایکوسیسټم کې نور زده کړئ:",
   "dataFormatsGuide": "د معلوماتو بڼو لارښود",
-  "haxAiOverview": "د HAX AI عمومي کتنه"
+  "haxAiOverview": "د HAX AI عمومي کتنه",
+  "shortcutContextLabel": "د لنډلارې شرایط"
 }

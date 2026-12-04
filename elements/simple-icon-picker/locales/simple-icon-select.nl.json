@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Kies een pictogram",
+  "searchIcons": "Pictogrammen zoeken",
+  "noIcon": "Geen pictogram",
+  "noIconsFoundFor": "Geen pictogrammen gevonden voor \"{search}\"",
+  "noIconsAvailable": "Geen pictogrammen beschikbaar",
+  "showingIcons": "{shown} van {total} pictogrammen"
+}

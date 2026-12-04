@@ -1,0 +1,10 @@
+{
+  "close": "Stäng",
+  "info": "Info",
+  "success": "Klart",
+  "warning": "Varning",
+  "danger": "Problem",
+  "working": "Arbetar",
+  "incorrect": "Felaktigt",
+  "assistant": "Future"
+}

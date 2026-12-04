@@ -1,5 +1,8 @@
-import { fixture, expect, html } from "@open-wc/testing";
-import { LitElement, html as litHtml } from "lit";
+import { fixture, expect, html, waitUntil } from "@open-wc/testing";
+import {
+  readPreference,
+  clearPreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import { DesignSystemManager } from "@haxtheweb/d-d-d/lib/DesignSystemManager.js";
 import {
@@ -7,7 +10,6 @@ import {
   prefetchBootstrapStylesheet,
 } from "../lib/BootstrapStylesheetManager.js";
 import { registerBootstrapStyleGuideAuthoring } from "../lib/BootstrapStyleGuideAuthoring.js";
-import { BootstrapUserStylesMenuMixin } from "../lib/BootstrapUserStylesMenuMixin.js";
 import "../bootstrap-theme.js";
 
 // direct lib imports so istanbul sees every lib file (invisible-lib rule)
@@ -73,11 +75,9 @@ after(() => {
   } else {
     globalThis.HaxStore = savedHaxStore;
   }
-  [
-    "haxcms-bootstrap-userPref-fontSize",
-    "haxcms-bootstrap-userPref-fontFamily",
-    "haxcms-bootstrap-userPref-colorTheme",
-  ].forEach((k) => localStorage.removeItem(k));
+  ["size", "font", "width", "spacing", "page", "dim", "texture"].forEach((k) =>
+    clearPreference(`reading.${k}`),
+  );
 });
 
 describe("bootstrap-theme store-driven content", () => {
@@ -104,7 +104,7 @@ describe("bootstrap-theme store-driven content", () => {
       element.shadowRoot.querySelector(".site-img").getAttribute("src"),
     ).to.equal("assets/author.png");
     expect(
-      element.shadowRoot.querySelector(".page-title").textContent,
+      element.shadowRoot.querySelector(".page-title").textContent.trim(),
     ).to.equal("Child page");
   });
 
@@ -333,155 +333,76 @@ describe("bootstrap-search events", () => {
   });
 });
 
-describe("BootstrapUserStylesMenuMixin behavior", () => {
+describe("bootstrap-theme reading settings", () => {
   let element;
+  const forget = () =>
+    ["size", "font", "width", "spacing", "page", "dim", "texture"].forEach(
+      (k) => clearPreference(`reading.${k}`),
+    );
   beforeEach(async () => {
+    forget();
+    store.darkMode = false;
     element = await fixture(html`<bootstrap-theme></bootstrap-theme>`);
     await element.updateComplete;
   });
-
-  it("wires the popover to its trigger on first update", () => {
-    const menu = element.shadowRoot.querySelector("#haxcmsuserstylesmenu");
-    const trigger = element.shadowRoot.querySelector(
-      "#haxcmsuserstylesmenupopover",
-    );
-    expect(menu.target === trigger).to.equal(true);
-    expect(element.hideUserStylesMenu).to.equal(true);
+  afterEach(() => {
+    forget();
+    store.darkMode = false;
   });
 
-  it("toggleUserStylesMenu flips menu visibility", () => {
-    element.toggleUserStylesMenu();
-    expect(element.hideUserStylesMenu).to.equal(false);
-    element.toggleUserStylesMenu();
-    expect(element.hideUserStylesMenu).to.equal(true);
+  it("changes nothing until a reader picks something", () => {
+    [
+      "reading-page",
+      "reading-scaled",
+      "reading-font",
+      "reading-measure",
+      "reading-leading",
+    ].forEach((a) => expect(element.hasAttribute(a), a).to.equal(false));
   });
 
-  it("entering edit mode closes the menu", async () => {
-    element.hideUserStylesMenu = false;
-    element.editMode = true;
+  it("opens Text settings and remembers a choice", async () => {
+    await element.ReadingSettingsOpen();
+    const panel = element.shadowRoot.querySelector("#readingsettings");
+    expect(panel.hasAttribute("data-open")).to.equal(true);
+    const sepia = panel.querySelector(".c-sepia");
+    sepia.click();
     await element.updateComplete;
-    expect(element.hideUserStylesMenu).to.equal(true);
+    expect(readPreference("reading.page")).to.equal("sepia");
+    expect(element.getAttribute("reading-page")).to.equal("sepia");
+    expect(sepia.getAttribute("aria-pressed")).to.equal("true");
+    element.ReadingSettingsClose();
+    // the popover says it closed on its own time
+    await waitUntil(() => !panel.hasAttribute("data-open"), "panel closed");
+    expect(element.showReadingSettings).to.equal(false);
   });
 
-  it("font size buttons move the scale and persist it", () => {
-    element.fontSize = 2;
-    element.UserStylesSizeDown();
-    expect(element.fontSize).to.equal(1);
-    expect(localStorage.getItem("haxcms-bootstrap-userPref-fontSize")).to.equal(
-      "1",
+  it("Dark is the site's dark mode", async () => {
+    element.setReadingSetting("page", "dark");
+    await element.updateComplete;
+    expect(store.darkMode).to.equal(true);
+    element.setReadingSetting("page", "paper");
+    expect(store.darkMode).to.equal(false);
+    expect(element.getAttribute("reading-page")).to.equal("paper");
+  });
+
+  it("puts size, width and spacing on the content", () => {
+    element.setReadingSetting("size", 3);
+    element.setReadingSetting("width", "narrow");
+    element.setReadingSetting("spacing", "relaxed");
+    expect(element.hasAttribute("reading-scaled")).to.equal(true);
+    expect(element.style.getPropertyValue("--haxcms-reading-scale")).to.equal(
+      "1.25",
     );
-    element.UserStylesSizeUp();
-    expect(element.fontSize).to.equal(2);
-    element.fontSize = 0;
-    element.UserStylesSizeDown();
-    expect(element.fontSize).to.equal(0);
-    element.fontSize = 4;
-    element.UserStylesSizeUp();
-    expect(element.fontSize).to.equal(4);
-  });
-
-  it("font family buttons persist the selection", () => {
-    element.UserStylesFontFamilyChange({
-      composedPath: () => [{ tagName: "BUTTON", getAttribute: () => "1" }],
-    });
-    expect(element.fontFamily).to.equal(1);
-    expect(
-      localStorage.getItem("haxcms-bootstrap-userPref-fontFamily"),
-    ).to.equal("1");
-    element.fontFamily = 0;
-    element.UserStylesFontFamilyChange({
-      composedPath: () => [globalThis.document.body],
-    });
-    expect(element.fontFamily).to.equal(0);
-  });
-
-  it("theme color buttons persist the selection", () => {
-    element.UserStylesColorThemeChange({
-      composedPath: () => [{ tagName: "BUTTON", getAttribute: () => "2" }],
-    });
-    expect(element.colorTheme).to.equal(2);
-    expect(
-      localStorage.getItem("haxcms-bootstrap-userPref-colorTheme"),
-    ).to.equal("2");
-    // no button in the path is a no-op
-    element.UserStylesColorThemeChange({ composedPath: () => [] });
-    expect(element.colorTheme).to.equal(2);
-  });
-
-  it("outside clicks close an open user styles menu", () => {
-    const menu = element.shadowRoot.querySelector("#haxcmsuserstylesmenu");
-    element.hideUserStylesMenu = false;
-    element.checkUserStylesMenuOpen({
-      composedPath: () => [globalThis.document.body, element],
-    });
-    expect(element.hideUserStylesMenu).to.equal(true);
-    // clicks inside the menu keep it open
-    element.hideUserStylesMenu = false;
-    element.checkUserStylesMenuOpen({ composedPath: () => [menu, element] });
-    expect(element.hideUserStylesMenu).to.equal(false);
-    // clicks on any button keep it open
-    element.checkUserStylesMenuOpen({
-      composedPath: () => [{ tagName: "BUTTON" }],
-    });
-    expect(element.hideUserStylesMenu).to.equal(false);
-    // clicks on the trigger itself keep it open
-    element.checkUserStylesMenuOpen({
-      composedPath: () => [element.toggleUserStylesMenuTarget, element],
-    });
-    expect(element.hideUserStylesMenu).to.equal(false);
-  });
-
-  it("store dark mode switches the theme to dark and back", async () => {
-    localStorage.removeItem("haxcms-bootstrap-userPref-colorTheme");
-    store.darkMode = true;
-    await wait(80);
-    expect(element.colorTheme).to.equal(1);
-    store.darkMode = false;
-    await wait(80);
-    expect(element.colorTheme).to.equal(0);
-  });
-
-  it("an explicit light preference resets a dark scheme to light", async () => {
-    localStorage.setItem("haxcms-bootstrap-userPref-colorTheme", "1");
-    // the autorun only re-fires on an actual darkMode change
-    store.darkMode = true;
-    await wait(80);
-    store.darkMode = false;
-    await wait(80);
-    expect(element.colorTheme).to.equal(0);
-    localStorage.removeItem("haxcms-bootstrap-userPref-colorTheme");
-  });
-
-  it("without a stored preference the local value is used as-is", async () => {
-    localStorage.removeItem("haxcms-bootstrap-userPref-colorTheme");
-    store.darkMode = true;
-    await wait(80);
-    store.darkMode = false;
-    await wait(80);
-    expect(element.colorTheme).to.equal(0);
-  });
-
-  it("falls back to a direct stylesheet path when no vendor resolver exists", () => {
-    localStorage.removeItem("haxcms-bootstrap-userPref-fontSize");
-    localStorage.removeItem("haxcms-bootstrap-userPref-fontFamily");
-    localStorage.removeItem("haxcms-bootstrap-userPref-colorTheme");
-    class PlainUserStylesHost extends BootstrapUserStylesMenuMixin(LitElement) {
-      static get tag() {
-        return "plain-user-styles-host";
-      }
-      render() {
-        return litHtml`<div>plain</div>`;
-      }
-    }
-    globalThis.customElements.define(
-      PlainUserStylesHost.tag,
-      PlainUserStylesHost,
+    expect(element.hasAttribute("reading-measure")).to.equal(true);
+    expect(element.hasAttribute("reading-leading")).to.equal(true);
+    const section = element.shadowRoot.querySelector(".main-section");
+    expect(globalThis.getComputedStyle(section).lineHeight).to.not.equal(
+      "normal",
     );
-    const el = new PlainUserStylesHost();
-    expect(el._bootstrapPath.includes("bootstrap.min.css")).to.equal(true);
-    expect(el.fontSize).to.equal(1);
-    expect(el.fontFamily).to.equal(0);
-    expect(el.colorTheme).to.equal(0);
+    // the default again forgets it
+    element.setReadingSetting("size", 1);
+    expect(readPreference("reading.size")).to.equal(null);
+    expect(element.hasAttribute("reading-scaled")).to.equal(false);
   });
 });
 

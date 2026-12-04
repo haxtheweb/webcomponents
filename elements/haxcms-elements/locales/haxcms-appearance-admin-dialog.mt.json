@@ -43,5 +43,7 @@
   "appearanceNote": "Ikkonfigura t-tema, il-paletta, il-branding, u r-reġjuni tat-tqassim għas-sit tiegħek.",
   "noAppearanceSettings": "M'hemm l-ebda issettjar tad-dehra disponibbli.",
   "themePreview": "Preview tat-Tema",
-  "save": "Issejvja"
+  "save": "Issejvja",
+  "accentNone": "Xejn",
+  "changed": "mibdul"
 }

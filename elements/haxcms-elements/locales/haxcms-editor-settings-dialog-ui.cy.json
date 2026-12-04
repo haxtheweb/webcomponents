@@ -9,5 +9,6 @@
   "novice": "Newydd-ddyfodiad",
   "expert": "Arbenigwr",
   "toolbarPreviewAlt": "Rhagolwg o far offer golygu {audience}",
-  "savingEditorSettingsFailed": "Methodd cadw gosodiadau'r golygydd: {error}"
+  "savingEditorSettingsFailed": "Methodd cadw gosodiadau'r golygydd: {error}",
+  "changed": "wedi newid"
 }

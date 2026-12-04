@@ -22,6 +22,7 @@
   "didWhat": "Commit: {commits}. Isu dibuka: {opened}. Isu ditutup: {closed}.",
   "peopleCount": "{n} orang · {active} aktif pada {date}",
   "profile": "{name} di GitHub",
+  "story": "Kisah dan hubungan {name}",
   "agentsText": "Commit yang ditulis oleh ejen AI, bekerja dalam repositori HAX bersama orang yang menjalankannya, sejak {date}. Ia dikira bersama di sini, bukan sebagai orang.",
   "noPeople": "Tiada data penyumbang dalam sumber ini.",
   "play": "Main",

@@ -7,5 +7,7 @@
   "siteSections": "Seccións do sitio",
   "pageOfTotal": "Páxina {current} de {total}",
   "siteGenerated": "Sitio xerado: {date}",
-  "licenseGraphic": "Gráfico de {license}"
+  "licenseGraphic": "Gráfico de {license}",
+  "addBanner": "Engadir un báner",
+  "addBannerHint": "Fai dobre clic ou solta unha imaxe aquí"
 }

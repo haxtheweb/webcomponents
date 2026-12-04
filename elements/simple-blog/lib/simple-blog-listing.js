@@ -27,8 +27,6 @@ class SimpleBlogListing extends SimpleColors {
           width: 100%;
           max-width: 640px;
           margin: 0 auto;
-          -webkit-box-sizing: border-box;
-          -moz-box-sizing: border-box;
           box-sizing: border-box;
           padding: var(--ddd-spacing-8) var(--ddd-spacing-10);
         }

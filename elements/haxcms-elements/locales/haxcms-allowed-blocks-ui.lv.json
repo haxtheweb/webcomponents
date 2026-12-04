@@ -14,5 +14,13 @@
   "selectAllButton": "Atlasīt visu",
   "deselectAllButton": "Noņemt visu atlasi",
   "selectedOfAvailable": "Atlasīti {selected} / pieejami {total}",
-  "savingBlocksFailed": "Bloku saglabāšana neizdevās: {error}"
+  "savingBlocksFailed": "Bloku saglabāšana neizdevās: {error}",
+  "blockOff": "{title} izslēgts",
+  "blockOn": "{title} ieslēgts",
+  "blocksChanged": "Bloki: {count}",
+  "changed": "mainīts",
+  "closePreview": "Aizvērt priekšskatījumu",
+  "groupActions": "Bloki: {category}",
+  "groupCount": "Ieslēgti {selected} no {total}",
+  "previewOf": "Priekšskatīt {title}"
 }

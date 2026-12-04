@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Kanna API-sáttmálan hjá vevstaðnum á {openapi}.",
   "learnMoreInTheHaxEcosystem": "Lær meira í HAX-vistskipanini:",
   "dataFormatsGuide": "Vegleiðing um dátusnið",
-  "haxAiOverview": "HAX AI yvirlit"
+  "haxAiOverview": "HAX AI yvirlit",
+  "shortcutContextLabel": "Samanhangur snarvegsins"
 }

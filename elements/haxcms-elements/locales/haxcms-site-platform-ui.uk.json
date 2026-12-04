@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Дозволяє видаляти сторінки з дій зі сторінкою, дій зі структурою та пов'язаних адміністративних процесів.",
   "outlineDesignerFeatureLabel": "Конструктор структури",
   "outlineDesignerFeatureDescription": "Вмикає інструменти структури сайту, зокрема дії зі структурою та адміністративні операції розділу «Структура».",
-  "styleGuideFeatureLabel": "Посібник зі стилю",
-  "styleGuideFeatureDescription": "Показує доступ до посібника зі стилю в інструментах адміністрування та ярликах командного пошуку.",
   "insightsFeatureLabel": "Звіти",
   "insightsFeatureDescription": "Вмикає звіти в адмініструванні та командному пошуку, щоб були доступні подання аналітики й статистики.",
   "siteManifestFeatureLabel": "Налаштування сайту",
   "siteManifestFeatureDescription": "Керує розділами налаштувань сайту «Подробиці», «Блоки» та конфігурацією редактора.",
   "themeManifestFeatureLabel": "Налаштування теми",
   "themeManifestFeatureDescription": "Вмикає розділ налаштувань «Зовнішній вигляд/Тема» в адмініструванні сайту.",
+  "paletteFeatureLabel": "Змінити палітру",
+  "paletteFeatureDescription": "Дозволяє власникам сайту змінювати палітру кольорів. Вимкніть, щоб зберегти палітру, задану набором.",
   "authorManifestFeatureLabel": "Налаштування автора",
   "authorManifestFeatureDescription": "Вмикає налаштування профілю автора й метаданих автора в адмініструванні сайту.",
   "seoManifestFeatureLabel": "Налаштування SEO",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Онлайн-пошук медіа",
   "onlineMediaFeatureDescription": "Вмикає онлайн-інтеграції медіа та віддалені джерела пошуку медіа.",
   "communityFeatureLabel": "Зв'язок зі спільнотою",
-  "communityFeatureDescription": "Вмикає пов'язаний зі спільнотою контекст командного пошуку та дії, орієнтовані на залучення."
+  "communityFeatureDescription": "Вмикає пов'язаний зі спільнотою контекст командного пошуку та дії, орієнтовані на залучення.",
+  "changed": "змінено",
+  "featureOff": "{label} вимкнено",
+  "featureOn": "{label} увімкнено",
+  "featuresOnCount": "Увімкнено {on} з {total}"
 }

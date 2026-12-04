@@ -148,15 +148,5 @@
   "hair6": "Kijani-bluu",
   "hair7": "Nili",
   "hair8": "Kahawia",
-  "hair9": "Blondi",
-  "look": "Mwonekano",
-  "style": "Mtindo",
-  "gear": "Vifaa",
-  "extras": "Ziada",
-  "body": "Mwili",
-  "faceItem": "Miwani",
-  "accessory": "Vazi la shingoni",
-  "previous": "{name} iliyotangulia",
-  "next": "{name} inayofuata",
-  "variant": "{current} kati ya {total}"
+  "hair9": "Blondi"
 }

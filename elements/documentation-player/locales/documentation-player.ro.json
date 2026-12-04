@@ -42,5 +42,6 @@
   "loadFailed": "Nu s-a putut încărca",
   "reviewed": "Tur ghidat revizuit",
   "awaitingReview": "Tur ghidat în așteptarea revizuirii",
-  "stale": "Turul ghidat poate fi depășit"
+  "stale": "Turul ghidat poate fi depășit",
+  "topics": "Subiecte"
 }

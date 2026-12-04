@@ -9,5 +9,6 @@
   "novice": "Pemula",
   "expert": "Ahli",
   "toolbarPreviewAlt": "Pratinjau bilah alat edit {audience}",
-  "savingEditorSettingsFailed": "Gagal menyimpan pengaturan editor: {error}"
+  "savingEditorSettingsFailed": "Gagal menyimpan pengaturan editor: {error}",
+  "changed": "diubah"
 }

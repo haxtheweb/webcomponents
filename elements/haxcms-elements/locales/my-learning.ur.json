@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} صفحات",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% مکمل",
-  "outlineComplete": "مکمل"
+  "outlineComplete": "مکمل",
+  "mapNothingTracked": "اس صفحے پر کچھ ٹریک نہیں ہوتا، اس لیے یہ دیکھا ہوا دکھائی دیتا ہے، مکمل نہیں۔",
+  "mapOutlineKey": "حصہ از",
+  "mapRelatedKey": "متعلقہ صفحات",
+  "mapRelatedTo": "متعلق: {names}",
+  "mapShowRelated": "متعلقہ صفحات دکھائیں",
+  "tableRelated": "متعلقہ صفحات",
+  "zoom": "زوم",
+  "zoomFit": "پورا نقشہ فٹ کریں",
+  "zoomIn": "زوم اِن",
+  "zoomOut": "زوم آؤٹ"
 }

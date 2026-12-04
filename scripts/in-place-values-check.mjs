@@ -9,11 +9,16 @@
  *
  * Invariant (praw RULES.md, "HAXcms Themes Make the Values They Draw
  * Editable In Place"): a site or page value a theme shows (site title,
- * description, icon, banner image, author name and image; the active page's
- * title, description, icon and image) sits inside an available
+ * description, icon, banner image, logo, author name, image, email and
+ * social links; the active page's title, description, icon, image and
+ * tags) sits inside an available
  * haxcms-in-place, outside edit mode. Navigation (menus, breadcrumbs, the
  * pager, child page lists) and the page's own content are not values a
- * theme draws and are not checked.
+ * theme draws and are not checked. After the page, the tags route
+ * (x/displays/tags) and a missing page (the 404) are opened too, so a theme that draws the site's values
+ * differently there is caught; the pages it lists are navigation (links to
+ * those pages, like a menu) and are not checked. Its findings are keyed
+ * "<field> on tags".
  *
  * How: serves this repo with @web/dev-server and opens the haxcms-elements
  * editor demo (logged in) in each theme from themes.json (?theme=). It puts
@@ -59,6 +64,12 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const BASELINE_REL = "scripts/in-place-values.baseline.json";
 const BASELINE = path.join(root, BASELINE_REL);
 const DEMO = "/elements/haxcms-elements/demo/index.html";
+// routes HAXcms draws for every theme besides its pages, opened after the
+// page (relative to the demo's base); id is the active item there
+const ROUTES = [
+  { name: "tags", path: "x/displays/tags?tag=MkTagQ", id: "x/displays/tags" },
+  { name: "not found", path: "mk-no-such-page", id: "404" },
+];
 // themes that print site data rather than draw a site
 const SKIP = ["haxcms-json-theme", "haxcms-print-theme"];
 
@@ -115,12 +126,15 @@ function checkBaselineShrinkOnly(ref) {
  * Runs in the page: marker values into the store, then every drawn marker
  * that no available haxcms-in-place wraps.
  */
-async function findUnwrapped(patience) {
+async function findUnwrapped(opts) {
+  const { patience } = opts;
   const store = globalThis.HAXCMS.instance.store;
   const M = {
     "site:title": "MkSiteTitleQ",
     "site:description": "MkSiteDescQ",
     "site:authorName": "MkAuthorNameQ",
+    "site:authorEmail": "mkauthorq@example.com",
+    "page:tags": "MkTagQ",
     "page:title": "MkPageTitleQ",
     "page:description": "MkPageDescQ",
   };
@@ -128,6 +142,13 @@ async function findUnwrapped(patience) {
     "site:image": "mk-banner",
     "site:authorImage": "mk-author",
     "page:image": "mk-page",
+    "site:logo": "mk-logo",
+  };
+  // values a theme usually draws as a link (an icon or a word that links)
+  const HREF = {
+    "site:authorEmail": "mkauthorq@example.com",
+    "site:authorSocialLink": "mk-social-one",
+    "site:authorSocialLink2": "mk-social-two",
   };
   const ICON = {
     "site:icon": "icons:account-balance",
@@ -140,6 +161,12 @@ async function findUnwrapped(patience) {
   m.metadata.author = Object.assign({}, m.metadata.author, {
     name: M["site:authorName"],
     image: "files/mk-author.jpg",
+    email: M["site:authorEmail"],
+    socialLink: "https://example.com/mk-social-one",
+    socialLink2: "https://example.com/mk-social-two",
+  });
+  m.metadata.site = Object.assign({}, m.metadata.site, {
+    logo: "files/mk-logo.png",
   });
   m.metadata.theme.variables = Object.assign({}, m.metadata.theme.variables, {
     image: "files/mk-banner.jpg",
@@ -153,6 +180,7 @@ async function findUnwrapped(patience) {
           metadata: Object.assign({}, i.metadata, {
             image: "files/mk-page.jpg",
             icon: ICON["page:icon"],
+            tags: [M["page:tags"], "MkTagTwo"],
           }),
         })
       : i,
@@ -161,6 +189,8 @@ async function findUnwrapped(patience) {
   // the demo may still be loading its own site.json; set the markers until
   // they stick and the theme has drawn the page with them
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  store.manifest = JSON.parse(JSON.stringify(m));
+  await wait(500);
   for (let i = 0; i < 20 && store.manifest.title !== M["site:title"]; i++) {
     store.manifest = JSON.parse(JSON.stringify(m));
     await wait(500);
@@ -247,13 +277,38 @@ async function findUnwrapped(patience) {
     }
     return parts.join(" > ");
   };
+  // text drawn inside a picture (an element with role="img", like a TV
+  // screen's title sequence) is part of that picture, not a value to type
+  // into; it passes when the same value is also drawn, wrapped, elsewhere
+  // on the page, and is a finding when it is not
+  const pictured = (el) => {
+    let n = el;
+    while (n && n !== theme) {
+      if (n.getAttribute && n.getAttribute("role") === "img") {
+        return true;
+      }
+      // follow the drawn (flattened) tree: a slotted program sits in the
+      // slot it is drawn in, inside the picture
+      n = n.assignedSlot || n.parentNode || n.host;
+      if (n && n.nodeType === 11) {
+        n = n.host;
+      }
+    }
+    return false;
+  };
+  const wrappedSeen = {};
+  const inPicture = {};
   // every value seen drawn, wrapped or not: a theme that shows none of
   // them was not measured (the markers did not reach it)
   const seen = {};
   const note = (field, el) => {
     if (el && shown(el) && !skip(el)) {
       seen[field] = 1;
-      if (!wrapped(el)) {
+      if (wrapped(el)) {
+        wrappedSeen[field] = 1;
+      } else if (pictured(el)) {
+        inPicture[field] = inPicture[field] || describe(el);
+      } else {
         found[field] = 1;
         where[field] = where[field] || describe(el);
       }
@@ -271,9 +326,19 @@ async function findUnwrapped(patience) {
         }
         continue;
       }
-      const src = `${n.getAttribute("src") || ""} ${n.getAttribute("image") || ""} ${globalThis.getComputedStyle(n).backgroundImage || ""}`;
+      // an element with its own shadow tree only passes src / image on to
+      // what it draws inside, which the walk reaches; its attributes are not
+      // the drawn value
+      const passes = !!n.shadowRoot;
+      const src = `${passes ? "" : n.getAttribute("src") || ""} ${passes ? "" : n.getAttribute("image") || ""} ${globalThis.getComputedStyle(n).backgroundImage || ""}`;
       for (const [field, v] of Object.entries(IMG)) {
         if (src.includes(v)) {
+          note(field, n);
+        }
+      }
+      const href = n.getAttribute("href") || "";
+      for (const [field, v] of Object.entries(HREF)) {
+        if (href.includes(v)) {
           note(field, n);
         }
       }
@@ -307,6 +372,13 @@ async function findUnwrapped(patience) {
   for (let i = 0; i < 6; i++) {
     await wait(500);
     look();
+  }
+  for (const [field, at] of Object.entries(inPicture)) {
+    if (!wrappedSeen[field]) {
+      found[field] = 1;
+      where[field] =
+        where[field] || `${at} (in a picture, and not wrapped anywhere else)`;
+    }
   }
   return { found, where, seen: Object.keys(seen), stuck: true };
 }
@@ -346,14 +418,57 @@ async function checkTheme(browser, origin, theme, patience = 20) {
       null,
       { timeout: 60000 },
     );
-    const r = await tab.evaluate(findUnwrapped, patience);
+    const r = await tab.evaluate(findUnwrapped, { patience });
     if (process.env.IN_PLACE_VALUES_DEBUG) {
       console.log(theme, JSON.stringify(r));
     }
     if (!r.stuck) {
       return { theme, error: "the marker values did not reach the store" };
     }
-    return { theme, found: r.found, where: r.where, none: !r.seen.length };
+    const found = Object.assign({}, r.found);
+    const where = Object.assign({}, r.where);
+    // the routes a theme draws beside its pages: each is opened in the same
+    // tab; a site value found there is keyed with the route
+    // ("site:title on tags")
+    for (const route of ROUTES) {
+      const reached = await tab
+        .evaluate((to) => {
+          globalThis.history.pushState({}, "", to);
+          globalThis.dispatchEvent(new PopStateEvent("popstate"));
+        }, route.path)
+        .then(() =>
+          tab.waitForFunction(
+            (id) => {
+              const s = globalThis.HAXCMS.instance.store;
+              return !!(s.activeItem && s.activeItem.id === id);
+            },
+            route.id,
+            { timeout: 20000 },
+          ),
+        )
+        .then(
+          () => true,
+          () => false,
+        );
+      if (!reached) {
+        return { theme, error: `the ${route.name} route did not open` };
+      }
+      const rr = await tab.evaluate(findUnwrapped, { patience: 10 });
+      if (process.env.IN_PLACE_VALUES_DEBUG) {
+        console.log(theme, route.name, JSON.stringify(rr));
+      }
+      // the pages a route lists (tag results) are links to those pages, like
+      // a menu: navigation, not values; the site's own values drawn on the
+      // route still change in place there
+      for (const field of Object.keys(rr.found)) {
+        if (field.startsWith("page:")) {
+          continue;
+        }
+        found[`${field} on ${route.name}`] = 1;
+        where[`${field} on ${route.name}`] = rr.where[field];
+      }
+    }
+    return { theme, found, where, none: !r.seen.length };
   } catch (e) {
     return {
       theme,

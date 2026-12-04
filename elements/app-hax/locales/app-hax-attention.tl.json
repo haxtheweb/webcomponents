@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Kailangan ng iyong pansin",
+  "needsAttentionLabel": "Kailangan ng iyong pansin: {summary}",
+  "pageCheck": "Pagsusuri ng pahina",
+  "notPublished": "Hindi pa nai-publish",
+  "sitesToFix": "{count} site na aayusin",
+  "siteToFix": "1 site na aayusin",
+  "sitesToReview": "{count} na susuriin",
+  "sitesUnpublished": "{count} na may hindi pa nai-publish na pagbabago",
+  "allClear": "Maayos ang lahat ng iyong site",
+  "nothingYet": "Walang nangangailangan ng iyong pansin",
+  "pageCheckFix": "Pagsusuri ng pahina: {count} na aayusin",
+  "pageCheckReview": "Pagsusuri ng pahina: {count} na susuriin",
+  "unpublishedChange": "1 hindi pa nai-publish na pagbabago",
+  "unpublishedChanges": "{count} hindi pa nai-publish na pagbabago"
+}

@@ -42,5 +42,6 @@
   "loadFailed": "Non se puido cargar",
   "reviewed": "Percorrido guiado revisado",
   "awaitingReview": "Percorrido guiado pendente de revisión",
-  "stale": "O percorrido guiado pode estar desactualizado"
+  "stale": "O percorrido guiado pode estar desactualizado",
+  "topics": "Temas"
 }

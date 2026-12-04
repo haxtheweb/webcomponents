@@ -7,5 +7,7 @@
   "siteSections": "Hlutar vefsins",
   "pageOfTotal": "Síða {current} af {total}",
   "siteGenerated": "Vefur búinn til: {date}",
-  "licenseGraphic": "Merki {license}"
+  "licenseGraphic": "Merki {license}",
+  "addBanner": "Bæta við borða",
+  "addBannerHint": "Tvísmelltu eða slepptu mynd hér"
 }

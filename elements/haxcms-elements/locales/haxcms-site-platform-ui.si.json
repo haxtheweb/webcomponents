@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "පිටු ක්‍රියාවලින්, දළ සටහන් ක්‍රියාවලින් සහ අදාළ පරිපාලන ප්‍රවාහවලින් පිටු මකාදැමීමට ඉඩ දෙයි.",
   "outlineDesignerFeatureLabel": "දළ සටහන් නිර්මාණකරු",
   "outlineDesignerFeatureDescription": "දළ සටහන් ක්‍රියා සහ ව්‍යුහ පරිපාලන මෙහෙයුම් ඇතුළු අඩවි ව්‍යුහ මෙවලම් සක්‍රිය කරයි.",
-  "styleGuideFeatureLabel": "විලාස මාර්ගෝපදේශය",
-  "styleGuideFeatureDescription": "පරිපාලන මෙවලම් සහ විධාන සෙවුම් කෙටිමංවල විලාස මාර්ගෝපදේශ ප්‍රවේශය පෙන්වයි.",
   "insightsFeatureLabel": "වාර්තා",
   "insightsFeatureDescription": "විශ්ලේෂණ සහ තීක්ෂ්ණ බුද්ධි දසුන් ලබා ගත හැකි වන පරිදි පරිපාලනයේ සහ විධාන සෙවුමේ වාර්තා සක්‍රිය කරයි.",
   "siteManifestFeatureLabel": "අඩවි සැකසුම්",
   "siteManifestFeatureDescription": "විස්තර, කොටස් සහ සංස්කාරක වින්‍යාසය සඳහා අඩවි සැකසුම් කොටස් පාලනය කරයි.",
   "themeManifestFeatureLabel": "තේමා සැකසුම්",
   "themeManifestFeatureDescription": "අඩවි පරිපාලනයේ පෙනුම/තේමා සැකසුම් කොටස සක්‍රිය කරයි.",
+  "paletteFeatureLabel": "වර්ණ තලය වෙනස් කරන්න",
+  "paletteFeatureDescription": "අඩවි හිමිකරුවන්ට වර්ණ තලය වෙනස් කිරීමට ඉඩ දෙයි. කට්ටලය සකසන වර්ණ තලය තබා ගැනීමට අක්‍රිය කරන්න.",
   "authorManifestFeatureLabel": "කතෘ සැකසුම්",
   "authorManifestFeatureDescription": "අඩවි පරිපාලනයේ කතෘ පැතිකඩ සහ කතෘ පාරදත්ත සැකසුම් සක්‍රිය කරයි.",
   "seoManifestFeatureLabel": "SEO සැකසුම්",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "සබැඳි මාධ්‍ය සෙවීම",
   "onlineMediaFeatureDescription": "සබැඳි මාධ්‍ය ඒකාබද්ධ කිරීම් සහ දුරස්ථ මාධ්‍ය සෙවුම් මූලාශ්‍ර සක්‍රිය කරයි.",
   "communityFeatureLabel": "ප්‍රජා සම්බන්ධතා",
-  "communityFeatureDescription": "ප්‍රජාවට අදාළ විධාන සෙවුම් සන්දර්භය සහ සම්බන්ධතා-නැඹුරු ක්‍රියා සක්‍රිය කරයි."
+  "communityFeatureDescription": "ප්‍රජාවට අදාළ විධාන සෙවුම් සන්දර්භය සහ සම්බන්ධතා-නැඹුරු ක්‍රියා සක්‍රිය කරයි.",
+  "changed": "වෙනස් විය",
+  "featureOff": "{label} අක්‍රියයි",
+  "featureOn": "{label} සක්‍රියයි",
+  "featuresOnCount": "{total} න් {on} ක් සක්‍රියයි"
 }

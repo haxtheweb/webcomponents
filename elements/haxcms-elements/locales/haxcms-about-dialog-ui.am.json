@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "የድረ-ገጹን API ውል በ{openapi} ያስሱ።",
   "learnMoreInTheHaxEcosystem": "በHAX ሥርዓተ-ምህዳር ውስጥ የበለጠ ይወቁ:",
   "dataFormatsGuide": "የውሂብ ቅርጸቶች መመሪያ",
-  "haxAiOverview": "የHAX AI አጠቃላይ እይታ"
+  "haxAiOverview": "የHAX AI አጠቃላይ እይታ",
+  "shortcutContextLabel": "የአቋራጭ አውድ"
 }

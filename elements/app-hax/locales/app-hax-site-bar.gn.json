@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Ndaikatúi oñemboguejy tenda kangue.",
   "saveTemplateNotConfigured": "Techapyrã ñongatu rape noñembohekói gueteri.",
   "savedToTemplates": "{siteName} oñeñongatu techapyrãme!",
-  "unableToSaveTemplate": "Ndaikatúi oñeñongatu tenda techapyrã ramo."
+  "unableToSaveTemplate": "Ndaikatúi oñeñongatu tenda techapyrã ramo.",
+  "siteStatus": "Tenda rekotee",
+  "pageCheckFix": "{count} oñemyatyrõ va'erã",
+  "pageCheckReview": "{count} oñehesa'ỹijo va'erã",
+  "pageCheckClear": "Kuatiarogue jehechajey oĩ porã",
+  "unpublishedChanges": "{count} noñemoherakuãiva",
+  "published": "Oñemoherakuãma",
+  "pageCheckNotRun": "Kuatiarogue jehechajey ndojejapóiri",
+  "runPageCheck": "Ejapo kuatiarogue jehechajey",
+  "archived": "Ñongatupyre",
+  "restore": "Mbojevy",
+  "siteRestored": "{siteName} ojembojevýma",
+  "siteRestoreFailed": "Ndaikatúi ojembojevy {siteName}",
+  "siteDownloadFailed": "Ndaikatúi ojemboguejy {siteName}"
 }

@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Сайтын араг бүтцийг татаж чадсангүй.",
   "saveTemplateNotConfigured": "Бэлдэц хадгалах endpoint тохируулаагүй байна.",
   "savedToTemplates": "{siteName} бэлдэцүүдэд хадгалагдлаа!",
-  "unableToSaveTemplate": "Сайтыг бэлдэц болгон хадгалж чадсангүй."
+  "unableToSaveTemplate": "Сайтыг бэлдэц болгон хадгалж чадсангүй.",
+  "siteStatus": "Сайтын төлөв",
+  "pageCheckFix": "Засах {count}",
+  "pageCheckReview": "Хянах {count}",
+  "pageCheckClear": "Хуудасны шалгалт асуудалгүй",
+  "unpublishedChanges": "Нийтлээгүй {count}",
+  "published": "Нийтэлсэн",
+  "pageCheckNotRun": "Хуудасны шалгалт хийгээгүй",
+  "runPageCheck": "Хуудасны шалгалт хийх",
+  "archived": "Архивласан",
+  "restore": "Сэргээх",
+  "siteRestored": "{siteName} сэргээгдлээ",
+  "siteRestoreFailed": "{siteName}-г сэргээж чадсангүй",
+  "siteDownloadFailed": "{siteName}-г татаж чадсангүй"
 }

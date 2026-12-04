@@ -9,5 +9,6 @@
   "novice": "Анхан шат",
   "expert": "Мэргэжилтэн",
   "toolbarPreviewAlt": "{audience} засварлах хэрэгслийн мөрийн урьдчилсан харагдац",
-  "savingEditorSettingsFailed": "Засварлагчийн тохиргоог хадгалж чадсангүй: {error}"
+  "savingEditorSettingsFailed": "Засварлагчийн тохиргоог хадгалж чадсангүй: {error}",
+  "changed": "өөрчлөгдсөн"
 }

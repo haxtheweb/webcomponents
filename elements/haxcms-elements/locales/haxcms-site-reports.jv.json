@@ -1,0 +1,20 @@
+{
+  "scope": "Cakupan",
+  "wholeSite": "Situs sakabèhé",
+  "thisPageAndBelow": "Kaca iki lan ngisoré",
+  "rescan": "Pindai manèh",
+  "exportCsv": "Ekspor CSV",
+  "density": "Kapadhetan baris",
+  "densityCompact": "Ringkes",
+  "densityDefault": "Nyaman",
+  "densityRoomy": "Longgar",
+  "scanning": "Mindai {done} saka {total}…",
+  "loadingRules": "Ngamot aturan…",
+  "scanned": "{pages} kaca wis dipindai ing browser panjenengan {when} · asilé ora disimpen",
+  "scannedOne": "1 kaca wis dipindai ing browser panjenengan {when} · asilé ora disimpen",
+  "justNow": "mau waé",
+  "minutesAgo": "{n} menit kepungkur",
+  "scanFailed": "Pemindaian ora rampung.",
+  "tryAgain": "Jajal manèh",
+  "noScreen": "Layar iki durung kasedhiya."
+}

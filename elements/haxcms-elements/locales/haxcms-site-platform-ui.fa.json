@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "امکان حذف صفحات از اقدامات صفحه، اقدامات طرح کلی و روندهای مدیریتی مرتبط را فراهم می‌کند.",
   "outlineDesignerFeatureLabel": "طراح طرح کلی",
   "outlineDesignerFeatureDescription": "ابزارهای ساختار سایت، از جمله اقدامات طرح کلی و عملیات مدیریت ساختار را فعال می‌کند.",
-  "styleGuideFeatureLabel": "راهنمای سبک",
-  "styleGuideFeatureDescription": "دسترسی به راهنمای سبک را در ابزارهای مدیریت و میان‌برهای جستجوی فرمان نشان می‌دهد.",
   "insightsFeatureLabel": "گزارش‌ها",
   "insightsFeatureDescription": "گزارش‌ها را در مدیریت و جستجوی فرمان فعال می‌کند تا نماهای تحلیل و بینش در دسترس باشند.",
   "siteManifestFeatureLabel": "تنظیمات سایت",
   "siteManifestFeatureDescription": "بخش‌های تنظیمات سایت برای جزئیات، بلوک‌ها و پیکربندی ویرایشگر را کنترل می‌کند.",
   "themeManifestFeatureLabel": "تنظیمات پوسته",
   "themeManifestFeatureDescription": "بخش تنظیمات ظاهر/پوسته را در مدیریت سایت فعال می‌کند.",
+  "paletteFeatureLabel": "تغییر پالت",
+  "paletteFeatureDescription": "به مالکان سایت اجازه می‌دهد پالت رنگ را تغییر دهند. برای حفظ پالتی که کیت تعیین می‌کند خاموشش کنید.",
   "authorManifestFeatureLabel": "تنظیمات نویسنده",
   "authorManifestFeatureDescription": "تنظیمات نمایه نویسنده و فراداده نویسنده را در مدیریت سایت فعال می‌کند.",
   "seoManifestFeatureLabel": "تنظیمات SEO",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "جستجوی رسانه آنلاین",
   "onlineMediaFeatureDescription": "یکپارچه‌سازی‌های رسانه آنلاین و منابع جستجوی رسانه راه دور را فعال می‌کند.",
   "communityFeatureLabel": "ارتباط با جامعه",
-  "communityFeatureDescription": "زمینه جستجوی فرمان مرتبط با جامعه و اقدامات ارتباطی را فعال می‌کند."
+  "communityFeatureDescription": "زمینه جستجوی فرمان مرتبط با جامعه و اقدامات ارتباطی را فعال می‌کند.",
+  "changed": "تغییر کرده",
+  "featureOff": "{label} خاموش",
+  "featureOn": "{label} روشن",
+  "featuresOnCount": "{on} از {total} روشن"
 }

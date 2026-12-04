@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "SEO அமைப்புகளை ஏற்ற முடியவில்லை.",
   "noSeoSettings": "SEO அமைப்புகள் எதுவும் கிடைக்கவில்லை.",
   "normalizeSlugs": "Slug களை இயல்பாக்கு",
-  "save": "சேமி"
+  "save": "சேமி",
+  "changed": "மாற்றப்பட்டது",
+  "hasChanges": "மாற்றங்கள் உள்ளன",
+  "off": "அணை",
+  "on": "இயக்கு",
+  "seo": "SEO"
 }

@@ -1,0 +1,12 @@
+{
+  "starting": "Mikrofoni käivitamine",
+  "record": "Salvesta",
+  "stop": "Peata",
+  "recordAgain": "Salvesta uuesti",
+  "preview": "Kuula",
+  "pausePreview": "Peata",
+  "save": "Salvesta",
+  "recordingTime": "Salvestusaeg",
+  "recordingStarted": "Salvestamine algas",
+  "recordingStopped": "Salvestamine peatati"
+}

@@ -7,5 +7,8 @@
   "toggleDarkMode": "Караңгы режимди которуу",
   "pageNavigation": "Барак навигациясы",
   "menu": "Меню",
-  "close": "Жабуу"
+  "close": "Жабуу",
+  "footerNavigation": "Төмөнкү навигация",
+  "primaryNavigation": "Негизги навигация",
+  "returnToTop": "Башына кайтуу"
 }

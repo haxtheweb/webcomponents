@@ -1,0 +1,20 @@
+{
+  "scope": "Obuhvat",
+  "wholeSite": "Cijeli sajt",
+  "thisPageAndBelow": "Ova stranica i one ispod nje",
+  "rescan": "Ponovo skeniraj",
+  "exportCsv": "Izvezi CSV",
+  "density": "Gustina redova",
+  "densityCompact": "Zbijeno",
+  "densityDefault": "Udobno",
+  "densityRoomy": "Prostrano",
+  "scanning": "Skeniranje {done} od {total}…",
+  "loadingRules": "Učitavanje pravila…",
+  "scanned": "Skenirano stranica u vašem pregledniku: {pages}, {when} · rezultati se ne spremaju",
+  "scannedOne": "Skenirana 1 stranica u vašem pregledniku {when} · rezultati se ne spremaju",
+  "justNow": "upravo sada",
+  "minutesAgo": "prije {n} min",
+  "scanFailed": "Skeniranje nije završeno.",
+  "tryAgain": "Pokušaj ponovo",
+  "noScreen": "Ovaj ekran još nije dostupan."
+}

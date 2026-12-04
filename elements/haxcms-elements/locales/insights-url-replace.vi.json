@@ -1,0 +1,17 @@
+{
+  "heading": "Thay thế URL",
+  "hint": "Đổi phần đầu của các liên kết và nguồn phương tiện khớp",
+  "find": "URL bắt đầu bằng",
+  "findHelp": "Ví dụ https://media.example.edu/",
+  "replace": "Thay bằng",
+  "replaceHelp": "Để trống để URL bắt đầu bằng phần còn lại",
+  "preview": "Tìm URL",
+  "matches": "{n} URL trên {pages} trang bắt đầu bằng {find}.",
+  "matchesOne": "1 URL trên 1 trang bắt đầu bằng {find}.",
+  "matchesOnePage": "{n} URL trên 1 trang bắt đầu bằng {find}.",
+  "none": "Không có URL nào mà trang web có thể thay đổi bắt đầu bằng {find}.",
+  "value": "URL cũ và mới",
+  "save": "Thay thế URL",
+  "caption": "URL cần thay thế",
+  "checkFirst": "URL mới không được kiểm tra trước khi lưu; hãy chạy kiểm tra liên kết bên ngoài sau khi lưu để xác nhận chúng có phản hồi."
+}

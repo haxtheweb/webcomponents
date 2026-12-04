@@ -42,5 +42,6 @@
   "loadFailed": "Yuklab boʻlmadi",
   "reviewed": "Tanishuv koʻrib chiqilgan",
   "awaitingReview": "Tanishuv koʻrib chiqilishini kutmoqda",
-  "stale": "Tanishuv eskirgan boʻlishi mumkin"
+  "stale": "Tanishuv eskirgan boʻlishi mumkin",
+  "topics": "Mavzular"
 }

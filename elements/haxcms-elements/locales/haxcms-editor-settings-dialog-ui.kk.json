@@ -9,5 +9,6 @@
   "novice": "Бастаушы",
   "expert": "Сарапшы",
   "toolbarPreviewAlt": "{audience} өңдеу құралдар тақтасының алдын ала көрінісі",
-  "savingEditorSettingsFailed": "Өңдегіш параметрлерін сақтау сәтсіз аяқталды: {error}"
+  "savingEditorSettingsFailed": "Өңдегіш параметрлерін сақтау сәтсіз аяқталды: {error}",
+  "changed": "өзгертілді"
 }

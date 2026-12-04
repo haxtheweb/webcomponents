@@ -148,15 +148,5 @@
   "hair6": "निळसर हिरवा",
   "hair7": "नीळ",
   "hair8": "तपकिरी",
-  "hair9": "सोनेरी",
-  "look": "रूप",
-  "style": "शैली",
-  "gear": "साहित्य",
-  "extras": "अतिरिक्त",
-  "body": "शरीर",
-  "faceItem": "चष्मा",
-  "accessory": "गळ्यातील वस्तू",
-  "previous": "मागील {name}",
-  "next": "पुढील {name}",
-  "variant": "{total} पैकी {current}"
+  "hair9": "सोनेरी"
 }

@@ -7,5 +7,8 @@
   "toggleDarkMode": "Přepnout tmavý režim",
   "pageNavigation": "Navigace stránky",
   "menu": "Menu",
-  "close": "Zavřít"
+  "close": "Zavřít",
+  "footerNavigation": "Navigace v zápatí",
+  "primaryNavigation": "Hlavní navigace",
+  "returnToTop": "Zpět nahoru"
 }

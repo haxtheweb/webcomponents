@@ -22,6 +22,7 @@
   "didWhat": "Commit: {commits}. Pirsgirêkên vekirî: {opened}. Pirsgirêkên girtî: {closed}.",
   "peopleCount": "{n} kes · {active} çalak di {date} de",
   "profile": "{name} li ser GitHub",
+  "story": "Çîrok û girêdanên {name}",
   "agentsText": "Commitên ku ajanên AI nivîsandine, di depoyên HAX de bi kesên ku wan dixebitînin re dixebitin, ji {date} vir ve. Ew li vir bi hev re tên hejmartin, ne wekî mirov.",
   "noPeople": "Di vê çavkaniyê de daneyên beşdaran tune.",
   "play": "Lê bide",

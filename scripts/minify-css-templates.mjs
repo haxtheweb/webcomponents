@@ -1,15 +1,15 @@
 /**
  * Minify the CSS inside Lit css`` templates of built JS files, in place.
  *
- * Terser leaves template literal text alone, so every comment and indent in
+ * The esbuild minifier leaves template literal text alone, so every comment and indent in
  * css`` ships. This step removes CSS comments and collapses whitespace, and
  * nothing else (see scripts/lib/minify-css-template.mjs). A template is only
  * rewritten when it passes the strict syntax check and lightningcss agrees the
  * result is equivalent; anything else is left byte for byte as it was.
  * html`` templates are never touched.
  *
- * Meant for build output (the ubiquity build runs it on build/es6 before
- * terser). Do not run it on source in elements/.
+ * Meant for build output (the ubiquity build runs it on build/es6 before the
+ * esbuild minify step). Do not run it on source in elements/.
  *
  *   node scripts/minify-css-templates.mjs build/es6/node_modules/@haxtheweb
  *   node scripts/minify-css-templates.mjs <dir> --dry-run   report only

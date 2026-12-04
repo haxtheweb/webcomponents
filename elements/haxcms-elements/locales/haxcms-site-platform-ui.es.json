@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Permite eliminar páginas desde las acciones de página, las acciones del esquema y los flujos de administración relacionados.",
   "outlineDesignerFeatureLabel": "Diseñador del esquema",
   "outlineDesignerFeatureDescription": "Habilita las herramientas de estructura del sitio, incluidas las acciones del esquema y las operaciones de administración de Estructura.",
-  "styleGuideFeatureLabel": "Guía de estilo",
-  "styleGuideFeatureDescription": "Muestra el acceso a la Guía de estilo en las herramientas de administración y en los atajos de búsqueda de comandos.",
   "insightsFeatureLabel": "Informes",
   "insightsFeatureDescription": "Habilita los Informes en la administración y en la búsqueda de comandos para que estén disponibles las vistas de análisis y estadísticas.",
   "siteManifestFeatureLabel": "Configuración del sitio",
   "siteManifestFeatureDescription": "Controla las secciones de Configuración del sitio para Detalles, Bloques y configuración del Editor.",
   "themeManifestFeatureLabel": "Configuración del tema",
   "themeManifestFeatureDescription": "Habilita la sección de configuración de Apariencia/Tema en la administración del sitio.",
+  "paletteFeatureLabel": "Cambiar paleta",
+  "paletteFeatureDescription": "Permite a los propietarios del sitio cambiar la paleta de colores. Desactívalo para mantener la paleta que define el kit.",
   "authorManifestFeatureLabel": "Configuración de autoría",
   "authorManifestFeatureDescription": "Habilita la configuración del perfil del autor y de los metadatos de autoría en la administración del sitio.",
   "seoManifestFeatureLabel": "Configuración SEO",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Búsqueda de multimedia en línea",
   "onlineMediaFeatureDescription": "Habilita las integraciones de multimedia en línea y las fuentes remotas de búsqueda de multimedia.",
   "communityFeatureLabel": "Difusión comunitaria",
-  "communityFeatureDescription": "Habilita el contexto de búsqueda de comandos relacionado con la comunidad y las acciones orientadas a la difusión."
+  "communityFeatureDescription": "Habilita el contexto de búsqueda de comandos relacionado con la comunidad y las acciones orientadas a la difusión.",
+  "changed": "modificado",
+  "featureOff": "{label} desactivado",
+  "featureOn": "{label} activado",
+  "featuresOnCount": "{on} de {total} activados"
 }

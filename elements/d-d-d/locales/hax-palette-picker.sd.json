@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "هن وقت سرگرم ۽ چونڊيل پيليٽ",
   "currentlyActivePalette": "هن وقت سرگرم پيليٽ",
   "selectedPaletteToApply": "لاڳو ڪرڻ لاءِ چونڊيل پيليٽ",
-  "paletteNumber": "پيليٽ {number}"
+  "paletteNumber": "پيليٽ {number}",
+  "activePaletteLabel": "سرگرم پيليٽ",
+  "colorNumber": "رنگ {number}"
 }

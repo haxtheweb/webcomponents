@@ -42,5 +42,6 @@
   "loadFailed": "Kon niet laden",
   "reviewed": "Rondleiding beoordeeld",
   "awaitingReview": "Rondleiding wacht op beoordeling",
-  "stale": "Rondleiding is mogelijk verouderd"
+  "stale": "Rondleiding is mogelijk verouderd",
+  "topics": "Onderwerpen"
 }

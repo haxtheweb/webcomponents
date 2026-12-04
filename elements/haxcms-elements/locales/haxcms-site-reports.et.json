@@ -1,0 +1,20 @@
+{
+  "scope": "Ulatus",
+  "wholeSite": "Kogu sait",
+  "thisPageAndBelow": "See leht ja alamlehed",
+  "rescan": "Skanni uuesti",
+  "exportCsv": "Ekspordi CSV",
+  "density": "Ridade tihedus",
+  "densityCompact": "Kompaktne",
+  "densityDefault": "Mugav",
+  "densityRoomy": "Avar",
+  "scanning": "Skannimine: {done} / {total}…",
+  "loadingRules": "Reeglite laadimine…",
+  "scanned": "Sinu brauseris skanniti {pages} lehte {when} · tulemusi ei salvestata",
+  "scannedOne": "Sinu brauseris skanniti 1 leht {when} · tulemusi ei salvestata",
+  "justNow": "just praegu",
+  "minutesAgo": "{n} min tagasi",
+  "scanFailed": "Skannimine ei lõppenud.",
+  "tryAgain": "Proovi uuesti",
+  "noScreen": "See kuva pole veel saadaval."
+}

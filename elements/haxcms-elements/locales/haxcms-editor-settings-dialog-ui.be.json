@@ -9,5 +9,6 @@
   "novice": "Пачатковец",
   "expert": "Эксперт",
   "toolbarPreviewAlt": "Папярэдні прагляд панэлі рэдагавання для: {audience}",
-  "savingEditorSettingsFailed": "Не ўдалося захаваць налады рэдактара: {error}"
+  "savingEditorSettingsFailed": "Не ўдалося захаваць налады рэдактара: {error}",
+  "changed": "зменена"
 }

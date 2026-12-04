@@ -564,7 +564,7 @@
   },
   "elements/haxcms-elements/lib/core/haxcms-site-store.js": {
     "eqeqeq": {
-      "count": 13
+      "count": 12
     },
     "haxtheweb-leaks/autorun-in-constructor": {
       "count": 5
@@ -646,9 +646,6 @@
   "elements/haxcms-elements/lib/ui-components/active-item/site-active-tags.js": {
     "eqeqeq": {
       "count": 1
-    },
-    "haxtheweb-leaks/autorun-in-constructor": {
-      "count": 2
     }
   },
   "elements/haxcms-elements/lib/ui-components/active-item/site-active-title.js": {

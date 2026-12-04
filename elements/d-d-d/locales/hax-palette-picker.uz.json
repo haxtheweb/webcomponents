@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "Hozir faol va tanlangan palitra",
   "currentlyActivePalette": "Hozir faol palitra",
   "selectedPaletteToApply": "Qoʻllash uchun tanlangan palitra",
-  "paletteNumber": "Palitra {number}"
+  "paletteNumber": "Palitra {number}",
+  "activePaletteLabel": "Faol palitra",
+  "colorNumber": "{number}-rang"
 }

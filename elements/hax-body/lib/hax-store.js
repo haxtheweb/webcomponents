@@ -59,6 +59,7 @@ import "@haxtheweb/editable-table/editable-table.js";
 import "@haxtheweb/iframe-loader/iframe-loader.js";
 import "@haxtheweb/hax-iconset/lib/hax-iconset-manifest.js";
 import { UserScaffoldInstance } from "@haxtheweb/user-scaffold/user-scaffold.js";
+import { readPreference } from "@haxtheweb/utils/lib/user-preferences.js";
 import "./hax-app.js";
 
 /**
@@ -2165,12 +2166,16 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
       if (propName == "appStore" && this[propName]) {
         this._appStoreChanged(this[propName], oldValue);
       }
-      // composite observation
+      // composite observation; like the edit mode and forceAppStoreLoad
+      // triggers, only until the app store has loaded. A second response
+      // landing after that (two fetches on a cold load) would register
+      // every app and stax again
       if (
         ["ready", "__appStoreData", "haxAutoloader"].includes(propName) &&
         this.ready &&
         this.__appStoreData &&
-        this.haxAutoloader
+        this.haxAutoloader &&
+        !this.appStoreLoaded
       ) {
         clearTimeout(this.__readyToProcessAppStoreData);
         this.__readyToProcessAppStoreData = setTimeout(() => {
@@ -2250,6 +2255,12 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
     if (url === "") {
       return;
     }
+    // the appStore setting and edit mode turning on (via forceAppStoreLoad)
+    // can both ask before the first response lands; one request per url
+    if (this.__appStoreFetchingUrl === url) {
+      return;
+    }
+    this.__appStoreFetchingUrl = url;
     fetch(url, {
       method: this.method,
       headers: appStoreHeaders,
@@ -2259,6 +2270,11 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
       })
       .then((json) => {
         this.__appStoreData = json;
+      })
+      .finally(() => {
+        if (this.__appStoreFetchingUrl === url) {
+          this.__appStoreFetchingUrl = null;
+        }
       });
   }
   /**
@@ -2763,8 +2779,7 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
         return this.retrieveImageFromClipboardAsBlob(e, (imageBlob) => {
           // If there's an image, display it in the canvas
           if (imageBlob) {
-            // Crossbrowser support for URL
-            let URLObj = globalThis.URL || globalThis.webkitURL;
+            let URLObj = globalThis.URL;
             let img = globalThis.document.createElement("img");
             // turn blob into a url to visualize locally, this is just temporary
             const blobUrl = URLObj.createObjectURL(imageBlob);
@@ -4135,12 +4150,13 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
     this.skipExitTrap = false;
     this.appStoreLoaded = false;
     this.__appStoreLoading = null;
+    this.__appStoreFetchingUrl = null;
     this.elementList = {};
     // live verdicts under Configure fields, by property (see
     // registerFieldFeedback)
     this.__fieldFeedback = {};
-    //if hax-tray-elementAlign exists use that other wise left
-    this.elementAlign = localStorageGet("hax-tray-elementAlign");
+    // the tray side this browser remembers (trayAlign), otherwise left
+    this.elementAlign = readPreference("hax-tray.align", "");
     if (!this.elementAlign || this.elementAlign == null) {
       this.elementAlign = "left";
     }

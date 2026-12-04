@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "பக்கச் செயல்கள், வெளிவரைவுச் செயல்கள் மற்றும் தொடர்புடைய நிர்வாகச் செயல்முறைகளிலிருந்து பக்கங்களை நீக்க அனுமதிக்கிறது.",
   "outlineDesignerFeatureLabel": "வெளிவரைவு வடிவமைப்பாளர்",
   "outlineDesignerFeatureDescription": "வெளிவரைவுச் செயல்கள் மற்றும் கட்டமைப்பு நிர்வாகச் செயல்பாடுகள் உட்பட தளக் கட்டமைப்புக் கருவிகளை இயக்குகிறது.",
-  "styleGuideFeatureLabel": "பாணி வழிகாட்டி",
-  "styleGuideFeatureDescription": "நிர்வாகக் கருவிகள் மற்றும் கட்டளைத் தேடல் குறுக்குவழிகளில் பாணி வழிகாட்டி அணுகலைக் காட்டுகிறது.",
   "insightsFeatureLabel": "அறிக்கைகள்",
   "insightsFeatureDescription": "பகுப்பாய்வு மற்றும் நுண்ணறிவுக் காட்சிகள் கிடைக்கும்படி நிர்வாகம் மற்றும் கட்டளைத் தேடலில் அறிக்கைகளை இயக்குகிறது.",
   "siteManifestFeatureLabel": "தள அமைப்புகள்",
   "siteManifestFeatureDescription": "விவரங்கள், தொகுதிகள் மற்றும் திருத்தி உள்ளமைவுக்கான தள அமைப்புகள் பிரிவுகளைக் கட்டுப்படுத்துகிறது.",
   "themeManifestFeatureLabel": "தீம் அமைப்புகள்",
   "themeManifestFeatureDescription": "தள நிர்வாகத்தில் தோற்றம்/தீம் அமைப்புகள் பிரிவை இயக்குகிறது.",
+  "paletteFeatureLabel": "தட்டை மாற்று",
+  "paletteFeatureDescription": "தள உரிமையாளர்கள் வண்ணத் தட்டை மாற்ற அனுமதிக்கிறது. கிட் அமைக்கும் தட்டை வைத்திருக்க அணைக்கவும்.",
   "authorManifestFeatureLabel": "ஆசிரியர் அமைப்புகள்",
   "authorManifestFeatureDescription": "தள நிர்வாகத்தில் ஆசிரியர் சுயவிவரம் மற்றும் ஆசிரியர் மெட்டாதரவு அமைப்புகளை இயக்குகிறது.",
   "seoManifestFeatureLabel": "SEO அமைப்புகள்",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "இணைய ஊடகத் தேடல்",
   "onlineMediaFeatureDescription": "இணைய ஊடக ஒருங்கிணைப்புகளையும் தொலைநிலை ஊடகத் தேடல் மூலங்களையும் இயக்குகிறது.",
   "communityFeatureLabel": "சமூகத் தொடர்பு",
-  "communityFeatureDescription": "சமூகம் தொடர்பான கட்டளைத் தேடல் சூழலையும் தொடர்பு சார்ந்த செயல்களையும் இயக்குகிறது."
+  "communityFeatureDescription": "சமூகம் தொடர்பான கட்டளைத் தேடல் சூழலையும் தொடர்பு சார்ந்த செயல்களையும் இயக்குகிறது.",
+  "changed": "மாற்றப்பட்டது",
+  "featureOff": "{label} அணைக்கப்பட்டது",
+  "featureOn": "{label} இயக்கத்தில்",
+  "featuresOnCount": "{total} இல் {on} இயக்கத்தில்"
 }

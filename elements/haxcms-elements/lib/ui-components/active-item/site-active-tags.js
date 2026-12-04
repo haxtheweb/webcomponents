@@ -7,6 +7,7 @@ import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import { autorun, toJS } from "mobx";
 import { applyFromStore } from "../../core/utils/storeApply.js";
+import "../../core/micros/haxcms-in-place.js";
 // simple-tags is only loaded once a page actually has tags (see updated)
 let simpleTagsImport = null;
 function loadSimpleTags() {
@@ -74,8 +75,12 @@ class SiteActiveTags extends I18NMixin(LitElement) {
    * LitElement
    */
   render() {
-    return html`
-      <div
+    // the active page's tags change in place (page:tags), the list and an
+    // "Add page tags" prompt alike, for a logged-in person outside edit mode
+    return html`<haxcms-in-place
+      address="${this._activeId ? `page:tags:${this._activeId}` : ""}"
+      .value="${this.tagList.join(",")}"
+      ><div
         class="tag-wrap"
         ?inert="${this.editMode}"
         aria-disabled="${this.editMode ? `true` : `false`}"
@@ -93,8 +98,8 @@ class SiteActiveTags extends I18NMixin(LitElement) {
               ></simple-tag>
             </a>`,
         )}
-      </div>
-    `;
+      </div></haxcms-in-place
+    >`;
   }
 
   testEditMode(e) {
@@ -112,6 +117,7 @@ class SiteActiveTags extends I18NMixin(LitElement) {
       tags: {
         type: String,
       },
+      _activeId: { type: String, attribute: false },
       autoAccentColor: {
         type: Boolean,
         attribute: "auto-accent-color",
@@ -140,22 +146,7 @@ class SiteActiveTags extends I18NMixin(LitElement) {
       context: this,
       basePath: import.meta.url,
     });
-    this.__disposer.push(
-      autorun((_reaction) => {
-        const _mobx_val_0 = toJS(store.activeTags);
-        applyFromStore(_reaction, () => {
-          this.tags = _mobx_val_0;
-        });
-      }),
-    );
-    this.__disposer.push(
-      autorun((_reaction) => {
-        const _mobx_val_0 = toJS(store.editMode);
-        applyFromStore(_reaction, () => {
-          this.editMode = _mobx_val_0;
-        });
-      }),
-    );
+    this._activeId = "";
   }
   /**
    * LitElement life cycle - property changed
@@ -227,6 +218,40 @@ class SiteActiveTags extends I18NMixin(LitElement) {
   /**
    * HTMLElement
    */
+  /**
+   * HTMLElement; the store is followed only while connected
+   */
+  connectedCallback() {
+    super.connectedCallback();
+    this.__disposer = [];
+    this.__disposer.push(
+      autorun((_reaction) => {
+        const _mobx_val_0 = toJS(store.activeTags);
+        applyFromStore(_reaction, () => {
+          this.tags = _mobx_val_0;
+        });
+      }),
+    );
+    this.__disposer.push(
+      autorun((_reaction) => {
+        const _mobx_val_0 = toJS(store.activeId);
+        applyFromStore(_reaction, () => {
+          this._activeId = _mobx_val_0 || "";
+        });
+      }),
+    );
+    this.__disposer.push(
+      autorun((_reaction) => {
+        const _mobx_val_0 = toJS(store.editMode);
+        applyFromStore(_reaction, () => {
+          this.editMode = _mobx_val_0;
+        });
+      }),
+    );
+  }
+  /**
+   * HTMLElement
+   */
   disconnectedCallback() {
     // clean up state
     for (let i in this.__disposer) {
@@ -237,6 +262,7 @@ class SiteActiveTags extends I18NMixin(LitElement) {
         disposer.dispose();
       }
     }
+    this.__disposer = [];
     super.disconnectedCallback();
   }
 }

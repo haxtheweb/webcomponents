@@ -381,6 +381,27 @@
       "match": ["unable to archive site"]
     },
     {
+      "code": "SITE_RESTORED",
+      "en": "Site restored.",
+      "match": ["site restored"],
+      "kind": "info"
+    },
+    {
+      "code": "SITE_RESTORE_CONFLICT",
+      "en": "A site named {name} already exists. Rename or archive it, then restore this one, or download this one instead.",
+      "match": ["a site named \"(?<name>[^\"]+)\" already exists"]
+    },
+    {
+      "code": "SITE_RESTORE_FAILED",
+      "en": "Unable to restore the site.",
+      "match": ["unable to restore site"]
+    },
+    {
+      "code": "SITE_DOWNLOAD_FAILED",
+      "en": "Unable to download the site.",
+      "match": ["unable to download site"]
+    },
+    {
       "code": "TEMPLATE_SAVE_FAILED",
       "en": "Unable to save the site as a Kit.",
       "match": [

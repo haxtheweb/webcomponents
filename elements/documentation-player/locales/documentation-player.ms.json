@@ -42,5 +42,6 @@
   "loadFailed": "Tidak dapat dimuatkan",
   "reviewed": "Panduan telah disemak",
   "awaitingReview": "Panduan menunggu semakan",
-  "stale": "Panduan mungkin sudah lapuk"
+  "stale": "Panduan mungkin sudah lapuk",
+  "topics": "Topik"
 }

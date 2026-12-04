@@ -15,6 +15,10 @@ import { HaxUiAdminIcons } from "@haxtheweb/d-d-d/lib/HaxUiAdminIcons.js";
 import { INSIGHTS_SECTIONS } from "./insights-analyzer.js";
 import { loadInsights } from "./insights-loader.js";
 import { buildSectionCsv } from "./insights-csv.js";
+import {
+  readPreference,
+  writePreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 
 /**
  * Screens, one element each, loaded when first shown. Each takes
@@ -53,7 +57,8 @@ const OWN_SCREENS = {
   learning: () => import("./learning-activity-report.js"),
 };
 
-const DENSITY_KEY = "haxcms-site-reports-density";
+// a setting shared with the outline designer (one list density per browser)
+const DENSITY_KEY = "admin.listDensity";
 const DENSITIES = ["compact", "default", "roomy"];
 
 /**
@@ -133,13 +138,9 @@ class HAXCMSSiteReports extends HaxcmsAdminSectionMixin(I18NMixin(LitElement)) {
     this.selectedReportId = "";
     this.inShell = false;
     this.density = "default";
-    try {
-      const saved = globalThis.localStorage.getItem(DENSITY_KEY);
-      if (DENSITIES.indexOf(saved) !== -1) {
-        this.density = saved;
-      }
-    } catch {
-      // storage blocked: the default density is fine
+    const saved = readPreference(DENSITY_KEY, "default");
+    if (DENSITIES.indexOf(saved) !== -1) {
+      this.density = saved;
     }
     this._scope = "site";
     this._results = null;
@@ -320,11 +321,8 @@ class HAXCMSSiteReports extends HaxcmsAdminSectionMixin(I18NMixin(LitElement)) {
 
   _setDensity(d) {
     this.density = d;
-    try {
-      globalThis.localStorage.setItem(DENSITY_KEY, d);
-    } catch {
-      // storage blocked: density lasts until the dialog closes
-    }
+    // storage blocked: density lasts until the dialog closes
+    writePreference(DENSITY_KEY, d);
   }
 
   _exportCsv() {

@@ -7,5 +7,7 @@
   "siteSections": "ផ្នែកគេហទំព័រ",
   "pageOfTotal": "ទំព័រ {current} នៃ {total}",
   "siteGenerated": "គេហទំព័របានបង្កើត៖ {date}",
-  "licenseGraphic": "រូបភាព {license}"
+  "licenseGraphic": "រូបភាព {license}",
+  "addBanner": "បន្ថែមបដា",
+  "addBannerHint": "ចុចពីរដង ឬទម្លាក់រូបភាពនៅទីនេះ"
 }

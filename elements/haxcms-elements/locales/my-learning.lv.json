@@ -136,5 +136,15 @@
   "outlinePagesCount": "Lapas: {count}",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "Pabeigts {percent}%",
-  "outlineComplete": "Pabeigts"
+  "outlineComplete": "Pabeigts",
+  "mapNothingTracked": "Šajā lapā nekas netiek izsekots, tāpēc tā tiek rādīta kā apmeklēta, nevis pabeigta.",
+  "mapOutlineKey": "Daļa no",
+  "mapRelatedKey": "Saistītās lapas",
+  "mapRelatedTo": "Saistīts ar: {names}",
+  "mapShowRelated": "Rādīt saistītās lapas",
+  "tableRelated": "Saistītās lapas",
+  "zoom": "Tālummaiņa",
+  "zoomFit": "Ietilpināt visu karti",
+  "zoomIn": "Tuvināt",
+  "zoomOut": "Tālināt"
 }

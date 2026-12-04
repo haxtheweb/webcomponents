@@ -2,7 +2,8 @@
   "reorderThisItem": "Hoʻonohonoho hou i kēia mea",
   "up": "Luna",
   "down": "Lalo",
-  "toggleExpand": "Hoʻololi i ka hohola",
+  "showItemFields": "Hōʻike i nā kahua a pau no kēia mea",
+  "hideItemFields": "Hūnā i nā kahua no kēia mea",
   "copyThisItem": "Kope i kēia mea",
   "remove": "Wehe"
 }

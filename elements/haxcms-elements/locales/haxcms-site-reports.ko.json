@@ -1,0 +1,20 @@
+{
+  "scope": "범위",
+  "wholeSite": "전체 사이트",
+  "thisPageAndBelow": "이 페이지 및 하위 페이지",
+  "rescan": "다시 검사",
+  "exportCsv": "CSV 내보내기",
+  "density": "행 밀도",
+  "densityCompact": "좁게",
+  "densityDefault": "보통",
+  "densityRoomy": "넓게",
+  "scanning": "{total}개 중 {done}개 검사 중…",
+  "loadingRules": "규칙을 불러오는 중…",
+  "scanned": "{when} 브라우저에서 {pages}페이지 검사함 · 결과는 저장되지 않음",
+  "scannedOne": "{when} 브라우저에서 1페이지 검사함 · 결과는 저장되지 않음",
+  "justNow": "방금",
+  "minutesAgo": "{n}분 전",
+  "scanFailed": "검사가 완료되지 않았습니다.",
+  "tryAgain": "다시 시도",
+  "noScreen": "이 화면은 아직 사용할 수 없습니다."
+}

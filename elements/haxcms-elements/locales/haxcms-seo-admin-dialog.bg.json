@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "SEO настройките не могат да бъдат заредени.",
   "noSeoSettings": "Няма налични SEO настройки.",
   "normalizeSlugs": "Нормализиране на slug",
-  "save": "Запазване"
+  "save": "Запазване",
+  "changed": "променено",
+  "hasChanges": "има промени",
+  "off": "Изкл.",
+  "on": "Вкл.",
+  "seo": "SEO"
 }

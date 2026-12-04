@@ -1,4 +1,8 @@
 {
   "searchSiteContent": "საიტის შინაარსის ძიება",
-  "typeToSearch": "მოსაძებნად აკრიფეთ"
+  "typeToSearch": "მოსაძებნად აკრიფეთ",
+  "skipToContent": "კონტენტზე გადასვლა",
+  "siteMenu": "საიტის მენიუ",
+  "pageNavigation": "გვერდის ნავიგაცია",
+  "backToTop": "თავში დაბრუნება"
 }

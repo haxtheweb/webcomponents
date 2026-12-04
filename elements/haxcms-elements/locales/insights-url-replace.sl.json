@@ -1,0 +1,17 @@
+{
+  "heading": "Zamenjaj URL-je",
+  "hint": "Spremeni začetek ustreznih povezav in virov medijev",
+  "find": "URL se začne z",
+  "findHelp": "Na primer https://media.example.edu/",
+  "replace": "Zamenjaj z",
+  "replaceHelp": "Pustite prazno, da se URL-ji začnejo s preostankom",
+  "preview": "Najdi URL-je",
+  "matches": "URL-ji ({n}) na straneh ({pages}) se začnejo z {find}.",
+  "matchesOne": "1 URL na 1 strani se začne z {find}.",
+  "matchesOnePage": "URL-ji ({n}) na 1 strani se začnejo z {find}.",
+  "none": "Noben URL, ki ga spletišče lahko spremeni, se ne začne z {find}.",
+  "value": "Stari in novi URL",
+  "save": "Zamenjaj URL-je",
+  "caption": "URL-ji za zamenjavo",
+  "checkFirst": "Novi URL-ji se pred shranjevanjem ne preverijo; po shranjevanju zaženite preverjanje zunanjih povezav, da potrdite, da se odzovejo."
+}

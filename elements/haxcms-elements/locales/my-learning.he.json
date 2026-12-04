@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} דפים",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% הושלמו",
-  "outlineComplete": "הושלם"
+  "outlineComplete": "הושלם",
+  "mapNothingTracked": "שום דבר בדף הזה לא נמדד, ולכן הוא מוצג כדף שבוקר בו, לא כדף שהושלם.",
+  "mapOutlineKey": "חלק מ",
+  "mapRelatedKey": "דפים קשורים",
+  "mapRelatedTo": "קשור אל: {names}",
+  "mapShowRelated": "הצגת דפים קשורים",
+  "tableRelated": "דפים קשורים",
+  "zoom": "זום",
+  "zoomFit": "התאמת המפה כולה",
+  "zoomIn": "הגדלה",
+  "zoomOut": "הקטנה"
 }

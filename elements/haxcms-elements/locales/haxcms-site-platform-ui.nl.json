@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Maakt het mogelijk pagina's te verwijderen via pagina-acties, overzichtsacties en gerelateerde beheerprocessen.",
   "outlineDesignerFeatureLabel": "Overzichtsontwerper",
   "outlineDesignerFeatureDescription": "Schakelt tools voor sitestructuur in, waaronder overzichtsacties en beheerbewerkingen voor de structuur.",
-  "styleGuideFeatureLabel": "Stijlgids",
-  "styleGuideFeatureDescription": "Toont toegang tot de stijlgids in beheertools en snelkoppelingen in de opdrachtzoekfunctie.",
   "insightsFeatureLabel": "Rapporten",
   "insightsFeatureDescription": "Schakelt rapporten in bij beheer en de opdrachtzoekfunctie, zodat analyse- en inzichtweergaven beschikbaar zijn.",
   "siteManifestFeatureLabel": "Site-instellingen",
   "siteManifestFeatureDescription": "Beheert de secties Details, Blokken en Editorconfiguratie van de site-instellingen.",
   "themeManifestFeatureLabel": "Thema-instellingen",
   "themeManifestFeatureDescription": "Schakelt de sectie Uiterlijk/Thema in bij het sitebeheer.",
+  "paletteFeatureLabel": "Palet wijzigen",
+  "paletteFeatureDescription": "Laat site-eigenaren het kleurenpalet wijzigen. Schakel uit om het palet te behouden dat de kit instelt.",
   "authorManifestFeatureLabel": "Auteursinstellingen",
   "authorManifestFeatureDescription": "Schakelt instellingen voor auteursprofiel en auteursmetagegevens in bij het sitebeheer.",
   "seoManifestFeatureLabel": "SEO-instellingen",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Online media zoeken",
   "onlineMediaFeatureDescription": "Schakelt online media-integraties en externe zoekbronnen voor media in.",
   "communityFeatureLabel": "Communitybetrokkenheid",
-  "communityFeatureDescription": "Schakelt communitygerelateerde context in de opdrachtzoekfunctie en op betrokkenheid gerichte acties in."
+  "communityFeatureDescription": "Schakelt communitygerelateerde context in de opdrachtzoekfunctie en op betrokkenheid gerichte acties in.",
+  "changed": "gewijzigd",
+  "featureOff": "{label} uit",
+  "featureOn": "{label} aan",
+  "featuresOnCount": "{on} van {total} aan"
 }

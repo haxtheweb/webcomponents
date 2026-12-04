@@ -14,5 +14,13 @@
   "selectAllButton": "Seleccionar todo",
   "deselectAllButton": "Deseleccionar todo",
   "selectedOfAvailable": "{selected} seleccionados / {total} dispoñibles",
-  "savingBlocksFailed": "Fallou o gardado dos bloques: {error}"
+  "savingBlocksFailed": "Fallou o gardado dos bloques: {error}",
+  "blockOff": "{title} desactivado",
+  "blockOn": "{title} activado",
+  "blocksChanged": "{count} bloques",
+  "changed": "cambiado",
+  "closePreview": "Pechar a vista previa",
+  "groupActions": "Bloques de {category}",
+  "groupCount": "{selected} de {total} activados",
+  "previewOf": "Vista previa de {title}"
 }

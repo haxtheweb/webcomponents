@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "ເລືອກໄອຄອນ",
+  "searchIcons": "ຄົ້ນຫາໄອຄອນ",
+  "noIcon": "ບໍ່ມີໄອຄອນ",
+  "noIconsFoundFor": "ບໍ່ພົບໄອຄອນສຳລັບ \"{search}\"",
+  "noIconsAvailable": "ບໍ່ມີໄອຄອນໃຫ້ໃຊ້",
+  "showingIcons": "{shown} ຈາກ {total} ໄອຄອນ"
+}

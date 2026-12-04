@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Није могуће учитати SEO подешавања.",
   "noSeoSettings": "Нема доступних SEO подешавања.",
   "normalizeSlugs": "Нормализуј slug-ове",
-  "save": "Сачувај"
+  "save": "Сачувај",
+  "changed": "измењено",
+  "hasChanges": "има измене",
+  "off": "Искључено",
+  "on": "Укључено",
+  "seo": "SEO"
 }

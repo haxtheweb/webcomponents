@@ -1,0 +1,12 @@
+{
+  "starting": "Đang khởi động micrô",
+  "record": "Ghi âm",
+  "stop": "Dừng",
+  "recordAgain": "Ghi âm lại",
+  "preview": "Nghe thử",
+  "pausePreview": "Tạm dừng",
+  "save": "Lưu",
+  "recordingTime": "Thời gian ghi âm",
+  "recordingStarted": "Đã bắt đầu ghi âm",
+  "recordingStopped": "Đã dừng ghi âm"
+}

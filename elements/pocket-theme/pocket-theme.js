@@ -223,6 +223,25 @@ class PocketTheme extends HAXCMSLitElementTheme {
     const parent = this._item(item.parent);
     return parent && parent.parent ? "stop" : "page";
   }
+  /**
+   * the page whose image is shown for item: its own, else its nearest
+   * ancestor's, else the home page's (null: none)
+   */
+  _imageOwner(item) {
+    let n = item;
+    while (n) {
+      if (n.metadata && n.metadata.image) return n;
+      n = this._item(n.parent);
+    }
+    return this._home && this._home.metadata && this._home.metadata.image
+      ? this._home
+      : null;
+  }
+  /** in-place address of the image shown for item (its owner's image) */
+  _imageAddress(item) {
+    const owner = this._imageOwner(item) || item;
+    return owner && owner.id ? `page:image:${owner.id}` : "";
+  }
   _image(item) {
     let n = item;
     while (n) {
@@ -466,6 +485,13 @@ class PocketTheme extends HAXCMSLitElementTheme {
         }
 
         /* hero: an angled photo band with the title on a solid block */
+        /* logged in: the hero's in-place wrapper keeps the hero's width */
+        .hero-field[available],
+        .stop-head haxcms-in-place[available] {
+          display: block;
+          max-width: none;
+          border-radius: 0;
+        }
         .hero {
           position: relative;
           display: grid;
@@ -1224,35 +1250,44 @@ class PocketTheme extends HAXCMSLitElementTheme {
   renderHero(item, kind) {
     if (!item) return "";
     const img = this._image(item);
+    // a picked image is drawn before it is saved
+    const shown = this.inPlaceDraft(this._imageAddress(item), img);
     const parent = item.parent ? this._item(item.parent) : null;
+    // the hero is the image; the title on it changes on its own
     return html`
-      <header
-        class="hero ${kind}"
-        style="${img ? `background-image:url('${img}')` : ""}"
+      <haxcms-in-place
+        class="hero-field"
+        inset
+        address="${this._imageAddress(item)}"
+        .value="${img || ""}"
+        ><header
+          class="hero ${kind}"
+          style="${shown ? `background-image:url('${shown}')` : ""}"
+        >
+          ${
+            parent
+              ? html`<a class="btn back" href="${parent.slug}">
+                  <simple-icon-lite
+                    icon="icons:arrow-back"
+                    aria-hidden="true"
+                  ></simple-icon-lite>
+                  <span>${parent.title}</span>
+                </a>`
+              : ""
+          }
+          <div class="titles">
+            ${kind === "home" ? html`<span class="pill">${this.t.welcomeTo}</span>` : ""}
+            <h1>
+              <haxcms-in-place
+                address="${kind === "home" ? "site:title" : `page:title:${item.id}`}"
+                ><span data-in-place-text
+                  >${kind === "home" ? this.siteTitle : item.title}</span
+                ></haxcms-in-place
+              >
+            </h1>
+          </div>
+        </header></haxcms-in-place
       >
-        ${
-          parent
-            ? html`<a class="btn back" href="${parent.slug}">
-                <simple-icon-lite
-                  icon="icons:arrow-back"
-                  aria-hidden="true"
-                ></simple-icon-lite>
-                <span>${parent.title}</span>
-              </a>`
-            : ""
-        }
-        <div class="titles">
-          ${kind === "home" ? html`<span class="pill">${this.t.welcomeTo}</span>` : ""}
-          <h1>
-            <haxcms-in-place
-              address="${kind === "home" ? "site:title" : `page:title:${item.id}`}"
-              ><span data-in-place-text
-                >${kind === "home" ? this.siteTitle : item.title}</span
-              ></haxcms-in-place
-            >
-          </h1>
-        </div>
-      </header>
     `;
   }
   renderStopHead(item) {
@@ -1274,7 +1309,22 @@ class PocketTheme extends HAXCMSLitElementTheme {
         >
       </div>
       <div class="stop-head">
-        ${img ? html`<div class="art" style="background-image:url('${img}')" role="presentation"></div>` : ""}
+        ${
+          img
+            ? html`<haxcms-in-place
+                address="${this._imageAddress(item)}"
+                .value="${img}"
+                ><div
+                  class="art"
+                  style="background-image:url('${this.inPlaceDraft(
+                    this._imageAddress(item),
+                    img,
+                  )}')"
+                  role="presentation"
+                ></div
+              ></haxcms-in-place>`
+            : ""
+        }
         <h1>
           <haxcms-in-place address="page:title:${item.id}"
             ><span data-in-place-text>${item.title}</span></haxcms-in-place

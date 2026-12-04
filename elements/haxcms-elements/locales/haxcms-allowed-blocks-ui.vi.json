@@ -14,5 +14,13 @@
   "selectAllButton": "Chọn tất cả",
   "deselectAllButton": "Bỏ chọn tất cả",
   "selectedOfAvailable": "Đã chọn {selected} / {total} có sẵn",
-  "savingBlocksFailed": "Lưu khối thất bại: {error}"
+  "savingBlocksFailed": "Lưu khối thất bại: {error}",
+  "blockOff": "{title} tắt",
+  "blockOn": "{title} bật",
+  "blocksChanged": "{count} khối",
+  "changed": "đã thay đổi",
+  "closePreview": "Đóng bản xem trước",
+  "groupActions": "Khối {category}",
+  "groupCount": "{selected} trên {total} đang bật",
+  "previewOf": "Xem trước {title}"
 }

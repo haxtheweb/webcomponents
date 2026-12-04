@@ -148,15 +148,5 @@
   "hair6": "Camgöbeği",
   "hair7": "Çivit",
   "hair8": "Kahverengi",
-  "hair9": "Sarı",
-  "look": "Görünüm",
-  "style": "Stil",
-  "gear": "Ekipman",
-  "extras": "Ekstralar",
-  "body": "Vücut",
-  "faceItem": "Gözlük",
-  "accessory": "Boyun aksesuarı",
-  "previous": "Önceki {name}",
-  "next": "Sonraki {name}",
-  "variant": "{current} / {total}"
+  "hair9": "Sarı"
 }

@@ -14,5 +14,13 @@
   "selectAllButton": "Hammasini tanlash",
   "deselectAllButton": "Tanlovni bekor qilish",
   "selectedOfAvailable": "{selected} ta tanlangan / {total} ta mavjud",
-  "savingBlocksFailed": "Bloklarni saqlab boʻlmadi: {error}"
+  "savingBlocksFailed": "Bloklarni saqlab boʻlmadi: {error}",
+  "blockOff": "{title} oʻchiq",
+  "blockOn": "{title} yoqilgan",
+  "blocksChanged": "{count} ta blok",
+  "changed": "oʻzgartirildi",
+  "closePreview": "Oldindan koʻrishni yopish",
+  "groupActions": "{category} bloklari",
+  "groupCount": "{total} tadan {selected} tasi yoqilgan",
+  "previewOf": "{title} ni oldindan koʻrish"
 }

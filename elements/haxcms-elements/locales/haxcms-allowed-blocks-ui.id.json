@@ -14,5 +14,13 @@
   "selectAllButton": "Pilih Semua",
   "deselectAllButton": "Batalkan Pilihan Semua",
   "selectedOfAvailable": "{selected} dipilih / {total} tersedia",
-  "savingBlocksFailed": "Gagal menyimpan blok: {error}"
+  "savingBlocksFailed": "Gagal menyimpan blok: {error}",
+  "blockOff": "{title} nonaktif",
+  "blockOn": "{title} aktif",
+  "blocksChanged": "{count} blok",
+  "changed": "diubah",
+  "closePreview": "Tutup pratinjau",
+  "groupActions": "Blok {category}",
+  "groupCount": "{selected} dari {total} aktif",
+  "previewOf": "Pratinjau {title}"
 }

@@ -9,5 +9,6 @@
   "novice": "نواں سکھاندرو",
   "expert": "ماہر",
   "toolbarPreviewAlt": "{audience} ایڈٹنگ ٹول بار دی جھلک",
-  "savingEditorSettingsFailed": "ایڈیٹر ترتیباں سانبھݨ ناکام: {error}"
+  "savingEditorSettingsFailed": "ایڈیٹر ترتیباں سانبھݨ ناکام: {error}",
+  "changed": "بدلیا"
 }

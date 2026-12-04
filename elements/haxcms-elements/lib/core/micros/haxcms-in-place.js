@@ -15,6 +15,14 @@ import {
   IN_PLACE_FIELD_LABELS,
 } from "../utils/HAXCMSInPlaceFields.js";
 
+// simple-fields input for each field kind's input
+const FIELD_INPUT_TYPES = {
+  select: "select",
+  email: "email",
+  url: "url",
+  tags: "textfield",
+};
+
 // the drawn value's type, copied onto the field while it is edited so the
 // text keeps the look it will have once saved
 const TYPE_PROPS = [
@@ -57,6 +65,10 @@ const TYPE_PROPS = [
  *   written to: typing happens in this element's own field
  * - a required value is never saved blank
  *
+ * A text value drawn inside a picture (role="img": a title in an animated
+ * screen) wraps the picture with the `panel` attribute and passes the text
+ * as .value: the pencil opens a text field in a panel.
+ *
  * @element haxcms-in-place
  */
 export class HAXCMSInPlace extends I18NMixin(LitElement) {
@@ -73,6 +85,19 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
       // the saved alt text, for an image
       alt: { type: String },
       available: { type: Boolean, reflect: true },
+      covered: { type: Boolean, reflect: true },
+      /**
+       * draw the outline inside the value, for one that fills its width (a
+       * full-bleed banner), where an outline around it would be off screen
+       */
+      inset: { type: Boolean, reflect: true },
+      /**
+       * a text value drawn inside a picture (a title in an animated
+       * screen): it is typed into a field in a panel, as the license and
+       * email are, rather than over the picture; pass the saved text as
+       * .value
+       */
+      panel: { type: Boolean, reflect: true },
       open: { type: Boolean, reflect: true },
       // an image file is being dragged over an image value
       dropping: { type: Boolean, reflect: true },
@@ -95,6 +120,7 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
     this._altOriginal = "";
     this.available = false;
     this.open = false;
+    this.panel = false;
     this.below = false;
     this._status = "";
     this._error = false;
@@ -117,7 +143,34 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
       cancel: "Cancel",
       remove: "Remove",
       altHint: "Describe the banner, or leave empty if it is decorative",
+      tagsHint: "Separate tags with commas",
     };
+    this._fieldOptions = {};
+    // a value drawn over another (a title over its page's image): over the
+    // inner value, or with focus in it, the inner one is the one offered
+    this.covered = false;
+    const cover = (e) => {
+      const path = e.composedPath ? e.composedPath() : [];
+      this.covered = path.some(
+        (n) =>
+          n !== this &&
+          n.tagName === "HAXCMS-IN-PLACE" &&
+          n.available &&
+          this.contains(n),
+      );
+    };
+    this.addEventListener("pointerover", cover);
+    this.addEventListener("focusin", cover);
+    this.addEventListener("pointerleave", () => {
+      if (!this.matches(":focus-within")) {
+        this.covered = false;
+      }
+    });
+    this.addEventListener("focusout", (e) => {
+      if (!e.relatedTarget || !this.contains(e.relatedTarget)) {
+        this.covered = false;
+      }
+    });
     this.registerLocalization({
       context: this,
       localesPath:
@@ -136,7 +189,13 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
   }
 
   _onDblClick(e) {
-    if (!this.available || this.open || this._kind === "text") {
+    // an image or icon; a text or field value may be text a person selects
+    // or a link they follow
+    if (
+      !this.available ||
+      this.open ||
+      (this._kind !== "image" && this._kind !== "icon")
+    ) {
       return;
     }
     this._start(e);
@@ -245,9 +304,17 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
 
   _checkEmpty() {
     const drawn = this._drawn;
+    const noText = !drawn || drawn.textContent.replace(/\s+/g, "") === "";
+    const kind = this._kind;
+    // a field (tags, email...) with nothing saved and nothing drawn keeps a
+    // spot too, so its first value can be added where it goes
+    const noValue =
+      this.value === undefined ||
+      this.value === null ||
+      this.value === "" ||
+      (Array.isArray(this.value) && this.value.length === 0);
     this.empty =
-      this._kind === "text" &&
-      (!drawn || drawn.textContent.replace(/\s+/g, "") === "");
+      kind === "text" ? noText : kind === "field" && noText && noValue;
   }
 
   disconnectedCallback() {
@@ -263,6 +330,8 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
   willUpdate(changed) {
     if (changed.has("address")) {
       this._updateAvailable();
+      this._checkEmpty();
+    } else if (changed.has("value")) {
       this._checkEmpty();
     }
   }
@@ -349,6 +418,27 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
     return inPlaceField(this.address);
   }
 
+  /**
+   * a field kind's input, and its choices when it has a list (the license
+   * list comes from license-element, the list every backend checks against)
+   */
+  _loadFieldOptions() {
+    const field = this._field;
+    const loads = [
+      import("@haxtheweb/simple-fields/lib/simple-fields-field.js"),
+    ];
+    if (field && field.options === "licenses") {
+      loads.push(
+        import("@haxtheweb/license-element/license-element.js").then((m) => {
+          this._fieldOptions = new m.licenseList("select");
+        }),
+      );
+    } else {
+      this._fieldOptions = {};
+    }
+    return Promise.all(loads);
+  }
+
   _updateAvailable() {
     const field = this._field;
     let ok =
@@ -394,6 +484,9 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
 
   get _kind() {
     const field = this._field;
+    if (field && field.kind === "text" && this.panel) {
+      return "field";
+    }
     return field ? field.kind : "text";
   }
 
@@ -418,8 +511,12 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
       // a touch screen has no Escape key to name
       this._status = this._touch ? "" : this.t.editingHint;
     } else {
-      // icon and image: the drawn value stays; the pick happens in the panel
-      this._original = this.value || "";
+      // icon, image and field: the drawn value stays; the change happens in
+      // the panel
+      // a list (page tags) is edited as its comma separated text
+      this._original = Array.isArray(this.value)
+        ? this.value.join(",")
+        : this.value || "";
       this._altOriginal = this.alt || "";
       this._altDraft = this._altOriginal;
       this._status = "";
@@ -436,7 +533,9 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
               import("@haxtheweb/hax-body/lib/hax-upload-field.js"),
               import("@haxtheweb/simple-fields/lib/simple-fields-field.js"),
             ])
-          : Promise.resolve();
+          : kind === "field"
+            ? this._loadFieldOptions()
+            : Promise.resolve();
     if (store && typeof store.playSound === "function") {
       store.playSound("click");
     }
@@ -519,6 +618,17 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
     ) {
       e.preventDefault();
       this._save();
+    } else if (
+      e.key === "Enter" &&
+      !e.isComposing &&
+      this._kind === "field" &&
+      e.composedPath()[0] &&
+      e.composedPath()[0].tagName === "INPUT"
+    ) {
+      // a typed field (email, address, tags) saves on Enter; a select
+      // keeps Enter for choosing
+      e.preventDefault();
+      this._save();
     }
   }
 
@@ -569,7 +679,7 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
       this._close();
       return;
     }
-    const kind = field.kind;
+    const kind = this._kind;
     let value;
     if (kind === "text") {
       const input = this._input;
@@ -585,7 +695,15 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
         return;
       }
     } else {
-      value = remove === true ? "" : this._draft || "";
+      value = remove === true ? "" : (this._draft || "").trim();
+      // a required choice (the license) is never sent empty
+      if (field.required && value === "") {
+        this._error = true;
+        this._status = this.t.required.replace("{field}", () =>
+          this._label.toLowerCase(),
+        );
+        return;
+      }
     }
     const changed = value !== this._original;
     const altChanged =
@@ -677,6 +795,34 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
           @value-changed="${this._draftChanged}"
         ></simple-icon-select>
         <span class="row">${status}${this._renderActions(false)}</span>
+      </span>`;
+    }
+    if (kind === "field") {
+      const input = this._field ? this._field.input : "";
+      return html`<span
+        class="panel wide"
+        part="panel"
+        popover="manual"
+        role="group"
+        aria-label="${label}"
+        @keydown="${this._keydown}"
+      >
+        <simple-fields-field
+          data-first
+          class="hax-ui-simple-field"
+          type="${FIELD_INPUT_TYPES[input] || "textfield"}"
+          label="${label}"
+          description="${input === "tags" ? this.t.tagsHint : ""}"
+          .options="${this._fieldOptions || {}}"
+          ?required="${this._field && this._field.required}"
+          .value="${this._draft || ""}"
+          @value-changed="${this._draftChanged}"
+        ></simple-fields-field>
+        <span class="row"
+          >${status}${this._renderActions(
+            !!this._original && !(this._field && this._field.required),
+          )}</span
+        >
       </span>`;
     }
     if (kind === "image") {
@@ -805,8 +951,8 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
         }
         /* pointing at the value, or tabbing to its control: an outline
            says which value the control changes */
-        :host([available]:hover:not([open])),
-        :host([available]:focus-within:not([open])) {
+        :host([available]:hover:not([open]):not([covered])),
+        :host([available]:focus-within:not([open]):not([covered])) {
           outline: 2px dashed var(--hax-ui-primary, currentColor);
           outline-offset: 4px;
         }
@@ -854,6 +1000,16 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
         .chip:focus {
           opacity: 1;
           pointer-events: auto;
+        }
+        :host([inset][available]:hover:not([open]):not([covered])),
+        :host([inset][available]:focus-within:not([open]):not([covered])) {
+          outline-offset: -6px;
+        }
+        /* over a value drawn on top of this one (a title over its image),
+           that value's pencil is the one offered */
+        :host([covered]:hover) .chip:not(:focus) {
+          opacity: 0;
+          pointer-events: none;
         }
         .chip:focus-visible {
           outline: var(--hax-ui-focus-width, 2px) solid var(--hax-ui-focus);
@@ -940,6 +1096,12 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
         }
         .edit[aria-busy="true"] {
           opacity: 0.7;
+        }
+        /* a focused field's label keeps the panel's text color, which is
+           already checked against the panel surface; the admin field style
+           would give it the accent, drawn for the panel's dark scheme */
+        .panel simple-fields-field.hax-ui-simple-field {
+          --simple-fields-accent-color: var(--hax-ui-text);
         }
         .panel {
           padding: 2px;

@@ -136,5 +136,15 @@
   "outlinePagesCount": "စာမျက်နှာ {count} ခု",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% ပြီးစီးပြီ",
-  "outlineComplete": "ပြီးစီးပြီ"
+  "outlineComplete": "ပြီးစီးပြီ",
+  "mapNothingTracked": "ဤစာမျက်နှာတွင် ခြေရာခံထားသည့်အရာ မရှိသဖြင့် ပြီးဆုံးသည်ဟု မဟုတ်ဘဲ ကြည့်ပြီးဟု ပြသည်။",
+  "mapOutlineKey": "အစိတ်အပိုင်း",
+  "mapRelatedKey": "ဆက်စပ်စာမျက်နှာများ",
+  "mapRelatedTo": "ဆက်စပ်သည်- {names}",
+  "mapShowRelated": "ဆက်စပ်စာမျက်နှာများ ပြပါ",
+  "tableRelated": "ဆက်စပ်စာမျက်နှာများ",
+  "zoom": "ချဲ့ချုံ့",
+  "zoomFit": "မြေပုံတစ်ခုလုံး ဆံ့အောင်ပြပါ",
+  "zoomIn": "ချဲ့ပါ",
+  "zoomOut": "ချုံ့ပါ"
 }

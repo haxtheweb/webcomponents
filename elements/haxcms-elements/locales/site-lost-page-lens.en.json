@@ -1,0 +1,17 @@
+{
+  "title": "Report a missing page",
+  "tried": "Address you tried",
+  "cameFrom": "Where you came from",
+  "cameFromNone": "Typed in, or a link from another site",
+  "pointedAt": "Link that sent you here",
+  "pointHelp": "Optional: with the lens on, tap the link or menu item you followed.",
+  "pointNone": "Nothing picked yet",
+  "clearPick": "Clear",
+  "lookingFor": "What were you looking for?",
+  "lookingHelp": "A few words help whoever fixes it.",
+  "send": "Open the report on GitHub",
+  "sendHelpSite": "Opens a new issue on this site's repository. You can review it before it is sent.",
+  "sendHelpHax": "Opens a new issue in haxtheweb/issues. You can review it before it is sent.",
+  "already": "Already reported?",
+  "picked": "Picked: {what}"
+}

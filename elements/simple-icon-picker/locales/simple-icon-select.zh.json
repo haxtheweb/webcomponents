@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "选择图标",
+  "searchIcons": "搜索图标",
+  "noIcon": "无图标",
+  "noIconsFoundFor": "未找到与“{search}”相关的图标",
+  "noIconsAvailable": "没有可用的图标",
+  "showingIcons": "{shown} / {total} 个图标"
+}

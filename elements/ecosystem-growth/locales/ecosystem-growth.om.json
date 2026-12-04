@@ -22,6 +22,7 @@
   "didWhat": "Commitoota: {commits}. Dhimmoota banaman: {opened}. Dhimmoota cufaman: {closed}.",
   "peopleCount": "Namoota {n} · {date} keessatti {active} sochii qaban",
   "profile": "{name} GitHub irratti",
+  "story": "Seenaa fi walitti hidhamiinsa {name}",
   "agentsText": "Commitoota ejentoonni AI barreessan, kuusaa HAX keessatti namoota isaan oofan waliin hojjetan, {date} irraa eegalee. Asitti walitti lakkaa'aman, akka namootaatti miti.",
   "noPeople": "Madda kana keessa daataan gumaachitootaa hin jiru.",
   "play": "Taphachiisi",

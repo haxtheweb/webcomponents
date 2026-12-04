@@ -7,7 +7,7 @@
   "lensFlagSay": "Lente de marcado. Elige la pieza que quieres reportar o sobre la que quieres pedir algo.",
   "lensesOffSay": "Lentes desactivadas. El sistema funciona como siempre; el borde indica que las gafas siguen puestas.",
   "followingSay": "Siguiendo a {name}: todo lo que hizo está resaltado. Haz clic en cualquier pieza para ver quién más la hizo.",
-  "putOnSay": "Estás viendo lo que ve el Future Traveler. Apunta a cualquier cosa para ver cómo está hecha.",
+  "putOnSay": "Estás viendo lo que ve Future Traveler. {lens}",
   "takeOffSay": "Gafas quitadas.",
   "holdingSay": "Fijado en {tag}. Pulsa Esc para soltar.",
   "seeItAlone": "Verlo solo",

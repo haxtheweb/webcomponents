@@ -1,0 +1,20 @@
+{
+  "scope": "范围",
+  "wholeSite": "整个站点",
+  "thisPageAndBelow": "此页面及其下级页面",
+  "rescan": "重新扫描",
+  "exportCsv": "导出 CSV",
+  "density": "行密度",
+  "densityCompact": "紧凑",
+  "densityDefault": "舒适",
+  "densityRoomy": "宽松",
+  "scanning": "正在扫描 {done} / {total}…",
+  "loadingRules": "正在加载规则…",
+  "scanned": "{when}在你的浏览器中扫描了 {pages} 个页面 · 结果不会保存",
+  "scannedOne": "{when}在你的浏览器中扫描了 1 个页面 · 结果不会保存",
+  "justNow": "刚刚",
+  "minutesAgo": "{n} 分钟前",
+  "scanFailed": "扫描未完成。",
+  "tryAgain": "重试",
+  "noScreen": "此屏幕暂不可用。"
+}

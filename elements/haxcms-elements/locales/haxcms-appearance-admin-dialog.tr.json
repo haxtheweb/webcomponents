@@ -43,5 +43,7 @@
   "appearanceNote": "Siteniz için temayı, paleti, markayı ve düzen bölgelerini yapılandırın.",
   "noAppearanceSettings": "Kullanılabilir görünüm ayarı yok.",
   "themePreview": "Tema Önizlemesi",
-  "save": "Kaydet"
+  "save": "Kaydet",
+  "accentNone": "Yok",
+  "changed": "değişti"
 }

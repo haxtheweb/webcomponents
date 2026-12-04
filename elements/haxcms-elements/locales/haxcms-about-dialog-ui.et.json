@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Uuri saidi API lepingut aadressil {openapi}.",
   "learnMoreInTheHaxEcosystem": "Loe lähemalt HAX-i ökosüsteemist:",
   "dataFormatsGuide": "Andmevormingute juhend",
-  "haxAiOverview": "HAX-i AI ülevaade"
+  "haxAiOverview": "HAX-i AI ülevaade",
+  "shortcutContextLabel": "Otsetee kontekst"
 }

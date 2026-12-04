@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "Papatae hohe, kua tīpakohia hoki",
   "currentlyActivePalette": "Papatae hohe o nāianei",
   "selectedPaletteToApply": "Papatae kua tīpakohia hei hāngai",
-  "paletteNumber": "Papatae {number}"
+  "paletteNumber": "Papatae {number}",
+  "activePaletteLabel": "Papatae hohe",
+  "colorNumber": "Tae {number}"
 }

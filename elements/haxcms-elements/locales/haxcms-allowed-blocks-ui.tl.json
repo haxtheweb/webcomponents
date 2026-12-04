@@ -14,5 +14,13 @@
   "selectAllButton": "Piliin Lahat",
   "deselectAllButton": "Alisin ang Pagpili sa Lahat",
   "selectedOfAvailable": "{selected} ang napili / {total} ang available",
-  "savingBlocksFailed": "Nabigo ang pag-save ng mga block: {error}"
+  "savingBlocksFailed": "Nabigo ang pag-save ng mga block: {error}",
+  "blockOff": "Naka-off ang {title}",
+  "blockOn": "Naka-on ang {title}",
+  "blocksChanged": "{count} bloke",
+  "changed": "binago",
+  "closePreview": "Isara ang preview",
+  "groupActions": "Mga bloke ng {category}",
+  "groupCount": "{selected} sa {total} ang naka-on",
+  "previewOf": "I-preview ang {title}"
 }

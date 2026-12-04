@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Erkunde den API-Vertrag der Website unter {openapi}.",
   "learnMoreInTheHaxEcosystem": "Mehr dazu im HAX-Ökosystem:",
   "dataFormatsGuide": "Leitfaden zu Datenformaten",
-  "haxAiOverview": "HAX-KI-Überblick"
+  "haxAiOverview": "HAX-KI-Überblick",
+  "shortcutContextLabel": "Kontext des Tastenkürzels"
 }

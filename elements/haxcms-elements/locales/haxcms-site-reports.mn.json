@@ -1,0 +1,20 @@
+{
+  "scope": "Хамрах хүрээ",
+  "wholeSite": "Бүх сайт",
+  "thisPageAndBelow": "Энэ хуудас болон доорх",
+  "rescan": "Дахин шалгах",
+  "exportCsv": "CSV экспортлох",
+  "density": "Мөрийн нягтрал",
+  "densityCompact": "Нягт",
+  "densityDefault": "Тохиромжтой",
+  "densityRoomy": "Сул",
+  "scanning": "{total}-аас {done}-г шалгаж байна…",
+  "loadingRules": "Дүрмүүдийг ачаалж байна…",
+  "scanned": "{when} таны хөтөчид {pages} хуудсыг шалгасан · үр дүн хадгалагдахгүй",
+  "scannedOne": "{when} таны хөтөчид 1 хуудсыг шалгасан · үр дүн хадгалагдахгүй",
+  "justNow": "дөнгөж сая",
+  "minutesAgo": "{n} минутын өмнө",
+  "scanFailed": "Шалгалт дуусаагүй.",
+  "tryAgain": "Дахин оролдох",
+  "noScreen": "Энэ дэлгэц одоогоор боломжгүй байна."
+}

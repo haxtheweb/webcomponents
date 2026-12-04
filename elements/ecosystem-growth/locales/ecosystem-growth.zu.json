@@ -22,6 +22,7 @@
   "didWhat": "Ama-commit: {commits}. Izinkinga ezivuliwe: {opened}. Izinkinga ezivaliwe: {closed}.",
   "peopleCount": "Abantu abangu-{n} · abangu-{active} abasebenzayo ngo-{date}",
   "profile": "{name} ku-GitHub",
+  "story": "Indaba nokuxhumana kuka-{name}",
   "agentsText": "Ama-commit abhalwe ngama-ejenti e-AI, esebenza kuma-repository e-HAX nabantu abawaqhubayo, kusukela ngo-{date}. Abalwa ndawonye lapha, hhayi njengabantu.",
   "noPeople": "Ayikho idatha yabanikeli kulo mthombo.",
   "play": "Dlala",

@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "सध्या सक्रिय आणि निवडलेला रंगसंच",
   "currentlyActivePalette": "सध्या सक्रिय रंगसंच",
   "selectedPaletteToApply": "लागू करण्यासाठी निवडलेला रंगसंच",
-  "paletteNumber": "पॅलेट {number}"
+  "paletteNumber": "पॅलेट {number}",
+  "activePaletteLabel": "सक्रिय रंगसंगती",
+  "colorNumber": "रंग {number}"
 }

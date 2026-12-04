@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, minimum-scale=1, initial-scale=1, user-scalable=yes"
+    />
+    <title>future-traveler-ar: see what the Future Traveler sees</title>
+    <script src="../../../node_modules/@haxtheweb/deduping-fix/deduping-fix.js"></script>
+    <script>
+      // the real goggles bring mobx, which reads process.env when unbundled
+      globalThis.process = globalThis.process || {
+        env: { NODE_ENV: "production" },
+      };
+      // where node_modules is served, as the HAXcms and app-hax demos set it
+      globalThis.WCGlobalBasePath = "/node_modules/";
+    </script>
+    <script type="module">
+      import "@haxtheweb/d-d-d/d-d-d.js";
+      import "@haxtheweb/rpg-character/rpg-character.js";
+      import "@haxtheweb/a11y-collapse/a11y-collapse.js";
+      import "@haxtheweb/simple-cta/simple-cta.js";
+      import "../future-traveler-ar.js";
+      // a shared link can pick the opt-in looks: ?look=pixel&scene=era
+      const params = new URLSearchParams(globalThis.location.search);
+      const cam = globalThis.document.querySelector("future-traveler-ar");
+      if (cam) {
+        if (params.get("look") === "pixel") cam.look = "pixel";
+        if (params.get("scene") === "era") cam.scene = "era";
+      }
+    </script>
+    <style>
+      body {
+        margin: var(--ddd-spacing-0);
+        padding: var(--ddd-spacing-6, 24px);
+        font-family: var(--ddd-font-primary, sans-serif);
+      }
+      main {
+        max-width: 960px;
+        margin-inline: auto;
+      }
+      .split > *,
+      .pieces > * {
+        min-width: 0;
+      }
+      .split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
+        gap: var(--ddd-spacing-6, 24px);
+        align-items: start;
+      }
+      .pieces {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: var(--ddd-spacing-6, 24px);
+        align-items: start;
+      }
+      @media (max-width: 720px) {
+        .split {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>See what the Future Traveler sees</h1>
+      <div class="split">
+        <div>
+          <p>
+            Put on the hat and you are the Future Traveler: the goggles go on
+            and you see how this page is made. Take it off and they come off.
+            No hat? Pull goggles down over your eyes, or show it any glasses
+            with Teach it my glasses.
+          </p>
+          <p>
+            With the goggles on, point at anything on this page, the camera
+            view included, to see the code behind it and who made it. Press
+            Escape to rest the lenses so the page works as usual.
+          </p>
+          <p>
+            Opt in from the card: Look turns your face into pixel art under
+            the helmet (it talks and blinks when you do), Scene stands you in
+            an animated scene from the era.
+          </p>
+          <p>
+            The camera stays in this browser: frames are read and dropped,
+            never saved or sent.
+          </p>
+        </div>
+        <future-traveler-ar inline></future-traveler-ar>
+      </div>
+      <h2>Things to look at through the goggles</h2>
+      <div class="pieces">
+        <rpg-character seed="future-traveler" walking></rpg-character>
+        <a11y-collapse heading-button>
+          <p slot="heading">What are the goggles?</p>
+          <div slot="content">
+            <p>
+              The Future Traveler's goggles are how you see into HAX: every
+              piece on a page can show how it is made and who made it.
+            </p>
+          </div>
+        </a11y-collapse>
+        <div>
+          <p>We will build a better tomorrow.</p>
+          <simple-cta
+            link="https://haxtheweb.org"
+            label="Start your journey"
+          ></simple-cta>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

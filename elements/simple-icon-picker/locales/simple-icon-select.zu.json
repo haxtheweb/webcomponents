@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Khetha isithonjana",
+  "searchIcons": "Sesha izithonjana",
+  "noIcon": "Asikho isithonjana",
+  "noIconsFoundFor": "Azikho izithonjana ezitholakele ze-\"{search}\"",
+  "noIconsAvailable": "Azikho izithonjana ezitholakalayo",
+  "showingIcons": "Izithonjana ezingu-{shown} kwezingu-{total}"
+}

@@ -2,7 +2,8 @@
   "reorderThisItem": "Ändra ordning på objektet",
   "up": "Upp",
   "down": "Ner",
-  "toggleExpand": "Växla utfällning",
+  "showItemFields": "Visa alla fält för det här objektet",
+  "hideItemFields": "Dölj fälten för det här objektet",
   "copyThisItem": "Kopiera objektet",
   "remove": "Ta bort"
 }

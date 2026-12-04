@@ -22,6 +22,7 @@
   "didWhat": "Commit: {commits}. Masalah dibukak: {opened}. Masalah ditutup: {closed}.",
   "peopleCount": "{n} wong · {active} aktif ing {date}",
   "profile": "{name} ing GitHub",
+  "story": "Crita lan sesambungané {name}",
   "agentsText": "Commit sing ditulis agen AI, nyambut gawe ing repositori HAX bareng wong sing nglakokake, wiwit {date}. Ing kene diitung bebarengan, ora minangka wong.",
   "noPeople": "Ora ana data kontributor ing sumber iki.",
   "play": "Puter",

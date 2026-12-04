@@ -1,0 +1,86 @@
+{
+  "status": 200,
+  "data": {
+    "id": "archived-sites",
+    "title": "Archived sites",
+    "metadata": {
+      "pageCount": 0
+    },
+    "items": [
+      {
+        "id": "9b2f6c1e-4a7d-4e8b-9c3f-archiveddemo1",
+        "title": "IST 210 (fall 2019)",
+        "author": "",
+        "description": "Databases",
+        "license": "by-nc",
+        "metadata": {
+          "author": {
+            "image": "",
+            "name": "Bryan Ollendyke",
+            "email": "bto108@psu.edu",
+            "socialLink": "https://twitter.com/btopro"
+          },
+          "site": {
+            "name": "ist210-fall2019",
+            "created": 1592403069,
+            "updated": 1598281185,
+            "category": ["Course"],
+            "git": {
+              "autoPush": false,
+              "branch": "",
+              "staticBranch": "",
+              "vendor": "",
+              "publicRepoUrl": "",
+              "url": ""
+            },
+            "version": "1.2.6",
+            "domain": "",
+            "logo": "files/headshot619778.2699999998.jpg",
+            "static": {
+              "cdn": "",
+              "offline": false
+            },
+            "settings": {
+              "pathauto": false,
+              "publishPagesOn": false,
+              "sw": false,
+              "forceUpgrade": false
+            },
+            "status": {
+              "archived": true,
+              "pageCheck": {
+                "state": "check",
+                "fix": 0,
+                "check": 3,
+                "pagesChecked": 6,
+                "pagesTotal": 6,
+                "checked": 1764600000
+              }
+            }
+          },
+          "theme": {
+            "element": "clean-two",
+            "path": "@haxtheweb/clean-two/clean-two.js",
+            "name": "Course theme 2",
+            "variables": {
+              "image": "assets/banner.jpg",
+              "hexCode": "#aeff00",
+              "cssVariable": "--simple-colors-default-theme-red-7",
+              "icon": "notification:confirmation-number"
+            }
+          },
+          "node": {
+            "fields": {}
+          },
+          "pageCount": 31
+        },
+        "indent": 0,
+        "order": 0,
+        "parent": null,
+        "location": "/bto108/sites/ist210/",
+        "slug": "/bto108/sites/ist210/",
+        "archivedName": "ist210-fall2019"
+      }
+    ]
+  }
+}

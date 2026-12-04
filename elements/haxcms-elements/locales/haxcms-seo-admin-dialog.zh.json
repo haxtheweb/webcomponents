@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "无法加载 SEO 设置。",
   "noSeoSettings": "没有可用的 SEO 设置。",
   "normalizeSlugs": "规范化别名",
-  "save": "保存"
+  "save": "保存",
+  "changed": "已更改",
+  "hasChanges": "有更改",
+  "off": "关",
+  "on": "开",
+  "seo": "SEO"
 }

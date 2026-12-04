@@ -10,6 +10,7 @@ import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js"
 import { autorun, toJS } from "mobx";
 import { licenseList } from "@haxtheweb/license-element/license-element.js";
 import { applyFromStore } from "@haxtheweb/haxcms-elements/lib/core/utils/storeApply.js";
+import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
 
 /**
  * `glossy-portfolio-footer`
@@ -182,12 +183,19 @@ export class GlossyPortfolioFooter extends DDDSuper(I18NMixin(LitElement)) {
             this.licenseLink
               ? html`
                   <div class="license item">
-                    <a href="${this.licenseLink}" target="_blank">
-                      <img
-                        src="${this.licenseImage}"
-                        alt="${this.licenseName}"
-                      />
-                    </a>
+                    <haxcms-in-place
+                      address="site:license"
+                      .value="${
+                        this.manifest && this.manifest.license
+                          ? this.manifest.license
+                          : ""
+                      }"
+                      ><a href="${this.licenseLink}" target="_blank">
+                        <img
+                          src="${this.licenseImage}"
+                          alt="${this.licenseName}"
+                        /> </a
+                    ></haxcms-in-place>
                   </div>
                 `
               : html``

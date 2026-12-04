@@ -30,14 +30,6 @@ export class ResumeTheme extends DDDSuper(HAXCMSLitElementTheme) {
   constructor() {
     super();
     this._nameAddress = "site:title";
-    this._draftImage = "";
-    // a picked portrait is drawn before it is saved
-    this.addEventListener("haxcms-in-place-draft", (e) => {
-      const d = e && e.detail ? e.detail : {};
-      if (d.address === "site:authorImage") {
-        this._draftImage = d.value || "";
-      }
-    });
     this.t = this.t || {};
     this.t = {
       ...this.t,
@@ -114,7 +106,6 @@ export class ResumeTheme extends DDDSuper(HAXCMSLitElementTheme) {
       authorName: { type: String },
       authorImage: { type: String },
       _nameAddress: { type: String },
-      _draftImage: { type: String },
       authorEmail: { type: String },
       authorPhone: { type: String },
       authorLocation: { type: String },
@@ -520,22 +511,29 @@ export class ResumeTheme extends DDDSuper(HAXCMSLitElementTheme) {
     return this.t.social;
   }
 
-  renderSocialLink(url) {
-    if (!url) return "";
+  renderSocialLink(url, address = "") {
+    // logged in, an empty link still shows, as its "Add ..." prompt
+    if (!url && !(address && this.editsInPlace)) return "";
     return html`
       <div class="contact-item" part="contact-item">
         <div class="contact-icon">
           <simple-icon-lite
-            icon="${this.socialLinkIcon(url)}"
+            icon="${url ? this.socialLinkIcon(url) : "icons:link"}"
           ></simple-icon-lite>
         </div>
         <div class="contact-text">
-          <a
-            href="${url}"
-            target="_blank"
-            rel="noopener noreferrer"
-            part="contact-link"
-            >${this.socialLinkLabel(url)}</a
+          <haxcms-in-place address="${address}" .value="${url || ""}"
+            >${
+              url
+                ? html`<a
+                    href="${url}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    part="contact-link"
+                    >${this.socialLinkLabel(url)}</a
+                  >`
+                : ""
+            }</haxcms-in-place
           >
         </div>
       </div>
@@ -559,10 +557,13 @@ export class ResumeTheme extends DDDSuper(HAXCMSLitElementTheme) {
               .value="${this.authorImage || ""}"
             >
               ${
-                this._draftImage || this.authorImage
+                this.inPlaceDraft("site:authorImage", this.authorImage)
                   ? html`<img
                       class="avatar"
-                      src="${this._draftImage || this.authorImage}"
+                      src="${this.inPlaceDraft(
+                        "site:authorImage",
+                        this.authorImage,
+                      )}"
                       alt="${this.authorName}"
                       part="avatar"
                       fetchpriority="high"
@@ -607,14 +608,24 @@ export class ResumeTheme extends DDDSuper(HAXCMSLitElementTheme) {
 
           <div class="contact-ring" part="contact-ring">
             ${
-              this.authorEmail
+              this.authorEmail || this.editsInPlace
                 ? html`<div class="contact-item" part="contact-item">
                     <div class="contact-icon">
                       <simple-icon-lite icon="icons:mail"></simple-icon-lite>
                     </div>
                     <div class="contact-text">
-                      <a href="mailto:${this.authorEmail}" part="contact-link"
-                        >${this.authorEmail}</a
+                      <haxcms-in-place
+                        address="site:authorEmail"
+                        .value="${this.authorEmail || ""}"
+                        >${
+                          this.authorEmail
+                            ? html`<a
+                                href="mailto:${this.authorEmail}"
+                                part="contact-link"
+                                >${this.authorEmail}</a
+                              >`
+                            : ""
+                        }</haxcms-in-place
                       >
                     </div>
                   </div>`
@@ -688,8 +699,11 @@ export class ResumeTheme extends DDDSuper(HAXCMSLitElementTheme) {
                   </div>`
                 : ""
             }
-            ${this.renderSocialLink(this.authorSocialLink)}
-            ${this.renderSocialLink(this.authorSocialLink2)}
+            ${this.renderSocialLink(this.authorSocialLink, "site:authorSocialLink")}
+            ${this.renderSocialLink(
+              this.authorSocialLink2,
+              "site:authorSocialLink2",
+            )}
           </div>
         </aside>
         <main class="main-content" part="main-content" role="main">

@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "የድረ-ገጽ አጽምን ማውረድ አልተቻለም።",
   "saveTemplateNotConfigured": "የአብነት ማስቀመጫ የመጨረሻ ነጥብ አልተዋቀረም።",
   "savedToTemplates": "{siteName} ወደ አብነቶች ተቀምጧል!",
-  "unableToSaveTemplate": "ድረ-ገጹን እንደ አብነት ማስቀመጥ አልተቻለም።"
+  "unableToSaveTemplate": "ድረ-ገጹን እንደ አብነት ማስቀመጥ አልተቻለም።",
+  "siteStatus": "የጣቢያ ሁኔታ",
+  "pageCheckFix": "የሚስተካከሉ {count}",
+  "pageCheckReview": "የሚገመገሙ {count}",
+  "pageCheckClear": "የገጽ ፍተሻ ንጹሕ ነው",
+  "unpublishedChanges": "{count} ያልታተሙ",
+  "published": "ታትሟል",
+  "pageCheckNotRun": "የገጽ ፍተሻ አልተካሄደም",
+  "runPageCheck": "የገጽ ፍተሻ አካሂድ",
+  "archived": "በማኅደር የተቀመጠ",
+  "restore": "መልስ",
+  "siteRestored": "{siteName} ተመልሷል",
+  "siteRestoreFailed": "{siteName}ን መመለስ አልተቻለም",
+  "siteDownloadFailed": "{siteName}ን ማውረድ አልተቻለም"
 }

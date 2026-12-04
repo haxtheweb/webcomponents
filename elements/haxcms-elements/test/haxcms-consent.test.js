@@ -61,7 +61,7 @@ describe("haxcms-site-builder Google Analytics consent", () => {
   });
 });
 
-describe("haxcms-site-editor-ui Privacy choices menu item", () => {
+describe("haxcms-site-editor-ui My Settings menu item", () => {
   let element;
   beforeEach(async () => {
     element = await fixture(
@@ -70,22 +70,23 @@ describe("haxcms-site-editor-ui Privacy choices menu item", () => {
     await aTimeout(0);
   });
 
-  it("sits in the main menu after the character", () => {
+  it("sits in the main menu between My Learning and My Character", () => {
     const menu = element.shadowRoot.querySelector("#user-menu");
     const items = [...menu.querySelectorAll('[slot="main-menu"]')].map(
       (n) => n.getAttribute("part") || n.tagName.toLowerCase(),
     );
-    expect(items.indexOf("privacychoicesbtn")).to.equal(
-      items.indexOf("customizecharacterbtn") + 1,
+    expect(items.indexOf("mysettingsbtn")).to.equal(
+      items.indexOf("mylearningbtn") + 1,
+    );
+    expect(items.indexOf("customizecharacterbtn")).to.equal(
+      items.indexOf("mysettingsbtn") + 1,
     );
     expect(
-      element.shadowRoot
-        .querySelector("#privacychoicesbtn")
-        .getAttribute("label"),
-    ).to.equal("Privacy choices");
+      element.shadowRoot.querySelector("#mysettingsbtn").getAttribute("label"),
+    ).to.equal("My Settings");
   });
 
-  it("opens privacy-choices in a dialog", async () => {
+  it("opens My Settings in a dialog, on Privacy", async () => {
     let detail = null;
     const grab = (e) => {
       detail = e.detail;
@@ -93,7 +94,7 @@ describe("haxcms-site-editor-ui Privacy choices menu item", () => {
     };
     globalThis.addEventListener("simple-modal-show", grab, { capture: true });
     try {
-      element.shadowRoot.querySelector("#privacychoicesbtn").click();
+      element.shadowRoot.querySelector("#mysettingsbtn").click();
       for (let i = 0; i < 50 && !detail; i++) {
         await aTimeout(20);
       }
@@ -103,10 +104,10 @@ describe("haxcms-site-editor-ui Privacy choices menu item", () => {
       });
     }
     expect(detail).to.not.equal(null);
-    expect(detail.title).to.equal("Privacy choices");
+    expect(detail.title).to.equal("My Settings");
     expect(detail.modal).to.equal(true);
-    expect(detail.elements.content.tagName.toLowerCase()).to.equal(
-      "privacy-choices",
-    );
+    const content = detail.elements.content;
+    expect(content.tagName.toLowerCase()).to.equal("haxcms-my-settings");
+    expect(content.view).to.equal("privacy");
   });
 });

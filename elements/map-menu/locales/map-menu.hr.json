@@ -1,8 +1,3 @@
 {
-  "pageIsUnpublished": "Stranica nije objavljena",
-  "progressDone": "Završeno",
-  "progressInProgress": "U tijeku",
-  "progressVisited": "Posjećeno",
-  "progressPercentComplete": "{percent}% dovršeno",
-  "progressComplete": "Dovršeno"
+  "pageIsUnpublished": "Stranica nije objavljena"
 }

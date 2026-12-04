@@ -173,13 +173,13 @@ describe("My learning button and panel", () => {
     expect(el.percent).to.equal(pp.percent);
     const b = el.shadowRoot.querySelector("#button");
     expect(el.shadowRoot.querySelector(".label").textContent).to.equal(
-      "My learning",
+      "My Learning",
     );
     expect(el.shadowRoot.querySelector(".pct").textContent).to.equal(`${pct}%`);
     expect(b.getAttribute("aria-label")).to.equal(
-      `My learning ${pct}% complete`,
+      `My Learning ${pct}% complete`,
     );
-    expect(b.getAttribute("title")).to.equal(`My learning ${pct}% complete`);
+    expect(b.getAttribute("title")).to.equal(`My Learning ${pct}% complete`);
     expect(b.getAttribute("aria-haspopup")).to.equal("dialog");
     expect(b.getAttribute("aria-expanded")).to.equal("false");
     const ring = b.querySelector(".ddd-ring");
@@ -449,7 +449,7 @@ describe("My learning button and panel", () => {
     expect(calls.length).to.equal(1);
     expect(calls[0].origin).to.equal(el);
     expect(calls[0].options).to.deep.equal({
-      title: "My learning",
+      title: "My Learning",
       scope: "site",
     });
     expect(panel.matches(":popover-open")).to.equal(false);
@@ -492,7 +492,7 @@ describe("My learning button and panel", () => {
       ).to.equal("icons:check");
       expect(
         el.shadowRoot.querySelector("#button").getAttribute("aria-label"),
-      ).to.equal("My learning 100%, Complete");
+      ).to.equal("My Learning 100%, Complete");
       mo.disconnect();
       // leave and come back: done, no burst
       await goTo("p2");

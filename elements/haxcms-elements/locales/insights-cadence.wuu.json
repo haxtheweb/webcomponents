@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "关键数字",
+  "flow": "流动",
+  "flowNote": "五个部分，横跨 {n} 节课",
+  "cadences": "收尾个课",
+  "cadencesNote": "以正格终止收尾",
+  "rests": "休止",
+  "restsNote": "空白页面，当成静默来奏",
+  "blankPages": "空白课页",
+  "blankNote": "呒没内容，下头也呒没物事",
+  "lessonLevel": "课程所在个大纲层级",
+  "lessonLevelAuto": "自动（第 {n} 级）",
+  "lessonLevelN": "第 {n} 级"
+}

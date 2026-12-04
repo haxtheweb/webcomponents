@@ -148,15 +148,5 @@
   "hair6": "Kahurangi kākāriki",
   "hair7": "Tūāuri",
   "hair8": "Parauri",
-  "hair9": "Urukehu",
-  "look": "Āhua",
-  "style": "Kākahu",
-  "gear": "Taputapu",
-  "extras": "Tāpiritanga",
-  "body": "Tinana",
-  "faceItem": "Mōhiti",
-  "accessory": "Whakapaipai kakī",
-  "previous": "{name} o mua",
-  "next": "{name} e whai ake nei",
-  "variant": "{current} o te {total}"
+  "hair9": "Urukehu"
 }
