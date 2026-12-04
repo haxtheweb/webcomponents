@@ -91,7 +91,7 @@ export class MyLearningButton extends I18NMixin(DDDSuper(LitElement)) {
     this._completion = new DDDCompletionTracker();
     this.t = {
       ...this.t,
-      myLearning: "My learning",
+      myLearning: "My Learning",
       percent: "{percent}%",
       percentComplete: "{percent}% complete",
       complete: "Complete",

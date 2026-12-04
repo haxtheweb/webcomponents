@@ -70,13 +70,16 @@ describe("haxcms-site-editor-ui My Privacy menu item", () => {
     await aTimeout(0);
   });
 
-  it("sits in the main menu after the character", () => {
+  it("sits in the main menu between My Learning and My Character", () => {
     const menu = element.shadowRoot.querySelector("#user-menu");
     const items = [...menu.querySelectorAll('[slot="main-menu"]')].map(
       (n) => n.getAttribute("part") || n.tagName.toLowerCase(),
     );
     expect(items.indexOf("privacychoicesbtn")).to.equal(
-      items.indexOf("customizecharacterbtn") + 1,
+      items.indexOf("mylearningbtn") + 1,
+    );
+    expect(items.indexOf("customizecharacterbtn")).to.equal(
+      items.indexOf("privacychoicesbtn") + 1,
     );
     expect(
       element.shadowRoot
