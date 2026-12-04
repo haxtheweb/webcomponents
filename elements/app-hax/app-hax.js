@@ -42,6 +42,7 @@ import "./lib/v2/app-hax-use-case-filter.js";
 import "./lib/v2/app-hax-search-results.js";
 import "@haxtheweb/haxcms-elements/lib/core/ui/app-hax-user-menu.js";
 import "@haxtheweb/haxcms-elements/lib/core/ui/hax-future-traveler-mark.js";
+import { HAX_TRAVELER_ERA_EVENT } from "@haxtheweb/hax-network-bar/lib/hax-traveler-era.js";
 import { trimSlashes } from "@haxtheweb/utils/lib/safe-html.js";
 import { settleOnce } from "@haxtheweb/utils/lib/events.js";
 import { siteAdminDockedModalStyles } from "@haxtheweb/haxcms-elements/lib/core/admin/site-admin-sections.js";
@@ -361,6 +362,17 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
     globalThis.addEventListener("jwt-logged-in", this._jwtLoggedIn.bind(this), {
       signal: this.windowControllers.signal,
     });
+    // the Future Traveler arriving in another era plays it, here as on a site
+    globalThis.addEventListener(
+      HAX_TRAVELER_ERA_EVENT,
+      (e) => {
+        // a change made in another tab or frame played there already
+        if (!e.detail || e.detail.source !== "storage") {
+          this.playSound("travel");
+        }
+      },
+      { signal: this.windowControllers.signal },
+    );
 
     globalThis.addEventListener(
       "jwt-login-refresh-error",

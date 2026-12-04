@@ -22,6 +22,11 @@ import { I18NManagerStore } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import "@haxtheweb/hax-marketing-theme/lib/hax-style-switcher.js";
 import "@haxtheweb/hax-marketing-theme/lib/hax-reel.js";
 import { applyMarketingPalette } from "@haxtheweb/hax-marketing-theme/lib/hax-marketing-palette.js";
+import {
+  storedEra,
+  setTravelerEra,
+  HAX_TRAVELER_ERA_EVENT,
+} from "@haxtheweb/hax-network-bar/lib/hax-traveler-era.js";
 import { siteGoggles } from "@haxtheweb/haxcms-elements/lib/core/ui/haxcms-goggles-site.js";
 import { applyFromStore } from "@haxtheweb/haxcms-elements/lib/core/utils/storeApply.js";
 import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
@@ -77,6 +82,8 @@ class HaxMarketingTheme extends HAXCMSThemeParts(
     this._logo = "";
     this._menu = "";
     this._remix = false;
+    this._era = storedEra();
+    this._eras = null;
     this._editor = false;
     this._deep = false;
     this.t = this.t || {};
@@ -97,6 +104,7 @@ class HaxMarketingTheme extends HAXCMSThemeParts(
       next: "Next",
       pages: "Previous and next page",
       footerLinks: "More",
+      eraLogo: "The Future Traveler in {era}. Send him to the next era",
     };
     // no I18NMixin in this class chain, so register with the store directly
     I18NManagerStore.registerLocalization({
@@ -108,8 +116,17 @@ class HaxMarketingTheme extends HAXCMSThemeParts(
     this.__repaint = () => {
       // the design system and palette settle over a few frames
       [0, 400, 1500].forEach((wait) =>
-        setTimeout(() => applyMarketingPalette(this), wait),
+        setTimeout(() => {
+          this._paintEra();
+          applyMarketingPalette(this);
+        }, wait),
       );
+    };
+    // the Future Traveler changed era: on this page, on another hax.cloud
+    // site, from the goggles, the network bar or this theme's logo
+    this.__onEra = (e) => {
+      this._era = (e.detail && e.detail.era) || "now";
+      this.__repaint();
     };
     // the site's outline from the start, not only once the theme is on the
     // page: a server render (Lit SSR) never calls connectedCallback, where
@@ -130,6 +147,8 @@ class HaxMarketingTheme extends HAXCMSThemeParts(
       _logo: { type: String },
       _menu: { type: String },
       _remix: { type: Boolean },
+      _era: { type: String },
+      _eras: { type: Object },
       _editor: { type: Boolean },
       _deep: { type: Boolean },
     };
@@ -182,6 +201,7 @@ class HaxMarketingTheme extends HAXCMSThemeParts(
       });
     });
     globalThis.addEventListener("design-system-active-changed", this.__repaint);
+    globalThis.addEventListener(HAX_TRAVELER_ERA_EVENT, this.__onEra);
     this.__scheme = globalThis.matchMedia("(prefers-color-scheme: dark)");
     this.__scheme.addEventListener("change", this.__repaint);
     // the back to top button shows once the page has moved a screen down
@@ -225,6 +245,7 @@ class HaxMarketingTheme extends HAXCMSThemeParts(
       "design-system-active-changed",
       this.__repaint,
     );
+    globalThis.removeEventListener(HAX_TRAVELER_ERA_EVENT, this.__onEra);
     if (this.__scheme) {
       this.__scheme.removeEventListener("change", this.__repaint);
     }
@@ -326,7 +347,6 @@ class HaxMarketingTheme extends HAXCMSThemeParts(
             4vw,
             var(--ddd-spacing-8)
           );
-          --hax-network-bar-max-width: var(--hax-marketing-measure);
           --hax-network-bar-gutter: var(--hax-marketing-gutter);
         }
         :host([edit-mode]) {
@@ -392,6 +412,29 @@ class HaxMarketingTheme extends HAXCMSThemeParts(
           font-weight: var(--ddd-font-weight-black);
           font-size: var(--ddd-font-size-s);
           min-height: var(--ddd-spacing-12);
+        }
+        /* eraLogo: the Future Traveler himself, a button to the next era */
+        .brand .era-logo {
+          display: inline-flex;
+          padding: 0;
+          border: 0;
+          border-radius: var(--ddd-radius-circle);
+          background: transparent;
+          color: inherit;
+          cursor: pointer;
+        }
+        .brand .era-logo svg {
+          width: 100%;
+          height: 100%;
+        }
+        .brand .era-logo:focus-visible {
+          outline: var(--ddd-border-size-md) solid
+            var(--hm-accent, currentColor);
+          outline-offset: var(--ddd-spacing-1);
+        }
+        .brand .era-logo:focus-visible {
+          filter: drop-shadow(0 0 var(--ddd-spacing-1) var(--spark))
+            drop-shadow(0 0 var(--ddd-spacing-3) var(--spark));
         }
         .brand img {
           width: auto;
@@ -1030,6 +1073,58 @@ class HaxMarketingTheme extends HAXCMSThemeParts(
     return this.shadowRoot.querySelector("hax-style-switcher");
   }
 
+  /**
+   * The era code loads only for a site that turned on eraPalette or eraLogo,
+   * so other sites never download it.
+   */
+  _followsEra() {
+    const v = this._vars || {};
+    return !!(v.eraPalette || v.eraLogo);
+  }
+  async _loadEras() {
+    if (!this._eras) {
+      const [era, drawing] = await Promise.all([
+        import("@haxtheweb/hax-marketing-theme/lib/hax-marketing-era.js"),
+        import("@haxtheweb/hax-network-bar/lib/hax-future-traveler.js"),
+      ]);
+      if (this.shadowRoot && drawing.HaxFutureTravelerStyles.styleSheet) {
+        this.shadowRoot.adoptedStyleSheets = [
+          ...this.shadowRoot.adoptedStyleSheets,
+          drawing.HaxFutureTravelerStyles.styleSheet,
+        ];
+      }
+      this._eras = { ...era, futureTraveler: drawing.futureTraveler };
+    }
+    return this._eras;
+  }
+  willUpdate(changedProperties) {
+    if (super.willUpdate) super.willUpdate(changedProperties);
+    if (changedProperties.has("_vars") && this._followsEra() && !this._eras) {
+      this._loadEras().then(() => this.__repaint());
+    }
+  }
+  /** eraPalette: the era's colors while he is away from today */
+  _paintEra() {
+    const v = this._vars || {};
+    if (!v.eraPalette) {
+      if (this.__eraPainted && this._eras) {
+        this.__eraPainted = this._eras.paintEra(this, "now");
+      }
+      return;
+    }
+    if (!this._eras) {
+      this._loadEras().then(() => this.__repaint());
+      return;
+    }
+    this.__eraPainted = this._eras.paintEra(this, this._era);
+  }
+  /** eraLogo: a click sends him on to the next era in time order */
+  _eraLogoClick() {
+    if (this._eras) {
+      setTravelerEra(this._eras.nextEra(this._era), "theme-logo");
+    }
+  }
+
   _remixRandom() {
     if (this._switcher) {
       this._switcher.random();
@@ -1255,22 +1350,35 @@ class HaxMarketingTheme extends HAXCMSThemeParts(
         <div class="inner">
           <div class="brand">
             ${
-              Array.isArray(v.logos) && v.logos.length
-                ? html`<hax-reel
-                    class="logo"
-                    effect="glitch"
-                    label="${this.t.changeLogo}"
-                    .items="${v.logos}"
-                  ></hax-reel>`
-                : this._logo
-                  ? html`<haxcms-in-place
-                      address="site:logo"
-                      .value="${this._logo}"
-                      ><img
-                        src="${this.inPlaceDraft("site:logo", this._logo)}"
-                        alt=""
-                    /></haxcms-in-place>`
-                  : ``
+              v.eraLogo && this._eras
+                ? html`<button
+                    type="button"
+                    class="logo era-logo"
+                    data-era="${this._era}"
+                    aria-label="${this.t.eraLogo.replace(
+                      "{era}",
+                      this._eras.eraLabel(this._era),
+                    )}"
+                    @click="${this._eraLogoClick}"
+                  >
+                    ${this._eras.futureTraveler(this._era)}
+                  </button>`
+                : Array.isArray(v.logos) && v.logos.length
+                  ? html`<hax-reel
+                      class="logo"
+                      effect="glitch"
+                      label="${this.t.changeLogo}"
+                      .items="${v.logos}"
+                    ></hax-reel>`
+                  : this._logo
+                    ? html`<haxcms-in-place
+                        address="site:logo"
+                        .value="${this._logo}"
+                        ><img
+                          src="${this.inPlaceDraft("site:logo", this._logo)}"
+                          alt=""
+                      /></haxcms-in-place>`
+                    : ``
             }
             <haxcms-in-place address="site:title"
               ><a href="${home ? home.slug : "./"}"
@@ -1285,7 +1393,7 @@ class HaxMarketingTheme extends HAXCMSThemeParts(
           </nav>
           <div class="tools">
             ${
-              this._editor
+              this._editor || v.remix === false
                 ? ``
                 : html`<span class="remix">
                     <button

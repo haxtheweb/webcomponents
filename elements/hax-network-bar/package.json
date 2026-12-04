@@ -32,6 +32,7 @@
     "@haxtheweb/i18n-manager": "^26.11.0",
     "@haxtheweb/simple-icon": "^26.11.0",
     "@haxtheweb/super-daemon": "^26.11.0",
+    "@haxtheweb/utils": "^26.11.0",
     "lit": "3.3.3"
   },
   "devDependencies": {

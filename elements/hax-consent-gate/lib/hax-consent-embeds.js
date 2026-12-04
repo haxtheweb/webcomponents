@@ -23,8 +23,13 @@ const GATE_TAG = "hax-consent-gate";
 // inside them; the panel goes in front of the wrapper instead
 const WRAPPERS = "responsive-iframe";
 // elements that gate their own frame: only its src is moved aside here, to
-// data-hax-consent-src, where the element reads it and draws its own panel
-const SELF_GATED = "iframe-loader";
+// data-hax-consent-src, where the element reads it and draws its own panel.
+// HAXcms renders page content as <replace-tag with="iframe-loader"> first,
+// which becomes iframe-loader (with a copy of its children) once visible, so
+// a frame inside that placeholder is the element's to gate too.
+const SELF_GATED = 'iframe-loader, replace-tag[with="iframe-loader"]';
+const selfGated = (iframe) =>
+  !!(iframe.parentElement && iframe.closest(SELF_GATED));
 const loadGate = () => import("../hax-consent-gate.js");
 // the URL each held-back frame will load once allowed; kept here rather
 // than read back from the page, and shared by every copy of this module
@@ -119,7 +124,7 @@ export function gateIframes(root) {
   root.querySelectorAll("iframe[src]").forEach((iframe) => {
     const consent = consentServiceForUrl(iframe.getAttribute("src"));
     if (consent && !HaxConsent.allowed(consent.service)) {
-      if (iframe.parentElement && iframe.closest(SELF_GATED)) {
+      if (selfGated(iframe)) {
         iframe.setAttribute("data-hax-consent-src", iframe.getAttribute("src"));
         iframe.removeAttribute("src");
       } else {
@@ -154,7 +159,7 @@ export function adoptHeldIframes(root) {
       "iframe[data-hax-consent-src]:not([data-hax-consent-service])",
     )
     .forEach((iframe) => {
-      if (iframe.parentElement && iframe.closest(SELF_GATED)) {
+      if (selfGated(iframe)) {
         return;
       }
       // security: only an http(s) address, as release() requires
@@ -187,7 +192,11 @@ if (!globalThis.__haxConsentEmbedsListening) {
     globalThis.document
       .querySelectorAll("iframe[data-hax-consent-service]")
       .forEach((iframe) => {
-        if (iframe.getAttribute("data-hax-consent-service") !== service) {
+        // iframe-loader follows consent itself
+        if (
+          iframe.getAttribute("data-hax-consent-service") !== service ||
+          selfGated(iframe)
+        ) {
           return;
         }
         const waiting = iframe.hasAttribute("data-hax-consent-src");

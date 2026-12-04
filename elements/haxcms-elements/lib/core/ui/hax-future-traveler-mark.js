@@ -10,6 +10,8 @@ import {
   writePreference,
   PREFERENCE_EVENT,
 } from "@haxtheweb/utils/lib/user-preferences.js";
+// the era is shared with every hax.cloud site, and shown as the tab's icon
+import "@haxtheweb/hax-network-bar/lib/hax-traveler-era.js";
 
 /**
  * the setting that keeps the era you landed on, so every HAX screen shows
