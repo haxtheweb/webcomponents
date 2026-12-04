@@ -2748,7 +2748,7 @@ export function playEraSound(era, sound) {
 
 /** the era the Future Traveler was left in (hax-future-traveler-mark) */
 export function travelerEra() {
-  return readPreference("travelerEra", "now") || "now";
+  return readPreference("hax.travelerEra", "now") || "now";
 }
 
 // sounds HAX has recordings of (app-hax/lib/assets/sounds), for today

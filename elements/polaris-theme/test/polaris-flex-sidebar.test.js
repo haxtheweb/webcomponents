@@ -55,7 +55,7 @@ describe("polaris-flex-sidebar", () => {
   let SiteActiveTags;
   let origSiteActiveTagsUpdated;
 
-  const LS_KEY = "mobileMenuOpen";
+  const LS_KEY = "haxcms-mobile-menu.open";
 
   before(() => {
     savedManifest = store.manifest;

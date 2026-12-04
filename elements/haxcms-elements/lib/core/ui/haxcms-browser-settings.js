@@ -81,42 +81,55 @@ export class HaxcmsBrowserSettings extends I18NMixin(DDDSuper(LitElement)) {
       group_seen: "Seen once",
       group_privacy: "Privacy",
       group_other: "Other",
-      pref_darkMode: "Dark mode",
-      pref_soundStatus: "Sounds",
-      pref_readingFontSize: "Text size",
-      pref_readingFont: "Reading font",
-      pref_readingColors: "Reading colours",
-      pref_travelerEra: "Future Traveler's era",
-      pref_audioDescription: "Audio description",
-      "pref_a11y-media-transcript-layout": "Transcript place",
-      pref_slideDeckNarration: "Narrated slides",
-      pref_retroTvPower: "TV power",
-      pref_trayAlign: "Editor tray side",
-      pref_blockBarMore: "More tools on the block bar",
-      pref_viewSourceFormat: "Source format",
-      pref_listDensity: "List density",
-      pref_adminRailCollapsed: "Admin menu collapsed",
-      pref_adminRailOpen: "Admin menu sections open",
-      pref_mobileMenuOpen: "Site menu open",
-      pref_appInstallerTvMin: "Installer TV minimized",
-      pref_appInstallerKit: "Installer TV colours",
-      pref_ecosystemWebLayout: "Ecosystem web details place",
-      pref_developerMode: "Developer mode",
-      pref_gogglesLens: "Goggles lens",
-      pref_gogglesLanguage: "Translate lens language",
-      pref_gogglesPanels: "Goggles panel places",
-      pref_avatars: "Avatars",
-      pref_gettingStarted: "Getting started tour",
-      pref_pageDetailsIntro: "Page details introduction",
-      pref_systemSettingsVersion: "Last HAXcms version seen",
-      pref_consent: "Privacy choices",
+      pref_hax_darkMode: "Dark mode",
+      pref_hax_sound: "Sounds",
+      pref_hax_travelerEra: "Future Traveler's era",
+      pref_reading_size: "Text size",
+      pref_reading_font: "Typeface",
+      pref_reading_width: "Line width",
+      pref_reading_spacing: "Line spacing",
+      pref_reading_page: "Page colour",
+      pref_reading_dim: "Text dimming",
+      pref_reading_texture: "Texture",
+      pref_reading_textureStrength: "Texture strength",
+      pref_media_audioDescription: "Audio description",
+      pref_a11y_media_player_transcript: "Transcript place",
+      pref_slide_deck_narration: "Narrated slides",
+      pref_retro_tv_power: "TV power",
+      pref_hax_tray_align: "Editor tray side",
+      pref_hax_body_blockBarMore: "More tools on the block bar",
+      pref_hax_view_source_format: "Source format",
+      pref_admin_listDensity: "List density",
+      pref_admin_railCollapsed: "Admin menu collapsed",
+      pref_haxcms_site_admin_railOpen: "Admin menu sections open",
+      pref_haxcms_mobile_menu_open: "Site menu open",
+      pref_hax_app_installer_tvMinimized: "Installer TV minimized",
+      pref_hax_app_installer_kit: "Installer TV colours",
+      pref_ecosystem_web_layout: "Ecosystem web details place",
+      pref_goggles_developerMode: "Developer mode",
+      pref_goggles_lens: "Goggles lens",
+      pref_goggles_language: "Translate lens language",
+      pref_goggles_panels: "Goggles panel places",
+      pref_rpg_character_avatars: "Avatars",
+      pref_app_hax_gettingStarted: "Getting started tour",
+      pref_page_break_pageDetailsIntro: "Page details introduction",
+      pref_haxcms_system_settings_versionSeen: "Last HAXcms version seen",
+      pref_hax_consent: "Privacy choices",
       value_serif: "Serif",
       value_sans: "Sans serif",
-      value_mono: "Monospace",
-      value_day: "Day",
       value_sepia: "Sepia",
-      value_night: "Night",
-      value_palenight: "Palenight",
+      size_0: "Small",
+      size_1: "Normal",
+      size_2: "Large",
+      size_3: "Largest",
+      value_light: "Light",
+      value_paper: "Paper",
+      value_dark: "Dark",
+      value_narrow: "Narrow",
+      value_medium: "Medium",
+      value_wide: "Wide",
+      value_normal: "Normal",
+      value_relaxed: "Relaxed",
       value_left: "Left",
       value_right: "Right",
       value_side: "Beside",
@@ -161,8 +174,9 @@ export class HaxcmsBrowserSettings extends I18NMixin(DDDSuper(LitElement)) {
   refresh() {
     this._items = listPreferences();
   }
+  // a setting's name in words (its key with dots and dashes as _)
   _label(key) {
-    return this.t["pref_" + key] || key;
+    return this.t["pref_" + key.replace(/[^a-zA-Z0-9]/g, "_")] || key;
   }
   // the value in words: on / off, a named choice, or how many are saved
   _value(item) {
@@ -171,6 +185,16 @@ export class HaxcmsBrowserSettings extends I18NMixin(DDDSuper(LitElement)) {
       return v ? this.t.on : this.t.off;
     }
     if (typeof v === "number") {
+      if (item.key === "reading.size") {
+        return this.t["size_" + v] || String(v);
+      }
+      // dimming and texture strength are shares
+      if (
+        item.key === "reading.dim" ||
+        item.key === "reading.textureStrength"
+      ) {
+        return `${Math.round(v * 100)}%`;
+      }
       return String(v);
     }
     if (typeof v === "string") {

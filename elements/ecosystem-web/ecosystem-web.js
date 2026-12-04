@@ -71,7 +71,7 @@ const LINK_LABEL = {
 };
 
 // the setting that keeps where the details go
-const LAYOUT_KEY = "ecosystemWebLayout";
+const LAYOUT_KEY = "ecosystem-web.layout";
 /** The remembered place for the details; storage can be missing or refuse (private windows). */
 function readLayout() {
   return readPreference(LAYOUT_KEY, "side") === "below" ? "below" : "side";

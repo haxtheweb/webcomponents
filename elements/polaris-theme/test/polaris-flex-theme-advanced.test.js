@@ -68,8 +68,8 @@ describe("polaris-flex-theme store wiring", () => {
   let SiteActiveTags;
   let origSiteActiveTagsUpdated;
 
-  const LS_KEY = "mobileMenuOpen";
-  const TRAY_KEY = "trayAlign";
+  const LS_KEY = "haxcms-mobile-menu.open";
+  const TRAY_KEY = "hax-tray.align";
 
   before(() => {
     savedManifest = store.manifest;

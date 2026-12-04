@@ -13,6 +13,8 @@ installOfflineYouTubeStubs();
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+// where the placement was kept before the shared settings
+const OLD_KEY = "a11y-media-transcript-layout";
 const clearPreference = () => forgetPreference(A11Y_MEDIA_LAYOUT_PREFERENCE);
 
 /**
@@ -495,16 +497,14 @@ describe("a11y-media-player transcript layout preference", () => {
 
   it("moves the old key in, and ignores a broken one", async () => {
     globalThis.localStorage.setItem(
-      A11Y_MEDIA_LAYOUT_PREFERENCE,
+      OLD_KEY,
       JSON.stringify({ layout: "below", side: "left" }),
     );
     const moved = await playerWithCues();
     expect(moved.transcriptLayout).to.equal("below");
-    expect(
-      globalThis.localStorage.getItem(A11Y_MEDIA_LAYOUT_PREFERENCE),
-    ).to.equal(null);
+    expect(globalThis.localStorage.getItem(OLD_KEY)).to.equal(null);
     clearPreference();
-    globalThis.localStorage.setItem(A11Y_MEDIA_LAYOUT_PREFERENCE, "{oops");
+    globalThis.localStorage.setItem(OLD_KEY, "{oops");
     const el = await playerWithCues();
     expect(el.transcriptLayout).to.equal("side");
   });

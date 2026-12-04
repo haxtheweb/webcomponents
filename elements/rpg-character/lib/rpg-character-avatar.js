@@ -25,7 +25,7 @@ export function loadAvatarCode(userName, userData) {
     return "";
   }
   // storage blocked: the seed look is used
-  const local = readPreferenceEntry("avatars", userName, "");
+  const local = readPreferenceEntry("rpg-character.avatars", userName, "");
   return local && decodeCharacter(local) ? local : "";
 }
 
@@ -34,7 +34,7 @@ export function saveAvatarCode(userName, code) {
     return;
   }
   // storage blocked: the change still applies for this page view
-  writePreferenceEntry("avatars", userName, code || undefined);
+  writePreferenceEntry("rpg-character.avatars", userName, code || undefined);
   globalThis.dispatchEvent(
     new CustomEvent(AVATAR_EVENT, { detail: { userName, code } }),
   );

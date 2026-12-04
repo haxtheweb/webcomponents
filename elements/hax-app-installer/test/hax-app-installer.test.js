@@ -1630,9 +1630,9 @@ describe("HaxAppInstaller HAX UI, HAX TV and keyboard", () => {
     expect(
       element.shadowRoot.querySelector("retro-controller").colorway,
     ).to.equal("goggle");
-    expect(readPreference("appInstallerKit")).to.equal("goggle");
-    clearPreference("appInstallerKit");
-    clearPreference("appInstallerTvMin");
+    expect(readPreference("hax-app-installer.kit")).to.equal("goggle");
+    clearPreference("hax-app-installer.kit");
+    clearPreference("hax-app-installer.tvMinimized");
   });
 
   it("plays a loading screen while a request runs, then goes back", async () => {

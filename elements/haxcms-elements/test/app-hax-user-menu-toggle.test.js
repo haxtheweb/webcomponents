@@ -16,7 +16,7 @@ const character = (el) => el.shadowRoot.querySelector("rpg-character");
 describe("app-hax-user-menu-toggle avatars", () => {
   afterEach(() => {
     // the avatars setting, and any old per-person keys
-    clearPreference("avatars");
+    clearPreference("rpg-character.avatars");
   });
 
   it("uses the username look when nothing is saved", async () => {

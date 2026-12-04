@@ -6,7 +6,7 @@ import {
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import "../page-break.js";
 // the key lib/page-break-band.js remembers the callout under
-const PAGE_DETAILS_INTRO_KEY = "pageDetailsIntro";
+const PAGE_DETAILS_INTRO_KEY = "page-break.pageDetailsIntro";
 
 // haxtheweb/issues#3433: entering edit mode reveals the page details band,
 // names it, and explains it once per browser

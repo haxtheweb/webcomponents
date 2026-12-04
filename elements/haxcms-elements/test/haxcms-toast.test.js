@@ -281,7 +281,7 @@ describe("haxcms-toast", () => {
       const knight = encodeCharacter({ preset: "knight", hat: "crown" });
       const character = () => element.shadowRoot.querySelector("rpg-character");
       afterEach(() => {
-        writePreferenceEntry("avatars", "testuser", undefined);
+        writePreferenceEntry("rpg-character.avatars", "testuser", undefined);
       });
 
       it("draws the seed character when none is saved", async () => {
@@ -295,7 +295,7 @@ describe("haxcms-toast", () => {
       });
 
       it("draws the character saved in this browser", async () => {
-        writePreferenceEntry("avatars", "testuser", knight);
+        writePreferenceEntry("rpg-character.avatars", "testuser", knight);
         element.userName = "other";
         await element.updateComplete;
         element.userName = "testuser";

@@ -45,7 +45,7 @@ export const SLIDE_DECK_MILESTONES = [0.25, 0.5, 0.75];
 // seconds a slide with nothing recorded stays up while the lecture plays
 export const SLIDE_DECK_SILENT_SECONDS = 10;
 // the setting that keeps the viewer's speed and transcript place
-const NARRATION_PREFS_KEY = "slideDeckNarration";
+const NARRATION_PREFS_KEY = "slide-deck.narration";
 
 /**
  * `slide-deck`

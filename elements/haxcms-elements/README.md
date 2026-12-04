@@ -223,7 +223,7 @@ The following tables list every custom element in the package, grouped by the `l
 
 Not custom elements, but shared infrastructure imported by the core and themes:
 
-- `HAXCMSButton`, `HAXCMSI18NMixin`, `HAXCMSKeyboardShortcuts`, `HAXCMSMobileMenu`, `HAXCMSOperationButtons`, `HAXCMSRememberRoute`, `HAXCMSThemeParts`, `HAXCMSUserStylesMenu`
+- `HAXCMSButton`, `HAXCMSI18NMixin`, `HAXCMSKeyboardShortcuts`, `HAXCMSMobileMenu`, `HAXCMSOperationButtons`, `HAXCMSRememberRoute`, `HAXCMSThemeParts`, `HAXCMSReadingSettingsMixin` (Text settings for a theme)
 - Page-edit programs: `EditTitleProgram`, `EditSlugProgram`, `EditTagsProgram`, `EditDescriptionProgram`
 - Export/share: `ExportPageProgram`, `ExportSiteProgram`, `SharePageProgram`, `PrintProgram`, `PageAsDataProgram`
 - Mixins: `QRCodeMixin`, `PDFPageMixin`, `PrintBranchMixin`, `EmailPageMixin`, `LTIResizingMixin`

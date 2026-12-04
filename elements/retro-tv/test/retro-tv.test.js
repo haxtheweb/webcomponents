@@ -22,7 +22,7 @@ const settle = async (el) => {
 describe("retro-tv", () => {
   let element;
   beforeEach(async () => {
-    writePreferenceEntry("retroTvPower", "retro-tv-test", undefined);
+    writePreferenceEntry("retro-tv.power", "retro-tv-test", undefined);
     element = await fixture(html`
       <retro-tv channel="4" controls>
         <retro-tv-sign-on channel="1"></retro-tv-sign-on>
@@ -164,7 +164,7 @@ describe("retro-tv", () => {
     await settle(el);
     el.togglePower();
     await settle(el);
-    expect(readPreferenceEntry("retroTvPower", "retro-tv-test")).to.equal(
+    expect(readPreferenceEntry("retro-tv.power", "retro-tv-test")).to.equal(
       "off",
     );
     const again = await fixture(html`

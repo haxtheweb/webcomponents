@@ -275,14 +275,28 @@ describe("user-scaffold learner profile", () => {
       removeItem: (k) => store.delete(k),
     };
     expect(us.importLegacyPreferences(fake)).to.equal(true);
-    expect(us.readPreference("audioDescription")).to.deep.equal({
-      "https://v.test/a.mp4": true,
-    });
-    expect(us.readPreference("darkMode")).to.equal(true);
-    expect(us.readPreference("readingColors")).to.equal("sepia");
-    expect(us.readPreference("listDensity")).to.equal("roomy");
+    expect(us.readPreference("media.audioDescription")).to.equal(true);
+    expect(us.readPreference("hax.darkMode")).to.equal(true);
+    expect(us.readPreference("reading.page")).to.equal("sepia");
+    expect(us.readPreference("admin.listDensity")).to.equal("roomy");
     expect(us.importLegacyPreferences(fake)).to.equal(false);
     expect(Array.from(store.keys())).to.deep.equal(["unrelated"]);
+  });
+
+  it("renames settings the profile kept under older names", () => {
+    us.writePreference("soundStatus", false);
+    us.writePreference("audioDescription", { "https://v.test/a.mp4": true });
+    const empty = {
+      length: 0,
+      key: () => null,
+      getItem: () => null,
+      removeItem: () => {},
+    };
+    expect(us.importLegacyPreferences(empty)).to.equal(true);
+    expect(us.readPreference("hax.sound")).to.equal(false);
+    expect(us.readPreference("media.audioDescription")).to.equal(true);
+    expect(us.readPreference("soundStatus")).to.equal(null);
+    expect(us.readPreference("audioDescription")).to.equal(null);
   });
 
   it("deleting one long-term key keeps the rest (the profile)", () => {

@@ -419,7 +419,7 @@ class HAX extends HTMLElement {
     let tray = globalThis.document.createElement("hax-tray");
     tray.hidePanelOps = this.hidePanelOps;
     tray.hideToolbar = this.hideToolbar;
-    this.elementAlign = readPreference("trayAlign", "");
+    this.elementAlign = readPreference("hax-tray.align", "");
     if (
       !this.elementAlign ||
       this.elementAlign == null ||

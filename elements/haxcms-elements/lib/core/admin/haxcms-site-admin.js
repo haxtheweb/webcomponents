@@ -31,9 +31,9 @@ import {
 const SAVED_FLAG_KEY = "haxcms-site-admin-saved";
 const SAVED_FLAG_MAX_AGE = 15000;
 /** which rail sections are opened out: a setting this browser keeps */
-const EXPANDED_KEY = "adminRailOpen";
+const EXPANDED_KEY = "haxcms-site-admin.railOpen";
 /** whether the rail is collapsed to icons: one setting for every admin rail */
-const COLLAPSED_KEY = "adminRailCollapsed";
+const COLLAPSED_KEY = "admin.railCollapsed";
 /**
  * A section's parts the rail lists: not the hidden steps (Structure's
  * import step only opens with the pages an import found).

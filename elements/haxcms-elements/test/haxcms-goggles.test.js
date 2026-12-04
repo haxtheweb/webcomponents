@@ -348,7 +348,7 @@ describe("haxcms-goggles (developer mode)", () => {
   it("warps out the goggles of the era the Future Traveler mark was left in", async () => {
     GogglesState.set({ on: true, lensOn: true, lens: "code" });
     const g = overlay();
-    writePreference("travelerEra", "steam");
+    writePreference("hax.travelerEra", "steam");
     // no mark on this page: the era comes from where the mark keeps it
     g._travelerFrom();
     expect(g._era).to.equal("steam");
@@ -372,7 +372,7 @@ describe("haxcms-goggles (developer mode)", () => {
     g._markAway(false);
     expect(mark.style.visibility).to.equal("");
     mark.remove();
-    clearPreference("travelerEra");
+    clearPreference("hax.travelerEra");
   });
 });
 

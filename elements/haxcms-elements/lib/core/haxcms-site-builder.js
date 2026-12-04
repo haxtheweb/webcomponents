@@ -1377,7 +1377,7 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
     // in-case we miss the initial state as opposed to a change event.
     // Only apply the platform preference on a first-ever visit (no stored
     // choice) so we never clobber an explicit light/dark override.
-    if (readPreference("darkMode", null) === null) {
+    if (readPreference("hax.darkMode", null) === null) {
       store.darkMode = globalThis.matchMedia
         ? globalThis.matchMedia("(prefers-color-scheme: dark)").matches
         : false;
@@ -1398,7 +1398,7 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
       Promise.resolve().then(() => {
         // preview's light / dark switch is for the preview only; never save it
         if (!store.previewMode && !store.inPreviewFrame) {
-          writePreference("darkMode", _mobx_val_0);
+          writePreference("hax.darkMode", _mobx_val_0);
         }
         if (_mobx_val_1) {
           globalThis.document.body.classList.add("dark-mode");

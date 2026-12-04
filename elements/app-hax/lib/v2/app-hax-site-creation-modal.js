@@ -2104,7 +2104,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
     if (this._suit) return;
     this._suit = "arriving";
     // the era setting (HAX_TRAVELER_ERA_KEY in hax-future-traveler-mark)
-    const era = readPreference("travelerEra", "now") || "now";
+    const era = readPreference("hax.travelerEra", "now") || "now";
     try {
       const { futureTraveler } =
         await import("@haxtheweb/hax-network-bar/lib/hax-future-traveler.js");

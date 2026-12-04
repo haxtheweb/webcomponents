@@ -44,14 +44,14 @@ describe("haxcms-goggles eras: each time period's tint and sounds", () => {
   });
   after(async () => {
     await emulateMedia({ reducedMotion: "no-preference" });
-    clearPreference("travelerEra");
+    clearPreference("hax.travelerEra");
   });
   afterEach(async () => {
     if (GogglesState.on) {
       GogglesState.set({ on: false, lensOn: true, lens: "code" });
       await takenOff();
     }
-    clearPreference("travelerEra");
+    clearPreference("hax.travelerEra");
   });
 
   it("has a feel for every era the Future Traveler visits", () => {
@@ -143,13 +143,13 @@ describe("haxcms-goggles eras: each time period's tint and sounds", () => {
   });
 
   it("plays HAX's sounds in the era he was left in, goggles on or off", () => {
-    writePreference("travelerEra", "terminal");
+    writePreference("hax.travelerEra", "terminal");
     expect(travelerEra()).to.equal("terminal");
     ["click", "success", "error", "coin"].forEach((s) =>
       expect(playHaxSound(s), s).to.be.above(0),
     );
     // today leaves its recordings to the store, and makes the rest
-    clearPreference("travelerEra");
+    clearPreference("hax.travelerEra");
     expect(travelerEra()).to.equal("now");
     expect(playHaxSound("success")).to.equal(0);
     expect(playHaxSound("undo")).to.be.above(0);
@@ -165,7 +165,7 @@ describe("haxcms-goggles eras: each time period's tint and sounds", () => {
     const real = store._playRecorded;
     store._playRecorded = () => recorded++;
     try {
-      writePreference("travelerEra", "wartime");
+      writePreference("hax.travelerEra", "wartime");
       store.playSound("success");
       store.playSound("error");
       // the era sounds are loaded and played them: no recording
@@ -173,7 +173,7 @@ describe("haxcms-goggles eras: each time period's tint and sounds", () => {
       await Promise.resolve();
       expect(recorded).to.equal(0);
       // today: the recordings
-      clearPreference("travelerEra");
+      clearPreference("hax.travelerEra");
       store.playSound("success");
       expect(recorded).to.equal(1);
     } finally {
@@ -184,7 +184,7 @@ describe("haxcms-goggles eras: each time period's tint and sounds", () => {
   });
 
   it("puts the goggles on in the era he was left in", async () => {
-    writePreference("travelerEra", "deco");
+    writePreference("hax.travelerEra", "deco");
     GogglesState.set({ on: true, lensOn: true, lens: "code" });
     const g = overlay();
     await g.updateComplete;
@@ -207,7 +207,7 @@ describe("haxcms-goggles eras: each time period's tint and sounds", () => {
     button.click();
     await g.updateComplete;
     expect(g._era).to.equal(HAX_TRAVELER_ERAS[1].id);
-    expect(readPreference("travelerEra")).to.equal(HAX_TRAVELER_ERAS[1].id);
+    expect(readPreference("hax.travelerEra")).to.equal(HAX_TRAVELER_ERAS[1].id);
     expect(
       g.shadowRoot.querySelector(".pod .lens.era").textContent.trim(),
     ).to.equal("Cave walls");

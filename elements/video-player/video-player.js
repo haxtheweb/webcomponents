@@ -18,9 +18,12 @@ import { SchemaBehaviors } from "@haxtheweb/schema-behaviors/schema-behaviors.js
 import { copyToClipboard } from "@haxtheweb/utils/lib/clipboard.js";
 import { removeThroughLast } from "@haxtheweb/utils/lib/safe-html.js";
 import {
-  readPreferenceEntry,
-  writePreferenceEntry,
+  readPreference,
+  writePreference,
 } from "@haxtheweb/utils/lib/user-preferences.js";
+
+/** whether this viewer wants audio description, for every video that has it */
+export const AUDIO_DESCRIPTION_PREFERENCE = "media.audioDescription";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
 import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
@@ -1629,13 +1632,14 @@ class VideoPlayer extends IntersectionObserverMixin(
   }
 
   /**
-   * Load this video's audio description setting (the audioDescription
-   * setting, one entry per source; @haxtheweb/utils/lib/user-preferences.js).
-   * willUpdate also runs on the server, where nothing is stored.
+   * Whether this viewer wants audio description: one setting for every
+   * video that has it (media.audioDescription,
+   * @haxtheweb/utils/lib/user-preferences.js). willUpdate also runs on the
+   * server, where nothing is stored.
    */
   _loadAudioDescriptionPreference() {
-    if (this.source && this.audioDescriptionSource) {
-      const saved = readPreferenceEntry("audioDescription", this.source, null);
+    if (this.audioDescriptionSource) {
+      const saved = readPreference(AUDIO_DESCRIPTION_PREFERENCE, null);
       if (typeof saved === "boolean") {
         this.audioDescriptionEnabled = saved;
       }
@@ -1643,14 +1647,13 @@ class VideoPlayer extends IntersectionObserverMixin(
   }
 
   /**
-   * Remember this video's audio description setting
+   * Remember the choice for every video with audio description
    */
   _saveAudioDescriptionPreference() {
-    if (this.source && this.audioDescriptionSource) {
+    if (this.audioDescriptionSource) {
       // Coerce to a boolean so we never store null/undefined
-      writePreferenceEntry(
-        "audioDescription",
-        this.source,
+      writePreference(
+        AUDIO_DESCRIPTION_PREFERENCE,
         !!this.audioDescriptionEnabled,
       );
     }

@@ -4156,7 +4156,7 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
     // registerFieldFeedback)
     this.__fieldFeedback = {};
     // the tray side this browser remembers (trayAlign), otherwise left
-    this.elementAlign = readPreference("trayAlign", "");
+    this.elementAlign = readPreference("hax-tray.align", "");
     if (!this.elementAlign || this.elementAlign == null) {
       this.elementAlign = "left";
     }

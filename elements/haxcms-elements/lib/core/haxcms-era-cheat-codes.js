@@ -55,7 +55,7 @@ const _t = (context, key) =>
   context && context.t && context.t[key] ? context.t[key] : ERA_CHEAT_T[key];
 
 // the setting that keeps his era (@haxtheweb/utils/lib/user-preferences.js)
-const ERA_KEY = "travelerEra";
+const ERA_KEY = "hax.travelerEra";
 const ERA_EVENT = "hax-future-traveler-era-changed";
 const Z = "var(--ddd-z-modal, 10000)";
 

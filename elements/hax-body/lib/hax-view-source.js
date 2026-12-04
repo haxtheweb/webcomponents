@@ -29,7 +29,7 @@ import {
 } from "@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js";
 
 // a setting, so Source opens in the format last used
-const FORMAT_KEY = "viewSourceFormat";
+const FORMAT_KEY = "hax-view-source.format";
 // same width the tool row turns icon-only at
 const NARROW = "(max-width: 800px)";
 // marked options: headings keep the ids HAX gives them, emails stay readable

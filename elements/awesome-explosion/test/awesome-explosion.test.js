@@ -8,7 +8,7 @@ import {
 describe("awesome-explosion test", () => {
   let element;
   beforeEach(async () => {
-    clearPreference("soundStatus");
+    clearPreference("hax.sound");
     delete globalThis.audio;
     element = await fixture(html`<awesome-explosion></awesome-explosion>`);
     // the constructor wires its event listeners inside a setTimeout
@@ -261,15 +261,15 @@ describe("awesome-explosion test", () => {
 
   describe("User preferences", () => {
     it("follows the browser's sound setting", async () => {
-      writePreference("soundStatus", false);
+      writePreference("hax.sound", false);
       const elOff = await fixture(
         html`<awesome-explosion></awesome-explosion>`,
       );
       expect(elOff.soundEnabled).to.be.false;
-      writePreference("soundStatus", true);
+      writePreference("hax.sound", true);
       const elOn = await fixture(html`<awesome-explosion></awesome-explosion>`);
       expect(elOn.soundEnabled).to.be.true;
-      clearPreference("soundStatus");
+      clearPreference("hax.sound");
     });
 
     it("moves its old sound key into the shared setting", async () => {
@@ -282,7 +282,7 @@ describe("awesome-explosion test", () => {
       expect(
         globalThis.localStorage.getItem("awesome-explosion-sound-enabled"),
       ).to.equal(null);
-      clearPreference("soundStatus");
+      clearPreference("hax.sound");
     });
 
     it("respects prefers-reduced-motion", async () => {

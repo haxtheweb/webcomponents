@@ -28,7 +28,8 @@ const eraSounds = () =>
   eraSoundsLoading ||
   (eraSoundsLoading = import("./ui/haxcms-goggles-eras.js"));
 // the era the Future Traveler was left in (hax-future-traveler-mark)
-const storedTravelerEra = () => readPreference("travelerEra", "now") || "now";
+const storedTravelerEra = () =>
+  readPreference("hax.travelerEra", "now") || "now";
 const MADE_SOUNDS = [
   "open",
   "close",
@@ -96,12 +97,12 @@ export function outlineOrderIds(items) {
 }
 // whether this browser remembers a sound setting
 function hasStoredSoundPreference() {
-  return typeof readPreference("soundStatus", null) === "boolean";
+  return typeof readPreference("hax.sound", null) === "boolean";
 }
 
 // the sound setting this browser remembers, or on unless on a phone
 function getDefaultSoundStatus() {
-  const saved = readPreference("soundStatus", null);
+  const saved = readPreference("hax.sound", null);
   return typeof saved === "boolean" ? saved : !DeviceDetails.mobileDevice();
 }
 
@@ -251,7 +252,7 @@ class Store {
     this.jwt = null;
     this.connectionValidated = false;
     this.soundStatus = getDefaultSoundStatus();
-    this.darkMode = !readPreference("darkMode", null)
+    this.darkMode = !readPreference("hax.darkMode", null)
       ? !!(
           globalThis.matchMedia &&
           globalThis.matchMedia("(prefers-color-scheme: dark)").matches
@@ -260,12 +261,12 @@ class Store {
     // dark mode and sound are one setting for the dashboard and every
     // site: follow a change made elsewhere (another tab, Settings on this
     // browser). Clearing leaves this page as it is until the next visit.
-    onPreferenceChanged("darkMode", (v) => {
+    onPreferenceChanged("hax.darkMode", (v) => {
       if (typeof v === "boolean" && v !== this.darkMode) {
         this.darkMode = v;
       }
     });
-    onPreferenceChanged("soundStatus", (v) => {
+    onPreferenceChanged("hax.sound", (v) => {
       if (typeof v === "boolean" && v !== this.soundStatus) {
         this.soundStatus = v;
       }

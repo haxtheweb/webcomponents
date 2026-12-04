@@ -48,7 +48,7 @@ import {
 import { sceneFor } from "./lib/future-traveler-ar-scenes.js";
 
 /** the setting that keeps the Future Traveler era you are on, and how it says it changed */
-const ERA_KEY = "travelerEra";
+const ERA_KEY = "hax.travelerEra";
 const ERA_EVENT = "hax-future-traveler-era-changed";
 /**
  * The models ship in this package (lib/models/, Apache-2.0, MediaPipe's

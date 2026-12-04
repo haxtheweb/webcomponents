@@ -29,7 +29,7 @@ const HAXCMSMobileMenuMixin = function (SuperClass) {
         ...this.t,
         siteNavigation: "Site navigation",
       };
-      let status = readPreference("mobileMenuOpen", null);
+      let status = readPreference("haxcms-mobile-menu.open", null);
       if (status !== null) {
         if (status === true) {
           this.menuOpen = true;
@@ -124,7 +124,7 @@ const HAXCMSMobileMenuMixin = function (SuperClass) {
     __HAXCMSMobileMenuClickToggle() {
       this.__HAXCMSMobileMenuToggle();
       // remembered when the person clicks it
-      writePreference("mobileMenuOpen", this.menuOpen);
+      writePreference("haxcms-mobile-menu.open", this.menuOpen);
     }
     __HAXCMSMobileMenuToggle() {
       if (this.menuOpen) {

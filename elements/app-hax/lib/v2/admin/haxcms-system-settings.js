@@ -42,9 +42,9 @@ import {
 } from "@haxtheweb/utils/lib/user-preferences.js";
 
 /** whether the section rail is collapsed to icons: one setting for every admin rail */
-const RAIL_COLLAPSED_KEY = "adminRailCollapsed";
+const RAIL_COLLAPSED_KEY = "admin.railCollapsed";
 /** the HAXcms version this browser last saw, for the one-time "updated" note */
-const LAST_SEEN_VERSION_KEY = "systemSettingsVersion";
+const LAST_SEEN_VERSION_KEY = "haxcms-system-settings.versionSeen";
 /** links from the update report must point at our own GitHub org */
 const TRUSTED_UPDATE_URL = "https://github.com/haxtheweb/";
 /** a release version, the only thing interpolated into update commands */

@@ -107,7 +107,7 @@ export class RetroTv extends LitElement {
     if (
       this.rememberPower &&
       readPreferenceEntry(
-        "retroTvPower",
+        "retro-tv.power",
         this.rememberPower,
         null,
         this.rememberPower,
@@ -270,7 +270,7 @@ export class RetroTv extends LitElement {
     ) {
       if (this.rememberPower) {
         writePreferenceEntry(
-          "retroTvPower",
+          "retro-tv.power",
           this.rememberPower,
           this.power ? "on" : "off",
           this.rememberPower,

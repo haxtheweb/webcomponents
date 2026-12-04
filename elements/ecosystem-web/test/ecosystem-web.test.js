@@ -163,11 +163,11 @@ describe("ecosystem-web", () => {
     await element.updateComplete;
     expect(element.getAttribute("data-layout")).to.equal("below");
     expect(below.getAttribute("aria-pressed")).to.equal("true");
-    expect(readPreference("ecosystemWebLayout")).to.equal("below");
+    expect(readPreference("ecosystem-web.layout")).to.equal("below");
     side.click();
     await element.updateComplete;
     expect(element.getAttribute("data-layout")).to.equal("side");
-    clearPreference("ecosystemWebLayout");
+    clearPreference("ecosystem-web.layout");
   });
 
   it("offers the same web as lists", async () => {

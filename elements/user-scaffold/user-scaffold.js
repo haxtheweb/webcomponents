@@ -1201,6 +1201,11 @@ export class UserScaffold extends HTMLElement {
           p.preferences[key] = prefs[key];
           changed = true;
         }
+        // an older name in the profile itself
+        out.drop.forEach((name) => {
+          delete p.preferences[name];
+          changed = true;
+        });
         remove.push(...out.remove);
       });
     } catch {

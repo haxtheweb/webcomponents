@@ -1044,7 +1044,7 @@ class PolarisFlexTheme extends HAXCMSOperationButtons(
       siteNavigation: "Site navigation",
     };
     // helps with user preference on side of screen for the tray
-    this.haxTrayAlignment = readPreference("trayAlign", "");
+    this.haxTrayAlignment = readPreference("hax-tray.align", "");
     this.windowControllersLoaded = new AbortController();
     globalThis.addEventListener &&
       globalThis.addEventListener(

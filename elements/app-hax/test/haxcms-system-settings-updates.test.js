@@ -173,12 +173,12 @@ describe("haxcms-system-settings Status ▸ Updates", () => {
   });
 
   it("notes an update once per browser", () => {
-    writePreference("systemSettingsVersion", "26.8.1");
+    writePreference("haxcms-system-settings.versionSeen", "26.8.1");
     el._checkUpdatedNotice("26.9.0");
     expect(el._updatedNotice).to.equal("26.9.0");
     const next = document.createElement("haxcms-system-settings");
     next._checkUpdatedNotice("26.9.0");
     expect(next._updatedNotice).to.equal("");
-    clearPreference("systemSettingsVersion");
+    clearPreference("haxcms-system-settings.versionSeen");
   });
 });

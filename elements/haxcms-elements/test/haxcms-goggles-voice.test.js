@@ -540,7 +540,7 @@ describe("haxcms-goggles-voice (point, then speak)", () => {
     v.run("travel");
     globalThis.removeEventListener("hax-future-traveler-era-changed", told);
     expect(era).to.be.a("string");
-    clearPreference("travelerEra");
+    clearPreference("hax.travelerEra");
     // "What is my learning": found, held, shown in X-ray
     v.run("whatIs", "", "my learning");
     expect(g.pointedAt).to.equal(mine);

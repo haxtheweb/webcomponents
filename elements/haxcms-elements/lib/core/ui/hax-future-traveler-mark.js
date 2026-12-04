@@ -15,7 +15,7 @@ import {
  * the setting that keeps the era you landed on, so every HAX screen shows
  * him in it (@haxtheweb/utils/lib/user-preferences.js)
  */
-export const HAX_TRAVELER_ERA_KEY = "travelerEra";
+export const HAX_TRAVELER_ERA_KEY = "hax.travelerEra";
 /** fired on globalThis when one mark changes era, so the others follow */
 const ERA_EVENT = "hax-future-traveler-era-changed";
 

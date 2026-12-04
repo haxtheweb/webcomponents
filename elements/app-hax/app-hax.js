@@ -71,7 +71,7 @@ function darkToggle(e) {
 
 function soundToggle() {
   store.soundStatus = !toJS(store.soundStatus);
-  writePreference("soundStatus", toJS(store.soundStatus));
+  writePreference("hax.sound", toJS(store.soundStatus));
   store.appEl.playSound("click");
 }
 
@@ -224,7 +224,7 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
         // in another time period (the Future Traveler's era, goggles on or
         // off) the era plays it; today plays the recordings, and makes the
         // sounds it has no recording of
-        const era = readPreference("travelerEra", "now") || "now";
+        const era = readPreference("hax.travelerEra", "now") || "now";
         if (
           era !== "now" ||
           [
@@ -971,7 +971,7 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
     });
     // manage dark mode
     // only set this initially if we don't have an app state of our own
-    if (readPreference("darkMode", null) === null) {
+    if (readPreference("hax.darkMode", null) === null) {
       store.darkMode = globalThis.matchMedia(
         "(prefers-color-scheme: dark)",
       ).matches;
@@ -980,7 +980,7 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       const _mobx_val_0 = toJS(store.darkMode);
       const _mobx_val_1 = toJS(store.darkMode);
       Promise.resolve().then(() => {
-        writePreference("darkMode", _mobx_val_0);
+        writePreference("hax.darkMode", _mobx_val_0);
         requestAnimationFrame(() => {
           if (_mobx_val_1) {
             globalThis.document.body.classList.add("dark-mode");

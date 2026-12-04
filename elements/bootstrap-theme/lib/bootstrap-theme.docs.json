@@ -29,44 +29,12 @@
       "default": "true",
       "description": "",
       "hax": null
-    },
-    {
-      "name": "color-theme",
-      "property": "colorTheme",
-      "type": "number",
-      "default": "",
-      "description": "",
-      "hax": null
-    },
-    {
-      "name": "hideUserStylesMenu",
-      "property": "hideUserStylesMenu",
-      "type": "boolean",
-      "default": "true",
-      "description": "",
-      "hax": null
-    },
-    {
-      "name": "font-size",
-      "property": "fontSize",
-      "type": "number",
-      "default": "",
-      "description": "",
-      "hax": null
-    },
-    {
-      "name": "font-family",
-      "property": "fontFamily",
-      "type": "number",
-      "default": "",
-      "description": "",
-      "hax": null
     }
   ],
   "slots": [],
   "events": [],
   "hax": {},
-  "surfaceHash": "8db6b5725ce2",
+  "surfaceHash": "53004be55151",
   "walkthroughs": [],
   "videos": [],
   "motion": {

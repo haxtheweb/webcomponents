@@ -1359,7 +1359,7 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
       globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const commit = () => {
       HAXStore.elementAlign = direction;
-      writePreference("trayAlign", direction);
+      writePreference("hax-tray.align", direction);
     };
     if (
       this.__sliding ||

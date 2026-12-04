@@ -12,6 +12,8 @@ import {
   onPreferenceChanged,
   registerPreference,
   setPreferenceStorage,
+  HAX_PREFERENCES,
+  PREFERENCE_KEY_PATTERN,
 } from "../lib/user-preferences.js";
 
 // a Storage of its own so the real one is never touched
@@ -41,13 +43,13 @@ describe("user-preferences", () => {
   });
 
   it("keeps settings in the user-scaffold profile", () => {
-    expect(readPreference("darkMode")).to.equal(null);
-    expect(readPreference("darkMode", false)).to.equal(false);
-    writePreference("darkMode", true);
-    expect(readPreference("darkMode")).to.equal(true);
+    expect(readPreference("hax.darkMode")).to.equal(null);
+    expect(readPreference("hax.darkMode", false)).to.equal(false);
+    writePreference("hax.darkMode", true);
+    expect(readPreference("hax.darkMode")).to.equal(true);
     const p = profileIn(s);
     expect(p.v).to.equal(1);
-    expect(p.preferences.darkMode).to.equal(true);
+    expect(p.preferences["hax.darkMode"]).to.equal(true);
     // the same new profile user-scaffold makes
     expect(p.sites).to.deep.equal({});
     expect(p.migrations.readingProgress).to.be.a("string");
@@ -61,19 +63,19 @@ describe("user-preferences", () => {
         profile: { v: 1, preferences: {}, sites: { a: { url: "x" } } },
       }),
     );
-    writePreference("soundStatus", false);
+    writePreference("hax.sound", false);
     const memory = JSON.parse(s.getItem(LT_MEMORY_KEY));
     expect(memory.other).to.equal(5);
     expect(memory.profile.sites.a.url).to.equal("x");
-    expect(memory.profile.preferences.soundStatus).to.equal(false);
+    expect(memory.profile.preferences["hax.sound"]).to.equal(false);
   });
 
   it("moves an old key in on first read and removes it", () => {
     s.setItem("app-hax-darkMode", "true");
     s.setItem("outline-designer-density", "roomy");
-    expect(readPreference("darkMode")).to.equal(true);
+    expect(readPreference("hax.darkMode")).to.equal(true);
     expect(s.getItem("app-hax-darkMode")).to.equal(null);
-    expect(readPreference("listDensity")).to.equal("roomy");
+    expect(readPreference("admin.listDensity")).to.equal("roomy");
     expect(s.getItem("outline-designer-density")).to.equal(null);
   });
 
@@ -81,74 +83,118 @@ describe("user-preferences", () => {
     // the first old key found wins, and every one is removed
     s.setItem("haxcms-site-admin-rail-collapsed", "1");
     s.setItem("haxcms-system-settings-rail-collapsed", "0");
-    expect(readPreference("adminRailCollapsed")).to.equal(false);
+    expect(readPreference("admin.railCollapsed")).to.equal(false);
     expect(s.getItem("haxcms-site-admin-rail-collapsed")).to.equal(null);
     expect(s.getItem("haxcms-system-settings-rail-collapsed")).to.equal(null);
   });
 
-  it("keeps a numbered choice by name, whichever menu numbered it", () => {
-    s.setItem("haxcms-bootstrap-userPref-colorTheme", "1");
-    expect(readPreference("readingColors")).to.equal("night");
-    clearPreference("readingColors");
+  it("keeps a numbered choice by name, from the older text menus", () => {
     s.setItem("haxcms-userPref-colorTheme", "1");
-    expect(readPreference("readingColors")).to.equal("sepia");
+    s.setItem("haxcms-bootstrap-userPref-fontSize", "4");
+    expect(readPreference("reading.page")).to.equal("sepia");
+    // five steps became four
+    expect(readPreference("reading.size")).to.equal(3);
+  });
+
+  it("renames a setting the profile kept under an older name", () => {
+    s.setItem(
+      LT_MEMORY_KEY,
+      JSON.stringify({
+        profile: {
+          v: 1,
+          preferences: {
+            darkMode: true,
+            gettingStarted: { sam: "done" },
+            audioDescription: { "https://v.test/a.mp4": false },
+          },
+        },
+      }),
+    );
+    expect(readPreference("hax.darkMode")).to.equal(true);
+    expect(readPreference("app-hax.gettingStarted")).to.deep.equal({
+      sam: "done",
+    });
+    expect(readPreference("media.audioDescription")).to.equal(false);
+    expect(Object.keys(profileIn(s).preferences).sort()).to.deep.equal([
+      "app-hax.gettingStarted",
+      "hax.darkMode",
+      "media.audioDescription",
+    ]);
+  });
+
+  it("audio description is one choice: on if it was on for any video", () => {
+    s.setItem("video-player-ad-https://v.test/a.mp4", "false");
+    s.setItem("video-player-ad-https://v.test/b.mp4", "true");
+    expect(readPreference("media.audioDescription")).to.equal(true);
+    expect(s.getItem("video-player-ad-https://v.test/a.mp4")).to.equal(null);
+    expect(s.getItem("video-player-ad-https://v.test/b.mp4")).to.equal(null);
+  });
+
+  it("names every setting <tag-or-system>.<camelCaseName>", () => {
+    Object.keys(HAX_PREFERENCES).forEach((key) =>
+      expect(PREFERENCE_KEY_PATTERN.test(key), key).to.equal(true),
+    );
+    expect(registerPreference("myThing", {})).to.equal(false);
+    expect(registerPreference("my-element.some-thing", {})).to.equal(false);
+    expect(registerPreference("my-element.someThing", {})).to.equal(true);
   });
 
   it("an old key replaces a profile copy once where it is newer", () => {
     s.setItem(
       LT_MEMORY_KEY,
       JSON.stringify({
-        profile: { v: 1, preferences: { darkMode: false, listDensity: "x" } },
+        profile: {
+          v: 1,
+          preferences: { "hax.darkMode": false, "admin.listDensity": "x" },
+        },
       }),
     );
     s.setItem("app-hax-darkMode", "true");
     s.setItem("outline-designer-density", "roomy");
-    expect(readPreference("darkMode")).to.equal(true);
+    expect(readPreference("hax.darkMode")).to.equal(true);
     // the profile wins for the rest
-    expect(readPreference("listDensity")).to.equal("x");
+    expect(readPreference("admin.listDensity")).to.equal("x");
     expect(s.getItem("outline-designer-density")).to.equal(null);
   });
 
   it("drops an unreadable old key and keeps the default", () => {
     s.setItem("hax-tray-elementAlign", "{oops");
-    expect(readPreference("trayAlign", "left")).to.equal("left");
+    expect(readPreference("hax-tray.align", "left")).to.equal("left");
     expect(s.getItem("hax-tray-elementAlign")).to.equal(null);
   });
 
   it("keeps one entry per thing in a map setting", () => {
-    s.setItem("video-player-ad-https://v.test/a.mp4", "true");
-    expect(
-      readPreferenceEntry("audioDescription", "https://v.test/a.mp4"),
-    ).to.equal(true);
-    expect(s.getItem("video-player-ad-https://v.test/a.mp4")).to.equal(null);
-    writePreferenceEntry("audioDescription", "https://v.test/b.mp4", false);
-    expect(readPreference("audioDescription")).to.deep.equal({
-      "https://v.test/a.mp4": true,
-      "https://v.test/b.mp4": false,
+    s.setItem("rpg-character-avatar:sam", "abc");
+    expect(readPreferenceEntry("rpg-character.avatars", "sam")).to.equal("abc");
+    expect(s.getItem("rpg-character-avatar:sam")).to.equal(null);
+    writePreferenceEntry("rpg-character.avatars", "lee", "xyz");
+    expect(readPreference("rpg-character.avatars")).to.deep.equal({
+      sam: "abc",
+      lee: "xyz",
     });
-    writePreferenceEntry("audioDescription", "https://v.test/a.mp4", null);
-    writePreferenceEntry("audioDescription", "https://v.test/b.mp4", null);
-    expect(readPreference("audioDescription")).to.equal(null);
+    writePreferenceEntry("rpg-character.avatars", "sam", null);
+    writePreferenceEntry("rpg-character.avatars", "lee", null);
+    expect(readPreference("rpg-character.avatars")).to.equal(null);
   });
 
   it("moves an entry kept under an author-named key", () => {
     s.setItem("my-tv", "off");
     expect(
-      readPreferenceEntry("retroTvPower", "my-tv", "on", "my-tv"),
+      readPreferenceEntry("retro-tv.power", "my-tv", "on", "my-tv"),
     ).to.equal("off");
     expect(s.getItem("my-tv")).to.equal(null);
   });
 
   it("announces writes and clears, once per change", () => {
     const seen = [];
-    const stop = onPreferenceChanged("travelerEra", (v, d) =>
+    const stop = onPreferenceChanged("hax.travelerEra", (v, d) =>
       seen.push([v, d.source]),
     );
-    writePreference("travelerEra", "neon");
-    writePreference("travelerEra", "neon");
-    clearPreference("travelerEra");
+    writePreference("hax.travelerEra", "neon");
+    writePreference("hax.travelerEra", "neon");
+    clearPreference("hax.travelerEra");
     stop();
-    writePreference("travelerEra", "rome");
+    writePreference("hax.travelerEra", "rome");
     expect(seen).to.deep.equal([
       ["neon", "write"],
       [undefined, "clear"],
@@ -156,29 +202,29 @@ describe("user-preferences", () => {
   });
 
   it("clearing a setting removes its old keys as well", () => {
-    writePreference("darkMode", true);
+    writePreference("hax.darkMode", true);
     s.setItem("app-hax-darkMode", "false");
     s.setItem("rpg-character-avatar:sam", "abc");
-    clearPreference("darkMode");
-    clearPreference("avatars");
-    expect(readPreference("darkMode")).to.equal(null);
+    clearPreference("hax.darkMode");
+    clearPreference("rpg-character.avatars");
+    expect(readPreference("hax.darkMode")).to.equal(null);
     expect(s.getItem("app-hax-darkMode")).to.equal(null);
     expect(s.getItem("rpg-character-avatar:sam")).to.equal(null);
   });
 
   it("lists every setting, registered ones first, and clears them all", () => {
-    registerPreference("siteThing", { group: "other" });
-    writePreference("unknownThing", 1);
-    writePreference("soundStatus", false);
+    registerPreference("my-site.thing", { group: "other" });
+    writePreference("my-element.thing", 1);
+    writePreference("hax.sound", false);
     s.setItem("hax-future-traveler-era", "egypt");
     const list = listPreferences();
     expect(list.map((i) => i.key)).to.deep.equal([
-      "soundStatus",
-      "travelerEra",
-      "unknownThing",
+      "hax.sound",
+      "hax.travelerEra",
+      "my-element.thing",
     ]);
     expect(list[1]).to.deep.equal({
-      key: "travelerEra",
+      key: "hax.travelerEra",
       group: "display",
       value: "egypt",
     });
@@ -188,9 +234,9 @@ describe("user-preferences", () => {
     clearAllPreferences();
     stop();
     expect(cleared).to.include.members([
-      "soundStatus",
-      "travelerEra",
-      "unknownThing",
+      "hax.sound",
+      "hax.travelerEra",
+      "my-element.thing",
     ]);
     expect(listPreferences()).to.deep.equal([]);
     expect(s.getItem("haxcms-goggles-lens")).to.equal(null);
@@ -199,7 +245,7 @@ describe("user-preferences", () => {
   it("goes through user-scaffold when it is on the page", () => {
     setPreferenceStorage(null);
     const saved = globalThis.UserScaffold;
-    const prefs = { darkMode: false };
+    const prefs = { "hax.darkMode": false };
     globalThis.UserScaffold = {
       instance: {
         readProfile: () => ({ preferences: { ...prefs } }),
@@ -212,11 +258,11 @@ describe("user-preferences", () => {
       },
     };
     try {
-      expect(readPreference("darkMode")).to.equal(false);
-      writePreference("darkMode", true);
-      expect(prefs.darkMode).to.equal(true);
-      clearPreference("darkMode");
-      expect("darkMode" in prefs).to.equal(false);
+      expect(readPreference("hax.darkMode")).to.equal(false);
+      writePreference("hax.darkMode", true);
+      expect(prefs["hax.darkMode"]).to.equal(true);
+      clearPreference("hax.darkMode");
+      expect("hax.darkMode" in prefs).to.equal(false);
     } finally {
       globalThis.UserScaffold = saved;
     }
@@ -228,10 +274,16 @@ describe("user-preferences", () => {
       seen.push([d.key, v, d.source]),
     );
     const before = JSON.stringify({
-      profile: { v: 1, preferences: { darkMode: false, soundStatus: true } },
+      profile: {
+        v: 1,
+        preferences: { "hax.darkMode": false, "hax.sound": true },
+      },
     });
     const after = JSON.stringify({
-      profile: { v: 1, preferences: { darkMode: true, soundStatus: true } },
+      profile: {
+        v: 1,
+        preferences: { "hax.darkMode": true, "hax.sound": true },
+      },
     });
     globalThis.dispatchEvent(
       new StorageEvent("storage", {
@@ -243,7 +295,7 @@ describe("user-preferences", () => {
     await Promise.resolve();
     await Promise.resolve();
     stop();
-    expect(seen).to.deep.equal([["darkMode", true, "storage"]]);
+    expect(seen).to.deep.equal([["hax.darkMode", true, "storage"]]);
     expect(PREFERENCE_EVENT).to.equal("hax-preference-changed");
   });
 });

@@ -815,7 +815,7 @@ function renderPageDetailsIntro(host) {
  * the setting for "the callout has explained page details"; it is
  * remembered per browser once either callout button is used
  */
-export const PAGE_DETAILS_INTRO_KEY = "pageDetailsIntro";
+export const PAGE_DETAILS_INTRO_KEY = "page-break.pageDetailsIntro";
 
 function pageDetailsIntroSeen() {
   return readPreference(PAGE_DETAILS_INTRO_KEY, false) === true;

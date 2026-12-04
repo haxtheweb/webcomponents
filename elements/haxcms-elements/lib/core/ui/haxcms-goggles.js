@@ -209,7 +209,7 @@ const withoutComments = (text) => {
  * lenses back on, uses it, here and after a reload. Only the developer's own
  * browser keeps it, next to the developer mode switch.
  */
-export const GOGGLES_LENS_KEY = "gogglesLens";
+export const GOGGLES_LENS_KEY = "goggles.lens";
 const LENS_IDS = ["code", "makers", "flag", "translate", "person"];
 const remembered = () => {
   const saved = readPreference(GOGGLES_LENS_KEY, null);
@@ -755,7 +755,7 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
   }
   /** the era kept by the Future Traveler's mark (hax-future-traveler-mark) */
   _storedEra() {
-    return readPreference("travelerEra", "now") || "now";
+    return readPreference("hax.travelerEra", "now") || "now";
   }
   /*
    * Working in a time period should feel like it: the era tints the goggles
@@ -786,7 +786,7 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
   // another tab moved him (hax-preference-changed from that tab's storage)
   _eraStored(e) {
     const d = e && e.detail;
-    if (d && d.key === "travelerEra" && d.source === "storage") {
+    if (d && d.key === "hax.travelerEra" && d.source === "storage") {
       this._eraMoved({ detail: { era: d.value || "now" } });
     }
   }
@@ -806,7 +806,7 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
     const ids = HAX_TRAVELER_ERAS.map((e) => e.id);
     const era = ids[(ids.indexOf(this._era) + 1) % ids.length];
     // storage can be off: the era still changes for as long as they are on
-    writePreference("travelerEra", era === "now" ? undefined : era);
+    writePreference("hax.travelerEra", era === "now" ? undefined : era);
     globalThis.dispatchEvent(
       new CustomEvent("hax-future-traveler-era-changed", {
         detail: { era: era, source: this },

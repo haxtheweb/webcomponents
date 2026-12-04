@@ -163,8 +163,8 @@ const chord = (name) => "Ctrl⇧" + CMS_CHORDS[name];
 // developer mode (the goggles) and the lens they remember
 // (ui/haxcms-goggles.js), settings this browser keeps; the lens is
 // forgotten with developer mode
-const DEVELOPER_MODE_KEY = "developerMode";
-const GOGGLES_LENS_KEY = "gogglesLens";
+const DEVELOPER_MODE_KEY = "goggles.developerMode";
+const GOGGLES_LENS_KEY = "goggles.lens";
 
 /**
  * `haxcms-site-editor-ui`
@@ -4131,7 +4131,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
   soundToggle() {
     const status = !toJS(store.soundStatus);
     store.soundStatus = status;
-    writePreference("soundStatus", status);
+    writePreference("hax.sound", status);
     if (!status) {
       store.toast(this.t.soundOffToast, 2000, { fire: true });
     } else {

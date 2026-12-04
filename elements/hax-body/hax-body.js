@@ -47,7 +47,7 @@ let gravityScrollTimer = null;
 const maxStep = 25;
 const edgeSize = 200;
 // the setting that remembers whether More tools is open on the block bar
-const HAX_BLOCK_BAR_MORE_KEY = "blockBarMore";
+const HAX_BLOCK_BAR_MORE_KEY = "hax-body.blockBarMore";
 const HAX_MOTION_EASE = "cubic-bezier(0.2, 0, 0, 1)";
 // inline text formatting: clicking inside one of these activates the block
 // around it (a link is edited from the selection bubble, not as a block)

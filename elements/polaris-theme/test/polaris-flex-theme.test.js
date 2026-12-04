@@ -14,7 +14,7 @@ import "../lib/polaris-flex-theme.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import { forceThemeReveal } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSThemeA11yTestHelpers.js";
 
-const LS_KEY = "mobileMenuOpen";
+const LS_KEY = "haxcms-mobile-menu.open";
 
 function makeManifest() {
   return {

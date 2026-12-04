@@ -435,7 +435,7 @@ class AwesomeExplosion extends I18NMixin(DDDSuper(LitElement)) {
       : false;
 
     // the sound setting HAX's other sounds follow, when this browser has one
-    const userSoundPref = readPreference("soundStatus", null);
+    const userSoundPref = readPreference("hax.sound", null);
     if (typeof userSoundPref === "boolean") {
       this.soundEnabled = userSoundPref;
     }

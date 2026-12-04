@@ -23,7 +23,7 @@ import {
  * `hax-consent-changed` on globalThis with `{ service, value }` so open
  * players and settings panels follow along.
  */
-const STORE_KEY = "consent";
+const STORE_KEY = "hax.consent";
 
 class HaxConsentStore {
   constructor() {

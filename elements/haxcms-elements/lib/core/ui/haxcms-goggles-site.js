@@ -30,7 +30,7 @@ import { readPreference } from "@haxtheweb/utils/lib/user-preferences.js";
 import { store } from "../haxcms-site-store.js";
 
 // the lens the goggles remember (GOGGLES_LENS_KEY in haxcms-goggles.js)
-const LENS_KEY = "gogglesLens";
+const LENS_KEY = "goggles.lens";
 const BUILT_IN = ["code", "makers", "flag", "translate"];
 export const GOGGLES_COMMAND = ">developer/goggles";
 const T = {

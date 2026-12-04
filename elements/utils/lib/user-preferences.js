@@ -51,6 +51,8 @@ const indexed = (key, choices) => ({
   key,
   read: (raw) => choices[JSON.parse(raw)],
 });
+// a setting the profile already kept under an older, un-namespaced name
+const profile = (name, read = (v) => v) => ({ profile: name, read });
 // a map setting whose entries were each kept under their own key
 const prefixed = (prefix, read) => ({
   match: (k) => (k.indexOf(prefix) === 0 ? k.slice(prefix.length) : null),
@@ -59,134 +61,177 @@ const prefixed = (prefix, read) => ({
 });
 
 /**
+ * How a setting is named: `<namespace>.<name>`. The namespace is the
+ * element's tag when one element owns it (`a11y-media-player.transcript`)
+ * or a system's name when several share it (`hax`, `reading`, `media`,
+ * `goggles`, `admin`); the name is camelCase. Two elements can't collide,
+ * and a site's own element registers under its own tag.
+ */
+export const PREFERENCE_KEY_PATTERN =
+  /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*\.[a-z][a-zA-Z0-9]*$/;
+
+/**
  * Every setting a HAX browser remembers. group sorts the Settings on this
- * browser view; legacy lists the old keys (first one found wins); a map
- * setting keeps one entry per thing (video, person, panel) and `entries`
- * says how each entry was kept before. preferLegacy: the old key is newer
- * than a copy the profile may already hold, so it wins once.
+ * browser view; legacy lists where it was kept before (old localStorage
+ * keys, or an older name in the profile; first one found wins); a map
+ * setting keeps one entry per thing (person, panel, TV) and `entries` says
+ * how each entry was kept before. preferLegacy: the old key is newer than a
+ * copy the profile may already hold, so it wins once.
  */
 export const HAX_PREFERENCES = {
-  darkMode: {
+  // HAX as a whole: the dashboard and every site
+  "hax.darkMode": {
     group: "display",
     preferLegacy: true,
-    legacy: [json("app-hax-darkMode")],
+    legacy: [json("app-hax-darkMode"), profile("darkMode")],
   },
-  soundStatus: {
+  "hax.sound": {
     group: "display",
     preferLegacy: true,
     legacy: [
       json("app-hax-soundStatus"),
+      profile("soundStatus"),
       bool("awesome-explosion-sound-enabled"),
     ],
   },
-  readingFontSize: {
-    group: "reading",
-    legacy: [
-      json("haxcms-userPref-fontSize"),
-      json("haxcms-bootstrap-userPref-fontSize"),
-    ],
-  },
-  readingFont: {
-    group: "reading",
-    legacy: [
-      indexed("haxcms-userPref-fontFamily", ["serif", "sans"]),
-      indexed("haxcms-bootstrap-userPref-fontFamily", ["sans", "mono"]),
-    ],
-  },
-  readingColors: {
-    group: "reading",
-    legacy: [
-      indexed("haxcms-userPref-colorTheme", ["day", "sepia", "night"]),
-      indexed("haxcms-bootstrap-userPref-colorTheme", [
-        "day",
-        "night",
-        "palenight",
-      ]),
-    ],
-  },
-  travelerEra: {
+  "hax.travelerEra": {
     group: "display",
     legacy: [text("hax-future-traveler-era")],
   },
-  audioDescription: {
-    group: "media",
-    map: true,
-    entries: prefixed("video-player-ad-", (raw) => raw === "true"),
+  // reading: every theme that offers Text settings (HAXCMSReadingSettingsMixin)
+  "reading.size": {
+    group: "reading",
+    // the older menus had five steps (0-4, 1 normal); reading has four
+    legacy: [
+      {
+        key: "haxcms-userPref-fontSize",
+        read: (raw) => Math.min(3, JSON.parse(raw)),
+      },
+      {
+        key: "haxcms-bootstrap-userPref-fontSize",
+        read: (raw) => Math.min(3, JSON.parse(raw)),
+      },
+    ],
   },
-  // the profile key the media player already used, kept as it is
-  "a11y-media-transcript-layout": {
-    group: "media",
-    legacy: [json("a11y-media-transcript-layout")],
+  "reading.font": {
+    group: "reading",
+    legacy: [
+      indexed("haxcms-userPref-fontFamily", ["serif", "sans"]),
+      indexed("haxcms-bootstrap-userPref-fontFamily", ["sans", "sans"]),
+    ],
   },
-  slideDeckNarration: {
+  "reading.width": { group: "reading" },
+  "reading.spacing": { group: "reading" },
+  // light, paper or sepia; dark is hax.darkMode
+  "reading.page": {
+    group: "reading",
+    legacy: [
+      indexed("haxcms-userPref-colorTheme", ["light", "sepia", undefined]),
+      indexed("haxcms-bootstrap-userPref-colorTheme", [
+        "light",
+        undefined,
+        undefined,
+      ]),
+    ],
+  },
+  "reading.dim": { group: "reading" },
+  "reading.texture": { group: "reading" },
+  "reading.textureStrength": { group: "reading" },
+  // video and audio
+  "media.audioDescription": {
+    group: "media",
+    // was one choice per video: on if it was on for any of them
+    legacy: [
+      profile("audioDescription", (v) =>
+        v && typeof v === "object"
+          ? Object.values(v).some((x) => x === true)
+          : v === true,
+      ),
+      {
+        prefix: "video-player-ad-",
+        read: (raws) => raws.some((r) => r === "true"),
+      },
+    ],
+  },
+  "a11y-media-player.transcript": {
+    group: "media",
+    legacy: [
+      json("a11y-media-transcript-layout"),
+      profile("a11y-media-transcript-layout"),
+    ],
+  },
+  "slide-deck.narration": {
     group: "media",
     legacy: [json("slide-deck-narration")],
   },
-  retroTvPower: {
+  "retro-tv.power": {
     group: "media",
     map: true,
     // the page author named each TV's old key (remember-power)
     entries: { match: () => null, entry: (sub) => sub, read: (raw) => raw },
   },
-  trayAlign: {
+  // the editor
+  "hax-tray.align": {
     group: "editor",
     legacy: [json("hax-tray-elementAlign")],
   },
-  blockBarMore: {
+  "hax-body.blockBarMore": {
     group: "editor",
     legacy: [flag("hax-block-bar-more")],
   },
-  viewSourceFormat: {
+  "hax-view-source.format": {
     group: "editor",
     legacy: [text("hax-view-source-format")],
   },
-  listDensity: {
+  // layout: admin screens share density and the rail
+  "admin.listDensity": {
     group: "layout",
     legacy: [
       text("outline-designer-density"),
       text("haxcms-site-reports-density"),
     ],
   },
-  adminRailCollapsed: {
+  "admin.railCollapsed": {
     group: "layout",
     legacy: [
       flag("haxcms-system-settings-rail-collapsed"),
       flag("haxcms-site-admin-rail-collapsed"),
     ],
   },
-  adminRailOpen: {
+  "haxcms-site-admin.railOpen": {
     group: "layout",
     legacy: [json("haxcms-site-admin-rail-open")],
   },
-  mobileMenuOpen: {
+  "haxcms-mobile-menu.open": {
     group: "layout",
     legacy: [json("hax-mobile-menu-menuOpen")],
   },
-  appInstallerTvMin: {
+  "hax-app-installer.tvMinimized": {
     group: "layout",
     legacy: [flag("hax-app-installer-tv-min")],
   },
-  appInstallerKit: {
+  "hax-app-installer.kit": {
     group: "layout",
     legacy: [text("hax-app-installer-kit")],
   },
-  ecosystemWebLayout: {
+  "ecosystem-web.layout": {
     group: "layout",
     legacy: [text("ecosystem-web-layout")],
   },
-  developerMode: {
+  // the goggles
+  "goggles.developerMode": {
     group: "goggles",
     legacy: [json("haxcms-developer-mode")],
   },
-  gogglesLens: {
+  "goggles.lens": {
     group: "goggles",
     legacy: [json("haxcms-goggles-lens")],
   },
-  gogglesLanguage: {
+  "goggles.language": {
     group: "goggles",
     legacy: [json("haxcms-goggles-translate-lang")],
   },
-  gogglesPanels: {
+  "goggles.panels": {
     group: "goggles",
     map: true,
     entries: {
@@ -202,23 +247,26 @@ export const HAX_PREFERENCES = {
       read: (raw) => JSON.parse(raw),
     },
   },
-  avatars: {
+  "rpg-character.avatars": {
     group: "people",
     map: true,
     entries: prefixed("rpg-character-avatar:", (raw) => raw || undefined),
   },
-  gettingStarted: {
+  // seen once
+  "app-hax.gettingStarted": {
     group: "seen",
+    legacy: [profile("gettingStarted")],
   },
-  pageDetailsIntro: {
+  "page-break.pageDetailsIntro": {
     group: "seen",
     legacy: [{ key: "haxcms-page-details-intro", read: (r) => r === "seen" }],
   },
-  systemSettingsVersion: {
+  "haxcms-system-settings.versionSeen": {
     group: "seen",
     legacy: [text("haxcms-system-settings-last-version")],
   },
-  consent: {
+  // privacy
+  "hax.consent": {
     group: "privacy",
     legacy: [json("hax-consent")],
   },
@@ -226,14 +274,25 @@ export const HAX_PREFERENCES = {
 
 /**
  * Add a setting to the registry (a site's own element, a plugin). Its old
- * keys migrate the same way. A key already registered is left as it is.
+ * keys migrate the same way. A key already registered, or one that isn't
+ * named `<tag-or-system>.<camelCaseName>` (PREFERENCE_KEY_PATTERN), is left
+ * out.
  * @param {string} key
  * @param {object} def { group, legacy, map, entries, preferLegacy }
+ * @returns {boolean} whether it was added
  */
 export function registerPreference(key, def = {}) {
-  if (key && !HAX_PREFERENCES[key]) {
-    HAX_PREFERENCES[key] = Object.assign({ group: "other" }, def);
+  if (!key || HAX_PREFERENCES[key]) {
+    return false;
   }
+  if (!PREFERENCE_KEY_PATTERN.test(key)) {
+    globalThis.console?.warn?.(
+      `registerPreference: "${key}" is not <tag-or-system>.<camelCaseName>`,
+    );
+    return false;
+  }
+  HAX_PREFERENCES[key] = Object.assign({ group: "other" }, def);
+  return true;
 }
 
 /* ---------- storage ---------- */
@@ -417,17 +476,18 @@ function keysOf(s) {
 const migrated = new Set();
 
 /**
- * Copy the old keys of one setting into a preferences object and list the
- * keys to remove. Pure apart from reading `storage`, so user-scaffold can run
- * it on its own profile (importLegacyPreferences).
+ * Copy where one setting was kept before into a preferences object, and
+ * list the old localStorage keys and the older profile names to remove.
+ * Pure apart from reading `storage`, so user-scaffold can run it on its own
+ * profile (importLegacyPreferences).
  * @param {object} prefs the profile's preferences (changed in place)
  * @param {string} key the setting
  * @param {Storage} storage
- * @returns {{changed: boolean, remove: string[]}}
+ * @returns {{changed: boolean, remove: string[], drop: string[]}}
  */
 export function adoptLegacy(prefs, key, storage) {
   const def = HAX_PREFERENCES[key];
-  const out = { changed: false, remove: [] };
+  const out = { changed: false, remove: [], drop: [] };
   if (!def || !storage) {
     return out;
   }
@@ -467,13 +527,32 @@ export function adoptLegacy(prefs, key, storage) {
     return out;
   }
   (def.legacy || []).forEach((old) => {
-    const raw = get(old.key);
-    if (raw === null) {
-      return;
+    let raw = null;
+    if (old.profile) {
+      // an older name in the profile itself
+      if (!(old.profile in prefs) || old.profile === key) {
+        return;
+      }
+      raw = prefs[old.profile];
+      delete prefs[old.profile];
+      out.drop.push(old.profile);
+    } else if (old.prefix) {
+      // one key per thing (per video): read all of them together
+      const keys = keysOf(storage).filter((k) => k.indexOf(old.prefix) === 0);
+      if (!keys.length) {
+        return;
+      }
+      raw = keys.map(get);
+      out.remove.push(...keys);
+    } else {
+      raw = get(old.key);
+      if (raw === null) {
+        return;
+      }
+      out.remove.push(old.key);
     }
-    out.remove.push(old.key);
     const have = key in prefs && prefs[key] !== undefined;
-    // first old key found wins; preferLegacy lets it replace a profile copy once
+    // first old place found wins; preferLegacy lets it replace a profile copy once
     if ((!have || def.preferLegacy) && !out.changed) {
       try {
         const v = old.read(raw);
@@ -504,22 +583,36 @@ function ensure(key) {
     }
     migrated.add(key);
   } else {
-    const found = def.legacy.some((old) => {
-      try {
-        return s.getItem(old.key) !== null;
-      } catch {
-        return false;
-      }
-    });
+    // keys kept one per thing are scanned for once per page
+    const scan = def.legacy.some((old) => old.prefix) && !migrated.has(key);
+    migrated.add(key);
+    let names = null;
+    const found =
+      scan ||
+      def.legacy.some((old) => {
+        if (old.profile) {
+          names = names || allPreferences();
+          return old.profile in names;
+        }
+        if (old.prefix) {
+          return false;
+        }
+        try {
+          return s.getItem(old.key) !== null;
+        } catch {
+          return false;
+        }
+      });
     if (!found) {
       return;
     }
   }
   const prefs = allPreferences();
-  const { changed, remove } = adoptLegacy(prefs, key, s);
+  const { changed, remove, drop } = adoptLegacy(prefs, key, s);
   if (changed) {
     put(key, prefs[key]);
   }
+  drop.forEach((name) => put(name, undefined));
   remove.forEach((k) => removeKey(s, k));
 }
 
@@ -562,7 +655,17 @@ export function clearPreference(key) {
     // old keys go too, read or not
     const def = HAX_PREFERENCES[key];
     if (def && def.legacy) {
-      def.legacy.forEach((old) => removeKey(s, old.key));
+      def.legacy.forEach((old) => {
+        if (old.key) {
+          removeKey(s, old.key);
+        } else if (old.prefix) {
+          keysOf(s)
+            .filter((k) => k.indexOf(old.prefix) === 0)
+            .forEach((k) => removeKey(s, k));
+        } else if (old.profile && old.profile !== key) {
+          put(old.profile, undefined);
+        }
+      });
     }
     if (def && def.map && def.entries) {
       keysOf(s)

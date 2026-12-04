@@ -130,10 +130,10 @@ describe("haxcms-goggles-site", function () {
     expect(Math.round(el.getBoundingClientRect().left)).to.be.below(
       Math.round(before),
     );
-    expect(readPreferenceEntry("gogglesPanels", "test-lens-panel")).to.exist;
+    expect(readPreferenceEntry("goggles.panels", "test-lens-panel")).to.exist;
     btn.dispatchEvent(new KeyboardEvent("keydown", { key: "Home" }));
     expect(el.hasAttribute("placed")).to.be.false;
-    expect(readPreferenceEntry("gogglesPanels", "test-lens-panel")).to.equal(
+    expect(readPreferenceEntry("goggles.panels", "test-lens-panel")).to.equal(
       null,
     );
   });

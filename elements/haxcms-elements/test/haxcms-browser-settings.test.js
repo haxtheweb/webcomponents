@@ -28,15 +28,17 @@ describe("haxcms-browser-settings", () => {
   });
 
   it("lists every remembered setting in words, old keys included", async () => {
-    writePreference("darkMode", true);
-    writePreference("readingColors", "sepia");
+    writePreference("hax.darkMode", true);
+    writePreference("reading.page", "sepia");
+    writePreference("reading.dim", 0.4);
     globalThis.localStorage.setItem("outline-designer-density", "roomy");
     const el = await fixture(
       html`<haxcms-browser-settings></haxcms-browser-settings>`,
     );
     const list = rows(el).join("|");
     expect(list).to.contain("Dark mode On");
-    expect(list).to.contain("Reading colours Sepia");
+    expect(list).to.contain("Page colour Sepia");
+    expect(list).to.contain("Text dimming 40%");
     expect(list).to.contain("List density Roomy");
     expect(
       globalThis.localStorage.getItem("outline-designer-density"),
@@ -45,21 +47,21 @@ describe("haxcms-browser-settings", () => {
     expect(el.shadowRoot.querySelector("#group-display")).to.exist;
     expect(
       el.shadowRoot
-        .querySelector('button[data-key="darkMode"]')
+        .querySelector('button[data-key="hax.darkMode"]')
         .getAttribute("aria-label"),
     ).to.equal("Clear Dark mode");
   });
 
   it("clears one setting and says so", async () => {
-    writePreference("darkMode", true);
-    writePreference("soundStatus", false);
+    writePreference("hax.darkMode", true);
+    writePreference("hax.sound", false);
     const el = await fixture(
       html`<haxcms-browser-settings></haxcms-browser-settings>`,
     );
-    el.shadowRoot.querySelector('button[data-key="darkMode"]').click();
+    el.shadowRoot.querySelector('button[data-key="hax.darkMode"]').click();
     await el.updateComplete;
-    expect(readPreference("darkMode")).to.equal(null);
-    expect(readPreference("soundStatus")).to.equal(false);
+    expect(readPreference("hax.darkMode")).to.equal(null);
+    expect(readPreference("hax.sound")).to.equal(false);
     expect(rows(el).length).to.equal(1);
     expect(
       el.shadowRoot.querySelector('[role="status"]').textContent.trim(),
@@ -67,8 +69,8 @@ describe("haxcms-browser-settings", () => {
   });
 
   it("clears everything after asking, and Cancel keeps it", async () => {
-    writePreference("darkMode", true);
-    writePreference("travelerEra", "neon");
+    writePreference("hax.darkMode", true);
+    writePreference("hax.travelerEra", "neon");
     const el = await fixture(
       html`<haxcms-browser-settings></haxcms-browser-settings>`,
     );
@@ -76,13 +78,13 @@ describe("haxcms-browser-settings", () => {
     await el.updateComplete;
     el.shadowRoot.querySelector("#cancel-clear-all").click();
     await el.updateComplete;
-    expect(readPreference("travelerEra")).to.equal("neon");
+    expect(readPreference("hax.travelerEra")).to.equal("neon");
     el.shadowRoot.querySelector("#clear-all").click();
     await el.updateComplete;
     el.shadowRoot.querySelector("#confirm-clear-all").click();
     await el.updateComplete;
-    expect(readPreference("darkMode")).to.equal(null);
-    expect(readPreference("travelerEra")).to.equal(null);
+    expect(readPreference("hax.darkMode")).to.equal(null);
+    expect(readPreference("hax.travelerEra")).to.equal(null);
     expect(el.shadowRoot.querySelector(".empty")).to.exist;
   });
 
@@ -90,13 +92,13 @@ describe("haxcms-browser-settings", () => {
     const el = await fixture(
       html`<haxcms-browser-settings></haxcms-browser-settings>`,
     );
-    writePreference("trayAlign", "right");
+    writePreference("hax-tray.align", "right");
     await waitUntil(() => rows(el).length === 1, "row added");
     expect(rows(el)[0]).to.contain("Right");
   });
 
   it("is accessible", async () => {
-    writePreference("darkMode", true);
+    writePreference("hax.darkMode", true);
     const el = await fixture(
       html`<haxcms-browser-settings></haxcms-browser-settings>`,
     );

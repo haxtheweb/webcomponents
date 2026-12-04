@@ -530,12 +530,8 @@ describe("my-learning dashboard", () => {
 
   it("lists recent activity and preferences in plain words", async () => {
     seed();
-    UserScaffoldInstance.writePreference("darkMode", true);
-    UserScaffoldInstance.writePreference("audioDescription", {
-      a: true,
-      b: true,
-      c: false,
-    });
+    UserScaffoldInstance.writePreference("hax.darkMode", true);
+    UserScaffoldInstance.writePreference("media.audioDescription", true);
     const el = await make(
       html`<my-learning scope="site" recent preferences></my-learning>`,
     );
@@ -556,7 +552,7 @@ describe("my-learning dashboard", () => {
     expect(items.join("|")).to.contain("Read “Waves 101”");
     const prefs = text(el, ".prefs");
     expect(prefs).to.contain("Dark");
-    expect(prefs).to.contain("On (2 videos)");
+    expect(prefs).to.contain("Audio description On");
   });
 
   it("shows back to back reads of one page once, newest time", async () => {
@@ -1238,7 +1234,7 @@ describe("my-learning dashboard", () => {
     UserScaffoldInstance.recordPageVisit("other-site", "x", {});
     globalThis.localStorage.setItem("bullet-check-list:v1:/elsewhere/a", "1");
     // settings go too: one in the profile, one under an old key of its own
-    writePreference("travelerEra", "neon");
+    writePreference("hax.travelerEra", "neon");
     globalThis.localStorage.setItem("haxcms-site-reports-density", "roomy");
     const el = await make(html`<my-learning scope="site"></my-learning>`);
     el.shadowRoot.querySelector("#clear").click();
@@ -1257,8 +1253,8 @@ describe("my-learning dashboard", () => {
     expect(
       globalThis.localStorage.getItem("bullet-check-list:v1:/elsewhere/a"),
     ).to.equal(null);
-    expect(readPreference("travelerEra")).to.equal(null);
-    expect(readPreference("listDensity")).to.equal(null);
+    expect(readPreference("hax.travelerEra")).to.equal(null);
+    expect(readPreference("admin.listDensity")).to.equal(null);
     expect(
       globalThis.localStorage.getItem("haxcms-site-reports-density"),
     ).to.equal(null);
@@ -1268,7 +1264,7 @@ describe("my-learning dashboard", () => {
   });
 
   it("opens Settings on this browser from the preferences", async () => {
-    writePreference("darkMode", true);
+    writePreference("hax.darkMode", true);
     const el = await make(
       html`<my-learning scope="site" preferences></my-learning>`,
     );

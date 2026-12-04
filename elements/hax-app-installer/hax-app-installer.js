@@ -70,8 +70,8 @@ const TIP_START = { 1: 0, 2: 1, 3: 4, 4: 0 };
 /** the kit's colorways, from the Future Traveler */
 const KITS = ["helmet", "goggle", "bulb"];
 /** the settings that keep the viewer's TV choices */
-const TV_MIN_KEY = "appInstallerTvMin";
-const KIT_KEY = "appInstallerKit";
+const TV_MIN_KEY = "hax-app-installer.tvMinimized";
+const KIT_KEY = "hax-app-installer.kit";
 
 /**
  * `hax-app-installer`

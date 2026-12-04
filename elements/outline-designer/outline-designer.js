@@ -46,7 +46,7 @@ const AUTOSCROLL_EDGE = 40;
 const MAX_DEPTH = 20;
 const DENSITIES = ["compact", "default", "roomy"];
 // a setting shared with the site reports (one list density per browser)
-const DENSITY_KEY = "listDensity";
+const DENSITY_KEY = "admin.listDensity";
 // how much to show after a change, by the input that made it: a drag
 // already showed a mouse user where things went, so mouse stays light;
 // touch, where a finger hides the spot, gets the most

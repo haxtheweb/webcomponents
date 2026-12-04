@@ -1303,7 +1303,6 @@ export class MyLearning extends I18NMixin(DDDSuper(LitElement)) {
       light: "Light",
       systemDefault: "System default",
       audioDescription: "Audio description",
-      onFor: "On ({count} videos)",
       on: "On",
       off: "Off",
       soundEffects: "Sound effects",
@@ -4793,22 +4792,20 @@ export class MyLearning extends I18NMixin(DDDSuper(LitElement)) {
     </li>`;
   }
   renderPreferences(data) {
+    // the settings this browser keeps (@haxtheweb/utils/lib/user-preferences.js)
     const p = data.preferences || {};
+    const dark = p["hax.darkMode"];
     const scheme =
-      p.darkMode === true
+      dark === true
         ? this.t.dark
-        : p.darkMode === false
+        : dark === false
           ? this.t.light
           : this.t.systemDefault;
-    const ad =
-      p.audioDescription && typeof p.audioDescription === "object"
-        ? Object.keys(p.audioDescription).filter((k) => p.audioDescription[k])
-            .length
-        : 0;
+    const ad = p["media.audioDescription"] === true;
     const sound =
-      p.soundStatus === true
+      p["hax.sound"] === true
         ? this.t.on
-        : p.soundStatus === false
+        : p["hax.sound"] === false
           ? this.t.off
           : this.t.systemDefault;
     const last = data.session && data.session.lastVisit;
@@ -4818,7 +4815,7 @@ export class MyLearning extends I18NMixin(DDDSuper(LitElement)) {
         <dt>${this.t.colorScheme}</dt>
         <dd>${scheme}</dd>
         <dt>${this.t.audioDescription}</dt>
-        <dd>${ad ? fill(this.t.onFor, { count: ad }) : this.t.off}</dd>
+        <dd>${ad ? this.t.on : this.t.off}</dd>
         <dt>${this.t.soundEffects}</dt>
         <dd>${sound}</dd>
         <dt>${this.t.lastVisitLabel}</dt>

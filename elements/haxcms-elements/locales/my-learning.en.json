@@ -114,7 +114,6 @@
   "light": "Light",
   "systemDefault": "System default",
   "audioDescription": "Audio description",
-  "onFor": "On ({count} videos)",
   "on": "On",
   "off": "Off",
   "soundEffects": "Sound effects",

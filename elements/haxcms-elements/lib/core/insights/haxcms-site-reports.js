@@ -58,7 +58,7 @@ const OWN_SCREENS = {
 };
 
 // a setting shared with the outline designer (one list density per browser)
-const DENSITY_KEY = "listDensity";
+const DENSITY_KEY = "admin.listDensity";
 const DENSITIES = ["compact", "default", "roomy"];
 
 /**

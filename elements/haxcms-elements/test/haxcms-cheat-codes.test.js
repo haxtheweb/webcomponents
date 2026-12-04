@@ -52,7 +52,7 @@ describe("haxcms cheat codes", () => {
   });
 
   it("TIMETRAVEL steps the Future Traveler to the next era and leaves the page alone", () => {
-    clearPreference("travelerEra");
+    clearPreference("hax.travelerEra");
     globalThis.document.body.style.filter = "blur(0px)";
     const seen = [];
     const hear = (e) => seen.push(e.detail.era);
@@ -62,9 +62,9 @@ describe("haxcms cheat codes", () => {
     globalThis.removeEventListener("hax-future-traveler-era-changed", hear);
     // today, then the cave walls, then Egypt
     expect(seen).to.deep.equal(["cave", "egypt"]);
-    expect(readPreference("travelerEra")).to.equal("egypt");
+    expect(readPreference("hax.travelerEra")).to.equal("egypt");
     expect(globalThis.document.body.style.filter).to.equal("blur(0px)");
-    clearPreference("travelerEra");
+    clearPreference("hax.travelerEra");
   });
 
   it("FUTURETRAVELER replaces WORLDCHANGER, which still finds it", () => {

@@ -37,7 +37,7 @@ import { SuperDaemonInstance } from "@haxtheweb/super-daemon/super-daemon.js";
  * or clearing every setting covers it. One entry per person, so each person
  * on a shared browser gets the tour once: { [userName]: "done" | "skipped" }
  */
-export const GETTING_STARTED_PREFERENCE = "gettingStarted";
+export const GETTING_STARTED_PREFERENCE = "app-hax.gettingStarted";
 
 function gettingStartedRecord() {
   const seen = readPreference(GETTING_STARTED_PREFERENCE, {});
@@ -244,7 +244,7 @@ export class AppHaxGettingStarted extends I18NMixin(DDDSuper(LitElement)) {
     // the headset is drawn in the era the person last left the Future
     // Traveler in, as site creation does
     // the era setting (HAX_TRAVELER_ERA_KEY in hax-future-traveler-mark)
-    this._era = readPreference("travelerEra", "now") || "now";
+    this._era = readPreference("hax.travelerEra", "now") || "now";
     this._avatarCode = loadAvatarCode(this._name, {
       avatarCode: store.user ? store.user.avatarCode : "",
     });

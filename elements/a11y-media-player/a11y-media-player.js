@@ -55,7 +55,7 @@ const MEDIA_END_WINDOW_MAX = 3;
 export const XAPI_MEDIA_PROGRESS =
   "https://w3id.org/xapi/video/extensions/progress";
 // the setting that keeps the viewer's transcript placement
-export const A11Y_MEDIA_LAYOUT_PREFERENCE = "a11y-media-transcript-layout";
+export const A11Y_MEDIA_LAYOUT_PREFERENCE = "a11y-media-player.transcript";
 import {
   readPreference,
   writePreference,

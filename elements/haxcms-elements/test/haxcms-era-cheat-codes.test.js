@@ -20,7 +20,7 @@ import {
 
 describe("the era contract: every era's record and cheat code", () => {
   afterEach(() => {
-    clearPreference("travelerEra");
+    clearPreference("hax.travelerEra");
   });
 
   it("has a full record for every era the Future Traveler visits", () => {
@@ -73,10 +73,10 @@ describe("the era contract: every era's record and cheat code", () => {
     };
     globalThis.addEventListener("hax-future-traveler-era-changed", listen);
     travelTo("egypt");
-    expect(readPreference("travelerEra")).to.equal("egypt");
+    expect(readPreference("hax.travelerEra")).to.equal("egypt");
     expect(heard).to.equal("egypt");
     travelTo("now");
-    expect(readPreference("travelerEra")).to.equal(null);
+    expect(readPreference("hax.travelerEra")).to.equal(null);
     expect(heard).to.equal("now");
     globalThis.removeEventListener("hax-future-traveler-era-changed", listen);
   });
@@ -104,7 +104,7 @@ describe("the era contract: every era's record and cheat code", () => {
     addEraCheatCodeMethods(editor, merlin);
     for (const [code, era] of HAX_ERA_CHEAT_CODES) {
       editor._executeEraCheat(code);
-      expect(readPreference("travelerEra"), code).to.equal(
+      expect(readPreference("hax.travelerEra"), code).to.equal(
         era === "now" ? null : era,
       );
     }
@@ -113,7 +113,7 @@ describe("the era contract: every era's record and cheat code", () => {
     ).to.equal(0);
     // the classics travel to their era, then do what they always did
     editor._executeCheatGeocities();
-    expect(readPreference("travelerEra")).to.equal("web");
+    expect(readPreference("hax.travelerEra")).to.equal("web");
     expect(editor.ranGeocities).to.equal(true);
     await emulateMedia({ reducedMotion: "no-preference" });
   });

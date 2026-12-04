@@ -5,8 +5,9 @@ import "@haxtheweb/page-contents-menu/page-contents-menu.js";
 import { activityKey } from "@haxtheweb/user-action/lib/xapi.js";
 import { HaxConsent } from "@haxtheweb/utils/lib/hax-consent.js";
 import {
-  readPreferenceEntry,
-  writePreferenceEntry,
+  readPreference,
+  writePreference,
+  setPreferenceStorage,
 } from "@haxtheweb/utils/lib/user-preferences.js";
 
 // HAX schemas ship as JSON next to the element; read one whether the class
@@ -566,19 +567,17 @@ describe("video-player audio description preference", () => {
     globalThis.localStorage.clear();
   });
 
-  it("_loadAudioDescriptionPreference reads the audioDescription setting", () => {
+  it("_loadAudioDescriptionPreference reads the one audio description setting", () => {
     el.source = "https://example.com/video.mp4";
     el.audioDescriptionSource = "https://example.com/audio.mp3";
-    writePreferenceEntry(
-      "audioDescription",
-      "https://example.com/video.mp4",
-      true,
-    );
+    writePreference("media.audioDescription", true);
     el._loadAudioDescriptionPreference();
     expect(el.audioDescriptionEnabled).to.equal(true);
   });
 
-  it("moves the old per-video key into the setting and removes it", () => {
+  it("turns on for every video when an old per-video key was on", () => {
+    // old keys are looked for once per page: start a fresh page's look
+    setPreferenceStorage(null);
     el.source = "https://example.com/video.mp4";
     el.audioDescriptionSource = "https://example.com/audio.mp3";
     globalThis.localStorage.setItem(
@@ -599,9 +598,7 @@ describe("video-player audio description preference", () => {
     el.audioDescriptionSource = "https://example.com/audio.mp3";
     el.audioDescriptionEnabled = true;
     el._saveAudioDescriptionPreference();
-    expect(
-      readPreferenceEntry("audioDescription", "https://example.com/video.mp4"),
-    ).to.equal(true);
+    expect(readPreference("media.audioDescription")).to.equal(true);
   });
 
   it("_saveAudioDescriptionPreference coerces null to false", () => {
@@ -609,9 +606,7 @@ describe("video-player audio description preference", () => {
     el.audioDescriptionSource = "https://example.com/audio.mp3";
     el.audioDescriptionEnabled = null;
     el._saveAudioDescriptionPreference();
-    expect(
-      readPreferenceEntry("audioDescription", "https://example.com/video.mp4"),
-    ).to.equal(false);
+    expect(readPreference("media.audioDescription")).to.equal(false);
   });
 
   it("toggleAudioDescription toggles and saves", () => {
@@ -620,9 +615,7 @@ describe("video-player audio description preference", () => {
     el.audioDescriptionEnabled = false;
     el.toggleAudioDescription();
     expect(el.audioDescriptionEnabled).to.equal(true);
-    expect(
-      readPreferenceEntry("audioDescription", "https://example.com/video.mp4"),
-    ).to.equal(true);
+    expect(readPreference("media.audioDescription")).to.equal(true);
   });
 
   it("_handleAudioDescriptionToggle sets enabled from event", () => {
@@ -800,7 +793,7 @@ describe("video-player audio description storage", () => {
   });
 
   it("reads the remembered preference", async () => {
-    writePreferenceEntry("audioDescription", "https://example.com/v.mp4", true);
+    writePreference("media.audioDescription", true);
     const el = await fixture(
       html`<video-player
         source="https://example.com/v.mp4"

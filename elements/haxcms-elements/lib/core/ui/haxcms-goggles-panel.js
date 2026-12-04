@@ -319,7 +319,7 @@ export class HaxcmsGogglesPanel extends DDD {
 
   firstUpdated(changed) {
     if (super.firstUpdated) super.firstUpdated(changed);
-    const p = readPreferenceEntry("gogglesPanels", this.placeKey, null);
+    const p = readPreferenceEntry("goggles.panels", this.placeKey, null);
     this._place =
       p && typeof p.x === "number" && typeof p.y === "number" ? p : null;
     this._applyPlace();
@@ -355,7 +355,7 @@ export class HaxcmsGogglesPanel extends DDD {
   /** move the panel to {x, y} (null: its place on the right), and remember it */
   _putAt(p) {
     this._place = p;
-    writePreferenceEntry("gogglesPanels", this.placeKey, p);
+    writePreferenceEntry("goggles.panels", this.placeKey, p);
     this._applyPlace();
   }
 
