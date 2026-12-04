@@ -3,6 +3,7 @@ import { MicroFrontendRegistry } from "@haxtheweb/micro-frontend-registry/micro-
 import {
   configureHAXCMSSiteApiRegistry,
   waitForHAXCMSSiteApiRegistryReady,
+  haxcmsSiteApiRegistryLastError,
 } from "../lib/core/utils/haxcms-site-api-registry.js";
 
 // The module stores state on globalThis.__HAXCMSSiteApiRegistryState.
@@ -25,6 +26,7 @@ function resetState() {
     state.readyPromise = null;
     state.bootstrapping = false;
     state.bootstrapped = false;
+    state.lastError = "";
     state.previousAuthProvider = null;
     state.providerApplied = false;
   }
@@ -157,16 +159,96 @@ describe("haxcms-site-api-registry", () => {
   });
 
   describe("waitForHAXCMSSiteApiRegistryReady", () => {
+    let realFetch;
+    beforeEach(() => {
+      realFetch = globalThis.fetch;
+    });
+    afterEach(() => {
+      globalThis.fetch = realFetch;
+    });
+
     it("returns resolved false when no readyPromise exists", async () => {
       const ok = await waitForHAXCMSSiteApiRegistryReady();
       expect(ok).to.equal(false);
     });
 
-    it("returns the existing readyPromise after configure", async () => {
+    it("answers with the configure result", async () => {
       const first = configureHAXCMSSiteApiRegistry({});
       const second = waitForHAXCMSSiteApiRegistryReady();
-      expect(second).to.equal(first);
+      expect(await second).to.equal(await first);
       expect(await second).to.equal(false);
+    });
+
+    it("tries a failed spec load again before giving up", async () => {
+      let calls = 0;
+      globalThis.fetch = async () => {
+        calls++;
+        // a blip on the first try, the spec on the second
+        if (calls === 1) {
+          return { ok: false, status: 503 };
+        }
+        return {
+          ok: true,
+          json: async () => ({
+            openapi: "3.0.0",
+            paths: {
+              "/x/api/v1/manifest": {
+                get: { operationId: "getSiteManifest" },
+              },
+            },
+          }),
+        };
+      };
+      const first = await configureHAXCMSSiteApiRegistry({
+        siteApiBasePath: "/x/api",
+      });
+      expect(first).to.equal(false);
+      expect(haxcmsSiteApiRegistryLastError()).to.contain("503");
+      const ready = await waitForHAXCMSSiteApiRegistryReady();
+      expect(ready).to.equal(true);
+      expect(calls).to.equal(2);
+      expect(haxcmsSiteApiRegistryLastError()).to.equal("");
+      expect(MicroFrontendRegistry.has("@site/getSiteManifest")).to.equal(true);
+    });
+
+    it("gives up after two more tries and keeps the reason", async () => {
+      let calls = 0;
+      globalThis.fetch = async () => {
+        calls++;
+        return { ok: false, status: 431 };
+      };
+      await configureHAXCMSSiteApiRegistry({ siteApiBasePath: "/x/api" });
+      const ready = await waitForHAXCMSSiteApiRegistryReady();
+      expect(ready).to.equal(false);
+      expect(calls).to.equal(3);
+      expect(haxcmsSiteApiRegistryLastError()).to.contain("431");
+    });
+
+    it("names a sign-in page answering in place of the spec", async () => {
+      globalThis.fetch = async () => ({
+        ok: true,
+        status: 200,
+        headers: { get: () => "text/html; charset=utf-8" },
+        json: async () => {
+          throw new SyntaxError("Unexpected token <");
+        },
+      });
+      const ok = await configureHAXCMSSiteApiRegistry({
+        siteApiBasePath: "/x/api",
+      });
+      expect(ok).to.equal(false);
+      expect(haxcmsSiteApiRegistryLastError()).to.contain("HTML");
+    });
+
+    it("does not retry where there is nothing to connect to", async () => {
+      let calls = 0;
+      globalThis.fetch = async () => {
+        calls++;
+        return { ok: false, status: 404 };
+      };
+      configureHAXCMSSiteApiRegistry({});
+      expect(await waitForHAXCMSSiteApiRegistryReady()).to.equal(false);
+      expect(calls).to.equal(0);
     });
   });
 

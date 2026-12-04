@@ -1,0 +1,154 @@
+/**
+ * Copyright 2026 The Pennsylvania State University
+ * @license Apache-2.0, see LICENSE for full text.
+ */
+/**
+ * Page drafts: while a page is open in HAX, a copy of its unsaved edits is
+ * kept in this browser (haxtheweb/issues#1306), so a save that never
+ * reached the server, a refresh, a closed tab or a mistaken "discard"
+ * can be undone by restoring the copy the next time the page is edited.
+ *
+ * The copy is taken about 10 seconds after the last change (and when the
+ * tab is hidden or closing, and just before a save is sent). A change is
+ * what the editor's undo history counts as one. A successful save drops
+ * the copy, and so does undoing every change. Copies are per site and page,
+ * kept for up to 7 days, and all of them are dropped on log out.
+ *
+ * Built on @haxtheweb/utils/lib/data-loss-trap.js; nothing here is HAX-body
+ * specific beyond what read() looks at.
+ */
+import {
+  watchUnsavedWork,
+  readUnsavedWork,
+  listUnsavedWork,
+  clearUnsavedWork,
+  clearUnsavedWorkWhere,
+} from "@haxtheweb/utils/lib/data-loss-trap.js";
+
+const PREFIX = "haxcms-page|";
+const part = (value) => encodeURIComponent(String(value ?? ""));
+
+/** The draft key of one page of one site. */
+export function pageDraftKey(siteName, itemId) {
+  return `${PREFIX}${part(siteName)}|${part(itemId)}`;
+}
+
+// attributes HAX puts on content while editing that never reach a save;
+// selection moves them around without changing the page
+const EDITOR_ONLY_ATTRIBUTES =
+  /\s(?:data-hax-active|contenteditable|draggable)(?:="[^"]*")?/g;
+
+/** Body HTML with editor-only, selection-driven attributes taken out. */
+export function comparablePageHTML(html = "") {
+  return String(html).replace(EDITOR_ONLY_ATTRIBUTES, "");
+}
+
+let active = null;
+
+/**
+ * Start keeping a draft of the page open in a HAX body. One page at a time:
+ * starting a new one stops the last (without a final copy; flush first if
+ * one is wanted).
+ * @param {Object} options
+ * @param {string} options.siteName
+ * @param {Object} options.item the page (id, title, slug, metadata)
+ * @param {HTMLElement} options.body the hax-body holding it
+ * @param {number} [options.idleMs]
+ */
+export function startPageDraft({ siteName, item, body, idleMs } = {}) {
+  stopPageDraft();
+  if (!siteName || !item || !item.id || !body) {
+    return null;
+  }
+  const key = pageDraftKey(siteName, item.id);
+  const state = {
+    key,
+    body,
+    // the page as last saved, as this body shows it; set by markPageDraftSaved
+    saved: null,
+  };
+  const read = async () => {
+    const content = body.innerHTML || "";
+    if (content.trim() === "") {
+      return null;
+    }
+    // no change on the undo history (none made, or all undone)
+    if (
+      body.undoStack &&
+      typeof body.undoStack.canUndo === "function" &&
+      !body.undoStack.canUndo()
+    ) {
+      return null;
+    }
+    if (state.saved !== null && comparablePageHTML(content) === state.saved) {
+      return null;
+    }
+    return {
+      value: content,
+      meta: {
+        itemId: String(item.id),
+        title: item.title || "",
+        slug: item.slug || "",
+        updated:
+          item.metadata && typeof item.metadata.updated === "number"
+            ? item.metadata.updated
+            : null,
+      },
+    };
+  };
+  state.watcher = watchUnsavedWork(key, read, { idleMs });
+  state.onChange = () => state.watcher.touch();
+  // hax-body's undo history says when the content really changed
+  body.addEventListener("stack-changed", state.onChange);
+  active = state;
+  return key;
+}
+
+/** Stop keeping the open page's draft (a copy already kept stays). */
+export function stopPageDraft() {
+  if (!active) {
+    return;
+  }
+  active.body.removeEventListener("stack-changed", active.onChange);
+  active.watcher.stop();
+  active = null;
+}
+
+/** Take a copy of the open page now, if anything changed since the last. */
+export function flushPageDraft() {
+  return active ? active.watcher.flush() : Promise.resolve(false);
+}
+
+/**
+ * A page was saved: drop its draft. When it is the page open in the body,
+ * what the body shows now counts as saved, so staying in edit mode does
+ * not copy it again.
+ */
+export function markPageDraftSaved(siteName, itemId) {
+  const key = pageDraftKey(siteName, itemId);
+  if (active && active.key === key) {
+    active.saved = comparablePageHTML(active.body.innerHTML || "");
+  }
+  return clearUnsavedWork(key);
+}
+
+/** The draft kept for a page, or null. */
+export function readPageDraft(siteName, itemId) {
+  return readUnsavedWork(pageDraftKey(siteName, itemId));
+}
+
+/** Drop a page's draft. */
+export function clearPageDraft(siteName, itemId) {
+  return clearUnsavedWork(pageDraftKey(siteName, itemId));
+}
+
+/** Every draft kept for a site, newest first. */
+export function listSitePageDrafts(siteName) {
+  return listUnsavedWork(`${PREFIX}${part(siteName)}|`);
+}
+
+/** Drop every page draft in this browser (log out). */
+export function clearAllPageDrafts() {
+  stopPageDraft();
+  return clearUnsavedWorkWhere(PREFIX);
+}
