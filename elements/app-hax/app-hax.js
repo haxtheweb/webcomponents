@@ -518,7 +518,6 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       delete: "Delete page",
       siteSettings: "Site Settings",
       close: "Close",
-      settings: "Workbench Settings",
       edit: "Edit",
       configureBlock: "Configure block",
       configure: "Configure",
@@ -3010,7 +3009,7 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
                         id="systemsettingsbutton"
                         slot="main-menu"
                         icon="settings"
-                        label="${this.t.settings}"
+                        label="${this.t.systemSettings}"
                         @click="${this._openSystemSettingsMenuTap}"
                       ></app-hax-user-menu-button>
                     `

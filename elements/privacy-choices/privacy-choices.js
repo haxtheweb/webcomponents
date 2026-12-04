@@ -9,9 +9,11 @@ import { HaxConsent } from "@haxtheweb/utils/lib/hax-consent.js";
 import "@haxtheweb/simple-fields/lib/simple-fields-field.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
+import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
 import { HAX_CONSENT_SERVICES } from "@haxtheweb/hax-consent-gate/hax-consent-gate.js";
 import { HaxUiAdminTokens } from "@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js";
 import { HaxUiAdminControls } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
+import { HaxUiAdminIcons } from "@haxtheweb/d-d-d/lib/HaxUiAdminIcons.js";
 
 /**
  * `privacy-choices`
@@ -25,6 +27,7 @@ import { HaxUiAdminControls } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
  * below its titlebar, the list scrolls and Withdraw all sits in the HAX UI
  * action bar at the bottom, like the other site admin dialogs.
  * @demo demo/index.html
+ * @fires privacy-choices-withdrawn - after Withdraw all clears every choice
  * @element privacy-choices
  */
 export class PrivacyChoices extends DDDSuper(I18NMixin(LitElement)) {
@@ -35,6 +38,7 @@ export class PrivacyChoices extends DDDSuper(I18NMixin(LitElement)) {
     super();
     this._status = "";
     this.inDialog = false;
+    this.confirmWithdraw = null;
     this.t = {
       heading: "Services this site can use",
       allowPrefix: "Allow",
@@ -86,6 +90,9 @@ export class PrivacyChoices extends DDDSuper(I18NMixin(LitElement)) {
       _status: { type: String },
       /** drawn as a site admin dialog's body: scrolling list, action bar */
       inDialog: { type: Boolean, reflect: true, attribute: "in-dialog" },
+      /** a function that resolves true to go ahead with Withdraw all
+       * (My Settings asks first); unset, withdrawing is one press */
+      confirmWithdraw: { type: Object, attribute: false },
     };
   }
   connectedCallback() {
@@ -381,9 +388,17 @@ export class PrivacyChoices extends DDDSuper(I18NMixin(LitElement)) {
         <button
           id="withdraw"
           type="button"
-          class="${this.inDialog ? "hax-ui-btn" : ""}"
+          class="${this.inDialog ? "hax-ui-btn danger" : ""}"
           @click="${this._withdrawAll}"
         >
+          ${
+            this.inDialog
+              ? html`<simple-icon-lite
+                  icon="${HaxUiAdminIcons.delete}"
+                  aria-hidden="true"
+                ></simple-icon-lite>`
+              : ""
+          }
           ${this.t.withdrawAll}
         </button>
         <p class="status" role="status">${this._status}</p>
@@ -404,9 +419,25 @@ export class PrivacyChoices extends DDDSuper(I18NMixin(LitElement)) {
       next === "allow" ? this.t.changedAllow : this.t.changedDeny
     ).replace("{service}", this._label(id));
   }
-  _withdrawAll() {
+  async _withdrawAll() {
+    // a host that wants the person to confirm first (My Settings) sets
+    // confirmWithdraw; on a page, withdrawing stays one press, as easy as
+    // allowing was
+    if (typeof this.confirmWithdraw === "function") {
+      const ok = await this.confirmWithdraw();
+      if (!ok) {
+        return;
+      }
+    }
     HaxConsent.clearAll();
     this._status = this.t.withdrawn;
+    this.dispatchEvent(
+      new CustomEvent("privacy-choices-withdrawn", {
+        bubbles: true,
+        composed: true,
+        detail: {},
+      }),
+    );
   }
   /**
    * haxProperties integration via file reference

@@ -24,6 +24,9 @@ export const MY_SETTINGS_VIEWS = ["character", "privacy", "saved"];
  * third-party services (privacy-choices); Saved on this browser lists every
  * setting HAX remembers here, each with Clear, and Clear all
  * (haxcms-browser-settings). Each view loads the first time it is shown.
+ * Every change ends the same way: Save, Withdraw all and Clear all (the
+ * last two after a danger confirm) close the dialog and confirm it in a
+ * toast; Cancel just closes.
  * Opens from the user menu and Merlin, on the dashboard and in the editor
  * (openMySettings).
  *
@@ -49,6 +52,15 @@ export class HaxcmsMySettings extends I18NMixin(DDDSuper(LitElement)) {
       savedOnThisBrowser: "Saved on this browser",
       save: "Save",
       cancel: "Cancel",
+      characterSaved: "Character saved.",
+      withdrawConfirm: "Withdraw all privacy choices?",
+      withdrawDetail:
+        "Every service goes back to asking first: videos, maps and other embeds ask again before they load.",
+      withdrawAll: "Withdraw all choices",
+      privacyWithdrawn:
+        "Privacy choices withdrawn. Each service will ask again.",
+      settingsCleared:
+        "Saved settings cleared. HAX is back to how it starts on this browser.",
     };
     this.registerLocalization({
       context: this,
@@ -132,13 +144,54 @@ export class HaxcmsMySettings extends I18NMixin(DDDSuper(LitElement)) {
         this.userName,
         e.detail && e.detail.code ? e.detail.code : builder.code,
       );
+      this._done(this.t.characterSaved);
+      // a fresh builder on what was saved, for when it is shown again
       this._newBuilder();
     });
     builder.addEventListener("rpg-character-builder-cancel", (e) => {
       e.stopPropagation();
       this._newBuilder();
+      this._done();
     });
     this._builder = builder;
+  }
+  /**
+   * A change is made: close the dialog (when this is one) and say what
+   * happened in a toast, the same for every view
+   * @param {string} [message] nothing for Cancel
+   */
+  _done(message) {
+    if (message) {
+      globalThis.dispatchEvent(
+        new CustomEvent("haxcms-toast-show", {
+          bubbles: true,
+          composed: true,
+          cancelable: true,
+          detail: { text: message, duration: 4000 },
+        }),
+      );
+    }
+    if (this.inDialog) {
+      this.dispatchEvent(
+        new CustomEvent("simple-modal-hide", {
+          bubbles: true,
+          composed: true,
+          cancelable: true,
+          detail: {},
+        }),
+      );
+    }
+  }
+  // withdrawing every privacy choice is a choice of consequence
+  async _confirmWithdraw() {
+    const { adminConfirm } = await import("../admin/haxcms-admin-confirm.js");
+    return adminConfirm({
+      title: this.t.withdrawConfirm,
+      message: this.t.withdrawDetail,
+      confirmLabel: this.t.withdrawAll,
+      cancelLabel: this.t.cancel,
+      danger: true,
+    });
   }
   // arrow keys move between the two buttons, like any segmented control
   _onSegKeydown(e) {
@@ -290,11 +343,15 @@ export class HaxcmsMySettings extends I18NMixin(DDDSuper(LitElement)) {
     if (view === "privacy") {
       return html`<privacy-choices
         ?in-dialog="${this.inDialog}"
+        .confirmWithdraw="${() => this._confirmWithdraw()}"
+        @privacy-choices-withdrawn="${() => this._done(this.t.privacyWithdrawn)}"
       ></privacy-choices>`;
     }
     return html`<haxcms-browser-settings
       ?in-dialog="${this.inDialog}"
       .omitGroups="${["privacy"]}"
+      @haxcms-browser-settings-cleared="${() =>
+        this._done(this.t.settingsCleared)}"
     ></haxcms-browser-settings>`;
   }
 }
