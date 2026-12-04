@@ -41,6 +41,7 @@ const PREVIOUS_CAPABILITIES = {
   author: "authorManifest",
   structure: "outlineDesigner",
   "structure-import": "outlineDesigner",
+  "structure-trash": "outlineDesigner",
   reports: "insights",
   content: null,
   views: null,
@@ -727,14 +728,14 @@ describe("haxcms-site-admin nested rail", () => {
     expect(root.querySelector("#sub-reports")).to.equal(null);
   });
 
-  it("does not list Structure's import step in the rail", async () => {
+  it("lists Structure's Trash in the rail, but not its import step", async () => {
     const { shell, restore } = await fakeSectionShell("structure");
     restore();
     const root = shell.shadowRoot;
-    expect(root.querySelector('.rail-toggle[data-route="structure"]')).to.equal(
+    expect(root.querySelector('[data-route="structure-import"]')).to.equal(
       null,
     );
-    expect(root.querySelector('[data-route="structure-import"]')).to.equal(
+    expect(root.querySelector('[data-route="structure-trash"]')).to.not.equal(
       null,
     );
     expect(

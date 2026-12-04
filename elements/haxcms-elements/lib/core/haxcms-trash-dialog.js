@@ -386,9 +386,7 @@ class HAXCMSTrashDialog extends HAXCMSI18NMixin(LitElement) {
     }
     if (this._error) {
       return html`<div class="hax-ui-empty">
-        <p class="hax-ui-message" data-tone="danger" role="alert">
-          ${this._error}
-        </p>
+        <p class="hax-ui-note" role="alert">${this._error}</p>
         <button type="button" class="hax-ui-btn" @click="${this.load}">
           ${this.t.trashRetry}
         </button>
