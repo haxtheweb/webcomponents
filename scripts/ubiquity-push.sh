@@ -82,7 +82,10 @@ node scripts/ubiquity-network.mjs preflight || exit 1
 # on npm at lerna.json's version: the backends, CLI and satellites below all
 # point at it.
 enter ~/haxtheweb/webcomponents
-node scripts/release-publish.mjs --check || exit 1
+node scripts/release-publish.mjs --check || {
+  node scripts/ubiquity-network.mjs ready --no-npm
+  exit 1
+}
 git add -A
 git commit -m "ubiquity publish"
 

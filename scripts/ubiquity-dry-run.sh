@@ -145,11 +145,22 @@ sed -e 's#\./node_modules/\.bin/commit-and-tag-version#commit-and-tag-version#g'
 PATH="$SB/bin:$PATH" bash "$SB/ubiquity-push.sh" >"$SB/output.log" 2>&1
 status=$?
 
+# The preview runs before release-version and release-publish may have
+# happened, and the real run stops at STEP 0 until they have. Say which of
+# the steps before ubiquity-publish are still to do, first, with the commands.
+"$REAL_NODE" "$HERE/ubiquity-network.mjs" ready --strict >"$SB/ready.log" 2>&1
+ready=$?
+cat "$SB/ready.log"
+echo
+
 cat "$TRACE"
 echo
 grep -E "ERROR|WARNING|No such file|MISSING|not found" "$SB/output.log" | sort | uniq -c
 echo
-if [ "$status" -eq 0 ]; then
+if [ "$status" -eq 0 ] && [ "$ready" -ne 0 ]; then
+  echo "ubiquity dry run: the release would run to the end ONLY AFTER the steps marked NEXT at the top (the real run stops at STEP 0 until then). Trace: $TRACE"
+  exit 1
+elif [ "$status" -eq 0 ]; then
   echo "ubiquity dry run: the release would run to the end. Trace: $TRACE"
 else
   echo "ubiquity dry run: the release would STOP (exit $status) at the last step in the trace. Trace: $TRACE, output: $SB/output.log"
