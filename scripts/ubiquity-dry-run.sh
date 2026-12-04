@@ -60,6 +60,8 @@ case "\$1" in
     exec "$REAL_GIT" "\$@" ;;
   branch)
     if [ "\${2:-}" = "--show-current" ]; then exec "$REAL_GIT" "\$@"; fi ;;
+  remote)
+    if [ "\${2:-}" = "get-url" ]; then exec "$REAL_GIT" "\$@"; fi ;;
   tag)
     if [ "\$#" -eq 1 ] || [ "\$2" = "-l" ] || [ "\$2" = "--list" ]; then exec "$REAL_GIT" "\$@"; fi ;;
 esac
