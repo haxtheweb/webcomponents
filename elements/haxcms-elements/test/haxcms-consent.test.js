@@ -70,7 +70,7 @@ describe("haxcms-site-editor-ui My Settings menu item", () => {
     await aTimeout(0);
   });
 
-  it("sits in the main menu between My Learning and My Character", () => {
+  it("sits in the main menu right after My Learning, with the character inside it", () => {
     const menu = element.shadowRoot.querySelector("#user-menu");
     const items = [...menu.querySelectorAll('[slot="main-menu"]')].map(
       (n) => n.getAttribute("part") || n.tagName.toLowerCase(),
@@ -78,15 +78,13 @@ describe("haxcms-site-editor-ui My Settings menu item", () => {
     expect(items.indexOf("mysettingsbtn")).to.equal(
       items.indexOf("mylearningbtn") + 1,
     );
-    expect(items.indexOf("customizecharacterbtn")).to.equal(
-      items.indexOf("mysettingsbtn") + 1,
-    );
+    expect(items.indexOf("customizecharacterbtn")).to.equal(-1);
     expect(
       element.shadowRoot.querySelector("#mysettingsbtn").getAttribute("label"),
     ).to.equal("My Settings");
   });
 
-  it("opens My Settings in a dialog, on Privacy", async () => {
+  it("opens My Settings in a dialog, on the person's character", async () => {
     let detail = null;
     const grab = (e) => {
       detail = e.detail;
@@ -108,6 +106,7 @@ describe("haxcms-site-editor-ui My Settings menu item", () => {
     expect(detail.modal).to.equal(true);
     const content = detail.elements.content;
     expect(content.tagName.toLowerCase()).to.equal("haxcms-my-settings");
-    expect(content.view).to.equal("privacy");
+    expect(content.view).to.equal("character");
+    expect(content.userName).to.equal(element.userName || "");
   });
 });

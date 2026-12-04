@@ -1,6 +1,9 @@
 {
   "mySettings": "My Settings",
   "views": "Show",
+  "character": "Character",
   "privacy": "Privacy",
-  "savedOnThisBrowser": "Saved on this browser"
+  "savedOnThisBrowser": "Saved on this browser",
+  "save": "Save",
+  "cancel": "Cancel"
 }
