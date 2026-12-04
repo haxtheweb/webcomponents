@@ -1253,6 +1253,22 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
             transparent
           );
         }
+        /* an armed Delete in the outline: the same hatch the block
+           toolbar's Remove draws */
+        #outlinemarks .doomed {
+          background-color: color-mix(
+            in srgb,
+            var(--hax-ui-danger) 10%,
+            transparent
+          );
+          background-image: repeating-linear-gradient(
+            -45deg,
+            color-mix(in srgb, var(--hax-ui-danger) 22%, transparent) 0 1px,
+            transparent 1px 10px
+          );
+          outline: var(--ddd-border-size-sm, 2px) solid var(--hax-ui-danger);
+          animation: hax-motion-fade 140ms var(--ddd-timing-enter, ease-out);
+        }
         #outlinemarks .ghost {
           outline: var(--ddd-border-size-sm, 2px) solid
             var(--hax-outline-danger);

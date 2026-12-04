@@ -12,6 +12,8 @@
  *   outline-designer draws a branch
  * - moving: the blocks a drag carries, outlined like in-page drag
  * - drop: where they would land, in the drop zone look of in-page drag
+ * - doomed: what an armed Delete would remove, hatched as the block
+ *   toolbar's Remove marks the block it would remove
  * It also animates changes: moved blocks slide from where they were and
  * flash, deleted ones leave a fading hatch where they were.
  * Nothing here touches the content: marks are separate boxes positioned
@@ -45,7 +47,7 @@ export class HaxOutlineMarks {
   }
 
   /**
-   * marks: { selected: [nodes], tree: [nodes], moving: [nodes],
+   * marks: { selected: [nodes], doomed: [nodes], tree: [nodes], moving: [nodes],
    *   drop: { parent, slot, before, into } } or null to clear.
    */
   set(marks) {
@@ -146,6 +148,12 @@ export class HaxOutlineMarks {
         const rect = this._visible(n);
         if (rect) {
           out.push(this._el("selected", this._box(rect, origin)));
+        }
+      });
+      (marks.doomed || []).forEach((n) => {
+        const rect = this._visible(n);
+        if (rect) {
+          out.push(this._el("doomed", this._box(rect, origin)));
         }
       });
       (marks.moving || []).forEach((n) => {
