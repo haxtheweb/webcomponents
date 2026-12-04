@@ -1795,7 +1795,8 @@ class HAXCMSSiteStore extends HTMLElement {
       eraSounds().catch(() => {});
     }
     globalThis.addEventListener("hax-future-traveler-era-changed", (e) => {
-      if (e.detail && e.detail.era) {
+      // a change made in another tab or frame played there already
+      if (e.detail && e.detail.era && e.detail.source !== "storage") {
         this.store.playSound("travel", e.detail.era);
       }
     });

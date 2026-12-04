@@ -363,7 +363,12 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
     // the Future Traveler arriving in another era plays it, here as on a site
     globalThis.addEventListener(
       HAX_TRAVELER_ERA_EVENT,
-      () => this.playSound("travel"),
+      (e) => {
+        // a change made in another tab or frame played there already
+        if (!e.detail || e.detail.source !== "storage") {
+          this.playSound("travel");
+        }
+      },
       { signal: this.windowControllers.signal },
     );
 

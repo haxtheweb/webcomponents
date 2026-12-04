@@ -62,4 +62,18 @@ describe("hax-traveler-era", () => {
     setTravelerEra("now");
     await waitUntil(() => href() === before, "the site's icon comes back");
   });
+  it("follows a change made in another tab or frame, as storage", async () => {
+    let heard = null;
+    const listen = (e) => {
+      heard = e.detail;
+    };
+    globalThis.addEventListener(HAX_TRAVELER_ERA_EVENT, listen);
+    globalThis.dispatchEvent(
+      new CustomEvent("hax-preference-changed", {
+        detail: { key: HAX_TRAVELER_ERA_KEY, value: "rome", source: "storage" },
+      }),
+    );
+    globalThis.removeEventListener(HAX_TRAVELER_ERA_EVENT, listen);
+    expect(heard).to.deep.equal({ era: "rome", source: "storage" });
+  });
 });

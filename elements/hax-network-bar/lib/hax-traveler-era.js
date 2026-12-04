@@ -28,6 +28,7 @@
 import {
   readPreference,
   writePreference,
+  onPreferenceChanged,
 } from "@haxtheweb/utils/lib/user-preferences.js";
 
 /** the setting the era is kept in (@haxtheweb/utils/lib/user-preferences.js) */
@@ -202,6 +203,18 @@ if (!globalThis.__haxTravelerEraWired && globalThis.addEventListener) {
     if (sharedCookieEra() !== era) writeSharedCookie(era);
     showEraFavicon(era);
     showEraColors(era);
+  });
+  // another tab or frame on this site changed it (the HAXcms editor framed in
+  // browser.hax.cloud, say): announced here too, as "storage", so this page's
+  // bar, palette and tab icon follow without playing the trip a second time
+  onPreferenceChanged(HAX_TRAVELER_ERA_KEY, (value, detail) => {
+    if (detail && detail.source === "storage") {
+      globalThis.dispatchEvent(
+        new CustomEvent(HAX_TRAVELER_ERA_EVENT, {
+          detail: { era: clean(value), source: "storage" },
+        }),
+      );
+    }
   });
   // arriving from another hax.cloud site in another era: take it on here
   const shared = sharedCookieEra();
