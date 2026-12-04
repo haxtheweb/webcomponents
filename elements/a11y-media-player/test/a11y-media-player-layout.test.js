@@ -3,6 +3,7 @@ import { fixture, expect, html, waitUntil } from "@open-wc/testing";
 import { A11Y_MEDIA_LAYOUT_PREFERENCE } from "../a11y-media-player.js";
 import {
   readPreference,
+  writePreference,
   clearPreference as forgetPreference,
 } from "@haxtheweb/utils/lib/user-preferences.js";
 import { shortCueTime } from "../lib/a11y-media-transcript-cue.js";
@@ -470,6 +471,28 @@ describe("a11y-media-player transcript layout preference", () => {
     a._setTranscriptLayout("below");
     await b.updateComplete;
     expect(b.transcriptLayout).to.equal("below");
+  });
+
+  it("follows a narrated deck's choice, and the default once it is cleared", async () => {
+    const el = await playerWithCues();
+    expect(A11Y_MEDIA_LAYOUT_PREFERENCE).to.equal("media.transcriptPlacement");
+    writePreference(A11Y_MEDIA_LAYOUT_PREFERENCE, {
+      layout: "below",
+      side: "left",
+    });
+    await el.updateComplete;
+    expect(el.transcriptLayout).to.equal("below");
+    // a deck hid its narration: a video keeps its layout, takes the side
+    writePreference(A11Y_MEDIA_LAYOUT_PREFERENCE, {
+      layout: "hidden",
+      side: "right",
+    });
+    await el.updateComplete;
+    expect(el.transcriptLayout).to.equal("below");
+    expect(el.transcriptSide).to.equal("right");
+    clearPreference();
+    await el.updateComplete;
+    expect(el.transcriptLayout).to.equal("side");
   });
 
   it("uses the learner profile (user-scaffold) when the page has one", async () => {

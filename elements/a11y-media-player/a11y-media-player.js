@@ -54,12 +54,15 @@ const MEDIA_END_WINDOW_MAX = 3;
 // xAPI video profile extension: share of the media watched, 0 to 1
 export const XAPI_MEDIA_PROGRESS =
   "https://w3id.org/xapi/video/extensions/progress";
-// the setting that keeps the viewer's transcript placement
-export const A11Y_MEDIA_LAYOUT_PREFERENCE = "a11y-media-player.transcript";
 import {
   readPreference,
   writePreference,
+  MEDIA_TRANSCRIPT_PLACEMENT,
+  PREFERENCE_EVENT,
 } from "@haxtheweb/utils/lib/user-preferences.js";
+// the setting that keeps the viewer's transcript placement; narrated
+// slide-decks follow the same one
+export const A11Y_MEDIA_LAYOUT_PREFERENCE = MEDIA_TRANSCRIPT_PLACEMENT;
 import "@haxtheweb/absolute-position-behavior/absolute-position-behavior.js";
 import "@haxtheweb/simple-tooltip/simple-tooltip.js";
 import "@haxtheweb/simple-search/simple-search.js";
@@ -5368,7 +5371,8 @@ class A11yMediaPlayer extends SchemaBehaviors(
   }
 
   /**
-   * applies a saved { layout, side } placement
+   * applies a saved { layout, side } placement; "hidden" (a narrated
+   * deck's choice) leaves the layout as it is and takes the side
    * @param {object|null} pref
    */
   _applyLayoutPreference(pref) {
@@ -5382,30 +5386,29 @@ class A11yMediaPlayer extends SchemaBehaviors(
   }
 
   /**
-   * saves the viewer's transcript placement and tells the other players
+   * saves the viewer's transcript placement; every player and narrated deck
+   * on the page follows it (hax-preference-changed)
    */
   _writeLayoutPreference() {
-    const pref = {
+    // storage is blocked or full: the choice just is not remembered
+    writePreference(A11Y_MEDIA_LAYOUT_PREFERENCE, {
       layout: this.transcriptLayout,
       side: this.transcriptSide,
-    };
-    // storage is blocked or full: the choice just is not remembered
-    writePreference(A11Y_MEDIA_LAYOUT_PREFERENCE, pref);
-    if (globalThis.dispatchEvent) {
-      globalThis.dispatchEvent(
-        new CustomEvent("a11y-media-layout-preference", {
-          detail: { source: this, preference: pref },
-        }),
-      );
-    }
+    });
   }
 
   /**
-   * another player on the page changed the transcript placement
+   * the placement changed: here, in another player or deck, in another tab,
+   * or it was cleared (back to the author's default)
    */
   _onLayoutPreference(e) {
-    if (e && e.detail && e.detail.source !== this) {
-      this._applyLayoutPreference(e.detail.preference);
+    const d = e && e.detail;
+    if (!d || d.key !== A11Y_MEDIA_LAYOUT_PREFERENCE) return;
+    if (d.value && typeof d.value === "object") {
+      this._applyLayoutPreference(d.value);
+    } else {
+      this.__transcriptLayout = null;
+      this.__transcriptSide = "right";
     }
   }
 
@@ -5429,7 +5432,7 @@ class A11yMediaPlayer extends SchemaBehaviors(
     this._applyLayoutPreference(this._readLayoutPreference());
     if (globalThis.addEventListener) {
       globalThis.addEventListener(
-        "a11y-media-layout-preference",
+        PREFERENCE_EVENT,
         this._layoutPreferenceHandler,
       );
       globalThis.addEventListener("pagehide", this._learnerLeaveHandler);
@@ -5459,7 +5462,7 @@ class A11yMediaPlayer extends SchemaBehaviors(
     }
     if (globalThis.removeEventListener) {
       globalThis.removeEventListener(
-        "a11y-media-layout-preference",
+        PREFERENCE_EVENT,
         this._layoutPreferenceHandler,
       );
       globalThis.removeEventListener("pagehide", this._learnerLeaveHandler);

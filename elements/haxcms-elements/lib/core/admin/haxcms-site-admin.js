@@ -31,7 +31,7 @@ import {
 const SAVED_FLAG_KEY = "haxcms-site-admin-saved";
 const SAVED_FLAG_MAX_AGE = 15000;
 /** which rail sections are opened out: a setting this browser keeps */
-const EXPANDED_KEY = "haxcms-site-admin.railOpen";
+const EXPANDED_KEY = "haxcms-site-admin.railGroupsOpen";
 /** whether the rail is collapsed to icons: one setting for every admin rail */
 const COLLAPSED_KEY = "admin.railCollapsed";
 /**

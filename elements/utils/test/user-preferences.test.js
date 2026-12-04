@@ -14,6 +14,7 @@ import {
   setPreferenceStorage,
   HAX_PREFERENCES,
   PREFERENCE_KEY_PATTERN,
+  MEDIA_TRANSCRIPT_PLACEMENT,
 } from "../lib/user-preferences.js";
 
 // a Storage of its own so the real one is never touched
@@ -128,6 +129,41 @@ describe("user-preferences", () => {
     expect(readPreference("media.audioDescription")).to.equal(true);
     expect(s.getItem("video-player-ad-https://v.test/a.mp4")).to.equal(null);
     expect(s.getItem("video-player-ad-https://v.test/b.mp4")).to.equal(null);
+  });
+
+  it("one transcript place for players and narrated decks; the deck's old key splits", () => {
+    s.setItem(
+      "slide-deck-narration",
+      JSON.stringify({ speed: 1.5, layout: "hidden", side: "left" }),
+    );
+    // the placement reads it and leaves it for the speed
+    expect(readPreference(MEDIA_TRANSCRIPT_PLACEMENT)).to.deep.equal({
+      layout: "hidden",
+      side: "left",
+    });
+    expect(s.getItem("slide-deck-narration")).to.not.equal(null);
+    expect(readPreference("slide-deck.narrationSpeed")).to.equal(1.5);
+    expect(s.getItem("slide-deck-narration")).to.equal(null);
+    // a video's older choice wins over the deck's
+    clearAllPreferences();
+    s.setItem(
+      "a11y-media-transcript-layout",
+      JSON.stringify({ layout: "below", side: "right" }),
+    );
+    s.setItem(
+      "slide-deck-narration",
+      JSON.stringify({ speed: 1, layout: "side", side: "left" }),
+    );
+    expect(readPreference(MEDIA_TRANSCRIPT_PLACEMENT)).to.deep.equal({
+      layout: "below",
+      side: "right",
+    });
+    // normal speed is the default: nothing kept
+    expect(readPreference("slide-deck.narrationSpeed", 1)).to.equal(1);
+    expect(s.getItem("slide-deck-narration")).to.equal(null);
+    expect(profileIn(s).preferences).to.not.have.property(
+      "slide-deck.narrationSpeed",
+    );
   });
 
   it("names every setting <tag-or-system>.<camelCaseName>", () => {

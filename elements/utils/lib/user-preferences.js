@@ -36,6 +36,9 @@ export const USER_PROFILE_VERSION = 1;
 export const PREFERENCE_EVENT = "hax-preference-changed";
 
 const PROFILE_KEY = "profile";
+/** where a transcript or narration sits beside its media (video, audio,
+ * narrated slides): one setting every player follows */
+export const MEDIA_TRANSCRIPT_PLACEMENT = "media.transcriptPlacement";
 
 /* ---------- how an old key's text becomes the setting's value ---------- */
 // JSON written by localStorageSet
@@ -62,7 +65,7 @@ const prefixed = (prefix, read) => ({
 
 /**
  * How a setting is named: `<namespace>.<name>`. The namespace is the
- * element's tag when one element owns it (`a11y-media-player.transcript`)
+ * element's tag when one element owns it (`hax-tray.align`)
  * or a system's name when several share it (`hax`, `reading`, `media`,
  * `goggles`, `admin`); the name is camelCase. Two elements can't collide,
  * and a site's own element registers under its own tag.
@@ -153,16 +156,39 @@ export const HAX_PREFERENCES = {
       },
     ],
   },
-  "a11y-media-player.transcript": {
+  // where a transcript or narration sits beside its media: one choice for
+  // every video, audio and narrated deck. layout "side" | "below" |
+  // "hidden" (slide-deck only), side "left" | "right"
+  [MEDIA_TRANSCRIPT_PLACEMENT]: {
     group: "media",
     legacy: [
       json("a11y-media-transcript-layout"),
       profile("a11y-media-transcript-layout"),
+      // slide-deck kept it with its speed; slide-deck.narrationSpeed takes
+      // the speed and removes the key, so this one leaves it in place
+      {
+        key: "slide-deck-narration",
+        keep: true,
+        read: (raw) => {
+          const v = JSON.parse(raw);
+          return v && v.layout
+            ? { layout: v.layout, side: v.side === "left" ? "left" : "right" }
+            : undefined;
+        },
+      },
     ],
   },
-  "slide-deck.narration": {
+  "slide-deck.narrationSpeed": {
     group: "media",
-    legacy: [json("slide-deck-narration")],
+    legacy: [
+      {
+        key: "slide-deck-narration",
+        read: (raw) => {
+          const n = Number((JSON.parse(raw) || {}).speed);
+          return n > 0 && n !== 1 ? n : undefined;
+        },
+      },
+    ],
   },
   "retro-tv.power": {
     group: "media",
@@ -198,7 +224,9 @@ export const HAX_PREFERENCES = {
       flag("haxcms-site-admin-rail-collapsed"),
     ],
   },
-  "haxcms-site-admin.railOpen": {
+  // which groups of the admin rail are expanded (admin.railCollapsed is the
+  // whole rail)
+  "haxcms-site-admin.railGroupsOpen": {
     group: "layout",
     legacy: [json("haxcms-site-admin-rail-open")],
   },
@@ -549,7 +577,10 @@ export function adoptLegacy(prefs, key, storage) {
       if (raw === null) {
         return;
       }
-      out.remove.push(old.key);
+      // keep: another setting reads the same old key and removes it
+      if (!old.keep) {
+        out.remove.push(old.key);
+      }
     }
     const have = key in prefs && prefs[key] !== undefined;
     // first old place found wins; preferLegacy lets it replace a profile copy once

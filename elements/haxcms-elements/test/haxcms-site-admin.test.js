@@ -672,7 +672,7 @@ describe("haxcms-site-admin hosting", () => {
 
 describe("haxcms-site-admin nested rail", () => {
   afterEach(() => {
-    clearPreference("haxcms-site-admin.railOpen");
+    clearPreference("haxcms-site-admin.railGroupsOpen");
   });
 
   it("lists a section's parts and resolves Reports screens", () => {
@@ -719,7 +719,9 @@ describe("haxcms-site-admin nested rail", () => {
       root.querySelectorAll("#sub-reports .rail-item.sub").length,
     ).to.equal(10);
     // remembered for the next dialog
-    expect(readPreference("haxcms-site-admin.railOpen")).to.include("reports");
+    expect(readPreference("haxcms-site-admin.railGroupsOpen")).to.include(
+      "reports",
+    );
     root.querySelector('.rail-toggle[data-route="reports"]').click();
     await shell.updateComplete;
     expect(root.querySelector("#sub-reports")).to.equal(null);

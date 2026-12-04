@@ -93,15 +93,15 @@ export class HaxcmsBrowserSettings extends I18NMixin(DDDSuper(LitElement)) {
       pref_reading_texture: "Texture",
       pref_reading_textureStrength: "Texture strength",
       pref_media_audioDescription: "Audio description",
-      pref_a11y_media_player_transcript: "Transcript place",
-      pref_slide_deck_narration: "Narrated slides",
+      pref_media_transcriptPlacement: "Transcript and narration place",
+      pref_slide_deck_narrationSpeed: "Narrated slides speed",
       pref_retro_tv_power: "TV power",
       pref_hax_tray_align: "Editor tray side",
       pref_hax_body_blockBarMore: "More tools on the block bar",
       pref_hax_view_source_format: "Source format",
       pref_admin_listDensity: "List density",
       pref_admin_railCollapsed: "Admin menu collapsed",
-      pref_haxcms_site_admin_railOpen: "Admin menu sections open",
+      pref_haxcms_site_admin_railGroupsOpen: "Admin menu sections open",
       pref_haxcms_mobile_menu_open: "Site menu open",
       pref_hax_app_installer_tvMinimized: "Installer TV minimized",
       pref_hax_app_installer_kit: "Installer TV colours",
@@ -195,6 +195,9 @@ export class HaxcmsBrowserSettings extends I18NMixin(DDDSuper(LitElement)) {
       ) {
         return `${Math.round(v * 100)}%`;
       }
+      if (item.key === "slide-deck.narrationSpeed") {
+        return `${v}×`;
+      }
       return String(v);
     }
     if (typeof v === "string") {
@@ -205,7 +208,8 @@ export class HaxcmsBrowserSettings extends I18NMixin(DDDSuper(LitElement)) {
     }
     if (v && typeof v === "object") {
       if (v.layout && this.t["value_" + v.layout]) {
-        return [v.layout, v.side]
+        // the side only matters beside the media
+        return [v.layout, v.layout === "side" ? v.side : null]
           .filter((p) => p && this.t["value_" + p])
           .map((p) => this.t["value_" + p])
           .join(", ");
