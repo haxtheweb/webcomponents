@@ -5,6 +5,8 @@
 import { LitElement, html, css } from "lit";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
+// the era is shared with every hax.cloud site, and shown as the tab's icon
+import "@haxtheweb/hax-network-bar/lib/hax-traveler-era.js";
 
 /** where the era you landed on is kept, so every HAX screen shows him in it */
 export const HAX_TRAVELER_ERA_KEY = "hax-future-traveler-era";

@@ -1,6 +1,7 @@
-import { fixture, expect, html, aTimeout } from "@open-wc/testing";
+import { fixture, expect, html, aTimeout, waitUntil } from "@open-wc/testing";
 import "../iframe-loader.js";
 import { HaxConsent } from "@haxtheweb/utils/lib/hax-consent.js";
+import { gateIframes } from "@haxtheweb/hax-consent-gate/lib/hax-consent-embeds.js";
 
 // a cross-origin frame makes no request until its host is allowed
 describe("iframe-loader consent", () => {
@@ -67,6 +68,46 @@ describe("iframe-loader consent", () => {
     expect(el.querySelector("iframe").getAttribute("src")).to.equal(
       "https://example.com/held",
     );
+  });
+
+  it("loads a frame HAXcms gated inside a replace-tag placeholder once allowed", async () => {
+    // the page builder gates content while iframe-loader is still a
+    // replace-tag; the element it becomes must keep the address and load it
+    const doc = document.implementation.createHTMLDocument("");
+    doc.body.innerHTML =
+      '<replace-tag with="iframe-loader"><iframe src="https://example.com/page" title="p"></iframe></replace-tag>';
+    gateIframes(doc.body);
+    const el = document.createElement("iframe-loader");
+    el.append(
+      ...Array.from(doc.querySelector("replace-tag").childNodes, (n) =>
+        n.cloneNode(true),
+      ),
+    );
+    const wrap = await fixture(html`<div></div>`);
+    wrap.appendChild(el);
+    await el.updateComplete;
+    HaxConsent.set("embed:example.com", "allow");
+    const frame = el.querySelector("iframe");
+    await waitUntil(() => frame.hasAttribute("src"), "the frame loads");
+    expect(frame.getAttribute("src")).to.equal("https://example.com/page");
+    expect(frame.getAttribute("sandbox")).to.contain("allow-same-origin");
+    expect(wrap.querySelector("hax-consent-gate")).to.not.exist;
+  });
+
+  it("keeps the frame rendered while loading so a lazy frame can start", async () => {
+    const el = await fixture(
+      html`<iframe-loader
+        ><iframe src="/files/notes.txt" loading="lazy" title="n"></iframe
+      ></iframe-loader>`,
+    );
+    el.loading = true;
+    await el.updateComplete;
+    const slot = el.shadowRoot.querySelector("#slot");
+    expect(getComputedStyle(slot).display).to.not.equal("none");
+    expect(slot.inert).to.equal(true);
+    expect(
+      el.querySelector("iframe").getBoundingClientRect().height,
+    ).to.be.above(0);
   });
 
   it("same-origin sources need no consent", async () => {

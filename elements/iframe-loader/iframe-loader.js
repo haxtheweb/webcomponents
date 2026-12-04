@@ -105,6 +105,16 @@ export class IframeLoader extends LitElement {
       .loaded #loading-screen {
         display: none;
       }
+      /* while loading the frame sits, unseen, over the loading screen rather
+         than display:none, so a frame with loading="lazy" still starts loading
+         (a lazy frame that is not rendered never loads, so never ends this) */
+      .loading #slot {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        opacity: 0;
+        pointer-events: none;
+      }
 
       /* nothing moves with prefers-reduced-motion */
       @media (prefers-reduced-motion: reduce) {
@@ -179,16 +189,6 @@ export class IframeLoader extends LitElement {
     } else {
       this.source = null;
     }
-    this.__mutationObserver = new MutationObserver((mutations) => {
-      mutations.forEach((mutation) => {
-        if (mutation.target.offsetHeight) {
-          // if we are still in the loading state
-          if (this.loading) {
-            this.height = mutation.target.offsetHeight;
-          }
-        }
-      });
-    });
     this.__observer = new MutationObserver((_mutations) => {
       if (this.querySelector("iframe")) {
         this.__iframe = this.querySelector("iframe");
@@ -200,9 +200,6 @@ export class IframeLoader extends LitElement {
         this.width = this.__iframe.getAttribute("width") || this.width;
         // Listen for new
         this.__iframe.addEventListener("load", this.__iframeLoadingCallback);
-        this.__mutationObserver.observe(this.__iframe, {
-          attributes: true,
-        });
       }
     });
     this.__observer.observe(this, {
@@ -284,9 +281,6 @@ export class IframeLoader extends LitElement {
       // created frames need the load listener as well or loading never
       // clears and the slotted content stays hidden forever
       this.__iframe.addEventListener("load", this.__iframeLoadingCallback);
-      this.__mutationObserver.observe(this.__iframe, {
-        attributes: true,
-      });
       const safeSource = this._safeSource(this.source);
       this.source = safeSource;
       this._loadFrame(safeSource);
@@ -338,9 +332,6 @@ export class IframeLoader extends LitElement {
     });
     if (this.__iframe) {
       this.__iframe.addEventListener("load", this.__iframeLoadingCallback);
-      this.__mutationObserver.observe(this.__iframe, {
-        attributes: true,
-      });
     }
   }
   disconnectedCallback() {
@@ -349,7 +340,6 @@ export class IframeLoader extends LitElement {
       this.__iframe.removeEventListener("load", this.__iframeLoadingCallback);
     }
     this.__observer.disconnect();
-    this.__mutationObserver.disconnect();
   }
   /**
    * LitElement lifecycle — derive reactive state before render
@@ -413,9 +403,6 @@ export class IframeLoader extends LitElement {
           // created frames need the load listener as well or loading never
           // clears and the slotted content stays hidden forever
           this.__iframe.addEventListener("load", this.__iframeLoadingCallback);
-          this.__mutationObserver.observe(this.__iframe, {
-            attributes: true,
-          });
           if (this.isPDF) {
             this.__iframe.removeAttribute("sandbox");
           } else {
@@ -450,7 +437,7 @@ export class IframeLoader extends LitElement {
         <div id="loading-screen" style="height:${this.height}px;">
           <loading-indicator ?loading="${this.loading}"></loading-indicator>
         </div>
-        <div id="slot" style="display: ${this.loading ? "none" : "block"}">
+        <div id="slot" ?inert="${this.loading}">
           <slot></slot>
         </div>
       </div>

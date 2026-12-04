@@ -1,0 +1,60 @@
+import { expect, waitUntil } from "@open-wc/testing";
+import {
+  HAX_TRAVELER_ERA_EVENT,
+  HAX_TRAVELER_ERA_KEY,
+  setTravelerEra,
+  sharedEraDomain,
+  storedEra,
+} from "../lib/hax-traveler-era.js";
+
+describe("hax-traveler-era", () => {
+  afterEach(() => {
+    globalThis.localStorage.removeItem(HAX_TRAVELER_ERA_KEY);
+  });
+
+  it("shares the era only across hax.cloud", () => {
+    expect(sharedEraDomain("hax.cloud")).to.equal("hax.cloud");
+    expect(sharedEraDomain("learn.hax.cloud")).to.equal("hax.cloud");
+    expect(sharedEraDomain("haxtheweb.org")).to.equal("");
+    expect(sharedEraDomain("nothax.cloud")).to.equal("");
+    expect(sharedEraDomain("hax.cloud.example.com")).to.equal("");
+  });
+
+  it("stores the era and announces it", async () => {
+    let heard = null;
+    const listen = (e) => {
+      heard = e.detail;
+    };
+    globalThis.addEventListener(HAX_TRAVELER_ERA_EVENT, listen);
+    expect(setTravelerEra("cave", "test")).to.equal("cave");
+    globalThis.removeEventListener(HAX_TRAVELER_ERA_EVENT, listen);
+    expect(storedEra()).to.equal("cave");
+    expect(heard).to.deep.equal({ era: "cave", source: "test" });
+  });
+
+  it("treats anything that is not an era id as today", () => {
+    expect(setTravelerEra("<b>x</b>")).to.equal("now");
+    globalThis.localStorage.setItem(HAX_TRAVELER_ERA_KEY, "a b; c");
+    expect(storedEra()).to.equal("now");
+  });
+
+  it("draws him as the tab's icon away from today, and puts the site's back", async () => {
+    setTravelerEra("now");
+    const link = () => document.head.querySelector('link[rel~="icon"]');
+    const href = () => (link() && link().getAttribute("href")) || "";
+    await waitUntil(() => !href().startsWith("data:"), "today's icon");
+    const before = href();
+    setTravelerEra("egypt");
+    await waitUntil(
+      () => href().startsWith("data:image/svg+xml"),
+      "the favicon becomes his drawing",
+    );
+    expect(
+      document.documentElement.style.getPropertyValue(
+        "--hax-traveler-era-accent",
+      ),
+    ).to.not.equal("");
+    setTravelerEra("now");
+    await waitUntil(() => href() === before, "the site's icon comes back");
+  });
+});

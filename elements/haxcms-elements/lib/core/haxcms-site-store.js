@@ -17,6 +17,9 @@ import { DeviceDetails } from "@haxtheweb/replace-tag/lib/PerformanceDetect.js";
 import { SimpleIconsetStore } from "@haxtheweb/simple-icon/lib/simple-iconset.js";
 import { parsePreviewFrameName } from "./utils/HAXCMSPreview.js";
 import { I18NManagerStore } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
+// the Future Traveler's era: shared across hax.cloud sites, shown as the
+// tab's icon, and announced so the sounds below follow it
+import "@haxtheweb/hax-network-bar/lib/hax-traveler-era.js";
 // sounds with no recording (app-hax/lib/assets/sounds): the era sounds
 // make them (lib/core/ui/haxcms-goggles-eras.js), loaded once when wanted
 let eraSoundsLoading = null;

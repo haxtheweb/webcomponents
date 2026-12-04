@@ -305,6 +305,14 @@
           }
         }
       }
+      /* ?embed: framed in another page (a HAX site's soundboard page), the board
+         alone: no title (the page has its own) and no review tools */
+      html.embed header.top,
+      html.embed button.flag,
+      html.embed .notes,
+      html.embed #bar > span {
+        display: none;
+      }
     </style>
   </head>
   <body>
@@ -393,6 +401,9 @@
       ).href;
       const flagged = new Set();
       // ?era=<id> opens on one era, so a page about an era can link here
+      if (new URLSearchParams(globalThis.location.search).has("embed")) {
+        globalThis.document.documentElement.classList.add("embed");
+      }
       const asked = new URLSearchParams(globalThis.location.search).get("era");
       let only = HAX_TRAVELER_ERAS.some((e) => e.id === asked) ? asked : "";
       const leapName = (id) =>

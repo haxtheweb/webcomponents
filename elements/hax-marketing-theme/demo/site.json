@@ -217,7 +217,9 @@
             "story": "web-component-stack",
             "about": "the web component standard"
           }
-        ]
+        ],
+        "eraPalette": true,
+        "eraLogo": true
       }
     },
     "node": {

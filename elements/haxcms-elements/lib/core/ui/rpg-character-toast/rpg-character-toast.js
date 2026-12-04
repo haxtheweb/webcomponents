@@ -41,6 +41,7 @@ export class RPGCharacterToast extends SimpleToastEl {
     this.walking = false;
     this.characterHeight = 180;
     this.characterWidth = 64;
+    this._traveler = null;
   }
 
   static get styles() {
@@ -113,6 +114,30 @@ export class RPGCharacterToast extends SimpleToastEl {
           font-weight: bold;
           text-align: center;
           vertical-align: middle;
+        }
+        .character {
+          position: relative;
+          display: var(--rpg-character-toast-display, inline-block);
+        }
+        /* the helmet sits on the character's head, as the site creation
+           finale puts it there */
+        .character .traveler {
+          position: absolute;
+          left: var(--rpg-character-toast-traveler-left, 3px);
+          top: var(--rpg-character-toast-traveler-top, 40px);
+          width: var(--rpg-character-toast-traveler-size, 58px);
+          pointer-events: none;
+        }
+        .character .traveler svg {
+          display: block;
+          width: 100%;
+          height: auto;
+          overflow: visible;
+        }
+        /* the handheld era is drawn on its screen; on a head he goes
+           without it */
+        .character .traveler svg[data-era="handheld"] g > rect[width="24"] {
+          display: none;
         }
         rpg-character {
           width: 64px;
@@ -227,6 +252,8 @@ export class RPGCharacterToast extends SimpleToastEl {
       },
       fire: { type: Boolean },
       hat: { type: String },
+      // the Future Traveler's helmet and goggles, drawn in the era he is in
+      _traveler: { type: Object, state: true },
       walking: { type: Boolean },
       speed: { type: Number },
       characterHeight: {
@@ -340,16 +367,25 @@ export class RPGCharacterToast extends SimpleToastEl {
                 accent-color="purple"
               ></simple-icon>`
             : html`
-                <rpg-character
-                  height="${this.characterHeight}"
-                  width="${this.characterWidth}"
-                  seed="${this.userName}"
-                  ?fire="${this.fire}"
-                  hat="${this.hat}"
-                  speed="${this.speed}"
-                  part="rpg-character"
-                  ?walking="${this.walking}"
-                ></rpg-character>
+                <span class="character">
+                  <rpg-character
+                    height="${this.characterHeight}"
+                    width="${this.characterWidth}"
+                    seed="${this.userName}"
+                    ?fire="${this.fire}"
+                    hat="${this._traveler ? "none" : this.hat}"
+                    speed="${this.speed}"
+                    part="rpg-character"
+                    ?walking="${this.walking}"
+                  ></rpg-character>
+                  ${
+                    this._traveler
+                      ? html`<span class="traveler" aria-hidden="true"
+                          >${this._traveler}</span
+                        >`
+                      : ``
+                  }
+                </span>
               `
         }
         ${!this.merlin ? html`<div class="buttons"><slot></slot></div>` : ``}
@@ -384,6 +420,31 @@ export class RPGCharacterToast extends SimpleToastEl {
       this.showSimpleToast.bind(this),
       { signal: this.windowControllers.signal },
     );
+  }
+
+  /**
+   * Away from today, the character works in the Future Traveler's era: his
+   * helmet and goggles, drawn in that era, take the place of the hat
+   */
+  async _eraHelmet() {
+    let era = "now";
+    try {
+      era = globalThis.localStorage.getItem("hax-future-traveler-era") || "now";
+    } catch {
+      era = "now";
+    }
+    if (era === "now") {
+      this._traveler = null;
+      return;
+    }
+    try {
+      const { futureTraveler } =
+        await import("@haxtheweb/hax-network-bar/lib/hax-future-traveler.js");
+      this._traveler = futureTraveler(era);
+    } catch {
+      // without the art the hat stays
+      this._traveler = null;
+    }
   }
 
   hideSimpleToast(_e) {
@@ -423,6 +484,7 @@ export class RPGCharacterToast extends SimpleToastEl {
     this.duration = e.detail.duration ? e.detail.duration : 4000;
     this.fire = e.detail.fire ? e.detail.fire : false;
     this.hat = e.detail.hat ? e.detail.hat : "coffee";
+    this._eraHelmet();
     this.merlin = e.detail.merlin ? e.detail.merlin : false;
     this.walking = e.detail.walking ? e.detail.walking : false;
     this.speed = e.detail.speed ? e.detail.speed : 500;

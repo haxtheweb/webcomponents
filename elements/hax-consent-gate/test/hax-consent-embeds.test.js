@@ -116,6 +116,22 @@ describe("gateIframes", () => {
     expect(frag.querySelector("hax-consent-gate")).to.not.exist;
   });
 
+  it("leaves a frame in a replace-tag placeholder for iframe-loader to gate", () => {
+    // HAXcms renders content as replace-tag first; it becomes iframe-loader
+    // with a copy of the frame, so a panel or hold here would be orphaned
+    const frag = parse(
+      '<replace-tag with="iframe-loader"><iframe src="https://example.com/r" title="r"></iframe></replace-tag>',
+    );
+    gateIframes(frag);
+    const frame = frag.querySelector("iframe");
+    expect(frame.hasAttribute("src")).to.equal(false);
+    expect(frame.getAttribute("data-hax-consent-src")).to.equal(
+      "https://example.com/r",
+    );
+    expect(frame.hasAttribute("data-hax-consent-service")).to.equal(false);
+    expect(frag.querySelector("hax-consent-gate")).to.not.exist;
+  });
+
   it("puts the panel in front of a wrapper that would hide it", () => {
     const frag = parse(
       '<responsive-iframe><iframe src="https://example.com/z" title="z"></iframe></responsive-iframe>',

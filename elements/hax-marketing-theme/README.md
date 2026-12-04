@@ -61,6 +61,9 @@ All variables are optional. A site that sets none gets the header, the title ban
 | `legal` | A line at the bottom of the footer |
 | `network` | `"hax"` adds the HAX network bar above the header |
 | `networkCurrent` | Which property the network bar marks as this site: `web` (the default), `cloud`, `try`, `learn` or `elements` |
+| `eraPalette` | `true`: the palette follows the Future Traveler. While he is in another era the site takes that era's colors, and its own `palette` comes back when he returns to today. The era is the one every HAX surface shares (the goggles, the network bar, the cheat codes), and every site under hax.cloud shares it too |
+| `eraLogo` | `true`: the header logo is the Future Traveler drawn in the era he is in. A click sends him to the next era in time order. Takes the place of `logos` |
+| `remix` | `false` hides the Remix button (shown by default) |
 
 `designSystem` is optional too. Leave it out for plain DDD.
 

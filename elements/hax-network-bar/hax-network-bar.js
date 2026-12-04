@@ -25,6 +25,11 @@ import {
   HaxNetworkGlyphStyles,
 } from "./lib/hax-network.js";
 import { gogglesContributeOption } from "./lib/hax-goggles-contribute.js";
+import {
+  storedEra,
+  setTravelerEra,
+  HAX_TRAVELER_ERA_EVENT,
+} from "./lib/hax-traveler-era.js";
 
 /**
  * Where the goggles go on when the page has no goggles of its own: the
@@ -357,7 +362,20 @@ export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
   constructor() {
     super();
     this.current = "";
-    this.travelerEra = "now";
+    // the era he was left in, here or on another hax.cloud site; a page that
+    // sets traveler-era itself still wins
+    this.travelerEra = storedEra();
+    this._onEra = (e) => {
+      const era = e.detail && e.detail.era;
+      if (
+        era &&
+        e.detail.source !== "network-bar" &&
+        era !== this.travelerEra
+      ) {
+        this._eraPinned = era !== "now";
+        this._tearTo(era);
+      }
+    };
     this._tearing = false;
     this._eras = null;
     this._remixTimer = null;
@@ -751,6 +769,9 @@ export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
           font-weight: var(--ddd-font-weight-bold);
           white-space: nowrap;
           cursor: pointer;
+          /* a nod to the era the Future Traveler is in: its accent along the
+             bottom edge; in today there is no line and the button is as ever */
+          box-shadow: inset 0 -4px 0 var(--hax-traveler-era-accent, transparent);
           --simple-icon-width: 20px;
           --simple-icon-height: 20px;
         }
@@ -822,8 +843,13 @@ export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
         .install-btn:hover,
         .install-btn:focus-visible {
           box-shadow:
+            inset 0 -4px 0 var(--hax-traveler-era-accent, transparent),
             0 0 0 3px var(--ddd-theme-default-coalyGray),
-            0 0 0 5px var(--ddd-theme-default-keystoneYellow);
+            0 0 0 5px
+              var(
+                --hax-traveler-era-glow,
+                var(--ddd-theme-default-keystoneYellow)
+              );
         }
         @media (prefers-reduced-motion: no-preference) {
           .discord:hover simple-icon-lite,
@@ -2236,12 +2262,14 @@ export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
   connectedCallback() {
     super.connectedCallback();
     globalThis.addEventListener("hashchange", this._onHash);
+    globalThis.addEventListener(HAX_TRAVELER_ERA_EVENT, this._onEra);
     globalThis.document.addEventListener("keydown", this._onKey);
     this._syncTopOffset();
   }
 
   disconnectedCallback() {
     globalThis.removeEventListener("hashchange", this._onHash);
+    globalThis.removeEventListener(HAX_TRAVELER_ERA_EVENT, this._onEra);
     globalThis.document.removeEventListener("keydown", this._onKey);
     this._syncTopOffset(true);
     this._remixHalt();
@@ -2446,13 +2474,18 @@ export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
     }
   }
 
-  /** Click to remix: the next era, and he stays in it */
+  /**
+   * Click to remix: the next era, and he stays in it. The era is kept for
+   * this site and every hax.cloud site, and announced, so the page plays
+   * arriving in it and its palette, goggles and tab icon follow.
+   */
   async remix() {
     await this._loadEras();
     this._remixHalt();
     const era = this._nextEra();
     this._eraPinned = era !== "now";
     this._tearTo(era);
+    setTravelerEra(era, "network-bar");
   }
 
   /** Merlin's open shortcut, written the way HAX writes it (Alt⇧, ⌘⇧ in Safari) */
