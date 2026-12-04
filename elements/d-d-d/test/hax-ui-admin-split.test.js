@@ -40,7 +40,8 @@ describe("HAX UI admin layer split into small modules", () => {
   });
 
   it("each small module exists and exports only its pieces", () => {
-    const expected = new Map();
+    // The confirmation dialog imports these styles directly from the shell.
+    const expected = new Map([[shellModule, ["HaxUiAdminLeaveStyles"]]]);
     Object.keys(HOME).forEach((name) => {
       const mod = HOME[name];
       if (!expected.has(mod)) {

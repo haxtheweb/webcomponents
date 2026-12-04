@@ -44,6 +44,40 @@ describe("haxcms-system-settings leave contract", () => {
     dialog.remove();
   });
 
+  it("uses the existing leave prompt for a modal close and ignores unrelated modals", async () => {
+    const modal = document.createElement("simple-modal");
+    document.body.appendChild(modal);
+    modal.appendChild(dialog);
+    makeDirty(dialog);
+    const request = new CustomEvent("simple-modal-will-close", {
+      bubbles: true,
+      cancelable: true,
+    });
+    modal.dispatchEvent(request);
+    expect(request.defaultPrevented).to.equal(true);
+    await dialog.updateComplete;
+    expect(dialog.shadowRoot.querySelector(".leave")).not.to.equal(null);
+    dialog._closeLeavePrompt();
+    expect(dialog.panelValues.status.a).to.equal(2);
+    const unrelated = new CustomEvent("simple-modal-will-close", {
+      bubbles: true,
+      cancelable: true,
+    });
+    document.body.dispatchEvent(unrelated);
+    expect(unrelated.defaultPrevented).to.equal(false);
+    expect(dialog._pendingPanel).to.equal("");
+    modal.dispatchEvent(
+      new CustomEvent("simple-modal-will-close", {
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+    dialog._leaveDiscard();
+    expect(dialog.panelValues.status.a).to.equal(1);
+    dialog.remove();
+    modal.remove();
+  });
+
   it("runs right away with nothing unsaved", () => {
     let ran = 0;
     expect(dialog.needsLeaveCheck).to.equal(false);

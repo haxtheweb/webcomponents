@@ -1,0 +1,2088 @@
+{
+  "schemaVersion": "1.0.0",
+  "readme": "",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "authentication-prompt.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "",
+          "name": "AuthenticationPrompt",
+          "members": [
+            {
+              "kind": "field",
+              "name": "tag",
+              "static": true,
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "_getIconPath",
+              "parameters": [
+                {
+                  "name": "icon"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "open",
+              "parameters": [
+                {
+                  "name": "required",
+                  "default": "false"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "goBack"
+            },
+            {
+              "kind": "method",
+              "name": "handleClose"
+            },
+            {
+              "kind": "method",
+              "name": "closePrompt"
+            },
+            {
+              "kind": "method",
+              "name": "passwordChanged",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "togglePassword"
+            },
+            {
+              "kind": "method",
+              "name": "handleDialogKeydown",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "handleKeydown",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "continueAuthentication"
+            },
+            {
+              "kind": "method",
+              "name": "authenticate",
+              "parameters": [
+                {
+                  "name": "password"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "authenticationSucceeded"
+            },
+            {
+              "kind": "method",
+              "name": "_refreshCooldown"
+            },
+            {
+              "kind": "method",
+              "name": "authenticationFailed",
+              "parameters": [
+                {
+                  "name": "message",
+                  "default": "\"Authentication failed. Please check your password and try again.\""
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "username",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "username"
+            },
+            {
+              "kind": "field",
+              "name": "password",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "password"
+            },
+            {
+              "kind": "field",
+              "name": "showPassword",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "showPassword"
+            },
+            {
+              "kind": "field",
+              "name": "opened",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "opened",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "errorMessage",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "errorMessage"
+            },
+            {
+              "kind": "field",
+              "name": "authenticating",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "authenticating"
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "required"
+            },
+            {
+              "kind": "field",
+              "name": "authController",
+              "type": {
+                "text": "null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "authorization",
+              "privacy": "public",
+              "type": {
+                "text": "null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "cooldownSeconds",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "attribute": "cooldownSeconds"
+            }
+          ],
+          "events": [
+            {
+              "name": "breadcrumb-click",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "authentication-cancel",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "authentication-success",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "username",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "username"
+            },
+            {
+              "name": "password",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "password"
+            },
+            {
+              "name": "showPassword",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "showPassword"
+            },
+            {
+              "name": "opened",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "opened"
+            },
+            {
+              "name": "errorMessage",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "errorMessage"
+            },
+            {
+              "name": "authenticating",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "authenticating"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "required"
+            },
+            {
+              "name": "cooldownSeconds",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "fieldName": "cooldownSeconds"
+            }
+          ],
+          "superclass": {
+            "name": "DDD",
+            "package": "@haxtheweb/d-d-d/d-d-d.js"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AuthenticationPrompt",
+          "declaration": {
+            "name": "AuthenticationPrompt",
+            "module": "authentication-prompt.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "declaration": {
+            "name": "AuthenticationPrompt",
+            "module": "authentication-prompt.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "code-history.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Inspect saved code as text. Only an explicit action loads an editor draft.",
+          "name": "CodeHistory",
+          "members": [
+            {
+              "kind": "method",
+              "name": "_read",
+              "parameters": [
+                {
+                  "name": "id",
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "refresh"
+            },
+            {
+              "kind": "method",
+              "name": "_loadDraft"
+            },
+            {
+              "kind": "method",
+              "name": "_chooseLanguage",
+              "parameters": [
+                {
+                  "name": "language"
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "language",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"javascript\"",
+              "attribute": "language"
+            },
+            {
+              "kind": "field",
+              "name": "_revisions",
+              "privacy": "public",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "attribute": "_revisions"
+            },
+            {
+              "kind": "field",
+              "name": "_selected",
+              "privacy": "public",
+              "type": {
+                "text": "null"
+              },
+              "default": "null",
+              "attribute": "_selected"
+            },
+            {
+              "kind": "field",
+              "name": "_loading",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "_loading"
+            },
+            {
+              "kind": "field",
+              "name": "_error",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "_error"
+            },
+            {
+              "kind": "field",
+              "name": "_requestId",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "api",
+              "privacy": "public"
+            }
+          ],
+          "events": [
+            {
+              "name": "load-code-revision",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "history-language-change",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "language",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"javascript\"",
+              "fieldName": "language"
+            },
+            {
+              "name": "_revisions",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "fieldName": "_revisions"
+            },
+            {
+              "name": "_selected",
+              "type": {
+                "text": "null"
+              },
+              "default": "null",
+              "fieldName": "_selected"
+            },
+            {
+              "name": "_loading",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "_loading"
+            },
+            {
+              "name": "_error",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "_error"
+            }
+          ],
+          "superclass": {
+            "name": "DDD",
+            "package": "@haxtheweb/d-d-d/d-d-d.js"
+          },
+          "tagName": "code-history",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "CodeHistory",
+          "declaration": {
+            "name": "CodeHistory",
+            "module": "code-history.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "code-history",
+          "declaration": {
+            "name": "CodeHistory",
+            "module": "code-history.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "code-workspace.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Layout for persistent code editors and the isolated sample site.",
+          "name": "CodeWorkspace",
+          "slots": [
+            {
+              "description": "Optional site-code buttons in the preview controls row.",
+              "name": "scope-actions"
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "_prepareEditorFrames"
+            },
+            {
+              "kind": "method",
+              "name": "_scheduleCSSLayout"
+            },
+            {
+              "kind": "method",
+              "name": "_clearStoredDrafts"
+            },
+            {
+              "kind": "method",
+              "name": "_checkDraftAccount",
+              "parameters": [
+                {
+                  "name": "controller"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "validateDraft",
+              "parameters": [
+                {
+                  "name": "language",
+                  "default": "this.selectedLanguage"
+                }
+              ],
+              "description": "Validate the selected language before saving without modifying its draft."
+            },
+            {
+              "kind": "method",
+              "name": "validateJavaScriptDraft"
+            },
+            {
+              "kind": "method",
+              "name": "markSaved",
+              "parameters": [
+                {
+                  "name": "language"
+                },
+                {
+                  "name": "code"
+                }
+              ],
+              "description": "Called with the exact submitted snapshot after persistence succeeds."
+            },
+            {
+              "kind": "method",
+              "name": "hasUnsavedChanges",
+              "parameters": [
+                {
+                  "name": "language",
+                  "default": "this.selectedLanguage"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "loadHistoryRevision",
+              "parameters": [
+                {
+                  "name": "language"
+                },
+                {
+                  "name": "revision"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "discardDraft",
+              "parameters": [
+                {
+                  "name": "language",
+                  "default": "this.selectedLanguage"
+                }
+              ],
+              "description": "Restore the selected draft to its last successful save, without writing."
+            },
+            {
+              "kind": "method",
+              "name": "copyAccountCode",
+              "parameters": [
+                {
+                  "name": "language"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_replaceDraft",
+              "parameters": [
+                {
+                  "name": "language"
+                },
+                {
+                  "name": "code"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_writeEditorSource",
+              "parameters": [
+                {
+                  "name": "editor"
+                },
+                {
+                  "name": "code"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "focusLanguage",
+              "description": "Focus the selected language control after authentication or navigation."
+            },
+            {
+              "kind": "method",
+              "name": "_setLanguage",
+              "parameters": [
+                {
+                  "name": "language"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_scheduleValidation",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_validateEditors"
+            },
+            {
+              "kind": "method",
+              "name": "_readDrafts"
+            },
+            {
+              "kind": "method",
+              "name": "_setPreviewElement",
+              "parameters": [
+                {
+                  "name": "tag"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_previewUrl",
+              "parameters": [
+                {
+                  "name": "value"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "refreshSavedPreview"
+            },
+            {
+              "kind": "method",
+              "name": "_closeSiteCSSPort"
+            },
+            {
+              "kind": "method",
+              "name": "_syncSiteCSSPreview"
+            },
+            {
+              "kind": "method",
+              "name": "_connectSiteCSSPreview",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_previewSources",
+              "parameters": [
+                {
+                  "name": "drafts"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_updatePreview"
+            },
+            {
+              "kind": "field",
+              "name": "canSavePreview",
+              "description": "Whether the current sample finished without an observed runtime error.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "canSaveDraft",
+              "parameters": [
+                {
+                  "name": "language",
+                  "default": "this.selectedLanguage"
+                }
+              ],
+              "description": "Syntax checks gate saves; the isolated sample is advisory."
+            },
+            {
+              "kind": "method",
+              "name": "_notifyPreviewState"
+            },
+            {
+              "kind": "method",
+              "name": "_handlePreviewMessage",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_loadPreview"
+            },
+            {
+              "kind": "method",
+              "name": "_loadSavedCode",
+              "parameters": [
+                {
+                  "name": "controller"
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "selectedLanguage",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"javascript\"",
+              "attribute": "selectedLanguage"
+            },
+            {
+              "kind": "field",
+              "name": "_previewElement",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"all\"",
+              "attribute": "_previewElement"
+            },
+            {
+              "kind": "field",
+              "name": "_showDraftPreview",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "_showDraftPreview"
+            },
+            {
+              "kind": "field",
+              "name": "_siteCSSPort",
+              "type": {
+                "text": "null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "_savedPreviewRevision",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "attribute": "_savedPreviewRevision"
+            },
+            {
+              "kind": "field",
+              "name": "_previewPickerRegistry",
+              "type": {
+                "text": "object"
+              },
+              "default": "{}"
+            },
+            {
+              "kind": "field",
+              "name": "_layoutNotice",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "_layoutNotice"
+            },
+            {
+              "kind": "field",
+              "name": "t",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ ...this.t, previewElement: \"Preview element\", showSamplePreview: \"Show sample preview\", previewHomepage: \"Show homepage\", openSavedSite: \"Open saved site\", homepagePreviewTitle: \"Site homepage preview\", homepagePreviewDescription: \"Valid CSS edits appear on the homepage as you type. JavaScript comes from the saved site.\", samplePreviewDescription: \"Draft changes appear on sample content after validation.\", broadCSSWarning: \"Theme styles may override these selectors:\", siteSelectorAdvice: \"To target content in this theme, try\", checkSavedSite: \"Check the saved site to confirm the result.\", previewAllElements: \"All sample elements\", previewLayoutNotice: \"Preview layout notice: some resize updates were deferred by the browser.\", }"
+            },
+            {
+              "kind": "field",
+              "name": "_validationMessages",
+              "privacy": "public",
+              "type": {
+                "text": "object"
+              },
+              "default": "{}",
+              "attribute": "_validationMessages"
+            },
+            {
+              "kind": "field",
+              "name": "_broadCSSSelectors",
+              "privacy": "public",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "attribute": "_broadCSSSelectors"
+            },
+            {
+              "kind": "field",
+              "name": "_validationTimers",
+              "type": {
+                "text": "object"
+              },
+              "default": "{}"
+            },
+            {
+              "kind": "field",
+              "name": "_drafts",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ javascript: \"\", css: \"\" }"
+            },
+            {
+              "kind": "field",
+              "name": "_editedLanguages",
+              "default": "new Set()"
+            },
+            {
+              "kind": "field",
+              "name": "_previewRun",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "_historyNotice",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "_historyNotice"
+            },
+            {
+              "kind": "field",
+              "name": "_savedDrafts",
+              "privacy": "public",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ javascript: \"\", css: \"\" }",
+              "attribute": "_savedDrafts"
+            },
+            {
+              "kind": "field",
+              "name": "_sourceLoaded",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "_editorFrameObservers",
+              "default": "new Set()"
+            },
+            {
+              "kind": "field",
+              "name": "_cssLayoutFrame",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "_previewDocument",
+              "privacy": "public",
+              "attribute": "_previewDocument"
+            },
+            {
+              "kind": "field",
+              "name": "_previewError",
+              "privacy": "public",
+              "attribute": "_previewError"
+            },
+            {
+              "kind": "field",
+              "name": "_runtimeError",
+              "privacy": "public",
+              "attribute": "_runtimeError"
+            },
+            {
+              "kind": "field",
+              "name": "_previewStale",
+              "privacy": "public",
+              "attribute": "_previewStale"
+            },
+            {
+              "kind": "field",
+              "name": "api",
+              "privacy": "public"
+            }
+          ],
+          "events": [
+            {
+              "name": "code-validation",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "language-change",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "preview-state",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "_previewDocument",
+              "fieldName": "_previewDocument"
+            },
+            {
+              "name": "_previewElement",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"all\"",
+              "fieldName": "_previewElement"
+            },
+            {
+              "name": "_showDraftPreview",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "_showDraftPreview"
+            },
+            {
+              "name": "_savedPreviewRevision",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "fieldName": "_savedPreviewRevision"
+            },
+            {
+              "name": "_previewError",
+              "fieldName": "_previewError"
+            },
+            {
+              "name": "_runtimeError",
+              "fieldName": "_runtimeError"
+            },
+            {
+              "name": "_layoutNotice",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "_layoutNotice"
+            },
+            {
+              "name": "_previewStale",
+              "fieldName": "_previewStale"
+            },
+            {
+              "name": "_validationMessages",
+              "type": {
+                "text": "object"
+              },
+              "default": "{}",
+              "fieldName": "_validationMessages"
+            },
+            {
+              "name": "_broadCSSSelectors",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "fieldName": "_broadCSSSelectors"
+            },
+            {
+              "name": "selectedLanguage",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"javascript\"",
+              "fieldName": "selectedLanguage"
+            },
+            {
+              "name": "_historyNotice",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "_historyNotice"
+            },
+            {
+              "name": "_savedDrafts",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ javascript: \"\", css: \"\" }",
+              "fieldName": "_savedDrafts"
+            }
+          ],
+          "superclass": {
+            "name": "DDD",
+            "package": "@haxtheweb/d-d-d/d-d-d.js"
+          },
+          "tagName": "code-workspace",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "CodeWorkspace",
+          "declaration": {
+            "name": "CodeWorkspace",
+            "module": "code-workspace.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "code-workspace",
+          "declaration": {
+            "name": "CodeWorkspace",
+            "module": "code-workspace.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "custom-code.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Global code editing content for the existing HAX system settings shell.",
+          "name": "CustomCode",
+          "members": [
+            {
+              "kind": "field",
+              "name": "tag",
+              "static": true,
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "workspace",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "dirty",
+              "description": "True when either language differs from its last successful save.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "targetSwitchPending",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "_popupOpen",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "_targetControlsDisabled",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "activeAPI",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "_showDialog",
+              "parameters": [
+                {
+                  "name": "selector"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_confirm",
+              "parameters": [
+                {
+                  "name": "options"
+                },
+                {
+                  "name": "ask",
+                  "default": "adminConfirm"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_loadSites"
+            },
+            {
+              "kind": "method",
+              "name": "_siteForTarget",
+              "parameters": [
+                {
+                  "name": "key"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_activateTarget",
+              "parameters": [
+                {
+                  "name": "key"
+                },
+                {
+                  "name": "site"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_selectTarget",
+              "parameters": [
+                {
+                  "name": "key"
+                },
+                {
+                  "name": "discard",
+                  "default": "false"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_focusEditorHeading"
+            },
+            {
+              "kind": "method",
+              "name": "_loadEditor"
+            },
+            {
+              "kind": "method",
+              "name": "_finishTargetSelection",
+              "parameters": [
+                {
+                  "name": "accept"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_copyAccountCode",
+              "parameters": [
+                {
+                  "name": "language",
+                  "default": "this.selectedLanguage"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_confirmTargetSwitch",
+              "parameters": [
+                {
+                  "name": "replacing"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_warnBeforeUnload",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_syncUnloadGuard"
+            },
+            {
+              "kind": "method",
+              "name": "_notifyState"
+            },
+            {
+              "kind": "method",
+              "name": "_previewState",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_languageChanged",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "discard",
+              "description": "Clear both drafts through the workspace; never writes to the server."
+            },
+            {
+              "kind": "method",
+              "name": "_authenticate"
+            },
+            {
+              "kind": "method",
+              "name": "_authenticated"
+            },
+            {
+              "kind": "method",
+              "name": "_authenticationCancelled"
+            },
+            {
+              "kind": "method",
+              "name": "_finishAuthentication",
+              "parameters": [
+                {
+                  "name": "success"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "save",
+              "parameters": [
+                {
+                  "name": "language",
+                  "default": "this.selectedLanguage"
+                }
+              ],
+              "description": "Save the selected snapshot. Authorization failures preserve both drafts."
+            },
+            {
+              "kind": "method",
+              "name": "saveAll",
+              "description": "Save both dirty languages. New typing stays dirty."
+            },
+            {
+              "kind": "method",
+              "name": "_saveActiveLanguages",
+              "parameters": [
+                {
+                  "name": "replacementConfirmed",
+                  "default": "false"
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "_invalidDraftLanguage",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "_hasSiteReplacement",
+              "parameters": [
+                {
+                  "name": "workspace"
+                },
+                {
+                  "name": "languages",
+                  "default": "[\"javascript\", \"css\"]"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_saveLanguages",
+              "parameters": [
+                {
+                  "name": "languages"
+                },
+                {
+                  "name": "replacementConfirmed",
+                  "default": "false"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_saveLanguage",
+              "parameters": [
+                {
+                  "name": "workspace"
+                },
+                {
+                  "name": "api"
+                },
+                {
+                  "name": "language"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_openHistory"
+            },
+            {
+              "kind": "method",
+              "name": "_closeHistory"
+            },
+            {
+              "kind": "method",
+              "name": "_historyClosed"
+            },
+            {
+              "kind": "method",
+              "name": "_loadRevision",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_focusAction",
+              "parameters": [
+                {
+                  "name": "action"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderActions",
+              "description": "Render the same actions in the owning settings shell's fixed footer."
+            },
+            {
+              "kind": "method",
+              "name": "_renderTargetControls",
+              "parameters": [
+                {
+                  "name": "choosing",
+                  "default": "false"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_renderSiteStatus"
+            },
+            {
+              "kind": "method",
+              "name": "_changeScope",
+              "parameters": [
+                {
+                  "name": "event"
+                },
+                {
+                  "name": "choosing"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_changeSite",
+              "parameters": [
+                {
+                  "name": "event"
+                },
+                {
+                  "name": "choosing"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_renderTargetDialog"
+            },
+            {
+              "kind": "method",
+              "name": "_renderWorkspace",
+              "parameters": [
+                {
+                  "name": "target"
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "haxProperties",
+              "static": true,
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "username",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "username"
+            },
+            {
+              "kind": "field",
+              "name": "externalActions",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "external-actions"
+            },
+            {
+              "kind": "field",
+              "name": "navigationPending",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "selectedLanguage",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"javascript\"",
+              "attribute": "selectedLanguage"
+            },
+            {
+              "kind": "field",
+              "name": "saving",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "saving"
+            },
+            {
+              "kind": "field",
+              "name": "message",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "message"
+            },
+            {
+              "kind": "field",
+              "name": "_historyOpen",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "_historyOpen"
+            },
+            {
+              "kind": "field",
+              "name": "_target",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "_target"
+            },
+            {
+              "kind": "field",
+              "name": "_sites",
+              "privacy": "public",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "attribute": "_sites"
+            },
+            {
+              "kind": "field",
+              "name": "_pickerRegistry",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ languages: {} }"
+            },
+            {
+              "kind": "field",
+              "name": "_siteError",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "_siteError"
+            },
+            {
+              "kind": "field",
+              "name": "_targetDialog",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "_targetDialog"
+            },
+            {
+              "kind": "field",
+              "name": "_proposedScope",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "_proposedScope"
+            },
+            {
+              "kind": "field",
+              "name": "_proposedSite",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "_proposedSite"
+            },
+            {
+              "kind": "field",
+              "name": "_previewSelections",
+              "default": "new Map()"
+            },
+            {
+              "kind": "field",
+              "name": "t",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ ...this.t, save: \"Save\", fixDraft: \"Fix the {language} errors before saving.\", bothLanguagesSaved: \"JavaScript and CSS saved.\", discard: \"Discard\", history: \"History\", systemSettings: \"System Settings\", customCode: \"JS/CSS\", breadcrumb: \"Breadcrumb\", close: \"Close history\", saving: \"Saving…\", scope: \"Apply changes to\", allSites: \"All my sites\", oneSite: \"One site\", selectSite: \"Select a site\", site: \"Site\", chooseTarget: \"Choose where to apply JS/CSS\", continue: \"Continue\", loadingSites: \"Loading your sites…\", noSites: \"No authorized sites are available.\", sitesUnavailable: \"Unable to load your authorized sites.\", retrySites: \"Retry loading sites\", loadingEditor: \"Loading the code editor…\", editorUnavailable: \"Unable to load the code editor.\", switchTitle: \"Save changes to JS/CSS?\", switchBody: \"You have unsaved changes. Save them, or discard them and continue.\", stay: \"Stay\", discardAndContinue: \"Discard and continue\", saveAndContinue: \"Save and continue\", inherited: \"This language currently uses your account-wide code.\", replacing: \"This language replaces your account-wide code for this site.\", pendingReplacement: \"Save to replace the account-wide code for this site.\", siteCodeOptions: \"Site code options\", copyAccount: \"Copy account code\", copyAccountTitle: \"Replace the {language} draft?\", copyAccountWarning: \"This replaces the draft with saved account-wide code. Save to apply it to this site.\", replaceOnSave: \"Saving replaces the account-wide code for this site.\", cancel: \"Cancel\", }"
+            },
+            {
+              "kind": "field",
+              "name": "api",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "_revision",
+              "privacy": "public",
+              "attribute": "_revision"
+            },
+            {
+              "kind": "field",
+              "name": "_sitesLoading",
+              "privacy": "public",
+              "attribute": "_sitesLoading"
+            },
+            {
+              "kind": "field",
+              "name": "_loadingEditor",
+              "privacy": "public",
+              "attribute": "_loadingEditor"
+            },
+            {
+              "kind": "field",
+              "name": "_editorReady",
+              "privacy": "public",
+              "attribute": "_editorReady"
+            }
+          ],
+          "events": [
+            {
+              "name": "custom-code-cancel",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Return to settings from initial target selection."
+            },
+            {
+              "name": "custom-code-state",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Dirty/saving state for the shell's leave guard."
+            },
+            {
+              "name": "custom-code-focus-action",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Restore focus to actions hosted by the shell."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "username",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "username"
+            },
+            {
+              "name": "external-actions",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "externalActions"
+            },
+            {
+              "name": "selectedLanguage",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"javascript\"",
+              "fieldName": "selectedLanguage"
+            },
+            {
+              "name": "saving",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "saving"
+            },
+            {
+              "name": "message",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "message"
+            },
+            {
+              "name": "_historyOpen",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "_historyOpen"
+            },
+            {
+              "name": "_revision",
+              "fieldName": "_revision"
+            },
+            {
+              "name": "_target",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "_target"
+            },
+            {
+              "name": "_sites",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "fieldName": "_sites"
+            },
+            {
+              "name": "_siteError",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "_siteError"
+            },
+            {
+              "name": "_sitesLoading",
+              "fieldName": "_sitesLoading"
+            },
+            {
+              "name": "_targetDialog",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "_targetDialog"
+            },
+            {
+              "name": "_proposedScope",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "_proposedScope"
+            },
+            {
+              "name": "_proposedSite",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "_proposedSite"
+            },
+            {
+              "name": "_loadingEditor",
+              "fieldName": "_loadingEditor"
+            },
+            {
+              "name": "_editorReady",
+              "fieldName": "_editorReady"
+            }
+          ],
+          "mixins": [
+            {
+              "name": "I18NMixin",
+              "package": "@haxtheweb/i18n-manager/lib/I18NMixin.js"
+            }
+          ],
+          "superclass": {
+            "name": "DDD",
+            "package": "@haxtheweb/d-d-d/d-d-d.js"
+          },
+          "tagName": "custom-code",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "CustomCode",
+          "declaration": {
+            "name": "CustomCode",
+            "module": "custom-code.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "declaration": {
+            "name": "CustomCode",
+            "module": "custom-code.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "lib/authentication-styles.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "authenticationStyles",
+          "default": "css` :host { display: block; color-scheme: var(--hax-ui-color-scheme, inherit); font-size: var(--hax-ui-admin-font-size); font-family: var(--hax-ui-admin-font-family); color: var(--hax-ui-text); } *, *::before, *::after { box-sizing: border-box; } .overlay:not([open]) { display: none; } .overlay { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; color: inherit; position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: var(--ddd-spacing-4); background: color-mix(in srgb, var(--ddd-theme-default-potentialMidnight) 65%, transparent); } .authentication-prompt { width: min(420px, 100%); max-height: calc(100dvh - var(--ddd-spacing-8)); overflow-y: auto; overflow-x: hidden; border-radius: var(--ddd-radius-md); background: var(--hax-ui-surface); box-shadow: var(--ddd-boxShadow-lg); } .titlebar { display: flex; align-items: center; justify-content: space-between; gap: var(--hax-ui-gap-md); min-height: var(--hax-ui-titlebar-height); padding: 0 var(--ddd-spacing-4); background: var(--hax-ui-titlebar); color: var(--hax-ui-on-titlebar); } .titlebar h3 { display: flex; align-items: center; gap: var(--hax-ui-gap-md); margin: 0; font-size: var(--ddd-font-size-4xs); font-weight: var(--ddd-font-weight-bold); line-height: var(--ddd-lh-150); } simple-icon-lite { --simple-icon-color: currentColor; --simple-icon-width: var(--ddd-icon-xxs); --simple-icon-height: var(--ddd-icon-xxs); flex: none; } .titlebar simple-icon-lite { --simple-icon-width: var(--ddd-icon-sm); --simple-icon-height: var(--ddd-icon-xxs); } .prompt-content { padding: var(--ddd-spacing-6) var(--ddd-spacing-6) var(--ddd-spacing-5); } .welcome, .password-input, .continue-button, .error-message { width: min(320px, 100%); margin-inline: auto; } rpg-character { display: block; width: 75px; height: 95px; margin: 0 auto var(--hax-ui-gap-md); } .welcome { margin-block: 0 var(--hax-ui-gap-lg); text-align: center; color: var(--hax-ui-text-muted); font-weight: var(--ddd-font-weight-medium, 500); font-size: var(--hax-ui-admin-font-size); line-height: var(--ddd-lh-150); } button { font: inherit; cursor: pointer; } .close-button { display: grid; place-items: center; flex: none; width: var(--ddd-spacing-8); height: var(--ddd-spacing-8); border: 0; padding: 0; background: transparent; color: var(--hax-ui-on-titlebar); border-radius: var(--ddd-radius-circle); } .close-button simple-icon-lite { --simple-icon-width: var(--ddd-icon-xxs); --simple-icon-height: var(--ddd-icon-xxs); } .close-button:hover, .close-button:focus-visible { color: var(--ddd-theme-default-skyBlue); opacity: 0.7; } button:focus-visible { outline: var(--hax-ui-focus-width) solid var(--hax-ui-focus); outline-offset: 2px; } .password-input { position: relative; } input { display: block; width: 100%; min-width: 0; height: var(--hax-ui-field-height); padding: 0 var(--hax-ui-gap-lg); padding-inline-end: var(--ddd-spacing-10); border: 1px solid var(--hax-ui-line-strong); border-radius: var(--hax-ui-radius); background: var(--hax-ui-surface); color: var(--hax-ui-text); font-family: var(--ddd-font-primary); font-size: var(--hax-ui-admin-font-size); transition: border-color var(--hax-ui-duration) var(--hax-ui-easing); } input:hover { border-color: var(--hax-ui-text-muted); } input[aria-invalid=\"true\"] { border-color: var(--hax-ui-focus); } input:disabled { color: var(--hax-ui-text-muted); background: var(--hax-ui-hover); } input::placeholder { color: var(--hax-ui-text-muted); opacity: 1; } input:focus { outline: var(--hax-ui-focus-width) solid var(--hax-ui-focus); outline-offset: 2px; } .show-password { position: absolute; right: var(--hax-ui-gap); top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: var(--ddd-spacing-8); height: var(--ddd-spacing-8); border: 0; border-radius: var(--hax-ui-radius); background: transparent; color: var(--hax-ui-text-muted); } .show-password:hover { color: var(--hax-ui-text); } .show-password simple-icon-lite, .continue-button simple-icon-lite { --simple-icon-width: var(--hax-ui-icon); --simple-icon-height: var(--hax-ui-icon); } .continue-button { display: flex; align-items: center; justify-content: center; gap: var(--hax-ui-gap); width: min(320px, 100%); height: var(--hax-ui-field-height); margin-top: var(--hax-ui-gap-md); padding: 0 var(--hax-ui-gap-lg); border: 1px solid var(--hax-ui-line-strong); border-radius: var(--hax-ui-radius); background: var(--hax-ui-surface); color: var(--hax-ui-text); font-size: 13px; font-weight: var(--ddd-font-weight-medium, 500); } .continue-button:disabled { color: var(--hax-ui-text-muted); } .continue-button:not(:disabled) { background: var(--hax-ui-primary); color: var(--hax-ui-on-primary); border-color: var(--hax-ui-primary); font-weight: var(--ddd-font-weight-bold, 700); } .continue-button:not(:disabled):hover { background: var(--hax-ui-primary-hover); border-color: var(--hax-ui-primary-hover); } button:disabled, input:disabled { cursor: not-allowed; } .error-message { margin-block: var(--hax-ui-gap-lg); text-align: center; font-size: var(--hax-ui-admin-font-size); color: var(--hax-ui-danger); font-family: var(--ddd-font-primary); line-height: var(--ddd-lh-150); } @media (max-width: 600px) { .prompt-content { padding: var(--ddd-spacing-4); } .titlebar { padding-inline: var(--ddd-spacing-4); } } @media (prefers-reduced-motion: reduce) { input { transition: none; } } @media (max-height: 500px) { .prompt-content { padding-block: var(--ddd-spacing-4); } rpg-character { margin-bottom: var(--ddd-spacing-4); } } `"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "authenticationStyles",
+          "declaration": {
+            "name": "authenticationStyles",
+            "module": "lib/authentication-styles.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "lib/create-preview-document.js",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "createPreviewDocument",
+          "parameters": [
+            {
+              "name": "markup"
+            },
+            {
+              "name": "stylesheet"
+            },
+            {
+              "name": "fixtureUrl"
+            },
+            {
+              "name": "drafts"
+            },
+            {
+              "name": "runId"
+            },
+            {
+              "name": "componentCode"
+            },
+            {
+              "name": "previewElement",
+              "default": "\"all\""
+            }
+          ],
+          "description": "Build a fresh fixture document; drafts are serialized as data, not HTML."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "createPreviewDocument",
+          "declaration": {
+            "name": "createPreviewDocument",
+            "module": "lib/create-preview-document.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "lib/custom-code-api.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Browser client for the proposed on-premises",
+          "name": "CustomCodeAPI",
+          "members": [
+            {
+              "kind": "method",
+              "name": "forSite",
+              "parameters": [
+                {
+                  "name": "site"
+                },
+                {
+                  "name": "operations"
+                }
+              ],
+              "description": "An immutable target client shares only the account's in-memory password proof."
+            },
+            {
+              "kind": "method",
+              "name": "sites",
+              "parameters": [
+                {
+                  "name": "signal"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "clearNonce"
+            },
+            {
+              "kind": "method",
+              "name": "dispose"
+            },
+            {
+              "kind": "method",
+              "name": "hasAuthorization"
+            },
+            {
+              "kind": "method",
+              "name": "request",
+              "parameters": [
+                {
+                  "name": "operation"
+                },
+                {
+                  "name": "{ method = \"GET\", body, signal, query = {} }",
+                  "default": "{}"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "authenticate",
+              "parameters": [
+                {
+                  "name": "password"
+                },
+                {
+                  "name": "signal"
+                },
+                {
+                  "name": "requester",
+                  "default": "this"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "source",
+              "parameters": [
+                {
+                  "name": "signal"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "draftScope",
+              "description": "In-memory account/target identity; authorization is never written to storage."
+            },
+            {
+              "kind": "field",
+              "name": "_cooldownGeneration",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "retryUntil",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "method",
+              "name": "history",
+              "parameters": [
+                {
+                  "name": "language"
+                },
+                {
+                  "name": "id",
+                  "default": "\"\""
+                },
+                {
+                  "name": "signal"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "save",
+              "parameters": [
+                {
+                  "name": "snapshot"
+                },
+                {
+                  "name": "reauthenticate"
+                }
+              ],
+              "description": "Retry only an explicit pre-write authorization rejection, once."
+            },
+            {
+              "kind": "field",
+              "name": "endpoint",
+              "default": "await this.endpoint(operation)"
+            },
+            {
+              "kind": "field",
+              "name": "credentials",
+              "default": "credentials"
+            },
+            {
+              "kind": "field",
+              "name": "fetch",
+              "default": "fetchImpl"
+            },
+            {
+              "kind": "field",
+              "name": "now",
+              "default": "now"
+            },
+            {
+              "kind": "field",
+              "name": "generation",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "CustomCodeAPI",
+          "declaration": {
+            "name": "CustomCodeAPI",
+            "module": "lib/custom-code-api.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "lib/hax-ui-styles.js",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "haxUiStyles",
+          "declaration": {
+            "name": "HaxUiAdminStyles",
+            "module": "@haxtheweb/d-d-d/lib/HaxUiAdminStyles.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "lib/preview-elements.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "previewElements",
+          "type": {
+            "text": "array"
+          },
+          "default": "[ { tag: \"accent-card\", title: \"Accent card\", }, { tag: \"grid-plate\", title: \"Column layout\", }, { tag: \"a11y-collapse\", title: \"Collapsible container\", }, { tag: \"a11y-tabs\", title: \"Tabs\", }, { tag: \"a11y-details\", title: \"Details\", }, { tag: \"bullet-check-list\", title: \"Bullet check list\", }, { tag: \"block-quote\", title: \"Block quote\", }, { tag: \"activity-box\", title: \"Activity box\", }, { tag: \"simple-cta\", title: \"Call to action\", }, { tag: \"flash-card\", title: \"Flash card\", }, { tag: \"vocab-term\", title: \"Vocab\", }, { tag: \"multiple-choice\", title: \"Multiple choice\", }, { tag: \"video\", title: \"Video\", }, { tag: \"editable-table\", title: \"Table\", }, { tag: \"h1\", title: \"Heading (H1)\", }, { tag: \"h2\", title: \"Heading (H2)\", }, { tag: \"a11y-figure\", title: \"Descriptive figure\", }, ]",
+          "description": "Copyright 2026 The Pennsylvania State University"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "previewElements",
+          "declaration": {
+            "name": "previewElements",
+            "module": "lib/preview-elements.js"
+          }
+        }
+      ]
+    }
+  ]
+}

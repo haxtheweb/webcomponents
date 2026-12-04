@@ -26,3 +26,7 @@ paths-ignore:
   - elements/code-sample/lib/highlightjs/**
   - elements/moment-element/lib/moment/**
   - elements/mermaid-diagram/lib/mermaid/**
+  # Reproducible browser bundles: scan their original validator/preview sources.
+  - elements/custom-code/lib/dist/**
+  # Yarn may install build dependencies inside this workspace locally.
+  - elements/custom-code/node_modules/**

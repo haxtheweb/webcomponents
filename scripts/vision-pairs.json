@@ -266,6 +266,31 @@
           "text": "background-image: var(--hax-ui-danger-hatch);"
         }
       ]
+    },
+    {
+      "id": "global-custom-code-save-discard",
+      "where": "elements/custom-code/custom-code.js (primary Save vs ghost Discard)",
+      "background": "--hax-ui-surface",
+      "accept": {
+        "label": "Save",
+        "fill": "--hax-ui-primary",
+        "cues": ["weight"]
+      },
+      "reject": {
+        "label": "Discard",
+        "fill": "background",
+        "cues": ["outline"]
+      },
+      "evidence": [
+        {
+          "file": "elements/custom-code/custom-code.js",
+          "text": "class=\"hax-ui-btn primary save-button\""
+        },
+        {
+          "file": "elements/custom-code/custom-code.js",
+          "text": "class=\"hax-ui-btn ghost\""
+        }
+      ]
     }
   ]
 }
