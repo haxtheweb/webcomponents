@@ -70,10 +70,10 @@ He has collected the best ideas of every era, so the same icon can be drawn the 
 | `handheld`     | Handheld, four greens       | Platform agnostic | Carry        | `LINKCABLE`     |
 | `genx`         | 1990s Gen X                 | Remixable         | Express      | `REBUILD`       |
 | `web`          | 1990s early web             | Free and open     | Network      | `GEOCITIES`     |
-| `polygon`      | 32-bit polygons             | Extensible        | Connect      | `FOURPLAYER`    |
+| `polygon`      | 64-bit polygons             | Extensible        | Connect      | `FOURPLAYER`    |
 | `terminal`     | 1999 terminal               | Free and open     | Imagine      | `DARKWEB`       |
 | `flash`        | 2000s web cartoon           | Efficient         | Personalize  | `PRELOADER`     |
-| `future`       | The future we build         | All               | Co-construct | `WARPSPEED`     |
+| `future`       | A ubiquitous future         | All               | Co-construct | `WARPSPEED`     |
 
 The bar loads that file, and adopts its styles, the first time the traveler is hovered, focused or clicked, so a page that never touches him never downloads it.
 
