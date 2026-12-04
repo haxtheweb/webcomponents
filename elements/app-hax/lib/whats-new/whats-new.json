@@ -1,0 +1,112 @@
+{
+  "types": [
+    {
+      "uuid": "3f1357e7-55af-485c-ba2f-7d034407cdc6",
+      "key": "idea",
+      "label": "Idea",
+      "description": "A new way of thinking or working; a direction, not a button yet.",
+      "icon": "icons:lightbulb-outline",
+      "color": "--ddd-primary-16",
+      "ink": "black"
+    },
+    {
+      "uuid": "1d0d9f37-8a0d-4b35-98c5-5a2612df1370",
+      "key": "feature",
+      "label": "Feature",
+      "description": "Something HAX can now do that it couldn't before.",
+      "icon": "icons:stars",
+      "color": "--ddd-primary-8",
+      "ink": "black"
+    },
+    {
+      "uuid": "5b0e06db-a31a-4d78-844e-43ec30a66d16",
+      "key": "block",
+      "label": "Block",
+      "description": "A new element you can drop into content from the editor.",
+      "icon": "hax:add-brick",
+      "color": "--ddd-primary-13",
+      "ink": "white"
+    },
+    {
+      "uuid": "27b03c16-2ef7-4dcc-a6c8-38ff69383cdb",
+      "key": "theme",
+      "label": "Theme",
+      "description": "A new look for a site.",
+      "icon": "lrn:palette",
+      "color": "--ddd-primary-11",
+      "ink": "white"
+    },
+    {
+      "uuid": "cfa6e0f9-19ad-4a39-8643-00cafe45cc03",
+      "key": "template",
+      "label": "Template",
+      "description": "A ready-made site skeleton or page layout to start from.",
+      "icon": "hax:templates",
+      "color": "--ddd-primary-15",
+      "ink": "black"
+    },
+    {
+      "uuid": "00755a31-d075-4cbf-b77b-c32024fce8af",
+      "key": "improvement",
+      "label": "Improvement",
+      "description": "Something that already existed and now works better.",
+      "icon": "icons:trending-up",
+      "color": "--ddd-primary-17",
+      "ink": "white"
+    }
+  ],
+  "releases": [
+    {
+      "uuid": "6f1c2b0e-3d4a-4e8f-9a51-7c2d8b6e0f13",
+      "items": [
+        {
+          "uuid": "8d80b1ee-82b8-4a37-9912-e0c430195761",
+          "slug": "my-workbench",
+          "kind": "update",
+          "type": "1d0d9f37-8a0d-4b35-98c5-5a2612df1370",
+          "label": "Your sites dashboard is now My Workbench",
+          "description": "Pick up where you left off under Continue building, start from a Kit, and check this bell for anything your sites need.",
+          "visual": {
+            "mode": "screenshot",
+            "file": "my-workbench.webp",
+            "alt": "My Workbench with the Kits row, the Continue building row of site cards and the bell in the top bar"
+          }
+        },
+        {
+          "uuid": "df67c908-db56-48b4-a7f9-1246cf3c485e",
+          "slug": "getting-started-tour",
+          "kind": "update",
+          "type": "1d0d9f37-8a0d-4b35-98c5-5a2612df1370",
+          "label": "A quick tour for new travelers",
+          "description": "Five short stops show where to start: Kits, dropping in your files, your goggles and the crew. Open it any time from Search and commands.",
+          "visual": {
+            "mode": "screenshot",
+            "file": "getting-started-tour.webp",
+            "alt": "The Getting started tour's first stop, with the Future Traveler handing over his goggles"
+          }
+        },
+        {
+          "uuid": "9252affd-6004-43e7-9f19-9121e51e7260",
+          "slug": "edit-site-details-in-place",
+          "kind": "update",
+          "type": "1d0d9f37-8a0d-4b35-98c5-5a2612df1370",
+          "label": "Change your site's details right where they show",
+          "description": "In edit mode, the site title, description and other details a theme shows can be changed in place, starting with the Journey theme's home page."
+        },
+        {
+          "uuid": "9c250f30-dc39-4127-ba2b-52ee8f3ac431",
+          "slug": "archived-sites",
+          "kind": "update",
+          "type": "00755a31-d075-4cbf-b77b-c32024fce8af",
+          "label": "Bring back archived sites",
+          "description": "Show your archived sites on the workbench to restore one, or download it without restoring it.",
+          "visual": {
+            "mode": "screenshot",
+            "file": "archived-sites.webp",
+            "alt": "The workbench's Continue building row switched to Archived, listing archived sites"
+          }
+        }
+      ]
+    }
+  ]
+}

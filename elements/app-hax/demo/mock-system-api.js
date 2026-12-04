@@ -27,6 +27,7 @@
  *   ?demo-login=reset  start signed out (clears any stored demo session)
  *   ?demo-sites=empty  start with no sites (empty dashboard state)
  *   ?demo-latency=ms   delay every mocked response (exposes ordering races)
+ *   ?demo-notify=toast add a finished job notification that toasts
  *   ?demo-jwt-ttl=sec  access token lifetime (default 900; jwt-login refreshes
  *                      proactively 60s before exp, so try 75)
  *   ?demo-fail=a,b     force failures: "refresh" (refresh 401s), "logout"
@@ -403,6 +404,153 @@
       ];
     },
   );
+  // --- notifications (haxtheweb/issues#3172) ---------------------------------
+  // the same items haxcms-nodejs src/lib/notifications.js lists: page check
+  // findings from the site fixtures, the release welcome and today's tip,
+  // with What's New and tips read from the shipped lib/whats-new files.
+  // ?demo-notify=toast adds a finished job that toasts (as a long-running
+  // job will, haxtheweb/issues#3460) to show the toast-to-notification link.
+  const DEMO_VERSION = "26.12.0";
+  function buildData(file) {
+    return realFetch(new URL(`../lib/whats-new/${file}`, scriptUrl).href)
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null);
+  }
+  function tipOfTheDay(items) {
+    const key = `${new Date().toISOString().slice(0, 10)}:`;
+    let h = 0x811c9dc5;
+    for (const byte of new TextEncoder().encode(key)) {
+      h ^= byte;
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    return items.length ? items[h % items.length] : null;
+  }
+  route("GET", "/notifications", "listNotifications", USER, async () => {
+    const state = await sites();
+    const items = [];
+    siteItems(state).forEach((site) => {
+      const status =
+        site.metadata && site.metadata.site && site.metadata.site.status;
+      const check = status && status.pageCheck;
+      if (!check || (check.state !== "fix" && check.state !== "check")) {
+        return;
+      }
+      const fix = check.state === "fix";
+      const count = Number(fix ? check.fix : check.check) || 0;
+      items.push({
+        id: `core.page-check/site.${site.id}`,
+        source: "core.page-check",
+        kind: "status",
+        severity: fix ? "error" : "warning",
+        title: site.title,
+        description: `Page check: ${count} to ${fix ? "fix" : "review"}`,
+        icon: fix ? "icons:error" : "icons:warning",
+        fingerprint: check.state,
+        dismiss: "snooze",
+        counts: true,
+        toast: false,
+        action: { type: "link", href: site.slug },
+        i18n: {
+          description: fix ? "pageCheckFix" : "pageCheckReview",
+          params: { count },
+        },
+      });
+    });
+    items.sort(
+      (a, b) =>
+        (a.severity === "error" ? 0 : 1) - (b.severity === "error" ? 0 : 1),
+    );
+    if (params.get("demo-notify") === "toast") {
+      items.push({
+        id: "demo.jobs/site-pdf",
+        source: "demo.jobs",
+        kind: "job",
+        severity: "info",
+        title: "Your site PDF is ready",
+        description: "Course site · 42 pages",
+        icon: "icons:file-download",
+        fingerprint: "",
+        dismiss: "forever",
+        counts: true,
+        toast: true,
+        action: { type: "link", href: `${DEMO_DIR}index.html` },
+        job: { state: "done" },
+      });
+    }
+    const whatsNew = await buildData("whats-new.json");
+    const release =
+      whatsNew && whatsNew.releases && whatsNew.releases[0]
+        ? whatsNew.releases[0]
+        : null;
+    if (release && release.uuid) {
+      items.push({
+        id: `core.release/welcome.${release.uuid}`,
+        source: "core.release",
+        kind: "announcement",
+        severity: "info",
+        title: `Welcome to HAX ${DEMO_VERSION}`,
+        description: "See what's new in this release",
+        icon: "icons:stars",
+        fingerprint: "",
+        dismiss: "forever",
+        counts: true,
+        toast: false,
+        action: { type: "program", program: "whatsNew", args: {} },
+        i18n: {
+          title: "releaseWelcome",
+          description: "releaseWelcomeDescription",
+          params: { version: DEMO_VERSION },
+        },
+      });
+    }
+    const tips = await buildData("tips.json");
+    const tip =
+      tips && Array.isArray(tips.items) ? tipOfTheDay(tips.items) : null;
+    if (tip) {
+      items.push({
+        id: "core.tips/tip-of-the-day",
+        source: "core.tips",
+        kind: "tip",
+        severity: "info",
+        title: "Tip of the day",
+        description: tip.label,
+        icon: "icons:lightbulb-outline",
+        fingerprint: "",
+        dismiss: "never",
+        counts: false,
+        toast: false,
+        action: { type: "program", program: "tips", args: { uuid: tip.uuid } },
+        i18n: { title: "tipOfTheDay" },
+      });
+    }
+    return [200, ok({ items })];
+  });
+  route("GET", "/notifications/whats-new", "getWhatsNew", USER, async () => {
+    const data = await buildData("whats-new.json");
+    const release =
+      data && data.releases && data.releases[0] ? data.releases[0] : null;
+    return [
+      200,
+      ok({
+        version: DEMO_VERSION,
+        types: data && data.types ? data.types : [],
+        release,
+      }),
+    ];
+  });
+  route("GET", "/notifications/tips", "getTips", USER, async () => {
+    const data = await buildData("tips.json");
+    const items = data && Array.isArray(data.items) ? data.items : [];
+    const today = tipOfTheDay(items);
+    return [
+      200,
+      ok({
+        types: data && data.types ? data.types : [],
+        items,
+        today: today ? today.uuid : "",
+      }),
+    ];
+  });
   // --- archived sites (haxtheweb/issues#3455) --------------------------------
   route("GET", "/archived-sites", "listArchivedSites", USER, async () => {
     await loadArchived();

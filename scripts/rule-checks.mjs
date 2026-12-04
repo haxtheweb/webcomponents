@@ -111,6 +111,7 @@ import process from "node:process";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
+import { check as whatsNewCheck } from "../elements/app-hax/whats-new/whats-new.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const NODE_LTS = 24;
@@ -786,6 +787,14 @@ function run(check, args, root = ROOT) {
     }
     return blockFindings(schemas, sources);
   }
+  if (check === "whats-new") {
+    // What's New entries are valid and lib/whats-new matches them
+    // (haxtheweb/issues#3172, elements/app-hax/whats-new/README.md)
+    return whatsNewCheck(
+      path.join(root, "elements/app-hax/whats-new"),
+      path.join(root, "elements/app-hax/lib/whats-new"),
+    );
+  }
   if (check === "wc-registry") {
     const read = (f) => JSON.parse(fs.readFileSync(path.join(root, f), "utf8"));
     const demoFile = "elements/haxcms-elements/demo/wc-registry.json";
@@ -863,13 +872,14 @@ if (isMain) {
           "secrets",
           "model-calls",
           "wc-registry",
+          "whats-new",
           "ddd-block",
           ...Object.keys(COUNTED),
         ]
       : [check];
   if (!check) {
     console.error(
-      `usage: node scripts/rule-checks.mjs <typescript|element-bundlers|node-version|package-names|themes|secrets|model-calls|wc-registry|ddd-block|${Object.keys(COUNTED).join("|")}|all> [--base <ref>] [--update-baseline]`,
+      `usage: node scripts/rule-checks.mjs <typescript|element-bundlers|node-version|package-names|themes|secrets|model-calls|wc-registry|whats-new|ddd-block|${Object.keys(COUNTED).join("|")}|all> [--base <ref>] [--update-baseline]`,
     );
     process.exit(2);
   }

@@ -1,0 +1,190 @@
+{
+  "types": [
+    {
+      "uuid": "3f1357e7-55af-485c-ba2f-7d034407cdc6",
+      "key": "idea",
+      "label": "Idea",
+      "description": "A new way of thinking or working; a direction, not a button yet.",
+      "icon": "icons:lightbulb-outline",
+      "color": "--ddd-primary-16",
+      "ink": "black"
+    },
+    {
+      "uuid": "1d0d9f37-8a0d-4b35-98c5-5a2612df1370",
+      "key": "feature",
+      "label": "Feature",
+      "description": "Something HAX can now do that it couldn't before.",
+      "icon": "icons:stars",
+      "color": "--ddd-primary-8",
+      "ink": "black"
+    },
+    {
+      "uuid": "5b0e06db-a31a-4d78-844e-43ec30a66d16",
+      "key": "block",
+      "label": "Block",
+      "description": "A new element you can drop into content from the editor.",
+      "icon": "hax:add-brick",
+      "color": "--ddd-primary-13",
+      "ink": "white"
+    },
+    {
+      "uuid": "27b03c16-2ef7-4dcc-a6c8-38ff69383cdb",
+      "key": "theme",
+      "label": "Theme",
+      "description": "A new look for a site.",
+      "icon": "lrn:palette",
+      "color": "--ddd-primary-11",
+      "ink": "white"
+    },
+    {
+      "uuid": "cfa6e0f9-19ad-4a39-8643-00cafe45cc03",
+      "key": "template",
+      "label": "Template",
+      "description": "A ready-made site skeleton or page layout to start from.",
+      "icon": "hax:templates",
+      "color": "--ddd-primary-15",
+      "ink": "black"
+    },
+    {
+      "uuid": "00755a31-d075-4cbf-b77b-c32024fce8af",
+      "key": "improvement",
+      "label": "Improvement",
+      "description": "Something that already existed and now works better.",
+      "icon": "icons:trending-up",
+      "color": "--ddd-primary-17",
+      "ink": "white"
+    }
+  ],
+  "items": [
+    {
+      "uuid": "e212e10d-b0a3-4e59-97b3-8b83549bacd4",
+      "slug": "ok-future",
+      "kind": "tip",
+      "type": "3f1357e7-55af-485c-ba2f-7d034407cdc6",
+      "label": "Just say \"Ok Future\"",
+      "description": "Got a mic? Say \"Ok Future\" and tell Search and commands what you want: a Kit, a site or a setting.",
+      "visual": {
+        "mode": "screenshot",
+        "file": "ok-future.webp",
+        "alt": "Search and commands open, with the microphone button in the search field"
+      }
+    },
+    {
+      "uuid": "1de3c334-e762-4675-8724-fe48e68d96bb",
+      "slug": "drop-a-file",
+      "kind": "tip",
+      "type": "1d0d9f37-8a0d-4b35-98c5-5a2612df1370",
+      "label": "Drop a file to start a site",
+      "description": "Drop a Word doc, PDF, slides, a spreadsheet or Markdown anywhere on your workbench and HAX turns it into a site.",
+      "visual": {
+        "mode": "screenshot",
+        "file": "drop-a-file.webp",
+        "alt": "The workbench, with Search or drop a file across the top bar"
+      }
+    },
+    {
+      "uuid": "002164ca-e9e3-449c-81de-64fabcab3bcd",
+      "slug": "archived-not-gone",
+      "kind": "tip",
+      "type": "1d0d9f37-8a0d-4b35-98c5-5a2612df1370",
+      "label": "Archived isn't gone",
+      "description": "Switch Continue building to Archived to bring a site back, or download it without restoring it.",
+      "visual": {
+        "mode": "screenshot",
+        "file": "archived-sites.webp",
+        "alt": "The workbench's Continue building row switched to Archived, listing archived sites"
+      }
+    },
+    {
+      "uuid": "61d3b42a-f48c-4fe8-a9df-bffa337197f2",
+      "slug": "page-check-first",
+      "kind": "tip",
+      "type": "1d0d9f37-8a0d-4b35-98c5-5a2612df1370",
+      "label": "Check a page before you share it",
+      "description": "Page check lists what to fix and what to review on a page, and your workbench shows which sites still need it.",
+      "visual": {
+        "mode": "screenshot",
+        "file": "page-check-statuses.webp",
+        "alt": "Site cards under Continue building, each showing its page check status"
+      }
+    },
+    {
+      "uuid": "85476ea2-5bde-448d-ab64-5bdb50b9be79",
+      "slug": "pick-up-where-you-left-off",
+      "kind": "tip",
+      "type": "1d0d9f37-8a0d-4b35-98c5-5a2612df1370",
+      "label": "Pick up where you left off",
+      "description": "Continue building on your workbench keeps the sites you worked on last within reach.",
+      "visual": {
+        "mode": "screenshot",
+        "file": "my-workbench.webp",
+        "alt": "My Workbench with the Kits row, the Continue building row of site cards and the bell in the top bar"
+      }
+    },
+    {
+      "uuid": "9098ae70-ca7a-4fc8-9b0c-1e580e5feb3b",
+      "slug": "flag-it-with-the-goggles",
+      "kind": "tip",
+      "type": "3f1357e7-55af-485c-ba2f-7d034407cdc6",
+      "label": "Spot a problem? Flag it",
+      "description": "Choose Contribute with the goggles in Search and commands, then point at the part of the page you mean. Your report includes a screenshot.",
+      "visual": {
+        "mode": "screenshot",
+        "file": "goggles-search.webp",
+        "alt": "Search and commands showing Contribute with the goggles and what it does"
+      }
+    },
+    {
+      "uuid": "bb5770c2-3615-40ad-a818-8ea38b8c3acf",
+      "slug": "tour-any-time",
+      "kind": "tip",
+      "type": "1d0d9f37-8a0d-4b35-98c5-5a2612df1370",
+      "label": "Take the tour again",
+      "description": "The getting started tour is always in Search and commands, if you want a refresher.",
+      "visual": {
+        "mode": "screenshot",
+        "file": "tour-search.webp",
+        "alt": "Search and commands showing the Getting started tour"
+      }
+    },
+    {
+      "uuid": "4d706f43-8285-49a3-bada-027a5e4b9106",
+      "slug": "whats-new-any-time",
+      "kind": "tip",
+      "type": "1d0d9f37-8a0d-4b35-98c5-5a2612df1370",
+      "label": "Catch up on what's new",
+      "description": "Dismissed the welcome? What's new in Search and commands still opens this release's changes.",
+      "visual": {
+        "mode": "screenshot",
+        "file": "whats-new-search.webp",
+        "alt": "Search and commands showing What's new"
+      }
+    },
+    {
+      "uuid": "6f202548-8dc9-4a21-b2a4-ff80376492b7",
+      "slug": "hide-what-can-wait",
+      "kind": "tip",
+      "type": "00755a31-d075-4cbf-b77b-c32024fce8af",
+      "label": "Hide what can wait",
+      "description": "Already working on a site's page check? Dismiss it from the bell and it stays out of the way for a week.",
+      "visual": {
+        "mode": "screenshot",
+        "file": "bell-dismiss.webp",
+        "alt": "The bell's menu, each notification with a button to hide it"
+      }
+    },
+    {
+      "uuid": "38d83491-8da9-4417-ad30-83177b037691",
+      "slug": "swipe-to-hide",
+      "kind": "tip",
+      "type": "00755a31-d075-4cbf-b77b-c32024fce8af",
+      "label": "Swipe to hide on your phone",
+      "description": "On a touch screen, swipe a notification sideways to hide it. The button next to it does the same.",
+      "visual": {
+        "mode": "screenshot",
+        "file": "bell-swipe.webp",
+        "alt": "A notification sliding sideways out of the bell's menu"
+      }
+    }
+  ]
+}

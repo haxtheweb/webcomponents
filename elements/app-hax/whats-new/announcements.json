@@ -1,0 +1,447 @@
+[
+  {
+    "uuid": "8d80b1ee-82b8-4a37-9912-e0c430195761",
+    "slug": "my-workbench",
+    "kind": "update",
+    "type": "1d0d9f37-8a0d-4b35-98c5-5a2612df1370",
+    "version": "26.12.0",
+    "status": "ready",
+    "label": "Your sites dashboard is now My Workbench",
+    "description": "Pick up where you left off under Continue building, start from a Kit, and check this bell for anything your sites need.",
+    "visual": {
+      "mode": "screenshot",
+      "file": "my-workbench.webp",
+      "alt": "My Workbench with the Kits row, the Continue building row of site cards and the bell in the top bar",
+      "capture": {
+        "path": "/elements/app-hax/demo/index.html?demo-login=auto",
+        "steps": [
+          {
+            "waitFor": "app-hax-getting-started[open]"
+          },
+          {
+            "eval": "document.querySelector('app-hax').shadowRoot.querySelector('app-hax-getting-started').closeTour('')"
+          },
+          {
+            "pause": 800
+          }
+        ]
+      }
+    },
+    "links": [],
+    "notes": "webcomponents PRs 1702 and 1707"
+  },
+  {
+    "uuid": "df67c908-db56-48b4-a7f9-1246cf3c485e",
+    "slug": "getting-started-tour",
+    "kind": "update",
+    "type": "1d0d9f37-8a0d-4b35-98c5-5a2612df1370",
+    "version": "26.12.0",
+    "status": "ready",
+    "label": "A quick tour for new travelers",
+    "description": "Five short stops show where to start: Kits, dropping in your files, your goggles and the crew. Open it any time from Search and commands.",
+    "visual": {
+      "mode": "screenshot",
+      "file": "getting-started-tour.webp",
+      "alt": "The Getting started tour's first stop, with the Future Traveler handing over his goggles",
+      "capture": {
+        "path": "/elements/app-hax/demo/index.html?demo-login=auto",
+        "steps": [
+          {
+            "waitFor": "app-hax-getting-started[open]"
+          },
+          {
+            "pause": 2500
+          }
+        ]
+      }
+    },
+    "links": [],
+    "notes": "webcomponents PR 1683"
+  },
+  {
+    "uuid": "9252affd-6004-43e7-9f19-9121e51e7260",
+    "slug": "edit-site-details-in-place",
+    "kind": "update",
+    "type": "1d0d9f37-8a0d-4b35-98c5-5a2612df1370",
+    "version": "26.12.0",
+    "status": "ready",
+    "label": "Change your site's details right where they show",
+    "description": "In edit mode, the site title, description and other details a theme shows can be changed in place, starting with the Journey theme's home page.",
+    "links": [],
+    "notes": "issue 2411; no screenshot yet: the capture needs a logged-in editor on a Journey site"
+  },
+  {
+    "uuid": "9c250f30-dc39-4127-ba2b-52ee8f3ac431",
+    "slug": "archived-sites",
+    "kind": "update",
+    "type": "00755a31-d075-4cbf-b77b-c32024fce8af",
+    "version": "26.12.0",
+    "status": "ready",
+    "label": "Bring back archived sites",
+    "description": "Show your archived sites on the workbench to restore one, or download it without restoring it.",
+    "visual": {
+      "mode": "screenshot",
+      "file": "archived-sites.webp",
+      "alt": "The workbench's Continue building row switched to Archived, listing archived sites",
+      "capture": {
+        "path": "/elements/app-hax/demo/index.html?demo-login=auto",
+        "steps": [
+          {
+            "waitFor": "app-hax-getting-started[open]"
+          },
+          {
+            "eval": "document.querySelector('app-hax').shadowRoot.querySelector('app-hax-getting-started').closeTour('')"
+          },
+          {
+            "click": "text=Archived"
+          },
+          {
+            "pause": 1500
+          }
+        ]
+      }
+    },
+    "links": [],
+    "notes": "webcomponents PR 1702, haxcms-nodejs PR 403, haxcms-php PR 920"
+  },
+  {
+    "uuid": "e212e10d-b0a3-4e59-97b3-8b83549bacd4",
+    "slug": "ok-future",
+    "kind": "tip",
+    "type": "3f1357e7-55af-485c-ba2f-7d034407cdc6",
+    "status": "ready",
+    "label": "Just say \"Ok Future\"",
+    "description": "Got a mic? Say \"Ok Future\" and tell Search and commands what you want: a Kit, a site or a setting.",
+    "visual": {
+      "mode": "screenshot",
+      "file": "ok-future.webp",
+      "alt": "Search and commands open, with the microphone button in the search field",
+      "capture": {
+        "path": "/elements/app-hax/demo/index.html?demo-login=auto",
+        "steps": [
+          {
+            "waitFor": "app-hax-getting-started[open]"
+          },
+          {
+            "eval": "document.querySelector('app-hax').shadowRoot.querySelector('app-hax-getting-started').closeTour('')"
+          },
+          {
+            "pause": 800
+          },
+          {
+            "click": "super-daemon-search#merlinsearch"
+          },
+          {
+            "pause": 700
+          }
+        ]
+      }
+    },
+    "links": []
+  },
+  {
+    "uuid": "1de3c334-e762-4675-8724-fe48e68d96bb",
+    "slug": "drop-a-file",
+    "kind": "tip",
+    "type": "1d0d9f37-8a0d-4b35-98c5-5a2612df1370",
+    "status": "ready",
+    "label": "Drop a file to start a site",
+    "description": "Drop a Word doc, PDF, slides, a spreadsheet or Markdown anywhere on your workbench and HAX turns it into a site.",
+    "visual": {
+      "mode": "screenshot",
+      "file": "drop-a-file.webp",
+      "alt": "The workbench, with Search or drop a file across the top bar",
+      "capture": {
+        "path": "/elements/app-hax/demo/index.html?demo-login=auto",
+        "steps": [
+          {
+            "waitFor": "app-hax-getting-started[open]"
+          },
+          {
+            "eval": "document.querySelector('app-hax').shadowRoot.querySelector('app-hax-getting-started').closeTour('')"
+          },
+          {
+            "pause": 800
+          },
+          {
+            "mouse": [640, 780]
+          }
+        ]
+      }
+    },
+    "links": []
+  },
+  {
+    "uuid": "002164ca-e9e3-449c-81de-64fabcab3bcd",
+    "slug": "archived-not-gone",
+    "kind": "tip",
+    "type": "1d0d9f37-8a0d-4b35-98c5-5a2612df1370",
+    "status": "ready",
+    "label": "Archived isn't gone",
+    "description": "Switch Continue building to Archived to bring a site back, or download it without restoring it.",
+    "visual": {
+      "mode": "screenshot",
+      "file": "archived-sites.webp",
+      "alt": "The workbench's Continue building row switched to Archived, listing archived sites"
+    },
+    "links": []
+  },
+  {
+    "uuid": "61d3b42a-f48c-4fe8-a9df-bffa337197f2",
+    "slug": "page-check-first",
+    "kind": "tip",
+    "type": "1d0d9f37-8a0d-4b35-98c5-5a2612df1370",
+    "status": "ready",
+    "label": "Check a page before you share it",
+    "description": "Page check lists what to fix and what to review on a page, and your workbench shows which sites still need it.",
+    "visual": {
+      "mode": "screenshot",
+      "file": "page-check-statuses.webp",
+      "alt": "Site cards under Continue building, each showing its page check status",
+      "capture": {
+        "path": "/elements/app-hax/demo/index.html?demo-login=auto",
+        "steps": [
+          {
+            "waitFor": "app-hax-getting-started[open]"
+          },
+          {
+            "eval": "document.querySelector('app-hax').shadowRoot.querySelector('app-hax-getting-started').closeTour('')"
+          },
+          {
+            "pause": 800
+          },
+          {
+            "eval": "document.querySelector('app-hax').shadowRoot.querySelector('app-hax-use-case-filter').scrollIntoView({block:'start'})"
+          },
+          {
+            "pause": 600
+          },
+          {
+            "mouse": [640, 10]
+          }
+        ]
+      }
+    },
+    "links": []
+  },
+  {
+    "uuid": "85476ea2-5bde-448d-ab64-5bdb50b9be79",
+    "slug": "pick-up-where-you-left-off",
+    "kind": "tip",
+    "type": "1d0d9f37-8a0d-4b35-98c5-5a2612df1370",
+    "status": "ready",
+    "label": "Pick up where you left off",
+    "description": "Continue building on your workbench keeps the sites you worked on last within reach.",
+    "visual": {
+      "mode": "screenshot",
+      "file": "my-workbench.webp",
+      "alt": "My Workbench with the Kits row, the Continue building row of site cards and the bell in the top bar"
+    },
+    "links": []
+  },
+  {
+    "uuid": "9098ae70-ca7a-4fc8-9b0c-1e580e5feb3b",
+    "slug": "flag-it-with-the-goggles",
+    "kind": "tip",
+    "type": "3f1357e7-55af-485c-ba2f-7d034407cdc6",
+    "status": "ready",
+    "label": "Spot a problem? Flag it",
+    "description": "Choose Contribute with the goggles in Search and commands, then point at the part of the page you mean. Your report includes a screenshot.",
+    "visual": {
+      "mode": "screenshot",
+      "file": "goggles-search.webp",
+      "alt": "Search and commands showing Contribute with the goggles and what it does",
+      "capture": {
+        "path": "/elements/app-hax/demo/index.html?demo-login=auto",
+        "steps": [
+          {
+            "waitFor": "app-hax-getting-started[open]"
+          },
+          {
+            "eval": "document.querySelector('app-hax').shadowRoot.querySelector('app-hax-getting-started').closeTour('')"
+          },
+          {
+            "pause": 800
+          },
+          {
+            "click": "super-daemon-search#merlinsearch"
+          },
+          {
+            "pause": 700
+          },
+          {
+            "type": "goggles"
+          },
+          {
+            "pause": 900
+          }
+        ]
+      }
+    },
+    "links": []
+  },
+  {
+    "uuid": "bb5770c2-3615-40ad-a818-8ea38b8c3acf",
+    "slug": "tour-any-time",
+    "kind": "tip",
+    "type": "1d0d9f37-8a0d-4b35-98c5-5a2612df1370",
+    "status": "ready",
+    "label": "Take the tour again",
+    "description": "The getting started tour is always in Search and commands, if you want a refresher.",
+    "visual": {
+      "mode": "screenshot",
+      "file": "tour-search.webp",
+      "alt": "Search and commands showing the Getting started tour",
+      "capture": {
+        "path": "/elements/app-hax/demo/index.html?demo-login=auto",
+        "steps": [
+          {
+            "waitFor": "app-hax-getting-started[open]"
+          },
+          {
+            "eval": "document.querySelector('app-hax').shadowRoot.querySelector('app-hax-getting-started').closeTour('')"
+          },
+          {
+            "pause": 800
+          },
+          {
+            "click": "super-daemon-search#merlinsearch"
+          },
+          {
+            "pause": 700
+          },
+          {
+            "type": "tour"
+          },
+          {
+            "pause": 900
+          }
+        ]
+      }
+    },
+    "links": []
+  },
+  {
+    "uuid": "4d706f43-8285-49a3-bada-027a5e4b9106",
+    "slug": "whats-new-any-time",
+    "kind": "tip",
+    "type": "1d0d9f37-8a0d-4b35-98c5-5a2612df1370",
+    "status": "ready",
+    "label": "Catch up on what's new",
+    "description": "Dismissed the welcome? What's new in Search and commands still opens this release's changes.",
+    "visual": {
+      "mode": "screenshot",
+      "file": "whats-new-search.webp",
+      "alt": "Search and commands showing What's new",
+      "capture": {
+        "path": "/elements/app-hax/demo/index.html?demo-login=auto",
+        "steps": [
+          {
+            "waitFor": "app-hax-getting-started[open]"
+          },
+          {
+            "eval": "document.querySelector('app-hax').shadowRoot.querySelector('app-hax-getting-started').closeTour('')"
+          },
+          {
+            "pause": 800
+          },
+          {
+            "click": "super-daemon-search#merlinsearch"
+          },
+          {
+            "pause": 700
+          },
+          {
+            "type": "what's new"
+          },
+          {
+            "pause": 900
+          }
+        ]
+      }
+    },
+    "links": []
+  },
+  {
+    "uuid": "6f202548-8dc9-4a21-b2a4-ff80376492b7",
+    "slug": "hide-what-can-wait",
+    "kind": "tip",
+    "type": "00755a31-d075-4cbf-b77b-c32024fce8af",
+    "status": "ready",
+    "label": "Hide what can wait",
+    "description": "Already working on a site's page check? Dismiss it from the bell and it stays out of the way for a week.",
+    "visual": {
+      "mode": "screenshot",
+      "file": "bell-dismiss.webp",
+      "alt": "The bell's menu, each notification with a button to hide it",
+      "capture": {
+        "path": "/elements/app-hax/demo/index.html?demo-login=auto",
+        "steps": [
+          {
+            "waitFor": "app-hax-getting-started[open]"
+          },
+          {
+            "eval": "document.querySelector('app-hax').shadowRoot.querySelector('app-hax-getting-started').closeTour('')"
+          },
+          {
+            "pause": 800
+          },
+          {
+            "click": "#attentionbutton"
+          },
+          {
+            "pause": 600
+          },
+          {
+            "mouse": [300, 600]
+          }
+        ]
+      }
+    },
+    "links": []
+  },
+  {
+    "uuid": "38d83491-8da9-4417-ad30-83177b037691",
+    "slug": "swipe-to-hide",
+    "kind": "tip",
+    "type": "00755a31-d075-4cbf-b77b-c32024fce8af",
+    "status": "ready",
+    "label": "Swipe to hide on your phone",
+    "description": "On a touch screen, swipe a notification sideways to hide it. The button next to it does the same.",
+    "visual": {
+      "mode": "screenshot",
+      "file": "bell-swipe.webp",
+      "alt": "A notification sliding sideways out of the bell's menu",
+      "capture": {
+        "path": "/elements/app-hax/demo/index.html?demo-login=auto",
+        "steps": [
+          {
+            "waitFor": "app-hax-getting-started[open]"
+          },
+          {
+            "eval": "document.querySelector('app-hax').shadowRoot.querySelector('app-hax-getting-started').closeTour('')"
+          },
+          {
+            "pause": 800
+          },
+          {
+            "click": "#attentionbutton"
+          },
+          {
+            "pause": 600
+          },
+          {
+            "mouse": [300, 600]
+          },
+          {
+            "eval": "(() => { const a = document.querySelector('app-hax').shadowRoot.querySelector('app-hax-attention'); const v = a.visible[0]; a._swipe = { id: v.id, x: 0, y: 0, dx: 140, width: 360, active: true }; })()"
+          },
+          {
+            "pause": 300
+          }
+        ]
+      }
+    },
+    "links": []
+  }
+]

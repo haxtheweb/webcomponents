@@ -1,8 +1,73 @@
-import { expect, fixture, html } from "@open-wc/testing";
+import { expect, fixture, html, waitUntil } from "@open-wc/testing";
 
 globalThis.appSettings = {};
 
+const { store } = await import("../lib/v2/AppHaxStore.js");
+const { UserScaffoldInstance } =
+  await import("@haxtheweb/user-scaffold/user-scaffold.js");
+const notify = await import("../lib/v2/app-hax-notifications.js");
 await import("../lib/v2/app-hax-attention.js");
+
+// the backend's notifications endpoint, as the bell calls it
+let served = [];
+const calls = [];
+store.AppHaxAPI = {
+  makeCall: async (name) => {
+    calls.push(name);
+    if (name === "getNotifications") {
+      return { status: 200, data: { items: served } };
+    }
+    return { status: 200, data: {} };
+  },
+};
+
+const item = (id, over = {}) => ({
+  id,
+  source: id.split("/")[0],
+  kind: "status",
+  severity: "info",
+  title: `Item ${id}`,
+  description: `About ${id}`,
+  icon: "icons:info",
+  fingerprint: "",
+  dismiss: "snooze",
+  counts: true,
+  toast: false,
+  action: null,
+  ...over,
+});
+const FIX = item("core.page-check/site.a", {
+  severity: "error",
+  title: "Site A",
+  description: "Page check: 3 to fix",
+  i18n: { description: "pageCheckFix", params: { count: 3 } },
+  fingerprint: "fix",
+  action: { type: "link", href: "/sites/a/" },
+});
+const REVIEW = item("core.page-check/site.b", {
+  severity: "warning",
+  title: "Site B",
+  fingerprint: "check",
+});
+const WELCOME = item("core.release/welcome.r1", {
+  kind: "announcement",
+  title: "Welcome to HAX 26.12.0",
+  dismiss: "forever",
+  i18n: {
+    title: "releaseWelcome",
+    description: "releaseWelcomeDescription",
+    params: { version: "26.12.0" },
+  },
+  action: { type: "program", program: "whatsNew", args: {} },
+});
+const TIP = item("core.tips/tip-of-the-day", {
+  kind: "tip",
+  title: "Tip of the day",
+  description: "Drop a file to start a site",
+  dismiss: "never",
+  counts: false,
+  action: { type: "program", program: "tips", args: { uuid: "t-1" } },
+});
 
 const site = (title, status) => ({
   id: title,
@@ -11,52 +76,321 @@ const site = (title, status) => ({
   metadata: { site: status ? { status: status } : {} },
 });
 
-describe("app-hax-attention (haxtheweb/issues#3455)", () => {
-  it("shows no badge until a site has a status", async () => {
-    const el = await fixture(html`<app-hax-attention></app-hax-attention>`);
-    el.sites = [site("one"), site("two")];
-    await el.updateComplete;
-    expect(el.overall).to.equal("");
-    expect(el.shadowRoot.querySelector(".attention-status")).to.equal(null);
-    expect(el.summary(el.findings)).to.equal("Nothing needs your attention");
+function forget() {
+  UserScaffoldInstance.writePreference(notify.NOTIFICATIONS_PREFERENCE, {});
+}
+
+/** a bell that loaded `items` from the endpoint */
+async function bell(items) {
+  served = items;
+  const el = await fixture(html`<app-hax-attention></app-hax-attention>`);
+  await el.refresh();
+  await el.updateComplete;
+  return el;
+}
+
+const badge = (el) =>
+  el.shadowRoot.querySelector(".attention-count .ddd-indicator");
+const rows = (el) => [...el.shadowRoot.querySelectorAll(".row")];
+
+describe("notifications data (haxtheweb/issues#3172)", () => {
+  beforeEach(forget);
+
+  it("hides a snoozed item for a week, then shows it again", () => {
+    const now = Date.UTC(2026, 11, 2);
+    notify.dismissNotification(FIX, "ada", [FIX], now);
+    expect(notify.isDismissed(FIX, "ada", now)).to.equal(true);
+    expect(notify.isDismissed(FIX, "ada", now + notify.SNOOZE_MS - 1)).to.equal(
+      true,
+    );
+    expect(notify.isDismissed(FIX, "ada", now + notify.SNOOZE_MS)).to.equal(
+      false,
+    );
+    // someone else on the same browser still sees it
+    expect(notify.isDismissed(FIX, "grace", now)).to.equal(false);
   });
 
-  it("rolls sites up to the worst state, worst first", async () => {
-    const el = await fixture(html`<app-hax-attention></app-hax-attention>`);
-    el.sites = [
-      site("review", { pageCheck: { state: "check", fix: 0, check: 2 } }),
-      site("clear", { pageCheck: { state: "clear", fix: 0, check: 0 } }),
-      site("fix", { pageCheck: { state: "fix", fix: 3, check: 0 } }),
-      site("publish", {
-        pageCheck: { state: "clear" },
-        publish: { changes: 1 },
-      }),
-    ];
-    await el.updateComplete;
-    expect(el.overall).to.equal("fix");
-    expect(el.findings.map((f) => f.label)).to.deep.equal([
-      "fix",
-      "review",
-      "publish",
-    ]);
-    expect(el.findings[0].description).to.equal("Page check: 3 to fix");
-    expect(el.summary(el.findings)).to.equal(
-      "1 site to fix, 1 to review, 1 with unpublished changes",
+  it("brings a dismissed item back when its fingerprint changes", () => {
+    notify.dismissNotification(REVIEW, "ada");
+    expect(notify.isDismissed(REVIEW, "ada")).to.equal(true);
+    expect(
+      notify.isDismissed({ ...REVIEW, fingerprint: "fix" }, "ada"),
+    ).to.equal(false);
+  });
+
+  it("keeps 'forever' for good and never dismisses 'never'", () => {
+    notify.dismissNotification(WELCOME, "ada", null, 1);
+    expect(notify.isDismissed(WELCOME, "ada", 10 ** 13)).to.equal(true);
+    expect(notify.dismissNotification(TIP, "ada")).to.equal(false);
+    expect(notify.isDismissed(TIP, "ada")).to.equal(false);
+  });
+
+  it("forgets records for items no longer listed", () => {
+    notify.dismissNotification(FIX, "ada", [FIX, REVIEW]);
+    notify.dismissNotification(REVIEW, "ada", [REVIEW]);
+    const mine = UserScaffoldInstance.readPreference(
+      notify.NOTIFICATIONS_PREFERENCE,
+      {},
+    ).ada;
+    expect(Object.keys(mine)).to.deep.equal([REVIEW.id]);
+  });
+
+  it("counts what counts, in the worst one's severity", () => {
+    expect(notify.notificationCount([REVIEW, WELCOME, TIP])).to.deep.equal({
+      count: 2,
+      severity: "warning",
+    });
+    expect(notify.notificationCount([FIX, REVIEW])).to.deep.equal({
+      count: 2,
+      severity: "error",
+    });
+    expect(notify.notificationCount([TIP])).to.deep.equal({
+      count: 0,
+      severity: "",
+    });
+  });
+
+  it("only follows same-origin paths and http(s) links", () => {
+    expect(notify.safeHref("/sites/a/")).to.equal("/sites/a/");
+    expect(notify.safeHref("https://haxtheweb.org")).to.equal(
+      "https://haxtheweb.org",
     );
-    const button = el.shadowRoot.querySelector("#attentionbutton");
-    expect(button.getAttribute("aria-label")).to.contain("1 site to fix");
+    for (const bad of [
+      "javascript:alert(1)",
+      "//evil.example",
+      "/\\evil.example",
+      "data:x",
+    ]) {
+      expect(notify.safeHref(bad)).to.equal(null);
+    }
+  });
+
+  it("runs only known programs", () => {
+    const opened = [];
+    const app = {
+      openWhatsNew: () => opened.push("whatsNew"),
+      openTips: (uuid) => opened.push(`tips:${uuid}`),
+    };
+    expect(notify.runNotificationAction(WELCOME, app)).to.equal(true);
+    expect(notify.runNotificationAction(TIP, app)).to.equal(true);
+    expect(
+      notify.runNotificationAction(
+        item("x/y", { action: { type: "program", program: "deleteAll" } }),
+        app,
+      ),
+    ).to.equal(false);
+    expect(opened).to.deep.equal(["whatsNew", "tips:t-1"]);
+  });
+
+  it("shows client strings in place of the English, filled in", () => {
+    const strings = {
+      pageCheckFix: "Comprobación: {count} por corregir",
+      releaseWelcome: "Bienvenido a HAX {version}",
+      releaseWelcomeDescription: "Mira las novedades",
+    };
+    expect(notify.notificationText(FIX, strings)).to.deep.equal({
+      title: "Site A",
+      description: "Comprobación: 3 por corregir",
+    });
+    expect(notify.notificationText(WELCOME, strings)).to.deep.equal({
+      title: "Bienvenido a HAX 26.12.0",
+      description: "Mira las novedades",
+    });
+    // an unknown key falls back to the backend's English
+    expect(notify.notificationText(REVIEW, strings).title).to.equal("Site B");
+  });
+
+  it("points screenshots at the build and drops entries of unknown types", () => {
+    const { items } = notify.prepareEntries({
+      types: [{ uuid: "f", label: "Feature" }],
+      items: [
+        {
+          uuid: "a",
+          type: "f",
+          label: "A",
+          visual: { mode: "screenshot", file: "a.webp", alt: "A" },
+        },
+        { uuid: "b", type: "nope", label: "B" },
+      ],
+    });
+    expect(items.map((e) => e.uuid)).to.deep.equal(["a"]);
+    expect(items[0].visual.src).to.contain("/lib/whats-new/visuals/a.webp");
+  });
+
+  it("keeps a platform's own screenshot and drops unsafe pictures", () => {
+    const shot = (visual) => ({
+      uuid: visual.alt,
+      type: "f",
+      label: visual.alt,
+      visual: { mode: "screenshot", ...visual },
+    });
+    const { items } = notify.prepareEntries({
+      types: [{ uuid: "f", label: "Feature" }],
+      items: [
+        shot({ alt: "own", src: "/assets/tips/folders.webp", file: "x.webp" }),
+        shot({ alt: "script", src: "javascript:alert(1)" }),
+        shot({ alt: "climb", file: "../secret.webp" }),
+      ],
+    });
+    expect(items[0].visual.src).to.equal("/assets/tips/folders.webp");
+    // nothing safe to show: the entry stays, without its picture
+    expect(items[1].visual).to.equal(undefined);
+    expect(items[2].visual).to.equal(undefined);
+  });
+});
+
+describe("app-hax-attention (haxtheweb/issues#3172)", () => {
+  beforeEach(forget);
+
+  it("asks the endpoint for its items", async () => {
+    calls.length = 0;
+    await bell([REVIEW]);
+    expect(calls).to.include("getNotifications");
+  });
+
+  it("counts everything that counts, in the worst tone; tips don't count", async () => {
+    const el = await bell([FIX, REVIEW, WELCOME, TIP]);
+    expect(badge(el).getAttribute("data-tone")).to.equal("error");
+    expect(badge(el).textContent.trim()).to.equal("3");
+    expect(el.summary()).to.equal("3 notifications");
     expect(
       el.shadowRoot
-        .querySelector(".attention-status .ddd-indicator")
-        .getAttribute("data-tone"),
-    ).to.equal("error");
+        .querySelector("#attentionbutton")
+        .getAttribute("aria-label"),
+    ).to.equal("Needs your attention: 3 notifications");
   });
 
-  it("is clear when every site with a status is clear", async () => {
-    const el = await fixture(html`<app-hax-attention></app-hax-attention>`);
-    el.sites = [site("clear", { pageCheck: { state: "clear" } })];
+  it("lists what needs doing, then news, then today's tip", async () => {
+    const el = await bell([TIP, WELCOME, REVIEW, FIX]);
+    expect(rows(el).map((r) => r.dataset.id)).to.deep.equal([
+      REVIEW.id,
+      FIX.id,
+      WELCOME.id,
+      TIP.id,
+    ]);
+    const fixRow = rows(el)[1].querySelector("app-hax-user-menu-button");
+    expect(fixRow.label).to.equal("Site A");
+    expect(fixRow.description).to.equal("Page check: 3 to fix");
+    const welcomeRow = rows(el)[2].querySelector("app-hax-user-menu-button");
+    expect(welcomeRow.label).to.equal("Welcome to HAX 26.12.0");
+    // today's tip can't be dismissed
+    expect(rows(el)[3].querySelector(".dismiss")).to.equal(null);
+  });
+
+  it("labels each dismiss button with what it does", async () => {
+    const el = await bell([FIX, WELCOME]);
+    const [snooze, dismiss] = rows(el).map((r) =>
+      r.querySelector(".dismiss").getAttribute("aria-label"),
+    );
+    expect(snooze).to.equal("Hide Site A for a week");
+    expect(dismiss).to.equal("Dismiss Welcome to HAX 26.12.0");
+  });
+
+  it("dismisses an item, drops it from the count, and can undo", async () => {
+    const el = await bell([FIX, REVIEW]);
+    rows(el)[0].querySelector(".dismiss").click();
     await el.updateComplete;
-    expect(el.overall).to.equal("clear");
-    expect(el.summary(el.findings)).to.equal("All your sites are clear");
+    expect(rows(el).map((r) => r.dataset.id)).to.deep.equal([REVIEW.id]);
+    expect(badge(el).getAttribute("data-tone")).to.equal("warning");
+    expect(badge(el).textContent.trim()).to.equal("1");
+    const undo = el.shadowRoot.querySelector(".undo");
+    expect(undo.textContent).to.contain("Hidden for a week");
+    undo.querySelector("button").click();
+    await el.updateComplete;
+    expect(rows(el).length).to.equal(2);
+  });
+
+  it("dismisses with Delete on a row", async () => {
+    const el = await bell([FIX, REVIEW]);
+    rows(el)[0].dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Delete", bubbles: true }),
+    );
+    await el.updateComplete;
+    expect(rows(el).map((r) => r.dataset.id)).to.deep.equal([REVIEW.id]);
+  });
+
+  it("dismisses on a long sideways swipe, not a short one", async () => {
+    const el = await bell([FIX]);
+    el.isOpen = true;
+    await el.updateComplete;
+    const row = rows(el)[0];
+    await waitUntil(
+      () => row.getBoundingClientRect().width > 100,
+      "the open menu lays the row out",
+    );
+    const swipe = async (dx) => {
+      const opts = {
+        pointerType: "touch",
+        pointerId: 1,
+        clientY: 10,
+        bubbles: true,
+      };
+      row.dispatchEvent(
+        new PointerEvent("pointerdown", { ...opts, clientX: 0 }),
+      );
+      row.dispatchEvent(
+        new PointerEvent("pointermove", { ...opts, clientX: dx / 2 }),
+      );
+      row.dispatchEvent(
+        new PointerEvent("pointermove", { ...opts, clientX: dx }),
+      );
+      row.dispatchEvent(
+        new PointerEvent("pointerup", { ...opts, clientX: dx }),
+      );
+      await el.updateComplete;
+    };
+    await swipe(20);
+    expect(rows(el).length).to.equal(1);
+    await swipe(row.getBoundingClientRect().width * 0.6);
+    expect(rows(el).length).to.equal(0);
+  });
+
+  it("shows the clear state when nothing counts and sites are checked", async () => {
+    const el = await bell([TIP]);
+    el.sites = [site("one", { pageCheck: { state: "clear" } })];
+    await el.updateComplete;
+    expect(el.shadowRoot.querySelector(".attention-count")).to.equal(null);
+    expect(el.shadowRoot.querySelector(".attention-status")).to.not.equal(null);
+    expect(el.summary()).to.equal("All your sites are clear");
+  });
+
+  it("shows nothing until there is something to say", async () => {
+    const el = await bell([]);
+    expect(el.shadowRoot.querySelector(".attention-count")).to.equal(null);
+    expect(el.shadowRoot.querySelector(".attention-status")).to.equal(null);
+    expect(el.summary()).to.equal("Nothing needs your attention");
+  });
+
+  it("toasts a flagged item once, and closing the toast dismisses it", async () => {
+    const toasts = [];
+    const onToast = (e) => toasts.push(e.detail);
+    globalThis.addEventListener("haxcms-toast-show", onToast);
+    const job = item("jobs/pdf", {
+      kind: "job",
+      title: "Your site PDF is ready",
+      toast: true,
+      dismiss: "forever",
+      action: { type: "link", href: "/sites/a/" },
+    });
+    try {
+      const el = await bell([job]);
+      await waitUntil(() => toasts.length === 1, "the toast shows");
+      expect(toasts[0].text).to.equal("Your site PDF is ready");
+      expect(toasts[0].duration).to.equal(0);
+      expect(toasts[0].slot.textContent).to.equal("Open");
+      // a refresh doesn't toast it again
+      await el.refresh();
+      await el.updateComplete;
+      expect(toasts.length).to.equal(1);
+      // the toast closes: the notification goes with it
+      globalThis.dispatchEvent(
+        new CustomEvent(toasts[0].eventCallback, { detail: true }),
+      );
+      await el.updateComplete;
+      expect(notify.isDismissed(job, "")).to.equal(true);
+      expect(rows(el).length).to.equal(0);
+    } finally {
+      globalThis.removeEventListener("haxcms-toast-show", onToast);
+    }
   });
 });
