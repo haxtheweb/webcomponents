@@ -1,17 +1,19 @@
 import { fixture, expect, html, waitUntil } from "@open-wc/testing";
 import {
-  HAX_TRAVELER_ERA_KEY,
-  HaxFutureTravelerMark,
-} from "../lib/core/ui/hax-future-traveler-mark.js";
+  readPreference,
+  writePreference,
+  clearPreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
+import { HaxFutureTravelerMark } from "../lib/core/ui/hax-future-traveler-mark.js";
 
 const settle = () => new Promise((r) => setTimeout(r, 400));
 
 describe("hax-future-traveler-mark", () => {
   beforeEach(() => {
-    globalThis.localStorage.removeItem(HAX_TRAVELER_ERA_KEY);
+    clearPreference("hax.travelerEra");
   });
   afterEach(() => {
-    globalThis.localStorage.removeItem(HAX_TRAVELER_ERA_KEY);
+    clearPreference("hax.travelerEra");
   });
 
   it("is defined and starts as today's icon", async () => {
@@ -42,9 +44,7 @@ describe("hax-future-traveler-mark", () => {
     await waitUntil(() => el.era !== "now", "era changed", { timeout: 2000 });
     await settle();
     expect(el.era).to.equal("cave");
-    expect(globalThis.localStorage.getItem(HAX_TRAVELER_ERA_KEY)).to.equal(
-      "cave",
-    );
+    expect(readPreference("hax.travelerEra")).to.equal("cave");
     const svg = el.shadowRoot.querySelector("svg.future-traveler");
     expect(svg).to.exist;
     expect(svg.getAttribute("data-era")).to.equal("cave");
@@ -52,7 +52,7 @@ describe("hax-future-traveler-mark", () => {
   });
 
   it("a new mark comes up in the remembered era", async () => {
-    globalThis.localStorage.setItem(HAX_TRAVELER_ERA_KEY, "neon");
+    writePreference("hax.travelerEra", "neon");
     const el = await fixture(
       html`<hax-future-traveler-mark></hax-future-traveler-mark>`,
     );
@@ -81,15 +81,13 @@ describe("hax-future-traveler-mark", () => {
 
   it("cycling back to today forgets the era", async () => {
     // the future we build is the last era before today comes round again
-    globalThis.localStorage.setItem(HAX_TRAVELER_ERA_KEY, "future");
+    writePreference("hax.travelerEra", "future");
     const el = await fixture(
       html`<hax-future-traveler-mark></hax-future-traveler-mark>`,
     );
     el.click();
     await waitUntil(() => el.era === "now", "back to now", { timeout: 2000 });
-    expect(globalThis.localStorage.getItem(HAX_TRAVELER_ERA_KEY)).to.equal(
-      null,
-    );
+    expect(readPreference("hax.travelerEra")).to.equal(null);
   });
 
   it("passes the a11y audit", async () => {

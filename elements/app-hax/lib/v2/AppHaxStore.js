@@ -3,24 +3,24 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { localStorageGet } from "@haxtheweb/utils/utils.js";
+import {
+  readPreference,
+  onPreferenceChanged,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 import { observable, makeObservable, computed, configure } from "mobx";
 import { DeviceDetails } from "@haxtheweb/replace-tag/lib/PerformanceDetect.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 configure({ enforceActions: false }); // strict mode off
 
+// whether this browser remembers a sound setting
 function hasStoredSoundPreference() {
-  try {
-    return globalThis.localStorage.getItem("app-hax-soundStatus") !== null;
-  } catch {
-    return false;
-  }
+  return typeof readPreference("hax.sound", null) === "boolean";
 }
 
+// the sound setting this browser remembers, or on unless on a phone
 function getDefaultSoundStatus() {
-  if (hasStoredSoundPreference()) {
-    return localStorageGet("app-hax-soundStatus", true);
-  }
-  return !DeviceDetails.mobileDevice();
+  const saved = readPreference("hax.sound", null);
+  return typeof saved === "boolean" ? saved : !DeviceDetails.mobileDevice();
 }
 
 class Store {
@@ -187,12 +187,29 @@ class Store {
       this.site.license = null;
     }
     this.step = this.stepTest(null);
-    this.darkMode = !localStorageGet("app-hax-darkMode")
-      ? !!(
-          globalThis.matchMedia &&
-          globalThis.matchMedia("(prefers-color-scheme: dark)").matches
-        )
-      : localStorageGet("app-hax-darkMode");
+    // the person's choice, light or dark; with none, the system's
+    const savedDark = readPreference("hax.darkMode", null);
+    this.darkMode =
+      typeof savedDark === "boolean"
+        ? savedDark
+        : !!(
+            globalThis.matchMedia &&
+            globalThis.matchMedia("(prefers-color-scheme: dark)").matches
+          );
+    // dark mode and sound are one setting for the dashboard and every
+    // site: follow a change made elsewhere (another tab, Settings on this
+    // browser). Clearing leaves this page as it is until the next visit.
+    onPreferenceChanged("hax.darkMode", (v) => {
+      if (typeof v === "boolean" && v !== this.darkMode) {
+        this.darkMode = v;
+      }
+    });
+    onPreferenceChanged("hax.sound", (v) => {
+      if (typeof v === "boolean" && v !== this.soundStatus) {
+        this.soundStatus = v;
+      }
+    });
+
     this.responsiveSize = "";
 
     makeObservable(this, {

@@ -8,6 +8,11 @@ import {
   IndexedDBStatementAdapter,
 } from "./lib/user-scaffold-storage.js";
 import {
+  USER_PROFILE_VERSION,
+  HAX_PREFERENCES,
+  adoptLegacy,
+} from "@haxtheweb/utils/lib/user-preferences.js";
+import {
   observable,
   makeObservable,
   computed,
@@ -40,7 +45,8 @@ export const UserScaffoldInstance =
   globalThis.UserScaffold.requestAvailability();
 
 const MEMORYINTERVALPOLLING = 300;
-export const USER_PROFILE_VERSION = 1;
+// defined with the settings in @haxtheweb/utils/lib/user-preferences.js
+export { USER_PROFILE_VERSION };
 const PROFILE_KEY = "profile";
 // verbs that finish an activity on their own
 const DONE_VERBS = ["completed", "passed", "failed"];
@@ -579,9 +585,24 @@ export class UserScaffold extends HTMLElement {
     return key in prefs ? toJS(prefs[key]) : fallback;
   }
   writePreference(key, value) {
+    if (value === undefined) {
+      this.deletePreference(key);
+      return;
+    }
     const prefs = this._profile().preferences;
     if (JSON.stringify(toJS(prefs[key])) !== JSON.stringify(value)) {
       prefs[key] = value;
+      this._saveLongTerm();
+    }
+  }
+  /**
+   * Forget one setting. Elements go through
+   * @haxtheweb/utils/lib/user-preferences.js, which also announces it.
+   */
+  deletePreference(key) {
+    const prefs = this._profile().preferences;
+    if (key in prefs) {
+      delete prefs[key];
       this._saveLongTerm();
     }
   }
@@ -1159,46 +1180,33 @@ export class UserScaffold extends HTMLElement {
     };
   }
   /**
-   * Copy preferences that elements kept under their own localStorage keys
-   * into the profile, once per key. The old keys are left in place and stay
-   * readable. Covered: video-player-ad-<source> (audio description per
-   * video), app-hax-darkMode, app-hax-soundStatus.
+   * Move every setting elements kept under their own localStorage keys into
+   * the profile: each key named in HAX_PREFERENCES
+   * (@haxtheweb/utils/lib/user-preferences.js) is copied in when the profile
+   * has no value yet, then removed. Returns whether a setting changed.
    */
   importLegacyPreferences(storage = globalThis.localStorage) {
     const p = this._profile();
     p.migrations = p.migrations || {};
     let changed = false;
+    const remove = [];
     try {
       if (!storage) {
         return false;
       }
-      const ad = { ...(toJS(p.preferences.audioDescription) || {}) };
-      for (let i = 0; i < storage.length; i++) {
-        const key = storage.key(i);
-        if (key && key.indexOf("video-player-ad-") === 0) {
-          const src = key.slice("video-player-ad-".length);
-          if (!(src in ad)) {
-            ad[src] = storage.getItem(key) === "true";
-            changed = true;
-          }
+      const prefs = toJS(p.preferences) || {};
+      Object.keys(HAX_PREFERENCES).forEach((key) => {
+        const out = adoptLegacy(prefs, key, storage);
+        if (out.changed) {
+          p.preferences[key] = prefs[key];
+          changed = true;
         }
-      }
-      if (changed) {
-        p.preferences.audioDescription = ad;
-      }
-      [
-        ["app-hax-darkMode", "darkMode"],
-        ["app-hax-soundStatus", "soundStatus"],
-      ].forEach(([key, pref]) => {
-        const raw = storage.getItem(key);
-        if (raw !== null && !(pref in p.preferences)) {
-          try {
-            p.preferences[pref] = JSON.parse(raw);
-            changed = true;
-          } catch {
-            // not JSON; leave it
-          }
-        }
+        // an older name in the profile itself
+        out.drop.forEach((name) => {
+          delete p.preferences[name];
+          changed = true;
+        });
+        remove.push(...out.remove);
       });
     } catch {
       return false;
@@ -1207,6 +1215,13 @@ export class UserScaffold extends HTMLElement {
       p.migrations.legacyPreferences = new Date().toISOString();
       this._saveLongTerm();
     }
+    remove.forEach((k) => {
+      try {
+        storage.removeItem(k);
+      } catch {
+        // blocked
+      }
+    });
     return changed;
   }
   /**
@@ -1560,8 +1575,10 @@ export class UserScaffold extends HTMLElement {
     }
   }
   /**
-   * Forget the whole learner profile on this device (preferences, session
-   * and every site) and every statement kept for any site. Other long-term
+   * Forget the whole learner profile on this device (settings, session
+   * and every site) and every statement kept for any site. My learning calls
+   * clearAllPreferences() first, so open elements hear each setting go and
+   * any old per-element keys are removed too. Other long-term
    * memory keys are kept. The next site visit starts a new profile with new
    * pseudonymous actors.
    */

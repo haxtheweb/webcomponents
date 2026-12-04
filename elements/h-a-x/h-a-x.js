@@ -4,7 +4,7 @@
  */
 import { HAXStore } from "@haxtheweb/hax-body/lib/hax-store.js";
 import "./lib/h-a-x-dependencies.js";
-import { localStorageGet } from "@haxtheweb/utils/utils.js";
+import { readPreference } from "@haxtheweb/utils/lib/user-preferences.js";
 import { editableTableDisplayStyles } from "@haxtheweb/editable-table/lib/editable-table-behaviors.js";
 import { shadowSafeSheet } from "@haxtheweb/utils/lib/shadow-sheets.js";
 
@@ -419,7 +419,7 @@ class HAX extends HTMLElement {
     let tray = globalThis.document.createElement("hax-tray");
     tray.hidePanelOps = this.hidePanelOps;
     tray.hideToolbar = this.hideToolbar;
-    this.elementAlign = localStorageGet("hax-tray-elementAlign");
+    this.elementAlign = readPreference("hax-tray.align", "");
     if (
       !this.elementAlign ||
       this.elementAlign == null ||

@@ -6,8 +6,7 @@
 import { html, css, isServer } from "lit";
 import { HAXCMSLitElementTheme } from "@haxtheweb/haxcms-elements/lib/core/HAXCMSLitElementTheme.js";
 import { HAXCMSMobileMenuMixin } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSMobileMenu.js";
-import { BootstrapUserStylesMenuMixin } from "@haxtheweb/bootstrap-theme/lib/BootstrapUserStylesMenuMixin.js";
-import "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSUserStylesMenu.js";
+import { HAXCMSReadingSettingsMixin } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSReadingSettingsMixin.js";
 import { HAXCMSThemeParts } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSThemeParts.js";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import { BootstrapTokens } from "@haxtheweb/bootstrap-theme/lib/BootstrapTokens.js";
@@ -48,7 +47,7 @@ import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
  * @haxcms-theme-design-system Bootstrap
  */
 class BootstrapTheme extends HAXCMSThemeParts(
-  BootstrapUserStylesMenuMixin(
+  HAXCMSReadingSettingsMixin(
     HAXCMSMobileMenuMixin(DDDSuper(HAXCMSLitElementTheme)),
   ),
 ) {
@@ -80,6 +79,13 @@ class BootstrapTheme extends HAXCMSThemeParts(
       BootstrapTokens,
       BootstrapDDDMap,
       css`
+        /* reading settings (HAXCMSReadingSettingsMixin): Bootstrap's card
+           has no reading measure of its own, so a chosen line width sets
+           one on the text inside it */
+        :host([reading-measure]) .main-section {
+          max-width: var(--ddd-theme-measure);
+          margin-inline: auto;
+        }
         /* var declaration and default styles */
         :host {
           color-scheme: light;
@@ -129,13 +135,6 @@ class BootstrapTheme extends HAXCMSThemeParts(
           --bootstrap-theme-dark-background-color: #212121;
           --bootstrap-theme-dark-secondary-background-color: #343a40;
           --bootstrap-theme-dark-color: var(--ddd-theme-default-white, #ffffff);
-          --bootstrap-theme-palenight-background-color: rgb(13, 18, 41);
-          --bootstrap-theme-palenight-secondary-background-color: rgb(
-            26,
-            31,
-            54
-          );
-          --bootstrap-theme-palenight-color: #ffffff;
           --site-menu-background-color: var(
             --bootstrap-theme-light-secondary-background-color
           );
@@ -172,15 +171,8 @@ class BootstrapTheme extends HAXCMSThemeParts(
         :host a:not(.skip-link) {
           color: var(--bootstrap-theme-link-color);
         }
-        :host([color-theme="1"]) a:not(.skip-link),
-        :host([dark-mode][color-theme="0"]) a:not(.skip-link),
-        :host([color-theme="2"]) a:not(.skip-link) {
+        :host([dark-mode]) a:not(.skip-link) {
           color: var(--bootstrap-theme-link-color-dark);
-        }
-        @media (prefers-color-scheme: dark) {
-          :host([color-theme="0"]) a:not(.skip-link) {
-            color: var(--bootstrap-theme-link-color-dark);
-          }
         }
         /* menu styles */
         :host([menu-open]) .menu-outline {
@@ -387,7 +379,7 @@ class BootstrapTheme extends HAXCMSThemeParts(
           line-height: 1.4;
         }
         /* Light Theme */
-        :host([color-theme="0"]) site-search {
+        :host site-search {
           color: #252737;
           --site-search-result-background-color: transparent;
           --site-search-result-background-color-hover: #f5f5f5;
@@ -398,9 +390,7 @@ class BootstrapTheme extends HAXCMSThemeParts(
         }
 
         /* Dark Theme */
-        :host([color-theme="1"]),
-        :host([dark-mode][color-theme="0"]),
-        :host([color-theme="2"]) {
+        :host([dark-mode]) {
           color-scheme: dark;
           --bs-body-color-rgb: 222, 226, 230;
           --bs-body-bg-rgb: 33, 37, 41;
@@ -412,15 +402,11 @@ class BootstrapTheme extends HAXCMSThemeParts(
           --bs-link-color-rgb: 110, 168, 254;
           --bs-link-hover-color-rgb: 139, 185, 254;
         }
-        :host([color-theme="1"]),
-        :host([dark-mode][color-theme="0"]) {
+        :host([dark-mode]) {
           background-color: var(--bootstrap-theme-dark-background-color);
           --simple-fields-background-color: transparent;
           --map-menu-item-a-color: var(--bootstrap-theme-dark-color);
           --map-menu-item-a-active-color: var(--bootstrap-theme-dark-color);
-          --haxcms-user-styles-color-theme-color-color: var(
-            --bootstrap-theme-dark-color
-          );
           --haxcms-tooltip-background-color: var(--bootstrap-theme-dark-color);
           --haxcms-tooltip-color: var(--bootstrap-theme-dark-background-color);
           --site-menu-background-color: var(
@@ -429,8 +415,7 @@ class BootstrapTheme extends HAXCMSThemeParts(
           --simple-icon-color: var(--bootstrap-theme-dark-color);
         }
 
-        :host([color-theme="1"]) site-search,
-        :host([dark-mode][color-theme="0"]) site-search {
+        :host([dark-mode]) site-search {
           color: var(--bootstrap-theme-dark-color);
           --site-search-result-background-color: var(
             --bootstrap-theme-dark-secondary-background-color
@@ -444,207 +429,57 @@ class BootstrapTheme extends HAXCMSThemeParts(
           --site-search-result-color: var(--bootstrap-theme-dark-color);
         }
 
-        :host([color-theme="1"]) .site-title,
-        :host([dark-mode][color-theme="0"]) .site-title {
+        :host([dark-mode]) .site-title {
           border-bottom: 1px solid var(--bootstrap-theme-dark-color);
           background-color: var(--bootstrap-theme-dark-background-color);
         }
 
-        :host([color-theme="1"]) .site,
-        :host([dark-mode][color-theme="0"]) .site {
+        :host([dark-mode]) .site {
           background-color: var(--bootstrap-theme-dark-background-color);
         }
 
-        :host([color-theme="1"]) .menu-outline,
-        :host([dark-mode][color-theme="0"]) .menu-outline {
+        :host([dark-mode]) .menu-outline {
           background-color: var(--bootstrap-theme-dark-background-color);
         }
 
-        :host([color-theme="1"]) .site-title,
-        :host([dark-mode][color-theme="0"]) .site-title {
+        :host([dark-mode]) .site-title {
           color: #fff;
         }
 
-        :host([color-theme="1"]) .page-title,
-        :host([dark-mode][color-theme="0"]) .page-title {
+        :host([dark-mode]) .page-title {
           color: #fff;
         }
 
-        :host([color-theme="1"]) .main-section,
-        :host([dark-mode][color-theme="0"]) .main-section {
+        :host([dark-mode]) .main-section {
           color: var(--bootstrap-theme-dark-color);
         }
 
-        :host([color-theme="1"]) #site-search-input,
-        :host([dark-mode][color-theme="0"]) #site-search-input {
+        :host([dark-mode]) #site-search-input {
           background-color: var(
             --bootstrap-theme-dark-secondary-background-color
           );
         }
 
-        :host([color-theme="1"]) .card,
-        :host([dark-mode][color-theme="0"]) .card {
+        :host([dark-mode]) .card {
           background-color: var(
             --bootstrap-theme-dark-secondary-background-color
           );
         }
-        :host([color-theme="1"]) .card h1 h2 h3 h4 h5 h6 p,
-        :host([dark-mode][color-theme="0"]) .card h1 h2 h3 h4 h5 h6 p {
+        :host([dark-mode]) .card h1 h2 h3 h4 h5 h6 p {
           color: #fff;
         }
-        :host([color-theme="1"]) .site-header .btn,
-        :host([dark-mode][color-theme="0"]) .site-header .btn {
+        :host([dark-mode]) .site-header .btn,
+        :host([dark-mode]) .reading-settings-btn {
           color: white;
         }
-        :host([color-theme="1"]) .site-header .btn:hover,
-        :host([color-theme="1"]) .site-header .btn:focus,
-        :host([color-theme="1"]) .site-header .btn:active,
-        :host([dark-mode][color-theme="0"]) .site-header .btn:hover,
-        :host([dark-mode][color-theme="0"]) .site-header .btn:focus,
-        :host([dark-mode][color-theme="0"]) .site-header .btn:active {
+        :host([dark-mode]) .site-header .btn:hover,
+        :host([dark-mode]) .site-header .btn:focus,
+        :host([dark-mode]) .site-header .btn:active {
           color: #fffff5;
           background: none;
         }
 
-        :host([color-theme="1"]) .site-header site-active-title,
-        :host([dark-mode][color-theme="0"]) .site-header site-active-title {
-          color: #fff;
-        }
-
-        @media (prefers-color-scheme: dark) {
-          :host([color-theme="0"]) {
-            color-scheme: dark;
-            --bs-body-color-rgb: 222, 226, 230;
-            --bs-body-bg-rgb: 33, 37, 41;
-            --bs-emphasis-color-rgb: 255, 255, 255;
-            --bs-secondary-color-rgb: 222, 226, 230;
-            --bs-secondary-bg-rgb: 52, 58, 64;
-            --bs-tertiary-color-rgb: 222, 226, 230;
-            --bs-tertiary-bg-rgb: 43, 48, 53;
-            --bs-link-color-rgb: 110, 168, 254;
-            --bs-link-hover-color-rgb: 139, 185, 254;
-            background-color: var(--bootstrap-theme-dark-background-color);
-            --map-menu-item-a-color: var(--bootstrap-theme-dark-color);
-            --map-menu-item-a-active-color: var(--bootstrap-theme-dark-color);
-            --site-menu-background-color: var(
-              --bootstrap-theme-dark-background-color
-            );
-            --simple-icon-color: var(--bootstrap-theme-dark-color);
-            --haxcms-user-styles-color-theme-color-color: var(
-              --bootstrap-theme-dark-color
-            );
-            color: var(--bootstrap-theme-dark-color);
-          }
-          :host([color-theme="0"]) .site,
-          :host([color-theme="0"]) .menu-outline,
-          :host([color-theme="0"]) .site-title {
-            background-color: var(--bootstrap-theme-dark-background-color);
-          }
-          /* the site title text keeps its hardcoded light-mode gray otherwise
-             and loses all contrast on the darkened title surface */
-          :host([color-theme="0"]) .site-title {
-            color: var(--bootstrap-theme-dark-color);
-          }
-          /* re-theme the content surfaces so the white text set above never
-             lands on the untouched white Bootstrap card in OS dark mode */
-          :host([color-theme="0"]) .card,
-          :host([color-theme="0"]) .main-content {
-            background-color: var(
-              --bootstrap-theme-dark-secondary-background-color
-            );
-            color: var(--bootstrap-theme-dark-color);
-          }
-          :host([color-theme="0"]) .main-section {
-            color: var(--bootstrap-theme-dark-color);
-          }
-        }
-
-        /* Palenight Theme */
-        :host([color-theme="2"]) {
-          background-color: var(--bootstrap-theme-palenight-background-color);
-          --simple-fields-background-color: transparent;
-          --map-menu-item-a-color: var(--bootstrap-theme-palenight-color);
-          --map-menu-item-a-active-color: var(
-            --bootstrap-theme-palenight-color
-          );
-          --haxcms-user-styles-color-theme-color-color: var(
-            --bootstrap-theme-palenight-color
-          );
-          --haxcms-tooltip-background-color: var(
-            --bootstrap-theme-palenight-color
-          );
-          --haxcms-tooltip-color: var(
-            --bootstrap-theme-palenight-background-color
-          );
-          --site-menu-background-color: var(
-            --bootstrap-theme-palenight-background-color
-          );
-          --simple-icon-color: var(--bootstrap-theme-palenight-color);
-        }
-
-        :host([color-theme="2"]) site-search {
-          color: var(--bootstrap-theme-palenight-color);
-          --site-search-result-background-color: var(
-            --bootstrap-theme-palenight-secondary-background-color
-          );
-          --site-search-result-background-color-hover: var(
-            --bootstrap-theme-palenight-secondary-background-color
-          );
-          --site-search-link-color-hover: var(
-            --bootstrap-theme-palenight-color
-          );
-          --site-search-link-text-color: var(--bootstrap-theme-palenight-color);
-          --site-search-link-color: var(--bootstrap-theme-palenight-color);
-          --site-search-result-color: var(--bootstrap-theme-palenight-color);
-        }
-
-        :host([color-theme="2"]) .site-title {
-          border-bottom: 1px solid var(--bootstrap-theme-palenight-color);
-          background-color: var(--bootstrap-theme-palenight-background-color);
-          color: var(--bootstrap-theme-palenight-color);
-        }
-
-        :host([color-theme="2"]) .site {
-          background-color: var(--bootstrap-theme-palenight-background-color);
-        }
-
-        :host([color-theme="2"]) .menu-outline {
-          background-color: var(--bootstrap-theme-palenight-background-color);
-        }
-
-        :host([color-theme="2"]) .page-title {
-          color: var(--bootstrap-theme-palenight-color);
-        }
-
-        :host([color-theme="2"]) .main-section {
-          color: var(--bootstrap-theme-palenight-color);
-        }
-
-        :host([color-theme="2"]) #site-search-input {
-          background-color: var(
-            --bootstrap-theme-palenight-secondary-background-color
-          );
-        }
-
-        :host([color-theme="2"]) .card {
-          background-color: var(
-            --bootstrap-theme-palenight-secondary-background-color
-          );
-        }
-        :host([color-theme="2"]) .card h1 h2 h3 h4 h5 h6 p {
-          color: var(--bootstrap-theme-palenight-color);
-        }
-        :host([color-theme="2"]) .site-header .btn {
-          color: var(--bootstrap-theme-palenight-color);
-        }
-        :host([color-theme="2"]) .site-header .btn:hover,
-        :host([color-theme="2"]) .site-header .btn:focus,
-        :host([color-theme="2"]) .site-header .btn:active {
-          color: var(--bootstrap-theme-palenight-color);
-          background: none;
-        }
-
-        :host([color-theme="2"]) .site-header site-active-title {
+        :host([dark-mode]) .site-header site-active-title {
           color: #fff;
         }
       `,
@@ -660,11 +495,6 @@ class BootstrapTheme extends HAXCMSThemeParts(
       menuOpen: {
         type: Boolean,
         attribute: "menu-open",
-        reflect: true,
-      },
-      colorTheme: {
-        type: Number,
-        attribute: "color-theme",
         reflect: true,
       },
     };
@@ -695,12 +525,6 @@ class BootstrapTheme extends HAXCMSThemeParts(
       ? Promise.resolve(null)
       : prefetchBootstrapStylesheet(this._bootstrapPath);
     this._themeElements = [];
-    if (
-      typeof this.colorTheme === typeof undefined ||
-      this.colorTheme === null
-    ) {
-      this.colorTheme = 0;
-    }
     this.searchTerm = "";
     this.__siteTitle = "";
     this.___pageTitle = "";
@@ -785,14 +609,14 @@ class BootstrapTheme extends HAXCMSThemeParts(
                 <div class="pull-right link-actions">
                   <bootstrap-search
                     part="search-btn"
-                    color-theme="${this.colorTheme}"
+                    ?dark-mode="${this.darkMode}"
                     @search-changed=${this.searchChanged}
                   ></bootstrap-search>
                 </div>
               </div>
             </header>
             <main class="page-wrapper" role="main">
-              <bootstrap-breadcrumb color-theme="${this.colorTheme}">
+              <bootstrap-breadcrumb ?dark-mode="${this.darkMode}">
               </bootstrap-breadcrumb>
               <div class="container p-0 site-options">
                 ${this.HAXCMSMobileMenuButton()}
@@ -802,7 +626,7 @@ class BootstrapTheme extends HAXCMSThemeParts(
                   import-method="view"
                   part="print-btn"
                 ></replace-tag>
-                ${this.BootstrapUserStylesMenu()}
+                ${this.ReadingSettingsButton("right", "below")}
                 <h1 class="page-title">
                   <haxcms-in-place
                     address="${this.__pageId ? `page:title:${this.__pageId}` : ""}"
@@ -812,8 +636,10 @@ class BootstrapTheme extends HAXCMSThemeParts(
                   >
                 </h1>
               </div>
-              <article class="shadow main-content container card mb-3">
-                <div class="normal main-section">
+              <article
+                class="shadow main-content container card mb-3 haxcms-reading-page"
+              >
+                <div class="normal main-section ddd-reading">
                   <section class="p-2" aria-live="polite">
                     <site-search
                       hide-input
@@ -842,7 +668,7 @@ class BootstrapTheme extends HAXCMSThemeParts(
               </article>
             </main>
             <footer>
-              <bootstrap-footer color-theme="${this.colorTheme}" part="footer">
+              <bootstrap-footer ?dark-mode="${this.darkMode}" part="footer">
               </bootstrap-footer>
             </footer>
           </div>

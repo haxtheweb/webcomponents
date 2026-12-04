@@ -5,6 +5,7 @@ import {
   loadAvatarCode,
 } from "@haxtheweb/rpg-character/lib/rpg-character-avatar.js";
 import { encodeCharacter } from "@haxtheweb/rpg-character/rpg-character.js";
+import { clearPreference } from "@haxtheweb/utils/lib/user-preferences.js";
 
 const settled = async (el) => {
   await el.updateComplete;
@@ -14,8 +15,8 @@ const character = (el) => el.shadowRoot.querySelector("rpg-character");
 
 describe("app-hax-user-menu-toggle avatars", () => {
   afterEach(() => {
-    globalThis.localStorage.removeItem("rpg-character-avatar:tester");
-    globalThis.localStorage.removeItem("rpg-character-avatar:someoneelse");
+    // the avatars setting, and any old per-person keys
+    clearPreference("rpg-character.avatars");
   });
 
   it("uses the username look when nothing is saved", async () => {

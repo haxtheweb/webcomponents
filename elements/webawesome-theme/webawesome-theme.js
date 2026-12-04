@@ -4,6 +4,7 @@
  */
 import { html, css } from "lit";
 import { HAXCMSLitElementTheme } from "@haxtheweb/haxcms-elements/lib/core/HAXCMSLitElementTheme.js";
+import { HAXCMSReadingSettingsMixin } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSReadingSettingsMixin.js";
 import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
 import { HAXCMSThemeParts } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSThemeParts.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
@@ -36,8 +37,8 @@ import "@haxtheweb/simple-icon/lib/simple-icon-button-lite.js";
  * @demo demo/index.html
  * @element webawesome-theme
  */
-class WebawesomeTheme extends HAXCMSThemeParts(
-  DDDSuper(HAXCMSLitElementTheme),
+class WebawesomeTheme extends HAXCMSReadingSettingsMixin(
+  HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)),
 ) {
   static get tag() {
     return "webawesome-theme";
@@ -258,6 +259,11 @@ class WebawesomeTheme extends HAXCMSThemeParts(
           display: flex;
           align-items: center;
           gap: var(--ddd-spacing-1);
+        }
+        /* Text settings (HAXCMSReadingSettingsMixin): an icon and a word,
+           in the header text colour */
+        :host .reading-settings-btn {
+          color: var(--wa-color-text-normal);
         }
         .icon-button {
           --simple-icon-width: 20px;
@@ -484,7 +490,7 @@ class WebawesomeTheme extends HAXCMSThemeParts(
       <div class="layout">
         ${this.renderNav()}
         <div class="main-col">
-          <main>
+          <main class="haxcms-reading-page">
             <div class="page">
               <div class="content">
                 <site-active-title part="page-title"></site-active-title>
@@ -521,7 +527,7 @@ class WebawesomeTheme extends HAXCMSThemeParts(
                       </p>`
                     : ""
                 }
-                <article id="contentcontainer">
+                <article id="contentcontainer" class="ddd-reading">
                   <section id="slot"><slot></slot></section>
                 </article>
               </div>
@@ -564,14 +570,7 @@ class WebawesomeTheme extends HAXCMSThemeParts(
       >
         <site-search></site-search>
       </site-modal>
-      <simple-icon-button-lite
-        class="icon-button"
-        icon="${this._dark ? "image:brightness-7" : "image:brightness-3"}"
-        title="${this.t.toggleDarkMode}"
-        aria-pressed="${this._dark ? "true" : "false"}"
-        @click="${this.toggleDarkMode}"
-        part="dark-mode-btn"
-      ></simple-icon-button-lite>
+      ${this.ReadingSettingsButton("left", "below")}
     </div>`;
   }
 

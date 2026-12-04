@@ -1,4 +1,9 @@
 import { fixture, expect, html, aTimeout } from "@open-wc/testing";
+import {
+  readPreference,
+  writePreference,
+  clearPreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 import "../lib/core/haxcms-site-editor-ui.js";
 import {
   addCheatCodeMethods,
@@ -47,7 +52,7 @@ describe("haxcms cheat codes", () => {
   });
 
   it("TIMETRAVEL steps the Future Traveler to the next era and leaves the page alone", () => {
-    globalThis.localStorage.removeItem("hax-future-traveler-era");
+    clearPreference("hax.travelerEra");
     globalThis.document.body.style.filter = "blur(0px)";
     const seen = [];
     const hear = (e) => seen.push(e.detail.era);
@@ -57,11 +62,9 @@ describe("haxcms cheat codes", () => {
     globalThis.removeEventListener("hax-future-traveler-era-changed", hear);
     // today, then the cave walls, then Egypt
     expect(seen).to.deep.equal(["cave", "egypt"]);
-    expect(globalThis.localStorage.getItem("hax-future-traveler-era")).to.equal(
-      "egypt",
-    );
+    expect(readPreference("hax.travelerEra")).to.equal("egypt");
     expect(globalThis.document.body.style.filter).to.equal("blur(0px)");
-    globalThis.localStorage.removeItem("hax-future-traveler-era");
+    clearPreference("hax.travelerEra");
   });
 
   it("FUTURETRAVELER replaces WORLDCHANGER, which still finds it", () => {

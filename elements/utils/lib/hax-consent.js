@@ -2,7 +2,11 @@
  * Copyright 2026 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
  */
-import { localStorageGet, localStorageSet } from "./storage.js";
+import {
+  readPreference,
+  writePreference,
+  PREFERENCE_EVENT,
+} from "./user-preferences.js";
 /**
  * One consent store for every third-party service a HAX page can reach
  * (YouTube, Vimeo, maps, GitHub, webstatus.dev, A-Frame, the browser speech
@@ -12,18 +16,49 @@ import { localStorageGet, localStorageSet } from "./storage.js";
  * `HaxConsent.get(service) === "allow"` first and makes no request to that
  * service, preconnects and thumbnails included, until it is true.
  *
- * Choices are kept in localStorage when it works and in memory when it does
- * not. Every change fires `hax-consent-changed` on globalThis with
- * `{ service, value }` so open players and settings panels follow along.
+ * Choices are kept in the consent setting (./user-preferences.js, with the
+ * browser's other settings, so Settings on this browser lists and clears
+ * them) when storage works, and in memory when it does not. Every change,
+ * also one made in another tab or by clearing the setting, fires
+ * `hax-consent-changed` on globalThis with `{ service, value }` so open
+ * players and settings panels follow along.
  */
-const STORE_KEY = "hax-consent";
+const STORE_KEY = "hax.consent";
 
 class HaxConsentStore {
   constructor() {
-    const saved = localStorageGet(STORE_KEY, {});
+    const saved = readPreference(STORE_KEY, {});
     this._choices = saved && typeof saved === "object" ? saved : {};
     // where a site lists these choices; elements link to it when it is set
     this.choicesUrl = null;
+    // changed somewhere else: another tab, or the setting cleared
+    if (globalThis.addEventListener) {
+      globalThis.addEventListener(PREFERENCE_EVENT, (e) => {
+        const d = e && e.detail;
+        if (d && d.key === STORE_KEY && d.source !== "write") {
+          this._follow(d.value);
+        }
+      });
+    }
+  }
+  _follow(value) {
+    const next = value && typeof value === "object" ? { ...value } : {};
+    const before = this._choices;
+    this._choices = next;
+    new Set([...Object.keys(before), ...Object.keys(next)]).forEach(
+      (service) => {
+        if (before[service] !== next[service]) {
+          this._announce(service);
+        }
+      },
+    );
+  }
+  _announce(service) {
+    globalThis.dispatchEvent(
+      new CustomEvent("hax-consent-changed", {
+        detail: { service: service, value: this.get(service) },
+      }),
+    );
   }
   /**
    * @param {string} service
@@ -42,12 +77,11 @@ class HaxConsentStore {
     } else {
       delete this._choices[service];
     }
-    localStorageSet(STORE_KEY, this._choices);
-    globalThis.dispatchEvent(
-      new CustomEvent("hax-consent-changed", {
-        detail: { service: service, value: this.get(service) },
-      }),
+    writePreference(
+      STORE_KEY,
+      Object.keys(this._choices).length ? { ...this._choices } : undefined,
     );
+    this._announce(service);
   }
   allowed(service) {
     return this.get(service) === "allow";

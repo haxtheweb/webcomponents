@@ -19,6 +19,10 @@
 
 import { HAXStore } from "@haxtheweb/hax-body/lib/hax-store.js";
 import { HAX_TRAVELER_ERAS } from "@haxtheweb/hax-network-bar/lib/hax-future-traveler.js";
+import {
+  readPreference,
+  writePreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 
 // English defaults; translations come from the editor's this.t (haxcms
 // namespace) when present, as the other cheat codes do
@@ -51,7 +55,8 @@ const ERA_CHEAT_T = {
 const _t = (context, key) =>
   context && context.t && context.t[key] ? context.t[key] : ERA_CHEAT_T[key];
 
-const ERA_KEY = "hax-future-traveler-era";
+// the setting that keeps his era (@haxtheweb/utils/lib/user-preferences.js)
+const ERA_KEY = "hax.travelerEra";
 const ERA_EVENT = "hax-future-traveler-era-changed";
 const Z = "var(--ddd-z-modal, 10000)";
 
@@ -95,15 +100,8 @@ const TRAVELING_CLASSICS = {
 /** send the Future Traveler to an era: his mark, the goggles and the
  * system's sounds all follow the event */
 export function travelTo(era) {
-  try {
-    if (era === "now") {
-      globalThis.localStorage.removeItem(ERA_KEY);
-    } else {
-      globalThis.localStorage.setItem(ERA_KEY, era);
-    }
-  } catch {
-    // storage can be off; the event still moves everything on the page
-  }
+  // storage can be off; the event still moves everything on the page
+  writePreference(ERA_KEY, era === "now" ? undefined : era);
   globalThis.dispatchEvent(
     new CustomEvent(ERA_EVENT, { detail: { era: era, source: "cheat" } }),
   );
@@ -111,11 +109,7 @@ export function travelTo(era) {
 
 /** the era the Future Traveler is in now ("now" when none is saved) */
 export function currentEra() {
-  try {
-    return globalThis.localStorage.getItem(ERA_KEY) || "now";
-  } catch {
-    return "now";
-  }
+  return readPreference(ERA_KEY, "now") || "now";
 }
 
 /** send the Future Traveler one era on, from today through every era in

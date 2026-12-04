@@ -35,8 +35,10 @@ import {
   localStorageGet,
   localStorageDelete,
 } from "@haxtheweb/utils/lib/storage.js";
+import { LT_MEMORY_KEY } from "@haxtheweb/utils/lib/user-preferences.js";
 
-export const LT_MEMORY_KEY = "user-scaffold-ltMemory";
+// the key is defined once, with the settings that live in the profile
+export { LT_MEMORY_KEY };
 
 /**
  * Long-term memory in localStorage (the original behaviour)

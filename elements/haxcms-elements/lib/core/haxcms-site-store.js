@@ -12,6 +12,10 @@ import {
 } from "mobx";
 import { varExists, varGet } from "@haxtheweb/utils/lib/object-path.js";
 import { localStorageGet } from "@haxtheweb/utils/lib/storage.js";
+import {
+  readPreference,
+  onPreferenceChanged,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 import { JsonOutlineSchema } from "@haxtheweb/json-outline-schema/json-outline-schema.js";
 import { DeviceDetails } from "@haxtheweb/replace-tag/lib/PerformanceDetect.js";
 import { SimpleIconsetStore } from "@haxtheweb/simple-icon/lib/simple-iconset.js";
@@ -24,13 +28,8 @@ const eraSounds = () =>
   eraSoundsLoading ||
   (eraSoundsLoading = import("./ui/haxcms-goggles-eras.js"));
 // the era the Future Traveler was left in (hax-future-traveler-mark)
-const storedTravelerEra = () => {
-  try {
-    return globalThis.localStorage.getItem("hax-future-traveler-era") || "now";
-  } catch {
-    return "now";
-  }
-};
+const storedTravelerEra = () =>
+  readPreference("hax.travelerEra", "now") || "now";
 const MADE_SOUNDS = [
   "open",
   "close",
@@ -77,6 +76,19 @@ export function normalizeOutlineId(value) {
  * @param {Array} items manifest items (mutated as described above)
  * @returns {Array<string|symbol>} ids in order
  */
+/**
+ * Mark the page light or dark from the site's own choice: always one of
+ * body.dark-mode / body.light-mode, so a light site stays light when the
+ * system is dark (DDDGlobalStyles sets color-scheme from them)
+ * @param {boolean} dark
+ */
+export function applySiteColorScheme(dark) {
+  const body = globalThis.document && globalThis.document.body;
+  if (body) {
+    body.classList.toggle("dark-mode", !!dark);
+    body.classList.toggle("light-mode", !dark);
+  }
+}
 export const OUTLINE_NO_ID = Symbol("outline item with an empty id");
 export function outlineOrderIds(items) {
   const tree = JsonOutlineSchema.prototype.unflattenItems.call(
@@ -96,19 +108,15 @@ export function outlineOrderIds(items) {
   walk(tree);
   return ids;
 }
+// whether this browser remembers a sound setting
 function hasStoredSoundPreference() {
-  try {
-    return globalThis.localStorage.getItem("app-hax-soundStatus") !== null;
-  } catch {
-    return false;
-  }
+  return typeof readPreference("hax.sound", null) === "boolean";
 }
 
+// the sound setting this browser remembers, or on unless on a phone
 function getDefaultSoundStatus() {
-  if (hasStoredSoundPreference()) {
-    return localStorageGet("app-hax-soundStatus", true);
-  }
-  return !DeviceDetails.mobileDevice();
+  const saved = readPreference("hax.sound", null);
+  return typeof saved === "boolean" ? saved : !DeviceDetails.mobileDevice();
 }
 
 export function iconFromPageType(type) {
@@ -257,12 +265,29 @@ class Store {
     this.jwt = null;
     this.connectionValidated = false;
     this.soundStatus = getDefaultSoundStatus();
-    this.darkMode = !localStorageGet("app-hax-darkMode")
-      ? !!(
-          globalThis.matchMedia &&
-          globalThis.matchMedia("(prefers-color-scheme: dark)").matches
-        )
-      : localStorageGet("app-hax-darkMode");
+    // the person's choice, light or dark; with none, the system's
+    const savedDark = readPreference("hax.darkMode", null);
+    this.darkMode =
+      typeof savedDark === "boolean"
+        ? savedDark
+        : !!(
+            globalThis.matchMedia &&
+            globalThis.matchMedia("(prefers-color-scheme: dark)").matches
+          );
+    // dark mode and sound are one setting for the dashboard and every
+    // site: follow a change made elsewhere (another tab, Settings on this
+    // browser). Clearing leaves this page as it is until the next visit.
+    onPreferenceChanged("hax.darkMode", (v) => {
+      if (typeof v === "boolean" && v !== this.darkMode) {
+        this.darkMode = v;
+      }
+    });
+    onPreferenceChanged("hax.sound", (v) => {
+      if (typeof v === "boolean" && v !== this.soundStatus) {
+        this.soundStatus = v;
+      }
+    });
+
     this.responsiveSize = "";
     // preview: an author who is logged in sees the site as a visitor would.
     // Login state does not change; only what is drawn does. A page loaded in

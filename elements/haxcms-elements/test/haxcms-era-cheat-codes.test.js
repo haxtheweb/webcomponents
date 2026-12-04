@@ -1,4 +1,9 @@
 import { expect, waitUntil } from "@open-wc/testing";
+import {
+  readPreference,
+  writePreference,
+  clearPreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 import { emulateMedia } from "@web/test-runner-commands";
 import { HAX_TRAVELER_ERAS } from "@haxtheweb/hax-network-bar/lib/hax-future-traveler.js";
 import {
@@ -13,11 +18,9 @@ import {
   travelTo,
 } from "../lib/core/haxcms-era-cheat-codes.js";
 
-const ERA_KEY = "hax-future-traveler-era";
-
 describe("the era contract: every era's record and cheat code", () => {
   afterEach(() => {
-    globalThis.localStorage.removeItem(ERA_KEY);
+    clearPreference("hax.travelerEra");
   });
 
   it("has a full record for every era the Future Traveler visits", () => {
@@ -70,10 +73,10 @@ describe("the era contract: every era's record and cheat code", () => {
     };
     globalThis.addEventListener("hax-future-traveler-era-changed", listen);
     travelTo("egypt");
-    expect(globalThis.localStorage.getItem(ERA_KEY)).to.equal("egypt");
+    expect(readPreference("hax.travelerEra")).to.equal("egypt");
     expect(heard).to.equal("egypt");
     travelTo("now");
-    expect(globalThis.localStorage.getItem(ERA_KEY)).to.equal(null);
+    expect(readPreference("hax.travelerEra")).to.equal(null);
     expect(heard).to.equal("now");
     globalThis.removeEventListener("hax-future-traveler-era-changed", listen);
   });
@@ -101,7 +104,7 @@ describe("the era contract: every era's record and cheat code", () => {
     addEraCheatCodeMethods(editor, merlin);
     for (const [code, era] of HAX_ERA_CHEAT_CODES) {
       editor._executeEraCheat(code);
-      expect(globalThis.localStorage.getItem(ERA_KEY), code).to.equal(
+      expect(readPreference("hax.travelerEra"), code).to.equal(
         era === "now" ? null : era,
       );
     }
@@ -110,7 +113,7 @@ describe("the era contract: every era's record and cheat code", () => {
     ).to.equal(0);
     // the classics travel to their era, then do what they always did
     editor._executeCheatGeocities();
-    expect(globalThis.localStorage.getItem(ERA_KEY)).to.equal("web");
+    expect(readPreference("hax.travelerEra")).to.equal("web");
     expect(editor.ranGeocities).to.equal(true);
     await emulateMedia({ reducedMotion: "no-preference" });
   });

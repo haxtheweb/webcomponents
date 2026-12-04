@@ -29,12 +29,6 @@
             },
             {
               "kind": "field",
-              "name": "supportedPalettes",
-              "static": true,
-              "readonly": true
-            },
-            {
-              "kind": "field",
               "name": "tag",
               "static": true,
               "description": "Store the tag name to make it easier to obtain directly.",
@@ -46,19 +40,11 @@
             },
             {
               "kind": "field",
-              "name": "siteMenuShowProgress",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false"
-            },
-            {
-              "kind": "field",
               "name": "t",
               "type": {
                 "text": "object"
               },
-              "default": "{ ...this.t, skipToContent: \"Skip to content\", siteMenu: \"Site menu\", pageNavigation: \"Page navigation\", }"
+              "default": "{ ...this.t, skipToContent: \"Skip to content\", siteMenu: \"Site menu\", pageNavigation: \"Page navigation\", backToTop: \"Back to top\", }"
             },
             {
               "kind": "field",
@@ -130,6 +116,10 @@
               "package": "@haxtheweb/haxcms-elements/lib/core/utils/QRCodeMixin.js"
             },
             {
+              "name": "HAXCMSReadingSettingsMixin",
+              "package": "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSReadingSettingsMixin.js"
+            },
+            {
               "name": "HAXCMSThemeParts",
               "package": "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSThemeParts.js"
             },
@@ -140,6 +130,10 @@
             {
               "name": "HAXCMSRememberRoute",
               "package": "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSRememberRoute.js"
+            },
+            {
+              "name": "HAXCMSLearnerProgressMixin",
+              "package": "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSLearnerProgressMixin.js"
             },
             {
               "name": "DDDSuper",

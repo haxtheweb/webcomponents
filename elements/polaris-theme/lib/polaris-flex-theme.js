@@ -4,6 +4,7 @@
  */
 import { html, css } from "lit";
 import { autorun, toJS } from "mobx";
+import { readPreference } from "@haxtheweb/utils/lib/user-preferences.js";
 import { HAXCMSLitElementTheme } from "@haxtheweb/haxcms-elements/lib/core/HAXCMSLitElementTheme.js";
 import { HAXCMSThemeParts } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSThemeParts.js";
 import { HAXCMSMobileMenuMixin } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSMobileMenu.js";
@@ -1043,7 +1044,7 @@ class PolarisFlexTheme extends HAXCMSOperationButtons(
       siteNavigation: "Site navigation",
     };
     // helps with user preference on side of screen for the tray
-    this.haxTrayAlignment = localStorageGet("hax-tray-elementAlign");
+    this.haxTrayAlignment = readPreference("hax-tray.align", "");
     this.windowControllersLoaded = new AbortController();
     globalThis.addEventListener &&
       globalThis.addEventListener(
@@ -1203,14 +1204,3 @@ class PolarisFlexTheme extends HAXCMSOperationButtons(
 }
 globalThis.customElements.define(PolarisFlexTheme.tag, PolarisFlexTheme);
 export { PolarisFlexTheme };
-
-function localStorageGet(name, defaultValue = "") {
-  try {
-    if (localStorage.getItem(name) === null) {
-      return defaultValue;
-    }
-    return JSON.parse(localStorage.getItem(name));
-  } catch {
-    return false;
-  }
-}

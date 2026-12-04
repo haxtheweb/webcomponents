@@ -4,6 +4,7 @@
  */
 import { html, css } from "lit";
 import { HAXCMSLitElementTheme } from "@haxtheweb/haxcms-elements/lib/core/HAXCMSLitElementTheme.js";
+import { HAXCMSReadingSettingsMixin } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSReadingSettingsMixin.js";
 import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
 import { HAXCMSThemeParts } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSThemeParts.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
@@ -36,7 +37,9 @@ import "@haxtheweb/simple-icon/lib/simple-icon-button-lite.js";
  * @demo demo/index.html
  * @element primer-theme
  */
-class PrimerTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
+class PrimerTheme extends HAXCMSReadingSettingsMixin(
+  HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)),
+) {
   static get tag() {
     return "primer-theme";
   }
@@ -189,6 +192,11 @@ class PrimerTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
         }
         /* Primer IconButton (invisible variant): 32px, 6px corners, no
            border or fill until hovered */
+        /* Text settings (HAXCMSReadingSettingsMixin): an icon and a word,
+           in the header text colour */
+        :host .reading-settings-btn {
+          color: var(--fgColor-default);
+        }
         .header-action {
           width: 32px;
           height: 32px;
@@ -423,14 +431,7 @@ class PrimerTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
           >
             <site-search></site-search>
           </site-modal>
-          <simple-icon-button-lite
-            class="header-action"
-            icon="${this._dark ? "image:brightness-7" : "image:brightness-3"}"
-            title="${this.t.toggleDarkMode}"
-            aria-pressed="${this._dark ? "true" : "false"}"
-            @click="${this.toggleDarkMode}"
-            part="dark-mode-btn"
-          ></simple-icon-button-lite>
+          ${this.ReadingSettingsButton("left", "below")}
         </div>
       </header>
       <div class="shell">
@@ -440,7 +441,7 @@ class PrimerTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
           </nav>
         </div>
         <div class="main-col">
-          <main>
+          <main class="haxcms-reading-page">
             <div class="page-header" part="page-header">
               <site-breadcrumb part="page-breadcrumb"></site-breadcrumb>
               <site-active-title part="page-title"></site-active-title>
@@ -458,7 +459,7 @@ class PrimerTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
               }
             </div>
             <div class="content">
-              <article id="contentcontainer">
+              <article id="contentcontainer" class="ddd-reading">
                 <section id="slot"><slot></slot></section>
               </article>
             </div>

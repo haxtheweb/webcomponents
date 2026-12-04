@@ -34,10 +34,11 @@ class BootstrapSearch extends I18NMixin(LitElement) {
 
   static get properties() {
     return {
-      colorTheme: {
-        type: String,
+      // the site is in dark mode (bootstrap-theme sets it)
+      darkMode: {
+        type: Boolean,
         reflect: true,
-        attribute: "color-theme",
+        attribute: "dark-mode",
       },
       searchText: {
         type: String,
