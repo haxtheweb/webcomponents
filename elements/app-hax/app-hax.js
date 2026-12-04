@@ -43,6 +43,7 @@ import "./lib/v2/app-hax-search-results.js";
 import "@haxtheweb/haxcms-elements/lib/core/ui/app-hax-user-menu.js";
 import "@haxtheweb/haxcms-elements/lib/core/ui/hax-future-traveler-mark.js";
 import { HAX_TRAVELER_ERA_EVENT } from "@haxtheweb/hax-network-bar/lib/hax-traveler-era.js";
+import "@haxtheweb/hax-network-bar/lib/hax-workbench-mark.js";
 import { trimSlashes } from "@haxtheweb/utils/lib/safe-html.js";
 import { settleOnce } from "@haxtheweb/utils/lib/events.js";
 import { siteAdminDockedModalStyles } from "@haxtheweb/haxcms-elements/lib/core/admin/site-admin-sections.js";
@@ -2946,6 +2947,9 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
               @pointerenter="${this._menuPointerEnter}"
               @pointerleave="${this._menuPointerLeave}"
             >
+              <!-- where you are: the workbench in the era the Future Traveler
+                   is in (links to the workbench use hax:workbench instead) -->
+              <hax-workbench-mark slot="context-icon"></hax-workbench-mark>
               <app-hax-user-menu-toggle
                 slot="menuButton"
                 id="tbchar"

@@ -4467,7 +4467,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
               @click="${this._sitesDashboardLinkClick}"
             >
               <app-hax-user-menu-button
-                icon="hax:future-traveler-plain"
+                icon="hax:workbench"
                 label="${this.backText || this.t.siteDashboard}"
                 part="mysitesbtn"
               ></app-hax-user-menu-button>
@@ -5564,6 +5564,21 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       context: ["logged-in", "CMS"],
       eventName: "super-daemon-element-method",
       path: "CMS/user/logout",
+    });
+    // back to My Workbench: the generic workbench icon, never the era one,
+    // and through the same link as the user menu so leave checks still run
+    SuperDaemonInstance.defineOption({
+      i18n: { context: this, title: "siteDashboard" },
+      title: this.t.siteDashboard,
+      icon: "hax:workbench",
+      tags: ["CMS", "user", "workbench", "my sites", "sites", "home"],
+      value: {
+        target: this,
+        method: "_goToWorkbench",
+      },
+      context: ["logged-in", "CMS"],
+      eventName: "super-daemon-element-method",
+      path: "CMS/user/workbench",
     });
 
     SuperDaemonInstance.defineOption({
@@ -11261,6 +11276,18 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
    * Leaving the site from the bar while the docked admin dialog holds
    * unsaved changes asks first, as leaving a section does.
    */
+  /**
+   * Merlin's "My Workbench": follow the user menu's link, so a page with
+   * unsaved admin changes still asks before leaving
+   */
+  _goToWorkbench() {
+    const link =
+      this.shadowRoot && this.shadowRoot.querySelector("a.mysiteslink");
+    if (link) {
+      link.click();
+    }
+  }
+
   _sitesDashboardLinkClick(e) {
     if (this.__sitesLinkAllowed) {
       this.__sitesLinkAllowed = false;
