@@ -61,7 +61,7 @@ describe("haxcms-site-builder Google Analytics consent", () => {
   });
 });
 
-describe("haxcms-site-editor-ui My Privacy menu item", () => {
+describe("haxcms-site-editor-ui My Settings menu item", () => {
   let element;
   beforeEach(async () => {
     element = await fixture(
@@ -75,20 +75,18 @@ describe("haxcms-site-editor-ui My Privacy menu item", () => {
     const items = [...menu.querySelectorAll('[slot="main-menu"]')].map(
       (n) => n.getAttribute("part") || n.tagName.toLowerCase(),
     );
-    expect(items.indexOf("privacychoicesbtn")).to.equal(
+    expect(items.indexOf("mysettingsbtn")).to.equal(
       items.indexOf("mylearningbtn") + 1,
     );
     expect(items.indexOf("customizecharacterbtn")).to.equal(
-      items.indexOf("privacychoicesbtn") + 1,
+      items.indexOf("mysettingsbtn") + 1,
     );
     expect(
-      element.shadowRoot
-        .querySelector("#privacychoicesbtn")
-        .getAttribute("label"),
-    ).to.equal("My Privacy");
+      element.shadowRoot.querySelector("#mysettingsbtn").getAttribute("label"),
+    ).to.equal("My Settings");
   });
 
-  it("opens privacy-choices in a dialog", async () => {
+  it("opens My Settings in a dialog, on Privacy", async () => {
     let detail = null;
     const grab = (e) => {
       detail = e.detail;
@@ -96,7 +94,7 @@ describe("haxcms-site-editor-ui My Privacy menu item", () => {
     };
     globalThis.addEventListener("simple-modal-show", grab, { capture: true });
     try {
-      element.shadowRoot.querySelector("#privacychoicesbtn").click();
+      element.shadowRoot.querySelector("#mysettingsbtn").click();
       for (let i = 0; i < 50 && !detail; i++) {
         await aTimeout(20);
       }
@@ -106,10 +104,10 @@ describe("haxcms-site-editor-ui My Privacy menu item", () => {
       });
     }
     expect(detail).to.not.equal(null);
-    expect(detail.title).to.equal("My Privacy");
+    expect(detail.title).to.equal("My Settings");
     expect(detail.modal).to.equal(true);
-    expect(detail.elements.content.tagName.toLowerCase()).to.equal(
-      "privacy-choices",
-    );
+    const content = detail.elements.content;
+    expect(content.tagName.toLowerCase()).to.equal("haxcms-my-settings");
+    expect(content.view).to.equal("privacy");
   });
 });

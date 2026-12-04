@@ -8,7 +8,6 @@ import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { HaxUiAdminTokens } from "@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js";
 import { HaxUiAdminControls } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
 import { HaxUiAdminIcons } from "@haxtheweb/d-d-d/lib/HaxUiAdminIcons.js";
-import { HaxUiDialogTitlebar } from "@haxtheweb/d-d-d/lib/HaxUiDialogFrame.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
 import {
@@ -34,13 +33,14 @@ const GROUPS = [
 
 /**
  * `haxcms-browser-settings`
- * Settings on this browser: every setting this browser remembers for HAX
+ * Saved on this browser (in My Settings): every setting this browser remembers for HAX
  * (dark mode, sounds, reading font and colours, the traveler's era, tray
  * side, rail and panel states, the goggles, list density, avatars, things
  * already seen, privacy choices), each with Clear, and Clear all. They live
  * in one place (@haxtheweb/utils/lib/user-preferences.js), so this list is
- * all of them. Opens from Merlin on the dashboard and in the editor
- * (openBrowserSettings) and from My learning.
+ * all of them. It is the Saved on this browser view of My Settings
+ * (haxcms-my-settings.js), which leaves out the privacy group: that view
+ * has its own.
  *
  * @element haxcms-browser-settings
  */
@@ -51,11 +51,11 @@ export class HaxcmsBrowserSettings extends I18NMixin(DDDSuper(LitElement)) {
   constructor() {
     super();
     this.inDialog = false;
+    this.omitGroups = [];
     this._items = [];
     this._status = "";
     this._confirming = false;
     this.t = {
-      settingsOnThisBrowser: "Settings on this browser",
       intro:
         "HAX remembers these choices in this browser only. Clearing one puts it back to how it starts.",
       nothingRemembered: "This browser does not remember any HAX settings.",
@@ -64,7 +64,7 @@ export class HaxcmsBrowserSettings extends I18NMixin(DDDSuper(LitElement)) {
       clearAll: "Clear all",
       clearAllConfirm: "Clear every setting on this browser?",
       clearAllDetail:
-        "Dark mode, sounds, reading, layouts and the rest go back to how they start. Learning progress is kept.",
+        "Dark mode, sounds, reading, layouts and the rest go back to how they start, and privacy choices are asked again. Learning progress is kept.",
       cancel: "Cancel",
       cleared: "{setting} cleared.",
       clearedAll: "Every setting on this browser was cleared.",
@@ -156,6 +156,8 @@ export class HaxcmsBrowserSettings extends I18NMixin(DDDSuper(LitElement)) {
       ...super.properties,
       /** drawn as a dialog's body: the list scrolls, the action bar stays */
       inDialog: { type: Boolean, reflect: true, attribute: "in-dialog" },
+      /** groups another view already shows (My Settings: "privacy") */
+      omitGroups: { type: Array, attribute: "omit-groups" },
       _items: { type: Array, state: true },
       _status: { type: String, state: true },
       _confirming: { type: Boolean, state: true },
@@ -394,12 +396,15 @@ export class HaxcmsBrowserSettings extends I18NMixin(DDDSuper(LitElement)) {
     ];
   }
   render() {
-    const groups = GROUPS.map((g) => [
-      g,
-      this._items.filter(
-        (i) => (GROUPS.includes(i.group) ? i.group : "other") === g,
-      ),
-    ]).filter(([, items]) => items.length);
+    const omit = Array.isArray(this.omitGroups) ? this.omitGroups : [];
+    const groups = GROUPS.filter((g) => !omit.includes(g))
+      .map((g) => [
+        g,
+        this._items.filter(
+          (i) => (GROUPS.includes(i.group) ? i.group : "other") === g,
+        ),
+      ])
+      .filter(([, items]) => items.length);
     return html`<div class="wrap" @keydown="${this._onKeydown}">
       <div class="body">
         <p class="intro">${this.t.intro}</p>
@@ -503,47 +508,4 @@ if (!globalThis.customElements.get(HaxcmsBrowserSettings.tag)) {
     HaxcmsBrowserSettings.tag,
     HaxcmsBrowserSettings,
   );
-}
-
-/**
- * Open Settings on this browser in a dialog (Merlin on the dashboard and
- * in the editor)
- * @param {EventTarget} origin what opened it; focus returns there
- * @param {object} options { title }
- * @returns {Promise<HaxcmsBrowserSettings>}
- */
-export async function openBrowserSettings(origin, options = {}) {
-  await import("@haxtheweb/simple-modal/simple-modal.js");
-  const el = globalThis.document.createElement(HaxcmsBrowserSettings.tag);
-  el.inDialog = true;
-  const gap = "clamp(0px, 2vw - 8px, 32px)";
-  (origin || globalThis).dispatchEvent(
-    new CustomEvent("simple-modal-show", {
-      bubbles: true,
-      composed: true,
-      cancelable: false,
-      detail: {
-        title: options.title || el.t.settingsOnThisBrowser,
-        titleIcon: HaxUiAdminIcons.advanced,
-        elements: { content: el },
-        invokedBy: origin,
-        clone: false,
-        modal: true,
-        showClose: true,
-        styles: {
-          ...HaxUiDialogTitlebar,
-          "--simple-modal-width": `min(640px, calc(100vw - 2 * ${gap}))`,
-          "--simple-modal-max-width": "640px",
-          "--simple-modal-height": `min(720px, calc(100dvh - 2 * ${gap}))`,
-          "--simple-modal-max-height": "720px",
-          "--simple-modal-container-padding": "0",
-          "--simple-modal-content-padding": "0",
-          "--simple-modal-content-container-background":
-            "var(--hax-ui-surface, light-dark(var(--ddd-theme-default-white), var(--ddd-theme-default-coalyGray)))",
-          "--simple-modal-z-index": "100000000",
-        },
-      },
-    }),
-  );
-  return el;
 }

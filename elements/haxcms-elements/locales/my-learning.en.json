@@ -125,7 +125,7 @@
   "clearThisSiteDetail": "Only {site}",
   "clearDevice": "Clear everything on this device",
   "clearDeviceDetail": "Every site, plus every setting on this browser, such as colour scheme and audio description",
-  "settingsOnThisBrowser": "Settings on this browser",
+  "changeInMySettings": "Change or clear these in My Settings.",
   "cancel": "Cancel",
   "clearedSite": "Your learning data for {site} was cleared.",
   "clearedDevice": "All learning data on this device was cleared.",

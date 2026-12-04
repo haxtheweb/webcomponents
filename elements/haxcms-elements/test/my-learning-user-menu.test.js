@@ -18,8 +18,8 @@ describe("haxcms-site-editor-ui My learning menu item", () => {
     );
     const at = items.indexOf("mylearningbtn");
     expect(at).to.be.greaterThan(-1);
-    // My Learning, My Privacy, My Character, My Workbench
-    expect(items.indexOf("privacychoicesbtn")).to.equal(at + 1);
+    // My Learning, My Settings, My Character, My Workbench
+    expect(items.indexOf("mysettingsbtn")).to.equal(at + 1);
     expect(items.indexOf("customizecharacterbtn")).to.equal(at + 2);
     expect(items.indexOf("mysiteslink")).to.equal(at + 3);
     const btn = element.shadowRoot.querySelector("#mylearningbtn");

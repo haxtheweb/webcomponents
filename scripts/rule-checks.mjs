@@ -81,7 +81,7 @@
  *     One place for browser settings (haxtheweb/issues#3454): counts, per
  *     element file, writes to localStorage (localStorage.setItem,
  *     localStorageSet). A setting goes through
- *     @haxtheweb/utils/lib/user-preferences.js so Settings on this browser
+ *     @haxtheweb/utils/lib/user-preferences.js so My Settings
  *     lists and clears it. The writes that stay (sign-in token, learner
  *     progress, checklist ticks, wizard state, editor data) are in
  *     scripts/preference-keys.baseline.json.
@@ -681,7 +681,7 @@ const COUNTED = {
     count: countStorageWrites,
     skip: /\.(min|umd)\.js$|\/lib\/[^/]*vendor|\/test\/|\/demo\/|latex2html5\.js$|elements\/utils\/lib\/(storage|user-preferences)\.js$/,
     noun: "localStorage write(s) under the element's own key",
-    fix: "keep a setting in @haxtheweb/utils/lib/user-preferences.js (writePreference, and name it in HAX_PREFERENCES with any old key it replaces) so Settings on this browser lists and clears it (haxtheweb/issues#3454)",
+    fix: "keep a setting in @haxtheweb/utils/lib/user-preferences.js (writePreference, and name it in HAX_PREFERENCES with any old key it replaces) so My Settings lists and clears it (haxtheweb/issues#3454)",
   },
   "link-rewrites": {
     globs: ["elements/*/*.js", "elements/*/lib/**/*.js"],
