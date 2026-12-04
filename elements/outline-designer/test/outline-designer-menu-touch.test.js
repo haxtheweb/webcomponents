@@ -195,18 +195,17 @@ describe("outline-designer page actions menu", () => {
     expect(copies.filter((c) => c.parent === copyParent.id).length).to.equal(2);
   });
 
-  it("marks a page and its sub-pages for deletion and restores them", async () => {
+  it("marks a page (not its sub-pages) for deletion and restores it", async () => {
     await choose("p1", "delete");
-    expect(["p1", "c1", "c2"].every((id) => item(element, id).delete)).to.equal(
-      true,
-    );
+    expect(item(element, "p1").delete).to.equal(true);
+    expect(["c1", "c2"].some((id) => item(element, id).delete)).to.equal(false);
     // the menu now offers Restore
     expect(menuItem("p1", "delete").getAttribute("label")).to.equal("Restore");
     expect(menuItem("p1", "delete").getAttribute("icon")).to.equal(
       "hax:admin-history",
     );
     const data = await element.getData();
-    expect(data.items.filter((i) => i.delete).length).to.equal(3);
+    expect(data.items.filter((i) => i.delete).length).to.equal(1);
     await choose("p1", "delete");
     expect(element.items.some((i) => i.delete)).to.equal(false);
   });

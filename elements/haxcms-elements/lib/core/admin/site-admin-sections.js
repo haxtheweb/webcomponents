@@ -204,6 +204,19 @@ export const SITE_ADMIN_SECTIONS = [
         footer: "form",
         fill: true,
       },
+      {
+        key: "trash",
+        labelKey: "trash",
+        descriptionKey: "trashDescription",
+        icon: HaxUiAdminIcons.delete,
+        route: "structure-trash",
+        // deleted pages, kept outside the site for 30 days to restore
+        // (haxtheweb/issues#3466)
+        tag: "haxcms-trash-dialog",
+        load: () => import("../haxcms-trash-dialog.js"),
+        footer: "none",
+        fill: true,
+      },
     ],
   },
   {

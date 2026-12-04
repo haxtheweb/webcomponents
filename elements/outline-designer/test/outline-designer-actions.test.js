@@ -408,13 +408,14 @@ describe("outline-designer item operations", () => {
     );
   });
 
-  it("marks items for deletion recursively and hides them on demand", async () => {
+  it("marks only the page for deletion, not its sub-pages, and hides it on demand", async () => {
     const p1Index = element.items.findIndex((i) => i.id === "p1");
     element.itemOp(p1Index, "delete");
     await settle(element);
     expect(element.items.find((i) => i.id === "p1").delete).to.equal(true);
-    expect(element.items.find((i) => i.id === "c1").delete).to.equal(true);
-    expect(element.items.find((i) => i.id === "c2").delete).to.equal(true);
+    // its sub-pages are kept: saving moves them up into its place
+    expect(element.items.find((i) => i.id === "c1").delete).to.equal(undefined);
+    expect(element.items.find((i) => i.id === "c2").delete).to.equal(undefined);
     expect(element.hasDeletedItems()).to.equal(true);
     // the control bar surfaces the hide/show deleted toggle
     const deleteToggle = [
@@ -426,12 +427,12 @@ describe("outline-designer item operations", () => {
     expect(element.hideDelete).to.equal(true);
     // hidden deleted pages are not drawn at all
     expect(pageLi(element, "p1") === null).to.equal(true);
-    expect(pageLi(element, "c1") === null).to.equal(true);
+    expect(pageLi(element, "c1") === null).to.equal(false);
     expect(pageLi(element, "p2") === null).to.equal(false);
-    // delete again undeletes everything
+    // delete again restores it
     element.itemOp(p1Index, "delete");
     await settle(element);
-    expect(element.items.find((i) => i.id === "c1").delete).to.equal(false);
+    expect(element.items.find((i) => i.id === "p1").delete).to.equal(false);
   });
 
   it("locks block deletion attempts on locked items", async () => {
@@ -597,7 +598,8 @@ describe("outline-designer item operations", () => {
       element.shadowRoot.querySelector("simple-popover").hasAttribute("hidden"),
     ).to.equal(true);
     expect(element.items.find((i) => i.id === "p1").delete).to.equal(true);
-    expect(element.items.find((i) => i.id === "c2").delete).to.equal(true);
+    // a sub-page that was not selected is kept
+    expect(element.items.find((i) => i.id === "c2").delete).to.equal(undefined);
     // selection is consumed by the bulk delete
     expect(element.selectedPages).to.deep.equal([]);
     // locked pages are skipped by bulk delete
@@ -702,11 +704,11 @@ describe("outline-designer item operations", () => {
 
   it("deletes and duplicates from the tree keyboard shortcuts", async () => {
     const p1 = pageLi(element, "p1");
-    // Delete on the focused row marks it (and its sub-pages) for deletion
+    // Delete on the focused row marks it (not its sub-pages) for deletion
     keydown(p1, "Delete");
     await settle(element);
     expect(element.items.find((i) => i.id === "p1").delete).to.equal(true);
-    expect(element.items.find((i) => i.id === "c1").delete).to.equal(true);
+    expect(element.items.find((i) => i.id === "c1").delete).to.equal(undefined);
     // and again restores it
     keydown(pageLi(element, "p1"), "Delete");
     await settle(element);

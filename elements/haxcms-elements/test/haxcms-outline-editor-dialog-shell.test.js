@@ -411,9 +411,9 @@ describe("haxcms-outline-editor-dialog as a site admin section", () => {
     const a = await one.outline.getData();
     const b = await two.outline.getData();
     expect(JSON.stringify(a.items)).to.equal(JSON.stringify(b.items));
+    // only the selected pages: b1 is kept and moves up on save
     expect(a.items.filter((i) => i.delete).map((i) => i.id)).to.deep.equal([
       "b",
-      "b1",
       "c",
     ]);
   });
