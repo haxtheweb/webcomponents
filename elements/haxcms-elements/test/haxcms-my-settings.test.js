@@ -6,8 +6,10 @@ import {
 } from "../lib/core/ui/haxcms-my-settings.js";
 import {
   writePreference,
+  readPreference,
   clearAllPreferences,
 } from "@haxtheweb/utils/lib/user-preferences.js";
+import { answerAdminDialogs } from "./fixtures/admin-dialog-answers.js";
 import { loadAvatarCode } from "@haxtheweb/rpg-character/lib/rpg-character-avatar.js";
 import { encodeCharacter } from "@haxtheweb/rpg-character/lib/rpg-character-code.js";
 
@@ -52,18 +54,35 @@ describe("haxcms-my-settings", () => {
     expect(shown(el).id).to.equal("panel-character");
   });
 
-  it("Save keeps the character, Cancel undoes what was not saved", async () => {
+  // what a change sends out: the toast text, and whether the dialog closed
+  function listen(el) {
+    const heard = { toasts: [], hides: 0 };
+    const onToast = (e) => heard.toasts.push(e.detail.text);
+    const onHide = (e) => {
+      heard.hides++;
+      e.stopPropagation();
+    };
+    globalThis.addEventListener("haxcms-toast-show", onToast);
+    el.addEventListener("simple-modal-hide", onHide);
+    heard.stop = () => {
+      globalThis.removeEventListener("haxcms-toast-show", onToast);
+      el.removeEventListener("simple-modal-hide", onHide);
+    };
+    return heard;
+  }
+
+  it("Save keeps the character, closes and says so; Cancel just closes", async () => {
     const el = await fixture(
-      html`<haxcms-my-settings user-name="ada"></haxcms-my-settings>`,
+      html`<haxcms-my-settings user-name="ada" in-dialog></haxcms-my-settings>`,
     );
     await waitUntil(
       () => el.shadowRoot.querySelector("rpg-character-builder"),
       "character builder drawn",
     );
+    const heard = listen(el);
     const first = el.shadowRoot.querySelector("rpg-character-builder");
     expect(first.actions).to.equal(true);
     expect(first.seed).to.equal("ada");
-    const opened = first.code;
     first.dispatchEvent(
       new CustomEvent("rpg-character-builder-save", {
         bubbles: true,
@@ -71,30 +90,96 @@ describe("haxcms-my-settings", () => {
         detail: { code: SAVED },
       }),
     );
-    // a fresh builder on what was saved, so Save goes quiet again
+    await waitUntil(() => heard.hides === 1, "dialog closed after Save");
+    expect(loadAvatarCode("ada", {})).to.equal(SAVED);
+    expect(heard.toasts).to.deep.equal(["Character saved."]);
+    // shown again, it starts from what was saved
     await waitUntil(
       () => el.shadowRoot.querySelector("rpg-character-builder") !== first,
-      "builder renewed after Save",
+      "builder renewed",
     );
-    expect(loadAvatarCode("ada", {})).to.equal(SAVED);
     const second = el.shadowRoot.querySelector("rpg-character-builder");
     expect(second.code).to.equal(SAVED);
-    second.code = opened;
     second.dispatchEvent(
       new CustomEvent("rpg-character-builder-cancel", {
         bubbles: true,
         composed: true,
-        detail: { code: opened },
+        detail: { code: second.code },
       }),
     );
-    await waitUntil(
-      () => el.shadowRoot.querySelector("rpg-character-builder") !== second,
-      "builder renewed after Cancel",
-    );
-    expect(el.shadowRoot.querySelector("rpg-character-builder").code).to.equal(
-      SAVED,
-    );
+    await waitUntil(() => heard.hides === 2, "dialog closed after Cancel");
+    expect(heard.toasts.length).to.equal(1);
     expect(loadAvatarCode("ada", {})).to.equal(SAVED);
+    heard.stop();
+  });
+
+  it("withdrawing privacy choices asks first, then closes and says so", async () => {
+    writePreference("hax.consent", { youtube: "allow" });
+    const el = await fixture(
+      html`<haxcms-my-settings view="privacy" in-dialog></haxcms-my-settings>`,
+    );
+    await waitUntil(
+      () => el.shadowRoot.querySelector("privacy-choices"),
+      "privacy choices drawn",
+    );
+    const list = el.shadowRoot.querySelector("privacy-choices");
+    await list.updateComplete;
+    const heard = listen(el);
+    // Cancel in the confirm: nothing changes, the dialog stays
+    let asked = [];
+    let restore = answerAdminDialogs({
+      confirm: (m) => {
+        asked.push(m);
+        return false;
+      },
+    });
+    list.shadowRoot.querySelector("#withdraw").click();
+    await waitUntil(() => asked.length === 1, "asked first");
+    restore();
+    const confirm = () =>
+      globalThis.document.querySelector("haxcms-admin-confirm");
+    expect(heard.hides).to.equal(0);
+    expect(readPreference("hax.consent")).to.deep.equal({ youtube: "allow" });
+    // the confirm looked like a choice of consequence
+    restore = answerAdminDialogs({
+      confirm: () => {
+        const c = confirm();
+        asked.push(c && c.danger);
+        return true;
+      },
+    });
+    list.shadowRoot.querySelector("#withdraw").click();
+    await waitUntil(() => heard.hides === 1, "dialog closed");
+    restore();
+    expect(asked[1]).to.equal(true);
+    expect(readPreference("hax.consent")).to.equal(null);
+    expect(heard.toasts).to.deep.equal([
+      "Privacy choices withdrawn. Each service will ask again.",
+    ]);
+    heard.stop();
+  });
+
+  it("clearing saved settings asks first, then closes and says so", async () => {
+    writePreference("hax.travelerEra", "neon");
+    const el = await fixture(
+      html`<haxcms-my-settings view="saved" in-dialog></haxcms-my-settings>`,
+    );
+    await waitUntil(
+      () => el.shadowRoot.querySelector("haxcms-browser-settings"),
+      "saved settings drawn",
+    );
+    const list = el.shadowRoot.querySelector("haxcms-browser-settings");
+    await list.updateComplete;
+    const heard = listen(el);
+    const restore = answerAdminDialogs({ confirm: () => true });
+    list.shadowRoot.querySelector("#clear-all").click();
+    await waitUntil(() => heard.hides === 1, "dialog closed");
+    restore();
+    expect(readPreference("hax.travelerEra")).to.equal(null);
+    expect(heard.toasts).to.deep.equal([
+      "Saved settings cleared. HAX is back to how it starts on this browser.",
+    ]);
+    heard.stop();
   });
 
   it("with nobody signed in: Privacy first, Saved on this browser one press away", async () => {

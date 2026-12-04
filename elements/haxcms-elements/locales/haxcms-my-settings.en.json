@@ -5,5 +5,11 @@
   "privacy": "Privacy",
   "savedOnThisBrowser": "Saved on this browser",
   "save": "Save",
-  "cancel": "Cancel"
+  "cancel": "Cancel",
+  "characterSaved": "Character saved.",
+  "withdrawConfirm": "Withdraw all privacy choices?",
+  "withdrawDetail": "Every service goes back to asking first: videos, maps and other embeds ask again before they load.",
+  "withdrawAll": "Withdraw all choices",
+  "privacyWithdrawn": "Privacy choices withdrawn. Each service will ask again.",
+  "settingsCleared": "Saved settings cleared. HAX is back to how it starts on this browser."
 }

@@ -2,7 +2,7 @@
  * Copyright 2026 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
  */
-import { LitElement, html, css, nothing } from "lit";
+import { LitElement, html, css } from "lit";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { HaxUiAdminTokens } from "@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js";
@@ -54,7 +54,6 @@ export class HaxcmsBrowserSettings extends I18NMixin(DDDSuper(LitElement)) {
     this.omitGroups = [];
     this._items = [];
     this._status = "";
-    this._confirming = false;
     this.t = {
       intro:
         "HAX remembers these choices in this browser only. Clearing one puts it back to how it starts.",
@@ -160,7 +159,6 @@ export class HaxcmsBrowserSettings extends I18NMixin(DDDSuper(LitElement)) {
       omitGroups: { type: Array, attribute: "omit-groups" },
       _items: { type: Array, state: true },
       _status: { type: String, state: true },
-      _confirming: { type: Boolean, state: true },
     };
   }
   connectedCallback() {
@@ -238,43 +236,40 @@ export class HaxcmsBrowserSettings extends I18NMixin(DDDSuper(LitElement)) {
       }
     });
   }
-  _askClearAll() {
-    this._confirming = true;
-    this.updateComplete.then(() => {
-      const b = this.shadowRoot.querySelector("#confirm-clear-all");
-      if (b) {
-        b.focus();
-      }
+  // a choice of consequence: the HAX UI danger confirm first
+  async _askClearAll() {
+    const { adminConfirm } = await import("../admin/haxcms-admin-confirm.js");
+    const ok = await adminConfirm({
+      title: this.t.clearAllConfirm,
+      message: this.t.clearAllDetail,
+      confirmLabel: this.t.clearAll,
+      cancelLabel: this.t.cancel,
+      danger: true,
     });
-  }
-  _cancelClearAll() {
-    this._confirming = false;
-    this.updateComplete.then(() => {
+    if (ok) {
+      this.clearAll();
+    } else {
       const b = this.shadowRoot.querySelector("#clear-all");
       if (b) {
         b.focus();
       }
-    });
+    }
   }
-  /** forget every setting this browser remembers */
+  /**
+   * forget every setting this browser remembers; tells whoever holds the
+   * list (My Settings closes and confirms it with a toast)
+   */
   clearAll() {
     clearAllPreferences();
-    this._confirming = false;
     this.refresh();
     this._status = this.t.clearedAll;
-    this.updateComplete.then(() => {
-      const b = this.shadowRoot.querySelector("#clear-all");
-      if (b) {
-        b.focus();
-      }
-    });
-  }
-  _onKeydown(e) {
-    if (e.key === "Escape" && this._confirming) {
-      e.preventDefault();
-      e.stopPropagation();
-      this._cancelClearAll();
-    }
+    this.dispatchEvent(
+      new CustomEvent("haxcms-browser-settings-cleared", {
+        bubbles: true,
+        composed: true,
+        detail: {},
+      }),
+    );
   }
   static get styles() {
     return [
@@ -338,17 +333,6 @@ export class HaxcmsBrowserSettings extends I18NMixin(DDDSuper(LitElement)) {
           margin: var(--ddd-spacing-4) var(--ddd-spacing-0);
           color: var(--hax-ui-text-muted);
         }
-        .confirm {
-          margin: var(--ddd-spacing-0);
-          padding: var(--ddd-spacing-3) var(--ddd-spacing-5);
-          border-top: 1px solid var(--hax-ui-line);
-        }
-        .confirm p {
-          margin: var(--ddd-spacing-0) var(--ddd-spacing-0) var(--ddd-spacing-2);
-        }
-        .confirm .detail {
-          color: var(--hax-ui-text-muted);
-        }
         .footer {
           display: flex;
           align-items: center;
@@ -364,11 +348,6 @@ export class HaxcmsBrowserSettings extends I18NMixin(DDDSuper(LitElement)) {
           margin: var(--ddd-spacing-0);
           font-size: var(--hax-ui-admin-font-size-xs);
           color: var(--hax-ui-text-muted);
-        }
-        .buttons {
-          display: flex;
-          flex-wrap: wrap;
-          gap: var(--ddd-spacing-2);
         }
         /* in a dialog: fill it below its titlebar; the list scrolls and the
            action bar stays, so the dialog never scrolls */
@@ -405,7 +384,7 @@ export class HaxcmsBrowserSettings extends I18NMixin(DDDSuper(LitElement)) {
         ),
       ])
       .filter(([, items]) => items.length);
-    return html`<div class="wrap" @keydown="${this._onKeydown}">
+    return html`<div class="wrap">
       <div class="body">
         <p class="intro">${this.t.intro}</p>
         ${
@@ -442,54 +421,12 @@ export class HaxcmsBrowserSettings extends I18NMixin(DDDSuper(LitElement)) {
             : html`<p class="empty">${this.t.nothingRemembered}</p>`
         }
       </div>
-      ${
-        this._confirming
-          ? html`<div
-              class="confirm"
-              role="group"
-              aria-labelledby="confirm-title"
-              aria-describedby="confirm-detail"
-            >
-              <p id="confirm-title">
-                <strong>${this.t.clearAllConfirm}</strong>
-              </p>
-              <p id="confirm-detail" class="detail">${this.t.clearAllDetail}</p>
-              <div class="buttons">
-                <button
-                  type="button"
-                  id="confirm-clear-all"
-                  class="hax-ui-btn danger-fill"
-                  @click="${this.clearAll}"
-                >
-                  <simple-icon-lite
-                    icon="${HaxUiAdminIcons.delete}"
-                    aria-hidden="true"
-                  ></simple-icon-lite>
-                  ${this.t.clearAll}
-                </button>
-                <button
-                  type="button"
-                  id="cancel-clear-all"
-                  class="hax-ui-btn"
-                  @click="${this._cancelClearAll}"
-                >
-                  <simple-icon-lite
-                    icon="${HaxUiAdminIcons.close}"
-                    aria-hidden="true"
-                  ></simple-icon-lite>
-                  ${this.t.cancel}
-                </button>
-              </div>
-            </div>`
-          : nothing
-      }
       <div class="footer">
         <button
           type="button"
           id="clear-all"
           class="hax-ui-btn danger"
           ?disabled="${!this._items.length}"
-          aria-expanded="${this._confirming ? "true" : "false"}"
           @click="${this._askClearAll}"
         >
           <simple-icon-lite

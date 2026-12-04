@@ -29,6 +29,7 @@
   "dependencies": {
     "@haxtheweb/d-d-d": "^26.11.0",
     "@haxtheweb/hax-consent-gate": "^26.11.0",
+    "@haxtheweb/hax-iconset": "^26.11.0",
     "@haxtheweb/i18n-manager": "^26.11.0",
     "@haxtheweb/simple-fields": "^26.11.0",
     "@haxtheweb/simple-icon": "^26.11.0",

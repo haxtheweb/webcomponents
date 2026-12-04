@@ -31,7 +31,9 @@
     }
   ],
   "slots": [],
-  "events": [],
+  "events": [
+    "privacy-choices-withdrawn"
+  ],
   "hax": {
     "api": "1",
     "canScale": false,
@@ -78,7 +80,7 @@
       }
     ]
   },
-  "surfaceHash": "e23ad3f2d185",
+  "surfaceHash": "44b8545b28fc",
   "walkthroughs": [],
   "videos": [],
   "motion": {
