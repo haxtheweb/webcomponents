@@ -109,6 +109,7 @@ const ADMIN_ROUTE_QUERY_PATHS = {
   author: "admin-author",
   structure: "admin-structure",
   "structure-import": "admin-structure-import",
+  "structure-trash": "admin-structure-trash",
   content: "admin-content",
   files: "admin-files",
   views: "admin-views",
@@ -9567,6 +9568,9 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       case "about":
         this._openAboutAdmin(true, this.t.about, routeOptions);
         return true;
+      case "structure-trash":
+        this._openTrashAdmin(routeOptions);
+        return true;
       case "seo":
         this._openSeoAdmin(true, "seo", routeOptions);
         return true;
@@ -11040,6 +11044,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       revisions: `${this.t.content} › ${this.t.pageHistory || "Page history"}`,
       structure: "Structure",
       "structure-import": "Structure › Import pages",
+      "structure-trash": "Structure › Trash",
       files: this.t.files,
       views: this.t.views || "Views",
       reports: this.t.dashboard,
@@ -11515,6 +11520,27 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       store.playSound("click");
     }
     this._showSiteAdminShell("about", routeOptions);
+  }
+  /**
+   * Structure › Trash: pages deleted in the last 30 days, to restore or
+   * delete for good (haxtheweb/issues#3466)
+   */
+  _openTrashAdmin(routeOptions = {}) {
+    if (!routeOptions.skipUrlUpdate) {
+      this.setAdminPath(
+        "structure-trash",
+        routeOptions.historyMode || "push",
+        false,
+      );
+      return;
+    }
+    if (!this._syncAdminRoutePath("structure-trash", routeOptions)) {
+      return;
+    }
+    if (!routeOptions.silent) {
+      store.playSound("click");
+    }
+    this._showSiteAdminShell("structure-trash", routeOptions);
   }
   _openPlatformSettings(
     _fromSiteSettings = false,

@@ -478,6 +478,34 @@
       ]
     },
     {
+      "code": "OUTLINE_TOO_DEEP",
+      "en": "Pages can be nested at most {max} levels deep.",
+      "match": ["pages can be nested at most (?<max>\\d+) levels deep"]
+    },
+    {
+      "code": "SITE_BUSY",
+      "en": "This site is busy saving another change. Try again in a moment.",
+      "match": ["this site is busy saving another change; try again"]
+    },
+    {
+      "code": "TRASH_ENTRY_NOT_FOUND",
+      "en": "That page is no longer in the trash.",
+      "match": ["trash entry not found"]
+    },
+    {
+      "code": "TRASH_PAGE_EXISTS",
+      "en": "A page with the same id is already in the site.",
+      "match": ["a page with this id is already in the site"]
+    },
+    {
+      "code": "TRASH_RESTORE_FAILED",
+      "en": "The page could not be restored from the trash.",
+      "match": [
+        "could not move the page out of the trash",
+        "could not save the site outline"
+      ]
+    },
+    {
       "code": "PAGE_BREAK_REQUIRED",
       "en": "The content must include a page break. Only content after it is saved.",
       "match": ["body must contain a <page-break> element.*"]

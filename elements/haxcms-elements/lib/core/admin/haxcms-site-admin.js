@@ -221,6 +221,8 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
         "Titles, descriptions and what search engines and AI tools see.",
       reportsComponents: "Components",
       reportsComponentsDescription: "Which HAX blocks and HTML each page uses.",
+      trash: "Trash",
+      trashDescription: "Restore pages deleted in the last 30 days",
       importPages: "Import pages",
       importPagesDescription:
         "Arrange the pages the import found, then save to add them to the site.",

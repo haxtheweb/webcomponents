@@ -7,6 +7,8 @@
   "appearanceDescription": "Theme, colors and regions",
   "structure": "Structure",
   "structureDescription": "Add, reorder and nest pages",
+  "trash": "Trash",
+  "trashDescription": "Restore pages deleted in the last 30 days",
   "content": "Content",
   "contentDescription": "Search, filter and replace across pages",
   "reports": "Site dashboard",
