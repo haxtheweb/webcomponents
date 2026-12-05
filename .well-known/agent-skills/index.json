@@ -1,0 +1,127 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "hax-design-system",
+      "type": "skill-md",
+      "description": "Apply the DDD (Design, Develop, Deliver) design system and manage SimpleColors legacy usage. Use when styling components, auditing CSS for DDD compliance, migrating from SimpleColors, creating new themes, or building admin surfaces (site admin, outline-designer, system admin) with HAX UI, DDD's admin layer.",
+      "url": "hax-design-system/SKILL.md",
+      "digest": "sha256:da73bebe28a46778f68732f5e4bd9a25cd5ed648b4a1dd0fcb9f8e0fd080edac",
+      "files": [
+        {
+          "path": "references/ddd-tokens.md",
+          "digest": "sha256:11611fc45a2187daef3e3c856fa10fe17bb7113e1a6c985255884a22c4786fcf"
+        },
+        {
+          "path": "references/simplecolors-migration.md",
+          "digest": "sha256:c2136ce34778216f822a74fce9adda8af431704811bcac77e70595448cbf46a0"
+        }
+      ]
+    },
+    {
+      "name": "hax-design-system-sync",
+      "type": "skill-md",
+      "description": "Maintain the DDD design system and its derived copies: lint --ddd-* tokens, check contrast, regenerate the DTCG export and skill references, republish the claude.ai design system, open PRs. Use for \"sync the design system\" or \"the token lint is failing\".",
+      "url": "hax-design-system-sync/SKILL.md",
+      "digest": "sha256:f4f55260abe204c91bca72de4cc2cd68e15a51e9492ce5a3a961610254d7fda4",
+      "files": [
+        {
+          "path": "references/publishing.md",
+          "digest": "sha256:fcefb80b08e848ee02cbc9589a9a9826488c077ca2d0c8b2ec84be0570c48113"
+        },
+        {
+          "path": "references/token-remediation.md",
+          "digest": "sha256:2b4c41ca10d7231287759fd07c26fbf0ef745eadcae4131b8991cb1eae9a02fd"
+        }
+      ]
+    },
+    {
+      "name": "hax-a11y-audit",
+      "type": "skill-md",
+      "description": "READ-ONLY WCAG 2.0 AA audit of authored HAX pages (alt text, headings, landmarks, contrast, captions, keyboard, ARIA) with HAX remediation. Use for \"is this accessible\" or \"audit for WCAG\". Diagnoses only; hands off to hax-site-building.",
+      "url": "hax-a11y-audit/SKILL.md",
+      "digest": "sha256:2db13d2e43da32df9193bf9046778518d0668150ab32d17f92ccc73f891e8600",
+      "files": [
+        {
+          "path": "evals/evals.json",
+          "digest": "sha256:dd256715aa861a7e9cd05696c4f17ec1291aa56741b41113cbce42f92c03f251"
+        },
+        {
+          "path": "references/a11y-element-map.md",
+          "digest": "sha256:59d83b57aa8a21dea800290376c4ad9b34239f794d0d5e4f2da91686023bc1d8"
+        }
+      ]
+    },
+    {
+      "name": "hax-i18n-translate",
+      "type": "skill-md",
+      "description": "Scaffold and translate HAX web component i18n locale files: extract this.t strings or haxProperties text, stub ~100 languages, translate, validate. Use for \"translate <element>\", \"i18n my component\" or work on an element's locales/ folder.",
+      "url": "hax-i18n-translate/SKILL.md",
+      "digest": "sha256:6e4bc2be38948c0325a2733bca700364bcb688a8ff8b2b0de51bb07388decc90",
+      "files": [
+        {
+          "path": "references/languages.json",
+          "digest": "sha256:5e845fb2a42f86b23976c502446e925d9b4f3c81ec548a862c2ad1cf912666f4"
+        }
+      ]
+    },
+    {
+      "name": "hax-element-demo",
+      "type": "skill-md",
+      "description": "Build a throwaway demo of a HAX web component running inside the real HAX editor (h-a-x) as static files, to check the element is wired into the app store and editable. Use when asked to demo, preview, or play with a new or changed element in HAX, or to prove its haxProperties and light-DOM save round trip.",
+      "url": "hax-element-demo/SKILL.md",
+      "digest": "sha256:72c286c79be8ef504aef767c32b8484f0dca6a3ddcdab602694e80a99a2f33e7"
+    },
+    {
+      "name": "hax-instructional-element",
+      "type": "skill-md",
+      "description": "Build or audit a HAX instructional element (a learning activity web component) against the instructional element contract: base class, light-DOM content and target ids, settings placement, haxHooks, accessibility, phone width, DDD and dark mode, reduced motion, i18n, xAPI vocabulary through user-action, learner-record restore, docs and tests, plus a required prototype artifact each round that asks open design questions and collects copy-paste feedback from anyone who tries it. Use for \"make a new quiz/activity element\", \"is this element instructionally plumbed\", or a gap audit of existing activities, and when pasting prototype-feedback blocks back in.",
+      "url": "hax-instructional-element/SKILL.md",
+      "digest": "sha256:b2146d83b3ecf0969ebef7447ba8500a3ea68c8287537667cacb1ed93171f2a7",
+      "files": [
+        {
+          "path": "references/prototype-artifact.md",
+          "digest": "sha256:6b0d01e6dd33b22d18710da9277ffd1913c8d68f2a694e804da814998621bc08"
+        }
+      ]
+    },
+    {
+      "name": "hax-pattern-library-audit",
+      "type": "skill-md",
+      "description": "READ-ONLY audit of one HAX web component against the DDD Atomic Design pattern library: composition conformance, internal-contract conformance, library-ingest candidates. Use for \"does this element conform to DDD patterns\". Hands off to hax-webcomponent-dev.",
+      "url": "hax-pattern-library-audit/SKILL.md",
+      "digest": "sha256:97c690f2f92217ffbfc615389c414642eb42bb16cc41d4ac60c71b423e5ec47c",
+      "files": [
+        {
+          "path": "evals/evals.json",
+          "digest": "sha256:b65aa091a2116d44af3824576d8d0697b73ba962a64c4630e42c00b91de9fedc"
+        },
+        {
+          "path": "references/pattern-library-map.md",
+          "digest": "sha256:c49676586ee583d28eac362cc2c103f5c02a9ee6ac30d05eb7329b296820e0a1"
+        }
+      ]
+    },
+    {
+      "name": "hax-theme-builder",
+      "type": "skill-md",
+      "description": "Turn a screenshot, or a well known Hugo/Jekyll/Astro/Docusaurus theme, into an accessible, dark-mode-ready HAXcms theme extending HAXCMSLitElementTheme. Use for 'build a HAXcms theme', a site-layout image, or 'make a HAX theme like <SSG theme>'; adds a custom site theme or a monorepo package.",
+      "url": "hax-theme-builder/SKILL.md",
+      "digest": "sha256:754db75e7443e05965b65ee603063efdfcaabcb09475eeac82aa054421afab76",
+      "files": [
+        {
+          "path": "evals/evals.json",
+          "digest": "sha256:218efb4369130adce8b4bbf6f0bd10906511d363e1ffc198743302f4a4535a13"
+        },
+        {
+          "path": "references/haxcms-theme-architecture.md",
+          "digest": "sha256:6afab90299fb398b18e5eae145812a837e45b0744854601c0821caf6a3b657e8"
+        },
+        {
+          "path": "references/ssg-theme-homage.md",
+          "digest": "sha256:7ed50c2baff9fc6c7aca9d30520acbac08c8ab26ae668263e28c283385555724"
+        }
+      ]
+    }
+  ]
+}
