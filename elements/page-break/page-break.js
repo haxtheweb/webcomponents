@@ -591,6 +591,20 @@ export class PageBreak extends IntersectionObserverMixin(
     if (super.willUpdate) {
       super.willUpdate(changedProperties);
     }
+    // a title cleared in Page details becomes the default, the same rule
+    // both backends keep (haxtheweb/issues#3466). Without it the heading
+    // kept the old text and, on the next load, gave the page its old title
+    // back. Clearing the heading itself while typing is left alone.
+    if (
+      changedProperties.has("title") &&
+      changedProperties.get("title") !== undefined &&
+      !this.__moUpdate &&
+      (this.title === null ||
+        this.title === undefined ||
+        String(this.title).trim() === "")
+    ) {
+      this.title = this.t.newPage;
+    }
     // Derive reactive state in willUpdate so it batches into the current
     // update cycle. Setting these in updated() triggered Lit's
     // change-in-update warning because it scheduled a new update after the

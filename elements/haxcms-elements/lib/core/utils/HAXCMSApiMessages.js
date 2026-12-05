@@ -99,6 +99,7 @@ export const HAXCMS_API_MESSAGES_EN = Object.freeze({
   ITEM_UPDATE_FAILED: "Unable to update the page.",
   OUTLINE_INVALID: "The outline is invalid.",
   OUTLINE_TOO_DEEP: "Pages can be nested at most {max} levels deep.",
+  SITE_BUSY: "This site is busy saving another change. Try again in a moment.",
   TRASH_ENTRY_NOT_FOUND: "That page is no longer in the trash.",
   TRASH_PAGE_EXISTS: "A page with the same id is already in the site.",
   TRASH_RESTORE_FAILED: "The page could not be restored from the trash.",

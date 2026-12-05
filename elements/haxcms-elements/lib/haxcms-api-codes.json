@@ -483,6 +483,11 @@
       "match": ["pages can be nested at most (?<max>\\d+) levels deep"]
     },
     {
+      "code": "SITE_BUSY",
+      "en": "This site is busy saving another change. Try again in a moment.",
+      "match": ["this site is busy saving another change; try again"]
+    },
+    {
       "code": "TRASH_ENTRY_NOT_FOUND",
       "en": "That page is no longer in the trash.",
       "match": ["trash entry not found"]
