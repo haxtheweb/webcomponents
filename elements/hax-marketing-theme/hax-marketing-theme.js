@@ -104,7 +104,7 @@ class HaxMarketingTheme extends HAXCMSThemeParts(
       next: "Next",
       pages: "Previous and next page",
       footerLinks: "More",
-      eraLogo: "The Future Traveler in {era}. Send him to the next era",
+      eraLogo: "HAX: the Future Traveler in {era}. Send him to the next era",
     };
     // no I18NMixin in this class chain, so register with the store directly
     I18NManagerStore.registerLocalization({
