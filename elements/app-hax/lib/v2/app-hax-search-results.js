@@ -462,6 +462,7 @@ export class AppHaxSearchResults extends I18NMixin(SimpleColors) {
                             : html`<a
                                 slot="heading"
                                 href="${item.slug}"
+                                data-hax-preload="prerender"
                                 tabindex="-1"
                                 title="${item.title}"
                               >
