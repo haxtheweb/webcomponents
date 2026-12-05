@@ -54,6 +54,11 @@ import {
 } from "@haxtheweb/haxcms-elements/lib/core/admin/docked-admin.js";
 import { HaxUiAdminIcons } from "@haxtheweb/d-d-d/lib/HaxUiAdminIcons.js";
 import {
+  onNavigationIntent,
+  requestedPreload,
+  speculate,
+} from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSNavigationPreload.js";
+import {
   HaxUiAdminTokens,
   HaxUiDarkChromeDeclarations,
 } from "@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js";
@@ -479,6 +484,10 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
   }
 
   disconnectedCallback() {
+    if (this.__navigationIntentDispose) {
+      this.__navigationIntentDispose();
+      this.__navigationIntentDispose = null;
+    }
     if (this.__gettingStartedDispose) {
       this.__gettingStartedDispose();
       this.__gettingStartedDispose = null;
@@ -1742,6 +1751,14 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
     if (store.AppHaxAPI && this.basePath) {
       store.AppHaxAPI.basePath = this.basePath;
     }
+    // haxtheweb/issues#3468: a site card the editor is about to open is
+    // prerendered (prefetched where prerender is not available)
+    this.__navigationIntentDispose = onNavigationIntent((link) => {
+      const how = requestedPreload(link);
+      if (how) {
+        speculate(link.href, how);
+      }
+    });
     import("./lib/v2/app-hax-toast.js");
     import("./lib/v2/app-hax-darkmode-toggle.js");
     import("./lib/v2/app-hax-search-results.js");
