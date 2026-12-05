@@ -42,8 +42,10 @@ class TerminalTheme extends HomageColumnTheme {
       super.styles,
       css`
         :host {
-          /* dark by design: every light-dark() under this theme reads dark */
-          color-scheme: dark;
+          /* dark by design: every light-dark() under this theme reads dark;
+             !important so the page's body.light-mode rule on the theme
+             element can't turn it light (inside wins for important) */
+          color-scheme: only dark !important;
           --homage-column-width: 864px;
           --homage-bg: var(--ddd-theme-default-coalyGray);
           --homage-text: var(--ddd-theme-default-white);
