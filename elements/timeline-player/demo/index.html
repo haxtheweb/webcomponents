@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, minimum-scale=1, initial-scale=1, user-scalable=yes"
+    />
+    <title>timeline-player demo</title>
+    <script src="../../../node_modules/@haxtheweb/deduping-fix/deduping-fix.js"></script>
+    <script type="module">
+      import "../timeline-player.js";
+    </script>
+    <style>
+      body {
+        margin: 0 auto;
+        max-width: 1100px;
+        padding: 16px;
+        font-family: system-ui, sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>timeline-player</h1>
+    <p>
+      Each timeline is an ordinary list in the page. Without JavaScript it reads
+      as that list; the element adds the Bands and Slides views.
+    </p>
+
+    <h2>The Future Traveler's eras (bands)</h2>
+    <timeline-player title="The Future Traveler across time" view="bands">
+      <ol>
+        <li data-color="#bc204b">
+          <time datetime="2026">2026</time>
+          <h3>Today</h3>
+          <img
+            src="https://raw.githubusercontent.com/haxtheweb/art/main/future-traveler-eras/png/future-traveler-now.png"
+            alt="The Future Traveler icon as it ships: a red dome helmet with HAX in white, a green goggle band with two cyan lenses, and a pale lightbulb on a short stalk above."
+            loading="lazy"
+          />
+          <p>Every idea the Traveler gathered across time fits in one pack.</p>
+        </li>
+        <li data-start="-40000" data-end="-10000" data-color="#c2552d">
+          <time>40000 BCE</time> – <time>10000 BCE</time>
+          <h3>Cave walls</h3>
+          <img
+            src="https://raw.githubusercontent.com/haxtheweb/art/main/future-traveler-eras/png/future-traveler-cave.png"
+            alt="The Future Traveler painted in ochre: a rust-red helmet outlined in cream with a dashed handprint line, cream lenses, a torch flame for a bulb and scattered dots of pigment around him."
+            loading="lazy"
+          />
+          <p>People painted what they knew on stone, and it outlasted them.</p>
+        </li>
+        <li data-start="-3100" data-end="-30" data-color="#c8401f">
+          <time>3100 BCE</time> – <time>30 BCE</time>
+          <h3>Egypt</h3>
+          <img
+            src="https://raw.githubusercontent.com/haxtheweb/art/main/future-traveler-eras/png/future-traveler-egypt.png"
+            alt="The Future Traveler in Egyptian painted style: a gold striped headdress helmet with HAX in a lapis cartouche, eyes ringed in blue, and the red sun disc of Ra with a cobra on top."
+            loading="lazy"
+          />
+          <p>
+            Papyrus made writing light enough to roll up and carry anywhere,
+            allowing ideas to travel distances.
+          </p>
+        </li>
+        <li data-start="-1500" data-end="-300" data-color="#6a2c70">
+          <time>1500 BCE</time> – <time>300 BCE</time>
+          <h3>Phoenicia</h3>
+          <img
+            src="https://raw.githubusercontent.com/haxtheweb/art/main/future-traveler-eras/png/future-traveler-phoenicia.png"
+            alt="The Future Traveler for Phoenicia: a royal purple helmet with Hax in cream script, sea-blue lenses, riding two lines of rolling waves."
+            loading="lazy"
+          />
+          <p>
+            A simple alphabet of 22 letters meant reading was no longer only for
+            scribes.
+          </p>
+        </li>
+        <li data-start="-500" data-color="#9b1c1c">
+          <time>500 BCE</time> – <time datetime="0476">476</time>
+          <h3>Rome</h3>
+          <img
+            src="https://raw.githubusercontent.com/haxtheweb/art/main/future-traveler-eras/png/future-traveler-rome.png"
+            alt="The Future Traveler carved in Roman stone: a pale stone helmet with HAX in incised capitals, red lens rims, and a red emblem in a gold laurel wreath on top."
+            loading="lazy"
+          />
+          <p>
+            Roads tied far places together, so messages and people moved faster
+            than ever.
+          </p>
+        </li>
+        <li data-color="#d9ad3c">
+          <time datetime="0800">800</time> – <time datetime="1100">1100</time>
+          <h3>Scholars and scribes</h3>
+          <img
+            src="https://raw.githubusercontent.com/haxtheweb/art/main/future-traveler-eras/png/future-traveler-scribes.png"
+            alt="The Future Traveler as an illuminated page: a vellum helmet with a gold-edged blue capital H and blackletter AX, a candle for a bulb and a white quill pen beside him."
+            loading="lazy"
+          />
+          <p>
+            Scholars translated and copied books by hand so knowledge
+            wasn&#x27;t lost.
+          </p>
+        </li>
+        <li data-color="#b3261e">
+          <time datetime="1040">1040</time> – <time datetime="1500">1500</time>
+          <h3>Printing press</h3>
+          <img
+            src="https://raw.githubusercontent.com/haxtheweb/art/main/future-traveler-eras/png/future-traveler-press.png"
+            alt="The Future Traveler printed as a broadsheet: a black helmet with HAX knocked out in cream, and the same shape in red ink set slightly out of register behind him."
+            loading="lazy"
+          />
+          <p>
+            Movable type turned one page into thousands of identical copies.
+          </p>
+        </li>
+        <li data-color="#8a3b22">
+          <time datetime="1400">1400</time> – <time datetime="1600">1600</time>
+          <h3>Renaissance</h3>
+          <img
+            src="https://raw.githubusercontent.com/haxtheweb/art/main/future-traveler-eras/png/future-traveler-renaissance.png"
+            alt="The Future Traveler as a red-chalk notebook sketch: construction circle and square behind him, schematic goggles with center lines, ribbed flying-machine wings at both sides and an italic HAX."
+            loading="lazy"
+          />
+          <p>
+            Dreamers drew flying machines centuries before anyone could build
+            one.
+          </p>
+        </li>
+        <li data-color="#b8862f">
+          <time datetime="1880">1880</time> – <time datetime="1899">1899</time>
+          <h3>1880s steam age</h3>
+          <img
+            src="https://raw.githubusercontent.com/haxtheweb/art/main/future-traveler-eras/png/future-traveler-steam.png"
+            alt="The Future Traveler as an 1880s engraving: a cream helmet with ink contour lines and a dark serif HAX, black knurled goggle rims with clear lenses, and a smokestack with puffs of smoke for a bulb."
+            loading="lazy"
+          />
+          <p>
+            Factories built machines from standard parts that fit together to
+            improve maintenance, distribution, quality.
+          </p>
+        </li>
+        <li data-color="#c9a94e">
+          <time datetime="1900">1900</time> – <time datetime="1914">1914</time>
+          <h3>1900s modern marvel</h3>
+          <img
+            src="https://raw.githubusercontent.com/haxtheweb/art/main/future-traveler-eras/png/future-traveler-nouveau.png"
+            alt="The Future Traveler in art nouveau style: a teal helmet outlined in cream with a serif HAX, gold lenses, gold whiplash curves rising at both sides and a carbon-filament bulb."
+            loading="lazy"
+          />
+          <p>
+            The telegraph and telephone sent words across a continent in an
+            instant connecting vast distances.
+          </p>
+        </li>
+        <li data-color="#d4af37">
+          <time datetime="1920">1920</time> – <time datetime="1929">1929</time>
+          <h3>1920s roaring twenties</h3>
+          <img
+            src="https://raw.githubusercontent.com/haxtheweb/art/main/future-traveler-eras/png/future-traveler-deco.png"
+            alt="The Future Traveler in art deco style: a black helmet lined in gold with a gold HAX, gold lenses and a gold sunburst fanning out behind him."
+            loading="lazy"
+          />
+          <p>
+            Radio brought the same music, news and stories into every home
+            transforming culture through media.
+          </p>
+        </li>
+        <li data-color="#4b5320">
+          <time datetime="1939">1939</time> – <time datetime="1945">1945</time>
+          <h3>1940s home front</h3>
+          <img
+            src="https://raw.githubusercontent.com/haxtheweb/art/main/future-traveler-eras/png/future-traveler-wartime.png"
+            alt="The Future Traveler on the home front: an olive steel helmet with a stenciled HAX, a leather rim band and a chin strap hanging below with its buckle, and a gold star on top."
+            loading="lazy"
+          />
+          <p>
+            A world at war learned to cooperate, break codes with early
+            computers and rebuilt a more integrated world.
+          </p>
+        </li>
+        <li data-color="#2a7f86">
+          <time datetime="1960">1960</time> – <time datetime="1969">1969</time>
+          <h3>1960s world of tomorrow</h3>
+          <img
+            src="https://raw.githubusercontent.com/haxtheweb/art/main/future-traveler-eras/png/future-traveler-tomorrow-ubiquity.png"
+            alt="The Future Traveler as a 1960s travel poster badge: a teal helmet with HAX, navy goggles with cream lenses, on a cream disc with a tilted teal orbit ring and an orange star."
+            loading="lazy"
+          />
+          <p>
+            The world gathered at fairs and around the TV to picture tomorrow
+            together, inspired by rockets and tech.
+          </p>
+        </li>
+        <li data-color="#e8742c">
+          <time datetime="1970">1970</time> – <time datetime="1979">1979</time>
+          <h3>1970s rainbow</h3>
+          <img
+            src="https://raw.githubusercontent.com/haxtheweb/art/main/future-traveler-eras/png/future-traveler-rainbow.png"
+            alt="The Future Traveler in 1970s style: his helmet is one warm arch inside another, brown, red, orange, yellow and cream, with amber lenses and a red arcade joystick knob for a bulb."
+            loading="lazy"
+          />
+          <p>
+            Cassettes let anyone record, mix and share their own tapes while
+            children marvel at home video games.
+          </p>
+        </li>
+        <li data-color="#ffffff">
+          <time datetime="1980">1980</time> – <time datetime="1989">1989</time>
+          <h3>1980s home computer</h3>
+          <img
+            src="https://raw.githubusercontent.com/haxtheweb/art/main/future-traveler-eras/png/future-traveler-stripes.png"
+            alt="The Future Traveler as a 1980s home computer mark: his helmet is built from white horizontal stripes, with white goggles, on no background."
+            loading="lazy"
+          />
+          <p>
+            Hobbyists built computers in their garages and brought ideas from
+            wires to every home.
+          </p>
+        </li>
+        <li data-color="#2fe6ff">
+          <time datetime="1980">1980</time> – <time datetime="1989">1989</time>
+          <h3>1980s cyberpunk</h3>
+          <img
+            src="https://raw.githubusercontent.com/haxtheweb/art/main/future-traveler-eras/png/future-traveler-neon.png"
+            alt="The Future Traveler as a neon sign: a pink tube outline of the helmet and HAX, cyan goggle rings and a yellow bulb ring, each with a soft glow."
+            loading="lazy"
+          />
+          <p>
+            Stories pictured a world of connected screens before it existed,
+            while arcades inspired creativity.
+          </p>
+        </li>
+        <li data-color="#306230">
+          <time datetime="1989">1989</time> – <time datetime="1995">1995</time>
+          <h3>Handheld, four greens</h3>
+          <img
+            src="https://raw.githubusercontent.com/haxtheweb/art/main/future-traveler-eras/png/future-traveler-handheld.png"
+            alt="The Future Traveler as chunky pixels in four shades of green on a light green handheld screen."
+            loading="lazy"
+          />
+          <p>
+            Games fit in a pocket, and a link cable let friends play together.
+          </p>
+        </li>
+        <li data-color="#d22630">
+          <time datetime="1991">1991</time> – <time datetime="1999">1999</time>
+          <h3>1990s Gen X</h3>
+          <img
+            src="https://raw.githubusercontent.com/haxtheweb/art/main/future-traveler-eras/png/future-traveler-genx.png"
+            alt="The Future Traveler in the 1990s: a red ball cap with panel seams and a top button, HAX in a navy serif monogram outlined in white, slim dark shades, and a lit yellow bulb."
+            loading="lazy"
+          />
+          <p>
+            A generation smashed old certainties to find new realities in music,
+            media and technology.
+          </p>
+        </li>
+        <li data-color="#ff3b7f">
+          <time datetime="1993">1993</time> – <time datetime="1999">1999</time>
+          <h3>1990s early web</h3>
+          <img
+            src="https://raw.githubusercontent.com/haxtheweb/art/main/future-traveler-eras/png/future-traveler-web.png"
+            alt="The Future Traveler in 1990s early web style: a rainbow gradient helmet with a hard navy drop shadow, a playful HAX, bright blue lenses and a ribbed yellow starburst for a bulb."
+            loading="lazy"
+          />
+          <p>
+            The web gave anyone a home page, fan site, movie listing, passion
+            projects all as shiny links others could see.
+          </p>
+        </li>
+        <li data-color="#1aa7a0">
+          <time datetime="1995">1995</time> – <time datetime="2001">2001</time>
+          <h3>64-bit polygons</h3>
+          <img
+            src="https://raw.githubusercontent.com/haxtheweb/art/main/future-traveler-eras/png/future-traveler-polygon.png"
+            alt="The Future Traveler in 32-bit style: a helmet of flat-shaded red polygons, teal faceted goggles and a faceted yellow bulb."
+            loading="lazy"
+          />
+          <p>
+            Games opened into 3D worlds, with four controllers on one couch to
+            collaborate around media locally.
+          </p>
+        </li>
+        <li data-color="#33ff66">
+          <time datetime="1999">1999</time>
+          <h3>1999 terminal</h3>
+          <img
+            src="https://raw.githubusercontent.com/haxtheweb/art/main/future-traveler-eras/png/future-traveler-terminal.png"
+            alt="The Future Traveler on a terminal: green phosphor outlines, a dashed inner arc, HAX in monospace and a block cursor at the lower right."
+            loading="lazy"
+          />
+          <p>
+            A generation learned the world they used runs on code they could
+            read and more enter the field to participate.
+          </p>
+        </li>
+        <li data-color="#e5352b">
+          <time datetime="2000">2000</time> – <time datetime="2009">2009</time>
+          <h3>2000s web cartoon</h3>
+          <img
+            src="https://raw.githubusercontent.com/haxtheweb/art/main/future-traveler-eras/png/future-traveler-flash.png"
+            alt="The Future Traveler as a 2000s web cartoon: a red helmet with a thick black outline, a white HAX, blue goggles with big white cartoon eyes, and a yellow bulb."
+            loading="lazy"
+          />
+          <p>
+            One person with one tool could animate a cartoon and publish it to
+            millions using film style tools.
+          </p>
+        </li>
+        <li data-color="#ffd21f">
+          <time datetime="2027">2027</time>
+          <h3>A ubiquitous future</h3>
+          <img
+            src="https://raw.githubusercontent.com/haxtheweb/art/main/future-traveler-eras/png/future-traveler-future.png"
+            alt="The Future Traveler heading off into space: the red helmet with HAX, green goggles with cyan lenses and his bulb lit, tilted up among stars and trailing red, gold and cyan streaks."
+            loading="lazy"
+          />
+          <p>
+            Not written yet; ours to chart our own course. The next chapter in
+            human history empowered by technology.
+          </p>
+        </li>
+      </ol>
+    </timeline-player>
+
+    <h2>Ideas that changed the world (slides)</h2>
+    <timeline-player title="Ideas that changed the world" view="slides">
+      <ol>
+        <li>
+          <time datetime="1440">1440</time>
+          <h3>Gutenberg's printing press</h3>
+          <p>
+            Movable type makes books cheap enough to spread ideas across Europe.
+          </p>
+        </li>
+        <li>
+          <time datetime="1876-03-10">March 10, 1876</time>
+          <h3>The first telephone call</h3>
+          <p>A voice travels down a wire for the first time.</p>
+        </li>
+        <li>
+          <time datetime="1939-04-30">April 30, 1939</time> to
+          <time datetime="1940-10-27">October 27, 1940</time>
+          <h3>The World of Tomorrow</h3>
+          <p>
+            The New York World's Fair shows what the future could look like.
+          </p>
+        </li>
+        <li>
+          <time datetime="1968-12-09">December 9, 1968</time>
+          <h3>The Mother of All Demos</h3>
+          <p>
+            Douglas Engelbart shows the mouse, hypertext and live collaboration
+            in one sitting.
+          </p>
+        </li>
+        <li>
+          <time datetime="1969-07-20">July 20, 1969</time>
+          <h3>Apollo 11 lands on the Moon</h3>
+          <p>People walk on another world.</p>
+        </li>
+        <li>
+          <time datetime="1991-08-06">August 6, 1991</time>
+          <h3>The first website goes live</h3>
+          <p>The web opens to everyone.</p>
+        </li>
+      </ol>
+    </timeline-player>
+
+    <h2>A short span (list view to start)</h2>
+    <timeline-player title="One week of a course" view="list">
+      <ol>
+        <li>
+          <time datetime="2026-01-12">Jan 12</time>
+          <h3>Kickoff</h3>
+          <p>Meet the class.</p>
+        </li>
+        <li>
+          <time datetime="2026-01-14">Jan 14</time>
+          <h3>First build</h3>
+          <p>Make your first HAX site.</p>
+        </li>
+        <li>
+          <time datetime="2026-01-16">Jan 16</time>
+          <h3>Share</h3>
+          <p>Publish and trade links.</p>
+        </li>
+      </ol>
+    </timeline-player>
+  </body>
+</html>

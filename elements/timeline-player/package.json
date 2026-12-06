@@ -1,0 +1,50 @@
+{
+  "name": "@haxtheweb/timeline-player",
+  "version": "26.12.0",
+  "description": "Events in time three ways: draggable bands, slides, or a plain list, all from one list in the light DOM",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "haxtheweb"
+  },
+  "keywords": [
+    "webcomponents",
+    "lit",
+    "haxtheweb"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/haxtheweb/webcomponents.git"
+  },
+  "type": "module",
+  "main": "timeline-player.js",
+  "module": "timeline-player.js",
+  "scripts": {
+    "start": "yarn run dev",
+    "build": "prettier --ignore-path ../../.prettierignore --write \"**/*.{js,json}\" && cem analyze --litelement --exclude \"(public|*.stories.js)\" --globs \"{*,lib/**}.js\" && node ../../scripts/extract-element-docs.mjs --write .",
+    "dev": "concurrently --kill-others \"yarn run watch\" \"yarn run serve\"",
+    "watch": "gulp dev --gulpfile=gulpfile.cjs",
+    "serve": "web-dev-server -c ../../web-dev-server.config.mjs",
+    "test": "web-test-runner \"test/**/*.test.js\" --node-resolve --config=../../web-test-runner.config.mjs --playwright --browsers chromium"
+  },
+  "dependencies": {
+    "lit": "3.3.3",
+    "@haxtheweb/d-d-d": "^26.12.0",
+    "@haxtheweb/i18n-manager": "^26.12.0",
+    "@haxtheweb/simple-icon": "^26.12.0",
+    "@haxtheweb/hax-iconset": "^26.12.0"
+  },
+  "devDependencies": {
+    "@custom-elements-manifest/analyzer": "0.11.0",
+    "@haxtheweb/deduping-fix": "^26.12.0",
+    "@web/dev-server": "0.4.6",
+    "concurrently": "9.2.5"
+  },
+  "private": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "hax": {
+    "cli": true
+  },
+  "customElements": "custom-elements.json"
+}
