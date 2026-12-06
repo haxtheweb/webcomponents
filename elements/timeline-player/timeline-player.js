@@ -250,6 +250,8 @@ export class TimelinePlayer extends DDDSuper(I18NMixin(LitElement)) {
           align-items: center;
           gap: var(--ddd-spacing-1);
           max-width: ${LABEL_PX - 8}px;
+          min-width: 24px;
+          min-height: 24px;
           padding: 2px var(--ddd-spacing-1);
           border: none;
           border-radius: var(--ddd-radius-xs);
@@ -378,17 +380,18 @@ export class TimelinePlayer extends DDDSuper(I18NMixin(LitElement)) {
         }
         .strip {
           position: relative;
-          height: 44px;
-          margin-top: var(--ddd-spacing-3);
+          height: 48px;
+          margin-top: var(--ddd-spacing-4);
           border-top: var(--ddd-border-size-sm) solid
             light-dark(var(--ddd-theme-default-limestoneGray), #555);
         }
+        /* 24px: the smallest target WCAG 2.2 allows */
         .strip button {
           position: absolute;
-          top: -9px;
-          width: 18px;
-          height: 18px;
-          margin-left: -9px;
+          top: -12px;
+          width: 24px;
+          height: 24px;
+          margin-left: -12px;
           padding: var(--ddd-spacing-0);
           border: var(--ddd-border-size-sm) solid
             var(--event-color, var(--timeline-player-accent));
@@ -401,7 +404,7 @@ export class TimelinePlayer extends DDDSuper(I18NMixin(LitElement)) {
         }
         .strip .end {
           position: absolute;
-          top: 14px;
+          top: var(--ddd-spacing-4);
           font-size: var(--ddd-font-size-4xs);
           color: light-dark(var(--ddd-theme-default-coalyGray), #ccc);
         }
