@@ -297,6 +297,14 @@ class HaxGizmoBrowser extends I18NMixin(SimpleFilterMixin(LitElement)) {
       this.multiMatch,
     );
   }
+  // a category name as part of a data-testid: lowercase, runs of anything
+  // else turned into "-", so "Media & video" reads media-video
+  _testIdPart(value) {
+    return String(value)
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+  }
   render() {
     const filteredPopularList = this._filterAuxList(this.popularGizmoList);
     const filteredRecentList = this._filterAuxList(this.recentGizmoList);
@@ -306,6 +314,7 @@ class HaxGizmoBrowser extends I18NMixin(SimpleFilterMixin(LitElement)) {
         : html`<div class="toolbar-inner" part="toolbar">
               <simple-fields-field
                 id="inputfilter"
+                data-testid="hax-gizmo-browser-filter"
                 @value-changed="${this.inputfilterChanged}"
                 @keydown="${this._inputKeydown}"
                 label="${this.t.filterContentTypes}"
@@ -347,6 +356,7 @@ class HaxGizmoBrowser extends I18NMixin(SimpleFilterMixin(LitElement)) {
                               draggable="true"
                               @dragstart="${this._dragStart}"
                               index="popular-${i}"
+                              data-testid="hax-gizmo-browser-popular-${gizmo.tag}"
                               label="${this._tileLabel(gizmo)}"
                               event-name="insert-tag"
                               event-data="${gizmo.tag}"
@@ -398,6 +408,7 @@ class HaxGizmoBrowser extends I18NMixin(SimpleFilterMixin(LitElement)) {
                               show-text-label
                               voice-command="insert ${gizmo.title}"
                               draggable="true"
+                              data-testid="hax-gizmo-browser-recent-${gizmo.tag}"
                               @dragstart="${this._dragStart}"
                               index="${i}"
                               label="${this._tileLabel(gizmo)}"
@@ -453,6 +464,7 @@ class HaxGizmoBrowser extends I18NMixin(SimpleFilterMixin(LitElement)) {
                                       show-text-label
                                       voice-command="insert ${gizmo.title}"
                                       draggable="true"
+                                      data-testid="hax-gizmo-browser-${this._testIdPart(tag)}-${gizmo.tag}"
                                       @dragstart="${this._dragStart}"
                                       index="${i}"
                                       label="${this._tileLabel(gizmo)}"

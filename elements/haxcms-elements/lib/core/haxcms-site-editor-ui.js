@@ -4649,6 +4649,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
             ></span>
             <simple-toolbar-button
               id="cancelbutton"
+              data-testid="haxcms-site-editor-ui-cancel"
               class="top-bar-button"
               icon="icons:cancel"
               icon-position="${this.getIconPosition(this.responsiveSize)}"
@@ -4669,6 +4670,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
               }"
               class="top-bar-button"
               id="editbutton"
+              data-testid="haxcms-site-editor-ui-edit-save"
               icon="${this.__editIcon}"
               icon-position="${this.getIconPosition(this.responsiveSize)}"
               @click="${this._editButtonTap}"
