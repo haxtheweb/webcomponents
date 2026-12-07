@@ -7,7 +7,8 @@ name: release
 # NOT publish to npm and holds no npm credentials. For the tag it
 #   1. creates a GitHub Release with auto-generated notes (merged PRs since the
 #      previous tag, grouped per .github/release.yml), and
-#   2. attaches a source archive of the tagged commit plus SHA256SUMS for it.
+#   2. attaches a source archive of the tagged commit, a CycloneDX SBOM
+#      (sbom.cdx.json, generated from yarn.lock), and SHA256SUMS for both.
 #
 # Signed tags are not handled here; see the PR description for the follow-up.
 on:
@@ -28,6 +29,23 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: Generate CycloneDX SBOM
+        # Same generator and flags as sbom.yml: parses yarn.lock directly, no
+        # install and no network lookups. Named sbom.cdx.json to match the
+        # haxcms-nodejs and haxcms-php release assets.
+        run: |
+          mkdir -p "$RUNNER_TEMP/release"
+          npx --yes @cyclonedx/cdxgen@12.8.5 \
+            -t js --no-recurse --no-install-deps --no-babel \
+            --project-name webcomponents \
+            -o "$RUNNER_TEMP/release/sbom.cdx.json" .
+          count=$(jq '.components | length' "$RUNNER_TEMP/release/sbom.cdx.json")
+          echo "SBOM components: $count"
+          test "$count" -gt 0
       - name: Build source archive and SHA256SUMS
         env:
           TAG: ${{ github.ref_name }}
@@ -36,7 +54,7 @@ jobs:
           git archive --format=tar.gz --prefix="webcomponents-${TAG}/" \
             -o "$RUNNER_TEMP/release/webcomponents-${TAG}.tar.gz" "$TAG"
           cd "$RUNNER_TEMP/release"
-          sha256sum "webcomponents-${TAG}.tar.gz" > SHA256SUMS
+          sha256sum "webcomponents-${TAG}.tar.gz" sbom.cdx.json > SHA256SUMS
           sha256sum --check SHA256SUMS
       - name: Create GitHub Release
         env:
@@ -47,11 +65,11 @@ jobs:
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
             echo "Release $TAG already exists; only refreshing its assets."
             gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber \
-              "webcomponents-${TAG}.tar.gz" SHA256SUMS
+              "webcomponents-${TAG}.tar.gz" sbom.cdx.json SHA256SUMS
           else
             prerelease=()
             case "$TAG" in *-*) prerelease=(--prerelease) ;; esac
             gh release create "$TAG" --repo "$GITHUB_REPOSITORY" \
               --verify-tag --title "$TAG" --generate-notes "${prerelease[@]}" \
-              "webcomponents-${TAG}.tar.gz" SHA256SUMS
+              "webcomponents-${TAG}.tar.gz" sbom.cdx.json SHA256SUMS
           fi
