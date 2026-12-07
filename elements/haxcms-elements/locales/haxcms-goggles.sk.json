@@ -7,7 +7,7 @@
   "lensFlagSay": "Šošovka vlajky. Vyberte časť, ktorú chcete nahlásiť alebo si ju priať.",
   "lensesOffSay": "Šošovky vypnuté. Systém funguje ako zvyčajne; okraje ukazujú, že okuliare sú stále nasadené.",
   "followingSay": "Sledujete {name}: všetko, čo vytvoril/a, je ohraničené. Kliknite na ľubovoľnú časť a uvidíte, kto ďalší ju vytvoril.",
-  "putOnSay": "Vidíte to, čo vidí Future Traveler. Ukážte na čokoľvek a uvidíte, ako je to vyrobené.",
+  "putOnSay": "Vidíte to, čo vidí Future Traveler. {lens}",
   "takeOffSay": "Okuliare dole.",
   "holdingSay": "Držím na {tag}. Stlačením Escape uvoľníte.",
   "seeItAlone": "Zobraziť samostatne",

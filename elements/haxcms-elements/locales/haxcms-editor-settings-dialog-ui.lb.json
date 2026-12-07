@@ -9,5 +9,6 @@
   "novice": "Ufänker",
   "expert": "Expert",
   "toolbarPreviewAlt": "Virschau vun der Beaarbechtungs-Toolbar fir {audience}",
-  "savingEditorSettingsFailed": "Späichere vun den Editor-Astellungen ass feelgeschloen: {error}"
+  "savingEditorSettingsFailed": "Späichere vun den Editor-Astellungen ass feelgeschloen: {error}",
+  "changed": "geännert"
 }

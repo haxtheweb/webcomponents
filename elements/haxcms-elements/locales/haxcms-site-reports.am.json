@@ -1,0 +1,20 @@
+{
+  "scope": "ወሰን",
+  "wholeSite": "ሙሉ ጣቢያ",
+  "thisPageAndBelow": "ይህ ገጽና ከሥሩ ያሉት",
+  "rescan": "እንደገና ቃኝ",
+  "exportCsv": "CSV ላክ",
+  "density": "የረድፍ ጥግግት",
+  "densityCompact": "የታመቀ",
+  "densityDefault": "ምቹ",
+  "densityRoomy": "ሰፊ",
+  "scanning": "ከ{total} {done} በመቃኘት ላይ…",
+  "loadingRules": "ደንቦችን በመጫን ላይ…",
+  "scanned": "{pages} ገጾች በአሳሽዎ ውስጥ {when} ተቃኝተዋል · ውጤቶቹ አይቀመጡም",
+  "scannedOne": "1 ገጽ በአሳሽዎ ውስጥ {when} ተቃኝቷል · ውጤቶቹ አይቀመጡም",
+  "justNow": "አሁን",
+  "minutesAgo": "ከ{n} ደቂቃ በፊት",
+  "scanFailed": "ቅኝቱ አልተጠናቀቀም።",
+  "tryAgain": "እንደገና ይሞክሩ",
+  "noScreen": "ይህ ማያ ገጽ ገና አይገኝም።"
+}

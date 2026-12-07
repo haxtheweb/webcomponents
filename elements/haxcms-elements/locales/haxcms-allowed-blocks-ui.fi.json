@@ -14,5 +14,13 @@
   "selectAllButton": "Valitse kaikki",
   "deselectAllButton": "Poista kaikki valinnat",
   "selectedOfAvailable": "{selected} valittu / {total} saatavilla",
-  "savingBlocksFailed": "Lohkojen tallennus epäonnistui: {error}"
+  "savingBlocksFailed": "Lohkojen tallennus epäonnistui: {error}",
+  "blockOff": "{title} pois",
+  "blockOn": "{title} käytössä",
+  "blocksChanged": "{count} lohkoa",
+  "changed": "muutettu",
+  "closePreview": "Sulje esikatselu",
+  "groupActions": "{category}-lohkot",
+  "groupCount": "{selected}/{total} käytössä",
+  "previewOf": "Esikatsele {title}"
 }

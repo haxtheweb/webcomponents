@@ -2,7 +2,8 @@
   "reorderThisItem": "Změnit pořadí této položky",
   "up": "Nahoru",
   "down": "Dolů",
-  "toggleExpand": "Přepnout rozbalení",
+  "showItemFields": "Zobrazit všechna pole této položky",
+  "hideItemFields": "Skrýt pole této položky",
   "copyThisItem": "Kopírovat tuto položku",
   "remove": "Odebrat"
 }

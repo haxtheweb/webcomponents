@@ -1,0 +1,20 @@
+{
+  "scope": "Oke",
+  "wholeSite": "Saịtị dum",
+  "thisPageAndBelow": "Ibe a na ndị dị n'okpuru ya",
+  "rescan": "Nyochaa ọzọ",
+  "exportCsv": "Bupụ CSV",
+  "density": "Njupụta ahịrị",
+  "densityCompact": "Kpakọrọ akpakọ",
+  "densityDefault": "Dị mma",
+  "densityRoomy": "Sara mbara",
+  "scanning": "Na-enyocha {done} n'ime {total}…",
+  "loadingRules": "Na-ebuga iwu…",
+  "scanned": "E nyochara ibe {pages} na ihe nchọgharị gị {when} · a naghị echekwa nsonaazụ",
+  "scannedOne": "E nyochara ibe 1 na ihe nchọgharị gị {when} · a naghị echekwa nsonaazụ",
+  "justNow": "ugbu a",
+  "minutesAgo": "nkeji {n} gara aga",
+  "scanFailed": "Nyocha ahụ emechaghị.",
+  "tryAgain": "Nwaa ọzọ",
+  "noScreen": "Ihuenyo a adịbeghị."
+}

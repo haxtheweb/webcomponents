@@ -22,6 +22,7 @@
   "didWhat": "Commit-e: {commits}. Çështje të hapura: {opened}. Çështje të mbyllura: {closed}.",
   "peopleCount": "{n} njerëz · {active} aktivë në {date}",
   "profile": "{name} në GitHub",
+  "story": "Historia dhe lidhjet e {name}",
   "agentsText": "Commit-e të shkruara nga agjentë AI, duke punuar në depot HAX me njerëzit që i drejtojnë, që nga {date}. Këtu numërohen së bashku, jo si njerëz.",
   "noPeople": "Nuk ka të dhëna për kontribuuesit në këtë burim.",
   "play": "Luaj",

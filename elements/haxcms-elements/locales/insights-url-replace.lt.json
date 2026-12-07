@@ -1,0 +1,17 @@
+{
+  "heading": "Pakeisti URL",
+  "hint": "Pakeisti atitinkančių nuorodų ir medijos šaltinių pradžią",
+  "find": "URL prasideda",
+  "findHelp": "Pavyzdžiui, https://media.example.edu/",
+  "replace": "Pakeisti į",
+  "replaceHelp": "Palikite tuščią, kad URL prasidėtų likusia dalimi",
+  "preview": "Rasti URL",
+  "matches": "{n} URL puslapiuose ({pages}) prasideda {find}.",
+  "matchesOne": "1 URL 1 puslapyje prasideda {find}.",
+  "matchesOnePage": "{n} URL 1 puslapyje prasideda {find}.",
+  "none": "Nėra svetainės keičiamų URL, prasidedančių {find}.",
+  "value": "Senas ir naujas URL",
+  "save": "Pakeisti URL",
+  "caption": "Keičiami URL",
+  "checkFirst": "Nauji URL prieš išsaugant netikrinami; išsaugoję paleiskite išorinių nuorodų patikrinimą, kad įsitikintumėte, jog jie atsako."
+}

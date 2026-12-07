@@ -2,7 +2,8 @@
   "reorderThisItem": "এই আইটেমের ক্রম বদলান",
   "up": "উপরে",
   "down": "নিচে",
-  "toggleExpand": "প্রসারণ টগল করুন",
+  "showItemFields": "এই আইটেমের সব ফিল্ড দেখান",
+  "hideItemFields": "এই আইটেমের ফিল্ড লুকান",
   "copyThisItem": "এই আইটেম কপি করুন",
   "remove": "সরান"
 }

@@ -42,5 +42,6 @@
   "loadFailed": "Ezin izan da kargatu",
   "reviewed": "Bisita berrikusita",
   "awaitingReview": "Bisita berrikusteko zain",
-  "stale": "Bisita zaharkituta egon daiteke"
+  "stale": "Bisita zaharkituta egon daiteke",
+  "topics": "Gaiak"
 }

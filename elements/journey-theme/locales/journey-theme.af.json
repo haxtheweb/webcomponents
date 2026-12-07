@@ -7,5 +7,7 @@
   "siteSections": "Webwerfafdelings",
   "pageOfTotal": "Bladsy {current} van {total}",
   "siteGenerated": "Webwerf gegenereer: {date}",
-  "licenseGraphic": "{license}-grafika"
+  "licenseGraphic": "{license}-grafika",
+  "addBanner": "Voeg 'n banier by",
+  "addBannerHint": "Dubbelklik, of los 'n prent hier"
 }

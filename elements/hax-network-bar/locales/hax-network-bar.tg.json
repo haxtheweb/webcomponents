@@ -23,6 +23,7 @@
   "x": "X",
   "demoLabel": "Дар бораи ин намоиш",
   "demoTag": "Намоиш",
+  "demoOptions": "Имконоти намоишӣ",
   "demoNotice": "Дар ин ҷо backend нест, бинобар ин ҳеҷ тағйироти шумо нигоҳ дошта намешавад.",
   "demoNoticeShort": "Ҳеҷ чиз нигоҳ дошта намешавад.",
   "githubLink": "HAX дар GitHub",

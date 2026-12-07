@@ -7,5 +7,7 @@
   "siteSections": "Sehemu za tovuti",
   "pageOfTotal": "Ukurasa {current} kati ya {total}",
   "siteGenerated": "Tovuti ilizalishwa: {date}",
-  "licenseGraphic": "Mchoro wa {license}"
+  "licenseGraphic": "Mchoro wa {license}",
+  "addBanner": "Ongeza bango",
+  "addBannerHint": "Bofya mara mbili, au dondosha picha hapa"
 }

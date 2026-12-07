@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Utforska webbplatsens API-kontrakt på {openapi}.",
   "learnMoreInTheHaxEcosystem": "Läs mer i HAX-ekosystemet:",
   "dataFormatsGuide": "Guide till dataformat",
-  "haxAiOverview": "Översikt över HAX AI"
+  "haxAiOverview": "Översikt över HAX AI",
+  "shortcutContextLabel": "Sammanhang för kortkommando"
 }

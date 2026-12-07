@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "选一个图标",
+  "searchIcons": "搜图标",
+  "noIcon": "呒没图标",
+  "noIconsFoundFor": "寻勿着 \"{search}\" 个图标",
+  "noIconsAvailable": "呒没好用个图标",
+  "showingIcons": "{total} 个图标当中个 {shown} 个"
+}

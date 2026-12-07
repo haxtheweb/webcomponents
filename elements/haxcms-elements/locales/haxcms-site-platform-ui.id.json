@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Mengizinkan penghapusan halaman dari tindakan halaman, tindakan kerangka, dan alur admin terkait.",
   "outlineDesignerFeatureLabel": "Perancang kerangka",
   "outlineDesignerFeatureDescription": "Mengaktifkan alat struktur situs, termasuk tindakan kerangka dan operasi admin Struktur.",
-  "styleGuideFeatureLabel": "Panduan gaya",
-  "styleGuideFeatureDescription": "Menampilkan akses Panduan Gaya di alat admin dan pintasan pencarian perintah.",
   "insightsFeatureLabel": "Laporan",
   "insightsFeatureDescription": "Mengaktifkan Laporan di admin dan pencarian perintah agar tampilan analitik dan wawasan tersedia.",
   "siteManifestFeatureLabel": "Pengaturan situs",
   "siteManifestFeatureDescription": "Mengontrol bagian Pengaturan Situs untuk konfigurasi Detail, Blok, dan Editor.",
   "themeManifestFeatureLabel": "Pengaturan tema",
   "themeManifestFeatureDescription": "Mengaktifkan bagian pengaturan Tampilan/Tema di administrasi situs.",
+  "paletteFeatureLabel": "Ubah palet",
+  "paletteFeatureDescription": "Memungkinkan pemilik situs mengubah palet warna. Matikan untuk mempertahankan palet yang ditetapkan Kit.",
   "authorManifestFeatureLabel": "Pengaturan penulis",
   "authorManifestFeatureDescription": "Mengaktifkan pengaturan profil penulis dan metadata penulis di administrasi situs.",
   "seoManifestFeatureLabel": "Pengaturan SEO",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Pencarian media daring",
   "onlineMediaFeatureDescription": "Mengaktifkan integrasi media daring dan sumber pencarian media jarak jauh.",
   "communityFeatureLabel": "Jangkauan komunitas",
-  "communityFeatureDescription": "Mengaktifkan konteks pencarian perintah terkait komunitas dan tindakan yang berorientasi jangkauan."
+  "communityFeatureDescription": "Mengaktifkan konteks pencarian perintah terkait komunitas dan tindakan yang berorientasi jangkauan.",
+  "changed": "diubah",
+  "featureOff": "{label} nonaktif",
+  "featureOn": "{label} aktif",
+  "featuresOnCount": "{on} dari {total} aktif"
 }

@@ -9,5 +9,6 @@
   "novice": "Bilow",
   "expert": "Khabiir",
   "toolbarPreviewAlt": "Hordhaca baarka qalabka tafatirka ee {audience}",
-  "savingEditorSettingsFailed": "Kaydinta dejimaha tifaftiraha way fashilantay: {error}"
+  "savingEditorSettingsFailed": "Kaydinta dejimaha tifaftiraha way fashilantay: {error}",
+  "changed": "la beddelay"
 }

@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Non se puido descargar o esqueleto do sitio.",
   "saveTemplateNotConfigured": "O punto final para gardar modelos non está configurado.",
   "savedToTemplates": "{siteName} gardado nos modelos!",
-  "unableToSaveTemplate": "Non se puido gardar o sitio como modelo."
+  "unableToSaveTemplate": "Non se puido gardar o sitio como modelo.",
+  "siteStatus": "Estado do sitio",
+  "pageCheckFix": "{count} por corrixir",
+  "pageCheckReview": "{count} por revisar",
+  "pageCheckClear": "Revisión da páxina sen incidencias",
+  "unpublishedChanges": "{count} sen publicar",
+  "published": "Publicado",
+  "pageCheckNotRun": "Revisión da páxina sen executar",
+  "runPageCheck": "Executar a revisión da páxina",
+  "archived": "Arquivado",
+  "restore": "Restaurar",
+  "siteRestored": "{siteName} restaurado",
+  "siteRestoreFailed": "Non foi posible restaurar {siteName}",
+  "siteDownloadFailed": "Non foi posible descargar {siteName}"
 }

@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "પેજ ક્રિયાઓ, રૂપરેખા ક્રિયાઓ અને સંબંધિત એડમિન પ્રવાહોમાંથી પેજ કાઢી નાખવાની મંજૂરી આપે છે.",
   "outlineDesignerFeatureLabel": "રૂપરેખા ડિઝાઇનર",
   "outlineDesignerFeatureDescription": "રૂપરેખા ક્રિયાઓ અને માળખા એડમિન ઑપરેશન્સ સહિત સાઇટ માળખાનાં સાધનો સક્ષમ કરે છે.",
-  "styleGuideFeatureLabel": "શૈલી માર્ગદર્શિકા",
-  "styleGuideFeatureDescription": "એડમિન સાધનો અને આદેશ શોધ શૉર્ટકટ્સમાં શૈલી માર્ગદર્શિકાની ઍક્સેસ બતાવે છે.",
   "insightsFeatureLabel": "અહેવાલો",
   "insightsFeatureDescription": "એડમિન અને આદેશ શોધમાં અહેવાલો સક્ષમ કરે છે જેથી એનાલિટિક્સ અને આંતરદૃષ્ટિ વ્યૂ ઉપલબ્ધ રહે.",
   "siteManifestFeatureLabel": "સાઇટ સેટિંગ્સ",
   "siteManifestFeatureDescription": "વિગતો, બ્લોક્સ અને એડિટર રૂપરેખાંકન માટે સાઇટ સેટિંગ્સ વિભાગોને નિયંત્રિત કરે છે.",
   "themeManifestFeatureLabel": "થીમ સેટિંગ્સ",
   "themeManifestFeatureDescription": "સાઇટ વહીવટમાં દેખાવ/થીમ સેટિંગ્સ વિભાગ સક્ષમ કરે છે.",
+  "paletteFeatureLabel": "પેલેટ બદલો",
+  "paletteFeatureDescription": "સાઇટ માલિકોને રંગ પેલેટ બદલવા દે છે. કિટ જે પેલેટ સેટ કરે તે રાખવા બંધ કરો.",
   "authorManifestFeatureLabel": "લેખક સેટિંગ્સ",
   "authorManifestFeatureDescription": "સાઇટ વહીવટમાં લેખક પ્રોફાઇલ અને લેખક મેટાડેટા સેટિંગ્સ સક્ષમ કરે છે.",
   "seoManifestFeatureLabel": "SEO સેટિંગ્સ",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "ઑનલાઇન મીડિયા શોધ",
   "onlineMediaFeatureDescription": "ઑનલાઇન મીડિયા સંકલનો અને દૂરસ્થ મીડિયા શોધ સ્રોતો સક્ષમ કરે છે.",
   "communityFeatureLabel": "સમુદાય સંપર્ક",
-  "communityFeatureDescription": "સમુદાય-સંબંધિત આદેશ શોધ સંદર્ભ અને સંપર્ક-લક્ષી ક્રિયાઓ સક્ષમ કરે છે."
+  "communityFeatureDescription": "સમુદાય-સંબંધિત આદેશ શોધ સંદર્ભ અને સંપર્ક-લક્ષી ક્રિયાઓ સક્ષમ કરે છે.",
+  "changed": "બદલાયું",
+  "featureOff": "{label} બંધ",
+  "featureOn": "{label} ચાલુ",
+  "featuresOnCount": "{total} માંથી {on} ચાલુ"
 }

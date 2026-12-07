@@ -2,7 +2,8 @@
   "reorderThisItem": "Endurraða þessu atriði",
   "up": "Upp",
   "down": "Niður",
-  "toggleExpand": "Víxla útfellingu",
+  "showItemFields": "Sýna alla reiti fyrir þetta atriði",
+  "hideItemFields": "Fela reiti fyrir þetta atriði",
   "copyThisItem": "Afrita þetta atriði",
   "remove": "Fjarlægja"
 }

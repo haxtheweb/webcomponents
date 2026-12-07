@@ -148,15 +148,5 @@
   "hair6": "טורקיז",
   "hair7": "אינדיגו",
   "hair8": "חום",
-  "hair9": "בלונד",
-  "look": "מראה",
-  "style": "סגנון",
-  "gear": "ציוד",
-  "extras": "תוספות",
-  "body": "גוף",
-  "faceItem": "משקפיים",
-  "accessory": "צווארון/עניבה",
-  "previous": "{name} הקודם",
-  "next": "{name} הבא",
-  "variant": "{current} מתוך {total}"
+  "hair9": "בלונד"
 }

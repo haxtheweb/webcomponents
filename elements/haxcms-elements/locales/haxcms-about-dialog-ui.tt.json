@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Сайт API килешүен {openapi} адресында өйрәнегез.",
   "learnMoreInTheHaxEcosystem": "HAX экосистемасында күбрәк белегез:",
   "dataFormatsGuide": "Мәгълүмат форматлары кулланмасы",
-  "haxAiOverview": "HAX AI күзәтүе"
+  "haxAiOverview": "HAX AI күзәтүе",
+  "shortcutContextLabel": "Кыска юл контексты"
 }

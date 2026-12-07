@@ -1,7 +1,7 @@
 {
   "lerna": "3.4.0",
   "packages": ["elements/*", "tools/*"],
-  "version": "26.11.0",
+  "version": "26.12.0",
   "npmClient": "yarn",
   "workspaces": ["elements/*", "tools/*"]
 }

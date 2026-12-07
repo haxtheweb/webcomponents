@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Bezonas vian atenton",
+  "needsAttentionLabel": "Bezonas vian atenton: {summary}",
+  "pageCheck": "Paĝokontrolo",
+  "notPublished": "Ankoraŭ ne publikigita",
+  "sitesToFix": "{count} retejoj riparendaj",
+  "siteToFix": "1 retejo riparenda",
+  "sitesToReview": "{count} reviziendaj",
+  "sitesUnpublished": "{count} kun nepublikigitaj ŝanĝoj",
+  "allClear": "Ĉiuj viaj retejoj estas en ordo",
+  "nothingYet": "Nenio bezonas vian atenton",
+  "pageCheckFix": "Paĝokontrolo: {count} riparendaj",
+  "pageCheckReview": "Paĝokontrolo: {count} reviziendaj",
+  "unpublishedChange": "1 nepublikigita ŝanĝo",
+  "unpublishedChanges": "{count} nepublikigitaj ŝanĝoj"
+}

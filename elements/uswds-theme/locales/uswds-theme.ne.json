@@ -7,5 +7,8 @@
   "toggleDarkMode": "डार्क मोड खोल्नुहोस्/बन्द गर्नुहोस्",
   "pageNavigation": "पृष्ठ नेभिगेसन",
   "menu": "मेनु",
-  "close": "बन्द गर्नुहोस्"
+  "close": "बन्द गर्नुहोस्",
+  "footerNavigation": "फुटर नेभिगेसन",
+  "primaryNavigation": "मुख्य नेभिगेसन",
+  "returnToTop": "माथि फर्कनुहोस्"
 }

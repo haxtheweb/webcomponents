@@ -7,5 +7,8 @@
   "toggleDarkMode": "Alternar modo oscuro",
   "pageNavigation": "Navegación de la página",
   "menu": "Menú",
-  "close": "Cerrar"
+  "close": "Cerrar",
+  "footerNavigation": "Navegación del pie de página",
+  "primaryNavigation": "Navegación principal",
+  "returnToTop": "Volver arriba"
 }

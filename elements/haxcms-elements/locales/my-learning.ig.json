@@ -136,5 +136,15 @@
   "outlinePagesCount": "Peeji {count}",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% emechaala",
-  "outlineComplete": "Emechaala"
+  "outlineComplete": "Emechaala",
+  "mapNothingTracked": "Ọ dịghị ihe n'ibe a a na-esochi, ya mere ọ na-egosi dị ka a gara ya, ọ bụghị dị ka emechaala.",
+  "mapOutlineKey": "Akụkụ nke",
+  "mapRelatedKey": "Ibe metụtara",
+  "mapRelatedTo": "Metụtara: {names}",
+  "mapShowRelated": "Gosi ibe metụtara",
+  "tableRelated": "Ibe metụtara",
+  "zoom": "Bulie",
+  "zoomFit": "Gosi maapụ dum",
+  "zoomIn": "Mee ka ọ buo ibu",
+  "zoomOut": "Mee ka ọ dị nta"
 }

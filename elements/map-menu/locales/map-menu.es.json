@@ -1,8 +1,3 @@
 {
-  "pageIsUnpublished": "La página no está publicada",
-  "progressDone": "Completado",
-  "progressInProgress": "En curso",
-  "progressVisited": "Visitado",
-  "progressPercentComplete": "{percent}% completado",
-  "progressComplete": "Completado"
+  "pageIsUnpublished": "La página no está publicada"
 }

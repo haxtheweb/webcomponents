@@ -14,5 +14,13 @@
   "selectAllButton": "ყველას არჩევა",
   "deselectAllButton": "არჩევის მოხსნა ყველაზე",
   "selectedOfAvailable": "არჩეულია {selected} / ხელმისაწვდომია {total}",
-  "savingBlocksFailed": "ბლოკების შენახვა ვერ მოხერხდა: {error}"
+  "savingBlocksFailed": "ბლოკების შენახვა ვერ მოხერხდა: {error}",
+  "blockOff": "{title} გამორთულია",
+  "blockOn": "{title} ჩართულია",
+  "blocksChanged": "{count} ბლოკი",
+  "changed": "შეცვლილია",
+  "closePreview": "გადახედვის დახურვა",
+  "groupActions": "{category} ბლოკები",
+  "groupCount": "ჩართულია {selected} / {total}",
+  "previewOf": "{title}-ის გადახედვა"
 }

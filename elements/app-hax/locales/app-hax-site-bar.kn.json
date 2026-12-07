@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "ಸೈಟ್ ಸ್ಕೆಲಿಟನ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.",
   "saveTemplateNotConfigured": "ಟೆಂಪ್ಲೇಟ್ ಉಳಿಸುವ ಎಂಡ್‌ಪಾಯಿಂಟ್ ಕಾನ್ಫಿಗರ್ ಆಗಿಲ್ಲ.",
   "savedToTemplates": "{siteName} ಟೆಂಪ್ಲೇಟ್‌ಗಳಿಗೆ ಉಳಿಸಲಾಗಿದೆ!",
-  "unableToSaveTemplate": "ಸೈಟ್ ಅನ್ನು ಟೆಂಪ್ಲೇಟ್ ಆಗಿ ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ."
+  "unableToSaveTemplate": "ಸೈಟ್ ಅನ್ನು ಟೆಂಪ್ಲೇಟ್ ಆಗಿ ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.",
+  "siteStatus": "ಸೈಟ್ ಸ್ಥಿತಿ",
+  "pageCheckFix": "ಸರಿಪಡಿಸಬೇಕಾದವು {count}",
+  "pageCheckReview": "ಪರಿಶೀಲಿಸಬೇಕಾದವು {count}",
+  "pageCheckClear": "ಪುಟ ಪರಿಶೀಲನೆ ಸರಿಯಾಗಿದೆ",
+  "unpublishedChanges": "ಪ್ರಕಟಿಸದವು {count}",
+  "published": "ಪ್ರಕಟಿಸಲಾಗಿದೆ",
+  "pageCheckNotRun": "ಪುಟ ಪರಿಶೀಲನೆ ನಡೆಸಿಲ್ಲ",
+  "runPageCheck": "ಪುಟ ಪರಿಶೀಲನೆ ನಡೆಸಿ",
+  "archived": "ಆರ್ಕೈವ್ ಮಾಡಲಾಗಿದೆ",
+  "restore": "ಮರುಸ್ಥಾಪಿಸಿ",
+  "siteRestored": "{siteName} ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ",
+  "siteRestoreFailed": "{siteName} ಅನ್ನು ಮರುಸ್ಥಾಪಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ",
+  "siteDownloadFailed": "{siteName} ಅನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ"
 }

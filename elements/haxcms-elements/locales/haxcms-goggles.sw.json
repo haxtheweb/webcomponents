@@ -7,7 +7,7 @@
   "lensFlagSay": "Lenzi ya bendera. Chagua kipande unachotaka kuripoti au kutamani.",
   "lensesOffSay": "Lenzi zimezimwa. Mfumo unafanya kazi kama kawaida; fremu zinaonyesha miwani bado imevaliwa.",
   "followingSay": "Unamfuata {name}: kila kitu alichotengeneza kimezungushiwa mstari. Bofya kipande chochote uone nani mwingine alikitengeneza.",
-  "putOnSay": "Unaona kile Future Traveler anachoona. Elekeza kwenye chochote uone jinsi kilivyotengenezwa.",
+  "putOnSay": "Unaona kile anachokiona Future Traveler. {lens}",
   "takeOffSay": "Miwani imevuliwa.",
   "holdingSay": "Imeshikiliwa kwenye {tag}. Bonyeza Escape kuachilia.",
   "seeItAlone": "Kione peke yake",

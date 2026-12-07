@@ -1,0 +1,17 @@
+{
+  "heading": "替换网址",
+  "hint": "改符合个链接搭媒体来源个开头",
+  "find": "网址开头是",
+  "findHelp": "比方讲 https://media.example.edu/",
+  "replace": "替换成",
+  "replaceHelp": "留空，网址就从剩下个部分开始",
+  "preview": "寻网址",
+  "matches": "{pages} 只页面浪有 {n} 个网址以 {find} 开头。",
+  "matchesOne": "1 只页面浪有 1 个网址以 {find} 开头。",
+  "matchesOnePage": "1 只页面浪有 {n} 个网址以 {find} 开头。",
+  "none": "站点好改个网址当中呒没以 {find} 开头个。",
+  "value": "老网址搭新网址",
+  "save": "替换网址",
+  "caption": "要替换个网址",
+  "checkFirst": "保存前勿会检查新网址；保存以后跑一趟外部链接检查，确认伊拉有回应。"
+}

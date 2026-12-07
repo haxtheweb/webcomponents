@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "เลือกไอคอน",
+  "searchIcons": "ค้นหาไอคอน",
+  "noIcon": "ไม่มีไอคอน",
+  "noIconsFoundFor": "ไม่พบไอคอนสำหรับ \"{search}\"",
+  "noIconsAvailable": "ไม่มีไอคอนให้ใช้",
+  "showingIcons": "{shown} จาก {total} ไอคอน"
+}

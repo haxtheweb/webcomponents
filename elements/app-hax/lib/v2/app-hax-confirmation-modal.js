@@ -144,6 +144,10 @@ export class AppHaxConfirmationModal extends I18NMixin(DDDSuper(LitElement)) {
     this._cancelClicked = false;
     this._closedHandled = false;
     this.open = true;
+    // something is about to be lost: warn
+    if (this.dangerous && store.appEl && store.appEl.playSound) {
+      store.appEl.playSound("warn");
+    }
     const show = () => {
       const dialog = this._dialog();
       if (dialog && !dialog.open && typeof dialog.showModal === "function") {
@@ -221,9 +225,9 @@ export class AppHaxConfirmationModal extends I18NMixin(DDDSuper(LitElement)) {
     } else {
       document.body.style.overflow = "";
     }
-    // Play a single success sound on confirm
+    // Play a single sound on confirm: a delete for dangerous actions
     if (store.appEl && store.appEl.playSound) {
-      store.appEl.playSound("success");
+      store.appEl.playSound(this.dangerous ? "delete" : "success");
     }
     if (this.confirmAction && typeof this.confirmAction === "function") {
       this.confirmAction();

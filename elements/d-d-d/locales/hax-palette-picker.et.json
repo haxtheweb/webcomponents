@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "Praegu aktiivne ja valitud palett",
   "currentlyActivePalette": "Praegu aktiivne palett",
   "selectedPaletteToApply": "Rakendamiseks valitud palett",
-  "paletteNumber": "Palett {number}"
+  "paletteNumber": "Palett {number}",
+  "activePaletteLabel": "Aktiivne palett",
+  "colorNumber": "Värv {number}"
 }

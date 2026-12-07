@@ -7,5 +7,8 @@
   "toggleDarkMode": "تبديل الوضع الداكن",
   "pageNavigation": "التنقل بين الصفحات",
   "menu": "القائمة",
-  "close": "إغلاق"
+  "close": "إغلاق",
+  "footerNavigation": "التنقل في التذييل",
+  "primaryNavigation": "التنقل الرئيسي",
+  "returnToTop": "العودة إلى الأعلى"
 }

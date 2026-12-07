@@ -7,5 +7,7 @@
   "siteSections": "საიტის განყოფილებები",
   "pageOfTotal": "გვერდი {current} / {total}",
   "siteGenerated": "საიტი გენერირებულია: {date}",
-  "licenseGraphic": "{license} — გრაფიკა"
+  "licenseGraphic": "{license} — გრაფიკა",
+  "addBanner": "ბანერის დამატება",
+  "addBannerHint": "ორჯერ დააწკაპუნეთ ან ჩააგდეთ სურათი აქ"
 }

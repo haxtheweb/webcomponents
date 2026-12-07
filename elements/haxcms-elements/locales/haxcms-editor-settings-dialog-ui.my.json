@@ -9,5 +9,6 @@
   "novice": "စတင်သူ",
   "expert": "ကျွမ်းကျင်သူ",
   "toolbarPreviewAlt": "{audience} တည်းဖြတ်ရေး ကိရိယာဘား အစမ်းကြည့်ရှုမှု",
-  "savingEditorSettingsFailed": "တည်းဖြတ်ကိရိယာ ဆက်တင်များ သိမ်းခြင်း မအောင်မြင်ပါ: {error}"
+  "savingEditorSettingsFailed": "တည်းဖြတ်ကိရိယာ ဆက်တင်များ သိမ်းခြင်း မအောင်မြင်ပါ: {error}",
+  "changed": "ပြောင်းလဲထားသည်"
 }

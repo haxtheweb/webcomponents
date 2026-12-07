@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} หน้า",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "เสร็จสมบูรณ์ {percent}%",
-  "outlineComplete": "เสร็จสมบูรณ์"
+  "outlineComplete": "เสร็จสมบูรณ์",
+  "mapNothingTracked": "ไม่มีสิ่งใดในหน้านี้ที่ถูกติดตาม จึงแสดงเป็นเยี่ยมชมแล้ว ไม่ใช่เสร็จแล้ว",
+  "mapOutlineKey": "ส่วนหนึ่งของ",
+  "mapRelatedKey": "หน้าที่เกี่ยวข้อง",
+  "mapRelatedTo": "เกี่ยวข้องกับ: {names}",
+  "mapShowRelated": "แสดงหน้าที่เกี่ยวข้อง",
+  "tableRelated": "หน้าที่เกี่ยวข้อง",
+  "zoom": "ซูม",
+  "zoomFit": "พอดีกับทั้งแผนที่",
+  "zoomIn": "ขยาย",
+  "zoomOut": "ย่อ"
 }

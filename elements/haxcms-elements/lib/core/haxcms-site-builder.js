@@ -8,9 +8,9 @@ import { encapScript, findTagsInHTML } from "@haxtheweb/utils/lib/safe-html.js";
 import { wipeSlot } from "@haxtheweb/utils/lib/slot.js";
 import { varExists } from "@haxtheweb/utils/lib/object-path.js";
 import {
-  localStorageSet,
-  localStorageGet,
-} from "@haxtheweb/utils/lib/storage.js";
+  readPreference,
+  writePreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 import { buildPageContentHTML } from "./utils/page-content-html.js";
 import { removeEditorArtifacts } from "./utils/editor-artifacts.js";
 import {
@@ -19,7 +19,11 @@ import {
   sanitizeNodeTree,
 } from "@haxtheweb/utils/lib/sanitize.js";
 import { autorun, toJS } from "mobx";
-import { store, HAXcmsStore } from "./haxcms-site-store.js";
+import {
+  store,
+  HAXcmsStore,
+  applySiteColorScheme,
+} from "./haxcms-site-store.js";
 import { HaxConsent } from "@haxtheweb/utils/lib/hax-consent.js";
 import {
   adoptHeldIframes,
@@ -40,6 +44,10 @@ import {
 // right-to-left primary language subtags, so the site direction is known
 // without fetching the language registry (same list the backends use for
 // exports); the registry, when already loaded, covers the rest
+// how long a page body fetched ahead of a visit stays usable, and how long
+// the visitor stays on a page before next and previous are warmed
+const WARM_PAGE_TTL = 120000;
+const SIBLING_WARM_DELAY = 600;
 const RTL_LANGUAGES = [
   "ar",
   "arc",
@@ -56,6 +64,12 @@ const RTL_LANGUAGES = [
   "yi",
 ];
 import { whenIdle } from "@haxtheweb/utils/lib/idle.js";
+import {
+  onNavigationIntent,
+  requestedPreload,
+  siteRootOf,
+  speculate,
+} from "./utils/HAXCMSNavigationPreload.js";
 import { applySvgContrast } from "@haxtheweb/utils/lib/svg-contrast.js";
 import "@haxtheweb/replace-tag/replace-tag.js";
 // toggle store darkmode
@@ -347,6 +361,151 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
       return;
     }
     this.manifest = { ...data };
+    // bodies warmed against the old outline may be stale
+    if (this.__warmPages) {
+      this.__warmPages.clear();
+    }
+  }
+  /**
+   * The address loadPageData fetches for a page body at location.
+   */
+  _pageBodyUrl(location) {
+    let url = `${this.outlineLocation}${location}`;
+    if (this._timeStamp) {
+      url += (url.indexOf("?") !== -1 ? "&" : "?") + this._timeStamp;
+    }
+    return url;
+  }
+  /**
+   * The warmed response for url, if one is still fresh; it is handed out once.
+   */
+  _takeWarmPage(url) {
+    const warm = this.__warmPages.get(url);
+    if (!warm) {
+      return null;
+    }
+    this.__warmPages.delete(url);
+    if (Date.now() - warm.at > WARM_PAGE_TTL) {
+      return null;
+    }
+    return warm.response.then((r) => r.clone());
+  }
+  /**
+   * Fetch a page's body before it is visited, and import the custom elements
+   * it uses, so going there swaps content in without a network wait
+   * (haxtheweb/issues#3468). Skipped while logged in: an editor's pages
+   * change under them, and a warmed copy could be older than a save.
+   */
+  preloadPage(item) {
+    if (
+      !item ||
+      !item.location ||
+      item.id === store.activeId ||
+      this.isLoggedIn ||
+      isNestedSiteBuilder(this) ||
+      item.location === "hax-internal-route.html"
+    ) {
+      return false;
+    }
+    const url = this._pageBodyUrl(item.location);
+    if (this.__warmPages.has(url)) {
+      return false;
+    }
+    const response = fetch(url).then((r) => {
+      if (!r.ok) {
+        this.__warmPages.delete(url);
+        return r;
+      }
+      r.clone()
+        .text()
+        .then((body) => this._defineAhead(body))
+        .catch(() => {});
+      return r;
+    });
+    response.catch(() => this.__warmPages.delete(url));
+    this.__warmPages.set(url, { at: Date.now(), response });
+    return true;
+  }
+  /**
+   * Ask the autoloader for the definitions a page body needs, the same way it
+   * does when the body is inserted. The body is only parsed into an inert
+   * template to read tag names; it is never inserted or run.
+   */
+  _defineAhead(body) {
+    const autoload = globalThis.WCAutoload;
+    const loader =
+      autoload && typeof autoload.requestAvailability === "function"
+        ? autoload.requestAvailability()
+        : null;
+    if (!loader || typeof loader.processNewElement !== "function") {
+      return;
+    }
+    const tpl = globalThis.document.createElement("template");
+    // eslint-disable-next-line haxtheweb-html/unsanitized-html-sink -- inert template: parsed only to read tag names, never inserted or run
+    tpl.innerHTML = body;
+    const seen = new Set();
+    tpl.content.querySelectorAll("*").forEach((el) => {
+      const tag = el.tagName.toLowerCase();
+      if (
+        tag.includes("-") &&
+        !seen.has(tag) &&
+        !globalThis.customElements.get(tag)
+      ) {
+        seen.add(tag);
+        loader.processNewElement(el);
+      }
+    });
+  }
+  /**
+   * The outline item a link to this site points at, or null.
+   */
+  _itemForHref(href) {
+    const items = (store.manifest && store.manifest.items) || [];
+    if (!items.length) {
+      return null;
+    }
+    let to;
+    try {
+      to = new URL(href, globalThis.document.baseURI);
+    } catch {
+      return null;
+    }
+    const base = new URL(globalThis.document.baseURI).pathname;
+    if (
+      to.origin !== globalThis.location.origin ||
+      !to.pathname.startsWith(base)
+    ) {
+      return null;
+    }
+    const slug = decodeURIComponent(to.pathname.slice(base.length)).replace(
+      /\/$/,
+      "",
+    );
+    if (slug === "" || slug === "index.html") {
+      return items[0];
+    }
+    return items.find((item) => item.slug === slug) || null;
+  }
+  /**
+   * What a wanted link (hover, focus, touch) gets: a page of this site has
+   * its body warmed; another HAXcms site, or a link that asks for it with
+   * data-hax-preload, is prefetched or prerendered.
+   */
+  _linkWanted(link) {
+    const asked = requestedPreload(link);
+    if (asked) {
+      speculate(link.href, asked);
+      return;
+    }
+    const item = this._itemForHref(link.href);
+    if (item) {
+      this.preloadPage(toJS(item));
+      return;
+    }
+    const toSite = siteRootOf(link.href);
+    if (toSite && toSite !== siteRootOf(globalThis.location.href)) {
+      speculate(link.href, "prefetch");
+    }
   }
   hashCode(s) {
     return s.split("").reduce((a, b) => {
@@ -468,8 +627,18 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
       // the HTML parser closed the <p> before the <ul>; keep that structure
       frag.appendChild(p);
       frag.appendChild(ul);
+      // the lost page: the Future Traveler's flashlight and ways back. The
+      // plain list above is its light DOM, shown until it loads (or if it
+      // can't) and to anything reading the page without running it
+      const view = doc.createElement("site-lost-page");
+      view.missed = route.replace(/^\/+/, "");
+      view.from = this.__lastPage || null;
+      view.appendChild(frag);
       wipeSlot(store.themeElement, "*");
-      store.themeElement.appendChild(frag);
+      store.themeElement.appendChild(view);
+      import("./ui/site-lost-page.js").catch(() => {
+        // the plain list stays
+      });
       this._setThemeBusyState(false);
     }
   }
@@ -538,7 +707,9 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
       this.loading = false;
       this._runPendingPageLoad(requestedLocation, requestedItemId);
     } else {
-      await fetch(url, fetchOptions)
+      // a body warmed on intent is used once; a forced fresh load never is
+      const warm = fetchOptions.cache ? null : this._takeWarmPage(url);
+      await (warm || fetch(url, fetchOptions))
         .then((response) => {
           if (response.ok) {
             return response.text();
@@ -1038,6 +1209,10 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
       if (typeof this._networkBar === "function") {
         this._networkBar(newValue);
       }
+      // a new theme has no content; the 404 is drawn here, not fetched
+      if (store.activeId === "404") {
+        this.display404Error();
+      }
     }
   }
   /**
@@ -1270,6 +1445,9 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
     this.__activeItemId = null;
     this.__pendingPageLoad = false;
     this.windowControllers = new AbortController();
+    // page bodies fetched ahead of a visit (hover, focus, next/previous),
+    // keyed by the exact URL loadPageData asks for
+    this.__warmPages = new Map();
     this.t = {
       ...super.t,
       pageNotFound: "Page not found",
@@ -1363,7 +1541,7 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
     // in-case we miss the initial state as opposed to a change event.
     // Only apply the platform preference on a first-ever visit (no stored
     // choice) so we never clobber an explicit light/dark override.
-    if (localStorageGet("app-hax-darkMode", null) === null) {
+    if (readPreference("hax.darkMode", null) === null) {
       store.darkMode = globalThis.matchMedia
         ? globalThis.matchMedia("(prefers-color-scheme: dark)").matches
         : false;
@@ -1384,13 +1562,9 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
       Promise.resolve().then(() => {
         // preview's light / dark switch is for the preview only; never save it
         if (!store.previewMode && !store.inPreviewFrame) {
-          localStorageSet("app-hax-darkMode", _mobx_val_0);
+          writePreference("hax.darkMode", _mobx_val_0);
         }
-        if (_mobx_val_1) {
-          globalThis.document.body.classList.add("dark-mode");
-        } else {
-          globalThis.document.body.classList.remove("dark-mode");
-        }
+        applySiteColorScheme(_mobx_val_1);
         this._checkSvgContrast();
       });
     });
@@ -1477,6 +1651,29 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
     );
     // toast loads on first use or on idle, never on the first-paint path
     this._installLazyToast();
+    // haxtheweb/issues#3468: preload what the visitor is about to open
+    if (!isNestedSiteBuilder(this)) {
+      this.__disposer.push(
+        onNavigationIntent((link) => this._linkWanted(link)),
+      );
+      // next and previous are the likeliest next step: warm their bodies
+      // once the visitor has settled on a page
+      this.__disposer.push(
+        autorun(() => {
+          const siblings = toJS(store.siblingsPrevNext);
+          clearTimeout(this.__siblingWarmTimer);
+          if (!siblings) {
+            return;
+          }
+          this.__siblingWarmTimer = setTimeout(() => {
+            whenIdle(() => {
+              this.preloadPage(siblings.next);
+              this.preloadPage(siblings.prev);
+            });
+          }, SIBLING_WARM_DELAY);
+        }),
+      );
+    }
     // dyanmcially import the editor builder which figures out if we should have one
     if (this._needsEditorBuilder()) {
       // prettier-ignore
@@ -1589,6 +1786,13 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
           const _mobx_val_0 = toJS(store.activeItem);
           Promise.resolve().then(() => {
             const activeItem = _mobx_val_0;
+            // the last real page, so the 404 can say where a visitor came from
+            if (activeItem && activeItem.id && !activeItem._internalRoute) {
+              this.__lastPage = {
+                title: activeItem.title,
+                slug: activeItem.slug,
+              };
+            }
             if (!activeItem || !activeItem.id) {
               this.__activeItemId = null;
             } else if (activeItem.id !== this.__activeItemId) {
@@ -1660,6 +1864,7 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
     }
   }
   disconnectedCallback() {
+    clearTimeout(this.__siblingWarmTimer);
     if (this.__themePaletteReapplyTimer) {
       clearTimeout(this.__themePaletteReapplyTimer);
       this.__themePaletteReapplyTimer = null;

@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Εξερευνήστε το συμβόλαιο API του ιστοτόπου στο {openapi}.",
   "learnMoreInTheHaxEcosystem": "Μάθετε περισσότερα στο οικοσύστημα HAX:",
   "dataFormatsGuide": "Οδηγός μορφών δεδομένων",
-  "haxAiOverview": "Επισκόπηση AI του HAX"
+  "haxAiOverview": "Επισκόπηση AI του HAX",
+  "shortcutContextLabel": "Πλαίσιο συντόμευσης"
 }

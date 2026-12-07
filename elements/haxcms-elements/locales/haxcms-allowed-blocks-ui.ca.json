@@ -14,5 +14,13 @@
   "selectAllButton": "Selecciona-ho tot",
   "deselectAllButton": "Desselecciona-ho tot",
   "selectedOfAvailable": "{selected} seleccionats / {total} disponibles",
-  "savingBlocksFailed": "Ha fallat el desament dels blocs: {error}"
+  "savingBlocksFailed": "Ha fallat el desament dels blocs: {error}",
+  "blockOff": "{title} desactivat",
+  "blockOn": "{title} activat",
+  "blocksChanged": "{count} blocs",
+  "changed": "canviat",
+  "closePreview": "Tanca la previsualització",
+  "groupActions": "Blocs de {category}",
+  "groupCount": "{selected} de {total} activats",
+  "previewOf": "Previsualitza {title}"
 }

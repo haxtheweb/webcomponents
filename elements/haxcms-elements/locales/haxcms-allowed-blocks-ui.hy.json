@@ -14,5 +14,13 @@
   "selectAllButton": "Ընտրել բոլորը",
   "deselectAllButton": "Ապաընտրել բոլորը",
   "selectedOfAvailable": "Ընտրված է {selected} / հասանելի է {total}",
-  "savingBlocksFailed": "Բլոկների պահպանումը ձախողվեց՝ {error}"
+  "savingBlocksFailed": "Բլոկների պահպանումը ձախողվեց՝ {error}",
+  "blockOff": "{title}՝ անջատված",
+  "blockOn": "{title}՝ միացված",
+  "blocksChanged": "{count} բլոկ",
+  "changed": "փոփոխված",
+  "closePreview": "Փակել նախադիտումը",
+  "groupActions": "{category} բլոկներ",
+  "groupCount": "{selected}-ը {total}-ից միացված",
+  "previewOf": "Նախադիտել {title}-ը"
 }

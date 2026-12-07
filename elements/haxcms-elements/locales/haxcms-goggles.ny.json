@@ -7,7 +7,7 @@
   "lensFlagSay": "Lenzi ya chizindikiro. Sankhani chigawo chomwe mukufuna kunena kapena kukhumba.",
   "lensesOffSay": "Malenzi azimitsidwa. Dongosolo limagwira ntchito mwachizolowezi; m'mbali zikuwonetsa kuti magalasi akadali oyaka.",
   "followingSay": "Kutsatira {name}: chilichonse chomwe anapanga chalembedwa mzere. Dinani chigawo chilichonse kuti muwone ena omwe anachipanga.",
-  "putOnSay": "Mukuwona zomwe Future Traveler akuwona. Lozani chilichonse kuti muwone momwe chinapangidwira.",
+  "putOnSay": "Mukuwona zomwe Future Traveler akuwona. {lens}",
   "takeOffSay": "Magalasi azimitsidwa.",
   "holdingSay": "Kugwira {tag}. Dinani Escape kuti musiye.",
   "seeItAlone": "Chiwoneni chokha",

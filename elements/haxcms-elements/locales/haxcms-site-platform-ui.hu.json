@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Lehetővé teszi oldalak törlését az oldalműveletekből, a vázlatműveletekből és a kapcsolódó adminisztrációs folyamatokból.",
   "outlineDesignerFeatureLabel": "Vázlattervező",
   "outlineDesignerFeatureDescription": "Engedélyezi a webhelyszerkezeti eszközöket, beleértve a vázlatműveleteket és a Szerkezet adminisztrációs műveleteket.",
-  "styleGuideFeatureLabel": "Stílusútmutató",
-  "styleGuideFeatureDescription": "Megjeleníti a Stílusútmutató elérését az adminisztrációs eszközökben és a parancskereső gyorsparancsaiban.",
   "insightsFeatureLabel": "Jelentések",
   "insightsFeatureDescription": "Engedélyezi a Jelentéseket az adminisztrációban és a parancskeresőben, így elérhetők az analitikai és elemzési nézetek.",
   "siteManifestFeatureLabel": "Webhelybeállítások",
   "siteManifestFeatureDescription": "A Webhelybeállítások Részletek, Blokkok és Szerkesztő konfigurációs szakaszait vezérli.",
   "themeManifestFeatureLabel": "Témabeállítások",
   "themeManifestFeatureDescription": "Engedélyezi a Megjelenés/Téma beállítási szakaszt a webhely adminisztrációjában.",
+  "paletteFeatureLabel": "Paletta módosítása",
+  "paletteFeatureDescription": "Lehetővé teszi a webhelytulajdonosoknak a színpaletta módosítását. Kapcsolja ki, hogy a készlet által beállított paletta maradjon.",
   "authorManifestFeatureLabel": "Szerzői beállítások",
   "authorManifestFeatureDescription": "Engedélyezi a szerzői profil és a szerzői metaadatok beállításait a webhely adminisztrációjában.",
   "seoManifestFeatureLabel": "SEO-beállítások",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Online médiakeresés",
   "onlineMediaFeatureDescription": "Engedélyezi az online médiaintegrációkat és a távoli médiakeresési forrásokat.",
   "communityFeatureLabel": "Közösségi kapcsolattartás",
-  "communityFeatureDescription": "Engedélyezi a közösséggel kapcsolatos parancskeresési kontextust és a kapcsolattartási műveleteket."
+  "communityFeatureDescription": "Engedélyezi a közösséggel kapcsolatos parancskeresési kontextust és a kapcsolattartási műveleteket.",
+  "changed": "módosítva",
+  "featureOff": "{label} ki",
+  "featureOn": "{label} be",
+  "featuresOnCount": "{on} / {total} bekapcsolva"
 }

@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Inahitaji umakini wako",
+  "needsAttentionLabel": "Inahitaji umakini wako: {summary}",
+  "pageCheck": "Ukaguzi wa ukurasa",
+  "notPublished": "Bado haijachapishwa",
+  "sitesToFix": "Tovuti {count} za kurekebisha",
+  "siteToFix": "Tovuti 1 ya kurekebisha",
+  "sitesToReview": "{count} za kukagua",
+  "sitesUnpublished": "{count} zenye mabadiliko ambayo hayajachapishwa",
+  "allClear": "Tovuti zako zote ziko sawa",
+  "nothingYet": "Hakuna kinachohitaji umakini wako",
+  "pageCheckFix": "Ukaguzi wa ukurasa: {count} za kurekebisha",
+  "pageCheckReview": "Ukaguzi wa ukurasa: {count} za kukagua",
+  "unpublishedChange": "Badiliko 1 ambalo halijachapishwa",
+  "unpublishedChanges": "Mabadiliko {count} ambayo hayajachapishwa"
+}

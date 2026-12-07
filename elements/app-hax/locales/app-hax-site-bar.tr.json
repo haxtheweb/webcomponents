@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Site iskeleti indirilemedi.",
   "saveTemplateNotConfigured": "Şablon kaydetme uç noktası yapılandırılmamış.",
   "savedToTemplates": "{siteName} şablonlara kaydedildi!",
-  "unableToSaveTemplate": "Site şablon olarak kaydedilemedi."
+  "unableToSaveTemplate": "Site şablon olarak kaydedilemedi.",
+  "siteStatus": "Site durumu",
+  "pageCheckFix": "Düzeltilecek {count} öğe",
+  "pageCheckReview": "İncelenecek {count} öğe",
+  "pageCheckClear": "Sayfa denetimi sorunsuz",
+  "unpublishedChanges": "{count} yayımlanmamış",
+  "published": "Yayımlandı",
+  "pageCheckNotRun": "Sayfa denetimi çalıştırılmadı",
+  "runPageCheck": "Sayfa denetimini çalıştır",
+  "archived": "Arşivlendi",
+  "restore": "Geri yükle",
+  "siteRestored": "{siteName} geri yüklendi",
+  "siteRestoreFailed": "{siteName} geri yüklenemedi",
+  "siteDownloadFailed": "{siteName} indirilemedi"
 }

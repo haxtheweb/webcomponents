@@ -7,5 +7,6 @@
   "nextSites": "Næste websteder",
   "viewNextSites": "Vis næste websteder i karrusellen",
   "noResults": "Ingen resultater",
-  "noResultsCreateNewSite": "Ingen resultater. Opret et nyt websted!"
+  "noResultsCreateNewSite": "Ingen resultater. Opret et nyt websted!",
+  "noArchivedSites": "Ingen arkiverede websteder"
 }

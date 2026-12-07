@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "Pašlaik aktīvā un atlasītā palete",
   "currentlyActivePalette": "Pašlaik aktīvā palete",
   "selectedPaletteToApply": "Piemērošanai atlasītā palete",
-  "paletteNumber": "Palete {number}"
+  "paletteNumber": "Palete {number}",
+  "activePaletteLabel": "Aktīvā palete",
+  "colorNumber": "Krāsa {number}"
 }

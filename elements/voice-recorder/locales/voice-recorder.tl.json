@@ -1,0 +1,12 @@
+{
+  "starting": "Sinisimulan ang mikropono",
+  "record": "I-record",
+  "stop": "Ihinto",
+  "recordAgain": "I-record muli",
+  "preview": "I-preview",
+  "pausePreview": "I-pause",
+  "save": "I-save",
+  "recordingTime": "Oras ng pagre-record",
+  "recordingStarted": "Nagsimula ang pagre-record",
+  "recordingStopped": "Huminto ang pagre-record"
+}

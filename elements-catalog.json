@@ -2829,6 +2829,16 @@
       "tags": []
     },
     {
+      "tag": "haxcms-browser-settings",
+      "title": "",
+      "description": "Saved on this browser (in My Settings): every setting this browser remembers for HAX (dark mode, sounds, reading font and colours, the traveler's era, tray side, rail and panel states, the goggles, list density, avatars, things already seen, privacy choices), each with Clear, and Clear all. They...",
+      "package": "@haxtheweb/haxcms-elements",
+      "import": "@haxtheweb/haxcms-elements/lib/core/ui/haxcms-browser-settings.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
       "tag": "haxcms-button-add",
       "title": "",
       "description": "",
@@ -2909,6 +2919,16 @@
       "tags": []
     },
     {
+      "tag": "haxcms-goggles-voice",
+      "title": "",
+      "description": "",
+      "package": "@haxtheweb/haxcms-elements",
+      "import": "@haxtheweb/haxcms-elements/lib/core/ui/haxcms-goggles-voice.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
       "tag": "haxcms-in-place",
       "title": "",
       "description": "One value a theme draws (the site title, a page title), made changeable where it is drawn. The element that draws the value wraps it: <haxcms-in-place address=\"site:title\"> <a href=\"...\"><span data-in-place-text>My site</span></a> </haxcms-in-place> Every value looks and works the same way: - at...",
@@ -2944,6 +2964,16 @@
       "description": "The Learning activity report of site Insights: what on the selected pages can send learner statements (xAPI), counted from page content against the generated xAPI vocabulary. Works with no learner data; learner results stay an empty state until a server or LRS adapter exists. Self-contained so it...",
       "package": "@haxtheweb/haxcms-elements",
       "import": "@haxtheweb/haxcms-elements/lib/core/insights/learning-activity-report.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
+      "tag": "haxcms-my-settings",
+      "title": "",
+      "description": "My Settings: what HAX keeps about the person using it, in one place. Character is their avatar (rpg-character-builder; Save stores it and every menu toggle for them updates); Privacy holds their choices for third-party services (privacy-choices); Saved on this browser lists every setting HAX reme...",
+      "package": "@haxtheweb/haxcms-elements",
+      "import": "@haxtheweb/haxcms-elements/lib/core/ui/haxcms-my-settings.js",
       "type": "element",
       "haxCapable": false,
       "tags": []
@@ -6578,6 +6608,26 @@
       "tags": []
     },
     {
+      "tag": "site-lost-page",
+      "title": "",
+      "description": "What the router shows for an address the site doesn't have, in any theme. The Future Traveler's flashlight sweeps up a dark hieroglyph wall to a carved 404; the beam then follows the pointer (the cursor over the wall is the goggles), and a tap moves it on touch. Under it, a short list of ways bac...",
+      "package": "@haxtheweb/haxcms-elements",
+      "import": "@haxtheweb/haxcms-elements/lib/core/ui/site-lost-page.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
+      "tag": "site-lost-page-lens",
+      "title": "",
+      "description": "The goggles panel for the Lost page lens, put on from the 404. It shows the address that was missed and where the visitor came from; with the lens on they can point at the link or menu item that sent them, add a few words, and open a new issue: in the site's own repository when site.json names on...",
+      "package": "@haxtheweb/haxcms-elements",
+      "import": "@haxtheweb/haxcms-elements/lib/core/ui/site-lost-page-lens.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
       "tag": "site-menu",
       "title": "",
       "description": "Menu hierarchy Learner progress is not drawn here: My learning (progress/my-learning-button.js) is where a theme that presents it shows it, so menus carry no progress code.",
@@ -7172,7 +7222,7 @@
     {
       "tag": "training-theme",
       "title": "",
-      "description": "theme for training content",
+      "description": "theme for training content in HAXcms",
       "package": "@haxtheweb/training-theme",
       "import": "@haxtheweb/training-theme/training-theme.js",
       "type": "element",

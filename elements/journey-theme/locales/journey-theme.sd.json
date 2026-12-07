@@ -7,5 +7,7 @@
   "siteSections": "سائيٽ جا حصا",
   "pageOfTotal": "صفحو {total} مان {current}",
   "siteGenerated": "سائيٽ ٺهي: {date}",
-  "licenseGraphic": "{license} گرافڪ"
+  "licenseGraphic": "{license} گرافڪ",
+  "addBanner": "بينر شامل ڪريو",
+  "addBannerHint": "ٻه ڀيرا ڪلڪ ڪريو، يا هتي تصوير ڇڏيو"
 }

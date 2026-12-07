@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Explora el contracte de l'API del lloc a {openapi}.",
   "learnMoreInTheHaxEcosystem": "Més informació a l'ecosistema HAX:",
   "dataFormatsGuide": "Guia de formats de dades",
-  "haxAiOverview": "Visió general de l'AI de HAX"
+  "haxAiOverview": "Visió general de l'AI de HAX",
+  "shortcutContextLabel": "Context de la drecera"
 }

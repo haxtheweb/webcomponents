@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "Palet gweithredol a dewisedig ar hyn o bryd",
   "currentlyActivePalette": "Palet gweithredol ar hyn o bryd",
   "selectedPaletteToApply": "Palet a ddewiswyd i'w gymhwyso",
-  "paletteNumber": "Palet {number}"
+  "paletteNumber": "Palet {number}",
+  "activePaletteLabel": "Palet gweithredol",
+  "colorNumber": "Lliw {number}"
 }

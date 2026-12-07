@@ -9,5 +9,6 @@
   "novice": "Pradedantysis",
   "expert": "Ekspertas",
   "toolbarPreviewAlt": "{audience} redagavimo įrankių juostos peržiūra",
-  "savingEditorSettingsFailed": "Nepavyko išsaugoti rengyklės nustatymų: {error}"
+  "savingEditorSettingsFailed": "Nepavyko išsaugoti rengyklės nustatymų: {error}",
+  "changed": "pakeista"
 }

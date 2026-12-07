@@ -9,5 +9,6 @@
   "novice": "มือใหม่",
   "expert": "ผู้เชี่ยวชาญ",
   "toolbarPreviewAlt": "ตัวอย่างแถบเครื่องมือแก้ไขสำหรับ{audience}",
-  "savingEditorSettingsFailed": "บันทึกการตั้งค่าตัวแก้ไขไม่สำเร็จ: {error}"
+  "savingEditorSettingsFailed": "บันทึกการตั้งค่าตัวแก้ไขไม่สำเร็จ: {error}",
+  "changed": "เปลี่ยนแปลงแล้ว"
 }

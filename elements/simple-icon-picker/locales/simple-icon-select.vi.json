@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Chọn biểu tượng",
+  "searchIcons": "Tìm biểu tượng",
+  "noIcon": "Không có biểu tượng",
+  "noIconsFoundFor": "Không tìm thấy biểu tượng nào cho \"{search}\"",
+  "noIconsAvailable": "Không có biểu tượng nào",
+  "showingIcons": "{shown} trên {total} biểu tượng"
+}

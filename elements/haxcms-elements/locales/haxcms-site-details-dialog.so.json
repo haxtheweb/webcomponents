@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "U baahan baadhayaal casri ah ka hor inta aan la soo rarin waaya-aragnimada goobta.",
   "unableToLoadSiteDetails": "Faahfaahinta goobta lama soo rari karo.",
   "noSiteDetails": "Faahfaahin goob lama heli karo.",
-  "save": "Kaydi"
+  "save": "Kaydi",
+  "changed": "la beddelay",
+  "off": "Dansan",
+  "on": "Shidan",
+  "titleRequired": "Geli cinwaan goobta."
 }

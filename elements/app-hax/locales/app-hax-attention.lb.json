@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Brauch Är Opmierksamkeet",
+  "needsAttentionLabel": "Brauch Är Opmierksamkeet: {summary}",
+  "pageCheck": "Säitepréifung",
+  "notPublished": "Nach net publizéiert",
+  "sitesToFix": "{count} Websäiten ze flécken",
+  "siteToFix": "1 Websäit ze flécken",
+  "sitesToReview": "{count} ze iwwerpréiwen",
+  "sitesUnpublished": "{count} mat net publizéierten Ännerungen",
+  "allClear": "All Är Websäite sinn an der Rei",
+  "nothingYet": "Näischt brauch Är Opmierksamkeet",
+  "pageCheckFix": "Säitepréifung: {count} ze flécken",
+  "pageCheckReview": "Säitepréifung: {count} ze iwwerpréiwen",
+  "unpublishedChange": "1 net publizéiert Ännerung",
+  "unpublishedChanges": "{count} net publizéiert Ännerungen"
+}

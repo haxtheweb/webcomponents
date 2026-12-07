@@ -1,4 +1,8 @@
 {
   "searchSiteContent": "搜索网站内容",
-  "typeToSearch": "输入来搜索"
+  "typeToSearch": "输入来搜索",
+  "skipToContent": "跳到内容",
+  "siteMenu": "站点菜单",
+  "pageNavigation": "页面导航",
+  "backToTop": "回到顶头"
 }

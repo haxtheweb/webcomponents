@@ -14,5 +14,13 @@
   "selectAllButton": "Összes kijelölése",
   "deselectAllButton": "Kijelölés megszüntetése",
   "selectedOfAvailable": "{selected} kijelölve / {total} elérhető",
-  "savingBlocksFailed": "A blokkok mentése sikertelen: {error}"
+  "savingBlocksFailed": "A blokkok mentése sikertelen: {error}",
+  "blockOff": "{title} ki",
+  "blockOn": "{title} be",
+  "blocksChanged": "{count} blokk",
+  "changed": "módosítva",
+  "closePreview": "Előnézet bezárása",
+  "groupActions": "{category} blokkok",
+  "groupCount": "{selected} / {total} bekapcsolva",
+  "previewOf": "{title} előnézete"
 }

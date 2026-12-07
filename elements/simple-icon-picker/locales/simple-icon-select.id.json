@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Pilih ikon",
+  "searchIcons": "Cari ikon",
+  "noIcon": "Tanpa ikon",
+  "noIconsFoundFor": "Tidak ada ikon yang ditemukan untuk \"{search}\"",
+  "noIconsAvailable": "Tidak ada ikon yang tersedia",
+  "showingIcons": "{shown} dari {total} ikon"
+}

@@ -9,5 +9,6 @@
   "novice": "Początkujący",
   "expert": "Ekspert",
   "toolbarPreviewAlt": "Podgląd paska narzędzi edycji: {audience}",
-  "savingEditorSettingsFailed": "Zapisywanie ustawień edytora nie powiodło się: {error}"
+  "savingEditorSettingsFailed": "Zapisywanie ustawień edytora nie powiodło się: {error}",
+  "changed": "zmieniono"
 }

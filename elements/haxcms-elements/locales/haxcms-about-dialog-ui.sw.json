@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Chunguza mkataba wa API ya tovuti katika {openapi}.",
   "learnMoreInTheHaxEcosystem": "Jifunze zaidi katika mfumo ikolojia wa HAX:",
   "dataFormatsGuide": "Mwongozo wa miundo ya data",
-  "haxAiOverview": "Muhtasari wa AI ya HAX"
+  "haxAiOverview": "Muhtasari wa AI ya HAX",
+  "shortcutContextLabel": "Muktadha wa njia ya mkato"
 }

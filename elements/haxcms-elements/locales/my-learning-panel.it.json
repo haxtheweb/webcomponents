@@ -32,5 +32,8 @@
   "answered": "Risposto",
   "done": "Fatto",
   "percentComplete": "{percent}% completato",
-  "complete": "Completato"
+  "complete": "Completato",
+  "editorTools": "Strumenti dell'editor",
+  "showTracked": "Mostra cosa viene tracciato",
+  "showTrackedDetail": "Segnala ogni blocco della pagina: cosa conta per l'avanzamento, cosa invia dati e cosa nessuno ha dichiarato. Lo vedono solo le persone che possono modificare questo sito."
 }

@@ -42,5 +42,6 @@
   "loadFailed": "Yükləmək mümkün olmadı",
   "reviewed": "Təqdimat yoxlanılıb",
   "awaitingReview": "Təqdimat yoxlama gözləyir",
-  "stale": "Təqdimat köhnəlmiş ola bilər"
+  "stale": "Təqdimat köhnəlmiş ola bilər",
+  "topics": "Mövzular"
 }

@@ -1,0 +1,17 @@
+{
+  "heading": "Ganti URL",
+  "hint": "Ubah permulaan pautan dan sumber media yang sepadan",
+  "find": "URL bermula dengan",
+  "findHelp": "Contohnya https://media.example.edu/",
+  "replace": "Ganti dengan",
+  "replaceHelp": "Biarkan kosong supaya URL bermula dengan bahagian selebihnya",
+  "preview": "Cari URL",
+  "matches": "{n} URL pada {pages} halaman bermula dengan {find}.",
+  "matchesOne": "1 URL pada 1 halaman bermula dengan {find}.",
+  "matchesOnePage": "{n} URL pada 1 halaman bermula dengan {find}.",
+  "none": "Tiada URL yang boleh diubah oleh laman bermula dengan {find}.",
+  "value": "URL lama dan baharu",
+  "save": "Ganti URL",
+  "caption": "URL untuk diganti",
+  "checkFirst": "URL baharu tidak disemak sebelum disimpan; jalankan semakan pautan luar selepas menyimpan untuk memastikan ia menjawab."
+}

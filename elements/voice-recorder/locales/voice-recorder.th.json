@@ -1,0 +1,12 @@
+{
+  "starting": "กำลังเริ่มไมโครโฟน",
+  "record": "บันทึก",
+  "stop": "หยุด",
+  "recordAgain": "บันทึกอีกครั้ง",
+  "preview": "ตัวอย่าง",
+  "pausePreview": "หยุดชั่วคราว",
+  "save": "บันทึก",
+  "recordingTime": "เวลาบันทึก",
+  "recordingStarted": "เริ่มบันทึกแล้ว",
+  "recordingStopped": "หยุดบันทึกแล้ว"
+}

@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Selektearje in ikoan",
+  "searchIcons": "Ikoanen sykje",
+  "noIcon": "Gjin ikoan",
+  "noIconsFoundFor": "Gjin ikoanen fûn foar \"{search}\"",
+  "noIconsAvailable": "Gjin ikoanen beskikber",
+  "showingIcons": "{shown} fan {total} ikoanen"
+}

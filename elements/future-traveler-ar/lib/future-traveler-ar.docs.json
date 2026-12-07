@@ -2,7 +2,7 @@
   "tag": "future-traveler-ar",
   "folder": "future-traveler-ar",
   "package": "@haxtheweb/future-traveler-ar",
-  "version": "26.11.0",
+  "version": "26.12.0",
   "license": "Apache-2.0",
   "title": "future-traveler-ar",
   "description": "Put on the Future Traveler hat and goggles in front of your camera and HAX sees it: goggles mode follows the goggles",
@@ -27,7 +27,7 @@
       "property": "detect",
       "type": "string",
       "default": "\"auto\"",
-      "description": "what to watch for: auto, gear (hat and goggles), goggles, glasses",
+      "description": "what to watch for: auto, gear (hat and goggles), goggles, glasses, face (anyone in view)",
       "hax": null
     },
     {
@@ -60,6 +60,14 @@
       "type": "boolean",
       "default": "false",
       "description": "draw what the tracking sees: face points, the ring and hat bands",
+      "hax": null
+    },
+    {
+      "name": "camera-size",
+      "property": "cameraSize",
+      "type": "string",
+      "default": "",
+      "description": "how big the camera floats: small, medium or large; small by default on phones",
       "hax": null
     },
     {
@@ -119,6 +127,14 @@
       "hax": null
     },
     {
+      "name": "view-only",
+      "property": "viewOnly",
+      "type": "boolean",
+      "default": "false",
+      "description": "only draw you as the Future Traveler; goggles mode is left alone",
+      "hax": null
+    },
+    {
       "name": "phase",
       "property": "phase",
       "type": "string",
@@ -134,7 +150,7 @@
     "future-traveler-ar-stopped"
   ],
   "hax": {},
-  "surfaceHash": "a8afc2a9df1c",
+  "surfaceHash": "303a812c1a63",
   "walkthroughs": [],
   "videos": [],
   "motion": {

@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Kufuna ingqwalasela yakho",
+  "needsAttentionLabel": "Kufuna ingqwalasela yakho: {summary}",
+  "pageCheck": "Ukujonga iphepha",
+  "notPublished": "Ayikapapashwa",
+  "sitesToFix": "Iisiza ezingu-{count} ezifuna ukulungiswa",
+  "siteToFix": "Isiza esi-1 esifuna ukulungiswa",
+  "sitesToReview": "Ezingu-{count} ezifuna ukuphononongwa",
+  "sitesUnpublished": "Ezingu-{count} ezinotshintsho olungapapashwanga",
+  "allClear": "Zonke iisiza zakho zicocekile",
+  "nothingYet": "Akukho nto ifuna ingqwalasela yakho",
+  "pageCheckFix": "Ukujonga iphepha: ezingu-{count} ezifuna ukulungiswa",
+  "pageCheckReview": "Ukujonga iphepha: ezingu-{count} ezifuna ukuphononongwa",
+  "unpublishedChange": "Utshintsho olu-1 olungapapashwanga",
+  "unpublishedChanges": "Iinguqu ezingu-{count} ezingapapashwanga"
+}

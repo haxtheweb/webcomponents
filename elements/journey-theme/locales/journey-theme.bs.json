@@ -7,5 +7,7 @@
   "siteSections": "Odjeljci sajta",
   "pageOfTotal": "Stranica {current} od {total}",
   "siteGenerated": "Sajt generisan: {date}",
-  "licenseGraphic": "Grafika licence {license}"
+  "licenseGraphic": "Grafika licence {license}",
+  "addBanner": "Dodaj baner",
+  "addBannerHint": "Dvaput kliknite ili ispustite sliku ovdje"
 }

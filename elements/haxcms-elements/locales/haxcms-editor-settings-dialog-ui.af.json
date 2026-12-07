@@ -9,5 +9,6 @@
   "novice": "Beginner",
   "expert": "Kenner",
   "toolbarPreviewAlt": "{audience}-redigeernutsbalk-voorskou",
-  "savingEditorSettingsFailed": "Stoor van redigeerderinstellings het misluk: {error}"
+  "savingEditorSettingsFailed": "Stoor van redigeerderinstellings het misluk: {error}",
+  "changed": "verander"
 }

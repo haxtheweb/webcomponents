@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "SEO көйләүләрен йөкләп булмады.",
   "noSeoSettings": "SEO көйләүләре юк.",
   "normalizeSlugs": "Slug'ларны нормальләштерү",
-  "save": "Саклау"
+  "save": "Саклау",
+  "changed": "үзгәргән",
+  "hasChanges": "үзгәрешләр бар",
+  "off": "Сүнгән",
+  "on": "Кабызылган",
+  "seo": "SEO"
 }

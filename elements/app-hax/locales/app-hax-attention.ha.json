@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Yana buƙatar kulawarka",
+  "needsAttentionLabel": "Yana buƙatar kulawarka: {summary}",
+  "pageCheck": "Duba shafi",
+  "notPublished": "Ba a wallafa ba tukuna",
+  "sitesToFix": "Gidajen yanar gizo {count} da za a gyara",
+  "siteToFix": "Gidan yanar gizo 1 da za a gyara",
+  "sitesToReview": "{count} da za a duba",
+  "sitesUnpublished": "{count} masu canje-canje da ba a wallafa ba",
+  "allClear": "Duk gidajen yanar gizonka lafiya suke",
+  "nothingYet": "Babu abin da ke buƙatar kulawarka",
+  "pageCheckFix": "Duba shafi: {count} da za a gyara",
+  "pageCheckReview": "Duba shafi: {count} da za a duba",
+  "unpublishedChange": "Canji 1 da ba a wallafa ba",
+  "unpublishedChanges": "Canje-canje {count} da ba a wallafa ba"
+}

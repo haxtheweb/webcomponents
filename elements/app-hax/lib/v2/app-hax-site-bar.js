@@ -896,6 +896,7 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
                   <a
                     class="imageLink"
                     href="${this.siteUrl}"
+                    data-hax-preload="prerender"
                     aria-label="${this.t.openSite.replace(
                       "{title}",
                       () => this.title || this.t.site,
@@ -1094,6 +1095,37 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
           : ""
       }
     </ul>`;
+  }
+
+  /**
+   * Where this card's preview is drawn, for the cross-document view
+   * transition between the workbench and the site (haxtheweb/issues#3468).
+   * The HAXcms shell's inline transition script calls this: an element inside
+   * a shadow root can't carry a view-transition-name across documents, so the
+   * shell stands a light DOM copy of the preview in its place. Returns null
+   * when the preview isn't on screen. rect is in page coordinates, so a
+   * saved copy still lines up after the workbench reloads at another scroll.
+   */
+  viewTransitionPreview() {
+    const box = this.shadowRoot && this.shadowRoot.querySelector(".cardImage");
+    if (!box) {
+      return null;
+    }
+    const r = box.getBoundingClientRect();
+    if (!r.width || r.bottom < 0 || r.top > globalThis.innerHeight) {
+      return null;
+    }
+    const img = box.querySelector("img");
+    return {
+      rect: {
+        left: r.left + globalThis.scrollX,
+        top: r.top + globalThis.scrollY,
+        width: r.width,
+        height: r.height,
+      },
+      src: img ? img.currentSrc || img.src : "",
+      radius: globalThis.getComputedStyle(box).borderRadius,
+    };
   }
 
   /**

@@ -32,5 +32,8 @@
   "answered": "Azara",
   "done": "Emechaala",
   "percentComplete": "{percent}% emechaala",
-  "complete": "Emechaala"
+  "complete": "Emechaala",
+  "editorTools": "Ngwaọrụ ndezi",
+  "showTracked": "Gosi ihe a na-esochi",
+  "showTrackedDetail": "Na-aka ngọngọ ọ bụla dị n'ibe ahụ akara: ihe na-agụnye n'ọganihu, ihe na-eziga data na ihe ọ dịghị onye kwupụtara. Naanị ndị nwere ike idezi saịtị a na-ahụ nke a."
 }

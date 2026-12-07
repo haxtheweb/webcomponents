@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "ชุดสีที่ใช้งานอยู่และเลือกไว้",
   "currentlyActivePalette": "ชุดสีที่ใช้งานอยู่",
   "selectedPaletteToApply": "ชุดสีที่เลือกไว้เพื่อนำไปใช้",
-  "paletteNumber": "ชุดสี {number}"
+  "paletteNumber": "ชุดสี {number}",
+  "activePaletteLabel": "ชุดสีที่ใช้งานอยู่",
+  "colorNumber": "สีที่ {number}"
 }

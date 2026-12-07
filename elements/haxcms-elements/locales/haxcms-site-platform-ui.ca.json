@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Permet suprimir pàgines des de les accions de pàgina, les accions de l'esquema i els fluxos d'administració relacionats.",
   "outlineDesignerFeatureLabel": "Dissenyador de l'esquema",
   "outlineDesignerFeatureDescription": "Activa les eines d'estructura del lloc, incloses les accions de l'esquema i les operacions d'administració d'Estructura.",
-  "styleGuideFeatureLabel": "Guia d'estil",
-  "styleGuideFeatureDescription": "Mostra l'accés a la Guia d'estil a les eines d'administració i a les dreceres de la cerca d'ordres.",
   "insightsFeatureLabel": "Informes",
   "insightsFeatureDescription": "Activa els Informes a l'administració i a la cerca d'ordres perquè les vistes d'analítica i d'informació estiguin disponibles.",
   "siteManifestFeatureLabel": "Configuració del lloc",
   "siteManifestFeatureDescription": "Controla les seccions de Configuració del lloc per a Detalls, Blocs i configuració de l'Editor.",
   "themeManifestFeatureLabel": "Configuració del tema",
   "themeManifestFeatureDescription": "Activa la secció de configuració d'Aparença/Tema a l'administració del lloc.",
+  "paletteFeatureLabel": "Canvia la paleta",
+  "paletteFeatureDescription": "Permet als propietaris del lloc canviar la paleta de colors. Desactiva-ho per mantenir la paleta que defineix el kit.",
   "authorManifestFeatureLabel": "Configuració de l'autor",
   "authorManifestFeatureDescription": "Activa la configuració del perfil i les metadades de l'autor a l'administració del lloc.",
   "seoManifestFeatureLabel": "Configuració SEO",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Cerca de multimèdia en línia",
   "onlineMediaFeatureDescription": "Activa les integracions de multimèdia en línia i les fonts de cerca de multimèdia remotes.",
   "communityFeatureLabel": "Divulgació a la comunitat",
-  "communityFeatureDescription": "Activa el context de cerca d'ordres relacionat amb la comunitat i les accions orientades a la divulgació."
+  "communityFeatureDescription": "Activa el context de cerca d'ordres relacionat amb la comunitat i les accions orientades a la divulgació.",
+  "changed": "canviat",
+  "featureOff": "{label} desactivat",
+  "featureOn": "{label} activat",
+  "featuresOnCount": "{on} de {total} activats"
 }

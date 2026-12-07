@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "មិនអាចផ្ទុកការកំណត់ SEO បានទេ។",
   "noSeoSettings": "គ្មានការកំណត់ SEO ដែលអាចប្រើបានទេ។",
   "normalizeSlugs": "ធ្វើឱ្យ slug មានលក្ខណៈស្តង់ដារ",
-  "save": "រក្សាទុក"
+  "save": "រក្សាទុក",
+  "changed": "បានផ្លាស់ប្តូរ",
+  "hasChanges": "មានការផ្លាស់ប្តូរ",
+  "off": "បិទ",
+  "on": "បើក",
+  "seo": "SEO"
 }

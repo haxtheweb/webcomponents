@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Site-Skelett konnt net erofgeluede ginn.",
   "saveTemplateNotConfigured": "Den Endpunkt fir d'Späichere vu Schablounen ass net konfiguréiert.",
   "savedToTemplates": "{siteName} an de Schabloune gespäichert!",
-  "unableToSaveTemplate": "D'Site konnt net als Schabloun gespäichert ginn."
+  "unableToSaveTemplate": "D'Site konnt net als Schabloun gespäichert ginn.",
+  "siteStatus": "Websäitestatus",
+  "pageCheckFix": "{count} ze flécken",
+  "pageCheckReview": "{count} ze iwwerpréiwen",
+  "pageCheckClear": "Säitepréifung an der Rei",
+  "unpublishedChanges": "{count} net publizéiert",
+  "published": "Publizéiert",
+  "pageCheckNotRun": "Säitepréifung net gemaach",
+  "runPageCheck": "Säitepréifung starten",
+  "archived": "Archivéiert",
+  "restore": "Restauréieren",
+  "siteRestored": "{siteName} restauréiert",
+  "siteRestoreFailed": "{siteName} konnt net restauréiert ginn",
+  "siteDownloadFailed": "{siteName} konnt net erofgeluede ginn"
 }

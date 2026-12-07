@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "पेज कार्यहरू, रूपरेखा कार्यहरू र सम्बन्धित प्रशासक प्रक्रियाहरूबाट पेजहरू मेटाउन दिन्छ।",
   "outlineDesignerFeatureLabel": "रूपरेखा डिजाइनर",
   "outlineDesignerFeatureDescription": "रूपरेखा कार्यहरू र संरचना प्रशासक सञ्चालनहरूसहित साइट संरचना उपकरणहरू सक्षम गर्छ।",
-  "styleGuideFeatureLabel": "शैली निर्देशिका",
-  "styleGuideFeatureDescription": "प्रशासक उपकरणहरू र कमान्ड खोज सर्टकटहरूमा शैली निर्देशिका पहुँच देखाउँछ।",
   "insightsFeatureLabel": "प्रतिवेदनहरू",
   "insightsFeatureDescription": "विश्लेषण र अन्तर्दृष्टि दृश्यहरू उपलब्ध होऊन् भनेर प्रशासक र कमान्ड खोजमा प्रतिवेदनहरू सक्षम गर्छ।",
   "siteManifestFeatureLabel": "साइट सेटिङहरू",
   "siteManifestFeatureDescription": "विवरण, ब्लक र सम्पादक कन्फिगरेसनका लागि साइट सेटिङ खण्डहरू नियन्त्रण गर्छ।",
   "themeManifestFeatureLabel": "थिम सेटिङहरू",
   "themeManifestFeatureDescription": "साइट प्रशासनमा रूपरङ/थिम सेटिङ खण्ड सक्षम गर्छ।",
+  "paletteFeatureLabel": "प्यालेट बदल्नुहोस्",
+  "paletteFeatureDescription": "साइट मालिकहरूलाई रङ प्यालेट बदल्न दिन्छ। किटले तोकेको प्यालेट राख्न बन्द गर्नुहोस्।",
   "authorManifestFeatureLabel": "लेखक सेटिङहरू",
   "authorManifestFeatureDescription": "साइट प्रशासनमा लेखक प्रोफाइल र लेखक मेटाडेटा सेटिङहरू सक्षम गर्छ।",
   "seoManifestFeatureLabel": "SEO सेटिङहरू",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "अनलाइन मिडिया खोज",
   "onlineMediaFeatureDescription": "अनलाइन मिडिया एकीकरण र रिमोट मिडिया खोज स्रोतहरू सक्षम गर्छ।",
   "communityFeatureLabel": "सामुदायिक पहुँच",
-  "communityFeatureDescription": "समुदायसम्बन्धी कमान्ड खोज सन्दर्भ र पहुँच-केन्द्रित कार्यहरू सक्षम गर्छ।"
+  "communityFeatureDescription": "समुदायसम्बन्धी कमान्ड खोज सन्दर्भ र पहुँच-केन्द्रित कार्यहरू सक्षम गर्छ।",
+  "changed": "परिवर्तित",
+  "featureOff": "{label} बन्द",
+  "featureOn": "{label} खुला",
+  "featuresOnCount": "{total} मध्ये {on} खुला"
 }

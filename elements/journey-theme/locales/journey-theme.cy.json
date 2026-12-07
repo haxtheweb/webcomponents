@@ -7,5 +7,7 @@
   "siteSections": "Adrannau'r wefan",
   "pageOfTotal": "Tudalen {current} o {total}",
   "siteGenerated": "Gwefan wedi'i chynhyrchu: {date}",
-  "licenseGraphic": "Graffig {license}"
+  "licenseGraphic": "Graffig {license}",
+  "addBanner": "Ychwanegu baner",
+  "addBannerHint": "Cliciwch ddwywaith, neu gollyngwch ddelwedd yma"
 }

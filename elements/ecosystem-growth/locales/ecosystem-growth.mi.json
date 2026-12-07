@@ -22,6 +22,7 @@
   "didWhat": "Ngā tuku: {commits}. Ngā take i whakatuwheratia: {opened}. Ngā take i katia: {closed}.",
   "peopleCount": "{n} tāngata · {active} hohe i {date}",
   "profile": "{name} i GitHub",
+  "story": "Te kōrero me ngā hononga o {name}",
   "agentsText": "Ngā tuku i tuhia e ngā kaihoko AI, e mahi ana i ngā pūranga HAX me ngā tāngata e whakahaere ana i a rātou, mai i {date}. Ka tatauria tahitia rātou i konei, ehara i te tangata.",
   "noPeople": "Kāore he raraunga kaitautoko i tēnei mātāpuna.",
   "play": "Pūrei",

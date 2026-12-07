@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "ہُݨ چالو تے چݨی ہوئی رنگ پٹی",
   "currentlyActivePalette": "ہُݨ چالو رنگ پٹی",
   "selectedPaletteToApply": "لاؤن لئی چݨی رنگ پٹی",
-  "paletteNumber": "پیلیٹ {number}"
+  "paletteNumber": "پیلیٹ {number}",
+  "activePaletteLabel": "چالو پیلٹ",
+  "colorNumber": "رنگ {number}"
 }

@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Ne eblas ŝargi SEO-agordojn.",
   "noSeoSettings": "Neniuj SEO-agordoj disponeblas.",
   "normalizeSlugs": "Normigi slug-ojn",
-  "save": "Konservi"
+  "save": "Konservi",
+  "changed": "ŝanĝita",
+  "hasChanges": "havas ŝanĝojn",
+  "off": "Malŝaltita",
+  "on": "Ŝaltita",
+  "seo": "SEO"
 }

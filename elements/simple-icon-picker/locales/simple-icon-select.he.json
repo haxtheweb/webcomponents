@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "בחירת סמל",
+  "searchIcons": "חיפוש סמלים",
+  "noIcon": "ללא סמל",
+  "noIconsFoundFor": "לא נמצאו סמלים עבור \"{search}\"",
+  "noIconsAvailable": "אין סמלים זמינים",
+  "showingIcons": "{shown} מתוך {total} סמלים"
+}

@@ -2,7 +2,8 @@
   "reorderThisItem": "Dëst Element nei uerdnen",
   "up": "Erop",
   "down": "Erof",
-  "toggleExpand": "Op-/zouklappen",
+  "showItemFields": "All Felder fir dëst Element weisen",
+  "hideItemFields": "Felder fir dëst Element verstoppen",
   "copyThisItem": "Dëst Element kopéieren",
   "remove": "Ewechhuelen"
 }

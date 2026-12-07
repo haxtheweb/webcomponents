@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Irrikjedi browsers evergreen qabel ma titgħabba l-esperjenza tas-sit.",
   "unableToLoadSiteDetails": "Ma setgħux jitgħabbew id-dettalji tas-sit.",
   "noSiteDetails": "M'hemm l-ebda dettall tas-sit disponibbli.",
-  "save": "Issejvja"
+  "save": "Issejvja",
+  "changed": "mibdul",
+  "off": "Mitfi",
+  "on": "Mixgħul",
+  "titleRequired": "Daħħal titlu għas-sit."
 }

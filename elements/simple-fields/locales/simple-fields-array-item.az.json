@@ -2,7 +2,8 @@
   "reorderThisItem": "Bu elementin yerini dəyiş",
   "up": "Yuxarı",
   "down": "Aşağı",
-  "toggleExpand": "Aç/yığ",
+  "showItemFields": "Bu elementin bütün sahələrini göstər",
+  "hideItemFields": "Bu elementin sahələrini gizlət",
   "copyThisItem": "Bu elementi kopyala",
   "remove": "Sil"
 }

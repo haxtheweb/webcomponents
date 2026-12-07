@@ -1,0 +1,17 @@
+{
+  "heading": "URL を置換",
+  "hint": "一致するリンクとメディアソースの先頭部分を変更します",
+  "find": "URL の先頭",
+  "findHelp": "例: https://media.example.edu/",
+  "replace": "置換後",
+  "replaceHelp": "空欄にすると、URL は残りの部分から始まります",
+  "preview": "URL を検索",
+  "matches": "{pages} ページの {n} 件の URL が {find} で始まっています。",
+  "matchesOne": "1 ページの 1 件の URL が {find} で始まっています。",
+  "matchesOnePage": "1 ページの {n} 件の URL が {find} で始まっています。",
+  "none": "サイトで変更できる URL のうち、{find} で始まるものはありません。",
+  "value": "旧 URL と新 URL",
+  "save": "URL を置換",
+  "caption": "置換する URL",
+  "checkFirst": "新しい URL は保存前にはチェックされません。保存後に外部リンクのチェックを実行して、応答することを確認してください。"
+}

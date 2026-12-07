@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "ບໍ່ສາມາດໂຫຼດການຕັ້ງຄ່າ SEO ໄດ້.",
   "noSeoSettings": "ບໍ່ມີການຕັ້ງຄ່າ SEO.",
   "normalizeSlugs": "ປັບ slug ໃຫ້ເປັນມາດຕະຖານ",
-  "save": "ບັນທຶກ"
+  "save": "ບັນທຶກ",
+  "changed": "ປ່ຽນແປງແລ້ວ",
+  "hasChanges": "ມີການປ່ຽນແປງ",
+  "off": "ປິດ",
+  "on": "ເປີດ",
+  "seo": "SEO"
 }

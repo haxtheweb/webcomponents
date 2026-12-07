@@ -1,8 +1,3 @@
 {
-  "pageIsUnpublished": "Pagina este nepublicată",
-  "progressDone": "Finalizat",
-  "progressInProgress": "În curs",
-  "progressVisited": "Vizitat",
-  "progressPercentComplete": "{percent}% finalizat",
-  "progressComplete": "Finalizat"
+  "pageIsUnpublished": "Pagina este nepublicată"
 }

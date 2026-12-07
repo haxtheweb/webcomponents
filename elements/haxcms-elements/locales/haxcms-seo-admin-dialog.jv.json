@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Ora bisa ngemot setelan SEO.",
   "noSeoSettings": "Ora ana setelan SEO sing kasedhiya.",
   "normalizeSlugs": "Normalisasi slug",
-  "save": "Simpen"
+  "save": "Simpen",
+  "changed": "diowahi",
+  "hasChanges": "ana owahan",
+  "off": "Mati",
+  "on": "Urip",
+  "seo": "SEO"
 }

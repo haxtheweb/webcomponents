@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Umožňuje mazat stránky z akcí stránky, akcí osnovy a souvisejících postupů správy.",
   "outlineDesignerFeatureLabel": "Návrhář osnovy",
   "outlineDesignerFeatureDescription": "Zapíná nástroje struktury webu včetně akcí osnovy a operací správy struktury.",
-  "styleGuideFeatureLabel": "Stylová příručka",
-  "styleGuideFeatureDescription": "Zobrazuje přístup ke stylové příručce v nástrojích správy a ve zkratkách příkazového vyhledávání.",
   "insightsFeatureLabel": "Přehledy",
   "insightsFeatureDescription": "Zapíná přehledy ve správě a v příkazovém vyhledávání, aby byla k dispozici zobrazení analytiky a statistik.",
   "siteManifestFeatureLabel": "Nastavení webu",
   "siteManifestFeatureDescription": "Ovládá sekce nastavení webu pro podrobnosti, bloky a konfiguraci editoru.",
   "themeManifestFeatureLabel": "Nastavení motivu",
   "themeManifestFeatureDescription": "Zapíná sekci nastavení vzhledu/motivu ve správě webu.",
+  "paletteFeatureLabel": "Změnit paletu",
+  "paletteFeatureDescription": "Umožní vlastníkům webu měnit barevnou paletu. Vypněte, chcete-li zachovat paletu nastavenou sadou.",
   "authorManifestFeatureLabel": "Nastavení autora",
   "authorManifestFeatureDescription": "Zapíná nastavení profilu autora a metadat autora ve správě webu.",
   "seoManifestFeatureLabel": "Nastavení SEO",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Online vyhledávání médií",
   "onlineMediaFeatureDescription": "Zapíná online integrace médií a vzdálené zdroje vyhledávání médií.",
   "communityFeatureLabel": "Komunitní dosah",
-  "communityFeatureDescription": "Zapíná komunitní kontext příkazového vyhledávání a akce zaměřené na dosah."
+  "communityFeatureDescription": "Zapíná komunitní kontext příkazového vyhledávání a akce zaměřené na dosah.",
+  "changed": "změněno",
+  "featureOff": "{label} vypnuto",
+  "featureOn": "{label} zapnuto",
+  "featuresOnCount": "Zapnuto {on} z {total}"
 }

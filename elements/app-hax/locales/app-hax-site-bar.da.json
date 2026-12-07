@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Kan ikke downloade webstedsskelet.",
   "saveTemplateNotConfigured": "Endpoint til at gemme skabelon er ikke konfigureret.",
   "savedToTemplates": "{siteName} gemt i skabeloner!",
-  "unableToSaveTemplate": "Kan ikke gemme webstedet som skabelon."
+  "unableToSaveTemplate": "Kan ikke gemme webstedet som skabelon.",
+  "siteStatus": "Webstedsstatus",
+  "pageCheckFix": "{count} skal rettes",
+  "pageCheckReview": "{count} skal gennemgås",
+  "pageCheckClear": "Sidetjek i orden",
+  "unpublishedChanges": "{count} ikke udgivet",
+  "published": "Udgivet",
+  "pageCheckNotRun": "Sidetjek ikke kørt",
+  "runPageCheck": "Kør sidetjek",
+  "archived": "Arkiveret",
+  "restore": "Gendan",
+  "siteRestored": "{siteName} er gendannet",
+  "siteRestoreFailed": "{siteName} kunne ikke gendannes",
+  "siteDownloadFailed": "{siteName} kunne ikke downloades"
 }

@@ -1,0 +1,12 @@
+{
+  "starting": "მიკროფონი ირთვება",
+  "record": "ჩაწერა",
+  "stop": "გაჩერება",
+  "recordAgain": "ხელახლა ჩაწერა",
+  "preview": "მოსმენა",
+  "pausePreview": "პაუზა",
+  "save": "შენახვა",
+  "recordingTime": "ჩაწერის დრო",
+  "recordingStarted": "ჩაწერა დაიწყო",
+  "recordingStopped": "ჩაწერა შეჩერდა"
+}

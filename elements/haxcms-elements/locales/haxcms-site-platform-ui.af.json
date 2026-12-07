@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Laat toe dat bladsye vanaf bladsyaksies, raamwerkaksies en verwante admin-vloeie uitgevee word.",
   "outlineDesignerFeatureLabel": "Raamwerkontwerper",
   "outlineDesignerFeatureDescription": "Aktiveer webwerfstruktuur-nutsmiddels, insluitend raamwerkaksies en Struktuur-adminbewerkings.",
-  "styleGuideFeatureLabel": "Stylgids",
-  "styleGuideFeatureDescription": "Wys Stylgids-toegang in admin-nutsmiddels en opdragsoek-kortpaaie.",
   "insightsFeatureLabel": "Verslae",
   "insightsFeatureDescription": "Aktiveer Verslae in admin en opdragsoek sodat analise- en insigaansigte beskikbaar is.",
   "siteManifestFeatureLabel": "Webwerfinstellings",
   "siteManifestFeatureDescription": "Beheer Webwerfinstellings-afdelings vir Besonderhede, Blokke en Redigeerder-konfigurasie.",
   "themeManifestFeatureLabel": "Tema-instellings",
   "themeManifestFeatureDescription": "Aktiveer die Voorkoms/Tema-instellingsafdeling in webwerfadministrasie.",
+  "paletteFeatureLabel": "Verander palet",
+  "paletteFeatureDescription": "Laat werfeienaars die kleurpalet verander. Skakel af om die palet te behou wat die stel stel.",
   "authorManifestFeatureLabel": "Outeurinstellings",
   "authorManifestFeatureDescription": "Aktiveer outeurprofiel- en outeurmetadata-instellings in webwerfadministrasie.",
   "seoManifestFeatureLabel": "SEO-instellings",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Aanlyn mediasoektog",
   "onlineMediaFeatureDescription": "Aktiveer aanlyn media-integrasies en afgeleë mediasoekbronne.",
   "communityFeatureLabel": "Gemeenskapsuitreik",
-  "communityFeatureDescription": "Aktiveer gemeenskapsverwante opdragsoekkonteks en uitreikgerigte aksies."
+  "communityFeatureDescription": "Aktiveer gemeenskapsverwante opdragsoekkonteks en uitreikgerigte aksies.",
+  "changed": "verander",
+  "featureOff": "{label} af",
+  "featureOn": "{label} aan",
+  "featuresOnCount": "{on} van {total} aan"
 }

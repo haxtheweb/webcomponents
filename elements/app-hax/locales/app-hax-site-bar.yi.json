@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "נישט געקענט אַראָפּלאָדן דעם סקעלעט פֿונעם וועבזײַטל.",
   "saveTemplateNotConfigured": "דער ענדפּונקט פֿאַר אָפּהיטן מוסטערן איז נישט קאָנפֿיגורירט.",
   "savedToTemplates": "{siteName} אָפּגעהיט אין מוסטערן!",
-  "unableToSaveTemplate": "נישט געקענט אָפּהיטן דאָס וועבזײַטל ווי אַ מוסטער."
+  "unableToSaveTemplate": "נישט געקענט אָפּהיטן דאָס וועבזײַטל ווי אַ מוסטער.",
+  "siteStatus": "וועבזײַטל־סטאַטוס",
+  "pageCheckFix": "{count} צו פֿאַרריכטן",
+  "pageCheckReview": "{count} איבערצוקוקן",
+  "pageCheckClear": "בלאַט־קאָנטראָל אין אָרדענונג",
+  "unpublishedChanges": "{count} נישט פּובליקירט",
+  "published": "פּובליקירט",
+  "pageCheckNotRun": "בלאַט־קאָנטראָל נישט דורכגעפֿירט",
+  "runPageCheck": "דורכפֿירן בלאַט־קאָנטראָל",
+  "archived": "אַרכיווירט",
+  "restore": "צוריקשטעלן",
+  "siteRestored": "{siteName} צוריקגעשטעלט",
+  "siteRestoreFailed": "מע קען נישט צוריקשטעלן {siteName}",
+  "siteDownloadFailed": "מע קען נישט אַראָפּלאָדן {siteName}"
 }

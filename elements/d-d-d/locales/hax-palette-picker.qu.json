@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "Kunan kawsaq akllasqa llimpikuna",
   "currentlyActivePalette": "Kunan kawsaq llimpikuna",
   "selectedPaletteToApply": "Churanapaq akllasqa llimpikuna",
-  "paletteNumber": "Llimp'ikuna {number}"
+  "paletteNumber": "Llimp'ikuna {number}",
+  "activePaletteLabel": "Kawsaq llimp'i huñu",
+  "colorNumber": "Llimp'i {number}"
 }

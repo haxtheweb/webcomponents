@@ -14,5 +14,13 @@
   "selectAllButton": "Баарын тандоо",
   "deselectAllButton": "Тандоону алып салуу",
   "selectedOfAvailable": "{selected} тандалды / {total} жеткиликтүү",
-  "savingBlocksFailed": "Блокторду сактоо ишке ашкан жок: {error}"
+  "savingBlocksFailed": "Блокторду сактоо ишке ашкан жок: {error}",
+  "blockOff": "{title} өчүк",
+  "blockOn": "{title} күйүк",
+  "blocksChanged": "{count} блок",
+  "changed": "өзгөргөн",
+  "closePreview": "Алдын ала көрүүнү жабуу",
+  "groupActions": "{category} блоктору",
+  "groupCount": "{total} ичинен {selected} күйүк",
+  "previewOf": "Алдын ала көрүү: {title}"
 }

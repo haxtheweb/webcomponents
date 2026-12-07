@@ -43,5 +43,7 @@
   "appearanceNote": "Määritä sivustosi teema, paletti, brändäys ja asettelualueet.",
   "noAppearanceSettings": "Ulkoasuasetuksia ei ole saatavilla.",
   "themePreview": "Teeman esikatselu",
-  "save": "Tallenna"
+  "save": "Tallenna",
+  "accentNone": "Ei mitään",
+  "changed": "muutettu"
 }

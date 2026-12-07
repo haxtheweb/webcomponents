@@ -12,6 +12,11 @@
 
 import { HAXStore } from "@haxtheweb/hax-body/lib/hax-store.js";
 import { store } from "./haxcms-site-store.js";
+import {
+  defineEraCheatCodes,
+  addEraCheatCodeMethods,
+  travelToNextEra,
+} from "./haxcms-era-cheat-codes.js";
 
 // English defaults for cheat code toasts and Merlin speech. These methods are
 // attached to haxcms-site-editor-ui, so translations come from its this.t
@@ -31,11 +36,7 @@ const CHEAT_CODES_T = {
   cheatSantaModeDeactivated: "🎅 Santa mode deactivated. Back to normal voice.",
   cheatSantaModeUnavailable: "🎅 Santa mode unavailable",
   cheatSantaSpeak: "Ho ho ho! Have you been naughty or nice?",
-  cheatTimeTravelDisabled:
-    "⏳ Time travel disabled - Welcome back to the present!",
-  cheatTimeTravelActivated: "⏳ TIME TRAVEL ACTIVATED! Welcome to the past!",
-  cheatTimeTravelExpired: "⏳ Time travel expired - Returned to present",
-  cheatTimeTravelSpeak: "Great Scott! We have traveled through time itself!",
+  cheatTimeTravelActivated: "⏳ TIME TRAVEL! Next stop: {era}.",
   cheatBeepsDisabled: "🔊 BEEPS disabled - Silence restored",
   cheatBeepsActivated: "🔊 BEEPS ACTIVATED! Every click makes a sound!",
   cheatBeepsSpeak: "Beep boop! Every click is now a symphony of chaos!",
@@ -48,8 +49,8 @@ const CHEAT_CODES_T = {
   cheatNyanCatActivated: "🐈 NYAN CAT ACTIVATED! Rainbow cats incoming!",
   cheatNyanCatSpeak:
     "Nyan nyan nyan! Rainbow cats are taking over the internet!",
-  cheatWorldChangerActivated: "🌍 WORLD CHANGER ACTIVATED! Be the change!",
-  cheatWorldChangerSpeak: "You must be the change you wish to see in the world",
+  cheatFutureTravelerActivated: "🌍 FUTURE TRAVELER! Bring your ideas to life.",
+  cheatFutureTravelerSpeak: "Dream, remix, own, share, endlessly.",
   cheatTechnoPartyStopped: "🎵 Techno party stopped!",
   cheatTechnoTime: "🎵 TECHNO TIME! Get ready to party!",
   cheatTechnoSpeak: "The system is down!",
@@ -189,12 +190,12 @@ export function defineCheatCodes(editorInstance, SuperDaemonInstance) {
     },
   });
 
-  // TIMETRAVEL - Sepia effect to entire page
+  // TIMETRAVEL - the Future Traveler steps to the next era
   SuperDaemonInstance.defineOption({
     title: "TIMETRAVEL",
     icon: "device:access-time",
     textCharacter: "⏳",
-    tags: ["cheat", "time", "sepia", "vintage"],
+    tags: ["cheat", "time", "era", "future traveler", "next"],
     // developer commands only (the > list), never global search
     context: [">"],
     // ultra low: listed after every real developer command
@@ -284,21 +285,22 @@ export function defineCheatCodes(editorInstance, SuperDaemonInstance) {
     },
   });
 
-  // WORLDCHANGER - Rotating HAX logos with Gandhi quote
+  // FUTURETRAVELER - Rotating HAX logos (once called WORLDCHANGER, the
+  // mascot's old name; the old word still finds it)
   SuperDaemonInstance.defineOption({
-    title: "WORLDCHANGER",
-    icon: "social:public",
+    title: "FUTURETRAVELER",
+    icon: "hax:future-traveler",
     textCharacter: "🌍",
-    tags: ["cheat", "world", "change", "gandhi", "hax"],
+    tags: ["cheat", "future traveler", "worldchanger", "mascot", "hax"],
     // developer commands only (the > list), never global search
     context: [">"],
     // ultra low: listed after every real developer command
     priority: 900010,
     eventName: "super-daemon-element-method",
-    path: ">cheat/worldchanger",
+    path: ">cheat/futuretraveler",
     value: {
       target: editorInstance,
-      method: "_executeCheatWorldChanger",
+      method: "_executeCheatFutureTraveler",
       args: [],
     },
   });
@@ -486,6 +488,9 @@ export function defineCheatCodes(editorInstance, SuperDaemonInstance) {
     },
   });
 
+  // one more for every era the Future Traveler visits
+  defineEraCheatCodes(editorInstance, SuperDaemonInstance);
+
   console.log(
     `🎮 Cheat codes defined! Total allItems: ${SuperDaemonInstance.allItems.length}`,
   );
@@ -666,41 +671,18 @@ export function addCheatCodeMethods(editorInstance, SuperDaemonInstance) {
   };
 
   /**
-   * Execute TIMETRAVEL cheat - Add sepia effect to entire page
+   * Execute TIMETRAVEL cheat - the Future Traveler steps to the next era,
+   * from today through every era and back around; his mark, the goggles
+   * and the system's sounds all follow
    */
   editorInstance._executeCheatTimeTravel = function () {
-    const body = globalThis.document.body;
-    // the page's own filter is kept aside and put back exactly; stripping
-    // only sepia() used to leave the contrast / brightness behind
-    const KEY = "cheatTimeTravelFilter";
-    const restore = (message) => {
-      body.style.filter = body.dataset[KEY] || "";
-      delete body.dataset[KEY];
-      if (message) {
-        HAXStore.toast(_t(editorInstance, message));
-      }
-    };
-    if (typeof body.dataset[KEY] !== "undefined") {
-      restore("cheatTimeTravelDisabled");
-    } else {
-      const existingFilter = body.style.filter || "";
-      body.dataset[KEY] = existingFilter;
-      // full sepia plus a lift in brightness so it reads on dark themes
-      // too (0.8 sepia on a navy page barely changed anything)
-      body.style.transition = "filter 1s ease-in-out";
-      body.style.filter =
-        `${existingFilter} sepia(1) contrast(1.1) brightness(1.15)`.trim();
-      HAXStore.toast(_t(editorInstance, "cheatTimeTravelActivated"));
-      // Auto-remove after 30 seconds
-      setTimeout(() => {
-        if (typeof body.dataset[KEY] !== "undefined") {
-          restore("cheatTimeTravelExpired");
-        }
-      }, 30000);
-    }
-
-    store.playSound("success");
-    SuperDaemonInstance.merlinSpeak(_t(editorInstance, "cheatTimeTravelSpeak"));
+    const era = travelToNextEra();
+    HAXStore.toast(
+      _t(editorInstance, "cheatTimeTravelActivated").replace(
+        "{era}",
+        era.label,
+      ),
+    );
     SuperDaemonInstance.close();
   };
 
@@ -845,7 +827,7 @@ export function addCheatCodeMethods(editorInstance, SuperDaemonInstance) {
         globalThis.document.head.appendChild(style);
       }
 
-      // on the root, not body, so a body filter (TIMETRAVEL) can't tint it
+      // on the root, not body, so a body filter (an era cheat) can't tint it
       globalThis.document.documentElement.appendChild(matrixContainer);
       HAXStore.toast(_t(editorInstance, "cheatDarkWebActivated"));
 
@@ -1054,12 +1036,12 @@ export function addCheatCodeMethods(editorInstance, SuperDaemonInstance) {
   };
 
   /**
-   * Execute WORLDCHANGER cheat - Fill screen with rotating HAX logos
+   * Execute FUTURETRAVELER cheat - Fill screen with rotating HAX logos
    */
-  editorInstance._executeCheatWorldChanger = function () {
+  editorInstance._executeCheatFutureTraveler = function () {
     // Create container for rotating logos
     const logoContainer = globalThis.document.createElement("div");
-    logoContainer.id = "worldchanger-effect";
+    logoContainer.id = "futuretraveler-effect";
     logoContainer.style.cssText = `
       position: fixed;
       top: 0;
@@ -1081,7 +1063,7 @@ export function addCheatCodeMethods(editorInstance, SuperDaemonInstance) {
         top: ${Math.random() * 100}%;
         width: 80px;
         height: 80px;
-        animation: worldchanger-spin ${Math.random() * 3 + 2}s linear infinite;
+        animation: futuretraveler-spin ${Math.random() * 3 + 2}s linear infinite;
         animation-delay: ${Math.random() * 2}s;
         opacity: 0.8;
         transform-origin: center;
@@ -1090,11 +1072,11 @@ export function addCheatCodeMethods(editorInstance, SuperDaemonInstance) {
     }
 
     // Add spinning animation CSS
-    if (!globalThis.document.getElementById("worldchanger-animation")) {
+    if (!globalThis.document.getElementById("futuretraveler-animation")) {
       const style = globalThis.document.createElement("style");
-      style.id = "worldchanger-animation";
+      style.id = "futuretraveler-animation";
       style.textContent = `
-        @keyframes worldchanger-spin {
+        @keyframes futuretraveler-spin {
           0% {
             transform: rotate(0deg) scale(1);
             opacity: 0.8;
@@ -1116,16 +1098,18 @@ export function addCheatCodeMethods(editorInstance, SuperDaemonInstance) {
 
     // Auto-remove after 15 seconds
     setTimeout(() => {
-      const effect = globalThis.document.getElementById("worldchanger-effect");
+      const effect = globalThis.document.getElementById(
+        "futuretraveler-effect",
+      );
       if (effect) {
         effect.remove();
       }
     }, 15000);
 
-    HAXStore.toast(_t(editorInstance, "cheatWorldChangerActivated"));
+    HAXStore.toast(_t(editorInstance, "cheatFutureTravelerActivated"));
     store.playSound("success");
     SuperDaemonInstance.merlinSpeak(
-      _t(editorInstance, "cheatWorldChangerSpeak"),
+      _t(editorInstance, "cheatFutureTravelerSpeak"),
     );
     SuperDaemonInstance.close();
   };
@@ -3025,6 +3009,9 @@ export function addCheatCodeMethods(editorInstance, SuperDaemonInstance) {
     );
     SuperDaemonInstance.close();
   };
+
+  // every era's code, and GEOCITIES / DARKWEB traveling to theirs
+  addEraCheatCodeMethods(editorInstance, SuperDaemonInstance);
 
   console.log("🎮 All cheat code methods added to editor instance");
 }

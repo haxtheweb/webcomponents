@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} sidor",
   "outlinePercent": "{percent} %",
   "outlinePercentComplete": "{percent} % klart",
-  "outlineComplete": "Klart"
+  "outlineComplete": "Klart",
+  "mapNothingTracked": "Inget på den här sidan spåras, så den visas som besökt, inte klar.",
+  "mapOutlineKey": "Del av",
+  "mapRelatedKey": "Relaterade sidor",
+  "mapRelatedTo": "Relaterad till: {names}",
+  "mapShowRelated": "Visa relaterade sidor",
+  "tableRelated": "Relaterade sidor",
+  "zoom": "Zoom",
+  "zoomFit": "Anpassa hela kartan",
+  "zoomIn": "Zooma in",
+  "zoomOut": "Zooma ut"
 }

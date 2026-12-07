@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} σελίδες",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% ολοκληρώθηκε",
-  "outlineComplete": "Ολοκληρώθηκε"
+  "outlineComplete": "Ολοκληρώθηκε",
+  "mapNothingTracked": "Τίποτα σε αυτή τη σελίδα δεν καταγράφεται, οπότε εμφανίζεται ως επισκεφθείσα, όχι ως ολοκληρωμένη.",
+  "mapOutlineKey": "Μέρος του",
+  "mapRelatedKey": "Σχετικές σελίδες",
+  "mapRelatedTo": "Σχετίζεται με: {names}",
+  "mapShowRelated": "Εμφάνιση σχετικών σελίδων",
+  "tableRelated": "Σχετικές σελίδες",
+  "zoom": "Ζουμ",
+  "zoomFit": "Προσαρμογή ολόκληρου του χάρτη",
+  "zoomIn": "Μεγέθυνση",
+  "zoomOut": "Σμίκρυνση"
 }

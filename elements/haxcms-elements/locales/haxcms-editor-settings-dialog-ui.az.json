@@ -9,5 +9,6 @@
   "novice": "Yeni başlayan",
   "expert": "Ekspert",
   "toolbarPreviewAlt": "{audience} redaktə alətlər panelinin önizləməsi",
-  "savingEditorSettingsFailed": "Redaktor parametrlərini saxlamaq alınmadı: {error}"
+  "savingEditorSettingsFailed": "Redaktor parametrlərini saxlamaq alınmadı: {error}",
+  "changed": "dəyişib"
 }

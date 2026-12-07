@@ -22,6 +22,7 @@
   "didWhat": "Mga commit: {commits}. Mga isyung binuksan: {opened}. Mga isyung isinara: {closed}.",
   "peopleCount": "{n} tao · {active} aktibo noong {date}",
   "profile": "{name} sa GitHub",
+  "story": "Kuwento at mga koneksyon ni {name}",
   "agentsText": "Mga commit na isinulat ng mga AI agent, habang nagtatrabaho sa mga repository ng HAX kasama ang mga taong nagpapatakbo sa kanila, mula noong {date}. Pinagsama-sama silang binibilang dito, hindi bilang mga tao.",
   "noPeople": "Walang datos ng contributor sa source na ito.",
   "play": "I-play",

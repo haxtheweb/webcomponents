@@ -7,7 +7,7 @@
   "lensFlagSay": "Markeerlens. Kies het onderdeel dat je wilt melden of waarvoor je een wens hebt.",
   "lensesOffSay": "Lenzen uit. Het systeem werkt zoals gewoonlijk; de randen laten zien dat de bril nog op staat.",
   "followingSay": "{name} volgen: alles wat diegene maakte is omlijnd. Klik op een onderdeel om te zien wie er nog meer aan werkte.",
-  "putOnSay": "Je ziet wat de Future Traveler ziet. Wijs iets aan om te zien hoe het gemaakt is.",
+  "putOnSay": "Je ziet wat de Future Traveler ziet. {lens}",
   "takeOffSay": "Bril af.",
   "holdingSay": "Vastgehouden op {tag}. Druk op Escape om los te laten.",
   "seeItAlone": "Los bekijken",

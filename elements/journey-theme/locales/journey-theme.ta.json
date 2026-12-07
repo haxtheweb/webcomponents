@@ -7,5 +7,7 @@
   "siteSections": "தளப் பிரிவுகள்",
   "pageOfTotal": "பக்கம் {current} / {total}",
   "siteGenerated": "தளம் உருவாக்கப்பட்டது: {date}",
-  "licenseGraphic": "{license} வரைகலை"
+  "licenseGraphic": "{license} வரைகலை",
+  "addBanner": "பதாகையைச் சேர்",
+  "addBannerHint": "இருமுறை கிளிக் செய்யவும், அல்லது ஒரு படத்தை இங்கே விடவும்"
 }

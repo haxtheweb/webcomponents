@@ -1,0 +1,20 @@
+{
+  "scope": "Доира",
+  "wholeSite": "Тамоми сомона",
+  "thisPageAndBelow": "Ин саҳифа ва поёнтар",
+  "rescan": "Аз нав скан кардан",
+  "exportCsv": "Содироти CSV",
+  "density": "Зичии сатрҳо",
+  "densityCompact": "Зич",
+  "densityDefault": "Бароҳат",
+  "densityRoomy": "Кушод",
+  "scanning": "Скани {done} аз {total}…",
+  "loadingRules": "Боркунии қоидаҳо…",
+  "scanned": "{pages} саҳифа дар браузери шумо {when} скан шуд · натиҷаҳо нигоҳ дошта намешаванд",
+  "scannedOne": "1 саҳифа дар браузери шумо {when} скан шуд · натиҷаҳо нигоҳ дошта намешаванд",
+  "justNow": "ҳозир",
+  "minutesAgo": "{n} дақ. пеш",
+  "scanFailed": "Скан ба анҷом нарасид.",
+  "tryAgain": "Боз кӯшиш кунед",
+  "noScreen": "Ин экран ҳанӯз дастрас нест."
+}

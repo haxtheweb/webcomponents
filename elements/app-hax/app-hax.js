@@ -3,12 +3,13 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { css, html } from "lit";
+import "@haxtheweb/haxcms-elements/lib/core/ui/app-hax-user-menu-toggle.js";
 import { toJS, autorun } from "mobx";
+import { safeNavigateHref } from "@haxtheweb/utils/utils.js";
 import {
-  localStorageSet,
-  localStorageGet,
-  safeNavigateHref,
-} from "@haxtheweb/utils/utils.js";
+  readPreference,
+  writePreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
@@ -36,12 +37,12 @@ import "@haxtheweb/simple-toolbar/lib/simple-toolbar-button.js";
 import { ResponsiveUtilityBehaviors } from "@haxtheweb/responsive-utility/lib/responsive-utility-behaviors.js";
 import "./lib/v2/AppHaxRouter.js";
 import "@haxtheweb/haxcms-elements/lib/core/ui/app-hax-top-bar.js";
-import { openCharacterBuilder } from "@haxtheweb/haxcms-elements/lib/core/ui/app-hax-user-menu-toggle.js";
 import "./lib/v2/app-hax-use-case.js";
 import "./lib/v2/app-hax-use-case-filter.js";
 import "./lib/v2/app-hax-search-results.js";
 import "@haxtheweb/haxcms-elements/lib/core/ui/app-hax-user-menu.js";
 import "@haxtheweb/haxcms-elements/lib/core/ui/hax-future-traveler-mark.js";
+import { HAX_TRAVELER_ERA_EVENT } from "@haxtheweb/hax-network-bar/lib/hax-traveler-era.js";
 import { trimSlashes } from "@haxtheweb/utils/lib/safe-html.js";
 import { settleOnce } from "@haxtheweb/utils/lib/events.js";
 import { siteAdminDockedModalStyles } from "@haxtheweb/haxcms-elements/lib/core/admin/site-admin-sections.js";
@@ -52,6 +53,11 @@ import {
   closeDockedAdmin,
 } from "@haxtheweb/haxcms-elements/lib/core/admin/docked-admin.js";
 import { HaxUiAdminIcons } from "@haxtheweb/d-d-d/lib/HaxUiAdminIcons.js";
+import {
+  onNavigationIntent,
+  requestedPreload,
+  speculate,
+} from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSNavigationPreload.js";
 import {
   HaxUiAdminTokens,
   HaxUiDarkChromeDeclarations,
@@ -71,7 +77,7 @@ function darkToggle(e) {
 
 function soundToggle() {
   store.soundStatus = !toJS(store.soundStatus);
-  localStorageSet("app-hax-soundStatus", toJS(store.soundStatus));
+  writePreference("hax.sound", toJS(store.soundStatus));
   store.appEl.playSound("click");
 }
 
@@ -153,6 +159,24 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
     ) {
       store.responsiveSize = this.responsiveSize;
     }
+  }
+
+  /**
+   * My Settings: what HAX keeps about the person, Character (their
+   * avatar), Privacy (third-party services) and Saved on this browser
+   * (every remembered setting, to clear); loaded on first use
+   * @param {string} [view] "character" (default), "privacy" or "saved"
+   */
+  async openMySettings(view = "character") {
+    const { openMySettings } =
+      await import("@haxtheweb/haxcms-elements/lib/core/ui/haxcms-my-settings.js");
+    return openMySettings(this, {
+      title: this.t.mySettings,
+      view: view,
+      userName: this.userName,
+      saveLabel: this.t.save,
+      cancelLabel: this.t.cancel,
+    });
   }
 
   /**
@@ -247,32 +271,68 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
   playSound(sound = "coin2") {
     return new Promise((resolve) => {
       if (store.soundStatus && store.appReady) {
-        let playSound = [
-          "click",
-          "click2",
-          "coin",
-          "coin2",
-          "hit",
-          "success",
-        ].includes(sound)
-          ? sound
-          : "hit";
-        this.audio = new Audio(
-          new URL(`./lib/assets/sounds/${playSound}.mp3`, import.meta.url).href,
-        );
-        this.audio.volume = 0.1;
-        this.audio.onended = (_event) => {
-          resolve();
-        };
-        this.audio.play();
-        // resolve after 1s if sound failed to load
-        setTimeout(() => {
-          resolve();
-        }, 1000);
+        // in another time period (the Future Traveler's era, goggles on or
+        // off) the era plays it; today plays the recordings, and makes the
+        // sounds it has no recording of
+        const era = readPreference("hax.travelerEra", "now") || "now";
+        if (
+          era !== "now" ||
+          [
+            "open",
+            "close",
+            "undo",
+            "redo",
+            "warn",
+            "delete",
+            "achievement",
+            "travel",
+            "goggles-on",
+            "goggles-off",
+          ].includes(sound)
+        ) {
+          import("@haxtheweb/haxcms-elements/lib/core/ui/haxcms-goggles-eras.js")
+            .then((m) => {
+              const lasts = m.playHaxSound(sound);
+              if (lasts > 0) {
+                setTimeout(resolve, lasts);
+              } else {
+                this._playRecorded(sound, resolve);
+              }
+            })
+            .catch(() => this._playRecorded(sound, resolve));
+          return;
+        }
+        this._playRecorded(sound, resolve);
       } else {
         resolve();
       }
     });
+  }
+
+  /** one of HAX's recorded sounds; resolves when it ends (or after 1s) */
+  _playRecorded(sound, resolve) {
+    let playSound = [
+      "click",
+      "click2",
+      "coin",
+      "coin2",
+      "hit",
+      "success",
+    ].includes(sound)
+      ? sound
+      : "hit";
+    this.audio = new Audio(
+      new URL(`./lib/assets/sounds/${playSound}.mp3`, import.meta.url).href,
+    );
+    this.audio.volume = 0.1;
+    this.audio.onended = (_event) => {
+      resolve();
+    };
+    this.audio.play();
+    // resolve after 1s if sound failed to load
+    setTimeout(() => {
+      resolve();
+    }, 1000);
   }
 
   /**
@@ -349,6 +409,17 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
     globalThis.addEventListener("jwt-logged-in", this._jwtLoggedIn.bind(this), {
       signal: this.windowControllers.signal,
     });
+    // the Future Traveler arriving in another era plays it, here as on a site
+    globalThis.addEventListener(
+      HAX_TRAVELER_ERA_EVENT,
+      (e) => {
+        // a change made in another tab or frame played there already
+        if (!e.detail || e.detail.source !== "storage") {
+          this.playSound("travel");
+        }
+      },
+      { signal: this.windowControllers.signal },
+    );
 
     globalThis.addEventListener(
       "jwt-login-refresh-error",
@@ -449,6 +520,10 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
   }
 
   disconnectedCallback() {
+    if (this.__navigationIntentDispose) {
+      this.__navigationIntentDispose();
+      this.__navigationIntentDispose = null;
+    }
     if (this.__gettingStartedDispose) {
       this.__gettingStartedDispose();
       this.__gettingStartedDispose = null;
@@ -488,7 +563,6 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       delete: "Delete page",
       siteSettings: "Site Settings",
       close: "Close",
-      settings: "Settings",
       edit: "Edit",
       configureBlock: "Configure block",
       configure: "Configure",
@@ -522,6 +596,7 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       gettingStartedTour: "Getting started tour",
       whatsNew: "What's new",
       tipOfTheDay: "Tip of the day",
+      mySettings: "My Settings",
       joinHaxCommunity: "Join HAX community",
       userTutorials: "User Tutorials",
       gogglesContribute: "Contribute with the goggles",
@@ -597,7 +672,6 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       manageUserAccess: "Manage user access to a site…",
       manageUserAccessName: "Manage user access",
       userMenuFor: "User menu for {name}",
-      customizeCharacter: "Customize character",
       menuDreaming: "Dreaming",
       myWorkbench: "My Workbench",
       toggleSoundEffectsOff: "Toggle sound effects off",
@@ -756,6 +830,36 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       eventName: "super-daemon-element-method",
       path: "Dashboard/What's new",
       priority: -19,
+      context: ["*", "/"],
+    });
+    // what HAX keeps about the person on this browser: privacy choices and
+    // every remembered setting, to see, change and clear
+    SuperDaemonInstance.defineOption({
+      i18n: { context: this, title: "mySettings" },
+      title: this.t.mySettings,
+      icon: "icons:settings",
+      tags: [
+        "Dashboard",
+        "settings",
+        "my settings",
+        "character",
+        "avatar",
+        "privacy",
+        "consent",
+        "browser",
+        "preferences",
+        "clear",
+        "dark mode",
+        "sound",
+      ],
+      value: {
+        target: this,
+        method: "openMySettings",
+        args: ["character"],
+      },
+      eventName: "super-daemon-element-method",
+      path: "Dashboard/My Settings",
+      priority: -15,
       context: ["*", "/"],
     });
     SuperDaemonInstance.defineOption({
@@ -977,7 +1081,7 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
     });
     // manage dark mode
     // only set this initially if we don't have an app state of our own
-    if (localStorageGet("app-hax-darkMode", null) === null) {
+    if (readPreference("hax.darkMode", null) === null) {
       store.darkMode = globalThis.matchMedia(
         "(prefers-color-scheme: dark)",
       ).matches;
@@ -986,16 +1090,18 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       const _mobx_val_0 = toJS(store.darkMode);
       const _mobx_val_1 = toJS(store.darkMode);
       Promise.resolve().then(() => {
-        localStorageSet("app-hax-darkMode", _mobx_val_0);
+        writePreference("hax.darkMode", _mobx_val_0);
         requestAnimationFrame(() => {
           if (_mobx_val_1) {
             globalThis.document.body.classList.add("dark-mode");
+            globalThis.document.body.classList.remove("light-mode");
             store.toast(this.t.scaredOfTheDark, 2000, { fire: true });
             this.dark = true;
             SuperDaemonInstance.dark = true;
             SuperDaemonInstance.toastInstance.darkMode = true;
           } else {
             globalThis.document.body.classList.remove("dark-mode");
+            globalThis.document.body.classList.add("light-mode");
             store.toast(this.t.sunnyDayItIs, 2000, { hat: "random" });
             this.dark = false;
             SuperDaemonInstance.dark = false;
@@ -1723,6 +1829,14 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
     if (store.AppHaxAPI && this.basePath) {
       store.AppHaxAPI.basePath = this.basePath;
     }
+    // haxtheweb/issues#3468: a site card the editor is about to open is
+    // prerendered (prefetched where prerender is not available)
+    this.__navigationIntentDispose = onNavigationIntent((link) => {
+      const how = requestedPreload(link);
+      if (how) {
+        speculate(link.href, how);
+      }
+    });
     import("./lib/v2/app-hax-toast.js");
     import("./lib/v2/app-hax-darkmode-toggle.js");
     import("./lib/v2/app-hax-search-results.js");
@@ -2163,6 +2277,15 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
     }
     this.closeMenu();
     this._systemSettingsGuard(() => this._openCharacterBuilder());
+  }
+
+  _openMySettingsMenuTap(e) {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    this.closeMenu();
+    this._systemSettingsGuard(() => this.openMySettings());
   }
 
   _logoutGuarded() {
@@ -2966,6 +3089,14 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
                   ></span>
                 </button>
               </div>
+              <app-hax-user-menu-button
+                slot="main-menu"
+                icon="icons:settings"
+                id="mysettingsbtn"
+                part="mysettingsbtn"
+                label="${this.t.mySettings}"
+                @click="${this._openMySettingsMenuTap}"
+              ></app-hax-user-menu-button>
               ${
                 this._allowSystemSettings()
                   ? html`
@@ -2973,18 +3104,12 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
                         id="systemsettingsbutton"
                         slot="main-menu"
                         icon="settings"
-                        label="${this.t.settings}"
+                        label="${this.t.systemSettings}"
                         @click="${this._openSystemSettingsMenuTap}"
                       ></app-hax-user-menu-button>
                     `
                   : ""
               }
-              <app-hax-user-menu-button
-                slot="main-menu"
-                icon="face"
-                label="${this.t.customizeCharacter}"
-                @click="${this._openCharacterBuilderGuarded}"
-              ></app-hax-user-menu-button>
               <app-hax-user-menu-button
                 slot="post-menu"
                 class="logout"
@@ -3066,12 +3191,8 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       e.stopPropagation();
     }
     this.closeMenu();
-    openCharacterBuilder(this, {
-      userName: this.userName,
-      title: this.t.customizeCharacter,
-      saveLabel: this.t.save,
-      cancelLabel: this.t.cancel,
-    });
+    // their character is the Character view of My Settings
+    this.openMySettings("character");
   }
 
   rpgStartWalk() {

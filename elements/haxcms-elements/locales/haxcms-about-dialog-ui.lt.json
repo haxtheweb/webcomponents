@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Susipažinkite su svetainės API sutartimi adresu {openapi}.",
   "learnMoreInTheHaxEcosystem": "Sužinokite daugiau HAX ekosistemoje:",
   "dataFormatsGuide": "Duomenų formatų vadovas",
-  "haxAiOverview": "HAX AI apžvalga"
+  "haxAiOverview": "HAX AI apžvalga",
+  "shortcutContextLabel": "Spartiųjų klavišų kontekstas"
 }

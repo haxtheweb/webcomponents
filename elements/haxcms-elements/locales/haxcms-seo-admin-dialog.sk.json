@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Nastavenia SEO sa nepodarilo načítať.",
   "noSeoSettings": "Nie sú dostupné žiadne nastavenia SEO.",
   "normalizeSlugs": "Normalizovať slugy",
-  "save": "Uložiť"
+  "save": "Uložiť",
+  "changed": "zmenené",
+  "hasChanges": "má zmeny",
+  "off": "Vypnuté",
+  "on": "Zapnuté",
+  "seo": "SEO"
 }

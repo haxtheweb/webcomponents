@@ -1,0 +1,20 @@
+{
+  "scope": "Esparrua",
+  "wholeSite": "Gune osoa",
+  "thisPageAndBelow": "Orri hau eta azpikoak",
+  "rescan": "Eskaneatu berriro",
+  "exportCsv": "Esportatu CSV",
+  "density": "Errenkaden dentsitatea",
+  "densityCompact": "Trinkoa",
+  "densityDefault": "Erosoa",
+  "densityRoomy": "Zabala",
+  "scanning": "Eskaneatzen: {total}(e)tik {done}…",
+  "loadingRules": "Arauak kargatzen…",
+  "scanned": "{pages} orri eskaneatu dira zure nabigatzailean {when} · emaitzak ez dira gordetzen",
+  "scannedOne": "Orri 1 eskaneatu da zure nabigatzailean {when} · emaitzak ez dira gordetzen",
+  "justNow": "oraintxe",
+  "minutesAgo": "duela {n} min",
+  "scanFailed": "Eskaneatzea ez da amaitu.",
+  "tryAgain": "Saiatu berriro",
+  "noScreen": "Pantaila hau ez dago erabilgarri oraindik."
+}

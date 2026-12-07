@@ -1,0 +1,20 @@
+{
+  "scope": "পরিসর",
+  "wholeSite": "পুরো সাইট",
+  "thisPageAndBelow": "এই পৃষ্ঠা ও এর নিচেরগুলো",
+  "rescan": "আবার স্ক্যান করুন",
+  "exportCsv": "CSV এক্সপোর্ট করুন",
+  "density": "সারির ঘনত্ব",
+  "densityCompact": "ঘন",
+  "densityDefault": "আরামদায়ক",
+  "densityRoomy": "প্রশস্ত",
+  "scanning": "{total}টির মধ্যে {done}টি স্ক্যান হচ্ছে…",
+  "loadingRules": "নিয়ম লোড হচ্ছে…",
+  "scanned": "{when} আপনার ব্রাউজারে {pages}টি পৃষ্ঠা স্ক্যান হয়েছে · ফলাফল সংরক্ষিত হয় না",
+  "scannedOne": "{when} আপনার ব্রাউজারে ১টি পৃষ্ঠা স্ক্যান হয়েছে · ফলাফল সংরক্ষিত হয় না",
+  "justNow": "এইমাত্র",
+  "minutesAgo": "{n} মিনিট আগে",
+  "scanFailed": "স্ক্যান শেষ হয়নি।",
+  "tryAgain": "আবার চেষ্টা করুন",
+  "noScreen": "এই স্ক্রিন এখনও উপলব্ধ নয়।"
+}

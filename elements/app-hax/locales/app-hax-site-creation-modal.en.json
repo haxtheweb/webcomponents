@@ -43,5 +43,7 @@
   "simplifiedEditor": "Simplified editor: page and block tools are turned off to keep it simple",
   "sitePreviewFor": "Preview of {title}",
   "swapsDesignSystems": "Swap design systems after creating",
-  "whatYouGet": "What you're getting"
+  "whatYouGet": "What you're getting",
+  "kitQuestions": "This Kit asks",
+  "kitChoiceRequired": "Answer \"{label}\" to create this site"
 }

@@ -9,5 +9,6 @@
   "novice": "Aloittelija",
   "expert": "Asiantuntija",
   "toolbarPreviewAlt": "{audience}: muokkaustyökalupalkin esikatselu",
-  "savingEditorSettingsFailed": "Editorin asetusten tallennus epäonnistui: {error}"
+  "savingEditorSettingsFailed": "Editorin asetusten tallennus epäonnistui: {error}",
+  "changed": "muutettu"
 }

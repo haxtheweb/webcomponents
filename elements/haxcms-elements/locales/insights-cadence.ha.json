@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Muhimman lambobi",
+  "flow": "Gudana",
+  "flowNote": "daga sassa biyar, a cikin darussa {n}",
+  "cadences": "Darussan da ke rufewa",
+  "cadencesNote": "suna ƙarewa da cikakken rufe waƙa",
+  "rests": "Hutu",
+  "restsNote": "shafuka marasa komai, ana kunna su a matsayin shiru",
+  "blankPages": "Shafukan darasi marasa komai",
+  "blankNote": "babu abun ciki kuma babu komai a ƙarƙashinsu",
+  "lessonLevel": "Darussa suna a matakin tsari",
+  "lessonLevelAuto": "Kai-tsaye (mataki {n})",
+  "lessonLevelN": "Mataki {n}"
+}

@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Þarfnast athygli þinnar",
+  "needsAttentionLabel": "Þarfnast athygli þinnar: {summary}",
+  "pageCheck": "Síðuathugun",
+  "notPublished": "Ekki birt enn",
+  "sitesToFix": "{count} vefir til að laga",
+  "siteToFix": "1 vefur til að laga",
+  "sitesToReview": "{count} til yfirferðar",
+  "sitesUnpublished": "{count} með óbirtar breytingar",
+  "allClear": "Allir vefirnir þínir eru í lagi",
+  "nothingYet": "Ekkert þarfnast athygli þinnar",
+  "pageCheckFix": "Síðuathugun: {count} til að laga",
+  "pageCheckReview": "Síðuathugun: {count} til yfirferðar",
+  "unpublishedChange": "1 óbirt breyting",
+  "unpublishedChanges": "{count} óbirtar breytingar"
+}

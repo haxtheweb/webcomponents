@@ -136,5 +136,15 @@
   "outlinePagesCount": "Strony: {count}",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "Ukończono w {percent}%",
-  "outlineComplete": "Ukończono"
+  "outlineComplete": "Ukończono",
+  "mapNothingTracked": "Nic na tej stronie nie jest śledzone, więc jest oznaczona jako odwiedzona, a nie ukończona.",
+  "mapOutlineKey": "Część",
+  "mapRelatedKey": "Powiązane strony",
+  "mapRelatedTo": "Powiązane z: {names}",
+  "mapShowRelated": "Pokaż powiązane strony",
+  "tableRelated": "Powiązane strony",
+  "zoom": "Powiększenie",
+  "zoomFit": "Dopasuj całą mapę",
+  "zoomIn": "Powiększ",
+  "zoomOut": "Pomniejsz"
 }

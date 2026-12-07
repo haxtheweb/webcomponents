@@ -136,5 +136,15 @@
   "outlinePagesCount": "Сторінок: {count}",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "Завершено {percent}%",
-  "outlineComplete": "Завершено"
+  "outlineComplete": "Завершено",
+  "mapNothingTracked": "На цій сторінці нічого не відстежується, тому вона показується як відвідана, а не виконана.",
+  "mapOutlineKey": "Частина",
+  "mapRelatedKey": "Пов’язані сторінки",
+  "mapRelatedTo": "Пов’язано з: {names}",
+  "mapShowRelated": "Показати пов’язані сторінки",
+  "tableRelated": "Пов’язані сторінки",
+  "zoom": "Масштаб",
+  "zoomFit": "Показати всю карту",
+  "zoomIn": "Збільшити",
+  "zoomOut": "Зменшити"
 }

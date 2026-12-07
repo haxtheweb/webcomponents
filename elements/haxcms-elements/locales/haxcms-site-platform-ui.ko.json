@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "페이지 작업, 개요 작업 및 관련 관리 흐름에서 페이지를 삭제할 수 있습니다.",
   "outlineDesignerFeatureLabel": "개요 디자이너",
   "outlineDesignerFeatureDescription": "개요 작업과 구조 관리 작업을 포함한 사이트 구조 도구를 활성화합니다.",
-  "styleGuideFeatureLabel": "스타일 가이드",
-  "styleGuideFeatureDescription": "관리 도구와 명령 검색 바로 가기에서 스타일 가이드 접근을 표시합니다.",
   "insightsFeatureLabel": "보고서",
   "insightsFeatureDescription": "관리 및 명령 검색에서 보고서를 활성화하여 분석 및 인사이트 보기를 사용할 수 있게 합니다.",
   "siteManifestFeatureLabel": "사이트 설정",
   "siteManifestFeatureDescription": "세부 정보, 블록, 편집기 구성에 대한 사이트 설정 섹션을 제어합니다.",
   "themeManifestFeatureLabel": "테마 설정",
   "themeManifestFeatureDescription": "사이트 관리에서 모양/테마 설정 섹션을 활성화합니다.",
+  "paletteFeatureLabel": "팔레트 변경",
+  "paletteFeatureDescription": "사이트 소유자가 색상 팔레트를 바꿀 수 있게 합니다. 키트가 정한 팔레트를 유지하려면 끄세요.",
   "authorManifestFeatureLabel": "작성자 설정",
   "authorManifestFeatureDescription": "사이트 관리에서 작성자 프로필 및 작성자 메타데이터 설정을 활성화합니다.",
   "seoManifestFeatureLabel": "SEO 설정",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "온라인 미디어 검색",
   "onlineMediaFeatureDescription": "온라인 미디어 통합과 원격 미디어 검색 소스를 활성화합니다.",
   "communityFeatureLabel": "커뮤니티 참여",
-  "communityFeatureDescription": "커뮤니티 관련 명령 검색 컨텍스트와 참여 중심 작업을 활성화합니다."
+  "communityFeatureDescription": "커뮤니티 관련 명령 검색 컨텍스트와 참여 중심 작업을 활성화합니다.",
+  "changed": "변경됨",
+  "featureOff": "{label} 꺼짐",
+  "featureOn": "{label} 켜짐",
+  "featuresOnCount": "{total}개 중 {on}개 켜짐"
 }

@@ -1,0 +1,20 @@
+{
+  "scope": "Kapsam",
+  "wholeSite": "Tüm site",
+  "thisPageAndBelow": "Bu sayfa ve altındakiler",
+  "rescan": "Yeniden tara",
+  "exportCsv": "CSV olarak dışa aktar",
+  "density": "Satır yoğunluğu",
+  "densityCompact": "Sıkı",
+  "densityDefault": "Rahat",
+  "densityRoomy": "Geniş",
+  "scanning": "{total} öğeden {done} tanesi taranıyor…",
+  "loadingRules": "Kurallar yükleniyor…",
+  "scanned": "{pages} sayfa tarayıcınızda {when} tarandı · sonuçlar kaydedilmez",
+  "scannedOne": "1 sayfa tarayıcınızda {when} tarandı · sonuçlar kaydedilmez",
+  "justNow": "az önce",
+  "minutesAgo": "{n} dk önce",
+  "scanFailed": "Tarama tamamlanmadı.",
+  "tryAgain": "Yeniden dene",
+  "noScreen": "Bu ekran henüz kullanılamıyor."
+}

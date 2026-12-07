@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Vyžaduje vaši pozornost",
+  "needsAttentionLabel": "Vyžaduje vaši pozornost: {summary}",
+  "pageCheck": "Kontrola stránek",
+  "notPublished": "Zatím nepublikováno",
+  "sitesToFix": "Weby k opravě: {count}",
+  "siteToFix": "1 web k opravě",
+  "sitesToReview": "Ke kontrole: {count}",
+  "sitesUnpublished": "S nepublikovanými změnami: {count}",
+  "allClear": "Všechny vaše weby jsou v pořádku",
+  "nothingYet": "Nic nevyžaduje vaši pozornost",
+  "pageCheckFix": "Kontrola stránek: k opravě {count}",
+  "pageCheckReview": "Kontrola stránek: ke kontrole {count}",
+  "unpublishedChange": "1 nepublikovaná změna",
+  "unpublishedChanges": "Nepublikované změny: {count}"
+}

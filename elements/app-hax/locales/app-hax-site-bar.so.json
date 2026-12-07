@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Qalfoofka goobta lama soo dejin karo.",
   "saveTemplateNotConfigured": "Barta kaydinta qaabka lama habayn.",
   "savedToTemplates": "{siteName} waxaa lagu kaydiyay qaababka!",
-  "unableToSaveTemplate": "Goobta looma kaydin karo qaab ahaan."
+  "unableToSaveTemplate": "Goobta looma kaydin karo qaab ahaan.",
+  "siteStatus": "Xaaladda goobta",
+  "pageCheckFix": "{count} in la hagaajiyo",
+  "pageCheckReview": "{count} in dib loo eego",
+  "pageCheckClear": "Hubinta bogga waa nadiif",
+  "unpublishedChanges": "{count} aan la daabicin",
+  "published": "La daabacay",
+  "pageCheckNotRun": "Hubinta bogga lama samayn",
+  "runPageCheck": "Samee hubinta bogga",
+  "archived": "La kaydiyay",
+  "restore": "Soo celi",
+  "siteRestored": "{siteName} waa la soo celiyay",
+  "siteRestoreFailed": "Lama soo celin karo {siteName}",
+  "siteDownloadFailed": "Lama soo dejin karo {siteName}"
 }

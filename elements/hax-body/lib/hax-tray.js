@@ -11,9 +11,9 @@ import {
   sanitizeEmbeddableURL,
   wipeSlot,
   normalizeEventPath,
-  localStorageSet,
   sanitizeHTMLString,
 } from "@haxtheweb/utils/utils.js";
+import { writePreference } from "@haxtheweb/utils/lib/user-preferences.js";
 import {
   HaxSchematizer,
   HaxElementizer,
@@ -1359,7 +1359,7 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
       globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const commit = () => {
       HAXStore.elementAlign = direction;
-      localStorageSet("hax-tray-elementAlign", direction);
+      writePreference("hax-tray.align", direction);
     };
     if (
       this.__sliding ||
@@ -1493,6 +1493,7 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
         event-name="content-edit"
         icon="image:tune"
         id="content-edit"
+        data-testid="hax-tray-content-edit"
         label="${this.t.edit}"
         ?disabled="${
           !this.activeTagName ||
@@ -1515,6 +1516,7 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
         event-name="content-add"
         icon="hax:add-brick"
         id="content-add"
+        data-testid="hax-tray-content-add"
         label="${this.t.blocks}"
         voice-command="select blocks (menu)"
         controls="tray-detail"
@@ -1529,6 +1531,7 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
       <hax-tray-button
         icon="hax:multimedia"
         label="${this.t.media}"
+        data-testid="hax-tray-media"
         voice-command="select media (menu)"
         controls="tray-detail"
         toggles
@@ -1543,6 +1546,7 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
         event-name="content-map"
         icon="icons:toc"
         id="content-map"
+        data-testid="hax-tray-content-map"
         label="${this.t.structure}"
         voice-command="select structure (menu)"
         controls="tray-detail"

@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Leidžia trinti puslapius per puslapio veiksmus, struktūros veiksmus ir susijusius administravimo srautus.",
   "outlineDesignerFeatureLabel": "Struktūros kūrimo įrankis",
   "outlineDesignerFeatureDescription": "Įjungia svetainės struktūros įrankius, įskaitant struktūros veiksmus ir struktūros administravimo operacijas.",
-  "styleGuideFeatureLabel": "Stiliaus vadovas",
-  "styleGuideFeatureDescription": "Rodo prieigą prie stiliaus vadovo administravimo įrankiuose ir komandų paieškos nuorodose.",
   "insightsFeatureLabel": "Ataskaitos",
   "insightsFeatureDescription": "Įjungia ataskaitas administravimo skyriuje ir komandų paieškoje, kad būtų prieinami analitikos ir įžvalgų rodiniai.",
   "siteManifestFeatureLabel": "Svetainės nustatymai",
   "siteManifestFeatureDescription": "Valdo svetainės nustatymų skyrius: išsamią informaciją, blokus ir rengyklės konfigūraciją.",
   "themeManifestFeatureLabel": "Temos nustatymai",
   "themeManifestFeatureDescription": "Įjungia išvaizdos / temos nustatymų skyrių svetainės administravime.",
+  "paletteFeatureLabel": "Keisti paletę",
+  "paletteFeatureDescription": "Leidžia svetainės savininkams keisti spalvų paletę. Išjunkite, kad liktų rinkinio nustatyta paletė.",
   "authorManifestFeatureLabel": "Autoriaus nustatymai",
   "authorManifestFeatureDescription": "Įjungia autoriaus profilio ir autoriaus metaduomenų nustatymus svetainės administravime.",
   "seoManifestFeatureLabel": "SEO nustatymai",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Internetinė medijos paieška",
   "onlineMediaFeatureDescription": "Įjungia internetinės medijos integracijas ir nuotolinius medijos paieškos šaltinius.",
   "communityFeatureLabel": "Bendruomenės informavimas",
-  "communityFeatureDescription": "Įjungia su bendruomene susijusį komandų paieškos kontekstą ir informavimo veiksmus."
+  "communityFeatureDescription": "Įjungia su bendruomene susijusį komandų paieškos kontekstą ir informavimo veiksmus.",
+  "changed": "pakeista",
+  "featureOff": "{label} išjungta",
+  "featureOn": "{label} įjungta",
+  "featuresOnCount": "Įjungta {on} iš {total}"
 }

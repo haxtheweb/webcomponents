@@ -1,8 +1,3 @@
 {
-  "pageIsUnpublished": "Iphepha alipapashwanga",
-  "progressDone": "Kugqityiwe",
-  "progressInProgress": "Kuyaqhubeka",
-  "progressVisited": "Kutyelelwe",
-  "progressPercentComplete": "{percent}% kugqityiwe",
-  "progressComplete": "Kugqityiwe"
+  "pageIsUnpublished": "Iphepha alipapashwanga"
 }

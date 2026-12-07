@@ -23,6 +23,7 @@
   "x": "X",
   "demoLabel": "Про це демо",
   "demoTag": "Демо",
+  "demoOptions": "Параметри демонстрації",
   "demoNotice": "Тут немає бекенду, тож нічого зі зміненого не зберігається.",
   "demoNoticeShort": "Нічого не зберігається.",
   "githubLink": "HAX на GitHub",

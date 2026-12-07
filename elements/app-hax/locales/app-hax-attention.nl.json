@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Vraagt je aandacht",
+  "needsAttentionLabel": "Vraagt je aandacht: {summary}",
+  "pageCheck": "Paginacontrole",
+  "notPublished": "Nog niet gepubliceerd",
+  "sitesToFix": "{count} sites te herstellen",
+  "siteToFix": "1 site te herstellen",
+  "sitesToReview": "{count} te bekijken",
+  "sitesUnpublished": "{count} met niet-gepubliceerde wijzigingen",
+  "allClear": "Al je sites zijn in orde",
+  "nothingYet": "Niets vraagt je aandacht",
+  "pageCheckFix": "Paginacontrole: {count} te herstellen",
+  "pageCheckReview": "Paginacontrole: {count} te bekijken",
+  "unpublishedChange": "1 niet-gepubliceerde wijziging",
+  "unpublishedChanges": "{count} niet-gepubliceerde wijzigingen"
+}

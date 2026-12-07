@@ -2,7 +2,8 @@
   "reorderThisItem": "اس آئٹم کی ترتیب بدلیں",
   "up": "اوپر",
   "down": "نیچے",
-  "toggleExpand": "پھیلاؤ ٹوگل کریں",
+  "showItemFields": "اس آئٹم کے تمام فیلڈز دکھائیں",
+  "hideItemFields": "اس آئٹم کے فیلڈز چھپائیں",
   "copyThisItem": "اس آئٹم کی نقل بنائیں",
   "remove": "ہٹائیں"
 }

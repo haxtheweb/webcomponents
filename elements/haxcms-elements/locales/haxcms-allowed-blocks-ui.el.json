@@ -14,5 +14,13 @@
   "selectAllButton": "Επιλογή όλων",
   "deselectAllButton": "Αποεπιλογή όλων",
   "selectedOfAvailable": "{selected} επιλεγμένα / {total} διαθέσιμα",
-  "savingBlocksFailed": "Η αποθήκευση μπλοκ απέτυχε: {error}"
+  "savingBlocksFailed": "Η αποθήκευση μπλοκ απέτυχε: {error}",
+  "blockOff": "{title} απενεργοποιημένο",
+  "blockOn": "{title} ενεργοποιημένο",
+  "blocksChanged": "{count} μπλοκ",
+  "changed": "αλλάχθηκε",
+  "closePreview": "Κλείσιμο προεπισκόπησης",
+  "groupActions": "Μπλοκ {category}",
+  "groupCount": "{selected} από {total} ενεργά",
+  "previewOf": "Προεπισκόπηση {title}"
 }

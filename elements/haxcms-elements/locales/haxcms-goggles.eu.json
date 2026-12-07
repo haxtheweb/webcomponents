@@ -7,7 +7,7 @@
   "lensFlagSay": "Banderaren lentea. Aukeratu jakinarazi edo desiratu nahi duzun pieza.",
   "lensesOffSay": "Lenteak itzalita. Sistemak ohi bezala funtzionatzen du; ertzek betaurrekoak oraindik jantzita daudela erakusten dute.",
   "followingSay": "{name} jarraitzen: egin duen guztia inguratuta dago. Egin klik edozein piezatan beste nork egin duen ikusteko.",
-  "putOnSay": "Future Traveler-ek ikusten duena ikusten ari zara. Seinalatu edozer nola egina dagoen ikusteko.",
+  "putOnSay": "Future Traveler-ek ikusten duena ikusten ari zara. {lens}",
   "takeOffSay": "Betaurrekoak kenduta.",
   "holdingSay": "{tag} gainean geldi. Sakatu Esc askatzeko.",
   "seeItAlone": "Ikusi bakarrik",

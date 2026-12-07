@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "आइकन चयन गर्नुहोस्",
+  "searchIcons": "आइकनहरू खोज्नुहोस्",
+  "noIcon": "आइकन छैन",
+  "noIconsFoundFor": "\"{search}\" का लागि कुनै आइकन भेटिएन",
+  "noIconsAvailable": "कुनै आइकन उपलब्ध छैन",
+  "showingIcons": "{total} मध्ये {shown} आइकन"
+}

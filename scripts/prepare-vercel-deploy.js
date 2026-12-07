@@ -347,7 +347,14 @@ console.log(
 // _vendor/node_modules/; vercel.json sends /node_modules/@mediapipe/ and
 // /@mediapipe/ there, so a preview runs the MediaPipe this branch depends on.
 var mediapipeFrom = path.join("node_modules", "@mediapipe", "tasks-vision");
-var mediapipeFiles = ["vision_bundle.mjs", "wasm"];
+// the same files unbundled-build.config.json ships to the CDN: the bundle and
+// the one wasm pair FilesetResolver.forVisionTasks loads (not the _module_
+// variant)
+var mediapipeFiles = [
+  "vision_bundle.mjs",
+  "wasm/vision_wasm_internal.js",
+  "wasm/vision_wasm_internal.wasm",
+];
 var mediapipeCopied = 0;
 mediapipeFiles.forEach(function (rel) {
   var from = path.join(mediapipeFrom, rel);
@@ -355,9 +362,9 @@ mediapipeFiles.forEach(function (rel) {
     console.warn("MediaPipe: missing " + from);
     return;
   }
-  fs.cpSync(from, path.join("_vendor", mediapipeFrom, rel), {
-    recursive: true,
-  });
+  var to = path.join("_vendor", mediapipeFrom, rel);
+  fs.mkdirSync(path.dirname(to), { recursive: true });
+  fs.cpSync(from, to, { recursive: true });
   mediapipeCopied++;
 });
 console.log(

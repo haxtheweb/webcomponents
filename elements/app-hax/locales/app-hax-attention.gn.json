@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Oikotevẽ nde jesareko",
+  "needsAttentionLabel": "Oikotevẽ nde jesareko: {summary}",
+  "pageCheck": "Kuatiarogue jehechajey",
+  "notPublished": "Noñemoherakuãiri gueteri",
+  "sitesToFix": "{count} tenda oñemyatyrõ va'erã",
+  "siteToFix": "1 tenda oñemyatyrõ va'erã",
+  "sitesToReview": "{count} oñehesa'ỹijo va'erã",
+  "sitesUnpublished": "{count} oguerekóva ñemoambue noñemoherakuãiva",
+  "allClear": "Opaite nde tenda oĩ porã",
+  "nothingYet": "Mba'eve ndoikotevẽi nde jesareko",
+  "pageCheckFix": "Kuatiarogue jehechajey: {count} oñemyatyrõ va'erã",
+  "pageCheckReview": "Kuatiarogue jehechajey: {count} oñehesa'ỹijo va'erã",
+  "unpublishedChange": "1 ñemoambue noñemoherakuãiva",
+  "unpublishedChanges": "{count} ñemoambue noñemoherakuãiva"
+}

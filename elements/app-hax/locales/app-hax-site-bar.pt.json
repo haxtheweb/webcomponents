@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Não foi possível baixar o esqueleto do site.",
   "saveTemplateNotConfigured": "O endpoint para salvar modelos não está configurado.",
   "savedToTemplates": "{siteName} salvo nos modelos!",
-  "unableToSaveTemplate": "Não foi possível salvar o site como modelo."
+  "unableToSaveTemplate": "Não foi possível salvar o site como modelo.",
+  "siteStatus": "Status do site",
+  "pageCheckFix": "{count} para corrigir",
+  "pageCheckReview": "{count} para revisar",
+  "pageCheckClear": "Verificação de páginas sem pendências",
+  "unpublishedChanges": "{count} não publicadas",
+  "published": "Publicado",
+  "pageCheckNotRun": "Verificação de páginas não executada",
+  "runPageCheck": "Executar verificação de páginas",
+  "archived": "Arquivado",
+  "restore": "Restaurar",
+  "siteRestored": "{siteName} restaurado",
+  "siteRestoreFailed": "Não foi possível restaurar {siteName}",
+  "siteDownloadFailed": "Não foi possível baixar {siteName}"
 }

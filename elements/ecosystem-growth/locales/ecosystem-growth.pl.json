@@ -22,6 +22,7 @@
   "didWhat": "Commity: {commits}. Otwarte zgłoszenia: {opened}. Zamknięte zgłoszenia: {closed}.",
   "peopleCount": "{n} osób · {active} aktywnych w {date}",
   "profile": "{name} na GitHub",
+  "story": "Historia i powiązania: {name}",
   "agentsText": "Commity napisane przez agentów AI pracujących w repozytoriach HAX razem z ludźmi, którzy ich uruchamiają, od {date}. Są tu liczeni łącznie, nie jako osoby.",
   "noPeople": "Brak danych o współtwórcach w tym źródle.",
   "play": "Odtwórz",

@@ -1,4 +1,8 @@
 {
   "searchSiteContent": "Meklēt vietnes saturu",
-  "typeToSearch": "Rakstiet, lai meklētu"
+  "typeToSearch": "Rakstiet, lai meklētu",
+  "skipToContent": "Pāriet uz saturu",
+  "siteMenu": "Vietnes izvēlne",
+  "pageNavigation": "Lapas navigācija",
+  "backToTop": "Atpakaļ uz augšu"
 }

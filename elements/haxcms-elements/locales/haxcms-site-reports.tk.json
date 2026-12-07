@@ -1,0 +1,20 @@
+{
+  "scope": "Gerim",
+  "wholeSite": "Bütin saýt",
+  "thisPageAndBelow": "Bu sahypa we aşagyndakylar",
+  "rescan": "Gaýtadan skanirle",
+  "exportCsv": "CSV eksport et",
+  "density": "Setirleriň dykyzlygy",
+  "densityCompact": "Ykjam",
+  "densityDefault": "Amatly",
+  "densityRoomy": "Giň",
+  "scanning": "{total} sanydan {done} skanirlenýär…",
+  "loadingRules": "Düzgünler ýüklenýär…",
+  "scanned": "{pages} sahypa brauzeriňizde {when} skanirlendi · netijeler ýatda saklanmaýar",
+  "scannedOne": "1 sahypa brauzeriňizde {when} skanirlendi · netijeler ýatda saklanmaýar",
+  "justNow": "ýaňy",
+  "minutesAgo": "{n} min öň",
+  "scanFailed": "Skanirleme tamamlanmady.",
+  "tryAgain": "Gaýtadan synanyş",
+  "noScreen": "Bu ekran entek elýeterli däl."
+}

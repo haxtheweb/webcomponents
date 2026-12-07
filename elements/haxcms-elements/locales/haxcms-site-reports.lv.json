@@ -1,0 +1,20 @@
+{
+  "scope": "Tvērums",
+  "wholeSite": "Visa vietne",
+  "thisPageAndBelow": "Šī lapa un zemāk",
+  "rescan": "Skenēt vēlreiz",
+  "exportCsv": "Eksportēt CSV",
+  "density": "Rindu blīvums",
+  "densityCompact": "Kompakts",
+  "densityDefault": "Ērts",
+  "densityRoomy": "Plašs",
+  "scanning": "Skenē {done} no {total}…",
+  "loadingRules": "Ielādē noteikumus…",
+  "scanned": "Jūsu pārlūkā {when} skenētas lapas: {pages} · rezultāti netiek saglabāti",
+  "scannedOne": "Jūsu pārlūkā {when} skenēta 1 lapa · rezultāti netiek saglabāti",
+  "justNow": "tikko",
+  "minutesAgo": "pirms {n} min",
+  "scanFailed": "Skenēšana netika pabeigta.",
+  "tryAgain": "Mēģināt vēlreiz",
+  "noScreen": "Šis ekrāns vēl nav pieejams."
+}

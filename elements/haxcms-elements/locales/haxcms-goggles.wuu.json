@@ -7,7 +7,7 @@
   "lensFlagSay": "标记镜。拣侬要报告或者希望改个部分。",
   "lensesOffSay": "镜片关脱了。系统照常工作；镜框说明护目镜还戴辣海。",
   "followingSay": "正辣关注 {name}：伊做个所有物事侪框出来了。点随便啥部分，看看还有啥人做过。",
-  "putOnSay": "侬看到个是 Future Traveler 看到个。指牢随便啥，看看伊是哪能做个。",
+  "putOnSay": "侬看到个是 Future Traveler 看到个。{lens}",
   "takeOffSay": "护目镜摘脱了。",
   "holdingSay": "停辣 {tag} 上。揿 Escape 放开。",
   "seeItAlone": "单独看",

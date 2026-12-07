@@ -2,7 +2,8 @@
   "reorderThisItem": "Pārkārtot šo vienumu",
   "up": "Uz augšu",
   "down": "Uz leju",
-  "toggleExpand": "Pārslēgt izvēršanu",
+  "showItemFields": "Rādīt visus šī vienuma laukus",
+  "hideItemFields": "Paslēpt šī vienuma laukus",
   "copyThisItem": "Kopēt šo vienumu",
   "remove": "Noņemt"
 }

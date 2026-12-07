@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Kan nie webwerfgeraamte aflaai nie.",
   "saveTemplateNotConfigured": "Eindpunt vir sjabloonstoor is nie gekonfigureer nie.",
   "savedToTemplates": "{siteName} by sjablone gestoor!",
-  "unableToSaveTemplate": "Kan nie webwerf as sjabloon stoor nie."
+  "unableToSaveTemplate": "Kan nie webwerf as sjabloon stoor nie.",
+  "siteStatus": "Werfstatus",
+  "pageCheckFix": "{count} om reg te maak",
+  "pageCheckReview": "{count} om te hersien",
+  "pageCheckClear": "Bladsykontrole in orde",
+  "unpublishedChanges": "{count} ongepubliseer",
+  "published": "Gepubliseer",
+  "pageCheckNotRun": "Bladsykontrole nie uitgevoer nie",
+  "runPageCheck": "Voer bladsykontrole uit",
+  "archived": "Geargiveer",
+  "restore": "Herstel",
+  "siteRestored": "{siteName} herstel",
+  "siteRestoreFailed": "Kan {siteName} nie herstel nie",
+  "siteDownloadFailed": "Kan {siteName} nie aflaai nie"
 }

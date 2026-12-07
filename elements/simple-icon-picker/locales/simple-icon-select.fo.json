@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Vel eitt ímynd",
+  "searchIcons": "Leita eftir ímyndum",
+  "noIcon": "Einki ímynd",
+  "noIconsFoundFor": "Eingi ímyndir funnin fyri \"{search}\"",
+  "noIconsAvailable": "Eingi ímyndir tøk",
+  "showingIcons": "{shown} av {total} ímyndum"
+}

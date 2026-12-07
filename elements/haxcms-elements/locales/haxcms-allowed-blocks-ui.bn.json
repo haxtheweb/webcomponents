@@ -14,5 +14,13 @@
   "selectAllButton": "সব নির্বাচন করুন",
   "deselectAllButton": "সব নির্বাচন বাতিল করুন",
   "selectedOfAvailable": "{selected}টি নির্বাচিত / {total}টি উপলভ্য",
-  "savingBlocksFailed": "ব্লক সেভ করা যায়নি: {error}"
+  "savingBlocksFailed": "ব্লক সেভ করা যায়নি: {error}",
+  "blockOff": "{title} বন্ধ",
+  "blockOn": "{title} চালু",
+  "blocksChanged": "{count}টি ব্লক",
+  "changed": "বদলেছে",
+  "closePreview": "প্রিভিউ বন্ধ করুন",
+  "groupActions": "{category} ব্লক",
+  "groupCount": "{total}টির মধ্যে {selected}টি চালু",
+  "previewOf": "{title}-এর প্রিভিউ"
 }

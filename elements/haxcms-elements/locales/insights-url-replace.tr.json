@@ -1,0 +1,17 @@
+{
+  "heading": "URL'leri değiştir",
+  "hint": "Eşleşen bağlantıların ve medya kaynaklarının başlangıcını değiştirin",
+  "find": "URL şununla başlıyor",
+  "findHelp": "Örneğin https://media.example.edu/",
+  "replace": "Şununla değiştir",
+  "replaceHelp": "URL'lerin geri kalan kısımla başlaması için boş bırakın",
+  "preview": "URL'leri bul",
+  "matches": "{pages} sayfadaki {n} URL {find} ile başlıyor.",
+  "matchesOne": "1 sayfadaki 1 URL {find} ile başlıyor.",
+  "matchesOnePage": "1 sayfadaki {n} URL {find} ile başlıyor.",
+  "none": "Sitenin değiştirebileceği hiçbir URL {find} ile başlamıyor.",
+  "value": "Eski ve yeni URL",
+  "save": "URL'leri değiştir",
+  "caption": "Değiştirilecek URL'ler",
+  "checkFirst": "Yeni URL'ler kaydetmeden önce denetlenmez; yanıt verdiklerini doğrulamak için kaydettikten sonra dış bağlantı denetimini çalıştırın."
+}

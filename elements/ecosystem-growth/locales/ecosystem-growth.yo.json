@@ -22,6 +22,7 @@
   "didWhat": "Àwọn commit: {commits}. Ọ̀rọ̀ tí a ṣí: {opened}. Ọ̀rọ̀ tí a tì: {closed}.",
   "peopleCount": "Ènìyàn {n} · {active} ṣiṣẹ́ ní {date}",
   "profile": "{name} lórí GitHub",
+  "story": "Ìtàn àti ìsopọ̀ {name}",
   "agentsText": "Àwọn commit tí àwọn aṣojú AI kọ, tí wọ́n ń ṣiṣẹ́ nínú àwọn ibi ìpamọ́ HAX pẹ̀lú àwọn ènìyàn tó ń darí wọn, láti {date}. A kà wọ́n papọ̀ níbí, kì í ṣe bí ènìyàn.",
   "noPeople": "Kò sí dátà olùkópa nínú orísun yìí.",
   "play": "Ṣe é",

@@ -43,5 +43,7 @@
   "appearanceNote": "Konfigurer tema, palet, branding og layoutområder for dit websted.",
   "noAppearanceSettings": "Der er ingen tilgængelige indstillinger for udseende.",
   "themePreview": "Forhåndsvisning af tema",
-  "save": "Gem"
+  "save": "Gem",
+  "accentNone": "Ingen",
+  "changed": "ændret"
 }

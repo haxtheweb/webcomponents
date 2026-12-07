@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Zifra nagusiak",
+  "flow": "Jarioa",
+  "flowNote": "bost ataletatik, {n} ikasgaitan",
+  "cadences": "Ixten diren ikasgaiak",
+  "cadencesNote": "kadentzia benetako batekin amaitzen dira",
+  "rests": "Isiluneak",
+  "restsNote": "orri hutsak, isilune gisa joak",
+  "blankPages": "Ikasgai-orri hutsak",
+  "blankNote": "edukirik gabe eta azpian ezer gabe",
+  "lessonLevel": "Ikasgaiak eskemaren maila honetan daude",
+  "lessonLevelAuto": "Automatikoa ({n}. maila)",
+  "lessonLevelN": "{n}. maila"
+}

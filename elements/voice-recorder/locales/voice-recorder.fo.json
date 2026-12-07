@@ -1,0 +1,12 @@
+{
+  "starting": "Byrjar mikrofonina",
+  "record": "Tak upp",
+  "stop": "Steðga",
+  "recordAgain": "Tak upp aftur",
+  "preview": "Forlurta",
+  "pausePreview": "Steðga",
+  "save": "Goym",
+  "recordingTime": "Upptøkutíð",
+  "recordingStarted": "Upptøkan byrjað",
+  "recordingStopped": "Upptøkan steðgað"
+}

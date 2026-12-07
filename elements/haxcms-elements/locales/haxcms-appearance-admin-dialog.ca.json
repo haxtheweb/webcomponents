@@ -43,5 +43,7 @@
   "appearanceNote": "Configura el tema, la paleta, la imatge de marca i les regions de disseny del teu lloc.",
   "noAppearanceSettings": "No hi ha configuració d'aparença disponible.",
   "themePreview": "Previsualització del tema",
-  "save": "Desa"
+  "save": "Desa",
+  "accentNone": "Cap",
+  "changed": "canviat"
 }

@@ -1,8 +1,3 @@
 {
-  "pageIsUnpublished": "הדף אינו מפורסם",
-  "progressDone": "הושלם",
-  "progressInProgress": "בתהליך",
-  "progressVisited": "ביקרת",
-  "progressPercentComplete": "{percent}% הושלמו",
-  "progressComplete": "הושלם"
+  "pageIsUnpublished": "הדף אינו מפורסם"
 }

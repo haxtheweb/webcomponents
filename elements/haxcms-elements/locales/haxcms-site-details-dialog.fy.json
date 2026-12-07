@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Evergreen-blêders fereaskje foardat de webstee laden wurdt.",
   "unableToLoadSiteDetails": "Kin websteedetails net lade.",
   "noSiteDetails": "Der binne gjin websteedetails beskikber.",
-  "save": "Bewarje"
+  "save": "Bewarje",
+  "changed": "feroare",
+  "off": "Út",
+  "on": "Oan",
+  "titleRequired": "Fier in titel yn foar de webstek."
 }

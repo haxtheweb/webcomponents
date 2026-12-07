@@ -128,6 +128,8 @@ export class HAXCMSTrackingLens extends I18NMixin(DDDSuper(LitElement)) {
       ...this.t,
       lens: "What's tracked",
       lensLabel: "Editor view",
+      close: "Close",
+      legend: "Key",
       turnOff: "Turn off What's tracked",
       collapse: "Collapse panel",
       expand: "Show the What's tracked panel",
@@ -1464,7 +1466,7 @@ export class HAXCMSTrackingLens extends I18NMixin(DDDSuper(LitElement)) {
         <button
           type="button"
           class="hax-ui-dialog-close"
-          aria-label="Close"
+          aria-label="${this.t.close}"
           @click="${() => {
             this._detail = null;
             if (flag) {
@@ -1575,7 +1577,7 @@ export class HAXCMSTrackingLens extends I18NMixin(DDDSuper(LitElement)) {
             >
           </div>
         </div>
-        <div class="legend" aria-label="Key">
+        <div class="legend" aria-label="${this.t.legend}">
           ${this.renderChip("counts")} ${this.renderChip("tracked")}
           ${this.renderChip("undeclared")}
           <label

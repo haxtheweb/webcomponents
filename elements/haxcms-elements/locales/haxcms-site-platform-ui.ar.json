@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "يتيح حذف الصفحات من إجراءات الصفحة وإجراءات المخطط ومسارات الإدارة ذات الصلة.",
   "outlineDesignerFeatureLabel": "مصمم المخطط",
   "outlineDesignerFeatureDescription": "يفعّل أدوات بنية الموقع، بما في ذلك إجراءات المخطط وعمليات إدارة البنية.",
-  "styleGuideFeatureLabel": "دليل الأنماط",
-  "styleGuideFeatureDescription": "يُظهر الوصول إلى دليل الأنماط في أدوات الإدارة واختصارات البحث في الأوامر.",
   "insightsFeatureLabel": "التقارير",
   "insightsFeatureDescription": "يفعّل التقارير في الإدارة والبحث في الأوامر لإتاحة عروض التحليلات والرؤى.",
   "siteManifestFeatureLabel": "إعدادات الموقع",
   "siteManifestFeatureDescription": "يتحكم في أقسام إعدادات الموقع الخاصة بالتفاصيل والكتل وإعدادات المحرر.",
   "themeManifestFeatureLabel": "إعدادات السمة",
   "themeManifestFeatureDescription": "يفعّل قسم إعدادات المظهر/السمة في إدارة الموقع.",
+  "paletteFeatureLabel": "تغيير لوحة الألوان",
+  "paletteFeatureDescription": "يتيح لمالكي المواقع تغيير لوحة الألوان. أوقفه للإبقاء على اللوحة التي تحددها الحزمة.",
   "authorManifestFeatureLabel": "إعدادات المؤلف",
   "authorManifestFeatureDescription": "يفعّل إعدادات الملف الشخصي للمؤلف وبياناته الوصفية في إدارة الموقع.",
   "seoManifestFeatureLabel": "إعدادات SEO",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "البحث عن الوسائط عبر الإنترنت",
   "onlineMediaFeatureDescription": "يفعّل تكاملات الوسائط عبر الإنترنت ومصادر البحث عن الوسائط البعيدة.",
   "communityFeatureLabel": "التواصل المجتمعي",
-  "communityFeatureDescription": "يفعّل سياق البحث في الأوامر المتعلق بالمجتمع والإجراءات الموجهة للتواصل."
+  "communityFeatureDescription": "يفعّل سياق البحث في الأوامر المتعلق بالمجتمع والإجراءات الموجهة للتواصل.",
+  "changed": "تغيّر",
+  "featureOff": "{label} متوقف",
+  "featureOn": "{label} مفعّل",
+  "featuresOnCount": "{on} من {total} مفعّلة"
 }

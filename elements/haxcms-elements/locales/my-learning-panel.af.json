@@ -32,5 +32,8 @@
   "answered": "Beantwoord",
   "done": "Klaar",
   "percentComplete": "{percent}% voltooi",
-  "complete": "Voltooi"
+  "complete": "Voltooi",
+  "editorTools": "Redigeerdergereedskap",
+  "showTracked": "Wys wat nagespoor word",
+  "showTrackedDetail": "Merk elke blok op die bladsy: wat tel vir vordering, wat data stuur en wat niemand verklaar het nie. Slegs mense wat hierdie werf kan redigeer, sien dit."
 }

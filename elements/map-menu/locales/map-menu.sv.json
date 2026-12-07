@@ -1,8 +1,3 @@
 {
-  "pageIsUnpublished": "Sidan är opublicerad",
-  "progressDone": "Klart",
-  "progressInProgress": "Pågår",
-  "progressVisited": "Besökt",
-  "progressPercentComplete": "{percent} % klart",
-  "progressComplete": "Klart"
+  "pageIsUnpublished": "Sidan är opublicerad"
 }

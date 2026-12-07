@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Chagua ikoni",
+  "searchIcons": "Tafuta ikoni",
+  "noIcon": "Hakuna ikoni",
+  "noIconsFoundFor": "Hakuna ikoni zilizopatikana kwa \"{search}\"",
+  "noIconsAvailable": "Hakuna ikoni zinazopatikana",
+  "showingIcons": "Ikoni {shown} kati ya {total}"
+}

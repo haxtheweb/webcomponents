@@ -1,6 +1,8 @@
 {
   "lens": "What's tracked",
   "lensLabel": "Editor view",
+  "close": "Close",
+  "legend": "Key",
   "turnOff": "Turn off What's tracked",
   "collapse": "Collapse panel",
   "expand": "Show the What's tracked panel",

@@ -2,7 +2,7 @@
   "tag": "ecosystem-growth",
   "folder": "ecosystem-growth",
   "package": "@haxtheweb/ecosystem-growth",
-  "version": "26.11.0",
+  "version": "26.12.0",
   "license": "Apache-2.0",
   "title": "Ecosystem growth",
   "description": "How a project grew over time and what its reuse saves, drawn as a crystal from PRAW's growth data.",

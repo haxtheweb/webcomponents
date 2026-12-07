@@ -1,4 +1,8 @@
 {
   "searchSiteContent": "Pretraži sadržaj stranice",
-  "typeToSearch": "Utipkajte za pretragu"
+  "typeToSearch": "Utipkajte za pretragu",
+  "skipToContent": "Preskoči na sadržaj",
+  "siteMenu": "Izbornik web-mjesta",
+  "pageNavigation": "Navigacija stranicom",
+  "backToTop": "Natrag na vrh"
 }

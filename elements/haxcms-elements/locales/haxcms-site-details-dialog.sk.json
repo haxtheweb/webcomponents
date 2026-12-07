@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Pred načítaním webu vyžadovať priebežne aktualizované prehliadače.",
   "unableToLoadSiteDetails": "Podrobnosti webu sa nepodarilo načítať.",
   "noSiteDetails": "Nie sú dostupné žiadne podrobnosti webu.",
-  "save": "Uložiť"
+  "save": "Uložiť",
+  "changed": "zmenené",
+  "off": "Vypnuté",
+  "on": "Zapnuté",
+  "titleRequired": "Zadajte názov webu."
 }

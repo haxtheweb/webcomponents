@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Mîhengên SEO nayên barkirin.",
   "noSeoSettings": "Tu mîhengên SEO berdest nînin.",
   "normalizeSlugs": "Slugan normal bike",
-  "save": "Tomar bike"
+  "save": "Tomar bike",
+  "changed": "guherî",
+  "hasChanges": "guhertin hene",
+  "off": "Girtî",
+  "on": "Vekirî",
+  "seo": "SEO"
 }

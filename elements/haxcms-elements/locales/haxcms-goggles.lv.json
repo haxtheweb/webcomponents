@@ -7,7 +7,7 @@
   "lensFlagSay": "Atzīmes lēca. Izvēlieties daļu, par kuru vēlaties ziņot vai ko vēlaties uzlabot.",
   "lensesOffSay": "Lēcas izslēgtas. Sistēma darbojas kā parasti; malas rāda, ka brilles joprojām ir uzliktas.",
   "followingSay": "Seko {name}: viss, ko viņi izveidoja, ir apvilkts. Noklikšķiniet uz jebkuras daļas, lai redzētu, kas vēl to veidoja.",
-  "putOnSay": "Jūs redzat to, ko redz Future Traveler. Norādiet uz jebko, lai redzētu, kā tas ir veidots.",
+  "putOnSay": "Jūs redzat to, ko redz Future Traveler. {lens}",
   "takeOffSay": "Brilles noņemtas.",
   "holdingSay": "Notur uz {tag}. Nospiediet Escape, lai atlaistu.",
   "seeItAlone": "Skatīt atsevišķi",

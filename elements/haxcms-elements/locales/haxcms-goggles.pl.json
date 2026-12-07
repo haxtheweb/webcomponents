@@ -7,7 +7,7 @@
   "lensFlagSay": "Soczewka zgłoszeń. Wybierz element, który chcesz zgłosić lub o którym marzysz.",
   "lensesOffSay": "Soczewki wyłączone. System działa normalnie; obwódki pokazują, że gogle są nadal założone.",
   "followingSay": "Śledzisz: {name}. Wszystko, co stworzył(a), jest obrysowane. Kliknij dowolny element, aby zobaczyć, kto jeszcze go tworzył.",
-  "putOnSay": "Widzisz to, co widzi Future Traveler. Wskaż cokolwiek, aby zobaczyć, jak jest zbudowane.",
+  "putOnSay": "Widzisz to, co widzi Future Traveler. {lens}",
   "takeOffSay": "Gogle zdjęte.",
   "holdingSay": "Zatrzymano na {tag}. Naciśnij Escape, aby puścić.",
   "seeItAlone": "Zobacz osobno",

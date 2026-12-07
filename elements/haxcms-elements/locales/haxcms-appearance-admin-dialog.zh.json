@@ -43,5 +43,7 @@
   "appearanceNote": "为你的站点配置主题、调色板、品牌和布局区域。",
   "noAppearanceSettings": "没有可用的外观设置。",
   "themePreview": "主题预览",
-  "save": "保存"
+  "save": "保存",
+  "accentNone": "无",
+  "changed": "已更改"
 }

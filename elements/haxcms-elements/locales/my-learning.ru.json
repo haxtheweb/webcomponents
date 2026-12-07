@@ -136,5 +136,15 @@
   "outlinePagesCount": "Страниц: {count}",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "Выполнено на {percent}%",
-  "outlineComplete": "Завершено"
+  "outlineComplete": "Завершено",
+  "mapNothingTracked": "На этой странице ничего не отслеживается, поэтому она отображается как посещённая, а не выполненная.",
+  "mapOutlineKey": "Часть раздела",
+  "mapRelatedKey": "Связанные страницы",
+  "mapRelatedTo": "Связано с: {names}",
+  "mapShowRelated": "Показать связанные страницы",
+  "tableRelated": "Связанные страницы",
+  "zoom": "Масштаб",
+  "zoomFit": "Показать всю карту",
+  "zoomIn": "Увеличить",
+  "zoomOut": "Уменьшить"
 }

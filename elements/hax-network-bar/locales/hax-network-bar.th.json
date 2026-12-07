@@ -23,6 +23,7 @@
   "x": "X",
   "demoLabel": "เกี่ยวกับการสาธิตนี้",
   "demoTag": "สาธิต",
+  "demoOptions": "ตัวเลือกการสาธิต",
   "demoNotice": "ที่นี่ไม่มีแบ็กเอนด์ สิ่งที่คุณเปลี่ยนจึงไม่ถูกบันทึก",
   "demoNoticeShort": "ไม่มีการบันทึกใดๆ",
   "githubLink": "HAX บน GitHub",

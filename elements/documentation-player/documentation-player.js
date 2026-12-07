@@ -11,6 +11,7 @@ import {
   nodeToHaxElement,
   sanitizeHTMLString,
 } from "@haxtheweb/utils/utils.js";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 import { createScene, MOTION_CSS } from "./lib/motion-core.js";
 import "@haxtheweb/simple-range-input/simple-range-input.js";
 
@@ -547,7 +548,11 @@ export class DocumentationPlayer extends DDDSuper(I18NMixin(LitElement)) {
       title: v.title || "",
       // captions ship next to the docs data, so resolve against its address
       captions: v.captions ? this._resolve(v.captions, this.docsSrc) : "",
-      tutorial: v.tutorial || "",
+      // the docs data is fetched from docs-src, so its tutorial link is
+      // checked before it becomes an href
+      // security (JS-URL): validate the scheme before a link is rendered
+      tutorial:
+        typeof v.tutorial === "string" ? sanitizeURLValue(v.tutorial, "") : "",
     };
   }
 

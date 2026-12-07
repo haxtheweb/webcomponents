@@ -14,5 +14,13 @@
   "selectAllButton": "Roghnaigh Gach Rud",
   "deselectAllButton": "Díroghnaigh Gach Rud",
   "selectedOfAvailable": "{selected} roghnaithe / {total} ar fáil",
-  "savingBlocksFailed": "Theip ar shábháil na mblocanna: {error}"
+  "savingBlocksFailed": "Theip ar shábháil na mblocanna: {error}",
+  "blockOff": "{title} múchta",
+  "blockOn": "{title} ar siúl",
+  "blocksChanged": "{count} bloc",
+  "changed": "athraithe",
+  "closePreview": "Dún an réamhamharc",
+  "groupActions": "Bloic {category}",
+  "groupCount": "{selected} as {total} ar siúl",
+  "previewOf": "Réamhamharc ar {title}"
 }

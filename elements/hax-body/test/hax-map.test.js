@@ -149,6 +149,107 @@ describe("hax-map", () => {
       expect(el.status).to.equal("Deleted 1 block");
     });
 
+    describe("delete asks for a second press", () => {
+      const sounds = [];
+      const onSound = (e) => sounds.push(e.detail.sound);
+      beforeEach(() => {
+        sounds.length = 0;
+        globalThis.addEventListener("playaudio", onSound);
+      });
+      afterEach(() => globalThis.removeEventListener("playaudio", onSound));
+      const rowDelete = (id) => rowFor(id).querySelector(".row-btn.danger");
+
+      it("a row's Delete arms with the warn sound, then removes", async () => {
+        rowDelete("a1").click();
+        await el.updateComplete;
+        expect(body.querySelector("#a1")).to.exist;
+        expect(sounds).to.deep.equal(["warn"]);
+        const armed = rowDelete("a1");
+        expect(armed.hasAttribute("data-confirm")).to.be.true;
+        expect(armed.getAttribute("aria-label")).to.equal("Confirm delete");
+        expect(armed.textContent).to.contain("Confirm delete");
+        expect(rowFor("a1").classList.contains("armed")).to.be.true;
+        expect(el.status).to.contain("Click Confirm delete");
+        armed.click();
+        expect(body.querySelector("#a1")).to.be.null;
+        expect(sounds).to.deep.equal(["warn", "delete"]);
+        expect(el.status).to.equal("Deleted 1 block");
+      });
+
+      it("a press elsewhere backs out", async () => {
+        rowDelete("a1").click();
+        await el.updateComplete;
+        globalThis.document.body.dispatchEvent(
+          new PointerEvent("pointerdown", { bubbles: true, composed: true }),
+        );
+        await el.updateComplete;
+        expect(rowDelete("a1").hasAttribute("data-confirm")).to.be.false;
+        // a fresh press arms again rather than deleting
+        rowDelete("a1").click();
+        expect(body.querySelector("#a1")).to.exist;
+      });
+
+      it("arming another row moves the confirm to it", async () => {
+        rowDelete("a1").click();
+        await el.updateComplete;
+        rowDelete("b1").click();
+        await el.updateComplete;
+        expect(rowDelete("a1").hasAttribute("data-confirm")).to.be.false;
+        expect(rowDelete("b1").hasAttribute("data-confirm")).to.be.true;
+        expect(body.querySelector("#a1")).to.exist;
+        expect(body.querySelector("#b1")).to.exist;
+      });
+
+      it("the toolbar's Delete selected arms, then removes the unlocked ones", async () => {
+        body.querySelector("#b1").setAttribute("data-hax-lock", "");
+        el.updateHAXMap();
+        await el.updateComplete;
+        rowFor("a1").querySelector("input").click();
+        rowFor("b1").querySelector("input").click();
+        await el.updateComplete;
+        const bulk = () =>
+          el.shadowRoot.querySelector(".toolbar .bar-btn.danger");
+        bulk().click();
+        await el.updateComplete;
+        expect(bulk().hasAttribute("data-confirm")).to.be.true;
+        expect(body.querySelector("#a1")).to.exist;
+        bulk().click();
+        expect(body.querySelector("#a1")).to.be.null;
+        expect(body.querySelector("#b1")).to.exist;
+      });
+
+      it("changing the checks backs out of an armed Delete selected", async () => {
+        rowFor("a1").querySelector("input").click();
+        await el.updateComplete;
+        el.shadowRoot.querySelector(".toolbar .bar-btn.danger").click();
+        await el.updateComplete;
+        rowFor("b1").querySelector("input").click();
+        await el.updateComplete;
+        const bulk = el.shadowRoot.querySelector(".toolbar .bar-btn.danger");
+        expect(bulk.hasAttribute("data-confirm")).to.be.false;
+      });
+
+      it("hatches what would go on the page while armed", async () => {
+        let marks = null;
+        body.outlineMarks = { set: (m) => (marks = m), clear: () => {} };
+        rowDelete("a1").click();
+        await el.updateComplete;
+        expect(marks.doomed).to.deep.equal([body.querySelector("#a1")]);
+        rowFor("a1")
+          .querySelector(".row-btn.danger")
+          .dispatchEvent(
+            new KeyboardEvent("keydown", {
+              key: "Escape",
+              bubbles: true,
+              composed: true,
+            }),
+          );
+        await el.updateComplete;
+        expect(marks.doomed).to.deep.equal([]);
+        delete body.outlineMarks;
+      });
+    });
+
     it("Alt+Up moves a heading with its section", async () => {
       expect(el.moveByKeyboard(body.querySelector("#b"), -1)).to.be.true;
       expect([...body.children].map((n) => n.id)).to.deep.equal([
@@ -289,6 +390,10 @@ describe("hax-map", () => {
       // list items have no lock of their own
       expect(row.querySelectorAll(".row-btn").length).to.equal(1);
       row.querySelector(".row-btn.danger").click();
+      await el.updateComplete;
+      // the first press only arms it
+      expect(body.querySelectorAll("#list li").length).to.equal(2);
+      row.querySelector(".row-btn.danger").click();
       expect(body.querySelectorAll("#list li").length).to.equal(1);
       expect(el.status).to.equal("Deleted 1 item");
     });
@@ -296,6 +401,8 @@ describe("hax-map", () => {
     it("deleting a list's last item deletes the empty list", async () => {
       body.querySelector("#list").innerHTML = "<li>Only</li>";
       el.updateHAXMap();
+      await el.updateComplete;
+      itemRow(0).querySelector(".row-btn.danger").click();
       await el.updateComplete;
       itemRow(0).querySelector(".row-btn.danger").click();
       expect(body.querySelector("#list")).to.be.null;
@@ -480,14 +587,26 @@ describe("hax-map", () => {
     });
 
     describe("keyboard", () => {
-      it("Delete deletes the focused block", async () => {
+      it("Delete deletes the focused block on the second press", async () => {
+        await key("b1", { key: "Delete" });
+        expect(body.querySelector("#b1")).to.exist;
+        expect(el.status).to.contain("Press Delete again");
         await key("b1", { key: "Delete" });
         expect(body.querySelector("#b1")).to.be.null;
+      });
+
+      it("Escape backs out of an armed Delete and keeps the block", async () => {
+        await key("b1", { key: "Delete" });
+        await key("b1", { key: "Escape" });
+        expect(el.status).to.equal("");
+        await key("b1", { key: "Delete" });
+        expect(body.querySelector("#b1")).to.exist;
       });
 
       it("Delete deletes the checked blocks when the focused row is checked", async () => {
         await key("a1", { key: " " });
         await key("intro", { key: " " });
+        await key("intro", { key: "Backspace" });
         await key("intro", { key: "Backspace" });
         expect(body.querySelector("#a1")).to.be.null;
         expect(body.querySelector("#intro")).to.be.null;

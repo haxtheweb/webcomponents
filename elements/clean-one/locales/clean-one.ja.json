@@ -1,4 +1,8 @@
 {
   "searchSiteContent": "検索サイトのコンテンツ",
-  "typeToSearch": "検索する入力"
+  "typeToSearch": "検索する入力",
+  "skipToContent": "コンテンツへスキップ",
+  "siteMenu": "サイトメニュー",
+  "pageNavigation": "ページナビゲーション",
+  "backToTop": "トップへ戻る"
 }

@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "د سایټ د تجربې له پورته کولو مخکې تل تازه براوزرونه اړین کړئ.",
   "unableToLoadSiteDetails": "د سایټ جزیات نه شي پورته کېدای.",
   "noSiteDetails": "د سایټ هېڅ جزیات شتون نه لري.",
-  "save": "خوندي کول"
+  "save": "خوندي کول",
+  "changed": "بدل شوی",
+  "off": "بند",
+  "on": "فعال",
+  "titleRequired": "د سایټ لپاره عنوان ولیکئ."
 }

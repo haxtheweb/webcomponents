@@ -5,6 +5,12 @@
  */
 import { LitElement, html, css, nothing } from "lit";
 import { unsafeHTML } from "lit/directives/unsafe-html.js";
+import {
+  readPreference,
+  writePreference,
+  onPreferenceChanged,
+  MEDIA_TRANSCRIPT_PLACEMENT,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 import { keyed } from "lit/directives/keyed.js";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import {
@@ -40,7 +46,10 @@ export const SLIDE_DECK_MILESTONES = [0.25, 0.5, 0.75];
 
 // seconds a slide with nothing recorded stays up while the lecture plays
 export const SLIDE_DECK_SILENT_SECONDS = 10;
-const NARRATION_PREFS_KEY = "slide-deck-narration";
+// the viewer's narration speed
+const NARRATION_SPEED_KEY = "slide-deck.narrationSpeed";
+// where the narration sits: the same setting video and audio transcripts use
+const PLACEMENT_KEY = MEDIA_TRANSCRIPT_PLACEMENT;
 
 /**
  * `slide-deck`
@@ -246,9 +255,16 @@ export class SlideDeck extends DDDSuper(I18NMixin(LitElement)) {
       "learner-progress-cleared",
       this._learnerClearedHandler,
     );
+    this._stopPlacement = onPreferenceChanged(PLACEMENT_KEY, (v) =>
+      this._onPlacementChanged(v),
+    );
   }
 
   disconnectedCallback() {
+    if (this._stopPlacement) {
+      this._stopPlacement();
+      this._stopPlacement = null;
+    }
     // the learner moved on (another page of the site): keep where they were
     this._saveLearnerState();
     globalThis.removeEventListener("pagehide", this._learnerLeaveHandler);
@@ -787,37 +803,49 @@ export class SlideDeck extends DDDSuper(I18NMixin(LitElement)) {
   }
 
   _readNarrationPrefs() {
-    try {
-      const prefs = JSON.parse(
-        globalThis.localStorage.getItem(NARRATION_PREFS_KEY) || "{}",
-      );
-      if (Number(prefs.speed) > 0) {
-        this.speed = Number(prefs.speed);
-      }
-      if (["below", "side", "hidden"].includes(prefs.layout)) {
-        this._layout = prefs.layout;
-      }
-      if (["left", "right"].includes(prefs.side)) {
-        this._side = prefs.side;
-      }
-    } catch {
-      // storage blocked or unreadable: the defaults stand
+    // storage blocked or unreadable: the defaults stand. Placement first:
+    // its old key also held the speed, and reading the speed removes it
+    this._applyPlacement(readPreference(PLACEMENT_KEY, null));
+    const speed = Number(readPreference(NARRATION_SPEED_KEY, 1));
+    if (speed > 0) {
+      this.speed = speed;
     }
   }
 
-  _saveNarrationPrefs() {
-    try {
-      globalThis.localStorage.setItem(
-        NARRATION_PREFS_KEY,
-        JSON.stringify({
-          speed: this.speed,
-          layout: this._layout,
-          side: this._side,
-        }),
-      );
-    } catch {
-      // storage blocked: the choice lasts for this visit
+  /** a saved { layout, side }; nothing saved: the author's layout */
+  _applyPlacement(prefs) {
+    if (!prefs || typeof prefs !== "object") {
+      this._layout = null;
+      this._side = "right";
+      return;
     }
+    if (["below", "side", "hidden"].includes(prefs.layout)) {
+      this._layout = prefs.layout;
+    }
+    if (["left", "right"].includes(prefs.side)) {
+      this._side = prefs.side;
+    }
+  }
+
+  /** the placement changed here, in a video's transcript or another tab */
+  _onPlacementChanged(value) {
+    this._applyPlacement(value);
+  }
+
+  _savePlacement() {
+    // storage blocked: the choice lasts for this visit
+    writePreference(PLACEMENT_KEY, {
+      layout: this._layout,
+      side: this._side,
+    });
+  }
+
+  _saveSpeed() {
+    // normal speed is the default: nothing to remember
+    writePreference(
+      NARRATION_SPEED_KEY,
+      this.speed === 1 ? undefined : this.speed,
+    );
   }
 
   /**
@@ -842,7 +870,7 @@ export class SlideDeck extends DDDSuper(I18NMixin(LitElement)) {
     if (["left", "right"].includes(side)) {
       this._side = side;
     }
-    this._saveNarrationPrefs();
+    this._savePlacement();
   }
 
   /**
@@ -1049,7 +1077,7 @@ export class SlideDeck extends DDDSuper(I18NMixin(LitElement)) {
     const rate = Number(inner.media && inner.media.playbackRate) || 1;
     if (rate !== this.speed) {
       this.speed = rate;
-      this._saveNarrationPrefs();
+      this._saveSpeed();
     }
   }
 

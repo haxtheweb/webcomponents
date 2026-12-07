@@ -22,6 +22,7 @@
   "didWhat": "Commitlər: {commits}. Açılmış məsələlər: {opened}. Bağlanmış məsələlər: {closed}.",
   "peopleCount": "{n} nəfər · {date} tarixində {active} aktiv",
   "profile": "{name} GitHub-da",
+  "story": "{name}: hekayə və əlaqələr",
   "agentsText": "{date} tarixindən bəri süni intellekt agentlərinin, onları idarə edən insanlarla birlikdə HAX repozitoriyalarında işləyərkən yazdığı commitlər. Onlar burada insan kimi deyil, birlikdə sayılır.",
   "noPeople": "Bu mənbədə töhfəçi məlumatı yoxdur.",
   "play": "Oynat",

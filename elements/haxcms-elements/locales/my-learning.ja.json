@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count}ページ",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}%完了",
-  "outlineComplete": "完了"
+  "outlineComplete": "完了",
+  "mapNothingTracked": "このページには記録対象がないため、完了ではなく訪問済みとして表示されます。",
+  "mapOutlineKey": "所属",
+  "mapRelatedKey": "関連ページ",
+  "mapRelatedTo": "関連: {names}",
+  "mapShowRelated": "関連ページを表示",
+  "tableRelated": "関連ページ",
+  "zoom": "ズーム",
+  "zoomFit": "マップ全体を表示",
+  "zoomIn": "拡大",
+  "zoomOut": "縮小"
 }

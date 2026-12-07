@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "بارگذاری تنظیمات SEO ممکن نشد.",
   "noSeoSettings": "هیچ تنظیمات SEO در دسترس نیست.",
   "normalizeSlugs": "عادی‌سازی نامک‌ها",
-  "save": "ذخیره"
+  "save": "ذخیره",
+  "changed": "تغییر کرده",
+  "hasChanges": "تغییراتی دارد",
+  "off": "خاموش",
+  "on": "روشن",
+  "seo": "SEO"
 }

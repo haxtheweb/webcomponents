@@ -1,0 +1,20 @@
+{
+  "scope": "دائرہ",
+  "wholeSite": "پوری سائٹ",
+  "thisPageAndBelow": "ایہ صفحہ تے تھلے والے",
+  "rescan": "فیر سکین کرو",
+  "exportCsv": "CSV برآمد کرو",
+  "density": "قطار دی گھنتا",
+  "densityCompact": "سنگھنی",
+  "densityDefault": "آرام دہ",
+  "densityRoomy": "کھلی",
+  "scanning": "{total} وچوں {done} سکین ہو رہے نیں…",
+  "loadingRules": "اصول لوڈ ہو رہے نیں…",
+  "scanned": "تہاڈے براؤزر وچ {when} {pages} صفحے سکین ہوئے · نتیجے محفوظ نہیں ہوندے",
+  "scannedOne": "تہاڈے براؤزر وچ {when} 1 صفحہ سکین ہویا · نتیجے محفوظ نہیں ہوندے",
+  "justNow": "ہُنے",
+  "minutesAgo": "{n} منٹ پہلاں",
+  "scanFailed": "سکین پورا نہیں ہویا۔",
+  "tryAgain": "فیر کوشش کرو",
+  "noScreen": "ایہ سکرین حالے دستیاب نہیں۔"
+}

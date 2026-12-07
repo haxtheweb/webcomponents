@@ -22,6 +22,7 @@
   "didWhat": "Commits: {commits}. Kwessies oopgemaak: {opened}. Kwessies gesluit: {closed}.",
   "peopleCount": "{n} mense · {active} aktief in {date}",
   "profile": "{name} op GitHub",
+  "story": "{name} se storie en verbindings",
   "agentsText": "Commits wat KI-agente geskryf het, terwyl hulle in HAX-bewaarplekke werk saam met die mense wat hulle bestuur, sedert {date}. Hulle word hier saam getel, nie as mense nie.",
   "noPeople": "Geen bydraerdata in hierdie bron nie.",
   "play": "Speel",

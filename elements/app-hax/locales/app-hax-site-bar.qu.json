@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Mana atikunchu tiyanap tulluta uraqachiyta.",
   "saveTemplateNotConfigured": "Plantilla waqaychay endpoint mana wakichisqachu.",
   "savedToTemplates": "{siteName} plantillakunaman waqaychasqa!",
-  "unableToSaveTemplate": "Mana atikunchu tiyanata plantilla hina waqaychayta."
+  "unableToSaveTemplate": "Mana atikunchu tiyanata plantilla hina waqaychayta.",
+  "siteStatus": "Kitipa kayninin",
+  "pageCheckFix": "{count} allichanapaq",
+  "pageCheckReview": "{count} qhawapanapaq",
+  "pageCheckClear": "Panqa qhawariy allinmi",
+  "unpublishedChanges": "{count} mana rikuchisqa",
+  "published": "Rikuchisqa",
+  "pageCheckNotRun": "Panqa qhawariy manaraq ruwasqachu",
+  "runPageCheck": "Panqa qhawariyta ruway",
+  "archived": "Waqaychasqa",
+  "restore": "Kutichiy",
+  "siteRestored": "{siteName} kutichisqa",
+  "siteRestoreFailed": "Manam {siteName} kutichiyta atikurqanchu",
+  "siteDownloadFailed": "Manam {siteName} uraqachiyta atikurqanchu"
 }

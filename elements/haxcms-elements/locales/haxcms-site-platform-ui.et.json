@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Võimaldab kustutada lehti lehe toimingutest, struktuuri toimingutest ja seotud halduse töövoogudest.",
   "outlineDesignerFeatureLabel": "Struktuuri kujundaja",
   "outlineDesignerFeatureDescription": "Lubab saidi struktuuri tööriistad, sealhulgas struktuuri toimingud ja struktuuri haldustoimingud.",
-  "styleGuideFeatureLabel": "Stiilijuhend",
-  "styleGuideFeatureDescription": "Näitab stiilijuhendi juurdepääsu haldustööriistades ja käsuotsingu otseteedes.",
   "insightsFeatureLabel": "Aruanded",
   "insightsFeatureDescription": "Lubab aruanded halduses ja käsuotsingus, et analüütika- ja ülevaatevaated oleksid saadaval.",
   "siteManifestFeatureLabel": "Saidi seaded",
   "siteManifestFeatureDescription": "Juhib saidi seadete jaotisi Üksikasjad, Plokid ja Redaktori seadistus.",
   "themeManifestFeatureLabel": "Teema seaded",
   "themeManifestFeatureDescription": "Lubab saidi halduses välimuse/teema seadete jaotise.",
+  "paletteFeatureLabel": "Muuda paletti",
+  "paletteFeatureDescription": "Lubab saidi omanikel värvipaletti muuta. Lülita välja, et säilitada komplekti määratud palett.",
   "authorManifestFeatureLabel": "Autori seaded",
   "authorManifestFeatureDescription": "Lubab saidi halduses autori profiili ja autori metaandmete seaded.",
   "seoManifestFeatureLabel": "SEO seaded",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Veebimeedia otsing",
   "onlineMediaFeatureDescription": "Lubab veebimeedia integratsioonid ja kaugmeedia otsinguallikad.",
   "communityFeatureLabel": "Kogukonnaga suhtlemine",
-  "communityFeatureDescription": "Lubab kogukonnaga seotud käsuotsingu konteksti ja suhtlusele suunatud toimingud."
+  "communityFeatureDescription": "Lubab kogukonnaga seotud käsuotsingu konteksti ja suhtlusele suunatud toimingud.",
+  "changed": "muudetud",
+  "featureOff": "{label} väljas",
+  "featureOn": "{label} sees",
+  "featuresOnCount": "{on} / {total} sees"
 }

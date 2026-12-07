@@ -2,7 +2,8 @@
   "reorderThisItem": "Endurraða henda lutin",
   "up": "Upp",
   "down": "Niður",
-  "toggleExpand": "Skift útfalding",
+  "showItemFields": "Vís allar teigar fyri hendan lutin",
+  "hideItemFields": "Fjal teigar fyri hendan lutin",
   "copyThisItem": "Avrita henda lutin",
   "remove": "Tak burtur"
 }

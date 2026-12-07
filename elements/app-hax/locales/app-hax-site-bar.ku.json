@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Îskeleta malperê nehat daxistin.",
   "saveTemplateNotConfigured": "Xala dawî ya tomarkirina şablonê nehatiye veavakirin.",
   "savedToTemplates": "{siteName} li şablonan hat tomarkirin!",
-  "unableToSaveTemplate": "Malper wek şablon nehat tomarkirin."
+  "unableToSaveTemplate": "Malper wek şablon nehat tomarkirin.",
+  "siteStatus": "Rewşa malperê",
+  "pageCheckFix": "{count} ji bo sererastkirinê",
+  "pageCheckReview": "{count} ji bo nirxandinê",
+  "pageCheckClear": "Kontrola rûpelê bê pirsgirêk e",
+  "unpublishedChanges": "{count} neweşandî",
+  "published": "Weşandî",
+  "pageCheckNotRun": "Kontrola rûpelê nehatiye kirin",
+  "runPageCheck": "Kontrola rûpelê bike",
+  "archived": "Arşîvkirî",
+  "restore": "Vegerîne",
+  "siteRestored": "{siteName} hate vegerandin",
+  "siteRestoreFailed": "{siteName} nehate vegerandin",
+  "siteDownloadFailed": "{siteName} nehate daxistin"
 }

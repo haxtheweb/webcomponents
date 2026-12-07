@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Chiffres clés",
+  "flow": "Déroulé",
+  "flowNote": "des cinq parties, sur {n} leçons",
+  "cadences": "Leçons qui concluent",
+  "cadencesNote": "se terminent sur une cadence parfaite",
+  "rests": "Silences",
+  "restsNote": "pages vides, jouées comme des silences",
+  "blankPages": "Pages de leçon vides",
+  "blankNote": "aucun contenu et rien en dessous",
+  "lessonLevel": "Les leçons sont au niveau du plan",
+  "lessonLevelAuto": "Automatique (niveau {n})",
+  "lessonLevelN": "Niveau {n}"
+}

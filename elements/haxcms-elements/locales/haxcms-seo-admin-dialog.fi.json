@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "SEO-asetuksia ei voitu ladata.",
   "noSeoSettings": "SEO-asetuksia ei ole saatavilla.",
   "normalizeSlugs": "Normalisoi slugit",
-  "save": "Tallenna"
+  "save": "Tallenna",
+  "changed": "muutettu",
+  "hasChanges": "sisältää muutoksia",
+  "off": "Pois",
+  "on": "Käytössä",
+  "seo": "SEO"
 }

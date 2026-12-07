@@ -22,6 +22,7 @@
   "didWhat": "Enmetoj: {commits}. Malfermitaj issues: {opened}. Fermitaj issues: {closed}.",
   "peopleCount": "{n} homoj · {active} aktivaj en {date}",
   "profile": "{name} ĉe GitHub",
+  "story": "Rakonto kaj ligoj de {name}",
   "agentsText": "Enmetoj, kiujn AI-agentoj verkis, laborante en deponejoj de HAX kun la homoj, kiuj funkciigas ilin, ekde {date}. Ili estas kalkulitaj kune ĉi tie, ne kiel homoj.",
   "noPeople": "Neniuj datumoj pri kontribuantoj en ĉi tiu fonto.",
   "play": "Ludi",

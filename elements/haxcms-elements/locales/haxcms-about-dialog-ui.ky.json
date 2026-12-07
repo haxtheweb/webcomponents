@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Сайттын API келишимин {openapi} дарегинен караңыз.",
   "learnMoreInTheHaxEcosystem": "HAX экосистемасында көбүрөөк билиңиз:",
   "dataFormatsGuide": "Маалымат форматтары боюнча колдонмо",
-  "haxAiOverview": "HAX AI сереби"
+  "haxAiOverview": "HAX AI сереби",
+  "shortcutContextLabel": "Ыкчам баскыч контексти"
 }

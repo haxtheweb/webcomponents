@@ -14,5 +14,13 @@
   "selectAllButton": "Pasirinkti viską",
   "deselectAllButton": "Atžymėti viską",
   "selectedOfAvailable": "Pasirinkta: {selected} / galima: {total}",
-  "savingBlocksFailed": "Nepavyko išsaugoti blokų: {error}"
+  "savingBlocksFailed": "Nepavyko išsaugoti blokų: {error}",
+  "blockOff": "{title} išjungta",
+  "blockOn": "{title} įjungta",
+  "blocksChanged": "Blokų: {count}",
+  "changed": "pakeista",
+  "closePreview": "Uždaryti peržiūrą",
+  "groupActions": "Blokai: {category}",
+  "groupCount": "Įjungta {selected} iš {total}",
+  "previewOf": "Peržiūrėti {title}"
 }

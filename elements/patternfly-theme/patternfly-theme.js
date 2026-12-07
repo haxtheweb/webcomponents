@@ -4,6 +4,7 @@
  */
 import { html, css } from "lit";
 import { HAXCMSLitElementTheme } from "@haxtheweb/haxcms-elements/lib/core/HAXCMSLitElementTheme.js";
+import { HAXCMSReadingSettingsMixin } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSReadingSettingsMixin.js";
 import { HAXCMSThemeParts } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSThemeParts.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
@@ -33,8 +34,8 @@ import "@haxtheweb/simple-icon/lib/simple-icon-button-lite.js";
  * @demo demo/index.html
  * @element patternfly-theme
  */
-class PatternflyTheme extends HAXCMSThemeParts(
-  DDDSuper(HAXCMSLitElementTheme),
+class PatternflyTheme extends HAXCMSReadingSettingsMixin(
+  HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)),
 ) {
   static get tag() {
     return "patternfly-theme";
@@ -195,6 +196,11 @@ class PatternflyTheme extends HAXCMSThemeParts(
           --simple-icon-width: 20px;
           --simple-icon-height: 20px;
           color: var(--pf-t--global--icon--color--regular);
+        }
+        /* Text settings (HAXCMSReadingSettingsMixin): an icon and a word,
+           in the header text colour */
+        :host .reading-settings-btn {
+          color: var(--pf-t--global--text--color--regular);
         }
         .plain-button {
           width: 40px;
@@ -453,14 +459,7 @@ class PatternflyTheme extends HAXCMSThemeParts(
           >
             <site-search></site-search>
           </site-modal>
-          <simple-icon-button-lite
-            class="plain-button"
-            icon="${this._dark ? "image:brightness-7" : "image:brightness-3"}"
-            title="${this.t.toggleDarkMode}"
-            aria-pressed="${this._dark ? "true" : "false"}"
-            @click="${this.toggleDarkMode}"
-            part="dark-mode-btn"
-          ></simple-icon-button-lite>
+          ${this.ReadingSettingsButton("left", "below")}
         </div>
       </header>
       <div class="page">
@@ -476,12 +475,12 @@ class PatternflyTheme extends HAXCMSThemeParts(
         </div>
         <div class="main-col">
           <div class="main-container">
-            <main>
+            <main class="haxcms-reading-page">
               <div class="page-section page-header">
                 <site-breadcrumb part="page-breadcrumb"></site-breadcrumb>
                 <site-active-title part="page-title"></site-active-title>
               </div>
-              <article id="contentcontainer" class="page-section">
+              <article id="contentcontainer" class="page-section ddd-reading">
                 <section id="slot"><slot></slot></section>
               </article>
               <nav

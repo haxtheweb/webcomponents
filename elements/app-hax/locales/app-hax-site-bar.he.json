@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "לא ניתן להוריד את שלד האתר.",
   "saveTemplateNotConfigured": "נקודת הקצה לשמירת תבנית אינה מוגדרת.",
   "savedToTemplates": "{siteName} נשמר בתבניות!",
-  "unableToSaveTemplate": "לא ניתן לשמור את האתר כתבנית."
+  "unableToSaveTemplate": "לא ניתן לשמור את האתר כתבנית.",
+  "siteStatus": "מצב האתר",
+  "pageCheckFix": "{count} לתיקון",
+  "pageCheckReview": "{count} לבדיקה",
+  "pageCheckClear": "בדיקת הדף תקינה",
+  "unpublishedChanges": "{count} שלא פורסמו",
+  "published": "פורסם",
+  "pageCheckNotRun": "בדיקת הדף לא הורצה",
+  "runPageCheck": "הרצת בדיקת דף",
+  "archived": "בארכיון",
+  "restore": "שחזור",
+  "siteRestored": "{siteName} שוחזר",
+  "siteRestoreFailed": "לא ניתן לשחזר את {siteName}",
+  "siteDownloadFailed": "לא ניתן להוריד את {siteName}"
 }

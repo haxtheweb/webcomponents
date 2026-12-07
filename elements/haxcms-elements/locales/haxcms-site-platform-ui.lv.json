@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Ļauj dzēst lapas no lapas darbībām, struktūras darbībām un saistītajām administrēšanas plūsmām.",
   "outlineDesignerFeatureLabel": "Struktūras veidotājs",
   "outlineDesignerFeatureDescription": "Iespējo vietnes struktūras rīkus, tostarp struktūras darbības un struktūras administrēšanas operācijas.",
-  "styleGuideFeatureLabel": "Stila vadlīnijas",
-  "styleGuideFeatureDescription": "Rāda piekļuvi stila rokasgrāmatai administrēšanas rīkos un komandu meklēšanas īsceļos.",
   "insightsFeatureLabel": "Pārskati",
   "insightsFeatureDescription": "Iespējo pārskatus administrēšanā un komandu meklēšanā, lai būtu pieejami analītikas un ieskatu skati.",
   "siteManifestFeatureLabel": "Vietnes iestatījumi",
   "siteManifestFeatureDescription": "Pārvalda vietnes iestatījumu sadaļas: detaļas, bloki un redaktora konfigurācija.",
   "themeManifestFeatureLabel": "Motīva iestatījumi",
   "themeManifestFeatureDescription": "Iespējo izskata/motīva iestatījumu sadaļu vietnes administrēšanā.",
+  "paletteFeatureLabel": "Mainīt paleti",
+  "paletteFeatureDescription": "Ļauj vietnes īpašniekiem mainīt krāsu paleti. Izslēdziet, lai saglabātu komplekta iestatīto paleti.",
   "authorManifestFeatureLabel": "Autora iestatījumi",
   "authorManifestFeatureDescription": "Iespējo autora profila un autora metadatu iestatījumus vietnes administrēšanā.",
   "seoManifestFeatureLabel": "SEO iestatījumi",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Tiešsaistes multivides meklēšana",
   "onlineMediaFeatureDescription": "Iespējo tiešsaistes multivides integrācijas un attālinātus multivides meklēšanas avotus.",
   "communityFeatureLabel": "Kopienas iesaiste",
-  "communityFeatureDescription": "Iespējo ar kopienu saistītu komandu meklēšanas kontekstu un uz iesaisti vērstas darbības."
+  "communityFeatureDescription": "Iespējo ar kopienu saistītu komandu meklēšanas kontekstu un uz iesaisti vērstas darbības.",
+  "changed": "mainīts",
+  "featureOff": "{label} izslēgts",
+  "featureOn": "{label} ieslēgts",
+  "featuresOnCount": "Ieslēgti {on} no {total}"
 }

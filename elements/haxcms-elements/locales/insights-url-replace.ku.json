@@ -1,0 +1,17 @@
+{
+  "heading": "URLyan biguherîne",
+  "hint": "Destpêka girêdan û çavkaniyên medyayê yên lihevhatî biguherîne",
+  "find": "URL bi vê dest pê dike",
+  "findHelp": "Mînak https://media.example.edu/",
+  "replace": "Biguherîne bi",
+  "replaceHelp": "Vala bihêle da ku URL bi beşa mayî dest pê bikin",
+  "preview": "URLyan bibîne",
+  "matches": "{n} URL li ser {pages} rûpelan bi {find} dest pê dikin.",
+  "matchesOne": "1 URL li ser 1 rûpelê bi {find} dest pê dike.",
+  "matchesOnePage": "{n} URL li ser 1 rûpelê bi {find} dest pê dikin.",
+  "none": "Tu URL ên ku malper dikare biguherîne bi {find} dest pê nakin.",
+  "value": "URL a kevn û nû",
+  "save": "URLyan biguherîne",
+  "caption": "URL ên ji bo guhertinê",
+  "checkFirst": "URL ên nû berî tomarkirinê nayên kontrolkirin; piştî tomarkirinê kontrola girêdanên derve bike da ku piştrast bibî ku bersiv didin."
+}

@@ -9,5 +9,6 @@
   "novice": "नौसिखिया",
   "expert": "विशेषज्ञ",
   "toolbarPreviewAlt": "{audience} सम्पादन उपकरणपट्टी पूर्वावलोकन",
-  "savingEditorSettingsFailed": "सम्पादक सेटिङहरू सेभ गर्न असफल: {error}"
+  "savingEditorSettingsFailed": "सम्पादक सेटिङहरू सेभ गर्न असफल: {error}",
+  "changed": "परिवर्तित"
 }

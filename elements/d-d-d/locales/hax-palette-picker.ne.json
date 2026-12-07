@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "हाल सक्रिय र चयन गरिएको प्यालेट",
   "currentlyActivePalette": "हाल सक्रिय प्यालेट",
   "selectedPaletteToApply": "लागू गर्न चयन गरिएको प्यालेट",
-  "paletteNumber": "प्यालेट {number}"
+  "paletteNumber": "प्यालेट {number}",
+  "activePaletteLabel": "सक्रिय प्यालेट",
+  "colorNumber": "रङ {number}"
 }

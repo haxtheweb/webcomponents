@@ -117,6 +117,14 @@
               "package": "@haxtheweb/haxcms-elements/lib/core/utils/LTIResizingMixin.js"
             },
             {
+              "name": "HAXCMSReadingSettingsMixin",
+              "package": "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSReadingSettingsMixin.js"
+            },
+            {
+              "name": "HAXCMSLearnerProgressMixin",
+              "package": "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSLearnerProgressMixin.js"
+            },
+            {
               "name": "DDDSuper",
               "package": "@haxtheweb/d-d-d/d-d-d.js"
             }

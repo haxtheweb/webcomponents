@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Esploru la API-kontrakton de la retejo ĉe {openapi}.",
   "learnMoreInTheHaxEcosystem": "Lernu pli en la HAX-ekosistemo:",
   "dataFormatsGuide": "Gvidilo pri datumformatoj",
-  "haxAiOverview": "Superrigardo de HAX AI"
+  "haxAiOverview": "Superrigardo de HAX AI",
+  "shortcutContextLabel": "Kunteksto de klavkombino"
 }

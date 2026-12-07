@@ -1,0 +1,20 @@
+{
+  "scope": "Amplekso",
+  "wholeSite": "Tuta retejo",
+  "thisPageAndBelow": "Ĉi tiu paĝo kaj subaj",
+  "rescan": "Reskani",
+  "exportCsv": "Eksporti CSV",
+  "density": "Denseco de vicoj",
+  "densityCompact": "Kompakta",
+  "densityDefault": "Komforta",
+  "densityRoomy": "Vasta",
+  "scanning": "Skanante {done} el {total}…",
+  "loadingRules": "Ŝargante regulojn…",
+  "scanned": "Skanis {pages} paĝojn en via retumilo {when} · rezultoj ne estas konservataj",
+  "scannedOne": "Skanis 1 paĝon en via retumilo {when} · rezultoj ne estas konservataj",
+  "justNow": "ĵus",
+  "minutesAgo": "antaŭ {n} min",
+  "scanFailed": "La skanado ne finiĝis.",
+  "tryAgain": "Reprovi",
+  "noScreen": "Ĉi tiu ekrano ankoraŭ ne disponeblas."
+}

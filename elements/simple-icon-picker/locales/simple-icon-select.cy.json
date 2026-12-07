@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Dewiswch eicon",
+  "searchIcons": "Chwilio eiconau",
+  "noIcon": "Dim eicon",
+  "noIconsFoundFor": "Heb ddod o hyd i eiconau ar gyfer \"{search}\"",
+  "noIconsAvailable": "Dim eiconau ar gael",
+  "showingIcons": "{shown} o {total} eicon"
+}

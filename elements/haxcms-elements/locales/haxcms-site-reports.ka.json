@@ -1,0 +1,20 @@
+{
+  "scope": "არეალი",
+  "wholeSite": "მთელი საიტი",
+  "thisPageAndBelow": "ეს გვერდი და ქვემოთ",
+  "rescan": "ხელახლა სკანირება",
+  "exportCsv": "CSV ექსპორტი",
+  "density": "სტრიქონების სიმჭიდროვე",
+  "densityCompact": "კომპაქტური",
+  "densityDefault": "კომფორტული",
+  "densityRoomy": "ფართო",
+  "scanning": "სკანირება {done} / {total}…",
+  "loadingRules": "წესები იტვირთება…",
+  "scanned": "თქვენს ბრაუზერში დასკანირდა {pages} გვერდი {when} · შედეგები არ ინახება",
+  "scannedOne": "თქვენს ბრაუზერში დასკანირდა 1 გვერდი {when} · შედეგები არ ინახება",
+  "justNow": "ახლახან",
+  "minutesAgo": "{n} წთ-ის წინ",
+  "scanFailed": "სკანირება არ დასრულდა.",
+  "tryAgain": "ხელახლა ცდა",
+  "noScreen": "ეს ეკრანი ჯერ მიუწვდომელია."
+}

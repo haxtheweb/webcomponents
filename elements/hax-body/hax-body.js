@@ -36,14 +36,18 @@ import "@haxtheweb/image-gallery/image-gallery.js";
 import "@haxtheweb/media-image/media-image.js";
 import { SuperDaemonInstance } from "@haxtheweb/super-daemon/super-daemon.js";
 import { replaceLazyRun } from "@haxtheweb/utils/lib/safe-html.js";
+import {
+  readPreference,
+  writePreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 import { HaxOutlineMarks } from "./lib/hax-outline-marks.js";
 
 // variables required as part of the gravity drag and scroll
 let gravityScrollTimer = null;
 const maxStep = 25;
 const edgeSize = 200;
-// per-browser memory of whether More tools is open on the block bar
-const HAX_BLOCK_BAR_MORE_KEY = "hax-block-bar-more";
+// the setting that remembers whether More tools is open on the block bar
+const HAX_BLOCK_BAR_MORE_KEY = "hax-body.blockBarMore";
 const HAX_MOTION_EASE = "cubic-bezier(0.2, 0, 0, 1)";
 // inline text formatting: clicking inside one of these activates the block
 // around it (a link is edited from the selection bubble, not as a block)
@@ -1253,6 +1257,22 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
             transparent
           );
         }
+        /* an armed Delete in the outline: the same hatch the block
+           toolbar's Remove draws */
+        #outlinemarks .doomed {
+          background-color: color-mix(
+            in srgb,
+            var(--hax-ui-danger) 10%,
+            transparent
+          );
+          background-image: repeating-linear-gradient(
+            -45deg,
+            color-mix(in srgb, var(--hax-ui-danger) 22%, transparent) 0 1px,
+            transparent 1px 10px
+          );
+          outline: var(--ddd-border-size-sm, 2px) solid var(--hax-ui-danger);
+          animation: hax-motion-fade 140ms var(--ddd-timing-enter, ease-out);
+        }
         #outlinemarks .ghost {
           outline: var(--ddd-border-size-sm, 2px) solid
             var(--hax-outline-danger);
@@ -1319,13 +1339,7 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
     this.___moveLock = false;
     this.__addAbove = true;
     this.viewSourceToggle = false;
-    this.barMore = false;
-    try {
-      this.barMore =
-        globalThis.localStorage.getItem(HAX_BLOCK_BAR_MORE_KEY) === "1";
-    } catch {
-      // storage can be unavailable (private mode, blocked site data)
-    }
+    this.barMore = readPreference(HAX_BLOCK_BAR_MORE_KEY, false) === true;
     this._blockDragMove = this._blockDragMove.bind(this);
     this._blockDragEnd = this._blockDragEnd.bind(this);
     this._blockDragKey = this._blockDragKey.bind(this);
@@ -1838,14 +1852,8 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
    */
   _handleBarMore(e) {
     this.barMore = !!(e.detail && e.detail.open);
-    try {
-      globalThis.localStorage.setItem(
-        HAX_BLOCK_BAR_MORE_KEY,
-        this.barMore ? "1" : "0",
-      );
-    } catch {
-      // storage can be unavailable (private mode, blocked site data)
-    }
+    // storage can be unavailable (private mode): it applies until reload
+    writePreference(HAX_BLOCK_BAR_MORE_KEY, this.barMore);
   }
   // ---------- block motion ----------
   get _reducedMotion() {
@@ -6243,6 +6251,7 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
       case "hax-plate-delete":
         if (this.activeNode != null) {
           const doomed = this.activeNode;
+          this._sound("delete");
           this._motionHatch(null, false);
           await this._motionCollapse(doomed);
           this.haxDeleteNode(doomed);
@@ -6275,6 +6284,7 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
         break;
       // the bar's Remove was pressed once: show what would go
       case "hax-plate-delete-arm":
+        this._sound("warn");
         this._motionHatch(this.activeNode, true);
         break;
       case "hax-plate-delete-disarm":
@@ -6578,7 +6588,14 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
       node.scrollIntoView(options);
     }, 100);
   }
+  /** ask whoever plays HAX's sounds (the HAXcms store) to play one */
+  _sound(sound) {
+    globalThis.dispatchEvent(
+      new CustomEvent("playaudio", { detail: { sound: sound } }),
+    );
+  }
   undo() {
+    this._sound("undo");
     super.undo();
     setTimeout(() => {
       let active = this.querySelector("[data-hax-active]");
@@ -6591,6 +6608,7 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
     }, 0);
   }
   redo() {
+    this._sound("redo");
     super.redo();
     setTimeout(() => {
       let active = this.querySelector("[data-hax-active]");

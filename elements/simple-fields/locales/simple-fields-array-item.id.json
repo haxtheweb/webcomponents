@@ -2,7 +2,8 @@
   "reorderThisItem": "Urutkan ulang item ini",
   "up": "Atas",
   "down": "Bawah",
-  "toggleExpand": "Alihkan bentangan",
+  "showItemFields": "Tampilkan semua bidang untuk item ini",
+  "hideItemFields": "Sembunyikan bidang untuk item ini",
   "copyThisItem": "Salin item ini",
   "remove": "Hapus"
 }

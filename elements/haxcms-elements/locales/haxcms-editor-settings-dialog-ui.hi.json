@@ -9,5 +9,6 @@
   "novice": "नौसिखिया",
   "expert": "विशेषज्ञ",
   "toolbarPreviewAlt": "{audience} संपादन टूलबार पूर्वावलोकन",
-  "savingEditorSettingsFailed": "संपादक सेटिंग्स सहेजना विफल: {error}"
+  "savingEditorSettingsFailed": "संपादक सेटिंग्स सहेजना विफल: {error}",
+  "changed": "बदला गया"
 }

@@ -1,4 +1,8 @@
 {
   "searchSiteContent": "Chwilio cynnwys y wefan",
-  "typeToSearch": "Teipiwch i chwilio"
+  "typeToSearch": "Teipiwch i chwilio",
+  "skipToContent": "Neidio i'r cynnwys",
+  "siteMenu": "Dewislen y wefan",
+  "pageNavigation": "Llywio tudalennau",
+  "backToTop": "Yn ôl i'r brig"
 }

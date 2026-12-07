@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Nepieciešama jūsu uzmanība",
+  "needsAttentionLabel": "Nepieciešama jūsu uzmanība: {summary}",
+  "pageCheck": "Lapas pārbaude",
+  "notPublished": "Vēl nav publicēts",
+  "sitesToFix": "Labojamās vietnes: {count}",
+  "siteToFix": "1 labojama vietne",
+  "sitesToReview": "Pārskatāmās: {count}",
+  "sitesUnpublished": "Ar nepublicētām izmaiņām: {count}",
+  "allClear": "Visās jūsu vietnēs viss kārtībā",
+  "nothingYet": "Nekam nav nepieciešama jūsu uzmanība",
+  "pageCheckFix": "Lapas pārbaude: labojami {count}",
+  "pageCheckReview": "Lapas pārbaude: pārskatāmi {count}",
+  "unpublishedChange": "1 nepublicēta izmaiņa",
+  "unpublishedChanges": "Nepublicētās izmaiņas: {count}"
+}

@@ -1,0 +1,16 @@
+{
+  "needsAttention": "対応が必要です",
+  "needsAttentionLabel": "対応が必要です: {summary}",
+  "pageCheck": "ページチェック",
+  "notPublished": "未公開",
+  "sitesToFix": "修正が必要なサイト {count} 件",
+  "siteToFix": "修正が必要なサイト 1 件",
+  "sitesToReview": "確認が必要 {count} 件",
+  "sitesUnpublished": "未公開の変更あり {count} 件",
+  "allClear": "すべてのサイトに問題はありません",
+  "nothingYet": "対応が必要な項目はありません",
+  "pageCheckFix": "ページチェック: 修正が必要 {count} 件",
+  "pageCheckReview": "ページチェック: 確認が必要 {count} 件",
+  "unpublishedChange": "未公開の変更 1 件",
+  "unpublishedChanges": "未公開の変更 {count} 件"
+}

@@ -32,5 +32,8 @@
   "answered": "Kuphenduliwe",
   "done": "Kuqediwe",
   "percentComplete": "{percent}% kuqediwe",
-  "complete": "Kuqediwe"
+  "complete": "Kuqediwe",
+  "editorTools": "Amathuluzi omhleli",
+  "showTracked": "Bonisa okulandelelwayo",
+  "showTrackedDetail": "Imaka yonke ibhulokhi ekhasini: lokho okubalwa enqubekweni, lokho okuthumela idatha nalokho okungamenyezelwanga muntu. Kubonwa kuphela abantu abangahlela leli sayithi."
 }

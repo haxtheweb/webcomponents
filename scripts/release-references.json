@@ -98,6 +98,12 @@
       "why": "README example for testing a published release"
     },
     {
+      "repo": "haxcms-mcp",
+      "files": ["server.json"],
+      "set": ["version", "packages[].version"],
+      "why": "MCP registry entry; must equal pyproject.toml (uv version), which its unit test and release workflow check"
+    },
+    {
       "repo": "learn",
       "files": ["site.json"],
       "delete": ["metadata.site.version", "metadata.build.version"],

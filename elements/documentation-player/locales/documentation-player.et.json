@@ -42,5 +42,6 @@
   "loadFailed": "Laadimine ebaõnnestus",
   "reviewed": "Tutvustus üle vaadatud",
   "awaitingReview": "Tutvustus ootab ülevaatamist",
-  "stale": "Tutvustus võib olla aegunud"
+  "stale": "Tutvustus võib olla aegunud",
+  "topics": "Teemad"
 }

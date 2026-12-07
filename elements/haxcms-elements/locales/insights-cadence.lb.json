@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Schlësselzuelen",
+  "flow": "Oflaf",
+  "flowNote": "vun de fënnef Deeler, iwwer {n} Lektiounen",
+  "cadences": "Lektiounen, déi ofschléissen",
+  "cadencesNote": "ophale mat enger authentescher Kadenz",
+  "rests": "Pausen",
+  "restsNote": "eidel Säiten, als Rou gespillt",
+  "blankPages": "Eidel Lektiounssäiten",
+  "blankNote": "keen Inhalt an näischt drënner",
+  "lessonLevel": "Lektioune sinn um Strukturniveau",
+  "lessonLevelAuto": "Automatesch (Niveau {n})",
+  "lessonLevelN": "Niveau {n}"
+}

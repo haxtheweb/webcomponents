@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Figyelmet igényel",
+  "needsAttentionLabel": "Figyelmet igényel: {summary}",
+  "pageCheck": "Oldalellenőrzés",
+  "notPublished": "Még nincs közzétéve",
+  "sitesToFix": "{count} javítandó webhely",
+  "siteToFix": "1 javítandó webhely",
+  "sitesToReview": "{count} átnézendő",
+  "sitesUnpublished": "{count} közzé nem tett módosításokkal",
+  "allClear": "Minden webhelye rendben van",
+  "nothingYet": "Semmi sem igényel figyelmet",
+  "pageCheckFix": "Oldalellenőrzés: {count} javítandó",
+  "pageCheckReview": "Oldalellenőrzés: {count} átnézendő",
+  "unpublishedChange": "1 közzé nem tett módosítás",
+  "unpublishedChanges": "{count} közzé nem tett módosítás"
+}

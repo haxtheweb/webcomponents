@@ -9,5 +9,6 @@
   "novice": "Mutangi",
   "expert": "Nyanzvi",
   "toolbarPreviewAlt": "Ongororo yetoolbar yekugadzirisa ye{audience}",
-  "savingEditorSettingsFailed": "Kuchengetedza marongerwo emugadziri kwakundikana: {error}"
+  "savingEditorSettingsFailed": "Kuchengetedza marongerwo emugadziri kwakundikana: {error}",
+  "changed": "zvachinjwa"
 }

@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Perlukan pelayar evergreen sebelum memuatkan pengalaman laman.",
   "unableToLoadSiteDetails": "Tidak dapat memuatkan butiran laman.",
   "noSiteDetails": "Tiada butiran laman tersedia.",
-  "save": "Simpan"
+  "save": "Simpan",
+  "changed": "berubah",
+  "off": "Mati",
+  "on": "Hidup",
+  "titleRequired": "Masukkan tajuk untuk laman."
 }

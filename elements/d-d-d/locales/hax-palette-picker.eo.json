@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "Nuntempe aktiva kaj elektita paletro",
   "currentlyActivePalette": "Nuntempe aktiva paletro",
   "selectedPaletteToApply": "Elektita paletro por apliki",
-  "paletteNumber": "Paletro {number}"
+  "paletteNumber": "Paletro {number}",
+  "activePaletteLabel": "Aktiva paletro",
+  "colorNumber": "Koloro {number}"
 }

@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Bincika yarjejeniyar API na gidan yanar gizo a {openapi}.",
   "learnMoreInTheHaxEcosystem": "Ƙara koyo a tsarin HAX:",
   "dataFormatsGuide": "Jagorar tsarin bayanai",
-  "haxAiOverview": "Bayanin HAX AI"
+  "haxAiOverview": "Bayanin HAX AI",
+  "shortcutContextLabel": "Mahallin gajeriyar hanya"
 }

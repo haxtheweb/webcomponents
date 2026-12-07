@@ -8,5 +8,6 @@
   "pageOfTotal": "الصفحة {current} من {total}",
   "siteGenerated": "تاريخ إنشاء الموقع: {date}",
   "licenseGraphic": "رسم {license}",
-  "title": "عنوان"
+  "addBanner": "إضافة لافتة",
+  "addBannerHint": "انقر نقرًا مزدوجًا، أو أسقط صورة هنا"
 }

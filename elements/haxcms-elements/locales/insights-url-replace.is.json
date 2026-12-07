@@ -1,0 +1,17 @@
+{
+  "heading": "Skipta út slóðum",
+  "hint": "Breyta upphafi samsvarandi tengla og uppruna margmiðlunar",
+  "find": "Slóð byrjar á",
+  "findHelp": "Til dæmis https://media.example.edu/",
+  "replace": "Skipta út fyrir",
+  "replaceHelp": "Hafðu autt til að slóðirnar byrji á afganginum",
+  "preview": "Finna slóðir",
+  "matches": "{n} slóðir á {pages} síðum byrja á {find}.",
+  "matchesOne": "1 slóð á 1 síðu byrjar á {find}.",
+  "matchesOnePage": "{n} slóðir á 1 síðu byrja á {find}.",
+  "none": "Engar slóðir sem vefurinn getur breytt byrja á {find}.",
+  "value": "Gömul og ný slóð",
+  "save": "Skipta út slóðum",
+  "caption": "Slóðir til að skipta út",
+  "checkFirst": "Nýjar slóðir eru ekki athugaðar fyrir vistun; keyrðu athugun ytri tengla eftir vistun til að staðfesta að þær svari."
+}

@@ -2,7 +2,8 @@
   "reorderThisItem": "שינוי סדר פריט זה",
   "up": "למעלה",
   "down": "למטה",
-  "toggleExpand": "החלפת הרחבה",
+  "showItemFields": "הצגת כל השדות של פריט זה",
+  "hideItemFields": "הסתרת השדות של פריט זה",
   "copyThisItem": "העתקת פריט זה",
   "remove": "הסרה"
 }

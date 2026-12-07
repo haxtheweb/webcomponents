@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Loyvir at strika síður úr síðugerðum, yvirlitsgerðum og viðkomandi umsitingargongdum.",
   "outlineDesignerFeatureLabel": "Yvirlitssniðgevari",
   "outlineDesignerFeatureDescription": "Tendrar amboð til vevstaðsbygnað, íroknað yvirlitsgerðir og umsitingargerðir fyri bygnað.",
-  "styleGuideFeatureLabel": "Stílvegleiðing",
-  "styleGuideFeatureDescription": "Vísir atgongd til stílvegleiðing í umsitingaramboðum og snarvegum í boðsleitingini.",
   "insightsFeatureLabel": "Frágreiðingar",
   "insightsFeatureDescription": "Tendrar frágreiðingar í umsiting og boðsleiting, so at greiningar- og innlitsvísingar eru tøkar.",
   "siteManifestFeatureLabel": "Stillingar vevstaðsins",
   "siteManifestFeatureDescription": "Stýrir pørtum í stillingum vevstaðsins fyri smálutir, blokkar og ritstjórauppseting.",
   "themeManifestFeatureLabel": "Temastillingar",
   "themeManifestFeatureDescription": "Tendrar partin fyri útsjónd/tema í umsiting vevstaðsins.",
+  "paletteFeatureLabel": "Broyt litaspjald",
+  "paletteFeatureDescription": "Loyvir eigarum av heimasíðum at broyta litaspjaldið. Sløkk fyri at varðveita litaspjaldið, sum pakkin setir.",
   "authorManifestFeatureLabel": "Høvundastillingar",
   "authorManifestFeatureDescription": "Tendrar høvundavangamynd og stillingar fyri høvundametadátur í umsiting vevstaðsins.",
   "seoManifestFeatureLabel": "SEO-stillingar",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Leiting eftir miðlum á netinum",
   "onlineMediaFeatureDescription": "Tendrar samantengingar við miðlar á netinum og fjarkeldur til miðilsleiting.",
   "communityFeatureLabel": "Samband við felagsskapin",
-  "communityFeatureDescription": "Tendrar felagsskapartengt samanhang í boðsleitingini og gerðir, ið eru miðaðar móti sambandi."
+  "communityFeatureDescription": "Tendrar felagsskapartengt samanhang í boðsleitingini og gerðir, ið eru miðaðar móti sambandi.",
+  "changed": "broytt",
+  "featureOff": "{label} sløkt",
+  "featureOn": "{label} tendrað",
+  "featuresOnCount": "{on} av {total} tendrað"
 }

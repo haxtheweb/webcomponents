@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "የSEO ቅንብሮችን መጫን አልተቻለም።",
   "noSeoSettings": "ምንም የSEO ቅንብሮች የሉም።",
   "normalizeSlugs": "slugዎችን መደበኛ አድርግ",
-  "save": "አስቀምጥ"
+  "save": "አስቀምጥ",
+  "changed": "ተቀይሯል",
+  "hasChanges": "ለውጦች አሉት",
+  "off": "ጠፍቷል",
+  "on": "በርቷል",
+  "seo": "SEO"
 }

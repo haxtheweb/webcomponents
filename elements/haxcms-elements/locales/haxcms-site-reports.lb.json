@@ -1,0 +1,20 @@
+{
+  "scope": "Ëmfang",
+  "wholeSite": "Ganz Websäit",
+  "thisPageAndBelow": "Dës Säit an drënner",
+  "rescan": "Nees scannen",
+  "exportCsv": "CSV exportéieren",
+  "density": "Zeilendicht",
+  "densityCompact": "Kompakt",
+  "densityDefault": "Bequem",
+  "densityRoomy": "Grousszügeg",
+  "scanning": "{done} vun {total} gëtt gescannt…",
+  "loadingRules": "Reegele ginn gelueden…",
+  "scanned": "{pages} Säiten an Ärem Browser gescannt {when} · Resultater ginn net gespäichert",
+  "scannedOne": "1 Säit an Ärem Browser gescannt {when} · Resultater ginn net gespäichert",
+  "justNow": "grad elo",
+  "minutesAgo": "virun {n} Min.",
+  "scanFailed": "De Scan ass net fäerdeg ginn.",
+  "tryAgain": "Nach eng Kéier probéieren",
+  "noScreen": "Dësen Ecran ass nach net disponibel."
+}

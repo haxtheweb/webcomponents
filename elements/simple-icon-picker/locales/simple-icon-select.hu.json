@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Válasszon ikont",
+  "searchIcons": "Ikonok keresése",
+  "noIcon": "Nincs ikon",
+  "noIconsFoundFor": "Nem található ikon erre: „{search}”",
+  "noIconsAvailable": "Nincsenek elérhető ikonok",
+  "showingIcons": "{shown} / {total} ikon"
+}

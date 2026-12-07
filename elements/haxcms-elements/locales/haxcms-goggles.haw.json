@@ -7,7 +7,7 @@
   "lensFlagSay": "Aniani hae. E koho i ka ʻāpana āu e makemake ai e hōʻike a i ʻole e ake ai.",
   "lensesOffSay": "Pio nā aniani. Hana maʻamau ka ʻōnaehana; hōʻike nā lihi ua komo mau nā makaaniani.",
   "followingSay": "Ke ukali nei iā {name}: kahakaha ʻia nā mea a pau a lākou i hana ai. E kaomi i kekahi ʻāpana e ʻike ai ʻo wai hou aʻe i hana.",
-  "putOnSay": "Ke ʻike nei ʻoe i ka mea a ka Future Traveler e ʻike ai. E kuhikuhi i kekahi mea e ʻike ai pehea i hana ʻia ai.",
+  "putOnSay": "Ke ʻike nei ʻoe i ka mea a Future Traveler e ʻike ai. {lens}",
   "takeOffSay": "Wehe ʻia nā makaaniani.",
   "holdingSay": "Paʻa mālie ma {tag}. E kaomi i Escape e hoʻokuʻu ai.",
   "seeItAlone": "E nānā iā ia wale nō",

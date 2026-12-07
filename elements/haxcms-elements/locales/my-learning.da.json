@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} sider",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% gennemført",
-  "outlineComplete": "Gennemført"
+  "outlineComplete": "Gennemført",
+  "mapNothingTracked": "Intet på denne side spores, så den vises som besøgt, ikke færdig.",
+  "mapOutlineKey": "Del af",
+  "mapRelatedKey": "Relaterede sider",
+  "mapRelatedTo": "Relateret til: {names}",
+  "mapShowRelated": "Vis relaterede sider",
+  "tableRelated": "Relaterede sider",
+  "zoom": "Zoom",
+  "zoomFit": "Tilpas hele kortet",
+  "zoomIn": "Zoom ind",
+  "zoomOut": "Zoom ud"
 }

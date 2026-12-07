@@ -14,5 +14,13 @@
   "selectAllButton": "Hautatu guztiak",
   "deselectAllButton": "Desautatu guztiak",
   "selectedOfAvailable": "{selected} hautatuta / {total} erabilgarri",
-  "savingBlocksFailed": "Blokeak gordetzeak huts egin du: {error}"
+  "savingBlocksFailed": "Blokeak gordetzeak huts egin du: {error}",
+  "blockOff": "{title} desaktibatuta",
+  "blockOn": "{title} aktibatuta",
+  "blocksChanged": "{count} bloke",
+  "changed": "aldatuta",
+  "closePreview": "Itxi aurrebista",
+  "groupActions": "{category} blokeak",
+  "groupCount": "{total}(e)tik {selected} aktibatuta",
+  "previewOf": "Aurreikusi {title}"
 }

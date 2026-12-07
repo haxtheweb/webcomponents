@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Не вдалося завантажити каркас сайту.",
   "saveTemplateNotConfigured": "Кінцеву точку збереження шаблону не налаштовано.",
   "savedToTemplates": "{siteName} збережено в шаблони!",
-  "unableToSaveTemplate": "Не вдалося зберегти сайт як шаблон."
+  "unableToSaveTemplate": "Не вдалося зберегти сайт як шаблон.",
+  "siteStatus": "Стан сайту",
+  "pageCheckFix": "До виправлення: {count}",
+  "pageCheckReview": "До перегляду: {count}",
+  "pageCheckClear": "Перевірку сторінки пройдено",
+  "unpublishedChanges": "Неопубліковано: {count}",
+  "published": "Опубліковано",
+  "pageCheckNotRun": "Перевірку сторінки не запущено",
+  "runPageCheck": "Запустити перевірку сторінки",
+  "archived": "В архіві",
+  "restore": "Відновити",
+  "siteRestored": "{siteName} відновлено",
+  "siteRestoreFailed": "Не вдалося відновити {siteName}",
+  "siteDownloadFailed": "Не вдалося завантажити {siteName}"
 }

@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "주요 수치",
+  "flow": "흐름",
+  "flowNote": "다섯 부분 기준, 레슨 {n}개 전체",
+  "cadences": "마무리되는 레슨",
+  "cadencesNote": "완전한 종지로 끝남",
+  "rests": "쉼표",
+  "restsNote": "빈 페이지, 침묵으로 연주됨",
+  "blankPages": "빈 레슨 페이지",
+  "blankNote": "내용도 하위 항목도 없음",
+  "lessonLevel": "레슨의 개요 수준",
+  "lessonLevelAuto": "자동({n}수준)",
+  "lessonLevelN": "{n}수준"
+}

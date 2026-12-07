@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Ekki tókst að hlaða SEO-stillingum.",
   "noSeoSettings": "Engar SEO-stillingar eru tiltækar.",
   "normalizeSlugs": "Staðla slóðarheiti",
-  "save": "Vista"
+  "save": "Vista",
+  "changed": "breytt",
+  "hasChanges": "hefur breytingar",
+  "off": "Slökkt",
+  "on": "Kveikt",
+  "seo": "SEO"
 }

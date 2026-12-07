@@ -1,0 +1,17 @@
+{
+  "heading": "Ganti URL",
+  "hint": "Owahi wiwitan pranala lan sumber media sing cocog",
+  "find": "URL diwiwiti karo",
+  "findHelp": "Contoné https://media.example.edu/",
+  "replace": "Ganti nganggo",
+  "replaceHelp": "Kosongna supaya URL diwiwiti karo sisané",
+  "preview": "Golèk URL",
+  "matches": "{n} URL ing {pages} kaca diwiwiti karo {find}.",
+  "matchesOne": "1 URL ing 1 kaca diwiwiti karo {find}.",
+  "matchesOnePage": "{n} URL ing 1 kaca diwiwiti karo {find}.",
+  "none": "Ora ana URL sing bisa diowahi situs sing diwiwiti karo {find}.",
+  "value": "URL lawas lan anyar",
+  "save": "Ganti URL",
+  "caption": "URL sing kudu diganti",
+  "checkFirst": "URL anyar ora dipriksa sadurungé disimpen; lakokaké pamriksan pranala njaba sawisé nyimpen kanggo mesthèkaké URL iku mangsuli."
+}

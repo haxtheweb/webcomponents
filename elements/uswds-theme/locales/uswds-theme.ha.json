@@ -7,5 +7,8 @@
   "toggleDarkMode": "Sauya yanayin duhu",
   "pageNavigation": "Kewayawar shafi",
   "menu": "Menu",
-  "close": "Rufe"
+  "close": "Rufe",
+  "footerNavigation": "Kewayar ƙasan shafi",
+  "primaryNavigation": "Babban kewaya",
+  "returnToTop": "Koma sama"
 }

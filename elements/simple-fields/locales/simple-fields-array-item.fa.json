@@ -2,7 +2,8 @@
   "reorderThisItem": "تغییر ترتیب این مورد",
   "up": "بالا",
   "down": "پایین",
-  "toggleExpand": "باز/بسته کردن",
+  "showItemFields": "نمایش همهٔ فیلدهای این مورد",
+  "hideItemFields": "پنهان کردن فیلدهای این مورد",
   "copyThisItem": "کپی این مورد",
   "remove": "حذف"
 }

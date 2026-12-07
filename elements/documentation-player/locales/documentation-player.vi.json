@@ -42,5 +42,6 @@
   "loadFailed": "Không thể tải",
   "reviewed": "Hướng dẫn đã được xem xét",
   "awaitingReview": "Hướng dẫn đang chờ xem xét",
-  "stale": "Hướng dẫn có thể đã lỗi thời"
+  "stale": "Hướng dẫn có thể đã lỗi thời",
+  "topics": "Chủ đề"
 }

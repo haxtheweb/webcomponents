@@ -1,0 +1,16 @@
+{
+  "needsAttention": "तुमचे लक्ष आवश्यक आहे",
+  "needsAttentionLabel": "तुमचे लक्ष आवश्यक आहे: {summary}",
+  "pageCheck": "पृष्ठ तपासणी",
+  "notPublished": "अद्याप प्रकाशित नाही",
+  "sitesToFix": "दुरुस्त करण्यासाठी {count} साइट",
+  "siteToFix": "दुरुस्त करण्यासाठी 1 साइट",
+  "sitesToReview": "पुनरावलोकनासाठी {count}",
+  "sitesUnpublished": "अप्रकाशित बदलांसह {count}",
+  "allClear": "तुमच्या सर्व साइट ठीक आहेत",
+  "nothingYet": "कशालाही तुमच्या लक्षाची गरज नाही",
+  "pageCheckFix": "पृष्ठ तपासणी: दुरुस्त करण्यासाठी {count}",
+  "pageCheckReview": "पृष्ठ तपासणी: पुनरावलोकनासाठी {count}",
+  "unpublishedChange": "1 अप्रकाशित बदल",
+  "unpublishedChanges": "{count} अप्रकाशित बदल"
+}

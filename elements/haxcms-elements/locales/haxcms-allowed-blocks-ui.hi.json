@@ -14,5 +14,13 @@
   "selectAllButton": "सभी चुनें",
   "deselectAllButton": "सभी का चयन हटाएँ",
   "selectedOfAvailable": "{selected} चयनित / {total} उपलब्ध",
-  "savingBlocksFailed": "ब्लॉक सहेजना विफल: {error}"
+  "savingBlocksFailed": "ब्लॉक सहेजना विफल: {error}",
+  "blockOff": "{title} बंद",
+  "blockOn": "{title} चालू",
+  "blocksChanged": "{count} ब्लॉक",
+  "changed": "बदला गया",
+  "closePreview": "पूर्वावलोकन बंद करें",
+  "groupActions": "{category} ब्लॉक",
+  "groupCount": "{total} में से {selected} चालू",
+  "previewOf": "{title} का पूर्वावलोकन करें"
 }

@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Permet de supprimer des pages depuis les actions de page, les actions du plan et les flux d'administration associés.",
   "outlineDesignerFeatureLabel": "Concepteur de plan",
   "outlineDesignerFeatureDescription": "Active les outils de structure du site, y compris les actions du plan et les opérations d'administration de la structure.",
-  "styleGuideFeatureLabel": "Guide de style",
-  "styleGuideFeatureDescription": "Affiche l'accès au guide de style dans les outils d'administration et les raccourcis de la recherche de commandes.",
   "insightsFeatureLabel": "Rapports",
   "insightsFeatureDescription": "Active les rapports dans l'administration et la recherche de commandes pour rendre disponibles les vues d'analyse et de statistiques.",
   "siteManifestFeatureLabel": "Paramètres du site",
   "siteManifestFeatureDescription": "Contrôle les sections Détails, Blocs et Configuration de l'éditeur des paramètres du site.",
   "themeManifestFeatureLabel": "Paramètres du thème",
   "themeManifestFeatureDescription": "Active la section des paramètres d'apparence/de thème dans l'administration du site.",
+  "paletteFeatureLabel": "Changer de palette",
+  "paletteFeatureDescription": "Permet aux propriétaires du site de changer la palette de couleurs. Désactivez pour garder la palette définie par le kit.",
   "authorManifestFeatureLabel": "Paramètres de l'auteur",
   "authorManifestFeatureDescription": "Active les paramètres du profil et des métadonnées de l'auteur dans l'administration du site.",
   "seoManifestFeatureLabel": "Paramètres SEO",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Recherche de médias en ligne",
   "onlineMediaFeatureDescription": "Active les intégrations de médias en ligne et les sources de recherche de médias distantes.",
   "communityFeatureLabel": "Rayonnement communautaire",
-  "communityFeatureDescription": "Active le contexte communautaire dans la recherche de commandes et les actions orientées vers le rayonnement."
+  "communityFeatureDescription": "Active le contexte communautaire dans la recherche de commandes et les actions orientées vers le rayonnement.",
+  "changed": "modifié",
+  "featureOff": "{label} désactivé",
+  "featureOn": "{label} activé",
+  "featuresOnCount": "{on} sur {total} activés"
 }

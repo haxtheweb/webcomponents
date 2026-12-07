@@ -14,5 +14,13 @@
   "selectAllButton": "ਸਭ ਚੁਣੋ",
   "deselectAllButton": "ਸਭ ਦੀ ਚੋਣ ਹਟਾਓ",
   "selectedOfAvailable": "{selected} ਚੁਣੇ / {total} ਉਪਲਬਧ",
-  "savingBlocksFailed": "ਬਲਾਕ ਸੰਭਾਲਣਾ ਅਸਫਲ: {error}"
+  "savingBlocksFailed": "ਬਲਾਕ ਸੰਭਾਲਣਾ ਅਸਫਲ: {error}",
+  "blockOff": "{title} ਬੰਦ",
+  "blockOn": "{title} ਚਾਲੂ",
+  "blocksChanged": "{count} ਬਲਾਕ",
+  "changed": "ਬਦਲਿਆ",
+  "closePreview": "ਝਲਕ ਬੰਦ ਕਰੋ",
+  "groupActions": "{category} ਬਲਾਕ",
+  "groupCount": "{total} ਵਿੱਚੋਂ {selected} ਚਾਲੂ",
+  "previewOf": "{title} ਦੀ ਝਲਕ"
 }

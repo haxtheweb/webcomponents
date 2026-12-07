@@ -14,5 +14,13 @@
   "selectAllButton": "Velg alle",
   "deselectAllButton": "Fjern alle valg",
   "selectedOfAvailable": "{selected} valgt / {total} tilgjengelig",
-  "savingBlocksFailed": "Lagring av blokker mislyktes: {error}"
+  "savingBlocksFailed": "Lagring av blokker mislyktes: {error}",
+  "blockOff": "{title} av",
+  "blockOn": "{title} på",
+  "blocksChanged": "{count} blokker",
+  "changed": "endret",
+  "closePreview": "Lukk forhåndsvisningen",
+  "groupActions": "{category}-blokker",
+  "groupCount": "{selected} av {total} på",
+  "previewOf": "Forhåndsvis {title}"
 }

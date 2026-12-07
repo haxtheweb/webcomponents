@@ -1,0 +1,16 @@
+{
+  "needsAttention": "آپ کی توجہ درکار ہے",
+  "needsAttentionLabel": "آپ کی توجہ درکار ہے: {summary}",
+  "pageCheck": "صفحہ جانچ",
+  "notPublished": "ابھی شائع نہیں ہوا",
+  "sitesToFix": "درست کرنے کے لیے {count} سائٹس",
+  "siteToFix": "درست کرنے کے لیے 1 سائٹ",
+  "sitesToReview": "جائزے کے لیے {count}",
+  "sitesUnpublished": "{count} میں غیر شائع شدہ تبدیلیاں",
+  "allClear": "آپ کی تمام سائٹس ٹھیک ہیں",
+  "nothingYet": "کسی چیز کو آپ کی توجہ درکار نہیں",
+  "pageCheckFix": "صفحہ جانچ: درست کرنے کے لیے {count}",
+  "pageCheckReview": "صفحہ جانچ: جائزے کے لیے {count}",
+  "unpublishedChange": "1 غیر شائع شدہ تبدیلی",
+  "unpublishedChanges": "{count} غیر شائع شدہ تبدیلیاں"
+}

@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "ʻAʻole hiki ke hoʻouka i nā hoʻonohonoho SEO.",
   "noSeoSettings": "ʻAʻohe hoʻonohonoho SEO i loaʻa.",
   "normalizeSlugs": "Hoʻomaʻamau i nā slug",
-  "save": "Mālama"
+  "save": "Mālama",
+  "changed": "loli",
+  "hasChanges": "he mau loli",
+  "off": "Pio",
+  "on": "Ā",
+  "seo": "SEO"
 }

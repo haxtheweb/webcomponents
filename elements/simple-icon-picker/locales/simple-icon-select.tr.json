@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Bir simge seçin",
+  "searchIcons": "Simgelerde ara",
+  "noIcon": "Simge yok",
+  "noIconsFoundFor": "\"{search}\" için simge bulunamadı",
+  "noIconsAvailable": "Kullanılabilir simge yok",
+  "showingIcons": "{total} simgeden {shown} tanesi"
+}

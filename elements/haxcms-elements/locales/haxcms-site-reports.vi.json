@@ -1,0 +1,20 @@
+{
+  "scope": "Phạm vi",
+  "wholeSite": "Toàn bộ trang web",
+  "thisPageAndBelow": "Trang này và các trang con",
+  "rescan": "Quét lại",
+  "exportCsv": "Xuất CSV",
+  "density": "Mật độ hàng",
+  "densityCompact": "Gọn",
+  "densityDefault": "Thoải mái",
+  "densityRoomy": "Rộng rãi",
+  "scanning": "Đang quét {done} trên {total}…",
+  "loadingRules": "Đang tải quy tắc…",
+  "scanned": "Đã quét {pages} trang trong trình duyệt của bạn {when} · kết quả không được lưu",
+  "scannedOne": "Đã quét 1 trang trong trình duyệt của bạn {when} · kết quả không được lưu",
+  "justNow": "vừa xong",
+  "minutesAgo": "{n} phút trước",
+  "scanFailed": "Quá trình quét chưa hoàn tất.",
+  "tryAgain": "Thử lại",
+  "noScreen": "Màn hình này chưa khả dụng."
+}

@@ -148,15 +148,5 @@
   "hair6": "Blogréng",
   "hair7": "Indigo",
   "hair8": "Brong",
-  "hair9": "Blond",
-  "look": "Ausgesinn",
-  "style": "Stil",
-  "gear": "Ausrüstung",
-  "extras": "Extraen",
-  "body": "Kierper",
-  "faceItem": "Brëll",
-  "accessory": "Halsschmuck",
-  "previous": "Virdrun {name}",
-  "next": "Nächst {name}",
-  "variant": "{current} vun {total}"
+  "hair9": "Blond"
 }

@@ -7,5 +7,7 @@
   "siteSections": "بخش‌های سایت",
   "pageOfTotal": "صفحه {current} از {total}",
   "siteGenerated": "تاریخ تولید سایت: {date}",
-  "licenseGraphic": "نشان {license}"
+  "licenseGraphic": "نشان {license}",
+  "addBanner": "افزودن بنر",
+  "addBannerHint": "دوبار کلیک کنید، یا تصویری را اینجا رها کنید"
 }

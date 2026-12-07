@@ -2,7 +2,8 @@
   "reorderThisItem": "Tún ohun yìí tò",
   "up": "Òkè",
   "down": "Ìsàlẹ̀",
-  "toggleExpand": "Yí ìṣípayá padà",
+  "showItemFields": "Fi gbogbo àyè fún nǹkan yìí hàn",
+  "hideItemFields": "Fi àwọn àyè fún nǹkan yìí pamọ́",
   "copyThisItem": "Ṣẹ̀dà ohun yìí",
   "remove": "Yọ kúrò"
 }

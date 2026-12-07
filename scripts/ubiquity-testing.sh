@@ -29,6 +29,9 @@ node scripts/build-agent-skills-index.js
 node scripts/snapshot-agent-skills.js site ~/haxtheweb/haxcms-nodejs/src/boilerplate/site/.well-known/agent-skills
 node scripts/snapshot-agent-skills.js system ~/haxtheweb/haxcms-nodejs/.well-known/agent-skills
 node scripts/snapshot-agent-skills.js system ~/haxtheweb/haxcms-php/.well-known/agent-skills
+# the component gallery (webcomponents.hax.cloud) ships the element and theme
+# development set, so agents building elements find the skills there too
+node scripts/snapshot-agent-skills.js webcomponents ~/haxtheweb/webcomponents/.well-known/agent-skills
 
 ## STEP 2 NORMALIZE ACROSS ALL PROJECTS
 # hax11ty

@@ -9,5 +9,6 @@
   "novice": "Beginner",
   "expert": "Expert",
   "toolbarPreviewAlt": "Voorbeeld van bewerkingswerkbalk voor {audience}",
-  "savingEditorSettingsFailed": "Opslaan van editorinstellingen mislukt: {error}"
+  "savingEditorSettingsFailed": "Opslaan van editorinstellingen mislukt: {error}",
+  "changed": "gewijzigd"
 }

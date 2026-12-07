@@ -7,5 +7,6 @@
   "nextSites": "次のサイト",
   "viewNextSites": "カルーセルで次のサイトを表示",
   "noResults": "結果なし",
-  "noResultsCreateNewSite": "結果がありません。新しいサイトを作成しましょう!"
+  "noResultsCreateNewSite": "結果がありません。新しいサイトを作成しましょう!",
+  "noArchivedSites": "アーカイブ済みのサイトはありません"
 }

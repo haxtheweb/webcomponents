@@ -1,4 +1,9 @@
 import { fixture, expect, html } from "@open-wc/testing";
+import {
+  readPreference,
+  writePreference,
+  clearPreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 import { PolarisFlexSidebar } from "../lib/polaris-flex-sidebar.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import { forceThemeReveal } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSThemeA11yTestHelpers.js";
@@ -50,7 +55,7 @@ describe("polaris-flex-sidebar", () => {
   let SiteActiveTags;
   let origSiteActiveTagsUpdated;
 
-  const LS_KEY = "hax-mobile-menu-menuOpen";
+  const LS_KEY = "haxcms-mobile-menu.open";
 
   before(() => {
     savedManifest = store.manifest;
@@ -68,9 +73,9 @@ describe("polaris-flex-sidebar", () => {
   });
 
   beforeEach(async () => {
-    savedLS = globalThis.localStorage.getItem(LS_KEY);
+    savedLS = readPreference(LS_KEY, null);
     // guarantee the constructor default (menu open) regardless of leftovers
-    globalThis.localStorage.removeItem(LS_KEY);
+    clearPreference(LS_KEY);
     store.activeId = null;
     element = await fixture(
       html`<polaris-flex-sidebar></polaris-flex-sidebar>`,
@@ -81,9 +86,9 @@ describe("polaris-flex-sidebar", () => {
 
   afterEach(() => {
     if (savedLS === null) {
-      globalThis.localStorage.removeItem(LS_KEY);
+      clearPreference(LS_KEY);
     } else {
-      globalThis.localStorage.setItem(LS_KEY, savedLS);
+      writePreference(LS_KEY, savedLS);
     }
   });
 

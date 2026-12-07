@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Nem sikerült letölteni a webhely vázát.",
   "saveTemplateNotConfigured": "A sablonmentési végpont nincs beállítva.",
   "savedToTemplates": "{siteName} mentve a sablonok közé!",
-  "unableToSaveTemplate": "Nem sikerült sablonként menteni a webhelyet."
+  "unableToSaveTemplate": "Nem sikerült sablonként menteni a webhelyet.",
+  "siteStatus": "Webhely állapota",
+  "pageCheckFix": "{count} javítandó",
+  "pageCheckReview": "{count} átnézendő",
+  "pageCheckClear": "Oldalellenőrzés rendben",
+  "unpublishedChanges": "{count} nincs közzétéve",
+  "published": "Közzétéve",
+  "pageCheckNotRun": "Az oldalellenőrzés nem futott",
+  "runPageCheck": "Oldalellenőrzés futtatása",
+  "archived": "Archivált",
+  "restore": "Visszaállítás",
+  "siteRestored": "{siteName} visszaállítva",
+  "siteRestoreFailed": "{siteName} nem állítható vissza",
+  "siteDownloadFailed": "{siteName} nem tölthető le"
 }

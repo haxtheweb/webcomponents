@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Esasy sanlar",
+  "flow": "Akym",
+  "flowNote": "bäş bölekden, {n} sapakda",
+  "cadences": "Tamamlanýan sapaklar",
+  "cadencesNote": "hakyky kadans bilen gutarýar",
+  "rests": "Pauzalar",
+  "restsNote": "boş sahypalar, dymyşlyk hökmünde çalynýar",
+  "blankPages": "Boş sapak sahypalary",
+  "blankNote": "mazmuny ýok we aşagynda hiç zat ýok",
+  "lessonLevel": "Sapaklar gurluşyň şu derejesinde",
+  "lessonLevelAuto": "Awtomatik ({n}-nji dereje)",
+  "lessonLevelN": "{n}-nji dereje"
+}

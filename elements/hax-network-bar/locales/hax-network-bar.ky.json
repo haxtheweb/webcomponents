@@ -23,6 +23,7 @@
   "x": "X",
   "demoLabel": "Бул демо жөнүндө",
   "demoTag": "Демо",
+  "demoOptions": "Демо параметрлери",
   "demoNotice": "Бул жерде бэкенд жок, ошондуктан өзгөрткөнүңүз сакталбайт.",
   "demoNoticeShort": "Эч нерсе сакталбайт.",
   "githubLink": "GitHub'дагы HAX",

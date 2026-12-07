@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Wajibkan peramban evergreen sebelum memuat pengalaman situs.",
   "unableToLoadSiteDetails": "Tidak dapat memuat detail situs.",
   "noSiteDetails": "Tidak ada detail situs yang tersedia.",
-  "save": "Simpan"
+  "save": "Simpan",
+  "changed": "diubah",
+  "off": "Nonaktif",
+  "on": "Aktif",
+  "titleRequired": "Masukkan judul untuk situs."
 }

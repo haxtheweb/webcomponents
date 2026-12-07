@@ -7,5 +7,7 @@
   "siteSections": "Сайтын хэсгүүд",
   "pageOfTotal": "Хуудас {current} / {total}",
   "siteGenerated": "Сайт үүсгэсэн: {date}",
-  "licenseGraphic": "{license} график"
+  "licenseGraphic": "{license} график",
+  "addBanner": "Баннер нэмэх",
+  "addBannerHint": "Давхар товших эсвэл энд зураг чирж оруулах"
 }

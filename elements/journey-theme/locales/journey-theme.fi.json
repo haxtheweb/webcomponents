@@ -7,5 +7,7 @@
   "siteSections": "Sivuston osiot",
   "pageOfTotal": "Sivu {current}/{total}",
   "siteGenerated": "Sivusto luotu: {date}",
-  "licenseGraphic": "{license}-kuva"
+  "licenseGraphic": "{license}-kuva",
+  "addBanner": "Lisää banneri",
+  "addBannerHint": "Kaksoisnapsauta tai pudota kuva tähän"
 }

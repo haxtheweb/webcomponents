@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Дазваляе выдаляць старонкі праз дзеянні старонкі, дзеянні структуры і звязаныя адміністрацыйныя працэсы.",
   "outlineDesignerFeatureLabel": "Канструктар структуры",
   "outlineDesignerFeatureDescription": "Уключае інструменты структуры сайта, у тым ліку дзеянні структуры і адміністрацыйныя аперацыі раздзела „Структура“.",
-  "styleGuideFeatureLabel": "Кіраўніцтва па стылі",
-  "styleGuideFeatureDescription": "Паказвае доступ да стылявога кіраўніцтва ў інструментах адміністравання і хуткіх камандах пошуку.",
   "insightsFeatureLabel": "Справаздачы",
   "insightsFeatureDescription": "Уключае справаздачы ў адміністраванні і камандным пошуку, каб былі даступныя прагляды аналітыкі і звестак.",
   "siteManifestFeatureLabel": "Налады сайта",
   "siteManifestFeatureDescription": "Кіруе раздзеламі налад сайта: падрабязнасці, блокі і канфігурацыя рэдактара.",
   "themeManifestFeatureLabel": "Налады тэмы",
   "themeManifestFeatureDescription": "Уключае раздзел налад выгляду/тэмы ў адміністраванні сайта.",
+  "paletteFeatureLabel": "Змяніць палітру",
+  "paletteFeatureDescription": "Дазваляе ўладальнікам сайта змяняць каляровую палітру. Выключыце, каб захаваць палітру, зададзеную наборам.",
   "authorManifestFeatureLabel": "Налады аўтара",
   "authorManifestFeatureDescription": "Уключае налады профілю аўтара і метаданых аўтара ў адміністраванні сайта.",
   "seoManifestFeatureLabel": "Налады SEO",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Пошук медыя ў інтэрнэце",
   "onlineMediaFeatureDescription": "Уключае інтэграцыі з анлайн-медыя і крыніцы пошуку аддаленых медыя.",
   "communityFeatureLabel": "Узаемадзеянне з супольнасцю",
-  "communityFeatureDescription": "Уключае кантэкст каманднага пошуку, звязаны з супольнасцю, і дзеянні, накіраваныя на ўзаемадзеянне."
+  "communityFeatureDescription": "Уключае кантэкст каманднага пошуку, звязаны з супольнасцю, і дзеянні, накіраваныя на ўзаемадзеянне.",
+  "changed": "зменена",
+  "featureOff": "{label}: выкл.",
+  "featureOn": "{label}: укл.",
+  "featuresOnCount": "Уключана {on} з {total}"
 }

@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "ከገጽ እርምጃዎች፣ ከዝርዝር ንድፍ እርምጃዎች እና ከተዛማጅ የአስተዳዳሪ ፍሰቶች ገጾችን መሰረዝ ያስችላል።",
   "outlineDesignerFeatureLabel": "የዝርዝር ንድፍ ዲዛይነር",
   "outlineDesignerFeatureDescription": "የዝርዝር ንድፍ እርምጃዎችን እና የመዋቅር አስተዳዳሪ ክዋኔዎችን ጨምሮ የድረ-ገጽ መዋቅር መሣሪያዎችን ያነቃል።",
-  "styleGuideFeatureLabel": "የቅጥ መመሪያ",
-  "styleGuideFeatureDescription": "በአስተዳዳሪ መሣሪያዎች እና በትዕዛዝ ፍለጋ አቋራጮች ውስጥ የቅጥ መመሪያ መዳረሻን ያሳያል።",
   "insightsFeatureLabel": "ሪፖርቶች",
   "insightsFeatureDescription": "የትንታኔ እና የግንዛቤ እይታዎች እንዲገኙ በአስተዳዳሪ እና በትዕዛዝ ፍለጋ ውስጥ ሪፖርቶችን ያነቃል።",
   "siteManifestFeatureLabel": "የድረ-ገጽ ቅንብሮች",
   "siteManifestFeatureDescription": "ለዝርዝሮች፣ ለብሎኮች እና ለአርታዒ ውቅረት የድረ-ገጽ ቅንብሮች ክፍሎችን ይቆጣጠራል።",
   "themeManifestFeatureLabel": "የገጽታ ቅንብሮች",
   "themeManifestFeatureDescription": "በድረ-ገጽ አስተዳደር ውስጥ የመልክ/የገጽታ ቅንብሮች ክፍልን ያነቃል።",
+  "paletteFeatureLabel": "ቤተ-ስዕል ቀይር",
+  "paletteFeatureDescription": "የጣቢያ ባለቤቶች የቀለም ቤተ-ስዕሉን እንዲቀይሩ ያስችላል። ጥቅሉ ያዘጋጀውን ቤተ-ስዕል ለማቆየት ያጥፉት።",
   "authorManifestFeatureLabel": "የደራሲ ቅንብሮች",
   "authorManifestFeatureDescription": "በድረ-ገጽ አስተዳደር ውስጥ የደራሲ መገለጫ እና የደራሲ ሜታዳታ ቅንብሮችን ያነቃል።",
   "seoManifestFeatureLabel": "የSEO ቅንብሮች",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "የመስመር ላይ ሚዲያ ፍለጋ",
   "onlineMediaFeatureDescription": "የመስመር ላይ ሚዲያ ውህደቶችን እና የርቀት ሚዲያ ፍለጋ ምንጮችን ያነቃል።",
   "communityFeatureLabel": "የማኅበረሰብ ተደራሽነት",
-  "communityFeatureDescription": "ከማኅበረሰብ ጋር የተያያዘ የትዕዛዝ ፍለጋ አውድ እና ተደራሽነት ተኮር እርምጃዎችን ያነቃል።"
+  "communityFeatureDescription": "ከማኅበረሰብ ጋር የተያያዘ የትዕዛዝ ፍለጋ አውድ እና ተደራሽነት ተኮር እርምጃዎችን ያነቃል።",
+  "changed": "ተቀይሯል",
+  "featureOff": "{label} ጠፍቷል",
+  "featureOn": "{label} በርቷል",
+  "featuresOnCount": "ከ{total} {on} በርተዋል"
 }

@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "ஒரு ஐகானைத் தேர்ந்தெடுக்கவும்",
+  "searchIcons": "ஐகான்களைத் தேடு",
+  "noIcon": "ஐகான் இல்லை",
+  "noIconsFoundFor": "\"{search}\" க்கு ஐகான்கள் எதுவும் இல்லை",
+  "noIconsAvailable": "ஐகான்கள் எதுவும் கிடைக்கவில்லை",
+  "showingIcons": "{total} இல் {shown} ஐகான்கள்"
+}

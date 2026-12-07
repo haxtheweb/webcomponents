@@ -43,5 +43,7 @@
   "appearanceNote": "Theme, Palette, Branding a Layout-Regioune fir Äre Site konfiguréieren.",
   "noAppearanceSettings": "Et sinn keng Astellunge fir d'Ausgesinn disponibel.",
   "themePreview": "Theme-Virschau",
-  "save": "Späicheren"
+  "save": "Späicheren",
+  "accentNone": "Keng",
+  "changed": "geännert"
 }

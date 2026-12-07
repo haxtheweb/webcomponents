@@ -2,7 +2,8 @@
   "reorderThisItem": "ဤအရာကို ပြန်စီရန်",
   "up": "အပေါ်",
   "down": "အောက်",
-  "toggleExpand": "ချဲ့ခြင်း ပြောင်းရန်",
+  "showItemFields": "ဤအရာအတွက် အကွက်အားလုံး ပြပါ",
+  "hideItemFields": "ဤအရာအတွက် အကွက်များ ဝှက်ပါ",
   "copyThisItem": "ဤအရာကို ကူးယူရန်",
   "remove": "ဖယ်ရှားရန်"
 }

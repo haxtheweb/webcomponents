@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Zvinoda kutarisa kwako",
+  "needsAttentionLabel": "Zvinoda kutarisa kwako: {summary}",
+  "pageCheck": "Kuongorora peji",
+  "notPublished": "Hazvisati zvaburitswa",
+  "sitesToFix": "Masaiti {count} ekugadzirisa",
+  "siteToFix": "Saiti 1 yekugadzirisa",
+  "sitesToReview": "{count} zvekuongorora",
+  "sitesUnpublished": "{count} ane shanduko dzisati dzaburitswa",
+  "allClear": "Masaiti ako ese akanaka",
+  "nothingYet": "Hapana chinoda kutarisa kwako",
+  "pageCheckFix": "Kuongorora peji: {count} zvekugadzirisa",
+  "pageCheckReview": "Kuongorora peji: {count} zvekuongorora",
+  "unpublishedChange": "Shanduko 1 isati yaburitswa",
+  "unpublishedChanges": "Shanduko {count} dzisati dzaburitswa"
+}

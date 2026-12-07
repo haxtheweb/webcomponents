@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Ekki tókst að sækja beinagrind vefs.",
   "saveTemplateNotConfigured": "Endapunktur fyrir vistun sniðmáts er ekki stilltur.",
   "savedToTemplates": "{siteName} vistað í sniðmát!",
-  "unableToSaveTemplate": "Ekki tókst að vista vef sem sniðmát."
+  "unableToSaveTemplate": "Ekki tókst að vista vef sem sniðmát.",
+  "siteStatus": "Staða vefs",
+  "pageCheckFix": "{count} til að laga",
+  "pageCheckReview": "{count} til yfirferðar",
+  "pageCheckClear": "Síðuathugun í lagi",
+  "unpublishedChanges": "{count} óbirt",
+  "published": "Birt",
+  "pageCheckNotRun": "Síðuathugun ekki keyrð",
+  "runPageCheck": "Keyra síðuathugun",
+  "archived": "Í safni",
+  "restore": "Endurheimta",
+  "siteRestored": "{siteName} endurheimtur",
+  "siteRestoreFailed": "Ekki tókst að endurheimta {siteName}",
+  "siteDownloadFailed": "Ekki tókst að sækja {siteName}"
 }

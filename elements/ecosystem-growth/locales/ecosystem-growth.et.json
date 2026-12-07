@@ -22,6 +22,7 @@
   "didWhat": "Commit'e: {commits}. Avatud issue'sid: {opened}. Suletud issue'sid: {closed}.",
   "peopleCount": "{n} inimest · {active} aktiivset ({date})",
   "profile": "{name} GitHubis",
+  "story": "{name} lugu ja seosed",
   "agentsText": "Commit'id, mille tehisintellekti agendid on kirjutanud HAX-i hoidlates koos inimestega, kes neid juhivad, alates {date}. Siin loetakse neid koos, mitte inimestena.",
   "noPeople": "Selles allikas pole panustajate andmeid.",
   "play": "Esita",

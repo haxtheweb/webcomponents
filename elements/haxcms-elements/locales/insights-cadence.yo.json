@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Àwọn nọ́mbà pàtàkì",
+  "flow": "Ìṣàn",
+  "flowNote": "nínú apá márùn-ún, káàkiri ẹ̀kọ́ {n}",
+  "cadences": "Àwọn ẹ̀kọ́ tó ń parí",
+  "cadencesNote": "ń parí pẹ̀lú ìparí ohùn tòótọ́",
+  "rests": "Àwọn ìsinmi",
+  "restsNote": "àwọn ojú-ìwé òfìfo, tí a ṣe bí ìdákẹ́jẹ́ẹ́",
+  "blankPages": "Àwọn ojú-ìwé ẹ̀kọ́ òfìfo",
+  "blankNote": "kò sí àkóónú kò sì sí nǹkan nísàlẹ̀ wọn",
+  "lessonLevel": "Àwọn ẹ̀kọ́ wà ní ìpele ìlapa",
+  "lessonLevelAuto": "Fúnra rẹ̀ (ìpele {n})",
+  "lessonLevelN": "Ìpele {n}"
+}

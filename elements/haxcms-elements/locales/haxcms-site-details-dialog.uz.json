@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Saytni yuklashdan oldin doimiy yangilanadigan brauzerlarni talab qilish.",
   "unableToLoadSiteDetails": "Sayt tafsilotlarini yuklab boʻlmadi.",
   "noSiteDetails": "Sayt tafsilotlari mavjud emas.",
-  "save": "Saqlash"
+  "save": "Saqlash",
+  "changed": "oʻzgartirildi",
+  "off": "Oʻchiq",
+  "on": "Yoqilgan",
+  "titleRequired": "Sayt uchun sarlavha kiriting."
 }

@@ -1,4 +1,8 @@
 {
   "searchSiteContent": "Zoek in site-inhoud",
-  "typeToSearch": "Typ om te zoeken"
+  "typeToSearch": "Typ om te zoeken",
+  "skipToContent": "Naar inhoud springen",
+  "siteMenu": "Sitemenu",
+  "pageNavigation": "Paginanavigatie",
+  "backToTop": "Terug naar boven"
 }

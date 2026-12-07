@@ -32,5 +32,8 @@
   "answered": "Oñembohováipyre",
   "done": "Ojapopyre",
   "percentComplete": "{percent}% opapyre",
-  "complete": "Opapyre"
+  "complete": "Opapyre",
+  "editorTools": "Mbosako'iha tembiporu",
+  "showTracked": "Ehechauka mba'épa ojesareko",
+  "showTrackedDetail": "Ohechauka opaite pehẽ kuatiaroguépe: mba'épa ojepapa jeguatápe, mba'épa omondo marandu ha mba'épa avave nomomarandúi. Umi ikatúva ombosako'i ko tenda añoite ohecha kóva."
 }

@@ -7,5 +7,6 @@
   "nextSites": "下一组站点",
   "viewNextSites": "在轮播中查看下一组站点",
   "noResults": "无结果",
-  "noResultsCreateNewSite": "无结果，创建一个新站点吧！"
+  "noResultsCreateNewSite": "无结果，创建一个新站点吧！",
+  "noArchivedSites": "没有已归档的站点"
 }

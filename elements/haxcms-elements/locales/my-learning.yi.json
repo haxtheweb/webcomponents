@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} זײַטן",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% פֿאַרטיק",
-  "outlineComplete": "פֿאַרטיק"
+  "outlineComplete": "פֿאַרטיק",
+  "mapNothingTracked": "גאָרנישט אויף דעם בלאַט ווערט נאָכגעשפּירט, דעריבער ווײַזט עס זיך ווי באַזוכט, נישט פֿאַרטיק.",
+  "mapOutlineKey": "טייל פֿון",
+  "mapRelatedKey": "פֿאַרבונדענע בלעטער",
+  "mapRelatedTo": "פֿאַרבונדן מיט: {names}",
+  "mapShowRelated": "ווײַזן פֿאַרבונדענע בלעטער",
+  "tableRelated": "פֿאַרבונדענע בלעטער",
+  "zoom": "גרייס",
+  "zoomFit": "אײַנפּאַסן די גאַנצע מאַפּע",
+  "zoomIn": "פֿאַרגרעסערן",
+  "zoomOut": "פֿאַרקלענערן"
 }

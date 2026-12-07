@@ -123,6 +123,10 @@ Before starting any work, check the unified issue queue:
   - Rule `f54de8cb-0b65-4f50-98e6-43e8c2ebc4c7`; triage table and how to run MWG at its pinned version: <https://github.com/haxtheweb/praw/blob/main/webcomponents/MODERN-WEB-GUIDANCE.md>
 - The weekly `legacy-scan` report ([`.github/workflows/legacy-scan.yml`](.github/workflows/legacy-scan.yml), `yarn legacy-scan`) lists older patterns MWG has a deterministic rule for. It is a hint list, not a to-do list; the two points above decide what is worth changing.
 
+### Browser settings
+- **Every setting a browser remembers lives in one place**: `@haxtheweb/utils/lib/user-preferences.js` (`readPreference`, `writePreference`, `readPreferenceEntry` / `writePreferenceEntry` for one entry per video, person or panel). It keeps them in the user-scaffold profile (`profile.preferences`), announces each change as `hax-preference-changed`, and My Settings (the user menu and Merlin, on the dashboard and in the editor) lists them under Saved on this browser, each with Clear, next to Privacy. Name a new setting in `HAX_PREFERENCES` there, with any old localStorage key it replaces, so nobody loses a choice. Never add an element's own localStorage key for a preference.
+- What stays outside it: the sign-in token, learner progress and checklist ticks (they clear with My learning), wizard state and editor data. `node scripts/rule-checks.mjs preference-keys` (in `yarn lint:rules` and the rule-checks workflow) fails a new localStorage write; the ones that stay are in `scripts/preference-keys.baseline.json`, which only shrinks (haxtheweb/issues#3454).
+
 ### Design System Integration
 - **DDD System**: All components MUST adhere to the DDD (Design, Develop, Deliver) design system
   - Location: `elements/d-d-d` in the webcomponents repository
@@ -309,8 +313,11 @@ LICENSE
 # Run command across all components
 lerna run build
 
-# Release the elements (maintainers only): one version everywhere, then
-# publish whatever is not on npm yet (re-runnable)
+# Release the elements (maintainers only). `yarn run ubiquity-ready [x.y.z]`
+# lists the steps below in order, marks what is done and names the next one.
+# If ubiquity-publish stops, it prints the fix and the line that picks it up
+# again (UBIQUITY_RESUME=<repo> yarn run ubiquity-publish).
+# One version everywhere, then publish whatever is not on npm yet (re-runnable)
 yarn run release-version 26.11.0
 yarn run release-publish
 

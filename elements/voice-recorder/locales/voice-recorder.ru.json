@@ -1,0 +1,12 @@
+{
+  "starting": "Запуск микрофона",
+  "record": "Записать",
+  "stop": "Остановить",
+  "recordAgain": "Записать заново",
+  "preview": "Прослушать",
+  "pausePreview": "Пауза",
+  "save": "Сохранить",
+  "recordingTime": "Время записи",
+  "recordingStarted": "Запись начата",
+  "recordingStopped": "Запись остановлена"
+}

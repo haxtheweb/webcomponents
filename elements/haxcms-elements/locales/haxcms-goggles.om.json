@@ -7,7 +7,7 @@
   "lensFlagSay": "Leensii alaabaa. Kutaa gabaasuu ykn hawwuu barbaaddu filadhu.",
   "lensesOffSay": "Leensiin dhaamseera. Sirnichi akkuma yeroo hundaa hojjeta; qarqarri gaashaan ijaa ammallee banaa ta'uu agarsiisa.",
   "followingSay": "{name} hordofaa jira: wanti isaan hojjetan hundi sararaan marfameera. Eenyu biraa akka hojjete arguuf kutaa kamiyyuu cuqaasi.",
-  "putOnSay": "Waan Future Traveler argu argaa jirta. Akkamitti akka hojjetame arguuf waan kamiyyuu qajeelchi.",
+  "putOnSay": "Waan Future Traveler argu argaa jirta. {lens}",
   "takeOffSay": "Gaashaan ijaa dhaamseera.",
   "holdingSay": "{tag} irratti qabamee jira. Gadi dhiisuuf Escape tuqi.",
   "seeItAlone": "Qofaa isaa ilaali",

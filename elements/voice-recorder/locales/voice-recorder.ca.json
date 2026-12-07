@@ -1,0 +1,12 @@
+{
+  "starting": "S'està iniciant el micròfon",
+  "record": "Enregistra",
+  "stop": "Atura",
+  "recordAgain": "Torna a enregistrar",
+  "preview": "Previsualitza",
+  "pausePreview": "Pausa",
+  "save": "Desa",
+  "recordingTime": "Temps d'enregistrament",
+  "recordingStarted": "S'ha iniciat l'enregistrament",
+  "recordingStopped": "S'ha aturat l'enregistrament"
+}

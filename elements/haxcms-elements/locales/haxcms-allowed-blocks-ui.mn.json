@@ -14,5 +14,13 @@
   "selectAllButton": "Бүгдийг сонгох",
   "deselectAllButton": "Бүх сонголтыг цуцлах",
   "selectedOfAvailable": "{selected} сонгосон / {total} боломжтой",
-  "savingBlocksFailed": "Блокуудыг хадгалж чадсангүй: {error}"
+  "savingBlocksFailed": "Блокуудыг хадгалж чадсангүй: {error}",
+  "blockOff": "{title} унтраастай",
+  "blockOn": "{title} асаастай",
+  "blocksChanged": "{count} блок",
+  "changed": "өөрчлөгдсөн",
+  "closePreview": "Урьдчилсан харагдацыг хаах",
+  "groupActions": "{category} блокууд",
+  "groupCount": "{total}-аас {selected} асаастай",
+  "previewOf": "{title}-г урьдчилан харах"
 }

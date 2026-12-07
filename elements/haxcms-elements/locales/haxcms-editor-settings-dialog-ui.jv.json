@@ -9,5 +9,6 @@
   "novice": "Pemula",
   "expert": "Ahli",
   "toolbarPreviewAlt": "Pratinjau toolbar nyunting {audience}",
-  "savingEditorSettingsFailed": "Gagal nyimpen setelan panyunting: {error}"
+  "savingEditorSettingsFailed": "Gagal nyimpen setelan panyunting: {error}",
+  "changed": "diowahi"
 }

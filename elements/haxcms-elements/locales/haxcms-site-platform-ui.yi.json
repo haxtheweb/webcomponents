@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "דערלויבט אויסמעקן זײַטן פֿון זײַט־אַקציעס, קיצור־אַקציעס און פֿאַרבונדענע אַדמיניסטראַציע־פּראָצעסן.",
   "outlineDesignerFeatureLabel": "קיצור־דיזיינער",
   "outlineDesignerFeatureDescription": "אַקטיווירט מכשירים פֿאַר וועבזײַטל־סטרוקטור, אַרײַנגערעכנט קיצור־אַקציעס און סטרוקטור־אַדמיניסטראַציע־אָפּעראַציעס.",
-  "styleGuideFeatureLabel": "סטיל־וועגווײַזער",
-  "styleGuideFeatureDescription": "ווײַזט צוטריט צום סטיל־וועגווײַזער אין אַדמיניסטראַציע־מכשירים און באַפֿעל־זוך־קיצורים.",
   "insightsFeatureLabel": "באַריכטן",
   "insightsFeatureDescription": "אַקטיווירט באַריכטן אין אַדמיניסטראַציע און באַפֿעל־זוך, כּדי אַנאַליטיק־ און אײַנבליק־אָנבליקן זאָלן זײַן פֿאַראַן.",
   "siteManifestFeatureLabel": "וועבזײַטל־באַשטימונגען",
   "siteManifestFeatureDescription": "קאָנטראָלירט די אָפּטיילן פֿון וועבזײַטל־באַשטימונגען פֿאַר פּרטים, בלאָקן און רעדאַקטאָר־קאָנפֿיגוראַציע.",
   "themeManifestFeatureLabel": "טעמע־באַשטימונגען",
   "themeManifestFeatureDescription": "אַקטיווירט דעם אָפּטייל אויסזען/טעמע־באַשטימונגען אין דער וועבזײַטל־אַדמיניסטראַציע.",
+  "paletteFeatureLabel": "בײַטן פּאַליטרע",
+  "paletteFeatureDescription": "לאָזט וועבזײַטל־אייגנטימער בײַטן די קאָליר־פּאַליטרע. לעשט אויס כּדי צו האַלטן די פּאַליטרע וואָס דער קאָמפּלעקט שטעלט.",
   "authorManifestFeatureLabel": "מחבר־באַשטימונגען",
   "authorManifestFeatureDescription": "אַקטיווירט מחבר־פּראָפֿיל און מחבר־מעטאַדאַטן־באַשטימונגען אין דער וועבזײַטל־אַדמיניסטראַציע.",
   "seoManifestFeatureLabel": "SEO באַשטימונגען",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "אָנליין מעדיע־זוך",
   "onlineMediaFeatureDescription": "אַקטיווירט אָנליין מעדיע־אינטעגראַציעס און ווײַטע מעדיע־זוך־מקורים.",
   "communityFeatureLabel": "קהילה־אויסשטרעקונג",
-  "communityFeatureDescription": "אַקטיווירט קהילה־פֿאַרבונדענעם באַפֿעל־זוך־קאָנטעקסט און אויסשטרעקונג־אַקציעס."
+  "communityFeatureDescription": "אַקטיווירט קהילה־פֿאַרבונדענעם באַפֿעל־זוך־קאָנטעקסט און אויסשטרעקונג־אַקציעס.",
+  "changed": "געביטן",
+  "featureOff": "{label} אויסגעלאָשן",
+  "featureOn": "{label} אָנגעצונדן",
+  "featuresOnCount": "{on} פֿון {total} אָנגעצונדן"
 }

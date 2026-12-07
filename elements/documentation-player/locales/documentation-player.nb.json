@@ -42,5 +42,6 @@
   "loadFailed": "Kunne ikke laste",
   "reviewed": "Omvisning gjennomgått",
   "awaitingReview": "Omvisning venter på gjennomgang",
-  "stale": "Omvisningen kan være utdatert"
+  "stale": "Omvisningen kan være utdatert",
+  "topics": "Emner"
 }

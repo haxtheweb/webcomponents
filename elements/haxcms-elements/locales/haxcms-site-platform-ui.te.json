@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "పేజీ చర్యలు, అవుట్‌లైన్ చర్యలు మరియు సంబంధిత అడ్మిన్ ప్రవాహాల నుండి పేజీలను తొలగించడానికి అనుమతిస్తుంది.",
   "outlineDesignerFeatureLabel": "అవుట్‌లైన్ డిజైనర్",
   "outlineDesignerFeatureDescription": "అవుట్‌లైన్ చర్యలు మరియు నిర్మాణ అడ్మిన్ ఆపరేషన్‌లతో సహా సైట్ నిర్మాణ సాధనాలను ప్రారంభిస్తుంది.",
-  "styleGuideFeatureLabel": "శైలి మార్గదర్శి",
-  "styleGuideFeatureDescription": "అడ్మిన్ సాధనాలు మరియు కమాండ్ శోధన షార్ట్‌కట్‌లలో శైలి మార్గదర్శి యాక్సెస్‌ను చూపిస్తుంది.",
   "insightsFeatureLabel": "నివేదికలు",
   "insightsFeatureDescription": "విశ్లేషణలు మరియు అంతర్దృష్టుల వీక్షణలు అందుబాటులో ఉండేలా అడ్మిన్ మరియు కమాండ్ శోధనలో నివేదికలను ప్రారంభిస్తుంది.",
   "siteManifestFeatureLabel": "సైట్ సెట్టింగ్‌లు",
   "siteManifestFeatureDescription": "వివరాలు, బ్లాక్‌లు మరియు ఎడిటర్ కాన్ఫిగరేషన్ కోసం సైట్ సెట్టింగ్‌ల విభాగాలను నియంత్రిస్తుంది.",
   "themeManifestFeatureLabel": "థీమ్ సెట్టింగ్‌లు",
   "themeManifestFeatureDescription": "సైట్ నిర్వహణలో రూపురేఖలు/థీమ్ సెట్టింగ్‌ల విభాగాన్ని ప్రారంభిస్తుంది.",
+  "paletteFeatureLabel": "పాలెట్‌ను మార్చు",
+  "paletteFeatureDescription": "సైట్ యజమానులు రంగుల పాలెట్‌ను మార్చడానికి అనుమతిస్తుంది. కిట్ సెట్ చేసిన పాలెట్‌ను ఉంచడానికి ఆఫ్ చేయండి.",
   "authorManifestFeatureLabel": "రచయిత సెట్టింగ్‌లు",
   "authorManifestFeatureDescription": "సైట్ నిర్వహణలో రచయిత ప్రొఫైల్ మరియు రచయిత మెటాడేటా సెట్టింగ్‌లను ప్రారంభిస్తుంది.",
   "seoManifestFeatureLabel": "SEO సెట్టింగ్‌లు",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "ఆన్‌లైన్ మీడియా శోధన",
   "onlineMediaFeatureDescription": "ఆన్‌లైన్ మీడియా ఇంటిగ్రేషన్‌లు మరియు రిమోట్ మీడియా శోధన మూలాలను ప్రారంభిస్తుంది.",
   "communityFeatureLabel": "కమ్యూనిటీ చేరువ",
-  "communityFeatureDescription": "కమ్యూనిటీ సంబంధిత కమాండ్ శోధన సందర్భాన్ని మరియు చేరువ-ఆధారిత చర్యలను ప్రారంభిస్తుంది."
+  "communityFeatureDescription": "కమ్యూనిటీ సంబంధిత కమాండ్ శోధన సందర్భాన్ని మరియు చేరువ-ఆధారిత చర్యలను ప్రారంభిస్తుంది.",
+  "changed": "మార్చబడింది",
+  "featureOff": "{label} ఆఫ్",
+  "featureOn": "{label} ఆన్",
+  "featuresOnCount": "{total} లో {on} ఆన్"
 }

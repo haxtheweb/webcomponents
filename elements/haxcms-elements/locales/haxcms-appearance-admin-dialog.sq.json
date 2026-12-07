@@ -43,5 +43,7 @@
   "appearanceNote": "Konfiguro temën, paletën, markimin dhe rajonet e faqosjes për sajtin tënd.",
   "noAppearanceSettings": "Nuk ka cilësime pamjeje të disponueshme.",
   "themePreview": "Pamje paraprake e temës",
-  "save": "Ruaj"
+  "save": "Ruaj",
+  "accentNone": "Asnjë",
+  "changed": "ndryshuar"
 }

@@ -148,15 +148,5 @@
   "hair6": "أزرق مخضر",
   "hair7": "نيلي",
   "hair8": "بني",
-  "hair9": "أشقر",
-  "look": "المظهر",
-  "style": "الأسلوب",
-  "gear": "العتاد",
-  "extras": "إضافات",
-  "body": "الجسم",
-  "faceItem": "نظارات",
-  "accessory": "ما حول الرقبة",
-  "previous": "{name} السابق",
-  "next": "{name} التالي",
-  "variant": "{current} من {total}"
+  "hair9": "أشقر"
 }

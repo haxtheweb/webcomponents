@@ -1,0 +1,20 @@
+{
+  "scope": "Omfattning",
+  "wholeSite": "Hela webbplatsen",
+  "thisPageAndBelow": "Den här sidan och nedåt",
+  "rescan": "Skanna igen",
+  "exportCsv": "Exportera CSV",
+  "density": "Radtäthet",
+  "densityCompact": "Kompakt",
+  "densityDefault": "Bekväm",
+  "densityRoomy": "Luftig",
+  "scanning": "Skannar {done} av {total}…",
+  "loadingRules": "Läser in regler…",
+  "scanned": "Skannade {pages} sidor i webbläsaren {when} · resultaten sparas inte",
+  "scannedOne": "Skannade 1 sida i webbläsaren {when} · resultaten sparas inte",
+  "justNow": "nyss",
+  "minutesAgo": "för {n} min sedan",
+  "scanFailed": "Skanningen slutfördes inte.",
+  "tryAgain": "Försök igen",
+  "noScreen": "Den här vyn är inte tillgänglig än."
+}

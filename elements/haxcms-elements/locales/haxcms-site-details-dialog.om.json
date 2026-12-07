@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Utuu muuxannoon marsariitii hin feeniin dura biraawuzaroota evergreen barbaadi.",
   "unableToLoadSiteDetails": "Bal'ina marsariitii fe'uu hin dandeenye.",
   "noSiteDetails": "Bal'inni marsariitii hin jiru.",
-  "save": "Olkaa'i"
+  "save": "Olkaa'i",
+  "changed": "jijjiirame",
+  "off": "Dhaamsame",
+  "on": "Banaa",
+  "titleRequired": "Marsariitiif mata duree galchi."
 }

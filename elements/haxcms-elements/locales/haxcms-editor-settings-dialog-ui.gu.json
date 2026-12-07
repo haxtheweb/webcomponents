@@ -9,5 +9,6 @@
   "novice": "શિખાઉ",
   "expert": "નિષ્ણાત",
   "toolbarPreviewAlt": "{audience} સંપાદન ટૂલબાર પૂર્વાવલોકન",
-  "savingEditorSettingsFailed": "એડિટર સેટિંગ્સ સાચવવામાં નિષ્ફળ: {error}"
+  "savingEditorSettingsFailed": "એડિટર સેટિંગ્સ સાચવવામાં નિષ્ફળ: {error}",
+  "changed": "બદલાયું"
 }

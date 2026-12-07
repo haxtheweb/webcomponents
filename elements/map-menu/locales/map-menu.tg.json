@@ -1,8 +1,3 @@
 {
-  "pageIsUnpublished": "Саҳифа нашр нашудааст",
-  "progressDone": "Иҷро шуд",
-  "progressInProgress": "Дар ҷараён",
-  "progressVisited": "Дидан шуд",
-  "progressPercentComplete": "{percent}% анҷом ёфт",
-  "progressComplete": "Анҷом ёфт"
+  "pageIsUnpublished": "Саҳифа нашр нашудааст"
 }

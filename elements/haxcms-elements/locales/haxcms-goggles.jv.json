@@ -7,7 +7,7 @@
   "lensFlagSay": "Lensa gendera. Pilih bagean sing arep dilaporake utawa dikarepake.",
   "lensesOffSay": "Lensa mati. Sistem mlaku kaya biasane; pinggiran nuduhake kacamata isih dienggo.",
   "followingSay": "Ngetutake {name}: kabeh sing digawe ditandhani garis. Klik bagean apa wae kanggo ndeleng sapa maneh sing nggawe.",
-  "putOnSay": "Panjenengan ndeleng apa sing dideleng Future Traveler. Tudingen apa wae kanggo ndeleng kepiye digawe.",
+  "putOnSay": "Panjenengan ndeleng apa sing dideleng Future Traveler. {lens}",
   "takeOffSay": "Kacamata dicopot.",
   "holdingSay": "Ditahan ing {tag}. Pencet Esc kanggo ngeculake.",
   "seeItAlone": "Deleng dhewekan",

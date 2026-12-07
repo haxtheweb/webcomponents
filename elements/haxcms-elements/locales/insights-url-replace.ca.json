@@ -1,0 +1,17 @@
+{
+  "heading": "Substitueix URL",
+  "hint": "Canvia l'inici dels enllaços i de les fonts multimèdia coincidents",
+  "find": "L'URL comença amb",
+  "findHelp": "Per exemple https://media.example.edu/",
+  "replace": "Substitueix per",
+  "replaceHelp": "Deixa-ho buit perquè els URL comencin amb la resta",
+  "preview": "Cerca URL",
+  "matches": "{n} URL en {pages} pàgines comencen amb {find}.",
+  "matchesOne": "1 URL en 1 pàgina comença amb {find}.",
+  "matchesOnePage": "{n} URL en 1 pàgina comencen amb {find}.",
+  "none": "Cap URL que el lloc pugui canviar no comença amb {find}.",
+  "value": "URL antic i nou",
+  "save": "Substitueix els URL",
+  "caption": "URL per substituir",
+  "checkFirst": "Els URL nous no es comproven abans de desar; executa la comprovació d'enllaços externs després de desar per confirmar que responen."
+}

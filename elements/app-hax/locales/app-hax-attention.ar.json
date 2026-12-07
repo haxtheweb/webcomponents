@@ -1,0 +1,16 @@
+{
+  "needsAttention": "يحتاج إلى انتباهك",
+  "needsAttentionLabel": "يحتاج إلى انتباهك: {summary}",
+  "pageCheck": "فحص الصفحة",
+  "notPublished": "لم يُنشر بعد",
+  "sitesToFix": "{count} مواقع تحتاج إلى إصلاح",
+  "siteToFix": "موقع واحد يحتاج إلى إصلاح",
+  "sitesToReview": "{count} للمراجعة",
+  "sitesUnpublished": "{count} بتغييرات غير منشورة",
+  "allClear": "جميع مواقعك سليمة",
+  "nothingYet": "لا شيء يحتاج إلى انتباهك",
+  "pageCheckFix": "فحص الصفحة: {count} للإصلاح",
+  "pageCheckReview": "فحص الصفحة: {count} للمراجعة",
+  "unpublishedChange": "تغيير واحد غير منشور",
+  "unpublishedChanges": "{count} تغييرات غير منشورة"
+}

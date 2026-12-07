@@ -136,5 +136,15 @@
   "outlinePagesCount": "Stránok: {count}",
   "outlinePercent": "{percent} %",
   "outlinePercentComplete": "Dokončené na {percent} %",
-  "outlineComplete": "Dokončené"
+  "outlineComplete": "Dokončené",
+  "mapNothingTracked": "Na tejto stránke sa nič nesleduje, preto sa zobrazuje ako navštívená, nie dokončená.",
+  "mapOutlineKey": "Súčasť",
+  "mapRelatedKey": "Súvisiace stránky",
+  "mapRelatedTo": "Súvisí s: {names}",
+  "mapShowRelated": "Zobraziť súvisiace stránky",
+  "tableRelated": "Súvisiace stránky",
+  "zoom": "Priblíženie",
+  "zoomFit": "Zobraziť celú mapu",
+  "zoomIn": "Priblížiť",
+  "zoomOut": "Oddialiť"
 }

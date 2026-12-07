@@ -7,5 +7,8 @@
   "toggleDarkMode": "Sinthani mawonekedwe amdima",
   "pageNavigation": "Kuyenda patsamba",
   "menu": "Menyu",
-  "close": "Tsekani"
+  "close": "Tsekani",
+  "footerNavigation": "Kuyenda kwa m'munsi",
+  "primaryNavigation": "Kuyenda kwakukulu",
+  "returnToTop": "Bwererani pamwamba"
 }

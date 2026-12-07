@@ -660,7 +660,9 @@ class NightDraftTheme extends DDDSuper(HAXCMSLitElementTheme) {
       css`
         :host {
           display: block;
-          color-scheme: dark;
+          /* dark by design: !important so the page's body.light-mode rule on the
+             theme element can't turn it light (inside wins for important) */
+          color-scheme: only dark !important;
           min-height: 100vh;
           --night-draft-room: light-dark(
             var(--ddd-theme-default-black),

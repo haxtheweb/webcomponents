@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} էջ",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% ավարտված",
-  "outlineComplete": "Ավարտված"
+  "outlineComplete": "Ավարտված",
+  "mapNothingTracked": "Այս էջում ոչինչ չի հետագծվում, ուստի այն ցուցադրվում է որպես այցելված, ոչ թե կատարված։",
+  "mapOutlineKey": "Մաս է",
+  "mapRelatedKey": "Առնչվող էջեր",
+  "mapRelatedTo": "Առնչվում է՝ {names}",
+  "mapShowRelated": "Ցույց տալ առնչվող էջերը",
+  "tableRelated": "Առնչվող էջեր",
+  "zoom": "Մասշտաբ",
+  "zoomFit": "Տեղավորել ամբողջ քարտեզը",
+  "zoomIn": "Մեծացնել",
+  "zoomOut": "Փոքրացնել"
 }

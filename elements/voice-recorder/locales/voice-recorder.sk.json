@@ -1,0 +1,12 @@
+{
+  "starting": "Spúšťa sa mikrofón",
+  "record": "Nahrávať",
+  "stop": "Zastaviť",
+  "recordAgain": "Nahrať znova",
+  "preview": "Ukážka",
+  "pausePreview": "Pozastaviť",
+  "save": "Uložiť",
+  "recordingTime": "Čas nahrávania",
+  "recordingStarted": "Nahrávanie sa začalo",
+  "recordingStopped": "Nahrávanie sa zastavilo"
+}

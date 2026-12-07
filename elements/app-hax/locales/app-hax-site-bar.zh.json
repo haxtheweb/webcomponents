@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "无法下载站点骨架。",
   "saveTemplateNotConfigured": "未配置保存模板的端点。",
   "savedToTemplates": "{siteName} 已保存到模板！",
-  "unableToSaveTemplate": "无法将站点保存为模板。"
+  "unableToSaveTemplate": "无法将站点保存为模板。",
+  "siteStatus": "站点状态",
+  "pageCheckFix": "{count} 个需要修复",
+  "pageCheckReview": "{count} 个需要审阅",
+  "pageCheckClear": "页面检查通过",
+  "unpublishedChanges": "{count} 项未发布",
+  "published": "已发布",
+  "pageCheckNotRun": "尚未运行页面检查",
+  "runPageCheck": "运行页面检查",
+  "archived": "已归档",
+  "restore": "恢复",
+  "siteRestored": "已恢复 {siteName}",
+  "siteRestoreFailed": "无法恢复 {siteName}",
+  "siteDownloadFailed": "无法下载 {siteName}"
 }

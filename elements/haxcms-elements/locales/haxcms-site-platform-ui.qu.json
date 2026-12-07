@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "P'anqa ruraykunamanta, sayay ruraykunamanta, tupaq kamachiq ruraykunamanta ima p'anqakunata qulluyta saqin.",
   "outlineDesignerFeatureLabel": "Sayay ruraq",
   "outlineDesignerFeatureDescription": "Tiyanap sayaynin yanapakunata hap'ichin, sayay ruraykunatapas Structure kamachiq ruraykunatapas.",
-  "styleGuideFeatureLabel": "Rikch'ay pusaq",
-  "styleGuideFeatureDescription": "Rikch'ay Pusaqman haykuyta kamachiq yanapakunapi kamachiy maskay chaqnaykunapi ima rikuchin.",
   "insightsFeatureLabel": "Willakuykuna",
   "insightsFeatureDescription": "Willakuykunata kamachiqpi kamachiy maskaypi ima hap'ichin, analitica yuyaykuna qhawaykuna kanankupaq.",
   "siteManifestFeatureLabel": "Tiyanap churanakunan",
   "siteManifestFeatureDescription": "Tiyanap Churanakunanpa Detallekuna, T'aqakuna, Allichaq wakichiy t'aqankunata kamachin.",
   "themeManifestFeatureLabel": "Rikch'aypa churanakunan",
   "themeManifestFeatureDescription": "Tiyana kamachiypi Rikch'ay churanakuna t'aqata hap'ichin.",
+  "paletteFeatureLabel": "Llimp'i huñuta tikray",
+  "paletteFeatureDescription": "Kitipa dueñonkunaman llimp'i huñuta tikrayta saqin. Wañuchiy q'ipi churasqan llimp'i huñuta waqaychanapaq.",
   "authorManifestFeatureLabel": "Qillqaqpa churanakunan",
   "authorManifestFeatureDescription": "Tiyana kamachiypi qillqaqpa perfilninta metadata churanakunantapas hap'ichin.",
   "seoManifestFeatureLabel": "SEO churanakuna",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Internetpi media maskay",
   "onlineMediaFeatureDescription": "Internet media t'inkinakuykunata karu media maskana pukyukunatapas hap'ichin.",
   "communityFeatureLabel": "Ayllu taripay",
-  "communityFeatureDescription": "Ayllu kamachiy maskay contextota taripay ruraykunatapas hap'ichin."
+  "communityFeatureDescription": "Ayllu kamachiy maskay contextota taripay ruraykunatapas hap'ichin.",
+  "changed": "tikrasqa",
+  "featureOff": "{label} wañusqa",
+  "featureOn": "{label} kawsachisqa",
+  "featuresOnCount": "{on} {total} manta kawsachisqa"
 }

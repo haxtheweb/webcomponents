@@ -2,7 +2,8 @@
   "reorderThisItem": "Reordena aquest element",
   "up": "Amunt",
   "down": "Avall",
-  "toggleExpand": "Commuta el desplegament",
+  "showItemFields": "Mostra tots els camps d'aquest element",
+  "hideItemFields": "Amaga els camps d'aquest element",
   "copyThisItem": "Copia aquest element",
   "remove": "Suprimeix"
 }

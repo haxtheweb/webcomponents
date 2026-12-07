@@ -7,7 +7,7 @@
   "lensFlagSay": "标记镜。选择您想报告问题或提出愿望的部分。",
   "lensesOffSay": "镜片已关闭。系统照常运行；镜框表示护目镜仍然戴着。",
   "followingSay": "正在关注 {name}：其制作的所有内容都已勾勒出来。点击任一部分，查看还有谁参与制作。",
-  "putOnSay": "您正在看到 Future Traveler 所看到的。指向任何东西，查看它是如何制作的。",
+  "putOnSay": "你看到的就是 Future Traveler 看到的。{lens}",
   "takeOffSay": "护目镜已关闭。",
   "holdingSay": "固定在 {tag} 上。按 Escape 释放。",
   "seeItAlone": "单独查看",

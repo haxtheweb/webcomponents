@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Потребує вашої уваги",
+  "needsAttentionLabel": "Потребує вашої уваги: {summary}",
+  "pageCheck": "Перевірка сторінки",
+  "notPublished": "Ще не опубліковано",
+  "sitesToFix": "Сайтів до виправлення: {count}",
+  "siteToFix": "1 сайт до виправлення",
+  "sitesToReview": "До перегляду: {count}",
+  "sitesUnpublished": "З неопублікованими змінами: {count}",
+  "allClear": "З усіма вашими сайтами все гаразд",
+  "nothingYet": "Ніщо не потребує вашої уваги",
+  "pageCheckFix": "Перевірка сторінки: до виправлення {count}",
+  "pageCheckReview": "Перевірка сторінки: до перегляду {count}",
+  "unpublishedChange": "1 неопублікована зміна",
+  "unpublishedChanges": "Неопублікованих змін: {count}"
+}

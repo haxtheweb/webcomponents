@@ -148,15 +148,5 @@
   "hair6": "Blaugrien",
   "hair7": "Indigo",
   "hair8": "Brún",
-  "hair9": "Blûn",
-  "look": "Uterlik",
-  "style": "Styl",
-  "gear": "Útrissting",
-  "extras": "Ekstra's",
-  "body": "Lichem",
-  "faceItem": "Bril",
-  "accessory": "Halsaksessoire",
-  "previous": "Foarige {name}",
-  "next": "Folgjende {name}",
-  "variant": "{current} fan {total}"
+  "hair9": "Blûn"
 }

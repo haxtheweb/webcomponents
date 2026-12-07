@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Huk unanchata akllay",
+  "searchIcons": "Unanchakunata maskay",
+  "noIcon": "Mana unancha",
+  "noIconsFoundFor": "\"{search}\" paq manam unanchakuna tarikunchu",
+  "noIconsAvailable": "Manam unanchakuna kanchu",
+  "showingIcons": "{shown} {total} unanchakunamanta"
+}

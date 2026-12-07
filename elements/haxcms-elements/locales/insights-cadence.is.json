@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Lykiltölur",
+  "flow": "Flæði",
+  "flowNote": "af hlutunum fimm, í {n} kennslustundum",
+  "cadences": "Kennslustundir sem ljúka",
+  "cadencesNote": "enda á fullkominni kadensu",
+  "rests": "Þagnir",
+  "restsNote": "auðar síður, spilaðar sem þögn",
+  "blankPages": "Auðar kennslusíður",
+  "blankNote": "ekkert efni og ekkert undir þeim",
+  "lessonLevel": "Kennslustundir eru á stigi efnisyfirlits",
+  "lessonLevelAuto": "Sjálfvirkt (stig {n})",
+  "lessonLevelN": "Stig {n}"
+}

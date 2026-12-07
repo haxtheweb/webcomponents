@@ -14,5 +14,13 @@
   "selectAllButton": "Zaɓi Duka",
   "deselectAllButton": "Cire Zaɓin Duka",
   "selectedOfAvailable": "An zaɓi {selected} / {total} suna samuwa",
-  "savingBlocksFailed": "Adana tubala ya gaza: {error}"
+  "savingBlocksFailed": "Adana tubala ya gaza: {error}",
+  "blockOff": "{title} a kashe",
+  "blockOn": "{title} a kunne",
+  "blocksChanged": "Tubalai {count}",
+  "changed": "an canza",
+  "closePreview": "Rufe samfoti",
+  "groupActions": "Tubalan {category}",
+  "groupCount": "{selected} daga {total} a kunne",
+  "previewOf": "Samfotin {title}"
 }

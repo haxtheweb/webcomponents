@@ -1,8 +1,3 @@
 {
-  "pageIsUnpublished": "Էջը հրապարակված չէ",
-  "progressDone": "Ավարտված է",
-  "progressInProgress": "Ընթացքի մեջ",
-  "progressVisited": "Այցելած",
-  "progressPercentComplete": "{percent}% ավարտված",
-  "progressComplete": "Ավարտված"
+  "pageIsUnpublished": "Էջը հրապարակված չէ"
 }

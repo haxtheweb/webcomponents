@@ -7,7 +7,7 @@
   "lensFlagSay": "Lens nkọ. Họrọ akụkụ ị chọrọ ịkọ ma ọ bụ nke ị na-achọ.",
   "lensesOffSay": "Agbanyụrụ lens. Sistemụ ahụ na-arụ ọrụ dịka ọ na-adị; ọnụ ya na-egosi na ugogbe anya ka dị n'anya.",
   "followingSay": "Na-eso {name}: a kpụchiri ihe niile ha mere. Pịa akụkụ ọ bụla ka ị hụ ndị ọzọ mere ya.",
-  "putOnSay": "Ị na-ahụ ihe Future Traveler na-ahụ. Tụọ aka n'ihe ọ bụla ka ị hụ otu e si mee ya.",
+  "putOnSay": "Ị na-ahụ ihe Future Traveler na-ahụ. {lens}",
   "takeOffSay": "Ewepụla ugogbe anya.",
   "holdingSay": "Na-ejide {tag}. Pịa Esc ka ịhapụ ya.",
   "seeItAlone": "Hụ ya naanị ya",

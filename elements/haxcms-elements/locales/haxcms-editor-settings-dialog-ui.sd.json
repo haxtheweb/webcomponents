@@ -9,5 +9,6 @@
   "novice": "نئون سکندڙ",
   "expert": "ماهر",
   "toolbarPreviewAlt": "{audience} ايڊيٽنگ ٽول بار جو پيش منظر",
-  "savingEditorSettingsFailed": "ايڊيٽر سيٽنگون محفوظ ڪرڻ ناڪام: {error}"
+  "savingEditorSettingsFailed": "ايڊيٽر سيٽنگون محفوظ ڪرڻ ناڪام: {error}",
+  "changed": "بدليل"
 }

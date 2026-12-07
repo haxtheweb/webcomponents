@@ -1,0 +1,17 @@
+{
+  "heading": "Maye gurbin URL",
+  "hint": "Canza farkon hanyoyin haɗi da tushen kafofin watsa labarai da suka dace",
+  "find": "URL yana farawa da",
+  "findHelp": "Misali https://media.example.edu/",
+  "replace": "Maye gurbi da",
+  "replaceHelp": "Bar shi babu komai don URL su fara da sauran",
+  "preview": "Nemo URL",
+  "matches": "URL {n} a shafuka {pages} suna farawa da {find}.",
+  "matchesOne": "URL 1 a shafi 1 yana farawa da {find}.",
+  "matchesOnePage": "URL {n} a shafi 1 suna farawa da {find}.",
+  "none": "Babu URL da gidan yanar gizo zai iya canzawa da ke farawa da {find}.",
+  "value": "Tsohon URL da sabo",
+  "save": "Maye gurbin URL",
+  "caption": "URL da za a maye gurbinsu",
+  "checkFirst": "Ba a duba sababbin URL kafin ajiyewa; gudanar da binciken hanyoyin haɗi na waje bayan ajiyewa don tabbatar da suna amsawa."
+}

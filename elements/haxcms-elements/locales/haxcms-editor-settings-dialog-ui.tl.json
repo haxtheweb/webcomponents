@@ -9,5 +9,6 @@
   "novice": "Baguhan",
   "expert": "Eksperto",
   "toolbarPreviewAlt": "Preview ng editing toolbar para sa {audience}",
-  "savingEditorSettingsFailed": "Nabigo ang pag-save ng mga setting ng editor: {error}"
+  "savingEditorSettingsFailed": "Nabigo ang pag-save ng mga setting ng editor: {error}",
+  "changed": "binago"
 }

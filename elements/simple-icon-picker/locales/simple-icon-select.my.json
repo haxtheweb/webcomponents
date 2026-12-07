@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "အိုင်ကွန်တစ်ခု ရွေးပါ",
+  "searchIcons": "အိုင်ကွန်များ ရှာပါ",
+  "noIcon": "အိုင်ကွန် မရှိ",
+  "noIconsFoundFor": "\"{search}\" အတွက် အိုင်ကွန် မတွေ့ပါ",
+  "noIconsAvailable": "အိုင်ကွန် မရရှိနိုင်ပါ",
+  "showingIcons": "အိုင်ကွန် {total} ခုအနက် {shown} ခု"
+}

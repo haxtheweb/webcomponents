@@ -443,7 +443,6 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
 
         /* ---------- header ---------- */
         hax-network-bar {
-          --hax-network-bar-max-width: var(--eco-wrap);
           --hax-network-bar-gutter: var(--eco-gutter);
         }
         /* ---------- the view bar ---------- */

@@ -32,5 +32,8 @@
   "answered": "La jawaabay",
   "done": "Dhammaaday",
   "percentComplete": "{percent}% dhammaystiran",
-  "complete": "Dhammaystiran"
+  "complete": "Dhammaystiran",
+  "editorTools": "Qalabka tafatiraha",
+  "showTracked": "Muuji waxa la raadraaco",
+  "showTrackedDetail": "Wuxuu calaamadiyaa xabbad kasta oo bogga ah: waxa lagu xisaabiyo horumarka, waxa xog dira iyo waxa aan cidna shaacin. Kaliya dadka wax ka beddeli kara goobtan ayaa arka tan."
 }

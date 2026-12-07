@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "ಪುಟ ಕ್ರಿಯೆಗಳು, ರೂಪರೇಖೆ ಕ್ರಿಯೆಗಳು ಮತ್ತು ಸಂಬಂಧಿತ ನಿರ್ವಾಹಕ ಹರಿವುಗಳಿಂದ ಪುಟಗಳನ್ನು ಅಳಿಸಲು ಅನುಮತಿಸುತ್ತದೆ.",
   "outlineDesignerFeatureLabel": "ರೂಪರೇಖೆ ವಿನ್ಯಾಸಕ",
   "outlineDesignerFeatureDescription": "ರೂಪರೇಖೆ ಕ್ರಿಯೆಗಳು ಮತ್ತು ರಚನೆ ನಿರ್ವಾಹಕ ಕಾರ್ಯಾಚರಣೆಗಳು ಸೇರಿದಂತೆ ಸೈಟ್ ರಚನೆ ಪರಿಕರಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸುತ್ತದೆ.",
-  "styleGuideFeatureLabel": "ಶೈಲಿ ಮಾರ್ಗದರ್ಶಿ",
-  "styleGuideFeatureDescription": "ನಿರ್ವಾಹಕ ಪರಿಕರಗಳು ಮತ್ತು ಕಮಾಂಡ್ ಹುಡುಕಾಟ ಶಾರ್ಟ್‌ಕಟ್‌ಗಳಲ್ಲಿ ಶೈಲಿ ಮಾರ್ಗದರ್ಶಿ ಪ್ರವೇಶವನ್ನು ತೋರಿಸುತ್ತದೆ.",
   "insightsFeatureLabel": "ವರದಿಗಳು",
   "insightsFeatureDescription": "ವಿಶ್ಲೇಷಣೆ ಮತ್ತು ಒಳನೋಟ ವೀಕ್ಷಣೆಗಳು ಲಭ್ಯವಾಗುವಂತೆ ನಿರ್ವಾಹಕ ಮತ್ತು ಕಮಾಂಡ್ ಹುಡುಕಾಟದಲ್ಲಿ ವರದಿಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸುತ್ತದೆ.",
   "siteManifestFeatureLabel": "ಸೈಟ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
   "siteManifestFeatureDescription": "ವಿವರಗಳು, ಬ್ಲಾಕ್‌ಗಳು ಮತ್ತು ಸಂಪಾದಕ ಸಂರಚನೆಗಾಗಿ ಸೈಟ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳ ವಿಭಾಗಗಳನ್ನು ನಿಯಂತ್ರಿಸುತ್ತದೆ.",
   "themeManifestFeatureLabel": "ಥೀಮ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
   "themeManifestFeatureDescription": "ಸೈಟ್ ನಿರ್ವಹಣೆಯಲ್ಲಿ ನೋಟ/ಥೀಮ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳ ವಿಭಾಗವನ್ನು ಸಕ್ರಿಯಗೊಳಿಸುತ್ತದೆ.",
+  "paletteFeatureLabel": "ಪ್ಯಾಲೆಟ್ ಬದಲಾಯಿಸಿ",
+  "paletteFeatureDescription": "ಸೈಟ್ ಮಾಲೀಕರಿಗೆ ಬಣ್ಣದ ಪ್ಯಾಲೆಟ್ ಬದಲಾಯಿಸಲು ಅನುಮತಿಸುತ್ತದೆ. ಕಿಟ್ ಹೊಂದಿಸಿದ ಪ್ಯಾಲೆಟ್ ಉಳಿಸಿಕೊಳ್ಳಲು ಆಫ್ ಮಾಡಿ.",
   "authorManifestFeatureLabel": "ಲೇಖಕರ ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
   "authorManifestFeatureDescription": "ಸೈಟ್ ನಿರ್ವಹಣೆಯಲ್ಲಿ ಲೇಖಕರ ಪ್ರೊಫೈಲ್ ಮತ್ತು ಲೇಖಕರ ಮೆಟಾಡೇಟಾ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸುತ್ತದೆ.",
   "seoManifestFeatureLabel": "SEO ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "ಆನ್‌ಲೈನ್ ಮೀಡಿಯಾ ಹುಡುಕಾಟ",
   "onlineMediaFeatureDescription": "ಆನ್‌ಲೈನ್ ಮೀಡಿಯಾ ಸಂಯೋಜನೆಗಳು ಮತ್ತು ದೂರಸ್ಥ ಮೀಡಿಯಾ ಹುಡುಕಾಟ ಮೂಲಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸುತ್ತದೆ.",
   "communityFeatureLabel": "ಸಮುದಾಯ ಸಂಪರ್ಕ",
-  "communityFeatureDescription": "ಸಮುದಾಯಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ಕಮಾಂಡ್ ಹುಡುಕಾಟ ಸಂದರ್ಭ ಮತ್ತು ಸಂಪರ್ಕ ಆಧಾರಿತ ಕ್ರಿಯೆಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸುತ್ತದೆ."
+  "communityFeatureDescription": "ಸಮುದಾಯಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ಕಮಾಂಡ್ ಹುಡುಕಾಟ ಸಂದರ್ಭ ಮತ್ತು ಸಂಪರ್ಕ ಆಧಾರಿತ ಕ್ರಿಯೆಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸುತ್ತದೆ.",
+  "changed": "ಬದಲಾಗಿದೆ",
+  "featureOff": "{label} ಆಫ್",
+  "featureOn": "{label} ಆನ್",
+  "featuresOnCount": "{total} ರಲ್ಲಿ {on} ಆನ್"
 }

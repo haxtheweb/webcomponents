@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Нишонаеро интихоб кунед",
+  "searchIcons": "Ҷустуҷӯи нишонаҳо",
+  "noIcon": "Бе нишона",
+  "noIconsFoundFor": "Барои \"{search}\" нишона ёфт нашуд",
+  "noIconsAvailable": "Нишонаҳо дастрас нестанд",
+  "showingIcons": "{shown} аз {total} нишона"
+}

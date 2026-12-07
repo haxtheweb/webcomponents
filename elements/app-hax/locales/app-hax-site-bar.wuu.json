@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "网站骨架下载勿了。",
   "saveTemplateNotConfigured": "保存模板个端点勿曾配置。",
   "savedToTemplates": "{siteName} 已经保存到模板!",
-  "unableToSaveTemplate": "网站保存勿成模板。"
+  "unableToSaveTemplate": "网站保存勿成模板。",
+  "siteStatus": "站点状态",
+  "pageCheckFix": "{count} 个要修",
+  "pageCheckReview": "{count} 个要审阅",
+  "pageCheckClear": "页面检查呒没问题",
+  "unpublishedChanges": "{count} 个呒没发布",
+  "published": "已发布",
+  "pageCheckNotRun": "页面检查还呒没跑",
+  "runPageCheck": "跑页面检查",
+  "archived": "已归档",
+  "restore": "恢复",
+  "siteRestored": "{siteName} 已经恢复",
+  "siteRestoreFailed": "恢复勿了 {siteName}",
+  "siteDownloadFailed": "下载勿了 {siteName}"
 }

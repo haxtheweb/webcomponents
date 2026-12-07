@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Jippermetti t-tħassir ta' paġni mill-azzjonijiet tal-paġna, mill-azzjonijiet tal-iskema, u minn flussi relatati tal-amministrazzjoni.",
   "outlineDesignerFeatureLabel": "Disinjatur tal-iskema",
   "outlineDesignerFeatureDescription": "Jattiva l-għodod tal-istruttura tas-sit, inklużi l-azzjonijiet tal-iskema u l-operazzjonijiet tal-amministrazzjoni tal-Istruttura.",
-  "styleGuideFeatureLabel": "Gwida tal-istil",
-  "styleGuideFeatureDescription": "Juri l-aċċess għall-Gwida tal-Istil fl-għodod tal-amministrazzjoni u fix-shortcuts tat-tfittxija tal-kmandi.",
   "insightsFeatureLabel": "Rapporti",
   "insightsFeatureDescription": "Jattiva r-Rapporti fl-amministrazzjoni u fit-tfittxija tal-kmandi sabiex ikunu disponibbli l-vedute tal-analitika u tal-għarfien.",
   "siteManifestFeatureLabel": "Issettjar tas-sit",
   "siteManifestFeatureDescription": "Jikkontrolla s-sezzjonijiet tal-Issettjar tas-Sit għad-Dettalji, il-Blokki, u l-konfigurazzjoni tal-Editur.",
   "themeManifestFeatureLabel": "Issettjar tat-tema",
   "themeManifestFeatureDescription": "Jattiva s-sezzjoni tal-issettjar tad-Dehra/Tema fl-amministrazzjoni tas-sit.",
+  "paletteFeatureLabel": "Ibdel il-paletta",
+  "paletteFeatureDescription": "Jippermetti lis-sidien tas-sit ibiddlu l-paletta tal-kuluri. Itfih biex iżżomm il-paletta li jissettja s-Sett.",
   "authorManifestFeatureLabel": "Issettjar tal-awtur",
   "authorManifestFeatureDescription": "Jattiva l-issettjar tal-profil tal-awtur u tal-metadata tal-awtur fl-amministrazzjoni tas-sit.",
   "seoManifestFeatureLabel": "Issettjar tal-SEO",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Tfittxija ta' midja online",
   "onlineMediaFeatureDescription": "Jattiva l-integrazzjonijiet tal-midja online u s-sorsi tat-tfittxija ta' midja remota.",
   "communityFeatureLabel": "Sensibilizzazzjoni tal-komunità",
-  "communityFeatureDescription": "Jattiva l-kuntest tat-tfittxija tal-kmandi relatat mal-komunità u azzjonijiet orjentati lejn is-sensibilizzazzjoni."
+  "communityFeatureDescription": "Jattiva l-kuntest tat-tfittxija tal-kmandi relatat mal-komunità u azzjonijiet orjentati lejn is-sensibilizzazzjoni.",
+  "changed": "mibdul",
+  "featureOff": "{label} mitfi",
+  "featureOn": "{label} mixgħul",
+  "featuresOnCount": "{on} minn {total} mixgħula"
 }

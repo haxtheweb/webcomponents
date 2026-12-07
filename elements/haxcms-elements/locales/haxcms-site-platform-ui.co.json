@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Permette di sguassà pagine da l'azzioni di pagina, l'azzioni di u schema è i flussi d'amministrazione ligati.",
   "outlineDesignerFeatureLabel": "Cuncettore di schema",
   "outlineDesignerFeatureDescription": "Attiva l'attrezzi di struttura di u situ, cumprese l'azzioni di u schema è l'operazioni d'amministrazione di a struttura.",
-  "styleGuideFeatureLabel": "Guida di stile",
-  "styleGuideFeatureDescription": "Mostra l'accessu à a guida di stile in l'attrezzi d'amministrazione è e scurciatoghje di ricerca di cumandi.",
   "insightsFeatureLabel": "Raporti",
   "insightsFeatureDescription": "Attiva i raporti in l'amministrazione è a ricerca di cumandi per chì e viste d'analisi è d'infurmazioni sianu dispunibule.",
   "siteManifestFeatureLabel": "Parametri di u situ",
   "siteManifestFeatureDescription": "Cuntrolla e sezzioni di i parametri di u situ per i Dettagli, i Blocchi è a cunfigurazione di l'Editore.",
   "themeManifestFeatureLabel": "Parametri di u tema",
   "themeManifestFeatureDescription": "Attiva a sezzione di parametri Aspettu/Tema in l'amministrazione di u situ.",
+  "paletteFeatureLabel": "Cambià a tavulozza",
+  "paletteFeatureDescription": "Permette à i pruprietarii di u situ di cambià a tavulozza di culori. Disattivate per tene a tavulozza chì u kit definisce.",
   "authorManifestFeatureLabel": "Parametri di l'autore",
   "authorManifestFeatureDescription": "Attiva i parametri di prufilu è di metadati di l'autore in l'amministrazione di u situ.",
   "seoManifestFeatureLabel": "Parametri SEO",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Ricerca di media in linea",
   "onlineMediaFeatureDescription": "Attiva l'integrazioni di media in linea è e fonti di ricerca di media luntani.",
   "communityFeatureLabel": "Sensibilizazione di a cumunità",
-  "communityFeatureDescription": "Attiva u cuntestu di ricerca di cumandi ligatu à a cumunità è l'azzioni di sensibilizazione."
+  "communityFeatureDescription": "Attiva u cuntestu di ricerca di cumandi ligatu à a cumunità è l'azzioni di sensibilizazione.",
+  "changed": "cambiatu",
+  "featureOff": "{label} disattivatu",
+  "featureOn": "{label} attivatu",
+  "featuresOnCount": "{on} attivati nant'à {total}"
 }

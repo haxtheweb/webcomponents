@@ -1,0 +1,187 @@
+import { fixture, expect, html, waitUntil } from "@open-wc/testing";
+import { emulateMedia, setViewport } from "@web/test-runner-commands";
+import { autorun } from "mobx";
+import "axe-core/axe.min.js";
+import { store, applySiteColorScheme } from "../lib/core/haxcms-site-store.js";
+import {
+  READING_DEFAULTS,
+  TEXTURE_STRENGTH_MAX,
+} from "../lib/core/utils/HAXCMSReadingSettingsMixin.js";
+import { clearPreference } from "@haxtheweb/utils/lib/user-preferences.js";
+import "@haxtheweb/clean-one/clean-one.js";
+import "@haxtheweb/learn-two-theme/learn-two-theme.js";
+import "@haxtheweb/bootstrap-theme/bootstrap-theme.js";
+import "@haxtheweb/book-theme/book-theme.js";
+import "@haxtheweb/spacebook-theme/spacebook-theme.js";
+import "@haxtheweb/papermod-theme/papermod-theme.js";
+import "@haxtheweb/papermod-theme/lib/chirpy-theme.js";
+import "@haxtheweb/carbon-theme/carbon-theme.js";
+import "@haxtheweb/fluent-theme/fluent-theme.js";
+import "@haxtheweb/material-theme/material-theme.js";
+import "@haxtheweb/patternfly-theme/patternfly-theme.js";
+import "@haxtheweb/primer-theme/primer-theme.js";
+import "@haxtheweb/shadcn-theme/shadcn-theme.js";
+import "@haxtheweb/spectrum-theme/spectrum-theme.js";
+import "@haxtheweb/tailwind-theme/tailwind-theme.js";
+import "@haxtheweb/uswds-theme/uswds-theme.js";
+import "@haxtheweb/webawesome-theme/webawesome-theme.js";
+
+/**
+ * Every theme that offers Text settings keeps AA text contrast, the Text
+ * button included, for every page colour, at full dimming with the
+ * strongest texture, with the site light or dark and the system light or
+ * dark (the system can be dark while the site is light).
+ */
+const THEMES = [
+  "clean-one",
+  "learn-two-theme",
+  "bootstrap-theme",
+  "book-theme",
+  "spacebook-theme",
+  "papermod-theme",
+  "chirpy-theme",
+  "carbon-theme",
+  "fluent-theme",
+  "material-theme",
+  "patternfly-theme",
+  "primer-theme",
+  "shadcn-theme",
+  "spectrum-theme",
+  "tailwind-theme",
+  "uswds-theme",
+  "webawesome-theme",
+];
+// the most a reader can push it: full dimming (held at AA by the mixin),
+// the strongest texture, and the type settings at their far ends
+const PUSHED = { dim: 1, texture: true, size: 3, font: "serif" };
+const CASES = [
+  { name: "the theme's own light", page: "light" },
+  { name: "the theme's own dark", page: "dark" },
+  { name: "light, pushed", page: "light", ...PUSHED },
+  { name: "paper", page: "paper" },
+  { name: "paper, pushed", page: "paper", ...PUSHED },
+  { name: "sepia", page: "sepia" },
+  { name: "sepia, pushed", page: "sepia", ...PUSHED },
+  { name: "dark, pushed", page: "dark", ...PUSHED },
+];
+const KEYS = Object.keys(READING_DEFAULTS).map((k) => `reading.${k}`);
+const forget = () => KEYS.forEach((k) => clearPreference(k));
+const nextFrame = () =>
+  new Promise((resolve) => requestAnimationFrame(() => resolve()));
+
+async function apply(el, c) {
+  forget();
+  el.setReadingSetting("page", c.page);
+  ["dim", "texture", "size", "font"].forEach((k) => {
+    if (c[k] !== undefined) {
+      el.setReadingSetting(k, c[k]);
+    }
+  });
+  if (c.texture) {
+    el.setReadingSetting("textureStrength", TEXTURE_STRENGTH_MAX[c.page] ?? 1);
+  }
+  // the theme follows the site's dark mode a tick later (HAXCMSThemeParts)
+  await waitUntil(
+    () => el.darkMode === undefined || el.darkMode === store.darkMode,
+    "the theme never followed dark mode",
+  );
+  await el.updateComplete;
+  // its own parts (breadcrumb, footer, panels) can follow a frame or more
+  // later: wait until the colours behind the text stop changing
+  await settled(el);
+}
+
+// the colours of the text and of everything behind it, through the slot
+function colours(el) {
+  const out = [];
+  const add = (node) => {
+    const cs = globalThis.getComputedStyle(node);
+    out.push(cs.color, cs.backgroundColor, cs.backgroundImage.slice(0, 40));
+  };
+  let node = el.querySelector("p");
+  while (node && node !== globalThis.document.body) {
+    if (node.nodeType === 1) {
+      add(node);
+    }
+    node = node.assignedSlot || node.parentNode || node.host;
+  }
+  el.shadowRoot
+    .querySelectorAll(".reading-settings-btn")
+    .forEach((b) => add(b));
+  return out.join("|");
+}
+async function settled(el) {
+  let last = "";
+  let same = 0;
+  for (let i = 0; i < 60 && same < 3; i++) {
+    await nextFrame();
+    const now = colours(el);
+    same = now === last ? same + 1 : 0;
+    last = now;
+  }
+}
+
+async function contrastProblems(el) {
+  const result = await globalThis.axe.run(el, {
+    runOnly: { type: "rule", values: ["color-contrast"] },
+  });
+  return result.violations.flatMap((v) =>
+    v.nodes.map((n) => `${n.target.join(" > ")}: ${n.failureSummary}`),
+  );
+}
+
+describe("Text settings keep AA in every theme that offers them", function () {
+  this.timeout(120000);
+  const savedDark = store.darkMode;
+  let stopScheme;
+  before(async () => {
+    await setViewport({ width: 1280, height: 800 });
+    // what haxcms-site-builder does on a real page
+    stopScheme = autorun(() => applySiteColorScheme(store.darkMode));
+  });
+  after(async () => {
+    forget();
+    store.darkMode = savedDark;
+    stopScheme();
+    globalThis.document.body.classList.remove("dark-mode", "light-mode");
+    await emulateMedia({
+      colorScheme: "light",
+      reducedMotion: "no-preference",
+    });
+  });
+
+  THEMES.forEach((tag) => {
+    it(tag, async () => {
+      store.darkMode = false;
+      const el = await fixture(
+        html`<div>
+          ${
+            new DOMParser().parseFromString(
+              `<${tag} class="haxcms-theme-element"><h2>Reading</h2><p>Reading text with <a href="#x">a link</a> in it.</p></${tag}>`,
+              "text/html",
+            ).body.firstElementChild
+          }
+        </div>`,
+      );
+      const theme = el.firstElementChild;
+      await waitUntil(
+        () => theme.shadowRoot?.querySelector(".reading-settings-btn"),
+        `${tag} has no Text settings button`,
+      );
+      const problems = [];
+      for (const os of ["dark", "light"]) {
+        // reduced motion: colours are read where they land, not mid-fade
+        await emulateMedia({ colorScheme: os, reducedMotion: "reduce" });
+        for (const c of CASES) {
+          await apply(theme, c);
+          (await contrastProblems(theme)).forEach((p) =>
+            problems.push(`[system ${os}, ${c.name}] ${p}`),
+          );
+        }
+      }
+      forget();
+      store.darkMode = false;
+      expect(problems, problems.join("\n")).to.deep.equal([]);
+    });
+  });
+});

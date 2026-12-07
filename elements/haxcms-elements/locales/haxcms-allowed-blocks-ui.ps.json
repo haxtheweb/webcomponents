@@ -14,5 +14,13 @@
   "selectAllButton": "ټول وټاکئ",
   "deselectAllButton": "ټول مه ټاکئ",
   "selectedOfAvailable": "{selected} ټاکل شوي / {total} شته",
-  "savingBlocksFailed": "د بلاکونو خوندي کول ناکام شول: {error}"
+  "savingBlocksFailed": "د بلاکونو خوندي کول ناکام شول: {error}",
+  "blockOff": "{title} بند",
+  "blockOn": "{title} فعال",
+  "blocksChanged": "{count} بلاکونه",
+  "changed": "بدل شوی",
+  "closePreview": "مخکتنه بنده کړئ",
+  "groupActions": "{category} بلاکونه",
+  "groupCount": "له {total} څخه {selected} فعال",
+  "previewOf": "د {title} مخکتنه"
 }

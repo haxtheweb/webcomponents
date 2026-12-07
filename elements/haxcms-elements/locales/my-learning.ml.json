@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} പേജുകൾ",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% പൂർത്തിയായി",
-  "outlineComplete": "പൂർത്തിയായി"
+  "outlineComplete": "പൂർത്തിയായി",
+  "mapNothingTracked": "ഈ പേജിലെ ഒന്നും ട്രാക്ക് ചെയ്യുന്നില്ല, അതിനാൽ ഇത് പൂർത്തിയായതല്ല, സന്ദർശിച്ചതായി കാണിക്കുന്നു.",
+  "mapOutlineKey": "ഇതിന്റെ ഭാഗം",
+  "mapRelatedKey": "ബന്ധപ്പെട്ട പേജുകൾ",
+  "mapRelatedTo": "ബന്ധപ്പെട്ടവ: {names}",
+  "mapShowRelated": "ബന്ധപ്പെട്ട പേജുകൾ കാണിക്കുക",
+  "tableRelated": "ബന്ധപ്പെട്ട പേജുകൾ",
+  "zoom": "സൂം",
+  "zoomFit": "മുഴുവൻ മാപ്പും ഉൾക്കൊള്ളിക്കുക",
+  "zoomIn": "സൂം ഇൻ",
+  "zoomOut": "സൂം ഔട്ട്"
 }

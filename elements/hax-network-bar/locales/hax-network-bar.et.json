@@ -23,6 +23,7 @@
   "x": "X",
   "demoLabel": "Selle demo kohta",
   "demoTag": "Demo",
+  "demoOptions": "Demo valikud",
   "demoNotice": "Siin pole taustaserverit, seega midagi, mida muudad, ei salvestata.",
   "demoNoticeShort": "Midagi ei salvestata.",
   "githubLink": "HAX GitHubis",

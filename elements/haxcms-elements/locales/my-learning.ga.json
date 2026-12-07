@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} leathanach",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% críochnaithe",
-  "outlineComplete": "Críochnaithe"
+  "outlineComplete": "Críochnaithe",
+  "mapNothingTracked": "Ní rianaítear aon rud ar an leathanach seo, mar sin taispeántar é mar feicthe, ní mar déanta.",
+  "mapOutlineKey": "Cuid de",
+  "mapRelatedKey": "Leathanaigh ghaolmhara",
+  "mapRelatedTo": "Gaolmhar le: {names}",
+  "mapShowRelated": "Taispeáin leathanaigh ghaolmhara",
+  "tableRelated": "Leathanaigh ghaolmhara",
+  "zoom": "Zúmáil",
+  "zoomFit": "Oiriúnaigh an léarscáil iomlán",
+  "zoomIn": "Zúmáil isteach",
+  "zoomOut": "Zúmáil amach"
 }

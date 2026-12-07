@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} síður",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% liðugt",
-  "outlineComplete": "Liðugt"
+  "outlineComplete": "Liðugt",
+  "mapNothingTracked": "Einki á hesi síðuni verður sporað, so hon verður víst sum vitjað, ikki liðug.",
+  "mapOutlineKey": "Partur av",
+  "mapRelatedKey": "Tengdar síður",
+  "mapRelatedTo": "Tengt at: {names}",
+  "mapShowRelated": "Vís tengdar síður",
+  "tableRelated": "Tengdar síður",
+  "zoom": "Forstørring",
+  "zoomFit": "Tilpassa alt kortið",
+  "zoomIn": "Forstørra",
+  "zoomOut": "Minka"
 }

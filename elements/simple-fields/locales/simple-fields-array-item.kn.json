@@ -2,7 +2,8 @@
   "reorderThisItem": "ಈ ಐಟಂನ ಕ್ರಮ ಬದಲಿಸಿ",
   "up": "ಮೇಲೆ",
   "down": "ಕೆಳಗೆ",
-  "toggleExpand": "ವಿಸ್ತರಣೆ ಟಾಗಲ್ ಮಾಡಿ",
+  "showItemFields": "ಈ ಐಟಂನ ಎಲ್ಲಾ ಕ್ಷೇತ್ರಗಳನ್ನು ತೋರಿಸಿ",
+  "hideItemFields": "ಈ ಐಟಂನ ಕ್ಷೇತ್ರಗಳನ್ನು ಮರೆಮಾಡಿ",
   "copyThisItem": "ಈ ಐಟಂ ನಕಲಿಸಿ",
   "remove": "ತೆಗೆದುಹಾಕಿ"
 }

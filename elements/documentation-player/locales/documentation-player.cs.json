@@ -42,5 +42,6 @@
   "loadFailed": "Nepodařilo se načíst",
   "reviewed": "Prohlídka zkontrolována",
   "awaitingReview": "Prohlídka čeká na kontrolu",
-  "stale": "Prohlídka může být zastaralá"
+  "stale": "Prohlídka může být zastaralá",
+  "topics": "Témata"
 }

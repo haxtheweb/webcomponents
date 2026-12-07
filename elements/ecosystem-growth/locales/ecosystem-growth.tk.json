@@ -22,6 +22,7 @@
   "didWhat": "Commit-ler: {commits}. Açylan meseleler: {opened}. Ýapylan meseleler: {closed}.",
   "peopleCount": "{n} adam · {date} aýynda {active} işjeň",
   "profile": "GitHub-da {name}",
+  "story": "{name}: hekaýasy we baglanyşyklary",
   "agentsText": "AI agentleriniň {date} senesinden bäri, olary işledýän adamlar bilen HAX repozitoriýalarynda işläp ýazan commit-leri. Olar bu ýerde adam hökmünde däl-de, bilelikde hasaplanýar.",
   "noPeople": "Bu çeşmede goşant goşanlar barada maglumat ýok.",
   "play": "Oýnat",

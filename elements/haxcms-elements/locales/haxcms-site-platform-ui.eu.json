@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "Orriak ezabatzea ahalbidetzen du orri-ekintzetatik, eskemaren ekintzetatik eta lotutako administrazio-fluxuetatik.",
   "outlineDesignerFeatureLabel": "Eskema-diseinatzailea",
   "outlineDesignerFeatureDescription": "Gunearen egitura-tresnak gaitzen ditu, eskemaren ekintzak eta Egitura administrazio-eragiketak barne.",
-  "styleGuideFeatureLabel": "Estilo-gida",
-  "styleGuideFeatureDescription": "Estilo-gidarako sarbidea erakusten du administrazio-tresnetan eta komando-bilaketaren lasterbideetan.",
   "insightsFeatureLabel": "Txostenak",
   "insightsFeatureDescription": "Txostenak gaitzen ditu administrazioan eta komando-bilaketan, analitika eta ikuspegien ikuspegiak erabilgarri egon daitezen.",
   "siteManifestFeatureLabel": "Gunearen ezarpenak",
   "siteManifestFeatureDescription": "Gunearen ezarpenen xehetasun, bloke eta editore konfigurazioko atalak kontrolatzen ditu.",
   "themeManifestFeatureLabel": "Gaiaren ezarpenak",
   "themeManifestFeatureDescription": "Itxura/gaiaren ezarpenen atala gaitzen du gunearen administrazioan.",
+  "paletteFeatureLabel": "Aldatu paleta",
+  "paletteFeatureDescription": "Guneen jabeei kolore-paleta aldatzen uzten die. Desaktibatu kitak ezartzen duen paleta mantentzeko.",
   "authorManifestFeatureLabel": "Egilearen ezarpenak",
   "authorManifestFeatureDescription": "Egile-profila eta egilearen metadatuen ezarpenak gaitzen ditu gunearen administrazioan.",
   "seoManifestFeatureLabel": "SEO ezarpenak",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "Lineako multimedia bilaketa",
   "onlineMediaFeatureDescription": "Lineako multimedia integrazioak eta urruneko multimedia bilaketa-iturriak gaitzen ditu.",
   "communityFeatureLabel": "Komunitatearekiko harremana",
-  "communityFeatureDescription": "Komunitateari lotutako komando-bilaketaren testuingurua eta hedapenera bideratutako ekintzak gaitzen ditu."
+  "communityFeatureDescription": "Komunitateari lotutako komando-bilaketaren testuingurua eta hedapenera bideratutako ekintzak gaitzen ditu.",
+  "changed": "aldatuta",
+  "featureOff": "{label} desaktibatuta",
+  "featureOn": "{label} aktibatuta",
+  "featuresOnCount": "{total}(e)tik {on} aktibatuta"
 }

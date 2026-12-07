@@ -7,5 +7,8 @@
   "toggleDarkMode": "Skift myrkan hátt",
   "pageNavigation": "Síðuleiðsla",
   "menu": "Valmynd",
-  "close": "Lat aftur"
+  "close": "Lat aftur",
+  "footerNavigation": "Leiðsla í fótinum",
+  "primaryNavigation": "Høvuðsleiðsla",
+  "returnToTop": "Aftur ovast"
 }

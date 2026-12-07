@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Saýt skeletini ýükläp alyp bolmady.",
   "saveTemplateNotConfigured": "Şablony ýatda saklamak üçin ahyrky nokat sazlanmadyk.",
   "savedToTemplates": "{siteName} şablonlara ýatda saklandy!",
-  "unableToSaveTemplate": "Saýty şablon hökmünde ýatda saklap bolmady."
+  "unableToSaveTemplate": "Saýty şablon hökmünde ýatda saklap bolmady.",
+  "siteStatus": "Saýtyň ýagdaýy",
+  "pageCheckFix": "Düzetmeli {count}",
+  "pageCheckReview": "Gözden geçirmeli {count}",
+  "pageCheckClear": "Sahypa barlagy arassa",
+  "unpublishedChanges": "{count} neşir edilmedik",
+  "published": "Neşir edildi",
+  "pageCheckNotRun": "Sahypa barlagy işledilmedi",
+  "runPageCheck": "Sahypa barlagyny işlet",
+  "archived": "Arhiwlendi",
+  "restore": "Dikelt",
+  "siteRestored": "{siteName} dikeldildi",
+  "siteRestoreFailed": "{siteName} dikeldip bolmady",
+  "siteDownloadFailed": "{siteName} göçürip alyp bolmady"
 }

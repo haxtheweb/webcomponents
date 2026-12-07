@@ -1,5 +1,9 @@
 import { fixture, expect, html, oneEvent, waitUntil } from "@open-wc/testing";
 import {
+  readPreference,
+  clearPreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
+import {
   SITE_ADMIN_SECTIONS,
   SITE_ADMIN_ROUTE_CAPABILITIES,
   siteAdminRouteCapability,
@@ -668,11 +672,7 @@ describe("haxcms-site-admin hosting", () => {
 
 describe("haxcms-site-admin nested rail", () => {
   afterEach(() => {
-    try {
-      globalThis.localStorage.removeItem("haxcms-site-admin-rail-open");
-    } catch {
-      // storage blocked in this browser
-    }
+    clearPreference("haxcms-site-admin.railGroupsOpen");
   });
 
   it("lists a section's parts and resolves Reports screens", () => {
@@ -719,11 +719,9 @@ describe("haxcms-site-admin nested rail", () => {
       root.querySelectorAll("#sub-reports .rail-item.sub").length,
     ).to.equal(10);
     // remembered for the next dialog
-    expect(
-      JSON.parse(
-        globalThis.localStorage.getItem("haxcms-site-admin-rail-open"),
-      ),
-    ).to.include("reports");
+    expect(readPreference("haxcms-site-admin.railGroupsOpen")).to.include(
+      "reports",
+    );
     root.querySelector('.rail-toggle[data-route="reports"]').click();
     await shell.updateComplete;
     expect(root.querySelector("#sub-reports")).to.equal(null);
@@ -864,11 +862,7 @@ describe("haxcms-site-admin section parts", () => {
 
 describe("haxcms-site-admin collapsible rail", () => {
   afterEach(() => {
-    try {
-      globalThis.localStorage.removeItem("haxcms-site-admin-rail-collapsed");
-    } catch {
-      // storage blocked in this browser
-    }
+    clearPreference("admin.railCollapsed");
   });
 
   it("collapses to icons, remembers it and opens out again", async () => {
@@ -891,9 +885,7 @@ describe("haxcms-site-admin collapsible rail", () => {
         .querySelector(".rail-collapse simple-icon-lite")
         .getAttribute("icon"),
     ).to.equal("hax:admin-rail-expand");
-    expect(
-      globalThis.localStorage.getItem("haxcms-site-admin-rail-collapsed"),
-    ).to.equal("1");
+    expect(readPreference("admin.railCollapsed")).to.equal(true);
     // still every section, by icon, with its name kept for screen readers
     expect(root.querySelectorAll(".rail-row .rail-item").length).to.equal(
       shell.visibleSections.length,
@@ -907,9 +899,8 @@ describe("haxcms-site-admin collapsible rail", () => {
     await shell.updateComplete;
     expect(root.querySelector(".section").classList.contains("rail-collapsed"))
       .to.be.false;
-    expect(
-      globalThis.localStorage.getItem("haxcms-site-admin-rail-collapsed"),
-    ).to.equal("0");
+    // open is the default: nothing is kept
+    expect(readPreference("admin.railCollapsed")).to.equal(null);
   });
 
   it("names an icon in a tooltip on hover and focus while collapsed", async () => {
@@ -980,9 +971,7 @@ describe("haxcms-site-admin collapsible rail", () => {
     expect(root.querySelector(".section").classList.contains("rail-overlay")).to
       .be.true;
     // the narrow choice is not remembered as the desktop one
-    expect(
-      globalThis.localStorage.getItem("haxcms-site-admin-rail-collapsed"),
-    ).to.equal(null);
+    expect(readPreference("admin.railCollapsed")).to.equal(null);
     root.querySelector(".rail-scrim").click();
     await shell.updateComplete;
     expect(shell.railCollapsed).to.be.true;

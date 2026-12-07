@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Հնարավոր չէ բեռնել SEO կարգավորումները.",
   "noSeoSettings": "SEO կարգավորումներ հասանելի չեն.",
   "normalizeSlugs": "Նորմալացնել slug-երը",
-  "save": "Պահպանել"
+  "save": "Պահպանել",
+  "changed": "փոփոխված",
+  "hasChanges": "ունի փոփոխություններ",
+  "off": "Անջատված",
+  "on": "Միացված",
+  "seo": "SEO"
 }

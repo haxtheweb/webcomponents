@@ -43,5 +43,7 @@
   "appearanceNote": "Configurez le thème, la palette, l'image de marque et les régions de mise en page de votre site.",
   "noAppearanceSettings": "Aucun paramètre d'apparence n'est disponible.",
   "themePreview": "Aperçu du thème",
-  "save": "Enregistrer"
+  "save": "Enregistrer",
+  "accentNone": "Aucune",
+  "changed": "modifié"
 }

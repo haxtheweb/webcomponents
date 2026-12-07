@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} síður",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% lokið",
-  "outlineComplete": "Lokið"
+  "outlineComplete": "Lokið",
+  "mapNothingTracked": "Ekkert á þessari síðu er rakið, svo hún birtist sem heimsótt, ekki lokið.",
+  "mapOutlineKey": "Hluti af",
+  "mapRelatedKey": "Tengdar síður",
+  "mapRelatedTo": "Tengt: {names}",
+  "mapShowRelated": "Sýna tengdar síður",
+  "tableRelated": "Tengdar síður",
+  "zoom": "Aðdráttur",
+  "zoomFit": "Sýna allt kortið",
+  "zoomIn": "Auka aðdrátt",
+  "zoomOut": "Minnka aðdrátt"
 }

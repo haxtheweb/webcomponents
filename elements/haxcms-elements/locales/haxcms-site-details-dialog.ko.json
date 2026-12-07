@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "사이트를 불러오기 전에 최신(에버그린) 브라우저를 요구합니다.",
   "unableToLoadSiteDetails": "사이트 세부 정보를 불러올 수 없습니다.",
   "noSiteDetails": "사용 가능한 사이트 세부 정보가 없습니다.",
-  "save": "저장"
+  "save": "저장",
+  "changed": "변경됨",
+  "off": "끄기",
+  "on": "켜기",
+  "titleRequired": "사이트 제목을 입력하세요."
 }

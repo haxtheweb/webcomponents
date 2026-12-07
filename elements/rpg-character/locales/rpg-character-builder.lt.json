@@ -148,15 +148,5 @@
   "hair6": "Žalsvai mėlyni",
   "hair7": "Indigo",
   "hair8": "Rudi",
-  "hair9": "Šviesūs",
-  "look": "Išvaizda",
-  "style": "Stilius",
-  "gear": "Įranga",
-  "extras": "Papildomai",
-  "body": "Kūnas",
-  "faceItem": "Akiniai",
-  "accessory": "Kaklo aksesuaras",
-  "previous": "Ankstesnis: {name}",
-  "next": "Kitas: {name}",
-  "variant": "{current} iš {total}"
+  "hair9": "Šviesūs"
 }

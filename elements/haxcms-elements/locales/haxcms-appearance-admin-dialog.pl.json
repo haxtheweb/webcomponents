@@ -43,5 +43,7 @@
   "appearanceNote": "Skonfiguruj motyw, paletę, identyfikację wizualną i regiony układu witryny.",
   "noAppearanceSettings": "Brak dostępnych ustawień wyglądu.",
   "themePreview": "Podgląd motywu",
-  "save": "Zapisz"
+  "save": "Zapisz",
+  "accentNone": "Brak",
+  "changed": "zmieniono"
 }

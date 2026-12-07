@@ -7,5 +7,8 @@
   "toggleDarkMode": "Donkere modus aan/uit",
   "pageNavigation": "Paginanavigatie",
   "menu": "Menu",
-  "close": "Sluiten"
+  "close": "Sluiten",
+  "footerNavigation": "Voettekstnavigatie",
+  "primaryNavigation": "Hoofdnavigatie",
+  "returnToTop": "Terug naar boven"
 }

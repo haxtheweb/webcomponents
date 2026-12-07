@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Krevur tína ans",
+  "needsAttentionLabel": "Krevur tína ans: {summary}",
+  "pageCheck": "Síðukanning",
+  "notPublished": "Ikki útgivið enn",
+  "sitesToFix": "{count} heimasíður at rætta",
+  "siteToFix": "1 heimasíða at rætta",
+  "sitesToReview": "{count} at eftirkanna",
+  "sitesUnpublished": "{count} við óútgivnum broytingum",
+  "allClear": "Allar tínar heimasíður eru í lagi",
+  "nothingYet": "Einki krevur tína ans",
+  "pageCheckFix": "Síðukanning: {count} at rætta",
+  "pageCheckReview": "Síðukanning: {count} at eftirkanna",
+  "unpublishedChange": "1 óútgivin broyting",
+  "unpublishedChanges": "{count} óútgivnar broytingar"
+}

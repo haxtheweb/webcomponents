@@ -9,6 +9,7 @@ import {
   remixTerms,
   removeStaticToolForms,
   scoreSearchEntries,
+  withdrawStaticTools,
   siteAddress,
 } from "../lib/core/utils/HAXCMSWebMCP.js";
 
@@ -243,6 +244,52 @@ describe("HAXCMSWebMCP", () => {
       expect(holder.querySelector("#keep")).to.not.equal(null);
     } finally {
       holder.remove();
+    }
+  });
+
+  it("tells the site's own WebMCP script to withdraw before registering", () => {
+    let told = 0;
+    const listener = () => {
+      told++;
+    };
+    const html = globalThis.document.documentElement;
+    const original = globalThis.document.modelContext;
+    globalThis.document.addEventListener("haxcms-webmcp-takeover", listener);
+    html.removeAttribute("data-haxcms-webmcp");
+    try {
+      withdrawStaticTools();
+      expect(told).to.equal(1);
+      expect(html.hasAttribute("data-haxcms-webmcp")).to.equal(true);
+      // and registration does it first
+      html.removeAttribute("data-haxcms-webmcp");
+      const order = [];
+      globalThis.document.addEventListener(
+        "haxcms-webmcp-takeover",
+        () => order.push("withdraw"),
+        { once: true },
+      );
+      globalThis.document.modelContext = {
+        registerTool() {
+          order.push("register");
+        },
+      };
+      const store = observable({
+        manifest: makeManifest(),
+        isLoggedIn: false,
+        editMode: false,
+      });
+      const dispose = initHAXcmsWebMCP(store);
+      dispose();
+      expect(order[0]).to.equal("withdraw");
+      expect(order.filter((step) => step === "register").length).to.equal(6);
+      expect(html.hasAttribute("data-haxcms-webmcp")).to.equal(true);
+    } finally {
+      globalThis.document.removeEventListener(
+        "haxcms-webmcp-takeover",
+        listener,
+      );
+      globalThis.document.modelContext = original;
+      html.removeAttribute("data-haxcms-webmcp");
     }
   });
 

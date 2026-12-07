@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "Paleta activa y seleccionada actualmente",
   "currentlyActivePalette": "Paleta activa actualmente",
   "selectedPaletteToApply": "Paleta seleccionada para aplicar",
-  "paletteNumber": "Paleta {number}"
+  "paletteNumber": "Paleta {number}",
+  "activePaletteLabel": "Paleta activa",
+  "colorNumber": "Color {number}"
 }

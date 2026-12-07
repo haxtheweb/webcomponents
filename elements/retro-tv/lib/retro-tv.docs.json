@@ -2,7 +2,7 @@
   "tag": "retro-tv",
   "folder": "retro-tv",
   "package": "@haxtheweb/retro-tv",
-  "version": "26.11.0",
+  "version": "26.12.0",
   "license": "Apache-2.0",
   "title": "retro-tv",
   "description": "An old CRT with channels: the cabinet, knobs, static and on-screen display, with programs (HAX TV, credits, loading screens, a title sequence) that play on it",
@@ -83,7 +83,7 @@
       "property": "rememberPower",
       "type": "string",
       "default": "\"\"",
-      "description": "localStorage key that remembers power for this viewer",
+      "description": "name this TV's power is remembered under for this viewer (an entry of the retroTvPower setting)",
       "hax": null
     },
     {

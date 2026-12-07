@@ -131,46 +131,14 @@ describe("publishDDDPatternsToHax", () => {
 });
 
 describe("activateDDDPatternStax", () => {
-  it("does not throw when called without a HaxStore", () => {
-    const origHaxStore = globalThis.HaxStore;
-    globalThis.HaxStore = undefined;
-    try {
-      activateDDDPatternStax();
-    } finally {
-      globalThis.HaxStore = origHaxStore;
-    }
+  it("starts the shared design system template path", () => {
+    activateDDDPatternStax();
+    expect(globalThis.__designSystemTemplatesActive).to.equal(true);
   });
 
   it("is idempotent when called multiple times", () => {
-    const origHaxStore = globalThis.HaxStore;
-    globalThis.HaxStore = undefined;
-    try {
-      activateDDDPatternStax();
-      activateDDDPatternStax();
-    } finally {
-      globalThis.HaxStore = origHaxStore;
-    }
-  });
-
-  it("calls isDDDActive when HaxStore is available", () => {
-    const origHaxStore = globalThis.HaxStore;
-    const KEY = "__dddPatternStaxPublished";
-    globalThis.HaxStore = {
-      requestAvailability: () => ({
-        platformAllows: () => true,
-        htmlToHaxElements: () =>
-          Promise.resolve([{ tag: "div", properties: {}, content: "" }]),
-        appendChild: () => {},
-        [KEY]: false,
-      }),
-    };
-    try {
-      activateDDDPatternStax();
-      // tryPublish will be called, which calls getHaxStore and isDDDActive
-      // since DDD is the active system (from the d-d-d.js import), it should proceed
-      expect(true).to.be.true;
-    } finally {
-      globalThis.HaxStore = origHaxStore;
-    }
+    activateDDDPatternStax();
+    activateDDDPatternStax();
+    expect(globalThis.__designSystemTemplatesActive).to.equal(true);
   });
 });

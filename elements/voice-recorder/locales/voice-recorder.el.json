@@ -1,0 +1,12 @@
+{
+  "starting": "Εκκίνηση του μικροφώνου",
+  "record": "Ηχογράφηση",
+  "stop": "Διακοπή",
+  "recordAgain": "Νέα ηχογράφηση",
+  "preview": "Προεπισκόπηση",
+  "pausePreview": "Παύση",
+  "save": "Αποθήκευση",
+  "recordingTime": "Χρόνος ηχογράφησης",
+  "recordingStarted": "Η ηχογράφηση ξεκίνησε",
+  "recordingStopped": "Η ηχογράφηση σταμάτησε"
+}

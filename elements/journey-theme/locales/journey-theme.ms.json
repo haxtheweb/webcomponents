@@ -7,5 +7,7 @@
   "siteSections": "Bahagian laman",
   "pageOfTotal": "Halaman {current} daripada {total}",
   "siteGenerated": "Laman dijana: {date}",
-  "licenseGraphic": "Grafik {license}"
+  "licenseGraphic": "Grafik {license}",
+  "addBanner": "Tambah sepanduk",
+  "addBannerHint": "Klik dua kali, atau lepaskan imej di sini"
 }

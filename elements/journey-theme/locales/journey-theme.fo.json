@@ -7,5 +7,7 @@
   "siteSections": "Partar á vevstaðnum",
   "pageOfTotal": "Síða {current} av {total}",
   "siteGenerated": "Vevstaður framleiddur: {date}",
-  "licenseGraphic": "{license} grafikkur"
+  "licenseGraphic": "{license} grafikkur",
+  "addBanner": "Legg ein borða afturat",
+  "addBannerHint": "Tvíklikk, ella slepp eina mynd her"
 }

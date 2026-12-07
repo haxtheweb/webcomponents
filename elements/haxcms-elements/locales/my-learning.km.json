@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} ទំព័រ",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% បានបញ្ចប់",
-  "outlineComplete": "បានបញ្ចប់"
+  "outlineComplete": "បានបញ្ចប់",
+  "mapNothingTracked": "គ្មានអ្វីនៅលើទំព័រនេះត្រូវបានតាមដានទេ ដូច្នេះវាបង្ហាញថាបានចូលមើល មិនមែនរួចរាល់ទេ។",
+  "mapOutlineKey": "ជាផ្នែកនៃ",
+  "mapRelatedKey": "ទំព័រពាក់ព័ន្ធ",
+  "mapRelatedTo": "ពាក់ព័ន្ធនឹង៖ {names}",
+  "mapShowRelated": "បង្ហាញទំព័រពាក់ព័ន្ធ",
+  "tableRelated": "ទំព័រពាក់ព័ន្ធ",
+  "zoom": "ពង្រីក/បង្រួម",
+  "zoomFit": "សមនឹងផែនទីទាំងមូល",
+  "zoomIn": "ពង្រីក",
+  "zoomOut": "បង្រួម"
 }

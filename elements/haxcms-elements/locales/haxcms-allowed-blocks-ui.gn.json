@@ -14,5 +14,13 @@
   "selectAllButton": "Eiporavopa",
   "deselectAllButton": "Ani eiporavo mba'eve",
   "selectedOfAvailable": "{selected} poravopyre / {total} oĩva",
-  "savingBlocksFailed": "Pehẽ ñongatu ndoikói: {error}"
+  "savingBlocksFailed": "Pehẽ ñongatu ndoikói: {error}",
+  "blockOff": "{title} oñembogue",
+  "blockOn": "{title} oñemyandy",
+  "blocksChanged": "{count} pehẽ",
+  "changed": "oñemoambue",
+  "closePreview": "Mboty jehecha raẽ",
+  "groupActions": "{category} pehẽ",
+  "groupCount": "{selected} {total} apytégui oñemyandy",
+  "previewOf": "Jehecha raẽ {title}"
 }

@@ -1,4 +1,8 @@
 {
   "searchSiteContent": "Etsi sivuston sisältöä",
-  "typeToSearch": "Kirjoita hakeaksesi"
+  "typeToSearch": "Kirjoita hakeaksesi",
+  "skipToContent": "Siirry sisältöön",
+  "siteMenu": "Sivuston valikko",
+  "pageNavigation": "Sivunavigointi",
+  "backToTop": "Takaisin ylös"
 }

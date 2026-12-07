@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "بارگیری اسکلت سایت ممکن نشد.",
   "saveTemplateNotConfigured": "نقطه پایانی ذخیره قالب پیکربندی نشده است.",
   "savedToTemplates": "{siteName} در قالب‌ها ذخیره شد!",
-  "unableToSaveTemplate": "ذخیره سایت به‌عنوان قالب ممکن نشد."
+  "unableToSaveTemplate": "ذخیره سایت به‌عنوان قالب ممکن نشد.",
+  "siteStatus": "وضعیت سایت",
+  "pageCheckFix": "{count} مورد برای اصلاح",
+  "pageCheckReview": "{count} مورد برای بازبینی",
+  "pageCheckClear": "بررسی صفحه بدون مشکل",
+  "unpublishedChanges": "{count} منتشرنشده",
+  "published": "منتشرشده",
+  "pageCheckNotRun": "بررسی صفحه اجرا نشده",
+  "runPageCheck": "اجرای بررسی صفحه",
+  "archived": "بایگانی‌شده",
+  "restore": "بازیابی",
+  "siteRestored": "{siteName} بازیابی شد",
+  "siteRestoreFailed": "بازیابی {siteName} ممکن نشد",
+  "siteDownloadFailed": "بارگیری {siteName} ممکن نشد"
 }

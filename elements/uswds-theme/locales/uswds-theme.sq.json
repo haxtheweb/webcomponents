@@ -7,5 +7,8 @@
   "toggleDarkMode": "Ndrysho modalitetin e errët",
   "pageNavigation": "Navigimi i faqes",
   "menu": "Menyja",
-  "close": "Mbyll"
+  "close": "Mbyll",
+  "footerNavigation": "Navigimi në fund të faqes",
+  "primaryNavigation": "Navigimi kryesor",
+  "returnToTop": "Kthehu në krye"
 }

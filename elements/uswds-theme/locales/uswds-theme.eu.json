@@ -7,5 +7,8 @@
   "toggleDarkMode": "Aldatu modu iluna",
   "pageNavigation": "Orriaren nabigazioa",
   "menu": "Menua",
-  "close": "Itxi"
+  "close": "Itxi",
+  "footerNavigation": "Orri-oineko nabigazioa",
+  "primaryNavigation": "Nabigazio nagusia",
+  "returnToTop": "Itzuli gora"
 }

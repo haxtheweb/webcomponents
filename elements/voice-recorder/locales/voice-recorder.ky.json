@@ -1,0 +1,12 @@
+{
+  "starting": "Микрофон иштетилүүдө",
+  "record": "Жазуу",
+  "stop": "Токтотуу",
+  "recordAgain": "Кайра жазуу",
+  "preview": "Алдын ала угуу",
+  "pausePreview": "Тыныгуу",
+  "save": "Сактоо",
+  "recordingTime": "Жазуу убактысы",
+  "recordingStarted": "Жазуу башталды",
+  "recordingStopped": "Жазуу токтотулду"
+}

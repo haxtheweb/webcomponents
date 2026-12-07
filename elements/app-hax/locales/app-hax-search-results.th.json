@@ -7,5 +7,6 @@
   "nextSites": "ไซต์ถัดไป",
   "viewNextSites": "ดูไซต์ถัดไปในภาพหมุน",
   "noResults": "ไม่มีผลลัพธ์",
-  "noResultsCreateNewSite": "ไม่มีผลลัพธ์ สร้างไซต์ใหม่เลย!"
+  "noResultsCreateNewSite": "ไม่มีผลลัพธ์ สร้างไซต์ใหม่เลย!",
+  "noArchivedSites": "ไม่มีไซต์ที่เก็บถาวร"
 }

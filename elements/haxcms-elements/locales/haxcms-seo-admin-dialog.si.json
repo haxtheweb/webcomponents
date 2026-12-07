@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "SEO සැකසුම් පූරණය කළ නොහැක.",
   "noSeoSettings": "SEO සැකසුම් නොමැත.",
   "normalizeSlugs": "slug සාමාන්‍යකරණය කරන්න",
-  "save": "සුරකින්න"
+  "save": "සුරකින්න",
+  "changed": "වෙනස් විය",
+  "hasChanges": "වෙනස්කම් ඇත",
+  "off": "අක්‍රිය",
+  "on": "සක්‍රිය",
+  "seo": "SEO"
 }

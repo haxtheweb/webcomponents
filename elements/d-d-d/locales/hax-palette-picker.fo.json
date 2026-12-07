@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "Núverandi virkið og valt litaspjald",
   "currentlyActivePalette": "Núverandi virkið litaspjald",
   "selectedPaletteToApply": "Valt litaspjald at nýta",
-  "paletteNumber": "Litaborð {number}"
+  "paletteNumber": "Litaborð {number}",
+  "activePaletteLabel": "Virkið litaspjald",
+  "colorNumber": "Litur {number}"
 }

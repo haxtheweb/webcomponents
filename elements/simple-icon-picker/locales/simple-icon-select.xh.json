@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Khetha i-ayikhoni",
+  "searchIcons": "Khangela ii-ayikhoni",
+  "noIcon": "Akukho ayikhoni",
+  "noIconsFoundFor": "Akukho ayikhoni zifunyenweyo ze-\"{search}\"",
+  "noIconsAvailable": "Akukho ayikhoni zifumanekayo",
+  "showingIcons": "Ii-ayikhoni ezingu-{shown} kwezingu-{total}"
+}

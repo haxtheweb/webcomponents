@@ -32,5 +32,8 @@
   "answered": "Răspuns dat",
   "done": "Gata",
   "percentComplete": "{percent}% finalizat",
-  "complete": "Finalizat"
+  "complete": "Finalizat",
+  "editorTools": "Instrumente de editor",
+  "showTracked": "Arată ce se urmărește",
+  "showTrackedDetail": "Semnalează fiecare bloc de pe pagină: ce contează pentru progres, ce trimite date și ce nu a declarat nimeni. Doar persoanele care pot edita acest site văd asta."
 }

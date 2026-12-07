@@ -3,6 +3,10 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { html, css, nothing } from "lit";
+import {
+  readPreference,
+  writePreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import {
@@ -43,24 +47,40 @@ import {
 } from "./lib/future-traveler-ar-pixel.js";
 import { sceneFor } from "./lib/future-traveler-ar-scenes.js";
 
-/** where HAX keeps the Future Traveler era you are on, and how it says it changed */
-const ERA_KEY = "hax-future-traveler-era";
+/** the setting that keeps the Future Traveler era you are on, and how it says it changed */
+const ERA_KEY = "hax.travelerEra";
 const ERA_EVENT = "hax-future-traveler-era-changed";
-/** the face model; a site can point model-src at its own copy */
-const MODEL =
+/**
+ * The models ship in this package (lib/models/, Apache-2.0, MediaPipe's
+ * float16 builds), so wherever the element is served they are beside it.
+ * Google's copies are only tried when ours cannot be read. A site can point
+ * model-src / scene-model-src at its own copies instead.
+ */
+const MODEL = new URL("./lib/models/face_landmarker.task", import.meta.url)
+  .href;
+const MODEL_FALLBACK =
   "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task";
 /**
  * Where MediaPipe comes from when this package's own copy is not served
- * beside it (a CDN build that does not carry @mediapipe/tasks-vision yet).
- * Pinned to the version in package.json. Temporary: once the HAX CDN serves
- * it, the local copy is found first and this is never fetched.
+ * beside it. Pinned to the version in package.json.
+ *
+ * Privacy: @mediapipe/tasks-vision stays on 0.10.35. From 1.0.0 every task
+ * posts usage metrics to Google (odml.pa.googleapis.com) with no way to turn
+ * it off, and Google's MediaPipe privacy notice leaves user consent to the
+ * site. 0.10.35 makes no network calls of its own; do not move past it
+ * until a release can be run without that logging.
  */
 const TASKS_VISION_FALLBACK =
-  "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.3";
-/** the person cut-out model, for scenes; a site can point scene-model-src at its own copy */
-const SCENE_MODEL =
+  "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.35";
+/** the person cut-out model, for scenes */
+const SCENE_MODEL = new URL(
+  "./lib/models/selfie_segmenter.tflite",
+  import.meta.url,
+).href;
+const SCENE_MODEL_FALLBACK =
   "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite";
-const DETECTS = ["auto", "gear", "goggles", "glasses"];
+const DETECTS = ["auto", "gear", "goggles", "glasses", "face"];
+const CAMERA_SIZES = ["small", "medium", "large"];
 const LOOKS = ["traveler", "pixel"];
 const SCENES_ON = ["off", "era"];
 // pixels the detectors read: small, so each frame is cheap
@@ -70,13 +90,7 @@ const WORK_H = 120;
 const CAL_SETTLE = 900;
 const CAL_WATCH = 1600;
 
-const readEra = () => {
-  try {
-    return globalThis.localStorage.getItem(ERA_KEY) || "now";
-  } catch {
-    return "now";
-  }
-};
+const readEra = () => readPreference(ERA_KEY, "now") || "now";
 
 /**
  * `future-traveler-ar`
@@ -86,7 +100,11 @@ const readEra = () => {
  * once they have been shown to the camera. Take them off and it turns off.
  * While it is on you are the Future Traveler: he is drawn over your head,
  * hat and eyes in the era you are on, and changes as the era does. A small
- * picture in picture keeps the camera in the corner while it runs.
+ * picture in picture keeps the camera in the corner while it runs; its
+ * Camera size button makes it small (just the camera and two buttons,
+ * the default on phones), medium or large. With detect="face" no gear is
+ * needed: a face in front of the camera puts the goggles on, and leaving
+ * the frame takes them off.
  *
  * Two looks are opt in. look="pixel" turns your face into pixel art in the
  * rpg-character style, traced from your own face (its shape, nose, mouth and
@@ -99,6 +117,10 @@ const readEra = () => {
  * Everything happens in this browser: frames are read and dropped, never
  * stored or sent. Nothing loads (the face model included) until it is
  * started, and stopping it lets go of the camera.
+ *
+ * With view-only it only draws you as the Future Traveler: goggles mode
+ * is left as it is and its buttons say Camera (the goggles' own AR button
+ * uses this, since their goggles are already on).
  *
  * It fires `future-traveler-ar-changed` ({ traveler, goggles }) when the
  * state changes. Cancel that event to show goggles mode yourself (the HAX
@@ -119,7 +141,7 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
       ...super.properties,
       /** the camera is on and watching */
       active: { type: Boolean, reflect: true },
-      /** what to watch for: auto, gear (hat and goggles), goggles, glasses */
+      /** what to watch for: auto, gear (hat and goggles), goggles, glasses, face (anyone in view) */
       detect: { type: String, reflect: true },
       /** the Future Traveler era to draw; follows the one HAX is on */
       era: { type: String, reflect: true },
@@ -133,6 +155,8 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
         reflect: true,
         attribute: "show-tracking",
       },
+      /** how big the camera floats: small, medium or large; small by default on phones */
+      cameraSize: { type: String, reflect: true, attribute: "camera-size" },
       /** sit in the page instead of floating in the corner */
       inline: { type: Boolean, reflect: true },
       /** the face landmarker model file */
@@ -149,6 +173,8 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
       _tone: { state: true },
       /** goggles mode as rims around the page only, never HAX's real goggles */
       rimsOnly: { type: Boolean, reflect: true, attribute: "rims-only" },
+      /** only draw you as the Future Traveler; goggles mode is left alone */
+      viewOnly: { type: Boolean, reflect: true, attribute: "view-only" },
       phase: { type: String, reflect: true },
       _status: { state: true },
       _faceSeen: { state: true },
@@ -167,9 +193,15 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
     this.goggles = false;
     this.showTracking = false;
     this.inline = false;
+    this.cameraSize =
+      globalThis.matchMedia &&
+      globalThis.matchMedia("(max-width: 600px)").matches
+        ? "small"
+        : "medium";
     this.modelSrc = MODEL;
     this.wasmPath = "";
     this.rimsOnly = false;
+    this.viewOnly = false;
     this.look = "traveler";
     this.scene = "off";
     this.sceneModelSrc = SCENE_MODEL;
@@ -186,6 +218,8 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
       hat: createLatch({ on: 0.45, off: 0.22 }),
       goggles: createLatch({ on: 0.8, off: 0.55 }),
       glasses: createLatch({ on: 0.7, off: 0.3 }),
+      // a face lost for a moment (a turn of the head) keeps them on
+      face: createLatch({ on: 0.5, off: 0.5, holdMs: 700 }),
     };
     this._learned = null;
     this._cal = null;
@@ -204,6 +238,12 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
       detectGear: "Hat and goggles",
       detectGoggles: "Goggles only",
       detectGlasses: "Any glasses",
+      detectFace: "My face",
+      cameraSize: "Camera size",
+      cameraSmall: "Small",
+      cameraMedium: "Medium",
+      cameraLarge: "Large",
+      cameraSizeIs: "Camera size: {size}. Change it",
       era: "Era",
       calibrate: "Teach it my glasses",
       look: "Look",
@@ -222,6 +262,7 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
         "The face tracking could not load. Check the connection and try again.",
       watching: "Watching. Put on the hat, or pull the goggles down.",
       watchingGlasses: "Watching. Put your glasses on.",
+      watchingFace: "Watching. Look at the camera and the goggles go on.",
       noFace: "Looking for your face...",
       travelerOn:
         "Hat on: you are the Future Traveler, and you see what he sees.",
@@ -232,6 +273,15 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
       calDone: "Got it. Glasses on turns goggles mode on.",
       calNeeded: "Show it your glasses first: press Teach it my glasses.",
       stopped: "Goggles off. The camera is off.",
+      // view-only: the goggles are already on, the camera only draws you
+      viewStart: "Camera on",
+      viewAbout:
+        "Uses your camera to show you as the Future Traveler. Frames stay in this browser.",
+      viewStop: "Camera off",
+      viewLoading: "Waking up the camera...",
+      viewWatching: "Look at the camera: you are the Future Traveler.",
+      viewOn: "You are the Future Traveler.",
+      viewStopped: "The camera is off.",
     };
     this.registerLocalization({
       context: this,
@@ -306,17 +356,17 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
     const loaded = await this._loadVision();
     const vision = loaded.vision;
     const files = await vision.FilesetResolver.forVisionTasks(loaded.wasm);
-    const make = (delegate) =>
-      vision.FaceLandmarker.createFromOptions(files, {
-        baseOptions: { modelAssetPath: this.modelSrc, delegate: delegate },
-        runningMode: "VIDEO",
-        numFaces: 1,
-      });
-    try {
-      this._landmarker = await make("GPU");
-    } catch {
-      this._landmarker = await make("CPU");
-    }
+    this._landmarker = await this._create(
+      (model, delegate) =>
+        vision.FaceLandmarker.createFromOptions(files, {
+          baseOptions: { modelAssetPath: model, delegate: delegate },
+          runningMode: "VIDEO",
+          numFaces: 1,
+        }),
+      this.modelSrc,
+      MODEL,
+      MODEL_FALLBACK,
+    );
     return this._landmarker;
   }
 
@@ -328,19 +378,39 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
     const loaded = await this._loadVision();
     const vision = loaded.vision;
     const files = await vision.FilesetResolver.forVisionTasks(loaded.wasm);
-    const make = (delegate) =>
-      vision.ImageSegmenter.createFromOptions(files, {
-        baseOptions: { modelAssetPath: this.sceneModelSrc, delegate: delegate },
-        runningMode: "VIDEO",
-        outputCategoryMask: false,
-        outputConfidenceMasks: true,
-      });
-    try {
-      this._segmenter = await make("GPU");
-    } catch {
-      this._segmenter = await make("CPU");
-    }
+    this._segmenter = await this._create(
+      (model, delegate) =>
+        vision.ImageSegmenter.createFromOptions(files, {
+          baseOptions: { modelAssetPath: model, delegate: delegate },
+          runningMode: "VIDEO",
+          outputCategoryMask: false,
+          outputConfidenceMasks: true,
+        }),
+      this.sceneModelSrc,
+      SCENE_MODEL,
+      SCENE_MODEL_FALLBACK,
+    );
     return this._segmenter;
+  }
+
+  /**
+   * Make a MediaPipe task: on the GPU where it can, else the CPU. A model
+   * set on the element is the only one tried. Otherwise this package's copy
+   * comes first and Google's only when ours cannot be read.
+   */
+  async _create(make, chosen, ours, fallback) {
+    const models = chosen && chosen !== ours ? [chosen] : [ours, fallback];
+    let last;
+    for (const model of models) {
+      for (const delegate of ["GPU", "CPU"]) {
+        try {
+          return await make(model, delegate);
+        } catch (e) {
+          last = e;
+        }
+      }
+    }
+    throw last;
   }
 
   /** start the camera and watch for the gear */
@@ -350,7 +420,7 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
     }
     this.active = true;
     this.phase = "loading";
-    this._status = this.t.loading;
+    this._status = this.viewOnly ? this.t.viewLoading : this.t.loading;
     // the face tracking loads while the camera is asked for
     const tracking = this._loadLandmarker().then(
       () => true,
@@ -389,8 +459,7 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
     this._workCtx = this._work.getContext("2d", { willReadFrequently: true });
     Object.values(this._latches).forEach((l) => l.reset());
     this.phase = "watching";
-    this._status =
-      this.detect === "glasses" ? this.t.watchingGlasses : this.t.watching;
+    this._status = this._watchingText();
     this._lastTime = -1;
     this._toneTick = 0;
     this._frame = globalThis.requestAnimationFrame(this._loop);
@@ -429,7 +498,7 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
     this._faceSeen = false;
     this._apply({ traveler: false, goggles: false, art: false });
     if (was && why === "user") {
-      this._status = this.t.stopped;
+      this._status = this.viewOnly ? this.t.viewStopped : this.t.stopped;
     }
     this.dispatchEvent(
       new CustomEvent("future-traveler-ar-stopped", {
@@ -496,6 +565,13 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
         ? result.faceLandmarks[0]
         : null;
     this._faceSeen = !!lms;
+    if (this.detect === "face" && !this._cal) {
+      this._apply(
+        travelerState("face", {
+          face: this._latches.face.feed(lms ? 1 : 0, now),
+        }),
+      );
+    }
     if (!lms) {
       // a lost face keeps what was last seen: thick goggles can hide it
       this._draw(null, null);
@@ -510,6 +586,11 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
       this._calibrating(img, lms, now);
     }
     const wants = this.detect;
+    if (wants === "face") {
+      this._draw(lms, video);
+      this._drawScene(video, now);
+      return;
+    }
     const scores = {
       hat: wants === "auto" || wants === "gear" ? hatScore(img, lms) : null,
       goggles: wants !== "glasses" ? gogglesScore(img, lms) : null,
@@ -659,6 +740,13 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
     this.traveler = next.traveler;
     this.goggles = next.goggles;
     if (before.traveler === next.traveler && before.goggles === next.goggles) {
+      return;
+    }
+    if (this.viewOnly) {
+      // drawing only: goggles mode is someone else's to change
+      if (this.active && !this._cal) {
+        this._status = next.goggles ? this.t.viewOn : this._watchingText();
+      }
       return;
     }
     if (this.active && !this._cal) {
@@ -825,10 +913,35 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
       this._status =
         value === "glasses" && !this._learned
           ? this.t.calNeeded
-          : value === "glasses"
-            ? this.t.watchingGlasses
-            : this.t.watching;
+          : this._watchingText();
     }
+  }
+
+  _watchingText() {
+    if (this.viewOnly && this.detect === "face") {
+      return this.t.viewWatching;
+    }
+    return this.detect === "glasses"
+      ? this.t.watchingGlasses
+      : this.detect === "face"
+        ? this.t.watchingFace
+        : this.t.watching;
+  }
+
+  /** small, medium, large, and round again */
+  nextCameraSize() {
+    const i = CAMERA_SIZES.indexOf(this.cameraSize);
+    this.cameraSize = CAMERA_SIZES[(i + 1) % CAMERA_SIZES.length];
+  }
+
+  _cameraSizeName() {
+    return (
+      {
+        small: this.t.cameraSmall,
+        medium: this.t.cameraMedium,
+        large: this.t.cameraLarge,
+      }[this.cameraSize] || this.t.cameraMedium
+    );
   }
 
   _lookChanged(e) {
@@ -869,15 +982,8 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
       return;
     }
     this.era = value;
-    try {
-      if (value === "now") {
-        globalThis.localStorage.removeItem(ERA_KEY);
-      } else {
-        globalThis.localStorage.setItem(ERA_KEY, value);
-      }
-    } catch {
-      // storage off: the era holds for this visit
-    }
+    // storage off: the era holds for this visit
+    writePreference(ERA_KEY, value === "now" ? undefined : value);
     globalThis.dispatchEvent(
       new CustomEvent(ERA_EVENT, { detail: { era: value, source: this } }),
     );
@@ -930,6 +1036,7 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
                       { value: "gear", text: this.t.detectGear },
                       { value: "goggles", text: this.t.detectGoggles },
                       { value: "glasses", text: this.t.detectGlasses },
+                      { value: "face", text: this.t.detectFace },
                     ]}"
                     @value-changed="${this._detectChanged}"
                   ></simple-fields-field>
@@ -972,7 +1079,7 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
                     this.detect === "auto" || this.detect === "glasses"
                       ? html`<button
                           type="button"
-                          class="hax-ui-btn"
+                          class="hax-ui-btn calibrate"
                           @click="${this.calibrate}"
                           ?disabled="${!!this._cal}"
                         >
@@ -983,9 +1090,32 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
                         </button>`
                       : nothing
                   }
+                  ${
+                    this.inline
+                      ? nothing
+                      : html`<button
+                          type="button"
+                          class="hax-ui-btn ghost size"
+                          aria-label="${this.t.cameraSizeIs.replace(
+                            "{size}",
+                            this._cameraSizeName(),
+                          )}"
+                          title="${this.t.cameraSize}"
+                          @click="${this.nextCameraSize}"
+                        >
+                          <simple-icon-lite
+                            icon="${
+                              this.cameraSize === "large"
+                                ? "image:photo-size-select-large"
+                                : "image:photo-size-select-small"
+                            }"
+                          ></simple-icon-lite>
+                          <span>${this._cameraSizeName()}</span>
+                        </button>`
+                  }
                   <button
                     type="button"
-                    class="hax-ui-btn ghost"
+                    class="hax-ui-btn ghost tracking"
                     aria-pressed="${this.showTracking ? "true" : "false"}"
                     @click="${() => (this.showTracking = !this.showTracking)}"
                   >
@@ -997,13 +1127,19 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
                     class="hax-ui-btn primary"
                     @click="${() => this.stop()}"
                   >
-                    <simple-icon-lite icon="hax:goggles"></simple-icon-lite>
-                    <span>${this.t.stop}</span>
+                    <simple-icon-lite
+                      icon="${this.viewOnly ? "image:camera-front" : "hax:goggles"}"
+                    ></simple-icon-lite>
+                    <span
+                      >${this.viewOnly ? this.t.viewStop : this.t.stop}</span
+                    >
                   </button>
                 </div>
               `
             : html`
-                <p class="about">${this.t.startAbout}</p>
+                <p class="about">
+                  ${this.viewOnly ? this.t.viewAbout : this.t.startAbout}
+                </p>
                 <div class="actions">
                   ${
                     this.inline
@@ -1024,8 +1160,12 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
                     class="hax-ui-btn primary"
                     @click="${this.start}"
                   >
-                    <simple-icon-lite icon="hax:goggles"></simple-icon-lite>
-                    <span>${this.t.start}</span>
+                    <simple-icon-lite
+                      icon="${this.viewOnly ? "image:camera-front" : "hax:goggles"}"
+                    ></simple-icon-lite>
+                    <span
+                      >${this.viewOnly ? this.t.viewStart : this.t.start}</span
+                    >
                   </button>
                 </div>
               `
@@ -1057,6 +1197,40 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
           max-width: calc(100vw - 2 * var(--ddd-spacing-4));
           font-family: var(--hax-ui-admin-font-family);
           color: var(--hax-ui-text);
+        }
+        /* the camera's size, floating: medium is the card as it was */
+        :host(:not([inline])[active][camera-size="small"]) {
+          width: var(--future-traveler-ar-small-width, 184px);
+        }
+        :host(:not([inline])[active][camera-size="large"]) {
+          width: var(--future-traveler-ar-large-width, 560px);
+        }
+        /* small: just the camera, its size and taking them off */
+        :host(:not([inline])[active][camera-size="small"]) .card {
+          gap: var(--hax-ui-gap-sm, var(--ddd-spacing-1));
+          padding: var(--hax-ui-gap);
+        }
+        :host(:not([inline])[active][camera-size="small"]) header,
+        :host(:not([inline])[active][camera-size="small"]) .controls,
+        :host(:not([inline])[active][camera-size="small"]) .actions .calibrate,
+        :host(:not([inline])[active][camera-size="small"]) .actions .tracking {
+          display: none;
+        }
+        :host(:not([inline])[active][camera-size="small"]) .actions {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        :host(:not([inline])[active][camera-size="small"]) .actions .primary {
+          margin-inline-start: 0;
+        }
+        /* still told to screen readers, just not drawn under a small camera */
+        :host(:not([inline])[active][camera-size="small"]) .status {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+          white-space: nowrap;
         }
         :host([inline]) {
           position: relative;

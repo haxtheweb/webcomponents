@@ -7,5 +7,6 @@
   "nextSites": "Следващи сайтове",
   "viewNextSites": "Преглед на следващите сайтове във въртележката",
   "noResults": "Няма резултати",
-  "noResultsCreateNewSite": "Няма резултати. Създайте нов сайт!"
+  "noResultsCreateNewSite": "Няма резултати. Създайте нов сайт!",
+  "noArchivedSites": "Няма архивирани сайтове"
 }

@@ -24,6 +24,14 @@
  *   node scripts/ubiquity-network.mjs satellites [--version x.y.z] [--dry-run] [--only a,b]
  *       refresh, version, commit, tag and push the satellite repos, in order.
  *       Run it after `landed` passes; it is safe to run again on its own.
+ *   node scripts/ubiquity-network.mjs ready [x.y.z] [--strict] [--no-npm]
+ *       (yarn run ubiquity-ready [x.y.z]) run before a dry run or release: the
+ *       release steps in order, which are done and the exact command for
+ *       each one that is not (release-version, release-publish, git sync,
+ *       dry run, publish). Without a version it uses lerna.json's, or the
+ *       next year.month when that one is already out. --strict exits 1
+ *       while release-version or release-publish is still to do; --no-npm
+ *       skips the npm lookup.
  *   node scripts/ubiquity-network.mjs plan
  *       print what a release does, repo by repo.
  *   node scripts/ubiquity-network.mjs sync [--clone] [--delay s] [--retries n] [--retry-wait s]
@@ -312,6 +320,30 @@ function cmdPreflight() {
     }
   });
   if (!which("uv")) errors.push("haxcms-mcp: uv is not on PATH");
+  // ubiquity-push.sh's github_release marks these repos' tags as the Latest
+  // GitHub Release, which the backends' update check reads
+  const releases = NETWORK.repos.filter((e) => e.githubRelease);
+  if (releases.length) {
+    const names = releases.map((e) => e.repo).join(", ");
+    if (!which("gh")) {
+      errors.push(
+        `gh is not on PATH: the GitHub Releases for ${names} need it`,
+      );
+    } else {
+      try {
+        execFileSync("gh", ["auth", "status"], {
+          stdio: "ignore",
+          env: Object.assign({}, process.env, {
+            PATH: process.env.UBIQUITY_REAL_PATH || process.env.PATH,
+          }),
+        });
+      } catch (e) {
+        errors.push(
+          `gh auth status failed: run gh auth login, the GitHub Releases for ${names} need it`,
+        );
+      }
+    }
+  }
   if (NETWORK.repos.some((e) => e.publish)) {
     try {
       execFileSync("npm", ["whoami"], { stdio: "ignore" });
@@ -715,6 +747,142 @@ async function cmdSync() {
   return 0;
 }
 
+// ---------------------------------------------------------------- ready
+
+function lernaVersion() {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(WC, "lerna.json"), "utf8"))
+      .version;
+  } catch (e) {
+    return null;
+  }
+}
+
+/** the next release after `after`: this year.month, else the next patch */
+export function nextVersion(after, now = new Date()) {
+  const month = `${now.getFullYear() % 100}.${now.getMonth() + 1}.0`;
+  if (!after || compare(month, after) > 0) return month;
+  const [major, minor, patch] = String(after)
+    .split(".")
+    .map((n) => parseInt(n, 10) || 0);
+  return `${major}.${minor}.${patch + 1}`;
+}
+
+/**
+ * What still has to happen, in order, before `yarn run ubiquity-publish`.
+ * The dry run previews a release before release-version has run, so it can
+ * pass while the real run would stop at STEP 0; this says so, with the
+ * commands to run.
+ */
+export function cmdReady() {
+  const strict = flag("--strict");
+  const skipNpm = flag("--no-npm");
+  const given =
+    option("--version") ||
+    argv.slice(1).find((a) => isVersion(a)) ||
+    (process.env.UBIQUITY_DRY_RUN === "1"
+      ? process.env.UBIQUITY_DRY_RUN_VERSION
+      : "") ||
+    "";
+  const lerna = lernaVersion();
+  if (!lerna) {
+    console.log("ubiquity-ready: no lerna.json version in this checkout");
+    return 1;
+  }
+  let release = given.trim();
+  const notes = [];
+  if (release && !isVersion(release)) {
+    console.log(`ubiquity-ready: ${release} is not x.y.z`);
+    return 1;
+  }
+  if (!release) {
+    release = lerna;
+    // lerna.json already on a released version: the next one is the target
+    if (versionsAhead(lerna, true).length) {
+      release = nextVersion(lerna);
+      notes.push(
+        `${lerna} (lerna.json) is already released; the next release is ${release}. Pass another version to plan that one instead.`,
+      );
+    }
+  }
+  const ahead = versionsAhead(release, true);
+  if (ahead.length) {
+    notes.push(
+      `WARNING: ${release} is not past ${ahead.join(", ")}; pick a later version (e.g. ${nextVersion(release)}).`,
+    );
+  }
+  if (compare(lerna, release) > 0) {
+    // release-version never goes backwards; nothing below applies
+    console.log(
+      `ubiquity-ready: lerna.json is already on ${lerna}, past ${release}; run \`yarn run ubiquity-ready\` with no version, or with the one you meant.`,
+    );
+    return 1;
+  }
+  const versioned = lerna === release;
+  let published = false;
+  let publishState = `after release-version (lerna.json is on ${lerna})`;
+  if (versioned && skipNpm) {
+    publishState = "not checked (--no-npm)";
+  } else if (versioned) {
+    const run = spawnSync(
+      process.execPath,
+      [path.join(WC, "scripts", "release-publish.mjs"), "--check"],
+      { cwd: WC, encoding: "utf8" },
+    );
+    published = run.status === 0;
+    const out = `${run.stdout || ""}${run.stderr || ""}`
+      .trim()
+      .split("\n")
+      .filter((l) => l.trim());
+    publishState = published
+      ? `every element is on npm at ${release}`
+      : out.slice(-3).join(" / ") || "elements still to publish";
+  }
+  const steps = [
+    {
+      done: versioned,
+      cmd: `yarn run release-version ${release}`,
+      state: versioned
+        ? `lerna.json is on ${release} (release-version has run)`
+        : `lerna.json is on ${lerna}`,
+    },
+    {
+      done: published,
+      cmd: "yarn run release-publish",
+      state: publishState,
+      again: "re-run until it reports nothing left",
+    },
+    { cmd: "yarn run ubiquity-git-sync", state: "every checkout current" },
+    {
+      cmd: `yarn run ubiquity-dry-run ${release}`,
+      state: "preview; read the trace",
+    },
+    { cmd: "yarn run ubiquity-publish", state: "the release" },
+  ];
+  const next = steps.find((s) => !s.done);
+  console.log(
+    `ubiquity-ready: release ${release}, steps in order (run from webcomponents):`,
+  );
+  steps.forEach((s, i) => {
+    const mark = s.done ? "done" : s === next ? "NEXT" : "    ";
+    const extra = s.again && !s.done ? `; ${s.again}` : "";
+    console.log(`  ${i + 1}. [${mark}] ${s.cmd}`);
+    console.log(`              ${s.state}${extra}`);
+  });
+  notes.forEach((n) => console.log(n));
+  const pending = !versioned || !published;
+  if (pending) {
+    console.log(
+      `ubiquity-ready: not ready to publish ${release}; run step ${steps.indexOf(next) + 1} next: ${next.cmd}`,
+    );
+  } else {
+    console.log(
+      `ubiquity-ready: ${release} is versioned and on npm; sync, dry run, then publish`,
+    );
+  }
+  return strict && pending ? 1 : 0;
+}
+
 const commands = {
   versions: cmdVersions,
   coverage: cmdCoverage,
@@ -723,6 +891,7 @@ const commands = {
   satellites: cmdSatellites,
   plan: cmdPlan,
   sync: cmdSync,
+  ready: cmdReady,
 };
 
 // Run directly (not imported). ubiquity-push.sh calls scripts through the

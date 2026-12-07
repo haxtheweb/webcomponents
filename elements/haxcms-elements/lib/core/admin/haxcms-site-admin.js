@@ -11,6 +11,10 @@ import {
   HaxUiAdminIcons,
 } from "@haxtheweb/d-d-d/lib/HaxUiAdminStyles.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
+import {
+  readPreference,
+  writePreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 import "./haxcms-admin-add-area.js";
 import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
 import {
@@ -26,10 +30,10 @@ import {
  */
 const SAVED_FLAG_KEY = "haxcms-site-admin-saved";
 const SAVED_FLAG_MAX_AGE = 15000;
-/** which rail sections are opened out, per browser */
-const EXPANDED_KEY = "haxcms-site-admin-rail-open";
-/** whether the rail is collapsed to icons, per browser */
-const COLLAPSED_KEY = "haxcms-site-admin-rail-collapsed";
+/** which rail sections are opened out: a setting this browser keeps */
+const EXPANDED_KEY = "haxcms-site-admin.railGroupsOpen";
+/** whether the rail is collapsed to icons: one setting for every admin rail */
+const COLLAPSED_KEY = "admin.railCollapsed";
 /**
  * A section's parts the rail lists: not the hidden steps (Structure's
  * import step only opens with the pages an import found).
@@ -343,22 +347,12 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
       return;
     }
     this._railCollapsed = !this._railCollapsed;
-    try {
-      globalThis.localStorage.setItem(
-        COLLAPSED_KEY,
-        this._railCollapsed ? "1" : "0",
-      );
-    } catch {
-      // storage blocked: the rail just forgets the choice
-    }
+    // storage blocked: the rail just forgets the choice
+    writePreference(COLLAPSED_KEY, this._railCollapsed);
   }
 
   _loadCollapsed() {
-    try {
-      return globalThis.localStorage.getItem(COLLAPSED_KEY) === "1";
-    } catch {
-      return false;
-    }
+    return readPreference(COLLAPSED_KEY, false) === true;
   }
 
   /** show the name of a rail icon beside it while the rail is collapsed */
@@ -966,6 +960,10 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
               )
           );
           min-height: 320px;
+          /* the admin is exactly the dialog's size: nothing a section draws
+             may grow the dialog's own scroll (clip, not hidden, so nothing
+             can scroll the host either) */
+          overflow: clip;
           font-family: var(--hax-ui-admin-font-family);
           font-size: var(--hax-ui-admin-font-size);
           color: var(--hax-ui-text);
@@ -1275,24 +1273,13 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
   }
 
   _saveExpanded() {
-    try {
-      globalThis.localStorage.setItem(
-        EXPANDED_KEY,
-        JSON.stringify(Array.from(this._expanded)),
-      );
-    } catch {
-      // storage blocked: the rail just forgets what was open
-    }
+    // storage blocked: the rail just forgets what was open
+    writePreference(EXPANDED_KEY, Array.from(this._expanded));
   }
 
   _loadExpanded() {
-    try {
-      const raw = globalThis.localStorage.getItem(EXPANDED_KEY);
-      const list = raw ? JSON.parse(raw) : [];
-      return new Set(Array.isArray(list) ? list : []);
-    } catch {
-      return new Set();
-    }
+    const list = readPreference(EXPANDED_KEY, []);
+    return new Set(Array.isArray(list) ? list : []);
   }
 
   _goChild(section, child) {

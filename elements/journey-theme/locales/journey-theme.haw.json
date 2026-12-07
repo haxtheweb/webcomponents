@@ -7,5 +7,7 @@
   "siteSections": "Nā māhele pūnaewele",
   "pageOfTotal": "ʻAoʻao {current} o {total}",
   "siteGenerated": "Ua hana ʻia ka pūnaewele: {date}",
-  "licenseGraphic": "Kiʻi {license}"
+  "licenseGraphic": "Kiʻi {license}",
+  "addBanner": "Hoʻohui i hae",
+  "addBannerHint": "Kaomi pālua, a i ʻole e hāʻule i kiʻi ma ʻaneʻi"
 }

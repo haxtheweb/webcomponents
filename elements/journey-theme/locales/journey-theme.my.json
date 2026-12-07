@@ -7,5 +7,7 @@
   "siteSections": "ဆိုက် အပိုင်းများ",
   "pageOfTotal": "စာမျက်နှာ {total} အနက် {current}",
   "siteGenerated": "ဆိုက် ထုတ်လုပ်သည့်နေ့: {date}",
-  "licenseGraphic": "{license} ရုပ်ပုံ"
+  "licenseGraphic": "{license} ရုပ်ပုံ",
+  "addBanner": "နဖူးစည်း ထည့်ပါ",
+  "addBannerHint": "နှစ်ချက်နှိပ်ပါ၊ သို့မဟုတ် ပုံတစ်ပုံကို ဤနေရာတွင် ချပါ"
 }

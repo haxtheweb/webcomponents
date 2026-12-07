@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} پاڼې",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% بشپړ",
-  "outlineComplete": "بشپړ"
+  "outlineComplete": "بشپړ",
+  "mapNothingTracked": "په دې پاڼه کې هیڅ نه تعقیبېږي، نو د لیدل شوې په توګه ښودل کېږي، نه د بشپړې.",
+  "mapOutlineKey": "برخه د",
+  "mapRelatedKey": "اړوندې پاڼې",
+  "mapRelatedTo": "اړوند: {names}",
+  "mapShowRelated": "اړوندې پاڼې وښیئ",
+  "tableRelated": "اړوندې پاڼې",
+  "zoom": "لویول",
+  "zoomFit": "ټوله نقشه برابره کړئ",
+  "zoomIn": "لوی کړئ",
+  "zoomOut": "کوچنی کړئ"
 }

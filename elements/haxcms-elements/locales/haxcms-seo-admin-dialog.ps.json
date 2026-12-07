@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "د SEO تنظیمات نه شي پورته کېدای.",
   "noSeoSettings": "د SEO هېڅ تنظیمات شتون نه لري.",
   "normalizeSlugs": "slugs معیاري کړئ",
-  "save": "خوندي کول"
+  "save": "خوندي کول",
+  "changed": "بدل شوی",
+  "hasChanges": "بدلونونه لري",
+  "off": "بند",
+  "on": "فعال",
+  "seo": "SEO"
 }

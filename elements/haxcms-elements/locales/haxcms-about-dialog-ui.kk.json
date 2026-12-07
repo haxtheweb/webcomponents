@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "Сайт API келісімін {openapi} мекенжайында зерттеңіз.",
   "learnMoreInTheHaxEcosystem": "HAX экожүйесінде толығырақ біліңіз:",
   "dataFormatsGuide": "Деректер пішімдері нұсқаулығы",
-  "haxAiOverview": "HAX AI шолуы"
+  "haxAiOverview": "HAX AI шолуы",
+  "shortcutContextLabel": "Жылдам перне контексі"
 }

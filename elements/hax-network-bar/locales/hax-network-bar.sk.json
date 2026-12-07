@@ -23,6 +23,7 @@
   "x": "X",
   "demoLabel": "O tejto ukážke",
   "demoTag": "Ukážka",
+  "demoOptions": "Možnosti ukážky",
   "demoNotice": "Nie je tu žiadny backend, takže nič, čo zmeníte, sa neuloží.",
   "demoNoticeShort": "Nič sa neukladá.",
   "githubLink": "HAX na GitHube",

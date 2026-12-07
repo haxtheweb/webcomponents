@@ -1,0 +1,16 @@
+{
+  "needsAttention": "توهان جي توجه گهرجي",
+  "needsAttentionLabel": "توهان جي توجه گهرجي: {summary}",
+  "pageCheck": "صفحي جي جانچ",
+  "notPublished": "اڃا شايع نه ٿيو",
+  "sitesToFix": "{count} سائيٽون درست ڪرڻيون آهن",
+  "siteToFix": "1 سائيٽ درست ڪرڻي آهي",
+  "sitesToReview": "{count} جائزي لاءِ",
+  "sitesUnpublished": "{count} اڻ شايع ٿيل تبديلين سان",
+  "allClear": "توهان جون سڀ سائيٽون ٺيڪ آهن",
+  "nothingYet": "ڪنهن به شيءِ کي توهان جي توجه نه گهرجي",
+  "pageCheckFix": "صفحي جي جانچ: {count} درست ڪرڻا",
+  "pageCheckReview": "صفحي جي جانچ: {count} جائزي لاءِ",
+  "unpublishedChange": "1 اڻ شايع ٿيل تبديلي",
+  "unpublishedChanges": "{count} اڻ شايع ٿيل تبديليون"
+}

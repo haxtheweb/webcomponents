@@ -7,5 +7,8 @@
   "toggleDarkMode": "Togol mod gelap",
   "pageNavigation": "Navigasi halaman",
   "menu": "Menu",
-  "close": "Tutup"
+  "close": "Tutup",
+  "footerNavigation": "Navigasi pengaki",
+  "primaryNavigation": "Navigasi utama",
+  "returnToTop": "Kembali ke atas"
 }

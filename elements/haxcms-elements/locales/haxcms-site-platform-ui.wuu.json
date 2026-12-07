@@ -27,14 +27,14 @@
   "deletePageFeatureDescription": "允许从页面操作、大纲操作搭相关管理流程里删除页面。",
   "outlineDesignerFeatureLabel": "大纲设计器",
   "outlineDesignerFeatureDescription": "启用网站结构工具,包括大纲操作搭结构管理操作。",
-  "styleGuideFeatureLabel": "样式指南",
-  "styleGuideFeatureDescription": "辣管理工具搭命令搜索快捷方式里显示样式指南入口。",
   "insightsFeatureLabel": "报告",
   "insightsFeatureDescription": "辣管理搭命令搜索里启用报告,好用分析搭洞察视图。",
   "siteManifestFeatureLabel": "网站设置",
   "siteManifestFeatureDescription": "控制网站设置里向个详情、块搭编辑器配置部分。",
   "themeManifestFeatureLabel": "主题设置",
   "themeManifestFeatureDescription": "辣网站管理里启用外观/主题设置部分。",
+  "paletteFeatureLabel": "调配色",
+  "paletteFeatureDescription": "让站点主人调颜色配色。关脱就保持套件设定个配色。",
   "authorManifestFeatureLabel": "作者设置",
   "authorManifestFeatureDescription": "辣网站管理里启用作者资料搭作者元数据设置。",
   "seoManifestFeatureLabel": "SEO 设置",
@@ -56,5 +56,9 @@
   "onlineMediaFeatureLabel": "网上媒体搜索",
   "onlineMediaFeatureDescription": "启用网上媒体集成搭远程媒体搜索来源。",
   "communityFeatureLabel": "社区推广",
-  "communityFeatureDescription": "启用社区相关个命令搜索上下文搭推广类操作。"
+  "communityFeatureDescription": "启用社区相关个命令搜索上下文搭推广类操作。",
+  "changed": "改过",
+  "featureOff": "{label} 关",
+  "featureOn": "{label} 开",
+  "featuresOnCount": "{total} 个当中开了 {on} 个"
 }

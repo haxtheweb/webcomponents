@@ -1,4 +1,8 @@
-import { fixture, expect, html } from "@open-wc/testing";
+import { fixture, expect, html, waitUntil } from "@open-wc/testing";
+import {
+  readPreference,
+  writePreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 import { store } from "../lib/core/haxcms-site-store.js";
 import { LearnerProgress } from "../lib/core/haxcms-learner-progress.js";
 import {
@@ -526,12 +530,8 @@ describe("my-learning dashboard", () => {
 
   it("lists recent activity and preferences in plain words", async () => {
     seed();
-    UserScaffoldInstance.writePreference("darkMode", true);
-    UserScaffoldInstance.writePreference("audioDescription", {
-      a: true,
-      b: true,
-      c: false,
-    });
+    UserScaffoldInstance.writePreference("hax.darkMode", true);
+    UserScaffoldInstance.writePreference("media.audioDescription", true);
     const el = await make(
       html`<my-learning scope="site" recent preferences></my-learning>`,
     );
@@ -552,7 +552,7 @@ describe("my-learning dashboard", () => {
     expect(items.join("|")).to.contain("Read “Waves 101”");
     const prefs = text(el, ".prefs");
     expect(prefs).to.contain("Dark");
-    expect(prefs).to.contain("On (2 videos)");
+    expect(prefs).to.contain("Audio description On");
   });
 
   it("shows back to back reads of one page once, newest time", async () => {
@@ -1233,6 +1233,9 @@ describe("my-learning dashboard", () => {
     seed();
     UserScaffoldInstance.recordPageVisit("other-site", "x", {});
     globalThis.localStorage.setItem("bullet-check-list:v1:/elsewhere/a", "1");
+    // settings go too: one in the profile, one under an old key of its own
+    writePreference("hax.travelerEra", "neon");
+    globalThis.localStorage.setItem("haxcms-site-reports-density", "roomy");
     const el = await make(html`<my-learning scope="site"></my-learning>`);
     el.shadowRoot.querySelector("#clear").click();
     await el.updateComplete;
@@ -1250,9 +1253,25 @@ describe("my-learning dashboard", () => {
     expect(
       globalThis.localStorage.getItem("bullet-check-list:v1:/elsewhere/a"),
     ).to.equal(null);
+    expect(readPreference("hax.travelerEra")).to.equal(null);
+    expect(readPreference("admin.listDensity")).to.equal(null);
+    expect(
+      globalThis.localStorage.getItem("haxcms-site-reports-density"),
+    ).to.equal(null);
     expect(
       el.shadowRoot.querySelector('[role="status"]').textContent.trim(),
     ).to.equal("All learning data on this device was cleared.");
+  });
+
+  it("points to My Settings to change or clear the preferences", async () => {
+    const el = await make(
+      html`<my-learning scope="site" preferences></my-learning>`,
+    );
+    expect(el.shadowRoot.querySelector("details.browser-settings")).to.not
+      .exist;
+    expect(el.shadowRoot.textContent).to.contain(
+      "Change or clear these in My Settings.",
+    );
   });
 
   it("updates live when a statement is recorded", async () => {

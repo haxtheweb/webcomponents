@@ -14,5 +14,13 @@
   "selectAllButton": "Elekti ĉiujn",
   "deselectAllButton": "Malelekti ĉiujn",
   "selectedOfAvailable": "{selected} elektitaj / {total} disponeblaj",
-  "savingBlocksFailed": "Konservado de blokoj malsukcesis: {error}"
+  "savingBlocksFailed": "Konservado de blokoj malsukcesis: {error}",
+  "blockOff": "{title} malŝaltita",
+  "blockOn": "{title} ŝaltita",
+  "blocksChanged": "{count} blokoj",
+  "changed": "ŝanĝita",
+  "closePreview": "Fermi antaŭrigardon",
+  "groupActions": "Blokoj de {category}",
+  "groupCount": "{selected} el {total} ŝaltitaj",
+  "previewOf": "Antaŭrigardi {title}"
 }

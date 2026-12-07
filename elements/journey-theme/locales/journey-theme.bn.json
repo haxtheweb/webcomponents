@@ -7,5 +7,7 @@
   "siteSections": "সাইটের সেকশন",
   "pageOfTotal": "পেজ {current} / {total}",
   "siteGenerated": "সাইট তৈরির তারিখ: {date}",
-  "licenseGraphic": "{license} গ্রাফিক"
+  "licenseGraphic": "{license} গ্রাফিক",
+  "addBanner": "একটি ব্যানার যোগ করুন",
+  "addBannerHint": "ডাবল-ক্লিক করুন, অথবা এখানে একটি ছবি ছেড়ে দিন"
 }

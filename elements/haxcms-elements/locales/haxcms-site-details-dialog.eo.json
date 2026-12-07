@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Postuli ĉiam-ĝisdatajn retumilojn antaŭ ŝargi la retejan sperton.",
   "unableToLoadSiteDetails": "Ne eblas ŝargi retejajn detalojn.",
   "noSiteDetails": "Neniuj retejaj detaloj disponeblas.",
-  "save": "Konservi"
+  "save": "Konservi",
+  "changed": "ŝanĝita",
+  "off": "Malŝaltita",
+  "on": "Ŝaltita",
+  "titleRequired": "Enigu titolon por la retejo."
 }

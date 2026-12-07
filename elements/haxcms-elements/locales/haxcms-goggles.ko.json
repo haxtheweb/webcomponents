@@ -7,7 +7,7 @@
   "lensFlagSay": "신고 렌즈. 신고하거나 바라는 점을 남길 부분을 고르세요.",
   "lensesOffSay": "렌즈가 꺼졌습니다. 시스템은 평소처럼 작동하며, 테두리는 고글을 아직 쓰고 있다는 표시입니다.",
   "followingSay": "{name} 팔로우 중: 이 사람이 만든 모든 것에 윤곽이 표시됩니다. 아무 부분이나 클릭하면 또 누가 만들었는지 볼 수 있습니다.",
-  "putOnSay": "Future Traveler가 보는 것을 보고 있습니다. 아무것이나 가리키면 어떻게 만들어졌는지 볼 수 있습니다.",
+  "putOnSay": "Future Traveler가 보는 것을 보고 있습니다. {lens}",
   "takeOffSay": "고글을 벗었습니다.",
   "holdingSay": "{tag}에 고정 중입니다. 해제하려면 Escape를 누르세요.",
   "seeItAlone": "따로 보기",

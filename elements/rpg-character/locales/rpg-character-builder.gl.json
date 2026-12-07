@@ -148,15 +148,5 @@
   "hair6": "Verde azulado",
   "hair7": "Índigo",
   "hair8": "Castaño",
-  "hair9": "Louro",
-  "look": "Aspecto",
-  "style": "Estilo",
-  "gear": "Equipamento",
-  "extras": "Extras",
-  "body": "Corpo",
-  "faceItem": "Lentes",
-  "accessory": "Complemento do pescozo",
-  "previous": "{name} anterior",
-  "next": "{name} seguinte",
-  "variant": "{current} de {total}"
+  "hair9": "Louro"
 }

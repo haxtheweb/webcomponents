@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Xifres clau",
+  "flow": "Flux",
+  "flowNote": "de les cinc parts, en {n} lliçons",
+  "cadences": "Lliçons que tanquen",
+  "cadencesNote": "acaben amb una cadència perfecta",
+  "rests": "Silencis",
+  "restsNote": "pàgines en blanc, interpretades com a silenci",
+  "blankPages": "Pàgines de lliçó en blanc",
+  "blankNote": "sense contingut i sense res a sota",
+  "lessonLevel": "Les lliçons són al nivell de l'esquema",
+  "lessonLevelAuto": "Automàtic (nivell {n})",
+  "lessonLevelN": "Nivell {n}"
+}

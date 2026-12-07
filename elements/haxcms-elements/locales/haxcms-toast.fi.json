@@ -1,0 +1,10 @@
+{
+  "close": "Sulje",
+  "info": "Tieto",
+  "success": "Valmis",
+  "warning": "Varoitus",
+  "danger": "Ongelma",
+  "working": "Käsitellään",
+  "incorrect": "Väärin",
+  "assistant": "Future"
+}

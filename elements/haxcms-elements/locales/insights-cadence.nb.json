@@ -1,0 +1,14 @@
+{
+  "keyNumbers": "Nøkkeltall",
+  "flow": "Flyt",
+  "flowNote": "av de fem delene, på tvers av {n} leksjoner",
+  "cadences": "Leksjoner som avsluttes",
+  "cadencesNote": "slutter med en autentisk kadens",
+  "rests": "Pauser",
+  "restsNote": "tomme sider, spilt som stillhet",
+  "blankPages": "Tomme leksjonssider",
+  "blankNote": "uten innhold og uten noe under seg",
+  "lessonLevel": "Leksjonene er på disposisjonsnivå",
+  "lessonLevelAuto": "Automatisk (nivå {n})",
+  "lessonLevelN": "Nivå {n}"
+}

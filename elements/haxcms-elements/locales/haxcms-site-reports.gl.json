@@ -1,0 +1,20 @@
+{
+  "scope": "Ámbito",
+  "wholeSite": "Todo o sitio",
+  "thisPageAndBelow": "Esta páxina e as inferiores",
+  "rescan": "Analizar de novo",
+  "exportCsv": "Exportar CSV",
+  "density": "Densidade das filas",
+  "densityCompact": "Compacta",
+  "densityDefault": "Cómoda",
+  "densityRoomy": "Espazosa",
+  "scanning": "Analizando {done} de {total}…",
+  "loadingRules": "Cargando as regras…",
+  "scanned": "Analizáronse {pages} páxinas no teu navegador {when} · os resultados non se gardan",
+  "scannedOne": "Analizouse 1 páxina no teu navegador {when} · os resultados non se gardan",
+  "justNow": "agora mesmo",
+  "minutesAgo": "hai {n} min",
+  "scanFailed": "A análise non rematou.",
+  "tryAgain": "Tentar de novo",
+  "noScreen": "Esta pantalla aínda non está dispoñible."
+}

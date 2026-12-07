@@ -9,5 +9,6 @@
   "novice": "نوآموز",
   "expert": "ماہر",
   "toolbarPreviewAlt": "{audience} ترمیمی ٹول بار کا پیش منظر",
-  "savingEditorSettingsFailed": "ایڈیٹر کی ترتیبات محفوظ کرنا ناکام: {error}"
+  "savingEditorSettingsFailed": "ایڈیٹر کی ترتیبات محفوظ کرنا ناکام: {error}",
+  "changed": "تبدیل شدہ"
 }

@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Angen eich sylw",
+  "needsAttentionLabel": "Angen eich sylw: {summary}",
+  "pageCheck": "Gwiriad tudalennau",
+  "notPublished": "Heb ei gyhoeddi eto",
+  "sitesToFix": "{count} gwefan i'w trwsio",
+  "siteToFix": "1 wefan i'w thrwsio",
+  "sitesToReview": "{count} i'w hadolygu",
+  "sitesUnpublished": "{count} gyda newidiadau heb eu cyhoeddi",
+  "allClear": "Mae eich holl wefannau'n glir",
+  "nothingYet": "Does dim angen eich sylw",
+  "pageCheckFix": "Gwiriad tudalennau: {count} i'w trwsio",
+  "pageCheckReview": "Gwiriad tudalennau: {count} i'w hadolygu",
+  "unpublishedChange": "1 newid heb ei gyhoeddi",
+  "unpublishedChanges": "{count} newid heb eu cyhoeddi"
+}

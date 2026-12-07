@@ -9,5 +9,6 @@
   "novice": "Početnik",
   "expert": "Stručnjak",
   "toolbarPreviewAlt": "Pretpregled alatne trake za uređivanje ({audience})",
-  "savingEditorSettingsFailed": "Spremanje postavki uređivača nije uspjelo: {error}"
+  "savingEditorSettingsFailed": "Spremanje postavki uređivača nije uspjelo: {error}",
+  "changed": "promijenjeno"
 }

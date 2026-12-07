@@ -148,15 +148,5 @@
   "hair6": "Modrozelené",
   "hair7": "Indigové",
   "hair8": "Hnědé",
-  "hair9": "Blond",
-  "look": "Vzhled",
-  "style": "Styl",
-  "gear": "Výbava",
-  "extras": "Doplňky",
-  "body": "Postava",
-  "faceItem": "Brýle",
-  "accessory": "Ozdoba na krk",
-  "previous": "Předchozí {name}",
-  "next": "Další {name}",
-  "variant": "{current} z {total}"
+  "hair9": "Blond"
 }

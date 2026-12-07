@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Kies 'n ikoon",
+  "searchIcons": "Soek ikone",
+  "noIcon": "Geen ikoon nie",
+  "noIconsFoundFor": "Geen ikone gevind vir \"{search}\" nie",
+  "noIconsAvailable": "Geen ikone beskikbaar nie",
+  "showingIcons": "{shown} van {total} ikone"
+}

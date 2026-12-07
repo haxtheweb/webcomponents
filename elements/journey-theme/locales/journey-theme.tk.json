@@ -7,5 +7,7 @@
   "siteSections": "Saýtyň bölümleri",
   "pageOfTotal": "Sahypa {current} / {total}",
   "siteGenerated": "Saýt döredildi: {date}",
-  "licenseGraphic": "{license} grafikasy"
+  "licenseGraphic": "{license} grafikasy",
+  "addBanner": "Banner goş",
+  "addBannerHint": "Iki gezek basyň ýa-da suraty şu ýere taşlaň"
 }

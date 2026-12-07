@@ -1,0 +1,16 @@
+{
+  "needsAttention": "Ünsüňizi talap edýär",
+  "needsAttentionLabel": "Ünsüňizi talap edýär: {summary}",
+  "pageCheck": "Sahypa barlagy",
+  "notPublished": "Entek neşir edilmedi",
+  "sitesToFix": "Düzetmeli {count} saýt",
+  "siteToFix": "Düzetmeli 1 saýt",
+  "sitesToReview": "Gözden geçirmeli {count}",
+  "sitesUnpublished": "{count} saýtda neşir edilmedik üýtgeşmeler bar",
+  "allClear": "Ähli saýtlaryňyz tertipde",
+  "nothingYet": "Hiç zat ünsüňizi talap etmeýär",
+  "pageCheckFix": "Sahypa barlagy: düzetmeli {count}",
+  "pageCheckReview": "Sahypa barlagy: gözden geçirmeli {count}",
+  "unpublishedChange": "1 neşir edilmedik üýtgeşme",
+  "unpublishedChanges": "{count} neşir edilmedik üýtgeşme"
+}

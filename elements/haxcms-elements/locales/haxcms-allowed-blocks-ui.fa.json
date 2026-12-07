@@ -14,5 +14,13 @@
   "selectAllButton": "انتخاب همه",
   "deselectAllButton": "لغو انتخاب همه",
   "selectedOfAvailable": "{selected} انتخاب‌شده / {total} موجود",
-  "savingBlocksFailed": "ذخیره بلوک‌ها ناموفق بود: {error}"
+  "savingBlocksFailed": "ذخیره بلوک‌ها ناموفق بود: {error}",
+  "blockOff": "{title} خاموش",
+  "blockOn": "{title} روشن",
+  "blocksChanged": "{count} بلوک",
+  "changed": "تغییر کرده",
+  "closePreview": "بستن پیش‌نمایش",
+  "groupActions": "بلوک‌های {category}",
+  "groupCount": "{selected} از {total} روشن",
+  "previewOf": "پیش‌نمایش {title}"
 }

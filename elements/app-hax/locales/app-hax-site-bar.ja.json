@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "サイトのスケルトンをダウンロードできません。",
   "saveTemplateNotConfigured": "テンプレート保存用エンドポイントが設定されていません。",
   "savedToTemplates": "{siteName} をテンプレートに保存しました!",
-  "unableToSaveTemplate": "サイトをテンプレートとして保存できません。"
+  "unableToSaveTemplate": "サイトをテンプレートとして保存できません。",
+  "siteStatus": "サイトの状態",
+  "pageCheckFix": "修正が必要 {count} 件",
+  "pageCheckReview": "確認が必要 {count} 件",
+  "pageCheckClear": "ページチェック: 問題なし",
+  "unpublishedChanges": "未公開 {count} 件",
+  "published": "公開済み",
+  "pageCheckNotRun": "ページチェック未実行",
+  "runPageCheck": "ページチェックを実行",
+  "archived": "アーカイブ済み",
+  "restore": "復元",
+  "siteRestored": "{siteName} を復元しました",
+  "siteRestoreFailed": "{siteName} を復元できません",
+  "siteDownloadFailed": "{siteName} をダウンロードできません"
 }

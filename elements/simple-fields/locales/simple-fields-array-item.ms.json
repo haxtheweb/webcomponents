@@ -2,7 +2,8 @@
   "reorderThisItem": "Susun semula item ini",
   "up": "Atas",
   "down": "Bawah",
-  "toggleExpand": "Togol kembang",
+  "showItemFields": "Tunjukkan semua medan untuk item ini",
+  "hideItemFields": "Sembunyikan medan untuk item ini",
   "copyThisItem": "Salin item ini",
   "remove": "Alih keluar"
 }

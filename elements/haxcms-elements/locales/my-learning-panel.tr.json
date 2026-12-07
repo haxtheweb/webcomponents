@@ -32,5 +32,8 @@
   "answered": "Yanıtlandı",
   "done": "Bitti",
   "percentComplete": "%{percent} tamamlandı",
-  "complete": "Tamamlandı"
+  "complete": "Tamamlandı",
+  "editorTools": "Düzenleyici araçları",
+  "showTracked": "İzlenenleri göster",
+  "showTrackedDetail": "Sayfadaki her bloğu işaretler: neyin ilerlemeye sayıldığını, neyin veri gönderdiğini ve neyi kimsenin bildirmediğini. Bunu yalnızca bu siteyi düzenleyebilen kişiler görür."
 }

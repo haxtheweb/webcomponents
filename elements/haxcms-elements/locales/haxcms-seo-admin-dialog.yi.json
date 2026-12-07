@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "נישט געקענט לאָדן די SEO באַשטימונגען.",
   "noSeoSettings": "קיין SEO באַשטימונגען זענען נישט פֿאַראַן.",
   "normalizeSlugs": "נאָרמאַליזיר סלאַגן",
-  "save": "אױפֿהיטן"
+  "save": "אױפֿהיטן",
+  "changed": "געביטן",
+  "hasChanges": "האָט ענדערונגען",
+  "off": "אויס",
+  "on": "אָן",
+  "seo": "SEO"
 }

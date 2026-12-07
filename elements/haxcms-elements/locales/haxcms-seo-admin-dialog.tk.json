@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "SEO sazlamalaryny ýükläp bolmady.",
   "noSeoSettings": "Hiç hili SEO sazlamasy elýeterli däl.",
   "normalizeSlugs": "Slug-lary kadalaşdyr",
-  "save": "Ýatda saklamak"
+  "save": "Ýatda saklamak",
+  "changed": "üýtgedildi",
+  "hasChanges": "üýtgeşmeler bar",
+  "off": "Öçük",
+  "on": "Açyk",
+  "seo": "SEO"
 }

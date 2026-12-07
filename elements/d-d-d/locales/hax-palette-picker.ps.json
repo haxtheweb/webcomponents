@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "اوسمهال فعاله او ټاکل شوې رنګ ټولګه",
   "currentlyActivePalette": "اوسمهال فعاله رنګ ټولګه",
   "selectedPaletteToApply": "د پلي کولو لپاره ټاکل شوې رنګ ټولګه",
-  "paletteNumber": "رنګ‌پاڼه {number}"
+  "paletteNumber": "رنګ‌پاڼه {number}",
+  "activePaletteLabel": "فعاله رنګ‌ټولګه",
+  "colorNumber": "رنګ {number}"
 }

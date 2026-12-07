@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} pagine",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% cumpletu",
-  "outlineComplete": "Cumpletu"
+  "outlineComplete": "Cumpletu",
+  "mapNothingTracked": "Nunda nant'à sta pagina hè seguitu, dunque hè affissata cum'è visitata, micca fatta.",
+  "mapOutlineKey": "Parte di",
+  "mapRelatedKey": "Pagine ligate",
+  "mapRelatedTo": "Ligata à: {names}",
+  "mapShowRelated": "Mustrà e pagine ligate",
+  "tableRelated": "Pagine ligate",
+  "zoom": "Zoom",
+  "zoomFit": "Adattà a carta sana",
+  "zoomIn": "Ingrandà",
+  "zoomOut": "Riduce"
 }

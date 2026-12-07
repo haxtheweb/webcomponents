@@ -406,7 +406,7 @@ export class MyLearningPanel extends I18NMixin(DDDSuper(LitElement)) {
     this._pageTitle = "";
     this.t = {
       ...this.t,
-      myLearning: "My learning",
+      myLearning: "My Learning",
       close: "Close",
       thisPage: "This page",
       allPages: "All pages",
@@ -417,7 +417,7 @@ export class MyLearningPanel extends I18NMixin(DDDSuper(LitElement)) {
       complete: "Complete",
       percent: "{percent}%",
       goTo: "Go to {name}",
-      openMyLearning: "Open My learning",
+      openMyLearning: "Open My Learning",
       editorTools: "Editor tools",
       showTracked: "Show what's tracked",
       showTrackedDetail:

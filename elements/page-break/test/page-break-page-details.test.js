@@ -1,8 +1,12 @@
 import { fixture, expect, html, waitUntil } from "@open-wc/testing";
+import {
+  readPreference,
+  clearPreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import "../page-break.js";
 // the key lib/page-break-band.js remembers the callout under
-const PAGE_DETAILS_INTRO_KEY = "haxcms-page-details-intro";
+const PAGE_DETAILS_INTRO_KEY = "page-break.pageDetailsIntro";
 
 // haxtheweb/issues#3433: entering edit mode reveals the page details band,
 // names it, and explains it once per browser
@@ -34,11 +38,11 @@ async function leaveEditMode(el) {
 
 describe("page-break: page details in edit mode", () => {
   beforeEach(() => {
-    globalThis.localStorage.removeItem(PAGE_DETAILS_INTRO_KEY);
+    clearPreference(PAGE_DETAILS_INTRO_KEY);
     store.editMode = false;
   });
   afterEach(() => {
-    globalThis.localStorage.removeItem(PAGE_DETAILS_INTRO_KEY);
+    clearPreference(PAGE_DETAILS_INTRO_KEY);
     store.editMode = false;
   });
 
@@ -85,9 +89,7 @@ describe("page-break: page details in edit mode", () => {
     press(el, ".pd-secondary");
     await el.updateComplete;
     expect(calloutOpen(el)).to.equal(false);
-    expect(globalThis.localStorage.getItem(PAGE_DETAILS_INTRO_KEY)).to.equal(
-      "seen",
-    );
+    expect(readPreference(PAGE_DETAILS_INTRO_KEY)).to.equal(true);
     await leaveEditMode(el);
     await enterEditMode(el);
     await waitUntil(() => el._pdPhase === "seam", "no seam on re-entry");
@@ -108,9 +110,7 @@ describe("page-break: page details in edit mode", () => {
     globalThis.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
     await el.updateComplete;
     expect(calloutOpen(el)).to.equal(false);
-    expect(globalThis.localStorage.getItem(PAGE_DETAILS_INTRO_KEY)).to.equal(
-      null,
-    );
+    expect(readPreference(PAGE_DETAILS_INTRO_KEY)).to.equal(null);
     await leaveEditMode(el);
   });
 

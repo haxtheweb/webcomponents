@@ -136,5 +136,15 @@
   "outlinePagesCount": "{count} გვერდი",
   "outlinePercent": "{percent}%",
   "outlinePercentComplete": "{percent}% დასრულებულია",
-  "outlineComplete": "დასრულებულია"
+  "outlineComplete": "დასრულებულია",
+  "mapNothingTracked": "ამ გვერდზე არაფერი აღირიცხება, ამიტომ ის ნანახად ჩანს და არა დასრულებულად.",
+  "mapOutlineKey": "ნაწილია",
+  "mapRelatedKey": "დაკავშირებული გვერდები",
+  "mapRelatedTo": "დაკავშირებულია: {names}",
+  "mapShowRelated": "დაკავშირებული გვერდების ჩვენება",
+  "tableRelated": "დაკავშირებული გვერდები",
+  "zoom": "მასშტაბი",
+  "zoomFit": "მთელი რუკის ჩატევა",
+  "zoomIn": "გადიდება",
+  "zoomOut": "დაპატარავება"
 }

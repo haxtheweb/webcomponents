@@ -42,5 +42,6 @@
   "loadFailed": "Ne eblis ŝargi",
   "reviewed": "Gvidita rondiro kontrolita",
   "awaitingReview": "Gvidita rondiro atendas kontrolon",
-  "stale": "La gvidita rondiro eble estas malaktuala"
+  "stale": "La gvidita rondiro eble estas malaktuala",
+  "topics": "Temoj"
 }

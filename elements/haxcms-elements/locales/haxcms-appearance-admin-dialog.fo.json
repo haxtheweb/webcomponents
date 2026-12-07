@@ -43,5 +43,7 @@
   "appearanceNote": "Set upp tema, litaspjald, vørumerki og uppsetingarøki fyri vevstaðin hjá tær.",
   "noAppearanceSettings": "Ongar útsjóndarstillingar eru tøkar.",
   "themePreview": "Forsýning av tema",
-  "save": "Goym"
+  "save": "Goym",
+  "accentNone": "Einki",
+  "changed": "broytt"
 }

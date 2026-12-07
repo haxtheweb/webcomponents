@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Չհաջողվեց ներբեռնել կայքի կմախքը.",
   "saveTemplateNotConfigured": "Ձևանմուշի պահպանման վերջնակետը կազմաձևված չէ.",
   "savedToTemplates": "{siteName}-ը պահպանվեց ձևանմուշներում!",
-  "unableToSaveTemplate": "Չհաջողվեց պահպանել կայքը որպես ձևանմուշ."
+  "unableToSaveTemplate": "Չհաջողվեց պահպանել կայքը որպես ձևանմուշ.",
+  "siteStatus": "Կայքի կարգավիճակ",
+  "pageCheckFix": "{count}-ը՝ ուղղելու",
+  "pageCheckReview": "{count}-ը՝ վերանայելու",
+  "pageCheckClear": "Էջի ստուգումը մաքուր է",
+  "unpublishedChanges": "{count} չհրապարակված",
+  "published": "Հրապարակված",
+  "pageCheckNotRun": "Էջի ստուգումը չի կատարվել",
+  "runPageCheck": "Կատարել էջի ստուգում",
+  "archived": "Արխիվացված",
+  "restore": "Վերականգնել",
+  "siteRestored": "{siteName}-ը վերականգնվեց",
+  "siteRestoreFailed": "Հնարավոր չէ վերականգնել {siteName}-ը",
+  "siteDownloadFailed": "Հնարավոր չէ ներբեռնել {siteName}-ը"
 }

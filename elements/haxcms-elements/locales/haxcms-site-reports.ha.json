@@ -1,0 +1,20 @@
+{
+  "scope": "Iyaka",
+  "wholeSite": "Gaba ɗaya gidan yanar gizo",
+  "thisPageAndBelow": "Wannan shafi da ƙasa",
+  "rescan": "Sake dubawa",
+  "exportCsv": "Fitar da CSV",
+  "density": "Yawan layi",
+  "densityCompact": "Matse",
+  "densityDefault": "Mai daɗi",
+  "densityRoomy": "Mai faɗi",
+  "scanning": "Ana duba {done} daga {total}…",
+  "loadingRules": "Ana loda dokoki…",
+  "scanned": "An duba shafuka {pages} a burauzarka {when} · ba a ajiye sakamako ba",
+  "scannedOne": "An duba shafi 1 a burauzarka {when} · ba a ajiye sakamako ba",
+  "justNow": "yanzu-yanzu",
+  "minutesAgo": "minti {n} da suka wuce",
+  "scanFailed": "Dubawar ba ta ƙare ba.",
+  "tryAgain": "Sake gwadawa",
+  "noScreen": "Wannan allon ba ya samuwa tukuna."
+}

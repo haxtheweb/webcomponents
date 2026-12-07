@@ -7,7 +7,7 @@
   "lensFlagSay": "Lens baner. Dewiswch y darn rydych am adrodd amdano neu ddymuno rhywbeth ar ei gyfer.",
   "lensesOffSay": "Lensys i ffwrdd. Mae'r system yn gweithio fel arfer; mae'r ymylon yn dangos bod y gogls yn dal ymlaen.",
   "followingSay": "Yn dilyn {name}: mae popeth a wnaethant wedi'i amlinellu. Cliciwch unrhyw ddarn i weld pwy arall a'i gwnaeth.",
-  "putOnSay": "Rydych chi'n gweld yr hyn y mae'r Future Traveler yn ei weld. Pwyntiwch at unrhyw beth i weld sut mae wedi'i wneud.",
+  "putOnSay": "Rydych chi'n gweld beth mae'r Future Traveler yn ei weld. {lens}",
   "takeOffSay": "Gogls i ffwrdd.",
   "holdingSay": "Yn dal yn llonydd ar {tag}. Pwyswch Escape i ollwng.",
   "seeItAlone": "Ei weld ar ei ben ei hun",

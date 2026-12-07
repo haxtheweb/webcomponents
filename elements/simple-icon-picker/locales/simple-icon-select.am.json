@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "አዶ ይምረጡ",
+  "searchIcons": "አዶዎችን ፈልግ",
+  "noIcon": "አዶ የለም",
+  "noIconsFoundFor": "ለ\"{search}\" ምንም አዶ አልተገኘም",
+  "noIconsAvailable": "ምንም አዶ የለም",
+  "showingIcons": "{shown} ከ{total} አዶዎች"
+}

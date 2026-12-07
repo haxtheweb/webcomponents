@@ -2,7 +2,8 @@
   "reorderThisItem": "إعادة ترتيب هذا العنصر",
   "up": "لأعلى",
   "down": "لأسفل",
-  "toggleExpand": "تبديل التوسيع",
+  "showItemFields": "إظهار كل حقول هذا العنصر",
+  "hideItemFields": "إخفاء حقول هذا العنصر",
   "copyThisItem": "نسخ هذا العنصر",
   "remove": "إزالة"
 }

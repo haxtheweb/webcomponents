@@ -23,6 +23,7 @@
   "x": "X",
   "demoLabel": "За тази демонстрация",
   "demoTag": "Демо",
+  "demoOptions": "Опции на демонстрацията",
   "demoNotice": "Тук няма бекенд, затова нищо от промените ви не се запазва.",
   "demoNoticeShort": "Нищо не се запазва.",
   "githubLink": "HAX в GitHub",

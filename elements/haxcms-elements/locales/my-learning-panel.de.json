@@ -32,5 +32,8 @@
   "answered": "Beantwortet",
   "done": "Erledigt",
   "percentComplete": "{percent}% abgeschlossen",
-  "complete": "Abgeschlossen"
+  "complete": "Abgeschlossen",
+  "editorTools": "Editorwerkzeuge",
+  "showTracked": "Anzeigen, was erfasst wird",
+  "showTrackedDetail": "Markiert jeden Block auf der Seite: was zum Fortschritt zählt, was Daten sendet und was niemand deklariert hat. Nur Personen, die diese Website bearbeiten können, sehen dies."
 }

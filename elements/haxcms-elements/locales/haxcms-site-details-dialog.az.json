@@ -12,5 +12,9 @@
   "forceBrowserUpgradeDescription": "Sayt təcrübəsini yükləməzdən əvvəl daim yenilənən brauzerlər tələb et.",
   "unableToLoadSiteDetails": "Sayt təfərrüatlarını yükləmək mümkün olmadı.",
   "noSiteDetails": "Heç bir sayt təfərrüatı mövcud deyil.",
-  "save": "Saxla"
+  "save": "Saxla",
+  "changed": "dəyişib",
+  "off": "Söndürülüb",
+  "on": "Yandırılıb",
+  "titleRequired": "Sayt üçün başlıq daxil edin."
 }

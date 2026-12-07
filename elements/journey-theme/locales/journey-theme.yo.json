@@ -7,5 +7,7 @@
   "siteSections": "Àwọn abala ojú òpó",
   "pageOfTotal": "Ojú-ìwé {current} nínú {total}",
   "siteGenerated": "A ṣẹ̀dá ojú òpó ní: {date}",
-  "licenseGraphic": "Àwòrán {license}"
+  "licenseGraphic": "Àwòrán {license}",
+  "addBanner": "Fi àsíá kan kún un",
+  "addBannerHint": "Tẹ̀ ẹ́ lẹ́ẹ̀mejì, tàbí ju àwòrán kan síbí"
 }

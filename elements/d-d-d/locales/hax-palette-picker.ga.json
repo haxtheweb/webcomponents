@@ -6,5 +6,7 @@
   "currentlyActiveAndSelectedPalette": "Pailéad gníomhach agus roghnaithe faoi láthair",
   "currentlyActivePalette": "Pailéad gníomhach faoi láthair",
   "selectedPaletteToApply": "Pailéad roghnaithe le cur i bhfeidhm",
-  "paletteNumber": "Pailéad {number}"
+  "paletteNumber": "Pailéad {number}",
+  "activePaletteLabel": "Pailéad gníomhach",
+  "colorNumber": "Dath {number}"
 }

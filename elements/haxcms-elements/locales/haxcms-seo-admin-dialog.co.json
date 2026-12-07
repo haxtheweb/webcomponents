@@ -43,5 +43,10 @@
   "unableToLoadSeoSettings": "Impussibule di caricà i parametri SEO.",
   "noSeoSettings": "Nisunu parametru SEO hè dispunibule.",
   "normalizeSlugs": "Nurmalizà i slug",
-  "save": "Salvà"
+  "save": "Salvà",
+  "changed": "cambiatu",
+  "hasChanges": "hà cambiamenti",
+  "off": "Disattivatu",
+  "on": "Attivatu",
+  "seo": "SEO"
 }

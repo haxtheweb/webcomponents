@@ -41,5 +41,6 @@
   "apiLinksOpenapi": "தள API ஒப்பந்தத்தை {openapi} இல் ஆராயுங்கள்.",
   "learnMoreInTheHaxEcosystem": "HAX சூழலமைப்பில் மேலும் அறிக:",
   "dataFormatsGuide": "தரவு வடிவங்கள் வழிகாட்டி",
-  "haxAiOverview": "HAX AI மேலோட்டம்"
+  "haxAiOverview": "HAX AI மேலோட்டம்",
+  "shortcutContextLabel": "குறுக்குவழிச் சூழல்"
 }

@@ -1,0 +1,8 @@
+{
+  "selectAnIcon": "Mallattoo filadhu",
+  "searchIcons": "Mallattoolee barbaadi",
+  "noIcon": "Mallattoon hin jiru",
+  "noIconsFoundFor": "\"{search}\"f mallattoon hin argamne",
+  "noIconsAvailable": "Mallattoon argamu hin jiru",
+  "showingIcons": "Mallattoolee {total} keessaa {shown}"
+}

@@ -28,5 +28,18 @@
   "unableToDownloadSkeleton": "Ezin da gunearen eskeletoa deskargatu.",
   "saveTemplateNotConfigured": "Txantiloia gordetzeko amaiera-puntua ez dago konfiguratuta.",
   "savedToTemplates": "{siteName} txantiloietan gorde da!",
-  "unableToSaveTemplate": "Ezin da gunea txantiloi gisa gorde."
+  "unableToSaveTemplate": "Ezin da gunea txantiloi gisa gorde.",
+  "siteStatus": "Gunearen egoera",
+  "pageCheckFix": "{count} konpontzeko",
+  "pageCheckReview": "{count} berrikusteko",
+  "pageCheckClear": "Orri-egiaztapena ondo",
+  "unpublishedChanges": "{count} argitaratu gabe",
+  "published": "Argitaratua",
+  "pageCheckNotRun": "Orri-egiaztapena exekutatu gabe",
+  "runPageCheck": "Exekutatu orri-egiaztapena",
+  "archived": "Artxibatua",
+  "restore": "Leheneratu",
+  "siteRestored": "{siteName} leheneratu da",
+  "siteRestoreFailed": "Ezin da {siteName} leheneratu",
+  "siteDownloadFailed": "Ezin da {siteName} deskargatu"
 }
