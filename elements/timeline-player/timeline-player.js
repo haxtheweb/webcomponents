@@ -358,6 +358,9 @@ export class TimelinePlayer extends DDDSuper(I18NMixin(LitElement)) {
           font-size: var(--ddd-font-size-4xs);
           line-height: var(--ddd-lh-150);
         }
+        .card .body a {
+          color: var(--timeline-player-accent);
+        }
         .card .body > :first-child {
           margin-top: var(--ddd-spacing-0);
         }
@@ -421,11 +424,6 @@ export class TimelinePlayer extends DDDSuper(I18NMixin(LitElement)) {
             justify-content: flex-start;
           }
         }
-        @media (prefers-reduced-motion: no-preference) {
-          .detail {
-            scroll-behavior: smooth;
-          }
-        }
       `,
     ];
   }
@@ -435,6 +433,13 @@ export class TimelinePlayer extends DDDSuper(I18NMixin(LitElement)) {
     this._read();
     // authors (and HAX) change the list in place: follow it
     this._observer = new MutationObserver(() => this._read());
+    // the bands are laid out in pixels: redraw when the element's width changes
+    this._resize = new ResizeObserver(() => {
+      if (this.view === "bands") {
+        this.requestUpdate();
+      }
+    });
+    this._resize.observe(this);
     this._observer.observe(this, {
       childList: true,
       subtree: true,
@@ -452,6 +457,10 @@ export class TimelinePlayer extends DDDSuper(I18NMixin(LitElement)) {
     if (this._observer) {
       this._observer.disconnect();
       this._observer = null;
+    }
+    if (this._resize) {
+      this._resize.disconnect();
+      this._resize = null;
     }
     super.disconnectedCallback();
   }
@@ -483,9 +492,12 @@ export class TimelinePlayer extends DDDSuper(I18NMixin(LitElement)) {
       (changed.has("activeIndex") ||
         changed.has("zoom") ||
         changed.has("view") ||
-        (changed.has("_events") && changed.get("_events") === undefined))
+        (changed.has("_events") && changed.get("_events") === undefined) ||
+        this._trackPx !== this._scrolledTrackPx)
     ) {
-      this._scrollToActive();
+      // a new width or zoom moves every event, so follow the open one
+      this._scrolledTrackPx = this._trackPx;
+      this._scrollToActive(!this._hasScrolled);
     }
   }
 
@@ -599,7 +611,9 @@ export class TimelinePlayer extends DDDSuper(I18NMixin(LitElement)) {
     this.zoom = next;
   }
 
-  _scrollToActive() {
+  // jump straight there the first time (and when motion is reduced); glide
+  // after that, when a reader picks another event
+  _scrollToActive(jump = false) {
     this.updateComplete.then(() => {
       const detail = this.shadowRoot.querySelector(".detail");
       const ev = this._events[this.activeIndex];
@@ -609,13 +623,15 @@ export class TimelinePlayer extends DDDSuper(I18NMixin(LitElement)) {
       const track = detail.querySelector(".track");
       const x = (this._pct(ev.start.value) / 100) * track.offsetWidth;
       const left = Math.max(0, x - detail.clientWidth / 2);
-      if (typeof detail.scrollTo === "function") {
-        detail.scrollTo({
-          left,
-          behavior: prefersDDDReducedMotion() ? "auto" : "smooth",
-        });
-      } else {
+      this._hasScrolled = true;
+      if (
+        jump ||
+        prefersDDDReducedMotion() ||
+        typeof detail.scrollTo !== "function"
+      ) {
         detail.scrollLeft = left;
+      } else {
+        detail.scrollTo({ left, behavior: "smooth" });
       }
       this._syncWindow();
     });
@@ -807,6 +823,7 @@ export class TimelinePlayer extends DDDSuper(I18NMixin(LitElement)) {
       this._autoZoomValue = this._autoZoom(viewPx);
     }
     const trackPx = Math.max(viewPx, viewPx * this._effectiveZoom);
+    this._trackPx = trackPx;
     const lanes = this._lanes(trackPx);
     const laneCount = Math.max(1, ...lanes.map((l) => l + 1));
     const height = 40 + laneCount * 32;

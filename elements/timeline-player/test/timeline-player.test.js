@@ -243,6 +243,51 @@ describe("timeline-player", () => {
     );
   });
 
+  it("opens with the active event in view, however wide the band", async () => {
+    const el = await fixture(html`
+      <div style="width: 480px">
+        <timeline-player>
+          <ol>
+            <li data-start="-40000">
+              <time>40,000 BCE</time>
+              <h3>Cave walls</h3>
+            </li>
+            <li>
+              <time datetime="1969">1969</time>
+              <h3>Moon</h3>
+            </li>
+            <li>
+              <time datetime="1971">1971</time>
+              <h3>Email</h3>
+            </li>
+            <li>
+              <time datetime="1991">1991</time>
+              <h3>Web</h3>
+            </li>
+          </ol>
+        </timeline-player>
+      </div>
+    `);
+    const tp = el.querySelector("timeline-player");
+    const inView = () => {
+      const detail = tp.shadowRoot.querySelector(".detail");
+      const btn = tp.shadowRoot.querySelector(
+        `button.event[data-index="${tp.activeIndex}"]`,
+      );
+      if (!detail || !btn) {
+        return false;
+      }
+      const d = detail.getBoundingClientRect();
+      const b = btn.getBoundingClientRect();
+      return b.left >= d.left && b.left <= d.right;
+    };
+    await waitUntil(inView, "the first event is in view");
+    tp.activeIndex = 3;
+    await waitUntil(inView, "the picked event scrolls into view", {
+      timeout: 4000,
+    });
+  });
+
   it("clamps active-index to the events there are", async () => {
     element.activeIndex = 99;
     await element.updateComplete;
