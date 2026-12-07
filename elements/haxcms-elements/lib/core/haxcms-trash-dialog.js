@@ -17,7 +17,7 @@ import { adminConfirm } from "./admin/haxcms-admin-confirm.js";
 
 /**
  * `haxcms-trash-dialog`
- * Structure › Trash: the pages deleted from this site in the last 30 days
+ * Content › Trash: the pages deleted from this site in the last 30 days
  * (haxtheweb/issues#3466). Each can be put back where it was, or deleted for
  * good; the whole trash can be emptied. Deleted pages live outside the
  * served site, so they are not published or exported while they wait here.
@@ -141,7 +141,7 @@ class HAXCMSTrashDialog extends HAXCMSI18NMixin(LitElement) {
         .meta {
           display: block;
           color: var(--hax-ui-text-muted);
-          font-size: var(--ddd-font-size-4xs, 14px);
+          font-size: var(--hax-ui-admin-font-size-xs);
           overflow-wrap: anywhere;
         }
         .actions {

@@ -750,6 +750,7 @@
   "siteMenuFilesDescription": "Uploads and media",
   "siteMenuAppearanceDescription": "Theme, colors and regions",
   "dashboard": "Site dashboard",
+  "adminDashboard": "Dashboard",
   "previewDescription": "See this site as a visitor would, on the device you pick, without logging out",
   "exitPreview": "Exit preview",
   "previewDevice": "Preview device",

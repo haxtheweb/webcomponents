@@ -38,8 +38,15 @@ const COLLAPSED_KEY = "admin.railCollapsed";
  * A section's parts the rail lists: not the hidden steps (Structure's
  * import step only opens with the pages an import found).
  */
-function railChildren(section) {
-  return (section.children || []).filter((child) => !child.hidden);
+function railChildren(section, allowRoute) {
+  return (section.children || []).filter(
+    (child) =>
+      !child.hidden &&
+      // a part with its own gate (Structure, Blocks, SEO) hides with it
+      (!child.route ||
+        typeof allowRoute !== "function" ||
+        allowRoute(child.route)),
+  );
 }
 /** at or below this width the rail starts as icons and opens over the page */
 const NARROW_QUERY = "(max-width: 768px)";
@@ -135,6 +142,7 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
       siteSettings: "Site settings",
       launcherDescription: "Choose a section to manage this site.",
       advanced: "Advanced",
+      siteInfo: "Site info",
       adminSections: "Admin sections",
       appearance: "Appearance",
       appearanceDescription: "Theme, colors and regions",
@@ -142,7 +150,7 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
       structureDescription: "Add, reorder and nest pages",
       content: "Content",
       contentDescription: "Search, filter and replace across pages",
-      reports: "Site dashboard",
+      reports: "Dashboard",
       reportsDescription: "How this site is doing and what to fix next",
       about: "About",
       aboutDescription: "Help, shortcuts and API links",
@@ -186,8 +194,9 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
       viewsShow: "Show",
       viewsFilter: "Filter",
       viewsSort: "Sort",
-      featuresCms: "CMS features",
-      featuresEditor: "Editor features",
+      featuresCms: "CMS",
+      featuresEditor: "Editor",
+      toolbar: "Toolbar",
       import: "Import",
       exportPage: "Export this page",
       exportSite: "Export this site",
@@ -481,7 +490,7 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
       const resolved = resolveSiteAdminRoute(this.route);
       if (
         resolved &&
-        railChildren(resolved.section).length &&
+        railChildren(resolved.section, this.allowRoute).length &&
         !this._expanded.has(resolved.section.route)
       ) {
         // the section you are in shows its parts
@@ -1220,7 +1229,9 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
 
   /** "Includes: a, b, c" for a section's hover tooltip */
   _includesText(section) {
-    const parts = railChildren(section).map((child) => this._label(child));
+    const parts = railChildren(section, this.allowRoute).map((child) =>
+      this._label(child),
+    );
     const base = this._description(section);
     return parts.length
       ? `${base}\n${this.t.includes.replace("{list}", () => parts.join(", "))}`
@@ -1289,8 +1300,9 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
       this._go(child.route);
       return;
     }
-    const resolved = resolveSiteAdminRoute(this.route);
-    if (resolved && resolved.section.route === section.route) {
+    // a heading on the section's own page: from one of its other screens
+    // (Blocks under Features, SEO under Details) go to the page first
+    if (this.route === section.route) {
       this._reveal(child.anchor, child.key);
       return;
     }
@@ -1360,7 +1372,7 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
     const current = resolved ? resolved.section.route : this.route;
     const collapsed = this.railCollapsed;
     return sections.map((section) => {
-      const children = railChildren(section);
+      const children = railChildren(section, this.allowRoute);
       const onSection = section.route === current;
       // collapsed to icons there is no toggle, so the open section's
       // parts show and the rest stay folded

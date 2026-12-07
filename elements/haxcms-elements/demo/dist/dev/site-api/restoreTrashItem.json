@@ -1,0 +1,9 @@
+{
+  "status": 200,
+  "data": {
+    "id": "item-demo-gallery",
+    "title": "Photo gallery",
+    "slug": "welcome/photo-gallery",
+    "parent": "item-8a5bf844-d498-4f75-bf96-110eaedb42d9"
+  }
+}

@@ -1,7 +1,7 @@
 import { fixture, expect, html, waitUntil } from "@open-wc/testing";
 import "../lib/core/haxcms-trash-dialog.js";
 
-// Structure › Trash (haxtheweb/issues#3466): lists what the backend returns,
+// Content › Trash (haxtheweb/issues#3466): lists what the backend returns,
 // sends restore and purge for the right entry, and reads the trash again.
 // The site API is stubbed at the element's _call seam.
 const ENTRIES = [
