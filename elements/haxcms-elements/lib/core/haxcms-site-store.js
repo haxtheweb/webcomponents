@@ -176,66 +176,6 @@ export function iconFromPageType(type) {
   return "courseicons:learning-objectives";
 }
 
-/**
- * Dynamically injects prefetch speculation rules for sequential navigation.
- * @param {string|null} nextUrl - The URL of the next page in the outline.
- * @param {string|null} prevUrl - The URL of the previous page in the outline.
- */
-function updateSequentialPrefetch(nextUrl, prevUrl) {
-  // 1. Clean up any existing speculative rules to avoid stacking clutter
-  if (globalThis.document && globalThis.document.head) {
-    const oldScript = globalThis.document.getElementById(
-      "haxcms-speculation-rules",
-    );
-    if (oldScript) {
-      oldScript.remove();
-    }
-
-    // 2. Build out the precise list of URLs we want to target
-    const urlsToPrefetch = [];
-    if (nextUrl) urlsToPrefetch.push(nextUrl);
-    if (prevUrl) urlsToPrefetch.push(prevUrl);
-
-    // If there are no sequential pages (e.g., standalone node), exit early
-    if (urlsToPrefetch.length === 0) return;
-
-    // 3. Define the speculation rules structure
-    const rules = {
-      prefetch: [
-        {
-          where: {
-            href_matches: urlsToPrefetch,
-          },
-          eagerness: "eager",
-        },
-      ],
-    };
-
-    // 4. Inject the rule into the DOM
-    const script = globalThis.document.createElement("script");
-    script.id = "haxcms-speculation-rules";
-    script.type = "speculationrules";
-    script.textContent = JSON.stringify(rules);
-    // Security (CSP nonce / M2): the HAXcms backend serves pages with a
-    // Content-Security-Policy that drops 'unsafe-inline' from script-src in
-    // favor of a per-response nonce, so inline <script> blocks (including
-    // speculation rules) only execute when stamped with that nonce. The server
-    // exposes the nonce to same-origin JS via <meta name="csp-nonce">; read it
-    // and stamp it here so the speculation rules are authorized. Without this,
-    // Chrome blocks the inline speculation rules with a CSP violation. No-op
-    // when the meta is absent (e.g. static-published sites or local dev with
-    // CSP disabled), preserving prior behavior in those environments.
-    const nonceMeta = globalThis.document.querySelector(
-      'meta[name="csp-nonce"]',
-    );
-    if (nonceMeta && nonceMeta.content) {
-      script.nonce = nonceMeta.content;
-    }
-
-    globalThis.document.head.appendChild(script);
-  }
-}
-
 class Store {
   constructor() {
     this.badDevice = false;
@@ -1969,14 +1909,10 @@ class HAXCMSSiteStore extends HTMLElement {
       );
     }
 
-    autorun(() => {
-      const siblings = store.siblingsPrevNext;
-      // Resolve their clean slug/URL paths
-      const nextUrl = siblings && siblings.next ? siblings.next.slug : null;
-      const prevUrl = siblings && siblings.prev ? siblings.prev.slug : null;
-      // Trigger the self-updating speculation rules
-      updateSequentialPrefetch(nextUrl, prevUrl);
-    });
+    // next and previous are warmed by haxcms-site-builder (preloadPage): it
+    // fetches the page body the site actually loads. The speculation-rule
+    // prefetch of their slug documents that was here was never used by an
+    // in-site navigation (haxtheweb/issues#3468).
 
     /**
      * When editMode changes notify HAXeditor.

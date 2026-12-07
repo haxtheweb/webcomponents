@@ -657,3 +657,44 @@ describe("AppHaxSiteBars preview without a screenshot", () => {
       .exist;
   });
 });
+
+// haxtheweb/issues#3468: the card hands the shells' view transition script
+// where its preview is drawn, and asks for its site to be prerendered
+describe("AppHaxSiteBars view transition preview", () => {
+  it("marks the site link for prerendering", async () => {
+    const { fixture: fx, html: h } = await import("@open-wc/testing");
+    const el = await fx(
+      h`<app-hax-site-bar site-url="/sites/my-site/"></app-hax-site-bar>`,
+    );
+    const link = el.shadowRoot.querySelector("a.imageLink");
+    expect(link.getAttribute("data-hax-preload")).to.equal("prerender");
+  });
+  it("reports the preview's place in page coordinates", async () => {
+    const { fixture: fx, html: h } = await import("@open-wc/testing");
+    const el = await fx(
+      h`<app-hax-site-bar site-url="/sites/my-site/"></app-hax-site-bar>`,
+    );
+    const p = el.viewTransitionPreview();
+    expect(p).to.not.equal(null);
+    const box = el.shadowRoot
+      .querySelector(".cardImage")
+      .getBoundingClientRect();
+    expect(p.rect.width).to.equal(box.width);
+    expect(p.rect.height).to.equal(box.height);
+    expect(p.rect.left).to.equal(box.left + globalThis.scrollX);
+    expect(p.rect.top).to.equal(box.top + globalThis.scrollY);
+    // a placeholder preview has no picture to copy
+    expect(p.src).to.equal("");
+    expect(typeof p.radius).to.equal("string");
+  });
+  it("has nothing to hand over when the preview is not on screen", async () => {
+    const { fixture: fx, html: h } = await import("@open-wc/testing");
+    const el = await fx(
+      h`<app-hax-site-bar
+        site-url="/sites/my-site/"
+        style="position:absolute;top:-5000px"
+      ></app-hax-site-bar>`,
+    );
+    expect(el.viewTransitionPreview()).to.equal(null);
+  });
+});
