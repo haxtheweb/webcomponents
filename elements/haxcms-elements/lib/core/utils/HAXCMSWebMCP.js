@@ -24,9 +24,12 @@
  *
  * A static publish also declares search_site and remix_site in the HTML, as
  * forms with toolname/tooldescription (the declarative API; haxcms-nodejs
- * renderStaticPages), so they work before and without this module. Those
- * forms are removed before these tools are registered, so a name is only
- * ever registered once.
+ * renderStaticPages), so they work before and without this module, and
+ * registers the same tools from a script the site serves itself
+ * (haxcms-webmcp.js). Those forms are removed and that script's tools
+ * withdrawn before these tools are registered, so a name is only ever
+ * registered once. Change a tool here and in haxcms-nodejs
+ * src/lib/shared/haxcms-webmcp.js together.
  *
  * Remix: a site whose license allows derivatives can be opened as a copy in
  * HAX in the browser (browser.hax.cloud ?remix=<site address>), where the
@@ -497,6 +500,21 @@ export function removeStaticToolForms(root = globalThis.document) {
 }
 
 /**
+ * A static publish also registers these tools from a script the site serves
+ * itself (haxcms-nodejs shared/haxcms-webmcp.js), so they exist before this
+ * module loads. Mark the page as taken over (that script then registers
+ * nothing) and tell it to withdraw what it registered, so a name is only
+ * ever registered once.
+ */
+export function withdrawStaticTools(doc = globalThis.document) {
+  if (!doc || !doc.documentElement) {
+    return;
+  }
+  doc.documentElement.setAttribute("data-haxcms-webmcp", "");
+  doc.dispatchEvent(new Event("haxcms-webmcp-takeover"));
+}
+
+/**
  * Register the public tools while nobody is logged in, the editor is closed
  * and the site is not private; withdraw them as soon as that stops being
  * true. Returns a disposer for the autorun.
@@ -534,6 +552,7 @@ export function initHAXcmsWebMCP(store) {
     }
     controller = new AbortController();
     removeStaticToolForms();
+    withdrawStaticTools();
     buildPublicTools(getManifest).forEach((tool) => {
       try {
         modelContext.registerTool(tool, { signal: controller.signal });

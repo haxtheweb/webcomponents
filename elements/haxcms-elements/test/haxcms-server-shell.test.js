@@ -440,6 +440,57 @@ describe("the page title a server drew", () => {
     }
   });
 
+  it("the light DOM copy of the title is never shown, and goes when the theme draws", async () => {
+    await import("../lib/ui-components/active-item/site-active-title.js");
+    class CopiedTitleTheme extends HAXCMSLitElementTheme {
+      static get serverTakeoverTimeout() {
+        return 30;
+      }
+      render() {
+        return html`<site-active-title></site-active-title><slot></slot>`;
+      }
+    }
+    const tag = "test-shell-copied-title-theme";
+    // what haxcms-nodejs staticPages lightPageTitle adds: the drawn h1 stays
+    // in the shadow root, a text copy goes in light DOM in a slot no theme has
+    const host = parse(
+      shellMarkup(tag)
+        .replace(
+          '<header class="from-server">Server header</header>',
+          "<site-active-title><h1> Drawn   title </h1></site-active-title>",
+        )
+        .replace(
+          "<p>Page text</p>",
+          '<p>Page text</p><h1 slot="haxcms-page-title" data-haxcms-page-title>Drawn title</h1>',
+        ),
+    );
+    const theme = host.querySelector(tag);
+    try {
+      // before the theme's code: the copy is assigned to no slot, so it is
+      // not drawn; the page content stays in the default slot
+      const copy = theme.querySelector(":scope > h1[data-haxcms-page-title]");
+      expect(copy.assignedSlot).to.equal(null);
+      expect(copy.getBoundingClientRect().height).to.equal(0);
+      const content = theme.shadowRoot.querySelector("slot:not([name])");
+      expect(content.assignedElements().includes(copy)).to.equal(false);
+      globalThis.customElements.define(tag, CopiedTitleTheme);
+      expect(theme.serverPageTitle).to.equal("Drawn title");
+      await theme.updateComplete;
+      const title = theme.shadowRoot.querySelector("site-active-title");
+      await title.updateComplete;
+      expect(title.querySelector("h1").textContent.trim()).to.equal(
+        "Drawn title",
+      );
+      // the copy is gone: it can never be read as page content
+      expect(
+        theme.querySelector(":scope > h1[data-haxcms-page-title]"),
+      ).to.equal(null);
+      expect(theme.querySelector("p").textContent).to.equal("Page text");
+    } finally {
+      host.remove();
+    }
+  });
+
   it("a site-active-title outside a drawn theme starts empty", async () => {
     await import("../lib/ui-components/active-item/site-active-title.js");
     const title = globalThis.document.createElement("site-active-title");
