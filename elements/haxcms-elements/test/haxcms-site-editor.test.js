@@ -4,8 +4,14 @@
 // Direct import so istanbul instruments haxcms-site-editor.js.
 import { fixture, expect, html } from "@open-wc/testing";
 import "../lib/core/haxcms-site-editor.js";
+import { intercept } from "mobx";
 import { store } from "../lib/core/haxcms-site-store.js";
 import "@haxtheweb/hax-body/lib/hax-store.js";
+import {
+  pageDraftKey,
+  clearAllPageDrafts,
+} from "../lib/core/utils/HAXCMSPageDrafts.js";
+import { saveUnsavedWork } from "@haxtheweb/utils/lib/data-loss-trap.js";
 
 function makeManifest() {
   return {
@@ -1462,6 +1468,164 @@ describe("haxcms-site-editor _autoEnterEditModeForCreatedNode", () => {
     // second call should have torn down the first disposer
     expect(element.__autoEditDisposer).to.exist;
     // the disposer should be a new one (can't compare directly but should exist)
+  });
+});
+
+describe("haxcms-site-editor pages with unsaved edits waiting", () => {
+  let element;
+  let saved = {};
+  const toasts = [];
+  const record = (e) => toasts.push(e.detail);
+  // entering edit mode for real starts the whole HAX editor; these tests
+  // are about being sent there, so the request is counted and turned away
+  let editRequests = 0;
+  let stopIntercept = null;
+  const twoPages = () => {
+    const manifest = makeManifest();
+    manifest.items.push({
+      ...manifest.items[0],
+      id: "page-2",
+      title: "Page Two",
+      slug: "page-2",
+      order: 2,
+    });
+    return manifest;
+  };
+
+  beforeEach(async () => {
+    saved = {
+      manifest: store.manifest,
+      editMode: store.editMode,
+      activeId: store.activeId,
+      activeItemContent: store.activeItemContent,
+      appReady: store.appReady,
+    };
+    store.manifest = twoPages();
+    store.editMode = false;
+    store.appReady = true;
+    element = await fixture(html`<haxcms-site-editor></haxcms-site-editor>`);
+    element.manifest = twoPages();
+    await clearAllPageDrafts();
+    toasts.length = 0;
+    editRequests = 0;
+    stopIntercept = intercept(store, "editMode", (change) => {
+      if (change.newValue === true) {
+        editRequests += 1;
+        return null;
+      }
+      return change;
+    });
+    globalThis.addEventListener("haxcms-toast-show", record);
+  });
+
+  afterEach(async () => {
+    globalThis.removeEventListener("haxcms-toast-show", record);
+    stopIntercept();
+    if (element.__autoEditDisposer) {
+      element.__autoEditDisposer();
+      element.__autoEditDisposer = null;
+    }
+    clearTimeout(element.__autoEditSafetyTimer);
+    element.__autoEditSafetyTimer = null;
+    clearTimeout(element.__moreDraftsTimer);
+    await clearAllPageDrafts();
+    store.manifest = saved.manifest;
+    store.editMode = saved.editMode;
+    store.activeId = saved.activeId;
+    store.activeItemContent = saved.activeItemContent;
+    store.appReady = saved.appReady;
+  });
+
+  const keep = (id) =>
+    saveUnsavedWork(pageDraftKey("se-site", id), `<p>${id}</p>`, {
+      itemId: id,
+      title: id,
+    });
+
+  it("says nothing when no edits are waiting", async () => {
+    await element._notePageDrafts();
+    expect(toasts).to.have.length(0);
+  });
+
+  it("names the one page and offers to resume it", async () => {
+    await keep("page-1");
+    await element._notePageDrafts();
+    expect(toasts).to.have.length(1);
+    expect(toasts[0].text).to.contain("Page One");
+    const buttons = Array.from(toasts[0].slot.children);
+    expect(buttons.map((button) => button.textContent)).to.deep.equal([
+      "Resume editing",
+    ]);
+  });
+
+  it("offers every page when several are waiting", async () => {
+    await keep("page-1");
+    await keep("page-2");
+    // a page that is no longer in the site is not offered
+    await keep("page-gone");
+    await element._notePageDrafts();
+    expect(toasts).to.have.length(1);
+    expect(toasts[0].text).to.contain("2 pages");
+    const buttons = Array.from(toasts[0].slot.children);
+    expect(buttons.map((button) => button.textContent).sort()).to.deep.equal([
+      "Page One",
+      "Page Two",
+    ]);
+    expect(buttons.every((button) => button.tagName === "BUTTON")).to.be.true;
+    // the page just finished with is left out of the next reminder
+    toasts.length = 0;
+    await element._notePageDrafts("page-1");
+    expect(toasts[0].text).to.contain("Page Two");
+    expect(toasts[0].slot.children).to.have.length(1);
+  });
+
+  it("opens the page for editing when its button is used", async () => {
+    await keep("page-1");
+    store.activeId = "page-1";
+    store.activeItemContent = '<page-break item-id="page-1"></page-break>';
+    await element._notePageDrafts();
+    toasts[0].slot.children[0].click();
+    // the page is already on screen, so there is nothing to wait for
+    expect(editRequests).to.equal(1);
+    expect(element.__resumedDraftId).to.equal("page-1");
+    expect(element.__autoEditDisposer).to.equal(null);
+  });
+
+  it("waits for the page's own content before editing it", async () => {
+    store.activeId = "page-1";
+    store.activeItemContent = '<page-break item-id="page-1"></page-break>';
+    // page 2 is asked for while page 1 is still the one on screen
+    element._enterEditModeOnPage("page-2");
+    expect(editRequests).to.equal(0);
+    store.activeId = "page-2";
+    expect(editRequests).to.equal(0);
+    store.activeItemContent = '<page-break item-id="page-2"></page-break>';
+    expect(editRequests).to.equal(1);
+    // and only once: a later change to the page does not ask again
+    store.activeItemContent =
+      '<page-break item-id="page-2"></page-break><p></p>';
+    expect(editRequests).to.equal(1);
+    expect(element.__autoEditDisposer).to.equal(null);
+    expect(element.__autoEditSafetyTimer).to.equal(null);
+  });
+
+  it("keeps the reminder of what else waits for when editing ends", async () => {
+    // content loading for a page that is not being edited is not the end
+    // of an edit: the page picked to resume is still remembered
+    element.__resumedDraftId = "page-1";
+    store.activeItemContent = '<page-break item-id="page-2"></page-break>';
+    await element.updateComplete;
+    expect(element.__resumedDraftId).to.equal("page-1");
+    expect(element.__moreDraftsTimer).to.be.undefined;
+  });
+
+  it("shows a locked page without opening it for editing", async () => {
+    store.manifest.items[0].metadata.locked = true;
+    store.activeId = "page-1";
+    store.activeItemContent = '<page-break item-id="page-1"></page-break>';
+    element._resumePageDraft("page-1");
+    expect(element.__autoEditDisposer).to.be.undefined;
+    expect(editRequests).to.equal(0);
   });
 });
 

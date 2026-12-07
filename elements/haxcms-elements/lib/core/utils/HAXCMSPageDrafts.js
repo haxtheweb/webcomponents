@@ -147,6 +147,35 @@ export function listSitePageDrafts(siteName) {
   return listUnsavedWork(`${PREFIX}${part(siteName)}|`);
 }
 
+// how many pages with unsaved edits are offered at once
+export const PAGE_DRAFT_RESUME_MAX = 5;
+
+/**
+ * The pages a list of drafts (listSitePageDrafts) can be resumed on, in the
+ * same order: one { id, title } per draft whose page is still in the site.
+ * The title is the page's as it is now.
+ * @param {Array<Object>} drafts
+ * @param {Function} findItem (id) => the site's item, or nothing
+ * @param {string} [exceptId] a page to leave out
+ */
+export function pageDraftsToResume(drafts, findItem, exceptId = null) {
+  const pages = [];
+  (Array.isArray(drafts) ? drafts : []).forEach((draft) => {
+    const id = draft && draft.meta ? draft.meta.itemId : null;
+    if (!id || (exceptId !== null && String(exceptId) === String(id))) {
+      return;
+    }
+    const item = findItem(id);
+    if (item) {
+      pages.push({
+        id: String(id),
+        title: item.title || draft.meta.title || "",
+      });
+    }
+  });
+  return pages;
+}
+
 /** Drop every page draft in this browser (log out). */
 export function clearAllPageDrafts() {
   stopPageDraft();

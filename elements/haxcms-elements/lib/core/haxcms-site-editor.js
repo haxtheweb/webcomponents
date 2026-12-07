@@ -32,6 +32,8 @@ import {
   readPageDraft,
   clearPageDraft,
   listSitePageDrafts,
+  pageDraftsToResume,
+  PAGE_DRAFT_RESUME_MAX,
   comparablePageHTML,
 } from "./utils/HAXCMSPageDrafts.js";
 import { findTagAttrValue } from "@haxtheweb/utils/lib/safe-html.js";
@@ -168,8 +170,10 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       pageDeletedSelecting: "Page deleted {title}, selecting another page",
       createdOpenToEdit: "Created {title} — open it to edit",
       page: "page",
-      recoveredUnsavedEdits:
-        "Recovered unsaved edits to {title}. Open that page and select Edit to restore them.",
+      unsavedEditsWaiting: "Unsaved edits to {title} are kept in this browser.",
+      unsavedEditsWaitingMany:
+        "{count} pages have unsaved edits kept in this browser. Pick one to keep editing.",
+      resumeEditing: "Resume editing",
       aPreviousPage: "a previous page",
       restoredUnsavedEdits: "Restored unsaved edits to {title}",
       thisPage: "this page",
@@ -213,6 +217,8 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     this.__refreshWaitingSaves = new Map();
     // the page whose unsaved edits are being kept in this browser
     this.__draftKey = null;
+    // the page being edited because its unsaved edits were picked to resume
+    this.__resumedDraftId = null;
     this.method = "POST";
     this.editMode = false;
     this.getUserDataHeaders = {};
@@ -231,6 +237,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
         const _mobx_val_2 = toJS(store.activeItemContent);
         Promise.resolve().then(() => {
           const entering = _mobx_val_0 && !this.editMode;
+          const leaving = !_mobx_val_0 && this.editMode;
           // keep the viewer content on screen until the editable copy has
           // rendered; must start before editMode flips h-a-x to visible
           if (entering && _mobx_val_1) {
@@ -248,6 +255,19 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
           } else if (!this.editMode) {
             stopPageDraft();
             this.__draftKey = null;
+            // this page was reached from the list of pages with unsaved
+            // edits: now that it is done with, say which others still wait.
+            // Only on really leaving edit mode: this also runs for content
+            // that loads while a page is not being edited.
+            if (leaving && this.__resumedDraftId) {
+              const doneId = this.__resumedDraftId;
+              this.__resumedDraftId = null;
+              clearTimeout(this.__moreDraftsTimer);
+              this.__moreDraftsTimer = setTimeout(
+                () => this._notePageDrafts(doneId),
+                4000,
+              );
+            }
           }
         });
       }),
@@ -702,8 +722,39 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       this._merlinCreated = false;
       return;
     }
-    // tear down any prior pending auto-edit reaction so repeated page
-    // creations don't stack reactions against different nodes
+    this._enterEditModeOnPage(node.id, {
+      done: () => {
+        this._merlinCreated = false;
+      },
+      // the user can open the new page and edit manually
+      giveUp: () => {
+        this._merlinCreated = false;
+        store.toast(
+          this.t.createdOpenToEdit.replace(
+            "{title}",
+            () => node.title || this.t.page,
+          ),
+          4000,
+          {
+            hat: "random",
+            tone: "success",
+          },
+        );
+      },
+    });
+  }
+  /**
+   * Enter edit mode once a page is the one on screen: the store has
+   * adopted it as active AND the content loaded is its own. One at a time:
+   * asking for another page drops the wait for the last.
+   * @param {string} itemId
+   * @param {Object} [hooks]
+   * @param {Function} [hooks.done] edit mode was entered
+   * @param {Function} [hooks.giveUp] the page never arrived (10 seconds)
+   */
+  _enterEditModeOnPage(itemId, { done, giveUp } = {}) {
+    // tear down any prior pending auto-edit reaction so repeated requests
+    // don't stack reactions against different nodes
     if (this.__autoEditDisposer) {
       this.__autoEditDisposer();
       this.__autoEditDisposer = null;
@@ -712,10 +763,9 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       clearTimeout(this.__autoEditSafetyTimer);
       this.__autoEditSafetyTimer = null;
     }
-    const targetId = String(node.id);
+    const targetId = String(itemId);
     const finish = () => {
       store.editMode = true;
-      this._merlinCreated = false;
       if (this.__autoEditDisposer) {
         this.__autoEditDisposer();
         this.__autoEditDisposer = null;
@@ -724,44 +774,51 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
         clearTimeout(this.__autoEditSafetyTimer);
         this.__autoEditSafetyTimer = null;
       }
+      if (done) {
+        done();
+      }
     };
-    // fire once the store has adopted the new page as active AND the
+    // fire once the store has adopted the page as active AND the
     // content loaded for it (page-break item-id matches). Checking the
     // page-break id — not just "content non-empty" — is what prevents
     // importing the previous page's content (and its page-break) into
     // the HAX body, which would route the save to the wrong page.
+    // the page can already be the one on screen, in which case the
+    // reaction below matches on its first run, before autorun has handed
+    // back the disposer finish() needs: finish once it has
+    let arrived = false;
+    let watching = false;
     this.__autoEditDisposer = autorun(() => {
       const activeItem = toJS(store.activeItem);
       const content = toJS(store.activeItemContent);
       if (
+        !arrived &&
         activeItem &&
         String(activeItem.id) === targetId &&
         this._extractPageBreakItemId(content) === targetId
       ) {
-        finish();
+        arrived = true;
+        if (watching) {
+          finish();
+        }
       }
     });
-    // safety net: if the store hasn't adopted the new page + content in
+    watching = true;
+    if (arrived) {
+      finish();
+    }
+    // safety net: if the store hasn't adopted the page + content in
     // time, abandon auto-edit rather than risk editing the wrong page.
-    // The user can open the new page and edit manually.
     this.__autoEditSafetyTimer = setTimeout(() => {
       if (!this.__autoEditDisposer) {
         return;
       }
-      this._merlinCreated = false;
       this.__autoEditDisposer();
       this.__autoEditDisposer = null;
-      store.toast(
-        this.t.createdOpenToEdit.replace(
-          "{title}",
-          () => node.title || this.t.page,
-        ),
-        4000,
-        {
-          hat: "random",
-          tone: "success",
-        },
-      );
+      this.__autoEditSafetyTimer = null;
+      if (giveUp) {
+        giveUp();
+      }
     }, 10000);
   }
   /**
@@ -1867,6 +1924,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     if (this.windowControllers) {
       this.windowControllers.abort();
     }
+    clearTimeout(this.__moreDraftsTimer);
     if (
       this._contentReadyHandler &&
       HAXStore.activeHaxBody &&
@@ -2229,10 +2287,13 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     return flushPageDraft();
   }
   /**
-   * When the editor starts, say where unsaved edits from an earlier visit
-   * are waiting; they are offered back when that page is edited.
+   * Say which pages have unsaved edits waiting in this browser, each with
+   * a button that goes to the page and opens it for editing, where the
+   * edits are offered back. Shown when the editor starts, and again after
+   * a page reached from here is done with while others still wait.
+   * @param {string} [exceptId] a page to leave out (the one just edited)
    */
-  async _notePageDrafts() {
+  async _notePageDrafts(exceptId = null) {
     const manifest = toJS(store.manifest);
     const siteName =
       this._siteName() ||
@@ -2242,17 +2303,77 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     if (!siteName) {
       return;
     }
-    const drafts = await listSitePageDrafts(siteName);
-    if (drafts.length === 0) {
+    const waiting = pageDraftsToResume(
+      await listSitePageDrafts(siteName),
+      (id) => store.findItem(id),
+      exceptId,
+    );
+    // editing started while the list was read: this is not the moment
+    if (waiting.length === 0 || store.editMode) {
       return;
     }
-    const meta = drafts[0].meta || {};
-    const title = meta.title || this.t.aPreviousPage;
-    store.toast(
-      this.t.recoveredUnsavedEdits.replace("{title}", () => title),
-      6000,
-      { fire: true, hat: "save", tone: "info" },
+    const actions = globalThis.document.createDocumentFragment();
+    waiting.slice(0, PAGE_DRAFT_RESUME_MAX).forEach((page) => {
+      const resume = globalThis.document.createElement("button");
+      resume.type = "button";
+      resume.textContent =
+        waiting.length === 1
+          ? this.t.resumeEditing
+          : page.title || this.t.aPreviousPage;
+      resume.addEventListener("click", () => {
+        this._resumePageDraft(page.id);
+      });
+      actions.appendChild(resume);
+    });
+    const message =
+      waiting.length === 1
+        ? this.t.unsavedEditsWaiting.replace(
+            "{title}",
+            () => waiting[0].title || this.t.aPreviousPage,
+          )
+        : this.t.unsavedEditsWaitingMany.replace("{count}", () =>
+            String(waiting.length),
+          );
+    store.toast(message, 15000, {
+      fire: true,
+      hat: "save",
+      tone: "info",
+      slot: actions,
+    });
+  }
+  /**
+   * Go to a page with unsaved edits waiting and open it for editing; the
+   * edits are offered back there (_startPageDraft).
+   * @param {string} itemId
+   */
+  _resumePageDraft(itemId) {
+    const item = store.findItem(itemId);
+    if (!item || store.editMode) {
+      return;
+    }
+    globalThis.dispatchEvent(
+      new CustomEvent("haxcms-toast-hide", {
+        bubbles: true,
+        composed: true,
+        cancelable: false,
+        detail: false,
+      }),
     );
+    const activeItem = toJS(store.activeItem);
+    if (!activeItem || String(activeItem.id) !== String(item.id)) {
+      globalThis.history.pushState({}, null, item.slug);
+      globalThis.dispatchEvent(new PopStateEvent("popstate"));
+    }
+    // a locked page is shown, not opened: unlocking it comes first
+    if (item.metadata && item.metadata.locked) {
+      return;
+    }
+    this._enterEditModeOnPage(item.id, {
+      done: () => {
+        // say what else is waiting once this page is done with
+        this.__resumedDraftId = String(item.id);
+      },
+    });
   }
   /**
    * The page just opened for editing: once its saved content is in the

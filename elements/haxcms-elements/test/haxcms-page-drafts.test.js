@@ -10,6 +10,7 @@ import {
   clearPageDraft,
   listSitePageDrafts,
   clearAllPageDrafts,
+  pageDraftsToResume,
 } from "../lib/core/utils/HAXCMSPageDrafts.js";
 import { saveUnsavedWork } from "@haxtheweb/utils/lib/data-loss-trap.js";
 
@@ -133,6 +134,53 @@ describe("HAXCMSPageDrafts", () => {
     expect((await readPageDraft("site", "item-1")).value).to.equal(
       "<p>edited</p>",
     );
+  });
+
+  it("keeps a draft for each page edited, one after another", async () => {
+    // one hax-body shows every page: editing a second page must not drop
+    // or overwrite the copy kept for the first
+    body = fakeBody("<p>page one</p>");
+    startPageDraft({ siteName: "site", item, body, idleMs: 100000 });
+    body.edit("<p>page one edited</p>");
+    await flushPageDraft();
+    const second = { id: "item-2", title: "Lesson 2", slug: "lesson-2" };
+    // eslint-disable-next-line haxtheweb-html/unsanitized-html-sink -- static test markup
+    body.innerHTML = "<p>page two</p>";
+    body.changes = 0;
+    startPageDraft({ siteName: "site", item: second, body, idleMs: 100000 });
+    body.edit("<p>page two edited</p>");
+    await flushPageDraft();
+    const drafts = await listSitePageDrafts("site");
+    expect(drafts.map((draft) => draft.meta.itemId).sort()).to.deep.equal([
+      "item-1",
+      "item-2",
+    ]);
+    expect((await readPageDraft("site", "item-1")).value).to.equal(
+      "<p>page one edited</p>",
+    );
+    expect((await readPageDraft("site", "item-2")).value).to.equal(
+      "<p>page two edited</p>",
+    );
+  });
+
+  it("says which pages drafts can be resumed on", () => {
+    const drafts = [
+      { meta: { itemId: "b", title: "Old B" } },
+      { meta: { itemId: "gone", title: "Deleted" } },
+      { meta: { itemId: "a", title: "A" } },
+      { meta: {} },
+    ];
+    const items = { a: { id: "a", title: "" }, b: { id: "b", title: "B" } };
+    const findItem = (id) => items[id];
+    // same order, the page's title as it is now, pages no longer there out
+    expect(pageDraftsToResume(drafts, findItem)).to.deep.equal([
+      { id: "b", title: "B" },
+      { id: "a", title: "A" },
+    ]);
+    expect(pageDraftsToResume(drafts, findItem, "b")).to.deep.equal([
+      { id: "a", title: "A" },
+    ]);
+    expect(pageDraftsToResume(null, findItem)).to.deep.equal([]);
   });
 
   it("lists one site's drafts and clears everything on log out", async () => {
