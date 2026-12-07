@@ -160,6 +160,7 @@ class HAXCMSOutlineEditorDialog extends HaxcmsAdminSectionMixin(
                 type="button"
                 @click="${this._saveTap}"
                 class="hax-modal-btn"
+                data-testid="haxcms-outline-editor-dialog-save"
               >
                 ${this.t.saveOutline}
               </button>

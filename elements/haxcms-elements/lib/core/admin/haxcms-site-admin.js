@@ -1878,6 +1878,7 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
           ?disabled="${!canDiscard || busy}"
           aria-keyshortcuts="Control+Shift+/"
           data-shortcut="Ctrl⇧/"
+          data-testid="haxcms-site-admin-discard"
           @click="${this._discard}"
         >
           ${this.t.discard}
@@ -1888,6 +1889,7 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
           ?disabled="${!this._canSave || busy}"
           aria-keyshortcuts="Control+Shift+S"
           data-shortcut="Ctrl⇧S"
+          data-testid="haxcms-site-admin-save"
           @click="${this._save}"
         >
           ${busy ? this.t.saving : this.t.save}

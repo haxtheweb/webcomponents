@@ -272,6 +272,7 @@ export class HAXCMSAdminConfirm extends I18NMixin(LitElement) {
             <button
               type="button"
               class="hax-ui-btn ghost cancel"
+              data-testid="haxcms-admin-confirm-cancel"
               @click="${this._cancel}"
             >
               <simple-icon-lite
@@ -283,6 +284,7 @@ export class HAXCMSAdminConfirm extends I18NMixin(LitElement) {
             <button
               type="submit"
               class="hax-ui-btn ${this.danger ? "danger-fill" : "primary"} ok"
+              data-testid="haxcms-admin-confirm-ok"
               ?disabled="${!this._canConfirm()}"
             >
               <simple-icon-lite

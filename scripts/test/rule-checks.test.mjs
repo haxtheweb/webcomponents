@@ -24,6 +24,7 @@ import {
   registryFindings,
   blockFindings,
   elementBundlerFindings,
+  testIdFindings,
 } from "../rule-checks.mjs";
 
 test("typescript: flags .ts, .tsx, .mts and .cts, allows .d.ts and .js", () => {
@@ -473,4 +474,32 @@ test("ddd-block: instructional blocks draw the DDD block frame, themselves or th
     {},
   );
   assert.equal(orphan.length, 1);
+});
+
+test("test-ids: kebab-case, named for the element, written once per file", () => {
+  const file = "elements/hax-tray/lib/hax-tray.js";
+  const ok = [
+    'class T { static get tag() { return "hax-tray"; } }',
+    'html`<button data-testid="hax-tray-content-add"></button>',
+    '<button data-testid="hax-tray-popular-${gizmo.tag}"></button>',
+    "<button data-testid='hax-tray-media'></button>`",
+  ].join("\n");
+  assert.deepEqual(testIdFindings(file, ok), []);
+  const bad = [
+    'class T { static get tag() { return "hax-tray"; } }',
+    '<button data-testid="hax-tray-save"></button>',
+    '<button data-testid="hax-tray-save"></button>',
+    '<button data-testid="HaxTray_Save"></button>',
+    '<button data-testid="outline-designer-save"></button>',
+  ].join("\n");
+  const got = testIdFindings(file, bad);
+  assert.equal(got.length, 3, got.join("\n"));
+  assert.match(got[0], /:3: .*already written on line 2/);
+  assert.match(got[1], /:4: .*not kebab-case/);
+  assert.match(got[2], /:5: .*does not start with the element/);
+  // a file that defines no tag (a mixin, a helper) skips the prefix check only
+  assert.deepEqual(
+    testIdFindings("elements/x/lib/Mixin.js", '<b data-testid="any-name"></b>'),
+    [],
+  );
 });
