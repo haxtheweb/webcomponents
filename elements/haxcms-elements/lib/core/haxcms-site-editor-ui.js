@@ -9319,6 +9319,13 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
   }
   _toggleEditMode() {
     store.playSound("click");
+    // leaving edit mode sends the save: take the copy kept in this browser
+    // now, while the edits are still in the editor. Once edit mode is off
+    // the page is no longer watched, so a save pressed within seconds of
+    // the last change would otherwise fail with nothing kept.
+    if (this.editMode) {
+      flushPageDraft();
+    }
     this.editMode = !this.editMode;
     // save button shifted to edit
     if (!this.editMode) {
