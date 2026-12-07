@@ -292,10 +292,18 @@ function cmdPreflight() {
       errors.push(`${name}: on ${branch}, the release pushes ${entry.branch}`);
     }
     if (git(dir, ["status", "--porcelain"]).length) {
-      // ubiquity commits everything in a checkout (git add -A), on purpose
-      warnings.push(
-        `${name}: uncommitted changes will go out with the release`,
-      );
+      if (entry.phase === "source") {
+        // a release copies from it and names the commit it copied, so what is
+        // copied has to be that commit
+        errors.push(
+          `${name}: uncommitted changes; a release copies from this checkout, so commit or stash them first`,
+        );
+      } else {
+        // ubiquity commits everything in a checkout (git add -A), on purpose
+        warnings.push(
+          `${name}: uncommitted changes will go out with the release`,
+        );
+      }
     }
     if (
       entry.tag === "commit-and-tag-version" &&
@@ -571,11 +579,13 @@ function cmdSatellites() {
 function cmdPlan() {
   const version = releaseVersion() || "(no .version)";
   console.log(`Release ${version}, checkouts under ${ROOT}\n`);
-  ["core", "satellite"].forEach((phase) => {
+  ["core", "source", "satellite"].forEach((phase) => {
     console.log(
       phase === "core"
         ? "Core (ubiquity-push.sh steps 0-6):"
-        : "Satellites (step 7, after `landed`):",
+        : phase === "source"
+          ? "Sources (read and copied from, never committed or tagged):"
+          : "Satellites (step 7, after `landed`):",
     );
     NETWORK.repos
       .filter((e) => e.phase === phase)
@@ -588,7 +598,9 @@ function cmdPlan() {
         ]
           .filter(Boolean)
           .join(", ");
-        console.log(`  ${e.repo} (${e.branch}): ${what || "commit and push"}`);
+        console.log(
+          `  ${e.repo} (${e.branch}): ${e.phase === "source" ? e.copiedBy : what || "commit and push"}`,
+        );
       });
   });
   console.log("\nExcluded:");

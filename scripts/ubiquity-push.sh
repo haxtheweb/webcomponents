@@ -357,6 +357,29 @@ fi
 cp ~/haxtheweb/webcomponents/elements/haxcms-elements/lib/themes.json ~/haxtheweb/haxcms-nodejs/src/coreConfig/themes.json
 cp ~/haxtheweb/webcomponents/elements/haxcms-elements/lib/themes.json ~/haxtheweb/haxcms-php/system/coreConfig/themes.json
 
+## STEP 3.2 THE HAXCMS CONTRACT INTO BOTH BACKENDS (haxtheweb/issues#3450)
+# What every HAX backend carries, copied from its one source so the two never
+# drift (compiled assets went over in STEP 2, themes.json in STEP 3):
+# - the site and system OpenAPI specs: haxcms-nodejs is the source and
+#   haxcms-php gets byte-identical copies. The release gate (STEP 4.5) checks
+#   that both serve this contract.
+# - the plugin spec, its schemas, reference engine, conformance suite and the
+#   shipped core plugins: haxcms-plugins (main) is the source. Its
+#   scripts/contract-copy.mjs replaces each backend's copy whole and writes
+#   CONTRACT.json, the commit copied with a SHA-256 per file. It refuses a
+#   checkout with uncommitted changes, so the commit it names is what went out.
+#   Each backend's CI (plugin-spec-copy.yml) then fails any change that edits
+#   the copy by hand; STEP 5 commits the copies with the rest.
+cp ~/haxtheweb/haxcms-nodejs/src/openapi/site-spec.yaml ~/haxtheweb/haxcms-php/system/backend/php/lib/siteRoutes/openapi/site-spec.yaml
+cp ~/haxtheweb/haxcms-nodejs/src/openapi/system-spec.yaml ~/haxtheweb/haxcms-php/system/backend/php/lib/systemRoutes/openapi/system-spec.yaml
+enter ~/haxtheweb/haxcms-plugins
+git pull --ff-only origin main || stop "haxcms-plugins could not fast-forward to origin/main; nothing was committed or tagged" \
+  "bring ~/haxtheweb/haxcms-plugins to origin/main (it is only copied from, never committed to by a release), then rerun"
+node scripts/contract-copy.mjs ~/haxtheweb/haxcms-nodejs/src/lib/plugins/spec || stop "the plugin spec was not copied into haxcms-nodejs; nothing was committed or tagged" \
+  "read the contract-copy error above (often: uncommitted changes in ~/haxtheweb/haxcms-plugins), fix it, then rerun"
+node scripts/contract-copy.mjs ~/haxtheweb/haxcms-php/system/backend/php/lib/plugins/spec || stop "the plugin spec was not copied into haxcms-php; nothing was committed or tagged" \
+  "read the contract-copy error above, fix it, then rerun"
+
 ## STEP 3.5 OUTLINE-DESIGNER -> SAVEOUTLINE CONTRACT FIXTURE
 # Both backends replay real outline-designer output through their saveOutline
 # in a contract test. Recapture that output from the designer in this monorepo
