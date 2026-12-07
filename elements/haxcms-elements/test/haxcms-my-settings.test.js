@@ -29,6 +29,19 @@ describe("haxcms-my-settings", () => {
   beforeEach(() => clearAllPreferences());
   after(() => clearAllPreferences());
 
+  it("waits for the shown view's code before it counts as drawn", async () => {
+    const el = await fixture(
+      html`<haxcms-my-settings user-name="ada"></haxcms-my-settings>`,
+    );
+    // fixture() awaits updateComplete: the builder is already there, with
+    // no polling, however slowly its code loaded
+    expect(el.shadowRoot.querySelector("rpg-character-builder")).to.exist;
+    el.view = "saved";
+    await el.updateComplete;
+    // its tag is in the template from the start; its code is what loads
+    expect(customElements.get("haxcms-browser-settings")).to.exist;
+  });
+
   it("opens on the person's character: Character, Privacy, Saved on this browser", async () => {
     expect(MY_SETTINGS_VIEWS).to.deep.equal(["character", "privacy", "saved"]);
     const el = await fixture(
@@ -94,6 +107,7 @@ describe("haxcms-my-settings", () => {
     expect(loadAvatarCode("ada", {})).to.equal(SAVED);
     expect(heard.toasts).to.deep.equal(["Character saved."]);
     // shown again, it starts from what was saved
+    await el.updateComplete;
     await waitUntil(
       () => el.shadowRoot.querySelector("rpg-character-builder") !== first,
       "builder renewed",

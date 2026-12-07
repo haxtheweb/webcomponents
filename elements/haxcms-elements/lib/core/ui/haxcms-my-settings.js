@@ -101,8 +101,25 @@ export class HaxcmsMySettings extends I18NMixin(DDDSuper(LitElement)) {
       super.updated(changed);
     }
     if (changed.has("view")) {
-      this._load(this.view);
+      this.__viewLoading = this._load(this.view);
     }
+  }
+  /**
+   * Resolves once the shown view is drawn, including the code it loads the
+   * first time (the character builder pulls in a large set of modules), so
+   * a caller or a test waits on one thing instead of polling for it.
+   */
+  async getUpdateComplete() {
+    let result = await super.getUpdateComplete();
+    while (this.__viewLoading) {
+      const loading = this.__viewLoading;
+      await loading.catch(() => {});
+      if (this.__viewLoading === loading) {
+        this.__viewLoading = null;
+      }
+      result = await super.getUpdateComplete();
+    }
+    return result;
   }
   /** the views this person has: Character needs someone signed in */
   get views() {
@@ -146,11 +163,11 @@ export class HaxcmsMySettings extends I18NMixin(DDDSuper(LitElement)) {
       );
       this._done(this.t.characterSaved);
       // a fresh builder on what was saved, for when it is shown again
-      this._newBuilder();
+      this.__viewLoading = this._newBuilder();
     });
     builder.addEventListener("rpg-character-builder-cancel", (e) => {
       e.stopPropagation();
-      this._newBuilder();
+      this.__viewLoading = this._newBuilder();
       this._done();
     });
     this._builder = builder;
