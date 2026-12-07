@@ -137,13 +137,12 @@ describe("keyboard flow: outline-designer page operations", () => {
     expect(focusedRowId()).to.equal("b");
   });
 
-  it("Delete marks a page (and its sub-pages) for deletion; Delete again restores", async () => {
+  it("Delete marks a page (not its sub-pages) for deletion; Delete again restores", async () => {
     // focus is on Alpha, which has a child
     await press("Delete");
     await settleOutline();
     const marked = el.items.filter((i) => i.delete).map((i) => i.id);
-    expect(marked).to.include("a");
-    expect(marked).to.include("a1");
+    expect(marked).to.deep.equal(["a"]);
     // the change is staged, not applied: the row is still in the outline
     expect(el.items.find((i) => i.id === "a")).to.exist;
     // focus is still on a visible row

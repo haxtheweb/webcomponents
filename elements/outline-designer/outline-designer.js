@@ -43,7 +43,10 @@ const TOUCH_HOLD_MS = 350;
 const FOLD_HOLD_MS = 700;
 // distance from the scroll container edge that starts auto-scrolling
 const AUTOSCROLL_EDGE = 40;
-const MAX_DEPTH = 20;
+// the deepest a page may sit: 10 levels, the same cap both backends keep
+// (haxtheweb/issues#3466). MAX_DEPTH is the deepest indent, counted from 0.
+const MAX_LEVELS = 10;
+const MAX_DEPTH = MAX_LEVELS - 1;
 const DENSITIES = ["compact", "default", "roomy"];
 // a setting shared with the site reports (one list density per browser)
 const DENSITY_KEY = "admin.listDensity";
@@ -1511,6 +1514,7 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
       alreadyLast: "{title} is already last in its group.",
       nothingAbove:
         "There is no page above {title} at its level to put it inside.",
+      tooDeep: "Pages can be nested at most {max} levels deep.",
       alreadyTop: "{title} is already at the top level.",
       movedUp: "Moved {title} up",
       movedDown: "Moved {title} down",
@@ -2437,10 +2441,9 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
     this.selectedPages.forEach((pageId) => {
       const index = this.items.findIndex((item) => item.id === pageId);
       if (index !== -1 && !this.isLocked(index)) {
+        // only the page itself: saving moves its children up one level,
+        // into its place (haxtheweb/issues#3466)
         this.items[index].delete = true;
-        if (this.hasChildren(this.items[index].id)) {
-          this.recurseAction(this.items[index].id, "delete", true);
-        }
       }
     });
     this.selectedPages = [];
@@ -3668,19 +3671,53 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
     );
   }
 
-  /**
-   * The page marked for deletion that a page sits in (itself or an
-   * ancestor), if any. Saving deletes it and moves any kept page left
-   * inside it to the top level, so nothing new may go into it.
-   */
-  _deletedFrom(id) {
+  // the level a page sits at: 1 at the top level
+  _levelOf(id) {
+    let level = 0;
+    const seen = new Set();
     let item = id ? this.items.find((i) => i.id === id) : null;
-    while (item) {
-      if (item.delete) return item;
-      const parent = item.parent;
+    while (item && !seen.has(item.id)) {
+      seen.add(item.id);
+      level++;
+      const parent = parentKey(item.parent);
       item = parent ? this.items.find((i) => i.id === parent) : null;
     }
-    return null;
+    return level;
+  }
+
+  // how many levels a page's branch spans: 1 for a page with no children
+  _branchHeight(id) {
+    let height = 0;
+    let level = [id];
+    const seen = new Set([id]);
+    while (level.length) {
+      height++;
+      const ids = new Set(level);
+      level = this.items
+        .filter((i) => ids.has(parentKey(i.parent)) && !seen.has(i.id))
+        .map((i) => i.id);
+      level.forEach((childId) => seen.add(childId));
+    }
+    return height;
+  }
+
+  // whether putting page id inside parentId would nest part of its branch
+  // past MAX_LEVELS, deeper than it sits now
+  _tooDeepUnder(parentId, id) {
+    const height = this._branchHeight(id);
+    const after = this._levelOf(parentId) + height;
+    const now = this._levelOf(id) + height - 1;
+    return after > MAX_LEVELS && after > now;
+  }
+
+  /**
+   * The page itself when it is marked for deletion. Saving deletes it and
+   * moves the pages inside it up one level, into its place, so nothing new
+   * may go into it; a kept page inside it can still take new pages.
+   */
+  _deletedFrom(id) {
+    const item = id ? this.items.find((i) => i.id === id) : null;
+    return item && item.delete ? item : null;
   }
 
   // says why a page cannot go there; true when it cannot
@@ -4489,11 +4526,14 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
     return this._withMotion(
       () => {
         const before = { parent: item.parent, order: item.order };
+        this.__refusedTooDeep = false;
         this.itemOp(index, action);
         const changed =
           item.parent !== before.parent || item.order !== before.order;
         let message;
-        if (!changed) {
+        if (!changed && this.__refusedTooDeep) {
+          message = this.t.tooDeep.replace("{max}", () => MAX_LEVELS);
+        } else if (!changed) {
           message = {
             up: this.t.alreadyFirst,
             down: this.t.alreadyLast,
@@ -4621,7 +4661,8 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
     const message = restoring
       ? this.t.restored.replace("{title}", () => item.title)
       : this.t.markedPage.replace("{title}", () => item.title);
-    const flips = this._subtreeIds(index);
+    // only this page turns over: its children stay and move up on save
+    const flips = [item.id];
     const gone = this.hideDelete && !restoring;
     const neighbour = gone ? this._neighbourOutside(flips) : null;
     return this._withMotion(
@@ -4636,19 +4677,6 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
       },
       { undo: true, flips, rows: this.hideDelete },
     );
-  }
-
-  // a page and every page under it, in outline order
-  _subtreeIds(index) {
-    const item = this.items[index];
-    if (!item) return [];
-    const ids = [item.id];
-    const depth = parseInt(item.indent) || 0;
-    for (let i = index + 1; i < this.items.length; i++) {
-      if ((parseInt(this.items[i].indent) || 0) <= depth) break;
-      ids.push(this.items[i].id);
-    }
-    return ids;
   }
 
   // the visible row after (or else before) a set of rows that will go
@@ -4674,9 +4702,7 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
       const index = this.items.findIndex((i) => i.id === id);
       if (index !== -1 && !this.isLocked(index)) {
         count++;
-        this._subtreeIds(index).forEach((sub) => {
-          if (!flips.includes(sub)) flips.push(sub);
-        });
+        if (!flips.includes(id)) flips.push(id);
       }
     });
     if (!count) return;
@@ -5994,7 +6020,12 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
               this.items[index].delete = value;
               break;
             case "lock":
-              this.items[index].metadata.locked = value;
+              if (this.items[index].metadata.locked !== value) {
+                this.items[index].metadata.locked = value;
+                if (!this.items[index].new) {
+                  this.items[index].modified = true;
+                }
+              }
               break;
           }
         }
@@ -6043,6 +6074,11 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
           }
           case "lock":
             this.items[index].metadata.locked = true;
+            // a lock is a change to save: without this the Structure dialog
+            // finds nothing to send (haxtheweb/issues#3466)
+            if (!this.items[index].new) {
+              this.items[index].modified = true;
+            }
             if (this.hasChildren(this.items[index].id)) {
               this.recurseAction(
                 this.items[index].id,
@@ -6053,27 +6089,13 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
             break;
           case "delete":
             if (this.items[index].delete) {
+              // restoring a page restores only that page; one left inside a
+              // page still marked for deletion moves up a level on save
               this.items[index].delete = false;
-              // a kept page cannot stay inside a deleted one: saving would
-              // delete the parent and move this page to the top level, so
-              // restoring it restores the pages above it as well
-              let up = this.items.find(
-                (i) => i.id === this.items[index].parent,
-              );
-              while (up) {
-                if (up.delete) up.delete = false;
-                const next = up.parent;
-                up = next ? this.items.find((i) => i.id === next) : null;
-              }
             } else {
+              // only the page itself: saving moves its children up one
+              // level, into its place (haxtheweb/issues#3466)
               this.items[index].delete = true;
-            }
-            if (this.hasChildren(this.items[index].id)) {
-              this.recurseAction(
-                this.items[index].id,
-                action,
-                this.items[index].delete,
-              );
             }
             break;
           case "add":
@@ -6100,6 +6122,10 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
               }
             }
             if (sibling && !item.delete && this._blockedByDeleted(sibling.id)) {
+              sibling = null;
+            }
+            if (sibling && this._tooDeepUnder(sibling.id, item.id)) {
+              this.__refusedTooDeep = true;
               sibling = null;
             }
             if (sibling) {
@@ -6210,6 +6236,9 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
         // has to be on its own bc we block ALL actions if we are locked
       } else if (action === "lock") {
         this.items[index].metadata.locked = false;
+        if (!this.items[index].new) {
+          this.items[index].modified = true;
+        }
         if (this.hasChildren(this.items[index].id)) {
           this.recurseAction(
             this.items[index].id,

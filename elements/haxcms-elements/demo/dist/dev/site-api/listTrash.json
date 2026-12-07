@@ -1,0 +1,47 @@
+{
+  "status": 200,
+  "data": {
+    "items": [
+      {
+        "id": "item-demo-gallery-1796660000-3fa2c1",
+        "itemId": "item-demo-gallery",
+        "title": "Photo gallery",
+        "slug": "welcome/photo-gallery",
+        "parent": "item-8a5bf844-d498-4f75-bf96-110eaedb42d9",
+        "deletedAt": 1796586120,
+        "deletedBy": "btopro",
+        "via": "saveOutline"
+      },
+      {
+        "id": "item-demo-syllabus-1796400000-9b7d04",
+        "itemId": "item-demo-syllabus",
+        "title": "Old syllabus (fall)",
+        "slug": "old-syllabus-fall",
+        "parent": null,
+        "deletedAt": 1796306700,
+        "deletedBy": "btopro",
+        "via": "deleteNode"
+      },
+      {
+        "id": "item-demo-week-3-1795900000-c0e118",
+        "itemId": "item-demo-week-3",
+        "title": "Week 3 reading",
+        "slug": "roadmap/week-3-reading",
+        "parent": "item-06108b56-48b5-4c50-b262-81659edc750e",
+        "deletedAt": 1795797000,
+        "deletedBy": "Demo Author",
+        "via": "saveOutline"
+      },
+      {
+        "id": "item-demo-draft-1795000000-5e61aa",
+        "itemId": "item-demo-draft",
+        "title": "",
+        "slug": "untitled-draft",
+        "parent": null,
+        "deletedAt": 1794733920,
+        "deletedBy": "",
+        "via": "deleteNode"
+      }
+    ]
+  }
+}

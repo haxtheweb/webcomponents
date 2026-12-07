@@ -149,3 +149,43 @@ describe("page-break: page details in edit mode", () => {
     await el.updateComplete;
   });
 });
+
+// haxtheweb/issues#3466: a title cleared in Page details saved nothing (the
+// heading kept the old text and gave it back on the next load)
+describe("page-break: a cleared title", () => {
+  it("becomes New page, and the heading follows", async () => {
+    const wrap = await fixture(
+      html`<div>
+        <page-break title="Old title"></page-break>
+        <h2>Old title</h2>
+      </div>`,
+    );
+    const el = wrap.querySelector("page-break");
+    await waitUntil(() => el.target, "heading linked");
+    el.title = "";
+    await el.updateComplete;
+    expect(el.title).to.equal("New page");
+    expect(el.getAttribute("title")).to.equal("New page");
+    expect(wrap.querySelector("h2").innerText).to.equal("New page");
+  });
+
+  it("leaves the title alone while the heading itself is emptied", async () => {
+    const wrap = await fixture(
+      html`<div>
+        <page-break title="Typing"></page-break>
+        <h2>Typing</h2>
+      </div>`,
+    );
+    const el = wrap.querySelector("page-break");
+    await waitUntil(() => el.target, "heading linked");
+    el.remoteHeadingobserver.observe(el.target, {
+      childList: true,
+      characterData: true,
+      subtree: true,
+    });
+    wrap.querySelector("h2").innerText = "";
+    await waitUntil(() => el.title === "", "title follows the heading");
+    await el.updateComplete;
+    expect(el.title).to.equal("");
+  });
+});

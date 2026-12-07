@@ -231,15 +231,11 @@ function outlineProblems(items, original) {
       }
     });
   });
-  // deleting a page deletes everything under it (the backend would move
-  // kept children of a deleted page to the top level)
+  // deleting a page deletes only that page: the backend moves its kept
+  // children up one level, into its place (haxtheweb/issues#3466)
   items.forEach((item) => {
     if (item.delete !== undefined && typeof item.delete !== "boolean") {
       problems.push(`${item.id} delete is ${JSON.stringify(item.delete)}`);
-    }
-    const p = parentOf(item);
-    if (p !== null && byId.get(p).delete === true && item.delete !== true) {
-      problems.push(`${item.id} is kept but its parent ${p} is deleted`);
     }
   });
   // every change to an existing page is flagged, and nothing else changed
@@ -457,28 +453,57 @@ describe("outline-designer data integrity", () => {
       expect(shape(items)).to.contain("A2b@2 Copy of A2@1");
     });
 
-    it("deletes a page with everything under it, and restores it", async () => {
+    it("deletes only the page, not the pages under it, and restores it", async () => {
       let items = await run(() =>
         element.itemOp(index(element, "A2"), "delete"),
       );
+      // the backend moves A2a and A2b up into A2's place on save
       expect(items.filter((i) => i.delete).map((i) => i.id)).to.deep.equal([
         "A2",
-        "A2a",
-        "A2b",
       ]);
       items = await run(() => element.itemOp(index(element, "A2"), "delete"));
       expect(items.some((i) => i.delete)).to.equal(false);
     });
 
-    it("restoring a page inside a deleted page restores the pages above it", async () => {
+    it("restoring a page restores only that page", async () => {
       await run(() => element.itemOp(index(element, "A"), "delete"));
+      await run(() => element.itemOp(index(element, "A2a"), "delete"));
       const items = await run(() =>
         element.itemOp(index(element, "A2a"), "delete"),
       );
-      const kept = items.filter((i) => !i.delete).map((i) => i.id);
-      expect(kept.includes("A2a")).to.equal(true);
-      expect(kept.includes("A2")).to.equal(true);
-      expect(kept.includes("A")).to.equal(true);
+      expect(items.filter((i) => i.delete).map((i) => i.id)).to.deep.equal([
+        "A",
+      ]);
+    });
+
+    it("locking a page from its row marks it changed, so Structure saves it", async () => {
+      const items = await run(() =>
+        element.itemOp(index(element, "B"), "lock"),
+      );
+      const b = items.find((i) => i.id === "B");
+      expect(b.metadata.locked).to.equal(true);
+      expect(b.modified).to.equal(true);
+    });
+
+    it("will not indent a page past 10 levels", async () => {
+      // a chain under E, 10 levels deep in all, and a sibling of its last page
+      const chain = [];
+      let parent = "E";
+      for (let n = 2; n <= 10; n++) {
+        chain.push(page(`L${n}`, `L${n}`, parent, 0, n - 1));
+        parent = `L${n}`;
+      }
+      chain.push(page("S", "S", "L9", 1, 9));
+      element.items = fixedItems().concat(chain);
+      original = JSON.parse(JSON.stringify(element.items));
+      await settle(element, 20);
+      const before = JSON.stringify(await saved(element));
+      await element._moveByKeyboard(index(element, "S"), "in");
+      await settle(element);
+      expect(JSON.stringify(await saved(element))).to.equal(before);
+      expect(element.liveRegionText).to.equal(
+        "Pages can be nested at most 10 levels deep.",
+      );
     });
 
     it("puts nothing new inside a page marked for deletion", async () => {
@@ -507,9 +532,7 @@ describe("outline-designer data integrity", () => {
       expect(items.filter((i) => i.delete).map((i) => i.id)).to.deep.equal([
         "A2",
         "A2a",
-        "A2b",
         "C",
-        "C1",
       ]);
     });
   });
@@ -574,7 +597,7 @@ describe("outline-designer data integrity", () => {
     });
 
     it("will not drop a page inside a page marked for deletion", async () => {
-      element.itemOp(index(element, "C"), "delete");
+      element.itemOp(index(element, "C1"), "delete");
       await settle(element);
       const before = JSON.stringify(await saved(element));
       await drop("E", "C1", 0.5);

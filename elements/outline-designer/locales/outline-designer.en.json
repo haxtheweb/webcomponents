@@ -115,6 +115,7 @@
   "movingPage": "Moving {title}",
   "newBadge": "New",
   "nothingAbove": "There is no page above {title} at its level to put it inside.",
+  "tooDeep": "Pages can be nested at most {max} levels deep.",
   "nudgeDone": "Done moving",
   "options": "Options",
   "outdented": "{title} moved out a level",

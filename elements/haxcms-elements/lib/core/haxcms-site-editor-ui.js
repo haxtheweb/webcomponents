@@ -109,6 +109,7 @@ const ADMIN_ROUTE_QUERY_PATHS = {
   author: "admin-author",
   structure: "admin-structure",
   "structure-import": "admin-structure-import",
+  "structure-trash": "admin-structure-trash",
   content: "admin-content",
   files: "admin-files",
   views: "admin-views",
@@ -3885,6 +3886,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       pageActions: "Page actions",
       reports: "Reports",
       dashboard: "Site dashboard",
+      adminDashboard: "Dashboard",
       merlin: "Search and commands",
       summonMerlin: "Open search and commands",
       logOut: "Log out",
@@ -9569,6 +9571,9 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       case "about":
         this._openAboutAdmin(true, this.t.about, routeOptions);
         return true;
+      case "structure-trash":
+        this._openTrashAdmin(routeOptions);
+        return true;
       case "seo":
         this._openSeoAdmin(true, "seo", routeOptions);
         return true;
@@ -11030,33 +11035,38 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     }
     const resolved = resolveSiteAdminRoute(route);
     const icon = resolved ? resolved.icon : HaxUiAdminIcons.home;
+    // the rail's order (Content holds Structure, Page history and Trash;
+    // Features holds Blocks and Toolbar; Details holds SEO)
+    const dashboard = this.t.adminDashboard || "Dashboard";
+    const content = this.t.content;
     const labels = {
       appearance: "Appearance",
       site: "Details",
-      blocks: "Blocks",
-      editor: "Editor",
+      blocks: "Features › Blocks",
+      editor: "Features › Toolbar",
       features: "Features",
       transfer: "Import / Export",
       about: "About",
-      content: this.t.content,
-      revisions: `${this.t.content} › ${this.t.pageHistory || "Page history"}`,
-      structure: "Structure",
-      "structure-import": "Structure › Import pages",
+      content: content,
+      revisions: `${content} › ${this.t.pageHistory || "Page history"}`,
+      structure: `${content} › Structure`,
+      "structure-import": `${content} › Structure › Import pages`,
+      "structure-trash": `${content} › Trash`,
       files: this.t.files,
       views: this.t.views || "Views",
-      reports: this.t.dashboard,
-      "reports-accessibility": `${this.t.dashboard} › Accessibility`,
-      "reports-content": `${this.t.dashboard} › Content health`,
-      "reports-links": `${this.t.dashboard} › Links`,
-      "reports-media": `${this.t.dashboard} › Media`,
-      "reports-instructional": `${this.t.dashboard} › Instructional`,
-      "reports-learning": `${this.t.dashboard} › Learning activity`,
-      "reports-cadence": `${this.t.dashboard} › Cadence`,
-      "reports-freshness": `${this.t.dashboard} › Freshness`,
-      "reports-metadata": `${this.t.dashboard} › Metadata`,
-      "reports-components": `${this.t.dashboard} › Components`,
-      seo: this.t.seoSettings,
-      author: this.t.authorSettings,
+      reports: dashboard,
+      "reports-accessibility": `${dashboard} › Accessibility`,
+      "reports-content": `${dashboard} › Content health`,
+      "reports-links": `${dashboard} › Links`,
+      "reports-media": `${dashboard} › Media`,
+      "reports-instructional": `${dashboard} › Instructional`,
+      "reports-learning": `${dashboard} › Learning activity`,
+      "reports-cadence": `${dashboard} › Cadence`,
+      "reports-freshness": `${dashboard} › Freshness`,
+      "reports-metadata": `${dashboard} › Metadata`,
+      "reports-components": `${dashboard} › Components`,
+      seo: `Details › ${this.t.seoSettings}`,
+      author: `Details › ${this.t.authorSettings}`,
     };
     const label = Object.prototype.hasOwnProperty.call(labels, route)
       ? labels[route]
@@ -11517,6 +11527,27 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       store.playSound("click");
     }
     this._showSiteAdminShell("about", routeOptions);
+  }
+  /**
+   * Content › Trash: pages deleted in the last 30 days, to restore or
+   * delete for good (haxtheweb/issues#3466)
+   */
+  _openTrashAdmin(routeOptions = {}) {
+    if (!routeOptions.skipUrlUpdate) {
+      this.setAdminPath(
+        "structure-trash",
+        routeOptions.historyMode || "push",
+        false,
+      );
+      return;
+    }
+    if (!this._syncAdminRoutePath("structure-trash", routeOptions)) {
+      return;
+    }
+    if (!routeOptions.silent) {
+      store.playSound("click");
+    }
+    this._showSiteAdminShell("structure-trash", routeOptions);
   }
   _openPlatformSettings(
     _fromSiteSettings = false,

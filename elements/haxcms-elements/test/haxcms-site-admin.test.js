@@ -5,6 +5,7 @@ import {
 } from "@haxtheweb/utils/lib/user-preferences.js";
 import {
   SITE_ADMIN_SECTIONS,
+  SITE_ADMIN_CHILD_SECTIONS,
   SITE_ADMIN_ROUTE_CAPABILITIES,
   siteAdminRouteCapability,
   getSiteAdminSection,
@@ -41,6 +42,7 @@ const PREVIOUS_CAPABILITIES = {
   author: "authorManifest",
   structure: "outlineDesigner",
   "structure-import": "outlineDesigner",
+  "structure-trash": "outlineDesigner",
   reports: "insights",
   content: null,
   views: null,
@@ -76,26 +78,18 @@ const statusText = (shell) =>
 
 describe("site admin section registry", () => {
   it("orders sections like other CMS admin menus", () => {
-    // dashboard first, then content, structure, media, look; settings
-    // and tools under Advanced; help last
+    // Dashboard first, then content (with Structure, Page history and
+    // Trash), media, look; settings and tools under Advanced; help last
     expect(
       SITE_ADMIN_SECTIONS.filter((s) => s.group === "primary").map(
         (s) => s.route,
       ),
-    ).to.deep.equal(["reports", "content", "structure", "files", "appearance"]);
+    ).to.deep.equal(["reports", "content", "files", "appearance"]);
     expect(
       SITE_ADMIN_SECTIONS.filter((s) => s.group === "advanced").map(
         (s) => s.route,
       ),
-    ).to.deep.equal([
-      "views",
-      "blocks",
-      "features",
-      "site",
-      "editor",
-      "seo",
-      "transfer",
-    ]);
+    ).to.deep.equal(["features", "site", "views", "transfer"]);
     expect(
       SITE_ADMIN_SECTIONS.filter((s) => s.group === "help").map((s) => s.route),
     ).to.deep.equal(["about"]);
@@ -138,18 +132,49 @@ describe("site admin section registry", () => {
       expect(s.tag, s.route).to.be.a("string");
       expect(s.load, s.route).to.be.a("function");
       expect(["form", "selection", "none"], s.route).to.include(s.footer);
-      if (s.route === "structure") {
-        // outline-designer scrolls inside itself; Save is in the bar
-        expect(s.footer).to.equal("form");
-        expect(s.fill).to.equal(true);
-      }
     });
+    // Structure is a part of Content with its own screen: outline-designer
+    // scrolls inside itself and Save is in the bar
+    const structure = resolveSiteAdminRoute("structure");
+    expect(structure.section.route).to.equal("content");
+    expect(siteAdminRouteView(structure).tag).to.equal(
+      "haxcms-outline-editor-dialog",
+    );
+    expect(siteAdminRouteView(structure).footer).to.equal("form");
+    expect(siteAdminRouteView(structure).fill).to.equal(true);
+    expect(siteAdminRouteCapability("structure")).to.equal("outlineDesigner");
+    // Trash is a part of Content too, gated with Structure
+    expect(resolveSiteAdminRoute("structure-trash").section.route).to.equal(
+      "content",
+    );
+    expect(siteAdminRouteCapability("structure-trash")).to.equal(
+      "outlineDesigner",
+    );
+    // Blocks and Toolbar sit under Features, SEO under Details, each with
+    // its own screen and gate
+    [
+      ["blocks", "features", "haxcms-allowed-blocks-ui", "siteManifest"],
+      [
+        "editor",
+        "features",
+        "haxcms-editor-settings-dialog-ui",
+        "siteManifest",
+      ],
+      ["seo", "site", "haxcms-seo-admin-dialog", "seoManifest"],
+    ].forEach(([route, parent, tag, capability]) => {
+      const resolved = resolveSiteAdminRoute(route);
+      expect(resolved.section.route, route).to.equal(parent);
+      expect(siteAdminRouteView(resolved).tag, route).to.equal(tag);
+      expect(siteAdminRouteView(resolved).footer, route).to.equal("form");
+      expect(siteAdminRouteCapability(route), route).to.equal(capability);
+    });
+    expect(resolveSiteAdminRoute("editor").labelKey).to.equal("toolbar");
     // child and non-launcher routes keep their own openers
     expect(isSiteAdminShellRoute("theme-preview")).to.equal(false);
     // Structure's import step is a screen of Structure the rail does not list
     expect(isSiteAdminShellRoute("structure-import")).to.equal(true);
     const importStep = resolveSiteAdminRoute("structure-import");
-    expect(importStep.section.route).to.equal("structure");
+    expect(importStep.section.route).to.equal("content");
     expect(siteAdminRouteView(importStep).tag).to.equal(
       "haxcms-outline-import-dialog",
     );
@@ -172,25 +197,21 @@ describe("site admin section registry", () => {
     const forms = SITE_ADMIN_SECTIONS.filter((s) => s.footer === "form").map(
       (s) => s.route,
     );
-    expect(forms).to.deep.equal([
-      "structure",
-      "appearance",
-      "blocks",
-      "features",
-      "site",
-      "editor",
-      "seo",
-    ]);
+    expect(forms).to.deep.equal(["appearance", "features", "site"]);
     expect(getSiteAdminSection("files").footer).to.equal("selection");
     expect(getSiteAdminSection("content").footer).to.equal("selection");
     expect(getSiteAdminSection("views").footer).to.equal("selection");
   });
 
-  it("renders Author as SEO's child route", () => {
+  it("renders Author as SEO's page, a hidden part of Details", () => {
     expect(isSiteAdminShellRoute("author")).to.equal(true);
     const resolved = resolveSiteAdminRoute("author");
-    expect(resolved.section.route).to.equal("seo");
+    expect(resolved.section.route).to.equal("site");
     expect(resolved.labelKey).to.equal("author");
+    expect(siteAdminRouteView(resolved).tag).to.equal(
+      "haxcms-seo-admin-dialog",
+    );
+    expect(siteAdminRouteCapability("author")).to.equal("authorManifest");
     expect(resolveSiteAdminRoute("nope")).to.equal(null);
   });
 });
@@ -204,16 +225,13 @@ describe("haxcms-site-admin launcher", () => {
       (b) => b.getAttribute("data-route"),
     );
     // the launcher is the fallback when Reports is off; About comes last
+    // Structure, Blocks, Toolbar and SEO open from their sections' parts
     expect(routes).to.deep.equal([
       "content",
-      "structure",
       "appearance",
-      "views",
-      "blocks",
       "features",
       "site",
-      "editor",
-      "seo",
+      "views",
       "transfer",
       "about",
     ]);
@@ -539,7 +557,10 @@ if (!globalThis.customElements.get("fake-admin-section")) {
 }
 
 async function fakeSectionShell(route, registryRoute = route) {
-  const entry = getSiteAdminSection(registryRoute);
+  // a section, or a part with its own screen (Structure, SEO, Author)
+  const child = SITE_ADMIN_CHILD_SECTIONS[registryRoute];
+  const entry =
+    getSiteAdminSection(registryRoute) || (child && child.view) || null;
   const original = { tag: entry.tag, load: entry.load };
   entry.tag = "fake-admin-section";
   entry.load = () => Promise.resolve();
@@ -579,22 +600,26 @@ describe("haxcms-site-admin hosting", () => {
   });
 
   it("renders a child route under its parent in the rail", async () => {
-    const { shell, restore } = await fakeSectionShell("author", "seo");
+    const { shell, restore } = await fakeSectionShell("seo");
     restore();
     expect(shell.shadowRoot.querySelector(".ph h2").textContent).to.contain(
-      "Author",
+      "SEO",
     );
     // the section is marked as the one you are in, the child as the page
     expect(
       shell.shadowRoot
-        .querySelector('.rail-row .rail-item[data-route="seo"]')
+        .querySelector('.rail-row .rail-item[data-route="site"]')
         .getAttribute("aria-current"),
     ).to.equal("true");
     expect(
       shell.shadowRoot
-        .querySelector('.rail-item.sub[data-route="author"]')
+        .querySelector('.rail-item.sub[data-route="seo"]')
         .getAttribute("aria-current"),
     ).to.equal("page");
+    // Author is reached from SEO's page, not listed on its own
+    expect(
+      shell.shadowRoot.querySelector('.rail-item.sub[data-route="author"]'),
+    ).to.equal(null);
   });
 
   it("drops its header for sections that draw their own", async () => {
@@ -711,7 +736,7 @@ describe("haxcms-site-admin nested rail", () => {
     expect(root.querySelector("#sub-reports")).to.equal(null);
     const toggle = root.querySelector('.rail-toggle[data-route="reports"]');
     expect(toggle.getAttribute("aria-label")).to.equal(
-      "Show parts of Site dashboard",
+      "Show parts of Dashboard",
     );
     toggle.click();
     await shell.updateComplete;
@@ -727,21 +752,36 @@ describe("haxcms-site-admin nested rail", () => {
     expect(root.querySelector("#sub-reports")).to.equal(null);
   });
 
-  it("does not list Structure's import step in the rail", async () => {
+  it("lists Structure, Page history and Trash under Content, not the import step", async () => {
     const { shell, restore } = await fakeSectionShell("structure");
     restore();
     const root = shell.shadowRoot;
-    expect(root.querySelector('.rail-toggle[data-route="structure"]')).to.equal(
-      null,
-    );
     expect(root.querySelector('[data-route="structure-import"]')).to.equal(
       null,
     );
     expect(
+      Array.from(root.querySelectorAll("#sub-content .rail-item.sub")).map(
+        (b) => b.dataset.route,
+      ),
+    ).to.deep.equal(["structure", "revisions", "structure-trash"]);
+    expect(
       root
-        .querySelector('.rail-row .rail-item[data-route="structure"]')
+        .querySelector('.rail-row .rail-item[data-route="content"]')
         .getAttribute("title"),
     ).to.not.contain("Import");
+  });
+
+  it("hides a part whose feature is off", async () => {
+    const { shell, restore } = await fakeSectionShell("content");
+    restore();
+    shell.allowRoute = (route) => route !== "structure-trash";
+    shell.requestUpdate();
+    await shell.updateComplete;
+    expect(
+      Array.from(
+        shell.shadowRoot.querySelectorAll("#sub-content .rail-item.sub"),
+      ).map((b) => b.dataset.route),
+    ).to.deep.equal(["structure", "revisions"]);
   });
 
   it("lists a section's parts in its hover text", async () => {
@@ -838,24 +878,27 @@ describe("haxcms-site-admin section parts", () => {
     });
     expect(
       getSiteAdminSection("site").children.map((c) => c.key),
-    ).to.deep.equal(["advanced"]);
-    expect(getSiteAdminSection("seo").children.map((c) => c.key)).to.deep.equal(
-      ["author"],
-    );
+    ).to.deep.equal(["seo", "author", "advanced"]);
+    expect(
+      getSiteAdminSection("features").children.map((c) => c.key),
+    ).to.deep.equal(["cms", "hax", "blocks", "toolbar"]);
+    expect(
+      getSiteAdminSection("content").children.map((c) => c.key),
+    ).to.deep.equal(["structure", "import", "history", "trash"]);
   });
 
-  it("calls Reports the Site dashboard", async () => {
-    // "Site dashboard", so it is not confused with the Sites Dashboard in the
-    // user menu (haxtheweb/issues#3436)
+  it("calls Reports the Dashboard inside Site settings", async () => {
+    // inside Site settings it is plainly this site's; the site menu outside
+    // the panel keeps "Site dashboard" (haxtheweb/issues#3436)
     const { shell, restore } = await fakeSectionShell("reports");
     restore();
     expect(
       shell.shadowRoot
         .querySelector('.rail-row .rail-item[data-route="reports"] .label')
         .textContent.trim(),
-    ).to.equal("Site dashboard");
+    ).to.equal("Dashboard");
     expect(shell.shadowRoot.querySelector(".ph h2").textContent).to.contain(
-      "Site dashboard",
+      "Dashboard",
     );
   });
 });
