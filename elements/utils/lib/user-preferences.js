@@ -206,6 +206,19 @@ export const HAX_PREFERENCES = {
     default: 1,
     schema: { type: "number", minimum: 0.25, maximum: 1.5 },
   },
+  // ways to read: bold word starts, and read aloud's speed
+  "reading.bionic": {
+    group: "reading",
+    sync: "person",
+    default: false,
+    schema: BOOLEAN,
+  },
+  "reading.voiceRate": {
+    group: "reading",
+    sync: "person",
+    default: 1,
+    schema: { type: "number", enum: [0.75, 1, 1.25, 1.5] },
+  },
   // video and audio
   "media.audioDescription": {
     group: "media",

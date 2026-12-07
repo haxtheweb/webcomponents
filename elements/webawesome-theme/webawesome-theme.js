@@ -260,7 +260,7 @@ class WebawesomeTheme extends HAXCMSReadingSettingsMixin(
           align-items: center;
           gap: var(--ddd-spacing-1);
         }
-        /* Text settings (HAXCMSReadingSettingsMixin): an icon and a word,
+        /* Reading preferences (HAXCMSReadingSettingsMixin): the Aa button,
            in the header text colour */
         :host .reading-settings-btn {
           color: var(--wa-color-text-normal);

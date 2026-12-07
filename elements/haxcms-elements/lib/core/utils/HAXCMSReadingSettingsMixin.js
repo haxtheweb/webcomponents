@@ -23,6 +23,10 @@
  * Nothing changes until a reader picks something: every default is the
  * theme's own look.
  *
+ * Ways to read sit in the same panel: bold word starts and read aloud
+ * (reading-aids.js). Both mark the page's text with CSS custom highlights,
+ * never by changing it, and are off in edit mode.
+ *
  * Dark is the site's dark mode (hax.darkMode), so the theme and the page
  * agree; light, paper and sepia keep it off. Left and right arrow keys turn
  * pages, the same as the theme's previous and next buttons, unless focus is
@@ -38,6 +42,13 @@ import {
   PREFERENCE_EVENT,
 } from "@haxtheweb/utils/lib/user-preferences.js";
 import { HAXCMSI18NMixin } from "./HAXCMSI18NMixin.js";
+import {
+  ReadAloud,
+  canHighlight,
+  canSpeak,
+  markWordStarts,
+  readAloudBlocks,
+} from "./reading-aids.js";
 import "@haxtheweb/simple-fields/lib/simple-fields-field.js";
 
 // space kept between the panel, its button and the window edge
@@ -53,7 +64,11 @@ export const READING_DEFAULTS = Object.freeze({
   dim: 0,
   texture: false,
   textureStrength: 1,
+  bionic: false,
+  voiceRate: 1,
 });
+// read aloud speeds (1 is the voice's own)
+const RATES = [0.75, 1, 1.25, 1.5];
 // text size: a share of the theme's own sizes (four steps, 1 is the theme)
 const SIZES = [0.9, 1, 1.1, 1.25];
 // line width: the reading measure (medium is the theme's own)
@@ -346,7 +361,7 @@ const KEEPS_ARROWS =
   "input, textarea, select, button, simple-fields-field, [contenteditable], [role='slider'], [role='tab'], [role='tablist'], [role='listbox'], [role='menu'], [role='menubar'], [role='radiogroup'], [role='grid'], [role='tree'], video, audio, iframe";
 
 /**
- * HAXCMSReadingSettingsMixin: a "Text settings" button and panel for a
+ * HAXCMSReadingSettingsMixin: a "Reading preferences" (Aa) button and panel for a
  * theme (this.ReadingSettingsButton()), see the top of this file.
  */
 const HAXCMSReadingSettingsMixin = function (SuperClass) {
@@ -363,6 +378,11 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
       this.__readingReposition = this.__readingReposition.bind(this);
       this.__readingOutside = this.__readingOutside.bind(this);
       this.__readingKeys = this.__readingKeys.bind(this);
+      this.__readingMark = this.__readingMark.bind(this);
+      this._readAloudState = "idle";
+      this.__readAloud = new ReadAloud((state) => {
+        this._readAloudState = state;
+      });
       this.__readingChanged = (e) => {
         const key = e && e.detail && e.detail.key;
         if (key && (key.indexOf("reading.") === 0 || key === "hax.darkMode")) {
@@ -370,8 +390,7 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
         }
       };
       Object.assign(this.t, {
-        readingText: "Text",
-        readingTextSettings: "Text settings",
+        readingTextSettings: "Reading preferences",
         readingSize: "Text size",
         readingSizeStep: "Size {n} of 4",
         readingTypeface: "Typeface",
@@ -397,6 +416,19 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
         readingTextureStrength: "Texture strength",
         readingTextureDarkHint:
           "On Dark it can only be fainter, so text keeps its contrast.",
+        readingWays: "Ways to read",
+        readingBold: "Bold word starts",
+        readingBoldHint:
+          "Bolds the start of each word to lead your eyes along the line.",
+        readingAloud: "Read aloud",
+        readingPlay: "Play",
+        readingPause: "Pause",
+        readingResume: "Resume",
+        readingStop: "Stop",
+        readingSpeed: "Speed",
+        readingSpeedStep: "{rate} times speed",
+        readingAloudHint:
+          "Uses your device's own voice. The line being read is underlined.",
         readingHint:
           "Turn pages with ← and →. Settings are remembered on this device.",
       });
@@ -410,6 +442,7 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
         ...(super.properties || {}),
         showReadingSettings: { type: Boolean },
         _reading: { type: Object, state: true },
+        _readAloudState: { type: String, state: true },
       };
     }
 
@@ -422,6 +455,25 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
         toJS(store.darkMode);
         Promise.resolve().then(() => this._applyReading());
       });
+      // another page or edit mode: read aloud stops, word starts are marked
+      // again (and never while editing)
+      this.__readingPageChange = autorun(() => {
+        toJS(store.activeId);
+        toJS(store.editMode);
+        this.__readAloud.stop();
+        this.__readingMarkSoon();
+      });
+      // the page's content changed under the marks
+      if (typeof globalThis.MutationObserver === "function") {
+        this.__readingObserver = new globalThis.MutationObserver(
+          () => this._reading.bionic && this.__readingMarkSoon(),
+        );
+        this.__readingObserver.observe(this, {
+          childList: true,
+          subtree: true,
+          characterData: true,
+        });
+      }
     }
 
     disconnectedCallback() {
@@ -431,6 +483,17 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
         this.__readingDark();
         this.__readingDark = null;
       }
+      if (this.__readingPageChange) {
+        this.__readingPageChange();
+        this.__readingPageChange = null;
+      }
+      if (this.__readingObserver) {
+        this.__readingObserver.disconnect();
+        this.__readingObserver = null;
+      }
+      clearTimeout(this.__readingMarkTimer);
+      this.__readAloud.stop();
+      markWordStarts([]);
       this.__readingListen(false);
       super.disconnectedCallback();
     }
@@ -442,6 +505,7 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
       if (s.font === "serif") {
         loadFontFamily("Merriweather");
       }
+      this.__readingMarkSoon();
       const { vars, attrs } = readingStyle(s);
       Object.entries(vars).forEach(([name, value]) => {
         if (value) {
@@ -483,6 +547,159 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
         );
       }
       this._applyReading();
+      if (key === "voiceRate") {
+        this.__readAloud.setRate(this._reading.voiceRate);
+      }
+    }
+
+    // ---------- ways to read ----------
+    /** the page's content: what the theme slots into .ddd-reading */
+    _readingContent() {
+      const root = this.shadowRoot;
+      if (!root) {
+        return [];
+      }
+      return [...root.querySelectorAll(".ddd-reading slot")].flatMap((slot) =>
+        slot.assignedElements({ flatten: true }),
+      );
+    }
+    // marks follow the content, so wait for it to settle
+    __readingMarkSoon() {
+      clearTimeout(this.__readingMarkTimer);
+      this.__readingMarkTimer = setTimeout(this.__readingMark, 150);
+    }
+    __readingMark() {
+      const on =
+        this._reading.bionic && !this.editMode && !toJS(store.editMode);
+      markWordStarts(on ? this._readingContent() : []);
+    }
+
+    /** read the page aloud from the top, at the reader's speed */
+    readAloudStart() {
+      this.__readAloud.start(
+        readAloudBlocks(this._readingContent()),
+        this._reading.voiceRate,
+      );
+    }
+    readAloudPause() {
+      this.__readAloud.pause();
+    }
+    readAloudResume() {
+      this.__readAloud.resume();
+    }
+    readAloudStop() {
+      this.__readAloud.stop();
+    }
+
+    _renderWaysToRead() {
+      const speak = canSpeak();
+      const mark = canHighlight();
+      if (!speak && !mark) {
+        return "";
+      }
+      const s = this._reading;
+      const state = this._readAloudState;
+      const btn = (icon, label, onClick, testid) =>
+        html`<button
+          type="button"
+          class="reading-action"
+          data-testid="${testid}"
+          @click="${onClick}"
+        >
+          <simple-icon-lite icon="${icon}" aria-hidden="true"></simple-icon-lite
+          >${label}
+        </button>`;
+      return html`<div
+        class="reading-ways"
+        role="group"
+        aria-labelledby="reading-lbl-ways"
+      >
+        <span class="reading-group-title" id="reading-lbl-ways"
+          >${this.t.readingWays}</span
+        >
+        ${
+          mark
+            ? html`<div class="reading-setting reading-row">
+                  <span class="reading-label" id="reading-lbl-bionic"
+                    >${this.t.readingBold}</span
+                  >
+                  <button
+                    type="button"
+                    class="reading-switch"
+                    role="switch"
+                    data-testid="reading-settings-bold"
+                    aria-checked="${s.bionic ? "true" : "false"}"
+                    aria-labelledby="reading-lbl-bionic"
+                    aria-describedby="reading-bionic-hint"
+                    @click="${() => this.setReadingSetting("bionic", !s.bionic)}"
+                  >
+                    <span class="knob"></span>
+                  </button>
+                </div>
+                <span class="reading-hint" id="reading-bionic-hint"
+                  >${this.t.readingBoldHint}</span
+                >`
+            : ""
+        }
+        ${
+          speak
+            ? html`<div class="reading-setting">
+                  <span class="reading-label" id="reading-lbl-aloud"
+                    >${this.t.readingAloud}</span
+                  >
+                  <div
+                    class="reading-actions"
+                    role="group"
+                    aria-labelledby="reading-lbl-aloud"
+                  >
+                    ${
+                      state === "idle"
+                        ? btn(
+                            "av:play-arrow",
+                            this.t.readingPlay,
+                            () => this.readAloudStart(),
+                            "reading-settings-aloud-play",
+                          )
+                        : state === "playing"
+                          ? btn(
+                              "av:pause",
+                              this.t.readingPause,
+                              () => this.readAloudPause(),
+                              "reading-settings-aloud-pause",
+                            )
+                          : btn(
+                              "av:play-arrow",
+                              this.t.readingResume,
+                              () => this.readAloudResume(),
+                              "reading-settings-aloud-resume",
+                            )
+                    }
+                    ${
+                      state === "idle"
+                        ? ""
+                        : btn(
+                            "av:stop",
+                            this.t.readingStop,
+                            () => this.readAloudStop(),
+                            "reading-settings-aloud-stop",
+                          )
+                    }
+                  </div>
+                </div>
+                ${this._readingSeg(
+                  this.t.readingSpeed,
+                  "voiceRate",
+                  RATES.map((r) => [
+                    r,
+                    `${r}×`,
+                    "",
+                    this.t.readingSpeedStep.replace("{rate}", r),
+                  ]),
+                )}
+                <span class="reading-hint">${this.t.readingAloudHint}</span>`
+            : ""
+        }
+      </div>`;
     }
 
     // ---------- the button and panel ----------
@@ -509,7 +726,7 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
           @click="${() => this.ReadingSettingsToggle(where)}"
         >
           <span class="reading-aa" aria-hidden="true">Aa</span
-          ><span class="reading-btn-label">${this.t.readingText}</span>
+          ><span class="reading-btn-label">${this.t.readingTextSettings}</span>
         </button>
         <div
           id="readingsettings${id}"
@@ -682,6 +899,7 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
               }`
             : ""
         }
+        ${this._renderWaysToRead()}
         <p class="reading-hint">${this.t.readingHint}</p>
       </div>`;
     }
@@ -1029,15 +1247,15 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
             font-size: var(--ddd-font-size-3xs);
             font-weight: var(--ddd-font-weight-bold);
           }
-          @media (max-width: 600px) {
-            .reading-btn-label {
-              position: absolute;
-              width: 1px;
-              height: 1px;
-              overflow: hidden;
-              clip-path: inset(50%);
-              white-space: nowrap;
-            }
+          /* Aa only: the name is for screen readers (and the title on
+             hover) */
+          .reading-btn-label {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
           }
 
           /* ---- the panel: a DDD card in the top layer ---- */
@@ -1275,6 +1493,56 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
               var(--ddd-theme-default-white),
               var(--ddd-theme-default-potentialMidnight)
             );
+          }
+          .reading-ways {
+            display: flex;
+            flex-direction: column;
+            gap: var(--ddd-spacing-3);
+            padding-top: var(--ddd-spacing-3);
+            border-top: var(--ddd-border-xs);
+            border-color: light-dark(
+              var(--ddd-theme-default-limestoneLight),
+              var(--ddd-theme-default-slateGray)
+            );
+          }
+          .reading-group-title {
+            font-weight: var(--ddd-font-weight-bold);
+          }
+          .reading-actions {
+            display: flex;
+            gap: var(--ddd-spacing-2);
+          }
+          .reading-action {
+            display: inline-flex;
+            flex: 1;
+            align-items: center;
+            justify-content: center;
+            gap: var(--ddd-spacing-1);
+            min-height: var(--ddd-icon-sm, 28px);
+            padding: var(--ddd-spacing-1) var(--ddd-spacing-2);
+            border: var(--ddd-border-xs);
+            border-color: light-dark(
+              var(--ddd-theme-default-limestoneGray),
+              var(--ddd-theme-default-slateGray)
+            );
+            border-radius: var(--ddd-radius-sm);
+            background-color: light-dark(
+              var(--ddd-theme-default-white),
+              var(--ddd-theme-default-coalyGray)
+            );
+            color: inherit;
+            font: inherit;
+            font-weight: var(--ddd-font-weight-medium);
+            cursor: pointer;
+            --simple-icon-width: var(--ddd-icon-4xs);
+            --simple-icon-height: var(--ddd-icon-4xs);
+          }
+          .reading-action:hover {
+            border-color: currentColor;
+          }
+          .reading-action:focus-visible {
+            outline: var(--ddd-focus-ring);
+            outline-offset: var(--ddd-focus-offset);
           }
           .reading-hint {
             margin: var(--ddd-spacing-0);

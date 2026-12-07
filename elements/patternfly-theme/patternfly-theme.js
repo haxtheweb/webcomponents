@@ -197,7 +197,7 @@ class PatternflyTheme extends HAXCMSReadingSettingsMixin(
           --simple-icon-height: 20px;
           color: var(--pf-t--global--icon--color--regular);
         }
-        /* Text settings (HAXCMSReadingSettingsMixin): an icon and a word,
+        /* Reading preferences (HAXCMSReadingSettingsMixin): the Aa button,
            in the header text colour */
         :host .reading-settings-btn {
           color: var(--pf-t--global--text--color--regular);

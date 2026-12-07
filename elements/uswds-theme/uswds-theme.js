@@ -266,7 +266,7 @@ class UswdsTheme extends HAXCMSReadingSettingsMixin(
           align-items: center;
           gap: var(--ddd-spacing-2);
         }
-        /* Text settings (HAXCMSReadingSettingsMixin): an icon and a word,
+        /* Reading preferences (HAXCMSReadingSettingsMixin): the Aa button,
            in the header text colour */
         :host .reading-settings-btn {
           color: var(--uswds-theme-primary);

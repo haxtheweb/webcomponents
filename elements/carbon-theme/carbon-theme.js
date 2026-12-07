@@ -188,7 +188,7 @@ class CarbonTheme extends HAXCMSReadingSettingsMixin(
           );
           color: var(--cds-icon-primary, var(--cds-text-primary));
         }
-        /* Text settings (HAXCMSReadingSettingsMixin): an icon and a word,
+        /* Reading preferences (HAXCMSReadingSettingsMixin): the Aa button,
            in the header text colour */
         :host .reading-settings-btn {
           color: var(--cds-text-primary);
