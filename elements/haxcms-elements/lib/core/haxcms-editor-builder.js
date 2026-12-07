@@ -144,7 +144,34 @@ class HAXCMSEditorBuilder extends HTMLElement {
       }
       return loaded;
     });
-    const loaded = await globalThis.__haxcmsConnectionSettingsPromise;
+    let loaded = await globalThis.__haxcmsConnectionSettingsPromise;
+    // a script that loads is not proof of settings: a sign-in page or an
+    // error page answering in its place loads too, and sets nothing.
+    // Ask once more (past any cache) before going on without a backend.
+    if (
+      loaded &&
+      !this._hasGlobalConnectionSettings() &&
+      !this.__settingsRetried
+    ) {
+      this.__settingsRetried = true;
+      globalThis.__haxcmsConnectionSettingsPromise = null;
+      const stale = globalThis.document.querySelector(
+        "script[data-haxcms-connection-settings]",
+      );
+      if (stale) {
+        stale.remove();
+      }
+      const retryUrl = new URL(resolvedScriptSrc, globalThis.location.href);
+      retryUrl.searchParams.set("_", String(Date.now()));
+      return this._loadConnectionSettingsScript(retryUrl.href);
+    }
+    if (loaded && !this._hasGlobalConnectionSettings()) {
+      loaded = false;
+      globalThis.__haxcmsConnectionSettingsPromise = null;
+      console.warn(
+        `HAXcms connection settings did not load from ${resolvedScriptSrc}; editing is off until the page reloads`,
+      );
+    }
     if (loaded) {
       this.__hasConnectionSettings = true;
       this._syncStoreAppSettings();

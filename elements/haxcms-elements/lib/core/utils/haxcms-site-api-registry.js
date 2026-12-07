@@ -59,6 +59,7 @@ function getState() {
       bootstrapping: false,
       bootstrapped: false,
       deferred: false,
+      lastError: "",
       previousAuthProvider: null,
       providerApplied: false,
     };
@@ -377,6 +378,16 @@ async function bootstrapFromOpenApi(state, siteApiBasePath, siteOpenApiPath) {
   if (!response.ok) {
     throw new Error(`Unable to load site OpenAPI (${response.status})`);
   }
+  // a sign-in page or proxy error answering in place of the spec
+  const type =
+    response.headers && typeof response.headers.get === "function"
+      ? response.headers.get("content-type") || ""
+      : "";
+  if (type.toLowerCase().includes("html")) {
+    throw new Error(
+      `Site OpenAPI answered with HTML (${response.status}), likely a sign-in or error page`,
+    );
+  }
   const openApiSpec = await response.json();
   state.securitySchemes = readSecuritySchemes(openApiSpec);
   const count = registerFromOpenApi(openApiSpec, siteApiBasePath);
@@ -430,10 +441,16 @@ export function configureHAXCMSSiteApiRegistry(appSettings = {}, jwtValue) {
       await bootstrapFromOpenApi(state, siteApiBasePath, siteOpenApiPath);
       state.bootstrapped = true;
       state.bootstrapping = false;
+      state.lastError = "";
       return true;
-    } catch {
+    } catch (error) {
       state.bootstrapping = false;
       state.bootstrapped = false;
+      // kept so a save that cannot connect can say why (and the console
+      // shows it: a status, a timeout, a sign-in page)
+      state.lastError =
+        error && error.message ? error.message : String(error || "failed");
+      console.warn(`HAXcms site API not connected: ${state.lastError}`);
       return false;
     }
   })();
@@ -489,14 +506,47 @@ export function deferHAXCMSSiteApiRegistry(appSettings = {}, jwtValue) {
   return Promise.resolve(false);
 }
 
-export function waitForHAXCMSSiteApiRegistryReady() {
+// waits before each new try after the spec failed to load
+const RETRY_DELAYS_MS = [300, 1200];
+
+/**
+ * Resolves true once the site API is ready to call. When loading it failed
+ * earlier (a network blip, a timeout, a sign-in redirect), it is tried
+ * again here, up to twice, rather than leaving every later save on this
+ * page failing until a refresh.
+ */
+export async function waitForHAXCMSSiteApiRegistryReady() {
   const state = getState();
+  let ready = false;
   // deferred at boot: someone needs the registry now, so load it
   if (state.deferred === true) {
-    return configureHAXCMSSiteApiRegistry(state.appSettings);
+    ready = await configureHAXCMSSiteApiRegistry(state.appSettings);
+  } else if (
+    state.readyPromise &&
+    typeof state.readyPromise.then === "function"
+  ) {
+    ready = await state.readyPromise;
+  } else {
+    return false;
   }
-  if (state.readyPromise && typeof state.readyPromise.then === "function") {
-    return state.readyPromise;
+  for (let i = 0; !ready && i < RETRY_DELAYS_MS.length; i++) {
+    // nothing to connect to (a published site), or another call is
+    // already trying again: that try's answer is this one's too
+    if (state.siteApiBasePath === "" || state.siteOpenApiPath === "") {
+      return false;
+    }
+    if (!state.bootstrapping) {
+      await new Promise((resolve) => setTimeout(resolve, RETRY_DELAYS_MS[i]));
+    }
+    ready = await configureHAXCMSSiteApiRegistry(state.appSettings);
   }
-  return Promise.resolve(false);
+  return ready;
+}
+
+/**
+ * Why the site API could not be loaded the last time it was tried, or ""
+ * when it loaded (or was never tried).
+ */
+export function haxcmsSiteApiRegistryLastError() {
+  return getState().lastError || "";
 }

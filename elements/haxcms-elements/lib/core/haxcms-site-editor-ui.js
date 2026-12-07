@@ -98,6 +98,10 @@ import {
   isDockedAdminOpen,
   closeDockedAdmin,
 } from "./admin/docked-admin.js";
+import {
+  flushPageDraft,
+  clearAllPageDrafts,
+} from "./utils/HAXCMSPageDrafts.js";
 
 const ADMIN_ROUTE_QUERY_PATHS = {
   admin: "admin",
@@ -5182,6 +5186,9 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       return;
     }
     this.__logoutReloadPending = true;
+    // unsaved page edits kept in this browser go with the session, so the
+    // next person at a shared computer never sees them
+    clearAllPageDrafts();
     settleOnce("jwt-login-logout-complete", 5000, () =>
       this._reloadAfterLogout(),
     );
@@ -10163,6 +10170,9 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     }
     const body = await HAXStore.activeHaxBody.haxToContent();
     if (body != this._originalContent) {
+      // discarding by mistake can be undone: the edits stay in this browser
+      // and are offered back when the page is edited again
+      flushPageDraft();
       this._confirmCancelEditing(e);
       return false;
     }
