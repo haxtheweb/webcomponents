@@ -7,9 +7,11 @@
   "appearanceDescription": "Theme, colors and regions",
   "structure": "Structure",
   "structureDescription": "Add, reorder and nest pages",
+  "trash": "Trash",
+  "trashDescription": "Restore pages deleted in the last 30 days",
   "content": "Content",
   "contentDescription": "Search, filter and replace across pages",
-  "reports": "Site dashboard",
+  "reports": "Dashboard",
   "reportsDescription": "How this site is doing and what to fix next",
   "about": "About",
   "aboutDescription": "Help, shortcuts and API links",
@@ -53,8 +55,8 @@
   "viewsShow": "Show",
   "viewsFilter": "Filter",
   "viewsSort": "Sort",
-  "featuresCms": "CMS features",
-  "featuresEditor": "Editor features",
+  "featuresCms": "CMS",
+  "featuresEditor": "Editor",
   "import": "Import",
   "exportPage": "Export this page",
   "exportSite": "Export this site",
@@ -102,5 +104,7 @@
   "leaveDescription": "If you leave now, these changes are lost unless you save them first.",
   "stay": "Stay",
   "discardAndLeave": "Discard and leave",
-  "saveAndLeave": "Save and leave"
+  "saveAndLeave": "Save and leave",
+  "toolbar": "Toolbar",
+  "siteInfo": "Site info"
 }

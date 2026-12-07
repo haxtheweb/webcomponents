@@ -2,7 +2,7 @@
 
 A polaris PSU based branding styled theme.
 
-- Package `@haxtheweb/polaris-theme` 26.11.0
+- Package `@haxtheweb/polaris-theme` 26.12.0
 
 ## Using it
 

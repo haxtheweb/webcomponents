@@ -44,6 +44,12 @@ const DEMO_OPERATIONS = [
   // Page history: both sides of the newest change in one answer; any other
   // pair comes back mismatched and the page history loads each side itself
   { name: "@site/compareItemRevisions", file: "compareItemRevisions.json" },
+  // Content › Trash: sample deleted pages; restore, delete permanently and
+  // empty answer success, and the list reloads the same sample
+  { name: "@site/listTrash", file: "listTrash.json" },
+  { name: "@site/restoreTrashItem", file: "restoreTrashItem.json" },
+  { name: "@site/purgeTrashItem", file: "purgeTrashItem.json" },
+  { name: "@site/emptyTrash", file: "emptyTrash.json" },
 ];
 
 function cleanString(value) {

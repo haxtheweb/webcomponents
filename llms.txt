@@ -12,6 +12,7 @@ Start with `AGENTS.md`. Before building a new element, check whether one already
 - [hax-webcomponent-dev skill](https://github.com/haxtheweb/create/blob/main/src/skills/hax-webcomponent-dev/SKILL.md): How to build a HAX element: before-you-build checks, preferred building blocks, haxProperties, dark mode, and what `hax audit` enforces.
 - [HAXSchema reference](elements/hax-body-behaviors/lib/HAXWiring.js): The haxProperties format and haxHooks, documented at the top of the file.
 - [DDD design system](elements/d-d-d): Design tokens for spacing, color, typography and more.
+- [Agent skills](.well-known/agent-skills/index.json): Agent Skills discovery index (agentskills.io v0.2.0) of the skills for building, styling, translating, demoing and auditing HAX elements and themes, snapshotted from PRAW.
 
 ## Optional
 

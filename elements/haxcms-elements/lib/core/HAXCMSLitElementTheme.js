@@ -162,8 +162,13 @@ class HAXCMSLitElementTheme extends HAXCMSInPlaceDrafts(
     // them waiting on, so they don't draw a copy of their own meanwhile.
     if (this.shadowRoot && this.hasAttribute("data-haxcms-ssr")) {
       // the page title the server drew, for site-active-title until the
-      // store has one (when the wait below gives up first)
-      const drawnTitle = this.shadowRoot.querySelector("site-active-title h1");
+      // store has one (when the wait below gives up first). A static page
+      // also carries its text as light DOM in a slot no theme has, for
+      // readers that skip shadow roots (data-haxcms-page-title, haxcms-nodejs
+      // staticPages lightPageTitle); an older export has only the drawn one
+      const drawnTitle =
+        this.querySelector(":scope > h1[data-haxcms-page-title]") ||
+        this.shadowRoot.querySelector("site-active-title h1");
       this.serverPageTitle = drawnTitle
         ? drawnTitle.textContent.replace(/\s+/g, " ").trim()
         : "";
@@ -324,6 +329,12 @@ class HAXCMSLitElementTheme extends HAXCMSInPlaceDrafts(
       if (this.shadowRoot) {
         this.shadowRoot.replaceChildren();
       }
+      // the server's light DOM copy of the page title goes with the rest: it
+      // was only ever there for readers that skip shadow roots, and it must
+      // never be read as page content
+      this.querySelectorAll(":scope > h1[data-haxcms-page-title]").forEach(
+        (title) => title.remove(),
+      );
       // LitElement renders before the root's first child as it was when the
       // root was made: the server's copy, now gone
       if (this.renderOptions) {

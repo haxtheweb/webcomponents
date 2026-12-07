@@ -1,4 +1,4 @@
-import { fixture, expect, html } from "@open-wc/testing";
+import { fixture, expect, html, waitUntil } from "@open-wc/testing";
 import "../privacy-choices.js";
 import { HaxConsent } from "@haxtheweb/utils/lib/hax-consent.js";
 import { HAX_CONSENT_SERVICES } from "@haxtheweb/hax-consent-gate/hax-consent-gate.js";
@@ -109,13 +109,30 @@ describe("privacy-choices in a dialog", () => {
     );
   });
 
-  it("uses the HAX UI button in the action bar", () => {
-    expect(
-      el.shadowRoot.querySelector("#withdraw").classList.contains("hax-ui-btn"),
-    ).to.equal(true);
+  it("uses the HAX UI danger button in the action bar", () => {
+    const btn = el.shadowRoot.querySelector("#withdraw");
+    expect(btn.classList.contains("hax-ui-btn")).to.equal(true);
+    expect(btn.classList.contains("danger")).to.equal(true);
+    expect(btn.querySelector("simple-icon-lite")).to.exist;
   });
 
   it("passes the a11y audit", async () => {
     await expect(el).shadowDom.to.be.accessible();
+  });
+  it("withdraws in one press, or asks first when its host says so", async () => {
+    let fired = 0;
+    el.addEventListener("privacy-choices-withdrawn", () => fired++);
+    el.shadowRoot.querySelector("#withdraw").click();
+    await el.updateComplete;
+    expect(fired).to.equal(1);
+    // a host that asks first: no, then nothing happens
+    el.confirmWithdraw = () => Promise.resolve(false);
+    el.shadowRoot.querySelector("#withdraw").click();
+    await el.updateComplete;
+    await el.updateComplete;
+    expect(fired).to.equal(1);
+    el.confirmWithdraw = () => Promise.resolve(true);
+    el.shadowRoot.querySelector("#withdraw").click();
+    await waitUntil(() => fired === 2, "withdrawn after yes");
   });
 });

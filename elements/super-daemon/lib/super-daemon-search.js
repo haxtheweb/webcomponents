@@ -239,6 +239,7 @@ export class SuperDaemonSearch extends I18NMixin(SimpleColors) {
       }
       <simple-fields-field
         id="inputfilter"
+        data-testid="super-daemon-search-filter"
         ?disabled="${this.disabled}"
         @value-changed="${this.inputfilterChanged}"
         @keydown="${this._inputKeydown}"

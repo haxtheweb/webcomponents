@@ -114,6 +114,32 @@ test("set paths: escaped dots, [] arrays and a trailing * prefix", () => {
   });
 });
 
+test("haxcms-mcp server.json: both versions move, the schema date does not", () => {
+  const rule = CONFIG.rules.find(
+    (r) => r.repo === "haxcms-mcp" && r.files.includes("server.json"),
+  );
+  assert.ok(rule, "a rule stamps haxcms-mcp server.json");
+  const text = JSON.stringify(
+    {
+      $schema:
+        "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+      name: "io.github.haxtheweb/haxcms-mcp",
+      version: "26.11.0",
+      packages: [
+        { registryType: "pypi", identifier: "haxcms-mcp", version: "26.11.0" },
+      ],
+    },
+    null,
+    2,
+  );
+  const { text: out, changes } = applyRule(rule, text, "26.12.1");
+  const data = JSON.parse(out);
+  assert.equal(changes.length, 2);
+  assert.equal(data.version, "26.12.1");
+  assert.deepEqual(data.packages.map((p) => p.version), ["26.12.1"]);
+  assert.equal(out, text.split('"26.11.0"').join('"26.12.1"'));
+});
+
 test("network-releases: only nodes released from the network move", () => {
   const text = JSON.stringify(
     {

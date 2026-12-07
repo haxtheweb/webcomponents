@@ -209,16 +209,12 @@ describe("outline-designer showing what changed", () => {
     expect(element._vtPlain.size).to.equal(0);
   });
 
-  it("turns a deleted page and its sub-pages over in place", async () => {
+  it("turns a deleted page over in place, leaving its sub-pages", async () => {
     element.motionProfile = "keyboard";
     const before = new Map(element._visibleItems().map((i) => [i.id, false]));
     await element._toggleDelete(element.items.findIndex((i) => i.id === "p1"));
     await settle(element);
-    expect(element._whatFlipped(before).flipped).to.deep.equal([
-      "p1",
-      "c1",
-      "c2",
-    ]);
+    expect(element._whatFlipped(before).flipped).to.deep.equal(["p1"]);
     expect(element._undo.message).to.equal("Page One will be deleted on save");
     // undo turns them back
     element.undo();
@@ -234,8 +230,8 @@ describe("outline-designer showing what changed", () => {
     await settle(element);
     const gone = pageLi(element, "p1");
     expect(gone === null || gone.hidden).to.equal(true);
-    // the row that took its place has focus
-    expect(element.shadowRoot.activeElement === pageLi(element, "p2")).to.equal(
+    // the row that took its place (its first sub-page, kept) has focus
+    expect(element.shadowRoot.activeElement === pageLi(element, "c1")).to.equal(
       true,
     );
     expect(element._undo.message).to.equal("Page One will be deleted on save");

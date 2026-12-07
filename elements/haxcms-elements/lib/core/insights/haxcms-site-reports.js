@@ -449,6 +449,11 @@ class HAXCMSSiteReports extends HaxcmsAdminSectionMixin(I18NMixin(LitElement)) {
           flex: 1;
           min-height: 0;
           overflow: auto;
+          /* the containing block for every report's absolutely positioned
+             helpers (.sr-only captions, live regions): they stay inside this
+             scroller instead of hanging below the admin box at their place
+             in a long list and scrolling the whole dialog */
+          position: relative;
           padding: var(--ddd-spacing-4, 16px) var(--ddd-spacing-5, 20px);
         }
         .ftr {

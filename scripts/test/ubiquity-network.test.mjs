@@ -195,7 +195,8 @@ test("every githubRelease repo gets github_release right after its tag push, and
     const call = PUSH.indexOf(`github_release ${repo}\n`);
     const next = PUSH.indexOf("enter ~/haxtheweb/", start + 1);
     assert.ok(start > -1 && call > start && call < next, repo);
-    const push = PUSH.lastIndexOf("git push --follow-tags", call);
+    const pushes = [...PUSH.slice(0, call).matchAll(/^\s*push \S+$/gm)];
+    const push = pushes.length ? pushes[pushes.length - 1].index : -1;
     assert.ok(push > start, `${repo}: github_release before its tag push`);
   });
 });
@@ -263,4 +264,140 @@ test("github_release warns with the command to finish, and lets the release go o
     /gh release create v26\.12\.0 --repo haxtheweb\/haxcms-nodejs --verify-tag --latest/,
   );
   assert.match(out, /status 0/);
+});
+
+/**
+ * run ubiquity-push.sh's own helpers (everything before ## RESUME) in a
+ * repo-like folder, with stub commands first on PATH
+ */
+function runHelpers(body, stubs) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ubiquity-helpers-"));
+  const bin = path.join(dir, "bin");
+  const repo = path.join(dir, "kit-schema");
+  fs.mkdirSync(bin);
+  fs.mkdirSync(repo);
+  // retries wait; tests do not
+  stubs = Object.assign({ sleep: 'echo "(sleep $1)"' }, stubs);
+  for (const [name, script] of Object.entries(stubs))
+    fs.writeFileSync(path.join(bin, name), `#!/bin/bash\n${script}\n`, {
+      mode: 0o755,
+    });
+  const prelude = PUSH.slice(0, PUSH.indexOf("## RESUME"));
+  const r = spawnSync(
+    "bash",
+    [
+      "-c",
+      `${prelude}\nversion=26.12.0\nUBIQUITY_PUSHED=1\nUBIQUITY_AT=kit-schema\n${body}\necho RETURNED`,
+    ],
+    {
+      cwd: repo,
+      encoding: "utf8",
+      env: Object.assign({}, process.env, {
+        PATH: `${bin}:${process.env.PATH}`,
+        COUNT: path.join(dir, "count"),
+      }),
+    },
+  );
+  fs.rmSync(dir, { recursive: true, force: true });
+  return { status: r.status, out: r.stdout + r.stderr };
+}
+
+test("npm_publish: a version npm already has counts as published", () => {
+  const { status, out } = runHelpers("npm_publish", {
+    npm: 'echo "npm error 403 You cannot publish over the previously published versions: 26.12.0." >&2; exit 1',
+  });
+  assert.equal(status, 0);
+  assert.match(out, /kit-schema 26\.12\.0 is already on npm; going on/);
+  assert.match(out, /RETURNED/);
+});
+
+test("npm_publish: retries a network error, stops on a login error with the fix", () => {
+  const flaky = runHelpers("npm_publish", {
+    npm: 'c=$(cat "$COUNT" 2>/dev/null || echo 0); echo $((c+1)) > "$COUNT"; [ "$c" -ge 1 ] && exit 0; echo "npm error code ECONNRESET" >&2; exit 1',
+  });
+  assert.equal(flaky.status, 0);
+  assert.match(flaky.out, /retrying in 30s/);
+
+  const otp = runHelpers("npm_publish", {
+    npm: 'echo "npm error code EOTP" >&2; exit 1',
+  });
+  assert.equal(otp.status, 1);
+  assert.match(
+    otp.out,
+    /STOPPED in kit-schema: npm publish needs a one-time password/,
+  );
+  assert.match(otp.out, /npm publish --otp=/);
+  assert.match(
+    otp.out,
+    /then pick up from here: UBIQUITY_RESUME=kit-schema yarn run ubiquity-publish/,
+  );
+  assert.doesNotMatch(otp.out, /RETURNED/);
+
+  const login = runHelpers("npm_publish", {
+    npm: 'echo "npm error code ENEEDAUTH" >&2; exit 1',
+  });
+  assert.match(login.out, /npm is not logged in/);
+  assert.match(login.out, /fix: npm login/);
+});
+
+test("push: a push with no answer stops with the likely cause and the resume line", () => {
+  const hang = runHelpers("UBIQUITY_PUSH_TIMEOUT=1 push main", {
+    git: "exec /bin/sleep 5",
+  });
+  assert.equal(hang.status, 1);
+  assert.match(hang.out, /git push to origin main got no answer in 1s/);
+  assert.match(hang.out, /keyring dialog/);
+  assert.match(hang.out, /UBIQUITY_RESUME=kit-schema/);
+
+  const rejected = runHelpers("push main", {
+    git: 'echo "! [rejected] main -> main (fetch first)" >&2; exit 1',
+  });
+  assert.match(rejected.out, /git push to origin main failed/);
+  assert.match(rejected.out, /git pull --no-rebase origin main/);
+
+  assert.equal(runHelpers("push main", { git: "exit 0" }).status, 0);
+});
+
+test("any other stop names where it stopped; before STEP 5 it says to rerun", () => {
+  const late = runHelpers("false || exit 3", {});
+  assert.match(late.out, /STOPPED in kit-schema \(exit 3\)/);
+  assert.match(late.out, /UBIQUITY_RESUME=kit-schema/);
+  const early = runHelpers("UBIQUITY_PUSHED=; UBIQUITY_AT=setup; exit 1", {});
+  assert.match(early.out, /nothing has been pushed yet/);
+});
+
+test("UBIQUITY_RESUME starts at the named repo, a schema mid-loop, 6 or satellites", () => {
+  const script = path.join(WC, "scripts", "ubiquity-push.sh");
+  const prelude = PUSH.slice(0, PUSH.indexOf("## RESUME"));
+  // the script's own lookup, printing where it would start instead of running
+  const lookup = PUSH.slice(
+    PUSH.indexOf('if [ -n "${UBIQUITY_RESUME:-}" ]'),
+    PUSH.indexOf("## PREFLIGHT"),
+  )
+    .replace("version=$(cat ~/haxtheweb/webcomponents/.version)", "version=x")
+    .replace('self="${BASH_SOURCE[0]}"', `self=${JSON.stringify(script)}`)
+    .replace(
+      /check_access\n\s*eval "\$body"/,
+      'printf "%s\\n" "$body" | head -1',
+    );
+  const firstLine = (name) => {
+    const r = spawnSync("bash", ["-c", `${prelude}\n${lookup}`], {
+      encoding: "utf8",
+      env: Object.assign({}, process.env, { UBIQUITY_RESUME: name }),
+    });
+    return (r.stdout + r.stderr)
+      .replace(/^ubiquity: resuming at .*\n/, "")
+      .trim();
+  };
+  assert.equal(firstLine("haxsite"), "enter ~/haxtheweb/haxsite/");
+  assert.equal(firstLine("haxcms-nodejs"), "enter ~/haxtheweb/haxcms-nodejs/");
+  assert.equal(firstLine("create"), "enter ~/haxtheweb/create/");
+  assert.match(firstLine("kit-schema"), /^# STEP 5\.5 /);
+  assert.match(firstLine("6"), /^# STEP 6 THESE NEED/);
+  assert.match(firstLine("satellites"), /^## STEP 7 /);
+  assert.match(
+    firstLine("nope"),
+    /UBIQUITY_RESUME=nope is not a step or a repo/,
+  );
+  assert.match(firstLine("a/b"), /UBIQUITY_RESUME=a\/b is not a repo name/);
 });

@@ -1,5 +1,6 @@
 import { fixture, expect, html, waitUntil } from "@open-wc/testing";
 import "../lib/core/ui/haxcms-browser-settings.js";
+import { answerAdminDialogs } from "./fixtures/admin-dialog-answers.js";
 import {
   readPreference,
   writePreference,
@@ -68,20 +69,31 @@ describe("haxcms-browser-settings", () => {
     ).to.equal("Dark mode cleared.");
   });
 
-  it("clears everything after asking, and Cancel keeps it", async () => {
+  it("clears everything after a danger confirm, and Cancel keeps it", async () => {
     writePreference("hax.darkMode", true);
     writePreference("hax.travelerEra", "neon");
     const el = await fixture(
       html`<haxcms-browser-settings></haxcms-browser-settings>`,
     );
+    const asked = [];
+    let restore = answerAdminDialogs({
+      confirm: () => {
+        const c = globalThis.document.querySelector("haxcms-admin-confirm");
+        asked.push(c.danger);
+        return false;
+      },
+    });
     el.shadowRoot.querySelector("#clear-all").click();
-    await el.updateComplete;
-    el.shadowRoot.querySelector("#cancel-clear-all").click();
-    await el.updateComplete;
+    await waitUntil(() => asked.length === 1, "asked first");
+    restore();
+    expect(asked[0]).to.equal(true);
     expect(readPreference("hax.travelerEra")).to.equal("neon");
+    let cleared = 0;
+    el.addEventListener("haxcms-browser-settings-cleared", () => cleared++);
+    restore = answerAdminDialogs({ confirm: () => true });
     el.shadowRoot.querySelector("#clear-all").click();
-    await el.updateComplete;
-    el.shadowRoot.querySelector("#confirm-clear-all").click();
+    await waitUntil(() => cleared === 1, "cleared");
+    restore();
     await el.updateComplete;
     expect(readPreference("hax.darkMode")).to.equal(null);
     expect(readPreference("hax.travelerEra")).to.equal(null);

@@ -51,6 +51,10 @@ import {
  * @property {string} [descriptionKey] one-line help for a route child
  * @property {string} [icon]       shown in the narrow icon rail
  * @property {string} [route]      shell route this child opens
+ * @property {?string} [capability] platform feature key gating a route
+ *   child; omitted = the section's
+ * @property {boolean} [hidden]     a step reached from another screen, not
+ *   listed in the rail
  * @property {string} [anchor]     heading id inside the section
  * @property {string} [tag]        a route child with its own screen: the
  *   element to render instead of the section's (with `load`, `footer`,
@@ -161,6 +165,36 @@ export const SITE_ADMIN_SECTIONS = [
     footer: "selection",
     children: [
       {
+        key: "structure",
+        labelKey: "structure",
+        descriptionKey: "structureDescription",
+        icon: HaxUiAdminIcons.structure,
+        route: "structure",
+        capability: "outlineDesigner",
+        tag: "haxcms-outline-editor-dialog",
+        load: () => import("../haxcms-outline-editor-dialog.js"),
+        // outline-designer scrolls inside itself; like every panel it has a
+        // page header, and its action bar holds the checked pages' Delete,
+        // then Discard and Save (the same save and confirm as before)
+        fill: true,
+        footer: "form",
+      },
+      {
+        key: "import",
+        labelKey: "importPages",
+        descriptionKey: "importPagesDescription",
+        icon: HaxUiAdminIcons.upload,
+        route: "structure-import",
+        capability: "outlineDesigner",
+        // a step of Structure, not a place to go: it only opens with the
+        // pages an import found, so the rail does not list it
+        hidden: true,
+        tag: "haxcms-outline-import-dialog",
+        load: () => import("../haxcms-outline-import-dialog.js"),
+        footer: "form",
+        fill: true,
+      },
+      {
         key: "history",
         labelKey: "pageHistory",
         descriptionKey: "pageHistoryDescription",
@@ -172,36 +206,18 @@ export const SITE_ADMIN_SECTIONS = [
         footer: "none",
         fill: true,
       },
-    ],
-  },
-  {
-    route: "structure",
-    group: "primary",
-    labelKey: "structure",
-    descriptionKey: "structureDescription",
-    icon: HaxUiAdminIcons.structure,
-    capability: "outlineDesigner",
-    shell: true,
-    tag: "haxcms-outline-editor-dialog",
-    load: () => import("../haxcms-outline-editor-dialog.js"),
-    // outline-designer scrolls inside itself; like every panel it has a
-    // page header, and its action bar holds the checked pages' Delete,
-    // then Discard and Save (the same save and confirm as before)
-    fill: true,
-    footer: "form",
-    children: [
       {
-        key: "import",
-        labelKey: "importPages",
-        descriptionKey: "importPagesDescription",
-        icon: HaxUiAdminIcons.upload,
-        route: "structure-import",
-        // a step of Structure, not a place to go: it only opens with the
-        // pages an import found, so the rail does not list it
-        hidden: true,
-        tag: "haxcms-outline-import-dialog",
-        load: () => import("../haxcms-outline-import-dialog.js"),
-        footer: "form",
+        key: "trash",
+        labelKey: "trash",
+        descriptionKey: "trashDescription",
+        icon: HaxUiAdminIcons.delete,
+        route: "structure-trash",
+        capability: "outlineDesigner",
+        // deleted pages, kept outside the site for 30 days to restore
+        // (haxtheweb/issues#3466)
+        tag: "haxcms-trash-dialog",
+        load: () => import("../haxcms-trash-dialog.js"),
+        footer: "none",
         fill: true,
       },
     ],
@@ -260,6 +276,99 @@ export const SITE_ADMIN_SECTIONS = [
     ],
   },
   {
+    route: "features",
+    group: "advanced",
+    labelKey: "features",
+    descriptionKey: "featuresDescription",
+    icon: HaxUiAdminIcons.features,
+    capability: null,
+    shell: true,
+    tag: "haxcms-site-platform-ui",
+    load: () => import("../ui/haxcms-site-platform-ui.js"),
+    footer: "form",
+    children: [
+      {
+        key: "cms",
+        labelKey: "featuresCms",
+        icon: HaxUiAdminIcons.cms,
+        anchor: "cms",
+      },
+      {
+        key: "hax",
+        labelKey: "featuresEditor",
+        icon: HaxUiAdminIcons.editor,
+        anchor: "hax",
+      },
+      {
+        key: "blocks",
+        labelKey: "blocks",
+        descriptionKey: "blocksDescription",
+        icon: HaxUiAdminIcons.blocks,
+        route: "blocks",
+        capability: "siteManifest",
+        tag: "haxcms-allowed-blocks-ui",
+        load: () => import("../ui/haxcms-allowed-blocks-ui.js"),
+        footer: "form",
+      },
+      {
+        key: "toolbar",
+        labelKey: "toolbar",
+        descriptionKey: "editorDescription",
+        icon: HaxUiAdminIcons.editor,
+        route: "editor",
+        capability: "siteManifest",
+        tag: "haxcms-editor-settings-dialog-ui",
+        load: () => import("../ui/haxcms-editor-settings-dialog-ui.js"),
+        footer: "form",
+      },
+    ],
+  },
+  {
+    route: "site",
+    group: "advanced",
+    labelKey: "details",
+    descriptionKey: "detailsDescription",
+    icon: HaxUiAdminIcons.details,
+    capability: "siteManifest",
+    shell: true,
+    tag: "haxcms-site-details-dialog",
+    load: () => import("../haxcms-site-details-dialog.js"),
+    footer: "form",
+    children: [
+      {
+        key: "seo",
+        labelKey: "seo",
+        descriptionKey: "seoDescription",
+        icon: HaxUiAdminIcons.seo,
+        route: "seo",
+        capability: "seoManifest",
+        tag: "haxcms-seo-admin-dialog",
+        load: () => import("../haxcms-seo-admin-dialog.js"),
+        footer: "form",
+      },
+      {
+        key: "author",
+        labelKey: "author",
+        descriptionKey: "authorDescription",
+        icon: HaxUiAdminIcons.author,
+        route: "author",
+        capability: "authorManifest",
+        // SEO's page with its Author group open: reached from SEO, so the
+        // rail does not list it on its own
+        hidden: true,
+        tag: "haxcms-seo-admin-dialog",
+        load: () => import("../haxcms-seo-admin-dialog.js"),
+        footer: "form",
+      },
+      {
+        key: "advanced",
+        labelKey: "siteInfo",
+        icon: HaxUiAdminIcons.advanced,
+        anchor: "advanced",
+      },
+    ],
+  },
+  {
     route: "views",
     group: "advanced",
     labelKey: "views",
@@ -298,97 +407,6 @@ export const SITE_ADMIN_SECTIONS = [
         labelKey: "viewsSort",
         icon: HaxUiAdminIcons.importExport,
         anchor: "sort",
-      },
-    ],
-  },
-  {
-    route: "blocks",
-    group: "advanced",
-    labelKey: "blocks",
-    descriptionKey: "blocksDescription",
-    icon: HaxUiAdminIcons.blocks,
-    capability: "siteManifest",
-    shell: true,
-    tag: "haxcms-allowed-blocks-ui",
-    load: () => import("../ui/haxcms-allowed-blocks-ui.js"),
-    footer: "form",
-  },
-  {
-    route: "features",
-    group: "advanced",
-    labelKey: "features",
-    descriptionKey: "featuresDescription",
-    icon: HaxUiAdminIcons.features,
-    capability: null,
-    shell: true,
-    tag: "haxcms-site-platform-ui",
-    load: () => import("../ui/haxcms-site-platform-ui.js"),
-    footer: "form",
-    children: [
-      {
-        key: "cms",
-        labelKey: "featuresCms",
-        icon: HaxUiAdminIcons.cms,
-        anchor: "cms",
-      },
-      {
-        key: "hax",
-        labelKey: "featuresEditor",
-        icon: HaxUiAdminIcons.editor,
-        anchor: "hax",
-      },
-    ],
-  },
-  {
-    route: "site",
-    group: "advanced",
-    labelKey: "details",
-    descriptionKey: "detailsDescription",
-    icon: HaxUiAdminIcons.details,
-    capability: "siteManifest",
-    shell: true,
-    tag: "haxcms-site-details-dialog",
-    load: () => import("../haxcms-site-details-dialog.js"),
-    footer: "form",
-    children: [
-      {
-        key: "advanced",
-        labelKey: "advanced",
-        icon: HaxUiAdminIcons.advanced,
-        anchor: "advanced",
-      },
-    ],
-  },
-  {
-    route: "editor",
-    group: "advanced",
-    labelKey: "editor",
-    descriptionKey: "editorDescription",
-    icon: HaxUiAdminIcons.editor,
-    capability: "siteManifest",
-    shell: true,
-    tag: "haxcms-editor-settings-dialog-ui",
-    load: () => import("../ui/haxcms-editor-settings-dialog-ui.js"),
-    footer: "form",
-  },
-  {
-    route: "seo",
-    group: "advanced",
-    labelKey: "seo",
-    descriptionKey: "seoDescription",
-    icon: HaxUiAdminIcons.seo,
-    capability: "seoManifest",
-    shell: true,
-    tag: "haxcms-seo-admin-dialog",
-    load: () => import("../haxcms-seo-admin-dialog.js"),
-    footer: "form",
-    children: [
-      {
-        key: "author",
-        labelKey: "author",
-        descriptionKey: "authorDescription",
-        icon: HaxUiAdminIcons.author,
-        route: "author",
       },
     ],
   },
@@ -500,8 +518,6 @@ export const SITE_ADMIN_CHILD_SECTIONS = Object.freeze(
  */
 const CHILD_ROUTE_CAPABILITIES = {
   "theme-preview": "themeManifest",
-  author: "authorManifest",
-  "structure-import": "outlineDesigner",
 };
 
 /**
@@ -512,14 +528,20 @@ export const SITE_ADMIN_ROUTE_CAPABILITIES = Object.freeze(
   SITE_ADMIN_SECTIONS.reduce(
     (map, section) => {
       map[section.route] = section.capability;
-      // a child route takes its section's gate unless it has its own
-      // (author keeps authorManifest)
+      // a child route takes its section's gate unless it names its own
+      // (Structure under Content keeps outlineDesigner, Author keeps
+      // authorManifest)
       (section.children || []).forEach((child) => {
         if (
           child.route &&
           !Object.prototype.hasOwnProperty.call(map, child.route)
         ) {
-          map[child.route] = section.capability;
+          map[child.route] = Object.prototype.hasOwnProperty.call(
+            child,
+            "capability",
+          )
+            ? child.capability
+            : section.capability;
         }
       });
       return map;

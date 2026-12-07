@@ -2,7 +2,10 @@
 // admin dialog's shell: one layout for every panel (rail, page header,
 // action bar), as the admin anatomy describes.
 import { fixture, expect, html, waitUntil } from "@open-wc/testing";
-import { getSiteAdminSection } from "../lib/core/admin/site-admin-sections.js";
+import {
+  getSiteAdminSection,
+  SITE_ADMIN_CHILD_SECTIONS,
+} from "../lib/core/admin/site-admin-sections.js";
 import "../lib/core/admin/haxcms-site-admin.js";
 
 /** a stand-in section that reports whatever state a test hands it */
@@ -39,7 +42,9 @@ if (!globalThis.customElements.get("beta-soon-section")) {
 }
 
 async function shellWith(route, changes = {}) {
-  const entry = getSiteAdminSection(route);
+  // a section, or a part with its own screen (Structure under Content)
+  const child = SITE_ADMIN_CHILD_SECTIONS[route];
+  const entry = getSiteAdminSection(route) || (child && child.view);
   const original = {};
   const swap = Object.assign(
     { tag: "beta-soon-section", load: () => Promise.resolve() },

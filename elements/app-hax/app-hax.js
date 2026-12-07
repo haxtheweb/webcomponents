@@ -3,6 +3,7 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { css, html } from "lit";
+import "@haxtheweb/haxcms-elements/lib/core/ui/app-hax-user-menu-toggle.js";
 import { toJS, autorun } from "mobx";
 import { safeNavigateHref } from "@haxtheweb/utils/utils.js";
 import {
@@ -36,7 +37,6 @@ import "@haxtheweb/simple-toolbar/lib/simple-toolbar-button.js";
 import { ResponsiveUtilityBehaviors } from "@haxtheweb/responsive-utility/lib/responsive-utility-behaviors.js";
 import "./lib/v2/AppHaxRouter.js";
 import "@haxtheweb/haxcms-elements/lib/core/ui/app-hax-top-bar.js";
-import { openCharacterBuilder } from "@haxtheweb/haxcms-elements/lib/core/ui/app-hax-user-menu-toggle.js";
 import "./lib/v2/app-hax-use-case.js";
 import "./lib/v2/app-hax-use-case-filter.js";
 import "./lib/v2/app-hax-search-results.js";
@@ -53,6 +53,11 @@ import {
   closeDockedAdmin,
 } from "@haxtheweb/haxcms-elements/lib/core/admin/docked-admin.js";
 import { HaxUiAdminIcons } from "@haxtheweb/d-d-d/lib/HaxUiAdminIcons.js";
+import {
+  onNavigationIntent,
+  requestedPreload,
+  speculate,
+} from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSNavigationPreload.js";
 import {
   HaxUiAdminTokens,
   HaxUiDarkChromeDeclarations,
@@ -157,15 +162,21 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
   }
 
   /**
-   * My Settings: what HAX keeps about the person on this browser, Privacy
-   * (third-party services) and Saved on this browser (every remembered
-   * setting, to clear); loaded on first use
-   * @param {string} [view] "privacy" (default) or "saved"
+   * My Settings: what HAX keeps about the person, Character (their
+   * avatar), Privacy (third-party services) and Saved on this browser
+   * (every remembered setting, to clear); loaded on first use
+   * @param {string} [view] "character" (default), "privacy" or "saved"
    */
-  async openMySettings(view = "privacy") {
+  async openMySettings(view = "character") {
     const { openMySettings } =
       await import("@haxtheweb/haxcms-elements/lib/core/ui/haxcms-my-settings.js");
-    return openMySettings(this, { title: this.t.mySettings, view: view });
+    return openMySettings(this, {
+      title: this.t.mySettings,
+      view: view,
+      userName: this.userName,
+      saveLabel: this.t.save,
+      cancelLabel: this.t.cancel,
+    });
   }
 
   /**
@@ -473,6 +484,10 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
   }
 
   disconnectedCallback() {
+    if (this.__navigationIntentDispose) {
+      this.__navigationIntentDispose();
+      this.__navigationIntentDispose = null;
+    }
     if (this.__gettingStartedDispose) {
       this.__gettingStartedDispose();
       this.__gettingStartedDispose = null;
@@ -512,7 +527,6 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       delete: "Delete page",
       siteSettings: "Site Settings",
       close: "Close",
-      settings: "Workbench Settings",
       edit: "Edit",
       configureBlock: "Configure block",
       configure: "Configure",
@@ -620,7 +634,6 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       manageUserAccess: "Manage user access to a site…",
       manageUserAccessName: "Manage user access",
       userMenuFor: "User menu for {name}",
-      customizeCharacter: "My Character",
       menuDreaming: "Dreaming",
       myWorkbench: "My Workbench",
       toggleSoundEffectsOff: "Toggle sound effects off",
@@ -751,6 +764,8 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
         "Dashboard",
         "settings",
         "my settings",
+        "character",
+        "avatar",
         "privacy",
         "consent",
         "browser",
@@ -762,7 +777,7 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       value: {
         target: this,
         method: "openMySettings",
-        args: ["privacy"],
+        args: ["character"],
       },
       eventName: "super-daemon-element-method",
       path: "Dashboard/My Settings",
@@ -1736,6 +1751,14 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
     if (store.AppHaxAPI && this.basePath) {
       store.AppHaxAPI.basePath = this.basePath;
     }
+    // haxtheweb/issues#3468: a site card the editor is about to open is
+    // prerendered (prefetched where prerender is not available)
+    this.__navigationIntentDispose = onNavigationIntent((link) => {
+      const how = requestedPreload(link);
+      if (how) {
+        speculate(link.href, how);
+      }
+    });
     import("./lib/v2/app-hax-toast.js");
     import("./lib/v2/app-hax-darkmode-toggle.js");
     import("./lib/v2/app-hax-search-results.js");
@@ -2184,7 +2207,7 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       e.stopPropagation();
     }
     this.closeMenu();
-    this._systemSettingsGuard(() => this.openMySettings("privacy"));
+    this._systemSettingsGuard(() => this.openMySettings());
   }
 
   _logoutGuarded() {
@@ -2996,12 +3019,6 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
                 label="${this.t.mySettings}"
                 @click="${this._openMySettingsMenuTap}"
               ></app-hax-user-menu-button>
-              <app-hax-user-menu-button
-                slot="main-menu"
-                icon="face"
-                label="${this.t.customizeCharacter}"
-                @click="${this._openCharacterBuilderGuarded}"
-              ></app-hax-user-menu-button>
               ${
                 this._allowSystemSettings()
                   ? html`
@@ -3009,7 +3026,7 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
                         id="systemsettingsbutton"
                         slot="main-menu"
                         icon="settings"
-                        label="${this.t.settings}"
+                        label="${this.t.systemSettings}"
                         @click="${this._openSystemSettingsMenuTap}"
                       ></app-hax-user-menu-button>
                     `
@@ -3096,12 +3113,8 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       e.stopPropagation();
     }
     this.closeMenu();
-    openCharacterBuilder(this, {
-      userName: this.userName,
-      title: this.t.customizeCharacter,
-      saveLabel: this.t.save,
-      cancelLabel: this.t.cancel,
-    });
+    // their character is the Character view of My Settings
+    this.openMySettings("character");
   }
 
   rpgStartWalk() {

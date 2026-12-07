@@ -313,8 +313,11 @@ LICENSE
 # Run command across all components
 lerna run build
 
-# Release the elements (maintainers only): one version everywhere, then
-# publish whatever is not on npm yet (re-runnable)
+# Release the elements (maintainers only). `yarn run ubiquity-ready [x.y.z]`
+# lists the steps below in order, marks what is done and names the next one.
+# If ubiquity-publish stops, it prints the fix and the line that picks it up
+# again (UBIQUITY_RESUME=<repo> yarn run ubiquity-publish).
+# One version everywhere, then publish whatever is not on npm yet (re-runnable)
 yarn run release-version 26.11.0
 yarn run release-publish
 

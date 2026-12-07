@@ -6,8 +6,21 @@ import {
 } from "../lib/core/ui/haxcms-my-settings.js";
 import {
   writePreference,
+  readPreference,
   clearAllPreferences,
 } from "@haxtheweb/utils/lib/user-preferences.js";
+import { answerAdminDialogs } from "./fixtures/admin-dialog-answers.js";
+import { loadAvatarCode } from "@haxtheweb/rpg-character/lib/rpg-character-avatar.js";
+import { encodeCharacter } from "@haxtheweb/rpg-character/lib/rpg-character-code.js";
+
+// a real character code, different from the one "ada" opens with
+const SAVED = encodeCharacter({ base: 1, hair: 3, hat: 2 });
+
+const DRAWN = {
+  character: "rpg-character-builder",
+  privacy: "privacy-choices",
+  saved: "haxcms-browser-settings",
+};
 
 const shown = (el) =>
   [...el.shadowRoot.querySelectorAll(".panel")].find((p) => !p.hidden);
@@ -16,9 +29,162 @@ describe("haxcms-my-settings", () => {
   beforeEach(() => clearAllPreferences());
   after(() => clearAllPreferences());
 
-  it("opens on Privacy, with Saved on this browser one press away", async () => {
+  it("opens on the person's character: Character, Privacy, Saved on this browser", async () => {
+    expect(MY_SETTINGS_VIEWS).to.deep.equal(["character", "privacy", "saved"]);
+    const el = await fixture(
+      html`<haxcms-my-settings user-name="ada"></haxcms-my-settings>`,
+    );
+    const labels = [
+      ...el.shadowRoot.querySelectorAll(".hax-ui-seg button"),
+    ].map((b) => b.textContent.trim());
+    expect(labels).to.deep.equal([
+      "Character",
+      "Privacy",
+      "Saved on this browser",
+    ]);
+    expect(
+      el.shadowRoot
+        .querySelector("#show-character")
+        .getAttribute("aria-pressed"),
+    ).to.equal("true");
+    await waitUntil(
+      () => el.shadowRoot.querySelector("rpg-character-builder"),
+      "character builder drawn",
+    );
+    expect(shown(el).id).to.equal("panel-character");
+  });
+
+  // what a change sends out: the toast text, and whether the dialog closed
+  function listen(el) {
+    const heard = { toasts: [], hides: 0 };
+    const onToast = (e) => heard.toasts.push(e.detail.text);
+    const onHide = (e) => {
+      heard.hides++;
+      e.stopPropagation();
+    };
+    globalThis.addEventListener("haxcms-toast-show", onToast);
+    el.addEventListener("simple-modal-hide", onHide);
+    heard.stop = () => {
+      globalThis.removeEventListener("haxcms-toast-show", onToast);
+      el.removeEventListener("simple-modal-hide", onHide);
+    };
+    return heard;
+  }
+
+  it("Save keeps the character, closes and says so; Cancel just closes", async () => {
+    const el = await fixture(
+      html`<haxcms-my-settings user-name="ada" in-dialog></haxcms-my-settings>`,
+    );
+    await waitUntil(
+      () => el.shadowRoot.querySelector("rpg-character-builder"),
+      "character builder drawn",
+    );
+    const heard = listen(el);
+    const first = el.shadowRoot.querySelector("rpg-character-builder");
+    expect(first.actions).to.equal(true);
+    expect(first.seed).to.equal("ada");
+    first.dispatchEvent(
+      new CustomEvent("rpg-character-builder-save", {
+        bubbles: true,
+        composed: true,
+        detail: { code: SAVED },
+      }),
+    );
+    await waitUntil(() => heard.hides === 1, "dialog closed after Save");
+    expect(loadAvatarCode("ada", {})).to.equal(SAVED);
+    expect(heard.toasts).to.deep.equal(["Character saved."]);
+    // shown again, it starts from what was saved
+    await waitUntil(
+      () => el.shadowRoot.querySelector("rpg-character-builder") !== first,
+      "builder renewed",
+    );
+    const second = el.shadowRoot.querySelector("rpg-character-builder");
+    expect(second.code).to.equal(SAVED);
+    second.dispatchEvent(
+      new CustomEvent("rpg-character-builder-cancel", {
+        bubbles: true,
+        composed: true,
+        detail: { code: second.code },
+      }),
+    );
+    await waitUntil(() => heard.hides === 2, "dialog closed after Cancel");
+    expect(heard.toasts.length).to.equal(1);
+    expect(loadAvatarCode("ada", {})).to.equal(SAVED);
+    heard.stop();
+  });
+
+  it("withdrawing privacy choices asks first, then closes and says so", async () => {
+    writePreference("hax.consent", { youtube: "allow" });
+    const el = await fixture(
+      html`<haxcms-my-settings view="privacy" in-dialog></haxcms-my-settings>`,
+    );
+    await waitUntil(
+      () => el.shadowRoot.querySelector("privacy-choices"),
+      "privacy choices drawn",
+    );
+    const list = el.shadowRoot.querySelector("privacy-choices");
+    await list.updateComplete;
+    const heard = listen(el);
+    // Cancel in the confirm: nothing changes, the dialog stays
+    let asked = [];
+    let restore = answerAdminDialogs({
+      confirm: (m) => {
+        asked.push(m);
+        return false;
+      },
+    });
+    list.shadowRoot.querySelector("#withdraw").click();
+    await waitUntil(() => asked.length === 1, "asked first");
+    restore();
+    const confirm = () =>
+      globalThis.document.querySelector("haxcms-admin-confirm");
+    expect(heard.hides).to.equal(0);
+    expect(readPreference("hax.consent")).to.deep.equal({ youtube: "allow" });
+    // the confirm looked like a choice of consequence
+    restore = answerAdminDialogs({
+      confirm: () => {
+        const c = confirm();
+        asked.push(c && c.danger);
+        return true;
+      },
+    });
+    list.shadowRoot.querySelector("#withdraw").click();
+    await waitUntil(() => heard.hides === 1, "dialog closed");
+    restore();
+    expect(asked[1]).to.equal(true);
+    expect(readPreference("hax.consent")).to.equal(null);
+    expect(heard.toasts).to.deep.equal([
+      "Privacy choices withdrawn. Each service will ask again.",
+    ]);
+    heard.stop();
+  });
+
+  it("clearing saved settings asks first, then closes and says so", async () => {
+    writePreference("hax.travelerEra", "neon");
+    const el = await fixture(
+      html`<haxcms-my-settings view="saved" in-dialog></haxcms-my-settings>`,
+    );
+    await waitUntil(
+      () => el.shadowRoot.querySelector("haxcms-browser-settings"),
+      "saved settings drawn",
+    );
+    const list = el.shadowRoot.querySelector("haxcms-browser-settings");
+    await list.updateComplete;
+    const heard = listen(el);
+    const restore = answerAdminDialogs({ confirm: () => true });
+    list.shadowRoot.querySelector("#clear-all").click();
+    await waitUntil(() => heard.hides === 1, "dialog closed");
+    restore();
+    expect(readPreference("hax.travelerEra")).to.equal(null);
+    expect(heard.toasts).to.deep.equal([
+      "Saved settings cleared. HAX is back to how it starts on this browser.",
+    ]);
+    heard.stop();
+  });
+
+  it("with nobody signed in: Privacy first, Saved on this browser one press away", async () => {
     const el = await fixture(html`<haxcms-my-settings></haxcms-my-settings>`);
-    expect(MY_SETTINGS_VIEWS).to.deep.equal(["privacy", "saved"]);
+    expect(el.shadowRoot.querySelector("#show-character")).to.not.exist;
     const privacy = el.shadowRoot.querySelector("#show-privacy");
     const saved = el.shadowRoot.querySelector("#show-saved");
     // an icon and a word on each, like every HAX view switcher
@@ -59,7 +225,17 @@ describe("haxcms-my-settings", () => {
     expect(list.shadowRoot.querySelector("#group-privacy")).to.not.exist;
   });
 
-  it("arrow keys move between the two views", async () => {
+  it("arrow keys move between the views, and wrap", async () => {
+    const withUser = await fixture(
+      html`<haxcms-my-settings user-name="ada"></haxcms-my-settings>`,
+    );
+    const char = withUser.shadowRoot.querySelector("#show-character");
+    char.focus();
+    char.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }),
+    );
+    await withUser.updateComplete;
+    expect(withUser.view).to.equal("saved");
     const el = await fixture(html`<haxcms-my-settings></haxcms-my-settings>`);
     const privacy = el.shadowRoot.querySelector("#show-privacy");
     privacy.focus();
@@ -93,21 +269,19 @@ describe("haxcms-my-settings", () => {
     expect(detail.elements.content.inDialog).to.equal(true);
   });
 
-  it("is accessible in both views, on a phone too", async () => {
+  it("is accessible in every view, on a phone too", async () => {
     writePreference("reading.size", 2);
     for (const width of [1280, 360]) {
       await setViewport({ width, height: 720 });
       for (const view of MY_SETTINGS_VIEWS) {
         const el = await fixture(
-          html`<haxcms-my-settings view="${view}"></haxcms-my-settings>`,
+          html`<haxcms-my-settings
+            user-name="ada"
+            view="${view}"
+          ></haxcms-my-settings>`,
         );
         await waitUntil(
-          () =>
-            el.shadowRoot.querySelector(
-              view === "privacy"
-                ? "privacy-choices"
-                : "haxcms-browser-settings",
-            ),
+          () => el.shadowRoot.querySelector(DRAWN[view]),
           `${view} drawn`,
         );
         const seg = el.shadowRoot.querySelector(".hax-ui-seg");

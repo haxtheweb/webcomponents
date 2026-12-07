@@ -2,7 +2,7 @@
   "_meta": {
     "elementsScanned": 269,
     "elementsWithTranslations": 189,
-    "translationFilesFound": 52841,
+    "translationFilesFound": 52843,
     "languagesSupported": [
       "af",
       "am",
@@ -540,6 +540,7 @@
     "haxcms-appearance-switcher": 1,
     "haxcms-backend-beaker": 1,
     "haxcms-backend-userfs": 1,
+    "haxcms-browser-settings": 3,
     "haxcms-content-admin-dialog": 1,
     "haxcms-darkmode-toggle": 1,
     "haxcms-editor-settings-dialog-ui": 1,
@@ -548,6 +549,7 @@
     "haxcms-goggles-voice": 3,
     "haxcms-in-place": 1,
     "haxcms-language-picker": 1,
+    "haxcms-my-settings": 3,
     "haxcms-page-operations": 1,
     "haxcms-page-revisions-dialog": 1,
     "haxcms-seo-admin-dialog": 1,

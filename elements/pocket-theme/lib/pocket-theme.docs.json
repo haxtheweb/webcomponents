@@ -2,7 +2,7 @@
   "tag": "pocket-theme",
   "folder": "pocket-theme",
   "package": "@haxtheweb/pocket-theme",
-  "version": "26.11.0",
+  "version": "26.12.0",
   "license": "Apache-2.0",
   "title": "pocket-theme",
   "description": "Phone-first app theme for HAXcms: bottom navigation, swipeable sections, numbered stops and one playlist of every audio file on the site",

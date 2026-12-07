@@ -3,6 +3,7 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { html, css } from "lit";
+import "./ui/app-hax-user-menu-toggle.js";
 import { adminPrompt } from "./admin/haxcms-admin-confirm.js";
 import { store } from "./haxcms-site-store.js";
 import { HAXStore } from "@haxtheweb/hax-body/lib/hax-store.js";
@@ -29,7 +30,6 @@ import "./ui/app-hax-top-bar.js";
 import "./ui/app-hax-user-menu.js";
 import "./ui/app-hax-user-menu-button.js";
 import "./ui/hax-future-traveler-mark.js";
-import { openCharacterBuilder } from "./ui/app-hax-user-menu-toggle.js";
 import "./ui/hax-confirm-dialog.js";
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
 import { HaxUiAdminIcons } from "@haxtheweb/d-d-d/lib/HaxUiAdminIcons.js";
@@ -109,6 +109,7 @@ const ADMIN_ROUTE_QUERY_PATHS = {
   author: "admin-author",
   structure: "admin-structure",
   "structure-import": "admin-structure-import",
+  "structure-trash": "admin-structure-trash",
   content: "admin-content",
   files: "admin-files",
   views: "admin-views",
@@ -2660,7 +2661,6 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       pasteUrlInSearchBoxAboveAndPressEnter:
         "Paste URL in search box above and press Enter",
       userMenuFor: "User menu for {name}",
-      customizeCharacter: "My Character",
       myLearning: "My Learning",
       mySettings: "My Settings",
       toggleSoundEffectsOff: "Toggle sound effects off",
@@ -3886,6 +3886,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       pageActions: "Page actions",
       reports: "Reports",
       dashboard: "Site dashboard",
+      adminDashboard: "Dashboard",
       merlin: "Search and commands",
       summonMerlin: "Open search and commands",
       logOut: "Log out",
@@ -4456,13 +4457,6 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
               label="${this.t.mySettings}"
               @click="${this._openMySettingsGuarded}"
             ></app-hax-user-menu-button>
-            <app-hax-user-menu-button
-              slot="main-menu"
-              icon="face"
-              part="customizecharacterbtn"
-              label="${this.t.customizeCharacter}"
-              @click="${this._openCharacterBuilderGuarded}"
-            ></app-hax-user-menu-button>
             <!-- the row's own button is the one tab stop (it follows this
                  link on click / Enter); the link itself stays out of the
                  tab order so the item isn't focused twice -->
@@ -4657,6 +4651,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
             ></span>
             <simple-toolbar-button
               id="cancelbutton"
+              data-testid="haxcms-site-editor-ui-cancel"
               class="top-bar-button"
               icon="icons:cancel"
               icon-position="${this.getIconPosition(this.responsiveSize)}"
@@ -4677,6 +4672,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
               }"
               class="top-bar-button"
               id="editbutton"
+              data-testid="haxcms-site-editor-ui-edit-save"
               icon="${this.__editIcon}"
               icon-position="${this.getIconPosition(this.responsiveSize)}"
               @click="${this._editButtonTap}"
@@ -5120,19 +5116,13 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     }
   }
 
+  /**
+   * Their character: the Character view of My Settings (the getting
+   * started checklist and older callers still ask for it by this name)
+   * @param {Event} [e]
+   */
   _openCharacterBuilder(e) {
-    if (e) {
-      e.preventDefault();
-      e.stopPropagation();
-    }
-    this.closeMenu();
-    openCharacterBuilder(this, {
-      userName: this.userName,
-      avatarCode: this.userAvatarCode,
-      title: this.t.customizeCharacter,
-      saveLabel: this.t.save,
-      cancelLabel: this.t.cancel,
-    });
+    return this._openMySettings(e, "character");
   }
 
   /**
@@ -5153,14 +5143,15 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
   }
 
   /**
-   * My Settings (user menu, Merlin): what HAX keeps about the person using
-   * this browser, Privacy (third-party services) and Saved on this browser
-   * (every remembered setting, to clear), in the same site admin dialog as
-   * My Learning. ui/haxcms-my-settings.js is loaded on first use.
+   * My Settings (user menu, Merlin): what HAX keeps about the person,
+   * Character (their avatar), Privacy (third-party services) and Saved on
+   * this browser (every remembered setting, to clear), in the same site
+   * admin dialog as My Learning. ui/haxcms-my-settings.js is loaded on
+   * first use.
    * @param {Event} [e]
-   * @param {string} [view] "privacy" (default) or "saved"
+   * @param {string} [view] "character" (default), "privacy" or "saved"
    */
-  async _openMySettings(e, view = "privacy") {
+  async _openMySettings(e, view = "character") {
     if (e && e.preventDefault) {
       e.preventDefault();
       e.stopPropagation();
@@ -5170,6 +5161,10 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     return openMySettings(this, {
       title: this.t.mySettings,
       view: view,
+      userName: this.userName,
+      avatarCode: this.userAvatarCode,
+      saveLabel: this.t.save,
+      cancelLabel: this.t.cancel,
       styles: { ...SITE_ADMIN_TITLEBAR_STYLES, ...SITE_ADMIN_MODAL_SIZE },
     });
   }
@@ -5613,6 +5608,8 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
         "CMS",
         "settings",
         "my settings",
+        "character",
+        "avatar",
         "privacy",
         "consent",
         "browser",
@@ -5624,7 +5621,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       value: {
         target: this,
         method: "_openMySettings",
-        args: [null, "privacy"],
+        args: [null, "character"],
       },
       eventName: "super-daemon-element-method",
       path: "CMS/user/my-settings",
@@ -9574,6 +9571,9 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       case "about":
         this._openAboutAdmin(true, this.t.about, routeOptions);
         return true;
+      case "structure-trash":
+        this._openTrashAdmin(routeOptions);
+        return true;
       case "seo":
         this._openSeoAdmin(true, "seo", routeOptions);
         return true;
@@ -11035,33 +11035,38 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     }
     const resolved = resolveSiteAdminRoute(route);
     const icon = resolved ? resolved.icon : HaxUiAdminIcons.home;
+    // the rail's order (Content holds Structure, Page history and Trash;
+    // Features holds Blocks and Toolbar; Details holds SEO)
+    const dashboard = this.t.adminDashboard || "Dashboard";
+    const content = this.t.content;
     const labels = {
       appearance: "Appearance",
       site: "Details",
-      blocks: "Blocks",
-      editor: "Editor",
+      blocks: "Features › Blocks",
+      editor: "Features › Toolbar",
       features: "Features",
       transfer: "Import / Export",
       about: "About",
-      content: this.t.content,
-      revisions: `${this.t.content} › ${this.t.pageHistory || "Page history"}`,
-      structure: "Structure",
-      "structure-import": "Structure › Import pages",
+      content: content,
+      revisions: `${content} › ${this.t.pageHistory || "Page history"}`,
+      structure: `${content} › Structure`,
+      "structure-import": `${content} › Structure › Import pages`,
+      "structure-trash": `${content} › Trash`,
       files: this.t.files,
       views: this.t.views || "Views",
-      reports: this.t.dashboard,
-      "reports-accessibility": `${this.t.dashboard} › Accessibility`,
-      "reports-content": `${this.t.dashboard} › Content health`,
-      "reports-links": `${this.t.dashboard} › Links`,
-      "reports-media": `${this.t.dashboard} › Media`,
-      "reports-instructional": `${this.t.dashboard} › Instructional`,
-      "reports-learning": `${this.t.dashboard} › Learning activity`,
-      "reports-cadence": `${this.t.dashboard} › Cadence`,
-      "reports-freshness": `${this.t.dashboard} › Freshness`,
-      "reports-metadata": `${this.t.dashboard} › Metadata`,
-      "reports-components": `${this.t.dashboard} › Components`,
-      seo: this.t.seoSettings,
-      author: this.t.authorSettings,
+      reports: dashboard,
+      "reports-accessibility": `${dashboard} › Accessibility`,
+      "reports-content": `${dashboard} › Content health`,
+      "reports-links": `${dashboard} › Links`,
+      "reports-media": `${dashboard} › Media`,
+      "reports-instructional": `${dashboard} › Instructional`,
+      "reports-learning": `${dashboard} › Learning activity`,
+      "reports-cadence": `${dashboard} › Cadence`,
+      "reports-freshness": `${dashboard} › Freshness`,
+      "reports-metadata": `${dashboard} › Metadata`,
+      "reports-components": `${dashboard} › Components`,
+      seo: `Details › ${this.t.seoSettings}`,
+      author: `Details › ${this.t.authorSettings}`,
     };
     const label = Object.prototype.hasOwnProperty.call(labels, route)
       ? labels[route]
@@ -11522,6 +11527,27 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       store.playSound("click");
     }
     this._showSiteAdminShell("about", routeOptions);
+  }
+  /**
+   * Content › Trash: pages deleted in the last 30 days, to restore or
+   * delete for good (haxtheweb/issues#3466)
+   */
+  _openTrashAdmin(routeOptions = {}) {
+    if (!routeOptions.skipUrlUpdate) {
+      this.setAdminPath(
+        "structure-trash",
+        routeOptions.historyMode || "push",
+        false,
+      );
+      return;
+    }
+    if (!this._syncAdminRoutePath("structure-trash", routeOptions)) {
+      return;
+    }
+    if (!routeOptions.silent) {
+      store.playSound("click");
+    }
+    this._showSiteAdminShell("structure-trash", routeOptions);
   }
   _openPlatformSettings(
     _fromSiteSettings = false,
