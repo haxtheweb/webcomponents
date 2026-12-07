@@ -39,6 +39,9 @@
  *                      or "import" (every importer answers 500, to show the
  *                      dashboard's import failure toast)
  *
+ * Extend > Plugins in system settings reads an in-page plugin registry with
+ * every dependency case (see "plugins" below); reload the page to reset it.
+ *
  * From devtools or a test: AppHaxDemoMockApi.expireNow() makes the current
  * access token fail with 401 (as if it expired) while the "refresh cookie"
  * stays valid, which drives the reactive refresh path.
@@ -679,6 +682,250 @@
     ok([]),
   ]);
   route("GET", "/schemas", "systemSchemasGet", USER, async () => [200, ok([])]);
+
+  // --- plugins (the registry and enable / disable) -----------------------------
+  // Shapes and refusals follow spec/03 in haxtheweb/haxcms-plugins: enable
+  // answers 409 with `dependencies` when what it requires is off, disable
+  // answers 409 with `dependents` while something on needs it, required,
+  // locked and blocked plugins answer 409, an unknown id 404. The list below
+  // is chosen to show each case in Extend > Plugins:
+  //   lti            needs oauth-keys, which is not installed (cannot turn on)
+  //   answer-guard   needs lti, so it is missing oauth-keys too
+  //   comments       needs comments-store (turning it on asks to turn that on)
+  //                  and works well with notify-editors (offered, optional)
+  //   poll-results   quick-poll is on and needs it (cannot turn off)
+  //   outline / log  required by HAX / kept on by the deployment
+  //   stripe-buy-button  blocked by the deployment
+  //   pokeapi        on but waiting on a setting (inactive)
+  //   importer-grav  turning it on fails, to show a failed save
+  // State lives for the page; reload to start over.
+  const pluginState = [
+    {
+      id: "outline",
+      title: "Outline",
+      description: "Bulk outline changes and page moves.",
+      version: "26.12.0",
+      tier: "system-core",
+      enabled: true,
+      required: true,
+    },
+    {
+      id: "log",
+      title: "Log",
+      description: "Writes what core and plugins do to the system log.",
+      version: "26.12.0",
+      tier: "system-core",
+      enabled: true,
+      locked: true,
+    },
+    {
+      id: "page-feedback",
+      title: "Page feedback",
+      description: "Was this page helpful? with an inbox for editors.",
+      version: "1.2.0",
+      enabled: true,
+      suggests: ["notify-editors"],
+    },
+    {
+      id: "quick-poll",
+      title: "Quick poll",
+      description: "A server-counted poll block with results for editors.",
+      version: "0.4.0",
+      enabled: true,
+      dependencies: ["poll-results"],
+    },
+    {
+      id: "poll-results",
+      title: "Poll results",
+      description: "Stores poll answers and counts them.",
+      version: "0.4.0",
+      enabled: true,
+    },
+    {
+      id: "comments",
+      title: "Page comments",
+      description: "Signed-in readers comment on pages; editors moderate.",
+      version: "0.9.0",
+      enabled: false,
+      dependencies: ["comments-store@^0.9"],
+      suggests: ["notify-editors"],
+    },
+    {
+      id: "comments-store",
+      title: "Comment storage",
+      description: "Keeps comment threads per page.",
+      version: "0.9.1",
+      enabled: false,
+    },
+    {
+      id: "notify-editors",
+      title: "Notify editors",
+      description: "Puts new feedback and comments in the editors' bell.",
+      version: "0.3.0",
+      enabled: false,
+    },
+    {
+      id: "site-announcement",
+      title: "Site announcement",
+      description: "A banner across every page of a site.",
+      version: "1.0.0",
+      enabled: false,
+      suggests: ["page-feedback"],
+    },
+    {
+      id: "lti",
+      title: "LTI 1.3",
+      description: "Launch HAXcms sites from a learning management system.",
+      version: "0.2.0",
+      enabled: false,
+      dependencies: ["oauth-keys"],
+    },
+    {
+      id: "answer-guard",
+      title: "Answer guard",
+      description: "Speed bumps for AI answering questions on course sites.",
+      version: "0.1.0",
+      enabled: false,
+      dependencies: ["lti"],
+    },
+    {
+      id: "pokeapi",
+      title: "PokéAPI cards",
+      description: "Interactive cards from a public API.",
+      version: "0.1.0",
+      enabled: true,
+      unmet: [
+        { key: "settings.apiKey", message: "Add an API key in its settings" },
+      ],
+    },
+    {
+      id: "stripe-buy-button",
+      title: "Stripe buy button",
+      description: "A Stripe Buy Button block.",
+      version: "0.1.0",
+      enabled: false,
+      blocked: true,
+    },
+    {
+      id: "importer-grav",
+      title: "Grav importer",
+      description: "Imports a GravCMS site.",
+      version: "0.1.0",
+      enabled: false,
+    },
+  ];
+  const pluginRef = (ref) => String(ref || "").split("@")[0];
+  function pluginById(id) {
+    return pluginState.find((p) => p.id === id) || null;
+  }
+  function pluginEntry(p) {
+    const deps = (p.dependencies || []).map(pluginRef);
+    const dependents = pluginState
+      .filter((o) => (o.dependencies || []).map(pluginRef).includes(p.id))
+      .map((o) => o.id);
+    const missing = deps.filter((d) => !pluginById(d));
+    const unmet = (p.unmet || []).slice();
+    missing.forEach((d) =>
+      unmet.push({ key: `dependency.${d}`, message: `${d} is not installed` }),
+    );
+    let status = "available";
+    if (p.blocked) {
+      status = "refused";
+    } else if (p.enabled) {
+      status = unmet.length ? "inactive" : "active";
+    }
+    return {
+      id: p.id,
+      title: p.title,
+      description: p.description,
+      version: p.version,
+      tier: p.tier || "system-contrib",
+      kind: "plugin",
+      status: status,
+      reason: p.blocked ? "Blocked by this deployment" : null,
+      enabled: !!p.enabled,
+      required: !!p.required,
+      locked: !!p.locked,
+      blocked: !!p.blocked,
+      unmet: unmet,
+      limited: [],
+      needs: ["backend"],
+      targets: { server: "full", desktop: "full", browser: "no" },
+      staticCapable: false,
+      dependencies: p.dependencies || [],
+      dependents: dependents,
+      suggests: p.suggests || [],
+      scope: p.enabled ? "system" : null,
+      sites: [],
+    };
+  }
+  const refuse = (status, message, extra) => [
+    status,
+    { status, data: Object.assign({ message }, extra || {}) },
+  ];
+  route("GET", "/plugins", "listSystemPlugins", USER, async () => [
+    200,
+    ok(pluginState.map(pluginEntry)),
+  ]);
+  route(
+    "POST",
+    "/plugins/{plugin}/enable",
+    "enableSystemPlugin",
+    USER,
+    async (req) => {
+      const p = pluginById(req.path.plugin);
+      if (!p) {
+        return refuse(404, "Plugin not installed");
+      }
+      if (p.blocked) {
+        return refuse(409, "This deployment blocks this plugin");
+      }
+      const off = (p.dependencies || [])
+        .map(pluginRef)
+        .filter((d) => !pluginById(d) || !pluginById(d).enabled);
+      if (off.length) {
+        return refuse(409, `Turn on first: ${off.join(", ")}`, {
+          dependencies: off,
+        });
+      }
+      if (p.id === "importer-grav") {
+        return refuse(
+          500,
+          "its install hook failed: grav.yaml could not be read (demo)",
+        );
+      }
+      p.enabled = true;
+      return [200, ok(pluginEntry(p))];
+    },
+  );
+  route(
+    "POST",
+    "/plugins/{plugin}/disable",
+    "disableSystemPlugin",
+    USER,
+    async (req) => {
+      const p = pluginById(req.path.plugin);
+      if (!p) {
+        return refuse(404, "Plugin not installed");
+      }
+      if (p.required || p.locked) {
+        return refuse(409, "This plugin cannot be turned off");
+      }
+      const holding = pluginState
+        .filter(
+          (o) =>
+            o.enabled && (o.dependencies || []).map(pluginRef).includes(p.id),
+        )
+        .map((o) => o.id);
+      if (holding.length) {
+        return refuse(409, `Turn off first: ${holding.join(", ")}`, {
+          dependents: holding,
+        });
+      }
+      p.enabled = false;
+      return [200, ok(pluginEntry(p))];
+    },
+  );
   route("GET", "/skeletons", "systemSkeletonsGet", BEARER, async () => [
     200,
     await fixture("skeletons.json"),

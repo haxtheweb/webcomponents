@@ -19,12 +19,15 @@ describe("haxcms-system-settings HAX UI shell", () => {
   it("lists what works before what is coming soon", () => {
     const keys = (group) =>
       el.panelList.filter((p) => p.group === group).map((p) => p.key);
-    // Blocks stays where it is in the primary list
-    expect(keys("primary")).to.deep.equal([
-      "status",
+    // Status stays on its own at the top
+    expect(keys("primary")).to.deep.equal(["status"]);
+    // Extend: Plugins first, then Kits, Themes, Blocks and Suppliers (coming soon)
+    expect(keys("extend")).to.deep.equal([
+      "plugins",
       "skeletons",
       "themes",
       "blocks",
+      "suppliers",
     ]);
     expect(keys("advanced")).to.deep.equal([
       "media",

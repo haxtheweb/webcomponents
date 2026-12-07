@@ -162,5 +162,7 @@
   "themesHint": "A blank Kit is a theme with one blank Home page; pick a Kit for starter content.",
   "useCase": "Use case",
   "you": "You",
-  "yours": "Your organization"
+  "yours": "Your organization",
+  "pluginsPanel": "Plugins",
+  "suppliersPanel": "Suppliers"
 }
