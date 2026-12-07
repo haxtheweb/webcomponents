@@ -1,0 +1,17 @@
+{
+  "timeline": "Timeline",
+  "events": "events",
+  "bands": "Bands",
+  "slides": "Slides",
+  "list": "List",
+  "views": "Timeline view",
+  "previous": "Previous",
+  "next": "Next",
+  "zoomIn": "Zoom in",
+  "zoomOut": "Zoom out",
+  "overview": "Whole timeline",
+  "detail": "Timeline detail",
+  "eventOf": "Event {n} of {total}",
+  "noEvents": "Add a list of events, each with a date in a time element and a heading.",
+  "bce": "BCE"
+}

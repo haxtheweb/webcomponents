@@ -1,0 +1,82 @@
+{
+  "api": "1",
+  "canScale": true,
+  "canEditSource": true,
+  "type": "element",
+  "designSystem": {
+    "accent": true,
+    "primary": false,
+    "card": false,
+    "text": false,
+    "designTreatment": false
+  },
+  "gizmo": {
+    "title": "Timeline player",
+    "description": "Events in time, three ways: draggable bands with an overview, one slide per event, or a plain list. The events are a list you write, each with a date and a heading.",
+    "icon": "hax:timeline",
+    "color": "indigo",
+    "tags": [
+      "Instructional",
+      "content",
+      "timeline",
+      "time",
+      "history",
+      "event",
+      "date"
+    ],
+    "handles": [],
+    "meta": {
+      "author": "HAXTheWeb core team"
+    }
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Title",
+        "description": "Shown in the timeline's header.",
+        "inputMethod": "textfield",
+        "icon": "editor:title"
+      },
+      {
+        "property": "view",
+        "title": "View",
+        "description": "How the timeline opens: bands you drag, one slide per event, or the plain list.",
+        "inputMethod": "select",
+        "options": {
+          "bands": "Bands",
+          "slides": "Slides",
+          "list": "List"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Events",
+        "description": "A list with one item per event. Start each item with a date in a time element, then a heading, then any text or image.",
+        "inputMethod": "code-editor"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Hide header",
+        "description": "Leave out the frame and header, for a timeline inside another block.",
+        "inputMethod": "boolean"
+      }
+    ]
+  },
+  "saveOptions": {
+    "wipeSlot": false,
+    "unsetAttributes": ["active-index"]
+  },
+  "demoSchema": [
+    {
+      "tag": "timeline-player",
+      "properties": {
+        "title": "Ideas that changed the world",
+        "view": "bands"
+      },
+      "content": "<ol><li><time datetime=\"1440\">1440</time><h3>Gutenberg's printing press</h3><p>Movable type makes books cheap enough to spread ideas across Europe.</p></li><li><time datetime=\"1876-03-10\">March 10, 1876</time><h3>The first telephone call</h3><p>Voice travels down a wire for the first time.</p></li><li><time datetime=\"1939\">1939</time> \u2013 <time datetime=\"1940\">1940</time><h3>The World of Tomorrow</h3><p>The New York World's Fair shows what the future could look like.</p></li><li><time datetime=\"1969-07-20\">July 20, 1969</time><h3>Apollo 11 lands on the Moon</h3><p>People walk on another world.</p></li><li><time datetime=\"1991-08-06\">August 6, 1991</time><h3>The first website goes live</h3><p>The web opens to everyone.</p></li></ol>"
+    }
+  ]
+}
