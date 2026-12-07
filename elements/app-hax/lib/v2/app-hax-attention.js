@@ -17,16 +17,40 @@ import "@haxtheweb/haxcms-elements/lib/core/ui/app-hax-user-menu.js";
 import "@haxtheweb/haxcms-elements/lib/core/ui/app-hax-user-menu-button.js";
 import { autorun, toJS } from "mobx";
 import { store } from "./AppHaxStore.js";
+import {
+  fetchNotifications,
+  visibleNotifications,
+  notificationCount,
+  dismissNotification,
+  restoreNotification,
+  runNotificationAction,
+  notificationText,
+  NOTIFICATIONS_CHANGED_EVENT,
+} from "./app-hax-notifications.js";
+
+/** the event a notification's toast fires when it closes */
+const TOAST_CLOSED_EVENT = "app-hax-notification-toast-closed";
+/** how far (share of the row's width) a swipe has to go to dismiss */
+const SWIPE_DISMISS = 0.4;
 
 /**
  * `app-hax-attention`
- * The workbench's status in the top bar (haxtheweb/issues#3455): a bell
- * with a DDD indicator in its corner saying how your sites are doing, and a
- * menu of what needs your attention. Same button, icon size and badge
- * placement as the editor's page check button (haxtheweb/issues#3437).
- * Reads listSites metadata.site.status: { pageCheck: { state, fix, check },
- * publish: { changes } } (publish only where a backend reports it).
- * `messages` is where What's New entries go (haxtheweb/issues#3172).
+ * The workbench's notifications in the top bar (haxtheweb/issues#3172): a
+ * bell with a DDD indicator in its corner and a menu of what the backend's
+ * notifications endpoint lists: page check findings on your sites, the
+ * release welcome, today's tip, and anything plugins add through its hook.
+ * Same button, icon size and badge placement as the editor's page check
+ * button (haxtheweb/issues#3437).
+ *
+ * - The badge is one count of everything that counts (tips don't), in the
+ *   worst item's tone; with nothing to count it shows the clear state when
+ *   your sites have page check results.
+ * - Each item can be dismissed (a button, Delete on the row, or a swipe on
+ *   touch): status items for a week, the release welcome for good, tips
+ *   never. Dismissals are per person, in user-scaffold, and an item comes
+ *   back when its fingerprint changes. The last one can be undone.
+ * - An item the backend marks `toast` also pops a toast, once per session;
+ *   closing that toast dismisses the item.
  */
 export class AppHaxAttention extends I18NMixin(DDD) {
   static get tag() {
@@ -37,36 +61,48 @@ export class AppHaxAttention extends I18NMixin(DDD) {
     return {
       ...super.properties,
       sites: { type: Array, attribute: false },
-      messages: { type: Array, attribute: false },
+      items: { type: Array, attribute: false },
       isOpen: { type: Boolean, attribute: false },
+      _undo: { type: Object, attribute: false, state: true },
+      _swipe: { type: Object, attribute: false, state: true },
     };
   }
 
   constructor() {
     super();
     this.sites = [];
+    this.items = [];
     this.isOpen = false;
-    // What's New entries ({ icon, label, description }); announcements fill
-    // this once they land (haxtheweb/issues#3172)
-    this.messages = [];
-    this.__dispose = null;
+    this._undo = null;
+    this._swipe = null;
+    this.__dispose = [];
+    this.__toasted = new Set();
+    this.__toastItem = null;
+    this.__loading = null;
+    this._onChanged = () => this.requestUpdate();
+    this._onToastClosed = () => this._toastClosed();
     this.t = this.t || {};
     this.t = {
       ...this.t,
       needsAttention: "Needs your attention",
       needsAttentionLabel: "Needs your attention: {summary}",
-      pageCheck: "Page check",
-      notPublished: "Not published yet",
-      sitesToFix: "{count} sites to fix",
-      siteToFix: "1 site to fix",
-      sitesToReview: "{count} to review",
-      sitesUnpublished: "{count} with unpublished changes",
+      whatsNew: "What's new",
+      oneNotification: "1 notification",
+      notifications: "{count} notifications",
       allClear: "All your sites are clear",
       nothingYet: "Nothing needs your attention",
       pageCheckFix: "Page check: {count} to fix",
       pageCheckReview: "Page check: {count} to review",
-      unpublishedChange: "1 unpublished change",
-      unpublishedChanges: "{count} unpublished changes",
+      releaseWelcome: "Welcome to HAX {version}",
+      releaseWelcomeNoVersion: "Welcome to HAX",
+      releaseWelcomeDescription: "See what's new in this release",
+      tipOfTheDay: "Tip of the day",
+      dismiss: "Dismiss {title}",
+      snooze: "Hide {title} for a week",
+      hiddenForAWeek: "Hidden for a week",
+      dismissed: "Dismissed",
+      undo: "Undo",
+      open: "Open",
     };
     this.registerLocalization({
       context: this,
@@ -78,19 +114,227 @@ export class AppHaxAttention extends I18NMixin(DDD) {
 
   connectedCallback() {
     super.connectedCallback();
-    this.__dispose = autorun(() => {
-      const manifest = toJS(store.manifest);
-      Promise.resolve().then(() => {
-        this.sites = manifest && manifest.items ? manifest.items : [];
-      });
-    });
+    // sites change (created, archived, page check saved) or someone signs
+    // in: ask the backend again
+    this.__dispose.push(
+      autorun(() => {
+        const manifest = toJS(store.manifest);
+        const loggedIn = toJS(store.isLoggedIn);
+        Promise.resolve().then(() => {
+          this.sites = manifest && manifest.items ? manifest.items : [];
+          if (loggedIn !== false) {
+            this.refresh();
+          }
+        });
+      }),
+    );
+    globalThis.addEventListener(NOTIFICATIONS_CHANGED_EVENT, this._onChanged);
+    globalThis.addEventListener(TOAST_CLOSED_EVENT, this._onToastClosed);
   }
 
   disconnectedCallback() {
-    if (this.__dispose) {
-      this.__dispose();
-    }
+    this.__dispose.forEach((d) => d());
+    this.__dispose = [];
+    globalThis.removeEventListener(
+      NOTIFICATIONS_CHANGED_EVENT,
+      this._onChanged,
+    );
+    globalThis.removeEventListener(TOAST_CLOSED_EVENT, this._onToastClosed);
     super.disconnectedCallback();
+  }
+
+  /** load the bell's items from the backend (one request at a time) */
+  refresh() {
+    if (!this.__loading) {
+      this.__loading = fetchNotifications()
+        .then((items) => {
+          this.items = items;
+        })
+        .finally(() => {
+          this.__loading = null;
+        });
+    }
+    return this.__loading;
+  }
+
+  get _userName() {
+    return store.user && store.user.name ? store.user.name : "";
+  }
+
+  get visible() {
+    return visibleNotifications(this.items, this._userName);
+  }
+
+  /** "clear" when nothing counts and your sites have page check results */
+  get overall() {
+    const known = (this.sites || []).some(
+      (item) =>
+        item &&
+        item.metadata &&
+        item.metadata.site &&
+        item.metadata.site.status &&
+        item.metadata.site.status.pageCheck,
+    );
+    return known ? "clear" : "";
+  }
+
+  summary(visible = this.visible) {
+    const { count } = notificationCount(visible);
+    if (count === 1) {
+      return this.t.oneNotification;
+    }
+    if (count > 1) {
+      return this.t.notifications.replace("{count}", () => String(count));
+    }
+    return this.overall ? this.t.allClear : this.t.nothingYet;
+  }
+
+  _toggle() {
+    this.isOpen = !this.isOpen;
+  }
+
+  _openChanged(e) {
+    if (e && e.detail && typeof e.detail.value === "boolean") {
+      this.isOpen = e.detail.value;
+      if (this.isOpen) {
+        this.refresh();
+      } else {
+        this._undo = null;
+      }
+    }
+  }
+
+  _run(item) {
+    this.isOpen = false;
+    runNotificationAction(item);
+  }
+
+  _dismiss(item) {
+    if (dismissNotification(item, this._userName, this.items)) {
+      this._undo = item;
+      if (this.__toastItem && this.__toastItem.id === item.id) {
+        this.__toastItem = null;
+        globalThis.dispatchEvent(new CustomEvent("haxcms-toast-hide"));
+      }
+      // keep focus in the menu, on the undo row
+      this.updateComplete.then(() => {
+        const undo = this.shadowRoot.querySelector(".undo button");
+        if (undo) {
+          undo.focus();
+        }
+      });
+    }
+  }
+
+  _restore() {
+    if (this._undo) {
+      restoreNotification(this._undo, this._userName);
+      this._undo = null;
+    }
+  }
+
+  _rowKeydown(e, item) {
+    if (
+      (e.key === "Delete" || e.key === "Backspace") &&
+      item.dismiss !== "never"
+    ) {
+      e.preventDefault();
+      this._dismiss(item);
+    }
+  }
+
+  // swipe a row sideways to dismiss it (touch and pen; a mouse uses the button)
+  _swipeStart(e, item) {
+    if (e.pointerType === "mouse" || item.dismiss === "never") {
+      return;
+    }
+    const row = e.currentTarget;
+    this._swipe = {
+      id: item.id,
+      x: e.clientX,
+      y: e.clientY,
+      dx: 0,
+      width: row.getBoundingClientRect().width || 1,
+      active: false,
+    };
+  }
+
+  _swipeMove(e) {
+    const s = this._swipe;
+    if (!s) {
+      return;
+    }
+    const dx = e.clientX - s.x;
+    const dy = e.clientY - s.y;
+    // a scroll, not a swipe
+    if (!s.active && Math.abs(dy) > Math.abs(dx)) {
+      this._swipe = null;
+      return;
+    }
+    if (Math.abs(dx) > 8) {
+      if (!s.active && e.currentTarget.setPointerCapture) {
+        e.currentTarget.setPointerCapture(e.pointerId);
+      }
+      this._swipe = { ...s, dx, active: true };
+    }
+  }
+
+  _swipeEnd(item) {
+    const s = this._swipe;
+    this._swipe = null;
+    if (s && s.active && Math.abs(s.dx) > s.width * SWIPE_DISMISS) {
+      this._dismiss(item);
+    }
+  }
+
+  /** toast items the backend flags, once per session each */
+  _toastNew(visible) {
+    if (this.__toastItem) {
+      return;
+    }
+    const next = visible.find((i) => i.toast && !this.__toasted.has(i.id));
+    if (!next) {
+      return;
+    }
+    this.__toasted.add(next.id);
+    this.__toastItem = next;
+    const { title } = notificationText(next, this.t);
+    let slot = null;
+    if (next.action) {
+      slot = globalThis.document.createElement("button");
+      slot.type = "button";
+      slot.className = "hax-ui-btn primary";
+      slot.textContent = this.t.open;
+      slot.addEventListener("click", () => {
+        runNotificationAction(next);
+        // used it: it's done
+        this._toastClosed();
+        globalThis.dispatchEvent(new CustomEvent("haxcms-toast-hide"));
+      });
+    }
+    store.toast(title, 0, {
+      hat: next.severity === "error" ? "error" : undefined,
+      eventCallback: TOAST_CLOSED_EVENT,
+      ...(slot ? { slot } : {}),
+    });
+  }
+
+  /** its toast closed: the item it showed is dismissed too */
+  _toastClosed() {
+    const item = this.__toastItem;
+    this.__toastItem = null;
+    if (item) {
+      dismissNotification(item, this._userName, this.items);
+    }
+  }
+
+  updated(changed) {
+    if (super.updated) {
+      super.updated(changed);
+    }
+    if (changed.has("items")) {
+      this._toastNew(this.visible);
+    }
   }
 
   static get styles() {
@@ -151,21 +395,6 @@ export class AppHaxAttention extends I18NMixin(DDD) {
           outline: var(--hax-ui-focus-width) solid var(--hax-ui-focus);
           outline-offset: 2px;
         }
-        .attention-button .attention-count {
-          display: none;
-        }
-        .attention-button:is(:hover, :focus-visible, [aria-expanded="true"])
-          .attention-count {
-          display: inline-block;
-        }
-        .attention-button[data-has-count]:is(
-            :hover,
-            :focus-visible,
-            [aria-expanded="true"]
-          )
-          .attention-status {
-          display: none;
-        }
         simple-tooltip {
           --simple-tooltip-width: max-content;
           --simple-tooltip-max-width: none;
@@ -189,130 +418,165 @@ export class AppHaxAttention extends I18NMixin(DDD) {
           color: var(--hax-ui-text-muted);
           text-align: start;
         }
-        app-hax-user-menu-button[data-status="fix"] {
+        app-hax-user-menu-button[data-severity="error"] {
           --simple-icon-color: var(--hax-ui-danger);
         }
-        app-hax-user-menu-button[data-status="check"] {
+        app-hax-user-menu-button[data-severity="warning"] {
           --simple-icon-color: var(--hax-ui-warning);
+        }
+        /* a row: the item, then its dismiss button; swiping moves both */
+        .row {
+          position: relative;
+          display: flex !important;
+          align-items: center;
+          gap: 2px;
+          touch-action: pan-y;
+          transition:
+            transform var(--hax-ui-duration) var(--hax-ui-easing),
+            opacity var(--hax-ui-duration) var(--hax-ui-easing);
+        }
+        .row[data-swiping] {
+          transition: none;
+        }
+        .row app-hax-user-menu-button {
+          flex: 1;
+          min-width: 0;
+        }
+        .dismiss {
+          flex: none;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: var(--hax-ui-row-height-roomy, 40px);
+          height: var(--hax-ui-row-height-roomy, 40px);
+          margin: 0;
+          padding: 0;
+          border: none;
+          border-radius: var(--hax-ui-radius);
+          background: transparent;
+          color: var(--hax-ui-text-muted);
+          cursor: pointer;
+          --simple-icon-width: 16px;
+          --simple-icon-height: 16px;
+        }
+        .dismiss:hover {
+          background-color: var(--hax-ui-hover);
+          color: var(--hax-ui-text);
+        }
+        .dismiss:focus-visible {
+          outline: var(--hax-ui-focus-width) solid var(--hax-ui-focus);
+          outline-offset: -2px;
+        }
+        .undo {
+          box-sizing: border-box;
+          display: flex !important;
+          align-items: center;
+          justify-content: space-between;
+          gap: var(--hax-ui-gap-md, 8px);
+          min-height: var(--hax-ui-row-height-roomy, 40px);
+          padding: 0 var(--hax-ui-gap-md, 8px) 0 var(--hax-ui-gap-lg, 12px);
+          font-size: var(--hax-ui-admin-font-size-xs);
+          color: var(--hax-ui-text-muted);
+        }
+        .undo button {
+          margin: 0;
+          padding: 0 var(--hax-ui-gap-md, 8px);
+          min-height: 32px;
+          border: none;
+          border-radius: var(--hax-ui-radius);
+          background: transparent;
+          color: var(--hax-ui-accent-strong);
+          font: inherit;
+          font-weight: var(--ddd-font-weight-bold, 700);
+          cursor: pointer;
+        }
+        .undo button:hover {
+          background-color: var(--hax-ui-hover);
+        }
+        .undo button:focus-visible {
+          outline: var(--hax-ui-focus-width) solid var(--hax-ui-focus);
+          outline-offset: -2px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .row {
+            transition: none;
+          }
         }
       `,
     ];
   }
 
-  /** what needs attention, worst first */
-  get findings() {
-    const out = [];
-    (this.sites || []).forEach((item) => {
-      const site = item && item.metadata ? item.metadata.site : null;
-      const s = site && site.status ? site.status : null;
-      if (!s) {
-        return;
+  _row(item, slot) {
+    const { title, description } = notificationText(item, this.t);
+    const swipe =
+      this._swipe && this._swipe.id === item.id && this._swipe.active
+        ? this._swipe
+        : null;
+    const style = swipe
+      ? `transform: translateX(${swipe.dx}px); opacity: ${Math.max(
+          0.3,
+          1 - Math.abs(swipe.dx) / swipe.width,
+        )};`
+      : "";
+    return html`<div
+      slot="${slot}"
+      class="row"
+      data-id="${item.id}"
+      ?data-swiping="${!!swipe}"
+      style="${style}"
+      @pointerdown="${(e) => this._swipeStart(e, item)}"
+      @pointermove="${this._swipeMove}"
+      @pointerup="${() => this._swipeEnd(item)}"
+      @pointercancel="${() => {
+        this._swipe = null;
+      }}"
+      @keydown="${(e) => this._rowKeydown(e, item)}"
+    >
+      <app-hax-user-menu-button
+        data-severity="${item.severity}"
+        data-kind="${item.kind}"
+        icon="${item.icon || "social:notifications"}"
+        label="${title}"
+        description="${description}"
+        @click="${() => this._run(item)}"
+      ></app-hax-user-menu-button>
+      ${
+        item.dismiss !== "never"
+          ? html`<button
+              type="button"
+              class="dismiss"
+              aria-label="${(item.dismiss === "snooze"
+                ? this.t.snooze
+                : this.t.dismiss
+              ).replace("{title}", () => title)}"
+              title="${(item.dismiss === "snooze"
+                ? this.t.snooze
+                : this.t.dismiss
+              ).replace("{title}", () => title)}"
+              @click="${() => this._dismiss(item)}"
+            >
+              <simple-icon-lite
+                icon="icons:close"
+                aria-hidden="true"
+              ></simple-icon-lite>
+            </button>`
+          : ""
       }
-      const check = s.pageCheck || {};
-      if (check.state === "fix" || check.state === "check") {
-        const n = String(
-          Number(check.state === "fix" ? check.fix : check.check) || 0,
-        );
-        out.push({
-          status: check.state,
-          item: item,
-          icon: check.state === "fix" ? "icons:error" : "icons:warning",
-          label: item.title,
-          description: (check.state === "fix"
-            ? this.t.pageCheckFix
-            : this.t.pageCheckReview
-          ).replace("{count}", () => n),
-        });
-      }
-      const changes =
-        s.publish && Number(s.publish.changes) > 0
-          ? Number(s.publish.changes)
-          : 0;
-      if (changes > 0) {
-        out.push({
-          status: "info",
-          item: item,
-          icon: "icons:cloud-upload",
-          label: item.title,
-          description:
-            changes === 1
-              ? this.t.unpublishedChange
-              : this.t.unpublishedChanges.replace("{count}", () =>
-                  String(changes),
-                ),
-        });
-      }
-    });
-    const rank = { fix: 0, check: 1, info: 2 };
-    return out.sort((a, b) => rank[a.status] - rank[b.status]);
-  }
-
-  /** fix, check or clear; "" when no site has a status yet */
-  get overall() {
-    const f = this.findings;
-    if (f.some((i) => i.status === "fix")) return "fix";
-    if (f.some((i) => i.status === "check")) return "check";
-    const known = (this.sites || []).some(
-      (item) =>
-        item &&
-        item.metadata &&
-        item.metadata.site &&
-        item.metadata.site.status,
-    );
-    return known ? "clear" : "";
-  }
-
-  summary(findings) {
-    const fix = findings.filter((f) => f.status === "fix").length;
-    const check = findings.filter((f) => f.status === "check").length;
-    const publish = findings.filter((f) => f.status === "info").length;
-    const parts = [];
-    if (fix) {
-      parts.push(
-        fix === 1
-          ? this.t.siteToFix
-          : this.t.sitesToFix.replace("{count}", () => String(fix)),
-      );
-    }
-    if (check) {
-      parts.push(this.t.sitesToReview.replace("{count}", () => String(check)));
-    }
-    if (publish) {
-      parts.push(
-        this.t.sitesUnpublished.replace("{count}", () => String(publish)),
-      );
-    }
-    if (parts.length) {
-      return parts.join(", ");
-    }
-    return this.overall ? this.t.allClear : this.t.nothingYet;
-  }
-
-  _toggle() {
-    this.isOpen = !this.isOpen;
-  }
-
-  _openChanged(e) {
-    if (e && e.detail && typeof e.detail.value === "boolean") {
-      this.isOpen = e.detail.value;
-    }
-  }
-
-  _go(finding) {
-    this.isOpen = false;
-    if (finding && finding.item && finding.item.slug) {
-      globalThis.location.href = finding.item.slug;
-    }
+    </div>`;
   }
 
   render() {
-    const findings = this.findings;
-    const status = this.overall;
-    const count = findings.length;
-    const summary = this.summary(findings);
-    const tone = status === "fix" ? "error" : "warning";
-    const sites = findings.filter((f) => f.status !== "info");
-    const publish = findings.filter((f) => f.status === "info");
+    const visible = this.visible;
+    const { count, severity } = notificationCount(visible);
+    const status = count > 0 ? "" : this.overall;
+    const summary = this.summary(visible);
+    const tone = severity || "info";
+    // what needs doing first, then news, then today's tip
+    const attention = visible.filter(
+      (i) => i.kind !== "announcement" && i.kind !== "tip",
+    );
+    const news = visible.filter((i) => i.kind === "announcement");
+    const tips = visible.filter((i) => i.kind === "tip");
     return html`<app-hax-user-menu
       align="end"
       label="${this.t.needsAttention}"
@@ -324,7 +588,7 @@ export class AppHaxAttention extends I18NMixin(DDD) {
         type="button"
         id="attentionbutton"
         class="attention-button"
-        data-status="${status}"
+        data-status="${status || tone}"
         ?data-has-count="${count > 0}"
         aria-haspopup="true"
         aria-expanded="${this.isOpen ? "true" : "false"}"
@@ -339,18 +603,15 @@ export class AppHaxAttention extends I18NMixin(DDD) {
           aria-hidden="true"
         ></simple-icon-lite>
         ${
-          status
-            ? html`<span class="attention-status"
-                >${renderDDDIndicator({ state: status })}</span
-              >`
-            : ""
-        }
-        ${
           count > 0
             ? html`<span class="attention-count"
                 >${renderDDDIndicator({ state: "count", tone, count })}</span
               >`
-            : ""
+            : status
+              ? html`<span class="attention-status"
+                  >${renderDDDIndicator({ state: status })}</span
+                >`
+              : ""
         }
       </button>
       <simple-tooltip
@@ -360,54 +621,33 @@ export class AppHaxAttention extends I18NMixin(DDD) {
         ?hidden="${this.isOpen}"
         >${summary}</simple-tooltip
       >
-      <div slot="pre-menu" class="summary" data-status="${status}">
+      <div slot="pre-menu" class="summary" data-status="${status || tone}">
         ${summary}
       </div>
       ${
-        sites.length
-          ? html`<div slot="main-menu" class="group">${this.t.pageCheck}</div>`
-          : ""
-      }
-      ${sites.map(
-        (f) =>
-          html`<app-hax-user-menu-button
-            slot="main-menu"
-            data-status="${f.status}"
-            icon="${f.icon}"
-            label="${f.label}"
-            description="${f.description}"
-            @click="${() => this._go(f)}"
-          ></app-hax-user-menu-button>`,
-      )}
-      ${
-        publish.length
-          ? html`<div slot="main-menu" class="group">
-              ${this.t.notPublished}
+        this._undo
+          ? html`<div slot="pre-menu" class="undo" role="status">
+              <span
+                >${
+                  this._undo.dismiss === "snooze"
+                    ? this.t.hiddenForAWeek
+                    : this.t.dismissed
+                }</span
+              >
+              <button type="button" @click="${this._restore}">
+                ${this.t.undo}
+              </button>
             </div>`
           : ""
       }
-      ${publish.map(
-        (f) =>
-          html`<app-hax-user-menu-button
-            slot="main-menu"
-            icon="${f.icon}"
-            label="${f.label}"
-            description="${f.description}"
-            @click="${() => this._go(f)}"
-          ></app-hax-user-menu-button>`,
-      )}
-      ${(this.messages || []).map(
-        (m) =>
-          html`<app-hax-user-menu-button
-            slot="post-menu"
-            icon="${m.icon}"
-            label="${m.label}"
-            description="${m.description}"
-            @click="${() => {
-              this.isOpen = false;
-            }}"
-          ></app-hax-user-menu-button>`,
-      )}
+      ${attention.map((i) => this._row(i, "main-menu"))}
+      ${
+        news.length
+          ? html`<div slot="post-menu" class="group">${this.t.whatsNew}</div>`
+          : ""
+      }
+      ${news.map((i) => this._row(i, "post-menu"))}
+      ${tips.map((i) => this._row(i, "post-menu"))}
     </app-hax-user-menu>`;
   }
 }

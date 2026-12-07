@@ -1,0 +1,30 @@
+[
+  {
+    "file": "page-revisions.webp",
+    "alt": "Page history listing earlier versions of a page, with the words the latest change added and removed",
+    "usedBy": "haxcms-nodejs and haxcms-php coreConfig/entities/notifications/tips.json (page-revisions)",
+    "capture": {
+      "path": "/elements/haxcms-elements/demo/index.html",
+      "steps": [
+        {
+          "waitFor": "haxcms-site-editor-ui"
+        },
+        {
+          "pause": 3000
+        },
+        {
+          "press": "Escape"
+        },
+        {
+          "script": "page-history.js"
+        },
+        {
+          "pause": 2000
+        },
+        {
+          "mouse": [640, 790]
+        }
+      ]
+    }
+  }
+]

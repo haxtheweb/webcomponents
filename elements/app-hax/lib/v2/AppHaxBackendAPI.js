@@ -63,6 +63,18 @@ const APP_HAX_SYSTEM_CALL_ALIASES = {
     operationId: "listArchivedSites",
     method: "GET",
   },
+  getNotifications: {
+    operationId: "listNotifications",
+    method: "GET",
+  },
+  getWhatsNew: {
+    operationId: "getWhatsNew",
+    method: "GET",
+  },
+  getTips: {
+    operationId: "getTips",
+    method: "GET",
+  },
   restoreArchivedSite: {
     operationId: "restoreArchivedSite",
     method: "POST",
