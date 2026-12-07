@@ -1,5 +1,14 @@
-import { expect } from "@open-wc/testing";
+import { expect, waitUntil } from "@open-wc/testing";
 import "../lib/v2/admin/haxcms-system-settings.js";
+
+async function selectAccount(code) {
+  await waitUntil(() => code.shadowRoot.querySelector(".target-dialog")?.open);
+  const dialog = code.shadowRoot.querySelector(".target-dialog");
+  dialog.querySelector(".scope-picker")._select({ value: "user" });
+  const next = dialog.querySelector(".target-continue");
+  await waitUntil(() => !next.disabled);
+  next.click();
+}
 
 describe("haxcms-system-settings HAX UI shell", () => {
   let el;
@@ -7,6 +16,8 @@ describe("haxcms-system-settings HAX UI shell", () => {
   beforeEach(() => {
     el = document.createElement("haxcms-system-settings");
   });
+
+  afterEach(() => el.remove());
 
   it("opens on Status and sends the old launcher route there", () => {
     expect(el.activePanel).to.equal("status");
@@ -32,6 +43,158 @@ describe("haxcms-system-settings HAX UI shell", () => {
       "integrations",
       "custom-code",
     ]);
+  });
+
+  it("enables global custom code and delegates dirty state to its workspace", async () => {
+    el.__customCodeAPI = {
+      source: async () => ({ javascript: "", css: "" }),
+      hasAuthorization: () => false,
+      sites: async () => ({
+        sites: [{ key: "one", title: "Site One" }],
+        operations: {},
+      }),
+      dispose() {},
+    };
+    expect(el.panelMap["custom-code"].disabled).to.equal(false);
+    el.activePanel = "custom-code";
+    document.body.appendChild(el);
+    await el.updateComplete;
+    const code = el.shadowRoot.querySelector("custom-code");
+    expect(code).not.to.equal(null);
+    expect(code.workspace).to.equal(undefined);
+    await selectAccount(code);
+    await waitUntil(() => el.shadowRoot.querySelector(".ftr .save-button"));
+    const footer = el.shadowRoot.querySelector(".ftr");
+    const body = el.shadowRoot.querySelector(".body");
+    expect(body.nextElementSibling === footer).to.equal(true);
+    expect(body.contains(footer)).to.equal(false);
+    expect(code.externalActions).to.equal(true);
+    expect(
+      Array.from(code.shadowRoot.children).some((child) =>
+        child.matches(".panel-actions"),
+      ),
+    ).to.equal(false);
+    Object.defineProperty(code, "dirty", {
+      configurable: true,
+      get: () => true,
+    });
+    expect(el.needsLeaveCheck).to.equal(true);
+    code.shadowRoot.querySelector(".scope-picker")._select({ value: "site" });
+    const switchPrompt = () =>
+      document.querySelector("haxcms-admin-confirm")?.shadowRoot;
+    await waitUntil(() => switchPrompt()?.querySelector("dialog")?.open);
+    expect(code.shadowRoot.querySelector(".target-dialog")).to.equal(null);
+    let left = false;
+    expect(el.requestLeave(() => (left = true))).to.equal(false);
+    el._navigatePanel("media");
+    expect(el._pendingPanel).to.equal("");
+    switchPrompt().querySelector(".discard-leave").click();
+    await waitUntil(() =>
+      code.shadowRoot.querySelector(".target-dialog")?.matches(":modal"),
+    );
+    expect(el.requestLeave(() => (left = true))).to.equal(false);
+    expect(left).to.equal(false);
+    expect(el._pendingPanel).to.equal("");
+    code.shadowRoot.querySelector(".target-cancel").click();
+    await code.updateComplete;
+    el._navigatePanel("media");
+    expect(el._pendingPanel).to.equal("media");
+    expect(el.activePanel).to.equal("custom-code");
+    el.remove();
+  });
+
+  it("returns to the previous panel and restores rail focus when scope selection is canceled", async () => {
+    el.__customCodeAPI = { dispose() {} };
+    el.activePanel = "media";
+    document.body.appendChild(el);
+    try {
+      await el.updateComplete;
+      el._openPanel("custom-code");
+      await el.updateComplete;
+      const code = el.shadowRoot.querySelector("custom-code");
+      await waitUntil(
+        () => code.shadowRoot.querySelector(".target-dialog")?.open,
+      );
+      const buttons = el.shadowRoot.querySelectorAll(".ftr button");
+      expect(buttons.length).to.equal(3);
+      expect(Array.from(buttons, (button) => button.disabled)).to.deep.equal([
+        true,
+        true,
+        true,
+      ]);
+      code.shadowRoot.querySelector(".target-cancel").click();
+      await waitUntil(() => el.shadowRoot.activeElement?.title === "JS/CSS");
+      expect(el.activePanel).to.equal("media");
+      expect(el.shadowRoot.querySelector("custom-code")).to.equal(null);
+      expect(el.shadowRoot.querySelector(".leave")).to.equal(null);
+    } finally {
+      el.remove();
+    }
+  });
+
+  it("keeps code actions below the scrollable body and connected to the workspace", async () => {
+    const saves = [];
+    el.__customCodeAPI = {
+      source: async () => ({ javascript: "", css: "" }),
+      history: async () => ({ revisions: [] }),
+      hasAuthorization: () => true,
+      save: async (snapshot) => {
+        saves.push(snapshot);
+        return { revision: { id: "saved" } };
+      },
+      dispose() {},
+    };
+    el.activePanel = "custom-code";
+    el.style.height = "600px";
+    document.body.appendChild(el);
+    try {
+      await el.updateComplete;
+      const code = el.shadowRoot.querySelector("custom-code");
+      await selectAccount(code);
+      await waitUntil(() => code.workspace && code.workspace._sourceLoaded);
+      const css = "body { color: blue; }";
+      await code.workspace._replaceDraft("css", css);
+      code.workspace._setLanguage("css");
+      await waitUntil(() => {
+        const button = el.shadowRoot.querySelector(".ftr .save-button");
+        return button && !button.disabled;
+      });
+      const body = el.shadowRoot.querySelector(".body");
+      const footer = el.shadowRoot.querySelector(".ftr");
+      const before = footer.getBoundingClientRect();
+      expect(body.getBoundingClientRect().bottom).to.be.at.most(before.top + 1);
+      body.scrollTop = body.scrollHeight;
+      expect(footer.getBoundingClientRect().top).to.be.closeTo(before.top, 1);
+      const footerButtons = Array.from(footer.querySelectorAll("button"));
+      expect(el.requestLeave(() => {})).to.equal(false);
+      await waitUntil(() => footerButtons.every((button) => button.disabled));
+      el.shadowRoot.querySelector("#leave-stay").click();
+      await waitUntil(() => footerButtons.every((button) => !button.disabled));
+      expect(code.workspace._readDrafts().css).to.equal(css);
+      footer.querySelector(".save-button").click();
+      await waitUntil(() => saves.length === 1 && !code.saving);
+      expect(saves).to.deep.equal([{ language: "css", code: css }]);
+      expect(code.dirty).to.equal(false);
+      await waitUntil(() =>
+        el.shadowRoot
+          .querySelector(".ftr .draft-status")
+          .textContent.includes("CSS saved"),
+      );
+      footer.querySelector(".history-button").click();
+      await waitUntil(() =>
+        code.shadowRoot
+          .querySelector(".version-history-dialog")
+          .matches(":modal"),
+      );
+      code._closeHistory();
+      await waitUntil(
+        () =>
+          el.shadowRoot.activeElement ===
+          footer.querySelector(".history-button"),
+      );
+    } finally {
+      el.remove();
+    }
   });
 
   it("leads the rail with Collapse menu, as site admin does", async () => {

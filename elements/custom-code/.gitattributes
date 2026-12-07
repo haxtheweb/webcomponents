@@ -1,0 +1,2 @@
+# Reproducible bundles retain upstream CSS/template whitespace.
+lib/dist/*.js linguist-generated=true -whitespace

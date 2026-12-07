@@ -10,6 +10,33 @@
  */
 import { css } from "lit";
 
+export const HaxUiAdminLeaveStyles = css`
+  .leave {
+    width: min(460px, 100%);
+    padding: var(--ddd-spacing-4, 16px);
+    border: 1px solid var(--hax-ui-line-strong);
+    border-radius: var(--hax-ui-radius-lg);
+    background-color: var(--hax-ui-surface);
+    box-shadow: var(--hax-ui-shadow-popover);
+  }
+  .leave h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: var(--ddd-font-weight-bold, 700);
+  }
+  .leave p {
+    margin: var(--hax-ui-gap) 0 var(--hax-ui-gap-lg);
+    font-size: 13px;
+    color: var(--hax-ui-text-muted);
+  }
+  .leave .acts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--hax-ui-gap-md);
+  }
+`;
+
 /**
  * The admin shell, as the HaxUiAdminShell and HaxUiAdminActionBar cards
  * describe it: the section rail (nested parts, badges, collapse to icons,
@@ -23,6 +50,7 @@ import { css } from "lit";
  * spreads it, after HaxUiAdminStyles. Buttons are .hax-ui-btn.
  */
 export const HaxUiAdminShell = [
+  HaxUiAdminLeaveStyles,
   css`
     .group-title {
       display: flex;
@@ -581,30 +609,6 @@ export const HaxUiAdminShell = [
       place-items: center;
       padding: var(--ddd-spacing-4, 16px);
       background-color: rgba(0, 3, 33, 0.32);
-    }
-    .leave {
-      width: min(460px, 100%);
-      padding: var(--ddd-spacing-4, 16px);
-      border: 1px solid var(--hax-ui-line-strong);
-      border-radius: var(--hax-ui-radius-lg);
-      background-color: var(--hax-ui-surface);
-      box-shadow: var(--hax-ui-shadow-popover);
-    }
-    .leave h3 {
-      margin: 0;
-      font-size: 15px;
-      font-weight: var(--ddd-font-weight-bold, 700);
-    }
-    .leave p {
-      margin: var(--hax-ui-gap) 0 var(--hax-ui-gap-lg);
-      font-size: 13px;
-      color: var(--hax-ui-text-muted);
-    }
-    .leave .acts {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: var(--hax-ui-gap-md);
     }
     @media (max-width: 768px) {
       .ftr {

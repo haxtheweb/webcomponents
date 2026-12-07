@@ -1,0 +1,38 @@
+{
+  "api": "1",
+  "canScale": true,
+  "canEditSource": true,
+  "type": "element",
+  "designSystem": {
+    "accent": true,
+    "primary": true,
+    "card": true,
+    "text": true,
+    "designTreatment": false
+  },
+  "gizmo": {
+    "title": "HAXcms custom code",
+    "description": "Global HAXcms JavaScript and CSS editing with isolated preview, reauthentication, and revision history.",
+    "icon": "hax:code",
+    "color": "purple",
+    "tags": ["Other"],
+    "handles": [],
+    "meta": {
+      "author": "haxtheweb"
+    }
+  },
+  "settings": {
+    "configure": []
+  },
+  "saveOptions": {
+    "wipeSlot": false,
+    "unsetAttributes": []
+  },
+  "demoSchema": [
+    {
+      "tag": "custom-code",
+      "properties": {},
+      "content": ""
+    }
+  ]
+}
