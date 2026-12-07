@@ -394,3 +394,13 @@ describe("applyMarketingPalette", () => {
     );
   });
 });
+
+describe("hax-marketing-theme era logo name", () => {
+  // his visor reads HAX, so the button's name says it too (WCAG 2.5.3,
+  // label in name): people who speak to their computer say what they see
+  it("starts with the word on his visor", () => {
+    const el = document.createElement("hax-marketing-theme");
+    expect(el.t.eraLogo.startsWith("HAX")).to.equal(true);
+    expect(el.t.eraLogo).to.contain("{era}");
+  });
+});

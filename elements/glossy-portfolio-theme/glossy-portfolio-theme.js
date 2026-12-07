@@ -106,7 +106,9 @@ export class GlossyPortfolioTheme extends DDDSuper(
       css`
         :host {
           box-sizing: border-box;
-          color-scheme: dark;
+          /* dark by design: !important so the page's body.light-mode rule on the
+             theme element can't turn it light (inside wins for important) */
+          color-scheme: only dark !important;
           --bg-color: #111111;
           --main-font: "Manrope", "Manrope Placeholder", sans-serif;
           --max-width: 1200px;
