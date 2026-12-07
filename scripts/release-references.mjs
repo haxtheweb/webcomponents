@@ -77,7 +77,10 @@ export function releaseVersion(root = ROOT) {
   }
   try {
     return fs
-      .readFileSync(path.join(repoDir("webcomponents", root), ".version"), "utf8")
+      .readFileSync(
+        path.join(repoDir("webcomponents", root), ".version"),
+        "utf8",
+      )
       .trim();
   } catch (e) {
     return null;
@@ -194,7 +197,10 @@ function releasedPackages() {
 /** ecosystem player nodes released from a network package or repo */
 function networkReleases(data) {
   const packages = releasedPackages();
-  const repos = new Set(NETWORK.repos.map((e) => e.repo));
+  // a source repo (phase source) is copied from, never released at this version
+  const repos = new Set(
+    NETWORK.repos.filter((e) => e.phase !== "source").map((e) => e.repo),
+  );
   const found = [];
   const walk = (value, at) => {
     if (!value || typeof value !== "object") return;
@@ -366,9 +372,11 @@ export function applyRule(rule, text, version) {
       ? ["dependencies", "devDependencies", "optionalDependencies"].flatMap(
           (block) => locate(data, `${block}.${rule.ranges}*`),
         )
-      : [].concat(rule.set).flatMap((p) =>
-          p === "network-releases" ? networkReleases(data) : locate(data, p),
-        );
+      : []
+          .concat(rule.set)
+          .flatMap((p) =>
+            p === "network-releases" ? networkReleases(data) : locate(data, p),
+          );
     found.forEach(({ value, at }) => {
       if (typeof value === "string" && value !== target) {
         changes.push(`${at[at.length - 1]} ${value} -> ${target}`);
@@ -469,7 +477,8 @@ const OWNED_FILES = new Set([".version", "VERSION.txt", "lerna.json"]);
 function ownedLine(repo, rel) {
   if (path.basename(rel) !== "package.json") return () => false;
   const root = rel === "package.json";
-  const element = repo === "webcomponents" && /^elements\/[^/]+\/package\.json$/.test(rel);
+  const element =
+    repo === "webcomponents" && /^elements\/[^/]+\/package\.json$/.test(rel);
   return (l) =>
     ((root || element) && /^\s*"version"\s*:/.test(l)) ||
     ((root || element) && /^\s*"@haxtheweb\//.test(l));

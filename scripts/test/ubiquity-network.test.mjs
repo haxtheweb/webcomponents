@@ -39,8 +39,14 @@ test("the network names every repo once, in a known phase, never also excluded",
   const names = NETWORK.repos.map((e) => e.repo);
   assert.equal(new Set(names).size, names.length);
   NETWORK.repos.forEach((e) => {
-    assert.ok(["core", "satellite"].includes(e.phase), e.repo);
+    assert.ok(["core", "source", "satellite"].includes(e.phase), e.repo);
     assert.ok(e.branch, e.repo);
+    if (e.phase === "source") {
+      // a source is only read: nothing versions, tags or publishes it
+      assert.equal(e.tag, "none", e.repo);
+      assert.ok(!e.versionFile && !e.publish && !e.githubRelease, e.repo);
+      assert.ok(e.copiedBy, e.repo);
+    }
   });
   NETWORK.excluded.forEach((e) => {
     assert.ok(!names.includes(e.repo), e.repo);

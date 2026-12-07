@@ -104,6 +104,16 @@ cp ~/haxtheweb/webcomponents/wc-registry.json ~/Documents/git/waxam/cdn/wc-regis
 cp ~/haxtheweb/webcomponents/elements/haxcms-elements/lib/themes.json ~/haxtheweb/haxcms-nodejs/src/coreConfig/themes.json
 cp ~/haxtheweb/webcomponents/elements/haxcms-elements/lib/themes.json ~/haxtheweb/haxcms-php/system/coreConfig/themes.json
 
+## STEP 3.2 THE HAXCMS CONTRACT INTO BOTH BACKENDS (haxtheweb/issues#3450)
+# Same as ubiquity-push.sh STEP 3.2: OpenAPI specs from haxcms-nodejs into
+# haxcms-php, and the plugin spec (with shipped core plugins) from
+# haxcms-plugins into both backends. The testing run copies from whatever
+# haxcms-plugins has checked out; contract-copy still refuses uncommitted changes.
+cp ~/haxtheweb/haxcms-nodejs/src/openapi/site-spec.yaml ~/haxtheweb/haxcms-php/system/backend/php/lib/siteRoutes/openapi/site-spec.yaml
+cp ~/haxtheweb/haxcms-nodejs/src/openapi/system-spec.yaml ~/haxtheweb/haxcms-php/system/backend/php/lib/systemRoutes/openapi/system-spec.yaml
+node ~/haxtheweb/haxcms-plugins/scripts/contract-copy.mjs ~/haxtheweb/haxcms-nodejs/src/lib/plugins/spec || echo "WARNING: plugin spec not copied into haxcms-nodejs"
+node ~/haxtheweb/haxcms-plugins/scripts/contract-copy.mjs ~/haxtheweb/haxcms-php/system/backend/php/lib/plugins/spec || echo "WARNING: plugin spec not copied into haxcms-php"
+
 ## STEP 3.5 OUTLINE-DESIGNER -> SAVEOUTLINE CONTRACT FIXTURE
 # Both backends replay real outline-designer output through their saveOutline
 # in a contract test. Recapture that output from the designer in this monorepo

@@ -1,5 +1,5 @@
 {
-  "about": "Every repo a HAX release (ubiquity) touches, and the ones it deliberately leaves out. scripts/ubiquity-network.mjs reads this: `versions` (the release version gate), `preflight` (every checkout is there, on its branch, with its tools, before anything changes), `coverage` (every repo PRAW's network and ecosystem map name is listed here or excluded), `landed` (the release is public before satellites rebuild) and `satellites` (refresh, version, tag and push the satellite repos). Paths are relative to $HAXTHEWEB_ROOT (default ~/haxtheweb). phase core: built, versioned and published by ubiquity-push.sh's own steps. phase satellite: refreshed, versioned and tagged by `satellites` after `landed` passes, so their deploys pick up a release that is already public. versionFile: the file holding the repo's version (package.json, pyproject.toml or a plain text file); the version gate needs .version past every one of them. tag: commit-and-tag-version (bumps versionFile and tags), direct (git tag only), or none. publish: npm package name ubiquity publishes, checked by `landed`. landed: a public URL whose body must be the release version once the release is live. deploy: what pushing the branch deploys. githubRelease: ubiquity-push.sh makes the release tag that repo's Latest GitHub Release (github_release), because the backends' update check reads releases/latest, which tags alone never answer.",
+  "about": "Every repo a HAX release (ubiquity) touches, and the ones it deliberately leaves out. scripts/ubiquity-network.mjs reads this: `versions` (the release version gate), `preflight` (every checkout is there, on its branch, with its tools, before anything changes), `coverage` (every repo PRAW's network and ecosystem map name is listed here or excluded), `landed` (the release is public before satellites rebuild) and `satellites` (refresh, version, tag and push the satellite repos). Paths are relative to $HAXTHEWEB_ROOT (default ~/haxtheweb). phase core: built, versioned and published by ubiquity-push.sh's own steps. phase satellite: refreshed, versioned and tagged by `satellites` after `landed` passes, so their deploys pick up a release that is already public. phase source: read by a release and never committed, versioned, tagged or pushed by it; ubiquity-push.sh copies from it into other repos (copiedBy says where), so preflight needs it on its branch with nothing uncommitted. versionFile: the file holding the repo's version (package.json, pyproject.toml or a plain text file); the version gate needs .version past every one of them. tag: commit-and-tag-version (bumps versionFile and tags), direct (git tag only), or none. publish: npm package name ubiquity publishes, checked by `landed`. landed: a public URL whose body must be the release version once the release is live. deploy: what pushing the branch deploys. githubRelease: ubiquity-push.sh makes the release tag that repo's Latest GitHub Release (github_release), because the backends' update check reads releases/latest, which tags alone never answer.",
   "repos": [
     {
       "repo": "webcomponents",
@@ -25,6 +25,13 @@
       "versionFile": "package.json",
       "tag": "commit-and-tag-version",
       "githubRelease": true
+    },
+    {
+      "repo": "haxcms-plugins",
+      "branch": "main",
+      "phase": "source",
+      "tag": "none",
+      "copiedBy": "STEP 3.2: scripts/contract-copy.mjs copies the plugin spec and shipped core plugins into both backends (haxtheweb/issues#3450)"
     },
     {
       "repo": "create",
@@ -220,10 +227,6 @@
     {
       "repo": "open-apis",
       "reason": "deprecated: create and the backends convert content in-process now, so nothing depends on @haxtheweb/open-apis"
-    },
-    {
-      "repo": "haxcms-plugins",
-      "reason": "not roped into releases yet (renamed from haxcms-plugin-examples)"
     }
   ]
 }
