@@ -182,6 +182,16 @@ export class AppHaxUserMenu extends I18NMixin(DDDSuper(LitElement)) {
         .menu-header.context {
           align-items: flex-start;
         }
+        /* a picture of where they are (the workbench in the current era),
+           before the doing / where / who lines; decorative */
+        .menu-header.context ::slotted([slot="context-icon"]) {
+          display: inline-block;
+          flex: none;
+          align-self: center;
+          width: var(--hax-workbench-mark-size, var(--ddd-icon-sm, 40px));
+          height: var(--hax-workbench-mark-size, var(--ddd-icon-sm, 40px));
+          color: var(--hax-ui-text);
+        }
         .context-lines {
           display: flex;
           flex-direction: column;
@@ -267,6 +277,7 @@ export class AppHaxUserMenu extends I18NMixin(DDDSuper(LitElement)) {
           ${
             this.doing || this.where
               ? html`<div class="menu-header context" part="menu-header">
+                  <slot name="context-icon"></slot>
                   <div class="context-lines">
                     ${this.doing ? html`<span>${this.doing}</span>` : ""}
                     ${

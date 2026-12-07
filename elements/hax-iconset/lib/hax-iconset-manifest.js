@@ -361,6 +361,7 @@ export const HaxIconsetManifest = [
       "waveform",
       "wizard-hat",
       "wordpress",
+      "workbench",
     ],
   },
   {
