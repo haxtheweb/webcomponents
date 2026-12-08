@@ -2,8 +2,13 @@
  * Copyright 2026 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
  */
-import { html, css, nothing } from "lit";
-import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
+import { LitElement, html, css, nothing } from "lit";
+import {
+  HaxUiAdminTokens,
+  HaxUiAdminScheme,
+  HaxUiAdminPrimitives,
+} from "@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js";
+import { HaxUiAdminControls } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
 /**
@@ -14,16 +19,16 @@ import "@haxtheweb/simple-icon/lib/simple-icons.js";
  * gallery of it and the new image(s). hax-store opens it through
  * `present(target, files, labels)`, which resolves with "replace",
  * "below", "gallery" or "cancel"; the store does the change. Replace is
- * only offered for a single file. Keys 1, 2, 3 pick a choice and Escape
- * cancels.
+ * only offered for a single file. Keys 1, 2, 3 pick a choice, arrow keys
+ * move between them and Escape cancels. It looks like hax-file-drop-choice,
+ * on the HAX UI admin tokens, so both drop questions match in light and dark.
  */
-class HaxImageDropChoice extends DDD {
+class HaxImageDropChoice extends LitElement {
   static get tag() {
     return "hax-image-drop-choice";
   }
   static get properties() {
     return {
-      ...super.properties,
       files: { type: Array },
       labels: { type: Object },
       open: { type: Boolean, reflect: true },
@@ -41,34 +46,28 @@ class HaxImageDropChoice extends DDD {
   }
   static get styles() {
     return [
-      super.styles,
+      ...HaxUiAdminTokens,
+      ...HaxUiAdminScheme,
+      ...HaxUiAdminPrimitives,
+      ...HaxUiAdminControls,
       css`
         :host {
           display: none;
           position: fixed;
           z-index: 100000;
-          width: min(420px, calc(100vw - var(--ddd-spacing-4)));
-          max-height: calc(100dvh - var(--ddd-spacing-4));
+          width: min(460px, calc(100vw - var(--hax-ui-gap-lg) * 2));
+          max-height: calc(100dvh - var(--hax-ui-gap-lg) * 2);
           overflow-y: auto;
           overscroll-behavior: contain;
           box-sizing: border-box;
-          padding: var(--ddd-spacing-4);
-          border-radius: var(--ddd-radius-md);
-          border: var(--ddd-border-sm);
-          border-color: light-dark(
-            var(--ddd-theme-default-limestoneGray),
-            var(--ddd-theme-default-slateGray)
-          );
-          background-color: light-dark(
-            var(--ddd-theme-default-white),
-            var(--ddd-theme-default-potentialMidnight)
-          );
-          color: light-dark(
-            var(--ddd-theme-default-coalyGray),
-            var(--ddd-theme-default-white)
-          );
-          box-shadow: var(--ddd-boxShadow-lg);
-          font-family: var(--ddd-font-navigation);
+          padding: var(--hax-ui-gap-lg);
+          border-radius: var(--hax-ui-radius-lg);
+          border: 1px solid var(--hax-ui-line-float);
+          background-color: var(--hax-ui-surface);
+          color: var(--hax-ui-text);
+          box-shadow: var(--hax-ui-shadow-popover);
+          font-family: var(--hax-ui-admin-font-family);
+          font-size: var(--hax-ui-admin-font-size);
         }
         :host([open]) {
           display: block;
@@ -76,108 +75,114 @@ class HaxImageDropChoice extends DDD {
         .head {
           display: flex;
           align-items: center;
-          gap: var(--ddd-spacing-3);
-          margin-bottom: var(--ddd-spacing-3);
+          gap: var(--hax-ui-gap-md);
+          margin-bottom: var(--hax-ui-gap-lg);
+        }
+        .head-text {
+          min-width: 0;
         }
         .thumbs {
           display: flex;
           flex: 0 0 auto;
         }
         .thumbs img {
-          width: 48px;
-          height: 48px;
+          width: var(--hax-ui-field-height);
+          height: var(--hax-ui-field-height);
           object-fit: cover;
-          border-radius: var(--ddd-radius-xs);
-          border: 2px solid
-            light-dark(
-              var(--ddd-theme-default-white),
-              var(--ddd-theme-default-potentialMidnight)
-            );
+          border-radius: var(--hax-ui-radius);
+          border: 2px solid var(--hax-ui-surface);
+          background-color: var(--hax-ui-sunken);
         }
         .thumbs img + img {
-          margin-left: calc(-1 * var(--ddd-spacing-5));
+          margin-left: calc(-1 * var(--hax-ui-gap-lg));
         }
         h2 {
-          margin: var(--ddd-spacing-0);
-          font-size: var(--ddd-font-size-3xs);
-          font-weight: var(--ddd-font-weight-bold);
-          word-break: break-word;
+          margin: 0;
+          font-size: var(--hax-ui-admin-font-size-lg);
+          font-weight: var(--ddd-font-weight-bold, 700);
+          line-height: 1.3;
+          overflow-wrap: anywhere;
         }
         .sub {
-          margin: var(--ddd-spacing-0);
-          font-size: var(--ddd-font-size-4xs);
+          margin: 0;
+          color: var(--hax-ui-text-muted);
         }
         ul {
           display: grid;
-          gap: var(--ddd-spacing-2);
-          margin: var(--ddd-spacing-0);
-          padding: var(--ddd-spacing-0);
+          gap: var(--hax-ui-gap-md);
+          margin: 0;
+          padding: 0;
           list-style: none;
         }
-        button {
-          font-family: var(--ddd-font-navigation);
-          font-size: var(--ddd-font-size-4xs);
+        .choice {
+          display: flex;
+          align-items: center;
+          gap: var(--hax-ui-gap-md);
+          width: 100%;
+          min-height: var(--hax-ui-row-height-roomy);
+          box-sizing: border-box;
+          padding: var(--hax-ui-gap-md);
+          border: 1px solid var(--hax-ui-line-strong);
+          border-radius: var(--hax-ui-radius);
+          background-color: var(--hax-ui-surface);
+          color: var(--hax-ui-text);
+          font: inherit;
+          text-align: start;
+          cursor: pointer;
+          transition:
+            background-color var(--hax-ui-duration) var(--hax-ui-easing),
+            border-color var(--hax-ui-duration) var(--hax-ui-easing);
+        }
+        .choice:hover {
+          background-color: var(--hax-ui-hover);
+          border-color: var(--hax-ui-accent-strong);
+        }
+        .choice:focus-visible {
+          outline: var(--hax-ui-focus-width) solid var(--hax-ui-focus);
+          outline-offset: 2px;
+          border-color: var(--hax-ui-accent-strong);
+        }
+        .choice:active {
+          background-color: var(--hax-ui-pressed);
+        }
+        .choice-icon {
           display: inline-flex;
           align-items: center;
-          gap: var(--ddd-spacing-2);
-          min-height: 40px;
-          padding: var(--ddd-spacing-2) var(--ddd-spacing-3);
-          border-radius: var(--ddd-radius-sm);
-          border: var(--ddd-border-sm);
-          border-color: light-dark(
-            var(--ddd-theme-default-coalyGray),
-            var(--ddd-theme-default-limestoneGray)
-          );
-          background-color: light-dark(
-            var(--ddd-theme-default-white),
-            var(--ddd-theme-default-coalyGray)
-          );
-          color: light-dark(
-            var(--ddd-theme-default-coalyGray),
-            var(--ddd-theme-default-white)
-          );
-          cursor: pointer;
+          justify-content: center;
+          flex: 0 0 auto;
+          width: var(--hax-ui-field-height);
+          height: var(--hax-ui-field-height);
+          border-radius: var(--hax-ui-radius);
+          background-color: var(--hax-ui-sunken);
+          --simple-icon-height: var(--hax-ui-icon);
+          --simple-icon-width: var(--hax-ui-icon);
         }
-        button:hover,
-        button:focus-visible {
-          outline: var(--ddd-border-md);
-          outline-color: light-dark(
-            var(--ddd-theme-default-skyBlue),
-            var(--ddd-theme-default-skyLight)
-          );
-          outline-offset: 2px;
+        .choice-text {
+          flex: 1 1 auto;
+          min-width: 0;
         }
-        ul button {
-          width: 100%;
-          justify-content: flex-start;
-          text-align: left;
-          padding: var(--ddd-spacing-3);
+        .choice-label {
+          display: block;
+          font-weight: var(--ddd-font-weight-bold, 700);
         }
-        ul simple-icon-lite {
-          --simple-icon-height: 24px;
-          --simple-icon-width: 24px;
+        .choice-desc {
+          display: block;
+          color: var(--hax-ui-text-muted);
+          font-size: var(--hax-ui-admin-font-size-xs);
+        }
+        .choice .hax-ui-kbd {
           flex: 0 0 auto;
         }
-        strong {
-          display: block;
-          font-size: var(--ddd-font-size-3xs);
-        }
-        .desc {
-          display: block;
-          font-size: var(--ddd-font-size-4xs);
-        }
-        kbd {
-          margin-left: auto;
-          font-family: var(--ddd-font-navigation);
-          font-size: var(--ddd-font-size-4xs);
-          padding: 0 var(--ddd-spacing-2);
-          border-radius: var(--ddd-radius-xs);
-          border: var(--ddd-border-xs);
+        /* no keyboard hints on phones */
+        @media (pointer: coarse) and (max-width: 600px) {
+          .choice .hax-ui-kbd {
+            display: none;
+          }
         }
         .foot {
           display: flex;
           justify-content: flex-end;
-          margin-top: var(--ddd-spacing-3);
+          margin-top: var(--hax-ui-gap-lg);
         }
       `,
     ];
@@ -230,6 +235,7 @@ class HaxImageDropChoice extends DDD {
         role="dialog"
         aria-modal="false"
         aria-labelledby="title"
+        aria-describedby="sub"
         @keydown=${this._keydown}
       >
         <div class="head">
@@ -238,9 +244,9 @@ class HaxImageDropChoice extends DDD {
               .slice(0, 3)
               .map((f) => html`<img src="${f.source}" alt="" />`)}
           </div>
-          <div>
+          <div class="head-text">
             <h2 id="title">${title}</h2>
-            <p class="sub">${t.whatShouldHappen}</p>
+            <p class="sub" id="sub">${t.whatShouldHappen}</p>
           </div>
         </div>
         <ul>
@@ -249,26 +255,33 @@ class HaxImageDropChoice extends DDD {
               <li>
                 <button
                   type="button"
+                  class="choice"
                   data-choice="${c.id}"
                   data-key="${i + 1}"
                   @click=${() => this._choose(c.id)}
                 >
-                  <simple-icon-lite
-                    icon="${c.icon}"
-                    aria-hidden="true"
-                  ></simple-icon-lite>
-                  <span
-                    ><strong>${c.label}</strong
-                    ><span class="desc">${c.desc}</span></span
-                  >
-                  <kbd aria-hidden="true">${i + 1}</kbd>
+                  <span class="choice-icon">
+                    <simple-icon-lite
+                      icon="${c.icon}"
+                      aria-hidden="true"
+                    ></simple-icon-lite>
+                  </span>
+                  <span class="choice-text">
+                    <span class="choice-label">${c.label}</span>
+                    <span class="choice-desc">${c.desc}</span>
+                  </span>
+                  <kbd class="hax-ui-kbd" aria-hidden="true">${i + 1}</kbd>
                 </button>
               </li>
             `,
           )}
         </ul>
         <div class="foot">
-          <button type="button" @click=${() => this._choose("cancel")}>
+          <button
+            type="button"
+            class="hax-ui-btn"
+            @click=${() => this._choose("cancel")}
+          >
             <simple-icon-lite
               icon="close"
               aria-hidden="true"
@@ -326,6 +339,19 @@ class HaxImageDropChoice extends DDD {
       e.preventDefault();
       e.stopPropagation();
       this._choose("cancel");
+      return;
+    }
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      const buttons = Array.from(this.shadowRoot.querySelectorAll("ul button"));
+      const at = buttons.indexOf(this.shadowRoot.activeElement);
+      if (at !== -1) {
+        e.preventDefault();
+        const step = e.key === "ArrowDown" ? 1 : -1;
+        buttons[(at + step + buttons.length) % buttons.length].focus();
+      }
+      return;
+    }
+    if (!/^[1-9]$/.test(e.key) || e.altKey || e.ctrlKey || e.metaKey) {
       return;
     }
     const button = this.shadowRoot.querySelector(

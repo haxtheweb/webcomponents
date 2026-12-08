@@ -1,4 +1,4 @@
-import { fixture, expect, html } from "@open-wc/testing";
+import { fixture, expect, html, waitUntil } from "@open-wc/testing";
 import { HAXStore } from "../lib/hax-store.js";
 import "../lib/hax-image-drop-choice.js";
 import "@haxtheweb/media-image/media-image.js";
@@ -94,6 +94,65 @@ describe("hax-image-drop-choice", () => {
         new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
       );
     expect(await answer).to.equal("cancel");
+  });
+
+  it("moves between choices with arrow keys", async () => {
+    const answer = chooser.present(
+      target,
+      [{ source: "files/new.webp", name: "new.webp" }],
+      labels,
+    );
+    await chooser.updateComplete;
+    const root = chooser.shadowRoot;
+    const buttons = [...root.querySelectorAll("ul button")];
+    await waitUntil(() => root.activeElement === buttons[0]);
+    const dialog = root.querySelector("[role=dialog]");
+    dialog.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }),
+    );
+    expect(root.activeElement).to.equal(buttons[1]);
+    dialog.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true }),
+    );
+    dialog.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true }),
+    );
+    // wraps around to the last one
+    expect(root.activeElement).to.equal(buttons[2]);
+    chooser._choose("cancel");
+    expect(await answer).to.equal("cancel");
+  });
+
+  it("looks like the file drop chooser", async () => {
+    chooser.present(
+      target,
+      [{ source: "files/new.webp", name: "new.webp" }],
+      labels,
+    );
+    await chooser.updateComplete;
+    const root = chooser.shadowRoot;
+    const first = root.querySelector("ul button");
+    expect(first.classList.contains("choice")).to.equal(true);
+    expect(first.querySelector(".choice-label").textContent).to.equal(
+      "Replace image",
+    );
+    expect(first.querySelector(".choice-desc").textContent).to.equal(
+      "Keeps caption, citation and style",
+    );
+    expect(first.querySelector("kbd.hax-ui-kbd").textContent).to.equal("1");
+    expect(root.querySelector(".foot .hax-ui-btn")).to.not.equal(null);
+    chooser._choose("cancel");
+  });
+
+  it("is accessible", async () => {
+    chooser.present(
+      target,
+      [{ source: "files/new.webp", name: "new.webp" }],
+      labels,
+    );
+    await chooser.updateComplete;
+    await expect(chooser).shadowDom.to.be.accessible();
+    chooser._choose("cancel");
   });
 });
 
