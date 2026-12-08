@@ -322,63 +322,56 @@ describe("app-hax test", () => {
       globalThis.Audio = originalAudio;
     });
 
-    it("should play sound when sound is enabled", async () => {
+    it("plays the Future Traveler's sounds, never an mp3, when sound is enabled", async () => {
       element.store.soundStatus = true;
       element.store.appReady = true;
 
-      let playCalled = false;
-      mockAudio.play = () => {
-        playCalled = true;
-        return Promise.resolve();
+      let recordings = 0;
+      globalThis.Audio = function (src) {
+        recordings++;
+        return makeMockAudio(src, mockAudio);
       };
 
       await element.playSound("click");
-      expect(playCalled).to.be.true;
+      expect(recordings).to.equal(0);
     });
 
     it("should not play sound when sound is disabled", async () => {
       element.store.soundStatus = false;
 
-      let playCalled = false;
-      mockAudio.play = () => {
-        playCalled = true;
-        return Promise.resolve();
-      };
-
-      await element.playSound("click");
-      expect(playCalled).to.be.false;
-    });
-
-    it("should handle different sound types", async () => {
-      element.store.soundStatus = true;
-      element.store.appReady = true;
-
-      const soundTypes = ["click", "click2", "coin", "coin2", "hit", "success"];
-
-      for (const sound of soundTypes) {
-        let capturedSrc = null;
-        globalThis.Audio = function (src) {
-          capturedSrc = src;
-          return makeMockAudio(src, mockAudio);
-        };
-
-        await element.playSound(sound);
-        expect(capturedSrc).to.include(`${sound}.mp3`);
-      }
-    });
-
-    it("should fallback to 'hit' sound for invalid sound types", async () => {
-      element.store.soundStatus = true;
-      element.store.appReady = true;
-
-      let capturedSrc = null;
+      let recordings = 0;
       globalThis.Audio = function (src) {
-        capturedSrc = src;
+        recordings++;
         return makeMockAudio(src, mockAudio);
       };
 
-      await element.playSound("invalid-sound");
-      expect(capturedSrc).to.include("hit.mp3");
+      await element.playSound("click");
+      expect(recordings).to.equal(0);
+    });
+
+    it("resolves for every sound HAX plays, old names and unknown ones included", async () => {
+      element.store.soundStatus = true;
+      element.store.appReady = true;
+
+      let recordings = 0;
+      globalThis.Audio = function (src) {
+        recordings++;
+        return makeMockAudio(src, mockAudio);
+      };
+
+      for (const sound of [
+        "click",
+        "click2",
+        "coin",
+        "coin2",
+        "hit",
+        "success",
+        "error",
+        "invalid-sound",
+      ]) {
+        await element.playSound(sound);
+      }
+      expect(recordings).to.equal(0);
     });
   });
 

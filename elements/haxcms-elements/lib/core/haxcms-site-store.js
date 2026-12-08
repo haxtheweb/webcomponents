@@ -25,8 +25,8 @@ import { I18NManagerStore } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 // the Future Traveler's era: shared across hax.cloud sites, shown as the
 // tab's icon, and announced so the sounds below follow it
 import "@haxtheweb/hax-network-bar/lib/hax-traveler-era.js";
-// sounds with no recording (app-hax/lib/assets/sounds): the era sounds
-// make them (lib/core/ui/haxcms-goggles-eras.js), loaded once when wanted
+// HAX's sounds: the Future Traveler's era makes them, today included
+// (lib/core/ui/haxcms-goggles-eras.js), loaded once when wanted
 let eraSoundsLoading = null;
 const eraSounds = () =>
   eraSoundsLoading ||
@@ -34,18 +34,6 @@ const eraSounds = () =>
 // the era the Future Traveler was left in (hax-future-traveler-mark)
 const storedTravelerEra = () =>
   readPreference("hax.travelerEra", "now") || "now";
-const MADE_SOUNDS = [
-  "open",
-  "close",
-  "undo",
-  "redo",
-  "warn",
-  "delete",
-  "achievement",
-  "travel",
-  "goggles-on",
-  "goggles-off",
-];
 configure({ enforceActions: false }); // strict mode off
 /**
  * A JSON Outline Schema item id (or parent) as a string: a whole number
@@ -470,51 +458,17 @@ class Store {
   }
 
   /**
-   * Play a HAX sound in the time period being worked in. When the Future
-   * Traveler is in another era (goggles on or off), that era's sound plays;
-   * in today's, the recordings do, and the sounds with no recording (open,
-   * close, undo, redo, warn, delete, achievement, travel, goggles-on/off)
-   * are made. The era sounds load the first time one is wanted. `era`
-   * plays it in that era instead (travel names the era being arrived in).
+   * Play a HAX sound in the time period being worked in: the era the
+   * Future Traveler is in (goggles on or off), today included, which plays
+   * his own sounds. The era sounds load the first time one is wanted.
+   * `era` plays it in that era instead (travel names the era being
+   * arrived in).
    */
   playSound(sound, era) {
     if (this.soundStatus && this.appReady) {
-      if (era || MADE_SOUNDS.includes(sound) || storedTravelerEra() !== "now") {
-        eraSounds()
-          .then((m) => {
-            if (!m.playHaxSound(sound, era)) {
-              this._playRecorded(sound);
-            }
-          })
-          .catch(() => this._playRecorded(sound));
-        return;
-      }
-      this._playRecorded(sound);
-    }
-  }
-  /** one of HAX's recorded sounds (error plays the hit) */
-  _playRecorded(sound) {
-    try {
-      const file = [
-        "click",
-        "click2",
-        "coin",
-        "coin2",
-        "hit",
-        "success",
-      ].includes(sound)
-        ? sound
-        : "hit";
-      this.audio = new Audio(
-        new URL(
-          `../../../app-hax/lib/assets/sounds/${file}.mp3`,
-          import.meta.url,
-        ).href,
-      );
-      this.audio.volume = 0.1;
-      this.audio.play();
-    } catch (e) {
-      console.warn(e);
+      eraSounds()
+        .then((m) => m.playHaxSound(sound, era))
+        .catch((e) => console.warn(e));
     }
   }
   /**

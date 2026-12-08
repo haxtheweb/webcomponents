@@ -274,11 +274,6 @@
         outline: 3px solid var(--sb-sun);
         outline-offset: 2px;
       }
-      .recorded {
-        margin: 0;
-        font-size: 13px;
-        color: var(--ink-on-band);
-      }
       .notes {
         max-width: 1400px;
         margin: 0 auto 40px;
@@ -388,17 +383,6 @@
           ],
         },
       ];
-      // today plays HAX's recordings for the everyday sounds
-      const RECORDED = {
-        click: "click.mp3",
-        success: "success.mp3",
-        error: "hit.mp3",
-        coin: "coin.mp3",
-      };
-      const soundsAt = new URL(
-        "../../app-hax/lib/assets/sounds/",
-        import.meta.url,
-      ).href;
       const flagged = new Set();
       // ?era=<id> opens on one era, so a page about an era can link here
       if (new URLSearchParams(globalThis.location.search).has("embed")) {
@@ -417,15 +401,7 @@
       };
 
       function play(era, kind, card) {
-        let ms = 0;
-        if (era === "now" && RECORDED[kind]) {
-          const a = new Audio(soundsAt + RECORDED[kind]);
-          a.volume = 0.3;
-          a.play().catch(() => {});
-          ms = 400;
-        } else {
-          ms = playEraSound(era, PADS[kind].sound);
-        }
+        const ms = playEraSound(era, PADS[kind].sound);
         const pad = card.querySelector(`[data-kind="${kind}"]`);
         const pic = card.querySelector(".pic");
         if (pad) lit(pad, "data-playing", Math.max(ms, 200));
@@ -529,14 +505,6 @@
           >
             Play them all
           </button>
-          ${
-            e.id === "now"
-              ? html`<p class="recorded">
-                  Today's push, save, cancel and coin are HAX's recordings. The
-                  rest of today's sounds are made like every other era's.
-                </p>`
-              : ""
-          }
         </section>`;
       }
 

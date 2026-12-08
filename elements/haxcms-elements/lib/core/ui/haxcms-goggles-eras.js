@@ -12,10 +12,10 @@ import { readPreference } from "@haxtheweb/utils/lib/user-preferences.js";
  * the goggles on, it also tints them (band, glass and lens, and the
  * buttons on the pod).
  *
- * Today ("now") is HAX as it ships: the mascot's own colors and HAX's
- * recorded sounds. Every other era is synthesized here with the Web Audio
- * API, so there are no audio files to ship or license, and nothing loads
- * until a sound in another era (or one with no recording) is wanted.
+ * Today ("now") is HAX as it ships: the mascot's own colors and the
+ * Future Traveler's own sounds. Every era, today included, is synthesized
+ * here with the Web Audio API, so there are no audio files to ship or
+ * license, and nothing loads until a sound is wanted.
  *
  * Colors per era:
  * - band: the strap and frame around the whole system (behind the pod)
@@ -404,6 +404,50 @@ const run = (c, out, notes, o = {}) => {
  * how long it lasts in seconds.
  */
 const VOICES = {
+  // today: the Future Traveler's own voice, a clean soft tone (the same
+  // instrument as his shimmer, his arrival and the rest of today's sounds)
+  now: {
+    // a soft glass tap
+    click: (c, o) =>
+      Math.max(
+        tone(c, o, { f: note(84), len: 0.06, vol: 0.5 }),
+        tone(c, o, { f: note(96), len: 0.03, vol: 0.15 }),
+      ),
+    // a quick rise to the octave
+    success: (c, o) =>
+      run(
+        c,
+        o,
+        [
+          [72, 0.06],
+          [79, 0.06],
+          [84, 0.24],
+        ],
+        { vol: 0.6 },
+      ),
+    // two soft notes, down
+    error: (c, o) =>
+      run(
+        c,
+        o,
+        [
+          [74, 0.1],
+          [67, 0.22],
+        ],
+        { vol: 0.55 },
+      ),
+    // two quick bright notes
+    coin: (c, o) =>
+      run(
+        c,
+        o,
+        [
+          [84, 0.05],
+          [91, 0.18],
+        ],
+        { vol: 0.55 },
+      ),
+  },
   steam: {
     // a typewriter key strikes
     click: (c, o) =>
@@ -817,8 +861,7 @@ const VOICES = {
 };
 
 /**
- * The goggles going on and coming off, in every era. Today has these too:
- * there is no recording of them, so they are made here like the rest.
+ * The goggles going on and coming off, in every era, today included.
  */
 const ENGAGE = {
   // a soft shimmer up, and back down
@@ -2458,10 +2501,10 @@ export const HAX_GOGGLES_ERA_SOUND_ABOUT = {
     achievement: "A small bright run and a sparkle",
   },
   now: {
-    click: "Recorded click",
-    success: "Recorded success",
-    error: "Recorded hit",
-    coin: "Recorded coin",
+    click: "A soft glass tap",
+    success: "A quick rise to the octave",
+    error: "Two soft notes, down",
+    coin: "Two quick bright notes",
     on: "A soft shimmer up",
     off: "The shimmer back down",
     travel: "A shimmer and a bright run",
@@ -2717,16 +2760,16 @@ function recipe(era, kind) {
 
 /**
  * Whether an era has its own everyday sounds (push, save, cancel, coin).
- * Today plays the recorded ones for those; everything else it makes here.
+ * Every era does, today (the Future Traveler's own) included.
  */
 export function eraHasVoice(era) {
-  return era !== "now" && !!recipe(era, "click");
+  return !!recipe(era, "click");
 }
 
 /**
  * Play a HAX sound the way an era would. Returns how long it lasts in
- * milliseconds, or 0 when the era has no voice of its own (or the browser
- * can't make sound), so the caller plays the recorded one instead.
+ * milliseconds, or 0 when the era has no voice for it (or the browser
+ * can't make sound); then nothing plays.
  */
 export function playEraSound(era, sound) {
   const make = recipe(era, soundKind(sound));
@@ -2751,27 +2794,12 @@ export function travelerEra() {
   return readPreference("hax.travelerEra", "now") || "now";
 }
 
-// sounds HAX has recordings of (app-hax/lib/assets/sounds), for today
-const RECORDED = [
-  "click",
-  "click2",
-  "coin",
-  "coin2",
-  "hit",
-  "success",
-  "error",
-];
-
 /**
  * Play a HAX sound in the time period being worked in: the era the Future
  * Traveler is in, with or without the goggles on (or `era`, when given).
- * Returns how long it lasts in milliseconds, or 0 when today should play
- * its recording of it instead (haxcms-site-store and app-hax do).
+ * Today plays the Future Traveler's own sounds; there are no recordings.
+ * Returns how long it lasts in milliseconds (0 when nothing could play).
  */
 export function playHaxSound(sound, era) {
-  const playIn = era || travelerEra();
-  if (playIn === "now" && RECORDED.includes(sound)) {
-    return 0;
-  }
-  return playEraSound(playIn, sound);
+  return playEraSound(era || travelerEra(), sound);
 }
