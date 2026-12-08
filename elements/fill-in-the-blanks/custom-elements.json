@@ -61,6 +61,16 @@
             },
             {
               "kind": "method",
+              "name": "tokenizeStatement",
+              "parameters": [
+                {
+                  "name": "statement"
+                }
+              ],
+              "description": "Split a statement into the words and blanks it renders. Words split on\nwhitespace, but a blank is a whole bracketed span, so it can hold\nseveral words ([light blue], [a b~c d], [right answer|wrong one]). A\ntoken that opens a bracket without closing it is joined with the\ntokens after it, by single spaces, up to the one that closes it. An\nunclosed bracket, or a new [ before the ], stays as it was written."
+            },
+            {
+              "kind": "method",
               "name": "rebuildWordList",
               "parameters": [
                 {
