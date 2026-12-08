@@ -456,7 +456,7 @@
     {
       "tag": "app-hax-import-url-dialog",
       "title": "",
-      "description": "The From a URL import: one HAX UI dialog that takes the URL and asks what kind of site it is, which picks the importer. The HAX UI dialog frame (titlebar, title, close button) on a native modal dialog. Use the helper rather than the element: const answer = await askImportUrl({ kinds, labels, url,...",
+      "description": "The From a URL import: one HAX UI dialog that takes the URL and asks what kind of site it is, which picks the importer. The HAX UI dialog frame (titlebar, title, close button) on a native modal dialog. Given a fileName instead, it asks only what kind of site that file is, for a file type more tha...",
       "package": "@haxtheweb/app-hax",
       "import": "@haxtheweb/app-hax/lib/v2/app-hax-import-url-dialog.js",
       "type": "element",
