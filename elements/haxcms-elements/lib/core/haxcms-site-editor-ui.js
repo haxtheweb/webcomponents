@@ -3798,6 +3798,8 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     this.t = {
       ...this.t,
       selectPage: "Select page",
+      finishRegionFirst:
+        "Save or cancel the region you are editing before editing the page",
       exitPreview: "Exit preview",
       previewDevice: "Preview device",
       previewThisWindow: "This window",
@@ -9318,6 +9320,13 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     globalThis.dispatchEvent(evt);
   }
   _toggleEditMode() {
+    // one thing is editable at a time: a region open in place
+    // (site-region-editor) is saved or cancelled before the page opens
+    if (!this.editMode && store.regionEditing) {
+      store.toast(this.t.finishRegionFirst, 3000, { hat: "construction" });
+      store.playSound("error");
+      return;
+    }
     store.playSound("click");
     // leaving edit mode sends the save: take the copy kept in this browser
     // now, while the edits are still in the editor. Once edit mode is off

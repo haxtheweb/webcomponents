@@ -2,11 +2,17 @@
  * Copyright 2023 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
  */
-import { html, LitElement } from "lit";
+import { html, css, LitElement } from "lit";
+import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
+import { HaxUiAdminTokens } from "@haxtheweb/d-d-d/lib/HaxUiAdminStyles.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import { autorun, toJS } from "mobx";
+import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import { sanitizeHTMLString } from "@haxtheweb/utils/lib/sanitize.js";
-import { regionsForPage } from "@haxtheweb/haxcms-elements/lib/core/utils/site-regions.js";
+import {
+  regionsForPage,
+  REGION_LABELS,
+} from "@haxtheweb/haxcms-elements/lib/core/utils/site-regions.js";
 
 // a record's HTML file, relative to the site's _config folder: storage sets
 // it from the id (regions/<id>.html), so anything else is not read
@@ -22,14 +28,28 @@ const RECORD_LOCATION =
  * records resolve. Pages placed in regions the old way
  * (manifest.metadata.theme.regions) still show, first, until the site moves
  * them to region records.
+ *
+ * A signed-in editor, outside edit mode, can change a region where it is:
+ * pointing at it shows one control (the page actions pencil, named "Edit
+ * Footer"), and an empty region keeps a spot that says what it takes ("Add
+ * to Footer"). The control opens site-region-editor in this region's place.
+ * One thing is editable at a time: no control shows in edit mode, in
+ * Preview, to visitors, or while another region is open.
  */
-class SiteRegion extends LitElement {
+class SiteRegion extends I18NMixin(LitElement) {
   static get tag() {
     return "site-region";
   }
   static get properties() {
     return {
+      ...super.properties,
       name: { type: String },
+      // the control to edit this region is offered
+      available: { type: Boolean, reflect: true },
+      // this region is open in site-region-editor
+      editing: { type: Boolean, reflect: true },
+      // nothing shows in this region on this page
+      empty: { type: Boolean, reflect: true },
       contentItemIds: { type: Array },
       records: { type: Array, attribute: false },
     };
@@ -39,8 +59,195 @@ class SiteRegion extends LitElement {
     super();
     this.name = null;
     this.records = null;
+    this.available = false;
+    this.editing = false;
+    this.empty = true;
     this.__build = 0;
     this.__disposer = [];
+    this.t = {
+      ...REGION_LABELS,
+      editRegion: "Edit {region}",
+      addToRegion: "Add to {region}",
+    };
+    this.registerLocalization({
+      context: this,
+      localesPath:
+        new URL("../../../locales/site-region.en.json", import.meta.url).href +
+        "/../",
+    });
+  }
+
+  static get styles() {
+    return [
+      ...HaxUiAdminTokens,
+      css`
+        :host([available]) {
+          display: block;
+          position: relative;
+          border-radius: var(--hax-ui-radius, 4px);
+        }
+        :host([available][empty]) {
+          min-height: 2.5rem;
+          outline: 1px dashed currentColor;
+          outline-offset: 4px;
+        }
+        :host([available]:hover:not([editing])),
+        :host([available]:focus-within:not([editing])) {
+          outline: 2px dashed var(--hax-ui-primary, currentColor);
+          outline-offset: 4px;
+        }
+        /* room on the end for the pencil, so it never covers the words */
+        .ghost {
+          display: block;
+          padding: var(--hax-ui-gap-md, 8px);
+          padding-inline-end: 44px;
+          font-style: italic;
+          white-space: nowrap;
+        }
+        /* the page actions pencil, inside the region's top end corner */
+        .chip {
+          position: absolute;
+          inset-block-start: 4px;
+          inset-inline-end: 4px;
+          z-index: 2;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          box-sizing: border-box;
+          width: 32px;
+          height: 32px;
+          margin: 0;
+          padding: 0;
+          cursor: pointer;
+          color: var(--hax-ui-on-primary);
+          background-color: var(--hax-ui-primary);
+          border: 1px solid var(--hax-ui-on-primary);
+          border-radius: var(--hax-ui-radius-lg, 8px);
+          box-shadow: var(
+            --ddd-boxShadow-sm,
+            rgba(0, 3, 33, 0.063) 0px 4px 8px 0px
+          );
+          --simple-icon-height: 18px;
+          --simple-icon-width: 18px;
+          opacity: 0;
+          pointer-events: none;
+        }
+        .chip:hover {
+          background-color: var(--hax-ui-primary-hover);
+        }
+        :host([empty]) .chip,
+        :host(:hover) .chip,
+        .chip:focus {
+          opacity: 1;
+          pointer-events: auto;
+        }
+        .chip:focus-visible {
+          outline: var(--hax-ui-focus-width, 2px) solid var(--hax-ui-focus);
+          outline-offset: 2px;
+        }
+        .tip {
+          color-scheme: dark;
+          position: absolute;
+          inset-block-start: calc(100% + 4px);
+          inset-inline-end: 0;
+          padding: 2px var(--hax-ui-gap-md, 8px);
+          font-family: var(--hax-ui-admin-font-family, sans-serif);
+          font-size: 13px;
+          font-weight: 700;
+          line-height: 1.2;
+          white-space: nowrap;
+          color: var(--hax-ui-text);
+          background-color: var(--hax-ui-surface);
+          border: 1px solid var(--hax-ui-line-strong);
+          border-radius: var(--hax-ui-radius, 4px);
+          pointer-events: none;
+          opacity: 0;
+        }
+        .chip:hover .tip,
+        .chip:focus-visible .tip {
+          opacity: 1;
+        }
+        @media (pointer: coarse) {
+          .chip {
+            opacity: 1;
+            pointer-events: auto;
+          }
+          .tip {
+            display: none;
+          }
+        }
+      `,
+    ];
+  }
+
+  get _label() {
+    return this.t[this.name] || REGION_LABELS[this.name] || this.name || "";
+  }
+
+  // may this region be changed here now?
+  _updateAvailable() {
+    const allows = (capability) =>
+      typeof store.platformAllows !== "function" ||
+      store.platformAllows(capability);
+    const open = toJS(store.regionEditing);
+    this.available =
+      !!this.name &&
+      globalThis.HAXCMSContext !== "published" &&
+      !!toJS(store.isLoggedIn) &&
+      !toJS(store.previewMode) &&
+      !toJS(store.editMode) &&
+      allows("outlineDesigner") &&
+      (!open || open === this.name);
+  }
+
+  async _openEditor() {
+    if (this.editing || !this.available) {
+      return;
+    }
+    if (typeof store.playSound === "function") {
+      store.playSound("click");
+    }
+    await import("../../core/micros/site-region-editor.js");
+    const records = Array.isArray(this.records) ? this.records : [];
+    const contents = await Promise.all(
+      records.map((record) => this._fetchRecord(record)),
+    );
+    const editor = globalThis.document.createElement("site-region-editor");
+    editor.name = this.name;
+    editor.pageId = store.activeId || null;
+    // what shows now steps aside while the region is open, and comes back
+    // as it was on Cancel
+    Array.from(this.children).forEach((child) => {
+      child.setAttribute("data-region-hidden", "");
+      child.hidden = true;
+    });
+    editor.addEventListener(
+      "site-region-editor-closed",
+      (e) => {
+        e.stopPropagation();
+        editor.remove();
+        Array.from(
+          this.querySelectorAll(":scope > [data-region-hidden]"),
+        ).forEach((child) => {
+          child.removeAttribute("data-region-hidden");
+          child.hidden = false;
+        });
+        this.editing = false;
+        // saved: draw what was saved (same ids, new content)
+        if (e.detail && e.detail.saved) {
+          this._redraw();
+        }
+      },
+      { once: true },
+    );
+    this.editing = true;
+    this.appendChild(editor);
+    await editor.updateComplete;
+    await editor.open(
+      records.map((record, index) =>
+        Object.assign({}, record, { content: contents[index] || "" }),
+      ),
+    );
   }
 
   connectedCallback() {
@@ -78,6 +285,17 @@ class SiteRegion extends LitElement {
             regionsForPage(records, items, activeId || null)[this.name] || [],
           );
         });
+      }),
+    );
+    // the control to edit this region
+    this.__disposer.push(
+      autorun(() => {
+        toJS(store.isLoggedIn);
+        toJS(store.previewMode);
+        toJS(store.editMode);
+        toJS(store.regionEditing);
+        toJS(store.platformConfig);
+        Promise.resolve().then(() => this._updateAvailable());
       }),
     );
     if (store && typeof store.loadRegionRecords === "function") {
@@ -127,13 +345,34 @@ class SiteRegion extends LitElement {
 
   // the records to show; the same records (ids and locations, in order)
   // keep what is drawn, so moving between pages doesn't fetch them again
-  _setRecords(list) {
+  _setRecords(list, force = false) {
     const key = (records) =>
       records.map((record) => `${record.id}:${record.location}`).join("\n");
-    if (Array.isArray(this.records) && key(this.records) === key(list)) {
+    if (
+      !force &&
+      Array.isArray(this.records) &&
+      key(this.records) === key(list)
+    ) {
       return;
     }
     this.records = list;
+  }
+
+  // the records this region shows on the active page, drawn again
+  _redraw() {
+    if (!Array.isArray(store.regionRecords) || !this.name) {
+      return;
+    }
+    const items =
+      store.manifest && Array.isArray(store.manifest.items)
+        ? toJS(store.manifest.items)
+        : [];
+    this._setRecords(
+      regionsForPage(toJS(store.regionRecords), items, store.activeId || null)[
+        this.name
+      ] || [],
+      true,
+    );
   }
 
   // the HTML of one old-style page placed in this region, or null
@@ -155,6 +394,10 @@ class SiteRegion extends LitElement {
 
   // the HTML of one region record, or null
   async _fetchRecord(record) {
+    // a record kept in this browser's copy (the demo) carries its content
+    if (record && typeof record.content === "string") {
+      return record.content;
+    }
     if (
       !record ||
       typeof record.location !== "string" ||
@@ -189,6 +432,9 @@ class SiteRegion extends LitElement {
   }
 
   async _buildRegion() {
+    if (this.editing) {
+      return;
+    }
     const build = ++this.__build;
     const pageIds = Array.isArray(this.contentItemIds)
       ? this.contentItemIds.filter((id) => typeof id === "string" && id !== "")
@@ -208,6 +454,7 @@ class SiteRegion extends LitElement {
         stamped.length === records.length &&
         stamped.every((id, index) => id === records[index].id)
       ) {
+        this.empty = stamped.length === 0;
         this._hydrateRegionContent(this);
         return;
       }
@@ -216,8 +463,8 @@ class SiteRegion extends LitElement {
     const contents = await Promise.all(
       records.map((record) => this._fetchRecord(record)),
     );
-    // a newer build started while this one fetched
-    if (build !== this.__build) {
+    // a newer build started while this one fetched, or the region opened
+    if (build !== this.__build || this.editing) {
       return;
     }
     this.innerHTML = "";
@@ -231,6 +478,7 @@ class SiteRegion extends LitElement {
         this.appendChild(this._wrapper(contents[index], record.id));
       }
     });
+    this.empty = this.children.length === 0;
     // <site-region> lives inside the host theme's shadow root, so content we
     // just inserted is never seen by wc-autoload's document-level
     // MutationObserver (it does not cross shadow boundaries) nor by its
@@ -277,7 +525,29 @@ class SiteRegion extends LitElement {
   }
 
   render() {
-    return html`<slot></slot>`;
+    const label = String(
+      this.empty ? this.t.addToRegion : this.t.editRegion,
+    ).replace("{region}", this._label);
+    return html`<slot></slot>${
+        this.available && !this.editing
+          ? html`${
+                this.empty
+                  ? html`<span class="ghost" aria-hidden="true">${label}</span>`
+                  : ""
+              }<button
+                class="chip"
+                data-testid="site-region-edit"
+                aria-label="${label}"
+                @click="${this._openEditor}"
+              >
+                <simple-icon-lite
+                  icon="create"
+                  aria-hidden="true"
+                ></simple-icon-lite
+                ><span class="tip" aria-hidden="true">${label}</span>
+              </button>`
+          : ""
+      }`;
   }
 }
 globalThis.customElements.define(SiteRegion.tag, SiteRegion);
