@@ -209,4 +209,72 @@ describe("hax-tray-upload batches picked together (Blocks view)", () => {
     expect(el.__mediaBatchTotal).to.equal(2);
     expect(el.__mediaBatchPlaceHolder).to.not.equal(el.__imageBatchPlaceHolder);
   });
+  it("images dropped on a gallery join it instead of nesting a gallery", async () => {
+    const el = await fixture(html`<hax-tray-upload></hax-tray-upload>`);
+    const gallery = globalThis.document.createElement("image-gallery");
+    const existing = globalThis.document.createElement("media-image");
+    existing.setAttribute("source", "files/old.jpg");
+    const ph = globalThis.document.createElement("media-image");
+    ph.setAttribute("uploading", "");
+    gallery.append(existing, ph);
+    globalThis.document.body.appendChild(gallery);
+    el._startBatches(
+      [file("a.jpg", "image/jpeg"), file("b.jpg", "image/jpeg")],
+      ph,
+    );
+    expect(el.__imageBatchGallery).to.equal(gallery);
+    el._addBatchToGallery(gallery, ph, [
+      { url: "files/a.jpg", name: "a.jpg" },
+      { url: "files/b.jpg", name: "b.jpg" },
+    ]);
+    expect(gallery.querySelector("image-gallery")).to.equal(null);
+    const images = [...gallery.children];
+    expect(images.length).to.equal(3);
+    expect(images.every((img) => img.tagName === "MEDIA-IMAGE")).to.equal(true);
+    expect(images[1]).to.equal(ph);
+    expect(ph.hasAttribute("uploading")).to.equal(false);
+    expect(images[1].source).to.equal("files/a.jpg");
+    expect(images[2].source).to.equal("files/b.jpg");
+    gallery.remove();
+  });
+
+  it("media dropped on a playlist joins it; on a lone player it asks", async () => {
+    const el = await fixture(html`<hax-tray-upload></hax-tray-upload>`);
+    const playlist = globalThis.document.createElement("media-playlist");
+    const ph = globalThis.document.createElement("video-player");
+    ph.setAttribute("uploading", "");
+    playlist.appendChild(ph);
+    globalThis.document.body.appendChild(playlist);
+    el._startBatches(
+      [file("a.mp4", "video/mp4"), file("b.mp3", "audio/mpeg")],
+      ph,
+    );
+    expect(el.__mediaBatchPlaylist).to.equal(playlist);
+    expect(el.__mediaBatchTarget).to.equal(null);
+    el._addBatchToPlaylist(playlist, ph, [
+      { url: "files/a.mp4", name: "a.mp4", type: "video/mp4" },
+      { url: "files/b.mp3", name: "b.mp3", type: "audio/mpeg" },
+    ]);
+    expect([...playlist.children].map((c) => c.tagName)).to.deep.equal([
+      "VIDEO-PLAYER",
+      "AUDIO-PLAYER",
+    ]);
+    expect(playlist.querySelector("media-playlist")).to.equal(null);
+    playlist.remove();
+    // a lone player
+    const player = globalThis.document.createElement("video-player");
+    const p = globalThis.document.createElement("p");
+    globalThis.document.body.append(player, p);
+    HAXStore.__mediaDropTarget = player;
+    el._startBatches(
+      [file("a.mp4", "video/mp4"), file("b.mp4", "video/mp4")],
+      p,
+    );
+    expect(el.__mediaBatchTarget).to.equal(player);
+    expect(el.__mediaBatchPlaylist).to.equal(null);
+    el._resetMediaBatch();
+    expect(HAXStore.__mediaDropTarget).to.equal(null);
+    player.remove();
+    p.remove();
+  });
 });

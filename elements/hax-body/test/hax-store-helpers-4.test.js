@@ -549,14 +549,14 @@ describe("hax-store helpers round 4 (gizmo matching + insertion logic)", () => {
       delete HAXStore._addMediaToMediaPlaylist;
     });
 
-    it("wraps a video-player active node into a media-playlist", () => {
+    it("asks about a video dropped on a lone video-player", () => {
       const player = globalThis.document.createElement("video-player");
       globalThis.document.body.appendChild(player);
-      HAXStore.activeNode = player;
+      HAXStore.activeNode = null;
+      HAXStore.__mediaDropTarget = player;
       const calls = [];
-      HAXStore._createMediaPlaylist = (player2, media) => {
-        calls.push([player2, media]);
-        return true;
+      HAXStore._offerMediaDropChoice = (target, files) => {
+        calls.push([target, files]);
       };
       const result = HAXStore.insertLogicFromValues(
         { source: "files/a.mp4" },
@@ -565,9 +565,84 @@ describe("hax-store helpers round 4 (gizmo matching + insertion logic)", () => {
       expect(result).to.equal(true);
       expect(calls.length).to.equal(1);
       expect(calls[0][0]).to.equal(player);
-      expect(calls[0][1].tagName).to.equal("VIDEO-PLAYER");
+      expect(calls[0][1][0].source).to.equal("files/a.mp4");
+      expect(calls[0][1][0].type).to.equal("video/");
+      expect(HAXStore.__mediaDropTarget).to.equal(null);
       player.remove();
-      delete HAXStore._createMediaPlaylist;
+      delete HAXStore._offerMediaDropChoice;
+    });
+
+    it("asks about media uploaded while a lone player is active", () => {
+      const player = globalThis.document.createElement("audio-player");
+      globalThis.document.body.appendChild(player);
+      HAXStore.activeNode = player;
+      const calls = [];
+      HAXStore._offerMediaDropChoice = (target) => {
+        calls.push(target);
+      };
+      HAXStore.insertLogicFromValues(
+        { source: "files/a.mp3" },
+        globalThis.document.createElement("div"),
+      );
+      expect(calls).to.deep.equal([player]);
+      player.remove();
+      delete HAXStore._offerMediaDropChoice;
+    });
+
+    it("media chooser: playlist, below, replace and cancel", () => {
+      const host = globalThis.document.createElement("div");
+      globalThis.document.body.appendChild(host);
+      HAXStore.activeHaxBody = {
+        haxReplaceNode: (oldNode, newNode) => oldNode.replaceWith(newNode),
+      };
+      const fresh = () => {
+        host.innerHTML = "";
+        const player = globalThis.document.createElement("video-player");
+        player.setAttribute("slot", "col-1");
+        const ph = globalThis.document.createElement("p");
+        host.append(player, ph);
+        return [player, ph];
+      };
+      const files = [
+        { source: "files/b.mp4", name: "b.mp4", type: "video/mp4" },
+        { source: "files/c.mp3", name: "c.mp3", type: "audio/mpeg" },
+      ];
+      // playlist: original plus both, slots only on the playlist
+      let [player, ph] = fresh();
+      HAXStore._applyMediaDropChoice("gallery", player, files, ph);
+      const playlist = host.querySelector("media-playlist");
+      expect(playlist).to.not.equal(null);
+      expect(playlist.getAttribute("slot")).to.equal("col-1");
+      expect([...playlist.children].map((c) => c.tagName)).to.deep.equal([
+        "VIDEO-PLAYER",
+        "VIDEO-PLAYER",
+        "AUDIO-PLAYER",
+      ]);
+      expect(
+        [...playlist.children].some((c) => c.hasAttribute("slot")),
+      ).to.equal(false);
+      expect(host.querySelector("p")).to.equal(null);
+      // below: each its own player after the original, same slot
+      [player, ph] = fresh();
+      HAXStore._applyMediaDropChoice("below", player, files, ph);
+      expect([...host.children].map((c) => c.tagName)).to.deep.equal([
+        "VIDEO-PLAYER",
+        "VIDEO-PLAYER",
+        "AUDIO-PLAYER",
+      ]);
+      expect(host.children[2].getAttribute("slot")).to.equal("col-1");
+      // replace: one file swaps the player
+      [player, ph] = fresh();
+      HAXStore._applyMediaDropChoice("replace", player, [files[1]], ph);
+      expect([...host.children].map((c) => c.tagName)).to.deep.equal([
+        "AUDIO-PLAYER",
+      ]);
+      expect(host.children[0].source).to.equal("files/c.mp3");
+      // cancel: page untouched apart from the placeholder
+      [player, ph] = fresh();
+      HAXStore._applyMediaDropChoice("cancel", player, files, ph);
+      expect([...host.children]).to.deep.equal([player]);
+      host.remove();
     });
 
     it("dispatches hax-insert-content for a single matched element", async () => {
