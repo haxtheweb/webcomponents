@@ -1,170 +1,162 @@
 [
   {
-    "path": "files/Gemini_Generated_Image_hcblyahcblyahcbl (1).jpg",
-    "url": "files/Gemini_Generated_Image_hcblyahcblyahcbl (1).jpg",
-    "fullUrl": "/sites/scyihaprogramming/files/Gemini_Generated_Image_hcblyahcblyahcbl (1).jpg",
-    "mimetype": "image/jpeg",
-    "name": "Gemini_Generated_Image_hcblyahcblyahcbl (1).jpg",
-    "size": 80741
+    "path": "files/placeholder-3x2.svg",
+    "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2.svg",
+    "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2.svg",
+    "mimetype": "image/svg+xml",
+    "name": "placeholder-3x2.svg",
+    "size": 1948
   },
   {
-    "path": "files/Gemini_Generated_Image_hcblyahcblyahcbl.jpg",
-    "url": "files/Gemini_Generated_Image_hcblyahcblyahcbl.jpg",
-    "fullUrl": "/sites/scyihaprogramming/files/Gemini_Generated_Image_hcblyahcblyahcbl.jpg",
-    "mimetype": "image/jpeg",
-    "name": "Gemini_Generated_Image_hcblyahcblyahcbl.jpg",
-    "size": 198378
+    "path": "files/placeholder-3x2-b.svg",
+    "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2-b.svg",
+    "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2-b.svg",
+    "mimetype": "image/svg+xml",
+    "name": "placeholder-3x2-b.svg",
+    "size": 1951
   },
   {
-    "path": "files/Gemini_Generated_Image_hcblyahcblyahcbl.png",
-    "url": "files/Gemini_Generated_Image_hcblyahcblyahcbl.png",
-    "fullUrl": "/sites/scyihaprogramming/files/Gemini_Generated_Image_hcblyahcblyahcbl.png",
+    "path": "files/placeholder-16x9.svg",
+    "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-16x9.svg",
+    "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-16x9.svg",
+    "mimetype": "image/svg+xml",
+    "name": "placeholder-16x9.svg",
+    "size": 1953
+  },
+  {
+    "path": "files/placeholder-4x3.svg",
+    "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-4x3.svg",
+    "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-4x3.svg",
+    "mimetype": "image/svg+xml",
+    "name": "placeholder-4x3.svg",
+    "size": 1941
+  },
+  {
+    "path": "files/placeholder-2x1.svg",
+    "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-2x1.svg",
+    "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-2x1.svg",
+    "mimetype": "image/svg+xml",
+    "name": "placeholder-2x1.svg",
+    "size": 1898
+  },
+  {
+    "path": "files/placeholder-1x1.svg",
+    "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-1x1.svg",
+    "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-1x1.svg",
+    "mimetype": "image/svg+xml",
+    "name": "placeholder-1x1.svg",
+    "size": 1944
+  },
+  {
+    "path": "files/placeholder-3x4.svg",
+    "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x4.svg",
+    "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x4.svg",
+    "mimetype": "image/svg+xml",
+    "name": "placeholder-3x4.svg",
+    "size": 1951
+  },
+  {
+    "path": "files/placeholder-person.svg",
+    "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-person.svg",
+    "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-person.svg",
+    "mimetype": "image/svg+xml",
+    "name": "placeholder-person.svg",
+    "size": 1207
+  },
+  {
+    "path": "files/placeholder-stamp.svg",
+    "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-stamp.svg",
+    "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-stamp.svg",
+    "mimetype": "image/svg+xml",
+    "name": "placeholder-stamp.svg",
+    "size": 2570
+  },
+  {
+    "path": "files/egypt-papyrus.svg",
+    "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/eras/egypt/placeholder-3x2.svg",
+    "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/eras/egypt/placeholder-3x2.svg",
+    "mimetype": "image/svg+xml",
+    "name": "egypt-papyrus.svg",
+    "size": 3253
+  },
+  {
+    "path": "files/steam-wanted-poster.svg",
+    "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/eras/steam/placeholder-3x4.svg",
+    "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/eras/steam/placeholder-3x4.svg",
+    "mimetype": "image/svg+xml",
+    "name": "steam-wanted-poster.svg",
+    "size": 3174
+  },
+  {
+    "path": "files/wartime-future-wants-you.svg",
+    "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/eras/wartime/placeholder-3x4.svg",
+    "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/eras/wartime/placeholder-3x4.svg",
+    "mimetype": "image/svg+xml",
+    "name": "wartime-future-wants-you.svg",
+    "size": 2910
+  },
+  {
+    "path": "files/genx-break-to-fix-flyer.svg",
+    "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/eras/genx/placeholder-1x1.svg",
+    "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/eras/genx/placeholder-1x1.svg",
+    "mimetype": "image/svg+xml",
+    "name": "genx-break-to-fix-flyer.svg",
+    "size": 12595
+  },
+  {
+    "path": "files/early-web-under-construction.svg",
+    "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/eras/web/placeholder-4x3.svg",
+    "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/eras/web/placeholder-4x3.svg",
+    "mimetype": "image/svg+xml",
+    "name": "early-web-under-construction.svg",
+    "size": 3444
+  },
+  {
+    "path": "files/future-arriving-soon.svg",
+    "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/eras/future/placeholder-16x9.svg",
+    "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/eras/future/placeholder-16x9.svg",
+    "mimetype": "image/svg+xml",
+    "name": "future-arriving-soon.svg",
+    "size": 3184
+  },
+  {
+    "path": "files/future-traveler.png",
+    "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/retro-tv/lib/art/future-traveler.png",
+    "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/retro-tv/lib/art/future-traveler.png",
     "mimetype": "image/png",
-    "name": "Gemini_Generated_Image_hcblyahcblyahcbl.png",
-    "size": 2228879
+    "name": "future-traveler.png",
+    "size": 9890
   },
   {
-    "path": "files/Gemini_Generated_Image_hcblyahcblyahcbl1.jpg",
-    "url": "files/Gemini_Generated_Image_hcblyahcblyahcbl1.jpg",
-    "fullUrl": "/sites/scyihaprogramming/files/Gemini_Generated_Image_hcblyahcblyahcbl1.jpg",
-    "mimetype": "image/jpeg",
-    "name": "Gemini_Generated_Image_hcblyahcblyahcbl1.jpg",
-    "size": 198378
-  },
-  {
-    "path": "files/haxcms-managed/144x144-banner.png",
-    "url": "files/haxcms-managed/144x144-banner.png",
-    "fullUrl": "/sites/scyihaprogramming/files/haxcms-managed/144x144-banner.png",
+    "path": "files/hax-logo-still.png",
+    "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/a11y-gif-player/lib/hax-logo-still.png",
+    "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/a11y-gif-player/lib/hax-logo-still.png",
     "mimetype": "image/png",
-    "name": "144x144-banner.png",
-    "size": 11673
+    "name": "hax-logo-still.png",
+    "size": 405
   },
   {
-    "path": "files/haxcms-managed/16x16-banner.png",
-    "url": "files/haxcms-managed/16x16-banner.png",
-    "fullUrl": "/sites/scyihaprogramming/files/haxcms-managed/16x16-banner.png",
-    "mimetype": "image/png",
-    "name": "16x16-banner.png",
-    "size": 507
+    "path": "files/hax-logo-spin.gif",
+    "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/a11y-gif-player/lib/hax-logo-spin.gif",
+    "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/a11y-gif-player/lib/hax-logo-spin.gif",
+    "mimetype": "image/gif",
+    "name": "hax-logo-spin.gif",
+    "size": 10251
   },
   {
-    "path": "files/haxcms-managed/192x192-banner.png",
-    "url": "files/haxcms-managed/192x192-banner.png",
-    "fullUrl": "/sites/scyihaprogramming/files/haxcms-managed/192x192-banner.png",
-    "mimetype": "image/png",
-    "name": "192x192-banner.png",
-    "size": 18752
+    "path": "files/placeholder-traveler.glb",
+    "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-traveler.glb",
+    "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-traveler.glb",
+    "mimetype": "model/gltf-binary",
+    "name": "placeholder-traveler.glb",
+    "size": 119616
   },
   {
-    "path": "files/haxcms-managed/256x256-banner.png",
-    "url": "files/haxcms-managed/256x256-banner.png",
-    "fullUrl": "/sites/scyihaprogramming/files/haxcms-managed/256x256-banner.png",
-    "mimetype": "image/png",
-    "name": "256x256-banner.png",
-    "size": 29774
-  },
-  {
-    "path": "files/haxcms-managed/32x32-banner.png",
-    "url": "files/haxcms-managed/32x32-banner.png",
-    "fullUrl": "/sites/scyihaprogramming/files/haxcms-managed/32x32-banner.png",
-    "mimetype": "image/png",
-    "name": "32x32-banner.png",
-    "size": 1230
-  },
-  {
-    "path": "files/haxcms-managed/48x48-banner.png",
-    "url": "files/haxcms-managed/48x48-banner.png",
-    "fullUrl": "/sites/scyihaprogramming/files/haxcms-managed/48x48-banner.png",
-    "mimetype": "image/png",
-    "name": "48x48-banner.png",
-    "size": 2129
-  },
-  {
-    "path": "files/haxcms-managed/512x512-banner.png",
-    "url": "files/haxcms-managed/512x512-banner.png",
-    "fullUrl": "/sites/scyihaprogramming/files/haxcms-managed/512x512-banner.png",
-    "mimetype": "image/png",
-    "name": "512x512-banner.png",
-    "size": 94223
-  },
-  {
-    "path": "files/haxcms-managed/72x72-banner.png",
-    "url": "files/haxcms-managed/72x72-banner.png",
-    "fullUrl": "/sites/scyihaprogramming/files/haxcms-managed/72x72-banner.png",
-    "mimetype": "image/png",
-    "name": "72x72-banner.png",
-    "size": 3892
-  },
-  {
-    "path": "files/haxcms-managed/96x96-banner.png",
-    "url": "files/haxcms-managed/96x96-banner.png",
-    "fullUrl": "/sites/scyihaprogramming/files/haxcms-managed/96x96-banner.png",
-    "mimetype": "image/png",
-    "name": "96x96-banner.png",
-    "size": 6120
-  },
-  {
-    "path": "files/imgops/16x16-banner-16x16.jpg",
-    "url": "files/imgops/16x16-banner-16x16.jpg",
-    "fullUrl": "/sites/scyihaprogramming/files/imgops/16x16-banner-16x16.jpg",
-    "mimetype": "image/jpeg",
-    "name": "16x16-banner-16x16.jpg",
-    "size": 988
-  },
-  {
-    "path": "files/imgops/team-neon-1046x1024-200x150.jpg",
-    "url": "files/imgops/team-neon-1046x1024-200x150.jpg",
-    "fullUrl": "/sites/scyihaprogramming/files/imgops/team-neon-1046x1024-200x150.jpg",
-    "mimetype": "image/jpeg",
-    "name": "team-neon-1046x1024-200x150.jpg",
-    "size": 8043
-  },
-  {
-    "path": "files/imgops/team-neon-1046x1024-400x300.jpg",
-    "url": "files/imgops/team-neon-1046x1024-400x300.jpg",
-    "fullUrl": "/sites/scyihaprogramming/files/imgops/team-neon-1046x1024-400x300.jpg",
-    "mimetype": "image/jpeg",
-    "name": "team-neon-1046x1024-400x300.jpg",
-    "size": 22598
-  },
-  {
-    "path": "files/imgops/team-neon-1046x1024.jpg",
-    "url": "files/imgops/team-neon-1046x1024.jpg",
-    "fullUrl": "/sites/scyihaprogramming/files/imgops/team-neon-1046x1024.jpg",
-    "mimetype": "image/jpeg",
-    "name": "team-neon-1046x1024.jpg",
-    "size": 251634
-  },
-  {
-    "path": "files/imgops/team-neon-circle-1046x1024.jpg",
-    "url": "files/imgops/team-neon-circle-1046x1024.jpg",
-    "fullUrl": "/sites/scyihaprogramming/files/imgops/team-neon-circle-1046x1024.jpg",
-    "mimetype": "image/jpeg",
-    "name": "team-neon-circle-1046x1024.jpg",
-    "size": 241199
-  },
-  {
-    "path": "files/team-neon-circle.png",
-    "url": "files/team-neon-circle.png",
-    "fullUrl": "/sites/scyihaprogramming/files/team-neon-circle.png",
-    "mimetype": "image/png",
-    "name": "team-neon-circle.png",
-    "size": 1817690
-  },
-  {
-    "path": "files/team-neon-circle1.png",
-    "url": "files/team-neon-circle1.png",
-    "fullUrl": "/sites/scyihaprogramming/files/team-neon-circle1.png",
-    "mimetype": "image/png",
-    "name": "team-neon-circle1.png",
-    "size": 1817690
-  },
-  {
-    "path": "files/team-neon-text.png",
-    "url": "files/team-neon-text.png",
-    "fullUrl": "/sites/scyihaprogramming/files/team-neon-text.png",
-    "mimetype": "image/png",
-    "name": "team-neon-text.png",
-    "size": 1656673
+    "path": "files/humans-plus-agents.mp3",
+    "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/audio-player/lib/humans-plus-agents.mp3",
+    "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/audio-player/lib/humans-plus-agents.mp3",
+    "mimetype": "audio/mpeg",
+    "name": "humans-plus-agents.mp3",
+    "size": 13393
   }
 ]

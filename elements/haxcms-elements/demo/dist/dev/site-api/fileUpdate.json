@@ -2,18 +2,18 @@
   "status": 200,
   "data": {
     "operation": "compress",
-    "path": "files/team-neon-circle.png",
+    "path": "files/future-traveler.png",
     "file": {
-      "path": "files/team-neon-circle.png",
-      "fullUrl": "/sites/scyihaprogramming/files/team-neon-circle.png",
-      "url": "files/team-neon-circle.png",
+      "path": "files/future-traveler.png",
+      "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/retro-tv/lib/art/future-traveler.png",
+      "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/retro-tv/lib/art/future-traveler.png",
       "mimetype": "image/png",
-      "name": "team-neon-circle.png",
-      "uuid": "a1b2c3d4-0019-4aaa-8bbb-000000000019",
-      "size": 412000,
-      "dateCreated": 1700000000,
-      "width": 1046,
-      "height": 1024
+      "name": "future-traveler.png",
+      "uuid": "a1b2c3d4-0010-4aaa-8bbb-000000000010",
+      "size": 6200,
+      "dateCreated": 1765864000,
+      "width": 256,
+      "height": 139
     }
   }
 }

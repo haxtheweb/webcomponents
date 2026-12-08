@@ -2,16 +2,16 @@
   "status": 200,
   "data": {
     "file": {
-      "path": "files/demo-upload.jpg",
-      "fullUrl": "/sites/scyihaprogramming/files/demo-upload.jpg",
-      "url": "files/demo-upload.jpg",
-      "type": "image/jpeg",
-      "name": "demo-upload.jpg",
-      "size": 482000,
+      "path": "files/placeholder-4x3.svg",
+      "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-4x3.svg",
+      "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-4x3.svg",
+      "type": "image/svg+xml",
+      "name": "placeholder-4x3.svg",
+      "size": 1941,
       "uuid": "a1b2c3d4-0099-4aaa-8bbb-000000000099",
-      "width": 2048,
-      "height": 1536,
-      "dateCreated": 1700000000
+      "width": 400,
+      "height": 300,
+      "dateCreated": 1766300000
     }
   }
 }
