@@ -297,6 +297,11 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
           gap: var(--hax-ui-gap-md);
           padding: 10px 12px;
         }
+        .row-acts {
+          display: inline-flex;
+          align-items: center;
+          gap: var(--hax-ui-gap-sm, 4px);
+        }
         .name {
           display: flex;
           flex-wrap: wrap;
@@ -710,12 +715,19 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
    * Plugin pages (spec/07 7.1a): Configure opens a plugin's own page
    * ---------------------------------------------------------------- */
 
-  /** an active plugin with a settings form or a screen can be configured */
+  /**
+   * An active plugin with a settings form or a screen can be configured, and
+   * so can one that is on but inactive with a settings form: it is often
+   * waiting on a setting (an API key), and its page is where that is filled.
+   */
   _configurable(p) {
-    if (!p || p.status !== "active") {
+    if (!p) {
       return false;
     }
-    return !!(p.settingsForm || (p.admin && p.admin.screen));
+    if (p.status === "active") {
+      return !!(p.settingsForm || (p.admin && p.admin.screen));
+    }
+    return p.status === "inactive" && !!p.settingsForm;
   }
 
   /** the list by admin.yaml panel.group; ungrouped plugins come last */
@@ -1519,41 +1531,43 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
                 : nothing
             }${this._statusLabel(p)}</span
           >
-          ${
-            this._configurable(p)
-              ? html`<button
-                  type="button"
-                  class="hax-ui-btn ghost configure"
-                  aria-label="${this.t.configureLabel.replace(
-                    "{title}",
-                    () => title,
-                  )}"
-                  @click="${() => this.configure(p.id)}"
-                >
-                  <simple-icon-lite
-                    icon="${HaxUiAdminIcons.features}"
-                    aria-hidden="true"
-                  ></simple-icon-lite>
-                  ${this.t.configure}
-                </button>`
-              : nothing
-          }
-          <button
-            type="button"
-            class="hax-ui-btn ghost"
-            aria-expanded="${open ? "true" : "false"}"
-            aria-controls="detail-${p.id}"
-            @click="${() => {
-              this._expanded = { ...this._expanded, [p.id]: !open };
-            }}"
-          >
-            <simple-icon-lite
-              icon="${HaxUiAdminIcons.details}"
-              aria-hidden="true"
-            ></simple-icon-lite>
-            ${open ? this.t.hideDetails : this.t.details}
-            <span class="sr-only">: ${title}</span>
-          </button>
+          <span class="row-acts">
+            ${
+              this._configurable(p)
+                ? html`<button
+                    type="button"
+                    class="hax-ui-btn ghost configure"
+                    aria-label="${this.t.configureLabel.replace(
+                      "{title}",
+                      () => title,
+                    )}"
+                    @click="${() => this.configure(p.id)}"
+                  >
+                    <simple-icon-lite
+                      icon="icons:build"
+                      aria-hidden="true"
+                    ></simple-icon-lite>
+                    ${this.t.configure}
+                  </button>`
+                : nothing
+            }
+            <button
+              type="button"
+              class="hax-ui-btn ghost"
+              aria-expanded="${open ? "true" : "false"}"
+              aria-controls="detail-${p.id}"
+              @click="${() => {
+                this._expanded = { ...this._expanded, [p.id]: !open };
+              }}"
+            >
+              <simple-icon-lite
+                icon="${HaxUiAdminIcons.details}"
+                aria-hidden="true"
+              ></simple-icon-lite>
+              ${open ? this.t.hideDetails : this.t.details}
+              <span class="sr-only">: ${title}</span>
+            </button>
+          </span>
           ${this._renderWhy(p)}
         </div>
         ${open ? this._renderDetail(p) : nothing}

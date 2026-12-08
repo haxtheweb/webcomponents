@@ -219,10 +219,6 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
           gap: var(--ddd-spacing-2);
           margin-top: var(--ddd-spacing-3);
         }
-        .unmet {
-          margin: 0;
-          padding-left: var(--ddd-spacing-5);
-        }
         .stats {
           display: flex;
           flex-wrap: wrap;
@@ -471,7 +467,7 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
     ) {
       this.__loadedId = this.plugin.id;
       this._loadSettings();
-      if (this._screenOperation) {
+      if (this._screenOperation && this.plugin.status === "active") {
         this._loadScreen(this.query || {});
       }
     }
@@ -657,12 +653,10 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
             ${
               unmet.length
                 ? html`<div class="hax-ui-callout" data-tone="warning">
-                    <p>${this.t.stillNeeds}</p>
-                    <ul class="unmet">
-                      ${unmet.map(
-                        (u) => html`<li>${u.message || u.key || ""}</li>`,
-                      )}
-                    </ul>
+                    <p>
+                      <strong>${this.t.stillNeeds}:</strong>
+                      ${unmet.map((u) => u.message || u.key || "").join("; ")}
+                    </p>
                   </div>`
                 : nothing
             }
@@ -1204,7 +1198,7 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
   }
 
   _renderScreen() {
-    if (!this._screenOperation) {
+    if (!this._screenOperation || this.plugin.status !== "active") {
       return nothing;
     }
     let body = nothing;

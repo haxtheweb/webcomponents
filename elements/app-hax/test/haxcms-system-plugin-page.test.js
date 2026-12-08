@@ -92,6 +92,15 @@ function registry() {
     },
     // on, but nothing to configure
     { id: "quiet", title: "Quiet", status: "active", enabled: true },
+    // on, waiting on a setting: Configure is where it gets filled in
+    {
+      id: "keyed",
+      title: "Keyed",
+      status: "inactive",
+      enabled: true,
+      settingsForm: true,
+      unmet: [{ key: "settings.apiKey", message: "Add an API key" }],
+    },
     // has a form, but off: no Configure
     {
       id: "sleepy",
@@ -229,6 +238,7 @@ describe("haxcms-system-extend: Configure and plugin pages", () => {
     expect(has("log")).to.be.true;
     expect(has("mailer")).to.be.true;
     expect(has("quiet")).to.be.false;
+    expect(has("keyed")).to.be.true;
     expect(has("sleepy")).to.be.false;
     const button = rows[0].querySelector("button.configure");
     // icon plus label

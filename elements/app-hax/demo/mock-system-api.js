@@ -41,6 +41,9 @@
  *
  * Extend > Plugins in system settings reads an in-page plugin registry with
  * every dependency case (see "plugins" below); reload the page to reset it.
+ * Configure opens a plugin's page: Log has settings and its screen (entries
+ * to page, filter, delete and export), Page feedback has settings only, and
+ * PokéAPI is on but waiting on an API key until one is saved there.
  *
  * From devtools or a test: AppHaxDemoMockApi.expireNow() makes the current
  * access token fail with 401 (as if it expired) while the "refresh cookie"
@@ -712,11 +715,16 @@
     {
       id: "log",
       title: "Log",
-      description: "Writes what core and plugins do to the system log.",
+      description:
+        "Keeps a history of server-side warnings and errors from HAXcms and its plugins.",
       version: "26.12.0",
       tier: "system-core",
       enabled: true,
       locked: true,
+      admin: {
+        panel: { title: "Log", group: "Administration" },
+        screen: { operation: "logScreen" },
+      },
     },
     {
       id: "page-feedback",
@@ -725,6 +733,7 @@
       version: "1.2.0",
       enabled: true,
       suggests: ["notify-editors"],
+      admin: { panel: { title: "Page feedback", group: "Engagement" } },
     },
     {
       id: "quick-poll",
@@ -824,7 +833,9 @@
       .filter((o) => (o.dependencies || []).map(pluginRef).includes(p.id))
       .map((o) => o.id);
     const missing = deps.filter((d) => !pluginById(d));
-    const unmet = (p.unmet || []).slice();
+    const unmet = (p.unmet || []).filter(
+      (u) => !(u.key === "settings.apiKey" && pluginSecretSet(p.id, "apiKey")),
+    );
     missing.forEach((d) =>
       unmet.push({ key: `dependency.${d}`, message: `${d} is not installed` }),
     );
@@ -838,6 +849,10 @@
       id: p.id,
       title: p.title,
       description: p.description,
+      settingsForm: !!(
+        pluginSettings[p.id] && pluginSettings[p.id].fields.length
+      ),
+      admin: p.admin || null,
       version: p.version,
       tier: p.tier || "system-contrib",
       kind: "plugin",
@@ -924,6 +939,411 @@
       }
       p.enabled = false;
       return [200, ok(pluginEntry(p))];
+    },
+  );
+  // --- plugin settings and screens (spec/07 7.1a) ------------------------------
+  // Configure opens a plugin's page: its settings form (GET / POST
+  // .../plugins/{plugin}/settings; a secret field is never sent back, only
+  // whether it is set) and, for the log, its screen. The log's own operations
+  // are served only through its plugin document (.../plugins/log/openapi.json),
+  // the way a real backend mounts them, so the client's discovery path runs.
+  const pluginSettings = {
+    log: {
+      scope: "system",
+      fields: [
+        {
+          property: "maxEntries",
+          title: "Entries to keep",
+          description: "Oldest entries are dropped beyond this",
+          inputMethod: "number",
+        },
+        {
+          property: "level",
+          title: "Lowest level kept",
+          description:
+            "Warnings and errors by default; info keeps everything, for watching a local install while you work",
+          inputMethod: "select",
+          options: { info: "Info", warn: "Warnings", error: "Errors" },
+        },
+      ],
+      values: { maxEntries: 2000, level: "warn" },
+      secrets: {},
+    },
+    "page-feedback": {
+      scope: "system",
+      fields: [
+        {
+          property: "question",
+          title: "Question asked",
+          description: "Shown under every page",
+          inputMethod: "textfield",
+        },
+        {
+          property: "allowComments",
+          title: "Ask why when someone answers no",
+          inputMethod: "boolean",
+        },
+      ],
+      values: { question: "Was this page helpful?", allowComments: true },
+      secrets: {},
+    },
+    pokeapi: {
+      scope: "system",
+      fields: [
+        {
+          property: "apiKey",
+          title: "API key",
+          description: "Needed before the cards can load",
+          inputMethod: "textfield",
+          required: true,
+          "x-secret": true,
+        },
+        {
+          property: "cardsPerRow",
+          title: "Cards per row",
+          inputMethod: "number",
+        },
+      ],
+      values: { cardsPerRow: 3 },
+      secrets: {},
+    },
+  };
+  function pluginSecretSet(id, key) {
+    const s = pluginSettings[id];
+    return !!(s && s.secrets[key]);
+  }
+  function settingsView(p) {
+    const s = pluginSettings[p.id];
+    const values = Object.assign({}, s.values);
+    s.fields.forEach((f) => {
+      if (f["x-secret"]) {
+        values[f.property] = { secret: true, set: !!s.secrets[f.property] };
+      }
+    });
+    const entry = pluginEntry(p);
+    return {
+      id: p.id,
+      scope: s.scope,
+      fields: s.fields,
+      values,
+      status: entry.status,
+      unmet: entry.unmet,
+    };
+  }
+  route(
+    "GET",
+    "/plugins/{plugin}/settings",
+    "getSystemPluginSettings",
+    USER,
+    async (req) => {
+      const p = pluginById(req.path.plugin);
+      if (!p || !pluginSettings[p.id]) {
+        return refuse(404, "Plugin not installed");
+      }
+      return [200, ok(settingsView(p))];
+    },
+  );
+  route(
+    "POST",
+    "/plugins/{plugin}/settings",
+    "saveSystemPluginSettings",
+    USER,
+    async (req) => {
+      const p = pluginById(req.path.plugin);
+      if (!p || !pluginSettings[p.id] || !p.enabled) {
+        return refuse(404, "Plugin not installed");
+      }
+      const s = pluginSettings[p.id];
+      const values = (req.body && req.body.values) || {};
+      s.fields.forEach((f) => {
+        if (!Object.prototype.hasOwnProperty.call(values, f.property)) {
+          return;
+        }
+        const v = values[f.property];
+        if (f["x-secret"]) {
+          // empty keeps what is saved
+          if (v !== "" && v !== null && v !== undefined) {
+            s.secrets[f.property] = String(v);
+          }
+        } else {
+          s.values[f.property] = v;
+        }
+      });
+      return [200, ok(settingsView(p))];
+    },
+  );
+
+  // the log's entries: a mix of levels and sources, newest first on screen
+  const LOG_SOURCES = ["core", "quick-poll", "page-feedback", "pokeapi"];
+  const LOG_MESSAGES = [
+    "saveOutline took 2.4s for 180 pages",
+    "PokéAPI answered 429: too many requests",
+    "page.before.save hook timed out after 5000ms",
+    "upload refused: file type not allowed (.exe)",
+    "theme custom-build missing, fell back to clean-one",
+    "<script>alert('a log message is only ever text')</script>",
+  ];
+  const logState = { next: 1, items: [] };
+  for (let i = 0; i < 64; i++) {
+    logState.items.push({
+      id: logState.next++,
+      time: new Date(Date.now() - (64 - i) * 37 * 60000).toISOString(),
+      level: i % 7 === 0 ? "error" : i % 3 === 0 ? "info" : "warn",
+      plugin: LOG_SOURCES[i % LOG_SOURCES.length],
+      message: LOG_MESSAGES[i % LOG_MESSAGES.length],
+    });
+  }
+  const LOG_RANK = { info: 0, warn: 1, error: 2 };
+  function logFilters(q) {
+    const f = {};
+    if (q.level && LOG_RANK[q.level] !== undefined) f.level = q.level;
+    if (q.plugin) f.plugin = String(q.plugin);
+    if (q.q) f.q = String(q.q);
+    return f;
+  }
+  function logMatching(f) {
+    return logState.items.filter(
+      (e) =>
+        (!f.level || LOG_RANK[e.level] >= LOG_RANK[f.level]) &&
+        (!f.plugin || e.plugin === f.plugin) &&
+        (!f.q || e.message.toLowerCase().indexOf(f.q.toLowerCase()) !== -1),
+    );
+  }
+  function logScreen(q) {
+    const f = logFilters(q);
+    const pageSize =
+      [25, 50, 100].indexOf(Number(q.pageSize)) !== -1
+        ? Number(q.pageSize)
+        : 25;
+    const all = logMatching(f).slice().reverse();
+    const pages = Math.max(1, Math.ceil(all.length / pageSize));
+    const page = Math.min(Math.max(1, parseInt(q.page, 10) || 1), pages);
+    const count = (lvl) => logState.items.filter((e) => e.level === lvl).length;
+    const values = {
+      level: f.level || "",
+      plugin: f.plugin || "",
+      q: f.q || "",
+    };
+    return {
+      title: "Log",
+      description:
+        "Server-side warnings and errors from HAXcms and its plugins, newest first.",
+      query: Object.assign({}, values, { page, pageSize }),
+      blocks: [
+        {
+          type: "stats",
+          items: [
+            { label: "Entries", value: logState.items.length },
+            { label: "Errors", value: count("error"), level: "error" },
+            { label: "Warnings", value: count("warn"), level: "warning" },
+          ],
+        },
+        {
+          type: "filters",
+          fields: [
+            {
+              property: "level",
+              title: "Lowest level",
+              inputMethod: "select",
+              options: {
+                "": "Any",
+                info: "Info",
+                warn: "Warnings",
+                error: "Errors",
+              },
+            },
+            {
+              property: "plugin",
+              title: "From",
+              inputMethod: "select",
+              options: Object.fromEntries(
+                [["", "Anything"]].concat(LOG_SOURCES.map((s) => [s, s])),
+              ),
+            },
+            {
+              property: "q",
+              title: "Message contains",
+              inputMethod: "textfield",
+            },
+          ],
+          values,
+        },
+        {
+          type: "actions",
+          items: [
+            {
+              id: "export",
+              label: "Export",
+              icon: "icons:file-download",
+              operation: "logExport",
+              filters: true,
+              download: {
+                param: "format",
+                formats: [
+                  { value: "csv", label: "CSV" },
+                  { value: "json", label: "JSON" },
+                  { value: "txt", label: "Text" },
+                ],
+              },
+            },
+            {
+              id: "delete-selected",
+              label: "Delete selected",
+              icon: "icons:delete",
+              variant: "danger",
+              operation: "logDelete",
+              selection: "required",
+              confirm: "Delete the selected entries? This cannot be undone.",
+            },
+            {
+              id: "delete-matching",
+              label: "Delete matching",
+              icon: "icons:delete-sweep",
+              variant: "danger",
+              operation: "logDelete",
+              filters: true,
+              confirm:
+                "Delete every entry matching the filters? This cannot be undone.",
+            },
+          ],
+        },
+        {
+          type: "table",
+          caption: "Log entries",
+          columns: [
+            { key: "time", label: "Time", kind: "time" },
+            { key: "level", label: "Level", kind: "level" },
+            { key: "plugin", label: "From" },
+            { key: "message", label: "Message", kind: "code" },
+          ],
+          rows: all.slice((page - 1) * pageSize, page * pageSize),
+          rowKey: "id",
+          select: true,
+          empty: Object.keys(f).length
+            ? "No entries match these filters."
+            : "Nothing has been logged.",
+          paging: {
+            page,
+            pageSize,
+            total: all.length,
+            pageSizes: [25, 50, 100],
+          },
+        },
+      ],
+    };
+  }
+  const logOn = () => {
+    const p = pluginById("log");
+    return p && p.enabled;
+  };
+  route("GET", "/plugins/log/screen", "logScreen", USER, async (req) =>
+    logOn() ? [200, ok(logScreen(req.query))] : refuse(404, "not found"),
+  );
+  route(
+    "POST",
+    "/plugins/log/entries/delete",
+    "logDelete",
+    USER,
+    async (req) => {
+      const body = req.body || {};
+      let remove = null;
+      if (Array.isArray(body.ids) && body.ids.length) {
+        const ids = body.ids.map(Number);
+        remove = (e) => ids.indexOf(e.id) !== -1;
+      } else if (body.filters && typeof body.filters === "object") {
+        const hit = logMatching(logFilters(body.filters));
+        remove = (e) => hit.indexOf(e) !== -1;
+      } else if (body.all === true) {
+        remove = () => true;
+      }
+      if (!remove) {
+        return [
+          400,
+          {
+            status: 400,
+            data: {
+              error: "name the entries to delete: ids, filters, or all: true",
+            },
+          },
+        ];
+      }
+      const before = logState.items.length;
+      logState.items = logState.items.filter((e) => !remove(e));
+      const removed = before - logState.items.length;
+      return [
+        200,
+        ok({
+          removed,
+          remaining: logState.items.length,
+          message: `Deleted ${removed} ${removed === 1 ? "entry" : "entries"}.`,
+        }),
+      ];
+    },
+  );
+  route(
+    "GET",
+    "/plugins/log/entries/export",
+    "logExport",
+    USER,
+    async (req) => {
+      const rows = logMatching(logFilters(req.query)).slice().reverse();
+      const format = req.query.format || "csv";
+      let text = "";
+      if (format === "json") {
+        text = JSON.stringify(rows, null, 2);
+      } else if (format === "txt") {
+        text = rows
+          .map(
+            (e) =>
+              `${e.time} ${e.level.toUpperCase()} [${e.plugin}] ${e.message}`,
+          )
+          .join("\n");
+      } else {
+        const cell = (v) => `"${String(v).replace(/"/g, '""')}"`;
+        text = ["time,level,plugin,message"]
+          .concat(
+            rows.map((e) =>
+              [e.time, e.level, e.plugin, e.message].map(cell).join(","),
+            ),
+          )
+          .join("\n");
+      }
+      return [
+        200,
+        text,
+        {
+          "Content-Type": "text/plain; charset=utf-8",
+          "Content-Disposition": `attachment; filename="haxcms-log-demo.${format}"`,
+        },
+      ];
+    },
+  );
+  // each plugin's own document (spec/13 section 5): the log's three operations,
+  // mounted under its id; 404 for a plugin with none
+  route(
+    "GET",
+    "/plugins/{plugin}/openapi.json",
+    "pluginOpenApi",
+    USER,
+    async (req) => {
+      if (req.path.plugin !== "log" || !logOn()) {
+        return refuse(404, "not found");
+      }
+      const paths = {};
+      routes
+        .filter((r) => r.path.indexOf("/plugins/log/") === 0)
+        .forEach((r) => {
+          const specPath = `${SPEC_BASE}${r.path}`;
+          paths[specPath] = paths[specPath] || {};
+          paths[specPath][r.method.toLowerCase()] = {
+            operationId: r.operationId,
+            security: r.security,
+          };
+        });
+      return [
+        200,
+        { openapi: "3.1.0", info: { title: "log", version: "26.12.0" }, paths },
+      ];
     },
   );
   route("GET", "/skeletons", "systemSkeletonsGet", BEARER, async () => [
@@ -1099,6 +1519,13 @@
   function openApiSpec() {
     const paths = {};
     routes.forEach((r) => {
+      // a plugin's own operations are only in its plugin document
+      if (
+        r.path.indexOf("/plugins/log/") === 0 ||
+        r.operationId === "pluginOpenApi"
+      ) {
+        return;
+      }
       const specPath = `${SPEC_BASE}${r.path}`;
       paths[specPath] = paths[specPath] || {};
       const pathParams = (r.path.match(/\{[^}]+\}/g) || []).map((p) => ({
@@ -1213,6 +1640,9 @@
     ];
   }
   function respond(status, body, extraHeaders) {
+    if (typeof body === "string") {
+      return new Response(body, { status, headers: extraHeaders || {} });
+    }
     return new Response(JSON.stringify(body), {
       status,
       headers: Object.assign(
