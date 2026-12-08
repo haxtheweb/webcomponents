@@ -247,7 +247,7 @@ class MaterialTheme extends HAXCMSReadingSettingsMixin(
           display: flex;
           align-items: center;
         }
-        /* Text settings (HAXCMSReadingSettingsMixin): an icon and a word,
+        /* Reading preferences (HAXCMSReadingSettingsMixin): the Aa button,
            in the header text colour */
         :host .reading-settings-btn {
           color: var(--md-sys-color-on-surface);

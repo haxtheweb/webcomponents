@@ -192,7 +192,7 @@ class PrimerTheme extends HAXCMSReadingSettingsMixin(
         }
         /* Primer IconButton (invisible variant): 32px, 6px corners, no
            border or fill until hovered */
-        /* Text settings (HAXCMSReadingSettingsMixin): an icon and a word,
+        /* Reading preferences (HAXCMSReadingSettingsMixin): the Aa button,
            in the header text colour */
         :host .reading-settings-btn {
           color: var(--fgColor-default);

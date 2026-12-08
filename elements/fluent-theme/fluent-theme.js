@@ -190,7 +190,7 @@ class FluentTheme extends HAXCMSReadingSettingsMixin(
           color: var(--colorNeutralForeground2);
         }
         /* Fluent subtle icon button: 32px, transparent until hovered */
-        /* Text settings (HAXCMSReadingSettingsMixin): an icon and a word,
+        /* Reading preferences (HAXCMSReadingSettingsMixin): the Aa button,
            in the header text colour */
         :host .reading-settings-btn {
           color: var(--colorNeutralForeground1);

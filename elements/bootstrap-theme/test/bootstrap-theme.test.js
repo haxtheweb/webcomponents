@@ -416,10 +416,10 @@ describe("bootstrap-theme test", () => {
   });
 
   describe("Theme parts and mixins", () => {
-    it("offers Text settings (HAXCMSReadingSettingsMixin)", () => {
+    it("offers Reading preferences (HAXCMSReadingSettingsMixin)", () => {
       const button = element.shadowRoot.querySelector("#readingsettingsbtn");
       expect(button).to.exist;
-      expect(button.textContent).to.contain("Text");
+      expect(button.textContent).to.contain("Reading preferences");
       // the content and the page behind it take the reader's settings
       expect(element.shadowRoot.querySelector(".ddd-reading")).to.exist;
       expect(element.shadowRoot.querySelector(".haxcms-reading-page")).to.exist;

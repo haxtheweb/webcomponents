@@ -1,4 +1,4 @@
-import { fixture, expect, html } from "@open-wc/testing";
+import { fixture, expect, html, waitUntil } from "@open-wc/testing";
 import { setViewport } from "@web/test-runner-commands";
 import { store } from "../lib/core/haxcms-site-store.js";
 import {
@@ -16,6 +16,20 @@ import {
   writePreference,
   clearPreference,
 } from "@haxtheweb/utils/lib/user-preferences.js";
+import {
+  HIGHLIGHT_BLOCK,
+  HIGHLIGHT_BOLD,
+  HIGHLIGHT_WORD,
+  ReadAloud,
+  blockRange,
+  boldLength,
+  canHighlight,
+  canSpeak,
+  markWordStarts,
+  proseTextNodes,
+  readAloudBlocks,
+  wordStarts,
+} from "../lib/core/utils/reading-aids.js";
 import "@haxtheweb/clean-one/clean-one.js";
 import "@haxtheweb/learn-two-theme/learn-two-theme.js";
 
@@ -97,12 +111,23 @@ describe("HAXCMSReadingSettingsMixin", () => {
     const btn = el.shadowRoot.querySelector("#readingsettingsbtn");
     expect(btn).to.exist;
     expect(btn.getAttribute("aria-expanded")).to.equal("false");
+    // Aa is all that shows; its name says what it is for
+    expect(btn.getAttribute("title")).to.equal("Reading preferences");
+    expect(btn.querySelector(".reading-aa").textContent).to.equal("Aa");
+    expect(btn.querySelector(".reading-btn-label").textContent).to.equal(
+      "Reading preferences",
+    );
+    const label = btn.querySelector(".reading-btn-label");
+    expect(label.getBoundingClientRect().width).to.be.at.most(1);
     await el.ReadingSettingsOpen();
     expect(btn.getAttribute("aria-expanded")).to.equal("true");
     const panel = el.shadowRoot.querySelector("#readingsettings");
     // every option from the reader: size, typeface, width, spacing, page,
     // dimming, texture
-    expect(panel.querySelectorAll(".reading-seg").length).to.equal(5);
+    // (and read aloud's speed, where the browser can speak)
+    expect(panel.querySelectorAll(".reading-seg").length).to.equal(
+      canSpeak() ? 6 : 5,
+    );
     expect(panel.querySelector("#reading-dim")).to.exist;
     expect(panel.querySelector(".reading-switch")).to.exist;
     panel.querySelector(".reading-switch").click();
@@ -195,5 +220,148 @@ describe("HAXCMSReadingSettingsMixin", () => {
     range.dispatchEvent(e);
     expect(e.defaultPrevented).to.equal(false);
     el.ReadingSettingsClose();
+  });
+
+  describe("ways to read", () => {
+    const content = () =>
+      fixture(
+        html`<div>
+          <h2>Reading faster</h2>
+          <p>Bold starts lead the eye <code>const x</code> along.</p>
+          <ul>
+            <li>One item</li>
+            <li><p>Nested paragraph</p></li>
+          </ul>
+          <p lang="zh">中文没有空格</p>
+          <p hidden>Hidden text</p>
+        </div>`,
+      );
+
+    it("bolds a little under half of each word, one letter for short ones", () => {
+      expect([1, 2, 3, 4, 5, 10].map(boldLength)).to.deep.equal([
+        1, 1, 1, 2, 3, 5,
+      ]);
+    });
+
+    it("finds word starts in prose only: not code, not hidden, not unspaced scripts", async () => {
+      const el = await content();
+      const nodes = proseTextNodes([el]);
+      const text = nodes.map((n) => n.data).join(" ");
+      expect(text).to.not.contain("const x");
+      expect(text).to.not.contain("Hidden");
+      const words = wordStarts(nodes).map(([n, a, b]) => n.data.slice(a, b));
+      expect(words.slice(0, 3)).to.deep.equal(["Read", "fas", "Bo"]);
+      expect(words.join("")).to.not.match(/[中文]/);
+    });
+
+    it("marks word starts without changing the content", async function () {
+      if (!canHighlight()) {
+        this.skip();
+      }
+      const el = await content();
+      const before = el.innerHTML;
+      markWordStarts([el]);
+      expect(CSS.highlights.has(HIGHLIGHT_BOLD)).to.equal(true);
+      expect(CSS.highlights.get(HIGHLIGHT_BOLD).size).to.be.above(5);
+      expect(el.innerHTML).to.equal(before);
+      markWordStarts([]);
+      expect(CSS.highlights.has(HIGHLIGHT_BOLD)).to.equal(false);
+    });
+
+    it("reads leaf blocks in order and finds a word in them again", async () => {
+      const el = await content();
+      const blocks = readAloudBlocks([el]);
+      expect(blocks.map((b) => b.el.tagName)).to.deep.equal([
+        "H2",
+        "P",
+        "LI",
+        "P",
+        "P",
+      ]);
+      expect(blocks[1].text).to.not.contain("const");
+      // "lead" in "Bold starts lead the eye "
+      const at = blocks[1].text.indexOf("lead");
+      expect(blockRange(blocks[1], at, at + 4).toString()).to.equal("lead");
+      // the whole piece is underlined, code and all; only its prose is spoken
+      const whole = blockRange(blocks[1]).toString();
+      expect(whole.startsWith("Bold starts")).to.equal(true);
+      expect(whole.endsWith("along.")).to.equal(true);
+    });
+
+    it("reads aloud piece by piece, marking the word, and stops clean", async function () {
+      if (!canSpeak()) {
+        this.skip();
+      }
+      const el = await content();
+      const spoken = [];
+      const states = [];
+      const synth = globalThis.speechSynthesis;
+      // a voice that answers at once: start, one word, end
+      synth.speak = (u) => {
+        spoken.push(u);
+        Promise.resolve().then(() => {
+          u.onstart && u.onstart();
+          u.onboundary && u.onboundary({ name: "word", charIndex: 0 });
+          if (spoken.length < 2) {
+            u.onend && u.onend();
+          }
+        });
+      };
+      try {
+        const reader = new ReadAloud((s) => states.push(s));
+        reader.start(readAloudBlocks([el]), 1.25);
+        await waitUntil(() => spoken.length === 2);
+        expect(spoken[0].text).to.equal("Reading faster");
+        expect(spoken[0].rate).to.equal(1.25);
+        if (canHighlight()) {
+          await waitUntil(
+            () =>
+              CSS.highlights.has(HIGHLIGHT_WORD) &&
+              [...CSS.highlights.get(HIGHLIGHT_WORD)][0].toString() === "Bold",
+          );
+        }
+        reader.stop();
+        expect(states).to.deep.equal(["playing", "idle"]);
+        if (canHighlight()) {
+          expect(CSS.highlights.has(HIGHLIGHT_BLOCK)).to.equal(false);
+          expect(CSS.highlights.has(HIGHLIGHT_WORD)).to.equal(false);
+        }
+      } finally {
+        delete synth.speak;
+      }
+    });
+
+    it("the panel offers bold word starts and read aloud, off in edit mode", async () => {
+      const el = await fixture(
+        html`<clean-one><p>Some page text to read.</p></clean-one>`,
+      );
+      await el.updateComplete;
+      await el.ReadingSettingsOpen();
+      const panel = el.shadowRoot.querySelector("#readingsettings");
+      const ways = panel.querySelector(".reading-ways");
+      expect(ways).to.exist;
+      if (canSpeak()) {
+        expect(
+          panel.querySelector('[data-testid="reading-settings-aloud-play"]'),
+        ).to.exist;
+      }
+      if (canHighlight()) {
+        panel.querySelector('[data-testid="reading-settings-bold"]').click();
+        await el.updateComplete;
+        expect(readPreference("reading.bionic")).to.equal(true);
+        await waitUntil(() => CSS.highlights.has(HIGHLIGHT_BOLD));
+        const saved = store.editMode;
+        store.editMode = true;
+        try {
+          await waitUntil(() => !CSS.highlights.has(HIGHLIGHT_BOLD));
+        } finally {
+          store.editMode = saved;
+        }
+      }
+      await expect(el).shadowDom.to.be.accessible();
+      el.ReadingSettingsClose();
+      clearPreference("reading.bionic");
+      markWordStarts([]);
+    });
   });
 });
