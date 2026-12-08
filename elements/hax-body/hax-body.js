@@ -8043,6 +8043,32 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
             this.__addAbove = false;
           }
 
+          // what kind of file this is decides what a media player does with
+          // it: audio/video joins a playlist, an image becomes its thumbnail,
+          // a WebVTT file becomes a caption track (haxtheweb/issues#3488)
+          const droppedFiles = Array.from(e.dataTransfer.files || []);
+          const firstDropped = droppedFiles[0];
+          const isMediaDrop =
+            !!firstDropped &&
+            ((firstDropped.type &&
+              (firstDropped.type.startsWith("audio/") ||
+                firstDropped.type.startsWith("video/"))) ||
+              /\.(mp4|webm|mov|ogv|mp3|ogg|wav|m4a|flac|aac)$/i.test(
+                firstDropped.name || "",
+              ));
+          const droppedPlayer =
+            local &&
+            (local.tagName === "VIDEO-PLAYER" ||
+              local.tagName === "AUDIO-PLAYER")
+              ? local
+              : eventPath.find(
+                  (el) =>
+                    el.tagName === "VIDEO-PLAYER" ||
+                    el.tagName === "AUDIO-PLAYER",
+                ) || null;
+          // a drop only ever applies to the player it landed on
+          HAXStore.__mediaThumbnailTarget = null;
+          HAXStore.__mediaCaptionTarget = null;
           // Check if dropping on an existing image-gallery so we can inject a
           // skeleton placeholder directly into the gallery rather than a generic P
           let galleryParent = null;
@@ -8074,9 +8100,11 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
             galleryParent.appendChild(tmp);
           } else {
             // Check if dropping on a media-playlist or video/audio player so we
-            // can inject a skeleton placeholder directly into the playlist
+            // can inject a skeleton placeholder directly into the playlist.
+            // Only audio and video join a playlist: an image or caption file
+            // dropped on a player is for that player, not a new item.
             let playlistParent = null;
-            if (local) {
+            if (local && isMediaDrop) {
               playlistParent = local.closest
                 ? local.closest("media-playlist")
                 : null;
@@ -8091,28 +8119,13 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
                 }
               }
             }
-            if (!playlistParent) {
+            if (!playlistParent && isMediaDrop) {
               playlistParent = eventPath.find(
                 (el) => el.tagName === "MEDIA-PLAYLIST",
               );
             }
-            if (
-              !playlistParent &&
-              local &&
-              (local.tagName === "VIDEO-PLAYER" ||
-                local.tagName === "AUDIO-PLAYER")
-            ) {
-              playlistParent = local;
-            }
-            if (!playlistParent) {
-              const mediaPlayer = eventPath.find(
-                (el) =>
-                  el.tagName === "VIDEO-PLAYER" ||
-                  el.tagName === "AUDIO-PLAYER",
-              );
-              if (mediaPlayer) {
-                playlistParent = mediaPlayer;
-              }
+            if (!playlistParent && isMediaDrop && droppedPlayer) {
+              playlistParent = droppedPlayer;
             }
             if (playlistParent) {
               const firstFile = e.dataTransfer.files && e.dataTransfer.files[0];
@@ -8199,17 +8212,18 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
               }
             }
           }
-          // Check if an image is being dropped on a media player for thumbnail assignment
-          if (
-            local &&
-            (local.tagName === "VIDEO-PLAYER" ||
-              local.tagName === "AUDIO-PLAYER")
-          ) {
-            const hasImageFile = Array.from(e.dataTransfer.files || []).some(
-              (file) => file.type && file.type.startsWith("image/"),
-            );
-            if (hasImageFile) {
-              HAXStore.__mediaThumbnailTarget = local;
+          // an image dropped on a media player becomes its thumbnail, a
+          // WebVTT file its captions; both upload, then attach
+          if (droppedPlayer) {
+            if (
+              droppedFiles.some(
+                (file) => file.type && file.type.startsWith("image/"),
+              )
+            ) {
+              HAXStore.__mediaThumbnailTarget = droppedPlayer;
+            }
+            if (droppedFiles.some((file) => HAXStore._isCaptionFile(file))) {
+              HAXStore.__mediaCaptionTarget = droppedPlayer;
             }
           }
           // this placeholder will be immediately replaced

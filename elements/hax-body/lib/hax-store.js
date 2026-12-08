@@ -889,6 +889,45 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
     const clean = raw.split("?")[0].split("#")[0];
     return clean.substring(clean.lastIndexOf("/") + 1) || raw;
   }
+  /** whether a dropped or uploaded file is a WebVTT caption file */
+  _isCaptionFile(file) {
+    if (!file) {
+      return false;
+    }
+    return file.type === "text/vtt" || /\.vtt$/i.test(`${file.name || ""}`);
+  }
+  /**
+   * Add an uploaded WebVTT file to a video or audio player's tracks: it
+   * joins any tracks already there (a legacy single `track` is kept as the
+   * first), the same file is never added twice, and the player fills in kind
+   * and language as it does for any track. Configure can label it after.
+   * @returns {boolean} whether a track was added
+   */
+  _attachCaptionTrack(player, src) {
+    if (!player || !src) {
+      return false;
+    }
+    let tracks = player.tracks;
+    if (typeof tracks === "string") {
+      try {
+        tracks = JSON.parse(tracks);
+      } catch {
+        tracks = [];
+      }
+    }
+    tracks = Array.isArray(tracks) ? tracks.map((t) => ({ ...t })) : [];
+    if (tracks.length === 0 && player.track) {
+      tracks.push({ src: player.track });
+    }
+    if (tracks.some((t) => t && t.src === src)) {
+      this.toast(this.t.captionsAlreadyOnPlayer, 4000);
+      return false;
+    }
+    tracks.push({ src: src });
+    player.tracks = tracks;
+    this.toast(this.t.captionsAdded, 5000);
+    return true;
+  }
   /**
    * Let a host (HAXcms) offer to bring a dropped file's contents into the
    * page instead of showing the file. The file drop question lists every
@@ -3831,6 +3870,8 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
     this.__pendingImageDrop = null;
     // hosts that can bring a dropped file's contents in (registerFileImporter)
     this.fileImporters = [];
+    // the media player a dropped WebVTT file attaches to once uploaded
+    this.__mediaCaptionTarget = null;
     this.toastShowEventName = globalThis.HAXCMS
       ? "haxcms-toast-show"
       : "simple-toast-show";
@@ -3872,6 +3913,9 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
         "Dropped .{ext} files will do this from now on. Change it in My Settings.",
       fileImportFailed:
         "The contents could not be brought in. The file is still in your site files.",
+      captionsAdded:
+        "Captions added. Set their language and label in Configure.",
+      captionsAlreadyOnPlayer: "These captions are already on this player.",
       imageGalleryCreated: "Image gallery created successfully!",
       imageAddedToGallery: "Image added to gallery successfully!",
       mediaPlaylistCreated: "Media playlist created successfully!",
