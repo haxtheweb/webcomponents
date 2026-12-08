@@ -235,7 +235,10 @@ function installHelpers(initial) {
         (id) =>
           byId[id].title +
           "<" +
-          (byId[id].parent && byId[byId[id].parent]
+          // a page whose parent is deleted moves to the top level
+          (byId[id].parent &&
+          byId[byId[id].parent] &&
+          !byId[byId[id].parent].delete
             ? byId[byId[id].parent].title
             : "root"),
       );
@@ -312,7 +315,8 @@ const SESSIONS = [
   },
   {
     name: "delete-parent-with-children",
-    description: 'Delete "Getting started"; its sub-pages are deleted with it',
+    description:
+      'Delete "Getting started"; its sub-pages move to the top level',
     run: (page) =>
       page.evaluate(async () => {
         await globalThis.el._toggleDelete(globalThis.idx("item-start"));

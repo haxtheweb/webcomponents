@@ -7,6 +7,8 @@ globalThis.appSettings = {};
 const {
   configureAppHAXSystemApiRegistry,
   waitForAppHAXSystemApiRegistryReady,
+  registerAppHAXPluginOperations,
+  fetchAppHAXSystemOperation,
 } = await import("../lib/v2/app-hax-system-api-registry.js");
 const { MicroFrontendRegistry } =
   await import("@haxtheweb/micro-frontend-registry/micro-frontend-registry.js");
@@ -500,6 +502,115 @@ describe("app-hax-system-api-registry", () => {
       } finally {
         state.auth.jwt = savedJwt;
       }
+    });
+  });
+
+  describe("plugin operations (the workbench's plugin pages)", () => {
+    let originalFetch;
+    const core = {
+      openapi: "3.0.0",
+      components: {
+        securitySchemes: {
+          bearerAuth: { type: "http", scheme: "bearer" },
+          userTokenHeader: {
+            type: "apiKey",
+            in: "header",
+            name: "X-HAXCMS-User-Token",
+          },
+        },
+      },
+      paths: {
+        "/system/api/v1/plugins": {
+          get: {
+            operationId: "listSystemPlugins",
+            security: [{ bearerAuth: [], userTokenHeader: [] }],
+          },
+        },
+      },
+    };
+    const logDoc = {
+      openapi: "3.1.0",
+      paths: {
+        "/system/api/v1/plugins/log/screen": {
+          get: {
+            operationId: "logScreen",
+            security: [{ bearerAuth: [], userTokenHeader: [] }],
+          },
+        },
+        "/system/api/v1/plugins/log/entries/delete": {
+          post: {
+            operationId: "logDelete",
+            security: [{ bearerAuth: [], userTokenHeader: [] }],
+          },
+        },
+        // another plugin's path in the document is never registered
+        "/system/api/v1/plugins/other/steal": {
+          get: { operationId: "otherSteal" },
+        },
+      },
+    };
+    beforeEach(() => {
+      originalFetch = globalThis.fetch;
+    });
+    afterEach(() => {
+      globalThis.fetch = originalFetch;
+    });
+
+    async function boot(seen) {
+      globalThis.fetch = async (url, init) => {
+        seen.push([String(url), init]);
+        if (String(url).endsWith("/plugins/log/openapi.json")) {
+          return { ok: true, json: async () => logDoc };
+        }
+        if (String(url).includes("/plugins/")) {
+          return { ok: false, status: 404 };
+        }
+        return { ok: true, json: async () => core };
+      };
+      expect(
+        await configureAppHAXSystemApiRegistry({
+          systemApiBasePath: "/sys",
+          jwt: "jwt-token",
+          userToken: "user-token",
+        }),
+      ).to.be.true;
+    }
+
+    it("registers a plugin's own operations, with credentials", async () => {
+      const seen = [];
+      await boot(seen);
+      const ops = await registerAppHAXPluginOperations("log");
+      expect(ops).to.deep.equal({ logScreen: "GET", logDelete: "POST" });
+      const docCall = seen.find(
+        (c) => c[0] === "/sys/plugins/log/openapi.json",
+      );
+      expect(docCall[1].headers.Authorization).to.equal("Bearer jwt-token");
+      expect(docCall[1].headers["X-HAXCMS-User-Token"]).to.equal("user-token");
+      expect(MicroFrontendRegistry.get("@system/logScreen").endpoint).to.equal(
+        "/sys/plugins/log/screen",
+      );
+      expect(MicroFrontendRegistry.has("@system/otherSteal")).to.be.false;
+    });
+
+    it("refuses a bad id and a plugin with no document", async () => {
+      await boot([]);
+      expect(await registerAppHAXPluginOperations("../etc")).to.equal(null);
+      expect(await registerAppHAXPluginOperations("quiet")).to.equal(null);
+    });
+
+    it("fetches a download with credentials and its query", async () => {
+      const seen = [];
+      await boot(seen);
+      await registerAppHAXPluginOperations("log");
+      await fetchAppHAXSystemOperation("logScreen", {
+        format: "csv",
+        level: "",
+        q: null,
+      });
+      const last = seen[seen.length - 1];
+      expect(last[0]).to.equal("/sys/plugins/log/screen?format=csv");
+      expect(last[1].headers.Authorization).to.equal("Bearer jwt-token");
+      expect(await fetchAppHAXSystemOperation("nopeNope", {})).to.equal(null);
     });
   });
 });

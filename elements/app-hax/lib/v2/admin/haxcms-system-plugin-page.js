@@ -1,0 +1,1357 @@
+/**
+ * Copyright 2026 The Pennsylvania State University
+ * @license Apache-2.0, see LICENSE for full text.
+ *
+ * A plugin's own page in the workbench's Plugins area (spec/07 7.1a in
+ * https://github.com/haxtheweb/haxcms-plugins), opened by Configure:
+ *   - its settings form (GET / POST /system/api/v1/plugins/{plugin}/settings),
+ *     drawn with simple-fields from the plugin's HAXSchema form. A secret
+ *     field is never shown: it says whether it is set, and a value typed in
+ *     replaces it (left empty, the saved one stays);
+ *   - its screen, when its admin.yaml names one: the plugin's own GET
+ *     operation answers a screen document (notice, stats, filters, table,
+ *     actions) and this element draws it. Paging, filters and actions call the
+ *     plugin again, so the plugin decides what is shown.
+ * Every string a plugin sends is shown as text, never as HTML: lit escapes
+ * every binding here and nothing is rendered with unsafeHTML.
+ * @element haxcms-system-plugin-page
+ * @fires plugin-page-close the person pressed Back
+ * @fires plugin-page-query the screen's query changed (detail: the query)
+ */
+import { LitElement, html, css, nothing } from "lit";
+import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
+import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
+import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
+import "@haxtheweb/simple-fields/lib/simple-fields-field.js";
+import {
+  HaxUiAdminStyles,
+  HaxUiAdminIcons,
+} from "@haxtheweb/d-d-d/lib/HaxUiAdminStyles.js";
+import { HaxUiAdminSimpleFields } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
+import { HaxUiDialogTitlebarStyles } from "@haxtheweb/d-d-d/lib/HaxUiDialogFrame.js";
+
+/** HAXSchema inputMethod -> simple-fields-field type; others are shown, not edited */
+const FIELD_TYPES = {
+  textfield: "text",
+  number: "number",
+  boolean: "checkbox",
+  select: "select",
+  textarea: "textarea",
+  url: "url",
+  email: "email",
+  colorpicker: "text",
+};
+
+/** a screen notice/stat level -> the HAX UI pill and callout tones */
+const TONES = {
+  info: "info",
+  success: "on",
+  warning: "warning",
+  warn: "warning",
+  error: "danger",
+};
+
+/** a settings value as typed text, for fields this page cannot edit */
+function shown(value) {
+  if (value === undefined || value === null || value === "") {
+    return "—";
+  }
+  return typeof value === "object" ? JSON.stringify(value) : String(value);
+}
+
+export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
+  static get tag() {
+    return "haxcms-system-plugin-page";
+  }
+
+  static get properties() {
+    return {
+      ...super.properties,
+      /** the plugin's registry entry (GET /system/api/v1/plugins) */
+      plugin: { type: Object },
+      /** the screen query to open with (from the address) */
+      query: { type: Object },
+      _form: { state: true },
+      _values: { state: true },
+      _secrets: { state: true },
+      _formState: { state: true },
+      _formMessage: { state: true },
+      _screen: { state: true },
+      _screenState: { state: true },
+      _screenMessage: { state: true },
+      _filters: { state: true },
+      _selected: { state: true },
+      _formats: { state: true },
+      _confirming: { state: true },
+      _busy: { state: true },
+    };
+  }
+
+  constructor() {
+    super();
+    this.plugin = null;
+    this.query = {};
+    this._form = null;
+    this._values = {};
+    this._secrets = {};
+    // loading | ready | saving | failed
+    this._formState = "loading";
+    this._formMessage = null;
+    this._screen = null;
+    this._screenState = "loading";
+    this._screenMessage = null;
+    this._filters = {};
+    this._selected = new Set();
+    this._formats = {};
+    this._confirming = null;
+    this._busy = false;
+    this.t = {
+      back: "Plugins",
+      backLabel: "Back to the plugin list",
+      settings: "Settings",
+      noSettings: "This plugin has no settings.",
+      loadingSettings: "Loading settings…",
+      settingsFailed: "Settings could not be loaded.",
+      save: "Save settings",
+      saving: "Saving…",
+      saved: "Settings saved.",
+      saveFailed: "Settings were not saved.",
+      noChanges: "No changes",
+      secretSet: "Set. Type a new value to replace it.",
+      secretUnset: "Not set.",
+      notEditable: "Set by the system; it cannot be changed here.",
+      stillNeeds: "Still needed before it can run",
+      loadingScreen: "Loading…",
+      screenFailed: "This screen could not be loaded.",
+      tryAgain: "Try again",
+      applyFilters: "Apply filters",
+      clearFilters: "Clear",
+      previous: "Previous",
+      next: "Next",
+      pageOf: "Page {page} of {pages}",
+      showing: "{from}–{to} of {total}",
+      perPage: "Per page",
+      selectRow: "Select row {n}",
+      selectAll: "Select all on this page",
+      selectedCount: "{n} selected",
+      format: "Format",
+      cancel: "Cancel",
+      confirm: "Confirm",
+      done: "Done.",
+      actionFailed: "That did not work.",
+      close: "Close",
+      levelInfo: "Info",
+      levelWarn: "Warning",
+      levelError: "Error",
+    };
+    this.registerLocalization({
+      context: this,
+      localesPath:
+        new URL(
+          "../../../locales/haxcms-system-plugin-page.en.json",
+          import.meta.url,
+        ).href + "/../",
+    });
+  }
+
+  static get styles() {
+    return [
+      ...HaxUiAdminStyles,
+      ...HaxUiAdminSimpleFields,
+      ...HaxUiDialogTitlebarStyles,
+      css`
+        :host {
+          display: block;
+        }
+        .top {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: var(--ddd-spacing-3);
+          margin-bottom: var(--ddd-spacing-4);
+        }
+        .top h3 {
+          margin: 0;
+          font-size: var(--ddd-font-size-s);
+          font-weight: var(--ddd-font-weight-bold);
+          flex: 1 1 auto;
+        }
+        section {
+          margin-bottom: var(--ddd-spacing-6);
+        }
+        h4 {
+          margin: 0 0 var(--ddd-spacing-2);
+          font-size: var(--ddd-font-size-xs);
+          font-weight: var(--ddd-font-weight-bold);
+          text-transform: uppercase;
+          letter-spacing: 0.04em;
+        }
+        .intro {
+          margin: 0 0 var(--ddd-spacing-3);
+          color: var(
+            --hax-ui-muted,
+            light-dark(
+              var(--ddd-theme-default-coalyGray),
+              var(--ddd-theme-default-limestoneLight)
+            )
+          );
+        }
+        .form {
+          display: grid;
+          gap: var(--ddd-spacing-3);
+          max-width: 640px;
+        }
+        .fixed dt {
+          font-weight: var(--ddd-font-weight-bold);
+        }
+        .fixed dd {
+          margin: 0 0 var(--ddd-spacing-1);
+          font-family: var(--ddd-font-mono, monospace);
+          word-break: break-word;
+        }
+        .fixed p {
+          margin: 0;
+        }
+        .acts {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: var(--ddd-spacing-2);
+          margin-top: var(--ddd-spacing-3);
+        }
+        .unmet {
+          margin: 0;
+          padding-left: var(--ddd-spacing-5);
+        }
+        .stats {
+          display: flex;
+          flex-wrap: wrap;
+          gap: var(--ddd-spacing-3);
+          margin: 0 0 var(--ddd-spacing-4);
+          padding: 0;
+          list-style: none;
+        }
+        .stats li {
+          min-width: 96px;
+          padding: var(--ddd-spacing-2) var(--ddd-spacing-3);
+          border: var(--ddd-border-xs);
+          border-color: var(
+            --hax-ui-border,
+            light-dark(
+              var(--ddd-theme-default-limestoneGray),
+              var(--ddd-theme-default-slateGray)
+            )
+          );
+          border-radius: var(--ddd-radius-sm);
+        }
+        .stats .value {
+          display: block;
+          font-size: var(--ddd-font-size-s);
+          font-weight: var(--ddd-font-weight-bold);
+        }
+        .filters {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: flex-end;
+          gap: var(--ddd-spacing-3);
+          margin-bottom: var(--ddd-spacing-4);
+        }
+        .filters simple-fields-field {
+          min-width: 200px;
+          flex: 1 1 200px;
+          max-width: 320px;
+        }
+        .table-wrap {
+          overflow-x: auto;
+        }
+        table {
+          width: 100%;
+          border-collapse: collapse;
+          font-size: var(--ddd-font-size-4xs);
+        }
+        caption {
+          text-align: start;
+          font-weight: var(--ddd-font-weight-bold);
+          padding-bottom: var(--ddd-spacing-2);
+        }
+        th,
+        td {
+          text-align: start;
+          vertical-align: top;
+          padding: var(--ddd-spacing-2);
+          border-bottom: var(--ddd-border-xs);
+          border-color: var(
+            --hax-ui-border,
+            light-dark(
+              var(--ddd-theme-default-limestoneGray),
+              var(--ddd-theme-default-slateGray)
+            )
+          );
+        }
+        td.code {
+          font-family: var(--ddd-font-mono, monospace);
+          overflow-wrap: anywhere;
+        }
+        td.number,
+        th.number {
+          text-align: end;
+        }
+        .check-col {
+          width: 40px;
+        }
+        /* the checkbox's label names the row for assistive tech; the column
+           is the visible cue */
+        simple-fields-field.row-check::part(label) {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip: rect(0 0 0 0);
+          white-space: nowrap;
+        }
+        .paging {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: var(--ddd-spacing-2);
+          margin-top: var(--ddd-spacing-3);
+        }
+        .paging .where {
+          flex: 1 1 auto;
+        }
+        .paging simple-fields-field {
+          width: 180px;
+        }
+        .download {
+          display: inline-flex;
+          align-items: flex-end;
+          gap: var(--ddd-spacing-2);
+        }
+        .download simple-fields-field {
+          width: 180px;
+        }
+        dialog {
+          max-width: min(480px, 92vw);
+          padding: 0;
+          border: none;
+          border-radius: var(--ddd-radius-sm);
+          background: light-dark(
+            var(--ddd-theme-default-white),
+            var(--ddd-theme-default-coalyGray)
+          );
+          color: inherit;
+        }
+        .dlg-body {
+          padding: var(--ddd-spacing-4);
+        }
+        .dlg-acts {
+          display: flex;
+          justify-content: flex-end;
+          gap: var(--ddd-spacing-2);
+          padding: 0 var(--ddd-spacing-4) var(--ddd-spacing-4);
+        }
+        .sr-only {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip: rect(0 0 0 0);
+          white-space: nowrap;
+        }
+      `,
+    ];
+  }
+
+  /* ----------------------------------------------------------------
+   * Backend
+   * ---------------------------------------------------------------- */
+
+  _api() {
+    if (
+      globalThis.AppHaxAPI &&
+      typeof globalThis.AppHaxAPI.requestAvailability === "function"
+    ) {
+      return globalThis.AppHaxAPI.requestAvailability();
+    }
+    return globalThis.AppHaxAPI && globalThis.AppHaxAPI.instance
+      ? globalThis.AppHaxAPI.instance
+      : null;
+  }
+
+  /** a call's outcome: { ok, data } or { ok: false, status, message } */
+  _outcome(response) {
+    if (
+      !response ||
+      typeof response !== "object" ||
+      Object.keys(response).length === 0
+    ) {
+      return { ok: false, status: 0, message: "" };
+    }
+    const status = Number(response.status || 200);
+    if (status >= 400) {
+      const body = response.body || response.data || {};
+      return {
+        ok: false,
+        status,
+        message:
+          response.message ||
+          (body && (body.message || body.error)) ||
+          response.error ||
+          "",
+      };
+    }
+    return {
+      ok: true,
+      data:
+        "data" in response && response.data !== undefined
+          ? response.data
+          : response,
+    };
+  }
+
+  async _core(key, data) {
+    const api = this._api();
+    if (!api || typeof api.makeCall !== "function") {
+      return { ok: false, status: 0, message: "" };
+    }
+    try {
+      return this._outcome(await api.makeCall(key, data));
+    } catch (e) {
+      return { ok: false, status: 0, message: e && e.message ? e.message : "" };
+    }
+  }
+
+  async _pluginCall(operation, options) {
+    const api = this._api();
+    if (!api || typeof api.callPluginOperation !== "function") {
+      return { ok: false, status: 0, message: "" };
+    }
+    try {
+      const answer = await api.callPluginOperation(
+        this.plugin.id,
+        operation,
+        options,
+      );
+      return options && options.download
+        ? { ok: !!(answer && answer.ok), response: answer }
+        : this._outcome(answer);
+    } catch (e) {
+      return { ok: false, status: 0, message: e && e.message ? e.message : "" };
+    }
+  }
+
+  get _screenOperation() {
+    const admin = this.plugin && this.plugin.admin;
+    return admin && admin.screen && admin.screen.operation
+      ? admin.screen.operation
+      : "";
+  }
+
+  get _title() {
+    const admin = this.plugin && this.plugin.admin;
+    return (
+      (admin && admin.panel && admin.panel.title) ||
+      (this.plugin && (this.plugin.title || this.plugin.id)) ||
+      ""
+    );
+  }
+
+  willUpdate(changed) {
+    if (super.willUpdate) {
+      super.willUpdate(changed);
+    }
+    // the list reloads the registry after a save and hands over a new entry
+    // for the same plugin: only a different plugin loads the page again, so
+    // what the person was doing on the screen (selection, page) stays
+    if (
+      changed.has("plugin") &&
+      this.plugin &&
+      this.plugin.id &&
+      this.plugin.id !== this.__loadedId
+    ) {
+      this.__loadedId = this.plugin.id;
+      this._loadSettings();
+      if (this._screenOperation) {
+        this._loadScreen(this.query || {});
+      }
+    }
+  }
+
+  /* ----------------------------------------------------------------
+   * Settings
+   * ---------------------------------------------------------------- */
+
+  async _loadSettings() {
+    if (!this.plugin.settingsForm) {
+      this._form = null;
+      this._formState = "ready";
+      return;
+    }
+    this._formState = "loading";
+    const result = await this._core("getSystemPluginSettings", {
+      plugin: this.plugin.id,
+    });
+    if (!result.ok) {
+      this._formState = "failed";
+      return;
+    }
+    this._applySettings(result.data || {});
+    this._formState = "ready";
+  }
+
+  _applySettings(view) {
+    this._form = view;
+    const values = {};
+    const fields = Array.isArray(view.fields) ? view.fields : [];
+    fields.forEach((f) => {
+      const v = view.values ? view.values[f.property] : undefined;
+      if (!(v && typeof v === "object" && v.secret === true)) {
+        values[f.property] = v;
+      }
+    });
+    this._values = values;
+    this._secrets = {};
+  }
+
+  _isSecret(f) {
+    const v = this._form && this._form.values && this._form.values[f.property];
+    return f["x-secret"] === true || !!(v && typeof v === "object" && v.secret);
+  }
+
+  /** what changed since the form loaded: only those values are sent */
+  _changes() {
+    const out = {};
+    const saved = (this._form && this._form.values) || {};
+    Object.keys(this._values).forEach((k) => {
+      const before = saved[k];
+      if (JSON.stringify(before) !== JSON.stringify(this._values[k])) {
+        out[k] = this._values[k];
+      }
+    });
+    Object.keys(this._secrets).forEach((k) => {
+      if (this._secrets[k] !== "") {
+        out[k] = this._secrets[k];
+      }
+    });
+    return out;
+  }
+
+  async saveSettings() {
+    const values = this._changes();
+    if (!Object.keys(values).length) {
+      return;
+    }
+    this._formState = "saving";
+    this._formMessage = null;
+    const result = await this._core("saveSystemPluginSettings", {
+      plugin: this.plugin.id,
+      values,
+    });
+    if (!result.ok) {
+      this._formState = "ready";
+      this._formMessage = {
+        tone: "danger",
+        text: result.message
+          ? `${this.t.saveFailed} ${result.message}`
+          : this.t.saveFailed,
+      };
+      return;
+    }
+    this._applySettings(result.data || {});
+    this._formState = "ready";
+    this._formMessage = { tone: "on", text: this.t.saved };
+    this.dispatchEvent(
+      new CustomEvent("plugin-settings-saved", {
+        bubbles: true,
+        composed: true,
+        detail: { plugin: this.plugin.id, status: (result.data || {}).status },
+      }),
+    );
+  }
+
+  _renderField(f) {
+    const id = `setting-${f.property}`;
+    if (this._isSecret(f)) {
+      const v = this._form.values[f.property];
+      const set = !!(v && v.set);
+      return html`<simple-fields-field
+        class="hax-ui-simple-field"
+        id="${id}"
+        type="password"
+        autocomplete="new-password"
+        label="${f.title || f.property}"
+        description="${f.description ? `${f.description} ` : ""}${set ? this.t.secretSet : this.t.secretUnset}"
+        ?required="${f.required === true && !set}"
+        .value="${this._secrets[f.property] || ""}"
+        @value-changed="${(e) => {
+          this._secrets = {
+            ...this._secrets,
+            [f.property]: (e.detail && e.detail.value) || "",
+          };
+        }}"
+      ></simple-fields-field>`;
+    }
+    const type = FIELD_TYPES[f.inputMethod];
+    if (!type) {
+      return html`<dl class="fixed">
+        <dt>${f.title || f.property}</dt>
+        <dd>${shown(this._values[f.property])}</dd>
+        <p class="intro">${f.description || this.t.notEditable}</p>
+      </dl>`;
+    }
+    const value = this._values[f.property];
+    return html`<simple-fields-field
+      class="hax-ui-simple-field"
+      id="${id}"
+      type="${type}"
+      label="${f.title || f.property}"
+      description="${f.description || ""}"
+      ?required="${f.required === true}"
+      .options="${type === "select" ? f.options || {} : undefined}"
+      .value="${type === "checkbox" ? !!value : value === undefined || value === null ? "" : value}"
+      @value-changed="${(e) => {
+        let next = e.detail ? e.detail.value : undefined;
+        if (type === "number" && next !== "" && next !== null) {
+          next = Number(next);
+        }
+        if (type === "checkbox") {
+          next = !!next;
+        }
+        this._values = { ...this._values, [f.property]: next };
+      }}"
+    ></simple-fields-field>`;
+  }
+
+  _renderSettings() {
+    if (!this.plugin.settingsForm) {
+      return nothing;
+    }
+    let body = nothing;
+    if (this._formState === "loading") {
+      body = html`<p class="hax-ui-empty" role="status">
+        ${this.t.loadingSettings}
+      </p>`;
+    } else if (this._formState === "failed") {
+      body = html`<div class="hax-ui-callout" data-tone="warning">
+        <p>${this.t.settingsFailed}</p>
+        <button
+          type="button"
+          class="hax-ui-btn"
+          @click="${() => this._loadSettings()}"
+        >
+          <simple-icon-lite
+            icon="${HaxUiAdminIcons.refresh}"
+            aria-hidden="true"
+          ></simple-icon-lite>
+          ${this.t.tryAgain}
+        </button>
+      </div>`;
+    } else {
+      const fields =
+        this._form && Array.isArray(this._form.fields) ? this._form.fields : [];
+      const unmet =
+        this._form && Array.isArray(this._form.unmet) ? this._form.unmet : [];
+      const changes = Object.keys(this._changes()).length;
+      body = fields.length
+        ? html`
+            ${
+              unmet.length
+                ? html`<div class="hax-ui-callout" data-tone="warning">
+                    <p>${this.t.stillNeeds}</p>
+                    <ul class="unmet">
+                      ${unmet.map(
+                        (u) => html`<li>${u.message || u.key || ""}</li>`,
+                      )}
+                    </ul>
+                  </div>`
+                : nothing
+            }
+            <form
+              class="form"
+              @submit="${(e) => {
+                e.preventDefault();
+                this.saveSettings();
+              }}"
+            >
+              ${fields.map((f) => this._renderField(f))}
+              <div class="acts">
+                <button
+                  type="submit"
+                  class="hax-ui-btn primary"
+                  ?disabled="${!changes || this._formState === "saving"}"
+                >
+                  <simple-icon-lite
+                    icon="${HaxUiAdminIcons.check}"
+                    aria-hidden="true"
+                  ></simple-icon-lite>
+                  ${this._formState === "saving" ? this.t.saving : this.t.save}
+                </button>
+                ${
+                  this._formMessage
+                    ? html`<p
+                        class="hax-ui-message"
+                        role="status"
+                        data-tone="${this._formMessage.tone}"
+                      >
+                        ${this._formMessage.text}
+                      </p>`
+                    : !changes
+                      ? html`<span class="intro">${this.t.noChanges}</span>`
+                      : nothing
+                }
+              </div>
+            </form>
+          `
+        : html`<p class="hax-ui-empty">${this.t.noSettings}</p>`;
+    }
+    return html`<section aria-labelledby="settings-title">
+      <h4 id="settings-title">${this.t.settings}</h4>
+      ${body}
+    </section>`;
+  }
+
+  /* ----------------------------------------------------------------
+   * Screen
+   * ---------------------------------------------------------------- */
+
+  async _loadScreen(query = {}) {
+    this._screenState = this._screen ? "refreshing" : "loading";
+    const result = await this._pluginCall(this._screenOperation, { query });
+    if (!result.ok) {
+      this._screenState = "failed";
+      return;
+    }
+    const doc = result.data || {};
+    this._screen = doc && Array.isArray(doc.blocks) ? doc : null;
+    this._screenState = this._screen ? "ready" : "failed";
+    const filters = (this._screen ? this._screen.blocks : []).find(
+      (b) => b && b.type === "filters",
+    );
+    this._filters = { ...((filters && filters.values) || {}) };
+    this._selected = new Set();
+    this.dispatchEvent(
+      new CustomEvent("plugin-page-query", {
+        bubbles: true,
+        composed: true,
+        detail: { plugin: this.plugin.id, query: doc.query || query },
+      }),
+    );
+  }
+
+  /** the query the screen was last drawn for, as the plugin echoed it */
+  get _query() {
+    return (this._screen && this._screen.query) || this.query || {};
+  }
+
+  _requery(changes) {
+    this._loadScreen({ ...this._query, ...changes });
+  }
+
+  _tone(level) {
+    return TONES[level] || "muted";
+  }
+
+  _renderNotice(b) {
+    return html`<div
+      class="hax-ui-callout"
+      data-tone="${this._tone(b.level || "info")}"
+    >
+      <p>${b.text}</p>
+    </div>`;
+  }
+
+  _renderStats(b) {
+    return html`<ul class="stats">
+      ${(b.items || []).map(
+        (s) =>
+          html`<li>
+            <span class="value">${s.value}</span>
+            ${
+              s.level
+                ? html`<span
+                    class="hax-ui-pill"
+                    data-tone="${this._tone(s.level)}"
+                    >${s.label}</span
+                  >`
+                : html`<span>${s.label}</span>`
+            }
+          </li>`,
+      )}
+    </ul>`;
+  }
+
+  _renderFilters(b) {
+    const fields = Array.isArray(b.fields) ? b.fields : [];
+    return html`<form
+      class="filters"
+      @submit="${(e) => {
+        e.preventDefault();
+        this._requery({ ...this._filters, page: 1 });
+      }}"
+    >
+      ${fields.map((f) => {
+        const type = FIELD_TYPES[f.inputMethod] || "text";
+        const v = this._filters[f.property];
+        return html`<simple-fields-field
+          class="hax-ui-simple-field"
+          type="${type}"
+          label="${f.title || f.property}"
+          .options="${type === "select" ? f.options || {} : undefined}"
+          .value="${type === "checkbox" ? !!v : v === undefined || v === null ? "" : v}"
+          @value-changed="${(e) => {
+            this._filters = {
+              ...this._filters,
+              [f.property]: e.detail ? e.detail.value : "",
+            };
+          }}"
+        ></simple-fields-field>`;
+      })}
+      <button type="submit" class="hax-ui-btn">
+        <simple-icon-lite
+          icon="${HaxUiAdminIcons.search}"
+          aria-hidden="true"
+        ></simple-icon-lite>
+        ${this.t.applyFilters}
+      </button>
+      <button
+        type="button"
+        class="hax-ui-btn ghost"
+        @click="${() => {
+          const cleared = {};
+          fields.forEach((f) => {
+            cleared[f.property] = "";
+          });
+          this._filters = cleared;
+          this._requery({ ...cleared, page: 1 });
+        }}"
+      >
+        <simple-icon-lite
+          icon="${HaxUiAdminIcons.close}"
+          aria-hidden="true"
+        ></simple-icon-lite>
+        ${this.t.clearFilters}
+      </button>
+    </form>`;
+  }
+
+  _cell(col, value) {
+    if (value === null || value === undefined) {
+      return "";
+    }
+    if (col.kind === "time") {
+      const d = new Date(value);
+      return Number.isNaN(d.getTime()) ? String(value) : d.toLocaleString();
+    }
+    if (col.kind === "level") {
+      const label =
+        value === "error"
+          ? this.t.levelError
+          : value === "warn" || value === "warning"
+            ? this.t.levelWarn
+            : value === "info"
+              ? this.t.levelInfo
+              : String(value);
+      return html`<span class="hax-ui-pill" data-tone="${this._tone(value)}"
+        >${label}</span
+      >`;
+    }
+    return String(value);
+  }
+
+  _renderTable(b) {
+    const columns = Array.isArray(b.columns) ? b.columns : [];
+    const rows = Array.isArray(b.rows) ? b.rows : [];
+    const select = b.select === true && !!b.rowKey;
+    const keys = select ? rows.map((r) => r[b.rowKey]) : [];
+    const allOn =
+      select && keys.length && keys.every((k) => this._selected.has(k));
+    return html`
+      ${
+        rows.length
+          ? html`<div
+              class="table-wrap"
+              role="region"
+              tabindex="0"
+              aria-label="${b.caption}"
+            >
+              <table>
+                <caption>
+                  ${b.caption}
+                </caption>
+                <thead>
+                  <tr>
+                    ${
+                      select
+                        ? html`<th class="check-col" scope="col">
+                            <simple-fields-field
+                              type="checkbox"
+                              label="${this.t.selectAll}"
+                              class="hax-ui-simple-field row-check"
+                              .value="${!!allOn}"
+                              @value-changed="${(e) => {
+                                // the field also reports the value it was
+                                // drawn with: only a change of the whole
+                                // page's state selects or clears it
+                                const want = !!(e.detail && e.detail.value);
+                                const all = keys.every((k) =>
+                                  this._selected.has(k),
+                                );
+                                if (want === all) {
+                                  return;
+                                }
+                                const next = new Set(this._selected);
+                                keys.forEach((k) =>
+                                  want ? next.add(k) : next.delete(k),
+                                );
+                                this._selected = next;
+                              }}"
+                            ></simple-fields-field>
+                          </th>`
+                        : nothing
+                    }
+                    ${columns.map(
+                      (c) =>
+                        html`<th
+                          scope="col"
+                          class="${c.kind === "number" ? "number" : ""}"
+                        >
+                          ${c.label}
+                        </th>`,
+                    )}
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rows.map(
+                    (r, i) =>
+                      html`<tr>
+                        ${
+                          select
+                            ? html`<td class="check-col">
+                                <simple-fields-field
+                                  type="checkbox"
+                                  class="hax-ui-simple-field row-check"
+                                  label="${this.t.selectRow.replace(
+                                    "{n}",
+                                    () => i + 1,
+                                  )}"
+                                  .value="${this._selected.has(r[b.rowKey])}"
+                                  @value-changed="${(e) => {
+                                    const want = !!(e.detail && e.detail.value);
+                                    if (
+                                      want === this._selected.has(r[b.rowKey])
+                                    ) {
+                                      return;
+                                    }
+                                    const next = new Set(this._selected);
+                                    if (want) {
+                                      next.add(r[b.rowKey]);
+                                    } else {
+                                      next.delete(r[b.rowKey]);
+                                    }
+                                    this._selected = next;
+                                  }}"
+                                ></simple-fields-field>
+                              </td>`
+                            : nothing
+                        }
+                        ${columns.map(
+                          (c) =>
+                            html`<td class="${c.kind || "text"}">
+                              ${this._cell(c, r[c.key])}
+                            </td>`,
+                        )}
+                      </tr>`,
+                  )}
+                </tbody>
+              </table>
+            </div>`
+          : html`<p class="hax-ui-empty">${b.empty || ""}</p>`
+      }
+      ${b.paging ? this._renderPaging(b.paging) : nothing}
+    `;
+  }
+
+  _renderPaging(paging) {
+    const size = Math.max(1, Number(paging.pageSize) || 1);
+    const pages = Math.max(1, Math.ceil((Number(paging.total) || 0) / size));
+    const page = Math.min(Math.max(1, Number(paging.page) || 1), pages);
+    const from = paging.total ? (page - 1) * size + 1 : 0;
+    const to = Math.min(page * size, Number(paging.total) || 0);
+    const sizes = Array.isArray(paging.pageSizes) ? paging.pageSizes : [];
+    return html`<div class="paging">
+      <span class="where"
+        >${this.t.showing
+          .replace("{from}", () => from)
+          .replace("{to}", () => to)
+          .replace("{total}", () => paging.total || 0)}
+        ·
+        ${this.t.pageOf
+          .replace("{page}", () => page)
+          .replace("{pages}", () => pages)}</span
+      >
+      ${
+        sizes.length
+          ? html`<simple-fields-field
+              type="select"
+              class="hax-ui-simple-field"
+              label="${this.t.perPage}"
+              .options="${Object.fromEntries(sizes.map((s) => [String(s), String(s)]))}"
+              .value="${String(size)}"
+              @value-changed="${(e) => {
+                const next = Number(e.detail && e.detail.value);
+                if (next && next !== size) {
+                  this._requery({ pageSize: next, page: 1 });
+                }
+              }}"
+            ></simple-fields-field>`
+          : nothing
+      }
+      <button
+        type="button"
+        class="hax-ui-btn ghost"
+        ?disabled="${page <= 1 || this._screenState === "refreshing"}"
+        @click="${() => this._requery({ page: page - 1 })}"
+      >
+        <simple-icon-lite
+          icon="${HaxUiAdminIcons.chevronLeft}"
+          aria-hidden="true"
+        ></simple-icon-lite>
+        ${this.t.previous}
+      </button>
+      <button
+        type="button"
+        class="hax-ui-btn ghost"
+        ?disabled="${page >= pages || this._screenState === "refreshing"}"
+        @click="${() => this._requery({ page: page + 1 })}"
+      >
+        ${this.t.next}
+        <simple-icon-lite
+          icon="${HaxUiAdminIcons.chevron}"
+          aria-hidden="true"
+        ></simple-icon-lite>
+      </button>
+    </div>`;
+  }
+
+  /** the request an action sends (spec/07 7.1a, The screen) */
+  _actionRequest(a) {
+    const body = { ...(a.body || {}) };
+    const query = {};
+    if (a.filters) {
+      if (a.download) {
+        Object.assign(query, this._filters);
+      } else {
+        body.filters = { ...this._filters };
+      }
+    }
+    if (a.selection === "required") {
+      body.ids = [...this._selected];
+    }
+    if (a.download) {
+      const param = a.download.param || "format";
+      query[param] =
+        this._formats[a.id] ||
+        (a.download.formats && a.download.formats[0]
+          ? a.download.formats[0].value
+          : "");
+    }
+    return { body, query };
+  }
+
+  _runAction(a) {
+    if (a.confirm) {
+      this._confirming = a;
+      this.updateComplete.then(() => {
+        const dialog = this.shadowRoot.querySelector("#confirm");
+        if (dialog && typeof dialog.showModal === "function" && !dialog.open) {
+          dialog.showModal();
+        }
+      });
+      return;
+    }
+    this._doAction(a);
+  }
+
+  _closeConfirm() {
+    const dialog = this.shadowRoot && this.shadowRoot.querySelector("#confirm");
+    if (dialog && dialog.open) {
+      dialog.close();
+    }
+    this._confirming = null;
+  }
+
+  async _doAction(a) {
+    this._closeConfirm();
+    this._busy = true;
+    this._screenMessage = null;
+    const request = this._actionRequest(a);
+    if (a.download) {
+      const result = await this._pluginCall(a.operation, {
+        query: request.query,
+        download: true,
+      });
+      this._busy = false;
+      if (!result.ok) {
+        this._screenMessage = { tone: "danger", text: this.t.actionFailed };
+        return;
+      }
+      await this._save(result.response, `${this.plugin.id}-export`);
+      return;
+    }
+    const result = await this._pluginCall(a.operation, {
+      body: request.body,
+      query: request.query,
+    });
+    this._busy = false;
+    const data = result.data || {};
+    this._screenMessage = result.ok
+      ? { tone: "on", text: data.message || this.t.done }
+      : {
+          tone: "danger",
+          text: result.message || data.error || this.t.actionFailed,
+        };
+    this._requery({});
+  }
+
+  /** save a file answer under the name its Content-Disposition gives */
+  async _save(response, fallback) {
+    const blob = await response.blob();
+    const disposition = response.headers.get("Content-Disposition") || "";
+    const match = /filename\*?=(?:UTF-8'')?"?([^";]+)"?/i.exec(disposition);
+    // the name is only ever a file name: anything with a path in it is dropped
+    let name = match ? decodeURIComponent(match[1]).trim() : "";
+    if (!name || /[\\/]/.test(name)) {
+      name = fallback;
+    }
+    const url = URL.createObjectURL(blob);
+    const a = globalThis.document.createElement("a");
+    a.href = url;
+    a.download = name;
+    this.shadowRoot.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 0);
+  }
+
+  _renderActions(b) {
+    const items = Array.isArray(b.items) ? b.items : [];
+    return html`<div class="acts">
+      ${items.map((a) => {
+        const variant =
+          a.variant === "danger"
+            ? "danger"
+            : a.variant === "primary"
+              ? "primary"
+              : "";
+        const needsRows = a.selection === "required" && !this._selected.size;
+        const button = html`<button
+          type="button"
+          class="hax-ui-btn ${variant}"
+          ?disabled="${needsRows || this._busy}"
+          @click="${() => this._runAction(a)}"
+        >
+          <simple-icon-lite
+            icon="${a.icon || (a.download ? HaxUiAdminIcons.download : HaxUiAdminIcons.check)}"
+            aria-hidden="true"
+          ></simple-icon-lite>
+          ${a.label}${
+            a.selection === "required" && this._selected.size
+              ? html` (${this._selected.size})`
+              : nothing
+          }
+        </button>`;
+        if (!a.download || !Array.isArray(a.download.formats)) {
+          return button;
+        }
+        return html`<span class="download">
+          <simple-fields-field
+            type="select"
+            class="hax-ui-simple-field"
+            label="${this.t.format}"
+            .options="${Object.fromEntries(a.download.formats.map((f) => [f.value, f.label]))}"
+            .value="${this._formats[a.id] || (a.download.formats[0] || {}).value || ""}"
+            @value-changed="${(e) => {
+              this._formats = {
+                ...this._formats,
+                [a.id]: (e.detail && e.detail.value) || "",
+              };
+            }}"
+          ></simple-fields-field>
+          ${button}
+        </span>`;
+      })}
+    </div>`;
+  }
+
+  _renderBlock(b) {
+    if (!b || typeof b !== "object") {
+      return nothing;
+    }
+    switch (b.type) {
+      case "notice":
+        return this._renderNotice(b);
+      case "stats":
+        return this._renderStats(b);
+      case "filters":
+        return this._renderFilters(b);
+      case "table":
+        return this._renderTable(b);
+      case "actions":
+        return this._renderActions(b);
+      default:
+        return nothing;
+    }
+  }
+
+  _renderScreen() {
+    if (!this._screenOperation) {
+      return nothing;
+    }
+    let body = nothing;
+    if (this._screenState === "loading") {
+      body = html`<p class="hax-ui-empty" role="status">
+        ${this.t.loadingScreen}
+      </p>`;
+    } else if (this._screenState === "failed") {
+      body = html`<div class="hax-ui-callout" data-tone="warning">
+        <p>${this.t.screenFailed}</p>
+        <button
+          type="button"
+          class="hax-ui-btn"
+          @click="${() => this._loadScreen(this._query)}"
+        >
+          <simple-icon-lite
+            icon="${HaxUiAdminIcons.refresh}"
+            aria-hidden="true"
+          ></simple-icon-lite>
+          ${this.t.tryAgain}
+        </button>
+      </div>`;
+    } else {
+      body = html`
+        ${
+          this._screen.description
+            ? html`<p class="intro">${this._screen.description}</p>`
+            : nothing
+        }
+        ${
+          this._screenMessage
+            ? html`<p
+                class="hax-ui-message"
+                data-tone="${this._screenMessage.tone}"
+              >
+                ${this._screenMessage.text}
+              </p>`
+            : nothing
+        }
+        ${this._screen.blocks.map((b) => this._renderBlock(b))}
+        <p class="sr-only" role="status" aria-live="polite">
+          ${
+            this._selected.size
+              ? this.t.selectedCount.replace("{n}", () => this._selected.size)
+              : ""
+          }
+        </p>
+      `;
+    }
+    return html`<section aria-labelledby="screen-title">
+      <h4 id="screen-title">
+        ${(this._screen && this._screen.title) || this._title}
+      </h4>
+      ${body}
+    </section>`;
+  }
+
+  _renderConfirm() {
+    const a = this._confirming;
+    return html`<dialog
+      id="confirm"
+      role="alertdialog"
+      aria-labelledby="confirm-title"
+      aria-describedby="confirm-text"
+      @cancel="${(e) => {
+        e.preventDefault();
+        this._closeConfirm();
+      }}"
+    >
+      ${
+        a
+          ? html`<div class="hax-ui-dialog-titlebar">
+                <h3 class="hax-ui-dialog-title" id="confirm-title">
+                  ${a.label}
+                </h3>
+                <button
+                  type="button"
+                  class="hax-ui-dialog-close"
+                  aria-label="${this.t.close}"
+                  @click="${() => this._closeConfirm()}"
+                >
+                  <simple-icon-lite
+                    icon="${HaxUiAdminIcons.close}"
+                    aria-hidden="true"
+                  ></simple-icon-lite>
+                </button>
+              </div>
+              <div class="dlg-body"><p id="confirm-text">${a.confirm}</p></div>
+              <div class="dlg-acts">
+                <button
+                  type="button"
+                  class="hax-ui-btn ghost"
+                  autofocus
+                  @click="${() => this._closeConfirm()}"
+                >
+                  ${this.t.cancel}
+                </button>
+                <button
+                  type="button"
+                  class="hax-ui-btn ${a.variant === "danger" ? "danger" : "primary"}"
+                  @click="${() => this._doAction(a)}"
+                >
+                  <simple-icon-lite
+                    icon="${a.icon || HaxUiAdminIcons.check}"
+                    aria-hidden="true"
+                  ></simple-icon-lite>
+                  ${this.t.confirm}
+                </button>
+              </div>`
+          : nothing
+      }
+    </dialog>`;
+  }
+
+  render() {
+    if (!this.plugin) {
+      return nothing;
+    }
+    return html`
+      <div class="top">
+        <button
+          type="button"
+          class="hax-ui-btn ghost"
+          aria-label="${this.t.backLabel}"
+          @click="${() =>
+            this.dispatchEvent(
+              new CustomEvent("plugin-page-close", {
+                bubbles: true,
+                composed: true,
+              }),
+            )}"
+        >
+          <simple-icon-lite
+            icon="${HaxUiAdminIcons.back}"
+            aria-hidden="true"
+          ></simple-icon-lite>
+          ${this.t.back}
+        </button>
+        <h3>${this._title}</h3>
+        <code>${this.plugin.id}</code>
+      </div>
+      ${this._renderSettings()} ${this._renderScreen()} ${this._renderConfirm()}
+    `;
+  }
+}
+
+globalThis.customElements.define(
+  HAXCMSSystemPluginPage.tag,
+  HAXCMSSystemPluginPage,
+);

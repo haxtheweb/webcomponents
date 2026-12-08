@@ -13,6 +13,8 @@ import { isHardDenial } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSAp
 import {
   configureAppHAXSystemApiRegistry,
   waitForAppHAXSystemApiRegistryReady,
+  registerAppHAXPluginOperations,
+  fetchAppHAXSystemOperation,
 } from "./app-hax-system-api-registry.js";
 import {
   extractSessionRequestTokens,
@@ -190,6 +192,16 @@ const APP_HAX_SYSTEM_CALL_ALIASES = {
   },
   disableSystemPlugin: {
     operationId: "disableSystemPlugin",
+    method: "POST",
+    pathParams: ["plugin"],
+  },
+  getSystemPluginSettings: {
+    operationId: "getSystemPluginSettings",
+    method: "GET",
+    pathParams: ["plugin"],
+  },
+  saveSystemPluginSettings: {
+    operationId: "saveSystemPluginSettings",
     method: "POST",
     pathParams: ["plugin"],
   },
@@ -1044,6 +1056,66 @@ export class AppHaxBackendAPI extends LitElement {
     return this._finalizeCallResponse(call, systemResponse, save, callback);
   }
 
+  /**
+   * Call one of a plugin's own system-scope operations (its screen, or what a
+   * screen action names), found in the plugin's OpenAPI document. Resolves to
+   * the answer as makeCall does ({ status, data, message } on a refusal), or
+   * to the raw Response when `download` is set, so the caller can save the
+   * file under the name its Content-Disposition gives.
+   * @param {String} plugin the plugin's id
+   * @param {String} operationId the operation, from the plugin's contract
+   * @param {Object} options { query, body, download }
+   */
+  async callPluginOperation(plugin, operationId, options = {}) {
+    if (!this.__pluginOps) {
+      this.__pluginOps = {};
+    }
+    if (!this.__pluginOps[plugin]) {
+      this.__pluginOps[plugin] = await registerAppHAXPluginOperations(plugin);
+    }
+    const ops = this.__pluginOps[plugin];
+    if (!ops || !ops[operationId]) {
+      // forget a miss, so turning the plugin on and coming back works
+      delete this.__pluginOps[plugin];
+      return { status: 404, data: null, message: "" };
+    }
+    const query = (options && options.query) || {};
+    if (options && options.download) {
+      return fetchAppHAXSystemOperation(operationId, query);
+    }
+    const method = ops[operationId];
+    const payload =
+      method === "GET" || method === "HEAD"
+        ? Object.assign({}, query)
+        : Object.assign({}, (options && options.body) || {});
+    payload.__method = method;
+    let response = null;
+    try {
+      response = await MicroFrontendRegistry.call(
+        `@system/${operationId}`,
+        payload,
+      );
+    } catch {
+      response = null;
+    }
+    if (!response || typeof response !== "object") {
+      return { status: 500, data: null, message: "" };
+    }
+    const status = this._resolveResponseStatus(response);
+    if (status === 401 || status === 403) {
+      // a lapsed session: refresh it the usual way so the next try works
+      this._handleFailedRequestStatus(
+        response,
+        status,
+        "",
+        "",
+        {},
+        false,
+        false,
+      );
+    }
+    return response;
+  }
   /**
    * Attempt to salvage the request that was kicked off
    * when our JWT needed refreshed
