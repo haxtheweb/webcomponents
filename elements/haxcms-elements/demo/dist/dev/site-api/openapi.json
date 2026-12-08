@@ -306,9 +306,6 @@
             "$ref": "#/components/parameters/FilterPageType"
           },
           {
-            "$ref": "#/components/parameters/FilterRegion"
-          },
-          {
             "$ref": "#/components/parameters/PageLimit"
           },
           {
@@ -526,9 +523,6 @@
           },
           {
             "$ref": "#/components/parameters/FilterPageType"
-          },
-          {
-            "$ref": "#/components/parameters/FilterRegion"
           },
           {
             "$ref": "#/components/parameters/PageLimit"
@@ -790,9 +784,6 @@
           },
           {
             "$ref": "#/components/parameters/FilterPageType"
-          },
-          {
-            "$ref": "#/components/parameters/FilterRegion"
           },
           {
             "$ref": "#/components/parameters/PageLimit"
@@ -1071,9 +1062,6 @@
             "$ref": "#/components/parameters/FilterPageType"
           },
           {
-            "$ref": "#/components/parameters/FilterRegion"
-          },
-          {
             "$ref": "#/components/parameters/PageLimit"
           },
           {
@@ -1143,9 +1131,6 @@
             "$ref": "#/components/parameters/FilterPageType"
           },
           {
-            "$ref": "#/components/parameters/FilterRegion"
-          },
-          {
             "$ref": "#/components/parameters/PageLimit"
           },
           {
@@ -1189,9 +1174,6 @@
           },
           {
             "$ref": "#/components/parameters/FilterPageType"
-          },
-          {
-            "$ref": "#/components/parameters/FilterRegion"
           },
           {
             "$ref": "#/components/parameters/PageLimit"
@@ -1350,14 +1332,6 @@
       },
       "FilterPageType": {
         "name": "filter.pageType",
-        "in": "query",
-        "required": false,
-        "schema": {
-          "type": "string"
-        }
-      },
-      "FilterRegion": {
-        "name": "filter.region",
         "in": "query",
         "required": false,
         "schema": {

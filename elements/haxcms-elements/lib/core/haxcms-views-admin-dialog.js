@@ -1164,7 +1164,6 @@ class HAXCMSViewsAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
       sort: true,
       format: true,
       "filter.pageType": true,
-      "filter.region": true,
       "page.limit": true,
       "page.offset": true,
     };
@@ -1235,7 +1234,6 @@ class HAXCMSViewsAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
       sort: true,
       format: true,
       "filter.pageType": true,
-      "filter.region": true,
       "page.limit": true,
       "page.offset": true,
     };
