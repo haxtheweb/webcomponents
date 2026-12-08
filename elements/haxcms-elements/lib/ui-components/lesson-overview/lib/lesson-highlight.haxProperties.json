@@ -11,7 +11,6 @@
     "meta": {
       "author": "HAXTheWeb core team"
     },
-
     "requiresParent": "lesson-overview"
   },
   "settings": {
@@ -34,7 +33,6 @@
         "description": "Additional detail.",
         "inputMethod": "textfield"
       },
-
       {
         "property": "smart",
         "title": "Smart data",
@@ -46,9 +44,12 @@
           "images": "Images",
           "objectives": "Learning objectives",
           "pages": "Page count",
+          "playlists": "Playlist count",
           "readTime": "Read time estimate",
           "selfChecks": "Interactive activities",
-          "video": "Video (count + duration)"
+          "video": "Video count",
+          "videoLength": "Video length",
+          "dataTables": "Data tables"
         }
       }
     ],

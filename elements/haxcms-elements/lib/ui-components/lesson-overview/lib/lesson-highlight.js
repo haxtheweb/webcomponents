@@ -57,7 +57,15 @@ class LessonHighlight extends I18NMixin(SimpleColors) {
           display: block;
           --lesson-highlight-icon-width: 28px;
           --lesson-highlight-icon-height: var(--lesson-highlight-icon-width);
-          --lesson-highlight-grid-template-columns: 3.5em 0.5em 21em;
+          /* the text takes the room that's left and wraps, so a highlight
+             fits a narrow column */
+          --lesson-highlight-grid-template-columns: 3.5em 0.5em minmax(0, 1fr);
+          /* DDD light and dark pairs: the page's dark mode and every
+             design system's palette, not the simple-colors greys */
+          --lesson-highlight-ink: light-dark(
+            var(--ddd-theme-default-coalyGray),
+            var(--ddd-theme-default-white)
+          );
         }
         :host([smart]:not([loaded]):not([loading])) {
           display: none;
@@ -74,20 +82,20 @@ class LessonHighlight extends I18NMixin(SimpleColors) {
           cursor: wait;
         }
         :host .wrapper:hover {
-          --lesson-highlight-text-color: var(
-            --simple-colors-default-theme-grey-12,
-            #222222
-          );
-          --lesson-highlight-subtext-color: var(
-            --simple-colors-default-theme-grey-12,
-            #222222
-          );
+          --lesson-highlight-text-color: var(--lesson-highlight-ink);
+          --lesson-highlight-subtext-color: var(--lesson-highlight-ink);
         }
         .wrapper {
           display: grid;
           grid-template-columns: var(--lesson-highlight-grid-template-columns);
           margin: var(--lesson-highlight-internal-margin, 0.25em);
-          background-color: var(--simple-colors-default-theme-grey-1, #eeeeee);
+          background-color: var(
+            --lesson-highlight-background-color,
+            light-dark(
+              var(--ddd-theme-default-limestoneMaxLight),
+              var(--ddd-theme-default-coalyGray)
+            )
+          );
           padding: var(--lesson-highlight-internal-padding, 0.5em);
           max-width: 100%;
           width: 100%;
@@ -108,12 +116,18 @@ class LessonHighlight extends I18NMixin(SimpleColors) {
           --simple-icon-width: var(--lesson-highlight-icon-width);
           --simple-icon-color: var(
             --lesson-highlight-icon-color,
-            var(--simple-colors-default-theme-accent-10, #222222)
+            light-dark(
+              var(--ddd-theme-default-link),
+              var(--ddd-theme-default-linkLight)
+            )
           );
           border: 2px solid
             var(
               --lesson-highlight-icon-border-color,
-              var(--simple-colors-default-theme-grey-4, #eeeeee)
+              light-dark(
+                var(--ddd-theme-default-limestoneGray),
+                var(--ddd-theme-default-limestoneLight)
+              )
             );
           border-radius: 50%;
           padding: var(--lesson-highlight-internal-padding, 0.4em);
@@ -121,6 +135,13 @@ class LessonHighlight extends I18NMixin(SimpleColors) {
           background-color: var(
             --lesson-highlight-icon-background-color,
             transparent
+          );
+        }
+        /* an accent color the author picked still colors the icon */
+        :host([accent-color]:not([accent-color="grey"])) .icon {
+          --simple-icon-color: var(
+            --lesson-highlight-icon-color,
+            var(--simple-colors-default-theme-accent-10)
           );
         }
         .text-wrapper {
@@ -139,7 +160,7 @@ class LessonHighlight extends I18NMixin(SimpleColors) {
         .title-text ::slotted(*) {
           color: var(
             --lesson-highlight-text-color,
-            var(--simple-colors-default-theme-grey-10, #222222)
+            var(--lesson-highlight-ink)
           );
           font-family: "OpenSans-Bold", "OpenSans", "Arial", sans-serif;
           font-size: 1.25em;
@@ -155,7 +176,10 @@ class LessonHighlight extends I18NMixin(SimpleColors) {
         .subtitle-text ::slotted(*) {
           color: var(
             --lesson-highlight-subtext-color,
-            var(--simple-colors-default-theme-grey-8, #555555)
+            light-dark(
+              var(--ddd-theme-default-slateGray),
+              var(--ddd-theme-default-limestoneLight)
+            )
           );
           font-family: "OpenSans-Bold", "OpenSans", "Arial", sans-serif;
           font-size: 0.95em;

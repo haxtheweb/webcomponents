@@ -3,7 +3,15 @@
   "package": "@haxtheweb/haxcms-elements",
   "source": "elements/haxcms-elements/lib/ui-components/lesson-overview/lesson-overview.js",
   "attributes": {
+    "accent-color": "accentColor",
+    "ancestor": "ancestor",
+    "dark": "dark",
     "element-visible": "elementVisible",
+    "hide-estimate": "hideEstimate",
+    "is-safari": "isSafari",
+    "lesson": "lesson",
+    "needs": "needs",
+    "objectives": "objectives",
     "t": "t"
   },
   "slots": [
@@ -16,7 +24,14 @@
   "hax": {
     "schema": "elements/haxcms-elements/lib/ui-components/lesson-overview/lib/lesson-overview.haxProperties.json",
     "gizmo": true,
-    "properties": [],
+    "properties": [
+      "hideEstimate",
+      "lesson",
+      "needs",
+      "needs[].text",
+      "objectives",
+      "objectives[].text"
+    ],
     "attributes": [],
     "slots": [],
     "demoTags": [

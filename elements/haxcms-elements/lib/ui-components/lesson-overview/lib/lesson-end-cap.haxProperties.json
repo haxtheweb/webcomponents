@@ -1,0 +1,68 @@
+{
+  "canScale": false,
+  "canEditSource": true,
+  "gizmo": {
+    "title": "Lesson end cap",
+    "description": "Closes a lesson: what was covered, key points, a check-in and where to go next.",
+    "icon": "icons:flag",
+    "color": "blue",
+    "tags": ["Instructional", "lesson", "summary", "reflection", "wrap-up"],
+    "handles": [],
+    "meta": {
+      "author": "HAXTheWeb core team"
+    }
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Key points",
+        "description": "What to take away, one each.",
+        "inputMethod": "array",
+        "itemLabel": "text",
+        "properties": [
+          {
+            "property": "text",
+            "title": "Point",
+            "inputMethod": "textfield"
+          }
+        ]
+      },
+      {
+        "slot": "",
+        "title": "Check-in",
+        "description": "Something to reflect on, usually a Self reflective nudge.",
+        "inputMethod": "code-editor"
+      },
+      {
+        "property": "nextLabel",
+        "title": "Next step text",
+        "description": "Empty uses the next lesson's title.",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "nextLink",
+        "title": "Next step link",
+        "description": "Empty goes to the next lesson.",
+        "inputMethod": "haxupload"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Lesson",
+        "description": "The page of another lesson to wrap up; empty is this page's lesson.",
+        "inputMethod": "textfield"
+      }
+    ]
+  },
+  "demoSchema": [
+    {
+      "tag": "lesson-end-cap",
+      "content": "",
+      "properties": {
+        "points": [{ "text": "The lesson's main idea" }]
+      }
+    }
+  ]
+}
