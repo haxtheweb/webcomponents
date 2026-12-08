@@ -13,6 +13,7 @@ import { HaxUiAdminTokens } from "@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js";
 import { HaxUiAdminControls } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
 import { adminPrompt } from "@haxtheweb/haxcms-elements/lib/core/admin/haxcms-admin-confirm.js";
 import { askImportUrl, isImportUrl } from "./app-hax-import-url-dialog.js";
+import { showImportSummary } from "./app-hax-import-summary-dialog.js";
 import "./app-hax-use-case.js";
 import "./app-hax-search-results.js";
 import "./app-hax-site-creation-modal.js";
@@ -80,6 +81,21 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
       whatKindOfSite: "What kind of site is it?",
       importAFile: "Import a file",
       pluginImporterTooltip: "Importer plugin",
+      beforeYouImport: "Before you import",
+      importSummaryIntro:
+        "Here is what this import will bring over. Nothing has been imported yet.",
+      whatComesOver: "What comes over",
+      pagesItWillMake: "Pages it will make ({count})",
+      leftOutOrNotConverted: "Left out or not converted ({count})",
+      importKindPages: "Pages",
+      importKindPosts: "Posts",
+      importKindSyllabus: "Syllabus",
+      importKindPage: "Content pages",
+      importKindAssignment: "Assignments",
+      importKindDiscussion: "Discussions",
+      importKindQuiz: "Quizzes",
+      importKindLink: "Links",
+      importKindFiles: "Files",
       continue: "Continue",
       noImporterForType: "HAX can't make a site from a {type} file.",
       noImporterForFile: "HAX can't make a site from this file.",
@@ -3832,6 +3848,17 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
         formData.append("type", "import");
         formData.append("upload", file);
 
+        // an importer plugin that counts ahead shows what comes over first
+        if (
+          !(await this._confirmImportSummary(
+            MicroFrontendRegistry,
+            selectedTemplate,
+            formData,
+            file.name,
+          ))
+        ) {
+          return;
+        }
         store.setProcessingVisual();
         response = await MicroFrontendRegistry.call(
           selectedTemplate.callback,
@@ -3858,6 +3885,17 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
         // an importer plugin runs through site/import/{platform}
         if (selectedTemplate.platform) {
           params.platform = selectedTemplate.platform;
+        }
+        // an importer plugin that counts ahead shows what comes over first
+        if (
+          !(await this._confirmImportSummary(
+            MicroFrontendRegistry,
+            selectedTemplate,
+            params,
+            "",
+          ))
+        ) {
+          return;
         }
         store.setProcessingVisual();
         response = await MicroFrontendRegistry.call(
@@ -3936,6 +3974,74 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
       // return or unhandled path left it showing.
       store.clearProcessingVisual();
     }
+  }
+
+  /**
+   * For an importer plugin: ask the backend what the import would bring over
+   * (site/import/{platform}/inspect) and show it, with Import and Cancel.
+   * Core importers, importers that do not count ahead and backends without
+   * the inspect route go straight on to the import.
+   * @param {Object} registry MicroFrontendRegistry
+   * @param {Object} template the import entry (plugin, platform)
+   * @param {FormData|Object} payload what the import itself is sent
+   * @param {string} fileName the uploaded file's name, if any
+   * @returns {Promise<boolean>} false when the person cancelled or the source can't be read
+   */
+  async _confirmImportSummary(registry, template, payload, fileName) {
+    if (!template || !template.plugin || !template.platform) {
+      return true;
+    }
+    store.setProcessingVisual();
+    let response = null;
+    try {
+      response = await registry.call("@system/siteImportInspect", payload);
+    } catch {
+      response = null;
+    }
+    store.clearProcessingVisual();
+    const data = response && response.data ? response.data : null;
+    if (response && response.status === 422 && data && data.error) {
+      // the importer can't read this source: say why now, not after a second wait
+      if (store && store.appEl && store.appEl.playSound) {
+        store.appEl.playSound("error");
+      }
+      if (store && store.toast) {
+        store.toast(String(data.error), 5000);
+      }
+      return false;
+    }
+    if (
+      !response ||
+      response.status !== 200 ||
+      !data ||
+      data.counted !== true
+    ) {
+      return true;
+    }
+    return showImportSummary({
+      summary: data,
+      fileName: fileName,
+      labels: {
+        title: this.t.beforeYouImport,
+        intro: this.t.importSummaryIntro,
+        counts: this.t.whatComesOver,
+        pages: this.t.pagesItWillMake,
+        leftOut: this.t.leftOutOrNotConverted,
+        cancel: this.t.cancel,
+        import: this.t.import,
+      },
+      kindNames: {
+        pages: this.t.importKindPages,
+        posts: this.t.importKindPosts,
+        syllabus: this.t.importKindSyllabus,
+        page: this.t.importKindPage,
+        assignment: this.t.importKindAssignment,
+        discussion: this.t.importKindDiscussion,
+        quiz: this.t.importKindQuiz,
+        link: this.t.importKindLink,
+        files: this.t.importKindFiles,
+      },
+    });
   }
 
   handleModalClosed(event) {

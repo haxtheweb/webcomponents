@@ -135,5 +135,19 @@
   "browseAllHelp": "Search and filter by use case, layout and design system",
   "browseAllTemplates": "Browse all {count} Kits",
   "browseAllThemes": "Browse all {count} themes",
-  "usedOnYourSites": "Used on your sites"
+  "usedOnYourSites": "Used on your sites",
+  "beforeYouImport": "Before you import",
+  "importSummaryIntro": "Here is what this import will bring over. Nothing has been imported yet.",
+  "whatComesOver": "What comes over",
+  "pagesItWillMake": "Pages it will make ({count})",
+  "leftOutOrNotConverted": "Left out or not converted ({count})",
+  "importKindPages": "Pages",
+  "importKindPosts": "Posts",
+  "importKindSyllabus": "Syllabus",
+  "importKindPage": "Content pages",
+  "importKindAssignment": "Assignments",
+  "importKindDiscussion": "Discussions",
+  "importKindQuiz": "Quizzes",
+  "importKindLink": "Links",
+  "importKindFiles": "Files"
 }

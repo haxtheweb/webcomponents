@@ -9,6 +9,8 @@ const { MicroFrontendRegistry } =
   await import("@haxtheweb/micro-frontend-registry/micro-frontend-registry.js");
 const { enableServices } =
   await import("@haxtheweb/micro-frontend-registry/lib/microServices.js");
+const { importSummaryCounts, importOutlineSize } =
+  await import("../lib/v2/app-hax-import-summary-dialog.js");
 
 function createFilter() {
   const el = new AppHaxUseCaseFilter();
@@ -1751,5 +1753,212 @@ describe("AppHaxUseCaseFilter importer plugins", () => {
   it("with no importer plugins the list is core's alone", () => {
     const el = createFilter();
     expect(el.getImportItems().some((item) => item.plugin)).to.equal(false);
+  });
+});
+
+describe("counts before an importer plugin imports (site/import/{platform}/inspect)", () => {
+  const SUMMARY = {
+    counted: true,
+    importer: "importer-hugo",
+    filename: "field-notes",
+    title: "Field Notes",
+    kinds: { pages: 9, files: 3, quiz: 0, widgets: 2 },
+    outline: [
+      { title: "Welcome" },
+      {
+        title: "Posts",
+        children: [{ title: "Second Walk" }, { title: "<b>First</b> Walk" }],
+      },
+    ],
+    warnings: ["not converted: shortcode:notice (1)"],
+  };
+  const hugo = { plugin: true, platform: "importer-hugo" };
+  let realCall;
+  beforeEach(() => {
+    enableServices(["haxcms"]);
+    realCall = MicroFrontendRegistry.call;
+  });
+  afterEach(() => {
+    MicroFrontendRegistry.call = realCall;
+    document
+      .querySelectorAll("app-hax-import-summary-dialog")
+      .forEach((d) => d.remove());
+  });
+
+  it("lists the named kinds in order, other kinds after them, files last, and drops empty ones", () => {
+    expect(
+      importSummaryCounts(SUMMARY.kinds, {
+        pages: "Pages",
+        quiz: "Quizzes",
+        files: "Files",
+      }),
+    ).to.deep.equal([
+      { kind: "pages", count: 9, label: "Pages" },
+      { kind: "widgets", count: 2, label: "widgets" },
+      { kind: "files", count: 3, label: "Files" },
+    ]);
+    expect(importSummaryCounts(null)).to.deep.equal([]);
+    expect(importOutlineSize(SUMMARY.outline)).to.equal(4);
+  });
+
+  it("asks the inspect route with the import's own payload and shows the counts as text", async () => {
+    const el = createFilter();
+    const calls = [];
+    MicroFrontendRegistry.call = async (name, params) => {
+      calls.push({ name, params });
+      return { status: 200, data: SUMMARY };
+    };
+    const answer = el._confirmImportSummary(
+      MicroFrontendRegistry,
+      hugo,
+      { url: "https://example.org/site.zip", platform: "importer-hugo" },
+      "",
+    );
+    await waitUntil(() => {
+      const d = document.querySelector("app-hax-import-summary-dialog");
+      return d && d.shadowRoot && d.shadowRoot.querySelector("dialog[open]");
+    });
+    expect(calls[0].name).to.equal("@system/siteImportInspect");
+    expect(calls[0].params.platform).to.equal("importer-hugo");
+    const root = document.querySelector(
+      "app-hax-import-summary-dialog",
+    ).shadowRoot;
+    const counts = [...root.querySelectorAll(".counts li")].map((li) =>
+      li.textContent.replace(/\s+/g, " ").trim(),
+    );
+    expect(counts).to.deep.equal(["9 Pages", "2 widgets", "3 Files"]);
+    expect(root.querySelector(".source").textContent).to.equal("Field Notes");
+    // a plugin's titles are text, never markup
+    expect(root.querySelector(".outline b")).to.equal(null);
+    expect(root.querySelector(".outline").textContent).to.contain(
+      "<b>First</b> Walk",
+    );
+    expect(root.querySelector(".left-out li").textContent).to.equal(
+      "not converted: shortcode:notice (1)",
+    );
+    expect(root.activeElement).to.equal(root.querySelector(".ok"));
+    root.querySelector(".ok").click();
+    expect(await answer).to.equal(true);
+  });
+
+  it("passes axe, light and dark, and fits a phone-width screen", async () => {
+    const { setViewport } = await import("@web/test-runner-commands");
+    const el = createFilter();
+    MicroFrontendRegistry.call = async () => ({ status: 200, data: SUMMARY });
+    for (const scheme of ["light", "dark"]) {
+      document.documentElement.style.colorScheme = scheme;
+      const answer = el._confirmImportSummary(
+        MicroFrontendRegistry,
+        hugo,
+        {},
+        "a.zip",
+      );
+      await waitUntil(() => {
+        const d = document.querySelector("app-hax-import-summary-dialog");
+        return d && d.shadowRoot && d.shadowRoot.querySelector("dialog[open]");
+      });
+      const d = document.querySelector("app-hax-import-summary-dialog");
+      await expect(d).shadowDom.to.be.accessible();
+      d.shadowRoot.querySelector(".cancel").click();
+      await answer;
+    }
+    document.documentElement.style.colorScheme = "";
+    await setViewport({ width: 360, height: 640 });
+    const answer = el._confirmImportSummary(
+      MicroFrontendRegistry,
+      hugo,
+      {},
+      "a.zip",
+    );
+    await waitUntil(() => {
+      const d = document.querySelector("app-hax-import-summary-dialog");
+      return d && d.shadowRoot && d.shadowRoot.querySelector("dialog[open]");
+    });
+    const root = document.querySelector(
+      "app-hax-import-summary-dialog",
+    ).shadowRoot;
+    const box = root.querySelector("dialog").getBoundingClientRect();
+    expect(box.width).to.be.at.most(360);
+    expect(box.left).to.be.at.least(0);
+    // both buttons can be reached on a phone without scrolling the page
+    for (const btn of root.querySelectorAll(".acts button")) {
+      const r = btn.getBoundingClientRect();
+      expect(r.bottom).to.be.at.most(640);
+      expect(r.height).to.be.at.least(24);
+    }
+    root.querySelector(".cancel").click();
+    await answer;
+    await setViewport({ width: 1280, height: 800 });
+  });
+
+  it("Cancel stops the import", async () => {
+    const el = createFilter();
+    MicroFrontendRegistry.call = async () => ({ status: 200, data: SUMMARY });
+    const answer = el._confirmImportSummary(
+      MicroFrontendRegistry,
+      hugo,
+      {},
+      "a.zip",
+    );
+    await waitUntil(() => {
+      const d = document.querySelector("app-hax-import-summary-dialog");
+      return d && d.shadowRoot && d.shadowRoot.querySelector("dialog[open]");
+    });
+    document
+      .querySelector("app-hax-import-summary-dialog")
+      .shadowRoot.querySelector(".cancel")
+      .click();
+    expect(await answer).to.equal(false);
+    expect(document.querySelector("app-hax-import-summary-dialog")).to.equal(
+      null,
+    );
+  });
+
+  it("goes straight on when nothing is counted: core importers, counted false, no route", async () => {
+    const el = createFilter();
+    let asked = 0;
+    MicroFrontendRegistry.call = async () => {
+      asked++;
+      return asked === 1
+        ? { status: 200, data: { counted: false, importer: "importer-hugo" } }
+        : { status: 404, data: null };
+    };
+    expect(
+      await el._confirmImportSummary(
+        MicroFrontendRegistry,
+        { importType: "docx" },
+        {},
+        "",
+      ),
+    ).to.equal(true);
+    expect(asked).to.equal(0);
+    expect(
+      await el._confirmImportSummary(MicroFrontendRegistry, hugo, {}, ""),
+    ).to.equal(true);
+    expect(
+      await el._confirmImportSummary(MicroFrontendRegistry, hugo, {}, ""),
+    ).to.equal(true);
+    expect(document.querySelector("app-hax-import-summary-dialog")).to.equal(
+      null,
+    );
+  });
+
+  it("an importer that can't read the source says why and stops", async () => {
+    const el = createFilter();
+    const toasts = [];
+    const realToast = store.toast;
+    store.toast = (msg) => toasts.push(msg);
+    MicroFrontendRegistry.call = async () => ({
+      status: 422,
+      data: { error: "no Hugo site found in notes" },
+    });
+    try {
+      expect(
+        await el._confirmImportSummary(MicroFrontendRegistry, hugo, {}, ""),
+      ).to.equal(false);
+    } finally {
+      store.toast = realToast;
+    }
+    expect(toasts[toasts.length - 1]).to.equal("no Hugo site found in notes");
   });
 });

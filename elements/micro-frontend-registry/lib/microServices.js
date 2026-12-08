@@ -345,6 +345,19 @@ export function enableHAXcmsServices() {
       url: "Location of the site to import (importers that take a URL)",
     },
   });
+  // siteImportInspect: what an importer plugin would bring over, counted,
+  // before importing (haxtheweb/issues#3364)
+  MicroFrontendRegistry.add({
+    endpoint: "/system/api/v1/site/import/{platform}/inspect",
+    name: "@system/siteImportInspect",
+    title: "Count an import",
+    description:
+      "What an import would bring over, counted, before importing; counted false when the importer does not count ahead",
+    params: {
+      platform: "Importer plugin id",
+      url: "Location of the site (importers that take a URL)",
+    },
+  });
   // siteToHtml
   MicroFrontendRegistry.add({
     endpoint: "/x/api/v1/site/export/html",
