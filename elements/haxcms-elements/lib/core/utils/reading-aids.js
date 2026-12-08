@@ -32,7 +32,7 @@ export const canSpeak = () =>
 
 // text that isn't prose to read: code, controls, media, hidden things
 const SKIP =
-  "script, style, template, noscript, pre, code, kbd, samp, textarea, input, select, button, math, svg, video, audio, iframe, [contenteditable], [aria-hidden='true'], [hidden]";
+  "script, style, template, noscript, pre, code, kbd, samp, textarea, input, select, button, math, svg, video, audio, iframe, video-player, audio-player, a11y-media-player, media-playlist, [contenteditable], [aria-hidden='true'], [hidden]";
 
 // a bounded page: past this many words, bold word starts stops marking
 const MAX_WORDS = 20000;
@@ -138,15 +138,27 @@ const BLOCKS =
 const MEDIA =
   "video-player, audio-player, a11y-media-player, media-playlist, video, audio";
 
-// what a video or audio is called: its title, or a caption or label on it
-const mediaName = (el) =>
-  (
-    el.getAttribute("title") ||
-    el.getAttribute("aria-label") ||
-    el.getAttribute("label") ||
-    el.getAttribute("caption") ||
-    ""
-  ).trim();
+/**
+ * What a video or audio is called: its title (video-player and its kin keep
+ * it as media-title), else a label or caption on it, else the caption of the
+ * figure around it. Never its source: a link read aloud is noise.
+ * @param {Element} el
+ * @returns {string} "" when it has no name
+ */
+export function mediaName(el) {
+  const fig = el.closest("figure");
+  const caption = fig ? fig.querySelector("figcaption") : null;
+  const name = [
+    typeof el.mediaTitle === "string" ? el.mediaTitle : "",
+    el.getAttribute("media-title"),
+    el.getAttribute("title"),
+    el.getAttribute("aria-label"),
+    el.getAttribute("label"),
+    el.getAttribute("caption"),
+    caption ? caption.textContent : "",
+  ].find((n) => n && n.trim() && !/^(https?:|\/\/|data:)/i.test(n.trim()));
+  return name ? name.trim().replace(/\s+/g, " ") : "";
+}
 
 /**
  * The pieces of some elements to read aloud, in order, each with its text and
@@ -326,30 +338,49 @@ function ensureHighlightStyles() {
   styled = true;
 }
 
-// the native video or audio a player plays through, if it has one
-function nativeMedia(el) {
-  const native = (n) => !!n && (n.tagName === "VIDEO" || n.tagName === "AUDIO");
-  if (native(el)) {
-    return el;
-  }
-  const a11y =
-    el.tagName === "A11Y-MEDIA-PLAYER"
-      ? el
-      : el.shadowRoot && el.shadowRoot.querySelector("a11y-media-player");
-  return a11y && native(a11y.media) ? a11y.media : null;
-}
-
 /**
- * Call `then` once when a video or audio ends, if the player says so.
+ * Call `then` once when a video or audio ends, if the player says so: a
+ * native video or audio fires `ended`; a11y-media-player (inside
+ * video-player and audio-player, YouTube included) fires
+ * `a11y-player-ended`, which crosses shadow roots up to the player.
  * @returns {Function} stop listening
  */
 export function whenMediaEnds(el, then) {
-  const media = nativeMedia(el);
-  if (!media) {
+  // a playlist's players each end; the reader carries on by choice there
+  if (el.tagName === "MEDIA-PLAYLIST") {
     return () => {};
   }
-  media.addEventListener("ended", then, { once: true });
-  return () => media.removeEventListener("ended", then);
+  const native = el.tagName === "VIDEO" || el.tagName === "AUDIO";
+  const type = native ? "ended" : "a11y-player-ended";
+  let done = false;
+  const once = () => {
+    if (!done) {
+      done = true;
+      el.removeEventListener(type, once);
+      then();
+    }
+  };
+  el.addEventListener(type, once);
+  return () => {
+    done = true;
+    el.removeEventListener(type, once);
+  };
+}
+
+/**
+ * Pause a video or audio element, where it can be paused from here.
+ * @returns {boolean} whether pause was asked for
+ */
+export function pauseMedia(el) {
+  if (typeof el.pause === "function") {
+    try {
+      el.pause();
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  return false;
 }
 
 /**
@@ -383,12 +414,14 @@ export function startMedia(el) {
  * where the voice reports it, the word being read, and keeping the piece in
  * view. state is "idle", "playing", "paused", "media" (stopped at a video or
  * audio, waiting to play it or skip it) or "watching" (it's playing);
- * onChange hears every change.
+ * onChange hears every change, and onPiece hears the index of each piece
+ * as it starts (-1 once reading stops).
  */
 export class ReadAloud {
-  constructor(onChange = () => {}) {
+  constructor(onChange = () => {}, onPiece = () => {}) {
     this.state = "idle";
     this.onChange = onChange;
+    this.onPiece = onPiece;
     this._blocks = [];
     this._index = 0;
     this._run = 0;
@@ -438,6 +471,7 @@ export class ReadAloud {
   }
 
   stop() {
+    const was = this.state;
     this._forgetMedia();
     // a new run: callbacks from the old one find themselves stale
     this._run++;
@@ -447,6 +481,29 @@ export class ReadAloud {
     this._blocks = [];
     this._mark(null, null);
     this._set("idle");
+    if (was !== "idle") {
+      this.onPiece(-1);
+    }
+  }
+
+  /** go on to the next piece (past a video or audio, too) */
+  next() {
+    if (this.state === "idle") {
+      return;
+    }
+    if (this._index + 1 >= this._blocks.length) {
+      this.stop();
+      return;
+    }
+    this.jumpTo(this._index + 1);
+  }
+
+  /** go back a piece; at the first one, start it again */
+  previous() {
+    if (this.state === "idle") {
+      return;
+    }
+    this.jumpTo(Math.max(this._index - 1, 0));
   }
 
   /** the index of the piece being read, or -1 */
@@ -463,6 +520,9 @@ export class ReadAloud {
   jumpTo(index) {
     if (this.state === "idle" || !this._blocks[index]) {
       return;
+    }
+    if (this.state === "watching") {
+      pauseMedia(this._blocks[this._index].el);
     }
     this._forgetMedia();
     this._run++;
@@ -525,10 +585,29 @@ export class ReadAloud {
     return startMedia(el);
   }
 
-  /** go past the video or audio and keep reading */
+  /**
+   * Pause the video or audio being watched and wait at it again, so the
+   * reader can play it on or skip it
+   */
+  holdMedia() {
+    if (this.state !== "watching") {
+      return;
+    }
+    pauseMedia(this._blocks[this._index].el);
+    this._forgetMedia();
+    this._set("media");
+  }
+
+  /**
+   * go past the video or audio and keep reading (one still playing is
+   * paused, so it doesn't talk over the voice)
+   */
   carryOn() {
     if (this.state !== "media" && this.state !== "watching") {
       return;
+    }
+    if (this.state === "watching") {
+      pauseMedia(this._blocks[this._index].el);
     }
     this._forgetMedia();
     this._run++;
@@ -557,6 +636,7 @@ export class ReadAloud {
       this.stop();
       return;
     }
+    this.onPiece(this._index);
     const u = new globalThis.SpeechSynthesisUtterance(block.text);
     u.rate = this._rate;
     const lang = block.el.closest("[lang]");

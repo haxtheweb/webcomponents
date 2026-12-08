@@ -48,10 +48,12 @@ import {
   canHighlight,
   canSpeak,
   markWordStarts,
+  mediaName,
   readAloudBlocks,
   voicesFor,
 } from "./reading-aids.js";
 import "@haxtheweb/simple-fields/lib/simple-fields-field.js";
+import "../ui/haxcms-read-aloud-bar.js";
 
 // space kept between the panel, its button and the window edge
 const GAP = 8;
@@ -386,12 +388,17 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
       this.__readingVoicesChanged = this.__readingVoicesChanged.bind(this);
       this._readingVoices = [];
       this._readAloudState = "idle";
-      this.__readAloud = new ReadAloud((state) => {
-        this._readAloudState = state;
-        if (state === "media") {
-          this.__readAloudAtMedia();
-        }
-      });
+      this.__readAloudBar = null;
+      this.__readAloud = new ReadAloud(
+        (state) => {
+          this._readAloudState = state;
+          this.__readAloudBarSync();
+          if (state === "media") {
+            this.__readAloudAtMedia();
+          }
+        },
+        () => this.__readAloudBarSync(),
+      );
       this.__readingChanged = (e) => {
         const key = e && e.detail && e.detail.key;
         if (key && (key.indexOf("reading.") === 0 || key === "hax.darkMode")) {
@@ -437,7 +444,7 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
         readingSpeed: "Speed",
         readingSpeedStep: "{rate} times speed",
         readingAloudHint:
-          "Uses your device's own voices. Select some text first to start there; while it reads, click a paragraph to jump to it. At a video or audio clip it stops so you can play it or skip it.",
+          "Uses your device's own voices. Select some text first to start there; while it reads, click a paragraph to jump to it, or use the bar along the bottom to go back, pause, go on or stop. At a video or audio clip it stops so you can play it or skip it.",
         readingVoice: "Voice",
         readingVoiceDevice: "Device default",
         readingAloudVideo: "Video: {name}",
@@ -448,6 +455,10 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
         readingPlayVideo: "Play it",
         readingSkipMedia: "Skip it",
         readingCarryOn: "Carry on reading",
+        readingPauseMedia: "Pause it",
+        readingBack: "Back",
+        readingNext: "Next",
+        readingBarCount: "{index} of {count}",
         readingHint:
           "Turn pages with ← and →. Settings are remembered on this device.",
       });
@@ -658,25 +669,24 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
         this._readingVoice(),
       );
     }
-    // reading stopped at a video or audio: the choice must be in view, so a
-    // closed panel opens on it with Play focused
+    // reading stopped at a video or audio: focus goes to Play it, in the Aa
+    // panel when it's open, else in the bar along the bottom
     async __readAloudAtMedia() {
-      const open = this.__readingPanel();
-      if (!open || !open.hasAttribute("data-open")) {
-        await this.ReadingSettingsOpen(this.__readingVisiblePlace());
-      }
-      await this.updateComplete;
       const panel = this.__readingPanel();
-      const play = panel
-        ? panel.querySelector(
-            '[data-testid="reading-settings-aloud-media-play"]',
-          )
-        : null;
+      const play =
+        panel && panel.hasAttribute("data-open")
+          ? panel.querySelector(
+              '[data-testid="reading-settings-aloud-media-play"]',
+            )
+          : null;
       if (!play) {
+        if (this.__readAloudBar) {
+          this.__readAloudBar.focusMain();
+        }
         return;
       }
-      // the panel can take a frame or two to show after it opens, and a
-      // hidden button can't take focus
+      // the panel can take a frame or two to show the button, and a hidden
+      // button can't take focus
       for (
         let frame = 0;
         frame < 30 && getComputedStyle(play).visibility !== "visible";
@@ -686,23 +696,33 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
       }
       play.focus();
     }
-    // the place whose Aa button the reader can see: a theme can show it in
-    // the top bar on wide screens and a bottom tray on phones
-    __readingVisiblePlace() {
-      const places = Object.keys(this.__readingPlaces || {});
-      const seen = places.find((where) => {
-        const btn = this.shadowRoot
-          ? this.shadowRoot.querySelector(
-              `#readingsettingsbtn${where ? `-${where}` : ""}`,
-            )
-          : null;
-        return (
-          btn &&
-          btn.getClientRects().length > 0 &&
-          getComputedStyle(btn).visibility === "visible"
-        );
-      });
-      return seen !== undefined ? seen : this.__readingAt || "";
+
+    // the slim player along the bottom while reading aloud: put on the page
+    // when reading starts, kept in step, taken away when it stops
+    __readAloudBarSync() {
+      const state = this.__readAloud.state;
+      const doc = globalThis.document;
+      if (state === "idle") {
+        if (this.__readAloudBar) {
+          this.__readAloudBar.remove();
+          this.__readAloudBar = null;
+        }
+        return;
+      }
+      if (!this.__readAloudBar) {
+        this.__readAloudBar = doc.createElement("haxcms-read-aloud-bar");
+        this.__readAloudBar.reader = this;
+        doc.body.appendChild(this.__readAloudBar);
+      }
+      const bar = this.__readAloudBar;
+      const blocks = this.__readAloud.blocks;
+      const block = blocks[this.__readAloud.index];
+      bar.t = this.t;
+      bar.state = state;
+      bar.index = this.__readAloud.index;
+      bar.count = blocks.length;
+      bar.text = block ? block.text.slice(0, 200) : "";
+      bar.status = this._readAloudMediaText();
     }
     readAloudPlayMedia() {
       this.__readAloud.playMedia();
@@ -716,12 +736,7 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
       if (!el) {
         return "";
       }
-      const name = (
-        el.getAttribute("title") ||
-        el.getAttribute("aria-label") ||
-        el.getAttribute("label") ||
-        ""
-      ).trim();
+      const name = mediaName(el);
       if (!name) {
         return this.t.readingAtMediaNoName;
       }
@@ -766,6 +781,15 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
     }
     readAloudStop() {
       this.__readAloud.stop();
+    }
+    readAloudNext() {
+      this.__readAloud.next();
+    }
+    readAloudPrevious() {
+      this.__readAloud.previous();
+    }
+    readAloudHoldMedia() {
+      this.__readAloud.holdMedia();
     }
 
     _renderWaysToRead() {
