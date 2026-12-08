@@ -11,6 +11,7 @@ import "@haxtheweb/simple-icon/lib/simple-icons.js";
 import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
 import { HaxUiAdminIcons } from "@haxtheweb/d-d-d/lib/HaxUiAdminIcons.js";
 import { store } from "./AppHaxStore.js";
+import { dialogClosedSound } from "@haxtheweb/d-d-d/lib/HaxUiDialogFrame.js";
 
 export class AppHaxConfirmationModal extends I18NMixin(DDDSuper(LitElement)) {
   static get tag() {
@@ -248,7 +249,10 @@ export class AppHaxConfirmationModal extends I18NMixin(DDDSuper(LitElement)) {
         role="alertdialog"
         aria-labelledby="title"
         aria-describedby="message"
-        @close="${this._onDialogClose}"
+        @close="${(e) => {
+          dialogClosedSound();
+          this._onDialogClose(e);
+        }}"
       >
         <h3 id="title">${this.title}</h3>
         <p id="message" class="message">${this.message}</p>

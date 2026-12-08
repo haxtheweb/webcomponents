@@ -8,6 +8,7 @@ import { HaxUiAdminStyles } from "@haxtheweb/d-d-d/lib/HaxUiAdminStyles.js";
 import { HaxUiAdminIcons } from "@haxtheweb/d-d-d/lib/HaxUiAdminIcons.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
+import { dialogClosedSound } from "@haxtheweb/d-d-d/lib/HaxUiDialogFrame.js";
 
 /**
  * `haxcms-admin-confirm`
@@ -239,6 +240,7 @@ export class HAXCMSAdminConfirm extends I18NMixin(LitElement) {
     return html`
       <dialog
         role="${this.mode === "prompt" ? "dialog" : "alertdialog"}"
+        @close="${dialogClosedSound}"
         aria-labelledby="title"
         aria-describedby="${this.message ? "message" : nothing}"
         @cancel="${this._cancel}"

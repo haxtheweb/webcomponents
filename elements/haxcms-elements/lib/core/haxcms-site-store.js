@@ -1708,6 +1708,17 @@ class HAXCMSSiteStore extends HTMLElement {
     // source for reading in the store if different than default site.json
     this.source = "";
     globalThis.addEventListener("playaudio", this.playSoundEvent.bind(this));
+    // a dialog closing gets the quiet close sound (only one that was open:
+    // simple-modal also reports closed when it first renders)
+    globalThis.addEventListener("simple-modal-opened", () => {
+      this.__modalOpen = true;
+    });
+    globalThis.addEventListener("simple-modal-closed", () => {
+      if (this.__modalOpen) {
+        this.__modalOpen = false;
+        this.store.playSound("close");
+      }
+    });
     // arriving in another time period as the Future Traveler: its sound
     if (storedTravelerEra() !== "now") {
       eraSounds().catch(() => {});

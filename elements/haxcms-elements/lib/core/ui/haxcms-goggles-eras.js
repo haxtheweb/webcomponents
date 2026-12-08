@@ -2794,12 +2794,31 @@ export function travelerEra() {
   return readPreference("hax.travelerEra", "now") || "now";
 }
 
+// the last sound played, so one press plays one sound
+let lastSound = { key: "", at: 0 };
+
 /**
  * Play a HAX sound in the time period being worked in: the era the Future
  * Traveler is in, with or without the goggles on (or `era`, when given).
  * Today plays the Future Traveler's own sounds; there are no recordings.
  * Returns how long it lasts in milliseconds (0 when nothing could play).
+ *
+ * One action, one sound: the same sound asked for twice at once (two
+ * listeners hearing one press) plays once, and a dialog closing ("close")
+ * gives way to a sound that just played (a cancel, a save), so they never
+ * stack into noise.
  */
 export function playHaxSound(sound, era) {
-  return playEraSound(era || travelerEra(), sound);
+  const playIn = era || travelerEra();
+  const key = `${playIn}:${sound}`;
+  const now = Date.now();
+  const since = now - lastSound.at;
+  if (
+    (key === lastSound.key && since < 60) ||
+    (sound === "close" && since < 300)
+  ) {
+    return 0;
+  }
+  lastSound = { key: key, at: now };
+  return playEraSound(playIn, sound);
 }

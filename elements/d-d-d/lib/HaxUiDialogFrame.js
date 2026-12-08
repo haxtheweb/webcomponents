@@ -206,3 +206,16 @@ export function presentWebDialogSurface(webDialog) {
     inner.removeAttribute("aria-label");
   }
 }
+
+/**
+ * The quiet close sound for a HAX dialog. Call it from the dialog's close
+ * event (web-dialog and native dialog both fire one however it closes: the
+ * X, Escape, the backdrop or code). Whoever plays HAX's sounds (HAXcms, the
+ * workbench) plays it; it gives way to a sound that just played, like a
+ * save or a cancel, so the two never stack.
+ */
+export function dialogClosedSound() {
+  globalThis.dispatchEvent(
+    new CustomEvent("playaudio", { detail: { sound: "close" } }),
+  );
+}

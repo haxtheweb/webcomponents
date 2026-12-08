@@ -3783,6 +3783,7 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
     if (!panel || panel.disabled || panelKey === this.activePanel) {
       return;
     }
+    this._sound();
     if (this._isPanelDirty(this.activePanel)) {
       this._pendingPanel = panelKey;
       return;
@@ -3871,10 +3872,18 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
     }
   }
 
+  /** a HAX sound, played by whoever plays them (the workbench, HAXcms) */
+  _sound(sound = "click") {
+    globalThis.dispatchEvent(
+      new CustomEvent("playaudio", { detail: { sound: sound } }),
+    );
+  }
+
   _toggleRail(e) {
     if (e) {
       e.preventDefault();
     }
+    this._sound();
     this._railCollapsed = !this._railCollapsed;
     // storage can be blocked; the rail still toggles for this visit
     writePreference(RAIL_COLLAPSED_KEY, this._railCollapsed);
@@ -3884,6 +3893,7 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
     if (e) {
       e.preventDefault();
     }
+    this._sound();
     const target = this.renderRoot
       ? this.renderRoot.querySelector(`#${anchor}`)
       : null;
@@ -4079,6 +4089,9 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
   }
 
   _setFilterView(view = "all") {
+    if (view !== this._filterView) {
+      this._sound();
+    }
     this._filterView = view;
   }
 

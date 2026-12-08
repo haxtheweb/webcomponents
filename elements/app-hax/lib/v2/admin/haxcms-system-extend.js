@@ -31,7 +31,10 @@ import {
   HaxUiAdminIcons,
 } from "@haxtheweb/d-d-d/lib/HaxUiAdminStyles.js";
 import { HaxUiAdminSimpleFields } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
-import { HaxUiDialogTitlebarStyles } from "@haxtheweb/d-d-d/lib/HaxUiDialogFrame.js";
+import {
+  HaxUiDialogTitlebarStyles,
+  dialogClosedSound,
+} from "@haxtheweb/d-d-d/lib/HaxUiDialogFrame.js";
 import "./haxcms-system-plugin-page.js";
 
 /** a dependency reference may carry a version range: "comments-store@^1" */
@@ -1804,6 +1807,7 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
       <dialog
         id="review"
         aria-labelledby="review-title"
+        @close="${dialogClosedSound}"
         @cancel="${(e) => {
           e.preventDefault();
           this._closeReview(false);

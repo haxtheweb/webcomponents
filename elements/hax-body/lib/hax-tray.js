@@ -164,6 +164,12 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
       "hax-tray-button-click",
       this._processTrayEvent.bind(this),
     );
+    // a group (Configure, Advanced, a block category) opening or closing
+    // by hand gets the quiet open / close sound
+    this.addEventListener("a11y-collapse-click", (e) => {
+      const group = e.detail;
+      this._traySound(group && group.expanded ? "open" : "close");
+    });
     autorun(() => {
       const _mobx_val_0 = toJS(HAXStore.activeGizmo);
       Promise.resolve().then(() => {
@@ -1814,9 +1820,22 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
   /**
    * Process event for simple content inserts.
    */
+  /**
+   * A small HAX sound for moving around the tray (never for editing
+   * itself): whoever plays HAX's sounds plays it, if anyone does
+   */
+  _traySound(sound = "click") {
+    globalThis.dispatchEvent(
+      new CustomEvent("playaudio", { detail: { sound: sound } }),
+    );
+  }
   _processTrayEvent(e) {
     let target = normalizeEventPath(e)[0],
       evt = e.detail.eventName;
+    // switching panels while the tray is open clicks; opening or closing
+    // the tray already plays its own open / close
+    const wasOpen = !this.collapsed;
+    const wasDetail = this.trayDetail;
     // allow buttons to toggle collapse if desired by user
     if (
       target.tagName === "HAX-TRAY-BUTTON" &&
@@ -1894,6 +1913,9 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
           direction = directions[e.detail.index]
             ? directions[e.detail.index]
             : "left";
+        if (direction !== this.elementAlign) {
+          this._traySound("click");
+        }
         this._slideToSide(direction);
         break;
       }
@@ -1921,6 +1943,16 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
         this.shadowRoot.querySelector("#view-source").openSource();
         this.collapsed = false;
         break;
+    }
+    if (
+      ["content-map", "content-edit", "content-add", "view-source"].includes(
+        evt,
+      ) &&
+      wasOpen &&
+      !this.collapsed &&
+      wasDetail !== this.trayDetail
+    ) {
+      this._traySound("click");
     }
   }
   /**

@@ -55,6 +55,7 @@ export {
   HaxUiDialogTitlebarStyles,
   haxUiDialogVars,
   presentWebDialogSurface,
+  dialogClosedSound,
 } from "./HaxUiDialogFrame.js";
 
 /**
