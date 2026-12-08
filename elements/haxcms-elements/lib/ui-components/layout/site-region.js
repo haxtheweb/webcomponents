@@ -262,6 +262,13 @@ class SiteRegion extends I18NMixin(LitElement) {
     const editor = globalThis.document.createElement("site-region-editor");
     editor.name = this.name;
     editor.pageId = store.activeId || null;
+    // this region's own attributes as they are now: anything set on it
+    // while it is open (HAX marking it active, a block's settings) is put
+    // back on close, so it never shows or ships
+    const attributesBefore = Array.from(this.attributes).map((a) => [
+      a.name,
+      a.value,
+    ]);
     // what shows now steps aside while the region is open, and comes back
     // as it was on Cancel
     Array.from(this.children).forEach((child) => {
@@ -273,6 +280,7 @@ class SiteRegion extends I18NMixin(LitElement) {
       (e) => {
         e.stopPropagation();
         editor.remove();
+        this._restoreAttributes(attributesBefore);
         Array.from(
           this.querySelectorAll(":scope > [data-region-hidden]"),
         ).forEach((child) => {
@@ -295,6 +303,30 @@ class SiteRegion extends I18NMixin(LitElement) {
         Object.assign({}, record, { content: contents[index] || "" }),
       ),
     );
+  }
+
+  /**
+   * Put this region's attributes back as they were: drop any added since,
+   * and set any changed back to its value. Its own properties' attributes
+   * (editing, empty, available...) are its state, kept as they are now.
+   * @param {Array} before [name, value] pairs
+   */
+  _restoreAttributes(before) {
+    const own = new Set(this.constructor.observedAttributes || []);
+    const kept = new Map(before.filter(([name]) => !own.has(name)));
+    Array.from(this.attributes)
+      .map((a) => a.name)
+      .filter((name) => !own.has(name))
+      .forEach((name) => {
+        if (!kept.has(name)) {
+          this.removeAttribute(name);
+        }
+      });
+    kept.forEach((value, name) => {
+      if (this.getAttribute(name) !== value) {
+        this.setAttribute(name, value);
+      }
+    });
   }
 
   connectedCallback() {

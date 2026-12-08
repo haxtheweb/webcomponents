@@ -20,5 +20,6 @@
   "saved": "{region} saved",
   "demoSaved": "{region} saved in this demo. Nothing is sent.",
   "saveFailed": "{region} was not saved: {reason}",
-  "nameRequired": "Every piece of content needs a name."
+  "nameRequired": "Every piece of content needs a name.",
+  "hiddenUnreadable": "content this page does not show could not be read to keep its place"
 }

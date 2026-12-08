@@ -341,6 +341,15 @@ const HAXCMSTheme = function (SuperClass) {
           });
         }),
       );
+      // a region open in place (#3408): the theme makes room for the tray
+      this.__disposer.push(
+        autorun((_reaction) => {
+          const _mobx_val_0 = toJS(store.regionEditing);
+          applyFromStore(_reaction, () => {
+            this.regionEditing = _mobx_val_0 || null;
+          });
+        }),
+      );
       // logged in so we can visualize things differently as needed. While
       // previewing, themes draw as they do for a visitor: is-logged-in is
       // only what is shown, the store's isLoggedIn still drives data

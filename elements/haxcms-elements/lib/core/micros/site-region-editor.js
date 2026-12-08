@@ -17,9 +17,44 @@ import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/simple-fields/lib/simple-fields-field.js";
 import "@haxtheweb/hax-body/hax-body.js";
 import { store } from "../haxcms-site-store.js";
-import { REGION_LABELS } from "../utils/site-regions.js";
+import {
+  REGION_LABELS,
+  byOrderThenId,
+  fetchRegionContent,
+} from "../utils/site-regions.js";
 
 const VISIBILITIES = ["everywhere", "pageAndChildren", "page"];
+
+// paragraphs with nothing in them, as HAX writes an empty one
+const EMPTY_PARAGRAPHS = ["<p></p>", "<p><br></p>", "<p><br/></p>"];
+
+/**
+ * A record's HTML without the empty paragraphs at its end (a new record
+ * starts with one to type in, and Enter leaves one behind). An empty
+ * record is ""; content with none at its end is returned as it is.
+ * @param {string} content
+ */
+export function trimEmptyTail(content) {
+  const text = String(content || "");
+  let out = text.trimEnd();
+  let trimmed = false;
+  let found = true;
+  while (found) {
+    found = false;
+    for (const empty of EMPTY_PARAGRAPHS) {
+      if (out.endsWith(empty)) {
+        out = out.slice(0, -empty.length).trimEnd();
+        found = true;
+        trimmed = true;
+      }
+    }
+  }
+  // nothing to drop: the content stays exactly as HAX wrote it
+  if (!trimmed) {
+    return text;
+  }
+  return out === "" ? "" : `${out}\n`;
+}
 
 /**
  * `site-region-editor`
@@ -102,6 +137,8 @@ export class SiteRegionEditor extends I18NMixin(LitElement) {
       demoSaved: "{region} saved in this demo. Nothing is sent.",
       saveFailed: "{region} was not saved: {reason}",
       nameRequired: "Every piece of content needs a name.",
+      hiddenUnreadable:
+        "content this page does not show could not be read to keep its place",
     };
     this.registerLocalization({
       context: this,
@@ -147,6 +184,14 @@ export class SiteRegionEditor extends I18NMixin(LitElement) {
         }
         .record .bar simple-fields-field {
           flex: 1 1 12rem;
+        }
+        /* the record's own controls lead the bar: an open tray covers the
+           far end of a region */
+        .record-controls {
+          display: flex;
+          flex-wrap: wrap;
+          gap: var(--hax-ui-gap-sm, 4px);
+          flex: 1 1 100%;
         }
         .record ::slotted(hax-body) {
           display: block;
@@ -196,6 +241,10 @@ export class SiteRegionEditor extends I18NMixin(LitElement) {
     return this.updateComplete.then(() => {
       if (this._rows.length > 0) {
         this._activate(this._rows[0].body);
+      } else {
+        // nothing to work in yet: the tray must not keep showing a block
+        // from somewhere else
+        HAXStore.activeNode = null;
       }
     });
   }
@@ -230,7 +279,9 @@ export class SiteRegionEditor extends I18NMixin(LitElement) {
       // until HAX has the content, the body would read as empty
       imported: isNew,
     };
-    const content = isNew ? "" : record.content || "";
+    // a new record starts with a paragraph to type in (dropped on Save if
+    // it stays empty)
+    const content = isNew ? "<p></p>" : record.content || "";
     // HAX imports once the body has drawn
     if (!isNew) {
       body.addEventListener(
@@ -354,8 +405,15 @@ export class SiteRegionEditor extends I18NMixin(LitElement) {
 
   /**
    * The writes Save sends: removed records, then each kept record whose
-   * name, place, order or content changed, then new ones. Orders follow
-   * the rows, after any record of this region this page does not show.
+   * name, place, order or content changed, then new ones, then any record
+   * this page does not show whose order had to move.
+   *
+   * Order: the region's records as they stand (order, then id) are slots.
+   * A record this page does not show keeps its slot; the slots of the
+   * records shown here take the rows in their new order; removed ones
+   * free theirs; new rows come last. The region is then numbered 0, 1,
+   * 2... so moving records on one page never moves a record another page
+   * shows past them.
    */
   async _changes() {
     const writes = [];
@@ -365,18 +423,22 @@ export class SiteRegionEditor extends I18NMixin(LitElement) {
         writes.push({ op: "delete", row });
       }
     }
-    const base = this._orderBase();
+    const sequence = this._sequence();
+    const orders = new Map();
+    sequence.forEach((entry, index) => {
+      orders.set(entry.row || entry.record, index);
+    });
     for (let i = 0; i < kept.length; i++) {
       const row = kept[i];
       // a record HAX has not loaded yet keeps its content: Save pressed
       // that early must never empty it
       const content =
         row.imported && typeof row.body.haxToContent === "function"
-          ? await row.body.haxToContent()
+          ? trimEmptyTail(await row.body.haxToContent())
           : row.originalContent;
       const record = {
         title: row.title.trim(),
-        order: base + i,
+        order: orders.get(row),
         metadata: Object.assign(
           {},
           row.original && row.original.metadata ? row.original.metadata : {},
@@ -404,30 +466,76 @@ export class SiteRegionEditor extends I18NMixin(LitElement) {
         writes.push({ op: "save", row, record });
       }
     }
+    // records this page does not show: only their order changes. A save
+    // replaces a record whole, so their content is read first; if any
+    // cannot be read, nothing is written
+    const hidden = sequence.filter(
+      (entry) =>
+        entry.record && orders.get(entry.record) !== entry.record.order,
+    );
+    const contents = await Promise.all(
+      hidden.map((entry) => fetchRegionContent(entry.record)),
+    );
+    hidden.forEach((entry, index) => {
+      if (typeof contents[index] !== "string") {
+        throw new Error(this.t.hiddenUnreadable);
+      }
+      const original = entry.record;
+      writes.push({
+        op: "save",
+        row: { key: original.id },
+        record: {
+          title: original.title,
+          order: orders.get(original),
+          metadata: Object.assign({}, original.metadata || {}),
+          content: contents[index],
+        },
+      });
+    });
     return writes;
   }
 
-  // records of this region the page does not show keep their order
-  _orderBase() {
-    const records = Array.isArray(store.regionRecords)
-      ? toJS(store.regionRecords)
-      : [];
-    const shown = new Set(
+  /**
+   * The region's records in their new order: { row } for a record open
+   * here (kept or new), { record } for one this page does not show.
+   */
+  _sequence() {
+    const records = (
+      Array.isArray(store.regionRecords) ? toJS(store.regionRecords) : []
+    )
+      .filter(
+        (record) =>
+          record &&
+          record.metadata &&
+          record.metadata.region === this.name &&
+          typeof record.id === "string",
+      )
+      .sort(byOrderThenId);
+    const open = new Set(
       this._rows.filter((row) => !row.isNew).map((row) => row.key),
     );
-    let base = 0;
+    // the rows in their new order, removed ones too: a removed row takes
+    // a slot and gives it up, so the records after it keep their places
+    const queue = this._rows.filter((row) => !row.isNew);
+    const sequence = [];
+    const place = (row) => {
+      if (!row.removed) {
+        sequence.push({ row });
+      }
+    };
     records.forEach((record) => {
-      if (
-        record &&
-        record.metadata &&
-        record.metadata.region === this.name &&
-        !shown.has(record.id) &&
-        Number.isInteger(record.order)
-      ) {
-        base = Math.max(base, record.order + 1);
+      if (!open.has(record.id)) {
+        sequence.push({ record });
+      } else if (queue.length > 0) {
+        place(queue.shift());
       }
     });
-    return base;
+    // anything left (records the index did not list yet), then new rows
+    queue.forEach(place);
+    this._rows
+      .filter((row) => !row.removed && row.isNew)
+      .forEach((row) => sequence.push({ row }));
+    return sequence;
   }
 
   async _send(write) {
@@ -543,7 +651,10 @@ export class SiteRegionEditor extends I18NMixin(LitElement) {
       HAXStore.haxBodies = HAXStore.haxBodies.filter((b) => !ours.has(b));
     }
     HAXStore.activeHaxBody = before.body || null;
-    if (HAXStore.activeNode && ours.has(HAXStore.activeNode.parentNode)) {
+    if (
+      HAXStore.activeNode &&
+      this._rows.some((row) => row.body.contains(HAXStore.activeNode))
+    ) {
       HAXStore.activeNode = null;
     }
     if (store.regionEditing === this.name) {
@@ -591,6 +702,41 @@ export class SiteRegionEditor extends I18NMixin(LitElement) {
         (row, index) => html`
           <section class="record" data-region-entity="${row.key}">
             <div class="bar">
+              <div class="record-controls">
+                <button
+                  class="hax-ui-btn"
+                  ?disabled="${index === 0 || this._saving}"
+                  @click="${() => this._move(index, -1)}"
+                >
+                  <simple-icon-lite
+                    icon="arrow-upward"
+                    aria-hidden="true"
+                  ></simple-icon-lite
+                  >${this.t.moveUp}
+                </button>
+                <button
+                  class="hax-ui-btn"
+                  ?disabled="${index === rows.length - 1 || this._saving}"
+                  @click="${() => this._move(index, 1)}"
+                >
+                  <simple-icon-lite
+                    icon="arrow-downward"
+                    aria-hidden="true"
+                  ></simple-icon-lite
+                  >${this.t.moveDown}
+                </button>
+                <button
+                  class="hax-ui-btn danger"
+                  ?disabled="${this._saving}"
+                  @click="${() => this._remove(row)}"
+                >
+                  <simple-icon-lite
+                    icon="delete"
+                    aria-hidden="true"
+                  ></simple-icon-lite
+                  >${this.t.remove}
+                </button>
+              </div>
               <simple-fields-field
                 class="hax-ui-simple-field compact"
                 type="textfield"
@@ -611,35 +757,6 @@ export class SiteRegionEditor extends I18NMixin(LitElement) {
                   e.detail.value &&
                   this._rowChanged(row, "visibility", e.detail.value)}"
               ></simple-fields-field>
-              <button
-                class="hax-ui-icon-btn"
-                aria-label="${this.t.moveUp}"
-                title="${this.t.moveUp}"
-                ?disabled="${index === 0 || this._saving}"
-                @click="${() => this._move(index, -1)}"
-              >
-                <simple-icon-lite icon="arrow-upward"></simple-icon-lite>
-              </button>
-              <button
-                class="hax-ui-icon-btn"
-                aria-label="${this.t.moveDown}"
-                title="${this.t.moveDown}"
-                ?disabled="${index === rows.length - 1 || this._saving}"
-                @click="${() => this._move(index, 1)}"
-              >
-                <simple-icon-lite icon="arrow-downward"></simple-icon-lite>
-              </button>
-              <button
-                class="hax-ui-btn danger"
-                ?disabled="${this._saving}"
-                @click="${() => this._remove(row)}"
-              >
-                <simple-icon-lite
-                  icon="delete"
-                  aria-hidden="true"
-                ></simple-icon-lite
-                >${this.t.remove}
-              </button>
             </div>
             <slot name="record-${row.key}"></slot>
           </section>
