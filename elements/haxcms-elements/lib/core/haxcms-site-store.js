@@ -257,6 +257,9 @@ class Store {
     // the site's region records (_config/entities/regions.json), loaded the
     // first time a theme's site-region asks; null until then
     this.regionRecords = null;
+    // the region being edited in place, or null: one thing is editable at a
+    // time, the page or one region
+    this.regionEditing = null;
     this.pageAllowed = false;
     this.activeItemContent = "";
     this.themeElement = null;
@@ -316,6 +319,7 @@ class Store {
       themeData: computed, // get the active theme from manifest + activeId
       regionData: computed, // get the active region data from manifest + activeId
       regionRecords: observable.ref, // region records from the site's _config (#3408)
+      regionEditing: observable, // the region name being edited in place, or null
       entityData: computed, // get entity data from manifest
       homeLink: computed,
       activeId: observable, // this affects all state changes associated to activeItem

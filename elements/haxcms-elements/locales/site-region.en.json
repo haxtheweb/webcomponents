@@ -1,0 +1,11 @@
+{
+  "header": "Header",
+  "sidebarFirst": "First sidebar",
+  "sidebarSecond": "Second sidebar",
+  "contentTop": "Above the content",
+  "contentBottom": "Below the content",
+  "footerPrimary": "Footer",
+  "footerSecondary": "Second footer",
+  "editRegion": "Edit {region}",
+  "addToRegion": "Add to {region}"
+}

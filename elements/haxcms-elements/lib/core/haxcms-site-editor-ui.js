@@ -6,6 +6,7 @@ import { html, css } from "lit";
 import "./ui/app-hax-user-menu-toggle.js";
 import { adminPrompt } from "./admin/haxcms-admin-confirm.js";
 import { store } from "./haxcms-site-store.js";
+import { REGION_LABELS } from "./utils/site-regions.js";
 import { HAXStore } from "@haxtheweb/hax-body/lib/hax-store.js";
 import { autorun, toJS } from "mobx";
 import { ResponsiveUtilityBehaviors } from "@haxtheweb/responsive-utility/lib/responsive-utility-behaviors.js";
@@ -229,7 +230,8 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
             animation: none;
           }
         }
-        :host([edit-mode]) {
+        :host([edit-mode]),
+        :host([region-editing]) {
           z-index: calc(var(--ddd-z-modal, 10000) - 1);
         }
         /* the admin dialog is docked below the bar: the bar (and its user
@@ -585,7 +587,9 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
         }
 
         :host([edit-mode]) simple-toolbar simple-toolbar-button,
-        :host([edit-mode]) simple-toolbar simple-toolbar-menu {
+        :host([edit-mode]) simple-toolbar simple-toolbar-menu,
+        :host([region-editing]) simple-toolbar simple-toolbar-button,
+        :host([region-editing]) simple-toolbar simple-toolbar-menu {
           --simple-toolbar-border-color: black;
         }
 
@@ -807,6 +811,32 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
            right corner (approved mockup, haxtheweb/issues#3437). The
            status shows by default; hover, keyboard focus and the open
            menu show the count instead. */
+        /* a region open in place (#3408): what the bar's Save, Cancel,
+           Blocks, Undo and Redo act on */
+        .region-editing {
+          display: inline-flex;
+          align-items: center;
+          gap: var(--ddd-spacing-1, 4px);
+          max-width: 16rem;
+          min-height: var(--ddd-control-height-sm, 40px);
+          padding: 0 var(--ddd-spacing-3, 12px);
+          border: var(--ddd-border-size-xs, 1px) solid var(--hax-ui-on-titlebar);
+          border-radius: var(--hax-ui-radius-lg);
+          color: var(--hax-ui-on-titlebar);
+          font-family: var(--hax-ui-admin-font-family);
+          font-size: var(--ddd-font-size-4xs, 14px);
+          font-weight: var(--ddd-font-weight-bold, 700);
+          white-space: nowrap;
+          flex: 0 1 auto;
+          min-width: 0;
+          box-sizing: border-box;
+          --simple-icon-width: 20px;
+          --simple-icon-height: 20px;
+        }
+        .region-editing-label {
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
         .audit-button {
           position: relative;
           display: inline-flex;
@@ -1106,7 +1136,8 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
         }
 
         @media screen and (max-width: 800px) {
-          :host([edit-mode]) {
+          :host([edit-mode]),
+          :host([region-editing]) {
             bottom: unset;
           }
           #undo,
@@ -1130,7 +1161,9 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
             top: 10px;
           }
           :host([edit-mode]) #addmenubutton,
-          :host([edit-mode]) #editdetails {
+          :host([edit-mode]) #editdetails,
+          :host([region-editing]) #addmenubutton,
+          :host([region-editing]) #editdetails {
             display: none;
           }
         }
@@ -1280,6 +1313,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
             flex: none;
           }
           :host([edit-mode]) #cancelbutton,
+          :host([region-editing]) #cancelbutton,
           #editbutton {
             position: sticky;
             z-index: 1;
@@ -1291,14 +1325,16 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
           }
           /* one phone gap (above) left of Save, so Cancel never rides
              over the tool beside it */
-          :host([edit-mode]) #cancelbutton {
+          :host([edit-mode]) #cancelbutton,
+          :host([region-editing]) #cancelbutton {
             right: calc(
               var(--ddd-control-height-sm, 40px) + var(--hax-ui-gap, 4px)
             );
           }
           /* editing on a phone the bar is the edit tools, Cancel and Save,
              Merlin, the audit and Preview: the goggles wait for view mode */
-          :host([edit-mode]) #gogglesbutton {
+          :host([edit-mode]) #gogglesbutton,
+          :host([region-editing]) #gogglesbutton {
             display: none;
           }
         }
@@ -1306,7 +1342,15 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
            the edit tools whole beside Cancel and Save: the audit waits for
            view mode too, instead of the tools swiping half under Cancel */
         @media (max-width: 400px) {
-          :host([edit-mode]) #auditmenu {
+          :host([edit-mode]) #auditmenu,
+          :host([region-editing]) #auditmenu {
+            display: none;
+          }
+          /* the region's name stays readable beside Cancel and Save */
+          .region-editing {
+            padding: 0 var(--ddd-spacing-2, 8px);
+          }
+          .region-editing simple-icon-lite {
             display: none;
           }
         }
@@ -3801,6 +3845,9 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     this.t = {
       ...this.t,
       selectPage: "Select page",
+      finishRegionFirst:
+        "Save or cancel the region you are editing before editing the page",
+      editingRegion: "Editing {region}",
       exitPreview: "Exit preview",
       previewDevice: "Preview device",
       previewThisWindow: "This window",
@@ -3911,6 +3958,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     this.pageAllowed = false;
     this.editMode = false;
     this.__editIcon = "icons:create";
+    this.regionEditing = null;
     this.manifestEditMode = false;
     this.backLink = "../../";
     this.activeTagName = "";
@@ -4366,7 +4414,10 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
   // render function
   render() {
     return html`
-      <app-hax-top-bar part="top-bar" ?edit-mode="${this.editMode}">
+      <app-hax-top-bar
+        part="top-bar"
+        ?edit-mode="${this.editMode || !!this.regionEditing}"
+      >
         <div slot="left" class="topbar-left-group">
           <slot name="haxcms-site-editor-ui-prefix-avatar"></slot>
           <app-hax-user-menu
@@ -4374,7 +4425,11 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
             part="app-hax-user-menu"
             align="start"
             label="${this.userName}"
-            doing="${this.editMode ? this.t.menuEditing : this.t.menuViewing}"
+            doing="${
+              this.editMode || this.regionEditing
+                ? this.t.menuEditing
+                : this.t.menuViewing
+            }"
             where="${this.siteTitle || ""}"
             shortcut="${chord("userMenu")}"
             data-menu="user"
@@ -4505,7 +4560,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
               label="${this.t.siteSettings}"
               shortcut="${chord("siteSettings")}"
               data-menu="site"
-              ?hidden="${this.editMode}"
+              ?hidden="${this.editMode || this.regionEditing}"
               ?is-open="${this.siteMenuOpen}"
               @is-open-changed="${this._siteMenuOpenChanged}"
               @pointerenter="${this._menuPointerEnter}"
@@ -4522,7 +4577,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
                 id="manifestbtn"
                 aria-haspopup="true"
                 aria-expanded="${this.siteMenuOpen ? "true" : "false"}"
-                ?disabled="${this.editMode}"
+                ?disabled="${this.editMode || this.regionEditing}"
                 label="${labelWithShortcut(this.t.siteSettings, chord("siteSettings"))}"
               ></simple-toolbar-button>
               ${this.siteMenuItems.map(
@@ -4541,8 +4596,14 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
             ${
               this.__haxcmsButtonAddReady
                 ? html`<haxcms-button-add
-                    ?hidden="${this.editMode || !store.platformAllows("addPage")}"
-                    ?disabled="${this.editMode || this.adminDocked}"
+                    ?hidden="${
+                      this.editMode ||
+                      this.regionEditing ||
+                      !store.platformAllows("addPage")
+                    }"
+                    ?disabled="${
+                      this.editMode || this.regionEditing || this.adminDocked
+                    }"
                     id="addpagebutton"
                     class="top-bar-button"
                     align-horizontal="center"
@@ -4555,8 +4616,25 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
             <span
               class="topbar-divider"
               aria-hidden="true"
-              ?hidden="${this.editMode}"
+              ?hidden="${this.editMode || this.regionEditing}"
             ></span>
+            ${
+              this.regionEditing
+                ? html`<span
+                    class="region-editing"
+                    role="status"
+                    data-testid="haxcms-site-editor-ui-region-editing"
+                    title="${this._regionLabel}"
+                    ><simple-icon-lite
+                      icon="icons:view-quilt"
+                      aria-hidden="true"
+                    ></simple-icon-lite
+                    ><span class="region-editing-label"
+                      >${this._regionLabel}</span
+                    ></span
+                  >`
+                : ``
+            }
             <simple-toolbar-button
               id="exportbtn"
               icon="hax:html-code"
@@ -4586,8 +4664,11 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
             >
             </simple-toolbar-button>
             <simple-toolbar-button
-              ?hidden="${!this.editMode || !store.platformAllows("addBlock")}"
-              ?disabled="${!this.editMode}"
+              ?hidden="${
+                !(this.editMode || this.regionEditing) ||
+                !store.platformAllows("addBlock")
+              }"
+              ?disabled="${!(this.editMode || this.regionEditing)}"
               data-event="content-add"
               icon="hax:add-brick"
               id="content-add"
@@ -4606,7 +4687,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
               @click="${this.haxButtonOp}"
               id="content-edit"
               label="${labelWithShortcut(this.t.configureBlock, chord("configure"))}"
-              ?hidden="${!this.editMode}"
+              ?hidden="${!(this.editMode || this.regionEditing)}"
               ?disabled="${
                 !this.activeTagName ||
                 this.activeTagName == "" ||
@@ -4623,7 +4704,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
             <span
               class="topbar-divider"
               aria-hidden="true"
-              ?hidden="${!this.editMode}"
+              ?hidden="${!(this.editMode || this.regionEditing)}"
             ></span>
             <simple-toolbar-button
               icon="icons:undo"
@@ -4634,7 +4715,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
               label="${labelWithShortcut(this.t.undo, "Ctrl Z")}"
               data-event="undo"
               id="undo"
-              ?hidden="${!this.editMode}"
+              ?hidden="${!(this.editMode || this.regionEditing)}"
               voice-command="undo"
             >
             </simple-toolbar-button>
@@ -4643,7 +4724,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
               class="top-bar-button"
               @click="${this.haxButtonOp}"
               ?disabled="${!this.canRedo}"
-              ?hidden="${!this.editMode}"
+              ?hidden="${!(this.editMode || this.regionEditing)}"
               label="${labelWithShortcut(this.t.redo, "Ctrl⇧Z")}"
               data-event="redo"
               id="redo"
@@ -4654,7 +4735,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
             <span
               class="topbar-divider"
               aria-hidden="true"
-              ?hidden="${!this.editMode}"
+              ?hidden="${!(this.editMode || this.regionEditing)}"
             ></span>
             <simple-toolbar-button
               id="cancelbutton"
@@ -4663,8 +4744,8 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
               icon="icons:cancel"
               icon-position="${this.getIconPosition(this.responsiveSize)}"
               @click="${this._cancelButtonTap}"
-              ?hidden="${!this.editMode}"
-              ?disabled="${!this.editMode}"
+              ?hidden="${!(this.editMode || this.regionEditing)}"
+              ?disabled="${!(this.editMode || this.regionEditing)}"
               label="${labelWithShortcut(this.t.cancel, "Ctrl⇧/")}"
               voice-command="cancel (editing)"
             ></simple-toolbar-button>
@@ -4675,7 +4756,8 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
                 (this.activeItem &&
                   this.activeItem.metadata &&
                   this.activeItem.metadata.locked &&
-                  !this.editMode)
+                  !this.editMode &&
+                  !this.regionEditing)
               }"
               class="top-bar-button"
               id="editbutton"
@@ -4691,7 +4773,8 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
                 !this.activeItem ||
                 !this.activeItem.metadata ||
                 !this.activeItem.metadata.locked ||
-                this.editMode
+                this.editMode ||
+                this.regionEditing
               }"
               id="lockbutton"
               ?disabled="${this.adminDocked}"
@@ -7410,8 +7493,11 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     ) {
       this.rpgHat = this.userMenuOpen ? "edit" : "none";
     }
-    if (changedProperties.has("editMode")) {
-      if (this.editMode) {
+    if (
+      changedProperties.has("editMode") ||
+      changedProperties.has("regionEditing")
+    ) {
+      if (this.editMode || this.regionEditing) {
         this.rpgHat = "construction";
         this.__editIcon = "icons:save";
       } else {
@@ -7420,6 +7506,8 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       }
       // Update edit button label when mode changes
       this._updateEditButtonLabel();
+    }
+    if (changedProperties.has("editMode")) {
       this._auditWatchEditor(this.editMode);
     }
     if (changedProperties.has("responsiveSize")) {
@@ -7610,6 +7698,17 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       },
       auditMenuOpen: {
         type: Boolean,
+      },
+      /**
+       * The region being edited in place (site-region-editor), by its
+       * standard name, or null. The bar shows that it is being edited and
+       * its Save, Cancel, Blocks, Undo and Redo act on it
+       * (haxtheweb/issues#3408)
+       */
+      regionEditing: {
+        type: String,
+        attribute: "region-editing",
+        reflect: true,
       },
       /**
        * If we can currently undo based on stack position
@@ -7896,6 +7995,31 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
         });
       }),
     );
+    // a region open in place (#3408): the bar shows it is being edited
+    this.__disposer.push(
+      autorun((_reaction) => {
+        const _mobx_val_0 = toJS(store.regionEditing);
+        Promise.resolve().then(() => {
+          const was = this.regionEditing;
+          this.regionEditing = _mobx_val_0 || null;
+          const tray = HAXStore.haxTray;
+          if (!tray || !was === !this.regionEditing) {
+            return;
+          }
+          // the tray opens and closes as it does for the page: open on
+          // wide screens, left for the Blocks button on narrow ones
+          if (this.regionEditing && this.shouldAutoOpenTrayOnEdit()) {
+            if (!tray.trayDetail || tray.trayDetail === "no-active-tray") {
+              tray.trayDetail = "content-add";
+            }
+            tray.collapsed = false;
+          } else {
+            tray.trayDetail = "no-active-tray";
+            tray.collapsed = true;
+          }
+        });
+      }),
+    );
     this.__disposer.push(
       autorun((_reaction) => {
         const _mobx_val_0 = toJS(store.userData.userName);
@@ -8103,7 +8227,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
    * Update edit button label with appropriate shortcut
    */
   _updateEditButtonLabel() {
-    if (this.editMode) {
+    if (this.editMode || this.regionEditing) {
       this.__editText = labelWithShortcut(this.t.save, "Ctrl⇧S");
     } else {
       this.__editText = labelWithShortcut(this.t.edit, "Ctrl⇧E");
@@ -8328,7 +8452,9 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       callback: (e) => {
         this._editButtonTap(e);
       },
-      condition: () => store.isLoggedIn && this.pageAllowed && this.editMode,
+      condition: () =>
+        store.isLoggedIn &&
+        ((this.pageAllowed && this.editMode) || !!store.regionEditing),
       description: this.t.shortcutSavePageAndExitEditMode,
       context: "edit",
     });
@@ -8342,7 +8468,11 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       callback: (e) => {
         this._editButtonTap(e);
       },
-      condition: () => store.isLoggedIn && this.pageAllowed && !this.editMode,
+      condition: () =>
+        store.isLoggedIn &&
+        this.pageAllowed &&
+        !this.editMode &&
+        !store.regionEditing,
       description: this.t.shortcutEnterEditMode,
       context: "view",
     });
@@ -8355,7 +8485,8 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       callback: (e) => {
         this._cancelButtonTap(e);
       },
-      condition: () => store.isLoggedIn && this.editMode,
+      condition: () =>
+        store.isLoggedIn && (this.editMode || !!store.regionEditing),
       description: this.t.shortcutCancelEditing,
       context: "edit",
     });
@@ -9311,6 +9442,12 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
    * toggle state on button tap
    */
   _editButtonTap(e) {
+    // a region open in place: Save saves it (a locked page does not stop
+    // editing a region, which is not the page)
+    if (store.regionEditing) {
+      this._regionOp("save");
+      return false;
+    }
     // Check if the active page is locked
     const activeItem = toJS(store.activeItem);
     if (
@@ -9361,7 +9498,34 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     });
     globalThis.dispatchEvent(evt);
   }
+  /**
+   * Save or Cancel for the region open in place: site-region-editor
+   * listens for these (haxtheweb/issues#3408). The page's own save
+   * (haxcms-save-node) and cancel (hax-cancel) are never sent for it.
+   * @param {"save"|"cancel"} op
+   */
+  _regionOp(op) {
+    globalThis.dispatchEvent(
+      new CustomEvent(`haxcms-region-${op}`, {
+        detail: { region: store.regionEditing },
+      }),
+    );
+  }
+  get _regionLabel() {
+    const name = this.regionEditing || "";
+    return this.t.editingRegion.replace(
+      "{region}",
+      () => REGION_LABELS[name] || name,
+    );
+  }
   _toggleEditMode() {
+    // one thing is editable at a time: a region open in place
+    // (site-region-editor) is saved or cancelled before the page opens
+    if (!this.editMode && store.regionEditing) {
+      store.toast(this.t.finishRegionFirst, 3000, { hat: "construction" });
+      store.playSound("error");
+      return;
+    }
     store.playSound("click");
     // leaving edit mode sends the save: take the copy kept in this browser
     // now, while the edits are still in the editor. Once edit mode is off
@@ -10215,6 +10379,10 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     this._openAppearanceSettings(true, "Appearance");
   }
   async _cancelButtonTap(e) {
+    if (store.regionEditing) {
+      this._regionOp("cancel");
+      return false;
+    }
     if (!HAXStore.activeHaxBody) {
       this._cancelEditing(e);
       return false;

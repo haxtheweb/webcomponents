@@ -1,0 +1,412 @@
+import { expect, fixture, html, waitUntil } from "@open-wc/testing";
+import { HAXStore } from "@haxtheweb/hax-body/lib/hax-store.js";
+import { MicroFrontendRegistry } from "@haxtheweb/micro-frontend-registry/micro-frontend-registry.js";
+import { store } from "../lib/core/haxcms-site-store.js";
+import "../lib/ui-components/layout/site-region.js";
+import "../lib/core/micros/site-region-editor.js";
+
+// Editing a region where it is (haxtheweb/issues#3408).
+
+const RECORDS = [
+  {
+    id: "call-us",
+    title: "Call us",
+    location: "regions/call-us.html",
+    order: 0,
+    metadata: { region: "footerPrimary", visibility: "everywhere", page: null },
+    content: "<p>Call 555-0100</p>",
+  },
+  {
+    id: "about-note",
+    title: "About note",
+    location: "regions/about-note.html",
+    order: 1,
+    metadata: { region: "footerPrimary", visibility: "page", page: "about" },
+    content: "<p>About footer</p>",
+  },
+];
+
+const MANIFEST = {
+  id: "region-site",
+  title: "Regions",
+  metadata: { site: { name: "region-site" }, theme: { regions: {} } },
+  items: [
+    { id: "home", parent: null, title: "Home", location: "x.html" },
+    { id: "about", parent: null, title: "About", location: "y.html" },
+  ],
+};
+
+describe("site-region-editor", () => {
+  let saved;
+  let calls;
+  let answers;
+
+  beforeEach(() => {
+    saved = {
+      manifest: store.manifest,
+      activeId: store.activeId,
+      regionRecords: store.regionRecords,
+      regionEditing: store.regionEditing,
+      load: store.loadRegionRecords,
+      call: MicroFrontendRegistry.call,
+      context: globalThis.HAXCMSContext,
+      haxEditMode: HAXStore.editMode,
+      haxBody: HAXStore.activeHaxBody,
+      toast: store.toast,
+      sound: store.playSound,
+    };
+    store.manifest = MANIFEST;
+    store.activeId = "about";
+    store.regionRecords = RECORDS.map((r) => Object.assign({}, r));
+    store.regionEditing = null;
+    store.loadRegionRecords = () => Promise.resolve(store.regionRecords);
+    store.toast = () => {};
+    store.playSound = () => {};
+    globalThis.HAXCMSContext = "";
+    calls = [];
+    answers = [];
+    MicroFrontendRegistry.call = async (name, params) => {
+      calls.push({ name, params: JSON.parse(JSON.stringify(params)) });
+      return answers.length > 0
+        ? answers.shift()
+        : { status: name.indexOf("create") !== -1 ? 201 : 200, data: {} };
+    };
+  });
+
+  afterEach(() => {
+    store.manifest = saved.manifest;
+    store.activeId = saved.activeId;
+    store.regionRecords = saved.regionRecords;
+    store.regionEditing = saved.regionEditing;
+    store.loadRegionRecords = saved.load;
+    store.toast = saved.toast;
+    store.playSound = saved.sound;
+    MicroFrontendRegistry.call = saved.call;
+    globalThis.HAXCMSContext = saved.context;
+    HAXStore.editMode = saved.haxEditMode;
+    HAXStore.activeHaxBody = saved.haxBody;
+  });
+
+  async function openEditor() {
+    const el = await fixture(
+      html`<site-region-editor name="footerPrimary"></site-region-editor>`,
+    );
+    el.pageId = "about";
+    await el.updateComplete;
+    await el.open(RECORDS.map((r) => Object.assign({}, r)));
+    await waitUntil(
+      () => el.querySelectorAll("hax-body").length === 2,
+      "a HAX body per record",
+    );
+    return el;
+  }
+
+  it("opens one HAX body per record and makes it the only thing editable", async () => {
+    const el = await openEditor();
+    expect(store.regionEditing).to.equal("footerPrimary");
+    expect(HAXStore.editMode).to.equal(true);
+    const bodies = el.querySelectorAll("hax-body");
+    expect(HAXStore.activeHaxBody).to.equal(bodies[0]);
+    // the active node is in the active body, so HAX inserts there
+    await waitUntil(() => bodies[0].children.length > 0, "content imported");
+    el._activate(bodies[1]);
+    expect(HAXStore.activeHaxBody).to.equal(bodies[1]);
+    expect(bodies[1].contains(HAXStore.activeNode)).to.equal(true);
+    el._cancel();
+  });
+
+  it("saves only what changed, in the region's order", async () => {
+    const el = await openEditor();
+    // rename the first, move the second up, remove nothing, add one
+    el._rowChanged(el._rows[0], "title", "Call us today");
+    el._move(1, -1);
+    el._add();
+    await el.updateComplete;
+    el._rowChanged(el._rows[2], "visibility", "pageAndChildren");
+    const writes = await el._changes();
+    const summary = writes.map((w) => [
+      w.op,
+      w.row.key.startsWith("new-") ? "new" : w.row.key,
+      w.record && w.record.order,
+      w.record && w.record.metadata.visibility,
+      w.record && w.record.metadata.page,
+    ]);
+    expect(summary).to.deep.equal([
+      ["save", "about-note", 0, "page", "about"],
+      ["save", "call-us", 1, "everywhere", null],
+      ["create", "new", 2, "pageAndChildren", "about"],
+    ]);
+    el._cancel();
+  });
+
+  it("sends each change to the entity record routes, then closes", async () => {
+    const el = await openEditor();
+    el._remove(el._rows[1]);
+    el._rowChanged(el._rows[0], "title", "Call us today");
+    let closed = null;
+    el.addEventListener("site-region-editor-closed", (e) => {
+      closed = e.detail;
+    });
+    await el._save();
+    expect(calls.map((c) => c.name)).to.deep.equal([
+      "@site/deleteEntityRecord",
+      "@site/saveEntityRecord",
+    ]);
+    expect(calls[0].params).to.deep.equal({
+      type: "region",
+      key: "about-note",
+    });
+    expect(calls[1].params.type).to.equal("region");
+    expect(calls[1].params.key).to.equal("call-us");
+    expect(calls[1].params.title).to.equal("Call us today");
+    expect(calls[1].params.metadata.region).to.equal("footerPrimary");
+    expect(closed).to.deep.equal({ saved: true });
+    expect(store.regionEditing).to.equal(null);
+    expect(HAXStore.editMode).to.equal(!!saved.haxEditMode);
+  });
+
+  it("stays open with the reason when a save is refused", async () => {
+    const el = await openEditor();
+    el._rowChanged(el._rows[0], "title", "Changed");
+    answers.push({
+      status: 400,
+      data: null,
+      message: "metadata.region is too long",
+    });
+    let closed = false;
+    el.addEventListener("site-region-editor-closed", () => {
+      closed = true;
+    });
+    await el._save();
+    await el.updateComplete;
+    expect(closed).to.equal(false);
+    expect(store.regionEditing).to.equal("footerPrimary");
+    expect(
+      el.shadowRoot.querySelector('[role="alert"]').textContent,
+    ).to.contain("metadata.region is too long");
+    el._cancel();
+  });
+
+  it("never saves a record without a name", async () => {
+    const el = await openEditor();
+    el._rowChanged(el._rows[0], "title", "   ");
+    await el._save();
+    expect(calls.length).to.equal(0);
+    expect(store.regionEditing).to.equal("footerPrimary");
+    el._cancel();
+  });
+
+  it("keeps changes in this browser in the demo and sends nothing", async () => {
+    globalThis.HAXCMSContext = "demo";
+    const el = await openEditor();
+    el._rowChanged(el._rows[0], "title", "Demo title");
+    await el._save();
+    expect(calls.length).to.equal(0);
+    const kept = store.regionRecords.find((r) => r.id === "call-us");
+    expect(kept.title).to.equal("Demo title");
+    expect(typeof kept.content).to.equal("string");
+  });
+
+  it("Cancel gives HAX back its edit mode and drops the region's bodies", async () => {
+    const before = HAXStore.haxBodies.length;
+    const el = await openEditor();
+    el._cancel();
+    expect(store.regionEditing).to.equal(null);
+    expect(HAXStore.editMode).to.equal(!!saved.haxEditMode);
+    expect(HAXStore.haxBodies.length).to.equal(before);
+  });
+});
+
+describe("site-region edit control", () => {
+  let saved;
+  beforeEach(() => {
+    saved = {
+      jwt: store.jwt,
+      appSettings: store.appSettings,
+      editMode: store.editMode,
+      regionEditing: store.regionEditing,
+      regionRecords: store.regionRecords,
+      load: store.loadRegionRecords,
+      context: globalThis.HAXCMSContext,
+    };
+    store.loadRegionRecords = () => Promise.resolve(store.regionRecords);
+    store.regionRecords = [];
+    globalThis.HAXCMSContext = "";
+  });
+  afterEach(() => {
+    store.jwt = saved.jwt;
+    store.appSettings = saved.appSettings;
+    store.editMode = saved.editMode;
+    store.regionEditing = saved.regionEditing;
+    store.regionRecords = saved.regionRecords;
+    store.loadRegionRecords = saved.load;
+    globalThis.HAXCMSContext = saved.context;
+  });
+
+  it("is offered to a signed-in editor outside edit mode, one region at a time", async () => {
+    // signed in: a token, no connection test
+    store.appSettings = {};
+    store.jwt = "test-token";
+    store.editMode = false;
+    store.regionEditing = null;
+    const el = await fixture(html`<site-region name="header"></site-region>`);
+    await waitUntil(() => el.available, "offered");
+    // an empty region says what it takes
+    const chip = el.shadowRoot.querySelector(
+      '[data-testid="site-region-edit"]',
+    );
+    expect(chip.getAttribute("aria-label")).to.equal("Add to Header");
+    store.editMode = true;
+    await waitUntil(() => !el.available, "not in edit mode");
+    store.editMode = false;
+    store.regionEditing = "footerPrimary";
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+    await waitUntil(() => !el.available, "not while another region is open");
+  });
+
+  it("draws nothing at rest: an empty region says what it takes when pointed at", async () => {
+    store.appSettings = {};
+    store.jwt = "test-token";
+    store.editMode = false;
+    store.regionEditing = null;
+    const el = await fixture(html`<site-region name="header"></site-region>`);
+    await waitUntil(() => el.available && el.empty, "offered, empty");
+    await el.updateComplete;
+    const ghost = el.shadowRoot.querySelector(".ghost");
+    const chip = el.shadowRoot.querySelector(
+      '[data-testid="site-region-edit"]',
+    );
+    expect(ghost.textContent).to.equal("Add to Header");
+    // the test browser has a fine pointer, not over the region
+    expect(getComputedStyle(ghost).opacity).to.equal("0");
+    expect(getComputedStyle(chip).opacity).to.equal("0");
+    expect(getComputedStyle(el).outlineStyle).to.equal("none");
+    // still there to point at
+    expect(el.getBoundingClientRect().height).to.be.greaterThan(0);
+    // keyboard: tabbing to the pencil shows it all
+    chip.focus();
+    expect(getComputedStyle(ghost).opacity).to.equal("1");
+    expect(getComputedStyle(chip).opacity).to.equal("1");
+  });
+
+  it("is never offered to visitors", async () => {
+    store.jwt = null;
+    const el = await fixture(html`<site-region name="header"></site-region>`);
+    await el.updateComplete;
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+    expect(el.available).to.equal(false);
+    expect(
+      el.shadowRoot.querySelector('[data-testid="site-region-edit"]'),
+    ).to.equal(null);
+  });
+});
+
+describe("site-region-editor and the top bar's Save and Cancel", () => {
+  let saved;
+  let calls;
+  beforeEach(() => {
+    saved = {
+      regionRecords: store.regionRecords,
+      regionEditing: store.regionEditing,
+      load: store.loadRegionRecords,
+      call: MicroFrontendRegistry.call,
+      context: globalThis.HAXCMSContext,
+      haxEditMode: HAXStore.editMode,
+      haxBody: HAXStore.activeHaxBody,
+      toast: store.toast,
+      sound: store.playSound,
+    };
+    store.regionRecords = RECORDS.map((r) => Object.assign({}, r));
+    store.loadRegionRecords = () => Promise.resolve(store.regionRecords);
+    store.toast = () => {};
+    store.playSound = () => {};
+    globalThis.HAXCMSContext = "";
+    calls = [];
+    MicroFrontendRegistry.call = async (name) => {
+      calls.push(name);
+      return { status: 200, data: {} };
+    };
+  });
+  afterEach(() => {
+    store.regionRecords = saved.regionRecords;
+    store.regionEditing = saved.regionEditing;
+    store.loadRegionRecords = saved.load;
+    store.toast = saved.toast;
+    store.playSound = saved.sound;
+    MicroFrontendRegistry.call = saved.call;
+    globalThis.HAXCMSContext = saved.context;
+    HAXStore.editMode = saved.haxEditMode;
+    HAXStore.activeHaxBody = saved.haxBody;
+  });
+
+  async function open() {
+    const el = await fixture(
+      html`<site-region-editor name="footerPrimary"></site-region-editor>`,
+    );
+    el.pageId = "about";
+    await el.open(RECORDS.map((r) => Object.assign({}, r)));
+    return el;
+  }
+
+  it("never empties a record HAX has not loaded yet", async () => {
+    const el = await open();
+    // Save pressed before the content has reached HAX
+    el._rows.forEach((row) => {
+      row.imported = false;
+    });
+    el._rowChanged(el._rows[0], "title", "Renamed early");
+    const writes = await el._changes();
+    expect(writes.length).to.equal(1);
+    expect(writes[0].record.content).to.equal("<p>Call 555-0100</p>");
+    el._cancel();
+  });
+
+  it("has no Save, Cancel or Blocks of its own", async () => {
+    const el = await open();
+    await el.updateComplete;
+    ["save", "cancel", "blocks"].forEach((name) => {
+      expect(
+        el.shadowRoot.querySelector(
+          `[data-testid="site-region-editor-${name}"]`,
+        ),
+        name,
+      ).to.equal(null);
+    });
+    expect(
+      el.shadowRoot.querySelector('[data-testid="site-region-editor-add"]'),
+    ).to.not.equal(null);
+    el._cancel();
+  });
+
+  it("saves on haxcms-region-save and closes", async () => {
+    const el = await open();
+    el._rowChanged(el._rows[0], "title", "From the bar");
+    let closed = null;
+    el.addEventListener("site-region-editor-closed", (e) => {
+      closed = e.detail;
+    });
+    globalThis.dispatchEvent(new CustomEvent("haxcms-region-save"));
+    await waitUntil(() => closed !== null, "closed by the bar's Save");
+    expect(closed).to.deep.equal({ saved: true });
+    expect(calls).to.deep.equal(["@site/saveEntityRecord"]);
+    expect(store.regionEditing).to.equal(null);
+  });
+
+  it("cancels on haxcms-region-cancel, and stops listening once closed", async () => {
+    const el = await open();
+    let closes = 0;
+    el.addEventListener("site-region-editor-closed", () => {
+      closes++;
+    });
+    globalThis.dispatchEvent(new CustomEvent("haxcms-region-cancel"));
+    expect(closes).to.equal(1);
+    expect(store.regionEditing).to.equal(null);
+    // nothing listens now: no second close, nothing written (a save
+    // would call the registry before its first await returns)
+    globalThis.dispatchEvent(new CustomEvent("haxcms-region-cancel"));
+    globalThis.dispatchEvent(new CustomEvent("haxcms-region-save"));
+    expect(closes).to.equal(1);
+    expect(el._saving).to.equal(false);
+    expect(calls.length).to.equal(0);
+  });
+});

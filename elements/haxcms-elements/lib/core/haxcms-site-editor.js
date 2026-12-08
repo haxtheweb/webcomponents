@@ -3318,6 +3318,11 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     if (!this.activeItem || !this.activeItem.id || !HAXStore.activeHaxBody) {
       return;
     }
+    // only the page's own body is ever saved as the page: a region open in
+    // place (site-region-editor) has bodies of its own (haxtheweb/issues#3408)
+    if (store.regionEditing) {
+      return;
+    }
     const siteName = this._siteName();
     if (!siteName) {
       store.toast(this.t.unableToSaveMissingSite, 3000, {

@@ -15,6 +15,9 @@
 
 const VISIBILITIES = ["everywhere", "page", "pageAndChildren"];
 
+// a record's id: what storage accepts as a key
+const RECORD_ID = /^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$/;
+
 // where the site keeps its region index, relative to the site's base
 export const REGION_INDEX = "_config/entities/regions.json";
 
@@ -128,12 +131,21 @@ export async function fetchRegionRecords(base = "") {
     return data && Array.isArray(data.items)
       ? data.items.filter(
           (item) =>
-            item &&
-            typeof item.id === "string" &&
-            /^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$/.test(item.id),
+            item && typeof item.id === "string" && RECORD_ID.test(item.id),
         )
       : [];
   } catch {
     return [];
   }
 }
+
+// the standard region names, as people read them (haxtheweb/issues#3408)
+export const REGION_LABELS = {
+  header: "Header",
+  sidebarFirst: "First sidebar",
+  sidebarSecond: "Second sidebar",
+  contentTop: "Above the content",
+  contentBottom: "Below the content",
+  footerPrimary: "Footer",
+  footerSecondary: "Second footer",
+};
