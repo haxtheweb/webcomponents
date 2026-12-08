@@ -11,13 +11,9 @@ import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import { sanitizeHTMLString } from "@haxtheweb/utils/lib/sanitize.js";
 import {
   regionsForPage,
+  fetchRegionContent,
   REGION_LABELS,
 } from "@haxtheweb/haxcms-elements/lib/core/utils/site-regions.js";
-
-// a record's HTML file, relative to the site's _config folder: storage sets
-// it from the id (regions/<id>.html), so anything else is not read
-const RECORD_LOCATION =
-  /^[A-Za-z0-9][A-Za-z0-9_-]*(?:\/[A-Za-z0-9][A-Za-z0-9_-]*)*\.html$/;
 
 // the page's content (the theme's own light DOM, outside named slots)
 // steps back while a region is open, with the same look a theme gives its
@@ -494,27 +490,8 @@ class SiteRegion extends I18NMixin(LitElement) {
   }
 
   // the HTML of one region record, or null
-  async _fetchRecord(record) {
-    // a record kept in this browser's copy (the demo) carries its content
-    if (record && typeof record.content === "string") {
-      return record.content;
-    }
-    if (
-      !record ||
-      typeof record.location !== "string" ||
-      !RECORD_LOCATION.test(record.location)
-    ) {
-      return null;
-    }
-    try {
-      const response = await fetch(`_config/${record.location}`, {
-        method: "GET",
-        priority: "low",
-      });
-      return response.ok ? await response.text() : null;
-    } catch {
-      return null;
-    }
+  _fetchRecord(record) {
+    return fetchRegionContent(record);
   }
 
   _wrapper(content, entityId = null) {

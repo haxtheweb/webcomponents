@@ -2,6 +2,7 @@ import { expect } from "@open-wc/testing";
 import { analyzeSite } from "../lib/core/insights/insights-analyzer.js";
 import {
   loadInsights,
+  fetchInsightsRegions,
   loadInsightsSpec,
   splitSiteExportHtml,
   resolveSiteUrls,
@@ -420,6 +421,7 @@ describe("insights-loader: loadInsights", () => {
         spec,
         baseUrl: BASE_URL,
         publicChecks: false,
+        regions: false,
         now: NOW,
         mode: "main",
       });
@@ -435,5 +437,91 @@ describe("insights-loader: loadInsights", () => {
     expect(seen).to.have.length(1);
     expect(seen[0].url).to.equal(`${API}/v1/site/export/html`);
     expect(seen[0].init.headers.Authorization).to.equal("Bearer test-jwt");
+  });
+});
+
+// haxtheweb/issues#3408: region records are scanned with a whole-site scan,
+// named for their region; on a static host they are the public files
+describe("insights-loader: region records", () => {
+  const RECORDS = {
+    items: [
+      {
+        id: "call-us",
+        title: "Call us",
+        location: "regions/call-us.html",
+        order: 0,
+        metadata: { region: "footerPrimary", visibility: "everywhere" },
+      },
+    ],
+  };
+  const withFetch = async (handler, run) => {
+    const original = globalThis.fetch;
+    const seen = [];
+    globalThis.fetch = async (url, init) => {
+      seen.push(String(url));
+      return handler(String(url), init);
+    };
+    try {
+      return await run(seen);
+    } finally {
+      globalThis.fetch = original;
+    }
+  };
+
+  it("reads the records and their content as scan units", async () => {
+    const urls = resolveSiteUrls({ baseUrl: BASE_URL });
+    const out = await withFetch(
+      (url) =>
+        url.endsWith("_config/entities/regions.json")
+          ? response(200, JSON.stringify(RECORDS), "application/json")
+          : url.endsWith("_config/regions/call-us.html")
+            ? response(200, '<p>Call us</p><img src="map.png">', "text/html")
+            : response(404, ""),
+      () => fetchInsightsRegions(urls),
+    );
+    expect(out.labels).to.deep.equal({
+      "call-us": "Footer region: Call us",
+    });
+    expect(out.pages).to.have.length(1);
+    expect(out.pages[0].item.id).to.equal("call-us");
+    expect(out.pages[0].html).to.include("map.png");
+  });
+
+  it("never fails a scan when the records can't be read", async () => {
+    const urls = resolveSiteUrls({ baseUrl: BASE_URL });
+    const out = await withFetch(
+      () => response(500, ""),
+      () => fetchInsightsRegions(urls),
+    );
+    expect(out).to.deep.equal({ pages: [], labels: {} });
+  });
+
+  it("checks region content in a whole-site scan, named for its region", async () => {
+    const { apiFetch } = fakeFetchers({
+      api: async () =>
+        response(200, buildExport(site.pages.slice(0, 2), "T"), "text/html"),
+    });
+    const results = await withFetch(
+      (url) =>
+        url.endsWith("_config/entities/regions.json")
+          ? response(200, JSON.stringify(RECORDS), "application/json")
+          : url.endsWith("_config/regions/call-us.html")
+            ? response(200, '<p>Call us</p><img src="map.png">', "text/html")
+            : response(404, ""),
+      () =>
+        loadInsights({
+          manifest: site.manifest,
+          spec,
+          baseUrl: BASE_URL,
+          fetchImpl: apiFetch,
+          publicChecks: false,
+          reportPageCheck: false,
+          now: NOW,
+          mode: "main",
+        }),
+    );
+    expect(results.totals.pages).to.equal(3);
+    const row = results.accessibility.altRows.find((r) => r.file === "map.png");
+    expect(row.pageTitle).to.equal("Footer region: Call us");
   });
 });

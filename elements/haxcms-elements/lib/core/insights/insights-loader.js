@@ -14,7 +14,10 @@
  *  4. in parallel with 3, public files fetched without credentials, the way
  *     a crawler sees them: <origin>/robots.txt, <site>/llms.txt and one page
  *     URL (<site>/<slug>) for the readable-without-JavaScript check
- *  5. the analyzer, in a module worker or on the main thread
+ *  5. for the whole site, the region records and their content
+ *     (site-regions.js: the site API on a live server, the files on a static
+ *     host), scanned with the pages (haxtheweb/issues#3408)
+ *  6. the analyzer, in a module worker or on the main thread
  *     (insights-worker.js)
  * Progress goes to onProgress({ phase, done, total, message }) with phases
  * "spec", "fetch", "analyze", "done".
@@ -25,6 +28,11 @@ import {
 } from "../utils/site-api-auth-fetch.js";
 import { runInsights } from "./insights-worker.js";
 import { reportPageCheckFromHtml } from "../utils/haxcms-page-check-report.js";
+import {
+  fetchRegionRecords,
+  fetchRegionContent,
+  REGION_LABELS,
+} from "../utils/site-regions.js";
 
 let specPromise = null;
 
@@ -367,6 +375,49 @@ export async function fetchInsightsPages(o) {
 }
 
 /**
+ * The site's region records as scan units: region content is checked like
+ * page content (alt text, links, media), and named for its region so a
+ * finding says where it is. Never fails the scan: a site whose records
+ * can't be read is scanned without them.
+ * @param {Object} urls resolveSiteUrls()
+ * @returns {Promise<{pages: Array, labels: Object}>} pages like
+ *   fetchInsightsPages' ({ html, item }); labels { <record id>: "Footer
+ *   region: Call us" }
+ */
+export async function fetchInsightsRegions(urls) {
+  const pages = [];
+  const labels = {};
+  try {
+    const records = await fetchRegionRecords(urls.siteBase);
+    for (const record of records) {
+      const html = await fetchRegionContent(record, urls.siteBase);
+      if (typeof html !== "string") {
+        continue;
+      }
+      const name =
+        record.metadata && typeof record.metadata.region === "string"
+          ? record.metadata.region
+          : "";
+      const region = REGION_LABELS[name] || name || "Region";
+      const title = typeof record.title === "string" ? record.title : "";
+      labels[record.id] = title ? `${region} region: ${title}` : region;
+      pages.push({
+        html,
+        item: {
+          id: record.id,
+          slug: "",
+          title,
+          metadata: { published: true, hideInMenu: true },
+        },
+      });
+    }
+  } catch {
+    return { pages: [], labels: {} };
+  }
+  return { pages, labels };
+}
+
+/**
  * Page HTML only, no analyzer: site.json (store's unless passed), the target
  * pages and their bodies, through the same requests as loadInsights().
  * @param {Object} opts scope, rootId, manifest, fetchImpl, signal,
@@ -416,6 +467,8 @@ export async function loadInsightsPages(opts = {}) {
  * @param {number} [opts.concurrency] per-page requests at once (default 4)
  * @param {boolean} [opts.reportPageCheck] report each page's page check to
  *   the backend for the workbench (default true)
+ * @param {boolean} [opts.regions] scan the site's region records with a
+ *   whole-site scan (default true)
  */
 export async function loadInsights(opts = {}) {
   const scope = opts.scope === "branch" ? "branch" : "site";
@@ -484,8 +537,14 @@ export async function loadInsights(opts = {}) {
       "insights",
     ).catch(() => {});
   }
+  // region content shows across the site, so the whole-site scan checks it
+  // too (not the page-check report above: a region is not a page)
+  const regions =
+    scope === "site" && opts.regions !== false
+      ? await fetchInsightsRegions(urls)
+      : { pages: [], labels: {} };
   const results = await runInsights({
-    pages,
+    pages: pages.concat(regions.pages),
     manifest,
     spec,
     options: {
@@ -494,6 +553,7 @@ export async function loadInsights(opts = {}) {
       basePath: urls.basePath,
       scope: { mode: scope, rootId: scope === "branch" ? opts.rootId : null },
       extras,
+      regions: regions.labels,
     },
     onProgress: (p) =>
       progress(

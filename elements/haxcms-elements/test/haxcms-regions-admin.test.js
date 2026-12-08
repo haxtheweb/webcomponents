@@ -245,4 +245,97 @@ describe("haxcms-regions-admin", () => {
     expect(calls.length).to.equal(0);
     expect(row(el, "lost")).to.exist;
   });
+
+  // region content is apart from the pages, so this page has its own
+  // search over the records' text and titles
+  describe("search", () => {
+    const search = async (el, value) => {
+      const field = el.shadowRoot.querySelector("simple-fields-field.search");
+      field.value = value;
+      field.dispatchEvent(
+        new CustomEvent("value-changed", { detail: { value } }),
+      );
+      await waitUntil(() => el._texts !== null && !el._reading, "read");
+      await el.updateComplete;
+    };
+
+    beforeEach(() => {
+      store.regionRecords = RECORDS.map((r) =>
+        Object.assign({}, r, {
+          content:
+            r.id === "call-us"
+              ? "<p>Phone the <strong>front desk</strong> at 555-0100.</p><script>bad()</script>"
+              : `<p>${r.title}</p>`,
+        }),
+      );
+    });
+
+    it("is a labelled simple-fields search field", async () => {
+      const el = await regions();
+      const field = el.shadowRoot.querySelector("simple-fields-field.search");
+      expect(field).to.exist;
+      expect(field.getAttribute("type")).to.equal("search");
+      expect(field.getAttribute("label")).to.equal("Search region content");
+    });
+
+    it("finds records by the words in their content, with the match marked", async () => {
+      const el = await regions();
+      await search(el, "front desk");
+      const rows = Array.from(el.shadowRoot.querySelectorAll("li"));
+      expect(
+        rows.map((li) => li.getAttribute("data-region-entity")),
+      ).to.deep.equal(["call-us"]);
+      expect(rows[0].querySelector(".snippet mark").textContent).to.equal(
+        "front desk",
+      );
+      expect(rows[0].querySelector(".snippet").textContent).to.include(
+        "555-0100",
+      );
+      // only regions with a match are listed
+      expect(
+        Array.from(el.shadowRoot.querySelectorAll("section[data-region]")).map(
+          (s) => s.getAttribute("data-region"),
+        ),
+      ).to.deep.equal(["footerPrimary"]);
+      expect(
+        el.shadowRoot.querySelector(".search-status").textContent.trim(),
+      ).to.equal("1 found for “front desk”");
+    });
+
+    it("matches titles too, ignoring case", async () => {
+      const el = await regions();
+      await search(el, "UNIT BANNER");
+      expect(
+        Array.from(el.shadowRoot.querySelectorAll("li")).map((li) =>
+          li.getAttribute("data-region-entity"),
+        ),
+      ).to.deep.equal(["unit-banner"]);
+    });
+
+    it("says when nothing matches, and shows every region again when cleared", async () => {
+      const el = await regions();
+      await search(el, "nowhere at all");
+      expect(el.shadowRoot.querySelectorAll("li").length).to.equal(0);
+      expect(
+        el.shadowRoot.querySelector(".search-status").textContent.trim(),
+      ).to.equal("Nothing in your regions matches “nowhere at all”.");
+      await search(el, "");
+      expect(
+        el.shadowRoot.querySelectorAll("section[data-region]").length,
+      ).to.equal(7);
+    });
+
+    it("reads content as text: no script in it runs or shows", async () => {
+      const el = await regions();
+      await search(el, "bad");
+      expect(el.shadowRoot.querySelectorAll("li").length).to.equal(0);
+      expect(el.shadowRoot.querySelector("script")).to.equal(null);
+    });
+
+    it("passes an axe audit while showing matches", async () => {
+      const el = await regions();
+      await search(el, "front desk");
+      await expect(el).to.be.accessible();
+    });
+  });
 });

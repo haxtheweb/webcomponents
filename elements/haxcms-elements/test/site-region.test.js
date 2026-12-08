@@ -1,6 +1,10 @@
 import { expect, fixture, html, waitUntil } from "@open-wc/testing";
 import { store } from "../lib/core/haxcms-site-store.js";
-import { regionsForPage } from "../lib/core/utils/site-regions.js";
+import {
+  regionsForPage,
+  fetchRegionRecords,
+  fetchRegionContent,
+} from "../lib/core/utils/site-regions.js";
 import "../lib/ui-components/layout/site-region.js";
 
 // Regions on a page (haxtheweb/issues#3408). The resolve cases are a copy
@@ -159,5 +163,89 @@ describe("site-region", () => {
     await el.updateComplete;
     await new Promise((resolve) => requestAnimationFrame(resolve));
     expect(entityIds(el)).to.deep.equal([]);
+  });
+});
+
+// haxtheweb/issues#3408: a live HAXcms server never serves _config as files,
+// so records come from the site API there and from the files elsewhere
+describe("site-regions reads", () => {
+  let original;
+  let context;
+  let seen;
+  const reply = (body, status = 200) =>
+    new Response(typeof body === "string" ? body : JSON.stringify(body), {
+      status,
+    });
+  beforeEach(() => {
+    original = globalThis.fetch;
+    context = globalThis.HAXCMSContext;
+    seen = [];
+  });
+  afterEach(() => {
+    globalThis.fetch = original;
+    globalThis.HAXCMSContext = context;
+  });
+  const record = {
+    id: "call-us",
+    title: "Call us",
+    location: "regions/call-us.html",
+    order: 0,
+    metadata: { region: "footerPrimary", visibility: "everywhere" },
+  };
+
+  for (const backend of ["php", "nodejs"]) {
+    it(`reads the site API on a live ${backend} server`, async () => {
+      globalThis.HAXCMSContext = backend;
+      globalThis.fetch = async (url) => {
+        seen.push(String(url));
+        return String(url).includes("/call-us")
+          ? reply({ status: 200, data: { ...record, content: "<p>Hi</p>" } })
+          : reply({ status: 200, data: { items: [record, { id: "../x" }] } });
+      };
+      expect(await fetchRegionRecords()).to.deep.equal([record]);
+      expect(await fetchRegionContent(record)).to.equal("<p>Hi</p>");
+      expect(seen).to.deep.equal([
+        "x/api/v1/entities/region?limit=500",
+        "x/api/v1/entities/region/call-us",
+      ]);
+    });
+  }
+
+  it("reads the public files on a static host", async () => {
+    globalThis.HAXCMSContext = "published";
+    globalThis.fetch = async (url) => {
+      seen.push(String(url));
+      return String(url).endsWith(".html")
+        ? reply("<p>Hi</p>")
+        : reply({ items: [record] });
+    };
+    expect(await fetchRegionRecords()).to.deep.equal([record]);
+    expect(await fetchRegionContent(record)).to.equal("<p>Hi</p>");
+    expect(seen).to.deep.equal([
+      "_config/entities/regions.json",
+      "_config/regions/call-us.html",
+    ]);
+  });
+
+  it("answers no records and no content when a read fails", async () => {
+    globalThis.HAXCMSContext = "php";
+    globalThis.fetch = async () => reply("", 404);
+    expect(await fetchRegionRecords()).to.deep.equal([]);
+    expect(await fetchRegionContent(record)).to.equal(null);
+  });
+
+  it("never reads a record whose id or location is not one storage makes", async () => {
+    globalThis.HAXCMSContext = "published";
+    globalThis.fetch = async (url) => {
+      seen.push(String(url));
+      return reply("<p>x</p>");
+    };
+    expect(
+      await fetchRegionContent({ id: "../x", location: "a.html" }),
+    ).to.equal(null);
+    expect(
+      await fetchRegionContent({ id: "ok", location: "../secrets.html" }),
+    ).to.equal(null);
+    expect(seen).to.deep.equal([]);
   });
 });
