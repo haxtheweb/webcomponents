@@ -138,6 +138,7 @@ class HAXConfirmDialog extends I18NMixin(DDD) {
             type="button"
             class="hax-ui-btn ghost"
             data-action="cancel"
+            data-testid="hax-confirm-dialog-cancel"
             autofocus
             @click=${this._cancelTap}
           >
@@ -150,6 +151,7 @@ class HAXConfirmDialog extends I18NMixin(DDD) {
           <button
             type="button"
             data-action="confirm"
+            data-testid="hax-confirm-dialog-confirm"
             class="hax-ui-btn ${
               this.destructive ? "danger-fill destructive" : "primary"
             }"

@@ -198,6 +198,8 @@ The HAX ecosystem uses a sophisticated build pipeline optimized for unbundled Ja
 
 - **Poll, don't sleep**: a test waits for the condition it needs (`waitUntil`, an event, `el.updateComplete`), never a fixed `aTimeout(n)`, `new Promise((r) => setTimeout(r, n))` or `waitForTimeout(n)`. `yarn lint:rules` and the `rule-checks` workflow fail when a test file gains one; sleeps that predate the rule are in `scripts/test-sleeps.baseline.json`, which only shrinks (after removing some, run `node scripts/rule-checks.mjs test-sleeps --update-baseline`).
 
+- **Test IDs are a contract with scripts** (praw RULES.md `85995bb2`, haxtheweb/issues#3478): Playwright tests and the tutorial video scripts find controls with `getByRole` first; a control with no stable accessible name (a label that changes, like Save/Saving, or one shared confirm button), a repeated control or a drag target gets a `data-testid`. Name it `<element>-<control>` in kebab-case, never translated, only inside shadow DOM or app/admin UI (never on the host or light DOM of an authorable element), and write each one once per element. Renaming or removing one is a breaking change for the scripts. `node scripts/rule-checks.mjs test-ids` (in `yarn lint:rules`) fails a test ID that breaks the naming or repeats in a file.
+
 - **Monorepo testing**:
   ```bash
   npm run test --filter <component_name>

@@ -103,6 +103,14 @@
  *     base class it imports (praw RULES.md, DDD Layers); BLOCK_EXEMPT lists
  *     the exceptions with their reason
  *
+ *   node scripts/rule-checks.mjs test-ids
+ *     Test IDs Are a Contract With Scripts (praw RULES.md 85995bb2,
+ *     haxtheweb/issues#3478): every data-testid an element file writes is
+ *     kebab-case, starts with a tag that file defines (<element>-<control>)
+ *     and is written once in that file, so getByTestId() finds one control.
+ *     A repeated control (a list of blocks) puts what makes it unique in the
+ *     ID with a template part, e.g. hax-gizmo-browser-popular-${gizmo.tag}.
+ *
  *   Browser Support (non-Baseline APIs) is compared per changed file by
  *   scripts/baseline-apis-check.mjs, which needs ESLint, in the build workflow.
  *
@@ -589,6 +597,44 @@ export function registryFindings(registry, demo, exists) {
   return out;
 }
 
+/* ---------- Test IDs Are a Contract With Scripts ---------- */
+// praw RULES.md 85995bb2 (haxtheweb/issues#3478). Playwright scripts and the
+// automated tutorial videos find a control with getByTestId(), which wants
+// exactly one match: a test ID is <element>-<control>, kebab-case, and an
+// element file writes each one once. Template parts (${...}) are what make a
+// repeated control unique, so they count as one kebab-case word here.
+const TEST_ID_ATTR = /data-testid=(?:"([^"\n]*)"|'([^'\n]*)')/g;
+const TAG_DEFINED =
+  /static\s+get\s+tag\s*\(\s*\)\s*\{\s*return\s+["']([a-z][a-z0-9-]*)["']|customElements\.define\(\s*["']([a-z][a-z0-9-]*)["']/g;
+
+export function testIdFindings(file, text) {
+  const out = [];
+  const tags = [...text.matchAll(TAG_DEFINED)].map((m) => m[1] || m[2]);
+  const seen = new Map();
+  for (const m of text.matchAll(TEST_ID_ATTR)) {
+    const value = m[1] ?? m[2];
+    const line = text.slice(0, m.index).split("\n").length;
+    const shape = value.replace(/\$\{[^}]*\}/g, "x");
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(shape)) {
+      out.push(
+        `${file}:${line}: data-testid "${value}" is not kebab-case <element>-<control>`,
+      );
+    } else if (tags.length && !tags.some((t) => shape.startsWith(`${t}-`))) {
+      out.push(
+        `${file}:${line}: data-testid "${value}" does not start with the element it is in (${tags.join(", ")}-)`,
+      );
+    }
+    if (seen.has(value)) {
+      out.push(
+        `${file}:${line}: data-testid "${value}" is already written on line ${seen.get(value)}; each control needs its own ID`,
+      );
+    } else {
+      seen.set(value, line);
+    }
+  }
+  return out;
+}
+
 /* ---------- counted checks: per-file counts against a baseline that only shrinks ---------- */
 const COUNTED = {
   "test-sleeps": {
@@ -818,6 +864,18 @@ function run(check, args, root = ROOT) {
     }
     return blockFindings(schemas, sources);
   }
+  if (check === "test-ids") {
+    const out = [];
+    for (const f of tracked(root, [
+      "elements/*/*.js",
+      "elements/*/lib/**/*.js",
+    ])) {
+      if (/\/test\/|\/demo\/|\.min\.js$/.test(f)) continue;
+      const text = fs.readFileSync(path.join(root, f), "utf8");
+      if (text.includes("data-testid")) out.push(...testIdFindings(f, text));
+    }
+    return out;
+  }
   if (check === "whats-new") {
     // What's New entries are valid and lib/whats-new matches them
     // (haxtheweb/issues#3172, elements/app-hax/whats-new/README.md)
@@ -905,12 +963,13 @@ if (isMain) {
           "wc-registry",
           "whats-new",
           "ddd-block",
+          "test-ids",
           ...Object.keys(COUNTED),
         ]
       : [check];
   if (!check) {
     console.error(
-      `usage: node scripts/rule-checks.mjs <typescript|element-bundlers|node-version|package-names|themes|secrets|model-calls|wc-registry|whats-new|ddd-block|${Object.keys(COUNTED).join("|")}|all> [--base <ref>] [--update-baseline]`,
+      `usage: node scripts/rule-checks.mjs <typescript|element-bundlers|node-version|package-names|themes|secrets|model-calls|wc-registry|whats-new|ddd-block|test-ids|${Object.keys(COUNTED).join("|")}|all> [--base <ref>] [--update-baseline]`,
     );
     process.exit(2);
   }
