@@ -250,6 +250,45 @@ export class SiteRegionEditor extends I18NMixin(LitElement) {
   }
 
   /**
+   * Start on one record: the one asked for from Appearance › Regions
+   * (haxtheweb/issues#3408). Once the records have loaded, HAX works in its
+   * body (and puts focus in it, as it does for a block it is given) and it
+   * scrolls into view.
+   * @param {string} key the record's id
+   * @returns {boolean} whether this region has it
+   */
+  async focusRecord(key) {
+    const row = (this._rows || []).find((r) => r.key === key);
+    if (!row) {
+      return false;
+    }
+    // HAX focuses a body as it loads its content: wait for the records to
+    // load, so the one asked for is where HAX ends up
+    await Promise.all(
+      this._rows
+        .filter((r) => !r.imported)
+        .map(
+          (r) =>
+            new Promise((resolve) => {
+              r.body.addEventListener("hax-body-content-ready", resolve, {
+                once: true,
+              });
+              setTimeout(resolve, 2000);
+            }),
+        ),
+    );
+    this._activate(row.body);
+    await this.updateComplete;
+    const section = this.shadowRoot.querySelector(
+      `section[data-region-entity="${CSS.escape(key)}"]`,
+    );
+    if (section) {
+      section.scrollIntoView({ block: "center" });
+    }
+    return true;
+  }
+
+  /**
    * Make this record's body the one HAX works in, and its block (the one
    * pointed at, else the one HAX had in it, else its first) the active
    * node: HAX inserts next to the active node, so an active node left in

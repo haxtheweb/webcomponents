@@ -270,8 +270,16 @@ export const SITE_ADMIN_SECTIONS = [
       {
         key: "regions",
         labelKey: "regions",
+        descriptionKey: "regionsDescription",
         icon: HaxUiAdminIcons.regions,
-        anchor: "regions",
+        route: "regions",
+        // what each region shows, and where; edited where it shows
+        // (haxtheweb/issues#3408), gated like the region editor
+        capability: "outlineDesigner",
+        tag: "haxcms-regions-admin",
+        load: () => import("../haxcms-regions-admin.js"),
+        footer: "none",
+        fill: true,
       },
     ],
   },

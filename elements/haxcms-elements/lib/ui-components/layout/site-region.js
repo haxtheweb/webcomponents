@@ -310,8 +310,43 @@ class SiteRegion extends I18NMixin(LitElement) {
         Promise.resolve().then(() => this._updateAvailable());
       }),
     );
+    // a record asked for away from the page (Appearance › Regions): this
+    // region opens it once it is drawn on the page asked for. Registered
+    // after the records autorun, so the page's records are set first
+    this.__disposer.push(
+      autorun(() => {
+        toJS(store.regionEditRequest);
+        toJS(store.activeId);
+        toJS(store.regionRecords);
+        Promise.resolve().then(() => this._takeEditRequest());
+      }),
+    );
     if (store && typeof store.loadRegionRecords === "function") {
       store.loadRegionRecords();
+    }
+  }
+
+  // open the record asked for, if it is this region's to open now
+  async _takeEditRequest() {
+    const request = store.regionEditRequest;
+    if (
+      !request ||
+      request.name !== this.name ||
+      this.editing ||
+      !this.available ||
+      !this.isConnected ||
+      (request.pageId && store.activeId !== request.pageId) ||
+      // a copy the theme hides (one per breakpoint) leaves it to the shown one
+      this.getClientRects().length === 0
+    ) {
+      return;
+    }
+    store.regionEditRequest = null;
+    this.scrollIntoView({ block: "center" });
+    await this._openEditor();
+    const editor = this.querySelector("site-region-editor");
+    if (editor && request.id) {
+      await editor.focusRecord(request.id);
     }
   }
 
@@ -346,6 +381,9 @@ class SiteRegion extends I18NMixin(LitElement) {
   }
 
   updated(changedProperties) {
+    if (changedProperties.has("available") && this.available) {
+      this._takeEditRequest();
+    }
     if (
       changedProperties.has("contentItemIds") ||
       changedProperties.has("records")

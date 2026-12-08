@@ -260,6 +260,10 @@ class Store {
     // the region being edited in place, or null: one thing is editable at a
     // time, the page or one region
     this.regionEditing = null;
+    // a region record to open where it shows ({ name, id, pageId }), asked for away
+    // from the page (Appearance › Regions); the site-region drawing that
+    // region on the page opens it, or it lapses
+    this.regionEditRequest = null;
     this.pageAllowed = false;
     this.activeItemContent = "";
     this.themeElement = null;
@@ -320,6 +324,7 @@ class Store {
       regionData: computed, // get the active region data from manifest + activeId
       regionRecords: observable.ref, // region records from the site's _config (#3408)
       regionEditing: observable, // the region name being edited in place, or null
+      regionEditRequest: observable.ref, // { name, id, pageId } to open where it shows
       entityData: computed, // get entity data from manifest
       homeLink: computed,
       activeId: observable, // this affects all state changes associated to activeItem
@@ -376,6 +381,34 @@ class Store {
    * Load the site's region records once (haxtheweb/issues#3408); force
    * reloads them, after a region is saved. Resolves to the records.
    */
+  /**
+   * Open a region record where it shows: the theme's site-region for that
+   * region takes the request once the page asked for is in view. A theme
+   * that doesn't draw the region leaves it, and it lapses with a toast.
+   * @param {Object} where { name, id, pageId }: the region, the record to
+   *   start on (or null) and the page it is opened on (or null for any)
+   * @param {string} lapsed what the toast says when nothing took it
+   * @param {number} wait how long a site-region has to take it
+   */
+  requestRegionEdit(where, lapsed = "", wait = 6000) {
+    const request = {
+      name: where && where.name ? where.name : "",
+      id: where && where.id ? where.id : null,
+      pageId: where && where.pageId ? where.pageId : null,
+    };
+    this.regionEditRequest = request;
+    clearTimeout(this.__regionEditLapse);
+    this.__regionEditLapse = setTimeout(() => {
+      if (this.regionEditRequest === request) {
+        this.regionEditRequest = null;
+        if (lapsed) {
+          this.toast(lapsed, 5000, { hat: "error" });
+        }
+      }
+    }, wait);
+    return request;
+  }
+
   loadRegionRecords(force = false) {
     if (!force && this.__regionRecordsLoad) {
       return this.__regionRecordsLoad;
