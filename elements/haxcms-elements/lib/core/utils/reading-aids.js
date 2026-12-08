@@ -413,7 +413,8 @@ export function startMedia(el) {
  * Reads pieces of a page aloud one after another, marking the piece and,
  * where the voice reports it, the word being read, and keeping the piece in
  * view. state is "idle", "playing", "paused", "media" (stopped at a video or
- * audio, waiting to play it or skip it) or "watching" (it's playing);
+ * audio, waiting to play it or skip it), "watching" (it's playing) or,
+ * with holdAtEnd set, "ended" (read to the end; Back still works there);
  * onChange hears every change, and onPiece hears the index of each piece
  * as it starts (-1 once reading stops).
  */
@@ -428,6 +429,8 @@ export class ReadAloud {
     this._rate = 1;
     this._voice = null;
     this._untilEnded = null;
+    /** wait in "ended" after the last piece, instead of stopping */
+    this.holdAtEnd = false;
   }
 
   /**
@@ -492,7 +495,12 @@ export class ReadAloud {
       return;
     }
     if (this._index + 1 >= this._blocks.length) {
-      this.stop();
+      // past the last piece: the end of the page
+      if (this.holdAtEnd && this.state !== "ended") {
+        this._goTo(this._blocks.length);
+      } else {
+        this.stop();
+      }
       return;
     }
     this.jumpTo(this._index + 1);
@@ -503,7 +511,9 @@ export class ReadAloud {
     if (this.state === "idle") {
       return;
     }
-    this.jumpTo(Math.max(this._index - 1, 0));
+    this.jumpTo(
+      Math.min(Math.max(this._index - 1, 0), this._blocks.length - 1),
+    );
   }
 
   /** the index of the piece being read, or -1 */
@@ -521,6 +531,11 @@ export class ReadAloud {
     if (this.state === "idle" || !this._blocks[index]) {
       return;
     }
+    this._goTo(index);
+  }
+
+  // leave the piece being read for another (or the end, past the last)
+  _goTo(index) {
     if (this.state === "watching") {
       pauseMedia(this._blocks[this._index].el);
     }
@@ -532,7 +547,9 @@ export class ReadAloud {
       synth.resume();
     }
     this._index = index;
-    this._set("playing");
+    if (index < this._blocks.length) {
+      this._set("playing");
+    }
     this._speak(this._run);
   }
 
@@ -633,6 +650,12 @@ export class ReadAloud {
   _speak(run) {
     const block = this._blocks[this._index];
     if (!block) {
+      if (this.holdAtEnd && this._blocks.length) {
+        this._mark(null, null);
+        this._index = this._blocks.length;
+        this._set("ended");
+        return;
+      }
       this.stop();
       return;
     }

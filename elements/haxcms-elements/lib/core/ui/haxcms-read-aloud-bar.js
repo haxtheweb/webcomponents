@@ -3,7 +3,9 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { LitElement, html, css } from "lit";
+import { HaxUiAdminSimpleFields } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
+import "@haxtheweb/simple-fields/lib/simple-fields-field.js";
 
 /**
  * `haxcms-read-aloud-bar`
@@ -11,7 +13,9 @@ import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
  * aloud: what's being read, where it is (3 of 24), and back, play / pause,
  * next and stop, so the reader never has to go back to the Aa panel. At a
  * video or audio clip it offers Play it and Skip it; while the clip plays,
- * Pause it and Carry on reading.
+ * Pause it and Carry on reading. At the end of a page it offers the next
+ * one; "Keep going to the next page" makes that happen by itself, so a
+ * site can be listened to like a podcast.
  *
  * HAXCMSReadingSettingsMixin puts one on the page when reading starts and
  * takes it away when reading stops; it isn't authored. `reader` is the
@@ -29,7 +33,10 @@ class HAXCMSReadAloudBar extends LitElement {
 
   static get properties() {
     return {
-      /** idle, playing, paused, media or watching (ReadAloud's states) */
+      /**
+       * ReadAloud's states (playing, paused, media, watching, ended), or
+       * turning while the next page loads
+       */
       state: { type: String },
       /** the piece being read, counted from 0 (-1 when none) */
       index: { type: Number },
@@ -39,6 +46,8 @@ class HAXCMSReadAloudBar extends LitElement {
       text: { type: String },
       /** what reading stopped at, said for screen readers ("" when not stopped) */
       status: { type: String },
+      /** go on to the next page by itself at the end of each one */
+      autoNext: { type: Boolean },
       /** the strings to show, from the theme's reading strings */
       t: { type: Object },
     };
@@ -51,6 +60,7 @@ class HAXCMSReadAloudBar extends LitElement {
     this.count = 0;
     this.text = "";
     this.status = "";
+    this.autoNext = false;
     this.t = {};
     /** the theme reading aloud (has readAloudPause and the rest) */
     this.reader = null;
@@ -95,11 +105,19 @@ class HAXCMSReadAloudBar extends LitElement {
     }
   }
 
-  _btn(icon, label, method, testid, cls = "") {
+  _autoNext(e) {
+    const on = !!(e.detail && e.detail.value);
+    // it also reports the value it was drawn with
+    if (on !== this.autoNext && this.reader) {
+      this.reader.readAloudSetAutoNext(on);
+    }
+  }
+
+  _btn(icon, label, method, control, cls = "") {
     return html`<button
       type="button"
       class="${cls}"
-      data-testid="${testid}"
+      data-testid="haxcms-read-aloud-bar-${control}"
       title="${label}"
       @click="${() => this._call(method)}"
     >
@@ -116,7 +134,7 @@ class HAXCMSReadAloudBar extends LitElement {
           "av:pause",
           t.readingPause,
           "readAloudPause",
-          "reading-aloud-bar-pause",
+          "pause",
           "main",
         );
       case "media":
@@ -124,7 +142,15 @@ class HAXCMSReadAloudBar extends LitElement {
           "av:play-circle-outline",
           t.readingPlayVideo,
           "readAloudPlayMedia",
-          "reading-aloud-bar-media-play",
+          "media-play",
+          "main",
+        );
+      case "ended":
+        return this._btn(
+          "icons:arrow-forward",
+          t.readingNextPage,
+          "readAloudNextPage",
+          "next-page",
           "main",
         );
       case "watching":
@@ -132,7 +158,7 @@ class HAXCMSReadAloudBar extends LitElement {
           "av:pause-circle-outline",
           t.readingPauseMedia,
           "readAloudHoldMedia",
-          "reading-aloud-bar-media-pause",
+          "media-pause",
           "main",
         );
       default:
@@ -140,7 +166,7 @@ class HAXCMSReadAloudBar extends LitElement {
           "av:play-arrow",
           t.readingResume,
           "readAloudResume",
-          "reading-aloud-bar-resume",
+          "resume",
           "main",
         );
     }
@@ -148,9 +174,9 @@ class HAXCMSReadAloudBar extends LitElement {
 
   render() {
     const t = this.t;
-    const atClip = this.state === "media" || this.state === "watching";
+    const said = ["media", "watching", "ended", "turning"].includes(this.state);
     const where =
-      this.index >= 0 && this.count
+      this.index >= 0 && this.index < this.count
         ? (t.readingBarCount || "{index} of {count}")
             .replace("{index}", this.index + 1)
             .replace("{count}", this.count)
@@ -165,181 +191,207 @@ class HAXCMSReadAloudBar extends LitElement {
         <span class="what">${this.text}</span>
       </p>
       <div class="controls">
-        ${this._btn(
-          "av:skip-previous",
-          t.readingBack,
-          "readAloudPrevious",
-          "reading-aloud-bar-back",
-        )}
-        ${this._main()}
-        ${this._btn(
-          "av:skip-next",
-          this.state === "media"
-            ? t.readingSkipMedia
-            : this.state === "watching"
-              ? t.readingCarryOn
-              : t.readingNext,
-          "readAloudNext",
-          "reading-aloud-bar-next",
-        )}
-        ${this._btn("av:stop", t.readingStop, "readAloudStop", "reading-aloud-bar-stop")}
+        ${
+          this.state === "turning"
+            ? ""
+            : this._btn(
+                "av:skip-previous",
+                t.readingBack,
+                "readAloudPrevious",
+                "back",
+              )
+        }
+        ${this.state === "turning" ? "" : this._main()}
+        ${
+          this.state === "turning" || this.state === "ended"
+            ? ""
+            : this._btn(
+                "av:skip-next",
+                this.state === "media"
+                  ? t.readingSkipMedia
+                  : this.state === "watching"
+                    ? t.readingCarryOn
+                    : t.readingNext,
+                "readAloudNext",
+                "next",
+              )
+        }
+        ${this._btn("av:stop", t.readingStop, "readAloudStop", "stop")}
       </div>
-      <p class="status" role="status">${atClip ? this.status : ""}</p>
+      <simple-fields-field
+        class="hax-ui-simple-field keep-going"
+        type="checkbox"
+        data-testid="haxcms-read-aloud-bar-auto-next"
+        label="${t.readingAutoNext}"
+        .value="${this.autoNext}"
+        @value-changed="${this._autoNext}"
+      ></simple-fields-field>
+      <p class="status" role="status">${said ? this.status : ""}</p>
     </div>`;
   }
 
   static get styles() {
-    return css`
-      :host {
-        position: fixed;
-        inset-inline: 0;
-        inset-block-end: 0;
-        z-index: calc(var(--ddd-z-sticky, 200) + 1);
-        display: block;
-        font-family: var(--ddd-font-navigation);
-        font-size: var(--ddd-font-size-4xs);
-        line-height: var(--ddd-lh-140);
-      }
-      :host([hidden]) {
-        display: none;
-      }
-      .bar {
-        display: flex;
-        align-items: center;
-        gap: var(--ddd-spacing-3);
-        box-sizing: border-box;
-        min-height: var(--ddd-spacing-12);
-        padding: var(--ddd-spacing-1) var(--ddd-spacing-4);
-        padding-block-end: max(
-          var(--ddd-spacing-1),
-          env(safe-area-inset-bottom, 0px)
-        );
-        border-block-start: var(--ddd-border-xs);
-        border-color: light-dark(
-          var(--ddd-theme-default-limestoneGray),
-          var(--ddd-theme-default-slateGray)
-        );
-        background-color: light-dark(
-          var(--ddd-theme-default-white),
-          var(--ddd-theme-default-coalyGray)
-        );
-        color: light-dark(
-          var(--ddd-theme-default-coalyGray),
-          var(--ddd-theme-default-white)
-        );
-        box-shadow: var(--ddd-boxShadow-sm);
-      }
-      .now {
-        display: flex;
-        flex: 1;
-        align-items: center;
-        gap: var(--ddd-spacing-2);
-        min-width: 0;
-        margin: var(--ddd-spacing-0);
-        --simple-icon-width: var(--ddd-icon-4xs);
-        --simple-icon-height: var(--ddd-icon-4xs);
-      }
-      .now simple-icon-lite {
-        flex: none;
-      }
-      .where {
-        flex: none;
-        font-weight: var(--ddd-font-weight-bold);
-      }
-      .where:empty {
-        display: none;
-      }
-      .what {
-        min-width: 0;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-      .controls {
-        display: flex;
-        flex: none;
-        gap: var(--ddd-spacing-1);
-      }
-      button {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: var(--ddd-spacing-1);
-        min-width: var(--ddd-spacing-9);
-        min-height: var(--ddd-spacing-9);
-        padding: var(--ddd-spacing-1) var(--ddd-spacing-2);
-        border: var(--ddd-border-xs);
-        border-color: light-dark(
-          var(--ddd-theme-default-limestoneGray),
-          var(--ddd-theme-default-slateGray)
-        );
-        border-radius: var(--ddd-radius-sm);
-        background-color: light-dark(
-          var(--ddd-theme-default-white),
-          var(--ddd-theme-default-coalyGray)
-        );
-        color: inherit;
-        font: inherit;
-        font-weight: var(--ddd-font-weight-medium);
-        cursor: pointer;
-        --simple-icon-width: var(--ddd-icon-4xs);
-        --simple-icon-height: var(--ddd-icon-4xs);
-      }
-      button:hover {
-        border-color: currentColor;
-      }
-      button:focus-visible {
-        outline: var(--ddd-focus-ring);
-        outline-offset: var(--ddd-focus-offset);
-      }
-      .status {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        margin: -1px;
-        overflow: hidden;
-        clip-path: inset(50%);
-        white-space: nowrap;
-      }
-      /* a phone: what's read sits above the buttons, and each button puts
-         its name under its icon so the four share the width */
-      @media (max-width: 640px) {
-        .bar {
-          flex-wrap: wrap;
-          gap: var(--ddd-spacing-1) var(--ddd-spacing-2);
-          padding-inline: var(--ddd-spacing-2);
-        }
-        .now {
-          flex-basis: 100%;
-        }
-        .controls {
-          flex: 1;
-        }
-        button {
-          flex: 1 1 0;
-          flex-direction: column;
-          gap: var(--ddd-spacing-0);
-          min-width: 0;
-          padding: var(--ddd-spacing-1);
-          line-height: var(--ddd-lh-120);
-        }
-        .label {
-          font-size: var(--ddd-font-size-4xs);
-          text-align: center;
-          overflow-wrap: anywhere;
-        }
-      }
-      @media (forced-colors: active) {
-        .bar {
-          border-color: CanvasText;
-        }
-      }
-      @media print {
+    return [
+      ...HaxUiAdminSimpleFields,
+      css`
         :host {
+          position: fixed;
+          inset-inline: 0;
+          inset-block-end: 0;
+          z-index: calc(var(--ddd-z-sticky, 200) + 1);
+          display: block;
+          font-family: var(--ddd-font-navigation);
+          font-size: var(--ddd-font-size-4xs);
+          line-height: var(--ddd-lh-140);
+        }
+        :host([hidden]) {
           display: none;
         }
-      }
-    `;
+        .bar {
+          display: flex;
+          align-items: center;
+          gap: var(--ddd-spacing-3);
+          box-sizing: border-box;
+          min-height: var(--ddd-spacing-12);
+          padding: var(--ddd-spacing-1) var(--ddd-spacing-4);
+          padding-block-end: max(
+            var(--ddd-spacing-1),
+            env(safe-area-inset-bottom, 0px)
+          );
+          border-block-start: var(--ddd-border-xs);
+          border-color: light-dark(
+            var(--ddd-theme-default-limestoneGray),
+            var(--ddd-theme-default-slateGray)
+          );
+          background-color: light-dark(
+            var(--ddd-theme-default-white),
+            var(--ddd-theme-default-coalyGray)
+          );
+          color: light-dark(
+            var(--ddd-theme-default-coalyGray),
+            var(--ddd-theme-default-white)
+          );
+          box-shadow: var(--ddd-boxShadow-sm);
+        }
+        .now {
+          display: flex;
+          flex: 1;
+          align-items: center;
+          gap: var(--ddd-spacing-2);
+          min-width: 0;
+          margin: var(--ddd-spacing-0);
+          --simple-icon-width: var(--ddd-icon-4xs);
+          --simple-icon-height: var(--ddd-icon-4xs);
+        }
+        .now simple-icon-lite {
+          flex: none;
+        }
+        .where {
+          flex: none;
+          font-weight: var(--ddd-font-weight-bold);
+        }
+        .where:empty {
+          display: none;
+        }
+        .what {
+          min-width: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+        .controls {
+          display: flex;
+          flex: none;
+          gap: var(--ddd-spacing-1);
+        }
+        .keep-going {
+          flex: none;
+          margin: var(--ddd-spacing-0);
+        }
+        button {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: var(--ddd-spacing-1);
+          min-width: var(--ddd-spacing-9);
+          min-height: var(--ddd-spacing-9);
+          padding: var(--ddd-spacing-1) var(--ddd-spacing-2);
+          border: var(--ddd-border-xs);
+          border-color: light-dark(
+            var(--ddd-theme-default-limestoneGray),
+            var(--ddd-theme-default-slateGray)
+          );
+          border-radius: var(--ddd-radius-sm);
+          background-color: light-dark(
+            var(--ddd-theme-default-white),
+            var(--ddd-theme-default-coalyGray)
+          );
+          color: inherit;
+          font: inherit;
+          font-weight: var(--ddd-font-weight-medium);
+          cursor: pointer;
+          --simple-icon-width: var(--ddd-icon-4xs);
+          --simple-icon-height: var(--ddd-icon-4xs);
+        }
+        button:hover {
+          border-color: currentColor;
+        }
+        button:focus-visible {
+          outline: var(--ddd-focus-ring);
+          outline-offset: var(--ddd-focus-offset);
+        }
+        .status {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          margin: -1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+          white-space: nowrap;
+        }
+        /* a phone: what's read sits above the buttons, and each button puts
+         its name under its icon so the four share the width */
+        @media (max-width: 640px) {
+          .bar {
+            flex-wrap: wrap;
+            gap: var(--ddd-spacing-1) var(--ddd-spacing-2);
+            padding-inline: var(--ddd-spacing-2);
+          }
+          .now {
+            flex-basis: 100%;
+          }
+          .controls {
+            flex: 1 1 100%;
+          }
+          .keep-going {
+            flex-basis: 100%;
+          }
+          button {
+            flex: 1 1 0;
+            flex-direction: column;
+            gap: var(--ddd-spacing-0);
+            min-width: 0;
+            padding: var(--ddd-spacing-1);
+            line-height: var(--ddd-lh-120);
+          }
+          .label {
+            font-size: var(--ddd-font-size-4xs);
+            text-align: center;
+            overflow-wrap: anywhere;
+          }
+        }
+        @media (forced-colors: active) {
+          .bar {
+            border-color: CanvasText;
+          }
+        }
+        @media print {
+          :host {
+            display: none;
+          }
+        }
+      `,
+    ];
   }
 }
 globalThis.customElements.define(HAXCMSReadAloudBar.tag, HAXCMSReadAloudBar);

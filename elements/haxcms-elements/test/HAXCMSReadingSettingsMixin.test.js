@@ -694,7 +694,7 @@ describe("HAXCMSReadingSettingsMixin", () => {
           () =>
             root.activeElement &&
             root.activeElement.getAttribute("data-testid") ===
-              "reading-aloud-bar-media-play",
+              "haxcms-read-aloud-bar-media-play",
           "Play it focused",
         );
         expect(root.querySelector(".where").textContent.trim()).to.equal(
@@ -708,11 +708,13 @@ describe("HAXCMSReadingSettingsMixin", () => {
         );
         expect(
           root
-            .querySelector('[data-testid="reading-aloud-bar-next"]')
+            .querySelector('[data-testid="haxcms-read-aloud-bar-next"]')
             .textContent.trim(),
         ).to.equal("Skip it");
         await expect(bar()).shadowDom.to.be.accessible();
-        root.querySelector('[data-testid="reading-aloud-bar-next"]').click();
+        root
+          .querySelector('[data-testid="haxcms-read-aloud-bar-next"]')
+          .click();
         await waitUntil(() => el._readAloudState === "idle", "read to the end");
         expect(bar()).to.equal(null);
         expect(globalThis.document.body.style.paddingBlockEnd).to.equal(padded);
@@ -742,19 +744,180 @@ describe("HAXCMSReadingSettingsMixin", () => {
         await waitUntil(() => bar() && bar().state === "playing");
         await bar().updateComplete;
         const root = bar().shadowRoot;
-        root.querySelector('[data-testid="reading-aloud-bar-pause"]').click();
+        root
+          .querySelector('[data-testid="haxcms-read-aloud-bar-pause"]')
+          .click();
         expect(el._readAloudState).to.equal("paused");
         await bar().updateComplete;
-        root.querySelector('[data-testid="reading-aloud-bar-resume"]').click();
+        root
+          .querySelector('[data-testid="haxcms-read-aloud-bar-resume"]')
+          .click();
         expect(el._readAloudState).to.equal("playing");
-        root.querySelector('[data-testid="reading-aloud-bar-next"]').click();
+        root
+          .querySelector('[data-testid="haxcms-read-aloud-bar-next"]')
+          .click();
         await waitUntil(() => spoken.length === 2);
         expect(spoken[1].text).to.equal("Two.");
-        root.querySelector('[data-testid="reading-aloud-bar-stop"]').click();
+        root
+          .querySelector('[data-testid="haxcms-read-aloud-bar-stop"]')
+          .click();
         expect(el._readAloudState).to.equal("idle");
         expect(bar()).to.equal(null);
       } finally {
         el.readAloudStop();
+        delete globalThis.speechSynthesis.speak;
+      }
+    });
+
+    it("holds at the end of a page, where back and next still work", async function () {
+      if (!canSpeak()) {
+        this.skip();
+      }
+      const el = await fixture(
+        html`<div>
+          <p>One.</p>
+          <p>Two.</p>
+        </div>`,
+      );
+      const spoken = [];
+      quietVoice(spoken);
+      try {
+        const reader = new ReadAloud();
+        reader.holdAtEnd = true;
+        reader.start(readAloudBlocks([el], say));
+        await waitUntil(() => spoken.length === 1);
+        spoken[0].onend();
+        await waitUntil(() => spoken.length === 2);
+        spoken[1].onend();
+        expect(reader.state).to.equal("ended");
+        // back from the end reads the last piece again
+        reader.previous();
+        await waitUntil(() => spoken.length === 3);
+        expect(spoken[2].text).to.equal("Two.");
+        // next past the last piece is the end, and next there stops
+        reader.next();
+        expect(reader.state).to.equal("ended");
+        reader.next();
+        expect(reader.state).to.equal("idle");
+      } finally {
+        delete globalThis.speechSynthesis.speak;
+      }
+    });
+
+    // a theme reading a page with a page after it; going there swaps in the
+    // next page's content and says so, as the site builder does
+    const twoPages = async () => {
+      const el = await fixture(
+        html`<clean-one><p>Page one ends here.</p></clean-one>`,
+      );
+      await el.updateComplete;
+      const went = [];
+      el._readingNextItem = () =>
+        went.length ? null : { id: "p2", title: "Page two", slug: "page-two" };
+      const before = store.activeId;
+      el.__readingGo = (item) => {
+        went.push(item.slug);
+        store.activeId = item.id;
+        el.innerHTML = "<p>Page two starts here.</p>";
+        globalThis.dispatchEvent(
+          new CustomEvent("json-outline-schema-active-body-changed"),
+        );
+      };
+      const restore = () => {
+        store.activeId = before;
+      };
+      return { el, went, restore };
+    };
+    // a voice that finishes every piece at once
+    const quickVoice = (spoken) => {
+      globalThis.speechSynthesis.speak = (u) => {
+        spoken.push(u);
+        Promise.resolve().then(() => {
+          u.onstart && u.onstart();
+          u.onend && u.onend();
+        });
+      };
+    };
+    const bar = () =>
+      globalThis.document.querySelector("haxcms-read-aloud-bar");
+
+    it("at the end of a page, offers the next one and reads on there", async function () {
+      if (!canSpeak()) {
+        this.skip();
+      }
+      clearPreference("reading.autoNext");
+      const { el, went, restore } = await twoPages();
+      const spoken = [];
+      quickVoice(spoken);
+      try {
+        el.readAloudStart();
+        await waitUntil(() => el._readAloudState === "ended", "end of page");
+        await bar().updateComplete;
+        const root = bar().shadowRoot;
+        expect(root.querySelector(".what").textContent.trim()).to.equal(
+          "End of page. Next: Page two",
+        );
+        expect(root.querySelector(".where").textContent.trim()).to.equal("");
+        await waitUntil(
+          () =>
+            root.activeElement &&
+            root.activeElement.getAttribute("data-testid") ===
+              "haxcms-read-aloud-bar-next-page",
+          "Next page focused",
+        );
+        // nothing moves until the reader says so
+        expect(went).to.deep.equal([]);
+        await expect(bar()).shadowDom.to.be.accessible();
+        root
+          .querySelector('[data-testid="haxcms-read-aloud-bar-next-page"]')
+          .click();
+        expect(went).to.deep.equal(["page-two"]);
+        await waitUntil(
+          () => spoken.some((u) => u.text === "Page two starts here."),
+          "reads the next page from the top",
+        );
+        // the last page: reading stops at its end and the bar goes
+        await waitUntil(() => el._readAloudState === "idle", "stopped");
+        expect(bar()).to.equal(null);
+      } finally {
+        el.readAloudStop();
+        restore();
+        delete globalThis.speechSynthesis.speak;
+      }
+    });
+
+    it("keeps going to the next page by itself when that box is checked", async function () {
+      if (!canSpeak()) {
+        this.skip();
+      }
+      clearPreference("reading.autoNext");
+      const { el, went, restore } = await twoPages();
+      const spoken = [];
+      quietVoice(spoken);
+      try {
+        el.readAloudStart();
+        await waitUntil(() => bar() && spoken.length === 1);
+        await bar().updateComplete;
+        // checked in the bar, it's remembered on this browser
+        const box = bar().shadowRoot.querySelector(
+          '[data-testid="haxcms-read-aloud-bar-auto-next"]',
+        );
+        box.dispatchEvent(
+          new CustomEvent("value-changed", { detail: { value: true } }),
+        );
+        expect(readPreference("reading.autoNext", false)).to.equal(true);
+        expect(el._reading.autoNext).to.equal(true);
+        await waitUntil(() => bar().autoNext === true);
+        spoken[0].onend();
+        await waitUntil(() => went.length === 1, "went on by itself");
+        await waitUntil(
+          () => spoken.some((u) => u.text === "Page two starts here."),
+          "reads the next page",
+        );
+      } finally {
+        el.readAloudStop();
+        restore();
+        clearPreference("reading.autoNext");
         delete globalThis.speechSynthesis.speak;
       }
     });

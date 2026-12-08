@@ -227,6 +227,13 @@ export const HAX_PREFERENCES = {
     default: "",
     schema: { type: "string", maxLength: 300 },
   },
+  // read aloud goes on to the next page by itself at the end of each one
+  "reading.autoNext": {
+    group: "reading",
+    sync: "person",
+    default: false,
+    schema: BOOLEAN,
+  },
   // video and audio
   "media.audioDescription": {
     group: "media",
