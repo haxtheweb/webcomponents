@@ -3470,7 +3470,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
                     "{type}",
                     () => values.type,
                   ),
-                  icon: "hax:code",
+                  icon: "icons:code",
                   tags: ["agent"],
                   value: {
                     target: this,
