@@ -2288,6 +2288,16 @@
       "tags": []
     },
     {
+      "tag": "hax-file-drop-choice",
+      "title": "",
+      "description": "Asks what a dropped file should become, next to where it was dropped, when more than one thing fits: the ways to show it (blocks that present the file, a link) and, where the host can do it, ways to bring its contents in (blocks you edit). \"Always do this for .pdf files\" makes the choice the defa...",
+      "package": "@haxtheweb/hax-body",
+      "import": "@haxtheweb/hax-body/lib/hax-file-drop-choice.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
       "tag": "hax-future-goggles",
       "title": "Hax Future Goggles",
       "description": "The Future Traveler floating with his goggles lit; click him to travel to another time Future is what HAX's search and commands answers to (\"Ok Future\"). This block shows the Future Traveler whose goggles you see it through: he floats, his lenses glow, and every click (or a pick from the row of e...",
@@ -2771,7 +2781,7 @@
     {
       "tag": "haxcms-appearance-admin-dialog",
       "title": "",
-      "description": "The Appearance admin section: theme, palette, branding and regions. Renders inside the one admin dialog (haxcms-site-admin) and implements its section contract: it stages edits against the values loaded from the manifest, reports them with haxcms-admin-section-state, and its save() fires the same...",
+      "description": "The Appearance admin section: theme, palette and branding. What the theme's regions show is Appearance › Regions (haxcms-regions-admin): region records, edited where they show (haxtheweb/issues#3408). Renders inside the one admin dialog (haxcms-site-admin) and implements its section contract: it...",
       "package": "@haxtheweb/haxcms-elements",
       "import": "@haxtheweb/haxcms-elements/lib/core/haxcms-appearance-admin-dialog.js",
       "type": "element",
@@ -3049,6 +3059,26 @@
       "tags": []
     },
     {
+      "tag": "haxcms-read-aloud-bar",
+      "title": "",
+      "description": "A slim player along the bottom of the window while the page is read aloud: what's being read, where it is (3 of 24), and back, play / pause, next and stop, so the reader never has to go back to the Aa panel. At a video or audio clip it offers Play it and Skip it; while the clip plays, Pause it an...",
+      "package": "@haxtheweb/haxcms-elements",
+      "import": "@haxtheweb/haxcms-elements/lib/core/ui/haxcms-read-aloud-bar.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
+      "tag": "haxcms-regions-admin",
+      "title": "",
+      "description": "Appearance › Regions (haxtheweb/issues#3408): every region record of the site, by region, with where it shows. Records are changed where they show: \"Edit on the page\" closes the dialog, goes to a page that shows the record and opens its region there (site-region takes the request through store.re...",
+      "package": "@haxtheweb/haxcms-elements",
+      "import": "@haxtheweb/haxcms-elements/lib/core/haxcms-regions-admin.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
       "tag": "haxcms-seo-admin-dialog",
       "title": "",
       "description": "The SEO admin section: how the site is described and found (SEO group) and who made it (Author group). The \"author\" admin route renders this same element with activeGroup set to \"author\", which opens that group. Renders inside the one admin dialog (haxcms-site-admin) and implements its section co...",
@@ -3224,6 +3254,16 @@
       "description": "",
       "package": "@haxtheweb/app-hax",
       "import": "@haxtheweb/app-hax/lib/v2/admin/haxcms-system-extend.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
+      "tag": "haxcms-system-plugin-page",
+      "title": "",
+      "description": "",
+      "package": "@haxtheweb/app-hax",
+      "import": "@haxtheweb/app-hax/lib/v2/admin/haxcms-system-plugin-page.js",
       "type": "element",
       "haxCapable": false,
       "tags": []
@@ -3811,6 +3851,16 @@
       "tags": []
     },
     {
+      "tag": "lesson-end-cap",
+      "title": "Lesson End Cap",
+      "description": "Closes a lesson (haxtheweb/issues#1135): what was covered (the lesson's pages, from the site outline), the author's key points, a check-in (what the author puts inside, usually a self-reflective-nudge), and where to go next: the next lesson from the outline, a link the author sets, or back to the...",
+      "package": "@haxtheweb/haxcms-elements",
+      "import": "@haxtheweb/haxcms-elements/lib/ui-components/lesson-overview/lesson-end-cap.js",
+      "type": "element",
+      "haxCapable": true,
+      "tags": ["Instructional", "lesson", "summary", "reflection", "wrap-up"]
+    },
+    {
       "tag": "lesson-highlight",
       "title": "Lesson Highlight",
       "description": "Clean presentation of what to expect in an upcoming lesson of instruction",
@@ -3823,7 +3873,7 @@
     {
       "tag": "lesson-overview",
       "title": "Lesson Overview",
-      "description": "Clean presentation of what to expect in an upcoming lesson of instruction",
+      "description": "Opens a lesson (haxtheweb/issues#1135): how long it takes in plain words (\"About 7 minutes\"), what the reader will meet (pages, things to try, video, audio, playlists, images), optional objectives and things to have ready, and a way in from the lesson's own page. Everything is counted in the brow...",
       "package": "@haxtheweb/haxcms-elements",
       "import": "@haxtheweb/haxcms-elements/lib/ui-components/lesson-overview/lesson-overview.js",
       "type": "element",
@@ -6810,9 +6860,19 @@
     {
       "tag": "site-region",
       "title": "",
-      "description": "",
+      "description": "A theme's place for region content (haxtheweb/issues#3408). It shows the site's region records for this region and the active page, each as a .site-region-wrapper in its light DOM, in order. A page drawn on the server (data-haxcms-ssr) already has them; they are kept when the same records resolve...",
       "package": "@haxtheweb/haxcms-elements",
       "import": "@haxtheweb/haxcms-elements/lib/ui-components/layout/site-region.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
+      "tag": "site-region-editor",
+      "title": "",
+      "description": "Edits one region where it sits (haxtheweb/issues#3408): its records for the page in view, each as a HAX body in the region's own place, with its name, where it shows and its order, plus adding and removing records. Save writes every change through the site API's entity record routes (@site/saveEn...",
+      "package": "@haxtheweb/haxcms-elements",
+      "import": "@haxtheweb/haxcms-elements/lib/core/micros/site-region-editor.js",
       "type": "element",
       "haxCapable": false,
       "tags": []
