@@ -604,11 +604,13 @@ npm_publish
 enter ~/haxtheweb/haxcms-mcp/
 git pull --no-rebase --no-edit --autostash origin main || { echo "ERROR: git pull failed in $PWD; stopping"; exit 1; }
 uv run python scripts/sync_specs.py --from ~/haxtheweb/haxcms-nodejs || exit 1
+# version before the generators: docs/tools.md prints the installed package version, so
+# gen_tool_docs must run after uv version or it stamps the previous release
+uv version "$version" || stop "uv version $version failed" "check pyproject.toml and that uv is on PATH (uv --version)"
 uv run python scripts/gen_routes.py || exit 1
 uv run python scripts/gen_tools.py || exit 1
 uv run python scripts/gen_tool_docs.py || exit 1
 node ~/haxtheweb/webcomponents/scripts/release-references.mjs stamp --repos haxcms-mcp --version "$version" || exit 1
-uv version "$version"
 # hand-written Keep a Changelog: open a release section under [Unreleased]
 node -e 'const fs=require("fs");const [v,d]=process.argv.slice(1);const t=fs.readFileSync("CHANGELOG.md","utf8");fs.writeFileSync("CHANGELOG.md",t.replace(/^## \[Unreleased\]$/m,`## [Unreleased]\n\n## [${v}] - ${d}`))' "$version" "$(date +%F)"
 git add -A
