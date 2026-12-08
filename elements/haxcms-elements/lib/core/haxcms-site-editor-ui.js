@@ -3969,6 +3969,9 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       content: "Content",
       files: "Files",
       views: "Views",
+      regionsSection: "Regions",
+      regionsMerlinDescription:
+        "Headers, footers and sidebars: content that shows on more than one page. See what each region holds, search it and jump to it.",
     };
     // falls back to this.t.siteDashboard in render so it can be translated
     this.backText = null;
@@ -5565,6 +5568,41 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       eventName: "super-daemon-element-method",
       path: "CMS/admin/content",
     });
+    // regions are easy to miss: content in a header, footer or sidebar that
+    // shows on many pages (haxtheweb/issues#3408). Searching any of those
+    // words finds the Regions page, which lists them all.
+    if (store.platformAllows("outlineDesigner")) {
+      SuperDaemonInstance.defineOption({
+        title: this.t.adminSection.replace(
+          "{section}",
+          () => this.t.regionsSection,
+        ),
+        icon: HaxUiAdminIcons.regions,
+        tags: [
+          "CMS",
+          "admin",
+          "regions",
+          "region",
+          "header",
+          "footer",
+          "sidebar",
+          "banner",
+          "every page",
+          "site-wide",
+          "appearance",
+          "site settings",
+        ],
+        more: html`<span>${this.t.regionsMerlinDescription}</span>`,
+        value: {
+          target: this,
+          method: "_openAdminRouteFromMerlin",
+          args: ["regions"],
+        },
+        context: "admin",
+        eventName: "super-daemon-element-method",
+        path: "CMS/admin/regions",
+      });
+    }
     SuperDaemonInstance.defineOption({
       title: this.t.adminSection.replace("{section}", () => this.t.views),
       icon: "hax:view-gallery",

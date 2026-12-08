@@ -8,6 +8,8 @@ import {
   HaxUiAdminStyles,
   HaxUiAdminIcons,
 } from "@haxtheweb/d-d-d/lib/HaxUiAdminStyles.js";
+import { HaxUiAdminSimpleFields } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
+import "@haxtheweb/simple-fields/lib/simple-fields-field.js";
 import { MicroFrontendRegistry } from "@haxtheweb/micro-frontend-registry/micro-frontend-registry.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
@@ -15,7 +17,10 @@ import { store } from "./haxcms-site-store.js";
 import { waitForHAXCMSSiteApiRegistryReady } from "./utils/haxcms-site-api-registry.js";
 import { HAXCMSI18NMixin } from "./utils/HAXCMSI18NMixin.js";
 import { adminConfirm } from "./admin/haxcms-admin-confirm.js";
-import { REGION_LABELS } from "./utils/site-regions.js";
+import { REGION_LABELS, fetchRegionContent } from "./utils/site-regions.js";
+
+// characters of a record's text shown on each side of a search match
+const SNIPPET_CONTEXT = 60;
 
 // the standard regions, in the order a page reads them
 const REGION_ORDER = [
@@ -37,6 +42,11 @@ const REGION_ORDER = [
  * store.requestRegionEdit). A record whose page is gone shows nowhere; it
  * can only be deleted here.
  *
+ * Search finds words in the records' content as well as their titles:
+ * region content is kept apart from the pages, so the Content search never
+ * reaches it. The text is read the first time someone searches (the same
+ * reads site-region makes) and is never written.
+ *
  * Reads store.regionRecords (the site's region index, the same list the
  * page draws from) and deletes with @site/deleteEntityRecord. In the demo,
  * a delete is kept in this browser's copy of the records.
@@ -57,6 +67,12 @@ class HAXCMSRegionsAdmin extends HAXCMSI18NMixin(LitElement) {
       busy: { type: String },
       /** region names the theme draws on the page in view */
       _drawn: { state: true },
+      /** what the search field holds */
+      _search: { state: true },
+      /** each record's text, by id, once read for a search */
+      _texts: { state: true },
+      /** the records' text is being read */
+      _reading: { state: true },
     };
   }
 
@@ -67,6 +83,9 @@ class HAXCMSRegionsAdmin extends HAXCMSI18NMixin(LitElement) {
     this.loading = false;
     this.busy = "";
     this._drawn = null;
+    this._search = "";
+    this._texts = null;
+    this._reading = false;
     this.t = this.t || {};
     this.t = {
       ...this.t,
@@ -84,9 +103,9 @@ class HAXCMSRegionsAdmin extends HAXCMSI18NMixin(LitElement) {
       orphan: "Shows nowhere: its page is no longer in the site",
       untitled: "Untitled",
       editOnPage: "Edit on the page",
-      editOnPageLabel: "Edit {title} on the page",
+      editOnPageLabel: "Edit on the page: {title}",
       addOnPage: "Add on the page",
-      addOnPageLabel: "Add to {region} on the page",
+      addOnPageLabel: "Add on the page: {region}",
       deleteRecord: "Delete",
       deleteRecordLabel: "Delete {title}",
       deleteTitle: "Delete this from {region}?",
@@ -97,12 +116,18 @@ class HAXCMSRegionsAdmin extends HAXCMSI18NMixin(LitElement) {
       cancel: "Cancel",
       notOpened:
         "{region} isn't on this page in your theme, so it can't be edited here.",
+      searchRegions: "Search region content",
+      searchReading: "Reading region content…",
+      searchMatches: "{count} found for “{query}”",
+      searchMatchOne: "1 found for “{query}”",
+      searchNone: "Nothing in your regions matches “{query}”.",
     };
   }
 
   static get styles() {
     return [
       ...HaxUiAdminStyles,
+      ...HaxUiAdminSimpleFields,
       css`
         :host {
           display: block;
@@ -189,6 +214,26 @@ class HAXCMSRegionsAdmin extends HAXCMSI18NMixin(LitElement) {
         .none {
           margin: var(--ddd-spacing-2, 8px) 0;
         }
+        .search {
+          display: block;
+          max-width: 480px;
+          margin: 0 0 var(--ddd-spacing-2, 8px);
+        }
+        .search-status {
+          margin: 0 0 var(--ddd-spacing-4, 16px);
+        }
+        .snippet {
+          display: block;
+          margin-top: var(--ddd-spacing-1, 4px);
+          color: var(--hax-ui-text);
+          font-size: var(--hax-ui-admin-font-size-xs);
+          overflow-wrap: anywhere;
+        }
+        .snippet mark {
+          background-color: var(--hax-ui-accent-soft);
+          color: inherit;
+          border-radius: var(--ddd-radius-xs, 2px);
+        }
       `,
     ];
   }
@@ -214,7 +259,95 @@ class HAXCMSRegionsAdmin extends HAXCMSI18NMixin(LitElement) {
     } catch {
       this.records = [];
     }
+    this._texts = null;
     this.loading = false;
+    if (this._query() !== "") {
+      this._readTexts();
+    }
+  }
+
+  /** the search, trimmed and lowercased; "" for none */
+  _query() {
+    return String(this._search || "")
+      .replace(/\s+/g, " ")
+      .trim()
+      .toLowerCase();
+  }
+
+  _onSearch(value) {
+    this._search = typeof value === "string" ? value : "";
+    if (this._query() !== "" && this._texts === null && !this._reading) {
+      this._readTexts();
+    }
+  }
+
+  /**
+   * Read every record's content once, as plain text: parsed in an inert
+   * document, so nothing in it runs or loads.
+   */
+  async _readTexts() {
+    this._reading = true;
+    const records = this.records.slice();
+    const texts = {};
+    const parser = new globalThis.DOMParser();
+    await Promise.all(
+      records.map(async (record) => {
+        const content = await fetchRegionContent(record);
+        const body =
+          typeof content === "string"
+            ? parser.parseFromString(content, "text/html").body
+            : null;
+        // what a reader sees: never script or style text
+        if (body) {
+          body
+            .querySelectorAll("script, style, template, noscript")
+            .forEach((node) => node.remove());
+        }
+        texts[record.id] = body
+          ? String(body.textContent || "")
+              .replace(/\s+/g, " ")
+              .trim()
+          : "";
+      }),
+    );
+    // a reload started while this read: its own read is coming
+    if (records.length === this.records.length) {
+      this._texts = texts;
+    }
+    this._reading = false;
+  }
+
+  /** whether a record's title or content has the search */
+  _matches(record) {
+    const query = this._query();
+    if (query === "") {
+      return true;
+    }
+    const text =
+      this._texts && typeof this._texts[record.id] === "string"
+        ? this._texts[record.id]
+        : "";
+    return `${this._title(record)} ${text}`.toLowerCase().includes(query);
+  }
+
+  /** the content around the first match, with the match marked */
+  _snippet(record) {
+    const query = this._query();
+    const text =
+      this._texts && typeof this._texts[record.id] === "string"
+        ? this._texts[record.id]
+        : "";
+    const at = text.toLowerCase().indexOf(query);
+    if (query === "" || at === -1) {
+      return nothing;
+    }
+    const start = Math.max(0, at - SNIPPET_CONTEXT);
+    const end = Math.min(text.length, at + query.length + SNIPPET_CONTEXT);
+    return html`<span class="snippet"
+      >${start > 0 ? "…" : ""}${text.slice(start, at)}<mark>${text.slice(at, at + query.length)}</mark>${text.slice(at + query.length, end)}${
+        end < text.length ? "…" : ""
+      }</span
+    >`;
   }
 
   /**
@@ -451,6 +584,7 @@ class HAXCMSRegionsAdmin extends HAXCMSI18NMixin(LitElement) {
       <div class="what">
         <span class="title">${title}</span>
         <span class="meta">${this._where(record)}</span>
+        ${this._snippet(record)}
       </div>
       <div class="actions">
         ${
@@ -551,6 +685,39 @@ class HAXCMSRegionsAdmin extends HAXCMSI18NMixin(LitElement) {
     </section>`;
   }
 
+  _renderSearch() {
+    const query = this._query();
+    let status = "";
+    if (query !== "") {
+      if (this._reading || this._texts === null) {
+        status = this.t.searchReading;
+      } else {
+        const count = this.records.filter((record) =>
+          this._matches(record),
+        ).length;
+        status = (
+          count === 0
+            ? this.t.searchNone
+            : count === 1
+              ? this.t.searchMatchOne
+              : this.t.searchMatches
+        )
+          .replace("{count}", () => count)
+          .replace("{query}", () => this._search.trim());
+      }
+    }
+    return html`<simple-fields-field
+        class="hax-ui-simple-field search"
+        type="search"
+        label="${this.t.searchRegions}"
+        autocomplete="off"
+        .value="${this._search}"
+        @value-changed="${(e) =>
+          this._onSearch(e.detail ? e.detail.value : "")}"
+      ></simple-fields-field>
+      <p class="hax-ui-note search-status" role="status">${status}</p>`;
+  }
+
   render() {
     if (this.loading && this.records.length === 0) {
       return html`<p class="hax-ui-note" role="status">
@@ -558,10 +725,23 @@ class HAXCMSRegionsAdmin extends HAXCMSI18NMixin(LitElement) {
       </p>`;
     }
     const groups = this._groups();
+    const searching = this._query() !== "";
+    const ready = searching && !this._reading && this._texts !== null;
     return html`<p class="hax-ui-note intro">${this.t.regionsIntro}</p>
-      ${Array.from(groups.entries()).map(([name, list]) =>
-        this._renderRegion(name, list),
-      )}`;
+      ${this._renderSearch()}
+      ${
+        searching && !ready
+          ? nothing
+          : Array.from(groups.entries())
+              .map(([name, list]) => [
+                name,
+                searching
+                  ? list.filter((record) => this._matches(record))
+                  : list,
+              ])
+              .filter(([, list]) => !searching || list.length > 0)
+              .map(([name, list]) => this._renderRegion(name, list))
+      }`;
   }
 }
 

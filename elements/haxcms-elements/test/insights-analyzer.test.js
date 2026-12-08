@@ -983,3 +983,46 @@ describe("insights-analyzer: pageFacts parsers", () => {
     ).to.equal(1);
   });
 });
+
+// haxtheweb/issues#3408: region records scanned with the pages read as their
+// region, and page-only checks leave them out
+describe("insights-analyzer: region records", () => {
+  it("names region units and keeps them out of page title checks", async () => {
+    const spec = await loadSpec();
+    const page = (id, title, html) => ({
+      html,
+      item: { id, title, slug: id, metadata: {} },
+    });
+    const results = analyzeSite(
+      [
+        page("home", "Home", "<p>Welcome</p>"),
+        page("about", "Call us", "<p>About us</p>"),
+        {
+          html: '<p>Call us</p><img src="logo.png">',
+          item: {
+            id: "region-1",
+            title: "Call us",
+            slug: "",
+            metadata: { published: true, hideInMenu: true },
+          },
+        },
+      ],
+      {
+        metadata: { site: { name: "s" }, theme: {} },
+        items: [
+          { id: "home", title: "Home", slug: "home" },
+          { id: "about", title: "Call us", slug: "about" },
+        ],
+      },
+      spec,
+      { now: Date.now(), regions: { "region-1": "Footer region: Call us" } },
+    );
+    const row = results.accessibility.altRows.find(
+      (r) => r.file === "logo.png",
+    );
+    expect(row.pageTitle).to.equal("Footer region: Call us");
+    expect(results.metadata.sharedTitles).to.deep.equal([]);
+    const thin = results.content.thin.map((t) => t.title);
+    expect(thin).to.not.include("Footer region: Call us");
+  });
+});
