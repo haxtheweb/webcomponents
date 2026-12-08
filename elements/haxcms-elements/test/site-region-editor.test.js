@@ -264,6 +264,31 @@ describe("site-region edit control", () => {
     await waitUntil(() => !el.available, "not while another region is open");
   });
 
+  it("draws nothing at rest: an empty region says what it takes when pointed at", async () => {
+    store.appSettings = {};
+    store.jwt = "test-token";
+    store.editMode = false;
+    store.regionEditing = null;
+    const el = await fixture(html`<site-region name="header"></site-region>`);
+    await waitUntil(() => el.available && el.empty, "offered, empty");
+    await el.updateComplete;
+    const ghost = el.shadowRoot.querySelector(".ghost");
+    const chip = el.shadowRoot.querySelector(
+      '[data-testid="site-region-edit"]',
+    );
+    expect(ghost.textContent).to.equal("Add to Header");
+    // the test browser has a fine pointer, not over the region
+    expect(getComputedStyle(ghost).opacity).to.equal("0");
+    expect(getComputedStyle(chip).opacity).to.equal("0");
+    expect(getComputedStyle(el).outlineStyle).to.equal("none");
+    // still there to point at
+    expect(el.getBoundingClientRect().height).to.be.greaterThan(0);
+    // keyboard: tabbing to the pencil shows it all
+    chip.focus();
+    expect(getComputedStyle(ghost).opacity).to.equal("1");
+    expect(getComputedStyle(chip).opacity).to.equal("1");
+  });
+
   it("is never offered to visitors", async () => {
     store.jwt = null;
     const el = await fixture(html`<site-region name="header"></site-region>`);

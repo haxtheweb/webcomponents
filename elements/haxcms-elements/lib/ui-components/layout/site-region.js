@@ -30,9 +30,12 @@ const RECORD_LOCATION =
  * them to region records.
  *
  * A signed-in editor, outside edit mode, can change a region where it is:
- * pointing at it shows one control (the page actions pencil, named "Edit
- * Footer"), and an empty region keeps a spot that says what it takes ("Add
- * to Footer"). The control opens site-region-editor in this region's place.
+ * pointing at it (or tabbing to it) outlines it and shows one control, the
+ * page actions pencil, named "Edit Footer". At rest nothing is drawn: an
+ * empty region only keeps room to point at, and says what it takes ("Add
+ * to Footer") once pointed at, as in-place values do. On a touch screen,
+ * with nothing to hover with, the pencil and an empty region's spot stay
+ * shown. The control opens site-region-editor in this region's place.
  * One thing is editable at a time: no control shows in edit mode, in
  * Preview, to visitors, or while another region is open.
  */
@@ -86,10 +89,10 @@ class SiteRegion extends I18NMixin(LitElement) {
           position: relative;
           border-radius: var(--hax-ui-radius, 4px);
         }
+        /* an empty region keeps room to point at; what it takes shows
+           once it is pointed at */
         :host([available][empty]) {
           min-height: 2.5rem;
-          outline: 1px dashed currentColor;
-          outline-offset: 4px;
         }
         :host([available]:hover:not([editing])),
         :host([available]:focus-within:not([editing])) {
@@ -103,6 +106,11 @@ class SiteRegion extends I18NMixin(LitElement) {
           padding-inline-end: 44px;
           font-style: italic;
           white-space: nowrap;
+          opacity: 0;
+        }
+        :host(:hover) .ghost,
+        :host(:focus-within) .ghost {
+          opacity: 1;
         }
         /* the page actions pencil, inside the region's top end corner */
         .chip {
@@ -135,7 +143,6 @@ class SiteRegion extends I18NMixin(LitElement) {
         .chip:hover {
           background-color: var(--hax-ui-primary-hover);
         }
-        :host([empty]) .chip,
         :host(:hover) .chip,
         .chip:focus {
           opacity: 1;
@@ -168,9 +175,14 @@ class SiteRegion extends I18NMixin(LitElement) {
           opacity: 1;
         }
         @media (pointer: coarse) {
-          .chip {
+          .chip,
+          .ghost {
             opacity: 1;
             pointer-events: auto;
+          }
+          :host([available][empty]) {
+            outline: 1px dashed currentColor;
+            outline-offset: 4px;
           }
           .tip {
             display: none;
