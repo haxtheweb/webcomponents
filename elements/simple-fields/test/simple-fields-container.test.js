@@ -627,6 +627,19 @@ describe("simple-fields-container", () => {
     expect(el.hasAttribute("row-layout")).to.equal(false);
   });
 
+  it("stacked keeps a single-line field out of the row layout, label above", async () => {
+    el.type = "text";
+    el.stacked = true;
+    await el.updateComplete;
+    expect(el.hasAttribute("stacked")).to.equal(true);
+    expect(el.hasAttribute("row-layout")).to.equal(false);
+    const main = el.shadowRoot.querySelector('[part="field-main"]');
+    expect(main.classList.contains("row-layout")).to.equal(false);
+    el.stacked = false;
+    await el.updateComplete;
+    expect(el.hasAttribute("row-layout")).to.equal(true);
+  });
+
   it("disconnectedCallback removes click listener", () => {
     expect(() => {
       el.disconnectedCallback();

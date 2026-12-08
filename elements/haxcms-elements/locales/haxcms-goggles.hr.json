@@ -102,8 +102,6 @@
   "unknown": "nepoznato",
   "copyShotOpenIssue": "Kopiraj snimku zaslona i otvori issue",
   "openIssue": "Otvori issue na GitHubu",
-  "shotCopied": "Snimka zaslona kopirana",
-  "copyShot": "Kopiraj snimku zaslona",
   "copied": "Kopirano",
   "copyIssueText": "Kopiraj tekst issuea",
   "cancel": "Odustani",

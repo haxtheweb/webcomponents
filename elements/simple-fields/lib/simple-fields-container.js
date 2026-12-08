@@ -300,6 +300,15 @@ const SimpleFieldsContainerBehaviors = function (SuperClass) {
           reflect: true,
         },
         /**
+         * Label above a full-width control, as in a form, instead of the
+         * settings-row layout (label left, control right) single-line
+         * fields use by default
+         */
+        stacked: {
+          type: Boolean,
+          reflect: true,
+        },
+        /**
          * Label for the field (or use slot="label")
          */
         label: {
@@ -428,6 +437,7 @@ const SimpleFieldsContainerBehaviors = function (SuperClass) {
       this.error = false;
       this.id = this._generateUUID();
       this.inline = false;
+      this.stacked = false;
       this.blockList = false;
       this.validTypes = [
         "checkbox",
@@ -589,6 +599,9 @@ const SimpleFieldsContainerBehaviors = function (SuperClass) {
       // treatment with the description in the field-bottom area.
       // Plain file/range/date/time/month/week keep the legacy full-width
       // treatment.
+      if (this.stacked) {
+        return false;
+      }
       return (
         (this.type === "checkbox" && !this.hasFieldset) ||
         (this.type === "select" && !this.multiple) ||

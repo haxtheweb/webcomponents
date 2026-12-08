@@ -455,7 +455,6 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
         "Flagged {tag}. Describe what you saw or what you wish it did.",
       flagWholeSay:
         "Reporting the whole screen. Describe what you saw, or click a piece of the page to point at just that.",
-      pointAtPiece: "Click anything on the page to point at just that piece.",
       wholeScreenInstead: "Whole screen instead",
       seeAllOpenIssues: "See open issues",
       theirStoryOnHax: "Their story on hax.cloud",
@@ -540,8 +539,6 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
       unknown: "unknown",
       copyShotOpenIssue: "Copy screenshot and open issue",
       openIssue: "Open issue on GitHub",
-      shotCopied: "Screenshot copied",
-      copyShot: "Copy screenshot",
       copied: "Copied",
       copyIssueText: "Copy issue text",
       cancel: "Cancel",
@@ -3157,7 +3154,7 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
       </h2>
       ${
         i.whole
-          ? html`<p class="hint">${this.t.pointAtPiece}</p>`
+          ? nothing
           : html`<div class="actions tight">
               <button type="button" @click="${() => this._openIssue(null)}">
                 <simple-icon-lite
@@ -3190,6 +3187,7 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
       <simple-fields-field
         id="issue-title"
         class="hax-ui-simple-field"
+        stacked
         type="text"
         label="${this.t.issueTitle}"
         autocomplete="off"
@@ -3250,7 +3248,6 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
           ><simple-icon-lite icon="icons:open-in-new"></simple-icon-lite
           >${i.shot.state === "ready" ? this.t.copyShotOpenIssue : this.t.openIssue}</a
         >
-        ${i.shot.state === "ready" ? html`<button type="button" @click="${this._copyShot}"><simple-icon-lite icon="image:photo-library"></simple-icon-lite>${i.shotCopied ? this.t.shotCopied : this.t.copyShot}</button>` : nothing}
         <button type="button" @click="${this._copyIssue}">
           <simple-icon-lite icon="icons:content-copy"></simple-icon-lite
           >${this._copied ? this.t.copied : this.t.copyIssueText}

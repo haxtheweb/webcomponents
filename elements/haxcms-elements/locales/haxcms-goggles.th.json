@@ -102,8 +102,6 @@
   "unknown": "ไม่ทราบ",
   "copyShotOpenIssue": "คัดลอกภาพหน้าจอและเปิดปัญหา",
   "openIssue": "เปิดปัญหาบน GitHub",
-  "shotCopied": "คัดลอกภาพหน้าจอแล้ว",
-  "copyShot": "คัดลอกภาพหน้าจอ",
   "copied": "คัดลอกแล้ว",
   "copyIssueText": "คัดลอกข้อความปัญหา",
   "cancel": "ยกเลิก",

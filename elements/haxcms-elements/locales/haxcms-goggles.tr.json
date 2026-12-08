@@ -102,8 +102,6 @@
   "unknown": "bilinmiyor",
   "copyShotOpenIssue": "Ekran görüntüsünü kopyala ve sorun kaydı aç",
   "openIssue": "GitHub'da sorun kaydı aç",
-  "shotCopied": "Ekran görüntüsü kopyalandı",
-  "copyShot": "Ekran görüntüsünü kopyala",
   "copied": "Kopyalandı",
   "copyIssueText": "Sorun metnini kopyala",
   "cancel": "İptal",

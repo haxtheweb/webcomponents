@@ -102,8 +102,6 @@
   "unknown": "desconocido",
   "copyShotOpenIssue": "Copiar captura y abrir incidencia",
   "openIssue": "Abrir incidencia en GitHub",
-  "shotCopied": "Captura copiada",
-  "copyShot": "Copiar captura",
   "copied": "Copiado",
   "copyIssueText": "Copiar texto de la incidencia",
   "cancel": "Cancelar",

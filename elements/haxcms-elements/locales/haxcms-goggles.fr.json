@@ -102,8 +102,6 @@
   "unknown": "inconnu",
   "copyShotOpenIssue": "Copier la capture et ouvrir un ticket",
   "openIssue": "Ouvrir un ticket sur GitHub",
-  "shotCopied": "Capture d'écran copiée",
-  "copyShot": "Copier la capture d'écran",
   "copied": "Copié",
   "copyIssueText": "Copier le texte du ticket",
   "cancel": "Annuler",
