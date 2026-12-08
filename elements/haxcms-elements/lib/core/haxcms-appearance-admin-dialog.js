@@ -36,7 +36,9 @@ import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
 
 /**
  * `haxcms-appearance-admin-dialog`
- * The Appearance admin section: theme, palette, branding and regions.
+ * The Appearance admin section: theme, palette and branding. What the
+ * theme's regions show is Appearance › Regions (haxcms-regions-admin):
+ * region records, edited where they show (haxtheweb/issues#3408).
  * Renders inside the one admin dialog (haxcms-site-admin) and implements
  * its section contract: it stages edits against the values loaded from the
  * manifest, reports them with `haxcms-admin-section-state`, and its
@@ -77,7 +79,6 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
     this.t = this.t || {};
     this.t = {
       ...this.t,
-      page: "Page",
       palette: "Palette",
       paletteDescription:
         "DDD palette applied at theme scope for color-token cascading",
@@ -104,26 +105,9 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
       bannerLinkDescription: "Optional banner image link",
       icon: "Icon",
       iconDescription: "Icon to represent the site in themes that implement it",
-      regions: "Regions",
-      regionsDescription: "Assign pages to theme region slots.",
-      header: "Header",
-      headerDescription: "Page shown in the header region",
-      sidebarFirst: "Sidebar first",
-      sidebarFirstDescription: "Page shown in the first sidebar region",
-      sidebarSecond: "Sidebar second",
-      sidebarSecondDescription: "Page shown in the second sidebar region",
-      contentTop: "Content top",
-      contentTopDescription: "Page shown in the top content region",
-      contentBottom: "Content bottom",
-      contentBottomDescription: "Page shown in the bottom content region",
-      footerPrimary: "Footer primary",
-      footerPrimaryDescription: "Page shown in the primary footer region",
-      footerSecondary: "Footer secondary",
-      footerSecondaryDescription: "Page shown in the secondary footer region",
       unableToLoadAppearanceSettings: "Unable to load appearance settings.",
       appearance: "Appearance",
-      appearanceNote:
-        "Configure theme, palette, branding, and layout regions for your site.",
+      appearanceNote: "Configure theme, palette and branding for your site.",
       noAppearanceSettings: "No appearance settings are available.",
       themePreview: "Theme Preview",
       save: "Save",
@@ -548,47 +532,10 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
   }
 
   _normalizeFieldValue(key, value) {
-    if (key.indexOf("manifest-metadata-theme-regions-") === 0) {
-      return this._regionValueToFieldValue(value);
-    }
     if (key === "manifest-metadata-theme-variables-cssVariable") {
       return this._normalizeCssVariable(this._extractScalarValue(value));
     }
     return this._extractScalarValue(value);
-  }
-
-  _regionValueToFieldValue(value) {
-    if (!Array.isArray(value)) {
-      return [];
-    }
-    return value
-      .map((item) => {
-        if (item && typeof item === "object" && item.node) {
-          return { node: item.node };
-        }
-        return { node: item };
-      })
-      .filter((item) => !!item.node);
-  }
-
-  _buildRegionItemsList() {
-    const itemManifest = store.getManifestItems(true);
-    const items = [];
-    itemManifest.forEach((el) => {
-      let itemBuilder = el;
-      let distance = "- ";
-      while (itemBuilder && itemBuilder.parent != null) {
-        itemBuilder = itemManifest.find((i) => i.id == itemBuilder.parent);
-        if (itemBuilder) {
-          distance = "--" + distance;
-        }
-      }
-      items.push({
-        text: distance + el.title,
-        value: el.id,
-      });
-    });
-    return items;
   }
 
   async _loadThemeRegistry() {
@@ -756,28 +703,6 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
     return options;
   }
 
-  _regionField(property, title, description, items) {
-    return {
-      property: property,
-      title: title,
-      description: description,
-      inputMethod: "array",
-      required: false,
-      itemLabel: "item",
-      hideReorder: true,
-      expanded: false,
-      hideDuplicate: true,
-      properties: [
-        {
-          property: "node",
-          title: this.t.page,
-          inputMethod: "select",
-          itemsList: items,
-        },
-      ],
-    };
-  }
-
   _getSupportedPalettesForTheme(themeElement) {
     if (!themeElement) {
       return null;
@@ -883,7 +808,6 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
         ? manifest.metadata.theme.element
         : "",
     );
-    const regionItems = this._buildRegionItemsList();
     const paletteOptions = this._getSupportedPalettesForTheme(themeElement);
     const paletteField = {
       property: "manifest-metadata-theme-variables-palette",
@@ -977,57 +901,6 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
           },
         ],
       },
-      {
-        key: "regions",
-        label: this.t.regions,
-        icon: HaxUiAdminIcons.regions,
-        description: this.t.regionsDescription,
-        open: false,
-        fields: [
-          this._regionField(
-            "manifest-metadata-theme-regions-header",
-            this.t.header,
-            this.t.headerDescription,
-            regionItems,
-          ),
-          this._regionField(
-            "manifest-metadata-theme-regions-sidebarFirst",
-            this.t.sidebarFirst,
-            this.t.sidebarFirstDescription,
-            regionItems,
-          ),
-          this._regionField(
-            "manifest-metadata-theme-regions-sidebarSecond",
-            this.t.sidebarSecond,
-            this.t.sidebarSecondDescription,
-            regionItems,
-          ),
-          this._regionField(
-            "manifest-metadata-theme-regions-contentTop",
-            this.t.contentTop,
-            this.t.contentTopDescription,
-            regionItems,
-          ),
-          this._regionField(
-            "manifest-metadata-theme-regions-contentBottom",
-            this.t.contentBottom,
-            this.t.contentBottomDescription,
-            regionItems,
-          ),
-          this._regionField(
-            "manifest-metadata-theme-regions-footerPrimary",
-            this.t.footerPrimary,
-            this.t.footerPrimaryDescription,
-            regionItems,
-          ),
-          this._regionField(
-            "manifest-metadata-theme-regions-footerSecondary",
-            this.t.footerSecondary,
-            this.t.footerSecondaryDescription,
-            regionItems,
-          ),
-        ],
-      },
     ];
   }
 
@@ -1038,7 +911,6 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
         ? manifest.metadata.theme
         : {};
     const variables = metadata.variables ? metadata.variables : {};
-    const regions = metadata.regions ? metadata.regions : {};
     values["manifest-metadata-theme-element"] = this._normalizeFieldValue(
       "manifest-metadata-theme-element",
       metadata.element,
@@ -1088,41 +960,6 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
       this._normalizeFieldValue(
         "manifest-metadata-theme-variables-icon",
         variables.icon,
-      );
-    values["manifest-metadata-theme-regions-header"] =
-      this._normalizeFieldValue(
-        "manifest-metadata-theme-regions-header",
-        regions.header,
-      );
-    values["manifest-metadata-theme-regions-sidebarFirst"] =
-      this._normalizeFieldValue(
-        "manifest-metadata-theme-regions-sidebarFirst",
-        regions.sidebarFirst,
-      );
-    values["manifest-metadata-theme-regions-sidebarSecond"] =
-      this._normalizeFieldValue(
-        "manifest-metadata-theme-regions-sidebarSecond",
-        regions.sidebarSecond,
-      );
-    values["manifest-metadata-theme-regions-contentTop"] =
-      this._normalizeFieldValue(
-        "manifest-metadata-theme-regions-contentTop",
-        regions.contentTop,
-      );
-    values["manifest-metadata-theme-regions-contentBottom"] =
-      this._normalizeFieldValue(
-        "manifest-metadata-theme-regions-contentBottom",
-        regions.contentBottom,
-      );
-    values["manifest-metadata-theme-regions-footerPrimary"] =
-      this._normalizeFieldValue(
-        "manifest-metadata-theme-regions-footerPrimary",
-        regions.footerPrimary,
-      );
-    values["manifest-metadata-theme-regions-footerSecondary"] =
-      this._normalizeFieldValue(
-        "manifest-metadata-theme-regions-footerSecondary",
-        regions.footerSecondary,
       );
     return values;
   }
@@ -1290,10 +1127,6 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
     }
   }
 
-  _fieldDefault(key) {
-    return key.indexOf("manifest-metadata-theme-regions-") === 0 ? [] : "";
-  }
-
   /** the value object each field's simple-fields renders */
   _resetFieldValues() {
     this.__fieldValues = {};
@@ -1304,7 +1137,7 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
           [key]:
             typeof this.values[key] !== "undefined"
               ? this._cloneData(this.values[key])
-              : this._fieldDefault(key),
+              : "",
         };
       });
     });
@@ -1317,7 +1150,7 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
         [key]:
           typeof this.values[key] !== "undefined"
             ? this._cloneData(this.values[key])
-            : this._fieldDefault(key),
+            : "",
       };
     }
     return this.__fieldValues[key];
@@ -1399,11 +1232,6 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
 
   /** a field's value in the form it is saved, for comparing */
   _savedForm(key, value) {
-    if (key.indexOf("manifest-metadata-theme-regions-") === 0) {
-      return this._regionValueToSavePayload(
-        typeof value === "undefined" ? [] : value,
-      );
-    }
     return this._normalizeFieldValue(
       key,
       typeof value === "undefined" ? "" : value,
@@ -1528,20 +1356,6 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
     this.requestUpdate();
   }
 
-  _regionValueToSavePayload(value) {
-    if (!Array.isArray(value)) {
-      return [];
-    }
-    return value
-      .map((item) => {
-        if (item && typeof item === "object" && item.node) {
-          return item.node;
-        }
-        return item;
-      })
-      .filter((item) => typeof item === "string" && item !== "");
-  }
-
   _buildSavePayload() {
     const manifest = toJS(store.manifest);
     let siteName = "";
@@ -1569,14 +1383,8 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
         const value =
           typeof this.values[key] !== "undefined"
             ? this._cloneData(this.values[key])
-            : group.key === "regions"
-              ? []
-              : "";
-        if (group.key === "regions") {
-          theme[key] = this._regionValueToSavePayload(value);
-        } else {
-          theme[key] = this._normalizeFieldValue(key, value);
-        }
+            : "";
+        theme[key] = this._normalizeFieldValue(key, value);
       });
     });
     return {

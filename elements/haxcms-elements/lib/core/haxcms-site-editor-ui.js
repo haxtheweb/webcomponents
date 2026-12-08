@@ -118,6 +118,7 @@ const ADMIN_ROUTE_QUERY_PATHS = {
   structure: "admin-structure",
   "structure-import": "admin-structure-import",
   "structure-trash": "admin-structure-trash",
+  regions: "admin-regions",
   content: "admin-content",
   files: "admin-files",
   views: "admin-views",
@@ -9859,6 +9860,9 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       case "structure-trash":
         this._openTrashAdmin(routeOptions);
         return true;
+      case "regions":
+        this._openRegionsAdmin(routeOptions);
+        return true;
       case "seo":
         this._openSeoAdmin(true, "seo", routeOptions);
         return true;
@@ -11344,6 +11348,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       structure: `${content} › Structure`,
       "structure-import": `${content} › Structure › Import pages`,
       "structure-trash": `${content} › Trash`,
+      regions: "Appearance › Regions",
       files: this.t.files,
       views: this.t.views || "Views",
       reports: dashboard,
@@ -11859,6 +11864,23 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       store.playSound("click");
     }
     this._showSiteAdminShell("structure-trash", routeOptions);
+  }
+  /**
+   * Appearance › Regions: every region record, where it shows, and a way to
+   * it on the page (haxtheweb/issues#3408)
+   */
+  _openRegionsAdmin(routeOptions = {}) {
+    if (!routeOptions.skipUrlUpdate) {
+      this.setAdminPath("regions", routeOptions.historyMode || "push", false);
+      return;
+    }
+    if (!this._syncAdminRoutePath("regions", routeOptions)) {
+      return;
+    }
+    if (!routeOptions.silent) {
+      store.playSound("click");
+    }
+    this._showSiteAdminShell("regions", routeOptions);
   }
   _openPlatformSettings(
     _fromSiteSettings = false,

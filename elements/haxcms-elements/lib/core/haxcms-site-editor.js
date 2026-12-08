@@ -4446,9 +4446,26 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
    * Notice body of content has changed and import into HAX
    */
   _bodyChanged(e) {
-    if (HAXStore.activeHaxBody) {
-      HAXStore.activeHaxBody.importContent(e.detail);
+    const body = this.pageHaxBody();
+    if (body) {
+      body.importContent(e.detail);
     }
+  }
+  /**
+   * The page's own HAX body, which page content goes into. It is not
+   * always HAX's active body: while a region is open in place
+   * (haxtheweb/issues#3408) HAX works in one of the region's bodies, and
+   * page content that loads then (going to another page) must not land
+   * there.
+   */
+  pageHaxBody() {
+    const hax = this.querySelector("h-a-x");
+    const body =
+      hax && hax.shadowRoot ? hax.shadowRoot.querySelector("hax-body") : null;
+    if (body) {
+      return body;
+    }
+    return store.regionEditing ? null : HAXStore.activeHaxBody;
   }
   async contentDashboardOperation(e) {
     if (!e.detail || !e.detail.operation) {

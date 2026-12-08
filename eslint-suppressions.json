@@ -505,11 +505,6 @@
       "count": 2
     }
   },
-  "elements/haxcms-elements/lib/core/haxcms-appearance-admin-dialog.js": {
-    "eqeqeq": {
-      "count": 1
-    }
-  },
   "elements/haxcms-elements/lib/core/haxcms-darkmode-toggle.js": {
     "haxtheweb-leaks/autorun-in-constructor": {
       "count": 1

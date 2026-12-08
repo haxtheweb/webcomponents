@@ -186,6 +186,7 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
       palette: "Palette",
       branding: "Branding",
       regions: "Regions",
+      regionsDescription: "What each region shows, and where",
       aboutCommunity: "HAX and community",
       aboutTutorials: "Tutorials and how-to",
       aboutApi: "API links",

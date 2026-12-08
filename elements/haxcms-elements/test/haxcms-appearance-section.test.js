@@ -69,13 +69,6 @@ const BASELINE_PAYLOAD = {
       "manifest-metadata-theme-variables-imageAlt": "A banner",
       "manifest-metadata-theme-variables-imageLink": "",
       "manifest-metadata-theme-variables-icon": "icons:face",
-      "manifest-metadata-theme-regions-header": ["item-2"],
-      "manifest-metadata-theme-regions-sidebarFirst": [],
-      "manifest-metadata-theme-regions-sidebarSecond": [],
-      "manifest-metadata-theme-regions-contentTop": [],
-      "manifest-metadata-theme-regions-contentBottom": [],
-      "manifest-metadata-theme-regions-footerPrimary": ["item-1"],
-      "manifest-metadata-theme-regions-footerSecondary": [],
     },
   },
 };
@@ -231,7 +224,7 @@ describe("haxcms-appearance-admin-dialog", () => {
       expect(e.detail).to.deep.equal(BASELINE_PAYLOAD);
     });
 
-    it("sends edited theme, palette, accent, branding and regions", async () => {
+    it("sends edited theme, palette, accent and branding", async () => {
       const el = await appearance({ inShell: true });
       setField(el, "manifest-metadata-theme-element", "polaris-flex-theme");
       setField(el, "manifest-metadata-theme-variables-palette", "5");
@@ -247,11 +240,6 @@ describe("haxcms-appearance-admin-dialog", () => {
         "https://example.com",
       );
       setField(el, "manifest-metadata-theme-variables-icon", "icons:home");
-      setField(el, "manifest-metadata-theme-regions-sidebarFirst", [
-        { node: "item-1" },
-        { node: "item-2" },
-      ]);
-      setField(el, "manifest-metadata-theme-regions-header", []);
       setTimeout(() => triggerSave(el));
       const e = await oneEvent(globalThis, "haxcms-save-appearance-settings");
       const expected = JSON.parse(JSON.stringify(BASELINE_PAYLOAD));
@@ -262,8 +250,6 @@ describe("haxcms-appearance-admin-dialog", () => {
         "manifest-metadata-theme-variables-imageAlt": "New alt",
         "manifest-metadata-theme-variables-imageLink": "https://example.com",
         "manifest-metadata-theme-variables-icon": "icons:home",
-        "manifest-metadata-theme-regions-sidebarFirst": ["item-1", "item-2"],
-        "manifest-metadata-theme-regions-header": [],
       });
       expect(e.detail).to.deep.equal(expected);
     });
@@ -338,13 +324,21 @@ describe("haxcms-appearance-admin-dialog", () => {
       expect(el.shadowRoot.querySelectorAll(".fr .dot").length).to.equal(1);
     });
 
-    it("does not count a region edit that saves the same", async () => {
+    it("has no region pickers: regions are Appearance › Regions", async () => {
       const el = await appearance({ inShell: true });
-      setField(el, "manifest-metadata-theme-regions-header", [
-        { node: "item-2" },
-        { node: "" },
+      expect(el.groups.map((g) => g.key)).to.deep.equal([
+        "theme",
+        "palette",
+        "branding",
       ]);
-      expect(el.changedFields).to.deep.equal([]);
+      expect(el.shadowRoot.querySelector('[data-group="regions"]')).to.equal(
+        null,
+      );
+      expect(
+        Object.keys(el._buildSavePayload().manifest.theme).filter((key) =>
+          key.includes("-regions-"),
+        ),
+      ).to.deep.equal([]);
     });
 
     it("discard restores the manifest values and drops the preview pick", async () => {

@@ -289,6 +289,115 @@ describe("site-region edit control", () => {
     expect(getComputedStyle(chip).opacity).to.equal("1");
   });
 
+  it("opens a record asked for away from the page, once its page is in view", async () => {
+    store.appSettings = {};
+    store.jwt = "test-token";
+    store.editMode = false;
+    store.regionEditing = null;
+    const savedManifest = store.manifest;
+    const savedActive = store.activeId;
+    store.manifest = MANIFEST;
+    store.activeId = "home";
+    store.regionRecords = RECORDS.map((r) => Object.assign({}, r));
+    const el = await fixture(
+      html`<site-region name="footerPrimary"></site-region>`,
+    );
+    await waitUntil(() => el.available, "offered");
+    // asked for on another page: this page's region leaves it
+    store.requestRegionEdit(
+      { name: "footerPrimary", id: "about-note", pageId: "about" },
+      "",
+      60000,
+    );
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+    expect(el.editing).to.equal(false);
+    expect(store.regionEditRequest).to.not.equal(null);
+    // the page asked for comes into view: the region opens on that record
+    store.activeId = "about";
+    await waitUntil(() => el.editing, "opened");
+    expect(store.regionEditRequest).to.equal(null);
+    const editor = el.querySelector("site-region-editor");
+    await waitUntil(
+      () => editor._rows && editor._rows.length === 2,
+      "records in the editor",
+    );
+    const asked = editor._rows.find((row) => row.key === "about-note");
+    await waitUntil(
+      () => HAXStore.activeHaxBody === asked.body,
+      "HAX works in the record asked for",
+      { timeout: 4000 },
+    );
+    editor._cancel();
+    store.manifest = savedManifest;
+    store.activeId = savedActive;
+  });
+
+  it("a request no region takes lapses with what it says", async () => {
+    const savedToast = store.toast;
+    const said = [];
+    store.toast = (message) => said.push(message);
+    const request = store.requestRegionEdit(
+      { name: "sidebarSecond", id: null, pageId: null },
+      "Second sidebar isn't on this page",
+      20,
+    );
+    expect(store.regionEditRequest).to.equal(request);
+    await waitUntil(() => store.regionEditRequest === null, "lapsed");
+    expect(said).to.deep.equal(["Second sidebar isn't on this page"]);
+    store.toast = savedToast;
+  });
+
+  it("steps back while something else is edited, with the page's content", async () => {
+    store.appSettings = {};
+    store.jwt = "test-token";
+    store.editMode = false;
+    store.regionEditing = null;
+    const host = await fixture(
+      html`<div>
+        <site-region name="header"></site-region>
+        <site-region name="footerPrimary"></site-region>
+      </div>`,
+    );
+    const [header, footer] = host.querySelectorAll("site-region");
+    await waitUntil(() => header.available && footer.available, "offered");
+    expect(header.dimmed).to.equal(false);
+    expect(getComputedStyle(header).opacity).to.equal("1");
+    // a region open: the others and the page's content step back
+    store.regionEditing = "footerPrimary";
+    await waitUntil(() => header.dimmed, "the other region dims");
+    expect(footer.dimmed).to.equal(false);
+    expect(getComputedStyle(header).opacity).to.equal("0.5");
+    expect(getComputedStyle(header).pointerEvents).to.equal("none");
+    expect(document.body.hasAttribute("data-haxcms-region-editing")).to.equal(
+      true,
+    );
+    // the page's content: the theme's light DOM, outside named slots
+    const builder = document.createElement("haxcms-site-builder");
+    const theme = document.createElement("div");
+    const content = document.createElement("p");
+    const slotted = document.createElement("p");
+    slotted.setAttribute("slot", "named");
+    theme.append(content, slotted);
+    builder.appendChild(theme);
+    document.body.appendChild(builder);
+    expect(getComputedStyle(content).opacity).to.equal("0.5");
+    expect(getComputedStyle(slotted).opacity).to.equal("1");
+    // the page edited: every region steps back, the page's content doesn't
+    store.regionEditing = null;
+    store.editMode = true;
+    await waitUntil(() => header.dimmed && footer.dimmed, "all regions dim");
+    expect(document.body.hasAttribute("data-haxcms-region-editing")).to.equal(
+      false,
+    );
+    expect(getComputedStyle(content).opacity).to.equal("1");
+    // inside a part its theme already dims, a region isn't dimmed again
+    footer.style.setProperty("--haxcms-site-region-dimmed-opacity", "1");
+    expect(getComputedStyle(footer).opacity).to.equal("1");
+    store.editMode = false;
+    await waitUntil(() => !header.dimmed && !footer.dimmed, "back");
+    builder.remove();
+  });
+
   it("is never offered to visitors", async () => {
     store.jwt = null;
     const el = await fixture(html`<site-region name="header"></site-region>`);

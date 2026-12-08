@@ -19,6 +19,29 @@ import {
 const RECORD_LOCATION =
   /^[A-Za-z0-9][A-Za-z0-9_-]*(?:\/[A-Za-z0-9][A-Za-z0-9_-]*)*\.html$/;
 
+// the page's content (the theme's own light DOM, outside named slots)
+// steps back while a region is open, with the same look a theme gives its
+// dimmed parts in edit mode
+const PAGE_DIM_STYLE_ID = "haxcms-region-editing-page-dim";
+const PAGE_DIM_ATTRIBUTE = "data-haxcms-region-editing";
+function dimPageContent(on) {
+  const doc = globalThis.document;
+  if (!doc || !doc.body) {
+    return;
+  }
+  if (on && !doc.getElementById(PAGE_DIM_STYLE_ID)) {
+    const style = doc.createElement("style");
+    style.id = PAGE_DIM_STYLE_ID;
+    style.textContent = `body[${PAGE_DIM_ATTRIBUTE}] haxcms-site-builder > * > :not([slot]) {
+  pointer-events: var(--haxcms-theme-parts-edit-mode-active-pointer-events, none);
+  opacity: var(--haxcms-theme-parts-edit-mode-active-opacity, 0.5);
+  filter: var(--haxcms-theme-parts-edit-mode-active-filter, blur(1px));
+}`;
+    doc.head.appendChild(style);
+  }
+  doc.body.toggleAttribute(PAGE_DIM_ATTRIBUTE, on);
+}
+
 /**
  * `site-region`
  * A theme's place for region content (haxtheweb/issues#3408). It shows the
@@ -38,6 +61,12 @@ const RECORD_LOCATION =
  * shown. The control opens site-region-editor in this region's place.
  * One thing is editable at a time: no control shows in edit mode, in
  * Preview, to visitors, or while another region is open.
+ *
+ * What isn't being edited steps back, as themes dim their parts in edit
+ * mode (HAXCMSThemeParts): while the page is edited every region is
+ * dimmed, and while a region is open every other region and the page's
+ * content are. A dimmed region inside a part its theme already dims is
+ * left as the part draws it (no double dimming).
  */
 class SiteRegion extends I18NMixin(LitElement) {
   static get tag() {
@@ -53,6 +82,8 @@ class SiteRegion extends I18NMixin(LitElement) {
       editing: { type: Boolean, reflect: true },
       // nothing shows in this region on this page
       empty: { type: Boolean, reflect: true },
+      // something else is being edited: this region steps back
+      dimmed: { type: Boolean, reflect: true },
       contentItemIds: { type: Array },
       records: { type: Array, attribute: false },
     };
@@ -65,6 +96,7 @@ class SiteRegion extends I18NMixin(LitElement) {
     this.available = false;
     this.editing = false;
     this.empty = true;
+    this.dimmed = false;
     this.__build = 0;
     this.__disposer = [];
     this.t = {
@@ -84,6 +116,13 @@ class SiteRegion extends I18NMixin(LitElement) {
     return [
       ...HaxUiAdminTokens,
       css`
+        /* not what is being edited: steps back, as a theme's dimmed parts
+           do; inside such a part these resolve to no change */
+        :host([dimmed]) {
+          pointer-events: var(--haxcms-site-region-dimmed-pointer-events, none);
+          opacity: var(--haxcms-site-region-dimmed-opacity, 0.5);
+          filter: var(--haxcms-site-region-dimmed-filter, blur(1px));
+        }
         :host([available]) {
           display: block;
           position: relative;
@@ -310,8 +349,55 @@ class SiteRegion extends I18NMixin(LitElement) {
         Promise.resolve().then(() => this._updateAvailable());
       }),
     );
+    // what isn't being edited steps back: every region while the page is
+    // edited, every other region (and the page's content) while one is open
+    this.__disposer.push(
+      autorun(() => {
+        const editMode = !!toJS(store.editMode);
+        const open = toJS(store.regionEditing);
+        Promise.resolve().then(() => {
+          this.dimmed = editMode || (!!open && open !== this.name);
+          dimPageContent(!!open);
+        });
+      }),
+    );
+    // a record asked for away from the page (Appearance › Regions): this
+    // region opens it once it is drawn on the page asked for. Registered
+    // after the records autorun, so the page's records are set first
+    this.__disposer.push(
+      autorun(() => {
+        toJS(store.regionEditRequest);
+        toJS(store.activeId);
+        toJS(store.regionRecords);
+        Promise.resolve().then(() => this._takeEditRequest());
+      }),
+    );
     if (store && typeof store.loadRegionRecords === "function") {
       store.loadRegionRecords();
+    }
+  }
+
+  // open the record asked for, if it is this region's to open now
+  async _takeEditRequest() {
+    const request = store.regionEditRequest;
+    if (
+      !request ||
+      request.name !== this.name ||
+      this.editing ||
+      !this.available ||
+      !this.isConnected ||
+      (request.pageId && store.activeId !== request.pageId) ||
+      // a copy the theme hides (one per breakpoint) leaves it to the shown one
+      this.getClientRects().length === 0
+    ) {
+      return;
+    }
+    store.regionEditRequest = null;
+    this.scrollIntoView({ block: "center" });
+    await this._openEditor();
+    const editor = this.querySelector("site-region-editor");
+    if (editor && request.id) {
+      await editor.focusRecord(request.id);
     }
   }
 
@@ -346,6 +432,9 @@ class SiteRegion extends I18NMixin(LitElement) {
   }
 
   updated(changedProperties) {
+    if (changedProperties.has("available") && this.available) {
+      this._takeEditRequest();
+    }
     if (
       changedProperties.has("contentItemIds") ||
       changedProperties.has("records")

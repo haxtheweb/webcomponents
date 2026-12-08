@@ -43,6 +43,7 @@ const PREVIOUS_CAPABILITIES = {
   structure: "outlineDesigner",
   "structure-import": "outlineDesigner",
   "structure-trash": "outlineDesigner",
+  regions: "outlineDesigner",
   reports: "insights",
   content: null,
   views: null,

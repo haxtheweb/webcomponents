@@ -1886,12 +1886,18 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
     if (
       store.cmsSiteEditor &&
       store.cmsSiteEditor.instance &&
-      globalThis.HaxStore.requestAvailability().activeHaxBody &&
       store.activeItemContent
     ) {
-      globalThis.HaxStore.requestAvailability().activeHaxBody.importContent(
-        store.activeItemContent,
-      );
+      // the page's own body: a region open in place has HAX working in one
+      // of its bodies (haxtheweb/issues#3408)
+      const editor = store.cmsSiteEditor.instance;
+      const body =
+        typeof editor.pageHaxBody === "function"
+          ? editor.pageHaxBody()
+          : globalThis.HaxStore.requestAvailability().activeHaxBody;
+      if (body) {
+        body.importContent(store.activeItemContent);
+      }
     }
   }
   /**

@@ -99,6 +99,11 @@ describe("haxcms-in-place", () => {
     await waitUntil(() => !el.available);
     store.editMode = false;
     await waitUntil(() => el.available);
+    // a region open in place is being edited too: one thing at a time
+    store.regionEditing = "footerPrimary";
+    await waitUntil(() => !el.available, "not while a region is open");
+    store.regionEditing = null;
+    await waitUntil(() => el.available);
     logout();
     await waitUntil(() => !el.available);
   });

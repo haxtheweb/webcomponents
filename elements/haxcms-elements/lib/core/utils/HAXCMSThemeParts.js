@@ -111,6 +111,9 @@ const HAXCMSThemeParts = function (SuperClass) {
               --haxcms-theme-parts-edit-mode-active-filter,
               blur(1px)
             );
+            /* a site-region inside is dimmed by this part already */
+            --haxcms-site-region-dimmed-opacity: 1;
+            --haxcms-site-region-dimmed-filter: none;
           }
         `,
       ];
