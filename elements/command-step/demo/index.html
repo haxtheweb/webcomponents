@@ -11,6 +11,21 @@
     <script type="module">
       import "../command-step.js";
     </script>
+    <style>
+      body {
+        color-scheme: light dark;
+      }
+      body {
+        background-color: light-dark(
+          var(--ddd-theme-default-white),
+          var(--ddd-theme-default-coalyGray)
+        );
+        color: light-dark(
+          var(--ddd-theme-default-coalyGray),
+          var(--ddd-theme-default-white)
+        );
+      }
+    </style>
   </head>
   <body>
     <h1>command-step</h1>
