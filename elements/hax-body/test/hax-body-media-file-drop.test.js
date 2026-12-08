@@ -7,8 +7,9 @@ import { fixture, expect, html } from "@open-wc/testing";
 import "../hax-body.js";
 import { HAXStore } from "../lib/hax-store.js";
 
-const settle = async (ms = 50) => {
-  await new Promise((r) => setTimeout(r, ms));
+// edit mode is on once the body has rendered and painted with it
+const settle = async (body) => {
+  await body.updateComplete;
   await new Promise((r) => requestAnimationFrame(r));
 };
 
@@ -49,7 +50,7 @@ describe("hax-body media file drop", () => {
       </hax-body>
     `);
     body.editMode = true;
-    await settle();
+    await settle(body);
     const player = body.querySelector("video-player");
     dropFiles(player, [new File(["x"], "b.mp4", { type: "video/mp4" })]);
     expect(body.querySelector("media-playlist")).to.equal(null);
@@ -70,7 +71,7 @@ describe("hax-body media file drop", () => {
       </hax-body>
     `);
     body.editMode = true;
-    await settle();
+    await settle(body);
     const playlist = body.querySelector("media-playlist");
     dropFiles(playlist.querySelector("video-player"), [
       new File(["x"], "b.mp3", { type: "audio/mpeg" }),
