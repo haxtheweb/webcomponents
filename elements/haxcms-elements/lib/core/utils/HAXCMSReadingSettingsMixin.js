@@ -44,10 +44,12 @@ import {
 import { HAXCMSI18NMixin } from "./HAXCMSI18NMixin.js";
 import {
   ReadAloud,
+  blockIndexAt,
   canHighlight,
   canSpeak,
   markWordStarts,
   readAloudBlocks,
+  voicesFor,
 } from "./reading-aids.js";
 import "@haxtheweb/simple-fields/lib/simple-fields-field.js";
 
@@ -66,6 +68,7 @@ export const READING_DEFAULTS = Object.freeze({
   textureStrength: 1,
   bionic: false,
   voiceRate: 1,
+  voice: "",
 });
 // read aloud speeds (1 is the voice's own)
 const RATES = [0.75, 1, 1.25, 1.5];
@@ -379,6 +382,9 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
       this.__readingOutside = this.__readingOutside.bind(this);
       this.__readingKeys = this.__readingKeys.bind(this);
       this.__readingMark = this.__readingMark.bind(this);
+      this.__readAloudJump = this.__readAloudJump.bind(this);
+      this.__readingVoicesChanged = this.__readingVoicesChanged.bind(this);
+      this._readingVoices = [];
       this._readAloudState = "idle";
       this.__readAloud = new ReadAloud((state) => {
         this._readAloudState = state;
@@ -428,7 +434,11 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
         readingSpeed: "Speed",
         readingSpeedStep: "{rate} times speed",
         readingAloudHint:
-          "Uses your device's own voice. The line being read is underlined.",
+          "Uses your device's own voices. Select some text first to start there; while it reads, click a paragraph to jump to it. Videos and audio are named, not played.",
+        readingVoice: "Voice",
+        readingVoiceDevice: "Device default",
+        readingAloudVideo: "Video: {name}",
+        readingAloudAudio: "Audio: {name}",
         readingHint:
           "Turn pages with ← and →. Settings are remembered on this device.",
       });
@@ -443,11 +453,21 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
         showReadingSettings: { type: Boolean },
         _reading: { type: Object, state: true },
         _readAloudState: { type: String, state: true },
+        _readingVoices: { type: Array, state: true },
       };
     }
 
     connectedCallback() {
       super.connectedCallback();
+      // while reading aloud, a click on a paragraph jumps there
+      this.addEventListener("click", this.__readAloudJump);
+      if (canSpeak()) {
+        globalThis.speechSynthesis.addEventListener(
+          "voiceschanged",
+          this.__readingVoicesChanged,
+        );
+        this.__readingVoicesChanged();
+      }
       globalThis.addEventListener(PREFERENCE_EVENT, this.__readingChanged);
       globalThis.addEventListener("keydown", this.__readingKeys);
       // the site's dark mode is the Dark page
@@ -477,6 +497,13 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
     }
 
     disconnectedCallback() {
+      this.removeEventListener("click", this.__readAloudJump);
+      if (canSpeak()) {
+        globalThis.speechSynthesis.removeEventListener(
+          "voiceschanged",
+          this.__readingVoicesChanged,
+        );
+      }
       globalThis.removeEventListener(PREFERENCE_EVENT, this.__readingChanged);
       globalThis.removeEventListener("keydown", this.__readingKeys);
       if (this.__readingDark) {
@@ -550,6 +577,9 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
       if (key === "voiceRate") {
         this.__readAloud.setRate(this._reading.voiceRate);
       }
+      if (key === "voice") {
+        this.__readAloud.setVoice(this._readingVoice());
+      }
     }
 
     // ---------- ways to read ----------
@@ -574,12 +604,76 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
       markWordStarts(on ? this._readingContent() : []);
     }
 
-    /** read the page aloud from the top, at the reader's speed */
-    readAloudStart() {
-      this.__readAloud.start(
-        readAloudBlocks(this._readingContent()),
-        this._reading.voiceRate,
+    // the device's voices, for the page's language
+    __readingVoicesChanged() {
+      const lang =
+        (globalThis.document && globalThis.document.documentElement.lang) || "";
+      this._readingVoices = voicesFor(
+        globalThis.speechSynthesis.getVoices(),
+        lang,
       );
+    }
+    /** the chosen voice, if the device still has it */
+    _readingVoice() {
+      const uri = this._reading.voice;
+      return (
+        (uri &&
+          globalThis.speechSynthesis
+            .getVoices()
+            .find((v) => v.voiceURI === uri)) ||
+        null
+      );
+    }
+
+    /**
+     * Read the page aloud at the reader's speed and voice: from the
+     * paragraph holding a selection in the page, else from the top
+     */
+    readAloudStart() {
+      const blocks = readAloudBlocks(this._readingContent(), {
+        video: this.t.readingAloudVideo,
+        audio: this.t.readingAloudAudio,
+      });
+      const sel = globalThis.getSelection ? globalThis.getSelection() : null;
+      const node =
+        sel &&
+        sel.rangeCount &&
+        !sel.isCollapsed &&
+        this.contains(sel.anchorNode)
+          ? sel.anchorNode
+          : null;
+      this.__readAloud.start(
+        blocks,
+        this._reading.voiceRate,
+        node ? blockIndexAt(blocks, node) : 0,
+        this._readingVoice(),
+      );
+    }
+    // a click on the page's text while reading: go on from that paragraph.
+    // Links, controls and anything interactive keep their own click.
+    __readAloudJump(e) {
+      if (this.__readAloud.state === "idle") {
+        return;
+      }
+      const target = e.composedPath()[0];
+      if (
+        !target ||
+        !target.nodeType ||
+        !this.contains(target) ||
+        (target.closest &&
+          target.closest(
+            "a, button, input, select, textarea, label, summary, [role='button'], [role='link'], [contenteditable], video-player, audio-player, media-playlist, video, audio",
+          ))
+      ) {
+        return;
+      }
+      const blocks = this.__readAloud.blocks;
+      const i = blocks.findIndex(
+        (b) => !b.media && (b.el === target || b.el.contains(target)),
+      );
+      if (i !== -1 && i !== this.__readAloud.index) {
+        this.__readAloud.jumpTo(i);
+      }
     }
     readAloudPause() {
       this.__readAloud.pause();
@@ -696,9 +790,44 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
                     this.t.readingSpeedStep.replace("{rate}", r),
                   ]),
                 )}
+                ${this._renderReadingVoice()}
                 <span class="reading-hint">${this.t.readingAloudHint}</span>`
             : ""
         }
+      </div>`;
+    }
+
+    // the voice: a simple-fields select of the device's voices for the
+    // page's language, "Device default" first
+    _renderReadingVoice() {
+      const voices = this._readingVoices || [];
+      if (!voices.length) {
+        return "";
+      }
+      const options = { "": this.t.readingVoiceDevice };
+      voices.forEach((v) => {
+        options[v.voiceURI] = `${v.name} (${v.lang})`;
+      });
+      const current = options[this._reading.voice] ? this._reading.voice : "";
+      return html`<div class="reading-setting">
+        <simple-fields-field
+          class="reading-voice"
+          type="select"
+          data-testid="reading-settings-voice"
+          label="${this.t.readingVoice}"
+          .itemsList="${Object.entries(options).map(([value, text]) => ({
+            value,
+            text,
+          }))}"
+          .value="${current}"
+          @value-changed="${(e) => {
+            const v = e.detail ? e.detail.value : null;
+            // it also reports the value it was drawn with
+            if (typeof v === "string" && v !== current) {
+              this.setReadingSetting("voice", v);
+            }
+          }}"
+        ></simple-fields-field>
       </div>`;
     }
 

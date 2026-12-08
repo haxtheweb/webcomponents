@@ -219,6 +219,14 @@ export const HAX_PREFERENCES = {
     default: 1,
     schema: { type: "number", enum: [0.75, 1, 1.25, 1.5] },
   },
+  // read aloud's voice, as the device names it (voiceURI); empty is the
+  // device's default
+  "reading.voice": {
+    group: "reading",
+    sync: "person",
+    default: "",
+    schema: { type: "string", maxLength: 300 },
+  },
   // video and audio
   "media.audioDescription": {
     group: "media",

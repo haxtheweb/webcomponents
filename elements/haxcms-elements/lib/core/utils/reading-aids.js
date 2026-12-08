@@ -10,7 +10,8 @@
  * nothing is added to the DOM, nothing can be saved by the editor, and
  * clearing a highlight puts the page back exactly as it was. Read aloud uses
  * the browser's own speech (speechSynthesis); nothing leaves the device.
- * haxtheweb/issues#2820 (bold word starts), haxtheweb/issues#1042 (read aloud).
+ * haxtheweb/issues#2820 (bold word starts), haxtheweb/issues#1042 (read aloud),
+ * haxtheweb/issues#3484 (a voice, reading from here, videos and audio).
  */
 
 // the highlight names, in the document's CSS.highlights registry
@@ -132,13 +133,32 @@ export function markWordStarts(roots) {
 const BLOCKS =
   "p, h1, h2, h3, h4, h5, h6, li, blockquote, figcaption, caption, dt, dd, th, td";
 
+// videos and audio in the page: read aloud names them and goes on, it never
+// starts them (a reader who wants one plays it)
+const MEDIA =
+  "video-player, audio-player, a11y-media-player, media-playlist, video, audio";
+
+// what a video or audio is called: its title, or a caption or label on it
+const mediaName = (el) =>
+  (
+    el.getAttribute("title") ||
+    el.getAttribute("aria-label") ||
+    el.getAttribute("label") ||
+    el.getAttribute("caption") ||
+    ""
+  ).trim();
+
 /**
  * The pieces of some elements to read aloud, in order, each with its text and
- * where each part of that text sits, so a spoken word can be found again
+ * where each part of that text sits, so a spoken word can be found again.
+ * Videos and audio are pieces too, with media set: their text is a short
+ * announcement made from `say` ({video, audio}, "{name}" in each replaced
+ * by the media's title), and they have no parts to mark.
  * @param {Element[]} roots
- * @returns {Array<{el: Element, text: string, parts: Array<[Text, number]>}>}
+ * @param {{video: string, audio: string}} [say]
+ * @returns {Array<{el: Element, text: string, parts: Array<[Text, number]>, media?: boolean}>}
  */
-export function readAloudBlocks(roots) {
+export function readAloudBlocks(roots, say) {
   const blocks = [];
   for (const root of roots) {
     if (!root || root.nodeType !== 1 || root.closest(SKIP)) {
@@ -161,8 +181,73 @@ export function readAloudBlocks(roots) {
         blocks.push({ el, text, parts });
       }
     }
+    if (say) {
+      const media = [
+        ...(root.matches(MEDIA) ? [root] : []),
+        ...root.querySelectorAll(MEDIA),
+      ].filter(
+        (el) =>
+          !(el.parentElement && el.parentElement.closest(MEDIA)) &&
+          el.getClientRects().length,
+      );
+      for (const el of media) {
+        const audio = /^(audio|audio-player)$/i.test(el.tagName);
+        const name = mediaName(el);
+        const text = (audio ? say.audio : say.video)
+          .replace("{name}", name)
+          .replace(/[:\s]+$/, "");
+        blocks.push({ el, text, parts: [], media: true });
+      }
+    }
   }
-  return blocks;
+  // in page order, media among the paragraphs
+  return blocks.sort((a, b) =>
+    a.el === b.el
+      ? 0
+      : a.el.compareDocumentPosition(b.el) & Node.DOCUMENT_POSITION_FOLLOWING
+        ? -1
+        : 1,
+  );
+}
+
+/**
+ * Which piece to start from for a place in the page (a selection's start, a
+ * clicked element): the piece holding it, else the first one after it, else
+ * the first piece
+ * @param {Array} blocks from readAloudBlocks
+ * @param {Node|null} node
+ */
+export function blockIndexAt(blocks, node) {
+  if (!node) {
+    return 0;
+  }
+  const inside = blocks.findIndex((b) => b.el === node || b.el.contains(node));
+  if (inside !== -1) {
+    return inside;
+  }
+  const after = blocks.findIndex(
+    (b) =>
+      node.compareDocumentPosition(b.el) & Node.DOCUMENT_POSITION_FOLLOWING,
+  );
+  return after === -1 ? 0 : after;
+}
+
+/** a language tag's primary language: "en" for "en-GB" */
+export const primaryLang = (l) =>
+  String(l || "")
+    .toLowerCase()
+    .split(/[-_]/)[0];
+
+/**
+ * The voices a reader can choose for a page's language: those speaking it
+ * (by primary language, so en-GB counts for en), or every voice when none do
+ * @param {SpeechSynthesisVoice[]} voices
+ * @param {string} lang the page's language
+ */
+export function voicesFor(voices, lang) {
+  const want = primaryLang(lang);
+  const match = want ? voices.filter((v) => primaryLang(v.lang) === want) : [];
+  return match.length ? match : voices.slice();
 }
 
 /**
@@ -170,6 +255,9 @@ export function readAloudBlocks(roots) {
  * @returns {Range|null}
  */
 export function blockRange(block, start = 0, end = block.text.length) {
+  if (!block.parts.length) {
+    return null;
+  }
   const at = (i, last) => {
     for (let p = block.parts.length - 1; p >= 0; p--) {
       const [node, offset] = block.parts[p];
@@ -246,6 +334,7 @@ export class ReadAloud {
     this._index = 0;
     this._run = 0;
     this._rate = 1;
+    this._voice = null;
   }
 
   /**
@@ -253,7 +342,7 @@ export class ReadAloud {
    * @param {Array} blocks from readAloudBlocks
    * @param {number} rate the speed, 1 is the voice's own
    */
-  start(blocks, rate = 1) {
+  start(blocks, rate = 1, from = 0, voice = null) {
     if (!canSpeak()) {
       return;
     }
@@ -262,8 +351,9 @@ export class ReadAloud {
       return;
     }
     this._blocks = blocks;
-    this._index = 0;
+    this._index = Math.min(Math.max(from, 0), blocks.length - 1);
     this._rate = rate;
+    this._voice = voice;
     this._run++;
     this._set("playing");
     this._speak(this._run);
@@ -294,6 +384,42 @@ export class ReadAloud {
     this._set("idle");
   }
 
+  /** the index of the piece being read, or -1 */
+  get index() {
+    return this.state === "idle" ? -1 : this._index;
+  }
+
+  /** the pieces being read, as start was given them */
+  get blocks() {
+    return this._blocks;
+  }
+
+  /** go on reading from another piece (a paused reader starts playing) */
+  jumpTo(index) {
+    if (this.state === "idle" || !this._blocks[index]) {
+      return;
+    }
+    this._run++;
+    const synth = globalThis.speechSynthesis;
+    synth.cancel();
+    if (this.state === "paused") {
+      synth.resume();
+    }
+    this._index = index;
+    this._set("playing");
+    this._speak(this._run);
+  }
+
+  /** choose a voice (a SpeechSynthesisVoice, or null for the device's) */
+  setVoice(voice) {
+    this._voice = voice;
+    if (this.state === "playing") {
+      this._run++;
+      globalThis.speechSynthesis.cancel();
+      this._speak(this._run);
+    }
+  }
+
   /** change the speed; the piece being read starts again at it */
   setRate(rate) {
     this._rate = rate;
@@ -321,6 +447,12 @@ export class ReadAloud {
     u.rate = this._rate;
     const lang = block.el.closest("[lang]");
     u.lang = (lang && lang.getAttribute("lang")) || "";
+    // the chosen voice only speaks text in its own language; other text
+    // gets the device's voice for that language
+    const v = this._voice;
+    if (v && (!u.lang || primaryLang(v.lang) === primaryLang(u.lang))) {
+      u.voice = v;
+    }
     u.onstart = () => {
       if (run === this._run) {
         this._mark(blockRange(block), null);

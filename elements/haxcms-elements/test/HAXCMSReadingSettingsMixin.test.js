@@ -21,6 +21,7 @@ import {
   HIGHLIGHT_BOLD,
   HIGHLIGHT_WORD,
   ReadAloud,
+  blockIndexAt,
   blockRange,
   boldLength,
   canHighlight,
@@ -28,6 +29,7 @@ import {
   markWordStarts,
   proseTextNodes,
   readAloudBlocks,
+  voicesFor,
   wordStarts,
 } from "../lib/core/utils/reading-aids.js";
 import "@haxtheweb/clean-one/clean-one.js";
@@ -362,6 +364,145 @@ describe("HAXCMSReadingSettingsMixin", () => {
       el.ReadingSettingsClose();
       clearPreference("reading.bionic");
       markWordStarts([]);
+    });
+  });
+
+  describe("read aloud: a voice, reading from here, videos and audio", () => {
+    const say = { video: "Video: {name}", audio: "Audio: {name}" };
+    const page = () =>
+      fixture(
+        html`<div>
+          <p>First paragraph.</p>
+          <video controls width="160" height="90" title="Pyramids tour"></video>
+          <p>Second <b>paragraph</b> here.</p>
+          <audio controls title="Nile sounds"></audio>
+          <p>Third paragraph.</p>
+        </div>`,
+      );
+    // a voice that starts each piece at once and never ends it
+    const quietVoice = (spoken) => {
+      globalThis.speechSynthesis.speak = (u) => {
+        spoken.push(u);
+        Promise.resolve().then(() => u.onstart && u.onstart());
+      };
+    };
+
+    it("names videos and audio among the paragraphs, in page order", async () => {
+      const el = await page();
+      const blocks = readAloudBlocks([el], say);
+      expect(blocks.map((b) => b.text)).to.deep.equal([
+        "First paragraph.",
+        "Video: Pyramids tour",
+        "Second paragraph here.",
+        "Audio: Nile sounds",
+        "Third paragraph.",
+      ]);
+      expect(blocks[1].media).to.equal(true);
+      expect(blockRange(blocks[1])).to.equal(null);
+      // without the announcements, media isn't read at all
+      expect(readAloudBlocks([el]).length).to.equal(3);
+    });
+
+    it("starts from the piece holding a place in the page", async () => {
+      const el = await page();
+      const blocks = readAloudBlocks([el], say);
+      const bold = el.querySelector("b").firstChild;
+      expect(blockIndexAt(blocks, bold)).to.equal(2);
+      expect(blockIndexAt(blocks, null)).to.equal(0);
+      expect(blockIndexAt(blocks, el.querySelector("audio"))).to.equal(3);
+    });
+
+    it("offers the voices for the page's language, or all when none match", () => {
+      const voices = [
+        { name: "A", lang: "en-US", voiceURI: "a" },
+        { name: "B", lang: "en_GB", voiceURI: "b" },
+        { name: "C", lang: "fr-FR", voiceURI: "c" },
+      ];
+      expect(voicesFor(voices, "en").map((v) => v.name)).to.deep.equal([
+        "A",
+        "B",
+      ]);
+      expect(voicesFor(voices, "de").length).to.equal(3);
+      expect(voicesFor(voices, "").length).to.equal(3);
+    });
+
+    it("uses the chosen voice only for text in its language, and jumps", async function () {
+      if (!canSpeak()) {
+        this.skip();
+      }
+      const el = await fixture(
+        html`<div>
+          <p>English one.</p>
+          <p lang="fr">Bonjour.</p>
+          <p>English two.</p>
+        </div>`,
+      );
+      const spoken = [];
+      quietVoice(spoken);
+      try {
+        const reader = new ReadAloud();
+        const voice = globalThis.speechSynthesis
+          .getVoices()
+          .find((v) => /^en/i.test(v.lang));
+        reader.start(readAloudBlocks([el]), 1, 1, voice || null);
+        await waitUntil(() => spoken.length === 1);
+        expect(spoken[0].text).to.equal("Bonjour.");
+        expect(spoken[0].voice).to.equal(null);
+        reader.jumpTo(2);
+        await waitUntil(() => spoken.length === 2);
+        expect(spoken[1].text).to.equal("English two.");
+        if (voice) {
+          expect(spoken[1].voice).to.equal(voice);
+        }
+        expect(reader.index).to.equal(2);
+        reader.stop();
+        expect(reader.index).to.equal(-1);
+      } finally {
+        delete globalThis.speechSynthesis.speak;
+      }
+    });
+
+    it("the theme starts at the selection and a click on a paragraph jumps there", async function () {
+      if (!canSpeak()) {
+        this.skip();
+      }
+      const el = await fixture(
+        html`<clean-one
+          ><p>One.</p>
+          <p>Two <a href="#x">a link</a>.</p>
+          <p>Three.</p></clean-one
+        >`,
+      );
+      await el.updateComplete;
+      const spoken = [];
+      quietVoice(spoken);
+      try {
+        const ps = el.querySelectorAll("p");
+        const range = document.createRange();
+        range.selectNodeContents(ps[1]);
+        const sel = getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        el.readAloudStart();
+        await waitUntil(() => spoken.length === 1);
+        expect(spoken[0].text).to.equal("Two a link.");
+        sel.removeAllRanges();
+        // a link keeps its own click
+        el.querySelector("a").addEventListener("click", (e) =>
+          e.preventDefault(),
+        );
+        el.querySelector("a").click();
+        expect(spoken.length).to.equal(1);
+        ps[2].click();
+        await waitUntil(() => spoken.length === 2);
+        expect(spoken[1].text).to.equal("Three.");
+        el.readAloudStop();
+        // not reading: a click does nothing
+        ps[0].click();
+        expect(spoken.length).to.equal(2);
+      } finally {
+        delete globalThis.speechSynthesis.speak;
+      }
     });
   });
 });
