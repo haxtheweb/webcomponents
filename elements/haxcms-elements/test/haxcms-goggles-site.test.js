@@ -3,6 +3,7 @@ import { readPreferenceEntry } from "@haxtheweb/utils/lib/user-preferences.js";
 import {
   siteLens,
   toggleGoggles,
+  putOnGoggles,
   GOGGLES_COMMAND,
 } from "../lib/core/ui/haxcms-goggles-site.js";
 import { HaxcmsGogglesPanel } from "../lib/core/ui/haxcms-goggles-panel.js";
@@ -110,6 +111,35 @@ describe("haxcms-goggles-site", function () {
     // and off again
     await toggleGoggles();
     // taking them off plays a 1.3s animation, then the element removes itself
+    await waitUntil(
+      () => !g.isConnected || g.on === false,
+      "the goggles come off",
+      { timeout: 3000 },
+    );
+  });
+
+  it("goes straight to a lens and kind of report for the network bar's shortcuts", async () => {
+    const asked = new CustomEvent("hax-network-goggles", {
+      bubbles: true,
+      composed: true,
+      cancelable: true,
+      detail: { lens: "flag", kind: "bug" },
+    });
+    globalThis.dispatchEvent(asked);
+    expect(asked.defaultPrevented).to.be.true;
+    await waitUntil(() => {
+      const on = globalThis.document.querySelector("haxcms-goggles");
+      return on && on.on === true && on.lens === "flag";
+    }, "the goggles go on with Flag");
+    const { GogglesState } = await import("../lib/core/ui/haxcms-goggles.js");
+    expect(GogglesState.flagKind).to.equal("bug");
+    // asking again keeps them on (a shortcut never takes them off)
+    await putOnGoggles("translate");
+    expect(GogglesState.on).to.be.true;
+    expect(GogglesState.lens).to.equal("translate");
+    expect(GogglesState.flagKind).to.equal(null);
+    const g = globalThis.document.querySelector("haxcms-goggles");
+    await toggleGoggles();
     await waitUntil(
       () => !g.isConnected || g.on === false,
       "the goggles come off",

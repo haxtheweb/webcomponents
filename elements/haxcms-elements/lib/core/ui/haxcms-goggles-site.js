@@ -109,6 +109,24 @@ export async function toggleGoggles(lens) {
   );
 }
 
+/**
+ * Goggles on (never off) with `lens`, and for Flag the `kind` of report its
+ * form opens on: Merlin's Community shortcuts ("Report an issue").
+ */
+export async function putOnGoggles(lens, kind) {
+  const m = await register();
+  const change = {
+    on: true,
+    lensOn: true,
+    flagKind: typeof kind === "string" && kind ? kind : null,
+  };
+  if (lens && (BUILT_IN.indexOf(lens) !== -1 || lenses.has(lens))) {
+    change.lens = lens;
+    change.person = null;
+  }
+  m.GogglesState.set(change);
+}
+
 /** Merlin's developer list gets the goggles, once per Merlin */
 function defineCommand(merlin) {
   if (!merlin || typeof merlin.defineOption !== "function") return;
@@ -144,7 +162,14 @@ async function fromLink() {
     return;
   }
   const m = await register();
-  m.GogglesState.set({ on: true, lensOn: true, lens, person: null });
+  const kind = asked.get("goggles-kind") || "";
+  m.GogglesState.set({
+    on: true,
+    lensOn: true,
+    lens,
+    person: null,
+    flagKind: /^[a-z0-9]{1,10}$/.test(kind) ? kind : null,
+  });
   const def = lenses.get(lens);
   if (def && def.full && typeof def.full.fromLink === "function") {
     def.full.fromLink(asked);
@@ -245,7 +270,13 @@ function wire() {
   // the network bar's "Contribute with the goggles": on here, not elsewhere
   globalThis.addEventListener("hax-network-goggles", (e) => {
     e.preventDefault();
-    toggleGoggles();
+    // a Community shortcut names the lens (and kind of report) to go to
+    const d = e.detail || {};
+    if (d.lens) {
+      putOnGoggles(d.lens, d.kind);
+    } else {
+      toggleGoggles();
+    }
   });
   globalThis.setTimeout(fromLink, 0);
 }

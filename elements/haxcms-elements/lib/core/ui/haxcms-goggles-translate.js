@@ -388,8 +388,11 @@ export const gogglesFromLink = (search) => {
   }
   // a replay link also says which piece to hold still on (goggles-report.js)
   const at = params.get("goggles-at") || "";
+  // a Merlin shortcut's link also says which kind of report Flag opens on
+  const kind = params.get("goggles-kind") || "";
   return {
     lens: lens,
+    kind: /^[a-z0-9]{1,10}$/.test(kind) ? kind : "",
     lang: cleanLang(params.get("lang")),
     at: /^\d{1,4}(\.\d{1,4}){0,40}$/.test(at) ? at : "",
   };

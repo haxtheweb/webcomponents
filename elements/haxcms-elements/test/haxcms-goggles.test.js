@@ -1,4 +1,4 @@
-import { expect } from "@open-wc/testing";
+import { expect, waitUntil } from "@open-wc/testing";
 import {
   readPreference,
   writePreference,
@@ -72,6 +72,85 @@ describe("haxcms-goggles (developer mode)", () => {
     button.click();
     expect(clicks).to.equal(1);
     button.remove();
+  });
+
+  it("opens Flag straight on a report about the whole screen", async () => {
+    GogglesState.set({ on: true, lensOn: true, lens: "flag", person: null });
+    const g = overlay();
+    await waitUntil(() => g._issue, "the form opens without a click");
+    expect(g._issue.whole).to.be.true;
+    expect(g._issue.tag).to.equal("");
+    expect(g._issue.path).to.deep.equal([]);
+    await g.updateComplete;
+    const heading = g.shadowRoot.querySelector("#issue-heading");
+    expect(heading.textContent.trim()).to.equal(g.t.wholeScreen);
+    // the page can still be pointed at while the form is open
+    expect(g.looking).to.be.true;
+    expect(g._issueText().title.indexOf("Screen bug: ")).to.equal(0);
+    // a piece picked keeps what was already written
+    g._issueField("kind", "wish");
+    g._issueField("notes", "the menu covers the page");
+    const target = globalThis.document.createElement("simple-icon-lite");
+    globalThis.document.body.appendChild(target);
+    g._openIssue(target);
+    expect(g._issue.whole).to.be.false;
+    expect(g._issue.tag).to.equal("simple-icon-lite");
+    expect(g._issue.kind).to.equal("wish");
+    expect(g._issue.notes).to.equal("the menu covers the page");
+    expect(g.looking).to.be.false;
+    // and goes back to the whole screen with "Whole screen instead"
+    await g.updateComplete;
+    const back = Array.from(
+      g.shadowRoot.querySelectorAll(".issue button"),
+    ).find((b) => b.textContent.trim() === g.t.wholeScreenInstead);
+    expect(back).to.exist;
+    back.click();
+    expect(g._issue.whole).to.be.true;
+    expect(g._issue.notes).to.equal("the menu covers the page");
+    target.remove();
+  });
+
+  it("switches the open report's kind when a shortcut asks for another", async () => {
+    GogglesState.set({ on: true, lensOn: true, lens: "flag", person: null });
+    const g = overlay();
+    await waitUntil(() => g._issue, "the form opens");
+    expect(g._issue.kind).to.equal("bug");
+    GogglesState.set({ flagKind: "a11y" });
+    expect(g._issue.kind).to.equal("a11y");
+    // cancelled, then asked again: the form comes back
+    g._closeIssue();
+    GogglesState.set({ flagKind: "docs" });
+    expect(g._issue && g._issue.kind).to.equal("docs");
+  });
+
+  it("opens the Flag form on the kind of report a Merlin shortcut picked", async () => {
+    const target = globalThis.document.createElement("simple-icon-lite");
+    globalThis.document.body.appendChild(target);
+    GogglesState.set({
+      on: true,
+      lensOn: true,
+      lens: "flag",
+      flagKind: "wish",
+    });
+    const g = overlay();
+    g.phase = "";
+    g._openIssue(target);
+    await g.updateComplete;
+    expect(g._issue.kind).to.equal("wish");
+    g._closeIssue();
+    // an unknown kind falls back to "bug"
+    GogglesState.set({ flagKind: "nope" });
+    g._openIssue(target);
+    expect(g._issue.kind).to.equal("bug");
+    g._closeIssue();
+    // another lens, or the goggles coming off, forgets the kind
+    GogglesState.set({ flagKind: "docs" });
+    GogglesState.set({ lens: "code" });
+    expect(GogglesState.flagKind).to.equal(null);
+    GogglesState.set({ lens: "flag", flagKind: "docs" });
+    await takeOff();
+    expect(GogglesState.flagKind).to.equal(null);
+    target.remove();
   });
 
   it("flags an issue through the shared HAX UI fields, never hand-drawn ones", async () => {

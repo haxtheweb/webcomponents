@@ -132,11 +132,13 @@ describe("haxcms-goggles Translate lens: helpers", () => {
   it("reads the goggles a link asks for and ignores anything else", () => {
     expect(gogglesFromLink("?goggles=translate&lang=fr")).to.deep.equal({
       lens: "translate",
+      kind: "",
       lang: "fr",
       at: "",
     });
     expect(gogglesFromLink("?goggles=code")).to.deep.equal({
       lens: "code",
+      kind: "",
       lang: "",
       at: "",
     });
@@ -145,10 +147,16 @@ describe("haxcms-goggles Translate lens: helpers", () => {
       "0.2.1",
     );
     expect(gogglesFromLink("?goggles=code&goggles-at=0<x>").at).to.equal("");
+    // a Merlin shortcut's link names the kind of report Flag opens on
+    expect(gogglesFromLink("?goggles=flag&goggles-kind=wish").kind).to.equal(
+      "wish",
+    );
+    expect(gogglesFromLink("?goggles=flag&goggles-kind=<b>").kind).to.equal("");
     expect(gogglesFromLink("?goggles=person")).to.equal(null);
     expect(gogglesFromLink("?lang=fr")).to.equal(null);
     expect(gogglesFromLink('?goggles=translate&lang=fr"')).to.deep.equal({
       lens: "translate",
+      kind: "",
       lang: "",
       at: "",
     });
