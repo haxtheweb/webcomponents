@@ -23,11 +23,13 @@
  * demoSchema always names today's file; era-demo-media.js swaps in the
  * active era's file when a block is inserted.
  *
- * Needs @lit-labs/ssr (a dev dependency) to draw the Traveler as static SVG.
+ * The SVGs carry no title of their own: the <img alt> that shows one names
+ * it. Needs @lit-labs/ssr and svgo (dev dependencies).
  */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { optimize } from "svgo";
 import { render } from "@lit-labs/ssr";
 import { collectResultSync } from "@lit-labs/ssr/lib/render-result.js";
 import { SHAPES, ERA_PIECES } from "../elements/d-d-d/lib/demo-media/era-demo-media.js";
@@ -325,10 +327,7 @@ function placeholder(era, shape, variant = "a") {
   const tagSize = Math.max(9, u * 2.6);
   const tagW = tagText.length * tagSize * 0.56 + tagSize;
   const tag = `<g><rect x="${f1(w - tagW - u * 1.5)}" y="${f1(h - tagSize * 1.9 - u * 1.5)}" width="${f1(tagW)}" height="${f1(tagSize * 1.9)}" rx="${f1(tagSize * 0.95)}" fill="#ffffff" opacity=".92"/><text x="${f1(w - tagW / 2 - u * 1.5)}" y="${f1(h - tagSize * 0.62 - u * 1.5)}" text-anchor="middle" font-family="${FONTS.sans}" font-size="${f1(tagSize)}" font-weight="700" fill="#262626">${esc(tagText)}</text></g>`;
-  const title = `Placeholder image (${reg.label}): ${lines[0]} ${lines[1]}`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-labelledby="t d">
-<title id="t">${esc(title)}</title>
-<desc id="d">${esc(`Placeholder art from HAX in the ${reg.label} era of the Future Traveler. Swap it for your own image.`)}</desc>
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
 <defs>${tex}${gloss}</defs>
 <rect width="${w}" height="${h}" fill="${p.bg}"/>
 <rect width="${w}" height="${h}" fill="url(#tx)"/>
@@ -351,9 +350,7 @@ function person(era) {
   const frameEl = oval
     ? `<ellipse cx="150" cy="150" rx="118" ry="134" fill="#d4af37"/><ellipse cx="150" cy="150" rx="104" ry="120" fill="${p.bg}" stroke="#8a6a1f" stroke-width="3"/>`
     : `<rect x="26" y="26" width="248" height="248" rx="${f1(u * 3)}" fill="none" stroke="${p.accent}" stroke-width="${f1(u * 1.4)}"/>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${s} ${s}" width="${s}" height="${s}" role="img" aria-labelledby="t d">
-<title id="t">${esc(`Placeholder person (${reg.label})`)}</title>
-<desc id="d">Placeholder portrait from HAX: the Future Traveler stands in for a person. Swap it for a real photo.</desc>
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${s} ${s}" width="${s}" height="${s}">
 <defs>${TEXTURE[piece.texture || "dots"](p, u)}</defs>
 <rect width="${s}" height="${s}" fill="${oval ? "#3b2a1e" : p.bg}"/>
 <rect width="${s}" height="${s}" fill="url(#tx)"/>
@@ -373,9 +370,7 @@ function stamp(era) {
   let holes = "";
   for (let x = 5; x < w; x += 10) holes += `<circle cx="${x}" cy="0" r="3.6"/><circle cx="${x}" cy="${h}" r="3.6"/>`;
   for (let y = 5; y < h; y += 10) holes += `<circle cx="0" cy="${y}" r="3.6"/><circle cx="${w}" cy="${y}" r="3.6"/>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-labelledby="t d">
-<title id="t">${esc(`Placeholder stamp (${reg.label})`)}</title>
-<desc id="d">Placeholder postage stamp from HAX, worth one idea. Swap it for your own image.</desc>
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
 <defs><mask id="m"><rect width="${w}" height="${h}" fill="#fff"/><g fill="#000">${holes}</g></mask></defs>
 <g mask="url(#m)">
 <rect width="${w}" height="${h}" fill="#fbf7ee"/>
@@ -406,7 +401,18 @@ for (const era of ids) {
         : S.kind === "stamp"
           ? stamp(era)
           : placeholder(era, shape, S.variant || "a");
-    fs.writeFileSync(path.join(dir, S.file), svgText);
+    // the same SVGO pass the pre-commit hook makes
+    // (scripts/optimize-staged-images.js), so what is written is what lands
+    const { data } = optimize(svgText, {
+      multipass: true,
+      plugins: [
+        {
+          name: "preset-default",
+          params: { overrides: { removeViewBox: false } },
+        },
+      ],
+    });
+    fs.writeFileSync(path.join(dir, S.file), data);
     count++;
   }
 }
