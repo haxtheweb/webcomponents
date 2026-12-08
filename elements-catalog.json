@@ -386,7 +386,7 @@
     {
       "tag": "app-hax-attention",
       "title": "",
-      "description": "The workbench's status in the top bar (haxtheweb/issues#3455): a bell with a DDD indicator in its corner saying how your sites are doing, and a menu of what needs your attention. Same button, icon size and badge placement as the editor's page check button (haxtheweb/issues#3437). Reads listSites...",
+      "description": "The workbench's notifications in the top bar (haxtheweb/issues#3172): a bell with a DDD indicator in its corner and a menu of what the backend's notifications endpoint lists: page check findings on your sites, the release welcome, today's tip, and anything plugins add through its hook. Same butto...",
       "package": "@haxtheweb/app-hax",
       "import": "@haxtheweb/app-hax/lib/v2/app-hax-attention.js",
       "type": "element",
@@ -629,6 +629,16 @@
       "description": "",
       "package": "@haxtheweb/haxcms-elements",
       "import": "@haxtheweb/haxcms-elements/lib/core/ui/app-hax-user-menu-toggle.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
+      "tag": "app-hax-whats-new",
+      "title": "",
+      "description": "What's New and tips on the workbench (haxtheweb/issues#3172): one entry at a time, each a screenshot (or its type's mark), a type chip, a short title and description and its links, stepped through like the getting started tour. Every step is the same size, so Back and Next stay put. What's New is...",
+      "package": "@haxtheweb/app-hax",
+      "import": "@haxtheweb/app-hax/lib/v2/app-hax-whats-new.js",
       "type": "element",
       "haxCapable": false,
       "tags": []
@@ -2709,6 +2719,16 @@
       "tags": []
     },
     {
+      "tag": "hax-workbench-mark",
+      "title": "",
+      "description": "My Workbench drawn in the era the Future Traveler is in. It follows the stored era (hax.travelerEra) and plays its motion once when the era changes, so the change is confirmed without a toast. Hover plays it too. It is decorative: the words next to it (\"My Workbench\") say what it is.",
+      "package": "@haxtheweb/hax-network-bar",
+      "import": "@haxtheweb/hax-network-bar/lib/hax-workbench-mark.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
       "tag": "haxcms-about-dialog-ui",
       "title": "",
       "description": "The About admin section: help links, tutorials, API links and the keyboard shortcuts list. Footer \"none\" in the one admin dialog (haxcms-site-admin): it saves nothing, and with inShell it leaves the page title and intro to the shell.",
@@ -3199,6 +3219,16 @@
       "tags": []
     },
     {
+      "tag": "haxcms-system-extend",
+      "title": "",
+      "description": "",
+      "package": "@haxtheweb/app-hax",
+      "import": "@haxtheweb/app-hax/lib/v2/admin/haxcms-system-extend.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
       "tag": "haxcms-system-settings",
       "title": "",
       "description": "",
@@ -3244,6 +3274,16 @@
       "description": "Editor-only view of what a page can track Flags in the margin beside every block on the page: what counts toward the page being done (with its progress ring), what sends statements but does not count, what was declared to send nothing and what nobody has declared yet. A docked panel lists the sta...",
       "package": "@haxtheweb/haxcms-elements",
       "import": "@haxtheweb/haxcms-elements/lib/ui-components/progress/haxcms-tracking-lens.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
+      "tag": "haxcms-trash-dialog",
+      "title": "",
+      "description": "Content › Trash: the pages deleted from this site in the last 30 days (haxtheweb/issues#3466). Each can be put back where it was, or deleted for good; the whole trash can be emptied. Deleted pages live outside the served site, so they are not published or exported while they wait here. Calls @sit...",
+      "package": "@haxtheweb/haxcms-elements",
+      "import": "@haxtheweb/haxcms-elements/lib/core/haxcms-trash-dialog.js",
       "type": "element",
       "haxCapable": false,
       "tags": []
@@ -7208,6 +7248,24 @@
       "type": "element",
       "haxCapable": false,
       "tags": []
+    },
+    {
+      "tag": "timeline-player",
+      "title": "Timeline Player",
+      "description": "Events in time, three ways. The events are an ordinary list in the light DOM (each <li> with a <time> and a heading), so they read with no JavaScript, in the static build and in a screen reader. The element adds two views on top of that list, nodding to the two timeline libraries HAX content came...",
+      "package": "@haxtheweb/timeline-player",
+      "import": "@haxtheweb/timeline-player/timeline-player.js",
+      "type": "element",
+      "haxCapable": true,
+      "tags": [
+        "Instructional",
+        "content",
+        "timeline",
+        "time",
+        "history",
+        "event",
+        "date"
+      ]
     },
     {
       "tag": "training-button",

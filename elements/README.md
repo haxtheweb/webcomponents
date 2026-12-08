@@ -3,7 +3,7 @@
 <!-- GENERATED FILE: do not edit by hand. Run `yarn run elements-readme` -->
 <!-- Descriptions come from each element's package.json; edit them there. -->
 
-Every element in this monorepo (258 packages). Browse them live with `yarn gallery`, or open an element's folder for its own README.
+Every element in this monorepo (259 packages). Browse them live with `yarn gallery`, or open an element's folder for its own README.
 
 | Element | Description | Package | Demo |
 | --- | --- | --- | --- |
@@ -240,6 +240,7 @@ Every element in this monorepo (258 packages). Browse them live with `yarn galle
 | [tagging-question](./tagging-question/) | Answer question by applying related tags | `@haxtheweb/tagging-question` | [demo](./tagging-question/demo/) |
 | [tailwind-theme](./tailwind-theme/) | Tailwind CSS theme for HAXcms, built on the DDD-capable Tailwind design system bridge | `@haxtheweb/tailwind-theme` | [demo](./tailwind-theme/demo/) |
 | [terrible-themes](./terrible-themes/) | themes inspired by creations by btopro from his youth. legitimate, terrible websites. | `@haxtheweb/terrible-themes` | [demo](./terrible-themes/demo/) |
+| [timeline-player](./timeline-player/) | Events in time three ways: draggable bands, slides, or a plain list, all from one list in the light DOM | `@haxtheweb/timeline-player` | [demo](./timeline-player/demo/) |
 | [training-theme](./training-theme/) | theme for training content in HAXcms | `@haxtheweb/training-theme` | [demo](./training-theme/demo/) |
 | [twenty-six-theme](./twenty-six-theme/) | HAXcms Twenty Fifteen inspired blog theme | `@haxtheweb/twenty-six-theme` | [demo](./twenty-six-theme/demo/) |
 | [twitter-embed](./twitter-embed/) | A simple twitter embed w/ singleton for performance / multiple embed | `@haxtheweb/twitter-embed` | [demo](./twitter-embed/demo/) |
