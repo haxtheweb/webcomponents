@@ -975,5 +975,11 @@
   "lessonEndCapAgain": "Back to the start of this lesson",
   "lessonPlusMore": "plus {more}",
   "lessonPlusMediaOnly": "plus media",
-  "lessonEstimateJoin": "{time}, {plus}"
+  "lessonEstimateJoin": "{time}, {plus}",
+  "myTemplates": "My templates",
+  "thisSiteTemplates": "This site",
+  "savePageAsTemplate": "Save this page as a template",
+  "templatesSiteUnavailable": "The site didn't answer",
+  "templatesUnavailable": "Templates can't be saved on this site",
+  "demoTemplates": "This demo"
 }

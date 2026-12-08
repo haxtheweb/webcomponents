@@ -6,6 +6,8 @@ import { LitElement, html, css } from "lit";
 import "@haxtheweb/simple-toolbar/lib/simple-button-grid.js";
 import "@haxtheweb/a11y-collapse/a11y-collapse.js";
 import { HaxTrayBrowserStyles } from "./hax-tray-browser-styles.js";
+import "@haxtheweb/simple-popover/lib/simple-popover-selection.js";
+import "./hax-template-preview.js";
 /**
  * `hax-stax-browser`
  * @element hax-stax-browser
@@ -48,6 +50,8 @@ class HaxStaxBrowser extends LitElement {
     this.label = "Templates";
     this.templateType = "area"; // 'area', 'page', or 'all'
     this.flat = false;
+    // the tile whose hover preview is open
+    this.activePreview = null;
   }
   get filteredStaxList() {
     if (this.templateType === "all") {
@@ -74,20 +78,48 @@ class HaxStaxBrowser extends LitElement {
 
     const grid = html`
       <simple-button-grid columns="4" rows="1" always-expanded>
-        ${filteredItems.map(
-          (stax) => html`
-            <hax-tray-button
-              icon-position="top"
-              show-text-label
-              index="${stax.index}"
-              label="${stax.details.title}"
-              .stax="${stax.stax}"
-              icon="hax:templates"
-              color="green"
-              event-name="insert-stax"
-            ></hax-tray-button>
-          `,
-        )}
+        ${filteredItems.map((stax) => {
+          const key = this._previewKey(stax);
+          const ref = stax.templateRef || null;
+          const source = stax.details.sourceLabel || "";
+          return html`
+            <simple-popover-selection
+              data-index="${key}"
+              event="hover"
+              @opened-changed="${this._hoverForPreviewChange}"
+            >
+              <hax-tray-button
+                slot="button"
+                icon-position="top"
+                show-text-label
+                index="${stax.index}"
+                label="${
+                  source
+                    ? `${stax.details.title} (${source})`
+                    : stax.details.title
+                }"
+                .stax="${stax.stax}"
+                .templateRef="${ref}"
+                icon="hax:templates"
+                color="green"
+                event-name="insert-stax"
+              ></hax-tray-button>
+              ${
+                this.activePreview === key
+                  ? html`<hax-template-preview
+                      slot="options"
+                      template-scope="${ref ? ref.scope : ""}"
+                      template-id="${ref ? ref.id : ""}"
+                      stax-index="${ref ? "" : stax.index}"
+                      template-title="${stax.details.title}"
+                      template-description="${stax.details.description || ""}"
+                      template-source="${source}"
+                    ></hax-template-preview>`
+                  : ""
+              }
+            </simple-popover-selection>
+          `;
+        })}
       </simple-button-grid>
     `;
     // flat: this is the only group in the panel, so the tab that opened it
@@ -105,6 +137,21 @@ class HaxStaxBrowser extends LitElement {
         ${grid}
       </a11y-collapse>
     `;
+  }
+  /** one tile's preview key: a saved template by scope and id */
+  _previewKey(stax) {
+    return stax.templateRef
+      ? `${stax.templateRef.scope}/${stax.templateRef.id}`
+      : `stax-${stax.index}`;
+  }
+  // the popover opened: show this tile's preview (same timing as the block
+  // previews: the popover copies its options once they have rendered)
+  _hoverForPreviewChange(e) {
+    const popover = e.detail;
+    if (popover.opened) {
+      this.activePreview = popover.dataset.index;
+      this.updateComplete.then(() => popover.openedChanged(true));
+    }
   }
   static get tag() {
     return "hax-stax-browser";
@@ -127,6 +174,7 @@ class HaxStaxBrowser extends LitElement {
        * this is the only group of templates in the panel
        */
       flat: { type: Boolean, reflect: true },
+      activePreview: { type: String, attribute: false },
     };
   }
 }

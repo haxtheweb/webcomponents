@@ -22,6 +22,11 @@ import {
   keyboardTarget,
 } from "@haxtheweb/hax-body/lib/hax-map-tree.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
+import "@haxtheweb/simple-fields/lib/simple-fields-field.js";
+import {
+  HaxUiAdminControls,
+  HaxUiAdminSimpleFields,
+} from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
 import { autorun, toJS } from "mobx";
 import { SimpleColors } from "@haxtheweb/simple-colors/simple-colors.js";
 import { platformModifier } from "@haxtheweb/utils/lib/keyboardShortcuts.js";
@@ -57,6 +62,8 @@ class HaxMap extends I18NMixin(SimpleColors) {
       super.styles,
       ...HaxTrayDetailHeadings,
       ...HaxUiAdminPrimitives,
+      ...HaxUiAdminControls,
+      ...HaxUiAdminSimpleFields,
       css`
         :host {
           display: block;
@@ -83,6 +90,38 @@ class HaxMap extends I18NMixin(SimpleColors) {
         }
         .toolbar.bulk {
           background-color: var(--hax-ui-selected);
+        }
+        /* Save as template (haxtheweb/issues#3052): its own row, so the
+           button has room for its label next to the icon-only bar above */
+        .template-row {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: var(--hax-ui-gap-md, 8px);
+          padding: var(--hax-ui-gap, 4px) var(--hax-ui-gap-lg, 12px);
+          border-bottom: 1px solid var(--hax-ui-line);
+          background-color: var(--hax-ui-surface);
+        }
+        .template-form {
+          display: flex;
+          flex-direction: column;
+          gap: var(--hax-ui-gap-md, 8px);
+          padding: var(--hax-ui-gap-md, 8px) var(--hax-ui-gap-lg, 12px);
+          border-bottom: 1px solid var(--hax-ui-line);
+          background-color: var(--hax-ui-surface);
+        }
+        .template-form h3 {
+          margin: 0;
+          font-size: var(--hax-ui-admin-font-size, 14px);
+          font-weight: var(--ddd-font-weight-bold, 700);
+        }
+        .template-form simple-fields-field {
+          margin: 0;
+        }
+        .template-form .form-actions {
+          display: flex;
+          flex-wrap: wrap;
+          gap: var(--hax-ui-gap-md, 8px);
         }
         .selcol {
           flex: 0 0 auto;
@@ -490,6 +529,8 @@ class HaxMap extends I18NMixin(SimpleColors) {
     this.showKeys = false;
     // a Delete pressed once: what it would remove, waiting for a second press
     this.__armed = null;
+    // the open Save as template form, or null (haxtheweb/issues#3052)
+    this.__templateForm = null;
     this._onArmedOutside = this._onArmedOutside.bind(this);
     this.__mapMutationObserver = null;
     this.__mapMutationObserverTarget = null;
@@ -547,6 +588,20 @@ class HaxMap extends I18NMixin(SimpleColors) {
       keyLock: "Lock or unlock",
       keyGo: "Go to it on the page",
       keyClear: "Clear checks",
+      saveAsTemplate: "Save as template",
+      savePageAsTemplate: "Save page as template",
+      saveSelectionTitle: "Save {count} blocks as a template",
+      saveSelectionTitleOne: "Save 1 block as a template",
+      savePageTitle: "Save this page as a template",
+      templateName: "Template name",
+      templateDescription: "Description",
+      keepTemplateIn: "Keep it in",
+      saveTemplate: "Save template",
+      cancel: "Cancel",
+      savingTemplate: "Saving",
+      templateSaved: "Saved {title} to {where}",
+      templateSaveFailed: "Couldn't save the template: {message}",
+      templateEmpty: "There's nothing to save yet",
     };
     this.registerLocalization({
       context: this,
@@ -999,6 +1054,7 @@ class HaxMap extends I18NMixin(SimpleColors) {
                 </button>`
         }
       </div>
+      ${this._templateRow(selected)}
       <div class="status" role="status">${status}</div>
       <div class="keys" id="keys" ?hidden="${!this.showKeys}">
         <span class="hax-ui-sr-only">${this.t.keyboardShortcuts}:</span>
@@ -1475,6 +1531,258 @@ class HaxMap extends I18NMixin(SimpleColors) {
     }
     this.status = "";
     this.requestUpdate();
+  }
+  /**
+   * The Save as template row: a button when a template provider is
+   * registered, or the form once it is open
+   */
+  _templateRow(selected) {
+    if (!HAXStore.templateProvider || !this._body) {
+      return nothing;
+    }
+    const form = this.__templateForm;
+    if (!form) {
+      const blocks = this._templateNodes(selected);
+      const page = selected.length === 0;
+      return html`<div class="template-row">
+        <button
+          type="button"
+          class="hax-ui-btn save-template-btn"
+          data-testid="hax-map-save-template"
+          ?disabled="${!page && blocks.length === 0}"
+          @click="${() => this.openSaveTemplate(page ? "page" : "area")}"
+        >
+          <simple-icon-lite icon="hax:templates"></simple-icon-lite>
+          ${page ? this.t.savePageAsTemplate : this.t.saveAsTemplate}
+        </button>
+      </div>`;
+    }
+    const count =
+      form.templateType === "area" ? this._templateNodes(selected).length : 0;
+    const heading =
+      form.templateType === "page"
+        ? this.t.savePageTitle
+        : count === 1
+          ? this.t.saveSelectionTitleOne
+          : this._format(this.t.saveSelectionTitle, { count });
+    return html`<form
+      class="template-form"
+      aria-label="${heading}"
+      @submit="${this._saveTemplateSubmit}"
+      @keydown="${this._templateFormKey}"
+    >
+      <h3>${heading}</h3>
+      <simple-fields-field
+        id="templatename"
+        class="hax-ui-simple-field"
+        type="text"
+        label="${this.t.templateName}"
+        maxlength="200"
+        required
+        .value="${form.title}"
+        @value-changed="${(e) => this._setTemplateForm("title", e.detail.value)}"
+      ></simple-fields-field>
+      <simple-fields-field
+        class="hax-ui-simple-field"
+        type="textarea"
+        label="${this.t.templateDescription}"
+        maxlength="500"
+        .value="${form.description}"
+        @value-changed="${(e) =>
+          this._setTemplateForm("description", e.detail.value)}"
+      ></simple-fields-field>
+      ${
+        form.scopes.length > 1
+          ? html`<simple-fields-field
+              class="hax-ui-simple-field"
+              type="select"
+              label="${this.t.keepTemplateIn}"
+              .value="${form.scope}"
+              .itemsList="${form.scopes.map((item) => ({
+                value: item.scope,
+                text: item.label,
+              }))}"
+              @value-changed="${(e) =>
+                this._setTemplateForm("scope", e.detail.value)}"
+            ></simple-fields-field>`
+          : nothing
+      }
+      <div class="form-actions">
+        <button
+          type="submit"
+          class="hax-ui-btn primary"
+          data-testid="hax-map-save-template-confirm"
+          ?disabled="${
+            form.busy ||
+            String(form.title || "").trim() === "" ||
+            !form.scope ||
+            (form.templateType === "area" && count === 0)
+          }"
+        >
+          <simple-icon-lite icon="icons:save"></simple-icon-lite>
+          ${form.busy ? this.t.savingTemplate : this.t.saveTemplate}
+        </button>
+        <button
+          type="button"
+          class="hax-ui-btn ghost"
+          @click="${this.closeSaveTemplate}"
+        >
+          <simple-icon-lite icon="hax:admin-close"></simple-icon-lite>
+          ${this.t.cancel}
+        </button>
+      </div>
+    </form>`;
+  }
+  /**
+   * The blocks a template saves, in page order: a checked container brings
+   * everything inside it as laid out, so blocks inside a checked container
+   * aren't saved a second time; list items only come with their list, and
+   * Page details never comes along
+   */
+  _templateNodes(selected) {
+    const nodes = selected || this._selectedNodes();
+    return nodes.filter(
+      (node) =>
+        !isItem(node) &&
+        !isPageBreak(node) &&
+        !nodes.some((other) => other !== node && other.contains(node)),
+    );
+  }
+  /**
+   * Open the Save as template form. "area" saves the checked blocks, "page"
+   * the whole page. Public so the CMS can open it (page actions, Merlin).
+   * @param {String} templateType "area" or "page"
+   */
+  async openSaveTemplate(templateType = "area") {
+    const provider = HAXStore.templateProvider;
+    if (!provider) {
+      return;
+    }
+    let scopes = [];
+    try {
+      scopes = (await provider.scopes()) || [];
+    } catch {
+      scopes = [];
+    }
+    this._disarmDelete();
+    this.__templateForm = {
+      templateType: templateType === "page" ? "page" : "area",
+      title: "",
+      description: "",
+      scopes,
+      // the first scope the provider offers is the default (My templates)
+      scope: scopes.length > 0 ? scopes[0].scope : "",
+      busy: false,
+    };
+    this.status = "";
+    this.requestUpdate();
+    await this.updateComplete;
+    const field = this.shadowRoot.querySelector("#templatename");
+    if (field && field.focus) {
+      field.focus();
+    }
+  }
+  async closeSaveTemplate() {
+    this.__templateForm = null;
+    this.requestUpdate();
+    // back to the button that opened it
+    await this.updateComplete;
+    const button = this.shadowRoot.querySelector(".save-template-btn");
+    if (button) {
+      button.focus();
+    }
+  }
+  _setTemplateForm(key, value) {
+    if (!this.__templateForm) {
+      return;
+    }
+    this.__templateForm = Object.assign({}, this.__templateForm, {
+      [key]: typeof value === "string" ? value : "",
+    });
+    this.requestUpdate();
+  }
+  _templateFormKey(e) {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      e.stopPropagation();
+      this.closeSaveTemplate();
+    }
+  }
+  /**
+   * The HTML a template keeps: the checked blocks, or every block of the
+   * page but Page details
+   */
+  async _templateContent(templateType) {
+    let nodes = [];
+    if (templateType === "page") {
+      nodes = Array.from(this._body ? this._body.children : []).filter(
+        (node) => !isPageBreak(node) && node.tagName,
+      );
+    } else {
+      nodes = this._templateNodes();
+    }
+    let content = "";
+    for (const node of nodes) {
+      content += await HAXStore.nodeToContent(node);
+    }
+    return content.trim();
+  }
+  async _saveTemplateSubmit(e) {
+    e.preventDefault();
+    const form = this.__templateForm;
+    const provider = HAXStore.templateProvider;
+    if (!form || form.busy || !provider) {
+      return;
+    }
+    const title = String(form.title || "").trim();
+    if (title === "" || !form.scope) {
+      return;
+    }
+    this._setTemplateBusy(true);
+    try {
+      const content = await this._templateContent(form.templateType);
+      if (content === "") {
+        this.status = this.t.templateEmpty;
+        this._setTemplateBusy(false);
+        return;
+      }
+      const metadata = { templateType: form.templateType };
+      const description = String(form.description || "").trim();
+      if (description !== "") {
+        metadata.description = description;
+      }
+      const manager = globalThis.DesignSystemManager
+        ? globalThis.DesignSystemManager.instance
+        : null;
+      if (manager && typeof manager.active === "string" && manager.active) {
+        metadata.designSystem = manager.active;
+      }
+      await provider.save({
+        scope: form.scope,
+        title,
+        metadata,
+        content,
+      });
+      const where = form.scopes.find((item) => item.scope === form.scope);
+      this.status = this._format(this.t.templateSaved, {
+        title,
+        where: where ? where.label : form.scope,
+      });
+      this.__templateForm = null;
+      HAXStore.templatesChanged();
+      this.requestUpdate();
+    } catch (err) {
+      this.status = this._format(this.t.templateSaveFailed, {
+        message: err && err.message ? err.message : "",
+      });
+      this._setTemplateBusy(false);
+    }
+  }
+  _setTemplateBusy(busy) {
+    if (this.__templateForm) {
+      this.__templateForm = Object.assign({}, this.__templateForm, { busy });
+      this.requestUpdate();
+    }
   }
   clearSelection() {
     this._disarmDelete();
