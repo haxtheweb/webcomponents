@@ -59,7 +59,27 @@ import "@haxtheweb/editable-table/editable-table.js";
 import "@haxtheweb/iframe-loader/iframe-loader.js";
 import "@haxtheweb/hax-iconset/lib/hax-iconset-manifest.js";
 import { UserScaffoldInstance } from "@haxtheweb/user-scaffold/user-scaffold.js";
-import { readPreference } from "@haxtheweb/utils/lib/user-preferences.js";
+import {
+  readPreference,
+  readPreferenceEntry,
+  writePreferenceEntry,
+} from "@haxtheweb/utils/lib/user-preferences.js";
+/** what a dropped file of one type becomes, by extension (My Settings) */
+const FILE_DROP_CHOICE_KEY = "hax-file-drop-choice.remembered";
+/** file types with their own HAX file icon (hax:file-<ext>) */
+const FILE_DROP_ICONS = [
+  "csv",
+  "doc",
+  "docx",
+  "gif",
+  "html",
+  "jpg",
+  "pdf",
+  "png",
+  "ppt",
+  "rtf",
+  "xls",
+];
 import "./hax-app.js";
 
 /**
@@ -332,12 +352,20 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
   /**
    * Simple workflow for logic from inserting based on
    * a series of criteria.
+   * @param {object} values what is being placed ({ source, title, ... })
+   * @param {Element} context element the insert event is fired from
+   * @param {boolean} failOnAnything give up when the type can't be told
+   * @param {boolean} linkOnMultiple insert a link when several blocks fit
+   * @param {File} file the file that was dropped or uploaded, when there is
+   *   one: several fitting blocks then ask with hax-file-drop-choice, which
+   *   can also offer to bring the file's contents in
    */
   insertLogicFromValues(
     values,
     context,
     failOnAnything = false,
     linkOnMultiple = false,
+    file = null,
   ) {
     // we have no clue what this is.. let's try and guess..
     let type =
@@ -514,6 +542,10 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
             detail: link,
           }),
         );
+      } else if (file) {
+        // a dropped or uploaded file that more than one block fits: ask
+        // right where it landed, or do what was chosen for its type before
+        this._askFileDropChoice(haxElements, values, file, context);
       } else {
         // @todo this should somehow get it's options passed to and from merlin
         // hand off to hax-app-picker to deal with the rest of this
@@ -856,6 +888,210 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
     );
     const clean = raw.split("?")[0].split("#")[0];
     return clean.substring(clean.lastIndexOf("/") + 1) || raw;
+  }
+  /**
+   * Let a host (HAXcms) offer to bring a dropped file's contents into the
+   * page instead of showing the file. The file drop question lists every
+   * importer that takes the file's extension under "Bring the contents in".
+   * @param {object} importer { id, extensions: ["docx", ...], label, desc,
+   *   icon, run({ file, ext, values, placeHolder }) }; run puts the
+   *   contents where placeHolder is and takes placeHolder away
+   * @returns {Function} takes the importer away again
+   */
+  registerFileImporter(importer) {
+    if (
+      !importer ||
+      typeof importer.id !== "string" ||
+      !/^[a-z0-9][a-z0-9-]*$/.test(importer.id) ||
+      typeof importer.run !== "function" ||
+      !Array.isArray(importer.extensions)
+    ) {
+      return () => {};
+    }
+    this.fileImporters = (this.fileImporters || []).filter(
+      (i) => i.id !== importer.id,
+    );
+    this.fileImporters.push(importer);
+    return () => {
+      this.fileImporters = (this.fileImporters || []).filter(
+        (i) => i !== importer,
+      );
+    };
+  }
+  /** a file's extension in lower case ("pdf"), or "" when it has none */
+  _fileExtension(file, values) {
+    const name = (file && file.name) || this._fileNameFrom(values);
+    const at = name.lastIndexOf(".");
+    return at === -1
+      ? ""
+      : name
+          .slice(at + 1)
+          .toLowerCase()
+          .replace(/[^a-z0-9]/g, "");
+  }
+  /**
+   * The blocks that can show a dropped file, the one made for its type
+   * first: a block that handles fewer types is more specific (the PDF
+   * viewer before the iframe, both before a plain link).
+   */
+  _fileDropShowChoices(haxElements) {
+    const breadth = (el) => {
+      const handles = el && el.gizmo && el.gizmo.handles;
+      return Array.isArray(handles) && handles.length ? handles.length : 1000;
+    };
+    return (haxElements || [])
+      .filter((el) => el && el.tag)
+      .map((el, i) => ({ el, i }))
+      .sort((a, b) => breadth(a.el) - breadth(b.el) || a.i - b.i)
+      .map(({ el }) => el);
+  }
+  /**
+   * A dropped file that more than one block fits. Do what was chosen for
+   * its type before ("Always do this", kept in My Settings), or ask right
+   * where it landed: the ways to show it, and the ways to bring its
+   * contents in that the host offers.
+   */
+  async _askFileDropChoice(haxElements, values, file, context) {
+    const ext = this._fileExtension(file, values);
+    const name = (file && file.name) || this._fileNameFrom(values);
+    const placeHolder = this.activePlaceHolder;
+    const ctx = {
+      shows: this._fileDropShowChoices(haxElements),
+      importers: ext
+        ? (this.fileImporters || []).filter((i) => i.extensions.includes(ext))
+        : [],
+      ext,
+      file,
+      values,
+      context,
+      placeHolder,
+    };
+    const remembered = ext
+      ? readPreferenceEntry(FILE_DROP_CHOICE_KEY, ext, null)
+      : null;
+    if (remembered && (await this._applyFileDropChoice(remembered, ctx))) {
+      return remembered;
+    }
+    // the upload already finished; keep the drop's placeholder for the
+    // choice and clear the store's pointer so a second drop or paste in
+    // the meantime starts clean
+    this.activePlaceHolder = null;
+    await import("./hax-file-drop-choice.js");
+    let chooser = globalThis.document.querySelector("hax-file-drop-choice");
+    if (!chooser) {
+      chooser = globalThis.document.createElement("hax-file-drop-choice");
+      globalThis.document.body.appendChild(chooser);
+    }
+    const groups = [
+      {
+        id: "show",
+        label: this.t.showIt,
+        choices: ctx.shows.map((el) => ({
+          id: `element:${el.tag}`,
+          icon: el.gizmo && el.gizmo.icon,
+          label: (el.gizmo && el.gizmo.title) || el.tag,
+          desc: el.gizmo && el.gizmo.description,
+        })),
+      },
+      {
+        id: "import",
+        label: this.t.bringContentsIn,
+        choices: ctx.importers.map((i) => ({
+          id: `import:${i.id}`,
+          icon: i.icon,
+          label: i.label,
+          desc: i.desc,
+        })),
+      },
+    ];
+    const answer = await chooser.present(
+      placeHolder,
+      {
+        name,
+        ext,
+        icon: FILE_DROP_ICONS.includes(ext)
+          ? `hax:file-${ext}`
+          : "hax:file-blank",
+      },
+      groups,
+      {
+        whatShouldFileBecome: this.t.whatShouldFileBecome,
+        alwaysDoThisForType: this.t.alwaysDoThisForType,
+        changeInMySettings: this.t.changeInMySettings,
+        cancel: this.t.cancel,
+      },
+    );
+    const choice = answer && answer.choice ? answer.choice : "cancel";
+    this.activePlaceHolder = placeHolder || null;
+    if (
+      choice === "cancel" ||
+      !(await this._applyFileDropChoice(choice, ctx))
+    ) {
+      this._removeDropPlaceHolder();
+      this.toast(
+        this.t.fileDropCancelled.replace("{name}", () => name),
+        4000,
+      );
+      return "cancel";
+    }
+    if (answer.remember && ext) {
+      writePreferenceEntry(FILE_DROP_CHOICE_KEY, ext, choice);
+      this.toast(
+        this.t.fileDropRemembered.replace("{ext}", () => ext),
+        5000,
+      );
+    }
+    return choice;
+  }
+  /**
+   * Carry out a file drop choice: "element:<tag>" places that block where
+   * the file was dropped, "import:<id>" hands the file to that importer.
+   * False when the block or importer isn't offered here (another site, a
+   * plugin that's off), so the question is asked instead.
+   */
+  async _applyFileDropChoice(choice, ctx) {
+    const at = String(choice || "").indexOf(":");
+    const kind = at === -1 ? "" : choice.slice(0, at);
+    const id = at === -1 ? "" : choice.slice(at + 1);
+    if (kind === "element") {
+      const el = ctx.shows.find((item) => item.tag === id);
+      if (!el || !ctx.context) {
+        return false;
+      }
+      this.activePlaceHolder = ctx.placeHolder || null;
+      ctx.context.dispatchEvent(
+        new CustomEvent("hax-insert-content", {
+          bubbles: true,
+          cancelable: true,
+          composed: true,
+          detail: { ...el, replace: true },
+        }),
+      );
+      return true;
+    }
+    if (kind === "import") {
+      const importer = ctx.importers.find((i) => i.id === id);
+      if (!importer || !ctx.file) {
+        return false;
+      }
+      this.activePlaceHolder = ctx.placeHolder || null;
+      try {
+        await importer.run({
+          file: ctx.file,
+          ext: ctx.ext,
+          values: ctx.values,
+          placeHolder: ctx.placeHolder,
+        });
+      } catch (err) {
+        globalThis.console?.warn?.(err);
+        this.toast(this.t.fileImportFailed, 5000);
+      }
+      // a placeholder the importer left empty goes
+      this.activePlaceHolder = ctx.placeHolder || null;
+      this._removeDropPlaceHolder();
+      return true;
+    }
+    return false;
   }
   /**
    * Image file(s) landed on an existing image. Ask, right beside it, whether
@@ -3593,6 +3829,8 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
     super();
     enableServices(["core"]);
     this.__pendingImageDrop = null;
+    // hosts that can bring a dropped file's contents in (registerFileImporter)
+    this.fileImporters = [];
     this.toastShowEventName = globalThis.HAXCMS
       ? "haxcms-toast-show"
       : "simple-toast-show";
@@ -3623,6 +3861,17 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
       cancel: "Cancel",
       imageDropCancelled:
         "The image was uploaded to your site files but not placed on the page.",
+      whatShouldFileBecome: "What should this file become?",
+      showIt: "Show it",
+      bringContentsIn: "Bring the contents in",
+      alwaysDoThisForType: "Always do this for .{ext} files",
+      changeInMySettings: "You can change this in My Settings.",
+      fileDropCancelled:
+        "{name} was uploaded to your site files but not placed on the page.",
+      fileDropRemembered:
+        "Dropped .{ext} files will do this from now on. Change it in My Settings.",
+      fileImportFailed:
+        "The contents could not be brought in. The file is still in your site files.",
       imageGalleryCreated: "Image gallery created successfully!",
       imageAddedToGallery: "Image added to gallery successfully!",
       mediaPlaylistCreated: "Media playlist created successfully!",

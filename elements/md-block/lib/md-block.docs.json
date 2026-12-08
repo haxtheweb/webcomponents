@@ -70,7 +70,12 @@
         "code block",
         "html"
       ],
-      "handles": [],
+      "handles": [
+        {
+          "type": "markdown",
+          "source": "source"
+        }
+      ],
       "meta": {
         "author": "HAXTheWeb",
         "owner": "The Pennsylvania State University"

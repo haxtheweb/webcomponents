@@ -357,7 +357,7 @@ class HaxTrayUpload extends HaxUploadField {
       // failure or no hook, #url keeps the raw path and the file is inserted
       // normally.
       await HAXStore.applyFileUploadTransform(e, this);
-      this.newAssetConfigure();
+      this.newAssetConfigure(e.detail.file || null);
       // ensures that if we have selfie / audio it closes those widgets
       this.option = "fileupload";
     } else if (e.detail.xhr.status !== 403) {
@@ -443,13 +443,15 @@ class HaxTrayUpload extends HaxUploadField {
 
   /**
    * Configure asset after upload or URL passed in.
+   * @param {File} file the uploaded file, so a file that several blocks fit
+   *   asks what it should become (hax-file-drop-choice)
    */
-  newAssetConfigure() {
+  newAssetConfigure(file = null) {
     let values = {
       source: this.shadowRoot.querySelector("#url").value,
       title: this.shadowRoot.querySelector("#url").value,
     };
-    HAXStore.insertLogicFromValues(values, this);
+    HAXStore.insertLogicFromValues(values, this, false, false, file);
   }
   /**
    * Files that go up together become one block where that makes sense, the

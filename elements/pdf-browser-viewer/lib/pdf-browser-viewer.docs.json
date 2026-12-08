@@ -147,7 +147,12 @@
         "file",
         "viewer"
       ],
-      "handles": [],
+      "handles": [
+        {
+          "type": "pdf",
+          "source": "file"
+        }
+      ],
       "meta": {
         "author": "haxtheweb"
       }

@@ -304,6 +304,20 @@ export const HAX_PREFERENCES = {
     schema: oneOf("html", "markdown"),
     legacy: [text("hax-view-source-format")],
   },
+  // what a dropped file of one type becomes, by extension, chosen with
+  // "Always do this" in the file drop question (hax-file-drop-choice):
+  // "element:<tag>" shows it with that block, "import:<id>" brings its
+  // contents in; clearing an entry asks again
+  "hax-file-drop-choice.remembered": {
+    group: "editor",
+    sync: "person",
+    default: null,
+    schema: mapOf({
+      type: "string",
+      pattern: "^(element|import):[a-z0-9][a-z0-9-]*$",
+      maxLength: 80,
+    }),
+  },
   // layout: admin screens share density and the rail
   "admin.listDensity": {
     group: "layout",

@@ -561,6 +561,7 @@
         "tableau-embed": "@haxtheweb/tableau-embed/tableau-embed.js",
         "grid-plate": "@haxtheweb/grid-plate/grid-plate.js",
         "md-block": "@haxtheweb/md-block/md-block.js",
+        "pdf-browser-viewer": "@haxtheweb/pdf-browser-viewer/pdf-browser-viewer.js",
         "github-preview": "@haxtheweb/github-preview/github-preview.js",
         "multiple-choice": "@haxtheweb/multiple-choice/multiple-choice.js",
         "person-testimonial": "@haxtheweb/person-testimonial/person-testimonial.js",
