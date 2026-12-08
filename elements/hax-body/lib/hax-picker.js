@@ -5,9 +5,20 @@
 import { LitElement, html, css } from "lit";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { HaxComponentStyles } from "./hax-ui-styles.js";
+import {
+  HaxUiAdminTokens,
+  HaxUiAdminScheme,
+  HaxUiAdminPrimitives,
+} from "@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js";
+import {
+  HaxUiAdminControls,
+  HaxUiAdminSimpleFields,
+} from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
 import { HAXStore } from "./hax-store.js";
 import "./hax-element-demo.js";
-import "@haxtheweb/simple-toolbar/lib/simple-button-grid.js";
+import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
+import "@haxtheweb/simple-icon/lib/simple-icons.js";
+import "@haxtheweb/simple-fields/lib/simple-fields-field.js";
 import "@haxtheweb/simple-popover/lib/simple-popover-selection.js";
 /**
  `hax-picker`
@@ -15,6 +26,9 @@ import "@haxtheweb/simple-popover/lib/simple-popover-selection.js";
  a decision to be made. This is used when multiple things match either on upload
  in the add operation of the app or in the gizmo selection to render through,
  such as having multiple ways of presenting an image.
+ Options are rows (icon, name, a line about it, number key) in the same look
+ as hax-file-drop-choice; number keys pick, arrow keys move, hovering a block
+ previews it.
 
 * @demo demo/index.html
 
@@ -25,53 +39,121 @@ class HaxPicker extends I18NMixin(LitElement) {
   static get styles() {
     return [
       ...HaxComponentStyles,
+      ...HaxUiAdminTokens,
+      ...HaxUiAdminScheme,
+      ...HaxUiAdminPrimitives,
+      ...HaxUiAdminControls,
+      ...HaxUiAdminSimpleFields,
       css`
-        simple-button-grid {
-          overflow-y: auto;
-          margin: var(--hax-ui-spacing-sm);
+        :host {
+          display: block;
+          padding: var(--hax-ui-gap-lg);
+          color: var(--hax-ui-text);
+          font-family: var(--hax-ui-admin-font-family);
+          font-size: var(--hax-ui-admin-font-size);
         }
         #filters {
-          min-height: 24px;
+          margin-bottom: var(--hax-ui-gap-lg);
         }
-        simple-icon-button-lite {
-          float: right;
-          margin-left: -24px;
-        }
-        hax-tray-button {
-          display: block;
-        }
-        simple-fields-field::part(fieldset-legend) {
-          line-height: 24px;
+        #filters .hax-ui-btn {
+          margin-bottom: var(--hax-ui-gap-md);
         }
         simple-fields-field::part(fieldset-options) {
           display: grid;
-          grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+          grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
         }
-        simple-fields-field::part(option) {
-          display: flex;
-          flex-wrap: no-wrap;
-          align-items: center;
-          justify-content: space-between;
-          margin: 0 var(--simple-fields-margin-small, 8px);
-          flex-direction: row-reverse;
-        }
-        simple-fields-field::part(option-inner) {
-          flex: 0 0 auto;
-          margin: 0 calc(var(--simple-fields-margin-small, 8px) * 0.5) 0 0;
-        }
-        simple-fields-field::part(option-label) {
-          flex: 1 1 auto;
+        ul {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+          gap: var(--hax-ui-gap-md);
           margin: 0;
-          font-size: var(--hax-ui-font-size-sm);
+          padding: 0;
+          list-style: none;
         }
-        :host([filter-on]) simple-button-grid {
-          margin-bottom: var(--simple-fields-margin-small, 8px);
+        simple-popover-selection {
+          display: block;
         }
-        :host([filter-on]) #hax-gizmo-filters {
-          margin-bottom: 0;
+        .choice {
+          display: flex;
+          align-items: center;
+          gap: var(--hax-ui-gap-md);
+          width: 100%;
+          min-height: var(--hax-ui-row-height-roomy);
+          box-sizing: border-box;
+          padding: var(--hax-ui-gap-md);
+          border: 1px solid var(--hax-ui-line-strong);
+          border-radius: var(--hax-ui-radius);
+          background-color: var(--hax-ui-surface);
+          color: var(--hax-ui-text);
+          font: inherit;
+          text-align: start;
+          cursor: pointer;
+          transition:
+            background-color var(--hax-ui-duration) var(--hax-ui-easing),
+            border-color var(--hax-ui-duration) var(--hax-ui-easing);
         }
-        :host([filter-on]) ::part(fieldset-options) {
-          padding-bottom: var(--simple-fields-margin-small, 8px);
+        .choice:hover:not([disabled]) {
+          background-color: var(--hax-ui-hover);
+          border-color: var(--hax-ui-accent-strong);
+        }
+        .choice:focus-visible {
+          outline: var(--hax-ui-focus-width) solid var(--hax-ui-focus);
+          outline-offset: 2px;
+          border-color: var(--hax-ui-accent-strong);
+        }
+        .choice:active:not([disabled]) {
+          background-color: var(--hax-ui-pressed);
+        }
+        .choice[disabled] {
+          cursor: default;
+          background-color: var(--hax-ui-sunken);
+        }
+        .choice-icon {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          flex: 0 0 auto;
+          width: var(--hax-ui-field-height);
+          height: var(--hax-ui-field-height);
+          border-radius: var(--hax-ui-radius);
+          background-color: var(--hax-ui-sunken);
+          --simple-icon-height: var(--hax-ui-icon);
+          --simple-icon-width: var(--hax-ui-icon);
+        }
+        .choice[disabled] .choice-icon {
+          background-color: var(--hax-ui-surface);
+        }
+        .choice-text {
+          flex: 1 1 auto;
+          min-width: 0;
+        }
+        .choice-label {
+          display: block;
+          font-weight: var(--ddd-font-weight-bold, 700);
+        }
+        .choice-desc {
+          display: -webkit-box;
+          -webkit-box-orient: vertical;
+          -webkit-line-clamp: 2;
+          line-clamp: 2;
+          overflow: hidden;
+          color: var(--hax-ui-text-muted);
+          font-size: var(--hax-ui-admin-font-size-xs);
+        }
+        .choice .hax-ui-kbd,
+        .current {
+          flex: 0 0 auto;
+        }
+        .current {
+          color: var(--hax-ui-text-muted);
+          font-size: var(--hax-ui-admin-font-size-xs);
+          font-weight: var(--ddd-font-weight-bold, 700);
+        }
+        /* no keyboard hints on phones */
+        @media (pointer: coarse) and (max-width: 600px) {
+          .choice .hax-ui-kbd {
+            display: none;
+          }
         }
       `,
     ];
@@ -87,6 +169,9 @@ class HaxPicker extends I18NMixin(LitElement) {
       ...this.t,
       toggleFilters: "Toggle Filters",
       filters: "Filters",
+      showFilters: "Show filters",
+      hideFilters: "Hide filters",
+      currentBlock: "Current",
     };
     this.registerLocalization({
       context: this,
@@ -95,18 +180,26 @@ class HaxPicker extends I18NMixin(LitElement) {
     });
   }
   render() {
+    let key = 0;
     return html`
       ${
-        this.keywords
+        this.keywords && Object.keys(this.keywords).length
           ? html` <div id="filters">
-              <simple-icon-button-lite
-                icon="editable-table:filter${!this.filterOn ? "" : "-off"}"
-                label="${this.t.toggleFilters}"
-                tooltip-position="right"
+              <button
+                type="button"
+                class="hax-ui-btn"
+                aria-expanded="${this.filterOn ? "true" : "false"}"
+                aria-controls="hax-gizmo-filters"
                 @click="${(_e) => (this.filterOn = !this.filterOn)}"
               >
-              </simple-icon-button-lite>
+                <simple-icon-lite
+                  icon="editable-table:filter${!this.filterOn ? "" : "-off"}"
+                  aria-hidden="true"
+                ></simple-icon-lite>
+                ${this.filterOn ? this.t.hideFilters : this.t.showFilters}
+              </button>
               <simple-fields-field
+                class="hax-ui-simple-field"
                 ?hidden="${!this.filterOn}"
                 id="hax-gizmo-filters"
                 label="${this.t.filters}"
@@ -118,46 +211,115 @@ class HaxPicker extends I18NMixin(LitElement) {
             </div>`
           : ""
       }
-      <simple-button-grid columns="4" always-expanded>
-        ${this.selectionList.map((element, index) =>
-          !this._isFiltered(element.keywords)
-            ? ""
-            : html`
-                <simple-popover-selection
-                  data-index="${index}"
-                  @opened-changed="${this._hoverForPreviewChange}"
-                  event="hover"
+      <ul @keydown="${this._keydown}">
+        ${this.selectionList.map((element, index) => {
+          if (!this._isFiltered(element.keywords)) {
+            return "";
+          }
+          const current = this._isCurrent(element);
+          let number = "";
+          if (!current) {
+            key += 1;
+            number = key < 10 ? `${key}` : "";
+          }
+          return html`
+            <li>
+              <simple-popover-selection
+                data-index="${index}"
+                @opened-changed="${this._hoverForPreviewChange}"
+                event="hover"
+              >
+                <button
+                  type="button"
+                  class="choice"
+                  slot="button"
+                  id="picker-item-${index}"
+                  data-selected="${index}"
+                  data-key="${number}"
+                  ?disabled="${current}"
+                  @click="${this._selected}"
                 >
-                  <hax-tray-button
-                    show-text-label
-                    id="picker-item-${index}"
-                    @click="${this._selected}"
-                    data-selected="${index}"
-                    ?disabled="${
-                      HAXStore.activeGizmo &&
-                      HAXStore.activeGizmo.tag == element.tag
-                    }"
-                    label="${element.title}"
-                    icon="${element.icon}"
-                    icon-position="top"
-                    slot="button"
-                  ></hax-tray-button>
+                  <span class="choice-icon">
+                    <simple-icon-lite
+                      icon="${element.icon || "icons:add"}"
+                      aria-hidden="true"
+                    ></simple-icon-lite>
+                  </span>
+                  <span class="choice-text">
+                    <span class="choice-label">${element.title}</span>
+                    ${
+                      element.description
+                        ? html`<span class="choice-desc"
+                            >${element.description}</span
+                          >`
+                        : ""
+                    }
+                  </span>
                   ${
-                    this.activePreview === parseInt(index)
-                      ? html`
-                          <hax-element-demo
-                            render-tag="${element.tag}"
-                            slot="options"
-                            active-picker-schema="${index}"
-                          ></hax-element-demo>
-                        `
-                      : ``
+                    current
+                      ? html`<span class="current"
+                          >${this.t.currentBlock}</span
+                        >`
+                      : number
+                        ? html`<kbd class="hax-ui-kbd" aria-hidden="true"
+                            >${number}</kbd
+                          >`
+                        : ""
                   }
-                </simple-popover-selection>
-              `,
-        )}
-      </simple-button-grid>
+                </button>
+                ${
+                  this.activePreview === parseInt(index)
+                    ? html`
+                        <hax-element-demo
+                          render-tag="${element.tag}"
+                          slot="options"
+                          active-picker-schema="${index}"
+                        ></hax-element-demo>
+                      `
+                    : ``
+                }
+              </simple-popover-selection>
+            </li>
+          `;
+        })}
+      </ul>
     `;
+  }
+  /**
+   * Whether this option is the block being changed, which can't be picked.
+   */
+  _isCurrent(element) {
+    return !!(
+      this.pickerType === "gizmo" &&
+      HAXStore.activeGizmo &&
+      HAXStore.activeGizmo.tag == element.tag
+    );
+  }
+  /**
+   * Arrow keys move between options, number keys pick one (not while a
+   * filter checkbox has focus, so typing there stays typing).
+   */
+  _keydown(e) {
+    const buttons = Array.from(
+      this.shadowRoot.querySelectorAll("button.choice:not([disabled])"),
+    );
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      const at = buttons.indexOf(this.shadowRoot.activeElement);
+      if (at !== -1) {
+        e.preventDefault();
+        const step = e.key === "ArrowDown" ? 1 : -1;
+        buttons[(at + step + buttons.length) % buttons.length].focus();
+      }
+      return;
+    }
+    if (/^[1-9]$/.test(e.key) && !e.altKey && !e.ctrlKey && !e.metaKey) {
+      const button = buttons.find((b) => b.dataset.key === e.key);
+      if (button) {
+        e.preventDefault();
+        e.stopPropagation();
+        button.click();
+      }
+    }
   }
   // react to "opened" changing on the popover
   _hoverForPreviewChange(e) {
@@ -263,6 +425,7 @@ class HaxPicker extends I18NMixin(LitElement) {
           tmp.push({
             icon: elements[i].gizmo.icon,
             title: elements[i].gizmo.title,
+            description: elements[i].gizmo.description,
             color: elements[i].gizmo.color,
             tag: elements[i].gizmo.tag,
             keywords: elements[i].gizmo.keywords || [],
@@ -276,6 +439,7 @@ class HaxPicker extends I18NMixin(LitElement) {
           tmp.push({
             icon: elements[i].details.icon,
             title: elements[i].details.title,
+            description: elements[i].details.description,
             color: elements[i].details.color,
             tag: elements[i].details.tags || [],
             keywords: elements[i].details.tags || [],
@@ -293,7 +457,7 @@ class HaxPicker extends I18NMixin(LitElement) {
     // try to focus on option 0
     setTimeout(() => {
       const firstOption = this.shadowRoot
-        ? this.shadowRoot.querySelector("#picker-item-0")
+        ? this.shadowRoot.querySelector("button.choice:not([disabled])")
         : null;
       if (firstOption) firstOption.focus();
     }, 50);
@@ -319,7 +483,9 @@ class HaxPicker extends I18NMixin(LitElement) {
    */
   _selected(e) {
     this.activePreview = null;
-    let key = e.target.getAttribute("data-selected");
+    // the click can land on the icon or text inside the option
+    const option = e.currentTarget || e.target;
+    let key = option.getAttribute("data-selected");
     e.preventDefault();
     e.stopPropagation();
     if (typeof this._elements[key] !== typeof undefined) {

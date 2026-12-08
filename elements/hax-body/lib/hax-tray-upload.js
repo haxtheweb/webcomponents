@@ -127,6 +127,28 @@ class HaxTrayUpload extends HaxUploadField {
         }
       }
 
+      // a WebVTT file dropped on a media player becomes its captions
+      if (HAXStore.__mediaCaptionTarget) {
+        const file = e.detail.file;
+        const player = HAXStore.__mediaCaptionTarget;
+        HAXStore.__mediaCaptionTarget = null;
+        if (HAXStore._isCaptionFile(file) && player.isConnected) {
+          HAXStore._attachCaptionTrack(
+            player,
+            this.shadowRoot.querySelector("#url").value,
+          );
+          if (
+            HAXStore.activePlaceHolder &&
+            HAXStore.activePlaceHolder.parentNode
+          ) {
+            HAXStore.activePlaceHolder.remove();
+          }
+          HAXStore.activePlaceHolder = null;
+          this.option = "fileupload";
+          return;
+        }
+      }
+
       // Handle batch media uploads into a media-playlist
       if (this.__mediaBatchTotal > 0) {
         const file = e.detail.file;

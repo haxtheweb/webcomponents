@@ -1,4 +1,4 @@
-import { fixture, expect, html, oneEvent } from "@open-wc/testing";
+import { fixture, expect, html, oneEvent, waitUntil } from "@open-wc/testing";
 
 import "../lib/hax-picker.js";
 import { HAXStore } from "../lib/hax-store.js";
@@ -164,6 +164,121 @@ describe("hax-picker", () => {
       el._selected(fakeEvent);
       const e = await listener;
       expect(e.detail).to.deep.equal({ details: { tag: "app1" } });
+    });
+  });
+
+  describe("options look like the file drop chooser", () => {
+    const gizmos = () => [
+      {
+        tag: "video-player",
+        gizmo: {
+          icon: "av:play-circle-filled",
+          title: "Video",
+          description: "Play a video with captions",
+          tag: "video-player",
+          keywords: ["media"],
+        },
+      },
+      {
+        tag: "audio-player",
+        gizmo: {
+          icon: "av:music-video",
+          title: "Audio",
+          tag: "audio-player",
+          keywords: ["media", "sound"],
+        },
+      },
+      {
+        tag: "iframe-loader",
+        gizmo: {
+          icon: "hax:iframe",
+          title: "Iframe",
+          tag: "iframe-loader",
+          keywords: ["embed"],
+        },
+      },
+    ];
+    beforeEach(() => {
+      el._isCurrent = () => false;
+    });
+
+    it("shows each option as a row with its name, line and number key", async () => {
+      el.buildOptions(gizmos(), "element", "Change to", "gizmo");
+      await el.updateComplete;
+      const rows = [...el.shadowRoot.querySelectorAll("button.choice")];
+      expect(rows.length).to.equal(3);
+      expect(rows[0].querySelector(".choice-label").textContent).to.equal(
+        "Video",
+      );
+      expect(rows[0].querySelector(".choice-desc").textContent.trim()).to.equal(
+        "Play a video with captions",
+      );
+      expect(rows[1].querySelector(".choice-desc")).to.equal(null);
+      expect(rows.map((r) => r.dataset.key)).to.deep.equal(["1", "2", "3"]);
+    });
+
+    it("marks the current block and leaves it out of the number keys", async () => {
+      el._isCurrent = (element) => element.tag === "video-player";
+      el.buildOptions(gizmos(), "element", "Change to", "gizmo");
+      await el.updateComplete;
+      const rows = [...el.shadowRoot.querySelectorAll("button.choice")];
+      expect(rows[0].disabled).to.equal(true);
+      expect(rows[0].querySelector(".current").textContent).to.equal("Current");
+      expect(rows.map((r) => r.dataset.key)).to.deep.equal(["", "1", "2"]);
+    });
+
+    it("has a labelled filters button that says whether it is open", async () => {
+      el.buildOptions(gizmos(), "element", "Change to", "gizmo");
+      await el.updateComplete;
+      const button = el.shadowRoot.querySelector("#filters button");
+      expect(button.textContent.trim()).to.equal("Show filters");
+      expect(button.getAttribute("aria-expanded")).to.equal("false");
+      button.click();
+      await el.updateComplete;
+      expect(button.textContent.trim()).to.equal("Hide filters");
+      expect(button.getAttribute("aria-expanded")).to.equal("true");
+      expect(el.shadowRoot.querySelector("#hax-gizmo-filters").hidden).to.equal(
+        false,
+      );
+    });
+
+    it("moves with arrow keys and picks by number", async () => {
+      const original = HAXStore.activeHaxBody;
+      HAXStore.activeHaxBody = { haxInsert() {}, haxReplaceNode() {} };
+      try {
+        el.buildOptions(gizmos(), "element", "Change to", "gizmo");
+        await el.updateComplete;
+        const root = el.shadowRoot;
+        const rows = [...root.querySelectorAll("button.choice")];
+        await waitUntil(() => root.activeElement === rows[0]);
+        const list = root.querySelector("ul");
+        list.dispatchEvent(
+          new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }),
+        );
+        expect(root.activeElement).to.equal(rows[1]);
+        list.dispatchEvent(
+          new KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true }),
+        );
+        list.dispatchEvent(
+          new KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true }),
+        );
+        expect(root.activeElement).to.equal(rows[2]);
+        const listener = oneEvent(el, "hax-insert-content");
+        list.dispatchEvent(
+          new KeyboardEvent("keydown", { key: "2", bubbles: true }),
+        );
+        const e = await listener;
+        expect(e.detail.tag).to.equal("audio-player");
+        expect(e.detail.replace).to.equal(true);
+      } finally {
+        HAXStore.activeHaxBody = original;
+      }
+    });
+
+    it("is accessible", async () => {
+      el.buildOptions(gizmos(), "element", "Change to", "gizmo");
+      await el.updateComplete;
+      await expect(el).shadowDom.to.be.accessible();
     });
   });
 
