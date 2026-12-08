@@ -10,7 +10,8 @@
  * nothing is added to the DOM, nothing can be saved by the editor, and
  * clearing a highlight puts the page back exactly as it was. Read aloud uses
  * the browser's own speech (speechSynthesis); nothing leaves the device.
- * haxtheweb/issues#2820 (bold word starts), haxtheweb/issues#1042 (read aloud).
+ * haxtheweb/issues#2820 (bold word starts), haxtheweb/issues#1042 (read aloud),
+ * haxtheweb/issues#3484 (a voice, reading from here, videos and audio).
  */
 
 // the highlight names, in the document's CSS.highlights registry
@@ -31,7 +32,7 @@ export const canSpeak = () =>
 
 // text that isn't prose to read: code, controls, media, hidden things
 const SKIP =
-  "script, style, template, noscript, pre, code, kbd, samp, textarea, input, select, button, math, svg, video, audio, iframe, [contenteditable], [aria-hidden='true'], [hidden]";
+  "script, style, template, noscript, pre, code, kbd, samp, textarea, input, select, button, math, svg, video, audio, iframe, video-player, audio-player, a11y-media-player, media-playlist, [contenteditable], [aria-hidden='true'], [hidden]";
 
 // a bounded page: past this many words, bold word starts stops marking
 const MAX_WORDS = 20000;
@@ -132,16 +133,70 @@ export function markWordStarts(roots) {
 const BLOCKS =
   "p, h1, h2, h3, h4, h5, h6, li, blockquote, figcaption, caption, dt, dd, th, td";
 
+// videos and audio in the page: read aloud names one, then stops there so the
+// reader can play it or skip it; it never starts one on its own
+const MEDIA =
+  "video-player, audio-player, a11y-media-player, media-playlist, video, audio";
+
+/**
+ * What a video or audio is called: its title (video-player and its kin keep
+ * it as media-title), else a label or caption on it, else the caption of the
+ * figure around it. Never its source: a link read aloud is noise.
+ * @param {Element} el
+ * @returns {string} "" when it has no name
+ */
+export function mediaName(el) {
+  const fig = el.closest("figure");
+  const caption = fig ? fig.querySelector("figcaption") : null;
+  const name = [
+    typeof el.mediaTitle === "string" ? el.mediaTitle : "",
+    el.getAttribute("media-title"),
+    el.getAttribute("title"),
+    el.getAttribute("aria-label"),
+    el.getAttribute("label"),
+    el.getAttribute("caption"),
+    caption ? caption.textContent : "",
+  ].find((n) => n && n.trim() && !/^(https?:|\/\/|data:)/i.test(n.trim()));
+  return name ? name.trim().replace(/\s+/g, " ") : "";
+}
+
 /**
  * The pieces of some elements to read aloud, in order, each with its text and
- * where each part of that text sits, so a spoken word can be found again
+ * where each part of that text sits, so a spoken word can be found again.
+ * Videos and audio are pieces too, with media set: their text is a short
+ * announcement made from `say` ({video, audio}, "{name}" in each replaced
+ * by the media's title), and they have no parts to mark.
  * @param {Element[]} roots
- * @returns {Array<{el: Element, text: string, parts: Array<[Text, number]>}>}
+ * @param {{video: string, audio: string}} [say]
+ * @returns {Array<{el: Element, text: string, parts: Array<[Text, number]>, media?: boolean}>}
  */
-export function readAloudBlocks(roots) {
+export function readAloudBlocks(roots, say) {
   const blocks = [];
   for (const root of roots) {
-    if (!root || root.nodeType !== 1 || root.closest(SKIP)) {
+    if (!root || root.nodeType !== 1) {
+      continue;
+    }
+    // videos and audio first: a page's top-level <video> is a root of its
+    // own, and the prose filter below would skip it
+    if (say) {
+      const media = [
+        ...(root.matches(MEDIA) ? [root] : []),
+        ...root.querySelectorAll(MEDIA),
+      ].filter(
+        (el) =>
+          !(el.parentElement && el.parentElement.closest(MEDIA)) &&
+          el.getClientRects().length,
+      );
+      for (const el of media) {
+        const audio = /^(audio|audio-player)$/i.test(el.tagName);
+        const name = mediaName(el);
+        const text = (audio ? say.audio : say.video)
+          .replace("{name}", name)
+          .replace(/[:\s]+$/, "");
+        blocks.push({ el, text, parts: [], media: true });
+      }
+    }
+    if (root.closest(SKIP)) {
       continue;
     }
     const found = [
@@ -162,7 +217,54 @@ export function readAloudBlocks(roots) {
       }
     }
   }
-  return blocks;
+  // in page order, media among the paragraphs
+  return blocks.sort((a, b) =>
+    a.el === b.el
+      ? 0
+      : a.el.compareDocumentPosition(b.el) & Node.DOCUMENT_POSITION_FOLLOWING
+        ? -1
+        : 1,
+  );
+}
+
+/**
+ * Which piece to start from for a place in the page (a selection's start, a
+ * clicked element): the piece holding it, else the first one after it, else
+ * the first piece
+ * @param {Array} blocks from readAloudBlocks
+ * @param {Node|null} node
+ */
+export function blockIndexAt(blocks, node) {
+  if (!node) {
+    return 0;
+  }
+  const inside = blocks.findIndex((b) => b.el === node || b.el.contains(node));
+  if (inside !== -1) {
+    return inside;
+  }
+  const after = blocks.findIndex(
+    (b) =>
+      node.compareDocumentPosition(b.el) & Node.DOCUMENT_POSITION_FOLLOWING,
+  );
+  return after === -1 ? 0 : after;
+}
+
+/** a language tag's primary language: "en" for "en-GB" */
+export const primaryLang = (l) =>
+  String(l || "")
+    .toLowerCase()
+    .split(/[-_]/)[0];
+
+/**
+ * The voices a reader can choose for a page's language: those speaking it
+ * (by primary language, so en-GB counts for en), or every voice when none do
+ * @param {SpeechSynthesisVoice[]} voices
+ * @param {string} lang the page's language
+ */
+export function voicesFor(voices, lang) {
+  const want = primaryLang(lang);
+  const match = want ? voices.filter((v) => primaryLang(v.lang) === want) : [];
+  return match.length ? match : voices.slice();
 }
 
 /**
@@ -170,6 +272,9 @@ export function readAloudBlocks(roots) {
  * @returns {Range|null}
  */
 export function blockRange(block, start = 0, end = block.text.length) {
+  if (!block.parts.length) {
+    return null;
+  }
   const at = (i, last) => {
     for (let p = block.parts.length - 1; p >= 0; p--) {
       const [node, offset] = block.parts[p];
@@ -234,18 +339,98 @@ function ensureHighlightStyles() {
 }
 
 /**
+ * Call `then` once when a video or audio ends, if the player says so: a
+ * native video or audio fires `ended`; a11y-media-player (inside
+ * video-player and audio-player, YouTube included) fires
+ * `a11y-player-ended`, which crosses shadow roots up to the player.
+ * @returns {Function} stop listening
+ */
+export function whenMediaEnds(el, then) {
+  // a playlist's players each end; the reader carries on by choice there
+  if (el.tagName === "MEDIA-PLAYLIST") {
+    return () => {};
+  }
+  const native = el.tagName === "VIDEO" || el.tagName === "AUDIO";
+  const type = native ? "ended" : "a11y-player-ended";
+  let done = false;
+  const once = () => {
+    if (!done) {
+      done = true;
+      el.removeEventListener(type, once);
+      then();
+    }
+  };
+  el.addEventListener(type, once);
+  return () => {
+    done = true;
+    el.removeEventListener(type, once);
+  };
+}
+
+/**
+ * Pause a video or audio element, where it can be paused from here.
+ * @returns {boolean} whether pause was asked for
+ */
+export function pauseMedia(el) {
+  if (typeof el.pause === "function") {
+    try {
+      el.pause();
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  return false;
+}
+
+/**
+ * Start a video or audio element (video-player, audio-player,
+ * a11y-media-player, video, audio). A player that can't be started from
+ * here (a playlist, one waiting on consent) is brought into view and
+ * focused so the reader can start it.
+ * @returns {boolean} whether play was asked for
+ */
+export function startMedia(el) {
+  el.scrollIntoView({ block: "center" });
+  if (typeof el.play === "function") {
+    try {
+      const p = el.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(() => {});
+      }
+      return true;
+    } catch {
+      // fall through to focusing it
+    }
+  }
+  if (typeof el.focus === "function") {
+    el.focus();
+  }
+  return false;
+}
+
+/**
  * Reads pieces of a page aloud one after another, marking the piece and,
  * where the voice reports it, the word being read, and keeping the piece in
- * view. state is "idle", "playing" or "paused"; onChange hears every change.
+ * view. state is "idle", "playing", "paused", "media" (stopped at a video or
+ * audio, waiting to play it or skip it), "watching" (it's playing) or,
+ * with holdAtEnd set, "ended" (read to the end; Back still works there);
+ * onChange hears every change, and onPiece hears the index of each piece
+ * as it starts (-1 once reading stops).
  */
 export class ReadAloud {
-  constructor(onChange = () => {}) {
+  constructor(onChange = () => {}, onPiece = () => {}) {
     this.state = "idle";
     this.onChange = onChange;
+    this.onPiece = onPiece;
     this._blocks = [];
     this._index = 0;
     this._run = 0;
     this._rate = 1;
+    this._voice = null;
+    this._untilEnded = null;
+    /** wait in "ended" after the last piece, instead of stopping */
+    this.holdAtEnd = false;
   }
 
   /**
@@ -253,7 +438,7 @@ export class ReadAloud {
    * @param {Array} blocks from readAloudBlocks
    * @param {number} rate the speed, 1 is the voice's own
    */
-  start(blocks, rate = 1) {
+  start(blocks, rate = 1, from = 0, voice = null) {
     if (!canSpeak()) {
       return;
     }
@@ -262,8 +447,9 @@ export class ReadAloud {
       return;
     }
     this._blocks = blocks;
-    this._index = 0;
+    this._index = Math.min(Math.max(from, 0), blocks.length - 1);
     this._rate = rate;
+    this._voice = voice;
     this._run++;
     this._set("playing");
     this._speak(this._run);
@@ -277,6 +463,10 @@ export class ReadAloud {
   }
 
   resume() {
+    if (this.state === "media" || this.state === "watching") {
+      this.carryOn();
+      return;
+    }
     if (this.state === "paused") {
       globalThis.speechSynthesis.resume();
       this._set("playing");
@@ -284,6 +474,8 @@ export class ReadAloud {
   }
 
   stop() {
+    const was = this.state;
+    this._forgetMedia();
     // a new run: callbacks from the old one find themselves stale
     this._run++;
     if (canSpeak() && this.state !== "idle") {
@@ -292,6 +484,83 @@ export class ReadAloud {
     this._blocks = [];
     this._mark(null, null);
     this._set("idle");
+    if (was !== "idle") {
+      this.onPiece(-1);
+    }
+  }
+
+  /** go on to the next piece (past a video or audio, too) */
+  next() {
+    if (this.state === "idle") {
+      return;
+    }
+    if (this._index + 1 >= this._blocks.length) {
+      // past the last piece: the end of the page
+      if (this.holdAtEnd && this.state !== "ended") {
+        this._goTo(this._blocks.length);
+      } else {
+        this.stop();
+      }
+      return;
+    }
+    this.jumpTo(this._index + 1);
+  }
+
+  /** go back a piece; at the first one, start it again */
+  previous() {
+    if (this.state === "idle") {
+      return;
+    }
+    this.jumpTo(
+      Math.min(Math.max(this._index - 1, 0), this._blocks.length - 1),
+    );
+  }
+
+  /** the index of the piece being read, or -1 */
+  get index() {
+    return this.state === "idle" ? -1 : this._index;
+  }
+
+  /** the pieces being read, as start was given them */
+  get blocks() {
+    return this._blocks;
+  }
+
+  /** go on reading from another piece (a paused reader starts playing) */
+  jumpTo(index) {
+    if (this.state === "idle" || !this._blocks[index]) {
+      return;
+    }
+    this._goTo(index);
+  }
+
+  // leave the piece being read for another (or the end, past the last)
+  _goTo(index) {
+    if (this.state === "watching") {
+      pauseMedia(this._blocks[this._index].el);
+    }
+    this._forgetMedia();
+    this._run++;
+    const synth = globalThis.speechSynthesis;
+    synth.cancel();
+    if (this.state === "paused") {
+      synth.resume();
+    }
+    this._index = index;
+    if (index < this._blocks.length) {
+      this._set("playing");
+    }
+    this._speak(this._run);
+  }
+
+  /** choose a voice (a SpeechSynthesisVoice, or null for the device's) */
+  setVoice(voice) {
+    this._voice = voice;
+    if (this.state === "playing") {
+      this._run++;
+      globalThis.speechSynthesis.cancel();
+      this._speak(this._run);
+    }
   }
 
   /** change the speed; the piece being read starts again at it */
@@ -301,6 +570,73 @@ export class ReadAloud {
       this._run++;
       globalThis.speechSynthesis.cancel();
       this._speak(this._run);
+    }
+  }
+
+  /** the video or audio read aloud is waiting at, or null */
+  get media() {
+    const block = this._blocks[this._index];
+    return block && (this.state === "media" || this.state === "watching")
+      ? block.el
+      : null;
+  }
+
+  /**
+   * Play the video or audio read aloud is waiting at. Reading carries on by
+   * itself when it ends, where the player says so (native video and audio,
+   * and video-player / audio-player around them); otherwise carryOn() does.
+   * @returns {boolean} whether the player could be started
+   */
+  playMedia() {
+    const el = this.media;
+    if (this.state !== "media" || !el) {
+      return false;
+    }
+    const run = this._run;
+    this._untilEnded = whenMediaEnds(el, () => {
+      if (run === this._run && this.state === "watching") {
+        this.carryOn();
+      }
+    });
+    this._set("watching");
+    return startMedia(el);
+  }
+
+  /**
+   * Pause the video or audio being watched and wait at it again, so the
+   * reader can play it on or skip it
+   */
+  holdMedia() {
+    if (this.state !== "watching") {
+      return;
+    }
+    pauseMedia(this._blocks[this._index].el);
+    this._forgetMedia();
+    this._set("media");
+  }
+
+  /**
+   * go past the video or audio and keep reading (one still playing is
+   * paused, so it doesn't talk over the voice)
+   */
+  carryOn() {
+    if (this.state !== "media" && this.state !== "watching") {
+      return;
+    }
+    if (this.state === "watching") {
+      pauseMedia(this._blocks[this._index].el);
+    }
+    this._forgetMedia();
+    this._run++;
+    this._index++;
+    this._set("playing");
+    this._speak(this._run);
+  }
+
+  _forgetMedia() {
+    if (this._untilEnded) {
+      this._untilEnded();
+      this._untilEnded = null;
     }
   }
 
@@ -314,13 +650,26 @@ export class ReadAloud {
   _speak(run) {
     const block = this._blocks[this._index];
     if (!block) {
+      if (this.holdAtEnd && this._blocks.length) {
+        this._mark(null, null);
+        this._index = this._blocks.length;
+        this._set("ended");
+        return;
+      }
       this.stop();
       return;
     }
+    this.onPiece(this._index);
     const u = new globalThis.SpeechSynthesisUtterance(block.text);
     u.rate = this._rate;
     const lang = block.el.closest("[lang]");
     u.lang = (lang && lang.getAttribute("lang")) || "";
+    // the chosen voice only speaks text in its own language; other text
+    // gets the device's voice for that language
+    const v = this._voice;
+    if (v && (!u.lang || primaryLang(v.lang) === primaryLang(u.lang))) {
+      u.voice = v;
+    }
     u.onstart = () => {
       if (run === this._run) {
         this._mark(blockRange(block), null);
@@ -334,10 +683,16 @@ export class ReadAloud {
       }
     };
     u.onend = () => {
-      if (run === this._run) {
-        this._index++;
-        this._speak(run);
+      if (run !== this._run) {
+        return;
       }
+      // a video or audio: wait for the reader to play it or skip it
+      if (block.media) {
+        this._set("media");
+        return;
+      }
+      this._index++;
+      this._speak(run);
     };
     u.onerror = (e) => {
       // a cancel (stop, a new speed) is not a failure

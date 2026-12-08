@@ -119,6 +119,23 @@ describe("a11y-media-player learner data", () => {
     expect(last(seen).result.extensions[XAPI_MEDIA_PROGRESS]).to.equal(1);
   });
 
+  it("tells the page when the media ends, across shadow roots", async () => {
+    const { el, media } = await player(30);
+    let heard = null;
+    const listen = (e) => {
+      heard = e;
+    };
+    globalThis.document.addEventListener("a11y-player-ended", listen);
+    try {
+      media.dispatchEvent(new Event("ended"));
+      expect(heard).to.not.equal(null);
+      expect(heard.composed).to.equal(true);
+      expect(heard.detail).to.equal(el);
+    } finally {
+      globalThis.document.removeEventListener("a11y-player-ended", listen);
+    }
+  });
+
   it("completes when a few seconds of a quarter went unreported", async () => {
     const { el, seen, watch, at } = await player(200);
     watch(0, 60);

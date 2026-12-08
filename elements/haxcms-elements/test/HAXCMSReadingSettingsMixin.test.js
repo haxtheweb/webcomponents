@@ -21,13 +21,17 @@ import {
   HIGHLIGHT_BOLD,
   HIGHLIGHT_WORD,
   ReadAloud,
+  blockIndexAt,
   blockRange,
   boldLength,
   canHighlight,
   canSpeak,
   markWordStarts,
+  mediaName,
   proseTextNodes,
   readAloudBlocks,
+  voicesFor,
+  whenMediaEnds,
   wordStarts,
 } from "../lib/core/utils/reading-aids.js";
 import "@haxtheweb/clean-one/clean-one.js";
@@ -362,6 +366,560 @@ describe("HAXCMSReadingSettingsMixin", () => {
       el.ReadingSettingsClose();
       clearPreference("reading.bionic");
       markWordStarts([]);
+    });
+  });
+
+  describe("read aloud: a voice, reading from here, videos and audio", () => {
+    const say = { video: "Video: {name}", audio: "Audio: {name}" };
+    const page = () =>
+      fixture(
+        html`<div>
+          <p>First paragraph.</p>
+          <video controls width="160" height="90" title="Pyramids tour"></video>
+          <p>Second <b>paragraph</b> here.</p>
+          <audio controls title="Nile sounds"></audio>
+          <p>Third paragraph.</p>
+        </div>`,
+      );
+    // a voice that starts each piece at once and never ends it
+    const quietVoice = (spoken) => {
+      globalThis.speechSynthesis.speak = (u) => {
+        spoken.push(u);
+        Promise.resolve().then(() => u.onstart && u.onstart());
+      };
+    };
+
+    it("names videos and audio among the paragraphs, in page order", async () => {
+      const el = await page();
+      const blocks = readAloudBlocks([el], say);
+      expect(blocks.map((b) => b.text)).to.deep.equal([
+        "First paragraph.",
+        "Video: Pyramids tour",
+        "Second paragraph here.",
+        "Audio: Nile sounds",
+        "Third paragraph.",
+      ]);
+      expect(blocks[1].media).to.equal(true);
+      expect(blockRange(blocks[1])).to.equal(null);
+      // without the announcements, media isn't read at all
+      expect(readAloudBlocks([el]).length).to.equal(3);
+    });
+
+    it("starts from the piece holding a place in the page", async () => {
+      const el = await page();
+      const blocks = readAloudBlocks([el], say);
+      const bold = el.querySelector("b").firstChild;
+      expect(blockIndexAt(blocks, bold)).to.equal(2);
+      expect(blockIndexAt(blocks, null)).to.equal(0);
+      expect(blockIndexAt(blocks, el.querySelector("audio"))).to.equal(3);
+    });
+
+    it("offers the voices for the page's language, or all when none match", () => {
+      const voices = [
+        { name: "A", lang: "en-US", voiceURI: "a" },
+        { name: "B", lang: "en_GB", voiceURI: "b" },
+        { name: "C", lang: "fr-FR", voiceURI: "c" },
+      ];
+      expect(voicesFor(voices, "en").map((v) => v.name)).to.deep.equal([
+        "A",
+        "B",
+      ]);
+      expect(voicesFor(voices, "de").length).to.equal(3);
+      expect(voicesFor(voices, "").length).to.equal(3);
+    });
+
+    it("uses the chosen voice only for text in its language, and jumps", async function () {
+      if (!canSpeak()) {
+        this.skip();
+      }
+      const el = await fixture(
+        html`<div>
+          <p>English one.</p>
+          <p lang="fr">Bonjour.</p>
+          <p>English two.</p>
+        </div>`,
+      );
+      const spoken = [];
+      quietVoice(spoken);
+      try {
+        const reader = new ReadAloud();
+        const voice = globalThis.speechSynthesis
+          .getVoices()
+          .find((v) => /^en/i.test(v.lang));
+        reader.start(readAloudBlocks([el]), 1, 1, voice || null);
+        await waitUntil(() => spoken.length === 1);
+        expect(spoken[0].text).to.equal("Bonjour.");
+        expect(spoken[0].voice).to.equal(null);
+        reader.jumpTo(2);
+        await waitUntil(() => spoken.length === 2);
+        expect(spoken[1].text).to.equal("English two.");
+        if (voice) {
+          expect(spoken[1].voice).to.equal(voice);
+        }
+        expect(reader.index).to.equal(2);
+        reader.stop();
+        expect(reader.index).to.equal(-1);
+      } finally {
+        delete globalThis.speechSynthesis.speak;
+      }
+    });
+
+    it("the theme starts at the selection and a click on a paragraph jumps there", async function () {
+      if (!canSpeak()) {
+        this.skip();
+      }
+      const el = await fixture(
+        html`<clean-one
+          ><p>One.</p>
+          <p>Two <a href="#x">a link</a>.</p>
+          <p>Three.</p></clean-one
+        >`,
+      );
+      await el.updateComplete;
+      const spoken = [];
+      quietVoice(spoken);
+      try {
+        const ps = el.querySelectorAll("p");
+        const range = document.createRange();
+        range.selectNodeContents(ps[1]);
+        const sel = getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        el.readAloudStart();
+        await waitUntil(() => spoken.length === 1);
+        expect(spoken[0].text).to.equal("Two a link.");
+        sel.removeAllRanges();
+        // a link keeps its own click
+        el.querySelector("a").addEventListener("click", (e) =>
+          e.preventDefault(),
+        );
+        el.querySelector("a").click();
+        expect(spoken.length).to.equal(1);
+        ps[2].click();
+        await waitUntil(() => spoken.length === 2);
+        expect(spoken[1].text).to.equal("Three.");
+        el.readAloudStop();
+        // not reading: a click does nothing
+        ps[0].click();
+        expect(spoken.length).to.equal(2);
+      } finally {
+        delete globalThis.speechSynthesis.speak;
+      }
+    });
+
+    it("stops at a video or audio until it's played or skipped", async function () {
+      if (!canSpeak()) {
+        this.skip();
+      }
+      const el = await page();
+      const spoken = [];
+      // a voice that finishes every piece at once
+      globalThis.speechSynthesis.speak = (u) => {
+        spoken.push(u);
+        Promise.resolve().then(() => {
+          u.onstart && u.onstart();
+          u.onend && u.onend();
+        });
+      };
+      try {
+        const states = [];
+        const reader = new ReadAloud((st) => states.push(st));
+        reader.start(readAloudBlocks([el], say));
+        await waitUntil(() => reader.state === "media");
+        expect(spoken.map((u) => u.text)).to.deep.equal([
+          "First paragraph.",
+          "Video: Pyramids tour",
+        ]);
+        expect(reader.media).to.equal(el.querySelector("video"));
+        // skipping reads on to the next stop: the audio
+        reader.carryOn();
+        await waitUntil(() => spoken.length === 4 && reader.state === "media");
+        expect(spoken[2].text).to.equal("Second paragraph here.");
+        expect(reader.media).to.equal(el.querySelector("audio"));
+        // playing it waits for it to end, then carries on
+        const audio = el.querySelector("audio");
+        audio.play = () => Promise.resolve();
+        expect(reader.playMedia()).to.equal(true);
+        expect(reader.state).to.equal("watching");
+        audio.dispatchEvent(new Event("ended"));
+        await waitUntil(() => spoken.length === 5);
+        expect(spoken[4].text).to.equal("Third paragraph.");
+        await waitUntil(() => reader.state === "idle");
+        expect(states).to.include.members(["media", "watching", "playing"]);
+      } finally {
+        delete globalThis.speechSynthesis.speak;
+      }
+    });
+
+    it("names a clip by its title, never its link", async () => {
+      const el = await fixture(
+        html`<div>
+          <video-player
+            media-title="Pyramids tour"
+            source="https://example.com/pyramids.mp4"
+            ><a href="https://example.com/pyramids.mp4"
+              >https://example.com/pyramids.mp4</a
+            ></video-player
+          >
+          <video-player title="https://example.com/v.mp4"
+            ><span>x</span></video-player
+          >
+          <figure>
+            <video controls width="160" height="90"></video>
+            <figcaption>Nile at dawn</figcaption>
+          </figure>
+          <p>After.</p>
+        </div>`,
+      );
+      const [titled, linked] = el.querySelectorAll("video-player");
+      expect(mediaName(titled)).to.equal("Pyramids tour");
+      expect(mediaName(linked)).to.equal("");
+      expect(mediaName(el.querySelector("video"))).to.equal("Nile at dawn");
+      // the player's own insides are never read as prose
+      expect(readAloudBlocks([el], say).map((b) => b.text)).to.deep.equal([
+        "Video: Pyramids tour",
+        "Video",
+        "Video: Nile at dawn",
+        "Nile at dawn",
+        "After.",
+      ]);
+    });
+
+    it("hears a player's end from inside its shadow, YouTube included", async () => {
+      const host = await fixture(html`<div></div>`);
+      const inner = host.attachShadow({ mode: "open" });
+      const player = globalThis.document.createElement("span");
+      inner.appendChild(player);
+      let ended = 0;
+      const stop = whenMediaEnds(host, () => ended++);
+      player.dispatchEvent(
+        new CustomEvent("a11y-player-ended", { bubbles: true, composed: true }),
+      );
+      player.dispatchEvent(
+        new CustomEvent("a11y-player-ended", { bubbles: true, composed: true }),
+      );
+      expect(ended).to.equal(1);
+      stop();
+      // a playlist carries on by choice, not at each item's end
+      const list = globalThis.document.createElement("media-playlist");
+      whenMediaEnds(list, () => ended++);
+      list.dispatchEvent(new CustomEvent("a11y-player-ended"));
+      expect(ended).to.equal(1);
+    });
+
+    it("goes back, goes on, and pauses a clip to wait at it", async function () {
+      if (!canSpeak()) {
+        this.skip();
+      }
+      const el = await page();
+      const spoken = [];
+      quietVoice(spoken);
+      try {
+        const pieces = [];
+        const reader = new ReadAloud(
+          () => {},
+          (i) => pieces.push(i),
+        );
+        reader.start(readAloudBlocks([el], say));
+        await waitUntil(() => spoken.length === 1);
+        reader.next();
+        await waitUntil(() => spoken.length === 2);
+        expect(spoken[1].text).to.equal("Video: Pyramids tour");
+        reader.previous();
+        await waitUntil(() => spoken.length === 3);
+        expect(spoken[2].text).to.equal("First paragraph.");
+        // at the first piece, back starts it again
+        reader.previous();
+        await waitUntil(() => spoken.length === 4);
+        expect(spoken[3].text).to.equal("First paragraph.");
+        expect(pieces).to.deep.equal([0, 1, 0, 0]);
+        // watching a clip: pause it and wait there; next goes past it
+        const video = el.querySelector("video");
+        let paused = 0;
+        video.play = () => Promise.resolve();
+        video.pause = () => paused++;
+        reader.jumpTo(1);
+        await waitUntil(() => spoken.length === 5);
+        spoken[4].onend();
+        expect(reader.state).to.equal("media");
+        reader.playMedia();
+        reader.holdMedia();
+        expect(reader.state).to.equal("media");
+        expect(paused).to.equal(1);
+        reader.playMedia();
+        reader.next();
+        expect(paused).to.equal(2);
+        await waitUntil(() => spoken.length === 6);
+        expect(spoken[5].text).to.equal("Second paragraph here.");
+        // past the last piece, reading stops
+        reader.jumpTo(4);
+        reader.next();
+        expect(reader.state).to.equal("idle");
+        expect(pieces[pieces.length - 1]).to.equal(-1);
+      } finally {
+        delete globalThis.speechSynthesis.speak;
+      }
+    });
+
+    it("the theme shows a bar along the bottom, with Play it focused at a clip", async function () {
+      if (!canSpeak()) {
+        this.skip();
+      }
+      const el = await fixture(
+        html`<clean-one
+          ><p>Before.</p>
+          <video controls width="160" height="90" title="Nile at dawn"></video>
+          <p>After.</p></clean-one
+        >`,
+      );
+      await el.updateComplete;
+      const padded = globalThis.document.body.style.paddingBlockEnd;
+      globalThis.speechSynthesis.speak = (u) => {
+        Promise.resolve().then(() => {
+          u.onstart && u.onstart();
+          u.onend && u.onend();
+        });
+      };
+      try {
+        el.ReadingSettingsClose();
+        el.readAloudStart();
+        const bar = () =>
+          globalThis.document.querySelector("haxcms-read-aloud-bar");
+        await waitUntil(() => bar(), "bar shown");
+        await waitUntil(() => el._readAloudState === "media", "at the clip");
+        // the panel stays closed: the bar is where the choice is
+        expect(el.showReadingSettings).to.not.equal(true);
+        const root = bar().shadowRoot;
+        await waitUntil(
+          () =>
+            root.activeElement &&
+            root.activeElement.getAttribute("data-testid") ===
+              "haxcms-read-aloud-bar-media-play",
+          "Play it focused",
+        );
+        expect(root.querySelector(".where").textContent.trim()).to.equal(
+          "2 of 3",
+        );
+        expect(root.querySelector(".what").textContent.trim()).to.equal(
+          "Video: Nile at dawn",
+        );
+        expect(root.querySelector("[role=status]").textContent.trim()).to.equal(
+          "Stopped at a video: Nile at dawn",
+        );
+        expect(
+          root
+            .querySelector('[data-testid="haxcms-read-aloud-bar-next"]')
+            .textContent.trim(),
+        ).to.equal("Skip it");
+        await expect(bar()).shadowDom.to.be.accessible();
+        root
+          .querySelector('[data-testid="haxcms-read-aloud-bar-next"]')
+          .click();
+        await waitUntil(() => el._readAloudState === "idle", "read to the end");
+        expect(bar()).to.equal(null);
+        expect(globalThis.document.body.style.paddingBlockEnd).to.equal(padded);
+      } finally {
+        el.readAloudStop();
+        delete globalThis.speechSynthesis.speak;
+      }
+    });
+
+    it("the bar's pause, resume and stop drive the reading", async function () {
+      if (!canSpeak()) {
+        this.skip();
+      }
+      const el = await fixture(
+        html`<clean-one
+          ><p>One.</p>
+          <p>Two.</p></clean-one
+        >`,
+      );
+      await el.updateComplete;
+      const spoken = [];
+      quietVoice(spoken);
+      try {
+        el.readAloudStart();
+        const bar = () =>
+          globalThis.document.querySelector("haxcms-read-aloud-bar");
+        await waitUntil(() => bar() && bar().state === "playing");
+        await bar().updateComplete;
+        const root = bar().shadowRoot;
+        root
+          .querySelector('[data-testid="haxcms-read-aloud-bar-pause"]')
+          .click();
+        expect(el._readAloudState).to.equal("paused");
+        await bar().updateComplete;
+        root
+          .querySelector('[data-testid="haxcms-read-aloud-bar-resume"]')
+          .click();
+        expect(el._readAloudState).to.equal("playing");
+        root
+          .querySelector('[data-testid="haxcms-read-aloud-bar-next"]')
+          .click();
+        await waitUntil(() => spoken.length === 2);
+        expect(spoken[1].text).to.equal("Two.");
+        root
+          .querySelector('[data-testid="haxcms-read-aloud-bar-stop"]')
+          .click();
+        expect(el._readAloudState).to.equal("idle");
+        expect(bar()).to.equal(null);
+      } finally {
+        el.readAloudStop();
+        delete globalThis.speechSynthesis.speak;
+      }
+    });
+
+    it("holds at the end of a page, where back and next still work", async function () {
+      if (!canSpeak()) {
+        this.skip();
+      }
+      const el = await fixture(
+        html`<div>
+          <p>One.</p>
+          <p>Two.</p>
+        </div>`,
+      );
+      const spoken = [];
+      quietVoice(spoken);
+      try {
+        const reader = new ReadAloud();
+        reader.holdAtEnd = true;
+        reader.start(readAloudBlocks([el], say));
+        await waitUntil(() => spoken.length === 1);
+        spoken[0].onend();
+        await waitUntil(() => spoken.length === 2);
+        spoken[1].onend();
+        expect(reader.state).to.equal("ended");
+        // back from the end reads the last piece again
+        reader.previous();
+        await waitUntil(() => spoken.length === 3);
+        expect(spoken[2].text).to.equal("Two.");
+        // next past the last piece is the end, and next there stops
+        reader.next();
+        expect(reader.state).to.equal("ended");
+        reader.next();
+        expect(reader.state).to.equal("idle");
+      } finally {
+        delete globalThis.speechSynthesis.speak;
+      }
+    });
+
+    // a theme reading a page with a page after it; going there swaps in the
+    // next page's content and says so, as the site builder does
+    const twoPages = async () => {
+      const el = await fixture(
+        html`<clean-one><p>Page one ends here.</p></clean-one>`,
+      );
+      await el.updateComplete;
+      const went = [];
+      el._readingNextItem = () =>
+        went.length ? null : { id: "p2", title: "Page two", slug: "page-two" };
+      const before = store.activeId;
+      el.__readingGo = (item) => {
+        went.push(item.slug);
+        store.activeId = item.id;
+        el.innerHTML = "<p>Page two starts here.</p>";
+        globalThis.dispatchEvent(
+          new CustomEvent("json-outline-schema-active-body-changed"),
+        );
+      };
+      const restore = () => {
+        store.activeId = before;
+      };
+      return { el, went, restore };
+    };
+    // a voice that finishes every piece at once
+    const quickVoice = (spoken) => {
+      globalThis.speechSynthesis.speak = (u) => {
+        spoken.push(u);
+        Promise.resolve().then(() => {
+          u.onstart && u.onstart();
+          u.onend && u.onend();
+        });
+      };
+    };
+    const bar = () =>
+      globalThis.document.querySelector("haxcms-read-aloud-bar");
+
+    it("at the end of a page, offers the next one and reads on there", async function () {
+      if (!canSpeak()) {
+        this.skip();
+      }
+      clearPreference("reading.autoNext");
+      const { el, went, restore } = await twoPages();
+      const spoken = [];
+      quickVoice(spoken);
+      try {
+        el.readAloudStart();
+        await waitUntil(() => el._readAloudState === "ended", "end of page");
+        await bar().updateComplete;
+        const root = bar().shadowRoot;
+        expect(root.querySelector(".what").textContent.trim()).to.equal(
+          "End of page. Next: Page two",
+        );
+        expect(root.querySelector(".where").textContent.trim()).to.equal("");
+        await waitUntil(
+          () =>
+            root.activeElement &&
+            root.activeElement.getAttribute("data-testid") ===
+              "haxcms-read-aloud-bar-next-page",
+          "Next page focused",
+        );
+        // nothing moves until the reader says so
+        expect(went).to.deep.equal([]);
+        await expect(bar()).shadowDom.to.be.accessible();
+        root
+          .querySelector('[data-testid="haxcms-read-aloud-bar-next-page"]')
+          .click();
+        expect(went).to.deep.equal(["page-two"]);
+        await waitUntil(
+          () => spoken.some((u) => u.text === "Page two starts here."),
+          "reads the next page from the top",
+        );
+        // the last page: reading stops at its end and the bar goes
+        await waitUntil(() => el._readAloudState === "idle", "stopped");
+        expect(bar()).to.equal(null);
+      } finally {
+        el.readAloudStop();
+        restore();
+        delete globalThis.speechSynthesis.speak;
+      }
+    });
+
+    it("keeps going to the next page by itself when that box is checked", async function () {
+      if (!canSpeak()) {
+        this.skip();
+      }
+      clearPreference("reading.autoNext");
+      const { el, went, restore } = await twoPages();
+      const spoken = [];
+      quietVoice(spoken);
+      try {
+        el.readAloudStart();
+        await waitUntil(() => bar() && spoken.length === 1);
+        await bar().updateComplete;
+        // checked in the bar, it's remembered on this browser
+        const box = bar().shadowRoot.querySelector(
+          '[data-testid="haxcms-read-aloud-bar-auto-next"]',
+        );
+        box.dispatchEvent(
+          new CustomEvent("value-changed", { detail: { value: true } }),
+        );
+        expect(readPreference("reading.autoNext", false)).to.equal(true);
+        expect(el._reading.autoNext).to.equal(true);
+        await waitUntil(() => bar().autoNext === true);
+        spoken[0].onend();
+        await waitUntil(() => went.length === 1, "went on by itself");
+        await waitUntil(
+          () => spoken.some((u) => u.text === "Page two starts here."),
+          "reads the next page",
+        );
+      } finally {
+        el.readAloudStop();
+        restore();
+        clearPreference("reading.autoNext");
+        delete globalThis.speechSynthesis.speak;
+      }
     });
   });
 });

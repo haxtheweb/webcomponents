@@ -49,10 +49,7 @@
         {
           "kind": "variable",
           "name": "A11Y_MEDIA_LAYOUT_PREFERENCE",
-          "type": {
-            "text": "string"
-          },
-          "default": "\"a11y-media-transcript-layout\""
+          "default": "MEDIA_TRANSCRIPT_PLACEMENT"
         },
         {
           "kind": "function",
@@ -455,7 +452,7 @@
             {
               "kind": "method",
               "name": "_allowYoutube",
-              "description": "remembers the visitor allows YouTube and starts this video"
+              "description": "remembers the visitor allows YouTube and shows this video ready to play,\npaused. It does not start it: a play call made from the consent click\nreaches YouTube only after its player loads, when the browser no longer\ncounts the click and blocks the autoplay, which left the controls\nshowing Pause over a video that was not playing."
             },
             {
               "kind": "field",
@@ -1615,12 +1612,8 @@
             },
             {
               "kind": "method",
-              "name": "_learnerProfile"
-            },
-            {
-              "kind": "method",
               "name": "_readLayoutPreference",
-              "description": "reads the viewer's transcript placement: the learner profile first,\nthen this browser's storage",
+              "description": "the viewer's saved transcript placement: a setting this browser keeps\n(@haxtheweb/utils/lib/user-preferences.js)",
               "return": {
                 "type": {
                   "text": "object|null"
@@ -1638,12 +1631,12 @@
                   }
                 }
               ],
-              "description": "applies a saved { layout, side } placement"
+              "description": "applies a saved { layout, side } placement; \"hidden\" (a narrated\ndeck's choice) leaves the layout as it is and takes the side"
             },
             {
               "kind": "method",
               "name": "_writeLayoutPreference",
-              "description": "saves the viewer's transcript placement and tells the other players"
+              "description": "saves the viewer's transcript placement; every player and narrated deck\non the page follows it (hax-preference-changed)"
             },
             {
               "kind": "method",
@@ -1653,7 +1646,7 @@
                   "name": "e"
                 }
               ],
-              "description": "another player on the page changed the transcript placement"
+              "description": "the placement changed: here, in another player or deck, in another tab,\nor it was cleared (back to the author's default)"
             },
             {
               "kind": "field",
@@ -2468,6 +2461,13 @@
                 "text": "CustomEvent"
               },
               "description": "Fires when transcript toggles"
+            },
+            {
+              "name": "a11y-player-ended",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Fires when the media reaches its end (native or YouTube alike)"
             },
             {
               "name": "user-engagement",

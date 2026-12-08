@@ -219,6 +219,21 @@ export const HAX_PREFERENCES = {
     default: 1,
     schema: { type: "number", enum: [0.75, 1, 1.25, 1.5] },
   },
+  // read aloud's voice, as the device names it (voiceURI); empty is the
+  // device's default
+  "reading.voice": {
+    group: "reading",
+    sync: "person",
+    default: "",
+    schema: { type: "string", maxLength: 300 },
+  },
+  // read aloud goes on to the next page by itself at the end of each one
+  "reading.autoNext": {
+    group: "reading",
+    sync: "person",
+    default: false,
+    schema: BOOLEAN,
+  },
   // video and audio
   "media.audioDescription": {
     group: "media",

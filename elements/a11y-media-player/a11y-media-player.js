@@ -4455,6 +4455,18 @@ class A11yMediaPlayer extends SchemaBehaviors(
     this._trackWatched();
     // the player itself reports the end: completes when it was watched
     this._completeAtEnd();
+    /**
+     * Fires when the media reaches its end (native or YouTube alike)
+     * @event a11y-player-ended
+     */
+    // composed, so it reaches a video-player or audio-player around this
+    this.dispatchEvent(
+      new CustomEvent("a11y-player-ended", {
+        bubbles: true,
+        composed: true,
+        detail: this,
+      }),
+    );
     if (this.loop) {
       this.seek(0);
       this.play();

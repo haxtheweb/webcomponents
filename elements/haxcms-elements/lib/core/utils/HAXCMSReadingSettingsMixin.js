@@ -44,12 +44,16 @@ import {
 import { HAXCMSI18NMixin } from "./HAXCMSI18NMixin.js";
 import {
   ReadAloud,
+  blockIndexAt,
   canHighlight,
   canSpeak,
   markWordStarts,
+  mediaName,
   readAloudBlocks,
+  voicesFor,
 } from "./reading-aids.js";
 import "@haxtheweb/simple-fields/lib/simple-fields-field.js";
+import "../ui/haxcms-read-aloud-bar.js";
 
 // space kept between the panel, its button and the window edge
 const GAP = 8;
@@ -66,6 +70,8 @@ export const READING_DEFAULTS = Object.freeze({
   textureStrength: 1,
   bionic: false,
   voiceRate: 1,
+  voice: "",
+  autoNext: false,
 });
 // read aloud speeds (1 is the voice's own)
 const RATES = [0.75, 1, 1.25, 1.5];
@@ -379,10 +385,29 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
       this.__readingOutside = this.__readingOutside.bind(this);
       this.__readingKeys = this.__readingKeys.bind(this);
       this.__readingMark = this.__readingMark.bind(this);
+      this.__readAloudJump = this.__readAloudJump.bind(this);
+      this.__readingVoicesChanged = this.__readingVoicesChanged.bind(this);
+      this._readingVoices = [];
       this._readAloudState = "idle";
-      this.__readAloud = new ReadAloud((state) => {
-        this._readAloudState = state;
-      });
+      this.__readAloudBar = null;
+      // the page read aloud is going on to: { id, title }, from leaving the
+      // page until the next one's content is in
+      this.__readAloudFollow = null;
+      this.__readAloudFollowTimer = null;
+      this.__readAloudArrived = this.__readAloudArrived.bind(this);
+      this.__readAloud = new ReadAloud(
+        (state) => {
+          this._readAloudState = state;
+          this.__readAloudBarSync();
+          if (state === "media") {
+            this.__readAloudAtMedia();
+          } else if (state === "ended") {
+            this.__readAloudAtEnd();
+          }
+        },
+        () => this.__readAloudBarSync(),
+      );
+      this.__readAloud.holdAtEnd = true;
       this.__readingChanged = (e) => {
         const key = e && e.detail && e.detail.key;
         if (key && (key.indexOf("reading.") === 0 || key === "hax.darkMode")) {
@@ -428,7 +453,25 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
         readingSpeed: "Speed",
         readingSpeedStep: "{rate} times speed",
         readingAloudHint:
-          "Uses your device's own voice. The line being read is underlined.",
+          "Uses your device's own voices. Select some text first to start there; while it reads, click a paragraph to jump to it, or use the bar along the bottom to go back, pause, go on or stop. At a video or audio clip it stops so you can play it or skip it. At the end of a page it offers the next one, or goes on by itself if you choose.",
+        readingVoice: "Voice",
+        readingVoiceDevice: "Device default",
+        readingAloudVideo: "Video: {name}",
+        readingAloudAudio: "Audio: {name}",
+        readingAtVideo: "Stopped at a video: {name}",
+        readingAtAudio: "Stopped at audio: {name}",
+        readingAtMediaNoName: "Stopped at a video or audio clip",
+        readingPlayVideo: "Play it",
+        readingSkipMedia: "Skip it",
+        readingCarryOn: "Carry on reading",
+        readingPauseMedia: "Pause it",
+        readingBack: "Back",
+        readingNext: "Next",
+        readingBarCount: "{index} of {count}",
+        readingAutoNext: "Keep going to the next page",
+        readingNextPage: "Next page",
+        readingEndOfPage: "End of page. Next: {title}",
+        readingTurning: "Going on to: {title}",
         readingHint:
           "Turn pages with ← and →. Settings are remembered on this device.",
       });
@@ -443,12 +486,27 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
         showReadingSettings: { type: Boolean },
         _reading: { type: Object, state: true },
         _readAloudState: { type: String, state: true },
+        _readingVoices: { type: Array, state: true },
       };
     }
 
     connectedCallback() {
       super.connectedCallback();
+      // while reading aloud, a click on a paragraph jumps there
+      this.addEventListener("click", this.__readAloudJump);
+      if (canSpeak()) {
+        globalThis.speechSynthesis.addEventListener(
+          "voiceschanged",
+          this.__readingVoicesChanged,
+        );
+        this.__readingVoicesChanged();
+      }
       globalThis.addEventListener(PREFERENCE_EVENT, this.__readingChanged);
+      // the next page's content is in: read aloud carries on there
+      globalThis.addEventListener(
+        "json-outline-schema-active-body-changed",
+        this.__readAloudArrived,
+      );
       globalThis.addEventListener("keydown", this.__readingKeys);
       // the site's dark mode is the Dark page
       this.__readingDark = autorun(() => {
@@ -477,7 +535,20 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
     }
 
     disconnectedCallback() {
+      this.removeEventListener("click", this.__readAloudJump);
+      if (canSpeak()) {
+        globalThis.speechSynthesis.removeEventListener(
+          "voiceschanged",
+          this.__readingVoicesChanged,
+        );
+      }
       globalThis.removeEventListener(PREFERENCE_EVENT, this.__readingChanged);
+      globalThis.removeEventListener(
+        "json-outline-schema-active-body-changed",
+        this.__readAloudArrived,
+      );
+      this.__readAloudFollow = null;
+      clearTimeout(this.__readAloudFollowTimer);
       globalThis.removeEventListener("keydown", this.__readingKeys);
       if (this.__readingDark) {
         this.__readingDark();
@@ -550,6 +621,9 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
       if (key === "voiceRate") {
         this.__readAloud.setRate(this._reading.voiceRate);
       }
+      if (key === "voice") {
+        this.__readAloud.setVoice(this._readingVoice());
+      }
     }
 
     // ---------- ways to read ----------
@@ -574,12 +648,249 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
       markWordStarts(on ? this._readingContent() : []);
     }
 
-    /** read the page aloud from the top, at the reader's speed */
-    readAloudStart() {
-      this.__readAloud.start(
-        readAloudBlocks(this._readingContent()),
-        this._reading.voiceRate,
+    // the device's voices, for the page's language
+    __readingVoicesChanged() {
+      const lang =
+        (globalThis.document && globalThis.document.documentElement.lang) || "";
+      this._readingVoices = voicesFor(
+        globalThis.speechSynthesis.getVoices(),
+        lang,
       );
+    }
+    /** the chosen voice, if the device still has it */
+    _readingVoice() {
+      const uri = this._reading.voice;
+      return (
+        (uri &&
+          globalThis.speechSynthesis
+            .getVoices()
+            .find((v) => v.voiceURI === uri)) ||
+        null
+      );
+    }
+
+    /**
+     * Read the page aloud at the reader's speed and voice: from the
+     * paragraph holding a selection in the page, else from the top
+     */
+    readAloudStart(fromTop = false) {
+      const blocks = readAloudBlocks(this._readingContent(), {
+        video: this.t.readingAloudVideo,
+        audio: this.t.readingAloudAudio,
+      });
+      const sel = globalThis.getSelection ? globalThis.getSelection() : null;
+      const node =
+        !fromTop &&
+        sel &&
+        sel.rangeCount &&
+        !sel.isCollapsed &&
+        this.contains(sel.anchorNode)
+          ? sel.anchorNode
+          : null;
+      this.__readAloud.start(
+        blocks,
+        this._reading.voiceRate,
+        node ? blockIndexAt(blocks, node) : 0,
+        this._readingVoice(),
+      );
+    }
+    // reading stopped at a video or audio: focus goes to Play it, in the Aa
+    // panel when it's open, else in the bar along the bottom
+    async __readAloudAtMedia() {
+      const panel = this.__readingPanel();
+      const play =
+        panel && panel.hasAttribute("data-open")
+          ? panel.querySelector(
+              '[data-testid="reading-settings-aloud-media-play"]',
+            )
+          : null;
+      if (!play) {
+        if (this.__readAloudBar) {
+          this.__readAloudBar.focusMain();
+        }
+        return;
+      }
+      // the panel can take a frame or two to show the button, and a hidden
+      // button can't take focus
+      for (
+        let frame = 0;
+        frame < 30 && getComputedStyle(play).visibility !== "visible";
+        frame++
+      ) {
+        await new Promise((ready) => requestAnimationFrame(ready));
+      }
+      play.focus();
+    }
+
+    // the slim player along the bottom while reading aloud: put on the page
+    // when reading starts, kept in step, taken away when it stops
+    __readAloudBarSync() {
+      const state = this.__readAloud.state;
+      const doc = globalThis.document;
+      const follow = this.__readAloudFollow;
+      if (state === "idle" && follow && this.__readAloudBar) {
+        // between pages: the bar stays, saying where reading goes next
+        Object.assign(this.__readAloudBar, {
+          state: "turning",
+          index: -1,
+          count: 0,
+          text: this.t.readingTurning.replace("{title}", follow.title),
+          status: this.t.readingTurning.replace("{title}", follow.title),
+          autoNext: this._reading.autoNext,
+        });
+        return;
+      }
+      if (state === "idle") {
+        if (this.__readAloudBar) {
+          this.__readAloudBar.remove();
+          this.__readAloudBar = null;
+        }
+        return;
+      }
+      if (!this.__readAloudBar) {
+        this.__readAloudBar = doc.createElement("haxcms-read-aloud-bar");
+        this.__readAloudBar.reader = this;
+        doc.body.appendChild(this.__readAloudBar);
+      }
+      const bar = this.__readAloudBar;
+      const blocks = this.__readAloud.blocks;
+      const block = blocks[this.__readAloud.index];
+      bar.t = this.t;
+      bar.state = state;
+      bar.index = this.__readAloud.index;
+      bar.count = blocks.length;
+      bar.autoNext = this._reading.autoNext;
+      if (state === "ended") {
+        const next = this._readingNextItem();
+        const text = next
+          ? this.t.readingEndOfPage.replace("{title}", next.title)
+          : "";
+        bar.text = text;
+        bar.status = text;
+        return;
+      }
+      bar.text = block ? block.text.slice(0, 200) : "";
+      bar.status = this._readAloudMediaText();
+    }
+
+    // the page after this one in the site's order, or null
+    _readingNextItem() {
+      const items = store.routerManifest && store.routerManifest.items;
+      const index = toJS(store.activeRouterManifestIndex);
+      if (!items || typeof index !== "number" || index < 0) {
+        return null;
+      }
+      const next = items[index + 1];
+      return next && next.slug ? next : null;
+    }
+
+    // a link, so the site's router takes it (and Back works)
+    __readingGo(item) {
+      const a = globalThis.document.createElement("a");
+      a.href = item.slug;
+      a.hidden = true;
+      this.shadowRoot.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    // read to the end of the page: offer the next page, or go on to it by
+    // itself when the reader chose to keep going; the last page just stops
+    __readAloudAtEnd() {
+      const next = this._readingNextItem();
+      if (!next || this.editMode || toJS(store.editMode)) {
+        this.__readAloud.stop();
+        return;
+      }
+      if (this._reading.autoNext) {
+        this.readAloudNextPage();
+      } else if (this.__readAloudBar) {
+        this.__readAloudBar.focusMain();
+      }
+    }
+
+    /** go on to the next page and keep reading aloud there, from the top */
+    readAloudNextPage() {
+      const next = this._readingNextItem();
+      if (!next) {
+        this.__readAloud.stop();
+        return;
+      }
+      this.__readAloudFollow = { id: next.id, title: next.title || "" };
+      clearTimeout(this.__readAloudFollowTimer);
+      // a page that never arrives (an error, a slow network): let go
+      this.__readAloudFollowTimer = setTimeout(() => {
+        this.__readAloudFollow = null;
+        this.__readAloudBarSync();
+      }, 10000);
+      this.__readingGo(next);
+    }
+
+    // a page's content went in: when it's the page read aloud was going on
+    // to, start reading it from the top
+    __readAloudArrived() {
+      const follow = this.__readAloudFollow;
+      if (!follow || toJS(store.activeId) !== follow.id) {
+        return;
+      }
+      this.__readAloudFollow = null;
+      clearTimeout(this.__readAloudFollowTimer);
+      // the content's elements upgrade and lay out first
+      requestAnimationFrame(() => {
+        if (this.isConnected && !this.editMode && !toJS(store.editMode)) {
+          this.readAloudStart(true);
+        }
+        this.__readAloudBarSync();
+      });
+    }
+    readAloudPlayMedia() {
+      this.__readAloud.playMedia();
+    }
+    readAloudCarryOn() {
+      this.__readAloud.carryOn();
+    }
+    // what reading stopped at, said in words
+    _readAloudMediaText() {
+      const el = this.__readAloud.media;
+      if (!el) {
+        return "";
+      }
+      const name = mediaName(el);
+      if (!name) {
+        return this.t.readingAtMediaNoName;
+      }
+      const audio = /^(audio|audio-player)$/i.test(el.tagName);
+      return (audio ? this.t.readingAtAudio : this.t.readingAtVideo).replace(
+        "{name}",
+        name,
+      );
+    }
+
+    // a click on the page's text while reading: go on from that paragraph.
+    // Links, controls and anything interactive keep their own click.
+    __readAloudJump(e) {
+      if (this.__readAloud.state === "idle") {
+        return;
+      }
+      const target = e.composedPath()[0];
+      if (
+        !target ||
+        !target.nodeType ||
+        !this.contains(target) ||
+        (target.closest &&
+          target.closest(
+            "a, button, input, select, textarea, label, summary, [role='button'], [role='link'], [contenteditable], video-player, audio-player, media-playlist, video, audio",
+          ))
+      ) {
+        return;
+      }
+      const blocks = this.__readAloud.blocks;
+      const i = blocks.findIndex(
+        (b) => !b.media && (b.el === target || b.el.contains(target)),
+      );
+      if (i !== -1 && i !== this.__readAloud.index) {
+        this.__readAloud.jumpTo(i);
+      }
     }
     readAloudPause() {
       this.__readAloud.pause();
@@ -588,7 +899,26 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
       this.__readAloud.resume();
     }
     readAloudStop() {
+      this.__readAloudFollow = null;
+      clearTimeout(this.__readAloudFollowTimer);
       this.__readAloud.stop();
+      this.__readAloudBarSync();
+    }
+    /** keep going to the next page at the end of each one, or not */
+    readAloudSetAutoNext(on) {
+      if (!!on !== this._reading.autoNext) {
+        this.setReadingSetting("autoNext", !!on);
+      }
+      this.__readAloudBarSync();
+    }
+    readAloudNext() {
+      this.__readAloud.next();
+    }
+    readAloudPrevious() {
+      this.__readAloud.previous();
+    }
+    readAloudHoldMedia() {
+      this.__readAloud.holdMedia();
     }
 
     _renderWaysToRead() {
@@ -667,12 +997,38 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
                               () => this.readAloudPause(),
                               "reading-settings-aloud-pause",
                             )
-                          : btn(
-                              "av:play-arrow",
-                              this.t.readingResume,
-                              () => this.readAloudResume(),
-                              "reading-settings-aloud-resume",
-                            )
+                          : state === "media"
+                            ? html`${btn(
+                                "av:play-circle-outline",
+                                this.t.readingPlayVideo,
+                                () => this.readAloudPlayMedia(),
+                                "reading-settings-aloud-media-play",
+                              )}${btn(
+                                "av:skip-next",
+                                this.t.readingSkipMedia,
+                                () => this.readAloudCarryOn(),
+                                "reading-settings-aloud-media-skip",
+                              )}`
+                            : state === "watching"
+                              ? btn(
+                                  "av:play-arrow",
+                                  this.t.readingCarryOn,
+                                  () => this.readAloudCarryOn(),
+                                  "reading-settings-aloud-carry-on",
+                                )
+                              : state === "ended"
+                                ? btn(
+                                    "icons:arrow-forward",
+                                    this.t.readingNextPage,
+                                    () => this.readAloudNextPage(),
+                                    "reading-settings-aloud-next-page",
+                                  )
+                                : btn(
+                                    "av:play-arrow",
+                                    this.t.readingResume,
+                                    () => this.readAloudResume(),
+                                    "reading-settings-aloud-resume",
+                                  )
                     }
                     ${
                       state === "idle"
@@ -685,6 +1041,22 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
                           )
                     }
                   </div>
+                  <p class="reading-aloud-status" role="status">
+                    ${
+                      state === "media" || state === "watching"
+                        ? this._readAloudMediaText()
+                        : ""
+                    }
+                  </p>
+                  <simple-fields-field
+                    class="reading-auto-next"
+                    type="checkbox"
+                    data-testid="reading-settings-auto-next"
+                    label="${this.t.readingAutoNext}"
+                    .value="${s.autoNext}"
+                    @value-changed="${(e) =>
+                      this.readAloudSetAutoNext(e.detail && e.detail.value)}"
+                  ></simple-fields-field>
                 </div>
                 ${this._readingSeg(
                   this.t.readingSpeed,
@@ -696,9 +1068,44 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
                     this.t.readingSpeedStep.replace("{rate}", r),
                   ]),
                 )}
+                ${this._renderReadingVoice()}
                 <span class="reading-hint">${this.t.readingAloudHint}</span>`
             : ""
         }
+      </div>`;
+    }
+
+    // the voice: a simple-fields select of the device's voices for the
+    // page's language, "Device default" first
+    _renderReadingVoice() {
+      const voices = this._readingVoices || [];
+      if (!voices.length) {
+        return "";
+      }
+      const options = { "": this.t.readingVoiceDevice };
+      voices.forEach((v) => {
+        options[v.voiceURI] = `${v.name} (${v.lang})`;
+      });
+      const current = options[this._reading.voice] ? this._reading.voice : "";
+      return html`<div class="reading-setting">
+        <simple-fields-field
+          class="reading-voice"
+          type="select"
+          data-testid="reading-settings-voice"
+          label="${this.t.readingVoice}"
+          .itemsList="${Object.entries(options).map(([value, text]) => ({
+            value,
+            text,
+          }))}"
+          .value="${current}"
+          @value-changed="${(e) => {
+            const v = e.detail ? e.detail.value : null;
+            // it also reports the value it was drawn with
+            if (typeof v === "string" && v !== current) {
+              this.setReadingSetting("voice", v);
+            }
+          }}"
+        ></simple-fields-field>
       </div>`;
     }
 
@@ -1119,13 +1526,7 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
         return;
       }
       e.preventDefault();
-      // a link, so the site's router takes it (and Back works)
-      const a = globalThis.document.createElement("a");
-      a.href = next.slug;
-      a.hidden = true;
-      this.shadowRoot.appendChild(a);
-      a.click();
-      a.remove();
+      this.__readingGo(next);
     }
 
     static get styles() {
@@ -1536,6 +1937,13 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
             cursor: pointer;
             --simple-icon-width: var(--ddd-icon-4xs);
             --simple-icon-height: var(--ddd-icon-4xs);
+          }
+          .reading-aloud-status {
+            margin: var(--ddd-spacing-2) 0 0;
+            font-weight: var(--ddd-font-weight-medium);
+          }
+          .reading-aloud-status:empty {
+            display: none;
           }
           .reading-action:hover {
             border-color: currentColor;
