@@ -37,7 +37,6 @@ const DEMO_OPERATIONS = [
   { name: "@site/listBlocks", file: "listBlocks.json" },
   { name: "@site/listThemes", file: "listThemes.json" },
   { name: "@site/listViews", file: "listViews.json" },
-  { name: "@site/listRegions", file: "listRegions.json" },
   { name: "@site/listReports", file: "listReports.json" },
   { name: "@site/getAnalyticsCapabilities", file: "analytics.json" },
   { name: "@site/listItemRevisions", file: "listItemRevisions.json" },

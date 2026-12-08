@@ -1,7 +1,7 @@
 {
   "status": 200,
   "data": {
-    "count": 14,
+    "count": 13,
     "entities": [
       {
         "name": "site",
@@ -247,20 +247,6 @@
           "haxSchema",
           "haxElementSchema"
         ],
-        "formats": ["application/json"],
-        "modes": ["bundle"],
-        "auth": "public",
-        "supportedOperations": ["read"]
-      },
-      {
-        "name": "region",
-        "description": "Region-level grouping of site items and content.",
-        "primaryKey": "name",
-        "endpoints": ["/x/api/v1/regions", "/x/api/v1/regions/{regionName}"],
-        "filterableFields": ["filter.region"],
-        "sortableFields": ["name", "count"],
-        "selectableFields": ["name", "count"],
-        "includes": ["items"],
         "formats": ["application/json"],
         "modes": ["bundle"],
         "auth": "public",
