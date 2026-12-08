@@ -5,11 +5,22 @@
   "attributes": {
     "active-index": "activeIndex",
     "edit": "edit",
+    "end-card-action": "endCardAction",
+    "end-card-heading": "endCardHeading",
+    "end-card-image": "endCardImage",
+    "end-card-image-alt": "endCardImageAlt",
+    "end-card-link": "endCardLink",
+    "end-card-text": "endCardText",
     "for-course": "forCourse",
     "is-safari": "isSafari",
     "mediaitems": "mediaItems",
     "schemamap": "schemaMap",
     "t": "t",
+    "title-card-action": "titleCardAction",
+    "title-card-heading": "titleCardHeading",
+    "title-card-image": "titleCardImage",
+    "title-card-image-alt": "titleCardImageAlt",
+    "title-card-text": "titleCardText",
     "typeof": "typeof"
   },
   "slots": [
@@ -23,7 +34,18 @@
     "gizmo": true,
     "properties": [
       "activeIndex",
-      "forCourse"
+      "endCardAction",
+      "endCardHeading",
+      "endCardImage",
+      "endCardImageAlt",
+      "endCardLink",
+      "endCardText",
+      "forCourse",
+      "titleCardAction",
+      "titleCardHeading",
+      "titleCardImage",
+      "titleCardImageAlt",
+      "titleCardText"
     ],
     "attributes": [],
     "slots": [],

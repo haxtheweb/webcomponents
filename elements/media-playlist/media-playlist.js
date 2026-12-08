@@ -21,9 +21,32 @@ import {
   listenDDDBlockFullscreen,
 } from "@haxtheweb/d-d-d/lib/DDDBlock.js";
 
+// Security: an authored link only ever becomes a page in the site or a web
+// address (relative, http or https), never a script or data URL
+const safeHref = (href) => {
+  const v = String(href || "").trim();
+  if (!v) {
+    return "";
+  }
+  try {
+    const u = new URL(v, globalThis.document.baseURI);
+    return u.protocol === "http:" || u.protocol === "https:" ? v : "";
+  } catch {
+    return "";
+  }
+};
+
 /**
  * `media-playlist`
  * `A playlist that accepts video-player and audio-player in light DOM and presents them in a player + sidebar layout.`
+ *
+ * Optional title and end cards (haxtheweb/issues#1135): a title card shows
+ * in the player before the first item (image, heading, text, what's in the
+ * playlist and its length where known, and "Let's start", which does what
+ * Next does); an end card shows after the last item ends (image, heading,
+ * text, and a link onward and "Start over", which goes back to the title
+ * card). Each is opt in: it shows only when its heading, text or image is
+ * set, so playlists made before are unchanged.
  * @demo index.html
  * @element media-playlist
  */
@@ -54,11 +77,27 @@ export class MediaPlaylist extends SchemaBehaviors(
       nextItem: "Next item",
       fullScreen: "Full screen",
       exitFullScreen: "Exit full screen",
+      previous: "Previous",
+      next: "Next",
+      titleCardLabel: "Playlist · Start",
+      endCardLabel: "Playlist · End",
+      letsStart: "Let's start",
+      startOver: "Start over",
+      continueOn: "Continue",
+      videosCount: "{count} videos",
+      videosCountOne: "{count} video",
+      audioCount: "{count} audio clips",
+      audioCountOne: "{count} audio clip",
+      aboutLength: "about {time}",
+      hour: "hour",
+      hours: "hours",
+      minute: "minute",
+      minutes: "minutes",
     };
     this.registerLocalization({
       context: this,
       localesPath:
-        new URL("./locales/media-playlist.ar.json", import.meta.url).href +
+        new URL("./locales/media-playlist.en.json", import.meta.url).href +
         "/../",
     });
     this._observer = new MutationObserver(() => {
@@ -79,6 +118,19 @@ export class MediaPlaylist extends SchemaBehaviors(
     this._haxState = false;
     this._fullscreen = false;
     this._fullscreenChanged = this._fullscreenChanged.bind(this);
+    this.titleCardHeading = "";
+    this.titleCardText = "";
+    this.titleCardImage = "";
+    this.titleCardImageAlt = "";
+    this.titleCardAction = "";
+    this.endCardHeading = "";
+    this.endCardText = "";
+    this.endCardImage = "";
+    this.endCardImageAlt = "";
+    this.endCardAction = "";
+    this.endCardLink = "";
+    // which card the player shows: "title", "end", or "" for the media
+    this._card = "";
   }
 
   connectedCallback() {
@@ -159,6 +211,29 @@ export class MediaPlaylist extends SchemaBehaviors(
       forCourse: { type: String, attribute: "for-course" },
       _haxState: { type: Boolean },
       _fullscreen: { type: Boolean, state: true },
+      /** the title card's heading, before the first item */
+      titleCardHeading: { type: String, attribute: "title-card-heading" },
+      /** the title card's text */
+      titleCardText: { type: String, attribute: "title-card-text" },
+      /** the title card's image */
+      titleCardImage: { type: String, attribute: "title-card-image" },
+      /** what the title card's image shows; empty when it is decoration */
+      titleCardImageAlt: { type: String, attribute: "title-card-image-alt" },
+      /** the title card's button; empty is "Let's start" */
+      titleCardAction: { type: String, attribute: "title-card-action" },
+      /** the end card's heading, after the last item ends */
+      endCardHeading: { type: String, attribute: "end-card-heading" },
+      /** the end card's text */
+      endCardText: { type: String, attribute: "end-card-text" },
+      /** the end card's image */
+      endCardImage: { type: String, attribute: "end-card-image" },
+      /** what the end card's image shows; empty when it is decoration */
+      endCardImageAlt: { type: String, attribute: "end-card-image-alt" },
+      /** the end card's button; empty is "Continue" with a link, else "Start over" */
+      endCardAction: { type: String, attribute: "end-card-action" },
+      /** where the end card goes on to; empty starts the playlist over */
+      endCardLink: { type: String, attribute: "end-card-link" },
+      _card: { type: String, state: true },
     };
   }
 
@@ -433,6 +508,137 @@ export class MediaPlaylist extends SchemaBehaviors(
           );
         }
 
+        /* the title and end cards take the player's place, 16:9 like it */
+        .card {
+          display: grid;
+          align-content: center;
+          gap: var(--ddd-spacing-3);
+          box-sizing: border-box;
+          /* the player's 16:9 at least; taller when its words need it */
+          aspect-ratio: 16 / 9;
+          padding: var(--ddd-spacing-6);
+          background-color: light-dark(
+            var(--ddd-theme-default-limestoneMaxLight),
+            var(--ddd-theme-default-coalyGray)
+          );
+          color: light-dark(
+            var(--ddd-theme-default-coalyGray),
+            var(--ddd-theme-default-white)
+          );
+          text-align: start;
+        }
+        .card.has-image {
+          grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+          align-items: center;
+          gap: var(--ddd-spacing-5);
+        }
+        .card img {
+          width: 100%;
+          aspect-ratio: 4 / 3;
+          object-fit: cover;
+          border-radius: var(--ddd-radius-sm);
+        }
+        .card-text {
+          display: grid;
+          gap: var(--ddd-spacing-3);
+          align-content: center;
+          min-width: 0;
+        }
+        .card h3 {
+          margin: var(--ddd-spacing-0);
+          font-size: var(--ddd-font-size-l);
+          line-height: var(--ddd-lh-120);
+        }
+        .card p {
+          margin: var(--ddd-spacing-0);
+          font-size: var(--ddd-font-size-xs);
+          line-height: var(--ddd-lh-140);
+        }
+        .card .what {
+          font-size: var(--ddd-font-size-4xs);
+          font-weight: var(--ddd-font-weight-medium);
+          color: light-dark(
+            var(--ddd-theme-default-slateGray),
+            var(--ddd-theme-default-limestoneLight)
+          );
+        }
+        .card-actions {
+          display: flex;
+          flex-wrap: wrap;
+          gap: var(--ddd-spacing-3);
+          align-items: center;
+        }
+        .card .card-actions .card-action {
+          display: inline-flex;
+          align-items: center;
+          gap: var(--ddd-spacing-2);
+          min-height: var(--ddd-spacing-11);
+          padding: var(--ddd-spacing-2) var(--ddd-spacing-5);
+          border: var(--ddd-border-sm);
+          border-radius: var(--ddd-radius-sm);
+          font-family: inherit;
+          font-size: var(--ddd-font-size-xs);
+          font-weight: var(--ddd-font-weight-bold);
+          text-decoration: none;
+          cursor: pointer;
+          border-color: light-dark(
+            var(--ddd-theme-default-coalyGray),
+            var(--ddd-theme-default-white)
+          );
+          background-color: light-dark(
+            var(--ddd-theme-default-coalyGray),
+            var(--ddd-theme-default-white)
+          );
+          color: light-dark(
+            var(--ddd-theme-default-white),
+            var(--ddd-theme-default-coalyGray)
+          );
+          --simple-icon-width: var(--ddd-icon-3xs);
+          --simple-icon-height: var(--ddd-icon-3xs);
+        }
+        .card .card-actions .card-action.quiet {
+          background-color: transparent;
+          color: inherit;
+          border-color: light-dark(
+            var(--ddd-theme-default-coalyGray),
+            var(--ddd-theme-default-limestoneLight)
+          );
+        }
+        .card .card-actions .card-action:hover,
+        .card .card-actions .card-action:focus-visible {
+          text-decoration: underline;
+        }
+        .card .card-actions .card-action:focus-visible {
+          outline: var(--ddd-focus-ring);
+          outline-offset: var(--ddd-focus-offset);
+        }
+        :host(:dir(rtl)) .card-action simple-icon-lite {
+          transform: scaleX(-1);
+        }
+        @container media-playlist (max-width: 640px) {
+          /* a narrow playlist: the header's labelled buttons get their
+             own row under the title instead of squeezing it */
+          .ddd-block-header {
+            flex-wrap: wrap;
+          }
+          .ddd-block-actions {
+            flex-basis: 100%;
+            justify-content: flex-start;
+          }
+          .card,
+          .card.has-image {
+            grid-template-columns: minmax(0, 1fr);
+            aspect-ratio: auto;
+            padding: var(--ddd-spacing-4);
+          }
+          .card img {
+            max-height: 160px;
+          }
+          .card h3 {
+            font-size: var(--ddd-font-size-m);
+          }
+        }
+
         /* Mobile */
         @media (max-width: 768px) {
           .layout {
@@ -496,9 +702,18 @@ export class MediaPlaylist extends SchemaBehaviors(
     }
     const activeItem = this.mediaItems[this.activeIndex];
     const total = this.mediaItems.length;
-    const frameLabel = `${this.t.playlist} · ${this.t.position
-      .replace("{current}", total ? this.activeIndex + 1 : 0)
-      .replace("{total}", total)}`;
+    const card = this._card;
+    const frameLabel =
+      card === "title"
+        ? this.t.titleCardLabel
+        : card === "end"
+          ? this.t.endCardLabel
+          : `${this.t.playlist} · ${this.t.position
+              .replace("{current}", total ? this.activeIndex + 1 : 0)
+              .replace("{total}", total)}`;
+    // a card carries its own heading, so the header only names the part
+    const headerTitle =
+      !card && activeItem && activeItem.mediaTitle ? activeItem.mediaTitle : "";
     return html`
       ${this.mediaItems.map(
         (item) =>
@@ -509,30 +724,33 @@ export class MediaPlaylist extends SchemaBehaviors(
         ${renderDDDBlockHeader({
           icon: "av:playlist-play",
           label: frameLabel,
-          title:
-            activeItem && activeItem.mediaTitle ? activeItem.mediaTitle : "",
+          title: headerTitle,
           actions: html`<button
-              class="ddd-block-action"
+              class="ddd-block-action has-text"
               type="button"
               aria-label="${this.t.previousItem}"
               title="${this.t.previousItem}"
-              ?disabled="${this.activeIndex <= 0}"
+              ?disabled="${card === "title" || (!card && this.activeIndex <= 0)}"
               @click="${this._previousItem}"
             >
               <simple-icon-lite
                 icon="icons:chevron-left"
                 aria-hidden="true"
-              ></simple-icon-lite>
+              ></simple-icon-lite
+              >${this.t.previous}
             </button>
             <button
-              class="ddd-block-action"
+              class="ddd-block-action has-text"
               type="button"
               aria-label="${this.t.nextItem}"
               title="${this.t.nextItem}"
-              ?disabled="${this.activeIndex >= total - 1}"
+              ?disabled="${
+                card === "end" ||
+                (!card && this.activeIndex >= total - 1 && !this._hasEndCard)
+              }"
               @click="${this._nextItem}"
             >
-              <simple-icon-lite
+              ${this.t.next}<simple-icon-lite
                 icon="icons:chevron-right"
                 aria-hidden="true"
               ></simple-icon-lite>
@@ -540,7 +758,7 @@ export class MediaPlaylist extends SchemaBehaviors(
             ${
               canDDDBlockFullscreen()
                 ? html`<button
-                    class="ddd-block-action"
+                    class="ddd-block-action has-text"
                     type="button"
                     aria-label="${
                       this._fullscreen
@@ -562,7 +780,12 @@ export class MediaPlaylist extends SchemaBehaviors(
                           : "icons:fullscreen"
                       }"
                       aria-hidden="true"
-                    ></simple-icon-lite>
+                    ></simple-icon-lite
+                    >${
+                      this._fullscreen
+                        ? this.t.exitFullScreen
+                        : this.t.fullScreen
+                    }
                   </button>`
                 : ""
             }`,
@@ -570,31 +793,33 @@ export class MediaPlaylist extends SchemaBehaviors(
         <div class="layout">
           <div class="player-area">
             ${
-              activeItem
-                ? activeItem.isAudio
-                  ? html`
-                      <audio-player
-                        id="player"
-                        source="${activeItem.source}"
-                        media-title="${activeItem.mediaTitle}"
-                        thumbnail-src="${activeItem.thumbnailSrc}"
-                        .tracks="${activeItem.tracks}"
-                        crossorigin="${activeItem.crossorigin}"
-                        lang="${activeItem.lang}"
-                      ></audio-player>
-                    `
-                  : html`
-                      <video-player
-                        id="player"
-                        source="${activeItem.source}"
-                        media-title="${activeItem.mediaTitle}"
-                        thumbnail-src="${activeItem.thumbnailSrc}"
-                        .tracks="${activeItem.tracks}"
-                        crossorigin="${activeItem.crossorigin}"
-                        lang="${activeItem.lang}"
-                      ></video-player>
-                    `
-                : html``
+              card
+                ? this._renderCard(card)
+                : activeItem
+                  ? activeItem.isAudio
+                    ? html`
+                        <audio-player
+                          id="player"
+                          source="${activeItem.source}"
+                          media-title="${activeItem.mediaTitle}"
+                          thumbnail-src="${activeItem.thumbnailSrc}"
+                          .tracks="${activeItem.tracks}"
+                          crossorigin="${activeItem.crossorigin}"
+                          lang="${activeItem.lang}"
+                        ></audio-player>
+                      `
+                    : html`
+                        <video-player
+                          id="player"
+                          source="${activeItem.source}"
+                          media-title="${activeItem.mediaTitle}"
+                          thumbnail-src="${activeItem.thumbnailSrc}"
+                          .tracks="${activeItem.tracks}"
+                          crossorigin="${activeItem.crossorigin}"
+                          lang="${activeItem.lang}"
+                        ></video-player>
+                      `
+                  : html``
             }
           </div>
           <div class="playlist">
@@ -605,11 +830,11 @@ export class MediaPlaylist extends SchemaBehaviors(
                   <li>
                     <button
                       class="playlist-item ${
-                        index === this.activeIndex ? "active" : ""
+                        !card && index === this.activeIndex ? "active" : ""
                       }"
-                      @click="${() => this._setActiveIndex(index)}"
+                      @click="${() => this._start(index)}"
                       aria-current="${
-                        index === this.activeIndex ? "true" : "false"
+                        !card && index === this.activeIndex ? "true" : "false"
                       }"
                       aria-label="${this._itemLabel(item, index)}"
                       data-index="${index}"
@@ -710,12 +935,25 @@ export class MediaPlaylist extends SchemaBehaviors(
    * Header previous button, same path as clicking the item in the list
    */
   _previousItem() {
+    if (this._card === "end") {
+      // back to the last item from the end card
+      this._start(this.activeIndex);
+      return;
+    }
     this._setActiveIndex(this.activeIndex - 1);
   }
   /**
    * Header next button, same path as clicking the item in the list
    */
   _nextItem() {
+    if (this._card === "title") {
+      this._start(this.activeIndex);
+      return;
+    }
+    if (this.activeIndex >= this.mediaItems.length - 1 && this._hasEndCard) {
+      this._showEndCard();
+      return;
+    }
     this._setActiveIndex(this.activeIndex + 1);
   }
 
@@ -725,10 +963,201 @@ export class MediaPlaylist extends SchemaBehaviors(
     const next = this.activeIndex + 1;
     if (next < this.mediaItems.length) {
       this._setActiveIndex(next);
+    } else if (this._hasEndCard) {
+      this._showEndCard();
     }
     setTimeout(() => {
       this._advancing = false;
     }, 500);
+  }
+
+  get _hasTitleCard() {
+    return !!(
+      this.titleCardHeading ||
+      this.titleCardText ||
+      this.titleCardImage
+    );
+  }
+  get _hasEndCard() {
+    return !!(this.endCardHeading || this.endCardText || this.endCardImage);
+  }
+
+  /**
+   * Play the playlist: from the title card, the first item; else the item
+   * it's on, from its start. Read aloud's Play it uses this.
+   */
+  play() {
+    this._start(this._card === "end" ? 0 : this.activeIndex);
+  }
+
+  // leave a card for an item and play it
+  _start(index) {
+    if (index < 0 || index >= this.mediaItems.length) {
+      return;
+    }
+    const wasCard = !!this._card;
+    this._card = "";
+    if (index !== this.activeIndex) {
+      // updated() plays it once it's drawn
+      this.activeIndex = index;
+    } else if (wasCard) {
+      this.updateComplete.then(() => this._playDrawn());
+    } else {
+      this._setActiveIndex(index);
+    }
+    if (wasCard) {
+      // the card's button is gone: keep focus with the playlist
+      this.updateComplete.then(() => this._focusPlaylistItem(index));
+    }
+  }
+
+  // the player was just drawn: start it, as a change of item does
+  _playDrawn() {
+    clearTimeout(this._playTimeout);
+    this._playTimeout = setTimeout(() => {
+      const player = this.shadowRoot
+        ? this.shadowRoot.querySelector("#player")
+        : null;
+      if (player && typeof player.restart === "function") {
+        try {
+          player.restart();
+        } catch {
+          // intentionally empty
+        }
+      }
+      this._attachPlayerListeners();
+      this._scrollToActiveItem();
+    }, 100);
+  }
+
+  // from the end card: back to the title card when the playlist has one,
+  // else the first item, playing
+  _startOver() {
+    if (this._hasTitleCard) {
+      this.activeIndex = 0;
+      this._card = "title";
+      this.updateComplete.then(() => {
+        const start = this.shadowRoot.querySelector(".card .card-action");
+        if (start) {
+          start.focus();
+        }
+      });
+      return;
+    }
+    this._start(0);
+  }
+
+  _showEndCard() {
+    const player = this.shadowRoot
+      ? this.shadowRoot.querySelector("#player")
+      : null;
+    if (player && typeof player.pause === "function") {
+      try {
+        player.pause();
+      } catch {
+        // intentionally empty
+      }
+    }
+    this._card = "end";
+  }
+
+  // "1 hour, 5 minutes"
+  _hoursMinutes(value) {
+    const t = this.t;
+    const out = [];
+    const hours = Math.floor(value / 60);
+    const minutes = Math.floor(value - hours * 60);
+    if (hours) {
+      out.push(`${hours} ${hours === 1 ? t.hour : t.hours}`);
+    }
+    if (minutes) {
+      out.push(`${minutes} ${minutes === 1 ? t.minute : t.minutes}`);
+    }
+    return out.join(", ");
+  }
+
+  // what's in the playlist: "3 videos · 1 audio clip · about 12 minutes",
+  // the length only when every item has one saved (media-duration)
+  _contents() {
+    const t = this.t;
+    const items = this.mediaItems;
+    const audio = items.filter((i) => i.isAudio).length;
+    const video = items.length - audio;
+    const n = (key, count) =>
+      (count === 1 ? t[`${key}One`] : t[key]).replace("{count}", count);
+    const parts = [];
+    if (video) {
+      parts.push(n("videosCount", video));
+    }
+    if (audio) {
+      parts.push(n("audioCount", audio));
+    }
+    const seconds = items.map((i) =>
+      Number(i.element.getAttribute("media-duration")),
+    );
+    if (items.length && seconds.every((x) => Number.isFinite(x) && x > 0)) {
+      const total = seconds.reduce((a, b) => a + b, 0);
+      parts.push(
+        t.aboutLength.replace("{time}", () =>
+          this._hoursMinutes(Math.max(1, Math.ceil(total / 60))),
+        ),
+      );
+    }
+    return parts.join(" · ");
+  }
+
+  _renderCard(card) {
+    const t = this.t;
+    const title = card === "title";
+    const heading = title ? this.titleCardHeading : this.endCardHeading;
+    const text = title ? this.titleCardText : this.endCardText;
+    const image = title ? this.titleCardImage : this.endCardImage;
+    const alt = title ? this.titleCardImageAlt : this.endCardImageAlt;
+    const link = title ? "" : safeHref(this.endCardLink);
+    let actions;
+    if (title) {
+      actions = html`<button
+        class="card-action"
+        type="button"
+        data-testid="media-playlist-title-card-start"
+        @click="${() => this._start(this.activeIndex)}"
+      >
+        <simple-icon-lite
+          icon="av:play-arrow"
+          aria-hidden="true"
+        ></simple-icon-lite
+        >${this.titleCardAction || t.letsStart}
+      </button>`;
+    } else {
+      // Start over: beside a link it's the quieter of the two
+      const startOver = html`<button
+        class="card-action ${link ? "quiet" : ""}"
+        type="button"
+        data-testid="media-playlist-end-card-start-over"
+        @click="${() => this._startOver()}"
+      >
+        <simple-icon-lite icon="av:replay" aria-hidden="true"></simple-icon-lite
+        >${link ? t.startOver : this.endCardAction || t.startOver}
+      </button>`;
+      actions = link
+        ? html`<a class="card-action" href="${link}"
+              >${this.endCardAction || t.continueOn}<simple-icon-lite
+                icon="icons:arrow-forward"
+                aria-hidden="true"
+              ></simple-icon-lite></a
+            >${startOver}`
+        : startOver;
+    }
+    const what = title ? this._contents() : "";
+    return html`<div class="card ${image ? "has-image" : ""}">
+      ${image ? html`<img src="${image}" alt="${alt || ""}" />` : ""}
+      <div class="card-text">
+        ${heading ? html`<h3>${heading}</h3>` : ""}
+        ${text ? html`<p>${text}</p>` : ""}
+        ${what ? html`<p class="what">${what}</p>` : ""}
+        <div class="card-actions">${actions}</div>
+      </div>
+    </div>`;
   }
 
   _scrollToActiveItem() {
@@ -823,6 +1252,9 @@ export class MediaPlaylist extends SchemaBehaviors(
     // warning). Light-DOM children are current by willUpdate time.
     if (!this.hasUpdated) {
       this._updateMediaItems();
+      if (this._hasTitleCard) {
+        this._card = "title";
+      }
     }
     if (
       changedProperties.has("edit") &&
