@@ -692,14 +692,6 @@
       "count": 3
     }
   },
-  "elements/haxcms-elements/lib/ui-components/layout/site-region.js": {
-    "haxtheweb-leaks/autorun-in-constructor": {
-      "count": 1
-    },
-    "haxtheweb-leaks/disposer-without-disconnect": {
-      "count": 1
-    }
-  },
   "elements/haxcms-elements/lib/ui-components/magic/active-when-visible.js": {
     "eqeqeq": {
       "count": 1

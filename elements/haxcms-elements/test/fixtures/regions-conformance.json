@@ -1,0 +1,405 @@
+{
+  "title": "Regions on a page, and moving page-based regions to region records",
+  "spec": "ENTITIES.md#regions-on-a-page",
+  "about": "Each case has a kind. resolve: each backend and site-region answer which records each region shows for page (null: a page not in the outline), given items (the site.json outline) and records (the regions index). Expect lists every region that shows something, ids in order. orphans: the ids of orphan records, sorted. migrate: a site with migrateItems and migratePages (page id to HTML) and metadata.theme.regions set to themeRegions (null: no regions key) is moved over; expect.records is the region index read back with content, in index order; itemMetadata is each page's metadata after; untouched means site.json bytes and the _config folder are as they were; failIndexWrite makes the region index write fail.",
+  "items": [
+    {
+      "id": "home",
+      "parent": null
+    },
+    {
+      "id": "lesson1",
+      "parent": null
+    },
+    {
+      "id": "l1p1",
+      "parent": "lesson1"
+    },
+    {
+      "id": "l1p1a",
+      "parent": "l1p1"
+    },
+    {
+      "id": "lesson2",
+      "parent": null
+    },
+    {
+      "id": "loopA",
+      "parent": "loopB"
+    },
+    {
+      "id": "loopB",
+      "parent": "loopA"
+    }
+  ],
+  "records": [
+    {
+      "id": "z-tie",
+      "title": "z-tie",
+      "location": "regions/z-tie.html",
+      "order": 0,
+      "metadata": {
+        "region": "footerPrimary",
+        "visibility": "everywhere",
+        "page": null
+      }
+    },
+    {
+      "id": "r-all",
+      "title": "r-all",
+      "location": "regions/r-all.html",
+      "order": 1,
+      "metadata": {
+        "region": "footerPrimary",
+        "visibility": "everywhere",
+        "page": null
+      }
+    },
+    {
+      "id": "a-tie",
+      "title": "a-tie",
+      "location": "regions/a-tie.html",
+      "order": 0,
+      "metadata": {
+        "region": "footerPrimary",
+        "visibility": "everywhere",
+        "page": null
+      }
+    },
+    {
+      "id": "r-page",
+      "title": "r-page",
+      "location": "regions/r-page.html",
+      "order": 0,
+      "metadata": {
+        "region": "footerPrimary",
+        "visibility": "page",
+        "page": "l1p1"
+      }
+    },
+    {
+      "id": "r-sect",
+      "title": "r-sect",
+      "location": "regions/r-sect.html",
+      "order": 0,
+      "metadata": {
+        "region": "sidebarFirst",
+        "visibility": "pageAndChildren",
+        "page": "lesson1"
+      }
+    },
+    {
+      "id": "r-orphan",
+      "title": "r-orphan",
+      "location": "regions/r-orphan.html",
+      "order": 0,
+      "metadata": {
+        "region": "footerPrimary",
+        "visibility": "page",
+        "page": "gone"
+      }
+    },
+    {
+      "id": "r-null",
+      "title": "r-null",
+      "location": "regions/r-null.html",
+      "order": 0,
+      "metadata": {
+        "region": "header",
+        "visibility": "page",
+        "page": null
+      }
+    },
+    {
+      "id": "r-loop",
+      "title": "r-loop",
+      "location": "regions/r-loop.html",
+      "order": 0,
+      "metadata": {
+        "region": "header",
+        "visibility": "pageAndChildren",
+        "page": "loopA"
+      }
+    },
+    {
+      "id": "r-head",
+      "title": "r-head",
+      "location": "regions/r-head.html",
+      "order": 5,
+      "metadata": {
+        "region": "header",
+        "visibility": "everywhere",
+        "page": null
+      }
+    }
+  ],
+  "migrateItems": [
+    {
+      "id": "item-a",
+      "title": "Contact us",
+      "parent": null,
+      "location": "pages/item-a/index.html",
+      "metadata": {
+        "published": true
+      }
+    },
+    {
+      "id": "item-b",
+      "title": "",
+      "parent": null,
+      "location": "pages/item-b/index.html",
+      "metadata": {}
+    },
+    {
+      "id": "item-c",
+      "title": "Site banner",
+      "parent": null,
+      "location": "pages/item-c/index.html",
+      "metadata": {
+        "hideInMenu": false,
+        "tags": ["keep"]
+      }
+    },
+    {
+      "id": "item-d",
+      "title": "About",
+      "parent": null,
+      "location": "pages/item-d/index.html",
+      "metadata": {}
+    }
+  ],
+  "migratePages": {
+    "item-a": "<p>Call 555-0100</p>",
+    "item-b": "<p>Footer two</p>",
+    "item-c": "<p>Banner</p>",
+    "item-d": "<p>About us</p>"
+  },
+  "cases": [
+    {
+      "id": "REG-01",
+      "title": "everywhere records show on every page, by order then id",
+      "page": "home",
+      "expect": {
+        "footerPrimary": ["a-tie", "z-tie", "r-all"],
+        "header": ["r-head"]
+      },
+      "kind": "resolve"
+    },
+    {
+      "id": "REG-02",
+      "title": "a page record shows on its page only, in the region's order",
+      "page": "l1p1",
+      "expect": {
+        "footerPrimary": ["a-tie", "r-page", "z-tie", "r-all"],
+        "sidebarFirst": ["r-sect"],
+        "header": ["r-head"]
+      },
+      "kind": "resolve"
+    },
+    {
+      "id": "REG-03",
+      "title": "a page-and-children record shows on its page and every page under it, not on a child's own page records",
+      "page": "l1p1a",
+      "expect": {
+        "footerPrimary": ["a-tie", "z-tie", "r-all"],
+        "sidebarFirst": ["r-sect"],
+        "header": ["r-head"]
+      },
+      "kind": "resolve"
+    },
+    {
+      "id": "REG-04",
+      "title": "a page-and-children record shows on its own page",
+      "page": "lesson1",
+      "expect": {
+        "footerPrimary": ["a-tie", "z-tie", "r-all"],
+        "sidebarFirst": ["r-sect"],
+        "header": ["r-head"]
+      },
+      "kind": "resolve"
+    },
+    {
+      "id": "REG-05",
+      "title": "a page outside the scoped section gets none of its records",
+      "page": "lesson2",
+      "expect": {
+        "footerPrimary": ["a-tie", "z-tie", "r-all"],
+        "header": ["r-head"]
+      },
+      "kind": "resolve"
+    },
+    {
+      "id": "REG-06",
+      "title": "a parent chain that loops stops, and still finds an ancestor on the loop",
+      "page": "loopB",
+      "expect": {
+        "footerPrimary": ["a-tie", "z-tie", "r-all"],
+        "header": ["r-loop", "r-head"]
+      },
+      "kind": "resolve"
+    },
+    {
+      "id": "REG-07",
+      "title": "a page not in the outline shows only everywhere records",
+      "page": null,
+      "expect": {
+        "footerPrimary": ["a-tie", "z-tie", "r-all"],
+        "header": ["r-head"]
+      },
+      "kind": "resolve"
+    },
+    {
+      "id": "REG-08",
+      "title": "an id that is not a page shows only everywhere records",
+      "page": "gone",
+      "expect": {
+        "footerPrimary": ["a-tie", "z-tie", "r-all"],
+        "header": ["r-head"]
+      },
+      "kind": "resolve"
+    },
+    {
+      "id": "REG-09",
+      "title": "records scoped to a missing or no page are orphans; a loop is not",
+      "expect": ["r-null", "r-orphan"],
+      "kind": "orphans"
+    },
+    {
+      "id": "MIG-01",
+      "title": "each assigned page becomes an everywhere record; the pages are hidden and unpublished; the map is cleared",
+      "themeRegions": {
+        "footerPrimary": ["item-b", "item-a"],
+        "header": "item-c"
+      },
+      "expect": {
+        "records": [
+          {
+            "id": "region-80061b53222ba15c97d44b4d54821010",
+            "title": "footerPrimary",
+            "location": "regions/region-80061b53222ba15c97d44b4d54821010.html",
+            "order": 0,
+            "metadata": {
+              "region": "footerPrimary",
+              "visibility": "everywhere",
+              "page": null
+            },
+            "content": "<p>Footer two</p>"
+          },
+          {
+            "id": "region-d8b9d47ddb53e1bdeb032818743e3aff",
+            "title": "Contact us",
+            "location": "regions/region-d8b9d47ddb53e1bdeb032818743e3aff.html",
+            "order": 1,
+            "metadata": {
+              "region": "footerPrimary",
+              "visibility": "everywhere",
+              "page": null
+            },
+            "content": "<p>Call 555-0100</p>"
+          },
+          {
+            "id": "region-c4e7ccbde8601fdcbb31f654224d9a28",
+            "title": "Site banner",
+            "location": "regions/region-c4e7ccbde8601fdcbb31f654224d9a28.html",
+            "order": 0,
+            "metadata": {
+              "region": "header",
+              "visibility": "everywhere",
+              "page": null
+            },
+            "content": "<p>Banner</p>"
+          }
+        ],
+        "itemMetadata": {
+          "item-a": {
+            "published": false,
+            "hideInMenu": true
+          },
+          "item-b": {
+            "published": false,
+            "hideInMenu": true
+          },
+          "item-c": {
+            "hideInMenu": true,
+            "tags": ["keep"],
+            "published": false
+          },
+          "item-d": {}
+        },
+        "themeRegions": {}
+      },
+      "kind": "migrate"
+    },
+    {
+      "id": "MIG-02",
+      "title": "an object of ids works like a list; a missing page and a bad region name are skipped",
+      "themeRegions": {
+        "contentTop": {
+          "0": "item-d",
+          "1": "item-gone"
+        },
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": [
+          "item-a"
+        ]
+      },
+      "expect": {
+        "records": [
+          {
+            "id": "region-d691b4e3467ab34ca302a7e9cee03d27",
+            "title": "About",
+            "location": "regions/region-d691b4e3467ab34ca302a7e9cee03d27.html",
+            "order": 0,
+            "metadata": {
+              "region": "contentTop",
+              "visibility": "everywhere",
+              "page": null
+            },
+            "content": "<p>About us</p>"
+          }
+        ],
+        "itemMetadata": {
+          "item-a": {
+            "published": true
+          },
+          "item-d": {
+            "published": false,
+            "hideInMenu": true
+          }
+        },
+        "themeRegions": {}
+      },
+      "kind": "migrate"
+    },
+    {
+      "id": "MIG-03",
+      "title": "a site with an empty or missing map is not touched",
+      "themeRegions": {},
+      "expect": {
+        "untouched": true
+      },
+      "kind": "migrate"
+    },
+    {
+      "id": "MIG-04",
+      "title": "a site with no map at all is not touched",
+      "themeRegions": null,
+      "expect": {
+        "untouched": true
+      },
+      "kind": "migrate"
+    },
+    {
+      "id": "MIG-05",
+      "title": "when a record cannot be saved, site.json is left as it was",
+      "themeRegions": {
+        "footerPrimary": ["item-a"]
+      },
+      "failIndexWrite": true,
+      "expect": {
+        "error": true,
+        "siteJsonUnchanged": true
+      },
+      "kind": "migrate"
+    }
+  ]
+}
