@@ -1,5 +1,8 @@
 {
   "plugins": "Plugins",
+  "configure": "Configure",
+  "configureLabel": "Configure {title}",
+  "otherPlugins": "Other plugins",
   "searchPlugins": "Search plugins",
   "show": "Show",
   "all": "All",

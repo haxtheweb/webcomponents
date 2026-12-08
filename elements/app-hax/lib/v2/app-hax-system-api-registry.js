@@ -556,3 +556,103 @@ export function waitForAppHAXSystemApiRegistryReady() {
     state.auth.jwt,
   );
 }
+
+/** a plugin id as the plugin registry names it (spec/02): lowercase, dashes */
+const PLUGIN_ID = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
+
+/**
+ * Register one plugin's own operations, from the document the backend serves
+ * for it at <system API>/plugins/<id>/openapi.json (spec/13 section 5). Each
+ * operation is mounted under the system API, so it is called by name like
+ * core's own (`@system/<operationId>`) and gets the same credentials. The
+ * plugin page uses this to reach a plugin's screen operation and the
+ * operations its actions name. Resolves to { operationId: method } for what
+ * was registered, or null when the plugin serves no document (off, or no
+ * system-scope operation).
+ */
+export async function registerAppHAXPluginOperations(pluginId = "") {
+  const id = cleanString(pluginId);
+  if (!PLUGIN_ID.test(id)) {
+    return null;
+  }
+  const state = getState();
+  await waitForAppHAXSystemApiRegistryReady();
+  const base = normalizePath(state.systemApiBasePath || "");
+  if (base === "") {
+    return null;
+  }
+  // the document asks for the same credentials as the plugin registry
+  const headers = Object.assign(
+    { Accept: "application/json" },
+    resolveHeaders(
+      [{ bearerAuth: [], userTokenHeader: [] }],
+      state.securitySchemes,
+      state.auth,
+    ),
+  );
+  let doc = null;
+  try {
+    const response = await fetch(`${base}/plugins/${id}/openapi.json`, {
+      method: "GET",
+      credentials: "include",
+      headers,
+    });
+    if (!response.ok) {
+      return null;
+    }
+    doc = await response.json();
+  } catch {
+    return null;
+  }
+  const ops = {};
+  const prefix = `${SYSTEM_SPEC_BASE_PATH}/plugins/${id}/`;
+  const paths =
+    doc && doc.paths && typeof doc.paths === "object" ? doc.paths : {};
+  // only this plugin's own mount point: a document cannot register anything
+  // else under @system/
+  const own = { paths: {} };
+  Object.keys(paths).forEach((p) => {
+    if (String(p).indexOf(prefix) !== 0) {
+      return;
+    }
+    own.paths[p] = paths[p];
+    SYSTEM_METHODS.forEach((method) => {
+      const op = paths[p] && paths[p][method];
+      if (op && typeof op.operationId === "string") {
+        ops[op.operationId] = method.toUpperCase();
+      }
+    });
+  });
+  registerFromOpenApi(own, base);
+  return ops;
+}
+
+/**
+ * Call a registered system operation and hand back the raw Response, for an
+ * answer that is a file (a plugin screen's download action) rather than
+ * JSON. Credentials are added the same way as for every @system/ call.
+ */
+export async function fetchAppHAXSystemOperation(operationId = "", query = {}) {
+  const name = buildOperationName(operationId);
+  if (name === "" || !MicroFrontendRegistry.has(name)) {
+    return null;
+  }
+  const state = getState();
+  const definition = MicroFrontendRegistry.get(name);
+  const params = new URLSearchParams();
+  Object.keys(query || {}).forEach((k) => {
+    if (query[k] !== undefined && query[k] !== null && query[k] !== "") {
+      params.append(k, String(query[k]));
+    }
+  });
+  const headers = resolveHeaders(
+    definition.security || [],
+    state.securitySchemes,
+    state.auth,
+  );
+  const search = params.toString();
+  return fetch(
+    search ? `${definition.endpoint}?${search}` : definition.endpoint,
+    { method: "GET", credentials: "include", headers },
+  );
+}

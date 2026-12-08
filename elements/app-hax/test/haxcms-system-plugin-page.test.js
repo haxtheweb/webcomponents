@@ -1,0 +1,389 @@
+import { expect, fixture, html, waitUntil } from "@open-wc/testing";
+import "../lib/v2/admin/haxcms-system-extend.js";
+
+/** the log plugin's screen, as core-plugins/log answers it (trimmed) */
+function logScreen(query = {}) {
+  const page = Number(query.page || 1);
+  return {
+    title: "Log",
+    description: "Server-side warnings and errors, newest first.",
+    query: { level: query.level || "", page, pageSize: 2 },
+    blocks: [
+      {
+        type: "stats",
+        items: [
+          { label: "Entries", value: 3 },
+          { label: "Errors", value: 1, level: "error" },
+        ],
+      },
+      {
+        type: "filters",
+        fields: [
+          {
+            property: "level",
+            title: "Lowest level",
+            inputMethod: "select",
+            options: { "": "Any", warn: "Warnings", error: "Errors" },
+          },
+        ],
+        values: { level: query.level || "" },
+      },
+      {
+        type: "actions",
+        items: [
+          {
+            id: "delete-selected",
+            label: "Delete selected",
+            icon: "icons:delete",
+            variant: "danger",
+            operation: "logDelete",
+            selection: "required",
+            confirm: "Delete the selected entries?",
+          },
+        ],
+      },
+      {
+        type: "table",
+        caption: "Log entries",
+        columns: [
+          { key: "level", label: "Level", kind: "level" },
+          { key: "message", label: "Message", kind: "code" },
+        ],
+        rows:
+          page === 1
+            ? [
+                {
+                  id: 3,
+                  level: "error",
+                  message: "<img src=x onerror=alert(1)>",
+                },
+                { id: 2, level: "warn", message: "slow save" },
+              ]
+            : [{ id: 1, level: "warn", message: "first" }],
+        rowKey: "id",
+        select: true,
+        empty: "Nothing has been logged.",
+        paging: { page, pageSize: 2, total: 3, pageSizes: [2, 50] },
+      },
+    ],
+  };
+}
+
+function registry() {
+  return [
+    {
+      id: "log",
+      title: "Log",
+      status: "active",
+      enabled: true,
+      settingsForm: true,
+      admin: {
+        panel: { title: "Log", group: "Administration" },
+        screen: { operation: "logScreen" },
+      },
+    },
+    {
+      id: "mailer",
+      title: "Mailer",
+      status: "active",
+      enabled: true,
+      settingsForm: true,
+      admin: null,
+    },
+    // on, but nothing to configure
+    { id: "quiet", title: "Quiet", status: "active", enabled: true },
+    // on, waiting on a setting: Configure is where it gets filled in
+    {
+      id: "keyed",
+      title: "Keyed",
+      status: "inactive",
+      enabled: true,
+      settingsForm: true,
+      unmet: [{ key: "settings.apiKey", message: "Add an API key" }],
+    },
+    // has a form, but off: no Configure
+    {
+      id: "sleepy",
+      title: "Sleepy",
+      status: "available",
+      enabled: false,
+      settingsForm: true,
+    },
+  ];
+}
+
+/** stands in for app-hax's backend API and records what is sent */
+function fakeApi() {
+  const calls = [];
+  const settings = {
+    log: {
+      id: "log",
+      scope: "system",
+      fields: [
+        {
+          property: "maxEntries",
+          title: "Entries to keep",
+          inputMethod: "number",
+        },
+        {
+          property: "level",
+          title: "Lowest level kept",
+          inputMethod: "select",
+          options: { info: "Info", warn: "Warnings", error: "Errors" },
+        },
+      ],
+      values: { maxEntries: 1000, level: "warn" },
+      status: "active",
+      unmet: [],
+    },
+    mailer: {
+      id: "mailer",
+      scope: "system",
+      fields: [
+        { property: "host", title: "Mail host", inputMethod: "textfield" },
+        {
+          property: "password",
+          title: "Password",
+          inputMethod: "textfield",
+          "x-secret": true,
+        },
+        { property: "routes", title: "Routes", inputMethod: "object" },
+      ],
+      values: {
+        host: "smtp.example.edu",
+        password: { secret: true, set: true },
+        routes: { a: 1 },
+      },
+      status: "active",
+      unmet: [],
+    },
+  };
+  globalThis.AppHaxAPI = {
+    instance: {
+      async makeCall(key, data) {
+        calls.push([key, data]);
+        if (key === "listSystemPlugins") {
+          return { status: 200, data: registry() };
+        }
+        if (key === "getSystemPluginSettings") {
+          return { status: 200, data: settings[data.plugin] };
+        }
+        if (key === "saveSystemPluginSettings") {
+          const view = settings[data.plugin];
+          Object.assign(view.values, data.values);
+          return { status: 200, data: view };
+        }
+        return {};
+      },
+      async callPluginOperation(plugin, operation, options) {
+        calls.push(["op", plugin, operation, options]);
+        if (operation === "logScreen") {
+          return { status: 200, data: logScreen(options.query) };
+        }
+        if (operation === "logDelete") {
+          return {
+            status: 200,
+            data: { deleted: (options.body.ids || []).length },
+          };
+        }
+        return { status: 404, data: null };
+      },
+    },
+  };
+  return calls;
+}
+
+async function openList() {
+  const calls = fakeApi();
+  const el = await fixture(
+    html`<haxcms-system-extend view="plugins"></haxcms-system-extend>`,
+  );
+  await el.load(true);
+  await el.updateComplete;
+  return { el, calls };
+}
+
+async function openPage(id) {
+  const { el, calls } = await openList();
+  el.configure(id);
+  await el.updateComplete;
+  const page = el.shadowRoot.querySelector("haxcms-system-plugin-page");
+  await page.updateComplete;
+  await waitUntil(
+    () =>
+      page._formState === "ready" &&
+      (!page._screenOperation || page._screenState === "ready"),
+    "plugin page did not load",
+  );
+  await page.updateComplete;
+  return { el, page, calls };
+}
+
+describe("haxcms-system-extend: Configure and plugin pages", () => {
+  afterEach(() => {
+    delete globalThis.AppHaxAPI;
+    const url = new URL(globalThis.location.href);
+    url.searchParams.delete("plugin");
+    url.searchParams.delete("pq");
+    globalThis.history.replaceState(null, "", url.href);
+  });
+
+  it("offers Configure only on active plugins with a form or a screen", async () => {
+    const { el } = await openList();
+    const rows = [...el.shadowRoot.querySelectorAll("li.plugin")];
+    const has = (id) =>
+      !!rows
+        .find((r) => r.querySelector("code").textContent === id)
+        .querySelector("button.configure");
+    expect(has("log")).to.be.true;
+    expect(has("mailer")).to.be.true;
+    expect(has("quiet")).to.be.false;
+    expect(has("keyed")).to.be.true;
+    expect(has("sleepy")).to.be.false;
+    const button = rows[0].querySelector("button.configure");
+    // icon plus label
+    expect(button.querySelector("simple-icon-lite")).to.exist;
+    expect(button.textContent.trim()).to.equal("Configure");
+  });
+
+  it("groups the list by admin.yaml panel group", async () => {
+    const { el } = await openList();
+    const titles = [...el.shadowRoot.querySelectorAll("h3.group-title")].map(
+      (h) => h.textContent.trim(),
+    );
+    expect(titles).to.deep.equal(["Administration", "Other plugins"]);
+  });
+
+  it("opens the plugin's page, keeps it in the address and goes back", async () => {
+    const { el, page } = await openPage("log");
+    expect(
+      new URL(globalThis.location.href).searchParams.get("plugin"),
+    ).to.equal("log");
+    expect(page.shadowRoot.querySelector(".top h3").textContent).to.equal(
+      "Log",
+    );
+    page.shadowRoot.querySelector(".top button").click();
+    await el.updateComplete;
+    expect(el.shadowRoot.querySelector("haxcms-system-plugin-page")).to.equal(
+      null,
+    );
+    expect(
+      new URL(globalThis.location.href).searchParams.get("plugin"),
+    ).to.equal(null);
+  });
+
+  it("draws the settings form and saves only what changed", async () => {
+    const { page, calls } = await openPage("log");
+    const fields = page.shadowRoot.querySelectorAll(
+      "form.form simple-fields-field",
+    );
+    expect(fields.length).to.equal(2);
+    expect(fields[0].getAttribute("type")).to.equal("number");
+    expect(fields[1].getAttribute("type")).to.equal("select");
+    page._values = { ...page._values, level: "error" };
+    await page.saveSettings();
+    const save = calls.find((c) => c[0] === "saveSystemPluginSettings");
+    expect(save[1]).to.deep.equal({
+      plugin: "log",
+      values: { level: "error" },
+    });
+    expect(page._formMessage.text).to.equal("Settings saved.");
+    // the list reloads the registry after a save; the open page keeps what
+    // the person was doing instead of loading again
+    page._selected = new Set([3]);
+    await waitUntil(
+      () => calls.filter((c) => c[0] === "listSystemPlugins").length >= 2,
+      "the list did not reload",
+    );
+    await page.updateComplete;
+    expect(calls.filter((c) => c[2] === "logScreen").length).to.equal(1);
+    expect([...page._selected]).to.deep.equal([3]);
+  });
+
+  it("never shows a secret, and sends one only when typed", async () => {
+    const { page, calls } = await openPage("mailer");
+    const secret = page.shadowRoot.querySelector("#setting-password");
+    expect(secret.getAttribute("type")).to.equal("password");
+    expect(secret.value).to.equal("");
+    expect(secret.getAttribute("description")).to.contain("Set.");
+    // a form type this page cannot edit is shown, not editable
+    expect(page.shadowRoot.querySelector("dl.fixed dd").textContent).to.equal(
+      '{"a":1}',
+    );
+    page._values = { ...page._values, host: "mail.example.edu" };
+    await page.saveSettings();
+    let save = calls.filter((c) => c[0] === "saveSystemPluginSettings").pop();
+    expect(save[1].values).to.deep.equal({ host: "mail.example.edu" });
+    page._secrets = { password: "hunter2" };
+    await page.saveSettings();
+    save = calls.filter((c) => c[0] === "saveSystemPluginSettings").pop();
+    expect(save[1].values).to.deep.equal({ password: "hunter2" });
+  });
+
+  it("draws the screen as text, never as HTML", async () => {
+    const { page } = await openPage("log");
+    const root = page.shadowRoot;
+    expect(root.querySelector(".stats").textContent).to.contain("Entries");
+    const cells = [...root.querySelectorAll("tbody td.code")];
+    expect(cells[0].textContent.trim()).to.equal(
+      "<img src=x onerror=alert(1)>",
+    );
+    expect(root.querySelector("tbody img")).to.equal(null);
+    expect(root.querySelector("caption").textContent.trim()).to.equal(
+      "Log entries",
+    );
+    expect(root.querySelector(".paging .where").textContent).to.contain(
+      "1–2 of 3",
+    );
+  });
+
+  it("pages and filters by calling the plugin again", async () => {
+    const { page, calls } = await openPage("log");
+    const next = [...page.shadowRoot.querySelectorAll(".paging button")].pop();
+    next.click();
+    await waitUntil(() => page._screen.query.page === 2, "did not page");
+    const screenCalls = calls.filter((c) => c[2] === "logScreen");
+    expect(screenCalls.pop()[3].query.page).to.equal(2);
+    expect(new URL(globalThis.location.href).searchParams.get("pq")).to.contain(
+      '"page":2',
+    );
+    page._filters = { level: "error" };
+    await page.updateComplete;
+    page.shadowRoot.querySelector("form.filters").requestSubmit();
+    await waitUntil(
+      () => page._screen.query.level === "error",
+      "did not filter",
+    );
+    expect(page._screen.query.page).to.equal(1);
+  });
+
+  it("asks before an action and sends the checked rows", async () => {
+    const { page, calls } = await openPage("log");
+    const action = () =>
+      [...page.shadowRoot.querySelectorAll(".acts button")].find((b) =>
+        b.textContent.includes("Delete selected"),
+      );
+    expect(action().disabled).to.be.true;
+    // one of the two rows: "select all" is drawn unchecked
+    page._selected = new Set([3]);
+    await page.updateComplete;
+    // every checkbox reports the value it was drawn with; that must not
+    // change what is selected
+    const boxes = [
+      ...page.shadowRoot.querySelectorAll("table simple-fields-field"),
+    ];
+    await Promise.all(boxes.map((b) => b.updateComplete));
+    await page.updateComplete;
+    expect([...page._selected]).to.deep.equal([3]);
+    action().click();
+    await page.updateComplete;
+    const dialog = page.shadowRoot.querySelector("#confirm");
+    expect(dialog.open).to.be.true;
+    expect(calls.some((c) => c[2] === "logDelete")).to.be.false;
+    dialog.querySelector(".dlg-acts .danger").click();
+    await waitUntil(() => calls.some((c) => c[2] === "logDelete"), "no delete");
+    const del = calls.find((c) => c[2] === "logDelete");
+    expect(del[3].body).to.deep.equal({ ids: [3] });
+    expect(dialog.open).to.be.false;
+  });
+});

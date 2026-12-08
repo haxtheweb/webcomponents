@@ -32,6 +32,7 @@ import {
 } from "@haxtheweb/d-d-d/lib/HaxUiAdminStyles.js";
 import { HaxUiAdminSimpleFields } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
 import { HaxUiDialogTitlebarStyles } from "@haxtheweb/d-d-d/lib/HaxUiDialogFrame.js";
+import "./haxcms-system-plugin-page.js";
 
 /** a dependency reference may carry a version range: "comments-store@^1" */
 function refId(ref) {
@@ -66,6 +67,8 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
       _progress: { state: true },
       _announce: { state: true },
       _notice: { state: true },
+      /** the plugin whose own page (Configure) is open, or "" */
+      _configuring: { state: true },
     };
   }
 
@@ -90,9 +93,15 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
     this._progress = [];
     this._announce = "";
     this._notice = null;
+    this._configuring = "";
+    // the screen query the open plugin page was last drawn for
+    this.__pageQuery = {};
     this.__loaded = false;
     this.t = {
       plugins: "Plugins",
+      configure: "Configure",
+      configureLabel: "Configure {title}",
+      otherPlugins: "Other plugins",
       searchPlugins: "Search plugins",
       show: "Show",
       all: "All",
@@ -287,6 +296,11 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
           align-items: center;
           gap: var(--hax-ui-gap-md);
           padding: 10px 12px;
+        }
+        .row-acts {
+          display: inline-flex;
+          align-items: center;
+          gap: var(--hax-ui-gap-sm, 4px);
         }
         .name {
           display: flex;
@@ -693,7 +707,118 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
 
   connectedCallback() {
     super.connectedCallback();
+    this._readAddress();
     this.load();
+  }
+
+  /* ----------------------------------------------------------------
+   * Plugin pages (spec/07 7.1a): Configure opens a plugin's own page
+   * ---------------------------------------------------------------- */
+
+  /**
+   * An active plugin with a settings form or a screen can be configured, and
+   * so can one that is on but inactive with a settings form: it is often
+   * waiting on a setting (an API key), and its page is where that is filled.
+   */
+  _configurable(p) {
+    if (!p) {
+      return false;
+    }
+    if (p.status === "active") {
+      return !!(p.settingsForm || (p.admin && p.admin.screen));
+    }
+    return p.status === "inactive" && !!p.settingsForm;
+  }
+
+  /** the list by admin.yaml panel.group; ungrouped plugins come last */
+  _groups(items) {
+    const named = {};
+    const rest = [];
+    items.forEach((p) => {
+      const group =
+        p.admin && p.admin.panel && typeof p.admin.panel.group === "string"
+          ? p.admin.panel.group.trim()
+          : "";
+      if (group) {
+        (named[group] = named[group] || []).push(p);
+      } else {
+        rest.push(p);
+      }
+    });
+    const titles = Object.keys(named).sort((a, b) => a.localeCompare(b));
+    if (!titles.length) {
+      return [{ key: "all", title: "", items: rest }];
+    }
+    const out = titles.map((t, i) => ({
+      key: `g${i}`,
+      title: t,
+      items: named[t],
+    }));
+    if (rest.length) {
+      out.push({ key: "other", title: this.t.otherPlugins, items: rest });
+    }
+    return out;
+  }
+
+  /**
+   * Open a plugin's page, or go back to the list with "". The plugin and its
+   * screen query live in the address (?plugin=, ?pq=) so a reload or a
+   * shared link returns to the same view.
+   */
+  configure(id = "") {
+    this._configuring = id || "";
+    this.__pageQuery = {};
+    this._writeAddress();
+  }
+
+  _pageQueryChanged(e) {
+    const detail = (e && e.detail) || {};
+    if (detail.plugin !== this._configuring) {
+      return;
+    }
+    this.__pageQuery = detail.query || {};
+    this._writeAddress();
+  }
+
+  _readAddress() {
+    if (!globalThis.location) {
+      return;
+    }
+    const params = new URLSearchParams(globalThis.location.search);
+    const id = params.get("plugin") || "";
+    if (!/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(id)) {
+      return;
+    }
+    this._configuring = id;
+    try {
+      const q = JSON.parse(params.get("pq") || "{}");
+      this.__pageQuery =
+        q && typeof q === "object" && !Array.isArray(q) ? q : {};
+    } catch {
+      this.__pageQuery = {};
+    }
+  }
+
+  _writeAddress() {
+    if (!globalThis.location || !globalThis.history) {
+      return;
+    }
+    const url = new URL(globalThis.location.href);
+    if (this._configuring) {
+      url.searchParams.set("plugin", this._configuring);
+      const q = this.__pageQuery || {};
+      if (Object.keys(q).length) {
+        url.searchParams.set("pq", JSON.stringify(q));
+      } else {
+        url.searchParams.delete("pq");
+      }
+    } else {
+      url.searchParams.delete("plugin");
+      url.searchParams.delete("pq");
+    }
+    if (url.href !== globalThis.location.href) {
+      globalThis.history.replaceState(globalThis.history.state, "", url.href);
+    }
   }
 
   updated(changed) {
@@ -1406,22 +1531,43 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
                 : nothing
             }${this._statusLabel(p)}</span
           >
-          <button
-            type="button"
-            class="hax-ui-btn ghost"
-            aria-expanded="${open ? "true" : "false"}"
-            aria-controls="detail-${p.id}"
-            @click="${() => {
-              this._expanded = { ...this._expanded, [p.id]: !open };
-            }}"
-          >
-            <simple-icon-lite
-              icon="${HaxUiAdminIcons.details}"
-              aria-hidden="true"
-            ></simple-icon-lite>
-            ${open ? this.t.hideDetails : this.t.details}
-            <span class="sr-only">: ${title}</span>
-          </button>
+          <span class="row-acts">
+            ${
+              this._configurable(p)
+                ? html`<button
+                    type="button"
+                    class="hax-ui-btn ghost configure"
+                    aria-label="${this.t.configureLabel.replace(
+                      "{title}",
+                      () => title,
+                    )}"
+                    @click="${() => this.configure(p.id)}"
+                  >
+                    <simple-icon-lite
+                      icon="icons:build"
+                      aria-hidden="true"
+                    ></simple-icon-lite>
+                    ${this.t.configure}
+                  </button>`
+                : nothing
+            }
+            <button
+              type="button"
+              class="hax-ui-btn ghost"
+              aria-expanded="${open ? "true" : "false"}"
+              aria-controls="detail-${p.id}"
+              @click="${() => {
+                this._expanded = { ...this._expanded, [p.id]: !open };
+              }}"
+            >
+              <simple-icon-lite
+                icon="${HaxUiAdminIcons.details}"
+                aria-hidden="true"
+              ></simple-icon-lite>
+              ${open ? this.t.hideDetails : this.t.details}
+              <span class="sr-only">: ${title}</span>
+            </button>
+          </span>
           ${this._renderWhy(p)}
         </div>
         ${open ? this._renderDetail(p) : nothing}
@@ -1757,9 +1903,18 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
       ${this._renderTools()}
       ${
         visible.length
-          ? html`<ul class="list" aria-label="${this.t.plugins}">
-              ${visible.map((p) => this._renderPlugin(p))}
-            </ul>`
+          ? this._groups(visible).map((g) =>
+              g.title
+                ? html`<h3 class="group-title" id="group-${g.key}">
+                      ${g.title}
+                    </h3>
+                    <ul class="list" aria-labelledby="group-${g.key}">
+                      ${g.items.map((p) => this._renderPlugin(p))}
+                    </ul>`
+                : html`<ul class="list" aria-label="${this.t.plugins}">
+                    ${g.items.map((p) => this._renderPlugin(p))}
+                  </ul>`,
+            )
           : html`<p class="hax-ui-empty">${this.t.noMatches}</p>`
       }
       ${this._renderBar()} ${this._renderReview()}
@@ -2019,6 +2174,18 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
   render() {
     if (this.view === "suppliers") {
       return this._renderSuppliers();
+    }
+    const open = this._configuring
+      ? (this.items || []).find((p) => p.id === this._configuring)
+      : null;
+    if (open && this._configurable(open)) {
+      return html`<haxcms-system-plugin-page
+        .plugin="${open}"
+        .query="${this.__pageQuery}"
+        @plugin-page-close="${() => this.configure("")}"
+        @plugin-page-query="${(e) => this._pageQueryChanged(e)}"
+        @plugin-settings-saved="${() => this.load(true)}"
+      ></haxcms-system-plugin-page>`;
     }
     return this._renderPlugins();
   }
