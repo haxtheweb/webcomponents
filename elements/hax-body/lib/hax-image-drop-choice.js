@@ -16,7 +16,9 @@ import "@haxtheweb/simple-icon/lib/simple-icons.js";
  * @element hax-image-drop-choice
  * Asks what to do with image files dropped onto an existing image, right
  * next to that image: replace it, add the new image(s) below it, or make a
- * gallery of it and the new image(s). hax-store opens it through
+ * gallery of it and the new image(s). With kind "media" it asks the same
+ * about audio/video dropped onto a lone player, the third choice making a
+ * playlist. hax-store opens it through
  * `present(target, files, labels)`, which resolves with "replace",
  * "below", "gallery" or "cancel"; the store does the change. Replace is
  * only offered for a single file. Keys 1, 2, 3 pick a choice, arrow keys
@@ -32,6 +34,8 @@ class HaxImageDropChoice extends LitElement {
       files: { type: Array },
       labels: { type: Object },
       open: { type: Boolean, reflect: true },
+      /** "image" (an image dropped on an image) or "media" (audio/video on a player) */
+      kind: { type: String, reflect: true },
     };
   }
   constructor() {
@@ -39,6 +43,7 @@ class HaxImageDropChoice extends LitElement {
     this.files = [];
     this.labels = {};
     this.open = false;
+    this.kind = "image";
     this.__target = null;
     this.__resolve = null;
     this.__returnFocus = null;
@@ -92,6 +97,18 @@ class HaxImageDropChoice extends LitElement {
           border-radius: var(--hax-ui-radius);
           border: 2px solid var(--hax-ui-surface);
           background-color: var(--hax-ui-sunken);
+        }
+        .thumbs .media-thumb {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: var(--hax-ui-field-height);
+          height: var(--hax-ui-field-height);
+          border-radius: var(--hax-ui-radius);
+          background-color: var(--hax-ui-sunken);
+          color: var(--hax-ui-text);
+          --simple-icon-height: var(--hax-ui-icon);
+          --simple-icon-width: var(--hax-ui-icon);
         }
         .thumbs img + img {
           margin-left: calc(-1 * var(--hax-ui-gap-lg));
@@ -210,7 +227,7 @@ class HaxImageDropChoice extends LitElement {
     });
     list.push({
       id: "gallery",
-      icon: "image:collections",
+      icon: this.kind === "media" ? "av:playlist-play" : "image:collections",
       label: t.makeGallery,
       desc: (many ? t.makeGalleryManyDesc : t.makeGalleryDesc).replace(
         "{count}",
@@ -240,9 +257,24 @@ class HaxImageDropChoice extends LitElement {
       >
         <div class="head">
           <div class="thumbs">
-            ${this.files
-              .slice(0, 3)
-              .map((f) => html`<img src="${f.source}" alt="" />`)}
+            ${
+              this.kind === "media"
+                ? html`<span class="media-thumb">
+                    <simple-icon-lite
+                      icon="${
+                        this.files.every(
+                          (f) => f.type && f.type.startsWith("audio/"),
+                        )
+                          ? "av:music-video"
+                          : "av:movie"
+                      }"
+                      aria-hidden="true"
+                    ></simple-icon-lite>
+                  </span>`
+                : this.files
+                    .slice(0, 3)
+                    .map((f) => html`<img src="${f.source}" alt="" />`)
+            }
           </div>
           <div class="head-text">
             <h2 id="title">${title}</h2>
@@ -293,16 +325,19 @@ class HaxImageDropChoice extends LitElement {
     `;
   }
   /**
-   * Open beside `target` for `files` ([{ source, name }]) and resolve with
-   * the choice. Opening again while open cancels the earlier question.
+   * Open beside `target` for `files` ([{ source, name, type? }]) and resolve
+   * with the choice. `kind` "media" asks about audio/video dropped on a
+   * player: the labels say so, and the third choice makes a playlist (it
+   * still resolves "gallery", the collection choice). Opening again while open cancels the earlier question.
    */
-  present(target, files, labels) {
+  present(target, files, labels, kind = "image") {
     if (this.open) {
       this._choose("cancel");
     }
     this.__target = target;
     this.files = Array.isArray(files) ? files : [];
     this.labels = labels || {};
+    this.kind = kind === "media" ? "media" : "image";
     this.__returnFocus = globalThis.document.activeElement;
     this.open = true;
     globalThis.addEventListener("scroll", this.__reposition, true);

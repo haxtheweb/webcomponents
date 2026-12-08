@@ -13,15 +13,6 @@
           "members": [
             {
               "kind": "method",
-              "name": "keyToggle",
-              "parameters": [
-                {
-                  "name": "e"
-                }
-              ]
-            },
-            {
-              "kind": "method",
               "name": "keyScroll",
               "parameters": [
                 {

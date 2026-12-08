@@ -266,11 +266,13 @@ class HAXCMSSiteDashboard extends I18NMixin(SimpleColors) {
     requestAnimationFrame(() => {
       const fields = this.shadowRoot.querySelector("#siteform").fields;
       // loop through and set itemsList dynamically
+      // the region pickers are retired (haxtheweb/issues#3408); a backend
+      // from before that still sends them
       fields
         .find((item) => item.property === "manifest")
-        .properties.find((item2) => item2.property === "theme")
-        .properties.find((item3) => item3.property === "regions")
-        .properties.map((item4) => {
+        ?.properties.find((item2) => item2.property === "theme")
+        ?.properties.find((item3) => item3.property === "regions")
+        ?.properties.map((item4) => {
           // shouldn't be possible otherwise but verify this is an array
           if (item4.inputMethod === "array") {
             item4.properties[0].itemsList = items;

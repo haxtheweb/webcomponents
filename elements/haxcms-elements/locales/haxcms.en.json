@@ -57,6 +57,8 @@
   "content": "Content",
   "files": "Files",
   "views": "Views",
+  "regionsSection": "Regions",
+  "regionsMerlinDescription": "Headers, footers and sidebars: content that shows on more than one page. See what each region holds, search it and jump to it.",
   "stats": "Stats",
   "pageToProvideReportsAbout": "Page to provide reports about",
   "noLinksInSelectedPages": "No links in selected pages",

@@ -61,10 +61,6 @@
       "description": "Block catalog, usage analytics, and block descriptor endpoints."
     },
     {
-      "name": "regions",
-      "description": "Region listing and region member endpoints."
-    },
-    {
       "name": "themes",
       "description": "Theme listing and active theme endpoints."
     },
@@ -310,9 +306,6 @@
             "$ref": "#/components/parameters/FilterPageType"
           },
           {
-            "$ref": "#/components/parameters/FilterRegion"
-          },
-          {
             "$ref": "#/components/parameters/PageLimit"
           },
           {
@@ -530,9 +523,6 @@
           },
           {
             "$ref": "#/components/parameters/FilterPageType"
-          },
-          {
-            "$ref": "#/components/parameters/FilterRegion"
           },
           {
             "$ref": "#/components/parameters/PageLimit"
@@ -796,9 +786,6 @@
             "$ref": "#/components/parameters/FilterPageType"
           },
           {
-            "$ref": "#/components/parameters/FilterRegion"
-          },
-          {
             "$ref": "#/components/parameters/PageLimit"
           },
           {
@@ -903,51 +890,6 @@
           }
         ],
         "tags": ["blocks"]
-      }
-    },
-    "/x/api/v1/regions": {
-      "get": {
-        "operationId": "listRegions",
-        "summary": "List regions and item counts",
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/PageLimit"
-          },
-          {
-            "$ref": "#/components/parameters/PageOffset"
-          },
-          {
-            "$ref": "#/components/parameters/Sort"
-          },
-          {
-            "$ref": "#/components/parameters/Fields"
-          }
-        ],
-        "tags": ["regions"]
-      }
-    },
-    "/x/api/v1/regions/{regionName}": {
-      "get": {
-        "operationId": "getRegionByName",
-        "summary": "Get one region and member item records",
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/RegionName"
-          },
-          {
-            "$ref": "#/components/parameters/PageLimit"
-          },
-          {
-            "$ref": "#/components/parameters/PageOffset"
-          },
-          {
-            "$ref": "#/components/parameters/Sort"
-          },
-          {
-            "$ref": "#/components/parameters/Fields"
-          }
-        ],
-        "tags": ["regions"]
       }
     },
     "/x/api/v1/themes": {
@@ -1120,9 +1062,6 @@
             "$ref": "#/components/parameters/FilterPageType"
           },
           {
-            "$ref": "#/components/parameters/FilterRegion"
-          },
-          {
             "$ref": "#/components/parameters/PageLimit"
           },
           {
@@ -1192,9 +1131,6 @@
             "$ref": "#/components/parameters/FilterPageType"
           },
           {
-            "$ref": "#/components/parameters/FilterRegion"
-          },
-          {
             "$ref": "#/components/parameters/PageLimit"
           },
           {
@@ -1238,9 +1174,6 @@
           },
           {
             "$ref": "#/components/parameters/FilterPageType"
-          },
-          {
-            "$ref": "#/components/parameters/FilterRegion"
           },
           {
             "$ref": "#/components/parameters/PageLimit"
@@ -1308,14 +1241,6 @@
       },
       "WebcomponentName": {
         "name": "webcomponentName",
-        "in": "path",
-        "required": true,
-        "schema": {
-          "type": "string"
-        }
-      },
-      "RegionName": {
-        "name": "regionName",
         "in": "path",
         "required": true,
         "schema": {
@@ -1407,14 +1332,6 @@
       },
       "FilterPageType": {
         "name": "filter.pageType",
-        "in": "query",
-        "required": false,
-        "schema": {
-          "type": "string"
-        }
-      },
-      "FilterRegion": {
-        "name": "filter.region",
         "in": "query",
         "required": false,
         "schema": {

@@ -51,6 +51,20 @@
             },
             {
               "kind": "method",
+              "name": "_stampCodeTemplate",
+              "parameters": [
+                {
+                  "name": "code",
+                  "description": "the code as written in the editor",
+                  "type": {
+                    "text": "String"
+                  }
+                }
+              ],
+              "description": "Store edited code as this element's light DOM: one inert\n<template preserve-content>, which is what the element reads back"
+            },
+            {
+              "kind": "method",
               "name": "haxeditModeChanged",
               "parameters": [
                 {
@@ -111,7 +125,7 @@
             {
               "kind": "method",
               "name": "_syncScrollFocus",
-              "description": "The code area is in the tab order exactly while it scrolls sideways."
+              "description": "The code area is in the tab order exactly while it scrolls sideways,\nand is a named region only then; a page of short samples would\notherwise list many regions with the same name."
             },
             {
               "kind": "method",

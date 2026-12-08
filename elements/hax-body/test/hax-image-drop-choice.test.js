@@ -70,6 +70,40 @@ describe("hax-image-drop-choice", () => {
     chooser._choose("cancel");
   });
 
+  it("asks about media with a playlist choice and no image thumbs", async () => {
+    chooser.present(
+      target,
+      [{ source: "files/new.mp4", name: "new.mp4", type: "video/mp4" }],
+      { ...labels, makeGallery: "Make a playlist" },
+      "media",
+    );
+    await chooser.updateComplete;
+    const root = chooser.shadowRoot;
+    expect(chooser.kind).to.equal("media");
+    expect(root.querySelector(".thumbs img")).to.equal(null);
+    expect(
+      root.querySelector(".thumbs simple-icon-lite").getAttribute("icon"),
+    ).to.equal("av:movie");
+    const playlist = root.querySelector('[data-choice="gallery"]');
+    expect(playlist.querySelector(".choice-label").textContent).to.equal(
+      "Make a playlist",
+    );
+    expect(
+      playlist.querySelector("simple-icon-lite").getAttribute("icon"),
+    ).to.equal("av:playlist-play");
+    chooser._choose("cancel");
+    // an image question afterwards is an image question again
+    chooser.present(
+      target,
+      [{ source: "files/new.webp", name: "new.webp" }],
+      labels,
+    );
+    await chooser.updateComplete;
+    expect(chooser.kind).to.equal("image");
+    expect(root.querySelector(".thumbs img")).to.not.equal(null);
+    chooser._choose("cancel");
+  });
+
   it("picks by number key and cancels with Escape", async () => {
     let answer = chooser.present(
       target,

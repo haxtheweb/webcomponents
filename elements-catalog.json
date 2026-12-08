@@ -1530,7 +1530,7 @@
     {
       "tag": "ecosystem-theme",
       "title": "",
-      "description": "The hax.cloud theme: the HAX ecosystem as a website. Every page is a web, a tile or a tour from PRAW's ecosystem webs (its metadata.ecosystem says which), and every page has two views: - **Network view** (view=\"web\"): the interactive <ecosystem-web> routed to that page, and the page's own content...",
+      "description": "The hax.cloud theme: the HAX ecosystem as a website. Every page is a web, a tile or a tour from PRAW's ecosystem webs (its metadata.ecosystem says which), and every page shows the interactive <ecosystem-web> routed to it. Selecting a tile, opening a sub-web or picking a tour moves the site to tha...",
       "package": "@haxtheweb/ecosystem-theme",
       "import": "@haxtheweb/ecosystem-theme/ecosystem-theme.js",
       "type": "element",
@@ -2270,7 +2270,7 @@
     {
       "tag": "hax-feature-row",
       "title": "Feature row",
-      "description": "A screen of the real product beside what it means for you",
+      "description": "A screen of the real product beside what it means for you With no image, whatever is in the media slot (an interactive block such as hax-future-goggles) takes the screen's place, without the browser frame.",
       "package": "@haxtheweb/hax-marketing-theme",
       "import": "@haxtheweb/hax-marketing-theme/lib/hax-marketing-blocks.js",
       "type": "element",
@@ -2283,6 +2283,16 @@
       "description": "A file-action bar that consolidates all operations (transform, compress, scale, rotate, duplicate, rename, insert into page, delete) into one hierarchical <select> (group headers are non-selectable, leaves are the actual actions), so the control takes minimal horizontal space and can be reused wh...",
       "package": "@haxtheweb/hax-body",
       "import": "@haxtheweb/hax-body/lib/hax-file-actions.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
+      "tag": "hax-file-drop-choice",
+      "title": "",
+      "description": "",
+      "package": "@haxtheweb/hax-body",
+      "import": "@haxtheweb/hax-body/lib/hax-file-drop-choice.js",
       "type": "element",
       "haxCapable": false,
       "tags": []
@@ -2330,7 +2340,7 @@
     {
       "tag": "hax-image-drop-choice",
       "title": "",
-      "description": "Asks what to do with image files dropped onto an existing image, right next to that image: replace it, add the new image(s) below it, or make a gallery of it and the new image(s). hax-store opens it through present(target, files, labels), which resolves with \"replace\", \"below\", \"gallery\" or \"canc...",
+      "description": "",
       "package": "@haxtheweb/hax-body",
       "import": "@haxtheweb/hax-body/lib/hax-image-drop-choice.js",
       "type": "element",
@@ -2401,7 +2411,7 @@
     {
       "tag": "hax-picker",
       "title": "",
-      "description": "A picker for selecting an item from a list of apps / hax gizmos which require a decision to be made. This is used when multiple things match either on upload in the add operation of the app or in the gizmo selection to render through, such as having multiple ways of presenting an image.",
+      "description": "A picker for selecting an item from a list of apps / hax gizmos which require a decision to be made. This is used when multiple things match either on upload in the add operation of the app or in the gizmo selection to render through, such as having multiple ways of presenting an image. Options a...",
       "package": "@haxtheweb/hax-body",
       "import": "@haxtheweb/hax-body/lib/hax-picker.js",
       "type": "element",
@@ -2771,7 +2781,7 @@
     {
       "tag": "haxcms-appearance-admin-dialog",
       "title": "",
-      "description": "The Appearance admin section: theme, palette, branding and regions. Renders inside the one admin dialog (haxcms-site-admin) and implements its section contract: it stages edits against the values loaded from the manifest, reports them with haxcms-admin-section-state, and its save() fires the same...",
+      "description": "The Appearance admin section: theme, palette and branding. What the theme's regions show is Appearance › Regions (haxcms-regions-admin): region records, edited where they show (haxtheweb/issues#3408). Renders inside the one admin dialog (haxcms-site-admin) and implements its section contract: it...",
       "package": "@haxtheweb/haxcms-elements",
       "import": "@haxtheweb/haxcms-elements/lib/core/haxcms-appearance-admin-dialog.js",
       "type": "element",
@@ -3049,6 +3059,26 @@
       "tags": []
     },
     {
+      "tag": "haxcms-read-aloud-bar",
+      "title": "",
+      "description": "A slim player along the bottom of the window while the page is read aloud: what's being read, where it is (3 of 24), and back, play / pause, next and stop, so the reader never has to go back to the Aa panel. At a video or audio clip it offers Play it and Skip it; while the clip plays, Pause it an...",
+      "package": "@haxtheweb/haxcms-elements",
+      "import": "@haxtheweb/haxcms-elements/lib/core/ui/haxcms-read-aloud-bar.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
+      "tag": "haxcms-regions-admin",
+      "title": "",
+      "description": "Appearance › Regions (haxtheweb/issues#3408): every region record of the site, by region, with where it shows. Records are changed where they show: \"Edit on the page\" closes the dialog, goes to a page that shows the record and opens its region there (site-region takes the request through store.re...",
+      "package": "@haxtheweb/haxcms-elements",
+      "import": "@haxtheweb/haxcms-elements/lib/core/haxcms-regions-admin.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
       "tag": "haxcms-seo-admin-dialog",
       "title": "",
       "description": "The SEO admin section: how the site is described and found (SEO group) and who made it (Author group). The \"author\" admin route renders this same element with activeGroup set to \"author\", which opens that group. Renders inside the one admin dialog (haxcms-site-admin) and implements its section co...",
@@ -3224,6 +3254,16 @@
       "description": "",
       "package": "@haxtheweb/app-hax",
       "import": "@haxtheweb/app-hax/lib/v2/admin/haxcms-system-extend.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
+      "tag": "haxcms-system-plugin-page",
+      "title": "",
+      "description": "",
+      "package": "@haxtheweb/app-hax",
+      "import": "@haxtheweb/app-hax/lib/v2/admin/haxcms-system-plugin-page.js",
       "type": "element",
       "haxCapable": false,
       "tags": []
@@ -3811,6 +3851,16 @@
       "tags": []
     },
     {
+      "tag": "lesson-end-cap",
+      "title": "Lesson End Cap",
+      "description": "Closes a lesson (haxtheweb/issues#1135): what was covered (the lesson's pages, from the site outline), the author's key points, a check-in (what the author puts inside, usually a self-reflective-nudge), and where to go next: the next lesson from the outline, a link the author sets, or back to the...",
+      "package": "@haxtheweb/haxcms-elements",
+      "import": "@haxtheweb/haxcms-elements/lib/ui-components/lesson-overview/lesson-end-cap.js",
+      "type": "element",
+      "haxCapable": true,
+      "tags": ["Instructional", "lesson", "summary", "reflection", "wrap-up"]
+    },
+    {
       "tag": "lesson-highlight",
       "title": "Lesson Highlight",
       "description": "Clean presentation of what to expect in an upcoming lesson of instruction",
@@ -3823,7 +3873,7 @@
     {
       "tag": "lesson-overview",
       "title": "Lesson Overview",
-      "description": "Clean presentation of what to expect in an upcoming lesson of instruction",
+      "description": "Opens a lesson (haxtheweb/issues#1135): how long it takes in plain words (\"About 7 minutes\"), what the reader will meet (pages, things to try, video, audio, playlists, images), optional objectives and things to have ready, and a way in from the lesson's own page. Everything is counted in the brow...",
       "package": "@haxtheweb/haxcms-elements",
       "import": "@haxtheweb/haxcms-elements/lib/ui-components/lesson-overview/lesson-overview.js",
       "type": "element",
@@ -3884,7 +3934,7 @@
     {
       "tag": "linkedin-embed",
       "title": "Linkedin Embed",
-      "description": "LinkedIn profile badge rendered without loading LinkedIn's profile.js file",
+      "description": "Link to a LinkedIn profile LinkedIn no longer serves profile badges for embedding, so this element renders a plain link to the profile and loads nothing from LinkedIn. It stays defined so content that already uses it keeps working, and it is hidden from the HAX tray so no new content picks it up.",
       "package": "@haxtheweb/linkedin-embed",
       "import": "@haxtheweb/linkedin-embed/lib/linkedin-embed.js",
       "type": "element",
@@ -4315,7 +4365,7 @@
     {
       "tag": "media-playlist",
       "title": "Media Playlist",
-      "description": "A playlist that accepts video-player and audio-player in light DOM and presents them in a player + sidebar layout.",
+      "description": "A playlist that accepts video-player and audio-player in light DOM and presents them in a player + sidebar layout. Optional title and end cards (haxtheweb/issues#1135): a title card shows in the player before the first item (image, heading, text, what's in the playlist and its length where known,...",
       "package": "@haxtheweb/media-playlist",
       "import": "@haxtheweb/media-playlist/media-playlist.js",
       "type": "grid",
@@ -6066,7 +6116,7 @@
     {
       "tag": "simple-fields-upload",
       "title": "",
-      "description": "takes in a JSON schema of type array and builds a form, exposing a value property that represents an array described by the schema.",
+      "description": "",
       "package": "@haxtheweb/simple-fields",
       "import": "@haxtheweb/simple-fields/lib/simple-fields-upload.js",
       "type": "element",
@@ -6810,9 +6860,19 @@
     {
       "tag": "site-region",
       "title": "",
-      "description": "",
+      "description": "A theme's place for region content (haxtheweb/issues#3408). It shows the site's region records for this region and the active page, each as a .site-region-wrapper in its light DOM, in order. A page drawn on the server (data-haxcms-ssr) already has them; they are kept when the same records resolve...",
       "package": "@haxtheweb/haxcms-elements",
       "import": "@haxtheweb/haxcms-elements/lib/ui-components/layout/site-region.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
+      "tag": "site-region-editor",
+      "title": "",
+      "description": "Edits one region where it sits (haxtheweb/issues#3408): its records for the page in view, each as a HAX body in the region's own place, with its name, where it shows and its order, plus adding and removing records. Save writes every change through the site API's entity record routes (@site/saveEn...",
+      "package": "@haxtheweb/haxcms-elements",
+      "import": "@haxtheweb/haxcms-elements/lib/core/micros/site-region-editor.js",
       "type": "element",
       "haxCapable": false,
       "tags": []
@@ -7561,7 +7621,7 @@
     {
       "tag": "web-baseline-status",
       "title": "Web Baseline Status",
-      "description": "Displays the Baseline status (limited / newly available / widely available) of a web platform feature, using the baseline-status widget from web-platform-dx. Feature data is fetched by the widget at runtime from https://api.webstatus.dev.",
+      "description": "Displays the Baseline status (limited / newly available / widely available) of a web platform feature, using the baseline-status widget from web-platform-dx. Feature data is fetched by the widget at runtime from https://api.webstatus.dev. Privacy: <baseline-status> is not drawn, so webstatus.dev...",
       "package": "@haxtheweb/web-baseline-status",
       "import": "@haxtheweb/web-baseline-status/web-baseline-status.js",
       "type": "element",

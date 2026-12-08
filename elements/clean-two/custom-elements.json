@@ -70,14 +70,6 @@
             },
             {
               "kind": "field",
-              "name": "siteMenuShowProgress",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false"
-            },
-            {
-              "kind": "field",
               "name": "t",
               "type": {
                 "text": "object"
@@ -99,6 +91,18 @@
                 "text": "boolean"
               },
               "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "dataPalette",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Site palette; Monotone (5) unless the site picks another. Any\npalette works: it accents the menu on hover, the breadcrumb and\nprevious / next, and the rail keeps its own colors.",
+              "default": "5",
+              "attribute": "data-palette",
+              "reflects": true
             },
             {
               "kind": "field",
@@ -143,6 +147,15 @@
             }
           ],
           "attributes": [
+            {
+              "name": "data-palette",
+              "type": {
+                "text": "number"
+              },
+              "description": "Site palette; Monotone (5) unless the site picks another. Any\npalette works: it accents the menu on hover, the breadcrumb and\nprevious / next, and the rail keeps its own colors.",
+              "default": "5",
+              "fieldName": "dataPalette"
+            },
             {
               "name": "searchTerm",
               "type": {
@@ -205,6 +218,10 @@
             {
               "name": "HAXCMSMobileMenuMixin",
               "package": "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSMobileMenu.js"
+            },
+            {
+              "name": "HAXCMSLearnerProgressMixin",
+              "package": "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSLearnerProgressMixin.js"
             },
             {
               "name": "DDDSuper",

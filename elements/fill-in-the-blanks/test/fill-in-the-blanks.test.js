@@ -400,8 +400,10 @@ describe("FillInTheBlanks test", () => {
     element.statement = "This has [unclosed bracket and closed] but wrong [.";
     await element.updateComplete;
 
-    expect(element.answers).to.have.length(1); // Only the properly closed one
-    expect(element.answers[0].answer).to.equal("closed");
+    // the bracket that closes is one blank, whatever its words; the
+    // trailing "[" never closes, so it stays text (haxtheweb/issues#3492)
+    expect(element.answers).to.have.length(1);
+    expect(element.answers[0].answer).to.equal("unclosed bracket and closed");
   });
 
   it("handles consecutive brackets", async () => {
@@ -652,5 +654,118 @@ describe("fill-in-the-blanks scoring (issues#3206)", () => {
     el.shadowRoot.querySelector('input[type="text"]').value = "big";
     expect(el.isCorrect()).to.be.true;
     expect(el.numberCorrect).to.equal(1);
+  });
+});
+
+describe("fill-in-the-blanks multi-word blanks (issues#3492)", () => {
+  it("keeps a multi-word answer in one blank", async () => {
+    const el = await fixture(
+      html`<fill-in-the-blanks
+        statement="The sky is [light blue] today."
+      ></fill-in-the-blanks>`,
+    );
+    await el.updateComplete;
+    expect(el.answers).to.have.length(1);
+    expect(el.answers[0].answer).to.equal("light blue");
+    const fields = el.shadowRoot.querySelectorAll("[data-answer-index]");
+    expect(fields.length).to.equal(1);
+    expect(el.shadowRoot.querySelector(".text").textContent).to.not.contain(
+      "blue]",
+    );
+    fields[0].value = "Light Blue ";
+    expect(el.isCorrect()).to.be.true;
+  });
+
+  it("accepts multi-word synonyms", async () => {
+    const el = await fixture(
+      html`<fill-in-the-blanks
+        statement="DNA is kept in [the nucleus ~ nucleus~cell nucleus]."
+      ></fill-in-the-blanks>`,
+    );
+    await el.updateComplete;
+    expect(el.answers).to.have.length(1);
+    expect(el.answers[0].answer).to.deep.equal([
+      "the nucleus",
+      "nucleus",
+      "cell nucleus",
+    ]);
+    const input = el.shadowRoot.querySelector('input[type="text"]');
+    input.value = "cell nucleus";
+    expect(el.isCorrect()).to.be.true;
+    input.value = "cell";
+    expect(el.isCorrect()).to.be.false;
+  });
+
+  it("offers multi-word drop-down options", async () => {
+    const el = await fixture(
+      html`<fill-in-the-blanks
+        statement="Pick the [right answer|wrong one|another wrong one], then [go]."
+      ></fill-in-the-blanks>`,
+    );
+    await el.updateComplete;
+    expect(el.answers).to.have.length(2);
+    expect(el.answers[0].answer).to.equal("right answer");
+    expect([...el.answers[0].possible].sort()).to.deep.equal([
+      "another wrong one",
+      "right answer",
+      "wrong one",
+    ]);
+    const select = el.shadowRoot.querySelector("select");
+    const values = [...select.options].map((o) => o.value).filter(Boolean);
+    expect(values.sort()).to.deep.equal([
+      "another wrong one",
+      "right answer",
+      "wrong one",
+    ]);
+    select.value = "right answer";
+    el.shadowRoot.querySelector('input[type="text"]').value = "go";
+    expect(el.isCorrect()).to.be.true;
+  });
+
+  it("treats non-breaking spaces inside a blank as spaces", async () => {
+    const el = await fixture(html`<fill-in-the-blanks></fill-in-the-blanks>`);
+    el.statement = "It is [light\u00a0blue].";
+    await el.updateComplete;
+    expect(el.answers).to.have.length(1);
+    expect(el.answers[0].answer).to.equal("light blue");
+  });
+
+  it("parses single-word blanks the same as before", async () => {
+    const el = await fixture(
+      html`<fill-in-the-blanks
+        statement="[hax] is really [good~great] at authoring [content|kittens|kites|moons] which is nice.."
+      ></fill-in-the-blanks>`,
+    );
+    await el.updateComplete;
+    expect(el.wordList.map((w) => w.text)).to.deep.equal([
+      "[hax]",
+      "is",
+      "really",
+      "[good~great]",
+      "at",
+      "authoring",
+      "[content|kittens|kites|moons]",
+      "which",
+      "is",
+      "nice..",
+    ]);
+    expect(el.answers.map((a) => a.answer)).to.deep.equal([
+      "hax",
+      ["good", "great"],
+      "content",
+    ]);
+  });
+
+  it("sends multi-word answers in the xAPI pattern", async () => {
+    const el = await fixture(
+      html`<fill-in-the-blanks
+        statement="It is [light blue~sky blue]."
+      ></fill-in-the-blanks>`,
+    );
+    await el.updateComplete;
+    expect(el.xapiDefinition().correctResponsesPattern).to.deep.equal([
+      "light blue",
+      "sky blue",
+    ]);
   });
 });

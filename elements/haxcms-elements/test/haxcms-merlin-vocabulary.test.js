@@ -25,6 +25,10 @@ const VOCABULARY = [
   ["workbench", "CMS/user/workbench"],
   ["download", "CMS/export/page"],
   ["shortcuts", "CMS/help/keyboard-shortcuts"],
+  // regions are easy to miss (haxtheweb/issues#3408)
+  ["regions", "CMS/admin/regions"],
+  ["footer", "CMS/admin/regions"],
+  ["sidebar", "CMS/admin/regions"],
 ];
 
 describe("Merlin vocabulary while viewing a page", function () {

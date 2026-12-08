@@ -472,14 +472,6 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
           "media-playlist",
         );
       }
-      if (!targetPlaylist && this.activeNode) {
-        const tagName = this.activeNode.tagName
-          ? this.activeNode.tagName.toLowerCase()
-          : "";
-        if (tagName === "video-player" || tagName === "audio-player") {
-          targetPlaylist = this.activeNode;
-        }
-      }
       if (targetPlaylist) {
         const isAudio = type === "audio";
         const media = globalThis.document.createElement(
@@ -487,12 +479,30 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
         );
         media.source = values.source;
         media.mediaTitle = values.title || values.source;
-        if (targetPlaylist.tagName === "MEDIA-PLAYLIST") {
-          this._addMediaToMediaPlaylist(targetPlaylist, media);
-        } else {
-          // targetPlaylist is a video/audio player, wrap it in a media-playlist
-          this._createMediaPlaylist(targetPlaylist, media);
-        }
+        this._addMediaToMediaPlaylist(targetPlaylist, media);
+        return true;
+      }
+      // audio/video landed on a player that is not in a playlist (a page
+      // drop on it, or an upload while it is the active block). Ask, the
+      // way an image dropped on an image asks: replace it, add below, or
+      // make a playlist of the two.
+      const dropTarget = this.__mediaDropTarget;
+      this.__mediaDropTarget = null;
+      const playerTarget = [dropTarget, this.activeNode].find(
+        (node) =>
+          node &&
+          node.isConnected &&
+          this._isLonePlayer(node) &&
+          node !== this.activePlaceHolder,
+      );
+      if (playerTarget) {
+        this._offerMediaDropChoice(playerTarget, [
+          {
+            source: values.source,
+            name: this._fileNameFrom(values),
+            type: type === "audio" ? "audio/" : "video/",
+          },
+        ]);
         return true;
       }
     }
@@ -1168,6 +1178,114 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
     return choice;
   }
   /**
+   * A video-player / audio-player that is not already inside a playlist
+   */
+  _isLonePlayer(node) {
+    if (!node || !node.tagName) return false;
+    const tag = node.tagName.toLowerCase();
+    if (tag !== "video-player" && tag !== "audio-player") return false;
+    return !this._nearestContainerTag(node.parentNode, "media-playlist");
+  }
+  /**
+   * Audio/video file(s) landed on a player that is not in a playlist. Ask,
+   * right beside it, whether to replace it, add the new media below it, or
+   * make a playlist of them. `files` is [{ source, name, type }]; replace
+   * is only offered for one file.
+   */
+  async _offerMediaDropChoice(playerTarget, files) {
+    const placeHolder = this.activePlaceHolder;
+    this.activePlaceHolder = null;
+    await import("./hax-image-drop-choice.js");
+    let chooser = globalThis.document.querySelector("hax-image-drop-choice");
+    if (!chooser) {
+      chooser = globalThis.document.createElement("hax-image-drop-choice");
+      globalThis.document.body.appendChild(chooser);
+    }
+    const choice = await chooser.present(
+      playerTarget,
+      files,
+      {
+        imagesDropped: this.t.mediaFilesDropped,
+        whatShouldHappen: this.t.whatShouldHappenWithMedia,
+        replaceImage: this.t.replaceMedia,
+        replaceImageDesc: this.t.replaceMediaDesc,
+        addBelow: this.t.addBelow,
+        addBelowDesc: this.t.addMediaBelowDesc,
+        addThemBelow: this.t.addThemBelow,
+        addThemBelowDesc: this.t.addMediaThemBelowDesc,
+        makeGallery: this.t.makePlaylist,
+        makeGalleryDesc: this.t.makePlaylistDesc,
+        makeGalleryManyDesc: this.t.makePlaylistManyDesc,
+        cancel: this.t.cancel,
+      },
+      "media",
+    );
+    this._applyMediaDropChoice(choice, playerTarget, files, placeHolder);
+    return choice;
+  }
+  /**
+   * A video-player or audio-player for an uploaded file ({ source, name, type })
+   */
+  _mediaPlayerFor(file) {
+    const isAudio =
+      (file.type && file.type.startsWith("audio/")) ||
+      /\.(mp3|ogg|oga|wav|m4a|flac|aac)$/i.test(file.name || file.source || "");
+    const media = globalThis.document.createElement(
+      isAudio ? "audio-player" : "video-player",
+    );
+    media.source = file.source;
+    media.mediaTitle = file.name || file.source;
+    return media;
+  }
+  /**
+   * Carry out what was picked in the media drop chooser.
+   */
+  _applyMediaDropChoice(choice, playerTarget, files, placeHolder) {
+    const list = (files || []).filter((f) => f && f.source);
+    this.activePlaceHolder = placeHolder || null;
+    if (!playerTarget || !playerTarget.isConnected || !list.length) {
+      choice = "cancel";
+    }
+    if (choice === "replace" && list.length === 1) {
+      const media = this._mediaPlayerFor(list[0]);
+      if (playerTarget.getAttribute("slot")) {
+        media.setAttribute("slot", playerTarget.getAttribute("slot"));
+      }
+      if (this.activeHaxBody) {
+        this.activeHaxBody.haxReplaceNode(playerTarget, media);
+      } else {
+        playerTarget.replaceWith(media);
+      }
+      this._removeDropPlaceHolder();
+      this.activeNode = media;
+      this.toast(this.t.mediaReplaced, 4000);
+    } else if (choice === "below") {
+      let after = playerTarget;
+      list.forEach((file) => {
+        const media = this._mediaPlayerFor(file);
+        if (playerTarget.getAttribute("slot")) {
+          media.setAttribute("slot", playerTarget.getAttribute("slot"));
+        }
+        after.parentNode.insertBefore(media, after.nextSibling);
+        after = media;
+      });
+      this._removeDropPlaceHolder();
+      this.activeNode = after;
+      this.toast(
+        list.length > 1 ? this.t.mediaAddedBelowMany : this.t.mediaAddedBelow,
+        4000,
+      );
+    } else if (choice === "gallery") {
+      this._createMediaPlaylist(
+        playerTarget,
+        list.map((file) => this._mediaPlayerFor(file)),
+      );
+    } else {
+      this._removeDropPlaceHolder();
+      this.toast(this.t.mediaDropCancelled, 4000);
+    }
+  }
+  /**
    * Carry out what was picked in the image drop chooser.
    */
   _applyImageDropChoice(choice, imageTarget, files, placeHolder) {
@@ -1443,6 +1561,10 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
    * Create a media-playlist by wrapping the original media element and adding the new media element
    */
   _createMediaPlaylist(originalMediaElement, newMediaElement) {
+    // one new player or a list of them (several files dropped at once)
+    const newMedia = (
+      Array.isArray(newMediaElement) ? newMediaElement : [newMediaElement]
+    ).filter((el) => el && el.tagName);
     // Create the media-playlist element
     const playlist = globalThis.document.createElement("media-playlist");
 
@@ -1451,12 +1573,17 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
       playlist.setAttribute("slot", originalMediaElement.getAttribute("slot"));
     }
 
-    // Clone the original media element
+    // Clone the original media element. The playlist carries any slot now,
+    // so the clone must not, or it would not render inside the playlist.
     const originalMediaClone = originalMediaElement.cloneNode(true);
+    originalMediaClone.removeAttribute("slot");
 
-    // Add both media elements to the playlist
+    // Add the original and the new media to the playlist
     playlist.appendChild(originalMediaClone);
-    playlist.appendChild(newMediaElement);
+    newMedia.forEach((el) => {
+      el.removeAttribute("slot");
+      playlist.appendChild(el);
+    });
 
     // Replace the original media element with the playlist
     if (this.activeHaxBody && originalMediaElement.parentNode) {
@@ -3873,6 +4000,9 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
     this.fileImporters = [];
     // the media player a dropped WebVTT file attaches to once uploaded
     this.__mediaCaptionTarget = null;
+    // a lone video/audio player that audio/video files were dropped on;
+    // once uploaded they ask what to do with it (hax-image-drop-choice)
+    this.__mediaDropTarget = null;
     this.toastShowEventName = globalThis.HAXCMS
       ? "haxcms-toast-show"
       : "simple-toast-show";
@@ -3919,6 +4049,22 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
       captionsAlreadyOnPlayer: "These captions are already on this player.",
       imageGalleryCreated: "Image gallery created successfully!",
       imageAddedToGallery: "Image added to gallery successfully!",
+      mediaFilesDropped: "{count} media files dropped",
+      whatShouldHappenWithMedia: "What should happen with this media?",
+      replaceMedia: "Replace it",
+      replaceMediaDesc: "The new file plays here instead",
+      addMediaBelowDesc: "A new player right after this one",
+      addMediaThemBelowDesc: "Each as its own player after this one",
+      makePlaylist: "Make a playlist",
+      makePlaylistDesc: "This one plus the new one",
+      makePlaylistManyDesc: "This one plus the {count} new ones",
+      mediaReplaced: "Media replaced. Check its title and captions.",
+      mediaAddedBelow: "Media added below.",
+      mediaAddedBelowMany: "Media added below, each as its own player.",
+      mediaDropCancelled:
+        "The media was uploaded to your site files but not placed on the page.",
+      imagesAddedToGallery: "{count} images added to the gallery",
+      mediaAddedToPlaylistMany: "{count} files added to the playlist",
       mediaPlaylistCreated: "Media playlist created successfully!",
       mediaAddedToPlaylist: "Media added to playlist successfully!",
       imageGalleryCreatedAddMore:

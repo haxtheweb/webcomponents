@@ -38,6 +38,18 @@
             },
             {
               "kind": "method",
+              "name": "_tagText",
+              "parameters": [
+                {
+                  "name": "str"
+                },
+                {
+                  "name": "tag"
+                }
+              ]
+            },
+            {
+              "kind": "method",
               "name": "isCorrect"
             },
             {
@@ -154,7 +166,7 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ ...this.t, questionType: \"Tagging\", selectAllDirections: \"Select all that apply. When you are done, press {checkAnswer}. You will get feedback indicating correctness of your answer and how to proceed.\", numCorrectOutOfTotal: \"{correct} out of {total} correct.\", numCorrectOutOfTotalTooMany: \"{correct} out of {total} correct, {warning}\", tooManyOptionsPresent: \"but too many options present!\", answersSelected: \"Answers selected\", answersNotSelected: \"Answers not selected\", answersNotSelectedDescription: \"Incorrectness implies it should have been selected. Correctness implies it was correctly {not} selected\", not: \"not\", yourTags: \"Your answer\", availableTags: \"Tags to choose from\", dropTagsHere: \"Choose tags below or drag them here\", }"
+              "default": "{ ...this.t, questionType: \"Tagging\", selectAllDirections: \"Select all that apply. When you are done, press {checkAnswer}. You will get feedback indicating correctness of your answer and how to proceed.\", numCorrectOutOfTotal: \"{correct} out of {total} correct.\", numCorrectOutOfTotalTooMany: \"{correct} out of {total} correct, {warning}\", tooManyOptionsPresent: \"but too many options present!\", answersSelected: \"Answers selected\", answersNotSelected: \"Answers not selected\", answersNotSelectedDescription: \"Incorrectness implies it should have been selected. Correctness implies it was correctly {not} selected\", not: \"not\", yourTags: \"Your answer\", availableTags: \"Tags to choose from\", dropTagsHere: \"Choose tags below or drag them here\", addTag: \"Add {tag}\", removeTag: \"Remove {tag}\", tagAdded: \"{tag} added to your answer\", tagRemoved: \"{tag} removed from your answer\", }"
             },
             {
               "kind": "field",
@@ -206,6 +218,14 @@
               },
               "default": "[]",
               "attribute": "selectedAnswers"
+            },
+            {
+              "kind": "field",
+              "name": "_moveMessage",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
             }
           ],
           "attributes": [

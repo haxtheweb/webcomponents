@@ -67,6 +67,138 @@
         "input": "textfield",
         "options": null
       }
+    },
+    {
+      "name": "title-card-heading",
+      "property": "titleCardHeading",
+      "type": "string",
+      "default": "\"\"",
+      "description": "the title card's heading, before the first item",
+      "hax": {
+        "title": "Title card heading",
+        "input": "textfield",
+        "options": null
+      }
+    },
+    {
+      "name": "title-card-text",
+      "property": "titleCardText",
+      "type": "string",
+      "default": "\"\"",
+      "description": "the title card's text",
+      "hax": {
+        "title": "Title card text",
+        "input": "textarea",
+        "options": null
+      }
+    },
+    {
+      "name": "title-card-image",
+      "property": "titleCardImage",
+      "type": "string",
+      "default": "\"\"",
+      "description": "the title card's image",
+      "hax": {
+        "title": "Title card image",
+        "input": "haxupload",
+        "options": null
+      }
+    },
+    {
+      "name": "title-card-image-alt",
+      "property": "titleCardImageAlt",
+      "type": "string",
+      "default": "\"\"",
+      "description": "what the title card's image shows; empty when it is decoration",
+      "hax": {
+        "title": "Title card image description",
+        "input": "alt",
+        "options": null
+      }
+    },
+    {
+      "name": "title-card-action",
+      "property": "titleCardAction",
+      "type": "string",
+      "default": "\"\"",
+      "description": "the title card's button; empty is \"Let's start\"",
+      "hax": {
+        "title": "Title card button",
+        "input": "textfield",
+        "options": null
+      }
+    },
+    {
+      "name": "end-card-heading",
+      "property": "endCardHeading",
+      "type": "string",
+      "default": "\"\"",
+      "description": "the end card's heading, after the last item ends",
+      "hax": {
+        "title": "End card heading",
+        "input": "textfield",
+        "options": null
+      }
+    },
+    {
+      "name": "end-card-text",
+      "property": "endCardText",
+      "type": "string",
+      "default": "\"\"",
+      "description": "the end card's text",
+      "hax": {
+        "title": "End card text",
+        "input": "textarea",
+        "options": null
+      }
+    },
+    {
+      "name": "end-card-image",
+      "property": "endCardImage",
+      "type": "string",
+      "default": "\"\"",
+      "description": "the end card's image",
+      "hax": {
+        "title": "End card image",
+        "input": "haxupload",
+        "options": null
+      }
+    },
+    {
+      "name": "end-card-image-alt",
+      "property": "endCardImageAlt",
+      "type": "string",
+      "default": "\"\"",
+      "description": "what the end card's image shows; empty when it is decoration",
+      "hax": {
+        "title": "End card image description",
+        "input": "alt",
+        "options": null
+      }
+    },
+    {
+      "name": "end-card-action",
+      "property": "endCardAction",
+      "type": "string",
+      "default": "\"\"",
+      "description": "the end card's button; empty is \"Continue\" with a link, else \"Start over\"",
+      "hax": {
+        "title": "End card button",
+        "input": "textfield",
+        "options": null
+      }
+    },
+    {
+      "name": "end-card-link",
+      "property": "endCardLink",
+      "type": "string",
+      "default": "\"\"",
+      "description": "where the end card goes on to; empty starts the playlist over",
+      "hax": {
+        "title": "End card link",
+        "input": "haxupload",
+        "options": null
+      }
     }
   ],
   "slots": [
@@ -104,7 +236,70 @@
       }
     },
     "settings": {
-      "configure": [],
+      "configure": [
+        {
+          "property": "titleCardHeading",
+          "title": "Title card heading",
+          "description": "Shows the title card; leave the heading, text and image empty for none.",
+          "inputMethod": "textfield"
+        },
+        {
+          "property": "titleCardText",
+          "title": "Title card text",
+          "inputMethod": "textarea"
+        },
+        {
+          "property": "titleCardImage",
+          "title": "Title card image",
+          "inputMethod": "haxupload"
+        },
+        {
+          "property": "titleCardImageAlt",
+          "title": "Title card image description",
+          "description": "What the image shows; empty when it is decoration.",
+          "inputMethod": "alt"
+        },
+        {
+          "property": "titleCardAction",
+          "title": "Title card button",
+          "description": "Empty is \"Let's start\".",
+          "inputMethod": "textfield"
+        },
+        {
+          "property": "endCardHeading",
+          "title": "End card heading",
+          "description": "Shows the end card; leave the heading, text and image empty for none.",
+          "inputMethod": "textfield"
+        },
+        {
+          "property": "endCardText",
+          "title": "End card text",
+          "inputMethod": "textarea"
+        },
+        {
+          "property": "endCardImage",
+          "title": "End card image",
+          "inputMethod": "haxupload"
+        },
+        {
+          "property": "endCardImageAlt",
+          "title": "End card image description",
+          "description": "What the image shows; empty when it is decoration.",
+          "inputMethod": "alt"
+        },
+        {
+          "property": "endCardLink",
+          "title": "End card link",
+          "description": "Where to go next. Empty: the button starts the playlist over.",
+          "inputMethod": "haxupload"
+        },
+        {
+          "property": "endCardAction",
+          "title": "End card button",
+          "description": "Empty is \"Continue\" with a link, else \"Start over\".",
+          "inputMethod": "textfield"
+        }
+      ],
       "advanced": [
         {
           "property": "activeIndex",
@@ -154,7 +349,7 @@
       }
     ]
   },
-  "surfaceHash": "7d2650c1248f",
+  "surfaceHash": "41be5a19cddc",
   "walkthroughs": [
     {
       "id": "",
@@ -162,13 +357,13 @@
       "order": 0,
       "src": "media-playlist.motion.json",
       "file": "lib/media-playlist.motion.json",
-      "status": "awaiting"
+      "status": "stale"
     }
   ],
   "videos": [],
   "motion": {
     "file": "lib/media-playlist.motion.json",
-    "status": "awaiting"
+    "status": "stale"
   },
   "video": null,
   "source": {

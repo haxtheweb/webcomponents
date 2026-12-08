@@ -13,6 +13,13 @@
           "members": [
             {
               "kind": "field",
+              "name": "ssrStyles",
+              "static": true,
+              "description": "First paint of a server render (haxtheweb/issues#3431): a tooltip stays\nhidden until it hydrates and is asked to show; without this, its text\nwould sit inline in the page until then.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
               "name": "tag",
               "static": true,
               "description": "Convention we use",
@@ -87,6 +94,20 @@
                   "text": "void"
                 }
               }
+            },
+            {
+              "kind": "method",
+              "name": "_visibleClipBox",
+              "description": "the visible box the tooltip can draw in: the window, narrowed by every\nancestor (across shadow roots) that clips what overflows it",
+              "return": {
+                "type": {
+                  "text": "{left: number, right: number}"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "_fitInsideClip"
             },
             {
               "kind": "method",

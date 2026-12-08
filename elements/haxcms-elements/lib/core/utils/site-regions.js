@@ -113,29 +113,94 @@ export function regionsForPage(records, items, pageId) {
   return out;
 }
 
+// a record's HTML file, relative to the site's _config folder: storage sets
+// it from the id (regions/<id>.html), so anything else is not read
+export const RECORD_LOCATION =
+  /^[A-Za-z0-9][A-Za-z0-9_-]*(?:\/[A-Za-z0-9][A-Za-z0-9_-]*)*\.html$/;
+
+// the site API route for region records, relative to the site's base
+const REGION_ROUTE = "x/api/v1/entities/region";
+
 /**
- * The site's region records from its public index, or [] when it has none
- * (a missing or unreadable index is a site without region records).
+ * Whether the page is served by a live HAXcms server. A live server never
+ * serves a site's _config as files, so region records come from the site
+ * API there (anyone may read site-scope records); a static host serves the
+ * files (haxtheweb/issues#3408).
+ */
+export function regionsFromSiteApi() {
+  return (
+    globalThis.HAXCMSContext === "php" || globalThis.HAXCMSContext === "nodejs"
+  );
+}
+
+function validRecords(items) {
+  return Array.isArray(items)
+    ? items.filter(
+        (item) =>
+          item && typeof item.id === "string" && RECORD_ID.test(item.id),
+      )
+    : [];
+}
+
+async function getJson(url) {
+  const response = await fetch(url, { method: "GET", priority: "low" });
+  return response.ok ? await response.json() : null;
+}
+
+/**
+ * The site's region records, or [] when it has none (a missing or
+ * unreadable index is a site without region records). From the site API on
+ * a live server, from the public index file on a static host.
  * @param {string} base address of the site's folder ("" for relative)
  */
 export async function fetchRegionRecords(base = "") {
   try {
-    const response = await fetch(`${base}${REGION_INDEX}`, {
+    if (regionsFromSiteApi()) {
+      const data = await getJson(`${base}${REGION_ROUTE}?limit=500`);
+      return validRecords(data && data.data ? data.data.items : null);
+    }
+    const data = await getJson(`${base}${REGION_INDEX}`);
+    return validRecords(data ? data.items : null);
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * The HTML of one region record, or null. A record kept in this browser's
+ * copy (the demo) carries its content.
+ * @param {Object} record a region record from fetchRegionRecords
+ * @param {string} base address of the site's folder ("" for relative)
+ */
+export async function fetchRegionContent(record, base = "") {
+  if (record && typeof record.content === "string") {
+    return record.content;
+  }
+  if (!record || typeof record.id !== "string" || !RECORD_ID.test(record.id)) {
+    return null;
+  }
+  try {
+    if (regionsFromSiteApi()) {
+      const data = await getJson(
+        `${base}${REGION_ROUTE}/${encodeURIComponent(record.id)}`,
+      );
+      return data && data.data && typeof data.data.content === "string"
+        ? data.data.content
+        : null;
+    }
+    if (
+      typeof record.location !== "string" ||
+      !RECORD_LOCATION.test(record.location)
+    ) {
+      return null;
+    }
+    const response = await fetch(`${base}_config/${record.location}`, {
       method: "GET",
       priority: "low",
     });
-    if (!response.ok) {
-      return [];
-    }
-    const data = await response.json();
-    return data && Array.isArray(data.items)
-      ? data.items.filter(
-          (item) =>
-            item && typeof item.id === "string" && RECORD_ID.test(item.id),
-        )
-      : [];
+    return response.ok ? await response.text() : null;
   } catch {
-    return [];
+    return null;
   }
 }
 

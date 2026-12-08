@@ -41,6 +41,11 @@
             },
             {
               "kind": "method",
+              "name": "_showLoadError",
+              "description": "Say so when the article cannot be fetched (offline, blocked, a bad\nsearch), instead of leaving an empty block"
+            },
+            {
+              "kind": "method",
               "name": "handleResponse",
               "parameters": [
                 {
@@ -91,7 +96,7 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ ...this.t, fromWikipedia: \"From Wikipedia\", reading: \"Reading\", readFullArticle: \"Read the full article on Wikipedia\", }"
+              "default": "{ ...this.t, fromWikipedia: \"From Wikipedia\", reading: \"Reading\", readFullArticle: \"Read the full article on Wikipedia\", couldNotLoad: \"The article could not be loaded. Use the link above to read it on Wikipedia.\", }"
             },
             {
               "kind": "field",

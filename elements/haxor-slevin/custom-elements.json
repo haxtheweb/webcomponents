@@ -16,10 +16,32 @@
               "name": "HAXCMSGlobalStyleSheetContent"
             },
             {
+              "kind": "method",
+              "name": "_postImage",
+              "parameters": [
+                {
+                  "name": "post"
+                }
+              ],
+              "description": "A post's card image: its own, else the site's"
+            },
+            {
+              "kind": "method",
+              "name": "_inPlaceCard",
+              "parameters": [
+                {
+                  "name": "post"
+                },
+                {
+                  "name": "linkClass"
+                }
+              ],
+              "description": "A post card for a logged-in person outside edit mode: the card is not\none link, so the post's title, description and image each change in\nplace. The title is the post's link, and a cover link under the values\nmakes the rest of the card open the post. The image is addressed to\nwhat is drawn: the post's own, else the site's."
+            },
+            {
               "kind": "field",
               "name": "tag",
               "static": true,
-              "description": "Store the tag name to make it easier to obtain directly.",
               "readonly": true
             },
             {

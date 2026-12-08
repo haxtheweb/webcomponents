@@ -15,6 +15,14 @@
   "demoHtml": "",
   "attributes": [
     {
+      "name": "data-palette",
+      "property": "dataPalette",
+      "type": "number",
+      "default": "5",
+      "description": "Site palette; Monotone (5) unless the site picks another. Any palette works: it accents the menu on hover, the breadcrumb and previous / next, and the rail keeps its own colors.",
+      "hax": null
+    },
+    {
       "name": "searchTerm",
       "property": "searchTerm",
       "type": "string",
@@ -52,7 +60,7 @@
   ],
   "events": [],
   "hax": {},
-  "surfaceHash": "4bf13ead61f2",
+  "surfaceHash": "5ae0caaf5878",
   "walkthroughs": [],
   "videos": [],
   "motion": {

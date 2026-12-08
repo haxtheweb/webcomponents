@@ -43,6 +43,32 @@
             },
             {
               "kind": "method",
+              "name": "observeRoot",
+              "parameters": [
+                {
+                  "name": "root",
+                  "type": {
+                    "text": "ShadowRoot|Element"
+                  }
+                }
+              ],
+              "description": "Also load definitions for tags added inside a shadow root, which the\ndocument level observer can't see into. An editor that keeps its content\nin a shadow root (h-a-x) registers it here, so a block placed or imported\nthere loads like it would on the page. Safe to call again for a root."
+            },
+            {
+              "kind": "method",
+              "name": "processNewTree",
+              "parameters": [
+                {
+                  "name": "node",
+                  "type": {
+                    "text": "Node"
+                  }
+                }
+              ],
+              "description": "Process a node and the not yet defined elements inside it; content set\nin one go (innerHTML) reports only its top level nodes as added."
+            },
+            {
+              "kind": "method",
               "name": "processNewElement",
               "parameters": [
                 {

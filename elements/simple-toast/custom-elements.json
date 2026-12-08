@@ -288,6 +288,26 @@
             },
             {
               "kind": "method",
+              "name": "_swipeCanDismiss",
+              "description": "an always visible toast springs back instead of going away"
+            },
+            {
+              "kind": "method",
+              "name": "_swipeStart",
+              "description": "hold the fade out and the backup timer while a finger holds it"
+            },
+            {
+              "kind": "method",
+              "name": "_swipeCancel",
+              "description": "let go without dismissing: the time left runs on"
+            },
+            {
+              "kind": "method",
+              "name": "_swipeDismiss",
+              "description": "swiped away: the same close as when its time runs out"
+            },
+            {
+              "kind": "method",
               "name": "hide"
             },
             {
@@ -356,6 +376,11 @@
                 "text": "null"
               },
               "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "_swipe",
+              "default": "new SimpleToastSwipe(this, { canDismiss: () => this._swipeCanDismiss(), onStart: () => this._swipeStart(), onCancel: () => this._swipeCancel(), onDismiss: () => this._swipeDismiss(), })"
             }
           ],
           "events": [
@@ -420,6 +445,229 @@
           "declaration": {
             "name": "SimpleToastEl",
             "module": "lib/simple-toast-el.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "lib/simple-toast-swipe.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Swipe to dismiss for toasts, the way a phone's notifications work: drag\na toast sideways, or toward the edge of the screen it came from, and let\ngo to put it away. A short drag springs back.\n\nTouch and pen only. A mouse keeps what it had (hover pauses the timer,\nthe close button closes it), and the timer, the close button and Esc\nkeep working on every device, touch included.\n\nThe host (a toast element) gives it four hooks:\n- canDismiss(): false while the toast may not be put away (always\n  visible); the drag then springs back like a short one\n- onStart(): a drag began; stop the clock so it does not run out mid drag\n- onCancel(): the drag sprang back; start the clock again\n- onDismiss(): the toast was swiped away; close it the way its close\n  button does\n\nMovement uses the translate property, not transform, so it never fights\nthe keyframes toasts fade with (those animate transform).",
+          "name": "SimpleToastSwipe",
+          "members": [
+            {
+              "kind": "method",
+              "name": "hostUpdated"
+            },
+            {
+              "kind": "method",
+              "name": "hostDisconnected"
+            },
+            {
+              "kind": "method",
+              "name": "reset",
+              "description": "back to rest at once: no drag, no offset, no fade"
+            },
+            {
+              "kind": "field",
+              "name": "dragging",
+              "description": "true while a finger is dragging the toast",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "_reducedMotion"
+            },
+            {
+              "kind": "method",
+              "name": "_edge",
+              "description": "-1 when the toast sits in the top half (swipe up), 1 in the bottom"
+            },
+            {
+              "kind": "method",
+              "name": "_onDown",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_onMove",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_paint",
+              "parameters": [
+                {
+                  "name": "p"
+                }
+              ],
+              "description": "follow the finger; resist where letting go would not dismiss"
+            },
+            {
+              "kind": "method",
+              "name": "_shouldDismiss",
+              "parameters": [
+                {
+                  "name": "p"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_onUp",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_onCancelEvent",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_onClick",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_settle",
+              "parameters": [
+                {
+                  "name": "done"
+                },
+                {
+                  "name": "ms"
+                }
+              ],
+              "description": "wait for the move to finish, with a backstop if no event comes"
+            },
+            {
+              "kind": "method",
+              "name": "_springBack"
+            },
+            {
+              "kind": "method",
+              "name": "_flyOut",
+              "parameters": [
+                {
+                  "name": "p"
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "host",
+              "default": "host"
+            },
+            {
+              "kind": "field",
+              "name": "canDismiss"
+            },
+            {
+              "kind": "field",
+              "name": "onStart"
+            },
+            {
+              "kind": "field",
+              "name": "onCancel"
+            },
+            {
+              "kind": "field",
+              "name": "onDismiss"
+            },
+            {
+              "kind": "field",
+              "name": "distance",
+              "type": {
+                "text": "number"
+              },
+              "description": "share of the toast's width (or height) a drag has to cover",
+              "default": "0.35"
+            },
+            {
+              "kind": "field",
+              "name": "velocity",
+              "type": {
+                "text": "number"
+              },
+              "description": "px per ms; a quick flick dismisses from a shorter drag",
+              "default": "0.5"
+            },
+            {
+              "kind": "field",
+              "name": "_pointer",
+              "type": {
+                "text": "null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "_settleTimer",
+              "type": {
+                "text": "null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "_suppressClick",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "_lastOpened",
+              "default": "undefined"
+            }
+          ]
+        },
+        {
+          "kind": "variable",
+          "name": "SimpleToastSwipeStyles",
+          "default": "css` :host { touch-action: none; } :host([swiping]) { user-select: none; -webkit-user-select: none; } `",
+          "description": "Styles a swipeable toast needs: the page does not scroll or zoom under a\nfinger on the toast (so the drag is not taken away), and text is not\nselected while dragging."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "SimpleToastSwipe",
+          "declaration": {
+            "name": "SimpleToastSwipe",
+            "module": "lib/simple-toast-swipe.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "SimpleToastSwipeStyles",
+          "declaration": {
+            "name": "SimpleToastSwipeStyles",
+            "module": "lib/simple-toast-swipe.js"
           }
         }
       ]

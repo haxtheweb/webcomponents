@@ -46,6 +46,15 @@
             },
             {
               "kind": "method",
+              "name": "__syncPageClasses"
+            },
+            {
+              "kind": "method",
+              "name": "applyHAXStyles",
+              "description": "Adopt the document's .hax stylesheets (the design system and, in HAXcms,\nthe theme's edit mode content sheet) into this shadow root. Safe to call\nagain; sheets already adopted are kept once."
+            },
+            {
+              "kind": "method",
               "name": "cancelEvent",
               "parameters": [
                 {

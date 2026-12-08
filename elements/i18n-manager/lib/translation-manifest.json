@@ -2,7 +2,7 @@
   "_meta": {
     "elementsScanned": 270,
     "elementsWithTranslations": 190,
-    "translationFilesFound": 52846,
+    "translationFilesFound": 52849,
     "languagesSupported": [
       "af",
       "am",
@@ -565,6 +565,7 @@
     "haxcms-site-settings-dashboard": 1,
     "haxcms-slide-theme": 1,
     "haxcms-system-extend": 2,
+    "haxcms-system-plugin-page": 2,
     "haxcms-system-settings": 1,
     "haxcms-theme-picker": 1,
     "haxcms-theme-preview-panel": 1,
@@ -774,6 +775,8 @@
     "site-random-content": 1,
     "site-random-content.haxProperties": 0,
     "site-recent-content-block": 1,
+    "site-region": 2,
+    "site-region-editor": 2,
     "site-remote-content.haxProperties": 0,
     "site-share-widget": 1,
     "site-top-menu": 1,

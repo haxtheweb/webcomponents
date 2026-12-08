@@ -13,6 +13,10 @@
           "members": [
             {
               "kind": "method",
+              "name": "HAXCMSContentShadowStyles"
+            },
+            {
+              "kind": "method",
               "name": "HAXCMSGlobalStyleSheetContent"
             },
             {
@@ -336,6 +340,38 @@
               "readonly": true
             },
             {
+              "kind": "method",
+              "name": "_draft",
+              "parameters": [
+                {
+                  "name": "address"
+                },
+                {
+                  "name": "drawn"
+                }
+              ],
+              "description": "a picked image or icon is drawn before it is saved"
+            },
+            {
+              "kind": "method",
+              "name": "_onInPlaceDraft",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "_inPlaceDrafts",
+              "privacy": "public",
+              "type": {
+                "text": "object"
+              },
+              "default": "{}",
+              "attribute": "_inPlaceDrafts"
+            },
+            {
               "kind": "field",
               "name": "description",
               "privacy": "public",
@@ -361,6 +397,33 @@
                 "text": "string"
               },
               "attribute": "icon"
+            },
+            {
+              "kind": "field",
+              "name": "_savedImage",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "_savedImage"
+            },
+            {
+              "kind": "field",
+              "name": "_savedImageAlt",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "_savedImageAlt"
+            },
+            {
+              "kind": "field",
+              "name": "_savedIcon",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "_savedIcon"
             },
             {
               "kind": "field",
@@ -393,6 +456,35 @@
                 "text": "string"
               },
               "fieldName": "icon"
+            },
+            {
+              "name": "_savedImage",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "_savedImage"
+            },
+            {
+              "name": "_savedImageAlt",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "_savedImageAlt"
+            },
+            {
+              "name": "_savedIcon",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "_savedIcon"
+            },
+            {
+              "name": "_inPlaceDrafts",
+              "type": {
+                "text": "object"
+              },
+              "default": "{}",
+              "fieldName": "_inPlaceDrafts"
             },
             {
               "name": "title",
@@ -519,6 +611,10 @@
             },
             {
               "kind": "method",
+              "name": "_renderInPlace"
+            },
+            {
+              "kind": "method",
               "name": "tapEventOn",
               "parameters": [
                 {
@@ -548,6 +644,24 @@
               "default": "0",
               "attribute": "elevation",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "_inPlace",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "_inPlace"
+            },
+            {
+              "kind": "field",
+              "name": "__inPlaceDisposer",
+              "type": {
+                "text": "null"
+              },
+              "default": "null"
             },
             {
               "kind": "field",
@@ -619,6 +733,14 @@
               },
               "description": "ID of this item, this is used for selection UX when back button hit, leave this here",
               "fieldName": "itemId"
+            },
+            {
+              "name": "_inPlace",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "_inPlace"
             },
             {
               "name": "title",

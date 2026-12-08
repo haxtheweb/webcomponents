@@ -89,7 +89,7 @@
         {
           "property": "statement",
           "title": "Statement",
-          "description": "Statement that will be converted into the mark the words interaction.",
+          "description": "Sentence with each blank in [brackets]; a blank can hold several words. Use ~ between accepted answers ([big~large]) and | between drop-down options, correct one first ([right|wrong|also wrong]).",
           "inputMethod": "textarea"
         }
       ],

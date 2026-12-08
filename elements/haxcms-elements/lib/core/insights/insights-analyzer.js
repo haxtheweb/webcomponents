@@ -612,26 +612,40 @@ function itemInfo(item) {
   };
 }
 
-function regionItemIds(manifest) {
+/**
+ * What each region unit reads as, by id: pages a site still places in theme
+ * regions (manifest.metadata.theme.regions, before the site moves them) and
+ * region records (haxtheweb/issues#3408), which the loader scans next to
+ * the pages and names in options.regions ({ id: "Footer: Call us" }).
+ * Region content shows on many pages, so page-only checks (thin pages,
+ * descriptions, titles, menu) leave it out; content checks keep it.
+ */
+function regionItemIds(manifest, records) {
   const ids = {};
   const regions = getIn(manifest, ["metadata", "theme", "regions"]);
-  if (!regions || typeof regions !== "object") {
-    return ids;
+  if (regions && typeof regions === "object") {
+    Object.keys(regions).forEach((name) => {
+      const value = regions[name];
+      const list =
+        typeof value === "string"
+          ? [value]
+          : value && typeof value === "object"
+            ? Object.values(value)
+            : [];
+      list.forEach((id) => {
+        if (typeof id === "string" && id !== "") {
+          ids[id] = `Theme ${name}, every page`;
+        }
+      });
+    });
   }
-  Object.keys(regions).forEach((name) => {
-    const value = regions[name];
-    const list =
-      typeof value === "string"
-        ? [value]
-        : value && typeof value === "object"
-          ? Object.values(value)
-          : [];
-    list.forEach((id) => {
-      if (typeof id === "string" && id !== "") {
-        ids[id] = name;
+  if (records && typeof records === "object") {
+    Object.keys(records).forEach((id) => {
+      if (typeof records[id] === "string" && records[id] !== "") {
+        ids[id] = records[id];
       }
     });
-  });
+  }
   return ids;
 }
 
@@ -1171,6 +1185,8 @@ function severityRank(sev) {
  * @param {Object} [options.extras] same-origin fetches from the loader:
  *   { robots: {found, text}, llms: {found, text},
  *     noJs: {found, html, pageId, url} }
+ * @param {Object} [options.regions] region records scanned with the pages:
+ *   { <record id>: "Footer: Call us" } (haxtheweb/issues#3408)
  */
 export function siteResults(factsList, manifest, spec, options = {}) {
   const facts = Array.isArray(factsList) ? factsList.filter((f) => f) : [];
@@ -1208,7 +1224,7 @@ export function siteResults(factsList, manifest, spec, options = {}) {
       .filter((it) => it && !it.parent)
       .sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0))[0] ||
     null;
-  const regions = regionItemIds(site);
+  const regions = regionItemIds(site, options.regions);
 
   const groupOf = {};
   const groupOrder = [];
@@ -1221,7 +1237,7 @@ export function siteResults(factsList, manifest, spec, options = {}) {
   });
   const pageLabel = (f) => {
     if (regions[f.id]) {
-      return `Theme ${regions[f.id]}, every page`;
+      return regions[f.id];
     }
     return f.title || f.slug || f.id;
   };
@@ -1275,7 +1291,8 @@ export function siteResults(factsList, manifest, spec, options = {}) {
   const titleGroups = {};
   facts.forEach((f) => {
     const key = squash(f.title).toLowerCase();
-    if (key === "") {
+    // region content has no page title
+    if (key === "" || regions[f.id]) {
       return;
     }
     if (!titleGroups[key]) {
@@ -1297,7 +1314,9 @@ export function siteResults(factsList, manifest, spec, options = {}) {
     }));
   const genericSet = tagSet(spec.metadata.genericTitles);
   const genericTitles = facts
-    .filter((f) => genericSet.has(squash(f.title).toLowerCase()))
+    .filter(
+      (f) => !regions[f.id] && genericSet.has(squash(f.title).toLowerCase()),
+    )
     .map((f) => ({ title: f.title, pageId: f.id, slug: f.slug }));
   const untitled = facts.filter((f) => squash(f.title) === "");
   const sharedTitlePages = sharedTitles.reduce((n, g) => n + g.count, 0);

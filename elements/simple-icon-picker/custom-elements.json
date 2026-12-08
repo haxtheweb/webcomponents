@@ -483,7 +483,7 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ selectAnIcon: \"Select an icon\", searchIcons: \"Search icons\", noIcon: \"No icon\", noIconsFoundFor: 'No icons found for \"{search}\"', noIconsAvailable: \"No icons available\", showingIcons: \"{shown} of {total} icons\", }"
+              "default": "{ ...this.t, selectAnIcon: \"Select an icon\", searchIcons: \"Search icons\", noIcon: \"No icon\", noIconsFoundFor: 'No icons found for \"{search}\"', noIconsAvailable: \"No icons available\", showingIcons: \"{shown} of {total} icons\", }"
             },
             {
               "kind": "field",
@@ -778,6 +778,12 @@
               },
               "default": "[]",
               "fieldName": "__allIcons"
+            }
+          ],
+          "mixins": [
+            {
+              "name": "I18NMixin",
+              "package": "@haxtheweb/i18n-manager/lib/I18NMixin.js"
             }
           ],
           "superclass": {

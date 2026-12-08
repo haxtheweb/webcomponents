@@ -23,7 +23,70 @@
     }
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Title card heading",
+        "description": "Shows the title card; leave the heading, text and image empty for none.",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "titleCardText",
+        "title": "Title card text",
+        "inputMethod": "textarea"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Title card image",
+        "inputMethod": "haxupload"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Title card image description",
+        "description": "What the image shows; empty when it is decoration.",
+        "inputMethod": "alt"
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Title card button",
+        "description": "Empty is \"Let's start\".",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "endCardHeading",
+        "title": "End card heading",
+        "description": "Shows the end card; leave the heading, text and image empty for none.",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "endCardText",
+        "title": "End card text",
+        "inputMethod": "textarea"
+      },
+      {
+        "property": "endCardImage",
+        "title": "End card image",
+        "inputMethod": "haxupload"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "End card image description",
+        "description": "What the image shows; empty when it is decoration.",
+        "inputMethod": "alt"
+      },
+      {
+        "property": "endCardLink",
+        "title": "End card link",
+        "description": "Where to go next. Empty: the button starts the playlist over.",
+        "inputMethod": "haxupload"
+      },
+      {
+        "property": "endCardAction",
+        "title": "End card button",
+        "description": "Empty is \"Continue\" with a link, else \"Start over\".",
+        "inputMethod": "textfield"
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

@@ -216,7 +216,7 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ starting: \"Starting the microphone\", record: \"Record\", stop: \"Stop\", recordAgain: \"Record again\", preview: \"Preview\", pausePreview: \"Pause\", save: \"Save\", recordingTime: \"Recording time\", recordingStarted: \"Recording started\", recordingStopped: \"Recording stopped\", }"
+              "default": "{ ...this.t, starting: \"Starting the microphone\", record: \"Record\", stop: \"Stop\", recordAgain: \"Record again\", preview: \"Preview\", pausePreview: \"Pause\", save: \"Save\", recordingTime: \"Recording time\", recordingStarted: \"Recording started\", recordingStopped: \"Recording stopped\", }"
             }
           ],
           "events": [
@@ -296,6 +296,10 @@
             }
           ],
           "mixins": [
+            {
+              "name": "I18NMixin",
+              "package": "@haxtheweb/i18n-manager/lib/I18NMixin.js"
+            },
             {
               "name": "DDDSuper",
               "package": "@haxtheweb/d-d-d/d-d-d.js"

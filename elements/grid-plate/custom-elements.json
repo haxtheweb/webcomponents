@@ -118,6 +118,25 @@
             },
             {
               "kind": "method",
+              "name": "_ssrColumnWidths",
+              "parameters": [
+                {
+                  "name": "column",
+                  "description": "the index of the column",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "A column's width at every responsive size, as custom properties the\nserver-drawn grid's container queries read\n(--grid-plate-ssr-xs ... --grid-plate-ssr-xl)",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              }
+            },
+            {
+              "kind": "method",
               "name": "_getColumnWidth",
               "parameters": [
                 {
