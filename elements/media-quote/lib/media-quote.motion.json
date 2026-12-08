@@ -95,7 +95,7 @@
     },
     {
       "type": "text",
-      "s": "A cute cat stalking a toy",
+      "s": "A quote goes here",
       "x": 550,
       "y": 310,
       "c": "cdd",
@@ -111,12 +111,12 @@
     },
     {
       "type": "text",
-      "s": "— A cat stalking a small toy",
+      "s": "— Placeholder image",
       "x": 550,
       "y": 394,
       "c": "dts",
       "in": 3.4000000000000004,
-      "states": [[2.6, "— A cat stalking a small toy"]]
+      "states": [[2.6, "— Placeholder image"]]
     },
     {
       "type": "panel",
@@ -167,7 +167,7 @@
       "y": 272,
       "c": "code",
       "in": 5,
-      "s": "src=\"https://cdn2.thecatapi.…\""
+      "s": "src=\"https://cdn.hax.cloud/…\""
     },
     {
       "type": "text",
@@ -175,7 +175,7 @@
       "y": 304,
       "c": "code",
       "in": 7.4,
-      "s": "alt=\"A cat stalking a small…\""
+      "s": "alt=\"Placeholder image\""
     },
     {
       "type": "text",
@@ -207,7 +207,7 @@
       "y": 368,
       "c": "code",
       "in": 10,
-      "s": "<p slot=\"author-detail\">A cute cat stalki…<…"
+      "s": "<p slot=\"author-detail\">A quote goes here<…"
     },
     {
       "type": "text",
@@ -215,7 +215,7 @@
       "y": 400,
       "c": "code",
       "in": 12.4,
-      "s": "<p slot=\"quote\">A cute cat stalki…</p>"
+      "s": "<p slot=\"quote\">A quote goes here</p>"
     },
     {
       "type": "text",
@@ -260,7 +260,7 @@
       "ex": 796,
       "ey": 480,
       "label": "alt",
-      "sub": "\"A cat stalking a small toy\"",
+      "sub": "\"Placeholder image\"",
       "dir": 1,
       "in": 7.6000000000000005,
       "out": 9.600000000000001
@@ -321,7 +321,7 @@
     "line": "Image with a quote, citation, and optional caption.",
     "code": "<media-quote></media-quote>"
   },
-  "surfaceHash": "cfe1a41c9f36",
+  "surfaceHash": "57d2d44cf28b",
   "review": {
     "status": "draft",
     "generator": "draft-element-walkthrough",

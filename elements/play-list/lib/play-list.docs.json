@@ -21,7 +21,7 @@
   "import": "@haxtheweb/play-list/play-list.js",
   "cdn": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/play-list/play-list.js",
   "install": "npm i @haxtheweb/play-list",
-  "demoHtml": "<play-list pagination navigation loop>\n  <media-image source=\"https://cdn2.thecatapi.com/images/9j5.jpg\"></media-image><media-image source=\"https://cdn2.thecatapi.com/images/12.jpg\"></media-image>\n</play-list>",
+  "demoHtml": "<play-list pagination navigation loop>\n  <media-image source=\"https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2.svg\"></media-image><media-image source=\"https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2-b.svg\"></media-image>\n</play-list>",
   "attributes": [
     {
       "name": "items",
@@ -227,7 +227,7 @@
     "demoSchema": [
       {
         "tag": "play-list",
-        "content": "<media-image source=\"https://cdn2.thecatapi.com/images/9j5.jpg\"></media-image><media-image source=\"https://cdn2.thecatapi.com/images/12.jpg\"></media-image>",
+        "content": "<media-image source=\"https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2.svg\"></media-image><media-image source=\"https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2-b.svg\"></media-image>",
         "properties": {
           "pagination": true,
           "navigation": true,
@@ -236,7 +236,7 @@
       }
     ]
   },
-  "surfaceHash": "bad562d815a2",
+  "surfaceHash": "db60b774b885",
   "walkthroughs": [
     {
       "id": "",

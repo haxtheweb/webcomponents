@@ -20,7 +20,7 @@
   "import": "@haxtheweb/ecosystem-web/ecosystem-web.js",
   "cdn": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/ecosystem-web/ecosystem-web.js",
   "install": "npm i @haxtheweb/ecosystem-web",
-  "demoHtml": "<ecosystem-web src=\"https://hax.cloud/ecosystem-webs.json\" web=\"main\"></ecosystem-web>",
+  "demoHtml": "<ecosystem-web src=\"https://www.hax.cloud/ecosystem-webs.json\" web=\"main\"></ecosystem-web>",
   "attributes": [
     {
       "name": "src",
@@ -250,14 +250,14 @@
       {
         "tag": "ecosystem-web",
         "properties": {
-          "src": "https://hax.cloud/ecosystem-webs.json",
+          "src": "https://www.hax.cloud/ecosystem-webs.json",
           "web": "main"
         },
         "content": ""
       }
     ]
   },
-  "surfaceHash": "a79b6894472e",
+  "surfaceHash": "a0eff5907007",
   "walkthroughs": [],
   "videos": [],
   "motion": {

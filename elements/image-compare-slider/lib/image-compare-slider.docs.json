@@ -19,7 +19,7 @@
   "import": "@haxtheweb/image-compare-slider/image-compare-slider.js",
   "cdn": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/image-compare-slider/image-compare-slider.js",
   "install": "npm i @haxtheweb/image-compare-slider",
-  "demoHtml": "<image-compare-slider opacity top-src=\"https://cdn2.thecatapi.com/images/bjj.jpg\" top-alt=\"Before: the original photo\" bottom-src=\"https://cdn2.thecatapi.com/images/9j5.jpg\" bottom-alt=\"After: the edited photo\"></image-compare-slider>",
+  "demoHtml": "<image-compare-slider opacity top-src=\"https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2.svg\" top-alt=\"Before: placeholder image A\" bottom-src=\"https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2-b.svg\" bottom-alt=\"After: placeholder image B\"></image-compare-slider>",
   "attributes": [
     {
       "name": "dark",
@@ -224,16 +224,16 @@
         "tag": "image-compare-slider",
         "properties": {
           "opacity": true,
-          "topSrc": "https://cdn2.thecatapi.com/images/bjj.jpg",
-          "topAlt": "Before: the original photo",
-          "bottomSrc": "https://cdn2.thecatapi.com/images/9j5.jpg",
-          "bottomAlt": "After: the edited photo"
+          "topSrc": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2.svg",
+          "topAlt": "Before: placeholder image A",
+          "bottomSrc": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2-b.svg",
+          "bottomAlt": "After: placeholder image B"
         },
         "content": ""
       }
     ]
   },
-  "surfaceHash": "c9d7a1789153",
+  "surfaceHash": "a6d59956d729",
   "walkthroughs": [
     {
       "id": "",

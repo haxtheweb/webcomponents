@@ -15,7 +15,7 @@
   "import": "@haxtheweb/media-quote/media-quote.js",
   "cdn": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/media-quote/media-quote.js",
   "install": "npm i @haxtheweb/media-quote",
-  "demoHtml": "<media-quote src=\"https://cdn2.thecatapi.com/images/9j5.jpg\" alt=\"A cat stalking a small toy\">\n  <span slot='quote'>A cute cat stalking a toy</span> <span slot='author'>John Doe</span> <span slot='author-detail'>Professional Cat Photographer</span> <span slot='caption'>This cat is stalking a Totoro toy. How cute!</span>\n</media-quote>",
+  "demoHtml": "<media-quote src=\"https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2.svg\" alt=\"Placeholder image\">\n  <span slot='quote'>A quote goes here</span> <span slot='author'>Quote author</span> <span slot='author-detail'>Author detail</span> <span slot='caption'>A caption for the placeholder image</span>\n</media-quote>",
   "attributes": [
     {
       "name": "src",
@@ -169,15 +169,15 @@
     "demoSchema": [
       {
         "tag": "media-quote",
-        "content": "<span slot='quote'>A cute cat stalking a toy</span> <span slot='author'>John Doe</span> <span slot='author-detail'>Professional Cat Photographer</span> <span slot='caption'>This cat is stalking a Totoro toy. How cute!</span>",
+        "content": "<span slot='quote'>A quote goes here</span> <span slot='author'>Quote author</span> <span slot='author-detail'>Author detail</span> <span slot='caption'>A caption for the placeholder image</span>",
         "properties": {
-          "src": "https://cdn2.thecatapi.com/images/9j5.jpg",
-          "alt": "A cat stalking a small toy"
+          "src": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2.svg",
+          "alt": "Placeholder image"
         }
       }
     ]
   },
-  "surfaceHash": "cfe1a41c9f36",
+  "surfaceHash": "57d2d44cf28b",
   "walkthroughs": [
     {
       "id": "",

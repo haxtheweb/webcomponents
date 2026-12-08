@@ -19,7 +19,7 @@
   "import": "@haxtheweb/inline-audio/inline-audio.js",
   "cdn": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/inline-audio/inline-audio.js",
   "install": "npm i @haxtheweb/inline-audio",
-  "demoHtml": "<inline-audio source=\"https://inline-audio-mocha.vercel.app/assets/whopper.mp3\" accentColor=\"orange\">\n  Hear it yourself\n</inline-audio>",
+  "demoHtml": "<inline-audio source=\"https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/audio-player/lib/humans-plus-agents.mp3\" accentColor=\"orange\">\n  Hear it yourself\n</inline-audio>",
   "attributes": [
     {
       "name": "source",
@@ -149,14 +149,14 @@
       {
         "tag": "inline-audio",
         "properties": {
-          "source": "https://inline-audio-mocha.vercel.app/assets/whopper.mp3",
+          "source": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/audio-player/lib/humans-plus-agents.mp3",
           "accentColor": "orange"
         },
         "content": "Hear it yourself"
       }
     ]
   },
-  "surfaceHash": "e65b166099c7",
+  "surfaceHash": "5bfe922ab027",
   "walkthroughs": [
     {
       "id": "",

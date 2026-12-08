@@ -63,10 +63,10 @@
     {
       "tag": "meme-maker",
       "properties": {
-        "alt": "Cat stalking a small toy",
-        "imageUrl": "https://cdn2.thecatapi.com/images/9j5.jpg",
-        "topText": "When the toy",
-        "bottomText": "moves first"
+        "alt": "Placeholder: the Future Traveler",
+        "imageUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-person.svg",
+        "topText": "When the demo image",
+        "bottomText": "is a placeholder"
       },
       "content": ""
     }

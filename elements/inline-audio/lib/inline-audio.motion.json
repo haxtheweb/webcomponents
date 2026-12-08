@@ -172,7 +172,7 @@
       "y": 272,
       "c": "code",
       "in": 5,
-      "s": "source=\"https://inline-audio-mo…\""
+      "s": "source=\"https://cdn.hax.cloud/…\""
     },
     {
       "type": "text",
@@ -320,7 +320,7 @@
     "line": "Play audio inline to supplement page content.",
     "code": "<inline-audio></inline-audio>"
   },
-  "surfaceHash": "e65b166099c7",
+  "surfaceHash": "5bfe922ab027",
   "review": {
     "status": "draft",
     "generator": "draft-element-walkthrough",

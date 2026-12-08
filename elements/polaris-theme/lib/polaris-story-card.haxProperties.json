@@ -97,7 +97,7 @@
     {
       "tag": "polaris-story-card",
       "properties": {
-        "image": "https://picsum.photos/480/640",
+        "image": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x4.svg",
         "pillar": "Accessible",
         "label": "Design for everyone",
         "link": "https://haxtheweb.org/"

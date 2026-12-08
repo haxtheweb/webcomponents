@@ -193,7 +193,7 @@
       "y": 304,
       "c": "code",
       "in": 7.4,
-      "s": "image=\"https://github.com/btop…\""
+      "s": "image=\"https://cdn.hax.cloud/…\""
     },
     {
       "type": "text",
@@ -367,7 +367,7 @@
     "line": "Display author information with photo, bio, and social link…",
     "code": "<author-card></author-card>"
   },
-  "surfaceHash": "54ae17a7430f",
+  "surfaceHash": "78ee35a46891",
   "review": {
     "status": "draft",
     "generator": "draft-element-walkthrough",

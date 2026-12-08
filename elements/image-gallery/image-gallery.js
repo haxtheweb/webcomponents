@@ -7,6 +7,8 @@ import { html, css } from "lit";
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-button-lite.js";
+import { readPreference } from "@haxtheweb/utils/lib/user-preferences.js";
+import { eraDemoMediaUrl } from "@haxtheweb/d-d-d/lib/demo-media/era-demo-media.js";
 
 /**
  * `image-gallery`
@@ -1087,7 +1089,14 @@ export class ImageGallery extends I18NMixin(DDD) {
 
   haxAddImage(_e) {
     const img = globalThis.document.createElement("media-image");
-    img.setAttribute("source", "https://dummyimage.com/300x200/000/fff");
+    // a placeholder from the era the Future Traveler is in while you build
+    img.setAttribute(
+      "source",
+      eraDemoMediaUrl(
+        "placeholder-3x2.svg",
+        readPreference("hax.travelerEra", "now"),
+      ),
+    );
     img.setAttribute("alt", "");
     this._newImageElement = img;
     this.appendChild(img);

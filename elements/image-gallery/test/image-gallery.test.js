@@ -677,7 +677,7 @@ describe("ImageGallery test", () => {
       expect(element.children).to.have.length(1);
       expect(element.children[0].tagName).to.equal("MEDIA-IMAGE");
       expect(element.children[0].getAttribute("source")).to.equal(
-        "https://dummyimage.com/300x200/000/fff",
+        "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2.svg",
       );
       // alt is intentionally empty on insert so the author supplies a
       // meaningful description via the HAX tray; matches the convention

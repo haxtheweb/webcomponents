@@ -15,7 +15,7 @@
   "import": "@haxtheweb/retro-card/retro-card.js",
   "cdn": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/retro-card/retro-card.js",
   "install": "npm i @haxtheweb/retro-card",
-  "demoHtml": "<retro-card title=\"HAX Camp\" subtitle=\"btopro dreaming reality\" tags=\"dreams, hax, camp\" accentColor=\"pink\" url=\"https://btopro.com\" media-source=\"https://btopro.com/files/IMG_20190716_102855.jpg\"></retro-card>",
+  "demoHtml": "<retro-card title=\"HAX Camp\" subtitle=\"btopro dreaming reality\" tags=\"dreams, hax, camp\" accentColor=\"pink\" url=\"https://btopro.com\" media-source=\"https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-4x3.svg\"></retro-card>",
   "attributes": [
     {
       "name": "title",
@@ -207,13 +207,13 @@
           "tags": "dreams, hax, camp",
           "accentColor": "pink",
           "url": "https://btopro.com",
-          "media-source": "https://btopro.com/files/IMG_20190716_102855.jpg"
+          "media-source": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-4x3.svg"
         },
         "content": ""
       }
     ]
   },
-  "surfaceHash": "e34f3cee4e95",
+  "surfaceHash": "6fdce72c78f2",
   "walkthroughs": [
     {
       "id": "",

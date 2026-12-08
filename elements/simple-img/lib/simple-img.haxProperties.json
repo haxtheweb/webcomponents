@@ -80,7 +80,7 @@
     {
       "tag": "simple-img",
       "properties": {
-        "src": "https://placehold.co/600x400",
+        "src": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2.svg",
         "alt": "Placeholder image",
         "width": 600,
         "height": 400

@@ -18,7 +18,7 @@
   "import": "@haxtheweb/media-playlist/media-playlist.js",
   "cdn": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/media-playlist/media-playlist.js",
   "install": "npm i @haxtheweb/media-playlist",
-  "demoHtml": "<media-playlist>\n  <video-player source=\"https://www.youtube.com/watch?v=LrS7dqokTLE\" media-title=\"01 The Problem\" thumbnail-src=\"https://i.ytimg.com/vi/LrS7dqokTLE/mqdefault.jpg\"></video-player><video-player source=\"https://www.youtube.com/watch?v=LrS7dqokTLE\" media-title=\"02 Drupal ELMS\" thumbnail-src=\"https://i.ytimg.com/vi/LrS7dqokTLE/mqdefault.jpg\"></video-player><audio-player source=\"https://archive.org/download/tvtunes_4710/Jonny%20Quest.mp3\" media-title=\"03 Podcast Episode\" thumbnail-src=\"\"></audio-player>\n</media-playlist>",
+  "demoHtml": "<media-playlist>\n  <video-player source=\"https://www.youtube.com/watch?v=LrS7dqokTLE\" media-title=\"01 The Problem\" thumbnail-src=\"https://i.ytimg.com/vi/LrS7dqokTLE/mqdefault.jpg\"></video-player><video-player source=\"https://www.youtube.com/watch?v=LrS7dqokTLE\" media-title=\"02 Drupal ELMS\" thumbnail-src=\"https://i.ytimg.com/vi/LrS7dqokTLE/mqdefault.jpg\"></video-player><audio-player source=\"https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/audio-player/lib/humans-plus-agents.mp3\" media-title=\"03 Podcast Episode\" thumbnail-src=\"\"></audio-player>\n</media-playlist>",
   "attributes": [
     {
       "name": "typeof",
@@ -150,11 +150,11 @@
       {
         "tag": "media-playlist",
         "properties": {},
-        "content": "<video-player source=\"https://www.youtube.com/watch?v=LrS7dqokTLE\" media-title=\"01 The Problem\" thumbnail-src=\"https://i.ytimg.com/vi/LrS7dqokTLE/mqdefault.jpg\"></video-player><video-player source=\"https://www.youtube.com/watch?v=LrS7dqokTLE\" media-title=\"02 Drupal ELMS\" thumbnail-src=\"https://i.ytimg.com/vi/LrS7dqokTLE/mqdefault.jpg\"></video-player><audio-player source=\"https://archive.org/download/tvtunes_4710/Jonny%20Quest.mp3\" media-title=\"03 Podcast Episode\" thumbnail-src=\"\"></audio-player>"
+        "content": "<video-player source=\"https://www.youtube.com/watch?v=LrS7dqokTLE\" media-title=\"01 The Problem\" thumbnail-src=\"https://i.ytimg.com/vi/LrS7dqokTLE/mqdefault.jpg\"></video-player><video-player source=\"https://www.youtube.com/watch?v=LrS7dqokTLE\" media-title=\"02 Drupal ELMS\" thumbnail-src=\"https://i.ytimg.com/vi/LrS7dqokTLE/mqdefault.jpg\"></video-player><audio-player source=\"https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/audio-player/lib/humans-plus-agents.mp3\" media-title=\"03 Podcast Episode\" thumbnail-src=\"\"></audio-player>"
       }
     ]
   },
-  "surfaceHash": "9c0df5899452",
+  "surfaceHash": "7d2650c1248f",
   "walkthroughs": [
     {
       "id": "",

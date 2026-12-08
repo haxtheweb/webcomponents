@@ -345,24 +345,38 @@ describe("flash-card-image-prompt behavior", () => {
     expect(el.shadowRoot.querySelector("simple-icon-lite")).to.not.exist;
   });
 
-  it("falls back to a keyword placeholder url when no img-src is set", () => {
-    // render is a pure read of state; invoking it against a stub avoids
-    // mounting an img that would reach out to the loremflickr service
-    const result = FlashCardPromptImg.prototype.render.call({
-      imgSrc: "",
-      imgKeyword: "strawberry",
-      answerIcon: false,
-      icon: "",
-    });
-    // the img branch is a nested TemplateResult in the outer template values
-    const imgBranch = result.values.find(
-      (value) =>
-        value && value.strings && value.strings.join("").includes("src"),
+  it("shows HAX's era portrait and the keyword when no img-src is set", () => {
+    // render is a pure read of state; invoking it against a stub checks the
+    // branch without mounting anything
+    const render = (era) =>
+      FlashCardPromptImg.prototype.render.call({
+        imgSrc: "",
+        imgKeyword: "strawberry",
+        era,
+        answerIcon: false,
+        icon: "",
+      });
+    const branch = (result) =>
+      result.values.find(
+        (value) =>
+          value && value.strings && value.strings.join("").includes("keyword"),
+      );
+    const today = branch(render("now"));
+    expect(today).to.exist;
+    expect(today.values).to.include("strawberry");
+    const src = today.values.find(
+      (v) => typeof v === "string" && v.includes("placeholder-person.svg"),
     );
-    expect(imgBranch).to.exist;
-    expect(imgBranch.strings.join("")).to.include("loremflickr.com/320/240/");
-    expect(imgBranch.strings.join("")).to.include("lock=1");
-    expect(imgBranch.values).to.include("strawberry");
+    // HAX's own placeholder, never a third-party image service
+    expect(src).to.match(/^https:\/\/cdn\.hax\.cloud\//);
+    expect(src).to.not.include("/eras/");
+    // in another era, that era's portrait
+    const steam = branch(render("steam"));
+    expect(
+      steam.values.find(
+        (v) => typeof v === "string" && v.includes("placeholder-person.svg"),
+      ),
+    ).to.include("/eras/steam/");
   });
 
   it("exposes its tag", () => {

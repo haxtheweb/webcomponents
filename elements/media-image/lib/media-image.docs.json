@@ -20,7 +20,7 @@
   "import": "@haxtheweb/media-image/media-image.js",
   "cdn": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/media-image/media-image.js",
   "install": "npm i @haxtheweb/media-image",
-  "demoHtml": "<media-image source=\"https://dummyimage.com/300x200/000/fff\" card citation=\"This is my citation.\" alt=\"Black placeholder image, 300 by 200\"></media-image>",
+  "demoHtml": "<media-image source=\"https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2.svg\" card citation=\"This is my citation.\" alt=\"Placeholder image\"></media-image>",
   "attributes": [
     {
       "name": "typeof",
@@ -391,15 +391,15 @@
       {
         "tag": "media-image",
         "properties": {
-          "source": "https://dummyimage.com/300x200/000/fff",
+          "source": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2.svg",
           "card": true,
           "citation": "This is my citation.",
-          "alt": "Black placeholder image, 300 by 200"
+          "alt": "Placeholder image"
         }
       }
     ]
   },
-  "surfaceHash": "33825aa84c63",
+  "surfaceHash": "40487c1bdd64",
   "walkthroughs": [
     {
       "id": "",

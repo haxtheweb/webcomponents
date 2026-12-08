@@ -103,8 +103,8 @@
       "properties": {
         "accentColor": "primary",
         "title": "Sharks Self Check",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/White_shark.jpg/480px-White_shark.jpg",
-        "alt": "Great White Shark"
+        "image": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2.svg",
+        "alt": "Placeholder image"
       },
       "content": "<p slot=\"question\">How large can the average great white shark grow to be?</p><p>The Great White shark can grow to be 15 ft to more than 20 ft in length and weigh 2.5 tons or more.</p>"
     }

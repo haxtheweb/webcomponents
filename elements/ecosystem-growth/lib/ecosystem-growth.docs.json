@@ -19,13 +19,13 @@
   "import": "@haxtheweb/ecosystem-growth/ecosystem-growth.js",
   "cdn": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/ecosystem-growth/ecosystem-growth.js",
   "install": "npm i @haxtheweb/ecosystem-growth",
-  "demoHtml": "<ecosystem-growth src=\"https://hax.cloud/data/growth/\" view=\"themes\"></ecosystem-growth>",
+  "demoHtml": "<ecosystem-growth src=\"https://www.hax.cloud/data/growth/\" view=\"themes\"></ecosystem-growth>",
   "attributes": [
     {
       "name": "src",
       "property": "src",
       "type": "string",
-      "default": "\"https://hax.cloud/data/growth/\"",
+      "default": "\"https://www.hax.cloud/data/growth/\"",
       "description": "Folder (ending in /) that holds the growth JSON files.",
       "hax": {
         "title": "Growth data",
@@ -119,14 +119,14 @@
       {
         "tag": "ecosystem-growth",
         "properties": {
-          "src": "https://hax.cloud/data/growth/",
+          "src": "https://www.hax.cloud/data/growth/",
           "view": "themes"
         },
         "content": ""
       }
     ]
   },
-  "surfaceHash": "8a75377404b0",
+  "surfaceHash": "71ff146377f6",
   "walkthroughs": [],
   "videos": [],
   "motion": {

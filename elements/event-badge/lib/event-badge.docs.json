@@ -19,7 +19,7 @@
   "import": "@haxtheweb/event-badge/event-badge.js",
   "cdn": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/event-badge/event-badge.js",
   "install": "npm i @haxtheweb/event-badge",
-  "demoHtml": "<event-badge title=\"HAX Camp\" name=\"Your name\" position=\"Instructor\" organization=\"HAXTheWeb\" image=\"https://placehold.co/300x300\" tvcolor=\"blue\" knobcolor=\"purple\"></event-badge>",
+  "demoHtml": "<event-badge title=\"HAX Camp\" name=\"Your name\" position=\"Instructor\" organization=\"HAXTheWeb\" image=\"https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-person.svg\" tvcolor=\"blue\" knobcolor=\"purple\"></event-badge>",
   "attributes": [
     {
       "name": "title",
@@ -249,7 +249,7 @@
           "name": "Your name",
           "position": "Instructor",
           "organization": "HAXTheWeb",
-          "image": "https://placehold.co/300x300",
+          "image": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-person.svg",
           "tvcolor": "blue",
           "knobcolor": "purple"
         },
@@ -257,7 +257,7 @@
       }
     ]
   },
-  "surfaceHash": "dbc595f2dcce",
+  "surfaceHash": "887855a2e284",
   "walkthroughs": [
     {
       "id": "",

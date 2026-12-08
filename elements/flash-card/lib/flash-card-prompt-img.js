@@ -7,6 +7,8 @@ import { html, css } from "lit";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
+import { readPreference } from "@haxtheweb/utils/lib/user-preferences.js";
+import { eraDemoMediaUrl } from "@haxtheweb/d-d-d/lib/demo-media/era-demo-media.js";
 
 // EXPORT (so make available to other documents that reference this file) a class, that extends LitElement
 
@@ -60,6 +62,36 @@ export class FlashCardPromptImg extends DDD {
           height: 100%;
           object-fit: cover;
           border-radius: var(--ddd-radius-sm);
+        }
+        /* a keyword without an image source shows the Future Traveler's
+           portrait from the era he is in (HAX's own placeholder media)
+           with the keyword under it */
+        .keyword {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: var(--ddd-spacing-2);
+          width: 100%;
+          height: 100%;
+          color: light-dark(
+            var(--ddd-theme-default-slateGray),
+            var(--ddd-theme-default-limestoneLight)
+          );
+        }
+        .keyword img {
+          width: auto;
+          height: 72%;
+          aspect-ratio: 1;
+          object-fit: contain;
+          border-radius: var(--ddd-radius-sm);
+        }
+        .keyword span {
+          font-family: var(--ddd-font-navigation);
+          font-size: var(--ddd-font-size-xs);
+          font-weight: var(--ddd-font-weight-bold);
+          text-align: center;
+          overflow-wrap: anywhere;
         }
         .overlay::before {
           content: "";
@@ -133,6 +165,27 @@ export class FlashCardPromptImg extends DDD {
     this.status = "pending";
     this.answerIcon = false;
     this.icon = "";
+    this.era = readPreference("hax.travelerEra", "now") || "now";
+    this._eraChanged = (e) => {
+      this.era = (e.detail && e.detail.era) || "now";
+    };
+  }
+
+  connectedCallback() {
+    super.connectedCallback();
+    // the keyword's picture follows the era the Future Traveler is in
+    globalThis.addEventListener(
+      "hax-future-traveler-era-changed",
+      this._eraChanged,
+    );
+  }
+
+  disconnectedCallback() {
+    globalThis.removeEventListener(
+      "hax-future-traveler-era-changed",
+      this._eraChanged,
+    );
+    super.disconnectedCallback();
   }
 
   // properties that you wish to use as data in HTML, CSS, and the updated life-cycle
@@ -144,6 +197,8 @@ export class FlashCardPromptImg extends DDD {
       status: { type: String, reflect: true }, // Correct, incorrect, pending
       answerIcon: { type: Boolean, reflect: true },
       icon: { type: String },
+      /** the Future Traveler's era, for the keyword's placeholder picture */
+      era: { type: String, attribute: false },
     };
   }
 
@@ -174,12 +229,13 @@ export class FlashCardPromptImg extends DDD {
             ${
               this.imgSrc !== ""
                 ? html`<img src="${this.imgSrc}" alt="" />`
-                : html`<img
-                    src="https://loremflickr.com/320/240/${
-                      this.imgKeyword
-                    }?lock=1"
-                    alt=""
-                  />`
+                : html`<div class="keyword" aria-hidden="true">
+                    <img
+                      src="${eraDemoMediaUrl("placeholder-person.svg", this.era)}"
+                      alt=""
+                    />
+                    <span>${this.imgKeyword}</span>
+                  </div>`
             }
           </div>
         </div>

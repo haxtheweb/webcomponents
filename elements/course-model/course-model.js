@@ -127,13 +127,9 @@ class CourseModel extends I18NMixin(SchemaBehaviors(LitElement)) {
               tag: "model-viewer",
               content: "",
               properties: {
-                alt: "Neil Armstrong's Spacesuit from the Smithsonian Digitization Programs Office and National Air and Space Museum",
-                src: "https://modelviewer.dev/shared-assets/models/NeilArmstrong.glb",
+                alt: "Placeholder 3D model: the Future Traveler's helmet and goggles",
+                src: "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-traveler.glb",
                 ar: true,
-                "environment-image":
-                  "https://modelviewer.dev/shared-assets/environments/moon_1k.hdr",
-                poster:
-                  "https://modelviewer.dev/shared-assets/models/NeilArmstrong.webp",
                 "shadow-intensity": "1",
                 "camera-controls": true,
                 "touch-action": "pan-y",

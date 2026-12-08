@@ -419,7 +419,7 @@
     "line": "Display any kind of content in a playlist.",
     "code": "<play-list pagination navigation loop>"
   },
-  "surfaceHash": "bad562d815a2",
+  "surfaceHash": "db60b774b885",
   "review": {
     "status": "draft",
     "generator": "draft-element-walkthrough",

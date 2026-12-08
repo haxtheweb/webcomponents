@@ -430,8 +430,9 @@ describe("course-model HAX integration", () => {
     expect(sent[0][1].gizmo.title).to.equal("3d Model");
     expect(sent[0][1].settings.configure.length).to.equal(3);
     expect(sent[0][1].settings.advanced.length).to.equal(5);
-    expect(sent[0][1].demoSchema[0].properties.src).to.include(
-      "NeilArmstrong.glb",
+    // the demo model is HAX's own placeholder, not hotlinked
+    expect(sent[0][1].demoSchema[0].properties.src).to.equal(
+      "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-traveler.glb",
     );
     // the once-guard prevents repeat registration
     const url2 = CourseModel.haxProperties;

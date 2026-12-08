@@ -21,7 +21,7 @@
   "import": "@haxtheweb/post-card/post-card.js",
   "cdn": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/post-card/post-card.js",
   "install": "npm i @haxtheweb/post-card",
-  "demoHtml": "<post-card to=\"A friend\" from=\"State College\" post-mark-locations=\"State College\" message=\"Wish you were here!\" photo-src=\"https://placehold.co/600x400\" stamp-src=\"https://placehold.co/100x120\"></post-card>",
+  "demoHtml": "<post-card to=\"A friend\" from=\"State College\" post-mark-locations=\"State College\" message=\"Wish you were here!\" photo-src=\"https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2.svg\" stamp-src=\"https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-stamp.svg\"></post-card>",
   "attributes": [
     {
       "name": "t",
@@ -178,14 +178,14 @@
           "from": "State College",
           "postMarkLocations": "State College",
           "message": "Wish you were here!",
-          "photoSrc": "https://placehold.co/600x400",
-          "stampSrc": "https://placehold.co/100x120"
+          "photoSrc": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2.svg",
+          "stampSrc": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-stamp.svg"
         },
         "content": ""
       }
     ]
   },
-  "surfaceHash": "d67e3cae0aab",
+  "surfaceHash": "4d804063dbc2",
   "walkthroughs": [
     {
       "id": "",

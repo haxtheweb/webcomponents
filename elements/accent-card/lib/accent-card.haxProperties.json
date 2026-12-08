@@ -155,7 +155,7 @@
         "accentColor": "red",
         "accentHeading": true,
         "horizontal": true,
-        "imageSrc": "https://placehold.co/500x300"
+        "imageSrc": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2.svg"
       },
       "content": "<h3 slot=\"heading\">Accent Card</h3><h4 slot=\"subheading\">A card with optional accent stylings.</h4><div slot=\"content\"><p>This card is highly customizable to contain any content you'd like</p></div>"
     }

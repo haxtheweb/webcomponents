@@ -17,7 +17,7 @@
   "import": "@haxtheweb/meme-maker/meme-maker.js",
   "cdn": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/meme-maker/meme-maker.js",
   "install": "npm i @haxtheweb/meme-maker",
-  "demoHtml": "<meme-maker alt=\"Cat stalking a small toy\" image-url=\"https://cdn2.thecatapi.com/images/9j5.jpg\" top-text=\"When the toy\" bottom-text=\"moves first\"></meme-maker>",
+  "demoHtml": "<meme-maker alt=\"Placeholder: the Future Traveler\" image-url=\"https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-person.svg\" top-text=\"When the demo image\" bottom-text=\"is a placeholder\"></meme-maker>",
   "attributes": [
     {
       "name": "alt",
@@ -155,16 +155,16 @@
       {
         "tag": "meme-maker",
         "properties": {
-          "alt": "Cat stalking a small toy",
-          "imageUrl": "https://cdn2.thecatapi.com/images/9j5.jpg",
-          "topText": "When the toy",
-          "bottomText": "moves first"
+          "alt": "Placeholder: the Future Traveler",
+          "imageUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-person.svg",
+          "topText": "When the demo image",
+          "bottomText": "is a placeholder"
         },
         "content": ""
       }
     ]
   },
-  "surfaceHash": "cf2471c4b5d5",
+  "surfaceHash": "5d0a23c83e99",
   "walkthroughs": [
     {
       "id": "",

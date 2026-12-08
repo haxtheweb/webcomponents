@@ -37,7 +37,7 @@
       {
         "property": "imgKeyword",
         "title": "Image Keyword",
-        "description": "Random image keyword. Overridden by Image Source.",
+        "description": "Word shown on a placeholder image when there is no Image Source. Overridden by Image Source.",
         "inputMethod": "textfield"
       },
       {

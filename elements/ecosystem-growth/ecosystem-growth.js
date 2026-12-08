@@ -88,7 +88,7 @@ export class EcosystemGrowth extends DDDSuper(I18NMixin(LitElement)) {
 
   constructor() {
     super();
-    this.src = "https://hax.cloud/data/growth/";
+    this.src = "https://www.hax.cloud/data/growth/";
     this.view = "themes";
     this._M = null;
     this._raw = null;
