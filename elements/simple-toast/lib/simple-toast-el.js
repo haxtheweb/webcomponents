@@ -4,6 +4,10 @@
  */
 import { html, css } from "lit";
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
+import {
+  SimpleToastSwipe,
+  SimpleToastSwipeStyles,
+} from "./simple-toast-swipe.js";
 
 class SimpleToastEl extends DDD {
   static get tag() {
@@ -12,6 +16,7 @@ class SimpleToastEl extends DDD {
   static get styles() {
     return [
       super.styles,
+      SimpleToastSwipeStyles,
       css`
         :host {
           display: none;
@@ -169,6 +174,48 @@ class SimpleToastEl extends DDD {
     this.opened = false;
     this.__dismissTimer = null;
     this.addEventListener("animationend", this._onAnimationEnd);
+    // touch and pen: swipe it away like a phone notification; the timer
+    // and any close button keep working as before
+    this._swipe = new SimpleToastSwipe(this, {
+      canDismiss: () => this._swipeCanDismiss(),
+      onStart: () => this._swipeStart(),
+      onCancel: () => this._swipeCancel(),
+      onDismiss: () => this._swipeDismiss(),
+    });
+  }
+
+  /** an always visible toast springs back instead of going away */
+  _swipeCanDismiss() {
+    return !this.alwaysvisible;
+  }
+  /** hold the fade out and the backup timer while a finger holds it */
+  _swipeStart() {
+    this.style.setProperty("animation-play-state", "paused");
+    if (this.__dismissTimer) {
+      clearTimeout(this.__dismissTimer);
+      this.__dismissTimer = null;
+    }
+  }
+  /** let go without dismissing: the time left runs on */
+  _swipeCancel() {
+    this.style.removeProperty("animation-play-state");
+    if (
+      this.opened &&
+      !this.alwaysvisible &&
+      !this.awaitingMerlinInput &&
+      this.duration > 0 &&
+      !this.__dismissTimer
+    ) {
+      this.__dismissTimer = setTimeout(() => {
+        this.__dismissTimer = null;
+        this.hide();
+      }, this.duration + 900);
+    }
+  }
+  /** swiped away: the same close as when its time runs out */
+  _swipeDismiss() {
+    this.style.removeProperty("animation-play-state");
+    this.hide();
   }
 
   updated(changedProperties) {

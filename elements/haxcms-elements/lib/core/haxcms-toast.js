@@ -90,6 +90,8 @@ export function haxcmsToastTone(detail) {
  * - duration 0 keeps it open until it is closed.
  * - danger is announced as an alert, everything else as a status.
  * - Esc closes it while focus is inside; it never takes focus itself.
+ * - On touch, swipe it sideways or up to close it, like a phone
+ *   notification; the timer and close button still work everywhere.
  * @element haxcms-toast
  */
 export class HAXCMSToast extends I18NMixin(RPGCharacterToast) {
@@ -742,6 +744,23 @@ export class HAXCMSToast extends I18NMixin(RPGCharacterToast) {
     this.awaitingMerlinInput = false;
     this._clearTimers();
     this.hide();
+  }
+
+  /**
+   * Swipe to dismiss (touch and pen, from simple-toast-el): the timer
+   * holds while a finger is on it, a short drag springs back and the time
+   * left runs on, a full swipe closes it like the close button.
+   */
+  _swipeStart() {
+    this._onPause();
+  }
+
+  _swipeCancel() {
+    this._onResume();
+  }
+
+  _swipeDismiss() {
+    this._close();
   }
 
   hide() {
