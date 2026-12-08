@@ -165,10 +165,9 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
       this._processTrayEvent.bind(this),
     );
     // a group (Configure, Advanced, a block category) opening or closing
-    // by hand gets the quiet open / close sound
-    this.addEventListener("a11y-collapse-click", (e) => {
-      const group = e.detail;
-      this._traySound(group && group.expanded ? "open" : "close");
+    // by hand taps like the tray's buttons: subtle, the same either way
+    this.addEventListener("a11y-collapse-click", () => {
+      this._traySound("click");
     });
     autorun(() => {
       const _mobx_val_0 = toJS(HAXStore.activeGizmo);
