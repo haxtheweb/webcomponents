@@ -286,7 +286,9 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
     this.__disposer.push(
       autorun(() => {
         this._loggedIn = !!toJS(store.isLoggedIn) && !toJS(store.previewMode);
-        this._editMode = !!toJS(store.editMode);
+        // one thing is editable at a time: the page, or a region open in
+        // place (haxtheweb/issues#3408)
+        this._editMode = !!toJS(store.editMode) || !!toJS(store.regionEditing);
         const manifest = toJS(store.manifest);
         this._items = manifest && manifest.items ? manifest.items : [];
         const allows = (capability) =>

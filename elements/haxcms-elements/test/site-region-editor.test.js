@@ -347,6 +347,57 @@ describe("site-region edit control", () => {
     store.toast = savedToast;
   });
 
+  it("steps back while something else is edited, with the page's content", async () => {
+    store.appSettings = {};
+    store.jwt = "test-token";
+    store.editMode = false;
+    store.regionEditing = null;
+    const host = await fixture(
+      html`<div>
+        <site-region name="header"></site-region>
+        <site-region name="footerPrimary"></site-region>
+      </div>`,
+    );
+    const [header, footer] = host.querySelectorAll("site-region");
+    await waitUntil(() => header.available && footer.available, "offered");
+    expect(header.dimmed).to.equal(false);
+    expect(getComputedStyle(header).opacity).to.equal("1");
+    // a region open: the others and the page's content step back
+    store.regionEditing = "footerPrimary";
+    await waitUntil(() => header.dimmed, "the other region dims");
+    expect(footer.dimmed).to.equal(false);
+    expect(getComputedStyle(header).opacity).to.equal("0.5");
+    expect(getComputedStyle(header).pointerEvents).to.equal("none");
+    expect(document.body.hasAttribute("data-haxcms-region-editing")).to.equal(
+      true,
+    );
+    // the page's content: the theme's light DOM, outside named slots
+    const builder = document.createElement("haxcms-site-builder");
+    const theme = document.createElement("div");
+    const content = document.createElement("p");
+    const slotted = document.createElement("p");
+    slotted.setAttribute("slot", "named");
+    theme.append(content, slotted);
+    builder.appendChild(theme);
+    document.body.appendChild(builder);
+    expect(getComputedStyle(content).opacity).to.equal("0.5");
+    expect(getComputedStyle(slotted).opacity).to.equal("1");
+    // the page edited: every region steps back, the page's content doesn't
+    store.regionEditing = null;
+    store.editMode = true;
+    await waitUntil(() => header.dimmed && footer.dimmed, "all regions dim");
+    expect(document.body.hasAttribute("data-haxcms-region-editing")).to.equal(
+      false,
+    );
+    expect(getComputedStyle(content).opacity).to.equal("1");
+    // inside a part its theme already dims, a region isn't dimmed again
+    footer.style.setProperty("--haxcms-site-region-dimmed-opacity", "1");
+    expect(getComputedStyle(footer).opacity).to.equal("1");
+    store.editMode = false;
+    await waitUntil(() => !header.dimmed && !footer.dimmed, "back");
+    builder.remove();
+  });
+
   it("is never offered to visitors", async () => {
     store.jwt = null;
     const el = await fixture(html`<site-region name="header"></site-region>`);
