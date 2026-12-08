@@ -38,6 +38,8 @@ class HaxTrayUpload extends HaxUploadField {
     this.__mediaBatchTotal = 0;
     this.__mediaBatch = [];
     this.__mediaBatchPlaceHolder = null;
+    this.__mediaBatchTarget = null;
+    this.__mediaBatchPlaylist = null;
     // #3066: image-batch state — only fire the auto-gallery path when the user
     // drops 2+ image files at once. A single replacement image should replace
     // the existing image in place, not be wrapped into a <image-gallery>.
@@ -45,6 +47,7 @@ class HaxTrayUpload extends HaxUploadField {
     this.__imageBatch = [];
     this.__imageBatchPlaceHolder = null;
     this.__imageBatchTarget = null;
+    this.__imageBatchGallery = null;
     this.__winEvents = this.__winEvents || {};
     this.__winEvents = {
       ...this.__winEvents,
@@ -164,6 +167,41 @@ class HaxTrayUpload extends HaxUploadField {
             name: file.name,
             type: file.type,
           });
+          if (
+            this.__mediaBatch.length >= this.__mediaBatchTotal &&
+            this.__mediaBatchTarget &&
+            this.__mediaBatchTarget.isConnected
+          ) {
+            // dropped on a lone player: ask (add below / make a playlist)
+            HAXStore.activePlaceHolder = this.__mediaBatchPlaceHolder;
+            HAXStore._offerMediaDropChoice(
+              this.__mediaBatchTarget,
+              this.__mediaBatch.map((item) => ({
+                source: item.url,
+                name: item.name,
+                type: item.type,
+              })),
+            );
+            this._resetMediaBatch();
+            this.option = "fileupload";
+            return;
+          }
+          if (
+            this.__mediaBatch.length >= this.__mediaBatchTotal &&
+            this.__mediaBatchPlaylist &&
+            this.__mediaBatchPlaylist.isConnected
+          ) {
+            // dropped on a playlist: the files join it where the drop's
+            // placeholder sits, rather than a playlist inside the playlist
+            this._addBatchToPlaylist(
+              this.__mediaBatchPlaylist,
+              this.__mediaBatchPlaceHolder,
+              this.__mediaBatch,
+            );
+            this._resetMediaBatch();
+            this.option = "fileupload";
+            return;
+          }
           if (this.__mediaBatch.length >= this.__mediaBatchTotal) {
             const playlist =
               globalThis.document.createElement("media-playlist");
@@ -194,9 +232,7 @@ class HaxTrayUpload extends HaxUploadField {
                 detail: playlist,
               }),
             );
-            this.__mediaBatchTotal = 0;
-            this.__mediaBatch = [];
-            this.__mediaBatchPlaceHolder = null;
+            this._resetMediaBatch();
             this.option = "fileupload";
             return;
           }
@@ -238,6 +274,28 @@ class HaxTrayUpload extends HaxUploadField {
             this.__imageBatch = [];
             this.__imageBatchPlaceHolder = null;
             this.__imageBatchTarget = null;
+            this.__imageBatchGallery = null;
+            this.option = "fileupload";
+            return;
+          }
+          if (
+            this.__imageBatch.length >= this.__imageBatchTotal &&
+            this.__imageBatchGallery &&
+            this.__imageBatchGallery.isConnected
+          ) {
+            // dropped on a gallery: the images join it where the drop's
+            // placeholder sits, rather than a gallery inside the gallery
+            // (which the outer gallery never shows)
+            this._addBatchToGallery(
+              this.__imageBatchGallery,
+              this.__imageBatchPlaceHolder,
+              this.__imageBatch,
+            );
+            this.__imageBatchTotal = 0;
+            this.__imageBatch = [];
+            this.__imageBatchPlaceHolder = null;
+            this.__imageBatchTarget = null;
+            this.__imageBatchGallery = null;
             this.option = "fileupload";
             return;
           }
@@ -295,6 +353,7 @@ class HaxTrayUpload extends HaxUploadField {
             this.__imageBatch = [];
             this.__imageBatchPlaceHolder = null;
             this.__imageBatchTarget = null;
+            this.__imageBatchGallery = null;
             this.option = "fileupload";
             return;
           }
@@ -411,7 +470,117 @@ class HaxTrayUpload extends HaxUploadField {
     this.__imageBatchTotal = 0;
     this.__imageBatch = [];
     this.__imageBatchTarget = null;
+    this.__imageBatchGallery = null;
+    this.__mediaBatchTarget = null;
+    this.__mediaBatchPlaylist = null;
+    HAXStore.__mediaDropTarget = null;
     this.option = "fileupload";
+  }
+  /**
+   * Clear a finished (or abandoned) audio/video batch
+   */
+  _resetMediaBatch() {
+    this.__mediaBatchTotal = 0;
+    this.__mediaBatch = [];
+    this.__mediaBatchPlaceHolder = null;
+    this.__mediaBatchTarget = null;
+    this.__mediaBatchPlaylist = null;
+    HAXStore.__mediaDropTarget = null;
+  }
+  /**
+   * Several images dropped on an image-gallery: fill the drop's uploading
+   * placeholder with the first and put the rest right after it, styled like
+   * the gallery's other images, then let the gallery animate the last in.
+   */
+  _addBatchToGallery(gallery, placeHolder, batch) {
+    const existing = Array.from(gallery.children).find(
+      (el) =>
+        el.tagName === "MEDIA-IMAGE" &&
+        el !== placeHolder &&
+        !el.hasAttribute("uploading"),
+    );
+    const inGallery =
+      placeHolder &&
+      placeHolder.parentNode === gallery &&
+      placeHolder.tagName === "MEDIA-IMAGE";
+    let after = inGallery ? placeHolder : null;
+    let last = null;
+    batch.forEach((item, i) => {
+      let img;
+      if (i === 0 && inGallery) {
+        img = placeHolder;
+        img.removeAttribute("uploading");
+      } else {
+        img = globalThis.document.createElement("media-image");
+        if (after) {
+          gallery.insertBefore(img, after.nextSibling);
+        } else {
+          gallery.appendChild(img);
+        }
+      }
+      img.source = item.url;
+      img.alt = "";
+      if (existing) {
+        ["card", "box", "round", "size", "offset"].forEach((prop) => {
+          if (existing[prop] !== undefined && existing[prop] !== null) {
+            img[prop] = existing[prop];
+          }
+        });
+      }
+      after = img;
+      last = img;
+    });
+    // a placeholder that was not in the gallery (a stray empty block) goes
+    if (placeHolder && !inGallery && placeHolder.parentNode) {
+      placeHolder.remove();
+    }
+    if (last) {
+      gallery._newImageElement = last;
+      setTimeout(() => {
+        gallery._newImageElement = null;
+      }, 600);
+    }
+    if (typeof gallery._updateImages === "function") {
+      gallery._updateImages();
+    }
+    HAXStore.activePlaceHolder = null;
+    HAXStore.activeNode = gallery;
+    HAXStore.toast(
+      HAXStore.t.imagesAddedToGallery.replace("{count}", () => batch.length),
+    );
+  }
+  /**
+   * Several audio/video files dropped on a media-playlist: the drop's
+   * uploading placeholder becomes the first and the rest follow it.
+   */
+  _addBatchToPlaylist(playlist, placeHolder, batch) {
+    const inPlaylist =
+      placeHolder && placeHolder.parentNode === playlist ? placeHolder : null;
+    let after = inPlaylist;
+    batch.forEach((item) => {
+      const media = HAXStore._mediaPlayerFor({
+        source: item.url,
+        name: item.name,
+        type: item.type,
+      });
+      if (after) {
+        playlist.insertBefore(media, after.nextSibling);
+      } else {
+        playlist.appendChild(media);
+      }
+      after = media;
+    });
+    if (placeHolder && placeHolder.parentNode) {
+      placeHolder.remove();
+    }
+    HAXStore.activePlaceHolder = null;
+    HAXStore.activeNode = playlist;
+    HAXStore.toast(
+      HAXStore.t.mediaAddedToPlaylistMany.replace(
+        "{count}",
+        () => batch.length,
+      ),
+    );
   }
   /**
    * An upload-only copy puts files in the library and never touches the
@@ -496,10 +665,27 @@ class HaxTrayUpload extends HaxUploadField {
       this.__mediaBatchTotal = mediaFiles.length;
       this.__mediaBatch = [];
       this.__mediaBatchPlaceHolder = placeholder;
+      // a page drop on a playlist joins it; one on a lone player asks
+      this.__mediaBatchPlaylist =
+        placeholder && placeholder.parentNode
+          ? HAXStore._nearestContainerTag(
+              placeholder.parentNode,
+              "media-playlist",
+            )
+          : null;
+      const dropTarget = placeholder ? HAXStore.__mediaDropTarget : null;
+      this.__mediaBatchTarget =
+        !this.__mediaBatchPlaylist &&
+        dropTarget &&
+        HAXStore._isLonePlayer(dropTarget)
+          ? dropTarget
+          : null;
     } else {
       this.__mediaBatchTotal = 0;
       this.__mediaBatch = [];
       this.__mediaBatchPlaceHolder = null;
+      this.__mediaBatchPlaylist = null;
+      this.__mediaBatchTarget = null;
     }
     // a single image dropped on an image is asked about in
     // HAXStore.insertLogicFromValues; no auto-gallery is created.
@@ -517,6 +703,15 @@ class HaxTrayUpload extends HaxUploadField {
       this.__imageBatchTotal = imageFiles.length;
       this.__imageBatch = [];
       this.__imageBatchPlaceHolder = placeholder;
+      // a page drop on a gallery (its uploading placeholder sits inside
+      // it): the images join that gallery
+      this.__imageBatchGallery =
+        placeholder && placeholder.parentNode
+          ? HAXStore._nearestContainerTag(
+              placeholder.parentNode,
+              "image-gallery",
+            )
+          : null;
       // a page drop onto an existing image (not one inside a gallery, which
       // takes the files itself): ask what to do once they are uploaded
       const dropTarget = placeholder ? HAXStore.activeNode : null;
@@ -532,6 +727,7 @@ class HaxTrayUpload extends HaxUploadField {
       this.__imageBatch = [];
       this.__imageBatchPlaceHolder = null;
       this.__imageBatchTarget = null;
+      this.__imageBatchGallery = null;
     }
   }
   /**

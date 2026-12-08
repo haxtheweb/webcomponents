@@ -8069,6 +8069,7 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
           // a drop only ever applies to the player it landed on
           HAXStore.__mediaThumbnailTarget = null;
           HAXStore.__mediaCaptionTarget = null;
+          HAXStore.__mediaDropTarget = null;
           // Check if dropping on an existing image-gallery so we can inject a
           // skeleton placeholder directly into the gallery rather than a generic P
           let galleryParent = null;
@@ -8124,8 +8125,15 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
                 (el) => el.tagName === "MEDIA-PLAYLIST",
               );
             }
+            // audio/video on a player that is not in a playlist is asked
+            // about once it is uploaded (replace, add below or make a
+            // playlist), so it waits in a plain placeholder right below it
             if (!playlistParent && isMediaDrop && droppedPlayer) {
-              playlistParent = droppedPlayer;
+              HAXStore.__mediaDropTarget = droppedPlayer;
+              if (!local) {
+                local = droppedPlayer;
+                this.__addAbove = false;
+              }
             }
             if (playlistParent) {
               const firstFile = e.dataTransfer.files && e.dataTransfer.files[0];
@@ -8139,24 +8147,7 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
               tmp.setAttribute("uploading", "");
               tmp.setAttribute("source", "");
               tmp.setAttribute("media-title", firstFile ? firstFile.name : "");
-              if (playlistParent.tagName === "MEDIA-PLAYLIST") {
-                playlistParent.appendChild(tmp);
-              } else if (
-                playlistParent.tagName === "VIDEO-PLAYER" ||
-                playlistParent.tagName === "AUDIO-PLAYER"
-              ) {
-                // Wrap the existing player and the new placeholder in a media-playlist
-                const playlist =
-                  globalThis.document.createElement("media-playlist");
-                const existingClone = playlistParent.cloneNode(true);
-                playlist.appendChild(existingClone);
-                playlist.appendChild(tmp);
-                playlistParent.parentNode.insertBefore(
-                  playlist,
-                  playlistParent,
-                );
-                playlistParent.remove();
-              }
+              playlistParent.appendChild(tmp);
             } else {
               // inject a placeholder P tag which we will then immediately replace
               tmp = globalThis.document.createElement("p");
