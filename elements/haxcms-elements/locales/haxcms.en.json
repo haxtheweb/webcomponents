@@ -980,5 +980,6 @@
   "thisSiteTemplates": "This site",
   "savePageAsTemplate": "Save this page as a template",
   "templatesSiteUnavailable": "The site didn't answer",
-  "templatesUnavailable": "Templates can't be saved on this site"
+  "templatesUnavailable": "Templates can't be saved on this site",
+  "demoTemplates": "This demo"
 }

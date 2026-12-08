@@ -203,3 +203,57 @@ export function createSiteTemplateProvider(labels = {}, messages = {}) {
   };
   return provider;
 }
+
+/**
+ * A provider that keeps templates in memory for this visit only. For the
+ * HAXcms demo (globalThis.HAXCMSContext === "demo"), whose backend serves
+ * static fixtures and can't store anything, so the save / list / preview /
+ * insert / rename / delete flow can still be tried and reviewed there.
+ * @param {String} label what the one scope is called
+ */
+export function createMemoryTemplateProvider(label = "This demo") {
+  const records = new Map();
+  let next = 1;
+  const find = (id) => {
+    const record = records.get(id);
+    if (!record) {
+      throw new Error(`No template ${id}`);
+    }
+    return record;
+  };
+  return {
+    async scopes() {
+      return [{ scope: "site", label }];
+    },
+    async list() {
+      return Array.from(records.values()).map(({ id, title, metadata }) => ({
+        id,
+        scope: "site",
+        title,
+        metadata: Object.assign({}, metadata),
+      }));
+    },
+    async load(_scope, id) {
+      return find(id).content;
+    },
+    async save({ title, metadata, content }) {
+      const id = `template-demo-${next++}`;
+      const record = {
+        id,
+        title,
+        metadata: Object.assign({}, metadata || {}),
+        content: content || "",
+      };
+      records.set(id, record);
+      return Object.assign({}, record);
+    },
+    async rename(_scope, id, title) {
+      const record = find(id);
+      record.title = title;
+      return Object.assign({}, record);
+    },
+    async remove(_scope, id) {
+      records.delete(id);
+    },
+  };
+}

@@ -8,6 +8,7 @@ import { adminPrompt } from "./admin/haxcms-admin-confirm.js";
 import { store } from "./haxcms-site-store.js";
 import { REGION_LABELS } from "./utils/site-regions.js";
 import {
+  createMemoryTemplateProvider,
   createSiteTemplateProvider,
   siteTemplatesAvailable,
 } from "./utils/site-template-provider.js";
@@ -2859,6 +2860,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       duplicatePageTitle: "Duplicate page",
       myTemplates: "My templates",
       thisSiteTemplates: "This site",
+      demoTemplates: "This demo",
       savePageAsTemplate: "Save this page as a template",
       templatesSiteUnavailable: "The site didn't answer",
       templatesUnavailable: "Templates can't be saved on this site",
@@ -8085,6 +8087,16 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       }),
     );
 
+    // saved templates (haxtheweb/issues#3052): make sure the provider is
+    // registered by the time someone is editing
+    this.__disposer.push(
+      autorun(() => {
+        if (store.editMode) {
+          Promise.resolve().then(() => this._registerTemplateProvider());
+        }
+      }),
+    );
+
     // detect changes in platformConfig for internal testing with Merlin
     this.__disposer.push(
       autorun((_reaction) => {
@@ -11105,17 +11117,38 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
    * this site's backend; register them with HAX once the site API is known
    */
   async _registerTemplateProvider() {
-    if (this.__templateProvider || !store.platformAllows("pageTemplates")) {
+    if (
+      this.__templateProvider ||
+      this.__templateProviderPending ||
+      !store.platformAllows("pageTemplates")
+    ) {
       return;
     }
-    const available = await siteTemplatesAvailable();
-    if (!available || !this.isConnected || this.__templateProvider) {
+    // asked on connect and again on every entry to edit mode, since the
+    // site API may not be known yet the first time
+    this.__templateProviderPending = true;
+    let available = false;
+    try {
+      available = await siteTemplatesAvailable();
+    } finally {
+      this.__templateProviderPending = false;
+    }
+    if (!this.isConnected || this.__templateProvider) {
       return;
     }
-    this.__templateProvider = createSiteTemplateProvider(
-      { user: this.t.myTemplates, site: this.t.thisSiteTemplates },
-      { failed: this.t.templatesSiteUnavailable },
-    );
+    if (available) {
+      this.__templateProvider = createSiteTemplateProvider(
+        { user: this.t.myTemplates, site: this.t.thisSiteTemplates },
+        { failed: this.t.templatesSiteUnavailable },
+      );
+    } else if (globalThis.HAXCMSContext === "demo") {
+      // the demo's backend is static fixtures: keep templates for this visit
+      this.__templateProvider = createMemoryTemplateProvider(
+        this.t.demoTemplates,
+      );
+    } else {
+      return;
+    }
     HAXStore.registerTemplateProvider(this.__templateProvider);
   }
   /**

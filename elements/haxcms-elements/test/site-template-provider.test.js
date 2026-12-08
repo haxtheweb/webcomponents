@@ -1,6 +1,7 @@
 import { expect } from "@open-wc/testing";
 import { MicroFrontendRegistry } from "@haxtheweb/micro-frontend-registry/micro-frontend-registry.js";
 import {
+  createMemoryTemplateProvider,
   createSiteTemplateProvider,
   TEMPLATE_OPERATIONS,
 } from "../lib/core/utils/site-template-provider.js";
@@ -143,5 +144,31 @@ describe("site template provider", () => {
     expect(error.message).to.equal("content-too-large");
     expect(error.reason).to.equal("content-too-large");
     expect(error.status).to.equal(413);
+  });
+
+  it("the demo provider keeps templates for the visit: save, list, load, rename, remove", async () => {
+    const provider = createMemoryTemplateProvider("This demo");
+    expect(await provider.scopes()).to.deep.equal([
+      { scope: "site", label: "This demo" },
+    ]);
+    const saved = await provider.save({
+      scope: "site",
+      title: "Cols",
+      metadata: { templateType: "area" },
+      content: "<p>x</p>",
+    });
+    expect(await provider.list()).to.deep.equal([
+      {
+        id: saved.id,
+        scope: "site",
+        title: "Cols",
+        metadata: { templateType: "area" },
+      },
+    ]);
+    expect(await provider.load("site", saved.id)).to.equal("<p>x</p>");
+    await provider.rename("site", saved.id, "Columns");
+    expect((await provider.list())[0].title).to.equal("Columns");
+    await provider.remove("site", saved.id);
+    expect(await provider.list()).to.deep.equal([]);
   });
 });
