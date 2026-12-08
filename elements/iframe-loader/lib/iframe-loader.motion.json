@@ -162,12 +162,17 @@
         {
           "name": "width",
           "desc": "Width of the embedded page."
+        },
+        {
+          "name": "allow-forms",
+          "desc": "Let the embedded page submit fo…"
         }
       ],
       "active": [
         [5, 0],
         [7.4, 1],
         [10, 2],
+        [12.4, 3],
         [14.8, 0]
       ]
     },
@@ -205,6 +210,14 @@
     },
     {
       "type": "text",
+      "x": 1022,
+      "y": 368,
+      "c": "code",
+      "in": 12.4,
+      "s": "allow-forms=\"false\""
+    },
+    {
+      "type": "text",
       "x": 1000,
       "y": 272,
       "c": "code",
@@ -229,6 +242,13 @@
           10,
           {
             "y": 368
+          },
+          0.4
+        ],
+        [
+          12.4,
+          {
+            "y": 400
           },
           0.4
         ]
@@ -260,6 +280,13 @@
           10,
           {
             "y": 400
+          },
+          0.4
+        ],
+        [
+          12.4,
+          {
+            "y": 432
           },
           0.4
         ]
@@ -300,6 +327,18 @@
       "dir": 1,
       "in": 10.2,
       "out": 12.2
+    },
+    {
+      "type": "callout",
+      "px": 770,
+      "py": 518,
+      "ex": 796,
+      "ey": 570,
+      "label": "allow-forms",
+      "sub": "on or off",
+      "dir": 1,
+      "in": 12.6,
+      "out": 14.600000000000001
     }
   ],
   "beats": [
@@ -318,8 +357,8 @@
     {
       "t": 10,
       "out": 14.6,
-      "title": "Set width",
-      "text": "Width of the embedded page."
+      "title": "Set width and allow forms",
+      "text": "Width of the embedded page. Let the embedded page submit forms."
     },
     {
       "t": 14.8,
@@ -333,7 +372,7 @@
     "line": "Embed external web content in an iframe.",
     "code": "<iframe-loader></iframe-loader>"
   },
-  "surfaceHash": "a901671875cc",
+  "surfaceHash": "e6f3da75d1f2",
   "review": {
     "status": "draft",
     "generator": "draft-element-walkthrough",
