@@ -66,7 +66,38 @@
         "inputMethod": "textfield"
       }
     ],
-    "advanced": []
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Allow forms",
+        "description": "Let the embedded page submit forms.",
+        "inputMethod": "boolean"
+      },
+      {
+        "property": "allowPopups",
+        "title": "Allow pop-ups",
+        "description": "Let the embedded page open pop-ups and new tabs.",
+        "inputMethod": "boolean"
+      },
+      {
+        "property": "allowModals",
+        "title": "Allow dialogs",
+        "description": "Let the embedded page show alert, confirm and print dialogs.",
+        "inputMethod": "boolean"
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Allow downloads",
+        "description": "Let the embedded page download files.",
+        "inputMethod": "boolean"
+      },
+      {
+        "property": "localNetwork",
+        "title": "Allow apps on this computer",
+        "description": "Let the embedded page ask to reach apps on the visitor's own computer or network, such as a local AI. The browser asks the visitor first.",
+        "inputMethod": "boolean"
+      }
+    ]
   },
   "demoSchema": [
     {

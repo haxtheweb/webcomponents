@@ -12,6 +12,21 @@ import {
 import "./lib/loading-indicator.js";
 import { HaxConsentController } from "@haxtheweb/hax-consent-gate/lib/hax-consent-embeds.js";
 
+// Permissions-Policy names for reaching the visitor's own computer or network
+const IFRAME_LOADER_LOCAL_NETWORK = [
+  "local-network-access",
+  "local-network",
+  "loopback-network",
+];
+// properties that change what the frame is allowed to do
+const IFRAME_LOADER_PERMISSIONS = [
+  "allowForms",
+  "allowPopups",
+  "allowModals",
+  "allowDownloads",
+  "localNetwork",
+];
+
 export class IframeLoader extends LitElement {
   _safeSource(source) {
     const safe = sanitizeEmbeddableURL(source, null);
@@ -40,6 +55,12 @@ export class IframeLoader extends LitElement {
       return;
     }
     frame.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+    const allow = this._allowFor(frame);
+    if (allow) {
+      frame.setAttribute("allow", allow);
+    } else {
+      frame.removeAttribute("allow");
+    }
     if (
       globalThis.crossOriginIsolated === true &&
       this._isCrossOriginSource(source)
@@ -48,6 +69,54 @@ export class IframeLoader extends LitElement {
     } else {
       frame.removeAttribute("credentialless");
     }
+  }
+  /**
+   * The sandbox for a frame: the policy for its source, plus the extra
+   * permissions the author turned on. Popups stay sandboxed (no
+   * allow-popups-to-escape-sandbox), and nothing here can add top
+   * navigation or same-origin access to a same-origin frame.
+   */
+  _sandboxFor(source) {
+    const tokens = [iframeSandboxForSource(source)];
+    if (this.allowForms) tokens.push("allow-forms");
+    if (this.allowPopups) tokens.push("allow-popups");
+    if (this.allowModals) tokens.push("allow-modals");
+    if (this.allowDownloads) tokens.push("allow-downloads");
+    return tokens.join(" ");
+  }
+  /**
+   * The frame's allow attribute: whatever the author's own frame carried,
+   * with local network access added only while localNetwork is on.
+   * local-network-access is the older name for both newer permissions.
+   */
+  _allowFor(frame) {
+    const current = (frame.getAttribute("allow") || "")
+      .split(";")
+      .map((part) => part.trim())
+      .filter(
+        (part) =>
+          part && !IFRAME_LOADER_LOCAL_NETWORK.includes(part.split(/\s+/)[0]),
+      );
+    if (this.localNetwork) {
+      current.push(...IFRAME_LOADER_LOCAL_NETWORK);
+    }
+    return current.join("; ");
+  }
+  /**
+   * Sets the sandbox a frame should have (none for PDFs, which can't work
+   * sandboxed) and reports whether it changed
+   */
+  _applySandbox(frame, source) {
+    if (!frame) {
+      return false;
+    }
+    const before = frame.getAttribute("sandbox");
+    if (this.isPDF) {
+      frame.removeAttribute("sandbox");
+    } else {
+      frame.setAttribute("sandbox", this._sandboxFor(source));
+    }
+    return before !== frame.getAttribute("sandbox");
   }
   static get tag() {
     return "iframe-loader";
@@ -69,6 +138,47 @@ export class IframeLoader extends LitElement {
       source: {
         type: String,
         reflect: true,
+      },
+      /**
+       * Let the embedded page submit forms
+       */
+      allowForms: {
+        type: Boolean,
+        reflect: true,
+        attribute: "allow-forms",
+      },
+      /**
+       * Let the embedded page open pop-ups and new tabs (still sandboxed)
+       */
+      allowPopups: {
+        type: Boolean,
+        reflect: true,
+        attribute: "allow-popups",
+      },
+      /**
+       * Let the embedded page show alert, confirm and print dialogs
+       */
+      allowModals: {
+        type: Boolean,
+        reflect: true,
+        attribute: "allow-modals",
+      },
+      /**
+       * Let the embedded page download files
+       */
+      allowDownloads: {
+        type: Boolean,
+        reflect: true,
+        attribute: "allow-downloads",
+      },
+      /**
+       * Let the embedded page ask to reach the visitor's own computer or
+       * network (such as a local AI app); the browser asks the visitor
+       */
+      localNetwork: {
+        type: Boolean,
+        reflect: true,
+        attribute: "local-network",
       },
     };
   }
@@ -170,6 +280,11 @@ export class IframeLoader extends LitElement {
     );
     this.isPDF = false;
     this.disabled = false;
+    this.allowForms = false;
+    this.allowPopups = false;
+    this.allowModals = false;
+    this.allowDownloads = false;
+    this.localNetwork = false;
     this.loading = true;
     this.height = 500;
     this.width = "100%";
@@ -285,12 +400,7 @@ export class IframeLoader extends LitElement {
       this.source = safeSource;
       this._loadFrame(safeSource);
       // PDFs can't work if this security is applied so we need to check
-      if (!this.isPDF) {
-        this.__iframe.setAttribute(
-          "sandbox",
-          iframeSandboxForSource(safeSource),
-        );
-      }
+      this._applySandbox(this.__iframe, safeSource);
       this._applyEmbedPolicy(this.__iframe, safeSource);
       this.appendChild(this.__iframe);
     } else {
@@ -371,27 +481,14 @@ export class IframeLoader extends LitElement {
     if (this.__iframe && !changedProperties.has("source")) {
       this._loadFrame(this._safeSource(this.source));
     }
+    let reframe = false;
     changedProperties.forEach((oldValue, propName) => {
       if (propName === "isPDF" && this.__iframe) {
-        if (this.isPDF) {
-          this.__iframe.removeAttribute("sandbox");
-        } else {
-          this.__iframe.setAttribute(
-            "sandbox",
-            iframeSandboxForSource(this._safeSource(this.source)),
-          );
-        }
+        this._applySandbox(this.__iframe, this._safeSource(this.source));
       } else if (propName === "source") {
         const safeSource = this._safeSource(this.source);
         if (this.__iframe) {
-          if (this.isPDF) {
-            this.__iframe.removeAttribute("sandbox");
-          } else {
-            this.__iframe.setAttribute(
-              "sandbox",
-              iframeSandboxForSource(safeSource),
-            );
-          }
+          this._applySandbox(this.__iframe, safeSource);
           this._loadFrame(safeSource);
           this._applyEmbedPolicy(this.__iframe, safeSource);
         } else {
@@ -403,14 +500,7 @@ export class IframeLoader extends LitElement {
           // created frames need the load listener as well or loading never
           // clears and the slotted content stays hidden forever
           this.__iframe.addEventListener("load", this.__iframeLoadingCallback);
-          if (this.isPDF) {
-            this.__iframe.removeAttribute("sandbox");
-          } else {
-            this.__iframe.setAttribute(
-              "sandbox",
-              iframeSandboxForSource(safeSource),
-            );
-          }
+          this._applySandbox(this.__iframe, safeSource);
           this._loadFrame(safeSource);
           this._applyEmbedPolicy(this.__iframe, safeSource);
           this.appendChild(this.__iframe);
@@ -419,8 +509,31 @@ export class IframeLoader extends LitElement {
         if (this.__iframe) {
           this.__iframe.setAttribute(propName, this[propName]);
         }
+      } else if (
+        IFRAME_LOADER_PERMISSIONS.includes(propName) &&
+        this.__iframe &&
+        oldValue !== undefined &&
+        !changedProperties.has("source")
+      ) {
+        // a frame keeps the sandbox and allow it loaded with, so a changed
+        // permission only takes effect once the frame loads again
+        const safeSource = this._safeSource(this.source);
+        const sandboxChanged = this._applySandbox(this.__iframe, safeSource);
+        const allowBefore = this.__iframe.getAttribute("allow");
+        this._applyEmbedPolicy(this.__iframe, safeSource);
+        if (
+          sandboxChanged ||
+          allowBefore !== this.__iframe.getAttribute("allow")
+        ) {
+          reframe = true;
+        }
       }
     });
+    if (reframe && this.__iframe.getAttribute("src")) {
+      const src = this.__iframe.getAttribute("src");
+      this.__iframe.removeAttribute("src");
+      this.__iframe.setAttribute("src", src);
+    }
   }
   render() {
     if (!this._consent.allowed) {

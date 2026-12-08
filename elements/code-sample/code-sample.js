@@ -11,6 +11,7 @@ import { jsonLang } from "./lib/highlightjs/languages/json.js";
 import { cssLang } from "./lib/highlightjs/languages/css.js";
 import { phpLang } from "./lib/highlightjs/languages/php.js";
 import { xml } from "./lib/highlightjs/languages/xml.js";
+import { bash } from "./lib/highlightjs/languages/bash.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
@@ -23,6 +24,10 @@ hljs.registerLanguage("php", phpLang);
 hljs.registerLanguage("yaml", yaml);
 hljs.registerLanguage("xml", xml);
 hljs.registerLanguage("html", xml);
+// shell commands; "shell" and "sh" read the same way. "text" needs no
+// language: highlight.js leaves text (and plain) unhighlighted
+hljs.registerLanguage("bash", bash);
+hljs.registerLanguage("shell", bash);
 
 // display names for the block header type label; language names are proper
 // nouns so they are not translated
@@ -35,6 +40,10 @@ const CODE_SAMPLE_LANGUAGE_NAMES = {
   json: "JSON",
   yaml: "YAML",
   php: "PHP",
+  bash: "Shell",
+  shell: "Shell",
+  sh: "Shell",
+  text: "Plain text",
 };
 globalThis["hljs"] = hljs;
 highlightjs_line_numbers();
@@ -414,6 +423,9 @@ class CodeSample extends I18NMixin(LitElement) {
       "yaml",
       "xml",
       "html",
+      "bash",
+      "shell",
+      "text",
     ];
     for (let i in list) {
       store.keyboardShortcuts["```" + list[i]] = {
@@ -488,6 +500,14 @@ class CodeSample extends I18NMixin(LitElement) {
 if ($MrTheCheat) {
   return "HaVe A tRoPhY";
 }`;
+      case "bash":
+      case "shell":
+        return `ls -la ~/strongbad-emails
+grep -i "fhqwhgads" ~/strongbad-emails/*.txt`;
+      case "text":
+        return `Homestar Runner
+Strongbad
+The Cheat`;
       case "json":
         return `{
   "mainMenu": [

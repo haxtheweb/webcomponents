@@ -64,7 +64,9 @@
           "xml": "XML",
           "json": "JSON data",
           "yaml": "YAML",
-          "php": "PHP"
+          "php": "PHP",
+          "bash": "Shell (Bash)",
+          "text": "Plain text"
         }
       }
     },
@@ -132,7 +134,9 @@
             "xml": "XML",
             "json": "JSON data",
             "yaml": "YAML",
-            "php": "PHP"
+            "php": "PHP",
+            "bash": "Shell (Bash)",
+            "text": "Plain text"
           }
         },
         {
@@ -175,7 +179,7 @@
       }
     ]
   },
-  "surfaceHash": "cf99f160343f",
+  "surfaceHash": "4c593fa8f4ce",
   "walkthroughs": [
     {
       "id": "",
@@ -183,13 +187,13 @@
       "order": 0,
       "src": "code-sample.motion.json",
       "file": "lib/code-sample.motion.json",
-      "status": "awaiting"
+      "status": "stale"
     }
   ],
   "videos": [],
   "motion": {
     "file": "lib/code-sample.motion.json",
-    "status": "awaiting"
+    "status": "stale"
   },
   "video": null,
   "source": {
