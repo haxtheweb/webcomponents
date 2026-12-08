@@ -78,7 +78,7 @@ let BasicTemplate = (superclass) =>
       // prettier-ignore
       import(
         "@haxtheweb/haxcms-elements/lib/ui-components/query/site-query.js"
-      )
+      );
       // prettier-ignore
       import(
         "@haxtheweb/haxcms-elements/lib/ui-components/site/site-print-button.js"

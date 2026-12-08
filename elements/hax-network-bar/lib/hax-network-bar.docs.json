@@ -82,7 +82,7 @@
       "name": "traveler-era",
       "property": "travelerEra",
       "type": "string",
-      "default": "\"now\"",
+      "default": "",
       "description": "The era the Future Traveler is drawn in: now, or any era in HAX_TRAVELER_ERAS (lib/hax-future-traveler.js), cave to future.",
       "hax": null
     }
@@ -96,7 +96,7 @@
     "hax-network-merlin"
   ],
   "hax": {},
-  "surfaceHash": "5ad17b5bb27f",
+  "surfaceHash": "f6d0f37619f2",
   "walkthroughs": [],
   "videos": [],
   "motion": {

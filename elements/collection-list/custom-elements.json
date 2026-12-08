@@ -655,6 +655,26 @@
               },
               "default": "null",
               "attribute": "logo"
+            },
+            {
+              "kind": "field",
+              "name": "imageAddress",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "image-address"
+            },
+            {
+              "kind": "field",
+              "name": "titleAddress",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "title-address"
             }
           ],
           "attributes": [
@@ -689,6 +709,28 @@
               },
               "default": "null",
               "fieldName": "logo"
+            },
+            {
+              "name": "image-address",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "imageAddress"
+            },
+            {
+              "name": "title-address",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "titleAddress"
+            }
+          ],
+          "mixins": [
+            {
+              "name": "HAXCMSInPlaceDrafts",
+              "package": "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSInPlaceDrafts.js"
             }
           ],
           "superclass": {
@@ -768,6 +810,24 @@
             },
             {
               "kind": "field",
+              "name": "_activeId",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "_activeId"
+            },
+            {
+              "kind": "field",
+              "name": "_imageAddress",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "_imageAddress"
+            },
+            {
+              "kind": "field",
               "name": "title",
               "privacy": "public",
               "type": {
@@ -810,6 +870,20 @@
                 "text": "string"
               },
               "fieldName": "image"
+            },
+            {
+              "name": "_activeId",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "_activeId"
+            },
+            {
+              "name": "_imageAddress",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "_imageAddress"
             },
             {
               "name": "title",

@@ -1130,6 +1130,16 @@
             },
             {
               "kind": "method",
+              "name": "_sound",
+              "parameters": [
+                {
+                  "name": "sound"
+                }
+              ],
+              "description": "ask whoever plays HAX's sounds (the HAXcms store) to play one"
+            },
+            {
+              "kind": "method",
               "name": "undo"
             },
             {
@@ -1689,7 +1699,6 @@
                 "text": "boolean"
               },
               "description": "More tools is open on the block bar (remembered per browser)",
-              "default": "false",
               "attribute": "bar-more"
             },
             {
@@ -1941,7 +1950,6 @@
                 "text": "boolean"
               },
               "description": "More tools is open on the block bar (remembered per browser)",
-              "default": "false",
               "fieldName": "barMore"
             }
           ],
@@ -4453,6 +4461,219 @@
     },
     {
       "kind": "javascript-module",
+      "path": "lib/hax-file-drop-choice.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "`hax-file-drop-choice`",
+          "name": "HaxFileDropChoice",
+          "members": [
+            {
+              "kind": "field",
+              "name": "tag",
+              "static": true,
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "_rememberChanged",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "present",
+              "parameters": [
+                {
+                  "name": "target"
+                },
+                {
+                  "name": "file"
+                },
+                {
+                  "name": "groups"
+                },
+                {
+                  "name": "labels"
+                }
+              ],
+              "description": "Open beside `target` and resolve with { choice, remember }. Opening\nagain while open cancels the earlier question."
+            },
+            {
+              "kind": "method",
+              "name": "_position"
+            },
+            {
+              "kind": "method",
+              "name": "_keydown",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_choose",
+              "parameters": [
+                {
+                  "name": "choice"
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "file",
+              "privacy": "public",
+              "type": {
+                "text": "object"
+              },
+              "default": "{}",
+              "attribute": "file"
+            },
+            {
+              "kind": "field",
+              "name": "groups",
+              "privacy": "public",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "attribute": "groups"
+            },
+            {
+              "kind": "field",
+              "name": "labels",
+              "privacy": "public",
+              "type": {
+                "text": "object"
+              },
+              "default": "{}",
+              "attribute": "labels"
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "remember",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "remember"
+            },
+            {
+              "kind": "field",
+              "name": "__target",
+              "type": {
+                "text": "null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "__resolve",
+              "type": {
+                "text": "null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "__returnFocus",
+              "type": {
+                "text": "null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "__reposition"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "file",
+              "type": {
+                "text": "object"
+              },
+              "default": "{}",
+              "fieldName": "file"
+            },
+            {
+              "name": "groups",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "fieldName": "groups"
+            },
+            {
+              "name": "labels",
+              "type": {
+                "text": "object"
+              },
+              "default": "{}",
+              "fieldName": "labels"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "open"
+            },
+            {
+              "name": "remember",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "remember"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "hax-file-drop-choice",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "declaration": {
+            "name": "HaxFileDropChoice",
+            "module": "lib/hax-file-drop-choice.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "HaxFileDropChoice",
+          "declaration": {
+            "name": "HaxFileDropChoice",
+            "module": "lib/hax-file-drop-choice.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "lib/hax-gizmo-browser.js",
       "declarations": [
         {
@@ -4511,6 +4732,15 @@
                 }
               ],
               "description": "Filter an auxiliary gizmo list (recent / popular) using the same\nfilter query applied to the main block list."
+            },
+            {
+              "kind": "method",
+              "name": "_testIdPart",
+              "parameters": [
+                {
+                  "name": "value"
+                }
+              ]
             },
             {
               "kind": "field",
@@ -5370,6 +5600,176 @@
     },
     {
       "kind": "javascript-module",
+      "path": "lib/hax-image-drop-choice.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "`hax-image-drop-choice`",
+          "name": "HaxImageDropChoice",
+          "members": [
+            {
+              "kind": "field",
+              "name": "tag",
+              "static": true,
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "_choices",
+              "description": "Choices on offer for the current files, in key order."
+            },
+            {
+              "kind": "method",
+              "name": "present",
+              "parameters": [
+                {
+                  "name": "target"
+                },
+                {
+                  "name": "files"
+                },
+                {
+                  "name": "labels"
+                }
+              ],
+              "description": "Open beside `target` for `files` ([{ source, name }]) and resolve with\nthe choice. Opening again while open cancels the earlier question."
+            },
+            {
+              "kind": "method",
+              "name": "_position"
+            },
+            {
+              "kind": "method",
+              "name": "_keydown",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_choose",
+              "parameters": [
+                {
+                  "name": "choice"
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "files",
+              "privacy": "public",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "attribute": "files"
+            },
+            {
+              "kind": "field",
+              "name": "labels",
+              "privacy": "public",
+              "type": {
+                "text": "object"
+              },
+              "default": "{}",
+              "attribute": "labels"
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "__target",
+              "type": {
+                "text": "null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "__resolve",
+              "type": {
+                "text": "null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "__returnFocus",
+              "type": {
+                "text": "null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "__reposition"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "files",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "fieldName": "files"
+            },
+            {
+              "name": "labels",
+              "type": {
+                "text": "object"
+              },
+              "default": "{}",
+              "fieldName": "labels"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "open"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "hax-image-drop-choice",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "declaration": {
+            "name": "HaxImageDropChoice",
+            "module": "lib/hax-image-drop-choice.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "HaxImageDropChoice",
+          "declaration": {
+            "name": "HaxImageDropChoice",
+            "module": "lib/hax-image-drop-choice.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "lib/hax-map-tree.js",
       "declarations": [
         {
@@ -5812,6 +6212,112 @@
             },
             {
               "kind": "method",
+              "name": "_deleteButton",
+              "parameters": [
+                {
+                  "name": "cls"
+                },
+                {
+                  "name": "armed"
+                },
+                {
+                  "name": "label"
+                },
+                {
+                  "name": "onClick"
+                },
+                {
+                  "name": "disabled",
+                  "default": "false"
+                }
+              ],
+              "description": "A Delete button: one press arms it (Confirm delete, solid danger fill,\nthe blocks it would remove hatched on the page, the warn sound), a\nsecond press removes them. Escape, a press elsewhere or focus leaving\nbacks out. The same pattern as Remove on the block toolbar."
+            },
+            {
+              "kind": "method",
+              "name": "_sound",
+              "parameters": [
+                {
+                  "name": "sound"
+                }
+              ],
+              "description": "ask whoever plays HAX's sounds (the HAXcms store) to play one"
+            },
+            {
+              "kind": "method",
+              "name": "_isArmed",
+              "parameters": [
+                {
+                  "name": "where"
+                },
+                {
+                  "name": "node"
+                }
+              ],
+              "description": "where: \"bulk\" (toolbar), \"row\" (a row's button, node = its block), \"key\""
+            },
+            {
+              "kind": "method",
+              "name": "_armDelete",
+              "parameters": [
+                {
+                  "name": "where"
+                },
+                {
+                  "name": "picked"
+                },
+                {
+                  "name": "node",
+                  "default": "null"
+                }
+              ],
+              "description": "First press of a Delete: marks what it would remove (only what Delete\nwill really take: locked blocks are skipped, a block inside another\none goes with it) and waits for a second press."
+            },
+            {
+              "kind": "method",
+              "name": "_disarmDelete"
+            },
+            {
+              "kind": "method",
+              "name": "_confirmDelete"
+            },
+            {
+              "kind": "method",
+              "name": "_bulkDeleteClick"
+            },
+            {
+              "kind": "method",
+              "name": "_rowDeleteClick",
+              "parameters": [
+                {
+                  "name": "index"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_onArmedOutside",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_armedButtonKey",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_armedButtonBlur"
+            },
+            {
+              "kind": "method",
               "name": "_toggleKeys"
             },
             {
@@ -5931,13 +6437,22 @@
             },
             {
               "kind": "method",
-              "name": "_delete",
+              "name": "_deletable",
               "parameters": [
                 {
                   "name": "picked"
                 }
               ],
               "description": "Deletes blocks and list items that are not locked, in one step that a\nsingle Undo restores; a block inside another deleted block goes with\nit. Focus moves to the row after them."
+            },
+            {
+              "kind": "method",
+              "name": "_delete",
+              "parameters": [
+                {
+                  "name": "picked"
+                }
+              ]
             },
             {
               "kind": "method",
@@ -6271,6 +6786,14 @@
             },
             {
               "kind": "field",
+              "name": "__armed",
+              "type": {
+                "text": "null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
               "name": "__mapMutationObserver",
               "type": {
                 "text": "null"
@@ -6299,7 +6822,7 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ pageOutline: \"Page outline\", selectAll: \"Select all\", select: \"Select\", blockCount: \"{count} blocks\", blockCountOne: \"1 block\", selectedCount: \"{count} selected\", lockSelected: \"Lock selected\", unlockSelected: \"Unlock selected\", deleteSelected: \"Delete selected\", clearSelection: \"Clear selection\", lockedSkipsOne: \"1 locked: Delete skips it\", lockedSkips: \"{count} locked: Delete skips them\", lockUnlock: \"Lock / Unlock\", delete: \"Delete\", dragToReorder: \"Drag to reorder\", column: \"Column\", andOne: \"{name} and 1 block\", andMore: \"{name} and {count} blocks\", moveAbove: \"Move {what} above {target}\", moveBelow: \"Move {what} below {target}\", moveInto: \"Move {what} into {target}\", moveToEnd: \"Move {what} to the end of the page\", moved: \"Moved {what}\", deleted: \"Deleted {count} blocks\", deletedOne: \"Deleted 1 block\", noDropLocked: \"{target} is locked\", noDropSlot: \"{target} does not take {what}\", noDropSelf: \"A block cannot go inside itself\", noDropPage: \"Page details stays first\", noDropItem: \"List items move only within lists\", noDropBlock: \"{target} takes only list items\", deletedItem: \"Deleted 1 item\", deletedItems: \"Deleted {count} items\", cannotMove: \"{what} cannot move that way\", keyboardShortcuts: \"Keyboard shortcuts\", keyFocus: \"Move between rows\", keySelect: \"Check or uncheck\", keyRange: \"Check a range\", keySelectAll: \"Check all blocks\", keyMove: \"Move up or down\", keyInOut: \"Move into the layout above, or out of a layout\", keyDelete: \"Delete\", keyLock: \"Lock or unlock\", keyGo: \"Go to it on the page\", keyClear: \"Clear checks\", }"
+              "default": "{ pageOutline: \"Page outline\", selectAll: \"Select all\", select: \"Select\", blockCount: \"{count} blocks\", blockCountOne: \"1 block\", selectedCount: \"{count} selected\", lockSelected: \"Lock selected\", unlockSelected: \"Unlock selected\", deleteSelected: \"Delete selected\", clearSelection: \"Clear selection\", lockedSkipsOne: \"1 locked: Delete skips it\", lockedSkips: \"{count} locked: Delete skips them\", lockUnlock: \"Lock / Unlock\", delete: \"Delete\", confirmDelete: \"Confirm delete\", confirmHint: \"Click again to remove, Escape to keep\", armedClick: \"Remove {what}? Click Confirm delete, or Escape to keep it\", armedKey: \"Remove {what}? Press Delete again, or Escape to keep it\", dragToReorder: \"Drag to reorder\", column: \"Column\", andOne: \"{name} and 1 block\", andMore: \"{name} and {count} blocks\", moveAbove: \"Move {what} above {target}\", moveBelow: \"Move {what} below {target}\", moveInto: \"Move {what} into {target}\", moveToEnd: \"Move {what} to the end of the page\", moved: \"Moved {what}\", deleted: \"Deleted {count} blocks\", deletedOne: \"Deleted 1 block\", noDropLocked: \"{target} is locked\", noDropSlot: \"{target} does not take {what}\", noDropSelf: \"A block cannot go inside itself\", noDropPage: \"Page details stays first\", noDropItem: \"List items move only within lists\", noDropBlock: \"{target} takes only list items\", deletedItem: \"Deleted 1 item\", deletedItems: \"Deleted {count} items\", cannotMove: \"{what} cannot move that way\", keyboardShortcuts: \"Keyboard shortcuts\", keyFocus: \"Move between rows\", keySelect: \"Check or uncheck\", keyRange: \"Check a range\", keySelectAll: \"Check all blocks\", keyMove: \"Move up or down\", keyInOut: \"Move into the layout above, or out of a layout\", keyDelete: \"Delete (press twice)\", keyLock: \"Lock or unlock\", keyGo: \"Go to it on the page\", keyClear: \"Clear checks\", }"
             },
             {
               "kind": "field",
@@ -6461,7 +6984,7 @@
                   "name": "marks"
                 }
               ],
-              "description": "marks: { selected: [nodes], tree: [nodes], moving: [nodes],\n  drop: { parent, slot, before, into } } or null to clear."
+              "description": "marks: { selected: [nodes], doomed: [nodes], tree: [nodes], moving: [nodes],\n  drop: { parent, slot, before, into } } or null to clear."
             },
             {
               "kind": "method",
@@ -6639,9 +7162,29 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`hax-picker`\nA picker for selecting an item from a list of apps / hax gizmos which require\na decision to be made. This is used when multiple things match either on upload\nin the add operation of the app or in the gizmo selection to render through,\nsuch as having multiple ways of presenting an image.",
+          "description": "`hax-picker`\nA picker for selecting an item from a list of apps / hax gizmos which require\na decision to be made. This is used when multiple things match either on upload\nin the add operation of the app or in the gizmo selection to render through,\nsuch as having multiple ways of presenting an image.\nOptions are rows (icon, name, a line about it, number key) in the same look\nas hax-file-drop-choice; number keys pick, arrow keys move, hovering a block\npreviews it.",
           "name": "HaxPicker",
           "members": [
+            {
+              "kind": "method",
+              "name": "_isCurrent",
+              "parameters": [
+                {
+                  "name": "element"
+                }
+              ],
+              "description": "Whether this option is the block being changed, which can't be picked."
+            },
+            {
+              "kind": "method",
+              "name": "_keydown",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ],
+              "description": "Arrow keys move between options, number keys pick one (not while a\nfilter checkbox has focus, so typing there stays typing)."
+            },
             {
               "kind": "method",
               "name": "_hoverForPreviewChange",
@@ -6765,7 +7308,7 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ ...this.t, toggleFilters: \"Toggle Filters\", filters: \"Filters\", }"
+              "default": "{ ...this.t, toggleFilters: \"Toggle Filters\", filters: \"Filters\", showFilters: \"Show filters\", hideFilters: \"Hide filters\", currentBlock: \"Current\", }"
             },
             {
               "kind": "field",
@@ -8154,18 +8697,42 @@
               "name": "insertLogicFromValues",
               "parameters": [
                 {
-                  "name": "values"
+                  "name": "values",
+                  "description": "what is being placed ({ source, title, ... })",
+                  "type": {
+                    "text": "object"
+                  }
                 },
                 {
-                  "name": "context"
+                  "name": "context",
+                  "description": "element the insert event is fired from",
+                  "type": {
+                    "text": "Element"
+                  }
                 },
                 {
                   "name": "failOnAnything",
-                  "default": "false"
+                  "default": "false",
+                  "description": "give up when the type can't be told",
+                  "type": {
+                    "text": "boolean"
+                  }
                 },
                 {
                   "name": "linkOnMultiple",
-                  "default": "false"
+                  "default": "false",
+                  "description": "insert a link when several blocks fit",
+                  "type": {
+                    "text": "boolean"
+                  }
+                },
+                {
+                  "name": "file",
+                  "default": "null",
+                  "description": "the file that was dropped or uploaded, when there is\none: several fitting blocks then ask with hax-file-drop-choice, which\ncan also offer to bring the file's contents in",
+                  "type": {
+                    "text": "File"
+                  }
                 }
               ],
               "description": "Simple workflow for logic from inserting based on\na series of criteria."
@@ -8265,6 +8832,168 @@
                 }
               ],
               "description": "#3066: Replace an image (or image place-holder) in place with a new\nsource. No gallery wrap. Preserves the original element's slot, alt,\ncard/box/round/size/offset, etc. If `imageTarget` is a <place-holder>,\nthe placeholder is replaced by a fresh <media-image> carrying the\nplaceholder's slot. The temporary <p> placeholder created in\nhax-body dropEvent is removed if still attached."
+            },
+            {
+              "kind": "method",
+              "name": "_fileNameFrom",
+              "parameters": [
+                {
+                  "name": "values"
+                }
+              ],
+              "description": "A readable file name for the drop chooser's heading."
+            },
+            {
+              "kind": "method",
+              "name": "_isCaptionFile",
+              "parameters": [
+                {
+                  "name": "file"
+                }
+              ],
+              "description": "whether a dropped or uploaded file is a WebVTT caption file"
+            },
+            {
+              "kind": "method",
+              "name": "_attachCaptionTrack",
+              "parameters": [
+                {
+                  "name": "player"
+                },
+                {
+                  "name": "src"
+                }
+              ],
+              "description": "Add an uploaded WebVTT file to a video or audio player's tracks: it\njoins any tracks already there (a legacy single `track` is kept as the\nfirst), the same file is never added twice, and the player fills in kind\nand language as it does for any track. Configure can label it after.",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "registerFileImporter",
+              "parameters": [
+                {
+                  "name": "importer",
+                  "description": "{ id, extensions: [\"docx\", ...], label, desc,\nicon, run({ file, ext, values, placeHolder }) }; run puts the\ncontents where placeHolder is and takes placeHolder away",
+                  "type": {
+                    "text": "object"
+                  }
+                }
+              ],
+              "description": "Let a host (HAXcms) offer to bring a dropped file's contents into the\npage instead of showing the file. The file drop question lists every\nimporter that takes the file's extension under \"Bring the contents in\".",
+              "return": {
+                "type": {
+                  "text": "Function"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "_fileExtension",
+              "parameters": [
+                {
+                  "name": "file"
+                },
+                {
+                  "name": "values"
+                }
+              ],
+              "description": "a file's extension in lower case (\"pdf\"), or \"\" when it has none"
+            },
+            {
+              "kind": "method",
+              "name": "_fileDropShowChoices",
+              "parameters": [
+                {
+                  "name": "haxElements"
+                }
+              ],
+              "description": "The blocks that can show a dropped file, the one made for its type\nfirst: a block that handles fewer types is more specific (the PDF\nviewer before the iframe, both before a plain link)."
+            },
+            {
+              "kind": "method",
+              "name": "_askFileDropChoice",
+              "parameters": [
+                {
+                  "name": "haxElements"
+                },
+                {
+                  "name": "values"
+                },
+                {
+                  "name": "file"
+                },
+                {
+                  "name": "context"
+                }
+              ],
+              "description": "A dropped file that more than one block fits. Do what was chosen for\nits type before (\"Always do this\", kept in My Settings), or ask right\nwhere it landed: the ways to show it, and the ways to bring its\ncontents in that the host offers."
+            },
+            {
+              "kind": "method",
+              "name": "_applyFileDropChoice",
+              "parameters": [
+                {
+                  "name": "choice"
+                },
+                {
+                  "name": "ctx"
+                }
+              ],
+              "description": "Carry out a file drop choice: \"element:<tag>\" places that block where\nthe file was dropped, \"import:<id>\" hands the file to that importer.\nFalse when the block or importer isn't offered here (another site, a\nplugin that's off), so the question is asked instead."
+            },
+            {
+              "kind": "method",
+              "name": "_offerImageDropChoice",
+              "parameters": [
+                {
+                  "name": "imageTarget"
+                },
+                {
+                  "name": "files"
+                }
+              ],
+              "description": "Image file(s) landed on an existing image. Ask, right beside it, whether\nto replace it, add the new image(s) below it, or make a gallery of them.\n`files` is [{ source, name }]; replace is only offered for one file."
+            },
+            {
+              "kind": "method",
+              "name": "_applyImageDropChoice",
+              "parameters": [
+                {
+                  "name": "choice"
+                },
+                {
+                  "name": "imageTarget"
+                },
+                {
+                  "name": "files"
+                },
+                {
+                  "name": "placeHolder"
+                }
+              ],
+              "description": "Carry out what was picked in the image drop chooser."
+            },
+            {
+              "kind": "method",
+              "name": "_insertImagesAfter",
+              "parameters": [
+                {
+                  "name": "imageTarget"
+                },
+                {
+                  "name": "sources"
+                }
+              ],
+              "description": "Put new images right after `imageTarget`, in the same slot and with the\nsame treatment, then drop the temporary placeholder."
+            },
+            {
+              "kind": "method",
+              "name": "_removeDropPlaceHolder",
+              "description": "Take away the temporary <p> hax-body put in for a file drop."
             },
             {
               "kind": "method",
@@ -8624,6 +9353,15 @@
                 }
               ],
               "description": "Load and attach items from the app store."
+            },
+            {
+              "kind": "method",
+              "name": "_loadAppStoreDataNow",
+              "parameters": [
+                {
+                  "name": "appDataResponse"
+                }
+              ]
             },
             {
               "kind": "method",
@@ -9136,6 +9874,16 @@
             },
             {
               "kind": "method",
+              "name": "_appIdentity",
+              "parameters": [
+                {
+                  "name": "app"
+                }
+              ],
+              "description": "What makes two app store entries the same app: its name and where and\nhow it connects. Null when the entry has no connection to compare."
+            },
+            {
+              "kind": "method",
               "name": "_haxStoreRegisterApp",
               "parameters": [
                 {
@@ -9387,6 +10135,22 @@
             },
             {
               "kind": "field",
+              "name": "fileImporters",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "__mediaCaptionTarget",
+              "type": {
+                "text": "null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
               "name": "toastShowEventName"
             },
             {
@@ -9395,7 +10159,7 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ close: \"Close\", uploadSuccessful: \"Upload successful!\", cantHandleLinkType: \"Sorry, HAX doesn't know how to handle that type of link yet.\", pickHowToPresent: \"Pick how to present this {type}\", transformFailedFileLink: \"Post-upload transform failed; inserted a file link.\", imageReplaced: \"Image replaced\", imageGalleryCreated: \"Image gallery created successfully!\", imageAddedToGallery: \"Image added to gallery successfully!\", mediaPlaylistCreated: \"Media playlist created successfully!\", mediaAddedToPlaylist: \"Media added to playlist successfully!\", imageGalleryCreatedAddMore: \"Image gallery created! Add more images by editing the gallery.\", notAValidTag: \"{tag} is not a valid tag\", termsOfService: \"Terms of service:\", searchApp: \"Search {title}\", insertEmoji: \"Insert emoji\", insertEmojiInline: \"Insert emoji (inline token)\", searchForEmoji: \"Search for an emoji\", insertSymbol: \"Insert symbol\", insertSymbolInline: \"Insert symbol (inline token)\", searchForSymbol: \"Search for a symbol\", joinHaxCommunity: \"Join HAX community\", userTutorials: \"User Tutorials\", // no longer in Merlin; kept until the nightly translations drop them // from every locale (translated files may not have keys en lacks) haxTeachingExcellence: \"HAX Teaching Excellence\", reportAnIssueTogether: \"Report an issue together\", leaveWithoutSaving: \"Are you sure you want to leave? Your work will not be saved!\", letsLearnHax: \"Let's learn HAX\", }"
+              "default": "{ close: \"Close\", uploadSuccessful: \"Upload successful!\", cantHandleLinkType: \"Sorry, HAX doesn't know how to handle that type of link yet.\", pickHowToPresent: \"Pick how to present this {type}\", transformFailedFileLink: \"Post-upload transform failed; inserted a file link.\", imageReplaced: \"Image replaced\", imageReplacedCheckAlt: \"Image replaced. Check that its alternative text still fits.\", imagesDropped: \"{count} images dropped\", whatShouldHappenWithImage: \"What should happen with this image?\", replaceImage: \"Replace image\", replaceImageDesc: \"Keeps caption, citation and style\", addBelow: \"Add below\", addBelowDesc: \"A new image right after this one\", addThemBelow: \"Add them below\", addThemBelowDesc: \"Each as its own image after this one\", makeGallery: \"Make a gallery\", makeGalleryDesc: \"This image plus the new one\", makeGalleryManyDesc: \"This image plus the {count} new ones\", imageAddedBelow: \"Image added below. Give it alternative text.\", imagesAddedBelow: \"Images added below. Give each one alternative text.\", cancel: \"Cancel\", imageDropCancelled: \"The image was uploaded to your site files but not placed on the page.\", whatShouldFileBecome: \"What should this file become?\", showIt: \"Show it\", bringContentsIn: \"Bring the contents in\", alwaysDoThisForType: \"Always do this for .{ext} files\", changeInMySettings: \"You can change this in My Settings.\", fileDropCancelled: \"{name} was uploaded to your site files but not placed on the page.\", fileDropRemembered: \"Dropped .{ext} files will do this from now on. Change it in My Settings.\", fileImportFailed: \"The contents could not be brought in. The file is still in your site files.\", captionsAdded: \"Captions added. Set their language and label in Configure.\", captionsAlreadyOnPlayer: \"These captions are already on this player.\", imageGalleryCreated: \"Image gallery created successfully!\", imageAddedToGallery: \"Image added to gallery successfully!\", mediaPlaylistCreated: \"Media playlist created successfully!\", mediaAddedToPlaylist: \"Media added to playlist successfully!\", imageGalleryCreatedAddMore: \"Image gallery created! Add more images by editing the gallery.\", notAValidTag: \"{tag} is not a valid tag\", termsOfService: \"Terms of service:\", searchApp: \"Search {title}\", insertEmoji: \"Insert emoji\", insertEmojiInline: \"Insert emoji (inline token)\", searchForEmoji: \"Search for an emoji\", insertSymbol: \"Insert symbol\", insertSymbolInline: \"Insert symbol (inline token)\", searchForSymbol: \"Search for a symbol\", joinHaxCommunity: \"Join HAX community\", userTutorials: \"User Tutorials\", // no longer in Merlin; kept until the nightly translations drop them // from every locale (translated files may not have keys en lacks) haxTeachingExcellence: \"HAX Teaching Excellence\", reportAnIssueTogether: \"Report an issue together\", leaveWithoutSaving: \"Are you sure you want to leave? Your work will not be saved!\", letsLearnHax: \"Let's learn HAX\", }"
             },
             {
               "kind": "field",
@@ -9581,6 +10345,22 @@
                 "text": "boolean"
               },
               "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "__appStoreLoading",
+              "type": {
+                "text": "null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "__appStoreFetchingUrl",
+              "type": {
+                "text": "null"
+              },
+              "default": "null"
             },
             {
               "kind": "field",
@@ -10037,6 +10817,22 @@
             "package": "lit"
           },
           "customElement": true
+        },
+        {
+          "kind": "variable",
+          "name": "values",
+          "type": {
+            "text": "object"
+          },
+          "default": "{ source: source, title: source }"
+        },
+        {
+          "kind": "variable",
+          "name": "ext"
+        },
+        {
+          "kind": "variable",
+          "name": "placeHolder"
         },
         {
           "kind": "variable",
@@ -10953,6 +11749,19 @@
                   "name": "href"
                 }
               ]
+            },
+            {
+              "kind": "method",
+              "name": "_wrapRangeInLink",
+              "parameters": [
+                {
+                  "name": "range"
+                },
+                {
+                  "name": "href"
+                }
+              ],
+              "description": "wraps a range in <a href> without the selection, for engines where\nexecCommand cannot reach it (WebKit with content in shadow DOM)"
             },
             {
               "kind": "method",
@@ -12738,7 +13547,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`hax-tray-files`\nThe Files view of the tray's add panel (Blocks | Templates | Files).\nShows one media source at a time. It opens on the site's own files (the\napp store entry HAXStore.isSiteFilesApp finds) and a Source select\nswitches to any other media app in the store. The site's files come from\nthe site API (@site/listFiles: paged, filtered by name on the server);\nevery other source goes through the broker Merlin's media search uses\n(HAXStore.appSearch). Either way HAXStore.guessGizmo picks the block. A\nclick inserts below the active block; a drag uses the tray's drag path\n(HAXStore.__dragTarget), so a file dropped on an image makes a gallery.\nWhatever slots into after-filter (the tray's upload field) shows under\nthe filter for the site's files only.",
+          "description": "`hax-tray-files`\nThe Files view of the tray's add panel (Blocks | Templates | Files).\nShows one media source at a time. It opens on the site's own files (the\napp store entry HAXStore.isSiteFilesApp finds) and a Source select\nswitches to any other media app in the store. The site's files come from\nthe site API (@site/listFiles: paged, filtered by name on the server);\nevery other source goes through the broker Merlin's media search uses\n(HAXStore.appSearch). Either way HAXStore.guessGizmo picks the block. A\nclick selects it (several can be selected) and the selection bar offers\nwhat to do: a single file lists every block that can show it (\"Insert\nas ...\", and \"Set as page media\" for an image on a HAXcms page); several\nare inserted together, two or more images as one image-gallery and two\nor more audio/video files as one media-playlist. A drag still inserts\nstraight away and uses the tray's drag path\n(HAXStore.__dragTarget), so a file dropped on an image makes a gallery.\nWhatever slots into after-filter (the tray's upload field) shows under\nthe filter for the site's files only. That field is upload-only: it puts\nfiles in the library without inserting them, and the list reloads as\neach one lands (hax-tray-upload-response).",
           "name": "HaxTrayFiles",
           "members": [
             {
@@ -12746,6 +13555,16 @@
               "name": "tag",
               "static": true,
               "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "_uploadResponse",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ],
+              "description": "A file finished uploading from the field above the list. Files go up\none at a time, so the list reloads as each lands and one toast keeps\na running count for the batch."
             },
             {
               "kind": "field",
@@ -12781,6 +13600,11 @@
                   "name": "shown"
                 }
               ]
+            },
+            {
+              "kind": "method",
+              "name": "_selectionTemplate",
+              "description": "What to do with the selected files. One file: every block that can\nshow it, best guess first, as Merlin offers for an upload. Several:\ninsert them all, as one gallery or playlist when they are all images\nor all audio/video."
             },
             {
               "kind": "method",
@@ -12879,11 +13703,94 @@
             },
             {
               "kind": "method",
-              "name": "_insert",
+              "name": "_key",
+              "parameters": [
+                {
+                  "name": "item"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_isSelected",
+              "parameters": [
+                {
+                  "name": "item"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_toggle",
+              "parameters": [
+                {
+                  "name": "item"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_clearSelection"
+            },
+            {
+              "kind": "method",
+              "name": "_options",
+              "parameters": [
+                {
+                  "name": "item"
+                }
+              ],
+              "description": "every block that can show this file, the best guess first"
+            },
+            {
+              "kind": "method",
+              "name": "_insertOption",
               "parameters": [
                 {
                   "name": "e"
                 },
+                {
+                  "name": "element"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_batchKind",
+              "parameters": [
+                {
+                  "name": "items"
+                }
+              ],
+              "description": "\"image\" when all are raster images, \"media\" when all audio/video"
+            },
+            {
+              "kind": "method",
+              "name": "_insertMany",
+              "parameters": [
+                {
+                  "name": "items"
+                },
+                {
+                  "name": "wrapper"
+                }
+              ],
+              "description": "Insert the selected files in the order they were picked: wrapped in\none image-gallery / media-playlist, or each as its own block."
+            },
+            {
+              "kind": "method",
+              "name": "_canSetPageMedia",
+              "parameters": [
+                {
+                  "name": "item"
+                }
+              ],
+              "description": "HAXcms: the open page can take an image as its media, like Merlin"
+            },
+            {
+              "kind": "method",
+              "name": "_setPageMedia",
+              "parameters": [
                 {
                   "name": "item"
                 }
@@ -12990,14 +13897,38 @@
             },
             {
               "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "attribute": "selected"
+            },
+            {
+              "kind": "field",
               "name": "t",
               "type": {
                 "text": "object"
               },
-              "default": "{ source: \"Source\", siteFiles: \"Site files\", filterFiles: \"Filter files\", searchSource: \"Search {source}\", insertFile: \"Insert {name}\", fileCount: \"{n} files\", fileCountOne: \"1 file\", fileCountOf: \"{n} of {total} files\", showMore: \"Show more\", noFilesMatch: \"No files match\", noFilesYet: \"No files yet. Drop files above to upload them.\", loadingFiles: \"Loading files\", couldNotReach: \"Could not reach {source}\", manageFiles: \"Manage files\", }"
+              "default": "{ source: \"Source\", siteFiles: \"Site files\", filterFiles: \"Filter files\", searchSource: \"Search {source}\", fileCount: \"{n} files\", fileCountOne: \"1 file\", fileCountOf: \"{n} of {total} files\", showMore: \"Show more\", noFilesMatch: \"No files match\", noFilesYet: \"No files yet. Drop files above to upload them.\", loadingFiles: \"Loading files\", couldNotReach: \"Could not reach {source}\", manageFiles: \"Manage files\", selectedCount: \"{count} selected\", selectedFiles: \"Selected files\", clearSelection: \"Clear selection\", insertAs: \"Insert as {element}\", insertAll: \"Insert all\", insertAsGallery: \"Insert as image gallery\", insertAsPlaylist: \"Insert as media playlist\", setPageMedia: \"Set as page media\", pageMediaSet: \"Page media updated\", fileUploadedCount: \"1 file uploaded\", filesUploadedCount: \"{n} files uploaded\", }"
+            },
+            {
+              "kind": "field",
+              "name": "__uploaded",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
             }
           ],
           "events": [
+            {
+              "name": "hax-insert-content-array",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
             {
               "name": "hax-tray-files-manage",
               "type": {
@@ -13069,6 +14000,14 @@
               },
               "default": "false",
               "fieldName": "hidden"
+            },
+            {
+              "name": "selected",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "fieldName": "selected"
             }
           ],
           "mixins": [
@@ -13157,6 +14096,26 @@
             },
             {
               "kind": "method",
+              "name": "_uploadOnlyResponse",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ],
+              "description": "An upload-only copy puts files in the library and never touches the\npage: no insert, no placeholder, so a refused file is only reported.\nEvery finished file (a refusal too) is announced so the list showing\nthe library can catch up. A 403 is not finished: the base class\nrefreshes the token and sends the file again."
+            },
+            {
+              "kind": "method",
+              "name": "_toastUploadFailed",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ],
+              "description": "Say which file failed and why, where the user is looking"
+            },
+            {
+              "kind": "method",
               "name": "_canUpload",
               "inheritedFrom": {
                 "name": "HaxUploadField",
@@ -13166,7 +14125,40 @@
             {
               "kind": "method",
               "name": "newAssetConfigure",
+              "parameters": [
+                {
+                  "name": "file",
+                  "default": "null",
+                  "description": "the uploaded file, so a file that several blocks fit\nasks what it should become (hax-file-drop-choice)",
+                  "type": {
+                    "text": "File"
+                  }
+                }
+              ],
               "description": "Configure asset after upload or URL passed in."
+            },
+            {
+              "kind": "method",
+              "name": "_startBatches",
+              "parameters": [
+                {
+                  "name": "files"
+                },
+                {
+                  "name": "placeholder"
+                }
+              ],
+              "description": "Files that go up together become one block where that makes sense, the\nsame for a page drop and for this field: 2+ audio/video files a\nmedia-playlist, 2+ images (not svg) an image-gallery, filled in at\nplaceholder once the last of them lands. Anything else is inserted\nfile by file."
+            },
+            {
+              "kind": "method",
+              "name": "_uploadQueued",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ],
+              "description": "This field's own queue (browse or a drop on the field) is about to\nupload. Several images or several media files picked together are\nadded to the page as one block, the way a page drop adds them; a page\ndrop has already set its batch up, and the field re-runs its queue\nwhile files go up, so a batch in progress is left alone. An\nupload-only copy never inserts, so it has nothing to batch."
             },
             {
               "kind": "method",
@@ -13187,6 +14179,18 @@
                 }
               ],
               "description": "A file event was detected from a drag and drop in the interface, most likely\nfrom a place-holder tag"
+            },
+            {
+              "kind": "field",
+              "name": "uploadOnly",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Upload into the media library only: nothing is inserted into the\npage, and the copy reports each finished file with a\nhax-tray-upload-response event so a file list can refresh. Used by\nthe tray's Files view, where clicking a file is how it is inserted.",
+              "default": "false",
+              "attribute": "upload-only",
+              "reflects": true
             },
             {
               "kind": "field",
@@ -13251,6 +14255,14 @@
             {
               "kind": "field",
               "name": "__imageBatchPlaceHolder",
+              "type": {
+                "text": "null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "__imageBatchTarget",
               "type": {
                 "text": "null"
               },
@@ -14166,11 +15178,34 @@
               }
             }
           ],
-          "superclass": {
-            "name": "HaxUploadField",
-            "module": "/lib/hax-upload-field.js"
-          },
+          "events": [
+            {
+              "name": "hax-tray-upload-response",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "value-changed",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "inheritedFrom": {
+                "name": "HaxUploadField",
+                "module": "lib/hax-upload-field.js"
+              }
+            }
+          ],
           "attributes": [
+            {
+              "name": "upload-only",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Upload into the media library only: nothing is inserted into the\npage, and the copy reports each finished file with a\nhax-tray-upload-response event so a file list can refresh. Used by\nthe tray's Files view, where clicking a file is how it is inserted.",
+              "default": "false",
+              "fieldName": "uploadOnly"
+            },
             {
               "name": "show-sources",
               "type": {
@@ -14223,18 +15258,10 @@
               }
             }
           ],
-          "events": [
-            {
-              "name": "value-changed",
-              "type": {
-                "text": "CustomEvent"
-              },
-              "inheritedFrom": {
-                "name": "HaxUploadField",
-                "module": "lib/hax-upload-field.js"
-              }
-            }
-          ]
+          "superclass": {
+            "name": "HaxUploadField",
+            "module": "/lib/hax-upload-field.js"
+          }
         }
       ],
       "exports": [
@@ -14391,6 +15418,20 @@
               "readonly": true
             },
             {
+              "kind": "method",
+              "name": "_slideToSide",
+              "parameters": [
+                {
+                  "name": "direction",
+                  "description": "\"left\" or \"right\"",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Move the panel to the other side of the screen. It slides off the\nedge it is on, then slides in from the other edge, so the move reads\nas a move instead of a jump. With reduced motion, or without the Web\nAnimations API, it just switches."
+            },
+            {
               "kind": "field",
               "name": "menuButtons",
               "readonly": true
@@ -14479,13 +15520,23 @@
             },
             {
               "kind": "method",
+              "name": "_traySound",
+              "parameters": [
+                {
+                  "name": "sound",
+                  "default": "\"click\""
+                }
+              ],
+              "description": "A small HAX sound for moving around the tray (never for editing\nitself): whoever plays HAX's sounds plays it, if anyone does"
+            },
+            {
+              "kind": "method",
               "name": "_processTrayEvent",
               "parameters": [
                 {
                   "name": "e"
                 }
-              ],
-              "description": "Process event for simple content inserts."
+              ]
             },
             {
               "kind": "method",
@@ -14662,7 +15713,7 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ structure: \"Structure\", htmlSource: \"HTML Source\", markdownSource: \"Markdown Source\", sourceFormat: \"Source format\", html: \"HTML\", markdown: \"Markdown\", structureTip: \"View Page Structure\", edit: \"Edit\", save: \"Save\", saveAndEdit: \"Save and edit\", move: \"Move\", close: \"Close\", menuAlignment: \"Menu Alignment\", menuLeft: \"Move\", menuRight: \"Move\", menuPosition: \"Menu position\", changeSideVisually: \"Change which side of the screen the menu is affixed to visually.\", expand: \"Expand\", collapse: \"Collapse\", menuSize: \"Menu size\", menuSizeDescription: \"Expand or collapse the menu visually.\", merlin: \"Search\", summonMerlin: \"Open search and commands\", settings: \"Settings\", source: \"Source\", undo: \"Undo\", redo: \"Redo\", media: \"Media\", blocks: \"Blocks\", cancel: \"Cancel\", configure: \"Configure\", advanced: \"Advanced\", developer: \"Developer\", alignment: \"Alignment\", left: \"Left\", center: \"Center\", right: \"Right\", search: \"Search\", pages: \"Pages\", templates: \"Templates\", sections: \"Sections\", noTemplates: \"No templates yet. Templates you or your site add will show up here.\", files: \"Files\", width: \"Width\", content: \"Content\", linkHtmlContentDescription: \"HTML inside this link. Nested elements like images are preserved; edit carefully.\", }"
+              "default": "{ structure: \"Structure\", htmlSource: \"HTML Source\", markdownSource: \"Markdown Source\", sourceFormat: \"Source format\", html: \"HTML\", markdown: \"Markdown\", structureTip: \"View Page Structure\", edit: \"Edit\", save: \"Save\", saveAndEdit: \"Save and edit\", move: \"Move\", close: \"Close\", menuAlignment: \"Menu Alignment\", menuLeft: \"Move panel to the left side\", menuRight: \"Move panel to the right side\", menuPosition: \"Menu position\", changeSideVisually: \"Change which side of the screen the menu is affixed to visually.\", expand: \"Expand\", collapse: \"Collapse\", menuSize: \"Menu size\", menuSizeDescription: \"Expand or collapse the menu visually.\", merlin: \"Search\", summonMerlin: \"Open search and commands\", settings: \"Settings\", source: \"Source\", undo: \"Undo\", redo: \"Redo\", media: \"Media\", blocks: \"Blocks\", cancel: \"Cancel\", configure: \"Configure\", advanced: \"Advanced\", developer: \"Developer\", alignment: \"Alignment\", left: \"Left\", center: \"Center\", right: \"Right\", search: \"Search\", pages: \"Pages\", templates: \"Templates\", sections: \"Sections\", noTemplates: \"No templates yet. Templates you or your site add will show up here.\", files: \"Files\", width: \"Width\", content: \"Content\", linkHtmlContentDescription: \"HTML inside this link. Nested elements like images are preserved; edit carefully.\", }"
             },
             {
               "kind": "field",
@@ -15212,7 +16263,7 @@
           "type": {
             "text": "array"
           },
-          "default": "[ css` body { --simple-tooltip-background: var(--hax-ui-color); --simple-tooltip-text-color: var(--hax-ui-background-color); --simple-tooltip-opacity: 1; --simple-tooltip-delay-in: 0; --simple-tooltip-duration-in: 300ms; --simple-tooltip-duration-out: 0; --simple-tooltip-border-radius: 2px; --simple-tooltip-font-size: var(--hax-ui-font-size-xs); } `, ]"
+          "default": "[ css` body { ${HaxUiTooltipDeclarations} } `, ]"
         },
         {
           "kind": "variable",

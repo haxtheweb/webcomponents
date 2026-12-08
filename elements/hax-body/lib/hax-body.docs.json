@@ -82,7 +82,7 @@
       "name": "bar-more",
       "property": "barMore",
       "type": "boolean",
-      "default": "false",
+      "default": "",
       "description": "More tools is open on the block bar (remembered per browser)",
       "hax": null
     }
@@ -92,10 +92,11 @@
     "hax-body-content-ready",
     "hax-drop-focus-event",
     "hax-register-body",
-    "place-holder-file-drop"
+    "place-holder-file-drop",
+    "playaudio"
   ],
   "hax": {},
-  "surfaceHash": "67e11313e68e",
+  "surfaceHash": "2e82ead298fa",
   "walkthroughs": [],
   "videos": [],
   "motion": {

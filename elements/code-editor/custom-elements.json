@@ -171,7 +171,7 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ ...this.t, checkItOutOnCodePen: \"Check it out on code pen:\", }"
+              "default": "{ ...this.t, checkItOutOnCodePen: \"Check it out on code pen:\", tabHint: \"Tab types a tab here. To leave the editor with Tab, press Ctrl+M first (Ctrl+Shift+M on Mac).\", }"
             },
             {
               "kind": "field",

@@ -99,6 +99,16 @@
             },
             {
               "kind": "field",
+              "name": "_live",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "_live"
+            },
+            {
+              "kind": "field",
               "name": "title",
               "privacy": "public",
               "type": {
@@ -133,7 +143,7 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ ...this.t, exploreModels: \"Explore Models\", moreInformation: \"More Information\", playAnimation: \"Play Animation\", knowledgeCheck: \"Knowledge Check\", }"
+              "default": "{ ...this.t, exploreModels: \"Explore Models\", moreInformation: \"More Information\", playAnimation: \"Play Animation\", knowledgeCheck: \"Knowledge Check\", model3d: \"3D model\", }"
             },
             {
               "kind": "field",
@@ -154,6 +164,14 @@
               "description": "OER Schema type. Reflected (rather than set in firstUpdated) so it is\nalso in server rendered HTML.",
               "default": "\"oer:MediaObject\"",
               "fieldName": "typeof"
+            },
+            {
+              "name": "_live",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "_live"
             },
             {
               "name": "visible",
@@ -312,16 +330,6 @@
                 }
               ],
               "description": "Sends custom event 'model-select' to 'course-model'."
-            },
-            {
-              "kind": "method",
-              "name": "_handleKeydown",
-              "parameters": [
-                {
-                  "name": "e"
-                }
-              ],
-              "description": "Activates the selection card from the keyboard like a button."
             },
             {
               "kind": "field",

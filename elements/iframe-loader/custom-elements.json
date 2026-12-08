@@ -51,6 +51,26 @@
             },
             {
               "kind": "method",
+              "name": "_frameSrc",
+              "parameters": [
+                {
+                  "name": "frame"
+                }
+              ],
+              "description": "The URL a frame points at: its src, or the one HAXcms held back until\nthe visitor allows that host (data-hax-consent-src)"
+            },
+            {
+              "kind": "method",
+              "name": "_loadFrame",
+              "parameters": [
+                {
+                  "name": "safeSource"
+                }
+              ],
+              "description": "Point the frame at source only once HaxConsent allows its host; until\nthen the frame has no src and the consent panel stands in its place."
+            },
+            {
+              "kind": "method",
               "name": "iframeLoadingCallback",
               "parameters": [
                 {
@@ -98,6 +118,11 @@
               "static": true,
               "description": "haxProperties integration via file reference",
               "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "_consent",
+              "default": "new HaxConsentController(this, () => this._safeSource(this.source), )"
             },
             {
               "kind": "field",
@@ -165,13 +190,8 @@
             },
             {
               "kind": "field",
-              "name": "__mutationObserver",
-              "default": "new MutationObserver((mutations) => { mutations.forEach((mutation) => { if (mutation.target.offsetHeight) { // if we are still in the loading state if (this.loading) { this.height = mutation.target.offsetHeight; } } }); })"
-            },
-            {
-              "kind": "field",
               "name": "__observer",
-              "default": "new MutationObserver((_mutations) => { if (this.querySelector(\"iframe\")) { this.__iframe = this.querySelector(\"iframe\"); this.source = this._safeSource(this.__iframe.getAttribute(\"src\")); // ensure our own height/width mirror the supplied iframe so that // the updated() height/width sync below doesn't clobber it with // our stale defaults this.height = this.__iframe.getAttribute(\"height\") || this.height; this.width = this.__iframe.getAttribute(\"width\") || this.width; // Listen for new this.__iframe.addEventListener(\"load\", this.__iframeLoadingCallback); this.__mutationObserver.observe(this.__iframe, { attributes: true, }); } })"
+              "default": "new MutationObserver((_mutations) => { if (this.querySelector(\"iframe\")) { this.__iframe = this.querySelector(\"iframe\"); this.source = this._safeSource(this._frameSrc(this.__iframe)); // ensure our own height/width mirror the supplied iframe so that // the updated() height/width sync below doesn't clobber it with // our stale defaults this.height = this.__iframe.getAttribute(\"height\") || this.height; this.width = this.__iframe.getAttribute(\"width\") || this.width; // Listen for new this.__iframe.addEventListener(\"load\", this.__iframeLoadingCallback); } })"
             },
             {
               "kind": "field",

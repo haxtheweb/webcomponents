@@ -18,6 +18,13 @@
               "readonly": true
             },
             {
+              "kind": "field",
+              "name": "sidebarMediaQuery",
+              "static": true,
+              "description": "Below this width the navigation overlays the page and starts closed\n(sidebar-open). A page the server drew applies it before its first\npaint (haxtheweb/issues#3431).",
+              "readonly": true
+            },
+            {
               "kind": "method",
               "name": "HAXCMSGlobalStyleSheetContent"
             },
@@ -126,6 +133,10 @@
             }
           ],
           "mixins": [
+            {
+              "name": "HAXCMSReadingSettingsMixin",
+              "package": "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSReadingSettingsMixin.js"
+            },
             {
               "name": "HAXCMSThemeParts",
               "package": "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSThemeParts.js"

@@ -205,6 +205,31 @@
             },
             {
               "kind": "method",
+              "name": "programValue",
+              "parameters": [
+                {
+                  "name": "key"
+                }
+              ],
+              "description": "A value the running program was started with, or null. Lets callers\nask which program is showing (values.operation) without reaching into\ninternals."
+            },
+            {
+              "kind": "method",
+              "name": "setSearch",
+              "parameters": [
+                {
+                  "name": "text"
+                }
+              ],
+              "description": "Put text in the search field (and filter by it), focused. For no\nresults suggestions and callers that open Merlin on a search."
+            },
+            {
+              "kind": "method",
+              "name": "switchToSearch",
+              "description": "Leave the running program for the full command search, with the search\nfield empty and focused. Same state the open shortcut lands in."
+            },
+            {
+              "kind": "method",
               "name": "setListeningStatus",
               "parameters": [
                 {
@@ -3684,6 +3709,22 @@
                 }
               ],
               "description": "Keep each group's results together (Insert blocks, Site, ...), groups\nordered by their best-ranked result and results keeping their order\ninside a group, so a heading never repeats. Programs and short lists\nare left as they are.\nA running program filters its own results from what is typed, so its\nrows are never filtered by `like` here. `like` still holds the text a\nprogram started with (the page's current tags, say): filtering by it\nhid the program's row once that text was replaced, and Enter did nothing."
+            },
+            {
+              "kind": "method",
+              "name": "_wholeWordsFirst",
+              "parameters": [
+                {
+                  "name": "list"
+                },
+                {
+                  "name": "where"
+                },
+                {
+                  "name": "like"
+                }
+              ],
+              "description": "Matching is by word start, so \"logo\" also matches \"logout\". Results\nwhere a typed word is a whole word of the option (a \"logo\" tag) go\nahead of ones where it is only the start of a longer word; otherwise\nthe order is kept (haxtheweb/issues#3436)."
             },
             {
               "kind": "method",

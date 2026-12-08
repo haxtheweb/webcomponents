@@ -11,14 +11,6 @@
           "name": "UserScaffoldInstance"
         },
         {
-          "kind": "variable",
-          "name": "USER_PROFILE_VERSION",
-          "type": {
-            "text": "number"
-          },
-          "default": "1"
-        },
-        {
           "kind": "function",
           "name": "milestoneKey",
           "parameters": [
@@ -246,6 +238,16 @@
                   "name": "value"
                 }
               ]
+            },
+            {
+              "kind": "method",
+              "name": "deletePreference",
+              "parameters": [
+                {
+                  "name": "key"
+                }
+              ],
+              "description": "Forget one setting. Elements go through"
             },
             {
               "kind": "method",
@@ -502,7 +504,7 @@
                   "default": "globalThis.localStorage"
                 }
               ],
-              "description": "Copy preferences that elements kept under their own localStorage keys\ninto the profile, once per key. The old keys are left in place and stay\nreadable. Covered: video-player-ad-<source> (audio description per\nvideo), app-hax-darkMode, app-hax-soundStatus."
+              "description": "Move every setting elements kept under their own localStorage keys into\nthe profile: each key named in HAX_PREFERENCES\n(@haxtheweb/utils/lib/user-preferences.js) is copied in when the profile\nhas no value yet, then removed. Returns whether a setting changed."
             },
             {
               "kind": "method",
@@ -584,7 +586,7 @@
             {
               "kind": "method",
               "name": "clearAll",
-              "description": "Forget the whole learner profile on this device (preferences, session\nand every site) and every statement kept for any site. Other long-term\nmemory keys are kept. The next site visit starts a new profile with new\npseudonymous actors."
+              "description": "Forget the whole learner profile on this device (settings, session\nand every site) and every statement kept for any site. My learning calls\nclearAllPreferences() first, so open elements hear each setting go and\nany old per-element keys are removed too. Other long-term\nmemory keys are kept. The next site visit starts a new profile with new\npseudonymous actors."
             },
             {
               "kind": "method",
@@ -722,14 +724,6 @@
       "kind": "javascript-module",
       "path": "lib/user-scaffold-storage.js",
       "declarations": [
-        {
-          "kind": "variable",
-          "name": "LT_MEMORY_KEY",
-          "type": {
-            "text": "string"
-          },
-          "default": "\"user-scaffold-ltMemory\""
-        },
         {
           "kind": "class",
           "description": "Long-term memory in localStorage (the original behaviour)",

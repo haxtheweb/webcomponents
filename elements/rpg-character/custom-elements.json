@@ -1276,6 +1276,17 @@
             },
             {
               "kind": "method",
+              "name": "_sound",
+              "parameters": [
+                {
+                  "name": "sound",
+                  "default": "\"click\""
+                }
+              ],
+              "description": "A HAX sound for every choice: building a character is play. Whoever\nplays HAX's sounds (HAXcms, the workbench) plays it; on a page with\nno one listening it stays quiet."
+            },
+            {
+              "kind": "method",
               "name": "_save"
             },
             {

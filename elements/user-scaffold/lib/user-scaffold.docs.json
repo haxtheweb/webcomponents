@@ -15,9 +15,11 @@
   "demoHtml": "",
   "attributes": [],
   "slots": [],
-  "events": [],
+  "events": [
+    "playaudio"
+  ],
   "hax": {},
-  "surfaceHash": "12268621567b",
+  "surfaceHash": "0ed4104e54ec",
   "walkthroughs": [],
   "videos": [],
   "motion": {
