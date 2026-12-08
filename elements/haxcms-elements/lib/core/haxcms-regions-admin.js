@@ -368,6 +368,8 @@ class HAXCMSRegionsAdmin extends HAXCMSI18NMixin(LitElement) {
         pageId: page ? page.id : null,
       },
       this.t.notOpened.replace("{region}", () => this._label(name)),
+      // room for another page to load before the region is given up on
+      10000,
     );
     globalThis.dispatchEvent(
       new CustomEvent("simple-modal-hide", {
