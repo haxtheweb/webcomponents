@@ -13,7 +13,10 @@ import {
 import { HaxUiAdminControls } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
 import { HaxUiAdminShell } from "@haxtheweb/d-d-d/lib/HaxUiAdminShell.js";
 import { HaxUiAdminIcons } from "@haxtheweb/d-d-d/lib/HaxUiAdminIcons.js";
-import { HaxUiDialogTitlebarStyles } from "@haxtheweb/d-d-d/lib/HaxUiDialogFrame.js";
+import {
+  HaxUiDialogTitlebarStyles,
+  dialogClosedSound,
+} from "@haxtheweb/d-d-d/lib/HaxUiDialogFrame.js";
 import {
   FRAMING_SIZES,
   FRAMING_MIN_SCALE,
@@ -769,6 +772,7 @@ export class ImageFramingDialog extends DDDSuper(I18NMixin(LitElement)) {
   }
 
   _closed() {
+    dialogClosedSound();
     if (this._resolve) this._finish(null);
   }
 }

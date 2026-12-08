@@ -153,6 +153,17 @@ describe("haxcms-goggles eras: each time period's tint and sounds", () => {
     expect(playHaxSound("click", "flash")).to.be.above(0);
   });
 
+  it("plays one sound per action: no doubles, and a close gives way", () => {
+    // two listeners hearing one press: the same sound at once plays once
+    expect(playHaxSound("redo", "neon")).to.be.above(0);
+    expect(playHaxSound("redo", "neon")).to.equal(0);
+    // a dialog closing right after a save or a cancel stays quiet
+    expect(playHaxSound("success", "web")).to.be.above(0);
+    expect(playHaxSound("close", "web")).to.equal(0);
+    // a different sound right away still plays
+    expect(playHaxSound("coin", "web")).to.be.above(0);
+  });
+
   it("has the HAXcms store play the era's sound, today included, with no recordings", async () => {
     const was = { status: store.soundStatus, ready: store.appReady };
     store.soundStatus = true;

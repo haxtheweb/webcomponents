@@ -351,8 +351,16 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
   }
 
   /** collapse the rail to icons, or open it out again */
+  /** a HAX sound, played by whoever plays them (HAXcms, the workbench) */
+  _sound(sound = "click") {
+    globalThis.dispatchEvent(
+      new CustomEvent("playaudio", { detail: { sound: sound } }),
+    );
+  }
+
   toggleRail() {
     this._tip = null;
+    this._sound();
     if (this._narrow) {
       this._railOpen = !this._railOpen;
       return;
@@ -859,6 +867,7 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
     if (!route || route === this.route) {
       return;
     }
+    this._sound();
     this.requestLeave(() => {
       // keyboard and screen reader users land on the new section's heading
       // instead of staying in the rail
@@ -1278,8 +1287,10 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
     const next = new Set(this._expanded);
     if (next.has(route)) {
       next.delete(route);
+      this._sound("close");
     } else {
       next.add(route);
+      this._sound("open");
     }
     this._expanded = next;
     this._saveExpanded();
@@ -1307,6 +1318,7 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
     // a heading on the section's own page: from one of its other screens
     // (Blocks under Features, SEO under Details) go to the page first
     if (this.route === section.route) {
+      this._sound();
       this._reveal(child.anchor, child.key);
       return;
     }

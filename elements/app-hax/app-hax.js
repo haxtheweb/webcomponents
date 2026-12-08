@@ -419,6 +419,26 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
         signal: this.windowControllers.signal,
       },
     );
+    // everything that asks for a HAX sound (Merlin, confirms, System
+    // Settings, the character builder) plays on the workbench too
+    globalThis.addEventListener(
+      "playaudio",
+      (e) => {
+        if (e.detail && e.detail.sound) {
+          this.playSound(e.detail.sound);
+        }
+      },
+      { signal: this.windowControllers.signal },
+    );
+    // a dialog closing gets the quiet close sound (only one that was open:
+    // simple-modal also reports closed when it first renders)
+    globalThis.addEventListener(
+      "simple-modal-opened",
+      () => {
+        this.__modalOpenForSound = true;
+      },
+      { signal: this.windowControllers.signal },
+    );
     globalThis.addEventListener(
       "simple-modal-closed",
       this._simpleModalClosed.bind(this),
@@ -1950,6 +1970,8 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
     // hover already opened it: the click that follows keeps it open
     if (this.userMenuOpen && this.__userMenuHoverOpened) {
       this.__userMenuHoverOpened = false;
+      // the press still clicks
+      store.appEl.playSound("click");
       return;
     }
     this.__userMenuHoverOpened = false;
@@ -2285,11 +2307,13 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       e.preventDefault();
       e.stopPropagation();
     }
+    this.playSound("click");
     this.closeMenu();
     this._systemSettingsGuard(() => this.openMySettings());
   }
 
   _logoutGuarded() {
+    this.playSound("click");
     this.closeMenu();
     this._systemSettingsGuard(() => this.logout());
   }
@@ -2499,6 +2523,10 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
   }
 
   _simpleModalClosed() {
+    if (this.__modalOpenForSound) {
+      this.__modalOpenForSound = false;
+      this.playSound("close");
+    }
     this._syncAdminDocked();
     const hasSystemSettingsContext =
       (typeof this.__currentAdminRoutePath === "string" &&
@@ -2572,6 +2600,7 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       e.preventDefault();
       e.stopPropagation();
     }
+    this.playSound("click");
     this.openSystemSettings(false);
   }
 

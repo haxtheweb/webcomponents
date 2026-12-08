@@ -4229,6 +4229,8 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     // hover already opened it: the click that follows keeps it open
     if (this.userMenuOpen && this.__userMenuHoverOpened) {
       this.__userMenuHoverOpened = false;
+      // the press still clicks
+      store.playSound("click");
       return;
     }
     this.__userMenuHoverOpened = false;
@@ -5193,7 +5195,11 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
         break;
       case "content-edit":
       case "content-map":
-      case "content-add":
+      case "content-add": {
+        // switching panels while the tray is open clicks; opening or
+        // closing the tray already plays its own open / close
+        const wasOpen = !HAXStore.haxTray.collapsed;
+        const wasDetail = HAXStore.haxTray.trayDetail;
         if (HAXStore.haxTray.trayDetail == exec) {
           HAXStore.haxTray.collapsed = !HAXStore.haxTray.collapsed;
         } else {
@@ -5204,15 +5210,21 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
           HAXStore.haxTray.trayDetail = "no-active-tray";
         } else {
           HAXStore.haxTray.trayDetail = exec;
+          if (wasOpen && wasDetail !== exec) {
+            store.playSound("click");
+          }
         }
         break;
+      }
       case "undo":
         HAXStore.activeHaxBody.undo();
         break;
       case "redo":
         HAXStore.activeHaxBody.redo();
         break;
-      case "view-source":
+      case "view-source": {
+        const wasOpen = !HAXStore.haxTray.collapsed;
+        const wasDetail = HAXStore.haxTray.trayDetail;
         HAXStore.haxTray.shadowRoot.querySelector("#view-source").openSource();
         if (HAXStore.haxTray.trayDetail == exec) {
           HAXStore.haxTray.collapsed = !HAXStore.haxTray.collapsed;
@@ -5220,7 +5232,11 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
           HAXStore.haxTray.collapsed = false;
         }
         HAXStore.haxTray.trayDetail = exec;
+        if (wasOpen && !HAXStore.haxTray.collapsed && wasDetail !== exec) {
+          store.playSound("click");
+        }
         break;
+      }
     }
   }
 
@@ -11563,9 +11579,11 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
 
   _sitesDashboardLinkClick(e) {
     if (this.__sitesLinkAllowed) {
+      // the guard let the link through: it clicked when it was first pressed
       this.__sitesLinkAllowed = false;
       return;
     }
+    store.playSound("click");
     const shell = this.__siteAdminShell;
     if (
       !this.adminDocked ||
@@ -11580,16 +11598,21 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       link.click();
     });
   }
+  // the user menu's items click like the site settings menu's do
   _openMyLearningGuarded(e) {
+    store.playSound("click");
     this._siteAdminGuard(() => this._openMyLearning(e));
   }
   _openMySettingsGuarded(e) {
+    store.playSound("click");
     this._siteAdminGuard(() => this._openMySettings(e));
   }
   _openCharacterBuilderGuarded(e) {
+    store.playSound("click");
     this._siteAdminGuard(() => this._openCharacterBuilder(e));
   }
   _logoutGuarded(_e) {
+    store.playSound("click");
     this._siteAdminGuard(() => this._logout());
   }
   /**

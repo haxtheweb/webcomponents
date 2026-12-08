@@ -5,7 +5,10 @@
 import { LitElement, html, css, nothing } from "lit";
 import { HaxUiAdminStyles } from "@haxtheweb/d-d-d/lib/HaxUiAdminStyles.js";
 import { HaxUiAdminIcons } from "@haxtheweb/d-d-d/lib/HaxUiAdminIcons.js";
-import { HaxUiDialogTitlebarStyles } from "@haxtheweb/d-d-d/lib/HaxUiDialogFrame.js";
+import {
+  HaxUiDialogTitlebarStyles,
+  dialogClosedSound,
+} from "@haxtheweb/d-d-d/lib/HaxUiDialogFrame.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
 
@@ -256,7 +259,11 @@ export class AppHaxImportUrlDialog extends LitElement {
   render() {
     const l = this.labels || {};
     return html`
-      <dialog aria-labelledby="title" @cancel="${this._cancel}">
+      <dialog
+        aria-labelledby="title"
+        @cancel="${this._cancel}"
+        @close="${dialogClosedSound}"
+      >
         <div class="hax-ui-dialog-titlebar">
           <h2 id="title" class="hax-ui-dialog-title">${l.title}</h2>
           <button

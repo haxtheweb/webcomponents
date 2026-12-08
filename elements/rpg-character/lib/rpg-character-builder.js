@@ -1103,7 +1103,19 @@ class RpgCharacterBuilder extends I18NMixin(DDD) {
     return `<rpg-character code="${this.code}"${this.walking ? " walking" : ""}></rpg-character>`;
   }
 
+  /**
+   * A HAX sound for every choice: building a character is play. Whoever
+   * plays HAX's sounds (HAXcms, the workbench) plays it; on a page with
+   * no one listening it stays quiet.
+   */
+  _sound(sound = "click") {
+    globalThis.dispatchEvent(
+      new CustomEvent("playaudio", { detail: { sound: sound } }),
+    );
+  }
+
   _save() {
+    this._sound("success");
     this.dispatchEvent(
       new CustomEvent("rpg-character-builder-save", {
         bubbles: true,
@@ -1150,6 +1162,7 @@ class RpgCharacterBuilder extends I18NMixin(DDD) {
   /** go back to the code before the last change */
   undo() {
     if (this._history.length) {
+      this._sound("undo");
       const code = this._history[this._history.length - 1];
       this._history = this._history.slice(0, -1);
       this.code = code;
@@ -1192,6 +1205,7 @@ class RpgCharacterBuilder extends I18NMixin(DDD) {
   }
 
   randomize() {
+    this._sound("achievement");
     const pick = (list) => list[Math.floor(Math.random() * list.length)];
     const character = traitsFromSeed(Math.random().toString(36).substring(2));
     character.base = Number(character.base);
@@ -1208,6 +1222,7 @@ class RpgCharacterBuilder extends I18NMixin(DDD) {
     try {
       await globalThis.navigator.clipboard.writeText(text);
       this.status = this.t.copied;
+      this._sound("coin");
     } catch {
       // clipboard blocked: show it so it can be copied by hand
       this.status = text;
@@ -1469,6 +1484,9 @@ class RpgCharacterBuilder extends I18NMixin(DDD) {
   }
 
   _setTab(id) {
+    if (id !== this.tab) {
+      this._sound();
+    }
     this.tab = id;
     this._section = 0;
     this._offset = 0;
@@ -1500,6 +1518,7 @@ class RpgCharacterBuilder extends I18NMixin(DDD) {
     if (offset === this._offset) {
       return;
     }
+    this._sound();
     this._slide = offset > this._offset ? 1 : -1;
     this._offset = offset;
     this._untry();
@@ -1542,6 +1561,9 @@ class RpgCharacterBuilder extends I18NMixin(DDD) {
 
   _pick(option, section) {
     const result = this._result(option, section);
+    // putting something on is a coin; taking it off (or switching a
+    // toggle off) is a plain click
+    this._sound(result.removed || result.on === false ? "click" : "coin");
     if (option.walking) {
       this.walking = result.walking;
       this._untry();
@@ -1683,6 +1705,7 @@ class RpgCharacterBuilder extends I18NMixin(DDD) {
           aria-pressed="${this.walking ? "true" : "false"}"
           @click="${() => {
             this.walking = !this.walking;
+            this._sound(this.walking ? "open" : "close");
           }}"
         >
           ${this.walking ? this.t.stopWalking : this.t.walk}
@@ -1694,6 +1717,7 @@ class RpgCharacterBuilder extends I18NMixin(DDD) {
           aria-controls="sharebox"
           @click="${() => {
             this._share = !this._share;
+            this._sound(this._share ? "open" : "close");
           }}"
         >
           ${this.actions ? this.t.codeAndEmbed : this.t.share}
@@ -1781,6 +1805,9 @@ class RpgCharacterBuilder extends I18NMixin(DDD) {
                     class="seg"
                     aria-pressed="${i === this._section ? "true" : "false"}"
                     @click="${() => {
+                      if (i !== this._section) {
+                        this._sound();
+                      }
                       this._section = i;
                       this._offset = 0;
                       this._untry();
@@ -1941,6 +1968,7 @@ class RpgCharacterBuilder extends I18NMixin(DDD) {
             @focus="${() => this._swatchTry(side, i)}"
             @blur="${this._untry}"
             @click="${() => {
+              this._sound("coin");
               this._set(side.slot, i);
               this.status = this._fill(this.t.picked, {
                 section: side.name,

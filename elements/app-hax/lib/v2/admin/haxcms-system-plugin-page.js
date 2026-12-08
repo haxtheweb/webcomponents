@@ -28,7 +28,10 @@ import {
   HaxUiAdminIcons,
 } from "@haxtheweb/d-d-d/lib/HaxUiAdminStyles.js";
 import { HaxUiAdminSimpleFields } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
-import { HaxUiDialogTitlebarStyles } from "@haxtheweb/d-d-d/lib/HaxUiDialogFrame.js";
+import {
+  HaxUiDialogTitlebarStyles,
+  dialogClosedSound,
+} from "@haxtheweb/d-d-d/lib/HaxUiDialogFrame.js";
 
 /** HAXSchema inputMethod -> simple-fields-field type; others are shown, not edited */
 const FIELD_TYPES = {
@@ -1261,6 +1264,7 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
     return html`<dialog
       id="confirm"
       role="alertdialog"
+      @close="${dialogClosedSound}"
       aria-labelledby="confirm-title"
       aria-describedby="confirm-text"
       @cancel="${(e) => {

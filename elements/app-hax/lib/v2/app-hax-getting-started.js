@@ -10,6 +10,7 @@ import { HaxUiAdminStyles } from "@haxtheweb/d-d-d/lib/HaxUiAdminStyles.js";
 import {
   HaxUiDialogTitlebarStyles,
   presentWebDialogSurface,
+  dialogClosedSound,
 } from "@haxtheweb/d-d-d/lib/HaxUiDialogFrame.js";
 import "web-dialog/index.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
@@ -2115,6 +2116,7 @@ export class AppHaxGettingStarted extends I18NMixin(DDDSuper(LitElement)) {
   }
 
   _onClose() {
+    dialogClosedSound();
     // Esc or the backdrop: closing counts as skipping, so it does not nag
     if (this.open) {
       this.closeTour("skipped");

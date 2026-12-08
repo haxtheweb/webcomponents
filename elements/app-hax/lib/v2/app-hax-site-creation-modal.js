@@ -9,6 +9,7 @@ import { HaxUiAdminTokens } from "@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js";
 import {
   HaxUiDialogTitlebarStyles,
   presentWebDialogSurface,
+  dialogClosedSound,
 } from "@haxtheweb/d-d-d/lib/HaxUiDialogFrame.js";
 import { HaxUiAdminSimpleFields } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
@@ -2209,7 +2210,10 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
         role="dialog"
         aria-label="${this._getDialogLabel()}"
         @open="${this._onDialogOpened}"
-        @close="${this.handleModalClosed}"
+        @close="${(e) => {
+          dialogClosedSound();
+          this.handleModalClosed(e);
+        }}"
       >
         <div class="modal-header hax-ui-dialog-titlebar">
           <h2 class="modal-title hax-ui-dialog-title">

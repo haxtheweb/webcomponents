@@ -8,6 +8,7 @@ import { HaxUiAdminTokens } from "@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js";
 import {
   HaxUiDialogTitlebarStyles,
   presentWebDialogSurface,
+  dialogClosedSound,
 } from "@haxtheweb/d-d-d/lib/HaxUiDialogFrame.js";
 import { HaxUiAdminSimpleFields } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
@@ -684,6 +685,7 @@ export class AppHaxDesignBrowser extends I18NMixin(DDDSuper(LitElement)) {
         role="dialog"
         aria-label="${this.t.browseTitle}"
         @close=${() => {
+          dialogClosedSound();
           this.open = false;
         }}
       >

@@ -281,6 +281,38 @@ describe("rpg-character-builder", () => {
     expect(saved).to.equal(el.code);
   });
 
+  it("plays a HAX sound for every choice", async () => {
+    const el = await fixture(
+      html`<rpg-character-builder seed="btopro"></rpg-character-builder>`,
+    );
+    await settled(el);
+    const heard = [];
+    const listen = (e) => heard.push(e.detail.sound);
+    globalThis.addEventListener("playaudio", listen);
+    try {
+      // putting a hat on is a coin, taking it off a plain click
+      (await showTile(el, "hat", "hat-wizard")).click();
+      await settled(el);
+      (await showTile(el, "hat", "hat-wizard")).click();
+      await settled(el);
+      expect(heard.slice(-2)).to.deep.equal(["coin", "click"]);
+      // changing tab clicks; the tab already open is quiet
+      heard.length = 0;
+      el._setTab("effects");
+      el._setTab("effects");
+      expect(heard).to.deep.equal(["click"]);
+      // surprise me, undo and save each have their own
+      heard.length = 0;
+      el.randomize();
+      el.undo();
+      await settled(el);
+      el._save();
+      expect(heard).to.deep.equal(["achievement", "undo", "success"]);
+    } finally {
+      globalThis.removeEventListener("playaudio", listen);
+    }
+  });
+
   it("passes the a11y audit", async () => {
     const el = await fixture(
       html`<rpg-character-builder seed="btopro"></rpg-character-builder>`,
