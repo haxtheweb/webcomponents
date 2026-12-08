@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "demo-site-footer",
+      "title": "Site footer",
+      "location": "regions/demo-site-footer.html",
+      "order": 0,
+      "metadata": {
+        "region": "footerPrimary",
+        "visibility": "everywhere",
+        "page": null
+      }
+    },
+    {
+      "id": "demo-footer-contact",
+      "title": "Contact",
+      "location": "regions/demo-footer-contact.html",
+      "order": 1,
+      "metadata": {
+        "region": "footerPrimary",
+        "visibility": "everywhere",
+        "page": null
+      }
+    },
+    {
+      "id": "demo-legal",
+      "title": "Legal",
+      "location": "regions/demo-legal.html",
+      "order": 0,
+      "metadata": {
+        "region": "footerSecondary",
+        "visibility": "everywhere",
+        "page": null
+      }
+    },
+    {
+      "id": "demo-what-is-hax-banner",
+      "title": "What is HAX? banner",
+      "location": "regions/demo-what-is-hax-banner.html",
+      "order": 0,
+      "metadata": {
+        "region": "contentTop",
+        "visibility": "pageAndChildren",
+        "page": "item-06108b56-48b5-4c50-b262-81659edc750e"
+      }
+    },
+    {
+      "id": "demo-welcome-next",
+      "title": "Welcome next steps",
+      "location": "regions/demo-welcome-next.html",
+      "order": 0,
+      "metadata": {
+        "region": "contentBottom",
+        "visibility": "page",
+        "page": "item-8a5bf844-d498-4f75-bf96-110eaedb42d9"
+      }
+    },
+    {
+      "id": "demo-orphan",
+      "title": "Orphaned record",
+      "location": "regions/demo-orphan.html",
+      "order": 0,
+      "metadata": {
+        "region": "contentTop",
+        "visibility": "page",
+        "page": "item-not-in-this-site"
+      }
+    }
+  ]
+}
