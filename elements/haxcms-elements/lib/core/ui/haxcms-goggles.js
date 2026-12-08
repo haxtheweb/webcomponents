@@ -453,6 +453,11 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
         "Copy was blocked by the browser. Select the text instead.",
       flaggedSay:
         "Flagged {tag}. Describe what you saw or what you wish it did.",
+      flagWholeSay:
+        "Reporting the whole screen. Describe what you saw, or click a piece of the page to point at just that.",
+      pointAtPiece: "Click anything on the page to point at just that piece.",
+      wholeScreenInstead: "Whole screen instead",
+      seeAllOpenIssues: "See open issues",
       theirStoryOnHax: "Their story on hax.cloud",
       everythingTheyMade: "Everything they made",
       drawnInside: "drawn inside",
@@ -705,6 +710,9 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
       // a form belongs to its lens: another lens closes it
       if (this.lens !== "flag" || !this.lensOn) {
         this._closeIssue();
+      } else if (!this._issue && this.phase === "") {
+        // Flag starts on the report itself, about the whole screen
+        this._openIssue(null);
       }
       this._holdLang(this.lens === "translate");
       if (this.lens === "translate" && this.lensOn) {
@@ -726,6 +734,23 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
       }
       this._reflow();
     }
+    // a Merlin shortcut asked for a kind of report while Flag was already on
+    if (
+      s.on &&
+      was &&
+      s.lensOn &&
+      s.lens === "flag" &&
+      s.flagKind &&
+      s.flagKind !== this._askedKind &&
+      FLAG_KINDS.indexOf(s.flagKind) !== -1
+    ) {
+      if (this._issue) {
+        this._issueField("kind", s.flagKind);
+      } else if (this.phase === "") {
+        this._openIssue(null);
+      }
+    }
+    this._askedKind = s.flagKind;
   }
   _still() {
     return !!(
@@ -898,6 +923,11 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
       () => {
         this.phase = "";
         this._markAway(false);
+        // put on with Flag: the report opens once they are on, so the
+        // goggles' own animation is not what gets reported
+        if (this.on && this.lensOn && this.lens === "flag" && !this._issue) {
+          this._openIssue(null);
+        }
       },
       still ? 0 : 1700,
     );
@@ -1022,7 +1052,11 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
   }
   get looking() {
     return (
-      this.on && this.lensOn && this.phase === "" && !this._issue && !this._tx
+      this.on &&
+      this.lensOn &&
+      this.phase === "" &&
+      (!this._issue || !!this._issue.whole) &&
+      !this._tx
     );
   }
 
@@ -2201,8 +2235,28 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
   }
 
   /* ---------- flag it ---------- */
+  /**
+   * The Flag form. With no piece (`comp` null) the report is about the whole
+   * screen, which is where Flag starts; clicking a piece of the page then
+   * points the same report at just that piece, keeping what was written.
+   */
   _openIssue(comp) {
-    const r = comp.getBoundingClientRect();
+    const whole = !comp;
+    const host = whole ? this._contentHost() : null;
+    const prev = this._issue;
+    if (prev) {
+      this._closeIssue();
+    }
+    const r = whole
+      ? {
+          left: 0,
+          top: 0,
+          right: globalThis.innerWidth,
+          bottom: globalThis.innerHeight,
+          width: globalThis.innerWidth,
+          height: globalThis.innerHeight,
+        }
+      : comp.getBoundingClientRect();
     const boxes = [];
     const walk = (root, depth) => {
       if (depth > 5 || boxes.length > 70) {
@@ -2239,7 +2293,7 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
         walk(k, depth + 1);
       });
     };
-    walk(comp, 0);
+    walk(whole ? globalThis.document.body : comp, 0);
     const store =
       globalThis.HAXCMS && globalThis.HAXCMS.instance
         ? globalThis.HAXCMS.instance.store
@@ -2255,17 +2309,22 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
     const dark =
       globalThis.matchMedia &&
       globalThis.matchMedia("(prefers-color-scheme: dark)").matches;
-    const credits = this._credits(comp.localName);
-    const anatomy = this._anatomy({ comp: comp, node: comp });
+    const credits = whole ? null : this._credits(comp.localName);
+    const anatomy = whole
+      ? { file: "", markup: "" }
+      : this._anatomy({ comp: comp, node: comp });
     this._issue = {
+      // what they already chose and wrote carries over to the new subject;
       // a Merlin shortcut ("Community: Request a feature") picks the kind
-      kind:
-        FLAG_KINDS.indexOf(GogglesState.flagKind) !== -1
+      kind: prev
+        ? prev.kind
+        : FLAG_KINDS.indexOf(GogglesState.flagKind) !== -1
           ? GogglesState.flagKind
           : "bug",
-      title: "",
-      notes: "",
-      tag: comp.localName,
+      title: prev ? prev.title : "",
+      notes: prev ? prev.notes : "",
+      whole: whole,
+      tag: whole ? "" : comp.localName,
       file: anatomy.file,
       w: Math.round(r.width),
       h: Math.round(r.height),
@@ -2294,26 +2353,27 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
       shot: { state: "developing" },
       attach: "whole",
       shotCopied: false,
-      path: elementPath(comp),
+      path: whole ? [] : elementPath(comp),
       lang:
         I18NManagerStore.lang || globalThis.document.documentElement.lang || "",
       build: MAKERS.sha ? "master at " + MAKERS.sha : "",
       errors: this._errors.slice(-5),
       findings: [],
       check: "",
-      scope: "block",
-      pageHost: this._pageHost(comp),
+      scope: whole ? (host ? "page" : "none") : "block",
+      pageHost: whole ? host : this._pageHost(comp),
       replay: null,
     };
-    this._comp = comp;
+    // the whole screen's checks and replay come from the page content
+    this._comp = whole ? host : comp;
     this._copied = false;
-    if (this._issue.kind === "a11y") {
+    if (this._issue.kind === "a11y" && this._comp) {
       // the same checks as choosing "I can't use it" in the form
       this._issueField("kind", "a11y");
     }
     this._develop(comp, this._issue.id);
     this._pack(this._issue.id);
-    if (!anatomy.file) {
+    if (!whole && !anatomy.file) {
       // flagged before the makers data arrived: fill in source and makers once it does
       loadMakers().then(() => {
         if (
@@ -2331,7 +2391,9 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
         }
       });
     }
-    this._status = this.t.flaggedSay.replace("{tag}", comp.localName);
+    this._status = whole
+      ? this.t.flagWholeSay
+      : this.t.flaggedSay.replace("{tag}", comp.localName);
     this.updateComplete.then(() => {
       const f = this.shadowRoot.querySelector("#issue-title");
       if (f) {
@@ -2339,7 +2401,7 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
       }
     });
   }
-  /** a picture of the screen as it is now, with the flagged piece outlined, plus a crop of just that piece */
+  /** a picture of the screen as it is now, with the flagged piece outlined, plus a crop of just that piece; with no piece, just the screen */
   async _develop(comp, id) {
     const current = () => this._issue && this._issue.id === id;
     const fail = (why) => {
@@ -2351,12 +2413,36 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
       }
     };
     try {
-      const r = comp.getBoundingClientRect();
       const lib = await import("./haxcms-goggles-screenshot.js");
       const canvas = await lib.captureViewport({ exclude: [this] });
       if (!current()) {
         return;
       }
+      const blobOf = (c) => new Promise((done) => c.toBlob(done, "image/png"));
+      const pack = (blob, c) => ({
+        blob: blob,
+        url: globalThis.URL.createObjectURL(blob),
+        w: c.width,
+        h: c.height,
+        kb: Math.max(Math.round(blob.size / 1024), 1),
+      });
+      if (!comp) {
+        const screen = await blobOf(canvas);
+        if (!screen) {
+          fail("empty");
+          return;
+        }
+        if (!current()) {
+          return;
+        }
+        const shot = pack(screen, canvas);
+        this._issue = Object.assign({}, this._issue, {
+          shot: { state: "ready", whole: shot, piece: shot },
+        });
+        this._status = this.t.shotReadySay;
+        return;
+      }
+      const r = comp.getBoundingClientRect();
       const k = canvas.width / globalThis.innerWidth;
       const ctx = canvas.getContext("2d");
       const box = {
@@ -2395,14 +2481,6 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
           crop.width,
           crop.height,
         );
-      const blobOf = (c) => new Promise((done) => c.toBlob(done, "image/png"));
-      const pack = (blob, c) => ({
-        blob: blob,
-        url: globalThis.URL.createObjectURL(blob),
-        w: c.width,
-        h: c.height,
-        kb: Math.max(Math.round(blob.size / 1024), 1),
-      });
       const whole = await blobOf(canvas);
       const piece = await blobOf(crop);
       if (!whole || !piece) {
@@ -2428,7 +2506,9 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
     const i = this._issue;
     if (i && i.shot && i.shot.state === "ready") {
       globalThis.URL.revokeObjectURL(i.shot.whole.url);
-      globalThis.URL.revokeObjectURL(i.shot.piece.url);
+      if (i.shot.piece !== i.shot.whole) {
+        globalThis.URL.revokeObjectURL(i.shot.piece.url);
+      }
     }
     this._issue = null;
   }
@@ -2484,7 +2564,9 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
       lines.push("### Failing check", f.check, "");
     }
     lines.push("### Element", f.element, "", "### Context", f.context, "");
-    lines.push("### Markup", "```html", i.markup, "```", "");
+    if (i.markup) {
+      lines.push("### Markup", "```html", i.markup, "```", "");
+    }
     if (r && r.packed) {
       lines.push("### Replay", replayLink(r.packed), "");
     }
@@ -2504,7 +2586,7 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
     const i = this._issue;
     const r = i.replay;
     return issueUrl(i, {
-      markup: "```html\n" + i.markup + "\n```",
+      markup: i.markup ? "```html\n" + i.markup + "\n```" : "",
       replay:
         r && r.packed && r.packed.length <= INLINE_BUNDLE
           ? "Open in Make (browser.hax.cloud): " + replayLink(r.packed)
@@ -2595,7 +2677,7 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
     const url = globalThis.URL.createObjectURL(blob);
     const a = globalThis.document.createElement("a");
     a.href = url;
-    a.download = "goggles-replay-" + i.tag + ".txt";
+    a.download = "goggles-replay-" + (i.tag || "screen") + ".txt";
     this.shadowRoot.appendChild(a);
     a.click();
     a.remove();
@@ -3001,7 +3083,7 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
       width="${Math.round(i.w * scale)}"
       height="${Math.round(i.h * scale)}"
       role="img"
-      aria-label="${this.t.xraySnapshotOf.replace("{tag}", i.tag)}"
+      aria-label="${i.whole ? this.t.wholeScreen : this.t.xraySnapshotOf.replace("{tag}", i.tag)}"
     >
       <rect x="0" y="0" width="${i.w}" height="${i.h}" class="plate"></rect>
       ${i.boxes.map((b) => svg`<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" class="${b.c ? "bone strong" : "bone"}" vector-effect="non-scaling-stroke"></rect>`)}
@@ -3024,20 +3106,28 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
       </figure>`;
     }
     const pick = i.shot[i.attach];
-    return html`${this._renderChoices("attach", this.t.shotToAttach, [
-        {
-          value: "whole",
-          icon: "hardware:desktop-windows",
-          label: this.t.wholeScreen,
-        },
-        { value: "piece", icon: "image:crop", label: this.t.justThisPiece },
-      ])}
+    return html`${
+        i.whole
+          ? nothing
+          : this._renderChoices("attach", this.t.shotToAttach, [
+              {
+                value: "whole",
+                icon: "hardware:desktop-windows",
+                label: this.t.wholeScreen,
+              },
+              {
+                value: "piece",
+                icon: "image:crop",
+                label: this.t.justThisPiece,
+              },
+            ])
+      }
       <figure class="shot">
         <img
           src="${pick.url}"
           width="${pick.w}"
           height="${pick.h}"
-          alt="${i.attach === "whole" ? this.t.shotAltWhole.replace("{tag}", i.tag) : this.t.shotAltPiece.replace("{tag}", i.tag)}"
+          alt="${i.whole ? this.t.wholeScreen : i.attach === "whole" ? this.t.shotAltWhole.replace("{tag}", i.tag) : this.t.shotAltPiece.replace("{tag}", i.tag)}"
         />
         <figcaption>
           ${this.t.shotCaption.replace("{w}", pick.w).replace("{h}", pick.h).replace("{kb}", pick.kb)}
@@ -3062,7 +3152,21 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
         <simple-icon-lite icon="icons:flag"></simple-icon-lite>
         ${this.t.lensFlag}
       </p>
-      <h2 id="issue-heading">&lt;${i.tag}&gt;</h2>
+      <h2 id="issue-heading">
+        ${i.whole ? this.t.wholeScreen : html`&lt;${i.tag}&gt;`}
+      </h2>
+      ${
+        i.whole
+          ? html`<p class="hint">${this.t.pointAtPiece}</p>`
+          : html`<div class="actions tight">
+              <button type="button" @click="${() => this._openIssue(null)}">
+                <simple-icon-lite
+                  icon="hardware:desktop-windows"
+                ></simple-icon-lite
+                >${this.t.wholeScreenInstead}
+              </button>
+            </div>`
+      }
       ${this._renderChoices("kind", this.t.whatIsThis, [
         { value: "bug", icon: "icons:bug-report", label: this.t.needsFixing },
         {
@@ -3080,7 +3184,7 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
       <p class="hint">
         ${this.t.alreadyReported}
         <a href="${openIssuesUrl(i.tag)}" target="_blank" rel="noopener"
-          >${this.t.seeOpenIssues.replace("{tag}", i.tag)}</a
+          >${i.whole ? this.t.seeAllOpenIssues : this.t.seeOpenIssues.replace("{tag}", i.tag)}</a
         >
       </p>
       <simple-fields-field
@@ -3116,20 +3220,24 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
             <dt>${this.t.viewport}</dt>
             <dd>${i.viewport}, ${i.scheme}</dd>
           </div>
-          <div>
-            <dt>${this.t.pathLabel}</dt>
-            <dd>${pathText(i.path)}</dd>
-          </div>
-          <div>
-            <dt>${this.t.source}</dt>
-            <dd>${i.file ? "elements/" + i.file : this.t.unknown}</dd>
-          </div>
-          <div>
-            <dt>${this.t.lensMakers}</dt>
-            <dd>
-              ${i.makers.length ? i.makers.slice(0, 4).join(", ") : this.t.unknown}
-            </dd>
-          </div>
+          ${
+            i.whole
+              ? nothing
+              : html`<div>
+                    <dt>${this.t.pathLabel}</dt>
+                    <dd>${pathText(i.path)}</dd>
+                  </div>
+                  <div>
+                    <dt>${this.t.source}</dt>
+                    <dd>${i.file ? "elements/" + i.file : this.t.unknown}</dd>
+                  </div>
+                  <div>
+                    <dt>${this.t.lensMakers}</dt>
+                    <dd>
+                      ${i.makers.length ? i.makers.slice(0, 4).join(", ") : this.t.unknown}
+                    </dd>
+                  </div>`
+          }
         </dl>
       </div>
       <div class="actions">
@@ -3723,7 +3831,7 @@ ${issue.body}</pre>
   }
   /** what each kind of report adds: the docs, the language and text, or the failed checks */
   _renderKindExtras(i) {
-    if (i.kind === "docs") {
+    if (i.kind === "docs" && i.tag) {
       const d = this._docsFor(i.tag);
       const readme = this._readmeUrl(i.tag);
       return html`<div class="kind-extra">
@@ -3754,9 +3862,9 @@ ${issue.body}</pre>
   }
   /** the replay: pick its scope, see exactly what is sent, download it when too big for the link */
   _renderReplay(i) {
-    const options = [
-      { value: "block", icon: "image:crop", label: this.t.replayBlock },
-    ];
+    const options = i.whole
+      ? []
+      : [{ value: "block", icon: "image:crop", label: this.t.replayBlock }];
     if (i.pageHost) {
       options.push({
         value: "page",

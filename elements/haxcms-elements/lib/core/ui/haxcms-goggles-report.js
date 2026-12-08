@@ -40,8 +40,11 @@ export const INLINE_BUNDLE = 2400;
  */
 export function reportTitle(kind, tag, summary) {
   const word = (REPORT_KINDS[kind] || REPORT_KINDS.bug).word;
+  // no tag: a report about the whole screen
   return (
-    "`" + tag + "` " + word + ": " + ((summary || "").trim() || "needs a look")
+    (tag ? "`" + tag + "` " + word : "Screen " + word) +
+    ": " +
+    ((summary || "").trim() || "needs a look")
   );
 }
 
@@ -345,16 +348,17 @@ export function issueFields(i) {
   }
   const fields = {
     description: i.notes || "",
-    element:
-      "- Tag: `" +
-      i.tag +
-      "`" +
-      (i.file ? " (elements/" + i.file + ")" : "") +
-      "\n- Path: " +
-      pathText(i.path) +
-      "\n- Pointer: `" +
-      JSON.stringify(i.path) +
-      "`",
+    element: i.whole
+      ? "- The whole screen (no single piece picked)"
+      : "- Tag: `" +
+        i.tag +
+        "`" +
+        (i.file ? " (elements/" + i.file + ")" : "") +
+        "\n- Path: " +
+        pathText(i.path) +
+        "\n- Pointer: `" +
+        JSON.stringify(i.path) +
+        "`",
     context: context.join("\n"),
   };
   if (i.kind === "a11y" && i.check) {

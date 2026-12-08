@@ -9,6 +9,7 @@ import {
   markText,
   parseMark,
   replayLink,
+  issueFields,
   issueUrl,
   openIssuesUrl,
   packBundle,
@@ -62,6 +63,13 @@ describe("haxcms-goggles reports", () => {
     );
     expect(reportTitle("a11y", "video-player", "")).to.equal(
       "`video-player` a11y: needs a look",
+    );
+    // no tag: a report about the whole screen
+    expect(reportTitle("bug", "", "Menu covers the page")).to.equal(
+      "Screen bug: Menu covers the page",
+    );
+    expect(issueFields(issue({ whole: true, tag: "" })).element).to.equal(
+      "- The whole screen (no single piece picked)",
     );
   });
 
