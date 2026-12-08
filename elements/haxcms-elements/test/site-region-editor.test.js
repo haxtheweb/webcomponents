@@ -275,3 +275,113 @@ describe("site-region edit control", () => {
     ).to.equal(null);
   });
 });
+
+describe("site-region-editor and the top bar's Save and Cancel", () => {
+  let saved;
+  let calls;
+  beforeEach(() => {
+    saved = {
+      regionRecords: store.regionRecords,
+      regionEditing: store.regionEditing,
+      load: store.loadRegionRecords,
+      call: MicroFrontendRegistry.call,
+      context: globalThis.HAXCMSContext,
+      haxEditMode: HAXStore.editMode,
+      haxBody: HAXStore.activeHaxBody,
+      toast: store.toast,
+      sound: store.playSound,
+    };
+    store.regionRecords = RECORDS.map((r) => Object.assign({}, r));
+    store.loadRegionRecords = () => Promise.resolve(store.regionRecords);
+    store.toast = () => {};
+    store.playSound = () => {};
+    globalThis.HAXCMSContext = "";
+    calls = [];
+    MicroFrontendRegistry.call = async (name) => {
+      calls.push(name);
+      return { status: 200, data: {} };
+    };
+  });
+  afterEach(() => {
+    store.regionRecords = saved.regionRecords;
+    store.regionEditing = saved.regionEditing;
+    store.loadRegionRecords = saved.load;
+    store.toast = saved.toast;
+    store.playSound = saved.sound;
+    MicroFrontendRegistry.call = saved.call;
+    globalThis.HAXCMSContext = saved.context;
+    HAXStore.editMode = saved.haxEditMode;
+    HAXStore.activeHaxBody = saved.haxBody;
+  });
+
+  async function open() {
+    const el = await fixture(
+      html`<site-region-editor name="footerPrimary"></site-region-editor>`,
+    );
+    el.pageId = "about";
+    await el.open(RECORDS.map((r) => Object.assign({}, r)));
+    return el;
+  }
+
+  it("never empties a record HAX has not loaded yet", async () => {
+    const el = await open();
+    // Save pressed before the content has reached HAX
+    el._rows.forEach((row) => {
+      row.imported = false;
+    });
+    el._rowChanged(el._rows[0], "title", "Renamed early");
+    const writes = await el._changes();
+    expect(writes.length).to.equal(1);
+    expect(writes[0].record.content).to.equal("<p>Call 555-0100</p>");
+    el._cancel();
+  });
+
+  it("has no Save, Cancel or Blocks of its own", async () => {
+    const el = await open();
+    await el.updateComplete;
+    ["save", "cancel", "blocks"].forEach((name) => {
+      expect(
+        el.shadowRoot.querySelector(
+          `[data-testid="site-region-editor-${name}"]`,
+        ),
+        name,
+      ).to.equal(null);
+    });
+    expect(
+      el.shadowRoot.querySelector('[data-testid="site-region-editor-add"]'),
+    ).to.not.equal(null);
+    el._cancel();
+  });
+
+  it("saves on haxcms-region-save and closes", async () => {
+    const el = await open();
+    el._rowChanged(el._rows[0], "title", "From the bar");
+    let closed = null;
+    el.addEventListener("site-region-editor-closed", (e) => {
+      closed = e.detail;
+    });
+    globalThis.dispatchEvent(new CustomEvent("haxcms-region-save"));
+    await waitUntil(() => closed !== null, "closed by the bar's Save");
+    expect(closed).to.deep.equal({ saved: true });
+    expect(calls).to.deep.equal(["@site/saveEntityRecord"]);
+    expect(store.regionEditing).to.equal(null);
+  });
+
+  it("cancels on haxcms-region-cancel, and stops listening once closed", async () => {
+    const el = await open();
+    let closes = 0;
+    el.addEventListener("site-region-editor-closed", () => {
+      closes++;
+    });
+    globalThis.dispatchEvent(new CustomEvent("haxcms-region-cancel"));
+    expect(closes).to.equal(1);
+    expect(store.regionEditing).to.equal(null);
+    // nothing listens now: no second close, nothing written (a save
+    // would call the registry before its first await returns)
+    globalThis.dispatchEvent(new CustomEvent("haxcms-region-cancel"));
+    globalThis.dispatchEvent(new CustomEvent("haxcms-region-save"));
+    expect(closes).to.equal(1);
+    expect(el._saving).to.equal(false);
+    expect(calls.length).to.equal(0);
+  });
+});

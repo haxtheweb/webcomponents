@@ -30,16 +30,25 @@ const VISIBILITIES = ["everywhere", "pageAndChildren", "page"];
  * routes (@site/saveEntityRecord, @site/createEntityRecord,
  * @site/deleteEntityRecord); Cancel puts everything back.
  *
+ * Save, Cancel, Blocks, Undo and Redo are the top bar's
+ * (haxcms-site-editor-ui), which shows "Editing {region}" while this is
+ * open and sends haxcms-region-save / haxcms-region-cancel; this element
+ * only has the controls for its records.
+ *
  * site-region opens it in its own light DOM; it is never placed in
  * content.
  *
  * Invariants:
  * - one thing is editable at a time: while a region is open
  *   store.regionEditing names it, the page cannot enter edit mode, and the
- *   page save ignores HAX bodies that are not the page's
+ *   page save ignores HAX bodies that are not the page's. A locked page
+ *   does not stop it: the lock is the page's
+ * - the top bar's Save and Cancel act on the region and never send the
+ *   page's save (haxcms-save-node) or cancel (hax-cancel)
  * - only records this page shows are opened; a new record shows everywhere
  *   unless it is set to this page (and its children)
  * - nothing is written until Save, and Save sends only what changed; a
+ *   record's content is only read back once HAX has loaded it; a
  *   record whose save is refused stays open with the reason shown
  * - leaving (Save or Cancel) gives HAX back its page body and edit mode as
  *   they were
@@ -74,9 +83,10 @@ export class SiteRegionEditor extends I18NMixin(LitElement) {
     this._saving = false;
     this._error = "";
     this.__nextNew = 0;
+    this._onBarSave = () => this._save();
+    this._onBarCancel = () => this._cancel();
     this.t = {
       ...REGION_LABELS,
-      editingRegion: "Editing {region}",
       recordTitle: "Name",
       visibility: "Shows on",
       everywhere: "Every page",
@@ -85,12 +95,8 @@ export class SiteRegionEditor extends I18NMixin(LitElement) {
       moveUp: "Move up",
       moveDown: "Move down",
       remove: "Remove",
-      blocks: "Blocks",
       add: "Add to {region}",
       newRecord: "New {region} content",
-      save: "Save",
-      saving: "Saving",
-      cancel: "Cancel",
       empty: "Nothing shows here on this page yet. Add content to start.",
       saved: "{region} saved",
       demoSaved: "{region} saved in this demo. Nothing is sent.",
@@ -132,12 +138,6 @@ export class SiteRegionEditor extends I18NMixin(LitElement) {
           border: 1px solid var(--hax-ui-line-strong);
           border-radius: var(--hax-ui-radius, 4px);
         }
-        .bar h2 {
-          flex: 1 1 auto;
-          margin: 0;
-          font-size: 14px;
-          font-weight: 700;
-        }
         .record {
           margin-block: var(--hax-ui-gap-md, 8px);
         }
@@ -157,6 +157,11 @@ export class SiteRegionEditor extends I18NMixin(LitElement) {
         }
         .message {
           margin: var(--hax-ui-gap-md, 8px) 0;
+        }
+        .add {
+          width: 100%;
+          justify-content: center;
+          border-style: dashed;
         }
       `,
     ];
@@ -184,13 +189,14 @@ export class SiteRegionEditor extends I18NMixin(LitElement) {
         : [],
     };
     this._rows = records.map((record) => this._row(record, false));
+    globalThis.addEventListener("haxcms-region-save", this._onBarSave);
+    globalThis.addEventListener("haxcms-region-cancel", this._onBarCancel);
     store.regionEditing = this.name;
     HAXStore.editMode = true;
     return this.updateComplete.then(() => {
       if (this._rows.length > 0) {
         this._activate(this._rows[0].body);
       }
-      this._showBlocks(true);
     });
   }
 
@@ -221,44 +227,26 @@ export class SiteRegionEditor extends I18NMixin(LitElement) {
           : "everywhere",
       page: typeof metadata.page === "string" ? metadata.page : null,
       removed: false,
+      // until HAX has the content, the body would read as empty
+      imported: isNew,
     };
     const content = isNew ? "" : record.content || "";
     // HAX imports once the body has drawn
+    if (!isNew) {
+      body.addEventListener(
+        "hax-body-content-ready",
+        () => {
+          row.imported = true;
+        },
+        { once: true },
+      );
+    }
     body.updateComplete.then(() => {
       if (typeof body.importContent === "function") {
         body.importContent(content);
       }
     });
     return row;
-  }
-
-  // the HAX tray's block list, which inserts into the active record
-  _showBlocks(open = true) {
-    const tray = HAXStore.haxTray;
-    if (!tray) {
-      return;
-    }
-    if (open) {
-      this.__trayBefore = this.__trayBefore || {
-        collapsed: tray.collapsed,
-        trayDetail: tray.trayDetail,
-      };
-      tray.trayDetail = "content-add";
-      tray.collapsed = false;
-    } else if (this.__trayBefore) {
-      tray.collapsed = this.__trayBefore.collapsed;
-      tray.trayDetail = this.__trayBefore.trayDetail;
-      this.__trayBefore = null;
-    }
-  }
-
-  _toggleBlocks() {
-    const tray = HAXStore.haxTray;
-    if (tray && !tray.collapsed && tray.trayDetail === "content-add") {
-      tray.collapsed = true;
-    } else {
-      this._showBlocks(true);
-    }
   }
 
   /**
@@ -341,10 +329,12 @@ export class SiteRegionEditor extends I18NMixin(LitElement) {
     const base = this._orderBase();
     for (let i = 0; i < kept.length; i++) {
       const row = kept[i];
+      // a record HAX has not loaded yet keeps its content: Save pressed
+      // that early must never empty it
       const content =
-        typeof row.body.haxToContent === "function"
+        row.imported && typeof row.body.haxToContent === "function"
           ? await row.body.haxToContent()
-          : "";
+          : row.originalContent;
       const record = {
         title: row.title.trim(),
         order: base + i,
@@ -465,6 +455,8 @@ export class SiteRegionEditor extends I18NMixin(LitElement) {
     const kept = this._rows.filter((row) => !row.removed);
     if (kept.some((row) => row.title.trim() === "")) {
       this._error = this.t.nameRequired;
+      store.toast(this._error, 4000, { hat: "error" });
+      store.playSound("error");
       return;
     }
     this._error = "";
@@ -484,10 +476,11 @@ export class SiteRegionEditor extends I18NMixin(LitElement) {
       store.playSound("success");
       this._close(true);
     } catch (e) {
-      this._error = this._say(this.t.saveFailed).replace(
-        "{reason}",
+      this._error = this._say(this.t.saveFailed).replace("{reason}", () =>
         e && e.message ? e.message : "",
       );
+      // said in the bar's toast too: Save was pressed up there
+      store.toast(this._error, 5000, { hat: "error" });
       store.playSound("error");
     } finally {
       this._saving = false;
@@ -500,8 +493,10 @@ export class SiteRegionEditor extends I18NMixin(LitElement) {
   }
 
   _close(saved) {
-    // give HAX back the page body, edit mode and tray as they were
-    this._showBlocks(false);
+    globalThis.removeEventListener("haxcms-region-save", this._onBarSave);
+    globalThis.removeEventListener("haxcms-region-cancel", this._onBarCancel);
+    // give HAX back the page body and edit mode as they were (the top bar
+    // closes the tray)
     const before = this.__haxBefore || {};
     HAXStore.editMode = !!before.editMode;
     const ours = new Set(this._rows.map((row) => row.body));
@@ -535,52 +530,6 @@ export class SiteRegionEditor extends I18NMixin(LitElement) {
   render() {
     const rows = this._rows.filter((row) => !row.removed);
     return html`
-      <div
-        class="bar"
-        role="toolbar"
-        aria-label="${this._say(this.t.editingRegion)}"
-      >
-        <h2>${this._say(this.t.editingRegion)}</h2>
-        <button
-          class="hax-ui-btn"
-          data-testid="site-region-editor-blocks"
-          @click="${this._toggleBlocks}"
-          ?disabled="${this._saving}"
-        >
-          <simple-icon-lite
-            icon="hax:add-brick"
-            aria-hidden="true"
-          ></simple-icon-lite
-          >${this.t.blocks}
-        </button>
-        <button
-          class="hax-ui-btn"
-          data-testid="site-region-editor-add"
-          @click="${this._add}"
-          ?disabled="${this._saving}"
-        >
-          <simple-icon-lite icon="add" aria-hidden="true"></simple-icon-lite
-          >${this._say(this.t.add)}
-        </button>
-        <button
-          class="hax-ui-btn ghost"
-          data-testid="site-region-editor-cancel"
-          @click="${this._cancel}"
-          ?disabled="${this._saving}"
-        >
-          <simple-icon-lite icon="close" aria-hidden="true"></simple-icon-lite
-          >${this.t.cancel}
-        </button>
-        <button
-          class="hax-ui-btn primary"
-          data-testid="site-region-editor-save"
-          @click="${this._save}"
-          ?disabled="${this._saving}"
-        >
-          <simple-icon-lite icon="check" aria-hidden="true"></simple-icon-lite
-          >${this._saving ? this.t.saving : this.t.save}
-        </button>
-      </div>
       ${
         this._error
           ? html`<p
@@ -657,6 +606,15 @@ export class SiteRegionEditor extends I18NMixin(LitElement) {
           </section>
         `,
       )}
+      <button
+        class="hax-ui-btn add"
+        data-testid="site-region-editor-add"
+        @click="${this._add}"
+        ?disabled="${this._saving}"
+      >
+        <simple-icon-lite icon="add" aria-hidden="true"></simple-icon-lite
+        >${this._say(this.t.add)}
+      </button>
     `;
   }
 }
