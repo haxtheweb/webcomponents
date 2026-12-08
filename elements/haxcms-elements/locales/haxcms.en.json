@@ -959,8 +959,6 @@
   "lessonOverview": "Lesson overview",
   "lessonTakes": "This lesson takes",
   "lessonAbout": "About {time}",
-  "lessonPlus": "{time}, plus {more}",
-  "lessonPlusMedia": "{time}, plus media",
   "lessonOtherMedia": "other media",
   "lessonEstimateHow": "Estimated from the lesson's own pages: about 200 words a minute and a minute and a half for each thing to try.",
   "lessonEstimateHowMedia": "Estimated from the lesson's own pages: about 200 words a minute and a minute and a half for each thing to try, plus the length of its video and audio where it's known.",
@@ -972,5 +970,8 @@
   "lessonEndCapCovered": "What you covered",
   "lessonEndCapPoints": "Key points",
   "lessonEndCapNext": "Next: {title}",
-  "lessonEndCapAgain": "Back to the start of this lesson"
+  "lessonEndCapAgain": "Back to the start of this lesson",
+  "lessonPlusMore": "plus {more}",
+  "lessonPlusMediaOnly": "plus media",
+  "lessonEstimateJoin": "{time}, {plus}"
 }

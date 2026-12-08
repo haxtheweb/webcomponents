@@ -109,8 +109,9 @@ class LessonOverview extends I18NMixin(IntersectionObserverMixin(DDD)) {
       lessonOverview: "Lesson overview",
       lessonTakes: "This lesson takes",
       lessonAbout: "About {time}",
-      lessonPlus: "{time}, plus {more}",
-      lessonPlusMedia: "{time}, plus media",
+      lessonPlusMore: "plus {more}",
+      lessonPlusMediaOnly: "plus media",
+      lessonEstimateJoin: "{time}, {plus}",
       lessonOtherMedia: "other media",
       lessonEstimateHow:
         "Estimated from the lesson's own pages: about 200 words a minute and a minute and a half for each thing to try.",
@@ -412,19 +413,22 @@ class LessonOverview extends I18NMixin(IntersectionObserverMixin(DDD)) {
   }
 
   /**
-   * The headline: reading and things to try ("About 7 minutes"), plus the
-   * video and audio whose length is known and "media" for the rest
+   * The headline in two parts: reading and things to try ("About 7
+   * minutes"), and what media adds ("plus 11 minutes of video and other
+   * media", "plus media"; empty with no media). Video and audio count
+   * where their length is known; the rest is "media".
+   * @returns {{time: string, plus: string}}
    */
-  estimate(s = this._stats) {
+  estimateParts(s = this._stats) {
     if (!s) {
-      return "";
+      return { time: "", plus: "" };
     }
     const t = this.t;
     const time = t.lessonAbout.replace("{time}", () =>
       this._hoursMinutes(roundMinutes(s.readingMinutes + s.activityMinutes)),
     );
     if (!s.media) {
-      return time;
+      return { time, plus: "" };
     }
     const more = [];
     if (s.videoSeconds) {
@@ -442,7 +446,7 @@ class LessonOverview extends I18NMixin(IntersectionObserverMixin(DDD)) {
       );
     }
     if (!more.length) {
-      return t.lessonPlusMedia.replace("{time}", () => time);
+      return { time, plus: t.lessonPlusMediaOnly };
     }
     if (s.mediaUnknown) {
       more.push(t.lessonOtherMedia);
@@ -458,9 +462,17 @@ class LessonOverview extends I18NMixin(IntersectionObserverMixin(DDD)) {
     } catch {
       // an unknown language tag: the plain list reads fine
     }
-    return t.lessonPlus
-      .replace("{time}", () => time)
-      .replace("{more}", () => list);
+    return { time, plus: t.lessonPlusMore.replace("{more}", () => list) };
+  }
+
+  /** the headline as one line of text ("About 7 minutes, plus media") */
+  estimate(s = this._stats) {
+    const { time, plus } = this.estimateParts(s);
+    return plus
+      ? this.t.lessonEstimateJoin
+          .replace("{time}", () => time)
+          .replace("{plus}", () => plus)
+      : time;
   }
 
   static get styles() {
@@ -490,6 +502,18 @@ class LessonOverview extends I18NMixin(IntersectionObserverMixin(DDD)) {
           font-size: var(--ddd-font-size-l);
           font-weight: var(--ddd-font-weight-bold);
           line-height: var(--ddd-lh-120);
+        }
+        /* what media adds sits under the time, smaller, so a long list
+           of it reads on a phone */
+        .time .plus {
+          display: block;
+          margin-top: var(--ddd-spacing-1);
+          font-size: var(--ddd-font-size-s);
+          font-weight: var(--ddd-font-weight-medium);
+          line-height: var(--ddd-lh-140);
+        }
+        .time .plus:empty {
+          display: none;
         }
         .counts,
         .counts ::slotted(*) {
@@ -593,7 +617,11 @@ class LessonOverview extends I18NMixin(IntersectionObserverMixin(DDD)) {
         ${
           s && !this.hideEstimate
             ? html`<p class="takes">${this.t.lessonTakes}</p>
-                <p class="time">${this.estimate(s)}</p>`
+                <p class="time">
+                  ${this.estimateParts(s).time}<span class="plus"
+                    >${this.estimateParts(s).plus}</span
+                  >
+                </p>`
             : ""
         }
         <slot name="prefix"></slot>

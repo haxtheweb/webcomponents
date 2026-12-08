@@ -177,9 +177,14 @@ describe("lesson-overview", () => {
       const root = el.shadowRoot;
       // 3 minutes of reading and 2 of things to try, and a video of
       // unknown length
-      expect(root.querySelector(".time").textContent.trim()).to.equal(
-        "About 5 minutes, plus media",
+      // the time large, and what media adds on its own line under it
+      const time = root.querySelector(".time");
+      const plus = time.querySelector(".plus").textContent.trim();
+      expect(plus).to.equal("plus media");
+      expect(time.textContent.replace(plus, "").trim()).to.equal(
+        "About 5 minutes",
       );
+      expect(el.estimate()).to.equal("About 5 minutes, plus media");
       const titles = [...root.querySelectorAll("lesson-highlight")].map(
         (h) => h.title,
       );
