@@ -102,8 +102,6 @@
   "unknown": "desconegut",
   "copyShotOpenIssue": "Copia la captura i obre la incidència",
   "openIssue": "Obre la incidència a GitHub",
-  "shotCopied": "Captura copiada",
-  "copyShot": "Copia la captura",
   "copied": "Copiat",
   "copyIssueText": "Copia el text de la incidència",
   "cancel": "Cancel·la",

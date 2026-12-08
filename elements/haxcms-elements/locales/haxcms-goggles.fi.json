@@ -102,8 +102,6 @@
   "unknown": "tuntematon",
   "copyShotOpenIssue": "Kopioi kuvakaappaus ja avaa issue",
   "openIssue": "Avaa issue GitHubissa",
-  "shotCopied": "Kuvakaappaus kopioitu",
-  "copyShot": "Kopioi kuvakaappaus",
   "copied": "Kopioitu",
   "copyIssueText": "Kopioi issuen teksti",
   "cancel": "Peruuta",

@@ -102,8 +102,6 @@
   "unknown": "غير معروف",
   "copyShotOpenIssue": "نسخ لقطة الشاشة وفتح مشكلة",
   "openIssue": "فتح مشكلة على GitHub",
-  "shotCopied": "تم نسخ لقطة الشاشة",
-  "copyShot": "نسخ لقطة الشاشة",
   "copied": "تم النسخ",
   "copyIssueText": "نسخ نص المشكلة",
   "cancel": "إلغاء",

@@ -84,6 +84,14 @@ describe("haxcms-goggles (developer mode)", () => {
     await g.updateComplete;
     const heading = g.shadowRoot.querySelector("#issue-heading");
     expect(heading.textContent.trim()).to.equal(g.t.wholeScreen);
+    // a form: the title's label sits above it, and the screenshot rides
+    // with "Copy screenshot and open issue" (no separate copy button)
+    expect(g.shadowRoot.querySelector("#issue-title").stacked).to.be.true;
+    expect(
+      Array.from(g.shadowRoot.querySelectorAll(".issue .actions button")).map(
+        (b) => b.textContent.trim(),
+      ),
+    ).to.not.include("Copy screenshot");
     // the page can still be pointed at while the form is open
     expect(g.looking).to.be.true;
     expect(g._issueText().title.indexOf("Screen bug: ")).to.equal(0);

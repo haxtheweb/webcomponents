@@ -102,8 +102,6 @@
   "unknown": "ismeretlen",
   "copyShotOpenIssue": "Képernyőkép másolása és hibajegy megnyitása",
   "openIssue": "Hibajegy megnyitása a GitHubon",
-  "shotCopied": "Képernyőkép másolva",
-  "copyShot": "Képernyőkép másolása",
   "copied": "Másolva",
   "copyIssueText": "Hibajegy szövegének másolása",
   "cancel": "Mégse",
