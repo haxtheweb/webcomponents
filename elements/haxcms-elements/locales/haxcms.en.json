@@ -909,10 +909,16 @@
   "readingStop": "Stop",
   "readingSpeed": "Speed",
   "readingSpeedStep": "{rate} times speed",
-  "readingAloudHint": "Uses your device's own voices. Select some text first to start there; while it reads, click a paragraph to jump to it. Videos and audio are named, not played.",
+  "readingAloudHint": "Uses your device's own voices. Select some text first to start there; while it reads, click a paragraph to jump to it. At a video or audio clip it stops so you can play it or skip it.",
   "readingVoice": "Voice",
   "readingVoiceDevice": "Device default",
   "readingAloudVideo": "Video: {name}",
   "readingAloudAudio": "Audio: {name}",
+  "readingAtVideo": "Stopped at a video: {name}",
+  "readingAtAudio": "Stopped at audio: {name}",
+  "readingAtMediaNoName": "Stopped at a video or audio clip",
+  "readingPlayVideo": "Play it",
+  "readingSkipMedia": "Skip it",
+  "readingCarryOn": "Carry on reading",
   "readingHint": "Turn pages with ← and →. Settings are remembered on this device."
 }

@@ -388,6 +388,9 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
       this._readAloudState = "idle";
       this.__readAloud = new ReadAloud((state) => {
         this._readAloudState = state;
+        if (state === "media") {
+          this.__readAloudAtMedia();
+        }
       });
       this.__readingChanged = (e) => {
         const key = e && e.detail && e.detail.key;
@@ -434,11 +437,17 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
         readingSpeed: "Speed",
         readingSpeedStep: "{rate} times speed",
         readingAloudHint:
-          "Uses your device's own voices. Select some text first to start there; while it reads, click a paragraph to jump to it. Videos and audio are named, not played.",
+          "Uses your device's own voices. Select some text first to start there; while it reads, click a paragraph to jump to it. At a video or audio clip it stops so you can play it or skip it.",
         readingVoice: "Voice",
         readingVoiceDevice: "Device default",
         readingAloudVideo: "Video: {name}",
         readingAloudAudio: "Audio: {name}",
+        readingAtVideo: "Stopped at a video: {name}",
+        readingAtAudio: "Stopped at audio: {name}",
+        readingAtMediaNoName: "Stopped at a video or audio clip",
+        readingPlayVideo: "Play it",
+        readingSkipMedia: "Skip it",
+        readingCarryOn: "Carry on reading",
         readingHint:
           "Turn pages with ← and →. Settings are remembered on this device.",
       });
@@ -649,6 +658,80 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
         this._readingVoice(),
       );
     }
+    // reading stopped at a video or audio: the choice must be in view, so a
+    // closed panel opens on it with Play focused
+    async __readAloudAtMedia() {
+      const open = this.__readingPanel();
+      if (!open || !open.hasAttribute("data-open")) {
+        await this.ReadingSettingsOpen(this.__readingVisiblePlace());
+      }
+      await this.updateComplete;
+      const panel = this.__readingPanel();
+      const play = panel
+        ? panel.querySelector(
+            '[data-testid="reading-settings-aloud-media-play"]',
+          )
+        : null;
+      if (!play) {
+        return;
+      }
+      // the panel can take a frame or two to show after it opens, and a
+      // hidden button can't take focus
+      for (
+        let frame = 0;
+        frame < 30 && getComputedStyle(play).visibility !== "visible";
+        frame++
+      ) {
+        await new Promise((ready) => requestAnimationFrame(ready));
+      }
+      play.focus();
+    }
+    // the place whose Aa button the reader can see: a theme can show it in
+    // the top bar on wide screens and a bottom tray on phones
+    __readingVisiblePlace() {
+      const places = Object.keys(this.__readingPlaces || {});
+      const seen = places.find((where) => {
+        const btn = this.shadowRoot
+          ? this.shadowRoot.querySelector(
+              `#readingsettingsbtn${where ? `-${where}` : ""}`,
+            )
+          : null;
+        return (
+          btn &&
+          btn.getClientRects().length > 0 &&
+          getComputedStyle(btn).visibility === "visible"
+        );
+      });
+      return seen !== undefined ? seen : this.__readingAt || "";
+    }
+    readAloudPlayMedia() {
+      this.__readAloud.playMedia();
+    }
+    readAloudCarryOn() {
+      this.__readAloud.carryOn();
+    }
+    // what reading stopped at, said in words
+    _readAloudMediaText() {
+      const el = this.__readAloud.media;
+      if (!el) {
+        return "";
+      }
+      const name = (
+        el.getAttribute("title") ||
+        el.getAttribute("aria-label") ||
+        el.getAttribute("label") ||
+        ""
+      ).trim();
+      if (!name) {
+        return this.t.readingAtMediaNoName;
+      }
+      const audio = /^(audio|audio-player)$/i.test(el.tagName);
+      return (audio ? this.t.readingAtAudio : this.t.readingAtVideo).replace(
+        "{name}",
+        name,
+      );
+    }
+
     // a click on the page's text while reading: go on from that paragraph.
     // Links, controls and anything interactive keep their own click.
     __readAloudJump(e) {
@@ -761,12 +844,31 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
                               () => this.readAloudPause(),
                               "reading-settings-aloud-pause",
                             )
-                          : btn(
-                              "av:play-arrow",
-                              this.t.readingResume,
-                              () => this.readAloudResume(),
-                              "reading-settings-aloud-resume",
-                            )
+                          : state === "media"
+                            ? html`${btn(
+                                "av:play-circle-outline",
+                                this.t.readingPlayVideo,
+                                () => this.readAloudPlayMedia(),
+                                "reading-settings-aloud-media-play",
+                              )}${btn(
+                                "av:skip-next",
+                                this.t.readingSkipMedia,
+                                () => this.readAloudCarryOn(),
+                                "reading-settings-aloud-media-skip",
+                              )}`
+                            : state === "watching"
+                              ? btn(
+                                  "av:play-arrow",
+                                  this.t.readingCarryOn,
+                                  () => this.readAloudCarryOn(),
+                                  "reading-settings-aloud-carry-on",
+                                )
+                              : btn(
+                                  "av:play-arrow",
+                                  this.t.readingResume,
+                                  () => this.readAloudResume(),
+                                  "reading-settings-aloud-resume",
+                                )
                     }
                     ${
                       state === "idle"
@@ -779,6 +881,13 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
                           )
                     }
                   </div>
+                  <p class="reading-aloud-status" role="status">
+                    ${
+                      state === "media" || state === "watching"
+                        ? this._readAloudMediaText()
+                        : ""
+                    }
+                  </p>
                 </div>
                 ${this._readingSeg(
                   this.t.readingSpeed,
@@ -1665,6 +1774,13 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
             cursor: pointer;
             --simple-icon-width: var(--ddd-icon-4xs);
             --simple-icon-height: var(--ddd-icon-4xs);
+          }
+          .reading-aloud-status {
+            margin: var(--ddd-spacing-2) 0 0;
+            font-weight: var(--ddd-font-weight-medium);
+          }
+          .reading-aloud-status:empty {
+            display: none;
           }
           .reading-action:hover {
             border-color: currentColor;

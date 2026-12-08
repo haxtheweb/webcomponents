@@ -504,5 +504,101 @@ describe("HAXCMSReadingSettingsMixin", () => {
         delete globalThis.speechSynthesis.speak;
       }
     });
+
+    it("stops at a video or audio until it's played or skipped", async function () {
+      if (!canSpeak()) {
+        this.skip();
+      }
+      const el = await page();
+      const spoken = [];
+      // a voice that finishes every piece at once
+      globalThis.speechSynthesis.speak = (u) => {
+        spoken.push(u);
+        Promise.resolve().then(() => {
+          u.onstart && u.onstart();
+          u.onend && u.onend();
+        });
+      };
+      try {
+        const states = [];
+        const reader = new ReadAloud((st) => states.push(st));
+        reader.start(readAloudBlocks([el], say));
+        await waitUntil(() => reader.state === "media");
+        expect(spoken.map((u) => u.text)).to.deep.equal([
+          "First paragraph.",
+          "Video: Pyramids tour",
+        ]);
+        expect(reader.media).to.equal(el.querySelector("video"));
+        // skipping reads on to the next stop: the audio
+        reader.carryOn();
+        await waitUntil(() => spoken.length === 4 && reader.state === "media");
+        expect(spoken[2].text).to.equal("Second paragraph here.");
+        expect(reader.media).to.equal(el.querySelector("audio"));
+        // playing it waits for it to end, then carries on
+        const audio = el.querySelector("audio");
+        audio.play = () => Promise.resolve();
+        expect(reader.playMedia()).to.equal(true);
+        expect(reader.state).to.equal("watching");
+        audio.dispatchEvent(new Event("ended"));
+        await waitUntil(() => spoken.length === 5);
+        expect(spoken[4].text).to.equal("Third paragraph.");
+        await waitUntil(() => reader.state === "idle");
+        expect(states).to.include.members(["media", "watching", "playing"]);
+      } finally {
+        delete globalThis.speechSynthesis.speak;
+      }
+    });
+
+    it("the theme opens its panel at a clip, with Play it focused", async function () {
+      if (!canSpeak()) {
+        this.skip();
+      }
+      const el = await fixture(
+        html`<clean-one
+          ><p>Before.</p>
+          <video controls width="160" height="90" title="Nile at dawn"></video>
+          <p>After.</p></clean-one
+        >`,
+      );
+      await el.updateComplete;
+      globalThis.speechSynthesis.speak = (u) => {
+        Promise.resolve().then(() => {
+          u.onstart && u.onstart();
+          u.onend && u.onend();
+        });
+      };
+      try {
+        el.ReadingSettingsClose();
+        el.readAloudStart();
+        await waitUntil(() => el.showReadingSettings, "panel opened");
+        // the panel of the Aa button the reader can see (top bar, or the
+        // bottom tray on a narrow screen)
+        const panel = el.__readingPanel();
+        await waitUntil(() =>
+          panel.querySelector(
+            '[data-testid="reading-settings-aloud-media-play"]',
+          ),
+        );
+        expect(
+          panel.querySelector(".reading-aloud-status").textContent.trim(),
+        ).to.equal("Stopped at a video: Nile at dawn");
+        await waitUntil(
+          () =>
+            el.shadowRoot.activeElement &&
+            el.shadowRoot.activeElement.getAttribute("data-testid") ===
+              "reading-settings-aloud-media-play",
+          "Play it focused",
+        );
+        panel
+          .querySelector('[data-testid="reading-settings-aloud-media-skip"]')
+          .click();
+        await waitUntil(() => el._readAloudState === "idle", "read to the end");
+        await expect(el).shadowDom.to.be.accessible();
+        el.readAloudStop();
+        el.ReadingSettingsClose();
+      } finally {
+        delete globalThis.speechSynthesis.speak;
+      }
+    });
   });
 });
