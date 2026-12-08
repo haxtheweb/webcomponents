@@ -1,6 +1,5 @@
 {
   "canScale": false,
-
   "canEditSource": true,
   "gizmo": {
     "title": "Lesson overview",
@@ -14,12 +13,55 @@
     }
   },
   "settings": {
-    "configure": []
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Objectives",
+        "description": "What learners will be able to do, one each.",
+        "inputMethod": "array",
+        "itemLabel": "text",
+        "properties": [
+          {
+            "property": "text",
+            "title": "Objective",
+            "inputMethod": "textfield"
+          }
+        ]
+      },
+      {
+        "property": "needs",
+        "title": "You'll need",
+        "description": "Materials, accounts or set up to have ready, one each.",
+        "inputMethod": "array",
+        "itemLabel": "text",
+        "properties": [
+          {
+            "property": "text",
+            "title": "Item",
+            "inputMethod": "textfield"
+          }
+        ]
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Hide the time estimate",
+        "description": "Hide how long the lesson takes and what it holds.",
+        "inputMethod": "boolean"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Lesson",
+        "description": "The page of another lesson to describe; empty is this page's lesson.",
+        "inputMethod": "textfield"
+      }
+    ]
   },
   "demoSchema": [
     {
       "tag": "lesson-overview",
-      "content": "<lesson-highlight smart=\"objectives\"></lesson-highlight><lesson-highlight smart=\"pages\"></lesson-highlight>      <lesson-highlight smart=\"readTime\"></lesson-highlight>      <lesson-highlight smart=\"selfChecks\"></lesson-highlight><lesson-highlight smart=\"video\"></lesson-highlight>",
+      "content": "",
       "properties": {}
     }
   ]

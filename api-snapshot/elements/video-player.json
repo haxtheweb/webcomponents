@@ -22,6 +22,7 @@
     "lang": "lang",
     "learning-mode": "learningMode",
     "linkable": "linkable",
+    "media-duration": "mediaDuration",
     "media-title": "mediaTitle",
     "playing": "playing",
     "schemamap": "schemaMap",

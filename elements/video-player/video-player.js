@@ -682,6 +682,18 @@ class VideoPlayer extends IntersectionObserverMixin(
         attribute: "end-time",
       },
       /**
+       * How long the media plays, in whole seconds (between start-time and
+       * end-time when they're set). The HAX editor writes it on save once
+       * the player knows the length, so a page can say how much there is
+       * to watch or listen to (lesson-overview) without loading the media.
+       * Empty when it isn't known.
+       */
+      mediaDuration: {
+        type: Number,
+        attribute: "media-duration",
+        reflect: true,
+      },
+      /**
        * URL to audio description track (MP3 file)
        */
       audioDescriptionSource: {
@@ -776,6 +788,7 @@ class VideoPlayer extends IntersectionObserverMixin(
     this.sources = [];
     this.startTime = null;
     this.endTime = null;
+    this.mediaDuration = null;
     this.stickyCorner = "none";
     this.tracks = [];
     this.source = "";
@@ -1262,6 +1275,7 @@ class VideoPlayer extends IntersectionObserverMixin(
    */
   haxHooks() {
     return {
+      preProcessNodeToContent: "haxpreProcessNodeToContent",
       postProcessNodeToContent: "haxpostProcessNodeToContent",
       inlineContextMenu: "haxinlineContextMenu",
       mediaSourceUpdated: "haxmediaSourceUpdated",
@@ -1324,6 +1338,37 @@ class VideoPlayer extends IntersectionObserverMixin(
     return true;
   }
   /**
+   * How long the media plays, in whole seconds: its full length, or the
+   * part between start-time and end-time. 0 until the player knows it (a
+   * file once its details load; YouTube once its player has loaded).
+   * @returns {number}
+   */
+  playableSeconds() {
+    const player = this.__getMediaPlayer();
+    const full = player ? Number(player.duration) : 0;
+    if (!(full > 0)) {
+      return 0;
+    }
+    const start = Math.max(0, Number(this.startTime) || 0);
+    const end =
+      Number(this.endTime) > start
+        ? Math.min(Number(this.endTime), full)
+        : full;
+    return Math.max(0, Math.round(end - start));
+  }
+  /**
+   * On save, keep the media's length with it (media-duration) when the
+   * player knows it; otherwise whatever was saved before stays
+   */
+  haxpreProcessNodeToContent(node) {
+    const seconds = this.playableSeconds();
+    if (seconds > 0) {
+      this.mediaDuration = seconds;
+      node.setAttribute("media-duration", String(seconds));
+    }
+    return node;
+  }
+  /**
    * postProcesshaxNodeToContent - clean up so we don't have empty array data
    */
   haxpostProcessNodeToContent(content) {
@@ -1384,6 +1429,19 @@ class VideoPlayer extends IntersectionObserverMixin(
     // A player made without a source (source="" or none) has no sourceType
     // yet, so the first source set on it later must derive one too, or the
     // player never mounts its media.
+    // a saved length belongs to the media and the part of it played: a new
+    // source, start or end makes it unknown until the next save
+    if (
+      ["source", "startTime", "endTime"].some(
+        (name) =>
+          changedProperties.has(name) &&
+          changedProperties.get(name) !== undefined &&
+          changedProperties.get(name) !== null &&
+          changedProperties.get(name) !== "",
+      )
+    ) {
+      this.mediaDuration = null;
+    }
     if (changedProperties.has("source")) {
       const oldValue = changedProperties.get("source");
       if (

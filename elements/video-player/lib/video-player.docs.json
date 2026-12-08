@@ -323,6 +323,14 @@
       }
     },
     {
+      "name": "media-duration",
+      "property": "mediaDuration",
+      "type": "null",
+      "default": "null",
+      "description": "How long the media plays, in whole seconds (between start-time and end-time when they're set). The HAX editor writes it on save once the player knows the length, so a page can say how much there is to watch or listen to (lesson-overview) without loading the media. Empty when it isn't known.",
+      "hax": null
+    },
+    {
       "name": "audio-description-source",
       "property": "audioDescriptionSource",
       "type": "string",
@@ -590,7 +598,7 @@
       }
     ]
   },
-  "surfaceHash": "e796fecd60f2",
+  "surfaceHash": "f93e6567e2f0",
   "walkthroughs": [
     {
       "id": "",
@@ -598,13 +606,13 @@
       "order": 0,
       "src": "video-player.motion.json",
       "file": "lib/video-player.motion.json",
-      "status": "awaiting"
+      "status": "stale"
     }
   ],
   "videos": [],
   "motion": {
     "file": "lib/video-player.motion.json",
-    "status": "awaiting"
+    "status": "stale"
   },
   "video": null,
   "source": {

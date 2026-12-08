@@ -7,6 +7,15 @@
       "path": "video-player.js",
       "declarations": [
         {
+          "kind": "variable",
+          "name": "AUDIO_DESCRIPTION_PREFERENCE",
+          "type": {
+            "text": "string"
+          },
+          "default": "\"media.audioDescription\"",
+          "description": "whether this viewer wants audio description, for every video that has it"
+        },
+        {
           "kind": "class",
           "description": "`video-player`\n`A simple responsive video player with ridiculously powerful backing`",
           "name": "VideoPlayer",
@@ -75,6 +84,17 @@
               "kind": "method",
               "name": "__observeChildren",
               "description": "watch light DOM source/track children; safe to call repeatedly, so a\nmove or re-attach never stacks a second observation"
+            },
+            {
+              "kind": "field",
+              "name": "_embedSizeStyle",
+              "description": "Sizing hints for embedded (iframe / webview) hosts, from the authored\nwidth and height",
+              "readonly": true,
+              "return": {
+                "type": {
+                  "text": "String"
+                }
+              }
             },
             {
               "kind": "field",
@@ -294,6 +314,26 @@
             },
             {
               "kind": "method",
+              "name": "playableSeconds",
+              "description": "How long the media plays, in whole seconds: its full length, or the\npart between start-time and end-time. 0 until the player knows it (a\nfile once its details load; YouTube once its player has loaded).",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "haxpreProcessNodeToContent",
+              "parameters": [
+                {
+                  "name": "node"
+                }
+              ],
+              "description": "On save, keep the media's length with it (media-duration) when the\nplayer knows it; otherwise whatever was saved before stays"
+            },
+            {
+              "kind": "method",
               "name": "haxpostProcessNodeToContent",
               "parameters": [
                 {
@@ -382,16 +422,12 @@
             {
               "kind": "method",
               "name": "_loadAudioDescriptionPreference",
-              "description": "Load audio description preference from localStorage"
-            },
-            {
-              "kind": "method",
-              "name": "_learnerProfile"
+              "description": "Whether this viewer wants audio description: one setting for every\nvideo that has it (media.audioDescription,"
             },
             {
               "kind": "method",
               "name": "_saveAudioDescriptionPreference",
-              "description": "Save audio description preference to localStorage"
+              "description": "Remember the choice for every video with audio description"
             },
             {
               "kind": "method",
@@ -412,6 +448,11 @@
                 }
               ],
               "description": "Handle audio description toggle from settings checkbox"
+            },
+            {
+              "kind": "field",
+              "name": "_consent",
+              "default": "new HaxConsentController(this, () => this.isA11yMedia ? null : (this.sourceData && this.sourceData[0] && this.sourceData[0].src) || null, )"
             },
             {
               "kind": "field",
@@ -618,6 +659,18 @@
               "description": "End time for video",
               "default": "null",
               "attribute": "end-time"
+            },
+            {
+              "kind": "field",
+              "name": "mediaDuration",
+              "privacy": "public",
+              "type": {
+                "text": "null"
+              },
+              "description": "How long the media plays, in whole seconds (between start-time and\nend-time when they're set). The HAX editor writes it on save once\nthe player knows the length, so a page can say how much there is\nto watch or listen to (lesson-overview) without loading the media.\nEmpty when it isn't known.",
+              "default": "null",
+              "attribute": "media-duration",
+              "reflects": true
             },
             {
               "kind": "field",
@@ -1013,6 +1066,15 @@
               "fieldName": "endTime"
             },
             {
+              "name": "media-duration",
+              "type": {
+                "text": "null"
+              },
+              "description": "How long the media plays, in whole seconds (between start-time and\nend-time when they're set). The HAX editor writes it on save once\nthe player knows the length, so a page can say how much there is\nto watch or listen to (lesson-overview) without loading the media.\nEmpty when it isn't known.",
+              "default": "null",
+              "fieldName": "mediaDuration"
+            },
+            {
               "name": "audio-description-source",
               "type": {
                 "text": "string"
@@ -1058,6 +1120,14 @@
         }
       ],
       "exports": [
+        {
+          "kind": "js",
+          "name": "AUDIO_DESCRIPTION_PREFERENCE",
+          "declaration": {
+            "name": "AUDIO_DESCRIPTION_PREFERENCE",
+            "module": "video-player.js"
+          }
+        },
         {
           "kind": "custom-element-definition",
           "declaration": {
