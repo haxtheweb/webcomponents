@@ -45,8 +45,8 @@
     {
       "tag": "full-width-image",
       "properties": {
-        "source": "https://placehold.co/500x300",
-        "caption": "Kitten, being kittens"
+        "source": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-16x9.svg",
+        "caption": "Placeholder image: swap in your own"
       },
       "content": ""
     }

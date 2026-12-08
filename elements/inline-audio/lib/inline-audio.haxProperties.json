@@ -51,7 +51,7 @@
     {
       "tag": "inline-audio",
       "properties": {
-        "source": "https://inline-audio-mocha.vercel.app/assets/whopper.mp3",
+        "source": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/audio-player/lib/humans-plus-agents.mp3",
         "accentColor": "orange"
       },
       "content": "Hear it yourself"

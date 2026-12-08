@@ -67,7 +67,7 @@
       "properties": {
         "mode": "masonry"
       },
-      "content": "<media-image source=\"https://dummyimage.com/300x200/000/fff\" alt=\"Sample image 1\"></media-image><media-image source=\"https://dummyimage.com/300x300/111/eee\" alt=\"Sample image 2\"></media-image><media-image source=\"https://dummyimage.com/400x200/222/ddd\" alt=\"Sample image 3\"></media-image>"
+      "content": "<media-image source=\"https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2.svg\" alt=\"Sample image 1\"></media-image><media-image source=\"https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-1x1.svg\" alt=\"Sample image 2\"></media-image><media-image source=\"https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-2x1.svg\" alt=\"Sample image 3\"></media-image>"
     }
   ]
 }

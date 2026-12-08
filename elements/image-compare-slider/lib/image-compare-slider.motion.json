@@ -185,7 +185,7 @@
       "y": 272,
       "c": "code",
       "in": 5,
-      "s": "top-src=\"https://cdn2.thecatapi.…\""
+      "s": "top-src=\"https://cdn.hax.cloud/…\""
     },
     {
       "type": "text",
@@ -201,7 +201,7 @@
       "y": 336,
       "c": "code",
       "in": 10,
-      "s": "bottom-src=\"https://cdn2.thecatapi.…\""
+      "s": "bottom-src=\"https://cdn.hax.cloud/…\""
     },
     {
       "type": "text",
@@ -367,7 +367,7 @@
     "line": "Swipe one image over another for comparison.",
     "code": "<image-compare-slider></image-compare-slider>"
   },
-  "surfaceHash": "c9d7a1789153",
+  "surfaceHash": "a6d59956d729",
   "review": {
     "status": "draft",
     "generator": "draft-element-walkthrough",

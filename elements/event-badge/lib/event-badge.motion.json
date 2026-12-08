@@ -185,7 +185,7 @@
       "y": 272,
       "c": "code",
       "in": 5,
-      "s": "image=\"https://placehold.co/30…\""
+      "s": "image=\"https://cdn.hax.cloud/…\""
     },
     {
       "type": "text",
@@ -367,7 +367,7 @@
     "line": "A conference-style name badge with photo, name and organiza…",
     "code": "<event-badge></event-badge>"
   },
-  "surfaceHash": "dbc595f2dcce",
+  "surfaceHash": "887855a2e284",
   "review": {
     "status": "draft",
     "generator": "draft-element-walkthrough",

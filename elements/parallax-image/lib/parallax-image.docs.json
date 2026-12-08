@@ -18,7 +18,7 @@
   "import": "@haxtheweb/parallax-image/parallax-image.js",
   "cdn": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/parallax-image/parallax-image.js",
   "install": "npm i @haxtheweb/parallax-image",
-  "demoHtml": "<parallax-image image-bg=\"https://placehold.co/1600x900\">\n  <span slot=\"parallax_heading\">Section heading</span>\n</parallax-image>",
+  "demoHtml": "<parallax-image image-bg=\"https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-16x9.svg\">\n  <span slot=\"parallax_heading\">Section heading</span>\n</parallax-image>",
   "attributes": [
     {
       "name": "image-bg",
@@ -95,13 +95,13 @@
       {
         "tag": "parallax-image",
         "properties": {
-          "imageBg": "https://placehold.co/1600x900"
+          "imageBg": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-16x9.svg"
         },
         "content": "<span slot=\"parallax_heading\">Section heading</span>"
       }
     ]
   },
-  "surfaceHash": "16d2f5e56ae2",
+  "surfaceHash": "f1131a8d0109",
   "walkthroughs": [
     {
       "id": "",

@@ -133,7 +133,7 @@
       "y": 272,
       "c": "code",
       "in": 5,
-      "s": "image-bg=\"https://placehold.co/16…\""
+      "s": "image-bg=\"https://cdn.hax.cloud/…\""
     },
     {
       "type": "text",
@@ -225,9 +225,9 @@
   "end": {
     "in": 17.8,
     "line": "A full-width image that scrolls slower than the page, with…",
-    "code": "<parallax-image image-bg=\"https://placehold.co/1600x900\">"
+    "code": "<parallax-image image-bg=\"https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-16x9.svg\">"
   },
-  "surfaceHash": "16d2f5e56ae2",
+  "surfaceHash": "f1131a8d0109",
   "review": {
     "status": "draft",
     "generator": "draft-element-walkthrough",

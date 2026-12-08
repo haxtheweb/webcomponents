@@ -25,6 +25,9 @@ import {
   blockFindings,
   elementBundlerFindings,
   testIdFindings,
+  demoMediaFindings,
+  placeholderHostFindings,
+  demoSchemaLiterals,
 } from "../rule-checks.mjs";
 
 test("typescript: flags .ts, .tsx, .mts and .cts, allows .d.ts and .js", () => {
@@ -502,4 +505,67 @@ test("test-ids: kebab-case, named for the element, written once per file", () =>
     testIdFindings("elements/x/lib/Mixin.js", '<b data-testid="any-name"></b>'),
     [],
   );
+});
+
+test("demo-media: demo inserts use media HAX serves", () => {
+  const cdn =
+    "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2.svg";
+  const got = demoMediaFindings([
+    { file: "a.json", item: { tag: "simple-img", properties: { src: cdn } } },
+    {
+      file: "b.json",
+      item: { tag: "simple-img", properties: { src: "https://placehold.co/600x400" } },
+    },
+    // a link is not media
+    {
+      file: "c.json",
+      item: { tag: "citation-element", properties: { source: "https://haxtheweb.org/" } },
+    },
+    // ...unless it names a media file
+    {
+      file: "d.json",
+      item: { tag: "inline-audio", properties: { source: "https://example.com/a.mp3" } },
+    },
+    // media in content, nested arrays of properties
+    {
+      file: "e.json",
+      item: {
+        tag: "image-gallery",
+        content: '<media-image source="https://dummyimage.com/1x1"></media-image>',
+      },
+    },
+    {
+      file: "f.json",
+      item: {
+        tag: "lrndesign-timeline",
+        properties: { events: [{ imagesrc: "https://upload.wikimedia.org/x.jpg" }] },
+      },
+    },
+    // an embed element may demo the service it embeds
+    {
+      file: "g.json",
+      item: { tag: "video-player", properties: { source: "https://www.youtube.com/watch?v=x" } },
+    },
+  ]);
+  assert.deepEqual(
+    got.map((f) => f.split(":")[0]),
+    ["b.json", "d.json", "e.json", "f.json"],
+  );
+});
+
+test("demo-media: element code never builds URLs on a placeholder service", () => {
+  const code = "const a = `https://loremflickr.com/320/240/${k}`;\nconst b = 'loremflickr.com is down';";
+  assert.equal(placeholderHostFindings("elements/x/x.js", code).length, 1);
+  assert.deepEqual(
+    placeholderHostFindings("elements/x/x.js", code, { "elements/x/x.js": "why" }),
+    [],
+  );
+});
+
+test("demo-media: reads demoSchema literals out of code", () => {
+  const text = `const x = { demoSchema: [{ tag: "img", properties: { src: "a]b" } }], other: [1] };`;
+  const got = demoSchemaLiterals(text);
+  assert.equal(got.length, 1);
+  assert.ok(got[0].startsWith("[{ tag"));
+  assert.ok(got[0].endsWith("}]"));
 });

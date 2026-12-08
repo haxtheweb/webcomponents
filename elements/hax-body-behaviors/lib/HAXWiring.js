@@ -157,9 +157,9 @@
  *   tag: "my-tag",
  *   content: "<p>inner html</p>",
  *   properties: {
- *     endPoint: "https://cdn2.thecatapi.com/images/9j5.jpg",
+ *     endPoint: "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2.svg",
  *     primaryColor: "yellow",
- *     title: "A cat"
+ *     title: "Placeholder"
  *   }
  * }],
  *
@@ -901,9 +901,10 @@ export class HAXWiring {
             tag: "my-tag",
             content: "<p>inner html</p>",
             properties: {
-              endPoint: "https://cdn2.thecatapi.com/images/9j5.jpg",
+              endPoint:
+                "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2.svg",
               primaryColor: "yellow",
-              title: "A cat",
+              title: "Placeholder",
             },
           },
         ],

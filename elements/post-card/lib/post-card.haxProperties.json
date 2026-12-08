@@ -67,8 +67,8 @@
         "from": "State College",
         "postMarkLocations": "State College",
         "message": "Wish you were here!",
-        "photoSrc": "https://placehold.co/600x400",
-        "stampSrc": "https://placehold.co/100x120"
+        "photoSrc": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2.svg",
+        "stampSrc": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-stamp.svg"
       },
       "content": ""
     }

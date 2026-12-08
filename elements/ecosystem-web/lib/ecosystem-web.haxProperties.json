@@ -98,7 +98,7 @@
     {
       "tag": "ecosystem-web",
       "properties": {
-        "src": "https://hax.cloud/ecosystem-webs.json",
+        "src": "https://www.hax.cloud/ecosystem-webs.json",
         "web": "main"
       },
       "content": ""

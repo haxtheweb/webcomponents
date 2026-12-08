@@ -21,7 +21,7 @@
   "import": "@haxtheweb/person-testimonial/person-testimonial.js",
   "cdn": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/person-testimonial/person-testimonial.js",
   "install": "npm i @haxtheweb/person-testimonial",
-  "demoHtml": "<person-testimonial position=\"Coffee drinker\" name=\"bto-pro\" image=\"https://github.com/btopro.png\">\n  <p>I at times, enjoy coffee. Those times, are all times.</p>\n</person-testimonial>",
+  "demoHtml": "<person-testimonial position=\"Coffee drinker\" name=\"bto-pro\" image=\"https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-person.svg\">\n  <p>I at times, enjoy coffee. Those times, are all times.</p>\n</person-testimonial>",
   "attributes": [
     {
       "name": "typeof",
@@ -163,13 +163,13 @@
         "properties": {
           "position": "Coffee drinker",
           "name": "bto-pro",
-          "image": "https://github.com/btopro.png"
+          "image": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-person.svg"
         },
         "content": "<p>I at times, enjoy coffee. Those times, are all times.</p>"
       }
     ]
   },
-  "surfaceHash": "ac0fb7924a82",
+  "surfaceHash": "b404dacc55a4",
   "walkthroughs": [
     {
       "id": "",

@@ -99,7 +99,7 @@
   "demoSchema": [
     {
       "tag": "play-list",
-      "content": "<media-image source=\"https://cdn2.thecatapi.com/images/9j5.jpg\"></media-image><media-image source=\"https://cdn2.thecatapi.com/images/12.jpg\"></media-image>",
+      "content": "<media-image source=\"https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2.svg\"></media-image><media-image source=\"https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2-b.svg\"></media-image>",
       "properties": {
         "pagination": true,
         "navigation": true,

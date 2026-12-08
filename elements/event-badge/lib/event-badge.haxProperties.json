@@ -96,7 +96,7 @@
         "name": "Your name",
         "position": "Instructor",
         "organization": "HAXTheWeb",
-        "image": "https://placehold.co/300x300",
+        "image": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-person.svg",
         "tvcolor": "blue",
         "knobcolor": "purple"
       },

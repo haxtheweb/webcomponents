@@ -15,7 +15,7 @@
   "import": "@haxtheweb/simple-img/simple-img.js",
   "cdn": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/simple-img/simple-img.js",
   "install": "npm i @haxtheweb/simple-img",
-  "demoHtml": "<simple-img src=\"https://placehold.co/600x400\" alt=\"Placeholder image\" width=\"600\" height=\"400\"></simple-img>",
+  "demoHtml": "<simple-img src=\"https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2.svg\" alt=\"Placeholder image\" width=\"600\" height=\"400\"></simple-img>",
   "attributes": [
     {
       "name": "srcconverted",
@@ -202,7 +202,7 @@
       {
         "tag": "simple-img",
         "properties": {
-          "src": "https://placehold.co/600x400",
+          "src": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2.svg",
           "alt": "Placeholder image",
           "width": 600,
           "height": 400
@@ -211,7 +211,7 @@
       }
     ]
   },
-  "surfaceHash": "50891c090cc8",
+  "surfaceHash": "11c222fd4af3",
   "walkthroughs": [
     {
       "id": "",

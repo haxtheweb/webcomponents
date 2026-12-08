@@ -89,10 +89,10 @@
       "tag": "image-compare-slider",
       "properties": {
         "opacity": true,
-        "topSrc": "https://cdn2.thecatapi.com/images/bjj.jpg",
-        "topAlt": "Before: the original photo",
-        "bottomSrc": "https://cdn2.thecatapi.com/images/9j5.jpg",
-        "bottomAlt": "After: the edited photo"
+        "topSrc": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2.svg",
+        "topAlt": "Before: placeholder image A",
+        "bottomSrc": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2-b.svg",
+        "bottomAlt": "After: placeholder image B"
       },
       "content": ""
     }

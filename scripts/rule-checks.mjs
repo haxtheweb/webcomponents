@@ -111,6 +111,16 @@
  *     A repeated control (a list of blocks) puts what makes it unique in the
  *     ID with a template part, e.g. hax-gizmo-browser-popular-${gizmo.tag}.
  *
+ *   node scripts/rule-checks.mjs demo-media
+ *     Demo media HAX owns: the media a demo insert (demoSchema) places on a
+ *     page (images, audio, video, 3D models) is served by HAX
+ *     (cdn.hax.cloud, hax.cloud), never hotlinked from a third-party host
+ *     that can vanish or block us, as loremflickr did to flash-card. Shared
+ *     placeholders live in elements/d-d-d/lib/demo-media/. Elements whose
+ *     purpose is embedding a third-party service (YouTube, Spotify) list
+ *     that host in DEMO_MEDIA_EMBEDS with the reason. Element code also
+ *     never builds media URLs on a placeholder service (PLACEHOLDER_HOSTS).
+ *
  *   Browser Support (non-Baseline APIs) is compared per changed file by
  *   scripts/baseline-apis-check.mjs, which needs ESLint, in the build workflow.
  *
@@ -442,6 +452,170 @@ export function blockFindings(schemas, sources, exempt = BLOCK_EXEMPT) {
       out.push(
         `${defined}: ${tag} is an instructional block but does not draw the DDD block frame (DDDBlockStyles from @haxtheweb/d-d-d/lib/DDDBlock.js, class="ddd-block"); inline helpers set inlineOnly`,
       );
+  }
+  return out;
+}
+
+/* ---------- Demo media HAX owns ---------- */
+// What a demo insert puts on a page has to load wherever HAX runs, so its
+// media comes from HAX. Third-party media breaks without notice (loremflickr
+// stopped answering; hax.cloud's redirect to www drops CORS headers).
+export const DEMO_MEDIA_HOSTS = ["cdn.hax.cloud", "www.hax.cloud"];
+// Elements that exist to embed one outside service may demo that service.
+export const DEMO_MEDIA_EMBEDS = {
+  "video-player": {
+    hosts: ["www.youtube.com", "youtube.com", "youtu.be"],
+    reason: "embeds YouTube, the most common video source authors use",
+  },
+  "media-playlist": {
+    hosts: ["www.youtube.com", "youtube.com", "i.ytimg.com"],
+    reason: "a playlist of video-player items; YouTube items and their thumbnails",
+  },
+  "spotify-embed": {
+    hosts: ["open.spotify.com"],
+    reason: "embeds Spotify",
+  },
+  "tableau-embed": {
+    hosts: ["public.tableau.com"],
+    reason: "embeds Tableau Public",
+  },
+  "twitter-embed": { hosts: ["x.com", "twitter.com"], reason: "embeds a post" },
+  "h5p-element": {
+    hosts: ["media.ed.science.psu.edu"],
+    reason: "embeds an H5P activity from its host",
+  },
+  "iframe-loader": {
+    hosts: ["haxtheweb.org"],
+    reason: "embeds a page in an iframe",
+  },
+  "lti-launch": {
+    hosts: ["tool.example"],
+    reason: "beta; the tool URL is a reserved example domain the author replaces",
+  },
+};
+// Hosts whose whole job is serving stand-in images or sounds.
+export const PLACEHOLDER_HOSTS = [
+  "loremflickr.com",
+  "placehold.co",
+  "placehold.it",
+  "via.placeholder.com",
+  "picsum.photos",
+  "dummyimage.com",
+  "thecatapi.com",
+  "placekitten.com",
+  "source.unsplash.com",
+  "lorempixel.com",
+  "placeimg.com",
+  "fillmurray.com",
+];
+// lorem-data generates random test data from these services on purpose.
+export const PLACEHOLDER_EXEMPT = {
+  "elements/lorem-data/lib/lorem-data-behaviors.js":
+    "a random data generator for demos and tests; never part of a page",
+};
+// a key that always names media, and keys that only do when the URL is a
+// media file (source and url are links on citation, license, cards)
+const MEDIA_KEY =
+  /(^|[-_])(src|image|img|poster|photo|stamp|thumbnail|thumb|bg|avatar|environment)|(Src|Image|Img|Poster|Photo|Bg)$|^image(src|url)$/i;
+const MAYBE_MEDIA_KEY = /(^|[-_])(source|url|media)|(Source|Url|Media)$/i;
+const MEDIA_FILE =
+  /\.(png|jpe?g|gif|webp|avif|svg|bmp|mp3|m4a|ogg|oga|wav|flac|mid|midi|mp4|m4v|webm|mov|vtt|glb|gltf|hdr|usdz|pdf)(?:[?#]|$)/i;
+const MEDIA_ATTR =
+  /\s(src|source|poster|thumbnail-src|image|image-src|img-src|image-url|media-source|photo-src|stamp-src|top-src|bottom-src|image-bg|environment-image)\s*=\s*(?:\\?["'])(https?:[^"'\\\s]+)/gi;
+function hostOf(url) {
+  try {
+    return new URL(url).hostname.toLowerCase();
+  } catch {
+    return "";
+  }
+}
+function demoMediaUrls(item) {
+  const found = [];
+  const walk = (value, key) => {
+    if (typeof value === "string") {
+      if (
+        /^https?:\/\//i.test(value) &&
+        (MEDIA_KEY.test(key || "") ||
+          PLACEHOLDER_HOSTS.some((h) => hostOf(value).endsWith(h)) ||
+          (MAYBE_MEDIA_KEY.test(key || "") && MEDIA_FILE.test(value)))
+      )
+        found.push(value);
+      for (const m of value.matchAll(MEDIA_ATTR))
+        if (
+          m[1].toLowerCase() !== "source" ||
+          MEDIA_FILE.test(m[2]) ||
+          PLACEHOLDER_HOSTS.some((h) => hostOf(m[2]).endsWith(h))
+        )
+          found.push(m[2]);
+    } else if (Array.isArray(value)) value.forEach((v) => walk(v, key));
+    else if (value && typeof value === "object")
+      for (const [k, v] of Object.entries(value)) walk(v, k);
+  };
+  walk(item.properties || {}, "");
+  walk(item.content || "", "content");
+  return found;
+}
+// demoSchema items -> findings. items: [{ file, item }]
+export function demoMediaFindings(items, embeds = DEMO_MEDIA_EMBEDS) {
+  const out = [];
+  for (const { file, item } of items) {
+    if (!item || typeof item !== "object") continue;
+    const allowed = new Set([
+      ...DEMO_MEDIA_HOSTS,
+      ...((embeds[item.tag] && embeds[item.tag].hosts) || []),
+    ]);
+    for (const url of demoMediaUrls(item)) {
+      const host = hostOf(url);
+      if (!allowed.has(host))
+        out.push(
+          `${file}: ${item.tag || "?"} demo media ${url} is on ${host || "an unreadable host"}; ship it with HAX (elements/d-d-d/lib/demo-media/ or the element's lib/) and point at cdn.hax.cloud`,
+        );
+    }
+  }
+  return out;
+}
+// element code building a URL on a placeholder service
+export function placeholderHostFindings(
+  file,
+  text,
+  exempt = PLACEHOLDER_EXEMPT,
+) {
+  if (exempt[file]) return [];
+  const out = [];
+  text.split("\n").forEach((line, i) => {
+    for (const host of PLACEHOLDER_HOSTS) {
+      const at = line.indexOf(host);
+      if (at === -1) continue;
+      const before = line.charAt(at - 1);
+      if (at === 0 || before === "/" || before === ".")
+        out.push(
+          `${file}:${i + 1}: uses the placeholder service ${host}; use a HAX-owned placeholder from elements/d-d-d/lib/demo-media/`,
+        );
+    }
+  });
+  return out;
+}
+// the balanced [...] after each "demoSchema" key in a JS file, as text
+export function demoSchemaLiterals(text) {
+  const out = [];
+  const re = /demoSchema\s*[:=]\s*\[/g;
+  let m;
+  while ((m = re.exec(text))) {
+    let depth = 0;
+    let quote = null;
+    const start = m.index + m[0].length - 1;
+    for (let k = start; k < text.length; k++) {
+      const ch = text[k];
+      if (quote) {
+        if (ch === "\\") k++;
+        else if (ch === quote) quote = null;
+      } else if (ch === '"' || ch === "'" || ch === "`") quote = ch;
+      else if (ch === "[") depth++;
+      else if (ch === "]" && --depth === 0) {
+        out.push(text.slice(start, k + 1));
+        break;
+      }
+    }
   }
   return out;
 }
@@ -864,6 +1038,37 @@ function run(check, args, root = ROOT) {
     }
     return blockFindings(schemas, sources);
   }
+  if (check === "demo-media") {
+    const items = [];
+    for (const f of tracked(root, ["elements/*/lib/*.haxProperties.json"])) {
+      try {
+        const schema = JSON.parse(fs.readFileSync(path.join(root, f), "utf8"));
+        for (const item of schema.demoSchema || []) items.push({ file: f, item });
+      } catch {
+        // not JSON: other checks report it
+      }
+    }
+    const out = [];
+    for (const f of tracked(root, [
+      "elements/*/*.js",
+      "elements/*/lib/**/*.js",
+    ])) {
+      if (/\/test\/|\/demo\/|\.min\.js$/.test(f)) continue;
+      const text = fs.readFileSync(path.join(root, f), "utf8");
+      out.push(...placeholderHostFindings(f, text));
+      // demoSchema written in code: read each item's tag, properties and
+      // content strings out of the literal text
+      for (const literal of demoSchemaLiterals(text)) {
+        const tag = (literal.match(/tag\s*:\s*["']([\w-]+)["']/) || [])[1];
+        items.push({ file: f, item: { tag, content: literal } });
+        for (const m of literal.matchAll(
+          /["']?([\w-]+)["']?\s*:\s*["'](https?:\/\/[^"']+)["']/g,
+        ))
+          items.push({ file: f, item: { tag, properties: { [m[1]]: m[2] } } });
+      }
+    }
+    return [...new Set([...out, ...demoMediaFindings(items)])];
+  }
   if (check === "test-ids") {
     const out = [];
     for (const f of tracked(root, [
@@ -964,12 +1169,13 @@ if (isMain) {
           "whats-new",
           "ddd-block",
           "test-ids",
+          "demo-media",
           ...Object.keys(COUNTED),
         ]
       : [check];
   if (!check) {
     console.error(
-      `usage: node scripts/rule-checks.mjs <typescript|element-bundlers|node-version|package-names|themes|secrets|model-calls|wc-registry|whats-new|ddd-block|test-ids|${Object.keys(COUNTED).join("|")}|all> [--base <ref>] [--update-baseline]`,
+      `usage: node scripts/rule-checks.mjs <typescript|element-bundlers|node-version|package-names|themes|secrets|model-calls|wc-registry|whats-new|ddd-block|test-ids|demo-media|${Object.keys(COUNTED).join("|")}|all> [--base <ref>] [--update-baseline]`,
     );
     process.exit(2);
   }

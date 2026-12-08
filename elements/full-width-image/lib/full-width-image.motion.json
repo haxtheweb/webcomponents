@@ -200,7 +200,7 @@
       "y": 272,
       "c": "code",
       "in": 5,
-      "s": "source=\"https://placehold.co/50…\""
+      "s": "source=\"https://cdn.hax.cloud/…\""
     },
     {
       "type": "text",
@@ -208,7 +208,7 @@
       "y": 304,
       "c": "code",
       "in": 7.4,
-      "s": "caption=\"Kitten, being kittens\""
+      "s": "caption=\"Placeholder image: swa…\""
     },
     {
       "type": "text",
@@ -277,7 +277,7 @@
       "ex": 796,
       "ey": 570,
       "label": "caption",
-      "sub": "\"Kitten, being kittens\"",
+      "sub": "\"Placeholder image: swa…\"",
       "dir": 1,
       "in": 7.6000000000000005,
       "out": 9.600000000000001
@@ -308,7 +308,7 @@
     "line": "Full-width image that breaks up a page section.",
     "code": "<full-width-image></full-width-image>"
   },
-  "surfaceHash": "a15c32f14e54",
+  "surfaceHash": "0cc6a559e5ca",
   "review": {
     "status": "draft",
     "generator": "draft-element-walkthrough",

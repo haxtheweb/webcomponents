@@ -46,6 +46,10 @@ name: rule-checks
 #   a real model (praw RULES.md, AI Content). None today.
 # - Web component registry: every @haxtheweb entry in wc-registry.json names
 #   a file an element ships, and the demo copy matches (RULES.md 69qeidwq).
+# - Demo media HAX owns: what a demo insert (demoSchema) places on a page
+#   loads from HAX (cdn.hax.cloud), never a third-party host, and element
+#   code builds no URL on a placeholder image service; shared placeholders
+#   are in elements/d-d-d/lib/demo-media/.
 # The ARIA, a11y-collapse, docs, ES module, MFR, incorrect, tracking and
 # link checks are counted per file
 # against scripts/<check>.baseline.json, which
@@ -204,3 +208,7 @@ jobs:
       - name: Instructional blocks draw the DDD block
         if: always()
         run: node scripts/rule-checks.mjs ddd-block
+      # Demo media HAX owns: demoSchema media is served by HAX, not hotlinked
+      - name: Demo media HAX owns
+        if: always()
+        run: node scripts/rule-checks.mjs demo-media

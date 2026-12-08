@@ -64,6 +64,7 @@ import {
   readPreferenceEntry,
   writePreferenceEntry,
 } from "@haxtheweb/utils/lib/user-preferences.js";
+import { eraDemoSchema } from "@haxtheweb/d-d-d/lib/demo-media/era-demo-media.js";
 /** what a dropped file of one type becomes, by extension (My Settings) */
 const FILE_DROP_CHOICE_KEY = "hax-file-drop-choice.remembered";
 /** file types with their own HAX file icon (hax:file-<ext>) */
@@ -5149,7 +5150,8 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
           tag: "img",
           content: "",
           properties: {
-            src: "https://cdn2.thecatapi.com/images/9j5.jpg",
+            src: "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2.svg",
+            alt: "Placeholder image",
             loading: "lazy",
           },
         },
@@ -5181,7 +5183,7 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
           tag: "figure",
           properties: {},
           content:
-            '<img src="https://dummyimage.com/300x200/000/fff" alt="image other media here">\n<figcaption><p>Image Caption Here</p></figcaption>',
+            '<img src="https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2.svg" alt="Placeholder image">\n<figcaption><p>Image Caption Here</p></figcaption>',
         },
       ],
     };
@@ -5917,6 +5919,12 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
         if (styleGuideOverride && styleGuideOverride.demoSchema) {
           schema.demoSchema = styleGuideOverride.demoSchema;
         }
+        // placeholder media from the era the Future Traveler is in while
+        // you build (a new array; today returns the schema's own)
+        schema.demoSchema = eraDemoSchema(
+          schema.demoSchema,
+          readPreference("hax.travelerEra", "now"),
+        );
 
         return schema;
       }

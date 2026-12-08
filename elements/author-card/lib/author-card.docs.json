@@ -18,7 +18,7 @@
   "import": "@haxtheweb/author-card/author-card.js",
   "cdn": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/author-card/author-card.js",
   "install": "npm i @haxtheweb/author-card",
-  "demoHtml": "<author-card name=\"btopro\" title=\"Developer & Educator\" description=\"btopro is a developer and educator working on HAX and web components.\" image=\"https://github.com/btopro.png\" profile-url=\"/u/btopro\" social-link=\"https://x.com/btopro\" social-handle=\"@btopro\"></author-card>",
+  "demoHtml": "<author-card name=\"btopro\" title=\"Developer & Educator\" description=\"btopro is a developer and educator working on HAX and web components.\" image=\"https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-person.svg\" profile-url=\"/u/btopro\" social-link=\"https://x.com/btopro\" social-handle=\"@btopro\"></author-card>",
   "attributes": [
     {
       "name": "name",
@@ -235,7 +235,7 @@
           "name": "btopro",
           "title": "Developer & Educator",
           "description": "btopro is a developer and educator working on HAX and web components.",
-          "image": "https://github.com/btopro.png",
+          "image": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-person.svg",
           "profileUrl": "/u/btopro",
           "socialLink": "https://x.com/btopro",
           "socialHandle": "@btopro"
@@ -244,7 +244,7 @@
       }
     ]
   },
-  "surfaceHash": "54ae17a7430f",
+  "surfaceHash": "78ee35a46891",
   "walkthroughs": [
     {
       "id": "",
