@@ -11,7 +11,7 @@ import {
 } from "../../../scripts/test-setup/keyboard-flow-media.js";
 
 const localMedia = new URL(
-  "../../app-hax/lib/assets/sounds/success.mp3",
+  "../../haxcms-elements/demo/assets/placeholders/sample-audio.mp3",
   import.meta.url,
 ).href;
 

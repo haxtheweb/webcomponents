@@ -70,9 +70,9 @@ describe("haxcms-goggles eras: each time period's tint and sounds", () => {
     });
   });
 
-  it("gives every era but today a voice of its own", () => {
+  it("gives every era a voice of its own, today included", () => {
     HAX_TRAVELER_ERAS.forEach((e) => {
-      expect(eraHasVoice(e.id), e.id).to.equal(e.id !== "now");
+      expect(eraHasVoice(e.id), e.id).to.equal(true);
     });
   });
 
@@ -86,9 +86,8 @@ describe("haxcms-goggles eras: each time period's tint and sounds", () => {
     expect(soundKind("something-new")).to.equal("error");
   });
 
-  it("plays all four sounds in every era, and leaves today to the recordings", () => {
-    expect(playEraSound("now", "click")).to.equal(0);
-    HAX_TRAVELER_ERAS.filter((e) => e.id !== "now").forEach((e) => {
+  it("plays all four sounds in every era, today included", () => {
+    HAX_TRAVELER_ERAS.forEach((e) => {
       ["click", "success", "error", "coin"].forEach((s) => {
         expect(playEraSound(e.id, s), `${e.id} ${s}`).to.be.above(0);
       });
@@ -104,13 +103,9 @@ describe("haxcms-goggles eras: each time period's tint and sounds", () => {
     });
   });
 
-  it("plays every sound it lists in every era, today's recordings aside", () => {
-    const recorded = ["click", "success", "error", "coin"];
+  it("plays every sound it lists in every era", () => {
     HAX_TRAVELER_ERAS.forEach((e) => {
       HAX_GOGGLES_SOUND_KINDS.forEach((k) => {
-        if (e.id === "now" && recorded.includes(k)) {
-          return;
-        }
         const name = { on: "goggles-on", off: "goggles-off" }[k] || k;
         expect(playEraSound(e.id, name), `${e.id} ${k}`).to.be.above(0);
       });
@@ -148,36 +143,42 @@ describe("haxcms-goggles eras: each time period's tint and sounds", () => {
     ["click", "success", "error", "coin"].forEach((s) =>
       expect(playHaxSound(s), s).to.be.above(0),
     );
-    // today leaves its recordings to the store, and makes the rest
+    // today plays the Future Traveler's own sounds: no recordings
     clearPreference("hax.travelerEra");
     expect(travelerEra()).to.equal("now");
-    expect(playHaxSound("success")).to.equal(0);
-    expect(playHaxSound("undo")).to.be.above(0);
+    ["click", "success", "error", "coin", "hit", "undo"].forEach((s) =>
+      expect(playHaxSound(s), s).to.be.above(0),
+    );
     // a named era wins over the stored one
     expect(playHaxSound("click", "flash")).to.be.above(0);
   });
 
-  it("has the HAXcms store play the era's sound, not the recording, out of the goggles", async () => {
+  it("has the HAXcms store play the era's sound, today included, with no recordings", async () => {
     const was = { status: store.soundStatus, ready: store.appReady };
     store.soundStatus = true;
     store.appReady = true;
-    let recorded = 0;
-    const real = store._playRecorded;
-    store._playRecorded = () => recorded++;
+    const realAudio = globalThis.Audio;
+    let recordings = 0;
+    globalThis.Audio = function () {
+      recordings++;
+      return { play: () => Promise.resolve() };
+    };
+    const eras = await import("../lib/core/ui/haxcms-goggles-eras.js");
     try {
       writePreference("hax.travelerEra", "wartime");
       store.playSound("success");
       store.playSound("error");
-      // the era sounds are loaded and played them: no recording
-      await import("../lib/core/ui/haxcms-goggles-eras.js");
-      await Promise.resolve();
-      expect(recorded).to.equal(0);
-      // today: the recordings
+      // today: the Future Traveler's own sounds, never an mp3
       clearPreference("hax.travelerEra");
       store.playSound("success");
-      expect(recorded).to.equal(1);
+      store.playSound("error");
+      store.playSound("click");
+      await Promise.resolve();
+      await Promise.resolve();
+      expect(recordings).to.equal(0);
+      expect(eras.eraHasVoice("now")).to.equal(true);
     } finally {
-      store._playRecorded = real;
+      globalThis.Audio = realAudio;
       store.soundStatus = was.status;
       store.appReady = was.ready;
     }

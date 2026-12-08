@@ -10,7 +10,7 @@ const haxSchema = async (C) => {
 
 // a real audio file served by the test runner, so no test waits on the network
 const localAudio = new URL(
-  "../../app-hax/lib/assets/sounds/success.mp3",
+  "../../haxcms-elements/demo/assets/placeholders/sample-audio.mp3",
   import.meta.url,
 ).href;
 
