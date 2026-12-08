@@ -12,7 +12,12 @@
     "icon": "image:picture-as-pdf",
     "color": "blue",
     "tags": ["Media", "pdf", "document", "file", "viewer"],
-    "handles": [],
+    "handles": [
+      {
+        "type": "pdf",
+        "source": "file"
+      }
+    ],
     "meta": {
       "author": "haxtheweb"
     }

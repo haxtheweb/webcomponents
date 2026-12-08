@@ -300,6 +300,8 @@
   "newChildPageFromType": "New Child Page from {type}",
   "createOutlineFromType": "Create outline from {type}",
   "insertTypeContentsInPage": "Insert {type} contents in Page",
+  "importFileContents": "Import the contents",
+  "importFileContentsDesc": "Turn the file into blocks you can edit on this page",
   "embedTypeInPage": "Embed {type} in page",
   "insertTypeInPage": "Insert {type} in page",
   "insertTypeAsTable": "Insert {type} as table",

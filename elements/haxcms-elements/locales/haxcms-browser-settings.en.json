@@ -40,6 +40,7 @@
   "pref_hax_tray_align": "Editor tray side",
   "pref_hax_body_blockBarMore": "More tools on the block bar",
   "pref_hax_view_source_format": "Source format",
+  "pref_hax_file_drop_choice_remembered": "What dropped files become",
   "pref_admin_listDensity": "List density",
   "pref_admin_railCollapsed": "Admin menu collapsed",
   "pref_haxcms_site_admin_railGroupsOpen": "Admin menu sections open",

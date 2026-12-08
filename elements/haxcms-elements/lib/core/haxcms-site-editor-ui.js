@@ -2617,6 +2617,9 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       newChildPageFromType: "New Child Page from {type}",
       createOutlineFromType: "Create outline from {type}",
       insertTypeContentsInPage: "Insert {type} contents in Page",
+      importFileContents: "Import the contents",
+      importFileContentsDesc:
+        "Turn the file into blocks you can edit on this page",
       embedTypeInPage: "Embed {type} in page",
       insertTypeInPage: "Insert {type} in page",
       insertTypeAsTable: "Insert {type} as table",
@@ -7747,6 +7750,43 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
   }
   connectedCallback() {
     super.connectedCallback();
+    // a file dropped in the editor can have its contents brought in: the
+    // file drop question offers it next to the blocks that show the file
+    if (!this.__unregisterFileImporter) {
+      const editor = this;
+      this.__unregisterFileImporter = HAXStore.registerFileImporter({
+        id: "contents",
+        extensions: [
+          "docx",
+          "doc",
+          "odt",
+          "pdf",
+          "md",
+          "markdown",
+          "txt",
+          "html",
+          "htm",
+        ],
+        icon: "hax:html-code",
+        // read when asked, so they follow the editor's language
+        get label() {
+          return editor.t.importFileContents;
+        },
+        get desc() {
+          return editor.t.importFileContentsDesc;
+        },
+        run: async ({ file, ext, placeHolder }) => {
+          // the contents go where the file was dropped
+          if (placeHolder && placeHolder.isConnected) {
+            this.activeNode = placeHolder;
+          }
+          await this.processFileContentsBasedOnUserDesire(
+            { type: ext, data: file, name: file.name },
+            "insert-html",
+          );
+        },
+      });
+    }
     // page check while viewing: the saved page as it renders
     if (!this.__auditDispose) {
       this.__auditDispose = autorun(() => {
@@ -7986,6 +8026,10 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     );
   }
   disconnectedCallback() {
+    if (this.__unregisterFileImporter) {
+      this.__unregisterFileImporter();
+      this.__unregisterFileImporter = null;
+    }
     if (this.__auditDispose) {
       this.__auditDispose();
       this.__auditDispose = null;
