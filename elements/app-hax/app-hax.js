@@ -18,7 +18,10 @@ import "./lib/v2/app-hax-attention.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { AppHaxAPI } from "./lib/v2/AppHaxBackendAPI.js";
 import { SuperDaemonInstance } from "@haxtheweb/super-daemon/super-daemon.js";
-import { gogglesContributeOption } from "@haxtheweb/hax-network-bar/lib/hax-goggles-contribute.js";
+import {
+  gogglesContributeOption,
+  gogglesShortcutOptions,
+} from "@haxtheweb/hax-network-bar/lib/hax-goggles-contribute.js";
 import {
   defineCommunityOptions,
   HAX_COMMUNITY_PRIORITY,
@@ -282,6 +285,16 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
     const { toggleGoggles } =
       await import("@haxtheweb/haxcms-elements/lib/core/ui/haxcms-goggles-site.js");
     return toggleGoggles();
+  }
+
+  /**
+   * Merlin's Community shortcuts ("Report an issue"): the goggles on with
+   * `lens`, and the Flag form on `kind` of report.
+   */
+  async reportWithGoggles(lens, kind) {
+    const { putOnGoggles } =
+      await import("@haxtheweb/haxcms-elements/lib/core/ui/haxcms-goggles-site.js");
+    return putOnGoggles(lens, kind);
   }
 
   playSound(sound = "coin2") {
@@ -625,6 +638,21 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       gogglesLinkPraw: "PRAW: the people, ideas and stories behind HAX",
       gogglesLinkLearn: "Learn HAX: tutorials",
       gogglesLinkCode: "HAX on GitHub: the code",
+      gogglesReportIssue: "Community: Report an issue",
+      gogglesReportIssueAbout:
+        "Put on the goggles with Flag, click the piece that is broken and fill in what happened. Submit opens a GitHub issue already filled in, screenshot and all.",
+      gogglesRequestFeature: "Community: Request a feature",
+      gogglesRequestFeatureAbout:
+        "Put on the goggles with Flag, click the piece you want more from and say what you wish it did. Submit opens a GitHub issue already filled in.",
+      gogglesReportDocs: "Community: Report confusing help or docs",
+      gogglesReportDocsAbout:
+        "Put on the goggles with Flag, click the piece that confused you and say what was unclear. Submit opens a GitHub issue already filled in.",
+      gogglesReportA11y: "Community: Report an accessibility problem",
+      gogglesReportA11yAbout:
+        "Put on the goggles with Flag, click the piece you could not use and say how you were trying to use it. Submit opens a GitHub issue already filled in.",
+      gogglesReportTranslation: "Community: Report a translation problem",
+      gogglesReportTranslationAbout:
+        "Put on the goggles with Translate, click the words that are wrong in your language and give the right ones. Submit opens a GitHub issue already filled in.",
       // no longer in Merlin (reports come in through the goggles); kept
       // until the nightly translations drop them from every locale
       // (translated files may not have keys en lacks)
@@ -906,6 +934,11 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
           context: HAX_COMMUNITY_CONTEXT.slice(),
         }),
       );
+      gogglesShortcutOptions(this, {
+        method: "reportWithGoggles",
+        priority: HAX_COMMUNITY_PRIORITY - 1,
+        context: HAX_COMMUNITY_CONTEXT.slice(),
+      }).forEach((o) => SuperDaemonInstance.defineOption(o));
     }
     defineCommunityOptions(SuperDaemonInstance, this);
     this.windowControllers = new AbortController();

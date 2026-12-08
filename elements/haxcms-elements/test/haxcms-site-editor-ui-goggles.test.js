@@ -54,6 +54,55 @@ describe("haxcms-site-editor-ui: contributing with the goggles", function () {
     expect(GogglesState.lens).to.equal("flag");
   });
 
+  it("lists Community shortcuts straight into the goggles' report forms", () => {
+    const want = {
+      "Community/report-issue": ["flag", "bug", "Community: Report an issue"],
+      "Community/request-feature": [
+        "flag",
+        "wish",
+        "Community: Request a feature",
+      ],
+      "Community/report-docs": ["flag", "docs"],
+      "Community/report-a11y": ["flag", "a11y"],
+      "Community/report-translation": [
+        "translate",
+        "",
+        "Community: Report a translation problem",
+      ],
+    };
+    const contribute = SuperDaemonInstance.allItems.find(
+      (o) => o.path === "Community/Contribute",
+    );
+    Object.keys(want).forEach((path) => {
+      const o = SuperDaemonInstance.allItems.find((i) => i.path === path);
+      expect(o, path).to.exist;
+      expect(o.value.method).to.equal("contributeWithGoggles");
+      expect(o.value.args).to.deep.equal(want[path].slice(0, 2));
+      if (want[path][2]) {
+        expect(o.title).to.equal(want[path][2]);
+      }
+      // right after "Contribute with the goggles"
+      expect(o.priority).to.be.above(contribute.priority);
+    });
+    const issue = SuperDaemonInstance.allItems.find(
+      (o) => o.path === "Community/report-issue",
+    );
+    expect(issue.tags).to.include("submit issue");
+  });
+
+  it("puts the goggles on Flag with the kind of report a shortcut asks for", async () => {
+    await element.contributeWithGoggles("flag", "wish");
+    expect(element.developerMode).to.be.true;
+    expect(GogglesState.on).to.be.true;
+    expect(GogglesState.lens).to.equal("flag");
+    expect(GogglesState.flagKind).to.equal("wish");
+    // plain "Contribute with the goggles" opens Flag on its usual kind
+    await element.contributeWithGoggles();
+    expect(GogglesState.flagKind).to.equal(null);
+    await element.contributeWithGoggles("translate");
+    expect(GogglesState.lens).to.equal("translate");
+  });
+
   it("offers the Flag lens, not an issue link, when Merlin finds nothing", () => {
     const slot = SuperDaemonInstance.noResultsSlot("missing thing");
     const holder = globalThis.document.createElement("div");

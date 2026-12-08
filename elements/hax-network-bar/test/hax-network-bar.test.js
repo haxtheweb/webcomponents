@@ -17,6 +17,10 @@ import {
   HaxNetworkBar,
 } from "../hax-network-bar.js";
 import {
+  GOGGLES_SHORTCUTS,
+  gogglesShortcutOptions,
+} from "../lib/hax-goggles-contribute.js";
+import {
   HAX_NETWORK,
   HAX_NETWORK_GLYPHS,
   HaxNetworkGlyphStyles,
@@ -591,6 +595,55 @@ describe("hax-network-bar", () => {
     }
   });
 
+  it("sends a Community shortcut to the lens and kind of report it names", async () => {
+    const went = [];
+    const go = element.go;
+    element.go = (href) => went.push(href);
+    try {
+      let seen = null;
+      const handle = (e) => {
+        seen = e.detail;
+        e.preventDefault();
+      };
+      globalThis.addEventListener("hax-network-goggles", handle);
+      element.goggles("flag", "wish");
+      globalThis.removeEventListener("hax-network-goggles", handle);
+      expect(went).to.deep.equal([]);
+      expect(seen.lens).to.equal("flag");
+      expect(seen.kind).to.equal("wish");
+      // no goggles on the page: the gallery opens on that lens and kind
+      element.goggles("translate", "");
+      element.goggles("flag", "bug");
+      const tr = new URL(went[0]);
+      expect(tr.searchParams.get("goggles")).to.equal("translate");
+      expect(tr.searchParams.get("goggles-kind")).to.equal(null);
+      const bug = new URL(went[1]);
+      expect(bug.origin + bug.pathname).to.equal(
+        new URL(HAX_GOGGLES_URL).origin + new URL(HAX_GOGGLES_URL).pathname,
+      );
+      expect(bug.searchParams.get("goggles-kind")).to.equal("bug");
+    } finally {
+      element.go = go;
+    }
+  });
+
+  it("builds one Merlin option per report shortcut, in order after Contribute", () => {
+    const opts = gogglesShortcutOptions(element, {
+      method: "goggles",
+      priority: HAX_GOGGLES_PRIORITY,
+    });
+    expect(opts.length).to.equal(GOGGLES_SHORTCUTS.length);
+    opts.forEach((o, i) => {
+      expect(o.title.indexOf("Community: ")).to.equal(0);
+      expect(o.priority).to.be.above(HAX_GOGGLES_PRIORITY);
+      if (i) {
+        expect(o.priority).to.be.above(opts[i - 1].priority);
+      }
+      expect(o.value.method).to.equal("goggles");
+      expect(o.value.args[0]).to.be.oneOf(["flag", "translate"]);
+    });
+  });
+
   it("gives Merlin the network's places and install commands, and lets the page add its own", async () => {
     const added = [];
     const merlin = {
@@ -611,7 +664,10 @@ describe("hax-network-bar", () => {
       ev.detail.add({ title: "Tours", href: "/tours" });
       await new Promise((r) => setTimeout(r));
       expect(added.length).to.equal(
-        HAX_NETWORK_DESTINATIONS.length + HAX_INSTALL_METHODS.length + 3,
+        HAX_NETWORK_DESTINATIONS.length +
+          HAX_INSTALL_METHODS.length +
+          GOGGLES_SHORTCUTS.length +
+          3,
       );
       expect(added[0].title).to.equal("PRAW: the brain of the HAX ecosystem");
       const install = added.filter((o) => o.value.method === "openInstall");
@@ -633,6 +689,13 @@ describe("hax-network-bar", () => {
       expect(goggles.path).to.equal("Community/Contribute");
       expect(goggles.tags).to.include("bug");
       expect(goggles.tags).to.include("translate");
+      // and the shortcuts into its report forms ("Community: Report an issue")
+      const reports = added.filter(
+        (o) => o.value.method === "goggles" && o.value.args.length,
+      );
+      expect(reports.map((o) => o.value.args[0])).to.deep.equal(
+        GOGGLES_SHORTCUTS.map((r) => r.lens),
+      );
       expect(added[added.length - 1].value.args).to.deep.equal(["/tours"]);
       expect(merlin.program).to.deep.equal({ like: "", context: "*" });
       expect(merlin.opened).to.be.true;

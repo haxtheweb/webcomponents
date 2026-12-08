@@ -74,6 +74,36 @@ describe("haxcms-goggles (developer mode)", () => {
     button.remove();
   });
 
+  it("opens the Flag form on the kind of report a Merlin shortcut picked", async () => {
+    const target = globalThis.document.createElement("simple-icon-lite");
+    globalThis.document.body.appendChild(target);
+    GogglesState.set({
+      on: true,
+      lensOn: true,
+      lens: "flag",
+      flagKind: "wish",
+    });
+    const g = overlay();
+    g.phase = "";
+    g._openIssue(target);
+    await g.updateComplete;
+    expect(g._issue.kind).to.equal("wish");
+    g._closeIssue();
+    // an unknown kind falls back to "bug"
+    GogglesState.set({ flagKind: "nope" });
+    g._openIssue(target);
+    expect(g._issue.kind).to.equal("bug");
+    g._closeIssue();
+    // another lens, or the goggles coming off, forgets the kind
+    GogglesState.set({ flagKind: "docs" });
+    GogglesState.set({ lens: "code" });
+    expect(GogglesState.flagKind).to.equal(null);
+    GogglesState.set({ lens: "flag", flagKind: "docs" });
+    await takeOff();
+    expect(GogglesState.flagKind).to.equal(null);
+    target.remove();
+  });
+
   it("flags an issue through the shared HAX UI fields, never hand-drawn ones", async () => {
     const target = globalThis.document.createElement("simple-icon-lite");
     globalThis.document.body.appendChild(target);

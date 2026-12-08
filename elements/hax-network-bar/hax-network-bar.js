@@ -24,7 +24,10 @@ import {
   haxNetworkLabel,
   HaxNetworkGlyphStyles,
 } from "./lib/hax-network.js";
-import { gogglesContributeOption } from "./lib/hax-goggles-contribute.js";
+import {
+  gogglesContributeOption,
+  gogglesShortcutOptions,
+} from "./lib/hax-goggles-contribute.js";
 import {
   storedEra,
   setTravelerEra,
@@ -36,6 +39,15 @@ import {
  * component gallery opens the HAXcms demo with them on.
  */
 export const HAX_GOGGLES_URL = "https://webcomponents.hax.cloud/?goggles=code";
+/** the gallery with the goggles on `lens`, and for Flag on `kind` of report */
+export const gogglesLink = (lens, kind) => {
+  const u = new URL(HAX_GOGGLES_URL);
+  u.searchParams.set("goggles", lens);
+  if (kind) {
+    u.searchParams.set("goggles-kind", kind);
+  }
+  return u.href;
+};
 /**
  * The goggles' Merlin option sits low on a public site (below the site's
  * pages and the network's places) but turns up for any search about
@@ -352,7 +364,7 @@ export const HAX_NETWORK_DESTINATIONS = [
  * @slot pre - after the network's icons (in the middle in the mini bar: compact or demo), for the page's own controls
  * @slot post - before Install HAX; holds the GitHub link unless the page fills it
  * @fires hax-network-merlin - {merlin, add(option)} the first time Merlin opens
- * @fires hax-network-goggles - {bar} cancelable: Merlin's "Contribute with the goggles"; preventDefault to put the page's own goggles on
+ * @fires hax-network-goggles - {bar, lens?, kind?} cancelable: Merlin's "Contribute with the goggles", or a Community shortcut naming the lens and the Flag form's kind of report; preventDefault to put the page's own goggles on
  */
 export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
   static get tag() {
@@ -550,6 +562,21 @@ export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
       gogglesLinkPraw: "PRAW: the people, ideas and stories behind HAX",
       gogglesLinkLearn: "Learn HAX: tutorials",
       gogglesLinkCode: "HAX on GitHub: the code",
+      gogglesReportIssue: "Community: Report an issue",
+      gogglesReportIssueAbout:
+        "Put on the goggles with Flag, click the piece that is broken and fill in what happened. Submit opens a GitHub issue already filled in, screenshot and all.",
+      gogglesRequestFeature: "Community: Request a feature",
+      gogglesRequestFeatureAbout:
+        "Put on the goggles with Flag, click the piece you want more from and say what you wish it did. Submit opens a GitHub issue already filled in.",
+      gogglesReportDocs: "Community: Report confusing help or docs",
+      gogglesReportDocsAbout:
+        "Put on the goggles with Flag, click the piece that confused you and say what was unclear. Submit opens a GitHub issue already filled in.",
+      gogglesReportA11y: "Community: Report an accessibility problem",
+      gogglesReportA11yAbout:
+        "Put on the goggles with Flag, click the piece you could not use and say how you were trying to use it. Submit opens a GitHub issue already filled in.",
+      gogglesReportTranslation: "Community: Report a translation problem",
+      gogglesReportTranslationAbout:
+        "Put on the goggles with Translate, click the words that are wrong in your language and give the right ones. Submit opens a GitHub issue already filled in.",
       installAll: "Install HAX: every way to get it",
       installAllAbout:
         "The browser, the HAX CLI, Node.js, PHP, the desktop app or a prompt for your agent.",
@@ -2632,6 +2659,11 @@ export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
           priority: HAX_GOGGLES_PRIORITY,
         }),
       );
+      // straight into one of the goggles' report forms
+      gogglesShortcutOptions(this, {
+        method: "goggles",
+        priority: HAX_GOGGLES_PRIORITY,
+      }).forEach((o) => merlin.defineOption(o));
       this.dispatchEvent(
         new CustomEvent("hax-network-merlin", {
           bubbles: true,
@@ -2688,15 +2720,18 @@ export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
    * component gallery) handles hax-network-goggles and calls preventDefault;
    * anywhere else the gallery opens with them on.
    */
-  goggles() {
+  goggles(lens, kind) {
+    const want = typeof lens === "string" && /^[a-z-]{1,20}$/.test(lens);
     const asked = new CustomEvent("hax-network-goggles", {
       bubbles: true,
       composed: true,
       cancelable: true,
-      detail: { bar: this },
+      detail: want
+        ? { bar: this, lens: lens, kind: typeof kind === "string" ? kind : "" }
+        : { bar: this },
     });
     if (this.dispatchEvent(asked)) {
-      this.go(HAX_GOGGLES_URL);
+      this.go(want ? gogglesLink(lens, kind) : HAX_GOGGLES_URL);
     }
   }
 

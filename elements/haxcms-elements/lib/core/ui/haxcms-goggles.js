@@ -211,6 +211,8 @@ const withoutComments = (text) => {
  */
 export const GOGGLES_LENS_KEY = "goggles.lens";
 const LENS_IDS = ["code", "makers", "flag", "translate", "person"];
+/** the Flag form's kinds of report, which a Merlin shortcut can pick ahead */
+export const FLAG_KINDS = ["bug", "wish", "docs", "a11y"];
 const remembered = () => {
   const saved = readPreference(GOGGLES_LENS_KEY, null);
   if (!saved || LENS_IDS.indexOf(saved.lens) === -1) {
@@ -237,6 +239,9 @@ export const GogglesState = Object.assign(
     voice: false,
     // the camera showing you as the Future Traveler (future-traveler-ar)
     ar: false,
+    // the kind of report the Flag form opens on (FLAG_KINDS), when a Merlin
+    // shortcut picked one; not remembered, so plain Flag opens on "bug"
+    flagKind: null,
   },
   remembered(),
   {
@@ -244,6 +249,10 @@ export const GogglesState = Object.assign(
       const lensBefore = this.lens;
       const personBefore = this.person;
       Object.assign(this, change);
+      // a shortcut's kind lasts while the goggles stay on, or until another lens
+      if (!this.on || this.lens !== "flag") {
+        this.flagKind = null;
+      }
       if (this.lens !== lensBefore || this.person !== personBefore) {
         writePreference(GOGGLES_LENS_KEY, {
           lens: this.lens,
@@ -2249,7 +2258,11 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
     const credits = this._credits(comp.localName);
     const anatomy = this._anatomy({ comp: comp, node: comp });
     this._issue = {
-      kind: "bug",
+      // a Merlin shortcut ("Community: Request a feature") picks the kind
+      kind:
+        FLAG_KINDS.indexOf(GogglesState.flagKind) !== -1
+          ? GogglesState.flagKind
+          : "bug",
       title: "",
       notes: "",
       tag: comp.localName,
@@ -2294,6 +2307,10 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
     };
     this._comp = comp;
     this._copied = false;
+    if (this._issue.kind === "a11y") {
+      // the same checks as choosing "I can't use it" in the form
+      this._issueField("kind", "a11y");
+    }
     this._develop(comp, this._issue.id);
     this._pack(this._issue.id);
     if (!anatomy.file) {

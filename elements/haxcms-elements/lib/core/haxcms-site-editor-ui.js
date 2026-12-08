@@ -80,7 +80,10 @@ import { haxcmsApiMessage } from "./utils/HAXCMSApiMessages.js";
 import { urlHostMatches } from "./utils/urlHost.js";
 import { trimSlashes } from "@haxtheweb/utils/lib/safe-html.js";
 import { settleOnce } from "@haxtheweb/utils/lib/events.js";
-import { gogglesContributeOption } from "@haxtheweb/hax-network-bar/lib/hax-goggles-contribute.js";
+import {
+  gogglesContributeOption,
+  gogglesShortcutOptions,
+} from "@haxtheweb/hax-network-bar/lib/hax-goggles-contribute.js";
 import {
   HAX_COMMUNITY_PRIORITY,
   HAX_COMMUNITY_CONTEXT,
@@ -3835,6 +3838,21 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       gogglesLinkPraw: "PRAW: the people, ideas and stories behind HAX",
       gogglesLinkLearn: "Learn HAX: tutorials",
       gogglesLinkCode: "HAX on GitHub: the code",
+      gogglesReportIssue: "Community: Report an issue",
+      gogglesReportIssueAbout:
+        "Put on the goggles with Flag, click the piece that is broken and fill in what happened. Submit opens a GitHub issue already filled in, screenshot and all.",
+      gogglesRequestFeature: "Community: Request a feature",
+      gogglesRequestFeatureAbout:
+        "Put on the goggles with Flag, click the piece you want more from and say what you wish it did. Submit opens a GitHub issue already filled in.",
+      gogglesReportDocs: "Community: Report confusing help or docs",
+      gogglesReportDocsAbout:
+        "Put on the goggles with Flag, click the piece that confused you and say what was unclear. Submit opens a GitHub issue already filled in.",
+      gogglesReportA11y: "Community: Report an accessibility problem",
+      gogglesReportA11yAbout:
+        "Put on the goggles with Flag, click the piece you could not use and say how you were trying to use it. Submit opens a GitHub issue already filled in.",
+      gogglesReportTranslation: "Community: Report a translation problem",
+      gogglesReportTranslationAbout:
+        "Put on the goggles with Translate, click the words that are wrong in your language and give the right ones. Submit opens a GitHub issue already filled in.",
       previewDialogOpen: "Close the open dialog to preview the site",
       shortcutPreview: "Preview the site as a visitor sees it",
       siteDashboard: "My Workbench",
@@ -6112,6 +6130,13 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
         context: HAX_COMMUNITY_CONTEXT.slice(),
       }),
     );
+    // and straight into one of their report forms, so searching "report
+    // issue" or "translation" still finds what someone came to do
+    gogglesShortcutOptions(this, {
+      method: "contributeWithGoggles",
+      priority: HAX_COMMUNITY_PRIORITY - 1,
+      context: HAX_COMMUNITY_CONTEXT.slice(),
+    }).forEach((o) => SuperDaemonInstance.defineOption(o));
     // not a developer tool: the same Preview as the top bar button, listed
     // with the everyday actions and showing its Ctrl⇧8 shortcut
     SuperDaemonInstance.defineOption({
@@ -8584,15 +8609,21 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
   /**
    * Merlin's "Contribute with the goggles": developer mode on (so the
    * goggles' buttons are in the top bar) and the goggles on, on `lens` when
-   * given, else the lens used last.
+   * given, else the lens used last. A Merlin shortcut also passes `kind`, the
+   * Flag form's kind of report (bug, wish, docs, a11y) to open on.
    * @param {string} lens
+   * @param {string} kind
    */
-  async contributeWithGoggles(lens) {
+  async contributeWithGoggles(lens, kind) {
     if (!this.developerMode) {
       this.toggleDeveloperMode();
     }
     const { GogglesState } = await import("./ui/haxcms-goggles.js");
-    const change = { on: true, lensOn: true };
+    const change = {
+      on: true,
+      lensOn: true,
+      flagKind: typeof kind === "string" && kind ? kind : null,
+    };
     if (typeof lens === "string" && lens) {
       change.lens = lens;
       change.person = null;
@@ -8705,6 +8736,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       lens: asked.lens,
       lensOn: true,
       person: null,
+      flagKind: asked.kind || null,
     });
     // a replay link (browser.hax.cloud) also names the piece to hold still on
     if (asked.at) {
