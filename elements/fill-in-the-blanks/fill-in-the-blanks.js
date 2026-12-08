@@ -275,10 +275,47 @@ class FillInTheBlanks extends MarkTheWords {
     return counter;
   }
 
+  /**
+   * Split a statement into the words and blanks it renders. Words split on
+   * whitespace, but a blank is a whole bracketed span, so it can hold
+   * several words ([light blue], [a b~c d], [right answer|wrong one]). A
+   * token that opens a bracket without closing it is joined with the
+   * tokens after it, by single spaces, up to the one that closes it. An
+   * unclosed bracket, or a new [ before the ], stays as it was written.
+   */
+  tokenizeStatement(statement) {
+    const raw = String(statement == null ? "" : statement)
+      .trim()
+      .split(/\s+/g)
+      .filter(Boolean);
+    const tokens = [];
+    for (let i = 0; i < raw.length; i++) {
+      let token = raw[i];
+      if (token.lastIndexOf("[") > token.lastIndexOf("]")) {
+        for (let j = i + 1; j < raw.length; j++) {
+          const open = raw[j].indexOf("[");
+          const close = raw[j].indexOf("]");
+          if (open !== -1 && (close === -1 || open < close)) {
+            break;
+          }
+          if (close !== -1) {
+            token = raw.slice(i, j + 1).join(" ");
+            i = j;
+            break;
+          }
+        }
+      }
+      tokens.push(token);
+    }
+    return tokens;
+  }
+
   rebuildWordList(statement) {
     this.answers = [];
     this.wordList = [];
-    const wordList = statement.trim().split(/\s+/g);
+    const wordList = this.tokenizeStatement(statement);
+    // spaces around ~ and | inside a blank are not part of an answer
+    const parts = (text, sep) => text.split(sep).map((part) => part.trim());
     for (let i in wordList) {
       // a blank is a token with a closing bracket; punctuation may trail
       // the bracket and malformed input may lack the opening bracket
@@ -292,18 +329,18 @@ class FillInTheBlanks extends MarkTheWords {
         let word = blank[1];
         // implies we have synonyms
         if (word.split("~").length > 1) {
-          answer.answer = word.split("~");
+          answer.answer = parts(word, "~");
         }
         // implies we have multiple options, 1st option is the correct answer
         else {
           // support single answer
           if (word.split("|").length > 1) {
-            answer.answer = word.split("|")[0];
-            answer.possible = word.split("|");
+            answer.answer = parts(word, "|")[0];
+            answer.possible = parts(word, "|");
             // shuffle happens in place
             this.shuffleArray(answer.possible);
           } else {
-            answer.answer = word;
+            answer.answer = word.trim();
           }
         }
         this.answers.push(answer);
