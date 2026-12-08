@@ -30,7 +30,8 @@ function metadataOf(record) {
     : {};
 }
 
-function byOrderThenId(a, b) {
+// records in a region: order, then id
+export function byOrderThenId(a, b) {
   const oa = Number.isInteger(a.order) ? a.order : 0;
   const ob = Number.isInteger(b.order) ? b.order : 0;
   if (oa !== ob) {

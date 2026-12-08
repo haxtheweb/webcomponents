@@ -42,6 +42,7 @@ class HAXCMSLitElementTheme extends HAXCMSInPlaceDrafts(
     this.isSafari = globalThis.safari !== undefined;
     this.editMode = false;
     this.trayStatus = "";
+    this.regionEditing = null;
     this.isLoggedIn = false;
     this.emptyContent = false;
     // set true once this theme instance has completed its first render and
@@ -639,6 +640,15 @@ class HAXCMSLitElementTheme extends HAXCMSInPlaceDrafts(
         attribute: "tray-status",
       },
       /**
+       * the region open in place (haxtheweb/issues#3408), or null: the
+       * page is not in edit mode, but the tray is open beside it
+       */
+      regionEditing: {
+        type: String,
+        reflect: true,
+        attribute: "region-editing",
+      },
+      /**
        * editting state for the page
        */
       isLoggedIn: {
@@ -761,6 +771,25 @@ class HAXCMSLitElementTheme extends HAXCMSInPlaceDrafts(
         }
         :host([edit-mode]) {
           opacity: 1;
+        }
+        /* a region open in place: the page stays as it is, but makes the
+           same room for the tray that edit mode does, so the region's own
+           controls are never under it (haxtheweb/issues#3408) */
+        :host([region-editing]) {
+          margin: var(
+            --hax-tray-element-align-margin,
+            0 0 0
+              calc(var(--hax-tray-width) - var(--hax-tray-menubar-min-width))
+          );
+          transition: margin var(--ddd-duration-slow, 0.6s) ease-in-out;
+        }
+        :host([region-editing][tray-status="collapsed"]) {
+          margin: 0;
+        }
+        @media (max-width: 800px) {
+          :host([region-editing]) {
+            margin: 0;
+          }
         }
         :host([hidden]) {
           display: none;

@@ -3304,6 +3304,24 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
         if (!["Escape", "Tab", "Shift"].includes(e.key)) {
           this.__escapeThenTab = false;
         }
+        // Enter and the arrow keys pressed in a field outside this body's
+        // editing area (a select in a region's settings, a form elsewhere on
+        // the page) are that field's: acting on them here added paragraphs
+        // and moved the active node out of the body
+        const fieldKey = [
+          "Enter",
+          "ArrowUp",
+          "ArrowDown",
+          "ArrowLeft",
+          "ArrowRight",
+        ].includes(e.key);
+        if (
+          sel.anchorNode != null &&
+          fieldKey &&
+          !this._isFocusInEditableContent(e)
+        ) {
+          return;
+        }
         if (sel.anchorNode != null) {
           switch (e.key) {
             case "A":
@@ -6512,8 +6530,13 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
         ) {
           stopProp = true;
         }
-        // test for ignore edge case
+        // test for ignore edge case. Only a block in this body becomes the
+        // active node: a target outside it (the selection left in a field
+        // elsewhere on the page, or in another HAX body such as a site
+        // region open in place) walks up past every HAX-BODY and would
+        // otherwise make a page element like site-region "active"
         if (
+          this.contains(activeNode) &&
           !activeNode.haxUIElement &&
           !activeNode.classList.contains("ignore-activation")
         ) {

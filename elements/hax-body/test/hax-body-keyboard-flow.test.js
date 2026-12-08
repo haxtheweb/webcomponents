@@ -145,6 +145,40 @@ describe("keyboard flow: the hax-body editing area", function () {
   const passedThrough = (key) =>
     keys.filter((k) => k.key === key && !k.prevented).length;
 
+  // a field outside the editing area, such as a site region's "Shows on"
+  // select, while a text block still holds the selection
+  // (haxtheweb/issues#3408)
+  describe("Enter and arrow keys with focus outside the editing area", () => {
+    it("Enter on a control outside the editor adds no block", async () => {
+      const p = body.querySelector("p");
+      await activateText(p);
+      const was = blocks(body);
+      before.focus();
+      await press("Enter", 150);
+      expect(blocks(body), "no paragraph was added").to.deep.equal(was);
+      expect(body.activeNode, "the active block stays").to.equal(p);
+    });
+
+    it("arrow keys on a control outside the editor leave the active block", async () => {
+      const p = body.querySelector("p");
+      await activateText(p);
+      before.focus();
+      await press("ArrowDown", 250);
+      expect(HAXStore.activeNode, "the active block stays").to.equal(p);
+    });
+
+    it("an element outside the body never becomes the active block", async () => {
+      const p = body.querySelector("p");
+      await activateText(p);
+      body.__focusLogic(wrapper.querySelector("#after"));
+      await settle(50);
+      expect(HAXStore.activeNode).to.equal(p);
+      expect(
+        wrapper.querySelector("#after").hasAttribute("data-hax-active"),
+      ).to.equal(false);
+    });
+  });
+
   describe("Tab with focus outside the editing area", () => {
     it("Tab from a button before the tray moves focus on, not into the text block", async () => {
       const p = body.querySelector("p");

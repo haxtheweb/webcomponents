@@ -3,7 +3,7 @@ import { HAXStore } from "@haxtheweb/hax-body/lib/hax-store.js";
 import { MicroFrontendRegistry } from "@haxtheweb/micro-frontend-registry/micro-frontend-registry.js";
 import { store } from "../lib/core/haxcms-site-store.js";
 import "../lib/ui-components/layout/site-region.js";
-import "../lib/core/micros/site-region-editor.js";
+import { trimEmptyTail } from "../lib/core/micros/site-region-editor.js";
 
 // Editing a region where it is (haxtheweb/issues#3408).
 
@@ -136,6 +136,150 @@ describe("site-region-editor", () => {
       ["save", "call-us", 1, "everywhere", null],
       ["create", "new", 2, "pageAndChildren", "about"],
     ]);
+    el._cancel();
+  });
+
+  // the region as the QA pass had it: A, B on every page, C on another page
+  // only (haxtheweb/issues#3408)
+  const ORDERED = [
+    {
+      id: "rec-a",
+      title: "A",
+      order: 0,
+      metadata: {
+        region: "footerPrimary",
+        visibility: "everywhere",
+        page: null,
+      },
+      content: "<p>A</p>",
+    },
+    {
+      id: "rec-b",
+      title: "B",
+      order: 1,
+      metadata: {
+        region: "footerPrimary",
+        visibility: "everywhere",
+        page: null,
+      },
+      content: "<p>B</p>",
+    },
+    {
+      id: "rec-c",
+      title: "C",
+      order: 2,
+      metadata: { region: "footerPrimary", visibility: "page", page: "home" },
+      content: "<p>C</p>",
+    },
+  ];
+
+  async function openOrdered(records, shown) {
+    store.regionRecords = records.map((r) => Object.assign({}, r));
+    const el = await fixture(
+      html`<site-region-editor name="footerPrimary"></site-region-editor>`,
+    );
+    el.pageId = "about";
+    await el.updateComplete;
+    await el.open(
+      records
+        .filter((r) => shown.includes(r.id))
+        .map((r) => Object.assign({}, r)),
+    );
+    await waitUntil(
+      () => el.querySelectorAll("hax-body").length === shown.length,
+      "a HAX body per record",
+    );
+    return el;
+  }
+
+  function orders(writes) {
+    return writes
+      .filter((w) => w.op !== "delete")
+      .map((w) => [w.row.key, w.record.order]);
+  }
+
+  it("reordering on one page never moves a record another page shows", async () => {
+    // on About, C is hidden: move B above A
+    const el = await openOrdered(ORDERED, ["rec-a", "rec-b"]);
+    el._move(1, -1);
+    const writes = await el._changes();
+    // B and A swap the places they had; C stays last on Home
+    expect(orders(writes)).to.deep.equal([
+      ["rec-b", 0],
+      ["rec-a", 1],
+    ]);
+    el._cancel();
+  });
+
+  it("a hidden record keeps its place, with its content, when one before it goes", async () => {
+    // C between A and B; on About only A and B show. Remove A
+    const records = [
+      Object.assign({}, ORDERED[0], { order: 0 }),
+      Object.assign({}, ORDERED[2], { order: 1 }),
+      Object.assign({}, ORDERED[1], { order: 2 }),
+    ];
+    const el = await openOrdered(records, ["rec-a", "rec-b"]);
+    el._remove(el._rows[0]);
+    const writes = await el._changes();
+    expect(writes[0]).to.include({ op: "delete" });
+    expect(writes[0].row.key).to.equal("rec-a");
+    expect(orders(writes)).to.deep.equal([
+      ["rec-b", 1],
+      ["rec-c", 0],
+    ]);
+    // a save replaces a record whole: C keeps its content and its page
+    const c = writes.find((w) => w.row.key === "rec-c").record;
+    expect(c.content).to.equal("<p>C</p>");
+    expect(c.metadata).to.deep.equal(ORDERED[2].metadata);
+    el._cancel();
+  });
+
+  it("writes nothing when a hidden record's content cannot be read", async () => {
+    globalThis.HAXCMSContext = "php";
+    const records = [
+      Object.assign({}, ORDERED[0], { order: 0 }),
+      Object.assign({}, ORDERED[2], { order: 1, content: undefined }),
+      Object.assign({}, ORDERED[1], { order: 2 }),
+    ];
+    const fetchBefore = globalThis.fetch;
+    globalThis.fetch = async () => new Response("", { status: 500 });
+    try {
+      const el = await openOrdered(records, ["rec-a", "rec-b"]);
+      el._remove(el._rows[0]);
+      let error = null;
+      try {
+        await el._changes();
+      } catch (e) {
+        error = e;
+      }
+      expect(error).to.not.equal(null);
+      el._cancel();
+    } finally {
+      globalThis.fetch = fetchBefore;
+    }
+  });
+
+  it("drops empty paragraphs at the end of a record, and nothing else", () => {
+    expect(trimEmptyTail("<p>Hi</p>\n<p></p>\n")).to.equal("<p>Hi</p>\n");
+    expect(trimEmptyTail("<p>Hi</p><p><br></p>  <p></p>")).to.equal(
+      "<p>Hi</p>\n",
+    );
+    expect(trimEmptyTail("<p></p>")).to.equal("");
+    // nothing to drop: exactly as written
+    expect(trimEmptyTail("<p>Hi</p>")).to.equal("<p>Hi</p>");
+    expect(trimEmptyTail("<p></p><p>Hi</p>")).to.equal("<p></p><p>Hi</p>");
+  });
+
+  it("starts a new record with a paragraph to type in, saved empty as nothing", async () => {
+    const el = await openEditor();
+    el._add();
+    await el.updateComplete;
+    const row = el._rows[el._rows.length - 1];
+    await waitUntil(() => row.body.children.length > 0, "a paragraph");
+    expect(row.body.firstElementChild.tagName).to.equal("P");
+    const writes = await el._changes();
+    const created = writes.find((w) => w.op === "create");
+    expect(created.record.content).to.equal("");
     el._cancel();
   });
 
