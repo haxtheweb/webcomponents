@@ -20,6 +20,7 @@ import { JsonOutlineSchema } from "@haxtheweb/json-outline-schema/json-outline-s
 import { DeviceDetails } from "@haxtheweb/replace-tag/lib/PerformanceDetect.js";
 import { SimpleIconsetStore } from "@haxtheweb/simple-icon/lib/simple-iconset.js";
 import { parsePreviewFrameName } from "./utils/HAXCMSPreview.js";
+import { fetchRegionRecords } from "./utils/site-regions.js";
 import { I18NManagerStore } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 // the Future Traveler's era: shared across hax.cloud sites, shown as the
 // tab's icon, and announced so the sounds below follow it
@@ -253,6 +254,9 @@ class Store {
     this.adminMode = false;
     this.trayStatus = "";
     this.manifest = null;
+    // the site's region records (_config/entities/regions.json), loaded the
+    // first time a theme's site-region asks; null until then
+    this.regionRecords = null;
     this.pageAllowed = false;
     this.activeItemContent = "";
     this.themeElement = null;
@@ -311,6 +315,7 @@ class Store {
       isLoggedIn: computed, // simple boolean for state so we can style based on logged in
       themeData: computed, // get the active theme from manifest + activeId
       regionData: computed, // get the active region data from manifest + activeId
+      regionRecords: observable.ref, // region records from the site's _config (#3408)
       entityData: computed, // get entity data from manifest
       homeLink: computed,
       activeId: observable, // this affects all state changes associated to activeItem
@@ -361,6 +366,21 @@ class Store {
       return entityData;
     }
     return undefined;
+  }
+
+  /**
+   * Load the site's region records once (haxtheweb/issues#3408); force
+   * reloads them, after a region is saved. Resolves to the records.
+   */
+  loadRegionRecords(force = false) {
+    if (!force && this.__regionRecordsLoad) {
+      return this.__regionRecordsLoad;
+    }
+    this.__regionRecordsLoad = fetchRegionRecords().then((records) => {
+      this.regionRecords = records;
+      return records;
+    });
+    return this.__regionRecordsLoad;
   }
 
   /**
