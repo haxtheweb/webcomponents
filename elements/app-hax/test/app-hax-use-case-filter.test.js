@@ -1665,3 +1665,91 @@ describe("AppHaxUseCaseFilter site list", () => {
     }
   });
 });
+
+// haxtheweb/issues#3364: importer plugins the backend offers
+// (choices["import.platform"]) join the import cards and run through
+// site/import/{platform} with the plugin's id
+describe("AppHaxUseCaseFilter importer plugins", () => {
+  const contributions = {
+    status: 200,
+    data: {
+      choices: {
+        "import.platform": [
+          {
+            id: "importer-hugo",
+            title: "Import from Hugo",
+            description: "A Hugo site from a repository or a zip.",
+            input: ["url", "upload"],
+            uploads: [".zip"],
+          },
+          {
+            id: "importer-jekyll",
+            title: "Import from Jekyll",
+            description: "A Jekyll site from a zip.",
+            input: ["upload"],
+            uploads: [".zip"],
+          },
+          { title: "no id, never offered" },
+        ],
+      },
+    },
+  };
+
+  it("reads the importer plugins from a contributions answer", () => {
+    const el = createFilter();
+    expect(el._pluginChoices(contributions).map((r) => r.id)).to.deep.equal([
+      "importer-hugo",
+      "importer-jekyll",
+    ]);
+    expect(el._pluginChoices(null)).to.deep.equal([]);
+    expect(el._pluginChoices({ data: {} })).to.deep.equal([]);
+  });
+
+  it("offers one entry per input a plugin takes, through siteImportByPlatform", () => {
+    enableServices(["haxcms"]);
+    const el = createFilter();
+    el.pluginImporters = el._pluginChoices(contributions);
+    const plugin = el.getImportItems().filter((item) => item.plugin);
+    expect(
+      plugin.map((i) => `${i.importKind}:${i.importType}`).sort(),
+    ).to.deep.equal([
+      "file:importer-hugo",
+      "file:importer-jekyll",
+      "url:importer-hugo",
+    ]);
+    plugin.forEach((item) => {
+      expect(item.dataType).to.equal("import");
+      expect(item.platform).to.equal(item.importType);
+      expect(item.callback).to.equal("@system/siteImportByPlatform");
+      expect(MicroFrontendRegistry.has(item.callback)).to.equal(true);
+      expect(MicroFrontendRegistry.get(item.callback).endpoint).to.include(
+        "/system/api/v1/site/import/{platform}",
+      );
+    });
+    const url = plugin.find((i) => i.importKind === "url");
+    expect(url.param).to.equal("url");
+    const file = plugin.find((i) => i.importType === "importer-jekyll");
+    expect(file.fileType).to.equal("zip");
+    expect(el._fileExtensionsLabel(file)).to.equal(".zip");
+  });
+
+  it("a file type several importers take lists them all; a core type still picks core", () => {
+    const el = createFilter();
+    el.pluginImporters = el._pluginChoices(contributions);
+    expect(
+      el.importItemsForFileName("site.zip").map((i) => i.importType),
+    ).to.deep.equal(["importer-hugo", "importer-jekyll"]);
+    expect(
+      el.importItemsForFileName("notes.docx").map((i) => i.importType),
+    ).to.deep.equal(["docx"]);
+    expect(el.importItemsForFileName("no-extension")).to.deep.equal([]);
+    expect(el.importItemForFileName("site.zip").importType).to.equal(
+      "importer-hugo",
+    );
+  });
+
+  it("with no importer plugins the list is core's alone", () => {
+    const el = createFilter();
+    expect(el.getImportItems().some((item) => item.plugin)).to.equal(false);
+  });
+});

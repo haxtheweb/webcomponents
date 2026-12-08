@@ -44,6 +44,8 @@
   "importFromAUrl": "Import from a URL",
   "url": "URL",
   "whatKindOfSite": "What kind of site is it?",
+  "importAFile": "Import a file",
+  "pluginImporterTooltip": "Importer plugin",
   "continue": "Continue",
   "noImporterForType": "HAX can't make a site from a {type} file.",
   "noImporterForFile": "HAX can't make a site from this file.",

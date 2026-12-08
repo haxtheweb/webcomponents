@@ -608,6 +608,61 @@ describe("app-hax-import-url-dialog", () => {
     el._cancel();
     expect(await pending).to.equal(null);
   });
+  // haxtheweb/issues#3364: a file type several importers take (a .zip of a
+  // Hugo or Jekyll site) asks only what kind of site the file is
+  it("given a file name, asks only for the kind and answers with no URL", async () => {
+    const pending = askImportUrl({
+      fileName: "field-notes.zip",
+      kinds: [
+        {
+          importType: "importer-hugo",
+          title: "Import from Hugo",
+          icon: "icons:extension",
+        },
+        {
+          importType: "importer-jekyll",
+          title: "Import from Jekyll",
+          icon: "icons:extension",
+        },
+      ],
+      labels: { title: "Import a file", kind: "What kind of site is it?" },
+    });
+    const dialog = document.querySelector("app-hax-import-url-dialog");
+    await dialog.updateComplete;
+    const root = dialog.shadowRoot;
+    expect(root.querySelector("#url")).to.equal(null);
+    expect(root.querySelector(".file-name").textContent).to.include(
+      "field-notes.zip",
+    );
+    expect(dialog._canContinue()).to.equal(false);
+    const radios = root.querySelectorAll('input[name="kind"]');
+    expect(radios.length).to.equal(2);
+    radios[1].click();
+    expect(dialog._canContinue()).to.equal(true);
+    dialog._continue();
+    expect(await pending).to.deep.equal({
+      url: "",
+      importType: "importer-jekyll",
+    });
+  });
+
+  it("the URL is a simple-fields-field, read from its value-changed", async () => {
+    const el = new AppHaxImportUrlDialog();
+    el.kinds = [{ importType: "haxcms", title: "HAXcms", icon: "hax:hax2022" }];
+    el.labels = { url: "URL" };
+    document.body.appendChild(el);
+    await el.updateComplete;
+    const field = el.shadowRoot.querySelector("simple-fields-field#url");
+    expect(field).to.not.equal(null);
+    expect(field.getAttribute("type")).to.equal("url");
+    field.dispatchEvent(
+      new CustomEvent("value-changed", {
+        detail: { value: "https://lab.hax.cloud/" },
+      }),
+    );
+    expect(el.url).to.equal("https://lab.hax.cloud/");
+    el.remove();
+  });
 });
 
 describe("dashboard Merlin: site options", () => {
