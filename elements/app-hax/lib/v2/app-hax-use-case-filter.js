@@ -78,6 +78,8 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
       importFromAUrl: "Import from a URL",
       url: "URL",
       whatKindOfSite: "What kind of site is it?",
+      importAFile: "Import a file",
+      pluginImporterTooltip: "Importer plugin",
       continue: "Continue",
       noImporterForType: "HAX can't make a site from a {type} file.",
       noImporterForFile: "HAX can't make a site from this file.",
@@ -192,6 +194,8 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
     this.disabled = false;
     this.showSearch = false;
     this.items = [];
+    // importer plugins the backend offers (choices["import.platform"])
+    this.pluginImporters = [];
     this.filteredItems = [];
     this.filteredSites = [];
     this.activeFilters = [];
@@ -2172,7 +2176,75 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
         useCaseTag: ["Import", "Quarto"],
         demoLink: "#",
       },
+      ...this._pluginImportItems(),
     ];
+  }
+
+  /**
+   * The importer plugins in a contributions answer
+   * (GET /system/api/v1/plugins/contributions, choices["import.platform"]):
+   * each one's id, title, description and what it asks for.
+   * @param {Object} response { status, data: { choices } }
+   * @returns {Array}
+   */
+  _pluginChoices(response) {
+    const data = response && response.data ? response.data : null;
+    const choices =
+      data && data.choices && Array.isArray(data.choices["import.platform"])
+        ? data.choices["import.platform"]
+        : [];
+    return choices.filter(
+      (row) => row && typeof row.id === "string" && row.id !== "",
+    );
+  }
+
+  /**
+   * Import entries for the importer plugins: one per input a plugin takes
+   * (a URL, an upload), run through POST site/import/{platform} with the
+   * plugin's id, like any importer.
+   * @returns {Array}
+   */
+  _pluginImportItems() {
+    const out = [];
+    (this.pluginImporters || []).forEach((row) => {
+      const inputs =
+        Array.isArray(row.input) && row.input.length ? row.input : ["url"];
+      const base = {
+        dataType: "import",
+        importType: row.id,
+        platform: row.id,
+        plugin: true,
+        callback: "@system/siteImportByPlatform",
+        useCaseTitle: row.title || row.id,
+        useCaseImage: "",
+        useCaseDescription: row.description || "",
+        useCaseIcon: [
+          { icon: "icons:extension", tooltip: this.t.pluginImporterTooltip },
+        ],
+        useCaseTag: ["Import", "Plugin"],
+        demoLink: "#",
+      };
+      if (inputs.includes("url")) {
+        out.push({
+          ...base,
+          importKind: "url",
+          prompt: this.t.enterAUrl,
+          param: "url",
+        });
+      }
+      if (inputs.includes("upload")) {
+        const uploads = Array.isArray(row.uploads)
+          ? row.uploads.filter((ext) => typeof ext === "string")
+          : [];
+        out.push({
+          ...base,
+          importKind: "file",
+          uploads: uploads,
+          fileType: uploads.length ? uploads[0].replace(/^\./, "") : "*",
+        });
+      }
+    });
+    return out;
   }
 
   iconForFilter(filter) {
@@ -2577,8 +2649,22 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
       });
     }
 
-    Promise.allSettled([skeletonsPromise, themesPromise])
-      .then(([skeletonsData, themesData]) => {
+    // importer plugins (haxtheweb/issues#3364): what the backend offers for
+    // import.platform on the dashboard, with what each one asks for
+    const supportsContributions =
+      api && typeof api.supportsCall === "function"
+        ? api.supportsCall("getSystemPluginContributions")
+        : false;
+    const contributionsPromise =
+      supportsContributions && typeof api.makeCall === "function"
+        ? api.makeCall("getSystemPluginContributions")
+        : Promise.resolve(null);
+
+    Promise.allSettled([skeletonsPromise, themesPromise, contributionsPromise])
+      .then(([skeletonsData, themesData, contributionsData]) => {
+        this.pluginImporters = this._pluginChoices(
+          contributionsData && contributionsData.value,
+        );
         // Process skeletons data (expects { status, data: [] })
         const skeletonArray =
           skeletonsData.value &&
@@ -2806,6 +2892,14 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
         }
 
         this.resetFilters();
+        // Merlin offers each importer by name; the plugin ones arrive here
+        if (
+          this.pluginImporters.length &&
+          store.appEl &&
+          typeof store.appEl.importersChanged === "function"
+        ) {
+          store.appEl.importersChanged();
+        }
       })
       .catch((error) => {
         this.errorMessage = this.t.failedToLoadData.replace(
@@ -3476,6 +3570,9 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
   }
 
   _fileExtensionsLabel(item) {
+    if (Array.isArray(item.uploads)) {
+      return item.uploads.join(", ");
+    }
     if (item.importType === "html") {
       return ".html, .htm";
     }
@@ -3510,7 +3607,32 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
    * @param {File} file
    */
   async importFile(file) {
-    const importer = this.importItemForFileName(file && file.name);
+    const importers = this.importItemsForFileName(file && file.name);
+    let importer = importers.length === 1 ? importers[0] : null;
+    if (importers.length > 1) {
+      // more than one importer takes this type (a .zip of a Hugo, Jekyll or
+      // Astro site): ask what kind of site the file is
+      const answer = await askImportUrl({
+        fileName: file.name,
+        kinds: importers.map((item) => ({
+          importType: item.importType,
+          title: item.useCaseTitle,
+          description: item.useCaseDescription,
+          icon: item.useCaseIcon[0].icon,
+        })),
+        labels: {
+          title: this.t.importAFile,
+          kind: this.t.whatKindOfSite,
+          cancel: this.t.cancel,
+          continue: this.t.continue,
+        },
+      });
+      if (!answer) {
+        return;
+      }
+      importer =
+        importers.find((item) => item.importType === answer.importType) || null;
+    }
     if (importer) {
       await this.startImport(importer, { file: file });
       return;
@@ -3588,17 +3710,43 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
    * @returns {Object|null}
    */
   importItemForFileName(fileName) {
+    const importers = this.importItemsForFileName(fileName);
+    return importers.length ? importers[0] : null;
+  }
+
+  /**
+   * Every file importer that takes a file name's type: core's by its
+   * extension, and the importer plugins that list the extension.
+   * @param {string} fileName
+   * @returns {Array}
+   */
+  importItemsForFileName(fileName) {
     if (!fileName || typeof fileName !== "string") {
-      return null;
+      return [];
     }
     const parts = fileName.split(".");
     if (parts.length < 2) {
-      return null;
+      return [];
     }
     const ext = parts.pop().toLowerCase();
     // .htm is the HTML File importer too, .markdown the Markdown one
     const aliases = { htm: "html", markdown: "md" };
-    return this.importItemFor("file", aliases[ext] || ext);
+    const out = [];
+    const core = this.importItemFor("file", aliases[ext] || ext);
+    if (core && !core.plugin) {
+      out.push(core);
+    }
+    this.getImportItems().forEach((item) => {
+      if (
+        item.plugin &&
+        item.importKind === "file" &&
+        Array.isArray(item.uploads) &&
+        item.uploads.includes(`.${ext}`)
+      ) {
+        out.push(item);
+      }
+    });
+    return out;
   }
 
   /**
@@ -3665,13 +3813,21 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
             await import("@haxtheweb/file-system-broker/file-system-broker.js");
           }
           const broker = globalThis.FileSystemBroker.requestAvailability();
-          file = await broker.loadFile(fileType);
+          // an importer plugin that names no file types takes any file
+          file =
+            fileType === "*"
+              ? await broker.loadFileFallback("*")
+              : await broker.loadFile(fileType);
         }
         if (!file) {
           return;
         }
 
         const formData = new FormData();
+        // an importer plugin runs through site/import/{platform}
+        if (selectedTemplate.platform) {
+          formData.append("platform", selectedTemplate.platform);
+        }
         formData.append("method", "site");
         formData.append("type", "import");
         formData.append("upload", file);
@@ -3699,6 +3855,10 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
         }
         const params = {};
         params[selectedTemplate.param || "repoUrl"] = promptUrl;
+        // an importer plugin runs through site/import/{platform}
+        if (selectedTemplate.platform) {
+          params.platform = selectedTemplate.platform;
+        }
         store.setProcessingVisual();
         response = await MicroFrontendRegistry.call(
           selectedTemplate.callback,

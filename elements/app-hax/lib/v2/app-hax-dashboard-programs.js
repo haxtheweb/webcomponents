@@ -163,6 +163,88 @@ export function fileRows(host, file) {
  * @param {Object} host app-hax
  * @param {Object} SuperDaemonInstance
  */
+/**
+ * Merlin options for each importer, by name, so typing "wordpress" finds
+ * it. Importer plugins arrive after the cards first draw (the backend lists
+ * them), so this runs again with them; an importer already defined is not
+ * defined twice.
+ * @param {Object} host app-hax
+ * @param {Object} SuperDaemonInstance
+ * @param {Array} importers entries from getImportItems
+ */
+export function defineImporterPrograms(host, SuperDaemonInstance, importers) {
+  const t = host.t;
+  if (!host.__definedImporters) {
+    host.__definedImporters = new Set();
+  }
+  (importers || []).forEach((item) => {
+    const key = `${item.importKind}:${item.importType}`;
+    if (host.__definedImporters.has(key)) {
+      return;
+    }
+    host.__definedImporters.add(key);
+    if (item.importKind === "file") {
+      SuperDaemonInstance.defineOption({
+        title: t.importType.replace("{title}", () => item.useCaseTitle),
+        icon: importerIcon(item),
+        tags: ["Import", "file", item.importType].concat(
+          Array.isArray(item.useCaseTag) ? item.useCaseTag : [],
+        ),
+        description: item.useCaseDescription,
+        eventName: "super-daemon-element-method",
+        path: `Import/${item.useCaseTitle}`,
+        priority: -20,
+        value: {
+          target: host,
+          method: "runImporter",
+          args: ["file", item.importType],
+        },
+        // "/" lists it under Commands too
+        context: ["*", "/"],
+      });
+    } else if (item.importKind === "url") {
+      SuperDaemonInstance.defineOption({
+        title: t.importTypeEllipsis.replace("{title}", () => item.useCaseTitle),
+        icon: importerIcon(item),
+        tags: ["Import", "url", item.importType].concat(
+          Array.isArray(item.useCaseTag) ? item.useCaseTag : [],
+        ),
+        description: item.useCaseDescription,
+        eventName: "super-daemon-run-program",
+        path: `Import/${item.useCaseTitle}`,
+        priority: -20,
+        value: {
+          name: item.useCaseTitle,
+          placeholder: item.prompt,
+          program: async (input) => {
+            if (!isImportUrl(input)) {
+              return [];
+            }
+            const url = input.trim();
+            return [
+              {
+                title: t.createSiteFromUrl.replace("{url}", () => url),
+                icon: importerIcon(item),
+                tags: ["Import", item.useCaseTitle],
+                description: item.useCaseDescription,
+                value: {
+                  target: host,
+                  method: "runImporter",
+                  args: ["url", item.importType, url],
+                },
+                eventName: "super-daemon-element-method",
+                path: `Import/${item.useCaseTitle}`,
+              },
+            ];
+          },
+        },
+        // "/" lists it under Commands too
+        context: ["*", "/"],
+      });
+    }
+  });
+}
+
 export function defineDashboardPrograms(host, SuperDaemonInstance) {
   const t = host.t;
   // a dropped or picked file: the program shows what to do with it
@@ -262,71 +344,13 @@ export function defineDashboardPrograms(host, SuperDaemonInstance) {
   });
   // every importer, by name, so typing "wordpress" finds it
   const filter = host._useCaseFilter();
-  const importers =
+  defineImporterPrograms(
+    host,
+    SuperDaemonInstance,
     filter && typeof filter.getImportItems === "function"
       ? filter.getImportItems()
-      : [];
-  importers.forEach((item) => {
-    if (item.importKind === "file") {
-      SuperDaemonInstance.defineOption({
-        title: t.importType.replace("{title}", () => item.useCaseTitle),
-        icon: importerIcon(item),
-        tags: ["Import", "file", item.importType].concat(
-          Array.isArray(item.useCaseTag) ? item.useCaseTag : [],
-        ),
-        description: item.useCaseDescription,
-        eventName: "super-daemon-element-method",
-        path: `Import/${item.useCaseTitle}`,
-        priority: -20,
-        value: {
-          target: host,
-          method: "runImporter",
-          args: ["file", item.importType],
-        },
-        // "/" lists it under Commands too
-        context: ["*", "/"],
-      });
-    } else if (item.importKind === "url") {
-      SuperDaemonInstance.defineOption({
-        title: t.importTypeEllipsis.replace("{title}", () => item.useCaseTitle),
-        icon: importerIcon(item),
-        tags: ["Import", "url", item.importType].concat(
-          Array.isArray(item.useCaseTag) ? item.useCaseTag : [],
-        ),
-        description: item.useCaseDescription,
-        eventName: "super-daemon-run-program",
-        path: `Import/${item.useCaseTitle}`,
-        priority: -20,
-        value: {
-          name: item.useCaseTitle,
-          placeholder: item.prompt,
-          program: async (input) => {
-            if (!isImportUrl(input)) {
-              return [];
-            }
-            const url = input.trim();
-            return [
-              {
-                title: t.createSiteFromUrl.replace("{url}", () => url),
-                icon: importerIcon(item),
-                tags: ["Import", item.useCaseTitle],
-                description: item.useCaseDescription,
-                value: {
-                  target: host,
-                  method: "runImporter",
-                  args: ["url", item.importType, url],
-                },
-                eventName: "super-daemon-element-method",
-                path: `Import/${item.useCaseTitle}`,
-              },
-            ];
-          },
-        },
-        // "/" lists it under Commands too
-        context: ["*", "/"],
-      });
-    }
-  });
+      : [],
+  );
   // a URL first, then which kind of site it is
   SuperDaemonInstance.defineOption({
     i18n: { context: host, title: "importFromUrl" },
@@ -345,6 +369,12 @@ export function defineDashboardPrograms(host, SuperDaemonInstance) {
           return [];
         }
         const url = input.trim();
+        // read when run, so importer plugins listed since are offered too
+        const now = host._useCaseFilter();
+        const importers =
+          now && typeof now.getImportItems === "function"
+            ? now.getImportItems()
+            : [];
         return importers
           .filter((item) => item.importKind === "url")
           .map((item) => ({

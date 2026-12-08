@@ -332,6 +332,19 @@ export function enableHAXcmsServices() {
       repoUrl: "Location of the Quarto git repo",
     },
   });
+  // siteImportByPlatform: core's importers by name, and any enabled importer
+  // plugin by its id (importer-hugo) (haxtheweb/issues#3364)
+  MicroFrontendRegistry.add({
+    endpoint: "/system/api/v1/site/import/{platform}",
+    name: "@system/siteImportByPlatform",
+    title: "Site import by platform",
+    description:
+      "Run a core importer or an enabled importer plugin, by platform name",
+    params: {
+      platform: "Core platform name or importer plugin id",
+      url: "Location of the site to import (importers that take a URL)",
+    },
+  });
   // siteToHtml
   MicroFrontendRegistry.add({
     endpoint: "/x/api/v1/site/export/html",

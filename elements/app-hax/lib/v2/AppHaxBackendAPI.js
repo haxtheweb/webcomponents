@@ -185,6 +185,12 @@ const APP_HAX_SYSTEM_CALL_ALIASES = {
     operationId: "listSystemPlugins",
     method: "GET",
   },
+  // what enabled plugins add to the dashboard, including the importer
+  // plugins a person can pick (choices["import.platform"])
+  getSystemPluginContributions: {
+    operationId: "getSystemPluginContributions",
+    method: "GET",
+  },
   enableSystemPlugin: {
     operationId: "enableSystemPlugin",
     method: "POST",

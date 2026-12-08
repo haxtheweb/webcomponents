@@ -9,8 +9,10 @@ import {
   HaxUiDialogTitlebarStyles,
   dialogClosedSound,
 } from "@haxtheweb/d-d-d/lib/HaxUiDialogFrame.js";
+import { HaxUiAdminSimpleFields } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
+import "@haxtheweb/simple-fields/lib/simple-fields-field.js";
 
 /**
  * Whether text is an http(s) URL an importer can be handed.
@@ -34,11 +36,16 @@ export function isImportUrl(value) {
  * The From a URL import: one HAX UI dialog that takes the URL and asks
  * what kind of site it is, which picks the importer. The HAX UI dialog
  * frame (titlebar, title, close button) on a native modal dialog.
+ * Given a fileName instead, it asks only what kind of site that file is,
+ * for a file type more than one importer takes (a .zip of a Hugo, Jekyll
+ * or Astro site).
  *
  * Use the helper rather than the element:
  *
  *   const answer = await askImportUrl({ kinds, labels, url, importType });
  *   // { url, importType } or null when cancelled
+ *   const kind = await askImportUrl({ kinds, labels, fileName });
+ *   // { url: "", importType } or null when cancelled
  *
  * @element app-hax-import-url-dialog
  */
@@ -51,6 +58,7 @@ export class AppHaxImportUrlDialog extends LitElement {
     this.kinds = [];
     this.labels = {};
     this.url = "";
+    this.fileName = "";
     this.importType = "";
     this._resolve = null;
   }
@@ -64,12 +72,15 @@ export class AppHaxImportUrlDialog extends LitElement {
        */
       labels: { type: Object },
       url: { type: String },
+      /** a file already picked: ask only what kind of site it is */
+      fileName: { type: String, attribute: "file-name" },
       importType: { type: String, attribute: "import-type" },
     };
   }
   static get styles() {
     return [
       ...HaxUiAdminStyles,
+      ...HaxUiAdminSimpleFields,
       ...HaxUiDialogTitlebarStyles,
       css`
         :host {
@@ -106,18 +117,26 @@ export class AppHaxImportUrlDialog extends LitElement {
           overflow: auto;
           padding: var(--ddd-spacing-4, 16px);
         }
-        .field {
-          display: flex;
-          flex-direction: column;
-          gap: var(--hax-ui-gap);
-        }
-        .field label,
         legend {
           font-weight: var(--ddd-font-weight-bold, 700);
         }
-        .field .hax-ui-input {
+        #url {
           width: 100%;
-          box-sizing: border-box;
+        }
+        /* the file already picked, named above the kinds to choose from */
+        .file-name {
+          display: flex;
+          align-items: center;
+          gap: var(--hax-ui-gap-md);
+          margin: 0;
+          font-weight: var(--ddd-font-weight-bold, 700);
+          overflow-wrap: anywhere;
+        }
+        .file-name simple-icon-lite {
+          flex: none;
+          color: var(--hax-ui-accent-strong);
+          --simple-icon-width: var(--hax-ui-icon, 18px);
+          --simple-icon-height: var(--hax-ui-icon, 18px);
         }
         fieldset {
           border: 0;
@@ -208,16 +227,20 @@ export class AppHaxImportUrlDialog extends LitElement {
           return;
         }
         dialog.showModal();
-        const input = this.shadowRoot.querySelector("#url");
-        if (input) {
-          input.focus();
+        const first = this.shadowRoot.querySelector(
+          this.fileName ? 'input[name="kind"]' : "#url",
+        );
+        // simple-fields-field keeps its input as .field once it has rendered
+        const target = first && first.field ? first.field : first;
+        if (target && typeof target.focus === "function") {
+          target.focus();
         }
       });
     });
   }
 
   _canContinue() {
-    return isImportUrl(this.url) && !!this.importType;
+    return (!!this.fileName || isImportUrl(this.url)) && !!this.importType;
   }
 
   _finish(accepted) {
@@ -231,7 +254,12 @@ export class AppHaxImportUrlDialog extends LitElement {
     this._resolve = null;
     if (typeof resolve === "function") {
       resolve(
-        accepted ? { url: this.url.trim(), importType: this.importType } : null,
+        accepted
+          ? {
+              url: this.fileName ? "" : this.url.trim(),
+              importType: this.importType,
+            }
+          : null,
       );
     }
     if (this.parentNode) {
@@ -279,19 +307,31 @@ export class AppHaxImportUrlDialog extends LitElement {
           </button>
         </div>
         <form method="dialog" @submit="${this._continue}">
-          <div class="field">
-            <label for="url">${l.url}</label>
-            <input
-              id="url"
-              class="hax-ui-input"
-              type="url"
-              autocomplete="off"
-              placeholder="https://"
-              required
-              .value="${this.url}"
-              @input="${(e) => (this.url = e.target.value)}"
-            />
-          </div>
+          ${
+            this.fileName
+              ? html`<p class="file-name">
+                  <simple-icon-lite
+                    icon="icons:insert-drive-file"
+                    aria-hidden="true"
+                  ></simple-icon-lite>
+                  <span>${this.fileName}</span>
+                </p>`
+              : html`<simple-fields-field
+                  id="url"
+                  class="hax-ui-simple-field"
+                  stacked
+                  type="url"
+                  label="${l.url}"
+                  placeholder="https://"
+                  required
+                  .value="${this.url}"
+                  @value-changed="${(e) =>
+                    (this.url =
+                      e.detail && typeof e.detail.value === "string"
+                        ? e.detail.value
+                        : "")}"
+                ></simple-fields-field>`
+          }
           <fieldset>
             <legend>${l.kind}</legend>
             <div class="kinds">
@@ -359,8 +399,9 @@ globalThis.customElements.define(
 );
 
 /**
- * Ask for a URL and what kind of site it is.
- * @param {Object} options { kinds, labels, url }
+ * Ask for a URL and what kind of site it is, or (given a fileName) only
+ * what kind of site a picked file is.
+ * @param {Object} options { kinds, labels, url, fileName, importType }
  * @returns {Promise<{url: string, importType: string}|null>}
  */
 export function askImportUrl(options) {
@@ -369,6 +410,7 @@ export function askImportUrl(options) {
   el.kinds = opts.kinds || [];
   el.labels = opts.labels || {};
   el.url = typeof opts.url === "string" ? opts.url : "";
+  el.fileName = typeof opts.fileName === "string" ? opts.fileName : "";
   // a kind picked ahead (a deep link, Merlin); only one of the offered kinds
   const preset = typeof opts.importType === "string" ? opts.importType : "";
   el.importType = el.kinds.some((kind) => kind && kind.importType === preset)

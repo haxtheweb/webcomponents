@@ -30,6 +30,7 @@ import {
 import "@haxtheweb/super-daemon/lib/super-daemon-search.js";
 import {
   defineDashboardPrograms,
+  defineImporterPrograms,
   defineSiteOptionPrograms,
   goToSiteRows,
   dragTypeLabel,
@@ -3012,6 +3013,18 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
     } else {
       filter.openTemplateModal(importer);
     }
+  }
+
+  /**
+   * The importer list changed (importer plugins listed by the backend):
+   * Merlin offers the new ones by name too.
+   */
+  importersChanged() {
+    const filter = this._useCaseFilter();
+    if (!this.__dashboardProgramsDefined || !filter) {
+      return;
+    }
+    defineImporterPrograms(this, SuperDaemonInstance, filter.getImportItems());
   }
 
   openImportFromUrl() {
