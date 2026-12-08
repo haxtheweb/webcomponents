@@ -1,7 +1,7 @@
 // While a region is edited in place (haxtheweb/issues#3408) the top bar
 // says so, and its Save and Cancel act on the region, never on the page.
 // With no region open the page's own Save and Cancel are what they were.
-import { fixture, expect, html, aTimeout, waitUntil } from "@open-wc/testing";
+import { fixture, expect, html, waitUntil } from "@open-wc/testing";
 import "../lib/core/haxcms-site-editor-ui.js";
 import { store } from "../lib/core/haxcms-site-store.js";
 
@@ -74,7 +74,6 @@ describe("haxcms-site-editor-ui while a region is open", () => {
     await waitUntil(() => el.regionEditing === "footerPrimary", "synced");
     el._editButtonTap();
     await el._cancelButtonTap();
-    await aTimeout(0);
     expect(events).to.deep.equal([
       "haxcms-region-save",
       "haxcms-region-cancel",
@@ -98,7 +97,6 @@ describe("haxcms-site-editor-ui while a region is open", () => {
     el.editMode = true;
     await el.updateComplete;
     el._editButtonTap();
-    await aTimeout(0);
     expect(events).to.deep.equal(["haxcms-save-node"]);
     expect(el.editMode).to.equal(false);
   });
