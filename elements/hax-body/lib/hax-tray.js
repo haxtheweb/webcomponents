@@ -41,6 +41,7 @@ import "./hax-gizmo-browser.js";
 import "./hax-gizmo-browser.js";
 import "./hax-view-source.js";
 import "./hax-stax-browser.js";
+import "./hax-template-manager.js";
 import "./hax-map.js";
 import "./hax-tray-button.js";
 import { SuperDaemonInstance } from "@haxtheweb/super-daemon/super-daemon.js";
@@ -122,6 +123,9 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
       sections: "Sections",
       noTemplates:
         "No templates yet. Templates you or your site add will show up here.",
+      saveTemplateHint:
+        "To save your own, select blocks in the Outline tab and choose Save as template.",
+      templateLoadFailed: "Couldn't load that template: {message}",
       files: "Files",
       width: "Width",
       content: "Content",
@@ -146,6 +150,10 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
     this.addView = "blocks";
     // how many template groups (Pages, Sections) have templates to show
     this._templateGroups = 0;
+    // saved templates from HAXStore.templateProvider, as stax without
+    // their HTML (haxtheweb/issues#3052)
+    this._savedTemplates = [];
+    this._onTemplatesChanged = this._loadSavedTemplates.bind(this);
     this.locked = false;
     this.activeSchema = [
       {
@@ -1762,6 +1770,25 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
             </p>`
           : ""
       }
+      ${
+        views.includes("templates") && HAXStore.templateProvider
+          ? html`<hax-template-manager
+                class="template-manager"
+                ?hidden="${hidden || view !== "templates"}"
+                .templates="${this._savedTemplates}"
+              ></hax-template-manager>
+              <p
+                class="templates-empty"
+                ?hidden="${
+                  hidden ||
+                  view !== "templates" ||
+                  this._savedTemplates.length > 0
+                }"
+              >
+                ${this.t.saveTemplateHint}
+              </p>`
+          : ""
+      }
       <hax-gizmo-browser
         id="gizmobrowser"
         ?hidden="${hidden || view !== "blocks"}"
@@ -1794,11 +1821,85 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
     ></hax-map>`;
   }
 
+  /**
+   * List the saved templates again (no HTML: a template's content is
+   * fetched when it is previewed or inserted)
+   */
+  async _loadSavedTemplates() {
+    const provider = HAXStore.templateProvider;
+    let saved = [];
+    if (provider) {
+      try {
+        const [scopes, records] = await Promise.all([
+          provider.scopes(),
+          provider.list(),
+        ]);
+        const labels = {};
+        (scopes || []).forEach((item) => {
+          labels[item.scope] = item.label;
+        });
+        saved = (records || []).map((record) => {
+          const metadata = record.metadata || {};
+          return {
+            index: `saved-${record.scope}-${record.id}`,
+            templateRef: { scope: record.scope, id: record.id },
+            details: {
+              title: record.title,
+              description: metadata.description || "",
+              tags: metadata.tags || [],
+              templateType: metadata.templateType === "page" ? "page" : "area",
+              source: record.scope,
+              sourceLabel: labels[record.scope] || record.scope,
+            },
+          };
+        });
+      } catch (e) {
+        console.warn("Saved templates could not be listed", e);
+        saved = [];
+      }
+    }
+    this._savedTemplates = saved;
+    if (this.shadowRoot && this.shadowRoot.querySelector("#gizmobrowser")) {
+      this._refreshAddData();
+    }
+    this.requestUpdate();
+  }
+  /**
+   * Insert a saved template: ask for its HTML now, then insert it the way
+   * any other template is inserted
+   */
+  async _insertSavedTemplate(ref) {
+    try {
+      const elements = await HAXStore.templateToHaxElements(ref);
+      if (elements.length === 0) {
+        return;
+      }
+      this.dispatchEvent(
+        new CustomEvent("hax-insert-content-array", {
+          bubbles: true,
+          cancelable: true,
+          composed: true,
+          detail: elements,
+        }),
+      );
+    } catch (e) {
+      HAXStore.toast(
+        this.t.templateLoadFailed.replace(
+          "{message}",
+          () => (e && e.message) || "",
+        ),
+        4000,
+      );
+    }
+  }
   _refreshAddData() {
     this.shadowRoot
       .querySelector("#gizmobrowser")
       .resetList(toJS(HAXStore.gizmoList));
-    const staxList = toJS(HAXStore.staxList) || [];
+    const staxList = [
+      ...(toJS(HAXStore.staxList) || []),
+      ...this._savedTemplates,
+    ];
     let groups = 0;
     if (HAXStore.platformAllows("blockTemplates")) {
       const browser = this.shadowRoot.querySelector("#staxbrowser");
@@ -1847,14 +1948,18 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
     // support a simple insert event to bubble up or everything else
     switch (evt) {
       case "insert-stax":
-        this.dispatchEvent(
-          new CustomEvent("hax-insert-content-array", {
-            bubbles: true,
-            cancelable: true,
-            composed: true,
-            detail: target.stax,
-          }),
-        );
+        if (target.templateRef) {
+          this._insertSavedTemplate(target.templateRef);
+        } else {
+          this.dispatchEvent(
+            new CustomEvent("hax-insert-content-array", {
+              bubbles: true,
+              cancelable: true,
+              composed: true,
+              detail: target.stax,
+            }),
+          );
+        }
         break;
       case "insert-tag": {
         let gizmo = {
@@ -2112,6 +2217,11 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
    */
   connectedCallback() {
     super.connectedCallback();
+    globalThis.addEventListener(
+      "hax-templates-changed",
+      this._onTemplatesChanged,
+    );
+    this._loadSavedTemplates();
     // the Files view shows once the app store brings the site's file store
     this.__appListDisposer = autorun(() => {
       toJS(HAXStore.appList);
@@ -2119,6 +2229,10 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
     });
   }
   disconnectedCallback() {
+    globalThis.removeEventListener(
+      "hax-templates-changed",
+      this._onTemplatesChanged,
+    );
     if (this.__appListDisposer) {
       this.__appListDisposer();
       this.__appListDisposer = null;

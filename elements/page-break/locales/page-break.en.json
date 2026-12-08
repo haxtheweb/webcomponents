@@ -47,5 +47,6 @@
   "fieldAddress": "Address",
   "editPageDetails": "Edit page details",
   "gotIt": "Got it",
-  "pageDetailsAnnounce": "Edit mode. Page details are now shown between the title and the content. Select them to change the title, status, lock, tags and address."
+  "pageDetailsAnnounce": "Edit mode. Page details are now shown between the title and the content. Select them to change the title, status, lock, tags and address.",
+  "savePageAsTemplate": "Save page as template"
 }

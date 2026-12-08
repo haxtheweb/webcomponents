@@ -1,0 +1,205 @@
+/**
+ * Copyright 2026 The Pennsylvania State University
+ * @license Apache-2.0, see LICENSE for full text.
+ *
+ * The HAXcms template provider (haxtheweb/issues#3052): HAXStore's saved
+ * templates kept as `template` entity records through the site API,
+ * /x/api/v1/entities/template (json-outline-schema ENTITIES.md#routes).
+ *
+ * - "user" is My templates, kept at the HAXcms level; "site" is This site,
+ *   kept in the site's public _config and cloned and published with it.
+ * - A host whose user scope is one folder for every user (HAXiam, until
+ *   haxtheweb/issues#2479) refuses scope=user, so only This site is offered
+ *   there and one person's templates never show up as another's.
+ * - Lists never carry HTML; a template's content is fetched when it is
+ *   previewed or inserted.
+ */
+import { MicroFrontendRegistry } from "@haxtheweb/micro-frontend-registry/micro-frontend-registry.js";
+import { waitForHAXCMSSiteApiRegistryReady } from "./haxcms-site-api-registry.js";
+
+export const TEMPLATE_OPERATIONS = {
+  list: "@site/listEntityRecords",
+  create: "@site/createEntityRecord",
+  load: "@site/getEntityRecord",
+  save: "@site/saveEntityRecord",
+  remove: "@site/deleteEntityRecord",
+};
+const TYPE = "template";
+// the order scopes are offered in: the first is the default
+const SCOPES = ["user", "site"];
+
+function hasOperations() {
+  return Object.values(TEMPLATE_OPERATIONS).every(
+    (name) =>
+      MicroFrontendRegistry &&
+      typeof MicroFrontendRegistry.has === "function" &&
+      MicroFrontendRegistry.has(name),
+  );
+}
+
+/**
+ * True when this site's backend can keep templates (an editor on a HAXcms
+ * server that has the entity routes)
+ * @returns {Promise<boolean>}
+ */
+export async function siteTemplatesAvailable() {
+  try {
+    await waitForHAXCMSSiteApiRegistryReady();
+  } catch {
+    return false;
+  }
+  return hasOperations();
+}
+
+function failure(response, fallback) {
+  const body = response && response.body ? response.body : null;
+  const data =
+    body && body.data && typeof body.data === "object" ? body.data : {};
+  const error = new Error(
+    (response && response.message) || data.message || fallback,
+  );
+  error.status = response && response.status ? response.status : 0;
+  error.reason = typeof data.reason === "string" ? data.reason : "";
+  return error;
+}
+
+// one call to a site route; resolves with its data or rejects with a
+// displayable Error
+async function call(operation, params, scope, fallback) {
+  const query = scope ? `?scope=${encodeURIComponent(scope)}` : "";
+  const response = await MicroFrontendRegistry.call(
+    operation,
+    params,
+    null,
+    null,
+    // GET carries the scope in params; the other methods send params as
+    // the JSON body, which only takes the record, so scope rides the address
+    params && params.__get ? "" : query,
+  );
+  const status =
+    response && typeof response.status === "number" ? response.status : 0;
+  if (status >= 200 && status < 300 && response.data !== null) {
+    return response.data;
+  }
+  throw failure(response, fallback);
+}
+
+function getParams(params, scope) {
+  // __get only tells call() where the scope goes; never sent
+  const out = Object.assign({ type: TYPE, scope }, params);
+  Object.defineProperty(out, "__get", { value: true, enumerable: false });
+  return out;
+}
+
+/**
+ * Make the provider HAXStore.registerTemplateProvider() takes.
+ * @param {Object} labels { user, site }: what each scope is called
+ * @param {Object} messages { failed }: fallback error text
+ */
+export function createSiteTemplateProvider(labels = {}, messages = {}) {
+  const failed = messages.failed || "The site didn't answer";
+  let scopesPromise = null;
+  const provider = {
+    /**
+     * Where a template can be kept here. My templates is offered only when
+     * this host keeps one per user (asked once).
+     */
+    scopes() {
+      if (!scopesPromise) {
+        scopesPromise = (async () => {
+          const found = [];
+          for (const scope of SCOPES) {
+            try {
+              await call(
+                TEMPLATE_OPERATIONS.list,
+                getParams({ limit: 1 }, scope),
+                scope,
+                failed,
+              );
+              found.push({ scope, label: labels[scope] || scope });
+            } catch (e) {
+              // scope-not-allowed: this host doesn't keep that scope
+              if (e.reason !== "scope-not-allowed") {
+                scopesPromise = null;
+                throw e;
+              }
+            }
+          }
+          return found;
+        })();
+      }
+      return scopesPromise;
+    },
+    /** Every saved template, without its HTML, with the scope it is in */
+    async list() {
+      const scopes = await provider.scopes();
+      const lists = await Promise.all(
+        scopes.map(async ({ scope }) => {
+          const data = await call(
+            TEMPLATE_OPERATIONS.list,
+            getParams({ limit: 500 }, scope),
+            scope,
+            failed,
+          );
+          return (data.items || []).map((item) => ({
+            id: item.id,
+            scope,
+            title: item.title,
+            metadata: item.metadata || {},
+          }));
+        }),
+      );
+      return lists.flat();
+    },
+    /** One template's HTML */
+    async load(scope, id) {
+      const record = await call(
+        TEMPLATE_OPERATIONS.load,
+        getParams({ key: id }, scope),
+        scope,
+        failed,
+      );
+      return typeof record.content === "string" ? record.content : "";
+    },
+    /** A new template; the backend names it and sanitizes its HTML */
+    async save({ scope, title, metadata, content }) {
+      return call(
+        TEMPLATE_OPERATIONS.create,
+        { type: TYPE, title, metadata: metadata || {}, content: content || "" },
+        scope,
+        failed,
+      );
+    },
+    /** A new name; everything else is saved as it was */
+    async rename(scope, id, title) {
+      const record = await call(
+        TEMPLATE_OPERATIONS.load,
+        getParams({ key: id }, scope),
+        scope,
+        failed,
+      );
+      return call(
+        TEMPLATE_OPERATIONS.save,
+        {
+          type: TYPE,
+          key: id,
+          title,
+          order: record.order || 0,
+          metadata: record.metadata || {},
+          content: typeof record.content === "string" ? record.content : "",
+        },
+        scope,
+        failed,
+      );
+    },
+    async remove(scope, id) {
+      await call(
+        TEMPLATE_OPERATIONS.remove,
+        { type: TYPE, key: id },
+        scope,
+        failed,
+      );
+    },
+  };
+  return provider;
+}

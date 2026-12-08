@@ -4485,6 +4485,9 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
     this.haxTray = null;
     this.haxCancel = null;
     this.staxList = [];
+    // where people's saved templates come from and go (haxtheweb/issues#3052);
+    // a CMS registers one with registerTemplateProvider()
+    this.templateProvider = null;
     this.globalPreferences = {};
     this.activeApp = {};
     this.connectionRewrites = {};
@@ -6294,6 +6297,53 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
   /**
    * Convert HTML into HAX Elements; if its valid HTML
    */
+  /**
+   * Register where saved templates live (haxtheweb/issues#3052). HAX itself
+   * stores none: a CMS hands it an object that lists, loads, saves, renames
+   * and removes them, and the tray and outline call it. null takes it away.
+   *
+   * provider = {
+   *   scopes(): Promise<[{ scope, label }]>   where a template can be kept
+   *   list(): Promise<[{ id, scope, title, metadata }]>  no HTML
+   *   load(scope, id): Promise<string>        one template's HTML
+   *   save({ scope, title, metadata, content }): Promise<record>
+   *   rename(scope, id, title): Promise<record>
+   *   remove(scope, id): Promise<void>
+   * }
+   * Every method rejects with an Error whose message can be shown.
+   */
+  registerTemplateProvider(provider) {
+    this.templateProvider =
+      provider && typeof provider === "object" ? provider : null;
+    this.templatesChanged();
+  }
+  /**
+   * Tell the tray (and anything else showing templates) to list them again
+   */
+  templatesChanged() {
+    globalThis.dispatchEvent(
+      new CustomEvent("hax-templates-changed", {
+        bubbles: false,
+        cancelable: false,
+        composed: false,
+        detail: { provider: this.templateProvider },
+      }),
+    );
+  }
+  /**
+   * One saved template as HAX element objects, ready for
+   * hax-insert-content-array. Asks the provider for its HTML only now, so
+   * a list of templates never carries their content.
+   * @param {Object} ref { scope, id }
+   * @returns {Promise<Array>}
+   */
+  async templateToHaxElements(ref) {
+    if (!this.templateProvider || !ref) {
+      return [];
+    }
+    const content = await this.templateProvider.load(ref.scope, ref.id);
+    return this.htmlToHaxElements(typeof content === "string" ? content : "");
+  }
   async htmlToHaxElements(html) {
     let elements = [];
     let fragment = sanitizeHTMLForImport(html, {

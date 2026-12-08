@@ -94,6 +94,7 @@ export class PageBreak extends IntersectionObserverMixin(
       editMedia: "Edit Media",
       editTags: "Edit tags",
       viewRevisions: "View revisions",
+      savePageAsTemplate: "Save page as template",
       pageReport: "Page report",
       lock: "Lock",
       unlock: "Unlock",
@@ -1075,6 +1076,14 @@ export class PageBreak extends IntersectionObserverMixin(
                 ></simple-toolbar-button>
                 <simple-toolbar-button
                   class="menu-item"
+                  icon="hax:templates"
+                  label="${this.t.savePageAsTemplate}"
+                  show-text-label
+                  @click="${this._savePageAsTemplate}"
+                  ?hidden=${!store.platformAllows("pageTemplates")}
+                ></simple-toolbar-button>
+                <simple-toolbar-button
+                  class="menu-item"
                   icon="hax:graph"
                   label="${this.t.pageReport}"
                   show-text-label
@@ -1305,6 +1314,23 @@ export class PageBreak extends IntersectionObserverMixin(
     globalThis.addEventListener("keydown", handleEscape, { once: true });
   }
 
+  /**
+   * Save this page as a template (haxtheweb/issues#3052): the editor opens
+   * the Save as template form in the outline, in edit mode
+   */
+  _savePageAsTemplate(_e) {
+    const menu = this.shadowRoot.querySelector("#menu");
+    if (menu) menu.close();
+    store.playSound("click");
+    globalThis.dispatchEvent(
+      new CustomEvent("haxcms-save-page-as-template", {
+        bubbles: true,
+        composed: true,
+        cancelable: true,
+        detail: { source: "page-break" },
+      }),
+    );
+  }
   _openRevisions(_e) {
     const menu = this.shadowRoot.querySelector("#menu");
     if (menu) menu.close();

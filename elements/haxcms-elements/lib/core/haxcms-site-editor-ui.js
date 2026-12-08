@@ -7,6 +7,10 @@ import "./ui/app-hax-user-menu-toggle.js";
 import { adminPrompt } from "./admin/haxcms-admin-confirm.js";
 import { store } from "./haxcms-site-store.js";
 import { REGION_LABELS } from "./utils/site-regions.js";
+import {
+  createSiteTemplateProvider,
+  siteTemplatesAvailable,
+} from "./utils/site-template-provider.js";
 import { HAXStore } from "@haxtheweb/hax-body/lib/hax-store.js";
 import { autorun, toJS } from "mobx";
 import { ResponsiveUtilityBehaviors } from "@haxtheweb/responsive-utility/lib/responsive-utility-behaviors.js";
@@ -2546,6 +2550,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       "can-undo-changed": "_undoChanged",
       "haxcms-open-theme-preview-program": "_openThemePreviewFromProgram",
       "haxcms-open-page-revisions": "_openPageRevisionsFromEvent",
+      "haxcms-save-page-as-template": "_savePageAsTemplate",
       "haxcms-docx-import-items": "_openImportHierarchyFromEvent",
       "haxcms-outline-import-request": "_selectFileForHierarchyImport",
       "hax-drop-focus-event": "_expandSettingsPanel",
@@ -2852,6 +2857,11 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       permanentlyDeleteThisPage: "Permanently delete this page?",
       enterTitleForDuplicatedPage: "Enter title for duplicated page:",
       duplicatePageTitle: "Duplicate page",
+      myTemplates: "My templates",
+      thisSiteTemplates: "This site",
+      savePageAsTemplate: "Save this page as a template",
+      templatesSiteUnavailable: "The site didn't answer",
+      templatesUnavailable: "Templates can't be saved on this site",
       duplicateAction: "Duplicate",
       newPageTitle: "Title",
       importFromUrlTitle: "Import from a URL",
@@ -5848,6 +5858,30 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
         path: "CMS/action/delete/page",
       });
     }
+    if (store.platformAllows("pageTemplates")) {
+      SuperDaemonInstance.defineOption({
+        i18n: { context: this, title: "savePageAsTemplate" },
+        title: this.t.savePageAsTemplate,
+        icon: "hax:templates",
+        tags: [
+          "CMS",
+          "template",
+          "templates",
+          "save",
+          "reuse",
+          "page",
+          "operation",
+          "command",
+        ],
+        value: {
+          target: this,
+          method: "_savePageAsTemplate",
+        },
+        context: "CMS",
+        eventName: "super-daemon-element-method",
+        path: "CMS/action/save/template",
+      });
+    }
     SuperDaemonInstance.defineOption({
       i18n: { context: this, title: "publishOrUnpublishThisPage" },
       title: this.t.publishOrUnpublishThisPage,
@@ -7891,6 +7925,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
   }
   connectedCallback() {
     super.connectedCallback();
+    this._registerTemplateProvider();
     // a file dropped in the editor can have its contents brought in: the
     // file drop question offers it next to the blocks that show the file
     if (!this.__unregisterFileImporter) {
@@ -8192,6 +8227,13 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     );
   }
   disconnectedCallback() {
+    if (
+      this.__templateProvider &&
+      HAXStore.templateProvider === this.__templateProvider
+    ) {
+      HAXStore.registerTemplateProvider(null);
+    }
+    this.__templateProvider = null;
     if (this.__unregisterFileImporter) {
       this.__unregisterFileImporter();
       this.__unregisterFileImporter = null;
@@ -11020,6 +11062,59 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
    * Merlin: delete the page being viewed, through the same confirm as the
    * page menu
    */
+  /**
+   * Saved templates (haxtheweb/issues#3052) are template entity records on
+   * this site's backend; register them with HAX once the site API is known
+   */
+  async _registerTemplateProvider() {
+    if (this.__templateProvider || !store.platformAllows("pageTemplates")) {
+      return;
+    }
+    const available = await siteTemplatesAvailable();
+    if (!available || !this.isConnected || this.__templateProvider) {
+      return;
+    }
+    this.__templateProvider = createSiteTemplateProvider(
+      { user: this.t.myTemplates, site: this.t.thisSiteTemplates },
+      { failed: this.t.templatesSiteUnavailable },
+    );
+    HAXStore.registerTemplateProvider(this.__templateProvider);
+  }
+  /**
+   * Save the page being viewed as a template: edit mode, the outline, and
+   * its Save as template form set to the whole page. From the page actions
+   * menu and Merlin.
+   */
+  async _savePageAsTemplate() {
+    SuperDaemonInstance.close();
+    if (!HAXStore.templateProvider) {
+      store.toast(this.t.templatesUnavailable, 3000, { hat: "error" });
+      return;
+    }
+    if (store.editMode === false) {
+      store.editMode = true;
+    }
+    // edit mode brings the page into HAX and the tray; wait for both
+    const ready = () =>
+      HAXStore.editMode &&
+      HAXStore.activeHaxBody &&
+      HAXStore.haxTray &&
+      HAXStore.haxTray.shadowRoot;
+    for (let tries = 0; tries < 120 && !ready(); tries++) {
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+    }
+    if (!ready()) {
+      return;
+    }
+    const tray = HAXStore.haxTray;
+    tray.collapsed = false;
+    tray.trayDetail = "content-map";
+    await tray.updateComplete;
+    const map = tray.shadowRoot.querySelector("hax-map");
+    if (map && map.openSaveTemplate) {
+      map.openSaveTemplate("page");
+    }
+  }
   _deleteFromMerlin() {
     const item = toJS(store.activeItem);
     if (!item || !item.id) {

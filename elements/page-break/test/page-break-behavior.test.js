@@ -466,7 +466,12 @@ describe("page-break rendering", () => {
     const menu = el.shadowRoot.querySelector("#menu");
     expect(menu === null).to.equal(false);
     const items = menu.querySelectorAll("simple-toolbar-button");
-    expect(items.length).to.equal(10);
+    expect(items.length).to.equal(11);
+    // Save page as template is in the menu (haxtheweb/issues#3052)
+    const saveTemplate = Array.from(items).find(
+      (item) => item.getAttribute("label") === "Save page as template",
+    );
+    expect(saveTemplate === undefined).to.equal(false);
     // the first item is edit page and reflects the lock state
     expect(items[0].getAttribute("label")).to.equal("Edit page");
     expect(items[0].hasAttribute("disabled")).to.equal(false);

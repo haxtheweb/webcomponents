@@ -245,6 +245,19 @@ describe("page-break editor actions", () => {
     expect(sounds).to.deep.equal(["click"]);
   });
 
+  it("asks the editor to save the page as a template", async () => {
+    const el = await fixture(html`<page-break title="Lesson"></page-break>`);
+    const seen = [];
+    const handler = (e) => {
+      seen.push(e.detail);
+    };
+    globalThis.addEventListener("haxcms-save-page-as-template", handler);
+    el._savePageAsTemplate({});
+    globalThis.removeEventListener("haxcms-save-page-as-template", handler);
+    expect(seen).to.deep.equal([{ source: "page-break" }]);
+    expect(sounds).to.deep.equal(["click"]);
+  });
+
   it("uses the active item id for revisions when the break has none", async () => {
     const el = await fixture(html`<page-break title="Fallback"></page-break>`);
     const seen = [];
