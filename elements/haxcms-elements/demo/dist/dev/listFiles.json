@@ -72,6 +72,54 @@
     "size": 2570
   },
   {
+    "path": "files/egypt-papyrus.svg",
+    "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/eras/egypt/placeholder-3x2.svg",
+    "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/eras/egypt/placeholder-3x2.svg",
+    "mimetype": "image/svg+xml",
+    "name": "egypt-papyrus.svg",
+    "size": 3253
+  },
+  {
+    "path": "files/steam-wanted-poster.svg",
+    "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/eras/steam/placeholder-3x4.svg",
+    "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/eras/steam/placeholder-3x4.svg",
+    "mimetype": "image/svg+xml",
+    "name": "steam-wanted-poster.svg",
+    "size": 3174
+  },
+  {
+    "path": "files/wartime-future-wants-you.svg",
+    "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/eras/wartime/placeholder-3x4.svg",
+    "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/eras/wartime/placeholder-3x4.svg",
+    "mimetype": "image/svg+xml",
+    "name": "wartime-future-wants-you.svg",
+    "size": 2910
+  },
+  {
+    "path": "files/genx-break-to-fix-flyer.svg",
+    "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/eras/genx/placeholder-1x1.svg",
+    "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/eras/genx/placeholder-1x1.svg",
+    "mimetype": "image/svg+xml",
+    "name": "genx-break-to-fix-flyer.svg",
+    "size": 12595
+  },
+  {
+    "path": "files/early-web-under-construction.svg",
+    "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/eras/web/placeholder-4x3.svg",
+    "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/eras/web/placeholder-4x3.svg",
+    "mimetype": "image/svg+xml",
+    "name": "early-web-under-construction.svg",
+    "size": 3444
+  },
+  {
+    "path": "files/future-arriving-soon.svg",
+    "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/eras/future/placeholder-16x9.svg",
+    "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/eras/future/placeholder-16x9.svg",
+    "mimetype": "image/svg+xml",
+    "name": "future-arriving-soon.svg",
+    "size": 3184
+  },
+  {
     "path": "files/future-traveler.png",
     "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/retro-tv/lib/art/future-traveler.png",
     "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/retro-tv/lib/art/future-traveler.png",
