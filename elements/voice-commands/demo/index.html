@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, minimum-scale=1, initial-scale=1, user-scalable=yes">
+    <title>voice-commands demo</title>
+    <script src="../../../node_modules/@haxtheweb/deduping-fix/deduping-fix.js"></script>
+    <script type="module">
+      import { voiceCommands } from "../voice-commands.js";
+      const say = (text) => {
+        document.querySelector("#ran").textContent = text;
+      };
+      // two features register; the list follows what each can say
+      voiceCommands.register("read-aloud", {
+        wake: true,
+        commands: [
+          { id: "pause", say: ["pause", "hold on"], run: () => say("pause") },
+          { id: "next", say: "next", run: () => say("next") },
+          { id: "slower", say: "slower", run: () => say("slower") },
+        ],
+      });
+      voiceCommands.register("goggles", {
+        wake: true,
+        priority: 10,
+        commands: [
+          { id: "up", say: "up (a level)", run: () => say("up") },
+          { id: "find", say: "show (me) *what", run: (w) => say("find " + w) },
+        ],
+      });
+      document.querySelector("#table").textContent = Object.keys(
+        voiceCommands.commandMap(),
+      ).join("\n");
+    </script>
+  </head>
+  <body>
+    <h1>voice-commands</h1>
+    <h2>Read aloud only</h2>
+    <voice-commands feature="read-aloud"></voice-commands>
+    <h2>Everything that can be said now</h2>
+    <voice-commands></voice-commands>
+    <h2>The table hal-9000 listens for</h2>
+    <pre id="table"></pre>
+    <p>Last command: <output id="ran"></output></p>
+  </body>
+</html>

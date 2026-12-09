@@ -58,6 +58,27 @@
             },
             {
               "kind": "method",
+              "name": "noteSpoken",
+              "parameters": [
+                {
+                  "name": "text",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "speaking",
+                  "default": "true",
+                  "optional": true,
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Another voice on the page is saying `text` (read aloud reading a\nparagraph): what the microphone hears of it is not a command. Call it\nagain with `speaking` false when that voice stops; the guard holds a\nmoment after, as it does for hal-9000's own voice."
+            },
+            {
+              "kind": "method",
               "name": "_bargeIn",
               "parameters": [
                 {
@@ -84,7 +105,17 @@
                   "name": "commands"
                 }
               ],
-              "description": "Replace the commands being listened for"
+              "description": "Replace the commands set on hal-9000 itself (registered as \"hal-9000\",\nbelow every feature's own)"
+            },
+            {
+              "kind": "method",
+              "name": "_registryChanged",
+              "description": "the registry changed: listen for what it holds now"
+            },
+            {
+              "kind": "method",
+              "name": "_syncListening",
+              "description": "Listen while enabled, or while a feature in the registry wants to;\nstart or stop only when that changes, so a blocked microphone is not\nasked again on every change of commands"
             },
             {
               "kind": "method",
@@ -148,11 +179,6 @@
             {
               "kind": "method",
               "name": "_enabledChanged",
-              "parameters": [
-                {
-                  "name": "newValue"
-                }
-              ],
               "description": "React to enabled state changing"
             },
             {
@@ -302,6 +328,54 @@
                 "text": "number"
               },
               "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "__otherText",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "__otherSpeaking",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "__otherUntil",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "__ready",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "__listenWant",
+              "type": {
+                "text": "null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "__listenContinuous",
+              "type": {
+                "text": "null"
+              },
+              "default": "null"
             },
             {
               "kind": "field",
