@@ -54,6 +54,7 @@
     "@haxtheweb/hax-iconset": "^26.12.0",
     "@haxtheweb/hax-network-bar": "^26.12.0",
     "@haxtheweb/haxcms-elements": "^26.12.0",
+    "@haxtheweb/haxcms-trace-player": "^26.12.0",
     "@haxtheweb/i18n-manager": "^26.12.0",
     "@haxtheweb/jwt-login": "^26.12.0",
     "@haxtheweb/license-element": "^26.12.0",

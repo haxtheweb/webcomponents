@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, minimum-scale=1, initial-scale=1, user-scalable=yes">
+    <title>haxcms-trace-player demo</title>
+    <script src="../../../node_modules/@haxtheweb/deduping-fix/deduping-fix.js"></script>
+    <script type="module">
+      import '../haxcms-trace-player.js';
+    </script>
+  </head>
+  <body>
+    <h1>haxcms-trace-player</h1>
+    <p>Five transactions recorded by the haxcms-plugins reference engine (spec/06, Traces), exported as NDJSON.</p>
+    <h2>Replay a trace</h2>
+    <haxcms-trace-player src="sample-traces.ndjson" trace-id="t1-settings-store-page"></haxcms-trace-player>
+    <h2>Compare two traces</h2>
+    <haxcms-trace-player src="sample-traces.ndjson" trace-id="t2-saveOutline-before" compare-id="t3-saveOutline-after" view="compare"></haxcms-trace-player>
+    <h2>A veto, as a list</h2>
+    <haxcms-trace-player src="sample-traces.ndjson" trace-id="t4-savePage-veto" view="list"></haxcms-trace-player>
+  </body>
+</html>
