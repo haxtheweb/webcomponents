@@ -47,6 +47,13 @@ function fakeProvider(scopes = ["user", "site"]) {
       found.title = title;
       return found;
     },
+    async update(scope, id, { content, metadata }) {
+      calls.push(["update", scope, id]);
+      const found = records.find((r) => r.scope === scope && r.id === id);
+      found.content = content;
+      found.metadata = Object.assign({}, found.metadata, metadata || {});
+      return found;
+    },
     async remove(scope, id) {
       calls.push(["remove", scope, id]);
       const i = records.findIndex((r) => r.scope === scope && r.id === id);
@@ -202,6 +209,37 @@ describe("saved templates", () => {
       expect(saved.content).to.include("Intro");
       expect(saved.content).to.include("Outro");
       expect(saved.content).to.not.include("page-break");
+    });
+
+    it("puts the checked blocks into a saved template, keeping its name", async () => {
+      const provider = fakeProvider(["site"]);
+      provider.records.push({
+        id: "t-old",
+        scope: "site",
+        title: "Outcomes",
+        metadata: { templateType: "area" },
+        content: "<p>old</p>",
+      });
+      HAXStore.registerTemplateProvider(provider);
+      el.__selected.add(body.querySelector("#outro"));
+      await el.openSaveTemplate("area");
+      await el.updateComplete;
+      expect(
+        el.shadowRoot.querySelector(
+          '[data-testid="hax-map-save-template-target"]',
+        ),
+      ).to.not.equal(null);
+      el._setTemplateForm("target", "site|t-old");
+      await el.updateComplete;
+      expect(el.shadowRoot.querySelector("#templatename").hidden).to.equal(
+        true,
+      );
+      await el._saveTemplateSubmit(new Event("submit", { cancelable: true }));
+      expect(provider.records.length).to.equal(1);
+      expect(provider.records[0].title).to.equal("Outcomes");
+      expect(provider.records[0].content).to.include("Outro");
+      expect(provider.records[0].content).to.not.include("old");
+      expect(el.__templateForm).to.equal(null);
     });
 
     it("Escape closes the form without saving", async () => {

@@ -464,19 +464,27 @@ export const HaxUiAdminShell = [
     .ftr {
       flex: none;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: var(--hax-ui-gap-lg);
+      gap: var(--hax-ui-gap-md) var(--hax-ui-gap-lg);
       min-height: 56px;
       padding: var(--hax-ui-gap-md) var(--ddd-spacing-5, 20px);
       border-top: 1px solid var(--hax-ui-line);
     }
+    /* the status keeps room to be read: when the selection's actions and
+       Save leave less than this, it takes a row of its own instead of
+       being squeezed until its words land on each other */
     .st {
-      flex: 1;
+      flex: 1 1 14rem;
       min-width: 0;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: var(--hax-ui-gap-md);
+      gap: var(--hax-ui-gap) var(--hax-ui-gap-md);
       font-size: 13px;
+    }
+    .st b {
+      white-space: nowrap;
     }
     .st .muted,
     .st.muted {

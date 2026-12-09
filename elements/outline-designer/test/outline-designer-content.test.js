@@ -713,9 +713,12 @@ describe("outline-designer drag lifecycle", () => {
     expect(element.liveRegionText).to.equal("Move cancelled");
   });
 
-  it("does not drag locked pages or start from buttons", async () => {
-    startDrag("p3");
-    expect(element._drag).to.equal(null);
+  it("drags locked pages, but never starts from buttons", async () => {
+    // a lock keeps title and content, not place (haxtheweb/issues#3466)
+    const from = startDrag("p3");
+    expect(element._drag === null).to.equal(false);
+    release(from);
+    await settle(element);
     const button = pageLi(element, "p2").querySelector(".actions-menu-button");
     const point = at(button);
     pointer(button, "pointerdown", point);

@@ -1530,11 +1530,23 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
           break;
         }
         default: {
+          // a refusal (4xx) the backend explains, such as the depth cap,
+          // reads as its message alone: the number means nothing to the
+          // person who asked (haxtheweb/issues#3466). A server failure (5xx)
+          // or a bare reason phrase keeps the number, so it can be reported.
+          const status = parseInt(e.detail.value.status, 10);
+          const apiText = haxcmsApiMessage(e.detail.value, "");
+          const reason =
+            apiText !== ""
+              ? apiText
+              : e.detail.value.statusText && e.detail.value.statusText !== ""
+                ? e.detail.value.statusText
+                : this.t.requestFailed;
           const statusText =
-            e.detail.value.statusText && e.detail.value.statusText !== ""
-              ? e.detail.value.statusText
-              : this.t.requestFailed;
-          store.toast(e.detail.value.status + " " + statusText, 5000, {
+            apiText !== "" && status >= 400 && status < 500
+              ? reason
+              : e.detail.value.status + " " + reason;
+          store.toast(statusText, 5000, {
             fire: true,
             tone: "danger",
           });

@@ -759,12 +759,13 @@ describe("outline-designer item operations", () => {
     keydown(pageLi(element, "p2"), "ArrowLeft", { altKey: true });
     await settle(element);
     expect(element.items.find((i) => i.id === "p2").parent).to.equal(null);
-    // locked pages do not move
+    // a lock keeps title and content, not place: locked pages still move
+    // (haxtheweb/issues#3466)
     keydown(pageLi(element, "p3"), "ArrowUp", { altKey: true });
     await settle(element);
-    expect(order().indexOf("p3")).to.equal(4);
-    expect(element.liveRegionText).to.equal(
-      "Locked Page is locked. Unlock it to change it.",
+    expect(order().indexOf("p3")).to.be.below(4);
+    expect(element.items.find((i) => i.id === "p3").metadata.locked).to.equal(
+      true,
     );
   });
 

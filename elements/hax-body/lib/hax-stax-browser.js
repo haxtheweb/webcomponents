@@ -38,6 +38,11 @@ class HaxStaxBrowser extends LitElement {
           min-width: 0;
           box-sizing: border-box;
         }
+        /* a template is called what its author named it: block names are
+           capitalized for the tray, a saved template's name is not */
+        hax-tray-button::part(label) {
+          text-transform: none;
+        }
         hax-tray-button[small] {
           font-size: var(--hax-ui-admin-font-size-xs);
         }

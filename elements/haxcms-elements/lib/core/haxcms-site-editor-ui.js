@@ -2647,6 +2647,9 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       auditLinkName: "Link has no text",
       noResultsTry: "Try",
       noResultsTryWords: "page, structure, settings",
+      // while editing, words the block and page commands answer
+      noResultsTryWordsEditing: "heading, image, structure",
+      pageBlockStructure: "Structure: blocks on this page",
       expectingToSeeAnOptionMerlinDidntProvide:
         "Expecting to see an option that isn't here?",
       flagItWithTheGoggles: "Put on the goggles and flag where you expected it",
@@ -2932,7 +2935,11 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
         store.platformAllows("addBlock");
       const tryWords = inProgram
         ? []
-        : String(this.t.noResultsTryWords || "")
+        : String(
+            (this.editMode
+              ? this.t.noResultsTryWordsEditing
+              : this.t.noResultsTryWords) || "",
+          )
             .split(",")
             .map((w) => w.trim())
             .filter((w) => w !== "" && w.toLowerCase() !== typed.toLowerCase());
@@ -5381,6 +5388,22 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       context: "HAX",
       eventName: "super-daemon-element-method",
       path: "CMS/action/save",
+    });
+    // while editing, the site's Structure is out of reach (leaving would
+    // lose the edit); "structure" and "outline" find the page's own block
+    // Structure instead of nothing (haxtheweb/issues#3466)
+    SuperDaemonInstance.defineOption({
+      i18n: { context: this, title: "pageBlockStructure" },
+      title: this.t.pageBlockStructure,
+      icon: "icons:toc",
+      tags: ["HAX", "structure", "outline", "blocks", "page", "panel"],
+      value: {
+        target: this,
+        method: "_openPageBlockStructure",
+      },
+      context: "HAX",
+      eventName: "super-daemon-element-method",
+      path: "HAX/panel/structure",
     });
     if (store.platformAllows("insights")) {
       SuperDaemonInstance.defineOption({
@@ -11151,6 +11174,18 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       return;
     }
     HAXStore.registerTemplateProvider(this.__templateProvider);
+  }
+  /**
+   * The tray's Structure panel: the blocks on the page being edited.
+   */
+  async _openPageBlockStructure() {
+    SuperDaemonInstance.close();
+    if (!HAXStore.haxTray) {
+      return;
+    }
+    const tray = HAXStore.haxTray;
+    tray.collapsed = false;
+    tray.trayDetail = "content-map";
   }
   /**
    * Save the page being viewed as a template: edit mode, the outline, and

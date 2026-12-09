@@ -66,6 +66,16 @@ describe("HAXCMSPageDrafts", () => {
     ).to.equal("<p>x</p><img>");
   });
 
+  it("keeps nothing when the undo history changed but the page did not", async () => {
+    // selecting blocks or opening a tool can add undo history; the page as
+    // it opened counts as saved (haxtheweb/issues#3466)
+    body = fakeBody("<p>saved</p>");
+    startPageDraft({ siteName: "site", item, body, idleMs: 20 });
+    body.edit('<p data-hax-active="" data-hax-keyboard-focus="">saved</p>');
+    await flushPageDraft();
+    expect(await readPageDraft("site", "item-1")).to.equal(null);
+  });
+
   it("keeps a copy after an edit goes quiet", async () => {
     body = fakeBody();
     startPageDraft({ siteName: "site", item, body, idleMs: 20 });

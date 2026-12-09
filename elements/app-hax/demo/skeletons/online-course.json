@@ -48,7 +48,7 @@
         "order": 1,
         "parent": null,
         "indent": 0,
-        "content": "<h2 data-style-guide=\"headline\" data-design-treatment=\"vert\" data-primary=\"8\" data-padding=\"xs\" data-border-radius=\"xs\">Lesson 1 Overview</h2><p>HAX sites look like ordinary websites until you sign in. Then a bar at the top gives you tools to edit pages, add pages, and change the whole site. This lesson walks through those tools.</p><h3 data-style-guide=\"sectionDivider\" data-design-treatment=\"horz-md\" data-primary=\"2\" data-padding=\"xs\" data-instructional-action=\"read\">In this lesson</h3><ul data-style-guide=\"readingRequired\" data-design-treatment=\"reading-required\"><li><a href=\"lesson-1-introduction\">Reading a HAX Site</a></li><li><a href=\"lesson-1-content\">Editing a Page</a></li><li><a href=\"lesson-1-conclusion\">Check Your Understanding</a></li></ul>",
+        "content": "<h2 data-style-guide=\"headline\" data-design-treatment=\"vert\" data-primary=\"8\" data-padding=\"xs\" data-border-radius=\"xs\">Lesson 1 Overview</h2><p>HAX sites look like ordinary websites until you sign in. Then a bar at the top gives you tools to edit pages, add pages, and change the whole site. This lesson walks through those tools.</p><h3 data-style-guide=\"sectionDivider\" data-design-treatment=\"horz-md\" data-primary=\"2\" data-padding=\"xs\" data-instructional-action=\"read\">In this lesson</h3><ul data-style-guide=\"readingRequired\" data-design-treatment=\"reading-required\"><li><a href=\"lesson-1/reading-a-hax-site\">Reading a HAX Site</a></li><li><a href=\"lesson-1/editing-a-page\">Editing a Page</a></li><li><a href=\"lesson-1/check-your-understanding\">Check Your Understanding</a></li></ul>",
         "metadata": {
           "published": true,
           "hideInMenu": false,
@@ -58,7 +58,7 @@
       {
         "id": "item-lesson-1-intro",
         "title": "Reading a HAX Site",
-        "slug": "lesson-1-introduction",
+        "slug": "lesson-1/reading-a-hax-site",
         "order": 2,
         "parent": "item-lesson-1",
         "indent": 1,
@@ -72,7 +72,7 @@
       {
         "id": "item-lesson-1-content",
         "title": "Editing a Page",
-        "slug": "lesson-1-content",
+        "slug": "lesson-1/editing-a-page",
         "order": 3,
         "parent": "item-lesson-1",
         "indent": 1,
@@ -86,7 +86,7 @@
       {
         "id": "item-lesson-1-conclusion",
         "title": "Check Your Understanding",
-        "slug": "lesson-1-conclusion",
+        "slug": "lesson-1/check-your-understanding",
         "order": 4,
         "parent": "item-lesson-1",
         "indent": 1,

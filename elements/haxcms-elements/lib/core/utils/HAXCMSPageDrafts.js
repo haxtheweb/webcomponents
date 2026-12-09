@@ -36,7 +36,7 @@ export function pageDraftKey(siteName, itemId) {
 // attributes HAX puts on content while editing that never reach a save;
 // selection moves them around without changing the page
 const EDITOR_ONLY_ATTRIBUTES =
-  /\s(?:data-hax-active|contenteditable|draggable)(?:="[^"]*")?/g;
+  /\s(?:data-hax-active|data-hax-empty|data-hax-keyboard-focus|data-hax-link-pending|contenteditable|draggable)(?:="[^"]*")?/g;
 
 /** Body HTML with editor-only, selection-driven attributes taken out. */
 export function comparablePageHTML(html = "") {
@@ -64,8 +64,11 @@ export function startPageDraft({ siteName, item, body, idleMs } = {}) {
   const state = {
     key,
     body,
-    // the page as last saved, as this body shows it; set by markPageDraftSaved
-    saved: null,
+    // the page as last saved, as this body shows it: the page as it opened
+    // until a save (markPageDraftSaved) moves it on. Selecting blocks or
+    // opening a tool adds undo history without changing the page, and must
+    // not leave a draft behind (haxtheweb/issues#3466)
+    saved: comparablePageHTML(body.innerHTML || ""),
   };
   const read = async () => {
     const content = body.innerHTML || "";
