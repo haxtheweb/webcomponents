@@ -44,6 +44,39 @@
               "description": "Applies the embed policy to a managed iframe: embeds like YouTube\nrequire the origin referrer that strict page Referrer-Policy defaults\nstrip, and cross-origin isolated pages (COEP+COOP, e.g. `hax serve`\ndev mode) block cross-origin frames that don't opt into credentialless\nloading. Same-origin frames pass COEP checks automatically and keep\ntheir credentials, so those are left alone."
             },
             {
+              "kind": "method",
+              "name": "_sandboxFor",
+              "parameters": [
+                {
+                  "name": "source"
+                }
+              ],
+              "description": "The sandbox for a frame: the policy for its source, plus the extra\npermissions the author turned on. Popups stay sandboxed (no\nallow-popups-to-escape-sandbox), and nothing here can add top\nnavigation or same-origin access to a same-origin frame."
+            },
+            {
+              "kind": "method",
+              "name": "_allowFor",
+              "parameters": [
+                {
+                  "name": "frame"
+                }
+              ],
+              "description": "The frame's allow attribute: whatever the author's own frame carried,\nwith local network access added only while localNetwork is on.\nlocal-network-access is the older name for both newer permissions."
+            },
+            {
+              "kind": "method",
+              "name": "_applySandbox",
+              "parameters": [
+                {
+                  "name": "frame"
+                },
+                {
+                  "name": "source"
+                }
+              ],
+              "description": "Sets the sandbox a frame should have (none for PDFs, which can't work\nsandboxed) and reports whether it changed"
+            },
+            {
               "kind": "field",
               "name": "tag",
               "static": true,
@@ -144,6 +177,66 @@
               },
               "default": "false",
               "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "allowForms",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Let the embedded page submit forms",
+              "default": "false",
+              "attribute": "allow-forms",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "allowPopups",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Let the embedded page open pop-ups and new tabs (still sandboxed)",
+              "default": "false",
+              "attribute": "allow-popups",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "allowModals",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Let the embedded page show alert, confirm and print dialogs",
+              "default": "false",
+              "attribute": "allow-modals",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "allowDownloads",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Let the embedded page download files",
+              "default": "false",
+              "attribute": "allow-downloads",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "localNetwork",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Let the embedded page ask to reach the visitor's own computer or\nnetwork (such as a local AI app); the browser asks the visitor",
+              "default": "false",
+              "attribute": "local-network",
               "reflects": true
             },
             {
@@ -251,6 +344,51 @@
                 "text": "string"
               },
               "fieldName": "source"
+            },
+            {
+              "name": "allow-forms",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Let the embedded page submit forms",
+              "default": "false",
+              "fieldName": "allowForms"
+            },
+            {
+              "name": "allow-popups",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Let the embedded page open pop-ups and new tabs (still sandboxed)",
+              "default": "false",
+              "fieldName": "allowPopups"
+            },
+            {
+              "name": "allow-modals",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Let the embedded page show alert, confirm and print dialogs",
+              "default": "false",
+              "fieldName": "allowModals"
+            },
+            {
+              "name": "allow-downloads",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Let the embedded page download files",
+              "default": "false",
+              "fieldName": "allowDownloads"
+            },
+            {
+              "name": "local-network",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Let the embedded page ask to reach the visitor's own computer or\nnetwork (such as a local AI app); the browser asks the visitor",
+              "default": "false",
+              "fieldName": "localNetwork"
             }
           ],
           "superclass": {

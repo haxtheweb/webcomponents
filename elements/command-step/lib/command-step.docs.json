@@ -1,0 +1,155 @@
+{
+  "tag": "command-step",
+  "folder": "command-step",
+  "package": "@haxtheweb/command-step",
+  "version": "26.12.0",
+  "license": "Apache-2.0",
+  "title": "Command step",
+  "description": "A command to run, what you should see when it works, and what to do if it doesn't.",
+  "icon": "icons:code",
+  "tags": [
+    "Instructional",
+    "code",
+    "command",
+    "terminal",
+    "shell",
+    "setup",
+    "step",
+    "troubleshooting"
+  ],
+  "haxCapable": true,
+  "import": "@haxtheweb/command-step/command-step.js",
+  "cdn": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/command-step/command-step.js",
+  "install": "npm i @haxtheweb/command-step",
+  "demoHtml": "<command-step title=\"Check your files\" command=\"ls -la ~/strongbad-emails\" output=\"-rw-r--r--  1 strongbad  staff  1024 Dec  8 09:00 email-1.txt\">\n  <p>Check that you are in your home folder with <code>pwd</code>, then try again.</p>\n</command-step>",
+  "attributes": [
+    {
+      "name": "title",
+      "property": "title",
+      "type": "string",
+      "default": "\"\"",
+      "description": "What this step does, shown in the block header",
+      "hax": {
+        "title": "Title",
+        "input": "textfield",
+        "options": null
+      }
+    },
+    {
+      "name": "command",
+      "property": "command",
+      "type": "string",
+      "default": "\"\"",
+      "description": "The command to run. Plain text; line breaks are kept.",
+      "hax": {
+        "title": "Command",
+        "input": "textarea",
+        "options": null
+      }
+    },
+    {
+      "name": "output",
+      "property": "output",
+      "type": "string",
+      "default": "\"\"",
+      "description": "What the learner should see when the command works. Plain text.",
+      "hax": {
+        "title": "You should see",
+        "input": "textarea",
+        "options": null
+      }
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "hax": {
+    "api": "1",
+    "type": "grid",
+    "canScale": true,
+    "canEditSource": true,
+    "designSystem": {
+      "primary": false,
+      "accent": false
+    },
+    "gizmo": {
+      "title": "Command step",
+      "description": "A command to run, what you should see when it works, and what to do if it doesn't.",
+      "icon": "icons:code",
+      "color": "blue-grey",
+      "tags": [
+        "Instructional",
+        "code",
+        "command",
+        "terminal",
+        "shell",
+        "setup",
+        "step",
+        "troubleshooting"
+      ],
+      "handles": [],
+      "meta": {
+        "author": "HAXTheWeb core team",
+        "anchorLabel": "title"
+      }
+    },
+    "settings": {
+      "configure": [
+        {
+          "property": "title",
+          "title": "Title",
+          "description": "What this step does, shown in its header.",
+          "inputMethod": "textfield"
+        },
+        {
+          "property": "command",
+          "title": "Command",
+          "description": "The command to run. Plain text; line breaks are kept.",
+          "inputMethod": "textarea",
+          "required": true
+        },
+        {
+          "property": "output",
+          "title": "You should see",
+          "description": "What the command prints when it works. Leave empty to hide this part.",
+          "inputMethod": "textarea"
+        },
+        {
+          "slot": "",
+          "title": "If it does not match",
+          "description": "What to try when the output is different.",
+          "inputMethod": "code-editor",
+          "slotWrapper": "p"
+        }
+      ],
+      "advanced": []
+    },
+    "saveOptions": {
+      "unsetAttributes": [
+        "t"
+      ]
+    },
+    "demoSchema": [
+      {
+        "tag": "command-step",
+        "properties": {
+          "title": "Check your files",
+          "command": "ls -la ~/strongbad-emails",
+          "output": "-rw-r--r--  1 strongbad  staff  1024 Dec  8 09:00 email-1.txt"
+        },
+        "content": "<p>Check that you are in your home folder with <code>pwd</code>, then try again.</p>"
+      }
+    ]
+  },
+  "surfaceHash": "8a2782e2d76b",
+  "walkthroughs": [],
+  "videos": [],
+  "motion": {
+    "file": "",
+    "status": "none"
+  },
+  "video": null,
+  "source": {
+    "path": "elements/command-step",
+    "file": "command-step.js"
+  }
+}

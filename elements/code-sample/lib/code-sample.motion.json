@@ -356,7 +356,7 @@
     "line": "A sample of code highlighted in the page",
     "code": "<code-sample type=\"javascript\" copy-clipboard-button>"
   },
-  "surfaceHash": "cf99f160343f",
+  "surfaceHash": "4c593fa8f4ce",
   "review": {
     "status": "draft",
     "generator": "draft-element-walkthrough",

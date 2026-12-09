@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, minimum-scale=1, initial-scale=1, user-scalable=yes"
+    />
+    <title>command-step demo</title>
+    <script src="../../../node_modules/@haxtheweb/deduping-fix/deduping-fix.js"></script>
+    <script type="module">
+      import "../command-step.js";
+    </script>
+    <style>
+      body {
+        color-scheme: light dark;
+      }
+      body {
+        background-color: light-dark(
+          var(--ddd-theme-default-white),
+          var(--ddd-theme-default-coalyGray)
+        );
+        color: light-dark(
+          var(--ddd-theme-default-coalyGray),
+          var(--ddd-theme-default-white)
+        );
+      }
+    </style>
+  </head>
+  <body>
+    <h1>command-step</h1>
+    <h2>Command, expected output and fixes</h2>
+    <command-step
+      title="Check your files"
+      command="ls -la ~/strongbad-emails"
+      output="-rw-r--r--  1 strongbad  staff  1024 Dec  8 09:00 email-1.txt"
+    >
+      <p>
+        Check that you are in your home folder with <code>pwd</code>, then try
+        again.
+      </p>
+      <ul>
+        <li>No such file or directory: make the folder first.</li>
+        <li>Permission denied: run it as your own user, not root.</li>
+      </ul>
+    </command-step>
+    <h2>A command alone</h2>
+    <command-step
+      title="Start the lab"
+      command="docker compose up -d
+docker compose ps"
+    ></command-step>
+  </body>
+</html>

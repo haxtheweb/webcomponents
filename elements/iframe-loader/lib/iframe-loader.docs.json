@@ -79,6 +79,66 @@
         "input": "textfield",
         "options": null
       }
+    },
+    {
+      "name": "allow-forms",
+      "property": "allowForms",
+      "type": "boolean",
+      "default": "false",
+      "description": "Let the embedded page submit forms",
+      "hax": {
+        "title": "Allow forms",
+        "input": "boolean",
+        "options": null
+      }
+    },
+    {
+      "name": "allow-popups",
+      "property": "allowPopups",
+      "type": "boolean",
+      "default": "false",
+      "description": "Let the embedded page open pop-ups and new tabs (still sandboxed)",
+      "hax": {
+        "title": "Allow pop-ups",
+        "input": "boolean",
+        "options": null
+      }
+    },
+    {
+      "name": "allow-modals",
+      "property": "allowModals",
+      "type": "boolean",
+      "default": "false",
+      "description": "Let the embedded page show alert, confirm and print dialogs",
+      "hax": {
+        "title": "Allow dialogs",
+        "input": "boolean",
+        "options": null
+      }
+    },
+    {
+      "name": "allow-downloads",
+      "property": "allowDownloads",
+      "type": "boolean",
+      "default": "false",
+      "description": "Let the embedded page download files",
+      "hax": {
+        "title": "Allow downloads",
+        "input": "boolean",
+        "options": null
+      }
+    },
+    {
+      "name": "local-network",
+      "property": "localNetwork",
+      "type": "boolean",
+      "default": "false",
+      "description": "Let the embedded page ask to reach the visitor's own computer or network (such as a local AI app); the browser asks the visitor",
+      "hax": {
+        "title": "Allow apps on this computer",
+        "input": "boolean",
+        "options": null
+      }
     }
   ],
   "slots": [
@@ -159,7 +219,38 @@
           "inputMethod": "textfield"
         }
       ],
-      "advanced": []
+      "advanced": [
+        {
+          "property": "allowForms",
+          "title": "Allow forms",
+          "description": "Let the embedded page submit forms.",
+          "inputMethod": "boolean"
+        },
+        {
+          "property": "allowPopups",
+          "title": "Allow pop-ups",
+          "description": "Let the embedded page open pop-ups and new tabs.",
+          "inputMethod": "boolean"
+        },
+        {
+          "property": "allowModals",
+          "title": "Allow dialogs",
+          "description": "Let the embedded page show alert, confirm and print dialogs.",
+          "inputMethod": "boolean"
+        },
+        {
+          "property": "allowDownloads",
+          "title": "Allow downloads",
+          "description": "Let the embedded page download files.",
+          "inputMethod": "boolean"
+        },
+        {
+          "property": "localNetwork",
+          "title": "Allow apps on this computer",
+          "description": "Let the embedded page ask to reach apps on the visitor's own computer or network, such as a local AI. The browser asks the visitor first.",
+          "inputMethod": "boolean"
+        }
+      ]
     },
     "demoSchema": [
       {
@@ -173,7 +264,7 @@
       }
     ]
   },
-  "surfaceHash": "a901671875cc",
+  "surfaceHash": "e6f3da75d1f2",
   "walkthroughs": [
     {
       "id": "",
@@ -181,13 +272,13 @@
       "order": 0,
       "src": "iframe-loader.motion.json",
       "file": "lib/iframe-loader.motion.json",
-      "status": "awaiting"
+      "status": "stale"
     }
   ],
   "videos": [],
   "motion": {
     "file": "lib/iframe-loader.motion.json",
-    "status": "awaiting"
+    "status": "stale"
   },
   "video": null,
   "source": {

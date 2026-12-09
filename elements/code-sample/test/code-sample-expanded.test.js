@@ -148,7 +148,7 @@ describe("code-sample HAX hooks", () => {
     const store = { keyboardShortcuts: {} };
     element.haxgizmoRegistration(store);
     const shortcuts = store.keyboardShortcuts;
-    expect(Object.keys(shortcuts).length).to.equal(9);
+    expect(Object.keys(shortcuts).length).to.equal(12);
     expect(shortcuts["```javascript"].tag).to.equal("code-sample");
     expect(shortcuts["```javascript"].properties.type).to.equal("javascript");
     expect(shortcuts["```js"].properties.type).to.equal("javascript");
@@ -158,6 +158,9 @@ describe("code-sample HAX hooks", () => {
     expect(shortcuts["```yaml"].content).to.include("Homestar");
     expect(shortcuts["```xml"].content).to.include("fhqwhgads");
     expect(shortcuts["```html"].content).to.include("blockquote");
+    expect(shortcuts["```bash"].properties.type).to.equal("bash");
+    expect(shortcuts["```shell"].content).to.include("grep");
+    expect(shortcuts["```text"].properties.type).to.equal("text");
     expect(shortcuts["```"].content).to.equal(shortcuts["```html"].content);
   });
 
@@ -189,6 +192,43 @@ describe("code-sample HAX hooks", () => {
     expect(element.getExample("json")).to.include("mainMenu");
     expect(element.getExample("css")).to.include("tothelimit");
     expect(element.getExample("html")).to.include("Strongbad");
+    expect(element.getExample("bash")).to.include("ls -la");
+    expect(element.getExample("shell")).to.include("grep");
+    expect(element.getExample("text")).to.include("The Cheat");
+  });
+});
+
+describe("code-sample shell and plain text", () => {
+  it("highlights shell commands and labels the block Shell", async () => {
+    const el = await fixture(
+      html`<code-sample type="bash"
+        ><template preserve-content="preserve-content">
+          export NAME="strongbad" echo $NAME # who</template
+        ></code-sample
+      >`,
+    );
+    await el.updateComplete;
+    const code = el.shadowRoot.querySelector("#code code");
+    expect(code.innerHTML).to.include("hljs-built_in");
+    expect(code.innerHTML).to.include("hljs-variable");
+    expect(code.innerHTML).to.include("hljs-comment");
+    expect(el._frameLabel).to.equal("Code · Shell");
+    el.type = "shell";
+    expect(el._frameLabel).to.equal("Code · Shell");
+  });
+
+  it("leaves plain text unhighlighted and labels it Plain text", async () => {
+    const el = await fixture(
+      html`<code-sample type="text"
+        ><template preserve-content="preserve-content">
+          if (theCheat) { return true; }</template
+        ></code-sample
+      >`,
+    );
+    await el.updateComplete;
+    const code = el.shadowRoot.querySelector("#code code");
+    expect(code.innerHTML).to.not.include("hljs-keyword");
+    expect(el._frameLabel).to.equal("Code · Plain text");
   });
 });
 
