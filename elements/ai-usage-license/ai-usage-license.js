@@ -7,6 +7,7 @@ import { LitElement, html, css } from "lit";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { SchemaBehaviors } from "@haxtheweb/schema-behaviors/schema-behaviors.js";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 
 /**
  * `ai-usage-license`
@@ -147,7 +148,7 @@ class AiUsageLicense extends SchemaBehaviors(I18NMixin(DDDSuper(LitElement))) {
             ? html`<a
                 class="license-badge"
                 target="_blank"
-                href="${this.licenseLink}"
+                href="${sanitizeURLValue(this.licenseLink, "")}"
                 rel="noopener noreferrer"
                 aria-label="${this.t.licenseNameLabel.replace("{license}", () =>
                   // the badge's own words, in the order they are drawn, so

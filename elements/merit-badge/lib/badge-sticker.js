@@ -10,6 +10,7 @@ import { SimpleColors } from "@haxtheweb/simple-colors/simple-colors.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import "./date-title.js";
 import "./locked-badge.js";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 /**
  * `badge-sticker`
  * `visual badge to communicate obtaining a skill`
@@ -250,7 +251,7 @@ class BadgeSticker extends I18NMixin(SimpleColors) {
         </div>
         <div class="verificationlink">
           <a
-            href="${this.hyperLink}"
+            href="${sanitizeURLValue(this.hyperLink, "")}"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="${this.t.verifyThisBadge}"

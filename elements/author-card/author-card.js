@@ -6,6 +6,7 @@
 import { LitElement, html, css } from "lit";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 
 /**
  * `author-card`
@@ -267,7 +268,7 @@ export class AuthorCard extends DDDSuper(I18NMixin(LitElement)) {
                 ? html`
                     <a
                       class="link"
-                      href="${this.socialLink}"
+                      href="${sanitizeURLValue(this.socialLink, "")}"
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="${this.t.visitProfile} ${

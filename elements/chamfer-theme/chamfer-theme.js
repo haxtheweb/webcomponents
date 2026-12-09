@@ -17,6 +17,7 @@ import "@haxtheweb/haxcms-elements/lib/ui-components/active-item/site-active-tit
 import "@haxtheweb/haxcms-elements/lib/ui-components/layout/site-region.js";
 import "@haxtheweb/scroll-button/scroll-button.js";
 import { I18NManagerStore } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 
 /**
  * @title Chamfer
@@ -330,7 +331,7 @@ class ChamferTheme extends HAXCMSThemeParts(
                       address="site:image"
                       .value="${this.image}"
                       .alt="${this.imageAlt}"
-                      ><a href="${this.imageLink}">
+                      ><a href="${sanitizeURLValue(this.imageLink, "")}">
                         <img
                           src="${this.inPlaceDraft("site:image", this.image)}"
                           alt="${this.imageAlt}"

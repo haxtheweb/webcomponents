@@ -17,6 +17,7 @@ import {
   XAPI_ACTIVITY_TYPES,
   XAPI_EXTENSIONS,
 } from "@haxtheweb/user-action/lib/xapi.js";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 /**
  * `self-check`
  * 
@@ -407,7 +408,10 @@ class SelfCheck extends I18NMixin(lazyImageLoader(SchemaBehaviors(DDD))) {
                 ? html`
                     <div class="more_info">
                       <user-action track="click" every="every"
-                        ><a href="${this.link}" target="_blank" rel="noopener"
+                        ><a
+                          href="${sanitizeURLValue(this.link, "")}"
+                          target="_blank"
+                          rel="noopener"
                           >${this.t.moreInformation}..</a
                         ></user-action
                       >

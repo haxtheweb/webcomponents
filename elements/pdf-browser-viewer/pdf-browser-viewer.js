@@ -10,6 +10,9 @@ import {
   toggleDDDBlockFullscreen,
   listenDDDBlockFullscreen,
 } from "@haxtheweb/d-d-d/lib/DDDBlock.js";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
+
+const PDF_DATA_URL = /^data:application\/pdf[;,]/i;
 /**
 @license
 Copyright (c) 2016 The Ingresso Rápido Web Components Authors. All rights reserved.
@@ -159,6 +162,17 @@ class PdfBrowserViewer extends I18NMixin(LitElement) {
   }
 
   /**
+   * The file as a link target. security (JS-URL): javascript: and other
+   * script schemes never reach an href; a PDF data url stays downloadable.
+   */
+  get _fileHref() {
+    if (typeof this.file === "string" && PDF_DATA_URL.test(this.file.trim())) {
+      return this.file.trim();
+    }
+    return sanitizeURLValue(this.file, "");
+  }
+
+  /**
    * File name shown as the title when there is no heading; blob and data
    * urls have no meaningful name so they get none
    */
@@ -222,7 +236,7 @@ class PdfBrowserViewer extends I18NMixin(LitElement) {
     >
       <p>
         ${this.notSupportedMessage}
-        <a href="${this.file}">${this.notSupportedLinkMessage}</a>
+        <a href="${this._fileHref}">${this.notSupportedLinkMessage}</a>
       </p>
     </object>`;
   }
@@ -248,7 +262,7 @@ class PdfBrowserViewer extends I18NMixin(LitElement) {
       actions: this.file
         ? html`<a
               class="ddd-block-action"
-              href="${this.file}"
+              href="${this._fileHref}"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="${this.t.openInNewTab}"
@@ -262,7 +276,7 @@ class PdfBrowserViewer extends I18NMixin(LitElement) {
               !this.card
                 ? html`<a
                     class="ddd-block-action"
-                    href="${this.file}"
+                    href="${this._fileHref}"
                     download="${this._fileName || nothing}"
                     aria-label="${this.t.downloadPdf}"
                     title="${this.t.downloadPdf}"

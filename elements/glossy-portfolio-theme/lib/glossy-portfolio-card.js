@@ -6,6 +6,7 @@
 import { LitElement, html, css } from "lit";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 
 /**
  * `glossy-portfolio-card`
@@ -150,7 +151,11 @@ export class GlossyPortfolioCard extends DDDSuper(I18NMixin(LitElement)) {
   render() {
     // console.log(this.thumbnail);
     return html`
-      <a class="link" href=${this.slug} aria-label="${this.title}">
+      <a
+        class="link"
+        href=${sanitizeURLValue(this.slug, "")}
+        aria-label="${this.title}"
+      >
         <div class="container">
           <img
             @error=${this.handleImageError}

@@ -21,6 +21,7 @@ import {
 import { licenseList } from "@haxtheweb/license-element/license-element.js";
 import { UserScaffoldInstance } from "@haxtheweb/user-scaffold/user-scaffold.js";
 import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 
 /**
  * @title Clean Portfolio
@@ -1682,7 +1683,7 @@ export class CleanPortfolioTheme extends DDDSuper(HAXCMSLitElementTheme) {
               id="site-title"
               aria-label="${this.siteTitle || this.t.siteHome}"
               @click="${this.testEditMode}"
-              href="${this.homeLink}"
+              href="${sanitizeURLValue(this.homeLink, "")}"
               ><span data-in-place-text>${this.siteTitle}</span></a
             ></haxcms-in-place
           >
@@ -1970,7 +1971,7 @@ export class CleanPortfolioTheme extends DDDSuper(HAXCMSLitElementTheme) {
                     ><a
                       class="big-license-link"
                       target="_blank"
-                      href="${this.licenseLink}"
+                      href="${sanitizeURLValue(this.licenseLink, "")}"
                       rel="noopener noreferrer"
                     >
                       <img

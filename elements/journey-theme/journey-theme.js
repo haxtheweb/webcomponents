@@ -26,6 +26,7 @@ import "@haxtheweb/scroll-button/scroll-button.js";
 import { licenseList } from "@haxtheweb/license-element/license-element.js";
 import { UserScaffoldInstance } from "@haxtheweb/user-scaffold/user-scaffold.js";
 import { I18NManagerStore } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 
 /**
  * @title Journey
@@ -1544,7 +1545,7 @@ class JourneyTheme extends HAXCMSLitElementTheme {
                       <a
                         class="big-license-link"
                         target="_blank"
-                        href="${this.licenseLink}"
+                        href="${sanitizeURLValue(this.licenseLink, "")}"
                         rel="noopener noreferrer"
                       >
                         <img

@@ -91,6 +91,7 @@ import { LitElement, html, css } from "lit";
 import { SchemaBehaviors } from "@haxtheweb/schema-behaviors/schema-behaviors.js";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 /**
  * `license-element`
  * `A simple way of applying a semantically accurate license to work.`
@@ -206,7 +207,7 @@ class LicenseElement extends I18NMixin(SchemaBehaviors(DDDSuper(LitElement))) {
     return html`
       <meta
         rel="cc:license"
-        href="${this.licenseLink}"
+        href="${sanitizeURLValue(this.licenseLink, "")}"
         content="License: ${this.licenseName}"
       />
       <div
@@ -243,7 +244,7 @@ class LicenseElement extends I18NMixin(SchemaBehaviors(DDDSuper(LitElement))) {
             license: html`<a
               class="license-link"
               target="_blank"
-              href="${this.licenseLink}"
+              href="${sanitizeURLValue(this.licenseLink, "")}"
               >${this._licenseDisplayName()}</a
             >`,
           },
@@ -256,7 +257,7 @@ class LicenseElement extends I18NMixin(SchemaBehaviors(DDDSuper(LitElement))) {
                     link: html`<a
                       rel="cc:morePermissions noopener noreferrer"
                       target="_blank"
-                      href="${this.moreLink}"
+                      href="${sanitizeURLValue(this.moreLink, "")}"
                       >${this.moreLabel}</a
                     >`,
                   })}</span

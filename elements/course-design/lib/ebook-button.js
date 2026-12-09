@@ -7,6 +7,7 @@ import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import { CourseDesignLinkRowStyles } from "./course-design-link-row-styles.js";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 
 export class EbookButton extends I18NMixin(LitElement) {
   static get properties() {
@@ -125,7 +126,7 @@ export class EbookButton extends I18NMixin(LitElement) {
           id="book"
           class="link-row"
           property="oer:uri"
-          href="${this.link}"
+          href="${sanitizeURLValue(this.link, "")}"
           target="${this.target}"
           rel="noopener noreferrer"
           @click="${this._clickLink}"
