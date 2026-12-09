@@ -57,6 +57,14 @@ import "../ui/haxcms-read-aloud-bar.js";
 
 // space kept between the panel, its button and the window edge
 const GAP = 8;
+// read aloud's place in the shared voice command registry
+const VOICE_FEATURE = "read-aloud";
+// it listens above the goggles and Merlin while reading: what is said to
+// a page being read is most likely about the reading
+const VOICE_PRIORITY = 20;
+/** the browser has speech recognition at all */
+const canListen = () =>
+  !!(globalThis.SpeechRecognition || globalThis.webkitSpeechRecognition);
 
 /** every reading setting as it starts: the theme's own look */
 export const READING_DEFAULTS = Object.freeze({
@@ -395,9 +403,24 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
       this.__readAloudFollow = null;
       this.__readAloudFollowTimer = null;
       this.__readAloudArrived = this.__readAloudArrived.bind(this);
+      // voice control for read aloud: off until the reader turns it on
+      this._readAloudVoice = false;
+      this.__readAloudVoiceAsking = false;
+      this.__readAloudVoiceNote = "";
+      this.__readAloudQuestion = "";
+      this.__readAloudHeardText = "";
+      this.__readAloudHal = null;
+      this.__readAloudRegistry = null;
+      this.__readAloudVoicePhrases = new Set();
+      this.__readAloudVoiceStarting = false;
+      this.__readAloudWake = (say) => say;
+      this.__readAloudConsent = this.__readAloudConsent.bind(this);
+      this.__readAloudHeard = this.__readAloudHeard.bind(this);
+      this.__readAloudHalState = this.__readAloudHalState.bind(this);
       this.__readAloud = new ReadAloud(
         (state) => {
           this._readAloudState = state;
+          this.__readAloudVoiceState(state);
           this.__readAloudBarSync();
           if (state === "media") {
             this.__readAloudAtMedia();
@@ -474,6 +497,19 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
         readingTurning: "Going on to: {title}",
         readingHint:
           "Turn pages with ← and →. Settings are remembered on this device.",
+        readingVoiceControl: "Voice control",
+        readingAskVideo: "Would you like to watch the video?",
+        readingAskAudio: "Would you like to listen to the audio?",
+        readingHeard: "Heard: “{said}”",
+        readingVoiceBlocked:
+          "The microphone is blocked for this site, so voice control is off.",
+        readingVoiceUnavailable: "Voice control doesn't work in this browser.",
+        readingVoiceStaysOff: "Voice control stays off.",
+        readingSayYes: "yes",
+        readingSayNo: "no",
+        readingSaySlower: "slower",
+        readingSayFaster: "faster",
+        readingSayFromHere: "read from here",
       });
       if (!this.t.close) {
         this.t.close = "Close";
@@ -486,6 +522,7 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
         showReadingSettings: { type: Boolean },
         _reading: { type: Object, state: true },
         _readAloudState: { type: String, state: true },
+        _readAloudVoice: { type: Boolean, state: true },
         _readingVoices: { type: Array, state: true },
       };
     }
@@ -564,6 +601,7 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
       }
       clearTimeout(this.__readingMarkTimer);
       this.__readAloud.stop();
+      this.__readAloudVoiceOff();
       markWordStarts([]);
       this.__readingListen(false);
       super.disconnectedCallback();
@@ -730,6 +768,7 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
       const follow = this.__readAloudFollow;
       if (state === "idle" && follow && this.__readAloudBar) {
         // between pages: the bar stays, saying where reading goes next
+        this.__readAloudBarVoice(this.__readAloudBar);
         Object.assign(this.__readAloudBar, {
           state: "turning",
           index: -1,
@@ -755,6 +794,7 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
       const bar = this.__readAloudBar;
       const blocks = this.__readAloud.blocks;
       const block = blocks[this.__readAloud.index];
+      this.__readAloudBarVoice(bar);
       bar.t = this.t;
       bar.state = state;
       bar.index = this.__readAloud.index;
@@ -769,8 +809,20 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
         bar.status = text;
         return;
       }
-      bar.text = block ? block.text.slice(0, 200) : "";
-      bar.status = this._readAloudMediaText();
+      const question = state === "media" ? this.__readAloudQuestion : "";
+      bar.text = question || (block ? block.text.slice(0, 200) : "");
+      bar.status = [this._readAloudMediaText(), question]
+        .filter(Boolean)
+        .join(" ");
+    }
+    // the bar's voice control: whether it can listen, is listening, is
+    // asking for consent, and what it last heard
+    __readAloudBarVoice(bar) {
+      bar.canVoice = canListen();
+      bar.voice = this._readAloudVoice;
+      bar.voiceAsking = this.__readAloudVoiceAsking;
+      bar.voiceNote = this.__readAloudVoiceNote;
+      bar.heard = this.__readAloudHeardText;
     }
 
     // the page after this one in the site's order, or null
@@ -821,6 +873,9 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
       // a page that never arrives (an error, a slow network): let go
       this.__readAloudFollowTimer = setTimeout(() => {
         this.__readAloudFollow = null;
+        if (this.__readAloud.state === "idle") {
+          this.__readAloudVoiceOff();
+        }
         this.__readAloudBarSync();
       }, 10000);
       this.__readingGo(next);
@@ -919,6 +974,426 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
     }
     readAloudHoldMedia() {
       this.__readAloud.holdMedia();
+    }
+
+    // ---------- voice control for read aloud ----------
+    // Listening goes through hal-9000 and the shared voice command registry
+    // (@haxtheweb/voice-commands), behind the same speech consent as Merlin
+    // and the goggles. Off until the reader turns it on; it never starts
+    // because reading started, and it ends when reading stops. Every
+    // command is also a button: in the bar, or Speed in the Aa panel, or a
+    // click on a paragraph for "read from here".
+
+    /** turn voice control for read aloud on, or off */
+    async readAloudToggleVoice() {
+      if (this._readAloudVoice || this.__readAloudVoiceAsking) {
+        this.__readAloudVoiceOff();
+        return;
+      }
+      if (this.__readAloudVoiceStarting) {
+        return;
+      }
+      this.__readAloudVoiceStarting = true;
+      try {
+        await this.__readAloudVoiceOn();
+      } finally {
+        this.__readAloudVoiceStarting = false;
+      }
+    }
+    async __readAloudVoiceOn() {
+      if (this.__readAloud.state === "idle" || !canListen()) {
+        return;
+      }
+      this.__readAloudVoiceNote = "";
+      await import("@haxtheweb/hal-9000/hal-9000.js");
+      const hal =
+        globalThis.Hal9000 && globalThis.Hal9000.requestAvailability
+          ? globalThis.Hal9000.requestAvailability()
+          : null;
+      if (!hal || hal.canListen === false) {
+        this.__readAloudVoiceNote = this.t.readingVoiceUnavailable;
+        this.__readAloudBarSync();
+        return;
+      }
+      if (await hal.needsSpeechConsent()) {
+        // the consent panel shows in the bar; listening starts once allowed
+        await import("@haxtheweb/hax-consent-gate/hax-consent-gate.js");
+        this.__readAloudVoiceAsking = true;
+        globalThis.addEventListener(
+          "hax-consent-changed",
+          this.__readAloudConsent,
+        );
+        this.__readAloudBarSync();
+        return;
+      }
+      // reading may have stopped while it loaded
+      if (this.__readAloud.state === "idle") {
+        return;
+      }
+      const { voiceCommands, wakePhrase } =
+        await import("@haxtheweb/voice-commands/lib/voice-command-registry.js");
+      this.__readAloudRegistry = voiceCommands;
+      this.__readAloudWake = wakePhrase;
+      this.__readAloudHal = hal;
+      hal.addEventListener("hal-9000-matched", this.__readAloudHeard);
+      hal.addEventListener(
+        "hal-9000-listening-state",
+        this.__readAloudHalState,
+      );
+      // what read aloud says is not a command
+      this.__readAloud.onSay = (text, speaking) =>
+        hal.noteSpoken(text, speaking);
+      this._readAloudVoice = true;
+      this.__readAloudVoiceCommands();
+      voiceCommands.want(VOICE_FEATURE, true);
+      if (this.__readAloud.state === "media") {
+        this.__readAloudAsk();
+      }
+      this.__readAloudBarSync();
+    }
+    __readAloudVoiceOff(note = "") {
+      globalThis.removeEventListener(
+        "hax-consent-changed",
+        this.__readAloudConsent,
+      );
+      const hal = this.__readAloudHal;
+      if (hal) {
+        hal.removeEventListener("hal-9000-matched", this.__readAloudHeard);
+        hal.removeEventListener(
+          "hal-9000-listening-state",
+          this.__readAloudHalState,
+        );
+        hal.noteSpoken("", false);
+      }
+      if (this.__readAloudRegistry) {
+        this.__readAloudRegistry.unregister(VOICE_FEATURE);
+      }
+      this.__readAloud.onSay = () => {};
+      this.__readAloudHal = null;
+      this.__readAloudRegistry = null;
+      this.__readAloudVoicePhrases = new Set();
+      this.__readAloudVoiceAsking = false;
+      this.__readAloudQuestion = "";
+      this.__readAloudHeardText = "";
+      this.__readAloudVoiceNote = note;
+      this._readAloudVoice = false;
+      this.__readAloudBarSync();
+    }
+    /** the consent panel in the bar was answered */
+    __readAloudConsent(e) {
+      const d = (e && e.detail) || {};
+      if (!this.__readAloudVoiceAsking || d.service !== "speech") {
+        return;
+      }
+      this.__readAloudVoiceAsking = false;
+      globalThis.removeEventListener(
+        "hax-consent-changed",
+        this.__readAloudConsent,
+      );
+      if (d.value === "allow") {
+        this.__readAloudVoiceOn();
+      } else {
+        this.__readAloudVoiceOff(this.t.readingVoiceStaysOff);
+      }
+    }
+    /** the microphone was blocked, or speech can't work here */
+    __readAloudHalState(e) {
+      const state = e && e.detail && e.detail.state;
+      if (state === "blocked") {
+        this.__readAloudVoiceOff(this.t.readingVoiceBlocked);
+      } else if (state === "unavailable") {
+        this.__readAloudVoiceOff(this.t.readingVoiceUnavailable);
+      }
+    }
+    /** one of read aloud's commands was heard: show what was said */
+    __readAloudHeard(e) {
+      const d = (e && e.detail) || {};
+      if (!this.__readAloudVoicePhrases.has(d.phrase)) {
+        return;
+      }
+      this.__readAloudHeardText = this.t.readingHeard.replace(
+        "{said}",
+        d.transcript || "",
+      );
+      this.__readAloudBarSync();
+    }
+    // reading moved on: the commands that apply now, and the question at a
+    // video or audio clip
+    __readAloudVoiceState(state) {
+      if (!this._readAloudVoice && !this.__readAloudVoiceAsking) {
+        return;
+      }
+      if (state === "idle" && !this.__readAloudFollow) {
+        this.__readAloudVoiceOff();
+        return;
+      }
+      if (!this._readAloudVoice) {
+        return;
+      }
+      if (state !== "media") {
+        this.__readAloudQuestion = "";
+      }
+      this.__readAloudVoiceCommands();
+      if (state === "media") {
+        this.__readAloudAsk();
+      }
+    }
+    /**
+     * At a clip: ask out loud whether to play it, and wait for the answer
+     * (yes plays it, no or skip goes on reading). It waits as long as it
+     * takes; Play it and Skip it in the bar answer it too.
+     */
+    __readAloudAsk() {
+      const el = this.__readAloud.media;
+      const hal = this.__readAloudHal;
+      if (!el || !hal) {
+        return;
+      }
+      const audio = /^(audio|audio-player)$/i.test(el.tagName);
+      const question = audio ? this.t.readingAskAudio : this.t.readingAskVideo;
+      this.__readAloudQuestion = question;
+      // the bar shows the question; no toast on top of it. hal-9000 knows
+      // its own voice, so the question is never taken for an answer
+      const toast = hal.toast;
+      hal.toast = false;
+      hal.speak(question, false, true);
+      hal.toast = toast;
+    }
+    /** read aloud's commands for the state reading is in */
+    __readAloudVoiceCommands() {
+      const registry = this.__readAloudRegistry;
+      if (!registry) {
+        return;
+      }
+      const t = this.t;
+      const lower = (...says) =>
+        says
+          .filter((x) => typeof x === "string" && x.trim())
+          .map((x) => x.toLocaleLowerCase());
+      const cmd = (id, say, run, label) => ({
+        id: id,
+        say: lower(...say),
+        run: run,
+        label: label || "",
+      });
+      const stop = cmd(
+        "stop",
+        ["stop", "stop reading", "stop read aloud", t.readingStop],
+        () => this.readAloudStop(),
+        t.readingStop,
+      );
+      const back = cmd(
+        "back",
+        ["back", "go back", "previous", "last one", t.readingBack],
+        () => this.readAloudPrevious(),
+        t.readingBack,
+      );
+      const reading = [
+        cmd(
+          "next",
+          ["next", "skip", "skip ahead", "next one", t.readingNext],
+          () => this.readAloudNext(),
+          t.readingNext,
+        ),
+        back,
+        cmd(
+          "slower",
+          ["slower", "slow down", "a bit slower", t.readingSaySlower],
+          () => this.readAloudSlower(),
+          t.readingSpeed,
+        ),
+        cmd(
+          "faster",
+          ["faster", "speed up", "a bit faster", t.readingSayFaster],
+          () => this.readAloudFaster(),
+          t.readingSpeed,
+        ),
+        cmd(
+          "fromHere",
+          ["read from here", "start here", "from here", t.readingSayFromHere],
+          () => this.readAloudFromHere(),
+        ),
+        stop,
+      ];
+      let commands = [];
+      switch (this.__readAloud.state) {
+        case "playing":
+          commands = [
+            cmd(
+              "pause",
+              ["pause", "hold on", "wait", t.readingPause],
+              () => this.readAloudPause(),
+              t.readingPause,
+            ),
+            ...reading,
+          ];
+          break;
+        case "paused":
+          commands = [
+            cmd(
+              "resume",
+              [
+                "resume",
+                "continue",
+                "keep going",
+                "keep reading",
+                "go on",
+                "play",
+                t.readingResume,
+                t.readingPlay,
+              ],
+              () => this.readAloudResume(),
+              t.readingResume,
+            ),
+            ...reading,
+          ];
+          break;
+        case "media":
+          commands = [
+            cmd(
+              "yes",
+              [
+                "yes",
+                "yeah",
+                "yep",
+                "sure",
+                "yes please",
+                "play (it)",
+                "watch (it)",
+                "listen (to it)",
+                t.readingSayYes,
+                t.readingPlayVideo,
+              ],
+              () => this.readAloudPlayMedia(),
+              t.readingPlayVideo,
+            ),
+            cmd(
+              "no",
+              [
+                "no",
+                "nope",
+                "no thanks",
+                "not now",
+                "skip (it)",
+                "keep reading",
+                t.readingSayNo,
+                t.readingSkipMedia,
+              ],
+              () => this.readAloudCarryOn(),
+              t.readingSkipMedia,
+            ),
+            back,
+            stop,
+          ];
+          break;
+        case "watching":
+          commands = [
+            cmd(
+              "holdMedia",
+              ["pause (it)", "pause the video", "hold on", t.readingPauseMedia],
+              () => this.readAloudHoldMedia(),
+              t.readingPauseMedia,
+            ),
+            cmd(
+              "carryOn",
+              [
+                "carry on (reading)",
+                "keep reading",
+                "skip (it)",
+                "next",
+                t.readingCarryOn,
+              ],
+              () => this.readAloudCarryOn(),
+              t.readingCarryOn,
+            ),
+            stop,
+          ];
+          break;
+        case "ended":
+          commands = [
+            cmd(
+              "nextPage",
+              [
+                "next page",
+                "yes",
+                "keep going",
+                "go on",
+                t.readingSayYes,
+                t.readingNextPage,
+              ],
+              () => this.readAloudNextPage(),
+              t.readingNextPage,
+            ),
+            back,
+            cmd("no", ["no", "no thanks", t.readingSayNo], () =>
+              this.readAloudStop(),
+            ),
+            stop,
+          ];
+          break;
+        default:
+          // between pages: it can still be stopped
+          commands = [stop];
+      }
+      registry.register(VOICE_FEATURE, {
+        wake: true,
+        priority: VOICE_PRIORITY,
+        commands: commands,
+        phrases: commands.map((c) => c.say[0]),
+      });
+      // the phrases that are read aloud's own, as hal-9000 reports them
+      this.__readAloudVoicePhrases = new Set(
+        commands.flatMap((c) => c.say.map((say) => this.__readAloudWake(say))),
+      );
+    }
+    /** read a little slower, or faster: the next speed in the Aa panel */
+    readAloudSlower() {
+      this.__readAloudStepRate(-1);
+    }
+    readAloudFaster() {
+      this.__readAloudStepRate(1);
+    }
+    __readAloudStepRate(step) {
+      const rate = this._reading.voiceRate;
+      let at = 0;
+      RATES.forEach((r, i) => {
+        if (Math.abs(r - rate) < Math.abs(RATES[at] - rate)) {
+          at = i;
+        }
+      });
+      const next = RATES[Math.min(Math.max(at + step, 0), RATES.length - 1)];
+      if (next !== rate) {
+        this.setReadingSetting("voiceRate", next);
+      }
+    }
+    /**
+     * Go on reading from here: the paragraph holding a selection in the
+     * page, else the first one in view
+     */
+    readAloudFromHere() {
+      const blocks = this.__readAloud.blocks;
+      if (!blocks.length) {
+        return;
+      }
+      const sel = globalThis.getSelection ? globalThis.getSelection() : null;
+      let i = -1;
+      if (
+        sel &&
+        sel.rangeCount &&
+        !sel.isCollapsed &&
+        this.contains(sel.anchorNode)
+      ) {
+        i = blockIndexAt(blocks, sel.anchorNode);
+      } else {
+        const vh = globalThis.innerHeight || 0;
+        i = blocks.findIndex((b) => {
+          const r = b.el.getBoundingClientRect();
+          return !b.media && r.bottom > 0 && r.top < vh;
+        });
+      }
+      if (i !== -1) {
+        this.__readAloud.jumpTo(i);
+      }
     }
 
     _renderWaysToRead() {

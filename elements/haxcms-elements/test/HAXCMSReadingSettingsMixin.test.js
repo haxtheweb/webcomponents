@@ -35,6 +35,11 @@ import {
   wordStarts,
 } from "../lib/core/utils/reading-aids.js";
 import "@haxtheweb/clean-one/clean-one.js";
+import { HAL9000Instance } from "@haxtheweb/hal-9000/hal-9000.js";
+import {
+  voiceCommands,
+  wakePhrase,
+} from "@haxtheweb/voice-commands/lib/voice-command-registry.js";
 import "@haxtheweb/learn-two-theme/learn-two-theme.js";
 
 // other themes left on the page by earlier tests repeat these landmarks
@@ -919,6 +924,259 @@ describe("HAXCMSReadingSettingsMixin", () => {
         restore();
         clearPreference("reading.autoNext");
         delete globalThis.speechSynthesis.speak;
+      }
+    });
+  });
+
+  describe("read aloud: voice control", () => {
+    let fakeHal;
+    let saved;
+    beforeEach(() => {
+      // the page's own hal-9000 never touches the microphone here
+      saved = {
+        request: globalThis.Hal9000.requestAvailability,
+        start: HAL9000Instance.listener.start,
+        abort: HAL9000Instance.listener.abort,
+        recognition: globalThis.webkitSpeechRecognition,
+      };
+      HAL9000Instance.listener.start = () => true;
+      HAL9000Instance.listener.abort = () => {};
+      if (
+        !globalThis.SpeechRecognition &&
+        !globalThis.webkitSpeechRecognition
+      ) {
+        globalThis.webkitSpeechRecognition = function () {};
+      }
+      // a stand-in hal-9000: what read aloud asks of it
+      fakeHal = new EventTarget();
+      Object.assign(fakeHal, {
+        canListen: true,
+        toast: true,
+        consent: false,
+        spoken: [],
+        notes: [],
+        needsSpeechConsent() {
+          return Promise.resolve(this.consent);
+        },
+        speak(text) {
+          this.spoken.push(text);
+          return Promise.resolve();
+        },
+        noteSpoken(text, speaking) {
+          this.notes.push([text, speaking]);
+        },
+      });
+      globalThis.Hal9000.requestAvailability = () => fakeHal;
+    });
+    afterEach(() => {
+      globalThis.Hal9000.requestAvailability = saved.request;
+      HAL9000Instance.listener.start = saved.start;
+      HAL9000Instance.listener.abort = saved.abort;
+      globalThis.webkitSpeechRecognition = saved.recognition;
+      voiceCommands.unregister("read-aloud");
+      clearPreference("reading.voiceRate");
+      delete globalThis.speechSynthesis.speak;
+    });
+
+    const say = (phrase) => {
+      const run = voiceCommands.commandMap()[wakePhrase(phrase)];
+      expect(run, phrase).to.be.a("function");
+      run();
+    };
+    const bar = () =>
+      globalThis.document.querySelector("haxcms-read-aloud-bar");
+
+    it("is off until turned on, then can be said instead of pressed", async function () {
+      if (!canSpeak()) {
+        this.skip();
+      }
+      const el = await fixture(
+        html`<clean-one
+          ><p>Before the clip.</p>
+          <video controls width="160" height="90" title="Nile at dawn"></video>
+          <p>After the clip.</p></clean-one
+        >`,
+      );
+      await el.updateComplete;
+      const spoken = [];
+      globalThis.speechSynthesis.speak = (u) => {
+        spoken.push(u);
+        Promise.resolve().then(() => u.onstart && u.onstart());
+      };
+      try {
+        el.ReadingSettingsClose();
+        el.readAloudStart();
+        await waitUntil(() => bar(), "bar shown");
+        // reading aloud never listens by itself
+        expect(voiceCommands.wanting).to.not.include("read-aloud");
+        expect(voiceCommands.has("read-aloud")).to.equal(false);
+        const root = bar().shadowRoot;
+        await waitUntil(
+          () =>
+            root.querySelector('[data-testid="haxcms-read-aloud-bar-voice"]'),
+          "voice control offered",
+        );
+        const toggle = root.querySelector(
+          '[data-testid="haxcms-read-aloud-bar-voice"]',
+        );
+        expect(toggle.getAttribute("aria-pressed")).to.equal("false");
+        toggle.click();
+        await waitUntil(() => el._readAloudVoice, "voice on");
+        expect(voiceCommands.wanting).to.include("read-aloud");
+        await waitUntil(
+          () => toggle.getAttribute("aria-pressed") === "true",
+          "pressed",
+        );
+        // what can be said shows above the bar
+        await waitUntil(() => {
+          const list = root.querySelector("voice-commands");
+          return list && list.shadowRoot && list.shadowRoot.querySelector("li");
+        }, "what can be said");
+        const said = [
+          ...root
+            .querySelector("voice-commands")
+            .shadowRoot.querySelectorAll("li"),
+        ].map((li) => li.textContent);
+        expect(said).to.include("“pause”");
+        expect(said).to.include("“slower”");
+        await expect(bar()).shadowDom.to.be.accessible();
+        // a heard command shows; another feature's does not
+        fakeHal.dispatchEvent(
+          new CustomEvent("hal-9000-matched", {
+            detail: { phrase: wakePhrase("pause"), transcript: "pause" },
+          }),
+        );
+        await waitUntil(
+          () => root.querySelector(".heard").textContent.includes("pause"),
+          "heard shown",
+        );
+        // pause and resume by voice
+        say("pause");
+        expect(el._readAloudState).to.equal("paused");
+        say("keep going");
+        expect(el._readAloudState).to.equal("playing");
+        // faster and slower step through the Aa panel's speeds
+        say("faster");
+        expect(el._reading.voiceRate).to.equal(1.25);
+        say("slower");
+        say("slow down");
+        expect(el._reading.voiceRate).to.equal(0.75);
+        // what it reads is never taken for a command
+        await waitUntil(
+          () => fakeHal.notes.some(([t, on]) => on && t === "Before the clip."),
+          "told hal-9000 what it says",
+        );
+        // at the clip it asks, and waits for the answer
+        spoken[spoken.length - 1].onend();
+        await waitUntil(
+          () => spoken[spoken.length - 1].text === "Video: Nile at dawn",
+          "names the clip",
+        );
+        spoken[spoken.length - 1].onend();
+        await waitUntil(() => el._readAloudState === "media", "at the clip");
+        expect(fakeHal.spoken).to.deep.equal([
+          "Would you like to watch the video?",
+        ]);
+        await waitUntil(
+          () =>
+            root.querySelector(".what").textContent.trim() ===
+            "Would you like to watch the video?",
+          "the question shows",
+        );
+        expect(voiceCommands.commandMap()[wakePhrase("pause")]).to.equal(
+          undefined,
+        );
+        // "no" goes on reading past it
+        say("no thanks");
+        await waitUntil(
+          () => spoken.some((u) => u.text === "After the clip."),
+          "reads on",
+        );
+        // stop by voice: reading and listening both end
+        say("stop reading");
+        expect(el._readAloudState).to.equal("idle");
+        expect(el._readAloudVoice).to.equal(false);
+        expect(voiceCommands.has("read-aloud")).to.equal(false);
+        expect(voiceCommands.wanting).to.not.include("read-aloud");
+      } finally {
+        el.readAloudStop();
+      }
+    });
+
+    it("says yes to play the clip", async function () {
+      if (!canSpeak()) {
+        this.skip();
+      }
+      const el = await fixture(
+        html`<clean-one
+          ><audio controls title="Harbor bells"></audio>
+          <p>After.</p></clean-one
+        >`,
+      );
+      await el.updateComplete;
+      globalThis.speechSynthesis.speak = (u) => {
+        Promise.resolve().then(() => {
+          u.onstart && u.onstart();
+          u.onend && u.onend();
+        });
+      };
+      try {
+        el.readAloudStart();
+        await waitUntil(() => el._readAloudState === "media", "at the clip");
+        await el.readAloudToggleVoice();
+        expect(fakeHal.spoken).to.deep.equal([
+          "Would you like to listen to the audio?",
+        ]);
+        const audio = el.querySelector("audio");
+        let played = 0;
+        audio.play = () => {
+          played++;
+          return Promise.resolve();
+        };
+        say("yes");
+        expect(played).to.equal(1);
+        expect(el._readAloudState).to.equal("watching");
+        say("carry on (reading)");
+        await waitUntil(() => el._readAloudState !== "watching", "reads on");
+      } finally {
+        el.readAloudStop();
+      }
+    });
+
+    it("asks for speech consent first, and stays off when it is not given", async function () {
+      if (!canSpeak()) {
+        this.skip();
+      }
+      const el = await fixture(html`<clean-one><p>Only.</p></clean-one>`);
+      await el.updateComplete;
+      globalThis.speechSynthesis.speak = () => {};
+      fakeHal.consent = true;
+      try {
+        el.readAloudStart();
+        await waitUntil(() => bar(), "bar shown");
+        await el.readAloudToggleVoice();
+        const root = bar().shadowRoot;
+        await waitUntil(
+          () => root.querySelector("hax-consent-gate"),
+          "consent asked in the bar",
+        );
+        expect(voiceCommands.wanting).to.not.include("read-aloud");
+        globalThis.dispatchEvent(
+          new CustomEvent("hax-consent-changed", {
+            detail: { service: "speech", value: "deny" },
+          }),
+        );
+        await waitUntil(
+          () =>
+            root.querySelector(".heard") &&
+            root.querySelector(".heard").textContent.trim() ===
+              "Voice control stays off.",
+          "says it stays off",
+        );
+        expect(root.querySelector("hax-consent-gate")).to.equal(null);
+        expect(el._readAloudVoice).to.equal(false);
+      } finally {
+        el.readAloudStop();
       }
     });
   });

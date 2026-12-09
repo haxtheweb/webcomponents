@@ -10,6 +10,7 @@ import {
   wakePhrase,
 } from "../lib/core/ui/haxcms-goggles-voice.js";
 import { halCommandToRegExp } from "@haxtheweb/hal-9000/lib/hal-9000-listener.js";
+import { voiceCommands } from "@haxtheweb/voice-commands/lib/voice-command-registry.js";
 import "@haxtheweb/super-daemon/super-daemon.js";
 import { FutureTravelerAr } from "@haxtheweb/future-traveler-ar/future-traveler-ar.js";
 
@@ -391,26 +392,37 @@ describe("haxcms-goggles-voice (point, then speak)", () => {
   });
 
   it("listens for the goggles' commands only, and never opens Merlin", async () => {
+    // Merlin's commands are in the shared registry, as Merlin puts them
+    voiceCommands.register("merlin", {
+      commands: { "future close": () => {}, "future *search": () => {} },
+    });
     const v = await withVoice();
     await waitUntil(() => v.listening, "listening starts");
     const hal = merlin.hal;
     expect(merlin.opened).to.equal(0);
-    expect(hal.enabled).to.equal(true);
+    // listening is asked of the registry; Merlin's own switches stay put
+    expect(voiceCommands.wanting).to.include("goggles");
+    expect(hal.enabled).to.equal(false);
+    expect(hal.auto).to.equal(false);
     expect(hal.toast).to.equal(false);
-    expect(hal.auto).to.equal(true);
-    const phrases = Object.keys(hal.commands);
+    const phrases = Object.keys(voiceCommands.commandMap());
     expect(phrases.length).to.be.greaterThan(20);
-    // every phrase is one of the goggles' own
+    // every phrase is one of the goggles' own, in the same order
     const own = GOGGLES_VOICE_COMMANDS.flatMap((c) =>
       c.say.map((say) => wakePhrase(say, c.bare)),
     );
     expect(phrases).to.deep.equal(own);
     expect(phrases).to.not.include("future *search");
-    // stopping gives hal-9000 back as it was
+    // stopping gives hal-9000 back as it was, and Merlin its commands
     v.stopListening();
-    expect(hal.enabled).to.equal(false);
+    expect(voiceCommands.wanting).to.not.include("goggles");
+    expect(voiceCommands.has("goggles")).to.equal(false);
     expect(hal.toast).to.equal(true);
-    expect(Object.keys(hal.commands)).to.deep.equal(["future close"]);
+    expect(Object.keys(voiceCommands.commandMap())).to.deep.equal([
+      "future close",
+      "future *search",
+    ]);
+    voiceCommands.unregister("merlin");
   });
 
   it("answers out loud in Merlin's voice and toast while listening", async () => {

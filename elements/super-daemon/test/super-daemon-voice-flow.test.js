@@ -1,9 +1,10 @@
 // Merlin's spoken search end to end inside super-daemon, with the speech
 // engine stubbed out: what runs, what asks, what searches, the navigation
 // grammar, help, live words in the voice card, programs, and Santa mode.
-import { fixture, expect, html, aTimeout } from "@open-wc/testing";
+import { fixture, expect, html, aTimeout, waitUntil } from "@open-wc/testing";
 import "../super-daemon.js";
 import { merlinVoiceEntries } from "../lib/merlin-voice-match.js";
+import { voiceCommands } from "@haxtheweb/voice-commands/lib/voice-command-registry.js";
 
 const ITEMS = [
   {
@@ -219,5 +220,19 @@ describe("super-daemon spoken search", () => {
     el.listeningForInput = false;
     await el._voiceHeard(["edit"]);
     expect(el.voiceRanked).to.equal(null);
+  });
+
+  it("puts its commands and phrases in the shared voice command registry", async () => {
+    el.voiceSearch = true;
+    el.reprocessVoiceCommands();
+    await waitUntil(() => voiceCommands.has("merlin"), "merlin registered");
+    const phrases = Object.keys(voiceCommands.commandMap());
+    expect(phrases).to.include("stop listening");
+    expect(phrases).to.include("scroll (down)");
+    expect(voiceCommands.phrases()).to.include("next");
+    // voice search off: its commands leave the registry
+    el.voiceSearch = false;
+    await el.updateComplete;
+    expect(voiceCommands.has("merlin")).to.equal(false);
   });
 });

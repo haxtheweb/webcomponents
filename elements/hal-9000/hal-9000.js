@@ -4,6 +4,7 @@
  */
 import { LitElement } from "lit";
 import { Hal9000Listener, halIsEcho } from "./lib/hal-9000-listener.js";
+import { voiceCommands } from "@haxtheweb/voice-commands/lib/voice-command-registry.js";
 
 /**
  * `hal-9000`
@@ -13,6 +14,13 @@ import { Hal9000Listener, halIsEcho } from "./lib/hal-9000-listener.js";
  * Listens for spoken commands and speaks back. Commands use the phrase
  * syntax `(optional words)`, `:named` and `*splat`, keyed by phrase with a
  * callback as the value.
+ *
+ * What it listens for comes from the shared voice command registry
+ * (`@haxtheweb/voice-commands`), where Merlin, the goggles and read aloud
+ * each register their own commands; `commands` and `phrases` set here are
+ * registered there too, under the name "hal-9000", below every feature.
+ * It listens while `enabled` is on or while any feature in the registry
+ * wants it to (continuously, then, as with `auto`).
  *
  * Beyond running commands it reports what it hears, so a page can react
  * to speech that is not a command:
@@ -140,6 +148,15 @@ class Hal9000 extends LitElement {
     this.language = globalThis.navigator.language;
     this.__text = "";
     this.__echoUntil = 0;
+    // another voice on the page (read aloud), see noteSpoken()
+    this.__otherText = "";
+    this.__otherSpeaking = false;
+    this.__otherUntil = 0;
+    // whether listening was last asked for, and how; null until first drawn
+    this.__ready = false;
+    this.__listenWant = null;
+    this.__listenContinuous = null;
+    this._registryChanged = this._registryChanged.bind(this);
     // ensure singleton is set
     globalThis.Hal9000 = globalThis.Hal9000 || {};
     globalThis.Hal9000.instance = this;
@@ -198,13 +215,38 @@ class Hal9000 extends LitElement {
    * for a moment after speech ends, since engines report late.
    */
   _isEcho(text) {
-    if (!this.__text) {
-      return false;
+    const now = Date.now();
+    if (
+      this.__text &&
+      (this.speaking || now <= this.__echoUntil) &&
+      halIsEcho(text, this.__text)
+    ) {
+      return true;
     }
-    if (!this.speaking && Date.now() > this.__echoUntil) {
-      return false;
+    return !!(
+      this.__otherText &&
+      (this.__otherSpeaking || now <= this.__otherUntil) &&
+      halIsEcho(text, this.__otherText)
+    );
+  }
+  /**
+   * Another voice on the page is saying `text` (read aloud reading a
+   * paragraph): what the microphone hears of it is not a command. Call it
+   * again with `speaking` false when that voice stops; the guard holds a
+   * moment after, as it does for hal-9000's own voice.
+   * @param {string} text
+   * @param {boolean} [speaking]
+   */
+  noteSpoken(text, speaking = true) {
+    if (speaking) {
+      this.__otherText = String(text || "");
+      this.__otherSpeaking = true;
+      return;
     }
-    return halIsEcho(text, this.__text);
+    if (!text || text === this.__otherText) {
+      this.__otherSpeaking = false;
+      this.__otherUntil = Date.now() + 1200;
+    }
   }
   /**
    * Someone started talking over us: stop talking so they can be heard.
@@ -225,10 +267,43 @@ class Hal9000 extends LitElement {
     this.addCommands(newValue);
   }
   /**
-   * Replace the commands being listened for
+   * Replace the commands set on hal-9000 itself (registered as "hal-9000",
+   * below every feature's own)
    */
   addCommands(commands) {
-    this.listener.setCommands(commands || {});
+    voiceCommands.register("hal-9000", {
+      commands: commands || {},
+      phrases: this.phrases || [],
+      priority: -100,
+    });
+  }
+  /** the registry changed: listen for what it holds now */
+  _registryChanged() {
+    this.listener.setCommands(voiceCommands.commandMap());
+    this.listener.setPhrases(voiceCommands.phrases());
+    this._syncListening();
+  }
+  /**
+   * Listen while enabled, or while a feature in the registry wants to;
+   * start or stop only when that changes, so a blocked microphone is not
+   * asked again on every change of commands
+   */
+  _syncListening() {
+    const want = !!(this.enabled || voiceCommands.listening);
+    const continuous = !!(this.auto || voiceCommands.listening);
+    if (
+      !this.__ready ||
+      (want === this.__listenWant && continuous === this.__listenContinuous)
+    ) {
+      return;
+    }
+    this.__listenWant = want;
+    this.__listenContinuous = continuous;
+    if (want) {
+      this.listener.start({ continuous: continuous });
+    } else {
+      this.listener.abort();
+    }
   }
   /**
    * And the word was good.
@@ -309,12 +384,10 @@ class Hal9000 extends LitElement {
     if (super.firstUpdated) {
       super.firstUpdated(changedProperties);
     }
-    this.listener.setCommands(this.commands || {});
-    this.listener.setPhrases(this.phrases || []);
+    this.addCommands(this.commands);
+    this.__ready = true;
     if (this.canListen) {
-      if (this.enabled || this.auto) {
-        this.listener.start({ continuous: this.auto });
-      }
+      this._syncListening();
       // alert alert we are ready
       this._fire("hal-9000-online", true);
     }
@@ -345,12 +418,8 @@ class Hal9000 extends LitElement {
   /**
    * React to enabled state changing
    */
-  _enabledChanged(newValue) {
-    if (newValue) {
-      this.listener.start({ continuous: this.auto });
-    } else {
-      this.listener.abort();
-    }
+  _enabledChanged() {
+    this._syncListening();
   }
   /**
    * LitElement properties changed
@@ -363,7 +432,7 @@ class Hal9000 extends LitElement {
         this._commandsChanged(this[propName]);
       }
       if (propName === "phrases" && typeof oldValue !== typeof undefined) {
-        this.listener.setPhrases(this.phrases || []);
+        this.addCommands(this.commands);
       }
       if (propName === "respondsTo" && typeof oldValue !== typeof undefined) {
         this._respondsToChanged(this[propName], oldValue);
@@ -385,7 +454,18 @@ class Hal9000 extends LitElement {
   /**
    * life cycle, element is removed from the DOM
    */
+  connectedCallback() {
+    super.connectedCallback();
+    this.__unsubscribe = voiceCommands.subscribe(this._registryChanged);
+    this._registryChanged();
+  }
   disconnectedCallback() {
+    if (this.__unsubscribe) {
+      this.__unsubscribe();
+      this.__unsubscribe = null;
+    }
+    this.__listenWant = null;
+    this.__listenContinuous = null;
     this.listener.abort();
     this.windowControllers.abort();
     super.disconnectedCallback();
