@@ -35,6 +35,8 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CONFIG_FILE = path.join(root, ".github", "codeql", "codeql-config.yml");
+const EXTENSIONS_DIR = path.join(root, ".github", "codeql", "extensions");
+const MODEL_PACK = "haxtheweb/webcomponents-sanitizers";
 // Same suite GitHub's code scanning runs for JavaScript by default.
 const SUITE =
   "codeql/javascript-queries:codeql-suites/javascript-code-scanning.qls";
@@ -231,6 +233,11 @@ function scan(codeql) {
       "analyze",
       db,
       SUITE,
+      // the HAX sanitizer models code scanning loads from
+      // .github/codeql/extensions, so a guarded link is not reported here
+      // when CI would not report it either
+      `--additional-packs=${EXTENSIONS_DIR}`,
+      `--model-packs=${MODEL_PACK}`,
       "--format=sarif-latest",
       `--output=${sarif}`,
       ram,

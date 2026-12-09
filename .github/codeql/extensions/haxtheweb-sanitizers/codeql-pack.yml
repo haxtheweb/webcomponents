@@ -1,0 +1,13 @@
+# CodeQL model pack: tells code scanning which HAX functions sanitize a value,
+# so a link or HTML value that already passed through one is not reported as
+# XSS or an open redirect. Code scanning loads every pack in
+# .github/codeql/extensions on its own; scripts/codeql-local.mjs loads it for
+# `yarn codeql`. A function listed here must keep the promise written next to
+# it in the model file (tests in elements/utils/test pin each one).
+name: haxtheweb/webcomponents-sanitizers
+version: 0.0.1
+library: true
+extensionTargets:
+  codeql/javascript-all: "*"
+dataExtensions:
+  - models/*.model.yml
