@@ -36,6 +36,8 @@
   "unpublishedChanges": "{count} unpublished",
   "published": "Published",
   "pageCheckNotRun": "Page check not run",
+  "remixedFrom": "Remixed from {title}",
+  "remixedFromDetail": "Remixed from {title} by {author}, {license}",
   "runPageCheck": "Run page check",
   "archived": "Archived",
   "restore": "Restore",
