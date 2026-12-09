@@ -694,3 +694,39 @@ describe("hax-palette-picker", () => {
     expect(options.length).to.be.greaterThan(0);
   });
 });
+
+// haxtheweb/issues#3500: a long unbreakable line (a code-sample) inside a
+// step scrolls inside its own block instead of widening the step
+describe("ddd-steps-list-item with wide content", () => {
+  it("keeps the step inside its container", async () => {
+    const wrapper = await fixture(html`
+      <div style="width: 320px">
+        <ddd-steps-list>
+          <ddd-steps-list-item title="Long line">
+            <div
+              class="scroller"
+              style="display: block; overflow: auto; white-space: nowrap"
+            >
+              hax backend set ~/Documents/git/haxcms-nodejs # haxcms-nodejs
+              26.12.0 (local checkout: ~/Documents/git/haxcms-nodejs,
+              main@a1b2c3d; chosen by hax backend set)
+            </div>
+          </ddd-steps-list-item>
+        </ddd-steps-list>
+      </div>
+    `);
+    const item = wrapper.querySelector("ddd-steps-list-item");
+    await item.updateComplete;
+    const box = wrapper.getBoundingClientRect();
+    const content = item.shadowRoot
+      .querySelector(".step-content")
+      .getBoundingClientRect();
+    // a block that scrolls its own overflow, like code-sample does
+    const scroller = item.querySelector(".scroller");
+    expect(item.getBoundingClientRect().right).to.be.at.most(box.right + 1);
+    expect(content.right).to.be.at.most(box.right + 1);
+    // the long line scrolls inside its block rather than widening the step
+    expect(scroller.getBoundingClientRect().right).to.be.at.most(box.right + 1);
+    expect(scroller.scrollWidth).to.be.greaterThan(scroller.clientWidth);
+  });
+});
