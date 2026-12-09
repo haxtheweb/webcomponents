@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
-        "property": "label",
-        "title": "Etiketa",
-        "description": "Irudi maparen etiketa."
-      },
-      {
-        "property": "hotspotDetails",
-        "title": "Guneen xehetasunak",
-        "description": "Irudi mapako gune interaktiboak."
-      },
-      {
-        "title": "Gune aktiboen xehetasunak",
-        "description": "Irudi-mapako gune aktibo interaktiboak."
-      },
-      {
         "property": "src",
         "title": "Irudia",
         "description": "Gune aktiboek seinalatzen duten SVG irudia."
+      },
+      {
+        "property": "label",
+        "title": "Etiketa",
+        "description": "Irudi-maparen etiketa."
+      },
+      {
+        "property": "hotspotDetails",
+        "title": "Gune aktiboaren xehetasunak",
+        "description": "Irudi-mapako gune aktibo interaktiboak."
       }
     ]
   }

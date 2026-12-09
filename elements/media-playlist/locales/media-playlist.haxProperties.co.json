@@ -4,7 +4,59 @@
     "description": "Una lista di lettura chì presenta lettori video è audio in una disposizione lettore + barra laterale."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Titulu di a carta di titulu",
+        "description": "Mostra a carta di titulu; lasciate u titulu, u testu è a maghjina vioti per ùn avè nunda."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Testu di a carta di titulu"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Maghjina di a carta di titulu"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Descrizzione di a maghjina di a carta di titulu",
+        "description": "Ciò chì a maghjina mostra; viotu quandu hè decurativa."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Buttone di a carta di titulu",
+        "description": "Viotu vale \"Principiemu\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Titulu di a carta finale",
+        "description": "Mostra a carta finale; lasciate u titulu, u testu è a maghjina vioti per ùn avè nunda."
+      },
+      {
+        "property": "endCardText",
+        "title": "Testu di a carta finale"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Maghjina di a carta finale"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Descrizzione di a maghjina di a carta finale",
+        "description": "Ciò chì a maghjina mostra; viotu quandu hè decurativa."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Ligame di a carta finale",
+        "description": "Induve andà dopu. Viotu: u buttone ricumencia a lista di lettura."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Buttone di a carta finale",
+        "description": "Viotu vale \"Cuntinuà\" cù un ligame, sinnò \"Ricumincià\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

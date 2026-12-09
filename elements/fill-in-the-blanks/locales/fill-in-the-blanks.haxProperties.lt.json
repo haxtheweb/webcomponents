@@ -13,7 +13,7 @@
       {
         "property": "statement",
         "title": "Teiginys",
-        "description": "Teiginys, kuris bus paverstas žodžių žymėjimo užduotimi."
+        "description": "Sakinys su kiekviena spraga [laužtiniuose skliaustuose]; spragoje gali būti keli žodžiai. Tarp priimtinų atsakymų naudokite ~ ([didelis~stambus]), o tarp išskleidžiamojo sąrašo parinkčių | , teisingą rašydami pirmą ([teisinga|neteisinga|irgi neteisinga])."
       }
     ],
     "advanced": [

@@ -13,7 +13,7 @@
       {
         "property": "statement",
         "title": "Pahayag",
-        "description": "Pahayag na gagawing interaksyong markahan-ang-mga-salita."
+        "description": "Pangungusap na ang bawat patlang ay nasa [bracket]; maaaring maglaman ng ilang salita ang isang patlang. Gamitin ang ~ sa pagitan ng mga tinatanggap na sagot ([big~large]) at ang | sa pagitan ng mga opsyon sa drop-down, nauuna ang tama ([right|wrong|also wrong])."
       }
     ],
     "advanced": [

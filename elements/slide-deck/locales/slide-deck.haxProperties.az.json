@@ -11,9 +11,28 @@
         "description": ".pptx faylını buraya atın və o, avtomatik olaraq slayd dəstinə çevriləcək. Sahə alınan deck.json yoluna təyin olunur."
       },
       {
+        "property": "narration",
+        "title": "Səsləndirmə",
+        "description": "Hər slayd üzərində dediklərinizi yazın və ya yükləyin, istəyə bağlı WebVTT altyazı faylı ilə. Slayd özünü izah edirsə, onu boş qoyun."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Səsləndirməsiz slaydlarda saniyələr",
+        "description": "Mühazirə oxunanda heç nə yazılmamış slaydın ekranda nə qədər qaldığı. Boş qaldıqda 10."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Səsləndirmə düzümü",
+        "description": "Səsləndirmə pleyerinin yeri: slaydın altında, və ya geniş ekranlarda və tam ekranda onun yanında. Öyrənənlər bunu Düzüm bölməsindən dəyişə bilər.",
+        "options": {
+          "below": "Slaydın altında",
+          "side": "Slaydın yanında"
+        }
+      },
+      {
         "property": "deckId",
-        "title": "Dəst ID-si",
-        "description": "Yalnız səhifədə birdən çox dəst olduqda lazımdır ki, slayd keçidləri fərqli qalsın"
+        "title": "Slayd dəsti ID-si",
+        "description": "Yalnız səhifədə birdən çox slayd dəsti olduqda lazımdır ki, slayd keçidləri fərqli qalsın"
       }
     ],
     "advanced": [

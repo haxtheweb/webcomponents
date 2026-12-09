@@ -4,7 +4,59 @@
     "description": "Mndandanda wosewera umene umaonetsa zosewerera makanema ndi mawu m'kapangidwe ka chosewerera ndi mbali."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Mutu wa khadi la mutu",
+        "description": "Imawonetsa khadi la mutu; siyani mutu, mawu ndi chithunzi zopanda kanthu kuti lisawonekere."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Mawu a khadi la mutu"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Chithunzi cha khadi la mutu"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Kufotokoza chithunzi cha khadi la mutu",
+        "description": "Zomwe chithunzi chikuwonetsa; chopanda kanthu ngati ndi chokongoletsa."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Batani la khadi la mutu",
+        "description": "Chopanda kanthu ndi \"Tiyeni tiyambe\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Mutu wa khadi lomaliza",
+        "description": "Imawonetsa khadi lomaliza; siyani mutu, mawu ndi chithunzi zopanda kanthu kuti lisawonekere."
+      },
+      {
+        "property": "endCardText",
+        "title": "Mawu a khadi lomaliza"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Chithunzi cha khadi lomaliza"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Kufotokoza chithunzi cha khadi lomaliza",
+        "description": "Zomwe chithunzi chikuwonetsa; chopanda kanthu ngati ndi chokongoletsa."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Ulalo wa khadi lomaliza",
+        "description": "Kopita kenako. Chopanda kanthu: batani limayambitsanso mndandanda wosewera."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Batani la khadi lomaliza",
+        "description": "Chopanda kanthu ndi \"Pitirizani\" ngati pali ulalo, apo ayi \"Yambaninso\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

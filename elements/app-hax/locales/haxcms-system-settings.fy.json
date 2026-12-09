@@ -236,5 +236,12 @@
   "updates": "Updates",
   "uploaded": "Opladen",
   "uploads": "Oplade",
-  "warningsCount": "{count} warskôgings"
+  "warningsCount": "{count} warskôgings",
+  "extend": "Útwreidzje",
+  "plugins": "Plugins",
+  "pluginsDescription": "Plugins yn- en útskeakelje",
+  "pluginsIntro": "Plugins foegje funksjes ta oan HAXcms. As jo der ien ynskeakelje, wurdt wat er fereasket ek ynskeakele; jo besjogge elke wiziging foardat dy bewarre wurdt.",
+  "suppliers": "Leveransiers",
+  "suppliersDescription": "Ynstallearje fan fertroude leveransiers",
+  "suppliersIntro": "Fertroude plakken om plugins, Kits en tema's fan te ynstallearjen, en wat se oanbiede."
 }

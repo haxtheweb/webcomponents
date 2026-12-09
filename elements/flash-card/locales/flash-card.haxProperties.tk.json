@@ -25,7 +25,7 @@
       {
         "property": "imgKeyword",
         "title": "Suratyň açar sözi",
-        "description": "Tötänleýin surat üçin açar söz. Suratyň çeşmesi muňa garanyňda ileri tutulýar."
+        "description": "Surat çeşmesi ýok bolanda orunbasar suratda görkezilýän söz. Surat çeşmesi muny çalşyrýar."
       },
       {
         "property": "typeOfAction",

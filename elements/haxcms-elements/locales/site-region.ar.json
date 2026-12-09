@@ -1,0 +1,11 @@
+{
+  "header": "الترويسة",
+  "sidebarFirst": "الشريط الجانبي الأول",
+  "sidebarSecond": "الشريط الجانبي الثاني",
+  "contentTop": "فوق المحتوى",
+  "contentBottom": "أسفل المحتوى",
+  "footerPrimary": "التذييل",
+  "footerSecondary": "التذييل الثاني",
+  "editRegion": "تحرير {region}",
+  "addToRegion": "إضافة إلى {region}"
+}

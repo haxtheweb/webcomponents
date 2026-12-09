@@ -70,6 +70,11 @@
         "description": "非公開のページはエンドユーザーには表示されません。"
       },
       {
+        "property": "hideInMenu",
+        "title": "メニューに表示しない",
+        "description": "このページをメニューとナビゲーションから除外します。非公開にするのとは異なり、ページは公開されたままで、URL を知っていれば誰でも開けます。"
+      },
+      {
         "property": "locked",
         "title": "ページをロック",
         "description": "このページのすべての要素をロックまたはロック解除します。"
@@ -85,27 +90,42 @@
         "description": "このページのURLスラッグ。"
       },
       {
+        "property": "description",
+        "title": "説明",
+        "description": "コレクションと検索エンジン最適化で使われる説明。"
+      },
+      {
         "property": "image",
         "title": "メディア",
         "description": "ページを表すメディア。一部のテーマやビューで使われます。"
       },
       {
-        "property": "parent",
-        "title": "親",
-        "description": "親ページのパス。"
+        "property": "hideTitle",
+        "title": "ページタイトルを非表示",
+        "description": "ページタイトルは既定で表示されます。ヒーローなど、ページが独自の見出しで始まる場合は非表示にします。"
+      },
+      {
+        "property": "icon",
+        "title": "アイコン",
+        "description": "サイト内でこのページに関連付けられたアイコン。"
+      },
+      {
+        "property": "accentColor",
+        "title": "アクセントカラー",
+        "description": "サイト内でこのページに関連付けられた色。"
       },
       {
         "property": "noderefs",
         "title": "関連コンテンツ",
         "description": "このページに関連するページ。"
+      },
+      {
+        "property": "parent",
+        "title": "親",
+        "description": "親ページのパス。"
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "説明",
-        "description": "コレクションや検索エンジン最適化に使われる説明。"
-      },
       {
         "property": "entityType",
         "title": "エンティティの種類",
@@ -116,6 +136,21 @@
           "taxonomyTerm": "タクソノミー用語",
           "region": "リージョン"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "ページテーマ",
+        "description": "このページだけテーマを上書きします。"
+      },
+      {
+        "property": "author",
+        "title": "著者",
+        "description": "このページを最後に変更した人のユーザー名。"
+      },
+      {
+        "property": "description",
+        "title": "説明",
+        "description": "コレクションや検索エンジン最適化に使われる説明。"
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "順序",
         "description": "同階層のページに対する順序。"
-      },
-      {
-        "property": "developerTheme",
-        "title": "ページテーマ",
-        "description": "このページだけテーマを上書きします。"
-      },
-      {
-        "property": "author",
-        "title": "著者",
-        "description": "このページを最後に変更した人のユーザー名。"
       }
     ]
   }

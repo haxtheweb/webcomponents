@@ -4,7 +4,59 @@
     "description": "Seinmliosta a chuireann seinnteoirí físe agus fuaime i láthair i leagan amach seinnteoir + barra taoibh."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Ceannteideal an chárta teidil",
+        "description": "Taispeánann sé an cárta teidil; fág an ceannteideal, an téacs agus an íomhá folamh chun é a fhágáil ar lár."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Téacs an chárta teidil"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Íomhá an chárta teidil"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Cur síos ar íomhá an chárta teidil",
+        "description": "Cad a thaispeánann an íomhá; folamh nuair is maisiúchán í."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Cnaipe an chárta teidil",
+        "description": "Más folamh, \"Tosaímis\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Ceannteideal an chárta deiridh",
+        "description": "Taispeánann sé an cárta deiridh; fág an ceannteideal, an téacs agus an íomhá folamh chun é a fhágáil ar lár."
+      },
+      {
+        "property": "endCardText",
+        "title": "Téacs an chárta deiridh"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Íomhá an chárta deiridh"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Cur síos ar íomhá an chárta deiridh",
+        "description": "Cad a thaispeánann an íomhá; folamh nuair is maisiúchán í."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Nasc an chárta deiridh",
+        "description": "Cá háit le dul ina dhiaidh sin. Folamh: tosaíonn an cnaipe an seinmliosta arís."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Cnaipe an chárta deiridh",
+        "description": "Más folamh, \"Lean ar aghaidh\" má tá nasc ann, nó \"Tosaigh arís\" murach sin."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

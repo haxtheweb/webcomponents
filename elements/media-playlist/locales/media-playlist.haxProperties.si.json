@@ -4,7 +4,59 @@
     "description": "වීඩියෝ සහ ශ්‍රව්‍ය වාදක, වාදකය + පැති තීරු පිරිසැලසුමක ඉදිරිපත් කරන ධාවන ලැයිස්තුවක්."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "මාතෘකා කාඩ්පත් ශීර්ෂය",
+        "description": "මාතෘකා කාඩ්පත පෙන්වයි; එය නොපෙන්වීමට ශීර්ෂය, පෙළ සහ රූපය හිස්ව තබන්න."
+      },
+      {
+        "property": "titleCardText",
+        "title": "මාතෘකා කාඩ්පත් පෙළ"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "මාතෘකා කාඩ්පත් රූපය"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "මාතෘකා කාඩ්පත් රූප විස්තරය",
+        "description": "රූපය පෙන්වන දේ; එය අලංකාරයක් නම් හිස්ව."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "මාතෘකා කාඩ්පත් බොත්තම",
+        "description": "හිස් නම් \"අපි පටන් ගනිමු\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "අවසාන කාඩ්පත් ශීර්ෂය",
+        "description": "අවසාන කාඩ්පත පෙන්වයි; එය නොපෙන්වීමට ශීර්ෂය, පෙළ සහ රූපය හිස්ව තබන්න."
+      },
+      {
+        "property": "endCardText",
+        "title": "අවසාන කාඩ්පත් පෙළ"
+      },
+      {
+        "property": "endCardImage",
+        "title": "අවසාන කාඩ්පත් රූපය"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "අවසාන කාඩ්පත් රූප විස්තරය",
+        "description": "රූපය පෙන්වන දේ; එය අලංකාරයක් නම් හිස්ව."
+      },
+      {
+        "property": "endCardLink",
+        "title": "අවසාන කාඩ්පත් සබැඳිය",
+        "description": "ඊළඟට යා යුතු තැන. හිස් නම්: බොත්තම වාදන ලැයිස්තුව නැවත අරඹයි."
+      },
+      {
+        "property": "endCardAction",
+        "title": "අවසාන කාඩ්පත් බොත්තම",
+        "description": "හිස් නම් සබැඳියක් සමඟ \"ඉදිරියට\", නැතහොත් \"නැවත අරඹන්න\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

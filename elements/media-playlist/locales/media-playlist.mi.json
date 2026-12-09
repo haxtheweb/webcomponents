@@ -7,5 +7,21 @@
   "previousItem": "Tūemi o mua",
   "nextItem": "Tūemi e whai ake nei",
   "fullScreen": "Mata katoa",
-  "exitFullScreen": "Puta i te mata katoa"
+  "exitFullScreen": "Puta i te mata katoa",
+  "previous": "Tōmua",
+  "next": "Panuku",
+  "titleCardLabel": "Rārangi whakatangi · Tīmatanga",
+  "endCardLabel": "Rārangi whakatangi · Mutunga",
+  "letsStart": "Me tīmata",
+  "startOver": "Tīmata anō",
+  "continueOn": "Haere tonu",
+  "videosCount": "{count} ataata",
+  "videosCountOne": "{count} ataata",
+  "audioCount": "{count} topenga ororongo",
+  "audioCountOne": "{count} topenga ororongo",
+  "aboutLength": "tata ki te {time}",
+  "hour": "hāora",
+  "hours": "hāora",
+  "minute": "meneti",
+  "minutes": "meneti"
 }

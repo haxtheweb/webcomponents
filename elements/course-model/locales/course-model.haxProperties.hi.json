@@ -6,8 +6,8 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "शीर्षक",
+        "property": "title",
+        "title": "title",
         "description": "कोर्स मॉडल के ऊपर दिखाया गया शीर्षक।"
       },
       {
@@ -18,24 +18,23 @@
       {
         "property": "alt",
         "title": "alt",
-        "description": "जो लोग 3D मॉडल नहीं देख सकते उनके लिए उसका वर्णन करें।"
+        "description": "जो लोग 3D मॉडल नहीं देख सकते, उनके लिए इसका वर्णन करें।"
       },
       {
+        "slot": "",
         "title": "जानकारी क्षेत्र"
       },
       {
+        "slot": "detail",
         "title": "विवरण क्षेत्र"
       },
       {
+        "slot": "animation",
         "title": "एनिमेशन क्षेत्र"
       },
       {
+        "slot": "check",
         "title": "ज्ञान जाँच क्षेत्र"
-      },
-      {
-        "property": "title",
-        "title": "शीर्षक",
-        "description": "कोर्स मॉडल के ऊपर दिखने वाला शीर्षक।"
       }
     ],
     "advanced": [

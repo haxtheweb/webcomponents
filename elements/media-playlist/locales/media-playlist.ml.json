@@ -7,5 +7,21 @@
   "previousItem": "മുമ്പത്തെ ഇനം",
   "nextItem": "അടുത്ത ഇനം",
   "fullScreen": "പൂർണ്ണ സ്ക്രീൻ",
-  "exitFullScreen": "പൂർണ്ണ സ്ക്രീനിൽ നിന്ന് പുറത്തുകടക്കുക"
+  "exitFullScreen": "പൂർണ്ണ സ്ക്രീനിൽ നിന്ന് പുറത്തുകടക്കുക",
+  "previous": "മുമ്പത്തേത്",
+  "next": "അടുത്തത്",
+  "titleCardLabel": "പ്ലേലിസ്റ്റ് · ആരംഭം",
+  "endCardLabel": "പ്ലേലിസ്റ്റ് · അവസാനം",
+  "letsStart": "നമുക്ക് തുടങ്ങാം",
+  "startOver": "വീണ്ടും തുടങ്ങുക",
+  "continueOn": "തുടരുക",
+  "videosCount": "{count} വീഡിയോകൾ",
+  "videosCountOne": "{count} വീഡിയോ",
+  "audioCount": "{count} ഓഡിയോ ക്ലിപ്പുകൾ",
+  "audioCountOne": "{count} ഓഡിയോ ക്ലിപ്പ്",
+  "aboutLength": "ഏകദേശം {time}",
+  "hour": "മണിക്കൂർ",
+  "hours": "മണിക്കൂർ",
+  "minute": "മിനിറ്റ്",
+  "minutes": "മിനിറ്റ്"
 }

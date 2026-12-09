@@ -6,36 +6,35 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "titolo",
-        "description": "Titolo mostrato sopra il modello del corso."
+        "property": "title",
+        "title": "title",
+        "description": "Intestazione mostrata sopra il modello del corso."
       },
       {
         "property": "src",
-        "title": "sorgente",
+        "title": "src",
         "description": "Indirizzo del file del modello 3D (.glb o .gltf) da mostrare."
       },
       {
         "property": "alt",
-        "title": "testo alternativo",
+        "title": "alt",
         "description": "Descrivi il modello 3D per chi non può vederlo."
       },
       {
+        "slot": "",
         "title": "Area informazioni"
       },
       {
+        "slot": "detail",
         "title": "Area dettagli"
       },
       {
+        "slot": "animation",
         "title": "Area animazione"
       },
       {
+        "slot": "check",
         "title": "Area verifica delle conoscenze"
-      },
-      {
-        "property": "title",
-        "title": "Titolo",
-        "description": "Intestazione mostrata sopra il modello del corso."
       }
     ],
     "advanced": [

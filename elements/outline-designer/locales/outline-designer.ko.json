@@ -115,6 +115,7 @@
   "movingPage": "{title} 이동 중",
   "newBadge": "새 항목",
   "nothingAbove": "같은 수준에서 {title} 위에 넣을 수 있는 페이지가 없습니다.",
+  "tooDeep": "페이지는 최대 {max}단계까지 중첩할 수 있습니다.",
   "nudgeDone": "이동 완료",
   "options": "옵션",
   "outdented": "{title}이(가) 한 수준 밖으로 이동했습니다",

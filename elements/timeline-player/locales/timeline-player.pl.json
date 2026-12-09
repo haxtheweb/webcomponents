@@ -1,0 +1,17 @@
+{
+  "timeline": "Oś czasu",
+  "events": "wydarzenia",
+  "bands": "Pasma",
+  "slides": "Slajdy",
+  "list": "Lista",
+  "views": "Widok osi czasu",
+  "previous": "Poprzednia",
+  "next": "Dalej",
+  "zoomIn": "Powiększ",
+  "zoomOut": "Pomniejsz",
+  "overview": "Cała oś czasu",
+  "detail": "Szczegóły osi czasu",
+  "eventOf": "Wydarzenie {n} z {total}",
+  "noEvents": "Dodaj listę wydarzeń, każde z datą w elemencie time i nagłówkiem.",
+  "bce": "p.n.e."
+}

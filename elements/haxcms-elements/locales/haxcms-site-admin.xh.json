@@ -7,6 +7,8 @@
   "appearanceDescription": "Itheyma, imibala kunye nemimandla",
   "structure": "Imigaqo",
   "structureDescription": "Yongeza, hlela kwakhona uze ubeke amaphepha ngaphakathi",
+  "trash": "Inkunkuma",
+  "trashDescription": "Buyisela amaphepha acinywe kwiintsuku ezingama-30 ezidlulileyo",
   "content": "Okuqukiweyo",
   "contentDescription": "Khangela, hluza kwaye utshintshe kumaphepha onke",
   "reports": "Ideshibhodi",
@@ -45,6 +47,7 @@
   "palette": "Iphalethi",
   "branding": "Uphawu",
   "regions": "Imimandla",
+  "regionsDescription": "Into ebonakaliswa ngummandla ngamnye, nalapho",
   "aboutCommunity": "HAX noluntu",
   "aboutTutorials": "Izifundo neendlela zokwenza",
   "aboutApi": "Iikhonkco ze-API",
@@ -53,8 +56,8 @@
   "viewsShow": "Bonisa",
   "viewsFilter": "Hluza",
   "viewsSort": "Cwangcisa",
-  "featuresCms": "Iimpawu ze-CMS",
-  "featuresEditor": "Iimpawu zemihleli",
+  "featuresCms": "CMS",
+  "featuresEditor": "Umhleli",
   "import": "Ngenisa",
   "exportPage": "Thumela eli phepha",
   "exportSite": "Thumela le sayithi",
@@ -102,5 +105,7 @@
   "leaveDescription": "Ukuba uhamba ngoku, ezi nguqu ziya kulahleka ngaphandle kokuba uzigcine kuqala.",
   "stay": "Hlala",
   "discardAndLeave": "Lahla uhambe",
-  "saveAndLeave": "Gcina uhambe"
+  "saveAndLeave": "Gcina uhambe",
+  "toolbar": "Ibha yezixhobo",
+  "siteInfo": "Ulwazi lwesayithi"
 }

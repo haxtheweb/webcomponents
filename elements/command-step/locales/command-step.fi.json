@@ -1,0 +1,9 @@
+{
+  "label": "Komento",
+  "youShouldSee": "Sinun pitäisi nähdä",
+  "ifItDoesNotMatch": "Jos se ei täsmää",
+  "copy": "Kopioi",
+  "copied": "Kopioitu",
+  "copyFailed": "Kopiointi epäonnistui",
+  "copyCommand": "Kopioi komento"
+}

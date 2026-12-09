@@ -7,5 +7,21 @@
   "previousItem": "Ñawpaq",
   "nextItem": "Qatiq",
   "fullScreen": "Hunt'asqa qhawana",
-  "exitFullScreen": "Hunt'asqa qhawanamanta lluqsiy"
+  "exitFullScreen": "Hunt'asqa qhawanamanta lluqsiy",
+  "previous": "Ñawpaqnin",
+  "next": "Qatiqnin",
+  "titleCardLabel": "Lista · Qallariy",
+  "endCardLabel": "Lista · Tukukuy",
+  "letsStart": "Qallarisun",
+  "startOver": "Musuqmanta qallariy",
+  "continueOn": "Qatipay",
+  "videosCount": "{count} widyukuna",
+  "videosCountOne": "{count} widyu",
+  "audioCount": "{count} uyarina kuchukuna",
+  "audioCountOne": "{count} uyarina kuchu",
+  "aboutLength": "yaqa {time}",
+  "hour": "ura",
+  "hours": "urakuna",
+  "minute": "minutu",
+  "minutes": "minutukuna"
 }

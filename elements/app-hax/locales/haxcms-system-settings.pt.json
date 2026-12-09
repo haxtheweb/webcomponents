@@ -236,5 +236,12 @@
   "updates": "Atualizações",
   "uploaded": "Enviado",
   "uploads": "Envios",
-  "warningsCount": "{count} avisos"
+  "warningsCount": "{count} avisos",
+  "extend": "Estender",
+  "plugins": "Plugins",
+  "pluginsDescription": "Ligar e desligar plugins",
+  "pluginsIntro": "Plugins adicionam recursos ao HAXcms. Ligar um também liga o que ele requer; você revisa cada alteração antes de salvá-la.",
+  "suppliers": "Fornecedores",
+  "suppliersDescription": "Instalar de fornecedores confiáveis",
+  "suppliersIntro": "Locais confiáveis para instalar plugins, Kits e temas, e o que eles oferecem."
 }

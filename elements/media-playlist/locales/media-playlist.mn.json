@@ -7,5 +7,21 @@
   "previousItem": "Өмнөх зүйл",
   "nextItem": "Дараагийн зүйл",
   "fullScreen": "Бүтэн дэлгэц",
-  "exitFullScreen": "Бүтэн дэлгэцээс гарах"
+  "exitFullScreen": "Бүтэн дэлгэцээс гарах",
+  "previous": "Өмнөх",
+  "next": "Дараах",
+  "titleCardLabel": "Тоглуулах жагсаалт · Эхлэл",
+  "endCardLabel": "Тоглуулах жагсаалт · Төгсгөл",
+  "letsStart": "Эхэлцгээе",
+  "startOver": "Дахин эхлэх",
+  "continueOn": "Үргэлжлүүлэх",
+  "videosCount": "{count} видео",
+  "videosCountOne": "{count} видео",
+  "audioCount": "{count} аудио клип",
+  "audioCountOne": "{count} аудио клип",
+  "aboutLength": "ойролцоогоор {time}",
+  "hour": "цаг",
+  "hours": "цаг",
+  "minute": "минут",
+  "minutes": "минут"
 }

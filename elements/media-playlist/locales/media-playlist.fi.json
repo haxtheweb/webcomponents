@@ -7,5 +7,21 @@
   "previousItem": "Edellinen kohde",
   "nextItem": "Seuraava kohde",
   "fullScreen": "Koko näyttö",
-  "exitFullScreen": "Poistu koko näytöstä"
+  "exitFullScreen": "Poistu koko näytöstä",
+  "previous": "Edellinen",
+  "next": "Seuraava",
+  "titleCardLabel": "Soittolista · Alku",
+  "endCardLabel": "Soittolista · Loppu",
+  "letsStart": "Aloitetaan",
+  "startOver": "Aloita alusta",
+  "continueOn": "Jatka",
+  "videosCount": "{count} videota",
+  "videosCountOne": "{count} video",
+  "audioCount": "{count} äänileikettä",
+  "audioCountOne": "{count} äänileike",
+  "aboutLength": "noin {time}",
+  "hour": "tunti",
+  "hours": "tuntia",
+  "minute": "minuutti",
+  "minutes": "minuuttia"
 }

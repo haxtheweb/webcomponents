@@ -70,6 +70,11 @@
         "description": "Çap edilmedik sahypalar soňky ulanyjylardan gizlenýär."
       },
       {
+        "property": "hideInMenu",
+        "title": "Menýuda gizle",
+        "description": "Bu sahypany menýulardan we nawigasiýadan aýyryň. Neşirden aýyrmakdan tapawutlylykda, sahypa köpçülige açyk galýar we URL-i bolan islendik adam üçin açylýar."
+      },
+      {
         "property": "locked",
         "title": "Sahypany gulpla",
         "description": "Bu sahypadaky ähli elementleri gulpla ýa-da gulpuny aç."
@@ -85,27 +90,42 @@
         "description": "Bu sahypa üçin URL slugy."
       },
       {
+        "property": "description",
+        "title": "Düşündiriş",
+        "description": "Ýygyndylarda we gözleg ulgamlary üçin optimizasiýada ulanylýan beýan."
+      },
+      {
         "property": "image",
         "title": "Media",
         "description": "Sahypany aňladýan, käbir temalarda we görnüşlerde ulanylýan media."
       },
       {
-        "property": "parent",
-        "title": "Ene sahypa",
-        "description": "Ene sahypanyň ýoly."
+        "property": "hideTitle",
+        "title": "Sahypanyň adyny gizle",
+        "description": "Sahypanyň ady adatça görkezilýär. Sahypa baş banner ýaly öz sözbaşysy bilen başlananda ony gizläň."
+      },
+      {
+        "property": "icon",
+        "title": "Nyşan",
+        "description": "Saýtda bu sahypa bilen baglanyşykly nyşan."
+      },
+      {
+        "property": "accentColor",
+        "title": "Aksent reňki",
+        "description": "Saýtda bu sahypa bilen baglanyşykly reňk."
       },
       {
         "property": "noderefs",
-        "title": "Baglanyşykly mazmun",
-        "description": "Bu sahypa bilen baglanyşykly sahypalar."
+        "title": "Degişli mazmun",
+        "description": "Bu sahypa degişli sahypalar."
+      },
+      {
+        "property": "parent",
+        "title": "Ene sahypa",
+        "description": "Ene sahypanyň ýoly."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Düşündiriş",
-        "description": "Ýygyndylarda we gözleg ulgamy optimizasiýasynda ulanylýan düşündiriş."
-      },
       {
         "property": "entityType",
         "title": "Obýekt görnüşi",
@@ -116,6 +136,21 @@
           "taxonomyTerm": "Taksonomiýa termini",
           "region": "Sebit"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Sahypa temasy",
+        "description": "Diňe bu sahypa üçin temany üýtget."
+      },
+      {
+        "property": "author",
+        "title": "Awtor",
+        "description": "Bu sahypany iň soňky üýtgeden adamyň ulanyjy ady."
+      },
+      {
+        "property": "description",
+        "title": "Düşündiriş",
+        "description": "Ýygyndylarda we gözleg ulgamy optimizasiýasynda ulanylýan düşündiriş."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Tertip",
         "description": "Dogan sahypalara görä tertip."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Sahypa temasy",
-        "description": "Diňe bu sahypa üçin temany üýtget."
-      },
-      {
-        "property": "author",
-        "title": "Awtor",
-        "description": "Bu sahypany iň soňky üýtgeden adamyň ulanyjy ady."
       }
     ]
   }

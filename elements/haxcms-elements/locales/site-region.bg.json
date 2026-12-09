@@ -1,0 +1,11 @@
+{
+  "header": "Заглавна част",
+  "sidebarFirst": "Първа странична лента",
+  "sidebarSecond": "Втора странична лента",
+  "contentTop": "Над съдържанието",
+  "contentBottom": "Под съдържанието",
+  "footerPrimary": "Долен колонтитул",
+  "footerSecondary": "Втори долен колонтитул",
+  "editRegion": "Редактирай {region}",
+  "addToRegion": "Добави към {region}"
+}

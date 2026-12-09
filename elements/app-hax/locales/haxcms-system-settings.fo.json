@@ -236,5 +236,12 @@
   "updates": "Dagføringar",
   "uploaded": "Sent upp",
   "uploads": "Uppsendingar",
-  "warningsCount": "{count} ávaringar"
+  "warningsCount": "{count} ávaringar",
+  "extend": "Víðka",
+  "plugins": "Íbøtur",
+  "pluginsDescription": "Tendra og sløkk íbøtur",
+  "pluginsIntro": "Íbøtur leggja funkur afturat HAXcms. Tá ið tú tendrar eina, verður tað, hon krevur, eisini tendrað; tú eftirkannar hvørja broyting, áðrenn hon verður goymd.",
+  "suppliers": "Veitarar",
+  "suppliersDescription": "Legg inn frá álítandi veitarum",
+  "suppliersIntro": "Álítandi staðir at leggja íbøtur, Kits og temu inn frá, og hvat teir bjóða."
 }

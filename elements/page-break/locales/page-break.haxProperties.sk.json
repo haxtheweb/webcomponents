@@ -70,6 +70,11 @@
         "description": "Nepublikované stránky sú pred koncovými používateľmi skryté."
       },
       {
+        "property": "hideInMenu",
+        "title": "Skryť v ponuke",
+        "description": "Vynechať túto stránku z ponúk a navigácie. Na rozdiel od zrušenia zverejnenia zostáva stránka verejná a otvorí sa každému, kto má jej URL."
+      },
+      {
         "property": "locked",
         "title": "Zamknúť stránku",
         "description": "Zamknúť alebo odomknúť všetky prvky na tejto stránke."
@@ -85,27 +90,42 @@
         "description": "URL slug tejto stránky."
       },
       {
+        "property": "description",
+        "title": "Popis",
+        "description": "Popis používaný v kolekciách a na optimalizáciu pre vyhľadávače."
+      },
+      {
         "property": "image",
         "title": "Médiá",
         "description": "Médiá reprezentujúce stránku, používané v niektorých témach a zobrazeniach."
       },
       {
-        "property": "parent",
-        "title": "Nadradená",
-        "description": "Cesta nadradenej stránky."
+        "property": "hideTitle",
+        "title": "Skryť názov stránky",
+        "description": "Názov stránky sa predvolene zobrazuje. Skryte ho, keď stránka začína vlastným nadpisom, napríklad hero blokom."
+      },
+      {
+        "property": "icon",
+        "title": "Ikona",
+        "description": "Ikona priradená k tejto stránke na webe."
+      },
+      {
+        "property": "accentColor",
+        "title": "Zvýrazňujúca farba",
+        "description": "Farba priradená k tejto stránke na webe."
       },
       {
         "property": "noderefs",
         "title": "Súvisiaci obsah",
         "description": "Stránky súvisiace s touto stránkou."
+      },
+      {
+        "property": "parent",
+        "title": "Nadradená",
+        "description": "Cesta nadradenej stránky."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Popis",
-        "description": "Popis používaný v kolekciách a na optimalizáciu pre vyhľadávače."
-      },
       {
         "property": "entityType",
         "title": "Typ entity",
@@ -113,9 +133,24 @@
         "options": {
           "page": "Stránka (predvolené)",
           "taxonomy": "Taxonómia",
-          "taxonomyTerm": "Termín taxonómie",
+          "taxonomyTerm": "Pojem taxonómie",
           "region": "Oblasť"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Téma stránky",
+        "description": "Prepísať tému iba pre túto stránku."
+      },
+      {
+        "property": "author",
+        "title": "Autor",
+        "description": "Používateľské meno osoby, ktorá túto stránku naposledy upravila."
+      },
+      {
+        "property": "description",
+        "title": "Popis",
+        "description": "Popis používaný v kolekciách a na optimalizáciu pre vyhľadávače."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Poradie",
         "description": "Poradie vzhľadom na súrodenecké stránky."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Téma stránky",
-        "description": "Prepísať tému iba pre túto stránku."
-      },
-      {
-        "property": "author",
-        "title": "Autor",
-        "description": "Používateľské meno osoby, ktorá túto stránku naposledy upravila."
       }
     ]
   }

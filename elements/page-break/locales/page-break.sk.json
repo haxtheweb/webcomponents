@@ -47,5 +47,6 @@
   "fieldAddress": "Adresa",
   "editPageDetails": "Upraviť podrobnosti stránky",
   "gotIt": "Rozumiem",
-  "pageDetailsAnnounce": "Režim úprav. Podrobnosti stránky sa teraz zobrazujú medzi názvom a obsahom. Vyberte ich a zmeňte názov, stav, zámok, značky a adresu."
+  "pageDetailsAnnounce": "Režim úprav. Podrobnosti stránky sa teraz zobrazujú medzi názvom a obsahom. Vyberte ich a zmeňte názov, stav, zámok, značky a adresu.",
+  "savePageAsTemplate": "Uložiť stránku ako šablónu"
 }

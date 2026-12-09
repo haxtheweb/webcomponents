@@ -4,7 +4,59 @@
     "description": "以播放器 + 侧边栏布局展示视频和音频播放器的播放列表。"
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "标题卡标题",
+        "description": "显示标题卡；若不需要，请将标题、文字和图片留空。"
+      },
+      {
+        "property": "titleCardText",
+        "title": "标题卡文字"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "标题卡图片"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "标题卡图片描述",
+        "description": "图片展示的内容；若为装饰性图片则留空。"
+      },
+      {
+        "property": "titleCardAction",
+        "title": "标题卡按钮",
+        "description": "留空则为“开始吧”。"
+      },
+      {
+        "property": "endCardHeading",
+        "title": "结尾卡标题",
+        "description": "显示结尾卡；若不需要，请将标题、文字和图片留空。"
+      },
+      {
+        "property": "endCardText",
+        "title": "结尾卡文字"
+      },
+      {
+        "property": "endCardImage",
+        "title": "结尾卡图片"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "结尾卡图片描述",
+        "description": "图片展示的内容；若为装饰性图片则留空。"
+      },
+      {
+        "property": "endCardLink",
+        "title": "结尾卡链接",
+        "description": "接下来要去的地方。留空：按钮将重新开始播放列表。"
+      },
+      {
+        "property": "endCardAction",
+        "title": "结尾卡按钮",
+        "description": "留空时，有链接则为“继续”，否则为“重新开始”。"
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

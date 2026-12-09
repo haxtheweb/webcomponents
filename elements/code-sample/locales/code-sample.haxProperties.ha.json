@@ -16,7 +16,9 @@
           "xml": "XML",
           "json": "Bayanan JSON",
           "yaml": "YAML",
-          "php": "PHP"
+          "php": "PHP",
+          "bash": "Shell (Bash)",
+          "text": "Rubutu kawai"
         }
       },
       {

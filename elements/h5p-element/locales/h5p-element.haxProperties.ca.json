@@ -12,13 +12,9 @@
     ],
     "advanced": [
       {
-        "title": "Codi d'incrustació iframe antic",
-        "description": "Només per a contingut antic que incrusta un iframe H5P d'un altre lloc. Deixa-ho buit quan hi hagi un fitxer .h5p a dalt."
-      },
-      {
         "slot": "",
-        "description": "Puja o enllaça un fitxer .h5p. Es desempaqueta al navegador; no cal cap servidor H5P.",
-        "title": "Fitxer H5P"
+        "title": "Codi d'incrustació iframe antic",
+        "description": "Només per a contingut antic que incrusta un iframe H5P d'un altre lloc. Deixeu-ho buit quan s'ha definit un fitxer .h5p a dalt."
       }
     ]
   }

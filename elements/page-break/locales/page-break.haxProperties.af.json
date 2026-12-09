@@ -70,6 +70,11 @@
         "description": "Ongepubliseerde bladsye is vir eindgebruikers versteek."
       },
       {
+        "property": "hideInMenu",
+        "title": "Versteek in kieslys",
+        "description": "Laat hierdie bladsy uit kieslyste en navigasie. Anders as om te ontpubliseer, bly die bladsy publiek en maak oop vir enigiemand met sy URL."
+      },
+      {
         "property": "locked",
         "title": "Sluit bladsy",
         "description": "Sluit of ontsluit alle elemente op hierdie bladsy."
@@ -85,37 +90,67 @@
         "description": "URL-slak vir hierdie bladsy."
       },
       {
+        "property": "description",
+        "title": "Beskrywing",
+        "description": "Beskrywing wat in versamelings en soekenjinoptimalisering gebruik word."
+      },
+      {
         "property": "image",
         "title": "Media",
         "description": "Media wat die bladsy verteenwoordig, gebruik in sommige temas en aansigte."
       },
       {
-        "property": "parent",
-        "title": "Ouer",
-        "description": "Pad van die ouerbladsy."
+        "property": "hideTitle",
+        "title": "Versteek bladsytitel",
+        "description": "Die bladsytitel wys by verstek. Versteek dit wanneer die bladsy met sy eie opskrif begin, soos 'n hoofbanier."
+      },
+      {
+        "property": "icon",
+        "title": "Ikoon",
+        "description": "Ikoon wat met hierdie bladsy op die werf geassosieer word."
+      },
+      {
+        "property": "accentColor",
+        "title": "Aksentkleur",
+        "description": "Kleur wat met hierdie bladsy op die werf geassosieer word."
       },
       {
         "property": "noderefs",
         "title": "Verwante inhoud",
-        "description": "Bladsye wat met hierdie bladsy verband hou."
+        "description": "Bladsye verwant aan hierdie bladsy."
+      },
+      {
+        "property": "parent",
+        "title": "Ouer",
+        "description": "Pad van die ouerbladsy."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Beskrywing",
-        "description": "Beskrywing gebruik in versamelings en soekenjinoptimalisering."
-      },
       {
         "property": "entityType",
         "title": "Entiteitstipe",
         "description": "Verstek is bladsy tensy anders gestel.",
         "options": {
-          "page": "Bladsy (standaard)",
+          "page": "Bladsy (verstek)",
           "taxonomy": "Taksonomie",
           "taxonomyTerm": "Taksonomieterm",
           "region": "Streek"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Bladsytema",
+        "description": "Oorheers die tema slegs vir hierdie bladsy."
+      },
+      {
+        "property": "author",
+        "title": "Outeur",
+        "description": "Gebruikersnaam van die laaste persoon wat hierdie bladsy gewysig het."
+      },
+      {
+        "property": "description",
+        "title": "Beskrywing",
+        "description": "Beskrywing gebruik in versamelings en soekenjinoptimalisering."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Volgorde",
         "description": "Volgorde relatief tot susterbladsye."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Bladsytema",
-        "description": "Oorheers die tema slegs vir hierdie bladsy."
-      },
-      {
-        "property": "author",
-        "title": "Outeur",
-        "description": "Gebruikersnaam van die laaste persoon wat hierdie bladsy gewysig het."
       }
     ]
   }

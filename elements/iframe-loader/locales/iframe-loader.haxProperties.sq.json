@@ -20,6 +20,33 @@
         "title": "Gjerësia",
         "description": "Gjerësia e iframe-it."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Lejo formularët",
+        "description": "Lejoje faqen e ngulitur të dërgojë formularë."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Lejo dritaret kërcyese",
+        "description": "Lejoje faqen e ngulitur të hapë dritare kërcyese dhe skeda të reja."
+      },
+      {
+        "property": "allowModals",
+        "title": "Lejo dialogët",
+        "description": "Lejoje faqen e ngulitur të shfaqë dialogë paralajmërimi, konfirmimi dhe printimi."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Lejo shkarkimet",
+        "description": "Lejoje faqen e ngulitur të shkarkojë skedarë."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Lejo aplikacionet në këtë kompjuter",
+        "description": "Lejoje faqen e ngulitur të kërkojë qasje te aplikacionet në kompjuterin ose rrjetin e vetë vizitorit, si një AI lokale. Shfletuesi e pyet fillimisht vizitorin."
+      }
     ]
   }
 }

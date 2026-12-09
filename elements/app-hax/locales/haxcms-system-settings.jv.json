@@ -236,5 +236,12 @@
   "updates": "Pembaruan",
   "uploaded": "Diunggah",
   "uploads": "Unggahan",
-  "warningsCount": "{count} pènget"
+  "warningsCount": "{count} pènget",
+  "extend": "Tambahi",
+  "plugins": "Plugin",
+  "pluginsDescription": "Uripake lan pateni plugin",
+  "pluginsIntro": "Plugin nambah fitur menyang HAXcms. Nguripake siji uga nguripake apa sing dibutuhake; sampeyan mriksa saben owahan sadurunge disimpen.",
+  "suppliers": "Pemasok",
+  "suppliersDescription": "Pasang saka pemasok sing dipercaya",
+  "suppliersIntro": "Panggonan sing dipercaya kanggo masang plugin, Kit lan tema, lan apa sing ditawakake."
 }

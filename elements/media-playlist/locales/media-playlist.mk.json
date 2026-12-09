@@ -7,5 +7,21 @@
   "previousItem": "Претходна ставка",
   "nextItem": "Следна ставка",
   "fullScreen": "Цел екран",
-  "exitFullScreen": "Излези од цел екран"
+  "exitFullScreen": "Излези од цел екран",
+  "previous": "Претходно",
+  "next": "Следно",
+  "titleCardLabel": "Плејлиста · Почеток",
+  "endCardLabel": "Плејлиста · Крај",
+  "letsStart": "Да започнеме",
+  "startOver": "Почни одново",
+  "continueOn": "Продолжи",
+  "videosCount": "{count} видеа",
+  "videosCountOne": "{count} видео",
+  "audioCount": "{count} аудио клипови",
+  "audioCountOne": "{count} аудио клип",
+  "aboutLength": "околу {time}",
+  "hour": "час",
+  "hours": "часа",
+  "minute": "минута",
+  "minutes": "минути"
 }

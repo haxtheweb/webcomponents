@@ -1,0 +1,17 @@
+{
+  "title": "Nahlásiť chýbajúcu stránku",
+  "tried": "Adresa, ktorú ste skúsili",
+  "cameFrom": "Odkiaľ ste prišli",
+  "cameFromNone": "Zadaná ručne alebo odkaz z inej stránky",
+  "pointedAt": "Odkaz, ktorý vás sem poslal",
+  "pointHelp": "Voliteľné: so zapnutou šošovkou ťuknite na odkaz alebo položku ponuky, ktorú ste použili.",
+  "pointNone": "Zatiaľ nič nie je vybraté",
+  "clearPick": "Vymazať",
+  "lookingFor": "Čo ste hľadali?",
+  "lookingHelp": "Pár slov pomôže tomu, kto to bude opravovať.",
+  "send": "Otvoriť hlásenie na GitHub",
+  "sendHelpSite": "Otvorí nový problém v repozitári tejto stránky. Pred odoslaním ho môžete skontrolovať.",
+  "sendHelpHax": "Otvorí nový problém v haxtheweb/issues. Pred odoslaním ho môžete skontrolovať.",
+  "already": "Už nahlásené?",
+  "picked": "Vybraté: {what}"
+}

@@ -236,5 +236,12 @@
   "updates": "Pembaruan",
   "uploaded": "Diunggah",
   "uploads": "Unggahan",
-  "warningsCount": "{count} peringatan"
+  "warningsCount": "{count} peringatan",
+  "extend": "Perluas",
+  "plugins": "Plugin",
+  "pluginsDescription": "Aktifkan dan nonaktifkan plugin",
+  "pluginsIntro": "Plugin menambahkan fitur ke HAXcms. Mengaktifkan satu plugin juga mengaktifkan apa yang dibutuhkannya; Anda meninjau setiap perubahan sebelum disimpan.",
+  "suppliers": "Pemasok",
+  "suppliersDescription": "Pasang dari pemasok tepercaya",
+  "suppliersIntro": "Tempat tepercaya untuk memasang plugin, Kit, dan tema, serta apa yang mereka tawarkan."
 }

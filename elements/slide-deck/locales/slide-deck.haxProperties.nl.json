@@ -11,9 +11,28 @@
         "description": "Sleep een .pptx-bestand hierheen en het wordt automatisch omgezet naar een diapresentatie. Het veld wordt ingesteld op het pad van de resulterende deck.json."
       },
       {
+        "property": "narration",
+        "title": "Vertelling",
+        "description": "Neem op of upload wat je bij elke dia zegt, met een optioneel WebVTT-ondertitelingsbestand. Laat een dia leeg als die voor zich spreekt."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Seconden op dia's zonder vertelling",
+        "description": "Hoe lang een dia zonder opname blijft staan wanneer het college wordt afgespeeld. 10 als dit leeg is."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Indeling van vertelling",
+        "description": "Waar de vertelspeler staat: onder de dia, of ernaast op brede schermen en op volledig scherm. Leerlingen kunnen dit wijzigen via Indeling.",
+        "options": {
+          "below": "Onder de dia",
+          "side": "Naast de dia"
+        }
+      },
+      {
         "property": "deckId",
-        "title": "Presentatie-ID",
-        "description": "Alleen nodig als een pagina meer dan één presentatie bevat, zodat dialinks uniek blijven"
+        "title": "Presentatie-id",
+        "description": "Alleen nodig wanneer een pagina meer dan één presentatie bevat, zodat dialinks uniek blijven"
       }
     ],
     "advanced": [

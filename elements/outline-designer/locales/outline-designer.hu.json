@@ -115,6 +115,7 @@
   "movingPage": "{title} áthelyezése folyamatban",
   "newBadge": "Új",
   "nothingAbove": "A(z) {title} fölött az ő szintjén nincs olyan oldal, amelybe beágyazható lenne.",
+  "tooDeep": "Az oldalak legfeljebb {max} szint mélységig ágyazhatók egymásba.",
   "nudgeDone": "Áthelyezés kész",
   "options": "Beállítások",
   "outdented": "{title} egy szinttel feljebb került",

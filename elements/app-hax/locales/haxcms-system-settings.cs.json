@@ -236,5 +236,12 @@
   "updates": "Aktualizace",
   "uploaded": "Nahráno",
   "uploads": "Nahrávání",
-  "warningsCount": "Varování: {count}"
+  "warningsCount": "Varování: {count}",
+  "extend": "Rozšířit",
+  "plugins": "Pluginy",
+  "pluginsDescription": "Zapínání a vypínání pluginů",
+  "pluginsIntro": "Pluginy přidávají do HAXcms funkce. Zapnutím jednoho se zapne i to, co vyžaduje; každou změnu před uložením zkontrolujete.",
+  "suppliers": "Dodavatelé",
+  "suppliersDescription": "Instalovat od důvěryhodných dodavatelů",
+  "suppliersIntro": "Důvěryhodná místa pro instalaci pluginů, kitů a motivů a co nabízejí."
 }

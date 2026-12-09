@@ -1,0 +1,17 @@
+{
+  "timeline": "时间线",
+  "events": "事件",
+  "bands": "条带",
+  "slides": "幻灯片",
+  "list": "列表",
+  "views": "时间线视图",
+  "previous": "上一页",
+  "next": "下一步",
+  "zoomIn": "放大",
+  "zoomOut": "缩小",
+  "overview": "整条时间线",
+  "detail": "时间线详情",
+  "eventOf": "第 {n} 个事件，一共 {total} 个",
+  "noEvents": "加一张事件列表，每个事件要有一个放辣 time 元素里个日脚搭一个标题。",
+  "bce": "公元前"
+}

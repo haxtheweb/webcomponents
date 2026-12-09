@@ -1,0 +1,11 @@
+{
+  "header": "Antraštė",
+  "sidebarFirst": "Pirma šoninė juosta",
+  "sidebarSecond": "Antra šoninė juosta",
+  "contentTop": "Virš turinio",
+  "contentBottom": "Po turiniu",
+  "footerPrimary": "Poraštė",
+  "footerSecondary": "Antra poraštė",
+  "editRegion": "Redaguoti {region}",
+  "addToRegion": "Pridėti į {region}"
+}

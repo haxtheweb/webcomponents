@@ -1,0 +1,11 @@
+{
+  "header": "હેડર",
+  "sidebarFirst": "પ્રથમ સાઇડબાર",
+  "sidebarSecond": "બીજો સાઇડબાર",
+  "contentTop": "સામગ્રીની ઉપર",
+  "contentBottom": "સામગ્રીની નીચે",
+  "footerPrimary": "ફૂટર",
+  "footerSecondary": "બીજો ફૂટર",
+  "editRegion": "{region} સંપાદિત કરો",
+  "addToRegion": "{region} માં ઉમેરો"
+}

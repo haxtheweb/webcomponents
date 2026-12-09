@@ -6,8 +6,8 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "ಶೀರ್ಷಿಕೆ",
+        "property": "title",
+        "title": "title",
         "description": "ಕೋರ್ಸ್ ಮಾದರಿಯ ಮೇಲೆ ತೋರಿಸುವ ಶೀರ್ಷಿಕೆ."
       },
       {
@@ -18,24 +18,23 @@
       {
         "property": "alt",
         "title": "alt",
-        "description": "3D ಮಾದರಿಯನ್ನು ನೋಡಲಾಗದ ಜನರಿಗಾಗಿ ಅದನ್ನು ವಿವರಿಸಿ."
+        "description": "3D ಮಾದರಿಯನ್ನು ನೋಡಲಾಗದವರಿಗಾಗಿ ಅದನ್ನು ವಿವರಿಸಿ."
       },
       {
+        "slot": "",
         "title": "ಮಾಹಿತಿ ಪ್ರದೇಶ"
       },
       {
+        "slot": "detail",
         "title": "ವಿವರಗಳ ಪ್ರದೇಶ"
       },
       {
-        "title": "ಅನಿಮೇಶನ್ ಪ್ರದೇಶ"
+        "slot": "animation",
+        "title": "ಅನಿಮೇಷನ್ ಪ್ರದೇಶ"
       },
       {
+        "slot": "check",
         "title": "ಜ್ಞಾನ ಪರಿಶೀಲನೆ ಪ್ರದೇಶ"
-      },
-      {
-        "property": "title",
-        "title": "ಶೀರ್ಷಿಕೆ",
-        "description": "ಕೋರ್ಸ್ ಮಾದರಿಯ ಮೇಲೆ ತೋರಿಸುವ ಶೀರ್ಷಿಕೆ."
       }
     ],
     "advanced": [

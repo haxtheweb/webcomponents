@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
-        "property": "label",
-        "title": "Označenie",
-        "description": "Označenie obrázkovej mapy."
-      },
-      {
-        "property": "hotspotDetails",
-        "title": "Podrobnosti aktívnych bodov",
-        "description": "Interaktívne aktívne body na obrázkovej mape."
-      },
-      {
-        "title": "Podrobnosti aktívnych bodov",
-        "description": "Interaktívne aktívne body na obrázkovej mape."
-      },
-      {
         "property": "src",
         "title": "Obrázok",
         "description": "Obrázok SVG, na ktorý ukazujú aktívne body."
+      },
+      {
+        "property": "label",
+        "title": "Štítok",
+        "description": "Popis mapy obrázka."
+      },
+      {
+        "property": "hotspotDetails",
+        "title": "Podrobnosti aktívneho bodu",
+        "description": "Interaktívne aktívne body na mape obrázka."
       }
     ]
   }

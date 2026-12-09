@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "Imagem",
+        "description": "Imagem SVG para a qual os pontos interativos apontam."
+      },
+      {
         "property": "label",
         "title": "Rótulo",
         "description": "Rótulo do mapa de imagem."
       },
       {
         "property": "hotspotDetails",
-        "title": "Detalhes dos pontos interativos",
-        "description": "Os pontos interativos do mapa de imagem."
-      },
-      {
-        "title": "Detalhes dos pontos",
-        "description": "Os pontos interativos do mapa de imagem."
-      },
-      {
-        "property": "src",
-        "title": "Imagem",
-        "description": "Imagem SVG para a qual os pontos de interesse apontam."
+        "title": "Detalhes do ponto interativo",
+        "description": "Os pontos interativos no mapa de imagem."
       }
     ]
   }

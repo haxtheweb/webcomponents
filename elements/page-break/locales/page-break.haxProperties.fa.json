@@ -70,6 +70,11 @@
         "description": "صفحه‌های منتشرنشده از کاربران نهایی پنهان هستند."
       },
       {
+        "property": "hideInMenu",
+        "title": "پنهان در منو",
+        "description": "این صفحه را از منوها و ناوبری کنار بگذارید. برخلاف لغو انتشار، صفحه عمومی می‌ماند و برای هر کسی که URL آن را داشته باشد باز می‌شود."
+      },
+      {
         "property": "locked",
         "title": "قفل صفحه",
         "description": "قفل کردن یا باز کردن قفل همهٔ عناصر این صفحه."
@@ -85,27 +90,42 @@
         "description": "نامک URL این صفحه."
       },
       {
+        "property": "description",
+        "title": "توضیحات",
+        "description": "توضیحی که در مجموعه‌ها و بهینه‌سازی موتور جستجو به کار می‌رود."
+      },
+      {
         "property": "image",
         "title": "رسانه",
         "description": "رسانه‌ای که نمایانگر صفحه است و در برخی پوسته‌ها و نماها استفاده می‌شود."
       },
       {
-        "property": "parent",
-        "title": "والد",
-        "description": "مسیر صفحهٔ والد."
+        "property": "hideTitle",
+        "title": "پنهان کردن عنوان صفحه",
+        "description": "عنوان صفحه به‌طور پیش‌فرض نمایش داده می‌شود. وقتی صفحه با عنوان خودش شروع می‌شود، مانند یک بخش hero، آن را پنهان کنید."
+      },
+      {
+        "property": "icon",
+        "title": "نماد",
+        "description": "نماد مرتبط با این صفحه در سایت."
+      },
+      {
+        "property": "accentColor",
+        "title": "رنگ تأکیدی",
+        "description": "رنگ مرتبط با این صفحه در سایت."
       },
       {
         "property": "noderefs",
         "title": "محتوای مرتبط",
         "description": "صفحه‌های مرتبط با این صفحه."
+      },
+      {
+        "property": "parent",
+        "title": "والد",
+        "description": "مسیر صفحهٔ والد."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "توضیحات",
-        "description": "توضیحی که در مجموعه‌ها و بهینه‌سازی برای موتورهای جست‌وجو (SEO) استفاده می‌شود."
-      },
       {
         "property": "entityType",
         "title": "نوع موجودیت",
@@ -116,6 +136,21 @@
           "taxonomyTerm": "اصطلاح رده‌بندی",
           "region": "ناحیه"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "پوستهٔ صفحه",
+        "description": "جایگزینی پوسته فقط برای این صفحه."
+      },
+      {
+        "property": "author",
+        "title": "نویسنده",
+        "description": "نام کاربری آخرین فردی که این صفحه را ویرایش کرده است."
+      },
+      {
+        "property": "description",
+        "title": "توضیحات",
+        "description": "توضیحی که در مجموعه‌ها و بهینه‌سازی برای موتورهای جست‌وجو (SEO) استفاده می‌شود."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "ترتیب",
         "description": "ترتیب نسبت به صفحه‌های هم‌سطح."
-      },
-      {
-        "property": "developerTheme",
-        "title": "پوستهٔ صفحه",
-        "description": "جایگزینی پوسته فقط برای این صفحه."
-      },
-      {
-        "property": "author",
-        "title": "نویسنده",
-        "description": "نام کاربری آخرین فردی که این صفحه را ویرایش کرده است."
       }
     ]
   }

@@ -70,6 +70,11 @@
         "description": "未发布的页面对最终用户隐藏。"
       },
       {
+        "property": "hideInMenu",
+        "title": "在菜单中隐藏",
+        "description": "不在菜单和导航中显示此页面。与取消发布不同，该页面仍然公开，任何拥有其 URL 的人都可以打开。"
+      },
+      {
         "property": "locked",
         "title": "锁定页面",
         "description": "锁定或解锁此页面上的所有元素。"
@@ -85,27 +90,42 @@
         "description": "此页面的 URL 别名。"
       },
       {
+        "property": "description",
+        "title": "描述",
+        "description": "用于合集和搜索引擎优化的描述。"
+      },
+      {
         "property": "image",
         "title": "媒体",
         "description": "代表此页面的媒体，用于某些主题和视图。"
       },
       {
-        "property": "parent",
-        "title": "父页面",
-        "description": "父页面的路径。"
+        "property": "hideTitle",
+        "title": "隐藏页面标题",
+        "description": "页面标题默认显示。当页面以自己的标题（例如主视觉横幅）开头时，可将其隐藏。"
+      },
+      {
+        "property": "icon",
+        "title": "图标",
+        "description": "站点中与此页面关联的图标。"
+      },
+      {
+        "property": "accentColor",
+        "title": "强调色",
+        "description": "站点中与此页面关联的颜色。"
       },
       {
         "property": "noderefs",
         "title": "相关内容",
         "description": "与此页面相关的页面。"
+      },
+      {
+        "property": "parent",
+        "title": "父页面",
+        "description": "父页面的路径。"
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "描述",
-        "description": "用于集合和搜索引擎优化的描述。"
-      },
       {
         "property": "entityType",
         "title": "实体类型",
@@ -116,6 +136,21 @@
           "taxonomyTerm": "分类术语",
           "region": "区域"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "页面主题",
+        "description": "仅覆盖此页面的主题。"
+      },
+      {
+        "property": "author",
+        "title": "作者",
+        "description": "最后修改此页面的用户名。"
+      },
+      {
+        "property": "description",
+        "title": "描述",
+        "description": "用于集合和搜索引擎优化的描述。"
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "顺序",
         "description": "相对于同级页面的顺序。"
-      },
-      {
-        "property": "developerTheme",
-        "title": "页面主题",
-        "description": "仅覆盖此页面的主题。"
-      },
-      {
-        "property": "author",
-        "title": "作者",
-        "description": "最后修改此页面的用户名。"
       }
     ]
   }

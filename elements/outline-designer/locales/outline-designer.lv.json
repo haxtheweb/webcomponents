@@ -115,6 +115,7 @@
   "movingPage": "Pārvieto: {title}",
   "newBadge": "Jauna",
   "nothingAbove": "Virs {title} tās līmenī nav lapas, kurā to ievietot.",
+  "tooDeep": "Lapas var ligzdot ne vairāk kā {max} līmeņu dziļumā.",
   "nudgeDone": "Beigt pārvietošanu",
   "options": "Opcijas",
   "outdented": "{title} pārvietota vienu līmeni augstāk",

@@ -1,0 +1,17 @@
+{
+  "title": "Ýitirim sahypa barada habar ber",
+  "tried": "Siz synanyşan salgy",
+  "cameFrom": "Siz nireden geldiňiz",
+  "cameFromNone": "Ýazylyp girizildi ýa-da başga saýtdan baglanyşyk",
+  "pointedAt": "Sizi şu ýere iberen baglanyşyk",
+  "pointHelp": "Hökmany däl: linza açyk wagty, geçen baglanyşygyňyza ýa-da menýu elementine basyň.",
+  "pointNone": "Entek hiç zat saýlanmady",
+  "clearPick": "Arassala",
+  "lookingFor": "Siz näme gözleýärdiňiz?",
+  "lookingHelp": "Birnäçe söz muny düzedýän adama kömek eder.",
+  "send": "Hasabaty GitHub-da aç",
+  "sendHelpSite": "Bu saýtyň repozitoriýasynda täze mesele açýar. Ibermezden öň ony gözden geçirip bilersiňiz.",
+  "sendHelpHax": "haxtheweb/issues-da täze mesele açýar. Ibermezden öň ony gözden geçirip bilersiňiz.",
+  "already": "Eýýäm habar berildimi?",
+  "picked": "Saýlandy: {what}"
+}

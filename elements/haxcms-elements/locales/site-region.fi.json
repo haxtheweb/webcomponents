@@ -1,0 +1,11 @@
+{
+  "header": "Ylätunniste",
+  "sidebarFirst": "Ensimmäinen sivupalkki",
+  "sidebarSecond": "Toinen sivupalkki",
+  "contentTop": "Sisällön yläpuolella",
+  "contentBottom": "Sisällön alapuolella",
+  "footerPrimary": "Alatunniste",
+  "footerSecondary": "Toinen alatunniste",
+  "editRegion": "Muokkaa: {region}",
+  "addToRegion": "Lisää kohteeseen {region}"
+}

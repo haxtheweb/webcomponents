@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "Görsel",
+        "description": "Etkin noktaların gösterdiği SVG görseli."
+      },
+      {
         "property": "label",
         "title": "Etiket",
-        "description": "Görsel haritasının etiketi."
+        "description": "Görsel haritası için etiket."
       },
       {
         "property": "hotspotDetails",
-        "title": "Sıcak nokta ayrıntıları",
-        "description": "Görsel haritasındaki etkileşimli sıcak noktalar."
-      },
-      {
         "title": "Etkin nokta ayrıntıları",
-        "description": "Görsel haritadaki etkileşimli etkin noktalar."
-      },
-      {
-        "property": "src",
-        "title": "Görsel",
-        "description": "Etkin noktaların işaret ettiği SVG görseli."
+        "description": "Görsel haritasındaki etkileşimli etkin noktalar."
       }
     ]
   }

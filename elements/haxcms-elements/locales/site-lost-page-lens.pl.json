@@ -1,0 +1,17 @@
+{
+  "title": "Zgłoś brakującą stronę",
+  "tried": "Adres, którego próbowałeś",
+  "cameFrom": "Skąd przyszedłeś",
+  "cameFromNone": "Wpisany ręcznie lub link z innej witryny",
+  "pointedAt": "Link, który cię tu przysłał",
+  "pointHelp": "Opcjonalnie: z włączoną soczewką stuknij link lub element menu, z którego skorzystałeś.",
+  "pointNone": "Jeszcze nic nie wybrano",
+  "clearPick": "Wyczyść",
+  "lookingFor": "Czego szukałeś?",
+  "lookingHelp": "Kilka słów pomoże osobie, która to naprawi.",
+  "send": "Otwórz zgłoszenie w GitHub",
+  "sendHelpSite": "Otwiera nowe zgłoszenie w repozytorium tej witryny. Możesz je przejrzeć przed wysłaniem.",
+  "sendHelpHax": "Otwiera nowe zgłoszenie w haxtheweb/issues. Możesz je przejrzeć przed wysłaniem.",
+  "already": "Już zgłoszone?",
+  "picked": "Wybrano: {what}"
+}

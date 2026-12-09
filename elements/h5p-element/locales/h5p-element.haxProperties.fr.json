@@ -12,13 +12,9 @@
     ],
     "advanced": [
       {
-        "title": "Ancien code d'intégration iframe",
-        "description": "Uniquement pour d'anciens contenus qui intègrent un iframe H5P depuis un autre site. Laissez vide lorsqu'un fichier .h5p est défini ci-dessus."
-      },
-      {
         "slot": "",
-        "description": "Téléversez ou liez un fichier .h5p. Il est décompressé dans le navigateur ; aucun serveur H5P n'est nécessaire.",
-        "title": "Fichier H5P"
+        "title": "Ancien code d'intégration iframe",
+        "description": "Uniquement pour l'ancien contenu qui intègre un iframe H5P d'un autre site. Laissez vide si un fichier .h5p est défini ci-dessus."
       }
     ]
   }

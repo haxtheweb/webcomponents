@@ -47,5 +47,6 @@
   "fieldAddress": "Adress",
   "editPageDetails": "Säitedetailer änneren",
   "gotIt": "Verstanen",
-  "pageDetailsAnnounce": "Ännerungsmodus. D'Säitedetailer ginn elo tëscht dem Titel an dem Inhalt ugewisen. Wielt se, fir Titel, Status, Spär, Tags an Adress z'änneren."
+  "pageDetailsAnnounce": "Ännerungsmodus. D'Säitedetailer ginn elo tëscht dem Titel an dem Inhalt ugewisen. Wielt se, fir Titel, Status, Spär, Tags an Adress z'änneren.",
+  "savePageAsTemplate": "Säit als Schabloun späicheren"
 }

@@ -236,5 +236,12 @@
   "updates": "التحديثات",
   "uploaded": "مرفوع",
   "uploads": "عمليات الرفع",
-  "warningsCount": "{count} تحذيرات"
+  "warningsCount": "{count} تحذيرات",
+  "extend": "توسيع",
+  "plugins": "الإضافات",
+  "pluginsDescription": "تفعيل الإضافات وإيقافها",
+  "pluginsIntro": "تضيف الإضافات ميزات إلى HAXcms. تفعيل إحداها يفعّل أيضًا ما تتطلبه؛ وتراجع كل تغيير قبل حفظه.",
+  "suppliers": "المورّدون",
+  "suppliersDescription": "التثبيت من مورّدين موثوقين",
+  "suppliersIntro": "أماكن موثوقة لتثبيت الإضافات والـ Kits والسمات منها، وما تقدّمه."
 }

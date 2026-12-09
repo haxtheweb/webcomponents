@@ -1,0 +1,15 @@
+{
+  "mySettings": "Cilësimet e mia",
+  "views": "Shfaq",
+  "character": "Personazhi",
+  "privacy": "Privatësia",
+  "savedOnThisBrowser": "Ruajtur në këtë shfletues",
+  "save": "Ruaj",
+  "cancel": "Anulo",
+  "characterSaved": "Personazhi u ruajt.",
+  "withdrawConfirm": "Të tërhiqen të gjitha zgjedhjet e privatësisë?",
+  "withdrawDetail": "Çdo shërbim kthehet te pyetja paraprake: videot, hartat dhe përmbajtjet e tjera të ngulitura pyesin përsëri para se të ngarkohen.",
+  "withdrawAll": "Tërhiq të gjitha zgjedhjet",
+  "privacyWithdrawn": "Zgjedhjet e privatësisë u tërhoqën. Çdo shërbim do të pyesë përsëri.",
+  "settingsCleared": "Cilësimet e ruajtura u pastruan. HAX është përsëri si në fillim në këtë shfletues."
+}

@@ -1,0 +1,11 @@
+{
+  "header": "Заглавље",
+  "sidebarFirst": "Прва бочна трака",
+  "sidebarSecond": "Друга бочна трака",
+  "contentTop": "Изнад садржаја",
+  "contentBottom": "Испод садржаја",
+  "footerPrimary": "Подножје",
+  "footerSecondary": "Друго подножје",
+  "editRegion": "Уреди {region}",
+  "addToRegion": "Додај у {region}"
+}

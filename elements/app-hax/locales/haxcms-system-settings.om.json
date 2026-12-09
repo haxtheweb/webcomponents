@@ -236,5 +236,12 @@
   "updates": "Haaromsa",
   "uploaded": "Ol fe'ame",
   "uploads": "Ol fe'amoota",
-  "warningsCount": "Akeekkachiisa {count}"
+  "warningsCount": "Akeekkachiisa {count}",
+  "extend": "Babal'isi",
+  "plugins": "Pilagiinota",
+  "pluginsDescription": "Pilagiinota bani fi cufi",
+  "pluginsIntro": "Pilagiinonni HAXcms irratti amaloota dabalu. Tokko banuun waan inni barbaadus ni bana; jijjiirama hunda osoo hin olkaa'amin dura ni gamaaggamta.",
+  "suppliers": "Dhiyeessitoota",
+  "suppliersDescription": "Dhiyeessitoota amanamoo irraa dhaabi",
+  "suppliersIntro": "Bakkeewwan amanamoo pilagiinota, kiitiiwwan fi teemota irraa dhaabbatan, fi waan isaan dhiyeessan."
 }

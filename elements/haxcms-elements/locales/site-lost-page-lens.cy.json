@@ -1,0 +1,17 @@
+{
+  "title": "Rhoi gwybod am dudalen sydd ar goll",
+  "tried": "Cyfeiriad y gwnaethoch roi cynnig arno",
+  "cameFrom": "O ble daethoch chi",
+  "cameFromNone": "Wedi'i deipio, neu ddolen o wefan arall",
+  "pointedAt": "Dolen a'ch anfonodd yma",
+  "pointHelp": "Dewisol: gyda'r lens ymlaen, tapiwch y ddolen neu'r eitem dewislen a ddilynoch chi.",
+  "pointNone": "Dim byd wedi'i ddewis eto",
+  "clearPick": "Clirio",
+  "lookingFor": "Beth oeddech chi'n chwilio amdano?",
+  "lookingHelp": "Mae ychydig eiriau'n helpu pwy bynnag sy'n ei drwsio.",
+  "send": "Agor yr adroddiad ar GitHub",
+  "sendHelpSite": "Yn agor mater newydd yn ystorfa'r wefan hon. Gallwch ei adolygu cyn iddo gael ei anfon.",
+  "sendHelpHax": "Yn agor mater newydd yn haxtheweb/issues. Gallwch ei adolygu cyn iddo gael ei anfon.",
+  "already": "Wedi rhoi gwybod yn barod?",
+  "picked": "Wedi dewis: {what}"
+}

@@ -7,6 +7,8 @@
   "appearanceDescription": "Thema, kleuren en regio's",
   "structure": "Pagina-overzicht",
   "structureDescription": "Pagina's toevoegen, herordenen en nesten",
+  "trash": "Prullenbak",
+  "trashDescription": "Pagina's herstellen die in de afgelopen 30 dagen zijn verwijderd",
   "content": "Inhoud",
   "contentDescription": "Zoeken, filteren en vervangen in alle pagina's",
   "reports": "Dashboard",
@@ -45,6 +47,7 @@
   "palette": "Palet",
   "branding": "Huisstijl",
   "regions": "Regio's",
+  "regionsDescription": "Wat elke regio toont, en waar",
   "aboutCommunity": "HAX en community",
   "aboutTutorials": "Tutorials en handleidingen",
   "aboutApi": "API-koppelingen",
@@ -53,8 +56,8 @@
   "viewsShow": "Tonen",
   "viewsFilter": "Filteren",
   "viewsSort": "Sorteren",
-  "featuresCms": "CMS-functies",
-  "featuresEditor": "Editor-functies",
+  "featuresCms": "CMS",
+  "featuresEditor": "Editor",
   "import": "Importeren",
   "exportPage": "Deze pagina exporteren",
   "exportSite": "Deze site exporteren",
@@ -102,5 +105,7 @@
   "leaveDescription": "Als je nu weggaat, gaan deze wijzigingen verloren, tenzij je ze eerst opslaat.",
   "stay": "Blijven",
   "discardAndLeave": "Negeren en verlaten",
-  "saveAndLeave": "Opslaan en verlaten"
+  "saveAndLeave": "Opslaan en verlaten",
+  "toolbar": "Werkbalk",
+  "siteInfo": "Site-info"
 }

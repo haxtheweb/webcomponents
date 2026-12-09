@@ -1,0 +1,9 @@
+{
+  "label": "Buýruk",
+  "youShouldSee": "Görmeli zadyňyz",
+  "ifItDoesNotMatch": "Gabat gelmese",
+  "copy": "Göçür",
+  "copied": "Göçürildi",
+  "copyFailed": "Göçürip bolmady",
+  "copyCommand": "Buýrugy göçür"
+}

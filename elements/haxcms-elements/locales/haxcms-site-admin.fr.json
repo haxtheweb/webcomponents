@@ -7,6 +7,8 @@
   "appearanceDescription": "Thème, couleurs et régions",
   "structure": "Plan de la page",
   "structureDescription": "Ajouter, réorganiser et imbriquer des pages",
+  "trash": "Corbeille",
+  "trashDescription": "Restaurer les pages supprimées au cours des 30 derniers jours",
   "content": "Contenu",
   "contentDescription": "Rechercher, filtrer et remplacer dans les pages",
   "reports": "Tableau de bord",
@@ -45,6 +47,7 @@
   "palette": "Palette",
   "branding": "Image de marque",
   "regions": "Régions",
+  "regionsDescription": "Ce que chaque région affiche, et où",
   "aboutCommunity": "HAX et la communauté",
   "aboutTutorials": "Tutoriels et guides pratiques",
   "aboutApi": "Liens API",
@@ -53,8 +56,8 @@
   "viewsShow": "Afficher",
   "viewsFilter": "Filtrer",
   "viewsSort": "Trier",
-  "featuresCms": "Fonctionnalités CMS",
-  "featuresEditor": "Fonctionnalités de l'éditeur",
+  "featuresCms": "CMS",
+  "featuresEditor": "Éditeur",
   "import": "Importer",
   "exportPage": "Exporter cette page",
   "exportSite": "Exporter ce site",
@@ -102,5 +105,7 @@
   "leaveDescription": "Si vous quittez maintenant, ces modifications seront perdues sauf si vous les enregistrez d’abord.",
   "stay": "Rester",
   "discardAndLeave": "Abandonner et quitter",
-  "saveAndLeave": "Enregistrer et quitter"
+  "saveAndLeave": "Enregistrer et quitter",
+  "toolbar": "Barre d'outils",
+  "siteInfo": "Infos du site"
 }

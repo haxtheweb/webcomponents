@@ -20,6 +20,33 @@
         "title": "Lebar",
         "description": "Lebar iframe."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Benarkan borang",
+        "description": "Benarkan halaman terbenam menghantar borang."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Benarkan tetingkap timbul",
+        "description": "Benarkan halaman terbenam membuka tetingkap timbul dan tab baharu."
+      },
+      {
+        "property": "allowModals",
+        "title": "Benarkan dialog",
+        "description": "Benarkan halaman terbenam memaparkan dialog amaran, pengesahan dan cetak."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Benarkan muat turun",
+        "description": "Benarkan halaman terbenam memuat turun fail."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Benarkan aplikasi pada komputer ini",
+        "description": "Benarkan halaman terbenam meminta untuk mencapai aplikasi pada komputer atau rangkaian pelawat sendiri, seperti AI setempat. Pelayar akan bertanya kepada pelawat dahulu."
+      }
     ]
   }
 }

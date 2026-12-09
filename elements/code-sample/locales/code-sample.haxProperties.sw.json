@@ -16,7 +16,9 @@
           "xml": "XML",
           "json": "Data ya JSON",
           "yaml": "YAML",
-          "php": "PHP"
+          "php": "PHP",
+          "bash": "Shell ya amri (Bash)",
+          "text": "Maandishi matupu"
         }
       },
       {

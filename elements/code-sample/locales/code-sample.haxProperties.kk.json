@@ -16,7 +16,9 @@
           "xml": "XML",
           "json": "JSON деректері",
           "yaml": "YAML",
-          "php": "PHP"
+          "php": "PHP",
+          "bash": "Командалық қабықша (Bash)",
+          "text": "Қарапайым мәтін"
         }
       },
       {

@@ -7,30 +7,22 @@
     "configure": [
       {
         "property": "question",
-        "title": "問題",
-        "description": "問題の見出し。"
-      },
-      {
-        "property": "answers",
-        "title": "答え",
-        "description": "答えの順序が正しい並びを定義します。",
-        "options": {
-          "": "リスト",
-          "cards": "画像カード"
-        }
-      },
-      {
-        "title": "答え",
-        "description": "答えの順番が正しい並び順になります。"
+        "title": "質問",
+        "description": "質問の見出し。"
       },
       {
         "property": "layout",
         "title": "レイアウト",
-        "description": "リスト：回答を行ごとに縦に並べます。画像カード：折り返して並ぶカードで、それぞれに画像と前へ / 後ろへ移動するボタンがあります。",
+        "description": "リスト：回答を行に積み重ねて表示。画像カード：折り返すカードの列で、各カードに画像と前へ／後ろへ移動ボタンがあります。",
         "options": {
           "": "リスト",
           "cards": "画像カード"
         }
+      },
+      {
+        "property": "answers",
+        "title": "解答",
+        "description": "回答の順序が正しい並び順を定義します。"
       }
     ],
     "advanced": [

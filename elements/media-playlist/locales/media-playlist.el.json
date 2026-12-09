@@ -7,5 +7,21 @@
   "previousItem": "Προηγούμενο στοιχείο",
   "nextItem": "Επόμενο στοιχείο",
   "fullScreen": "Πλήρης οθόνη",
-  "exitFullScreen": "Έξοδος από πλήρη οθόνη"
+  "exitFullScreen": "Έξοδος από πλήρη οθόνη",
+  "previous": "Προηγούμενο",
+  "next": "Επόμενο",
+  "titleCardLabel": "Λίστα αναπαραγωγής · Αρχή",
+  "endCardLabel": "Λίστα αναπαραγωγής · Τέλος",
+  "letsStart": "Ας ξεκινήσουμε",
+  "startOver": "Από την αρχή",
+  "continueOn": "Συνέχεια",
+  "videosCount": "{count} βίντεο",
+  "videosCountOne": "{count} βίντεο",
+  "audioCount": "{count} ηχητικά αποσπάσματα",
+  "audioCountOne": "{count} ηχητικό απόσπασμα",
+  "aboutLength": "περίπου {time}",
+  "hour": "ώρα",
+  "hours": "ώρες",
+  "minute": "λεπτό",
+  "minutes": "λεπτά"
 }

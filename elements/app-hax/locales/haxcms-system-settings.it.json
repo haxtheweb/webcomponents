@@ -236,5 +236,12 @@
   "updates": "Aggiornamenti",
   "uploaded": "Caricati",
   "uploads": "Caricamenti",
-  "warningsCount": "{count} avvisi"
+  "warningsCount": "{count} avvisi",
+  "extend": "Estendi",
+  "plugins": "Plugin",
+  "pluginsDescription": "Attiva e disattiva i plugin",
+  "pluginsIntro": "I plugin aggiungono funzionalità a HAXcms. Attivarne uno attiva anche ciò che richiede; ogni modifica viene rivista prima del salvataggio.",
+  "suppliers": "Fornitori",
+  "suppliersDescription": "Installa da fornitori attendibili",
+  "suppliersIntro": "Luoghi attendibili da cui installare plugin, Kit e temi, e cosa offrono."
 }

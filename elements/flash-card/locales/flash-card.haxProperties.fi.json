@@ -25,7 +25,7 @@
       {
         "property": "imgKeyword",
         "title": "Kuvan hakusana",
-        "description": "Satunnaisen kuvan hakusana. Kuvan lähde ohittaa tämän."
+        "description": "Sana, joka näytetään paikkamerkkikuvassa, kun kuvalähdettä ei ole. Kuvalähde korvaa sen."
       },
       {
         "property": "typeOfAction",

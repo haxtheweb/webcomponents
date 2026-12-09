@@ -47,5 +47,6 @@
   "fieldAddress": "Cyfeiriad",
   "editPageDetails": "Golygu manylion y dudalen",
   "gotIt": "Deall",
-  "pageDetailsAnnounce": "Modd golygu. Mae manylion y dudalen bellach yn cael eu dangos rhwng y teitl a'r cynnwys. Dewiswch nhw i newid y teitl, y statws, y clo, y tagiau a'r cyfeiriad."
+  "pageDetailsAnnounce": "Modd golygu. Mae manylion y dudalen bellach yn cael eu dangos rhwng y teitl a'r cynnwys. Dewiswch nhw i newid y teitl, y statws, y clo, y tagiau a'r cyfeiriad.",
+  "savePageAsTemplate": "Cadw'r dudalen fel templed"
 }

@@ -20,6 +20,33 @@
         "title": "Genişlik",
         "description": "Iframe genişliği."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Formlara izin ver",
+        "description": "Gömülü sayfanın form göndermesine izin ver."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Açılır pencerelere izin ver",
+        "description": "Gömülü sayfanın açılır pencere ve yeni sekme açmasına izin ver."
+      },
+      {
+        "property": "allowModals",
+        "title": "İletişim kutularına izin ver",
+        "description": "Gömülü sayfanın uyarı, onay ve yazdırma iletişim kutuları göstermesine izin ver."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "İndirmelere izin ver",
+        "description": "Gömülü sayfanın dosya indirmesine izin ver."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Bu bilgisayardaki uygulamalara izin ver",
+        "description": "Gömülü sayfanın, yerel bir yapay zekâ gibi ziyaretçinin kendi bilgisayarındaki veya ağındaki uygulamalara erişmek için izin istemesine olanak ver. Tarayıcı önce ziyaretçiye sorar."
+      }
     ]
   }
 }

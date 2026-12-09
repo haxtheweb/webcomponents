@@ -1,0 +1,9 @@
+{
+  "label": "Perintah",
+  "youShouldSee": "Anda seharusnya melihat",
+  "ifItDoesNotMatch": "Jika tidak cocok",
+  "copy": "Salin",
+  "copied": "Disalin",
+  "copyFailed": "Gagal menyalin",
+  "copyCommand": "Salin perintah"
+}

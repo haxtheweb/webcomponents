@@ -25,7 +25,7 @@
       {
         "property": "imgKeyword",
         "title": "Rasm kalit soʻzi",
-        "description": "Tasodifiy rasm kalit soʻzi. Rasm manbasi tomonidan bekor qilinadi."
+        "description": "Rasm manbasi bo‘lmaganda o‘rinbosar rasmda ko‘rsatiladigan so‘z. Rasm manbasi uni almashtiradi."
       },
       {
         "property": "typeOfAction",

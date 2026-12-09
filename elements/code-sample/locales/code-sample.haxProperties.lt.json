@@ -16,7 +16,9 @@
           "xml": "XML",
           "json": "JSON duomenys",
           "yaml": "YAML",
-          "php": "PHP"
+          "php": "PHP",
+          "bash": "Shell (Bash)",
+          "text": "Paprastas tekstas"
         }
       },
       {

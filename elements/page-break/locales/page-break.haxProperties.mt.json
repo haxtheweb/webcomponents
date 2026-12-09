@@ -70,6 +70,11 @@
         "description": "Il-paġni mhux ippubblikati huma moħbija mill-utenti finali."
       },
       {
+        "property": "hideInMenu",
+        "title": "Aħbi fil-menu",
+        "description": "Ħalli din il-paġna barra mill-menus u n-navigazzjoni. B'differenza mit-tneħħija tal-pubblikazzjoni, il-paġna tibqa' pubblika u tiftaħ għal kull min għandu l-URL tagħha."
+      },
+      {
         "property": "locked",
         "title": "Issakkar il-paġna",
         "description": "Issakkar jew iftaħ l-elementi kollha f'din il-paġna."
@@ -85,27 +90,42 @@
         "description": "Slug tal-URL għal din il-paġna."
       },
       {
+        "property": "description",
+        "title": "Deskrizzjoni",
+        "description": "Deskrizzjoni użata fil-kollezzjonijiet u fl-ottimizzazzjoni għall-magni tat-tiftix."
+      },
+      {
         "property": "image",
         "title": "Midja",
         "description": "Midja li tirrappreżenta l-paġna, użata f'xi temi u veduti."
       },
       {
-        "property": "parent",
-        "title": "Ġenitur",
-        "description": "Mogħdija tal-paġna ġenitur."
+        "property": "hideTitle",
+        "title": "Aħbi t-titlu tal-paġna",
+        "description": "It-titlu tal-paġna jidher awtomatikament. Aħbih meta l-paġna tibda bl-intestatura tagħha stess, bħal hero."
+      },
+      {
+        "property": "icon",
+        "title": "Ikona",
+        "description": "Ikona assoċjata ma' din il-paġna fis-sit."
+      },
+      {
+        "property": "accentColor",
+        "title": "Kulur ta' enfasi",
+        "description": "Kulur assoċjat ma' din il-paġna fis-sit."
       },
       {
         "property": "noderefs",
         "title": "Kontenut relatat",
         "description": "Paġni relatati ma' din il-paġna."
+      },
+      {
+        "property": "parent",
+        "title": "Ġenitur",
+        "description": "Mogħdija tal-paġna ġenitur."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Deskrizzjoni",
-        "description": "Deskrizzjoni użata fil-kollezzjonijiet u fl-ottimizzazzjoni għall-magni tat-tiftix."
-      },
       {
         "property": "entityType",
         "title": "Tip ta' entità",
@@ -116,6 +136,21 @@
           "taxonomyTerm": "Terminu tat-tassonomija",
           "region": "Reġjun"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Tema tal-paġna",
+        "description": "Issostitwixxi t-tema għal din il-paġna biss."
+      },
+      {
+        "property": "author",
+        "title": "Awtur",
+        "description": "Isem l-utent tal-aħħar persuna li biddlet din il-paġna."
+      },
+      {
+        "property": "description",
+        "title": "Deskrizzjoni",
+        "description": "Deskrizzjoni użata fil-kollezzjonijiet u fl-ottimizzazzjoni għall-magni tat-tiftix."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Ordni",
         "description": "Ordni meta mqabbla mal-paġni aħwa."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Tema tal-paġna",
-        "description": "Issostitwixxi t-tema għal din il-paġna biss."
-      },
-      {
-        "property": "author",
-        "title": "Awtur",
-        "description": "Isem l-utent tal-aħħar persuna li biddlet din il-paġna."
       }
     ]
   }

@@ -6,8 +6,8 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "nosaukums",
+        "property": "title",
+        "title": "title",
         "description": "Virsraksts, kas tiek rādīts virs kursa modeļa."
       },
       {
@@ -21,21 +21,20 @@
         "description": "Aprakstiet 3D modeli cilvēkiem, kuri to nevar redzēt."
       },
       {
-        "title": "Informācijas apgabals"
+        "slot": "",
+        "title": "Informācijas zona"
       },
       {
-        "title": "Detaļu apgabals"
+        "slot": "detail",
+        "title": "Detaļu zona"
       },
       {
-        "title": "Animācijas apgabals"
+        "slot": "animation",
+        "title": "Animācijas zona"
       },
       {
-        "title": "Zināšanu pārbaudes apgabals"
-      },
-      {
-        "property": "title",
-        "title": "Virsraksts",
-        "description": "Virsraksts, kas tiek rādīts virs kursa modeļa."
+        "slot": "check",
+        "title": "Zināšanu pārbaudes zona"
       }
     ],
     "advanced": [

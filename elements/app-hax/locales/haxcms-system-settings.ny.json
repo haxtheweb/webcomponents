@@ -236,5 +236,12 @@
   "updates": "Zosintha",
   "uploaded": "Zakwezedwa",
   "uploads": "Zokwezedwa",
-  "warningsCount": "Machenjezo {count}"
+  "warningsCount": "Machenjezo {count}",
+  "extend": "Onjezera",
+  "plugins": "Mapulagini",
+  "pluginsDescription": "Yatsani ndi kuzimitsa mapulagini",
+  "pluginsIntro": "Mapulagini amawonjezera mbali ku HAXcms. Kuyatsa imodzi kumayatsanso zomwe ikufuna; mumaonanso kusintha kulikonse kusanasungidwe.",
+  "suppliers": "Ogulitsa",
+  "suppliersDescription": "Ikani kuchokera kwa ogulitsa odalirika",
+  "suppliersIntro": "Malo odalirika oikira mapulagini, ma Kit ndi mitu, ndi zomwe amapereka."
 }

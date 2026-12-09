@@ -8,29 +8,21 @@
       {
         "property": "question",
         "title": "Pertanyaan",
-        "description": "Judul Pertanyaan."
-      },
-      {
-        "property": "answers",
-        "title": "Jawaban",
-        "description": "Urutan jawaban menentukan urutan yang benar.",
-        "options": {
-          "": "Daftar",
-          "cards": "Kartu gambar"
-        }
-      },
-      {
-        "title": "Jawaban",
-        "description": "Urutan jawaban menentukan urutan yang benar."
+        "description": "Judul pertanyaan."
       },
       {
         "property": "layout",
         "title": "Tata letak",
-        "description": "Daftar: jawaban disusun dalam baris. Kartu gambar: deretan kartu yang membungkus, masing-masing dengan gambarnya dan tombol pindah lebih awal / lebih akhir.",
+        "description": "Daftar: jawaban ditumpuk dalam baris. Kartu gambar: deretan kartu yang berpindah ke baris berikutnya, masing-masing dengan gambarnya dan tombol pindah lebih awal / lebih akhir.",
         "options": {
           "": "Daftar",
           "cards": "Kartu gambar"
         }
+      },
+      {
+        "property": "answers",
+        "title": "Jawaban",
+        "description": "Urutan jawaban menentukan urutan yang benar."
       }
     ],
     "advanced": [

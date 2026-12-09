@@ -11,9 +11,28 @@
         "description": "Huk .pptx archivota wischuy, kikillanmanta diapositivakunaman tikrakunqa. Kay campoqa lluqsiq deck.json ñanman churakun."
       },
       {
+        "property": "narration",
+        "title": "Willakuy rimay",
+        "description": "Sapa diapositiva hawapi imatachus ninki chayta grabay utaq churay, munaspaqa WebVTT subtítulo archivowan. Diapositivaqa kikinmanta sut'inchakun chayqa ch'usaqta saqiy."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Mana willakuyniyuq diapositivakunapi segundokuna",
+        "description": "Yachachiy puriptin, mana imapas grabasqa diapositivaqa hayk'a unaytam rikukun. Ch'usaq saqisqa kaptinqa 10."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Willakuypa churakuynin",
+        "description": "Willakuy reproductorqa maypi tiyan: diapositivapa uranpi, utaq hatun pantallakunapi tukuy pantallapipas waqtanpi. Yachaqkunaqa Churakuymanta tikrayta atinku.",
+        "options": {
+          "below": "Diapositivapa uranpi",
+          "side": "Diapositivapa waqtanpi"
+        }
+      },
+      {
         "property": "deckId",
-        "title": "Rikuchiypa id",
-        "description": "Huk p'anqapi huk rikuchiymanta aswan kaqtinlla necesitakun, diapositiva t'inkikuna sapaq kanankupaq"
+        "title": "Deck ID",
+        "description": "Huk p'anqapi huk deckmanta aswan kaptinlla necesitakun, diapositiva linkkuna sapaq kanankupaq"
       }
     ],
     "advanced": [

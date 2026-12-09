@@ -7,5 +7,21 @@
   "previousItem": "An mhír roimhe seo",
   "nextItem": "An chéad mhír eile",
   "fullScreen": "Lánscáileán",
-  "exitFullScreen": "Scoir den lánscáileán"
+  "exitFullScreen": "Scoir den lánscáileán",
+  "previous": "Roimhe seo",
+  "next": "Ar aghaidh",
+  "titleCardLabel": "Seinmliosta · Tús",
+  "endCardLabel": "Seinmliosta · Deireadh",
+  "letsStart": "Tosaímis",
+  "startOver": "Tosaigh arís",
+  "continueOn": "Lean ar aghaidh",
+  "videosCount": "{count} físeán",
+  "videosCountOne": "{count} físeán",
+  "audioCount": "{count} gearrthóg fuaime",
+  "audioCountOne": "{count} ghearrthóg fuaime",
+  "aboutLength": "thart ar {time}",
+  "hour": "uair",
+  "hours": "uair an chloig",
+  "minute": "nóiméad",
+  "minutes": "nóiméid"
 }

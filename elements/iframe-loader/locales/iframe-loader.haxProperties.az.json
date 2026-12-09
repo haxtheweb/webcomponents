@@ -20,6 +20,33 @@
         "title": "En",
         "description": "Iframe eni."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Formalara icazə ver",
+        "description": "Daxil edilmiş səhifəyə formaları göndərməyə icazə verin."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Açılan pəncərələrə icazə ver",
+        "description": "Daxil edilmiş səhifəyə açılan pəncərələr və yeni tablar açmağa icazə verin."
+      },
+      {
+        "property": "allowModals",
+        "title": "Dialoqlara icazə ver",
+        "description": "Daxil edilmiş səhifəyə xəbərdarlıq, təsdiq və çap dialoqlarını göstərməyə icazə verin."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Endirmələrə icazə ver",
+        "description": "Daxil edilmiş səhifəyə faylları endirməyə icazə verin."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Bu kompüterdəki tətbiqlərə icazə ver",
+        "description": "Daxil edilmiş səhifəyə ziyarətçinin öz kompüterində və ya şəbəkəsindəki tətbiqlərə, məsələn lokal süni intellektə, çatmaq üçün icazə istəməyə imkan verin. Brauzer əvvəlcə ziyarətçidən soruşur."
+      }
     ]
   }
 }

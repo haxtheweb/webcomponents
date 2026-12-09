@@ -1,0 +1,17 @@
+{
+  "title": "Een ontbrekende pagina melden",
+  "tried": "Adres dat je probeerde",
+  "cameFrom": "Waar je vandaan kwam",
+  "cameFromNone": "Ingetypt, of een link van een andere site",
+  "pointedAt": "Link die je hierheen stuurde",
+  "pointHelp": "Optioneel: tik met de lens aan op de link of het menu-item dat je volgde.",
+  "pointNone": "Nog niets gekozen",
+  "clearPick": "Wissen",
+  "lookingFor": "Waar was je naar op zoek?",
+  "lookingHelp": "Een paar woorden helpen degene die het oplost.",
+  "send": "Open de melding op GitHub",
+  "sendHelpSite": "Opent een nieuwe issue in de repository van deze site. Je kunt die bekijken voordat hij wordt verzonden.",
+  "sendHelpHax": "Opent een nieuwe issue in haxtheweb/issues. Je kunt die bekijken voordat hij wordt verzonden.",
+  "already": "Al gemeld?",
+  "picked": "Gekozen: {what}"
+}

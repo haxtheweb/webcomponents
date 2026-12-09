@@ -70,6 +70,11 @@
         "description": "Mapeji asina kuburitswa anovigwa kuvashandisi."
       },
       {
+        "property": "hideInMenu",
+        "title": "Viga mumenyu",
+        "description": "Siya peji iri kunze kwemamenyu nekufamba. Kusiyana nekubvisa kuburitswa, peji inoramba iri yeruzhinji uye inovhurika kune chero ani ane URL yayo."
+      },
+      {
         "property": "locked",
         "title": "Kiya peji",
         "description": "Kiya kana kuvhura zvinhu zvose zviri papeji iyi."
@@ -85,37 +90,67 @@
         "description": "Slug yeURL yepeji iyi."
       },
       {
+        "property": "description",
+        "title": "Tsananguro",
+        "description": "Tsananguro inoshandiswa mumaunganidzwa uye mukuvandudza injini dzekutsvaga."
+      },
+      {
         "property": "image",
         "title": "Midhiya",
         "description": "Midhiya inomiririra peji, inoshandiswa mune mamwe madingindira nemaonero."
       },
       {
-        "property": "parent",
-        "title": "Mubereki",
-        "description": "Nzira yepeji yemubereki."
+        "property": "hideTitle",
+        "title": "Viga musoro wepeji",
+        "description": "Musoro wepeji unoratidzwa nekusarudzika. Uvige kana peji ichitanga nemusoro wayo, wakadai sehero."
+      },
+      {
+        "property": "icon",
+        "title": "Aikoni",
+        "description": "Aikoni yakabatana nepeji iyi musaiti."
+      },
+      {
+        "property": "accentColor",
+        "title": "Ruvara rwekusimbisa",
+        "description": "Ruvara rwakabatana nepeji iyi musaiti."
       },
       {
         "property": "noderefs",
-        "title": "Zvirimo zvakabatana",
-        "description": "Mapeji akabatana nepeji iyi."
+        "title": "Zviri mukati zvine hukama",
+        "description": "Mapeji ane hukama nepeji iyi."
+      },
+      {
+        "property": "parent",
+        "title": "Mubereki",
+        "description": "Nzira yepeji yemubereki."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Tsananguro",
-        "description": "Tsananguro inoshandiswa muunganidzo nekuvandudza injini dzekutsvaka (SEO)."
-      },
       {
         "property": "entityType",
         "title": "Mhando yeChinhu",
         "description": "Inova peji kunze kwekunge zvasetwa neimwe nzira.",
         "options": {
-          "page": "Peji (zvakajairwa)",
+          "page": "Peji (yakasarudzika)",
           "taxonomy": "Kurongwa kwemapoka",
-          "taxonomyTerm": "Izwi reKurongwa",
+          "taxonomyTerm": "Izwi rekurongwa kwemapoka",
           "region": "Nharaunda"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Dingindira repeji",
+        "description": "Tsiva dingindira repeji iyi chete."
+      },
+      {
+        "property": "author",
+        "title": "Munyori",
+        "description": "Zita remushandisi wemunhu wekupedzisira kugadzirisa peji iyi."
+      },
+      {
+        "property": "description",
+        "title": "Tsananguro",
+        "description": "Tsananguro inoshandiswa muunganidzo nekuvandudza injini dzekutsvaka (SEO)."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Kurongeka",
         "description": "Kurongeka zvichienderana nemamwe mapeji ehama."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Dingindira repeji",
-        "description": "Tsiva dingindira repeji iyi chete."
-      },
-      {
-        "property": "author",
-        "title": "Munyori",
-        "description": "Zita remushandisi wemunhu wekupedzisira kugadzirisa peji iyi."
       }
     ]
   }

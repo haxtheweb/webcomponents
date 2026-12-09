@@ -4,7 +4,59 @@
     "description": "Unha lista de reprodución que presenta reprodutores de vídeo e audio nun deseño de reprodutor + barra lateral."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Encabezado da tarxeta de título",
+        "description": "Mostra a tarxeta de título; deixa baleiros o encabezado, o texto e a imaxe para non mostrala."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Texto da tarxeta de título"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Imaxe da tarxeta de título"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Descrición da imaxe da tarxeta de título",
+        "description": "O que mostra a imaxe; baleiro cando é decorativa."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Botón da tarxeta de título",
+        "description": "Se está baleiro, \"Comecemos\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Encabezado da tarxeta final",
+        "description": "Mostra a tarxeta final; deixa baleiros o encabezado, o texto e a imaxe para non mostrala."
+      },
+      {
+        "property": "endCardText",
+        "title": "Texto da tarxeta final"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Imaxe da tarxeta final"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Descrición da imaxe da tarxeta final",
+        "description": "O que mostra a imaxe; baleiro cando é decorativa."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Ligazón da tarxeta final",
+        "description": "Onde ir despois. Baleiro: o botón comeza de novo a lista de reprodución."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Botón da tarxeta final",
+        "description": "Se está baleiro, \"Continuar\" se hai ligazón; se non, \"Comezar de novo\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

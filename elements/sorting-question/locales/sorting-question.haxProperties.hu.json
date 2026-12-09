@@ -8,29 +8,21 @@
       {
         "property": "question",
         "title": "Kérdés",
-        "description": "A kérdés fejléce."
-      },
-      {
-        "property": "answers",
-        "title": "Válaszok",
-        "description": "A válaszok sorrendje határozza meg a helyes sorrendet.",
-        "options": {
-          "": "Lista",
-          "cards": "Képkártyák"
-        }
-      },
-      {
-        "title": "Válaszok",
-        "description": "A válaszok sorrendje határozza meg a helyes sorrendet."
+        "description": "Kérdés fejléce."
       },
       {
         "property": "layout",
         "title": "Elrendezés",
-        "description": "Lista: a válaszok sorokba rendezve. Képkártyák: tördelődő kártyasor, mindegyiken a saját képe és korábbra / későbbre mozgató gombok.",
+        "description": "Lista: a válaszok sorokba rendezve. Képkártyák: tördelődő kártyasor, mindegyik a saját képével és előrébb / hátrébb mozgató gombokkal.",
         "options": {
           "": "Lista",
           "cards": "Képkártyák"
         }
+      },
+      {
+        "property": "answers",
+        "title": "Válaszok",
+        "description": "A válaszok sorrendje határozza meg a helyes sorrendet."
       }
     ],
     "advanced": [

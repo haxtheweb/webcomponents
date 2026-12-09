@@ -70,6 +70,11 @@
         "description": "Nepublicētās lapas ir paslēptas no galalietotājiem."
       },
       {
+        "property": "hideInMenu",
+        "title": "Paslēpt izvēlnē",
+        "description": "Neiekļaut šo lapu izvēlnēs un navigācijā. Atšķirībā no publicēšanas atcelšanas lapa paliek publiska un atveras ikvienam, kam ir tās URL."
+      },
+      {
         "property": "locked",
         "title": "Bloķēt lapu",
         "description": "Bloķēt vai atbloķēt visus šīs lapas elementus."
@@ -85,27 +90,42 @@
         "description": "Šīs lapas URL slug."
       },
       {
+        "property": "description",
+        "title": "Apraksts",
+        "description": "Apraksts, ko izmanto kolekcijās un meklētājprogrammu optimizācijā."
+      },
+      {
         "property": "image",
         "title": "Multivide",
         "description": "Lapu raksturojoša multivide, ko izmanto dažos motīvos un skatos."
       },
       {
-        "property": "parent",
-        "title": "Vecāklapa",
-        "description": "Vecāklapas ceļš."
+        "property": "hideTitle",
+        "title": "Slēpt lapas virsrakstu",
+        "description": "Lapas virsraksts pēc noklusējuma tiek rādīts. Paslēpiet to, ja lapa sākas ar savu virsrakstu, piemēram, galveno baneri."
+      },
+      {
+        "property": "icon",
+        "title": "Ikona",
+        "description": "Ar šo lapu vietnē saistītā ikona."
+      },
+      {
+        "property": "accentColor",
+        "title": "Akcenta krāsa",
+        "description": "Ar šo lapu vietnē saistītā krāsa."
       },
       {
         "property": "noderefs",
         "title": "Saistītais saturs",
         "description": "Ar šo lapu saistītās lapas."
+      },
+      {
+        "property": "parent",
+        "title": "Vecāklapa",
+        "description": "Vecāklapas ceļš."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Apraksts",
-        "description": "Apraksts, ko izmanto kolekcijās un meklētājprogrammu optimizācijai."
-      },
       {
         "property": "entityType",
         "title": "Entītijas veids",
@@ -116,6 +136,21 @@
           "taxonomyTerm": "Taksonomijas termins",
           "region": "Reģions"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Lapas motīvs",
+        "description": "Mainīt motīvu tikai šai lapai."
+      },
+      {
+        "property": "author",
+        "title": "Autors",
+        "description": "Tās personas lietotājvārds, kas pēdējā mainīja šo lapu."
+      },
+      {
+        "property": "description",
+        "title": "Apraksts",
+        "description": "Apraksts, ko izmanto kolekcijās un meklētājprogrammu optimizācijai."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Secība",
         "description": "Secība attiecībā pret blakus esošajām lapām."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Lapas motīvs",
-        "description": "Mainīt motīvu tikai šai lapai."
-      },
-      {
-        "property": "author",
-        "title": "Autors",
-        "description": "Tās personas lietotājvārds, kas pēdējā mainīja šo lapu."
       }
     ]
   }

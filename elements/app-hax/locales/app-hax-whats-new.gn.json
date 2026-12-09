@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Mba'e ipyahúva",
+  "whatsNewIn": "Mba'e ipyahúva HAX {version}-pe",
+  "didYouKnow": "Reikuaápa?",
+  "close": "Emboty",
+  "entryOf": "{step} {total}-gui",
+  "goToEntry": "Eho {step}-pe: {title}",
+  "next": "Upeigua",
+  "back": "Tapykue",
+  "done": "Oĩma",
+  "nothingNew": "Ndaipóri gueteri mba'eve ipyahúva. Ehecha jey ñembohekopyahu rire.",
+  "noTips": "Ndaipóri gueteri ñepytyvõ.",
+  "opensInNewTab": "{title} (ojeipe'a tendayke pyahúpe)"
+}

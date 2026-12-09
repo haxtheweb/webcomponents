@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "תמונה",
+        "description": "תמונת SVG שאליה מצביעות הנקודות החמות."
+      },
+      {
         "property": "label",
         "title": "תווית",
         "description": "תווית למפת התמונה."
       },
       {
         "property": "hotspotDetails",
-        "title": "פרטי נקודות חמות",
+        "title": "פרטי נקודה חמה",
         "description": "הנקודות החמות האינטראקטיביות במפת התמונה."
-      },
-      {
-        "title": "פרטי נקודות חמות",
-        "description": "הנקודות החמות האינטראקטיביות במפת התמונה."
-      },
-      {
-        "property": "src",
-        "title": "תמונה",
-        "description": "תמונת SVG שאליה מצביעות הנקודות החמות."
       }
     ]
   }

@@ -11,9 +11,28 @@
         "description": "Deixa anar un fitxer .pptx i es convertirà automàticament en una presentació de diapositives. El camp s'estableix al camí del deck.json resultant."
       },
       {
+        "property": "narration",
+        "title": "Narració",
+        "description": "Enregistreu o pengeu el que dieu sobre cada diapositiva, amb un fitxer de subtítols WebVTT opcional. Deixeu buida una diapositiva si s'explica per si sola."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Segons a les diapositives sense narració",
+        "description": "Quant de temps es manté una diapositiva sense res enregistrat quan es reprodueix la lliçó. 10 si es deixa buit."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Disposició de la narració",
+        "description": "On se situa el reproductor de narració: sota la diapositiva, o al costat en pantalles amples i a pantalla completa. Els alumnes ho poden canviar des de Disposició.",
+        "options": {
+          "below": "Sota la diapositiva",
+          "side": "Al costat de la diapositiva"
+        }
+      },
+      {
         "property": "deckId",
-        "title": "Identificador de la presentació",
-        "description": "Només cal quan una pàgina conté més d'una presentació, perquè els enllaços a diapositives siguin diferents"
+        "title": "Id. de la presentació",
+        "description": "Només cal quan una pàgina conté més d'una presentació, perquè els enllaços a les diapositives siguin diferents"
       }
     ],
     "advanced": [

@@ -47,5 +47,6 @@
   "fieldAddress": "Adres",
   "editPageDetails": "Paginadetails bewerken",
   "gotIt": "Begrepen",
-  "pageDetailsAnnounce": "Bewerkmodus. Paginadetails worden nu getoond tussen de titel en de inhoud. Selecteer ze om de titel, status, vergrendeling, tags en het adres te wijzigen."
+  "pageDetailsAnnounce": "Bewerkmodus. Paginadetails worden nu getoond tussen de titel en de inhoud. Selecteer ze om de titel, status, vergrendeling, tags en het adres te wijzigen.",
+  "savePageAsTemplate": "Pagina opslaan als sjabloon"
 }

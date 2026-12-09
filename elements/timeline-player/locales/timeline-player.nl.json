@@ -1,0 +1,17 @@
+{
+  "timeline": "Tijdlijn",
+  "events": "gebeurtenissen",
+  "bands": "Banden",
+  "slides": "Dia's",
+  "list": "Lijst",
+  "views": "Tijdlijnweergave",
+  "previous": "Vorige",
+  "next": "Volgende",
+  "zoomIn": "Inzoomen",
+  "zoomOut": "Uitzoomen",
+  "overview": "Hele tijdlijn",
+  "detail": "Tijdlijndetail",
+  "eventOf": "Gebeurtenis {n} van {total}",
+  "noEvents": "Voeg een lijst met gebeurtenissen toe, elk met een datum in een time-element en een kop.",
+  "bce": "v.Chr."
+}

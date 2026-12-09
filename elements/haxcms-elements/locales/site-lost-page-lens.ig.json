@@ -1,0 +1,17 @@
+{
+  "title": "Kọọ peeji na-efu",
+  "tried": "Adreesị ị nwalere",
+  "cameFrom": "Ebe i si bịa",
+  "cameFromNone": "Edere ya, ma ọ bụ njikọ si na saịtị ọzọ",
+  "pointedAt": "Njikọ zitere gị ebe a",
+  "pointHelp": "Nhọrọ: mgbe lens gbanyere, pịa njikọ ma ọ bụ ihe menu ị soro.",
+  "pointNone": "Ọ dịbeghị ihe ahọrọ",
+  "clearPick": "Kpochapụ",
+  "lookingFor": "Gịnị ka ị na-achọ?",
+  "lookingHelp": "Okwu ole na ole na-enyere onye ga-edozi ya aka.",
+  "send": "Mepee akụkọ ahụ na GitHub",
+  "sendHelpSite": "Na-emepe okwu ọhụrụ na ebe nchekwa saịtị a. Ị nwere ike inyocha ya tupu e zipụ ya.",
+  "sendHelpHax": "Na-emepe okwu ọhụrụ na haxtheweb/issues. Ị nwere ike inyocha ya tupu e zipụ ya.",
+  "already": "Akọọla ya?",
+  "picked": "Ahọrọ: {what}"
+}

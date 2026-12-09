@@ -16,7 +16,9 @@
           "xml": "XML",
           "json": "Daataa JSON",
           "yaml": "YAML",
-          "php": "PHP"
+          "php": "PHP",
+          "bash": "Shell (Bash)",
+          "text": "Barruu salphaa"
         }
       },
       {

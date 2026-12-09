@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "Wêne",
+        "description": "Wêneyê SVG yê ku xalên çalak nîşanî wê didin."
+      },
+      {
         "property": "label",
         "title": "Etîket",
         "description": "Etîketa nexşeya wêneyê."
       },
       {
         "property": "hotspotDetails",
-        "title": "Hûrguliyên xalên germ",
-        "description": "Xalên germ ên înteraktîf li ser nexşeya wêneyê."
-      },
-      {
-        "title": "Hûrguliyên xala germ",
-        "description": "Xalên germ ên înteraktîf li ser nexşeya wêneyê."
-      },
-      {
-        "property": "src",
-        "title": "Wêne",
-        "description": "Wêneyê SVG yê ku xalên çalak nîşanî wî didin."
+        "title": "Hûrguliyên xala çalak",
+        "description": "Xalên çalak ên înteraktîf li ser nexşeya wêneyê."
       }
     ]
   }

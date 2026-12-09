@@ -6,9 +6,9 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "titulli",
-        "description": "Titulli i shfaqur mbi modelin e kursit."
+        "property": "title",
+        "title": "title",
+        "description": "Titulli që shfaqet mbi modelin e kursit."
       },
       {
         "property": "src",
@@ -18,24 +18,23 @@
       {
         "property": "alt",
         "title": "alt",
-        "description": "Përshkruaje modelin 3D për njerëzit që nuk mund ta shohin."
+        "description": "Përshkruajeni modelin 3D për njerëzit që nuk mund ta shohin."
       },
       {
+        "slot": "",
         "title": "Zona e informacionit"
       },
       {
+        "slot": "detail",
         "title": "Zona e detajeve"
       },
       {
+        "slot": "animation",
         "title": "Zona e animacionit"
       },
       {
+        "slot": "check",
         "title": "Zona e kontrollit të njohurive"
-      },
-      {
-        "property": "title",
-        "title": "Titulli",
-        "description": "Titulli që shfaqet mbi modelin e kursit."
       }
     ],
     "advanced": [

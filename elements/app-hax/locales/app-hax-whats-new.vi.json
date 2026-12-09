@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Có gì mới",
+  "whatsNewIn": "Có gì mới trong HAX {version}",
+  "didYouKnow": "Bạn có biết?",
+  "close": "Đóng",
+  "entryOf": "{step} / {total}",
+  "goToEntry": "Đi tới bước {step}: {title}",
+  "next": "Tiếp",
+  "back": "Quay lại",
+  "done": "Xong",
+  "nothingNew": "Chưa có gì mới. Hãy quay lại sau bản cập nhật tiếp theo.",
+  "noTips": "Chưa có mẹo nào.",
+  "opensInNewTab": "{title} (mở trong thẻ mới)"
+}

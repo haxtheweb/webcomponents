@@ -236,5 +236,12 @@
   "updates": "Izibuyekezo",
   "uploaded": "Kulayishiwe",
   "uploads": "Okulayishiwe",
-  "warningsCount": "Izexwayiso ezingu-{count}"
+  "warningsCount": "Izexwayiso ezingu-{count}",
+  "extend": "Nweba",
+  "plugins": "Ama-plugin",
+  "pluginsDescription": "Vula futhi uvale ama-plugin",
+  "pluginsIntro": "Ama-plugin engeza izici ku-HAXcms. Ukuvula eyodwa kuphinde kuvule lokho ekudingayo; ubuyekeza lonke ushintsho ngaphambi kokuthi lulondolozwe.",
+  "suppliers": "Abahlinzeki",
+  "suppliersDescription": "Faka kusuka kubahlinzeki abathenjwayo",
+  "suppliersIntro": "Izindawo ezithenjwayo zokufaka ama-plugin, ama-Kit nezindikimba, kanye nalokho ezikunikezayo."
 }

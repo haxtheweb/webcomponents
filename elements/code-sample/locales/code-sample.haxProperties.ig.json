@@ -16,7 +16,9 @@
           "xml": "XML",
           "json": "Data JSON",
           "yaml": "YAML",
-          "php": "PHP"
+          "php": "PHP",
+          "bash": "Shell (Bash)",
+          "text": "Ederede nkịtị"
         }
       },
       {

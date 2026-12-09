@@ -4,7 +4,59 @@
     "description": "એક પ્લેલિસ્ટ જે વિડિયો અને ઑડિયો પ્લેયર્સને પ્લેયર + સાઇડબાર લેઆઉટમાં રજૂ કરે છે."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "શીર્ષક કાર્ડનું હેડિંગ",
+        "description": "શીર્ષક કાર્ડ બતાવે છે; કાર્ડ ન જોઈતું હોય તો હેડિંગ, ટેક્સ્ટ અને છબી ખાલી રાખો."
+      },
+      {
+        "property": "titleCardText",
+        "title": "શીર્ષક કાર્ડ ટેક્સ્ટ"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "શીર્ષક કાર્ડ છબી"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "શીર્ષક કાર્ડ છબીનું વર્ણન",
+        "description": "છબી શું બતાવે છે; સુશોભન માટે હોય ત્યારે ખાલી."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "શીર્ષક કાર્ડ બટન",
+        "description": "ખાલી હોય તો \"ચાલો શરૂ કરીએ\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "અંતિમ કાર્ડનું હેડિંગ",
+        "description": "અંતિમ કાર્ડ બતાવે છે; કાર્ડ ન જોઈતું હોય તો હેડિંગ, ટેક્સ્ટ અને છબી ખાલી રાખો."
+      },
+      {
+        "property": "endCardText",
+        "title": "અંતિમ કાર્ડ ટેક્સ્ટ"
+      },
+      {
+        "property": "endCardImage",
+        "title": "અંતિમ કાર્ડ છબી"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "અંતિમ કાર્ડ છબીનું વર્ણન",
+        "description": "છબી શું બતાવે છે; સુશોભન માટે હોય ત્યારે ખાલી."
+      },
+      {
+        "property": "endCardLink",
+        "title": "અંતિમ કાર્ડ લિંક",
+        "description": "આગળ ક્યાં જવું. ખાલી: બટન પ્લેલિસ્ટ ફરીથી શરૂ કરે છે."
+      },
+      {
+        "property": "endCardAction",
+        "title": "અંતિમ કાર્ડ બટન",
+        "description": "ખાલી હોય તો લિંક સાથે \"ચાલુ રાખો\", નહીં તો \"ફરીથી શરૂ કરો\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

@@ -13,7 +13,7 @@
       {
         "property": "statement",
         "title": "Énoncé",
-        "description": "Énoncé qui sera converti en interaction de marquage des mots."
+        "description": "Phrase avec chaque blanc entre [crochets] ; un blanc peut contenir plusieurs mots. Utilisez ~ entre les réponses acceptées ([grand~immense]) et | entre les options de liste déroulante, la bonne en premier ([juste|faux|aussi faux])."
       }
     ],
     "advanced": [

@@ -1,0 +1,17 @@
+{
+  "timeline": "Časová osa",
+  "events": "události",
+  "bands": "Pásy",
+  "slides": "Snímky",
+  "list": "Seznam",
+  "views": "Zobrazení časové osy",
+  "previous": "Předchozí",
+  "next": "Další",
+  "zoomIn": "Přiblížit",
+  "zoomOut": "Oddálit",
+  "overview": "Celá časová osa",
+  "detail": "Detail časové osy",
+  "eventOf": "Událost {n} z {total}",
+  "noEvents": "Přidejte seznam událostí, každou s datem v elementu time a nadpisem.",
+  "bce": "př. n. l."
+}

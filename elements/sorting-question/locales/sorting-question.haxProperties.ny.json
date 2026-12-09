@@ -8,29 +8,21 @@
       {
         "property": "question",
         "title": "Funso",
-        "description": "Mutu wa Funso."
-      },
-      {
-        "property": "answers",
-        "title": "Mayankho",
-        "description": "Ndondomeko ya mayankho imatanthauza kutsatana kolondola.",
-        "options": {
-          "": "Mndandanda",
-          "cards": "Makadi a zithunzi"
-        }
-      },
-      {
-        "title": "Mayankho",
-        "description": "Motsatira mayankho kumatanthauza dongosolo lolondola."
+        "description": "Mutu wa funso."
       },
       {
         "property": "layout",
         "title": "Kakonzedwe",
-        "description": "Mndandanda: mayankho osanjidwa m'mizere. Makhadi a zithunzi: mzere wa makhadi umene umapitirira pansi, iliyonse ili ndi chithunzi chake ndi mabatani osunthira kale / pambuyo.",
+        "description": "Mndandanda: mayankho oyikidwa m'mizere. Makadi azithunzi: mzere wa makadi omwe umapitilira pamzere wotsatira, lililonse ndi chithunzi chake ndi mabatani osunthira kale / pambuyo.",
         "options": {
           "": "Mndandanda",
-          "cards": "Makhadi a zithunzi"
+          "cards": "Makadi azithunzi"
         }
+      },
+      {
+        "property": "answers",
+        "title": "Mayankho",
+        "description": "Dongosolo la mayankho limatanthauza dongosolo lolondola."
       }
     ],
     "advanced": [

@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "රූපය",
+        "description": "හොට්ස්පොට් යොමු කරන SVG රූපය."
+      },
+      {
         "property": "label",
         "title": "ලේබලය",
         "description": "රූප සිතියම සඳහා ලේබලය."
       },
       {
         "property": "hotspotDetails",
-        "title": "උණුසුම් ලක්ෂ්‍ය විස්තර",
-        "description": "රූප සිතියමේ අන්තර්ක්‍රියාකාරී උණුසුම් ලක්ෂ්‍ය."
-      },
-      {
-        "title": "උණුසුම් ස්ථාන විස්තර",
-        "description": "රූප සිතියමේ ඇති අන්තර්ක්‍රියාකාරී උණුසුම් ස්ථාන."
-      },
-      {
-        "property": "src",
-        "title": "රූපය",
-        "description": "හොට්ස්පොට් පෙන්වා දෙන SVG රූපය."
+        "title": "හොට්ස්පොට් විස්තර",
+        "description": "රූප සිතියමේ ඇති අන්තර්ක්‍රියාකාරී හොට්ස්පොට්."
       }
     ]
   }

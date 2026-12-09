@@ -4,7 +4,59 @@
     "description": "רשימת השמעה המציגה נגני וידאו ושמע בפריסת נגן + סרגל צד."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "כותרת כרטיס הפתיחה",
+        "description": "מציג את כרטיס הפתיחה; השאירו את הכותרת, הטקסט והתמונה ריקים כדי לוותר עליו."
+      },
+      {
+        "property": "titleCardText",
+        "title": "טקסט כרטיס הפתיחה"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "תמונת כרטיס הפתיחה"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "תיאור תמונת כרטיס הפתיחה",
+        "description": "מה מופיע בתמונה; ריק כשהיא לקישוט בלבד."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "כפתור כרטיס הפתיחה",
+        "description": "ריק פירושו \"בואו נתחיל\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "כותרת כרטיס הסיום",
+        "description": "מציג את כרטיס הסיום; השאירו את הכותרת, הטקסט והתמונה ריקים כדי לוותר עליו."
+      },
+      {
+        "property": "endCardText",
+        "title": "טקסט כרטיס הסיום"
+      },
+      {
+        "property": "endCardImage",
+        "title": "תמונת כרטיס הסיום"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "תיאור תמונת כרטיס הסיום",
+        "description": "מה מופיע בתמונה; ריק כשהיא לקישוט בלבד."
+      },
+      {
+        "property": "endCardLink",
+        "title": "קישור כרטיס הסיום",
+        "description": "לאן ממשיכים. ריק: הכפתור מתחיל את רשימת ההשמעה מחדש."
+      },
+      {
+        "property": "endCardAction",
+        "title": "כפתור כרטיס הסיום",
+        "description": "ריק פירושו \"המשך\" עם קישור, אחרת \"התחלה מחדש\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

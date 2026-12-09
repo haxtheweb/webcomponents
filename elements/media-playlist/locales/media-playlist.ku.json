@@ -7,5 +7,21 @@
   "previousItem": "Hêmana berê",
   "nextItem": "Hêmana din",
   "fullScreen": "Ekrana tevahî",
-  "exitFullScreen": "Ji ekrana tevahî derkeve"
+  "exitFullScreen": "Ji ekrana tevahî derkeve",
+  "previous": "Berê",
+  "next": "Pêş",
+  "titleCardLabel": "Lîsteya lêdanê · Destpêk",
+  "endCardLabel": "Lîsteya lêdanê · Dawî",
+  "letsStart": "Em dest pê bikin",
+  "startOver": "Ji nû ve dest pê bike",
+  "continueOn": "Bidomîne",
+  "videosCount": "{count} vîdeo",
+  "videosCountOne": "{count} vîdeo",
+  "audioCount": "{count} klîbên dengî",
+  "audioCountOne": "{count} klîba dengî",
+  "aboutLength": "nêzîkî {time}",
+  "hour": "saet",
+  "hours": "saet",
+  "minute": "deqîqe",
+  "minutes": "deqîqe"
 }

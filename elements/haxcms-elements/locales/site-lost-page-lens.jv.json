@@ -1,0 +1,17 @@
+{
+  "title": "Laporake kaca sing ilang",
+  "tried": "Alamat sing kok coba",
+  "cameFrom": "Saka ngendi kowe teka",
+  "cameFromNone": "Diketik, utawa pranala saka situs liya",
+  "pointedAt": "Pranala sing ngirim kowe mrene",
+  "pointHelp": "Opsional: kanthi lensa urip, tutul pranala utawa item menu sing kok tututi.",
+  "pointNone": "Durung ana sing dipilih",
+  "clearPick": "Resiki",
+  "lookingFor": "Kowe nggoleki apa?",
+  "lookingHelp": "Sawetara tembung mbantu sapa wae sing ndandani.",
+  "send": "Bukak laporan ing GitHub",
+  "sendHelpSite": "Mbukak issue anyar ing repositori situs iki. Kowe bisa mriksa sadurunge dikirim.",
+  "sendHelpHax": "Mbukak issue anyar ing haxtheweb/issues. Kowe bisa mriksa sadurunge dikirim.",
+  "already": "Wis dilaporake?",
+  "picked": "Dipilih: {what}"
+}

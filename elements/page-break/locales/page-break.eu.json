@@ -47,5 +47,6 @@
   "fieldAddress": "Helbidea",
   "editPageDetails": "Editatu orriaren xehetasunak",
   "gotIt": "Ulertuta",
-  "pageDetailsAnnounce": "Edizio modua. Orriaren xehetasunak izenburuaren eta edukiaren artean erakusten dira orain. Hautatu izenburua, egoera, blokeoa, etiketak eta helbidea aldatzeko."
+  "pageDetailsAnnounce": "Edizio modua. Orriaren xehetasunak izenburuaren eta edukiaren artean erakusten dira orain. Hautatu izenburua, egoera, blokeoa, etiketak eta helbidea aldatzeko.",
+  "savePageAsTemplate": "Gorde orria txantiloi gisa"
 }

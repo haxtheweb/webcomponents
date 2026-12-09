@@ -115,6 +115,7 @@
   "movingPage": "{title} köçürülür",
   "newBadge": "Yeni",
   "nothingAbove": "{title} səhifəsinin öz səviyyəsində üstündə onu içinə qoymaq üçün səhifə yoxdur.",
+  "tooDeep": "Səhifələr ən çox {max} səviyyə dərinliyində iç-içə yerləşdirilə bilər.",
   "nudgeDone": "Köçürmə bitdi",
   "options": "Seçimlər",
   "outdented": "{title} bir səviyyə xaricə köçürüldü",

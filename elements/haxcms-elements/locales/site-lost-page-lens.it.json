@@ -1,0 +1,17 @@
+{
+  "title": "Segnala una pagina mancante",
+  "tried": "Indirizzo che hai provato",
+  "cameFrom": "Da dove sei arrivato",
+  "cameFromNone": "Digitato, o un link da un altro sito",
+  "pointedAt": "Link che ti ha portato qui",
+  "pointHelp": "Facoltativo: con la lente attiva, tocca il link o la voce di menu che hai seguito.",
+  "pointNone": "Ancora nulla di selezionato",
+  "clearPick": "Cancella",
+  "lookingFor": "Cosa stavi cercando?",
+  "lookingHelp": "Poche parole aiutano chi lo risolverà.",
+  "send": "Apri la segnalazione su GitHub",
+  "sendHelpSite": "Apre una nuova issue nel repository di questo sito. Puoi rivederla prima dell'invio.",
+  "sendHelpHax": "Apre una nuova issue in haxtheweb/issues. Puoi rivederla prima dell'invio.",
+  "already": "Già segnalato?",
+  "picked": "Selezionato: {what}"
+}

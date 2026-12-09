@@ -6,14 +6,14 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "título",
-        "description": "Título mostrado acima do modelo do curso."
+        "property": "title",
+        "title": "title",
+        "description": "Título exibido acima do modelo do curso."
       },
       {
         "property": "src",
         "title": "src",
-        "description": "Endereço do arquivo do modelo 3D (.glb ou .gltf) a mostrar."
+        "description": "Endereço do arquivo de modelo 3D (.glb ou .gltf) a ser exibido."
       },
       {
         "property": "alt",
@@ -21,21 +21,20 @@
         "description": "Descreva o modelo 3D para pessoas que não podem vê-lo."
       },
       {
+        "slot": "",
         "title": "Área de informações"
       },
       {
+        "slot": "detail",
         "title": "Área de detalhes"
       },
       {
+        "slot": "animation",
         "title": "Área de animação"
       },
       {
+        "slot": "check",
         "title": "Área de verificação de conhecimento"
-      },
-      {
-        "property": "title",
-        "title": "Título",
-        "description": "Título exibido acima do modelo do curso."
       }
     ],
     "advanced": [

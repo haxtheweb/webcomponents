@@ -7,6 +7,8 @@
   "appearanceDescription": "Тема, кольори та регіони",
   "structure": "Структура",
   "structureDescription": "Додавання, впорядкування та вкладення сторінок",
+  "trash": "Кошик",
+  "trashDescription": "Відновити сторінки, видалені за останні 30 днів",
   "content": "Контент",
   "contentDescription": "Пошук, фільтрація й заміна на всіх сторінках",
   "reports": "Панель керування",
@@ -45,6 +47,7 @@
   "palette": "Палітра",
   "branding": "Брендинг",
   "regions": "Регіони",
+  "regionsDescription": "Що показує кожна область і де",
   "aboutCommunity": "HAX і спільнота",
   "aboutTutorials": "Посібники та інструкції",
   "aboutApi": "Посилання на API",
@@ -53,8 +56,8 @@
   "viewsShow": "Показати",
   "viewsFilter": "Фільтр",
   "viewsSort": "Сортувати",
-  "featuresCms": "Можливості CMS",
-  "featuresEditor": "Можливості редактора",
+  "featuresCms": "CMS",
+  "featuresEditor": "Редактор",
   "import": "Імпорт",
   "exportPage": "Експортувати цю сторінку",
   "exportSite": "Експортувати цей сайт",
@@ -102,5 +105,7 @@
   "leaveDescription": "Якщо ви підете зараз, ці зміни буде втрачено, якщо ви не збережете їх спочатку.",
   "stay": "Залишитися",
   "discardAndLeave": "Відхилити й вийти",
-  "saveAndLeave": "Зберегти й вийти"
+  "saveAndLeave": "Зберегти й вийти",
+  "toolbar": "Панель інструментів",
+  "siteInfo": "Інформація про сайт"
 }

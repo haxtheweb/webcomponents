@@ -20,6 +20,33 @@
         "title": "Whānui",
         "description": "Whānui o te iframe."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Whakaaetia ngā puka",
+        "description": "Tukua te whārangi kua tāmau kia tuku puka."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Whakaaetia ngā matapihi puta ake",
+        "description": "Tukua te whārangi kua tāmau kia whakatuwhera matapihi puta ake me ngā ripa hou."
+      },
+      {
+        "property": "allowModals",
+        "title": "Whakaaetia ngā kōrerorero",
+        "description": "Tukua te whārangi kua tāmau kia whakaatu kōrerorero whakatūpato, whakaū, tā hoki."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Whakaaetia ngā tikiake",
+        "description": "Tukua te whārangi kua tāmau kia tikiake kōnae."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Whakaaetia ngā taupānga ki tēnei rorohiko",
+        "description": "Tukua te whārangi kua tāmau kia tono ki te toro atu ki ngā taupānga i te rorohiko, i te whatunga rānei o te manuhiri, pērā i tētahi AI ā-rohe. Ka pātai tuatahi te pūtirotiro ki te manuhiri."
+      }
     ]
   }
 }

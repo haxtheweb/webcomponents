@@ -1,0 +1,9 @@
+{
+  "label": "Lệnh",
+  "youShouldSee": "Bạn sẽ thấy",
+  "ifItDoesNotMatch": "Nếu không khớp",
+  "copy": "Sao chép",
+  "copied": "Đã sao chép",
+  "copyFailed": "Sao chép thất bại",
+  "copyCommand": "Sao chép lệnh"
+}

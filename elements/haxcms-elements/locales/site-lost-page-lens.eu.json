@@ -1,0 +1,17 @@
+{
+  "title": "Jakinarazi falta den orri bat",
+  "tried": "Probatu duzun helbidea",
+  "cameFrom": "Nondik etorri zaren",
+  "cameFromNone": "Idatzita, edo beste gune bateko esteka",
+  "pointedAt": "Hona bidali zaituen esteka",
+  "pointHelp": "Aukerakoa: lentea aktibatuta, sakatu jarraitu duzun esteka edo menuko elementua.",
+  "pointNone": "Ez da ezer hautatu oraindik",
+  "clearPick": "Garbitu",
+  "lookingFor": "Zer bilatzen zenuen?",
+  "lookingHelp": "Hitz gutxi batzuek konpontzen duenari laguntzen diote.",
+  "send": "Ireki txostena GitHub-en",
+  "sendHelpSite": "Arazo berri bat irekitzen du gune honen biltegian. Bidali aurretik berrikusi dezakezu.",
+  "sendHelpHax": "Arazo berri bat irekitzen du haxtheweb/issues-en. Bidali aurretik berrikusi dezakezu.",
+  "already": "Jakinarazi da jada?",
+  "picked": "Hautatua: {what}"
+}

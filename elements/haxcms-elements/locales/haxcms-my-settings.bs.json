@@ -1,0 +1,15 @@
+{
+  "mySettings": "Moje postavke",
+  "views": "Prikaži",
+  "character": "Lik",
+  "privacy": "Privatnost",
+  "savedOnThisBrowser": "Sačuvano u ovom pregledniku",
+  "save": "Sačuvaj",
+  "cancel": "Otkaži",
+  "characterSaved": "Lik sačuvan.",
+  "withdrawConfirm": "Povući sve izbore privatnosti?",
+  "withdrawDetail": "Svaka usluga ponovo prvo pita: videozapisi, mape i drugi ugrađeni sadržaji ponovo pitaju prije učitavanja.",
+  "withdrawAll": "Povuci sve izbore",
+  "privacyWithdrawn": "Izbori privatnosti povučeni. Svaka usluga će ponovo pitati.",
+  "settingsCleared": "Sačuvane postavke obrisane. HAX je ponovo kakav je na početku u ovom pregledniku."
+}

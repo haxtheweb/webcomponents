@@ -16,7 +16,9 @@
           "xml": "XML",
           "json": "JSON տվյալներ",
           "yaml": "YAML",
-          "php": "PHP"
+          "php": "PHP",
+          "bash": "Shell (Bash)",
+          "text": "Պարզ տեքստ"
         }
       },
       {

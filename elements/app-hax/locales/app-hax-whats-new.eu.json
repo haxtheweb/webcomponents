@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Berritasunak",
+  "whatsNewIn": "HAX {version} bertsioko berritasunak",
+  "didYouKnow": "Ba al zenekien?",
+  "close": "Itxi",
+  "entryOf": "{step}/{total}",
+  "goToEntry": "Joan {step}. urratsera: {title}",
+  "next": "Hurrengoa",
+  "back": "Atzera",
+  "done": "Eginda",
+  "nothingNew": "Oraindik ez dago ezer berririk. Begiratu berriro hurrengo eguneratzearen ondoren.",
+  "noTips": "Oraindik ez dago aholkurik.",
+  "opensInNewTab": "{title} (fitxa berri batean irekitzen da)"
+}

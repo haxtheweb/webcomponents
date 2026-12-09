@@ -4,7 +4,59 @@
     "description": "Tarree taphachiisaa taphachiiftota viidiyoo fi sagalee bifa taphachiisaa + cinaa keessatti dhiyeessu."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Mata-duree kaardii mata-dureetii",
+        "description": "Kaardii mata-duree agarsiisa; akka hin mul'anneef mata-duree, barreeffama fi suuraa duwwaa dhiisi."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Barreeffama kaardii mata-dureetii"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Suuraa kaardii mata-dureetii"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Ibsa suuraa kaardii mata-dureetii",
+        "description": "Waan suuraan agarsiisu; yoo miidhagina qofa ta'e duwwaa."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Qabduu kaardii mata-dureetii",
+        "description": "Duwwaan \"Haa jalqabnu\" dha."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Mata-duree kaardii dhumaa",
+        "description": "Kaardii dhumaa agarsiisa; akka hin mul'anneef mata-duree, barreeffama fi suuraa duwwaa dhiisi."
+      },
+      {
+        "property": "endCardText",
+        "title": "Barreeffama kaardii dhumaa"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Suuraa kaardii dhumaa"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Ibsa suuraa kaardii dhumaa",
+        "description": "Waan suuraan agarsiisu; yoo miidhagina qofa ta'e duwwaa."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Hidhata kaardii dhumaa",
+        "description": "Itti aansee eessa deemuu. Duwwaa: qabduun tarree taphachiisaa irra deebi'ee jalqaba."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Qabduu kaardii dhumaa",
+        "description": "Duwwaan hidhata waliin \"Itti fufi\" dha, yoo kana hin taane \"Irra deebi'ii jalqabi\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

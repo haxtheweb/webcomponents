@@ -25,7 +25,7 @@
       {
         "property": "imgKeyword",
         "title": "Myndaleitorð",
-        "description": "Leitorð til tilvildarliga mynd. Myndakelda gongur fram um hetta."
+        "description": "Orð, ið verður víst á eini plásshaldaramynd, tá ongin myndakelda er. Myndakeldan kemur í staðin."
       },
       {
         "property": "typeOfAction",

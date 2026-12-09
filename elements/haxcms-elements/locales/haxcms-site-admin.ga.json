@@ -7,6 +7,8 @@
   "appearanceDescription": "Téama, dathanna agus réigiúin",
   "structure": "Struchtúr",
   "structureDescription": "Cuir leathanaigh leis, athordaigh agus neadaigh iad",
+  "trash": "Bruscar",
+  "trashDescription": "Athchóirigh leathanaigh a scriosadh le 30 lá anuas",
   "content": "Ábhar",
   "contentDescription": "Cuardaigh, scag agus ionadaigh ar fud leathanach",
   "reports": "Deais",
@@ -45,6 +47,7 @@
   "palette": "Pailéad",
   "branding": "Brandáil",
   "regions": "Réigiúin",
+  "regionsDescription": "Cad a thaispeánann gach réigiún, agus cá háit",
   "aboutCommunity": "HAX agus an pobal",
   "aboutTutorials": "Teagaisc agus treoracha",
   "aboutApi": "Naisc API",
@@ -53,8 +56,8 @@
   "viewsShow": "Taispeáin",
   "viewsFilter": "Scag",
   "viewsSort": "Sórtáil",
-  "featuresCms": "Gnéithe CMS",
-  "featuresEditor": "Gnéithe eagarthóra",
+  "featuresCms": "CMS",
+  "featuresEditor": "Eagarthóir",
   "import": "Iompórtáil",
   "exportPage": "Easpórtáil an leathanach seo",
   "exportSite": "Easpórtáil an suíomh seo",
@@ -102,5 +105,7 @@
   "leaveDescription": "Má fhágann tú anois, caillfear na hathruithe seo mura sábhálann tú iad ar dtús.",
   "stay": "Fan",
   "discardAndLeave": "Caith uait agus fág",
-  "saveAndLeave": "Sábháil agus fág"
+  "saveAndLeave": "Sábháil agus fág",
+  "toolbar": "Barra uirlisí",
+  "siteInfo": "Eolas an tsuímh"
 }

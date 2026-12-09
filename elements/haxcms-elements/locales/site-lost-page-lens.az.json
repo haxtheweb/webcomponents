@@ -1,0 +1,17 @@
+{
+  "title": "İtkin səhifə barədə bildirin",
+  "tried": "Sınadığınız ünvan",
+  "cameFrom": "Haradan gəldiniz",
+  "cameFromNone": "Əl ilə yazılıb və ya başqa saytdan keçid",
+  "pointedAt": "Sizi bura göndərən keçid",
+  "pointHelp": "İstəyə bağlı: linza aktiv olduqda, izlədiyiniz keçidə və ya menyu elementinə toxunun.",
+  "pointNone": "Hələ heç nə seçilməyib",
+  "clearPick": "Təmizlə",
+  "lookingFor": "Nə axtarırdınız?",
+  "lookingHelp": "Bir neçə söz onu düzəldəcək şəxsə kömək edir.",
+  "send": "Hesabatı GitHub-da açın",
+  "sendHelpSite": "Bu saytın repozitoriyasında yeni məsələ açır. Göndərilməzdən əvvəl onu nəzərdən keçirə bilərsiniz.",
+  "sendHelpHax": "haxtheweb/issues-də yeni məsələ açır. Göndərilməzdən əvvəl onu nəzərdən keçirə bilərsiniz.",
+  "already": "Artıq bildirilib?",
+  "picked": "Seçildi: {what}"
+}

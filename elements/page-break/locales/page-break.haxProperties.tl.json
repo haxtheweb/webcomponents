@@ -70,6 +70,11 @@
         "description": "Nakatago sa mga end user ang mga hindi nai-publish na pahina."
       },
       {
+        "property": "hideInMenu",
+        "title": "Itago sa menu",
+        "description": "Huwag isama ang pahinang ito sa mga menu at nabigasyon. Hindi tulad ng pag-unpublish, nananatiling pampubliko ang pahina at nabubuksan ng sinumang may URL nito."
+      },
+      {
         "property": "locked",
         "title": "I-lock ang pahina",
         "description": "I-lock o i-unlock ang lahat ng elemento sa pahinang ito."
@@ -85,37 +90,67 @@
         "description": "URL slug para sa pahinang ito."
       },
       {
+        "property": "description",
+        "title": "Paglalarawan",
+        "description": "Paglalarawang ginagamit sa mga koleksyon at search engine optimization."
+      },
+      {
         "property": "image",
         "title": "Media",
         "description": "Media na kumakatawan sa pahina, ginagamit sa ilang tema at view."
       },
       {
-        "property": "parent",
-        "title": "Parent",
-        "description": "Path ng parent na pahina."
+        "property": "hideTitle",
+        "title": "Itago ang pamagat ng pahina",
+        "description": "Ipinapakita bilang default ang pamagat ng pahina. Itago ito kapag nagsisimula ang pahina sa sarili nitong pamagat, gaya ng hero banner."
+      },
+      {
+        "property": "icon",
+        "title": "Ikon",
+        "description": "Ikon na nauugnay sa pahinang ito sa site."
+      },
+      {
+        "property": "accentColor",
+        "title": "Pantampok na kulay",
+        "description": "Kulay na nauugnay sa pahinang ito sa site."
       },
       {
         "property": "noderefs",
         "title": "Kaugnay na nilalaman",
         "description": "Mga pahinang kaugnay ng pahinang ito."
+      },
+      {
+        "property": "parent",
+        "title": "Parent",
+        "description": "Path ng parent na pahina."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Paglalarawan",
-        "description": "Paglalarawang ginagamit sa mga koleksyon at sa search engine optimization."
-      },
       {
         "property": "entityType",
         "title": "Uri ng Entity",
         "description": "Pahina ang default maliban kung itinakda nang iba.",
         "options": {
           "page": "Pahina (default)",
-          "taxonomy": "Taxonomy",
-          "taxonomyTerm": "Termino ng Taxonomy",
+          "taxonomy": "Taksonomiya",
+          "taxonomyTerm": "Termino ng taksonomiya",
           "region": "Rehiyon"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Tema ng pahina",
+        "description": "I-override ang tema para sa pahinang ito lamang."
+      },
+      {
+        "property": "author",
+        "title": "May-akda",
+        "description": "Username ng huling taong nagbago sa pahinang ito."
+      },
+      {
+        "property": "description",
+        "title": "Paglalarawan",
+        "description": "Paglalarawang ginagamit sa mga koleksyon at sa search engine optimization."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Pagkakasunod",
         "description": "Pagkakasunod kaugnay ng mga kapatid na pahina."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Tema ng pahina",
-        "description": "I-override ang tema para sa pahinang ito lamang."
-      },
-      {
-        "property": "author",
-        "title": "May-akda",
-        "description": "Username ng huling taong nagbago sa pahinang ito."
       }
     ]
   }

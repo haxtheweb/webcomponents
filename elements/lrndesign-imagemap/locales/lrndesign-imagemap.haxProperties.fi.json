@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "Kuva",
+        "description": "SVG-kuva, johon aktiiviset kohdat osoittavat."
+      },
+      {
         "property": "label",
-        "title": "Nimike",
-        "description": "Kuvakartan nimike."
+        "title": "Nimiö",
+        "description": "Kuvakartan nimiö."
       },
       {
         "property": "hotspotDetails",
-        "title": "Kohdepisteiden tiedot",
-        "description": "Kuvakartan interaktiiviset kohdepisteet."
-      },
-      {
-        "title": "Kohteiden tiedot",
-        "description": "Kuvakartan interaktiiviset kohteet."
-      },
-      {
-        "property": "src",
-        "title": "Kuva",
-        "description": "SVG-kuva, johon kohdepisteet osoittavat."
+        "title": "Aktiivisen kohdan tiedot",
+        "description": "Kuvakartan interaktiiviset aktiiviset kohdat."
       }
     ]
   }

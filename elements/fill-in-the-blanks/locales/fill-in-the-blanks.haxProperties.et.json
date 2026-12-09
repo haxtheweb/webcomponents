@@ -13,7 +13,7 @@
       {
         "property": "statement",
         "title": "Väide",
-        "description": "Väide, millest tehakse sõnade märkimise interaktsioon."
+        "description": "Lause, kus iga lünk on [nurksulgudes]; lünk võib sisaldada mitut sõna. Kasuta ~ aktsepteeritud vastuste vahel ([suur~tohutu]) ja | rippmenüü valikute vahel, õige esimesena ([õige|vale|samuti vale])."
       }
     ],
     "advanced": [

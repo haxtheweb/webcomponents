@@ -1,0 +1,17 @@
+{
+  "title": "Ba da rahoton shafin da ya ɓace",
+  "tried": "Adireshin da ka gwada",
+  "cameFrom": "Inda ka fito",
+  "cameFromNone": "An rubuta, ko hanyar haɗi daga wani shafi",
+  "pointedAt": "Hanyar haɗin da ta kawo ka nan",
+  "pointHelp": "Na zaɓi: tare da ruwan tabarau a kunne, taɓa hanyar haɗi ko abin menu da ka bi.",
+  "pointNone": "Ba a zaɓi komai ba tukuna",
+  "clearPick": "Share",
+  "lookingFor": "Me kake nema?",
+  "lookingHelp": "'Yan kalmomi suna taimaka wa duk wanda zai gyara shi.",
+  "send": "Buɗe rahoton a GitHub",
+  "sendHelpSite": "Yana buɗe sabon issue a ma'ajiyar wannan shafin. Za ka iya duba shi kafin a aika.",
+  "sendHelpHax": "Yana buɗe sabon issue a haxtheweb/issues. Za ka iya duba shi kafin a aika.",
+  "already": "An riga an ba da rahoto?",
+  "picked": "An zaɓa: {what}"
+}

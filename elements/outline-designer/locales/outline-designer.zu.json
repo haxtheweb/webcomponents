@@ -115,6 +115,7 @@
   "movingPage": "Kuhanjiswa i-{title}",
   "newBadge": "Okusha",
   "nothingAbove": "Alikho ikhasi ngenhla kwe-{title} ezingeni lalo ongalifaka ngaphakathi kwalo.",
+  "tooDeep": "Amakhasi angafakwa ngaphakathi kuze kube amazinga angu-{max} kuphela.",
   "nudgeDone": "Kuqediwe ukuhambisa",
   "options": "Izinketho",
   "outdented": "{title} kuphume izinga elilodwa",

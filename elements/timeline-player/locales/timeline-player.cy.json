@@ -1,0 +1,17 @@
+{
+  "timeline": "Llinell amser",
+  "events": "digwyddiadau",
+  "bands": "Bandiau",
+  "slides": "Sleidiau",
+  "list": "Rhestr",
+  "views": "Golwg llinell amser",
+  "previous": "Blaenorol",
+  "next": "Nesaf",
+  "zoomIn": "Chwyddo i mewn",
+  "zoomOut": "Chwyddo allan",
+  "overview": "Llinell amser gyfan",
+  "detail": "Manylion y llinell amser",
+  "eventOf": "Digwyddiad {n} o {total}",
+  "noEvents": "Ychwanegwch restr o ddigwyddiadau, pob un gyda dyddiad mewn elfen time a phennawd.",
+  "bce": "CCC"
+}

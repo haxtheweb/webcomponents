@@ -6,36 +6,35 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "શીર્ષક",
-        "description": "કોર્સ મૉડલની ઉપર બતાવાતું મથાળું."
+        "property": "title",
+        "title": "title",
+        "description": "કોર્સ મોડેલની ઉપર બતાવેલ હેડિંગ."
       },
       {
         "property": "src",
         "title": "src",
-        "description": "બતાવવાની 3D મૉડલ ફાઇલ (.glb અથવા .gltf) નું સરનામું."
+        "description": "બતાવવા માટેની 3D મોડેલ ફાઇલ (.glb અથવા .gltf) નું સરનામું."
       },
       {
         "property": "alt",
         "title": "alt",
-        "description": "જે લોકો 3D મૉડલ જોઈ શકતા નથી તેમના માટે તેનું વર્ણન કરો."
+        "description": "જે લોકો 3D મોડેલ જોઈ શકતા નથી તેમના માટે તેનું વર્ણન કરો."
       },
       {
-        "title": "માહિતી વિસ્તાર"
+        "slot": "",
+        "title": "માહિતી વિભાગ"
       },
       {
-        "title": "વિગતો વિસ્તાર"
+        "slot": "detail",
+        "title": "વિગતો વિભાગ"
       },
       {
-        "title": "એનિમેશન વિસ્તાર"
+        "slot": "animation",
+        "title": "એનિમેશન વિભાગ"
       },
       {
-        "title": "જ્ઞાન ચકાસણી વિસ્તાર"
-      },
-      {
-        "property": "title",
-        "title": "શીર્ષક",
-        "description": "કોર્સ મોડેલની ઉપર દેખાતું મથાળું."
+        "slot": "check",
+        "title": "જ્ઞાન ચકાસણી વિભાગ"
       }
     ],
     "advanced": [

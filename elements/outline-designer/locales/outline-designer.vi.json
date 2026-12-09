@@ -115,6 +115,7 @@
   "movingPage": "Đang di chuyển {title}",
   "newBadge": "Mới",
   "nothingAbove": "Không có trang nào phía trên {title} cùng cấp để đặt nó vào trong.",
+  "tooDeep": "Trang chỉ có thể lồng nhau tối đa {max} cấp.",
   "nudgeDone": "Xong di chuyển",
   "options": "Tùy chọn",
   "outdented": "{title} đã lùi ra một cấp",

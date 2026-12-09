@@ -1,0 +1,15 @@
+{
+  "mySettings": "Mano nustatymai",
+  "views": "Rodyti",
+  "character": "Personažas",
+  "privacy": "Privatumas",
+  "savedOnThisBrowser": "Įrašyta šioje naršyklėje",
+  "save": "Įrašyti",
+  "cancel": "Atšaukti",
+  "characterSaved": "Personažas įrašytas.",
+  "withdrawConfirm": "Atšaukti visus privatumo pasirinkimus?",
+  "withdrawDetail": "Kiekviena paslauga vėl pirmiausia klaus: vaizdo įrašai, žemėlapiai ir kiti įterpiniai vėl paklaus prieš įkeliant.",
+  "withdrawAll": "Atšaukti visus pasirinkimus",
+  "privacyWithdrawn": "Privatumo pasirinkimai atšaukti. Kiekviena paslauga paklaus dar kartą.",
+  "settingsCleared": "Įrašyti nustatymai išvalyti. HAX šioje naršyklėje vėl toks, koks buvo pradžioje."
+}

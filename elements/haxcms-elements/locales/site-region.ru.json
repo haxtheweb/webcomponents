@@ -1,0 +1,11 @@
+{
+  "header": "Шапка",
+  "sidebarFirst": "Первая боковая панель",
+  "sidebarSecond": "Вторая боковая панель",
+  "contentTop": "Над содержимым",
+  "contentBottom": "Под содержимым",
+  "footerPrimary": "Подвал",
+  "footerSecondary": "Второй подвал",
+  "editRegion": "Изменить {region}",
+  "addToRegion": "Добавить в {region}"
+}

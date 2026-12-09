@@ -4,7 +4,59 @@
     "description": "Liis ciyaareed oo soo bandhiga ciyaarayaasha muuqaalka iyo codka qaab ciyaariye iyo bar dhinac ah."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Cinwaanka kaarka bilowga",
+        "description": "Wuxuu muujiyaa kaarka bilowga; ka tag cinwaanka, qoraalka iyo sawirka oo madhan haddii aadan rabin."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Qoraalka kaarka bilowga"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Sawirka kaarka bilowga"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Sharraxaadda sawirka kaarka bilowga",
+        "description": "Waxa sawirku muujinayo; madhan marka uu qurxin yahay."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Badhanka kaarka bilowga",
+        "description": "Madhan waa \"Aan bilowno\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Cinwaanka kaarka dhammaadka",
+        "description": "Wuxuu muujiyaa kaarka dhammaadka; ka tag cinwaanka, qoraalka iyo sawirka oo madhan haddii aadan rabin."
+      },
+      {
+        "property": "endCardText",
+        "title": "Qoraalka kaarka dhammaadka"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Sawirka kaarka dhammaadka"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Sharraxaadda sawirka kaarka dhammaadka",
+        "description": "Waxa sawirku muujinayo; madhan marka uu qurxin yahay."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Xiriiriyaha kaarka dhammaadka",
+        "description": "Halka xigta ee la aado. Madhan: badhanku wuxuu dib u bilaabaa liiska ciyaarta."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Badhanka kaarka dhammaadka",
+        "description": "Madhan waa \"Sii wad\" oo leh xiriiriye, haddii kale \"Dib u bilow\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

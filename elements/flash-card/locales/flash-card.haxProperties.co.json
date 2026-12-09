@@ -25,7 +25,7 @@
       {
         "property": "imgKeyword",
         "title": "Parolla chjave di l'imagine",
-        "description": "Parolla chjave per una imagine à l'azardu. Rimpiazzata da a fonte di l'imagine."
+        "description": "Parolla mostrata nant'à una maghjina di rimpiazzamentu quandu ùn ci hè micca Fonte di a maghjina. A Fonte di a maghjina hà a priurità."
       },
       {
         "property": "typeOfAction",

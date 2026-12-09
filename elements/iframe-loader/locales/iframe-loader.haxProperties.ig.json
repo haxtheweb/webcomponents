@@ -20,6 +20,33 @@
         "title": "Obosara",
         "description": "Obosara iframe."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Kwe ka fọm",
+        "description": "Kwe ka peeji etinyere zipụ fọm."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Kwe ka pop-up",
+        "description": "Kwe ka peeji etinyere mepee pop-up na taabụ ọhụrụ."
+      },
+      {
+        "property": "allowModals",
+        "title": "Kwe ka igbe mkparịta",
+        "description": "Kwe ka peeji etinyere gosi igbe ịdọ aka ná ntị, nkwenye na mbipụta."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Kwe ka nbudata",
+        "description": "Kwe ka peeji etinyere budata faịlụ."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Kwe ka ngwa dị na kọmputa a",
+        "description": "Kwe ka peeji etinyere rịọ iru ngwa dị na kọmputa ma ọ bụ netwọk nke onye ọbịa, dị ka AI mpaghara. Ihe nchọgharị na-ebu ụzọ jụọ onye ọbịa."
+      }
     ]
   }
 }

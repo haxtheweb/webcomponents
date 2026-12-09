@@ -4,7 +4,59 @@
     "description": "אַ שפּיל־רשימה וואָס שטעלט פֿאָר ווידעא־ און אַודיאָ־שפּילערס אין אַ שפּילער + זײַטבאַלקן אויסלייג."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "טיטל־קאַרטל קעפּל",
+        "description": "ווײַזט דאָס טיטל־קאַרטל; לאָזט דאָס קעפּל, טעקסט און בילד ליידיק פֿאַר קיינס."
+      },
+      {
+        "property": "titleCardText",
+        "title": "טיטל־קאַרטל טעקסט"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "טיטל־קאַרטל בילד"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "טיטל־קאַרטל בילד־באַשרײַבונג",
+        "description": "וואָס דאָס בילד ווײַזט; ליידיק ווען עס איז באַצירונג."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "טיטל־קאַרטל קנעפּל",
+        "description": "ליידיק איז \"לאָמיר אָנהייבן\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "סוף־קאַרטל קעפּל",
+        "description": "ווײַזט דאָס סוף־קאַרטל; לאָזט דאָס קעפּל, טעקסט און בילד ליידיק פֿאַר קיינס."
+      },
+      {
+        "property": "endCardText",
+        "title": "סוף־קאַרטל טעקסט"
+      },
+      {
+        "property": "endCardImage",
+        "title": "סוף־קאַרטל בילד"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "סוף־קאַרטל בילד־באַשרײַבונג",
+        "description": "וואָס דאָס בילד ווײַזט; ליידיק ווען עס איז באַצירונג."
+      },
+      {
+        "property": "endCardLink",
+        "title": "סוף־קאַרטל לינק",
+        "description": "וווּ צו גיין ווייטער. ליידיק: דאָס קנעפּל הייבט אָן די שפּיל־ליסטע פֿון נײַעם."
+      },
+      {
+        "property": "endCardAction",
+        "title": "סוף־קאַרטל קנעפּל",
+        "description": "ליידיק איז \"ווייטער\" מיט אַ לינק, אַנדערש \"הייבט אָן פֿון נײַעם\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

@@ -7,6 +7,8 @@
   "appearanceDescription": "Mavzu, ranglar va hududlar",
   "structure": "Tuzilma",
   "structureDescription": "Sahifalarni qo‘shish, qayta tartiblash va ichma-ich joylash",
+  "trash": "Savat",
+  "trashDescription": "Soʻnggi 30 kunda oʻchirilgan sahifalarni tiklash",
   "content": "Mazmun",
   "contentDescription": "Sahifalar bo‘ylab qidirish, filtrlash va almashtirish",
   "reports": "Boshqaruv paneli",
@@ -45,6 +47,7 @@
   "palette": "Palitra",
   "branding": "Brendlash",
   "regions": "Hududlar",
+  "regionsDescription": "Har bir hudud nimani va qayerda koʻrsatadi",
   "aboutCommunity": "HAX va hamjamiyat",
   "aboutTutorials": "Qo‘llanmalar va yo‘riqnomalar",
   "aboutApi": "API havolalari",
@@ -53,8 +56,8 @@
   "viewsShow": "Ko‘rsatish",
   "viewsFilter": "Filtr",
   "viewsSort": "Saralash",
-  "featuresCms": "CMS xususiyatlari",
-  "featuresEditor": "Muharrir xususiyatlari",
+  "featuresCms": "CMS",
+  "featuresEditor": "Muharrir",
   "import": "Import qilish",
   "exportPage": "Ushbu sahifani eksport qilish",
   "exportSite": "Ushbu saytni eksport qilish",
@@ -102,5 +105,7 @@
   "leaveDescription": "Hozir chiqsangiz, avval saqlamasangiz, bu o‘zgarishlar yo‘qoladi.",
   "stay": "Qolish",
   "discardAndLeave": "Tashlab yuborib chiqish",
-  "saveAndLeave": "Saqlab chiqish"
+  "saveAndLeave": "Saqlab chiqish",
+  "toolbar": "Asboblar paneli",
+  "siteInfo": "Sayt maʼlumotlari"
 }

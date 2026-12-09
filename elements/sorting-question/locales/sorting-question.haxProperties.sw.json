@@ -8,29 +8,21 @@
       {
         "property": "question",
         "title": "Swali",
-        "description": "Kichwa cha Swali."
-      },
-      {
-        "property": "answers",
-        "title": "Majibu",
-        "description": "Mpangilio wa majibu unabainisha mfuatano sahihi.",
-        "options": {
-          "": "Orodha",
-          "cards": "Kadi za picha"
-        }
-      },
-      {
-        "title": "Majibu",
-        "description": "Mpangilio wa majibu unafafanua mfuatano sahihi."
+        "description": "Kichwa cha swali."
       },
       {
         "property": "layout",
         "title": "Mpangilio",
-        "description": "Orodha: majibu yamepangwa katika safu. Kadi za picha: safu ya kadi inayoshuka mstari, kila moja na picha yake na vitufe vya kusogeza mapema / baadaye.",
+        "description": "Orodha: majibu yamepangwa katika safu. Kadi za picha: safu ya kadi inayojifunga, kila moja ikiwa na picha yake na vitufe vya kusogeza mapema / baadaye.",
         "options": {
           "": "Orodha",
           "cards": "Kadi za picha"
         }
+      },
+      {
+        "property": "answers",
+        "title": "Majibu",
+        "description": "Mpangilio wa majibu unafafanua mfuatano sahihi."
       }
     ],
     "advanced": [

@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Zvitsva",
+  "whatsNewIn": "Zvitsva muHAX {version}",
+  "didYouKnow": "Waiziva here?",
+  "close": "Vhara",
+  "entryOf": "{step} kubva pa{total}",
+  "goToEntry": "Enda ku{step}: {title}",
+  "next": "Zvinotevera",
+  "back": "Dzokera",
+  "done": "Zvapera",
+  "nothingNew": "Hapana chitsva parizvino. Dzokai mushure mekuvandudzwa kunotevera.",
+  "noTips": "Hapana mazano parizvino.",
+  "opensInNewTab": "{title} (inovhurika mutab itsva)"
+}

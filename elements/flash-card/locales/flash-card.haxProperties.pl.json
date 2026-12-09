@@ -25,7 +25,7 @@
       {
         "property": "imgKeyword",
         "title": "Słowo kluczowe obrazu",
-        "description": "Słowo kluczowe losowego obrazu. Zastępowane przez źródło obrazu."
+        "description": "Słowo wyświetlane na obrazie zastępczym, gdy brak źródła obrazu. Zastępowane przez źródło obrazu."
       },
       {
         "property": "typeOfAction",

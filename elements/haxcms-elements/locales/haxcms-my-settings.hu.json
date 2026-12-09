@@ -1,0 +1,15 @@
+{
+  "mySettings": "Saját beállítások",
+  "views": "Megjelenítés",
+  "character": "Karakter",
+  "privacy": "Adatvédelem",
+  "savedOnThisBrowser": "Ebben a böngészőben mentve",
+  "save": "Mentés",
+  "cancel": "Mégse",
+  "characterSaved": "Karakter mentve.",
+  "withdrawConfirm": "Visszavonod az összes adatvédelmi döntést?",
+  "withdrawDetail": "Minden szolgáltatás újra előbb engedélyt kér: a videók, térképek és más beágyazások betöltés előtt újra rákérdeznek.",
+  "withdrawAll": "Összes döntés visszavonása",
+  "privacyWithdrawn": "Adatvédelmi döntések visszavonva. Minden szolgáltatás újra rákérdez.",
+  "settingsCleared": "Mentett beállítások törölve. A HAX ebben a böngészőben visszaállt a kezdeti állapotba."
+}

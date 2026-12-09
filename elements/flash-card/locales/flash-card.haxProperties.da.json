@@ -25,7 +25,7 @@
       {
         "property": "imgKeyword",
         "title": "Billednøgleord",
-        "description": "Nøgleord til tilfældigt billede. Tilsidesættes af Billedkilde."
+        "description": "Ord, der vises på et pladsholderbillede, når der ikke er nogen billedkilde. Tilsidesættes af billedkilden."
       },
       {
         "property": "typeOfAction",

@@ -1,0 +1,17 @@
+{
+  "timeline": "Templinio",
+  "events": "eventoj",
+  "bands": "Bendoj",
+  "slides": "Lumbildoj",
+  "list": "Listo",
+  "views": "Templinia vido",
+  "previous": "Antaŭa",
+  "next": "Sekva",
+  "zoomIn": "Zomi",
+  "zoomOut": "Malzomi",
+  "overview": "Tuta templinio",
+  "detail": "Templiniaj detaloj",
+  "eventOf": "Evento {n} el {total}",
+  "noEvents": "Aldonu liston de eventoj, ĉiu kun dato en elemento time kaj titolo.",
+  "bce": "a.K."
+}

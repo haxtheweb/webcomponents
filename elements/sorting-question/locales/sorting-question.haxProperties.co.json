@@ -8,29 +8,21 @@
       {
         "property": "question",
         "title": "Dumanda",
-        "description": "Intestatura di a dumanda."
-      },
-      {
-        "property": "answers",
-        "title": "Risposte",
-        "description": "L'ordine di e risposte definisce a sequenza ghjusta.",
-        "options": {
-          "": "Lista",
-          "cards": "Carte cù maghjine"
-        }
-      },
-      {
-        "title": "Risposte",
-        "description": "L'ordine di e risposte definisce a sequenza ghjusta."
+        "description": "Titulu di a quistione."
       },
       {
         "property": "layout",
         "title": "Dispusizione",
-        "description": "Lista: risposte impilate in fila. Carte cù imagine: una fila di carte chì và à a linea, ognuna cù a so imagine è buttoni per spustà prima / dopu.",
+        "description": "Lista: risposte impilate in fila. Carte d'imagine: una fila di carte chì si stende nantu à parechje linee, ognuna cù a so imagine è i buttoni per spiazzà prima / dopu.",
         "options": {
           "": "Lista",
-          "cards": "Carte cù imagine"
+          "cards": "Carte d'imagine"
         }
+      },
+      {
+        "property": "answers",
+        "title": "Risposte",
+        "description": "L'ordine di e risposte definisce a sequenza curretta."
       }
     ],
     "advanced": [

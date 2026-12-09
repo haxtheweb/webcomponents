@@ -20,6 +20,33 @@
         "title": "Szélesség",
         "description": "Az iframe szélessége."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Űrlapok engedélyezése",
+        "description": "A beágyazott oldal elküldhet űrlapokat."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Felugró ablakok engedélyezése",
+        "description": "A beágyazott oldal megnyithat felugró ablakokat és új lapokat."
+      },
+      {
+        "property": "allowModals",
+        "title": "Párbeszédablakok engedélyezése",
+        "description": "A beágyazott oldal megjeleníthet figyelmeztető, megerősítő és nyomtatási párbeszédablakokat."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Letöltések engedélyezése",
+        "description": "A beágyazott oldal letölthet fájlokat."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Alkalmazások engedélyezése ezen a számítógépen",
+        "description": "A beágyazott oldal hozzáférést kérhet a látogató saját számítógépén vagy hálózatán futó alkalmazásokhoz, például egy helyi AI-hoz. A böngésző előbb megkérdezi a látogatót."
+      }
     ]
   }
 }

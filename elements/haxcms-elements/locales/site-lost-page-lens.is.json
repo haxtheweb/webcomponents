@@ -1,0 +1,17 @@
+{
+  "title": "Tilkynna síðu sem vantar",
+  "tried": "Slóð sem þú prófaðir",
+  "cameFrom": "Hvaðan þú komst",
+  "cameFromNone": "Slegið inn, eða tengill frá öðrum vef",
+  "pointedAt": "Tengill sem sendi þig hingað",
+  "pointHelp": "Valfrjálst: með linsuna á, ýttu á tengilinn eða valmyndaratriðið sem þú fylgdir.",
+  "pointNone": "Ekkert valið enn",
+  "clearPick": "Hreinsa",
+  "lookingFor": "Að hverju varstu að leita?",
+  "lookingHelp": "Nokkur orð hjálpa þeim sem lagar þetta.",
+  "send": "Opna tilkynninguna á GitHub",
+  "sendHelpSite": "Opnar nýtt mál í geymslu þessa vefs. Þú getur farið yfir það áður en það er sent.",
+  "sendHelpHax": "Opnar nýtt mál í haxtheweb/issues. Þú getur farið yfir það áður en það er sent.",
+  "already": "Þegar tilkynnt?",
+  "picked": "Valið: {what}"
+}

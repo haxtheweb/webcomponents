@@ -47,5 +47,6 @@
   "fieldAddress": "Adres",
   "editPageDetails": "Sayfa ayrıntılarını düzenle",
   "gotIt": "Anladım",
-  "pageDetailsAnnounce": "Düzenleme modu. Sayfa ayrıntıları artık başlık ile içerik arasında gösteriliyor. Başlığı, durumu, kilidi, etiketleri ve adresi değiştirmek için onları seçin."
+  "pageDetailsAnnounce": "Düzenleme modu. Sayfa ayrıntıları artık başlık ile içerik arasında gösteriliyor. Başlığı, durumu, kilidi, etiketleri ve adresi değiştirmek için onları seçin.",
+  "savePageAsTemplate": "Sayfayı şablon olarak kaydet"
 }

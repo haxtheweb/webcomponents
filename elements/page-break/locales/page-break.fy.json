@@ -47,5 +47,6 @@
   "fieldAddress": "Adres",
   "editPageDetails": "Sidedetails bewurkje",
   "gotIt": "Begrepen",
-  "pageDetailsAnnounce": "Bewurkmodus. Sidedetails steane no tusken de titel en de ynhâld. Selektearje se om de titel, status, it slot, de labels en it adres te feroarjen."
+  "pageDetailsAnnounce": "Bewurkmodus. Sidedetails steane no tusken de titel en de ynhâld. Selektearje se om de titel, status, it slot, de labels en it adres te feroarjen.",
+  "savePageAsTemplate": "Side bewarje as sjabloan"
 }

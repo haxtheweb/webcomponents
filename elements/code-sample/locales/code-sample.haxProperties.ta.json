@@ -16,7 +16,9 @@
           "xml": "XML",
           "json": "JSON தரவு",
           "yaml": "YAML",
-          "php": "PHP"
+          "php": "PHP",
+          "bash": "ஷெல் (Bash)",
+          "text": "வெற்று உரை"
         }
       },
       {

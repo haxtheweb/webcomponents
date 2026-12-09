@@ -33,13 +33,23 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "Vízszintes",
+        "description": "A kép a szöveg mellé kerüljön, ne fölé."
+      },
+      {
+        "property": "clickable",
+        "title": "Az egész kártya a hivatkozás",
+        "description": "Az egész kártya legyen a hivatkozás, a gomb pedig rejtve. Hivatkozás szükséges."
+      },
+      {
         "property": "label",
         "title": "Címke",
-        "description": "A gomb felirata."
+        "description": "Gomb felirata."
       },
       {
         "property": "noArrow",
-        "title": "Nyíl nélkül",
+        "title": "Nincs nyíl",
         "description": "A gomb nyilának elrejtése."
       },
       {
@@ -52,30 +62,6 @@
           "_top": "Legfelső ablak - _top",
           "_parent": "Szülőablak - _parent"
         }
-      },
-      {
-        "title": "Nincs nyíl",
-        "description": "A gomb nyilának elrejtése."
-      },
-      {
-        "title": "Hivatkozás: cél",
-        "description": "Hol nyíljon meg a hivatkozás.",
-        "options": {
-          "": "Ugyanabban az ablakban",
-          "_blank": "Új ablak - _blank",
-          "_top": "Legfelső ablak - _top",
-          "_parent": "Szülőablak - _parent"
-        }
-      },
-      {
-        "property": "horizontal",
-        "title": "Vízszintes",
-        "description": "A kép a szöveg mellé kerül, nem fölé."
-      },
-      {
-        "property": "clickable",
-        "title": "Az egész kártya hivatkozás",
-        "description": "Az egész kártya hivatkozássá válik, a gomb elrejtődik. Hivatkozás szükséges hozzá."
       }
     ],
     "developer": [

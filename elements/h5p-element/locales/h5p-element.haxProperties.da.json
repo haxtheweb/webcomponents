@@ -12,13 +12,9 @@
     ],
     "advanced": [
       {
-        "title": "Ældre iframe-indlejringskode",
-        "description": "Kun til ældre indhold, der indlejrer en H5P-iframe fra et andet websted. Lad feltet stå tomt, når der er angivet en .h5p-fil ovenfor."
-      },
-      {
         "slot": "",
-        "description": "Upload eller link til en .h5p-fil. Den pakkes ud i browseren; der kræves ingen H5P-server.",
-        "title": "H5P-fil"
+        "title": "Ældre iframe-indlejringskode",
+        "description": "Kun til ældre indhold, der indlejrer en H5P-iframe fra et andet websted. Lad stå tomt, når en .h5p-fil er angivet ovenfor."
       }
     ]
   }

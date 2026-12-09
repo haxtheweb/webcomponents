@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "Siq'i",
+        "description": "Hotspotkuna rikuchisqan SVG rikchay."
+      },
+      {
         "property": "label",
-        "title": "Sutichay",
-        "description": "Rikch'a mapapa sutichaynin."
+        "title": "Sutichana",
+        "description": "Rikchay mapapaq sutin."
       },
       {
         "property": "hotspotDetails",
-        "title": "Ruraq chimpukunapa willakuynin",
-        "description": "Rikch'a mapapi ruraq chimpukuna."
-      },
-      {
-        "title": "Punto willaykuna",
-        "description": "Rikch'a mapapi kuyuq puntokuna."
-      },
-      {
-        "property": "src",
-        "title": "Rikch'ay",
-        "description": "Hotspotkuna rikuchisqan SVG rikch'ay."
+        "title": "Hotspotpa willakuyninkuna",
+        "description": "Rikchay mapapi interactivo hotspotkuna."
       }
     ]
   }

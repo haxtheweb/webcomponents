@@ -33,49 +33,35 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "Dina ala",
+        "description": "Tinye foto ahụ n'akụkụ ederede kama n'elu ya."
+      },
+      {
+        "property": "clickable",
+        "title": "Kaadị ahụ niile bụ njikọ",
+        "description": "Mee kaadị ahụ niile ka ọ bụrụ njikọ ma zoo bọtịnụ ahụ. Ọ chọrọ njikọ."
+      },
+      {
         "property": "label",
-        "title": "Akara aha",
-        "description": "Akara aha bọtịnụ."
+        "title": "Akara",
+        "description": "Aha bọtịnụ."
       },
       {
         "property": "noArrow",
-        "title": "Enweghị Akụ",
-        "description": "Zoo akụ bọtịnụ ahụ."
+        "title": "Enweghị akụ",
+        "description": "Zoo akụ bọtịnụ."
       },
       {
         "property": "target",
-        "title": "Njikọ: ebe ọ ga-emepe",
+        "title": "Njikọ: ebe ọ na-aga",
         "description": "Ebe a ga-emepe njikọ ahụ.",
         "options": {
           "": "Otu windo ahụ",
           "_blank": "Windo ọhụrụ - _blank",
           "_top": "Windo kachasị elu - _top",
-          "_parent": "Windo nne - _parent"
-        }
-      },
-      {
-        "title": "Enweghị akụ",
-        "description": "Zoo akụ bọtịnụ."
-      },
-      {
-        "title": "Njikọ: ebe ọ ga-aga",
-        "description": "Ebe a ga-emepe njikọ ahụ.",
-        "options": {
-          "": "Otu windo ahụ",
-          "_blank": "Windo ọhụrụ - _blank",
-          "_top": "Windo elu - _top",
           "_parent": "Windo nne na nna - _parent"
         }
-      },
-      {
-        "property": "horizontal",
-        "title": "Kwụ n'ahịrị",
-        "description": "Tinye onyonyo n'akụkụ ederede kama n'elu ya."
-      },
-      {
-        "property": "clickable",
-        "title": "Kaadị niile bụ njikọ",
-        "description": "Mee kaadị niile ka ọ bụrụ njikọ ma zoo bọtịnụ. Ọ chọrọ njikọ."
       }
     ],
     "developer": [

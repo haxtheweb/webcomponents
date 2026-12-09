@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "Mufananidzo",
+        "description": "Mufananidzo weSVG unonongedzwa nemahotspot."
+      },
+      {
         "property": "label",
-        "title": "Zita",
+        "title": "Chinyorwa",
         "description": "Zita remepu yemufananidzo."
       },
       {
         "property": "hotspotDetails",
-        "title": "Ruzivo rwenzvimbo dzinodyidzana",
-        "description": "Nzvimbo dzinodyidzana pamepu yemufananidzo."
-      },
-      {
-        "title": "Ruzivo rwenzvimbo",
-        "description": "Nzvimbo dzinoshanda pamepu yemufananidzo."
-      },
-      {
-        "property": "src",
-        "title": "Mufananidzo",
-        "description": "Mufananidzo weSVG unonongedzwa nenzvimbo dzinopisa."
+        "title": "Ruzivo rwehotspot",
+        "description": "Mahotspot anodyidzana pamepu yemufananidzo."
       }
     ]
   }

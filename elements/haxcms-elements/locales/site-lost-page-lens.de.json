@@ -1,0 +1,17 @@
+{
+  "title": "Fehlende Seite melden",
+  "tried": "Aufgerufene Adresse",
+  "cameFrom": "Woher du kamst",
+  "cameFromNone": "Eingetippt oder ein Link von einer anderen Website",
+  "pointedAt": "Link, der dich hierher geführt hat",
+  "pointHelp": "Optional: Tippe bei aktivierter Linse auf den Link oder Menüeintrag, dem du gefolgt bist.",
+  "pointNone": "Noch nichts ausgewählt",
+  "clearPick": "Leeren",
+  "lookingFor": "Wonach hast du gesucht?",
+  "lookingHelp": "Ein paar Worte helfen demjenigen, der es behebt.",
+  "send": "Meldung auf GitHub öffnen",
+  "sendHelpSite": "Öffnet ein neues Issue im Repository dieser Website. Du kannst es vor dem Senden prüfen.",
+  "sendHelpHax": "Öffnet ein neues Issue in haxtheweb/issues. Du kannst es vor dem Senden prüfen.",
+  "already": "Schon gemeldet?",
+  "picked": "Ausgewählt: {what}"
+}

@@ -7,6 +7,8 @@
   "appearanceDescription": "ਥੀਮ, ਰੰਗ ਅਤੇ ਖੇਤਰ",
   "structure": "ਢਾਂਚਾ",
   "structureDescription": "ਸਫ਼ੇ ਜੋੜੋ, ਮੁੜ-ਕ੍ਰਮ ਦਿਓ ਅਤੇ ਨੈਸਟ ਕਰੋ",
+  "trash": "ਰੱਦੀ",
+  "trashDescription": "ਪਿਛਲੇ 30 ਦਿਨਾਂ ਵਿੱਚ ਮਿਟਾਏ ਪੰਨੇ ਮੁੜ ਬਹਾਲ ਕਰੋ",
   "content": "ਸਮੱਗਰੀ",
   "contentDescription": "ਸਫ਼ਿਆਂ ਵਿੱਚ ਖੋਜੋ, ਫਿਲਟਰ ਕਰੋ ਅਤੇ ਬਦਲੋ",
   "reports": "ਡੈਸ਼ਬੋਰਡ",
@@ -45,6 +47,7 @@
   "palette": "ਪੈਲੇਟ",
   "branding": "ਬ੍ਰਾਂਡਿੰਗ",
   "regions": "ਖੇਤਰ",
+  "regionsDescription": "ਹਰ ਖੇਤਰ ਕੀ ਵਿਖਾਉਂਦਾ ਹੈ, ਅਤੇ ਕਿੱਥੇ",
   "aboutCommunity": "HAX ਅਤੇ ਭਾਈਚਾਰਾ",
   "aboutTutorials": "ਟਿਊਟੋਰਿਅਲ ਅਤੇ ਕਿਵੇਂ ਕਰੀਏ",
   "aboutApi": "API ਲਿੰਕ",
@@ -53,8 +56,8 @@
   "viewsShow": "ਦਿਖਾਓ",
   "viewsFilter": "ਫਿਲਟਰ",
   "viewsSort": "ਕ੍ਰਮਬੱਧ ਕਰੋ",
-  "featuresCms": "CMS ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ",
-  "featuresEditor": "ਐਡੀਟਰ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ",
+  "featuresCms": "CMS",
+  "featuresEditor": "ਸੰਪਾਦਕ",
   "import": "ਆਯਾਤ",
   "exportPage": "ਇਹ ਪੰਨਾ ਨਿਰਯਾਤ ਕਰੋ",
   "exportSite": "ਇਹ ਸਾਈਟ ਨਿਰਯਾਤ ਕਰੋ",
@@ -102,5 +105,7 @@
   "leaveDescription": "ਜੇ ਤੁਸੀਂ ਹੁਣ ਛੱਡਦੇ ਹੋ, ਤਾਂ ਇਹ ਤਬਦੀਲੀਆਂ ਗੁਆਚ ਜਾਣਗੀਆਂ ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਪਹਿਲਾਂ ਸੰਭਾਲ ਨਾ ਲਓ।",
   "stay": "ਰੁਕੋ",
   "discardAndLeave": "ਛੱਡ ਕੇ ਬਾਹਰ ਜਾਓ",
-  "saveAndLeave": "ਸੰਭਾਲ ਕੇ ਬਾਹਰ ਜਾਓ"
+  "saveAndLeave": "ਸੰਭਾਲ ਕੇ ਬਾਹਰ ਜਾਓ",
+  "toolbar": "ਟੂਲਬਾਰ",
+  "siteInfo": "ਸਾਈਟ ਜਾਣਕਾਰੀ"
 }

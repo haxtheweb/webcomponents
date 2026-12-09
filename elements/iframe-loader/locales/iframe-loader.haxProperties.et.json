@@ -20,6 +20,33 @@
         "title": "Laius",
         "description": "Iframe'i laius."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Luba vormid",
+        "description": "Luba manustatud lehel vorme esitada."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Luba hüpikaknad",
+        "description": "Luba manustatud lehel avada hüpikaknaid ja uusi vahekaarte."
+      },
+      {
+        "property": "allowModals",
+        "title": "Luba dialoogid",
+        "description": "Luba manustatud lehel kuvada hoiatus-, kinnitus- ja printimisdialooge."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Luba allalaadimised",
+        "description": "Luba manustatud lehel faile alla laadida."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Luba selle arvuti rakendused",
+        "description": "Luba manustatud lehel küsida ligipääsu külastaja enda arvuti või võrgu rakendustele, näiteks kohalikule tehisintellektile. Brauser küsib kõigepealt külastajalt."
+      }
     ]
   }
 }

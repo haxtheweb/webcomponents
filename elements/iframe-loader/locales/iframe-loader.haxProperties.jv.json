@@ -20,6 +20,33 @@
         "title": "Amba",
         "description": "Ambane iframe."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Idini formulir",
+        "description": "Idini kaca sing ditempelake ngirim formulir."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Idini pop-up",
+        "description": "Idini kaca sing ditempelake mbukak pop-up lan tab anyar."
+      },
+      {
+        "property": "allowModals",
+        "title": "Idini dialog",
+        "description": "Idini kaca sing ditempelake nampilake dialog peringatan, konfirmasi lan cetak."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Idini undhuhan",
+        "description": "Idini kaca sing ditempelake ngundhuh berkas."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Idini aplikasi ing komputer iki",
+        "description": "Idini kaca sing ditempelake njaluk akses menyang aplikasi ing komputer utawa jaringan pengunjung dhewe, kayata AI lokal. Browser takon marang pengunjung dhisik."
+      }
     ]
   }
 }

@@ -6,14 +6,14 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "titel",
-        "description": "Koptekst toand boppe it kursusmodel."
+        "property": "title",
+        "title": "title",
+        "description": "Kop dy't boppe it kursusmodel werjûn wurdt."
       },
       {
         "property": "src",
         "title": "src",
-        "description": "Adres fan it 3D-modelbestân (.glb of .gltf) om te sjen."
+        "description": "Adres fan it 3D-modelbestân (.glb of .gltf) dat werjûn wurde moat."
       },
       {
         "property": "alt",
@@ -21,21 +21,20 @@
         "description": "Beskriuw it 3D-model foar minsken dy't it net sjen kinne."
       },
       {
+        "slot": "",
         "title": "Ynformaasjegebiet"
       },
       {
+        "slot": "detail",
         "title": "Detailgebiet"
       },
       {
+        "slot": "animation",
         "title": "Animaasjegebiet"
       },
       {
-        "title": "Kennistestgebiet"
-      },
-      {
-        "property": "title",
-        "title": "Titel",
-        "description": "Kopteksje dy't boppe it kursusmodel werjûn wurdt."
+        "slot": "check",
+        "title": "Kennistoetsgebiet"
       }
     ],
     "advanced": [

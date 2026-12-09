@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Yeniliklər",
+  "whatsNewIn": "HAX {version}-da yeniliklər",
+  "didYouKnow": "Bilirdinizmi?",
+  "close": "Bağla",
+  "entryOf": "{step} / {total}",
+  "goToEntry": "{step} addımına keç: {title}",
+  "next": "Növbəti",
+  "back": "Geri",
+  "done": "Hazırdır",
+  "nothingNew": "Hələ yenilik yoxdur. Növbəti yeniləmədən sonra yenidən baxın.",
+  "noTips": "Hələ məsləhət yoxdur.",
+  "opensInNewTab": "{title} (yeni tabda açılır)"
+}

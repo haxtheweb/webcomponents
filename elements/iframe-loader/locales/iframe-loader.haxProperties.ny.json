@@ -20,6 +20,33 @@
         "title": "M'lifupi",
         "description": "M'lifupi mwa iframe."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Lolani mafomu",
+        "description": "Lolani tsamba lophatikizidwa kutumiza mafomu."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Lolani ma pop-up",
+        "description": "Lolani tsamba lophatikizidwa kutsegula ma pop-up ndi ma tabu atsopano."
+      },
+      {
+        "property": "allowModals",
+        "title": "Lolani mabokosi a zokambirana",
+        "description": "Lolani tsamba lophatikizidwa kuwonetsa mabokosi a chenjezo, otsimikizira ndi osindikiza."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Lolani kutsitsa",
+        "description": "Lolani tsamba lophatikizidwa kutsitsa mafayilo."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Lolani mapulogalamu a pakompyuta iyi",
+        "description": "Lolani tsamba lophatikizidwa kupempha kufikira mapulogalamu a pakompyuta kapena netiweki ya mlendo mwini, monga AI ya pafupi. Msakatuli amafunsa mlendo choyamba."
+      }
     ]
   }
 }

@@ -1,0 +1,15 @@
+{
+  "mySettings": "My instellings",
+  "views": "Wys",
+  "character": "Karakter",
+  "privacy": "Privaatheid",
+  "savedOnThisBrowser": "Op hierdie blaaier gestoor",
+  "save": "Stoor",
+  "cancel": "Kanselleer",
+  "characterSaved": "Karakter gestoor.",
+  "withdrawConfirm": "Trek alle privaatheidskeuses terug?",
+  "withdrawDetail": "Elke diens vra weer eers: video's, kaarte en ander inbeddings vra weer voordat hulle laai.",
+  "withdrawAll": "Trek alle keuses terug",
+  "privacyWithdrawn": "Privaatheidskeuses teruggetrek. Elke diens sal weer vra.",
+  "settingsCleared": "Gestoorde instellings uitgevee. HAX is terug soos dit op hierdie blaaier begin."
+}

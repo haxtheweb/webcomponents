@@ -4,7 +4,59 @@
     "description": "Een afspeellijst die video- en audiospelers toont in een indeling met speler en zijbalk."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Kop van titelkaart",
+        "description": "Toont de titelkaart; laat de kop, tekst en afbeelding leeg om er geen te tonen."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Tekst van titelkaart"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Afbeelding van titelkaart"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Beschrijving van titelkaartafbeelding",
+        "description": "Wat de afbeelding toont; leeg als het decoratie is."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Knop van titelkaart",
+        "description": "Leeg is \"Laten we beginnen\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Kop van eindkaart",
+        "description": "Toont de eindkaart; laat de kop, tekst en afbeelding leeg om er geen te tonen."
+      },
+      {
+        "property": "endCardText",
+        "title": "Tekst van eindkaart"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Afbeelding van eindkaart"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Beschrijving van eindkaartafbeelding",
+        "description": "Wat de afbeelding toont; leeg als het decoratie is."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Link van eindkaart",
+        "description": "Waar je hierna heen gaat. Leeg: de knop start de afspeellijst opnieuw."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Knop van eindkaart",
+        "description": "Leeg is \"Doorgaan\" met een link, anders \"Opnieuw beginnen\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

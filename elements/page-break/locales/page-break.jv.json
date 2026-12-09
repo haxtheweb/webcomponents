@@ -47,5 +47,6 @@
   "fieldAddress": "Alamat",
   "editPageDetails": "Owahi rincian kaca",
   "gotIt": "Ngerti",
-  "pageDetailsAnnounce": "Mode ngowahi. Rincian kaca saiki ditampilaké ing antarané irah-irahan lan isi. Pilih kanggo ngowahi irah-irahan, status, kunci, tag lan alamat."
+  "pageDetailsAnnounce": "Mode ngowahi. Rincian kaca saiki ditampilaké ing antarané irah-irahan lan isi. Pilih kanggo ngowahi irah-irahan, status, kunci, tag lan alamat.",
+  "savePageAsTemplate": "Simpen kaca minangka cithakan"
 }

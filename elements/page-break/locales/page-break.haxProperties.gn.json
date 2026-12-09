@@ -70,6 +70,11 @@
         "description": "Kuatiarogue oñemoherakuã'ỹva okañy puruhára pahaguágui."
       },
       {
+        "property": "hideInMenu",
+        "title": "Emokañy menúpe",
+        "description": "Eheja ko kuatiarogue menú ha ñeikundaha'ỹre. Ndaha'éi ñemoherakuã jeipe'aháicha, kuatiarogue opyta opavavépe guarã ha ojepe'a oimeraẽva oguerekóvape iURL."
+      },
+      {
         "property": "locked",
         "title": "Emboty kuatiarogue",
         "description": "Emboty térã embojuruja opaite mba'e ko kuatiaroguépe."
@@ -85,37 +90,67 @@
         "description": "URL slug ko kuatiaroguépe g̃uarã."
       },
       {
+        "property": "description",
+        "title": "Ñemombe'u",
+        "description": "Ñemombe'u ojeporúva aty kuérape ha jeheka motor ñemoporãme."
+      },
+      {
         "property": "image",
         "title": "Mba'erechapyrã",
         "description": "Mba'erechapyrã ohechaukáva kuatiarogue, ojeporúva oĩ ñemohenda ha jehechaukápe."
       },
       {
-        "property": "parent",
-        "title": "Ru",
-        "description": "Kuatiarogue ru rape."
+        "property": "hideTitle",
+        "title": "Emokañy kuatiarogue réra",
+        "description": "Kuatiarogue réra ojehechauka ijypykuéicha. Emokañy kuatiarogue oñepyrũramo iñakãrehegua tee reheve, ha'eháicha peteĩ ta'ãnga tuicha."
+      },
+      {
+        "property": "icon",
+        "title": "Ta'ãnga'i",
+        "description": "Ta'ãnga'i ojoajúva ko kuatiarogue rehe tendápe."
+      },
+      {
+        "property": "accentColor",
+        "title": "Sa'y ojehechakáva",
+        "description": "Sa'y ojoajúva ko kuatiarogue rehe tendápe."
       },
       {
         "property": "noderefs",
-        "title": "Tetepy ojoajúva",
-        "description": "Kuatiarogue ojoajúva ko kuatiarogue ndive."
+        "title": "Tete ojoajúva",
+        "description": "Kuatiarogue ojoajúva ko kuatiarogue rehe."
+      },
+      {
+        "property": "parent",
+        "title": "Ru",
+        "description": "Kuatiarogue ru rape."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Ñemombe'u",
-        "description": "Ñemombe'u ojeporúva ñembyatýpe ha jeheka mbojojaha (SEO) ñemoporãme."
-      },
       {
         "property": "entityType",
         "title": "Mba'e rekoichagua",
         "description": "Ijypykuévape kuatiarogue, ndojemoĩriramo ambuéicha.",
         "options": {
-          "page": "Kuatiarogue (ijypykuéva)",
-          "taxonomy": "Ñemohenda'aty",
-          "taxonomyTerm": "Ñemohenda'aty ñe'ẽ",
+          "page": "Kuatiarogue (ijypykuéicha)",
+          "taxonomy": "Taxonomía",
+          "taxonomyTerm": "Taxonomía ñe'ẽ",
           "region": "Tendaguasu"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Kuatiarogue ñemohenda",
+        "description": "Emyengovia ñemohenda ko kuatiaroguépe añoite."
+      },
+      {
+        "property": "author",
+        "title": "Apohára",
+        "description": "Tapicha omoambue ipaháme ko kuatiarogue puruhára réra."
+      },
+      {
+        "property": "description",
+        "title": "Ñemombe'u",
+        "description": "Ñemombe'u ojeporúva ñembyatýpe ha jeheka mbojojaha (SEO) ñemoporãme."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Ñemohenda",
         "description": "Ñemohenda kuatiarogue ryvy ndive."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Kuatiarogue ñemohenda",
-        "description": "Emyengovia ñemohenda ko kuatiaroguépe añoite."
-      },
-      {
-        "property": "author",
-        "title": "Apohára",
-        "description": "Tapicha omoambue ipaháme ko kuatiarogue puruhára réra."
       }
     ]
   }

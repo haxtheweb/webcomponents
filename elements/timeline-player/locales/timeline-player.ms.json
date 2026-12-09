@@ -1,0 +1,17 @@
+{
+  "timeline": "Garis masa",
+  "events": "peristiwa",
+  "bands": "Jalur",
+  "slides": "Slaid",
+  "list": "Senarai",
+  "views": "Paparan garis masa",
+  "previous": "Sebelumnya",
+  "next": "Seterusnya",
+  "zoomIn": "Zum masuk",
+  "zoomOut": "Zum keluar",
+  "overview": "Seluruh garis masa",
+  "detail": "Butiran garis masa",
+  "eventOf": "Peristiwa {n} daripada {total}",
+  "noEvents": "Tambah senarai peristiwa, setiap satu dengan tarikh dalam elemen time dan tajuk.",
+  "bce": "SM"
+}

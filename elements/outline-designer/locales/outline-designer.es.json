@@ -115,6 +115,7 @@
   "movingPage": "Moviendo {title}",
   "newBadge": "Nueva",
   "nothingAbove": "No hay ninguna página encima de {title} en su nivel donde colocarla.",
+  "tooDeep": "Las páginas se pueden anidar como máximo {max} niveles.",
   "nudgeDone": "Terminar de mover",
   "options": "Opciones",
   "outdented": "{title} subió un nivel",

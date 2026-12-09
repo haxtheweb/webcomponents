@@ -13,7 +13,7 @@
       {
         "property": "statement",
         "title": "Sentensi",
-        "description": "Sentensi itakayobadilishwa kuwa shughuli ya kuweka alama kwenye maneno."
+        "description": "Sentensi yenye kila pengo ndani ya [mabano]; pengo linaweza kubeba maneno kadhaa. Tumia ~ kati ya majibu yanayokubalika ([kubwa~kubwa sana]) na | kati ya chaguo za menyu kunjuzi, sahihi kwanza ([sahihi|si sahihi|pia si sahihi])."
       }
     ],
     "advanced": [

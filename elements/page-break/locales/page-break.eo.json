@@ -47,5 +47,6 @@
   "fieldAddress": "Adreso",
   "editPageDetails": "Redakti paĝajn detalojn",
   "gotIt": "Komprenite",
-  "pageDetailsAnnounce": "Redakta reĝimo. Paĝaj detaloj nun montriĝas inter la titolo kaj la enhavo. Elektu ilin por ŝanĝi la titolon, staton, ŝloson, etikedojn kaj adreson."
+  "pageDetailsAnnounce": "Redakta reĝimo. Paĝaj detaloj nun montriĝas inter la titolo kaj la enhavo. Elektu ilin por ŝanĝi la titolon, staton, ŝloson, etikedojn kaj adreson.",
+  "savePageAsTemplate": "Konservi paĝon kiel ŝablonon"
 }

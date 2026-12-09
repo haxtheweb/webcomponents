@@ -7,5 +7,21 @@
   "previousItem": "Yr eitem flaenorol",
   "nextItem": "Yr eitem nesaf",
   "fullScreen": "Sgrin lawn",
-  "exitFullScreen": "Gadael sgrin lawn"
+  "exitFullScreen": "Gadael sgrin lawn",
+  "previous": "Blaenorol",
+  "next": "Nesaf",
+  "titleCardLabel": "Rhestr chwarae · Dechrau",
+  "endCardLabel": "Rhestr chwarae · Diwedd",
+  "letsStart": "Gadewch i ni ddechrau",
+  "startOver": "Dechrau eto",
+  "continueOn": "Parhau",
+  "videosCount": "{count} fideo",
+  "videosCountOne": "{count} fideo",
+  "audioCount": "{count} clip sain",
+  "audioCountOne": "{count} clip sain",
+  "aboutLength": "tua {time}",
+  "hour": "awr",
+  "hours": "oriau",
+  "minute": "munud",
+  "minutes": "munudau"
 }

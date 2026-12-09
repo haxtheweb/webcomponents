@@ -6,36 +6,35 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
+        "property": "title",
         "title": "title",
         "description": "کورس ماڈل کے اوپر دکھائی جانے والی سرخی۔"
       },
       {
         "property": "src",
         "title": "src",
-        "description": "دکھائی جانے والی 3D ماڈل فائل (.glb یا .gltf) کا پتہ۔"
+        "description": "دکھانے کے لیے 3D ماڈل فائل (.glb یا .gltf) کا پتہ۔"
       },
       {
         "property": "alt",
         "title": "alt",
-        "description": "ان لوگوں کے لیے 3D ماڈل بیان کریں جو اسے نہیں دیکھ سکتے۔"
+        "description": "جو لوگ 3D ماڈل نہیں دیکھ سکتے ان کے لیے اس کی وضاحت کریں۔"
       },
       {
+        "slot": "",
         "title": "معلومات کا حصہ"
       },
       {
+        "slot": "detail",
         "title": "تفصیلات کا حصہ"
       },
       {
+        "slot": "animation",
         "title": "اینیمیشن کا حصہ"
       },
       {
+        "slot": "check",
         "title": "علم کی جانچ کا حصہ"
-      },
-      {
-        "property": "title",
-        "title": "عنوان",
-        "description": "کورس ماڈل کے اوپر دکھائی جانے والی سرخی۔"
       }
     ],
     "advanced": [

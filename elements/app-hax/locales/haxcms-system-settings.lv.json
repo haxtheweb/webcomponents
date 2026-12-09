@@ -236,5 +236,12 @@
   "updates": "Atjauninājumi",
   "uploaded": "Augšupielādēti",
   "uploads": "Augšupielādes",
-  "warningsCount": "Brīdinājumi: {count}"
+  "warningsCount": "Brīdinājumi: {count}",
+  "extend": "Paplašināt",
+  "plugins": "Spraudņi",
+  "pluginsDescription": "Ieslēgt un izslēgt spraudņus",
+  "pluginsIntro": "Spraudņi pievieno HAXcms funkcijas. Ieslēdzot vienu, tiek ieslēgts arī tas, kas tam nepieciešams; jūs pārskatāt katru izmaiņu pirms tās saglabāšanas.",
+  "suppliers": "Piegādātāji",
+  "suppliersDescription": "Instalēt no uzticamiem piegādātājiem",
+  "suppliersIntro": "Uzticamas vietas, no kurām instalēt spraudņus, komplektus un motīvus, un ko tās piedāvā."
 }

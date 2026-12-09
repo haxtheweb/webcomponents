@@ -7,5 +7,21 @@
   "previousItem": "ធាតុមុន",
   "nextItem": "ធាតុបន្ទាប់",
   "fullScreen": "ពេញអេក្រង់",
-  "exitFullScreen": "ចាកចេញពីពេញអេក្រង់"
+  "exitFullScreen": "ចាកចេញពីពេញអេក្រង់",
+  "previous": "មុន",
+  "next": "បន្ទាប់",
+  "titleCardLabel": "បញ្ជីចាក់ · ចាប់ផ្តើម",
+  "endCardLabel": "បញ្ជីចាក់ · បញ្ចប់",
+  "letsStart": "តោះចាប់ផ្តើម",
+  "startOver": "ចាប់ផ្តើមម្តងទៀត",
+  "continueOn": "បន្ត",
+  "videosCount": "វីដេអូ {count}",
+  "videosCountOne": "វីដេអូ {count}",
+  "audioCount": "ឃ្លីបសំឡេង {count}",
+  "audioCountOne": "ឃ្លីបសំឡេង {count}",
+  "aboutLength": "ប្រហែល {time}",
+  "hour": "ម៉ោង",
+  "hours": "ម៉ោង",
+  "minute": "នាទី",
+  "minutes": "នាទី"
 }

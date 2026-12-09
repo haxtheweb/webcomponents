@@ -1,0 +1,11 @@
+{
+  "header": "ส่วนหัว",
+  "sidebarFirst": "แถบด้านข้างแรก",
+  "sidebarSecond": "แถบด้านข้างที่สอง",
+  "contentTop": "เหนือเนื้อหา",
+  "contentBottom": "ใต้เนื้อหา",
+  "footerPrimary": "ส่วนท้าย",
+  "footerSecondary": "ส่วนท้ายที่สอง",
+  "editRegion": "แก้ไข {region}",
+  "addToRegion": "เพิ่มไปยัง {region}"
+}

@@ -20,6 +20,33 @@
         "title": "Ancho",
         "description": "Ancho del iframe."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Permitir formularios",
+        "description": "Permite que la página incrustada envíe formularios."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Permitir ventanas emergentes",
+        "description": "Permite que la página incrustada abra ventanas emergentes y pestañas nuevas."
+      },
+      {
+        "property": "allowModals",
+        "title": "Permitir diálogos",
+        "description": "Permite que la página incrustada muestre diálogos de alerta, confirmación e impresión."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Permitir descargas",
+        "description": "Permite que la página incrustada descargue archivos."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Permitir aplicaciones en este ordenador",
+        "description": "Permite que la página incrustada pida acceso a aplicaciones del propio ordenador o red del visitante, como una IA local. El navegador pregunta primero al visitante."
+      }
     ]
   }
 }

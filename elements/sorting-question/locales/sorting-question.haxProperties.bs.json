@@ -8,29 +8,21 @@
       {
         "property": "question",
         "title": "Pitanje",
-        "description": "Zaglavlje pitanja."
-      },
-      {
-        "property": "answers",
-        "title": "Odgovori",
-        "description": "Redoslijed odgovora određuje ispravan slijed.",
-        "options": {
-          "": "Lista",
-          "cards": "Kartice sa slikama"
-        }
-      },
-      {
-        "title": "Odgovori",
-        "description": "Redoslijed odgovora određuje tačan slijed."
+        "description": "Naslov pitanja."
       },
       {
         "property": "layout",
         "title": "Raspored",
-        "description": "Lista: odgovori složeni u redove. Kartice sa slikama: red kartica koji se prelama, svaka sa svojom slikom i dugmadima za pomjeranje ranije / kasnije.",
+        "description": "Lista: odgovori složeni u redove. Kartice sa slikama: red kartica koji se prelama, svaka sa svojom slikom i dugmadi za pomjeranje ranije / kasnije.",
         "options": {
           "": "Lista",
           "cards": "Kartice sa slikama"
         }
+      },
+      {
+        "property": "answers",
+        "title": "Odgovori",
+        "description": "Redoslijed odgovora određuje ispravan slijed."
       }
     ],
     "advanced": [

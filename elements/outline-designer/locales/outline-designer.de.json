@@ -115,6 +115,7 @@
   "movingPage": "{title} wird verschoben",
   "newBadge": "Neu",
   "nothingAbove": "Über {title} gibt es auf ihrer Ebene keine Seite, in die sie gelegt werden kann.",
+  "tooDeep": "Seiten können höchstens {max} Ebenen tief verschachtelt werden.",
   "nudgeDone": "Verschieben beendet",
   "options": "Optionen",
   "outdented": "{title} eine Ebene nach außen verschoben",

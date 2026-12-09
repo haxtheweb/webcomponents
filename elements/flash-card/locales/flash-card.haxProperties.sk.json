@@ -25,7 +25,7 @@
       {
         "property": "imgKeyword",
         "title": "Kľúčové slovo obrázka",
-        "description": "Kľúčové slovo pre náhodný obrázok. Zdroj obrázka má pred ním prednosť."
+        "description": "Slovo zobrazené na zástupnom obrázku, keď nie je zadaný Zdroj obrázka. Zdroj obrázka ho prepíše."
       },
       {
         "property": "typeOfAction",

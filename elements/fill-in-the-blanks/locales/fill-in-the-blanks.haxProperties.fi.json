@@ -13,7 +13,7 @@
       {
         "property": "statement",
         "title": "Väite",
-        "description": "Väite, joka muunnetaan sanojen merkitsemistehtäväksi."
+        "description": "Lause, jossa jokainen aukko on [hakasulkeissa]; aukossa voi olla useita sanoja. Käytä ~-merkkiä hyväksyttyjen vastausten välissä ([iso~suuri]) ja |-merkkiä pudotusvalikon vaihtoehtojen välissä, oikea ensin ([oikein|väärin|myös väärin])."
       }
     ],
     "advanced": [

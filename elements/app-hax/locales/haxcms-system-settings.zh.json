@@ -236,5 +236,12 @@
   "updates": "更新",
   "uploaded": "已上传",
   "uploads": "上传",
-  "warningsCount": "{count} 个警告"
+  "warningsCount": "{count} 个警告",
+  "extend": "扩展",
+  "plugins": "插件",
+  "pluginsDescription": "开启和关闭插件",
+  "pluginsIntro": "插件为 HAXcms 添加功能。开启某个插件时也会开启它所需的插件；每项更改在保存前都会由你确认。",
+  "suppliers": "供应方",
+  "suppliersDescription": "从受信任的供应方安装",
+  "suppliersIntro": "可以安装插件、Kit 和主题的受信任来源，以及它们提供的内容。"
 }

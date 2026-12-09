@@ -25,7 +25,7 @@
       {
         "property": "imgKeyword",
         "title": "Bild-Stéchwuert",
-        "description": "Stéchwuert fir e Zoufallsbild. Gëtt vun der Bildquell iwwerschriwwen."
+        "description": "Wuert, dat op engem Plazhalterbild gewise gëtt, wann et keng Bildquell gëtt. Gëtt vun der Bildquell iwwerschriwwen."
       },
       {
         "property": "typeOfAction",

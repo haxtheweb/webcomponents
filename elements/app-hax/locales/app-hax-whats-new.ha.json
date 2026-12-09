@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Me ke sabo",
+  "whatsNewIn": "Me ke sabo a HAX {version}",
+  "didYouKnow": "Ka sani?",
+  "close": "Rufe",
+  "entryOf": "{step} cikin {total}",
+  "goToEntry": "Je zuwa {step}: {title}",
+  "next": "Na gaba",
+  "back": "Baya",
+  "done": "An gama",
+  "nothingNew": "Babu wani sabon abu tukuna. Sake dubawa bayan sabuntawa ta gaba.",
+  "noTips": "Babu shawarwari tukuna.",
+  "opensInNewTab": "{title} (yana buɗewa a sabon shafi)"
+}

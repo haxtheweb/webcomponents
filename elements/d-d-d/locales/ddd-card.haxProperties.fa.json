@@ -33,6 +33,16 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "افقی",
+        "description": "قرار دادن تصویر در کنار متن به‌جای بالای آن."
+      },
+      {
+        "property": "clickable",
+        "title": "کل کارت پیوند است",
+        "description": "کل کارت را پیوند کنید و دکمه را پنهان کنید. به یک پیوند نیاز دارد."
+      },
+      {
         "property": "label",
         "title": "برچسب",
         "description": "برچسب دکمه."
@@ -40,42 +50,18 @@
       {
         "property": "noArrow",
         "title": "بدون پیکان",
-        "description": "پیکان دکمه پنهان شود."
+        "description": "پنهان کردن پیکان دکمه."
       },
       {
         "property": "target",
         "title": "پیوند: مقصد",
-        "description": "پیوند کجا باز شود.",
+        "description": "محل باز شدن پیوند.",
         "options": {
           "": "همان پنجره",
-          "_blank": "پنجرهٔ جدید - _blank",
-          "_top": "پنجرهٔ بالایی - _top",
-          "_parent": "پنجرهٔ والد - _parent"
+          "_blank": "پنجره جدید - _blank",
+          "_top": "پنجره بالایی - _top",
+          "_parent": "پنجره والد - _parent"
         }
-      },
-      {
-        "title": "بدون پیکان",
-        "description": "پیکان دکمه را پنهان کن."
-      },
-      {
-        "title": "پیوند: مقصد",
-        "description": "پیوند کجا باز شود.",
-        "options": {
-          "": "همان پنجره",
-          "_blank": "پنجرهٔ جدید - _blank",
-          "_top": "پنجرهٔ بالایی - _top",
-          "_parent": "پنجرهٔ والد - _parent"
-        }
-      },
-      {
-        "property": "horizontal",
-        "title": "افقی",
-        "description": "تصویر را به‌جای بالای متن، کنار آن قرار بده."
-      },
-      {
-        "property": "clickable",
-        "title": "کل کارت پیوند است",
-        "description": "کل کارت را پیوند کن و دکمه را پنهان کن. به یک پیوند نیاز دارد."
       }
     ],
     "developer": [

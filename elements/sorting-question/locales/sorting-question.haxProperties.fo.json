@@ -11,26 +11,18 @@
         "description": "Spurningsyvirskrift."
       },
       {
-        "property": "answers",
-        "title": "Svar",
-        "description": "Raðfylgjan á svarunum ásetur røttu raðfylgjuna.",
-        "options": {
-          "": "Listi",
-          "cards": "Myndakort"
-        }
-      },
-      {
-        "title": "Svar",
-        "description": "Røðin á svarunum ger røttu raðfylgjuna."
-      },
-      {
         "property": "layout",
         "title": "Uppseting",
-        "description": "Listi: svar stablað í røðum. Myndakort: ein røð av kortum, sum brýtur um, hvørt við síni mynd og knøttum til at flyta fyrr / seinni.",
+        "description": "Listi: svar stablað í røðum. Myndaspjøld: ein røð av spjøldum, sum brýtur linju, hvørt við síni mynd og knøttum til at flyta fyrr / seinni.",
         "options": {
           "": "Listi",
-          "cards": "Myndakort"
+          "cards": "Myndaspjøld"
         }
+      },
+      {
+        "property": "answers",
+        "title": "Svar",
+        "description": "Raðfylgja svaranna ásetur røttu raðfylgjuna."
       }
     ],
     "advanced": [

@@ -7,5 +7,21 @@
   "previousItem": "Shayga hore",
   "nextItem": "Shayga xiga",
   "fullScreen": "Shaashad buuxda",
-  "exitFullScreen": "Ka bax shaashadda buuxda"
+  "exitFullScreen": "Ka bax shaashadda buuxda",
+  "previous": "Hore",
+  "next": "Xiga",
+  "titleCardLabel": "Liiska ciyaarta · Bilow",
+  "endCardLabel": "Liiska ciyaarta · Dhammaad",
+  "letsStart": "Aan bilowno",
+  "startOver": "Dib u bilow",
+  "continueOn": "Sii wad",
+  "videosCount": "{count} muuqaal",
+  "videosCountOne": "{count} muuqaal",
+  "audioCount": "{count} qaybood cod ah",
+  "audioCountOne": "{count} qayb cod ah",
+  "aboutLength": "qiyaastii {time}",
+  "hour": "saac",
+  "hours": "saacadood",
+  "minute": "daqiiqad",
+  "minutes": "daqiiqadood"
 }

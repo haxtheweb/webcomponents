@@ -1,0 +1,17 @@
+{
+  "timeline": "Ndandanda ya nthawi",
+  "events": "zochitika",
+  "bands": "Magulu",
+  "slides": "Masilayidi",
+  "list": "Mndandanda",
+  "views": "Mawonekedwe a ndandanda ya nthawi",
+  "previous": "Yapitayo",
+  "next": "Kenako",
+  "zoomIn": "Kulitsani",
+  "zoomOut": "Chepetsani",
+  "overview": "Ndandanda yonse ya nthawi",
+  "detail": "Tsatanetsatane wa ndandanda ya nthawi",
+  "eventOf": "Chochitika {n} mwa {total}",
+  "noEvents": "Onjezani mndandanda wa zochitika, chilichonse chili ndi tsiku mu time element ndi mutu.",
+  "bce": "Kristu asanabadwe"
+}

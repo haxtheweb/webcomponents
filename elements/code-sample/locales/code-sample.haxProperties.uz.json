@@ -16,7 +16,9 @@
           "xml": "XML",
           "json": "JSON maʼlumotlari",
           "yaml": "YAML",
-          "php": "PHP"
+          "php": "PHP",
+          "bash": "Qobiq (Bash)",
+          "text": "Oddiy matn"
         }
       },
       {

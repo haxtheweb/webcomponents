@@ -4,7 +4,59 @@
     "description": "Rondedzero yekuridza inoratidza zviridzi zvevhidhiyo neodhiyo murongedzo wechiridzi nebhari yepadivi."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Musoro wekadhi rekutanga",
+        "description": "Inoratidza kadhi rekutanga; siya musoro, zvinyorwa nemufananidzo zvisina chinhu kana usingarida."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Zvinyorwa zvekadhi rekutanga"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Mufananidzo wekadhi rekutanga"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Tsananguro yemufananidzo wekadhi rekutanga",
+        "description": "Zvinoratidzwa nemufananidzo; hapana chinhu kana uri wekushongedza."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Bhatani rekadhi rekutanga",
+        "description": "Kana pasina chinhu: \"Ngatitange\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Musoro wekadhi rekupedzisira",
+        "description": "Inoratidza kadhi rekupedzisira; siya musoro, zvinyorwa nemufananidzo zvisina chinhu kana usingarida."
+      },
+      {
+        "property": "endCardText",
+        "title": "Zvinyorwa zvekadhi rekupedzisira"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Mufananidzo wekadhi rekupedzisira"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Tsananguro yemufananidzo wekadhi rekupedzisira",
+        "description": "Zvinoratidzwa nemufananidzo; hapana chinhu kana uri wekushongedza."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Link yekadhi rekupedzisira",
+        "description": "Kwekuenda kunotevera. Kana pasina chinhu: bhatani rinotangisa ndandanda yekutamba patsva."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Bhatani rekadhi rekupedzisira",
+        "description": "Kana pasina chinhu: \"Enderera\" ine link, kana zvisina \"Tanga patsva\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

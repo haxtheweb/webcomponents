@@ -70,6 +70,11 @@
         "description": "Amakhasi angapapashwanga afihliwe kubasebenzisi bokugqibela."
       },
       {
+        "property": "hideInMenu",
+        "title": "Fihla kwimenyu",
+        "description": "Shiya eli phepha ngaphandle kweemenyu nokukhangela. Ngokungafaniyo nokungapapashi, iphepha lihlala lisesidlangalaleni kwaye livuleka kuye nabani na one-URL yalo."
+      },
+      {
         "property": "locked",
         "title": "Tshixa ikhasi",
         "description": "Tshixa okanye vula zonke izinto kweli khasi."
@@ -85,37 +90,67 @@
         "description": "I-slug ye-URL yeli khasi."
       },
       {
+        "property": "description",
+        "title": "Inkcazo",
+        "description": "Inkcazo esetyenziswa kwiingqokelela nakuphuculo lweenjini zokukhangela."
+      },
+      {
         "property": "image",
         "title": "Imidiya",
         "description": "Imidiya emele ikhasi, esetyenziswa kweminye imixholo nemiboniso."
       },
       {
-        "property": "parent",
-        "title": "Umzali",
-        "description": "Indlela yekhasi elingumzali."
+        "property": "hideTitle",
+        "title": "Fihla isihloko sephepha",
+        "description": "Isihloko sephepha siboniswa ngokungagqibekanga. Sifihle xa iphepha liqala ngesihloko salo, njenge-hero."
+      },
+      {
+        "property": "icon",
+        "title": "Iayikhoni",
+        "description": "Iayikhoni enxulumene neli phepha kwisayithi."
+      },
+      {
+        "property": "accentColor",
+        "title": "Umbala wogxininiso",
+        "description": "Umbala onxulumene neli phepha kwisayithi."
       },
       {
         "property": "noderefs",
         "title": "Umxholo onxulumeneyo",
-        "description": "Amakhasi anxulumene neli khasi."
+        "description": "Amaphepha anxulumene neli phepha."
+      },
+      {
+        "property": "parent",
+        "title": "Umzali",
+        "description": "Indlela yekhasi elingumzali."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Inkcazelo",
-        "description": "Inkcazelo esetyenziswa kwiingqokelela nakuphuculo lweenjini zokukhangela."
-      },
       {
         "property": "entityType",
         "title": "Uhlobo lweNto",
         "description": "Ngokungagqibekanga likhasi ngaphandle kokuba kusetwe ngenye indlela.",
         "options": {
-          "page": "Ikhasi (okungagqibekanga)",
-          "taxonomy": "Uhlelo lokwahlula",
-          "taxonomyTerm": "Igama lohlelo lokwahlula",
+          "page": "Iphepha (okungagqibekanga)",
+          "taxonomy": "Ukuhlelwa",
+          "taxonomyTerm": "Igama lokuhlelwa",
           "region": "Ummandla"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Umxholo wekhasi",
+        "description": "Yeyisa umxholo weli khasi kuphela."
+      },
+      {
+        "property": "author",
+        "title": "Umbhali",
+        "description": "Igama lomsebenzisi lomntu wokugqibela olungise eli khasi."
+      },
+      {
+        "property": "description",
+        "title": "Inkcazelo",
+        "description": "Inkcazelo esetyenziswa kwiingqokelela nakuphuculo lweenjini zokukhangela."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Ulandelelwano",
         "description": "Ulandelelwano ngokunxulumene namakhasi angoodade."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Umxholo wekhasi",
-        "description": "Yeyisa umxholo weli khasi kuphela."
-      },
-      {
-        "property": "author",
-        "title": "Umbhali",
-        "description": "Igama lomsebenzisi lomntu wokugqibela olungise eli khasi."
       }
     ]
   }

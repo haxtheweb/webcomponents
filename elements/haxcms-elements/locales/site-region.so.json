@@ -1,0 +1,11 @@
+{
+  "header": "Madaxa",
+  "sidebarFirst": "Baarka dhinaca koowaad",
+  "sidebarSecond": "Baarka dhinaca labaad",
+  "contentTop": "Ka sarreeya nuxurka",
+  "contentBottom": "Ka hooseeya nuxurka",
+  "footerPrimary": "Cagta",
+  "footerSecondary": "Cagta labaad",
+  "editRegion": "Wax ka beddel {region}",
+  "addToRegion": "Ku dar {region}"
+}

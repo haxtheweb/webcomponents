@@ -8,29 +8,21 @@
       {
         "property": "question",
         "title": "Soru",
-        "description": "Soru Başlığı."
-      },
-      {
-        "property": "answers",
-        "title": "Yanıtlar",
-        "description": "Yanıtların sırası doğru diziyi belirler.",
-        "options": {
-          "": "Liste",
-          "cards": "Görsel kartlar"
-        }
-      },
-      {
-        "title": "Yanıtlar",
-        "description": "Yanıt sırası doğru diziyi belirler."
+        "description": "Soru başlığı."
       },
       {
         "property": "layout",
         "title": "Düzen",
-        "description": "Liste: cevaplar satırlar halinde alt alta. Görsel kartlar: alt satıra geçen bir kart dizisi; her kartta görseli ve önce / sonra taşı düğmeleri var.",
+        "description": "Liste: cevaplar satırlar halinde alt alta dizilir. Görsel kartları: alt satıra geçen bir kart sırası; her kartta kendi görseli ve öne / geriye taşıma düğmeleri bulunur.",
         "options": {
           "": "Liste",
-          "cards": "Görsel kartlar"
+          "cards": "Görsel kartları"
         }
+      },
+      {
+        "property": "answers",
+        "title": "Yanıtlar",
+        "description": "Cevap sırası doğru diziyi belirler."
       }
     ],
     "advanced": [

@@ -7,5 +7,21 @@
   "previousItem": "Fyrra atrið",
   "nextItem": "Næsta atrið",
   "fullScreen": "Fullur skíggi",
-  "exitFullScreen": "Far úr fullum skíggja"
+  "exitFullScreen": "Far úr fullum skíggja",
+  "previous": "Undanfarna",
+  "next": "Næsta",
+  "titleCardLabel": "Spælilisti · Byrjan",
+  "endCardLabel": "Spælilisti · Endi",
+  "letsStart": "Lat okkum byrja",
+  "startOver": "Byrja av nýggjum",
+  "continueOn": "Halt áfram",
+  "videosCount": "{count} sjónbond",
+  "videosCountOne": "{count} sjónband",
+  "audioCount": "{count} ljóðbrot",
+  "audioCountOne": "{count} ljóðbrot",
+  "aboutLength": "umleið {time}",
+  "hour": "tími",
+  "hours": "tímar",
+  "minute": "minuttur",
+  "minutes": "minuttir"
 }

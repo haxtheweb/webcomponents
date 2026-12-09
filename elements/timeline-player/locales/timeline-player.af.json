@@ -1,0 +1,17 @@
+{
+  "timeline": "Tydlyn",
+  "events": "gebeurtenisse",
+  "bands": "Bande",
+  "slides": "Skyfies",
+  "list": "Lys",
+  "views": "Tydlynaansig",
+  "previous": "Vorige",
+  "next": "Volgende",
+  "zoomIn": "Zoem in",
+  "zoomOut": "Zoem uit",
+  "overview": "Hele tydlyn",
+  "detail": "Tydlynbesonderhede",
+  "eventOf": "Gebeurtenis {n} van {total}",
+  "noEvents": "Voeg 'n lys gebeurtenisse by, elk met 'n datum in 'n time-element en 'n opskrif.",
+  "bce": "v.C."
+}

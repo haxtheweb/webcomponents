@@ -25,7 +25,7 @@
       {
         "property": "imgKeyword",
         "title": "Keyword ng Larawan",
-        "description": "Keyword para sa random na larawan. Nangingibabaw dito ang Pinagmulan ng Larawan."
+        "description": "Salitang ipinapakita sa placeholder na larawan kapag walang Pinagmulan ng Larawan. Napapalitan ng Pinagmulan ng Larawan."
       },
       {
         "property": "typeOfAction",

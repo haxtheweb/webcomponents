@@ -47,5 +47,6 @@
   "fieldAddress": "Enderezo",
   "editPageDetails": "Editar os detalles da páxina",
   "gotIt": "Entendido",
-  "pageDetailsAnnounce": "Modo de edición. Os detalles da páxina móstranse agora entre o título e o contido. Selecciónaos para cambiar o título, o estado, o bloqueo, as etiquetas e o enderezo."
+  "pageDetailsAnnounce": "Modo de edición. Os detalles da páxina móstranse agora entre o título e o contido. Selecciónaos para cambiar o título, o estado, o bloqueo, as etiquetas e o enderezo.",
+  "savePageAsTemplate": "Gardar páxina como modelo"
 }

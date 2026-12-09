@@ -115,6 +115,7 @@
   "movingPage": "Movante {title}",
   "newBadge": "Nova",
   "nothingAbove": "Ne estas paĝo super {title} je ĝia nivelo, en kiun meti ĝin.",
+  "tooDeep": "Paĝoj povas esti enigitaj maksimume {max} nivelojn profunde.",
   "nudgeDone": "Fini movadon",
   "options": "Opcioj",
   "outdented": "{title} moviĝis unu nivelon eksteren",

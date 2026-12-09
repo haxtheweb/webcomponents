@@ -4,7 +4,59 @@
     "description": "Një listë luajtjeje që paraqet luajtës video dhe audio në një paraqitje me luajtës dhe shirit anësor."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Titulli i kartës hyrëse",
+        "description": "Shfaq kartën hyrëse; lëreni titullin, tekstin dhe imazhin bosh për asnjë."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Teksti i kartës hyrëse"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Imazhi i kartës hyrëse"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Përshkrimi i imazhit të kartës hyrëse",
+        "description": "Çfarë tregon imazhi; bosh kur është dekorativ."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Butoni i kartës hyrëse",
+        "description": "Bosh do të thotë \"Le të fillojmë\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Titulli i kartës përmbyllëse",
+        "description": "Shfaq kartën përmbyllëse; lëreni titullin, tekstin dhe imazhin bosh për asnjë."
+      },
+      {
+        "property": "endCardText",
+        "title": "Teksti i kartës përmbyllëse"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Imazhi i kartës përmbyllëse"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Përshkrimi i imazhit të kartës përmbyllëse",
+        "description": "Çfarë tregon imazhi; bosh kur është dekorativ."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Lidhja e kartës përmbyllëse",
+        "description": "Ku të shkohet më pas. Bosh: butoni e nis listën e luajtjes nga e para."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Butoni i kartës përmbyllëse",
+        "description": "Bosh do të thotë \"Vazhdo\" me lidhje, përndryshe \"Fillo nga e para\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

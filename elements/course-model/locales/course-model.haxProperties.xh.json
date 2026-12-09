@@ -6,9 +6,9 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "isihloko",
-        "description": "Isihloko esiboniswa ngaphezulu kwemodeli yekhosi."
+        "property": "title",
+        "title": "title",
+        "description": "Isihloko esiboniswa ngaphezu kwemodeli yekhosi."
       },
       {
         "property": "src",
@@ -21,21 +21,20 @@
         "description": "Chaza imodeli ye-3D kubantu abangakwaziyo ukuyibona."
       },
       {
+        "slot": "",
         "title": "Indawo yolwazi"
       },
       {
+        "slot": "detail",
         "title": "Indawo yeenkcukacha"
       },
       {
-        "title": "Indawo yomfanekiso oshukumayo"
+        "slot": "animation",
+        "title": "Indawo yoopopayi"
       },
       {
-        "title": "Indawo yoVavanyo loLwazi"
-      },
-      {
-        "property": "title",
-        "title": "Isihloko",
-        "description": "Isihloko esiboniswa ngaphezu kwemodeli yekhosi."
+        "slot": "check",
+        "title": "Indawo yokuhlola ulwazi"
       }
     ],
     "advanced": [

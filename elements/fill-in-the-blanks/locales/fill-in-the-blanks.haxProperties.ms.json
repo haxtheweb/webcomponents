@@ -13,7 +13,7 @@
       {
         "property": "statement",
         "title": "Pernyataan",
-        "description": "Pernyataan yang akan ditukar menjadi interaksi tandakan perkataan."
+        "description": "Ayat dengan setiap tempat kosong dalam [kurungan]; satu tempat kosong boleh memuatkan beberapa perkataan. Gunakan ~ antara jawapan yang diterima ([besar~luas]) dan | antara pilihan senarai juntai bawah, yang betul dahulu ([betul|salah|juga salah])."
       }
     ],
     "advanced": [

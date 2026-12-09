@@ -47,5 +47,6 @@
   "fieldAddress": "Adresa",
   "editPageDetails": "Uredi pojedinosti stranice",
   "gotIt": "Razumijem",
-  "pageDetailsAnnounce": "Način uređivanja. Pojedinosti stranice sada se prikazuju između naslova i sadržaja. Odaberite ih da biste promijenili naslov, stanje, zaključavanje, oznake i adresu."
+  "pageDetailsAnnounce": "Način uređivanja. Pojedinosti stranice sada se prikazuju između naslova i sadržaja. Odaberite ih da biste promijenili naslov, stanje, zaključavanje, oznake i adresu.",
+  "savePageAsTemplate": "Spremi stranicu kao predložak"
 }

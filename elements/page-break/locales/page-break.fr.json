@@ -47,5 +47,6 @@
   "fieldAddress": "Adresse",
   "editPageDetails": "Modifier les détails de la page",
   "gotIt": "Compris",
-  "pageDetailsAnnounce": "Mode modification. Les détails de la page s'affichent maintenant entre le titre et le contenu. Sélectionnez-les pour modifier le titre, l'état, le verrou, les étiquettes et l'adresse."
+  "pageDetailsAnnounce": "Mode modification. Les détails de la page s'affichent maintenant entre le titre et le contenu. Sélectionnez-les pour modifier le titre, l'état, le verrou, les étiquettes et l'adresse.",
+  "savePageAsTemplate": "Enregistrer la page comme modèle"
 }

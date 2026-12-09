@@ -11,9 +11,28 @@
         "description": "Slepptu .pptx skrá og henni er sjálfkrafa breytt í glærusett. Reiturinn er stilltur á slóð deck.json skrárinnar sem verður til."
       },
       {
+        "property": "narration",
+        "title": "Frásögn",
+        "description": "Taktu upp eða hladdu upp því sem þú segir yfir hverri glæru, með valfrjálsri WebVTT-skjátextaskrá. Skildu glæru eftir auða ef hún skýrir sig sjálf."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Sekúndur á glærum án upplesturs",
+        "description": "Hversu lengi glæra án upptöku er sýnd þegar fyrirlesturinn spilar. 10 ef autt."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Útlit upplesturs",
+        "description": "Hvar upplestrarspilarinn er: fyrir neðan glæruna, eða við hlið hennar á breiðum skjám og á öllum skjánum. Nemendur geta breytt því í Útliti.",
+        "options": {
+          "below": "Fyrir neðan glæruna",
+          "side": "Við hlið glærunnar"
+        }
+      },
+      {
         "property": "deckId",
-        "title": "Auðkenni glærusetts",
-        "description": "Aðeins þörf þegar síða inniheldur fleiri en eitt glærusett, svo tenglar á glærur haldist aðgreindir"
+        "title": "Auðkenni glærusafns",
+        "description": "Aðeins þörf þegar síða inniheldur fleiri en eitt glærusafn, svo glærutenglar haldist aðgreindir"
       }
     ],
     "advanced": [

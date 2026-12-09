@@ -115,6 +115,7 @@
   "movingPage": "{title} gëtt verréckelt",
   "newBadge": "Nei",
   "nothingAbove": "Et gëtt keng Säit iwwer {title} op hirem Niveau, fir se dran ze setzen.",
+  "tooDeep": "Säite kënnen héchstens {max} Niveauen déif verschachtelt ginn.",
   "nudgeDone": "Verréckelen ofgeschloss",
   "options": "Optiounen",
   "outdented": "{title} ee Niveau erausgeréckelt",

@@ -1,0 +1,11 @@
+{
+  "header": "Sidhuvud",
+  "sidebarFirst": "Första sidofältet",
+  "sidebarSecond": "Andra sidofältet",
+  "contentTop": "Ovanför innehållet",
+  "contentBottom": "Under innehållet",
+  "footerPrimary": "Sidfot",
+  "footerSecondary": "Andra sidfoten",
+  "editRegion": "Redigera {region}",
+  "addToRegion": "Lägg till i {region}"
+}

@@ -8,29 +8,21 @@
       {
         "property": "question",
         "title": "Gaaffii",
-        "description": "Mata-duree Gaaffii."
+        "description": "Mata-duree gaaffii."
       },
       {
-        "property": "answers",
-        "title": "Deebiiwwan",
-        "description": "Tartiibni deebiiwwanii walduraa duuba sirrii murteessa.",
+        "property": "layout",
+        "title": "Qindaa'ina fuulaa",
+        "description": "Tarree: deebiiwwan tarree keessa walirra kaa'aman. Kaardiiwwan suuraa: tarree kaardiiwwanii marfamu, tokkoon tokkoon isaanii suuraa isaa fi qabduuwwan duraa / boodatti socho'an qabu.",
         "options": {
           "": "Tarree",
           "cards": "Kaardiiwwan suuraa"
         }
       },
       {
+        "property": "answers",
         "title": "Deebiiwwan",
-        "description": "Tartiibni deebii tartiiba sirrii murteessa."
-      },
-      {
-        "property": "layout",
-        "title": "Qindaa'ina",
-        "description": "Tarree: deebiiwwan sararootaan walirra tuulaman. Kaardii suuraa: tarree kaardii kan sarara itti aanutti darbu, tokkoon tokkoon isaa suuraa isaa fi qabduuwwan dura / booda socho'suu qaba.",
-        "options": {
-          "": "Tarree",
-          "cards": "Kaardii suuraa"
-        }
+        "description": "Tartibni deebiiwwanii tartiiba sirrii ta'e murteessa."
       }
     ],
     "advanced": [

@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "Слика",
+        "description": "SVG слика на коју указују активне тачке."
+      },
+      {
         "property": "label",
         "title": "Ознака",
-        "description": "Ознака мапе слике."
+        "description": "Ознака за мапу слике."
       },
       {
         "property": "hotspotDetails",
-        "title": "Детаљи активних тачака",
+        "title": "Детаљи активне тачке",
         "description": "Интерактивне активне тачке на мапи слике."
-      },
-      {
-        "title": "Детаљи тачака",
-        "description": "Интерактивне тачке на мапи слике."
-      },
-      {
-        "property": "src",
-        "title": "Слика",
-        "description": "SVG слика на коју показују активне тачке."
       }
     ]
   }

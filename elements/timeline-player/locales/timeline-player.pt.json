@@ -1,0 +1,17 @@
+{
+  "timeline": "Linha do tempo",
+  "events": "eventos",
+  "bands": "Faixas",
+  "slides": "Slides",
+  "list": "Lista",
+  "views": "Visualização da linha do tempo",
+  "previous": "Anterior",
+  "next": "Próximo",
+  "zoomIn": "Ampliar",
+  "zoomOut": "Reduzir",
+  "overview": "Linha do tempo inteira",
+  "detail": "Detalhe da linha do tempo",
+  "eventOf": "Evento {n} de {total}",
+  "noEvents": "Adicione uma lista de eventos, cada um com uma data em um elemento time e um título.",
+  "bce": "a.C."
+}

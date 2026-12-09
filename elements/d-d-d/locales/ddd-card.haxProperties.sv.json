@@ -33,9 +33,19 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "Horisontell",
+        "description": "Placera bilden bredvid texten i stället för ovanför den."
+      },
+      {
+        "property": "clickable",
+        "title": "Hela kortet är länken",
+        "description": "Gör hela kortet till länken och dölj knappen. Kräver en länk."
+      },
+      {
         "property": "label",
         "title": "Etikett",
-        "description": "Knappens etikett."
+        "description": "Knappetikett."
       },
       {
         "property": "noArrow",
@@ -52,30 +62,6 @@
           "_top": "Översta fönstret - _top",
           "_parent": "Överordnat fönster - _parent"
         }
-      },
-      {
-        "title": "Ingen pil",
-        "description": "Dölj knappens pil."
-      },
-      {
-        "title": "Länk: mål",
-        "description": "Var länken ska öppnas.",
-        "options": {
-          "": "Samma fönster",
-          "_blank": "Nytt fönster - _blank",
-          "_top": "Översta fönstret - _top",
-          "_parent": "Överordnat fönster - _parent"
-        }
-      },
-      {
-        "property": "horizontal",
-        "title": "Horisontell",
-        "description": "Placera bilden bredvid texten i stället för ovanför."
-      },
-      {
-        "property": "clickable",
-        "title": "Hela kortet är länken",
-        "description": "Gör hela kortet till länken och dölj knappen. Kräver en länk."
       }
     ],
     "developer": [

@@ -115,6 +115,7 @@
   "movingPage": "{title} á bhogadh",
   "newBadge": "Nua",
   "nothingAbove": "Níl aon leathanach os cionn {title} ag a leibhéal chun é a chur isteach ann.",
+  "tooDeep": "Ní féidir leathanaigh a neadú níos doimhne ná {max} leibhéal.",
   "nudgeDone": "Críochnaithe ag bogadh",
   "options": "Roghanna",
   "outdented": "Bogadh {title} amach leibhéal",

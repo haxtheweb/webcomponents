@@ -1,0 +1,15 @@
+{
+  "mySettings": "Moje nastavení",
+  "views": "Zobrazit",
+  "character": "Postava",
+  "privacy": "Soukromí",
+  "savedOnThisBrowser": "Uloženo v tomto prohlížeči",
+  "save": "Uložit",
+  "cancel": "Zrušit",
+  "characterSaved": "Postava uložena.",
+  "withdrawConfirm": "Odvolat všechny volby soukromí?",
+  "withdrawDetail": "Každá služba se znovu nejprve zeptá: videa, mapy a další vložený obsah se před načtením opět zeptají.",
+  "withdrawAll": "Odvolat všechny volby",
+  "privacyWithdrawn": "Volby soukromí odvolány. Každá služba se znovu zeptá.",
+  "settingsCleared": "Uložená nastavení vymazána. HAX je v tomto prohlížeči opět ve výchozím stavu."
+}

@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Yangiliklar",
+  "whatsNewIn": "HAX {version} dagi yangiliklar",
+  "didYouKnow": "Bilasizmi?",
+  "close": "Yopish",
+  "entryOf": "{step} / {total}",
+  "goToEntry": "{step}-qadamga o‘tish: {title}",
+  "next": "Keyingi",
+  "back": "Orqaga",
+  "done": "Tayyor",
+  "nothingNew": "Hozircha yangilik yo‘q. Keyingi yangilanishdan so‘ng qayta tekshiring.",
+  "noTips": "Hozircha maslahatlar yo‘q.",
+  "opensInNewTab": "{title} (yangi varaqda ochiladi)"
+}

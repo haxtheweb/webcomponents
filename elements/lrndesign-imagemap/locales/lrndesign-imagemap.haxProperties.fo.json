@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "Mynd",
+        "description": "SVG-mynd, sum virknu punktini peika á."
+      },
+      {
         "property": "label",
         "title": "Heiti",
         "description": "Heiti á myndakortinum."
       },
       {
         "property": "hotspotDetails",
-        "title": "Smálutir um heitar blettir",
-        "description": "Teir gagnvirknu heitu blettirnir á myndakortinum."
-      },
-      {
-        "title": "Smálutir um heitar blettir",
-        "description": "Samvirknu heitu blettirnir á myndakortinum."
-      },
-      {
-        "property": "src",
-        "title": "Mynd",
-        "description": "SVG-mynd, sum heitu deplarnir vísa á."
+        "title": "Upplýsingar um virkið punkt",
+        "description": "Virknu punktini á myndakortinum."
       }
     ]
   }

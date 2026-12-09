@@ -236,5 +236,12 @@
   "updates": "Ngā whakahōunga",
   "uploaded": "Kua tukuake",
   "uploads": "Ngā tukuake",
-  "warningsCount": "{count} whakatūpato"
+  "warningsCount": "{count} whakatūpato",
+  "extend": "Whakawhānui",
+  "plugins": "Ngā mono",
+  "pluginsDescription": "Whakakā, whakaweto hoki i ngā mono",
+  "pluginsIntro": "Ka tāpiri ngā mono i ngā āhuatanga ki HAXcms. Ki te whakakā koe i tētahi, ka kā hoki ngā mea e hiahiatia ana e ia; ka arotake koe i ia panoni i mua i tōna tiakitanga.",
+  "suppliers": "Ngā kaiwhakarato",
+  "suppliersDescription": "Tāuta mai i ngā kaiwhakarato whakawhirinaki",
+  "suppliersIntro": "Ngā wāhi whakawhirinaki hei tāuta i ngā mono, ngā Kete me ngā kaupapa, me ā rātou e tuku ana."
 }

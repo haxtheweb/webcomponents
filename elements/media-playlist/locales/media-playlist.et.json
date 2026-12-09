@@ -7,5 +7,21 @@
   "previousItem": "Eelmine kirje",
   "nextItem": "Järgmine kirje",
   "fullScreen": "Täisekraan",
-  "exitFullScreen": "Välju täisekraanist"
+  "exitFullScreen": "Välju täisekraanist",
+  "previous": "Eelmine",
+  "next": "Edasi",
+  "titleCardLabel": "Esitusloend · Algus",
+  "endCardLabel": "Esitusloend · Lõpp",
+  "letsStart": "Alustame",
+  "startOver": "Alusta otsast",
+  "continueOn": "Jätka",
+  "videosCount": "{count} videot",
+  "videosCountOne": "{count} video",
+  "audioCount": "{count} heliklippi",
+  "audioCountOne": "{count} heliklipp",
+  "aboutLength": "umbes {time}",
+  "hour": "tund",
+  "hours": "tundi",
+  "minute": "minut",
+  "minutes": "minutit"
 }

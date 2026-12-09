@@ -7,5 +7,21 @@
   "previousItem": "Antaŭa ero",
   "nextItem": "Sekva ero",
   "fullScreen": "Plenekrane",
-  "exitFullScreen": "Eliri el plenekrana reĝimo"
+  "exitFullScreen": "Eliri el plenekrana reĝimo",
+  "previous": "Antaŭa",
+  "next": "Sekva",
+  "titleCardLabel": "Ludlisto · Komenco",
+  "endCardLabel": "Ludlisto · Fino",
+  "letsStart": "Ni komencu",
+  "startOver": "Rekomenci",
+  "continueOn": "Daŭrigi",
+  "videosCount": "{count} videoj",
+  "videosCountOne": "{count} video",
+  "audioCount": "{count} sonaj eltranĉaĵoj",
+  "audioCountOne": "{count} sona eltranĉaĵo",
+  "aboutLength": "ĉirkaŭ {time}",
+  "hour": "horo",
+  "hours": "horoj",
+  "minute": "minuto",
+  "minutes": "minutoj"
 }

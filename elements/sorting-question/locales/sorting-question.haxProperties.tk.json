@@ -8,29 +8,21 @@
       {
         "property": "question",
         "title": "Sorag",
-        "description": "Soragyň sözbaşysy."
-      },
-      {
-        "property": "answers",
-        "title": "Jogaplar",
-        "description": "Jogaplaryň tertibi dogry yzygiderligi kesgitleýär.",
-        "options": {
-          "": "Sanaw",
-          "cards": "Surat kartlary"
-        }
-      },
-      {
-        "title": "Jogaplar",
-        "description": "Jogaplaryň tertibi dogry yzygiderligi kesgitleýär."
+        "description": "Sorag sözbaşysy."
       },
       {
         "property": "layout",
         "title": "Ýerleşiş",
-        "description": "Sanaw: jogaplar setirlerde biri-biriniň aşagynda. Surat kartlary: aşaky setire geçýän kartlar hatary, her biriniň suraty we öňe / yza süýşürmek düwmeleri bar.",
+        "description": "Sanaw: jogaplar setirlerde biri-biriniň aşagynda ýerleşýär. Surat kartlary: täze setire geçýän kartlaryň hatary, her biri öz suraty we öňe / yza süýşürmek düwmeleri bilen.",
         "options": {
           "": "Sanaw",
           "cards": "Surat kartlary"
         }
+      },
+      {
+        "property": "answers",
+        "title": "Jogaplar",
+        "description": "Jogaplaryň tertibi dogry yzygiderligi kesgitleýär."
       }
     ],
     "advanced": [

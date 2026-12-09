@@ -12,13 +12,9 @@
     ],
     "advanced": [
       {
-        "title": "Vana iframe'i manustamiskood",
-        "description": "Ainult vanema sisu jaoks, mis manustab H5P iframe'i mõnelt teiselt saidilt. Jäta tühjaks, kui ülal on .h5p-fail määratud."
-      },
-      {
         "slot": "",
-        "description": "Laadi üles .h5p-fail või lisa selle link. See pakitakse lahti brauseris; H5P-serverit pole vaja.",
-        "title": "H5P-fail"
+        "title": "Pärand-iframe'i manustamiskood",
+        "description": "Ainult vanemale sisule, mis manustab H5P iframe'i teiselt saidilt. Jätke tühjaks, kui ülal on määratud .h5p-fail."
       }
     ]
   }

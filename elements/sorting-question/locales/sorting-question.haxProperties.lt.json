@@ -11,26 +11,18 @@
         "description": "Klausimo antraštė."
       },
       {
-        "property": "answers",
-        "title": "Atsakymai",
-        "description": "Atsakymų tvarka nustato teisingą seką.",
-        "options": {
-          "": "Sąrašas",
-          "cards": "Paveikslėlių kortelės"
-        }
-      },
-      {
-        "title": "Atsakymai",
-        "description": "Atsakymų tvarka nustato teisingą seką."
-      },
-      {
         "property": "layout",
         "title": "Išdėstymas",
-        "description": "Sąrašas: atsakymai sudėti eilutėmis vienas po kito. Paveikslėlių kortelės: kortelių eilė, kuri persikelia į naują eilutę, kiekviena su savo paveikslėliu ir mygtukais perkelti anksčiau / vėliau.",
+        "description": "Sąrašas: atsakymai išdėstyti eilutėmis vienas po kito. Paveikslėlių kortelės: kortelių eilė, kuri perkeliama į kitą eilutę; kiekviena turi savo paveikslėlį ir mygtukus perkelti anksčiau / vėliau.",
         "options": {
           "": "Sąrašas",
           "cards": "Paveikslėlių kortelės"
         }
+      },
+      {
+        "property": "answers",
+        "title": "Atsakymai",
+        "description": "Atsakymų tvarka nustato teisingą seką."
       }
     ],
     "advanced": [

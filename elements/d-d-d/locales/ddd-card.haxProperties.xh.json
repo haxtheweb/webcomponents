@@ -33,41 +33,6 @@
     ],
     "advanced": [
       {
-        "property": "label",
-        "title": "Ileyibhile",
-        "description": "Ileyibhile yeqhosha."
-      },
-      {
-        "property": "noArrow",
-        "title": "Akukho Tolo",
-        "description": "Fihla utolo lweqhosha."
-      },
-      {
-        "property": "target",
-        "title": "Ikhonkco: ekujoliswe kuko",
-        "description": "Apho ikhonkco liza kuvulelwa khona.",
-        "options": {
-          "": "Ifestile enye",
-          "_blank": "Ifestile entsha - _blank",
-          "_top": "Ifestile ephezulu - _top",
-          "_parent": "Ifestile engumzali - _parent"
-        }
-      },
-      {
-        "title": "Akukho Tolo",
-        "description": "Fihla utolo lweqhosha."
-      },
-      {
-        "title": "Ikhonkco: ithagethi",
-        "description": "Apho kufuneka livulelwe khona ikhonkco.",
-        "options": {
-          "": "Ifestile efanayo",
-          "_blank": "Ifestile entsha - _blank",
-          "_top": "Ifestile ephezulu - _top",
-          "_parent": "Ifestile engumzali - _parent"
-        }
-      },
-      {
         "property": "horizontal",
         "title": "Ngokuthe tyaba",
         "description": "Beka umfanekiso ecaleni kombhalo endaweni yokuba ngaphezulu kwawo."
@@ -75,7 +40,28 @@
       {
         "property": "clickable",
         "title": "Ikhadi lonke likhonkco",
-        "description": "Yenza ikhadi lonke libe likhonkco uze ufihle iqhosha. Lifuna ikhonkco."
+        "description": "Yenza ikhadi lonke libe likhonkco uze ufihle iqhosha. Kufuneka ikhonkco."
+      },
+      {
+        "property": "label",
+        "title": "Ileyibhile",
+        "description": "Ileyibhile yeqhosha."
+      },
+      {
+        "property": "noArrow",
+        "title": "Akukho tolo",
+        "description": "Fihla utolo lweqhosha."
+      },
+      {
+        "property": "target",
+        "title": "Ikhonkco: ithagethi",
+        "description": "Apho kuvulwa khona ikhonkco.",
+        "options": {
+          "": "Ifestile efanayo",
+          "_blank": "Ifestile entsha - _blank",
+          "_top": "Ifestile ephezulu - _top",
+          "_parent": "Ifestile engumzali - _parent"
+        }
       }
     ],
     "developer": [

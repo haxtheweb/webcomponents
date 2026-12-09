@@ -11,9 +11,28 @@
         "description": "Halkan ku rid fayl .pptx ah waxaana si toos ah loogu beddelayaa bandhig sawirro. Goobtan waxaa loo dhigayaa jidka deck.json ee ka dhasha."
       },
       {
+        "property": "narration",
+        "title": "Sharraxaad cod ah",
+        "description": "Duub ama soo geli waxaad ka sheegto slaydh kasta, oo leh fayl qoraal-hoosaad WebVTT ikhtiyaari ah. Slaydh ka tag madhan haddii uu isagu is sharxayo."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Ilbiriqsiyada slaydhyada aan lahayn sheeko",
+        "description": "Inta uu slaydh aan wax lagu duubin muuqdo marka casharku socdo. 10 haddii la dhaafo madhan."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Qaabka sheekada",
+        "description": "Halka uu ciyaaraha sheekadu fadhiyo: slaydhka hoostiisa, ama dhinaciisa shaashadaha ballaaran iyo shaashad buuxda. Ardaydu waxay ka beddeli karaan Qaabka.",
+        "options": {
+          "below": "Slaydhka hoostiisa",
+          "side": "Slaydhka dhinaciisa"
+        }
+      },
+      {
         "property": "deckId",
         "title": "Aqoonsiga bandhigga",
-        "description": "Waxaa kaliya loo baahan yahay marka bog ka kooban yahay wax ka badan hal bandhig, si xiriirada sawir-bandhigyadu u kala duwanaadaan"
+        "description": "Kaliya ayaa loo baahan yahay marka boggu leeyahay wax ka badan hal bandhig, si xiriiriyeyaasha slaydhku u kala duwanaadaan"
       }
     ],
     "advanced": [

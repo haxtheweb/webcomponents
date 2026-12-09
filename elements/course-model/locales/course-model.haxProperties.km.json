@@ -6,36 +6,35 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "ចំណងជើង",
-        "description": "ចំណងជើងបង្ហាញពីលើគំរូវគ្គសិក្សា។"
+        "property": "title",
+        "title": "title",
+        "description": "ចំណងជើងដែលបង្ហាញនៅខាងលើម៉ូដែលវគ្គសិក្សា។"
       },
       {
         "property": "src",
         "title": "src",
-        "description": "អាសយដ្ឋានឯកសារគំរូ 3D (.glb ឬ .gltf) ដែលត្រូវបង្ហាញ។"
+        "description": "អាសយដ្ឋាននៃឯកសារម៉ូដែល 3D (.glb ឬ .gltf) ដែលត្រូវបង្ហាញ។"
       },
       {
         "property": "alt",
         "title": "alt",
-        "description": "ពិពណ៌នាគំរូ 3D សម្រាប់អ្នកដែលមើលមិនឃើញ។"
+        "description": "ពិពណ៌នាម៉ូដែល 3D សម្រាប់អ្នកដែលមើលមិនឃើញវា។"
       },
       {
+        "slot": "",
         "title": "តំបន់ព័ត៌មាន"
       },
       {
+        "slot": "detail",
         "title": "តំបន់ព័ត៌មានលម្អិត"
       },
       {
+        "slot": "animation",
         "title": "តំបន់ចលនា"
       },
       {
-        "title": "តំបន់ត្រួតពិនិត្យចំណេះដឹង"
-      },
-      {
-        "property": "title",
-        "title": "ចំណងជើង",
-        "description": "ចំណងជើងដែលបង្ហាញនៅខាងលើគំរូវគ្គសិក្សា។"
+        "slot": "check",
+        "title": "តំបន់ពិនិត្យចំណេះដឹង"
       }
     ],
     "advanced": [

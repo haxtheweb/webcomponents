@@ -33,6 +33,16 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "Horizontaliai",
+        "description": "Dėti paveikslėlį šalia teksto, o ne virš jo."
+      },
+      {
+        "property": "clickable",
+        "title": "Visa kortelė yra nuoroda",
+        "description": "Visą kortelę paversti nuoroda ir paslėpti mygtuką. Reikia nuorodos."
+      },
+      {
         "property": "label",
         "title": "Etiketė",
         "description": "Mygtuko etiketė."
@@ -44,38 +54,14 @@
       },
       {
         "property": "target",
-        "title": "Nuoroda: paskirtis",
-        "description": "Kur atverti nuorodą.",
-        "options": {
-          "": "Tas pats langas",
-          "_blank": "Naujas langas – _blank",
-          "_top": "Viršutinis langas – _top",
-          "_parent": "Tėvinis langas – _parent"
-        }
-      },
-      {
-        "title": "Be rodyklės",
-        "description": "Slėpti mygtuko rodyklę."
-      },
-      {
         "title": "Nuoroda: tikslas",
         "description": "Kur atidaryti nuorodą.",
         "options": {
           "": "Tas pats langas",
           "_blank": "Naujas langas - _blank",
           "_top": "Viršutinis langas - _top",
-          "_parent": "Tėvinis langas - _parent"
+          "_parent": "Pirminis langas - _parent"
         }
-      },
-      {
-        "property": "horizontal",
-        "title": "Horizontali",
-        "description": "Dėti paveikslėlį šalia teksto, o ne virš jo."
-      },
-      {
-        "property": "clickable",
-        "title": "Visa kortelė yra nuoroda",
-        "description": "Paversti visą kortelę nuoroda ir paslėpti mygtuką. Reikia nuorodos."
       }
     ],
     "developer": [

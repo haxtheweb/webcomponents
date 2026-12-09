@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Imakunam musuq",
+  "whatsNewIn": "HAX {version} nisqapi imakunam musuq",
+  "didYouKnow": "Yacharankichu?",
+  "close": "Wichq'ay",
+  "entryOf": "{step} / {total}",
+  "goToEntry": "{step} nisqaman riy: {title}",
+  "next": "Qatiqnin",
+  "back": "Kutiy",
+  "done": "Tukusqa",
+  "nothingNew": "Manaraq imapas musuqchu. Qatiq musuqchaymanta kutimuy.",
+  "noTips": "Manaraq yuyaychaykuna kanchu.",
+  "opensInNewTab": "{title} (musuq ventanapi kichakun)"
+}

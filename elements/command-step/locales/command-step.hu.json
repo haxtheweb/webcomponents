@@ -1,0 +1,9 @@
+{
+  "label": "Parancs",
+  "youShouldSee": "Ezt kell látnod",
+  "ifItDoesNotMatch": "Ha nem egyezik",
+  "copy": "Másolás",
+  "copied": "Másolva",
+  "copyFailed": "A másolás sikertelen",
+  "copyCommand": "A parancs másolása"
+}

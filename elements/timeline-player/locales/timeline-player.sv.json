@@ -1,0 +1,17 @@
+{
+  "timeline": "Tidslinje",
+  "events": "händelser",
+  "bands": "Band",
+  "slides": "Bilder",
+  "list": "Lista",
+  "views": "Tidslinjevy",
+  "previous": "Föregående",
+  "next": "Nästa",
+  "zoomIn": "Zooma in",
+  "zoomOut": "Zooma ut",
+  "overview": "Hela tidslinjen",
+  "detail": "Tidslinjedetalj",
+  "eventOf": "Händelse {n} av {total}",
+  "noEvents": "Lägg till en lista med händelser, var och en med ett datum i ett time-element och en rubrik.",
+  "bce": "f.Kr."
+}

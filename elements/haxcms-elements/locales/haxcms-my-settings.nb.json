@@ -1,0 +1,15 @@
+{
+  "mySettings": "Mine innstillinger",
+  "views": "Vis",
+  "character": "Figur",
+  "privacy": "Personvern",
+  "savedOnThisBrowser": "Lagret i denne nettleseren",
+  "save": "Lagre",
+  "cancel": "Avbryt",
+  "characterSaved": "Figur lagret.",
+  "withdrawConfirm": "Trekke tilbake alle personvernvalg?",
+  "withdrawDetail": "Alle tjenester går tilbake til å spørre først: videoer, kart og andre innbygginger spør igjen før de lastes inn.",
+  "withdrawAll": "Trekk tilbake alle valg",
+  "privacyWithdrawn": "Personvernvalg trukket tilbake. Hver tjeneste vil spørre igjen.",
+  "settingsCleared": "Lagrede innstillinger fjernet. HAX er tilbake slik det starter i denne nettleseren."
+}

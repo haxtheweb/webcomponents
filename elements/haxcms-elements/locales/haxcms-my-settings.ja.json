@@ -1,0 +1,15 @@
+{
+  "mySettings": "マイ設定",
+  "views": "表示",
+  "character": "キャラクター",
+  "privacy": "プライバシー",
+  "savedOnThisBrowser": "このブラウザーに保存済み",
+  "save": "保存",
+  "cancel": "キャンセル",
+  "characterSaved": "キャラクターを保存しました。",
+  "withdrawConfirm": "プライバシーの選択をすべて取り消しますか?",
+  "withdrawDetail": "すべてのサービスが再び事前に確認するようになります。動画、地図、その他の埋め込みは読み込む前にもう一度確認します。",
+  "withdrawAll": "すべての選択を取り消す",
+  "privacyWithdrawn": "プライバシーの選択を取り消しました。各サービスが再度確認します。",
+  "settingsCleared": "保存された設定を消去しました。このブラウザーの HAX は初期状態に戻りました。"
+}

@@ -13,7 +13,7 @@
       {
         "property": "statement",
         "title": "Staðhæfing",
-        "description": "Staðhæfing sem verður breytt í „merktu orðin“ verkefni."
+        "description": "Setning með hverja eyðu í [hornklofum]; eyða getur innihaldið nokkur orð. Notaðu ~ á milli samþykktra svara ([big~large]) og | á milli fellivalkosta, réttan fyrst ([right|wrong|also wrong])."
       }
     ],
     "advanced": [

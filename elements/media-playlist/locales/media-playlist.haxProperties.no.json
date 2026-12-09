@@ -4,7 +4,59 @@
     "description": "En spilleliste som viser video- og lydspillere i et oppsett med spiller og sidefelt."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Overskrift på tittelkort",
+        "description": "Viser tittelkortet; la overskrift, tekst og bilde stå tomme for å skjule det."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Tekst på tittelkort"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Bilde på tittelkort"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Bildebeskrivelse for tittelkort",
+        "description": "Hva bildet viser; tomt når det er pynt."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Knapp på tittelkort",
+        "description": "Tomt gir «La oss starte»."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Overskrift på sluttkort",
+        "description": "Viser sluttkortet; la overskrift, tekst og bilde stå tomme for å skjule det."
+      },
+      {
+        "property": "endCardText",
+        "title": "Tekst på sluttkort"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Bilde på sluttkort"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Bildebeskrivelse for sluttkort",
+        "description": "Hva bildet viser; tomt når det er pynt."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Lenke på sluttkort",
+        "description": "Hvor du skal videre. Tomt: knappen starter spillelisten på nytt."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Knapp på sluttkort",
+        "description": "Tomt gir «Fortsett» med en lenke, ellers «Start på nytt»."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

@@ -236,5 +236,12 @@
   "updates": "Oppdateringer",
   "uploaded": "Lastet opp",
   "uploads": "Opplastinger",
-  "warningsCount": "{count} advarsler"
+  "warningsCount": "{count} advarsler",
+  "extend": "Utvid",
+  "plugins": "Tillegg",
+  "pluginsDescription": "Slå tillegg på og av",
+  "pluginsIntro": "Tillegg legger til funksjoner i HAXcms. Når du slår på ett, slås også det det krever på; du går gjennom hver endring før den lagres.",
+  "suppliers": "Leverandører",
+  "suppliersDescription": "Installer fra klarerte leverandører",
+  "suppliersIntro": "Klarerte steder å installere tillegg, sett og temaer fra, og hva de tilbyr."
 }

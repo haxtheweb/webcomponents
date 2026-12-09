@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "Suuraa",
+        "description": "Suuraa SVG bakkeewwan xiyyeeffannaa itti agarsiisan."
+      },
+      {
         "property": "label",
-        "title": "Maqaa",
-        "description": "Maqaa kaartaa suuraa."
+        "title": "Mallattoo",
+        "description": "Moggaasa kaartaa suuraa."
       },
       {
         "property": "hotspotDetails",
-        "title": "Bal'ina bakkeewwan tuqamoo",
-        "description": "Bakkeewwan tuqamoo kaartaa suuraa irra jiran."
-      },
-      {
-        "title": "Bal'ina bakkeewwan ijoo",
-        "description": "Bakkeewwan ijoo walqunnamtii kaartaa suuraa irratti."
-      },
-      {
-        "property": "src",
-        "title": "Suuraa",
-        "description": "Suuraa SVG kan bakkeewwan cuqaasamuu danda'an itti agarsiisan."
+        "title": "Bal'ina bakka xiyyeeffannaa",
+        "description": "Bakkeewwan xiyyeeffannaa walqunnamtii kaartaa suuraa irratti."
       }
     ]
   }

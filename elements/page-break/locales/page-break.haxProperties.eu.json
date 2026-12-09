@@ -70,6 +70,11 @@
         "description": "Argitaratu gabeko orriak ezkutatuta daude azken erabiltzaileentzat."
       },
       {
+        "property": "hideInMenu",
+        "title": "Ezkutatu menuan",
+        "description": "Utzi orri hau menuetatik eta nabigaziotik kanpo. Argitalpena kentzean ez bezala, orria publikoa izaten jarraitzen du eta URLa duen edonorentzat irekitzen da."
+      },
+      {
         "property": "locked",
         "title": "Blokeatu orria",
         "description": "Blokeatu edo desblokeatu orri honetako elementu guztiak."
@@ -85,27 +90,42 @@
         "description": "Orri honen URL slug-a."
       },
       {
+        "property": "description",
+        "title": "Deskribapena",
+        "description": "Bildumetan eta bilatzaileen optimizazioan erabiltzen den deskribapena."
+      },
+      {
         "property": "image",
         "title": "Multimedia",
         "description": "Orria adierazten duen multimedia, gai eta ikuspegi batzuetan erabilia."
       },
       {
-        "property": "parent",
-        "title": "Gurasoa",
-        "description": "Orri gurasoaren bidea."
+        "property": "hideTitle",
+        "title": "Ezkutatu orriaren izenburua",
+        "description": "Orriaren izenburua lehenespenez erakusten da. Ezkutatu orria bere izenburuarekin hasten denean, adibidez hero bat."
+      },
+      {
+        "property": "icon",
+        "title": "Ikonoa",
+        "description": "Gunean orri honi lotutako ikonoa."
+      },
+      {
+        "property": "accentColor",
+        "title": "Nabarmentze-kolorea",
+        "description": "Gunean orri honi lotutako kolorea."
       },
       {
         "property": "noderefs",
         "title": "Lotutako edukia",
         "description": "Orri honekin lotutako orriak."
+      },
+      {
+        "property": "parent",
+        "title": "Gurasoa",
+        "description": "Orri gurasoaren bidea."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Deskribapena",
-        "description": "Bildumetan eta bilatzaileetarako optimizazioan (SEO) erabiltzen den deskribapena."
-      },
       {
         "property": "entityType",
         "title": "Entitate mota",
@@ -113,9 +133,24 @@
         "options": {
           "page": "Orria (lehenetsia)",
           "taxonomy": "Taxonomia",
-          "taxonomyTerm": "Taxonomiako terminoa",
+          "taxonomyTerm": "Taxonomia-terminoa",
           "region": "Eskualdea"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Orriaren gaia",
+        "description": "Gainidatzi gaia orri honetarako soilik."
+      },
+      {
+        "property": "author",
+        "title": "Egilea",
+        "description": "Orri hau azkena aldatu zuen pertsonaren erabiltzaile-izena."
+      },
+      {
+        "property": "description",
+        "title": "Deskribapena",
+        "description": "Bildumetan eta bilatzaileetarako optimizazioan (SEO) erabiltzen den deskribapena."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Ordena",
         "description": "Orri anai-arreben araberako ordena."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Orriaren gaia",
-        "description": "Gainidatzi gaia orri honetarako soilik."
-      },
-      {
-        "property": "author",
-        "title": "Egilea",
-        "description": "Orri hau azkena aldatu zuen pertsonaren erabiltzaile-izena."
       }
     ]
   }

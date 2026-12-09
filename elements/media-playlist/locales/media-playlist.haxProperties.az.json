@@ -4,7 +4,59 @@
     "description": "Video və audio pleyerləri pleyer + yan panel düzümündə təqdim edən pleylist."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Başlıq kartının başlığı",
+        "description": "Başlıq kartını göstərir; heç biri olmasın deyə başlığı, mətni və şəkli boş saxlayın."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Başlıq kartının mətni"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Başlıq kartının şəkli"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Başlıq kartı şəklinin təsviri",
+        "description": "Şəklin nə göstərdiyi; dekorativ olduqda boş."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Başlıq kartının düyməsi",
+        "description": "Boş olduqda \"Başlayaq\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Son kartın başlığı",
+        "description": "Son kartı göstərir; heç biri olmasın deyə başlığı, mətni və şəkli boş saxlayın."
+      },
+      {
+        "property": "endCardText",
+        "title": "Son kartın mətni"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Son kartın şəkli"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Son kart şəklinin təsviri",
+        "description": "Şəklin nə göstərdiyi; dekorativ olduqda boş."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Son kartın keçidi",
+        "description": "Sonra hara getmək. Boş olduqda: düymə pleylisti yenidən başladır."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Son kartın düyməsi",
+        "description": "Boş olduqda keçid varsa \"Davam et\", əks halda \"Yenidən başla\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

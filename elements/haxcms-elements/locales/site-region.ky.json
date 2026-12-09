@@ -1,0 +1,11 @@
+{
+  "header": "Үстүңкү бөлүк",
+  "sidebarFirst": "Биринчи каптал панель",
+  "sidebarSecond": "Экинчи каптал панель",
+  "contentTop": "Мазмундун үстүндө",
+  "contentBottom": "Мазмундун астында",
+  "footerPrimary": "Астыңкы бөлүк",
+  "footerSecondary": "Экинчи астыңкы бөлүк",
+  "editRegion": "{region} түзөтүү",
+  "addToRegion": "{region} ичине кошуу"
+}

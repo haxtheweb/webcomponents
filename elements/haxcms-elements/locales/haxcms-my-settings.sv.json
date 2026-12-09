@@ -1,0 +1,15 @@
+{
+  "mySettings": "Mina inställningar",
+  "views": "Visa",
+  "character": "Karaktär",
+  "privacy": "Integritet",
+  "savedOnThisBrowser": "Sparat i den här webbläsaren",
+  "save": "Spara",
+  "cancel": "Avbryt",
+  "characterSaved": "Karaktären sparad.",
+  "withdrawConfirm": "Återkalla alla integritetsval?",
+  "withdrawDetail": "Alla tjänster går tillbaka till att fråga först: videor, kartor och andra inbäddningar frågar igen innan de laddas.",
+  "withdrawAll": "Återkalla alla val",
+  "privacyWithdrawn": "Integritetsvalen återkallade. Varje tjänst frågar igen.",
+  "settingsCleared": "Sparade inställningar rensade. HAX är tillbaka till hur det startar i den här webbläsaren."
+}

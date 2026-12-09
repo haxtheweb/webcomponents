@@ -1,0 +1,9 @@
+{
+  "label": "Komanda",
+  "youShouldSee": "Duhet të shihni",
+  "ifItDoesNotMatch": "Nëse nuk përputhet",
+  "copy": "Kopjo",
+  "copied": "U kopjua",
+  "copyFailed": "Kopjimi dështoi",
+  "copyCommand": "Kopjo komandën"
+}

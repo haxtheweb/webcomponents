@@ -1,0 +1,17 @@
+{
+  "title": "Nenani za tsamba lomwe likusowa",
+  "tried": "Adilesi imene mwayesa",
+  "cameFrom": "Kumene mwachokera",
+  "cameFromNone": "Lolembedwa, kapena ulalo wochokera pa webusayiti ina",
+  "pointedAt": "Ulalo umene wakutumizani kuno",
+  "pointHelp": "Mwakufuna: magalasi ali ovala, dinani ulalo kapena chinthu cha menyu chimene mwatsatira.",
+  "pointNone": "Palibe chosankhidwa pakadali pano",
+  "clearPick": "Chotsani zonse",
+  "lookingFor": "Mumafuna chiyani?",
+  "lookingHelp": "Mawu ochepa amathandiza amene adzakonza.",
+  "send": "Tsegulani lipoti pa GitHub",
+  "sendHelpSite": "Imatsegula nkhani yatsopano mu repository ya webusayiti iyi. Mutha kuiwunika isanatumizidwe.",
+  "sendHelpHax": "Imatsegula nkhani yatsopano mu haxtheweb/issues. Mutha kuiwunika isanatumizidwe.",
+  "already": "Zanenedwa kale?",
+  "picked": "Chosankhidwa: {what}"
+}

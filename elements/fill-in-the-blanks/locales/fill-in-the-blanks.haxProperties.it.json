@@ -13,7 +13,7 @@
       {
         "property": "statement",
         "title": "Frase",
-        "description": "Frase che verrà convertita nell'interazione \"segna le parole\"."
+        "description": "Frase con ogni spazio vuoto tra [parentesi quadre]; uno spazio può contenere più parole. Usa ~ tra le risposte accettate ([big~large]) e | tra le opzioni del menu a discesa, con quella corretta per prima ([right|wrong|also wrong])."
       }
     ],
     "advanced": [

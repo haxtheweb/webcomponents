@@ -1,0 +1,11 @@
+{
+  "header": "Kopfzeile",
+  "sidebarFirst": "Erste Seitenleiste",
+  "sidebarSecond": "Zweite Seitenleiste",
+  "contentTop": "Über dem Inhalt",
+  "contentBottom": "Unter dem Inhalt",
+  "footerPrimary": "Fußzeile",
+  "footerSecondary": "Zweite Fußzeile",
+  "editRegion": "{region} bearbeiten",
+  "addToRegion": "Zu {region} hinzufügen"
+}

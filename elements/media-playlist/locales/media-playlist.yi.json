@@ -7,5 +7,21 @@
   "previousItem": "פֿריִערדיקער פּונקט",
   "nextItem": "קומענדיקער פּונקט",
   "fullScreen": "פֿולער עקראַן",
-  "exitFullScreen": "אַרויס פֿון פֿולן עקראַן"
+  "exitFullScreen": "אַרויס פֿון פֿולן עקראַן",
+  "previous": "פֿריִערדיק",
+  "next": "װײַטער",
+  "titleCardLabel": "שפּיל־ליסטע · אָנהייב",
+  "endCardLabel": "שפּיל־ליסטע · סוף",
+  "letsStart": "לאָמיר אָנהייבן",
+  "startOver": "הייבט אָן פֿון נײַעם",
+  "continueOn": "ווייטער",
+  "videosCount": "{count} ווידעאָס",
+  "videosCountOne": "{count} ווידעאָ",
+  "audioCount": "{count} אַודיאָ־קליפּס",
+  "audioCountOne": "{count} אַודיאָ־קליפּ",
+  "aboutLength": "בערך {time}",
+  "hour": "שעה",
+  "hours": "שעהען",
+  "minute": "מינוט",
+  "minutes": "מינוטן"
 }

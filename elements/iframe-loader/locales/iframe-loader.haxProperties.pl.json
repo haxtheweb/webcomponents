@@ -20,6 +20,33 @@
         "title": "Szerokość",
         "description": "Szerokość ramki iframe."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Zezwól na formularze",
+        "description": "Pozwól osadzonej stronie wysyłać formularze."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Zezwól na wyskakujące okna",
+        "description": "Pozwól osadzonej stronie otwierać wyskakujące okna i nowe karty."
+      },
+      {
+        "property": "allowModals",
+        "title": "Zezwól na okna dialogowe",
+        "description": "Pozwól osadzonej stronie wyświetlać okna alertów, potwierdzeń i drukowania."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Zezwól na pobieranie",
+        "description": "Pozwól osadzonej stronie pobierać pliki."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Zezwól na aplikacje na tym komputerze",
+        "description": "Pozwól osadzonej stronie prosić o dostęp do aplikacji na komputerze lub w sieci odwiedzającego, np. lokalnej AI. Przeglądarka najpierw pyta odwiedzającego."
+      }
     ]
   }
 }

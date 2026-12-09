@@ -1,0 +1,17 @@
+{
+  "timeline": "Lini masa",
+  "events": "peristiwa",
+  "bands": "Pita",
+  "slides": "Slide",
+  "list": "Daftar",
+  "views": "Tampilan lini masa",
+  "previous": "Sebelumnya",
+  "next": "Berikutnya",
+  "zoomIn": "Perbesar",
+  "zoomOut": "Perkecil",
+  "overview": "Seluruh lini masa",
+  "detail": "Detail lini masa",
+  "eventOf": "Peristiwa {n} dari {total}",
+  "noEvents": "Tambahkan daftar peristiwa, masing-masing dengan tanggal dalam elemen time dan sebuah judul.",
+  "bce": "SM"
+}

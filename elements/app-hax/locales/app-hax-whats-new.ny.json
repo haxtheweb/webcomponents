@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Zatsopano",
+  "whatsNewIn": "Zatsopano mu HAX {version}",
+  "didYouKnow": "Kodi mumadziwa?",
+  "close": "Tsekani",
+  "entryOf": "{step} mwa {total}",
+  "goToEntry": "Pitani ku {step}: {title}",
+  "next": "Kenako",
+  "back": "Bwererani",
+  "done": "Zatheka",
+  "nothingNew": "Palibe chatsopano pakadali pano. Bweraninso pambuyo pa kusintha kotsatira.",
+  "noTips": "Palibe malangizo pakadali pano.",
+  "opensInNewTab": "{title} (imatseguka mu tabu yatsopano)"
+}

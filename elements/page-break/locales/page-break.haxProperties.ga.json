@@ -70,6 +70,11 @@
         "description": "Bíonn leathanaigh neamhfhoilsithe i bhfolach ar úsáideoirí deiridh."
       },
       {
+        "property": "hideInMenu",
+        "title": "Folaigh sa roghchlár",
+        "description": "Fág an leathanach seo as roghchláir agus as an nascleanúint. Murab ionann agus dífhoilsiú, fanann an leathanach poiblí agus osclaíonn sé d'aon duine a bhfuil a URL aige."
+      },
+      {
         "property": "locked",
         "title": "Cuir glas ar an leathanach",
         "description": "Cuir glas ar gach eilimint ar an leathanach seo nó bain an glas díobh."
@@ -85,27 +90,42 @@
         "description": "Sluga URL don leathanach seo."
       },
       {
+        "property": "description",
+        "title": "Cur síos",
+        "description": "Cur síos a úsáidtear i mbailiúcháin agus in optamú inneall cuardaigh."
+      },
+      {
         "property": "image",
         "title": "Meáin",
         "description": "Meáin a léiríonn an leathanach, a úsáidtear i roinnt téamaí agus amharc."
       },
       {
-        "property": "parent",
-        "title": "Tuismitheoir",
-        "description": "Cosán an leathanaigh tuismitheora."
+        "property": "hideTitle",
+        "title": "Folaigh teideal an leathanaigh",
+        "description": "Taispeántar teideal an leathanaigh de réir réamhshocraithe. Folaigh é nuair a thosaíonn an leathanach lena cheannteideal féin, mar mheirge mór."
+      },
+      {
+        "property": "icon",
+        "title": "Deilbhín",
+        "description": "Deilbhín a bhaineann leis an leathanach seo sa suíomh."
+      },
+      {
+        "property": "accentColor",
+        "title": "Dath aiceanta",
+        "description": "Dath a bhaineann leis an leathanach seo sa suíomh."
       },
       {
         "property": "noderefs",
         "title": "Ábhar gaolmhar",
         "description": "Leathanaigh a bhaineann leis an leathanach seo."
+      },
+      {
+        "property": "parent",
+        "title": "Tuismitheoir",
+        "description": "Cosán an leathanaigh tuismitheora."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Cur síos",
-        "description": "Cur síos a úsáidtear i mbailiúcháin agus d'optamú inneall cuardaigh."
-      },
       {
         "property": "entityType",
         "title": "Cineál Aonáin",
@@ -113,9 +133,24 @@
         "options": {
           "page": "Leathanach (réamhshocrú)",
           "taxonomy": "Tacsanomaíocht",
-          "taxonomyTerm": "Téarma Tacsanomaíochta",
+          "taxonomyTerm": "Téarma tacsanomaíochta",
           "region": "Réigiún"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Téama an leathanaigh",
+        "description": "Sáraigh an téama don leathanach seo amháin."
+      },
+      {
+        "property": "author",
+        "title": "Údar",
+        "description": "Ainm úsáideora an duine deireanaigh a d'athraigh an leathanach seo."
+      },
+      {
+        "property": "description",
+        "title": "Cur síos",
+        "description": "Cur síos a úsáidtear i mbailiúcháin agus d'optamú inneall cuardaigh."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Ord",
         "description": "Ord i gcoibhneas le leathanaigh deirfiúracha."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Téama an leathanaigh",
-        "description": "Sáraigh an téama don leathanach seo amháin."
-      },
-      {
-        "property": "author",
-        "title": "Údar",
-        "description": "Ainm úsáideora an duine deireanaigh a d'athraigh an leathanach seo."
       }
     ]
   }

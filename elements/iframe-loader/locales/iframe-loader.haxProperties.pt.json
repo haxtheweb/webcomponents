@@ -20,6 +20,33 @@
         "title": "Largura",
         "description": "Largura do iframe."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Permitir formulários",
+        "description": "Permitir que a página incorporada envie formulários."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Permitir pop-ups",
+        "description": "Permitir que a página incorporada abra pop-ups e novas abas."
+      },
+      {
+        "property": "allowModals",
+        "title": "Permitir caixas de diálogo",
+        "description": "Permitir que a página incorporada mostre caixas de alerta, confirmação e impressão."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Permitir downloads",
+        "description": "Permitir que a página incorporada baixe arquivos."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Permitir aplicativos neste computador",
+        "description": "Permitir que a página incorporada peça acesso a aplicativos no computador ou na rede do próprio visitante, como uma IA local. O navegador pergunta ao visitante primeiro."
+      }
     ]
   }
 }

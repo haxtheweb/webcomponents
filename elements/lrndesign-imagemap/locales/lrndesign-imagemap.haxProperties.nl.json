@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "Afbeelding",
+        "description": "SVG-afbeelding waarnaar de hotspots wijzen."
+      },
+      {
         "property": "label",
         "title": "Label",
         "description": "Label voor de image map."
       },
       {
         "property": "hotspotDetails",
-        "title": "Details van hotspots",
+        "title": "Hotspotdetails",
         "description": "De interactieve hotspots op de image map."
-      },
-      {
-        "title": "Details van hotspots",
-        "description": "De interactieve hotspots op de image map."
-      },
-      {
-        "property": "src",
-        "title": "Afbeelding",
-        "description": "SVG-afbeelding waar de hotspots naar wijzen."
       }
     ]
   }

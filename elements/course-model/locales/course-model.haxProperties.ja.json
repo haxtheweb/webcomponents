@@ -6,36 +6,35 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "タイトル",
-        "description": "コースモデルの上に表示する見出し。"
+        "property": "title",
+        "title": "title",
+        "description": "コースモデルの上に表示される見出し。"
       },
       {
         "property": "src",
-        "title": "ソース",
-        "description": "表示する 3D モデルファイル（.glb または .gltf）のアドレス。"
+        "title": "src",
+        "description": "表示する3Dモデルファイル（.glb または .gltf）のアドレス。"
       },
       {
         "property": "alt",
-        "title": "代替テキスト",
-        "description": "3D モデルが見えない人のためにモデルを説明してください。"
+        "title": "alt",
+        "description": "3Dモデルを見ることができない人のために、その内容を説明してください。"
       },
       {
+        "slot": "",
         "title": "情報エリア"
       },
       {
+        "slot": "detail",
         "title": "詳細エリア"
       },
       {
+        "slot": "animation",
         "title": "アニメーションエリア"
       },
       {
+        "slot": "check",
         "title": "理解度チェックエリア"
-      },
-      {
-        "property": "title",
-        "title": "タイトル",
-        "description": "コースモデルの上に表示される見出し。"
       }
     ],
     "advanced": [

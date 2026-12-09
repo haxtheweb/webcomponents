@@ -25,7 +25,7 @@
       {
         "property": "imgKeyword",
         "title": "Palabra clave da imaxe",
-        "description": "Palabra clave para unha imaxe aleatoria. A orixe da imaxe ten prioridade sobre ela."
+        "description": "Palabra que se mostra nunha imaxe de marcador de posición cando non hai Fonte da imaxe. A Fonte da imaxe ten prioridade."
       },
       {
         "property": "typeOfAction",

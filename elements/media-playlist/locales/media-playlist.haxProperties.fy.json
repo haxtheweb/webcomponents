@@ -4,7 +4,59 @@
     "description": "In ofspyllist dy't fideo- en audiospilers toant yn in yndieling mei spiler + sydbalke."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Kop fan de titelkaart",
+        "description": "Toant de titelkaart; lit de kop, tekst en ôfbylding leech foar gjin kaart."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Tekst fan de titelkaart"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Ôfbylding fan de titelkaart"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Beskriuwing fan de ôfbylding fan de titelkaart",
+        "description": "Wat de ôfbylding sjen lit; leech as it fersiering is."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Knop fan de titelkaart",
+        "description": "Leech is \"Litte wy begjinne\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Kop fan de einkaart",
+        "description": "Toant de einkaart; lit de kop, tekst en ôfbylding leech foar gjin kaart."
+      },
+      {
+        "property": "endCardText",
+        "title": "Tekst fan de einkaart"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Ôfbylding fan de einkaart"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Beskriuwing fan de ôfbylding fan de einkaart",
+        "description": "Wat de ôfbylding sjen lit; leech as it fersiering is."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Keppeling fan de einkaart",
+        "description": "Wêr't hjirnei hinne. Leech: de knop begjint de ôfspyllist opnij."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Knop fan de einkaart",
+        "description": "Leech is \"Trochgean\" mei in keppeling, oars \"Opnij begjinne\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

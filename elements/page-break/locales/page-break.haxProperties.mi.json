@@ -70,6 +70,11 @@
         "description": "Ka hunaia ngā whārangi kāore anō kia whakaputaina mai i ngā kaiwhakamahi."
       },
       {
+        "property": "hideInMenu",
+        "title": "Hunaia i te tahua",
+        "description": "Waiho tēnei whārangi i waho o ngā tahua me te whakatere. Kāore i rite ki te tango whakaputanga, ka noho tūmatanui tonu te whārangi, ā, ka tuwhera mō te tangata katoa kei a ia tōna URL."
+      },
+      {
         "property": "locked",
         "title": "Rakaina te whārangi",
         "description": "Rakaina, wetekina rānei ngā huānga katoa o tēnei whārangi."
@@ -85,37 +90,67 @@
         "description": "URL slug mō tēnei whārangi."
       },
       {
+        "property": "description",
+        "title": "Whakaahuatanga",
+        "description": "Whakaahuatanga ka whakamahia i ngā kohinga me te arotautanga pūkaha rapu."
+      },
+      {
         "property": "image",
         "title": "Pāpāho",
         "description": "He pāpāho e tohu ana i te whārangi, ka whakamahia i ētahi kaupapa me ngā tirohanga."
       },
       {
-        "property": "parent",
-        "title": "Matua",
-        "description": "Ara o te whārangi matua."
+        "property": "hideTitle",
+        "title": "Huna te taitara whārangi",
+        "description": "Ka whakaaturia te taitara whārangi mā te taunoa. Hunaia ina tīmata te whārangi ki tōna ake upoko, pērā i tētahi hero."
+      },
+      {
+        "property": "icon",
+        "title": "Ata",
+        "description": "He ata e hono ana ki tēnei whārangi i te pae."
+      },
+      {
+        "property": "accentColor",
+        "title": "Tae arotahi",
+        "description": "He tae e hono ana ki tēnei whārangi i te pae."
       },
       {
         "property": "noderefs",
         "title": "Ihirangi e hāngai ana",
         "description": "Ngā whārangi e hāngai ana ki tēnei whārangi."
+      },
+      {
+        "property": "parent",
+        "title": "Matua",
+        "description": "Ara o te whārangi matua."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Whakaahuatanga",
-        "description": "Whakaahuatanga ka whakamahia i ngā kohinga me te arotautanga pūkaha rapu."
-      },
       {
         "property": "entityType",
         "title": "Momo Hinonga",
         "description": "Ko te whārangi te taunoa, ki te kore e tautuhia kētia.",
         "options": {
           "page": "Whārangi (taunoa)",
-          "taxonomy": "Pūnaha whakarōpū",
-          "taxonomyTerm": "Kupu Pūnaha Whakarōpū",
+          "taxonomy": "Whakarōpūtanga",
+          "taxonomyTerm": "Kupu whakarōpū",
           "region": "Rohe"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Kaupapa whārangi",
+        "description": "Whakakapia te kaupapa mō tēnei whārangi anake."
+      },
+      {
+        "property": "author",
+        "title": "Kaituhi",
+        "description": "Ingoa kaiwhakamahi o te tangata whakamutunga nāna i whakarerekē tēnei whārangi."
+      },
+      {
+        "property": "description",
+        "title": "Whakaahuatanga",
+        "description": "Whakaahuatanga ka whakamahia i ngā kohinga me te arotautanga pūkaha rapu."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Raupapa",
         "description": "Raupapa e ai ki ngā whārangi teina."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Kaupapa whārangi",
-        "description": "Whakakapia te kaupapa mō tēnei whārangi anake."
-      },
-      {
-        "property": "author",
-        "title": "Kaituhi",
-        "description": "Ingoa kaiwhakamahi o te tangata whakamutunga nāna i whakarerekē tēnei whārangi."
       }
     ]
   }

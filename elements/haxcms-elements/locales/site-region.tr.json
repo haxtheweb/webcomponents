@@ -1,0 +1,11 @@
+{
+  "header": "Üst bilgi",
+  "sidebarFirst": "Birinci kenar çubuğu",
+  "sidebarSecond": "İkinci kenar çubuğu",
+  "contentTop": "İçeriğin üstü",
+  "contentBottom": "İçeriğin altı",
+  "footerPrimary": "Alt bilgi",
+  "footerSecondary": "İkinci alt bilgi",
+  "editRegion": "{region} alanını düzenle",
+  "addToRegion": "{region} alanına ekle"
+}

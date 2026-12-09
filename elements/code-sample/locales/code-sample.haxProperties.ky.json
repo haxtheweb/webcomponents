@@ -16,7 +16,9 @@
           "xml": "XML",
           "json": "JSON маалыматтары",
           "yaml": "YAML",
-          "php": "PHP"
+          "php": "PHP",
+          "bash": "Буйрук кабыгы (Bash)",
+          "text": "Жөнөкөй текст"
         }
       },
       {

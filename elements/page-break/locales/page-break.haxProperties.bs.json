@@ -70,6 +70,11 @@
         "description": "Neobjavljene stranice su skrivene od krajnjih korisnika."
       },
       {
+        "property": "hideInMenu",
+        "title": "Sakrij u meniju",
+        "description": "Izostavi ovu stranicu iz menija i navigacije. Za razliku od poništavanja objave, stranica ostaje javna i otvara se svakome ko ima njen URL."
+      },
+      {
         "property": "locked",
         "title": "Zaključaj stranicu",
         "description": "Zaključaj ili otključaj sve elemente na ovoj stranici."
@@ -85,27 +90,42 @@
         "description": "URL slug ove stranice."
       },
       {
+        "property": "description",
+        "title": "Opis",
+        "description": "Opis koji se koristi u kolekcijama i za optimizaciju za pretraživače."
+      },
+      {
         "property": "image",
         "title": "Medij",
         "description": "Medij koji predstavlja stranicu, koristi se u nekim temama i prikazima."
       },
       {
-        "property": "parent",
-        "title": "Roditelj",
-        "description": "Putanja roditeljske stranice."
+        "property": "hideTitle",
+        "title": "Sakrij naslov stranice",
+        "description": "Naslov stranice se prikazuje prema zadanim postavkama. Sakrijte ga kada stranica počinje vlastitim naslovom, kao što je hero baner."
+      },
+      {
+        "property": "icon",
+        "title": "Ikona",
+        "description": "Ikona povezana s ovom stranicom na sajtu."
+      },
+      {
+        "property": "accentColor",
+        "title": "Naglasna boja",
+        "description": "Boja povezana s ovom stranicom na sajtu."
       },
       {
         "property": "noderefs",
         "title": "Povezani sadržaj",
         "description": "Stranice povezane s ovom stranicom."
+      },
+      {
+        "property": "parent",
+        "title": "Roditelj",
+        "description": "Putanja roditeljske stranice."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Opis",
-        "description": "Opis koji se koristi u kolekcijama i za optimizaciju za pretraživače."
-      },
       {
         "property": "entityType",
         "title": "Vrsta entiteta",
@@ -116,6 +136,21 @@
           "taxonomyTerm": "Pojam taksonomije",
           "region": "Regija"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Tema stranice",
+        "description": "Zamijeni temu samo za ovu stranicu."
+      },
+      {
+        "property": "author",
+        "title": "Autor",
+        "description": "Korisničko ime osobe koja je posljednja izmijenila ovu stranicu."
+      },
+      {
+        "property": "description",
+        "title": "Opis",
+        "description": "Opis koji se koristi u kolekcijama i za optimizaciju za pretraživače."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Redoslijed",
         "description": "Redoslijed u odnosu na srodne stranice."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Tema stranice",
-        "description": "Zamijeni temu samo za ovu stranicu."
-      },
-      {
-        "property": "author",
-        "title": "Autor",
-        "description": "Korisničko ime osobe koja je posljednja izmijenila ovu stranicu."
       }
     ]
   }

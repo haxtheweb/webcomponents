@@ -25,7 +25,7 @@
       {
         "property": "imgKeyword",
         "title": "Mot-clé d'image",
-        "description": "Mot-clé pour une image aléatoire. Remplacé par la source de l'image."
+        "description": "Mot affiché sur une image de substitution quand il n'y a pas de source d'image. Remplacé par la source d'image."
       },
       {
         "property": "typeOfAction",

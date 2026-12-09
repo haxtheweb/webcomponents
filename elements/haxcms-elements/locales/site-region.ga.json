@@ -1,0 +1,11 @@
+{
+  "header": "Ceanntásc",
+  "sidebarFirst": "An chéad bharra taoibh",
+  "sidebarSecond": "An dara barra taoibh",
+  "contentTop": "Os cionn an ábhair",
+  "contentBottom": "Faoin ábhar",
+  "footerPrimary": "Buntásc",
+  "footerSecondary": "An dara buntásc",
+  "editRegion": "Cuir {region} in eagar",
+  "addToRegion": "Cuir le {region}"
+}

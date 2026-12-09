@@ -7,5 +7,21 @@
   "previousItem": "Foarige item",
   "nextItem": "Folgjend item",
   "fullScreen": "Folslein skerm",
-  "exitFullScreen": "Folslein skerm ferlitte"
+  "exitFullScreen": "Folslein skerm ferlitte",
+  "previous": "Foarige",
+  "next": "Folgjende",
+  "titleCardLabel": "Ôfspyllist · Begjin",
+  "endCardLabel": "Ôfspyllist · Ein",
+  "letsStart": "Litte wy begjinne",
+  "startOver": "Opnij begjinne",
+  "continueOn": "Trochgean",
+  "videosCount": "{count} fideo's",
+  "videosCountOne": "{count} fideo",
+  "audioCount": "{count} audiofragminten",
+  "audioCountOne": "{count} audiofragmint",
+  "aboutLength": "sawat {time}",
+  "hour": "oere",
+  "hours": "oeren",
+  "minute": "minút",
+  "minutes": "minuten"
 }

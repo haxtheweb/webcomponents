@@ -1,0 +1,11 @@
+{
+  "header": "Sidehoved",
+  "sidebarFirst": "Første sidebjælke",
+  "sidebarSecond": "Anden sidebjælke",
+  "contentTop": "Over indholdet",
+  "contentBottom": "Under indholdet",
+  "footerPrimary": "Sidefod",
+  "footerSecondary": "Anden sidefod",
+  "editRegion": "Rediger {region}",
+  "addToRegion": "Tilføj til {region}"
+}

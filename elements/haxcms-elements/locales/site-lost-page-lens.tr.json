@@ -1,0 +1,17 @@
+{
+  "title": "Eksik bir sayfayı bildir",
+  "tried": "Denediğiniz adres",
+  "cameFrom": "Nereden geldiniz",
+  "cameFromNone": "Elle yazıldı veya başka bir siteden bağlantı",
+  "pointedAt": "Sizi buraya gönderen bağlantı",
+  "pointHelp": "İsteğe bağlı: mercek açıkken izlediğiniz bağlantıya veya menü öğesine dokunun.",
+  "pointNone": "Henüz hiçbir şey seçilmedi",
+  "clearPick": "Temizle",
+  "lookingFor": "Ne arıyordunuz?",
+  "lookingHelp": "Birkaç kelime, sorunu düzeltecek kişiye yardımcı olur.",
+  "send": "Raporu GitHub'da aç",
+  "sendHelpSite": "Bu sitenin deposunda yeni bir sorun kaydı açar. Gönderilmeden önce gözden geçirebilirsiniz.",
+  "sendHelpHax": "haxtheweb/issues içinde yeni bir sorun kaydı açar. Gönderilmeden önce gözden geçirebilirsiniz.",
+  "already": "Zaten bildirildi mi?",
+  "picked": "Seçilen: {what}"
+}

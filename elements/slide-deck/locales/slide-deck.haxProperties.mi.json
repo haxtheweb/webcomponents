@@ -11,9 +11,28 @@
         "description": "Whakatakahia he kōnae .pptx, ā, ka huri aunoa hei huinga kiriata. Ka tautuhia te āpure ki te ara deck.json ka puta."
       },
       {
+        "property": "narration",
+        "title": "Pānui reo",
+        "description": "Hopukina, tukuatu rānei ō kōrero mō ia kiriata, me tētahi kōnae kupu hauraro WebVTT kōwhiri. Waiho tētahi kiriata kia wātea mēnā e mārama ana anō."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Hēkona ki ngā kiriata kāore he whakapuaki",
+        "description": "Te roa e noho ai tētahi kiriata kāore he mea i hopukina ina whakatangihia te kauhau. 10 mēnā ka waiho wātea."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Tahora whakapuaki",
+        "description": "Te wāhi e noho ai te pūrei whakapuaki: i raro i te kiriata, i te taha rānei i ngā mata whānui me te mata katoa. Ka taea e ngā ākonga te panoni mai i Tahora.",
+        "options": {
+          "below": "I raro i te kiriata",
+          "side": "I te taha o te kiriata"
+        }
+      },
+      {
         "property": "deckId",
-        "title": "ID huinga",
-        "description": "Me whai anake ina neke atu i te kotahi te huinga i tētahi whārangi, kia motuhake tonu ai ngā hono kiriata"
+        "title": "ID papa kiriata",
+        "description": "Me whai anake ina neke atu i te kotahi te papa kiriata kei tētahi whārangi, kia rerekē tonu ai ngā hono kiriata"
       }
     ],
     "advanced": [

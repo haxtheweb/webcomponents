@@ -20,6 +20,33 @@
         "title": "Breet",
         "description": "Breet vum iframe."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Formulairen erlaben",
+        "description": "Déi agebette Säit Formulairen ofschécke loossen."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Pop-ups erlaben",
+        "description": "Déi agebette Säit Pop-ups an nei Tabs opmaache loossen."
+      },
+      {
+        "property": "allowModals",
+        "title": "Dialogen erlaben",
+        "description": "Déi agebette Säit Warn-, Bestätegungs- an Drockdialoge weise loossen."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Downloaden erlaben",
+        "description": "Déi agebette Säit Fichieren eroflueden loossen."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Apps op dësem Computer erlaben",
+        "description": "Déi agebette Säit froe loossen, Apps um Computer oder am Netzwierk vum Besucher z'erreechen, wéi eng lokal KI. De Browser freet de Besucher als éischt."
+      }
     ]
   }
 }

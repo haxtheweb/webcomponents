@@ -1,0 +1,11 @@
+{
+  "header": "தலைப்புப் பகுதி",
+  "sidebarFirst": "முதல் பக்கப்பட்டி",
+  "sidebarSecond": "இரண்டாம் பக்கப்பட்டி",
+  "contentTop": "உள்ளடக்கத்திற்கு மேலே",
+  "contentBottom": "உள்ளடக்கத்திற்குக் கீழே",
+  "footerPrimary": "அடிக்குறிப்பு",
+  "footerSecondary": "இரண்டாம் அடிக்குறிப்பு",
+  "editRegion": "{region} ஐத் திருத்து",
+  "addToRegion": "{region} இல் சேர்"
+}

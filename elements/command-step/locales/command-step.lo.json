@@ -1,0 +1,9 @@
+{
+  "label": "ຄຳສັ່ງ",
+  "youShouldSee": "ທ່ານຄວນເຫັນ",
+  "ifItDoesNotMatch": "ຖ້າມັນບໍ່ກົງກັນ",
+  "copy": "ສຳເນົາ",
+  "copied": "ສຳເນົາແລ້ວ",
+  "copyFailed": "ສຳເນົາບໍ່ສຳເລັດ",
+  "copyCommand": "ສຳເນົາຄຳສັ່ງ"
+}

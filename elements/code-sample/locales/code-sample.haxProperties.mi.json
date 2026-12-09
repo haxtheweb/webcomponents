@@ -16,7 +16,9 @@
           "xml": "XML",
           "json": "Raraunga JSON",
           "yaml": "YAML",
-          "php": "PHP"
+          "php": "PHP",
+          "bash": "Shell (Bash)",
+          "text": "Kuputuhi noa"
         }
       },
       {

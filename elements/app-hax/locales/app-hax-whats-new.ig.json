@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Ihe ọhụrụ",
+  "whatsNewIn": "Ihe ọhụrụ na HAX {version}",
+  "didYouKnow": "Ị ma?",
+  "close": "Mechie",
+  "entryOf": "{step} n'ime {total}",
+  "goToEntry": "Gaa na {step}: {title}",
+  "next": "Ọzọ",
+  "back": "Azụ",
+  "done": "Emechaala",
+  "nothingNew": "Ọ dịbeghị ihe ọhụrụ. Lelee ọzọ mgbe mmelite na-esote gasịrị.",
+  "noTips": "Ọ dịbeghị ndụmọdụ.",
+  "opensInNewTab": "{title} (na-emepe na taabụ ọhụrụ)"
+}

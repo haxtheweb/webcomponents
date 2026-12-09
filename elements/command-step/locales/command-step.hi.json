@@ -1,0 +1,9 @@
+{
+  "label": "कमांड",
+  "youShouldSee": "आपको यह दिखना चाहिए",
+  "ifItDoesNotMatch": "अगर यह मेल नहीं खाता",
+  "copy": "कॉपी करें",
+  "copied": "कॉपी हो गया",
+  "copyFailed": "कॉपी विफल",
+  "copyCommand": "कमांड कॉपी करें"
+}

@@ -1,0 +1,15 @@
+{
+  "mySettings": "Mening sozlamalarim",
+  "views": "Ko‘rsatish",
+  "character": "Qahramon",
+  "privacy": "Maxfiylik",
+  "savedOnThisBrowser": "Ushbu brauzerda saqlangan",
+  "save": "Saqlash",
+  "cancel": "Bekor qilish",
+  "characterSaved": "Qahramon saqlandi.",
+  "withdrawConfirm": "Barcha maxfiylik tanlovlari bekor qilinsinmi?",
+  "withdrawDetail": "Har bir xizmat yana avval soʻraydigan boʻladi: videolar, xaritalar va boshqa joylashtirilgan kontent yuklanishdan oldin yana soʻraydi.",
+  "withdrawAll": "Barcha tanlovlarni bekor qilish",
+  "privacyWithdrawn": "Maxfiylik tanlovlari bekor qilindi. Har bir xizmat yana soʻraydi.",
+  "settingsCleared": "Saqlangan sozlamalar tozalandi. HAX ushbu brauzerda boshlangʻich holatiga qaytdi."
+}

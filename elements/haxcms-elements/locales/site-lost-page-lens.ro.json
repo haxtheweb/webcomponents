@@ -1,0 +1,17 @@
+{
+  "title": "Raportează o pagină lipsă",
+  "tried": "Adresa încercată",
+  "cameFrom": "De unde ai venit",
+  "cameFromNone": "Tastată sau un link de pe alt site",
+  "pointedAt": "Linkul care te-a trimis aici",
+  "pointHelp": "Opțional: cu lentila activă, atinge linkul sau elementul de meniu pe care l-ai urmat.",
+  "pointNone": "Nimic ales încă",
+  "clearPick": "Golește",
+  "lookingFor": "Ce căutai?",
+  "lookingHelp": "Câteva cuvinte îl ajută pe cel care o repară.",
+  "send": "Deschide raportul pe GitHub",
+  "sendHelpSite": "Deschide o problemă nouă în depozitul acestui site. O poți verifica înainte de a fi trimisă.",
+  "sendHelpHax": "Deschide o problemă nouă în haxtheweb/issues. O poți verifica înainte de a fi trimisă.",
+  "already": "Deja raportat?",
+  "picked": "Ales: {what}"
+}

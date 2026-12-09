@@ -7,6 +7,8 @@
   "appearanceDescription": "Theme, Farben und Bereiche",
   "structure": "Seitengliederung",
   "structureDescription": "Seiten hinzufügen, neu anordnen und verschachteln",
+  "trash": "Papierkorb",
+  "trashDescription": "In den letzten 30 Tagen gelöschte Seiten wiederherstellen",
   "content": "Inhalt",
   "contentDescription": "Seitenübergreifend suchen, filtern und ersetzen",
   "reports": "Dashboard",
@@ -45,6 +47,7 @@
   "palette": "Farbpalette",
   "branding": "Branding",
   "regions": "Bereiche",
+  "regionsDescription": "Was jede Region zeigt und wo",
   "aboutCommunity": "HAX und Community",
   "aboutTutorials": "Tutorials und Anleitungen",
   "aboutApi": "API-Links",
@@ -53,8 +56,8 @@
   "viewsShow": "Anzeigen",
   "viewsFilter": "Filtern",
   "viewsSort": "Sortieren",
-  "featuresCms": "CMS-Funktionen",
-  "featuresEditor": "Editor-Funktionen",
+  "featuresCms": "CMS",
+  "featuresEditor": "Editor",
   "import": "Importieren",
   "exportPage": "Diese Seite exportieren",
   "exportSite": "Diese Website exportieren",
@@ -102,5 +105,7 @@
   "leaveDescription": "Wenn du jetzt gehst, gehen diese Änderungen verloren, sofern du sie nicht vorher speicherst.",
   "stay": "Bleiben",
   "discardAndLeave": "Verwerfen und verlassen",
-  "saveAndLeave": "Speichern und verlassen"
+  "saveAndLeave": "Speichern und verlassen",
+  "toolbar": "Werkzeugleiste",
+  "siteInfo": "Website-Info"
 }

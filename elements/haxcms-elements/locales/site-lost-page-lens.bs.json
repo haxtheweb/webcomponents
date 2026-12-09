@@ -1,0 +1,17 @@
+{
+  "title": "Prijavi stranicu koja nedostaje",
+  "tried": "Adresa koju ste pokušali",
+  "cameFrom": "Odakle ste došli",
+  "cameFromNone": "Ukucano ili link s drugog sajta",
+  "pointedAt": "Link koji vas je doveo ovdje",
+  "pointHelp": "Opcionalno: s uključenim sočivom dodirnite link ili stavku menija koju ste pratili.",
+  "pointNone": "Još ništa nije odabrano",
+  "clearPick": "Očisti",
+  "lookingFor": "Šta ste tražili?",
+  "lookingHelp": "Nekoliko riječi pomaže onome ko to popravlja.",
+  "send": "Otvori prijavu na GitHubu",
+  "sendHelpSite": "Otvara novi problem u repozitoriju ovog sajta. Možete ga pregledati prije slanja.",
+  "sendHelpHax": "Otvara novi problem u haxtheweb/issues. Možete ga pregledati prije slanja.",
+  "already": "Već prijavljeno?",
+  "picked": "Odabrano: {what}"
+}

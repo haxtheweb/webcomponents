@@ -8,20 +8,7 @@
       {
         "property": "question",
         "title": "Spørgsmål",
-        "description": "Spørgsmålets overskrift."
-      },
-      {
-        "property": "answers",
-        "title": "Svar",
-        "description": "Svarenes rækkefølge definerer den korrekte rækkefølge.",
-        "options": {
-          "": "Liste",
-          "cards": "Billedkort"
-        }
-      },
-      {
-        "title": "Svar",
-        "description": "Svarenes rækkefølge definerer den rigtige sekvens."
+        "description": "Spørgsmålsoverskrift."
       },
       {
         "property": "layout",
@@ -31,6 +18,11 @@
           "": "Liste",
           "cards": "Billedkort"
         }
+      },
+      {
+        "property": "answers",
+        "title": "Svar",
+        "description": "Svarenes rækkefølge definerer den korrekte sekvens."
       }
     ],
     "advanced": [

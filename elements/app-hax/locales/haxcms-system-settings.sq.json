@@ -236,5 +236,12 @@
   "updates": "Përditësimet",
   "uploaded": "Të ngarkuara",
   "uploads": "Ngarkimet",
-  "warningsCount": "{count} paralajmërime"
+  "warningsCount": "{count} paralajmërime",
+  "extend": "Zgjero",
+  "plugins": "Shtojca",
+  "pluginsDescription": "Ndiz dhe fik shtojcat",
+  "pluginsIntro": "Shtojcat shtojnë veçori në HAXcms. Ndezja e njërës ndez edhe atë që ajo kërkon; ju rishikoni çdo ndryshim para se të ruhet.",
+  "suppliers": "Furnizues",
+  "suppliersDescription": "Instalo nga furnizues të besuar",
+  "suppliersIntro": "Vende të besuara nga ku instalohen shtojca, Kits dhe tema, dhe çfarë ofrojnë ato."
 }

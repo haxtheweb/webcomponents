@@ -6,8 +6,8 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "titel",
+        "property": "title",
+        "title": "title",
         "description": "Rubrik som visas ovanför kursmodellen."
       },
       {
@@ -21,21 +21,20 @@
         "description": "Beskriv 3D-modellen för personer som inte kan se den."
       },
       {
+        "slot": "",
         "title": "Informationsområde"
       },
       {
+        "slot": "detail",
         "title": "Detaljområde"
       },
       {
+        "slot": "animation",
         "title": "Animationsområde"
       },
       {
-        "title": "Område för kunskapskontroll"
-      },
-      {
-        "property": "title",
-        "title": "Titel",
-        "description": "Rubrik som visas ovanför kursmodellen."
+        "slot": "check",
+        "title": "Kunskapskontrollområde"
       }
     ],
     "advanced": [

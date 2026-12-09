@@ -4,7 +4,59 @@
     "description": "Eng Playlist, déi Video- an Audioplayer an engem Layout mat Player a Säiteleescht weist."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Iwwerschrëft vun der Titelkaart",
+        "description": "Weist d'Titelkaart; loosst Iwwerschrëft, Text a Bild eidel fir keng."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Text vun der Titelkaart"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Bild vun der Titelkaart"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Bildbeschreiwung vun der Titelkaart",
+        "description": "Wat d'Bild weist; eidel, wann et Dekoratioun ass."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Knäppche vun der Titelkaart",
+        "description": "Eidel ass „Lass geet et“."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Iwwerschrëft vun der Schlusskaart",
+        "description": "Weist d'Schlusskaart; loosst Iwwerschrëft, Text a Bild eidel fir keng."
+      },
+      {
+        "property": "endCardText",
+        "title": "Text vun der Schlusskaart"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Bild vun der Schlusskaart"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Bildbeschreiwung vun der Schlusskaart",
+        "description": "Wat d'Bild weist; eidel, wann et Dekoratioun ass."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Link vun der Schlusskaart",
+        "description": "Wouhin et duerno geet. Eidel: de Knäppche fänkt d'Playlist nei un."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Knäppche vun der Schlusskaart",
+        "description": "Eidel ass „Weider“ mat engem Link, soss „Nei ufänken“."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

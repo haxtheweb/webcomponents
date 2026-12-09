@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Чӣ нав аст",
+  "whatsNewIn": "Навовариҳо дар HAX {version}",
+  "didYouKnow": "Оё медонистед?",
+  "close": "Пӯшидан",
+  "entryOf": "{step} аз {total}",
+  "goToEntry": "Гузаштан ба {step}: {title}",
+  "next": "Баъдӣ",
+  "back": "Бозгашт",
+  "done": "Тайёр",
+  "nothingNew": "Ҳоло ягон чизи нав нест. Пас аз навсозии навбатӣ боз санҷед.",
+  "noTips": "Ҳоло маслиҳат нест.",
+  "opensInNewTab": "{title} (дар варақаи нав кушода мешавад)"
+}

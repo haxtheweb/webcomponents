@@ -8,29 +8,21 @@
       {
         "property": "question",
         "title": "Demando",
-        "description": "Kaplinio de la demando."
-      },
-      {
-        "property": "answers",
-        "title": "Respondoj",
-        "description": "La ordo de la respondoj difinas la ĝustan sinsekvon.",
-        "options": {
-          "": "Listo",
-          "cards": "Bildaj kartoj"
-        }
-      },
-      {
-        "title": "Respondoj",
-        "description": "La ordo de la respondoj difinas la ĝustan sinsekvon."
+        "description": "Titolo de demando."
       },
       {
         "property": "layout",
         "title": "Aranĝo",
-        "description": "Listo: respondoj stakigitaj en vicoj. Bildaj kartoj: vico de kartoj, kiu faldiĝas, ĉiu kun sia bildo kaj butonoj por movi pli frue / pli malfrue.",
+        "description": "Listo: respondoj stakigitaj en vicoj. Bildkartoj: vico de kartoj, kiu faldiĝas, ĉiu kun sia bildo kaj butonoj por movi pli frue / pli malfrue.",
         "options": {
           "": "Listo",
-          "cards": "Bildaj kartoj"
+          "cards": "Bildkartoj"
         }
+      },
+      {
+        "property": "answers",
+        "title": "Respondoj",
+        "description": "La ordo de la respondoj difinas la ĝustan sinsekvon."
       }
     ],
     "advanced": [

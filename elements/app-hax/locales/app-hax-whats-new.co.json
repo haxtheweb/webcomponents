@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Ciò chì hè novu",
+  "whatsNewIn": "Ciò chì hè novu in HAX {version}",
+  "didYouKnow": "A sapiate?",
+  "close": "Chjode",
+  "entryOf": "{step} di {total}",
+  "goToEntry": "Andà à {step}: {title}",
+  "next": "Seguente",
+  "back": "Ritornu",
+  "done": "Fattu",
+  "nothingNew": "Nunda di novu per avà. Riturnate dopu à a prossima messa à ghjornu.",
+  "noTips": "Nisun cunsigliu per avà.",
+  "opensInNewTab": "{title} (s'apre in una nova unghjetta)"
+}

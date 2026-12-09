@@ -7,5 +7,21 @@
   "previousItem": "Föregående objekt",
   "nextItem": "Nästa objekt",
   "fullScreen": "Helskärm",
-  "exitFullScreen": "Avsluta helskärm"
+  "exitFullScreen": "Avsluta helskärm",
+  "previous": "Föregående",
+  "next": "Nästa",
+  "titleCardLabel": "Spellista · Start",
+  "endCardLabel": "Spellista · Slut",
+  "letsStart": "Nu börjar vi",
+  "startOver": "Börja om",
+  "continueOn": "Fortsätt",
+  "videosCount": "{count} videor",
+  "videosCountOne": "{count} video",
+  "audioCount": "{count} ljudklipp",
+  "audioCountOne": "{count} ljudklipp",
+  "aboutLength": "cirka {time}",
+  "hour": "timme",
+  "hours": "timmar",
+  "minute": "minut",
+  "minutes": "minuter"
 }

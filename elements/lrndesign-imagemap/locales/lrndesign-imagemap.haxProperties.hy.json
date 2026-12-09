@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
-        "property": "label",
-        "title": "Պիտակ",
-        "description": "Պատկերի քարտեզի պիտակը։"
-      },
-      {
-        "property": "hotspotDetails",
-        "title": "Թեժ կետերի մանրամասներ",
-        "description": "Պատկերի քարտեզի ինտերակտիվ թեժ կետերը։"
-      },
-      {
-        "title": "Թեժ կետերի մանրամասներ",
-        "description": "Պատկերի քարտեզի ինտերակտիվ թեժ կետերը։"
-      },
-      {
         "property": "src",
         "title": "Պատկեր",
         "description": "SVG պատկեր, որին ուղղված են ակտիվ կետերը։"
+      },
+      {
+        "property": "label",
+        "title": "Պիտակ",
+        "description": "Պատկերային քարտեզի պիտակ։"
+      },
+      {
+        "property": "hotspotDetails",
+        "title": "Ակտիվ կետի մանրամասներ",
+        "description": "Պատկերային քարտեզի ինտերակտիվ ակտիվ կետերը։"
       }
     ]
   }

@@ -6,36 +6,35 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "ခေါင်းစဉ်",
-        "description": "သင်တန်းမော်ဒယ်အပေါ်တွင် ပြသော ခေါင်းစီး။"
+        "property": "title",
+        "title": "title",
+        "description": "သင်ခန်းစာမော်ဒယ်အပေါ်တွင် ပြသသော ခေါင်းစဉ်။"
       },
       {
         "property": "src",
         "title": "src",
-        "description": "ပြသရန် 3D မော်ဒယ်ဖိုင် (.glb သို့မဟုတ် .gltf) ၏ လိပ်စာ။"
+        "description": "ပြသမည့် 3D မော်ဒယ်ဖိုင် (.glb သို့မဟုတ် .gltf) ၏ လိပ်စာ။"
       },
       {
         "property": "alt",
         "title": "alt",
-        "description": "မမြင်နိုင်သူများအတွက် 3D မော်ဒယ်ကို ဖော်ပြပါ။"
+        "description": "3D မော်ဒယ်ကို မမြင်နိုင်သူများအတွက် ဖော်ပြပါ။"
       },
       {
-        "title": "အချက်အလက် နေရာ"
+        "slot": "",
+        "title": "သတင်းအချက်အလက် ဧရိယာ"
       },
       {
-        "title": "အသေးစိတ် နေရာ"
+        "slot": "detail",
+        "title": "အသေးစိတ် ဧရိယာ"
       },
       {
-        "title": "ကာတွန်း နေရာ"
+        "slot": "animation",
+        "title": "လှုပ်ရှားပုံ ဧရိယာ"
       },
       {
-        "title": "အသိပညာ စစ်ဆေးမှု နေရာ"
-      },
-      {
-        "property": "title",
-        "title": "ခေါင်းစဉ်",
-        "description": "သင်တန်းပုံစံ၏ အပေါ်တွင် ပြသသော ခေါင်းစဉ်။"
+        "slot": "check",
+        "title": "အသိပညာစစ်ဆေးချက် ဧရိယာ"
       }
     ],
     "advanced": [

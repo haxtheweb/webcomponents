@@ -1,0 +1,11 @@
+{
+  "header": "Сарсаҳифа",
+  "sidebarFirst": "Сутуни паҳлӯии якум",
+  "sidebarSecond": "Сутуни паҳлӯии дуюм",
+  "contentTop": "Болои мундариҷа",
+  "contentBottom": "Поёни мундариҷа",
+  "footerPrimary": "Поёнсаҳифа",
+  "footerSecondary": "Поёнсаҳифаи дуюм",
+  "editRegion": "Таҳрири {region}",
+  "addToRegion": "Илова ба {region}"
+}

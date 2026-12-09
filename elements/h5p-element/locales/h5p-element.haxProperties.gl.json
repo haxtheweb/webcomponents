@@ -12,13 +12,9 @@
     ],
     "advanced": [
       {
-        "title": "Código de inserción iframe antigo",
-        "description": "Só para contido antigo que insire un iframe H5P doutro sitio. Déixao baleiro cando se defina un ficheiro .h5p arriba."
-      },
-      {
         "slot": "",
-        "description": "Carga ou liga un ficheiro .h5p. Descomprímese no navegador; non se necesita servidor H5P.",
-        "title": "Ficheiro H5P"
+        "title": "Código de inserción iframe antigo",
+        "description": "Só para contido antigo que insire un iframe H5P doutro sitio. Déixao baleiro cando haxa un ficheiro .h5p definido arriba."
       }
     ]
   }

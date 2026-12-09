@@ -7,5 +7,21 @@
   "previousItem": "मागील घटक",
   "nextItem": "पुढील घटक",
   "fullScreen": "पूर्ण स्क्रीन",
-  "exitFullScreen": "पूर्ण स्क्रीनमधून बाहेर पडा"
+  "exitFullScreen": "पूर्ण स्क्रीनमधून बाहेर पडा",
+  "previous": "मागील",
+  "next": "पुढे",
+  "titleCardLabel": "प्लेलिस्ट · सुरुवात",
+  "endCardLabel": "प्लेलिस्ट · शेवट",
+  "letsStart": "चला सुरू करूया",
+  "startOver": "पुन्हा सुरू करा",
+  "continueOn": "सुरू ठेवा",
+  "videosCount": "{count} व्हिडिओ",
+  "videosCountOne": "{count} व्हिडिओ",
+  "audioCount": "{count} ऑडिओ क्लिप",
+  "audioCountOne": "{count} ऑडिओ क्लिप",
+  "aboutLength": "सुमारे {time}",
+  "hour": "तास",
+  "hours": "तास",
+  "minute": "मिनिट",
+  "minutes": "मिनिटे"
 }

@@ -236,5 +236,12 @@
   "updates": "Bywerkings",
   "uploaded": "Opgelaai",
   "uploads": "Oplaaie",
-  "warningsCount": "{count} waarskuwings"
+  "warningsCount": "{count} waarskuwings",
+  "extend": "Brei uit",
+  "plugins": "Inproppe",
+  "pluginsDescription": "Skakel inproppe aan en af",
+  "pluginsIntro": "Inproppe voeg funksies by HAXcms. Om een aan te skakel, skakel ook aan wat dit vereis; jy hersien elke verandering voordat dit gestoor word.",
+  "suppliers": "Verskaffers",
+  "suppliersDescription": "Installeer vanaf vertroude verskaffers",
+  "suppliersIntro": "Vertroude plekke om inproppe, Kits en temas vanaf te installeer, en wat hulle bied."
 }

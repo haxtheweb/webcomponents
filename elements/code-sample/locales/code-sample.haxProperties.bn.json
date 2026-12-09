@@ -16,7 +16,9 @@
           "xml": "XML",
           "json": "JSON ডেটা",
           "yaml": "YAML",
-          "php": "PHP"
+          "php": "PHP",
+          "bash": "শেল (Bash)",
+          "text": "সাধারণ টেক্সট"
         }
       },
       {

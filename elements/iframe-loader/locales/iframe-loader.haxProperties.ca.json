@@ -20,6 +20,33 @@
         "title": "Amplada",
         "description": "Amplada de l'iframe."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Permet formularis",
+        "description": "Deixa que la pàgina incrustada enviï formularis."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Permet finestres emergents",
+        "description": "Deixa que la pàgina incrustada obri finestres emergents i pestanyes noves."
+      },
+      {
+        "property": "allowModals",
+        "title": "Permet diàlegs",
+        "description": "Deixa que la pàgina incrustada mostri diàlegs d'alerta, confirmació i impressió."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Permet baixades",
+        "description": "Deixa que la pàgina incrustada baixi fitxers."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Permet aplicacions d'aquest ordinador",
+        "description": "Deixa que la pàgina incrustada demani accedir a aplicacions de l'ordinador o la xarxa del visitant, com ara una IA local. El navegador ho pregunta primer al visitant."
+      }
     ]
   }
 }

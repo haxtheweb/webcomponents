@@ -1,0 +1,9 @@
+{
+  "label": "คำสั่ง",
+  "youShouldSee": "สิ่งที่คุณควรเห็น",
+  "ifItDoesNotMatch": "หากไม่ตรงกัน",
+  "copy": "คัดลอก",
+  "copied": "คัดลอกแล้ว",
+  "copyFailed": "คัดลอกไม่สำเร็จ",
+  "copyCommand": "คัดลอกคำสั่ง"
+}

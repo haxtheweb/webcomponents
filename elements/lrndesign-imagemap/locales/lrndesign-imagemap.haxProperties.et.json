@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "Pilt",
+        "description": "SVG-pilt, millele aktiivsed punktid osutavad."
+      },
+      {
         "property": "label",
         "title": "Silt",
         "description": "Pildikaardi silt."
       },
       {
         "property": "hotspotDetails",
-        "title": "Aktiivalade üksikasjad",
-        "description": "Pildikaardi interaktiivsed aktiivalad."
-      },
-      {
-        "title": "Aktiivsete kohtade üksikasjad",
-        "description": "Pildikaardi interaktiivsed aktiivsed kohad."
-      },
-      {
-        "property": "src",
-        "title": "Pilt",
-        "description": "SVG-pilt, millele kuumkohad osutavad."
+        "title": "Aktiivse punkti üksikasjad",
+        "description": "Pildikaardi interaktiivsed aktiivsed punktid."
       }
     ]
   }

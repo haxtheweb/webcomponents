@@ -13,7 +13,7 @@
       {
         "property": "statement",
         "title": "Udsagn",
-        "description": "Udsagn, der omdannes til interaktionen \"markér ordene\"."
+        "description": "Sætning med hvert hul i [kantede parenteser]; et hul kan rumme flere ord. Brug ~ mellem godkendte svar ([stor~kæmpe]) og | mellem valg i rullemenuen, det rigtige først ([rigtig|forkert|også forkert])."
       }
     ],
     "advanced": [

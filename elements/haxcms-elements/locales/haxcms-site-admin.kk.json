@@ -7,6 +7,8 @@
   "appearanceDescription": "Тақырып, түстер және аймақтар",
   "structure": "Құрылым",
   "structureDescription": "Беттерді қосу, қайта реттеу және ішіне енгізу",
+  "trash": "Себет",
+  "trashDescription": "Соңғы 30 күнде жойылған беттерді қалпына келтіру",
   "content": "Мазмұн",
   "contentDescription": "Беттер бойынша іздеу, сүзу және ауыстыру",
   "reports": "Басқару тақтасы",
@@ -45,6 +47,7 @@
   "palette": "Палитра",
   "branding": "Брендинг",
   "regions": "Аймақтар",
+  "regionsDescription": "Әр аймақ нені және қайда көрсетеді",
   "aboutCommunity": "HAX және қауымдастық",
   "aboutTutorials": "Нұсқаулықтар және қалай істеу керек",
   "aboutApi": "API сілтемелері",
@@ -53,8 +56,8 @@
   "viewsShow": "Көрсету",
   "viewsFilter": "Сүзгі",
   "viewsSort": "Сұрыптау",
-  "featuresCms": "CMS мүмкіндіктері",
-  "featuresEditor": "Редактор мүмкіндіктері",
+  "featuresCms": "CMS",
+  "featuresEditor": "Өңдегіш",
   "import": "Импорт",
   "exportPage": "Бұл бетті экспорттау",
   "exportSite": "Бұл сайтты экспорттау",
@@ -102,5 +105,7 @@
   "leaveDescription": "Қазір шықсаңыз, алдымен сақтамасаңыз, бұл өзгерістер жоғалады.",
   "stay": "Қалу",
   "discardAndLeave": "Тастап шығу",
-  "saveAndLeave": "Сақтап шығу"
+  "saveAndLeave": "Сақтап шығу",
+  "toolbar": "Құралдар тақтасы",
+  "siteInfo": "Сайт туралы"
 }

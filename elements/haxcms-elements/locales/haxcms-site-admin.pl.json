@@ -7,6 +7,8 @@
   "appearanceDescription": "Motyw, kolory i regiony",
   "structure": "Zarys strony",
   "structureDescription": "Dodawaj, zmieniaj kolejność i zagnieżdżaj strony",
+  "trash": "Kosz",
+  "trashDescription": "Przywróć strony usunięte w ciągu ostatnich 30 dni",
   "content": "Treść",
   "contentDescription": "Wyszukuj, filtruj i zamieniaj na wielu stronach",
   "reports": "Pulpit",
@@ -45,6 +47,7 @@
   "palette": "Paleta",
   "branding": "Marka",
   "regions": "Regiony",
+  "regionsDescription": "Co pokazuje każdy region i gdzie",
   "aboutCommunity": "HAX i społeczność",
   "aboutTutorials": "Samouczki i poradniki",
   "aboutApi": "Linki do API",
@@ -53,8 +56,8 @@
   "viewsShow": "Pokaż",
   "viewsFilter": "Filtruj",
   "viewsSort": "Sortuj",
-  "featuresCms": "Funkcje CMS",
-  "featuresEditor": "Funkcje edytora",
+  "featuresCms": "CMS",
+  "featuresEditor": "Edytor",
   "import": "Importuj",
   "exportPage": "Eksportuj tę stronę",
   "exportSite": "Eksportuj tę witrynę",
@@ -102,5 +105,7 @@
   "leaveDescription": "Jeśli teraz wyjdziesz, zmiany zostaną utracone, chyba że wcześniej je zapiszesz.",
   "stay": "Zostań",
   "discardAndLeave": "Odrzuć i wyjdź",
-  "saveAndLeave": "Zapisz i wyjdź"
+  "saveAndLeave": "Zapisz i wyjdź",
+  "toolbar": "Pasek narzędzi",
+  "siteInfo": "Informacje o witrynie"
 }

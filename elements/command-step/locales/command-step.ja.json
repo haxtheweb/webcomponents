@@ -1,0 +1,9 @@
+{
+  "label": "コマンド",
+  "youShouldSee": "表示されるはずの内容",
+  "ifItDoesNotMatch": "一致しない場合",
+  "copy": "コピー",
+  "copied": "コピーしました",
+  "copyFailed": "コピーに失敗しました",
+  "copyCommand": "コマンドをコピー"
+}

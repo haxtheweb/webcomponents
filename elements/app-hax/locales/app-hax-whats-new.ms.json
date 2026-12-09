@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Apa yang baharu",
+  "whatsNewIn": "Apa yang baharu dalam HAX {version}",
+  "didYouKnow": "Tahukah anda?",
+  "close": "Tutup",
+  "entryOf": "{step} daripada {total}",
+  "goToEntry": "Pergi ke {step}: {title}",
+  "next": "Seterusnya",
+  "back": "Kembali",
+  "done": "Selesai",
+  "nothingNew": "Belum ada yang baharu. Semak semula selepas kemas kini seterusnya.",
+  "noTips": "Belum ada tip.",
+  "opensInNewTab": "{title} (dibuka dalam tab baharu)"
+}

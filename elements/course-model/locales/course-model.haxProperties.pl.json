@@ -6,8 +6,8 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "tytuł",
+        "property": "title",
+        "title": "title",
         "description": "Nagłówek wyświetlany nad modelem kursu."
       },
       {
@@ -21,21 +21,20 @@
         "description": "Opisz model 3D dla osób, które go nie widzą."
       },
       {
+        "slot": "",
         "title": "Obszar informacji"
       },
       {
+        "slot": "detail",
         "title": "Obszar szczegółów"
       },
       {
+        "slot": "animation",
         "title": "Obszar animacji"
       },
       {
-        "title": "Obszar sprawdzenia wiedzy"
-      },
-      {
-        "property": "title",
-        "title": "Tytuł",
-        "description": "Nagłówek wyświetlany nad modelem kursu."
+        "slot": "check",
+        "title": "Obszar sprawdzania wiedzy"
       }
     ],
     "advanced": [

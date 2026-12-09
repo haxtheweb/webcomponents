@@ -11,9 +11,28 @@
         "description": "Zitt e .pptx-Fichier eran an e gëtt automatesch an e Slide-Deck ëmgewandelt. D'Feld gëtt op de resultéierende deck.json-Pfad gesat."
       },
       {
+        "property": "narration",
+        "title": "Narratioun",
+        "description": "Nemmt op oder luet erop, wat Dir zu all Slide sot, mat enger optionaler WebVTT-Ënnertiteldatei. Loosst e Slide eidel, wann en sech selwer erkläert."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Sekonnen op Folien ouni Narratioun",
+        "description": "Wéi laang eng Folie ouni Opnam stoe bleift, wann d'Virliesung ofgespillt gëtt. 10, wann eidel gelooss."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Layout vun der Narratioun",
+        "description": "Wou de Narratiounsspiller steet: ënner der Folie, oder niewendrun op breede Schiermer an am Vollbild. Léierender kënnen et ënner „Layout“ änneren.",
+        "options": {
+          "below": "Ënner der Folie",
+          "side": "Nieft der Folie"
+        }
+      },
+      {
         "property": "deckId",
         "title": "Deck-ID",
-        "description": "Nëmme néideg, wann eng Säit méi wéi een Deck enthält, fir datt d'Slide-Linken eendeiteg bleiwen"
+        "description": "Nëmme néideg, wann eng Säit méi wéi een Deck huet, sou datt d'Folielinken ënnerscheedlech bleiwen"
       }
     ],
     "advanced": [

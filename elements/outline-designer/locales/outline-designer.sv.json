@@ -115,6 +115,7 @@
   "movingPage": "Flyttar {title}",
   "newBadge": "Ny",
   "nothingAbove": "Det finns ingen sida ovanför {title} på samma nivå att lägga den under.",
+  "tooDeep": "Sidor kan kapslas högst {max} nivåer djupt.",
   "nudgeDone": "Klar med flytten",
   "options": "Alternativ",
   "outdented": "{title} flyttades upp en nivå",

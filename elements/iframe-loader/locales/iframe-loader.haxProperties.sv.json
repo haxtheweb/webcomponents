@@ -20,6 +20,33 @@
         "title": "Bredd",
         "description": "Iframens bredd."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Tillåt formulär",
+        "description": "Låt den inbäddade sidan skicka formulär."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Tillåt popup-fönster",
+        "description": "Låt den inbäddade sidan öppna popup-fönster och nya flikar."
+      },
+      {
+        "property": "allowModals",
+        "title": "Tillåt dialogrutor",
+        "description": "Låt den inbäddade sidan visa dialogrutor för varning, bekräftelse och utskrift."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Tillåt nedladdningar",
+        "description": "Låt den inbäddade sidan ladda ner filer."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Tillåt appar på den här datorn",
+        "description": "Låt den inbäddade sidan be om att nå appar på besökarens egen dator eller nätverk, till exempel en lokal AI. Webbläsaren frågar besökaren först."
+      }
     ]
   }
 }

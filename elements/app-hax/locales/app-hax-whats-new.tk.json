@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Näme täze",
+  "whatsNewIn": "HAX {version} wersiýasynda näme täze",
+  "didYouKnow": "Bilýärdiňizmi?",
+  "close": "Ýap",
+  "entryOf": "{step} / {total}",
+  "goToEntry": "{step} ädime geç: {title}",
+  "next": "Indiki",
+  "back": "Yza",
+  "done": "Taýýar",
+  "nothingNew": "Entek täze zat ýok. Indiki täzelenmeden soň gaýtadan barlaň.",
+  "noTips": "Entek maslahat ýok.",
+  "opensInNewTab": "{title} (täze goýmada açylýar)"
+}

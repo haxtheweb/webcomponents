@@ -4,7 +4,59 @@
     "description": "ਇੱਕ ਪਲੇਲਿਸਟ ਜੋ ਵੀਡੀਓ ਅਤੇ ਆਡੀਓ ਪਲੇਅਰਾਂ ਨੂੰ ਪਲੇਅਰ + ਸਾਈਡਬਾਰ ਲੇਆਉਟ ਵਿੱਚ ਪੇਸ਼ ਕਰਦੀ ਹੈ।"
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "ਟਾਈਟਲ ਕਾਰਡ ਸਿਰਲੇਖ",
+        "description": "ਟਾਈਟਲ ਕਾਰਡ ਦਿਖਾਉਂਦਾ ਹੈ; ਕੋਈ ਨਾ ਚਾਹੀਦਾ ਹੋਵੇ ਤਾਂ ਸਿਰਲੇਖ, ਟੈਕਸਟ ਅਤੇ ਤਸਵੀਰ ਖਾਲੀ ਛੱਡੋ।"
+      },
+      {
+        "property": "titleCardText",
+        "title": "ਟਾਈਟਲ ਕਾਰਡ ਟੈਕਸਟ"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "ਟਾਈਟਲ ਕਾਰਡ ਤਸਵੀਰ"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "ਟਾਈਟਲ ਕਾਰਡ ਤਸਵੀਰ ਦਾ ਵਰਣਨ",
+        "description": "ਤਸਵੀਰ ਕੀ ਦਿਖਾਉਂਦੀ ਹੈ; ਸਜਾਵਟ ਹੋਵੇ ਤਾਂ ਖਾਲੀ।"
+      },
+      {
+        "property": "titleCardAction",
+        "title": "ਟਾਈਟਲ ਕਾਰਡ ਬਟਨ",
+        "description": "ਖਾਲੀ ਹੋਣ 'ਤੇ \"ਚਲੋ ਸ਼ੁਰੂ ਕਰੀਏ\"।"
+      },
+      {
+        "property": "endCardHeading",
+        "title": "ਅੰਤ ਕਾਰਡ ਸਿਰਲੇਖ",
+        "description": "ਅੰਤ ਕਾਰਡ ਦਿਖਾਉਂਦਾ ਹੈ; ਕੋਈ ਨਾ ਚਾਹੀਦਾ ਹੋਵੇ ਤਾਂ ਸਿਰਲੇਖ, ਟੈਕਸਟ ਅਤੇ ਤਸਵੀਰ ਖਾਲੀ ਛੱਡੋ।"
+      },
+      {
+        "property": "endCardText",
+        "title": "ਅੰਤ ਕਾਰਡ ਟੈਕਸਟ"
+      },
+      {
+        "property": "endCardImage",
+        "title": "ਅੰਤ ਕਾਰਡ ਤਸਵੀਰ"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "ਅੰਤ ਕਾਰਡ ਤਸਵੀਰ ਦਾ ਵਰਣਨ",
+        "description": "ਤਸਵੀਰ ਕੀ ਦਿਖਾਉਂਦੀ ਹੈ; ਸਜਾਵਟ ਹੋਵੇ ਤਾਂ ਖਾਲੀ।"
+      },
+      {
+        "property": "endCardLink",
+        "title": "ਅੰਤ ਕਾਰਡ ਲਿੰਕ",
+        "description": "ਅੱਗੇ ਕਿੱਥੇ ਜਾਣਾ ਹੈ। ਖਾਲੀ: ਬਟਨ ਪਲੇਲਿਸਟ ਨੂੰ ਮੁੜ ਸ਼ੁਰੂ ਕਰਦਾ ਹੈ।"
+      },
+      {
+        "property": "endCardAction",
+        "title": "ਅੰਤ ਕਾਰਡ ਬਟਨ",
+        "description": "ਖਾਲੀ ਹੋਣ 'ਤੇ ਲਿੰਕ ਨਾਲ \"ਜਾਰੀ ਰੱਖੋ\", ਨਹੀਂ ਤਾਂ \"ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ\"।"
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

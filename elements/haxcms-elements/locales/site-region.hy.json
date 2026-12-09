@@ -1,0 +1,11 @@
+{
+  "header": "Վերնագրային հատված",
+  "sidebarFirst": "Առաջին կողային վահանակ",
+  "sidebarSecond": "Երկրորդ կողային վահանակ",
+  "contentTop": "Բովանդակությունից վերև",
+  "contentBottom": "Բովանդակությունից ներքև",
+  "footerPrimary": "Ստորագիր",
+  "footerSecondary": "Երկրորդ ստորագիր",
+  "editRegion": "Խմբագրել՝ {region}",
+  "addToRegion": "Ավելացնել՝ {region}"
+}

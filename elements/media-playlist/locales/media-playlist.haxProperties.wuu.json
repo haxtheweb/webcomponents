@@ -4,7 +4,59 @@
     "description": "用播放器 + 侧边栏布局展示视频搭音频播放器个播放列表。"
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "标题卡标题",
+        "description": "显示标题卡；勿要个闲话，标题、文字搭图片侪留空。"
+      },
+      {
+        "property": "titleCardText",
+        "title": "标题卡文字"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "标题卡图片"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "标题卡图片描述",
+        "description": "图片里有啥；是装饰个闲话就留空。"
+      },
+      {
+        "property": "titleCardAction",
+        "title": "标题卡按钮",
+        "description": "留空就是“开始吧”。"
+      },
+      {
+        "property": "endCardHeading",
+        "title": "结尾卡标题",
+        "description": "显示结尾卡；勿要个闲话，标题、文字搭图片侪留空。"
+      },
+      {
+        "property": "endCardText",
+        "title": "结尾卡文字"
+      },
+      {
+        "property": "endCardImage",
+        "title": "结尾卡图片"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "结尾卡图片描述",
+        "description": "图片里有啥；是装饰个闲话就留空。"
+      },
+      {
+        "property": "endCardLink",
+        "title": "结尾卡链接",
+        "description": "下一步到啥地方去。留空：按钮会从头重新放播放列表。"
+      },
+      {
+        "property": "endCardAction",
+        "title": "结尾卡按钮",
+        "description": "留空个闲话，有链接就是“继续”，否则是“从头再来”。"
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

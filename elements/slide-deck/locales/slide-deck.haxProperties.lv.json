@@ -11,9 +11,28 @@
         "description": "Ievelciet .pptx failu, un tas tiks automātiski pārveidots par slaidu kopu. Laukā tiek iestatīts iegūtā deck.json faila ceļš."
       },
       {
+        "property": "narration",
+        "title": "Ierunājums",
+        "description": "Ierakstiet vai augšupielādējiet, ko sakāt katrā slaidā, ar neobligātu WebVTT subtitru failu. Atstājiet slaidu tukšu, ja tas ir pašsaprotams."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Sekundes slaidiem bez ierunātā teksta",
+        "description": "Cik ilgi slaids bez ieraksta tiek rādīts, kad tiek atskaņota lekcija. 10, ja atstāts tukšs."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Ierunātā teksta izkārtojums",
+        "description": "Kur atrodas ierunātā teksta atskaņotājs: zem slaida vai blakus tam platos ekrānos un pilnekrāna režīmā. Apmācāmie to var mainīt sadaļā “Izkārtojums”.",
+        "options": {
+          "below": "Zem slaida",
+          "side": "Blakus slaidam"
+        }
+      },
+      {
         "property": "deckId",
-        "title": "Kopas ID",
-        "description": "Nepieciešams tikai tad, ja lapā ir vairāk nekā viena kopa, lai slaidu saites paliktu atšķirīgas"
+        "title": "Slaidu kopas ID",
+        "description": "Nepieciešams tikai tad, ja lapā ir vairāk nekā viena slaidu kopa, lai slaidu saites paliktu atšķirīgas"
       }
     ],
     "advanced": [

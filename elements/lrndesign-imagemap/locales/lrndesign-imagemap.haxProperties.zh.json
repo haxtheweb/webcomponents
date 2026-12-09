@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "图像",
+        "description": "热点所指向的 SVG 图片。"
+      },
+      {
         "property": "label",
         "title": "标签",
-        "description": "图像热区图的标签。"
+        "description": "图片地图的标签。"
       },
       {
         "property": "hotspotDetails",
         "title": "热点详情",
-        "description": "图像热区图上的交互式热点。"
-      },
-      {
-        "title": "热点详情",
-        "description": "图片热区上的交互式热点。"
-      },
-      {
-        "property": "src",
-        "title": "图片",
-        "description": "热点所指向的 SVG 图片。"
+        "description": "图片地图上的交互式热点。"
       }
     ]
   }

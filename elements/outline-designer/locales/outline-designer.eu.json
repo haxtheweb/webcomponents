@@ -115,6 +115,7 @@
   "movingPage": "{title} mugitzen",
   "newBadge": "Berria",
   "nothingAbove": "Ez dago orririk {title}(r)en gainean bere mailan barruan sartzeko.",
+  "tooDeep": "Orriak gehienez {max} mailatan habiaratu daitezke.",
   "nudgeDone": "Mugitzen amaitu da",
   "options": "Aukerak",
   "outdented": "{title} maila bat kanpora mugitu da",

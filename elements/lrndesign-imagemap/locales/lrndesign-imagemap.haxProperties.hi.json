@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "छवि",
+        "description": "वह SVG छवि जिसकी ओर हॉटस्पॉट इंगित करते हैं।"
+      },
+      {
         "property": "label",
         "title": "लेबल",
-        "description": "छवि मानचित्र के लिए लेबल।"
+        "description": "इमेज मैप के लिए लेबल।"
       },
       {
         "property": "hotspotDetails",
         "title": "हॉटस्पॉट विवरण",
-        "description": "छवि मानचित्र पर इंटरैक्टिव हॉटस्पॉट।"
-      },
-      {
-        "title": "हॉटस्पॉट विवरण",
         "description": "इमेज मैप पर इंटरैक्टिव हॉटस्पॉट।"
-      },
-      {
-        "property": "src",
-        "title": "छवि",
-        "description": "SVG छवि जिसकी ओर हॉटस्पॉट इशारा करते हैं।"
       }
     ]
   }

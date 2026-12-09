@@ -1,0 +1,17 @@
+{
+  "timeline": "타임라인",
+  "events": "이벤트",
+  "bands": "밴드",
+  "slides": "슬라이드",
+  "list": "목록",
+  "views": "타임라인 보기",
+  "previous": "이전",
+  "next": "다음",
+  "zoomIn": "확대",
+  "zoomOut": "축소",
+  "overview": "전체 타임라인",
+  "detail": "타임라인 세부 정보",
+  "eventOf": "이벤트 {n}/{total}",
+  "noEvents": "이벤트 목록을 추가하세요. 각 이벤트에는 time 요소로 된 날짜와 제목이 있어야 합니다.",
+  "bce": "기원전"
+}

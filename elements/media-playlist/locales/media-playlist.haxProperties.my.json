@@ -4,7 +4,59 @@
     "description": "ဗီဒီယိုနှင့် အသံဖွင့်စက်များကို ဖွင့်စက် + ဘေးဘား အပြင်အဆင်ဖြင့် တင်ပြသော ဖွင့်စာရင်း။"
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "ခေါင်းစဉ်ကတ် ခေါင်းစီး",
+        "description": "ခေါင်းစဉ်ကတ်ကို ပြသသည်၊ မလိုလျှင် ခေါင်းစီး၊ စာသားနှင့် ပုံကို ဗလာထားပါ။"
+      },
+      {
+        "property": "titleCardText",
+        "title": "ခေါင်းစဉ်ကတ် စာသား"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "ခေါင်းစဉ်ကတ် ပုံ"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "ခေါင်းစဉ်ကတ် ပုံဖော်ပြချက်",
+        "description": "ပုံက ဘာကိုပြသသည်၊ အလှဆင်ရန်သာဖြစ်လျှင် ဗလာ။"
+      },
+      {
+        "property": "titleCardAction",
+        "title": "ခေါင်းစဉ်ကတ် ခလုတ်",
+        "description": "ဗလာဖြစ်လျှင် \"စကြရအောင်\"။"
+      },
+      {
+        "property": "endCardHeading",
+        "title": "အဆုံးကတ် ခေါင်းစီး",
+        "description": "အဆုံးကတ်ကို ပြသသည်၊ မလိုလျှင် ခေါင်းစီး၊ စာသားနှင့် ပုံကို ဗလာထားပါ။"
+      },
+      {
+        "property": "endCardText",
+        "title": "အဆုံးကတ် စာသား"
+      },
+      {
+        "property": "endCardImage",
+        "title": "အဆုံးကတ် ပုံ"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "အဆုံးကတ် ပုံဖော်ပြချက်",
+        "description": "ပုံက ဘာကိုပြသသည်၊ အလှဆင်ရန်သာဖြစ်လျှင် ဗလာ။"
+      },
+      {
+        "property": "endCardLink",
+        "title": "အဆုံးကတ် လင့်ခ်",
+        "description": "နောက်ထပ် သွားမည့်နေရာ။ ဗလာဖြစ်လျှင်- ခလုတ်က ပလေးလစ်ကို အစမှ ပြန်စသည်။"
+      },
+      {
+        "property": "endCardAction",
+        "title": "အဆုံးကတ် ခလုတ်",
+        "description": "ဗလာဖြစ်လျှင် လင့်ခ်ရှိပါက \"ဆက်လုပ်ရန်\"၊ မဟုတ်ပါက \"အစမှ ပြန်စရန်\"။"
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

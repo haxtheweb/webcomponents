@@ -7,5 +7,21 @@
   "previousItem": "Iepriekšējais vienums",
   "nextItem": "Nākamais vienums",
   "fullScreen": "Pilnekrāna režīms",
-  "exitFullScreen": "Iziet no pilnekrāna režīma"
+  "exitFullScreen": "Iziet no pilnekrāna režīma",
+  "previous": "Iepriekšējā",
+  "next": "Tālāk",
+  "titleCardLabel": "Atskaņošanas saraksts · Sākums",
+  "endCardLabel": "Atskaņošanas saraksts · Beigas",
+  "letsStart": "Sāksim",
+  "startOver": "Sākt no jauna",
+  "continueOn": "Turpināt",
+  "videosCount": "{count} video",
+  "videosCountOne": "{count} video",
+  "audioCount": "{count} audio ieraksti",
+  "audioCountOne": "{count} audio ieraksts",
+  "aboutLength": "aptuveni {time}",
+  "hour": "stunda",
+  "hours": "stundas",
+  "minute": "minūte",
+  "minutes": "minūtes"
 }

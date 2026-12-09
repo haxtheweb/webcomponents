@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Co je nového",
+  "whatsNewIn": "Co je nového v HAX {version}",
+  "didYouKnow": "Věděli jste?",
+  "close": "Zavřít",
+  "entryOf": "{step} z {total}",
+  "goToEntry": "Přejít na {step}: {title}",
+  "next": "Další",
+  "back": "Zpět",
+  "done": "Hotovo",
+  "nothingNew": "Zatím nic nového. Podívejte se znovu po další aktualizaci.",
+  "noTips": "Zatím žádné tipy.",
+  "opensInNewTab": "{title} (otevře se na nové kartě)"
+}

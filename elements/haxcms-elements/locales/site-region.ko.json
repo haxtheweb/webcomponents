@@ -1,0 +1,11 @@
+{
+  "header": "헤더",
+  "sidebarFirst": "첫 번째 사이드바",
+  "sidebarSecond": "두 번째 사이드바",
+  "contentTop": "콘텐츠 위",
+  "contentBottom": "콘텐츠 아래",
+  "footerPrimary": "푸터",
+  "footerSecondary": "두 번째 푸터",
+  "editRegion": "{region} 편집",
+  "addToRegion": "{region}에 추가"
+}

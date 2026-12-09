@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Kipya ni nini",
+  "whatsNewIn": "Kipya katika HAX {version}",
+  "didYouKnow": "Je, ulijua?",
+  "close": "Funga",
+  "entryOf": "{step} kati ya {total}",
+  "goToEntry": "Nenda kwa {step}: {title}",
+  "next": "Inayofuata",
+  "back": "Rudi",
+  "done": "Imekamilika",
+  "nothingNew": "Hakuna kipya bado. Angalia tena baada ya sasisho lijalo.",
+  "noTips": "Hakuna vidokezo bado.",
+  "opensInNewTab": "{title} (hufunguka katika kichupo kipya)"
+}

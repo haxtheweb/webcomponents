@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "Umfanekiso",
+        "description": "Umfanekiso we-SVG okhonjwa ziihotspot."
+      },
+      {
         "property": "label",
         "title": "Ileyibhile",
         "description": "Ileyibhile yemephu yomfanekiso."
       },
       {
         "property": "hotspotDetails",
-        "title": "Iinkcukacha zeendawo ezisebenzayo",
-        "description": "Iindawo ezisebenzisanayo kwimephu yomfanekiso."
-      },
-      {
-        "title": "Iinkcukacha zendawo ebalulekileyo",
-        "description": "Iindawo ezibalulekileyo ezisebenzisanayo kwimephu yomfanekiso."
-      },
-      {
-        "property": "src",
-        "title": "Umfanekiso",
-        "description": "Umfanekiso we-SVG ekukhomba kuwo iindawo ezibalulekileyo."
+        "title": "Iinkcukacha zehotspot",
+        "description": "Iihotspot ezisebenzisanayo kwimephu yomfanekiso."
       }
     ]
   }

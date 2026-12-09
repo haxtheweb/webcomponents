@@ -1,0 +1,11 @@
+{
+  "header": "ထိပ်ပိုင်း",
+  "sidebarFirst": "ပထမ ဘေးဘား",
+  "sidebarSecond": "ဒုတိယ ဘေးဘား",
+  "contentTop": "အကြောင်းအရာ၏ အပေါ်",
+  "contentBottom": "အကြောင်းအရာ၏ အောက်",
+  "footerPrimary": "အောက်ခြေပိုင်း",
+  "footerSecondary": "ဒုတိယ အောက်ခြေပိုင်း",
+  "editRegion": "{region} တည်းဖြတ်ရန်",
+  "addToRegion": "{region} သို့ ထည့်ရန်"
+}

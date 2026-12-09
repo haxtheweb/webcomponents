@@ -8,29 +8,21 @@
       {
         "property": "question",
         "title": "Fro",
-        "description": "Iwwerschrëft vun der Fro."
-      },
-      {
-        "property": "answers",
-        "title": "Äntwerten",
-        "description": "D'Reiefolleg vun den Äntwerte bestëmmt déi richteg Sequenz.",
-        "options": {
-          "": "Lëscht",
-          "cards": "Bildkaarten"
-        }
-      },
-      {
-        "title": "Äntwerten",
-        "description": "D'Reiefolleg vun den Äntwerte leet déi richteg Sequenz fest."
+        "description": "Froen-Iwwerschrëft."
       },
       {
         "property": "layout",
         "title": "Layout",
-        "description": "Lëscht: Äntwerten an Reien openeen. Billerkaarten: eng Rei vu Kaarten, déi ëmbrécht, all mat hirem Bild a Knäppercher fir méi fréi / méi spéit ze réckelen.",
+        "description": "Lëscht: Äntwerten an Zeilen openeen. Billerkaarten: eng Rei vu Kaarten, déi ëmbrécht, all eenzel mat sengem Bild a Knäppercher fir méi fréi / méi spéit ze réckelen.",
         "options": {
           "": "Lëscht",
           "cards": "Billerkaarten"
         }
+      },
+      {
+        "property": "answers",
+        "title": "Äntwerten",
+        "description": "D'Reiefolleg vun den Äntwerten definéiert déi richteg Sequenz."
       }
     ],
     "advanced": [

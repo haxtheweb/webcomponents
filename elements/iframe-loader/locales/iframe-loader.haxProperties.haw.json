@@ -20,6 +20,33 @@
         "title": "Ākea",
         "description": "Ākea iframe."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "ʻAe i nā palapala noi",
+        "description": "E ʻae i ka ʻaoʻao i hoʻokomo ʻia e waiho i nā palapala noi."
+      },
+      {
+        "property": "allowPopups",
+        "title": "ʻAe i nā puka aniani lele",
+        "description": "E ʻae i ka ʻaoʻao i hoʻokomo ʻia e wehe i nā puka aniani lele a me nā lepe hou."
+      },
+      {
+        "property": "allowModals",
+        "title": "ʻAe i nā pahu kamaʻilio",
+        "description": "E ʻae i ka ʻaoʻao i hoʻokomo ʻia e hōʻike i nā pahu kamaʻilio hoʻāla, hōʻoia a paʻi."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "ʻAe i nā hoʻoiho",
+        "description": "E ʻae i ka ʻaoʻao i hoʻokomo ʻia e hoʻoiho i nā faila."
+      },
+      {
+        "property": "localNetwork",
+        "title": "ʻAe i nā polokalamu ma kēia kamepiula",
+        "description": "E ʻae i ka ʻaoʻao i hoʻokomo ʻia e noi e hiki i nā polokalamu ma ke kamepiula a pūnaewele paha o ka malihini ponoʻī, e like me kahi AI kūloko. Nīnau mua ka polokalamu kele i ka malihini."
+      }
     ]
   }
 }

@@ -1,0 +1,17 @@
+{
+  "title": "Xela iphepha elingekhoyo",
+  "tried": "Idilesi ozamileyo",
+  "cameFrom": "Apho uvela khona",
+  "cameFromNone": "Ichwethezwe, okanye ikhonkco elivela kwenye isayithi",
+  "pointedAt": "Ikhonkco elikuthumele apha",
+  "pointHelp": "Akunyanzelekanga: ilensi ivuliwe, cofa ikhonkco okanye into yemenyu oyilandeleyo.",
+  "pointNone": "Akukakhethwa nto",
+  "clearPick": "Cima",
+  "lookingFor": "Ubukhangela ntoni?",
+  "lookingHelp": "Amagama ambalwa anceda nabani na oyilungisayo.",
+  "send": "Vula ingxelo kwi-GitHub",
+  "sendHelpSite": "Ivula umba omtsha kwindawo yokugcina yale sayithi. Ungawuphonononga phambi kokuba uthunyelwe.",
+  "sendHelpHax": "Ivula umba omtsha kwi-haxtheweb/issues. Ungawuphonononga phambi kokuba uthunyelwe.",
+  "already": "Sele kuxeliwe?",
+  "picked": "Okukhethiweyo: {what}"
+}

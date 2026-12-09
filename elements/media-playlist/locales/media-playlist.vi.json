@@ -7,5 +7,21 @@
   "previousItem": "Mục trước",
   "nextItem": "Mục tiếp theo",
   "fullScreen": "Toàn màn hình",
-  "exitFullScreen": "Thoát toàn màn hình"
+  "exitFullScreen": "Thoát toàn màn hình",
+  "previous": "Trước",
+  "next": "Tiếp",
+  "titleCardLabel": "Danh sách phát · Bắt đầu",
+  "endCardLabel": "Danh sách phát · Kết thúc",
+  "letsStart": "Bắt đầu thôi",
+  "startOver": "Bắt đầu lại",
+  "continueOn": "Tiếp tục",
+  "videosCount": "{count} video",
+  "videosCountOne": "{count} video",
+  "audioCount": "{count} đoạn âm thanh",
+  "audioCountOne": "{count} đoạn âm thanh",
+  "aboutLength": "khoảng {time}",
+  "hour": "giờ",
+  "hours": "giờ",
+  "minute": "phút",
+  "minutes": "phút"
 }

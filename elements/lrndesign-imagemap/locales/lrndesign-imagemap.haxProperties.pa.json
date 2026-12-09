@@ -6,6 +6,11 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "ਚਿੱਤਰ",
+        "description": "SVG ਚਿੱਤਰ ਜਿਸ ਵੱਲ ਹੌਟਸਪੌਟ ਇਸ਼ਾਰਾ ਕਰਦੇ ਹਨ।"
+      },
+      {
         "property": "label",
         "title": "ਲੇਬਲ",
         "description": "ਚਿੱਤਰ ਨਕਸ਼ੇ ਲਈ ਲੇਬਲ।"
@@ -13,16 +18,7 @@
       {
         "property": "hotspotDetails",
         "title": "ਹੌਟਸਪੌਟ ਵੇਰਵੇ",
-        "description": "ਚਿੱਤਰ ਨਕਸ਼ੇ 'ਤੇ ਇੰਟਰਐਕਟਿਵ ਹੌਟਸਪੌਟ।"
-      },
-      {
-        "title": "ਹੌਟਸਪੌਟ ਵੇਰਵੇ",
-        "description": "ਚਿੱਤਰ ਨਕਸ਼ੇ ਤੇ ਇੰਟਰਐਕਟਿਵ ਹੌਟਸਪੌਟ।"
-      },
-      {
-        "property": "src",
-        "title": "ਤਸਵੀਰ",
-        "description": "SVG ਤਸਵੀਰ ਜਿਸ ਵੱਲ ਹੌਟਸਪੌਟ ਇਸ਼ਾਰਾ ਕਰਦੇ ਹਨ।"
+        "description": "ਚਿੱਤਰ ਨਕਸ਼ੇ ਉੱਤੇ ਇੰਟਰਐਕਟਿਵ ਹੌਟਸਪੌਟ।"
       }
     ]
   }

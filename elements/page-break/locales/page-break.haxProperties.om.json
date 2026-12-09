@@ -70,6 +70,11 @@
         "description": "Fuulonni hin maxxanfamne fayyadamtoota irraa dhokatu."
       },
       {
+        "property": "hideInMenu",
+        "title": "Menyuu keessatti dhoksi",
+        "description": "Fuula kana menyuu fi naanna'insa keessaa baasi. Maxxansa haquu irraa adda, fuulli uummataaf banaa ta'ee hafa, namni URL isaa qabu kamiyyuu banuu danda'a."
+      },
+      {
         "property": "locked",
         "title": "Fuula cufi",
         "description": "Wantoota fuula kana irra jiran hunda cufi ykn bani."
@@ -85,27 +90,42 @@
         "description": "Slug URL fuula kanaa."
       },
       {
+        "property": "description",
+        "title": "Ibsa",
+        "description": "Ibsa walitti qabama keessattii fi barbaacha fooyyessuuf (SEO) fayyadu."
+      },
+      {
         "property": "image",
         "title": "Miidiyaa",
         "description": "Miidiyaa fuula bakka bu'u, dhiyeessa fi mul'ata tokko tokko keessatti fayyadamu."
       },
       {
-        "property": "parent",
-        "title": "Maatii",
-        "description": "Karaa fuula maatii."
+        "property": "hideTitle",
+        "title": "Mata-duree fuulaa dhoksi",
+        "description": "Mata-dureen fuulaa durtiidhaan ni mul'ata. Yeroo fuulli mata-duree ofii isaatiin jalqabu, kan akka hero, dhoksi."
+      },
+      {
+        "property": "icon",
+        "title": "Mallattoo",
+        "description": "Mallattoo fuula kana waliin marsariitii keessatti walqabate."
+      },
+      {
+        "property": "accentColor",
+        "title": "Halluu calaqqisaa",
+        "description": "Halluu fuula kana waliin marsariitii keessatti walqabate."
       },
       {
         "property": "noderefs",
         "title": "Qabiyyee walqabatu",
-        "description": "Fuulota fuula kana wajjin walqabatan."
+        "description": "Fuulota fuula kana waliin walqabatan."
+      },
+      {
+        "property": "parent",
+        "title": "Maatii",
+        "description": "Karaa fuula maatii."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Ibsa",
-        "description": "Ibsa kuusaa fi fooyyessa motora barbaachaa (SEO) keessatti fayyadamu."
-      },
       {
         "property": "entityType",
         "title": "Gosa Qaamaa",
@@ -113,9 +133,24 @@
         "options": {
           "page": "Fuula (durtii)",
           "taxonomy": "Ramaddii",
-          "taxonomyTerm": "Jecha Ramaddii",
+          "taxonomyTerm": "Jecha ramaddii",
           "region": "Naannoo"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Dhiyeessa fuulaa",
+        "description": "Fuula kana qofaaf dhiyeessa bakka buusi."
+      },
+      {
+        "property": "author",
+        "title": "Barreessaa",
+        "description": "Maqaa fayyadamaa nama dhumaa fuula kana jijjiiree."
+      },
+      {
+        "property": "description",
+        "title": "Ibsa",
+        "description": "Ibsa kuusaa fi fooyyessa motora barbaachaa (SEO) keessatti fayyadamu."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Tartiiba",
         "description": "Tartiiba fuulota obboleessa wajjin walbira qabamee."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Dhiyeessa fuulaa",
-        "description": "Fuula kana qofaaf dhiyeessa bakka buusi."
-      },
-      {
-        "property": "author",
-        "title": "Barreessaa",
-        "description": "Maqaa fayyadamaa nama dhumaa fuula kana jijjiiree."
       }
     ]
   }

@@ -20,6 +20,33 @@
         "title": "Širina",
         "description": "Širina iframe."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Dovoli obrazce",
+        "description": "Dovoli vdelani strani pošiljanje obrazcev."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Dovoli pojavna okna",
+        "description": "Dovoli vdelani strani odpiranje pojavnih oken in novih zavihkov."
+      },
+      {
+        "property": "allowModals",
+        "title": "Dovoli pogovorna okna",
+        "description": "Dovoli vdelani strani prikaz pogovornih oken za opozorilo, potrditev in tiskanje."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Dovoli prenose",
+        "description": "Dovoli vdelani strani prenašanje datotek."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Dovoli aplikacije v tem računalniku",
+        "description": "Dovoli vdelani strani, da zaprosi za dostop do aplikacij v obiskovalčevem računalniku ali omrežju, kot je lokalna umetna inteligenca. Brskalnik najprej vpraša obiskovalca."
+      }
     ]
   }
 }

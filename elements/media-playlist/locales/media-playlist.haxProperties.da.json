@@ -4,7 +4,59 @@
     "description": "En playliste, der viser video- og lydafspillere i et layout med afspiller og sidepanel."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Overskrift på titelkort",
+        "description": "Viser titelkortet; lad overskrift, tekst og billede være tomme for intet."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Tekst på titelkort"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Billede på titelkort"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Beskrivelse af billede på titelkort",
+        "description": "Hvad billedet viser; tomt, når det er dekoration."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Knap på titelkort",
+        "description": "Tom er »Lad os starte«."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Overskrift på slutkort",
+        "description": "Viser slutkortet; lad overskrift, tekst og billede være tomme for intet."
+      },
+      {
+        "property": "endCardText",
+        "title": "Tekst på slutkort"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Billede på slutkort"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Beskrivelse af billede på slutkort",
+        "description": "Hvad billedet viser; tomt, når det er dekoration."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Link på slutkort",
+        "description": "Hvor man skal hen bagefter. Tom: knappen starter afspilningslisten forfra."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Knap på slutkort",
+        "description": "Tom er »Fortsæt« med et link, ellers »Start forfra«."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

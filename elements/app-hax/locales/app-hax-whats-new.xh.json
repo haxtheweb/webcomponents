@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Okutsha",
+  "whatsNewIn": "Okutsha kwi-HAX {version}",
+  "didYouKnow": "Ubusazi?",
+  "close": "Vala",
+  "entryOf": "{step} kwezi-{total}",
+  "goToEntry": "Yiya ku-{step}: {title}",
+  "next": "Okulandelayo",
+  "back": "Emva",
+  "done": "Kugqityiwe",
+  "nothingNew": "Akukho nto intsha okwangoku. Buya emva kohlaziyo olulandelayo.",
+  "noTips": "Akukho macebiso okwangoku.",
+  "opensInNewTab": "{title} (ivula kwithebhu entsha)"
+}

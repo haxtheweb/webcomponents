@@ -4,7 +4,59 @@
     "description": "Une playlist qui présente des lecteurs vidéo et audio dans une disposition lecteur + barre latérale."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Titre de la carte d'ouverture",
+        "description": "Affiche la carte d'ouverture ; laissez le titre, le texte et l'image vides pour ne pas en avoir."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Texte de la carte d'ouverture"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Image de la carte d'ouverture"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Description de l'image de la carte d'ouverture",
+        "description": "Ce que montre l'image ; vide si elle est décorative."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Bouton de la carte d'ouverture",
+        "description": "Vide : « C'est parti »."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Titre de la carte de fin",
+        "description": "Affiche la carte de fin ; laissez le titre, le texte et l'image vides pour ne pas en avoir."
+      },
+      {
+        "property": "endCardText",
+        "title": "Texte de la carte de fin"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Image de la carte de fin"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Description de l'image de la carte de fin",
+        "description": "Ce que montre l'image ; vide si elle est décorative."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Lien de la carte de fin",
+        "description": "Où aller ensuite. Vide : le bouton relance la liste de lecture."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Bouton de la carte de fin",
+        "description": "Vide : « Continuer » avec un lien, sinon « Recommencer »."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

@@ -236,5 +236,12 @@
   "updates": "Actualizacións",
   "uploaded": "Subido",
   "uploads": "Subidas",
-  "warningsCount": "{count} avisos"
+  "warningsCount": "{count} avisos",
+  "extend": "Ampliar",
+  "plugins": "Complementos",
+  "pluginsDescription": "Activar e desactivar complementos",
+  "pluginsIntro": "Os complementos engaden funcións a HAXcms. Ao activar un, actívase tamén o que require; revisas cada cambio antes de gardalo.",
+  "suppliers": "Provedores",
+  "suppliersDescription": "Instalar desde provedores de confianza",
+  "suppliersIntro": "Lugares de confianza desde os que instalar complementos, kits e temas, e o que ofrecen."
 }

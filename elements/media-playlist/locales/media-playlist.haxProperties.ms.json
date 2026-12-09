@@ -4,7 +4,59 @@
     "description": "Senarai main yang membentangkan pemain video dan audio dalam susun atur pemain + bar sisi."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Tajuk kad tajuk",
+        "description": "Memaparkan kad tajuk; biarkan tajuk, teks dan imej kosong jika tiada."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Teks kad tajuk"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Imej kad tajuk"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Perihalan imej kad tajuk",
+        "description": "Apa yang ditunjukkan imej; kosong jika ia hiasan."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Butang kad tajuk",
+        "description": "Jika kosong: \"Jom mula\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Tajuk kad penutup",
+        "description": "Memaparkan kad penutup; biarkan tajuk, teks dan imej kosong jika tiada."
+      },
+      {
+        "property": "endCardText",
+        "title": "Teks kad penutup"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Imej kad penutup"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Perihalan imej kad penutup",
+        "description": "Apa yang ditunjukkan imej; kosong jika ia hiasan."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Pautan kad penutup",
+        "description": "Ke mana hendak pergi seterusnya. Jika kosong: butang memulakan semula senarai main."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Butang kad penutup",
+        "description": "Jika kosong: \"Teruskan\" dengan pautan, jika tidak \"Mula semula\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

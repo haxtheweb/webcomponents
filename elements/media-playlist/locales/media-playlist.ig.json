@@ -7,5 +7,21 @@
   "previousItem": "Ihe gara aga",
   "nextItem": "Ihe na-esote",
   "fullScreen": "Ihuenyo zuru ezu",
-  "exitFullScreen": "Pụọ n'ihuenyo zuru ezu"
+  "exitFullScreen": "Pụọ n'ihuenyo zuru ezu",
+  "previous": "Nke gara aga",
+  "next": "Ọzọ",
+  "titleCardLabel": "Ndepụta ọkpụkpọ · Mmalite",
+  "endCardLabel": "Ndepụta ọkpụkpọ · Njedebe",
+  "letsStart": "Ka anyị malite",
+  "startOver": "Malite ọzọ",
+  "continueOn": "Gaa n'ihu",
+  "videosCount": "{count} vidiyo",
+  "videosCountOne": "{count} vidiyo",
+  "audioCount": "{count} mpempe ụda",
+  "audioCountOne": "{count} mpempe ụda",
+  "aboutLength": "ihe dị ka {time}",
+  "hour": "elekere",
+  "hours": "elekere",
+  "minute": "nkeji",
+  "minutes": "nkeji"
 }

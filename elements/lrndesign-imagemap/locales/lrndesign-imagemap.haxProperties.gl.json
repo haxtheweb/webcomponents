@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "Imaxe",
+        "description": "Imaxe SVG á que apuntan os puntos activos."
+      },
+      {
         "property": "label",
         "title": "Etiqueta",
         "description": "Etiqueta para o mapa de imaxe."
       },
       {
         "property": "hotspotDetails",
-        "title": "Detalles dos puntos interactivos",
-        "description": "Os puntos interactivos do mapa de imaxe."
-      },
-      {
-        "title": "Detalles dos puntos clave",
-        "description": "Os puntos clave interactivos do mapa de imaxe."
-      },
-      {
-        "property": "src",
-        "title": "Imaxe",
-        "description": "Imaxe SVG á que apuntan os puntos activos."
+        "title": "Detalles do punto activo",
+        "description": "Os puntos activos interactivos do mapa de imaxe."
       }
     ]
   }

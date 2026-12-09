@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Çfarë ka të re",
+  "whatsNewIn": "Çfarë ka të re në HAX {version}",
+  "didYouKnow": "A e dinit?",
+  "close": "Mbyll",
+  "entryOf": "{step} nga {total}",
+  "goToEntry": "Shko te {step}: {title}",
+  "next": "Tjetër",
+  "back": "Prapa",
+  "done": "U krye",
+  "nothingNew": "Asgjë e re ende. Kontrolloni sërish pas përditësimit të ardhshëm.",
+  "noTips": "Ende nuk ka këshilla.",
+  "opensInNewTab": "{title} (hapet në një skedë të re)"
+}

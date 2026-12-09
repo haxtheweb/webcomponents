@@ -6,8 +6,8 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "título",
+        "property": "title",
+        "title": "title",
         "description": "Encabezado que se muestra sobre el modelo del curso."
       },
       {
@@ -21,21 +21,20 @@
         "description": "Describe el modelo 3D para las personas que no pueden verlo."
       },
       {
+        "slot": "",
         "title": "Área de información"
       },
       {
+        "slot": "detail",
         "title": "Área de detalles"
       },
       {
+        "slot": "animation",
         "title": "Área de animación"
       },
       {
+        "slot": "check",
         "title": "Área de comprobación de conocimientos"
-      },
-      {
-        "property": "title",
-        "title": "Título",
-        "description": "Encabezado que se muestra sobre el modelo del curso."
       }
     ],
     "advanced": [

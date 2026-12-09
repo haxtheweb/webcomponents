@@ -4,7 +4,59 @@
     "description": "هڪ پلي لسٽ جيڪا وڊيو ۽ آڊيو پليئرز کي پليئر + سائيڊبار ترتيب ۾ پيش ڪري ٿي."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "ٽائيٽل ڪارڊ جو عنوان",
+        "description": "ٽائيٽل ڪارڊ ڏيکاري ٿو؛ نه ڏيکارڻ لاءِ عنوان، متن ۽ تصوير خالي ڇڏيو."
+      },
+      {
+        "property": "titleCardText",
+        "title": "ٽائيٽل ڪارڊ جو متن"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "ٽائيٽل ڪارڊ جي تصوير"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "ٽائيٽل ڪارڊ جي تصوير جي وضاحت",
+        "description": "تصوير ڇا ڏيکاري ٿي؛ خالي جڏهن اها سينگار لاءِ هجي."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "ٽائيٽل ڪارڊ جو بٽڻ",
+        "description": "خالي جو مطلب آهي \"اچو شروع ڪريون\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "آخري ڪارڊ جو عنوان",
+        "description": "آخري ڪارڊ ڏيکاري ٿو؛ نه ڏيکارڻ لاءِ عنوان، متن ۽ تصوير خالي ڇڏيو."
+      },
+      {
+        "property": "endCardText",
+        "title": "آخري ڪارڊ جو متن"
+      },
+      {
+        "property": "endCardImage",
+        "title": "آخري ڪارڊ جي تصوير"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "آخري ڪارڊ جي تصوير جي وضاحت",
+        "description": "تصوير ڇا ڏيکاري ٿي؛ خالي جڏهن اها سينگار لاءِ هجي."
+      },
+      {
+        "property": "endCardLink",
+        "title": "آخري ڪارڊ جي لنڪ",
+        "description": "اڳتي ڪٿي وڃڻو آهي. خالي: بٽڻ پلي لسٽ ٻيهر شروع ڪري ٿو."
+      },
+      {
+        "property": "endCardAction",
+        "title": "آخري ڪارڊ جو بٽڻ",
+        "description": "خالي جو مطلب لنڪ سان \"جاري رکو\"، ٻي صورت ۾ \"ٻيهر شروع ڪريو\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

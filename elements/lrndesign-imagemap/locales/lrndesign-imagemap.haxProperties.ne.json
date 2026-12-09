@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "छवि",
+        "description": "हटस्पटहरूले देखाउने SVG छवि।"
+      },
+      {
         "property": "label",
         "title": "लेबल",
-        "description": "तस्बिर नक्साको लेबल।"
+        "description": "छवि नक्साका लागि लेबल।"
       },
       {
         "property": "hotspotDetails",
         "title": "हटस्पट विवरण",
-        "description": "तस्बिर नक्सामा भएका अन्तरक्रियात्मक हटस्पटहरू।"
-      },
-      {
-        "title": "हटस्पट विवरण",
-        "description": "छवि नक्सामा भएका अन्तरक्रियात्मक हटस्पटहरू।"
-      },
-      {
-        "property": "src",
-        "title": "तस्बिर",
-        "description": "हटस्पटहरूले देखाउने SVG तस्बिर।"
+        "description": "छवि नक्सामा रहेका अन्तरक्रियात्मक हटस्पटहरू।"
       }
     ]
   }

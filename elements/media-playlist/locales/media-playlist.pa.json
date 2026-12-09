@@ -7,5 +7,21 @@
   "previousItem": "ਪਿਛਲੀ ਆਈਟਮ",
   "nextItem": "ਅਗਲੀ ਆਈਟਮ",
   "fullScreen": "ਪੂਰੀ ਸਕਰੀਨ",
-  "exitFullScreen": "ਪੂਰੀ ਸਕਰੀਨ ਤੋਂ ਬਾਹਰ ਜਾਓ"
+  "exitFullScreen": "ਪੂਰੀ ਸਕਰੀਨ ਤੋਂ ਬਾਹਰ ਜਾਓ",
+  "previous": "ਪਿਛਲਾ",
+  "next": "ਅੱਗੇ",
+  "titleCardLabel": "ਪਲੇਲਿਸਟ · ਸ਼ੁਰੂ",
+  "endCardLabel": "ਪਲੇਲਿਸਟ · ਅੰਤ",
+  "letsStart": "ਚਲੋ ਸ਼ੁਰੂ ਕਰੀਏ",
+  "startOver": "ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ",
+  "continueOn": "ਜਾਰੀ ਰੱਖੋ",
+  "videosCount": "{count} ਵੀਡੀਓਜ਼",
+  "videosCountOne": "{count} ਵੀਡੀਓ",
+  "audioCount": "{count} ਆਡੀਓ ਕਲਿੱਪਾਂ",
+  "audioCountOne": "{count} ਆਡੀਓ ਕਲਿੱਪ",
+  "aboutLength": "ਲਗਭਗ {time}",
+  "hour": "ਘੰਟਾ",
+  "hours": "ਘੰਟੇ",
+  "minute": "ਮਿੰਟ",
+  "minutes": "ਮਿੰਟ"
 }

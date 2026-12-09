@@ -1,0 +1,17 @@
+{
+  "timeline": "Umugqa wesikhathi",
+  "events": "imicimbi",
+  "bands": "Amabhande",
+  "slides": "Amaslayidi",
+  "list": "Uhlu",
+  "views": "Ukubuka umugqa wesikhathi",
+  "previous": "Okwedlule",
+  "next": "Okulandelayo",
+  "zoomIn": "Sondeza",
+  "zoomOut": "Hlehlisa",
+  "overview": "Wonke umugqa wesikhathi",
+  "detail": "Imininingwane yomugqa wesikhathi",
+  "eventOf": "Umcimbi {n} kwangu-{total}",
+  "noEvents": "Engeza uhlu lwemicimbi, ngamunye unosuku ku-elementi ye-time kanye nesihloko.",
+  "bce": "ngaphambi kweNkathi Evamile"
+}

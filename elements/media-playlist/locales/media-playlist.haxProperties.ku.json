@@ -4,7 +4,59 @@
     "description": "Lîsteyek ku lêderên vîdyo û deng di rêzkirineke lêder + kêlekê de pêşkêş dike."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Sernavê karta destpêkê",
+        "description": "Karta destpêkê nîşan dide; ji bo tunebûnê sernav, nivîs û wêneyê vala bihêle."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Nivîsa karta destpêkê"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Wêneyê karta destpêkê"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Danasîna wêneyê karta destpêkê",
+        "description": "Wêne çi nîşan dide; dema ku tenê xemilandin be vala bihêle."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Bişkoka karta destpêkê",
+        "description": "Vala be \"Em dest pê bikin\" e."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Sernavê karta dawiyê",
+        "description": "Karta dawiyê nîşan dide; ji bo tunebûnê sernav, nivîs û wêneyê vala bihêle."
+      },
+      {
+        "property": "endCardText",
+        "title": "Nivîsa karta dawiyê"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Wêneyê karta dawiyê"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Danasîna wêneyê karta dawiyê",
+        "description": "Wêne çi nîşan dide; dema ku tenê xemilandin be vala bihêle."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Girêdana karta dawiyê",
+        "description": "Paşê biçe ku derê. Vala be: bişkok lîsteya lêdanê ji nû ve dest pê dike."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Bişkoka karta dawiyê",
+        "description": "Vala be, bi girêdanekê re \"Bidomîne\" ye, wekî din \"Ji nû ve dest pê bike\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

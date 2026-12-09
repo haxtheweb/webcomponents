@@ -25,7 +25,7 @@
       {
         "property": "imgKeyword",
         "title": "Paraula clau de la imatge",
-        "description": "Paraula clau per a una imatge aleatòria. La substitueix la font de la imatge."
+        "description": "Paraula que es mostra en una imatge de substitució quan no hi ha Font de la imatge. La Font de la imatge té prioritat."
       },
       {
         "property": "typeOfAction",

@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "Obraz",
+        "description": "Obraz SVG, na który wskazują punkty aktywne."
+      },
+      {
         "property": "label",
         "title": "Etykieta",
         "description": "Etykieta mapy obrazu."
       },
       {
         "property": "hotspotDetails",
-        "title": "Szczegóły punktów",
-        "description": "Interaktywne punkty na mapie obrazu."
-      },
-      {
-        "title": "Szczegóły obszarów",
-        "description": "Interaktywne obszary na mapie obrazu."
-      },
-      {
-        "property": "src",
-        "title": "Obraz",
-        "description": "Obraz SVG, na który wskazują punkty aktywne."
+        "title": "Szczegóły punktu aktywnego",
+        "description": "Interaktywne punkty aktywne na mapie obrazu."
       }
     ]
   }

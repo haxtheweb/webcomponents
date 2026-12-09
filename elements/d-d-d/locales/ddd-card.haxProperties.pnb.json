@@ -33,49 +33,35 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "لیٹواں",
+        "description": "تصویر نوں متن دے اتے دی بجائے اوہدے نال رکھو۔"
+      },
+      {
+        "property": "clickable",
+        "title": "سارا کارڈ لنک اے",
+        "description": "سارے کارڈ نوں لنک بناؤ تے بٹن لکاؤ۔ لنک چاہیدا اے۔"
+      },
+      {
         "property": "label",
         "title": "لیبل",
         "description": "بٹن دا لیبل۔"
       },
       {
         "property": "noArrow",
-        "title": "تیر نہیں",
+        "title": "کوئی تیر نئیں",
         "description": "بٹن دا تیر لکاؤ۔"
       },
       {
         "property": "target",
         "title": "لنک: ٹارگٹ",
-        "description": "لنک کتھے کھولݨا اے۔",
-        "options": {
-          "": "ایہو ونڈو",
-          "_blank": "نویں ونڈو - _blank",
-          "_top": "اُتلی ونڈو - _top",
-          "_parent": "پیرنٹ ونڈو - _parent"
-        }
-      },
-      {
-        "title": "تیر نہیں",
-        "description": "بٹن دا تیر لکاؤ۔"
-      },
-      {
-        "title": "لنک: نشانہ",
         "description": "لنک کتھے کھولنا اے۔",
         "options": {
           "": "اوہو ونڈو",
           "_blank": "نویں ونڈو - _blank",
           "_top": "سب توں اتلی ونڈو - _top",
-          "_parent": "ماپا ونڈو - _parent"
+          "_parent": "پیرنٹ ونڈو - _parent"
         }
-      },
-      {
-        "property": "horizontal",
-        "title": "لیٹواں",
-        "description": "تصویر نوں لکھت دے اُتے دی بجائے اوہدے نال رکھو۔"
-      },
-      {
-        "property": "clickable",
-        "title": "پورا کارڈ لنک اے",
-        "description": "پورے کارڈ نوں لنک بݨاؤ تے بٹن لکاؤ۔ لنک دی لوڑ اے۔"
       }
     ],
     "developer": [

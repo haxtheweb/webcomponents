@@ -1,0 +1,17 @@
+{
+  "timeline": "Ratiba ya matukio",
+  "events": "matukio",
+  "bands": "Mikanda",
+  "slides": "Slaidi",
+  "list": "Orodha",
+  "views": "Mwonekano wa ratiba ya matukio",
+  "previous": "Iliyotangulia",
+  "next": "Inayofuata",
+  "zoomIn": "Kuza",
+  "zoomOut": "Punguza",
+  "overview": "Ratiba nzima ya matukio",
+  "detail": "Undani wa ratiba ya matukio",
+  "eventOf": "Tukio {n} kati ya {total}",
+  "noEvents": "Ongeza orodha ya matukio, kila moja likiwa na tarehe katika kipengele cha time na kichwa.",
+  "bce": "KK"
+}

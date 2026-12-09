@@ -11,9 +11,28 @@
         "description": "Jefa fayil ɗin .pptx kuma za a mayar da shi rukunin silaidodi kai tsaye. Za a saita filin zuwa hanyar deck.json da aka samu."
       },
       {
+        "property": "narration",
+        "title": "Labartawa",
+        "description": "Naɗa ko ɗora abin da kake faɗi a kan kowane silaid, tare da fayil na taken WebVTT na zaɓi. Bar silaid babu komai idan yana bayyana kansa."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Daƙiƙu a kan silaidi marasa bayani",
+        "description": "Tsawon lokacin da silaidi ba tare da wani abin da aka naɗa ba yake tsayawa yayin da lacca ke kunne. 10 idan an bar shi babu komai."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Tsarin bayani",
+        "description": "Inda mai kunna bayani yake: ƙasan silaidi, ko a gefensa a manyan allo da cikakken allo. Ɗalibai za su iya canza shi daga Tsari.",
+        "options": {
+          "below": "Ƙasan silaidi",
+          "side": "Gefen silaidi"
+        }
+      },
+      {
         "property": "deckId",
-        "title": "ID na rukuni",
-        "description": "Ana buƙata ne kawai idan shafi yana da rukuni fiye da ɗaya, don mahaɗan silaidi su kasance daban-daban"
+        "title": "ID na tarin silaidi",
+        "description": "Ana buƙata ne kawai idan shafi yana da tarin silaidi fiye da ɗaya, don hanyoyin haɗin silaidi su kasance daban-daban"
       }
     ],
     "advanced": [

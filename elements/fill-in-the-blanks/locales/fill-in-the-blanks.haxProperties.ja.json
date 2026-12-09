@@ -13,7 +13,7 @@
       {
         "property": "statement",
         "title": "文",
-        "description": "「単語をマーク」インタラクションに変換される文。"
+        "description": "各空欄を [角かっこ] で囲んだ文。空欄には複数の語を入れられます。正解の候補の間には ~ を（[big~large]）、ドロップダウンの選択肢の間には | を使い、正解を最初に置きます（[right|wrong|also wrong]）。"
       }
     ],
     "advanced": [

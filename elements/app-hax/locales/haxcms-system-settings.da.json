@@ -236,5 +236,12 @@
   "updates": "Opdateringer",
   "uploaded": "Uploadet",
   "uploads": "Uploads",
-  "warningsCount": "{count} advarsler"
+  "warningsCount": "{count} advarsler",
+  "extend": "Udvid",
+  "plugins": "Plugins",
+  "pluginsDescription": "Slå plugins til og fra",
+  "pluginsIntro": "Plugins tilføjer funktioner til HAXcms. Når du slår et til, slås det, det kræver, også til; du gennemser hver ændring, før den gemmes.",
+  "suppliers": "Leverandører",
+  "suppliersDescription": "Installer fra betroede leverandører",
+  "suppliersIntro": "Betroede steder at installere plugins, Kits og temaer fra, og hvad de tilbyder."
 }

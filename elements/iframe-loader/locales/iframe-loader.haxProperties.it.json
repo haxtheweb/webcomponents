@@ -20,6 +20,33 @@
         "title": "Larghezza",
         "description": "Larghezza dell'iframe."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Consenti moduli",
+        "description": "Consenti alla pagina incorporata di inviare moduli."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Consenti pop-up",
+        "description": "Consenti alla pagina incorporata di aprire pop-up e nuove schede."
+      },
+      {
+        "property": "allowModals",
+        "title": "Consenti finestre di dialogo",
+        "description": "Consenti alla pagina incorporata di mostrare finestre di avviso, conferma e stampa."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Consenti download",
+        "description": "Consenti alla pagina incorporata di scaricare file."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Consenti app su questo computer",
+        "description": "Consenti alla pagina incorporata di chiedere l'accesso alle app sul computer o sulla rete del visitatore, come un'IA locale. Il browser chiede prima al visitatore."
+      }
     ]
   }
 }

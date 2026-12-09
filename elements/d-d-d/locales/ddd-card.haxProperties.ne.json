@@ -33,9 +33,19 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "तेर्सो",
+        "description": "छविलाई पाठमाथि नभई यसको छेउमा राख्नुहोस्।"
+      },
+      {
+        "property": "clickable",
+        "title": "सम्पूर्ण कार्ड नै लिङ्क हो",
+        "description": "सम्पूर्ण कार्डलाई लिङ्क बनाउनुहोस् र बटन लुकाउनुहोस्। लिङ्क आवश्यक छ।"
+      },
+      {
         "property": "label",
         "title": "लेबल",
-        "description": "बटनको लेबल।"
+        "description": "बटन लेबल।"
       },
       {
         "property": "noArrow",
@@ -50,32 +60,8 @@
           "": "उही विन्डो",
           "_blank": "नयाँ विन्डो - _blank",
           "_top": "शीर्ष विन्डो - _top",
-          "_parent": "मूल विन्डो - _parent"
-        }
-      },
-      {
-        "title": "तीर छैन",
-        "description": "बटनको तीर लुकाउनुहोस्।"
-      },
-      {
-        "title": "लिङ्क: लक्ष्य",
-        "description": "लिङ्क कहाँ खोल्ने।",
-        "options": {
-          "": "उही विन्डो",
-          "_blank": "नयाँ विन्डो - _blank",
-          "_top": "माथिल्लो विन्डो - _top",
           "_parent": "अभिभावक विन्डो - _parent"
         }
-      },
-      {
-        "property": "horizontal",
-        "title": "तेर्सो",
-        "description": "तस्बिरलाई पाठमाथि नभई छेउमा राख्नुहोस्।"
-      },
-      {
-        "property": "clickable",
-        "title": "पूरै कार्ड नै लिङ्क",
-        "description": "पूरै कार्डलाई लिङ्क बनाउनुहोस् र बटन लुकाउनुहोस्। लिङ्क चाहिन्छ।"
       }
     ],
     "developer": [

@@ -8,29 +8,21 @@
       {
         "property": "question",
         "title": "Pātai",
-        "description": "Pane Pātai."
-      },
-      {
-        "property": "answers",
-        "title": "Ngā Whakautu",
-        "description": "Mā te raupapa whakautu e tautuhi te raupapa tika.",
-        "options": {
-          "": "Rārangi",
-          "cards": "Kāri atahanga"
-        }
-      },
-      {
-        "title": "Ngā whakautu",
-        "description": "Mā te raupapa o ngā whakautu e tautuhi te raupapa tika."
+        "description": "Pane pātai."
       },
       {
         "property": "layout",
-        "title": "Tahora",
-        "description": "Rārangi: ka tāpaetia ngā whakautu ki ngā rārangi. Kāri whakaahua: he rārangi kāri ka takai, kei ia kāri tōna whakaahua me ngā pātene nuku i mua / i muri.",
+        "title": "Takotoranga",
+        "description": "Rārangi: ka tāpae ngā whakautu ki ngā rārangi. Ngā kāri pikitia: he rārangi kāri ka takai, kei ia kāri tōna pikitia me ngā pātene nuku i mua / i muri.",
         "options": {
           "": "Rārangi",
-          "cards": "Kāri whakaahua"
+          "cards": "Ngā kāri pikitia"
         }
+      },
+      {
+        "property": "answers",
+        "title": "Ngā whakautu",
+        "description": "Mā te raupapa o ngā whakautu e tautuhi te raupapa tika."
       }
     ],
     "advanced": [

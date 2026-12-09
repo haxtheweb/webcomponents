@@ -6,9 +6,9 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "ชื่อเรื่อง",
-        "description": "หัวข้อที่แสดงเหนือโมเดลรายวิชา"
+        "property": "title",
+        "title": "title",
+        "description": "หัวเรื่องที่แสดงเหนือโมเดลรายวิชา"
       },
       {
         "property": "src",
@@ -21,21 +21,20 @@
         "description": "อธิบายโมเดล 3D สำหรับผู้ที่มองไม่เห็น"
       },
       {
+        "slot": "",
         "title": "พื้นที่ข้อมูล"
       },
       {
+        "slot": "detail",
         "title": "พื้นที่รายละเอียด"
       },
       {
+        "slot": "animation",
         "title": "พื้นที่ภาพเคลื่อนไหว"
       },
       {
-        "title": "พื้นที่ตรวจสอบความรู้"
-      },
-      {
-        "property": "title",
-        "title": "ชื่อเรื่อง",
-        "description": "หัวข้อที่แสดงเหนือโมเดลรายวิชา"
+        "slot": "check",
+        "title": "พื้นที่ทดสอบความรู้"
       }
     ],
     "advanced": [

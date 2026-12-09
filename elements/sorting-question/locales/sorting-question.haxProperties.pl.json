@@ -11,26 +11,18 @@
         "description": "Nagłówek pytania."
       },
       {
-        "property": "answers",
-        "title": "Odpowiedzi",
-        "description": "Kolejność odpowiedzi określa prawidłową sekwencję.",
+        "property": "layout",
+        "title": "Układ",
+        "description": "Lista: odpowiedzi ułożone w wierszach. Karty z obrazami: zawijany rząd kart, każda z własnym obrazem i przyciskami przesuwania wcześniej / później.",
         "options": {
           "": "Lista",
           "cards": "Karty z obrazami"
         }
       },
       {
+        "property": "answers",
         "title": "Odpowiedzi",
         "description": "Kolejność odpowiedzi określa poprawną sekwencję."
-      },
-      {
-        "property": "layout",
-        "title": "Układ",
-        "description": "Lista: odpowiedzi ułożone w wierszach. Karty z obrazem: rząd kart, który się zawija, każda z obrazem i przyciskami przesuwania wcześniej / później.",
-        "options": {
-          "": "Lista",
-          "cards": "Karty z obrazem"
-        }
       }
     ],
     "advanced": [

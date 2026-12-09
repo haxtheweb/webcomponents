@@ -1,0 +1,9 @@
+{
+  "label": "命令",
+  "youShouldSee": "你应该看到",
+  "ifItDoesNotMatch": "如果不一致",
+  "copy": "复制",
+  "copied": "已复制",
+  "copyFailed": "复制失败",
+  "copyCommand": "复制命令"
+}

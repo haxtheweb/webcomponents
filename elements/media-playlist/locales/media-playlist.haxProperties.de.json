@@ -4,7 +4,59 @@
     "description": "Eine Playlist, die Video- und Audioplayer in einem Layout aus Player und Seitenleiste darstellt."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Überschrift der Titelkarte",
+        "description": "Zeigt die Titelkarte; lass Überschrift, Text und Bild leer, um keine anzuzeigen."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Text der Titelkarte"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Bild der Titelkarte"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Bildbeschreibung der Titelkarte",
+        "description": "Was das Bild zeigt; leer, wenn es Dekoration ist."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Schaltfläche der Titelkarte",
+        "description": "Leer bedeutet „Los geht's“."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Überschrift der Abschlusskarte",
+        "description": "Zeigt die Abschlusskarte; lass Überschrift, Text und Bild leer, um keine anzuzeigen."
+      },
+      {
+        "property": "endCardText",
+        "title": "Text der Abschlusskarte"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Bild der Abschlusskarte"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Bildbeschreibung der Abschlusskarte",
+        "description": "Was das Bild zeigt; leer, wenn es Dekoration ist."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Link der Abschlusskarte",
+        "description": "Wohin es als Nächstes geht. Leer: Die Schaltfläche startet die Playlist von vorn."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Schaltfläche der Abschlusskarte",
+        "description": "Leer bedeutet „Weiter“ mit Link, sonst „Von vorn beginnen“."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

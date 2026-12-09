@@ -1,0 +1,17 @@
+{
+  "title": "Rapporteer 'n ontbrekende bladsy",
+  "tried": "Adres wat jy probeer het",
+  "cameFrom": "Waar jy vandaan gekom het",
+  "cameFromNone": "Ingetik, of 'n skakel van 'n ander werf",
+  "pointedAt": "Skakel wat jou hierheen gestuur het",
+  "pointHelp": "Opsioneel: met die lens aan, tik op die skakel of kieslysitem wat jy gevolg het.",
+  "pointNone": "Nog niks gekies nie",
+  "clearPick": "Vee uit",
+  "lookingFor": "Waarna het jy gesoek?",
+  "lookingHelp": "'n Paar woorde help wie dit ook al regmaak.",
+  "send": "Maak die verslag op GitHub oop",
+  "sendHelpSite": "Maak 'n nuwe kwessie op hierdie werf se bewaarplek oop. Jy kan dit nagaan voordat dit gestuur word.",
+  "sendHelpHax": "Maak 'n nuwe kwessie in haxtheweb/issues oop. Jy kan dit nagaan voordat dit gestuur word.",
+  "already": "Reeds gerapporteer?",
+  "picked": "Gekies: {what}"
+}

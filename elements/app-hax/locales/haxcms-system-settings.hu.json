@@ -236,5 +236,12 @@
   "updates": "Frissítések",
   "uploaded": "Feltöltve",
   "uploads": "Feltöltések",
-  "warningsCount": "{count} figyelmeztetés"
+  "warningsCount": "{count} figyelmeztetés",
+  "extend": "Bővítés",
+  "plugins": "Bővítmények",
+  "pluginsDescription": "Bővítmények be- és kikapcsolása",
+  "pluginsIntro": "A bővítmények funkciókat adnak a HAXcms-hez. Egy bővítmény bekapcsolása azt is bekapcsolja, amit igényel; mentés előtt minden módosítást áttekintesz.",
+  "suppliers": "Szállítók",
+  "suppliersDescription": "Telepítés megbízható szállítóktól",
+  "suppliersIntro": "Megbízható helyek bővítmények, Kitek és témák telepítéséhez, és amit kínálnak."
 }

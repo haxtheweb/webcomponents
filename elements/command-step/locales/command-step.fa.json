@@ -1,0 +1,9 @@
+{
+  "label": "فرمان",
+  "youShouldSee": "باید ببینید",
+  "ifItDoesNotMatch": "اگر مطابقت ندارد",
+  "copy": "رونوشت",
+  "copied": "رونوشت شد",
+  "copyFailed": "رونوشت ناموفق بود",
+  "copyCommand": "رونوشت فرمان"
+}

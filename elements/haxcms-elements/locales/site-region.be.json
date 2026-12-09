@@ -1,0 +1,11 @@
+{
+  "header": "Шапка",
+  "sidebarFirst": "Першая бакавая панэль",
+  "sidebarSecond": "Другая бакавая панэль",
+  "contentTop": "Над змесцівам",
+  "contentBottom": "Пад змесцівам",
+  "footerPrimary": "Ніжні калонтытул",
+  "footerSecondary": "Другі ніжні калонтытул",
+  "editRegion": "Рэдагаваць {region}",
+  "addToRegion": "Дадаць у {region}"
+}

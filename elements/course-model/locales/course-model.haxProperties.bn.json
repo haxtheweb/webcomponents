@@ -6,8 +6,8 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "শিরোনাম",
+        "property": "title",
+        "title": "title",
         "description": "কোর্স মডেলের উপরে দেখানো শিরোনাম।"
       },
       {
@@ -18,24 +18,23 @@
       {
         "property": "alt",
         "title": "alt",
-        "description": "যারা 3D মডেলটি দেখতে পান না তাদের জন্য এটি বর্ণনা করুন।"
+        "description": "যাঁরা 3D মডেলটি দেখতে পান না তাঁদের জন্য এটি বর্ণনা করুন।"
       },
       {
+        "slot": "",
         "title": "তথ্য এলাকা"
       },
       {
+        "slot": "detail",
         "title": "বিস্তারিত এলাকা"
       },
       {
+        "slot": "animation",
         "title": "অ্যানিমেশন এলাকা"
       },
       {
+        "slot": "check",
         "title": "জ্ঞান যাচাই এলাকা"
-      },
-      {
-        "property": "title",
-        "title": "শিরোনাম",
-        "description": "কোর্স মডেলের উপরে দেখানো শিরোনাম।"
       }
     ],
     "advanced": [

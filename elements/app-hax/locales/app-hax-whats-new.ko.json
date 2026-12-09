@@ -1,0 +1,14 @@
+{
+  "whatsNew": "새로운 기능",
+  "whatsNewIn": "HAX {version}의 새로운 기능",
+  "didYouKnow": "알고 계셨나요?",
+  "close": "닫기",
+  "entryOf": "{step}/{total}",
+  "goToEntry": "{step}(으)로 이동: {title}",
+  "next": "다음",
+  "back": "뒤로",
+  "done": "완료",
+  "nothingNew": "아직 새로운 내용이 없습니다. 다음 업데이트 후에 다시 확인하세요.",
+  "noTips": "아직 팁이 없습니다.",
+  "opensInNewTab": "{title} (새 탭에서 열림)"
+}

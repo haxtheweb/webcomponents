@@ -1,0 +1,17 @@
+{
+  "timeline": "Časovnica",
+  "events": "dogodki",
+  "bands": "Pasovi",
+  "slides": "Diapozitivi",
+  "list": "Seznam",
+  "views": "Pogled časovnice",
+  "previous": "Prejšnja",
+  "next": "Naprej",
+  "zoomIn": "Povečaj",
+  "zoomOut": "Pomanjšaj",
+  "overview": "Celotna časovnica",
+  "detail": "Podrobnosti časovnice",
+  "eventOf": "Dogodek {n} od {total}",
+  "noEvents": "Dodajte seznam dogodkov, vsakega z datumom v elementu time in naslovom.",
+  "bce": "pr. n. št."
+}

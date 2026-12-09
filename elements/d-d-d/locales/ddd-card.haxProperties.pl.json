@@ -33,6 +33,16 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "Poziomo",
+        "description": "Umieść obraz obok tekstu zamiast nad nim."
+      },
+      {
+        "property": "clickable",
+        "title": "Cała karta jest linkiem",
+        "description": "Ustaw całą kartę jako link i ukryj przycisk. Wymaga linku."
+      },
+      {
         "property": "label",
         "title": "Etykieta",
         "description": "Etykieta przycisku."
@@ -52,30 +62,6 @@
           "_top": "Okno najwyższego poziomu - _top",
           "_parent": "Okno nadrzędne - _parent"
         }
-      },
-      {
-        "title": "Bez strzałki",
-        "description": "Ukryj strzałkę przycisku."
-      },
-      {
-        "title": "Link: cel",
-        "description": "Gdzie otworzyć link.",
-        "options": {
-          "": "To samo okno",
-          "_blank": "Nowe okno - _blank",
-          "_top": "Okno nadrzędne najwyższe - _top",
-          "_parent": "Okno nadrzędne - _parent"
-        }
-      },
-      {
-        "property": "horizontal",
-        "title": "Poziomo",
-        "description": "Umieść obraz obok tekstu zamiast nad nim."
-      },
-      {
-        "property": "clickable",
-        "title": "Cała karta jest linkiem",
-        "description": "Ustaw całą kartę jako link i ukryj przycisk. Wymaga linku."
       }
     ],
     "developer": [

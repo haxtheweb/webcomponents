@@ -1,0 +1,14 @@
+{
+  "whatsNew": "რა არის ახალი",
+  "whatsNewIn": "რა არის ახალი HAX {version}-ში",
+  "didYouKnow": "იცით თუ არა?",
+  "close": "დახურვა",
+  "entryOf": "{step} / {total}",
+  "goToEntry": "გადასვლა {step}-ზე: {title}",
+  "next": "შემდეგი",
+  "back": "უკან",
+  "done": "მზადაა",
+  "nothingNew": "ჯერ არაფერია ახალი. შემოწმეთ შემდეგი განახლების შემდეგ.",
+  "noTips": "რჩევები ჯერ არ არის.",
+  "opensInNewTab": "{title} (იხსნება ახალ ჩანართში)"
+}

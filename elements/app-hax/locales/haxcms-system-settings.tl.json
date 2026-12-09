@@ -236,5 +236,12 @@
   "updates": "Mga update",
   "uploaded": "Na-upload",
   "uploads": "Mga upload",
-  "warningsCount": "{count} babala"
+  "warningsCount": "{count} babala",
+  "extend": "Palawakin",
+  "plugins": "Mga plugin",
+  "pluginsDescription": "I-on at i-off ang mga plugin",
+  "pluginsIntro": "Nagdaragdag ang mga plugin ng mga feature sa HAXcms. Kapag in-on mo ang isa, mao-on din ang mga kinakailangan nito; sinusuri mo ang bawat pagbabago bago ito i-save.",
+  "suppliers": "Mga supplier",
+  "suppliersDescription": "Mag-install mula sa mga pinagkakatiwalaang supplier",
+  "suppliersIntro": "Mga pinagkakatiwalaang lugar para mag-install ng mga plugin, Kit at tema, at kung ano ang inaalok nila."
 }

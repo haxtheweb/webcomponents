@@ -11,26 +11,18 @@
         "description": "Savol sarlavhasi."
       },
       {
+        "property": "layout",
+        "title": "Maket",
+        "description": "Ro‘yxat: javoblar qatorlarda ustma-ust joylashadi. Rasm kartalari: keyingi qatorga o‘tadigan kartalar qatori, har birida o‘z rasmi va oldinga / keyinga surish tugmalari.",
+        "options": {
+          "": "Ro‘yxat",
+          "cards": "Rasm kartalari"
+        }
+      },
+      {
         "property": "answers",
         "title": "Javoblar",
-        "description": "Javoblar tartibi toʻgʻri ketma-ketlikni belgilaydi.",
-        "options": {
-          "": "Ro‘yxat",
-          "cards": "Tasvirli kartalar"
-        }
-      },
-      {
-        "title": "Javoblar",
         "description": "Javoblar tartibi to‘g‘ri ketma-ketlikni belgilaydi."
-      },
-      {
-        "property": "layout",
-        "title": "Joylashuv",
-        "description": "Ro‘yxat: javoblar qatorlarda ketma-ket joylashgan. Rasmli kartalar: keyingi qatorga o‘tadigan kartalar qatori, har birida o‘z rasmi va oldinroq / keyinroq surish tugmalari.",
-        "options": {
-          "": "Ro‘yxat",
-          "cards": "Rasmli kartalar"
-        }
       }
     ],
     "advanced": [

@@ -6,36 +6,35 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "Titel",
-        "description": "Iwwerschrëft iwwer dem Coursmodell."
+        "property": "title",
+        "title": "title",
+        "description": "Iwwerschrëft, déi iwwer dem Coursmodell ugewise gëtt."
       },
       {
         "property": "src",
-        "title": "Quell",
-        "description": "Adress vum 3D-Modellfichier (.glb oder .gltf), dee gewise gëtt."
+        "title": "src",
+        "description": "Adress vum 3D-Modellfichier (.glb oder .gltf), deen ugewise gëtt."
       },
       {
         "property": "alt",
-        "title": "Alt-Text",
+        "title": "alt",
         "description": "Beschreift den 3D-Modell fir Leit, déi en net gesi kënnen."
       },
       {
+        "slot": "",
         "title": "Informatiounsberäich"
       },
       {
+        "slot": "detail",
         "title": "Detailberäich"
       },
       {
+        "slot": "animation",
         "title": "Animatiounsberäich"
       },
       {
-        "title": "Beräich fir Wëssenskontroll"
-      },
-      {
-        "property": "title",
-        "title": "Titel",
-        "description": "Iwwerschrëft iwwer dem Coursmodell."
+        "slot": "check",
+        "title": "Wëssenskontrollberäich"
       }
     ],
     "advanced": [

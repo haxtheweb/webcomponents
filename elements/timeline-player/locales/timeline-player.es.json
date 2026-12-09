@@ -1,0 +1,17 @@
+{
+  "timeline": "Cronología",
+  "events": "eventos",
+  "bands": "Franjas",
+  "slides": "Diapositivas",
+  "list": "Lista",
+  "views": "Vista de cronología",
+  "previous": "Anterior",
+  "next": "Siguiente",
+  "zoomIn": "Acercar",
+  "zoomOut": "Alejar",
+  "overview": "Cronología completa",
+  "detail": "Detalle de la cronología",
+  "eventOf": "Evento {n} de {total}",
+  "noEvents": "Añade una lista de eventos, cada uno con una fecha en un elemento time y un encabezado.",
+  "bce": "a. C."
+}

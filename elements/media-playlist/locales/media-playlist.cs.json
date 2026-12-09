@@ -7,5 +7,21 @@
   "previousItem": "Předchozí položka",
   "nextItem": "Další položka",
   "fullScreen": "Celá obrazovka",
-  "exitFullScreen": "Ukončit celou obrazovku"
+  "exitFullScreen": "Ukončit celou obrazovku",
+  "previous": "Předchozí",
+  "next": "Další",
+  "titleCardLabel": "Seznam skladeb · Začátek",
+  "endCardLabel": "Seznam skladeb · Konec",
+  "letsStart": "Pojďme na to",
+  "startOver": "Začít znovu",
+  "continueOn": "Pokračovat",
+  "videosCount": "{count} videí",
+  "videosCountOne": "{count} video",
+  "audioCount": "{count} zvukových klipů",
+  "audioCountOne": "{count} zvukový klip",
+  "aboutLength": "asi {time}",
+  "hour": "hodina",
+  "hours": "hodin",
+  "minute": "minuta",
+  "minutes": "minut"
 }

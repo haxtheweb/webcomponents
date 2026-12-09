@@ -20,6 +20,33 @@
         "title": "Kinraynin",
         "description": "Iframepa kinraynin."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Formulariokunata saqiy",
+        "description": "Ukhuman churasqa p'anqata formulariokunata kachananpaq saqiy."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Pop-upkunata saqiy",
+        "description": "Ukhuman churasqa p'anqata pop-upkunata musuq pestañakunatapas kichananpaq saqiy."
+      },
+      {
+        "property": "allowModals",
+        "title": "Dialogokunata saqiy",
+        "description": "Ukhuman churasqa p'anqata alerta, takyachiy, imprimiy dialogokunata rikuchinanpaq saqiy."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Uraykachiykunata saqiy",
+        "description": "Ukhuman churasqa p'anqata archivokunata uraykachinanpaq saqiy."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Kay computadorapi appkunata saqiy",
+        "description": "Ukhuman churasqa p'anqata watukuqpa kikin computadoranpi utaq redninpi appkunaman chayayta mañakunanpaq saqiy, ahinataq huk local AI. Browserqa ñawpaqta watukuqta tapun."
+      }
     ]
   }
 }

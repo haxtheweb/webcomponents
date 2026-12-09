@@ -11,26 +11,18 @@
         "description": "Irah-irahan pitakonan."
       },
       {
-        "property": "answers",
-        "title": "Wangsulan",
-        "description": "Urutan wangsulan nemtokake urutan sing bener.",
-        "options": {
-          "": "Dhaptar",
-          "cards": "Kertu gambar"
-        }
-      },
-      {
-        "title": "Wangsulan",
-        "description": "Urutan wangsulan nemtokake urutan sing bener."
-      },
-      {
         "property": "layout",
         "title": "Tata letak",
-        "description": "Dhaptar: wangsulan ditumpuk dadi larik. Kertu gambar: larik kertu sing mlumpat menyang baris anyar, saben kertu nduweni gambar lan tombol pindhah luwih dhisik / luwih mburi.",
+        "description": "Dhaptar: wangsulan ditumpuk ing larik. Kertu gambar: larikan kertu sing pindhah menyang baris sabanjure, saben siji nganggo gambare lan tombol pindhah luwih awal / luwih pungkasan.",
         "options": {
           "": "Dhaptar",
           "cards": "Kertu gambar"
         }
+      },
+      {
+        "property": "answers",
+        "title": "Wangsulan",
+        "description": "Urutan wangsulan nemtokake urutan sing bener."
       }
     ],
     "advanced": [

@@ -33,6 +33,16 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "Ngang",
+        "description": "Đặt hình ảnh bên cạnh văn bản thay vì phía trên."
+      },
+      {
+        "property": "clickable",
+        "title": "Toàn bộ thẻ là liên kết",
+        "description": "Biến toàn bộ thẻ thành liên kết và ẩn nút. Cần có liên kết."
+      },
+      {
         "property": "label",
         "title": "Nhãn",
         "description": "Nhãn nút."
@@ -52,30 +62,6 @@
           "_top": "Cửa sổ trên cùng - _top",
           "_parent": "Cửa sổ cha - _parent"
         }
-      },
-      {
-        "title": "Không có mũi tên",
-        "description": "Ẩn mũi tên của nút."
-      },
-      {
-        "title": "Liên kết: đích",
-        "description": "Nơi mở liên kết.",
-        "options": {
-          "": "Cùng cửa sổ",
-          "_blank": "Cửa sổ mới - _blank",
-          "_top": "Cửa sổ trên cùng - _top",
-          "_parent": "Cửa sổ cha - _parent"
-        }
-      },
-      {
-        "property": "horizontal",
-        "title": "Ngang",
-        "description": "Đặt hình ảnh bên cạnh văn bản thay vì phía trên."
-      },
-      {
-        "property": "clickable",
-        "title": "Cả thẻ là liên kết",
-        "description": "Biến cả thẻ thành liên kết và ẩn nút. Cần có liên kết."
       }
     ],
     "developer": [

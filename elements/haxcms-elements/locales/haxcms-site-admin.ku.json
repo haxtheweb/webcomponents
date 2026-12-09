@@ -7,6 +7,8 @@
   "appearanceDescription": "Tema, reng û herêm",
   "structure": "Avahî",
   "structureDescription": "Rûpelan zêde bike, ji nû ve rêz bike û têxe nav hev",
+  "trash": "Çop",
+  "trashDescription": "Rûpelên ku di 30 rojên dawî de hatine jêbirin vegerîne",
   "content": "Naverok",
   "contentDescription": "Di nav rûpelan de bigere, parzûn bike û biguherîne",
   "reports": "Panela kontrolê",
@@ -45,6 +47,7 @@
   "palette": "Palet",
   "branding": "Marka",
   "regions": "Herêm",
+  "regionsDescription": "Her herêm çi û li ku nîşan dide",
   "aboutCommunity": "HAX û civak",
   "aboutTutorials": "Hînkirin û rêbernameyên çawaniyê",
   "aboutApi": "Girêdanên API",
@@ -53,8 +56,8 @@
   "viewsShow": "Nîşan bide",
   "viewsFilter": "Parzûn",
   "viewsSort": "Rêz bike",
-  "featuresCms": "Taybetiyên CMSê",
-  "featuresEditor": "Taybetiyên edîtorê",
+  "featuresCms": "CMS",
+  "featuresEditor": "Edîtor",
   "import": "Hawirde bike",
   "exportPage": "Vê rûpelê hinarde bike",
   "exportSite": "Vê malperê hinarde bike",
@@ -102,5 +105,7 @@
   "leaveDescription": "Heke niha derkevî, ev guhertin winda dibin heta ku pêşî tomar nekî.",
   "stay": "Bimîne",
   "discardAndLeave": "Paşguh bike û derkeve",
-  "saveAndLeave": "Tomar bike û derkeve"
+  "saveAndLeave": "Tomar bike û derkeve",
+  "toolbar": "Darika amûran",
+  "siteInfo": "Agahiyên malperê"
 }

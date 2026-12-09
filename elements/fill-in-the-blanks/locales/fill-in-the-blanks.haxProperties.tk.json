@@ -13,7 +13,7 @@
       {
         "property": "statement",
         "title": "Sözlem",
-        "description": "Sözleri belläň täsirleşmesine öwrüljek sözlem."
+        "description": "Her boşlugy [ýaýlarda] bolan sözlem; bir boşlukda birnäçe söz bolup biler. Kabul edilýän jogaplaryň arasynda ~ ([big~large]), açylýan sanawyň saýlawlarynyň arasynda | ulanyň, dogrusy birinji ([right|wrong|also wrong])."
       }
     ],
     "advanced": [

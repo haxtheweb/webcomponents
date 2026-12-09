@@ -4,7 +4,59 @@
     "description": "He papa hoʻokani e hōʻike ana i nā mea hoʻokani wikiō a me ke kani ma ka hoʻonohonoho mea hoʻokani + kaʻe ʻaoʻao."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Poʻo inoa o ke kāleka poʻo",
+        "description": "Hōʻike i ke kāleka poʻo; waiho i ke poʻo inoa, ke kikokikona a me ke kiʻi me ka hakahaka inā ʻaʻole makemake ʻia."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Kikokikona o ke kāleka poʻo"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Kiʻi o ke kāleka poʻo"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Wehewehe o ke kiʻi o ke kāleka poʻo",
+        "description": "Ka mea i hōʻike ʻia e ke kiʻi; hakahaka inā he hoʻonani wale nō."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Pihi o ke kāleka poʻo",
+        "description": "Inā hakahaka, \"E hoʻomaka kākou\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Poʻo inoa o ke kāleka hopena",
+        "description": "Hōʻike i ke kāleka hopena; waiho i ke poʻo inoa, ke kikokikona a me ke kiʻi me ka hakahaka inā ʻaʻole makemake ʻia."
+      },
+      {
+        "property": "endCardText",
+        "title": "Kikokikona o ke kāleka hopena"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Kiʻi o ke kāleka hopena"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Wehewehe o ke kiʻi o ke kāleka hopena",
+        "description": "Ka mea i hōʻike ʻia e ke kiʻi; hakahaka inā he hoʻonani wale nō."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Loulou o ke kāleka hopena",
+        "description": "Kahi e hele ai ma hope. Hakahaka: hoʻomaka hou ke pihi i ka papa mele."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Pihi o ke kāleka hopena",
+        "description": "Inā hakahaka, \"Hoʻomau\" me kahi loulou, a i ʻole \"Hoʻomaka hou\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

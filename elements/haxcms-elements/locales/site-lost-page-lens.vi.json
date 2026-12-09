@@ -1,0 +1,17 @@
+{
+  "title": "Báo cáo trang bị thiếu",
+  "tried": "Địa chỉ bạn đã thử",
+  "cameFrom": "Bạn đến từ đâu",
+  "cameFromNone": "Nhập thủ công, hoặc liên kết từ trang web khác",
+  "pointedAt": "Liên kết đã đưa bạn đến đây",
+  "pointHelp": "Tùy chọn: khi bật lăng kính, chạm vào liên kết hoặc mục menu bạn đã theo.",
+  "pointNone": "Chưa chọn gì",
+  "clearPick": "Xóa",
+  "lookingFor": "Bạn đang tìm gì?",
+  "lookingHelp": "Vài từ sẽ giúp người sửa lỗi.",
+  "send": "Mở báo cáo trên GitHub",
+  "sendHelpSite": "Mở một issue mới trong kho mã của trang web này. Bạn có thể xem lại trước khi gửi.",
+  "sendHelpHax": "Mở một issue mới trong haxtheweb/issues. Bạn có thể xem lại trước khi gửi.",
+  "already": "Đã được báo cáo?",
+  "picked": "Đã chọn: {what}"
+}

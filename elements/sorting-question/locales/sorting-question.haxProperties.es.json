@@ -11,26 +11,18 @@
         "description": "Encabezado de la pregunta."
       },
       {
-        "property": "answers",
-        "title": "Respuestas",
-        "description": "El orden de las respuestas define la secuencia correcta.",
-        "options": {
-          "": "Lista",
-          "cards": "Tarjetas con imagen"
-        }
-      },
-      {
-        "title": "Respuestas",
-        "description": "El orden de las respuestas define la secuencia correcta."
-      },
-      {
         "property": "layout",
         "title": "Diseño",
-        "description": "Lista: respuestas apiladas en filas. Tarjetas con imagen: una fila de tarjetas que se ajusta, cada una con su imagen y botones para mover antes / después.",
+        "description": "Lista: respuestas apiladas en filas. Tarjetas de imagen: una fila de tarjetas que se ajusta, cada una con su imagen y botones para mover antes / después.",
         "options": {
           "": "Lista",
-          "cards": "Tarjetas con imagen"
+          "cards": "Tarjetas de imagen"
         }
+      },
+      {
+        "property": "answers",
+        "title": "Respuestas",
+        "description": "El orden de las respuestas define la secuencia correcta."
       }
     ],
     "advanced": [

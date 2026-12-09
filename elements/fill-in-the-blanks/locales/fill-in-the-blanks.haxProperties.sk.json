@@ -13,7 +13,7 @@
       {
         "property": "statement",
         "title": "Vyhlásenie",
-        "description": "Vyhlásenie, ktoré sa prevedie na interakciu označovania slov."
+        "description": "Veta s každým prázdnym miestom v [hranatých zátvorkách]; prázdne miesto môže obsahovať viac slov. Medzi prijateľné odpovede dajte ~ ([veľký~obrovský]) a medzi možnosti rozbaľovacieho zoznamu |, správnu ako prvú ([správne|nesprávne|tiež nesprávne])."
       }
     ],
     "advanced": [

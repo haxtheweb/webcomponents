@@ -7,6 +7,8 @@
   "appearanceDescription": "Mandhari, rangi na maeneo",
   "structure": "Muundo",
   "structureDescription": "Ongeza, panga upya na weka kurasa ndani ya nyingine",
+  "trash": "Tupio",
+  "trashDescription": "Rejesha kurasa zilizofutwa katika siku 30 zilizopita",
   "content": "Yaliyomo",
   "contentDescription": "Tafuta, chuja na badilisha katika kurasa zote",
   "reports": "Dashibodi",
@@ -45,6 +47,7 @@
   "palette": "Paleti",
   "branding": "Chapa",
   "regions": "Maeneo",
+  "regionsDescription": "Kila eneo linaonyesha nini, na wapi",
   "aboutCommunity": "HAX na jumuiya",
   "aboutTutorials": "Mafunzo na maelekezo",
   "aboutApi": "Viungo vya API",
@@ -53,8 +56,8 @@
   "viewsShow": "Onyesha",
   "viewsFilter": "Chuja",
   "viewsSort": "Panga",
-  "featuresCms": "Vipengele vya CMS",
-  "featuresEditor": "Vipengele vya kihariri",
+  "featuresCms": "CMS",
+  "featuresEditor": "Kihariri",
   "import": "Ingiza",
   "exportPage": "Hamisha ukurasa huu",
   "exportSite": "Hamisha tovuti hii",
@@ -102,5 +105,7 @@
   "leaveDescription": "Ukiondoka sasa, mabadiliko haya yatapotea isipokuwa uyahifadhi kwanza.",
   "stay": "Baki",
   "discardAndLeave": "Tupa na uondoke",
-  "saveAndLeave": "Hifadhi na uondoke"
+  "saveAndLeave": "Hifadhi na uondoke",
+  "toolbar": "Upau wa zana",
+  "siteInfo": "Maelezo ya tovuti"
 }

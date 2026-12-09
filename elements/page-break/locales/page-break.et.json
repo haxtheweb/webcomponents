@@ -47,5 +47,6 @@
   "fieldAddress": "Aadress",
   "editPageDetails": "Muuda lehe üksikasju",
   "gotIt": "Selge",
-  "pageDetailsAnnounce": "Muutmisrežiim. Lehe üksikasjad kuvatakse nüüd pealkirja ja sisu vahel. Vali need, et muuta pealkirja, olekut, lukku, silte ja aadressi."
+  "pageDetailsAnnounce": "Muutmisrežiim. Lehe üksikasjad kuvatakse nüüd pealkirja ja sisu vahel. Vali need, et muuta pealkirja, olekut, lukku, silte ja aadressi.",
+  "savePageAsTemplate": "Salvesta leht mallina"
 }

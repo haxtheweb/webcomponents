@@ -1,0 +1,17 @@
+{
+  "title": "In ûntbrekkende side melde",
+  "tried": "Adres dat do besocht hast",
+  "cameFrom": "Wêr't do weikamst",
+  "cameFromNone": "Yntype, of in keppeling fan in oare side",
+  "pointedAt": "Keppeling dy't dy hjirhinne stjoerde",
+  "pointHelp": "Opsjoneel: mei de lens oan, tik op de keppeling of it menu-item dat do folge hast.",
+  "pointNone": "Noch neat keazen",
+  "clearPick": "Wiskje",
+  "lookingFor": "Wêr sochtst nei?",
+  "lookingHelp": "In pear wurden helpe wa't it ek reparearret.",
+  "send": "It rapport op GitHub iepenje",
+  "sendHelpSite": "Iepenet in nij probleem yn de repository fan dizze side. Do kinst it neisjen foardat it ferstjoerd wurdt.",
+  "sendHelpHax": "Iepenet in nij probleem yn haxtheweb/issues. Do kinst it neisjen foardat it ferstjoerd wurdt.",
+  "already": "Al meld?",
+  "picked": "Keazen: {what}"
+}

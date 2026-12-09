@@ -7,5 +7,21 @@
   "previousItem": "Prethodna stavka",
   "nextItem": "Sljedeća stavka",
   "fullScreen": "Cijeli ekran",
-  "exitFullScreen": "Izađi iz cijelog ekrana"
+  "exitFullScreen": "Izađi iz cijelog ekrana",
+  "previous": "Prethodno",
+  "next": "Dalje",
+  "titleCardLabel": "Lista za reprodukciju · Početak",
+  "endCardLabel": "Lista za reprodukciju · Kraj",
+  "letsStart": "Počnimo",
+  "startOver": "Počni ispočetka",
+  "continueOn": "Nastavi",
+  "videosCount": "{count} videozapisa",
+  "videosCountOne": "{count} videozapis",
+  "audioCount": "{count} audio isječaka",
+  "audioCountOne": "{count} audio isječak",
+  "aboutLength": "oko {time}",
+  "hour": "sat",
+  "hours": "sati",
+  "minute": "minut",
+  "minutes": "minuta"
 }

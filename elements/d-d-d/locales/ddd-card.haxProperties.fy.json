@@ -33,6 +33,16 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "Horizontaal",
+        "description": "Pleats de ôfbylding neist de tekst ynstee fan derboppe."
+      },
+      {
+        "property": "clickable",
+        "title": "De hiele kaart is de keppeling",
+        "description": "Meitsje de hiele kaart de keppeling en ferstopje de knop. Hat in keppeling nedich."
+      },
+      {
         "property": "label",
         "title": "Label",
         "description": "Knoplabel."
@@ -40,7 +50,7 @@
       {
         "property": "noArrow",
         "title": "Gjin pylk",
-        "description": "De pylk fan de knop ferbergje."
+        "description": "De pylk fan de knop ferstopje."
       },
       {
         "property": "target",
@@ -50,32 +60,8 @@
           "": "Itselde finster",
           "_blank": "Nij finster - _blank",
           "_top": "Boppeste finster - _top",
-          "_parent": "Aldersfinster - _parent"
+          "_parent": "Âlderfinster - _parent"
         }
-      },
-      {
-        "title": "Gjin pylk",
-        "description": "De pylk fan de knop ferbergje."
-      },
-      {
-        "title": "Keppeling: doel",
-        "description": "Wêr't de keppeling iepenet.",
-        "options": {
-          "": "Itselde finster",
-          "_blank": "Nij finster - _blank",
-          "_top": "Boppeste finster - _top",
-          "_parent": "Alderfinster - _parent"
-        }
-      },
-      {
-        "property": "horizontal",
-        "title": "Horizontaal",
-        "description": "Set de ôfbylding neist de tekst yn stee fan derboppe."
-      },
-      {
-        "property": "clickable",
-        "title": "De hiele kaart is de keppeling",
-        "description": "Meitsje de hiele kaart de keppeling en ferstopje de knop. Hat in keppeling nedich."
       }
     ],
     "developer": [

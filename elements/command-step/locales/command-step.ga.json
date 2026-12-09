@@ -1,0 +1,9 @@
+{
+  "label": "Ordú",
+  "youShouldSee": "Ba cheart duit a fheiceáil",
+  "ifItDoesNotMatch": "Mura bhfuil sé ag teacht leis",
+  "copy": "Cóipeáil",
+  "copied": "Cóipeáilte",
+  "copyFailed": "Theip ar an gcóipeáil",
+  "copyCommand": "Cóipeáil an t-ordú"
+}

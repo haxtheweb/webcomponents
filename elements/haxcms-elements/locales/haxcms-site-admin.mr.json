@@ -7,6 +7,8 @@
   "appearanceDescription": "थीम, रंग आणि विभाग",
   "structure": "पृष्ठ रूपरेखा",
   "structureDescription": "पृष्ठे जोडा, पुन्हा क्रमाने लावा आणि एकात एक ठेवा",
+  "trash": "कचरापेटी",
+  "trashDescription": "गेल्या 30 दिवसांत हटवलेली पृष्ठे पुनर्संचयित करा",
   "content": "आशय",
   "contentDescription": "सर्व पृष्ठांवर शोधा, फिल्टर करा आणि बदला",
   "reports": "डॅशबोर्ड",
@@ -45,6 +47,7 @@
   "palette": "रंगसंगती",
   "branding": "ब्रँडिंग",
   "regions": "प्रदेश",
+  "regionsDescription": "प्रत्येक प्रदेश काय आणि कुठे दाखवतो",
   "aboutCommunity": "HAX आणि समुदाय",
   "aboutTutorials": "ट्युटोरियल्स आणि कसे करावे",
   "aboutApi": "API लिंक्स",
@@ -53,8 +56,8 @@
   "viewsShow": "दाखवा",
   "viewsFilter": "फिल्टर",
   "viewsSort": "क्रमवारी",
-  "featuresCms": "CMS वैशिष्ट्ये",
-  "featuresEditor": "संपादक वैशिष्ट्ये",
+  "featuresCms": "CMS",
+  "featuresEditor": "संपादक",
   "import": "आयात",
   "exportPage": "हे पान निर्यात करा",
   "exportSite": "ही साइट निर्यात करा",
@@ -102,5 +105,7 @@
   "leaveDescription": "तुम्ही आता सोडल्यास, आधी सेव्ह केल्याशिवाय हे बदल गमावले जातील.",
   "stay": "थांबा",
   "discardAndLeave": "टाकून द्या आणि सोडा",
-  "saveAndLeave": "सेव्ह करा आणि सोडा"
+  "saveAndLeave": "सेव्ह करा आणि सोडा",
+  "toolbar": "टूलबार",
+  "siteInfo": "साइट माहिती"
 }

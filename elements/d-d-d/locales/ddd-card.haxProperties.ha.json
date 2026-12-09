@@ -33,49 +33,35 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "A kwance",
+        "description": "Sanya hoton a gefen rubutu maimakon a samansa."
+      },
+      {
+        "property": "clickable",
+        "title": "Katin gaba ɗaya shi ne mahaɗin",
+        "description": "Mai da katin gaba ɗaya ya zama mahaɗin kuma ɓoye maɓallin. Yana buƙatar mahaɗi."
+      },
+      {
         "property": "label",
         "title": "Lakabi",
         "description": "Lakabin maɓalli."
       },
       {
         "property": "noArrow",
-        "title": "Babu Kibiya",
-        "description": "Ɓoye kibiyar maɓallin."
+        "title": "Babu kibiya",
+        "description": "Ɓoye kibiyar maɓalli."
       },
       {
         "property": "target",
         "title": "Mahaɗi: manufa",
         "description": "Inda za a buɗe mahaɗin.",
         "options": {
-          "": "Taga ɗaya",
+          "": "Taga iri ɗaya",
           "_blank": "Sabuwar taga - _blank",
-          "_top": "Taga ta sama - _top",
-          "_parent": "Taga uwa - _parent"
+          "_top": "Babbar taga - _top",
+          "_parent": "Taga mahaifi - _parent"
         }
-      },
-      {
-        "title": "Babu kibiya",
-        "description": "Ɓoye kibiyar maɓalli."
-      },
-      {
-        "title": "Mahaɗi: inda zai buɗe",
-        "description": "Inda za a buɗe mahaɗin.",
-        "options": {
-          "": "Taga ɗaya",
-          "_blank": "Sabuwar taga - _blank",
-          "_top": "Taga ta sama - _top",
-          "_parent": "Taga ta iyaye - _parent"
-        }
-      },
-      {
-        "property": "horizontal",
-        "title": "A kwance",
-        "description": "Saka hoton kusa da rubutun maimakon a samansa."
-      },
-      {
-        "property": "clickable",
-        "title": "Dukan katin shi ne hanyar haɗi",
-        "description": "Mayar da dukan katin hanyar haɗi kuma ka ɓoye maɓallin. Yana buƙatar hanyar haɗi."
       }
     ],
     "developer": [

@@ -33,6 +33,16 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "Horizontal",
+        "description": "Colocar a imagem ao lado do texto em vez de acima dele."
+      },
+      {
+        "property": "clickable",
+        "title": "O cartão inteiro é o link",
+        "description": "Torna o cartão inteiro o link e oculta o botão. Requer um link."
+      },
+      {
         "property": "label",
         "title": "Rótulo",
         "description": "Rótulo do botão."
@@ -52,30 +62,6 @@
           "_top": "Janela superior - _top",
           "_parent": "Janela pai - _parent"
         }
-      },
-      {
-        "title": "Sem seta",
-        "description": "Ocultar a seta do botão."
-      },
-      {
-        "title": "Link: destino",
-        "description": "Onde abrir o link.",
-        "options": {
-          "": "Mesma janela",
-          "_blank": "Nova janela - _blank",
-          "_top": "Janela superior - _top",
-          "_parent": "Janela pai - _parent"
-        }
-      },
-      {
-        "property": "horizontal",
-        "title": "Horizontal",
-        "description": "Coloca a imagem ao lado do texto em vez de acima dele."
-      },
-      {
-        "property": "clickable",
-        "title": "O cartão inteiro é o link",
-        "description": "Torna o cartão inteiro o link e oculta o botão. Requer um link."
       }
     ],
     "developer": [

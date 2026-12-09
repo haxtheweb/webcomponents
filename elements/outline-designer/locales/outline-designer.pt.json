@@ -115,6 +115,7 @@
   "movingPage": "Movendo {title}",
   "newBadge": "Nova",
   "nothingAbove": "Não há página acima de {title} no mesmo nível para colocá-la dentro.",
+  "tooDeep": "As páginas podem ter no máximo {max} níveis de aninhamento.",
   "nudgeDone": "Concluir movimentação",
   "options": "Opções",
   "outdented": "{title} subiu um nível",

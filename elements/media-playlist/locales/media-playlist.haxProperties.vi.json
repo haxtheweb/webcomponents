@@ -4,7 +4,59 @@
     "description": "Danh sách phát hiển thị trình phát video và âm thanh theo bố cục trình phát + thanh bên."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Tiêu đề thẻ mở đầu",
+        "description": "Hiển thị thẻ mở đầu; để trống tiêu đề, văn bản và hình ảnh nếu không dùng."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Văn bản thẻ mở đầu"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Hình ảnh thẻ mở đầu"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Mô tả hình ảnh thẻ mở đầu",
+        "description": "Hình ảnh thể hiện gì; để trống nếu chỉ để trang trí."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Nút thẻ mở đầu",
+        "description": "Để trống là \"Bắt đầu thôi\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Tiêu đề thẻ kết thúc",
+        "description": "Hiển thị thẻ kết thúc; để trống tiêu đề, văn bản và hình ảnh nếu không dùng."
+      },
+      {
+        "property": "endCardText",
+        "title": "Văn bản thẻ kết thúc"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Hình ảnh thẻ kết thúc"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Mô tả hình ảnh thẻ kết thúc",
+        "description": "Hình ảnh thể hiện gì; để trống nếu chỉ để trang trí."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Liên kết thẻ kết thúc",
+        "description": "Nơi đi tiếp theo. Để trống: nút sẽ phát lại danh sách từ đầu."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Nút thẻ kết thúc",
+        "description": "Để trống là \"Tiếp tục\" nếu có liên kết, nếu không là \"Bắt đầu lại\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

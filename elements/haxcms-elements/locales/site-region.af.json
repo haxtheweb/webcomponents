@@ -1,0 +1,11 @@
+{
+  "header": "Kopstuk",
+  "sidebarFirst": "Eerste kantbalk",
+  "sidebarSecond": "Tweede kantbalk",
+  "contentTop": "Bo die inhoud",
+  "contentBottom": "Onder die inhoud",
+  "footerPrimary": "Voetstuk",
+  "footerSecondary": "Tweede voetstuk",
+  "editRegion": "Wysig {region}",
+  "addToRegion": "Voeg by {region}"
+}

@@ -1,0 +1,15 @@
+{
+  "mySettings": "Mənim ayarlarım",
+  "views": "Göstər",
+  "character": "Personaj",
+  "privacy": "Məxfilik",
+  "savedOnThisBrowser": "Bu brauzerdə saxlanılıb",
+  "save": "Saxla",
+  "cancel": "İmtina et",
+  "characterSaved": "Personaj saxlanıldı.",
+  "withdrawConfirm": "Bütün məxfilik seçimləri geri götürülsün?",
+  "withdrawDetail": "Hər xidmət yenidən əvvəlcə soruşmağa qayıdır: videolar, xəritələr və digər yerləşdirmələr yüklənməzdən əvvəl yenidən soruşur.",
+  "withdrawAll": "Bütün seçimləri geri götür",
+  "privacyWithdrawn": "Məxfilik seçimləri geri götürüldü. Hər xidmət yenidən soruşacaq.",
+  "settingsCleared": "Saxlanılmış ayarlar təmizləndi. HAX bu brauzerdə başlanğıc vəziyyətinə qayıtdı."
+}

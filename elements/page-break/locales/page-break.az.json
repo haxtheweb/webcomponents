@@ -47,5 +47,6 @@
   "fieldAddress": "Ünvan",
   "editPageDetails": "Səhifə təfərrüatlarını redaktə et",
   "gotIt": "Aydındır",
-  "pageDetailsAnnounce": "Redaktə rejimi. Səhifə təfərrüatları indi başlıq ilə məzmun arasında göstərilir. Başlığı, statusu, kilidi, etiketləri və ünvanı dəyişmək üçün onları seçin."
+  "pageDetailsAnnounce": "Redaktə rejimi. Səhifə təfərrüatları indi başlıq ilə məzmun arasında göstərilir. Başlığı, statusu, kilidi, etiketləri və ünvanı dəyişmək üçün onları seçin.",
+  "savePageAsTemplate": "Səhifəni şablon kimi saxla"
 }

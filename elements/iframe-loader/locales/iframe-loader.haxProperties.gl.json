@@ -20,6 +20,33 @@
         "title": "Largura",
         "description": "Largura do iframe."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Permitir formularios",
+        "description": "Permite que a páxina incrustada envíe formularios."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Permitir xanelas emerxentes",
+        "description": "Permite que a páxina incrustada abra xanelas emerxentes e novas lapelas."
+      },
+      {
+        "property": "allowModals",
+        "title": "Permitir diálogos",
+        "description": "Permite que a páxina incrustada mostre diálogos de alerta, confirmación e impresión."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Permitir descargas",
+        "description": "Permite que a páxina incrustada descargue ficheiros."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Permitir aplicacións neste computador",
+        "description": "Permite que a páxina incrustada pida acceso a aplicacións do propio computador ou rede do visitante, como unha IA local. O navegador pregúntalle antes ao visitante."
+      }
     ]
   }
 }

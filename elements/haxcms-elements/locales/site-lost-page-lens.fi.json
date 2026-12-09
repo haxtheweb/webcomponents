@@ -1,0 +1,17 @@
+{
+  "title": "Ilmoita puuttuvasta sivusta",
+  "tried": "Kokeilemasi osoite",
+  "cameFrom": "Mistä tulit",
+  "cameFromNone": "Kirjoitettu suoraan tai linkki toiselta sivustolta",
+  "pointedAt": "Linkki, joka toi sinut tänne",
+  "pointHelp": "Valinnainen: kun linssi on päällä, napauta linkkiä tai valikon kohtaa, jota seurasit.",
+  "pointNone": "Mitään ei ole vielä valittu",
+  "clearPick": "Tyhjennä",
+  "lookingFor": "Mitä etsit?",
+  "lookingHelp": "Muutama sana auttaa korjaajaa.",
+  "send": "Avaa ilmoitus GitHubissa",
+  "sendHelpSite": "Avaa uuden ilmoituksen tämän sivuston repositorioon. Voit tarkistaa sen ennen lähettämistä.",
+  "sendHelpHax": "Avaa uuden ilmoituksen kohteeseen haxtheweb/issues. Voit tarkistaa sen ennen lähettämistä.",
+  "already": "Jo ilmoitettu?",
+  "picked": "Valittu: {what}"
+}

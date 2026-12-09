@@ -11,26 +11,18 @@
         "description": "Frågerubrik."
       },
       {
-        "property": "answers",
-        "title": "Svar",
-        "description": "Svarens ordning anger den rätta sekvensen.",
-        "options": {
-          "": "Lista",
-          "cards": "Bildkort"
-        }
-      },
-      {
-        "title": "Svar",
-        "description": "Svarens ordning anger den rätta följden."
-      },
-      {
         "property": "layout",
         "title": "Layout",
-        "description": "Lista: svaren staplade i rader. Bildkort: en rad kort som radbryts, vart och ett med sin bild och knappar för att flytta tidigare / senare.",
+        "description": "Lista: svar staplade i rader. Bildkort: en rad kort som radbryts, vart och ett med sin bild och knappar för att flytta tidigare / senare.",
         "options": {
           "": "Lista",
           "cards": "Bildkort"
         }
+      },
+      {
+        "property": "answers",
+        "title": "Svar",
+        "description": "Svarsordningen anger den korrekta sekvensen."
       }
     ],
     "advanced": [

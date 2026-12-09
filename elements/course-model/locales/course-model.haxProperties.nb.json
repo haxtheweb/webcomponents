@@ -6,36 +6,35 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "tittel",
+        "property": "title",
+        "title": "title",
         "description": "Overskrift som vises over kursmodellen."
       },
       {
         "property": "src",
-        "title": "kilde",
+        "title": "src",
         "description": "Adressen til 3D-modellfilen (.glb eller .gltf) som skal vises."
       },
       {
         "property": "alt",
-        "title": "alt-tekst",
-        "description": "Beskriv 3D-modellen for dem som ikke kan se den."
+        "title": "alt",
+        "description": "Beskriv 3D-modellen for personer som ikke kan se den."
       },
       {
+        "slot": "",
         "title": "Informasjonsområde"
       },
       {
+        "slot": "detail",
         "title": "Detaljområde"
       },
       {
+        "slot": "animation",
         "title": "Animasjonsområde"
       },
       {
-        "title": "Område for kunnskapssjekk"
-      },
-      {
-        "property": "title",
-        "title": "Tittel",
-        "description": "Overskrift som vises over kursmodellen."
+        "slot": "check",
+        "title": "Kunnskapssjekkområde"
       }
     ],
     "advanced": [

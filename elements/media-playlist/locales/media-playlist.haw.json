@@ -7,5 +7,21 @@
   "previousItem": "Mea i hala",
   "nextItem": "Mea aʻe",
   "fullScreen": "Pakuhi piha",
-  "exitFullScreen": "Haʻalele i ka pakuhi piha"
+  "exitFullScreen": "Haʻalele i ka pakuhi piha",
+  "previous": "Ma mua",
+  "next": "Aʻe",
+  "titleCardLabel": "Papa mele · Hoʻomaka",
+  "endCardLabel": "Papa mele · Hopena",
+  "letsStart": "E hoʻomaka kākou",
+  "startOver": "Hoʻomaka hou",
+  "continueOn": "Hoʻomau",
+  "videosCount": "{count} wikiō",
+  "videosCountOne": "{count} wikiō",
+  "audioCount": "{count} ʻāpana leo",
+  "audioCountOne": "{count} ʻāpana leo",
+  "aboutLength": "ma kahi o {time}",
+  "hour": "hola",
+  "hours": "mau hola",
+  "minute": "minuke",
+  "minutes": "mau minuke"
 }

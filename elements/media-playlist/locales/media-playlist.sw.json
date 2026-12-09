@@ -7,5 +7,21 @@
   "previousItem": "Kipengee kilichotangulia",
   "nextItem": "Kipengee kinachofuata",
   "fullScreen": "Skrini nzima",
-  "exitFullScreen": "Toka kwenye skrini nzima"
+  "exitFullScreen": "Toka kwenye skrini nzima",
+  "previous": "Iliyotangulia",
+  "next": "Inayofuata",
+  "titleCardLabel": "Orodha ya kucheza · Mwanzo",
+  "endCardLabel": "Orodha ya kucheza · Mwisho",
+  "letsStart": "Tuanze",
+  "startOver": "Anza upya",
+  "continueOn": "Endelea",
+  "videosCount": "Video {count}",
+  "videosCountOne": "Video {count}",
+  "audioCount": "Vipande {count} vya sauti",
+  "audioCountOne": "Kipande {count} cha sauti",
+  "aboutLength": "takriban {time}",
+  "hour": "saa",
+  "hours": "saa",
+  "minute": "dakika",
+  "minutes": "dakika"
 }

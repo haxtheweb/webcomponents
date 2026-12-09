@@ -115,6 +115,7 @@
   "movingPage": "Qed tiġi mċaqalqa {title}",
   "newBadge": "Ġdida",
   "nothingAbove": "M'hemm l-ebda paġna fuq {title} fil-livell tagħha biex iddaħħalha ġewwa fiha.",
+  "tooDeep": "Il-paġni jistgħu jkunu mdaħħla f'xulxin sa massimu ta' {max} livelli.",
   "nudgeDone": "Lest miċ-ċaqliq",
   "options": "Għażliet",
   "outdented": "{title} ħarġet livell 'il barra",

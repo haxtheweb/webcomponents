@@ -70,6 +70,11 @@
         "description": "Páginas não publicadas ficam ocultas para os usuários finais."
       },
       {
+        "property": "hideInMenu",
+        "title": "Ocultar no menu",
+        "description": "Deixar esta página fora dos menus e da navegação. Ao contrário de despublicar, a página continua pública e abre para qualquer pessoa com a URL."
+      },
+      {
         "property": "locked",
         "title": "Bloquear página",
         "description": "Bloquear ou desbloquear todos os elementos desta página."
@@ -85,27 +90,42 @@
         "description": "Slug de URL desta página."
       },
       {
+        "property": "description",
+        "title": "Descrição",
+        "description": "Descrição usada em coleções e na otimização para mecanismos de busca."
+      },
+      {
         "property": "image",
         "title": "Mídia",
         "description": "Mídia que representa a página, usada em alguns temas e visualizações."
       },
       {
-        "property": "parent",
-        "title": "Pai",
-        "description": "Caminho da página pai."
+        "property": "hideTitle",
+        "title": "Ocultar título da página",
+        "description": "O título da página aparece por padrão. Oculte-o quando a página começar com seu próprio título, como um hero."
+      },
+      {
+        "property": "icon",
+        "title": "Ícone",
+        "description": "Ícone associado a esta página no site."
+      },
+      {
+        "property": "accentColor",
+        "title": "Cor de destaque",
+        "description": "Cor associada a esta página no site."
       },
       {
         "property": "noderefs",
         "title": "Conteúdo relacionado",
         "description": "Páginas relacionadas a esta página."
+      },
+      {
+        "property": "parent",
+        "title": "Pai",
+        "description": "Caminho da página pai."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Descrição",
-        "description": "Descrição usada em coleções e na otimização para mecanismos de busca."
-      },
       {
         "property": "entityType",
         "title": "Tipo de entidade",
@@ -116,6 +136,21 @@
           "taxonomyTerm": "Termo de taxonomia",
           "region": "Região"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Tema da página",
+        "description": "Substituir o tema apenas para esta página."
+      },
+      {
+        "property": "author",
+        "title": "Autor",
+        "description": "Nome de usuário da última pessoa que modificou esta página."
+      },
+      {
+        "property": "description",
+        "title": "Descrição",
+        "description": "Descrição usada em coleções e na otimização para mecanismos de busca."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Ordem",
         "description": "Ordem em relação às páginas irmãs."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Tema da página",
-        "description": "Substituir o tema apenas para esta página."
-      },
-      {
-        "property": "author",
-        "title": "Autor",
-        "description": "Nome de usuário da última pessoa que modificou esta página."
       }
     ]
   }

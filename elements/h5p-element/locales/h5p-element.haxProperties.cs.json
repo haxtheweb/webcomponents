@@ -12,13 +12,9 @@
     ],
     "advanced": [
       {
-        "title": "Starší kód pro vložení iframe",
-        "description": "Pouze pro starší obsah, který vkládá iframe H5P z jiného webu. Pokud je nahoře nastaven soubor .h5p, nechte prázdné."
-      },
-      {
         "slot": "",
-        "description": "Nahrajte nebo propojte soubor .h5p. Rozbalí se v prohlížeči; server H5P není potřeba.",
-        "title": "Soubor H5P"
+        "title": "Starší kód pro vložení iframe",
+        "description": "Pouze pro starší obsah, který vkládá H5P iframe z jiného webu. Ponechte prázdné, pokud je výše nastaven soubor .h5p."
       }
     ]
   }

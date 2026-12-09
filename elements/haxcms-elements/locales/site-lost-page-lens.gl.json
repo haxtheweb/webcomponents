@@ -1,0 +1,17 @@
+{
+  "title": "Informar dunha páxina que falta",
+  "tried": "Enderezo que probaches",
+  "cameFrom": "De onde viñeches",
+  "cameFromNone": "Escrito a man, ou unha ligazón doutro sitio",
+  "pointedAt": "Ligazón que te trouxo aquí",
+  "pointHelp": "Opcional: coa lente activada, toca a ligazón ou o elemento de menú que seguiches.",
+  "pointNone": "Aínda non se escolleu nada",
+  "clearPick": "Borrar",
+  "lookingFor": "Que buscabas?",
+  "lookingHelp": "Unhas poucas palabras axudan a quen o arranxe.",
+  "send": "Abrir o informe en GitHub",
+  "sendHelpSite": "Abre unha nova incidencia no repositorio deste sitio. Podes revisala antes de que se envíe.",
+  "sendHelpHax": "Abre unha nova incidencia en haxtheweb/issues. Podes revisala antes de que se envíe.",
+  "already": "Xa se informou?",
+  "picked": "Escollido: {what}"
+}

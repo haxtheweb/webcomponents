@@ -1,0 +1,17 @@
+{
+  "title": "Bika ikhasi elingekho",
+  "tried": "Ikheli ozamile",
+  "cameFrom": "Lapho uvela khona",
+  "cameFromNone": "Kuthayiphiwe, noma isixhumanisi esivela kwenye isayithi",
+  "pointedAt": "Isixhumanisi esikuthumele lapha",
+  "pointHelp": "Ongakukhetha: ilensi ivuliwe, thepha isixhumanisi noma into yemenyu oyilandelile.",
+  "pointNone": "Akukakhethwa lutho",
+  "clearPick": "Sula",
+  "lookingFor": "Ubufunani?",
+  "lookingHelp": "Amagama ambalwa asiza noma ubani olungisayo.",
+  "send": "Vula umbiko ku-GitHub",
+  "sendHelpSite": "Ivula udaba olusha endaweni yokugcina yale sayithi. Ungalubuyekeza ngaphambi kokuba luthunyelwe.",
+  "sendHelpHax": "Ivula udaba olusha ku-haxtheweb/issues. Ungalubuyekeza ngaphambi kokuba luthunyelwe.",
+  "already": "Sekubikiwe kakade?",
+  "picked": "Okukhethiwe: {what}"
+}

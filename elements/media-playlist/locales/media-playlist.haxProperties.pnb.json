@@ -4,7 +4,59 @@
     "description": "اک پلے لسٹ جیہڑی ویڈیو تے آڈیو پلیئراں نوں پلیئر + سائیڈبار لے آؤٹ وچ پیش کردی اے۔"
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "ٹائٹل کارڈ دی سرخی",
+        "description": "ٹائٹل کارڈ وکھاندا اے؛ کوئی نہ چاہیدا ہووے تے سرخی، ٹیکسٹ تے تصویر خالی چھڈو۔"
+      },
+      {
+        "property": "titleCardText",
+        "title": "ٹائٹل کارڈ دا ٹیکسٹ"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "ٹائٹل کارڈ دی تصویر"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "ٹائٹل کارڈ دی تصویر دا بیان",
+        "description": "تصویر کیہ وکھاندی اے؛ سجاوٹ ہووے تے خالی۔"
+      },
+      {
+        "property": "titleCardAction",
+        "title": "ٹائٹل کارڈ دا بٹن",
+        "description": "خالی ہووے تے \"چلو شروع کریے\"۔"
+      },
+      {
+        "property": "endCardHeading",
+        "title": "اخیری کارڈ دی سرخی",
+        "description": "اخیری کارڈ وکھاندا اے؛ کوئی نہ چاہیدا ہووے تے سرخی، ٹیکسٹ تے تصویر خالی چھڈو۔"
+      },
+      {
+        "property": "endCardText",
+        "title": "اخیری کارڈ دا ٹیکسٹ"
+      },
+      {
+        "property": "endCardImage",
+        "title": "اخیری کارڈ دی تصویر"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "اخیری کارڈ دی تصویر دا بیان",
+        "description": "تصویر کیہ وکھاندی اے؛ سجاوٹ ہووے تے خالی۔"
+      },
+      {
+        "property": "endCardLink",
+        "title": "اخیری کارڈ دا لنک",
+        "description": "اگے کتھے جانا اے۔ خالی: بٹن پلے لسٹ مُڑ شروع کردا اے۔"
+      },
+      {
+        "property": "endCardAction",
+        "title": "اخیری کارڈ دا بٹن",
+        "description": "خالی ہووے تے لنک نال \"جاری رکھو\"، نئیں تے \"مُڑ شروع کرو\"۔"
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

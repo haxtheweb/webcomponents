@@ -6,36 +6,35 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "தலைப்பு",
-        "description": "பாடநெறி மாதிரியின் மேலே காட்டப்படும் தலைப்பு."
+        "property": "title",
+        "title": "title",
+        "description": "பாட மாதிரிக்கு மேலே காட்டப்படும் தலைப்பு."
       },
       {
         "property": "src",
-        "title": "மூலம்",
-        "description": "காட்ட வேண்டிய 3D மாதிரிக் கோப்பின் முகவரி (.glb அல்லது .gltf)."
+        "title": "src",
+        "description": "காட்ட வேண்டிய 3D மாதிரி கோப்பின் (.glb அல்லது .gltf) முகவரி."
       },
       {
         "property": "alt",
-        "title": "மாற்று உரை",
-        "description": "பார்க்க முடியாதவர்களுக்காக 3D மாதிரியை விவரிக்கவும்."
+        "title": "alt",
+        "description": "பார்க்க இயலாதவர்களுக்காக 3D மாதிரியை விவரிக்கவும்."
       },
       {
+        "slot": "",
         "title": "தகவல் பகுதி"
       },
       {
+        "slot": "detail",
         "title": "விவரங்கள் பகுதி"
       },
       {
-        "title": "அசைவூட்டப் பகுதி"
+        "slot": "animation",
+        "title": "அனிமேஷன் பகுதி"
       },
       {
+        "slot": "check",
         "title": "அறிவுச் சோதனைப் பகுதி"
-      },
-      {
-        "property": "title",
-        "title": "தலைப்பு",
-        "description": "பாட மாதிரிக்கு மேலே காட்டப்படும் தலைப்பு."
       }
     ],
     "advanced": [

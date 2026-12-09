@@ -70,6 +70,11 @@
         "description": "ਅਪ੍ਰਕਾਸ਼ਿਤ ਪੰਨੇ ਅੰਤਿਮ ਉਪਭੋਗਤਾਵਾਂ ਤੋਂ ਲੁਕੇ ਰਹਿੰਦੇ ਹਨ।"
       },
       {
+        "property": "hideInMenu",
+        "title": "ਮੀਨੂ ਵਿੱਚ ਲੁਕਾਓ",
+        "description": "ਇਸ ਪੰਨੇ ਨੂੰ ਮੀਨੂਆਂ ਅਤੇ ਨੈਵੀਗੇਸ਼ਨ ਤੋਂ ਬਾਹਰ ਰੱਖੋ। ਅਪ੍ਰਕਾਸ਼ਿਤ ਕਰਨ ਤੋਂ ਉਲਟ, ਪੰਨਾ ਜਨਤਕ ਰਹਿੰਦਾ ਹੈ ਅਤੇ ਇਸ ਦੇ URL ਵਾਲੇ ਕਿਸੇ ਲਈ ਵੀ ਖੁੱਲ੍ਹਦਾ ਹੈ।"
+      },
+      {
         "property": "locked",
         "title": "ਪੰਨਾ ਲੌਕ ਕਰੋ",
         "description": "ਇਸ ਪੰਨੇ ਦੇ ਸਾਰੇ ਤੱਤ ਲੌਕ ਜਾਂ ਅਨਲੌਕ ਕਰੋ।"
@@ -85,27 +90,42 @@
         "description": "ਇਸ ਪੰਨੇ ਲਈ URL ਸਲੱਗ।"
       },
       {
+        "property": "description",
+        "title": "ਵੇਰਵਾ",
+        "description": "ਸੰਗ੍ਰਹਿਆਂ ਅਤੇ ਸਰਚ ਇੰਜਣ ਔਪਟੀਮਾਈਜ਼ੇਸ਼ਨ ਵਿੱਚ ਵਰਤਿਆ ਜਾਂਦਾ ਵੇਰਵਾ।"
+      },
+      {
         "property": "image",
         "title": "ਮੀਡੀਆ",
         "description": "ਪੰਨੇ ਨੂੰ ਦਰਸਾਉਣ ਵਾਲਾ ਮੀਡੀਆ, ਕੁਝ ਥੀਮਾਂ ਅਤੇ ਦ੍ਰਿਸ਼ਾਂ ਵਿੱਚ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।"
       },
       {
-        "property": "parent",
-        "title": "ਮੂਲ ਪੰਨਾ",
-        "description": "ਮੂਲ ਪੰਨੇ ਦਾ ਪਾਥ।"
+        "property": "hideTitle",
+        "title": "ਪੰਨੇ ਦਾ ਸਿਰਲੇਖ ਲੁਕਾਓ",
+        "description": "ਪੰਨੇ ਦਾ ਸਿਰਲੇਖ ਮੂਲ ਰੂਪ ਵਿੱਚ ਦਿਖਦਾ ਹੈ। ਜਦੋਂ ਪੰਨਾ ਆਪਣੇ ਸਿਰਲੇਖ, ਜਿਵੇਂ ਹੀਰੋ, ਨਾਲ ਸ਼ੁਰੂ ਹੋਵੇ ਤਾਂ ਇਸ ਨੂੰ ਲੁਕਾਓ।"
+      },
+      {
+        "property": "icon",
+        "title": "ਆਈਕਨ",
+        "description": "ਸਾਈਟ ਵਿੱਚ ਇਸ ਪੰਨੇ ਨਾਲ ਜੁੜਿਆ ਆਈਕਨ।"
+      },
+      {
+        "property": "accentColor",
+        "title": "ਐਕਸੈਂਟ ਰੰਗ",
+        "description": "ਸਾਈਟ ਵਿੱਚ ਇਸ ਪੰਨੇ ਨਾਲ ਜੁੜਿਆ ਰੰਗ।"
       },
       {
         "property": "noderefs",
-        "title": "ਸਬੰਧਤ ਸਮੱਗਰੀ",
-        "description": "ਇਸ ਪੰਨੇ ਨਾਲ ਸਬੰਧਤ ਪੰਨੇ।"
+        "title": "ਸੰਬੰਧਿਤ ਸਮੱਗਰੀ",
+        "description": "ਇਸ ਪੰਨੇ ਨਾਲ ਸੰਬੰਧਿਤ ਪੰਨੇ।"
+      },
+      {
+        "property": "parent",
+        "title": "ਮੂਲ ਪੰਨਾ",
+        "description": "ਮੂਲ ਪੰਨੇ ਦਾ ਪਾਥ।"
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "ਵੇਰਵਾ",
-        "description": "ਸੰਗ੍ਰਹਿਆਂ ਅਤੇ ਖੋਜ ਇੰਜਣ ਅਨੁਕੂਲਨ (SEO) ਵਿੱਚ ਵਰਤਿਆ ਵੇਰਵਾ।"
-      },
       {
         "property": "entityType",
         "title": "ਇਕਾਈ ਕਿਸਮ",
@@ -116,6 +136,21 @@
           "taxonomyTerm": "ਵਰਗੀਕਰਨ ਸ਼ਬਦ",
           "region": "ਖੇਤਰ"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "ਪੰਨਾ ਥੀਮ",
+        "description": "ਸਿਰਫ਼ ਇਸ ਪੰਨੇ ਲਈ ਥੀਮ ਓਵਰਰਾਈਡ ਕਰੋ।"
+      },
+      {
+        "property": "author",
+        "title": "ਲੇਖਕ",
+        "description": "ਇਸ ਪੰਨੇ ਨੂੰ ਆਖ਼ਰੀ ਵਾਰ ਸੋਧਣ ਵਾਲੇ ਵਿਅਕਤੀ ਦਾ ਉਪਭੋਗਤਾ ਨਾਮ।"
+      },
+      {
+        "property": "description",
+        "title": "ਵੇਰਵਾ",
+        "description": "ਸੰਗ੍ਰਹਿਆਂ ਅਤੇ ਖੋਜ ਇੰਜਣ ਅਨੁਕੂਲਨ (SEO) ਵਿੱਚ ਵਰਤਿਆ ਵੇਰਵਾ।"
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "ਕ੍ਰਮ",
         "description": "ਸਹਿ-ਪੰਨਿਆਂ ਦੇ ਮੁਕਾਬਲੇ ਕ੍ਰਮ।"
-      },
-      {
-        "property": "developerTheme",
-        "title": "ਪੰਨਾ ਥੀਮ",
-        "description": "ਸਿਰਫ਼ ਇਸ ਪੰਨੇ ਲਈ ਥੀਮ ਓਵਰਰਾਈਡ ਕਰੋ।"
-      },
-      {
-        "property": "author",
-        "title": "ਲੇਖਕ",
-        "description": "ਇਸ ਪੰਨੇ ਨੂੰ ਆਖ਼ਰੀ ਵਾਰ ਸੋਧਣ ਵਾਲੇ ਵਿਅਕਤੀ ਦਾ ਉਪਭੋਗਤਾ ਨਾਮ।"
       }
     ]
   }

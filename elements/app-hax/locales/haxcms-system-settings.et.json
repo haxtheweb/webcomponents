@@ -236,5 +236,12 @@
   "updates": "Uuendused",
   "uploaded": "Üles laaditud",
   "uploads": "Üleslaadimised",
-  "warningsCount": "{count} hoiatust"
+  "warningsCount": "{count} hoiatust",
+  "extend": "Laienda",
+  "plugins": "Pluginad",
+  "pluginsDescription": "Lülita pluginaid sisse ja välja",
+  "pluginsIntro": "Pluginad lisavad HAXcms-ile funktsioone. Ühe sisselülitamine lülitab sisse ka selle, mida see nõuab; vaatad iga muudatuse enne salvestamist üle.",
+  "suppliers": "Tarnijad",
+  "suppliersDescription": "Paigalda usaldusväärsetelt tarnijatelt",
+  "suppliersIntro": "Usaldusväärsed kohad pluginate, Kits-komplektide ja teemade paigaldamiseks ning mida need pakuvad."
 }

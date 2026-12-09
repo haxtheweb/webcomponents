@@ -12,13 +12,9 @@
     ],
     "advanced": [
       {
-        "title": "Köne iframe goýma kody",
-        "description": "Diňe başga saýtdan H5P iframe goýýan köne mazmun üçin. Ýokarda .h5p faýly bellenen bolsa, boş goýuň."
-      },
-      {
         "slot": "",
-        "description": ".h5p faýlyny ýükläň ýa-da baglanyşdyryň. Ol brauzerde açylýar; H5P serweri gerek däl.",
-        "title": "H5P faýly"
+        "title": "Köne iframe ornaşdyrma kody",
+        "description": "Diňe başga saýtdan H5P iframe ornaşdyrýan köne mazmun üçin. Ýokarda .h5p faýly bellenen bolsa, boş goýuň."
       }
     ]
   }

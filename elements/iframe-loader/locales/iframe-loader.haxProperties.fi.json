@@ -20,6 +20,33 @@
         "title": "Leveys",
         "description": "Iframen leveys."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Salli lomakkeet",
+        "description": "Anna upotetun sivun lähettää lomakkeita."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Salli ponnahdusikkunat",
+        "description": "Anna upotetun sivun avata ponnahdusikkunoita ja uusia välilehtiä."
+      },
+      {
+        "property": "allowModals",
+        "title": "Salli valintaikkunat",
+        "description": "Anna upotetun sivun näyttää hälytys-, vahvistus- ja tulostusikkunoita."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Salli lataukset",
+        "description": "Anna upotetun sivun ladata tiedostoja."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Salli tämän tietokoneen sovellukset",
+        "description": "Anna upotetun sivun pyytää pääsyä vierailijan oman tietokoneen tai verkon sovelluksiin, kuten paikalliseen tekoälyyn. Selain kysyy ensin vierailijalta."
+      }
     ]
   }
 }

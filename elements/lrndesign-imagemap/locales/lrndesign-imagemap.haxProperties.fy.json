@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
-        "property": "label",
-        "title": "Label",
-        "description": "Label foar de ôfbyldingskaart."
-      },
-      {
-        "property": "hotspotDetails",
-        "title": "Details fan hotspots",
-        "description": "De ynteraktive hotspots op de ôfbyldingskaart."
-      },
-      {
-        "title": "Hotspotdetails",
-        "description": "De ynteraktive hotspots op de image map."
-      },
-      {
         "property": "src",
         "title": "Ôfbylding",
         "description": "SVG-ôfbylding dêr't de hotspots nei wize."
+      },
+      {
+        "property": "label",
+        "title": "Label",
+        "description": "Label foar de klikbere ôfbylding."
+      },
+      {
+        "property": "hotspotDetails",
+        "title": "Hotspotdetails",
+        "description": "De ynteraktive hotspots op de klikbere ôfbylding."
       }
     ]
   }

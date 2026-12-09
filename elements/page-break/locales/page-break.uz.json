@@ -47,5 +47,6 @@
   "fieldAddress": "Manzil",
   "editPageDetails": "Sahifa tafsilotlarini tahrirlash",
   "gotIt": "Tushunarli",
-  "pageDetailsAnnounce": "Tahrirlash rejimi. Sahifa tafsilotlari endi sarlavha va kontent orasida koʻrsatiladi. Sarlavha, holat, qulf, teglar va manzilni oʻzgartirish uchun ularni tanlang."
+  "pageDetailsAnnounce": "Tahrirlash rejimi. Sahifa tafsilotlari endi sarlavha va kontent orasida koʻrsatiladi. Sarlavha, holat, qulf, teglar va manzilni oʻzgartirish uchun ularni tanlang.",
+  "savePageAsTemplate": "Sahifani shablon sifatida saqlash"
 }

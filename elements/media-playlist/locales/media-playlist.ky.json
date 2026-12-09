@@ -7,5 +7,21 @@
   "previousItem": "Мурунку элемент",
   "nextItem": "Кийинки элемент",
   "fullScreen": "Толук экран",
-  "exitFullScreen": "Толук экрандан чыгуу"
+  "exitFullScreen": "Толук экрандан чыгуу",
+  "previous": "Мурунку",
+  "next": "Кийинки",
+  "titleCardLabel": "Ойнотуу тизмеси · Башы",
+  "endCardLabel": "Ойнотуу тизмеси · Аягы",
+  "letsStart": "Баштайлы",
+  "startOver": "Кайра баштоо",
+  "continueOn": "Улантуу",
+  "videosCount": "{count} видео",
+  "videosCountOne": "{count} видео",
+  "audioCount": "{count} аудиоклип",
+  "audioCountOne": "{count} аудиоклип",
+  "aboutLength": "болжол менен {time}",
+  "hour": "саат",
+  "hours": "саат",
+  "minute": "мүнөт",
+  "minutes": "мүнөт"
 }

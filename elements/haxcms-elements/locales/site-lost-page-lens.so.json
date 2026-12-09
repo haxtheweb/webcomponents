@@ -1,0 +1,17 @@
+{
+  "title": "Soo sheeg bog maqan",
+  "tried": "Cinwaanka aad isku dayday",
+  "cameFrom": "Halka aad ka timid",
+  "cameFromNone": "Waa la qoray, ama xiriiriye ka yimid goob kale",
+  "pointedAt": "Xiriiriyaha kuu soo diray halkan",
+  "pointHelp": "Ikhtiyaari: adoo muraayadda shiday, taabo xiriiriyaha ama shayga liiska ee aad raacday.",
+  "pointNone": "Weli waxba lama dooran",
+  "clearPick": "Nadiifi",
+  "lookingFor": "Maxaad raadinaysay?",
+  "lookingHelp": "Dhowr eray ayaa caawiya qofkii hagaajiya.",
+  "send": "Ka fur warbixinta GitHub",
+  "sendHelpSite": "Wuxuu arrin cusub ka furayaa kaydka goobtan. Waad dib u eegi kartaa ka hor inta aan la dirin.",
+  "sendHelpHax": "Wuxuu arrin cusub ka furayaa haxtheweb/issues. Waad dib u eegi kartaa ka hor inta aan la dirin.",
+  "already": "Horay ma loo soo sheegay?",
+  "picked": "La doortay: {what}"
+}

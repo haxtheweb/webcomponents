@@ -6,8 +6,8 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "judhul",
+        "property": "title",
+        "title": "title",
         "description": "Irah-irahan sing ditampilake ing ndhuwur model kursus."
       },
       {
@@ -18,24 +18,23 @@
       {
         "property": "alt",
         "title": "alt",
-        "description": "Gambarake model 3D kanggo wong sing ora bisa ndeleng."
+        "description": "Terangna model 3D kanggo wong sing ora bisa ndeleng."
       },
       {
+        "slot": "",
         "title": "Area informasi"
       },
       {
+        "slot": "detail",
         "title": "Area rincian"
       },
       {
+        "slot": "animation",
         "title": "Area animasi"
       },
       {
-        "title": "Area Pamriksa Kawruh"
-      },
-      {
-        "property": "title",
-        "title": "Irah-irahan",
-        "description": "Judhul sing ditampilake ing ndhuwur model kursus."
+        "slot": "check",
+        "title": "Area mriksa kawruh"
       }
     ],
     "advanced": [

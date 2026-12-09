@@ -13,7 +13,7 @@
       {
         "property": "statement",
         "title": "Enunț",
-        "description": "Enunțul care va fi transformat în interacțiunea de marcare a cuvintelor."
+        "description": "Propoziție cu fiecare spațiu gol între [paranteze]; un spațiu gol poate conține mai multe cuvinte. Folosește ~ între răspunsurile acceptate ([mare~uriaș]) și | între opțiunile din lista derulantă, cea corectă prima ([corect|greșit|tot greșit])."
       }
     ],
     "advanced": [

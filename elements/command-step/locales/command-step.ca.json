@@ -1,0 +1,9 @@
+{
+  "label": "Ordre",
+  "youShouldSee": "Hauries de veure",
+  "ifItDoesNotMatch": "Si no coincideix",
+  "copy": "Copia",
+  "copied": "Copiat",
+  "copyFailed": "No s'ha pogut copiar",
+  "copyCommand": "Copia l'ordre"
+}

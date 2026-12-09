@@ -115,6 +115,7 @@
   "movingPage": "Siirretään {title}",
   "newBadge": "Uusi",
   "nothingAbove": "Sivun {title} yläpuolella ei ole samalla tasolla sivua, jonka sisälle sen voisi siirtää.",
+  "tooDeep": "Sivuja voi sisäkkäistää enintään {max} tason syvyyteen.",
   "nudgeDone": "Siirto valmis",
   "options": "Asetukset",
   "outdented": "{title} siirretty tason ylemmäs",

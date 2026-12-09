@@ -1,0 +1,14 @@
+{
+  "whatsNew": "He aha ngā mea hou",
+  "whatsNewIn": "Ngā mea hou o HAX {version}",
+  "didYouKnow": "I mōhio koe?",
+  "close": "Katia",
+  "entryOf": "{step} o {total}",
+  "goToEntry": "Haere ki {step}: {title}",
+  "next": "Panuku",
+  "back": "Hoki",
+  "done": "Kua oti",
+  "nothingNew": "Kāore anō he mea hou. Hoki mai anō i muri i te whakahōutanga e whai ake nei.",
+  "noTips": "Kāore anō he tohutohu.",
+  "opensInNewTab": "{title} (ka tuwhera ki tētahi ripa hou)"
+}

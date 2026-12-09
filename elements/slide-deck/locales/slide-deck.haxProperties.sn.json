@@ -11,9 +11,28 @@
         "description": "Kanda faira ye.pptx uye ichashandurwa yega kuita mharidzo yemasireidhi. Nzvimbo iyi inoiswa kunzira ye deck.json inobuda."
       },
       {
+        "property": "narration",
+        "title": "Rondedzero",
+        "description": "Rekodha kana kurodha zvaunotaura pamusoro peslide imwe neimwe, nefaira remazwi eWebVTT rekusarudza. Siya slide isina chinhu kana ichizvitsanangura."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Masekonzi pamasiraidhi asina kurondedzera",
+        "description": "Kuti siraidhi isina chakarekodhwa inogara kwenguva yakareba sei kana hurukuro ichitamba. 10 kana yasiyiwa isina chinhu."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Marongero ekurondedzera",
+        "description": "Panogara mutambi wekurondedzera: pazasi pesiraidhi, kana parutivi payo pamasikirini akafara uye pasikirini yakazara. Vadzidzi vanogona kuzvichinja kubva paMarongero.",
+        "options": {
+          "below": "Pazasi pesiraidhi",
+          "side": "Parutivi pesiraidhi"
+        }
+      },
+      {
         "property": "deckId",
-        "title": "ID yemharidzo",
-        "description": "Inodiwa chete kana peji ine mharidzo dzinopfuura imwe, kuitira kuti malink emasireidhi arambe akasiyana"
+        "title": "ID yeboka remasiraidhi",
+        "description": "Inodiwa chete kana peji ine boka remasiraidhi rinopfuura rimwe, kuti malink emasiraidhi arambe akasiyana"
       }
     ],
     "advanced": [

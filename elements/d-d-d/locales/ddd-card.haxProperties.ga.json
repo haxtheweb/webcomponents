@@ -33,41 +33,6 @@
     ],
     "advanced": [
       {
-        "property": "label",
-        "title": "Lipéad",
-        "description": "Lipéad an chnaipe."
-      },
-      {
-        "property": "noArrow",
-        "title": "Gan Saighead",
-        "description": "Folaigh saighead an chnaipe."
-      },
-      {
-        "property": "target",
-        "title": "Nasc: sprioc",
-        "description": "Cá háit a n-osclófar an nasc.",
-        "options": {
-          "": "An fhuinneog chéanna",
-          "_blank": "Fuinneog nua - _blank",
-          "_top": "An fhuinneog uachtarach - _top",
-          "_parent": "An máthairfhuinneog - _parent"
-        }
-      },
-      {
-        "title": "Gan saighead",
-        "description": "Folaigh saighead an chnaipe."
-      },
-      {
-        "title": "Nasc: sprioc",
-        "description": "Cá háit le hoscailt an naisc.",
-        "options": {
-          "": "An fhuinneog chéanna",
-          "_blank": "Fuinneog nua - _blank",
-          "_top": "Fuinneog bharr - _top",
-          "_parent": "Fuinneog thuismitheora - _parent"
-        }
-      },
-      {
         "property": "horizontal",
         "title": "Cothrománach",
         "description": "Cuir an íomhá in aice leis an téacs in ionad os a chionn."
@@ -75,7 +40,28 @@
       {
         "property": "clickable",
         "title": "Is é an cárta iomlán an nasc",
-        "description": "Déan nasc den chárta iomlán agus folaigh an cnaipe. Teastaíonn nasc."
+        "description": "Déan an nasc den chárta iomlán agus folaigh an cnaipe. Teastaíonn nasc."
+      },
+      {
+        "property": "label",
+        "title": "Lipéad",
+        "description": "Lipéad an chnaipe."
+      },
+      {
+        "property": "noArrow",
+        "title": "Gan saighead",
+        "description": "Folaigh saighead an chnaipe."
+      },
+      {
+        "property": "target",
+        "title": "Nasc: sprioc",
+        "description": "Cá háit leis an nasc a oscailt.",
+        "options": {
+          "": "An fhuinneog chéanna",
+          "_blank": "Fuinneog nua - _blank",
+          "_top": "Fuinneog uachtarach - _top",
+          "_parent": "Fuinneog tuismitheora - _parent"
+        }
       }
     ],
     "developer": [

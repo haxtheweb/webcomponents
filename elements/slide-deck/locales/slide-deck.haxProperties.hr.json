@@ -11,6 +11,25 @@
         "description": "Ispustite .pptx datoteku i ona će se automatski pretvoriti u prezentaciju. Polje se postavlja na putanju dobivene datoteke deck.json."
       },
       {
+        "property": "narration",
+        "title": "Naracija",
+        "description": "Snimite ili učitajte ono što govorite uz svaki slajd, uz neobaveznu WebVTT datoteku titlova. Ostavite slajd praznim ako je sam po sebi jasan."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Sekunde na slajdovima bez naracije",
+        "description": "Koliko dugo slajd bez snimke ostaje prikazan dok se predavanje reproducira. 10 ako je prazno."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Raspored naracije",
+        "description": "Gdje se nalazi reproduktor naracije: ispod slajda ili pokraj njega na širokim zaslonima i u prikazu preko cijelog zaslona. Polaznici to mogu promijeniti u Rasporedu.",
+        "options": {
+          "below": "Ispod slajda",
+          "side": "Pokraj slajda"
+        }
+      },
+      {
         "property": "deckId",
         "title": "ID prezentacije",
         "description": "Potrebno samo kada stranica sadrži više od jedne prezentacije, kako bi poveznice na slajdove ostale različite"

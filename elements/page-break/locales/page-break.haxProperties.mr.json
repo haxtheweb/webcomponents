@@ -70,6 +70,11 @@
         "description": "अप्रकाशित पृष्ठे अंतिम वापरकर्त्यांपासून लपवली जातात."
       },
       {
+        "property": "hideInMenu",
+        "title": "मेनूमध्ये लपवा",
+        "description": "हे पृष्ठ मेनू आणि नेव्हिगेशनमधून वगळा. अप्रकाशित करण्याच्या विपरीत, पृष्ठ सार्वजनिक राहते आणि त्याची URL असलेल्या कोणालाही उघडते."
+      },
+      {
         "property": "locked",
         "title": "पृष्ठ लॉक करा",
         "description": "या पृष्ठावरील सर्व घटक लॉक किंवा अनलॉक करा."
@@ -85,27 +90,42 @@
         "description": "या पृष्ठासाठी URL स्लग."
       },
       {
+        "property": "description",
+        "title": "वर्णन",
+        "description": "संग्रह आणि सर्च इंजिन ऑप्टिमायझेशनमध्ये वापरले जाणारे वर्णन."
+      },
+      {
         "property": "image",
         "title": "माध्यम",
         "description": "पृष्ठाचे प्रतिनिधित्व करणारे माध्यम, काही थीम आणि दृश्यांमध्ये वापरले जाते."
       },
       {
-        "property": "parent",
-        "title": "मूळ",
-        "description": "मूळ पृष्ठाचा पथ."
+        "property": "hideTitle",
+        "title": "पृष्ठ शीर्षक लपवा",
+        "description": "पृष्ठ शीर्षक डीफॉल्टनुसार दिसते. पृष्ठ hero सारख्या स्वतःच्या शीर्षकाने सुरू होत असल्यास ते लपवा."
+      },
+      {
+        "property": "icon",
+        "title": "चिन्ह",
+        "description": "साइटमधील या पृष्ठाशी संबंधित चिन्ह."
+      },
+      {
+        "property": "accentColor",
+        "title": "उठावदार रंग",
+        "description": "साइटमधील या पृष्ठाशी संबंधित रंग."
       },
       {
         "property": "noderefs",
-        "title": "संबंधित सामग्री",
+        "title": "संबंधित मजकूर",
         "description": "या पृष्ठाशी संबंधित पृष्ठे."
+      },
+      {
+        "property": "parent",
+        "title": "मूळ",
+        "description": "मूळ पृष्ठाचा पथ."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "वर्णन",
-        "description": "संग्रहांमध्ये आणि शोध इंजिन ऑप्टिमायझेशनमध्ये वापरलेले वर्णन."
-      },
       {
         "property": "entityType",
         "title": "घटक प्रकार",
@@ -114,8 +134,23 @@
           "page": "पृष्ठ (डीफॉल्ट)",
           "taxonomy": "वर्गीकरण",
           "taxonomyTerm": "वर्गीकरण संज्ञा",
-          "region": "प्रदेश"
+          "region": "क्षेत्र"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "पृष्ठ थीम",
+        "description": "फक्त या पृष्ठासाठी थीम अधिलिखित करा."
+      },
+      {
+        "property": "author",
+        "title": "लेखक",
+        "description": "हे पृष्ठ शेवटी सुधारित करणाऱ्या व्यक्तीचे वापरकर्तानाव."
+      },
+      {
+        "property": "description",
+        "title": "वर्णन",
+        "description": "संग्रहांमध्ये आणि शोध इंजिन ऑप्टिमायझेशनमध्ये वापरलेले वर्णन."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "क्रम",
         "description": "सहोदर पृष्ठांच्या तुलनेत क्रम."
-      },
-      {
-        "property": "developerTheme",
-        "title": "पृष्ठ थीम",
-        "description": "फक्त या पृष्ठासाठी थीम अधिलिखित करा."
-      },
-      {
-        "property": "author",
-        "title": "लेखक",
-        "description": "हे पृष्ठ शेवटी सुधारित करणाऱ्या व्यक्तीचे वापरकर्तानाव."
       }
     ]
   }

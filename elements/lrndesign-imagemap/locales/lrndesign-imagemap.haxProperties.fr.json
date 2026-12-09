@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "Image",
+        "description": "Image SVG vers laquelle pointent les points d'intérêt."
+      },
+      {
         "property": "label",
         "title": "Libellé",
-        "description": "Libellé de l'image interactive."
+        "description": "Libellé de l'image cliquable."
       },
       {
         "property": "hotspotDetails",
-        "title": "Détails des zones cliquables",
-        "description": "Les zones cliquables interactives de l'image."
-      },
-      {
-        "title": "Détails des zones cliquables",
-        "description": "Les zones interactives de l'image cliquable."
-      },
-      {
-        "property": "src",
-        "title": "Image",
-        "description": "Image SVG vers laquelle pointent les zones actives."
+        "title": "Détails du point d'intérêt",
+        "description": "Les points d'intérêt interactifs de l'image cliquable."
       }
     ]
   }

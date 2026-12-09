@@ -20,6 +20,33 @@
         "title": "Breite",
         "description": "Breite des iframes."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Formulare erlauben",
+        "description": "Der eingebetteten Seite erlauben, Formulare abzusenden."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Pop-ups erlauben",
+        "description": "Der eingebetteten Seite erlauben, Pop-ups und neue Tabs zu öffnen."
+      },
+      {
+        "property": "allowModals",
+        "title": "Dialoge erlauben",
+        "description": "Der eingebetteten Seite erlauben, Warn-, Bestätigungs- und Druckdialoge anzuzeigen."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Downloads erlauben",
+        "description": "Der eingebetteten Seite erlauben, Dateien herunterzuladen."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Apps auf diesem Computer erlauben",
+        "description": "Der eingebetteten Seite erlauben, Zugriff auf Apps auf dem eigenen Computer oder im Netzwerk der Besucher anzufragen, etwa eine lokale KI. Der Browser fragt die Besucher zuerst."
+      }
     ]
   }
 }

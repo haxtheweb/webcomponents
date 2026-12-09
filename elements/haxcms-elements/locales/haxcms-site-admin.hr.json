@@ -7,6 +7,8 @@
   "appearanceDescription": "Tema, boje i regije",
   "structure": "Struktura",
   "structureDescription": "Dodaj, preslagi i ugniježdi stranice",
+  "trash": "Smeće",
+  "trashDescription": "Vrati stranice izbrisane u posljednjih 30 dana",
   "content": "Sadržaj",
   "contentDescription": "Pretraživanje, filtriranje i zamjena na svim stranicama",
   "reports": "Nadzorna ploča",
@@ -45,6 +47,7 @@
   "palette": "Paleta",
   "branding": "Brendiranje",
   "regions": "Regije",
+  "regionsDescription": "Što svaka regija prikazuje i gdje",
   "aboutCommunity": "HAX i zajednica",
   "aboutTutorials": "Vodiči i upute",
   "aboutApi": "API poveznice",
@@ -53,8 +56,8 @@
   "viewsShow": "Prikaži",
   "viewsFilter": "Filtriraj",
   "viewsSort": "Sortiraj",
-  "featuresCms": "CMS značajke",
-  "featuresEditor": "Značajke uređivača",
+  "featuresCms": "CMS",
+  "featuresEditor": "Uređivač",
   "import": "Uvoz",
   "exportPage": "Izvezi ovu stranicu",
   "exportSite": "Izvezi ovo mjesto",
@@ -102,5 +105,7 @@
   "leaveDescription": "Ako sada odete, ove će promjene biti izgubljene osim ako ih prvo ne spremite.",
   "stay": "Ostani",
   "discardAndLeave": "Odbaci i napusti",
-  "saveAndLeave": "Spremi i napusti"
+  "saveAndLeave": "Spremi i napusti",
+  "toolbar": "Alatna traka",
+  "siteInfo": "Podaci o web-mjestu"
 }

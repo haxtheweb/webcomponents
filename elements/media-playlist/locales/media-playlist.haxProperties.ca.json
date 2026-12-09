@@ -4,7 +4,59 @@
     "description": "Una llista de reproducció que presenta reproductors de vídeo i àudio en un disseny de reproductor + barra lateral."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Encapçalament de la targeta de títol",
+        "description": "Mostra la targeta de títol; deixa l'encapçalament, el text i la imatge buits per no mostrar-ne cap."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Text de la targeta de títol"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Imatge de la targeta de títol"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Descripció de la imatge de la targeta de títol",
+        "description": "Què mostra la imatge; buit si és decorativa."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Botó de la targeta de títol",
+        "description": "Si és buit: \"Comencem\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Encapçalament de la targeta final",
+        "description": "Mostra la targeta final; deixa l'encapçalament, el text i la imatge buits per no mostrar-ne cap."
+      },
+      {
+        "property": "endCardText",
+        "title": "Text de la targeta final"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Imatge de la targeta final"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Descripció de la imatge de la targeta final",
+        "description": "Què mostra la imatge; buit si és decorativa."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Enllaç de la targeta final",
+        "description": "On anar després. Si és buit, el botó torna a començar la llista de reproducció."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Botó de la targeta final",
+        "description": "Si és buit: \"Continua\" amb un enllaç, si no \"Torna a començar\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

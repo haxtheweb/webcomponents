@@ -115,6 +115,7 @@
   "movingPage": "Premještanje: {title}",
   "newBadge": "Novo",
   "nothingAbove": "Iznad {title} na njenom nivou nema stranice u koju bi se mogla staviti.",
+  "tooDeep": "Stranice se mogu ugnijezditi najviše {max} nivoa duboko.",
   "nudgeDone": "Premještanje završeno",
   "options": "Opcije",
   "outdented": "{title} je pomjerena nivo izvan",

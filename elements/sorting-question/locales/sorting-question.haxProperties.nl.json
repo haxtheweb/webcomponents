@@ -11,26 +11,18 @@
         "description": "Vraagkop."
       },
       {
-        "property": "answers",
-        "title": "Antwoorden",
-        "description": "De volgorde van de antwoorden bepaalt de juiste reeks.",
-        "options": {
-          "": "Lijst",
-          "cards": "Afbeeldingskaarten"
-        }
-      },
-      {
-        "title": "Antwoorden",
-        "description": "De volgorde van de antwoorden bepaalt de juiste reeks."
-      },
-      {
         "property": "layout",
         "title": "Indeling",
-        "description": "Lijst: antwoorden onder elkaar in rijen. Afbeeldingskaarten: een rij kaarten die doorloopt, elk met een afbeelding en knoppen om eerder / later te zetten.",
+        "description": "Lijst: antwoorden in rijen onder elkaar. Afbeeldingskaarten: een rij kaarten die doorloopt naar de volgende regel, elk met een eigen afbeelding en knoppen om eerder / later te plaatsen.",
         "options": {
           "": "Lijst",
           "cards": "Afbeeldingskaarten"
         }
+      },
+      {
+        "property": "answers",
+        "title": "Antwoorden",
+        "description": "De volgorde van de antwoorden bepaalt de juiste reeks."
       }
     ],
     "advanced": [

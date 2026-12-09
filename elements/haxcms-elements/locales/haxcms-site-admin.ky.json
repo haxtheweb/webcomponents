@@ -7,6 +7,8 @@
   "appearanceDescription": "Тема, түстөр жана аймактар",
   "structure": "Түзүлүш",
   "structureDescription": "Беттерди кошуу, кайра иреттөө жана ичине жайгаштыруу",
+  "trash": "Себет",
+  "trashDescription": "Акыркы 30 күндө өчүрүлгөн барактарды калыбына келтирүү",
   "content": "Мазмун",
   "contentDescription": "Беттер боюнча издөө, чыпкалоо жана алмаштыруу",
   "reports": "Башкаруу панели",
@@ -45,6 +47,7 @@
   "palette": "Палитра",
   "branding": "Брендинг",
   "regions": "Аймактар",
+  "regionsDescription": "Ар бир аймак эмнени жана кайда көрсөтөт",
   "aboutCommunity": "HAX жана коомчулук",
   "aboutTutorials": "Үйрөткүчтөр жана колдонмолор",
   "aboutApi": "API шилтемелери",
@@ -53,8 +56,8 @@
   "viewsShow": "Көрсөтүү",
   "viewsFilter": "Чыпка",
   "viewsSort": "Иреттөө",
-  "featuresCms": "CMS мүмкүнчүлүктөрү",
-  "featuresEditor": "Редактор мүмкүнчүлүктөрү",
+  "featuresCms": "CMS",
+  "featuresEditor": "Түзөткүч",
   "import": "Импорт",
   "exportPage": "Бул баракты экспорттоо",
   "exportSite": "Бул сайтты экспорттоо",
@@ -102,5 +105,7 @@
   "leaveDescription": "Азыр чыксаңыз, мурун сактабасаңыз бул өзгөртүүлөр жоголот.",
   "stay": "Калуу",
   "discardAndLeave": "Таштап чыгуу",
-  "saveAndLeave": "Сактап чыгуу"
+  "saveAndLeave": "Сактап чыгуу",
+  "toolbar": "Куралдар тилкеси",
+  "siteInfo": "Сайт жөнүндө"
 }

@@ -20,6 +20,33 @@
         "title": "Lapad",
         "description": "Lapad ng iframe."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Payagan ang mga form",
+        "description": "Hayaang magsumite ng mga form ang naka-embed na pahina."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Payagan ang mga pop-up",
+        "description": "Hayaang magbukas ng mga pop-up at bagong tab ang naka-embed na pahina."
+      },
+      {
+        "property": "allowModals",
+        "title": "Payagan ang mga dialog",
+        "description": "Hayaang magpakita ng mga dialog ng babala, kumpirmasyon at pag-print ang naka-embed na pahina."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Payagan ang mga download",
+        "description": "Hayaang mag-download ng mga file ang naka-embed na pahina."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Payagan ang mga app sa computer na ito",
+        "description": "Hayaang humiling ang naka-embed na pahina na maabot ang mga app sa sariling computer o network ng bisita, gaya ng lokal na AI. Unang tatanungin ng browser ang bisita."
+      }
     ]
   }
 }

@@ -47,5 +47,6 @@
   "fieldAddress": "Seoladh",
   "editPageDetails": "Cuir sonraí an leathanaigh in eagar",
   "gotIt": "Tuigim",
-  "pageDetailsAnnounce": "Mód eagarthóireachta. Taispeántar sonraí an leathanaigh anois idir an teideal agus an t-ábhar. Roghnaigh iad chun an teideal, an stádas, an glas, na clibeanna agus an seoladh a athrú."
+  "pageDetailsAnnounce": "Mód eagarthóireachta. Taispeántar sonraí an leathanaigh anois idir an teideal agus an t-ábhar. Roghnaigh iad chun an teideal, an stádas, an glas, na clibeanna agus an seoladh a athrú.",
+  "savePageAsTemplate": "Sábháil an leathanach mar theimpléad"
 }

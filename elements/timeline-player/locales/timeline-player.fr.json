@@ -1,0 +1,17 @@
+{
+  "timeline": "Frise chronologique",
+  "events": "événements",
+  "bands": "Bandes",
+  "slides": "Diapositives",
+  "list": "Liste",
+  "views": "Vue chronologique",
+  "previous": "Précédent",
+  "next": "Suivant",
+  "zoomIn": "Zoom avant",
+  "zoomOut": "Zoom arrière",
+  "overview": "Frise entière",
+  "detail": "Détail de la frise",
+  "eventOf": "Événement {n} sur {total}",
+  "noEvents": "Ajoutez une liste d'événements, chacun avec une date dans un élément time et un titre.",
+  "bce": "av. J.-C."
+}

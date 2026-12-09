@@ -20,6 +20,33 @@
         "title": "Lled",
         "description": "Lled yr iframe."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Caniatáu ffurflenni",
+        "description": "Gadael i'r dudalen wedi'i mewnosod gyflwyno ffurflenni."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Caniatáu ffenestri naid",
+        "description": "Gadael i'r dudalen wedi'i mewnosod agor ffenestri naid a thabiau newydd."
+      },
+      {
+        "property": "allowModals",
+        "title": "Caniatáu deialogau",
+        "description": "Gadael i'r dudalen wedi'i mewnosod ddangos deialogau rhybudd, cadarnhau ac argraffu."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Caniatáu lawrlwythiadau",
+        "description": "Gadael i'r dudalen wedi'i mewnosod lawrlwytho ffeiliau."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Caniatáu apiau ar y cyfrifiadur hwn",
+        "description": "Gadael i'r dudalen wedi'i mewnosod ofyn am gyrraedd apiau ar gyfrifiadur neu rwydwaith yr ymwelydd ei hun, fel AI lleol. Mae'r porwr yn gofyn i'r ymwelydd yn gyntaf."
+      }
     ]
   }
 }

@@ -20,6 +20,33 @@
         "title": "Bal'ina",
         "description": "Bal'ina iframe."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Unkaalee hayyami",
+        "description": "Fuulli galfame unkaalee akka ergu hayyami."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Pop-up hayyami",
+        "description": "Fuulli galfame pop-up fi tabiiwwan haaraa akka banu hayyami."
+      },
+      {
+        "property": "allowModals",
+        "title": "Sanduqa haasaa hayyami",
+        "description": "Fuulli galfame sanduqa akeekkachiisaa, mirkaneessaa fi maxxansaa akka agarsiisu hayyami."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Buufachuu hayyami",
+        "description": "Fuulli galfame faayilota akka buufatu hayyami."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Appiiwwan kompiitara kana irraa hayyami",
+        "description": "Fuulli galfame appiiwwan kompiitara ykn neetworkii daawwataa ofii, kan akka AI naannoo, bira ga'uuf akka gaafatu hayyami. Biraawzarri dura daawwataa gaafata."
+      }
     ]
   }
 }

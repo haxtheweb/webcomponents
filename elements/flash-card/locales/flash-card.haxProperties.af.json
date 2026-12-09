@@ -25,7 +25,7 @@
       {
         "property": "imgKeyword",
         "title": "Prent-sleutelwoord",
-        "description": "Sleutelwoord vir 'n ewekansige prent. Word oorheers deur Prentbron."
+        "description": "Woord wat op 'n plekhouerprent wys wanneer daar geen prentbron is nie. Die prentbron oorheers dit."
       },
       {
         "property": "typeOfAction",

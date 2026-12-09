@@ -6,36 +6,35 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "сарлавҳа",
+        "property": "title",
+        "title": "title",
         "description": "Сарлавҳае, ки болои модели курс нишон дода мешавад."
       },
       {
         "property": "src",
-        "title": "манбаъ",
-        "description": "Суроғаи файли модели 3D (.glb ё .gltf) барои нишон додан."
+        "title": "src",
+        "description": "Нишонии файли модели 3D (.glb ё .gltf) барои намоиш."
       },
       {
         "property": "alt",
-        "title": "матни алтернативӣ",
-        "description": "Модели 3D-ро барои касоне, ки онро дида наметавонанд, тавсиф кунед."
+        "title": "alt",
+        "description": "Модели 3D-ро барои шахсоне, ки онро дида наметавонанд, тавсиф кунед."
       },
       {
+        "slot": "",
         "title": "Минтақаи иттилоот"
       },
       {
+        "slot": "detail",
         "title": "Минтақаи тафсилот"
       },
       {
+        "slot": "animation",
         "title": "Минтақаи аниматсия"
       },
       {
+        "slot": "check",
         "title": "Минтақаи санҷиши дониш"
-      },
-      {
-        "property": "title",
-        "title": "Сарлавҳа",
-        "description": "Сарлавҳае, ки болои модели курс нишон дода мешавад."
       }
     ],
     "advanced": [

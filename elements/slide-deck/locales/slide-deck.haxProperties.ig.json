@@ -11,9 +11,28 @@
         "description": "Dobe faịlụ .pptx, a ga-agbanwe ya na ngwugwu slaịdị na-akpaghị aka. A na-edozi ubi a na ụzọ deck.json e mepụtara."
       },
       {
+        "property": "narration",
+        "title": "Nkọwa olu",
+        "description": "Dekọọ ma ọ bụ bulite ihe ị na-ekwu n'elu slide ọ bụla, ya na faịlụ ndepụta okwu WebVTT nhọrọ. Hapụ slide efu ma ọ bụrụ na ọ na-akọwa onwe ya."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Sekọnd na slaịdị na-enweghị nkọwa olu",
+        "description": "Ogologo oge slaịdị na-enweghị ihe e dekọrọ na-anọ mgbe nkuzi ahụ na-akpọ. 10 ma ọ bụrụ na ọ tọgbọ chakoo."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Nhazi nkọwa olu",
+        "description": "Ebe ihe ọkpụkpọ nkọwa olu na-anọ: n'okpuru slaịdị ahụ, ma ọ bụ n'akụkụ ya na nnukwu ihuenyo na n'ihuenyo zuru oke. Ndị na-amụ ihe nwere ike ịgbanwe ya site na Nhazi.",
+        "options": {
+          "below": "N'okpuru slaịdị",
+          "side": "N'akụkụ slaịdị"
+        }
+      },
+      {
         "property": "deckId",
-        "title": "ID ngwugwu slaịdị",
-        "description": "Ọ dị mkpa naanị mgbe peeji nwere ihe karịrị otu ngwugwu, ka njikọ slaịdị wee dị iche"
+        "title": "Id ngwugwu slaịdị",
+        "description": "Achọrọ naanị mgbe peeji nwere ihe karịrị otu ngwugwu slaịdị, ka njikọ slaịdị wee dị iche"
       }
     ],
     "advanced": [

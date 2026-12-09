@@ -1,0 +1,11 @@
+{
+  "header": "शीर्षभाग",
+  "sidebarFirst": "पहिली बाजूपट्टी",
+  "sidebarSecond": "दुसरी बाजूपट्टी",
+  "contentTop": "मजकुराच्या वर",
+  "contentBottom": "मजकुराच्या खाली",
+  "footerPrimary": "तळभाग",
+  "footerSecondary": "दुसरा तळभाग",
+  "editRegion": "{region} संपादित करा",
+  "addToRegion": "{region} मध्ये जोडा"
+}

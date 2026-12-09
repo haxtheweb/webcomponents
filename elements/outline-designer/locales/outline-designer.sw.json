@@ -115,6 +115,7 @@
   "movingPage": "Inahamisha {title}",
   "newBadge": "Mpya",
   "nothingAbove": "Hakuna ukurasa juu ya {title} katika kiwango chake wa kuuweka ndani.",
+  "tooDeep": "Kurasa zinaweza kuwekwa ndani ya nyingine hadi viwango {max} tu.",
   "nudgeDone": "Uhamishaji umekamilika",
   "options": "Chaguo",
   "outdented": "{title} umetolewa nje kiwango kimoja",

@@ -1,5 +1,5 @@
 {
-  "myLearning": "मेरी शिक्षा",
+  "myLearning": "मेरी सीख",
   "close": "बंद करें",
   "thisPage": "यह पृष्ठ",
   "allPages": "सभी पृष्ठ",
@@ -8,7 +8,7 @@
   "pagesCount": "{count} पृष्ठ",
   "percent": "{percent}%",
   "goTo": "{name} पर जाएँ",
-  "openMyLearning": "मेरी शिक्षा खोलें",
+  "openMyLearning": "मेरा सीखना खोलें",
   "savedOnDevice": "केवल इस डिवाइस पर सहेजा गया। आपके प्रशिक्षक इसे तब तक नहीं देख सकते जब तक आपका कोर्स लर्निंग रिकॉर्ड स्टोर से न जुड़ा हो।",
   "reading": "पठन",
   "video": "वीडियो",

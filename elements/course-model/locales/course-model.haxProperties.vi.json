@@ -6,36 +6,35 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "tiêu đề",
+        "property": "title",
+        "title": "title",
         "description": "Tiêu đề hiển thị phía trên mô hình khóa học."
       },
       {
         "property": "src",
-        "title": "nguồn",
+        "title": "src",
         "description": "Địa chỉ của tệp mô hình 3D (.glb hoặc .gltf) cần hiển thị."
       },
       {
         "property": "alt",
-        "title": "văn bản thay thế",
+        "title": "alt",
         "description": "Mô tả mô hình 3D cho những người không thể nhìn thấy nó."
       },
       {
+        "slot": "",
         "title": "Vùng thông tin"
       },
       {
+        "slot": "detail",
         "title": "Vùng chi tiết"
       },
       {
+        "slot": "animation",
         "title": "Vùng hoạt ảnh"
       },
       {
+        "slot": "check",
         "title": "Vùng kiểm tra kiến thức"
-      },
-      {
-        "property": "title",
-        "title": "Tiêu đề",
-        "description": "Tiêu đề hiển thị phía trên mô hình khóa học."
       }
     ],
     "advanced": [

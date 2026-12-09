@@ -7,5 +7,21 @@
   "previousItem": "முந்தைய உருப்படி",
   "nextItem": "அடுத்த உருப்படி",
   "fullScreen": "முழுத் திரை",
-  "exitFullScreen": "முழுத் திரையிலிருந்து வெளியேறு"
+  "exitFullScreen": "முழுத் திரையிலிருந்து வெளியேறு",
+  "previous": "முந்தையது",
+  "next": "அடுத்து",
+  "titleCardLabel": "பிளேலிஸ்ட் · தொடக்கம்",
+  "endCardLabel": "பிளேலிஸ்ட் · முடிவு",
+  "letsStart": "தொடங்குவோம்",
+  "startOver": "மீண்டும் தொடங்கு",
+  "continueOn": "தொடர்க",
+  "videosCount": "{count} காணொளிகள்",
+  "videosCountOne": "{count} காணொளி",
+  "audioCount": "{count} ஒலித் துணுக்குகள்",
+  "audioCountOne": "{count} ஒலித் துணுக்கு",
+  "aboutLength": "சுமார் {time}",
+  "hour": "மணிநேரம்",
+  "hours": "மணிநேரங்கள்",
+  "minute": "நிமிடம்",
+  "minutes": "நிமிடங்கள்"
 }

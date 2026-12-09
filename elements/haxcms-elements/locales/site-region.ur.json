@@ -1,0 +1,11 @@
+{
+  "header": "ہیڈر",
+  "sidebarFirst": "پہلی سائیڈبار",
+  "sidebarSecond": "دوسری سائیڈبار",
+  "contentTop": "مواد کے اوپر",
+  "contentBottom": "مواد کے نیچے",
+  "footerPrimary": "فوٹر",
+  "footerSecondary": "دوسرا فوٹر",
+  "editRegion": "{region} میں ترمیم کریں",
+  "addToRegion": "{region} میں شامل کریں"
+}

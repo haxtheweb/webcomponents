@@ -25,7 +25,7 @@
       {
         "property": "imgKeyword",
         "title": "Bildnyckelord",
-        "description": "Nyckelord för slumpmässig bild. Åsidosätts av Bildkälla."
+        "description": "Ord som visas på en platshållarbild när det inte finns någon bildkälla. Åsidosätts av bildkällan."
       },
       {
         "property": "typeOfAction",

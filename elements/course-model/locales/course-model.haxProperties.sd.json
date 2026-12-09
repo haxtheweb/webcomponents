@@ -6,36 +6,35 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "عنوان",
-        "description": "ڪورس ماڊل مٿان ڏيکاريل سرخي."
+        "property": "title",
+        "title": "title",
+        "description": "ڪورس ماڊل جي مٿان ڏيکاريل سرخي."
       },
       {
         "property": "src",
-        "title": "ذريعو",
+        "title": "src",
         "description": "ڏيکارڻ لاءِ 3D ماڊل فائل (.glb يا .gltf) جو پتو."
       },
       {
         "property": "alt",
-        "title": "متبادل متن",
-        "description": "انهن ماڻهن لاءِ 3D ماڊل بيان ڪريو جيڪي ان کي ڏسي نٿا سگهن."
+        "title": "alt",
+        "description": "جيڪي ماڻهو 3D ماڊل ڏسي نٿا سگهن، انهن لاءِ ان جي وضاحت ڪريو."
       },
       {
-        "title": "معلومات جو حصو"
+        "slot": "",
+        "title": "معلومات وارو حصو"
       },
       {
-        "title": "تفصيلن جو حصو"
+        "slot": "detail",
+        "title": "تفصيل وارو حصو"
       },
       {
-        "title": "اينيميشن جو حصو"
+        "slot": "animation",
+        "title": "اينيميشن وارو حصو"
       },
       {
-        "title": "علم جي جانچ جو حصو"
-      },
-      {
-        "property": "title",
-        "title": "عنوان",
-        "description": "ڪورس ماڊل جي مٿان ڏيکاريل سرخي."
+        "slot": "check",
+        "title": "علم جي جانچ وارو حصو"
       }
     ],
     "advanced": [

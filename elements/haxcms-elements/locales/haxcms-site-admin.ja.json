@@ -7,6 +7,8 @@
   "appearanceDescription": "テーマ、色、リージョン",
   "structure": "ページアウトライン",
   "structureDescription": "ページの追加、並べ替え、階層化",
+  "trash": "ゴミ箱",
+  "trashDescription": "過去30日間に削除したページを復元",
   "content": "コンテンツ",
   "contentDescription": "ページ全体で検索、絞り込み、置換",
   "reports": "ダッシュボード",
@@ -45,6 +47,7 @@
   "palette": "パレット",
   "branding": "ブランディング",
   "regions": "リージョン",
+  "regionsDescription": "各リージョンが何をどこに表示するか",
   "aboutCommunity": "HAX とコミュニティ",
   "aboutTutorials": "チュートリアルとハウツー",
   "aboutApi": "API リンク",
@@ -53,8 +56,8 @@
   "viewsShow": "表示",
   "viewsFilter": "フィルター",
   "viewsSort": "並べ替え",
-  "featuresCms": "CMS機能",
-  "featuresEditor": "エディター機能",
+  "featuresCms": "CMS",
+  "featuresEditor": "エディター",
   "import": "インポート",
   "exportPage": "このページをエクスポート",
   "exportSite": "このサイトをエクスポート",
@@ -102,5 +105,7 @@
   "leaveDescription": "今離れると、先に保存しない限りこれらの変更は失われます。",
   "stay": "とどまる",
   "discardAndLeave": "破棄して離れる",
-  "saveAndLeave": "保存して離れる"
+  "saveAndLeave": "保存して離れる",
+  "toolbar": "ツールバー",
+  "siteInfo": "サイト情報"
 }

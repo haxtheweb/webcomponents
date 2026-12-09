@@ -12,13 +12,9 @@
     ],
     "advanced": [
       {
-        "title": "Koda embed ya iframe ya kevn",
-        "description": "Tenê ji bo naveroka kevn ku iframeyek H5P ji malperek din dihewîne. Dema pelek .h5p li jor hatibe danîn vala bihêle."
-      },
-      {
         "slot": "",
-        "description": "Pelek .h5p bar bike an girêde. Ew di geroka de tê vekirin; serverê H5P ne pêwîst e.",
-        "title": "Pelê H5P"
+        "title": "Koda bicihkirina iframe ya kevn",
+        "description": "Tenê ji bo naveroka kevn a ku H5P iframe ji malperek din bicih dike. Dema ku pelê .h5p li jor hatibe danîn, vala bihêle."
       }
     ]
   }

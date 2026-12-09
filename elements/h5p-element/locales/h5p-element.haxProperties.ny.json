@@ -12,13 +12,9 @@
     ],
     "advanced": [
       {
-        "title": "Khodi yakale yoyika iframe",
-        "description": "Ya zinthu zakale zokha zomwe zimaika iframe ya H5P kuchokera patsamba lina. Siyani yopanda kanthu ngati fayilo ya .h5p yaikidwa pamwambapa."
-      },
-      {
         "slot": "",
-        "description": "Kwezani kapena lumikizani fayilo ya .h5p. Imatsegulidwa mu msakatuli; seva ya H5P siikufunika.",
-        "title": "Fayilo ya H5P"
+        "title": "Khodi yakale yoyika iframe",
+        "description": "Kokha pazinthu zakale zomwe zimayika iframe ya H5P kuchokera patsamba lina. Siyani chopanda kanthu pamene fayilo ya .h5p yakhazikitsidwa pamwambapa."
       }
     ]
   }

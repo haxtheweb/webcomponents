@@ -236,5 +236,12 @@
   "updates": "업데이트",
   "uploaded": "업로드됨",
   "uploads": "업로드",
-  "warningsCount": "경고 {count}개"
+  "warningsCount": "경고 {count}개",
+  "extend": "확장",
+  "plugins": "플러그인",
+  "pluginsDescription": "플러그인 켜기 및 끄기",
+  "pluginsIntro": "플러그인은 HAXcms에 기능을 추가합니다. 하나를 켜면 필요한 항목도 함께 켜지며, 모든 변경 사항은 저장하기 전에 직접 검토합니다.",
+  "suppliers": "공급자",
+  "suppliersDescription": "신뢰할 수 있는 공급자에서 설치",
+  "suppliersIntro": "플러그인, 키트, 테마를 설치할 수 있는 신뢰할 수 있는 곳과 그 제공 항목입니다."
 }

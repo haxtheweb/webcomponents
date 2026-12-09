@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Kio novas",
+  "whatsNewIn": "Kio novas en HAX {version}",
+  "didYouKnow": "Ĉu vi sciis?",
+  "close": "Fermi",
+  "entryOf": "{step} el {total}",
+  "goToEntry": "Iri al {step}: {title}",
+  "next": "Sekva",
+  "back": "Reen",
+  "done": "Farite",
+  "nothingNew": "Nenio nova ankoraŭ. Revenu post la sekva ĝisdatigo.",
+  "noTips": "Ankoraŭ neniuj konsiloj.",
+  "opensInNewTab": "{title} (malfermiĝas en nova langeto)"
+}

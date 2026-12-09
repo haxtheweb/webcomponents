@@ -16,7 +16,9 @@
           "xml": "XML",
           "json": "ទិន្នន័យ JSON",
           "yaml": "YAML",
-          "php": "PHP"
+          "php": "PHP",
+          "bash": "សែល (Bash)",
+          "text": "អត្ថបទធម្មតា"
         }
       },
       {

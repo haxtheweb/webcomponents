@@ -4,7 +4,59 @@
     "description": "Ludlisto, kiu prezentas video- kaj sonludilojn en aranĝo de ludilo + flanka panelo."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Titolo de la titolkarto",
+        "description": "Montras la titolkarton; lasu la titolon, tekston kaj bildon malplenaj por neniu."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Teksto de la titolkarto"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Bildo de la titolkarto"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Priskribo de la bildo de la titolkarto",
+        "description": "Kion la bildo montras; malplena kiam ĝi estas ornamaĵo."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Butono de la titolkarto",
+        "description": "Malplena signifas „Ni komencu“."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Titolo de la finkarto",
+        "description": "Montras la finkarton; lasu la titolon, tekston kaj bildon malplenaj por neniu."
+      },
+      {
+        "property": "endCardText",
+        "title": "Teksto de la finkarto"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Bildo de la finkarto"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Priskribo de la bildo de la finkarto",
+        "description": "Kion la bildo montras; malplena kiam ĝi estas ornamaĵo."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Ligilo de la finkarto",
+        "description": "Kien iri poste. Malplena: la butono rekomencas la ludliston."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Butono de la finkarto",
+        "description": "Malplena signifas „Daŭrigi“ kun ligilo, alie „Rekomenci“."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

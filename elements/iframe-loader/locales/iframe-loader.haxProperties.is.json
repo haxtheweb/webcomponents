@@ -20,6 +20,33 @@
         "title": "Breidd",
         "description": "Breidd iframe."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Leyfa eyðublöð",
+        "description": "Leyfa ívöfðu síðunni að senda eyðublöð."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Leyfa sprettiglugga",
+        "description": "Leyfa ívöfðu síðunni að opna sprettiglugga og nýja flipa."
+      },
+      {
+        "property": "allowModals",
+        "title": "Leyfa samskiptaglugga",
+        "description": "Leyfa ívöfðu síðunni að sýna viðvörunar-, staðfestingar- og prentglugga."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Leyfa niðurhal",
+        "description": "Leyfa ívöfðu síðunni að sækja skrár."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Leyfa forrit á þessari tölvu",
+        "description": "Leyfa ívöfðu síðunni að biðja um aðgang að forritum á eigin tölvu eða neti gestsins, svo sem staðbundinni gervigreind. Vafrinn spyr gestinn fyrst."
+      }
     ]
   }
 }

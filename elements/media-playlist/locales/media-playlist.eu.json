@@ -7,5 +7,21 @@
   "previousItem": "Aurreko elementua",
   "nextItem": "Hurrengo elementua",
   "fullScreen": "Pantaila osoa",
-  "exitFullScreen": "Irten pantaila osotik"
+  "exitFullScreen": "Irten pantaila osotik",
+  "previous": "Aurrekoa",
+  "next": "Hurrengoa",
+  "titleCardLabel": "Erreprodukzio-zerrenda · Hasiera",
+  "endCardLabel": "Erreprodukzio-zerrenda · Amaiera",
+  "letsStart": "Has gaitezen",
+  "startOver": "Hasi berriro",
+  "continueOn": "Jarraitu",
+  "videosCount": "{count} bideo",
+  "videosCountOne": "{count} bideo",
+  "audioCount": "{count} audio-klip",
+  "audioCountOne": "{count} audio-klip",
+  "aboutLength": "{time} inguru",
+  "hour": "ordu",
+  "hours": "ordu",
+  "minute": "minutu",
+  "minutes": "minutu"
 }

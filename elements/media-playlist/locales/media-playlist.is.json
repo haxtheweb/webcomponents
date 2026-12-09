@@ -7,5 +7,21 @@
   "previousItem": "Fyrra atriði",
   "nextItem": "Næsta atriði",
   "fullScreen": "Allur skjárinn",
-  "exitFullScreen": "Hætta í öllum skjánum"
+  "exitFullScreen": "Hætta í öllum skjánum",
+  "previous": "Fyrri",
+  "next": "Næsta",
+  "titleCardLabel": "Spilunarlisti · Byrjun",
+  "endCardLabel": "Spilunarlisti · Endir",
+  "letsStart": "Byrjum",
+  "startOver": "Byrja upp á nýtt",
+  "continueOn": "Halda áfram",
+  "videosCount": "{count} myndbönd",
+  "videosCountOne": "{count} myndband",
+  "audioCount": "{count} hljóðbútar",
+  "audioCountOne": "{count} hljóðbútur",
+  "aboutLength": "um {time}",
+  "hour": "klukkustund",
+  "hours": "klukkustundir",
+  "minute": "mínúta",
+  "minutes": "mínútur"
 }

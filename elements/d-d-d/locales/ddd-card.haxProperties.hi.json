@@ -33,6 +33,16 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "क्षैतिज",
+        "description": "छवि को टेक्स्ट के ऊपर के बजाय उसके बगल में रखें।"
+      },
+      {
+        "property": "clickable",
+        "title": "पूरा कार्ड ही लिंक है",
+        "description": "पूरे कार्ड को लिंक बनाएँ और बटन छिपाएँ। लिंक आवश्यक है।"
+      },
+      {
         "property": "label",
         "title": "लेबल",
         "description": "बटन लेबल।"
@@ -45,37 +55,13 @@
       {
         "property": "target",
         "title": "लिंक: लक्ष्य",
-        "description": "लिंक कहाँ खोलना है।",
+        "description": "लिंक कहाँ खोलें।",
         "options": {
           "": "वही विंडो",
           "_blank": "नई विंडो - _blank",
           "_top": "शीर्ष विंडो - _top",
           "_parent": "पैरेंट विंडो - _parent"
         }
-      },
-      {
-        "title": "कोई तीर नहीं",
-        "description": "बटन का तीर छिपाएँ।"
-      },
-      {
-        "title": "लिंक: लक्ष्य",
-        "description": "लिंक कहाँ खोलना है।",
-        "options": {
-          "": "वही विंडो",
-          "_blank": "नई विंडो - _blank",
-          "_top": "शीर्ष विंडो - _top",
-          "_parent": "पैरेंट विंडो - _parent"
-        }
-      },
-      {
-        "property": "horizontal",
-        "title": "क्षैतिज",
-        "description": "छवि को टेक्स्ट के ऊपर के बजाय उसके बगल में रखें।"
-      },
-      {
-        "property": "clickable",
-        "title": "पूरा कार्ड ही लिंक है",
-        "description": "पूरे कार्ड को लिंक बनाएँ और बटन छिपाएँ। लिंक ज़रूरी है।"
       }
     ],
     "developer": [

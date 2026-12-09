@@ -236,5 +236,12 @@
   "updates": "Nā hōʻano hou",
   "uploaded": "Hoʻouka ʻia",
   "uploads": "Nā hoʻouka",
-  "warningsCount": "{count} ʻōlelo aʻo"
+  "warningsCount": "{count} ʻōlelo aʻo",
+  "extend": "Hoʻonui",
+  "plugins": "Nā mea hoʻopili",
+  "pluginsDescription": "Hoʻā a hoʻopio i nā mea hoʻopili",
+  "pluginsIntro": "Hoʻohui nā mea hoʻopili i nā hiʻohiʻona i HAXcms. Ke hoʻā ʻia kekahi, hoʻā pū ʻia nā mea āna e koi ai; nānā ʻoe i kēlā me kēia hoʻololi ma mua o ka mālama ʻia ʻana.",
+  "suppliers": "Nā mea hoʻolako",
+  "suppliersDescription": "Hoʻokomo mai nā mea hoʻolako hilinaʻi ʻia",
+  "suppliersIntro": "Nā wahi hilinaʻi ʻia e hoʻokomo ai i nā mea hoʻopili, nā pūʻolo a me nā kumuhana, a me nā mea a lākou e hāʻawi ai."
 }

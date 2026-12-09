@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Uutta",
+  "whatsNewIn": "Uutta HAX {version} -versiossa",
+  "didYouKnow": "Tiesitkö?",
+  "close": "Sulje",
+  "entryOf": "{step}/{total}",
+  "goToEntry": "Siirry kohtaan {step}: {title}",
+  "next": "Seuraava",
+  "back": "Takaisin",
+  "done": "Valmis",
+  "nothingNew": "Ei vielä mitään uutta. Tarkista uudelleen seuraavan päivityksen jälkeen.",
+  "noTips": "Ei vielä vinkkejä.",
+  "opensInNewTab": "{title} (avautuu uuteen välilehteen)"
+}

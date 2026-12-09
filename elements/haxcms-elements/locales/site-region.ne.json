@@ -1,0 +1,11 @@
+{
+  "header": "हेडर",
+  "sidebarFirst": "पहिलो साइडबार",
+  "sidebarSecond": "दोस्रो साइडबार",
+  "contentTop": "सामग्रीको माथि",
+  "contentBottom": "सामग्रीको तल",
+  "footerPrimary": "फुटर",
+  "footerSecondary": "दोस्रो फुटर",
+  "editRegion": "{region} सम्पादन गर्नुहोस्",
+  "addToRegion": "{region} मा थप्नुहोस्"
+}

@@ -1,0 +1,9 @@
+{
+  "label": "Käsk",
+  "youShouldSee": "Peaksid nägema",
+  "ifItDoesNotMatch": "Kui see ei klapi",
+  "copy": "Kopeeri",
+  "copied": "Kopeeritud",
+  "copyFailed": "Kopeerimine ebaõnnestus",
+  "copyCommand": "Kopeeri käsk"
+}

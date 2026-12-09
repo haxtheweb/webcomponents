@@ -4,7 +4,59 @@
     "description": "Ñembopu rysýi ohechaukáva ta'angamýi ha ñe'ẽpu mboputaha peteĩ mboputaha + yke rysýi ñemohenda'ípe."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Tarjeta ñepyrũ réra",
+        "description": "Ohechauka tarjeta ñepyrũ; ehejapa nandi téra, moñe'ẽrã ha ta'ãnga ani hag̃ua ojehechauka."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Tarjeta ñepyrũ moñe'ẽrã"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Tarjeta ñepyrũ ta'ãnga"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Tarjeta ñepyrũ ta'ãnga ñemombe'u",
+        "description": "Mba'épa ohechauka ta'ãnga; nandi jeguarãnte ramo."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Tarjeta ñepyrũ votõ",
+        "description": "Nandi ramo, \"Ñañepyrũ\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Tarjeta paha réra",
+        "description": "Ohechauka tarjeta paha; ehejapa nandi téra, moñe'ẽrã ha ta'ãnga ani hag̃ua ojehechauka."
+      },
+      {
+        "property": "endCardText",
+        "title": "Tarjeta paha moñe'ẽrã"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Tarjeta paha ta'ãnga"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Tarjeta paha ta'ãnga ñemombe'u",
+        "description": "Mba'épa ohechauka ta'ãnga; nandi jeguarãnte ramo."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Tarjeta paha joajuha",
+        "description": "Moõpa eho upéi. Nandi: votõ oñepyrũ jey ñembopu rysýi."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Tarjeta paha votõ",
+        "description": "Nandi ramo, \"Eho tenonde\" joajuha reheve, ndaupéiramo \"Eñepyrũ jey\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

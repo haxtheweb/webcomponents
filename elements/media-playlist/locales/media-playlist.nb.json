@@ -7,5 +7,21 @@
   "previousItem": "Forrige element",
   "nextItem": "Neste element",
   "fullScreen": "Fullskjerm",
-  "exitFullScreen": "Avslutt fullskjerm"
+  "exitFullScreen": "Avslutt fullskjerm",
+  "previous": "Forrige",
+  "next": "Neste",
+  "titleCardLabel": "Spilleliste · Start",
+  "endCardLabel": "Spilleliste · Slutt",
+  "letsStart": "La oss starte",
+  "startOver": "Start på nytt",
+  "continueOn": "Fortsett",
+  "videosCount": "{count} videoer",
+  "videosCountOne": "{count} video",
+  "audioCount": "{count} lydklipp",
+  "audioCountOne": "{count} lydklipp",
+  "aboutLength": "omtrent {time}",
+  "hour": "time",
+  "hours": "timer",
+  "minute": "minutt",
+  "minutes": "minutter"
 }

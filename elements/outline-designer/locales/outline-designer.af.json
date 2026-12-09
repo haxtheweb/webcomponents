@@ -115,6 +115,7 @@
   "movingPage": "Skuif {title}",
   "newBadge": "Nuut",
   "nothingAbove": "Daar is geen bladsy bo {title} op sy vlak om dit in te plaas nie.",
+  "tooDeep": "Bladsye kan hoogstens {max} vlakke diep genes word.",
   "nudgeDone": "Klaar geskuif",
   "options": "Opsies",
   "outdented": "{title} is 'n vlak uitgeskuif",

@@ -7,6 +7,8 @@
   "appearanceDescription": "Тема, цвета и области",
   "structure": "Структура страницы",
   "structureDescription": "Добавляйте, переупорядочивайте и вкладывайте страницы",
+  "trash": "Корзина",
+  "trashDescription": "Восстановить страницы, удалённые за последние 30 дней",
   "content": "Контент",
   "contentDescription": "Поиск, фильтрация и замена по страницам",
   "reports": "Панель управления",
@@ -45,6 +47,7 @@
   "palette": "Палитра",
   "branding": "Брендинг",
   "regions": "Области",
+  "regionsDescription": "Что показывает каждая область и где",
   "aboutCommunity": "HAX и сообщество",
   "aboutTutorials": "Руководства и инструкции",
   "aboutApi": "Ссылки на API",
@@ -53,8 +56,8 @@
   "viewsShow": "Показать",
   "viewsFilter": "Фильтр",
   "viewsSort": "Сортировка",
-  "featuresCms": "Функции CMS",
-  "featuresEditor": "Функции редактора",
+  "featuresCms": "CMS",
+  "featuresEditor": "Редактор",
   "import": "Импорт",
   "exportPage": "Экспортировать эту страницу",
   "exportSite": "Экспортировать этот сайт",
@@ -102,5 +105,7 @@
   "leaveDescription": "Если вы уйдёте сейчас, изменения будут потеряны, если не сохранить их заранее.",
   "stay": "Остаться",
   "discardAndLeave": "Отменить и уйти",
-  "saveAndLeave": "Сохранить и уйти"
+  "saveAndLeave": "Сохранить и уйти",
+  "toolbar": "Панель инструментов",
+  "siteInfo": "Сведения о сайте"
 }

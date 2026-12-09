@@ -70,6 +70,11 @@
         "description": "게시되지 않은 페이지는 최종 사용자에게 숨겨집니다."
       },
       {
+        "property": "hideInMenu",
+        "title": "메뉴에서 숨기기",
+        "description": "이 페이지를 메뉴와 탐색에서 제외합니다. 게시 취소와 달리 페이지는 공개 상태로 남아 URL이 있는 누구나 열 수 있습니다."
+      },
+      {
         "property": "locked",
         "title": "페이지 잠금",
         "description": "이 페이지의 모든 요소를 잠그거나 잠금 해제합니다."
@@ -85,27 +90,42 @@
         "description": "이 페이지의 URL 슬러그입니다."
       },
       {
+        "property": "description",
+        "title": "설명",
+        "description": "컬렉션과 검색 엔진 최적화에 사용되는 설명입니다."
+      },
+      {
         "property": "image",
         "title": "미디어",
         "description": "페이지를 대표하는 미디어로, 일부 테마와 보기에서 사용됩니다."
       },
       {
-        "property": "parent",
-        "title": "상위 페이지",
-        "description": "상위 페이지의 경로입니다."
+        "property": "hideTitle",
+        "title": "페이지 제목 숨기기",
+        "description": "페이지 제목은 기본적으로 표시됩니다. 히어로처럼 페이지가 자체 제목으로 시작하면 숨기세요."
+      },
+      {
+        "property": "icon",
+        "title": "아이콘",
+        "description": "사이트에서 이 페이지와 연결된 아이콘입니다."
+      },
+      {
+        "property": "accentColor",
+        "title": "강조 색상",
+        "description": "사이트에서 이 페이지와 연결된 색상입니다."
       },
       {
         "property": "noderefs",
         "title": "관련 콘텐츠",
         "description": "이 페이지와 관련된 페이지입니다."
+      },
+      {
+        "property": "parent",
+        "title": "상위 페이지",
+        "description": "상위 페이지의 경로입니다."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "설명",
-        "description": "컬렉션과 검색 엔진 최적화에 사용되는 설명입니다."
-      },
       {
         "property": "entityType",
         "title": "엔터티 유형",
@@ -116,6 +136,21 @@
           "taxonomyTerm": "분류 용어",
           "region": "영역"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "페이지 테마",
+        "description": "이 페이지에만 테마를 재정의합니다."
+      },
+      {
+        "property": "author",
+        "title": "저자",
+        "description": "이 페이지를 마지막으로 수정한 사람의 사용자 이름입니다."
+      },
+      {
+        "property": "description",
+        "title": "설명",
+        "description": "컬렉션과 검색 엔진 최적화에 사용되는 설명입니다."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "순서",
         "description": "형제 페이지 간의 순서입니다."
-      },
-      {
-        "property": "developerTheme",
-        "title": "페이지 테마",
-        "description": "이 페이지에만 테마를 재정의합니다."
-      },
-      {
-        "property": "author",
-        "title": "저자",
-        "description": "이 페이지를 마지막으로 수정한 사람의 사용자 이름입니다."
       }
     ]
   }

@@ -1,5 +1,5 @@
 {
-  "myLearning": "Minu õpe",
+  "myLearning": "Minu õppimine",
   "close": "Sulge",
   "thisPage": "See leht",
   "allPages": "Kõik lehed",
@@ -8,7 +8,7 @@
   "pagesCount": "{count} lehte",
   "percent": "{percent}%",
   "goTo": "Mine lehele {name}",
-  "openMyLearning": "Ava Minu õpe",
+  "openMyLearning": "Ava Minu õppimine",
   "savedOnDevice": "Salvestatud ainult sellesse seadmesse. Sinu õppejõud ei näe seda, kui sinu kursus ei ole ühendatud õppetegevuste andmehoidlaga.",
   "reading": "Lugemine",
   "video": "Video",

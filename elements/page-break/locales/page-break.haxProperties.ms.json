@@ -70,6 +70,11 @@
         "description": "Halaman yang tidak diterbitkan disembunyikan daripada pengguna akhir."
       },
       {
+        "property": "hideInMenu",
+        "title": "Sembunyikan dalam menu",
+        "description": "Kecualikan halaman ini daripada menu dan navigasi. Tidak seperti nyahterbit, halaman kekal awam dan boleh dibuka oleh sesiapa yang mempunyai URLnya."
+      },
+      {
         "property": "locked",
         "title": "Kunci halaman",
         "description": "Kunci atau buka kunci semua elemen pada halaman ini."
@@ -85,27 +90,42 @@
         "description": "Slug URL untuk halaman ini."
       },
       {
+        "property": "description",
+        "title": "Penerangan",
+        "description": "Penerangan yang digunakan dalam koleksi dan pengoptimuman enjin carian."
+      },
+      {
         "property": "image",
         "title": "Media",
         "description": "Media yang mewakili halaman, digunakan dalam sesetengah tema dan paparan."
       },
       {
-        "property": "parent",
-        "title": "Induk",
-        "description": "Laluan halaman induk."
+        "property": "hideTitle",
+        "title": "Sembunyikan tajuk halaman",
+        "description": "Tajuk halaman dipaparkan secara lalai. Sembunyikannya apabila halaman bermula dengan tajuknya sendiri, seperti hero."
+      },
+      {
+        "property": "icon",
+        "title": "Ikon",
+        "description": "Ikon yang dikaitkan dengan halaman ini dalam laman."
+      },
+      {
+        "property": "accentColor",
+        "title": "Warna aksen",
+        "description": "Warna yang dikaitkan dengan halaman ini dalam laman."
       },
       {
         "property": "noderefs",
         "title": "Kandungan berkaitan",
         "description": "Halaman yang berkaitan dengan halaman ini."
+      },
+      {
+        "property": "parent",
+        "title": "Induk",
+        "description": "Laluan halaman induk."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Penerangan",
-        "description": "Penerangan yang digunakan dalam koleksi dan pengoptimuman enjin carian."
-      },
       {
         "property": "entityType",
         "title": "Jenis Entiti",
@@ -113,9 +133,24 @@
         "options": {
           "page": "Halaman (lalai)",
           "taxonomy": "Taksonomi",
-          "taxonomyTerm": "Istilah Taksonomi",
-          "region": "Rantau"
+          "taxonomyTerm": "Istilah taksonomi",
+          "region": "Kawasan"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Tema halaman",
+        "description": "Atasi tema untuk halaman ini sahaja."
+      },
+      {
+        "property": "author",
+        "title": "Pengarang",
+        "description": "Nama pengguna orang terakhir yang mengubah suai halaman ini."
+      },
+      {
+        "property": "description",
+        "title": "Penerangan",
+        "description": "Penerangan yang digunakan dalam koleksi dan pengoptimuman enjin carian."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Susunan",
         "description": "Susunan berbanding halaman sejajar."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Tema halaman",
-        "description": "Atasi tema untuk halaman ini sahaja."
-      },
-      {
-        "property": "author",
-        "title": "Pengarang",
-        "description": "Nama pengguna orang terakhir yang mengubah suai halaman ini."
       }
     ]
   }

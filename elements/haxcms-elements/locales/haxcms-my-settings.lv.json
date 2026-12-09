@@ -1,0 +1,15 @@
+{
+  "mySettings": "Mani iestatījumi",
+  "views": "Rādīt",
+  "character": "Tēls",
+  "privacy": "Privātums",
+  "savedOnThisBrowser": "Saglabāts šajā pārlūkā",
+  "save": "Saglabāt",
+  "cancel": "Atcelt",
+  "characterSaved": "Tēls saglabāts.",
+  "withdrawConfirm": "Atsaukt visas privātuma izvēles?",
+  "withdrawDetail": "Katrs pakalpojums atkal vispirms jautās: video, kartes un citi iegultie elementi pirms ielādes jautās vēlreiz.",
+  "withdrawAll": "Atsaukt visas izvēles",
+  "privacyWithdrawn": "Privātuma izvēles atsauktas. Katrs pakalpojums jautās vēlreiz.",
+  "settingsCleared": "Saglabātie iestatījumi notīrīti. HAX šajā pārlūkā ir atgriezts sākuma stāvoklī."
+}

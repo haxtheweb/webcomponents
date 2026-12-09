@@ -7,5 +7,21 @@
   "previousItem": "Item sadurunge",
   "nextItem": "Item sabanjure",
   "fullScreen": "Layar wutuh",
-  "exitFullScreen": "Metu saka layar wutuh"
+  "exitFullScreen": "Metu saka layar wutuh",
+  "previous": "Sadurunge",
+  "next": "Sabanjure",
+  "titleCardLabel": "Dhaptar puter · Wiwitan",
+  "endCardLabel": "Dhaptar puter · Pungkasan",
+  "letsStart": "Ayo miwiti",
+  "startOver": "Wiwiti maneh",
+  "continueOn": "Terusake",
+  "videosCount": "{count} video",
+  "videosCountOne": "{count} video",
+  "audioCount": "{count} klip audio",
+  "audioCountOne": "{count} klip audio",
+  "aboutLength": "kira-kira {time}",
+  "hour": "jam",
+  "hours": "jam",
+  "minute": "menit",
+  "minutes": "menit"
 }

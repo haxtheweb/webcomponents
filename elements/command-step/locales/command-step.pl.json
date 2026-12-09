@@ -1,0 +1,9 @@
+{
+  "label": "Polecenie",
+  "youShouldSee": "Powinieneś zobaczyć",
+  "ifItDoesNotMatch": "Jeśli się nie zgadza",
+  "copy": "Kopiuj",
+  "copied": "Skopiowano",
+  "copyFailed": "Kopiowanie nie powiodło się",
+  "copyCommand": "Skopiuj polecenie"
+}

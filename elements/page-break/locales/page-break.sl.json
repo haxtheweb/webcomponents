@@ -47,5 +47,6 @@
   "fieldAddress": "Naslov URL",
   "editPageDetails": "Uredi podrobnosti strani",
   "gotIt": "Razumem",
-  "pageDetailsAnnounce": "Način urejanja. Podrobnosti strani so zdaj prikazane med naslovom in vsebino. Izberite jih, da spremenite naslov, stanje, zaklep, oznake in naslov URL."
+  "pageDetailsAnnounce": "Način urejanja. Podrobnosti strani so zdaj prikazane med naslovom in vsebino. Izberite jih, da spremenite naslov, stanje, zaklep, oznake in naslov URL.",
+  "savePageAsTemplate": "Shrani stran kot predlogo"
 }

@@ -1,0 +1,11 @@
+{
+  "header": "Pengepala",
+  "sidebarFirst": "Bar sisi pertama",
+  "sidebarSecond": "Bar sisi kedua",
+  "contentTop": "Di atas kandungan",
+  "contentBottom": "Di bawah kandungan",
+  "footerPrimary": "Pengaki",
+  "footerSecondary": "Pengaki kedua",
+  "editRegion": "Edit {region}",
+  "addToRegion": "Tambah ke {region}"
+}

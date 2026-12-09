@@ -70,6 +70,11 @@
         "description": "અપ્રકાશિત પૃષ્ઠો અંતિમ વપરાશકર્તાઓથી છુપાયેલા રહે છે."
       },
       {
+        "property": "hideInMenu",
+        "title": "મેનૂમાં છુપાવો",
+        "description": "આ પૃષ્ઠને મેનૂ અને નેવિગેશનમાંથી બહાર રાખો. અપ્રકાશિત કરવાથી વિપરીત, પૃષ્ઠ જાહેર રહે છે અને તેનું URL ધરાવનાર કોઈપણ માટે ખુલે છે."
+      },
+      {
         "property": "locked",
         "title": "પૃષ્ઠ લૉક કરો",
         "description": "આ પૃષ્ઠ પરના બધા ઘટકો લૉક અથવા અનલૉક કરો."
@@ -85,37 +90,67 @@
         "description": "આ પૃષ્ઠ માટે URL સ્લગ."
       },
       {
+        "property": "description",
+        "title": "વર્ણન",
+        "description": "સંગ્રહો અને સર્ચ એન્જિન ઑપ્ટિમાઇઝેશનમાં વપરાતું વર્ણન."
+      },
+      {
         "property": "image",
         "title": "મીડિયા",
         "description": "પૃષ્ઠને દર્શાવતું મીડિયા, જે કેટલીક થીમ્સ અને દૃશ્યોમાં વપરાય છે."
       },
       {
-        "property": "parent",
-        "title": "પેરેન્ટ",
-        "description": "પેરેન્ટ પૃષ્ઠનો પાથ."
+        "property": "hideTitle",
+        "title": "પૃષ્ઠ શીર્ષક છુપાવો",
+        "description": "પૃષ્ઠ શીર્ષક મૂળભૂત રીતે દેખાય છે. જ્યારે પૃષ્ઠ તેના પોતાના હેડિંગથી શરૂ થાય, જેમ કે હીરો વિભાગ, ત્યારે તેને છુપાવો."
+      },
+      {
+        "property": "icon",
+        "title": "આઇકન",
+        "description": "સાઇટમાં આ પૃષ્ઠ સાથે સંકળાયેલ આઇકન."
+      },
+      {
+        "property": "accentColor",
+        "title": "ઍક્સન્ટ રંગ",
+        "description": "સાઇટમાં આ પૃષ્ઠ સાથે સંકળાયેલ રંગ."
       },
       {
         "property": "noderefs",
         "title": "સંબંધિત સામગ્રી",
         "description": "આ પૃષ્ઠ સાથે સંબંધિત પૃષ્ઠો."
+      },
+      {
+        "property": "parent",
+        "title": "પેરેન્ટ",
+        "description": "પેરેન્ટ પૃષ્ઠનો પાથ."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "વર્ણન",
-        "description": "સંગ્રહો અને સર્ચ એન્જિન ઑપ્ટિમાઇઝેશન (SEO) માં વપરાતું વર્ણન."
-      },
       {
         "property": "entityType",
         "title": "એન્ટિટી પ્રકાર",
         "description": "અન્યથા સેટ ન કરાય ત્યાં સુધી ડિફૉલ્ટ પૃષ્ઠ રહે છે.",
         "options": {
-          "page": "પૃષ્ઠ (ડિફૉલ્ટ)",
+          "page": "પૃષ્ઠ (મૂળભૂત)",
           "taxonomy": "વર્ગીકરણ",
           "taxonomyTerm": "વર્ગીકરણ શબ્દ",
           "region": "પ્રદેશ"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "પૃષ્ઠ થીમ",
+        "description": "ફક્ત આ પૃષ્ઠ માટે થીમ ઓવરરાઇડ કરો."
+      },
+      {
+        "property": "author",
+        "title": "લેખક",
+        "description": "આ પૃષ્ઠમાં છેલ્લે ફેરફાર કરનાર વ્યક્તિનું વપરાશકર્તાનામ."
+      },
+      {
+        "property": "description",
+        "title": "વર્ણન",
+        "description": "સંગ્રહો અને સર્ચ એન્જિન ઑપ્ટિમાઇઝેશન (SEO) માં વપરાતું વર્ણન."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "ક્રમ",
         "description": "સહોદર પૃષ્ઠોની સાપેક્ષે ક્રમ."
-      },
-      {
-        "property": "developerTheme",
-        "title": "પૃષ્ઠ થીમ",
-        "description": "ફક્ત આ પૃષ્ઠ માટે થીમ ઓવરરાઇડ કરો."
-      },
-      {
-        "property": "author",
-        "title": "લેખક",
-        "description": "આ પૃષ્ઠમાં છેલ્લે ફેરફાર કરનાર વ્યક્તિનું વપરાશકર્તાનામ."
       }
     ]
   }

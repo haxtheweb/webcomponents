@@ -7,5 +7,21 @@
   "previousItem": "Elementu precedente",
   "nextItem": "Elementu seguente",
   "fullScreen": "Screnu sanu",
-  "exitFullScreen": "Esce da u screnu sanu"
+  "exitFullScreen": "Esce da u screnu sanu",
+  "previous": "Precedente",
+  "next": "Seguente",
+  "titleCardLabel": "Lista di lettura · Principiu",
+  "endCardLabel": "Lista di lettura · Fine",
+  "letsStart": "Principiemu",
+  "startOver": "Ricumincià",
+  "continueOn": "Cuntinuà",
+  "videosCount": "{count} video",
+  "videosCountOne": "{count} video",
+  "audioCount": "{count} clip audio",
+  "audioCountOne": "{count} clip audio",
+  "aboutLength": "circa {time}",
+  "hour": "ora",
+  "hours": "ore",
+  "minute": "minutu",
+  "minutes": "minuti"
 }

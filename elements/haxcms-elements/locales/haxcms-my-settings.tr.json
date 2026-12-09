@@ -1,0 +1,15 @@
+{
+  "mySettings": "Ayarlarım",
+  "views": "Göster",
+  "character": "Karakter",
+  "privacy": "Gizlilik",
+  "savedOnThisBrowser": "Bu tarayıcıda kaydedilenler",
+  "save": "Kaydet",
+  "cancel": "İptal",
+  "characterSaved": "Karakter kaydedildi.",
+  "withdrawConfirm": "Tüm gizlilik tercihleri geri çekilsin mi?",
+  "withdrawDetail": "Her hizmet yeniden önce sorar: videolar, haritalar ve diğer yerleştirmeler yüklenmeden önce yeniden izin ister.",
+  "withdrawAll": "Tüm tercihleri geri çek",
+  "privacyWithdrawn": "Gizlilik tercihleri geri çekildi. Her hizmet yeniden soracak.",
+  "settingsCleared": "Kaydedilen ayarlar temizlendi. HAX bu tarayıcıda başlangıçtaki haline döndü."
+}

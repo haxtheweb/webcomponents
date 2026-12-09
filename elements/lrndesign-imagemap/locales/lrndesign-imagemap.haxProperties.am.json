@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "ምስል",
+        "description": "የትኩረት ነጥቦቹ የሚያመለክቱት የSVG ምስል።"
+      },
+      {
         "property": "label",
-        "title": "መለያ",
+        "title": "መሰየሚያ",
         "description": "ለምስል ካርታው መለያ።"
       },
       {
         "property": "hotspotDetails",
-        "title": "የትኩስ ቦታ ዝርዝሮች",
-        "description": "በምስል ካርታው ላይ ያሉት በይነተገናኝ ትኩስ ቦታዎች።"
-      },
-      {
-        "title": "የትኩስ ቦታ ዝርዝሮች",
-        "description": "በምስል ካርታው ላይ ያሉ በይነተገናኝ ትኩስ ቦታዎች።"
-      },
-      {
-        "property": "src",
-        "title": "ምስል",
-        "description": "ትኩረት ነጥቦቹ የሚጠቁሙት የSVG ምስል።"
+        "title": "የትኩረት ነጥብ ዝርዝሮች",
+        "description": "በምስል ካርታው ላይ ያሉ መስተጋብራዊ የትኩረት ነጥቦች።"
       }
     ]
   }

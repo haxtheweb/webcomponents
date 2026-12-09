@@ -7,5 +7,21 @@
   "previousItem": "પાછલી આઇટમ",
   "nextItem": "આગલી આઇટમ",
   "fullScreen": "પૂર્ણ સ્ક્રીન",
-  "exitFullScreen": "પૂર્ણ સ્ક્રીનમાંથી બહાર નીકળો"
+  "exitFullScreen": "પૂર્ણ સ્ક્રીનમાંથી બહાર નીકળો",
+  "previous": "પાછલું",
+  "next": "આગળ",
+  "titleCardLabel": "પ્લેલિસ્ટ · શરૂઆત",
+  "endCardLabel": "પ્લેલિસ્ટ · અંત",
+  "letsStart": "ચાલો શરૂ કરીએ",
+  "startOver": "ફરીથી શરૂ કરો",
+  "continueOn": "ચાલુ રાખો",
+  "videosCount": "{count} વિડિઓ",
+  "videosCountOne": "{count} વિડિઓ",
+  "audioCount": "{count} ઑડિઓ ક્લિપ",
+  "audioCountOne": "{count} ઑડિઓ ક્લિપ",
+  "aboutLength": "લગભગ {time}",
+  "hour": "કલાક",
+  "hours": "કલાક",
+  "minute": "મિનિટ",
+  "minutes": "મિનિટ"
 }

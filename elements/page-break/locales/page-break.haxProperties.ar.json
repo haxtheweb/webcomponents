@@ -70,6 +70,11 @@
         "description": "الصفحات غير المنشورة مخفية عن المستخدمين النهائيين."
       },
       {
+        "property": "hideInMenu",
+        "title": "إخفاء في القائمة",
+        "description": "استبعد هذه الصفحة من القوائم والتنقل. على عكس إلغاء النشر، تبقى الصفحة عامة وتُفتح لأي شخص لديه URL الخاص بها."
+      },
+      {
         "property": "locked",
         "title": "قفل الصفحة",
         "description": "قفل جميع العناصر في هذه الصفحة أو إلغاء قفلها."
@@ -85,37 +90,67 @@
         "description": "مسار URL لهذه الصفحة."
       },
       {
+        "property": "description",
+        "title": "الوصف",
+        "description": "وصف يُستخدم في المجموعات وتحسين محركات البحث."
+      },
+      {
         "property": "image",
         "title": "الوسائط",
         "description": "الوسائط التي تمثل الصفحة، وتُستخدم في بعض السمات وطرق العرض."
       },
       {
-        "property": "parent",
-        "title": "الصفحة الأم",
-        "description": "مسار الصفحة الأم."
+        "property": "hideTitle",
+        "title": "إخفاء عنوان الصفحة",
+        "description": "يظهر عنوان الصفحة افتراضيًا. أخفِه عندما تبدأ الصفحة بعنوانها الخاص، مثل لافتة رئيسية."
+      },
+      {
+        "property": "icon",
+        "title": "أيقونة",
+        "description": "الأيقونة المرتبطة بهذه الصفحة في الموقع."
+      },
+      {
+        "property": "accentColor",
+        "title": "لون التمييز",
+        "description": "اللون المرتبط بهذه الصفحة في الموقع."
       },
       {
         "property": "noderefs",
         "title": "محتوى ذو صلة",
-        "description": "الصفحات المرتبطة بهذه الصفحة."
+        "description": "صفحات ذات صلة بهذه الصفحة."
+      },
+      {
+        "property": "parent",
+        "title": "الصفحة الأم",
+        "description": "مسار الصفحة الأم."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "الوصف",
-        "description": "الوصف المستخدم في المجموعات وتحسين محركات البحث."
-      },
       {
         "property": "entityType",
         "title": "نوع الكيان",
         "description": "القيمة الافتراضية صفحة ما لم يُحدَّد غير ذلك.",
         "options": {
           "page": "صفحة (افتراضي)",
-          "taxonomy": "تصنيف",
-          "taxonomyTerm": "مصطلح تصنيف",
+          "taxonomy": "التصنيف",
+          "taxonomyTerm": "مصطلح التصنيف",
           "region": "منطقة"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "سمة الصفحة",
+        "description": "تجاوز السمة لهذه الصفحة فقط."
+      },
+      {
+        "property": "author",
+        "title": "المؤلف",
+        "description": "اسم مستخدم آخر شخص عدَّل هذه الصفحة."
+      },
+      {
+        "property": "description",
+        "title": "الوصف",
+        "description": "الوصف المستخدم في المجموعات وتحسين محركات البحث."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "الترتيب",
         "description": "الترتيب بالنسبة إلى الصفحات الشقيقة."
-      },
-      {
-        "property": "developerTheme",
-        "title": "سمة الصفحة",
-        "description": "تجاوز السمة لهذه الصفحة فقط."
-      },
-      {
-        "property": "author",
-        "title": "المؤلف",
-        "description": "اسم مستخدم آخر شخص عدَّل هذه الصفحة."
       }
     ]
   }

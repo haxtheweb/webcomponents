@@ -6,8 +6,8 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "titel",
+        "property": "title",
+        "title": "title",
         "description": "Opskrif wat bo die kursusmodel gewys word."
       },
       {
@@ -21,21 +21,20 @@
         "description": "Beskryf die 3D-model vir mense wat dit nie kan sien nie."
       },
       {
+        "slot": "",
         "title": "Inligtingsarea"
       },
       {
+        "slot": "detail",
         "title": "Besonderhede-area"
       },
       {
+        "slot": "animation",
         "title": "Animasie-area"
       },
       {
-        "title": "Kennistoets-area"
-      },
-      {
-        "property": "title",
-        "title": "Titel",
-        "description": "Opskrif wat bo die kursusmodel gewys word."
+        "slot": "check",
+        "title": "Kenniskontrole-area"
       }
     ],
     "advanced": [

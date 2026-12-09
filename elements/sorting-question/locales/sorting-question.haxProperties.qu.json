@@ -7,30 +7,22 @@
     "configure": [
       {
         "property": "question",
-        "title": "Tapukuy",
-        "description": "Tapukuypa uman."
+        "title": "Tapuy",
+        "description": "Tapukuypa uma qillqan."
+      },
+      {
+        "property": "layout",
+        "title": "Layout",
+        "description": "Lista: kutichiykuna sinrisqa. Rikchay kartakuna: kartakunap sinrin qatiq siqiman pasaq, sapankanpas rikchayninwan ñawpaqman / qhipaman kuyuchina butunkunawan.",
+        "options": {
+          "": "Lista",
+          "cards": "Rikchay kartakuna"
+        }
       },
       {
         "property": "answers",
         "title": "Kutichiykuna",
-        "description": "Kutichiykunapa siqinmi allin qatiyta riqsichin.",
-        "options": {
-          "": "Lista",
-          "cards": "Rikch'a tarjetakuna"
-        }
-      },
-      {
-        "title": "Kutichiykuna",
-        "description": "Kutichiykunap siq'inmi allin qatinakuyta churan."
-      },
-      {
-        "property": "layout",
-        "title": "Churay",
-        "description": "Lista: kutichiykuna sinrikunapi pataqchasqa. Rikch'ayniyuq tarjetakuna: huk sinri tarjetakuna, qatiq sinriman pasaq, sapankanpi rikch'ayninwan, ñawpaqman / qhipaman kuyuchina botónkunawanpas.",
-        "options": {
-          "": "Lista",
-          "cards": "Rikch'ayniyuq tarjetakuna"
-        }
+        "description": "Kutichiykunap ñiqin chiqap ñiqinta riqsichin."
       }
     ],
     "advanced": [

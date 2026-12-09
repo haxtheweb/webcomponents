@@ -70,6 +70,11 @@
         "description": "Eʼlon qilinmagan sahifalar oxirgi foydalanuvchilardan yashiriladi."
       },
       {
+        "property": "hideInMenu",
+        "title": "Menyuda yashirish",
+        "description": "Bu sahifani menyular va navigatsiyadan chiqarib qoʻyish. Nashrdan olib tashlashdan farqli oʻlaroq, sahifa ommaviy qoladi va URL manziliga ega har kim uchun ochiladi."
+      },
+      {
         "property": "locked",
         "title": "Sahifani qulflash",
         "description": "Ushbu sahifadagi barcha elementlarni qulflash yoki qulfdan chiqarish."
@@ -85,27 +90,42 @@
         "description": "Ushbu sahifa uchun URL slug."
       },
       {
+        "property": "description",
+        "title": "Tavsif",
+        "description": "Toʻplamlarda va qidiruv tizimi optimallashtirishida ishlatiladigan tavsif."
+      },
+      {
         "property": "image",
         "title": "Media",
         "description": "Sahifani ifodalovchi media, baʼzi mavzular va koʻrinishlarda ishlatiladi."
       },
       {
-        "property": "parent",
-        "title": "Ota sahifa",
-        "description": "Ota sahifaning yoʻli."
+        "property": "hideTitle",
+        "title": "Sahifa sarlavhasini yashirish",
+        "description": "Sahifa sarlavhasi odatda ko‘rsatiladi. Sahifa hero kabi o‘z sarlavhasi bilan boshlansa, uni yashiring."
+      },
+      {
+        "property": "icon",
+        "title": "Belgi",
+        "description": "Saytda ushbu sahifaga bog‘langan belgi."
+      },
+      {
+        "property": "accentColor",
+        "title": "Urg‘u rangi",
+        "description": "Saytda ushbu sahifaga bog‘langan rang."
       },
       {
         "property": "noderefs",
         "title": "Tegishli kontent",
         "description": "Ushbu sahifaga tegishli sahifalar."
+      },
+      {
+        "property": "parent",
+        "title": "Ota sahifa",
+        "description": "Ota sahifaning yoʻli."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Tavsif",
-        "description": "Toʻplamlarda va qidiruv tizimini optimallashtirishda ishlatiladigan tavsif."
-      },
       {
         "property": "entityType",
         "title": "Obyekt turi",
@@ -116,6 +136,21 @@
           "taxonomyTerm": "Taksonomiya atamasi",
           "region": "Hudud"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Sahifa mavzusi",
+        "description": "Faqat shu sahifa uchun mavzuni almashtirish."
+      },
+      {
+        "property": "author",
+        "title": "Muallif",
+        "description": "Ushbu sahifani oxirgi marta oʻzgartirgan shaxsning foydalanuvchi nomi."
+      },
+      {
+        "property": "description",
+        "title": "Tavsif",
+        "description": "Toʻplamlarda va qidiruv tizimini optimallashtirishda ishlatiladigan tavsif."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Tartib",
         "description": "Bir darajadagi sahifalarga nisbatan tartib."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Sahifa mavzusi",
-        "description": "Faqat shu sahifa uchun mavzuni almashtirish."
-      },
-      {
-        "property": "author",
-        "title": "Muallif",
-        "description": "Ushbu sahifani oxirgi marta oʻzgartirgan shaxsning foydalanuvchi nomi."
       }
     ]
   }

@@ -4,7 +4,59 @@
     "description": "Плејлиста која приказује видео и аудио плејере у распореду са плејером и бочном траком."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Наслов уводне картице",
+        "description": "Приказује уводну картицу; оставите наслов, текст и слику празне ако је не желите."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Текст уводне картице"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Слика уводне картице"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Опис слике уводне картице",
+        "description": "Шта слика приказује; празно када је украсна."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Дугме уводне картице",
+        "description": "Ако је празно: „Почнимо“."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Наслов завршне картице",
+        "description": "Приказује завршну картицу; оставите наслов, текст и слику празне ако је не желите."
+      },
+      {
+        "property": "endCardText",
+        "title": "Текст завршне картице"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Слика завршне картице"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Опис слике завршне картице",
+        "description": "Шта слика приказује; празно када је украсна."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Веза завршне картице",
+        "description": "Где даље. Ако је празно: дугме покреће плејлисту испочетка."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Дугме завршне картице",
+        "description": "Ако је празно: „Настави“ уз везу, иначе „Почни испочетка“."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

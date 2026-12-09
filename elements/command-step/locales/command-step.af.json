@@ -1,0 +1,9 @@
+{
+  "label": "Opdrag",
+  "youShouldSee": "Jy behoort te sien",
+  "ifItDoesNotMatch": "As dit nie ooreenstem nie",
+  "copy": "Kopieer",
+  "copied": "Gekopieer",
+  "copyFailed": "Kopiëring het misluk",
+  "copyCommand": "Kopieer die opdrag"
+}

@@ -70,6 +70,11 @@
         "description": "Opublicerade sidor är dolda för slutanvändare."
       },
       {
+        "property": "hideInMenu",
+        "title": "Dölj i meny",
+        "description": "Utelämna sidan från menyer och navigering. Till skillnad från att avpublicera förblir sidan offentlig och öppnas för alla som har dess URL."
+      },
+      {
         "property": "locked",
         "title": "Lås sidan",
         "description": "Lås eller lås upp alla element på den här sidan."
@@ -85,27 +90,42 @@
         "description": "URL-slug för den här sidan."
       },
       {
+        "property": "description",
+        "title": "Beskrivning",
+        "description": "Beskrivning som används i samlingar och för sökmotoroptimering."
+      },
+      {
         "property": "image",
         "title": "Media",
         "description": "Media som representerar sidan och används i vissa teman och vyer."
       },
       {
-        "property": "parent",
-        "title": "Överordnad",
-        "description": "Sökväg till den överordnade sidan."
+        "property": "hideTitle",
+        "title": "Dölj sidtitel",
+        "description": "Sidtiteln visas som standard. Dölj den när sidan börjar med en egen rubrik, till exempel en hero."
+      },
+      {
+        "property": "icon",
+        "title": "Ikon",
+        "description": "Ikon som hör till den här sidan på webbplatsen."
+      },
+      {
+        "property": "accentColor",
+        "title": "Accentfärg",
+        "description": "Färg som hör till den här sidan på webbplatsen."
       },
       {
         "property": "noderefs",
         "title": "Relaterat innehåll",
         "description": "Sidor som är relaterade till den här sidan."
+      },
+      {
+        "property": "parent",
+        "title": "Överordnad",
+        "description": "Sökväg till den överordnade sidan."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Beskrivning",
-        "description": "Beskrivning som används i samlingar och för sökmotoroptimering."
-      },
       {
         "property": "entityType",
         "title": "Entitetstyp",
@@ -116,6 +136,21 @@
           "taxonomyTerm": "Taxonomiterm",
           "region": "Region"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Sidtema",
+        "description": "Åsidosätt temat endast för den här sidan."
+      },
+      {
+        "property": "author",
+        "title": "Författare",
+        "description": "Användarnamn för den som senast ändrade sidan."
+      },
+      {
+        "property": "description",
+        "title": "Beskrivning",
+        "description": "Beskrivning som används i samlingar och för sökmotoroptimering."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Ordning",
         "description": "Ordning i förhållande till syskonsidor."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Sidtema",
-        "description": "Åsidosätt temat endast för den här sidan."
-      },
-      {
-        "property": "author",
-        "title": "Författare",
-        "description": "Användarnamn för den som senast ändrade sidan."
       }
     ]
   }

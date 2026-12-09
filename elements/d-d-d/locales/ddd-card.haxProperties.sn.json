@@ -33,49 +33,35 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "Yakatambarara",
+        "description": "Isa mufananidzo padivi pemavara panzvimbo pepamusoro pawo."
+      },
+      {
+        "property": "clickable",
+        "title": "Kadhi rese ndiro link",
+        "description": "Ita kuti kadhi rese rive link uye uvige bhatani. Rinoda link."
+      },
+      {
         "property": "label",
-        "title": "Zita",
+        "title": "Chinyorwa",
         "description": "Zita rebhatani."
       },
       {
         "property": "noArrow",
-        "title": "Pasina Museve",
+        "title": "Hapana museve",
         "description": "Viga museve webhatani."
       },
       {
         "property": "target",
-        "title": "Chinongedzo: target",
-        "description": "Pekuvhurira chinongedzo.",
-        "options": {
-          "": "Hwindo rimwe chete",
-          "_blank": "Hwindo idzva - _blank",
-          "_top": "Hwindo repamusoro - _top",
-          "_parent": "Hwindo remubereki - _parent"
-        }
-      },
-      {
-        "title": "Hapana Museve",
-        "description": "Viga museve webhatani."
-      },
-      {
         "title": "Link: kwainoenda",
-        "description": "Pekuvhura link.",
+        "description": "Pekuvhurira link.",
         "options": {
           "": "Hwindo rimwe chete",
           "_blank": "Hwindo idzva - _blank",
           "_top": "Hwindo repamusoro - _top",
           "_parent": "Hwindo remubereki - _parent"
         }
-      },
-      {
-        "property": "horizontal",
-        "title": "Yakatambarara",
-        "description": "Isa mufananidzo padivi pemavara panzvimbo pekuuisa pamusoro."
-      },
-      {
-        "property": "clickable",
-        "title": "Kadhi rese ndiyo link",
-        "description": "Ita kuti kadhi rese rive link uye uvanze bhatani. Rinoda link."
       }
     ],
     "developer": [

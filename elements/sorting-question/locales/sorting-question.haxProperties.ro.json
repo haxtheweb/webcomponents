@@ -8,29 +8,21 @@
       {
         "property": "question",
         "title": "Întrebare",
-        "description": "Titlul întrebării."
-      },
-      {
-        "property": "answers",
-        "title": "Răspunsuri",
-        "description": "Ordinea răspunsurilor definește secvența corectă.",
-        "options": {
-          "": "Listă",
-          "cards": "Cărți cu imagini"
-        }
-      },
-      {
-        "title": "Răspunsuri",
-        "description": "Ordinea răspunsurilor definește secvența corectă."
+        "description": "Antetul întrebării."
       },
       {
         "property": "layout",
         "title": "Aspect",
-        "description": "Listă: răspunsuri așezate pe rânduri. Carduri cu imagini: un rând de carduri care se continuă pe rândul următor, fiecare cu imaginea sa și butoane de mutare mai devreme / mai târziu.",
+        "description": "Listă: răspunsuri așezate pe rânduri. Carduri cu imagini: un rând de carduri care trece pe linia următoare, fiecare cu imaginea sa și butoane de mutare mai devreme / mai târziu.",
         "options": {
           "": "Listă",
           "cards": "Carduri cu imagini"
         }
+      },
+      {
+        "property": "answers",
+        "title": "Răspunsuri",
+        "description": "Ordinea răspunsurilor definește secvența corectă."
       }
     ],
     "advanced": [

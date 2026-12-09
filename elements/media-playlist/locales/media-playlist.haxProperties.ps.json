@@ -4,7 +4,59 @@
     "description": "د غږولو لړلیک چې ویډیو او غږیز پلېیرونه د پلېیر + غاړې پټې په ترتیب کې وړاندې کوي."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "د سرلیک کارت سرټکی",
+        "description": "د سرلیک کارت ښيي؛ د نه ښودلو لپاره سرټکی، متن او انځور تش پرېږدئ."
+      },
+      {
+        "property": "titleCardText",
+        "title": "د سرلیک کارت متن"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "د سرلیک کارت انځور"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "د سرلیک کارت د انځور تشریح",
+        "description": "انځور څه ښيي؛ کله چې یوازې د ښکلا لپاره وي تش."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "د سرلیک کارت تڼۍ",
+        "description": "تش یعنې \"راځئ پیل یې کړو\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "د پای کارت سرټکی",
+        "description": "د پای کارت ښيي؛ د نه ښودلو لپاره سرټکی، متن او انځور تش پرېږدئ."
+      },
+      {
+        "property": "endCardText",
+        "title": "د پای کارت متن"
+      },
+      {
+        "property": "endCardImage",
+        "title": "د پای کارت انځور"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "د پای کارت د انځور تشریح",
+        "description": "انځور څه ښيي؛ کله چې یوازې د ښکلا لپاره وي تش."
+      },
+      {
+        "property": "endCardLink",
+        "title": "د پای کارت لینک",
+        "description": "وروسته چېرته لاړ شئ. تش: تڼۍ پلې لیست له سره پیلوي."
+      },
+      {
+        "property": "endCardAction",
+        "title": "د پای کارت تڼۍ",
+        "description": "تش یعنې د لینک سره \"دوام ورکړئ\"، که نه \"بیا پیل کړئ\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

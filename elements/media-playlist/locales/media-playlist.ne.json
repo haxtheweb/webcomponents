@@ -7,5 +7,21 @@
   "previousItem": "अघिल्लो वस्तु",
   "nextItem": "अर्को वस्तु",
   "fullScreen": "पूरा स्क्रिन",
-  "exitFullScreen": "पूरा स्क्रिनबाट बाहिर निस्कनुहोस्"
+  "exitFullScreen": "पूरा स्क्रिनबाट बाहिर निस्कनुहोस्",
+  "previous": "अघिल्लो",
+  "next": "अर्को",
+  "titleCardLabel": "प्लेलिस्ट · सुरु",
+  "endCardLabel": "प्लेलिस्ट · अन्त्य",
+  "letsStart": "सुरु गरौँ",
+  "startOver": "फेरि सुरु गर्नुहोस्",
+  "continueOn": "जारी राख्नुहोस्",
+  "videosCount": "{count} भिडियोहरू",
+  "videosCountOne": "{count} भिडियो",
+  "audioCount": "{count} अडियो क्लिपहरू",
+  "audioCountOne": "{count} अडियो क्लिप",
+  "aboutLength": "लगभग {time}",
+  "hour": "घण्टा",
+  "hours": "घण्टा",
+  "minute": "मिनेट",
+  "minutes": "मिनेट"
 }

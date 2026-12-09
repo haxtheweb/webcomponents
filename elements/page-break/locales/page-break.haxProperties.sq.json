@@ -70,6 +70,11 @@
         "description": "Faqet e papublikuara janë të fshehura për përdoruesit fundorë."
       },
       {
+        "property": "hideInMenu",
+        "title": "Fshih në menu",
+        "description": "Përjashtojeni këtë faqe nga menytë dhe navigimi. Ndryshe nga çpublikimi, faqja mbetet publike dhe hapet për këdo që ka URL-në e saj."
+      },
+      {
         "property": "locked",
         "title": "Kyç faqen",
         "description": "Kyç ose shkyç të gjitha elementet në këtë faqe."
@@ -85,37 +90,67 @@
         "description": "Slug-u URL për këtë faqe."
       },
       {
+        "property": "description",
+        "title": "Përshkrimi",
+        "description": "Përshkrim që përdoret në koleksione dhe për optimizimin për motorët e kërkimit."
+      },
+      {
         "property": "image",
         "title": "Media",
         "description": "Media që përfaqëson faqen, e përdorur në disa tema dhe pamje."
       },
       {
-        "property": "parent",
-        "title": "Prindi",
-        "description": "Shtegu i faqes prind."
+        "property": "hideTitle",
+        "title": "Fshih titullin e faqes",
+        "description": "Titulli i faqes shfaqet si parazgjedhje. Fshiheni kur faqja fillon me titullin e vet, si një seksion hero."
+      },
+      {
+        "property": "icon",
+        "title": "Ikona",
+        "description": "Ikona e lidhur me këtë faqe në sajt."
+      },
+      {
+        "property": "accentColor",
+        "title": "Ngjyra theksuese",
+        "description": "Ngjyra e lidhur me këtë faqe në sajt."
       },
       {
         "property": "noderefs",
         "title": "Përmbajtje e lidhur",
-        "description": "Faqet e lidhura me këtë faqe."
+        "description": "Faqe të lidhura me këtë faqe."
+      },
+      {
+        "property": "parent",
+        "title": "Prindi",
+        "description": "Shtegu i faqes prind."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Përshkrimi",
-        "description": "Përshkrimi i përdorur në koleksione dhe për optimizimin për motorët e kërkimit."
-      },
       {
         "property": "entityType",
         "title": "Lloji i entitetit",
         "description": "Si parazgjedhje është faqe, përveç nëse caktohet ndryshe.",
         "options": {
           "page": "Faqe (parazgjedhje)",
-          "taxonomy": "Taksonomi",
-          "taxonomyTerm": "Term taksonomie",
-          "region": "Rajon"
+          "taxonomy": "Taksonomia",
+          "taxonomyTerm": "Termi i taksonomisë",
+          "region": "Rajoni"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Tema e faqes",
+        "description": "Mbishkruaj temën vetëm për këtë faqe."
+      },
+      {
+        "property": "author",
+        "title": "Autori",
+        "description": "Emri i përdoruesit të personit të fundit që ndryshoi këtë faqe."
+      },
+      {
+        "property": "description",
+        "title": "Përshkrimi",
+        "description": "Përshkrimi i përdorur në koleksione dhe për optimizimin për motorët e kërkimit."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Renditja",
         "description": "Renditja në raport me faqet motra."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Tema e faqes",
-        "description": "Mbishkruaj temën vetëm për këtë faqe."
-      },
-      {
-        "property": "author",
-        "title": "Autori",
-        "description": "Emri i përdoruesit të personit të fundit që ndryshoi këtë faqe."
       }
     ]
   }

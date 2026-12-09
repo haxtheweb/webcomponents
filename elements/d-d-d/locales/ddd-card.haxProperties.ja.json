@@ -33,6 +33,16 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "横",
+        "description": "画像をテキストの上ではなく横に配置します。"
+      },
+      {
+        "property": "clickable",
+        "title": "カード全体がリンク",
+        "description": "カード全体をリンクにしてボタンを非表示にします。リンクが必要です。"
+      },
+      {
         "property": "label",
         "title": "ラベル",
         "description": "ボタンのラベル。"
@@ -44,7 +54,7 @@
       },
       {
         "property": "target",
-        "title": "リンク: ターゲット",
+        "title": "リンク：ターゲット",
         "description": "リンクを開く場所。",
         "options": {
           "": "同じウィンドウ",
@@ -52,30 +62,6 @@
           "_top": "最上位ウィンドウ - _top",
           "_parent": "親ウィンドウ - _parent"
         }
-      },
-      {
-        "title": "矢印なし",
-        "description": "ボタンの矢印を隠します。"
-      },
-      {
-        "title": "リンク: ターゲット",
-        "description": "リンクを開く場所。",
-        "options": {
-          "": "同じウィンドウ",
-          "_blank": "新しいウィンドウ - _blank",
-          "_top": "最上位ウィンドウ - _top",
-          "_parent": "親ウィンドウ - _parent"
-        }
-      },
-      {
-        "property": "horizontal",
-        "title": "横並び",
-        "description": "画像をテキストの上ではなく横に配置します。"
-      },
-      {
-        "property": "clickable",
-        "title": "カード全体をリンクにする",
-        "description": "カード全体をリンクにしてボタンを隠します。リンクが必要です。"
       }
     ],
     "developer": [

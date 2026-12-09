@@ -11,26 +11,18 @@
         "description": "Intestazione della domanda."
       },
       {
-        "property": "answers",
-        "title": "Risposte",
-        "description": "L'ordine delle risposte definisce la sequenza corretta.",
-        "options": {
-          "": "Elenco",
-          "cards": "Schede con immagini"
-        }
-      },
-      {
-        "title": "Risposte",
-        "description": "L'ordine delle risposte definisce la sequenza corretta."
-      },
-      {
         "property": "layout",
         "title": "Layout",
-        "description": "Elenco: risposte impilate in righe. Schede con immagine: una fila di schede che va a capo, ognuna con la sua immagine e i pulsanti per spostarla prima / dopo.",
+        "description": "Elenco: risposte impilate in righe. Schede immagine: una fila di schede che va a capo, ciascuna con la propria immagine e i pulsanti sposta prima / dopo.",
         "options": {
           "": "Elenco",
-          "cards": "Schede con immagine"
+          "cards": "Schede immagine"
         }
+      },
+      {
+        "property": "answers",
+        "title": "Risposte",
+        "description": "L'ordine delle risposte definisce la sequenza corretta."
       }
     ],
     "advanced": [

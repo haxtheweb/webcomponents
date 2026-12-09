@@ -115,6 +115,7 @@
   "movingPage": "S'està movent {title}",
   "newBadge": "Nova",
   "nothingAbove": "No hi ha cap pàgina a sobre de {title} al seu nivell per posar-la a dins.",
+  "tooDeep": "Les pàgines es poden niuar com a màxim a {max} nivells de profunditat.",
   "nudgeDone": "Trasllat acabat",
   "options": "Opcions",
   "outdented": "{title} ha pujat un nivell",

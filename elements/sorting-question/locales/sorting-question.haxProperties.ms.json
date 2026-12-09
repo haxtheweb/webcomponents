@@ -8,29 +8,21 @@
       {
         "property": "question",
         "title": "Soalan",
-        "description": "Pengepala Soalan."
-      },
-      {
-        "property": "answers",
-        "title": "Jawapan",
-        "description": "Susunan jawapan menentukan jujukan yang betul.",
-        "options": {
-          "": "Senarai",
-          "cards": "Kad imej"
-        }
-      },
-      {
-        "title": "Jawapan",
-        "description": "Susunan jawapan menentukan urutan yang betul."
+        "description": "Pengepala soalan."
       },
       {
         "property": "layout",
         "title": "Susun atur",
-        "description": "Senarai: jawapan disusun dalam baris. Kad imej: sebaris kad yang berbalut, setiap satu dengan imejnya dan butang alih lebih awal / kemudian.",
+        "description": "Senarai: jawapan disusun dalam baris. Kad imej: baris kad yang berbalut, setiap satu dengan imejnya serta butang alih lebih awal / kemudian.",
         "options": {
           "": "Senarai",
           "cards": "Kad imej"
         }
+      },
+      {
+        "property": "answers",
+        "title": "Jawapan",
+        "description": "Susunan jawapan menentukan urutan yang betul."
       }
     ],
     "advanced": [

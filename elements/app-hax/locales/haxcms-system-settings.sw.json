@@ -236,5 +236,12 @@
   "updates": "Masasisho",
   "uploaded": "Imepakiwa",
   "uploads": "Vilivyopakiwa",
-  "warningsCount": "Maonyo {count}"
+  "warningsCount": "Maonyo {count}",
+  "extend": "Panua",
+  "plugins": "Programu-jalizi",
+  "pluginsDescription": "Washa na uzime programu-jalizi",
+  "pluginsIntro": "Programu-jalizi huongeza vipengele kwenye HAXcms. Kuwasha moja pia huwasha kile inachohitaji; unakagua kila badiliko kabla halijahifadhiwa.",
+  "suppliers": "Wasambazaji",
+  "suppliersDescription": "Sakinisha kutoka kwa wasambazaji wanaoaminika",
+  "suppliersIntro": "Mahali panapoaminika pa kusakinisha programu-jalizi, Kits na mandhari, na wanachotoa."
 }

@@ -70,6 +70,11 @@
         "description": "Masamba osasindikizidwa amabisika kwa ogwiritsa ntchito."
       },
       {
+        "property": "hideInMenu",
+        "title": "Bisani mu menyu",
+        "description": "Chotsani tsamba ili m'mamenyu ndi poyendera. Mosiyana ndi kuchotsa kufalitsa, tsambalo limakhalabe pagulu ndipo limatseguka kwa aliyense amene ali ndi URL yake."
+      },
+      {
         "property": "locked",
         "title": "Tsekani tsamba",
         "description": "Tsekani kapena tsegulani zinthu zonse patsambali."
@@ -85,37 +90,67 @@
         "description": "Slug ya URL ya tsamba ili."
       },
       {
+        "property": "description",
+        "title": "Kufotokozera",
+        "description": "Kufotokozera kogwiritsidwa ntchito m'magulu ndi pokonza injini zosakira."
+      },
+      {
         "property": "image",
         "title": "Zofalitsa",
         "description": "Zofalitsa zoyimira tsamba, zogwiritsidwa ntchito m'mawonekedwe ena."
       },
       {
-        "property": "parent",
-        "title": "Kholo",
-        "description": "Njira ya tsamba la kholo."
+        "property": "hideTitle",
+        "title": "Bisani mutu wa tsamba",
+        "description": "Mutu wa tsamba umawonekera mwachisawawa. Ubiseni pamene tsamba limayamba ndi mutu wake, monga hero."
+      },
+      {
+        "property": "icon",
+        "title": "Chizindikiro",
+        "description": "Chizindikiro chogwirizana ndi tsamba ili pa webusayiti."
+      },
+      {
+        "property": "accentColor",
+        "title": "Mtundu wodziwika",
+        "description": "Mtundu wogwirizana ndi tsamba ili pa webusayiti."
       },
       {
         "property": "noderefs",
-        "title": "Zokhudzana",
-        "description": "Masamba okhudzana ndi tsamba ili."
+        "title": "Zogwirizana",
+        "description": "Masamba ogwirizana ndi tsamba ili."
+      },
+      {
+        "property": "parent",
+        "title": "Kholo",
+        "description": "Njira ya tsamba la kholo."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Kufotokoza",
-        "description": "Kufotokoza kogwiritsidwa ntchito m'magulu ndi pakukonza kusaka (SEO)."
-      },
       {
         "property": "entityType",
         "title": "Mtundu wa Chinthu",
         "description": "Mwachisawawa ndi tsamba pokhapokha mutasankha zina.",
         "options": {
-          "page": "Tsamba (mwachisawawa)",
+          "page": "Tsamba (chisawawa)",
           "taxonomy": "Kagawidwe",
-          "taxonomyTerm": "Liwu la Kagawidwe",
+          "taxonomyTerm": "Liwu la kagawidwe",
           "region": "Dera"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Mawonekedwe a tsamba",
+        "description": "Sinthani mawonekedwe a tsamba ili lokha."
+      },
+      {
+        "property": "author",
+        "title": "Wolemba",
+        "description": "Dzina la wogwiritsa ntchito wa munthu womaliza kusintha tsamba ili."
+      },
+      {
+        "property": "description",
+        "title": "Kufotokoza",
+        "description": "Kufotokoza kogwiritsidwa ntchito m'magulu ndi pakukonza kusaka (SEO)."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Ndondomeko",
         "description": "Ndondomeko poyerekeza ndi masamba ena a mlingo umodzi."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Mawonekedwe a tsamba",
-        "description": "Sinthani mawonekedwe a tsamba ili lokha."
-      },
-      {
-        "property": "author",
-        "title": "Wolemba",
-        "description": "Dzina la wogwiritsa ntchito wa munthu womaliza kusintha tsamba ili."
       }
     ]
   }

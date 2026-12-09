@@ -7,5 +7,21 @@
   "previousItem": "Előző elem",
   "nextItem": "Következő elem",
   "fullScreen": "Teljes képernyő",
-  "exitFullScreen": "Kilépés a teljes képernyőből"
+  "exitFullScreen": "Kilépés a teljes képernyőből",
+  "previous": "Előző",
+  "next": "Tovább",
+  "titleCardLabel": "Lejátszási lista · Kezdés",
+  "endCardLabel": "Lejátszási lista · Vége",
+  "letsStart": "Kezdjük",
+  "startOver": "Újrakezdés",
+  "continueOn": "Folytatás",
+  "videosCount": "{count} videó",
+  "videosCountOne": "{count} videó",
+  "audioCount": "{count} hangrészlet",
+  "audioCountOne": "{count} hangrészlet",
+  "aboutLength": "körülbelül {time}",
+  "hour": "óra",
+  "hours": "óra",
+  "minute": "perc",
+  "minutes": "perc"
 }

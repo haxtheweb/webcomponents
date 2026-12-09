@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "Attēls",
+        "description": "SVG attēls, uz kuru norāda aktīvie punkti."
+      },
+      {
         "property": "label",
         "title": "Etiķete",
         "description": "Attēla kartes etiķete."
       },
       {
         "property": "hotspotDetails",
-        "title": "Karsto punktu informācija",
-        "description": "Interaktīvie karstie punkti attēla kartē."
-      },
-      {
-        "title": "Karsto punktu detaļas",
-        "description": "Interaktīvie karstie punkti attēlu kartē."
-      },
-      {
-        "property": "src",
-        "title": "Attēls",
-        "description": "SVG attēls, uz kuru norāda aktīvie punkti."
+        "title": "Aktīvā punkta informācija",
+        "description": "Interaktīvie aktīvie punkti attēla kartē."
       }
     ]
   }

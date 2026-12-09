@@ -7,5 +7,21 @@
   "previousItem": "Предыдущий элемент",
   "nextItem": "Следующий элемент",
   "fullScreen": "Полный экран",
-  "exitFullScreen": "Выйти из полноэкранного режима"
+  "exitFullScreen": "Выйти из полноэкранного режима",
+  "previous": "Предыдущая",
+  "next": "Далее",
+  "titleCardLabel": "Плейлист · Начало",
+  "endCardLabel": "Плейлист · Конец",
+  "letsStart": "Начнём",
+  "startOver": "Начать сначала",
+  "continueOn": "Продолжить",
+  "videosCount": "Видео: {count}",
+  "videosCountOne": "Видео: {count}",
+  "audioCount": "Аудиоклипов: {count}",
+  "audioCountOne": "Аудиоклип: {count}",
+  "aboutLength": "около {time}",
+  "hour": "час",
+  "hours": "часов",
+  "minute": "минута",
+  "minutes": "минут"
 }

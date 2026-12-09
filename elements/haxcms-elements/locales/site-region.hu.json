@@ -1,0 +1,11 @@
+{
+  "header": "Fejléc",
+  "sidebarFirst": "Első oldalsáv",
+  "sidebarSecond": "Második oldalsáv",
+  "contentTop": "A tartalom fölött",
+  "contentBottom": "A tartalom alatt",
+  "footerPrimary": "Lábléc",
+  "footerSecondary": "Második lábléc",
+  "editRegion": "{region} szerkesztése",
+  "addToRegion": "Hozzáadás: {region}"
+}

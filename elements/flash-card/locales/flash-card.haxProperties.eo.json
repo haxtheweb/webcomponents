@@ -25,7 +25,7 @@
       {
         "property": "imgKeyword",
         "title": "Bilda ŝlosilvorto",
-        "description": "Ŝlosilvorto por hazarda bildo. Superregata de la bilda fonto."
+        "description": "Vorto montrata sur lokokupa bildo kiam ne estas bildfonto. Superregata de la bildfonto."
       },
       {
         "property": "typeOfAction",

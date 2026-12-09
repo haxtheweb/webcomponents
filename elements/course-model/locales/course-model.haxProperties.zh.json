@@ -6,36 +6,35 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "标题",
+        "property": "title",
+        "title": "title",
         "description": "显示在课程模型上方的标题。"
       },
       {
         "property": "src",
-        "title": "来源",
-        "description": "要显示的 3D 模型文件（.glb 或 .gltf）地址。"
+        "title": "src",
+        "description": "要显示的 3D 模型文件（.glb 或 .gltf）的地址。"
       },
       {
         "property": "alt",
-        "title": "替代文本",
-        "description": "为看不到 3D 模型的人描述它。"
+        "title": "alt",
+        "description": "为无法看到 3D 模型的人描述该模型。"
       },
       {
-        "title": "信息区域"
+        "slot": "",
+        "title": "信息区"
       },
       {
-        "title": "详情区域"
+        "slot": "detail",
+        "title": "详情区"
       },
       {
-        "title": "动画区域"
+        "slot": "animation",
+        "title": "动画区"
       },
       {
-        "title": "知识检测区域"
-      },
-      {
-        "property": "title",
-        "title": "标题",
-        "description": "显示在课程模型上方的标题。"
+        "slot": "check",
+        "title": "知识检测区"
       }
     ],
     "advanced": [

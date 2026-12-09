@@ -33,6 +33,16 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "Хоризонтално",
+        "description": "Постави слику поред текста уместо изнад њега."
+      },
+      {
+        "property": "clickable",
+        "title": "Цела картица је веза",
+        "description": "Нека цела картица буде веза и сакриј дугме. Потребна је веза."
+      },
+      {
         "property": "label",
         "title": "Ознака",
         "description": "Ознака дугмета."
@@ -44,38 +54,14 @@
       },
       {
         "property": "target",
-        "title": "Веза: target",
+        "title": "Веза: циљ",
         "description": "Где отворити везу.",
         "options": {
           "": "Исти прозор",
           "_blank": "Нови прозор - _blank",
           "_top": "Највиши прозор - _top",
-          "_parent": "Родитељски прозор - _parent"
+          "_parent": "Надређени прозор - _parent"
         }
-      },
-      {
-        "title": "Без стрелице",
-        "description": "Сакриј стрелицу дугмета."
-      },
-      {
-        "title": "Линк: циљ",
-        "description": "Где да се отвори линк.",
-        "options": {
-          "": "Исти прозор",
-          "_blank": "Нови прозор - _blank",
-          "_top": "Горњи прозор - _top",
-          "_parent": "Родитељски прозор - _parent"
-        }
-      },
-      {
-        "property": "horizontal",
-        "title": "Хоризонтално",
-        "description": "Постави слику поред текста уместо изнад њега."
-      },
-      {
-        "property": "clickable",
-        "title": "Цела картица је веза",
-        "description": "Цела картица постаје веза, а дугме се скрива. Потребна је веза."
       }
     ],
     "developer": [

@@ -20,6 +20,33 @@
         "title": "Plotis",
         "description": "Iframe plotis."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Leisti formas",
+        "description": "Leisti įterptam puslapiui pateikti formas."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Leisti iššokančiuosius langus",
+        "description": "Leisti įterptam puslapiui atidaryti iššokančiuosius langus ir naujus skirtukus."
+      },
+      {
+        "property": "allowModals",
+        "title": "Leisti dialogus",
+        "description": "Leisti įterptam puslapiui rodyti įspėjimo, patvirtinimo ir spausdinimo dialogus."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Leisti atsisiuntimus",
+        "description": "Leisti įterptam puslapiui atsisiųsti failus."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Leisti programas šiame kompiuteryje",
+        "description": "Leisti įterptam puslapiui prašyti prieigos prie programų lankytojo kompiuteryje ar tinkle, pvz., vietinio DI. Naršyklė pirmiausia paklausia lankytojo."
+      }
     ]
   }
 }

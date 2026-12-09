@@ -33,41 +33,6 @@
     ],
     "advanced": [
       {
-        "property": "label",
-        "title": "Label",
-        "description": "Knoplabel."
-      },
-      {
-        "property": "noArrow",
-        "title": "Geen pijl",
-        "description": "Verberg de pijl op de knop."
-      },
-      {
-        "property": "target",
-        "title": "Link: doel",
-        "description": "Waar de link wordt geopend.",
-        "options": {
-          "": "Zelfde venster",
-          "_blank": "Nieuw venster - _blank",
-          "_top": "Bovenste venster - _top",
-          "_parent": "Bovenliggend venster - _parent"
-        }
-      },
-      {
-        "title": "Geen pijl",
-        "description": "De pijl van de knop verbergen."
-      },
-      {
-        "title": "Link: doel",
-        "description": "Waar de link moet openen.",
-        "options": {
-          "": "Hetzelfde venster",
-          "_blank": "Nieuw venster - _blank",
-          "_top": "Bovenste venster - _top",
-          "_parent": "Bovenliggend venster - _parent"
-        }
-      },
-      {
         "property": "horizontal",
         "title": "Horizontaal",
         "description": "Plaats de afbeelding naast de tekst in plaats van erboven."
@@ -76,6 +41,27 @@
         "property": "clickable",
         "title": "Hele kaart is de link",
         "description": "Maak de hele kaart de link en verberg de knop. Vereist een link."
+      },
+      {
+        "property": "label",
+        "title": "Label",
+        "description": "Knoplabel."
+      },
+      {
+        "property": "noArrow",
+        "title": "Geen pijl",
+        "description": "Verberg de pijl van de knop."
+      },
+      {
+        "property": "target",
+        "title": "Link: doel",
+        "description": "Waar de link geopend wordt.",
+        "options": {
+          "": "Zelfde venster",
+          "_blank": "Nieuw venster - _blank",
+          "_top": "Bovenste venster - _top",
+          "_parent": "Bovenliggend venster - _parent"
+        }
       }
     ],
     "developer": [

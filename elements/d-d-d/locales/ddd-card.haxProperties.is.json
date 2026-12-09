@@ -33,6 +33,16 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "Lárétt",
+        "description": "Setja myndina við hlið textans í stað þess að ofan."
+      },
+      {
+        "property": "clickable",
+        "title": "Allt spjaldið er tengillinn",
+        "description": "Gera allt spjaldið að tenglinum og fela hnappinn. Krefst tengils."
+      },
+      {
         "property": "label",
         "title": "Merki",
         "description": "Merki hnapps."
@@ -52,30 +62,6 @@
           "_top": "Efsti gluggi - _top",
           "_parent": "Yfirgluggi - _parent"
         }
-      },
-      {
-        "title": "Engin ör",
-        "description": "Fela ör hnappsins."
-      },
-      {
-        "title": "Tengill: mark",
-        "description": "Hvar á að opna tengilinn.",
-        "options": {
-          "": "Sami gluggi",
-          "_blank": "Nýr gluggi - _blank",
-          "_top": "Efsti gluggi - _top",
-          "_parent": "Yfirgluggi - _parent"
-        }
-      },
-      {
-        "property": "horizontal",
-        "title": "Lárétt",
-        "description": "Setja myndina við hlið textans í stað þess að vera fyrir ofan hann."
-      },
-      {
-        "property": "clickable",
-        "title": "Allt spjaldið er tengill",
-        "description": "Gera allt spjaldið að tengli og fela hnappinn. Krefst tengils."
       }
     ],
     "developer": [

@@ -1,0 +1,17 @@
+{
+  "timeline": "Umgca wexesha",
+  "events": "iziganeko",
+  "bands": "Imitya",
+  "slides": "Izilayidi",
+  "list": "Uluhlu",
+  "views": "Imbonakalo yomgca wexesha",
+  "previous": "Okwangaphambili",
+  "next": "Okulandelayo",
+  "zoomIn": "Sondeza",
+  "zoomOut": "Nciphisa",
+  "overview": "Umgca wexesha wonke",
+  "detail": "Iinkcukacha zomgca wexesha",
+  "eventOf": "Isiganeko {n} kwezi-{total}",
+  "noEvents": "Yongeza uluhlu lweziganeko, nganye inomhla kwi-elementi ye-time kunye nesihloko.",
+  "bce": "ngaphambi kweXesha Eliqhelekileyo"
+}

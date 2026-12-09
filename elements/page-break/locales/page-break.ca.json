@@ -47,5 +47,6 @@
   "fieldAddress": "Adreça",
   "editPageDetails": "Edita els detalls de la pàgina",
   "gotIt": "Entesos",
-  "pageDetailsAnnounce": "Mode d'edició. Ara els detalls de la pàgina es mostren entre el títol i el contingut. Selecciona'ls per canviar el títol, l'estat, el bloqueig, les etiquetes i l'adreça."
+  "pageDetailsAnnounce": "Mode d'edició. Ara els detalls de la pàgina es mostren entre el títol i el contingut. Selecciona'ls per canviar el títol, l'estat, el bloqueig, les etiquetes i l'adreça.",
+  "savePageAsTemplate": "Desa la pàgina com a plantilla"
 }

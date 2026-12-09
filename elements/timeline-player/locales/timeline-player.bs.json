@@ -1,0 +1,17 @@
+{
+  "timeline": "Vremenska linija",
+  "events": "događaji",
+  "bands": "Trake",
+  "slides": "Slajdovi",
+  "list": "Lista",
+  "views": "Prikaz vremenske linije",
+  "previous": "Prethodno",
+  "next": "Dalje",
+  "zoomIn": "Uvećaj",
+  "zoomOut": "Umanji",
+  "overview": "Cijela vremenska linija",
+  "detail": "Detalj vremenske linije",
+  "eventOf": "Događaj {n} od {total}",
+  "noEvents": "Dodajte listu događaja, svaki s datumom u elementu time i naslovom.",
+  "bce": "p. n. e."
+}

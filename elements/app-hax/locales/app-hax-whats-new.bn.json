@@ -1,0 +1,14 @@
+{
+  "whatsNew": "নতুন কী আছে",
+  "whatsNewIn": "HAX {version}-এ নতুন কী আছে",
+  "didYouKnow": "আপনি কি জানেন?",
+  "close": "বন্ধ করুন",
+  "entryOf": "{total}-এর মধ্যে {step}",
+  "goToEntry": "{step}-এ যান: {title}",
+  "next": "পরবর্তী",
+  "back": "পেছনে",
+  "done": "সম্পন্ন",
+  "nothingNew": "এখনো নতুন কিছু নেই। পরবর্তী আপডেটের পরে আবার দেখুন।",
+  "noTips": "এখনো কোনো টিপস নেই।",
+  "opensInNewTab": "{title} (নতুন ট্যাবে খোলে)"
+}

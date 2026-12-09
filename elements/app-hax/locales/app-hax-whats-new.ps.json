@@ -1,0 +1,14 @@
+{
+  "whatsNew": "څه نوي دي",
+  "whatsNewIn": "په HAX {version} کې څه نوي دي",
+  "didYouKnow": "ایا تاسو پوهېږئ؟",
+  "close": "بندول",
+  "entryOf": "{step} له {total}",
+  "goToEntry": "{step} ته ورشئ: {title}",
+  "next": "بل",
+  "back": "شاته",
+  "done": "بشپړ",
+  "nothingNew": "تر اوسه څه نوي نه دي. د راتلونکي تازه کېدو وروسته بیا وګورئ.",
+  "noTips": "تر اوسه هېڅ لارښوونه نشته.",
+  "opensInNewTab": "{title} (په نوې ټب کې پرانیستل کېږي)"
+}

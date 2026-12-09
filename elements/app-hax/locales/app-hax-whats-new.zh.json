@@ -1,0 +1,14 @@
+{
+  "whatsNew": "新功能",
+  "whatsNewIn": "HAX {version} 的新功能",
+  "didYouKnow": "你知道吗？",
+  "close": "关闭",
+  "entryOf": "第 {step} 步，共 {total} 步",
+  "goToEntry": "前往 {step}：{title}",
+  "next": "下一步",
+  "back": "返回",
+  "done": "完成",
+  "nothingNew": "暂无新内容。请在下次更新后再来查看。",
+  "noTips": "暂无提示。",
+  "opensInNewTab": "{title}（在新标签页中打开）"
+}

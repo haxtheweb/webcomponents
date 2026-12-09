@@ -11,26 +11,18 @@
         "description": "Jautājuma virsraksts."
       },
       {
-        "property": "answers",
-        "title": "Atbildes",
-        "description": "Atbilžu secība nosaka pareizo kārtību.",
-        "options": {
-          "": "Saraksts",
-          "cards": "Attēlu kartītes"
-        }
-      },
-      {
-        "title": "Atbildes",
-        "description": "Atbilžu secība nosaka pareizo secību."
-      },
-      {
         "property": "layout",
         "title": "Izkārtojums",
-        "description": "Saraksts: atbildes sakārtotas rindās viena zem otras. Attēlu kartītes: kartīšu rinda, kas pārnesas jaunā rindā, katrai ar savu attēlu un pogām pārvietot agrāk / vēlāk.",
+        "description": "Saraksts: atbildes izkārtotas rindās cita zem citas. Attēlu kartītes: kartīšu rinda, kas pārnesas nākamajā rindā; katrai ir savs attēls un pogas pārvietošanai agrāk / vēlāk.",
         "options": {
           "": "Saraksts",
           "cards": "Attēlu kartītes"
         }
+      },
+      {
+        "property": "answers",
+        "title": "Atbildes",
+        "description": "Atbilžu kārtība nosaka pareizo secību."
       }
     ],
     "advanced": [

@@ -1,0 +1,17 @@
+{
+  "title": "Ripoti ukurasa unaokosekana",
+  "tried": "Anwani uliyojaribu",
+  "cameFrom": "Ulikotoka",
+  "cameFromNone": "Iliandikwa, au kiungo kutoka tovuti nyingine",
+  "pointedAt": "Kiungo kilichokuleta hapa",
+  "pointHelp": "Si lazima: lenzi ikiwa imewashwa, gusa kiungo au kipengee cha menyu ulichofuata.",
+  "pointNone": "Hakuna kilichochaguliwa bado",
+  "clearPick": "Futa",
+  "lookingFor": "Ulikuwa unatafuta nini?",
+  "lookingHelp": "Maneno machache yanamsaidia yeyote atakayerekebisha.",
+  "send": "Fungua ripoti kwenye GitHub",
+  "sendHelpSite": "Inafungua suala jipya kwenye hazina ya tovuti hii. Unaweza kulikagua kabla halijatumwa.",
+  "sendHelpHax": "Inafungua suala jipya katika haxtheweb/issues. Unaweza kulikagua kabla halijatumwa.",
+  "already": "Tayari imeripotiwa?",
+  "picked": "Kilichochaguliwa: {what}"
+}

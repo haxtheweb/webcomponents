@@ -13,7 +13,7 @@
       {
         "property": "statement",
         "title": "Stelling",
-        "description": "Stelling die wordt omgezet in de interactie 'markeer de woorden'."
+        "description": "Zin met elke open plek tussen [haakjes]; een open plek kan meerdere woorden bevatten. Gebruik ~ tussen geaccepteerde antwoorden ([groot~fors]) en | tussen keuzes in een vervolgkeuzelijst, de juiste eerst ([goed|fout|ook fout])."
       }
     ],
     "advanced": [

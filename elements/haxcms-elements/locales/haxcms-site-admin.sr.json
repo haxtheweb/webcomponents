@@ -7,6 +7,8 @@
   "appearanceDescription": "Тема, боје и региони",
   "structure": "Структура",
   "structureDescription": "Додај, преуреди и угнезди странице",
+  "trash": "Отпад",
+  "trashDescription": "Врати странице обрисане у последњих 30 дана",
   "content": "Садржај",
   "contentDescription": "Претражи, филтрирај и замени кроз странице",
   "reports": "Контролна табла",
@@ -45,6 +47,7 @@
   "palette": "Палета",
   "branding": "Брендирање",
   "regions": "Региони",
+  "regionsDescription": "Шта сваки регион приказује и где",
   "aboutCommunity": "HAX и заједница",
   "aboutTutorials": "Туторијали и упутства",
   "aboutApi": "API линкови",
@@ -53,8 +56,8 @@
   "viewsShow": "Прикажи",
   "viewsFilter": "Филтер",
   "viewsSort": "Сортирај",
-  "featuresCms": "CMS функције",
-  "featuresEditor": "Функције едитора",
+  "featuresCms": "CMS",
+  "featuresEditor": "Уређивач",
   "import": "Увоз",
   "exportPage": "Извези ову страницу",
   "exportSite": "Извези овај сајт",
@@ -102,5 +105,7 @@
   "leaveDescription": "Ако сада изађете, ове измене ће бити изгубљене ако их прво не сачувате.",
   "stay": "Остани",
   "discardAndLeave": "Одбаци и изађи",
-  "saveAndLeave": "Сачувај и изађи"
+  "saveAndLeave": "Сачувај и изађи",
+  "toolbar": "Трака са алаткама",
+  "siteInfo": "Подаци о сајту"
 }

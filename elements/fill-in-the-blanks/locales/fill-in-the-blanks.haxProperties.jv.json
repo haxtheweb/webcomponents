@@ -13,7 +13,7 @@
       {
         "property": "statement",
         "title": "Pernyataan",
-        "description": "Pernyataan sing bakal diowahi dadi interaksi tandhani tembung."
+        "description": "Ukara kanthi saben kothong ing [kurung kothak]; siji kothong bisa isi sawetara tembung. Gunakake ~ ing antarane wangsulan sing ditampa ([big~large]) lan | ing antarane pilihan drop-down, sing bener dhisik ([right|wrong|also wrong])."
       }
     ],
     "advanced": [

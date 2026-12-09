@@ -236,5 +236,12 @@
   "updates": "Actualitzacions",
   "uploaded": "Pujat",
   "uploads": "Pujades",
-  "warningsCount": "{count} avisos"
+  "warningsCount": "{count} avisos",
+  "extend": "Amplia",
+  "plugins": "Connectors",
+  "pluginsDescription": "Activa i desactiva connectors",
+  "pluginsIntro": "Els connectors afegeixen funcions a HAXcms. Activar-ne un també activa el que requereix; revises cada canvi abans que es desi.",
+  "suppliers": "Proveïdors",
+  "suppliersDescription": "Instal·la des de proveïdors de confiança",
+  "suppliersIntro": "Llocs de confiança des d'on instal·lar connectors, kits i temes, i què ofereixen."
 }

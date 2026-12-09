@@ -16,7 +16,9 @@
           "xml": "XML",
           "json": "JSON ਡਾਟਾ",
           "yaml": "YAML",
-          "php": "PHP"
+          "php": "PHP",
+          "bash": "ਸ਼ੈੱਲ (Bash)",
+          "text": "ਸਾਦਾ ਟੈਕਸਟ"
         }
       },
       {

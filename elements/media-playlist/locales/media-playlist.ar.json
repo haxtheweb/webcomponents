@@ -7,5 +7,21 @@
   "previousItem": "العنصر السابق",
   "nextItem": "العنصر التالي",
   "fullScreen": "ملء الشاشة",
-  "exitFullScreen": "الخروج من ملء الشاشة"
+  "exitFullScreen": "الخروج من ملء الشاشة",
+  "previous": "السابق",
+  "next": "التالي",
+  "titleCardLabel": "قائمة التشغيل · البداية",
+  "endCardLabel": "قائمة التشغيل · النهاية",
+  "letsStart": "لنبدأ",
+  "startOver": "البدء من جديد",
+  "continueOn": "متابعة",
+  "videosCount": "{count} مقاطع فيديو",
+  "videosCountOne": "{count} فيديو",
+  "audioCount": "{count} مقاطع صوتية",
+  "audioCountOne": "{count} مقطع صوتي",
+  "aboutLength": "نحو {time}",
+  "hour": "ساعة",
+  "hours": "ساعات",
+  "minute": "دقيقة",
+  "minutes": "دقائق"
 }

@@ -16,7 +16,9 @@
           "xml": "XML",
           "json": "JSON 데이터",
           "yaml": "YAML",
-          "php": "PHP"
+          "php": "PHP",
+          "bash": "셸 (Bash)",
+          "text": "일반 텍스트"
         }
       },
       {

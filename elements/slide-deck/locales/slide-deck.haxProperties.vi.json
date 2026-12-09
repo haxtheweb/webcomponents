@@ -11,9 +11,28 @@
         "description": "Thả tệp .pptx vào và tệp sẽ được tự động chuyển thành bộ trang chiếu. Trường này được đặt thành đường dẫn deck.json tạo ra."
       },
       {
+        "property": "narration",
+        "title": "Lời thuyết minh",
+        "description": "Ghi âm hoặc tải lên lời bạn nói cho từng trang chiếu, kèm tệp phụ đề WebVTT tùy chọn. Để trống trang chiếu nếu nó tự giải thích được."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Số giây trên trang chiếu không có thuyết minh",
+        "description": "Thời gian một trang chiếu không có bản ghi nào được hiển thị khi bài giảng phát. 10 nếu để trống."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Bố cục thuyết minh",
+        "description": "Vị trí trình phát thuyết minh: bên dưới trang chiếu, hoặc bên cạnh trên màn hình rộng và toàn màn hình. Người học có thể thay đổi trong Bố cục.",
+        "options": {
+          "below": "Bên dưới trang chiếu",
+          "side": "Bên cạnh trang chiếu"
+        }
+      },
+      {
         "property": "deckId",
         "title": "ID bộ trang chiếu",
-        "description": "Chỉ cần khi một trang chứa nhiều bộ trang chiếu, để liên kết trang chiếu không bị trùng"
+        "description": "Chỉ cần khi một trang chứa nhiều hơn một bộ trang chiếu, để liên kết trang chiếu luôn riêng biệt"
       }
     ],
     "advanced": [

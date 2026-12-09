@@ -33,6 +33,16 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "Horizontale",
+        "description": "Placer l'image à côté du texte plutôt qu'au-dessus."
+      },
+      {
+        "property": "clickable",
+        "title": "Toute la carte est le lien",
+        "description": "Faire de la carte entière le lien et masquer le bouton. Nécessite un lien."
+      },
+      {
         "property": "label",
         "title": "Libellé",
         "description": "Libellé du bouton."
@@ -52,30 +62,6 @@
           "_top": "Fenêtre principale - _top",
           "_parent": "Fenêtre parente - _parent"
         }
-      },
-      {
-        "title": "Sans flèche",
-        "description": "Masquer la flèche du bouton."
-      },
-      {
-        "title": "Lien : cible",
-        "description": "Où ouvrir le lien.",
-        "options": {
-          "": "Même fenêtre",
-          "_blank": "Nouvelle fenêtre - _blank",
-          "_top": "Fenêtre principale - _top",
-          "_parent": "Fenêtre parente - _parent"
-        }
-      },
-      {
-        "property": "horizontal",
-        "title": "Horizontal",
-        "description": "Placer l'image à côté du texte plutôt qu'au-dessus."
-      },
-      {
-        "property": "clickable",
-        "title": "Toute la carte est le lien",
-        "description": "Faire de toute la carte le lien et masquer le bouton. Nécessite un lien."
       }
     ],
     "developer": [

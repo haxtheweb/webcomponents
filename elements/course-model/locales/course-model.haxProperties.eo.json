@@ -6,14 +6,14 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "titolo",
+        "property": "title",
+        "title": "title",
         "description": "Titolo montrata super la kursa modelo."
       },
       {
         "property": "src",
         "title": "src",
-        "description": "Adreso de la 3D-modela dosiero (.glb aŭ .gltf) por montri."
+        "description": "Adreso de la 3D-modela dosiero (.glb aŭ .gltf) montrota."
       },
       {
         "property": "alt",
@@ -21,21 +21,20 @@
         "description": "Priskribu la 3D-modelon por homoj, kiuj ne povas vidi ĝin."
       },
       {
+        "slot": "",
         "title": "Informa areo"
       },
       {
+        "slot": "detail",
         "title": "Detala areo"
       },
       {
+        "slot": "animation",
         "title": "Animacia areo"
       },
       {
-        "title": "Areo de scia kontrolo"
-      },
-      {
-        "property": "title",
-        "title": "Titolo",
-        "description": "Titolo montrata super la kursa modelo."
+        "slot": "check",
+        "title": "Areo de scio-kontrolo"
       }
     ],
     "advanced": [

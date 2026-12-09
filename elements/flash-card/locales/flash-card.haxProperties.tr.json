@@ -25,7 +25,7 @@
       {
         "property": "imgKeyword",
         "title": "Görsel Anahtar Sözcüğü",
-        "description": "Rastgele görsel anahtar sözcüğü. Görsel Kaynağı tarafından geçersiz kılınır."
+        "description": "Görsel Kaynağı yokken yer tutucu görselde gösterilen kelime. Görsel Kaynağı bunu geçersiz kılar."
       },
       {
         "property": "typeOfAction",

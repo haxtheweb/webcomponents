@@ -1,0 +1,14 @@
+{
+  "whatsNew": "新着情報",
+  "whatsNewIn": "HAX {version} の新機能",
+  "didYouKnow": "ご存知でしたか？",
+  "close": "閉じる",
+  "entryOf": "{step} / {total}",
+  "goToEntry": "{step} へ移動: {title}",
+  "next": "次へ",
+  "back": "戻る",
+  "done": "完了",
+  "nothingNew": "まだ新着情報はありません。次回の更新後にもう一度ご確認ください。",
+  "noTips": "まだヒントはありません。",
+  "opensInNewTab": "{title} (新しいタブで開きます)"
+}

@@ -33,6 +33,16 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "水平",
+        "description": "将图片放在文字旁边，而不是上方。"
+      },
+      {
+        "property": "clickable",
+        "title": "整张卡片即为链接",
+        "description": "将整张卡片设为链接并隐藏按钮。需要设置链接。"
+      },
+      {
         "property": "label",
         "title": "标签",
         "description": "按钮标签。"
@@ -44,38 +54,14 @@
       },
       {
         "property": "target",
-        "title": "链接：target",
-        "description": "在何处打开链接。",
-        "options": {
-          "": "同一窗口",
-          "_blank": "新窗口 - _blank",
-          "_top": "顶层窗口 - _top",
-          "_parent": "父窗口 - _parent"
-        }
-      },
-      {
-        "title": "无箭头",
-        "description": "隐藏按钮箭头。"
-      },
-      {
         "title": "链接：目标",
-        "description": "在何处打开链接。",
+        "description": "链接的打开位置。",
         "options": {
           "": "同一窗口",
           "_blank": "新窗口 - _blank",
           "_top": "顶层窗口 - _top",
           "_parent": "父窗口 - _parent"
         }
-      },
-      {
-        "property": "horizontal",
-        "title": "水平",
-        "description": "将图片放在文字旁边，而不是上方。"
-      },
-      {
-        "property": "clickable",
-        "title": "整张卡片都是链接",
-        "description": "让整张卡片成为链接并隐藏按钮。需要设置链接。"
       }
     ],
     "developer": [

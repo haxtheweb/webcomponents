@@ -6,8 +6,8 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "назва",
+        "property": "title",
+        "title": "title",
         "description": "Загаловак над мадэллю курса."
       },
       {
@@ -21,21 +21,20 @@
         "description": "Апішыце 3D-мадэль для людзей, якія не могуць яе бачыць."
       },
       {
-        "title": "Інфармацыйная вобласць"
+        "slot": "",
+        "title": "Вобласць інфармацыі"
       },
       {
+        "slot": "detail",
         "title": "Вобласць падрабязнасцей"
       },
       {
+        "slot": "animation",
         "title": "Вобласць анімацыі"
       },
       {
+        "slot": "check",
         "title": "Вобласць праверкі ведаў"
-      },
-      {
-        "property": "title",
-        "title": "Загаловак",
-        "description": "Загаловак, які паказваецца над мадэллю курса."
       }
     ],
     "advanced": [

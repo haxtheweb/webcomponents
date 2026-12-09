@@ -11,9 +11,28 @@
         "description": "Sleep in .pptx-bestân hjirhinne en it wurdt automatysk omset yn in diapresintaasje. It fjild wurdt ynsteld op it paad fan it resultearjende deck.json."
       },
       {
+        "property": "narration",
+        "title": "Fertelling",
+        "description": "Nim op of laad op wat jo by elke dia sizze, mei in opsjonele WebVTT-ûndertitelingstriem. Lit in dia leech as dy foar himsels sprekt."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Sekonden op dia's sûnder fertelling",
+        "description": "Hoe lang in dia sûnder opname stean bliuwt as de lêzing ôfspilet. 10 as it leech is."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Yndieling fan de fertelling",
+        "description": "Wêr't de fertellingsspiler stiet: ûnder de dia, of dêrnêst op brede skermen en yn folslein skerm. Learders kinne it feroarje fia Yndieling.",
+        "options": {
+          "below": "Ûnder de dia",
+          "side": "Njonken de dia"
+        }
+      },
+      {
         "property": "deckId",
-        "title": "Presintaasje-ID",
-        "description": "Allinnich nedich as in side mear as ien presintaasje befettet, sadat diakeppelings ûnderskieden bliuwe"
+        "title": "Presintaasje-id",
+        "description": "Allinnich nedich as in side mear as ien presintaasje hat, sadat diakeppelings ûnderskieden bliuwe"
       }
     ],
     "advanced": [

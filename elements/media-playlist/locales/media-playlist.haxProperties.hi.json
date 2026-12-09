@@ -4,7 +4,59 @@
     "description": "एक प्लेलिस्ट जो वीडियो और ऑडियो प्लेयर को प्लेयर + साइडबार लेआउट में प्रस्तुत करती है।"
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "टाइटल कार्ड शीर्षक",
+        "description": "टाइटल कार्ड दिखाता है; इसे न रखने के लिए शीर्षक, टेक्स्ट और चित्र खाली छोड़ें।"
+      },
+      {
+        "property": "titleCardText",
+        "title": "टाइटल कार्ड टेक्स्ट"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "टाइटल कार्ड चित्र"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "टाइटल कार्ड चित्र का विवरण",
+        "description": "चित्र में क्या दिखता है; सजावटी होने पर खाली छोड़ें।"
+      },
+      {
+        "property": "titleCardAction",
+        "title": "टाइटल कार्ड बटन",
+        "description": "खाली होने पर \"चलिए शुरू करें\"।"
+      },
+      {
+        "property": "endCardHeading",
+        "title": "अंतिम कार्ड शीर्षक",
+        "description": "अंतिम कार्ड दिखाता है; इसे न रखने के लिए शीर्षक, टेक्स्ट और चित्र खाली छोड़ें।"
+      },
+      {
+        "property": "endCardText",
+        "title": "अंतिम कार्ड टेक्स्ट"
+      },
+      {
+        "property": "endCardImage",
+        "title": "अंतिम कार्ड चित्र"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "अंतिम कार्ड चित्र का विवरण",
+        "description": "चित्र में क्या दिखता है; सजावटी होने पर खाली छोड़ें।"
+      },
+      {
+        "property": "endCardLink",
+        "title": "अंतिम कार्ड लिंक",
+        "description": "आगे कहाँ जाना है। खाली: बटन प्लेलिस्ट को फिर से शुरू करता है।"
+      },
+      {
+        "property": "endCardAction",
+        "title": "अंतिम कार्ड बटन",
+        "description": "खाली होने पर लिंक के साथ \"जारी रखें\", अन्यथा \"फिर से शुरू करें\"।"
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

@@ -20,6 +20,33 @@
         "title": "Breedte",
         "description": "Breedte fan de iframe."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Formulieren tastean",
+        "description": "Lit de ynsluten side formulieren ferstjoere."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Pop-ups tastean",
+        "description": "Lit de ynsluten side pop-ups en nije ljepblêden iepenje."
+      },
+      {
+        "property": "allowModals",
+        "title": "Dialoochfinsters tastean",
+        "description": "Lit de ynsluten side warskôgings-, befêstigings- en printdialogen toane."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Downloads tastean",
+        "description": "Lit de ynsluten side triemmen downloade."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Apps op dizze kompjûter tastean",
+        "description": "Lit de ynsluten side freegje om apps op de eigen kompjûter of it eigen netwurk fan de besiker te berikken, lykas in lokale AI. De browser freget it de besiker earst."
+      }
     ]
   }
 }

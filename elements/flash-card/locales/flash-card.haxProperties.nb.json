@@ -25,7 +25,7 @@
       {
         "property": "imgKeyword",
         "title": "Bildenøkkelord",
-        "description": "Nøkkelord for tilfeldig bilde. Overstyres av bildekilde."
+        "description": "Ord som vises på et plassholderbilde når det ikke finnes noen bildekilde. Overstyres av bildekilde."
       },
       {
         "property": "typeOfAction",

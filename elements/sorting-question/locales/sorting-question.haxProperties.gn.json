@@ -8,29 +8,21 @@
       {
         "property": "question",
         "title": "Porandu",
-        "description": "Porandu moakãha."
+        "description": "Porandu ñepyrũ."
       },
       {
-        "property": "answers",
-        "title": "Mbohovái",
-        "description": "Mbohovái ñemohenda ohechauka jeku'e añetegua.",
+        "property": "layout",
+        "title": "Ñemohenda",
+        "description": "Lista: mbohovái oñemohenda rysýipe. Ta'ãnga kárta: kárta rysýi ojepo'íva, peteĩteĩ ita'ãnga ha votõ omongu'e hag̃ua tenonde / upe rire.",
         "options": {
           "": "Lista",
           "cards": "Ta'ãnga kárta"
         }
       },
       {
-        "title": "Mbohováikuéra",
-        "description": "Mbohovái ñemohenda omoĩ jehasa hekopetéva."
-      },
-      {
-        "property": "layout",
-        "title": "Ñemohenda",
-        "description": "Lista: mbohovái oñemboja'ohápe hysýipe. Ta'anga tarjeta: tarjeta hysýi ojeréva, peteĩteĩ ita'anga ha votõ omongu'e hag̃ua mboyve / upe rire.",
-        "options": {
-          "": "Lista",
-          "cards": "Ta'anga tarjeta"
-        }
+        "property": "answers",
+        "title": "Mbohovái kuéra",
+        "description": "Mbohovái rysýi ohechauka pe rysýi hekoitéva."
       }
     ],
     "advanced": [

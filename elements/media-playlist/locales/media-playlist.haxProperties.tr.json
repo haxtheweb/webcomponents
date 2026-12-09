@@ -4,7 +4,59 @@
     "description": "Video ve ses oynatıcılarını oynatıcı + kenar çubuğu düzeninde sunan bir oynatma listesi."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Başlık kartı başlığı",
+        "description": "Başlık kartını gösterir; kart istemiyorsanız başlığı, metni ve görseli boş bırakın."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Başlık kartı metni"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Başlık kartı görseli"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Başlık kartı görsel açıklaması",
+        "description": "Görselin ne gösterdiği; süs amaçlıysa boş."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Başlık kartı düğmesi",
+        "description": "Boşsa \"Hadi başlayalım\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Bitiş kartı başlığı",
+        "description": "Bitiş kartını gösterir; kart istemiyorsanız başlığı, metni ve görseli boş bırakın."
+      },
+      {
+        "property": "endCardText",
+        "title": "Bitiş kartı metni"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Bitiş kartı görseli"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Bitiş kartı görsel açıklaması",
+        "description": "Görselin ne gösterdiği; süs amaçlıysa boş."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Bitiş kartı bağlantısı",
+        "description": "Sonra nereye gidileceği. Boşsa: düğme oynatma listesini baştan başlatır."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Bitiş kartı düğmesi",
+        "description": "Boşsa bağlantı varken \"Devam et\", yoksa \"Baştan başla\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

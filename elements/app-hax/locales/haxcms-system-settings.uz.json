@@ -236,5 +236,12 @@
   "updates": "Yangilanishlar",
   "uploaded": "Yuklangan",
   "uploads": "Yuklamalar",
-  "warningsCount": "{count} ta ogohlantirish"
+  "warningsCount": "{count} ta ogohlantirish",
+  "extend": "Kengaytirish",
+  "plugins": "Plaginlar",
+  "pluginsDescription": "Plaginlarni yoqish va o‘chirish",
+  "pluginsIntro": "Plaginlar HAXcms ga imkoniyatlar qo‘shadi. Birini yoqish uning talab qiladiganlarini ham yoqadi; har bir o‘zgarishni saqlashdan oldin ko‘rib chiqasiz.",
+  "suppliers": "Ta’minotchilar",
+  "suppliersDescription": "Ishonchli ta’minotchilardan o‘rnatish",
+  "suppliersIntro": "Plaginlar, Kitlar va mavzularni o‘rnatish uchun ishonchli joylar va ular nimalar taklif qiladi."
 }

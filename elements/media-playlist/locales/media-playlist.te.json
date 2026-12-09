@@ -7,5 +7,21 @@
   "previousItem": "మునుపటి అంశం",
   "nextItem": "తదుపరి అంశం",
   "fullScreen": "పూర్తి స్క్రీన్",
-  "exitFullScreen": "పూర్తి స్క్రీన్ నుండి నిష్క్రమించు"
+  "exitFullScreen": "పూర్తి స్క్రీన్ నుండి నిష్క్రమించు",
+  "previous": "మునుపటి",
+  "next": "తదుపరి",
+  "titleCardLabel": "ప్లేలిస్ట్ · ప్రారంభం",
+  "endCardLabel": "ప్లేలిస్ట్ · ముగింపు",
+  "letsStart": "ప్రారంభిద్దాం",
+  "startOver": "మళ్ళీ ప్రారంభించండి",
+  "continueOn": "కొనసాగించండి",
+  "videosCount": "{count} వీడియోలు",
+  "videosCountOne": "{count} వీడియో",
+  "audioCount": "{count} ఆడియో క్లిప్‌లు",
+  "audioCountOne": "{count} ఆడియో క్లిప్",
+  "aboutLength": "సుమారు {time}",
+  "hour": "గంట",
+  "hours": "గంటలు",
+  "minute": "నిమిషం",
+  "minutes": "నిమిషాలు"
 }

@@ -115,6 +115,7 @@
   "movingPage": "{title} を移動中",
   "newBadge": "新規",
   "nothingAbove": "{title} と同じ階層の上に、入れ子にできるページがありません。",
+  "tooDeep": "ページの入れ子は最大 {max} 階層までです。",
   "nudgeDone": "移動を完了",
   "options": "オプション",
   "outdented": "{title} を 1 階層上に移動しました",

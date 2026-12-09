@@ -236,5 +236,12 @@
   "updates": "Updates",
   "uploaded": "Geüpload",
   "uploads": "Uploads",
-  "warningsCount": "{count} waarschuwingen"
+  "warningsCount": "{count} waarschuwingen",
+  "extend": "Uitbreiden",
+  "plugins": "Plug-ins",
+  "pluginsDescription": "Plug-ins in- en uitschakelen",
+  "pluginsIntro": "Plug-ins voegen functies toe aan HAXcms. Als je er een inschakelt, wordt ook ingeschakeld wat die vereist; je controleert elke wijziging voordat die wordt opgeslagen.",
+  "suppliers": "Leveranciers",
+  "suppliersDescription": "Installeren vanaf vertrouwde leveranciers",
+  "suppliersIntro": "Vertrouwde plekken om plug-ins, kits en thema's vandaan te installeren, en wat ze aanbieden."
 }

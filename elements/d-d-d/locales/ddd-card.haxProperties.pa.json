@@ -33,6 +33,16 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "ਖਿਤਿਜੀ",
+        "description": "ਚਿੱਤਰ ਨੂੰ ਟੈਕਸਟ ਦੇ ਉੱਪਰ ਦੀ ਬਜਾਏ ਉਸਦੇ ਨਾਲ ਰੱਖੋ।"
+      },
+      {
+        "property": "clickable",
+        "title": "ਪੂਰਾ ਕਾਰਡ ਲਿੰਕ ਹੈ",
+        "description": "ਪੂਰੇ ਕਾਰਡ ਨੂੰ ਲਿੰਕ ਬਣਾਓ ਅਤੇ ਬਟਨ ਲੁਕਾਓ। ਲਿੰਕ ਦੀ ਲੋੜ ਹੈ।"
+      },
+      {
         "property": "label",
         "title": "ਲੇਬਲ",
         "description": "ਬਟਨ ਲੇਬਲ।"
@@ -52,30 +62,6 @@
           "_top": "ਸਿਖਰਲੀ ਵਿੰਡੋ - _top",
           "_parent": "ਮੂਲ ਵਿੰਡੋ - _parent"
         }
-      },
-      {
-        "title": "ਤੀਰ ਨਹੀਂ",
-        "description": "ਬਟਨ ਦਾ ਤੀਰ ਲੁਕਾਓ।"
-      },
-      {
-        "title": "ਲਿੰਕ: ਟੀਚਾ",
-        "description": "ਲਿੰਕ ਕਿੱਥੇ ਖੋਲ੍ਹਣਾ ਹੈ।",
-        "options": {
-          "": "ਉਹੀ ਵਿੰਡੋ",
-          "_blank": "ਨਵੀਂ ਵਿੰਡੋ - _blank",
-          "_top": "ਸਿਖਰਲੀ ਵਿੰਡੋ - _top",
-          "_parent": "ਮਾਪਾ ਵਿੰਡੋ - _parent"
-        }
-      },
-      {
-        "property": "horizontal",
-        "title": "ਖਿਤਿਜੀ",
-        "description": "ਤਸਵੀਰ ਨੂੰ ਲਿਖਤ ਦੇ ਉੱਪਰ ਦੀ ਬਜਾਏ ਉਸਦੇ ਨਾਲ ਰੱਖੋ।"
-      },
-      {
-        "property": "clickable",
-        "title": "ਪੂਰਾ ਕਾਰਡ ਲਿੰਕ ਹੈ",
-        "description": "ਪੂਰੇ ਕਾਰਡ ਨੂੰ ਲਿੰਕ ਬਣਾਓ ਅਤੇ ਬਟਨ ਲੁਕਾਓ। ਲਿੰਕ ਦੀ ਲੋੜ ਹੈ।"
       }
     ],
     "developer": [

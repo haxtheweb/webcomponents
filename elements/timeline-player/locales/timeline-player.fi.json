@@ -1,0 +1,17 @@
+{
+  "timeline": "Aikajana",
+  "events": "tapahtumaa",
+  "bands": "Kaistat",
+  "slides": "Diat",
+  "list": "Luettelo",
+  "views": "Aikajananäkymä",
+  "previous": "Edellinen",
+  "next": "Seuraava",
+  "zoomIn": "Lähennä",
+  "zoomOut": "Loitonna",
+  "overview": "Koko aikajana",
+  "detail": "Aikajanan yksityiskohta",
+  "eventOf": "Tapahtuma {n}/{total}",
+  "noEvents": "Lisää luettelo tapahtumista, joissa jokaisessa on päivämäärä time-elementissä ja otsikko.",
+  "bce": "eaa."
+}

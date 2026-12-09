@@ -25,7 +25,7 @@
       {
         "property": "imgKeyword",
         "title": "Attēla atslēgvārds",
-        "description": "Nejauša attēla atslēgvārds. Attēla avots to ignorē."
+        "description": "Vārds, kas tiek rādīts uz aizvietotājattēla, ja nav attēla avota. Attēla avots to aizstāj."
       },
       {
         "property": "typeOfAction",

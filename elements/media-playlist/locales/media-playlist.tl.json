@@ -7,5 +7,21 @@
   "previousItem": "Nakaraang aytem",
   "nextItem": "Susunod na aytem",
   "fullScreen": "Full screen",
-  "exitFullScreen": "Lumabas sa full screen"
+  "exitFullScreen": "Lumabas sa full screen",
+  "previous": "Nakaraan",
+  "next": "Susunod",
+  "titleCardLabel": "Playlist · Simula",
+  "endCardLabel": "Playlist · Wakas",
+  "letsStart": "Magsimula na tayo",
+  "startOver": "Magsimula muli",
+  "continueOn": "Magpatuloy",
+  "videosCount": "{count} na bidyo",
+  "videosCountOne": "{count} bidyo",
+  "audioCount": "{count} na klip ng audio",
+  "audioCountOne": "{count} klip ng audio",
+  "aboutLength": "mga {time}",
+  "hour": "oras",
+  "hours": "oras",
+  "minute": "minuto",
+  "minutes": "minuto"
 }

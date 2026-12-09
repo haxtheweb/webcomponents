@@ -20,6 +20,33 @@
         "title": "Bredde",
         "description": "Iframens bredde."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Tillad formularer",
+        "description": "Lad den indlejrede side indsende formularer."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Tillad pop op-vinduer",
+        "description": "Lad den indlejrede side åbne pop op-vinduer og nye faner."
+      },
+      {
+        "property": "allowModals",
+        "title": "Tillad dialoger",
+        "description": "Lad den indlejrede side vise advarsels-, bekræftelses- og udskriftsdialoger."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Tillad downloads",
+        "description": "Lad den indlejrede side downloade filer."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Tillad apps på denne computer",
+        "description": "Lad den indlejrede side bede om adgang til apps på den besøgendes egen computer eller netværk, såsom en lokal AI. Browseren spørger den besøgende først."
+      }
     ]
   }
 }

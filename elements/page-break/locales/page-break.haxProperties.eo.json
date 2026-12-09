@@ -70,6 +70,11 @@
         "description": "Nepublikigitaj paĝoj estas kaŝitaj de finuzantoj."
       },
       {
+        "property": "hideInMenu",
+        "title": "Kaŝi en menuo",
+        "description": "Ellasi ĉi tiun paĝon el menuoj kaj navigado. Male al malpublikigo, la paĝo restas publika kaj malfermiĝas por ĉiu ajn kun ĝia URL."
+      },
+      {
         "property": "locked",
         "title": "Ŝlosi paĝon",
         "description": "Ŝlosi aŭ malŝlosi ĉiujn elementojn sur ĉi tiu paĝo."
@@ -85,27 +90,42 @@
         "description": "URL-slug por ĉi tiu paĝo."
       },
       {
+        "property": "description",
+        "title": "Priskribo",
+        "description": "Priskribo uzata en kolektoj kaj serĉilo-optimumigo."
+      },
+      {
         "property": "image",
         "title": "Aŭdvidaĵo",
         "description": "Aŭdvidaĵo, kiu reprezentas la paĝon, uzata en kelkaj temoj kaj vidoj."
       },
       {
-        "property": "parent",
-        "title": "Gepatro",
-        "description": "Vojo de la gepatra paĝo."
+        "property": "hideTitle",
+        "title": "Kaŝi paĝotitolon",
+        "description": "La paĝotitolo montriĝas defaŭlte. Kaŝu ĝin kiam la paĝo komenciĝas per sia propra titolo, ekzemple heroa sekcio."
+      },
+      {
+        "property": "icon",
+        "title": "Piktogramo",
+        "description": "Piktogramo asociita kun ĉi tiu paĝo en la retejo."
+      },
+      {
+        "property": "accentColor",
+        "title": "Akcenta koloro",
+        "description": "Koloro asociita kun ĉi tiu paĝo en la retejo."
       },
       {
         "property": "noderefs",
         "title": "Rilata enhavo",
         "description": "Paĝoj rilataj al ĉi tiu paĝo."
+      },
+      {
+        "property": "parent",
+        "title": "Gepatro",
+        "description": "Vojo de la gepatra paĝo."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Priskribo",
-        "description": "Priskribo uzata en kolektoj kaj por serĉilo-optimumigo."
-      },
       {
         "property": "entityType",
         "title": "Enta tipo",
@@ -116,6 +136,21 @@
           "taxonomyTerm": "Taksonomia termino",
           "region": "Regiono"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Paĝa temo",
+        "description": "Transpasi la temon nur por ĉi tiu paĝo."
+      },
+      {
+        "property": "author",
+        "title": "Aŭtoro",
+        "description": "Uzantnomo de la lasta persono, kiu modifis ĉi tiun paĝon."
+      },
+      {
+        "property": "description",
+        "title": "Priskribo",
+        "description": "Priskribo uzata en kolektoj kaj por serĉilo-optimumigo."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Ordo",
         "description": "Ordo rilate al samnivelaj paĝoj."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Paĝa temo",
-        "description": "Transpasi la temon nur por ĉi tiu paĝo."
-      },
-      {
-        "property": "author",
-        "title": "Aŭtoro",
-        "description": "Uzantnomo de la lasta persono, kiu modifis ĉi tiun paĝon."
       }
     ]
   }

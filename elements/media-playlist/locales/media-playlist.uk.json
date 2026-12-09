@@ -7,5 +7,21 @@
   "previousItem": "Попередній елемент",
   "nextItem": "Наступний елемент",
   "fullScreen": "На весь екран",
-  "exitFullScreen": "Вийти з повноекранного режиму"
+  "exitFullScreen": "Вийти з повноекранного режиму",
+  "previous": "Попередня",
+  "next": "Далі",
+  "titleCardLabel": "Список відтворення · Початок",
+  "endCardLabel": "Список відтворення · Кінець",
+  "letsStart": "Почнімо",
+  "startOver": "Почати знову",
+  "continueOn": "Продовжити",
+  "videosCount": "Відео: {count}",
+  "videosCountOne": "{count} відео",
+  "audioCount": "Аудіокліпів: {count}",
+  "audioCountOne": "{count} аудіокліп",
+  "aboutLength": "близько {time}",
+  "hour": "година",
+  "hours": "години",
+  "minute": "хвилина",
+  "minutes": "хвилини"
 }

@@ -47,5 +47,6 @@
   "fieldAddress": "Bústaður",
   "editPageDetails": "Rætta smálutir síðunnar",
   "gotIt": "Skilt",
-  "pageDetailsAnnounce": "Rættingarstøða. Smálutir síðunnar verða nú vístir millum heitið og innihaldið. Vel teir fyri at broyta heiti, støðu, lás, frámerki og bústað."
+  "pageDetailsAnnounce": "Rættingarstøða. Smálutir síðunnar verða nú vístir millum heitið og innihaldið. Vel teir fyri at broyta heiti, støðu, lás, frámerki og bústað.",
+  "savePageAsTemplate": "Goym síðu sum skabelón"
 }

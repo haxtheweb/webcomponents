@@ -20,6 +20,33 @@
         "title": "Wisa'",
         "description": "Il-wisa' tal-iframe."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Ippermetti formoli",
+        "description": "Ħalli l-paġna inkorporata tibgħat formoli."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Ippermetti pop-ups",
+        "description": "Ħalli l-paġna inkorporata tiftaħ pop-ups u tabs ġodda."
+      },
+      {
+        "property": "allowModals",
+        "title": "Ippermetti djalogi",
+        "description": "Ħalli l-paġna inkorporata turi djalogi ta' twissija, konferma u stampar."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Ippermetti t-tniżżil",
+        "description": "Ħalli l-paġna inkorporata tniżżel fajls."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Ippermetti applikazzjonijiet fuq dan il-kompjuter",
+        "description": "Ħalli l-paġna inkorporata titlob li tilħaq applikazzjonijiet fuq il-kompjuter jew in-netwerk tal-viżitatur stess, bħal AI lokali. Il-browser l-ewwel jistaqsi lill-viżitatur."
+      }
     ]
   }
 }

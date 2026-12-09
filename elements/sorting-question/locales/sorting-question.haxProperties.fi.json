@@ -11,26 +11,18 @@
         "description": "Kysymyksen otsikko."
       },
       {
-        "property": "answers",
-        "title": "Vastaukset",
-        "description": "Vastausten järjestys määrittää oikean järjestyksen.",
-        "options": {
-          "": "Luettelo",
-          "cards": "Kuvakortit"
-        }
-      },
-      {
-        "title": "Vastaukset",
-        "description": "Vastausten järjestys määrittää oikean järjestyksen."
-      },
-      {
         "property": "layout",
         "title": "Asettelu",
-        "description": "Luettelo: vastaukset pinottuina riveihin. Kuvakortit: rivittyvä korttirivi, jokaisessa oma kuva sekä painikkeet aiemmaksi / myöhemmäksi siirtämiseen.",
+        "description": "Luettelo: vastaukset pinottuina riveihin. Kuvakortit: rivittyvä korttirivi, jokaisessa oma kuva sekä siirrä aiemmaksi / myöhemmäksi -painikkeet.",
         "options": {
           "": "Luettelo",
           "cards": "Kuvakortit"
         }
+      },
+      {
+        "property": "answers",
+        "title": "Vastaukset",
+        "description": "Vastausten järjestys määrittää oikean järjestyksen."
       }
     ],
     "advanced": [

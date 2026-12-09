@@ -7,6 +7,8 @@
   "appearanceDescription": "Θέμα, χρώματα και περιοχές",
   "structure": "Δομή",
   "structureDescription": "Προσθήκη, αναδιάταξη και ένθεση σελίδων",
+  "trash": "Κάδος απορριμμάτων",
+  "trashDescription": "Επαναφορά σελίδων που διαγράφηκαν τις τελευταίες 30 ημέρες",
   "content": "Περιεχόμενο",
   "contentDescription": "Αναζήτηση, φιλτράρισμα και αντικατάσταση σε όλες τις σελίδες",
   "reports": "Πίνακας ελέγχου",
@@ -45,6 +47,7 @@
   "palette": "Παλέτα",
   "branding": "Επωνυμία",
   "regions": "Περιοχές",
+  "regionsDescription": "Τι εμφανίζει κάθε περιοχή και πού",
   "aboutCommunity": "HAX και κοινότητα",
   "aboutTutorials": "Οδηγοί και πώς να",
   "aboutApi": "Σύνδεσμοι API",
@@ -53,8 +56,8 @@
   "viewsShow": "Εμφάνιση",
   "viewsFilter": "Φίλτρο",
   "viewsSort": "Ταξινόμηση",
-  "featuresCms": "Δυνατότητες CMS",
-  "featuresEditor": "Δυνατότητες επεξεργαστή",
+  "featuresCms": "CMS",
+  "featuresEditor": "Επεξεργαστής",
   "import": "Εισαγωγή",
   "exportPage": "Εξαγωγή αυτής της σελίδας",
   "exportSite": "Εξαγωγή αυτού του ιστοτόπου",
@@ -102,5 +105,7 @@
   "leaveDescription": "Αν φύγετε τώρα, αυτές οι αλλαγές θα χαθούν, εκτός αν τις αποθηκεύσετε πρώτα.",
   "stay": "Παραμονή",
   "discardAndLeave": "Απόρριψη και έξοδος",
-  "saveAndLeave": "Αποθήκευση και έξοδος"
+  "saveAndLeave": "Αποθήκευση και έξοδος",
+  "toolbar": "Γραμμή εργαλείων",
+  "siteInfo": "Πληροφορίες ιστότοπου"
 }

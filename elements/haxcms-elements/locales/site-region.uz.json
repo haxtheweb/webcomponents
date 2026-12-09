@@ -1,0 +1,11 @@
+{
+  "header": "Yuqori qism",
+  "sidebarFirst": "Birinchi yon panel",
+  "sidebarSecond": "Ikkinchi yon panel",
+  "contentTop": "Kontent ustida",
+  "contentBottom": "Kontent ostida",
+  "footerPrimary": "Pastki qism",
+  "footerSecondary": "Ikkinchi pastki qism",
+  "editRegion": "{region} qismini tahrirlash",
+  "addToRegion": "{region} qismiga qo‘shish"
+}

@@ -11,26 +11,18 @@
         "description": "问题标题。"
       },
       {
-        "property": "answers",
-        "title": "答案",
-        "description": "答案顺序即为正确顺序。",
-        "options": {
-          "": "列表",
-          "cards": "图片卡片"
-        }
-      },
-      {
-        "title": "答案",
-        "description": "答案顺序即为正确顺序。"
-      },
-      {
         "property": "layout",
         "title": "布局",
-        "description": "列表：答案按行堆叠。图片卡片：一排可换行的卡片，每张都有图片以及“前移/后移”按钮。",
+        "description": "列表：答案按行堆叠。图片卡片：一排可换行的卡片，每张都有自己的图片以及前移 / 后移按钮。",
         "options": {
           "": "列表",
           "cards": "图片卡片"
         }
+      },
+      {
+        "property": "answers",
+        "title": "答案",
+        "description": "答案顺序即为正确的排列顺序。"
       }
     ],
     "advanced": [

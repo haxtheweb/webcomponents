@@ -6,36 +6,35 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "kichwa",
+        "property": "title",
+        "title": "title",
         "description": "Kichwa kinachoonyeshwa juu ya modeli ya kozi."
       },
       {
         "property": "src",
-        "title": "chanzo",
-        "description": "Anwani ya faili ya modeli ya 3D (.glb au .gltf) ya kuonyesha."
+        "title": "src",
+        "description": "Anwani ya faili la modeli ya 3D (.glb au .gltf) la kuonyeshwa."
       },
       {
         "property": "alt",
-        "title": "maandishi mbadala",
+        "title": "alt",
         "description": "Eleza modeli ya 3D kwa watu wasioweza kuiona."
       },
       {
+        "slot": "",
+        "title": "Eneo la taarifa"
+      },
+      {
+        "slot": "detail",
         "title": "Eneo la maelezo"
       },
       {
-        "title": "Eneo la maelezo ya kina"
-      },
-      {
+        "slot": "animation",
         "title": "Eneo la uhuishaji"
       },
       {
-        "title": "Eneo la Jaribio la Maarifa"
-      },
-      {
-        "property": "title",
-        "title": "Kichwa",
-        "description": "Kichwa kinachoonyeshwa juu ya modeli ya kozi."
+        "slot": "check",
+        "title": "Eneo la kupima maarifa"
       }
     ],
     "advanced": [

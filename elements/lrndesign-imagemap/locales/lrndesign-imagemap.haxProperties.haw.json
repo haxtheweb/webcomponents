@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "Kiʻi",
+        "description": "Kiʻi SVG e kuhikuhi ʻia ai e nā kiko ʻeleu."
+      },
+      {
         "property": "label",
         "title": "Lepili",
         "description": "Lepili no ka palapala ʻāina kiʻi."
       },
       {
         "property": "hotspotDetails",
-        "title": "Nā kikoʻī kiko launa",
-        "description": "Nā kiko launa ma ka palapala ʻāina kiʻi."
-      },
-      {
-        "title": "Nā kikoʻī kiko wela",
-        "description": "Nā kiko wela launa ma ka palapala ʻāina kiʻi."
-      },
-      {
-        "property": "src",
-        "title": "Kiʻi",
-        "description": "Kiʻi SVG e kuhikuhi ai nā kiko wela."
+        "title": "Nā kikoʻī o ke kiko ʻeleu",
+        "description": "Nā kiko ʻeleu launa pū ma ka palapala ʻāina kiʻi."
       }
     ]
   }

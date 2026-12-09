@@ -13,7 +13,7 @@
       {
         "property": "statement",
         "title": "Állítás",
-        "description": "Az állítás, amelyből a szavak megjelölése interakció készül."
+        "description": "Mondat, amelyben minden kitöltendő rész [szögletes zárójelben] van; egy kitöltendő rész több szót is tartalmazhat. Az elfogadott válaszok közé ~ jelet tegyél ([nagy~hatalmas]), a legördülő lista opciói közé | jelet, a helyeset az első helyre ([helyes|rossz|ez is rossz])."
       }
     ],
     "advanced": [

@@ -33,41 +33,6 @@
     ],
     "advanced": [
       {
-        "property": "label",
-        "title": "Tikketta",
-        "description": "Tikketta tal-buttuna."
-      },
-      {
-        "property": "noArrow",
-        "title": "Mingħajr vleġġa",
-        "description": "Aħbi l-vleġġa tal-buttuna."
-      },
-      {
-        "property": "target",
-        "title": "Link: target",
-        "description": "Fejn għandu jinfetaħ il-link.",
-        "options": {
-          "": "L-istess tieqa",
-          "_blank": "Tieqa ġdida - _blank",
-          "_top": "Tieqa ta' fuq nett - _top",
-          "_parent": "Tieqa ġenitur - _parent"
-        }
-      },
-      {
-        "title": "L-ebda Vleġġa",
-        "description": "Aħbi l-vleġġa tal-buttuna."
-      },
-      {
-        "title": "Link: destinazzjoni",
-        "description": "Fejn tinfetaħ il-link.",
-        "options": {
-          "": "L-istess tieqa",
-          "_blank": "Tieqa ġdida - _blank",
-          "_top": "Tieqa ta' fuq - _top",
-          "_parent": "Tieqa ġenitur - _parent"
-        }
-      },
-      {
         "property": "horizontal",
         "title": "Orizzontali",
         "description": "Poġġi l-immaġni ħdejn it-test minflok fuqu."
@@ -76,6 +41,27 @@
         "property": "clickable",
         "title": "Il-karta kollha hija l-link",
         "description": "Agħmel il-karta kollha l-link u aħbi l-buttuna. Teħtieġ link."
+      },
+      {
+        "property": "label",
+        "title": "Tikketta",
+        "description": "Tikketta tal-buttuna."
+      },
+      {
+        "property": "noArrow",
+        "title": "Bla vleġġa",
+        "description": "Aħbi l-vleġġa tal-buttuna."
+      },
+      {
+        "property": "target",
+        "title": "Link: mira",
+        "description": "Fejn għandu jinfetaħ il-link.",
+        "options": {
+          "": "L-istess tieqa",
+          "_blank": "Tieqa ġdida - _blank",
+          "_top": "L-ogħla tieqa - _top",
+          "_parent": "Tieqa ġenitur - _parent"
+        }
       }
     ],
     "developer": [

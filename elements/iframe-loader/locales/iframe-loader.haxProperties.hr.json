@@ -20,6 +20,33 @@
         "title": "Širina",
         "description": "Širina iframea."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Dopusti obrasce",
+        "description": "Dopusti ugrađenoj stranici slanje obrazaca."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Dopusti skočne prozore",
+        "description": "Dopusti ugrađenoj stranici otvaranje skočnih prozora i novih kartica."
+      },
+      {
+        "property": "allowModals",
+        "title": "Dopusti dijaloge",
+        "description": "Dopusti ugrađenoj stranici prikaz dijaloga upozorenja, potvrde i ispisa."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Dopusti preuzimanja",
+        "description": "Dopusti ugrađenoj stranici preuzimanje datoteka."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Dopusti aplikacije na ovom računalu",
+        "description": "Dopusti ugrađenoj stranici da zatraži pristup aplikacijama na posjetiteljevu računalu ili mreži, poput lokalnog AI-ja. Preglednik najprije pita posjetitelja."
+      }
     ]
   }
 }

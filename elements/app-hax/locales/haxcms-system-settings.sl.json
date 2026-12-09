@@ -236,5 +236,12 @@
   "updates": "Posodobitve",
   "uploaded": "Naloženo",
   "uploads": "Nalaganja",
-  "warningsCount": "Opozorila: {count}"
+  "warningsCount": "Opozorila: {count}",
+  "extend": "Razširi",
+  "plugins": "Vtičniki",
+  "pluginsDescription": "Vklop in izklop vtičnikov",
+  "pluginsIntro": "Vtičniki dodajajo funkcije v HAXcms. Ko enega vklopite, se vklopi tudi to, kar zahteva; vsako spremembo pregledate, preden se shrani.",
+  "suppliers": "Dobavitelji",
+  "suppliersDescription": "Namesti od zaupanja vrednih dobaviteljev",
+  "suppliersIntro": "Zaupanja vredna mesta za nameščanje vtičnikov, kompletov in tem ter kaj ponujajo."
 }

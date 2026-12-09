@@ -11,26 +11,18 @@
         "description": "Tiêu đề câu hỏi."
       },
       {
-        "property": "answers",
-        "title": "Đáp án",
-        "description": "Thứ tự đáp án xác định trình tự đúng.",
-        "options": {
-          "": "Danh sách",
-          "cards": "Thẻ hình ảnh"
-        }
-      },
-      {
-        "title": "Đáp án",
-        "description": "Thứ tự đáp án xác định trình tự đúng."
-      },
-      {
         "property": "layout",
         "title": "Bố cục",
-        "description": "Danh sách: các câu trả lời xếp chồng theo hàng. Thẻ hình ảnh: một hàng thẻ tự xuống dòng, mỗi thẻ có hình ảnh và nút di chuyển lên trước / ra sau.",
+        "description": "Danh sách: các câu trả lời xếp chồng theo hàng. Thẻ hình ảnh: một hàng thẻ tự xuống dòng, mỗi thẻ có hình ảnh riêng và nút di chuyển lên trước / về sau.",
         "options": {
           "": "Danh sách",
           "cards": "Thẻ hình ảnh"
         }
+      },
+      {
+        "property": "answers",
+        "title": "Câu trả lời",
+        "description": "Thứ tự câu trả lời xác định trình tự đúng."
       }
     ],
     "advanced": [

@@ -1,0 +1,14 @@
+{
+  "whatsNew": "מה חדש",
+  "whatsNewIn": "מה חדש ב-HAX {version}",
+  "didYouKnow": "הידעת?",
+  "close": "סגירה",
+  "entryOf": "{step} מתוך {total}",
+  "goToEntry": "מעבר ל-{step}: {title}",
+  "next": "הבא",
+  "back": "חזרה",
+  "done": "סיום",
+  "nothingNew": "אין עדיין חדשות. כדאי לבדוק שוב אחרי העדכון הבא.",
+  "noTips": "אין עדיין טיפים.",
+  "opensInNewTab": "{title} (נפתח בכרטיסייה חדשה)"
+}

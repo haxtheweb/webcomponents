@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "Imazhi",
+        "description": "Imazhi SVG ku tregojnë pikat aktive."
+      },
+      {
         "property": "label",
         "title": "Etiketa",
         "description": "Etiketa për hartën e imazhit."
       },
       {
         "property": "hotspotDetails",
-        "title": "Detajet e pikave interaktive",
-        "description": "Pikat interaktive në hartën e imazhit."
-      },
-      {
-        "title": "Detajet e pikave",
-        "description": "Pikat interaktive në hartën e imazhit."
-      },
-      {
-        "property": "src",
-        "title": "Imazhi",
-        "description": "Imazhi SVG ku tregojnë pikat aktive."
+        "title": "Detajet e pikës aktive",
+        "description": "Pikat aktive ndërvepruese në hartën e imazhit."
       }
     ]
   }

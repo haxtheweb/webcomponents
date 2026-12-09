@@ -11,9 +11,28 @@
         "description": "Sleep 'n .pptx-lêer hierheen en dit word outomaties na 'n skyfiestel omgeskakel. Die veld word op die gevolglike deck.json-pad gestel."
       },
       {
+        "property": "narration",
+        "title": "Vertelling",
+        "description": "Neem op of laai op wat jy oor elke skyfie sê, met 'n opsionele WebVTT-onderskriflêer. Laat 'n skyfie leeg as dit homself verduidelik."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Sekondes op skyfies sonder vertelling",
+        "description": "Hoe lank 'n skyfie sonder opname bly staan wanneer die lesing speel. 10 wanneer dit leeg gelaat word."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Vertellingsuitleg",
+        "description": "Waar die vertellingspeler sit: onder die skyfie, of langsaan op wye skerms en in volskerm. Leerders kan dit onder Uitleg verander.",
+        "options": {
+          "below": "Onder die skyfie",
+          "side": "Langs die skyfie"
+        }
+      },
+      {
         "property": "deckId",
         "title": "Skyfiestel-ID",
-        "description": "Slegs nodig wanneer 'n bladsy meer as een skyfiestel bevat, sodat skyfieskakels uniek bly"
+        "description": "Net nodig wanneer 'n bladsy meer as een skyfiestel bevat, sodat skyfieskakels onderskeibaar bly"
       }
     ],
     "advanced": [

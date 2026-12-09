@@ -7,5 +7,21 @@
   "previousItem": "Öňki element",
   "nextItem": "Indiki element",
   "fullScreen": "Doly ekran",
-  "exitFullScreen": "Doly ekrandan çyk"
+  "exitFullScreen": "Doly ekrandan çyk",
+  "previous": "Öňki",
+  "next": "Indiki",
+  "titleCardLabel": "Pleýlist · Başy",
+  "endCardLabel": "Pleýlist · Soňy",
+  "letsStart": "Başlalyň",
+  "startOver": "Täzeden başla",
+  "continueOn": "Dowam et",
+  "videosCount": "Wideolar: {count}",
+  "videosCountOne": "{count} wideo",
+  "audioCount": "Audio klipler: {count}",
+  "audioCountOne": "{count} audio klip",
+  "aboutLength": "takmynan {time}",
+  "hour": "sagat",
+  "hours": "sagat",
+  "minute": "minut",
+  "minutes": "minut"
 }

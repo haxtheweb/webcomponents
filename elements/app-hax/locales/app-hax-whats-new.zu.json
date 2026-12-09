@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Okusha",
+  "whatsNewIn": "Okusha ku-HAX {version}",
+  "didYouKnow": "Ubuwazi?",
+  "close": "Vala",
+  "entryOf": "{step} kokungu-{total}",
+  "goToEntry": "Iya ku-{step}: {title}",
+  "next": "Okulandelayo",
+  "back": "Emuva",
+  "done": "Kuqediwe",
+  "nothingNew": "Akukho lutho olusha okwamanje. Buya ngemva kokubuyekezwa okulandelayo.",
+  "noTips": "Awekho amathiphu okwamanje.",
+  "opensInNewTab": "{title} (ivuleka kuthebhu entsha)"
+}

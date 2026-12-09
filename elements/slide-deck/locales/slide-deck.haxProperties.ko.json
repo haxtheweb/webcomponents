@@ -11,9 +11,28 @@
         "description": ".pptx 파일을 놓으면 자동으로 슬라이드 덱으로 변환됩니다. 이 필드에는 생성된 deck.json 경로가 설정됩니다."
       },
       {
+        "property": "narration",
+        "title": "내레이션",
+        "description": "각 슬라이드에 대한 설명을 녹음하거나 업로드하고, 원하면 WebVTT 자막 파일도 추가하세요. 설명이 필요 없는 슬라이드는 비워 두세요."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "내레이션 없는 슬라이드의 표시 시간(초)",
+        "description": "강의를 재생할 때 녹음이 없는 슬라이드가 표시되는 시간입니다. 비워 두면 10입니다."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "내레이션 레이아웃",
+        "description": "내레이션 플레이어 위치: 슬라이드 아래, 또는 넓은 화면과 전체 화면에서는 슬라이드 옆. 학습자는 레이아웃에서 바꿀 수 있습니다.",
+        "options": {
+          "below": "슬라이드 아래",
+          "side": "슬라이드 옆"
+        }
+      },
+      {
         "property": "deckId",
         "title": "덱 ID",
-        "description": "한 페이지에 덱이 둘 이상 있을 때만 필요하며, 슬라이드 링크가 구분되도록 합니다"
+        "description": "한 페이지에 덱이 둘 이상일 때만 필요하며, 슬라이드 링크가 서로 구별되게 합니다"
       }
     ],
     "advanced": [

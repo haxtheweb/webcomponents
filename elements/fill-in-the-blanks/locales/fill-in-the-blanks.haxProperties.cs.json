@@ -13,7 +13,7 @@
       {
         "property": "statement",
         "title": "Výrok",
-        "description": "Výrok, který bude převeden na interakci označování slov."
+        "description": "Věta s každou mezerou v [hranatých závorkách]; mezera může obsahovat více slov. Mezi přijatelné odpovědi dejte ~ ([velký~obrovský]) a mezi možnosti rozbalovací nabídky |, správnou jako první ([správně|špatně|také špatně])."
       }
     ],
     "advanced": [

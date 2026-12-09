@@ -20,6 +20,33 @@
         "title": "Faɗi",
         "description": "Faɗin iframe."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Bada izinin fom",
+        "description": "Bari shafin da aka saka ya aika fom."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Bada izinin tagogi masu bayyana",
+        "description": "Bari shafin da aka saka ya buɗe tagogi masu bayyana da sababbin shafuka."
+      },
+      {
+        "property": "allowModals",
+        "title": "Bada izinin akwatunan magana",
+        "description": "Bari shafin da aka saka ya nuna akwatunan faɗakarwa, tabbatarwa da bugawa."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Bada izinin saukewa",
+        "description": "Bari shafin da aka saka ya sauke fayiloli."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Bada izinin manhajoji a wannan kwamfuta",
+        "description": "Bari shafin da aka saka ya nemi isa ga manhajoji a kwamfutar ko hanyar sadarwar baƙon, kamar AI na gida. Burauza za ta fara tambayar baƙon."
+      }
     ]
   }
 }

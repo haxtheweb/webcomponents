@@ -33,6 +33,16 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "أفقي",
+        "description": "ضع الصورة بجانب النص بدلًا من فوقه."
+      },
+      {
+        "property": "clickable",
+        "title": "البطاقة بأكملها هي الرابط",
+        "description": "اجعل البطاقة بأكملها هي الرابط وأخفِ الزر. يتطلب رابطًا."
+      },
+      {
         "property": "label",
         "title": "التسمية",
         "description": "تسمية الزر."
@@ -50,32 +60,8 @@
           "": "النافذة نفسها",
           "_blank": "نافذة جديدة - _blank",
           "_top": "النافذة العليا - _top",
-          "_parent": "النافذة الأم - _parent"
+          "_parent": "النافذة الأصلية - _parent"
         }
-      },
-      {
-        "title": "بلا سهم",
-        "description": "إخفاء سهم الزر."
-      },
-      {
-        "title": "الرابط: الهدف",
-        "description": "أين يُفتح الرابط.",
-        "options": {
-          "": "النافذة نفسها",
-          "_blank": "نافذة جديدة - _blank",
-          "_top": "النافذة العليا - _top",
-          "_parent": "النافذة الأم - _parent"
-        }
-      },
-      {
-        "property": "horizontal",
-        "title": "أفقي",
-        "description": "ضع الصورة بجانب النص بدلًا من فوقه."
-      },
-      {
-        "property": "clickable",
-        "title": "البطاقة كلها هي الرابط",
-        "description": "اجعل البطاقة بأكملها هي الرابط وأخفِ الزر. يتطلب رابطًا."
       }
     ],
     "developer": [

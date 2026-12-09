@@ -20,6 +20,33 @@
         "title": "Šířka",
         "description": "Šířka iframe."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Povolit formuláře",
+        "description": "Umožní vložené stránce odesílat formuláře."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Povolit vyskakovací okna",
+        "description": "Umožní vložené stránce otevírat vyskakovací okna a nové karty."
+      },
+      {
+        "property": "allowModals",
+        "title": "Povolit dialogy",
+        "description": "Umožní vložené stránce zobrazovat dialogy upozornění, potvrzení a tisku."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Povolit stahování",
+        "description": "Umožní vložené stránce stahovat soubory."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Povolit aplikace v tomto počítači",
+        "description": "Umožní vložené stránce požádat o přístup k aplikacím v počítači nebo síti návštěvníka, například k lokální AI. Prohlížeč se návštěvníka nejprve zeptá."
+      }
     ]
   }
 }

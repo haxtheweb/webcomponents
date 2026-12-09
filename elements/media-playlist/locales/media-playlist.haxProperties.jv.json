@@ -4,7 +4,59 @@
     "description": "Daftar puter sing nampilaké pamuter video lan audio ing tata letak pamuter + bilah sisih."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Judhul kertu judhul",
+        "description": "Nampilake kertu judhul; kosongake judhul, teks lan gambar yen ora dikarepake."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Teks kertu judhul"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Gambar kertu judhul"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Deskripsi gambar kertu judhul",
+        "description": "Apa sing katon ing gambar; kosong yen mung hiasan."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Tombol kertu judhul",
+        "description": "Yen kosong dadi \"Ayo miwiti\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Judhul kertu pungkasan",
+        "description": "Nampilake kertu pungkasan; kosongake judhul, teks lan gambar yen ora dikarepake."
+      },
+      {
+        "property": "endCardText",
+        "title": "Teks kertu pungkasan"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Gambar kertu pungkasan"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Deskripsi gambar kertu pungkasan",
+        "description": "Apa sing katon ing gambar; kosong yen mung hiasan."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Pranala kertu pungkasan",
+        "description": "Menyang ngendi sabanjure. Yen kosong: tombol miwiti dhaptar puter maneh."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Tombol kertu pungkasan",
+        "description": "Yen kosong dadi \"Terusake\" yen ana pranala, yen ora \"Wiwiti maneh\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

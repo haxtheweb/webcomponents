@@ -47,5 +47,6 @@
   "fieldAddress": "Adres",
   "editPageDetails": "Redigeer bladsybesonderhede",
   "gotIt": "Reg so",
-  "pageDetailsAnnounce": "Redigeermodus. Bladsybesonderhede word nou tussen die titel en die inhoud gewys. Kies hulle om die titel, status, slot, etikette en adres te verander."
+  "pageDetailsAnnounce": "Redigeermodus. Bladsybesonderhede word nou tussen die titel en die inhoud gewys. Kies hulle om die titel, status, slot, etikette en adres te verander.",
+  "savePageAsTemplate": "Stoor bladsy as sjabloon"
 }

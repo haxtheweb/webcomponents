@@ -1,0 +1,11 @@
+{
+  "header": "Antet",
+  "sidebarFirst": "Prima bară laterală",
+  "sidebarSecond": "A doua bară laterală",
+  "contentTop": "Deasupra conținutului",
+  "contentBottom": "Sub conținut",
+  "footerPrimary": "Subsol",
+  "footerSecondary": "Al doilea subsol",
+  "editRegion": "Editează {region}",
+  "addToRegion": "Adaugă în {region}"
+}

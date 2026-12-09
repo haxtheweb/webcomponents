@@ -236,5 +236,12 @@
   "updates": "Kemas kini",
   "uploaded": "Dimuat naik",
   "uploads": "Muat naik",
-  "warningsCount": "{count} amaran"
+  "warningsCount": "{count} amaran",
+  "extend": "Lanjutkan",
+  "plugins": "Pemalam",
+  "pluginsDescription": "Hidupkan dan matikan pemalam",
+  "pluginsIntro": "Pemalam menambah ciri kepada HAXcms. Menghidupkan satu pemalam turut menghidupkan apa yang diperlukannya; anda menyemak setiap perubahan sebelum ia disimpan.",
+  "suppliers": "Pembekal",
+  "suppliersDescription": "Pasang daripada pembekal dipercayai",
+  "suppliersIntro": "Tempat dipercayai untuk memasang pemalam, Kit dan tema, serta apa yang ditawarkan."
 }

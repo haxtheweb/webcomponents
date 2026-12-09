@@ -7,5 +7,21 @@
   "previousItem": "Vorige item",
   "nextItem": "Volgende item",
   "fullScreen": "Volskerm",
-  "exitFullScreen": "Verlaat volskerm"
+  "exitFullScreen": "Verlaat volskerm",
+  "previous": "Vorige",
+  "next": "Volgende",
+  "titleCardLabel": "Snitlys · Begin",
+  "endCardLabel": "Snitlys · Einde",
+  "letsStart": "Kom ons begin",
+  "startOver": "Begin oor",
+  "continueOn": "Gaan voort",
+  "videosCount": "{count} video's",
+  "videosCountOne": "{count} video",
+  "audioCount": "{count} klankgrepe",
+  "audioCountOne": "{count} klankgreep",
+  "aboutLength": "ongeveer {time}",
+  "hour": "uur",
+  "hours": "ure",
+  "minute": "minuut",
+  "minutes": "minute"
 }

@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Noutăți",
+  "whatsNewIn": "Noutăți în HAX {version}",
+  "didYouKnow": "Știai că?",
+  "close": "Închide",
+  "entryOf": "{step} din {total}",
+  "goToEntry": "Mergi la {step}: {title}",
+  "next": "Următorul",
+  "back": "Înapoi",
+  "done": "Gata",
+  "nothingNew": "Nimic nou încă. Revino după următoarea actualizare.",
+  "noTips": "Niciun sfat încă.",
+  "opensInNewTab": "{title} (se deschide într-o filă nouă)"
+}

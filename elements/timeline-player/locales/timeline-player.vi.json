@@ -1,0 +1,17 @@
+{
+  "timeline": "Dòng thời gian",
+  "events": "sự kiện",
+  "bands": "Dải",
+  "slides": "Trang chiếu",
+  "list": "Danh sách",
+  "views": "Chế độ xem dòng thời gian",
+  "previous": "Trước",
+  "next": "Tiếp",
+  "zoomIn": "Phóng to",
+  "zoomOut": "Thu nhỏ",
+  "overview": "Toàn bộ dòng thời gian",
+  "detail": "Chi tiết dòng thời gian",
+  "eventOf": "Sự kiện {n}/{total}",
+  "noEvents": "Thêm danh sách sự kiện, mỗi sự kiện có ngày trong phần tử time và một tiêu đề.",
+  "bce": "TCN"
+}

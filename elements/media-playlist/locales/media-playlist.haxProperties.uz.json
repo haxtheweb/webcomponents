@@ -4,7 +4,59 @@
     "description": "Video va audio pleyerlarni pleyer + yon panel ko‘rinishida taqdim etadigan pleylist."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Boshlang‘ich karta sarlavhasi",
+        "description": "Boshlang‘ich kartani ko‘rsatadi; kerak bo‘lmasa, sarlavha, matn va rasmni bo‘sh qoldiring."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Boshlang‘ich karta matni"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Boshlang‘ich karta rasmi"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Boshlang‘ich karta rasmi tavsifi",
+        "description": "Rasmda nima tasvirlangan; bezak bo‘lsa, bo‘sh."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Boshlang‘ich karta tugmasi",
+        "description": "Bo‘sh bo‘lsa — \"Boshladik\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Yakuniy karta sarlavhasi",
+        "description": "Yakuniy kartani ko‘rsatadi; kerak bo‘lmasa, sarlavha, matn va rasmni bo‘sh qoldiring."
+      },
+      {
+        "property": "endCardText",
+        "title": "Yakuniy karta matni"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Yakuniy karta rasmi"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Yakuniy karta rasmi tavsifi",
+        "description": "Rasmda nima tasvirlangan; bezak bo‘lsa, bo‘sh."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Yakuniy karta havolasi",
+        "description": "Keyin qayerga borish. Bo‘sh bo‘lsa: tugma pleylistni qaytadan boshlaydi."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Yakuniy karta tugmasi",
+        "description": "Bo‘sh bo‘lsa — havola bo‘lganda \"Davom etish\", aks holda \"Qaytadan boshlash\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

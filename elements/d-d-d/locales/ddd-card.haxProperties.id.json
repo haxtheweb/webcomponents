@@ -33,13 +33,23 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "Mendatar",
+        "description": "Letakkan gambar di samping teks, bukan di atasnya."
+      },
+      {
+        "property": "clickable",
+        "title": "Seluruh kartu adalah tautan",
+        "description": "Jadikan seluruh kartu sebagai tautan dan sembunyikan tombol. Memerlukan tautan."
+      },
+      {
         "property": "label",
         "title": "Label",
         "description": "Label tombol."
       },
       {
         "property": "noArrow",
-        "title": "Tanpa Panah",
+        "title": "Tanpa panah",
         "description": "Sembunyikan panah tombol."
       },
       {
@@ -52,30 +62,6 @@
           "_top": "Jendela teratas - _top",
           "_parent": "Jendela induk - _parent"
         }
-      },
-      {
-        "title": "Tanpa panah",
-        "description": "Sembunyikan panah tombol."
-      },
-      {
-        "title": "Tautan: target",
-        "description": "Tempat membuka tautan.",
-        "options": {
-          "": "Jendela yang sama",
-          "_blank": "Jendela baru - _blank",
-          "_top": "Jendela teratas - _top",
-          "_parent": "Jendela induk - _parent"
-        }
-      },
-      {
-        "property": "horizontal",
-        "title": "Horizontal",
-        "description": "Letakkan gambar di samping teks, bukan di atasnya."
-      },
-      {
-        "property": "clickable",
-        "title": "Seluruh kartu menjadi tautan",
-        "description": "Jadikan seluruh kartu sebagai tautan dan sembunyikan tombol. Memerlukan tautan."
       }
     ],
     "developer": [

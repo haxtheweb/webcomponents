@@ -1,0 +1,17 @@
+{
+  "title": "Yo‘qolgan sahifa haqida xabar berish",
+  "tried": "Siz urinib ko‘rgan manzil",
+  "cameFrom": "Qayerdan keldingiz",
+  "cameFromNone": "Qo‘lda yozilgan yoki boshqa saytdan havola",
+  "pointedAt": "Sizni bu yerga yuborgan havola",
+  "pointHelp": "Ixtiyoriy: linza yoqilgan holda, siz o‘tgan havola yoki menyu bandiga teging.",
+  "pointNone": "Hali hech narsa tanlanmagan",
+  "clearPick": "Tozalash",
+  "lookingFor": "Nimani qidirayotgan edingiz?",
+  "lookingHelp": "Bir necha so‘z uni tuzatuvchiga yordam beradi.",
+  "send": "Hisobotni GitHub’da ochish",
+  "sendHelpSite": "Bu saytning repozitoriyasida yangi muammo ochadi. Yuborishdan oldin uni ko‘rib chiqishingiz mumkin.",
+  "sendHelpHax": "haxtheweb/issues da yangi muammo ochadi. Yuborishdan oldin uni ko‘rib chiqishingiz mumkin.",
+  "already": "Allaqachon xabar berilganmi?",
+  "picked": "Tanlangan: {what}"
+}

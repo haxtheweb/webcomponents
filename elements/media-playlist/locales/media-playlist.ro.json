@@ -7,5 +7,21 @@
   "previousItem": "Elementul anterior",
   "nextItem": "Elementul următor",
   "fullScreen": "Ecran complet",
-  "exitFullScreen": "Ieșiți din ecranul complet"
+  "exitFullScreen": "Ieșiți din ecranul complet",
+  "previous": "Anterior",
+  "next": "Următorul",
+  "titleCardLabel": "Listă de redare · Început",
+  "endCardLabel": "Listă de redare · Sfârșit",
+  "letsStart": "Să începem",
+  "startOver": "Ia-o de la capăt",
+  "continueOn": "Continuă",
+  "videosCount": "{count} videoclipuri",
+  "videosCountOne": "{count} videoclip",
+  "audioCount": "{count} clipuri audio",
+  "audioCountOne": "{count} clip audio",
+  "aboutLength": "aproximativ {time}",
+  "hour": "oră",
+  "hours": "ore",
+  "minute": "minut",
+  "minutes": "minute"
 }

@@ -4,7 +4,59 @@
     "description": "Rhestr chwarae sy'n cyflwyno chwaraewyr fideo a sain mewn cynllun chwaraewr + bar ochr."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Pennawd y cerdyn teitl",
+        "description": "Yn dangos y cerdyn teitl; gadewch y pennawd, y testun a'r ddelwedd yn wag i beidio â chael un."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Testun y cerdyn teitl"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Delwedd y cerdyn teitl"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Disgrifiad delwedd y cerdyn teitl",
+        "description": "Beth mae'r ddelwedd yn ei ddangos; gwag pan mae'n addurn."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Botwm y cerdyn teitl",
+        "description": "Os yw'n wag: \"Gadewch i ni ddechrau\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Pennawd y cerdyn diwedd",
+        "description": "Yn dangos y cerdyn diwedd; gadewch y pennawd, y testun a'r ddelwedd yn wag i beidio â chael un."
+      },
+      {
+        "property": "endCardText",
+        "title": "Testun y cerdyn diwedd"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Delwedd y cerdyn diwedd"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Disgrifiad delwedd y cerdyn diwedd",
+        "description": "Beth mae'r ddelwedd yn ei ddangos; gwag pan mae'n addurn."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Dolen y cerdyn diwedd",
+        "description": "Ble i fynd nesaf. Gwag: mae'r botwm yn dechrau'r rhestr chwarae eto."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Botwm y cerdyn diwedd",
+        "description": "Os yw'n wag: \"Parhau\" gyda dolen, fel arall \"Dechrau eto\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

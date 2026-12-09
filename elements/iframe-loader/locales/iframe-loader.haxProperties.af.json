@@ -20,6 +20,33 @@
         "title": "Breedte",
         "description": "Iframe-breedte."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Laat vorms toe",
+        "description": "Laat die ingebedde bladsy vorms indien."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Laat opspringers toe",
+        "description": "Laat die ingebedde bladsy opspringers en nuwe oortjies oopmaak."
+      },
+      {
+        "property": "allowModals",
+        "title": "Laat dialoë toe",
+        "description": "Laat die ingebedde bladsy waarskuwing-, bevestiging- en drukdialoë wys."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Laat aflaaie toe",
+        "description": "Laat die ingebedde bladsy lêers aflaai."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Laat toepassings op hierdie rekenaar toe",
+        "description": "Laat die ingebedde bladsy vra om toepassings op die besoeker se eie rekenaar of netwerk te bereik, soos 'n plaaslike KI. Die blaaier vra die besoeker eers."
+      }
     ]
   }
 }

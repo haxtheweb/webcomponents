@@ -4,7 +4,59 @@
     "description": "Jerin da ke gabatar da masu kunna bidiyo da sauti a tsarin mai kunnawa + gefe."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Kanun katin take",
+        "description": "Yana nuna katin take; bar kanun, rubutu da hoto babu komai idan ba a so."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Rubutun katin take"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Hoton katin take"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Bayanin hoton katin take",
+        "description": "Abin da hoton yake nunawa; babu komai idan ado ne."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Maɓallin katin take",
+        "description": "Idan babu komai, \"Mu fara\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Kanun katin ƙarshe",
+        "description": "Yana nuna katin ƙarshe; bar kanun, rubutu da hoto babu komai idan ba a so."
+      },
+      {
+        "property": "endCardText",
+        "title": "Rubutun katin ƙarshe"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Hoton katin ƙarshe"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Bayanin hoton katin ƙarshe",
+        "description": "Abin da hoton yake nunawa; babu komai idan ado ne."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Hanyar haɗin katin ƙarshe",
+        "description": "Inda za a je na gaba. Babu komai: maɓallin yana sake fara jerin waƙa."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Maɓallin katin ƙarshe",
+        "description": "Idan babu komai, \"Ci gaba\" tare da hanyar haɗi, in ba haka ba \"Sake farawa\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

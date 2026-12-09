@@ -11,26 +11,18 @@
         "description": "En-tête de la question."
       },
       {
+        "property": "layout",
+        "title": "Mise en page",
+        "description": "Liste : réponses empilées en lignes. Cartes d'images : une rangée de cartes qui passe à la ligne, chacune avec son image et des boutons pour déplacer avant / après.",
+        "options": {
+          "": "Liste",
+          "cards": "Cartes d'images"
+        }
+      },
+      {
         "property": "answers",
         "title": "Réponses",
-        "description": "L'ordre des réponses définit la séquence correcte.",
-        "options": {
-          "": "Liste",
-          "cards": "Cartes illustrées"
-        }
-      },
-      {
-        "title": "Réponses",
         "description": "L'ordre des réponses définit la séquence correcte."
-      },
-      {
-        "property": "layout",
-        "title": "Disposition",
-        "description": "Liste : réponses empilées en lignes. Cartes illustrées : une rangée de cartes qui passe à la ligne, chacune avec son image et des boutons pour déplacer plus tôt / plus tard.",
-        "options": {
-          "": "Liste",
-          "cards": "Cartes illustrées"
-        }
       }
     ],
     "advanced": [

@@ -1,0 +1,11 @@
+{
+  "header": "Glava",
+  "sidebarFirst": "Prva stranska vrstica",
+  "sidebarSecond": "Druga stranska vrstica",
+  "contentTop": "Nad vsebino",
+  "contentBottom": "Pod vsebino",
+  "footerPrimary": "Noga",
+  "footerSecondary": "Druga noga",
+  "editRegion": "Uredi {region}",
+  "addToRegion": "Dodaj v {region}"
+}

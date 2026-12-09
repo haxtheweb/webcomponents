@@ -16,7 +16,9 @@
           "xml": "XML",
           "json": "Xog JSON",
           "yaml": "YAML",
-          "php": "PHP"
+          "php": "PHP",
+          "bash": "Qolof (Bash)",
+          "text": "Qoraal caadi ah"
         }
       },
       {

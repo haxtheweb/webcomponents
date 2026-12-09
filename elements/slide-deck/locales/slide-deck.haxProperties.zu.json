@@ -11,9 +11,28 @@
         "description": "Faka ifayela le-.pptx futhi lizoguqulwa ngokuzenzakalelayo libe yiqoqo lezilayidi. Le nkambu isethwa endleleni ye-deck.json ewumphumela."
       },
       {
+        "property": "narration",
+        "title": "Ukulandisa",
+        "description": "Qopha noma ulayishe lokho okushoyo phezu kweslayidi ngasinye, nefayela lemibhalo-ngezansi le-WebVTT ongalikhetha. Shiya isilayidi singenalutho uma sizichaza sona."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Imizuzwana kumaslayidi angenakulandisa",
+        "description": "Isikhathi islayidi esingenalutho oluqoshiwe esihlala ngaso uma inkulumo idlala. Ku-10 uma kushiywe kungenalutho."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Isakhiwo sokulandisa",
+        "description": "Lapho isidlali sokulandisa sihlala khona: ngaphansi kweslayidi, noma eceleni kwaso ezikrinini ezibanzi nasesikrinini esigcwele. Abafundi bangakushintsha ku-Isakhiwo.",
+        "options": {
+          "below": "Ngaphansi kweslayidi",
+          "side": "Eceleni kweslayidi"
+        }
+      },
+      {
         "property": "deckId",
-        "title": "I-ID yeqoqo lezilayidi",
-        "description": "Kudingeka kuphela uma ikhasi linamaqoqo angaphezu kwelilodwa, ukuze izixhumanisi zezilayidi zihlukane"
+        "title": "I-ID yedekhi",
+        "description": "Kudingeka kuphela uma ikhasi linedekhi engaphezu kweyodwa, ukuze izixhumanisi zamaslayidi zihlukane"
       }
     ],
     "advanced": [

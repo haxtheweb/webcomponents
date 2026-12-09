@@ -1,0 +1,9 @@
+{
+  "label": "Boð",
+  "youShouldSee": "Tú skuldi sæð",
+  "ifItDoesNotMatch": "Um tað ikki samsvarar",
+  "copy": "Avrita",
+  "copied": "Avritað",
+  "copyFailed": "Avriting miseydnaðist",
+  "copyCommand": "Avrita boðini"
+}

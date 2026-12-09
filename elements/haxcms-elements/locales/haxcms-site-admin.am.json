@@ -7,6 +7,8 @@
   "appearanceDescription": "ገጽታ፣ ቀለሞች እና ክልሎች",
   "structure": "የገጽ ረቂቅ",
   "structureDescription": "ገጾችን ጨምር፣ እንደገና አስተካክል እና አስገባ",
+  "trash": "መጣያ",
+  "trashDescription": "ባለፉት 30 ቀናት የተሰረዙ ገጾችን መልስ",
   "content": "ይዘት",
   "contentDescription": "በገጾች ላይ ፈልግ፣ አጣራ እና ተካ",
   "reports": "ዳሽቦርድ",
@@ -45,6 +47,7 @@
   "palette": "ቀለማት",
   "branding": "የምርት ስም",
   "regions": "አካባቢዎች",
+  "regionsDescription": "እያንዳንዱ ክልል ምን እንደሚያሳይ፣ እና የት",
   "aboutCommunity": "HAX እና ማህበረሰብ",
   "aboutTutorials": "አጋዥ ስልጠናዎች እና መመሪያዎች",
   "aboutApi": "የኤፒአይ አገናኞች",
@@ -53,8 +56,8 @@
   "viewsShow": "አሳይ",
   "viewsFilter": "አጣራ",
   "viewsSort": "ደርድር",
-  "featuresCms": "የCMS ችሎታዎች",
-  "featuresEditor": "የአርታኢ ችሎታዎች",
+  "featuresCms": "CMS",
+  "featuresEditor": "አርታዒ",
   "import": "አስመጣ",
   "exportPage": "ይህን ገጽ ላክ",
   "exportSite": "ይህን ድረ-ገጽ ላክ",
@@ -102,5 +105,7 @@
   "leaveDescription": "አሁን ከወጡ፣ አስቀድመው ካላስቀመጧቸው እነዚህ ለውጦች ይጠፋሉ።",
   "stay": "ቆይ",
   "discardAndLeave": "ጣል እና ውጣ",
-  "saveAndLeave": "አስቀምጥ እና ውጣ"
+  "saveAndLeave": "አስቀምጥ እና ውጣ",
+  "toolbar": "የመሣሪያ አሞሌ",
+  "siteInfo": "የጣቢያ መረጃ"
 }

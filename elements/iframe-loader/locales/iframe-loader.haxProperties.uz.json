@@ -20,6 +20,33 @@
         "title": "Kenglik",
         "description": "Iframe kengligi."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Formalarga ruxsat berish",
+        "description": "Joylashtirilgan sahifaga formalarni yuborishga ruxsat berish."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Qalqib chiquvchi oynalarga ruxsat berish",
+        "description": "Joylashtirilgan sahifaga qalqib chiquvchi oynalar va yangi varaqlarni ochishga ruxsat berish."
+      },
+      {
+        "property": "allowModals",
+        "title": "Dialoglarga ruxsat berish",
+        "description": "Joylashtirilgan sahifaga ogohlantirish, tasdiqlash va chop etish dialoglarini ko‘rsatishga ruxsat berish."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Yuklab olishlarga ruxsat berish",
+        "description": "Joylashtirilgan sahifaga fayllarni yuklab olishga ruxsat berish."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Bu kompyuterdagi ilovalarga ruxsat berish",
+        "description": "Joylashtirilgan sahifaga tashrif buyuruvchining o‘z kompyuteri yoki tarmog‘idagi ilovalarga, masalan, mahalliy sun’iy intellektga murojaat qilishni so‘rashga ruxsat berish. Brauzer avval tashrif buyuruvchidan so‘raydi."
+      }
     ]
   }
 }

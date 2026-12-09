@@ -70,6 +70,11 @@
         "description": "E pagine micca publicate sò piattate à l'utilizatori finali."
       },
       {
+        "property": "hideInMenu",
+        "title": "Piattà in u menu",
+        "description": "Lascià sta pagina fora di i menu è di a navigazione. À u cuntrariu di a disattivazione di a publicazione, a pagina ferma publica è s'apre per chiunque hà u so URL."
+      },
+      {
         "property": "locked",
         "title": "Bloccà a pagina",
         "description": "Bloccà o sbluccà tutti l'elementi di sta pagina."
@@ -85,27 +90,42 @@
         "description": "Slug di l'URL di sta pagina."
       },
       {
+        "property": "description",
+        "title": "Descrizzione",
+        "description": "Descrizzione aduprata in e cullezzione è per l'ottimisazione per i mutori di ricerca."
+      },
+      {
         "property": "image",
         "title": "Media",
         "description": "Media chì riprisenta a pagina, adupratu in certi temi è vedute."
       },
       {
-        "property": "parent",
-        "title": "Parente",
-        "description": "Percorsu di a pagina parente."
+        "property": "hideTitle",
+        "title": "Piattà u titulu di a pagina",
+        "description": "U titulu di a pagina si vede per difettu. Piattatelu quandu a pagina principia cù u so propiu titulu, cum'è un bandera hero."
+      },
+      {
+        "property": "icon",
+        "title": "Icona",
+        "description": "Icona assuciata à sta pagina in u situ."
+      },
+      {
+        "property": "accentColor",
+        "title": "Culore d'accentu",
+        "description": "Culore assuciatu à sta pagina in u situ."
       },
       {
         "property": "noderefs",
-        "title": "Cuntenutu cunnessu",
-        "description": "Pagine cunnesse à sta pagina."
+        "title": "Cuntenutu ligatu",
+        "description": "Pagine ligate à sta pagina."
+      },
+      {
+        "property": "parent",
+        "title": "Parente",
+        "description": "Percorsu di a pagina parente."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Discrizzione",
-        "description": "Discrizzione aduprata in e cullezzione è per l'ottimizazione per i mutori di ricerca."
-      },
       {
         "property": "entityType",
         "title": "Tipu d'entità",
@@ -116,6 +136,21 @@
           "taxonomyTerm": "Termine di tassunumia",
           "region": "Regione"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Tema di a pagina",
+        "description": "Rimpiazzà u tema solu per sta pagina."
+      },
+      {
+        "property": "author",
+        "title": "Autore",
+        "description": "Nome d'utilizatore di l'ultima persona chì hà mudificatu sta pagina."
+      },
+      {
+        "property": "description",
+        "title": "Discrizzione",
+        "description": "Discrizzione aduprata in e cullezzione è per l'ottimizazione per i mutori di ricerca."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Ordine",
         "description": "Ordine rispettu à e pagine surelle."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Tema di a pagina",
-        "description": "Rimpiazzà u tema solu per sta pagina."
-      },
-      {
-        "property": "author",
-        "title": "Autore",
-        "description": "Nome d'utilizatore di l'ultima persona chì hà mudificatu sta pagina."
       }
     ]
   }

@@ -25,7 +25,7 @@
       {
         "property": "imgKeyword",
         "title": "Palavra-chave da imagem",
-        "description": "Palavra-chave para imagem aleatória. Substituída pela origem da imagem."
+        "description": "Palavra exibida em uma imagem de espaço reservado quando não há Fonte da imagem. Substituída pela Fonte da imagem."
       },
       {
         "property": "typeOfAction",

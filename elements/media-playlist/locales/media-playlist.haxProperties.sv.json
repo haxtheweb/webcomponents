@@ -4,7 +4,59 @@
     "description": "En spellista som visar video- och ljudspelare i en layout med spelare och sidofält."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Rubrik för titelkort",
+        "description": "Visar titelkortet; lämna rubrik, text och bild tomma för inget titelkort."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Text för titelkort"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Bild för titelkort"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Bildbeskrivning för titelkort",
+        "description": "Vad bilden visar; tom när den är dekoration."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Knapp för titelkort",
+        "description": "Tomt blir \"Nu börjar vi\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Rubrik för slutkort",
+        "description": "Visar slutkortet; lämna rubrik, text och bild tomma för inget slutkort."
+      },
+      {
+        "property": "endCardText",
+        "title": "Text för slutkort"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Bild för slutkort"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Bildbeskrivning för slutkort",
+        "description": "Vad bilden visar; tom när den är dekoration."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Länk för slutkort",
+        "description": "Vart man går härnäst. Tomt: knappen startar om spellistan."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Knapp för slutkort",
+        "description": "Tomt blir \"Fortsätt\" med en länk, annars \"Börja om\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

@@ -33,13 +33,23 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "Mendatar",
+        "description": "Letakkan imej di sebelah teks dan bukan di atasnya."
+      },
+      {
+        "property": "clickable",
+        "title": "Seluruh kad ialah pautan",
+        "description": "Jadikan seluruh kad sebagai pautan dan sembunyikan butang. Memerlukan pautan."
+      },
+      {
         "property": "label",
         "title": "Label",
         "description": "Label butang."
       },
       {
         "property": "noArrow",
-        "title": "Tanpa Anak Panah",
+        "title": "Tiada anak panah",
         "description": "Sembunyikan anak panah butang."
       },
       {
@@ -52,30 +62,6 @@
           "_top": "Tetingkap teratas - _top",
           "_parent": "Tetingkap induk - _parent"
         }
-      },
-      {
-        "title": "Tiada Anak Panah",
-        "description": "Sembunyikan anak panah butang."
-      },
-      {
-        "title": "Pautan: sasaran",
-        "description": "Tempat untuk membuka pautan.",
-        "options": {
-          "": "Tetingkap yang sama",
-          "_blank": "Tetingkap baharu - _blank",
-          "_top": "Tetingkap atas - _top",
-          "_parent": "Tetingkap induk - _parent"
-        }
-      },
-      {
-        "property": "horizontal",
-        "title": "Mendatar",
-        "description": "Letakkan imej di sebelah teks dan bukan di atasnya."
-      },
-      {
-        "property": "clickable",
-        "title": "Seluruh kad ialah pautan",
-        "description": "Jadikan seluruh kad sebagai pautan dan sembunyikan butang. Memerlukan pautan."
       }
     ],
     "developer": [

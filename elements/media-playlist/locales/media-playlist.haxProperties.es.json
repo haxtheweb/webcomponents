@@ -4,7 +4,59 @@
     "description": "Una lista de reproducción que presenta reproductores de vídeo y audio con un diseño de reproductor y barra lateral."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Encabezado de la tarjeta de título",
+        "description": "Muestra la tarjeta de título; deja vacíos el encabezado, el texto y la imagen para no mostrarla."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Texto de la tarjeta de título"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Imagen de la tarjeta de título"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Descripción de la imagen de la tarjeta de título",
+        "description": "Lo que muestra la imagen; vacío si es decorativa."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Botón de la tarjeta de título",
+        "description": "Si está vacío: «Empecemos»."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Encabezado de la tarjeta final",
+        "description": "Muestra la tarjeta final; deja vacíos el encabezado, el texto y la imagen para no mostrarla."
+      },
+      {
+        "property": "endCardText",
+        "title": "Texto de la tarjeta final"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Imagen de la tarjeta final"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Descripción de la imagen de la tarjeta final",
+        "description": "Lo que muestra la imagen; vacío si es decorativa."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Enlace de la tarjeta final",
+        "description": "Adónde ir después. Vacío: el botón vuelve a empezar la lista de reproducción."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Botón de la tarjeta final",
+        "description": "Si está vacío: «Continuar» con un enlace; si no, «Empezar de nuevo»."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",
