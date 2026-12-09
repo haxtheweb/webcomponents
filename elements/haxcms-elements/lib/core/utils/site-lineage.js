@@ -15,6 +15,7 @@
 // - attribution is opt in (metadata.site.settings.attribution): a site that
 //   hasn't turned it on is never asked for its lineage.
 import { regionsFromSiteApi } from "./site-regions.js";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 
 // the site API route for the lineage, relative to the site's base
 const LINEAGE_ROUTE = "x/api/v1/lineage";
@@ -27,11 +28,12 @@ export const ATTRIBUTION_REGION = "footerPrimary";
 const isObject = (value) =>
   !!value && typeof value === "object" && !Array.isArray(value);
 
+// an http(s) address, through the shared URL sanitizer, or ""
 function webAddress(value) {
   try {
     const url = new URL(String(value));
     return url.protocol === "http:" || url.protocol === "https:"
-      ? url.href
+      ? sanitizeURLValue(url.href, "")
       : "";
   } catch {
     return "";
@@ -117,7 +119,7 @@ function link(doc, url, text, rel) {
     return doc.createTextNode(text);
   }
   const a = doc.createElement("a");
-  a.setAttribute("href", address);
+  a.setAttribute("href", sanitizeURLValue(address, ""));
   if (rel) {
     a.setAttribute("rel", rel);
   }
