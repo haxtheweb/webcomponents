@@ -47,5 +47,6 @@
   "fieldAddress": "Indirizz",
   "editPageDetails": "Editja d-dettalji tal-paġna",
   "gotIt": "Fhimt",
-  "pageDetailsAnnounce": "Modalità ta' editjar. Id-dettalji tal-paġna issa jintwerew bejn it-titlu u l-kontenut. Agħżilhom biex tbiddel it-titlu, l-istatus, is-serratura, it-tikketti u l-indirizz."
+  "pageDetailsAnnounce": "Modalità ta' editjar. Id-dettalji tal-paġna issa jintwerew bejn it-titlu u l-kontenut. Agħżilhom biex tbiddel it-titlu, l-istatus, is-serratura, it-tikketti u l-indirizz.",
+  "savePageAsTemplate": "Issejvja l-paġna bħala mudell"
 }

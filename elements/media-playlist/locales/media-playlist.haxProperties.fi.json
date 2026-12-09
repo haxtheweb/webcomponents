@@ -4,7 +4,59 @@
     "description": "Soittolista, joka esittää video- ja äänisoittimet soitin + sivupalkki -asettelussa."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Aloituskortin otsikko",
+        "description": "Näyttää aloituskortin; jätä otsikko, teksti ja kuva tyhjiksi, jos et halua sitä."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Aloituskortin teksti"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Aloituskortin kuva"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Aloituskortin kuvan kuvaus",
+        "description": "Mitä kuvassa näkyy; tyhjä, jos se on koriste."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Aloituskortin painike",
+        "description": "Tyhjänä ”Aloitetaan”."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Loppukortin otsikko",
+        "description": "Näyttää loppukortin; jätä otsikko, teksti ja kuva tyhjiksi, jos et halua sitä."
+      },
+      {
+        "property": "endCardText",
+        "title": "Loppukortin teksti"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Loppukortin kuva"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Loppukortin kuvan kuvaus",
+        "description": "Mitä kuvassa näkyy; tyhjä, jos se on koriste."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Loppukortin linkki",
+        "description": "Minne mennä seuraavaksi. Tyhjänä: painike aloittaa soittolistan alusta."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Loppukortin painike",
+        "description": "Tyhjänä ”Jatka”, jos linkki on annettu, muuten ”Aloita alusta”."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

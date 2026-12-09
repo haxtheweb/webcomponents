@@ -11,9 +11,28 @@
         "description": "Ju fáìlì .pptx sílẹ̀, a ó sì yí i padà sí àkójọ sílàìdì láìfọwọ́yí. A ó ṣètò pápá yìí sí ọ̀nà deck.json tó jáde."
       },
       {
+        "property": "narration",
+        "title": "Ìsọ̀rọ̀sí",
+        "description": "Gba ohùn sílẹ̀ tàbí gbé ohun tí o ń sọ lórí ìfàwòrán kọ̀ọ̀kan sókè, pẹ̀lú fáìlì àkọlé WebVTT àṣàyàn. Fi ìfàwòrán kan sílẹ̀ ní òfo bí ó bá ṣàlàyé ara rẹ̀."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Ìṣẹ́jú-àáyá lórí sílàìdì tí kò ní àsọyé",
+        "description": "Bí sílàìdì tí kò ní nǹkan tí a gbà sílẹ̀ yóò ṣe pẹ́ tó nígbà tí ìdánilẹ́kọ̀ọ́ bá ń ṣiṣẹ́. 10 nígbà tí a bá fi sílẹ̀ ní òfo."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Ìṣètò àsọyé",
+        "description": "Ibi tí ẹ̀rọ àsọyé wà: nísàlẹ̀ sílàìdì, tàbí lẹ́gbẹ̀ẹ́ rẹ̀ lórí ojú-ìbojú gbòòrò àti ní ojú-ìbojú kíkún. Àwọn akẹ́kọ̀ọ́ lè yí i padà láti Ìṣètò.",
+        "options": {
+          "below": "Nísàlẹ̀ sílàìdì",
+          "side": "Lẹ́gbẹ̀ẹ́ sílàìdì"
+        }
+      },
+      {
         "property": "deckId",
         "title": "ID àkójọ sílàìdì",
-        "description": "A nílò rẹ̀ nìkan tí ojú-ewé kan bá ní ju àkójọ kan lọ, kí àwọn ìjápọ̀ sílàìdì lè yàtọ̀ síra"
+        "description": "A nílò rẹ̀ nìkan nígbà tí ojú-ìwé bá ní ju àkójọ sílàìdì kan lọ, kí ìjápọ̀ sílàìdì lè yàtọ̀ síra"
       }
     ],
     "advanced": [

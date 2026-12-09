@@ -7,6 +7,8 @@
   "appearanceDescription": "Kaupapa, tae me ngā rohe",
   "structure": "Hanganga",
   "structureDescription": "Tāpiri, whakaraupapa anō me te whakauru i ngā whārangi",
+  "trash": "Para",
+  "trashDescription": "Whakaorangia ngā whārangi i mukua i ngā rā 30 kua hipa",
   "content": "Ihirangi",
   "contentDescription": "Rapu, tātari me te whakakapi puta noa i ngā whārangi",
   "reports": "Papatohu",
@@ -45,6 +47,7 @@
   "palette": "Paleti",
   "branding": "Tohu hokohoko",
   "regions": "Ngā rohe",
+  "regionsDescription": "Te mea e whakaaturia ana e ia rohe, me hea",
   "aboutCommunity": "HAX me te hapori",
   "aboutTutorials": "Ngā akoranga me ngā aratohu",
   "aboutApi": "Ngā hononga API",
@@ -53,8 +56,8 @@
   "viewsShow": "Whakaatu",
   "viewsFilter": "Tātari",
   "viewsSort": "Whakaraupapa",
-  "featuresCms": "Ngā āhuatanga CMS",
-  "featuresEditor": "Ngā āhuatanga kaiwhakatika",
+  "featuresCms": "CMS",
+  "featuresEditor": "Ētita",
   "import": "Kawemai",
   "exportPage": "Kaweake i tēnei whārangi",
   "exportSite": "Kaweake i tēnei pae",
@@ -102,5 +105,7 @@
   "leaveDescription": "Mēnā ka wehe koe i āianei, ka ngaro ēnei huringa ki te kore koe e tiaki i te tuatahi.",
   "stay": "Noho",
   "discardAndLeave": "Whakarere ā, wehe atu",
-  "saveAndLeave": "Tiaki ā, wehe atu"
+  "saveAndLeave": "Tiaki ā, wehe atu",
+  "toolbar": "Paeutauta",
+  "siteInfo": "Mōhiohio pae"
 }

@@ -115,6 +115,7 @@
   "movingPage": "Przenoszenie {title}",
   "newBadge": "Nowa",
   "nothingAbove": "Nad {title} nie ma strony na tym samym poziomie, w której można ją umieścić.",
+  "tooDeep": "Strony można zagnieżdżać maksymalnie na {max} poziomach.",
   "nudgeDone": "Zakończ przenoszenie",
   "options": "Opcje",
   "outdented": "{title} przesunięto o poziom wyżej",

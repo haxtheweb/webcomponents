@@ -1,0 +1,17 @@
+{
+  "title": "报告缺失的页面",
+  "tried": "你尝试访问的地址",
+  "cameFrom": "你从哪里来",
+  "cameFromNone": "手动输入，或来自其他网站的链接",
+  "pointedAt": "将你带到这里的链接",
+  "pointHelp": "可选：开启镜头后，点按你所跟随的链接或菜单项。",
+  "pointNone": "尚未选择",
+  "clearPick": "清除",
+  "lookingFor": "你在找什么？",
+  "lookingHelp": "简单几句话就能帮助修复问题的人。",
+  "send": "在 GitHub 上打开报告",
+  "sendHelpSite": "在此站点的仓库中新建一个问题。发送前你可以先查看。",
+  "sendHelpHax": "在 haxtheweb/issues 中新建一个问题。发送前你可以先查看。",
+  "already": "已经报告过了？",
+  "picked": "已选择：{what}"
+}

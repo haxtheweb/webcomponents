@@ -1,0 +1,17 @@
+{
+  "timeline": "Ára rysýi",
+  "events": "mba'e oikova'ekue",
+  "bands": "Tysýi",
+  "slides": "Diapositiva-kuéra",
+  "list": "Lista",
+  "views": "Ára rysýi jehecha",
+  "previous": "Mboyvegua",
+  "next": "Upeigua",
+  "zoomIn": "Embotuichave",
+  "zoomOut": "Emomichĩve",
+  "overview": "Ára rysýi tuichakue",
+  "detail": "Ára rysýi mba'e'i",
+  "eventOf": "Mba'e oikova'ekue {n} {total} apytégui",
+  "noEvents": "Embojoapy peteĩ lista mba'e oikova'ekuégui, peteĩteĩ ára reheve peteĩ time elemento-pe ha peteĩ titulo reheve.",
+  "bce": "Cristo mboyve"
+}

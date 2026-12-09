@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "Picha",
+        "description": "Picha ya SVG ambayo hotspot zinaelekeza."
+      },
+      {
         "property": "label",
         "title": "Lebo",
         "description": "Lebo ya ramani ya picha."
       },
       {
         "property": "hotspotDetails",
-        "title": "Maelezo ya maeneo shirikishi",
-        "description": "Maeneo shirikishi kwenye ramani ya picha."
-      },
-      {
-        "title": "Maelezo ya maeneo",
-        "description": "Maeneo shirikishi kwenye ramani ya picha."
-      },
-      {
-        "property": "src",
-        "title": "Picha",
-        "description": "Picha ya SVG ambayo maeneo maalum yanaelekeza."
+        "title": "Maelezo ya hotspot",
+        "description": "Hotspot shirikishi kwenye ramani ya picha."
       }
     ]
   }

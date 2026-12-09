@@ -20,6 +20,33 @@
         "title": "幅",
         "description": "iframeの幅。"
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "フォームを許可",
+        "description": "埋め込みページにフォームの送信を許可します。"
+      },
+      {
+        "property": "allowPopups",
+        "title": "ポップアップを許可",
+        "description": "埋め込みページにポップアップと新しいタブを開くことを許可します。"
+      },
+      {
+        "property": "allowModals",
+        "title": "ダイアログを許可",
+        "description": "埋め込みページに警告、確認、印刷のダイアログ表示を許可します。"
+      },
+      {
+        "property": "allowDownloads",
+        "title": "ダウンロードを許可",
+        "description": "埋め込みページにファイルのダウンロードを許可します。"
+      },
+      {
+        "property": "localNetwork",
+        "title": "このコンピューターのアプリを許可",
+        "description": "埋め込みページが、訪問者自身のコンピューターやネットワーク上のアプリ（ローカル AI など）へのアクセスを要求できるようにします。ブラウザーが先に訪問者に確認します。"
+      }
     ]
   }
 }

@@ -25,7 +25,7 @@
       {
         "property": "imgKeyword",
         "title": "Kata Kunci Gambar",
-        "description": "Kata kunci gambar acak. Digantikan oleh Sumber Gambar."
+        "description": "Kata yang ditampilkan pada gambar placeholder jika tidak ada Sumber Gambar. Ditimpa oleh Sumber Gambar."
       },
       {
         "property": "typeOfAction",

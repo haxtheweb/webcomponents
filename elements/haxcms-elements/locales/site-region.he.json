@@ -1,0 +1,11 @@
+{
+  "header": "כותרת עליונה",
+  "sidebarFirst": "סרגל צד ראשון",
+  "sidebarSecond": "סרגל צד שני",
+  "contentTop": "מעל התוכן",
+  "contentBottom": "מתחת לתוכן",
+  "footerPrimary": "כותרת תחתונה",
+  "footerSecondary": "כותרת תחתונה שנייה",
+  "editRegion": "עריכת {region}",
+  "addToRegion": "הוספה ל{region}"
+}

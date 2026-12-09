@@ -236,5 +236,12 @@
   "updates": "Zvivandudzo",
   "uploaded": "Zvakaapurodwa",
   "uploads": "Zvakaapurodwa",
-  "warningsCount": "Yambiro {count}"
+  "warningsCount": "Yambiro {count}",
+  "extend": "Wedzera",
+  "plugins": "Zviwedzerwa",
+  "pluginsDescription": "Batidza uye dzima zviwedzerwa",
+  "pluginsIntro": "Zviwedzerwa zvinowedzera zvimiro kuHAXcms. Kubatidza chimwe kunobatidzawo zvachinoda; unoongorora shanduko yega yega isati yachengetedzwa.",
+  "suppliers": "Vapakuri",
+  "suppliersDescription": "Isa kubva kuvapakuri vanovimbwa",
+  "suppliersIntro": "Nzvimbo dzinovimbwa dzekuisa zviwedzerwa, Kits nemadingindira kubva, uye zvavanopa."
 }

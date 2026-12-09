@@ -33,9 +33,19 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "Üfüqi",
+        "description": "Şəkli mətnin üstündə deyil, yanında yerləşdir."
+      },
+      {
+        "property": "clickable",
+        "title": "Bütün kart keçiddir",
+        "description": "Bütün kartı keçid et və düyməni gizlət. Keçid tələb olunur."
+      },
+      {
         "property": "label",
         "title": "Etiket",
-        "description": "Düymənin etiketi."
+        "description": "Düymə etiketi."
       },
       {
         "property": "noArrow",
@@ -52,30 +62,6 @@
           "_top": "Üst pəncərə - _top",
           "_parent": "Ana pəncərə - _parent"
         }
-      },
-      {
-        "title": "Oxsuz",
-        "description": "Düymənin oxunu gizlət."
-      },
-      {
-        "title": "Keçid: hədəf",
-        "description": "Keçidin harada açılacağı.",
-        "options": {
-          "": "Eyni pəncərə",
-          "_blank": "Yeni pəncərə - _blank",
-          "_top": "Üst pəncərə - _top",
-          "_parent": "Valideyn pəncərə - _parent"
-        }
-      },
-      {
-        "property": "horizontal",
-        "title": "Üfüqi",
-        "description": "Şəkli mətnin üstündə deyil, yanında yerləşdirin."
-      },
-      {
-        "property": "clickable",
-        "title": "Bütün kart linkdir",
-        "description": "Bütün kartı link edin və düyməni gizlədin. Link tələb olunur."
       }
     ],
     "developer": [

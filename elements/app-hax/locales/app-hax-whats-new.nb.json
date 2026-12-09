@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Hva er nytt",
+  "whatsNewIn": "Hva er nytt i HAX {version}",
+  "didYouKnow": "Visste du?",
+  "close": "Lukk",
+  "entryOf": "{step} av {total}",
+  "goToEntry": "Gå til {step}: {title}",
+  "next": "Neste",
+  "back": "Tilbake",
+  "done": "Ferdig",
+  "nothingNew": "Ingenting nytt ennå. Sjekk igjen etter neste oppdatering.",
+  "noTips": "Ingen tips ennå.",
+  "opensInNewTab": "{title} (åpnes i en ny fane)"
+}

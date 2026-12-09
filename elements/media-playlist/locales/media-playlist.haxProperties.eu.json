@@ -4,7 +4,59 @@
     "description": "Bideo- eta audio-erreproduzigailuak erreproduzigailu + alboko barra diseinuan aurkezten dituen erreprodukzio-zerrenda."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Hasierako txartelaren izenburua",
+        "description": "Hasierako txartela erakusten du; utzi izenburua, testua eta irudia hutsik txartelik ez izateko."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Hasierako txartelaren testua"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Hasierako txartelaren irudia"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Hasierako txartelaren irudiaren deskribapena",
+        "description": "Irudiak erakusten duena; hutsik apaingarria denean."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Hasierako txartelaren botoia",
+        "description": "Hutsik: «Has gaitezen»."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Amaierako txartelaren izenburua",
+        "description": "Amaierako txartela erakusten du; utzi izenburua, testua eta irudia hutsik txartelik ez izateko."
+      },
+      {
+        "property": "endCardText",
+        "title": "Amaierako txartelaren testua"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Amaierako txartelaren irudia"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Amaierako txartelaren irudiaren deskribapena",
+        "description": "Irudiak erakusten duena; hutsik apaingarria denean."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Amaierako txartelaren esteka",
+        "description": "Nora joan hurrengo. Hutsik: botoiak erreprodukzio-zerrenda hasieratik abiatzen du."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Amaierako txartelaren botoia",
+        "description": "Hutsik: «Jarraitu» esteka badago, bestela «Hasi berriro»."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

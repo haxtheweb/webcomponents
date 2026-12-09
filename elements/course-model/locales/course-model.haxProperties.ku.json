@@ -6,14 +6,14 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "sernav",
-        "description": "Sernavê ku li jora modela dersê tê nîşandan."
+        "property": "title",
+        "title": "title",
+        "description": "Sernivîsa ku li ser modela kursê tê nîşandan."
       },
       {
         "property": "src",
         "title": "src",
-        "description": "Navnîşana pela modela 3D (.glb an .gltf) ji bo nîşandanê."
+        "description": "Navnîşana pelê modela 3D (.glb an .gltf) ya ku were nîşandan."
       },
       {
         "property": "alt",
@@ -21,21 +21,20 @@
         "description": "Modela 3D ji bo kesên ku nikarin wê bibînin rave bike."
       },
       {
-        "title": "Qada agahiyê"
+        "slot": "",
+        "title": "Qada agahiyan"
       },
       {
-        "title": "Qada hûrgiliyan"
+        "slot": "detail",
+        "title": "Qada hûrguliyan"
       },
       {
+        "slot": "animation",
         "title": "Qada anîmasyonê"
       },
       {
-        "title": "Qada Kontrola Zanînê"
-      },
-      {
-        "property": "title",
-        "title": "Sernav",
-        "description": "Sernavê ku li ser modela kursê tê nîşandan."
+        "slot": "check",
+        "title": "Qada kontrola zanînê"
       }
     ],
     "advanced": [

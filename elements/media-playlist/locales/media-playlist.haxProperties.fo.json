@@ -4,7 +4,59 @@
     "description": "Ein spælilisti, sum vísir video- og ljóðspælarar í einum spælara + síðubjálka sniði."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Yvirskrift á byrjunarkorti",
+        "description": "Vísir byrjunarkortið; lat yvirskrift, tekst og mynd vera tóm fyri einki kort."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Tekstur á byrjunarkorti"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Mynd á byrjunarkorti"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Lýsing av mynd á byrjunarkorti",
+        "description": "Hvat myndin vísir; tómt, tá hon er prýði."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Knøttur á byrjunarkorti",
+        "description": "Tómt er „Lat okkum byrja“."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Yvirskrift á endakorti",
+        "description": "Vísir endakortið; lat yvirskrift, tekst og mynd vera tóm fyri einki kort."
+      },
+      {
+        "property": "endCardText",
+        "title": "Tekstur á endakorti"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Mynd á endakorti"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Lýsing av mynd á endakorti",
+        "description": "Hvat myndin vísir; tómt, tá hon er prýði."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Leinki á endakorti",
+        "description": "Hvar fara næst. Tómt: knøtturin byrjar spælilistan av nýggjum."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Knøttur á endakorti",
+        "description": "Tómt er „Halt áfram“ við leinki, annars „Byrja av nýggjum“."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

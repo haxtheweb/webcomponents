@@ -12,13 +12,9 @@
     ],
     "advanced": [
       {
+        "slot": "",
         "title": "Verouderde iframe-insluitcode",
         "description": "Alleen voor oudere inhoud die een H5P-iframe van een andere site insluit. Laat leeg als hierboven een .h5p-bestand is ingesteld."
-      },
-      {
-        "slot": "",
-        "description": "Upload of koppel een .h5p-bestand. Het wordt in de browser uitgepakt; er is geen H5P-server nodig.",
-        "title": "H5P-bestand"
       }
     ]
   }

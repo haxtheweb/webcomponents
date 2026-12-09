@@ -1,0 +1,15 @@
+{
+  "mySettings": "Meine Einstellungen",
+  "views": "Anzeigen",
+  "character": "Figur",
+  "privacy": "Datenschutz",
+  "savedOnThisBrowser": "In diesem Browser gespeichert",
+  "save": "Speichern",
+  "cancel": "Abbrechen",
+  "characterSaved": "Figur gespeichert.",
+  "withdrawConfirm": "Alle Datenschutzentscheidungen widerrufen?",
+  "withdrawDetail": "Jeder Dienst fragt wieder zuerst: Videos, Karten und andere Einbettungen fragen erneut, bevor sie laden.",
+  "withdrawAll": "Alle Entscheidungen widerrufen",
+  "privacyWithdrawn": "Datenschutzentscheidungen widerrufen. Jeder Dienst fragt erneut.",
+  "settingsCleared": "Gespeicherte Einstellungen gelöscht. HAX ist in diesem Browser wieder im Ausgangszustand."
+}

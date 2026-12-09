@@ -7,5 +7,21 @@
   "previousItem": "Item anterior",
   "nextItem": "Item seguinte",
   "fullScreen": "Tela cheia",
-  "exitFullScreen": "Sair da tela cheia"
+  "exitFullScreen": "Sair da tela cheia",
+  "previous": "Anterior",
+  "next": "Próximo",
+  "titleCardLabel": "Playlist · Início",
+  "endCardLabel": "Playlist · Fim",
+  "letsStart": "Vamos começar",
+  "startOver": "Recomeçar",
+  "continueOn": "Continuar",
+  "videosCount": "{count} vídeos",
+  "videosCountOne": "{count} vídeo",
+  "audioCount": "{count} clipes de áudio",
+  "audioCountOne": "{count} clipe de áudio",
+  "aboutLength": "cerca de {time}",
+  "hour": "hora",
+  "hours": "horas",
+  "minute": "minuto",
+  "minutes": "minutos"
 }

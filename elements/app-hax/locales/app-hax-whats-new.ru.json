@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Что нового",
+  "whatsNewIn": "Что нового в HAX {version}",
+  "didYouKnow": "А вы знали?",
+  "close": "Закрыть",
+  "entryOf": "{step} из {total}",
+  "goToEntry": "Перейти к шагу {step}: {title}",
+  "next": "Далее",
+  "back": "Назад",
+  "done": "Готово",
+  "nothingNew": "Пока ничего нового. Загляните после следующего обновления.",
+  "noTips": "Пока нет советов.",
+  "opensInNewTab": "{title} (откроется в новой вкладке)"
+}

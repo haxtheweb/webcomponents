@@ -8,29 +8,21 @@
       {
         "property": "question",
         "title": "Ìbéèrè",
-        "description": "Àkọlé Ìbéèrè."
+        "description": "Àkọlé ìbéèrè."
       },
       {
-        "property": "answers",
-        "title": "Àwọn ìdáhùn",
-        "description": "Ètò-ìtẹ̀léra àwọn ìdáhùn ni ó ń pinnu ọ̀wọ́ tó tọ́.",
+        "property": "layout",
+        "title": "Ìgbékalẹ̀",
+        "description": "Àkójọ: àwọn ìdáhùn tò lé ara wọn ní ìlà. Àwọn káàdì àwòrán: ìlà àwọn káàdì tí ń yí sí ìlà tuntun, ọ̀kọ̀ọ̀kan pẹ̀lú àwòrán rẹ̀ àti àwọn bọ́tìnnì láti gbé síwájú / sẹ́yìn.",
         "options": {
           "": "Àkójọ",
           "cards": "Àwọn káàdì àwòrán"
         }
       },
       {
+        "property": "answers",
         "title": "Àwọn ìdáhùn",
-        "description": "Ìtò ìdáhùn ló ń ṣàlàyé ìtẹ̀léra tó tọ̀nà."
-      },
-      {
-        "property": "layout",
-        "title": "Ìgbékalẹ̀",
-        "description": "Àtòjọ: àwọn ìdáhùn tò lé ara wọn ní ìlà. Káàdì àwòrán: ìlà káàdì tó ń bọ́ sí ìlà tuntun, ọ̀kọ̀ọ̀kan pẹ̀lú àwòrán rẹ̀ àti bọ́tìnnì ṣíwájú / sẹ́yìn.",
-        "options": {
-          "": "Àtòjọ",
-          "cards": "Káàdì àwòrán"
-        }
+        "description": "Ètò àwọn ìdáhùn ló ń pinnu ìtẹ̀léra tó tọ́."
       }
     ],
     "advanced": [

@@ -1,0 +1,17 @@
+{
+  "title": "E hōʻike i kahi ʻaoʻao nalowale",
+  "tried": "Ka helu wahi āu i hoʻāʻo ai",
+  "cameFrom": "Kahi āu i hele mai ai",
+  "cameFromNone": "Kikokiko ʻia, a i ʻole he loulou mai kahi pūnaewele ʻē aʻe",
+  "pointedAt": "Ka loulou i hoʻouna mai iā ʻoe i ʻaneʻi",
+  "pointHelp": "Koho: me ka aniani e hana ana, e kaomi i ka loulou a i ʻole ka mea papa kuhikuhi āu i hahai ai.",
+  "pointNone": "ʻAʻohe mea i koho ʻia i kēia manawa",
+  "clearPick": "Holoi",
+  "lookingFor": "He aha kāu e ʻimi nei?",
+  "lookingHelp": "Kōkua kekahi mau huaʻōlelo i ka mea nāna e hoʻoponopono.",
+  "send": "Wehe i ka hōʻike ma GitHub",
+  "sendHelpSite": "Wehe ʻo ia i kahi issue hou ma ka waihona o kēia pūnaewele. Hiki iā ʻoe ke nānā ma mua o ka hoʻouna ʻana.",
+  "sendHelpHax": "Wehe ʻo ia i kahi issue hou ma haxtheweb/issues. Hiki iā ʻoe ke nānā ma mua o ka hoʻouna ʻana.",
+  "already": "Ua hōʻike ʻia mua?",
+  "picked": "Koho ʻia: {what}"
+}

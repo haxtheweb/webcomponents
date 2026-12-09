@@ -12,13 +12,9 @@
     ],
     "advanced": [
       {
-        "title": "Ke kumu iframe kahiko",
-        "description": "No ka maʻamau kahiko wale nō e hoʻokomo ana i kahi iframe H5P mai kahi pūnaewele ʻē. E waiho i ka hakahaka inā ua hoʻonohonoho ʻia kahi waihona .h5p ma luna."
-      },
-      {
         "slot": "",
-        "description": "E hoʻouka a loulou paha i kahi waihona .h5p. Wehe ʻia ia i loko o ka polokalamu kele; ʻaʻole pono kahi kikowaena H5P.",
-        "title": "Waihona H5P"
+        "title": "Pāʻālua hoʻokomo iframe kahiko",
+        "description": "No ka ʻike kahiko wale nō e hoʻokomo ana i kekahi iframe H5P mai kekahi pūnaewele ʻē aʻe. E waiho hakahaka inā ua hoʻonohonoho ʻia kekahi faila .h5p ma luna."
       }
     ]
   }

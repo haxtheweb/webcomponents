@@ -20,6 +20,33 @@
         "title": "Ìbú",
         "description": "Ìbú iframe."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Gba fọ́ọ̀mù láàyè",
+        "description": "Jẹ́ kí ojú-ìwé tí a fi sínú fi fọ́ọ̀mù ránṣẹ́."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Gba pop-up láàyè",
+        "description": "Jẹ́ kí ojú-ìwé tí a fi sínú ṣí pop-up àti táàbù tuntun."
+      },
+      {
+        "property": "allowModals",
+        "title": "Gba àpótí ìjíròrò láàyè",
+        "description": "Jẹ́ kí ojú-ìwé tí a fi sínú fi àpótí ìkìlọ̀, ìjẹ́rìísí àti ìtẹ̀wé hàn."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Gba ìgbàsílẹ̀ láàyè",
+        "description": "Jẹ́ kí ojú-ìwé tí a fi sínú gba fáìlì sílẹ̀."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Gba àwọn áàpù lórí kọ̀ǹpútà yìí láàyè",
+        "description": "Jẹ́ kí ojú-ìwé tí a fi sínú béèrè láti dé àwọn áàpù lórí kọ̀ǹpútà tàbí nẹ́tíwọ̀ọ̀kì àlejò fúnra rẹ̀, bíi AI ìbílẹ̀. Ẹ̀rọ aṣàwákiri yóò kọ́kọ́ béèrè lọ́wọ́ àlejò."
+      }
     ]
   }
 }

@@ -16,7 +16,9 @@
           "xml": "XML",
           "json": "ຂໍ້ມູນ JSON",
           "yaml": "YAML",
-          "php": "PHP"
+          "php": "PHP",
+          "bash": "Shell (Bash)",
+          "text": "ຂໍ້ຄວາມທຳມະດາ"
         }
       },
       {

@@ -4,7 +4,59 @@
     "description": "Рӯйхати пахше, ки плеерҳои видео ва аудиоро дар тарҳбандии «плеер + панели паҳлуӣ» нишон медиҳад."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Сарлавҳаи корти унвон",
+        "description": "Корти унвонро нишон медиҳад; барои надоштани он сарлавҳа, матн ва тасвирро холӣ гузоред."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Матни корти унвон"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Тасвири корти унвон"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Тавсифи тасвири корти унвон",
+        "description": "Тасвир чиро нишон медиҳад; агар ороишӣ бошад, холӣ гузоред."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Тугмаи корти унвон",
+        "description": "Агар холӣ бошад, \"Биёед оғоз кунем\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Сарлавҳаи корти анҷом",
+        "description": "Корти анҷомро нишон медиҳад; барои надоштани он сарлавҳа, матн ва тасвирро холӣ гузоред."
+      },
+      {
+        "property": "endCardText",
+        "title": "Матни корти анҷом"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Тасвири корти анҷом"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Тавсифи тасвири корти анҷом",
+        "description": "Тасвир чиро нишон медиҳад; агар ороишӣ бошад, холӣ гузоред."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Пайванди корти анҷом",
+        "description": "Баъд ба куҷо рафтан. Агар холӣ бошад: тугма плейлистро аз нав оғоз мекунад."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Тугмаи корти анҷом",
+        "description": "Агар холӣ бошад, бо пайванд \"Идома додан\", вагарна \"Аз нав оғоз кардан\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

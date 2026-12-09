@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "Íomhá",
+        "description": "Íomhá SVG a dtaispeánann na pointí te uirthi."
+      },
+      {
         "property": "label",
         "title": "Lipéad",
         "description": "Lipéad don léarscáil íomhá."
       },
       {
         "property": "hotspotDetails",
-        "title": "Sonraí na spotaí te",
-        "description": "Na spotaí te idirghníomhacha ar an léarscáil íomhá."
-      },
-      {
-        "title": "Sonraí na spotaí te",
-        "description": "Na spotaí te idirghníomhacha ar an léarscáil íomhá."
-      },
-      {
-        "property": "src",
-        "title": "Íomhá",
-        "description": "Íomhá SVG a dtagraíonn na spotaí te di."
+        "title": "Sonraí an phointe te",
+        "description": "Na pointí te idirghníomhacha ar an léarscáil íomhá."
       }
     ]
   }

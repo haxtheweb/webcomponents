@@ -47,5 +47,6 @@
   "fieldAddress": "Adres",
   "editPageDetails": "Edytuj szczegóły strony",
   "gotIt": "Rozumiem",
-  "pageDetailsAnnounce": "Tryb edycji. Szczegóły strony są teraz wyświetlane między tytułem a treścią. Wybierz je, aby zmienić tytuł, stan, blokadę, tagi i adres."
+  "pageDetailsAnnounce": "Tryb edycji. Szczegóły strony są teraz wyświetlane między tytułem a treścią. Wybierz je, aby zmienić tytuł, stan, blokadę, tagi i adres.",
+  "savePageAsTemplate": "Zapisz stronę jako szablon"
 }

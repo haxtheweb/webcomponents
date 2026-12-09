@@ -7,5 +7,21 @@
   "previousItem": "Ankstesnis elementas",
   "nextItem": "Kitas elementas",
   "fullScreen": "Visas ekranas",
-  "exitFullScreen": "Išeiti iš viso ekrano"
+  "exitFullScreen": "Išeiti iš viso ekrano",
+  "previous": "Ankstesnis",
+  "next": "Toliau",
+  "titleCardLabel": "Grojaraštis · Pradžia",
+  "endCardLabel": "Grojaraštis · Pabaiga",
+  "letsStart": "Pradėkime",
+  "startOver": "Pradėti iš naujo",
+  "continueOn": "Tęsti",
+  "videosCount": "{count} vaizdo įrašai",
+  "videosCountOne": "{count} vaizdo įrašas",
+  "audioCount": "{count} garso įrašai",
+  "audioCountOne": "{count} garso įrašas",
+  "aboutLength": "apie {time}",
+  "hour": "valanda",
+  "hours": "valandos",
+  "minute": "minutė",
+  "minutes": "minutės"
 }

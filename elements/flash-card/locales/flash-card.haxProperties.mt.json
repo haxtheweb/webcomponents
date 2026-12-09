@@ -25,7 +25,7 @@
       {
         "property": "imgKeyword",
         "title": "Kelma ewlenija tal-immaġni",
-        "description": "Kelma ewlenija għal immaġni każwali. Tiġi sostitwita mis-Sors tal-immaġni."
+        "description": "Kelma murija fuq immaġni ta' riżerva meta ma jkunx hemm Sors tal-Immaġni. Is-Sors tal-Immaġni jieħu postha."
       },
       {
         "property": "typeOfAction",

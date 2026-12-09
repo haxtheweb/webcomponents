@@ -4,7 +4,59 @@
     "description": "Видео болон аудио тоглуулагчийг тоглуулагч + хажуугийн самбарын бүтцээр харуулах тоглуулах жагсаалт."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Гарчгийн картын гарчиг",
+        "description": "Гарчгийн картыг харуулна; хэрэггүй бол гарчиг, текст, зургийг хоосон үлдээнэ үү."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Гарчгийн картын текст"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Гарчгийн картын зураг"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Гарчгийн картын зургийн тайлбар",
+        "description": "Зураг юуг харуулж байгаа; чимэглэл бол хоосон."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Гарчгийн картын товч",
+        "description": "Хоосон бол \"Эхэлцгээе\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Төгсгөлийн картын гарчиг",
+        "description": "Төгсгөлийн картыг харуулна; хэрэггүй бол гарчиг, текст, зургийг хоосон үлдээнэ үү."
+      },
+      {
+        "property": "endCardText",
+        "title": "Төгсгөлийн картын текст"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Төгсгөлийн картын зураг"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Төгсгөлийн картын зургийн тайлбар",
+        "description": "Зураг юуг харуулж байгаа; чимэглэл бол хоосон."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Төгсгөлийн картын холбоос",
+        "description": "Дараа нь хаашаа очих. Хоосон бол: товч тоглуулах жагсаалтыг дахин эхлүүлнэ."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Төгсгөлийн картын товч",
+        "description": "Хоосон бол холбоостой үед \"Үргэлжлүүлэх\", эс бөгөөс \"Дахин эхлэх\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

@@ -47,5 +47,6 @@
   "fieldAddress": "Webcím",
   "editPageDetails": "Oldal részleteinek szerkesztése",
   "gotIt": "Értem",
-  "pageDetailsAnnounce": "Szerkesztési mód. Az oldal részletei most a cím és a tartalom között jelennek meg. Válassza ki őket a cím, az állapot, a zárolás, a címkék és a webcím módosításához."
+  "pageDetailsAnnounce": "Szerkesztési mód. Az oldal részletei most a cím és a tartalom között jelennek meg. Válassza ki őket a cím, az állapot, a zárolás, a címkék és a webcím módosításához.",
+  "savePageAsTemplate": "Oldal mentése sablonként"
 }

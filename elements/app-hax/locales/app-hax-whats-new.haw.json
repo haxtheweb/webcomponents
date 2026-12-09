@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Nā mea hou",
+  "whatsNewIn": "Nā mea hou ma HAX {version}",
+  "didYouKnow": "Ua ʻike anei ʻoe?",
+  "close": "Pani",
+  "entryOf": "{step} o {total}",
+  "goToEntry": "E hele i {step}: {title}",
+  "next": "Aʻe",
+  "back": "Hoʻi",
+  "done": "Pau",
+  "nothingNew": "ʻAʻohe mea hou i kēia manawa. E nānā hou ma hope o ka hōʻano hou aʻe.",
+  "noTips": "ʻAʻohe ʻōlelo aʻoaʻo i kēia manawa.",
+  "opensInNewTab": "{title} (wehe ʻia ma kahi pā hou)"
+}

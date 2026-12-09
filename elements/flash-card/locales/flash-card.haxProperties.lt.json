@@ -25,7 +25,7 @@
       {
         "property": "imgKeyword",
         "title": "Vaizdo raktažodis",
-        "description": "Atsitiktinio vaizdo raktažodis. Vaizdo šaltinis turi pirmenybę."
+        "description": "Žodis, rodomas ant pakaitinio vaizdo, kai nėra vaizdo šaltinio. Vaizdo šaltinis jį pakeičia."
       },
       {
         "property": "typeOfAction",

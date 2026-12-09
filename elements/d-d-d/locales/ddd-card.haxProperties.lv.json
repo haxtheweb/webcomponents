@@ -33,6 +33,16 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "Horizontāli",
+        "description": "Novietot attēlu blakus tekstam, nevis virs tā."
+      },
+      {
+        "property": "clickable",
+        "title": "Visa kartīte ir saite",
+        "description": "Padarīt visu kartīti par saiti un paslēpt pogu. Nepieciešama saite."
+      },
+      {
         "property": "label",
         "title": "Etiķete",
         "description": "Pogas etiķete."
@@ -48,34 +58,10 @@
         "description": "Kur atvērt saiti.",
         "options": {
           "": "Tas pats logs",
-          "_blank": "Jauns logs — _blank",
-          "_top": "Augšējais logs — _top",
-          "_parent": "Vecāklogs — _parent"
+          "_blank": "Jauns logs - _blank",
+          "_top": "Augšējais logs - _top",
+          "_parent": "Vecāklogs - _parent"
         }
-      },
-      {
-        "title": "Bez bultiņas",
-        "description": "Slēpt pogas bultiņu."
-      },
-      {
-        "title": "Saite: mērķis",
-        "description": "Kur atvērt saiti.",
-        "options": {
-          "": "Tajā pašā logā",
-          "_blank": "Jaunā logā - _blank",
-          "_top": "Augšējā logā - _top",
-          "_parent": "Vecāklogā - _parent"
-        }
-      },
-      {
-        "property": "horizontal",
-        "title": "Horizontāli",
-        "description": "Novietot attēlu blakus tekstam, nevis virs tā."
-      },
-      {
-        "property": "clickable",
-        "title": "Visa kartīte ir saite",
-        "description": "Padarīt visu kartīti par saiti un paslēpt pogu. Nepieciešama saite."
       }
     ],
     "developer": [

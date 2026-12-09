@@ -11,9 +11,28 @@
         "description": "Solte um arquivo .pptx e ele será convertido automaticamente em uma apresentação de slides. O campo recebe o caminho do deck.json resultante."
       },
       {
+        "property": "narration",
+        "title": "Narração",
+        "description": "Grave ou envie o que você diz em cada slide, com um arquivo de legendas WebVTT opcional. Deixe um slide vazio se ele se explica sozinho."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Segundos em slides sem narração",
+        "description": "Quanto tempo um slide sem nada gravado fica visível quando a aula é reproduzida. 10 quando deixado vazio."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Layout da narração",
+        "description": "Onde fica o player de narração: abaixo do slide ou ao lado dele em telas largas e em tela cheia. Os alunos podem alterar isso em Layout.",
+        "options": {
+          "below": "Abaixo do slide",
+          "side": "Ao lado do slide"
+        }
+      },
+      {
         "property": "deckId",
         "title": "ID da apresentação",
-        "description": "Necessário apenas quando uma página contém mais de uma apresentação, para que os links dos slides permaneçam distintos"
+        "description": "Necessário apenas quando uma página tem mais de uma apresentação, para que os links dos slides permaneçam distintos"
       }
     ],
     "advanced": [

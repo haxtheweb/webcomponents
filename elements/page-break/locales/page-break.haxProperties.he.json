@@ -70,6 +70,11 @@
         "description": "עמודים שלא פורסמו מוסתרים ממשתמשי הקצה."
       },
       {
+        "property": "hideInMenu",
+        "title": "הסתרה בתפריט",
+        "description": "השמטת דף זה מהתפריטים ומהניווט. בניגוד לביטול פרסום, הדף נשאר ציבורי ונפתח לכל מי שיש לו את ה־URL שלו."
+      },
+      {
         "property": "locked",
         "title": "נעילת העמוד",
         "description": "נעילה או ביטול נעילה של כל הרכיבים בעמוד זה."
@@ -85,37 +90,67 @@
         "description": "כתובת ה-URL המקוצרת של עמוד זה."
       },
       {
-        "property": "image",
-        "title": "מדיה",
-        "description": "מדיה המייצגת את העמוד, המשמשת בחלק מערכות הנושא והתצוגות."
-      },
-      {
-        "property": "parent",
-        "title": "הורה",
-        "description": "הנתיב של עמוד ההורה."
-      },
-      {
-        "property": "noderefs",
-        "title": "תוכן קשור",
-        "description": "עמודים הקשורים לעמוד זה."
-      }
-    ],
-    "developer": [
-      {
         "property": "description",
         "title": "תיאור",
         "description": "תיאור המשמש באוספים ובקידום אתרים במנועי חיפוש."
       },
       {
+        "property": "image",
+        "title": "מדיה",
+        "description": "מדיה המייצגת את העמוד, המשמשת בחלק מערכות הנושא והתצוגות."
+      },
+      {
+        "property": "hideTitle",
+        "title": "הסתרת כותרת הדף",
+        "description": "כותרת הדף מוצגת כברירת מחדל. הסתירו אותה כשהדף מתחיל בכותרת משלו, כמו באנר ראשי."
+      },
+      {
+        "property": "icon",
+        "title": "סמל",
+        "description": "הסמל המשויך לדף הזה באתר."
+      },
+      {
+        "property": "accentColor",
+        "title": "צבע הדגשה",
+        "description": "הצבע המשויך לדף הזה באתר."
+      },
+      {
+        "property": "noderefs",
+        "title": "תוכן קשור",
+        "description": "דפים הקשורים לדף הזה."
+      },
+      {
+        "property": "parent",
+        "title": "הורה",
+        "description": "הנתיב של עמוד ההורה."
+      }
+    ],
+    "developer": [
+      {
         "property": "entityType",
         "title": "סוג ישות",
         "description": "ברירת המחדל היא עמוד, אלא אם הוגדר אחרת.",
         "options": {
-          "page": "עמוד (ברירת מחדל)",
+          "page": "דף (ברירת מחדל)",
           "taxonomy": "טקסונומיה",
           "taxonomyTerm": "מונח טקסונומיה",
           "region": "אזור"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "ערכת נושא לעמוד",
+        "description": "עקיפת ערכת הנושא עבור עמוד זה בלבד."
+      },
+      {
+        "property": "author",
+        "title": "מחבר",
+        "description": "שם המשתמש של האדם האחרון ששינה את העמוד."
+      },
+      {
+        "property": "description",
+        "title": "תיאור",
+        "description": "תיאור המשמש באוספים ובקידום אתרים במנועי חיפוש."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "סדר",
         "description": "הסדר ביחס לעמודים אחים."
-      },
-      {
-        "property": "developerTheme",
-        "title": "ערכת נושא לעמוד",
-        "description": "עקיפת ערכת הנושא עבור עמוד זה בלבד."
-      },
-      {
-        "property": "author",
-        "title": "מחבר",
-        "description": "שם המשתמש של האדם האחרון ששינה את העמוד."
       }
     ]
   }

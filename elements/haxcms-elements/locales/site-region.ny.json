@@ -1,0 +1,11 @@
+{
+  "header": "Mutu",
+  "sidebarFirst": "Mbali yoyamba",
+  "sidebarSecond": "Mbali yachiwiri",
+  "contentTop": "Pamwamba pa zomwe zili",
+  "contentBottom": "Pansi pa zomwe zili",
+  "footerPrimary": "Phazi",
+  "footerSecondary": "Phazi lachiwiri",
+  "editRegion": "Sinthani {region}",
+  "addToRegion": "Onjezani ku {region}"
+}

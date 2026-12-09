@@ -70,6 +70,11 @@
         "description": "غیر شائع صفحے آخری صارفاں توں لکے رہندے نیں۔"
       },
       {
+        "property": "hideInMenu",
+        "title": "مینیو وچ لکاؤ",
+        "description": "ایس صفحے نوں مینیوآں تے نیویگیشن توں باہر رکھو۔ اَن پبلش کرن دے الٹ، صفحہ پبلک رہندا اے تے ایہدے URL والے ہر کسے لئی کھلدا اے۔"
+      },
+      {
         "property": "locked",
         "title": "صفحہ لاک کرو",
         "description": "ایس صفحے دے سارے عنصر لاک یا ان لاک کرو۔"
@@ -85,27 +90,42 @@
         "description": "ایس صفحے دا URL سلگ۔"
       },
       {
+        "property": "description",
+        "title": "تفصیل",
+        "description": "کلیکشناں تے سرچ انجن آپٹیمائزیشن وچ ورتیا جان والا ویروا۔"
+      },
+      {
         "property": "image",
         "title": "میڈیا",
         "description": "صفحے دی نمائندگی کرن والا میڈیا، کجھ تھیماں تے ویوز وچ ورتیا جاندا اے۔"
       },
       {
-        "property": "parent",
-        "title": "پیرنٹ",
-        "description": "پیرنٹ صفحے دا راہ۔"
+        "property": "hideTitle",
+        "title": "صفحے دا سرناواں لُکاؤ",
+        "description": "صفحے دا سرناواں ڈیفالٹ طور تے وکھائی دیندا اے۔ جدوں صفحہ اپنی سرخی، جیویں ہیرو، نال شروع ہووے تے ایہنوں لُکاؤ۔"
+      },
+      {
+        "property": "icon",
+        "title": "آئیکن",
+        "description": "سائٹ وچ ایس صفحے نال جُڑیا آئیکن۔"
+      },
+      {
+        "property": "accentColor",
+        "title": "ایکسنٹ رنگ",
+        "description": "سائٹ وچ ایس صفحے نال جُڑیا رنگ۔"
       },
       {
         "property": "noderefs",
         "title": "متعلقہ مواد",
         "description": "ایس صفحے نال متعلقہ صفحے۔"
+      },
+      {
+        "property": "parent",
+        "title": "پیرنٹ",
+        "description": "پیرنٹ صفحے دا راہ۔"
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "وضاحت",
-        "description": "مجموعیاں تے سرچ انجن آپٹیمائزیشن (SEO) وچ ورتی جاوݨ والی وضاحت۔"
-      },
       {
         "property": "entityType",
         "title": "اکائی دی قسم",
@@ -116,6 +136,21 @@
           "taxonomyTerm": "درجہ بندی دی اصطلاح",
           "region": "علاقہ"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "صفحے دا تھیم",
+        "description": "صرف ایس صفحے لئی تھیم بدلو۔"
+      },
+      {
+        "property": "author",
+        "title": "لکھاری",
+        "description": "ایس صفحے نوں آخری واری بدلن والے بندے دا یوزر ناں۔"
+      },
+      {
+        "property": "description",
+        "title": "وضاحت",
+        "description": "مجموعیاں تے سرچ انجن آپٹیمائزیشن (SEO) وچ ورتی جاوݨ والی وضاحت۔"
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "ترتیب",
         "description": "بھین بھرا صفحیاں دے مقابلے وچ ترتیب۔"
-      },
-      {
-        "property": "developerTheme",
-        "title": "صفحے دا تھیم",
-        "description": "صرف ایس صفحے لئی تھیم بدلو۔"
-      },
-      {
-        "property": "author",
-        "title": "لکھاری",
-        "description": "ایس صفحے نوں آخری واری بدلن والے بندے دا یوزر ناں۔"
       }
     ]
   }

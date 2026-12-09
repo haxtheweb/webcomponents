@@ -11,6 +11,25 @@
         "description": "Jaregin .pptx fitxategi bat eta automatikoki bihurtuko da diapositiba-aurkezpen. Eremuan sortutako deck.json fitxategiaren bidea ezartzen da."
       },
       {
+        "property": "narration",
+        "title": "Narrazioa",
+        "description": "Grabatu edo igo diapositiba bakoitzean esaten duzuna, aukerako WebVTT azpititulu-fitxategi batekin. Utzi diapositiba hutsik bere kabuz ulertzen bada."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Segundoak narraziorik gabeko diapositibetan",
+        "description": "Ezer grabatu gabeko diapositiba bat zenbat denbora geratzen den ikusgai hitzaldia erreproduzitzean. 10 hutsik uzten bada."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Narrazioaren diseinua",
+        "description": "Non dagoen narrazio-erreproduzitzailea: diapositibaren azpian, edo alboan pantaila zabaletan eta pantaila osoan. Ikasleek Diseinua ataletik alda dezakete.",
+        "options": {
+          "below": "Diapositibaren azpian",
+          "side": "Diapositibaren alboan"
+        }
+      },
+      {
         "property": "deckId",
         "title": "Aurkezpenaren IDa",
         "description": "Orri batek aurkezpen bat baino gehiago dituenean bakarrik behar da, diapositiben estekak bereizita egon daitezen"

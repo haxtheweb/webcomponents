@@ -70,6 +70,11 @@
         "description": "Paginile nepublicate sunt ascunse utilizatorilor finali."
       },
       {
+        "property": "hideInMenu",
+        "title": "Ascunde în meniu",
+        "description": "Exclude această pagină din meniuri și navigare. Spre deosebire de anularea publicării, pagina rămâne publică și se deschide pentru oricine are URL-ul ei."
+      },
+      {
         "property": "locked",
         "title": "Blochează pagina",
         "description": "Blochează sau deblochează toate elementele de pe această pagină."
@@ -85,27 +90,42 @@
         "description": "Slug-ul URL al acestei pagini."
       },
       {
+        "property": "description",
+        "title": "Descriere",
+        "description": "Descriere folosită în colecții și pentru optimizarea pentru motoarele de căutare."
+      },
+      {
         "property": "image",
         "title": "Media",
         "description": "Conținut media care reprezintă pagina, folosit în unele teme și vizualizări."
       },
       {
-        "property": "parent",
-        "title": "Părinte",
-        "description": "Calea paginii părinte."
+        "property": "hideTitle",
+        "title": "Ascunde titlul paginii",
+        "description": "Titlul paginii este afișat implicit. Ascunde-l când pagina începe cu propriul titlu, cum ar fi un hero."
+      },
+      {
+        "property": "icon",
+        "title": "Pictogramă",
+        "description": "Pictograma asociată acestei pagini în site."
+      },
+      {
+        "property": "accentColor",
+        "title": "Culoare de accent",
+        "description": "Culoarea asociată acestei pagini în site."
       },
       {
         "property": "noderefs",
         "title": "Conținut asociat",
         "description": "Pagini asociate acestei pagini."
+      },
+      {
+        "property": "parent",
+        "title": "Părinte",
+        "description": "Calea paginii părinte."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Descriere",
-        "description": "Descriere folosită în colecții și pentru optimizarea pentru motoarele de căutare."
-      },
       {
         "property": "entityType",
         "title": "Tip de entitate",
@@ -116,6 +136,21 @@
           "taxonomyTerm": "Termen de taxonomie",
           "region": "Regiune"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Temă pagină",
+        "description": "Suprascrie tema doar pentru această pagină."
+      },
+      {
+        "property": "author",
+        "title": "Autor",
+        "description": "Numele de utilizator al ultimei persoane care a modificat această pagină."
+      },
+      {
+        "property": "description",
+        "title": "Descriere",
+        "description": "Descriere folosită în colecții și pentru optimizarea pentru motoarele de căutare."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Ordine",
         "description": "Ordinea față de paginile de același nivel."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Temă pagină",
-        "description": "Suprascrie tema doar pentru această pagină."
-      },
-      {
-        "property": "author",
-        "title": "Autor",
-        "description": "Numele de utilizator al ultimei persoane care a modificat această pagină."
       }
     ]
   }

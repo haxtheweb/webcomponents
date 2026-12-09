@@ -33,6 +33,16 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "Vodoravno",
+        "description": "Postavi sliku pokraj teksta umjesto iznad njega."
+      },
+      {
+        "property": "clickable",
+        "title": "Cijela kartica je poveznica",
+        "description": "Neka cijela kartica bude poveznica i sakrij gumb. Potrebna je poveznica."
+      },
+      {
         "property": "label",
         "title": "Oznaka",
         "description": "Oznaka gumba."
@@ -44,38 +54,14 @@
       },
       {
         "property": "target",
-        "title": "Poveznica: cilj",
+        "title": "Poveznica: odredište",
         "description": "Gdje otvoriti poveznicu.",
         "options": {
           "": "Isti prozor",
           "_blank": "Novi prozor - _blank",
-          "_top": "Gornji prozor - _top",
+          "_top": "Najviši prozor - _top",
           "_parent": "Nadređeni prozor - _parent"
         }
-      },
-      {
-        "title": "Bez strelice",
-        "description": "Sakrij strelicu gumba."
-      },
-      {
-        "title": "Poveznica: cilj",
-        "description": "Gdje otvoriti poveznicu.",
-        "options": {
-          "": "Isti prozor",
-          "_blank": "Novi prozor - _blank",
-          "_top": "Gornji prozor - _top",
-          "_parent": "Roditeljski prozor - _parent"
-        }
-      },
-      {
-        "property": "horizontal",
-        "title": "Vodoravno",
-        "description": "Postavite sliku pokraj teksta umjesto iznad njega."
-      },
-      {
-        "property": "clickable",
-        "title": "Cijela kartica je poveznica",
-        "description": "Cijela kartica postaje poveznica, a gumb se skriva. Potrebna je poveznica."
       }
     ],
     "developer": [

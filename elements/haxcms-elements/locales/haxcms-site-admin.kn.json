@@ -7,6 +7,8 @@
   "appearanceDescription": "ಥೀಮ್, ಬಣ್ಣಗಳು ಮತ್ತು ಪ್ರದೇಶಗಳು",
   "structure": "ಪುಟದ ರೂಪರೇಖೆ",
   "structureDescription": "ಪುಟಗಳನ್ನು ಸೇರಿಸಿ, ಮರುಕ್ರಮಗೊಳಿಸಿ ಮತ್ತು ಒಳಗೊಳಿಸಿ",
+  "trash": "ಕಸದ ಬುಟ್ಟಿ",
+  "trashDescription": "ಕಳೆದ 30 ದಿನಗಳಲ್ಲಿ ಅಳಿಸಲಾದ ಪುಟಗಳನ್ನು ಮರುಸ್ಥಾಪಿಸಿ",
   "content": "ವಿಷಯ",
   "contentDescription": "ಪುಟಗಳಾದ್ಯಂತ ಹುಡುಕಿ, ಫಿಲ್ಟರ್ ಮಾಡಿ ಮತ್ತು ಬದಲಾಯಿಸಿ",
   "reports": "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
@@ -45,6 +47,7 @@
   "palette": "ಬಣ್ಣದ ಪ್ಯಾಲೆಟ್",
   "branding": "ಬ್ರ್ಯಾಂಡಿಂಗ್",
   "regions": "ಪ್ರದೇಶಗಳು",
+  "regionsDescription": "ಪ್ರತಿ ಪ್ರದೇಶವು ಏನನ್ನು ಮತ್ತು ಎಲ್ಲಿ ತೋರಿಸುತ್ತದೆ",
   "aboutCommunity": "HAX ಮತ್ತು ಸಮುದಾಯ",
   "aboutTutorials": "ಟ್ಯುಟೋರಿಯಲ್‌ಗಳು ಮತ್ತು ಹೇಗೆ ಮಾಡುವುದು",
   "aboutApi": "API ಲಿಂಕ್‌ಗಳು",
@@ -53,8 +56,8 @@
   "viewsShow": "ತೋರಿಸಿ",
   "viewsFilter": "ಫಿಲ್ಟರ್",
   "viewsSort": "ವಿಂಗಡಿಸಿ",
-  "featuresCms": "CMS ವೈಶಿಷ್ಟ್ಯಗಳು",
-  "featuresEditor": "ಸಂಪಾದಕ ವೈಶಿಷ್ಟ್ಯಗಳು",
+  "featuresCms": "CMS",
+  "featuresEditor": "ಎಡಿಟರ್",
   "import": "ಆಮದು",
   "exportPage": "ಈ ಪುಟವನ್ನು ರಫ್ತು ಮಾಡಿ",
   "exportSite": "ಈ ಸೈಟ್ ಅನ್ನು ರಫ್ತು ಮಾಡಿ",
@@ -102,5 +105,7 @@
   "leaveDescription": "ನೀವು ಈಗ ಬಿಟ್ಟರೆ, ಮೊದಲು ಉಳಿಸದ ಹೊರತು ಈ ಬದಲಾವಣೆಗಳು ಕಳೆದುಹೋಗುತ್ತವೆ.",
   "stay": "ಇಲ್ಲೇ ಇರಿ",
   "discardAndLeave": "ತ್ಯಜಿಸಿ ಮತ್ತು ಬಿಡಿ",
-  "saveAndLeave": "ಉಳಿಸಿ ಮತ್ತು ಬಿಡಿ"
+  "saveAndLeave": "ಉಳಿಸಿ ಮತ್ತು ಬಿಡಿ",
+  "toolbar": "ಟೂಲ್‌ಬಾರ್",
+  "siteInfo": "ಸೈಟ್ ಮಾಹಿತಿ"
 }

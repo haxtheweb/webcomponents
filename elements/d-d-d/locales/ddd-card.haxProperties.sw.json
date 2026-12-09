@@ -33,13 +33,23 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "Mlalo",
+        "description": "Weka picha kando ya maandishi badala ya juu yake."
+      },
+      {
+        "property": "clickable",
+        "title": "Kadi nzima ndiyo kiungo",
+        "description": "Fanya kadi nzima kuwa kiungo na ufiche kitufe. Inahitaji kiungo."
+      },
+      {
         "property": "label",
         "title": "Lebo",
         "description": "Lebo ya kitufe."
       },
       {
         "property": "noArrow",
-        "title": "Bila Mshale",
+        "title": "Hakuna mshale",
         "description": "Ficha mshale wa kitufe."
       },
       {
@@ -47,35 +57,11 @@
         "title": "Kiungo: lengo",
         "description": "Mahali pa kufungua kiungo.",
         "options": {
-          "": "Dirisha lile lile",
+          "": "Dirisha lilelile",
           "_blank": "Dirisha jipya - _blank",
-          "_top": "Dirisha la juu - _top",
+          "_top": "Dirisha la juu kabisa - _top",
           "_parent": "Dirisha mzazi - _parent"
         }
-      },
-      {
-        "title": "Bila mshale",
-        "description": "Ficha mshale wa kitufe."
-      },
-      {
-        "title": "Kiungo: lengo",
-        "description": "Mahali pa kufungua kiungo.",
-        "options": {
-          "": "Dirisha lile lile",
-          "_blank": "Dirisha jipya - _blank",
-          "_top": "Dirisha la juu - _top",
-          "_parent": "Dirisha mzazi - _parent"
-        }
-      },
-      {
-        "property": "horizontal",
-        "title": "Mlalo",
-        "description": "Weka picha kando ya maandishi badala ya juu yake."
-      },
-      {
-        "property": "clickable",
-        "title": "Kadi nzima ni kiungo",
-        "description": "Fanya kadi nzima kuwa kiungo na ufiche kitufe. Inahitaji kiungo."
       }
     ],
     "developer": [

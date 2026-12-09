@@ -33,49 +33,35 @@
     ],
     "advanced": [
       {
-        "property": "label",
-        "title": "Sutichay",
-        "description": "Ñit'inapa sutichaynin."
-      },
-      {
-        "property": "noArrow",
-        "title": "Mana wach'iyuq",
-        "description": "Ñit'inapa wach'inta pakay."
-      },
-      {
-        "property": "target",
-        "title": "T'inki: maypi",
-        "description": "Maypi t'inkita kichanapaq.",
-        "options": {
-          "": "Kikin ventana",
-          "_blank": "Musuq ventana - _blank",
-          "_top": "Hanaq ventana - _top",
-          "_parent": "Tayta ventana - _parent"
-        }
-      },
-      {
-        "title": "Mana wach'iyuq",
-        "description": "Ñit'inap wach'inta pakay."
-      },
-      {
-        "title": "T'inki: maymanchus",
-        "description": "Maypichus t'inkita kichana.",
-        "options": {
-          "": "Kikin ventana",
-          "_blank": "Musuq ventana - _blank",
-          "_top": "Hanaq ventana - _top",
-          "_parent": "Tayta ventana - _parent"
-        }
-      },
-      {
         "property": "horizontal",
-        "title": "Siriq",
-        "description": "Rikch'ayta qillqap hawanpi kanan rantinpi waqtanpi churay."
+        "title": "Kinrayman",
+        "description": "Rikchayta qillqap hawanpa rantinpi qayllanpi churay."
       },
       {
         "property": "clickable",
-        "title": "Lliw tarjetam enlace",
-        "description": "Lliw tarjetata enlace kananpaq ruway, botóntataq pakay. Enlacetam munan."
+        "title": "Lliw karta t'inkim",
+        "description": "Lliw kartata t'inki ruway, butuntataq pakay. T'inkitam munan."
+      },
+      {
+        "property": "label",
+        "title": "Sutichana",
+        "description": "Butunpa sutin."
+      },
+      {
+        "property": "noArrow",
+        "title": "Mana wachiyuq",
+        "description": "Butunpa wachinta pakay."
+      },
+      {
+        "property": "target",
+        "title": "T'inki: maymanchus",
+        "description": "Maypi t'inkita kichana.",
+        "options": {
+          "": "Kikin wintana",
+          "_blank": "Musuq wintana - _blank",
+          "_top": "Hawa wintana - _top",
+          "_parent": "Tayta wintana - _parent"
+        }
       }
     ],
     "developer": [

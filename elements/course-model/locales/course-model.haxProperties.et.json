@@ -6,9 +6,9 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "pealkiri",
-        "description": "Kursusemudeli kohal kuvatav pealkiri."
+        "property": "title",
+        "title": "title",
+        "description": "Kursuse mudeli kohal kuvatav pealkiri."
       },
       {
         "property": "src",
@@ -18,24 +18,23 @@
       {
         "property": "alt",
         "title": "alt",
-        "description": "Kirjelda 3D-mudelit inimestele, kes seda näha ei saa."
+        "description": "Kirjeldage 3D-mudelit inimestele, kes seda ei näe."
       },
       {
+        "slot": "",
         "title": "Teabeala"
       },
       {
+        "slot": "detail",
         "title": "Üksikasjade ala"
       },
       {
-        "title": "Animatsiooni ala"
+        "slot": "animation",
+        "title": "Animatsiooniala"
       },
       {
+        "slot": "check",
         "title": "Teadmiste kontrolli ala"
-      },
-      {
-        "property": "title",
-        "title": "Pealkiri",
-        "description": "Kursuse mudeli kohal näidatav pealkiri."
       }
     ],
     "advanced": [

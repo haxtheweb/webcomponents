@@ -1,0 +1,17 @@
+{
+  "title": "Signalà una pagina chì manca",
+  "tried": "Indirizzu chì avete pruvatu",
+  "cameFrom": "D'induve site ghjunti",
+  "cameFromNone": "Scrittu à manu, o un ligame da un altru situ",
+  "pointedAt": "Ligame chì v'hà mandatu quì",
+  "pointHelp": "Facultativu: cù a lente attivata, toccate u ligame o l'elementu di menu chì avete seguitu.",
+  "pointNone": "Nunda sceltu ancu",
+  "clearPick": "Sguassà",
+  "lookingFor": "Chì circavate?",
+  "lookingHelp": "Qualchì parolla aiuta quellu chì a riparerà.",
+  "send": "Apre u rapportu nant'à GitHub",
+  "sendHelpSite": "Apre un novu prublema in u repositoriu di stu situ. U pudete rivede nanzu ch'ellu sia mandatu.",
+  "sendHelpHax": "Apre un novu prublema in haxtheweb/issues. U pudete rivede nanzu ch'ellu sia mandatu.",
+  "already": "Dighjà signalatu?",
+  "picked": "Sceltu: {what}"
+}

@@ -7,6 +7,8 @@
   "appearanceDescription": "Tema, färger och regioner",
   "structure": "Sidöversikt",
   "structureDescription": "Lägg till, ordna om och nästla sidor",
+  "trash": "Papperskorg",
+  "trashDescription": "Återställ sidor som raderats de senaste 30 dagarna",
   "content": "Innehåll",
   "contentDescription": "Sök, filtrera och ersätt över sidor",
   "reports": "Instrumentpanel",
@@ -45,6 +47,7 @@
   "palette": "Palett",
   "branding": "Varumärke",
   "regions": "Regioner",
+  "regionsDescription": "Vad varje region visar, och var",
   "aboutCommunity": "HAX och communityn",
   "aboutTutorials": "Handledningar och instruktioner",
   "aboutApi": "API-länkar",
@@ -53,8 +56,8 @@
   "viewsShow": "Visa",
   "viewsFilter": "Filtrera",
   "viewsSort": "Sortera",
-  "featuresCms": "CMS-funktioner",
-  "featuresEditor": "Redigerarfunktioner",
+  "featuresCms": "CMS",
+  "featuresEditor": "Redigerare",
   "import": "Importera",
   "exportPage": "Exportera den här sidan",
   "exportSite": "Exportera den här webbplatsen",
@@ -102,5 +105,7 @@
   "leaveDescription": "Om du lämnar nu går ändringarna förlorade om du inte sparar först.",
   "stay": "Stanna",
   "discardAndLeave": "Ignorera och lämna",
-  "saveAndLeave": "Spara och lämna"
+  "saveAndLeave": "Spara och lämna",
+  "toolbar": "Verktygsfält",
+  "siteInfo": "Webbplatsinfo"
 }

@@ -115,6 +115,7 @@
   "movingPage": "辣移动 {title}",
   "newBadge": "新",
   "nothingAbove": "{title} 同一级上头呒没页面好放进去。",
+  "tooDeep": "页面顶多只好套 {max} 层。",
   "nudgeDone": "移好了",
   "options": "选项",
   "outdented": "{title} 往外移了一级",

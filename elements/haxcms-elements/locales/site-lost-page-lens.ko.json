@@ -1,0 +1,17 @@
+{
+  "title": "없는 페이지 신고",
+  "tried": "시도한 주소",
+  "cameFrom": "이전 위치",
+  "cameFromNone": "직접 입력했거나 다른 사이트의 링크",
+  "pointedAt": "여기로 연결한 링크",
+  "pointHelp": "선택 사항: 렌즈를 켠 상태에서 따라온 링크나 메뉴 항목을 탭하세요.",
+  "pointNone": "아직 선택한 항목 없음",
+  "clearPick": "지우기",
+  "lookingFor": "무엇을 찾고 계셨나요?",
+  "lookingHelp": "몇 마디만 적어 주시면 수정하는 사람에게 도움이 됩니다.",
+  "send": "GitHub에서 신고 열기",
+  "sendHelpSite": "이 사이트의 저장소에 새 이슈를 엽니다. 보내기 전에 검토할 수 있습니다.",
+  "sendHelpHax": "haxtheweb/issues에 새 이슈를 엽니다. 보내기 전에 검토할 수 있습니다.",
+  "already": "이미 신고되었나요?",
+  "picked": "선택됨: {what}"
+}

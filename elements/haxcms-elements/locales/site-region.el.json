@@ -1,0 +1,11 @@
+{
+  "header": "Κεφαλίδα",
+  "sidebarFirst": "Πρώτη πλευρική στήλη",
+  "sidebarSecond": "Δεύτερη πλευρική στήλη",
+  "contentTop": "Πάνω από το περιεχόμενο",
+  "contentBottom": "Κάτω από το περιεχόμενο",
+  "footerPrimary": "Υποσέλιδο",
+  "footerSecondary": "Δεύτερο υποσέλιδο",
+  "editRegion": "Επεξεργασία {region}",
+  "addToRegion": "Προσθήκη σε {region}"
+}

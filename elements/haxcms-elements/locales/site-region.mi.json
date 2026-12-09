@@ -1,0 +1,11 @@
+{
+  "header": "Pane",
+  "sidebarFirst": "Paetaha tuatahi",
+  "sidebarSecond": "Paetaha tuarua",
+  "contentTop": "I runga ake i te ihirangi",
+  "contentBottom": "I raro iho i te ihirangi",
+  "footerPrimary": "Hiku",
+  "footerSecondary": "Hiku tuarua",
+  "editRegion": "Whakatika {region}",
+  "addToRegion": "Tāpiri ki {region}"
+}

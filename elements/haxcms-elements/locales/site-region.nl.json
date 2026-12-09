@@ -1,0 +1,11 @@
+{
+  "header": "Koptekst",
+  "sidebarFirst": "Eerste zijbalk",
+  "sidebarSecond": "Tweede zijbalk",
+  "contentTop": "Boven de inhoud",
+  "contentBottom": "Onder de inhoud",
+  "footerPrimary": "Voettekst",
+  "footerSecondary": "Tweede voettekst",
+  "editRegion": "{region} bewerken",
+  "addToRegion": "Toevoegen aan {region}"
+}

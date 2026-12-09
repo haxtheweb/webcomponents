@@ -4,7 +4,59 @@
     "description": "Playlista prezentująca odtwarzacze wideo i audio w układzie odtwarzacz + panel boczny."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Nagłówek karty tytułowej",
+        "description": "Wyświetla kartę tytułową; pozostaw nagłówek, tekst i obraz puste, aby jej nie było."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Tekst karty tytułowej"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Obraz karty tytułowej"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Opis obrazu karty tytułowej",
+        "description": "Co przedstawia obraz; puste, gdy jest dekoracją."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Przycisk karty tytułowej",
+        "description": "Puste oznacza „Zaczynajmy”."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Nagłówek karty końcowej",
+        "description": "Wyświetla kartę końcową; pozostaw nagłówek, tekst i obraz puste, aby jej nie było."
+      },
+      {
+        "property": "endCardText",
+        "title": "Tekst karty końcowej"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Obraz karty końcowej"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Opis obrazu karty końcowej",
+        "description": "Co przedstawia obraz; puste, gdy jest dekoracją."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Link karty końcowej",
+        "description": "Dokąd przejść dalej. Puste: przycisk uruchamia playlistę od nowa."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Przycisk karty końcowej",
+        "description": "Puste oznacza „Kontynuuj” z linkiem, w przeciwnym razie „Zacznij od nowa”."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

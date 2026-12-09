@@ -6,6 +6,11 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "تصویر",
+        "description": "SVG تصویر جس کی طرف ہاٹ اسپاٹس اشارہ کرتے ہیں۔"
+      },
+      {
         "property": "label",
         "title": "لیبل",
         "description": "تصویری نقشے کا لیبل۔"
@@ -14,15 +19,6 @@
         "property": "hotspotDetails",
         "title": "ہاٹ اسپاٹ کی تفصیلات",
         "description": "تصویری نقشے پر انٹرایکٹو ہاٹ اسپاٹس۔"
-      },
-      {
-        "title": "ہاٹ اسپاٹ کی تفصیلات",
-        "description": "تصویری نقشے پر تعاملی ہاٹ اسپاٹس۔"
-      },
-      {
-        "property": "src",
-        "title": "تصویر",
-        "description": "SVG تصویر جس کی طرف ہاٹ اسپاٹ اشارہ کرتے ہیں۔"
       }
     ]
   }

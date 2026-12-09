@@ -7,5 +7,21 @@
   "previousItem": "Virdrun Element",
   "nextItem": "Nächst Element",
   "fullScreen": "Vollbild",
-  "exitFullScreen": "Vollbild verloossen"
+  "exitFullScreen": "Vollbild verloossen",
+  "previous": "Virdrun",
+  "next": "Weider",
+  "titleCardLabel": "Playlist · Ufank",
+  "endCardLabel": "Playlist · Enn",
+  "letsStart": "Lass geet et",
+  "startOver": "Nei ufänken",
+  "continueOn": "Weider",
+  "videosCount": "{count} Videoen",
+  "videosCountOne": "{count} Video",
+  "audioCount": "{count} Audioclippen",
+  "audioCountOne": "{count} Audioclip",
+  "aboutLength": "ongeféier {time}",
+  "hour": "Stonn",
+  "hours": "Stonnen",
+  "minute": "Minutt",
+  "minutes": "Minutten"
 }

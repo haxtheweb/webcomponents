@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "Beeld",
+        "description": "SVG-beeld waarna die kolpunte wys."
+      },
+      {
         "property": "label",
         "title": "Etiket",
-        "description": "Etiket vir die prentkaart."
+        "description": "Etiket vir die beeldkaart."
       },
       {
         "property": "hotspotDetails",
-        "title": "Besonderhede van kolle",
-        "description": "Die interaktiewe kolle op die prentkaart."
-      },
-      {
-        "title": "Kolbesonderhede",
-        "description": "Die interaktiewe kolle op die beeldkaart."
-      },
-      {
-        "property": "src",
-        "title": "Prent",
-        "description": "SVG-prent waarna die aktiewe punte wys."
+        "title": "Kolpuntbesonderhede",
+        "description": "Die interaktiewe kolpunte op die beeldkaart."
       }
     ]
   }

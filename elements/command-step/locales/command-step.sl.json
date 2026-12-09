@@ -1,0 +1,9 @@
+{
+  "label": "Ukaz",
+  "youShouldSee": "Videti bi morali",
+  "ifItDoesNotMatch": "Če se ne ujema",
+  "copy": "Kopiraj",
+  "copied": "Kopirano",
+  "copyFailed": "Kopiranje ni uspelo",
+  "copyCommand": "Kopiraj ukaz"
+}

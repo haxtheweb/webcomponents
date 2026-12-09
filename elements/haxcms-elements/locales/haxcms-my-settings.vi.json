@@ -1,0 +1,15 @@
+{
+  "mySettings": "Cài đặt của tôi",
+  "views": "Hiện",
+  "character": "Nhân vật",
+  "privacy": "Quyền riêng tư",
+  "savedOnThisBrowser": "Đã lưu trên trình duyệt này",
+  "save": "Lưu",
+  "cancel": "Hủy",
+  "characterSaved": "Đã lưu nhân vật.",
+  "withdrawConfirm": "Rút lại tất cả lựa chọn quyền riêng tư?",
+  "withdrawDetail": "Mọi dịch vụ quay lại hỏi trước: video, bản đồ và nội dung nhúng khác sẽ hỏi lại trước khi tải.",
+  "withdrawAll": "Rút lại tất cả lựa chọn",
+  "privacyWithdrawn": "Đã rút lại lựa chọn quyền riêng tư. Mỗi dịch vụ sẽ hỏi lại.",
+  "settingsCleared": "Đã xóa các cài đặt đã lưu. HAX trở lại trạng thái ban đầu trên trình duyệt này."
+}

@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Що нового",
+  "whatsNewIn": "Що нового в HAX {version}",
+  "didYouKnow": "Чи знаєте ви?",
+  "close": "Закрити",
+  "entryOf": "{step} з {total}",
+  "goToEntry": "Перейти до кроку {step}: {title}",
+  "next": "Далі",
+  "back": "Назад",
+  "done": "Готово",
+  "nothingNew": "Поки нічого нового. Загляньте після наступного оновлення.",
+  "noTips": "Порад поки немає.",
+  "opensInNewTab": "{title} (відкривається в новій вкладці)"
+}

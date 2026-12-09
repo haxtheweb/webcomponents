@@ -4,7 +4,59 @@
     "description": "動画・音声プレーヤーをプレーヤーとサイドバーのレイアウトで表示するプレイリスト。"
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "タイトルカードの見出し",
+        "description": "タイトルカードを表示します。表示しない場合は見出し、テキスト、画像を空にします。"
+      },
+      {
+        "property": "titleCardText",
+        "title": "タイトルカードのテキスト"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "タイトルカードの画像"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "タイトルカードの画像の説明",
+        "description": "画像に写っている内容。装飾の場合は空にします。"
+      },
+      {
+        "property": "titleCardAction",
+        "title": "タイトルカードのボタン",
+        "description": "空の場合は「はじめましょう」。"
+      },
+      {
+        "property": "endCardHeading",
+        "title": "エンドカードの見出し",
+        "description": "エンドカードを表示します。表示しない場合は見出し、テキスト、画像を空にします。"
+      },
+      {
+        "property": "endCardText",
+        "title": "エンドカードのテキスト"
+      },
+      {
+        "property": "endCardImage",
+        "title": "エンドカードの画像"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "エンドカードの画像の説明",
+        "description": "画像に写っている内容。装飾の場合は空にします。"
+      },
+      {
+        "property": "endCardLink",
+        "title": "エンドカードのリンク",
+        "description": "次の移動先。空の場合、ボタンでプレイリストを最初から再生します。"
+      },
+      {
+        "property": "endCardAction",
+        "title": "エンドカードのボタン",
+        "description": "空の場合、リンクがあれば「続ける」、なければ「最初から」。"
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

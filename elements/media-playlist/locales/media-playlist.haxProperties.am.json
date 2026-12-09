@@ -4,7 +4,59 @@
     "description": "የቪዲዮ እና የድምፅ አጫዋቾችን በአጫዋች እና የጎን አሞሌ አቀማመጥ የሚያቀርብ የአጫዋች ዝርዝር።"
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "የርዕስ ካርድ ርዕስ",
+        "description": "የርዕስ ካርዱን ያሳያል፤ ምንም እንዳይኖር ርዕሱን፣ ጽሑፉን እና ምስሉን ባዶ ይተዉ።"
+      },
+      {
+        "property": "titleCardText",
+        "title": "የርዕስ ካርድ ጽሑፍ"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "የርዕስ ካርድ ምስል"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "የርዕስ ካርድ ምስል መግለጫ",
+        "description": "ምስሉ የሚያሳየው፤ ለማስዋቢያ ብቻ ሲሆን ባዶ።"
+      },
+      {
+        "property": "titleCardAction",
+        "title": "የርዕስ ካርድ አዝራር",
+        "description": "ባዶ ከሆነ \"እንጀምር\" ነው።"
+      },
+      {
+        "property": "endCardHeading",
+        "title": "የመጨረሻ ካርድ ርዕስ",
+        "description": "የመጨረሻ ካርዱን ያሳያል፤ ምንም እንዳይኖር ርዕሱን፣ ጽሑፉን እና ምስሉን ባዶ ይተዉ።"
+      },
+      {
+        "property": "endCardText",
+        "title": "የመጨረሻ ካርድ ጽሑፍ"
+      },
+      {
+        "property": "endCardImage",
+        "title": "የመጨረሻ ካርድ ምስል"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "የመጨረሻ ካርድ ምስል መግለጫ",
+        "description": "ምስሉ የሚያሳየው፤ ለማስዋቢያ ብቻ ሲሆን ባዶ።"
+      },
+      {
+        "property": "endCardLink",
+        "title": "የመጨረሻ ካርድ አገናኝ",
+        "description": "ቀጥሎ የሚሄዱበት። ባዶ ከሆነ፦ አዝራሩ አጫዋች ዝርዝሩን እንደገና ይጀምራል።"
+      },
+      {
+        "property": "endCardAction",
+        "title": "የመጨረሻ ካርድ አዝራር",
+        "description": "ባዶ ከሆነ አገናኝ ሲኖር \"ቀጥል\"፣ ያለበለዚያ \"እንደገና ጀምር\" ነው።"
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

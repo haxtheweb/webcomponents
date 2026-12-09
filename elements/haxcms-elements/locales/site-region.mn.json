@@ -1,0 +1,11 @@
+{
+  "header": "Толгой хэсэг",
+  "sidebarFirst": "Эхний хажуу самбар",
+  "sidebarSecond": "Хоёр дахь хажуу самбар",
+  "contentTop": "Агуулгын дээр",
+  "contentBottom": "Агуулгын доор",
+  "footerPrimary": "Хөл хэсэг",
+  "footerSecondary": "Хоёр дахь хөл хэсэг",
+  "editRegion": "{region} засах",
+  "addToRegion": "{region} хэсэгт нэмэх"
+}

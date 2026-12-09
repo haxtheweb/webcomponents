@@ -1,0 +1,15 @@
+{
+  "mySettings": "Stillingarnar mínar",
+  "views": "Sýna",
+  "character": "Persóna",
+  "privacy": "Persónuvernd",
+  "savedOnThisBrowser": "Vistað í þessum vafra",
+  "save": "Vista",
+  "cancel": "Hætta við",
+  "characterSaved": "Persóna vistuð.",
+  "withdrawConfirm": "Afturkalla öll persónuverndarval?",
+  "withdrawDetail": "Hver þjónusta spyr aftur fyrst: myndbönd, kort og annað ívafið efni spyrja aftur áður en það hleðst.",
+  "withdrawAll": "Afturkalla öll val",
+  "privacyWithdrawn": "Persónuverndarval afturkölluð. Hver þjónusta mun spyrja aftur.",
+  "settingsCleared": "Vistaðar stillingar hreinsaðar. HAX er aftur eins og í upphafi í þessum vafra."
+}

@@ -13,7 +13,7 @@
       {
         "property": "statement",
         "title": "Påstående",
-        "description": "Påstående som omvandlas till interaktionen markera orden."
+        "description": "Mening med varje lucka inom [hakparenteser]; en lucka kan rymma flera ord. Använd ~ mellan godkända svar ([stor~enorm]) och | mellan alternativ i rullgardinsmenyn, det rätta först ([rätt|fel|också fel])."
       }
     ],
     "advanced": [

@@ -33,41 +33,6 @@
     ],
     "advanced": [
       {
-        "property": "label",
-        "title": "Àmì-orúkọ",
-        "description": "Àmì-orúkọ bọ́tìnnì."
-      },
-      {
-        "property": "noArrow",
-        "title": "Láìsí ọfà",
-        "description": "Fi ọfà bọ́tìnnì pamọ́."
-      },
-      {
-        "property": "target",
-        "title": "Ìjápọ̀: ibi-àfojúsùn",
-        "description": "Ibi tí a ó ti ṣí ìjápọ̀ náà.",
-        "options": {
-          "": "Fèrèsé kan náà",
-          "_blank": "Fèrèsé tuntun - _blank",
-          "_top": "Fèrèsé òkè - _top",
-          "_parent": "Fèrèsé òbí - _parent"
-        }
-      },
-      {
-        "title": "Kò sí Ọfà",
-        "description": "Fi ọfà bọ́tìnnì pamọ́."
-      },
-      {
-        "title": "Ìjápọ̀: ibi-àfojúsùn",
-        "description": "Ibi tí a ó ti ṣí ìjápọ̀ náà.",
-        "options": {
-          "": "Fèrèsé kan náà",
-          "_blank": "Fèrèsé tuntun - _blank",
-          "_top": "Fèrèsé òkè - _top",
-          "_parent": "Fèrèsé òbí - _parent"
-        }
-      },
-      {
         "property": "horizontal",
         "title": "Ní ìbú",
         "description": "Gbé àwòrán sí ẹ̀gbẹ́ ọ̀rọ̀ dípò lókè rẹ̀."
@@ -76,6 +41,27 @@
         "property": "clickable",
         "title": "Gbogbo káàdì ni ìjápọ̀",
         "description": "Sọ gbogbo káàdì di ìjápọ̀ kí o sì fi bọ́tìnnì pamọ́. Ó nílò ìjápọ̀."
+      },
+      {
+        "property": "label",
+        "title": "Àmì",
+        "description": "Àkọlé bọ́tìnnì."
+      },
+      {
+        "property": "noArrow",
+        "title": "Kò sí ọfà",
+        "description": "Fi ọfà bọ́tìnnì pamọ́."
+      },
+      {
+        "property": "target",
+        "title": "Ìjápọ̀: ibi àfojúsùn",
+        "description": "Ibi tí a ó ti ṣí ìjápọ̀.",
+        "options": {
+          "": "Fèrèsé kan náà",
+          "_blank": "Fèrèsé tuntun - _blank",
+          "_top": "Fèrèsé òkè - _top",
+          "_parent": "Fèrèsé òbí - _parent"
+        }
       }
     ],
     "developer": [

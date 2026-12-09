@@ -7,5 +7,21 @@
   "previousItem": "Into eyandulelayo",
   "nextItem": "Into elandelayo",
   "fullScreen": "Isikrini esipheleleyo",
-  "exitFullScreen": "Phuma kwisikrini esipheleleyo"
+  "exitFullScreen": "Phuma kwisikrini esipheleleyo",
+  "previous": "Okwangaphambili",
+  "next": "Okulandelayo",
+  "titleCardLabel": "Uluhlu lokudlala · Qala",
+  "endCardLabel": "Uluhlu lokudlala · Isiphelo",
+  "letsStart": "Masiqale",
+  "startOver": "Qala kwakhona",
+  "continueOn": "Qhubeka",
+  "videosCount": "{count} iividiyo",
+  "videosCountOne": "{count} ividiyo",
+  "audioCount": "{count} iziqwenga zesandi",
+  "audioCountOne": "{count} isiqwenga sesandi",
+  "aboutLength": "malunga no-{time}",
+  "hour": "iyure",
+  "hours": "iiyure",
+  "minute": "umzuzu",
+  "minutes": "imizuzu"
 }

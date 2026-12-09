@@ -11,6 +11,25 @@
         "description": "Húzzon ide egy .pptx fájlt, és az automatikusan diasorrá alakul. A mező a létrejött deck.json elérési útjára áll be."
       },
       {
+        "property": "narration",
+        "title": "Narráció",
+        "description": "Rögzítse vagy töltse fel, amit az egyes diák alatt mond, opcionális WebVTT feliratfájllal. Hagyja üresen azt a diát, amely önmagáért beszél."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Másodpercek narráció nélküli diákon",
+        "description": "Meddig marad látható egy felvétel nélküli dia az előadás lejátszása közben. Üresen 10."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Narráció elrendezése",
+        "description": "Hol található a narrációs lejátszó: a dia alatt, vagy széles képernyőn és teljes képernyős módban mellette. A tanulók az Elrendezés menüben módosíthatják.",
+        "options": {
+          "below": "A dia alatt",
+          "side": "A dia mellett"
+        }
+      },
+      {
         "property": "deckId",
         "title": "Diasor azonosítója",
         "description": "Csak akkor szükséges, ha egy oldalon több diasor is van, hogy a diahivatkozások egyediek maradjanak"

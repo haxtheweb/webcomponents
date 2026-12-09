@@ -7,6 +7,8 @@
   "appearanceDescription": "Itimu, imibala nezifunda",
   "structure": "Isakhiwo",
   "structureDescription": "Engeza, hlela kabusha futhi ufake amakhasi ngaphakathi",
+  "trash": "Udoti",
+  "trashDescription": "Buyisa amakhasi asuswe ezinsukwini ezingu-30 ezedlule",
   "content": "Okuqukethwe",
   "contentDescription": "Sesha, hlunga futhi ushintshe emakhasini",
   "reports": "Ideshibhodi",
@@ -45,6 +47,7 @@
   "palette": "Iphalethi",
   "branding": "Uphawu lomkhiqizo",
   "regions": "Izifunda",
+  "regionsDescription": "Lokho okuboniswa yisifunda ngasinye, nalapho",
   "aboutCommunity": "HAX nomphakathi",
   "aboutTutorials": "Izifundo nezinkomba",
   "aboutApi": "Izixhumanisi ze-API",
@@ -53,8 +56,8 @@
   "viewsShow": "Bonisa",
   "viewsFilter": "Hlunga",
   "viewsSort": "Hlela",
-  "featuresCms": "Izici ze-CMS",
-  "featuresEditor": "Izici zomhleli",
+  "featuresCms": "CMS",
+  "featuresEditor": "Umhleli",
   "import": "Ngenisa",
   "exportPage": "Thumela leli khasi",
   "exportSite": "Thumela le sayithi",
@@ -102,5 +105,7 @@
   "leaveDescription": "Uma ushiya manje, lezi zinguquko zizolahleka ngaphandle kokuthi uzigcine kuqala.",
   "stay": "Hlala",
   "discardAndLeave": "Lahla ushiye",
-  "saveAndLeave": "Gcina ushiye"
+  "saveAndLeave": "Gcina ushiye",
+  "toolbar": "Ibha yamathuluzi",
+  "siteInfo": "Ulwazi lwesayithi"
 }

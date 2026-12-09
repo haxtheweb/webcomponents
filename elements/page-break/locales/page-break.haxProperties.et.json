@@ -70,6 +70,11 @@
         "description": "Avaldamata lehed on lõppkasutajate eest peidetud."
       },
       {
+        "property": "hideInMenu",
+        "title": "Peida menüüs",
+        "description": "Jäta see leht menüüdest ja navigeerimisest välja. Erinevalt avaldamise tühistamisest jääb leht avalikuks ja avaneb kõigile, kellel on selle URL."
+      },
+      {
         "property": "locked",
         "title": "Lukusta leht",
         "description": "Lukusta või ava kõik selle lehe elemendid."
@@ -85,27 +90,42 @@
         "description": "Selle lehe URL-i lühinimi."
       },
       {
+        "property": "description",
+        "title": "Kirjeldus",
+        "description": "Kogumikes ja otsingumootorite optimeerimises kasutatav kirjeldus."
+      },
+      {
         "property": "image",
         "title": "Meedia",
         "description": "Lehte esindav meedia, mida kasutatakse mõnes teemas ja vaates."
       },
       {
-        "property": "parent",
-        "title": "Ülemleht",
-        "description": "Ülemlehe tee."
+        "property": "hideTitle",
+        "title": "Peida lehe pealkiri",
+        "description": "Lehe pealkiri kuvatakse vaikimisi. Peida see, kui leht algab oma pealkirjaga, näiteks hero-plokiga."
+      },
+      {
+        "property": "icon",
+        "title": "Ikoon",
+        "description": "Selle lehega saidil seotud ikoon."
+      },
+      {
+        "property": "accentColor",
+        "title": "Rõhuvärv",
+        "description": "Selle lehega saidil seotud värv."
       },
       {
         "property": "noderefs",
         "title": "Seotud sisu",
         "description": "Selle lehega seotud lehed."
+      },
+      {
+        "property": "parent",
+        "title": "Ülemleht",
+        "description": "Ülemlehe tee."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Kirjeldus",
-        "description": "Kirjeldus, mida kasutatakse kogumikes ja otsingumootoritele optimeerimisel."
-      },
       {
         "property": "entityType",
         "title": "Olemi tüüp",
@@ -116,6 +136,21 @@
           "taxonomyTerm": "Taksonoomia termin",
           "region": "Piirkond"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Lehe teema",
+        "description": "Alista teema ainult selle lehe jaoks."
+      },
+      {
+        "property": "author",
+        "title": "Autor",
+        "description": "Selle lehe viimase muutja kasutajanimi."
+      },
+      {
+        "property": "description",
+        "title": "Kirjeldus",
+        "description": "Kirjeldus, mida kasutatakse kogumikes ja otsingumootoritele optimeerimisel."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Järjekord",
         "description": "Järjekord samal tasemel olevate lehtede suhtes."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Lehe teema",
-        "description": "Alista teema ainult selle lehe jaoks."
-      },
-      {
-        "property": "author",
-        "title": "Autor",
-        "description": "Selle lehe viimase muutja kasutajanimi."
       }
     ]
   }

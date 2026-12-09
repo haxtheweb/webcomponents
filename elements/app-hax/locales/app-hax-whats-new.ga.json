@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Cad atá nua",
+  "whatsNewIn": "Cad atá nua in HAX {version}",
+  "didYouKnow": "An raibh a fhios agat?",
+  "close": "Dún",
+  "entryOf": "{step} as {total}",
+  "goToEntry": "Téigh go {step}: {title}",
+  "next": "Ar aghaidh",
+  "back": "Siar",
+  "done": "Déanta",
+  "nothingNew": "Níl aon rud nua fós. Seiceáil arís tar éis an chéad nuashonraithe eile.",
+  "noTips": "Níl aon leideanna fós.",
+  "opensInNewTab": "{title} (osclaítear i gcluaisín nua é)"
+}

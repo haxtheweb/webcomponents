@@ -16,7 +16,9 @@
           "xml": "XML",
           "json": "Daneyên JSON",
           "yaml": "YAML",
-          "php": "PHP"
+          "php": "PHP",
+          "bash": "Şel (Bash)",
+          "text": "Nivîsa sade"
         }
       },
       {

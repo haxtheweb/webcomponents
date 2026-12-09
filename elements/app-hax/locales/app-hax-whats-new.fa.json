@@ -1,0 +1,14 @@
+{
+  "whatsNew": "تازه‌ها",
+  "whatsNewIn": "تازه‌های HAX {version}",
+  "didYouKnow": "آیا می‌دانستید؟",
+  "close": "بستن",
+  "entryOf": "{step} از {total}",
+  "goToEntry": "رفتن به {step}: {title}",
+  "next": "بعدی",
+  "back": "بازگشت",
+  "done": "تمام",
+  "nothingNew": "هنوز چیز تازه‌ای نیست. پس از به‌روزرسانی بعدی دوباره سر بزنید.",
+  "noTips": "هنوز نکته‌ای نیست.",
+  "opensInNewTab": "{title} (در زبانهٔ جدید باز می‌شود)"
+}

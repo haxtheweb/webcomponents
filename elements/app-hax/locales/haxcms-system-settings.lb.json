@@ -236,5 +236,12 @@
   "updates": "Aktualiséierungen",
   "uploaded": "Eropgelueden",
   "uploads": "Uploads",
-  "warningsCount": "{count} Warnungen"
+  "warningsCount": "{count} Warnungen",
+  "extend": "Erweideren",
+  "plugins": "Plugins",
+  "pluginsDescription": "Plugins an- an ausschalten",
+  "pluginsIntro": "Plugins fügen HAXcms Funktiounen derbäi. Wann een ageschalt gëtt, gëtt och dat ageschalt, wat en brauch; Dir iwwerpréift all Ännerung, ier se gespäichert gëtt.",
+  "suppliers": "Fournisseuren",
+  "suppliersDescription": "Vu vertrauenswierdege Fournisseuren installéieren",
+  "suppliersIntro": "Vertrauenswierdeg Plazen, fir Plugins, Kits an Themen ze installéieren, a wat se ubidden."
 }

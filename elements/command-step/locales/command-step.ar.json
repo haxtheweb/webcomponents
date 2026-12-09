@@ -1,0 +1,9 @@
+{
+  "label": "الأمر",
+  "youShouldSee": "يجب أن ترى",
+  "ifItDoesNotMatch": "إذا لم يتطابق",
+  "copy": "نسخ",
+  "copied": "تم النسخ",
+  "copyFailed": "فشل النسخ",
+  "copyCommand": "نسخ الأمر"
+}

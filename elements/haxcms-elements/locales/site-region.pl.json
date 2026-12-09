@@ -1,0 +1,11 @@
+{
+  "header": "Nagłówek",
+  "sidebarFirst": "Pierwszy pasek boczny",
+  "sidebarSecond": "Drugi pasek boczny",
+  "contentTop": "Nad treścią",
+  "contentBottom": "Pod treścią",
+  "footerPrimary": "Stopka",
+  "footerSecondary": "Druga stopka",
+  "editRegion": "Edytuj: {region}",
+  "addToRegion": "Dodaj do: {region}"
+}

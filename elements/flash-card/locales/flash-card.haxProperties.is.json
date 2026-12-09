@@ -25,7 +25,7 @@
       {
         "property": "imgKeyword",
         "title": "Myndleitarorð",
-        "description": "Leitarorð fyrir handahófskennda mynd. Myndauppruni hnekkir því."
+        "description": "Orð sem birtist á staðgengilsmynd þegar engin myndheimild er til staðar. Myndheimild gengur framar."
       },
       {
         "property": "typeOfAction",

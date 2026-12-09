@@ -1,0 +1,17 @@
+{
+  "timeline": "Nhevedzano yenguva",
+  "events": "zviitiko",
+  "bands": "Mabhendi",
+  "slides": "Masiraidhi",
+  "list": "Rondedzero",
+  "views": "Maonero enhevedzano yenguva",
+  "previous": "Yapfuura",
+  "next": "Zvinotevera",
+  "zoomIn": "Swedera pedyo",
+  "zoomOut": "Buda kure",
+  "overview": "Nhevedzano yenguva yose",
+  "detail": "Ruzivo rwenhevedzano yenguva",
+  "eventOf": "Chiitiko {n} pa {total}",
+  "noEvents": "Wedzera rondedzero yezviitiko, chimwe nechimwe chine zuva muchinhu che time uye musoro.",
+  "bce": "BCE"
+}

@@ -115,6 +115,7 @@
   "movingPage": "Memindahkan {title}",
   "newBadge": "Baru",
   "nothingAbove": "Tidak ada halaman di atas {title} pada tingkatnya untuk menempatkannya di dalam.",
+  "tooDeep": "Halaman dapat bersarang paling dalam {max} tingkat.",
   "nudgeDone": "Selesai memindahkan",
   "options": "Opsi",
   "outdented": "{title} dipindahkan keluar satu tingkat",

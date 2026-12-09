@@ -6,8 +6,8 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "Titel",
+        "property": "title",
+        "title": "title",
         "description": "Überschrift über dem Kursmodell."
       },
       {
@@ -18,24 +18,23 @@
       {
         "property": "alt",
         "title": "alt",
-        "description": "Beschreibe das 3D-Modell für Menschen, die es nicht sehen können."
+        "description": "Beschreiben Sie das 3D-Modell für Menschen, die es nicht sehen können."
       },
       {
+        "slot": "",
         "title": "Informationsbereich"
       },
       {
+        "slot": "detail",
         "title": "Detailbereich"
       },
       {
+        "slot": "animation",
         "title": "Animationsbereich"
       },
       {
+        "slot": "check",
         "title": "Wissenscheck-Bereich"
-      },
-      {
-        "property": "title",
-        "title": "Titel",
-        "description": "Überschrift über dem Kursmodell."
       }
     ],
     "advanced": [

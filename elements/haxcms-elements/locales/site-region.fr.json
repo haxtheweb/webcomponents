@@ -1,0 +1,11 @@
+{
+  "header": "En-tête",
+  "sidebarFirst": "Première barre latérale",
+  "sidebarSecond": "Deuxième barre latérale",
+  "contentTop": "Au-dessus du contenu",
+  "contentBottom": "En dessous du contenu",
+  "footerPrimary": "Pied de page",
+  "footerSecondary": "Second pied de page",
+  "editRegion": "Modifier {region}",
+  "addToRegion": "Ajouter à {region}"
+}

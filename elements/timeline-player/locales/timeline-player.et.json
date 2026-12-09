@@ -1,0 +1,17 @@
+{
+  "timeline": "Ajajoon",
+  "events": "sündmused",
+  "bands": "Ribad",
+  "slides": "Slaidid",
+  "list": "Loend",
+  "views": "Ajajoonevaade",
+  "previous": "Eelmine",
+  "next": "Edasi",
+  "zoomIn": "Suumi sisse",
+  "zoomOut": "Suumi välja",
+  "overview": "Kogu ajajoon",
+  "detail": "Ajajoone üksikasjad",
+  "eventOf": "Sündmus {n}/{total}",
+  "noEvents": "Lisa sündmuste loend, igaühel kuupäev time-elemendis ja pealkiri.",
+  "bce": "eKr"
+}

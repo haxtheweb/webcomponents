@@ -20,6 +20,33 @@
         "title": "Upana",
         "description": "Upana wa iframe."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Ruhusu fomu",
+        "description": "Ruhusu ukurasa uliopachikwa kuwasilisha fomu."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Ruhusu madirisha ibukizi",
+        "description": "Ruhusu ukurasa uliopachikwa kufungua madirisha ibukizi na vichupo vipya."
+      },
+      {
+        "property": "allowModals",
+        "title": "Ruhusu visanduku vya mazungumzo",
+        "description": "Ruhusu ukurasa uliopachikwa kuonyesha visanduku vya tahadhari, uthibitisho na uchapishaji."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Ruhusu upakuaji",
+        "description": "Ruhusu ukurasa uliopachikwa kupakua faili."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Ruhusu programu kwenye kompyuta hii",
+        "description": "Ruhusu ukurasa uliopachikwa kuomba kufikia programu kwenye kompyuta au mtandao wa mgeni mwenyewe, kama vile AI ya ndani. Kivinjari kinamuuliza mgeni kwanza."
+      }
     ]
   }
 }

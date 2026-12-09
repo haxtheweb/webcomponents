@@ -20,6 +20,33 @@
         "title": "Upamhi",
         "description": "Upamhi hweiframe."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Bvumira mafomu",
+        "description": "Rega peji yakaiswa mukati itumire mafomu."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Bvumira mawindo anoputika",
+        "description": "Rega peji yakaiswa mukati ivhure mawindo anoputika nematebhu matsva."
+      },
+      {
+        "property": "allowModals",
+        "title": "Bvumira mabhokisi enhaurirano",
+        "description": "Rega peji yakaiswa mukati iratidze mabhokisi eyambiro, esimbiso neekudhinda."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Bvumira kudhawunirodha",
+        "description": "Rega peji yakaiswa mukati idhawunirodhe mafaira."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Bvumira maapp ari pakombiyuta iyi",
+        "description": "Rega peji yakaiswa mukati ikumbire kusvika kumaapp ari pakombiyuta kana network yemushanyi, akadai seAI yepedyo. Browser inotanga kubvunza mushanyi."
+      }
     ]
   }
 }

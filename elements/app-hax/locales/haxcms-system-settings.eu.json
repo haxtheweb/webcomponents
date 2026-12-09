@@ -236,5 +236,12 @@
   "updates": "Eguneraketak",
   "uploaded": "Igotakoa",
   "uploads": "Igoerak",
-  "warningsCount": "{count} abisu"
+  "warningsCount": "{count} abisu",
+  "extend": "Hedatu",
+  "plugins": "Pluginak",
+  "pluginsDescription": "Aktibatu eta desaktibatu pluginak",
+  "pluginsIntro": "Pluginek eginbideak gehitzen dizkiote HAXcms-ri. Bat aktibatzean behar duena ere aktibatzen da; aldaketa guztiak berrikusten dituzu gorde aurretik.",
+  "suppliers": "Hornitzaileak",
+  "suppliersDescription": "Instalatu hornitzaile fidagarrietatik",
+  "suppliersIntro": "Pluginak, Kitak eta gaiak instalatzeko leku fidagarriak, eta zer eskaintzen duten."
 }

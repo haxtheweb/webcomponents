@@ -1,0 +1,11 @@
+{
+  "header": "Høvd",
+  "sidebarFirst": "Fyrsta síðustong",
+  "sidebarSecond": "Onnur síðustong",
+  "contentTop": "Omanfyri innihaldið",
+  "contentBottom": "Niðanfyri innihaldið",
+  "footerPrimary": "Fótur",
+  "footerSecondary": "Annar fótur",
+  "editRegion": "Rætta {region}",
+  "addToRegion": "Legg afturat {region}"
+}

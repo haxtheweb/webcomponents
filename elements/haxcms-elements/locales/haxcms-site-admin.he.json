@@ -7,6 +7,8 @@
   "appearanceDescription": "ערכת נושא, צבעים ואזורים",
   "structure": "מבנה",
   "structureDescription": "הוספה, סידור מחדש והזחה של עמודים",
+  "trash": "אשפה",
+  "trashDescription": "שחזור דפים שנמחקו ב-30 הימים האחרונים",
   "content": "תוכן",
   "contentDescription": "חיפוש, סינון והחלפה בין עמודים",
   "reports": "לוח בקרה",
@@ -45,6 +47,7 @@
   "palette": "פלטה",
   "branding": "מיתוג",
   "regions": "אזורים",
+  "regionsDescription": "מה כל אזור מציג, והיכן",
   "aboutCommunity": "HAX והקהילה",
   "aboutTutorials": "מדריכים ודרכי עבודה",
   "aboutApi": "קישורי API",
@@ -53,8 +56,8 @@
   "viewsShow": "הצג",
   "viewsFilter": "סינון",
   "viewsSort": "מיון",
-  "featuresCms": "תכונות CMS",
-  "featuresEditor": "תכונות עורך",
+  "featuresCms": "CMS",
+  "featuresEditor": "עורך",
   "import": "ייבוא",
   "exportPage": "ייצוא דף זה",
   "exportSite": "ייצוא אתר זה",
@@ -102,5 +105,7 @@
   "leaveDescription": "אם תעזבו עכשיו, השינויים האלה יאבדו אלא אם תשמרו אותם קודם.",
   "stay": "הישאר",
   "discardAndLeave": "בטל ועזוב",
-  "saveAndLeave": "שמור ועזוב"
+  "saveAndLeave": "שמור ועזוב",
+  "toolbar": "סרגל כלים",
+  "siteInfo": "פרטי האתר"
 }

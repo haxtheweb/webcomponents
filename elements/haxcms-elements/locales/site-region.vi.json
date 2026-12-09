@@ -1,0 +1,11 @@
+{
+  "header": "Đầu trang",
+  "sidebarFirst": "Thanh bên thứ nhất",
+  "sidebarSecond": "Thanh bên thứ hai",
+  "contentTop": "Phía trên nội dung",
+  "contentBottom": "Phía dưới nội dung",
+  "footerPrimary": "Chân trang",
+  "footerSecondary": "Chân trang thứ hai",
+  "editRegion": "Sửa {region}",
+  "addToRegion": "Thêm vào {region}"
+}

@@ -236,5 +236,12 @@
   "updates": "Ĝisdatigoj",
   "uploaded": "Alŝutitaj",
   "uploads": "Alŝutoj",
-  "warningsCount": "{count} avertoj"
+  "warningsCount": "{count} avertoj",
+  "extend": "Etendi",
+  "plugins": "Kromprogramoj",
+  "pluginsDescription": "Ŝalti kaj malŝalti kromprogramojn",
+  "pluginsIntro": "Kromprogramoj aldonas funkciojn al HAXcms. Ŝalti unu ankaŭ ŝaltas tion, kion ĝi postulas; vi revizias ĉiun ŝanĝon antaŭ ol ĝi estas konservita.",
+  "suppliers": "Provizantoj",
+  "suppliersDescription": "Instali de fidindaj provizantoj",
+  "suppliersIntro": "Fidindaj lokoj por instali kromprogramojn, Kits kaj etosojn, kaj kion ili ofertas."
 }

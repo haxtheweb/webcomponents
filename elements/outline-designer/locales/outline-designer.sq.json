@@ -115,6 +115,7 @@
   "movingPage": "Po zhvendoset {title}",
   "newBadge": "E re",
   "nothingAbove": "Nuk ka faqe mbi {title} në nivelin e saj për ta futur brenda.",
+  "tooDeep": "Faqet mund të futen njëra brenda tjetrës deri në {max} nivele.",
   "nudgeDone": "Përfundo zhvendosjen",
   "options": "Opsionet",
   "outdented": "{title} doli një nivel",

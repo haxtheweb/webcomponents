@@ -11,9 +11,28 @@
         "description": ".pptx faýlyny taşlaň, ol awtomatik usulda slaýdlar toplumyna öwrüler. Meýdança emele gelen deck.json ýoly ýazylýar."
       },
       {
+        "property": "narration",
+        "title": "Sesli düşündiriş",
+        "description": "Her slaýdyň üstünden aýdýanlaryňyzy ýazga alyň ýa-da ýükläň, goşmaça WebVTT subtitr faýly bilen. Slaýd özi düşnükli bolsa, ony boş goýuň."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Düşündirişsiz slaýdlardaky sekuntlar",
+        "description": "Leksiýa oýnalanda hiç zat ýazga alynmadyk slaýd näçe wagt görkezilýär. Boş goýlanda 10."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Düşündiriş ýerleşişi",
+        "description": "Düşündiriş pleýeriniň ýeri: slaýdyň aşagynda ýa-da giň ekranlarda we doly ekranda onuň gapdalynda. Öwrenijiler muny Ýerleşişden üýtgedip bilerler.",
+        "options": {
+          "below": "Slaýdyň aşagynda",
+          "side": "Slaýdyň gapdalynda"
+        }
+      },
+      {
         "property": "deckId",
-        "title": "Prezentasiýa ID",
-        "description": "Diňe sahypada birden köp prezentasiýa bar bolanda gerek, slaýd salgylanmalary tapawutly galar ýaly"
+        "title": "Toplumyň ID-si",
+        "description": "Diňe bir sahypada birden köp slaýd toplumy bolanda gerek, şeýlelikde slaýd baglanyşyklary tapawutly galar"
       }
     ],
     "advanced": [

@@ -7,5 +7,21 @@
   "previousItem": "مخکینی توکی",
   "nextItem": "بل توکی",
   "fullScreen": "بشپړه پرده",
-  "exitFullScreen": "له بشپړې پردې وتل"
+  "exitFullScreen": "له بشپړې پردې وتل",
+  "previous": "مخکینی",
+  "next": "بل",
+  "titleCardLabel": "پلې لیست · پیل",
+  "endCardLabel": "پلې لیست · پای",
+  "letsStart": "راځئ پیل یې کړو",
+  "startOver": "بیا پیل کړئ",
+  "continueOn": "دوام ورکړئ",
+  "videosCount": "{count} ویډیوګانې",
+  "videosCountOne": "{count} ویډیو",
+  "audioCount": "{count} آډیو کلیپونه",
+  "audioCountOne": "{count} آډیو کلیپ",
+  "aboutLength": "شاوخوا {time}",
+  "hour": "ساعت",
+  "hours": "ساعتونه",
+  "minute": "دقیقه",
+  "minutes": "دقیقې"
 }

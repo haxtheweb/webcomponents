@@ -11,9 +11,28 @@
         "description": "Spustite datoteko .pptx in samodejno se pretvori v predstavitev. Polje se nastavi na pot do nastale datoteke deck.json."
       },
       {
+        "property": "narration",
+        "title": "Pripoved",
+        "description": "Posnemite ali naložite, kar poveste ob vsakem diapozitivu, z izbirno datoteko podnapisov WebVTT. Diapozitiv pustite prazen, če je samoumeven."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Sekunde na diapozitivih brez pripovedi",
+        "description": "Kako dolgo ostane prikazan diapozitiv brez posnetka, ko se predavanje predvaja. 10, če je prazno."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Postavitev pripovedi",
+        "description": "Kje je predvajalnik pripovedi: pod diapozitivom ali ob njem na širokih zaslonih in v celozaslonskem načinu. Učenci to lahko spremenijo v Postavitvi.",
+        "options": {
+          "below": "Pod diapozitivom",
+          "side": "Ob diapozitivu"
+        }
+      },
+      {
         "property": "deckId",
         "title": "ID predstavitve",
-        "description": "Potrebno le, ko stran vsebuje več kot eno predstavitev, da povezave do prosojnic ostanejo ločene"
+        "description": "Potrebno le, ko stran vsebuje več predstavitev, da povezave do diapozitivov ostanejo ločene"
       }
     ],
     "advanced": [

@@ -33,13 +33,23 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "Yatay",
+        "description": "Görseli metnin üstüne değil yanına yerleştir."
+      },
+      {
+        "property": "clickable",
+        "title": "Kartın tamamı bağlantı",
+        "description": "Kartın tamamını bağlantı yap ve düğmeyi gizle. Bir bağlantı gerektirir."
+      },
+      {
         "property": "label",
         "title": "Etiket",
         "description": "Düğme etiketi."
       },
       {
         "property": "noArrow",
-        "title": "Ok Yok",
+        "title": "Ok yok",
         "description": "Düğme okunu gizle."
       },
       {
@@ -49,33 +59,9 @@
         "options": {
           "": "Aynı pencere",
           "_blank": "Yeni pencere - _blank",
-          "_top": "Üst pencere - _top",
-          "_parent": "Ana pencere - _parent"
+          "_top": "En üst pencere - _top",
+          "_parent": "Üst öğe pencere - _parent"
         }
-      },
-      {
-        "title": "Ok yok",
-        "description": "Düğme okunu gizle."
-      },
-      {
-        "title": "Bağlantı: hedef",
-        "description": "Bağlantının nerede açılacağı.",
-        "options": {
-          "": "Aynı pencere",
-          "_blank": "Yeni pencere - _blank",
-          "_top": "Üst pencere - _top",
-          "_parent": "Üst öğe penceresi - _parent"
-        }
-      },
-      {
-        "property": "horizontal",
-        "title": "Yatay",
-        "description": "Görseli metnin üstüne değil yanına yerleştir."
-      },
-      {
-        "property": "clickable",
-        "title": "Kartın tamamı bağlantı",
-        "description": "Kartın tamamını bağlantı yap ve düğmeyi gizle. Bir bağlantı gerekir."
       }
     ],
     "developer": [

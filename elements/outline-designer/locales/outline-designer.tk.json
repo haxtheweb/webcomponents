@@ -115,6 +115,7 @@
   "movingPage": "{title} göçürilýär",
   "newBadge": "Täze",
   "nothingAbove": "{title} derejesinde ony içine salar ýaly ýokarsynda sahypa ýok.",
+  "tooDeep": "Sahypalar iň köp {max} dereje çuňlukda goýlup bilner.",
   "nudgeDone": "Göçürmek tamamlandy",
   "options": "Sazlamalar",
   "outdented": "{title} bir dereje daşary çykaryldy",

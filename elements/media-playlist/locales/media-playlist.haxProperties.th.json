@@ -4,7 +4,59 @@
     "description": "เพลย์ลิสต์ที่แสดงเครื่องเล่นวิดีโอและเสียงในเลย์เอาต์แบบเครื่องเล่น + แถบด้านข้าง"
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "หัวเรื่องการ์ดเปิด",
+        "description": "แสดงการ์ดเปิด เว้นหัวเรื่อง ข้อความ และรูปภาพว่างไว้หากไม่ต้องการ"
+      },
+      {
+        "property": "titleCardText",
+        "title": "ข้อความการ์ดเปิด"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "รูปภาพการ์ดเปิด"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "คำอธิบายรูปภาพการ์ดเปิด",
+        "description": "สิ่งที่รูปภาพแสดง เว้นว่างไว้หากเป็นภาพตกแต่ง"
+      },
+      {
+        "property": "titleCardAction",
+        "title": "ปุ่มการ์ดเปิด",
+        "description": "หากเว้นว่างจะเป็น \"เริ่มกันเลย\""
+      },
+      {
+        "property": "endCardHeading",
+        "title": "หัวเรื่องการ์ดปิดท้าย",
+        "description": "แสดงการ์ดปิดท้าย เว้นหัวเรื่อง ข้อความ และรูปภาพว่างไว้หากไม่ต้องการ"
+      },
+      {
+        "property": "endCardText",
+        "title": "ข้อความการ์ดปิดท้าย"
+      },
+      {
+        "property": "endCardImage",
+        "title": "รูปภาพการ์ดปิดท้าย"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "คำอธิบายรูปภาพการ์ดปิดท้าย",
+        "description": "สิ่งที่รูปภาพแสดง เว้นว่างไว้หากเป็นภาพตกแต่ง"
+      },
+      {
+        "property": "endCardLink",
+        "title": "ลิงก์การ์ดปิดท้าย",
+        "description": "ที่ที่จะไปต่อ หากเว้นว่าง: ปุ่มจะเริ่มเพลย์ลิสต์ใหม่"
+      },
+      {
+        "property": "endCardAction",
+        "title": "ปุ่มการ์ดปิดท้าย",
+        "description": "หากเว้นว่างจะเป็น \"ดำเนินการต่อ\" เมื่อมีลิงก์ มิฉะนั้นเป็น \"เริ่มใหม่\""
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

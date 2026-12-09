@@ -11,26 +11,18 @@
         "description": "Fraachkop."
       },
       {
-        "property": "answers",
-        "title": "Antwurden",
-        "description": "De folchoarder fan de antwurden bepaalt de goede rige.",
-        "options": {
-          "": "List",
-          "cards": "Ofbyldingskaarten"
-        }
-      },
-      {
-        "title": "Antwurden",
-        "description": "De folchoarder fan de antwurden bepaalt de goede folchoarder."
-      },
-      {
         "property": "layout",
-        "title": "Yndieling",
-        "description": "List: antwurden yn rigen ûnderinoar. Ôfbyldingskaarten: in rige kaarten dy't ôfbrekt, elk mei syn ôfbylding en knoppen om earder / letter te ferpleatsen.",
+        "title": "Opmaak",
+        "description": "List: antwurden yn rigen stapele. Ôfbyldingskaarten: in rige kaarten dy't ôfbrekt, elk mei syn ôfbylding en knoppen om earder / letter te ferpleatsen.",
         "options": {
           "": "List",
           "cards": "Ôfbyldingskaarten"
         }
+      },
+      {
+        "property": "answers",
+        "title": "Antwurden",
+        "description": "De folchoarder fan de antwurden bepaalt de goede rige."
       }
     ],
     "advanced": [

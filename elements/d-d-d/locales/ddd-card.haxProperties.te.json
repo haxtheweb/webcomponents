@@ -33,6 +33,16 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "అడ్డం",
+        "description": "చిత్రాన్ని వచనం పైన కాకుండా పక్కన ఉంచండి."
+      },
+      {
+        "property": "clickable",
+        "title": "మొత్తం కార్డే లింక్",
+        "description": "మొత్తం కార్డును లింక్‌గా చేసి బటన్‌ను దాచండి. లింక్ అవసరం."
+      },
+      {
         "property": "label",
         "title": "లేబుల్",
         "description": "బటన్ లేబుల్."
@@ -52,30 +62,6 @@
           "_top": "పై విండో - _top",
           "_parent": "పేరెంట్ విండో - _parent"
         }
-      },
-      {
-        "title": "బాణం లేదు",
-        "description": "బటన్ బాణాన్ని దాచు."
-      },
-      {
-        "title": "లింక్: లక్ష్యం",
-        "description": "లింక్‌ను ఎక్కడ తెరవాలి.",
-        "options": {
-          "": "అదే విండో",
-          "_blank": "కొత్త విండో - _blank",
-          "_top": "పై విండో - _top",
-          "_parent": "పేరెంట్ విండో - _parent"
-        }
-      },
-      {
-        "property": "horizontal",
-        "title": "అడ్డంగా",
-        "description": "చిత్రాన్ని వచనం పైన కాకుండా దాని పక్కన ఉంచండి."
-      },
-      {
-        "property": "clickable",
-        "title": "మొత్తం కార్డే లింక్",
-        "description": "మొత్తం కార్డ్‌ను లింక్‌గా చేసి బటన్‌ను దాచండి. లింక్ అవసరం."
       }
     ],
     "developer": [

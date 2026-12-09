@@ -47,5 +47,6 @@
   "fieldAddress": "Adiresi",
   "editPageDetails": "Sinthani zambiri za tsamba",
   "gotIt": "Ndamva",
-  "pageDetailsAnnounce": "Njira yosinthira. Zambiri za tsamba tsopano zikuwonetsedwa pakati pa mutu ndi zomwe zili mkati. Zisankheni kuti musinthe mutu, momwe zilili, loko, zizindikiro ndi adiresi."
+  "pageDetailsAnnounce": "Njira yosinthira. Zambiri za tsamba tsopano zikuwonetsedwa pakati pa mutu ndi zomwe zili mkati. Zisankheni kuti musinthe mutu, momwe zilili, loko, zizindikiro ndi adiresi.",
+  "savePageAsTemplate": "Sungani tsamba ngati chitsanzo"
 }

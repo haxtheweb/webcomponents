@@ -6,9 +6,9 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "take",
-        "description": "Kanun labari da ake nunawa a saman samfurin kwas."
+        "property": "title",
+        "title": "title",
+        "description": "Taken da ake nunawa a saman samfurin kwas."
       },
       {
         "property": "src",
@@ -18,24 +18,23 @@
       {
         "property": "alt",
         "title": "alt",
-        "description": "Bayyana samfurin 3D don mutanen da ba sa iya ganinsa."
+        "description": "Bayyana samfurin 3D ga mutanen da ba sa iya ganinsa."
       },
       {
-        "title": "Wurin bayani"
+        "slot": "",
+        "title": "Yankin bayani"
       },
       {
-        "title": "Wurin cikakkun bayanai"
+        "slot": "detail",
+        "title": "Yankin cikakkun bayanai"
       },
       {
-        "title": "Wurin motsi"
+        "slot": "animation",
+        "title": "Yankin rayarwa"
       },
       {
-        "title": "Wurin Gwajin Ilimi"
-      },
-      {
-        "property": "title",
-        "title": "Take",
-        "description": "Kanun da ake nunawa sama da tsarin kwas."
+        "slot": "check",
+        "title": "Yankin duba ilimi"
       }
     ],
     "advanced": [

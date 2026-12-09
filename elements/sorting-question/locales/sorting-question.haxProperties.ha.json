@@ -8,29 +8,21 @@
       {
         "property": "question",
         "title": "Tambaya",
-        "description": "Kanun Tambaya."
+        "description": "Taken tambaya."
+      },
+      {
+        "property": "layout",
+        "title": "Shimfiɗa",
+        "description": "Jeri: amsoshi a jere a layuka. Katunan hoto: jerin katuna da ke naɗewa, kowanne da hotonsa da maɓallan matsawa gaba / baya.",
+        "options": {
+          "": "Jeri",
+          "cards": "Katunan hoto"
+        }
       },
       {
         "property": "answers",
         "title": "Amsoshi",
-        "description": "Tsarin amsoshi yana ayyana jerin da ya dace.",
-        "options": {
-          "": "Jeri",
-          "cards": "Katunan hoto"
-        }
-      },
-      {
-        "title": "Amsoshi",
-        "description": "Tsarin amsoshi yana ƙayyade jerin daidai."
-      },
-      {
-        "property": "layout",
-        "title": "Tsari",
-        "description": "Jeri: amsoshi a jere ɗaya bisa ɗaya. Katunan hoto: jerin katuna da ke naɗewa, kowanne da hotonsa da maɓallan matsawa gaba / baya.",
-        "options": {
-          "": "Jeri",
-          "cards": "Katunan hoto"
-        }
+        "description": "Tsarin amsoshi ne ke ƙayyade jerin da ya dace."
       }
     ],
     "advanced": [

@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Шинэ зүйлс",
+  "whatsNewIn": "HAX {version}-д шинээр юу орсон бэ",
+  "didYouKnow": "Та мэдэх үү?",
+  "close": "Хаах",
+  "entryOf": "{total}-с {step}",
+  "goToEntry": "{step}-д очих: {title}",
+  "next": "Дараах",
+  "back": "Буцах",
+  "done": "Дууссан",
+  "nothingNew": "Одоогоор шинэ зүйл алга. Дараагийн шинэчлэлийн дараа дахин шалгаарай.",
+  "noTips": "Одоогоор зөвлөгөө алга.",
+  "opensInNewTab": "{title} (шинэ табд нээгдэнэ)"
+}

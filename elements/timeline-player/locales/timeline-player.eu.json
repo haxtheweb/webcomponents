@@ -1,0 +1,17 @@
+{
+  "timeline": "Kronologia",
+  "events": "gertaera",
+  "bands": "Bandak",
+  "slides": "Diapositibak",
+  "list": "Zerrenda",
+  "views": "Kronologia-ikuspegia",
+  "previous": "Aurrekoa",
+  "next": "Hurrengoa",
+  "zoomIn": "Handiagotu",
+  "zoomOut": "Txikiagotu",
+  "overview": "Kronologia osoa",
+  "detail": "Kronologiaren xehetasuna",
+  "eventOf": "{n}. gertaera, guztira {total}",
+  "noEvents": "Gehitu gertaeren zerrenda bat, bakoitza time elementu bateko data batekin eta izenburu batekin.",
+  "bce": "K.a."
+}

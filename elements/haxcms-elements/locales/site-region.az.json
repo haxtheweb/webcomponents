@@ -1,0 +1,11 @@
+{
+  "header": "Başlıq",
+  "sidebarFirst": "Birinci yan panel",
+  "sidebarSecond": "İkinci yan panel",
+  "contentTop": "Məzmunun üstündə",
+  "contentBottom": "Məzmunun altında",
+  "footerPrimary": "Altbilgi",
+  "footerSecondary": "İkinci altbilgi",
+  "editRegion": "{region} redaktə et",
+  "addToRegion": "{region} bölməsinə əlavə et"
+}

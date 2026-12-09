@@ -12,13 +12,9 @@
     ],
     "advanced": [
       {
-        "title": "Ale iframe-Embed-Code",
-        "description": "Nëmme fir méi ale Inhalt, deen en H5P-iframe vun enger anerer Websäit abett. Eidel loossen, wann uewen eng .h5p-Datei festgeluecht ass."
-      },
-      {
         "slot": "",
-        "description": "Eng .h5p-Datei eroplueden oder verlinken. Si gëtt am Browser entpaakt; et gëtt kee H5P-Server gebraucht.",
-        "title": "H5P-Datei"
+        "title": "Alen iframe-Abettungscode",
+        "description": "Nëmme fir eelen Inhalt, deen en H5P-iframe vun engem anere Site abett. Eidel loossen, wann uewen e .h5p-Fichier gesat ass."
       }
     ]
   }

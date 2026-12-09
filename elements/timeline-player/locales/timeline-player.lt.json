@@ -1,0 +1,17 @@
+{
+  "timeline": "Laiko juosta",
+  "events": "įvykiai",
+  "bands": "Juostos",
+  "slides": "Skaidrės",
+  "list": "Sąrašas",
+  "views": "Laiko juostos rodinys",
+  "previous": "Ankstesnis",
+  "next": "Toliau",
+  "zoomIn": "Priartinti",
+  "zoomOut": "Nutolinti",
+  "overview": "Visa laiko juosta",
+  "detail": "Laiko juostos detalės",
+  "eventOf": "Įvykis {n} iš {total}",
+  "noEvents": "Pridėkite įvykių sąrašą, kiekvienam nurodydami datą time elemente ir antraštę.",
+  "bce": "pr. Kr."
+}

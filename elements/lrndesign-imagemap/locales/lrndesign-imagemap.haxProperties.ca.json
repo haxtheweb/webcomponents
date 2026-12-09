@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
-        "property": "label",
-        "title": "Etiqueta",
-        "description": "Etiqueta del mapa d'imatge."
-      },
-      {
-        "property": "hotspotDetails",
-        "title": "Detalls dels punts interactius",
-        "description": "Els punts interactius del mapa d'imatge."
-      },
-      {
-        "title": "Detalls de les zones actives",
-        "description": "Les zones actives interactives del mapa d'imatge."
-      },
-      {
         "property": "src",
         "title": "Imatge",
         "description": "Imatge SVG a la qual apunten els punts actius."
+      },
+      {
+        "property": "label",
+        "title": "Etiqueta",
+        "description": "Etiqueta per al mapa d'imatge."
+      },
+      {
+        "property": "hotspotDetails",
+        "title": "Detalls del punt actiu",
+        "description": "Els punts actius interactius del mapa d'imatge."
       }
     ]
   }

@@ -13,7 +13,7 @@
       {
         "property": "statement",
         "title": "Påstand",
-        "description": "Påstand som gjøres om til interaksjonen «marker ordene»."
+        "description": "Setning med hver tom plass i [hakeparenteser]; en tom plass kan romme flere ord. Bruk ~ mellom godtatte svar ([stor~diger]) og | mellom nedtrekksvalg, det riktige først ([riktig|feil|også feil])."
       }
     ],
     "advanced": [

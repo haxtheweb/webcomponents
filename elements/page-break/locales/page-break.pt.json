@@ -47,5 +47,6 @@
   "fieldAddress": "Endereço",
   "editPageDetails": "Editar detalhes da página",
   "gotIt": "Entendi",
-  "pageDetailsAnnounce": "Modo de edição. Os detalhes da página agora aparecem entre o título e o conteúdo. Selecione-os para mudar o título, o status, o bloqueio, as tags e o endereço."
+  "pageDetailsAnnounce": "Modo de edição. Os detalhes da página agora aparecem entre o título e o conteúdo. Selecione-os para mudar o título, o status, o bloqueio, as tags e o endereço.",
+  "savePageAsTemplate": "Salvar página como modelo"
 }

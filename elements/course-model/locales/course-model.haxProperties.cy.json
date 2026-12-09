@@ -6,36 +6,35 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "teitl",
+        "property": "title",
+        "title": "title",
         "description": "Pennawd a ddangosir uwchben model y cwrs."
       },
       {
         "property": "src",
-        "title": "ffynhonnell",
+        "title": "src",
         "description": "Cyfeiriad y ffeil model 3D (.glb neu .gltf) i'w dangos."
       },
       {
         "property": "alt",
-        "title": "testun amgen",
+        "title": "alt",
         "description": "Disgrifiwch y model 3D ar gyfer pobl na allant ei weld."
       },
       {
+        "slot": "",
         "title": "Ardal wybodaeth"
       },
       {
+        "slot": "detail",
         "title": "Ardal manylion"
       },
       {
+        "slot": "animation",
         "title": "Ardal animeiddio"
       },
       {
+        "slot": "check",
         "title": "Ardal Gwirio Gwybodaeth"
-      },
-      {
-        "property": "title",
-        "title": "Teitl",
-        "description": "Pennawd a ddangosir uwchben model y cwrs."
       }
     ],
     "advanced": [

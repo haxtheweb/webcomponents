@@ -12,13 +12,9 @@
     ],
     "advanced": [
       {
-        "title": "Ñawpaq iframe embed código",
-        "description": "Huk ñawpaq yachaykunapaq, huk wasimanta H5P iframeta churaqkunapaq. Hawapi .h5p willay kaptinqa, ch'usaqllata saqiy."
-      },
-      {
         "slot": "",
-        "description": "Huk .h5p willayta churay utaq kuskachay. Navegadorpi kichakun; mana H5P servidor necesitanchu.",
-        "title": "H5P willay"
+        "title": "Mawk'a iframe churana kodigo",
+        "description": "Huk sitiomanta H5P iframe churaq mawk'a contenidopaqlla. Hawapi .h5p willañiqi churasqa kaptinqa ch'usaqta saqiy."
       }
     ]
   }

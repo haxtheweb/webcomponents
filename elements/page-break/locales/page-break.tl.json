@@ -47,5 +47,6 @@
   "fieldAddress": "Adres",
   "editPageDetails": "I-edit ang mga detalye ng pahina",
   "gotIt": "Sige",
-  "pageDetailsAnnounce": "Edit mode. Ipinapakita na ngayon ang mga detalye ng pahina sa pagitan ng pamagat at nilalaman. Piliin ang mga ito para baguhin ang pamagat, status, kandado, mga tag at adres."
+  "pageDetailsAnnounce": "Edit mode. Ipinapakita na ngayon ang mga detalye ng pahina sa pagitan ng pamagat at nilalaman. Piliin ang mga ito para baguhin ang pamagat, status, kandado, mga tag at adres.",
+  "savePageAsTemplate": "I-save ang pahina bilang template"
 }

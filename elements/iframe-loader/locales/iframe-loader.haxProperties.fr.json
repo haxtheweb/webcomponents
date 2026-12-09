@@ -20,6 +20,33 @@
         "title": "Largeur",
         "description": "Largeur de l'iframe."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Autoriser les formulaires",
+        "description": "Permettre à la page intégrée d'envoyer des formulaires."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Autoriser les fenêtres pop-up",
+        "description": "Permettre à la page intégrée d'ouvrir des pop-ups et de nouveaux onglets."
+      },
+      {
+        "property": "allowModals",
+        "title": "Autoriser les boîtes de dialogue",
+        "description": "Permettre à la page intégrée d'afficher des boîtes d'alerte, de confirmation et d'impression."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Autoriser les téléchargements",
+        "description": "Permettre à la page intégrée de télécharger des fichiers."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Autoriser les applications de cet ordinateur",
+        "description": "Permettre à la page intégrée de demander l'accès à des applications sur l'ordinateur ou le réseau du visiteur, comme une IA locale. Le navigateur demande d'abord au visiteur."
+      }
     ]
   }
 }

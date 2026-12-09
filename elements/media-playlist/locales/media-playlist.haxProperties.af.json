@@ -4,7 +4,59 @@
     "description": "'n Speellys wat video- en oudiospelers in 'n speler-plus-kantbalk-uitleg aanbied."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Titelkaart-opskrif",
+        "description": "Wys die titelkaart; laat die opskrif, teks en prent leeg vir geen."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Titelkaart-teks"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Titelkaart-prent"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Titelkaart-prentbeskrywing",
+        "description": "Wat die prent wys; leeg wanneer dit versiering is."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Titelkaart-knoppie",
+        "description": "Leeg is \"Kom ons begin\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Eindkaart-opskrif",
+        "description": "Wys die eindkaart; laat die opskrif, teks en prent leeg vir geen."
+      },
+      {
+        "property": "endCardText",
+        "title": "Eindkaart-teks"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Eindkaart-prent"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Eindkaart-prentbeskrywing",
+        "description": "Wat die prent wys; leeg wanneer dit versiering is."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Eindkaart-skakel",
+        "description": "Waarheen om volgende te gaan. Leeg: die knoppie begin die snitlys oor."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Eindkaart-knoppie",
+        "description": "Leeg is \"Gaan voort\" met 'n skakel, anders \"Begin oor\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

@@ -6,9 +6,9 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "العنوان",
-        "description": "عنوان يظهر فوق نموذج المقرر."
+        "property": "title",
+        "title": "title",
+        "description": "العنوان المعروض فوق نموذج المقرر."
       },
       {
         "property": "src",
@@ -18,24 +18,23 @@
       {
         "property": "alt",
         "title": "alt",
-        "description": "صف النموذج ثلاثي الأبعاد لمن لا يستطيعون رؤيته."
+        "description": "صِف النموذج ثلاثي الأبعاد للأشخاص الذين لا يمكنهم رؤيته."
       },
       {
+        "slot": "",
         "title": "منطقة المعلومات"
       },
       {
+        "slot": "detail",
         "title": "منطقة التفاصيل"
       },
       {
+        "slot": "animation",
         "title": "منطقة الرسوم المتحركة"
       },
       {
-        "title": "منطقة اختبار المعرفة"
-      },
-      {
-        "property": "title",
-        "title": "العنوان",
-        "description": "عنوان يظهر أعلى نموذج المقرر."
+        "slot": "check",
+        "title": "منطقة التحقق من المعرفة"
       }
     ],
     "advanced": [

@@ -70,6 +70,11 @@
         "description": "Óútgivnar síður eru fjaldar fyri endabrúkarum."
       },
       {
+        "property": "hideInMenu",
+        "title": "Fjal í valmynd",
+        "description": "Lat hesa síðuna vera uttan fyri valmyndir og navigatión. Ólíkt tí at taka útgávu aftur, verður síðan almenn og opnast fyri øllum við URL hennara."
+      },
+      {
         "property": "locked",
         "title": "Læs síðu",
         "description": "Læs ella lat upp allar eindir á hesi síðuni."
@@ -85,27 +90,42 @@
         "description": "URL-slóðnavn til hesa síðuna."
       },
       {
+        "property": "description",
+        "title": "Lýsing",
+        "description": "Lýsing nýtt í søvnum og leitimotoroptimering."
+      },
+      {
         "property": "image",
         "title": "Miðil",
         "description": "Miðil, sum umboðar síðuna, nýttur í summum evnum og vísingum."
       },
       {
-        "property": "parent",
-        "title": "Yvirsíða",
-        "description": "Slóð til yvirsíðuna."
+        "property": "hideTitle",
+        "title": "Fjal síðuheiti",
+        "description": "Síðuheitið verður víst sum standard. Fjal tað, tá síðan byrjar við síni egnu yvirskrift, so sum einum hero."
+      },
+      {
+        "property": "icon",
+        "title": "Ímynd",
+        "description": "Ímynd, ið er knýtt at hesi síðuni á heimasíðuni."
+      },
+      {
+        "property": "accentColor",
+        "title": "Dámlitur",
+        "description": "Litur, ið er knýttur at hesi síðuni á heimasíðuni."
       },
       {
         "property": "noderefs",
-        "title": "Skylt innihald",
-        "description": "Síður, sum eru skyldar hesi síðuni."
+        "title": "Viðkomandi innihald",
+        "description": "Síður, ið eru knýttar at hesi síðuni."
+      },
+      {
+        "property": "parent",
+        "title": "Yvirsíða",
+        "description": "Slóð til yvirsíðuna."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Lýsing",
-        "description": "Lýsing, sum verður nýtt í søvnum og til leitimotoroptimering."
-      },
       {
         "property": "entityType",
         "title": "Eindarslag",
@@ -116,6 +136,21 @@
           "taxonomyTerm": "Flokkingarheiti",
           "region": "Øki"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Síðuevni",
+        "description": "Nýt annað evni bert á hesi síðuni."
+      },
+      {
+        "property": "author",
+        "title": "Høvundur",
+        "description": "Brúkaranavn hjá tí seinasta, sum broytti hesa síðuna."
+      },
+      {
+        "property": "description",
+        "title": "Lýsing",
+        "description": "Lýsing, sum verður nýtt í søvnum og til leitimotoroptimering."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Raðfylgja",
         "description": "Raðfylgja í mun til systkinsíður."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Síðuevni",
-        "description": "Nýt annað evni bert á hesi síðuni."
-      },
-      {
-        "property": "author",
-        "title": "Høvundur",
-        "description": "Brúkaranavn hjá tí seinasta, sum broytti hesa síðuna."
       }
     ]
   }

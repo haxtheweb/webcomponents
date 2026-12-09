@@ -12,13 +12,9 @@
     ],
     "advanced": [
       {
-        "title": "Tsohon lambar iframe ta shigarwa",
-        "description": "Don tsofaffin abubuwa da ke saka iframe na H5P daga wani shafi kawai. A bar shi fanko idan an saita fayil ɗin .h5p a sama."
-      },
-      {
         "slot": "",
-        "description": "Ɗora ko haɗa fayil ɗin .h5p. Ana buɗe shi a cikin burauza; ba a buƙatar sabar H5P.",
-        "title": "Fayil ɗin H5P"
+        "title": "Tsohuwar lambar sakawa ta iframe",
+        "description": "Don tsohon abun ciki kawai wanda ke saka iframe na H5P daga wani shafi. Bar shi babu komai idan an saita fayil ɗin .h5p a sama."
       }
     ]
   }

@@ -236,5 +236,12 @@
   "updates": "Aktualizácie",
   "uploaded": "Nahrané",
   "uploads": "Nahrávanie",
-  "warningsCount": "Upozornenia: {count}"
+  "warningsCount": "Upozornenia: {count}",
+  "extend": "Rozšíriť",
+  "plugins": "Doplnky",
+  "pluginsDescription": "Zapínanie a vypínanie doplnkov",
+  "pluginsIntro": "Doplnky pridávajú funkcie do HAXcms. Zapnutím jedného sa zapne aj to, čo vyžaduje; každú zmenu pred uložením skontrolujete.",
+  "suppliers": "Dodávatelia",
+  "suppliersDescription": "Inštalovať od dôveryhodných dodávateľov",
+  "suppliersIntro": "Dôveryhodné miesta na inštaláciu doplnkov, sád a tém a čo ponúkajú."
 }

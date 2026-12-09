@@ -7,6 +7,8 @@
   "appearanceDescription": "தீம், நிறங்கள் மற்றும் பகுதிகள்",
   "structure": "பக்க வரைவு",
   "structureDescription": "பக்கங்களைச் சேர்க்குக, மறுவரிசைப்படுத்துக, உள்ளடக்குக",
+  "trash": "குப்பைத் தொட்டி",
+  "trashDescription": "கடந்த 30 நாட்களில் நீக்கப்பட்ட பக்கங்களை மீட்டமை",
   "content": "உள்ளடக்கம்",
   "contentDescription": "பக்கங்கள் முழுவதும் தேடுக, வடிகட்டுக, மாற்றுக",
   "reports": "டாஷ்போர்டு",
@@ -45,6 +47,7 @@
   "palette": "வண்ணத் தட்டு",
   "branding": "பிராண்டிங்",
   "regions": "பகுதிகள்",
+  "regionsDescription": "ஒவ்வொரு பகுதியும் என்ன காட்டுகிறது, எங்கே",
   "aboutCommunity": "HAX மற்றும் சமூகம்",
   "aboutTutorials": "பயிற்சிகள் மற்றும் வழிகாட்டிகள்",
   "aboutApi": "API இணைப்புகள்",
@@ -53,8 +56,8 @@
   "viewsShow": "காட்டு",
   "viewsFilter": "வடிகட்டு",
   "viewsSort": "வரிசைப்படுத்து",
-  "featuresCms": "CMS அம்சங்கள்",
-  "featuresEditor": "தொகுப்பி அம்சங்கள்",
+  "featuresCms": "CMS",
+  "featuresEditor": "எடிட்டர்",
   "import": "இறக்குமதி",
   "exportPage": "இந்தப் பக்கத்தை ஏற்றுமதி செய்",
   "exportSite": "இந்தத் தளத்தை ஏற்றுமதி செய்",
@@ -102,5 +105,7 @@
   "leaveDescription": "இப்போது வெளியேறினால், முதலில் சேமிக்காத வரை இந்த மாற்றங்கள் இழக்கப்படும்.",
   "stay": "இங்கேயே இரு",
   "discardAndLeave": "நிராகரித்து வெளியேறு",
-  "saveAndLeave": "சேமித்து வெளியேறு"
+  "saveAndLeave": "சேமித்து வெளியேறு",
+  "toolbar": "கருவிப்பட்டை",
+  "siteInfo": "தளத் தகவல்"
 }

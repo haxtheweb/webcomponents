@@ -6,14 +6,14 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "poʻo inoa",
-        "description": "Poʻo i hōʻike ʻia ma luna o ke kumu hoʻohālike papa."
+        "property": "title",
+        "title": "title",
+        "description": "Poʻo inoa i hōʻike ʻia ma luna o ke kumu hoʻohālike papa."
       },
       {
         "property": "src",
         "title": "src",
-        "description": "Helu wahi o ka waihona kumu hoʻohālike 3D (.glb a i ʻole .gltf) e hōʻike ai."
+        "description": "Helu wahi o ka faila kumu hoʻohālike 3D (.glb a i ʻole .gltf) e hōʻike ʻia ai."
       },
       {
         "property": "alt",
@@ -21,21 +21,20 @@
         "description": "E wehewehe i ke kumu hoʻohālike 3D no ka poʻe hiki ʻole ke ʻike iā ia."
       },
       {
+        "slot": "",
         "title": "Wahi ʻike"
       },
       {
+        "slot": "detail",
         "title": "Wahi kikoʻī"
       },
       {
-        "title": "Wahi hoʻonaueue"
+        "slot": "animation",
+        "title": "Wahi hoʻoneʻe kiʻi"
       },
       {
-        "title": "Wahi loiloi ʻike"
-      },
-      {
-        "property": "title",
-        "title": "Poʻo inoa",
-        "description": "Poʻo inoa i hōʻike ʻia ma luna o ke kumu hoʻohālike papa."
+        "slot": "check",
+        "title": "Wahi hōʻoia ʻike"
       }
     ],
     "advanced": [

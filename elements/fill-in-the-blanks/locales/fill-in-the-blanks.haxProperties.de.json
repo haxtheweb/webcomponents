@@ -13,7 +13,7 @@
       {
         "property": "statement",
         "title": "Aussage",
-        "description": "Aussage, die in die Interaktion „Wörter markieren“ umgewandelt wird."
+        "description": "Satz mit jeder Lücke in [eckigen Klammern]; eine Lücke kann mehrere Wörter enthalten. Verwende ~ zwischen akzeptierten Antworten ([groß~riesig]) und | zwischen Dropdown-Optionen, die richtige zuerst ([richtig|falsch|auch falsch])."
       }
     ],
     "advanced": [

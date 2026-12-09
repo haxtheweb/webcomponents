@@ -236,5 +236,12 @@
   "updates": "Àwọn ìmúdójúìwọ̀n",
   "uploaded": "A ti gbé e sókè",
   "uploads": "Àwọn ìgbésókè",
-  "warningsCount": "Ìkìlọ̀ {count}"
+  "warningsCount": "Ìkìlọ̀ {count}",
+  "extend": "Fẹ̀ ẹ́ sí i",
+  "plugins": "Àwọn plugin",
+  "pluginsDescription": "Tan àti pa àwọn plugin",
+  "pluginsIntro": "Àwọn plugin ń fi àwọn ẹ̀yà kún HAXcms. Títan ọ̀kan yóò tún tan ohun tí ó nílò; o máa ṣàyẹ̀wò gbogbo àyípadà kí a tó fi pamọ́.",
+  "suppliers": "Àwọn olùpèsè",
+  "suppliersDescription": "Fi sórí ẹ̀rọ láti ọ̀dọ̀ àwọn olùpèsè tí a gbẹ́kẹ̀lé",
+  "suppliersIntro": "Àwọn ibi tí a gbẹ́kẹ̀lé láti fi àwọn plugin, Kit àti àkòrí sórí ẹ̀rọ, àti ohun tí wọ́n ń pèsè."
 }

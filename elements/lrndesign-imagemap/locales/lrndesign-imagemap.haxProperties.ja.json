@@ -6,6 +6,11 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "画像",
+        "description": "ホットスポットが指す SVG 画像。"
+      },
+      {
         "property": "label",
         "title": "ラベル",
         "description": "イメージマップのラベル。"
@@ -14,15 +19,6 @@
         "property": "hotspotDetails",
         "title": "ホットスポットの詳細",
         "description": "イメージマップ上のインタラクティブなホットスポット。"
-      },
-      {
-        "title": "ホットスポットの詳細",
-        "description": "イメージマップ上のインタラクティブなホットスポット。"
-      },
-      {
-        "property": "src",
-        "title": "画像",
-        "description": "ホットスポットが指す SVG 画像。"
       }
     ]
   }

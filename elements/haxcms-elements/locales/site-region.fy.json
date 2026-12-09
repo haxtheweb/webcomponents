@@ -1,0 +1,11 @@
+{
+  "header": "Koptekst",
+  "sidebarFirst": "Earste sydbalke",
+  "sidebarSecond": "Twadde sydbalke",
+  "contentTop": "Boppe de ynhâld",
+  "contentBottom": "Ûnder de ynhâld",
+  "footerPrimary": "Fuottekst",
+  "footerSecondary": "Twadde fuottekst",
+  "editRegion": "{region} bewurkje",
+  "addToRegion": "Taheakje oan {region}"
+}

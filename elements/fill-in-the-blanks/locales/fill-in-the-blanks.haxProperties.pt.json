@@ -13,7 +13,7 @@
       {
         "property": "statement",
         "title": "Enunciado",
-        "description": "Enunciado que será convertido na interação de marcar palavras."
+        "description": "Frase com cada lacuna entre [colchetes]; uma lacuna pode conter várias palavras. Use ~ entre respostas aceitas ([grande~enorme]) e | entre opções do menu suspenso, com a correta primeiro ([certo|errado|também errado])."
       }
     ],
     "advanced": [

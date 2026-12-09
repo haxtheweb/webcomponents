@@ -1,0 +1,11 @@
+{
+  "header": "ສ່ວນຫົວ",
+  "sidebarFirst": "ແຖບຂ້າງທີໜຶ່ງ",
+  "sidebarSecond": "ແຖບຂ້າງທີສອງ",
+  "contentTop": "ເທິງເນື້ອຫາ",
+  "contentBottom": "ລຸ່ມເນື້ອຫາ",
+  "footerPrimary": "ສ່ວນທ້າຍ",
+  "footerSecondary": "ສ່ວນທ້າຍທີສອງ",
+  "editRegion": "ແກ້ໄຂ {region}",
+  "addToRegion": "ເພີ່ມໃສ່ {region}"
+}

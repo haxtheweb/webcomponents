@@ -12,13 +12,9 @@
     ],
     "advanced": [
       {
-        "title": "Köhnə iframe yerləşdirmə kodu",
-        "description": "Yalnız başqa saytdan H5P iframe-i yerləşdirən köhnə məzmun üçün. Yuxarıda .h5p faylı təyin olunubsa, boş buraxın."
-      },
-      {
         "slot": "",
-        "description": ".h5p faylı yükləyin və ya ona keçid verin. Brauzerdə açılır; H5P serveri tələb olunmur.",
-        "title": "H5P faylı"
+        "title": "Köhnə iframe yerləşdirmə kodu",
+        "description": "Yalnız başqa saytdan H5P iframe yerləşdirən köhnə məzmun üçün. Yuxarıda .h5p faylı təyin edildikdə boş buraxın."
       }
     ]
   }

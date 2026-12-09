@@ -1,0 +1,11 @@
+{
+  "header": "హెడర్",
+  "sidebarFirst": "మొదటి సైడ్‌బార్",
+  "sidebarSecond": "రెండవ సైడ్‌బార్",
+  "contentTop": "కంటెంట్ పైన",
+  "contentBottom": "కంటెంట్ కింద",
+  "footerPrimary": "ఫుటర్",
+  "footerSecondary": "రెండవ ఫుటర్",
+  "editRegion": "{region}ను సవరించండి",
+  "addToRegion": "{region}కు జోడించండి"
+}

@@ -7,6 +7,8 @@
   "appearanceDescription": "Tema, mga kulay at mga rehiyon",
   "structure": "Estruktura",
   "structureDescription": "Magdagdag, mag-reorder at mag-nest ng mga pahina",
+  "trash": "Basurahan",
+  "trashDescription": "Ibalik ang mga pahinang binura sa nakaraang 30 araw",
   "content": "Nilalaman",
   "contentDescription": "Maghanap, mag-filter at magpalit sa mga pahina",
   "reports": "Dashboard",
@@ -45,6 +47,7 @@
   "palette": "Palette",
   "branding": "Branding",
   "regions": "Mga rehiyon",
+  "regionsDescription": "Ano ang ipinapakita ng bawat rehiyon, at saan",
   "aboutCommunity": "HAX at komunidad",
   "aboutTutorials": "Mga tutorial at gabay",
   "aboutApi": "Mga link ng API",
@@ -53,8 +56,8 @@
   "viewsShow": "Ipakita",
   "viewsFilter": "I-filter",
   "viewsSort": "I-sort",
-  "featuresCms": "Mga feature ng CMS",
-  "featuresEditor": "Mga feature ng editor",
+  "featuresCms": "CMS",
+  "featuresEditor": "Editor",
   "import": "I-import",
   "exportPage": "I-export ang pahinang ito",
   "exportSite": "I-export ang site na ito",
@@ -102,5 +105,7 @@
   "leaveDescription": "Kung aalis ka ngayon, mawawala ang mga pagbabagong ito maliban kung i-save mo muna.",
   "stay": "Manatili",
   "discardAndLeave": "Itapon at umalis",
-  "saveAndLeave": "I-save at umalis"
+  "saveAndLeave": "I-save at umalis",
+  "toolbar": "Toolbar",
+  "siteInfo": "Impormasyon ng site"
 }

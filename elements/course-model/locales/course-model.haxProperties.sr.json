@@ -6,8 +6,8 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "наслов",
+        "property": "title",
+        "title": "title",
         "description": "Наслов приказан изнад модела курса."
       },
       {
@@ -21,21 +21,20 @@
         "description": "Опишите 3D модел за особе које не могу да га виде."
       },
       {
+        "slot": "",
         "title": "Област информација"
       },
       {
+        "slot": "detail",
         "title": "Област детаља"
       },
       {
+        "slot": "animation",
         "title": "Област анимације"
       },
       {
+        "slot": "check",
         "title": "Област провере знања"
-      },
-      {
-        "property": "title",
-        "title": "Наслов",
-        "description": "Наслов приказан изнад модела курса."
       }
     ],
     "advanced": [

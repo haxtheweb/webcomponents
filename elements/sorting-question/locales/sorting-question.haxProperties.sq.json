@@ -11,26 +11,18 @@
         "description": "Titulli i pyetjes."
       },
       {
-        "property": "answers",
-        "title": "Përgjigjet",
-        "description": "Renditja e përgjigjeve përcakton sekuencën e saktë.",
-        "options": {
-          "": "Listë",
-          "cards": "Karta me imazhe"
-        }
-      },
-      {
-        "title": "Përgjigjet",
-        "description": "Rendi i përgjigjeve përcakton sekuencën e saktë."
-      },
-      {
         "property": "layout",
         "title": "Paraqitja",
-        "description": "Listë: përgjigjet radhiten në rreshta. Karta me imazhe: një rresht kartash që kalon në rresht të ri, secila me imazhin e saj dhe butonat për ta lëvizur më përpara / më pas.",
+        "description": "Listë: përgjigjet të vendosura në rreshta. Karta me imazhe: një rresht kartash që kalon në rresht të ri, secila me imazhin e vet dhe butonat për zhvendosje më herët / më vonë.",
         "options": {
           "": "Listë",
           "cards": "Karta me imazhe"
         }
+      },
+      {
+        "property": "answers",
+        "title": "Përgjigjet",
+        "description": "Rendi i përgjigjeve përcakton sekuencën e saktë."
       }
     ],
     "advanced": [

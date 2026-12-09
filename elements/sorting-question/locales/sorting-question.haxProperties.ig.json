@@ -8,29 +8,21 @@
       {
         "property": "question",
         "title": "Ajụjụ",
-        "description": "Isi Ajụjụ."
-      },
-      {
-        "property": "answers",
-        "title": "Azịza",
-        "description": "Usoro azịza na-akọwa usoro ziri ezi.",
-        "options": {
-          "": "Ndepụta",
-          "cards": "Kaadị onyonyo"
-        }
-      },
-      {
-        "title": "Azịza",
-        "description": "Usoro azịza na-akọwa usoro ziri ezi."
+        "description": "Isiokwu ajụjụ."
       },
       {
         "property": "layout",
         "title": "Nhazi",
-        "description": "Ndepụta: azịza ndị a tụkọbara n'ahịrị. Kaadị onyonyo: ahịrị kaadị na-agbadata, nke ọ bụla nwere onyonyo ya na bọtịnụ ibugharị n'ihu / n'azụ.",
+        "description": "Ndepụta: azịza a kwakọbara n'ahịrị. Kaadị foto: ahịrị kaadị na-agbada n'ahịrị ọzọ, nke ọ bụla nwere foto ya na bọtịnụ ibugharị n'ihu / n'azụ.",
         "options": {
           "": "Ndepụta",
-          "cards": "Kaadị onyonyo"
+          "cards": "Kaadị foto"
         }
+      },
+      {
+        "property": "answers",
+        "title": "Azịza",
+        "description": "Usoro azịza na-akọwa usoro ziri ezi."
       }
     ],
     "advanced": [

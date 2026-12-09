@@ -13,7 +13,7 @@
       {
         "property": "statement",
         "title": "Gap",
-        "description": "Soʻzlarni belgilash mashgʻulotiga aylantiriladigan gap."
+        "description": "Har bir bo‘sh joy [kvadrat qavslar] ichida bo‘lgan gap; bo‘sh joyga bir necha so‘z sig‘ishi mumkin. Qabul qilinadigan javoblar orasida ~ ([katta~ulkan]), ochiluvchi ro‘yxat variantlari orasida | ishlating, to‘g‘risi birinchi ([to‘g‘ri|noto‘g‘ri|bu ham noto‘g‘ri])."
       }
     ],
     "advanced": [

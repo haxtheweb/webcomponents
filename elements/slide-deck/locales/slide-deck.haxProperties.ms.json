@@ -11,9 +11,28 @@
         "description": "Lepaskan fail .pptx dan ia ditukar kepada dek slaid secara automatik. Medan ini ditetapkan kepada laluan deck.json yang terhasil."
       },
       {
+        "property": "narration",
+        "title": "Narasi",
+        "description": "Rakam atau muat naik apa yang anda katakan bagi setiap slaid, dengan fail kapsyen WebVTT pilihan. Biarkan slaid kosong jika ia sudah jelas."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Saat pada slaid tanpa narasi",
+        "description": "Berapa lama slaid tanpa rakaman kekal dipaparkan semasa kuliah dimainkan. 10 jika dibiarkan kosong."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Susun atur narasi",
+        "description": "Di mana pemain narasi diletakkan: di bawah slaid, atau di sebelahnya pada skrin lebar dan dalam skrin penuh. Pelajar boleh mengubahnya daripada Susun atur.",
+        "options": {
+          "below": "Di bawah slaid",
+          "side": "Di sebelah slaid"
+        }
+      },
+      {
         "property": "deckId",
         "title": "ID dek",
-        "description": "Hanya diperlukan apabila halaman mengandungi lebih daripada satu dek, supaya pautan slaid kekal berbeza"
+        "description": "Hanya diperlukan apabila halaman memuatkan lebih daripada satu dek, supaya pautan slaid kekal berbeza"
       }
     ],
     "advanced": [

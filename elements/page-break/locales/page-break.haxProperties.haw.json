@@ -70,6 +70,11 @@
         "description": "Hūnā ʻia nā ʻaoʻao i paʻi ʻole ʻia mai nā mea hoʻohana."
       },
       {
+        "property": "hideInMenu",
+        "title": "Hūnā ma ka papa koho",
+        "description": "Waiho i kēia ʻaoʻao ma waho o nā papa koho a me ka hoʻokele. ʻAʻole like me ka hoʻopau ʻana i ka paʻi, noho ākea ka ʻaoʻao a wehe ʻia no ka mea nona kona URL."
+      },
+      {
         "property": "locked",
         "title": "Laka i ka ʻaoʻao",
         "description": "E laka a wehe paha i nā mea a pau ma kēia ʻaoʻao."
@@ -85,37 +90,67 @@
         "description": "Slug URL no kēia ʻaoʻao."
       },
       {
+        "property": "description",
+        "title": "Wehewehe",
+        "description": "Wehewehena i hoʻohana ʻia i nā hōʻiliʻili a me ka hoʻomaikaʻi ʻana no nā mīkini huli."
+      },
+      {
         "property": "image",
         "title": "Media",
         "description": "Media e hōʻike ana i ka ʻaoʻao, i hoʻohana ʻia ma kekahi mau kumuhana a me nā nānaina."
       },
       {
-        "property": "parent",
-        "title": "Makua",
-        "description": "Ala o ka ʻaoʻao makua."
+        "property": "hideTitle",
+        "title": "Hūnā i ke poʻo inoa o ka ʻaoʻao",
+        "description": "Hōʻike ʻia ke poʻo inoa o ka ʻaoʻao ma ke ʻano maʻamau. E hūnā inā hoʻomaka ka ʻaoʻao me kona poʻo inoa ponoʻī, e like me kahi hae nui."
+      },
+      {
+        "property": "icon",
+        "title": "Kiʻi ʻike",
+        "description": "Kiʻi ʻike pili i kēia ʻaoʻao ma ka pūnaewele."
+      },
+      {
+        "property": "accentColor",
+        "title": "Waihoʻoluʻu koʻikoʻi",
+        "description": "Waihoʻoluʻu pili i kēia ʻaoʻao ma ka pūnaewele."
       },
       {
         "property": "noderefs",
-        "title": "ʻIkepili pili",
-        "description": "Nā ʻaoʻao e pili ana i kēia ʻaoʻao."
+        "title": "Maʻiʻo pili",
+        "description": "Nā ʻaoʻao pili i kēia ʻaoʻao."
+      },
+      {
+        "property": "parent",
+        "title": "Makua",
+        "description": "Ala o ka ʻaoʻao makua."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Wehewehe",
-        "description": "Wehewehe i hoʻohana ʻia ma nā hōʻiliʻili a me ka hoʻomaikaʻi ʻenekini huli (SEO)."
-      },
       {
         "property": "entityType",
         "title": "ʻAno Mea",
         "description": "He ʻaoʻao ma ka paʻamau ke ʻole ia e hoʻonoho ʻia ma kekahi ʻano ʻē.",
         "options": {
-          "page": "ʻAoʻao (paʻamau)",
-          "taxonomy": "Papa māhele",
-          "taxonomyTerm": "Hua Papa Māhele",
-          "region": "Wahi"
+          "page": "ʻAoʻao (maʻamau)",
+          "taxonomy": "Papa hoʻokaʻawale",
+          "taxonomyTerm": "Huaʻōlelo hoʻokaʻawale",
+          "region": "Māhele"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Kumuhana ʻaoʻao",
+        "description": "E pani i ke kumuhana no kēia ʻaoʻao wale nō."
+      },
+      {
+        "property": "author",
+        "title": "Mea kākau",
+        "description": "Inoa mea hoʻohana o ke kanaka hope loa i hoʻololi i kēia ʻaoʻao."
+      },
+      {
+        "property": "description",
+        "title": "Wehewehe",
+        "description": "Wehewehe i hoʻohana ʻia ma nā hōʻiliʻili a me ka hoʻomaikaʻi ʻenekini huli (SEO)."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Kaʻina",
         "description": "Kaʻina e pili ana i nā ʻaoʻao hoahānau."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Kumuhana ʻaoʻao",
-        "description": "E pani i ke kumuhana no kēia ʻaoʻao wale nō."
-      },
-      {
-        "property": "author",
-        "title": "Mea kākau",
-        "description": "Inoa mea hoʻohana o ke kanaka hope loa i hoʻololi i kēia ʻaoʻao."
       }
     ]
   }

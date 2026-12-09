@@ -70,6 +70,11 @@
         "description": "Las páginas no publicadas están ocultas para los usuarios finales."
       },
       {
+        "property": "hideInMenu",
+        "title": "Ocultar en el menú",
+        "description": "Excluye esta página de los menús y la navegación. A diferencia de despublicarla, la página sigue siendo pública y se abre para cualquiera que tenga su URL."
+      },
+      {
         "property": "locked",
         "title": "Bloquear página",
         "description": "Bloquear o desbloquear todos los elementos de esta página."
@@ -85,27 +90,42 @@
         "description": "Slug de URL de esta página."
       },
       {
+        "property": "description",
+        "title": "Descripción",
+        "description": "Descripción usada en colecciones y en la optimización para motores de búsqueda."
+      },
+      {
         "property": "image",
         "title": "Multimedia",
         "description": "Elemento multimedia que representa la página, usado en algunos temas y vistas."
       },
       {
-        "property": "parent",
-        "title": "Página principal",
-        "description": "Ruta de la página principal."
+        "property": "hideTitle",
+        "title": "Ocultar el título de la página",
+        "description": "El título de la página se muestra de forma predeterminada. Ocúltalo cuando la página empiece con su propio encabezado, como un hero."
+      },
+      {
+        "property": "icon",
+        "title": "Icono",
+        "description": "Icono asociado a esta página en el sitio."
+      },
+      {
+        "property": "accentColor",
+        "title": "Color de acento",
+        "description": "Color asociado a esta página en el sitio."
       },
       {
         "property": "noderefs",
         "title": "Contenido relacionado",
         "description": "Páginas relacionadas con esta página."
+      },
+      {
+        "property": "parent",
+        "title": "Página principal",
+        "description": "Ruta de la página principal."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Descripción",
-        "description": "Descripción usada en colecciones y en la optimización para motores de búsqueda."
-      },
       {
         "property": "entityType",
         "title": "Tipo de entidad",
@@ -116,6 +136,21 @@
           "taxonomyTerm": "Término de taxonomía",
           "region": "Región"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Tema de la página",
+        "description": "Sustituir el tema solo para esta página."
+      },
+      {
+        "property": "author",
+        "title": "Autor",
+        "description": "Nombre de usuario de la última persona que modificó esta página."
+      },
+      {
+        "property": "description",
+        "title": "Descripción",
+        "description": "Descripción usada en colecciones y en la optimización para motores de búsqueda."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Orden",
         "description": "Orden respecto a las páginas del mismo nivel."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Tema de la página",
-        "description": "Sustituir el tema solo para esta página."
-      },
-      {
-        "property": "author",
-        "title": "Autor",
-        "description": "Nombre de usuario de la última persona que modificó esta página."
       }
     ]
   }

@@ -115,6 +115,7 @@
   "movingPage": "Flytur {title}",
   "newBadge": "Nýtt",
   "nothingAbove": "Eingin síða er omanfyri {title} á sama stigi at seta hana inn í.",
+  "tooDeep": "Síður kunnu í mesta lagi vera {max} stig djúpar.",
   "nudgeDone": "Liðugt at flyta",
   "options": "Møguleikar",
   "outdented": "{title} flutt eitt stig út",

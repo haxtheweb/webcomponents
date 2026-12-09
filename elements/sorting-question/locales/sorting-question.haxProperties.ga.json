@@ -8,29 +8,21 @@
       {
         "property": "question",
         "title": "Ceist",
-        "description": "Ceannteideal na ceiste."
-      },
-      {
-        "property": "answers",
-        "title": "Freagraí",
-        "description": "Sainmhíníonn ord na bhfreagraí an seicheamh ceart.",
-        "options": {
-          "": "Liosta",
-          "cards": "Cártaí íomhá"
-        }
-      },
-      {
-        "title": "Freagraí",
-        "description": "Sainmhíníonn ord na bhfreagraí an seicheamh ceart."
+        "description": "Ceanntásc na ceiste."
       },
       {
         "property": "layout",
         "title": "Leagan amach",
-        "description": "Liosta: freagraí carntha i sraitheanna. Cártaí íomhá: sraith cártaí a fhillteann, gach ceann lena íomhá agus cnaipí bog níos luaithe / níos déanaí.",
+        "description": "Liosta: freagraí carntha i sraitheanna. Cártaí íomhá: sraith cártaí a fhillteann, gach ceann lena íomhá féin agus cnaipí chun bogadh níos luaithe / níos déanaí.",
         "options": {
           "": "Liosta",
           "cards": "Cártaí íomhá"
         }
+      },
+      {
+        "property": "answers",
+        "title": "Freagraí",
+        "description": "Sainmhíníonn ord na bhfreagraí an t-ord ceart."
       }
     ],
     "advanced": [

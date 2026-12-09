@@ -7,5 +7,21 @@
   "previousItem": "පෙර අයිතමය",
   "nextItem": "ඊළඟ අයිතමය",
   "fullScreen": "පූර්ණ තිරය",
-  "exitFullScreen": "පූර්ණ තිරයෙන් ඉවත් වන්න"
+  "exitFullScreen": "පූර්ණ තිරයෙන් ඉවත් වන්න",
+  "previous": "පෙර",
+  "next": "ඊළඟ",
+  "titleCardLabel": "වාදන ලැයිස්තුව · ආරම්භය",
+  "endCardLabel": "වාදන ලැයිස්තුව · අවසානය",
+  "letsStart": "අපි පටන් ගනිමු",
+  "startOver": "නැවත අරඹන්න",
+  "continueOn": "ඉදිරියට",
+  "videosCount": "වීඩියෝ {count}",
+  "videosCountOne": "වීඩියෝ {count}",
+  "audioCount": "ශ්‍රව්‍ය ඛණ්ඩ {count}",
+  "audioCountOne": "ශ්‍රව්‍ය ඛණ්ඩ {count}",
+  "aboutLength": "ආසන්න වශයෙන් {time}",
+  "hour": "පැය",
+  "hours": "පැය",
+  "minute": "මිනිත්තුව",
+  "minutes": "මිනිත්තු"
 }

@@ -1,0 +1,15 @@
+{
+  "mySettings": "Setările mele",
+  "views": "Afișează",
+  "character": "Personaj",
+  "privacy": "Confidențialitate",
+  "savedOnThisBrowser": "Salvat în acest browser",
+  "save": "Salvează",
+  "cancel": "Anulează",
+  "characterSaved": "Personaj salvat.",
+  "withdrawConfirm": "Retragi toate opțiunile de confidențialitate?",
+  "withdrawDetail": "Fiecare serviciu va cere din nou permisiunea: videoclipurile, hărțile și alte conținuturi încorporate întreabă din nou înainte de a se încărca.",
+  "withdrawAll": "Retrage toate opțiunile",
+  "privacyWithdrawn": "Opțiunile de confidențialitate au fost retrase. Fiecare serviciu va întreba din nou.",
+  "settingsCleared": "Setările salvate au fost șterse. HAX a revenit la starea inițială în acest browser."
+}

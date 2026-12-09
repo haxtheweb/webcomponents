@@ -11,9 +11,28 @@
         "description": "Ikani fayilo ya .pptx ndipo idzasinthidwa yokha kukhala masilaidi. Gawo ili limaikidwa ku njira ya deck.json yopangidwa."
       },
       {
+        "property": "narration",
+        "title": "Kufotokoza mwa mawu",
+        "description": "Jambulani kapena kwezani zomwe mukunena pa silaidi iliyonse, ndi fayilo ya mawu omasulira a WebVTT yosankha. Siyani silaidi yopanda kanthu ngati ikudzifotokoza yokha."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Masekondi pa masilayidi opanda mawu ofotokozera",
+        "description": "Nthawi imene silayidi yopanda chojambulidwa imakhalapo pamene phunziro likusewera. 10 ngati palibe kanthu."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Kakhazikitsidwe ka mawu ofotokozera",
+        "description": "Kumene chosewerera mawu ofotokozera chimakhala: pansi pa silayidi, kapena pambali pake pa zowonera zazikulu ndi pa sikirini yonse. Ophunzira angasinthe kuchokera ku Kakhazikitsidwe.",
+        "options": {
+          "below": "Pansi pa silayidi",
+          "side": "Pambali pa silayidi"
+        }
+      },
+      {
         "property": "deckId",
-        "title": "Chizindikiro cha ulaliki",
-        "description": "Chimafunika pokhapokha tsamba lili ndi ulaliki woposa umodzi, kuti maulalo a masilaidi asafanane"
+        "title": "ID ya gulu la masilayidi",
+        "description": "Imafunika pokhapokha tsamba lili ndi magulu a masilayidi oposa limodzi, kuti maulalo a masilayidi akhale osiyana"
       }
     ],
     "advanced": [

@@ -7,6 +7,8 @@
   "appearanceDescription": "Tema, colores y regiones",
   "structure": "Esquema de la página",
   "structureDescription": "Añadir, reordenar y anidar páginas",
+  "trash": "Papelera",
+  "trashDescription": "Restaurar páginas eliminadas en los últimos 30 días",
   "content": "Contenido",
   "contentDescription": "Buscar, filtrar y reemplazar en todas las páginas",
   "reports": "Panel",
@@ -45,6 +47,7 @@
   "palette": "Paleta",
   "branding": "Marca",
   "regions": "Regiones",
+  "regionsDescription": "Qué muestra cada región y dónde",
   "aboutCommunity": "HAX y la comunidad",
   "aboutTutorials": "Tutoriales y guías prácticas",
   "aboutApi": "Enlaces de la API",
@@ -53,8 +56,8 @@
   "viewsShow": "Mostrar",
   "viewsFilter": "Filtrar",
   "viewsSort": "Ordenar",
-  "featuresCms": "Funciones del CMS",
-  "featuresEditor": "Funciones del editor",
+  "featuresCms": "CMS",
+  "featuresEditor": "Editor",
   "import": "Importar",
   "exportPage": "Exportar esta página",
   "exportSite": "Exportar este sitio",
@@ -102,5 +105,7 @@
   "leaveDescription": "Si sales ahora, estos cambios se perderán a menos que los guardes primero.",
   "stay": "Quedarme",
   "discardAndLeave": "Descartar y salir",
-  "saveAndLeave": "Guardar y salir"
+  "saveAndLeave": "Guardar y salir",
+  "toolbar": "Barra de herramientas",
+  "siteInfo": "Información del sitio"
 }

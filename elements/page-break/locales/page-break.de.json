@@ -47,5 +47,6 @@
   "fieldAddress": "Adresse",
   "editPageDetails": "Seitendetails bearbeiten",
   "gotIt": "Verstanden",
-  "pageDetailsAnnounce": "Bearbeitungsmodus. Die Seitendetails werden jetzt zwischen Titel und Inhalt angezeigt. Wählen Sie sie aus, um Titel, Status, Sperre, Tags und Adresse zu ändern."
+  "pageDetailsAnnounce": "Bearbeitungsmodus. Die Seitendetails werden jetzt zwischen Titel und Inhalt angezeigt. Wählen Sie sie aus, um Titel, Status, Sperre, Tags und Adresse zu ändern.",
+  "savePageAsTemplate": "Seite als Vorlage speichern"
 }

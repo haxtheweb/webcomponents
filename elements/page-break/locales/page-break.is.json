@@ -47,5 +47,6 @@
   "fieldAddress": "Slóð",
   "editPageDetails": "Breyta upplýsingum síðu",
   "gotIt": "Skilið",
-  "pageDetailsAnnounce": "Breytingahamur. Upplýsingar síðu eru nú sýndar á milli titilsins og efnisins. Veldu þær til að breyta titli, stöðu, læsingu, merkjum og slóð."
+  "pageDetailsAnnounce": "Breytingahamur. Upplýsingar síðu eru nú sýndar á milli titilsins og efnisins. Veldu þær til að breyta titli, stöðu, læsingu, merkjum og slóð.",
+  "savePageAsTemplate": "Vista síðu sem sniðmát"
 }

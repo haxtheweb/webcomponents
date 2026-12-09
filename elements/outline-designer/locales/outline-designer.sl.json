@@ -115,6 +115,7 @@
   "movingPage": "Premikanje: {title}",
   "newBadge": "Novo",
   "nothingAbove": "Nad {title} na njeni ravni ni strani, v katero bi jo lahko postavili.",
+  "tooDeep": "Strani je mogoče ugnezditi največ {max} ravni globoko.",
   "nudgeDone": "Premikanje končano",
   "options": "Možnosti",
   "outdented": "{title} je premaknjena raven višje",

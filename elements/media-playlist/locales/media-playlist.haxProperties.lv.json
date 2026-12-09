@@ -4,7 +4,59 @@
     "description": "Atskaņošanas saraksts, kas attēlo video un audio atskaņotājus izkārtojumā ar atskaņotāju un sānjoslu."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Titulkartes virsraksts",
+        "description": "Rāda titulkarti; atstājiet virsrakstu, tekstu un attēlu tukšus, ja tā nav vajadzīga."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Titulkartes teksts"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Titulkartes attēls"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Titulkartes attēla apraksts",
+        "description": "Ko attēls rāda; tukšs, ja tas ir dekoratīvs."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Titulkartes poga",
+        "description": "Tukšs nozīmē “Sāksim”."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Beigu kartes virsraksts",
+        "description": "Rāda beigu karti; atstājiet virsrakstu, tekstu un attēlu tukšus, ja tā nav vajadzīga."
+      },
+      {
+        "property": "endCardText",
+        "title": "Beigu kartes teksts"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Beigu kartes attēls"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Beigu kartes attēla apraksts",
+        "description": "Ko attēls rāda; tukšs, ja tas ir dekoratīvs."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Beigu kartes saite",
+        "description": "Kur doties tālāk. Tukšs: poga sāk atskaņošanas sarakstu no jauna."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Beigu kartes poga",
+        "description": "Tukšs nozīmē “Turpināt”, ja ir saite, citādi “Sākt no jauna”."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

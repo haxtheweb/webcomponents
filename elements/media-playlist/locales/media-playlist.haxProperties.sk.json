@@ -4,7 +4,59 @@
     "description": "Zoznam, ktorý zobrazuje video a audio prehrávače v rozložení prehrávač + bočný panel."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Nadpis úvodnej karty",
+        "description": "Zobrazí úvodnú kartu; ak ju nechcete, nechajte nadpis, text a obrázok prázdne."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Text úvodnej karty"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Obrázok úvodnej karty"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Opis obrázka úvodnej karty",
+        "description": "Čo obrázok zobrazuje; prázdne, ak je dekoratívny."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Tlačidlo úvodnej karty",
+        "description": "Prázdne znamená „Začnime“."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Nadpis záverečnej karty",
+        "description": "Zobrazí záverečnú kartu; ak ju nechcete, nechajte nadpis, text a obrázok prázdne."
+      },
+      {
+        "property": "endCardText",
+        "title": "Text záverečnej karty"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Obrázok záverečnej karty"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Opis obrázka záverečnej karty",
+        "description": "Čo obrázok zobrazuje; prázdne, ak je dekoratívny."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Odkaz záverečnej karty",
+        "description": "Kam pokračovať. Prázdne: tlačidlo spustí playlist odznova."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Tlačidlo záverečnej karty",
+        "description": "Prázdne znamená „Pokračovať“ s odkazom, inak „Začať odznova“."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

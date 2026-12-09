@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "Delwedd",
+        "description": "Delwedd SVG y mae'r mannau poeth yn pwyntio ati."
+      },
+      {
         "property": "label",
         "title": "Label",
         "description": "Label ar gyfer y map delwedd."
       },
       {
         "property": "hotspotDetails",
-        "title": "Manylion y mannau poeth",
+        "title": "Manylion y man poeth",
         "description": "Y mannau poeth rhyngweithiol ar y map delwedd."
-      },
-      {
-        "title": "Manylion mannau poeth",
-        "description": "Y mannau poeth rhyngweithiol ar y map delwedd."
-      },
-      {
-        "property": "src",
-        "title": "Delwedd",
-        "description": "Delwedd SVG y mae'r mannau poeth yn pwyntio ati."
       }
     ]
   }

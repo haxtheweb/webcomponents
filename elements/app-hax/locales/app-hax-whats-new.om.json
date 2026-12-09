@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Maaltu haaraa dha",
+  "whatsNewIn": "Waan haaraa HAX {version} keessa jiru",
+  "didYouKnow": "Beektaniittuu?",
+  "close": "Cufi",
+  "entryOf": "{step} kan {total} keessaa",
+  "goToEntry": "Gara {step} deemi: {title}",
+  "next": "Itti aanu",
+  "back": "Duubatti",
+  "done": "Xumurame",
+  "nothingNew": "Ammaaf waan haaraan hin jiru. Haaromsa itti aanu booda deebi'ii ilaali.",
+  "noTips": "Ammaaf gorsi hin jiru.",
+  "opensInNewTab": "{title} (tabii haaraa keessatti banama)"
+}

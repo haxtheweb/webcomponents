@@ -1,0 +1,17 @@
+{
+  "timeline": "タイムライン",
+  "events": "イベント",
+  "bands": "バンド",
+  "slides": "スライド",
+  "list": "リスト",
+  "views": "タイムライン表示",
+  "previous": "前へ",
+  "next": "次へ",
+  "zoomIn": "拡大",
+  "zoomOut": "縮小",
+  "overview": "タイムライン全体",
+  "detail": "タイムラインの詳細",
+  "eventOf": "イベント {n} / {total}",
+  "noEvents": "イベントのリストを追加してください。各イベントには time 要素の日付と見出しが必要です。",
+  "bce": "紀元前"
+}

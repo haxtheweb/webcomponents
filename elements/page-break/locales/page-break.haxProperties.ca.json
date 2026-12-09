@@ -70,6 +70,11 @@
         "description": "Les pàgines no publicades s'amaguen als usuaris finals."
       },
       {
+        "property": "hideInMenu",
+        "title": "Amaga al menú",
+        "description": "Exclou aquesta pàgina dels menús i la navegació. A diferència de despublicar-la, la pàgina continua sent pública i s'obre per a qualsevol que en tingui l'URL."
+      },
+      {
         "property": "locked",
         "title": "Bloqueja la pàgina",
         "description": "Bloqueja o desbloqueja tots els elements d'aquesta pàgina."
@@ -85,27 +90,42 @@
         "description": "Slug de l'URL d'aquesta pàgina."
       },
       {
+        "property": "description",
+        "title": "Descripció",
+        "description": "Descripció utilitzada a les col·leccions i a l'optimització per a motors de cerca."
+      },
+      {
         "property": "image",
         "title": "Multimèdia",
         "description": "Contingut multimèdia que representa la pàgina, utilitzat en alguns temes i vistes."
       },
       {
-        "property": "parent",
-        "title": "Pàgina pare",
-        "description": "Ruta de la pàgina pare."
+        "property": "hideTitle",
+        "title": "Amaga el títol de la pàgina",
+        "description": "El títol de la pàgina es mostra per defecte. Amaga'l quan la pàgina comença amb el seu propi encapçalament, com ara una capçalera destacada."
+      },
+      {
+        "property": "icon",
+        "title": "Icona",
+        "description": "Icona associada a aquesta pàgina al lloc."
+      },
+      {
+        "property": "accentColor",
+        "title": "Color d'accent",
+        "description": "Color associat a aquesta pàgina al lloc."
       },
       {
         "property": "noderefs",
         "title": "Contingut relacionat",
         "description": "Pàgines relacionades amb aquesta pàgina."
+      },
+      {
+        "property": "parent",
+        "title": "Pàgina pare",
+        "description": "Ruta de la pàgina pare."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Descripció",
-        "description": "Descripció utilitzada a les col·leccions i per a l'optimització en cercadors."
-      },
       {
         "property": "entityType",
         "title": "Tipus d'entitat",
@@ -116,6 +136,21 @@
           "taxonomyTerm": "Terme de taxonomia",
           "region": "Regió"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Tema de la pàgina",
+        "description": "Substitueix el tema només per a aquesta pàgina."
+      },
+      {
+        "property": "author",
+        "title": "Autor",
+        "description": "Nom d'usuari de l'última persona que ha modificat aquesta pàgina."
+      },
+      {
+        "property": "description",
+        "title": "Descripció",
+        "description": "Descripció utilitzada a les col·leccions i per a l'optimització en cercadors."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Ordre",
         "description": "Ordre respecte a les pàgines germanes."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Tema de la pàgina",
-        "description": "Substitueix el tema només per a aquesta pàgina."
-      },
-      {
-        "property": "author",
-        "title": "Autor",
-        "description": "Nom d'usuari de l'última persona que ha modificat aquesta pàgina."
       }
     ]
   }

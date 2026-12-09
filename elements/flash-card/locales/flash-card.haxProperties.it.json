@@ -25,7 +25,7 @@
       {
         "property": "imgKeyword",
         "title": "Parola chiave immagine",
-        "description": "Parola chiave per un'immagine casuale. Sostituita da Origine dell'immagine."
+        "description": "Parola mostrata su un'immagine segnaposto quando non c'è Origine immagine. Viene sostituita da Origine immagine."
       },
       {
         "property": "typeOfAction",

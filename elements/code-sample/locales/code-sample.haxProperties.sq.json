@@ -16,7 +16,9 @@
           "xml": "XML",
           "json": "Të dhëna JSON",
           "yaml": "YAML",
-          "php": "PHP"
+          "php": "PHP",
+          "bash": "Guaska (Bash)",
+          "text": "Tekst i thjeshtë"
         }
       },
       {

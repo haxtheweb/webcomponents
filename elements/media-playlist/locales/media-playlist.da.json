@@ -7,5 +7,21 @@
   "previousItem": "Forrige element",
   "nextItem": "Næste element",
   "fullScreen": "Fuld skærm",
-  "exitFullScreen": "Afslut fuld skærm"
+  "exitFullScreen": "Afslut fuld skærm",
+  "previous": "Forrige",
+  "next": "Næste",
+  "titleCardLabel": "Afspilningsliste · Start",
+  "endCardLabel": "Afspilningsliste · Slut",
+  "letsStart": "Lad os starte",
+  "startOver": "Start forfra",
+  "continueOn": "Fortsæt",
+  "videosCount": "{count} videoer",
+  "videosCountOne": "{count} video",
+  "audioCount": "{count} lydklip",
+  "audioCountOne": "{count} lydklip",
+  "aboutLength": "ca. {time}",
+  "hour": "time",
+  "hours": "timer",
+  "minute": "minut",
+  "minutes": "minutter"
 }

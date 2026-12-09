@@ -13,7 +13,7 @@
       {
         "property": "statement",
         "title": "Aserto",
-        "description": "Aserto, kiu estos konvertita en la vort-markan interagon."
+        "description": "Frazo kun ĉiu truo en [krampoj]; truo povas enhavi plurajn vortojn. Uzu ~ inter akceptataj respondoj ([granda~ega]) kaj | inter elektoj de falmenuo, la ĝusta unue ([ĝusta|malĝusta|ankaŭ malĝusta])."
       }
     ],
     "advanced": [

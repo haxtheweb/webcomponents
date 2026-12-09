@@ -7,5 +7,21 @@
   "previousItem": "Önceki öğe",
   "nextItem": "Sonraki öğe",
   "fullScreen": "Tam ekran",
-  "exitFullScreen": "Tam ekrandan çık"
+  "exitFullScreen": "Tam ekrandan çık",
+  "previous": "Önceki",
+  "next": "İleri",
+  "titleCardLabel": "Oynatma listesi · Başlangıç",
+  "endCardLabel": "Oynatma listesi · Son",
+  "letsStart": "Hadi başlayalım",
+  "startOver": "Baştan başla",
+  "continueOn": "Devam et",
+  "videosCount": "{count} video",
+  "videosCountOne": "{count} video",
+  "audioCount": "{count} ses klibi",
+  "audioCountOne": "{count} ses klibi",
+  "aboutLength": "yaklaşık {time}",
+  "hour": "saat",
+  "hours": "saat",
+  "minute": "dakika",
+  "minutes": "dakika"
 }

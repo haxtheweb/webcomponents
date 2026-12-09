@@ -1,0 +1,15 @@
+{
+  "mySettings": "Mijn instellingen",
+  "views": "Tonen",
+  "character": "Personage",
+  "privacy": "Privacy",
+  "savedOnThisBrowser": "Opgeslagen in deze browser",
+  "save": "Opslaan",
+  "cancel": "Annuleren",
+  "characterSaved": "Personage opgeslagen.",
+  "withdrawConfirm": "Alle privacykeuzes intrekken?",
+  "withdrawDetail": "Elke dienst vraagt weer eerst: video's, kaarten en andere insluitingen vragen het opnieuw voordat ze laden.",
+  "withdrawAll": "Alle keuzes intrekken",
+  "privacyWithdrawn": "Privacykeuzes ingetrokken. Elke dienst vraagt het opnieuw.",
+  "settingsCleared": "Opgeslagen instellingen gewist. HAX is terug zoals het begint in deze browser."
+}

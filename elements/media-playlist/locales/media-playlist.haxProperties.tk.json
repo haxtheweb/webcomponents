@@ -4,7 +4,59 @@
     "description": "Wideo we audio pleýerleri «pleýer + gapdal panel» ýerleşişinde görkezýän pleý-list."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Başlangyç kartyň sözbaşysy",
+        "description": "Başlangyç kartyny görkezýär; islemeseňiz sözbaşyny, teksti we suraty boş goýuň."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Başlangyç kartyň teksti"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Başlangyç kartyň suraty"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Başlangyç kartyň suratynyň düşündirişi",
+        "description": "Suratyň näme görkezýändigi; bezeg bolsa boş goýuň."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Başlangyç kartyň düwmesi",
+        "description": "Boş bolsa \"Başlalyň\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Soňky kartyň sözbaşysy",
+        "description": "Soňky kartyny görkezýär; islemeseňiz sözbaşyny, teksti we suraty boş goýuň."
+      },
+      {
+        "property": "endCardText",
+        "title": "Soňky kartyň teksti"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Soňky kartyň suraty"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Soňky kartyň suratynyň düşündirişi",
+        "description": "Suratyň näme görkezýändigi; bezeg bolsa boş goýuň."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Soňky kartyň baglanyşygy",
+        "description": "Indi nirä gitmeli. Boş bolsa: düwme pleýlisti täzeden başlaýar."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Soňky kartyň düwmesi",
+        "description": "Boş bolsa, baglanyşyk bar bolanda \"Dowam et\", ýogsa \"Täzeden başla\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

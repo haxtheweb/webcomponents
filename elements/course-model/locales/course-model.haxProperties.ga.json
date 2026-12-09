@@ -6,36 +6,35 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "teideal",
-        "description": "Ceannteideal a thaispeántar os cionn mhúnla an chúrsa."
+        "property": "title",
+        "title": "title",
+        "description": "Ceannteideal a thaispeántar os cionn shamhail an chúrsa."
       },
       {
         "property": "src",
         "title": "src",
-        "description": "Seoladh an chomhaid mhúnla 3D (.glb nó .gltf) le taispeáint."
+        "description": "Seoladh an chomhaid samhla 3D (.glb nó .gltf) le taispeáint."
       },
       {
         "property": "alt",
         "title": "alt",
-        "description": "Déan cur síos ar an múnla 3D do dhaoine nach féidir leo é a fheiceáil."
+        "description": "Déan cur síos ar an tsamhail 3D do dhaoine nach féidir leo í a fheiceáil."
       },
       {
+        "slot": "",
         "title": "Limistéar faisnéise"
       },
       {
+        "slot": "detail",
         "title": "Limistéar sonraí"
       },
       {
+        "slot": "animation",
         "title": "Limistéar beochana"
       },
       {
-        "title": "Limistéar Seiceála Eolais"
-      },
-      {
-        "property": "title",
-        "title": "Teideal",
-        "description": "Ceannteideal a thaispeántar os cionn mhúnla an chúrsa."
+        "slot": "check",
+        "title": "Limistéar seiceála eolais"
       }
     ],
     "advanced": [

@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Ինչ նոր կա",
+  "whatsNewIn": "Ինչ նոր կա HAX {version} տարբերակում",
+  "didYouKnow": "Գիտե՞ք արդյոք",
+  "close": "Փակել",
+  "entryOf": "{step} / {total}",
+  "goToEntry": "Անցնել {step}: {title}",
+  "next": "Հաջորդը",
+  "back": "Հետ",
+  "done": "Պատրաստ է",
+  "nothingNew": "Դեռ նոր բան չկա։ Ստուգեք հաջորդ թարմացումից հետո։",
+  "noTips": "Դեռ խորհուրդներ չկան։",
+  "opensInNewTab": "{title} (բացվում է նոր ներդիրում)"
+}

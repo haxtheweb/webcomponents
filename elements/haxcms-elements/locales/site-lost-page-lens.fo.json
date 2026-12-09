@@ -1,0 +1,17 @@
+{
+  "title": "Boða frá eini síðu, ið manglar",
+  "tried": "Adressa, tú royndi",
+  "cameFrom": "Haðani tú komst",
+  "cameFromNone": "Skrivað inn, ella leinki frá aðrari síðu",
+  "pointedAt": "Leinki, ið sendi teg higar",
+  "pointHelp": "Valfrítt: við linsuni tendraðari, trýst á leinkið ella valmyndarpunktið, tú fylgdi.",
+  "pointNone": "Einki valt enn",
+  "clearPick": "Rudda",
+  "lookingFor": "Hvat leitaði tú eftir?",
+  "lookingHelp": "Fá orð hjálpa tí, ið bøtir um tað.",
+  "send": "Opna fráboðanina á GitHub",
+  "sendHelpSite": "Opnar eitt nýtt mál í goymsluni hjá hesi síðuni. Tú kanst eftirhyggja tað, áðrenn tað verður sent.",
+  "sendHelpHax": "Opnar eitt nýtt mál í haxtheweb/issues. Tú kanst eftirhyggja tað, áðrenn tað verður sent.",
+  "already": "Longu fráboðað?",
+  "picked": "Valt: {what}"
+}

@@ -1,0 +1,17 @@
+{
+  "title": "見つからないページを報告",
+  "tried": "試したアドレス",
+  "cameFrom": "アクセス元",
+  "cameFromNone": "直接入力、または別のサイトからのリンク",
+  "pointedAt": "ここに来たリンク",
+  "pointHelp": "任意：レンズをオンにして、たどったリンクまたはメニュー項目をタップしてください。",
+  "pointNone": "まだ何も選択されていません",
+  "clearPick": "クリア",
+  "lookingFor": "何をお探しでしたか？",
+  "lookingHelp": "一言あると、修正する人の助けになります。",
+  "send": "GitHub でレポートを開く",
+  "sendHelpSite": "このサイトのリポジトリに新しい issue を作成します。送信前に確認できます。",
+  "sendHelpHax": "haxtheweb/issues に新しい issue を作成します。送信前に確認できます。",
+  "already": "報告済みですか？",
+  "picked": "選択済み：{what}"
+}

@@ -1,0 +1,15 @@
+{
+  "mySettings": "我个设置",
+  "views": "显示",
+  "character": "角色",
+  "privacy": "隐私",
+  "savedOnThisBrowser": "存辣搿只浏览器里",
+  "save": "保存",
+  "cancel": "取消",
+  "characterSaved": "角色保存好了。",
+  "withdrawConfirm": "隐私选择全部撤回？",
+  "withdrawDetail": "每样服务侪退转去先问：视频、地图搭其他嵌入内容装进来之前会再问一趟。",
+  "withdrawAll": "选择全部撤回",
+  "privacyWithdrawn": "隐私选择撤回了。每样服务会再问一趟。",
+  "settingsCleared": "保存个设置清爽了。HAX 退转到辣搿只浏览器上刚开始个样子。"
+}

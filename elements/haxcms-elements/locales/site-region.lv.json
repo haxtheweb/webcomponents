@@ -1,0 +1,11 @@
+{
+  "header": "Galvene",
+  "sidebarFirst": "Pirmā sānjosla",
+  "sidebarSecond": "Otrā sānjosla",
+  "contentTop": "Virs satura",
+  "contentBottom": "Zem satura",
+  "footerPrimary": "Kājene",
+  "footerSecondary": "Otrā kājene",
+  "editRegion": "Rediģēt: {region}",
+  "addToRegion": "Pievienot: {region}"
+}

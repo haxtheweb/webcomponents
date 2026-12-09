@@ -13,7 +13,7 @@
       {
         "property": "statement",
         "title": "Zdanie",
-        "description": "Zdanie, które zostanie przekształcone w interakcję zaznaczania słów."
+        "description": "Zdanie z każdą luką w [nawiasach kwadratowych]; luka może zawierać kilka słów. Użyj ~ między akceptowanymi odpowiedziami ([duży~wielki]) i | między opcjami listy rozwijanej, poprawna jako pierwsza ([dobrze|źle|też źle])."
       }
     ],
     "advanced": [

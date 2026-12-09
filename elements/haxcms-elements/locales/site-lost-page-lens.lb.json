@@ -1,0 +1,17 @@
+{
+  "title": "Eng feelend Säit mellen",
+  "tried": "Adress, déi Dir probéiert hutt",
+  "cameFrom": "Wou Dir hierkomm sidd",
+  "cameFromNone": "Ugetippt, oder e Link vun engem anere Site",
+  "pointedAt": "Link, deen Iech heihi bruecht huet",
+  "pointHelp": "Optional: mat der Lëns un, tippt op de Link oder de Menüpunkt, deem Dir gefollegt sidd.",
+  "pointNone": "Nach näischt ausgewielt",
+  "clearPick": "Läschen",
+  "lookingFor": "Wat hutt Dir gesicht?",
+  "lookingHelp": "E puer Wierder hëllefen deem, deen et flécke wäert.",
+  "send": "De Rapport op GitHub opmaachen",
+  "sendHelpSite": "Mécht en neien Issue am Repository vun dësem Site op. Dir kënnt en nokucken, ier e geschéckt gëtt.",
+  "sendHelpHax": "Mécht en neien Issue an haxtheweb/issues op. Dir kënnt en nokucken, ier e geschéckt gëtt.",
+  "already": "Scho gemellt?",
+  "picked": "Ausgewielt: {what}"
+}

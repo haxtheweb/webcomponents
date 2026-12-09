@@ -7,5 +7,21 @@
   "previousItem": "ቀዳሚ ንጥል",
   "nextItem": "ቀጣይ ንጥል",
   "fullScreen": "ሙሉ ማያ ገጽ",
-  "exitFullScreen": "ከሙሉ ማያ ገጽ ውጣ"
+  "exitFullScreen": "ከሙሉ ማያ ገጽ ውጣ",
+  "previous": "ቀዳሚ",
+  "next": "ቀጣይ",
+  "titleCardLabel": "አጫዋች ዝርዝር · መጀመሪያ",
+  "endCardLabel": "አጫዋች ዝርዝር · መጨረሻ",
+  "letsStart": "እንጀምር",
+  "startOver": "እንደገና ጀምር",
+  "continueOn": "ቀጥል",
+  "videosCount": "{count} ቪዲዮዎች",
+  "videosCountOne": "{count} ቪዲዮ",
+  "audioCount": "{count} የድምጽ ቅንጥቦች",
+  "audioCountOne": "{count} የድምጽ ቅንጥብ",
+  "aboutLength": "ወደ {time} ገደማ",
+  "hour": "ሰዓት",
+  "hours": "ሰዓታት",
+  "minute": "ደቂቃ",
+  "minutes": "ደቂቃዎች"
 }

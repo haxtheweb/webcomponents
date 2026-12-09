@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Какво ново",
+  "whatsNewIn": "Какво ново в HAX {version}",
+  "didYouKnow": "Знаете ли, че?",
+  "close": "Затваряне",
+  "entryOf": "{step} от {total}",
+  "goToEntry": "Към {step}: {title}",
+  "next": "Напред",
+  "back": "Назад",
+  "done": "Готово",
+  "nothingNew": "Все още няма нищо ново. Проверете отново след следващата актуализация.",
+  "noTips": "Все още няма съвети.",
+  "opensInNewTab": "{title} (отваря се в нов раздел)"
+}

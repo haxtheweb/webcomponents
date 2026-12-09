@@ -4,7 +4,59 @@
     "description": "Uhlu lokudlala olubonisa izidlali zevidiyo nezomsindo ngesakhiwo sesidlali + ibha eseceleni."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Isihloko sekhadi lesihloko",
+        "description": "Ibonisa ikhadi lesihloko; shiya isihloko, umbhalo nesithombe kungenalutho uma ungalifuni."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Umbhalo wekhadi lesihloko"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Isithombe sekhadi lesihloko"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Incazelo yesithombe sekhadi lesihloko",
+        "description": "Okuboniswa yisithombe; akunalutho uma kungumhlobiso."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Inkinobho yekhadi lesihloko",
+        "description": "Uma kungenalutho kuba ngu-\"Asiqale\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Isihloko sekhadi lokugcina",
+        "description": "Ibonisa ikhadi lokugcina; shiya isihloko, umbhalo nesithombe kungenalutho uma ungalifuni."
+      },
+      {
+        "property": "endCardText",
+        "title": "Umbhalo wekhadi lokugcina"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Isithombe sekhadi lokugcina"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Incazelo yesithombe sekhadi lokugcina",
+        "description": "Okuboniswa yisithombe; akunalutho uma kungumhlobiso."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Isixhumanisi sekhadi lokugcina",
+        "description": "Lapho uya khona ngokulandelayo. Uma kungenalutho: inkinobho iqala uhlu lokudlala kabusha."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Inkinobho yekhadi lokugcina",
+        "description": "Uma kungenalutho kuba ngu-\"Qhubeka\" uma kunesixhumanisi, uma kungenjalo \"Qala phansi\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

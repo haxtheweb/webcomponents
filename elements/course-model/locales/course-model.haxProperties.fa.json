@@ -6,36 +6,35 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "عنوان",
-        "description": "سرعنوانی که بالای مدل دوره نمایش داده می‌شود."
+        "property": "title",
+        "title": "title",
+        "description": "سرتیتری که بالای مدل دوره نمایش داده می‌شود."
       },
       {
         "property": "src",
-        "title": "منبع",
+        "title": "src",
         "description": "نشانی فایل مدل سه‌بعدی (.glb یا .gltf) برای نمایش."
       },
       {
         "property": "alt",
-        "title": "متن جایگزین",
-        "description": "مدل سه‌بعدی را برای کسانی که نمی‌توانند ببینند توصیف کنید."
+        "title": "alt",
+        "description": "مدل سه‌بعدی را برای افرادی که نمی‌توانند آن را ببینند توصیف کنید."
       },
       {
-        "title": "ناحیه اطلاعات"
+        "slot": "",
+        "title": "بخش اطلاعات"
       },
       {
-        "title": "ناحیه جزئیات"
+        "slot": "detail",
+        "title": "بخش جزئیات"
       },
       {
-        "title": "ناحیه انیمیشن"
+        "slot": "animation",
+        "title": "بخش پویانمایی"
       },
       {
-        "title": "ناحیه سنجش دانش"
-      },
-      {
-        "property": "title",
-        "title": "عنوان",
-        "description": "سرتیتری که بالای مدل درس نمایش داده می‌شود."
+        "slot": "check",
+        "title": "بخش سنجش دانش"
       }
     ],
     "advanced": [

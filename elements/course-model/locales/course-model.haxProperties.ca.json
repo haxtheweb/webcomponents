@@ -6,8 +6,8 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "títol",
+        "property": "title",
+        "title": "title",
         "description": "Encapçalament que es mostra a sobre del model del curs."
       },
       {
@@ -18,24 +18,23 @@
       {
         "property": "alt",
         "title": "alt",
-        "description": "Descriu el model 3D per a les persones que no el poden veure."
+        "description": "Descriviu el model 3D per a les persones que no el poden veure."
       },
       {
+        "slot": "",
         "title": "Àrea d'informació"
       },
       {
+        "slot": "detail",
         "title": "Àrea de detalls"
       },
       {
+        "slot": "animation",
         "title": "Àrea d'animació"
       },
       {
+        "slot": "check",
         "title": "Àrea de comprovació de coneixements"
-      },
-      {
-        "property": "title",
-        "title": "Títol",
-        "description": "Encapçalament que es mostra sobre el model del curs."
       }
     ],
     "advanced": [

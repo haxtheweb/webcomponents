@@ -115,6 +115,7 @@
   "movingPage": "正在移动 {title}",
   "newBadge": "新",
   "nothingAbove": "{title} 上方同一层级没有可放入的页面。",
+  "tooDeep": "页面最多只能嵌套 {max} 层。",
   "nudgeDone": "移动完成",
   "options": "选项",
   "outdented": "{title} 已上移一级",

@@ -4,7 +4,59 @@
     "description": "قائمة تشغيل تعرض مشغلات الفيديو والصوت في تخطيط يضم مشغلًا وشريطًا جانبيًا."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "عنوان بطاقة البداية",
+        "description": "يعرض بطاقة البداية؛ اترك العنوان والنص والصورة فارغة لعدم عرضها."
+      },
+      {
+        "property": "titleCardText",
+        "title": "نص بطاقة البداية"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "صورة بطاقة البداية"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "وصف صورة بطاقة البداية",
+        "description": "ما تعرضه الصورة؛ فارغ عندما تكون للزينة."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "زر بطاقة البداية",
+        "description": "الفارغ يعني \"لنبدأ\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "عنوان بطاقة النهاية",
+        "description": "يعرض بطاقة النهاية؛ اترك العنوان والنص والصورة فارغة لعدم عرضها."
+      },
+      {
+        "property": "endCardText",
+        "title": "نص بطاقة النهاية"
+      },
+      {
+        "property": "endCardImage",
+        "title": "صورة بطاقة النهاية"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "وصف صورة بطاقة النهاية",
+        "description": "ما تعرضه الصورة؛ فارغ عندما تكون للزينة."
+      },
+      {
+        "property": "endCardLink",
+        "title": "رابط بطاقة النهاية",
+        "description": "إلى أين تذهب بعد ذلك. عند الفراغ: يعيد الزر تشغيل قائمة التشغيل من البداية."
+      },
+      {
+        "property": "endCardAction",
+        "title": "زر بطاقة النهاية",
+        "description": "الفارغ يعني \"متابعة\" مع رابط، وإلا \"البدء من جديد\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

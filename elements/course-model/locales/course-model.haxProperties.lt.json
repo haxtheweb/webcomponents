@@ -6,36 +6,35 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "pavadinimas",
+        "property": "title",
+        "title": "title",
         "description": "Antraštė, rodoma virš kurso modelio."
       },
       {
         "property": "src",
-        "title": "šaltinis",
+        "title": "src",
         "description": "Rodomo 3D modelio failo (.glb arba .gltf) adresas."
       },
       {
         "property": "alt",
-        "title": "alternatyvusis tekstas",
-        "description": "Aprašykite 3D modelį tiems, kurie jo nemato."
+        "title": "alt",
+        "description": "Aprašykite 3D modelį žmonėms, kurie jo nemato."
       },
       {
+        "slot": "",
         "title": "Informacijos sritis"
       },
       {
-        "title": "Detalių sritis"
+        "slot": "detail",
+        "title": "Išsamios informacijos sritis"
       },
       {
+        "slot": "animation",
         "title": "Animacijos sritis"
       },
       {
+        "slot": "check",
         "title": "Žinių patikrinimo sritis"
-      },
-      {
-        "property": "title",
-        "title": "Pavadinimas",
-        "description": "Antraštė, rodoma virš kurso modelio."
       }
     ],
     "advanced": [

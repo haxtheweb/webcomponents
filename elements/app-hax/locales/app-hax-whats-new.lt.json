@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Kas naujo",
+  "whatsNewIn": "Kas naujo HAX {version}",
+  "didYouKnow": "Ar žinojote?",
+  "close": "Uždaryti",
+  "entryOf": "{step} iš {total}",
+  "goToEntry": "Eiti į {step}: {title}",
+  "next": "Toliau",
+  "back": "Atgal",
+  "done": "Baigta",
+  "nothingNew": "Kol kas nieko naujo. Užsukite po kito atnaujinimo.",
+  "noTips": "Patarimų dar nėra.",
+  "opensInNewTab": "{title} (atsidaro naujame skirtuke)"
+}

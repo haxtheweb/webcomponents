@@ -70,6 +70,11 @@
         "description": "Dərc edilməmiş səhifələr son istifadəçilərdən gizlədilir."
       },
       {
+        "property": "hideInMenu",
+        "title": "Menyuda gizlət",
+        "description": "Bu səhifəni menyulardan və naviqasiyadan kənarda saxlayın. Dərcdən çıxarmaqdan fərqli olaraq, səhifə ictimai qalır və URL-i olan hər kəs üçün açılır."
+      },
+      {
         "property": "locked",
         "title": "Səhifəni kilidlə",
         "description": "Bu səhifədəki bütün elementləri kilidlə və ya kilidi aç."
@@ -85,37 +90,67 @@
         "description": "Bu səhifə üçün URL slug-ı."
       },
       {
-        "property": "image",
-        "title": "Media",
-        "description": "Səhifəni təmsil edən media; bəzi temalarda və görünüşlərdə istifadə olunur."
-      },
-      {
-        "property": "parent",
-        "title": "Ana səhifə",
-        "description": "Ana səhifənin yolu."
-      },
-      {
-        "property": "noderefs",
-        "title": "Əlaqəli məzmun",
-        "description": "Bu səhifə ilə əlaqəli səhifələr."
-      }
-    ],
-    "developer": [
-      {
         "property": "description",
         "title": "Təsvir",
         "description": "Kolleksiyalarda və axtarış sistemi optimallaşdırmasında istifadə olunan təsvir."
       },
       {
+        "property": "image",
+        "title": "Media",
+        "description": "Səhifəni təmsil edən media; bəzi temalarda və görünüşlərdə istifadə olunur."
+      },
+      {
+        "property": "hideTitle",
+        "title": "Səhifə başlığını gizlət",
+        "description": "Səhifə başlığı standart olaraq göstərilir. Səhifə öz başlığı ilə, məsələn əsas banner ilə başlayanda onu gizlədin."
+      },
+      {
+        "property": "icon",
+        "title": "İkon",
+        "description": "Saytda bu səhifə ilə əlaqəli ikon."
+      },
+      {
+        "property": "accentColor",
+        "title": "Vurğu rəngi",
+        "description": "Saytda bu səhifə ilə əlaqəli rəng."
+      },
+      {
+        "property": "noderefs",
+        "title": "Əlaqəli məzmun",
+        "description": "Bu səhifə ilə əlaqəli səhifələr."
+      },
+      {
+        "property": "parent",
+        "title": "Ana səhifə",
+        "description": "Ana səhifənin yolu."
+      }
+    ],
+    "developer": [
+      {
         "property": "entityType",
         "title": "Obyekt növü",
         "description": "Başqa cür təyin edilmədikdə defolt olaraq səhifədir.",
         "options": {
-          "page": "Səhifə (defolt)",
+          "page": "Səhifə (standart)",
           "taxonomy": "Taksonomiya",
           "taxonomyTerm": "Taksonomiya termini",
           "region": "Region"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Səhifə teması",
+        "description": "Yalnız bu səhifə üçün temanı əvəz et."
+      },
+      {
+        "property": "author",
+        "title": "Müəllif",
+        "description": "Bu səhifəni sonuncu dəyişdirən şəxsin istifadəçi adı."
+      },
+      {
+        "property": "description",
+        "title": "Təsvir",
+        "description": "Kolleksiyalarda və axtarış sistemi optimallaşdırmasında istifadə olunan təsvir."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Sıra",
         "description": "Qonşu səhifələrə nisbətən sıra."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Səhifə teması",
-        "description": "Yalnız bu səhifə üçün temanı əvəz et."
-      },
-      {
-        "property": "author",
-        "title": "Müəllif",
-        "description": "Bu səhifəni sonuncu dəyişdirən şəxsin istifadəçi adı."
       }
     ]
   }

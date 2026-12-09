@@ -7,6 +7,8 @@
   "appearanceDescription": "主题、颜色和区域",
   "structure": "页面大纲",
   "structureDescription": "添加、重新排序和嵌套页面",
+  "trash": "回收站",
+  "trashDescription": "恢复过去 30 天内删除的页面",
   "content": "内容",
   "contentDescription": "跨页面搜索、筛选和替换",
   "reports": "仪表板",
@@ -45,6 +47,7 @@
   "palette": "调色板",
   "branding": "品牌",
   "regions": "区域",
+  "regionsDescription": "每个区域显示什么，以及在哪里显示",
   "aboutCommunity": "HAX 与社区",
   "aboutTutorials": "教程与操作指南",
   "aboutApi": "API 链接",
@@ -53,8 +56,8 @@
   "viewsShow": "显示",
   "viewsFilter": "筛选",
   "viewsSort": "排序",
-  "featuresCms": "CMS功能",
-  "featuresEditor": "编辑器功能",
+  "featuresCms": "CMS",
+  "featuresEditor": "编辑器",
   "import": "导入",
   "exportPage": "导出此页面",
   "exportSite": "导出此站点",
@@ -102,5 +105,7 @@
   "leaveDescription": "如果现在离开，除非先保存，否则这些更改将丢失。",
   "stay": "留下",
   "discardAndLeave": "放弃并离开",
-  "saveAndLeave": "保存并离开"
+  "saveAndLeave": "保存并离开",
+  "toolbar": "工具栏",
+  "siteInfo": "站点信息"
 }

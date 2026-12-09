@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Šta je novo",
+  "whatsNewIn": "Šta je novo u HAX {version}",
+  "didYouKnow": "Da li ste znali?",
+  "close": "Zatvori",
+  "entryOf": "{step} od {total}",
+  "goToEntry": "Idi na {step}: {title}",
+  "next": "Dalje",
+  "back": "Nazad",
+  "done": "Gotovo",
+  "nothingNew": "Još ništa novo. Provjerite ponovo nakon sljedećeg ažuriranja.",
+  "noTips": "Još nema savjeta.",
+  "opensInNewTab": "{title} (otvara se u novoj kartici)"
+}

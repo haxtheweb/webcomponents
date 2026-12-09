@@ -1,0 +1,11 @@
+{
+  "header": "页眉",
+  "sidebarFirst": "第一侧边栏",
+  "sidebarSecond": "第二侧边栏",
+  "contentTop": "内容上头",
+  "contentBottom": "内容下头",
+  "footerPrimary": "页脚",
+  "footerSecondary": "第二页脚",
+  "editRegion": "编辑{region}",
+  "addToRegion": "加到{region}"
+}

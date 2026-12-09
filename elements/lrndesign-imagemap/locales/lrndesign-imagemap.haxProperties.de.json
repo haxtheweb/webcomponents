@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "Bild",
+        "description": "SVG-Bild, auf das die Hotspots zeigen."
+      },
+      {
         "property": "label",
         "title": "Beschriftung",
-        "description": "Beschriftung der Imagemap."
+        "description": "Beschriftung für die Imagemap."
       },
       {
         "property": "hotspotDetails",
         "title": "Hotspot-Details",
-        "description": "Die interaktiven Hotspots der Imagemap."
-      },
-      {
-        "title": "Hotspot-Details",
-        "description": "Die interaktiven Hotspots der Imagemap."
-      },
-      {
-        "property": "src",
-        "title": "Bild",
-        "description": "SVG-Bild, auf das die Hotspots zeigen."
+        "description": "Die interaktiven Hotspots auf der Imagemap."
       }
     ]
   }

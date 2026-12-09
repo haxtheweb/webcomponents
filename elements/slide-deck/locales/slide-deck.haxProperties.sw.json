@@ -11,9 +11,28 @@
         "description": "Dondosha faili la .pptx nalo litageuzwa kiotomatiki kuwa mfululizo wa slaidi. Sehemu hii huwekwa kwenye njia ya deck.json inayotokana."
       },
       {
+        "property": "narration",
+        "title": "Usimulizi",
+        "description": "Rekodi au pakia unachosema juu ya kila slaidi, pamoja na faili ya hiari ya manukuu ya WebVTT. Acha slaidi tupu ikiwa inajieleza yenyewe."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Sekunde kwenye slaidi zisizo na masimulizi",
+        "description": "Muda ambao slaidi isiyo na rekodi inakaa wakati mhadhara unacheza. 10 ikiachwa tupu."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Mpangilio wa masimulizi",
+        "description": "Mahali kicheza masimulizi kinapokaa: chini ya slaidi, au kando yake kwenye skrini pana na katika skrini nzima. Wanafunzi wanaweza kubadilisha kutoka Mpangilio.",
+        "options": {
+          "below": "Chini ya slaidi",
+          "side": "Kando ya slaidi"
+        }
+      },
+      {
         "property": "deckId",
         "title": "Kitambulisho cha wasilisho",
-        "description": "Kinahitajika tu ukurasa unapokuwa na wasilisho zaidi ya moja, ili viungo vya slaidi vibaki tofauti"
+        "description": "Inahitajika tu wakati ukurasa una wasilisho zaidi ya moja, ili viungo vya slaidi vibaki tofauti"
       }
     ],
     "advanced": [

@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "Sawir",
+        "description": "Sawirka SVG ee hotspot-yadu u tilmaamaan."
+      },
+      {
         "property": "label",
         "title": "Calaamad",
         "description": "Calaamadda khariidadda sawirka."
       },
       {
         "property": "hotspotDetails",
-        "title": "Faahfaahinta barta",
-        "description": "Barrooyinka is-dhexgalka leh ee khariidadda sawirka."
-      },
-      {
-        "title": "Faahfaahinta meelaha",
-        "description": "Meelaha is-dhexgalka ah ee khariidadda sawirka."
-      },
-      {
-        "property": "src",
-        "title": "Sawir",
-        "description": "Sawirka SVG ee meelaha kulul tilmaamaan."
+        "title": "Faahfaahinta hotspot-ka",
+        "description": "Hotspot-yada isdhexgalka ee khariidadda sawirka."
       }
     ]
   }

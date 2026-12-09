@@ -47,5 +47,6 @@
   "fieldAddress": "Alamat",
   "editPageDetails": "Sunting butiran halaman",
   "gotIt": "Faham",
-  "pageDetailsAnnounce": "Mod sunting. Butiran halaman kini ditunjukkan di antara tajuk dan kandungan. Pilihnya untuk mengubah tajuk, status, kunci, teg dan alamat."
+  "pageDetailsAnnounce": "Mod sunting. Butiran halaman kini ditunjukkan di antara tajuk dan kandungan. Pilihnya untuk mengubah tajuk, status, kunci, teg dan alamat.",
+  "savePageAsTemplate": "Simpan halaman sebagai templat"
 }

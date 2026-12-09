@@ -7,5 +7,21 @@
   "previousItem": "上一项",
   "nextItem": "下一项",
   "fullScreen": "全屏",
-  "exitFullScreen": "退出全屏"
+  "exitFullScreen": "退出全屏",
+  "previous": "上一页",
+  "next": "下一步",
+  "titleCardLabel": "播放列表 · 开始",
+  "endCardLabel": "播放列表 · 结束",
+  "letsStart": "开始吧",
+  "startOver": "从头再来",
+  "continueOn": "继续",
+  "videosCount": "{count} 只视频",
+  "videosCountOne": "{count} 只视频",
+  "audioCount": "{count} 段音频",
+  "audioCountOne": "{count} 段音频",
+  "aboutLength": "大约 {time}",
+  "hour": "钟头",
+  "hours": "钟头",
+  "minute": "分钟",
+  "minutes": "分钟"
 }

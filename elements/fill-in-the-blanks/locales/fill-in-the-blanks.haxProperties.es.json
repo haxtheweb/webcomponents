@@ -13,7 +13,7 @@
       {
         "property": "statement",
         "title": "Enunciado",
-        "description": "Enunciado que se convertirá en la interacción de marcar las palabras."
+        "description": "Oración con cada espacio en blanco entre [corchetes]; un espacio puede contener varias palabras. Usa ~ entre respuestas aceptadas ([grande~enorme]) y | entre opciones del desplegable, la correcta primero ([correcta|incorrecta|también incorrecta])."
       }
     ],
     "advanced": [

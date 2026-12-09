@@ -47,5 +47,6 @@
   "fieldAddress": "Dirección",
   "editPageDetails": "Editar detalles de la página",
   "gotIt": "Entendido",
-  "pageDetailsAnnounce": "Modo de edición. Los detalles de la página se muestran ahora entre el título y el contenido. Selecciónalos para cambiar el título, el estado, el bloqueo, las etiquetas y la dirección."
+  "pageDetailsAnnounce": "Modo de edición. Los detalles de la página se muestran ahora entre el título y el contenido. Selecciónalos para cambiar el título, el estado, el bloqueo, las etiquetas y la dirección.",
+  "savePageAsTemplate": "Guardar página como plantilla"
 }

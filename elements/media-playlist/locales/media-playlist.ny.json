@@ -7,5 +7,21 @@
   "previousItem": "Chinthu chapitacho",
   "nextItem": "Chinthu chotsatira",
   "fullScreen": "Sikirini yonse",
-  "exitFullScreen": "Tulukani mu sikirini yonse"
+  "exitFullScreen": "Tulukani mu sikirini yonse",
+  "previous": "Yapitayo",
+  "next": "Kenako",
+  "titleCardLabel": "Mndandanda wosewera · Chiyambi",
+  "endCardLabel": "Mndandanda wosewera · Mapeto",
+  "letsStart": "Tiyeni tiyambe",
+  "startOver": "Yambaninso",
+  "continueOn": "Pitirizani",
+  "videosCount": "Makanema {count}",
+  "videosCountOne": "Kanema {count}",
+  "audioCount": "Zomvetsera {count}",
+  "audioCountOne": "Chomvetsera {count}",
+  "aboutLength": "pafupifupi {time}",
+  "hour": "ola",
+  "hours": "maola",
+  "minute": "mphindi",
+  "minutes": "mphindi"
 }

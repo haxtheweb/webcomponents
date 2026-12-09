@@ -70,6 +70,11 @@
         "description": "Kurasa ambazo hazijachapishwa zimefichwa kwa watumiaji wa mwisho."
       },
       {
+        "property": "hideInMenu",
+        "title": "Ficha kwenye menyu",
+        "description": "Usiweke ukurasa huu kwenye menyu na urambazaji. Tofauti na kuondoa uchapishaji, ukurasa unabaki wa umma na hufunguka kwa yeyote aliye na URL yake."
+      },
+      {
         "property": "locked",
         "title": "Funga ukurasa",
         "description": "Funga au fungua vipengele vyote kwenye ukurasa huu."
@@ -85,37 +90,67 @@
         "description": "Slug ya URL ya ukurasa huu."
       },
       {
-        "property": "image",
-        "title": "Midia",
-        "description": "Midia inayowakilisha ukurasa, inayotumika katika baadhi ya mandhari na mionekano."
-      },
-      {
-        "property": "parent",
-        "title": "Mzazi",
-        "description": "Njia ya ukurasa mzazi."
-      },
-      {
-        "property": "noderefs",
-        "title": "Maudhui yanayohusiana",
-        "description": "Kurasa zinazohusiana na ukurasa huu."
-      }
-    ],
-    "developer": [
-      {
         "property": "description",
         "title": "Maelezo",
         "description": "Maelezo yanayotumika katika mikusanyiko na uboreshaji wa injini za utafutaji."
       },
       {
+        "property": "image",
+        "title": "Midia",
+        "description": "Midia inayowakilisha ukurasa, inayotumika katika baadhi ya mandhari na mionekano."
+      },
+      {
+        "property": "hideTitle",
+        "title": "Ficha kichwa cha ukurasa",
+        "description": "Kichwa cha ukurasa kinaonyeshwa kwa chaguomsingi. Kificha wakati ukurasa unaanza na kichwa chake chenyewe, kama vile bango kuu."
+      },
+      {
+        "property": "icon",
+        "title": "Aikoni",
+        "description": "Aikoni inayohusishwa na ukurasa huu kwenye tovuti."
+      },
+      {
+        "property": "accentColor",
+        "title": "Rangi ya msisitizo",
+        "description": "Rangi inayohusishwa na ukurasa huu kwenye tovuti."
+      },
+      {
+        "property": "noderefs",
+        "title": "Maudhui yanayohusiana",
+        "description": "Kurasa zinazohusiana na ukurasa huu."
+      },
+      {
+        "property": "parent",
+        "title": "Mzazi",
+        "description": "Njia ya ukurasa mzazi."
+      }
+    ],
+    "developer": [
+      {
         "property": "entityType",
         "title": "Aina ya Huluki",
         "description": "Chaguo-msingi ni ukurasa isipowekwa vinginevyo.",
         "options": {
-          "page": "Ukurasa (chaguo-msingi)",
+          "page": "Ukurasa (chaguomsingi)",
           "taxonomy": "Uainishaji",
-          "taxonomyTerm": "Istilahi ya Uainishaji",
+          "taxonomyTerm": "Neno la uainishaji",
           "region": "Eneo"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Mandhari ya ukurasa",
+        "description": "Batilisha mandhari kwa ukurasa huu pekee."
+      },
+      {
+        "property": "author",
+        "title": "Mwandishi",
+        "description": "Jina la mtumiaji wa mtu wa mwisho kubadilisha ukurasa huu."
+      },
+      {
+        "property": "description",
+        "title": "Maelezo",
+        "description": "Maelezo yanayotumika katika mikusanyiko na uboreshaji wa injini za utafutaji."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Mpangilio",
         "description": "Mpangilio ukilinganishwa na kurasa ndugu."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Mandhari ya ukurasa",
-        "description": "Batilisha mandhari kwa ukurasa huu pekee."
-      },
-      {
-        "property": "author",
-        "title": "Mwandishi",
-        "description": "Jina la mtumiaji wa mtu wa mwisho kubadilisha ukurasa huu."
       }
     ]
   }

@@ -1,5 +1,5 @@
 {
-  "myLearning": "Oppimiseni",
+  "myLearning": "Oma oppimiseni",
   "close": "Sulje",
   "thisPage": "Tämä sivu",
   "allPages": "Kaikki sivut",
@@ -8,7 +8,7 @@
   "pagesCount": "{count} sivua",
   "percent": "{percent} %",
   "goTo": "Siirry kohteeseen {name}",
-  "openMyLearning": "Avaa Oppimiseni",
+  "openMyLearning": "Avaa Oma oppiminen",
   "savedOnDevice": "Tallennettu vain tälle laitteelle. Opettajasi ei näe sitä, ellei kurssisi ole yhdistetty oppimistietovarastoon (LRS).",
   "reading": "Lukeminen",
   "video": "Video",

@@ -1,0 +1,15 @@
+{
+  "mySettings": "Mínar stillingar",
+  "views": "Vís",
+  "character": "Persónur",
+  "privacy": "Privatlív",
+  "savedOnThisBrowser": "Goymt í hesum kaganum",
+  "save": "Goym",
+  "cancel": "Avlýs",
+  "characterSaved": "Persónur goymdur.",
+  "withdrawConfirm": "Tak aftur øll privatlívsval?",
+  "withdrawDetail": "Allar tænastur fara aftur at spyrja fyrst: sjónbond, kort og aðrar innfellingar spyrja aftur, áðrenn tær verða innlisnar.",
+  "withdrawAll": "Tak aftur øll val",
+  "privacyWithdrawn": "Privatlívsval tikin aftur. Hvør tænasta spyr aftur.",
+  "settingsCleared": "Goymdar stillingar strikaðar. HAX er aftur sum tað byrjar í hesum kaganum."
+}

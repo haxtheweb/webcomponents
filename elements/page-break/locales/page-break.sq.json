@@ -47,5 +47,6 @@
   "fieldAddress": "Adresa",
   "editPageDetails": "Redakto detajet e faqes",
   "gotIt": "E kuptova",
-  "pageDetailsAnnounce": "Mënyra e redaktimit. Detajet e faqes tani shfaqen mes titullit dhe përmbajtjes. Zgjidhini për të ndryshuar titullin, gjendjen, kyçjen, etiketat dhe adresën."
+  "pageDetailsAnnounce": "Mënyra e redaktimit. Detajet e faqes tani shfaqen mes titullit dhe përmbajtjes. Zgjidhini për të ndryshuar titullin, gjendjen, kyçjen, etiketat dhe adresën.",
+  "savePageAsTemplate": "Ruaje faqen si shabllon"
 }

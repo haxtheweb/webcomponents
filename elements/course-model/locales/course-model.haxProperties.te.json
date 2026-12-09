@@ -6,36 +6,35 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "శీర్షిక",
-        "description": "కోర్సు మోడల్ పైన చూపబడే శీర్షిక."
+        "property": "title",
+        "title": "title",
+        "description": "కోర్సు మోడల్ పైన చూపే శీర్షిక."
       },
       {
         "property": "src",
-        "title": "మూలం",
-        "description": "చూపించాల్సిన 3D మోడల్ ఫైల్ చిరునామా (.glb లేదా .gltf)."
+        "title": "src",
+        "description": "చూపించాల్సిన 3D మోడల్ ఫైల్ (.glb లేదా .gltf) చిరునామా."
       },
       {
         "property": "alt",
-        "title": "ప్రత్యామ్నాయ వచనం",
-        "description": "చూడలేని వ్యక్తుల కోసం 3D మోడల్‌ను వివరించండి."
+        "title": "alt",
+        "description": "చూడలేని వారి కోసం 3D మోడల్‌ను వివరించండి."
       },
       {
+        "slot": "",
         "title": "సమాచార ప్రాంతం"
       },
       {
+        "slot": "detail",
         "title": "వివరాల ప్రాంతం"
       },
       {
+        "slot": "animation",
         "title": "యానిమేషన్ ప్రాంతం"
       },
       {
-        "title": "జ్ఞాన తనిఖీ ప్రాంతం"
-      },
-      {
-        "property": "title",
-        "title": "శీర్షిక",
-        "description": "కోర్సు నమూనా పైన చూపే శీర్షిక."
+        "slot": "check",
+        "title": "జ్ఞాన పరీక్ష ప్రాంతం"
       }
     ],
     "advanced": [

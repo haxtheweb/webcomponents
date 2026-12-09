@@ -1,0 +1,17 @@
+{
+  "timeline": "Laina manawa",
+  "events": "nā hanana",
+  "bands": "Nā kāʻei",
+  "slides": "Nā paheʻe",
+  "list": "Papa inoa",
+  "views": "Nānaina laina manawa",
+  "previous": "Ma mua",
+  "next": "Aʻe",
+  "zoomIn": "Hoʻonui",
+  "zoomOut": "Hoʻēmi",
+  "overview": "Ka laina manawa holoʻokoʻa",
+  "detail": "Kikoʻī laina manawa",
+  "eventOf": "Hanana {n} o {total}",
+  "noEvents": "Hoʻohui i kahi papa inoa o nā hanana, me ka lā i loko o kahi mea time a me kahi poʻo inoa no kēlā me kēia.",
+  "bce": "M.K."
+}

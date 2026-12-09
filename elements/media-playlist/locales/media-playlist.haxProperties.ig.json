@@ -4,7 +4,59 @@
     "description": "Ndepụta na-egosi ihe ọkpụkpọ vidiyo na ọdịyo n'usoro ihe ọkpụkpọ na akụkụ mmanya."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Isiokwu kaadị aha",
+        "description": "Na-egosi kaadị aha; hapụ isiokwu, ederede na onyonyo ka ha tọgbọ chakoo ma ọ bụrụ na ịchọghị ya."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Ederede kaadị aha"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Onyonyo kaadị aha"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Nkọwa onyonyo kaadị aha",
+        "description": "Ihe onyonyo ahụ na-egosi; tọgbọ chakoo mgbe ọ bụ ihe ịchọ mma."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Bọtịnụ kaadị aha",
+        "description": "Ọ bụrụ na ọ tọgbọ chakoo, ọ bụ \"Ka anyị malite\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Isiokwu kaadị njedebe",
+        "description": "Na-egosi kaadị njedebe; hapụ isiokwu, ederede na onyonyo ka ha tọgbọ chakoo ma ọ bụrụ na ịchọghị ya."
+      },
+      {
+        "property": "endCardText",
+        "title": "Ederede kaadị njedebe"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Onyonyo kaadị njedebe"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Nkọwa onyonyo kaadị njedebe",
+        "description": "Ihe onyonyo ahụ na-egosi; tọgbọ chakoo mgbe ọ bụ ihe ịchọ mma."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Njikọ kaadị njedebe",
+        "description": "Ebe a ga-aga ọzọ. Ọ bụrụ na ọ tọgbọ chakoo: bọtịnụ ahụ na-amalite ndepụta ọkpụkpọ ọzọ."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Bọtịnụ kaadị njedebe",
+        "description": "Ọ bụrụ na ọ tọgbọ chakoo, ọ bụ \"Gaa n'ihu\" mgbe enwere njikọ, ma ọ bụghị ya \"Malite ọzọ\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

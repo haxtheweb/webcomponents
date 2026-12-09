@@ -33,49 +33,35 @@
     ],
     "advanced": [
       {
-        "property": "label",
-        "title": "Etikett",
-        "description": "Etikett vum Knäppchen."
-      },
-      {
-        "property": "noArrow",
-        "title": "Kee Feil",
-        "description": "De Feil um Knäppchen verstoppen."
-      },
-      {
-        "property": "target",
-        "title": "Link: Zil",
-        "description": "Wou de Link opgemaach gëtt.",
-        "options": {
-          "": "Selwecht Fënster",
-          "_blank": "Nei Fënster - _blank",
-          "_top": "Iewescht Fënster - _top",
-          "_parent": "Iwwergeuerdent Fënster - _parent"
-        }
-      },
-      {
-        "title": "Kee Feil",
-        "description": "De Feil vum Knäppchen verstoppen."
-      },
-      {
-        "title": "Link: Zil",
-        "description": "Wou de Link opgemaach gëtt.",
-        "options": {
-          "": "Selwecht Fënster",
-          "_blank": "Nei Fënster - _blank",
-          "_top": "Iewescht Fënster - _top",
-          "_parent": "Elterefënster - _parent"
-        }
-      },
-      {
         "property": "horizontal",
         "title": "Horizontal",
         "description": "D'Bild nieft den Text setzen amplaz driwwer."
       },
       {
         "property": "clickable",
-        "title": "Ganz Kaart ass de Link",
+        "title": "Déi ganz Kaart ass de Link",
         "description": "Déi ganz Kaart zum Link maachen an de Knäppchen verstoppen. Brauch e Link."
+      },
+      {
+        "property": "label",
+        "title": "Etikett",
+        "description": "Knäppchen-Bezeechnung."
+      },
+      {
+        "property": "noArrow",
+        "title": "Kee Feil",
+        "description": "De Feil vum Knäppchen verstoppen."
+      },
+      {
+        "property": "target",
+        "title": "Link: Zil",
+        "description": "Wou de Link opgemaach gëtt.",
+        "options": {
+          "": "Déiselwecht Fënster",
+          "_blank": "Nei Fënster - _blank",
+          "_top": "Iewescht Fënster - _top",
+          "_parent": "Elterefënster - _parent"
+        }
       }
     ],
     "developer": [

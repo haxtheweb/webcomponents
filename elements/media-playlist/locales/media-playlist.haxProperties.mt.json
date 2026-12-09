@@ -4,7 +4,59 @@
     "description": "Lista tad-daqq li tippreżenta plejers tal-vidjo u tal-awdjo f'tqassim ta' plejer + sidebar."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Intestatura tal-karta tat-titlu",
+        "description": "Turi l-karta tat-titlu; ħalli l-intestatura, it-test u l-immaġni vojta biex ma jkun hemm xejn."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Test tal-karta tat-titlu"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Immaġni tal-karta tat-titlu"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Deskrizzjoni tal-immaġni tal-karta tat-titlu",
+        "description": "X'turi l-immaġni; vojt meta tkun dekorazzjoni."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Buttuna tal-karta tat-titlu",
+        "description": "Vojt ifisser \"Ejja nibdew\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Intestatura tal-karta tat-tmiem",
+        "description": "Turi l-karta tat-tmiem; ħalli l-intestatura, it-test u l-immaġni vojta biex ma jkun hemm xejn."
+      },
+      {
+        "property": "endCardText",
+        "title": "Test tal-karta tat-tmiem"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Immaġni tal-karta tat-tmiem"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Deskrizzjoni tal-immaġni tal-karta tat-tmiem",
+        "description": "X'turi l-immaġni; vojt meta tkun dekorazzjoni."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Link tal-karta tat-tmiem",
+        "description": "Fejn tmur wara. Vojt: il-buttuna terġa' tibda l-lista ta' daqq mill-bidu."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Buttuna tal-karta tat-tmiem",
+        "description": "Vojt ifisser \"Kompli\" b'link, inkella \"Erġa' ibda\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

@@ -11,6 +11,25 @@
         "description": "Trascina un file .pptx e verrà convertito automaticamente in una presentazione. Il campo viene impostato sul percorso del deck.json risultante."
       },
       {
+        "property": "narration",
+        "title": "Narrazione",
+        "description": "Registra o carica ciò che dici su ogni diapositiva, con un file di sottotitoli WebVTT facoltativo. Lascia vuota una diapositiva se si spiega da sola."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Secondi sulle diapositive senza narrazione",
+        "description": "Per quanto resta visibile una diapositiva senza registrazione durante la riproduzione della lezione. 10 se vuoto."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Layout della narrazione",
+        "description": "Dove si trova il lettore della narrazione: sotto la diapositiva, o accanto su schermi larghi e a schermo intero. Chi studia può cambiarlo da Layout.",
+        "options": {
+          "below": "Sotto la diapositiva",
+          "side": "Accanto alla diapositiva"
+        }
+      },
+      {
         "property": "deckId",
         "title": "ID della presentazione",
         "description": "Necessario solo quando una pagina contiene più di una presentazione, così i link alle diapositive restano distinti"

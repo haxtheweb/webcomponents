@@ -25,7 +25,7 @@
       {
         "property": "imgKeyword",
         "title": "Tembung Kunci Gambar",
-        "description": "Tembung kunci gambar acak. Diganti dening Sumber Gambar."
+        "description": "Tembung sing katon ing gambar panggonan yen ora ana Sumber Gambar. Diganti dening Sumber Gambar."
       },
       {
         "property": "typeOfAction",

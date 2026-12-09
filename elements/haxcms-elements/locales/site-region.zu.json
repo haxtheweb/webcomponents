@@ -1,0 +1,11 @@
+{
+  "header": "Isihloko sekhasi",
+  "sidebarFirst": "Ibha eseceleni yokuqala",
+  "sidebarSecond": "Ibha eseceleni yesibili",
+  "contentTop": "Ngaphezu kokuqukethwe",
+  "contentBottom": "Ngaphansi kokuqukethwe",
+  "footerPrimary": "Unyawo lwekhasi",
+  "footerSecondary": "Unyawo lwekhasi lwesibili",
+  "editRegion": "Hlela i-{region}",
+  "addToRegion": "Engeza ku-{region}"
+}

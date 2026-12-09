@@ -1,0 +1,9 @@
+{
+  "label": "ਕਮਾਂਡ",
+  "youShouldSee": "ਤੁਹਾਨੂੰ ਇਹ ਦਿਖਣਾ ਚਾਹੀਦਾ ਹੈ",
+  "ifItDoesNotMatch": "ਜੇ ਇਹ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ",
+  "copy": "ਕਾਪੀ ਕਰੋ",
+  "copied": "ਕਾਪੀ ਹੋ ਗਿਆ",
+  "copyFailed": "ਕਾਪੀ ਅਸਫਲ",
+  "copyCommand": "ਕਮਾਂਡ ਕਾਪੀ ਕਰੋ"
+}

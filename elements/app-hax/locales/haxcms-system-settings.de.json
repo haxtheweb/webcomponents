@@ -236,5 +236,12 @@
   "updates": "Updates",
   "uploaded": "Hochgeladen",
   "uploads": "Uploads",
-  "warningsCount": "{count} Warnungen"
+  "warningsCount": "{count} Warnungen",
+  "extend": "Erweitern",
+  "plugins": "Plugins",
+  "pluginsDescription": "Plugins ein- und ausschalten",
+  "pluginsIntro": "Plugins fügen HAXcms Funktionen hinzu. Wenn du eines einschaltest, wird auch eingeschaltet, was es benötigt; du prüfst jede Änderung, bevor sie gespeichert wird.",
+  "suppliers": "Anbieter",
+  "suppliersDescription": "Von vertrauenswürdigen Anbietern installieren",
+  "suppliersIntro": "Vertrauenswürdige Orte, um Plugins, Kits und Themes zu installieren, und was sie anbieten."
 }

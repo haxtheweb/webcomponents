@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "Àwòrán",
+        "description": "Àwòrán SVG tí àwọn hotspot ń tọ́ka sí."
+      },
+      {
         "property": "label",
-        "title": "Àmì-orúkọ",
-        "description": "Àmì-orúkọ fún máàpù àwòrán."
+        "title": "Àmì",
+        "description": "Àkọlé fún máàpù àwòrán."
       },
       {
         "property": "hotspotDetails",
-        "title": "Àlàyé ibi-gbígbóná",
-        "description": "Àwọn ibi-gbígbóná aláṣepọ̀ lórí máàpù àwòrán."
-      },
-      {
-        "title": "Àlàyé ibi pàtàkì",
-        "description": "Àwọn ibi pàtàkì ìbánisọ̀rọ̀ lórí àwòrán-máàpù náà."
-      },
-      {
-        "property": "src",
-        "title": "Àwòrán",
-        "description": "Àwòrán SVG tí àwọn ibi pàtàkì ń tọ́ka sí."
+        "title": "Àlàyé hotspot",
+        "description": "Àwọn hotspot ìbáṣepọ̀ lórí máàpù àwòrán."
       }
     ]
   }

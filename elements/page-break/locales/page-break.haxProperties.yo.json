@@ -70,6 +70,11 @@
         "description": "Àwọn ojú-ìwé tí a kò tẹ̀jáde ni a fi pamọ́ fún àwọn olùlò."
       },
       {
+        "property": "hideInMenu",
+        "title": "Fi pamọ́ nínú àkójọ",
+        "description": "Yọ ojú-ìwé yìí kúrò nínú àwọn àkójọ àti ìlọ-kiri. Kò dà bí yíyọ ìtẹ̀jáde kúrò, ojú-ìwé náà ṣì wà ní gbangba, ó sì ń ṣí fún ẹnikẹ́ni tí ó ní URL rẹ̀."
+      },
+      {
         "property": "locked",
         "title": "Tì ojú-ìwé pa",
         "description": "Tì tàbí ṣí gbogbo èròjà lórí ojú-ìwé yìí."
@@ -85,37 +90,67 @@
         "description": "Slug URL fún ojú-ìwé yìí."
       },
       {
+        "property": "description",
+        "title": "Àpèjúwe",
+        "description": "Àpèjúwe tí a ń lò nínú àwọn àkójọpọ̀ àti ìmúdára ẹ̀rọ ìwádìí."
+      },
+      {
         "property": "image",
         "title": "Mídíà",
         "description": "Mídíà tí ó dúró fún ojú-ìwé náà, tí a lò nínú àwọn àkòrí àti ìwò kan."
       },
       {
-        "property": "parent",
-        "title": "Òbí",
-        "description": "Ipa-ọ̀nà ojú-ìwé òbí."
+        "property": "hideTitle",
+        "title": "Fi àkọlé ojú-ìwé pamọ́",
+        "description": "Àkọlé ojú-ìwé ń hàn ní àìyípadà. Fi pamọ́ nígbà tí ojú-ìwé bá bẹ̀rẹ̀ pẹ̀lú àkọlé tirẹ̀, bíi hero."
+      },
+      {
+        "property": "icon",
+        "title": "Àmì",
+        "description": "Àmì tó so mọ́ ojú-ìwé yìí nínú sáìtì náà."
+      },
+      {
+        "property": "accentColor",
+        "title": "Àwọ̀ ìtẹnumọ́",
+        "description": "Àwọ̀ tó so mọ́ ojú-ìwé yìí nínú sáìtì náà."
       },
       {
         "property": "noderefs",
-        "title": "Àkóónú tí ó jọmọ́",
-        "description": "Àwọn ojú-ìwé tí ó jọmọ́ ojú-ìwé yìí."
+        "title": "Àkóónú tó jọra",
+        "description": "Àwọn ojú-ìwé tó jọ ojú-ìwé yìí."
+      },
+      {
+        "property": "parent",
+        "title": "Òbí",
+        "description": "Ipa-ọ̀nà ojú-ìwé òbí."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Àpèjúwe",
-        "description": "Àpèjúwe tí a lò nínú àwọn àkójọpọ̀ àti fún SEO."
-      },
       {
         "property": "entityType",
         "title": "Irú Ẹ̀ka",
         "description": "Ojú-ìwé ni àtilẹ̀wá àyàfi tí a bá ṣètò rẹ̀ ní ọ̀nà mìíràn.",
         "options": {
-          "page": "Ojú-ìwé (àtilẹ̀wá)",
+          "page": "Ojú-ìwé (àìyípadà)",
           "taxonomy": "Ìpínsísọ̀rí",
-          "taxonomyTerm": "Ọ̀rọ̀ Ìpínsísọ̀rí",
+          "taxonomyTerm": "Ọ̀rọ̀ ìpínsísọ̀rí",
           "region": "Agbègbè"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Àkòrí ojú-ìwé",
+        "description": "Borí àkòrí fún ojú-ìwé yìí nìkan."
+      },
+      {
+        "property": "author",
+        "title": "Òǹkọ̀wé",
+        "description": "Orúkọ olùlò ẹni tí ó ṣàtúnṣe ojú-ìwé yìí kẹ́yìn."
+      },
+      {
+        "property": "description",
+        "title": "Àpèjúwe",
+        "description": "Àpèjúwe tí a lò nínú àwọn àkójọpọ̀ àti fún SEO."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Ètò-ìtẹ̀léra",
         "description": "Ètò-ìtẹ̀léra ní ìbámu pẹ̀lú àwọn ojú-ìwé ẹgbẹ́ rẹ̀."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Àkòrí ojú-ìwé",
-        "description": "Borí àkòrí fún ojú-ìwé yìí nìkan."
-      },
-      {
-        "property": "author",
-        "title": "Òǹkọ̀wé",
-        "description": "Orúkọ olùlò ẹni tí ó ṣàtúnṣe ojú-ìwé yìí kẹ́yìn."
       }
     ]
   }

@@ -236,5 +236,12 @@
   "updates": "Aġġornamenti",
   "uploaded": "Imtella'",
   "uploads": "Tlugħ",
-  "warningsCount": "{count} twissijiet"
+  "warningsCount": "{count} twissijiet",
+  "extend": "Estendi",
+  "plugins": "Estensjonijiet",
+  "pluginsDescription": "Ixgħel u itfi l-estensjonijiet",
+  "pluginsIntro": "L-estensjonijiet iżidu karatteristiċi ma' HAXcms. Meta tixgħel waħda jinxtegħel ukoll dak li teħtieġ; tirrevedi kull bidla qabel ma tiġi salvata.",
+  "suppliers": "Fornituri",
+  "suppliersDescription": "Installa minn fornituri fdati",
+  "suppliersIntro": "Postijiet fdati minn fejn tinstalla estensjonijiet, Kits u temi, u x'joffru."
 }

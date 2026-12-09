@@ -1,0 +1,17 @@
+{
+  "timeline": "Cronolugia",
+  "events": "avvenimenti",
+  "bands": "Fasce",
+  "slides": "Diapusitive",
+  "list": "Lista",
+  "views": "Vista cronolugica",
+  "previous": "Precedente",
+  "next": "Seguente",
+  "zoomIn": "Ingrandà",
+  "zoomOut": "Riduce",
+  "overview": "Tutta a cronolugia",
+  "detail": "Dettagliu di a cronolugia",
+  "eventOf": "Avvenimentu {n} di {total}",
+  "noEvents": "Aghjunghjite una lista d'avvenimenti, ognunu cù una data in un elementu time è un titulu.",
+  "bce": "a.C."
+}

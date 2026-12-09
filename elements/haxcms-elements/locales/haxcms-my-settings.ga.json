@@ -1,0 +1,15 @@
+{
+  "mySettings": "Mo Shocruithe",
+  "views": "Taispeáin",
+  "character": "Carachtar",
+  "privacy": "Príobháideachas",
+  "savedOnThisBrowser": "Sábháilte ar an mbrabhsálaí seo",
+  "save": "Sábháil",
+  "cancel": "Cealaigh",
+  "characterSaved": "Carachtar sábháilte.",
+  "withdrawConfirm": "Gach rogha príobháideachais a tharraingt siar?",
+  "withdrawDetail": "Fiafraíonn gach seirbhís arís ar dtús: iarrann físeáin, léarscáileanna agus leabuithe eile cead arís sula lódálann siad.",
+  "withdrawAll": "Tarraing siar gach rogha",
+  "privacyWithdrawn": "Roghanna príobháideachais tarraingthe siar. Fiafróidh gach seirbhís arís.",
+  "settingsCleared": "Glanadh na socruithe sábháilte. Tá HAX ar ais mar a thosaíonn sé ar an mbrabhsálaí seo."
+}

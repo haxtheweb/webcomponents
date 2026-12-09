@@ -115,6 +115,7 @@
   "movingPage": "{title} teisaldamine",
   "newBadge": "Uus",
   "nothingAbove": "Lehe {title} kohal pole sellel tasemel lehte, mille sisse seda panna.",
+  "tooDeep": "Lehti saab pesastada kõige rohkem {max} taset sügavale.",
   "nudgeDone": "Lõpeta teisaldamine",
   "options": "Valikud",
   "outdented": "{title} liikus taseme võrra välja",

@@ -13,7 +13,7 @@
       {
         "property": "statement",
         "title": "Stqarrija",
-        "description": "Stqarrija li tiġi kkonvertita fl-interazzjoni ta' mmarka l-kliem."
+        "description": "Sentenza b'kull vojt bejn [parentesi kwadri]; vojt jista' jżomm diversi kliem. Uża ~ bejn it-tweġibiet aċċettati ([kbir~enormi]) u | bejn l-għażliet tal-menu li jinżel, bit-tajba l-ewwel ([tajjeb|ħażin|ħażin ukoll])."
       }
     ],
     "advanced": [

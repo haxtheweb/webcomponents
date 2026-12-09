@@ -47,5 +47,6 @@
   "fieldAddress": "Adrese",
   "editPageDetails": "Rediģēt lapas informāciju",
   "gotIt": "Sapratu",
-  "pageDetailsAnnounce": "Rediģēšanas režīms. Lapas informācija tagad tiek rādīta starp nosaukumu un saturu. Atlasiet to, lai mainītu nosaukumu, statusu, bloķēšanu, tagus un adresi."
+  "pageDetailsAnnounce": "Rediģēšanas režīms. Lapas informācija tagad tiek rādīta starp nosaukumu un saturu. Atlasiet to, lai mainītu nosaukumu, statusu, bloķēšanu, tagus un adresi.",
+  "savePageAsTemplate": "Saglabāt lapu kā veidni"
 }

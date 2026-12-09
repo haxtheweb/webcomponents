@@ -11,9 +11,28 @@
         "description": "Waqqa' fajl .pptx u jiġi kkonvertit awtomatikament f'sett ta' slajds. Il-qasam jiġi ssettjat għall-mogħdija deck.json li tirriżulta."
       },
       {
+        "property": "narration",
+        "title": "Narrazzjoni",
+        "description": "Irrekordja jew tella' dak li tgħid fuq kull slajd, b'fajl fakultattiv ta' sottotitoli WebVTT. Ħalli slajd vojt jekk jispjega lilu nnifsu."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Sekondi fuq slajds mingħajr narrazzjoni",
+        "description": "Kemm idum jidher slajd li ma għandu xejn irrekordjat meta tindaqq il-lezzjoni. 10 meta jitħalla vojt."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Tqassim tan-narrazzjoni",
+        "description": "Fejn jinsab il-plejer tan-narrazzjoni: taħt is-slajd, jew ħdejh fuq skrins wesgħin u fi skrin sħiħ. L-istudenti jistgħu jibdluh minn Tqassim.",
+        "options": {
+          "below": "Taħt is-slajd",
+          "side": "Ħdejn is-slajd"
+        }
+      },
+      {
         "property": "deckId",
-        "title": "ID tas-sett",
-        "description": "Meħtieġ biss meta paġna jkun fiha aktar minn sett wieħed, biex il-links tas-slajds jibqgħu distinti"
+        "title": "ID tal-mazz",
+        "description": "Meħtieġ biss meta paġna jkollha aktar minn mazz wieħed, sabiex il-links tas-slajds jibqgħu distinti"
       }
     ],
     "advanced": [

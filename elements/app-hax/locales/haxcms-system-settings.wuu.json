@@ -236,5 +236,12 @@
   "updates": "更新",
   "uploaded": "上传个",
   "uploads": "上传",
-  "warningsCount": "{count} 个警告"
+  "warningsCount": "{count} 个警告",
+  "extend": "扩展",
+  "plugins": "插件",
+  "pluginsDescription": "开关插件",
+  "pluginsIntro": "插件帮 HAXcms 加功能。开一个插件也会开伊需要个；每样改动保存之前侬侪会看一遍。",
+  "suppliers": "供应方",
+  "suppliersDescription": "从信得过个供应方安装",
+  "suppliersIntro": "可以装插件、Kit 搭主题个信得过个地方，还有伊拉提供个物事。"
 }

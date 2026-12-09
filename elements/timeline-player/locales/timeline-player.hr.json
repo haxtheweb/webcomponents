@@ -1,0 +1,17 @@
+{
+  "timeline": "Vremenska crta",
+  "events": "događaji",
+  "bands": "Trake",
+  "slides": "Slajdovi",
+  "list": "Popis",
+  "views": "Prikaz vremenske crte",
+  "previous": "Prethodno",
+  "next": "Dalje",
+  "zoomIn": "Povećaj",
+  "zoomOut": "Smanji",
+  "overview": "Cijela vremenska crta",
+  "detail": "Pojedinosti vremenske crte",
+  "eventOf": "Događaj {n} od {total}",
+  "noEvents": "Dodajte popis događaja, svaki s datumom u elementu time i naslovom.",
+  "bce": "pr. Kr."
+}

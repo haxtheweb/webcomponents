@@ -7,5 +7,21 @@
   "previousItem": "הפריט הקודם",
   "nextItem": "הפריט הבא",
   "fullScreen": "מסך מלא",
-  "exitFullScreen": "יציאה ממסך מלא"
+  "exitFullScreen": "יציאה ממסך מלא",
+  "previous": "הקודם",
+  "next": "הבא",
+  "titleCardLabel": "רשימת השמעה · התחלה",
+  "endCardLabel": "רשימת השמעה · סוף",
+  "letsStart": "בואו נתחיל",
+  "startOver": "התחלה מחדש",
+  "continueOn": "המשך",
+  "videosCount": "{count} סרטונים",
+  "videosCountOne": "{count} סרטון",
+  "audioCount": "{count} קטעי שמע",
+  "audioCountOne": "{count} קטע שמע",
+  "aboutLength": "בערך {time}",
+  "hour": "שעה",
+  "hours": "שעות",
+  "minute": "דקה",
+  "minutes": "דקות"
 }

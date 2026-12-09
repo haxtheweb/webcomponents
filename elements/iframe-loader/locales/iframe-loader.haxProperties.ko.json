@@ -20,6 +20,33 @@
         "title": "너비",
         "description": "Iframe 너비입니다."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "양식 허용",
+        "description": "삽입된 페이지가 양식을 제출하도록 허용합니다."
+      },
+      {
+        "property": "allowPopups",
+        "title": "팝업 허용",
+        "description": "삽입된 페이지가 팝업과 새 탭을 열도록 허용합니다."
+      },
+      {
+        "property": "allowModals",
+        "title": "대화상자 허용",
+        "description": "삽입된 페이지가 알림, 확인, 인쇄 대화상자를 표시하도록 허용합니다."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "다운로드 허용",
+        "description": "삽입된 페이지가 파일을 다운로드하도록 허용합니다."
+      },
+      {
+        "property": "localNetwork",
+        "title": "이 컴퓨터의 앱 허용",
+        "description": "삽입된 페이지가 방문자 컴퓨터나 네트워크의 앱(예: 로컬 AI)에 접근을 요청하도록 허용합니다. 브라우저가 먼저 방문자에게 묻습니다."
+      }
     ]
   }
 }

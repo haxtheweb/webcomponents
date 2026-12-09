@@ -1,0 +1,15 @@
+{
+  "mySettings": "Pengaturan Saya",
+  "views": "Tampilkan",
+  "character": "Karakter",
+  "privacy": "Privasi",
+  "savedOnThisBrowser": "Disimpan di peramban ini",
+  "save": "Simpan",
+  "cancel": "Batal",
+  "characterSaved": "Karakter disimpan.",
+  "withdrawConfirm": "Tarik semua pilihan privasi?",
+  "withdrawDetail": "Setiap layanan kembali meminta izin terlebih dahulu: video, peta, dan sematan lain akan bertanya lagi sebelum dimuat.",
+  "withdrawAll": "Tarik semua pilihan",
+  "privacyWithdrawn": "Pilihan privasi ditarik. Setiap layanan akan bertanya lagi.",
+  "settingsCleared": "Pengaturan tersimpan dihapus. HAX kembali ke kondisi awal di peramban ini."
+}

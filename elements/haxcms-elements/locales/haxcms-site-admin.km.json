@@ -7,6 +7,8 @@
   "appearanceDescription": "ស្បែក ពណ៌ និងតំបន់",
   "structure": "រចនាសម្ព័ន្ធ",
   "structureDescription": "បន្ថែម តម្រៀបឡើងវិញ និងដាក់ទំព័រជាស្រទាប់",
+  "trash": "ធុងសំរាម",
+  "trashDescription": "ស្ដារទំព័រដែលបានលុបក្នុងរយៈពេល 30 ថ្ងៃចុងក្រោយ",
   "content": "មាតិកា",
   "contentDescription": "ស្វែងរក ត្រង និងជំនួសនៅទូទាំងទំព័រ",
   "reports": "ផ្ទាំងគ្រប់គ្រង",
@@ -45,6 +47,7 @@
   "palette": "ក្ដារលាយពណ៌",
   "branding": "ម៉ាក",
   "regions": "តំបន់",
+  "regionsDescription": "តំបន់នីមួយៗបង្ហាញអ្វី និងនៅទីណា",
   "aboutCommunity": "HAX និងសហគមន៍",
   "aboutTutorials": "មេរៀន និងរបៀបធ្វើ",
   "aboutApi": "តំណ API",
@@ -53,8 +56,8 @@
   "viewsShow": "បង្ហាញ",
   "viewsFilter": "តម្រង",
   "viewsSort": "តម្រៀប",
-  "featuresCms": "មុខងារ CMS",
-  "featuresEditor": "មុខងារកម្មវិធីនិពន្ធ",
+  "featuresCms": "CMS",
+  "featuresEditor": "កម្មវិធីកែសម្រួល",
   "import": "នាំចូល",
   "exportPage": "នាំចេញទំព័រនេះ",
   "exportSite": "នាំចេញគេហទំព័រនេះ",
@@ -102,5 +105,7 @@
   "leaveDescription": "ប្រសិនបើអ្នកចាកចេញឥឡូវនេះ ការផ្លាស់ប្តូរទាំងនេះនឹងបាត់បង់ លុះត្រាតែអ្នករក្សាទុកជាមុន។",
   "stay": "នៅទីនេះ",
   "discardAndLeave": "បោះបង់ហើយចាកចេញ",
-  "saveAndLeave": "រក្សាទុកហើយចាកចេញ"
+  "saveAndLeave": "រក្សាទុកហើយចាកចេញ",
+  "toolbar": "របារឧបករណ៍",
+  "siteInfo": "ព័ត៌មានគេហទំព័រ"
 }

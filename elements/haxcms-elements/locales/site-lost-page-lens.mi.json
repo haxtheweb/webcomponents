@@ -1,0 +1,17 @@
+{
+  "title": "Pūrongo i tētahi whārangi ngaro",
+  "tried": "Te wāhitau i whakamātauria e koe",
+  "cameFrom": "I ahu mai koe i hea",
+  "cameFromNone": "I patopatohia, he hono rānei mai i tētahi atu pae",
+  "pointedAt": "Te hono nāna koe i kawe mai ki konei",
+  "pointHelp": "Kōwhiringa: me te arotahi e kā ana, pātōtia te hono, te tūemi tahua rānei i whai ai koe.",
+  "pointNone": "Kāore anō kia kōwhiria tētahi mea",
+  "clearPick": "Ūkuia",
+  "lookingFor": "He aha tāu i rapu ai?",
+  "lookingHelp": "Ka āwhina ētahi kupu torutoru i te tangata ka whakatika.",
+  "send": "Whakatuwheratia te pūrongo ki GitHub",
+  "sendHelpSite": "Ka whakatuwhera i tētahi take hou ki te pūkete o tēnei pae. Ka taea e koe te arotake i mua i te tukunga.",
+  "sendHelpHax": "Ka whakatuwhera i tētahi take hou ki haxtheweb/issues. Ka taea e koe te arotake i mua i te tukunga.",
+  "already": "Kua pūrongotia kē?",
+  "picked": "Kua kōwhiria: {what}"
+}

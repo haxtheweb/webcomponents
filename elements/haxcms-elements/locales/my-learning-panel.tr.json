@@ -1,5 +1,5 @@
 {
-  "myLearning": "Öğrenmem",
+  "myLearning": "Öğrenimim",
   "close": "Kapat",
   "thisPage": "Bu sayfa",
   "allPages": "Tüm sayfalar",
@@ -8,7 +8,7 @@
   "pagesCount": "{count} sayfa",
   "percent": "%{percent}",
   "goTo": "{name} sayfasına git",
-  "openMyLearning": "Öğrenmemi aç",
+  "openMyLearning": "Öğrenimim'i aç",
   "savedOnDevice": "Yalnızca bu cihazda kayıtlı. Dersiniz bir öğrenme kayıt deposuna bağlanmadıkça eğitmeniniz bunu göremez.",
   "reading": "Okuma",
   "video": "Video",

@@ -115,6 +115,7 @@
   "movingPage": "Flytter {title}",
   "newBadge": "Ny",
   "nothingAbove": "Det finnes ingen side over {title} på samme nivå å legge den inn under.",
+  "tooDeep": "Sider kan nestes maks {max} nivåer dypt.",
   "nudgeDone": "Ferdig med å flytte",
   "options": "Alternativer",
   "outdented": "{title} flyttet ett nivå ut",

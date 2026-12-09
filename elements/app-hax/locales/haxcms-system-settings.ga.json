@@ -236,5 +236,12 @@
   "updates": "Nuashonruithe",
   "uploaded": "Uaslódáilte",
   "uploads": "Uaslódálacha",
-  "warningsCount": "{count} rabhadh"
+  "warningsCount": "{count} rabhadh",
+  "extend": "Leathnaigh",
+  "plugins": "Breiseáin",
+  "pluginsDescription": "Cuir breiseáin ar siúl agus as",
+  "pluginsIntro": "Cuireann breiseáin gnéithe le HAXcms. Nuair a chuirtear ceann ar siúl, cuirtear ar siúl freisin an méid a theastaíonn uaidh; athbhreithníonn tú gach athrú sula sábháiltear é.",
+  "suppliers": "Soláthraithe",
+  "suppliersDescription": "Suiteáil ó sholáthraithe iontaofa",
+  "suppliersIntro": "Áiteanna iontaofa le breiseáin, trealaimh agus téamaí a shuiteáil uathu, agus an méid a thairgeann siad."
 }

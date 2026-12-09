@@ -70,6 +70,11 @@
         "description": "Ikke-udgivne sider er skjult for slutbrugere."
       },
       {
+        "property": "hideInMenu",
+        "title": "Skjul i menu",
+        "description": "Udelad denne side fra menuer og navigation. Modsat afpublicering forbliver siden offentlig og kan åbnes af alle med dens URL."
+      },
+      {
         "property": "locked",
         "title": "Lås side",
         "description": "Lås eller lås op for alle elementer på denne side."
@@ -85,27 +90,42 @@
         "description": "URL-slug for denne side."
       },
       {
+        "property": "description",
+        "title": "Beskrivelse",
+        "description": "Beskrivelse brugt i samlinger og søgemaskineoptimering."
+      },
+      {
         "property": "image",
         "title": "Medier",
         "description": "Medier, der repræsenterer siden, og som bruges i nogle temaer og visninger."
       },
       {
-        "property": "parent",
-        "title": "Overordnet",
-        "description": "Sti til den overordnede side."
+        "property": "hideTitle",
+        "title": "Skjul sidetitel",
+        "description": "Sidetitlen vises som standard. Skjul den, når siden starter med sin egen overskrift, f.eks. en hero."
+      },
+      {
+        "property": "icon",
+        "title": "Ikon",
+        "description": "Ikon knyttet til denne side på webstedet."
+      },
+      {
+        "property": "accentColor",
+        "title": "Accentfarve",
+        "description": "Farve knyttet til denne side på webstedet."
       },
       {
         "property": "noderefs",
         "title": "Relateret indhold",
-        "description": "Sider, der er relateret til denne side."
+        "description": "Sider relateret til denne side."
+      },
+      {
+        "property": "parent",
+        "title": "Overordnet",
+        "description": "Sti til den overordnede side."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Beskrivelse",
-        "description": "Beskrivelse brugt i samlinger og til søgemaskineoptimering."
-      },
       {
         "property": "entityType",
         "title": "Enhedstype",
@@ -114,8 +134,23 @@
           "page": "Side (standard)",
           "taxonomy": "Taksonomi",
           "taxonomyTerm": "Taksonomiterm",
-          "region": "Område"
+          "region": "Region"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Sidetema",
+        "description": "Tilsidesæt temaet kun for denne side."
+      },
+      {
+        "property": "author",
+        "title": "Forfatter",
+        "description": "Brugernavn på den person, der sidst ændrede denne side."
+      },
+      {
+        "property": "description",
+        "title": "Beskrivelse",
+        "description": "Beskrivelse brugt i samlinger og til søgemaskineoptimering."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Rækkefølge",
         "description": "Rækkefølge i forhold til sideordnede sider."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Sidetema",
-        "description": "Tilsidesæt temaet kun for denne side."
-      },
-      {
-        "property": "author",
-        "title": "Forfatter",
-        "description": "Brugernavn på den person, der sidst ændrede denne side."
       }
     ]
   }

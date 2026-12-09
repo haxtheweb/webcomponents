@@ -4,7 +4,59 @@
     "description": "비디오 및 오디오 플레이어를 플레이어 + 사이드바 레이아웃으로 보여 주는 재생 목록."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "타이틀 카드 제목",
+        "description": "타이틀 카드를 표시합니다. 표시하지 않으려면 제목, 텍스트, 이미지를 비워 두세요."
+      },
+      {
+        "property": "titleCardText",
+        "title": "타이틀 카드 텍스트"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "타이틀 카드 이미지"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "타이틀 카드 이미지 설명",
+        "description": "이미지가 보여 주는 내용입니다. 장식용이면 비워 두세요."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "타이틀 카드 버튼",
+        "description": "비워 두면 \"시작해 볼까요\"입니다."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "엔드 카드 제목",
+        "description": "엔드 카드를 표시합니다. 표시하지 않으려면 제목, 텍스트, 이미지를 비워 두세요."
+      },
+      {
+        "property": "endCardText",
+        "title": "엔드 카드 텍스트"
+      },
+      {
+        "property": "endCardImage",
+        "title": "엔드 카드 이미지"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "엔드 카드 이미지 설명",
+        "description": "이미지가 보여 주는 내용입니다. 장식용이면 비워 두세요."
+      },
+      {
+        "property": "endCardLink",
+        "title": "엔드 카드 링크",
+        "description": "다음으로 이동할 곳입니다. 비워 두면 버튼이 재생 목록을 처음부터 다시 시작합니다."
+      },
+      {
+        "property": "endCardAction",
+        "title": "엔드 카드 버튼",
+        "description": "비워 두면 링크가 있을 때 \"계속\", 없을 때 \"처음부터 다시\"입니다."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

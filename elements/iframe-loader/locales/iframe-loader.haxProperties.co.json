@@ -20,6 +20,33 @@
         "title": "Larghezza",
         "description": "Larghezza di l'iframe."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Permette i formulari",
+        "description": "Lascià a pagina incurpurata mandà formulari."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Permette e finestre pop-up",
+        "description": "Lascià a pagina incurpurata apre pop-up è unghjette nove."
+      },
+      {
+        "property": "allowModals",
+        "title": "Permette i dialoghi",
+        "description": "Lascià a pagina incurpurata mostrà dialoghi d'alerta, di cunferma è di stampa."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Permette i scaricamenti",
+        "description": "Lascià a pagina incurpurata scaricà schedarii."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Permette l'applicazioni nant'à st'urdinatore",
+        "description": "Lascià a pagina incurpurata dumandà d'accede à l'applicazioni di l'urdinatore o di a reta di u visitatore, cum'è una IA lucale. U navigatore dumanda prima à u visitatore."
+      }
     ]
   }
 }

@@ -1,0 +1,9 @@
+{
+  "label": "Komut",
+  "youShouldSee": "Görmeniz gereken",
+  "ifItDoesNotMatch": "Eşleşmiyorsa",
+  "copy": "Kopyala",
+  "copied": "Kopyalandı",
+  "copyFailed": "Kopyalama başarısız",
+  "copyCommand": "Komutu kopyala"
+}

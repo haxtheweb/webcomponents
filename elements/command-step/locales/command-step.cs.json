@@ -1,0 +1,9 @@
+{
+  "label": "Příkaz",
+  "youShouldSee": "Měli byste vidět",
+  "ifItDoesNotMatch": "Pokud to neodpovídá",
+  "copy": "Kopírovat",
+  "copied": "Zkopírováno",
+  "copyFailed": "Kopírování selhalo",
+  "copyCommand": "Zkopírovat příkaz"
+}

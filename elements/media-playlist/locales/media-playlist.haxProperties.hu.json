@@ -4,7 +4,59 @@
     "description": "Lejátszási lista, amely a videó- és hanglejátszókat lejátszó + oldalsáv elrendezésben jeleníti meg."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Címkártya címsora",
+        "description": "Megjeleníti a címkártyát; ha nem kell, hagyd üresen a címsort, a szöveget és a képet."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Címkártya szövege"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Címkártya képe"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Címkártya képének leírása",
+        "description": "Mit ábrázol a kép; üres, ha díszítőelem."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Címkártya gombja",
+        "description": "Üresen: \"Kezdjük\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Zárókártya címsora",
+        "description": "Megjeleníti a zárókártyát; ha nem kell, hagyd üresen a címsort, a szöveget és a képet."
+      },
+      {
+        "property": "endCardText",
+        "title": "Zárókártya szövege"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Zárókártya képe"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Zárókártya képének leírása",
+        "description": "Mit ábrázol a kép; üres, ha díszítőelem."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Zárókártya hivatkozása",
+        "description": "Hová tovább. Üresen: a gomb újraindítja a lejátszási listát."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Zárókártya gombja",
+        "description": "Üresen: hivatkozással \"Folytatás\", egyébként \"Újrakezdés\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

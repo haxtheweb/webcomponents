@@ -16,7 +16,9 @@
           "xml": "XML",
           "json": "Маълумоти JSON",
           "yaml": "YAML",
-          "php": "PHP"
+          "php": "PHP",
+          "bash": "Шелл (Bash)",
+          "text": "Матни оддӣ"
         }
       },
       {

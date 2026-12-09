@@ -1,0 +1,17 @@
+{
+  "title": "Taura nezvepeji isipo",
+  "tried": "Kero yawaedza",
+  "cameFrom": "Kwawabva",
+  "cameFromNone": "Yakanyorwa, kana link kubva kune imwe saiti",
+  "pointedAt": "Link yakakutumira pano",
+  "pointHelp": "Hazvisungirwe: lenzi yakabatidzwa, baya link kana chinhu chemenyu chawatevera.",
+  "pointNone": "Hapana chasarudzwa parizvino",
+  "clearPick": "Chenesa",
+  "lookingFor": "Wanga uchitsvaga chii?",
+  "lookingHelp": "Mazwi mashoma anobatsira ani nani achazvigadzirisa.",
+  "send": "Vhura chirevo paGitHub",
+  "sendHelpSite": "Inovhura nyaya itsva munzvimbo yekuchengetera yesaiti iyi. Unogona kuiongorora isati yatumirwa.",
+  "sendHelpHax": "Inovhura nyaya itsva mu haxtheweb/issues. Unogona kuiongorora isati yatumirwa.",
+  "already": "Zvakatotaurwa here?",
+  "picked": "Zvasarudzwa: {what}"
+}

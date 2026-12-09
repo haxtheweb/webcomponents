@@ -1,0 +1,15 @@
+{
+  "mySettings": "Minu seaded",
+  "views": "Näita",
+  "character": "Tegelane",
+  "privacy": "Privaatsus",
+  "savedOnThisBrowser": "Salvestatud selles brauseris",
+  "save": "Salvesta",
+  "cancel": "Tühista",
+  "characterSaved": "Tegelane salvestatud.",
+  "withdrawConfirm": "Kas võtta kõik privaatsusvalikud tagasi?",
+  "withdrawDetail": "Iga teenus küsib taas esmalt: videod, kaardid ja muud manused küsivad uuesti enne laadimist.",
+  "withdrawAll": "Võta kõik valikud tagasi",
+  "privacyWithdrawn": "Privaatsusvalikud tagasi võetud. Iga teenus küsib uuesti.",
+  "settingsCleared": "Salvestatud seaded tühjendatud. HAX on selles brauseris taas algseisus."
+}

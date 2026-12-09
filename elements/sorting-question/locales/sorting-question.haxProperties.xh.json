@@ -8,29 +8,21 @@
       {
         "property": "question",
         "title": "Umbuzo",
-        "description": "Isihloko soMbuzo."
-      },
-      {
-        "property": "answers",
-        "title": "Iimpendulo",
-        "description": "Ulandelelwano lweempendulo luchaza ulandelelwano oluchanekileyo.",
-        "options": {
-          "": "Uluhlu",
-          "cards": "Amakhadi emifanekiso"
-        }
-      },
-      {
-        "title": "Iimpendulo",
-        "description": "Ulandelelwano lweempendulo lumisela ulandelelwano oluchanekileyo."
+        "description": "Isihloko sombuzo."
       },
       {
         "property": "layout",
         "title": "Uyilo",
-        "description": "Uluhlu: iimpendulo zipakishwe ngemigca. Amakhadi emifanekiso: umgca wamakhadi osongelayo, ngalinye linomfanekiso walo namaqhosha okushukumisa ngaphambili / ngasemva.",
+        "description": "Uluhlu: iimpendulo zibekwe enye phantsi kwenye ngemiqolo. Iikhadi zemifanekiso: umqolo wamakhadi oqhubekela kumgca olandelayo, ngalinye linomfanekiso walo namaqhosha okuhambisa phambili / emva.",
         "options": {
           "": "Uluhlu",
-          "cards": "Amakhadi emifanekiso"
+          "cards": "Iikhadi zemifanekiso"
         }
+      },
+      {
+        "property": "answers",
+        "title": "Iimpendulo",
+        "description": "Ulandelelwano lweempendulo luchaza ulandelelwano oluchanekileyo."
       }
     ],
     "advanced": [

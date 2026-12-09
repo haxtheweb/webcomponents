@@ -4,7 +4,59 @@
     "description": "Daftar putar yang menyajikan pemutar video dan audio dalam tata letak pemutar + bilah samping."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Judul kartu pembuka",
+        "description": "Menampilkan kartu pembuka; biarkan judul, teks, dan gambar kosong jika tidak ingin ada."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Teks kartu pembuka"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Gambar kartu pembuka"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Deskripsi gambar kartu pembuka",
+        "description": "Apa yang ditampilkan gambar; kosongkan jika hanya dekorasi."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Tombol kartu pembuka",
+        "description": "Jika kosong, \"Ayo mulai\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Judul kartu penutup",
+        "description": "Menampilkan kartu penutup; biarkan judul, teks, dan gambar kosong jika tidak ingin ada."
+      },
+      {
+        "property": "endCardText",
+        "title": "Teks kartu penutup"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Gambar kartu penutup"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Deskripsi gambar kartu penutup",
+        "description": "Apa yang ditampilkan gambar; kosongkan jika hanya dekorasi."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Tautan kartu penutup",
+        "description": "Ke mana selanjutnya. Kosong: tombol memulai ulang daftar putar."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Tombol kartu penutup",
+        "description": "Jika kosong, \"Lanjutkan\" dengan tautan, selain itu \"Mulai ulang\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

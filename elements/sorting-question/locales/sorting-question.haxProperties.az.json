@@ -8,29 +8,21 @@
       {
         "property": "question",
         "title": "Sual",
-        "description": "Sualın başlığı."
+        "description": "Sual başlığı."
+      },
+      {
+        "property": "layout",
+        "title": "Düzən",
+        "description": "Siyahı: cavablar sətirlərdə üst-üstə. Şəkil kartları: sətirə sığmayanda keçən kartlar sırası, hər biri öz şəkli və əvvələ / sonraya köçür düymələri ilə.",
+        "options": {
+          "": "Siyahı",
+          "cards": "Şəkil kartları"
+        }
       },
       {
         "property": "answers",
         "title": "Cavablar",
-        "description": "Cavabların sırası düzgün ardıcıllığı müəyyən edir.",
-        "options": {
-          "": "Siyahı",
-          "cards": "Şəkil kartları"
-        }
-      },
-      {
-        "title": "Cavablar",
-        "description": "Cavabların ardıcıllığı düzgün sıranı müəyyən edir."
-      },
-      {
-        "property": "layout",
-        "title": "Düzülüş",
-        "description": "Siyahı: cavablar sətirlərdə üst-üstə düzülür. Şəkil kartları: hər birində öz şəkli və əvvələ / sonraya köçürmə düymələri olan, sətirdən sətrə keçən kartlar cərgəsi.",
-        "options": {
-          "": "Siyahı",
-          "cards": "Şəkil kartları"
-        }
+        "description": "Cavabların sırası düzgün ardıcıllığı müəyyən edir."
       }
     ],
     "advanced": [

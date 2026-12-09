@@ -1,0 +1,17 @@
+{
+  "timeline": "Kronologjia",
+  "events": "ngjarje",
+  "bands": "Shiritat",
+  "slides": "Sllajdet",
+  "list": "Listë",
+  "views": "Pamja e kronologjisë",
+  "previous": "E mëparshmja",
+  "next": "Tjetër",
+  "zoomIn": "Zmadho",
+  "zoomOut": "Zvogëlo",
+  "overview": "E gjithë kronologjia",
+  "detail": "Detaji i kronologjisë",
+  "eventOf": "Ngjarja {n} nga {total}",
+  "noEvents": "Shtoni një listë ngjarjesh, secila me një datë në një element time dhe një titull.",
+  "bce": "p.e.s."
+}

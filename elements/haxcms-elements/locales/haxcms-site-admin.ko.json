@@ -7,6 +7,8 @@
   "appearanceDescription": "테마, 색상, 영역",
   "structure": "페이지 개요",
   "structureDescription": "페이지 추가, 순서 변경, 중첩",
+  "trash": "휴지통",
+  "trashDescription": "최근 30일 동안 삭제된 페이지 복원",
   "content": "콘텐츠",
   "contentDescription": "페이지 전체에서 검색, 필터링, 바꾸기",
   "reports": "대시보드",
@@ -45,6 +47,7 @@
   "palette": "팔레트",
   "branding": "브랜딩",
   "regions": "영역",
+  "regionsDescription": "각 영역이 무엇을 어디에 표시하는지",
   "aboutCommunity": "HAX 및 커뮤니티",
   "aboutTutorials": "튜토리얼 및 사용 방법",
   "aboutApi": "API 링크",
@@ -53,8 +56,8 @@
   "viewsShow": "표시",
   "viewsFilter": "필터",
   "viewsSort": "정렬",
-  "featuresCms": "CMS 기능",
-  "featuresEditor": "편집기 기능",
+  "featuresCms": "CMS",
+  "featuresEditor": "편집기",
   "import": "가져오기",
   "exportPage": "이 페이지 내보내기",
   "exportSite": "이 사이트 내보내기",
@@ -102,5 +105,7 @@
   "leaveDescription": "지금 나가면 먼저 저장하지 않는 한 이 변경 사항이 사라집니다.",
   "stay": "머물기",
   "discardAndLeave": "변경 사항 취소 후 나가기",
-  "saveAndLeave": "저장 후 나가기"
+  "saveAndLeave": "저장 후 나가기",
+  "toolbar": "도구 모음",
+  "siteInfo": "사이트 정보"
 }

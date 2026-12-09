@@ -4,7 +4,59 @@
     "description": "Uma lista de reprodução que apresenta players de vídeo e áudio em um layout de player + barra lateral."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Título do cartão de abertura",
+        "description": "Mostra o cartão de abertura; deixe o título, o texto e a imagem vazios para não exibi-lo."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Texto do cartão de abertura"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Imagem do cartão de abertura"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Descrição da imagem do cartão de abertura",
+        "description": "O que a imagem mostra; vazio quando for decorativa."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Botão do cartão de abertura",
+        "description": "Vazio é \"Vamos começar\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Título do cartão final",
+        "description": "Mostra o cartão final; deixe o título, o texto e a imagem vazios para não exibi-lo."
+      },
+      {
+        "property": "endCardText",
+        "title": "Texto do cartão final"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Imagem do cartão final"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Descrição da imagem do cartão final",
+        "description": "O que a imagem mostra; vazio quando for decorativa."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Link do cartão final",
+        "description": "Para onde ir a seguir. Vazio: o botão recomeça a playlist."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Botão do cartão final",
+        "description": "Vazio é \"Continuar\" com um link; caso contrário, \"Recomeçar\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

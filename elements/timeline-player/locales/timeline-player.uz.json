@@ -1,0 +1,17 @@
+{
+  "timeline": "Vaqt chizig‘i",
+  "events": "voqealar",
+  "bands": "Tasmalar",
+  "slides": "Slaydlar",
+  "list": "Ro‘yxat",
+  "views": "Vaqt chizig‘i ko‘rinishi",
+  "previous": "Oldingi",
+  "next": "Keyingi",
+  "zoomIn": "Kattalashtirish",
+  "zoomOut": "Kichiklashtirish",
+  "overview": "Butun vaqt chizig‘i",
+  "detail": "Vaqt chizig‘i tafsiloti",
+  "eventOf": "Voqea {n} / {total}",
+  "noEvents": "Voqealar ro‘yxatini qo‘shing, har birida time elementidagi sana va sarlavha bo‘lsin.",
+  "bce": "mil. avv."
+}

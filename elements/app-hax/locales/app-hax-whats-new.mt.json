@@ -1,0 +1,14 @@
+{
+  "whatsNew": "X'hemm ġdid",
+  "whatsNewIn": "X'hemm ġdid f'HAX {version}",
+  "didYouKnow": "Kont taf?",
+  "close": "Agħlaq",
+  "entryOf": "{step} minn {total}",
+  "goToEntry": "Mur għal {step}: {title}",
+  "next": "Li jmiss",
+  "back": "Lura",
+  "done": "Lest",
+  "nothingNew": "Għad m'hemm xejn ġdid. Erġa' ċċekkja wara l-aġġornament li jmiss.",
+  "noTips": "Għad m'hemmx pariri.",
+  "opensInNewTab": "{title} (jinfetaħ f'tab ġdida)"
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Informa d'una pàgina que falta",
+  "tried": "Adreça que has provat",
+  "cameFrom": "D'on vens",
+  "cameFromNone": "Escrita a mà, o un enllaç d'un altre lloc",
+  "pointedAt": "Enllaç que t'ha portat aquí",
+  "pointHelp": "Opcional: amb la lent activada, toca l'enllaç o l'element de menú que has seguit.",
+  "pointNone": "Encara no s'ha triat res",
+  "clearPick": "Esborra",
+  "lookingFor": "Què buscaves?",
+  "lookingHelp": "Unes quantes paraules ajuden qui ho arregli.",
+  "send": "Obre l'informe a GitHub",
+  "sendHelpSite": "Obre una incidència nova al repositori d'aquest lloc. La pots revisar abans d'enviar-la.",
+  "sendHelpHax": "Obre una incidència nova a haxtheweb/issues. La pots revisar abans d'enviar-la.",
+  "already": "Ja s'ha informat?",
+  "picked": "Triat: {what}"
+}

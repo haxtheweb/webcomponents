@@ -115,6 +115,7 @@
   "movingPage": "{title} koʻchirilmoqda",
   "newBadge": "Yangi",
   "nothingAbove": "{title} ni ichiga joylash uchun uning darajasida undan yuqorida sahifa yoʻq.",
+  "tooDeep": "Sahifalar ko‘pi bilan {max} darajagacha ichma-ich joylashishi mumkin.",
   "nudgeDone": "Koʻchirish tugadi",
   "options": "Sozlamalar",
   "outdented": "{title} bir daraja tashqariga chiqarildi",

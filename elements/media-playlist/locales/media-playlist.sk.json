@@ -7,5 +7,21 @@
   "previousItem": "Predchádzajúca položka",
   "nextItem": "Ďalšia položka",
   "fullScreen": "Celá obrazovka",
-  "exitFullScreen": "Ukončiť celú obrazovku"
+  "exitFullScreen": "Ukončiť celú obrazovku",
+  "previous": "Predchádzajúca",
+  "next": "Ďalej",
+  "titleCardLabel": "Playlist · Začiatok",
+  "endCardLabel": "Playlist · Koniec",
+  "letsStart": "Začnime",
+  "startOver": "Začať odznova",
+  "continueOn": "Pokračovať",
+  "videosCount": "{count} videí",
+  "videosCountOne": "{count} video",
+  "audioCount": "{count} zvukových klipov",
+  "audioCountOne": "{count} zvukový klip",
+  "aboutLength": "približne {time}",
+  "hour": "hodina",
+  "hours": "hodiny",
+  "minute": "minúta",
+  "minutes": "minúty"
 }

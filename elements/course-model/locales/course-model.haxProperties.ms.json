@@ -6,8 +6,8 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "tajuk",
+        "property": "title",
+        "title": "title",
         "description": "Tajuk yang dipaparkan di atas model kursus."
       },
       {
@@ -21,21 +21,20 @@
         "description": "Huraikan model 3D untuk orang yang tidak dapat melihatnya."
       },
       {
+        "slot": "",
         "title": "Kawasan maklumat"
       },
       {
+        "slot": "detail",
         "title": "Kawasan butiran"
       },
       {
+        "slot": "animation",
         "title": "Kawasan animasi"
       },
       {
+        "slot": "check",
         "title": "Kawasan Semakan Pengetahuan"
-      },
-      {
-        "property": "title",
-        "title": "Tajuk",
-        "description": "Tajuk yang dipaparkan di atas model kursus."
       }
     ],
     "advanced": [

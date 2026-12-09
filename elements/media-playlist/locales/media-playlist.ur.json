@@ -7,5 +7,21 @@
   "previousItem": "پچھلی شے",
   "nextItem": "اگلی شے",
   "fullScreen": "پوری اسکرین",
-  "exitFullScreen": "پوری اسکرین سے باہر نکلیں"
+  "exitFullScreen": "پوری اسکرین سے باہر نکلیں",
+  "previous": "پچھلا",
+  "next": "اگلا",
+  "titleCardLabel": "پلے لسٹ · آغاز",
+  "endCardLabel": "پلے لسٹ · اختتام",
+  "letsStart": "آئیے شروع کریں",
+  "startOver": "دوبارہ شروع کریں",
+  "continueOn": "جاری رکھیں",
+  "videosCount": "{count} ویڈیوز",
+  "videosCountOne": "{count} ویڈیو",
+  "audioCount": "{count} آڈیو کلپس",
+  "audioCountOne": "{count} آڈیو کلپ",
+  "aboutLength": "تقریباً {time}",
+  "hour": "گھنٹہ",
+  "hours": "گھنٹے",
+  "minute": "منٹ",
+  "minutes": "منٹ"
 }

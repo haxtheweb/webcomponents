@@ -4,7 +4,59 @@
     "description": "O listă de redare care prezintă playere video și audio într-un aspect player + bară laterală."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Titlul cardului de început",
+        "description": "Afișează cardul de început; lasă titlul, textul și imaginea goale pentru a nu-l afișa."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Textul cardului de început"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Imaginea cardului de început"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Descrierea imaginii cardului de început",
+        "description": "Ce arată imaginea; gol când este decorativă."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Butonul cardului de început",
+        "description": "Gol înseamnă „Să începem”."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Titlul cardului de final",
+        "description": "Afișează cardul de final; lasă titlul, textul și imaginea goale pentru a nu-l afișa."
+      },
+      {
+        "property": "endCardText",
+        "title": "Textul cardului de final"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Imaginea cardului de final"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Descrierea imaginii cardului de final",
+        "description": "Ce arată imaginea; gol când este decorativă."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Linkul cardului de final",
+        "description": "Unde să mergi mai departe. Gol: butonul reia lista de redare."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Butonul cardului de final",
+        "description": "Gol înseamnă „Continuă” cu un link, altfel „Ia-o de la capăt”."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

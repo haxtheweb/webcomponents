@@ -12,13 +12,9 @@
     ],
     "advanced": [
       {
-        "title": "Régi iframe beágyazási kód",
-        "description": "Csak régebbi tartalomhoz, amely más webhelyről ágyaz be H5P iframe-et. Hagyd üresen, ha fent .h5p fájl van megadva."
-      },
-      {
         "slot": "",
-        "description": "Tölts fel vagy hivatkozz egy .h5p fájlra. A böngészőben csomagolódik ki; H5P-szerver nem szükséges.",
-        "title": "H5P-fájl"
+        "title": "Régi iframe-beágyazási kód",
+        "description": "Csak olyan régebbi tartalomhoz, amely egy másik webhelyről ágyaz be H5P iframe-et. Hagyd üresen, ha fent .h5p fájl van beállítva."
       }
     ]
   }

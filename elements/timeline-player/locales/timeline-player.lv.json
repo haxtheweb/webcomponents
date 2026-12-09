@@ -1,0 +1,17 @@
+{
+  "timeline": "Laika skala",
+  "events": "notikumi",
+  "bands": "Joslas",
+  "slides": "Slaidi",
+  "list": "Saraksts",
+  "views": "Laika skalas skats",
+  "previous": "Iepriekšējā",
+  "next": "Tālāk",
+  "zoomIn": "Tuvināt",
+  "zoomOut": "Tālināt",
+  "overview": "Visa laika skala",
+  "detail": "Laika skalas detaļas",
+  "eventOf": "{n}. notikums no {total}",
+  "noEvents": "Pievienojiet notikumu sarakstu, katram norādot datumu time elementā un virsrakstu.",
+  "bce": "p.m.ē."
+}

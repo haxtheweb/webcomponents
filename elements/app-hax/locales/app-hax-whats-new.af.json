@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Wat is nuut",
+  "whatsNewIn": "Wat is nuut in HAX {version}",
+  "didYouKnow": "Het jy geweet?",
+  "close": "Maak toe",
+  "entryOf": "{step} van {total}",
+  "goToEntry": "Gaan na {step}: {title}",
+  "next": "Volgende",
+  "back": "Terug",
+  "done": "Klaar",
+  "nothingNew": "Nog niks nuuts nie. Kyk weer na die volgende opdatering.",
+  "noTips": "Nog geen wenke nie.",
+  "opensInNewTab": "{title} (maak oop in 'n nuwe oortjie)"
+}

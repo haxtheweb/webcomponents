@@ -115,6 +115,7 @@
   "movingPage": "{title} taşınıyor",
   "newBadge": "Yeni",
   "nothingAbove": "{title} sayfasının kendi düzeyinde, onu içine koyabileceğiniz bir üst sayfa yok.",
+  "tooDeep": "Sayfalar en fazla {max} düzey iç içe olabilir.",
   "nudgeDone": "Taşıma bitti",
   "options": "Seçenekler",
   "outdented": "{title} bir düzey dışarı taşındı",

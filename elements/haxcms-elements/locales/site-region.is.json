@@ -1,0 +1,11 @@
+{
+  "header": "Haus",
+  "sidebarFirst": "Fyrri hliðarstika",
+  "sidebarSecond": "Seinni hliðarstika",
+  "contentTop": "Fyrir ofan efnið",
+  "contentBottom": "Fyrir neðan efnið",
+  "footerPrimary": "Fótur",
+  "footerSecondary": "Seinni fótur",
+  "editRegion": "Breyta {region}",
+  "addToRegion": "Bæta við {region}"
+}

@@ -7,5 +7,21 @@
   "previousItem": "Նախորդ տարրը",
   "nextItem": "Հաջորդ տարրը",
   "fullScreen": "Լիաէկրան",
-  "exitFullScreen": "Դուրս գալ լիաէկրանից"
+  "exitFullScreen": "Դուրս գալ լիաէկրանից",
+  "previous": "Նախորդը",
+  "next": "Հաջորդը",
+  "titleCardLabel": "Նվագացանկ · Սկիզբ",
+  "endCardLabel": "Նվագացանկ · Ավարտ",
+  "letsStart": "Սկսենք",
+  "startOver": "Սկսել նորից",
+  "continueOn": "Շարունակել",
+  "videosCount": "{count} տեսանյութ",
+  "videosCountOne": "{count} տեսանյութ",
+  "audioCount": "{count} աուդիո հատված",
+  "audioCountOne": "{count} աուդիո հատված",
+  "aboutLength": "մոտ {time}",
+  "hour": "ժամ",
+  "hours": "ժամ",
+  "minute": "րոպե",
+  "minutes": "րոպե"
 }

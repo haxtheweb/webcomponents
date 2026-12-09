@@ -70,6 +70,11 @@
         "description": "Nepaskelbti puslapiai paslėpti nuo galutinių naudotojų."
       },
       {
+        "property": "hideInMenu",
+        "title": "Slėpti meniu",
+        "description": "Neįtraukti šio puslapio į meniu ir naršymą. Kitaip nei atšaukus paskelbimą, puslapis lieka viešas ir atsidaro kiekvienam, turinčiam jo URL."
+      },
+      {
         "property": "locked",
         "title": "Užrakinti puslapį",
         "description": "Užrakinti arba atrakinti visus šio puslapio elementus."
@@ -85,27 +90,42 @@
         "description": "Šio puslapio URL adresas (slug)."
       },
       {
+        "property": "description",
+        "title": "Aprašas",
+        "description": "Aprašas, naudojamas rinkiniuose ir paieškos sistemų optimizavimui."
+      },
+      {
         "property": "image",
         "title": "Medija",
         "description": "Puslapį atspindinti medija, naudojama kai kuriose temose ir rodiniuose."
       },
       {
-        "property": "parent",
-        "title": "Tėvinis",
-        "description": "Tėvinio puslapio kelias."
+        "property": "hideTitle",
+        "title": "Slėpti puslapio pavadinimą",
+        "description": "Puslapio pavadinimas rodomas pagal numatymą. Paslėpkite jį, kai puslapis prasideda savo antrašte, pvz., herojaus bloku."
+      },
+      {
+        "property": "icon",
+        "title": "Piktograma",
+        "description": "Su šiuo puslapiu svetainėje susieta piktograma."
+      },
+      {
+        "property": "accentColor",
+        "title": "Akcento spalva",
+        "description": "Su šiuo puslapiu svetainėje susieta spalva."
       },
       {
         "property": "noderefs",
         "title": "Susijęs turinys",
         "description": "Su šiuo puslapiu susiję puslapiai."
+      },
+      {
+        "property": "parent",
+        "title": "Tėvinis",
+        "description": "Tėvinio puslapio kelias."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Aprašymas",
-        "description": "Aprašymas, naudojamas kolekcijose ir optimizuojant paieškos sistemoms."
-      },
       {
         "property": "entityType",
         "title": "Objekto tipas",
@@ -116,6 +136,21 @@
           "taxonomyTerm": "Taksonomijos terminas",
           "region": "Regionas"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Puslapio tema",
+        "description": "Pakeisti temą tik šiam puslapiui."
+      },
+      {
+        "property": "author",
+        "title": "Autorius",
+        "description": "Paskutinio šį puslapį keitusio asmens naudotojo vardas."
+      },
+      {
+        "property": "description",
+        "title": "Aprašymas",
+        "description": "Aprašymas, naudojamas kolekcijose ir optimizuojant paieškos sistemoms."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Tvarka",
         "description": "Tvarka gretimų puslapių atžvilgiu."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Puslapio tema",
-        "description": "Pakeisti temą tik šiam puslapiui."
-      },
-      {
-        "property": "author",
-        "title": "Autorius",
-        "description": "Paskutinio šį puslapį keitusio asmens naudotojo vardas."
       }
     ]
   }

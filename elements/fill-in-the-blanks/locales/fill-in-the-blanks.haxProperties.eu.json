@@ -13,7 +13,7 @@
       {
         "property": "statement",
         "title": "Enuntziatua",
-        "description": "Hitzak markatzeko interakzio bihurtuko den enuntziatua."
+        "description": "Esaldia, hutsune bakoitza [kortxeteen] artean; hutsune batek hainbat hitz izan ditzake. Erabili ~ onartutako erantzunen artean ([handi~haundi]) eta | goitibeherako aukeren artean, zuzena lehenengo ([zuzena|okerra|hau ere okerra])."
       }
     ],
     "advanced": [

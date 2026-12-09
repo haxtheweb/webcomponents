@@ -1,0 +1,17 @@
+{
+  "title": "Pranešti apie trūkstamą puslapį",
+  "tried": "Adresas, kurį bandėte",
+  "cameFrom": "Iš kur atėjote",
+  "cameFromNone": "Įvestas ranka arba nuoroda iš kitos svetainės",
+  "pointedAt": "Nuoroda, kuri jus čia atvedė",
+  "pointHelp": "Neprivaloma: įjungę lęšį, bakstelėkite nuorodą ar meniu punktą, kuriuo sekėte.",
+  "pointNone": "Dar nieko nepasirinkta",
+  "clearPick": "Išvalyti",
+  "lookingFor": "Ko ieškojote?",
+  "lookingHelp": "Keli žodžiai padės tam, kas tai taisys.",
+  "send": "Atidaryti pranešimą GitHub",
+  "sendHelpSite": "Atidaro naują problemą šios svetainės saugykloje. Prieš siųsdami galėsite ją peržiūrėti.",
+  "sendHelpHax": "Atidaro naują problemą haxtheweb/issues. Prieš siųsdami galėsite ją peržiūrėti.",
+  "already": "Jau pranešta?",
+  "picked": "Pasirinkta: {what}"
+}

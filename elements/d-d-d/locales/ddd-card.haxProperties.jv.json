@@ -33,49 +33,35 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "Mendatar",
+        "description": "Selehake gambar ing sandhinge teks tinimbang ing ndhuwure."
+      },
+      {
+        "property": "clickable",
+        "title": "Kabeh kertu yaiku pranala",
+        "description": "Dadekake kabeh kertu dadi pranala lan delikake tombol. Butuh pranala."
+      },
+      {
         "property": "label",
         "title": "Label",
         "description": "Label tombol."
       },
       {
         "property": "noArrow",
-        "title": "Tanpa Panah",
-        "description": "Dhelikake panah tombol."
+        "title": "Tanpa panah",
+        "description": "Delikake panah tombol."
       },
       {
         "property": "target",
-        "title": "Pranala: target",
-        "description": "Ing ngendi pranala dibukak.",
-        "options": {
-          "": "Jendhela padha",
-          "_blank": "Jendhela anyar - _blank",
-          "_top": "Jendhela paling ndhuwur - _top",
-          "_parent": "Jendhela induk - _parent"
-        }
-      },
-      {
-        "title": "Tanpa Panah",
-        "description": "Dhelikake panah tombol."
-      },
-      {
-        "title": "Pranala: target",
-        "description": "Ing ngendi pranala dibukak.",
+        "title": "Pranala: tujuan",
+        "description": "Panggonan mbukak pranala.",
         "options": {
           "": "Jendhela sing padha",
           "_blank": "Jendhela anyar - _blank",
-          "_top": "Jendhela paling ndhuwur - _top",
+          "_top": "Jendhela paling dhuwur - _top",
           "_parent": "Jendhela induk - _parent"
         }
-      },
-      {
-        "property": "horizontal",
-        "title": "Horisontal",
-        "description": "Selehake gambar ing sandhinge teks, ora ing ndhuwure."
-      },
-      {
-        "property": "clickable",
-        "title": "Kabeh kertu dadi pranala",
-        "description": "Dadekake kabeh kertu dadi pranala lan delikake tombole. Mbutuhake pranala."
       }
     ],
     "developer": [

@@ -7,5 +7,21 @@
   "previousItem": "Предишен елемент",
   "nextItem": "Следващ елемент",
   "fullScreen": "Цял екран",
-  "exitFullScreen": "Изход от цял екран"
+  "exitFullScreen": "Изход от цял екран",
+  "previous": "Назад",
+  "next": "Напред",
+  "titleCardLabel": "Плейлист · Начало",
+  "endCardLabel": "Плейлист · Край",
+  "letsStart": "Да започваме",
+  "startOver": "Започни отначало",
+  "continueOn": "Продължи",
+  "videosCount": "{count} видеоклипа",
+  "videosCountOne": "{count} видеоклип",
+  "audioCount": "{count} аудиоклипа",
+  "audioCountOne": "{count} аудиоклип",
+  "aboutLength": "около {time}",
+  "hour": "час",
+  "hours": "часа",
+  "minute": "минута",
+  "minutes": "минути"
 }

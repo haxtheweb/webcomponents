@@ -1,0 +1,9 @@
+{
+  "label": "কমান্ড",
+  "youShouldSee": "আপনার যা দেখা উচিত",
+  "ifItDoesNotMatch": "যদি না মেলে",
+  "copy": "কপি করুন",
+  "copied": "কপি হয়েছে",
+  "copyFailed": "কপি ব্যর্থ হয়েছে",
+  "copyCommand": "কমান্ডটি কপি করুন"
+}

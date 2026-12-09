@@ -7,6 +7,8 @@
   "appearanceDescription": "Motīvs, krāsas un reģioni",
   "structure": "Struktūra",
   "structureDescription": "Pievienot, pārkārtot un ievietot lapas hierarhijā",
+  "trash": "Atkritne",
+  "trashDescription": "Atjaunot pēdējās 30 dienās dzēstās lapas",
   "content": "Saturs",
   "contentDescription": "Meklēt, filtrēt un aizstāt visās lapās",
   "reports": "Informācijas panelis",
@@ -45,6 +47,7 @@
   "palette": "Palete",
   "branding": "Zīmols",
   "regions": "Reģioni",
+  "regionsDescription": "Ko katrs reģions rāda un kur",
   "aboutCommunity": "HAX un kopiena",
   "aboutTutorials": "Pamācības un norādījumi",
   "aboutApi": "API saites",
@@ -53,8 +56,8 @@
   "viewsShow": "Rādīt",
   "viewsFilter": "Filtrēt",
   "viewsSort": "Kārtot",
-  "featuresCms": "CMS funkcijas",
-  "featuresEditor": "Redaktora funkcijas",
+  "featuresCms": "CMS",
+  "featuresEditor": "Redaktors",
   "import": "Importēt",
   "exportPage": "Eksportēt šo lapu",
   "exportSite": "Eksportēt šo vietni",
@@ -102,5 +105,7 @@
   "leaveDescription": "Ja pametīsiet tagad, šīs izmaiņas tiks zaudētas, ja vien tās vispirms nesaglabāsiet.",
   "stay": "Palikt",
   "discardAndLeave": "Atmest un pamest",
-  "saveAndLeave": "Saglabāt un pamest"
+  "saveAndLeave": "Saglabāt un pamest",
+  "toolbar": "Rīkjosla",
+  "siteInfo": "Vietnes informācija"
 }

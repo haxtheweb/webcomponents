@@ -20,6 +20,33 @@
         "title": "Leithead",
         "description": "Leithead an iframe."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Ceadaigh foirmeacha",
+        "description": "Lig don leathanach leabaithe foirmeacha a chur isteach."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Ceadaigh preabfhuinneoga",
+        "description": "Lig don leathanach leabaithe preabfhuinneoga agus cluaisíní nua a oscailt."
+      },
+      {
+        "property": "allowModals",
+        "title": "Ceadaigh dialóga",
+        "description": "Lig don leathanach leabaithe dialóga foláirimh, deimhnithe agus priontála a thaispeáint."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Ceadaigh íoslódálacha",
+        "description": "Lig don leathanach leabaithe comhaid a íoslódáil."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Ceadaigh aipeanna ar an ríomhaire seo",
+        "description": "Lig don leathanach leabaithe iarraidh rochtain a fháil ar aipeanna ar ríomhaire nó ar líonra an chuairteora féin, mar AI áitiúil. Fiafraíonn an brabhsálaí den chuairteoir ar dtús."
+      }
     ]
   }
 }

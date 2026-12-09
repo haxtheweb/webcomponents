@@ -13,7 +13,7 @@
       {
         "property": "statement",
         "title": "İfadə",
-        "description": "Sözləri işarələmə qarşılıqlı əlaqəsinə çevriləcək ifadə."
+        "description": "Hər boşluğu [mötərizə] içində olan cümlə; boşluqda bir neçə söz ola bilər. Qəbul edilən cavablar arasında ~ ([böyük~iri]) və açılan siyahı seçimləri arasında | istifadə edin, düzgün olanı birinci yazın ([doğru|səhv|bu da səhv])."
       }
     ],
     "advanced": [

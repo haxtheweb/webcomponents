@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "Immaġni",
+        "description": "Immaġni SVG li jippuntaw lejha l-hotspots."
+      },
+      {
         "property": "label",
         "title": "Tikketta",
         "description": "Tikketta għall-mappa tal-immaġni."
       },
       {
         "property": "hotspotDetails",
-        "title": "Dettalji tal-hotspots",
+        "title": "Dettalji tal-hotspot",
         "description": "Il-hotspots interattivi fuq il-mappa tal-immaġni."
-      },
-      {
-        "title": "Dettalji tal-hotspots",
-        "description": "Il-hotspots interattivi fuq il-mappa tal-immaġni."
-      },
-      {
-        "property": "src",
-        "title": "Immaġni",
-        "description": "Immaġni SVG li l-hotspots jipponjtaw lejha."
       }
     ]
   }

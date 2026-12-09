@@ -33,49 +33,35 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "Oñenóva",
+        "description": "Emoĩ ta'ãnga moñe'ẽrã ykére, ndaha'éi hi'ári."
+      },
+      {
+        "property": "clickable",
+        "title": "Kárta pukukue ha'e joaju",
+        "description": "Ejapo kárta pukukue joajúramo ha eñomi votõ. Oikotevẽ peteĩ joaju."
+      },
+      {
         "property": "label",
-        "title": "Teramoĩ",
-        "description": "Votõ teramoĩ."
+        "title": "Téra'i",
+        "description": "Votõ réra."
       },
       {
         "property": "noArrow",
         "title": "Hu'y'ỹre",
-        "description": "Emokañy votõ hu'y."
+        "description": "Eñomi votõ hu'y."
       },
       {
         "property": "target",
-        "title": "Joajuha: ohohápe",
-        "description": "Moõpa ojepe'áta joajuha.",
+        "title": "Joaju: moõpa",
+        "description": "Moõpa ojeipe'áta joaju.",
         "options": {
           "": "Ovetã peteĩchagua",
           "_blank": "Ovetã pyahu - _blank",
-          "_top": "Ovetã yvategua - _top",
+          "_top": "Ovetã yvatevéva - _top",
           "_parent": "Ovetã ru - _parent"
         }
-      },
-      {
-        "title": "Hu'y'ỹre",
-        "description": "Emokañy botõ hu'y."
-      },
-      {
-        "title": "Juajuha: oñehundiha",
-        "description": "Mamópa ojepe'áta juajuha.",
-        "options": {
-          "": "Ventana peteĩchagua",
-          "_blank": "Ventana pyahu - _blank",
-          "_top": "Ventana yvategua - _top",
-          "_parent": "Ventana ru - _parent"
-        }
-      },
-      {
-        "property": "horizontal",
-        "title": "Horizontal",
-        "description": "Emoĩ ta'anga moñe'ẽrã ykére hi'ári rangue."
-      },
-      {
-        "property": "clickable",
-        "title": "Tarjeta tuichakue ha'e joaju",
-        "description": "Ejapo tarjeta tuichakue joaju ha emokañy votõ. Oikotevẽ joaju."
       }
     ],
     "developer": [

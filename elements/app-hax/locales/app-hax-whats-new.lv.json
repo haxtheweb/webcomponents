@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Kas jauns",
+  "whatsNewIn": "Kas jauns HAX {version}",
+  "didYouKnow": "Vai zinājāt?",
+  "close": "Aizvērt",
+  "entryOf": "{step} no {total}",
+  "goToEntry": "Pāriet uz {step}: {title}",
+  "next": "Tālāk",
+  "back": "Atpakaļ",
+  "done": "Gatavs",
+  "nothingNew": "Pagaidām nekā jauna. Ieskatieties pēc nākamā atjauninājuma.",
+  "noTips": "Padomu vēl nav.",
+  "opensInNewTab": "{title} (atveras jaunā cilnē)"
+}

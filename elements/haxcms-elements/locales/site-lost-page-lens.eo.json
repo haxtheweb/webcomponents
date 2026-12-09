@@ -1,0 +1,17 @@
+{
+  "title": "Raporti mankantan paĝon",
+  "tried": "Adreso, kiun vi provis",
+  "cameFrom": "De kie vi venis",
+  "cameFromNone": "Tajpita, aŭ ligilo de alia retejo",
+  "pointedAt": "Ligilo, kiu sendis vin ĉi tien",
+  "pointHelp": "Nedeviga: kun la lenso ŝaltita, tuŝetu la ligilon aŭ menueron, kiun vi sekvis.",
+  "pointNone": "Nenio elektita ankoraŭ",
+  "clearPick": "Viŝi",
+  "lookingFor": "Kion vi serĉis?",
+  "lookingHelp": "Kelkaj vortoj helpas tiun, kiu riparos ĝin.",
+  "send": "Malfermi la raporton ĉe GitHub",
+  "sendHelpSite": "Malfermas novan raporton (issue) en la deponejo de ĉi tiu retejo. Vi povas kontroli ĝin antaŭ ol ĝi estas sendita.",
+  "sendHelpHax": "Malfermas novan raporton (issue) en haxtheweb/issues. Vi povas kontroli ĝin antaŭ ol ĝi estas sendita.",
+  "already": "Ĉu jam raportita?",
+  "picked": "Elektita: {what}"
+}

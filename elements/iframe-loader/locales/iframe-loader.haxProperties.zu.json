@@ -20,6 +20,33 @@
         "title": "Ububanzi",
         "description": "Ububanzi be-iframe."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Vumela amafomu",
+        "description": "Vumela ikhasi elishumekiwe lithumele amafomu."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Vumela ama-pop-up",
+        "description": "Vumela ikhasi elishumekiwe livule ama-pop-up namathebhu amasha."
+      },
+      {
+        "property": "allowModals",
+        "title": "Vumela amabhokisi engxoxo",
+        "description": "Vumela ikhasi elishumekiwe libonise amabhokisi engxoxo okuxwayisa, okuqinisekisa nokuphrinta."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Vumela ukulanda",
+        "description": "Vumela ikhasi elishumekiwe lilande amafayela."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Vumela izinhlelo zokusebenza kule khompyutha",
+        "description": "Vumela ikhasi elishumekiwe licele ukufinyelela izinhlelo zokusebenza kukhompyutha noma kunethiwekhi yesivakashi uqobo, njenge-AI yasendaweni. Isiphequluli sibuza isivakashi kuqala."
+      }
     ]
   }
 }

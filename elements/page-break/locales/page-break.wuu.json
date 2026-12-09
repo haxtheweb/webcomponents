@@ -47,5 +47,6 @@
   "fieldAddress": "地址",
   "editPageDetails": "编辑页面详情",
   "gotIt": "晓得了",
-  "pageDetailsAnnounce": "编辑模式。页面详情现在显示辣标题搭内容当中。选中伊拉来改标题、状态、锁、标签搭地址。"
+  "pageDetailsAnnounce": "编辑模式。页面详情现在显示辣标题搭内容当中。选中伊拉来改标题、状态、锁、标签搭地址。",
+  "savePageAsTemplate": "拿页面存为模板"
 }

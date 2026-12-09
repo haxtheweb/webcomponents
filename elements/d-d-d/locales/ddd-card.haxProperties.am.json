@@ -33,8 +33,18 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "አግድም",
+        "description": "ምስሉን ከጽሑፉ በላይ ሳይሆን ከጎኑ አስቀምጥ።"
+      },
+      {
+        "property": "clickable",
+        "title": "ካርዱ በሙሉ አገናኝ ነው",
+        "description": "ካርዱ በሙሉ አገናኙ እንዲሆን አድርግ እና አዝራሩን ደብቅ። አገናኝ ያስፈልጋል።"
+      },
+      {
         "property": "label",
-        "title": "መለያ",
+        "title": "መሰየሚያ",
         "description": "የአዝራር መለያ።"
       },
       {
@@ -45,37 +55,13 @@
       {
         "property": "target",
         "title": "አገናኝ፦ ዒላማ",
-        "description": "አገናኙ የሚከፈትበት ቦታ።",
-        "options": {
-          "": "ተመሳሳይ መስኮት",
-          "_blank": "አዲስ መስኮት - _blank",
-          "_top": "የላይኛው መስኮት - _top",
-          "_parent": "ወላጅ መስኮት - _parent"
-        }
-      },
-      {
-        "title": "ቀስት የለም",
-        "description": "የአዝራሩን ቀስት ደብቅ።"
-      },
-      {
-        "title": "አገናኝ፦ ዒላማ",
         "description": "አገናኙ የት እንደሚከፈት።",
         "options": {
           "": "ተመሳሳይ መስኮት",
           "_blank": "አዲስ መስኮት - _blank",
           "_top": "የላይኛው መስኮት - _top",
-          "_parent": "ወላጅ መስኮት - _parent"
+          "_parent": "የወላጅ መስኮት - _parent"
         }
-      },
-      {
-        "property": "horizontal",
-        "title": "አግድም",
-        "description": "ምስሉን ከጽሑፉ በላይ ሳይሆን ከጎኑ ያድርጉት።"
-      },
-      {
-        "property": "clickable",
-        "title": "ሙሉ ካርዱ አገናኙ ነው",
-        "description": "ሙሉውን ካርድ አገናኝ ያድርጉት እና አዝራሩን ይደብቁ። አገናኝ ያስፈልገዋል።"
       }
     ],
     "developer": [

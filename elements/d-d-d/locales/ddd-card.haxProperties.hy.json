@@ -33,9 +33,19 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "Հորիզոնական",
+        "description": "Տեղադրել պատկերը տեքստի կողքին՝ դրա վերևի փոխարեն։"
+      },
+      {
+        "property": "clickable",
+        "title": "Ամբողջ քարտը հղում է",
+        "description": "Ամբողջ քարտը դարձնել հղում և թաքցնել կոճակը։ Պահանջվում է հղում։"
+      },
+      {
         "property": "label",
         "title": "Պիտակ",
-        "description": "Կոճակի պիտակը։"
+        "description": "Կոճակի պիտակ։"
       },
       {
         "property": "noArrow",
@@ -44,38 +54,14 @@
       },
       {
         "property": "target",
-        "title": "Հղում՝ target",
-        "description": "Որտեղ բացել հղումը։",
-        "options": {
-          "": "Նույն պատուհանում",
-          "_blank": "Նոր պատուհան - _blank",
-          "_top": "Վերին պատուհան - _top",
-          "_parent": "Ծնող պատուհան - _parent"
-        }
-      },
-      {
-        "title": "Առանց սլաքի",
-        "description": "Թաքցնել կոճակի սլաքը։"
-      },
-      {
         "title": "Հղում՝ թիրախ",
         "description": "Որտեղ բացել հղումը։",
         "options": {
-          "": "Նույն պատուհանում",
+          "": "Նույն պատուհան",
           "_blank": "Նոր պատուհան - _blank",
           "_top": "Վերին պատուհան - _top",
           "_parent": "Ծնող պատուհան - _parent"
         }
-      },
-      {
-        "property": "horizontal",
-        "title": "Հորիզոնական",
-        "description": "Պատկերը տեղադրել տեքստի կողքին՝ վերևի փոխարեն։"
-      },
-      {
-        "property": "clickable",
-        "title": "Ամբողջ քարտը հղում է",
-        "description": "Ամբողջ քարտը դարձնել հղում և թաքցնել կոճակը։ Պահանջում է հղում։"
       }
     ],
     "developer": [

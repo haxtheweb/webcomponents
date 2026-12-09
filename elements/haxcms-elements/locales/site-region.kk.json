@@ -1,0 +1,11 @@
+{
+  "header": "Үстіңгі бөлік",
+  "sidebarFirst": "Бірінші бүйірлік панель",
+  "sidebarSecond": "Екінші бүйірлік панель",
+  "contentTop": "Мазмұннан жоғары",
+  "contentBottom": "Мазмұннан төмен",
+  "footerPrimary": "Төменгі бөлік",
+  "footerSecondary": "Екінші төменгі бөлік",
+  "editRegion": "{region} өңдеу",
+  "addToRegion": "{region} ішіне қосу"
+}

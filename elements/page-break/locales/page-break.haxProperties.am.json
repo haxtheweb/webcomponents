@@ -70,6 +70,11 @@
         "description": "ያልታተሙ ገጾች ከመጨረሻ ተጠቃሚዎች ተደብቀዋል።"
       },
       {
+        "property": "hideInMenu",
+        "title": "በምናሌ ውስጥ ደብቅ",
+        "description": "ይህን ገጽ ከምናሌዎች እና ከአሰሳ ያስወጡ። ከህትመት ማውረድ በተለየ፣ ገጹ ይፋዊ ሆኖ ይቆያል እና URLሉን ላለው ማንኛውም ሰው ይከፈታል።"
+      },
+      {
         "property": "locked",
         "title": "ገጽ ቆልፍ",
         "description": "በዚህ ገጽ ላይ ያሉትን ሁሉንም አካላት ቆልፍ ወይም ክፈት።"
@@ -85,37 +90,67 @@
         "description": "ለዚህ ገጽ የURL slug።"
       },
       {
+        "property": "description",
+        "title": "መግለጫ",
+        "description": "በስብስቦች እና በፍለጋ ሞተር ማመቻቸት ውስጥ የሚያገለግል መግለጫ።"
+      },
+      {
         "property": "image",
         "title": "ሚዲያ",
         "description": "ገጹን የሚወክል ሚዲያ፣ በአንዳንድ ገጽታዎች እና እይታዎች ውስጥ ጥቅም ላይ ይውላል።"
       },
       {
-        "property": "parent",
-        "title": "ወላጅ",
-        "description": "የወላጅ ገጹ መንገድ።"
+        "property": "hideTitle",
+        "title": "የገጽ ርዕስን ደብቅ",
+        "description": "የገጹ ርዕስ በነባሪ ይታያል። ገጹ በራሱ ርዕስ፣ ለምሳሌ በዋና ባነር፣ ሲጀምር ይደብቁት።"
+      },
+      {
+        "property": "icon",
+        "title": "አዶ",
+        "description": "በጣቢያው ውስጥ ከዚህ ገጽ ጋር የተያያዘ አዶ።"
+      },
+      {
+        "property": "accentColor",
+        "title": "የአጽንዖት ቀለም",
+        "description": "በጣቢያው ውስጥ ከዚህ ገጽ ጋር የተያያዘ ቀለም።"
       },
       {
         "property": "noderefs",
         "title": "ተዛማጅ ይዘት",
-        "description": "ከዚህ ገጽ ጋር የተያያዙ ገጾች።"
+        "description": "ከዚህ ገጽ ጋር የሚዛመዱ ገጾች።"
+      },
+      {
+        "property": "parent",
+        "title": "ወላጅ",
+        "description": "የወላጅ ገጹ መንገድ።"
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "መግለጫ",
-        "description": "በስብስቦች እና በፍለጋ ሞተር ማመቻቸት ውስጥ የሚውል መግለጫ።"
-      },
       {
         "property": "entityType",
         "title": "የአካል ዓይነት",
         "description": "ሌላ ካልተዘጋጀ በነባሪ ገጽ ነው።",
         "options": {
           "page": "ገጽ (ነባሪ)",
-          "taxonomy": "ምድብ ሥርዓት",
-          "taxonomyTerm": "የምድብ ቃል",
+          "taxonomy": "የምድብ ስርዓት",
+          "taxonomyTerm": "የምድብ ስርዓት ቃል",
           "region": "ክልል"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "የገጽ ገጽታ",
+        "description": "ለዚህ ገጽ ብቻ ገጽታውን ሻር።"
+      },
+      {
+        "property": "author",
+        "title": "ደራሲ",
+        "description": "ይህን ገጽ ለመጨረሻ ጊዜ ያሻሻለው ሰው የተጠቃሚ ስም።"
+      },
+      {
+        "property": "description",
+        "title": "መግለጫ",
+        "description": "በስብስቦች እና በፍለጋ ሞተር ማመቻቸት ውስጥ የሚውል መግለጫ።"
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "ቅደም ተከተል",
         "description": "ከወንድም እህት ገጾች አንጻር ቅደም ተከተል።"
-      },
-      {
-        "property": "developerTheme",
-        "title": "የገጽ ገጽታ",
-        "description": "ለዚህ ገጽ ብቻ ገጽታውን ሻር።"
-      },
-      {
-        "property": "author",
-        "title": "ደራሲ",
-        "description": "ይህን ገጽ ለመጨረሻ ጊዜ ያሻሻለው ሰው የተጠቃሚ ስም።"
       }
     ]
   }

@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "Atahanga",
+        "description": "Pikitia SVG e tohu ana ngā wāhi hihiri."
+      },
+      {
         "property": "label",
         "title": "Tapanga",
-        "description": "Tapanga mō te mahere whakaahua."
+        "description": "Tapanga mō te mahere pikitia."
       },
       {
         "property": "hotspotDetails",
-        "title": "Taipitopito wāhi wera",
-        "description": "Ngā wāhi wera tauwhitiwhiti i te mahere whakaahua."
-      },
-      {
-        "title": "Taipitopito wāhi wera",
-        "description": "Ngā wāhi wera pāhekoheko i te mahere atahanga."
-      },
-      {
-        "property": "src",
-        "title": "Whakaahua",
-        "description": "Whakaahua SVG e tohu ai ngā wāhi pāwhiri."
+        "title": "Ngā taipitopito o te wāhi hihiri",
+        "description": "Ngā wāhi hihiri pāhekoheko i runga i te mahere pikitia."
       }
     ]
   }

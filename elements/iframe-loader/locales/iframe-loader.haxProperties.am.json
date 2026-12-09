@@ -20,6 +20,33 @@
         "title": "ስፋት",
         "description": "የiframe ስፋት።"
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "ቅጾችን ፍቀድ",
+        "description": "የተካተተው ገጽ ቅጾችን እንዲያስገባ ይፍቀዱ።"
+      },
+      {
+        "property": "allowPopups",
+        "title": "ብቅ-ባዮችን ፍቀድ",
+        "description": "የተካተተው ገጽ ብቅ-ባዮችን እና አዲስ ትሮችን እንዲከፍት ይፍቀዱ።"
+      },
+      {
+        "property": "allowModals",
+        "title": "መገናኛ ሳጥኖችን ፍቀድ",
+        "description": "የተካተተው ገጽ የማስጠንቀቂያ፣ የማረጋገጫ እና የህትመት መገናኛ ሳጥኖችን እንዲያሳይ ይፍቀዱ።"
+      },
+      {
+        "property": "allowDownloads",
+        "title": "ማውረዶችን ፍቀድ",
+        "description": "የተካተተው ገጽ ፋይሎችን እንዲያወርድ ይፍቀዱ።"
+      },
+      {
+        "property": "localNetwork",
+        "title": "በዚህ ኮምፒውተር ላይ ያሉ መተግበሪያዎችን ፍቀድ",
+        "description": "የተካተተው ገጽ በጎብኚው የራሱ ኮምፒውተር ወይም አውታረ መረብ ላይ ያሉ መተግበሪያዎችን፣ ለምሳሌ አካባቢያዊ ሰው ሰራሽ አስተውሎትን፣ ለመድረስ እንዲጠይቅ ይፍቀዱ። አሳሹ መጀመሪያ ጎብኚውን ይጠይቃል።"
+      }
     ]
   }
 }

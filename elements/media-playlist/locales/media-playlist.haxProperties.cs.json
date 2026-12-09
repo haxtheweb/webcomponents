@@ -4,7 +4,59 @@
     "description": "Seznam, který zobrazuje video a audio přehrávače v rozložení přehrávač + postranní panel."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Nadpis úvodní karty",
+        "description": "Zobrazí úvodní kartu; pokud ji nechcete, nechte nadpis, text a obrázek prázdné."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Text úvodní karty"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Obrázek úvodní karty"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Popis obrázku úvodní karty",
+        "description": "Co obrázek zobrazuje; prázdné, pokud je dekorativní."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Tlačítko úvodní karty",
+        "description": "Prázdné znamená „Pojďme na to“."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Nadpis závěrečné karty",
+        "description": "Zobrazí závěrečnou kartu; pokud ji nechcete, nechte nadpis, text a obrázek prázdné."
+      },
+      {
+        "property": "endCardText",
+        "title": "Text závěrečné karty"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Obrázek závěrečné karty"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Popis obrázku závěrečné karty",
+        "description": "Co obrázek zobrazuje; prázdné, pokud je dekorativní."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Odkaz závěrečné karty",
+        "description": "Kam pokračovat. Prázdné: tlačítko spustí seznam skladeb znovu."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Tlačítko závěrečné karty",
+        "description": "Prázdné znamená „Pokračovat“ s odkazem, jinak „Začít znovu“."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

@@ -12,13 +12,9 @@
     ],
     "advanced": [
       {
-        "title": "Stara koda za vdelavo iframe",
-        "description": "Samo za starejšo vsebino, ki vdeluje iframe H5P z drugega spletnega mesta. Pustite prazno, če je zgoraj nastavljena datoteka .h5p."
-      },
-      {
         "slot": "",
-        "description": "Naložite datoteko .h5p ali vstavite povezavo do nje. Razpakira se v brskalniku; strežnik H5P ni potreben.",
-        "title": "Datoteka H5P"
+        "title": "Starejša koda za vdelavo iframe",
+        "description": "Samo za starejšo vsebino, ki vdela iframe H5P z drugega spletnega mesta. Pustite prazno, ko je zgoraj nastavljena datoteka .h5p."
       }
     ]
   }

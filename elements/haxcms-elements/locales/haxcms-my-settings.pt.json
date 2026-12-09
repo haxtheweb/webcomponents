@@ -1,0 +1,15 @@
+{
+  "mySettings": "Minhas configurações",
+  "views": "Mostrar",
+  "character": "Personagem",
+  "privacy": "Privacidade",
+  "savedOnThisBrowser": "Salvo neste navegador",
+  "save": "Salvar",
+  "cancel": "Cancelar",
+  "characterSaved": "Personagem salvo.",
+  "withdrawConfirm": "Retirar todas as escolhas de privacidade?",
+  "withdrawDetail": "Todos os serviços voltam a perguntar primeiro: vídeos, mapas e outros conteúdos incorporados perguntam de novo antes de carregar.",
+  "withdrawAll": "Retirar todas as escolhas",
+  "privacyWithdrawn": "Escolhas de privacidade retiradas. Cada serviço perguntará de novo.",
+  "settingsCleared": "Configurações salvas apagadas. O HAX voltou a ser como começa neste navegador."
+}

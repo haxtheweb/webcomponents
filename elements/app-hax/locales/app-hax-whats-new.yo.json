@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Ohun tuntun",
+  "whatsNewIn": "Ohun tuntun nínú HAX {version}",
+  "didYouKnow": "Ṣé o mọ̀?",
+  "close": "Pa á dé",
+  "entryOf": "{step} nínú {total}",
+  "goToEntry": "Lọ sí {step}: {title}",
+  "next": "Èyí tó kàn",
+  "back": "Padà",
+  "done": "Ó ti parí",
+  "nothingNew": "Kò sí ohun tuntun síbẹ̀. Padà wá lẹ́yìn ìmúdójúìwọ̀n tó kàn.",
+  "noTips": "Kò sí ìmọ̀ràn síbẹ̀.",
+  "opensInNewTab": "{title} (ó ń ṣí nínú táàbù tuntun)"
+}

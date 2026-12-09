@@ -1,0 +1,17 @@
+{
+  "timeline": "Rārangi wā",
+  "events": "takahanga",
+  "bands": "Ngā Rōpū",
+  "slides": "Ngā Kiriata",
+  "list": "Rārangi",
+  "views": "Tirohanga rārangi wā",
+  "previous": "Tōmua",
+  "next": "Panuku",
+  "zoomIn": "Topa mai",
+  "zoomOut": "Topa atu",
+  "overview": "Te rārangi wā katoa",
+  "detail": "Taipitopito rārangi wā",
+  "eventOf": "Takahanga {n} o {total}",
+  "noEvents": "Tāpiria he rārangi takahanga, he rā tō ia takahanga i tētahi huānga time me tētahi upoko.",
+  "bce": "i mua i a Karaiti"
+}

@@ -4,7 +4,59 @@
     "description": "Isang playlist na nagpapakita ng mga video at audio player sa layout na player + sidebar."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Pamagat ng panimulang card",
+        "description": "Ipinapakita ang panimulang card; iwanang walang laman ang pamagat, teksto at larawan kung ayaw nito."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Teksto ng panimulang card"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Larawan ng panimulang card"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Paglalarawan ng larawan ng panimulang card",
+        "description": "Ang ipinapakita ng larawan; walang laman kung dekorasyon lamang."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Button ng panimulang card",
+        "description": "Kapag walang laman, \"Magsimula na tayo\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Pamagat ng pangwakas na card",
+        "description": "Ipinapakita ang pangwakas na card; iwanang walang laman ang pamagat, teksto at larawan kung ayaw nito."
+      },
+      {
+        "property": "endCardText",
+        "title": "Teksto ng pangwakas na card"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Larawan ng pangwakas na card"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Paglalarawan ng larawan ng pangwakas na card",
+        "description": "Ang ipinapakita ng larawan; walang laman kung dekorasyon lamang."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Link ng pangwakas na card",
+        "description": "Saan pupunta susunod. Kapag walang laman: sisimulan muli ng button ang playlist."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Button ng pangwakas na card",
+        "description": "Kapag walang laman, \"Magpatuloy\" kung may link, kung hindi ay \"Magsimula muli\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

@@ -20,6 +20,33 @@
         "title": "Lebar",
         "description": "Lebar iframe."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Izinkan formulir",
+        "description": "Izinkan halaman sematan mengirim formulir."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Izinkan pop-up",
+        "description": "Izinkan halaman sematan membuka pop-up dan tab baru."
+      },
+      {
+        "property": "allowModals",
+        "title": "Izinkan dialog",
+        "description": "Izinkan halaman sematan menampilkan dialog peringatan, konfirmasi, dan cetak."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Izinkan unduhan",
+        "description": "Izinkan halaman sematan mengunduh file."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Izinkan aplikasi di komputer ini",
+        "description": "Izinkan halaman sematan meminta akses ke aplikasi di komputer atau jaringan pengunjung sendiri, seperti AI lokal. Browser menanyakan pengunjung terlebih dahulu."
+      }
     ]
   }
 }

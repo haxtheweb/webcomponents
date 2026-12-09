@@ -13,7 +13,7 @@
       {
         "property": "statement",
         "title": "Izjava",
-        "description": "Izjava, ki bo pretvorjena v interakcijo označevanja besed."
+        "description": "Poved z vsako vrzeljo v [oglatih oklepajih]; vrzel lahko vsebuje več besed. Med sprejemljive odgovore postavite ~ ([velik~ogromen]), med možnosti spustnega seznama pa |, pravilno kot prvo ([pravilno|napačno|tudi napačno])."
       }
     ],
     "advanced": [

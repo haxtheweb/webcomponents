@@ -70,6 +70,11 @@
         "description": "未发布个页面对最终用户隐藏。"
       },
       {
+        "property": "hideInMenu",
+        "title": "辣菜单里隐藏",
+        "description": "勿拨搿只页面放进菜单搭导航。搭取消发布勿一样，页面还是公开个，有伊 URL 个人侪好打开。"
+      },
+      {
         "property": "locked",
         "title": "锁定页面",
         "description": "锁定或者解锁搿只页面浪所有元素。"
@@ -85,27 +90,42 @@
         "description": "搿只页面个 URL 路径别名。"
       },
       {
+        "property": "description",
+        "title": "描述",
+        "description": "用辣合集搭搜索引擎优化里个描述。"
+      },
+      {
         "property": "image",
         "title": "媒体",
         "description": "代表页面个媒体，有种主题搭视图会用到。"
       },
       {
-        "property": "parent",
-        "title": "上级",
-        "description": "上级页面个路径。"
+        "property": "hideTitle",
+        "title": "隐藏页面标题",
+        "description": "页面标题默认会显示。页面用自家个标题开头个辰光（比方讲主视觉横幅），可以拿伊隐藏脱。"
+      },
+      {
+        "property": "icon",
+        "title": "图标",
+        "description": "站点里搭迭只页面关联个图标。"
+      },
+      {
+        "property": "accentColor",
+        "title": "强调色",
+        "description": "站点里搭迭只页面关联个颜色。"
       },
       {
         "property": "noderefs",
         "title": "相关内容",
-        "description": "搭搿只页面相关个页面。"
+        "description": "搭迭只页面相关个页面。"
+      },
+      {
+        "property": "parent",
+        "title": "上级",
+        "description": "上级页面个路径。"
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "描述",
-        "description": "用于集合搭搜索引擎优化个描述。"
-      },
       {
         "property": "entityType",
         "title": "实体类型",
@@ -116,6 +136,21 @@
           "taxonomyTerm": "分类术语",
           "region": "区域"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "页面主题",
+        "description": "只为搿只页面覆盖主题。"
+      },
+      {
+        "property": "author",
+        "title": "作者",
+        "description": "最后修改搿只页面个人个用户名。"
+      },
+      {
+        "property": "description",
+        "title": "描述",
+        "description": "用于集合搭搜索引擎优化个描述。"
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "顺序",
         "description": "相对同级页面个顺序。"
-      },
-      {
-        "property": "developerTheme",
-        "title": "页面主题",
-        "description": "只为搿只页面覆盖主题。"
-      },
-      {
-        "property": "author",
-        "title": "作者",
-        "description": "最后修改搿只页面个人个用户名。"
       }
     ]
   }

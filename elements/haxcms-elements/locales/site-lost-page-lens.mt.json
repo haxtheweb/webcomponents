@@ -1,0 +1,17 @@
+{
+  "title": "Irrapporta paġna nieqsa",
+  "tried": "L-indirizz li ppruvajt",
+  "cameFrom": "Minn fejn ġejt",
+  "cameFromNone": "Ittajpjat, jew link minn sit ieħor",
+  "pointedAt": "Il-link li bagħtek hawn",
+  "pointHelp": "Mhux obbligatorju: bil-lenti mixgħula, agħfas il-link jew l-element tal-menu li segwejt.",
+  "pointNone": "Għadu ma ntgħażel xejn",
+  "clearPick": "Naddaf",
+  "lookingFor": "X'kont qed tfittex?",
+  "lookingHelp": "Ftit kliem jgħinu lil min jirranġah.",
+  "send": "Iftaħ ir-rapport fuq GitHub",
+  "sendHelpSite": "Jiftaħ kwistjoni ġdida fir-repożitorju ta' dan is-sit. Tista' tirrevediha qabel tintbagħat.",
+  "sendHelpHax": "Jiftaħ kwistjoni ġdida f'haxtheweb/issues. Tista' tirrevediha qabel tintbagħat.",
+  "already": "Diġà rrappurtat?",
+  "picked": "Magħżul: {what}"
+}

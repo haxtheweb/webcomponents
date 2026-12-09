@@ -8,29 +8,21 @@
       {
         "property": "question",
         "title": "질문",
-        "description": "질문 머리글입니다."
-      },
-      {
-        "property": "answers",
-        "title": "정답",
-        "description": "답의 순서가 올바른 순서를 정의합니다.",
-        "options": {
-          "": "목록",
-          "cards": "이미지 카드"
-        }
-      },
-      {
-        "title": "답",
-        "description": "답의 순서가 정답 순서가 됩니다."
+        "description": "질문 헤더입니다."
       },
       {
         "property": "layout",
         "title": "레이아웃",
-        "description": "목록: 답이 줄로 쌓입니다. 이미지 카드: 줄바꿈되는 카드 한 줄로, 각 카드에 이미지와 앞으로/뒤로 이동 버튼이 있습니다.",
+        "description": "목록: 답변이 행으로 쌓입니다. 이미지 카드: 줄바꿈되는 카드 행으로, 각 카드에 이미지와 앞으로 / 뒤로 이동 버튼이 있습니다.",
         "options": {
           "": "목록",
           "cards": "이미지 카드"
         }
+      },
+      {
+        "property": "answers",
+        "title": "정답",
+        "description": "답변 순서가 올바른 순서를 정의합니다."
       }
     ],
     "advanced": [

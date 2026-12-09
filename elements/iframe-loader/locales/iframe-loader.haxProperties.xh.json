@@ -20,6 +20,33 @@
         "title": "Ububanzi",
         "description": "Ububanzi be-iframe."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Vumela iifom",
+        "description": "Vumela iphepha elifakiweyo lingenise iifom."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Vumela ii-pop-up",
+        "description": "Vumela iphepha elifakiweyo livule ii-pop-up neethebhu ezintsha."
+      },
+      {
+        "property": "allowModals",
+        "title": "Vumela iibhokisi zencoko",
+        "description": "Vumela iphepha elifakiweyo libonise iibhokisi zencoko zesilumkiso, zokuqinisekisa nezokushicilela."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Vumela ukukhuphela",
+        "description": "Vumela iphepha elifakiweyo likhuphele iifayile."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Vumela ii-app kule khompyutha",
+        "description": "Vumela iphepha elifakiweyo licele ukufikelela kwii-app kwikhompyutha okanye kuthungelwano lwendwendwe ngokwalo, ezinjenge-AI yasekhaya. Ibhrawuza ibuza undwendwe kuqala."
+      }
     ]
   }
 }

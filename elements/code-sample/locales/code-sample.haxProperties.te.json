@@ -16,7 +16,9 @@
           "xml": "XML",
           "json": "JSON డేటా",
           "yaml": "YAML",
-          "php": "PHP"
+          "php": "PHP",
+          "bash": "షెల్ (Bash)",
+          "text": "సాధారణ టెక్స్ట్"
         }
       },
       {

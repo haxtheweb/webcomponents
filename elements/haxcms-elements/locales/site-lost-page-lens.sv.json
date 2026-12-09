@@ -1,0 +1,17 @@
+{
+  "title": "Rapportera en sida som saknas",
+  "tried": "Adressen du försökte med",
+  "cameFrom": "Var du kom ifrån",
+  "cameFromNone": "Inskriven, eller en länk från en annan webbplats",
+  "pointedAt": "Länken som skickade dig hit",
+  "pointHelp": "Valfritt: med linsen på, tryck på länken eller menyalternativet du följde.",
+  "pointNone": "Inget valt än",
+  "clearPick": "Rensa",
+  "lookingFor": "Vad letade du efter?",
+  "lookingHelp": "Några ord hjälper den som åtgärdar det.",
+  "send": "Öppna rapporten på GitHub",
+  "sendHelpSite": "Öppnar ett nytt ärende i den här webbplatsens kodförråd. Du kan granska det innan det skickas.",
+  "sendHelpHax": "Öppnar ett nytt ärende i haxtheweb/issues. Du kan granska det innan det skickas.",
+  "already": "Redan rapporterat?",
+  "picked": "Valt: {what}"
+}

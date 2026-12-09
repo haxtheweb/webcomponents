@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Novidades",
+  "whatsNewIn": "Novidades do HAX {version}",
+  "didYouKnow": "Você sabia?",
+  "close": "Fechar",
+  "entryOf": "{step} de {total}",
+  "goToEntry": "Ir para {step}: {title}",
+  "next": "Próximo",
+  "back": "Voltar",
+  "done": "Concluído",
+  "nothingNew": "Nada de novo ainda. Volte após a próxima atualização.",
+  "noTips": "Ainda não há dicas.",
+  "opensInNewTab": "{title} (abre em uma nova aba)"
+}

@@ -236,5 +236,12 @@
   "updates": "Ñembopyahu",
   "uploaded": "Ojehupíva",
   "uploads": "Jehupi",
-  "warningsCount": "{count} kyhyjeha"
+  "warningsCount": "{count} kyhyjeha",
+  "extend": "Embotuichave",
+  "plugins": "Tembipuru'i",
+  "pluginsDescription": "Emyandy ha embogue tembipuru'i",
+  "pluginsIntro": "Tembipuru'i ombojoapy mba'e HAXcms-pe. Emyandývo peteĩ, hendy avei oikotevẽva; rehecha opaite ñemoambue oñeñongatu mboyve.",
+  "suppliers": "Me'ẽhára",
+  "suppliersDescription": "Emohenda me'ẽhára jeroviapýgui",
+  "suppliersIntro": "Tenda jeroviapy remohenda hag̃ua tembipuru'i, kit ha téma, ha mba'épa ome'ẽ."
 }

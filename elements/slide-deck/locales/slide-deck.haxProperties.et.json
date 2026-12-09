@@ -11,6 +11,25 @@
         "description": "Lohista siia .pptx-fail ja see teisendatakse automaatselt slaidiesitluseks. Väljale määratakse saadud deck.json-faili tee."
       },
       {
+        "property": "narration",
+        "title": "Jutustus",
+        "description": "Salvesta või laadi üles, mida iga slaidi ajal räägid, koos valikulise WebVTT-subtiitrifailiga. Jäta slaid tühjaks, kui see on iseenesest mõistetav."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Sekundid jutustuseta slaididel",
+        "description": "Kui kaua jääb salvestuseta slaid nähtavale, kui loeng mängib. Tühjana 10."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Jutustuse paigutus",
+        "description": "Kus jutustuse mängija asub: slaidi all või laiadel ekraanidel ja täisekraanil selle kõrval. Õppijad saavad seda muuta menüüst Paigutus.",
+        "options": {
+          "below": "Slaidi all",
+          "side": "Slaidi kõrval"
+        }
+      },
+      {
         "property": "deckId",
         "title": "Esitluse ID",
         "description": "Vajalik ainult siis, kui lehel on rohkem kui üks esitlus, et slaidilingid jääksid eristatavaks"

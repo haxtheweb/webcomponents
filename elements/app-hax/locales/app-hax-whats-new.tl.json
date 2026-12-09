@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Ano ang bago",
+  "whatsNewIn": "Ano ang bago sa HAX {version}",
+  "didYouKnow": "Alam mo ba?",
+  "close": "Isara",
+  "entryOf": "{step} sa {total}",
+  "goToEntry": "Pumunta sa {step}: {title}",
+  "next": "Susunod",
+  "back": "Bumalik",
+  "done": "Tapos na",
+  "nothingNew": "Wala pang bago. Bumalik pagkatapos ng susunod na update.",
+  "noTips": "Wala pang mga tip.",
+  "opensInNewTab": "{title} (bubukas sa bagong tab)"
+}

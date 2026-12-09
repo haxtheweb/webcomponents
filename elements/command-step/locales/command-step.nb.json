@@ -1,0 +1,9 @@
+{
+  "label": "Kommando",
+  "youShouldSee": "Du bør se",
+  "ifItDoesNotMatch": "Hvis det ikke stemmer",
+  "copy": "Kopier",
+  "copied": "Kopiert",
+  "copyFailed": "Kopiering mislyktes",
+  "copyCommand": "Kopier kommandoen"
+}

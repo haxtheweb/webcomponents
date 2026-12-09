@@ -1,5 +1,5 @@
 {
-  "myLearning": "Việc học của tôi",
+  "myLearning": "Học tập của tôi",
   "close": "Đóng",
   "thisPage": "Trang này",
   "allPages": "Tất cả các trang",
@@ -8,7 +8,7 @@
   "pagesCount": "{count} trang",
   "percent": "{percent}%",
   "goTo": "Đi tới {name}",
-  "openMyLearning": "Mở Việc học của tôi",
+  "openMyLearning": "Mở Học tập của tôi",
   "savedOnDevice": "Chỉ được lưu trên thiết bị này. Giảng viên của bạn không thể thấy trừ khi khóa học của bạn kết nối với kho lưu trữ hồ sơ học tập.",
   "reading": "Đọc",
   "video": "Video",

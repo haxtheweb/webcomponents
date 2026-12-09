@@ -13,7 +13,7 @@
       {
         "property": "statement",
         "title": "Enunciatu",
-        "description": "Enunciatu chì serà cunvertitu in l'interazione di marcà e parolle."
+        "description": "Frasa cù ogni spaziu biotu trà [parentesi quadre]; un spaziu pò cuntene parechje parolle. Aduprate ~ trà e risposte accettate ([grande~maiò]) è | trà l'opzioni di u menu, a ghjusta prima ([ghjustu|sbagliatu|ancu sbagliatu])."
       }
     ],
     "advanced": [

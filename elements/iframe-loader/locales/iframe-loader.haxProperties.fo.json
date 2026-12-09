@@ -20,6 +20,33 @@
         "title": "Breidd",
         "description": "Breidd á iframe."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Loyv formum",
+        "description": "Lat innfeldu síðuna senda formar."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Loyv sprettigluggum",
+        "description": "Lat innfeldu síðuna opna sprettigluggar og nýggjar spjaldur."
+      },
+      {
+        "property": "allowModals",
+        "title": "Loyv samrøðuboksum",
+        "description": "Lat innfeldu síðuna vísa ávaringar-, váttanar- og prentboksir."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Loyv niðurtøkum",
+        "description": "Lat innfeldu síðuna taka fílur niður."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Loyv forritum á hesi telduni",
+        "description": "Lat innfeldu síðuna biðja um atgongd til forrit á telduni ella netverkinum hjá vitjandanum, so sum eina lokala KV. Kagin spyr vitjandan fyrst."
+      }
     ]
   }
 }

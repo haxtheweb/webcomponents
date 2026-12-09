@@ -1,0 +1,11 @@
+{
+  "header": "سرصفحه",
+  "sidebarFirst": "نوار کناری اول",
+  "sidebarSecond": "نوار کناری دوم",
+  "contentTop": "بالای محتوا",
+  "contentBottom": "پایین محتوا",
+  "footerPrimary": "پاصفحه",
+  "footerSecondary": "پاصفحهٔ دوم",
+  "editRegion": "ویرایش {region}",
+  "addToRegion": "افزودن به {region}"
+}

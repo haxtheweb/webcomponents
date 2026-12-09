@@ -1,0 +1,17 @@
+{
+  "timeline": "Wagt çyzgysy",
+  "events": "wakalar",
+  "bands": "Zolaklar",
+  "slides": "Slaýdlar",
+  "list": "Sanaw",
+  "views": "Wagt çyzgysy görnüşi",
+  "previous": "Öňki",
+  "next": "Indiki",
+  "zoomIn": "Ulalt",
+  "zoomOut": "Kiçelt",
+  "overview": "Tutuş wagt çyzgysy",
+  "detail": "Wagt çyzgysynyň jikme-jigi",
+  "eventOf": "Waka {n} / {total}",
+  "noEvents": "Wakalaryň sanawyny goşuň; olaryň her biriniň time elementinde senesi we sözbaşysy bolsun.",
+  "bce": "b.e.öň"
+}

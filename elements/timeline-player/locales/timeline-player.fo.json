@@ -1,0 +1,17 @@
+{
+  "timeline": "Tíðarlinja",
+  "events": "hendingar",
+  "bands": "Bond",
+  "slides": "Glærur",
+  "list": "Listi",
+  "views": "Tíðarlinjusýni",
+  "previous": "Undanfarna",
+  "next": "Næsta",
+  "zoomIn": "Súma inn",
+  "zoomOut": "Súma út",
+  "overview": "Øll tíðarlinjan",
+  "detail": "Smálutir á tíðarlinjuni",
+  "eventOf": "Hending {n} av {total}",
+  "noEvents": "Legg afturat ein lista við hendingum, hvør við einum dagfesti í einum time-elementi og eini yvirskrift.",
+  "bce": "f.Kr."
+}

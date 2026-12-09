@@ -11,9 +11,28 @@
         "description": "Legen Sie eine .pptx-Datei ab, und sie wird automatisch in einen Foliensatz umgewandelt. Das Feld wird auf den Pfad der erzeugten deck.json gesetzt."
       },
       {
+        "property": "narration",
+        "title": "Sprechertext",
+        "description": "Nehmen Sie auf oder laden Sie hoch, was Sie zu jeder Folie sagen, optional mit einer WebVTT-Untertiteldatei. Lassen Sie eine Folie leer, wenn sie für sich selbst spricht."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Sekunden auf Folien ohne Sprecherkommentar",
+        "description": "Wie lange eine Folie ohne Aufnahme angezeigt bleibt, wenn der Vortrag abgespielt wird. 10, wenn leer."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Layout des Sprecherkommentars",
+        "description": "Wo der Player für den Sprecherkommentar sitzt: unter der Folie oder auf breiten Bildschirmen und im Vollbild daneben. Lernende können es unter Layout ändern.",
+        "options": {
+          "below": "Unter der Folie",
+          "side": "Neben der Folie"
+        }
+      },
+      {
         "property": "deckId",
-        "title": "Foliensatz-ID",
-        "description": "Nur nötig, wenn eine Seite mehr als einen Foliensatz enthält, damit Folienlinks eindeutig bleiben"
+        "title": "Deck-ID",
+        "description": "Nur nötig, wenn eine Seite mehr als ein Deck enthält, damit Folienlinks eindeutig bleiben"
       }
     ],
     "advanced": [

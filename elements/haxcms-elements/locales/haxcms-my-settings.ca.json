@@ -1,0 +1,15 @@
+{
+  "mySettings": "La meva configuració",
+  "views": "Mostra",
+  "character": "Personatge",
+  "privacy": "Privadesa",
+  "savedOnThisBrowser": "Desat en aquest navegador",
+  "save": "Desa",
+  "cancel": "Cancel·la",
+  "characterSaved": "Personatge desat.",
+  "withdrawConfirm": "Vols retirar totes les opcions de privadesa?",
+  "withdrawDetail": "Tots els serveis tornen a demanar permís primer: els vídeos, els mapes i altres incrustacions tornaran a preguntar abans de carregar-se.",
+  "withdrawAll": "Retira totes les opcions",
+  "privacyWithdrawn": "Opcions de privadesa retirades. Cada servei tornarà a preguntar.",
+  "settingsCleared": "S'ha esborrat la configuració desada. HAX torna a estar com quan comença en aquest navegador."
+}

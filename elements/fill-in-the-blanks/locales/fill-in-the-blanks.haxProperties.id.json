@@ -13,7 +13,7 @@
       {
         "property": "statement",
         "title": "Pernyataan",
-        "description": "Pernyataan yang akan diubah menjadi interaksi tandai kata."
+        "description": "Kalimat dengan setiap bagian kosong di dalam [kurung siku]; bagian kosong dapat berisi beberapa kata. Gunakan ~ di antara jawaban yang diterima ([besar~raksasa]) dan | di antara opsi tarik-turun, yang benar di urutan pertama ([benar|salah|juga salah])."
       }
     ],
     "advanced": [

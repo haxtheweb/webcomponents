@@ -70,6 +70,11 @@
         "description": "अप्रकाशित पृष्ठ अंतिम उपयोगकर्ताओं से छिपे रहते हैं।"
       },
       {
+        "property": "hideInMenu",
+        "title": "मेनू में छिपाएँ",
+        "description": "इस पेज को मेनू और नेविगेशन से बाहर रखें। अप्रकाशित करने के विपरीत, पेज सार्वजनिक रहता है और उसके URL वाले किसी के लिए भी खुलता है।"
+      },
+      {
         "property": "locked",
         "title": "पृष्ठ लॉक करें",
         "description": "इस पृष्ठ के सभी तत्वों को लॉक या अनलॉक करें।"
@@ -85,37 +90,67 @@
         "description": "इस पृष्ठ का URL स्लग।"
       },
       {
+        "property": "description",
+        "title": "विवरण",
+        "description": "संग्रहों और सर्च इंजन ऑप्टिमाइज़ेशन में उपयोग किया जाने वाला विवरण।"
+      },
+      {
         "property": "image",
         "title": "मीडिया",
         "description": "पृष्ठ को दर्शाने वाला मीडिया, जो कुछ थीम और दृश्यों में उपयोग होता है।"
       },
       {
-        "property": "parent",
-        "title": "पैरेंट",
-        "description": "पैरेंट पृष्ठ का पथ।"
+        "property": "hideTitle",
+        "title": "पेज शीर्षक छिपाएँ",
+        "description": "पेज शीर्षक डिफ़ॉल्ट रूप से दिखता है। जब पेज अपने शीर्षक से शुरू हो, जैसे हीरो, तब इसे छिपाएँ।"
+      },
+      {
+        "property": "icon",
+        "title": "आइकन",
+        "description": "साइट में इस पेज से जुड़ा आइकन।"
+      },
+      {
+        "property": "accentColor",
+        "title": "एक्सेंट रंग",
+        "description": "साइट में इस पेज से जुड़ा रंग।"
       },
       {
         "property": "noderefs",
         "title": "संबंधित सामग्री",
-        "description": "इस पृष्ठ से संबंधित पृष्ठ।"
+        "description": "इस पेज से संबंधित पेज।"
+      },
+      {
+        "property": "parent",
+        "title": "पैरेंट",
+        "description": "पैरेंट पृष्ठ का पथ।"
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "विवरण",
-        "description": "संग्रहों और सर्च इंजन ऑप्टिमाइज़ेशन में प्रयुक्त विवरण।"
-      },
       {
         "property": "entityType",
         "title": "इकाई प्रकार",
         "description": "अन्यथा सेट न होने पर डिफ़ॉल्ट रूप से पृष्ठ।",
         "options": {
-          "page": "पृष्ठ (डिफ़ॉल्ट)",
+          "page": "पेज (डिफ़ॉल्ट)",
           "taxonomy": "वर्गीकरण",
           "taxonomyTerm": "वर्गीकरण शब्द",
           "region": "क्षेत्र"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "पृष्ठ थीम",
+        "description": "केवल इस पृष्ठ के लिए थीम ओवरराइड करें।"
+      },
+      {
+        "property": "author",
+        "title": "लेखक",
+        "description": "इस पृष्ठ को अंतिम बार संशोधित करने वाले व्यक्ति का उपयोगकर्ता नाम।"
+      },
+      {
+        "property": "description",
+        "title": "विवरण",
+        "description": "संग्रहों और सर्च इंजन ऑप्टिमाइज़ेशन में प्रयुक्त विवरण।"
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "क्रम",
         "description": "सहोदर पृष्ठों के सापेक्ष क्रम।"
-      },
-      {
-        "property": "developerTheme",
-        "title": "पृष्ठ थीम",
-        "description": "केवल इस पृष्ठ के लिए थीम ओवरराइड करें।"
-      },
-      {
-        "property": "author",
-        "title": "लेखक",
-        "description": "इस पृष्ठ को अंतिम बार संशोधित करने वाले व्यक्ति का उपयोगकर्ता नाम।"
       }
     ]
   }

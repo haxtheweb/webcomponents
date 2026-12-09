@@ -1,0 +1,11 @@
+{
+  "header": "ヘッダー",
+  "sidebarFirst": "1 つ目のサイドバー",
+  "sidebarSecond": "2 つ目のサイドバー",
+  "contentTop": "コンテンツの上",
+  "contentBottom": "コンテンツの下",
+  "footerPrimary": "フッター",
+  "footerSecondary": "2 つ目のフッター",
+  "editRegion": "{region} を編集",
+  "addToRegion": "{region} に追加"
+}

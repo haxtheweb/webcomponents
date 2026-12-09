@@ -6,8 +6,8 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "başlıq",
+        "property": "title",
+        "title": "title",
         "description": "Kurs modelinin üstündə göstərilən başlıq."
       },
       {
@@ -18,24 +18,23 @@
       {
         "property": "alt",
         "title": "alt",
-        "description": "3D modeli görə bilməyən insanlar üçün təsvir edin."
+        "description": "3D modeli onu görə bilməyən insanlar üçün təsvir edin."
       },
       {
+        "slot": "",
         "title": "Məlumat sahəsi"
       },
       {
+        "slot": "detail",
         "title": "Təfərrüatlar sahəsi"
       },
       {
+        "slot": "animation",
         "title": "Animasiya sahəsi"
       },
       {
+        "slot": "check",
         "title": "Bilik yoxlaması sahəsi"
-      },
-      {
-        "property": "title",
-        "title": "Başlıq",
-        "description": "Kurs modelinin üstündə göstərilən başlıq."
       }
     ],
     "advanced": [

@@ -11,9 +11,28 @@
         "description": "拖一只 .pptx 文件进来，会自动转成幻灯片。搿只字段会设成生成个 deck.json 路径。"
       },
       {
+        "property": "narration",
+        "title": "旁白",
+        "description": "录音或者上传侬辣每张幻灯片浪讲个闲话，可以带一只 WebVTT 字幕文件。幻灯片自家讲得清爽个就空脱。"
+      },
+      {
+        "property": "silentSeconds",
+        "title": "呒没旁白个幻灯片停留个秒数",
+        "description": "放讲座个辰光，啥也呒没录个幻灯片停多少辰光。留空就是 10。"
+      },
+      {
+        "property": "narrationLayout",
+        "title": "旁白布局",
+        "description": "旁白播放器摆辣啥地方：幻灯片下头，或者辣宽屏搭全屏个辰光摆辣幻灯片旁边。学习者可以辣“布局”里向改。",
+        "options": {
+          "below": "幻灯片下头",
+          "side": "幻灯片旁边"
+        }
+      },
+      {
         "property": "deckId",
-        "title": "演示文稿 ID",
-        "description": "只有一只页面里有勿止一套演示文稿个辰光再要，好让幻灯片链接勿重复"
+        "title": "幻灯片组 ID",
+        "description": "只有一只页面放了勿止一组幻灯片个辰光才需要，好让幻灯片链接各归各"
       }
     ],
     "advanced": [

@@ -25,7 +25,7 @@
       {
         "property": "imgKeyword",
         "title": "Képkulcsszó",
-        "description": "Kulcsszó véletlenszerű képhez. A képforrás felülírja."
+        "description": "Helyőrző képen megjelenő szó, ha nincs képforrás. A képforrás felülírja."
       },
       {
         "property": "typeOfAction",

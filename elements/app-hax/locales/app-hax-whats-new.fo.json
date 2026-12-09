@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Nýtt",
+  "whatsNewIn": "Hvat er nýtt í HAX {version}",
+  "didYouKnow": "Visti tú?",
+  "close": "Lat aftur",
+  "entryOf": "{step} av {total}",
+  "goToEntry": "Far til {step}: {title}",
+  "next": "Næsta",
+  "back": "Aftur",
+  "done": "Liðugt",
+  "nothingNew": "Einki nýtt enn. Kanna aftur eftir næstu dagføring.",
+  "noTips": "Eingi ráð enn.",
+  "opensInNewTab": "{title} (letst upp í nýggjum teigi)"
+}

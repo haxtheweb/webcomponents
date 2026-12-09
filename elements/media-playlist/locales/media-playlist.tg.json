@@ -7,5 +7,21 @@
   "previousItem": "Объекти қаблӣ",
   "nextItem": "Объекти навбатӣ",
   "fullScreen": "Экрани пурра",
-  "exitFullScreen": "Баромадан аз экрани пурра"
+  "exitFullScreen": "Баромадан аз экрани пурра",
+  "previous": "Қаблӣ",
+  "next": "Баъдӣ",
+  "titleCardLabel": "Плейлист · Оғоз",
+  "endCardLabel": "Плейлист · Анҷом",
+  "letsStart": "Биёед оғоз кунем",
+  "startOver": "Аз нав оғоз кардан",
+  "continueOn": "Идома додан",
+  "videosCount": "Видеоҳо: {count}",
+  "videosCountOne": "{count} видео",
+  "audioCount": "Клипҳои аудиоӣ: {count}",
+  "audioCountOne": "{count} клипи аудиоӣ",
+  "aboutLength": "тақрибан {time}",
+  "hour": "соат",
+  "hours": "соатҳо",
+  "minute": "дақиқа",
+  "minutes": "дақиқаҳо"
 }

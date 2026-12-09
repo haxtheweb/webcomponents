@@ -6,9 +6,9 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "शीर्षक",
-        "description": "अभ्यासक्रम मॉडेलच्या वर दाखवले जाणारे शीर्षक."
+        "property": "title",
+        "title": "title",
+        "description": "कोर्स मॉडेलच्या वर दाखवलेले शीर्षक."
       },
       {
         "property": "src",
@@ -18,24 +18,23 @@
       {
         "property": "alt",
         "title": "alt",
-        "description": "ज्यांना दिसत नाही त्यांच्यासाठी 3D मॉडेलचे वर्णन करा."
+        "description": "जे 3D मॉडेल पाहू शकत नाहीत त्यांच्यासाठी त्याचे वर्णन करा."
       },
       {
+        "slot": "",
         "title": "माहिती क्षेत्र"
       },
       {
+        "slot": "detail",
         "title": "तपशील क्षेत्र"
       },
       {
-        "title": "अ‍ॅनिमेशन क्षेत्र"
+        "slot": "animation",
+        "title": "अॅनिमेशन क्षेत्र"
       },
       {
+        "slot": "check",
         "title": "ज्ञान तपासणी क्षेत्र"
-      },
-      {
-        "property": "title",
-        "title": "शीर्षक",
-        "description": "अभ्यासक्रम मॉडेलच्या वर दाखवले जाणारे शीर्षक."
       }
     ],
     "advanced": [

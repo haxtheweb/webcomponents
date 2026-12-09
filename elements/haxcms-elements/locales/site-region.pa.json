@@ -1,0 +1,11 @@
+{
+  "header": "ਹੈਡਰ",
+  "sidebarFirst": "ਪਹਿਲੀ ਸਾਈਡਬਾਰ",
+  "sidebarSecond": "ਦੂਜੀ ਸਾਈਡਬਾਰ",
+  "contentTop": "ਸਮੱਗਰੀ ਦੇ ਉੱਪਰ",
+  "contentBottom": "ਸਮੱਗਰੀ ਦੇ ਹੇਠਾਂ",
+  "footerPrimary": "ਫੁੱਟਰ",
+  "footerSecondary": "ਦੂਜਾ ਫੁੱਟਰ",
+  "editRegion": "{region} ਸੋਧੋ",
+  "addToRegion": "{region} ਵਿੱਚ ਜੋੜੋ"
+}

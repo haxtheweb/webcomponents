@@ -7,6 +7,8 @@
   "appearanceDescription": "Etoso, koloroj kaj regionoj",
   "structure": "Paĝa skizo",
   "structureDescription": "Aldoni, reordigi kaj nesti paĝojn",
+  "trash": "Rubujo",
+  "trashDescription": "Restarigi paĝojn forigitajn en la lastaj 30 tagoj",
   "content": "Enhavo",
   "contentDescription": "Serĉi, filtri kaj anstataŭigi tra paĝoj",
   "reports": "Panelo",
@@ -45,6 +47,7 @@
   "palette": "Paletro",
   "branding": "Markado",
   "regions": "Regionoj",
+  "regionsDescription": "Kion ĉiu regiono montras, kaj kie",
   "aboutCommunity": "HAX kaj komunumo",
   "aboutTutorials": "Lernilaroj kaj gvidiloj",
   "aboutApi": "API-ligiloj",
@@ -53,8 +56,8 @@
   "viewsShow": "Montri",
   "viewsFilter": "Filtri",
   "viewsSort": "Ordigi",
-  "featuresCms": "CMS-funkcioj",
-  "featuresEditor": "Redaktilaj funkcioj",
+  "featuresCms": "CMS",
+  "featuresEditor": "Redaktilo",
   "import": "Importi",
   "exportPage": "Eksporti ĉi tiun paĝon",
   "exportSite": "Eksporti ĉi tiun retejon",
@@ -102,5 +105,7 @@
   "leaveDescription": "Se vi forlasos nun, ĉi tiuj ŝanĝoj perdiĝos krom se vi konservos ilin antaŭe.",
   "stay": "Resti",
   "discardAndLeave": "Forĵeti kaj forlasi",
-  "saveAndLeave": "Konservi kaj forlasi"
+  "saveAndLeave": "Konservi kaj forlasi",
+  "toolbar": "Ilobreto",
+  "siteInfo": "Informoj pri la retejo"
 }

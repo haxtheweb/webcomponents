@@ -47,5 +47,6 @@
   "fieldAddress": "Adresse",
   "editPageDetails": "Rediger sidedetaljer",
   "gotIt": "Skjønner",
-  "pageDetailsAnnounce": "Redigeringsmodus. Sidedetaljene vises nå mellom tittelen og innholdet. Velg dem for å endre tittel, status, lås, etiketter og adresse."
+  "pageDetailsAnnounce": "Redigeringsmodus. Sidedetaljene vises nå mellom tittelen og innholdet. Velg dem for å endre tittel, status, lås, etiketter og adresse.",
+  "savePageAsTemplate": "Lagre siden som mal"
 }

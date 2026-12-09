@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "Kép",
+        "description": "Az SVG-kép, amelyre az aktív pontok mutatnak."
+      },
+      {
         "property": "label",
         "title": "Címke",
         "description": "A képtérkép címkéje."
       },
       {
         "property": "hotspotDetails",
-        "title": "Aktív pontok részletei",
+        "title": "Aktív pont részletei",
         "description": "A képtérkép interaktív aktív pontjai."
-      },
-      {
-        "title": "Pontok részletei",
-        "description": "A képtérkép interaktív pontjai."
-      },
-      {
-        "property": "src",
-        "title": "Kép",
-        "description": "SVG-kép, amelyre a kattintható pontok mutatnak."
       }
     ]
   }

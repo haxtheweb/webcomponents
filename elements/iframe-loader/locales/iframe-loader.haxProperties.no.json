@@ -20,6 +20,33 @@
         "title": "Bredde",
         "description": "Bredden på iframe."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Tillat skjemaer",
+        "description": "La den innebygde siden sende inn skjemaer."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Tillat popup-vinduer",
+        "description": "La den innebygde siden åpne popup-vinduer og nye faner."
+      },
+      {
+        "property": "allowModals",
+        "title": "Tillat dialogbokser",
+        "description": "La den innebygde siden vise varsel-, bekreftelses- og utskriftsdialoger."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Tillat nedlastinger",
+        "description": "La den innebygde siden laste ned filer."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Tillat apper på denne datamaskinen",
+        "description": "La den innebygde siden be om tilgang til apper på den besøkendes egen datamaskin eller nettverk, for eksempel en lokal KI. Nettleseren spør den besøkende først."
+      }
     ]
   }
 }

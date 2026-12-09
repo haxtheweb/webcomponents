@@ -70,6 +70,11 @@
         "description": "Kaca sing durung diterbitake didhelikake saka pangguna pungkasan."
       },
       {
+        "property": "hideInMenu",
+        "title": "Delikake ing menu",
+        "description": "Aja lebokake kaca iki ing menu lan navigasi. Beda karo mbatalake publikasi, kaca tetep umum lan bisa dibukak sapa wae sing duwe URL-e."
+      },
+      {
         "property": "locked",
         "title": "Kunci kaca",
         "description": "Kunci utawa bukak kunci kabeh unsur ing kaca iki."
@@ -85,27 +90,42 @@
         "description": "Slug URL kanggo kaca iki."
       },
       {
+        "property": "description",
+        "title": "Katrangan",
+        "description": "Deskripsi sing digunakake ing koleksi lan optimasi mesin telusur."
+      },
+      {
         "property": "image",
         "title": "Media",
         "description": "Media sing makili kaca, digunakake ing sawetara tema lan tampilan."
       },
       {
-        "property": "parent",
-        "title": "Induk",
-        "description": "Path kaca induk."
+        "property": "hideTitle",
+        "title": "Delikake judhul kaca",
+        "description": "Judhul kaca katon kanthi gawan. Delikake yen kaca diwiwiti nganggo judhul dhewe, kayata hero."
+      },
+      {
+        "property": "icon",
+        "title": "Ikon",
+        "description": "Ikon sing digandhengake karo kaca iki ing situs."
+      },
+      {
+        "property": "accentColor",
+        "title": "Werna aksen",
+        "description": "Werna sing digandhengake karo kaca iki ing situs."
       },
       {
         "property": "noderefs",
         "title": "Isi sing gegandhengan",
         "description": "Kaca-kaca sing gegandhengan karo kaca iki."
+      },
+      {
+        "property": "parent",
+        "title": "Induk",
+        "description": "Path kaca induk."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Katrangan",
-        "description": "Katrangan sing digunakake ing koleksi lan optimasi mesin telusur."
-      },
       {
         "property": "entityType",
         "title": "Jinis Entitas",
@@ -113,9 +133,24 @@
         "options": {
           "page": "Kaca (gawan)",
           "taxonomy": "Taksonomi",
-          "taxonomyTerm": "Istilah Taksonomi",
+          "taxonomyTerm": "Istilah taksonomi",
           "region": "Wilayah"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Tema kaca",
+        "description": "Ganti tema mung kanggo kaca iki."
+      },
+      {
+        "property": "author",
+        "title": "Panganggit",
+        "description": "Jeneng pangguna wong pungkasan sing ngowahi kaca iki."
+      },
+      {
+        "property": "description",
+        "title": "Katrangan",
+        "description": "Katrangan sing digunakake ing koleksi lan optimasi mesin telusur."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Urutan",
         "description": "Urutan relatif marang kaca sadulur."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Tema kaca",
-        "description": "Ganti tema mung kanggo kaca iki."
-      },
-      {
-        "property": "author",
-        "title": "Panganggit",
-        "description": "Jeneng pangguna wong pungkasan sing ngowahi kaca iki."
       }
     ]
   }

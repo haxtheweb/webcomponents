@@ -4,7 +4,59 @@
     "description": "He rārangi pāho e whakaatu ana i ngā kaipāho ataata me te oro i tētahi tahora kaipāho + paeteha."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Upoko kāri taitara",
+        "description": "Ka whakaatu i te kāri taitara; waiho kia wātea te upoko, te kuputuhi me te atahanga mēnā kāore e hiahiatia."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Kuputuhi kāri taitara"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Atahanga kāri taitara"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Whakaahuatanga atahanga kāri taitara",
+        "description": "He aha tā te atahanga e whakaatu ana; wātea ina he whakapaipai noa."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Pātene kāri taitara",
+        "description": "Ko te wātea ko \"Me tīmata\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Upoko kāri mutunga",
+        "description": "Ka whakaatu i te kāri mutunga; waiho kia wātea te upoko, te kuputuhi me te atahanga mēnā kāore e hiahiatia."
+      },
+      {
+        "property": "endCardText",
+        "title": "Kuputuhi kāri mutunga"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Atahanga kāri mutunga"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Whakaahuatanga atahanga kāri mutunga",
+        "description": "He aha tā te atahanga e whakaatu ana; wātea ina he whakapaipai noa."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Hono kāri mutunga",
+        "description": "Te wāhi e haere ai i muri. Wātea: ka tīmata anō te pātene i te rārangi whakatangi."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Pātene kāri mutunga",
+        "description": "Ko te wātea ko \"Haere tonu\" mēnā he hono, ki te kore ko \"Tīmata anō\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

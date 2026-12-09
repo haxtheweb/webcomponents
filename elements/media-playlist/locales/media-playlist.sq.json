@@ -7,5 +7,21 @@
   "previousItem": "Elementi i mëparshëm",
   "nextItem": "Elementi tjetër",
   "fullScreen": "Ekran i plotë",
-  "exitFullScreen": "Dil nga ekrani i plotë"
+  "exitFullScreen": "Dil nga ekrani i plotë",
+  "previous": "E mëparshmja",
+  "next": "Tjetër",
+  "titleCardLabel": "Listë luajtjeje · Fillim",
+  "endCardLabel": "Listë luajtjeje · Fund",
+  "letsStart": "Le të fillojmë",
+  "startOver": "Fillo nga e para",
+  "continueOn": "Vazhdo",
+  "videosCount": "{count} video",
+  "videosCountOne": "{count} video",
+  "audioCount": "{count} klipe audio",
+  "audioCountOne": "{count} klip audio",
+  "aboutLength": "rreth {time}",
+  "hour": "orë",
+  "hours": "orë",
+  "minute": "minutë",
+  "minutes": "minuta"
 }

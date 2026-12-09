@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "تصوير",
+        "description": "SVG تصوير جنهن ڏانهن هاٽ اسپاٽ اشارو ڪن ٿا."
+      },
+      {
         "property": "label",
         "title": "ليبل",
         "description": "تصويري نقشي لاءِ ليبل."
       },
       {
         "property": "hotspotDetails",
-        "title": "هاٽ اسپاٽ تفصيل",
+        "title": "هاٽ اسپاٽ جا تفصيل",
         "description": "تصويري نقشي تي انٽرايڪٽو هاٽ اسپاٽ."
-      },
-      {
-        "title": "هاٽ اسپاٽ تفصيل",
-        "description": "تصويري نقشي تي انٽرايڪٽو هاٽ اسپاٽ."
-      },
-      {
-        "property": "src",
-        "title": "تصوير",
-        "description": "SVG تصوير جنهن ڏانهن هاٽ اسپاٽ اشارو ڪن ٿا."
       }
     ]
   }

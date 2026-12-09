@@ -33,6 +33,16 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "Horizontal",
+        "description": "Bild neben dem Text statt darüber platzieren."
+      },
+      {
+        "property": "clickable",
+        "title": "Ganze Karte ist der Link",
+        "description": "Die gesamte Karte wird zum Link und die Schaltfläche wird ausgeblendet. Erfordert einen Link."
+      },
+      {
         "property": "label",
         "title": "Beschriftung",
         "description": "Beschriftung der Schaltfläche."
@@ -45,20 +55,6 @@
       {
         "property": "target",
         "title": "Link: Ziel",
-        "description": "Wo der Link geöffnet werden soll.",
-        "options": {
-          "": "Gleiches Fenster",
-          "_blank": "Neues Fenster - _blank",
-          "_top": "Oberstes Fenster - _top",
-          "_parent": "Übergeordnetes Fenster - _parent"
-        }
-      },
-      {
-        "title": "Kein Pfeil",
-        "description": "Den Pfeil der Schaltfläche ausblenden."
-      },
-      {
-        "title": "Link: Ziel",
         "description": "Wo der Link geöffnet wird.",
         "options": {
           "": "Gleiches Fenster",
@@ -66,16 +62,6 @@
           "_top": "Oberstes Fenster - _top",
           "_parent": "Übergeordnetes Fenster - _parent"
         }
-      },
-      {
-        "property": "horizontal",
-        "title": "Horizontal",
-        "description": "Bild neben dem Text statt darüber platzieren."
-      },
-      {
-        "property": "clickable",
-        "title": "Ganze Karte ist der Link",
-        "description": "Macht die ganze Karte zum Link und blendet die Schaltfläche aus. Benötigt einen Link."
       }
     ],
     "developer": [

@@ -1,0 +1,11 @@
+{
+  "header": "Шапка",
+  "sidebarFirst": "Перша бічна панель",
+  "sidebarSecond": "Друга бічна панель",
+  "contentTop": "Над вмістом",
+  "contentBottom": "Під вмістом",
+  "footerPrimary": "Нижній колонтитул",
+  "footerSecondary": "Другий нижній колонтитул",
+  "editRegion": "Редагувати «{region}»",
+  "addToRegion": "Додати до «{region}»"
+}

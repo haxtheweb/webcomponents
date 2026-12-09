@@ -11,9 +11,28 @@
         "description": "Déposez un fichier .pptx et il est automatiquement converti en diaporama. Le champ reçoit le chemin du fichier deck.json obtenu."
       },
       {
+        "property": "narration",
+        "title": "Narration",
+        "description": "Enregistrez ou téléversez ce que vous dites sur chaque diapositive, avec un fichier de sous-titres WebVTT facultatif. Laissez une diapositive vide si elle se suffit à elle-même."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Secondes sur les diapositives sans narration",
+        "description": "Durée d'affichage d'une diapositive sans enregistrement pendant la lecture du cours. 10 si vide."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Disposition de la narration",
+        "description": "Emplacement du lecteur de narration : sous la diapositive, ou à côté sur les écrans larges et en plein écran. Les apprenants peuvent le changer depuis Disposition.",
+        "options": {
+          "below": "Sous la diapositive",
+          "side": "À côté de la diapositive"
+        }
+      },
+      {
         "property": "deckId",
         "title": "Identifiant de la présentation",
-        "description": "Nécessaire uniquement lorsqu’une page contient plusieurs présentations, afin que les liens vers les diapositives restent distincts"
+        "description": "Nécessaire uniquement quand une page contient plusieurs présentations, pour que les liens de diapositives restent distincts"
       }
     ],
     "advanced": [

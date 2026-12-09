@@ -6,8 +6,8 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "naslov",
+        "property": "title",
+        "title": "title",
         "description": "Naslov prikazan iznad modela tečaja."
       },
       {
@@ -21,21 +21,20 @@
         "description": "Opišite 3D model za osobe koje ga ne mogu vidjeti."
       },
       {
+        "slot": "",
         "title": "Područje informacija"
       },
       {
-        "title": "Područje pojedinosti"
+        "slot": "detail",
+        "title": "Područje detalja"
       },
       {
+        "slot": "animation",
         "title": "Područje animacije"
       },
       {
+        "slot": "check",
         "title": "Područje provjere znanja"
-      },
-      {
-        "property": "title",
-        "title": "Naslov",
-        "description": "Naslov prikazan iznad modela tečaja."
       }
     ],
     "advanced": [

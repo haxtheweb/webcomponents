@@ -1,0 +1,15 @@
+{
+  "mySettings": "Mine indstillinger",
+  "views": "Vis",
+  "character": "Figur",
+  "privacy": "Privatliv",
+  "savedOnThisBrowser": "Gemt i denne browser",
+  "save": "Gem",
+  "cancel": "Annuller",
+  "characterSaved": "Figur gemt.",
+  "withdrawConfirm": "Træk alle privatlivsvalg tilbage?",
+  "withdrawDetail": "Alle tjenester spørger igen først: videoer, kort og andre indlejringer spørger igen, før de indlæses.",
+  "withdrawAll": "Træk alle valg tilbage",
+  "privacyWithdrawn": "Privatlivsvalg trukket tilbage. Hver tjeneste spørger igen.",
+  "settingsCleared": "Gemte indstillinger ryddet. HAX er tilbage til, hvordan det starter i denne browser."
+}

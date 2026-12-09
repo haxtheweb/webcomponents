@@ -1,0 +1,11 @@
+{
+  "header": "Capçalera",
+  "sidebarFirst": "Primera barra lateral",
+  "sidebarSecond": "Segona barra lateral",
+  "contentTop": "Sobre el contingut",
+  "contentBottom": "Sota el contingut",
+  "footerPrimary": "Peu de pàgina",
+  "footerSecondary": "Segon peu de pàgina",
+  "editRegion": "Edita {region}",
+  "addToRegion": "Afegeix a {region}"
+}

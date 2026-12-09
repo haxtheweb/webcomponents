@@ -7,6 +7,8 @@
   "appearanceDescription": "Temă, culori și regiuni",
   "structure": "Schema paginii",
   "structureDescription": "Adăugați, reordonați și imbricați pagini",
+  "trash": "Coș de gunoi",
+  "trashDescription": "Restaurează paginile șterse în ultimele 30 de zile",
   "content": "Conținut",
   "contentDescription": "Căutați, filtrați și înlocuiți în toate paginile",
   "reports": "Panou de control",
@@ -45,6 +47,7 @@
   "palette": "Paletă",
   "branding": "Branding",
   "regions": "Regiuni",
+  "regionsDescription": "Ce afișează fiecare regiune și unde",
   "aboutCommunity": "HAX și comunitatea",
   "aboutTutorials": "Tutoriale și ghiduri practice",
   "aboutApi": "Linkuri API",
@@ -53,8 +56,8 @@
   "viewsShow": "Afișează",
   "viewsFilter": "Filtrează",
   "viewsSort": "Sortează",
-  "featuresCms": "Funcții CMS",
-  "featuresEditor": "Funcții editor",
+  "featuresCms": "CMS",
+  "featuresEditor": "Editor",
   "import": "Importă",
   "exportPage": "Exportă această pagină",
   "exportSite": "Exportă acest site",
@@ -102,5 +105,7 @@
   "leaveDescription": "Dacă plecați acum, aceste modificări se pierd, dacă nu le salvați mai întâi.",
   "stay": "Rămâneți",
   "discardAndLeave": "Renunță și pleacă",
-  "saveAndLeave": "Salvează și pleacă"
+  "saveAndLeave": "Salvează și pleacă",
+  "toolbar": "Bară de instrumente",
+  "siteInfo": "Informații despre site"
 }

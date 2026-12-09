@@ -115,6 +115,7 @@
   "movingPage": "Spostamento di {title}",
   "newBadge": "Nuova",
   "nothingAbove": "Non c'è nessuna pagina sopra {title} al suo livello in cui inserirla.",
+  "tooDeep": "Le pagine possono essere annidate al massimo per {max} livelli.",
   "nudgeDone": "Spostamento completato",
   "options": "Opzioni",
   "outdented": "{title} spostata di un livello in su",

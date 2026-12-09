@@ -33,13 +33,23 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "Llorweddol",
+        "description": "Rhoi'r ddelwedd wrth ochr y testun yn lle uwch ei ben."
+      },
+      {
+        "property": "clickable",
+        "title": "Y cerdyn cyfan yw'r ddolen",
+        "description": "Gwneud y cerdyn cyfan yn ddolen a chuddio'r botwm. Angen dolen."
+      },
+      {
         "property": "label",
         "title": "Label",
         "description": "Label y botwm."
       },
       {
         "property": "noArrow",
-        "title": "Dim Saeth",
+        "title": "Dim saeth",
         "description": "Cuddio saeth y botwm."
       },
       {
@@ -50,32 +60,8 @@
           "": "Yr un ffenestr",
           "_blank": "Ffenestr newydd - _blank",
           "_top": "Ffenestr uchaf - _top",
-          "_parent": "Ffenestr rhiant - _parent"
-        }
-      },
-      {
-        "title": "Dim saeth",
-        "description": "Cuddio saeth y botwm."
-      },
-      {
-        "title": "Dolen: targed",
-        "description": "Ble i agor y ddolen.",
-        "options": {
-          "": "Yr un ffenestr",
-          "_blank": "Ffenestr newydd - _blank",
-          "_top": "Ffenestr uchaf - _top",
           "_parent": "Ffenestr riant - _parent"
         }
-      },
-      {
-        "property": "horizontal",
-        "title": "Llorweddol",
-        "description": "Rhoi'r ddelwedd wrth ochr y testun yn lle uwch ei ben."
-      },
-      {
-        "property": "clickable",
-        "title": "Y cerdyn cyfan yw'r ddolen",
-        "description": "Gwneud y cerdyn cyfan yn ddolen a chuddio'r botwm. Mae angen dolen."
       }
     ],
     "developer": [

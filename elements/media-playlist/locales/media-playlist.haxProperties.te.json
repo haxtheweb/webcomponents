@@ -4,7 +4,59 @@
     "description": "వీడియో మరియు ఆడియో ప్లేయర్‌లను ప్లేయర్ + సైడ్‌బార్ లేఅవుట్‌లో ప్రదర్శించే ప్లేలిస్ట్."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "టైటిల్ కార్డ్ శీర్షిక",
+        "description": "టైటిల్ కార్డ్‌ను చూపుతుంది; వద్దనుకుంటే శీర్షిక, టెక్స్ట్, చిత్రాన్ని ఖాళీగా వదలండి."
+      },
+      {
+        "property": "titleCardText",
+        "title": "టైటిల్ కార్డ్ టెక్స్ట్"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "టైటిల్ కార్డ్ చిత్రం"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "టైటిల్ కార్డ్ చిత్ర వివరణ",
+        "description": "చిత్రం ఏమి చూపుతుంది; అలంకరణ అయితే ఖాళీగా ఉంచండి."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "టైటిల్ కార్డ్ బటన్",
+        "description": "ఖాళీగా ఉంటే \"ప్రారంభిద్దాం\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "ముగింపు కార్డ్ శీర్షిక",
+        "description": "ముగింపు కార్డ్‌ను చూపుతుంది; వద్దనుకుంటే శీర్షిక, టెక్స్ట్, చిత్రాన్ని ఖాళీగా వదలండి."
+      },
+      {
+        "property": "endCardText",
+        "title": "ముగింపు కార్డ్ టెక్స్ట్"
+      },
+      {
+        "property": "endCardImage",
+        "title": "ముగింపు కార్డ్ చిత్రం"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "ముగింపు కార్డ్ చిత్ర వివరణ",
+        "description": "చిత్రం ఏమి చూపుతుంది; అలంకరణ అయితే ఖాళీగా ఉంచండి."
+      },
+      {
+        "property": "endCardLink",
+        "title": "ముగింపు కార్డ్ లింక్",
+        "description": "తర్వాత ఎక్కడికి వెళ్ళాలి. ఖాళీగా ఉంటే: బటన్ ప్లేలిస్ట్‌ను మళ్ళీ ప్రారంభిస్తుంది."
+      },
+      {
+        "property": "endCardAction",
+        "title": "ముగింపు కార్డ్ బటన్",
+        "description": "ఖాళీగా ఉంటే, లింక్ ఉన్నప్పుడు \"కొనసాగించండి\", లేకపోతే \"మళ్ళీ ప్రారంభించండి\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

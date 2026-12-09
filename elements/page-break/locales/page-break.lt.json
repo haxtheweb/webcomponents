@@ -47,5 +47,6 @@
   "fieldAddress": "Adresas",
   "editPageDetails": "Redaguoti puslapio informaciją",
   "gotIt": "Supratau",
-  "pageDetailsAnnounce": "Redagavimo režimas. Puslapio informacija dabar rodoma tarp pavadinimo ir turinio. Pasirinkite ją, kad pakeistumėte pavadinimą, būseną, užraktą, žymas ir adresą."
+  "pageDetailsAnnounce": "Redagavimo režimas. Puslapio informacija dabar rodoma tarp pavadinimo ir turinio. Pasirinkite ją, kad pakeistumėte pavadinimą, būseną, užraktą, žymas ir adresą.",
+  "savePageAsTemplate": "Išsaugoti puslapį kaip šabloną"
 }

@@ -7,5 +7,21 @@
   "previousItem": "Wanta darbe",
   "nextItem": "Wanta itti aanu",
   "fullScreen": "Iskiriinii guutuu",
-  "exitFullScreen": "Iskiriinii guutuu keessaa ba'i"
+  "exitFullScreen": "Iskiriinii guutuu keessaa ba'i",
+  "previous": "Kan duraa",
+  "next": "Itti aanu",
+  "titleCardLabel": "Tarree taphachiisaa · Jalqaba",
+  "endCardLabel": "Tarree taphachiisaa · Dhuma",
+  "letsStart": "Haa jalqabnu",
+  "startOver": "Irra deebi'ii jalqabi",
+  "continueOn": "Itti fufi",
+  "videosCount": "Viidiyoowwan {count}",
+  "videosCountOne": "Viidiyoo {count}",
+  "audioCount": "Kutaalee sagalee {count}",
+  "audioCountOne": "Kutaa sagalee {count}",
+  "aboutLength": "gara {time}",
+  "hour": "sa'aatii",
+  "hours": "sa'aatiiwwan",
+  "minute": "daqiiqaa",
+  "minutes": "daqiiqaawwan"
 }

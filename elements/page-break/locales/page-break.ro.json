@@ -47,5 +47,6 @@
   "fieldAddress": "Adresă",
   "editPageDetails": "Editează detaliile paginii",
   "gotIt": "Am înțeles",
-  "pageDetailsAnnounce": "Mod de editare. Detaliile paginii sunt acum afișate între titlu și conținut. Selectează-le ca să modifici titlul, starea, blocarea, etichetele și adresa."
+  "pageDetailsAnnounce": "Mod de editare. Detaliile paginii sunt acum afișate între titlu și conținut. Selectează-le ca să modifici titlul, starea, blocarea, etichetele și adresa.",
+  "savePageAsTemplate": "Salvează pagina ca șablon"
 }

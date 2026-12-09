@@ -1,0 +1,17 @@
+{
+  "title": "Mana kaq p'anqamanta willay",
+  "tried": "Pruebasqayki dirección",
+  "cameFrom": "Maymanta hamurqanki",
+  "cameFromNone": "Qillqasqa, utaq huk sitiomanta link",
+  "pointedAt": "Kayman kachamusuqniyki link",
+  "pointHelp": "Munaspa: lente hap'ichisqa kaptin, qatisqayki linkta utaq menú rurananta llapiy.",
+  "pointNone": "Manaraq imapas akllasqachu",
+  "clearPick": "Pichay",
+  "lookingFor": "Imata maskachkarqanki?",
+  "lookingHelp": "Wakin simikuna allichaqta yanapan.",
+  "send": "Willayta GitHubpi kichay",
+  "sendHelpSite": "Kay sitiopa repositorionpi musuq sasachakuyta kichan. Manaraq kachaspa qhawayta atinki.",
+  "sendHelpHax": "haxtheweb/issuespi musuq sasachakuyta kichan. Manaraq kachaspa qhawayta atinki.",
+  "already": "Ñachu willasqa?",
+  "picked": "Akllasqa: {what}"
+}

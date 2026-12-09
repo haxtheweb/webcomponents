@@ -115,6 +115,7 @@
   "movingPage": "Perkeliama: {title}",
   "newBadge": "Naujas",
   "nothingAbove": "Virš {title} jo lygyje nėra puslapio, į kurį būtų galima jį įdėti.",
+  "tooDeep": "Puslapiai gali būti įdėti vienas į kitą ne daugiau kaip {max} lygių gyliu.",
   "nudgeDone": "Baigti perkelti",
   "options": "Parinktys",
   "outdented": "{title} perkeltas vienu lygiu aukščiau",

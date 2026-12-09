@@ -70,6 +70,11 @@
         "description": "Unveröffentlichte Seiten sind für Endbenutzer ausgeblendet."
       },
       {
+        "property": "hideInMenu",
+        "title": "Im Menü ausblenden",
+        "description": "Diese Seite aus Menüs und Navigation herauslassen. Anders als beim Zurückziehen der Veröffentlichung bleibt die Seite öffentlich und lässt sich von allen mit ihrer URL öffnen."
+      },
+      {
         "property": "locked",
         "title": "Seite sperren",
         "description": "Alle Elemente auf dieser Seite sperren oder entsperren."
@@ -85,27 +90,42 @@
         "description": "URL-Slug für diese Seite."
       },
       {
+        "property": "description",
+        "title": "Beschreibung",
+        "description": "Beschreibung für Sammlungen und Suchmaschinenoptimierung."
+      },
+      {
         "property": "image",
         "title": "Medien",
         "description": "Medien, die die Seite repräsentieren und in einigen Themes und Ansichten verwendet werden."
       },
       {
-        "property": "parent",
-        "title": "Übergeordnet",
-        "description": "Pfad der übergeordneten Seite."
+        "property": "hideTitle",
+        "title": "Seitentitel ausblenden",
+        "description": "Der Seitentitel wird standardmäßig angezeigt. Blende ihn aus, wenn die Seite mit einer eigenen Überschrift beginnt, etwa einem Hero."
+      },
+      {
+        "property": "icon",
+        "title": "Symbol",
+        "description": "Symbol, das dieser Seite auf der Website zugeordnet ist."
+      },
+      {
+        "property": "accentColor",
+        "title": "Akzentfarbe",
+        "description": "Farbe, die dieser Seite auf der Website zugeordnet ist."
       },
       {
         "property": "noderefs",
         "title": "Verwandte Inhalte",
-        "description": "Mit dieser Seite verwandte Seiten."
+        "description": "Seiten, die mit dieser Seite verwandt sind."
+      },
+      {
+        "property": "parent",
+        "title": "Übergeordnet",
+        "description": "Pfad der übergeordneten Seite."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Beschreibung",
-        "description": "Beschreibung für Sammlungen und Suchmaschinenoptimierung."
-      },
       {
         "property": "entityType",
         "title": "Entitätstyp",
@@ -116,6 +136,21 @@
           "taxonomyTerm": "Taxonomiebegriff",
           "region": "Region"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Seiten-Theme",
+        "description": "Theme nur für diese Seite überschreiben."
+      },
+      {
+        "property": "author",
+        "title": "Autor",
+        "description": "Benutzername der Person, die diese Seite zuletzt geändert hat."
+      },
+      {
+        "property": "description",
+        "title": "Beschreibung",
+        "description": "Beschreibung für Sammlungen und Suchmaschinenoptimierung."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Reihenfolge",
         "description": "Reihenfolge relativ zu Geschwisterseiten."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Seiten-Theme",
-        "description": "Theme nur für diese Seite überschreiben."
-      },
-      {
-        "property": "author",
-        "title": "Autor",
-        "description": "Benutzername der Person, die diese Seite zuletzt geändert hat."
       }
     ]
   }

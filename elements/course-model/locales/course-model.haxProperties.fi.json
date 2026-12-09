@@ -6,9 +6,9 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "otsikko",
-        "description": "Kurssimallin yläpuolella näytettävä otsikko."
+        "property": "title",
+        "title": "title",
+        "description": "Kurssimallin yläpuolella näkyvä otsikko."
       },
       {
         "property": "src",
@@ -18,24 +18,23 @@
       {
         "property": "alt",
         "title": "alt",
-        "description": "Kuvaile 3D-malli niille, jotka eivät näe sitä."
+        "description": "Kuvaile 3D-malli ihmisille, jotka eivät näe sitä."
       },
       {
+        "slot": "",
         "title": "Tietoalue"
       },
       {
-        "title": "Yksityiskohta-alue"
+        "slot": "detail",
+        "title": "Lisätietoalue"
       },
       {
+        "slot": "animation",
         "title": "Animaatioalue"
       },
       {
-        "title": "Tietovisa-alue"
-      },
-      {
-        "property": "title",
-        "title": "Otsikko",
-        "description": "Kurssimallin yläpuolella näytettävä otsikko."
+        "slot": "check",
+        "title": "Osaamisen tarkistusalue"
       }
     ],
     "advanced": [

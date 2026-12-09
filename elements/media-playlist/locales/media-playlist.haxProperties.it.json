@@ -4,7 +4,59 @@
     "description": "Una playlist che presenta lettori video e audio in un layout con lettore e barra laterale."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Titolo della scheda iniziale",
+        "description": "Mostra la scheda iniziale; lascia vuoti titolo, testo e immagine per non mostrarla."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Testo della scheda iniziale"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Immagine della scheda iniziale"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Descrizione dell'immagine della scheda iniziale",
+        "description": "Cosa mostra l'immagine; vuota quando è decorativa."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Pulsante della scheda iniziale",
+        "description": "Se vuoto è «Iniziamo»."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Titolo della scheda finale",
+        "description": "Mostra la scheda finale; lascia vuoti titolo, testo e immagine per non mostrarla."
+      },
+      {
+        "property": "endCardText",
+        "title": "Testo della scheda finale"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Immagine della scheda finale"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Descrizione dell'immagine della scheda finale",
+        "description": "Cosa mostra l'immagine; vuota quando è decorativa."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Link della scheda finale",
+        "description": "Dove andare dopo. Se vuoto, il pulsante fa ricominciare la playlist."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Pulsante della scheda finale",
+        "description": "Se vuoto è «Continua» con un link, altrimenti «Ricomincia»."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

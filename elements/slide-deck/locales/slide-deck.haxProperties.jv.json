@@ -11,9 +11,28 @@
         "description": "Selehna berkas .pptx lan otomatis diowahi dadi set slide. Kolom iki disetel menyang path deck.json asilé."
       },
       {
+        "property": "narration",
+        "title": "Narasi",
+        "description": "Rekam utawa unggah apa sing sampeyan omongake ing saben slide, karo berkas teks WebVTT opsional. Kosongna slide yen wis cetha dhewe."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Detik ing slide tanpa narasi",
+        "description": "Suwene slide tanpa rekaman tetep katon nalika kuliah diputer. 10 yen kosong."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Tata letak narasi",
+        "description": "Panggonan pamuter narasi: ing ngisor slide, utawa ing sandhinge ing layar amba lan layar kebak. Siswa bisa ngganti saka Tata letak.",
+        "options": {
+          "below": "Ing ngisor slide",
+          "side": "Ing sandhinge slide"
+        }
+      },
+      {
         "property": "deckId",
-        "title": "ID set slide",
-        "description": "Mung dibutuhaké yèn sakkaca ngemot luwih saka siji set, supaya pranala slide tetep béda"
+        "title": "ID dek",
+        "description": "Mung dibutuhake yen siji kaca isi luwih saka siji dek, supaya pranala slide tetep beda"
       }
     ],
     "advanced": [

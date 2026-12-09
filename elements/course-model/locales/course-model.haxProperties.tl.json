@@ -6,8 +6,8 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "pamagat",
+        "property": "title",
+        "title": "title",
         "description": "Heading na ipinapakita sa itaas ng course model."
       },
       {
@@ -18,24 +18,23 @@
       {
         "property": "alt",
         "title": "alt",
-        "description": "Ilarawan ang 3D model para sa mga taong hindi nakakakita nito."
+        "description": "Ilarawan ang 3D model para sa mga taong hindi ito nakikita."
       },
       {
+        "slot": "",
         "title": "Lugar ng impormasyon"
       },
       {
+        "slot": "detail",
         "title": "Lugar ng mga detalye"
       },
       {
+        "slot": "animation",
         "title": "Lugar ng animation"
       },
       {
-        "title": "Lugar ng Knowledge Check"
-      },
-      {
-        "property": "title",
-        "title": "Pamagat",
-        "description": "Heading na ipinapakita sa itaas ng course model."
+        "slot": "check",
+        "title": "Lugar ng Pagsusuri ng Kaalaman"
       }
     ],
     "advanced": [

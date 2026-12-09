@@ -70,6 +70,11 @@
         "description": "Mae tudalennau heb eu cyhoeddi wedi'u cuddio rhag defnyddwyr terfynol."
       },
       {
+        "property": "hideInMenu",
+        "title": "Cuddio yn y ddewislen",
+        "description": "Gadael y dudalen hon allan o ddewislenni a llywio. Yn wahanol i ddadgyhoeddi, mae'r dudalen yn aros yn gyhoeddus ac yn agor i unrhyw un sydd â'i URL."
+      },
+      {
         "property": "locked",
         "title": "Cloi'r dudalen",
         "description": "Cloi neu ddatgloi pob elfen ar y dudalen hon."
@@ -85,37 +90,67 @@
         "description": "Slug URL ar gyfer y dudalen hon."
       },
       {
+        "property": "description",
+        "title": "Disgrifiad",
+        "description": "Disgrifiad a ddefnyddir mewn casgliadau ac optimeiddio peiriannau chwilio."
+      },
+      {
         "property": "image",
         "title": "Cyfryngau",
         "description": "Cyfryngau sy'n cynrychioli'r dudalen, a ddefnyddir mewn rhai themâu a golygon."
       },
       {
-        "property": "parent",
-        "title": "Rhiant",
-        "description": "Llwybr y dudalen rhiant."
+        "property": "hideTitle",
+        "title": "Cuddio teitl y dudalen",
+        "description": "Mae teitl y dudalen yn dangos yn ddiofyn. Cuddiwch ef pan fydd y dudalen yn dechrau gyda'i phennawd ei hun, fel baner arwr."
+      },
+      {
+        "property": "icon",
+        "title": "Eicon",
+        "description": "Eicon sy'n gysylltiedig â'r dudalen hon yn y wefan."
+      },
+      {
+        "property": "accentColor",
+        "title": "Lliw acen",
+        "description": "Lliw sy'n gysylltiedig â'r dudalen hon yn y wefan."
       },
       {
         "property": "noderefs",
         "title": "Cynnwys cysylltiedig",
         "description": "Tudalennau sy'n gysylltiedig â'r dudalen hon."
+      },
+      {
+        "property": "parent",
+        "title": "Rhiant",
+        "description": "Llwybr y dudalen rhiant."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Disgrifiad",
-        "description": "Disgrifiad a ddefnyddir mewn casgliadau ac ar gyfer optimeiddio peiriannau chwilio."
-      },
       {
         "property": "entityType",
         "title": "Math o Endid",
         "description": "Tudalen yw'r rhagosodiad oni bai ei fod wedi'i osod fel arall.",
         "options": {
-          "page": "Tudalen (rhagosodiad)",
+          "page": "Tudalen (diofyn)",
           "taxonomy": "Tacsonomeg",
-          "taxonomyTerm": "Term Tacsonomeg",
+          "taxonomyTerm": "Term tacsonomeg",
           "region": "Rhanbarth"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Thema'r dudalen",
+        "description": "Diystyru'r thema ar gyfer y dudalen hon yn unig."
+      },
+      {
+        "property": "author",
+        "title": "Awdur",
+        "description": "Enw defnyddiwr y person olaf i addasu'r dudalen hon."
+      },
+      {
+        "property": "description",
+        "title": "Disgrifiad",
+        "description": "Disgrifiad a ddefnyddir mewn casgliadau ac ar gyfer optimeiddio peiriannau chwilio."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Trefn",
         "description": "Trefn o'i chymharu â thudalennau cyfatebol."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Thema'r dudalen",
-        "description": "Diystyru'r thema ar gyfer y dudalen hon yn unig."
-      },
-      {
-        "property": "author",
-        "title": "Awdur",
-        "description": "Enw defnyddiwr y person olaf i addasu'r dudalen hon."
       }
     ]
   }

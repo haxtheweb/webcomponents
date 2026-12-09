@@ -20,6 +20,33 @@
         "title": "Zabalera",
         "description": "Iframearen zabalera."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Baimendu inprimakiak",
+        "description": "Utzi txertatutako orriari inprimakiak bidaltzen."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Baimendu laster-leihoak",
+        "description": "Utzi txertatutako orriari laster-leihoak eta fitxa berriak irekitzen."
+      },
+      {
+        "property": "allowModals",
+        "title": "Baimendu elkarrizketa-koadroak",
+        "description": "Utzi txertatutako orriari alerta, berrespen eta inprimatze koadroak erakusten."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Baimendu deskargak",
+        "description": "Utzi txertatutako orriari fitxategiak deskargatzen."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Baimendu ordenagailu honetako aplikazioak",
+        "description": "Utzi txertatutako orriari bisitariaren ordenagailuko edo sareko aplikazioetara iristeko eskatzen, hala nola AA lokal bat. Nabigatzaileak bisitariari galdetzen dio lehenik."
+      }
     ]
   }
 }

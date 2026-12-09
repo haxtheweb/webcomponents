@@ -7,6 +7,8 @@
   "appearanceDescription": "Թեմա, գույներ և տարածքներ",
   "structure": "Կառուցվածք",
   "structureDescription": "Էջերի ավելացում, վերադասավորում և ներդրում",
+  "trash": "Աղբարկղ",
+  "trashDescription": "Վերականգնել վերջին 30 օրվա ընթացքում ջնջված էջերը",
   "content": "Բովանդակություն",
   "contentDescription": "Որոնում, զտում և փոխարինում էջերում",
   "reports": "Կառավարման վահանակ",
@@ -45,6 +47,7 @@
   "palette": "Գունապնակ",
   "branding": "Բրենդավորում",
   "regions": "Տարածքներ",
+  "regionsDescription": "Ինչ է ցույց տալիս յուրաքանչյուր տարածք, և որտեղ",
   "aboutCommunity": "HAX և համայնք",
   "aboutTutorials": "Ձեռնարկներ և հրահանգներ",
   "aboutApi": "API հղումներ",
@@ -53,8 +56,8 @@
   "viewsShow": "Ցուցադրել",
   "viewsFilter": "Զտիչ",
   "viewsSort": "Դասավորել",
-  "featuresCms": "CMS հնարավորություններ",
-  "featuresEditor": "Խմբագրիչի հնարավորություններ",
+  "featuresCms": "CMS",
+  "featuresEditor": "Խմբագրիչ",
   "import": "Ներմուծում",
   "exportPage": "Արտահանել այս էջը",
   "exportSite": "Արտահանել այս կայքը",
@@ -102,5 +105,7 @@
   "leaveDescription": "Եթե հիմա լքեք, այս փոփոխությունները կկորչեն, եթե նախ չպահպանեք։",
   "stay": "Մնալ",
   "discardAndLeave": "Չեղարկել և լքել",
-  "saveAndLeave": "Պահպանել և լքել"
+  "saveAndLeave": "Պահպանել և լքել",
+  "toolbar": "Գործիքագոտի",
+  "siteInfo": "Կայքի տվյալներ"
 }

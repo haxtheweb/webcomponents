@@ -4,7 +4,59 @@
     "description": "Видео һәм аудио плеерларны «плеер + ян панель» макетында күрсәтүче уйнату исемлеге."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Титул карточкасы башлыгы",
+        "description": "Титул карточкасын күрсәтә; ул кирәк булмаса, башлыкны, текстны һәм рәсемне буш калдырыгыз."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Титул карточкасы тексты"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Титул карточкасы рәсеме"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Титул карточкасы рәсеменең тасвирламасы",
+        "description": "Рәсемдә нәрсә күрсәтелгән; бизәк кенә булса, буш."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Титул карточкасы төймәсе",
+        "description": "Буш булса — «Башлыйк»."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Ахыргы карточка башлыгы",
+        "description": "Ахыргы карточканы күрсәтә; ул кирәк булмаса, башлыкны, текстны һәм рәсемне буш калдырыгыз."
+      },
+      {
+        "property": "endCardText",
+        "title": "Ахыргы карточка тексты"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Ахыргы карточка рәсеме"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Ахыргы карточка рәсеменең тасвирламасы",
+        "description": "Рәсемдә нәрсә күрсәтелгән; бизәк кенә булса, буш."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Ахыргы карточка сылтамасы",
+        "description": "Аннары кая барырга. Буш булса: төймә плейлистны яңадан башлый."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Ахыргы карточка төймәсе",
+        "description": "Буш булса — сылтама булганда «Дәвам итү», югыйсә «Яңадан башлау»."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

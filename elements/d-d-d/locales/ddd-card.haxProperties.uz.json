@@ -33,9 +33,19 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "Gorizontal",
+        "description": "Rasmni matn ustiga emas, yoniga joylashtirish."
+      },
+      {
+        "property": "clickable",
+        "title": "Butun karta havola",
+        "description": "Butun kartani havolaga aylantirish va tugmani yashirish. Havola kerak."
+      },
+      {
         "property": "label",
         "title": "Yorliq",
-        "description": "Tugma yorligʻi."
+        "description": "Tugma yorlig‘i."
       },
       {
         "property": "noArrow",
@@ -44,38 +54,14 @@
       },
       {
         "property": "target",
-        "title": "Havola: target",
+        "title": "Havola: nishon",
         "description": "Havolani qayerda ochish.",
         "options": {
           "": "Shu oyna",
           "_blank": "Yangi oyna - _blank",
-          "_top": "Yuqori oyna - _top",
+          "_top": "Eng yuqori oyna - _top",
           "_parent": "Ota oyna - _parent"
         }
-      },
-      {
-        "title": "Strelkasiz",
-        "description": "Tugma strelkasini yashirish."
-      },
-      {
-        "title": "Havola: nishon",
-        "description": "Havolani qayerda ochish.",
-        "options": {
-          "": "O‘sha oyna",
-          "_blank": "Yangi oyna - _blank",
-          "_top": "Yuqori oyna - _top",
-          "_parent": "Ota oyna - _parent"
-        }
-      },
-      {
-        "property": "horizontal",
-        "title": "Gorizontal",
-        "description": "Rasmni matn ustiga emas, uning yoniga joylashtirish."
-      },
-      {
-        "property": "clickable",
-        "title": "Butun karta havola",
-        "description": "Butun kartani havolaga aylantirish va tugmani yashirish. Havola kerak."
       }
     ],
     "developer": [

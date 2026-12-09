@@ -7,6 +7,8 @@
   "appearanceDescription": "Thema, lliwiau a rhanbarthau",
   "structure": "Strwythur",
   "structureDescription": "Ychwanegu, aildrefnu a nythu tudalennau",
+  "trash": "Sbwriel",
+  "trashDescription": "Adfer tudalennau a ddilëwyd yn y 30 diwrnod diwethaf",
   "content": "Cynnwys",
   "contentDescription": "Chwilio, hidlo a rhoi yn lle ar draws tudalennau",
   "reports": "Dangosfwrdd",
@@ -45,6 +47,7 @@
   "palette": "Palet",
   "branding": "Brandio",
   "regions": "Rhanbarthau",
+  "regionsDescription": "Beth mae pob rhanbarth yn ei ddangos, a ble",
   "aboutCommunity": "HAX a'r gymuned",
   "aboutTutorials": "Tiwtorialau a chanllawiau",
   "aboutApi": "Dolenni API",
@@ -53,8 +56,8 @@
   "viewsShow": "Dangos",
   "viewsFilter": "Hidlo",
   "viewsSort": "Trefnu",
-  "featuresCms": "Nodweddion CMS",
-  "featuresEditor": "Nodweddion golygydd",
+  "featuresCms": "CMS",
+  "featuresEditor": "Golygydd",
   "import": "Mewnforio",
   "exportPage": "Allforio'r dudalen hon",
   "exportSite": "Allforio'r wefan hon",
@@ -102,5 +105,7 @@
   "leaveDescription": "Os gadewch nawr, bydd y newidiadau hyn yn cael eu colli oni bai eich bod yn eu cadw yn gyntaf.",
   "stay": "Aros",
   "discardAndLeave": "Gwaredu a gadael",
-  "saveAndLeave": "Cadw a gadael"
+  "saveAndLeave": "Cadw a gadael",
+  "toolbar": "Bar offer",
+  "siteInfo": "Gwybodaeth y wefan"
 }

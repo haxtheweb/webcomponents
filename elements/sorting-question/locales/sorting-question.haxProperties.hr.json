@@ -11,26 +11,18 @@
         "description": "Zaglavlje pitanja."
       },
       {
-        "property": "answers",
-        "title": "Odgovori",
-        "description": "Redoslijed odgovora određuje ispravan slijed.",
+        "property": "layout",
+        "title": "Raspored",
+        "description": "Popis: odgovori složeni u retke. Slikovne kartice: red kartica koji se prelama, svaka sa svojom slikom i gumbima za pomicanje ranije / kasnije.",
         "options": {
           "": "Popis",
           "cards": "Slikovne kartice"
         }
       },
       {
+        "property": "answers",
         "title": "Odgovori",
         "description": "Redoslijed odgovora određuje točan slijed."
-      },
-      {
-        "property": "layout",
-        "title": "Raspored",
-        "description": "Popis: odgovori složeni u retke. Kartice sa slikama: niz kartica koji se prelama, svaka sa svojom slikom i gumbima za pomicanje ranije / kasnije.",
-        "options": {
-          "": "Popis",
-          "cards": "Kartice sa slikama"
-        }
       }
     ],
     "advanced": [

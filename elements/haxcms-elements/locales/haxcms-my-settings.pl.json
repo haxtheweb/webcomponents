@@ -1,0 +1,15 @@
+{
+  "mySettings": "Moje ustawienia",
+  "views": "Pokaż",
+  "character": "Postać",
+  "privacy": "Prywatność",
+  "savedOnThisBrowser": "Zapisane w tej przeglądarce",
+  "save": "Zapisz",
+  "cancel": "Anuluj",
+  "characterSaved": "Postać zapisana.",
+  "withdrawConfirm": "Wycofać wszystkie wybory dotyczące prywatności?",
+  "withdrawDetail": "Każda usługa znów najpierw zapyta: filmy, mapy i inne osadzone treści ponownie zapytają przed załadowaniem.",
+  "withdrawAll": "Wycofaj wszystkie wybory",
+  "privacyWithdrawn": "Wybory dotyczące prywatności wycofane. Każda usługa zapyta ponownie.",
+  "settingsCleared": "Zapisane ustawienia wyczyszczone. HAX w tej przeglądarce wrócił do stanu początkowego."
+}

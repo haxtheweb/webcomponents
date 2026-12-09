@@ -4,7 +4,59 @@
     "description": "დასაკრავი სია, რომელიც ვიდეო და აუდიო პლეერებს აჩვენებს პლეერისა და გვერდითი ზოლის განლაგებით."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "სატიტულო ბარათის სათაური",
+        "description": "აჩვენებს სატიტულო ბარათს; თუ არ გჭირდებათ, სათაური, ტექსტი და სურათი ცარიელი დატოვეთ."
+      },
+      {
+        "property": "titleCardText",
+        "title": "სატიტულო ბარათის ტექსტი"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "სატიტულო ბარათის სურათი"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "სატიტულო ბარათის სურათის აღწერა",
+        "description": "რას აჩვენებს სურათი; ცარიელი, როცა დეკორატიულია."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "სატიტულო ბარათის ღილაკი",
+        "description": "ცარიელის შემთხვევაში „დავიწყოთ“."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "ბოლო ბარათის სათაური",
+        "description": "აჩვენებს ბოლო ბარათს; თუ არ გჭირდებათ, სათაური, ტექსტი და სურათი ცარიელი დატოვეთ."
+      },
+      {
+        "property": "endCardText",
+        "title": "ბოლო ბარათის ტექსტი"
+      },
+      {
+        "property": "endCardImage",
+        "title": "ბოლო ბარათის სურათი"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "ბოლო ბარათის სურათის აღწერა",
+        "description": "რას აჩვენებს სურათი; ცარიელი, როცა დეკორატიულია."
+      },
+      {
+        "property": "endCardLink",
+        "title": "ბოლო ბარათის ბმული",
+        "description": "სად წავიდეთ შემდეგ. ცარიელი: ღილაკი დასაკრავ სიას თავიდან იწყებს."
+      },
+      {
+        "property": "endCardAction",
+        "title": "ბოლო ბარათის ღილაკი",
+        "description": "ცარიელის შემთხვევაში „გაგრძელება“ ბმულით, სხვა შემთხვევაში „თავიდან დაწყება“."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

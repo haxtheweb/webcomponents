@@ -6,8 +6,8 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "ርዕስ",
+        "property": "title",
+        "title": "title",
         "description": "ከኮርሱ ሞዴል በላይ የሚታይ ርዕስ።"
       },
       {
@@ -18,24 +18,23 @@
       {
         "property": "alt",
         "title": "alt",
-        "description": "ማየት ለማይችሉ ሰዎች የ3D ሞዴሉን ይግለጹ።"
+        "description": "3D ሞዴሉን ማየት ለማይችሉ ሰዎች ይግለጹት።"
       },
       {
+        "slot": "",
         "title": "የመረጃ ቦታ"
       },
       {
+        "slot": "detail",
         "title": "የዝርዝሮች ቦታ"
       },
       {
-        "title": "የእነማ ቦታ"
+        "slot": "animation",
+        "title": "የአኒሜሽን ቦታ"
       },
       {
-        "title": "የዕውቀት ፈተና ቦታ"
-      },
-      {
-        "property": "title",
-        "title": "ርዕስ",
-        "description": "ከኮርስ ሞዴሉ በላይ የሚታይ ርዕስ።"
+        "slot": "check",
+        "title": "የእውቀት ማረጋገጫ ቦታ"
       }
     ],
     "advanced": [

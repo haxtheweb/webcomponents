@@ -13,7 +13,7 @@
       {
         "property": "statement",
         "title": "İfade",
-        "description": "Sözcükleri işaretleme etkileşimine dönüştürülecek ifade."
+        "description": "Her boşluğun [köşeli parantez] içinde olduğu cümle; bir boşluk birkaç kelime içerebilir. Kabul edilen yanıtlar arasında ~ ([büyük~iri]), açılır menü seçenekleri arasında | kullanın; doğru olan önce gelir ([doğru|yanlış|bu da yanlış])."
       }
     ],
     "advanced": [

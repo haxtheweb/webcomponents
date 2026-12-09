@@ -11,9 +11,28 @@
         "description": "Demetu .pptx-dosieron kaj ĝi aŭtomate konvertiĝos al lumbilda prezentaĵo. La kampo estas agordita al la vojo de la rezulta deck.json."
       },
       {
+        "property": "narration",
+        "title": "Rakontado",
+        "description": "Registru aŭ alŝutu tion, kion vi diras super ĉiu lumbildo, kun nedeviga WebVTT-subtekstdosiero. Lasu lumbildon malplena, se ĝi klarigas sin mem."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Sekundoj sur lumbildoj sen rakontado",
+        "description": "Kiom longe lumbildo sen registraĵo restas montrata dum la prelego ludas. 10 se lasita malplena."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Aranĝo de rakontado",
+        "description": "Kie sidas la rakonta ludilo: sub la lumbildo, aŭ apud ĝi sur larĝaj ekranoj kaj en plenekrana reĝimo. Lernantoj povas ŝanĝi ĝin per Aranĝo.",
+        "options": {
+          "below": "Sub la lumbildo",
+          "side": "Apud la lumbildo"
+        }
+      },
+      {
         "property": "deckId",
-        "title": "Identigilo de la prezentaĵo",
-        "description": "Necesa nur kiam paĝo enhavas pli ol unu prezentaĵon, por ke lumbildaj ligiloj restu distingeblaj"
+        "title": "Identigilo de prezentaĵo",
+        "description": "Necesa nur kiam paĝo enhavas pli ol unu prezentaĵon, por ke lumbildaj ligiloj restu malsamaj"
       }
     ],
     "advanced": [

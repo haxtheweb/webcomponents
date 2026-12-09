@@ -7,6 +7,8 @@
   "appearanceDescription": "Tema, barve in območja",
   "structure": "Struktura",
   "structureDescription": "Dodajanje, preurejanje in gnezdenje strani",
+  "trash": "Koš",
+  "trashDescription": "Obnovi strani, izbrisane v zadnjih 30 dneh",
   "content": "Vsebina",
   "contentDescription": "Iskanje, filtriranje in zamenjava po straneh",
   "reports": "Nadzorna plošča",
@@ -45,6 +47,7 @@
   "palette": "Paleta",
   "branding": "Blagovna znamka",
   "regions": "Območja",
+  "regionsDescription": "Kaj prikazuje posamezno območje in kje",
   "aboutCommunity": "HAX in skupnost",
   "aboutTutorials": "Vadnice in navodila",
   "aboutApi": "Povezave API",
@@ -53,8 +56,8 @@
   "viewsShow": "Pokaži",
   "viewsFilter": "Filtriraj",
   "viewsSort": "Razvrsti",
-  "featuresCms": "Funkcije CMS",
-  "featuresEditor": "Funkcije urejevalnika",
+  "featuresCms": "CMS",
+  "featuresEditor": "Urejevalnik",
   "import": "Uvoz",
   "exportPage": "Izvozi to stran",
   "exportSite": "Izvozi to spletno mesto",
@@ -102,5 +105,7 @@
   "leaveDescription": "Če zdaj zapustite, bodo te spremembe izgubljene, razen če jih najprej shranite.",
   "stay": "Ostani",
   "discardAndLeave": "Zavrzi in zapusti",
-  "saveAndLeave": "Shrani in zapusti"
+  "saveAndLeave": "Shrani in zapusti",
+  "toolbar": "Orodna vrstica",
+  "siteInfo": "Podatki o spletnem mestu"
 }

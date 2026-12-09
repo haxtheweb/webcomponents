@@ -13,7 +13,7 @@
       {
         "property": "statement",
         "title": "Pohimi",
-        "description": "Pohimi që do të shndërrohet në ndërveprimin e shënimit të fjalëve."
+        "description": "Fjali me çdo boshllëk në [kllapa katrore]; një boshllëk mund të mbajë disa fjalë. Përdorni ~ midis përgjigjeve të pranuara ([i madh~i stërmadh]) dhe | midis opsioneve të listës rënëse, të saktën të parën ([e saktë|e gabuar|gjithashtu e gabuar])."
       }
     ],
     "advanced": [

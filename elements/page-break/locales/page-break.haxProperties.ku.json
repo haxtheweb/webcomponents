@@ -70,6 +70,11 @@
         "description": "Rûpelên neweşandî ji bikarhênerên dawî re veşartî ne."
       },
       {
+        "property": "hideInMenu",
+        "title": "Di menuyê de veşêre",
+        "description": "Vê rûpelê ji menu û navîgasyonê derxe. Berevajî rakirina weşanê, rûpel giştî dimîne û ji bo her kesê ku URL'ya wê heye vedibe."
+      },
+      {
         "property": "locked",
         "title": "Rûpelê kilît bike",
         "description": "Hemû hêmanên li ser vê rûpelê kilît bike an veke."
@@ -85,27 +90,42 @@
         "description": "Slug a URL ji bo vê rûpelê."
       },
       {
+        "property": "description",
+        "title": "Danasîn",
+        "description": "Danasîna ku di berhevokan û baştirkirina motorên lêgerînê de tê bikaranîn."
+      },
+      {
         "property": "image",
         "title": "Medya",
         "description": "Medyaya ku rûpelê temsîl dike, di hin mijar û dîtinan de tê bikaranîn."
       },
       {
-        "property": "parent",
-        "title": "Dêûbav",
-        "description": "Rêya rûpela dêûbav."
+        "property": "hideTitle",
+        "title": "Sernavê rûpelê veşêre",
+        "description": "Sernavê rûpelê bi xwerû tê nîşandan. Dema rûpel bi sernavê xwe dest pê dike, wekî hero, wê veşêre."
+      },
+      {
+        "property": "icon",
+        "title": "Îkon",
+        "description": "Îkona ku li malperê bi vê rûpelê ve girêdayî ye."
+      },
+      {
+        "property": "accentColor",
+        "title": "Rengê berbiçav",
+        "description": "Rengê ku li malperê bi vê rûpelê ve girêdayî ye."
       },
       {
         "property": "noderefs",
         "title": "Naveroka têkildar",
         "description": "Rûpelên bi vê rûpelê re têkildar."
+      },
+      {
+        "property": "parent",
+        "title": "Dêûbav",
+        "description": "Rêya rûpela dêûbav."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Danasîn",
-        "description": "Danasîna ku di berhevokan û SEO de tê bikaranîn."
-      },
       {
         "property": "entityType",
         "title": "Cureyê Hebûnê",
@@ -113,9 +133,24 @@
         "options": {
           "page": "Rûpel (xwerû)",
           "taxonomy": "Taksonomî",
-          "taxonomyTerm": "Têgeha Taksonomiyê",
+          "taxonomyTerm": "Têgeha taksonomiyê",
           "region": "Herêm"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Mijara rûpelê",
+        "description": "Mijarê tenê ji bo vê rûpelê biguherîne."
+      },
+      {
+        "property": "author",
+        "title": "Nivîskar",
+        "description": "Navê bikarhêner ê kesê dawî ku ev rûpel guhertiye."
+      },
+      {
+        "property": "description",
+        "title": "Danasîn",
+        "description": "Danasîna ku di berhevokan û SEO de tê bikaranîn."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Rêz",
         "description": "Rêz li gorî rûpelên xwişk."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Mijara rûpelê",
-        "description": "Mijarê tenê ji bo vê rûpelê biguherîne."
-      },
-      {
-        "property": "author",
-        "title": "Nivîskar",
-        "description": "Navê bikarhêner ê kesê dawî ku ev rûpel guhertiye."
       }
     ]
   }

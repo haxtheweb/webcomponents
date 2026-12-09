@@ -13,7 +13,7 @@
       {
         "property": "statement",
         "title": "Enunciat",
-        "description": "Enunciat que es convertirà en la interacció de marcar les paraules."
+        "description": "Frase amb cada buit entre [claudàtors]; un buit pot contenir diverses paraules. Fes servir ~ entre les respostes acceptades ([gran~enorme]) i | entre les opcions del desplegable, la correcta primer ([correcta|incorrecta|també incorrecta])."
       }
     ],
     "advanced": [

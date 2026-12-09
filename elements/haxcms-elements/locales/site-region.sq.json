@@ -1,0 +1,11 @@
+{
+  "header": "Kreu",
+  "sidebarFirst": "Shiriti anësor i parë",
+  "sidebarSecond": "Shiriti anësor i dytë",
+  "contentTop": "Mbi përmbajtjen",
+  "contentBottom": "Nën përmbajtjen",
+  "footerPrimary": "Fundi i faqes",
+  "footerSecondary": "Fundi i dytë i faqes",
+  "editRegion": "Redakto {region}",
+  "addToRegion": "Shto te {region}"
+}

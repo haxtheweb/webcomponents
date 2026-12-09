@@ -236,5 +236,12 @@
   "updates": "Uppdateringar",
   "uploaded": "Uppladdad",
   "uploads": "Uppladdningar",
-  "warningsCount": "{count} varningar"
+  "warningsCount": "{count} varningar",
+  "extend": "Utöka",
+  "plugins": "Tillägg",
+  "pluginsDescription": "Slå på och av tillägg",
+  "pluginsIntro": "Tillägg lägger till funktioner i HAXcms. Att slå på ett slår också på det som det kräver; du granskar varje ändring innan den sparas.",
+  "suppliers": "Leverantörer",
+  "suppliersDescription": "Installera från betrodda leverantörer",
+  "suppliersIntro": "Betrodda platser att installera tillägg, Kits och teman från, och vad de erbjuder."
 }

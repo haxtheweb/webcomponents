@@ -33,49 +33,35 @@
     ],
     "advanced": [
       {
-        "property": "label",
-        "title": "Lepili",
-        "description": "Lepili o ke pihi."
-      },
-      {
-        "property": "noArrow",
-        "title": "ʻAʻohe Pua",
-        "description": "E hūnā i ka pua o ke pihi."
-      },
-      {
-        "property": "target",
-        "title": "Loulou: pahuhopu",
-        "description": "Ka wahi e wehe ai i ka loulou.",
-        "options": {
-          "": "Puka aniani like",
-          "_blank": "Puka aniani hou - _blank",
-          "_top": "Puka aniani luna - _top",
-          "_parent": "Puka aniani makua - _parent"
-        }
-      },
-      {
-        "title": "ʻAʻohe pua",
-        "description": "Hūnā i ka pua o ke pihi."
-      },
-      {
-        "title": "Loulou: pahuhopu",
-        "description": "Ma hea e wehe ai i ka loulou.",
-        "options": {
-          "": "Pukaaniani like",
-          "_blank": "Pukaaniani hou - _blank",
-          "_top": "Pukaaniani luna - _top",
-          "_parent": "Pukaaniani makua - _parent"
-        }
-      },
-      {
         "property": "horizontal",
-        "title": "Ākea",
+        "title": "Moe",
         "description": "E kau i ke kiʻi ma ka ʻaoʻao o ka kikokikona ma kahi o ma luna."
       },
       {
         "property": "clickable",
         "title": "ʻO ke kāleka holoʻokoʻa ka loulou",
-        "description": "E hoʻolilo i ke kāleka holoʻokoʻa i loulou a hūnā i ke pihi. Pono he loulou."
+        "description": "E hoʻolilo i ke kāleka holoʻokoʻa i loulou a hūnā i ka pihi. Pono he loulou."
+      },
+      {
+        "property": "label",
+        "title": "Lepili",
+        "description": "Lepili pihi."
+      },
+      {
+        "property": "noArrow",
+        "title": "ʻAʻohe pua",
+        "description": "Hūnā i ka pua o ka pihi."
+      },
+      {
+        "property": "target",
+        "title": "Loulou: pahuhopu",
+        "description": "Ma hea e wehe ai i ka loulou.",
+        "options": {
+          "": "Ka puka aniani hoʻokahi",
+          "_blank": "Puka aniani hou - _blank",
+          "_top": "Puka aniani kiʻekiʻe - _top",
+          "_parent": "Puka aniani makua - _parent"
+        }
       }
     ],
     "developer": [

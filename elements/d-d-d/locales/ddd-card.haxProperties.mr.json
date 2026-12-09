@@ -33,49 +33,35 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "आडवे",
+        "description": "प्रतिमा मजकुराच्या वर ठेवण्याऐवजी त्याच्या बाजूला ठेवा."
+      },
+      {
+        "property": "clickable",
+        "title": "संपूर्ण कार्ड हाच दुवा",
+        "description": "संपूर्ण कार्ड दुवा बनवा आणि बटण लपवा. दुवा आवश्यक आहे."
+      },
+      {
         "property": "label",
         "title": "लेबल",
-        "description": "बटणाचे लेबल."
+        "description": "बटण लेबल."
       },
       {
         "property": "noArrow",
         "title": "बाण नाही",
-        "description": "बटणावरील बाण लपवा."
+        "description": "बटणाचा बाण लपवा."
       },
       {
         "property": "target",
-        "title": "लिंक: लक्ष्य",
-        "description": "लिंक कुठे उघडायची.",
+        "title": "दुवा: लक्ष्य",
+        "description": "दुवा कुठे उघडायचा.",
         "options": {
-          "": "त्याच विंडोमध्ये",
+          "": "तीच विंडो",
           "_blank": "नवीन विंडो - _blank",
           "_top": "सर्वात वरची विंडो - _top",
           "_parent": "मूळ विंडो - _parent"
         }
-      },
-      {
-        "title": "बाण नाही",
-        "description": "बटणावरील बाण लपवा."
-      },
-      {
-        "title": "दुवा: लक्ष्य",
-        "description": "दुवा कुठे उघडायचा.",
-        "options": {
-          "": "त्याच विंडोमध्ये",
-          "_blank": "नवीन विंडो - _blank",
-          "_top": "सर्वोच्च विंडो - _top",
-          "_parent": "मूळ विंडो - _parent"
-        }
-      },
-      {
-        "property": "horizontal",
-        "title": "आडवे",
-        "description": "प्रतिमा मजकुराच्या वर न ठेवता बाजूला ठेवा."
-      },
-      {
-        "property": "clickable",
-        "title": "संपूर्ण कार्ड हीच लिंक",
-        "description": "संपूर्ण कार्ड लिंक बनवा आणि बटण लपवा. लिंक आवश्यक."
       }
     ],
     "developer": [

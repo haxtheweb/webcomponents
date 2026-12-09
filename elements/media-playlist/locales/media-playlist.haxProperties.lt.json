@@ -4,7 +4,59 @@
     "description": "Grojaraštis, pateikiantis vaizdo ir garso grotuvus grotuvo ir šoninės juostos išdėstymu."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Titulinės kortelės antraštė",
+        "description": "Rodo titulinę kortelę; palikite antraštę, tekstą ir vaizdą tuščius, jei jos nereikia."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Titulinės kortelės tekstas"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Titulinės kortelės vaizdas"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Titulinės kortelės vaizdo aprašymas",
+        "description": "Ką vaizdas rodo; tuščia, jei jis dekoratyvinis."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Titulinės kortelės mygtukas",
+        "description": "Tuščias reiškia „Pradėkime“."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Pabaigos kortelės antraštė",
+        "description": "Rodo pabaigos kortelę; palikite antraštę, tekstą ir vaizdą tuščius, jei jos nereikia."
+      },
+      {
+        "property": "endCardText",
+        "title": "Pabaigos kortelės tekstas"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Pabaigos kortelės vaizdas"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Pabaigos kortelės vaizdo aprašymas",
+        "description": "Ką vaizdas rodo; tuščia, jei jis dekoratyvinis."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Pabaigos kortelės nuoroda",
+        "description": "Kur eiti toliau. Tuščia: mygtukas pradeda grojaraštį iš naujo."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Pabaigos kortelės mygtukas",
+        "description": "Tuščias reiškia „Tęsti“, jei yra nuoroda, kitaip „Pradėti iš naujo“."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

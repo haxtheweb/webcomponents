@@ -236,5 +236,12 @@
   "updates": "アップデート",
   "uploaded": "アップロード済み",
   "uploads": "アップロード",
-  "warningsCount": "警告 {count} 件"
+  "warningsCount": "警告 {count} 件",
+  "extend": "拡張",
+  "plugins": "プラグイン",
+  "pluginsDescription": "プラグインのオン/オフ",
+  "pluginsIntro": "プラグインは HAXcms に機能を追加します。プラグインをオンにすると、必要なものもオンになります。すべての変更は保存前に確認できます。",
+  "suppliers": "サプライヤー",
+  "suppliersDescription": "信頼済みサプライヤーからインストール",
+  "suppliersIntro": "プラグイン、Kit、テーマをインストールできる信頼済みの提供元と、その提供内容。"
 }

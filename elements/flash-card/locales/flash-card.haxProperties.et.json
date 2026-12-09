@@ -25,7 +25,7 @@
       {
         "property": "imgKeyword",
         "title": "Pildi märksõna",
-        "description": "Juhusliku pildi märksõna. Pildi allikas alistab selle."
+        "description": "Sõna, mis kuvatakse kohatäitepildil, kui pildiallikat pole. Pildiallikas kirjutab selle üle."
       },
       {
         "property": "typeOfAction",

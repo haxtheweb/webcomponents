@@ -25,7 +25,7 @@
       {
         "property": "imgKeyword",
         "title": "图像关键词",
-        "description": "随机图像关键词。会被图像来源覆盖。"
+        "description": "没有图片来源时，显示在占位图片上的文字。设置了图片来源时以其为准。"
       },
       {
         "property": "typeOfAction",

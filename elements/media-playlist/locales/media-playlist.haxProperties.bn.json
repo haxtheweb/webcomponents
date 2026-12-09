@@ -4,7 +4,59 @@
     "description": "একটি প্লেলিস্ট যা ভিডিও ও অডিও প্লেয়ারকে প্লেয়ার + সাইডবার বিন্যাসে উপস্থাপন করে।"
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "টাইটেল কার্ডের শিরোনাম",
+        "description": "টাইটেল কার্ড দেখায়; কোনোটি না চাইলে শিরোনাম, টেক্সট ও ছবি খালি রাখুন।"
+      },
+      {
+        "property": "titleCardText",
+        "title": "টাইটেল কার্ডের টেক্সট"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "টাইটেল কার্ডের ছবি"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "টাইটেল কার্ডের ছবির বর্ণনা",
+        "description": "ছবিতে কী দেখায়; সাজসজ্জা হলে খালি।"
+      },
+      {
+        "property": "titleCardAction",
+        "title": "টাইটেল কার্ডের বোতাম",
+        "description": "খালি থাকলে \"চলুন শুরু করি\"।"
+      },
+      {
+        "property": "endCardHeading",
+        "title": "শেষ কার্ডের শিরোনাম",
+        "description": "শেষ কার্ড দেখায়; কোনোটি না চাইলে শিরোনাম, টেক্সট ও ছবি খালি রাখুন।"
+      },
+      {
+        "property": "endCardText",
+        "title": "শেষ কার্ডের টেক্সট"
+      },
+      {
+        "property": "endCardImage",
+        "title": "শেষ কার্ডের ছবি"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "শেষ কার্ডের ছবির বর্ণনা",
+        "description": "ছবিতে কী দেখায়; সাজসজ্জা হলে খালি।"
+      },
+      {
+        "property": "endCardLink",
+        "title": "শেষ কার্ডের লিংক",
+        "description": "এরপর কোথায় যাবেন। খালি: বোতামটি প্লেলিস্ট আবার শুরু করে।"
+      },
+      {
+        "property": "endCardAction",
+        "title": "শেষ কার্ডের বোতাম",
+        "description": "খালি থাকলে লিংক সহ \"চালিয়ে যান\", নইলে \"আবার শুরু করুন\"।"
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

@@ -1,0 +1,17 @@
+{
+  "title": "Prijavi manjkajočo stran",
+  "tried": "Naslov, ki ste ga poskusili",
+  "cameFrom": "Od kod ste prišli",
+  "cameFromNone": "Vtipkano ali povezava z drugega spletnega mesta",
+  "pointedAt": "Povezava, ki vas je pripeljala sem",
+  "pointHelp": "Neobvezno: z vklopljeno lečo tapnite povezavo ali element menija, ki ste mu sledili.",
+  "pointNone": "Še nič ni izbrano",
+  "clearPick": "Počisti",
+  "lookingFor": "Kaj ste iskali?",
+  "lookingHelp": "Nekaj besed pomaga tistemu, ki bo to popravil.",
+  "send": "Odpri prijavo na GitHub",
+  "sendHelpSite": "Odpre novo težavo v repozitoriju tega spletnega mesta. Pred pošiljanjem jo lahko pregledate.",
+  "sendHelpHax": "Odpre novo težavo v haxtheweb/issues. Pred pošiljanjem jo lahko pregledate.",
+  "already": "Že prijavljeno?",
+  "picked": "Izbrano: {what}"
+}

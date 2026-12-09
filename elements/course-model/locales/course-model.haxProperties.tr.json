@@ -6,36 +6,35 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "başlık",
-        "description": "Ders modelinin üstünde gösterilen başlık."
+        "property": "title",
+        "title": "title",
+        "description": "Ders modelinin üzerinde gösterilen başlık."
       },
       {
         "property": "src",
-        "title": "kaynak",
-        "description": "Gösterilecek 3B model dosyasının (.glb veya .gltf) adresi."
+        "title": "src",
+        "description": "Gösterilecek 3D model dosyasının (.glb veya .gltf) adresi."
       },
       {
         "property": "alt",
-        "title": "alternatif metin",
-        "description": "3B modeli göremeyen kişiler için açıklayın."
+        "title": "alt",
+        "description": "3D modeli göremeyen kişiler için açıklayın."
       },
       {
+        "slot": "",
         "title": "Bilgi alanı"
       },
       {
+        "slot": "detail",
         "title": "Ayrıntılar alanı"
       },
       {
+        "slot": "animation",
         "title": "Animasyon alanı"
       },
       {
+        "slot": "check",
         "title": "Bilgi Kontrolü alanı"
-      },
-      {
-        "property": "title",
-        "title": "Başlık",
-        "description": "Ders modelinin üstünde gösterilen başlık."
       }
     ],
     "advanced": [

@@ -7,6 +7,8 @@
   "appearanceDescription": "Tema, reňkler we sebitler",
   "structure": "Gurluş",
   "structureDescription": "Sahypalary goş, täzeden tertiple we içine goş",
+  "trash": "Sebet",
+  "trashDescription": "Soňky 30 günde öçürilen sahypalary dikelt",
   "content": "Mazmun",
   "contentDescription": "Sahypalar boýunça gözle, süz we çalyş",
   "reports": "Dolandyryş paneli",
@@ -45,6 +47,7 @@
   "palette": "Palitra",
   "branding": "Brendlemek",
   "regions": "Sebitler",
+  "regionsDescription": "Her sebit näme we nirede görkezýär",
   "aboutCommunity": "HAX we jemgyýet",
   "aboutTutorials": "Okuw gollanmalary we görkezmeler",
   "aboutApi": "API baglanyşyklary",
@@ -53,8 +56,8 @@
   "viewsShow": "Görkez",
   "viewsFilter": "Süz",
   "viewsSort": "Tertiple",
-  "featuresCms": "CMS aýratynlyklary",
-  "featuresEditor": "Redaktor aýratynlyklary",
+  "featuresCms": "CMS",
+  "featuresEditor": "Redaktor",
   "import": "Import et",
   "exportPage": "Bu sahypany eksport et",
   "exportSite": "Bu saýty eksport et",
@@ -102,5 +105,7 @@
   "leaveDescription": "Indi çyksaňyz, ilki saklamasaňyz bu üýtgeşmeler ýitiriler.",
   "stay": "Galmak",
   "discardAndLeave": "Ret et we çyk",
-  "saveAndLeave": "Sakla we çyk"
+  "saveAndLeave": "Sakla we çyk",
+  "toolbar": "Gurallar zolagy",
+  "siteInfo": "Saýt maglumaty"
 }

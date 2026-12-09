@@ -7,6 +7,8 @@
   "appearanceDescription": "Tema, colors i regions",
   "structure": "Estructura",
   "structureDescription": "Afegeix, reordena i imbrica pàgines",
+  "trash": "Paperera",
+  "trashDescription": "Restaura les pàgines suprimides en els darrers 30 dies",
   "content": "Contingut",
   "contentDescription": "Cerca, filtra i substitueix a totes les pàgines",
   "reports": "Tauler",
@@ -45,6 +47,7 @@
   "palette": "Paleta",
   "branding": "Marca",
   "regions": "Regions",
+  "regionsDescription": "Què mostra cada regió, i on",
   "aboutCommunity": "HAX i la comunitat",
   "aboutTutorials": "Tutorials i guies pràctiques",
   "aboutApi": "Enllaços de l'API",
@@ -53,8 +56,8 @@
   "viewsShow": "Mostra",
   "viewsFilter": "Filtra",
   "viewsSort": "Ordena",
-  "featuresCms": "Funcions del CMS",
-  "featuresEditor": "Funcions de l'editor",
+  "featuresCms": "CMS",
+  "featuresEditor": "Editor",
   "import": "Importa",
   "exportPage": "Exporta aquesta pàgina",
   "exportSite": "Exporta aquest lloc",
@@ -102,5 +105,7 @@
   "leaveDescription": "Si surts ara, es perdran aquests canvis tret que els desis primer.",
   "stay": "Queda't",
   "discardAndLeave": "Descarta i surt",
-  "saveAndLeave": "Desa i surt"
+  "saveAndLeave": "Desa i surt",
+  "toolbar": "Barra d'eines",
+  "siteInfo": "Informació del lloc"
 }

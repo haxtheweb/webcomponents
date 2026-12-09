@@ -47,5 +47,6 @@
   "fieldAddress": "Adress",
   "editPageDetails": "Redigera siddetaljer",
   "gotIt": "Uppfattat",
-  "pageDetailsAnnounce": "Redigeringsläge. Siddetaljerna visas nu mellan titeln och innehållet. Markera dem för att ändra titel, status, lås, taggar och adress."
+  "pageDetailsAnnounce": "Redigeringsläge. Siddetaljerna visas nu mellan titeln och innehållet. Markera dem för att ändra titel, status, lås, taggar och adress.",
+  "savePageAsTemplate": "Spara sidan som mall"
 }

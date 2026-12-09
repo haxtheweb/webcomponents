@@ -11,9 +11,28 @@
         "description": "Slepp eini .pptx-fílu, og hon verður sjálvvirkandi umskapað til eina rennimyndaframløgu. Teigurin verður settur til slóðina á deck.json, sum kemur burturúr."
       },
       {
+        "property": "narration",
+        "title": "Upplestur",
+        "description": "Tak upp ella legg upp tað, tú sigur yvir hvørja glæru, við valfríari WebVTT-tekstingarfílu. Lat eina glæru vera tóma, um hon greiðir seg sjálv."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Sekund á glærum uttan frásøgn",
+        "description": "Hvussu leingi ein glæra uttan upptøku verður verandi, tá fyrilesturin spælir. 10, um tómt."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Uppseting av frásøgn",
+        "description": "Hvar frásagnarspælarin er: undir glæruni, ella við síðuna av henni á breiðum skíggjum og í fullum skíggja. Lærandi kunnu broyta tað frá Uppseting.",
+        "options": {
+          "below": "Undir glæruni",
+          "side": "Við síðuna av glæruni"
+        }
+      },
+      {
         "property": "deckId",
-        "title": "Framløgu-ID",
-        "description": "Bert neyðugt, tá ið ein síða hevur fleiri enn eina framløgu, so at leinkini til rennimyndirnar verða ymisk"
+        "title": "Framløgu-id",
+        "description": "Bert neyðugt, tá ein síða hevur fleiri enn eina framløgu, so glæruleinkini verða ymisk"
       }
     ],
     "advanced": [

@@ -11,9 +11,28 @@
         "description": "Přetáhněte soubor .pptx a automaticky se převede na prezentaci. Pole se nastaví na cestu k výslednému souboru deck.json."
       },
       {
+        "property": "narration",
+        "title": "Mluvený komentář",
+        "description": "Nahrajte záznam nebo vložte soubor s tím, co ke každému snímku říkáte, s volitelným souborem titulků WebVTT. Snímek, který mluví sám za sebe, nechte prázdný."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Sekundy na snímcích bez komentáře",
+        "description": "Jak dlouho zůstane snímek bez nahrávky zobrazen při přehrávání přednášky. Pokud je prázdné, 10."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Rozložení komentáře",
+        "description": "Kde je přehrávač komentáře: pod snímkem, nebo vedle něj na širokých obrazovkách a v režimu celé obrazovky. Studenti to mohou změnit v Rozložení.",
+        "options": {
+          "below": "Pod snímkem",
+          "side": "Vedle snímku"
+        }
+      },
+      {
         "property": "deckId",
         "title": "ID prezentace",
-        "description": "Potřebné jen tehdy, když stránka obsahuje více prezentací, aby odkazy na snímky zůstaly jedinečné"
+        "description": "Potřeba jen tehdy, když stránka obsahuje více prezentací, aby odkazy na snímky zůstaly odlišné"
       }
     ],
     "advanced": [

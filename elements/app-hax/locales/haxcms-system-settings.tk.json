@@ -236,5 +236,12 @@
   "updates": "Täzelenmeler",
   "uploaded": "Ýüklenen",
   "uploads": "Ýüklemeler",
-  "warningsCount": "{count} duýduryş"
+  "warningsCount": "{count} duýduryş",
+  "extend": "Giňelt",
+  "plugins": "Pluginler",
+  "pluginsDescription": "Pluginleri aç we öçür",
+  "pluginsIntro": "Pluginler HAXcms-e aýratynlyklar goşýar. Birini açmak onuň talap edýänlerini hem açýar; her üýtgeşmäni ýatda saklamazdan öň gözden geçirýärsiňiz.",
+  "suppliers": "Üpjünçiler",
+  "suppliersDescription": "Ynamdar üpjünçilerden gurna",
+  "suppliersIntro": "Pluginleri, Kitleri we temalary gurnamak üçin ynamdar ýerler we olaryň hödürleýänleri."
 }

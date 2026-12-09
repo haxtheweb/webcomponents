@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "Slika",
+        "description": "SVG slika na koju upućuju aktivne točke."
+      },
+      {
         "property": "label",
         "title": "Oznaka",
-        "description": "Oznaka slikovne karte."
+        "description": "Oznaka za mapu slike."
       },
       {
         "property": "hotspotDetails",
-        "title": "Pojedinosti žarišnih točaka",
-        "description": "Interaktivne žarišne točke na slikovnoj karti."
-      },
-      {
-        "title": "Pojedinosti točaka",
-        "description": "Interaktivne točke na slikovnoj karti."
-      },
-      {
-        "property": "src",
-        "title": "Slika",
-        "description": "SVG slika na koju upućuju aktivna područja."
+        "title": "Pojedinosti aktivne točke",
+        "description": "Interaktivne aktivne točke na mapi slike."
       }
     ]
   }

@@ -20,6 +20,33 @@
         "title": "Lățime",
         "description": "Lățimea iframe-ului."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Permite formulare",
+        "description": "Permite paginii încorporate să trimită formulare."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Permite ferestre pop-up",
+        "description": "Permite paginii încorporate să deschidă ferestre pop-up și file noi."
+      },
+      {
+        "property": "allowModals",
+        "title": "Permite dialoguri",
+        "description": "Permite paginii încorporate să afișeze dialoguri de alertă, confirmare și imprimare."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Permite descărcări",
+        "description": "Permite paginii încorporate să descarce fișiere."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Permite aplicațiile de pe acest computer",
+        "description": "Permite paginii încorporate să ceară acces la aplicații de pe computerul sau rețeaua vizitatorului, cum ar fi un AI local. Browserul îl întreabă mai întâi pe vizitator."
+      }
     ]
   }
 }

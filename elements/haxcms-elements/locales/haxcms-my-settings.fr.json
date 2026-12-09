@@ -1,0 +1,15 @@
+{
+  "mySettings": "Mes paramètres",
+  "views": "Afficher",
+  "character": "Personnage",
+  "privacy": "Confidentialité",
+  "savedOnThisBrowser": "Enregistré dans ce navigateur",
+  "save": "Enregistrer",
+  "cancel": "Annuler",
+  "characterSaved": "Personnage enregistré.",
+  "withdrawConfirm": "Retirer tous les choix de confidentialité ?",
+  "withdrawDetail": "Chaque service recommence à demander d'abord : les vidéos, cartes et autres contenus intégrés redemandent avant de se charger.",
+  "withdrawAll": "Retirer tous les choix",
+  "privacyWithdrawn": "Choix de confidentialité retirés. Chaque service redemandera.",
+  "settingsCleared": "Paramètres enregistrés effacés. HAX est revenu à son état de départ dans ce navigateur."
+}

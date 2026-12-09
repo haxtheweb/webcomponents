@@ -236,5 +236,12 @@
   "updates": "Musuqchaykuna",
   "uploaded": "Wichachisqa",
   "uploads": "Wichachiykuna",
-  "warningsCount": "{count} willakuykuna"
+  "warningsCount": "{count} willakuykuna",
+  "extend": "Mast'ariy",
+  "plugins": "Pluginkuna",
+  "pluginsDescription": "Pluginkunata hap'ichiy wañuchiypas",
+  "pluginsIntro": "Pluginkunam HAXcms-man ruraykunata yapan. Hukta hap'ichispaqa munasqantapas hap'ichinmi; sapa tikraytam qhawanki manaraq waqaychakuchkaptin.",
+  "suppliers": "Quqkuna",
+  "suppliersDescription": "Confiakuna quqkunamanta churay",
+  "suppliersIntro": "Pluginkunata, Kitskunata, temakunatapas churanapaq confiakuna maykuna, ima qusqankupas."
 }

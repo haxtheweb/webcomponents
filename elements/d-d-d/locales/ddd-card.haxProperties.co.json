@@ -33,6 +33,16 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "Orizuntale",
+        "description": "Mette l'imagine à fiancu à u testu invece di sopra."
+      },
+      {
+        "property": "clickable",
+        "title": "Tutta a carta hè u ligame",
+        "description": "Fà di tutta a carta u ligame è piattà u buttone. Ci vole un ligame."
+      },
+      {
         "property": "label",
         "title": "Etichetta",
         "description": "Etichetta di u buttone."
@@ -47,35 +57,11 @@
         "title": "Ligame: destinazione",
         "description": "Induve apre u ligame.",
         "options": {
-          "": "Listessa finestra",
+          "": "A stessa finestra",
           "_blank": "Finestra nova - _blank",
-          "_top": "Finestra superiore - _top",
+          "_top": "Finestra suprana - _top",
           "_parent": "Finestra parente - _parent"
         }
-      },
-      {
-        "title": "Senza freccia",
-        "description": "Piattà a freccia di u buttone."
-      },
-      {
-        "title": "Liame: destinazione",
-        "description": "Induve apre u liame.",
-        "options": {
-          "": "Listessa finestra",
-          "_blank": "Nova finestra - _blank",
-          "_top": "Finestra d'insù - _top",
-          "_parent": "Finestra parente - _parent"
-        }
-      },
-      {
-        "property": "horizontal",
-        "title": "Orizuntale",
-        "description": "Mette l'imagine accantu à u testu invece di sopra."
-      },
-      {
-        "property": "clickable",
-        "title": "A carta sana hè u ligame",
-        "description": "Face di a carta sana u ligame è piatta u buttone. Ci vole un ligame."
       }
     ],
     "developer": [

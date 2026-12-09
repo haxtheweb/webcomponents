@@ -236,5 +236,12 @@
   "updates": "Aghjurnamenti",
   "uploaded": "Mandatu",
   "uploads": "Mandature",
-  "warningsCount": "{count} avertimenti"
+  "warningsCount": "{count} avertimenti",
+  "extend": "Allargà",
+  "plugins": "Estensioni",
+  "pluginsDescription": "Attivà è disattivà l'estensioni",
+  "pluginsIntro": "L'estensioni aghjunghjenu funziunalità à HAXcms. Attivà una attiva dinò ciò ch'ella richiede; rivedite ogni cambiamentu nanzu ch'ellu sia salvatu.",
+  "suppliers": "Furnitori",
+  "suppliersDescription": "Installà da furnitori fidati",
+  "suppliersIntro": "Lochi fidati da induve installà estensioni, kit è temi, è ciò ch'elli offrenu."
 }

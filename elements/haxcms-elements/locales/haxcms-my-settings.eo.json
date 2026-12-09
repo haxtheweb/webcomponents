@@ -1,0 +1,15 @@
+{
+  "mySettings": "Miaj agordoj",
+  "views": "Montri",
+  "character": "Rolulo",
+  "privacy": "Privateco",
+  "savedOnThisBrowser": "Konservita en ĉi tiu retumilo",
+  "save": "Konservi",
+  "cancel": "Nuligi",
+  "characterSaved": "Rolulo konservita.",
+  "withdrawConfirm": "Ĉu nuligi ĉiujn privatecajn elektojn?",
+  "withdrawDetail": "Ĉiu servo denove demandas unue: videoj, mapoj kaj aliaj enkorpigaĵoj denove demandas antaŭ ol ŝargiĝi.",
+  "withdrawAll": "Nuligi ĉiujn elektojn",
+  "privacyWithdrawn": "Privatecaj elektoj nuligitaj. Ĉiu servo denove demandos.",
+  "settingsCleared": "Konservitaj agordoj forigitaj. HAX revenis al sia komenca stato en ĉi tiu retumilo."
+}

@@ -4,7 +4,59 @@
     "description": "Popis za reprodukciju koji prikazuje video i audio playere u rasporedu player + bočna traka."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Naslov uvodne kartice",
+        "description": "Prikazuje uvodnu karticu; ostavite naslov, tekst i sliku praznima ako je ne želite."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Tekst uvodne kartice"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Slika uvodne kartice"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Opis slike uvodne kartice",
+        "description": "Što slika prikazuje; prazno ako je ukrasna."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Gumb uvodne kartice",
+        "description": "Prazno znači \"Krenimo\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Naslov završne kartice",
+        "description": "Prikazuje završnu karticu; ostavite naslov, tekst i sliku praznima ako je ne želite."
+      },
+      {
+        "property": "endCardText",
+        "title": "Tekst završne kartice"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Slika završne kartice"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Opis slike završne kartice",
+        "description": "Što slika prikazuje; prazno ako je ukrasna."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Poveznica završne kartice",
+        "description": "Kamo dalje. Prazno: gumb pokreće popis za reprodukciju ispočetka."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Gumb završne kartice",
+        "description": "Prazno znači \"Nastavi\" s poveznicom, inače \"Počni ispočetka\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

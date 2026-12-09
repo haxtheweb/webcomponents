@@ -70,6 +70,11 @@
         "description": "غير شايع ٿيل صفحا آخري يوزرن کان لڪيل هوندا آهن."
       },
       {
+        "property": "hideInMenu",
+        "title": "مينيو ۾ لڪايو",
+        "description": "هن صفحي کي مينيوز ۽ نيويگيشن کان ٻاهر رکو. اڻ ڇپائڻ جي برعڪس، صفحو عوامي رهي ٿو ۽ هر ان لاءِ کلي ٿو جنهن وٽ ان جو URL آهي."
+      },
+      {
         "property": "locked",
         "title": "صفحو لاڪ ڪريو",
         "description": "هن صفحي جا سڀ عنصر لاڪ يا ان لاڪ ڪريو."
@@ -85,27 +90,42 @@
         "description": "هن صفحي لاءِ URL slug."
       },
       {
+        "property": "description",
+        "title": "وضاحت",
+        "description": "مجموعن ۽ سرچ انجڻ آپٽمائيزيشن ۾ استعمال ٿيندڙ وضاحت."
+      },
+      {
         "property": "image",
         "title": "ميڊيا",
         "description": "صفحي جي نمائندگي ڪندڙ ميڊيا، ڪجهه ٿيمن ۽ ڏيکن ۾ استعمال ٿيندڙ."
       },
       {
-        "property": "parent",
-        "title": "پيرنٽ",
-        "description": "پيرنٽ صفحي جو رستو."
+        "property": "hideTitle",
+        "title": "صفحي جو عنوان لڪايو",
+        "description": "صفحي جو عنوان ڊفالٽ طور ڏيکاريو وڃي ٿو. ان کي لڪايو جڏهن صفحو پنهنجي عنوان سان شروع ٿئي، جهڙوڪ هيرو."
+      },
+      {
+        "property": "icon",
+        "title": "آئڪن",
+        "description": "سائيٽ ۾ هن صفحي سان لاڳاپيل آئڪن."
+      },
+      {
+        "property": "accentColor",
+        "title": "نمايان رنگ",
+        "description": "سائيٽ ۾ هن صفحي سان لاڳاپيل رنگ."
       },
       {
         "property": "noderefs",
         "title": "لاڳاپيل مواد",
         "description": "هن صفحي سان لاڳاپيل صفحا."
+      },
+      {
+        "property": "parent",
+        "title": "پيرنٽ",
+        "description": "پيرنٽ صفحي جو رستو."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "وضاحت",
-        "description": "ڪليڪشنن ۽ سرچ انجڻ آپٽيمائيزيشن (SEO) ۾ استعمال ٿيندڙ وضاحت."
-      },
       {
         "property": "entityType",
         "title": "اداري جو قسم",
@@ -116,6 +136,21 @@
           "taxonomyTerm": "درجه بندي جو اصطلاح",
           "region": "علائقو"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "صفحي جو ٿيم",
+        "description": "صرف هن صفحي لاءِ ٿيم اوور رائيڊ ڪريو."
+      },
+      {
+        "property": "author",
+        "title": "ليکڪ",
+        "description": "هن صفحي ۾ آخري تبديلي ڪندڙ شخص جو يوزرنيم."
+      },
+      {
+        "property": "description",
+        "title": "وضاحت",
+        "description": "ڪليڪشنن ۽ سرچ انجڻ آپٽيمائيزيشن (SEO) ۾ استعمال ٿيندڙ وضاحت."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "ترتيب",
         "description": "ڀيڻ صفحن جي نسبت ترتيب."
-      },
-      {
-        "property": "developerTheme",
-        "title": "صفحي جو ٿيم",
-        "description": "صرف هن صفحي لاءِ ٿيم اوور رائيڊ ڪريو."
-      },
-      {
-        "property": "author",
-        "title": "ليکڪ",
-        "description": "هن صفحي ۾ آخري تبديلي ڪندڙ شخص جو يوزرنيم."
       }
     ]
   }

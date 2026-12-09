@@ -8,20 +8,7 @@
       {
         "property": "question",
         "title": "Cwestiwn",
-        "description": "Pennyn y Cwestiwn."
-      },
-      {
-        "property": "answers",
-        "title": "Atebion",
-        "description": "Mae trefn yr atebion yn diffinio'r dilyniant cywir.",
-        "options": {
-          "": "Rhestr",
-          "cards": "Cardiau delwedd"
-        }
-      },
-      {
-        "title": "Atebion",
-        "description": "Mae trefn yr atebion yn diffinio'r dilyniant cywir."
+        "description": "Pennawd y cwestiwn."
       },
       {
         "property": "layout",
@@ -31,6 +18,11 @@
           "": "Rhestr",
           "cards": "Cardiau delwedd"
         }
+      },
+      {
+        "property": "answers",
+        "title": "Atebion",
+        "description": "Mae trefn yr atebion yn diffinio'r dilyniant cywir."
       }
     ],
     "advanced": [

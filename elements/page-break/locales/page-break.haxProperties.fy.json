@@ -70,6 +70,11 @@
         "description": "Net-publisearre siden binne ferburgen foar einbrûkers."
       },
       {
+        "property": "hideInMenu",
+        "title": "Yn menu ferbergje",
+        "description": "Lit dizze side út menu's en navigaasje. Oars as by it ynlûken fan publikaasje bliuwt de side iepenbier en iepenet foar elkenien mei de URL."
+      },
+      {
         "property": "locked",
         "title": "Side beskoattelje",
         "description": "Alle eleminten op dizze side beskoattelje of ûntskoattelje."
@@ -85,27 +90,42 @@
         "description": "URL-slug foar dizze side."
       },
       {
+        "property": "description",
+        "title": "Beskriuwing",
+        "description": "Beskriuwing brûkt yn kolleksjes en sykmasjine-optimalisaasje."
+      },
+      {
         "property": "image",
         "title": "Media",
         "description": "Media dy't de side foarstelle, brûkt yn guon tema's en werjeften."
       },
       {
-        "property": "parent",
-        "title": "Alder",
-        "description": "Paad fan de âldersside."
+        "property": "hideTitle",
+        "title": "Sidetitel ferbergje",
+        "description": "De sidetitel wurdt standert toand. Ferbergje him as de side mei in eigen kop begjint, lykas in hero."
+      },
+      {
+        "property": "icon",
+        "title": "Ikoan",
+        "description": "Ikoan dat by dizze side op de webside heart."
+      },
+      {
+        "property": "accentColor",
+        "title": "Aksintkleur",
+        "description": "Kleur dy't by dizze side op de webside heart."
       },
       {
         "property": "noderefs",
-        "title": "Besibbe ynhâld",
-        "description": "Siden dy't mei dizze side te krijen hawwe."
+        "title": "Relatearre ynhâld",
+        "description": "Siden dy't relatearre binne oan dizze side."
+      },
+      {
+        "property": "parent",
+        "title": "Alder",
+        "description": "Paad fan de âldersside."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Beskriuwing",
-        "description": "Beskriuwing brûkt yn kolleksjes en foar sykmasjine-optimalisaasje (SEO)."
-      },
       {
         "property": "entityType",
         "title": "Entiteitstype",
@@ -116,6 +136,21 @@
           "taxonomyTerm": "Taksonomyterm",
           "region": "Regio"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Sidetema",
+        "description": "It tema allinnich foar dizze side oerskriuwe."
+      },
+      {
+        "property": "author",
+        "title": "Auteur",
+        "description": "Brûkersnamme fan de lêste persoan dy't dizze side oanpast hat."
+      },
+      {
+        "property": "description",
+        "title": "Beskriuwing",
+        "description": "Beskriuwing brûkt yn kolleksjes en foar sykmasjine-optimalisaasje (SEO)."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Folchoarder",
         "description": "Folchoarder ten opsichte fan sustersiden."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Sidetema",
-        "description": "It tema allinnich foar dizze side oerskriuwe."
-      },
-      {
-        "property": "author",
-        "title": "Auteur",
-        "description": "Brûkersnamme fan de lêste persoan dy't dizze side oanpast hat."
       }
     ]
   }

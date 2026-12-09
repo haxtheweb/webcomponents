@@ -12,13 +12,9 @@
     ],
     "advanced": [
       {
-        "title": "Stari kod za ugradnju iframe-a",
-        "description": "Samo za stariji sadržaj koji ugrađuje H5P iframe s druge stranice. Ostavite prazno kada je gore postavljena .h5p datoteka."
-      },
-      {
         "slot": "",
-        "description": "Otpremite ili povežite .h5p datoteku. Raspakuje se u pregledniku; H5P server nije potreban.",
-        "title": "H5P datoteka"
+        "title": "Zastarjeli iframe kod za ugradnju",
+        "description": "Samo za stariji sadržaj koji ugrađuje H5P iframe s druge stranice. Ostavite prazno kada je iznad postavljena .h5p datoteka."
       }
     ]
   }

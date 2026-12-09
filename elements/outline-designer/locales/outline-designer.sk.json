@@ -115,6 +115,7 @@
   "movingPage": "Presúva sa {title}",
   "newBadge": "Nové",
   "nothingAbove": "Nad {title} nie je na jej úrovni žiadna stránka, do ktorej by sa dala vložiť.",
+  "tooDeep": "Stránky možno vnoriť najviac do {max} úrovní.",
   "nudgeDone": "Presúvanie dokončené",
   "options": "Možnosti",
   "outdented": "{title} sa posunula o úroveň vyššie",

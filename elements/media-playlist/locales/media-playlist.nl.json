@@ -7,5 +7,21 @@
   "previousItem": "Vorig item",
   "nextItem": "Volgend item",
   "fullScreen": "Volledig scherm",
-  "exitFullScreen": "Volledig scherm afsluiten"
+  "exitFullScreen": "Volledig scherm afsluiten",
+  "previous": "Vorige",
+  "next": "Volgende",
+  "titleCardLabel": "Afspeellijst · Start",
+  "endCardLabel": "Afspeellijst · Einde",
+  "letsStart": "Laten we beginnen",
+  "startOver": "Opnieuw beginnen",
+  "continueOn": "Doorgaan",
+  "videosCount": "{count} video's",
+  "videosCountOne": "{count} video",
+  "audioCount": "{count} audiofragmenten",
+  "audioCountOne": "{count} audiofragment",
+  "aboutLength": "ongeveer {time}",
+  "hour": "uur",
+  "hours": "uur",
+  "minute": "minuut",
+  "minutes": "minuten"
 }

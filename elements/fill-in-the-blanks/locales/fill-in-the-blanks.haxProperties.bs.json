@@ -13,7 +13,7 @@
       {
         "property": "statement",
         "title": "Izjava",
-        "description": "Izjava koja će se pretvoriti u interakciju označavanja riječi."
+        "description": "Rečenica sa svakom prazninom u [uglastim zagradama]; praznina može sadržavati više riječi. Koristite ~ između prihvaćenih odgovora ([velik~ogroman]) i | između opcija padajućeg menija, tačnu prvu ([tačno|netačno|također netačno])."
       }
     ],
     "advanced": [

@@ -7,5 +7,21 @@
   "previousItem": "Алдыңғы элемент",
   "nextItem": "Келесі элемент",
   "fullScreen": "Толық экран",
-  "exitFullScreen": "Толық экраннан шығу"
+  "exitFullScreen": "Толық экраннан шығу",
+  "previous": "Алдыңғы",
+  "next": "Келесі",
+  "titleCardLabel": "Ойнату тізімі · Басы",
+  "endCardLabel": "Ойнату тізімі · Соңы",
+  "letsStart": "Бастайық",
+  "startOver": "Қайта бастау",
+  "continueOn": "Жалғастыру",
+  "videosCount": "{count} бейне",
+  "videosCountOne": "{count} бейне",
+  "audioCount": "{count} аудиоклип",
+  "audioCountOne": "{count} аудиоклип",
+  "aboutLength": "шамамен {time}",
+  "hour": "сағат",
+  "hours": "сағат",
+  "minute": "минут",
+  "minutes": "минут"
 }

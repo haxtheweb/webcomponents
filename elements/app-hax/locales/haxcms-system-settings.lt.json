@@ -236,5 +236,12 @@
   "updates": "Naujiniai",
   "uploaded": "Įkelti",
   "uploads": "Įkėlimai",
-  "warningsCount": "Įspėjimų: {count}"
+  "warningsCount": "Įspėjimų: {count}",
+  "extend": "Išplėsti",
+  "plugins": "Papildiniai",
+  "pluginsDescription": "Įjungti ir išjungti papildinius",
+  "pluginsIntro": "Papildiniai prideda HAXcms funkcijų. Įjungus vieną, įjungiama ir tai, ko jam reikia; kiekvieną pakeitimą peržiūrite prieš jį išsaugant.",
+  "suppliers": "Tiekėjai",
+  "suppliersDescription": "Diegti iš patikimų tiekėjų",
+  "suppliersIntro": "Patikimos vietos papildiniams, rinkiniams ir temoms diegti bei tai, ką jos siūlo."
 }

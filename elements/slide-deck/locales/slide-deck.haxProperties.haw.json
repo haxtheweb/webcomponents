@@ -11,9 +11,28 @@
         "description": "E hāʻule i kekahi faila .pptx a hoʻololi ʻakomi ʻia i puʻu paʻi kiʻi. Hoʻonoho ʻia ke kahua i ke ala deck.json i loaʻa."
       },
       {
+        "property": "narration",
+        "title": "Ka haʻi ʻōlelo",
+        "description": "Hoʻopaʻa a hoʻouka paha i kāu e ʻōlelo ai ma luna o kēlā me kēia kiʻi paheʻe, me kahi faila kākau lepe WebVTT koho. Waiho hakahaka i kekahi kiʻi paheʻe inā wehewehe ʻo ia iā ia iho."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Nā kekona ma nā paheʻe me ka haʻi ʻole",
+        "description": "Ka lōʻihi e kū ai kahi paheʻe me ka mea i hoʻopaʻa ʻole ʻia i ka wā e pāʻani ana ka haʻiʻōlelo. 10 inā waiho hakahaka ʻia."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Hoʻonohonoho o ka haʻi",
+        "description": "Kahi e noho ai ka mea pāʻani haʻi: ma lalo o ka paheʻe, a i ʻole ma kona ʻaoʻao ma nā pale ākea a ma ka pale piha. Hiki i nā haumāna ke hoʻololi mai Hoʻonohonoho.",
+        "options": {
+          "below": "Ma lalo o ka paheʻe",
+          "side": "Ma ka ʻaoʻao o ka paheʻe"
+        }
+      },
+      {
         "property": "deckId",
-        "title": "ID puʻu",
-        "description": "Pono wale nō ke loaʻa ma mua o hoʻokahi puʻu ma ka ʻaoʻao, i ʻokoʻa nā loulou paʻi kiʻi"
+        "title": "ID o ka pūʻulu paheʻe",
+        "description": "Pono wale nō inā he ʻoi aku ma mua o hoʻokahi pūʻulu paheʻe ma kahi ʻaoʻao, i mau ʻokoʻa nā loulou paheʻe"
       }
     ],
     "advanced": [

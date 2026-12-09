@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "Bild",
+        "description": "SVG-bild som hotspotsen pekar på."
+      },
+      {
         "property": "label",
         "title": "Etikett",
         "description": "Etikett för bildkartan."
       },
       {
         "property": "hotspotDetails",
-        "title": "Detaljer om aktiva punkter",
-        "description": "De interaktiva aktiva punkterna på bildkartan."
-      },
-      {
-        "title": "Detaljer om punkter",
-        "description": "De interaktiva punkterna på bildkartan."
-      },
-      {
-        "property": "src",
-        "title": "Bild",
-        "description": "SVG-bild som hotspotsen pekar på."
+        "title": "Hotspot-detaljer",
+        "description": "De interaktiva hotspotsen på bildkartan."
       }
     ]
   }

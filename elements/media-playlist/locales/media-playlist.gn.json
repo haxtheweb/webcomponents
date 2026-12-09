@@ -7,5 +7,21 @@
   "previousItem": "Mboyvegua",
   "nextItem": "Upeiguáva",
   "fullScreen": "Mba'erechaha tuichakue",
-  "exitFullScreen": "Esẽ mba'erechaha tuichakuégui"
+  "exitFullScreen": "Esẽ mba'erechaha tuichakuégui",
+  "previous": "Mboyvegua",
+  "next": "Upeigua",
+  "titleCardLabel": "Ñembopu rysýi · Ñepyrũ",
+  "endCardLabel": "Ñembopu rysýi · Paha",
+  "letsStart": "Ñañepyrũ",
+  "startOver": "Eñepyrũ jey",
+  "continueOn": "Eho tenonde",
+  "videosCount": "{count} ta'ãngamýi",
+  "videosCountOne": "{count} ta'ãngamýi",
+  "audioCount": "{count} ryapu pehẽ",
+  "audioCountOne": "{count} ryapu pehẽ",
+  "aboutLength": "{time} rupi",
+  "hour": "aravo",
+  "hours": "aravokuéra",
+  "minute": "aravo'i",
+  "minutes": "aravo'ikuéra"
 }

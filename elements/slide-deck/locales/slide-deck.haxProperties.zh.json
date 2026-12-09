@@ -11,9 +11,28 @@
         "description": "拖入 .pptx 文件即可自动转换为幻灯片。此字段将设置为生成的 deck.json 路径。"
       },
       {
+        "property": "narration",
+        "title": "旁白",
+        "description": "为每张幻灯片录制或上传你的讲解，可附带 WebVTT 字幕文件。如果幻灯片本身已能说明内容，可留空。"
+      },
+      {
+        "property": "silentSeconds",
+        "title": "无旁白幻灯片的停留秒数",
+        "description": "播放讲座时，没有录音的幻灯片停留多长时间。留空则为 10。"
+      },
+      {
+        "property": "narrationLayout",
+        "title": "旁白布局",
+        "description": "旁白播放器的位置：在幻灯片下方，或在宽屏和全屏模式下位于幻灯片旁边。学习者可以在“布局”中更改。",
+        "options": {
+          "below": "幻灯片下方",
+          "side": "幻灯片旁边"
+        }
+      },
+      {
         "property": "deckId",
-        "title": "演示文稿 ID",
-        "description": "仅当页面包含多个演示文稿时需要，以确保幻灯片链接互不冲突"
+        "title": "幻灯片组 ID",
+        "description": "仅当一个页面包含多个幻灯片组时才需要，以便幻灯片链接保持唯一"
       }
     ],
     "advanced": [

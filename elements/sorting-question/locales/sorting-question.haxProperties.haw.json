@@ -8,29 +8,21 @@
       {
         "property": "question",
         "title": "Nīnau",
-        "description": "Poʻo Nīnau."
-      },
-      {
-        "property": "answers",
-        "title": "Nā Pane",
-        "description": "Na ke kaʻina pane e wehewehe i ke kaʻina pololei.",
-        "options": {
-          "": "Papa inoa",
-          "cards": "Nā kāleka kiʻi"
-        }
-      },
-      {
-        "title": "Nā pane",
-        "description": "Na ke kaʻina pane e wehewehe i ke kaʻina pololei."
+        "description": "Poʻo nīnau."
       },
       {
         "property": "layout",
-        "title": "Hoʻonohonoho",
-        "description": "Papa inoa: nā pane i hoʻopaʻa ʻia ma nā lālani. Nā kāleka kiʻi: he lālani kāleka e ʻōwili ana, me kona kiʻi a me nā pihi neʻe ma mua / ma hope ma kēlā me kēia.",
+        "title": "Hoʻolālā",
+        "description": "Papa helu: nā pane i hoʻopaʻa ʻia ma nā lālani. Nā kāleka kiʻi: he lālani kāleka e ʻōwili ana, me kona kiʻi a me nā pihi hoʻoneʻe ma mua / ma hope ko kēlā me kēia.",
         "options": {
           "": "Papa inoa",
           "cards": "Nā kāleka kiʻi"
         }
+      },
+      {
+        "property": "answers",
+        "title": "Nā pane",
+        "description": "Na ke kaʻina o nā pane e hoʻoholo i ke kaʻina pololei."
       }
     ],
     "advanced": [

@@ -7,5 +7,21 @@
   "previousItem": "ລາຍການກ່ອນໜ້າ",
   "nextItem": "ລາຍການຖັດໄປ",
   "fullScreen": "ເຕັມຈໍ",
-  "exitFullScreen": "ອອກຈາກເຕັມຈໍ"
+  "exitFullScreen": "ອອກຈາກເຕັມຈໍ",
+  "previous": "ກ່ອນໜ້າ",
+  "next": "ຖັດໄປ",
+  "titleCardLabel": "ລາຍການຫຼິ້ນ · ເລີ່ມ",
+  "endCardLabel": "ລາຍການຫຼິ້ນ · ຈົບ",
+  "letsStart": "ມາເລີ່ມກັນເລີຍ",
+  "startOver": "ເລີ່ມໃໝ່",
+  "continueOn": "ສືບຕໍ່",
+  "videosCount": "{count} ວິດີໂອ",
+  "videosCountOne": "{count} ວິດີໂອ",
+  "audioCount": "{count} ຄລິບສຽງ",
+  "audioCountOne": "{count} ຄລິບສຽງ",
+  "aboutLength": "ປະມານ {time}",
+  "hour": "ຊົ່ວໂມງ",
+  "hours": "ຊົ່ວໂມງ",
+  "minute": "ນາທີ",
+  "minutes": "ນາທີ"
 }

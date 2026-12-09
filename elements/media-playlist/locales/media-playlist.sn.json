@@ -7,5 +7,21 @@
   "previousItem": "Chakapfuura",
   "nextItem": "Chinotevera",
   "fullScreen": "Skrini yakazara",
-  "exitFullScreen": "Buda muskrini yakazara"
+  "exitFullScreen": "Buda muskrini yakazara",
+  "previous": "Yapfuura",
+  "next": "Zvinotevera",
+  "titleCardLabel": "Ndandanda yekutamba · Kutanga",
+  "endCardLabel": "Ndandanda yekutamba · Kupera",
+  "letsStart": "Ngatitange",
+  "startOver": "Tanga patsva",
+  "continueOn": "Enderera",
+  "videosCount": "Mavhidhiyo {count}",
+  "videosCountOne": "Vhidhiyo {count}",
+  "audioCount": "Zvidimbu {count} zveodhiyo",
+  "audioCountOne": "Chidimbu {count} cheodhiyo",
+  "aboutLength": "ingangoita {time}",
+  "hour": "awa",
+  "hours": "maawa",
+  "minute": "miniti",
+  "minutes": "maminiti"
 }

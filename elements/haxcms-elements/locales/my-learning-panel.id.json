@@ -1,5 +1,5 @@
 {
-  "myLearning": "Pembelajaran saya",
+  "myLearning": "Pembelajaran Saya",
   "close": "Tutup",
   "thisPage": "Halaman ini",
   "allPages": "Semua halaman",
@@ -8,7 +8,7 @@
   "pagesCount": "{count} halaman",
   "percent": "{percent}%",
   "goTo": "Buka {name}",
-  "openMyLearning": "Buka Pembelajaran saya",
+  "openMyLearning": "Buka Pembelajaran Saya",
   "savedOnDevice": "Disimpan hanya di perangkat ini. Pengajar Anda tidak dapat melihatnya kecuali kursus Anda terhubung ke penyimpanan catatan pembelajaran.",
   "reading": "Bacaan",
   "video": "Video",

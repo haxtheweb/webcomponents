@@ -7,6 +7,8 @@
   "appearanceDescription": "Téma, színek és régiók",
   "structure": "Szerkezet",
   "structureDescription": "Oldalak hozzáadása, átrendezése és beágyazása",
+  "trash": "Kuka",
+  "trashDescription": "Az elmúlt 30 napban törölt oldalak visszaállítása",
   "content": "Tartalom",
   "contentDescription": "Keresés, szűrés és csere az oldalak között",
   "reports": "Irányítópult",
@@ -45,6 +47,7 @@
   "palette": "Paletta",
   "branding": "Arculat",
   "regions": "Régiók",
+  "regionsDescription": "Melyik régió mit mutat, és hol",
   "aboutCommunity": "HAX és közösség",
   "aboutTutorials": "Oktatóanyagok és útmutatók",
   "aboutApi": "API-hivatkozások",
@@ -53,8 +56,8 @@
   "viewsShow": "Megjelenítés",
   "viewsFilter": "Szűrés",
   "viewsSort": "Rendezés",
-  "featuresCms": "CMS funkciók",
-  "featuresEditor": "Szerkesztő funkciók",
+  "featuresCms": "CMS",
+  "featuresEditor": "Szerkesztő",
   "import": "Importálás",
   "exportPage": "Az oldal exportálása",
   "exportSite": "A webhely exportálása",
@@ -102,5 +105,7 @@
   "leaveDescription": "Ha most kilép, ezek a módosítások elvesznek, hacsak előbb el nem menti őket.",
   "stay": "Maradás",
   "discardAndLeave": "Elvetés és kilépés",
-  "saveAndLeave": "Mentés és kilépés"
+  "saveAndLeave": "Mentés és kilépés",
+  "toolbar": "Eszköztár",
+  "siteInfo": "Webhely adatai"
 }

@@ -7,6 +7,8 @@
   "appearanceDescription": "থিম, রং ও অঞ্চল",
   "structure": "কাঠামো",
   "structureDescription": "পৃষ্ঠা যোগ করুন, পুনর্বিন্যাস করুন ও নেস্ট করুন",
+  "trash": "ট্র্যাশ",
+  "trashDescription": "গত ৩০ দিনে মুছে ফেলা পৃষ্ঠাগুলো পুনরুদ্ধার করুন",
   "content": "কনটেন্ট",
   "contentDescription": "সব পৃষ্ঠা জুড়ে খুঁজুন, ফিল্টার করুন ও প্রতিস্থাপন করুন",
   "reports": "ড্যাশবোর্ড",
@@ -45,6 +47,7 @@
   "palette": "প্যালেট",
   "branding": "ব্র্যান্ডিং",
   "regions": "অঞ্চলসমূহ",
+  "regionsDescription": "প্রতিটি অঞ্চল কী দেখায়, এবং কোথায়",
   "aboutCommunity": "HAX ও কমিউনিটি",
   "aboutTutorials": "টিউটোরিয়াল ও কীভাবে করবেন",
   "aboutApi": "API লিংক",
@@ -53,8 +56,8 @@
   "viewsShow": "দেখান",
   "viewsFilter": "ফিল্টার",
   "viewsSort": "সাজান",
-  "featuresCms": "CMS বৈশিষ্ট্য",
-  "featuresEditor": "সম্পাদক বৈশিষ্ট্য",
+  "featuresCms": "CMS",
+  "featuresEditor": "এডিটর",
   "import": "ইমপোর্ট",
   "exportPage": "এই পেজ এক্সপোর্ট করুন",
   "exportSite": "এই সাইট এক্সপোর্ট করুন",
@@ -102,5 +105,7 @@
   "leaveDescription": "এখন ছেড়ে গেলে, আগে সংরক্ষণ না করলে এই পরিবর্তনগুলো হারিয়ে যাবে।",
   "stay": "থাকুন",
   "discardAndLeave": "বাতিল করে ছেড়ে যান",
-  "saveAndLeave": "সংরক্ষণ করে ছেড়ে যান"
+  "saveAndLeave": "সংরক্ষণ করে ছেড়ে যান",
+  "toolbar": "টুলবার",
+  "siteInfo": "সাইটের তথ্য"
 }

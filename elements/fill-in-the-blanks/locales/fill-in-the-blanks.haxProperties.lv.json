@@ -13,7 +13,7 @@
       {
         "property": "statement",
         "title": "Apgalvojums",
-        "description": "Apgalvojums, kas tiks pārveidots par vārdu atzīmēšanas uzdevumu."
+        "description": "Teikums ar katru robu [kvadrātiekavās]; robā var būt vairāki vārdi. Starp pieņemamām atbildēm lietojiet ~ ([liels~plašs]) un starp nolaižamā saraksta opcijām |, pareizo rakstot pirmo ([pareizi|nepareizi|arī nepareizi])."
       }
     ],
     "advanced": [

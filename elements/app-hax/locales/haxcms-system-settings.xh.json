@@ -236,5 +236,12 @@
   "updates": "Uhlaziyo",
   "uploaded": "Ilayishiwe",
   "uploads": "Okulayishiweyo",
-  "warningsCount": "Izilumkiso ezingu-{count}"
+  "warningsCount": "Izilumkiso ezingu-{count}",
+  "extend": "Yandisa",
+  "plugins": "Iiplagi",
+  "pluginsDescription": "Vula kwaye ucime iiplagi",
+  "pluginsIntro": "Iiplagi zongeza iimpawu kwi-HAXcms. Ukuvula enye kukwavula into eyifunayo; uphonononga lonke utshintsho ngaphambi kokuba lugcinwe.",
+  "suppliers": "Ababoneleli",
+  "suppliersDescription": "Fakela kubaboneleli abathembekileyo",
+  "suppliersIntro": "Iindawo ezithembekileyo zokufakela iiplagi, iiKit kunye nemixholo, kunye nento eziyinikezelayo."
 }

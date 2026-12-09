@@ -70,6 +70,11 @@
         "description": "A nem közzétett oldalak a végfelhasználók elől rejtve vannak."
       },
       {
+        "property": "hideInMenu",
+        "title": "Elrejtés a menüben",
+        "description": "Az oldal kihagyása a menükből és a navigációból. A közzététel visszavonásával ellentétben az oldal nyilvános marad, és bárki megnyithatja, aki ismeri az URL-jét."
+      },
+      {
         "property": "locked",
         "title": "Oldal zárolása",
         "description": "Az oldal összes elemének zárolása vagy feloldása."
@@ -85,27 +90,42 @@
         "description": "Az oldal URL-slugja."
       },
       {
+        "property": "description",
+        "title": "Leírás",
+        "description": "A gyűjteményekben és a keresőoptimalizálásban használt leírás."
+      },
+      {
         "property": "image",
         "title": "Média",
         "description": "Az oldalt jelképező média, egyes témákban és nézetekben használatos."
       },
       {
-        "property": "parent",
-        "title": "Szülőoldal",
-        "description": "A szülőoldal útvonala."
+        "property": "hideTitle",
+        "title": "Oldalcím elrejtése",
+        "description": "Az oldalcím alapértelmezés szerint látható. Rejtsd el, ha az oldal saját címsorral kezdődik, például egy hero blokkal."
+      },
+      {
+        "property": "icon",
+        "title": "Ikon",
+        "description": "Az oldalhoz tartozó ikon a webhelyen."
+      },
+      {
+        "property": "accentColor",
+        "title": "Kiemelőszín",
+        "description": "Az oldalhoz tartozó szín a webhelyen."
       },
       {
         "property": "noderefs",
         "title": "Kapcsolódó tartalom",
         "description": "Az oldalhoz kapcsolódó oldalak."
+      },
+      {
+        "property": "parent",
+        "title": "Szülőoldal",
+        "description": "A szülőoldal útvonala."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Leírás",
-        "description": "A gyűjteményekben és a keresőoptimalizáláshoz használt leírás."
-      },
       {
         "property": "entityType",
         "title": "Entitástípus",
@@ -116,6 +136,21 @@
           "taxonomyTerm": "Taxonómiai kifejezés",
           "region": "Régió"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Oldal témája",
+        "description": "A téma felülírása csak ennél az oldalnál."
+      },
+      {
+        "property": "author",
+        "title": "Szerző",
+        "description": "Az oldalt utoljára módosító személy felhasználóneve."
+      },
+      {
+        "property": "description",
+        "title": "Leírás",
+        "description": "A gyűjteményekben és a keresőoptimalizáláshoz használt leírás."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Sorrend",
         "description": "Sorrend a testvéroldalakhoz képest."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Oldal témája",
-        "description": "A téma felülírása csak ennél az oldalnál."
-      },
-      {
-        "property": "author",
-        "title": "Szerző",
-        "description": "Az oldalt utoljára módosító személy felhasználóneve."
       }
     ]
   }

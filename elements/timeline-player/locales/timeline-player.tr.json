@@ -1,0 +1,17 @@
+{
+  "timeline": "Zaman çizelgesi",
+  "events": "olay",
+  "bands": "Şeritler",
+  "slides": "Slaytlar",
+  "list": "Liste",
+  "views": "Zaman çizelgesi görünümü",
+  "previous": "Önceki",
+  "next": "İleri",
+  "zoomIn": "Yakınlaştır",
+  "zoomOut": "Uzaklaştır",
+  "overview": "Tüm zaman çizelgesi",
+  "detail": "Zaman çizelgesi ayrıntısı",
+  "eventOf": "Olay {n} / {total}",
+  "noEvents": "Her biri time öğesinde bir tarih ve bir başlık içeren olaylardan oluşan bir liste ekleyin.",
+  "bce": "MÖ"
+}

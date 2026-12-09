@@ -70,6 +70,11 @@
         "description": "Julkaisemattomat sivut on piilotettu loppukäyttäjiltä."
       },
       {
+        "property": "hideInMenu",
+        "title": "Piilota valikosta",
+        "description": "Jätä tämä sivu pois valikoista ja navigoinnista. Toisin kuin julkaisun perumisessa, sivu pysyy julkisena ja aukeaa kenelle tahansa, jolla on sen URL."
+      },
+      {
         "property": "locked",
         "title": "Lukitse sivu",
         "description": "Lukitse tai avaa kaikki tämän sivun elementit."
@@ -85,37 +90,67 @@
         "description": "Tämän sivun URL-polkutunnus."
       },
       {
+        "property": "description",
+        "title": "Kuvaus",
+        "description": "Kuvaus, jota käytetään kokoelmissa ja hakukoneoptimoinnissa."
+      },
+      {
         "property": "image",
         "title": "Media",
         "description": "Sivua edustava media, jota käytetään joissakin teemoissa ja näkymissä."
       },
       {
-        "property": "parent",
-        "title": "Yläsivu",
-        "description": "Yläsivun polku."
+        "property": "hideTitle",
+        "title": "Piilota sivun otsikko",
+        "description": "Sivun otsikko näkyy oletuksena. Piilota se, kun sivu alkaa omalla otsikollaan, kuten hero-osiolla."
+      },
+      {
+        "property": "icon",
+        "title": "Kuvake",
+        "description": "Tähän sivuun sivustolla liitetty kuvake."
+      },
+      {
+        "property": "accentColor",
+        "title": "Korostusväri",
+        "description": "Tähän sivuun sivustolla liitetty väri."
       },
       {
         "property": "noderefs",
         "title": "Liittyvä sisältö",
         "description": "Tähän sivuun liittyvät sivut."
+      },
+      {
+        "property": "parent",
+        "title": "Yläsivu",
+        "description": "Yläsivun polku."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Kuvaus",
-        "description": "Kokoelmissa ja hakukoneoptimoinnissa käytettävä kuvaus."
-      },
       {
         "property": "entityType",
         "title": "Entiteetin tyyppi",
         "description": "Oletuksena sivu, ellei toisin määritetä.",
         "options": {
           "page": "Sivu (oletus)",
-          "taxonomy": "Taksonomia",
-          "taxonomyTerm": "Taksonomian termi",
+          "taxonomy": "Luokittelu",
+          "taxonomyTerm": "Luokittelun termi",
           "region": "Alue"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Sivun teema",
+        "description": "Ohita teema vain tällä sivulla."
+      },
+      {
+        "property": "author",
+        "title": "Tekijä",
+        "description": "Viimeisimmän tätä sivua muokanneen henkilön käyttäjänimi."
+      },
+      {
+        "property": "description",
+        "title": "Kuvaus",
+        "description": "Kokoelmissa ja hakukoneoptimoinnissa käytettävä kuvaus."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Järjestys",
         "description": "Järjestys suhteessa sisarsivuihin."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Sivun teema",
-        "description": "Ohita teema vain tällä sivulla."
-      },
-      {
-        "property": "author",
-        "title": "Tekijä",
-        "description": "Viimeisimmän tätä sivua muokanneen henkilön käyttäjänimi."
       }
     ]
   }

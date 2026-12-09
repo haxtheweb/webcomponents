@@ -1,0 +1,17 @@
+{
+  "timeline": "Hiriira yeroo",
+  "events": "taateewwan",
+  "bands": "Sararoota",
+  "slides": "Islaayidiiwwan",
+  "list": "Tarree",
+  "views": "Mul'ata hiriira yeroo",
+  "previous": "Kan duraa",
+  "next": "Itti aanu",
+  "zoomIn": "Guddisi",
+  "zoomOut": "Xiqqeessi",
+  "overview": "Hiriira yeroo guutuu",
+  "detail": "Bal'ina hiriira yeroo",
+  "eventOf": "Taatee {n} kan {total} keessaa",
+  "noEvents": "Tarree taateewwanii dabali, tokkoon tokkoon isaanii guyyaa elementii time keessa jiru fi mata-duree qabaachuu qabu.",
+  "bce": "DhKD"
+}

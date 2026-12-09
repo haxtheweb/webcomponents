@@ -13,7 +13,7 @@
       {
         "property": "statement",
         "title": "Stelling",
-        "description": "Stelling wat omgeskakel sal word in die merk-die-woorde-interaksie."
+        "description": "Sin met elke oop spasie in [hakies]; 'n oop spasie kan verskeie woorde bevat. Gebruik ~ tussen aanvaarde antwoorde ([groot~reusagtig]) en | tussen aftreklys-opsies, die korrekte een eerste ([reg|verkeerd|ook verkeerd])."
       }
     ],
     "advanced": [

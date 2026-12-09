@@ -1,0 +1,11 @@
+{
+  "header": "Sirah",
+  "sidebarFirst": "Bilah sisih kapisan",
+  "sidebarSecond": "Bilah sisih kapindho",
+  "contentTop": "Ing ndhuwur isi",
+  "contentBottom": "Ing ngisor isi",
+  "footerPrimary": "Sikil",
+  "footerSecondary": "Sikil kapindho",
+  "editRegion": "Sunting {region}",
+  "addToRegion": "Tambahake menyang {region}"
+}

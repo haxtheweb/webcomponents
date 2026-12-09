@@ -25,7 +25,7 @@
       {
         "property": "imgKeyword",
         "title": "Ključna riječ slike",
-        "description": "Ključna riječ za nasumičnu sliku. Nadjačava je izvor slike."
+        "description": "Riječ prikazana na zamjenskoj slici kada nema izvora slike. Izvor slike ima prednost."
       },
       {
         "property": "typeOfAction",

@@ -1,0 +1,11 @@
+{
+  "header": "Hlavička",
+  "sidebarFirst": "Prvý bočný panel",
+  "sidebarSecond": "Druhý bočný panel",
+  "contentTop": "Nad obsahom",
+  "contentBottom": "Pod obsahom",
+  "footerPrimary": "Päta",
+  "footerSecondary": "Druhá päta",
+  "editRegion": "Upraviť {region}",
+  "addToRegion": "Pridať do {region}"
+}

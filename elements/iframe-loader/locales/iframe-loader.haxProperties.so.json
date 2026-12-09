@@ -20,6 +20,33 @@
         "title": "Ballac",
         "description": "Ballaca iframe-ka."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Oggolow foomamka",
+        "description": "U oggolow bogga ku dhex jira inuu diro foomam."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Oggolow daaqadaha soo booda",
+        "description": "U oggolow bogga ku dhex jira inuu furo daaqado soo booda iyo tabbo cusub."
+      },
+      {
+        "property": "allowModals",
+        "title": "Oggolow wada-hadallada",
+        "description": "U oggolow bogga ku dhex jira inuu muujiyo wada-hadallada digniinta, xaqiijinta iyo daabacaadda."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Oggolow soo dejinta",
+        "description": "U oggolow bogga ku dhex jira inuu soo dejiyo faylal."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Oggolow barnaamijyada kombiyuutarkan",
+        "description": "U oggolow bogga ku dhex jira inuu codsado gaaritaanka barnaamijyada ku jira kombiyuutarka ama shabakadda booqdaha, sida AI maxalli ah. Biraawsarku wuxuu marka hore weydiinayaa booqdaha."
+      }
     ]
   }
 }

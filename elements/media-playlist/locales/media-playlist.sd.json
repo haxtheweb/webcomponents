@@ -7,5 +7,21 @@
   "previousItem": "پويون شيءِ",
   "nextItem": "اڳيون شيءِ",
   "fullScreen": "پوري اسڪرين",
-  "exitFullScreen": "پوري اسڪرين مان نڪرو"
+  "exitFullScreen": "پوري اسڪرين مان نڪرو",
+  "previous": "پويون",
+  "next": "اڳيون",
+  "titleCardLabel": "پلي لسٽ · شروعات",
+  "endCardLabel": "پلي لسٽ · پڄاڻي",
+  "letsStart": "اچو شروع ڪريون",
+  "startOver": "ٻيهر شروع ڪريو",
+  "continueOn": "جاري رکو",
+  "videosCount": "{count} وڊيوز",
+  "videosCountOne": "{count} وڊيو",
+  "audioCount": "{count} آڊيو ڪلپون",
+  "audioCountOne": "{count} آڊيو ڪلپ",
+  "aboutLength": "اٽڪل {time}",
+  "hour": "ڪلاڪ",
+  "hours": "ڪلاڪ",
+  "minute": "منٽ",
+  "minutes": "منٽ"
 }

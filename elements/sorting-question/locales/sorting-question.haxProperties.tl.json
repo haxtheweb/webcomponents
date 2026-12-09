@@ -8,29 +8,21 @@
       {
         "property": "question",
         "title": "Tanong",
-        "description": "Header ng Tanong."
-      },
-      {
-        "property": "answers",
-        "title": "Mga Sagot",
-        "description": "Ang pagkakasunod ng mga sagot ang nagtatakda ng tamang pagkakasunod-sunod.",
-        "options": {
-          "": "Listahan",
-          "cards": "Mga image card"
-        }
-      },
-      {
-        "title": "Mga sagot",
-        "description": "Ang pagkakasunod-sunod ng sagot ang nagtatakda ng tamang pagkakasunod-sunod."
+        "description": "Header ng tanong."
       },
       {
         "property": "layout",
         "title": "Layout",
-        "description": "Listahan: mga sagot na nakasalansan sa mga hanay. Mga image card: isang hanay ng mga card na bumababa sa susunod na linya, bawat isa may sariling larawan at mga button na ilipat pauna / pahuli.",
+        "description": "Listahan: nakasalansan ang mga sagot sa mga hilera. Mga image card: isang hilera ng mga card na lumilipat sa susunod na linya, bawat isa ay may sariling larawan at mga button para ilipat nang mas maaga / mas huli.",
         "options": {
           "": "Listahan",
           "cards": "Mga image card"
         }
+      },
+      {
+        "property": "answers",
+        "title": "Mga sagot",
+        "description": "Ang pagkakasunod-sunod ng mga sagot ang tumutukoy sa tamang pagkakasunod-sunod."
       }
     ],
     "advanced": [

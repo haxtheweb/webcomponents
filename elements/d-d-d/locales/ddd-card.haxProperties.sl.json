@@ -33,6 +33,16 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "Vodoravno",
+        "description": "Postavi sliko poleg besedila namesto nad njim."
+      },
+      {
+        "property": "clickable",
+        "title": "Celotna kartica je povezava",
+        "description": "Celotna kartica postane povezava, gumb pa se skrije. Potrebna je povezava."
+      },
+      {
         "property": "label",
         "title": "Oznaka",
         "description": "Oznaka gumba."
@@ -45,37 +55,13 @@
       {
         "property": "target",
         "title": "Povezava: cilj",
-        "description": "Kje naj se povezava odpre.",
+        "description": "Kje odpreti povezavo.",
         "options": {
           "": "Isto okno",
           "_blank": "Novo okno - _blank",
           "_top": "Najvišje okno - _top",
           "_parent": "Nadrejeno okno - _parent"
         }
-      },
-      {
-        "title": "Brez puščice",
-        "description": "Skrij puščico gumba."
-      },
-      {
-        "title": "Povezava: cilj",
-        "description": "Kje odpreti povezavo.",
-        "options": {
-          "": "Isto okno",
-          "_blank": "Novo okno - _blank",
-          "_top": "Zgornje okno - _top",
-          "_parent": "Nadrejeno okno - _parent"
-        }
-      },
-      {
-        "property": "horizontal",
-        "title": "Vodoravno",
-        "description": "Postavi sliko ob besedilo namesto nad njega."
-      },
-      {
-        "property": "clickable",
-        "title": "Cela kartica je povezava",
-        "description": "Celotno kartico naredi za povezavo in skrije gumb. Potrebuje povezavo."
       }
     ],
     "developer": [

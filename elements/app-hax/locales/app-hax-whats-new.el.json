@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Τι νέο υπάρχει",
+  "whatsNewIn": "Τι νέο υπάρχει στο HAX {version}",
+  "didYouKnow": "Το ξέρατε;",
+  "close": "Κλείσιμο",
+  "entryOf": "{step} από {total}",
+  "goToEntry": "Μετάβαση στο {step}: {title}",
+  "next": "Επόμενο",
+  "back": "Πίσω",
+  "done": "Τέλος",
+  "nothingNew": "Τίποτα νέο ακόμη. Ελέγξτε ξανά μετά την επόμενη ενημέρωση.",
+  "noTips": "Δεν υπάρχουν συμβουλές ακόμη.",
+  "opensInNewTab": "{title} (ανοίγει σε νέα καρτέλα)"
+}

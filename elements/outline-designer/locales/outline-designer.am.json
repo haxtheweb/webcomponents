@@ -115,6 +115,7 @@
   "movingPage": "{title}ን በማንቀሳቀስ ላይ",
   "newBadge": "አዲስ",
   "nothingAbove": "{title}ን ውስጡ ለማስገባት በደረጃው ከሱ በላይ ገጽ የለም።",
+  "tooDeep": "ገጾች ቢበዛ እስከ {max} ደረጃዎች ጥልቀት ድረስ ሊከተቱ ይችላሉ።",
   "nudgeDone": "ማንቀሳቀስ ተጠናቋል",
   "options": "አማራጮች",
   "outdented": "{title} አንድ ደረጃ ወደ ውጭ ተንቀሳቅሷል",

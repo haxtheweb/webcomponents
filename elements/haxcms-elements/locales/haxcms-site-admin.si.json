@@ -7,6 +7,8 @@
   "appearanceDescription": "තේමාව, වර්ණ සහ කලාප",
   "structure": "ව්‍යුහය",
   "structureDescription": "පිටු එක් කරන්න, නැවත පිළියෙළ කරන්න සහ කූඩු කරන්න",
+  "trash": "කුණු බඳුන",
+  "trashDescription": "පසුගිය දින 30 තුළ මකා දැමූ පිටු ප්‍රතිසාධනය කරන්න",
   "content": "අන්තර්ගතය",
   "contentDescription": "පිටු හරහා සොයන්න, පෙරන්න සහ ප්‍රතිස්ථාපනය කරන්න",
   "reports": "උපකරණ පුවරුව",
@@ -45,6 +47,7 @@
   "palette": "වර්ණ පැලට්ටුව",
   "branding": "සන්නාමකරණය",
   "regions": "කලාප",
+  "regionsDescription": "එක් එක් කලාපය පෙන්වන්නේ කුමක්ද, සහ කොහිද",
   "aboutCommunity": "HAX සහ ප්‍රජාව",
   "aboutTutorials": "නිබන්ධන සහ මාර්ගෝපදේශ",
   "aboutApi": "API සබැඳි",
@@ -53,8 +56,8 @@
   "viewsShow": "පෙන්වන්න",
   "viewsFilter": "පෙරහන",
   "viewsSort": "සකසන්න",
-  "featuresCms": "CMS විශේෂාංග",
-  "featuresEditor": "සංස්කාරක විශේෂාංග",
+  "featuresCms": "CMS",
+  "featuresEditor": "සංස්කාරකය",
   "import": "ආයාත කරන්න",
   "exportPage": "මෙම පිටුව අපනයනය කරන්න",
   "exportSite": "මෙම අඩවිය අපනයනය කරන්න",
@@ -102,5 +105,7 @@
   "leaveDescription": "ඔබ දැන් හැර ගියහොත්, මුලින් සුරකින්නේ නැතිනම් මෙම වෙනස්කම් නැති වේ.",
   "stay": "රැඳී සිටින්න",
   "discardAndLeave": "ඉවත ලා හැර යන්න",
-  "saveAndLeave": "සුරකින්න සහ හැර යන්න"
+  "saveAndLeave": "සුරකින්න සහ හැර යන්න",
+  "toolbar": "මෙවලම් තීරුව",
+  "siteInfo": "අඩවි තොරතුරු"
 }

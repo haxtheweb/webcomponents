@@ -6,9 +6,9 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "заглавие",
-        "description": "Заглавие, показвано над модела на курса."
+        "property": "title",
+        "title": "title",
+        "description": "Заглавие, показано над модела на курса."
       },
       {
         "property": "src",
@@ -21,21 +21,20 @@
         "description": "Опишете 3D модела за хора, които не могат да го видят."
       },
       {
-        "title": "Информационна област"
+        "slot": "",
+        "title": "Област с информация"
       },
       {
+        "slot": "detail",
         "title": "Област с подробности"
       },
       {
+        "slot": "animation",
         "title": "Област с анимация"
       },
       {
+        "slot": "check",
         "title": "Област за проверка на знанията"
-      },
-      {
-        "property": "title",
-        "title": "Заглавие",
-        "description": "Заглавие, показано над модела на курса."
       }
     ],
     "advanced": [

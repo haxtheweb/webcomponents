@@ -7,6 +7,8 @@
   "appearanceDescription": "Tema, warna, dan wilayah",
   "structure": "Struktur",
   "structureDescription": "Tambah, atur ulang, dan susun halaman bertingkat",
+  "trash": "Sampah",
+  "trashDescription": "Pulihkan halaman yang dihapus dalam 30 hari terakhir",
   "content": "Konten",
   "contentDescription": "Cari, filter, dan ganti di seluruh halaman",
   "reports": "Dasbor",
@@ -45,6 +47,7 @@
   "palette": "Palet",
   "branding": "Branding",
   "regions": "Wilayah",
+  "regionsDescription": "Apa yang ditampilkan setiap wilayah, dan di mana",
   "aboutCommunity": "HAX dan komunitas",
   "aboutTutorials": "Tutorial dan panduan",
   "aboutApi": "Tautan API",
@@ -53,8 +56,8 @@
   "viewsShow": "Tampilkan",
   "viewsFilter": "Filter",
   "viewsSort": "Urutkan",
-  "featuresCms": "Fitur CMS",
-  "featuresEditor": "Fitur editor",
+  "featuresCms": "CMS",
+  "featuresEditor": "Editor",
   "import": "Impor",
   "exportPage": "Ekspor halaman ini",
   "exportSite": "Ekspor situs ini",
@@ -102,5 +105,7 @@
   "leaveDescription": "Jika Anda pergi sekarang, perubahan ini akan hilang kecuali Anda menyimpannya terlebih dahulu.",
   "stay": "Tetap di sini",
   "discardAndLeave": "Buang dan tinggalkan",
-  "saveAndLeave": "Simpan dan tinggalkan"
+  "saveAndLeave": "Simpan dan tinggalkan",
+  "toolbar": "Bilah alat",
+  "siteInfo": "Info situs"
 }

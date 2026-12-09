@@ -1,0 +1,17 @@
+{
+  "timeline": "Jadwalka waqtiga",
+  "events": "dhacdooyin",
+  "bands": "Xariiqyo",
+  "slides": "Slaydhyo",
+  "list": "Liis",
+  "views": "Muuqaalka jadwalka waqtiga",
+  "previous": "Hore",
+  "next": "Xiga",
+  "zoomIn": "Weynee",
+  "zoomOut": "Yaree",
+  "overview": "Jadwalka waqtiga oo dhan",
+  "detail": "Faahfaahinta jadwalka waqtiga",
+  "eventOf": "Dhacdo {n} ee {total}",
+  "noEvents": "Ku dar liis dhacdooyin ah, mid walba leh taariikh ku jirta curiyaha time iyo cinwaan.",
+  "bce": "CH"
+}

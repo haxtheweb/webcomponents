@@ -7,6 +7,8 @@
   "appearanceDescription": "پوسته، رنگ‌ها و ناحیه‌ها",
   "structure": "ساختار",
   "structureDescription": "افزودن، مرتب‌سازی مجدد و تودرتو کردن صفحه‌ها",
+  "trash": "سطل زباله",
+  "trashDescription": "بازگردانی صفحه‌های حذف‌شده در ۳۰ روز گذشته",
   "content": "محتوا",
   "contentDescription": "جستجو، فیلتر و جایگزینی در میان صفحه‌ها",
   "reports": "داشبورد",
@@ -45,6 +47,7 @@
   "palette": "پالت",
   "branding": "برندینگ",
   "regions": "نواحی",
+  "regionsDescription": "هر ناحیه چه چیزی و کجا نشان می‌دهد",
   "aboutCommunity": "HAX و جامعه",
   "aboutTutorials": "آموزش‌ها و راهنماها",
   "aboutApi": "پیوندهای API",
@@ -53,8 +56,8 @@
   "viewsShow": "نمایش",
   "viewsFilter": "فیلتر",
   "viewsSort": "مرتب‌سازی",
-  "featuresCms": "ویژگی‌های CMS",
-  "featuresEditor": "ویژگی‌های ویرایشگر",
+  "featuresCms": "CMS",
+  "featuresEditor": "ویرایشگر",
   "import": "واردسازی",
   "exportPage": "خروجی گرفتن از این صفحه",
   "exportSite": "خروجی گرفتن از این سایت",
@@ -102,5 +105,7 @@
   "leaveDescription": "اگر اکنون خارج شوید، این تغییرات از دست می‌روند مگر اینکه ابتدا آن‌ها را ذخیره کنید.",
   "stay": "ماندن",
   "discardAndLeave": "دورانداختن و خروج",
-  "saveAndLeave": "ذخیره و خروج"
+  "saveAndLeave": "ذخیره و خروج",
+  "toolbar": "نوار ابزار",
+  "siteInfo": "اطلاعات سایت"
 }

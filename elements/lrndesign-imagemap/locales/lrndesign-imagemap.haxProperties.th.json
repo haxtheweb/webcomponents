@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "รูปภาพ",
+        "description": "รูปภาพ SVG ที่ฮอตสปอตชี้ไป"
+      },
+      {
         "property": "label",
         "title": "ป้ายกำกับ",
         "description": "ป้ายกำกับสำหรับแผนที่รูปภาพ"
       },
       {
         "property": "hotspotDetails",
-        "title": "รายละเอียดจุดโต้ตอบ",
-        "description": "จุดโต้ตอบบนแผนที่รูปภาพ"
-      },
-      {
-        "title": "รายละเอียดจุดสำคัญ",
-        "description": "จุดสำคัญแบบโต้ตอบบนแผนที่ภาพ"
-      },
-      {
-        "property": "src",
-        "title": "รูปภาพ",
-        "description": "รูปภาพ SVG ที่ฮอตสปอตชี้ไป"
+        "title": "รายละเอียดฮอตสปอต",
+        "description": "ฮอตสปอตแบบโต้ตอบบนแผนที่รูปภาพ"
       }
     ]
   }

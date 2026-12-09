@@ -115,6 +115,7 @@
   "movingPage": "Se mută {title}",
   "newBadge": "Nou",
   "nothingAbove": "Nu există nicio pagină deasupra lui {title} la nivelul său în care s-o pui.",
+  "tooDeep": "Paginile pot fi imbricate pe cel mult {max} niveluri.",
   "nudgeDone": "Mutare încheiată",
   "options": "Opțiuni",
   "outdented": "{title} a urcat un nivel",

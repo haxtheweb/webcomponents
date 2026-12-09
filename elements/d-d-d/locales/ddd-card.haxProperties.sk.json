@@ -33,9 +33,19 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "Vodorovne",
+        "description": "Umiestniť obrázok vedľa textu namiesto nad ním."
+      },
+      {
+        "property": "clickable",
+        "title": "Celá karta je odkaz",
+        "description": "Celá karta bude odkazom a tlačidlo sa skryje. Vyžaduje odkaz."
+      },
+      {
         "property": "label",
-        "title": "Označenie",
-        "description": "Označenie tlačidla."
+        "title": "Štítok",
+        "description": "Popis tlačidla."
       },
       {
         "property": "noArrow",
@@ -45,37 +55,13 @@
       {
         "property": "target",
         "title": "Odkaz: cieľ",
-        "description": "Kde sa má odkaz otvoriť.",
+        "description": "Kde otvoriť odkaz.",
         "options": {
           "": "Rovnaké okno",
           "_blank": "Nové okno - _blank",
           "_top": "Najvyššie okno - _top",
           "_parent": "Nadradené okno - _parent"
         }
-      },
-      {
-        "title": "Bez šípky",
-        "description": "Skryť šípku tlačidla."
-      },
-      {
-        "title": "Odkaz: cieľ",
-        "description": "Kde otvoriť odkaz.",
-        "options": {
-          "": "Rovnaké okno",
-          "_blank": "Nové okno - _blank",
-          "_top": "Horné okno - _top",
-          "_parent": "Nadradené okno - _parent"
-        }
-      },
-      {
-        "property": "horizontal",
-        "title": "Vodorovne",
-        "description": "Umiestniť obrázok vedľa textu namiesto nad neho."
-      },
-      {
-        "property": "clickable",
-        "title": "Celá karta je odkaz",
-        "description": "Urobí z celej karty odkaz a skryje tlačidlo. Vyžaduje odkaz."
       }
     ],
     "developer": [

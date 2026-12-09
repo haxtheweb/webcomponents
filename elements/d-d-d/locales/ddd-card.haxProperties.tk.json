@@ -33,49 +33,35 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "Keseligine",
+        "description": "Suraty tekstiň üstünde däl-de, gapdalynda ýerleşdiriň."
+      },
+      {
+        "property": "clickable",
+        "title": "Tutuş kart baglanyşyk",
+        "description": "Tutuş karty baglanyşyk ediň we düwmäni gizläň. Baglanyşyk gerek."
+      },
+      {
         "property": "label",
-        "title": "Belgi",
-        "description": "Düwmäniň belgisi."
+        "title": "Bellik",
+        "description": "Düwme ýazgysy."
       },
       {
         "property": "noArrow",
         "title": "Peýkamsyz",
-        "description": "Düwmäniň peýkamyny gizle."
+        "description": "Düwmäniň peýkamyny gizläň."
       },
       {
         "property": "target",
-        "title": "Baglanyşyk: target",
-        "description": "Baglanyşygy nirede açmaly.",
-        "options": {
-          "": "Şol bir penjire",
-          "_blank": "Täze penjire - _blank",
-          "_top": "Ýokarky penjire - _top",
-          "_parent": "Ene penjire - _parent"
-        }
-      },
-      {
-        "title": "Oksuz",
-        "description": "Düwmäniň okuny gizle."
-      },
-      {
         "title": "Baglanyşyk: maksat",
         "description": "Baglanyşygy nirede açmaly.",
         "options": {
           "": "Şol bir penjire",
           "_blank": "Täze penjire - _blank",
-          "_top": "Ýokarky penjire - _top",
+          "_top": "Iň ýokarky penjire - _top",
           "_parent": "Ene penjire - _parent"
         }
-      },
-      {
-        "property": "horizontal",
-        "title": "Keseligine",
-        "description": "Suraty tekstiň üstünde däl-de, gapdalynda ýerleşdir."
-      },
-      {
-        "property": "clickable",
-        "title": "Bütin kart salgy",
-        "description": "Bütin karty salga öwür we düwmäni gizle. Salgy gerek."
       }
     ],
     "developer": [

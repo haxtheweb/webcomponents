@@ -11,9 +11,28 @@
         "description": "Bir .pptx dosyası bırakın; otomatik olarak slayt destesine dönüştürülür. Alan, oluşan deck.json yoluna ayarlanır."
       },
       {
+        "property": "narration",
+        "title": "Anlatım",
+        "description": "Her slaytın üzerine söylediklerinizi kaydedin veya yükleyin; isteğe bağlı bir WebVTT altyazı dosyası da ekleyebilirsiniz. Kendini açıklayan bir slaytı boş bırakın."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Anlatımsız slaytlarda saniye",
+        "description": "Ders oynatılırken hiçbir kayıt olmayan bir slaytın ne kadar süre ekranda kalacağı. Boş bırakılırsa 10."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Anlatım düzeni",
+        "description": "Anlatım oynatıcısının yeri: slaytın altında ya da geniş ekranlarda ve tam ekranda yanında. Öğrenciler bunu Düzen'den değiştirebilir.",
+        "options": {
+          "below": "Slaytın altında",
+          "side": "Slaytın yanında"
+        }
+      },
+      {
         "property": "deckId",
-        "title": "Sunu kimliği",
-        "description": "Yalnızca bir sayfada birden fazla sunu olduğunda gerekir; böylece slayt bağlantıları ayrı kalır"
+        "title": "Deste kimliği",
+        "description": "Yalnızca bir sayfada birden fazla deste olduğunda gerekir; böylece slayt bağlantıları ayrı kalır"
       }
     ],
     "advanced": [

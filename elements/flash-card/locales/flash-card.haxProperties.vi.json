@@ -25,7 +25,7 @@
       {
         "property": "imgKeyword",
         "title": "Từ khóa hình ảnh",
-        "description": "Từ khóa hình ảnh ngẫu nhiên. Bị ghi đè bởi Nguồn hình ảnh."
+        "description": "Từ hiển thị trên ảnh giữ chỗ khi không có Nguồn ảnh. Bị Nguồn ảnh ghi đè."
       },
       {
         "property": "typeOfAction",

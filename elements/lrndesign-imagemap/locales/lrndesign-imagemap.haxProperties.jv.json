@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "Gambar",
+        "description": "Gambar SVG sing dituju titik aktif."
+      },
+      {
         "property": "label",
         "title": "Label",
         "description": "Label kanggo peta gambar."
       },
       {
         "property": "hotspotDetails",
-        "title": "Rincian titik panas",
-        "description": "Titik panas interaktif ing peta gambar."
-      },
-      {
-        "title": "Rincian hotspot",
-        "description": "Hotspot interaktif ing peta gambar."
-      },
-      {
-        "property": "src",
-        "title": "Gambar",
-        "description": "Gambar SVG sing dituju titik-titik panas."
+        "title": "Rincian titik aktif",
+        "description": "Titik aktif interaktif ing peta gambar."
       }
     ]
   }

@@ -7,5 +7,21 @@
   "previousItem": "Item sebelumnya",
   "nextItem": "Item seterusnya",
   "fullScreen": "Skrin penuh",
-  "exitFullScreen": "Keluar skrin penuh"
+  "exitFullScreen": "Keluar skrin penuh",
+  "previous": "Sebelumnya",
+  "next": "Seterusnya",
+  "titleCardLabel": "Senarai main · Mula",
+  "endCardLabel": "Senarai main · Tamat",
+  "letsStart": "Jom mula",
+  "startOver": "Mula semula",
+  "continueOn": "Teruskan",
+  "videosCount": "{count} video",
+  "videosCountOne": "{count} video",
+  "audioCount": "{count} klip audio",
+  "audioCountOne": "{count} klip audio",
+  "aboutLength": "kira-kira {time}",
+  "hour": "jam",
+  "hours": "jam",
+  "minute": "minit",
+  "minutes": "minit"
 }

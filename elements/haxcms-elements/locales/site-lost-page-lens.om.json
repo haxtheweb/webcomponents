@@ -1,0 +1,17 @@
+{
+  "title": "Fuula dhabame gabaasi",
+  "tried": "Teessoo yaalte",
+  "cameFrom": "Bakka irraa dhufte",
+  "cameFromNone": "Barreeffame, ykn hidhata marsariitii biraa irraa",
+  "pointedAt": "Hidhata as si erge",
+  "pointHelp": "Filannoo: leensii banamaa jiru waliin, hidhata ykn wanta baafata hordofte tuqi.",
+  "pointNone": "Ammas homtuu hin filatamne",
+  "clearPick": "Qulqulleessi",
+  "lookingFor": "Maal barbaadaa turte?",
+  "lookingHelp": "Jechoonni muraasni nama sirreessu gargaaru.",
+  "send": "Gabaasa GitHub irratti bani",
+  "sendHelpSite": "Kuusaa marsariitii kanaa keessatti dhimma haaraa bana. Osoo hin ergamin dura ilaaluu dandeessa.",
+  "sendHelpHax": "haxtheweb/issues keessatti dhimma haaraa bana. Osoo hin ergamin dura ilaaluu dandeessa.",
+  "already": "Duraan gabaafameeraa?",
+  "picked": "Filatame: {what}"
+}

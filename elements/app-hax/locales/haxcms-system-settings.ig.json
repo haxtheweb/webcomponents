@@ -236,5 +236,12 @@
   "updates": "Mmelite",
   "uploaded": "E bugoro",
   "uploads": "Mbugo",
-  "warningsCount": "Ịdọ aka na ntị {count}"
+  "warningsCount": "Ịdọ aka na ntị {count}",
+  "extend": "Gbasaa",
+  "plugins": "Ngwa mgbakwunye",
+  "pluginsDescription": "Gbanye ma gbanyụọ ngwa mgbakwunye",
+  "pluginsIntro": "Ngwa mgbakwunye na-agbakwunye njirimara na HAXcms. Ịgbanye otu na-agbanyekwa ihe ọ chọrọ; ị na-enyocha mgbanwe ọ bụla tupu echekwaa ya.",
+  "suppliers": "Ndị na-eweta",
+  "suppliersDescription": "Wụnye site n'aka ndị na-eweta a tụkwasịrị obi",
+  "suppliersIntro": "Ebe a tụkwasịrị obi iji wụnye ngwa mgbakwunye, Kit na isiokwu, na ihe ha na-enye."
 }

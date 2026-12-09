@@ -6,6 +6,11 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "Şəkil",
+        "description": "Aktiv nöqtələrin göstərdiyi SVG şəkli."
+      },
+      {
         "property": "label",
         "title": "Etiket",
         "description": "Şəkil xəritəsi üçün etiket."
@@ -14,15 +19,6 @@
         "property": "hotspotDetails",
         "title": "Aktiv nöqtə təfərrüatları",
         "description": "Şəkil xəritəsindəki interaktiv aktiv nöqtələr."
-      },
-      {
-        "title": "Aktiv nöqtə təfərrüatları",
-        "description": "Şəkil xəritəsindəki interaktiv aktiv nöqtələr."
-      },
-      {
-        "property": "src",
-        "title": "Şəkil",
-        "description": "Aktiv nöqtələrin göstərdiyi SVG şəkli."
       }
     ]
   }

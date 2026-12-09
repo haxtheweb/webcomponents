@@ -25,7 +25,7 @@
       {
         "property": "imgKeyword",
         "title": "Fjala kyçe e imazhit",
-        "description": "Fjalë kyçe për imazh të rastësishëm. Mbishkruhet nga Burimi i imazhit."
+        "description": "Fjala që shfaqet në një imazh zëvendësues kur nuk ka Burim imazhi. Burimi i imazhit ka përparësi."
       },
       {
         "property": "typeOfAction",

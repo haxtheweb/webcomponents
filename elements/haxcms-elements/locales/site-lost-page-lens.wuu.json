@@ -1,0 +1,17 @@
+{
+  "title": "报告缺脱个页面",
+  "tried": "侬试过个地址",
+  "cameFrom": "侬从啥地方来",
+  "cameFromNone": "自家打进去个，或者别个网站个链接",
+  "pointedAt": "拿侬带到此地个链接",
+  "pointHelp": "可选：开了镜头以后，点一记侬跟过来个链接或者菜单项。",
+  "pointNone": "还呒没选",
+  "clearPick": "清脱",
+  "lookingFor": "侬辣寻啥？",
+  "lookingHelp": "写几句闲话，好帮修个人。",
+  "send": "到 GitHub 浪向打开报告",
+  "sendHelpSite": "辣迭个站点个仓库里向新开一个问题。发出去之前侬可以先看一看。",
+  "sendHelpHax": "辣 haxtheweb/issues 里向新开一个问题。发出去之前侬可以先看一看。",
+  "already": "已经报告过了？",
+  "picked": "已选：{what}"
+}

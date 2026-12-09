@@ -236,5 +236,12 @@
   "updates": "ዝማኔዎች",
   "uploaded": "የተሰቀለ",
   "uploads": "ስቀላዎች",
-  "warningsCount": "{count} ማስጠንቀቂያዎች"
+  "warningsCount": "{count} ማስጠንቀቂያዎች",
+  "extend": "አስፋፋ",
+  "plugins": "ተሰኪዎች",
+  "pluginsDescription": "ተሰኪዎችን አብራ እና አጥፋ",
+  "pluginsIntro": "ተሰኪዎች ለHAXcms ባህሪያትን ያክላሉ። አንዱን ማብራት የሚፈልገውንም ያበራል፤ እያንዳንዱን ለውጥ ከመቀመጡ በፊት ይገመግማሉ።",
+  "suppliers": "አቅራቢዎች",
+  "suppliersDescription": "ከታመኑ አቅራቢዎች ጫን",
+  "suppliersIntro": "ተሰኪዎችን፣ Kitዎችን እና ገጽታዎችን ለመጫን የታመኑ ቦታዎች እና የሚያቀርቡት።"
 }

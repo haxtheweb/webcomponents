@@ -1,0 +1,17 @@
+{
+  "timeline": "Zäitstrahl",
+  "events": "Evenementer",
+  "bands": "Bänner",
+  "slides": "Folien",
+  "list": "Lëscht",
+  "views": "Zäitstrahl-Usiicht",
+  "previous": "Virdrun",
+  "next": "Weider",
+  "zoomIn": "Eranzoomen",
+  "zoomOut": "Erauszoomen",
+  "overview": "Ganzen Zäitstrahl",
+  "detail": "Zäitstrahl-Detail",
+  "eventOf": "Evenement {n} vu {total}",
+  "noEvents": "Setzt eng Lëscht vun Evenementer derbäi, all mat engem Datum an engem time-Element an enger Iwwerschrëft.",
+  "bce": "v. Chr."
+}

@@ -7,6 +7,8 @@
   "appearanceDescription": "Tema, kleure en streke",
   "structure": "Struktuur",
   "structureDescription": "Voeg bladsye by, herrangskik en nes dit",
+  "trash": "Asblik",
+  "trashDescription": "Herstel bladsye wat in die afgelope 30 dae geskrap is",
   "content": "Inhoud",
   "contentDescription": "Soek, filtreer en vervang oor bladsye heen",
   "reports": "Paneelbord",
@@ -45,6 +47,7 @@
   "palette": "Kleurpalet",
   "branding": "Handelsmerk",
   "regions": "Streke",
+  "regionsDescription": "Wat elke streek wys, en waar",
   "aboutCommunity": "HAX en gemeenskap",
   "aboutTutorials": "Handleidings en hoe-om",
   "aboutApi": "API-skakels",
@@ -53,8 +56,8 @@
   "viewsShow": "Wys",
   "viewsFilter": "Filter",
   "viewsSort": "Sorteer",
-  "featuresCms": "CMS-funksies",
-  "featuresEditor": "Redigeerder-funksies",
+  "featuresCms": "CMS",
+  "featuresEditor": "Redigeerder",
   "import": "Invoer",
   "exportPage": "Voer hierdie bladsy uit",
   "exportSite": "Voer hierdie webwerf uit",
@@ -102,5 +105,7 @@
   "leaveDescription": "As jy nou weggaan, gaan hierdie veranderinge verlore tensy jy dit eers stoor.",
   "stay": "Bly",
   "discardAndLeave": "Gooi weg en verlaat",
-  "saveAndLeave": "Stoor en verlaat"
+  "saveAndLeave": "Stoor en verlaat",
+  "toolbar": "Nutsbalk",
+  "siteInfo": "Werfinligting"
 }

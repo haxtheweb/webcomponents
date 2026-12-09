@@ -115,6 +115,7 @@
   "movingPage": "Yn symud {title}",
   "newBadge": "Newydd",
   "nothingAbove": "Does dim tudalen uwchben {title} ar ei lefel i'w rhoi y tu mewn iddi.",
+  "tooDeep": "Gellir nythu tudalennau hyd at {max} lefel o ddyfnder ar y mwyaf.",
   "nudgeDone": "Wedi gorffen symud",
   "options": "Opsiynau",
   "outdented": "Symudodd {title} allan un lefel",

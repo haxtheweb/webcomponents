@@ -33,6 +33,16 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "가로",
+        "description": "이미지를 텍스트 위가 아닌 옆에 배치합니다."
+      },
+      {
+        "property": "clickable",
+        "title": "카드 전체가 링크",
+        "description": "카드 전체를 링크로 만들고 버튼을 숨깁니다. 링크가 필요합니다."
+      },
+      {
         "property": "label",
         "title": "레이블",
         "description": "버튼 레이블입니다."
@@ -50,32 +60,8 @@
           "": "같은 창",
           "_blank": "새 창 - _blank",
           "_top": "최상위 창 - _top",
-          "_parent": "상위 창 - _parent"
+          "_parent": "부모 창 - _parent"
         }
-      },
-      {
-        "title": "화살표 없음",
-        "description": "버튼 화살표를 숨깁니다."
-      },
-      {
-        "title": "링크: 대상",
-        "description": "링크를 열 위치.",
-        "options": {
-          "": "같은 창",
-          "_blank": "새 창 - _blank",
-          "_top": "최상위 창 - _top",
-          "_parent": "상위 창 - _parent"
-        }
-      },
-      {
-        "property": "horizontal",
-        "title": "가로",
-        "description": "이미지를 텍스트 위가 아닌 옆에 배치합니다."
-      },
-      {
-        "property": "clickable",
-        "title": "카드 전체가 링크",
-        "description": "카드 전체를 링크로 만들고 버튼을 숨깁니다. 링크가 필요합니다."
       }
     ],
     "developer": [

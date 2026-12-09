@@ -13,7 +13,7 @@
       {
         "property": "statement",
         "title": "Ausso",
-        "description": "Ausso, déi an eng Interaktioun zum Markéiere vu Wierder ëmgewandelt gëtt."
+        "description": "Saz mat all Lück an [Klameren]; eng Lück ka méi Wierder enthalen. Benotzt ~ tëscht akzeptéierten Äntwerten ([grouss~mächteg]) an | tëscht Dropdown-Optiounen, déi richteg als éischt ([richteg|falsch|och falsch])."
       }
     ],
     "advanced": [

@@ -47,5 +47,6 @@
   "fieldAddress": "Địa chỉ",
   "editPageDetails": "Sửa chi tiết trang",
   "gotIt": "Đã hiểu",
-  "pageDetailsAnnounce": "Chế độ chỉnh sửa. Chi tiết trang hiện được hiển thị giữa tiêu đề và nội dung. Chọn chúng để đổi tiêu đề, trạng thái, khóa, thẻ và địa chỉ."
+  "pageDetailsAnnounce": "Chế độ chỉnh sửa. Chi tiết trang hiện được hiển thị giữa tiêu đề và nội dung. Chọn chúng để đổi tiêu đề, trạng thái, khóa, thẻ và địa chỉ.",
+  "savePageAsTemplate": "Lưu trang thành mẫu"
 }

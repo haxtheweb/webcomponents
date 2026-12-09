@@ -25,7 +25,7 @@
       {
         "property": "imgKeyword",
         "title": "Cuvânt cheie pentru imagine",
-        "description": "Cuvânt cheie pentru o imagine aleatorie. Înlocuit de Sursa imaginii."
+        "description": "Cuvânt afișat pe o imagine substituentă când nu există Sursă imagine. Înlocuit de Sursă imagine."
       },
       {
         "property": "typeOfAction",

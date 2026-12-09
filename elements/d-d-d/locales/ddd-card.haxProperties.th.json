@@ -33,9 +33,19 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "แนวนอน",
+        "description": "วางรูปภาพไว้ข้างข้อความแทนที่จะอยู่ด้านบน"
+      },
+      {
+        "property": "clickable",
+        "title": "ทั้งการ์ดเป็นลิงก์",
+        "description": "ทำให้ทั้งการ์ดเป็นลิงก์และซ่อนปุ่ม ต้องมีลิงก์"
+      },
+      {
         "property": "label",
         "title": "ป้ายกำกับ",
-        "description": "ป้ายกำกับปุ่ม"
+        "description": "ป้ายปุ่ม"
       },
       {
         "property": "noArrow",
@@ -44,38 +54,14 @@
       },
       {
         "property": "target",
-        "title": "ลิงก์: target",
-        "description": "ตำแหน่งที่จะเปิดลิงก์",
-        "options": {
-          "": "หน้าต่างเดียวกัน",
-          "_blank": "หน้าต่างใหม่ - _blank",
-          "_top": "หน้าต่างบนสุด - _top",
-          "_parent": "หน้าต่างหลัก - _parent"
-        }
-      },
-      {
-        "title": "ไม่มีลูกศร",
-        "description": "ซ่อนลูกศรบนปุ่ม"
-      },
-      {
         "title": "ลิงก์: เป้าหมาย",
         "description": "ตำแหน่งที่จะเปิดลิงก์",
         "options": {
           "": "หน้าต่างเดิม",
           "_blank": "หน้าต่างใหม่ - _blank",
           "_top": "หน้าต่างบนสุด - _top",
-          "_parent": "หน้าต่างหลัก - _parent"
+          "_parent": "หน้าต่างแม่ - _parent"
         }
-      },
-      {
-        "property": "horizontal",
-        "title": "แนวนอน",
-        "description": "วางรูปภาพไว้ข้างข้อความแทนที่จะวางไว้ด้านบน"
-      },
-      {
-        "property": "clickable",
-        "title": "ทั้งการ์ดเป็นลิงก์",
-        "description": "ทำให้ทั้งการ์ดเป็นลิงก์และซ่อนปุ่ม ต้องมีลิงก์"
       }
     ],
     "developer": [

@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Beth sy'n newydd",
+  "whatsNewIn": "Beth sy'n newydd yn HAX {version}",
+  "didYouKnow": "Oeddech chi'n gwybod?",
+  "close": "Cau",
+  "entryOf": "{step} o {total}",
+  "goToEntry": "Mynd i {step}: {title}",
+  "next": "Nesaf",
+  "back": "Yn ôl",
+  "done": "Wedi gorffen",
+  "nothingNew": "Dim byd newydd eto. Dewch yn ôl ar ôl y diweddariad nesaf.",
+  "noTips": "Dim awgrymiadau eto.",
+  "opensInNewTab": "{title} (yn agor mewn tab newydd)"
+}

@@ -1,0 +1,11 @@
+{
+  "header": "ഹെഡർ",
+  "sidebarFirst": "ആദ്യ സൈഡ്ബാർ",
+  "sidebarSecond": "രണ്ടാം സൈഡ്ബാർ",
+  "contentTop": "ഉള്ളടക്കത്തിന് മുകളിൽ",
+  "contentBottom": "ഉള്ളടക്കത്തിന് താഴെ",
+  "footerPrimary": "ഫൂട്ടർ",
+  "footerSecondary": "രണ്ടാം ഫൂട്ടർ",
+  "editRegion": "{region} എഡിറ്റ് ചെയ്യുക",
+  "addToRegion": "{region}-ലേക്ക് ചേർക്കുക"
+}

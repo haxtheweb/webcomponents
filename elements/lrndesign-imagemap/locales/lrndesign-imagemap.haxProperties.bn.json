@@ -6,6 +6,11 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "ছবি",
+        "description": "হটস্পটগুলো যে SVG ছবির দিকে নির্দেশ করে।"
+      },
+      {
         "property": "label",
         "title": "লেবেল",
         "description": "ইমেজ ম্যাপের লেবেল।"
@@ -13,16 +18,7 @@
       {
         "property": "hotspotDetails",
         "title": "হটস্পটের বিবরণ",
-        "description": "ইমেজ ম্যাপের ইন্টারঅ্যাকটিভ হটস্পটগুলো।"
-      },
-      {
-        "title": "হটস্পটের বিস্তারিত",
-        "description": "ইমেজ ম্যাপের ইন্টারঅ্যাক্টিভ হটস্পট।"
-      },
-      {
-        "property": "src",
-        "title": "ছবি",
-        "description": "হটস্পটগুলো যে SVG ছবির দিকে নির্দেশ করে।"
+        "description": "ইমেজ ম্যাপের ইন্টারঅ্যাক্টিভ হটস্পটগুলো।"
       }
     ]
   }

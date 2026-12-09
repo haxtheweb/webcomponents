@@ -6,8 +6,8 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "názov",
+        "property": "title",
+        "title": "title",
         "description": "Nadpis zobrazený nad modelom kurzu."
       },
       {
@@ -21,21 +21,20 @@
         "description": "Opíšte 3D model pre ľudí, ktorí ho nevidia."
       },
       {
-        "title": "Informačná oblasť"
+        "slot": "",
+        "title": "Oblasť informácií"
       },
       {
+        "slot": "detail",
         "title": "Oblasť podrobností"
       },
       {
+        "slot": "animation",
         "title": "Oblasť animácie"
       },
       {
-        "title": "Oblasť kontroly vedomostí"
-      },
-      {
-        "property": "title",
-        "title": "Názov",
-        "description": "Nadpis zobrazený nad modelom kurzu."
+        "slot": "check",
+        "title": "Oblasť overenia vedomostí"
       }
     ],
     "advanced": [

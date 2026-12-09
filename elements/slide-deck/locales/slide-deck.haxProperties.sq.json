@@ -11,9 +11,28 @@
         "description": "Lësho një skedar .pptx dhe ai konvertohet automatikisht në prezantim me diapozitivë. Fusha vendoset në shtegun e deck.json që rezulton."
       },
       {
+        "property": "narration",
+        "title": "Rrëfimi",
+        "description": "Regjistroni ose ngarkoni atë që thoni mbi çdo slajd, me një skedar opsional titrash WebVTT. Lëreni një slajd bosh nëse shpjegohet vetë."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Sekonda në sllajdet pa narracion",
+        "description": "Sa gjatë qëndron një sllajd pa regjistrim kur luhet leksioni. 10 kur lihet bosh."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Paraqitja e narracionit",
+        "description": "Ku vendoset luajtësi i narracionit: nën sllajd, ose pranë tij në ekrane të gjera dhe në ekran të plotë. Nxënësit mund ta ndryshojnë nga Paraqitja.",
+        "options": {
+          "below": "Nën sllajd",
+          "side": "Pranë sllajdit"
+        }
+      },
+      {
         "property": "deckId",
         "title": "ID e prezantimit",
-        "description": "Nevojitet vetëm kur një faqe përmban më shumë se një prezantim, që lidhjet e diapozitivëve të mbeten të dallueshme"
+        "description": "Nevojitet vetëm kur një faqe përmban më shumë se një prezantim, që lidhjet e sllajdeve të mbeten të dallueshme"
       }
     ],
     "advanced": [

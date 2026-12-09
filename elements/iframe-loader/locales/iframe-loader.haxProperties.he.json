@@ -20,6 +20,33 @@
         "title": "רוחב",
         "description": "רוחב ה-iframe."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "התרת טפסים",
+        "description": "מאפשר לדף המוטמע לשלוח טפסים."
+      },
+      {
+        "property": "allowPopups",
+        "title": "התרת חלונות קופצים",
+        "description": "מאפשר לדף המוטמע לפתוח חלונות קופצים וכרטיסיות חדשות."
+      },
+      {
+        "property": "allowModals",
+        "title": "התרת תיבות דו־שיח",
+        "description": "מאפשר לדף המוטמע להציג תיבות התראה, אישור והדפסה."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "התרת הורדות",
+        "description": "מאפשר לדף המוטמע להוריד קבצים."
+      },
+      {
+        "property": "localNetwork",
+        "title": "התרת יישומים במחשב הזה",
+        "description": "מאפשר לדף המוטמע לבקש גישה ליישומים במחשב או ברשת של המבקר עצמו, כמו AI מקומי. הדפדפן שואל את המבקר קודם."
+      }
     ]
   }
 }

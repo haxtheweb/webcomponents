@@ -6,8 +6,8 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "at",
+        "property": "title",
+        "title": "title",
         "description": "Kurs modeliniň üstünde görkezilýän sözbaşy."
       },
       {
@@ -18,24 +18,23 @@
       {
         "property": "alt",
         "title": "alt",
-        "description": "3D modeli görüp bilmeýänler üçin ony beýan ediň."
+        "description": "3D modeli ony görüp bilmeýän adamlar üçin beýan ediň."
       },
       {
+        "slot": "",
         "title": "Maglumat meýdany"
       },
       {
-        "title": "Jikme-jiklik meýdany"
+        "slot": "detail",
+        "title": "Jikme-jiklikler meýdany"
       },
       {
+        "slot": "animation",
         "title": "Animasiýa meýdany"
       },
       {
+        "slot": "check",
         "title": "Bilim barlagy meýdany"
-      },
-      {
-        "property": "title",
-        "title": "Ady",
-        "description": "Kurs modeliniň üstünde görkezilýän sözbaşy."
       }
     ],
     "advanced": [

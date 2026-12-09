@@ -4,7 +4,59 @@
     "description": "Orodha ya kucheza inayowasilisha vichezaji vya video na sauti katika mpangilio wa kichezaji na upau wa pembeni."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Kichwa cha kadi ya utangulizi",
+        "description": "Inaonyesha kadi ya utangulizi; acha kichwa, maandishi na picha vikiwa tupu ili isiwepo."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Maandishi ya kadi ya utangulizi"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Picha ya kadi ya utangulizi"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Maelezo ya picha ya kadi ya utangulizi",
+        "description": "Kile picha inachoonyesha; tupu ikiwa ni pambo."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Kitufe cha kadi ya utangulizi",
+        "description": "Tupu ni \"Tuanze\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Kichwa cha kadi ya mwisho",
+        "description": "Inaonyesha kadi ya mwisho; acha kichwa, maandishi na picha vikiwa tupu ili isiwepo."
+      },
+      {
+        "property": "endCardText",
+        "title": "Maandishi ya kadi ya mwisho"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Picha ya kadi ya mwisho"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Maelezo ya picha ya kadi ya mwisho",
+        "description": "Kile picha inachoonyesha; tupu ikiwa ni pambo."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Kiungo cha kadi ya mwisho",
+        "description": "Mahali pa kwenda baadaye. Tupu: kitufe kinaanzisha upya orodha ya kucheza."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Kitufe cha kadi ya mwisho",
+        "description": "Tupu ni \"Endelea\" pamoja na kiungo, vinginevyo \"Anza upya\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

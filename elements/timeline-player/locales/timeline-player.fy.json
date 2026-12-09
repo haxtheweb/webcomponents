@@ -1,0 +1,17 @@
+{
+  "timeline": "Tiidline",
+  "events": "barrens",
+  "bands": "Banen",
+  "slides": "Dia's",
+  "list": "List",
+  "views": "Tiidlineweijefte",
+  "previous": "Foarige",
+  "next": "Folgjende",
+  "zoomIn": "Ynzoome",
+  "zoomOut": "Útzoome",
+  "overview": "Hiele tiidline",
+  "detail": "Tiidlinedetail",
+  "eventOf": "Barren {n} fan {total}",
+  "noEvents": "Heakje in list mei barrens ta, elk mei in datum yn in time-elemint en in kop.",
+  "bce": "f.Kr."
+}

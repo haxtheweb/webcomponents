@@ -1,0 +1,11 @@
+{
+  "header": "ራስጌ",
+  "sidebarFirst": "የመጀመሪያ የጎን አሞሌ",
+  "sidebarSecond": "ሁለተኛ የጎን አሞሌ",
+  "contentTop": "ከይዘቱ በላይ",
+  "contentBottom": "ከይዘቱ በታች",
+  "footerPrimary": "ግርጌ",
+  "footerSecondary": "ሁለተኛ ግርጌ",
+  "editRegion": "{region}ን አርትዕ",
+  "addToRegion": "ወደ {region} አክል"
+}

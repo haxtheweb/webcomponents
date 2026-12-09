@@ -25,7 +25,7 @@
       {
         "property": "imgKeyword",
         "title": "Kata Kunci Imej",
-        "description": "Kata kunci imej rawak. Diatasi oleh Sumber Imej."
+        "description": "Perkataan yang dipaparkan pada imej pemegang tempat apabila tiada Sumber Imej. Diganti oleh Sumber Imej."
       },
       {
         "property": "typeOfAction",

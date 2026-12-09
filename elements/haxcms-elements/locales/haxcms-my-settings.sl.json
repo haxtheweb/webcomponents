@@ -1,0 +1,15 @@
+{
+  "mySettings": "Moje nastavitve",
+  "views": "Prikaži",
+  "character": "Lik",
+  "privacy": "Zasebnost",
+  "savedOnThisBrowser": "Shranjeno v tem brskalniku",
+  "save": "Shrani",
+  "cancel": "Prekliči",
+  "characterSaved": "Lik shranjen.",
+  "withdrawConfirm": "Želite preklicati vse izbire zasebnosti?",
+  "withdrawDetail": "Vsaka storitev bo spet najprej vprašala: videoposnetki, zemljevidi in druge vdelave bodo pred nalaganjem ponovno vprašali.",
+  "withdrawAll": "Prekliči vse izbire",
+  "privacyWithdrawn": "Izbire zasebnosti so preklicane. Vsaka storitev bo vprašala znova.",
+  "settingsCleared": "Shranjene nastavitve so počiščene. HAX je v tem brskalniku spet v začetnem stanju."
+}

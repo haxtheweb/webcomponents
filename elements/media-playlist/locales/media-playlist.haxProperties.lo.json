@@ -4,7 +4,59 @@
     "description": "ລາຍການຫຼິ້ນທີ່ສະແດງເຄື່ອງຫຼິ້ນວິດີໂອ ແລະ ສຽງໃນຮູບແບບເຄື່ອງຫຼິ້ນ + ແຖບຂ້າງ."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "ຫົວຂໍ້ບັດຫົວເລື່ອງ",
+        "description": "ສະແດງບັດຫົວເລື່ອງ; ປ່ອຍຫົວຂໍ້, ຂໍ້ຄວາມ ແລະ ຮູບພາບໃຫ້ຫວ່າງ ຖ້າບໍ່ຕ້ອງການ."
+      },
+      {
+        "property": "titleCardText",
+        "title": "ຂໍ້ຄວາມບັດຫົວເລື່ອງ"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "ຮູບພາບບັດຫົວເລື່ອງ"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "ຄຳອະທິບາຍຮູບພາບບັດຫົວເລື່ອງ",
+        "description": "ສິ່ງທີ່ຮູບພາບສະແດງ; ຫວ່າງ ເມື່ອເປັນການຕົກແຕ່ງ."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "ປຸ່ມບັດຫົວເລື່ອງ",
+        "description": "ຫວ່າງແມ່ນ \"ມາເລີ່ມກັນເລີຍ\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "ຫົວຂໍ້ບັດທ້າຍ",
+        "description": "ສະແດງບັດທ້າຍ; ປ່ອຍຫົວຂໍ້, ຂໍ້ຄວາມ ແລະ ຮູບພາບໃຫ້ຫວ່າງ ຖ້າບໍ່ຕ້ອງການ."
+      },
+      {
+        "property": "endCardText",
+        "title": "ຂໍ້ຄວາມບັດທ້າຍ"
+      },
+      {
+        "property": "endCardImage",
+        "title": "ຮູບພາບບັດທ້າຍ"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "ຄຳອະທິບາຍຮູບພາບບັດທ້າຍ",
+        "description": "ສິ່ງທີ່ຮູບພາບສະແດງ; ຫວ່າງ ເມື່ອເປັນການຕົກແຕ່ງ."
+      },
+      {
+        "property": "endCardLink",
+        "title": "ລິ້ງບັດທ້າຍ",
+        "description": "ບ່ອນທີ່ຈະໄປຕໍ່. ຫວ່າງ: ປຸ່ມຈະເລີ່ມລາຍການຫຼິ້ນໃໝ່."
+      },
+      {
+        "property": "endCardAction",
+        "title": "ປຸ່ມບັດທ້າຍ",
+        "description": "ຫວ່າງແມ່ນ \"ສືບຕໍ່\" ເມື່ອມີລິ້ງ, ບໍ່ດັ່ງນັ້ນ \"ເລີ່ມໃໝ່\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

@@ -6,9 +6,9 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "taitara",
-        "description": "Te upoko ka whakaaturia i runga ake i te tauira akoranga."
+        "property": "title",
+        "title": "title",
+        "description": "Pane e whakaaturia ana ki runga ake i te tauira akoranga."
       },
       {
         "property": "src",
@@ -18,24 +18,23 @@
       {
         "property": "alt",
         "title": "alt",
-        "description": "Whakaahuatia te tauira 3D mō te hunga kāore e kite."
+        "description": "Whakaahuatia te tauira 3D mō te hunga kāore e kite ana."
       },
       {
+        "slot": "",
         "title": "Wāhi mōhiohio"
       },
       {
+        "slot": "detail",
         "title": "Wāhi taipitopito"
       },
       {
+        "slot": "animation",
         "title": "Wāhi hākoritanga"
       },
       {
-        "title": "Wāhi Arowhai Mōhiotanga"
-      },
-      {
-        "property": "title",
-        "title": "Taitara",
-        "description": "Upoko e whakaaturia ana i runga ake i te tauira akoranga."
+        "slot": "check",
+        "title": "Wāhi arotake mātauranga"
       }
     ],
     "advanced": [

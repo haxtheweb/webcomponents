@@ -11,26 +11,18 @@
         "description": "Vraagopskrif."
       },
       {
-        "property": "answers",
-        "title": "Antwoorde",
-        "description": "Die antwoordvolgorde bepaal die korrekte reeks.",
+        "property": "layout",
+        "title": "Uitleg",
+        "description": "Lys: antwoorde in rye gestapel. Beeldkaarte: 'n ry kaarte wat omvou, elk met sy beeld en skuif vroeër / later-knoppies.",
         "options": {
           "": "Lys",
           "cards": "Beeldkaarte"
         }
       },
       {
+        "property": "answers",
         "title": "Antwoorde",
-        "description": "Antwoordvolgorde bepaal die korrekte volgorde."
-      },
-      {
-        "property": "layout",
-        "title": "Uitleg",
-        "description": "Lys: antwoorde in rye gestapel. Prentkaarte: 'n ry kaarte wat omvou, elk met sy prent en knoppies om vroeër / later te skuif.",
-        "options": {
-          "": "Lys",
-          "cards": "Prentkaarte"
-        }
+        "description": "Die antwoordvolgorde bepaal die korrekte volgorde."
       }
     ],
     "advanced": [

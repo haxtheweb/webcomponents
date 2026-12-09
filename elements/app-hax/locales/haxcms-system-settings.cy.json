@@ -236,5 +236,12 @@
   "updates": "Diweddariadau",
   "uploaded": "Wedi'i uwchlwytho",
   "uploads": "Uwchlwythiadau",
-  "warningsCount": "{count} rhybudd"
+  "warningsCount": "{count} rhybudd",
+  "extend": "Estyn",
+  "plugins": "Ategion",
+  "pluginsDescription": "Troi ategion ymlaen ac i ffwrdd",
+  "pluginsIntro": "Mae ategion yn ychwanegu nodweddion at HAXcms. Mae troi un ymlaen hefyd yn troi ymlaen yr hyn sydd ei angen arno; rydych yn adolygu pob newid cyn iddo gael ei gadw.",
+  "suppliers": "Cyflenwyr",
+  "suppliersDescription": "Gosod gan gyflenwyr dibynadwy",
+  "suppliersIntro": "Lleoedd dibynadwy i osod ategion, Pecynnau a themâu ohonynt, a beth maen nhw'n ei gynnig."
 }

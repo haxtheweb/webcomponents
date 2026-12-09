@@ -16,7 +16,9 @@
           "xml": "XML",
           "json": "Idatha ye-JSON",
           "yaml": "YAML",
-          "php": "PHP"
+          "php": "PHP",
+          "bash": "Shell (Bash)",
+          "text": "Umbhalo ongafomatwanga"
         }
       },
       {

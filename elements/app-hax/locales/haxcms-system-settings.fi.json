@@ -236,5 +236,12 @@
   "updates": "Päivitykset",
   "uploaded": "Ladattu",
   "uploads": "Lataukset",
-  "warningsCount": "{count} varoitusta"
+  "warningsCount": "{count} varoitusta",
+  "extend": "Laajenna",
+  "plugins": "Laajennukset",
+  "pluginsDescription": "Ota laajennuksia käyttöön ja poista niitä käytöstä",
+  "pluginsIntro": "Laajennukset lisäävät ominaisuuksia HAXcmsiin. Kun otat yhden käyttöön, myös sen vaatimat otetaan käyttöön; tarkistat jokaisen muutoksen ennen tallennusta.",
+  "suppliers": "Toimittajat",
+  "suppliersDescription": "Asenna luotetuilta toimittajilta",
+  "suppliersIntro": "Luotetut paikat, joista asentaa laajennuksia, Kitejä ja teemoja, ja mitä ne tarjoavat."
 }

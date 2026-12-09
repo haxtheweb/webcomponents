@@ -16,7 +16,9 @@
           "xml": "XML",
           "json": "JSON maglumatlary",
           "yaml": "YAML",
-          "php": "PHP"
+          "php": "PHP",
+          "bash": "Şell (Bash)",
+          "text": "Ýönekeý tekst"
         }
       },
       {

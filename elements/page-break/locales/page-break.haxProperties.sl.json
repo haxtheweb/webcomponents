@@ -70,6 +70,11 @@
         "description": "Neobjavljene strani so skrite pred končnimi uporabniki."
       },
       {
+        "property": "hideInMenu",
+        "title": "Skrij v meniju",
+        "description": "Izpusti to stran iz menijev in navigacije. Za razliko od preklica objave stran ostane javna in se odpre vsakomur z njenim URL-jem."
+      },
+      {
         "property": "locked",
         "title": "Zakleni stran",
         "description": "Zakleni ali odkleni vse elemente na tej strani."
@@ -85,27 +90,42 @@
         "description": "URL slug te strani."
       },
       {
+        "property": "description",
+        "title": "Opis",
+        "description": "Opis, uporabljen v zbirkah in za optimizacijo za iskalnike."
+      },
+      {
         "property": "image",
         "title": "Mediji",
         "description": "Mediji, ki predstavljajo stran, uporabljeni v nekaterih temah in pogledih."
       },
       {
-        "property": "parent",
-        "title": "Nadrejena",
-        "description": "Pot nadrejene strani."
+        "property": "hideTitle",
+        "title": "Skrij naslov strani",
+        "description": "Naslov strani je privzeto prikazan. Skrijte ga, ko se stran začne z lastnim naslovom, na primer z uvodnim blokom."
+      },
+      {
+        "property": "icon",
+        "title": "Ikona",
+        "description": "Ikona, povezana s to stranjo na spletnem mestu."
+      },
+      {
+        "property": "accentColor",
+        "title": "Poudarna barva",
+        "description": "Barva, povezana s to stranjo na spletnem mestu."
       },
       {
         "property": "noderefs",
         "title": "Sorodna vsebina",
         "description": "Strani, povezane s to stranjo."
+      },
+      {
+        "property": "parent",
+        "title": "Nadrejena",
+        "description": "Pot nadrejene strani."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Opis",
-        "description": "Opis, uporabljen v zbirkah in za optimizacijo za iskalnike."
-      },
       {
         "property": "entityType",
         "title": "Vrsta entitete",
@@ -114,8 +134,23 @@
           "page": "Stran (privzeto)",
           "taxonomy": "Taksonomija",
           "taxonomyTerm": "Izraz taksonomije",
-          "region": "Regija"
+          "region": "Območje"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Tema strani",
+        "description": "Preglasi temo samo za to stran."
+      },
+      {
+        "property": "author",
+        "title": "Avtor",
+        "description": "Uporabniško ime osebe, ki je to stran nazadnje spremenila."
+      },
+      {
+        "property": "description",
+        "title": "Opis",
+        "description": "Opis, uporabljen v zbirkah in za optimizacijo za iskalnike."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Vrstni red",
         "description": "Vrstni red glede na sorodne strani."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Tema strani",
-        "description": "Preglasi temo samo za to stran."
-      },
-      {
-        "property": "author",
-        "title": "Avtor",
-        "description": "Uporabniško ime osebe, ki je to stran nazadnje spremenila."
       }
     ]
   }

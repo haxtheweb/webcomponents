@@ -1,0 +1,11 @@
+{
+  "header": "ក្បាលទំព័រ",
+  "sidebarFirst": "របារចំហៀងទីមួយ",
+  "sidebarSecond": "របារចំហៀងទីពីរ",
+  "contentTop": "ខាងលើមាតិកា",
+  "contentBottom": "ខាងក្រោមមាតិកា",
+  "footerPrimary": "បាតទំព័រ",
+  "footerSecondary": "បាតទំព័រទីពីរ",
+  "editRegion": "កែសម្រួល {region}",
+  "addToRegion": "បន្ថែមទៅ {region}"
+}

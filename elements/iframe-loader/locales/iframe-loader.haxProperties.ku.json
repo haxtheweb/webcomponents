@@ -20,6 +20,33 @@
         "title": "Firehî",
         "description": "Firehiya iframe."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Destûrê bide forman",
+        "description": "Bihêle rûpela bicîkirî forman bişîne."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Destûrê bide pencereyên derketî",
+        "description": "Bihêle rûpela bicîkirî pencereyên derketî û tabên nû veke."
+      },
+      {
+        "property": "allowModals",
+        "title": "Destûrê bide diyalogan",
+        "description": "Bihêle rûpela bicîkirî diyalogên hişyarî, pejirandin û çapkirinê nîşan bide."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Destûrê bide daxistinan",
+        "description": "Bihêle rûpela bicîkirî pelan daxîne."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Destûrê bide sepanên li ser vê komputerê",
+        "description": "Bihêle rûpela bicîkirî daxwaz bike ku bigihîje sepanên li ser komputer an tora mêvan bi xwe, wekî AI ya herêmî. Gerok pêşî ji mêvan dipirse."
+      }
     ]
   }
 }

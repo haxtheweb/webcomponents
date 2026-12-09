@@ -236,5 +236,12 @@
   "updates": "Actualizări",
   "uploaded": "Încărcat",
   "uploads": "Încărcări",
-  "warningsCount": "Avertismente: {count}"
+  "warningsCount": "Avertismente: {count}",
+  "extend": "Extinde",
+  "plugins": "Pluginuri",
+  "pluginsDescription": "Activează și dezactivează pluginuri",
+  "pluginsIntro": "Pluginurile adaugă funcționalități în HAXcms. Activarea unuia activează și ce necesită acesta; revizuiești fiecare modificare înainte de salvare.",
+  "suppliers": "Furnizori",
+  "suppliersDescription": "Instalează de la furnizori de încredere",
+  "suppliersIntro": "Locuri de încredere de unde poți instala pluginuri, Kituri și teme și ce oferă acestea."
 }

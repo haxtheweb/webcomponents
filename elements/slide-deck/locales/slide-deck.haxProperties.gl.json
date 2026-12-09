@@ -11,9 +11,28 @@
         "description": "Solta un ficheiro .pptx e converterase automaticamente nunha presentación de diapositivas. O campo establécese na ruta do deck.json resultante."
       },
       {
+        "property": "narration",
+        "title": "Narración",
+        "description": "Grava ou sube o que dis sobre cada diapositiva, cun ficheiro de subtítulos WebVTT opcional. Deixa unha diapositiva baleira se se explica por si mesma."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Segundos nas diapositivas sen narración",
+        "description": "Canto tempo permanece unha diapositiva sen nada gravado cando se reproduce a lección. 10 se se deixa baleiro."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Disposición da narración",
+        "description": "Onde vai o reprodutor da narración: debaixo da diapositiva, ou ao seu carón en pantallas anchas e en pantalla completa. O alumnado pode cambialo desde Disposición.",
+        "options": {
+          "below": "Debaixo da diapositiva",
+          "side": "Ao carón da diapositiva"
+        }
+      },
+      {
         "property": "deckId",
         "title": "ID da presentación",
-        "description": "Só é necesario cando unha páxina contén máis dunha presentación, para que as ligazóns ás diapositivas sexan distintas"
+        "description": "Só é necesario cando unha páxina contén máis dunha presentación, para que as ligazóns ás diapositivas sigan sendo distintas"
       }
     ],
     "advanced": [

@@ -6,8 +6,8 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "මාතෘකාව",
+        "property": "title",
+        "title": "title",
         "description": "පාඨමාලා ආකෘතියට ඉහළින් පෙන්වන ශීර්ෂය."
       },
       {
@@ -21,21 +21,20 @@
         "description": "3D ආකෘතිය දැකිය නොහැකි අය සඳහා එය විස්තර කරන්න."
       },
       {
+        "slot": "",
         "title": "තොරතුරු ප්‍රදේශය"
       },
       {
+        "slot": "detail",
         "title": "විස්තර ප්‍රදේශය"
       },
       {
+        "slot": "animation",
         "title": "සජීවිකරණ ප්‍රදේශය"
       },
       {
-        "title": "දැනුම් පරීක්ෂණ ප්‍රදේශය"
-      },
-      {
-        "property": "title",
-        "title": "මාතෘකාව",
-        "description": "පාඨමාලා ආකෘතියට ඉහළින් පෙන්වන ශීර්ෂය."
+        "slot": "check",
+        "title": "දැනුම පරීක්ෂා ප්‍රදේශය"
       }
     ],
     "advanced": [

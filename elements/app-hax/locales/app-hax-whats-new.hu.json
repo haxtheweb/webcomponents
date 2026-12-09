@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Újdonságok",
+  "whatsNewIn": "Újdonságok a HAX {version} verzióban",
+  "didYouKnow": "Tudtad?",
+  "close": "Bezárás",
+  "entryOf": "{step} / {total}",
+  "goToEntry": "Ugrás – {step}: {title}",
+  "next": "Tovább",
+  "back": "Vissza",
+  "done": "Kész",
+  "nothingNew": "Még nincs újdonság. Nézz vissza a következő frissítés után.",
+  "noTips": "Még nincsenek tippek.",
+  "opensInNewTab": "{title} (új lapon nyílik meg)"
+}

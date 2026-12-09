@@ -47,5 +47,6 @@
   "fieldAddress": "Adresse",
   "editPageDetails": "Redigér sidens detaljer",
   "gotIt": "Forstået",
-  "pageDetailsAnnounce": "Redigeringstilstand. Sidens detaljer vises nu mellem titlen og indholdet. Vælg dem for at ændre titel, status, lås, mærker og adresse."
+  "pageDetailsAnnounce": "Redigeringstilstand. Sidens detaljer vises nu mellem titlen og indholdet. Vælg dem for at ændre titel, status, lås, mærker og adresse.",
+  "savePageAsTemplate": "Gem side som skabelon"
 }

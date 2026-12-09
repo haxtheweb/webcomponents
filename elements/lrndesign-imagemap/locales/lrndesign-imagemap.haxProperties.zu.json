@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "Isithombe",
+        "description": "Isithombe se-SVG esikhonjwa ama-hotspot."
+      },
+      {
         "property": "label",
         "title": "Ilebula",
         "description": "Ilebula yemephu yesithombe."
       },
       {
         "property": "hotspotDetails",
-        "title": "Imininingwane yezindawo",
-        "description": "Izindawo ezisebenzisanayo emephini yesithombe."
-      },
-      {
-        "title": "Imininingwane yezindawo ezibalulekile",
-        "description": "Izindawo ezibalulekile ezisebenzisanayo kumephu yesithombe."
-      },
-      {
-        "property": "src",
-        "title": "Isithombe",
-        "description": "Isithombe se-SVG lapho izindawo ezishisayo zikhomba khona."
+        "title": "Imininingwane ye-hotspot",
+        "description": "Ama-hotspot asebenzisanayo kumephu yesithombe."
       }
     ]
   }

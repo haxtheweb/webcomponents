@@ -1,0 +1,11 @@
+{
+  "header": "ಹೆಡರ್",
+  "sidebarFirst": "ಮೊದಲ ಸೈಡ್‌ಬಾರ್",
+  "sidebarSecond": "ಎರಡನೇ ಸೈಡ್‌ಬಾರ್",
+  "contentTop": "ವಿಷಯದ ಮೇಲೆ",
+  "contentBottom": "ವಿಷಯದ ಕೆಳಗೆ",
+  "footerPrimary": "ಅಡಿಟಿಪ್ಪಣಿ",
+  "footerSecondary": "ಎರಡನೇ ಅಡಿಟಿಪ್ಪಣಿ",
+  "editRegion": "{region} ಸಂಪಾದಿಸಿ",
+  "addToRegion": "{region} ಗೆ ಸೇರಿಸಿ"
+}

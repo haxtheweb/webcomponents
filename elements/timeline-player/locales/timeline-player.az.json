@@ -1,0 +1,17 @@
+{
+  "timeline": "Zaman xətti",
+  "events": "hadisələr",
+  "bands": "Zolaqlar",
+  "slides": "Slaydlar",
+  "list": "Siyahı",
+  "views": "Zaman xətti görünüşü",
+  "previous": "Əvvəlki",
+  "next": "Növbəti",
+  "zoomIn": "Yaxınlaşdır",
+  "zoomOut": "Uzaqlaşdır",
+  "overview": "Bütün zaman xətti",
+  "detail": "Zaman xətti təfərrüatı",
+  "eventOf": "Hadisə {n} / {total}",
+  "noEvents": "Hadisələr siyahısı əlavə edin, hər birində time elementində tarix və başlıq olsun.",
+  "bce": "e.ə."
+}

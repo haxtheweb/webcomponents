@@ -1,0 +1,11 @@
+{
+  "header": "Pennyn",
+  "sidebarFirst": "Bar ochr cyntaf",
+  "sidebarSecond": "Ail far ochr",
+  "contentTop": "Uwchben y cynnwys",
+  "contentBottom": "O dan y cynnwys",
+  "footerPrimary": "Troedyn",
+  "footerSecondary": "Ail droedyn",
+  "editRegion": "Golygu {region}",
+  "addToRegion": "Ychwanegu at {region}"
+}

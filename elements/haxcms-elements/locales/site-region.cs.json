@@ -1,0 +1,11 @@
+{
+  "header": "Záhlaví",
+  "sidebarFirst": "První postranní panel",
+  "sidebarSecond": "Druhý postranní panel",
+  "contentTop": "Nad obsahem",
+  "contentBottom": "Pod obsahem",
+  "footerPrimary": "Zápatí",
+  "footerSecondary": "Druhé zápatí",
+  "editRegion": "Upravit: {region}",
+  "addToRegion": "Přidat do: {region}"
+}

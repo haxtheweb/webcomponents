@@ -1,0 +1,11 @@
+{
+  "header": "Ulunan",
+  "sidebarFirst": "Unang sidebar",
+  "sidebarSecond": "Ikalawang sidebar",
+  "contentTop": "Sa itaas ng nilalaman",
+  "contentBottom": "Sa ibaba ng nilalaman",
+  "footerPrimary": "Paanan",
+  "footerSecondary": "Ikalawang paanan",
+  "editRegion": "I-edit ang {region}",
+  "addToRegion": "Idagdag sa {region}"
+}

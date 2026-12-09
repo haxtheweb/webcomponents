@@ -13,7 +13,7 @@
       {
         "property": "statement",
         "title": "Câu",
-        "description": "Câu sẽ được chuyển thành tương tác đánh dấu từ."
+        "description": "Câu có mỗi chỗ trống trong [ngoặc vuông]; một chỗ trống có thể chứa nhiều từ. Dùng ~ giữa các đáp án được chấp nhận ([to~lớn]) và | giữa các lựa chọn thả xuống, đáp án đúng đặt trước ([đúng|sai|cũng sai])."
       }
     ],
     "advanced": [

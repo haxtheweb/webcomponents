@@ -47,5 +47,6 @@
   "fieldAddress": "地址",
   "editPageDetails": "编辑页面详细信息",
   "gotIt": "知道了",
-  "pageDetailsAnnounce": "编辑模式。页面详细信息现在显示在标题和内容之间。选择它们即可更改标题、状态、锁定、标签和地址。"
+  "pageDetailsAnnounce": "编辑模式。页面详细信息现在显示在标题和内容之间。选择它们即可更改标题、状态、锁定、标签和地址。",
+  "savePageAsTemplate": "将页面另存为模板"
 }

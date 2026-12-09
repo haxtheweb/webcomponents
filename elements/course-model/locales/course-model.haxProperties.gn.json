@@ -6,36 +6,35 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "téra",
-        "description": "Omoakãva ojehechaukáva curso modelo ári."
+        "property": "title",
+        "title": "title",
+        "description": "Téra ojehechaukáva ta'ãnga mbo'esyry ári."
       },
       {
         "property": "src",
         "title": "src",
-        "description": "Modelo 3D marandurenda kundaharape (.glb térã .gltf) ojehechauka hag̃ua."
+        "description": "Ta'ãnga 3D marandurenda (.glb térã .gltf) kundaharape ojehechaukátava."
       },
       {
         "property": "alt",
         "title": "alt",
-        "description": "Emombe'u modelo 3D umi tapicha ndaikatúivape ohecha."
+        "description": "Emombe'u ta'ãnga 3D ndaikatúiva ohecha hag̃uáme g̃uarã."
       },
       {
+        "slot": "",
         "title": "Marandu renda"
       },
       {
+        "slot": "detail",
         "title": "Mba'emimi renda"
       },
       {
-        "title": "Ta'ãngamýi renda"
+        "slot": "animation",
+        "title": "Animación renda"
       },
       {
-        "title": "Jeikuaa Ñeha'ã renda"
-      },
-      {
-        "property": "title",
-        "title": "Téra",
-        "description": "Moakãha ojehecháva mbo'esyry ta'anga ári."
+        "slot": "check",
+        "title": "Kuaapy jehecha renda"
       }
     ],
     "advanced": [

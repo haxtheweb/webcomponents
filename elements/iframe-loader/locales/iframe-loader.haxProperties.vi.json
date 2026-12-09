@@ -20,6 +20,33 @@
         "title": "Chiều rộng",
         "description": "Chiều rộng iframe."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Cho phép biểu mẫu",
+        "description": "Cho phép trang nhúng gửi biểu mẫu."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Cho phép cửa sổ bật lên",
+        "description": "Cho phép trang nhúng mở cửa sổ bật lên và thẻ mới."
+      },
+      {
+        "property": "allowModals",
+        "title": "Cho phép hộp thoại",
+        "description": "Cho phép trang nhúng hiển thị hộp thoại cảnh báo, xác nhận và in."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Cho phép tải xuống",
+        "description": "Cho phép trang nhúng tải tệp xuống."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Cho phép ứng dụng trên máy tính này",
+        "description": "Cho phép trang nhúng yêu cầu truy cập các ứng dụng trên máy tính hoặc mạng của chính khách truy cập, chẳng hạn AI cục bộ. Trình duyệt sẽ hỏi khách truy cập trước."
+      }
     ]
   }
 }

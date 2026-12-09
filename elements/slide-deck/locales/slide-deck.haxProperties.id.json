@@ -11,9 +11,28 @@
         "description": "Letakkan file .pptx dan file tersebut otomatis dikonversi menjadi dek slide. Kolom ini diatur ke jalur deck.json yang dihasilkan."
       },
       {
+        "property": "narration",
+        "title": "Narasi",
+        "description": "Rekam atau unggah apa yang Anda ucapkan pada setiap slide, dengan file teks WebVTT opsional. Biarkan slide kosong jika sudah jelas dengan sendirinya."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Detik pada slide tanpa narasi",
+        "description": "Berapa lama slide tanpa rekaman tetap tampil saat kuliah diputar. 10 jika dibiarkan kosong."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Tata letak narasi",
+        "description": "Letak pemutar narasi: di bawah slide, atau di sampingnya pada layar lebar dan layar penuh. Pelajar dapat mengubahnya dari Tata letak.",
+        "options": {
+          "below": "Di bawah slide",
+          "side": "Di samping slide"
+        }
+      },
+      {
         "property": "deckId",
         "title": "ID dek",
-        "description": "Hanya diperlukan jika halaman berisi lebih dari satu dek, agar tautan slide tetap berbeda"
+        "description": "Hanya diperlukan jika satu halaman berisi lebih dari satu dek, agar tautan slide tetap berbeda"
       }
     ],
     "advanced": [

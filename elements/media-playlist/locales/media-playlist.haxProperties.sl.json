@@ -4,7 +4,59 @@
     "description": "Seznam predvajanja, ki prikazuje video in zvočne predvajalnike v postavitvi predvajalnik + stranska vrstica."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Naslov uvodne kartice",
+        "description": "Prikaže uvodno kartico; če je ne želite, pustite naslov, besedilo in sliko prazne."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Besedilo uvodne kartice"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Slika uvodne kartice"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Opis slike uvodne kartice",
+        "description": "Kaj prikazuje slika; prazno, če je okrasna."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Gumb uvodne kartice",
+        "description": "Prazno pomeni »Začnimo«."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Naslov zaključne kartice",
+        "description": "Prikaže zaključno kartico; če je ne želite, pustite naslov, besedilo in sliko prazne."
+      },
+      {
+        "property": "endCardText",
+        "title": "Besedilo zaključne kartice"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Slika zaključne kartice"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Opis slike zaključne kartice",
+        "description": "Kaj prikazuje slika; prazno, če je okrasna."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Povezava zaključne kartice",
+        "description": "Kam naprej. Prazno: gumb znova zažene seznam predvajanja."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Gumb zaključne kartice",
+        "description": "Prazno pomeni »Nadaljuj« s povezavo, sicer »Začni znova«."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

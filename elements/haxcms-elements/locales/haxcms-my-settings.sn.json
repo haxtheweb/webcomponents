@@ -1,0 +1,15 @@
+{
+  "mySettings": "Marongero Angu",
+  "views": "Ratidza",
+  "character": "Mutambi",
+  "privacy": "Kuvanzika",
+  "savedOnThisBrowser": "Zvakachengetwa pabrowser iyi",
+  "save": "Chengeta",
+  "cancel": "Kanzura",
+  "characterSaved": "Mutambi achengetwa.",
+  "withdrawConfirm": "Bvisa sarudzo dzese dzekuvanzika?",
+  "withdrawDetail": "Sevhisi yega yega inodzokera kubvunza kutanga: mavhidhiyo, mamepu nezvimwe zvakaiswa zvinobvunzazve zvisati zvatakura.",
+  "withdrawAll": "Bvisa sarudzo dzese",
+  "privacyWithdrawn": "Sarudzo dzekuvanzika dzabviswa. Sevhisi yega yega ichabvunzazve.",
+  "settingsCleared": "Marongero akachengetwa abviswa. HAX yadzokera sezvainotanga pabrowser iyi."
+}

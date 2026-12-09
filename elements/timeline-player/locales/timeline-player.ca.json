@@ -1,0 +1,17 @@
+{
+  "timeline": "Cronologia",
+  "events": "esdeveniments",
+  "bands": "Bandes",
+  "slides": "Diapositives",
+  "list": "Llista",
+  "views": "Vista de cronologia",
+  "previous": "Anterior",
+  "next": "Següent",
+  "zoomIn": "Amplia",
+  "zoomOut": "Redueix",
+  "overview": "Cronologia completa",
+  "detail": "Detall de la cronologia",
+  "eventOf": "Esdeveniment {n} de {total}",
+  "noEvents": "Afegeix una llista d'esdeveniments, cadascun amb una data en un element time i un encapçalament.",
+  "bce": "aC"
+}

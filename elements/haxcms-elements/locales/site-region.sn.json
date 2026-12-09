@@ -1,0 +1,11 @@
+{
+  "header": "Musoro",
+  "sidebarFirst": "Bhawa repadivi rekutanga",
+  "sidebarSecond": "Bhawa repadivi rechipiri",
+  "contentTop": "Pamusoro pezviri mukati",
+  "contentBottom": "Pazasi pezviri mukati",
+  "footerPrimary": "Tsoka",
+  "footerSecondary": "Tsoka yechipiri",
+  "editRegion": "Gadzirisa {region}",
+  "addToRegion": "Wedzera kune {region}"
+}

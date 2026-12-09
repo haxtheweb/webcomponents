@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "الصورة",
+        "description": "صورة SVG التي تشير إليها النقاط التفاعلية."
+      },
+      {
         "property": "label",
         "title": "التسمية",
         "description": "تسمية خريطة الصورة."
       },
       {
         "property": "hotspotDetails",
-        "title": "تفاصيل النقاط التفاعلية",
+        "title": "تفاصيل النقطة التفاعلية",
         "description": "النقاط التفاعلية على خريطة الصورة."
-      },
-      {
-        "title": "تفاصيل النقاط الساخنة",
-        "description": "النقاط الساخنة التفاعلية على خريطة الصورة."
-      },
-      {
-        "property": "src",
-        "title": "الصورة",
-        "description": "صورة SVG التي تشير إليها النقاط التفاعلية."
       }
     ]
   }

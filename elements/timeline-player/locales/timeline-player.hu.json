@@ -1,0 +1,17 @@
+{
+  "timeline": "Idővonal",
+  "events": "események",
+  "bands": "Sávok",
+  "slides": "Diák",
+  "list": "Lista",
+  "views": "Idővonal nézet",
+  "previous": "Előző",
+  "next": "Tovább",
+  "zoomIn": "Nagyítás",
+  "zoomOut": "Kicsinyítés",
+  "overview": "Teljes idővonal",
+  "detail": "Idővonal részletei",
+  "eventOf": "{n}. esemény / {total}",
+  "noEvents": "Adj hozzá egy eseménylistát, mindegyikhez egy dátummal egy time elemben és egy címsorral.",
+  "bce": "i. e."
+}

@@ -70,6 +70,11 @@
         "description": "غیر شائع شدہ صفحات آخری صارفین سے پوشیدہ رہتے ہیں۔"
       },
       {
+        "property": "hideInMenu",
+        "title": "مینو میں چھپائیں",
+        "description": "اس صفحے کو مینوز اور نیویگیشن سے باہر رکھیں۔ غیر شائع کرنے کے برعکس، صفحہ عوامی رہتا ہے اور اس کا URL رکھنے والے ہر شخص کے لیے کھلتا ہے۔"
+      },
+      {
         "property": "locked",
         "title": "صفحہ مقفل کریں",
         "description": "اس صفحے کے تمام عناصر کو مقفل یا غیر مقفل کریں۔"
@@ -85,27 +90,42 @@
         "description": "اس صفحے کا URL slug۔"
       },
       {
+        "property": "description",
+        "title": "تفصیل",
+        "description": "مجموعوں اور سرچ انجن آپٹیمائزیشن میں استعمال ہونے والی تفصیل۔"
+      },
+      {
         "property": "image",
         "title": "میڈیا",
         "description": "صفحے کی نمائندگی کرنے والا میڈیا، جو کچھ تھیمز اور ویوز میں استعمال ہوتا ہے۔"
       },
       {
-        "property": "parent",
-        "title": "والد",
-        "description": "والد صفحے کا پاتھ۔"
+        "property": "hideTitle",
+        "title": "صفحے کا عنوان چھپائیں",
+        "description": "صفحے کا عنوان بطورِ طے شدہ دکھایا جاتا ہے۔ جب صفحہ اپنی سرخی، جیسے ہیرو، سے شروع ہو تو اسے چھپائیں۔"
+      },
+      {
+        "property": "icon",
+        "title": "آئیکن",
+        "description": "سائٹ میں اس صفحے سے منسلک آئیکن۔"
+      },
+      {
+        "property": "accentColor",
+        "title": "نمایاں رنگ",
+        "description": "سائٹ میں اس صفحے سے منسلک رنگ۔"
       },
       {
         "property": "noderefs",
         "title": "متعلقہ مواد",
         "description": "اس صفحے سے متعلقہ صفحات۔"
+      },
+      {
+        "property": "parent",
+        "title": "والد",
+        "description": "والد صفحے کا پاتھ۔"
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "تفصیل",
-        "description": "کلیکشنز اور سرچ انجن آپٹیمائزیشن (SEO) میں استعمال ہونے والی تفصیل۔"
-      },
       {
         "property": "entityType",
         "title": "اینٹیٹی کی قسم",
@@ -116,6 +136,21 @@
           "taxonomyTerm": "درجہ بندی کی اصطلاح",
           "region": "علاقہ"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "صفحے کی تھیم",
+        "description": "صرف اس صفحے کے لیے تھیم اوور رائیڈ کریں۔"
+      },
+      {
+        "property": "author",
+        "title": "مصنف",
+        "description": "اس صفحے میں آخری تبدیلی کرنے والے شخص کا صارف نام۔"
+      },
+      {
+        "property": "description",
+        "title": "تفصیل",
+        "description": "کلیکشنز اور سرچ انجن آپٹیمائزیشن (SEO) میں استعمال ہونے والی تفصیل۔"
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "ترتیب",
         "description": "ہم سطح صفحات کے لحاظ سے ترتیب۔"
-      },
-      {
-        "property": "developerTheme",
-        "title": "صفحے کی تھیم",
-        "description": "صرف اس صفحے کے لیے تھیم اوور رائیڈ کریں۔"
-      },
-      {
-        "property": "author",
-        "title": "مصنف",
-        "description": "اس صفحے میں آخری تبدیلی کرنے والے شخص کا صارف نام۔"
       }
     ]
   }

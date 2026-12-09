@@ -11,9 +11,28 @@
         "description": "Upuść plik .pptx, a zostanie automatycznie przekonwertowany na pokaz slajdów. Pole zostanie ustawione na ścieżkę do utworzonego pliku deck.json."
       },
       {
+        "property": "narration",
+        "title": "Narracja",
+        "description": "Nagraj lub prześlij to, co mówisz do każdego slajdu, z opcjonalnym plikiem napisów WebVTT. Pozostaw slajd pusty, jeśli nie wymaga wyjaśnień."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Sekundy na slajdach bez narracji",
+        "description": "Jak długo slajd bez nagrania pozostaje wyświetlany podczas odtwarzania wykładu. 10, gdy pole jest puste."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Układ narracji",
+        "description": "Gdzie znajduje się odtwarzacz narracji: pod slajdem lub obok niego na szerokich ekranach i w trybie pełnoekranowym. Uczący się mogą to zmienić w menu Układ.",
+        "options": {
+          "below": "Pod slajdem",
+          "side": "Obok slajdu"
+        }
+      },
+      {
         "property": "deckId",
         "title": "Identyfikator prezentacji",
-        "description": "Potrzebny tylko wtedy, gdy strona zawiera więcej niż jedną prezentację, aby linki do slajdów pozostały unikalne"
+        "description": "Potrzebne tylko, gdy strona zawiera więcej niż jedną prezentację, aby linki do slajdów były odrębne"
       }
     ],
     "advanced": [

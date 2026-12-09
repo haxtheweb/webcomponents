@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "Chithunzi",
+        "description": "Chithunzi cha SVG chomwe malo ofunikira akulozera."
+      },
+      {
         "property": "label",
-        "title": "Dzina",
-        "description": "Dzina la mapu a chithunzi."
+        "title": "Chizindikiro",
+        "description": "Dzina la mapu azithunzi."
       },
       {
         "property": "hotspotDetails",
-        "title": "Zambiri za malo odina",
-        "description": "Malo odina pa mapu a chithunzi."
-      },
-      {
-        "title": "Zambiri za malo ofunikira",
-        "description": "Malo ofunikira ochitirana pa mapu a chithunzi."
-      },
-      {
-        "property": "src",
-        "title": "Chithunzi",
-        "description": "Chithunzi cha SVG chomwe malo odinika amaloza."
+        "title": "Tsatanetsatane wa malo ofunikira",
+        "description": "Malo ofunikira ochitirana pa mapu azithunzi."
       }
     ]
   }

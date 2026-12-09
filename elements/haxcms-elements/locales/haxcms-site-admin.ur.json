@@ -7,6 +7,8 @@
   "appearanceDescription": "تھیم، رنگ اور علاقے",
   "structure": "صفحے کا خاکہ",
   "structureDescription": "صفحات شامل کریں، ترتیب بدلیں اور تہہ دار بنائیں",
+  "trash": "ردی کی ٹوکری",
+  "trashDescription": "پچھلے 30 دنوں میں حذف کیے گئے صفحات بحال کریں",
   "content": "مواد",
   "contentDescription": "صفحات میں تلاش، فلٹر اور تبدیل کریں",
   "reports": "ڈیش بورڈ",
@@ -45,6 +47,7 @@
   "palette": "پیلیٹ",
   "branding": "برانڈنگ",
   "regions": "علاقے",
+  "regionsDescription": "ہر ریجن کیا دکھاتا ہے، اور کہاں",
   "aboutCommunity": "HAX اور کمیونٹی",
   "aboutTutorials": "ٹیوٹوریلز اور رہنمائی",
   "aboutApi": "API لنکس",
@@ -53,8 +56,8 @@
   "viewsShow": "دکھائیں",
   "viewsFilter": "فلٹر",
   "viewsSort": "ترتیب دیں",
-  "featuresCms": "CMS خصوصیات",
-  "featuresEditor": "ایڈیٹر خصوصیات",
+  "featuresCms": "CMS",
+  "featuresEditor": "ایڈیٹر",
   "import": "درآمد",
   "exportPage": "یہ صفحہ برآمد کریں",
   "exportSite": "یہ سائٹ برآمد کریں",
@@ -102,5 +105,7 @@
   "leaveDescription": "اگر آپ ابھی چھوڑتے ہیں تو یہ تبدیلیاں ضائع ہو جائیں گی، جب تک آپ پہلے انہیں محفوظ نہ کریں۔",
   "stay": "رکیں",
   "discardAndLeave": "رد کریں اور چھوڑیں",
-  "saveAndLeave": "محفوظ کریں اور چھوڑیں"
+  "saveAndLeave": "محفوظ کریں اور چھوڑیں",
+  "toolbar": "ٹول بار",
+  "siteInfo": "سائٹ کی معلومات"
 }

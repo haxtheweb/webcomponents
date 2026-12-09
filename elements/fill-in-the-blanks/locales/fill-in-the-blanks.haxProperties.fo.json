@@ -13,7 +13,7 @@
       {
         "property": "statement",
         "title": "Útsagn",
-        "description": "Útsagn, sum verður umskapað til eina uppgávu, har orð skulu merkjast."
+        "description": "Setningur við hvørjum holi í [klombrum]; eitt hol kann innihalda fleiri orð. Nýt ~ millum góðtikin svar ([stórur~mikil]) og | millum valmøguleikar í fellivalmynd, tann rætti fyrst ([rætt|skeivt|eisini skeivt])."
       }
     ],
     "advanced": [

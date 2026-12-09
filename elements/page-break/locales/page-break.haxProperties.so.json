@@ -70,6 +70,11 @@
         "description": "Bogagga aan la daabacin waa ka qarsoon yihiin isticmaalayaasha."
       },
       {
+        "property": "hideInMenu",
+        "title": "Ku qari liiska",
+        "description": "Boggan ka saar liisaska iyo hagidda. Si ka duwan daabacaad ka-noqoshada, boggu wuxuu ahaanayaa mid dadweyne wuxuuna u furmayaa qof kasta oo haysta URL-kiisa."
+      },
+      {
         "property": "locked",
         "title": "Quful bogga",
         "description": "Quful ama fur dhammaan walxaha boggan."
@@ -85,27 +90,42 @@
         "description": "Slug-ga URL ee boggan."
       },
       {
+        "property": "description",
+        "title": "Sharaxaad",
+        "description": "Sharaxaad loo isticmaalo ururinta iyo hagaajinta matoorada raadinta."
+      },
+      {
         "property": "image",
         "title": "Warbaahin",
         "description": "Warbaahinta matalaysa bogga, oo loo isticmaalo mawduucyada iyo muuqaallada qaar."
       },
       {
-        "property": "parent",
-        "title": "Waalid",
-        "description": "Waddada bogga waalidka."
+        "property": "hideTitle",
+        "title": "Qari cinwaanka bogga",
+        "description": "Cinwaanka bogga wuu muuqdaa si caadi ah. Qari marka boggu ku bilaabmo cinwaan u gaar ah, sida banner weyn."
+      },
+      {
+        "property": "icon",
+        "title": "Astaan",
+        "description": "Astaanta la xiriirta boggan ee goobta."
+      },
+      {
+        "property": "accentColor",
+        "title": "Midabka xoojinta",
+        "description": "Midabka la xiriira boggan ee goobta."
       },
       {
         "property": "noderefs",
         "title": "Nuxur la xiriira",
         "description": "Bogag la xiriira boggan."
+      },
+      {
+        "property": "parent",
+        "title": "Waalid",
+        "description": "Waddada bogga waalidka."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Sharaxaad",
-        "description": "Sharaxaad loo isticmaalo ururinta iyo hagaajinta matoorrada raadinta (SEO)."
-      },
       {
         "property": "entityType",
         "title": "Nooca Hay'adda",
@@ -113,9 +133,24 @@
         "options": {
           "page": "Bog (caadi)",
           "taxonomy": "Kala-soocid",
-          "taxonomyTerm": "Ereyga Kala-soocidda",
+          "taxonomyTerm": "Ereyga kala-soocidda",
           "region": "Gobol"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Mawduuca bogga",
+        "description": "Beddel mawduuca boggan oo keliya."
+      },
+      {
+        "property": "author",
+        "title": "Qoraa",
+        "description": "Magaca isticmaalaha qofkii ugu dambeeyay ee wax ka beddelay boggan."
+      },
+      {
+        "property": "description",
+        "title": "Sharaxaad",
+        "description": "Sharaxaad loo isticmaalo ururinta iyo hagaajinta matoorrada raadinta (SEO)."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Kala horrayn",
         "description": "Kala horrayn marka loo eego bogagga walaalaha ah."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Mawduuca bogga",
-        "description": "Beddel mawduuca boggan oo keliya."
-      },
-      {
-        "property": "author",
-        "title": "Qoraa",
-        "description": "Magaca isticmaalaha qofkii ugu dambeeyay ee wax ka beddelay boggan."
       }
     ]
   }

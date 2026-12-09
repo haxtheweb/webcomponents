@@ -11,26 +11,18 @@
         "description": "Intestatura tal-mistoqsija."
       },
       {
-        "property": "answers",
-        "title": "Tweġibiet",
-        "description": "L-ordni tat-tweġibiet tiddefinixxi s-sekwenza korretta.",
-        "options": {
-          "": "Lista",
-          "cards": "Karti tal-immaġni"
-        }
-      },
-      {
-        "title": "Tweġibiet",
-        "description": "L-ordni tat-tweġibiet tiddefinixxi s-sekwenza korretta."
-      },
-      {
         "property": "layout",
         "title": "Tqassim",
-        "description": "Lista: tweġibiet f'ringieli waħda fuq l-oħra. Karti tal-immaġni: ringiela ta' karti li tkompli fuq linja ġdida, kull waħda bl-immaġni tagħha u buttuni biex tressaqha qabel / wara.",
+        "description": "Lista: it-tweġibiet f'ringieli wieħed taħt l-ieħor. Karti tal-immaġni: ringiela ta' karti li tgeżwer, kull waħda bl-immaġni tagħha u buttuni biex tiċċaqlaq qabel / wara.",
         "options": {
           "": "Lista",
           "cards": "Karti tal-immaġni"
         }
+      },
+      {
+        "property": "answers",
+        "title": "Tweġibiet",
+        "description": "L-ordni tat-tweġibiet jiddefinixxi s-sekwenza korretta."
       }
     ],
     "advanced": [

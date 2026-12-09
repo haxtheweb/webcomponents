@@ -7,5 +7,21 @@
   "previousItem": "이전 항목",
   "nextItem": "다음 항목",
   "fullScreen": "전체 화면",
-  "exitFullScreen": "전체 화면 종료"
+  "exitFullScreen": "전체 화면 종료",
+  "previous": "이전",
+  "next": "다음",
+  "titleCardLabel": "재생 목록 · 시작",
+  "endCardLabel": "재생 목록 · 끝",
+  "letsStart": "시작해 볼까요",
+  "startOver": "처음부터 다시",
+  "continueOn": "계속",
+  "videosCount": "동영상 {count}개",
+  "videosCountOne": "동영상 {count}개",
+  "audioCount": "오디오 클립 {count}개",
+  "audioCountOne": "오디오 클립 {count}개",
+  "aboutLength": "약 {time}",
+  "hour": "시간",
+  "hours": "시간",
+  "minute": "분",
+  "minutes": "분"
 }

@@ -4,7 +4,59 @@
     "description": "Àkójọ tó ń ṣàfihàn àwọn ẹ̀rọ orin fídíò àti ohùn ní ìfilélẹ̀ ẹ̀rọ orin + pẹpẹ ẹ̀gbẹ́."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Àkọlé káàdì àkọlé",
+        "description": "Ó ń fi káàdì àkọlé hàn; fi àkọlé, ọ̀rọ̀ àti àwòrán sílẹ̀ ní òfo bí o kò bá fẹ́ ẹ."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Ọ̀rọ̀ káàdì àkọlé"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Àwòrán káàdì àkọlé"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Àpèjúwe àwòrán káàdì àkọlé",
+        "description": "Ohun tí àwòrán náà fihàn; òfo nígbà tí ó jẹ́ ọ̀ṣọ́."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Bọ́tìnì káàdì àkọlé",
+        "description": "Òfo túmọ̀ sí \"Ẹ jẹ́ ká bẹ̀rẹ̀\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Àkọlé káàdì ìparí",
+        "description": "Ó ń fi káàdì ìparí hàn; fi àkọlé, ọ̀rọ̀ àti àwòrán sílẹ̀ ní òfo bí o kò bá fẹ́ ẹ."
+      },
+      {
+        "property": "endCardText",
+        "title": "Ọ̀rọ̀ káàdì ìparí"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Àwòrán káàdì ìparí"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Àpèjúwe àwòrán káàdì ìparí",
+        "description": "Ohun tí àwòrán náà fihàn; òfo nígbà tí ó jẹ́ ọ̀ṣọ́."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Ìjápọ̀ káàdì ìparí",
+        "description": "Ibi tí a ó lọ tẹ̀lé. Òfo: bọ́tìnì náà yóò tún àkójọ ìṣeré bẹ̀rẹ̀."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Bọ́tìnì káàdì ìparí",
+        "description": "Òfo túmọ̀ sí \"Tẹ̀síwájú\" pẹ̀lú ìjápọ̀, bí bẹ́ẹ̀ kọ́ \"Bẹ̀rẹ̀ lẹ́ẹ̀kan sí i\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

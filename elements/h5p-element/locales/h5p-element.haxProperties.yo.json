@@ -12,13 +12,9 @@
     ],
     "advanced": [
       {
-        "title": "Kóòdù ìfisíbẹ̀ iframe àtijọ́",
-        "description": "Fún àkóónú àtijọ́ tí ó fi iframe H5P láti ojú-òpó mìíràn sínú nìkan. Fi sílẹ̀ ní òfo nígbà tí a bá ti ṣètò fáìlì .h5p lókè."
-      },
-      {
         "slot": "",
-        "description": "Gbé fáìlì .h5p sókè tàbí so ó mọ́. A ṣí i nínú aṣàwákiri; kò nílò olupin H5P kankan.",
-        "title": "Fáìlì H5P"
+        "title": "Kóòdù ìfisí iframe àtijọ́",
+        "description": "Fún àkóónú àtijọ́ tí ó fi H5P iframe sí láti ojúlé mìíràn nìkan. Fi sílẹ̀ ní òfo nígbà tí a bá ti ṣètò fáìlì .h5p lókè."
       }
     ]
   }

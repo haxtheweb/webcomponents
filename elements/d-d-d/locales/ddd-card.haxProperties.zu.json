@@ -33,49 +33,35 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "Okuvundlile",
+        "description": "Beka isithombe eceleni kombhalo esikhundleni sokuba ngaphezulu kwawo."
+      },
+      {
+        "property": "clickable",
+        "title": "Lonke ikhadi liyisixhumanisi",
+        "description": "Yenza ikhadi lonke libe yisixhumanisi bese ufihla inkinobho. Kudingeka isixhumanisi."
+      },
+      {
         "property": "label",
         "title": "Ilebula",
         "description": "Ilebula yenkinobho."
       },
       {
         "property": "noArrow",
-        "title": "Awukho Umcibisholo",
+        "title": "Awukho umcibisholo",
         "description": "Fihla umcibisholo wenkinobho."
       },
       {
         "property": "target",
-        "title": "Isixhumanisi: target",
-        "description": "Lapho isixhumanisi sizovulelwa khona.",
-        "options": {
-          "": "Iwindi elifanayo",
-          "_blank": "Iwindi elisha - _blank",
-          "_top": "Iwindi eliphezulu - _top",
-          "_parent": "Iwindi elingumzali - _parent"
-        }
-      },
-      {
-        "title": "Awukho Umcibisholo",
-        "description": "Fihla umcibisholo wenkinobho."
-      },
-      {
-        "title": "Isixhumanisi: okuhlosiwe",
-        "description": "Lapho isixhumanisi sizovulwa khona.",
+        "title": "Isixhumanisi: okuqondiwe",
+        "description": "Lapho kuzovulwa khona isixhumanisi.",
         "options": {
           "": "Iwindi elifanayo",
           "_blank": "Iwindi elisha - _blank",
           "_top": "Iwindi eliphezulu - _top",
           "_parent": "Iwindi lomzali - _parent"
         }
-      },
-      {
-        "property": "horizontal",
-        "title": "Ngokuvundlile",
-        "description": "Beka isithombe eceleni kombhalo esikhundleni sokuba ngaphezulu kwawo."
-      },
-      {
-        "property": "clickable",
-        "title": "Ikhadi lonke liyisixhumanisi",
-        "description": "Yenza ikhadi lonke libe yisixhumanisi bese ufihla inkinobho. Kudinga isixhumanisi."
       }
     ],
     "developer": [

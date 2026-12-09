@@ -1,0 +1,17 @@
+{
+  "title": "Ziņot par trūkstošu lapu",
+  "tried": "Adrese, ko izmēģinājāt",
+  "cameFrom": "No kurienes atnācāt",
+  "cameFromNone": "Ierakstīta vai saite no citas vietnes",
+  "pointedAt": "Saite, kas jūs šeit atveda",
+  "pointHelp": "Pēc izvēles: ar ieslēgtu lēcu pieskarieties saitei vai izvēlnes vienumam, kam sekojāt.",
+  "pointNone": "Vēl nekas nav izvēlēts",
+  "clearPick": "Notīrīt",
+  "lookingFor": "Ko jūs meklējāt?",
+  "lookingHelp": "Daži vārdi palīdz tam, kurš to labos.",
+  "send": "Atvērt ziņojumu GitHub",
+  "sendHelpSite": "Atver jaunu problēmu šīs vietnes repozitorijā. Pirms nosūtīšanas varat to pārskatīt.",
+  "sendHelpHax": "Atver jaunu problēmu haxtheweb/issues. Pirms nosūtīšanas varat to pārskatīt.",
+  "already": "Jau ziņots?",
+  "picked": "Izvēlēts: {what}"
+}

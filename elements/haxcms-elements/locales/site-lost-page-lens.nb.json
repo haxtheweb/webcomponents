@@ -1,0 +1,17 @@
+{
+  "title": "Rapporter en manglende side",
+  "tried": "Adressen du prøvde",
+  "cameFrom": "Hvor du kom fra",
+  "cameFromNone": "Skrevet inn, eller en lenke fra et annet nettsted",
+  "pointedAt": "Lenken som sendte deg hit",
+  "pointHelp": "Valgfritt: med linsen på, trykk på lenken eller menyvalget du fulgte.",
+  "pointNone": "Ingenting valgt ennå",
+  "clearPick": "Tøm",
+  "lookingFor": "Hva lette du etter?",
+  "lookingHelp": "Noen få ord hjelper den som skal fikse det.",
+  "send": "Åpne rapporten på GitHub",
+  "sendHelpSite": "Åpner en ny sak i dette nettstedets kodelager. Du kan se gjennom den før den sendes.",
+  "sendHelpHax": "Åpner en ny sak i haxtheweb/issues. Du kan se gjennom den før den sendes.",
+  "already": "Allerede rapportert?",
+  "picked": "Valgt: {what}"
+}

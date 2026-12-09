@@ -47,5 +47,6 @@
   "fieldAddress": "Alamat",
   "editPageDetails": "Edit detail halaman",
   "gotIt": "Mengerti",
-  "pageDetailsAnnounce": "Mode edit. Detail halaman sekarang ditampilkan di antara judul dan konten. Pilih untuk mengubah judul, status, kunci, tag, dan alamat."
+  "pageDetailsAnnounce": "Mode edit. Detail halaman sekarang ditampilkan di antara judul dan konten. Pilih untuk mengubah judul, status, kunci, tag, dan alamat.",
+  "savePageAsTemplate": "Simpan halaman sebagai templat"
 }

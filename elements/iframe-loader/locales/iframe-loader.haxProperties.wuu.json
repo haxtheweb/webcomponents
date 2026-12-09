@@ -20,6 +20,33 @@
         "title": "宽度",
         "description": "Iframe 宽度。"
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "允许表单",
+        "description": "让嵌入个页面提交表单。"
+      },
+      {
+        "property": "allowPopups",
+        "title": "允许弹出窗口",
+        "description": "让嵌入个页面打开弹出窗口搭新标签页。"
+      },
+      {
+        "property": "allowModals",
+        "title": "允许对话框",
+        "description": "让嵌入个页面显示警告、确认搭打印对话框。"
+      },
+      {
+        "property": "allowDownloads",
+        "title": "允许下载",
+        "description": "让嵌入个页面下载文件。"
+      },
+      {
+        "property": "localNetwork",
+        "title": "允许迭部电脑浪向个应用",
+        "description": "让嵌入个页面请求连到访客自家电脑或者网络浪向个应用，比方讲本地 AI。浏览器会先问访客。"
+      }
     ]
   }
 }

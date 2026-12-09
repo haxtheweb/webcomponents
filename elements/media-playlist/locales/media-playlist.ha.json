@@ -7,5 +7,21 @@
   "previousItem": "Abu na baya",
   "nextItem": "Abu na gaba",
   "fullScreen": "Cikakken allo",
-  "exitFullScreen": "Fita daga cikakken allo"
+  "exitFullScreen": "Fita daga cikakken allo",
+  "previous": "Na baya",
+  "next": "Na gaba",
+  "titleCardLabel": "Jerin waƙa · Farko",
+  "endCardLabel": "Jerin waƙa · Ƙarshe",
+  "letsStart": "Mu fara",
+  "startOver": "Sake farawa",
+  "continueOn": "Ci gaba",
+  "videosCount": "Bidiyoyi {count}",
+  "videosCountOne": "Bidiyo {count}",
+  "audioCount": "Guntun sauti {count}",
+  "audioCountOne": "Guntun sauti {count}",
+  "aboutLength": "kusan {time}",
+  "hour": "awa",
+  "hours": "awoyi",
+  "minute": "minti",
+  "minutes": "mintuna"
 }

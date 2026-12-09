@@ -11,9 +11,28 @@
         "description": "Faka ifayile ye-.pptx kwaye iya kuguqulwa ngokuzenzekelayo ibe liqela lezilayidi. Le ndawo isetelwa kwindlela ye-deck.json eveliswayo."
       },
       {
+        "property": "narration",
+        "title": "Ukubalisa",
+        "description": "Rekhoda okanye ulayishe oko ukuthethayo kwisilayidi ngasinye, nefayile yemibhalo engezantsi ye-WebVTT ekhethwayo. Shiya isilayidi singenanto ukuba sizichaza ngokwaso."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Imizuzwana kwizilayidi ezingenakubaliswa",
+        "description": "Ixesha isilayidi esingenanto irekhodiweyo esihlala ngalo xa intetho idlala. Yi-10 xa ishiywe ingenanto."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Ubume bokubalisa",
+        "description": "Apho isidlali sokubalisa sihlala khona: ngaphantsi kwesilayidi, okanye ecaleni kwaso kwizikrini ezibanzi nakwisikrini esipheleleyo. Abafundi banokuyitshintsha kwi-Ubume.",
+        "options": {
+          "below": "Ngaphantsi kwesilayidi",
+          "side": "Ecaleni kwesilayidi"
+        }
+      },
+      {
         "property": "deckId",
-        "title": "I-ID yeqela lezilayidi",
-        "description": "Kuyafuneka kuphela xa iphepha linamaqela ezilayidi angaphezu kwelinye, ukuze amakhonkco ezilayidi ahlukane"
+        "title": "I-ID yedekhi",
+        "description": "Ifuneka kuphela xa iphepha linedekhi engaphezulu kweyodwa, ukuze amakhonkco ezilayidi ahlukane"
       }
     ],
     "advanced": [

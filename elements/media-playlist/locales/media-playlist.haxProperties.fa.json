@@ -4,7 +4,59 @@
     "description": "فهرست پخشی که پخش‌کننده‌های ویدیو و صدا را در چیدمان پخش‌کننده + نوار کناری نمایش می‌دهد."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "عنوان کارت آغازین",
+        "description": "کارت آغازین را نشان می‌دهد؛ برای نداشتن آن، عنوان، متن و تصویر را خالی بگذارید."
+      },
+      {
+        "property": "titleCardText",
+        "title": "متن کارت آغازین"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "تصویر کارت آغازین"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "توضیح تصویر کارت آغازین",
+        "description": "آنچه تصویر نشان می‌دهد؛ اگر تزئینی است خالی بگذارید."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "دکمهٔ کارت آغازین",
+        "description": "اگر خالی باشد: «بیایید شروع کنیم»."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "عنوان کارت پایانی",
+        "description": "کارت پایانی را نشان می‌دهد؛ برای نداشتن آن، عنوان، متن و تصویر را خالی بگذارید."
+      },
+      {
+        "property": "endCardText",
+        "title": "متن کارت پایانی"
+      },
+      {
+        "property": "endCardImage",
+        "title": "تصویر کارت پایانی"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "توضیح تصویر کارت پایانی",
+        "description": "آنچه تصویر نشان می‌دهد؛ اگر تزئینی است خالی بگذارید."
+      },
+      {
+        "property": "endCardLink",
+        "title": "پیوند کارت پایانی",
+        "description": "کجا بروید. اگر خالی باشد: دکمه فهرست پخش را از نو شروع می‌کند."
+      },
+      {
+        "property": "endCardAction",
+        "title": "دکمهٔ کارت پایانی",
+        "description": "اگر خالی باشد: با پیوند «ادامه»، وگرنه «شروع دوباره»."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

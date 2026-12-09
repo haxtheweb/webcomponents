@@ -1,0 +1,11 @@
+{
+  "header": "Баш өлеш",
+  "sidebarFirst": "Беренче ян панель",
+  "sidebarSecond": "Икенче ян панель",
+  "contentTop": "Эчтәлектән өстә",
+  "contentBottom": "Эчтәлектән аста",
+  "footerPrimary": "Аскы өлеш",
+  "footerSecondary": "Икенче аскы өлеш",
+  "editRegion": "{region} үзгәртү",
+  "addToRegion": "{region} өлешенә өстәү"
+}

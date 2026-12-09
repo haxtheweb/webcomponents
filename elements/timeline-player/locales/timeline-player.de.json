@@ -1,0 +1,17 @@
+{
+  "timeline": "Zeitleiste",
+  "events": "Ereignisse",
+  "bands": "Bänder",
+  "slides": "Folien",
+  "list": "Liste",
+  "views": "Zeitleistenansicht",
+  "previous": "Zurück",
+  "next": "Weiter",
+  "zoomIn": "Vergrößern",
+  "zoomOut": "Verkleinern",
+  "overview": "Gesamte Zeitleiste",
+  "detail": "Zeitleistendetail",
+  "eventOf": "Ereignis {n} von {total}",
+  "noEvents": "Füge eine Liste von Ereignissen hinzu, jedes mit einem Datum in einem time-Element und einer Überschrift.",
+  "bce": "v. Chr."
+}

@@ -33,9 +33,19 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "Vandret",
+        "description": "Placer billedet ved siden af teksten i stedet for over den."
+      },
+      {
+        "property": "clickable",
+        "title": "Hele kortet er linket",
+        "description": "Gør hele kortet til linket, og skjul knappen. Kræver et link."
+      },
+      {
         "property": "label",
         "title": "Etiket",
-        "description": "Knappens etiket."
+        "description": "Knaptekst."
       },
       {
         "property": "noArrow",
@@ -52,30 +62,6 @@
           "_top": "Øverste vindue - _top",
           "_parent": "Overordnet vindue - _parent"
         }
-      },
-      {
-        "title": "Ingen pil",
-        "description": "Skjul knappens pil."
-      },
-      {
-        "title": "Link: mål",
-        "description": "Hvor linket skal åbnes.",
-        "options": {
-          "": "Samme vindue",
-          "_blank": "Nyt vindue - _blank",
-          "_top": "Øverste vindue - _top",
-          "_parent": "Overordnet vindue - _parent"
-        }
-      },
-      {
-        "property": "horizontal",
-        "title": "Vandret",
-        "description": "Placer billedet ved siden af teksten i stedet for over den."
-      },
-      {
-        "property": "clickable",
-        "title": "Hele kortet er linket",
-        "description": "Gør hele kortet til linket, og skjul knappen. Kræver et link."
       }
     ],
     "developer": [

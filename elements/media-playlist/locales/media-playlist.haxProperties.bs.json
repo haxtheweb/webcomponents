@@ -4,7 +4,59 @@
     "description": "Lista za reprodukciju koja prikazuje video i audio plejere u rasporedu plejer + bočna traka."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Naslov naslovne kartice",
+        "description": "Prikazuje naslovnu karticu; ostavite naslov, tekst i sliku prazne ako je ne želite."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Tekst naslovne kartice"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Slika naslovne kartice"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Opis slike naslovne kartice",
+        "description": "Šta slika prikazuje; prazno kada je ukrasna."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Dugme naslovne kartice",
+        "description": "Prazno znači \"Počnimo\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Naslov završne kartice",
+        "description": "Prikazuje završnu karticu; ostavite naslov, tekst i sliku prazne ako je ne želite."
+      },
+      {
+        "property": "endCardText",
+        "title": "Tekst završne kartice"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Slika završne kartice"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Opis slike završne kartice",
+        "description": "Šta slika prikazuje; prazno kada je ukrasna."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Link završne kartice",
+        "description": "Kuda dalje. Prazno: dugme ponovo pokreće listu za reprodukciju."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Dugme završne kartice",
+        "description": "Prazno znači \"Nastavi\" uz link, inače \"Počni ispočetka\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

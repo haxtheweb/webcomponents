@@ -1,0 +1,9 @@
+{
+  "label": "Opdracht",
+  "youShouldSee": "Je zou moeten zien",
+  "ifItDoesNotMatch": "Als het niet overeenkomt",
+  "copy": "Kopiëren",
+  "copied": "Gekopieerd",
+  "copyFailed": "Kopiëren mislukt",
+  "copyCommand": "Kopieer de opdracht"
+}

@@ -1,0 +1,9 @@
+{
+  "label": "Buyruq",
+  "youShouldSee": "Siz ko‘rishingiz kerak",
+  "ifItDoesNotMatch": "Agar mos kelmasa",
+  "copy": "Nusxalash",
+  "copied": "Nusxalandi",
+  "copyFailed": "Nusxalab bo‘lmadi",
+  "copyCommand": "Buyruqni nusxalash"
+}

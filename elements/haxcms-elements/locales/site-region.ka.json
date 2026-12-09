@@ -1,0 +1,11 @@
+{
+  "header": "ზედა ნაწილი",
+  "sidebarFirst": "პირველი გვერდითი ზოლი",
+  "sidebarSecond": "მეორე გვერდითი ზოლი",
+  "contentTop": "შიგთავსის ზემოთ",
+  "contentBottom": "შიგთავსის ქვემოთ",
+  "footerPrimary": "ქვედა ნაწილი",
+  "footerSecondary": "მეორე ქვედა ნაწილი",
+  "editRegion": "რედაქტირება: {region}",
+  "addToRegion": "დამატება: {region}"
+}

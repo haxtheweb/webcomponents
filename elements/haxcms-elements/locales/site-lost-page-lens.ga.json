@@ -1,0 +1,17 @@
+{
+  "title": "Tuairiscigh leathanach atá ar iarraidh",
+  "tried": "An seoladh a thriail tú",
+  "cameFrom": "An áit as ar tháinig tú",
+  "cameFromNone": "Clóscríofa, nó nasc ó shuíomh eile",
+  "pointedAt": "An nasc a sheol anseo thú",
+  "pointHelp": "Roghnach: agus an lionsa air, tapáil an nasc nó an mhír roghchláir a lean tú.",
+  "pointNone": "Níl aon rud roghnaithe fós",
+  "clearPick": "Glan",
+  "lookingFor": "Cad a bhí á lorg agat?",
+  "lookingHelp": "Cabhraíonn cúpla focal le cibé duine a dheisíonn é.",
+  "send": "Oscail an tuairisc ar GitHub",
+  "sendHelpSite": "Osclaíonn sé saincheist nua ar stór an tsuímh seo. Is féidir leat í a athbhreithniú sula seoltar í.",
+  "sendHelpHax": "Osclaíonn sé saincheist nua in haxtheweb/issues. Is féidir leat í a athbhreithniú sula seoltar í.",
+  "already": "Tuairiscithe cheana?",
+  "picked": "Roghnaithe: {what}"
+}

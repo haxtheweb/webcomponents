@@ -7,5 +7,21 @@
   "previousItem": "წინა ელემენტი",
   "nextItem": "შემდეგი ელემენტი",
   "fullScreen": "სრული ეკრანი",
-  "exitFullScreen": "სრული ეკრანიდან გასვლა"
+  "exitFullScreen": "სრული ეკრანიდან გასვლა",
+  "previous": "წინა",
+  "next": "შემდეგი",
+  "titleCardLabel": "დასაკრავი სია · დასაწყისი",
+  "endCardLabel": "დასაკრავი სია · დასასრული",
+  "letsStart": "დავიწყოთ",
+  "startOver": "თავიდან დაწყება",
+  "continueOn": "გაგრძელება",
+  "videosCount": "{count} ვიდეო",
+  "videosCountOne": "{count} ვიდეო",
+  "audioCount": "{count} აუდიოკლიპი",
+  "audioCountOne": "{count} აუდიოკლიპი",
+  "aboutLength": "დაახლოებით {time}",
+  "hour": "საათი",
+  "hours": "საათი",
+  "minute": "წუთი",
+  "minutes": "წუთი"
 }

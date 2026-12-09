@@ -1,0 +1,9 @@
+{
+  "label": "आदेश",
+  "youShouldSee": "तुम्हाला हे दिसले पाहिजे",
+  "ifItDoesNotMatch": "जुळत नसल्यास",
+  "copy": "कॉपी करा",
+  "copied": "कॉपी केले",
+  "copyFailed": "कॉपी अयशस्वी",
+  "copyCommand": "आदेश कॉपी करा"
+}

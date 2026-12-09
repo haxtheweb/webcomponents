@@ -4,7 +4,59 @@
     "description": "Video, audio puriyachiqkunata puriyachiq + kinray layoutpi rikuchiq uyarina sinri."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Suti tarjetapa umallin",
+        "description": "Suti tarjetata rikuchin; mana munaspaqa umallita, qillqata, rikch'atapas ch'usaqta saqiy."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Suti tarjetapa qillqan"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Suti tarjetapa rikch'an"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Suti tarjetapa rikch'anpa willakuynin",
+        "description": "Rikch'a ima rikuchisqan; sumaqchanallapaq kaptinqa ch'usaq."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Suti tarjetapa botónnin",
+        "description": "Ch'usaq kaptinqa \"Qallarisun\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Tukukuy tarjetapa umallin",
+        "description": "Tukukuy tarjetata rikuchin; mana munaspaqa umallita, qillqata, rikch'atapas ch'usaqta saqiy."
+      },
+      {
+        "property": "endCardText",
+        "title": "Tukukuy tarjetapa qillqan"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Tukukuy tarjetapa rikch'an"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Tukukuy tarjetapa rikch'anpa willakuynin",
+        "description": "Rikch'a ima rikuchisqan; sumaqchanallapaq kaptinqa ch'usaq."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Tukukuy tarjetapa linkin",
+        "description": "Qhipanpi maymanta riy. Ch'usaq: botónqa listata musuqmanta qallarichin."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Tukukuy tarjetapa botónnin",
+        "description": "Ch'usaq kaptinqa linkwan \"Qatipay\", mana chayqa \"Musuqmanta qallariy\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

@@ -16,7 +16,9 @@
           "xml": "XML",
           "json": "Sonraí JSON",
           "yaml": "YAML",
-          "php": "PHP"
+          "php": "PHP",
+          "bash": "Blaosc (Bash)",
+          "text": "Gnáth-théacs"
         }
       },
       {

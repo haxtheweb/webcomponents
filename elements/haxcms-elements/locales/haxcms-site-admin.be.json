@@ -7,6 +7,8 @@
   "appearanceDescription": "Тэма, колеры і вобласці",
   "structure": "Структура",
   "structureDescription": "Даданне, перастаноўка і ўкладанне старонак",
+  "trash": "Сметніца",
+  "trashDescription": "Аднавіць старонкі, выдаленыя за апошнія 30 дзён",
   "content": "Кантэнт",
   "contentDescription": "Пошук, фільтр і замена на старонках",
   "reports": "Панэль кіравання",
@@ -45,6 +47,7 @@
   "palette": "Палітра",
   "branding": "Брэндынг",
   "regions": "Вобласці",
+  "regionsDescription": "Што паказвае кожная вобласць і дзе",
   "aboutCommunity": "HAX і супольнасць",
   "aboutTutorials": "Падручнікі і інструкцыі",
   "aboutApi": "Спасылкі на API",
@@ -53,8 +56,8 @@
   "viewsShow": "Паказаць",
   "viewsFilter": "Фільтр",
   "viewsSort": "Сартаванне",
-  "featuresCms": "Функцыі CMS",
-  "featuresEditor": "Функцыі рэдактара",
+  "featuresCms": "CMS",
+  "featuresEditor": "Рэдактар",
   "import": "Імпарт",
   "exportPage": "Экспартаваць гэтую старонку",
   "exportSite": "Экспартаваць гэты сайт",
@@ -102,5 +105,7 @@
   "leaveDescription": "Калі выйсці зараз, гэтыя змены будуць страчаны, калі іх спачатку не захаваць.",
   "stay": "Застацца",
   "discardAndLeave": "Скасаваць змены і выйсці",
-  "saveAndLeave": "Захаваць і выйсці"
+  "saveAndLeave": "Захаваць і выйсці",
+  "toolbar": "Панэль інструментаў",
+  "siteInfo": "Звесткі пра сайт"
 }

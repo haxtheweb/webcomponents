@@ -236,5 +236,12 @@
   "updates": "Ažuriranja",
   "uploaded": "Otpremljeno",
   "uploads": "Otpremanja",
-  "warningsCount": "Upozorenja: {count}"
+  "warningsCount": "Upozorenja: {count}",
+  "extend": "Proširenja",
+  "plugins": "Dodaci",
+  "pluginsDescription": "Uključi i isključi dodatke",
+  "pluginsIntro": "Dodaci dodaju funkcije u HAXcms. Uključivanje jednog uključuje i ono što on zahtijeva; svaku promjenu pregledate prije nego što se sačuva.",
+  "suppliers": "Dobavljači",
+  "suppliersDescription": "Instaliraj od pouzdanih dobavljača",
+  "suppliersIntro": "Pouzdana mjesta za instaliranje dodataka, kitova i tema, i šta nude."
 }

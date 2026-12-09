@@ -7,5 +7,21 @@
   "previousItem": "รายการก่อนหน้า",
   "nextItem": "รายการถัดไป",
   "fullScreen": "เต็มหน้าจอ",
-  "exitFullScreen": "ออกจากโหมดเต็มหน้าจอ"
+  "exitFullScreen": "ออกจากโหมดเต็มหน้าจอ",
+  "previous": "ก่อนหน้า",
+  "next": "ถัดไป",
+  "titleCardLabel": "เพลย์ลิสต์ · เริ่ม",
+  "endCardLabel": "เพลย์ลิสต์ · จบ",
+  "letsStart": "เริ่มกันเลย",
+  "startOver": "เริ่มใหม่",
+  "continueOn": "ดำเนินการต่อ",
+  "videosCount": "{count} วิดีโอ",
+  "videosCountOne": "{count} วิดีโอ",
+  "audioCount": "{count} คลิปเสียง",
+  "audioCountOne": "{count} คลิปเสียง",
+  "aboutLength": "ประมาณ {time}",
+  "hour": "ชั่วโมง",
+  "hours": "ชั่วโมง",
+  "minute": "นาที",
+  "minutes": "นาที"
 }

@@ -6,9 +6,9 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "titre",
-        "description": "Titre affiché au-dessus du modèle du cours."
+        "property": "title",
+        "title": "title",
+        "description": "Titre affiché au-dessus du modèle de cours."
       },
       {
         "property": "src",
@@ -21,21 +21,20 @@
         "description": "Décrivez le modèle 3D pour les personnes qui ne peuvent pas le voir."
       },
       {
+        "slot": "",
         "title": "Zone d'information"
       },
       {
+        "slot": "detail",
         "title": "Zone de détails"
       },
       {
+        "slot": "animation",
         "title": "Zone d'animation"
       },
       {
+        "slot": "check",
         "title": "Zone de vérification des connaissances"
-      },
-      {
-        "property": "title",
-        "title": "Titre",
-        "description": "Titre affiché au-dessus du modèle de cours."
       }
     ],
     "advanced": [

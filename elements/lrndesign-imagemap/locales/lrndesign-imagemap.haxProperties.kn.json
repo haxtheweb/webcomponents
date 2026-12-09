@@ -6,6 +6,11 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "ಚಿತ್ರ",
+        "description": "ಹಾಟ್‌ಸ್ಪಾಟ್‌ಗಳು ಸೂಚಿಸುವ SVG ಚಿತ್ರ."
+      },
+      {
         "property": "label",
         "title": "ಲೇಬಲ್",
         "description": "ಚಿತ್ರ ನಕ್ಷೆಯ ಲೇಬಲ್."
@@ -13,16 +18,7 @@
       {
         "property": "hotspotDetails",
         "title": "ಹಾಟ್‌ಸ್ಪಾಟ್ ವಿವರಗಳು",
-        "description": "ಚಿತ್ರ ನಕ್ಷೆಯ ಮೇಲಿನ ಸಂವಾದಾತ್ಮಕ ಹಾಟ್‌ಸ್ಪಾಟ್‌ಗಳು."
-      },
-      {
-        "title": "ಹಾಟ್‌ಸ್ಪಾಟ್ ವಿವರಗಳು",
-        "description": "ಇಮೇಜ್ ಮ್ಯಾಪ್‌ನ ಸಂವಾದಾತ್ಮಕ ಹಾಟ್‌ಸ್ಪಾಟ್‌ಗಳು."
-      },
-      {
-        "property": "src",
-        "title": "ಚಿತ್ರ",
-        "description": "ಹಾಟ್‌ಸ್ಪಾಟ್‌ಗಳು ಸೂಚಿಸುವ SVG ಚಿತ್ರ."
+        "description": "ಚಿತ್ರ ನಕ್ಷೆಯಲ್ಲಿನ ಸಂವಾದಾತ್ಮಕ ಹಾಟ್‌ಸ್ಪಾಟ್‌ಗಳು."
       }
     ]
   }

@@ -1,0 +1,17 @@
+{
+  "timeline": "Tímalína",
+  "events": "atburðir",
+  "bands": "Bönd",
+  "slides": "Glærur",
+  "list": "Listi",
+  "views": "Tímalínusýn",
+  "previous": "Fyrri",
+  "next": "Næsta",
+  "zoomIn": "Þysja inn",
+  "zoomOut": "Þysja út",
+  "overview": "Öll tímalínan",
+  "detail": "Tímalínuupplýsingar",
+  "eventOf": "Atburður {n} af {total}",
+  "noEvents": "Bættu við lista yfir atburði, hver með dagsetningu í time-einingu og fyrirsögn.",
+  "bce": "f.Kr."
+}

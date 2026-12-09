@@ -11,9 +11,28 @@
         "description": ".pptx faylini tashlang va u avtomatik ravishda slaydlar to‘plamiga aylantiriladi. Maydonga hosil bo‘lgan deck.json yo‘li yoziladi."
       },
       {
+        "property": "narration",
+        "title": "Ovozli izoh",
+        "description": "Har bir slayd ustida aytganlaringizni yozib oling yoki yuklang, ixtiyoriy WebVTT subtitr fayli bilan. Oʻz-oʻzidan tushunarli slaydni boʻsh qoldiring."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Hikoyasiz slaydlardagi soniyalar",
+        "description": "Ma’ruza ijro etilganda hech narsa yozilmagan slayd qancha vaqt ko‘rinib turadi. Bo‘sh qoldirilsa, 10."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Hikoya joylashuvi",
+        "description": "Hikoya pleyeri qayerda joylashadi: slayd ostida yoki keng ekranlarda va to‘liq ekranda uning yonida. O‘quvchilar buni Joylashuv bo‘limidan o‘zgartirishi mumkin.",
+        "options": {
+          "below": "Slayd ostida",
+          "side": "Slayd yonida"
+        }
+      },
+      {
         "property": "deckId",
-        "title": "Taqdimot ID",
-        "description": "Faqat sahifada bir nechta taqdimot bo‘lganda kerak, shunda slayd havolalari farqlanadi"
+        "title": "Slaydlar to‘plami ID si",
+        "description": "Faqat sahifada bir nechta slaydlar to‘plami bo‘lganda kerak, shunda slayd havolalari farqli bo‘lib qoladi"
       }
     ],
     "advanced": [

@@ -1,0 +1,11 @@
+{
+  "header": "Topptekst",
+  "sidebarFirst": "Første sidefelt",
+  "sidebarSecond": "Andre sidefelt",
+  "contentTop": "Over innholdet",
+  "contentBottom": "Under innholdet",
+  "footerPrimary": "Bunntekst",
+  "footerSecondary": "Andre bunntekst",
+  "editRegion": "Rediger {region}",
+  "addToRegion": "Legg til i {region}"
+}

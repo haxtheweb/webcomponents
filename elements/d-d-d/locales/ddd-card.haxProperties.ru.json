@@ -33,9 +33,19 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "Горизонтально",
+        "description": "Разместить изображение рядом с текстом, а не над ним."
+      },
+      {
+        "property": "clickable",
+        "title": "Вся карточка — ссылка",
+        "description": "Сделать всю карточку ссылкой и скрыть кнопку. Требуется ссылка."
+      },
+      {
         "property": "label",
         "title": "Метка",
-        "description": "Текст кнопки."
+        "description": "Подпись кнопки."
       },
       {
         "property": "noArrow",
@@ -44,20 +54,6 @@
       },
       {
         "property": "target",
-        "title": "Ссылка: target",
-        "description": "Где открывать ссылку.",
-        "options": {
-          "": "То же окно",
-          "_blank": "Новое окно - _blank",
-          "_top": "Окно верхнего уровня - _top",
-          "_parent": "Родительское окно - _parent"
-        }
-      },
-      {
-        "title": "Без стрелки",
-        "description": "Скрыть стрелку на кнопке."
-      },
-      {
         "title": "Ссылка: цель",
         "description": "Где открыть ссылку.",
         "options": {
@@ -66,16 +62,6 @@
           "_top": "Верхнее окно - _top",
           "_parent": "Родительское окно - _parent"
         }
-      },
-      {
-        "property": "horizontal",
-        "title": "Горизонтально",
-        "description": "Разместить изображение рядом с текстом, а не над ним."
-      },
-      {
-        "property": "clickable",
-        "title": "Вся карточка — ссылка",
-        "description": "Сделать всю карточку ссылкой и скрыть кнопку. Нужна ссылка."
       }
     ],
     "developer": [

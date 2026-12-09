@@ -16,7 +16,9 @@
           "xml": "XML",
           "json": "JSON 数据",
           "yaml": "YAML",
-          "php": "PHP"
+          "php": "PHP",
+          "bash": "Shell（Bash）",
+          "text": "纯文本"
         }
       },
       {

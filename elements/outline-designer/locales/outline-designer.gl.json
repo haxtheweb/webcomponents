@@ -115,6 +115,7 @@
   "movingPage": "Movendo {title}",
   "newBadge": "Nova",
   "nothingAbove": "Non hai ningunha páxina enriba de {title} no seu nivel na que metela.",
+  "tooDeep": "As páxinas poden aniñarse como máximo {max} niveis de profundidade.",
   "nudgeDone": "Movemento rematado",
   "options": "Opcións",
   "outdented": "{title} subiu un nivel",

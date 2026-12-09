@@ -1,0 +1,17 @@
+{
+  "title": "Relatar uma página ausente",
+  "tried": "Endereço que você tentou",
+  "cameFrom": "De onde você veio",
+  "cameFromNone": "Digitado ou um link de outro site",
+  "pointedAt": "Link que trouxe você aqui",
+  "pointHelp": "Opcional: com a lente ativada, toque no link ou item de menu que você seguiu.",
+  "pointNone": "Nada escolhido ainda",
+  "clearPick": "Limpar",
+  "lookingFor": "O que você estava procurando?",
+  "lookingHelp": "Algumas palavras ajudam quem for corrigir.",
+  "send": "Abrir o relatório no GitHub",
+  "sendHelpSite": "Abre uma nova issue no repositório deste site. Você pode revisá-la antes do envio.",
+  "sendHelpHax": "Abre uma nova issue em haxtheweb/issues. Você pode revisá-la antes do envio.",
+  "already": "Já relatado?",
+  "picked": "Escolhido: {what}"
+}

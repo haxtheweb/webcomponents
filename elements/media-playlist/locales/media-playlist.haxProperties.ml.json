@@ -4,7 +4,59 @@
     "description": "വീഡിയോ, ഓഡിയോ പ്ലെയറുകൾ പ്ലെയർ + സൈഡ്‌ബാർ ലേഔട്ടിൽ അവതരിപ്പിക്കുന്ന ഒരു പ്ലേലിസ്റ്റ്."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "ടൈറ്റിൽ കാർഡ് തലക്കെട്ട്",
+        "description": "ടൈറ്റിൽ കാർഡ് കാണിക്കുന്നു; വേണ്ടെങ്കിൽ തലക്കെട്ട്, ടെക്സ്റ്റ്, ചിത്രം എന്നിവ ശൂന്യമായി വിടുക."
+      },
+      {
+        "property": "titleCardText",
+        "title": "ടൈറ്റിൽ കാർഡ് ടെക്സ്റ്റ്"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "ടൈറ്റിൽ കാർഡ് ചിത്രം"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "ടൈറ്റിൽ കാർഡ് ചിത്ര വിവരണം",
+        "description": "ചിത്രം എന്ത് കാണിക്കുന്നു; അലങ്കാരമാണെങ്കിൽ ശൂന്യം."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "ടൈറ്റിൽ കാർഡ് ബട്ടൺ",
+        "description": "ശൂന്യമെങ്കിൽ \"നമുക്ക് തുടങ്ങാം\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "എൻഡ് കാർഡ് തലക്കെട്ട്",
+        "description": "എൻഡ് കാർഡ് കാണിക്കുന്നു; വേണ്ടെങ്കിൽ തലക്കെട്ട്, ടെക്സ്റ്റ്, ചിത്രം എന്നിവ ശൂന്യമായി വിടുക."
+      },
+      {
+        "property": "endCardText",
+        "title": "എൻഡ് കാർഡ് ടെക്സ്റ്റ്"
+      },
+      {
+        "property": "endCardImage",
+        "title": "എൻഡ് കാർഡ് ചിത്രം"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "എൻഡ് കാർഡ് ചിത്ര വിവരണം",
+        "description": "ചിത്രം എന്ത് കാണിക്കുന്നു; അലങ്കാരമാണെങ്കിൽ ശൂന്യം."
+      },
+      {
+        "property": "endCardLink",
+        "title": "എൻഡ് കാർഡ് ലിങ്ക്",
+        "description": "അടുത്തതായി എവിടേക്ക് പോകണം. ശൂന്യമെങ്കിൽ: ബട്ടൺ പ്ലേലിസ്റ്റ് വീണ്ടും തുടങ്ങും."
+      },
+      {
+        "property": "endCardAction",
+        "title": "എൻഡ് കാർഡ് ബട്ടൺ",
+        "description": "ശൂന്യമെങ്കിൽ, ലിങ്ക് ഉള്ളപ്പോൾ \"തുടരുക\", അല്ലെങ്കിൽ \"വീണ്ടും തുടങ്ങുക\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

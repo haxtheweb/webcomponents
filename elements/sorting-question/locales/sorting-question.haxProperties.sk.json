@@ -8,29 +8,21 @@
       {
         "property": "question",
         "title": "Otázka",
-        "description": "Záhlavie otázky."
+        "description": "Nadpis otázky."
       },
       {
-        "property": "answers",
-        "title": "Odpovede",
-        "description": "Poradie odpovedí určuje správnu postupnosť.",
+        "property": "layout",
+        "title": "Rozloženie",
+        "description": "Zoznam: odpovede naskladané v riadkoch. Obrázkové karty: zalamovaný rad kariet, každá s vlastným obrázkom a tlačidlami na presun skôr / neskôr.",
         "options": {
           "": "Zoznam",
           "cards": "Obrázkové karty"
         }
       },
       {
+        "property": "answers",
         "title": "Odpovede",
         "description": "Poradie odpovedí určuje správnu postupnosť."
-      },
-      {
-        "property": "layout",
-        "title": "Rozloženie",
-        "description": "Zoznam: odpovede pod sebou v riadkoch. Karty s obrázkami: rad kariet, ktorý sa zalamuje, každá s vlastným obrázkom a tlačidlami presunúť skôr / neskôr.",
-        "options": {
-          "": "Zoznam",
-          "cards": "Karty s obrázkami"
-        }
       }
     ],
     "advanced": [

@@ -1,0 +1,11 @@
+{
+  "header": "Intestazione",
+  "sidebarFirst": "Prima barra laterale",
+  "sidebarSecond": "Seconda barra laterale",
+  "contentTop": "Sopra à u cuntenutu",
+  "contentBottom": "Sottu à u cuntenutu",
+  "footerPrimary": "Pede di pagina",
+  "footerSecondary": "Secondu pede di pagina",
+  "editRegion": "Mudificà {region}",
+  "addToRegion": "Aghjunghje à {region}"
+}

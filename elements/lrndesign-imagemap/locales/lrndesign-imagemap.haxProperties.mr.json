@@ -6,6 +6,11 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "प्रतिमा",
+        "description": "हॉटस्पॉट ज्या SVG प्रतिमेकडे निर्देश करतात ती."
+      },
+      {
         "property": "label",
         "title": "लेबल",
         "description": "प्रतिमा नकाशासाठी लेबल."
@@ -14,15 +19,6 @@
         "property": "hotspotDetails",
         "title": "हॉटस्पॉट तपशील",
         "description": "प्रतिमा नकाशावरील परस्परसंवादी हॉटस्पॉट."
-      },
-      {
-        "title": "हॉटस्पॉट तपशील",
-        "description": "इमेज मॅपवरील परस्परसंवादी हॉटस्पॉट."
-      },
-      {
-        "property": "src",
-        "title": "प्रतिमा",
-        "description": "हॉटस्पॉट ज्या SVG प्रतिमेकडे निर्देश करतात ती."
       }
     ]
   }

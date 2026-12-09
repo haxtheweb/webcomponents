@@ -236,5 +236,12 @@
   "updates": "Güncellemeler",
   "uploaded": "Yüklenen",
   "uploads": "Yüklemeler",
-  "warningsCount": "{count} uyarı"
+  "warningsCount": "{count} uyarı",
+  "extend": "Genişlet",
+  "plugins": "Eklentiler",
+  "pluginsDescription": "Eklentileri aç ve kapat",
+  "pluginsIntro": "Eklentiler HAXcms'e özellik ekler. Birini açmak, gerektirdiklerini de açar; her değişikliği kaydedilmeden önce gözden geçirirsiniz.",
+  "suppliers": "Sağlayıcılar",
+  "suppliersDescription": "Güvenilir sağlayıcılardan yükle",
+  "suppliersIntro": "Eklenti, Kit ve temaları yüklemek için güvenilir yerler ve sundukları."
 }

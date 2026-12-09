@@ -25,7 +25,7 @@
       {
         "property": "imgKeyword",
         "title": "Irudiaren gako-hitza",
-        "description": "Ausazko irudiaren gako-hitza. Irudiaren iturburuak gainidazten du."
+        "description": "Leku-irudi batean erakusten den hitza irudi-iturririk ez dagoenean. Irudi-iturriak ordezten du."
       },
       {
         "property": "typeOfAction",

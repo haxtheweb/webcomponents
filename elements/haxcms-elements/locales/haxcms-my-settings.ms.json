@@ -1,0 +1,15 @@
+{
+  "mySettings": "Tetapan Saya",
+  "views": "Tunjukkan",
+  "character": "Watak",
+  "privacy": "Privasi",
+  "savedOnThisBrowser": "Disimpan pada pelayar ini",
+  "save": "Simpan",
+  "cancel": "Batal",
+  "characterSaved": "Watak disimpan.",
+  "withdrawConfirm": "Tarik balik semua pilihan privasi?",
+  "withdrawDetail": "Setiap perkhidmatan kembali meminta kebenaran dahulu: video, peta dan benaman lain bertanya semula sebelum dimuatkan.",
+  "withdrawAll": "Tarik balik semua pilihan",
+  "privacyWithdrawn": "Pilihan privasi ditarik balik. Setiap perkhidmatan akan bertanya semula.",
+  "settingsCleared": "Tetapan tersimpan dikosongkan. HAX kembali seperti asalnya pada pelayar ini."
+}

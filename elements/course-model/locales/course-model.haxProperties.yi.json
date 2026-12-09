@@ -6,36 +6,35 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "טיטל",
-        "description": "קעפּל געװיזן איבער דעם קורס־מאָדעל."
+        "property": "title",
+        "title": "title",
+        "description": "קעפּל געוויזן איבער דעם קורס־מאָדעל."
       },
       {
         "property": "src",
         "title": "src",
-        "description": "אַדרעס פֿון דער 3D־מאָדעל טעקע (.glb אָדער .gltf) צו װײַזן."
+        "description": "אַדרעס פֿון דער 3D־מאָדעל־טעקע (.glb אָדער .gltf) צו ווײַזן."
       },
       {
         "property": "alt",
         "title": "alt",
-        "description": "באַשרײַב דעם 3D־מאָדעל פֿאַר מענטשן װאָס קענען אים ניט זען."
+        "description": "באַשרײַבט דעם 3D־מאָדעל פֿאַר מענטשן וואָס קענען אים נישט זען."
       },
       {
-        "title": "אינפֿאָרמאַציע־שטח"
+        "slot": "",
+        "title": "אינפֿאָרמאַציע־געגנט"
       },
       {
-        "title": "פּרטים־שטח"
+        "slot": "detail",
+        "title": "פּרטים־געגנט"
       },
       {
-        "title": "אַנימאַציע־שטח"
+        "slot": "animation",
+        "title": "אַנימאַציע־געגנט"
       },
       {
-        "title": "וויסן־קאָנטראָל־שטח"
-      },
-      {
-        "property": "title",
-        "title": "טיטל",
-        "description": "קעפּל וואָס ווײַזט זיך אויבן דעם קורס־מאָדעל."
+        "slot": "check",
+        "title": "וויסן־קאָנטראָל־געגנט"
       }
     ],
     "advanced": [

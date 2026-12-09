@@ -33,6 +33,16 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "Orizontal",
+        "description": "Plasează imaginea lângă text în loc de deasupra lui."
+      },
+      {
+        "property": "clickable",
+        "title": "Întregul card este linkul",
+        "description": "Face întregul card link și ascunde butonul. Necesită un link."
+      },
+      {
         "property": "label",
         "title": "Etichetă",
         "description": "Eticheta butonului."
@@ -52,30 +62,6 @@
           "_top": "Fereastra de sus - _top",
           "_parent": "Fereastra părinte - _parent"
         }
-      },
-      {
-        "title": "Fără săgeată",
-        "description": "Ascundeți săgeata butonului."
-      },
-      {
-        "title": "Link: țintă",
-        "description": "Unde să se deschidă linkul.",
-        "options": {
-          "": "Aceeași fereastră",
-          "_blank": "Fereastră nouă - _blank",
-          "_top": "Fereastra de sus - _top",
-          "_parent": "Fereastra părinte - _parent"
-        }
-      },
-      {
-        "property": "horizontal",
-        "title": "Orizontal",
-        "description": "Plasează imaginea lângă text în loc de deasupra lui."
-      },
-      {
-        "property": "clickable",
-        "title": "Întregul card este linkul",
-        "description": "Face din întregul card linkul și ascunde butonul. Necesită un link."
       }
     ],
     "developer": [

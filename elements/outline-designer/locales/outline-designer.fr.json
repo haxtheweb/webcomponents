@@ -115,6 +115,7 @@
   "movingPage": "Déplacement de {title}",
   "newBadge": "Nouvelle",
   "nothingAbove": "Il n'y a aucune page au-dessus de {title} à son niveau dans laquelle la placer.",
+  "tooDeep": "Les pages peuvent être imbriquées sur {max} niveaux au maximum.",
   "nudgeDone": "Déplacement terminé",
   "options": "Options",
   "outdented": "{title} a remonté d'un niveau",

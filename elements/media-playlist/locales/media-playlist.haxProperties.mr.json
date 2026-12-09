@@ -4,7 +4,59 @@
     "description": "व्हिडिओ आणि ऑडिओ प्लेयर प्लेयर + साइडबार मांडणीत सादर करणारी प्लेलिस्ट."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "शीर्षक कार्डचे शीर्षक",
+        "description": "शीर्षक कार्ड दाखवते; नको असल्यास शीर्षक, मजकूर आणि प्रतिमा रिकामे ठेवा."
+      },
+      {
+        "property": "titleCardText",
+        "title": "शीर्षक कार्डचा मजकूर"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "शीर्षक कार्डची प्रतिमा"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "शीर्षक कार्डच्या प्रतिमेचे वर्णन",
+        "description": "प्रतिमा काय दाखवते; सजावट असल्यास रिकामे."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "शीर्षक कार्डचे बटण",
+        "description": "रिकामे असल्यास \"चला सुरू करूया\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "समाप्ती कार्डचे शीर्षक",
+        "description": "समाप्ती कार्ड दाखवते; नको असल्यास शीर्षक, मजकूर आणि प्रतिमा रिकामे ठेवा."
+      },
+      {
+        "property": "endCardText",
+        "title": "समाप्ती कार्डचा मजकूर"
+      },
+      {
+        "property": "endCardImage",
+        "title": "समाप्ती कार्डची प्रतिमा"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "समाप्ती कार्डच्या प्रतिमेचे वर्णन",
+        "description": "प्रतिमा काय दाखवते; सजावट असल्यास रिकामे."
+      },
+      {
+        "property": "endCardLink",
+        "title": "समाप्ती कार्डचा दुवा",
+        "description": "पुढे कुठे जायचे. रिकामे असल्यास: बटण प्लेलिस्ट पुन्हा सुरू करते."
+      },
+      {
+        "property": "endCardAction",
+        "title": "समाप्ती कार्डचे बटण",
+        "description": "रिकामे असल्यास, दुवा असताना \"सुरू ठेवा\", अन्यथा \"पुन्हा सुरू करा\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

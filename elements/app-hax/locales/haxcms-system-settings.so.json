@@ -236,5 +236,12 @@
   "updates": "Cusbooneysiinno",
   "uploaded": "La shubay",
   "uploads": "Shubidda",
-  "warningsCount": "{count} digniin"
+  "warningsCount": "{count} digniin",
+  "extend": "Ballaari",
+  "plugins": "Kaabayaal",
+  "pluginsDescription": "Shid oo dami kaabayaasha",
+  "pluginsIntro": "Kaabayaashu waxay HAXcms ku daraan sifooyin. Shidista mid waxay sidoo kale shidaa waxa uu u baahan yahay; adiga ayaa dib u eegaya isbeddel kasta ka hor inta aan la kaydin.",
+  "suppliers": "Alaab-qeybiyeyaal",
+  "suppliersDescription": "Ka rakib alaab-qeybiyeyaal la aaminsan yahay",
+  "suppliersIntro": "Meelo la aaminsan yahay oo laga rakibo kaabayaal, Kits iyo mawduucyo, iyo waxa ay bixiyaan."
 }

@@ -47,5 +47,6 @@
   "fieldAddress": "Indirizzo",
   "editPageDetails": "Modifica i dettagli della pagina",
   "gotIt": "Ho capito",
-  "pageDetailsAnnounce": "Modalità di modifica. I dettagli della pagina sono ora mostrati tra il titolo e il contenuto. Selezionali per modificare titolo, stato, blocco, tag e indirizzo."
+  "pageDetailsAnnounce": "Modalità di modifica. I dettagli della pagina sono ora mostrati tra il titolo e il contenuto. Selezionali per modificare titolo, stato, blocco, tag e indirizzo.",
+  "savePageAsTemplate": "Salva pagina come modello"
 }

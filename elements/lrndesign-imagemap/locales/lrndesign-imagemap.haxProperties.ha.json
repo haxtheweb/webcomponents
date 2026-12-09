@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
-        "property": "label",
-        "title": "Lakabi",
-        "description": "Lakabin taswirar hoton."
-      },
-      {
-        "property": "hotspotDetails",
-        "title": "Bayanan wurare masu mu'amala",
-        "description": "Wurare masu mu'amala a kan taswirar hoton."
-      },
-      {
-        "title": "Bayanan wurare masu muhimmanci",
-        "description": "Wurare masu muhimmanci masu mu'amala a kan taswirar hoto."
-      },
-      {
         "property": "src",
         "title": "Hoto",
         "description": "Hoton SVG da wuraren dannawa ke nunawa."
+      },
+      {
+        "property": "label",
+        "title": "Lakabi",
+        "description": "Lakabi don taswirar hoto."
+      },
+      {
+        "property": "hotspotDetails",
+        "title": "Bayanan wurin dannawa",
+        "description": "Wuraren dannawa masu mu'amala a kan taswirar hoto."
       }
     ]
   }

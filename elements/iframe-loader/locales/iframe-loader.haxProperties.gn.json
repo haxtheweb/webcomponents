@@ -20,6 +20,33 @@
         "title": "Pekue",
         "description": "Iframe pekue."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Emoneĩ formulario",
+        "description": "Emoneĩ kuatiarogue oñemoingéva omondo hag̃ua formulario."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Emoneĩ ovetã osẽva",
+        "description": "Emoneĩ kuatiarogue oñemoingéva ombojuruja hag̃ua ovetã osẽva ha pestaña pyahu."
+      },
+      {
+        "property": "allowModals",
+        "title": "Emoneĩ ñomongeta ovetã",
+        "description": "Emoneĩ kuatiarogue oñemoingéva ohechauka hag̃ua ovetã kyhyjeha, moneĩha ha imprimiha."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Emoneĩ ñemboguejy",
+        "description": "Emoneĩ kuatiarogue oñemoingéva omboguejy hag̃ua marandurenda."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Emoneĩ aplicación ko computadora-pe",
+        "description": "Emoneĩ kuatiarogue oñemoingéva ojerure hag̃ua ohupyty aplicación ohóva computadora térã red ijehegua rehe, ha'eháicha peteĩ IA ko'águi. Kundahára oporandu raẽ ohóvape."
+      }
     ]
   }
 }

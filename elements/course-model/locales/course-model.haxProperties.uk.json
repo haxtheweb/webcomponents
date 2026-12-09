@@ -6,8 +6,8 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "назва",
+        "property": "title",
+        "title": "title",
         "description": "Заголовок, що показується над моделлю курсу."
       },
       {
@@ -18,24 +18,23 @@
       {
         "property": "alt",
         "title": "alt",
-        "description": "Опишіть 3D-модель для людей, які не можуть її побачити."
+        "description": "Опишіть 3D-модель для людей, які не можуть її бачити."
       },
       {
+        "slot": "",
         "title": "Інформаційна область"
       },
       {
+        "slot": "detail",
         "title": "Область подробиць"
       },
       {
+        "slot": "animation",
         "title": "Область анімації"
       },
       {
+        "slot": "check",
         "title": "Область перевірки знань"
-      },
-      {
-        "property": "title",
-        "title": "Заголовок",
-        "description": "Заголовок, що показується над моделлю курсу."
       }
     ],
     "advanced": [

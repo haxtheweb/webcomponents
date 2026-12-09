@@ -6,8 +6,8 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "sarlavha",
+        "property": "title",
+        "title": "title",
         "description": "Kurs modeli ustida ko‘rsatiladigan sarlavha."
       },
       {
@@ -18,24 +18,23 @@
       {
         "property": "alt",
         "title": "alt",
-        "description": "3D modelni ko‘ra olmaydigan odamlar uchun tavsiflang."
+        "description": "3D modelni uni ko‘ra olmaydigan odamlar uchun tasvirlang."
       },
       {
-        "title": "Maʼlumot maydoni"
+        "slot": "",
+        "title": "Ma’lumot maydoni"
       },
       {
+        "slot": "detail",
         "title": "Tafsilotlar maydoni"
       },
       {
+        "slot": "animation",
         "title": "Animatsiya maydoni"
       },
       {
+        "slot": "check",
         "title": "Bilimni tekshirish maydoni"
-      },
-      {
-        "property": "title",
-        "title": "Sarlavha",
-        "description": "Kurs modeli ustida ko‘rsatiladigan sarlavha."
       }
     ],
     "advanced": [

@@ -16,7 +16,9 @@
           "xml": "XML",
           "json": "Dữ liệu JSON",
           "yaml": "YAML",
-          "php": "PHP"
+          "php": "PHP",
+          "bash": "Shell (Bash)",
+          "text": "Văn bản thuần"
         }
       },
       {

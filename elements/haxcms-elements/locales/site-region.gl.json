@@ -1,0 +1,11 @@
+{
+  "header": "Cabeceira",
+  "sidebarFirst": "Primeira barra lateral",
+  "sidebarSecond": "Segunda barra lateral",
+  "contentTop": "Enriba do contido",
+  "contentBottom": "Debaixo do contido",
+  "footerPrimary": "Pé de páxina",
+  "footerSecondary": "Segundo pé de páxina",
+  "editRegion": "Editar {region}",
+  "addToRegion": "Engadir a {region}"
+}

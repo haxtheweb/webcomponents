@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Mis on uut",
+  "whatsNewIn": "Mis on uut: HAX {version}",
+  "didYouKnow": "Kas teadsid?",
+  "close": "Sulge",
+  "entryOf": "{step} / {total}",
+  "goToEntry": "Mine sammule {step}: {title}",
+  "next": "Edasi",
+  "back": "Tagasi",
+  "done": "Valmis",
+  "nothingNew": "Veel pole midagi uut. Vaata uuesti pärast järgmist uuendust.",
+  "noTips": "Nõuandeid veel pole.",
+  "opensInNewTab": "{title} (avaneb uuel vahelehel)"
+}

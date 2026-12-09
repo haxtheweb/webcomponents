@@ -8,29 +8,21 @@
       {
         "property": "question",
         "title": "Umbuzo",
-        "description": "Isihloko Sombuzo."
-      },
-      {
-        "property": "answers",
-        "title": "Izimpendulo",
-        "description": "Ukulandelana kwezimpendulo kuchaza ukulandelana okulungile.",
-        "options": {
-          "": "Uhlu",
-          "cards": "Amakhadi ezithombe"
-        }
-      },
-      {
-        "title": "Izimpendulo",
-        "description": "Ukulandelana kwezimpendulo kuchaza ukulandelana okulungile."
+        "description": "Isihloko sombuzo."
       },
       {
         "property": "layout",
         "title": "Isakhiwo",
-        "description": "Uhlu: izimpendulo zipakishwe emigqeni. Amakhadi ezithombe: umugqa wamakhadi ogoqekayo, ngalinye linesithombe salo nezinkinobho zokuhambisa ngaphambili / ngemuva.",
+        "description": "Uhlu: izimpendulo zibekwe ngemigqa ngaphansi kwenye. Amakhadi ezithombe: umugqa wamakhadi odlulela emugqeni olandelayo, ngalinye linesithombe salo nezinkinobho zokuhambisa ngaphambili / ngemuva.",
         "options": {
           "": "Uhlu",
           "cards": "Amakhadi ezithombe"
         }
+      },
+      {
+        "property": "answers",
+        "title": "Izimpendulo",
+        "description": "Ukulandelana kwezimpendulo kuchaza ukulandelana okulungile."
       }
     ],
     "advanced": [

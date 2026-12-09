@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "Imagine",
+        "description": "Imaginea SVG către care indică punctele active."
+      },
+      {
         "property": "label",
         "title": "Etichetă",
         "description": "Eticheta hărții de imagine."
       },
       {
         "property": "hotspotDetails",
-        "title": "Detalii zone interactive",
-        "description": "Zonele interactive de pe harta de imagine."
-      },
-      {
-        "title": "Detaliile zonelor active",
-        "description": "Zonele active interactive de pe harta imaginii."
-      },
-      {
-        "property": "src",
-        "title": "Imagine",
-        "description": "Imaginea SVG spre care indică punctele active."
+        "title": "Detalii punct activ",
+        "description": "Punctele active interactive de pe harta de imagine."
       }
     ]
   }

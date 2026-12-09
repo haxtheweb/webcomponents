@@ -1,0 +1,9 @@
+{
+  "label": "Komandoa",
+  "youShouldSee": "Hau ikusi beharko zenuke",
+  "ifItDoesNotMatch": "Bat ez badator",
+  "copy": "Kopiatu",
+  "copied": "Kopiatuta",
+  "copyFailed": "Kopiatzeak huts egin du",
+  "copyCommand": "Kopiatu komandoa"
+}

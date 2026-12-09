@@ -1,0 +1,17 @@
+{
+  "timeline": "Amlíne",
+  "events": "imeachtaí",
+  "bands": "Bandaí",
+  "slides": "Sleamhnáin",
+  "list": "Liosta",
+  "views": "Amharc amlíne",
+  "previous": "Roimhe seo",
+  "next": "Ar aghaidh",
+  "zoomIn": "Zúmáil isteach",
+  "zoomOut": "Zúmáil amach",
+  "overview": "An amlíne iomlán",
+  "detail": "Mionsonraí na hamlíne",
+  "eventOf": "Imeacht {n} as {total}",
+  "noEvents": "Cuir liosta imeachtaí leis, gach ceann acu le dáta in eilimint time agus ceannteideal.",
+  "bce": "RCR"
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Laporkan halaman yang hilang",
+  "tried": "Alamat yang Anda coba",
+  "cameFrom": "Asal Anda",
+  "cameFromNone": "Diketik, atau tautan dari situs lain",
+  "pointedAt": "Tautan yang membawa Anda ke sini",
+  "pointHelp": "Opsional: dengan lensa aktif, ketuk tautan atau item menu yang Anda ikuti.",
+  "pointNone": "Belum ada yang dipilih",
+  "clearPick": "Bersihkan",
+  "lookingFor": "Apa yang Anda cari?",
+  "lookingHelp": "Beberapa kata membantu siapa pun yang memperbaikinya.",
+  "send": "Buka laporan di GitHub",
+  "sendHelpSite": "Membuka isu baru di repositori situs ini. Anda dapat meninjaunya sebelum dikirim.",
+  "sendHelpHax": "Membuka isu baru di haxtheweb/issues. Anda dapat meninjaunya sebelum dikirim.",
+  "already": "Sudah dilaporkan?",
+  "picked": "Dipilih: {what}"
+}

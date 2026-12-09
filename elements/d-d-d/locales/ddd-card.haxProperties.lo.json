@@ -33,9 +33,19 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "ລວງນອນ",
+        "description": "ວາງຮູບພາບໄວ້ຂ້າງຂໍ້ຄວາມ ແທນທີ່ຈະຢູ່ເທິງມັນ."
+      },
+      {
+        "property": "clickable",
+        "title": "ບັດທັງໝົດແມ່ນລິ້ງ",
+        "description": "ເຮັດໃຫ້ບັດທັງໝົດເປັນລິ້ງ ແລະ ເຊື່ອງປຸ່ມ. ຕ້ອງມີລິ້ງ."
+      },
+      {
         "property": "label",
-        "title": "ປ້າຍກຳກັບ",
-        "description": "ປ້າຍກຳກັບຂອງປຸ່ມ."
+        "title": "ປ້າຍ",
+        "description": "ປ້າຍປຸ່ມ."
       },
       {
         "property": "noArrow",
@@ -52,30 +62,6 @@
           "_top": "ໜ້າຕ່າງເທິງສຸດ - _top",
           "_parent": "ໜ້າຕ່າງແມ່ - _parent"
         }
-      },
-      {
-        "title": "ບໍ່ມີລູກສອນ",
-        "description": "ເຊື່ອງລູກສອນຂອງປຸ່ມ."
-      },
-      {
-        "title": "ລິ້ງ: ເປົ້າໝາຍ",
-        "description": "ບ່ອນທີ່ຈະເປີດລິ້ງ.",
-        "options": {
-          "": "ໜ້າຕ່າງດຽວກັນ",
-          "_blank": "ໜ້າຕ່າງໃໝ່ - _blank",
-          "_top": "ໜ້າຕ່າງເທິງສຸດ - _top",
-          "_parent": "ໜ້າຕ່າງແມ່ - _parent"
-        }
-      },
-      {
-        "property": "horizontal",
-        "title": "ແນວນອນ",
-        "description": "ວາງຮູບໄວ້ຂ້າງຂໍ້ຄວາມແທນທີ່ຈະຢູ່ເທິງ."
-      },
-      {
-        "property": "clickable",
-        "title": "ທັງບັດເປັນລິ້ງ",
-        "description": "ເຮັດໃຫ້ທັງບັດເປັນລິ້ງ ແລະ ເຊື່ອງປຸ່ມ. ຕ້ອງມີລິ້ງ."
       }
     ],
     "developer": [

@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "ຮູບພາບ",
+        "description": "ຮູບພາບ SVG ທີ່ຈຸດໂຕ້ຕອບຊີ້ໄປຫາ."
+      },
+      {
         "property": "label",
-        "title": "ປ້າຍກຳກັບ",
-        "description": "ປ້າຍກຳກັບສຳລັບແຜນທີ່ຮູບພາບ."
+        "title": "ປ້າຍ",
+        "description": "ປ້າຍສຳລັບແຜນທີ່ຮູບພາບ."
       },
       {
         "property": "hotspotDetails",
         "title": "ລາຍລະອຽດຈຸດໂຕ້ຕອບ",
-        "description": "ຈຸດໂຕ້ຕອບໃນແຜນທີ່ຮູບພາບ."
-      },
-      {
-        "title": "ລາຍລະອຽດຈຸດສຳຄັນ",
-        "description": "ຈຸດສຳຄັນແບບໂຕ້ຕອບໃນແຜນທີ່ຮູບພາບ."
-      },
-      {
-        "property": "src",
-        "title": "ຮູບພາບ",
-        "description": "ຮູບ SVG ທີ່ຈຸດຄລິກຊີ້ໄປຫາ."
+        "description": "ຈຸດໂຕ້ຕອບແບບອິນເຕີແອັກທີຟຢູ່ເທິງແຜນທີ່ຮູບພາບ."
       }
     ]
   }

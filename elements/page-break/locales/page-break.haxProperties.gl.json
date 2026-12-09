@@ -70,6 +70,11 @@
         "description": "As páxinas non publicadas ocúltanse aos usuarios finais."
       },
       {
+        "property": "hideInMenu",
+        "title": "Ocultar no menú",
+        "description": "Deixa esta páxina fóra dos menús e da navegación. A diferenza de despublicala, a páxina segue sendo pública e ábrese para calquera persoa co seu URL."
+      },
+      {
         "property": "locked",
         "title": "Bloquear a páxina",
         "description": "Bloquear ou desbloquear todos os elementos desta páxina."
@@ -85,27 +90,42 @@
         "description": "Slug do URL desta páxina."
       },
       {
+        "property": "description",
+        "title": "Descrición",
+        "description": "Descrición usada nas coleccións e na optimización para motores de busca."
+      },
+      {
         "property": "image",
         "title": "Multimedia",
         "description": "Contido multimedia que representa a páxina, usado nalgúns temas e vistas."
       },
       {
-        "property": "parent",
-        "title": "Páxina nai",
-        "description": "Ruta da páxina nai."
+        "property": "hideTitle",
+        "title": "Ocultar o título da páxina",
+        "description": "O título da páxina móstrase de forma predeterminada. Ocúltao cando a páxina comeza co seu propio encabezado, como unha portada destacada."
+      },
+      {
+        "property": "icon",
+        "title": "Icona",
+        "description": "Icona asociada a esta páxina no sitio."
+      },
+      {
+        "property": "accentColor",
+        "title": "Cor de acento",
+        "description": "Cor asociada a esta páxina no sitio."
       },
       {
         "property": "noderefs",
         "title": "Contido relacionado",
         "description": "Páxinas relacionadas con esta páxina."
+      },
+      {
+        "property": "parent",
+        "title": "Páxina nai",
+        "description": "Ruta da páxina nai."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Descrición",
-        "description": "Descrición usada en coleccións e na optimización para motores de busca."
-      },
       {
         "property": "entityType",
         "title": "Tipo de entidade",
@@ -116,6 +136,21 @@
           "taxonomyTerm": "Termo de taxonomía",
           "region": "Rexión"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Tema da páxina",
+        "description": "Substituír o tema só para esta páxina."
+      },
+      {
+        "property": "author",
+        "title": "Autor",
+        "description": "Nome de usuario da última persoa que modificou esta páxina."
+      },
+      {
+        "property": "description",
+        "title": "Descrición",
+        "description": "Descrición usada en coleccións e na optimización para motores de busca."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Orde",
         "description": "Orde con respecto ás páxinas irmás."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Tema da páxina",
-        "description": "Substituír o tema só para esta páxina."
-      },
-      {
-        "property": "author",
-        "title": "Autor",
-        "description": "Nome de usuario da última persoa que modificou esta páxina."
       }
     ]
   }

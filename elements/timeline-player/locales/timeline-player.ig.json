@@ -1,0 +1,17 @@
+{
+  "timeline": "Usoro oge",
+  "events": "ihe omume",
+  "bands": "Ìgwè",
+  "slides": "Slaịdị",
+  "list": "Ndepụta",
+  "views": "Nlele usoro oge",
+  "previous": "Nke gara aga",
+  "next": "Ọzọ",
+  "zoomIn": "Mee ka ọ buo ibu",
+  "zoomOut": "Mee ka ọ dị nta",
+  "overview": "Usoro oge niile",
+  "detail": "Nkọwa usoro oge",
+  "eventOf": "Ihe omume {n} n'ime {total}",
+  "noEvents": "Tinye ndepụta ihe omume, nke ọ bụla nwere ụbọchị n'ime time element na isiokwu.",
+  "bce": "TOA"
+}

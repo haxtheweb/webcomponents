@@ -70,6 +70,11 @@
         "description": "Các trang chưa xuất bản bị ẩn với người dùng cuối."
       },
       {
+        "property": "hideInMenu",
+        "title": "Ẩn khỏi menu",
+        "description": "Không đưa trang này vào menu và điều hướng. Khác với hủy xuất bản, trang vẫn công khai và mở được với bất kỳ ai có URL của nó."
+      },
+      {
         "property": "locked",
         "title": "Khóa trang",
         "description": "Khóa hoặc mở khóa tất cả phần tử trên trang này."
@@ -85,27 +90,42 @@
         "description": "Đường dẫn URL cho trang này."
       },
       {
+        "property": "description",
+        "title": "Mô tả",
+        "description": "Mô tả dùng trong bộ sưu tập và tối ưu hóa công cụ tìm kiếm."
+      },
+      {
         "property": "image",
         "title": "Phương tiện",
         "description": "Phương tiện đại diện cho trang, được dùng trong một số giao diện và chế độ xem."
       },
       {
-        "property": "parent",
-        "title": "Trang cha",
-        "description": "Đường dẫn của trang cha."
+        "property": "hideTitle",
+        "title": "Ẩn tiêu đề trang",
+        "description": "Tiêu đề trang hiển thị theo mặc định. Ẩn nó khi trang bắt đầu bằng tiêu đề riêng, chẳng hạn hero."
+      },
+      {
+        "property": "icon",
+        "title": "Biểu tượng",
+        "description": "Biểu tượng gắn với trang này trong trang web."
+      },
+      {
+        "property": "accentColor",
+        "title": "Màu nhấn",
+        "description": "Màu gắn với trang này trong trang web."
       },
       {
         "property": "noderefs",
         "title": "Nội dung liên quan",
         "description": "Các trang liên quan đến trang này."
+      },
+      {
+        "property": "parent",
+        "title": "Trang cha",
+        "description": "Đường dẫn của trang cha."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Mô tả",
-        "description": "Mô tả dùng trong bộ sưu tập và tối ưu hóa công cụ tìm kiếm."
-      },
       {
         "property": "entityType",
         "title": "Loại thực thể",
@@ -116,6 +136,21 @@
           "taxonomyTerm": "Thuật ngữ phân loại",
           "region": "Vùng"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Giao diện trang",
+        "description": "Ghi đè giao diện chỉ cho trang này."
+      },
+      {
+        "property": "author",
+        "title": "Tác giả",
+        "description": "Tên người dùng của người sửa đổi trang này gần nhất."
+      },
+      {
+        "property": "description",
+        "title": "Mô tả",
+        "description": "Mô tả dùng trong bộ sưu tập và tối ưu hóa công cụ tìm kiếm."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Thứ tự",
         "description": "Thứ tự so với các trang cùng cấp."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Giao diện trang",
-        "description": "Ghi đè giao diện chỉ cho trang này."
-      },
-      {
-        "property": "author",
-        "title": "Tác giả",
-        "description": "Tên người dùng của người sửa đổi trang này gần nhất."
       }
     ]
   }

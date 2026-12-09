@@ -4,7 +4,59 @@
     "description": "បញ្ជីចាក់ដែលបង្ហាញកម្មវិធីចាក់វីដេអូ និងសំឡេង ក្នុងប្លង់កម្មវិធីចាក់ + របារចំហៀង។"
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "ចំណងជើងកាតចំណងជើង",
+        "description": "បង្ហាញកាតចំណងជើង ទុកចំណងជើង អត្ថបទ និងរូបភាពឱ្យទទេ ប្រសិនបើមិនចង់បាន។"
+      },
+      {
+        "property": "titleCardText",
+        "title": "អត្ថបទកាតចំណងជើង"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "រូបភាពកាតចំណងជើង"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "ការពិពណ៌នារូបភាពកាតចំណងជើង",
+        "description": "អ្វីដែលរូបភាពបង្ហាញ ទុកទទេនៅពេលវាគ្រាន់តែជាការតុបតែង។"
+      },
+      {
+        "property": "titleCardAction",
+        "title": "ប៊ូតុងកាតចំណងជើង",
+        "description": "ប្រសិនបើទទេ គឺ \"តោះចាប់ផ្តើម\"។"
+      },
+      {
+        "property": "endCardHeading",
+        "title": "ចំណងជើងកាតបញ្ចប់",
+        "description": "បង្ហាញកាតបញ្ចប់ ទុកចំណងជើង អត្ថបទ និងរូបភាពឱ្យទទេ ប្រសិនបើមិនចង់បាន។"
+      },
+      {
+        "property": "endCardText",
+        "title": "អត្ថបទកាតបញ្ចប់"
+      },
+      {
+        "property": "endCardImage",
+        "title": "រូបភាពកាតបញ្ចប់"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "ការពិពណ៌នារូបភាពកាតបញ្ចប់",
+        "description": "អ្វីដែលរូបភាពបង្ហាញ ទុកទទេនៅពេលវាគ្រាន់តែជាការតុបតែង។"
+      },
+      {
+        "property": "endCardLink",
+        "title": "តំណកាតបញ្ចប់",
+        "description": "កន្លែងដែលត្រូវទៅបន្ទាប់។ ប្រសិនបើទទេ ប៊ូតុងនឹងចាប់ផ្តើមបញ្ជីចាក់ម្តងទៀត។"
+      },
+      {
+        "property": "endCardAction",
+        "title": "ប៊ូតុងកាតបញ្ចប់",
+        "description": "ប្រសិនបើទទេ គឺ \"បន្ត\" នៅពេលមានតំណ បើមិនដូច្នោះទេ \"ចាប់ផ្តើមម្តងទៀត\"។"
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

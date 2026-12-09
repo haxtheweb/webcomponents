@@ -8,29 +8,21 @@
       {
         "property": "question",
         "title": "Frage",
-        "description": "Überschrift der Frage."
-      },
-      {
-        "property": "answers",
-        "title": "Antworten",
-        "description": "Die Reihenfolge der Antworten legt die richtige Abfolge fest.",
-        "options": {
-          "": "Liste",
-          "cards": "Bildkarten"
-        }
-      },
-      {
-        "title": "Antworten",
-        "description": "Die Reihenfolge der Antworten legt die richtige Abfolge fest."
+        "description": "Fragenüberschrift."
       },
       {
         "property": "layout",
         "title": "Layout",
-        "description": "Liste: Antworten in Zeilen gestapelt. Bildkarten: eine Reihe von Karten, die umbricht, jede mit ihrem Bild und Schaltflächen zum Verschieben nach vorne / hinten.",
+        "description": "Liste: Antworten in Zeilen gestapelt. Bildkarten: eine umbrechende Reihe von Karten, jede mit ihrem Bild und Schaltflächen zum Verschieben nach vorne / hinten.",
         "options": {
           "": "Liste",
           "cards": "Bildkarten"
         }
+      },
+      {
+        "property": "answers",
+        "title": "Antworten",
+        "description": "Die Reihenfolge der Antworten legt die richtige Abfolge fest."
       }
     ],
     "advanced": [

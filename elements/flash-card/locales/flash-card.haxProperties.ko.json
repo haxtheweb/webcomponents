@@ -25,7 +25,7 @@
       {
         "property": "imgKeyword",
         "title": "이미지 키워드",
-        "description": "임의 이미지 키워드입니다. 이미지 소스가 우선합니다."
+        "description": "이미지 소스가 없을 때 자리 표시 이미지에 표시되는 단어입니다. 이미지 소스가 있으면 그것이 우선합니다."
       },
       {
         "property": "typeOfAction",

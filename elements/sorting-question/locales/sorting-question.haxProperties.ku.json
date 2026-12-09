@@ -8,29 +8,21 @@
       {
         "property": "question",
         "title": "Pirs",
-        "description": "Sernivîsa Pirsê."
+        "description": "Sernivîsa pirsê."
+      },
+      {
+        "property": "layout",
+        "title": "Sêwirandin",
+        "description": "Lîste: bersiv di rêzan de li ser hev in. Kartên wêneyan: rêzek kartan ku derbasî rêza din dibe, her yek bi wêneyê xwe û bişkokên guhestina berê / paşê.",
+        "options": {
+          "": "Lîste",
+          "cards": "Kartên wêneyan"
+        }
       },
       {
         "property": "answers",
         "title": "Bersiv",
-        "description": "Rêza bersivan rêzeya rast diyar dike.",
-        "options": {
-          "": "Lîste",
-          "cards": "Kartên wêneyê"
-        }
-      },
-      {
-        "title": "Bersiv",
         "description": "Rêza bersivan rêza rast diyar dike."
-      },
-      {
-        "property": "layout",
-        "title": "Rêzkirin",
-        "description": "Lîste: bersiv di rêzan de li ser hev in. Kartên wêneyî: rêzek kartan ku derbasî rêza nû dibe, her yek bi wêneyê xwe û bişkokên bo pêştir / paştir birin.",
-        "options": {
-          "": "Lîste",
-          "cards": "Kartên wêneyî"
-        }
       }
     ],
     "advanced": [

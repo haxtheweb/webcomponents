@@ -70,6 +70,11 @@
         "description": "Shafukan da ba a wallafa ba suna ɓoye ga masu amfani."
       },
       {
+        "property": "hideInMenu",
+        "title": "Ɓoye a menu",
+        "description": "Cire wannan shafi daga menu da kewayawa. Ba kamar soke wallafawa ba, shafin yana ci gaba da zama na jama'a kuma yana buɗewa ga duk wanda ke da URL ɗinsa."
+      },
+      {
         "property": "locked",
         "title": "Kulle shafi",
         "description": "Kulle ko buɗe dukan abubuwan da ke wannan shafi."
@@ -85,27 +90,42 @@
         "description": "Slug na URL na wannan shafi."
       },
       {
+        "property": "description",
+        "title": "Bayani",
+        "description": "Bayanin da ake amfani da shi a tarin abubuwa da inganta injunan bincike."
+      },
+      {
         "property": "image",
         "title": "Kafofi",
         "description": "Kafofin da ke wakiltar shafin, ana amfani da su a wasu jigogi da ra'ayoyi."
       },
       {
-        "property": "parent",
-        "title": "Uwa",
-        "description": "Hanyar shafin uwa."
+        "property": "hideTitle",
+        "title": "Ɓoye taken shafi",
+        "description": "Taken shafi yana bayyana ta tsohuwa. Ɓoye shi idan shafin ya fara da nasa kanun, kamar babban banner."
+      },
+      {
+        "property": "icon",
+        "title": "Gunki",
+        "description": "Gunkin da ke da alaƙa da wannan shafi a shafin yanar gizo."
+      },
+      {
+        "property": "accentColor",
+        "title": "Launin ƙawa",
+        "description": "Launin da ke da alaƙa da wannan shafi a shafin yanar gizo."
       },
       {
         "property": "noderefs",
         "title": "Abun ciki mai alaƙa",
         "description": "Shafukan da ke da alaƙa da wannan shafi."
+      },
+      {
+        "property": "parent",
+        "title": "Uwa",
+        "description": "Hanyar shafin uwa."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Bayani",
-        "description": "Bayanin da ake amfani da shi a tarin abubuwa da inganta injin bincike (SEO)."
-      },
       {
         "property": "entityType",
         "title": "Nau'in Abu",
@@ -113,9 +133,24 @@
         "options": {
           "page": "Shafi (tsoho)",
           "taxonomy": "Rarrabuwa",
-          "taxonomyTerm": "Kalmar Rarrabuwa",
+          "taxonomyTerm": "Kalmar rarrabuwa",
           "region": "Yanki"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Jigon shafi",
+        "description": "Maye gurbin jigo don wannan shafi kawai."
+      },
+      {
+        "property": "author",
+        "title": "Marubuci",
+        "description": "Sunan mai amfani na mutumin ƙarshe da ya gyara wannan shafi."
+      },
+      {
+        "property": "description",
+        "title": "Bayani",
+        "description": "Bayanin da ake amfani da shi a tarin abubuwa da inganta injin bincike (SEO)."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Tsari",
         "description": "Tsari dangane da shafukan 'yan'uwa."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Jigon shafi",
-        "description": "Maye gurbin jigo don wannan shafi kawai."
-      },
-      {
-        "property": "author",
-        "title": "Marubuci",
-        "description": "Sunan mai amfani na mutumin ƙarshe da ya gyara wannan shafi."
       }
     ]
   }

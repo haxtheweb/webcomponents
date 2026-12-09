@@ -1,0 +1,17 @@
+{
+  "timeline": "Talaan ng panahon",
+  "events": "mga pangyayari",
+  "bands": "Mga banda",
+  "slides": "Mga slide",
+  "list": "Listahan",
+  "views": "Tanaw ng talaan ng panahon",
+  "previous": "Nakaraan",
+  "next": "Susunod",
+  "zoomIn": "Palakihin",
+  "zoomOut": "Paliitin",
+  "overview": "Buong talaan ng panahon",
+  "detail": "Detalye ng talaan ng panahon",
+  "eventOf": "Pangyayari {n} sa {total}",
+  "noEvents": "Magdagdag ng listahan ng mga pangyayari, bawat isa ay may petsa sa elementong time at isang pamagat.",
+  "bce": "BK"
+}

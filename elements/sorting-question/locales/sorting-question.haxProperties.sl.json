@@ -11,26 +11,18 @@
         "description": "Glava vprašanja."
       },
       {
-        "property": "answers",
-        "title": "Odgovori",
-        "description": "Vrstni red odgovorov določa pravilno zaporedje.",
-        "options": {
-          "": "Seznam",
-          "cards": "Slikovne kartice"
-        }
-      },
-      {
-        "title": "Odgovori",
-        "description": "Vrstni red odgovorov določa pravilno zaporedje."
-      },
-      {
         "property": "layout",
         "title": "Postavitev",
-        "description": "Seznam: odgovori zloženi v vrsticah. Slikovne kartice: vrsta kartic, ki se prelomi, vsaka s svojo sliko in gumboma za premik prej / pozneje.",
+        "description": "Seznam: odgovori, zloženi v vrstice. Slikovne kartice: vrsta kartic, ki se prelomi, vsaka s svojo sliko in gumboma za premik prej / pozneje.",
         "options": {
           "": "Seznam",
           "cards": "Slikovne kartice"
         }
+      },
+      {
+        "property": "answers",
+        "title": "Odgovori",
+        "description": "Vrstni red odgovorov določa pravilno zaporedje."
       }
     ],
     "advanced": [

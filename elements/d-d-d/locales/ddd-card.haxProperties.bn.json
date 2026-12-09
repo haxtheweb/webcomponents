@@ -33,31 +33,27 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "অনুভূমিক",
+        "description": "ছবিটি লেখার উপরে না রেখে পাশে রাখুন।"
+      },
+      {
+        "property": "clickable",
+        "title": "পুরো কার্ডটিই লিংক",
+        "description": "পুরো কার্ডটিকে লিংক বানান এবং বোতাম লুকান। একটি লিংক প্রয়োজন।"
+      },
+      {
         "property": "label",
         "title": "লেবেল",
         "description": "বোতামের লেবেল।"
       },
       {
         "property": "noArrow",
-        "title": "তীরচিহ্ন নেই",
-        "description": "বোতামের তীরচিহ্ন লুকান।"
-      },
-      {
-        "property": "target",
-        "title": "লিংক: টার্গেট",
-        "description": "লিংকটি কোথায় খুলবে।",
-        "options": {
-          "": "একই উইন্ডো",
-          "_blank": "নতুন উইন্ডো - _blank",
-          "_top": "শীর্ষ উইন্ডো - _top",
-          "_parent": "প্যারেন্ট উইন্ডো - _parent"
-        }
-      },
-      {
         "title": "তীর নেই",
         "description": "বোতামের তীর লুকান।"
       },
       {
+        "property": "target",
         "title": "লিংক: লক্ষ্য",
         "description": "লিংকটি কোথায় খুলবে।",
         "options": {
@@ -66,16 +62,6 @@
           "_top": "শীর্ষ উইন্ডো - _top",
           "_parent": "প্যারেন্ট উইন্ডো - _parent"
         }
-      },
-      {
-        "property": "horizontal",
-        "title": "আনুভূমিক",
-        "description": "ছবিটি লেখার উপরে না রেখে পাশে রাখুন।"
-      },
-      {
-        "property": "clickable",
-        "title": "পুরো কার্ডটিই লিঙ্ক",
-        "description": "পুরো কার্ডটিকে লিঙ্ক বানান এবং বোতামটি লুকান। একটি লিঙ্ক প্রয়োজন।"
       }
     ],
     "developer": [

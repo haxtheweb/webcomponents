@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "Vaizdas",
+        "description": "SVG paveikslėlis, į kurį nukreiptos aktyviosios sritys."
+      },
+      {
         "property": "label",
         "title": "Etiketė",
-        "description": "Vaizdo žemėlapio etiketė."
+        "description": "Paveikslėlio žemėlapio etiketė."
       },
       {
         "property": "hotspotDetails",
-        "title": "Aktyviųjų sričių informacija",
-        "description": "Interaktyvios aktyviosios sritys vaizdo žemėlapyje."
-      },
-      {
-        "title": "Taškų informacija",
-        "description": "Interaktyvūs vaizdo žemėlapio taškai."
-      },
-      {
-        "property": "src",
-        "title": "Paveikslėlis",
-        "description": "SVG paveikslėlis, į kurį rodo aktyviosios vietos."
+        "title": "Aktyviosios srities informacija",
+        "description": "Interaktyvios aktyviosios sritys paveikslėlio žemėlapyje."
       }
     ]
   }

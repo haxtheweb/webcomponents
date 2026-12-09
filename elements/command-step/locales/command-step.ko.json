@@ -1,0 +1,9 @@
+{
+  "label": "명령",
+  "youShouldSee": "표시되어야 할 내용",
+  "ifItDoesNotMatch": "일치하지 않으면",
+  "copy": "복사",
+  "copied": "복사됨",
+  "copyFailed": "복사 실패",
+  "copyCommand": "명령 복사"
+}

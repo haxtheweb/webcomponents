@@ -1,0 +1,17 @@
+{
+  "title": "Hiányzó oldal jelentése",
+  "tried": "A cím, amivel próbálkoztál",
+  "cameFrom": "Ahonnan érkeztél",
+  "cameFromNone": "Begépelve, vagy egy másik webhely hivatkozása",
+  "pointedAt": "Az ide vezető hivatkozás",
+  "pointHelp": "Nem kötelező: bekapcsolt lencsével koppints a követett hivatkozásra vagy menüpontra.",
+  "pointNone": "Még nincs kiválasztva semmi",
+  "clearPick": "Törlés",
+  "lookingFor": "Mit kerestél?",
+  "lookingHelp": "Néhány szó segít annak, aki kijavítja.",
+  "send": "Jelentés megnyitása a GitHubon",
+  "sendHelpSite": "Új hibajegyet nyit a webhely tárolójában. Elküldés előtt átnézheted.",
+  "sendHelpHax": "Új hibajegyet nyit a haxtheweb/issues tárolóban. Elküldés előtt átnézheted.",
+  "already": "Már jelentették?",
+  "picked": "Kiválasztva: {what}"
+}

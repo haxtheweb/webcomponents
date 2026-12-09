@@ -16,7 +16,9 @@
           "xml": "XML",
           "json": "JSON məlumatları",
           "yaml": "YAML",
-          "php": "PHP"
+          "php": "PHP",
+          "bash": "Komanda qabığı (Bash)",
+          "text": "Adi mətn"
         }
       },
       {

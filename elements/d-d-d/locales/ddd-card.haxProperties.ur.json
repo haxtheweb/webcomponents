@@ -33,13 +33,23 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "افقی",
+        "description": "تصویر کو متن کے اوپر کے بجائے اس کے ساتھ رکھیں۔"
+      },
+      {
+        "property": "clickable",
+        "title": "پورا کارڈ ہی لنک ہے",
+        "description": "پورے کارڈ کو لنک بنائیں اور بٹن چھپائیں۔ لنک درکار ہے۔"
+      },
+      {
         "property": "label",
         "title": "لیبل",
         "description": "بٹن کا لیبل۔"
       },
       {
         "property": "noArrow",
-        "title": "تیر کے بغیر",
+        "title": "کوئی تیر نہیں",
         "description": "بٹن کا تیر چھپائیں۔"
       },
       {
@@ -49,33 +59,9 @@
         "options": {
           "": "وہی ونڈو",
           "_blank": "نئی ونڈو - _blank",
-          "_top": "اوپری ونڈو - _top",
-          "_parent": "والد ونڈو - _parent"
+          "_top": "سب سے اوپر والی ونڈو - _top",
+          "_parent": "پیرنٹ ونڈو - _parent"
         }
-      },
-      {
-        "title": "تیر کے بغیر",
-        "description": "بٹن کا تیر چھپائیں۔"
-      },
-      {
-        "title": "لنک: ہدف",
-        "description": "لنک کہاں کھولنا ہے۔",
-        "options": {
-          "": "وہی ونڈو",
-          "_blank": "نئی ونڈو - _blank",
-          "_top": "اوپری ونڈو - _top",
-          "_parent": "والد ونڈو - _parent"
-        }
-      },
-      {
-        "property": "horizontal",
-        "title": "افقی",
-        "description": "تصویر کو متن کے اوپر کے بجائے اس کے ساتھ رکھیں۔"
-      },
-      {
-        "property": "clickable",
-        "title": "پورا کارڈ لنک ہے",
-        "description": "پورے کارڈ کو لنک بنائیں اور بٹن چھپائیں۔ لنک درکار ہے۔"
       }
     ],
     "developer": [

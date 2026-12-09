@@ -11,9 +11,28 @@
         "description": "Emoinge peteĩ .pptx marandurenda ha ojekonverti ijeheguiete ta'anga ñehechauka ramo. Ko kora oñemohenda deck.json oseva'ekue rapére."
       },
       {
+        "property": "narration",
+        "title": "Ñemombe'u",
+        "description": "Egraba térã ehupi pe ere peteĩteĩ diapositiva ári, peteĩ subtítulo marandurenda WebVTT ojeporavokuaáva ndive. Eheja peteĩ diapositiva nandi ijehegui oñemyesakãrõ."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Aravo'ive diapositiva ñemombe'u'ỹvape",
+        "description": "Mboy aravo'ivépa opyta peteĩ diapositiva ndojegrabáiva mba'eve ojehendu aja mbo'epy. 10 nandi ojehejáramo."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Ñemombe'u ñemohenda",
+        "description": "Moõpa oĩ ñemombe'u reproductor: diapositiva guýpe, térã ijykére pantalla ipe'ahápe ha pantalla tuichakuépe. Temimbo'ekuéra ikatu omoambue Ñemohendágui.",
+        "options": {
+          "below": "Diapositiva guýpe",
+          "side": "Diapositiva ykére"
+        }
+      },
+      {
         "property": "deckId",
-        "title": "Ñehechauka ID",
-        "description": "Oñeikotevẽ añoite peteĩ kuatiarogue oguerekóramo hetave peteĩ ñehechaukagui, ta'anga juajuha opyta hag̃ua iñambuéva"
+        "title": "Presentación ID",
+        "description": "Tekotevẽnte peteĩ kuatiarogue oguerekóramo hetave presentación, umi diapositiva joajuha opyta hag̃ua ojuehegua'ỹ"
       }
     ],
     "advanced": [

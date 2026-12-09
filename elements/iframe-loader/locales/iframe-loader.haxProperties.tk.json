@@ -20,6 +20,33 @@
         "title": "Giňlik",
         "description": "Iframe-iň giňligi."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Formalara rugsat ber",
+        "description": "Goşulan sahypa formalary ibermäge rugsat berýär."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Açylýan penjirelere rugsat ber",
+        "description": "Goşulan sahypa açylýan penjireleri we täze goýmalary açmaga rugsat berýär."
+      },
+      {
+        "property": "allowModals",
+        "title": "Dialoglara rugsat ber",
+        "description": "Goşulan sahypa duýduryş, tassyklama we çap dialoglaryny görkezmäge rugsat berýär."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Göçürip almaga rugsat ber",
+        "description": "Goşulan sahypa faýllary göçürip almaga rugsat berýär."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Bu kompýuterdäki programmalara rugsat ber",
+        "description": "Goşulan sahypa myhmanyň öz kompýuterindäki ýa-da torundaky ýerli AI ýaly programmalara ýetmek üçin sorag bermäge rugsat berýär. Brauzer ilki myhmandan soraýar."
+      }
     ]
   }
 }

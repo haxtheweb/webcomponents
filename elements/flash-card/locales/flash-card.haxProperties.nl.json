@@ -25,7 +25,7 @@
       {
         "property": "imgKeyword",
         "title": "Afbeeldingstrefwoord",
-        "description": "Trefwoord voor een willekeurige afbeelding. Afbeeldingsbron heeft voorrang."
+        "description": "Woord dat op een tijdelijke afbeelding wordt getoond als er geen afbeeldingsbron is. Wordt overschreven door de afbeeldingsbron."
       },
       {
         "property": "typeOfAction",

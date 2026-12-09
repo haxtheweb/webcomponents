@@ -1,0 +1,14 @@
+{
+  "whatsNew": "新个功能",
+  "whatsNewIn": "HAX {version} 有啥新个",
+  "didYouKnow": "侬晓得伐？",
+  "close": "关脱",
+  "entryOf": "第 {step} 步，一共 {total} 步",
+  "goToEntry": "去 {step}：{title}",
+  "next": "下一步",
+  "back": "回转去",
+  "done": "好了",
+  "nothingNew": "还呒没新个物事。下趟更新之后再来看看。",
+  "noTips": "还呒没提示。",
+  "opensInNewTab": "{title}（辣新标签页里打开）"
+}

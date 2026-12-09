@@ -16,7 +16,9 @@
           "xml": "XML",
           "json": "Dátà JSON",
           "yaml": "YAML",
-          "php": "PHP"
+          "php": "PHP",
+          "bash": "Shell (Bash)",
+          "text": "Ọ̀rọ̀ lásán"
         }
       },
       {

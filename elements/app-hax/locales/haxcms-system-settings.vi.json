@@ -236,5 +236,12 @@
   "updates": "Cập nhật",
   "uploaded": "Đã tải lên",
   "uploads": "Tải lên",
-  "warningsCount": "{count} cảnh báo"
+  "warningsCount": "{count} cảnh báo",
+  "extend": "Mở rộng",
+  "plugins": "Plugin",
+  "pluginsDescription": "Bật và tắt plugin",
+  "pluginsIntro": "Plugin bổ sung tính năng cho HAXcms. Bật một plugin cũng bật những gì nó yêu cầu; bạn xem lại mọi thay đổi trước khi lưu.",
+  "suppliers": "Nhà cung cấp",
+  "suppliersDescription": "Cài đặt từ nhà cung cấp tin cậy",
+  "suppliersIntro": "Những nơi tin cậy để cài plugin, Kit và giao diện, cùng những gì họ cung cấp."
 }

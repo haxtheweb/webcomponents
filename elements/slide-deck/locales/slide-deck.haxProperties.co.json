@@ -11,9 +11,28 @@
         "description": "Depone un schedariu .pptx è serà cunvertitu autumaticamente in presentazione di diapusitive. U campu hè definitu à u chjassu di u deck.json risultante."
       },
       {
+        "property": "narration",
+        "title": "Narrazione",
+        "description": "Arregistrate o caricate ciò chì dite nant'à ogni diapusitiva, cù un schedariu di sottutituli WebVTT facultativu. Lasciate una diapusitiva viota s'ella si spiega da per ella."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Seconde nant'à e diapusitive senza narrazione",
+        "description": "Quantu tempu una diapusitiva senza nunda arregistratu ferma affissata quandu a lezzione si leghje. 10 s'ellu hè lasciatu viotu."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Dispusizione di a narrazione",
+        "description": "Induve si trova u lettore di narrazione: sottu à a diapusitiva, o accantu nant'à i schermi larghi è in screnu sanu. I studienti u ponu cambià da Dispusizione.",
+        "options": {
+          "below": "Sottu à a diapusitiva",
+          "side": "Accantu à a diapusitiva"
+        }
+      },
+      {
         "property": "deckId",
-        "title": "ID di a presentazione",
-        "description": "Necessariu solu quandu una pagina cuntene più d'una presentazione, per chì i ligami di diapusitive ferminu distinti"
+        "title": "Id di a presentazione",
+        "description": "Ci vole solu quandu una pagina cuntene più d'una presentazione, per chì i ligami di e diapusitive fermanu distinti"
       }
     ],
     "advanced": [

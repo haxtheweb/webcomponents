@@ -1,0 +1,17 @@
+{
+  "title": "Iulat ang nawawalang pahina",
+  "tried": "Address na sinubukan mo",
+  "cameFrom": "Saan ka nanggaling",
+  "cameFromNone": "Itinipa, o link mula sa ibang site",
+  "pointedAt": "Link na nagdala sa iyo rito",
+  "pointHelp": "Opsyonal: habang naka-on ang lens, i-tap ang link o item sa menu na sinundan mo.",
+  "pointNone": "Wala pang napili",
+  "clearPick": "I-clear",
+  "lookingFor": "Ano ang hinahanap mo?",
+  "lookingHelp": "Makatutulong ang ilang salita sa sinumang aayos nito.",
+  "send": "Buksan ang ulat sa GitHub",
+  "sendHelpSite": "Nagbubukas ng bagong issue sa repository ng site na ito. Maaari mo itong suriin bago ipadala.",
+  "sendHelpHax": "Nagbubukas ng bagong issue sa haxtheweb/issues. Maaari mo itong suriin bago ipadala.",
+  "already": "Naiulat na ba?",
+  "picked": "Napili: {what}"
+}

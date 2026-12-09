@@ -20,6 +20,33 @@
         "title": "Platums",
         "description": "Iframe platums."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Atļaut veidlapas",
+        "description": "Ļaut iegultajai lapai iesniegt veidlapas."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Atļaut uznirstošos logus",
+        "description": "Ļaut iegultajai lapai atvērt uznirstošos logus un jaunas cilnes."
+      },
+      {
+        "property": "allowModals",
+        "title": "Atļaut dialoglodziņus",
+        "description": "Ļaut iegultajai lapai rādīt brīdinājuma, apstiprinājuma un drukāšanas dialoglodziņus."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Atļaut lejupielādes",
+        "description": "Ļaut iegultajai lapai lejupielādēt failus."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Atļaut lietotnes šajā datorā",
+        "description": "Ļaut iegultajai lapai lūgt piekļuvi lietotnēm apmeklētāja datorā vai tīklā, piemēram, lokālam MI. Pārlūkprogramma vispirms jautā apmeklētājam."
+      }
     ]
   }
 }

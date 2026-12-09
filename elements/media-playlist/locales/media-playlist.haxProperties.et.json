@@ -4,7 +4,59 @@
     "description": "Esitusloend, mis näitab video- ja helimängijaid paigutuses mängija + külgriba."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Tiitelkaardi pealkiri",
+        "description": "Kuvab tiitelkaardi; jäta pealkiri, tekst ja pilt tühjaks, et seda mitte kuvada."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Tiitelkaardi tekst"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Tiitelkaardi pilt"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Tiitelkaardi pildi kirjeldus",
+        "description": "Mida pilt näitab; tühi, kui see on kaunistus."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Tiitelkaardi nupp",
+        "description": "Tühjana „Alustame“."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Lõpukaardi pealkiri",
+        "description": "Kuvab lõpukaardi; jäta pealkiri, tekst ja pilt tühjaks, et seda mitte kuvada."
+      },
+      {
+        "property": "endCardText",
+        "title": "Lõpukaardi tekst"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Lõpukaardi pilt"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Lõpukaardi pildi kirjeldus",
+        "description": "Mida pilt näitab; tühi, kui see on kaunistus."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Lõpukaardi link",
+        "description": "Kuhu edasi minna. Tühi: nupp alustab esitusloendit otsast."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Lõpukaardi nupp",
+        "description": "Tühjana „Jätka“ koos lingiga, muidu „Alusta otsast“."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

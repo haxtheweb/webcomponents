@@ -1,0 +1,15 @@
+{
+  "mySettings": "Aking Mga Setting",
+  "views": "Ipakita",
+  "character": "Karakter",
+  "privacy": "Privacy",
+  "savedOnThisBrowser": "Naka-save sa browser na ito",
+  "save": "I-save",
+  "cancel": "Kanselahin",
+  "characterSaved": "Na-save ang karakter.",
+  "withdrawConfirm": "Bawiin ang lahat ng pagpipilian sa privacy?",
+  "withdrawDetail": "Babalik ang bawat serbisyo sa pagtatanong muna: magtatanong muli ang mga video, mapa at iba pang embed bago mag-load.",
+  "withdrawAll": "Bawiin ang lahat ng pagpipilian",
+  "privacyWithdrawn": "Nabawi ang mga pagpipilian sa privacy. Magtatanong muli ang bawat serbisyo.",
+  "settingsCleared": "Na-clear ang mga naka-save na setting. Bumalik ang HAX sa simulang anyo nito sa browser na ito."
+}

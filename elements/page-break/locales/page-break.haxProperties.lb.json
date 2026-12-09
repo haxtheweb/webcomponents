@@ -70,6 +70,11 @@
         "description": "Net publizéiert Säite si fir Endbenotzer verstoppt."
       },
       {
+        "property": "hideInMenu",
+        "title": "Am Menü verstoppen",
+        "description": "Dës Säit aus Menüen an der Navigatioun eraushalen. Am Géigesaz zum Depublizéieren bleift d'Säit ëffentlech a geet fir jiddereen op, deen hir URL huet."
+      },
+      {
         "property": "locked",
         "title": "Säit spären",
         "description": "All Elementer op dëser Säit spären oder entspären."
@@ -85,27 +90,42 @@
         "description": "URL-Slug fir dës Säit."
       },
       {
+        "property": "description",
+        "title": "Beschreiwung",
+        "description": "Beschreiwung fir Sammlungen a Sichmaschinnenoptimiséierung."
+      },
+      {
         "property": "image",
         "title": "Medien",
         "description": "Medien, déi d'Säit representéieren, a verschiddenen Themen an Usiichte benotzt."
       },
       {
-        "property": "parent",
-        "title": "Elterendeel",
-        "description": "Pfad vun der iwwergeuerdenter Säit."
+        "property": "hideTitle",
+        "title": "Säitentitel verstoppen",
+        "description": "De Säitentitel gëtt standardméisseg gewisen. Verstoppt en, wann d'Säit mat hirer eegener Iwwerschrëft ufänkt, wéi engem Hero."
+      },
+      {
+        "property": "icon",
+        "title": "Ikon",
+        "description": "Ikon, déi mat dëser Säit um Site verbonnen ass."
+      },
+      {
+        "property": "accentColor",
+        "title": "Akzentfaarf",
+        "description": "Faarf, déi mat dëser Säit um Site verbonnen ass."
       },
       {
         "property": "noderefs",
         "title": "Verwandten Inhalt",
         "description": "Säiten, déi mat dëser Säit verwandt sinn."
+      },
+      {
+        "property": "parent",
+        "title": "Elterendeel",
+        "description": "Pfad vun der iwwergeuerdenter Säit."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Beschreiwung",
-        "description": "Beschreiwung fir Sammlungen an d'Sichmaschinnenoptiméierung."
-      },
       {
         "property": "entityType",
         "title": "Entitéitstyp",
@@ -116,6 +136,21 @@
           "taxonomyTerm": "Taxonomie-Begrëff",
           "region": "Regioun"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Säitenthema",
+        "description": "Thema nëmme fir dës Säit iwwerschreiwen."
+      },
+      {
+        "property": "author",
+        "title": "Auteur",
+        "description": "Benotzernumm vun der leschter Persoun, déi dës Säit geännert huet."
+      },
+      {
+        "property": "description",
+        "title": "Beschreiwung",
+        "description": "Beschreiwung fir Sammlungen an d'Sichmaschinnenoptiméierung."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Reiefolleg",
         "description": "Reiefolleg relativ zu de Nopeschsäiten."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Säitenthema",
-        "description": "Thema nëmme fir dës Säit iwwerschreiwen."
-      },
-      {
-        "property": "author",
-        "title": "Auteur",
-        "description": "Benotzernumm vun der leschter Persoun, déi dës Säit geännert huet."
       }
     ]
   }

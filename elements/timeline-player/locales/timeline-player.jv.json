@@ -1,0 +1,17 @@
+{
+  "timeline": "Garis wektu",
+  "events": "kedadeyan",
+  "bands": "Pita",
+  "slides": "Slide",
+  "list": "Dhaptar",
+  "views": "Tampilan garis wektu",
+  "previous": "Sadurunge",
+  "next": "Sabanjure",
+  "zoomIn": "Gedhekake",
+  "zoomOut": "Cilikake",
+  "overview": "Kabeh garis wektu",
+  "detail": "Rincian garis wektu",
+  "eventOf": "Kedadeyan {n} saka {total}",
+  "noEvents": "Tambahake dhaptar kedadeyan, saben-saben nganggo tanggal ing elemen time lan judhul.",
+  "bce": "SM"
+}

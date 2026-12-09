@@ -11,9 +11,28 @@
         "description": "Faayilii .pptx asitti gadi lakkisi, ofumaan gara islaayidii dhiyeessaatti jijjiirama. Dirreen kun karaa deck.json uumameetti qindaa'a."
       },
       {
+        "property": "narration",
+        "title": "Dubbisa sagaleen",
+        "description": "Wanta islaayidii tokkoon tokkoon irratti jettu galmeessi ykn olkaa'i, faayilii ibsa barreeffamaa WebVTT filannoo waliin. Islaayidiin of ibsu yoo ta'e duwwaa dhiisi."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Sekondiiwwan islaayidii ibsa sagalee hin qabne irratti",
+        "description": "Islaayidiin homtuu irratti hin waraabamne yeroo barnoonni taphatu hammam akka turu. Yoo duwwaa dhiifame 10."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Bocni ibsa sagalee",
+        "description": "Taphataan ibsa sagalee eessa akka taa'u: islaayidii jala, ykn iskiriinii bal'aa fi iskiriinii guutuu irratti cinaa isaa. Barattoonni Boca irraa jijjiiruu danda'u.",
+        "options": {
+          "below": "Islaayidii jala",
+          "side": "Islaayidii cinaa"
+        }
+      },
+      {
         "property": "deckId",
-        "title": "Eenyummeessaa dhiyeessaa",
-        "description": "Kan barbaachisu yoo fuulli tokko dhiyeessa tokkoo ol qabaate qofa, akka liinkiin islaayidii adda ta'ee hafuuf"
+        "title": "ID kuusaa islaayidii",
+        "description": "Kan barbaachisu yeroo fuulli tokko kuusaa islaayidii tokkoo ol qabatu qofa, akka hidhanni islaayidii addaan ba'anii turaniif"
       }
     ],
     "advanced": [

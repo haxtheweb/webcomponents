@@ -33,6 +33,16 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "આડું",
+        "description": "છબીને ટેક્સ્ટની ઉપર નહીં પણ બાજુમાં મૂકો."
+      },
+      {
+        "property": "clickable",
+        "title": "આખું કાર્ડ લિંક છે",
+        "description": "આખા કાર્ડને લિંક બનાવો અને બટન છુપાવો. લિંક જરૂરી છે."
+      },
+      {
         "property": "label",
         "title": "લેબલ",
         "description": "બટન લેબલ."
@@ -40,42 +50,18 @@
       {
         "property": "noArrow",
         "title": "તીર નહીં",
-        "description": "બટનનું તીર છુપાવો."
+        "description": "બટનનો તીર છુપાવો."
       },
       {
         "property": "target",
         "title": "લિંક: લક્ષ્ય",
         "description": "લિંક ક્યાં ખોલવી.",
         "options": {
-          "": "એ જ વિન્ડો",
+          "": "સમાન વિન્ડો",
           "_blank": "નવી વિન્ડો - _blank",
           "_top": "ટોચની વિન્ડો - _top",
           "_parent": "પેરેન્ટ વિન્ડો - _parent"
         }
-      },
-      {
-        "title": "તીર નહીં",
-        "description": "બટનનું તીર છુપાવો."
-      },
-      {
-        "title": "લિંક: લક્ષ્ય",
-        "description": "લિંક ક્યાં ખોલવી.",
-        "options": {
-          "": "એ જ વિન્ડો",
-          "_blank": "નવી વિન્ડો - _blank",
-          "_top": "ટોચની વિન્ડો - _top",
-          "_parent": "પેરેન્ટ વિન્ડો - _parent"
-        }
-      },
-      {
-        "property": "horizontal",
-        "title": "આડું",
-        "description": "છબીને લખાણની ઉપરને બદલે બાજુમાં મૂકો."
-      },
-      {
-        "property": "clickable",
-        "title": "આખું કાર્ડ જ લિંક છે",
-        "description": "આખા કાર્ડને લિંક બનાવો અને બટન છુપાવો. લિંક જરૂરી છે."
       }
     ],
     "developer": [

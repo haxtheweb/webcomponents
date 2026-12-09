@@ -7,6 +7,8 @@
   "appearanceDescription": "Загвар, өнгө болон бүсүүд",
   "structure": "Бүтэц",
   "structureDescription": "Хуудас нэмэх, дахин эрэмбэлэх, үүрлүүлэх",
+  "trash": "Хогийн сав",
+  "trashDescription": "Сүүлийн 30 хоногт устгасан хуудсуудыг сэргээх",
   "content": "Агуулга",
   "contentDescription": "Хуудсууд дундаас хайх, шүүх, солих",
   "reports": "Хяналтын самбар",
@@ -45,6 +47,7 @@
   "palette": "Өнгөний палитр",
   "branding": "Брэндинг",
   "regions": "Бүсүүд",
+  "regionsDescription": "Бүс бүр юуг, хаана харуулдаг вэ",
   "aboutCommunity": "HAX ба нийгэмлэг",
   "aboutTutorials": "Заавар ба хэрхэн хийх",
   "aboutApi": "API холбоосууд",
@@ -53,8 +56,8 @@
   "viewsShow": "Харуулах",
   "viewsFilter": "Шүүх",
   "viewsSort": "Эрэмбэлэх",
-  "featuresCms": "CMS боломжууд",
-  "featuresEditor": "Засварлагчийн боломжууд",
+  "featuresCms": "CMS",
+  "featuresEditor": "Засварлагч",
   "import": "Импорт",
   "exportPage": "Энэ хуудсыг экспортлох",
   "exportSite": "Энэ сайтыг экспортлох",
@@ -102,5 +105,7 @@
   "leaveDescription": "Одоо гарвал эдгээр өөрчлөлт алга болно, хэрэв эхлээд хадгалахгүй бол.",
   "stay": "Үлдэх",
   "discardAndLeave": "Устгаад гарах",
-  "saveAndLeave": "Хадгалаад гарах"
+  "saveAndLeave": "Хадгалаад гарах",
+  "toolbar": "Хэрэгслийн мөр",
+  "siteInfo": "Сайтын мэдээлэл"
 }

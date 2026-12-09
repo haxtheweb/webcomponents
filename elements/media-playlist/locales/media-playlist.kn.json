@@ -7,5 +7,21 @@
   "previousItem": "ಹಿಂದಿನ ಐಟಂ",
   "nextItem": "ಮುಂದಿನ ಐಟಂ",
   "fullScreen": "ಪೂರ್ಣ ಪರದೆ",
-  "exitFullScreen": "ಪೂರ್ಣ ಪರದೆಯಿಂದ ನಿರ್ಗಮಿಸಿ"
+  "exitFullScreen": "ಪೂರ್ಣ ಪರದೆಯಿಂದ ನಿರ್ಗಮಿಸಿ",
+  "previous": "ಹಿಂದಿನದು",
+  "next": "ಮುಂದೆ",
+  "titleCardLabel": "ಪ್ಲೇಪಟ್ಟಿ · ಆರಂಭ",
+  "endCardLabel": "ಪ್ಲೇಪಟ್ಟಿ · ಅಂತ್ಯ",
+  "letsStart": "ಪ್ರಾರಂಭಿಸೋಣ",
+  "startOver": "ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ",
+  "continueOn": "ಮುಂದುವರಿಸಿ",
+  "videosCount": "{count} ವೀಡಿಯೊಗಳು",
+  "videosCountOne": "{count} ವೀಡಿಯೊ",
+  "audioCount": "{count} ಆಡಿಯೊ ಕ್ಲಿಪ್‌ಗಳು",
+  "audioCountOne": "{count} ಆಡಿಯೊ ಕ್ಲಿಪ್",
+  "aboutLength": "ಸುಮಾರು {time}",
+  "hour": "ಗಂಟೆ",
+  "hours": "ಗಂಟೆಗಳು",
+  "minute": "ನಿಮಿಷ",
+  "minutes": "ನಿಮಿಷಗಳು"
 }

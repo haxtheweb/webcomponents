@@ -1,0 +1,17 @@
+{
+  "timeline": "Cronologie",
+  "events": "evenimente",
+  "bands": "Benzi",
+  "slides": "Diapozitive",
+  "list": "Listă",
+  "views": "Vizualizare cronologie",
+  "previous": "Anterior",
+  "next": "Următorul",
+  "zoomIn": "Mărește",
+  "zoomOut": "Micșorează",
+  "overview": "Întreaga cronologie",
+  "detail": "Detaliu cronologie",
+  "eventOf": "Evenimentul {n} din {total}",
+  "noEvents": "Adaugă o listă de evenimente, fiecare cu o dată într-un element time și un titlu.",
+  "bce": "î.Hr."
+}

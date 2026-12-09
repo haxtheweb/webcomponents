@@ -7,6 +7,8 @@
   "appearanceDescription": "Тема, цветове и региони",
   "structure": "Структура",
   "structureDescription": "Добавяне, пренареждане и влагане на страници",
+  "trash": "Кошче",
+  "trashDescription": "Възстановяване на страници, изтрити през последните 30 дни",
   "content": "Съдържание",
   "contentDescription": "Търсене, филтриране и замяна в страниците",
   "reports": "Табло",
@@ -45,6 +47,7 @@
   "palette": "Палитра",
   "branding": "Брандиране",
   "regions": "Региони",
+  "regionsDescription": "Какво показва всеки регион и къде",
   "aboutCommunity": "HAX и общност",
   "aboutTutorials": "Уроци и ръководства",
   "aboutApi": "Връзки към API",
@@ -53,8 +56,8 @@
   "viewsShow": "Показване",
   "viewsFilter": "Филтър",
   "viewsSort": "Сортиране",
-  "featuresCms": "CMS функции",
-  "featuresEditor": "Функции на редактора",
+  "featuresCms": "CMS",
+  "featuresEditor": "Редактор",
   "import": "Импорт",
   "exportPage": "Експорт на тази страница",
   "exportSite": "Експорт на този сайт",
@@ -102,5 +105,7 @@
   "leaveDescription": "Ако напуснете сега, тези промени ще бъдат загубени, освен ако не ги запазите първо.",
   "stay": "Остани",
   "discardAndLeave": "Отхвърли и напусни",
-  "saveAndLeave": "Запази и напусни"
+  "saveAndLeave": "Запази и напусни",
+  "toolbar": "Лента с инструменти",
+  "siteInfo": "Информация за сайта"
 }

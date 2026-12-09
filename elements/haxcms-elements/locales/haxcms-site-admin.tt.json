@@ -7,6 +7,8 @@
   "appearanceDescription": "Тема, төсләр һәм төбәкләр",
   "structure": "Структура",
   "structureDescription": "Битләр өстәү, тәртибен үзгәртү һәм эчке итеп урнаштыру",
+  "trash": "Чүп савыты",
+  "trashDescription": "Соңгы 30 көндә бетерелгән битләрне кайтару",
   "content": "Эчтәлек",
   "contentDescription": "Битләр буенча эзләү, сөзү һәм алмаштыру",
   "reports": "Идарә панеле",
@@ -45,6 +47,7 @@
   "palette": "Палитра",
   "branding": "Брендлау",
   "regions": "Төбәкләр",
+  "regionsDescription": "Һәр өлкә нәрсә һәм кайда күрсәтә",
   "aboutCommunity": "HAX һәм җәмгыять",
   "aboutTutorials": "Күрсәтмәләр һәм кулланма",
   "aboutApi": "API сылтамалары",
@@ -53,8 +56,8 @@
   "viewsShow": "Күрсәтү",
   "viewsFilter": "Фильтр",
   "viewsSort": "Тәртипкә салу",
-  "featuresCms": "CMS үзенчәлекләре",
-  "featuresEditor": "Редактор үзенчәлекләре",
+  "featuresCms": "CMS",
+  "featuresEditor": "Мөхәррир",
   "import": "Импорт",
   "exportPage": "Бу битне экспортлау",
   "exportSite": "Бу сайтны экспортлау",
@@ -102,5 +105,7 @@
   "leaveDescription": "Хәзер чыксагыз, бу үзгәрешләр югалачак, әгәр алдан саклап куймасагыз.",
   "stay": "Калу",
   "discardAndLeave": "Баш тарту һәм чыгу",
-  "saveAndLeave": "Саклау һәм чыгу"
+  "saveAndLeave": "Саклау һәм чыгу",
+  "toolbar": "Кораллар панеле",
+  "siteInfo": "Сайт турында мәгълүмат"
 }

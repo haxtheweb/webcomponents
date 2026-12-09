@@ -11,9 +11,28 @@
         "description": "Pelekî .pptx bavêje û ew bixweber dibe komeke slaytan. Ev qad li ser rêça deck.json a encam tê danîn."
       },
       {
+        "property": "narration",
+        "title": "Vegotin",
+        "description": "Tiştê ku tu li ser her slaytê dibêjî tomar bike an bar bike, bi pelê binnivîsan ê WebVTT yê vebijarkî. Slaytekê ku xwe rave dike vala bihêle."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Çirke li ser slaytên bê vegotin",
+        "description": "Dema ders tê lêdan, slaytek ku tiştek lê nehatiye tomarkirin çiqas dimîne. Heke vala bimîne 10."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Rêkxistina vegotinê",
+        "description": "Lêdera vegotinê li ku ye: li jêr slaytê, an li kêleka wê li ser ekranên fireh û di ekrana tije de. Fêrxwaz dikarin wê ji Rêkxistinê biguherînin.",
+        "options": {
+          "below": "Li jêr slaytê",
+          "side": "Li kêleka slaytê"
+        }
+      },
+      {
         "property": "deckId",
-        "title": "Nasnameya pêşkêşiyê",
-        "description": "Tenê dema ku rûpelek ji yekê zêdetir pêşkêşî dihewîne pêwîst e, da ku girêdanên slaytan cuda bimînin"
+        "title": "Nasnameya destê slaytan",
+        "description": "Tenê dema rûpelek ji yek destê slaytan zêdetir digire pêwîst e, da ku girêdanên slaytan ji hev cuda bimînin"
       }
     ],
     "advanced": [

@@ -7,5 +7,21 @@
   "previousItem": "مورد قبلی",
   "nextItem": "مورد بعدی",
   "fullScreen": "تمام‌صفحه",
-  "exitFullScreen": "خروج از تمام‌صفحه"
+  "exitFullScreen": "خروج از تمام‌صفحه",
+  "previous": "قبلی",
+  "next": "بعدی",
+  "titleCardLabel": "فهرست پخش · شروع",
+  "endCardLabel": "فهرست پخش · پایان",
+  "letsStart": "بیایید شروع کنیم",
+  "startOver": "شروع دوباره",
+  "continueOn": "ادامه",
+  "videosCount": "{count} ویدیو",
+  "videosCountOne": "{count} ویدیو",
+  "audioCount": "{count} قطعهٔ صوتی",
+  "audioCountOne": "{count} قطعهٔ صوتی",
+  "aboutLength": "حدود {time}",
+  "hour": "ساعت",
+  "hours": "ساعت",
+  "minute": "دقیقه",
+  "minutes": "دقیقه"
 }

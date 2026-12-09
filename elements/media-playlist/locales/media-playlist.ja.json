@@ -7,5 +7,21 @@
   "previousItem": "前の項目",
   "nextItem": "次の項目",
   "fullScreen": "全画面",
-  "exitFullScreen": "全画面を終了"
+  "exitFullScreen": "全画面を終了",
+  "previous": "前へ",
+  "next": "次へ",
+  "titleCardLabel": "プレイリスト · 開始",
+  "endCardLabel": "プレイリスト · 終了",
+  "letsStart": "はじめましょう",
+  "startOver": "最初から",
+  "continueOn": "続ける",
+  "videosCount": "{count} 本の動画",
+  "videosCountOne": "{count} 本の動画",
+  "audioCount": "{count} 件の音声クリップ",
+  "audioCountOne": "{count} 件の音声クリップ",
+  "aboutLength": "約 {time}",
+  "hour": "時間",
+  "hours": "時間",
+  "minute": "分",
+  "minutes": "分"
 }

@@ -1,0 +1,15 @@
+{
+  "mySettings": "내 설정",
+  "views": "표시",
+  "character": "캐릭터",
+  "privacy": "개인정보",
+  "savedOnThisBrowser": "이 브라우저에 저장됨",
+  "save": "저장",
+  "cancel": "취소",
+  "characterSaved": "캐릭터를 저장했습니다.",
+  "withdrawConfirm": "모든 개인정보 선택을 철회할까요?",
+  "withdrawDetail": "모든 서비스가 다시 먼저 묻습니다. 동영상, 지도 및 기타 임베드가 로드되기 전에 다시 묻습니다.",
+  "withdrawAll": "모든 선택 철회",
+  "privacyWithdrawn": "개인정보 선택을 철회했습니다. 각 서비스가 다시 묻습니다.",
+  "settingsCleared": "저장된 설정을 지웠습니다. 이 브라우저에서 HAX가 처음 상태로 돌아갔습니다."
+}

@@ -7,6 +7,8 @@
   "appearanceDescription": "థీమ్, రంగులు మరియు ప్రాంతాలు",
   "structure": "పేజీ రూపరేఖ",
   "structureDescription": "పేజీలను జోడించండి, క్రమం మార్చండి, నెస్ట్ చేయండి",
+  "trash": "ట్రాష్",
+  "trashDescription": "గత 30 రోజుల్లో తొలగించిన పేజీలను పునరుద్ధరించు",
   "content": "కంటెంట్",
   "contentDescription": "పేజీల అంతటా వెతకండి, ఫిల్టర్ చేయండి, భర్తీ చేయండి",
   "reports": "డాష్‌బోర్డ్",
@@ -45,6 +47,7 @@
   "palette": "పాలెట్",
   "branding": "బ్రాండింగ్",
   "regions": "ప్రాంతాలు",
+  "regionsDescription": "ప్రతి ప్రాంతం ఏమి చూపిస్తుంది, ఎక్కడ",
   "aboutCommunity": "HAX మరియు సంఘం",
   "aboutTutorials": "ట్యుటోరియల్స్ మరియు ఎలా చేయాలి",
   "aboutApi": "API లింక్‌లు",
@@ -53,8 +56,8 @@
   "viewsShow": "చూపండి",
   "viewsFilter": "ఫిల్టర్",
   "viewsSort": "క్రమబద్ధీకరించండి",
-  "featuresCms": "CMS ఫీచర్లు",
-  "featuresEditor": "ఎడిటర్ ఫీచర్లు",
+  "featuresCms": "CMS",
+  "featuresEditor": "ఎడిటర్",
   "import": "దిగుమతి",
   "exportPage": "ఈ పేజీని ఎగుమతి చేయండి",
   "exportSite": "ఈ సైట్‌ను ఎగుమతి చేయండి",
@@ -102,5 +105,7 @@
   "leaveDescription": "మీరు ఇప్పుడు వెళ్లిపోతే, ముందుగా సేవ్ చేయకపోతే ఈ మార్పులు కోల్పోతాయి.",
   "stay": "ఉండండి",
   "discardAndLeave": "విస్మరించి వెళ్లండి",
-  "saveAndLeave": "సేవ్ చేసి వెళ్లండి"
+  "saveAndLeave": "సేవ్ చేసి వెళ్లండి",
+  "toolbar": "టూల్‌బార్",
+  "siteInfo": "సైట్ సమాచారం"
 }

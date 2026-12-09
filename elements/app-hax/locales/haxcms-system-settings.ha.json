@@ -236,5 +236,12 @@
   "updates": "Sabuntawa",
   "uploaded": "An ɗora",
   "uploads": "Ɗorawa",
-  "warningsCount": "Gargaɗi {count}"
+  "warningsCount": "Gargaɗi {count}",
+  "extend": "Faɗaɗa",
+  "plugins": "Ƙarin kayan aiki",
+  "pluginsDescription": "Kunna da kashe ƙarin kayan aiki",
+  "pluginsIntro": "Ƙarin kayan aiki suna ƙara fasaloli ga HAXcms. Kunna ɗaya yana kunna abin da yake buƙata ma; kana duba kowane canji kafin a ajiye shi.",
+  "suppliers": "Masu samarwa",
+  "suppliersDescription": "Shigar daga amintattun masu samarwa",
+  "suppliersIntro": "Amintattun wurare don shigar da ƙarin kayan aiki, kunshe-kunshe da jigogi, da abin da suke bayarwa."
 }

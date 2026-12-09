@@ -6,36 +6,35 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
+        "property": "title",
         "title": "title",
-        "description": "Курс моделе өстендә күрсәтелә торган башлык."
+        "description": "Курс моделе өстендә күрсәтелгән башлык."
       },
       {
         "property": "src",
         "title": "src",
-        "description": "Күрсәтелә торган 3D модель файлының (.glb яки .gltf) адресы."
+        "description": "Күрсәтеләчәк 3D модель файлының (.glb яки .gltf) адресы."
       },
       {
         "property": "alt",
         "title": "alt",
-        "description": "3D модельне күрә алмаучылар өчен тасвирлагыз."
+        "description": "3D модельне аны күрә алмаучы кешеләр өчен тасвирлагыз."
       },
       {
+        "slot": "",
         "title": "Мәгълүмат өлкәсе"
       },
       {
+        "slot": "detail",
         "title": "Тулырак мәгълүмат өлкәсе"
       },
       {
+        "slot": "animation",
         "title": "Анимация өлкәсе"
       },
       {
-        "title": "Белем тикшерү өлкәсе"
-      },
-      {
-        "property": "title",
-        "title": "Исем",
-        "description": "Курс моделе өстендә күрсәтелә торган башисем."
+        "slot": "check",
+        "title": "Белемне тикшерү өлкәсе"
       }
     ],
     "advanced": [

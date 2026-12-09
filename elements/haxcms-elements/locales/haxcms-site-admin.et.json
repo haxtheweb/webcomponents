@@ -7,6 +7,8 @@
   "appearanceDescription": "Teema, värvid ja alad",
   "structure": "Lehe ülevaade",
   "structureDescription": "Lisa, järjesta ümber ja pesasta lehti",
+  "trash": "Prügikast",
+  "trashDescription": "Taasta viimase 30 päeva jooksul kustutatud lehed",
   "content": "Sisu",
   "contentDescription": "Otsi, filtreeri ja asenda lehtede lõikes",
   "reports": "Juhtpaneel",
@@ -45,6 +47,7 @@
   "palette": "Palett",
   "branding": "Brändimine",
   "regions": "Alad",
+  "regionsDescription": "Mida iga piirkond näitab ja kus",
   "aboutCommunity": "HAX ja kogukond",
   "aboutTutorials": "Õpetused ja juhendid",
   "aboutApi": "API lingid",
@@ -53,8 +56,8 @@
   "viewsShow": "Näita",
   "viewsFilter": "Filtreeri",
   "viewsSort": "Sorteeri",
-  "featuresCms": "CMS-i funktsioonid",
-  "featuresEditor": "Redaktori funktsioonid",
+  "featuresCms": "CMS",
+  "featuresEditor": "Redaktor",
   "import": "Impordi",
   "exportPage": "Ekspordi see leht",
   "exportSite": "Ekspordi see sait",
@@ -102,5 +105,7 @@
   "leaveDescription": "Kui lahkute nüüd, lähevad need muudatused kaotsi, kui te neid enne ei salvesta.",
   "stay": "Jää",
   "discardAndLeave": "Loobu ja lahku",
-  "saveAndLeave": "Salvesta ja lahku"
+  "saveAndLeave": "Salvesta ja lahku",
+  "toolbar": "Tööriistariba",
+  "siteInfo": "Saidi teave"
 }

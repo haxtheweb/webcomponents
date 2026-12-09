@@ -1,0 +1,9 @@
+{
+  "label": "Əmr",
+  "youShouldSee": "Görməli olduğunuz",
+  "ifItDoesNotMatch": "Uyğun gəlmirsə",
+  "copy": "Kopyala",
+  "copied": "Kopyalandı",
+  "copyFailed": "Kopyalama uğursuz oldu",
+  "copyCommand": "Əmri kopyala"
+}

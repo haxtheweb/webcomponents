@@ -70,6 +70,11 @@
         "description": "Nieopublikowane strony są ukryte przed użytkownikami końcowymi."
       },
       {
+        "property": "hideInMenu",
+        "title": "Ukryj w menu",
+        "description": "Pomiń tę stronę w menu i nawigacji. W przeciwieństwie do cofnięcia publikacji strona pozostaje publiczna i otwiera się każdemu, kto ma jej URL."
+      },
+      {
         "property": "locked",
         "title": "Zablokuj stronę",
         "description": "Zablokuj lub odblokuj wszystkie elementy na tej stronie."
@@ -85,27 +90,42 @@
         "description": "Slug URL tej strony."
       },
       {
+        "property": "description",
+        "title": "Opis",
+        "description": "Opis używany w kolekcjach i do optymalizacji pod kątem wyszukiwarek."
+      },
+      {
         "property": "image",
         "title": "Multimedia",
         "description": "Multimedia reprezentujące stronę, używane w niektórych motywach i widokach."
       },
       {
-        "property": "parent",
-        "title": "Strona nadrzędna",
-        "description": "Ścieżka strony nadrzędnej."
+        "property": "hideTitle",
+        "title": "Ukryj tytuł strony",
+        "description": "Tytuł strony jest domyślnie wyświetlany. Ukryj go, gdy strona zaczyna się od własnego nagłówka, np. sekcji hero."
+      },
+      {
+        "property": "icon",
+        "title": "Ikona",
+        "description": "Ikona powiązana z tą stroną w witrynie."
+      },
+      {
+        "property": "accentColor",
+        "title": "Kolor akcentu",
+        "description": "Kolor powiązany z tą stroną w witrynie."
       },
       {
         "property": "noderefs",
-        "title": "Powiązana zawartość",
+        "title": "Powiązane treści",
         "description": "Strony powiązane z tą stroną."
+      },
+      {
+        "property": "parent",
+        "title": "Strona nadrzędna",
+        "description": "Ścieżka strony nadrzędnej."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Opis",
-        "description": "Opis używany w kolekcjach i do optymalizacji pod kątem wyszukiwarek."
-      },
       {
         "property": "entityType",
         "title": "Typ encji",
@@ -116,6 +136,21 @@
           "taxonomyTerm": "Termin taksonomii",
           "region": "Region"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Motyw strony",
+        "description": "Zastąp motyw tylko dla tej strony."
+      },
+      {
+        "property": "author",
+        "title": "Autor",
+        "description": "Nazwa użytkownika osoby, która ostatnio modyfikowała tę stronę."
+      },
+      {
+        "property": "description",
+        "title": "Opis",
+        "description": "Opis używany w kolekcjach i do optymalizacji pod kątem wyszukiwarek."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Kolejność",
         "description": "Kolejność względem stron na tym samym poziomie."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Motyw strony",
-        "description": "Zastąp motyw tylko dla tej strony."
-      },
-      {
-        "property": "author",
-        "title": "Autor",
-        "description": "Nazwa użytkownika osoby, która ostatnio modyfikowała tę stronę."
       }
     ]
   }

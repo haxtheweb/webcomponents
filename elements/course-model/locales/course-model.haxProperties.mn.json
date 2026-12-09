@@ -6,8 +6,8 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "гарчиг",
+        "property": "title",
+        "title": "title",
         "description": "Хичээлийн загварын дээр харагдах гарчиг."
       },
       {
@@ -18,24 +18,23 @@
       {
         "property": "alt",
         "title": "alt",
-        "description": "Харж чадахгүй хүмүүст зориулж 3D загварыг тайлбарлана уу."
+        "description": "3D загварыг харж чадахгүй хүмүүст зориулан тайлбарлана уу."
       },
       {
+        "slot": "",
         "title": "Мэдээллийн хэсэг"
       },
       {
-        "title": "Дэлгэрэнгүйн хэсэг"
+        "slot": "detail",
+        "title": "Дэлгэрэнгүй хэсэг"
       },
       {
-        "title": "Хөдөлгөөнт дүрсийн хэсэг"
+        "slot": "animation",
+        "title": "Хөдөлгөөнт дүрсний хэсэг"
       },
       {
+        "slot": "check",
         "title": "Мэдлэг шалгах хэсэг"
-      },
-      {
-        "property": "title",
-        "title": "Гарчиг",
-        "description": "Хичээлийн загварын дээр харагдах гарчиг."
       }
     ],
     "advanced": [

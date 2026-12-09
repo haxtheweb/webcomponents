@@ -70,6 +70,11 @@
         "description": "Niet-gepubliceerde pagina's zijn verborgen voor eindgebruikers."
       },
       {
+        "property": "hideInMenu",
+        "title": "Verbergen in menu",
+        "description": "Houd deze pagina buiten menu's en navigatie. Anders dan bij depubliceren blijft de pagina openbaar en kan iedereen met de URL haar openen."
+      },
+      {
         "property": "locked",
         "title": "Pagina vergrendelen",
         "description": "Vergrendel of ontgrendel alle elementen op deze pagina."
@@ -85,27 +90,42 @@
         "description": "URL-slug voor deze pagina."
       },
       {
+        "property": "description",
+        "title": "Beschrijving",
+        "description": "Beschrijving die wordt gebruikt in collecties en voor zoekmachineoptimalisatie."
+      },
+      {
         "property": "image",
         "title": "Media",
         "description": "Media die de pagina vertegenwoordigt, gebruikt in sommige thema's en weergaven."
       },
       {
-        "property": "parent",
-        "title": "Bovenliggend",
-        "description": "Pad van de bovenliggende pagina."
+        "property": "hideTitle",
+        "title": "Paginatitel verbergen",
+        "description": "De paginatitel wordt standaard getoond. Verberg hem als de pagina met een eigen kop begint, zoals een hero."
+      },
+      {
+        "property": "icon",
+        "title": "Pictogram",
+        "description": "Pictogram dat bij deze pagina op de site hoort."
+      },
+      {
+        "property": "accentColor",
+        "title": "Accentkleur",
+        "description": "Kleur die bij deze pagina op de site hoort."
       },
       {
         "property": "noderefs",
         "title": "Gerelateerde inhoud",
-        "description": "Pagina's die verband houden met deze pagina."
+        "description": "Pagina's die verwant zijn aan deze pagina."
+      },
+      {
+        "property": "parent",
+        "title": "Bovenliggend",
+        "description": "Pad van de bovenliggende pagina."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Beschrijving",
-        "description": "Beschrijving voor collecties en zoekmachineoptimalisatie."
-      },
       {
         "property": "entityType",
         "title": "Entiteitstype",
@@ -116,6 +136,21 @@
           "taxonomyTerm": "Taxonomieterm",
           "region": "Regio"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Paginathema",
+        "description": "Overschrijf het thema alleen voor deze pagina."
+      },
+      {
+        "property": "author",
+        "title": "Auteur",
+        "description": "Gebruikersnaam van de persoon die deze pagina het laatst heeft gewijzigd."
+      },
+      {
+        "property": "description",
+        "title": "Beschrijving",
+        "description": "Beschrijving voor collecties en zoekmachineoptimalisatie."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Volgorde",
         "description": "Volgorde ten opzichte van naastliggende pagina's."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Paginathema",
-        "description": "Overschrijf het thema alleen voor deze pagina."
-      },
-      {
-        "property": "author",
-        "title": "Auteur",
-        "description": "Gebruikersnaam van de persoon die deze pagina het laatst heeft gewijzigd."
       }
     ]
   }

@@ -1,0 +1,11 @@
+{
+  "header": "ශීර්ෂකය",
+  "sidebarFirst": "පළමු පැති තීරුව",
+  "sidebarSecond": "දෙවන පැති තීරුව",
+  "contentTop": "අන්තර්ගතයට ඉහළින්",
+  "contentBottom": "අන්තර්ගතයට පහළින්",
+  "footerPrimary": "පාදකය",
+  "footerSecondary": "දෙවන පාදකය",
+  "editRegion": "{region} සංස්කරණය කරන්න",
+  "addToRegion": "{region} වෙත එක් කරන්න"
+}

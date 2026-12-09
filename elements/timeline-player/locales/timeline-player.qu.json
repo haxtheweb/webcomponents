@@ -1,0 +1,17 @@
+{
+  "timeline": "Pacha siqi",
+  "events": "ruwakuykuna",
+  "bands": "Chumpikuna",
+  "slides": "Diapositivakuna",
+  "list": "Lista",
+  "views": "Pacha siqi qhawarina",
+  "previous": "Ñawpaqnin",
+  "next": "Qatiqnin",
+  "zoomIn": "Hatunchay",
+  "zoomOut": "Huch'uychay",
+  "overview": "Tukuy pacha siqi",
+  "detail": "Pacha siqi sut'inchay",
+  "eventOf": "Ruwakuy {n} {total} ukhumanta",
+  "noEvents": "Ruwakuykunapa listanta yapay, sapankan time elementopi p'unchawniyuq, umalliyniyuqtaq.",
+  "bce": "a.C."
+}

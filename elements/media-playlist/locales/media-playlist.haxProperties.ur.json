@@ -4,7 +4,59 @@
     "description": "ایک پلے لسٹ جو ویڈیو اور آڈیو پلیئرز کو پلیئر + سائیڈبار لے آؤٹ میں پیش کرتی ہے۔"
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "ٹائٹل کارڈ کی سرخی",
+        "description": "ٹائٹل کارڈ دکھاتا ہے؛ کارڈ نہ چاہیں تو سرخی، متن اور تصویر خالی چھوڑ دیں۔"
+      },
+      {
+        "property": "titleCardText",
+        "title": "ٹائٹل کارڈ کا متن"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "ٹائٹل کارڈ کی تصویر"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "ٹائٹل کارڈ کی تصویر کی وضاحت",
+        "description": "تصویر کیا دکھاتی ہے؛ اگر محض سجاوٹ ہو تو خالی۔"
+      },
+      {
+        "property": "titleCardAction",
+        "title": "ٹائٹل کارڈ کا بٹن",
+        "description": "خالی ہو تو \"آئیے شروع کریں\"۔"
+      },
+      {
+        "property": "endCardHeading",
+        "title": "اختتامی کارڈ کی سرخی",
+        "description": "اختتامی کارڈ دکھاتا ہے؛ کارڈ نہ چاہیں تو سرخی، متن اور تصویر خالی چھوڑ دیں۔"
+      },
+      {
+        "property": "endCardText",
+        "title": "اختتامی کارڈ کا متن"
+      },
+      {
+        "property": "endCardImage",
+        "title": "اختتامی کارڈ کی تصویر"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "اختتامی کارڈ کی تصویر کی وضاحت",
+        "description": "تصویر کیا دکھاتی ہے؛ اگر محض سجاوٹ ہو تو خالی۔"
+      },
+      {
+        "property": "endCardLink",
+        "title": "اختتامی کارڈ کا لنک",
+        "description": "آگے کہاں جانا ہے۔ خالی: بٹن پلے لسٹ کو دوبارہ شروع کرتا ہے۔"
+      },
+      {
+        "property": "endCardAction",
+        "title": "اختتامی کارڈ کا بٹن",
+        "description": "خالی ہو تو لنک کی صورت میں \"جاری رکھیں\"، ورنہ \"دوبارہ شروع کریں\"۔"
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

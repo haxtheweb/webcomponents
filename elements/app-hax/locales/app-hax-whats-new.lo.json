@@ -1,0 +1,14 @@
+{
+  "whatsNew": "ມີຫຍັງໃໝ່",
+  "whatsNewIn": "ມີຫຍັງໃໝ່ໃນ HAX {version}",
+  "didYouKnow": "ທ່ານຮູ້ບໍ່?",
+  "close": "ປິດ",
+  "entryOf": "{step} ຈາກ {total}",
+  "goToEntry": "ໄປທີ່ {step}: {title}",
+  "next": "ຖັດໄປ",
+  "back": "ກັບຄືນ",
+  "done": "ສຳເລັດ",
+  "nothingNew": "ຍັງບໍ່ມີຫຍັງໃໝ່. ກວດເບິ່ງອີກຄັ້ງຫຼັງການອັບເດດຄັ້ງຕໍ່ໄປ.",
+  "noTips": "ຍັງບໍ່ມີຄຳແນະນຳ.",
+  "opensInNewTab": "{title} (ເປີດໃນແຖບໃໝ່)"
+}

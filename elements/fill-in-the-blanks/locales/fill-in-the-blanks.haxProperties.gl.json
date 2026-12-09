@@ -13,7 +13,7 @@
       {
         "property": "statement",
         "title": "Enunciado",
-        "description": "Enunciado que se converterá na interacción de marcar as palabras."
+        "description": "Frase con cada oco entre [corchetes]; un oco pode conter varias palabras. Usa ~ entre as respostas aceptadas ([grande~enorme]) e | entre as opcións do despregable, a correcta primeiro ([correcta|incorrecta|tamén incorrecta])."
       }
     ],
     "advanced": [

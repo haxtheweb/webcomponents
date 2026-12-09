@@ -1,0 +1,17 @@
+{
+  "title": "Teata puuduvast leheküljest",
+  "tried": "Aadress, mida proovisid",
+  "cameFrom": "Kust sa tulid",
+  "cameFromNone": "Sisestatud käsitsi või link teiselt saidilt",
+  "pointedAt": "Link, mis sind siia saatis",
+  "pointHelp": "Valikuline: kui lääts on sees, puuduta linki või menüükirjet, mida järgisid.",
+  "pointNone": "Midagi pole veel valitud",
+  "clearPick": "Tühjenda",
+  "lookingFor": "Mida sa otsisid?",
+  "lookingHelp": "Paar sõna aitab sellel, kes selle parandab.",
+  "send": "Ava teade GitHubis",
+  "sendHelpSite": "Avab selle saidi hoidlas uue issue. Saad selle enne saatmist üle vaadata.",
+  "sendHelpHax": "Avab haxtheweb/issues all uue issue. Saad selle enne saatmist üle vaadata.",
+  "already": "Juba teatatud?",
+  "picked": "Valitud: {what}"
+}

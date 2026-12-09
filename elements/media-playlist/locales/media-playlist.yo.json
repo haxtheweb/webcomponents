@@ -7,5 +7,21 @@
   "previousItem": "Ohun tó ṣáájú",
   "nextItem": "Ohun tó kàn",
   "fullScreen": "Ojú-ìbòjú kíkún",
-  "exitFullScreen": "Jáde kúrò ní ojú-ìbòjú kíkún"
+  "exitFullScreen": "Jáde kúrò ní ojú-ìbòjú kíkún",
+  "previous": "Ti tẹ́lẹ̀",
+  "next": "Èyí tó kàn",
+  "titleCardLabel": "Àkójọ ìṣeré · Ìbẹ̀rẹ̀",
+  "endCardLabel": "Àkójọ ìṣeré · Òpin",
+  "letsStart": "Ẹ jẹ́ ká bẹ̀rẹ̀",
+  "startOver": "Bẹ̀rẹ̀ lẹ́ẹ̀kan sí i",
+  "continueOn": "Tẹ̀síwájú",
+  "videosCount": "Fídíò {count}",
+  "videosCountOne": "Fídíò {count}",
+  "audioCount": "Àgékù ohùn {count}",
+  "audioCountOne": "Àgékù ohùn {count}",
+  "aboutLength": "nǹkan bí {time}",
+  "hour": "wákàtí",
+  "hours": "wákàtí",
+  "minute": "ìṣẹ́jú",
+  "minutes": "ìṣẹ́jú"
 }

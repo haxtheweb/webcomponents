@@ -115,6 +115,7 @@
   "movingPage": "Mengalihkan {title}",
   "newBadge": "Baharu",
   "nothingAbove": "Tiada halaman di atas {title} pada arasnya untuk meletakkannya di dalam.",
+  "tooDeep": "Halaman boleh bersarang paling banyak {max} tahap.",
   "nudgeDone": "Selesai mengalihkan",
   "options": "Pilihan",
   "outdented": "{title} dialihkan keluar satu aras",

@@ -115,6 +115,7 @@
   "movingPage": "Kuhanjiswa {title}",
   "newBadge": "Elitsha",
   "nothingAbove": "Akukho phepha ngaphezu kwe-{title} kwinqanaba lalo ukuze lifakwe ngaphakathi kwalo.",
+  "tooDeep": "Amaphepha anokufakwa ngaphakathi ukuya kumanqanaba angama-{max} ubuninzi.",
   "nudgeDone": "Ukuhambisa kugqityiwe",
   "options": "Iinketho",
   "outdented": "{title} likhutshwe ngenqanaba elinye",

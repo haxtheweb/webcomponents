@@ -11,8 +11,27 @@
         "description": "Pudota .pptx-tiedosto, niin se muunnetaan automaattisesti diaesitykseksi. Kentän arvoksi asetetaan tuloksena syntyvän deck.json-tiedoston polku."
       },
       {
+        "property": "narration",
+        "title": "Kerronta",
+        "description": "Äänitä tai lataa se, mitä sanot kunkin dian aikana, sekä valinnainen WebVTT-tekstitystiedosto. Jätä dia tyhjäksi, jos se selittää itsensä."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Sekunnit dioilla ilman kerrontaa",
+        "description": "Kuinka kauan dia, jolle ei ole tallennettu mitään, pysyy näkyvissä luennon toistuessa. 10, jos tyhjä."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Kerronnan asettelu",
+        "description": "Missä kerrontasoitin on: dian alla tai sen vieressä leveillä näytöillä ja koko näytön tilassa. Oppijat voivat muuttaa sitä kohdasta Asettelu.",
+        "options": {
+          "below": "Dian alla",
+          "side": "Dian vieressä"
+        }
+      },
+      {
         "property": "deckId",
-        "title": "Esityksen tunnus",
+        "title": "Esityksen tunniste",
         "description": "Tarvitaan vain, kun sivulla on useampi kuin yksi esitys, jotta dialinkit pysyvät erillisinä"
       }
     ],

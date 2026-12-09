@@ -1,0 +1,15 @@
+{
+  "mySettings": "Omat asetukset",
+  "views": "Näytä",
+  "character": "Hahmo",
+  "privacy": "Tietosuoja",
+  "savedOnThisBrowser": "Tallennettu tähän selaimeen",
+  "save": "Tallenna",
+  "cancel": "Peruuta",
+  "characterSaved": "Hahmo tallennettu.",
+  "withdrawConfirm": "Peruutetaanko kaikki tietosuojavalinnat?",
+  "withdrawDetail": "Jokainen palvelu kysyy taas ensin: videot, kartat ja muut upotukset kysyvät uudelleen ennen latautumista.",
+  "withdrawAll": "Peruuta kaikki valinnat",
+  "privacyWithdrawn": "Tietosuojavalinnat peruttu. Jokainen palvelu kysyy uudelleen.",
+  "settingsCleared": "Tallennetut asetukset tyhjennetty. HAX on tässä selaimessa taas alkutilassaan."
+}

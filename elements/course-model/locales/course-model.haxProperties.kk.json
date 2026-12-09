@@ -6,8 +6,8 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "атауы",
+        "property": "title",
+        "title": "title",
         "description": "Курс моделінің үстінде көрсетілетін тақырып."
       },
       {
@@ -18,24 +18,23 @@
       {
         "property": "alt",
         "title": "alt",
-        "description": "3D модельді оны көре алмайтын адамдар үшін сипаттаңыз."
+        "description": "3D модельді көре алмайтын адамдар үшін сипаттаңыз."
       },
       {
+        "slot": "",
         "title": "Ақпарат аймағы"
       },
       {
-        "title": "Мәліметтер аймағы"
+        "slot": "detail",
+        "title": "Толық мәлімет аймағы"
       },
       {
+        "slot": "animation",
         "title": "Анимация аймағы"
       },
       {
+        "slot": "check",
         "title": "Білімді тексеру аймағы"
-      },
-      {
-        "property": "title",
-        "title": "Тақырып",
-        "description": "Курс моделінің үстінде көрсетілетін тақырып."
       }
     ],
     "advanced": [

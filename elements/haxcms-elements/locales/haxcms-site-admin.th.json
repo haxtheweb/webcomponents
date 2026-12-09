@@ -7,6 +7,8 @@
   "appearanceDescription": "ธีม สี และพื้นที่",
   "structure": "โครงเรื่องหน้า",
   "structureDescription": "เพิ่ม จัดลำดับใหม่ และซ้อนหน้า",
+  "trash": "ถังขยะ",
+  "trashDescription": "กู้คืนหน้าที่ถูกลบใน 30 วันที่ผ่านมา",
   "content": "เนื้อหา",
   "contentDescription": "ค้นหา กรอง และแทนที่ในทุกหน้า",
   "reports": "แดชบอร์ด",
@@ -45,6 +47,7 @@
   "palette": "จานสี",
   "branding": "การสร้างแบรนด์",
   "regions": "ภูมิภาค",
+  "regionsDescription": "แต่ละส่วนแสดงอะไร และที่ไหน",
   "aboutCommunity": "HAX และชุมชน",
   "aboutTutorials": "บทเรียนและวิธีใช้",
   "aboutApi": "ลิงก์ API",
@@ -53,8 +56,8 @@
   "viewsShow": "แสดง",
   "viewsFilter": "กรอง",
   "viewsSort": "เรียงลำดับ",
-  "featuresCms": "คุณสมบัติ CMS",
-  "featuresEditor": "คุณสมบัติตัวแก้ไข",
+  "featuresCms": "CMS",
+  "featuresEditor": "ตัวแก้ไข",
   "import": "นำเข้า",
   "exportPage": "ส่งออกหน้านี้",
   "exportSite": "ส่งออกไซต์นี้",
@@ -102,5 +105,7 @@
   "leaveDescription": "หากออกตอนนี้ การเปลี่ยนแปลงเหล่านี้จะสูญหาย เว้นแต่คุณจะบันทึกก่อน",
   "stay": "อยู่ต่อ",
   "discardAndLeave": "ละทิ้งและออก",
-  "saveAndLeave": "บันทึกและออก"
+  "saveAndLeave": "บันทึกและออก",
+  "toolbar": "แถบเครื่องมือ",
+  "siteInfo": "ข้อมูลเว็บไซต์"
 }

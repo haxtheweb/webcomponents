@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Apa sing anyar",
+  "whatsNewIn": "Apa sing anyar ing HAX {version}",
+  "didYouKnow": "Apa sampeyan ngerti?",
+  "close": "Tutup",
+  "entryOf": "{step} saka {total}",
+  "goToEntry": "Menyang {step}: {title}",
+  "next": "Sabanjure",
+  "back": "Bali",
+  "done": "Rampung",
+  "nothingNew": "Durung ana sing anyar. Priksa maneh sawise nganyari sabanjure.",
+  "noTips": "Durung ana tips.",
+  "opensInNewTab": "{title} (mbukak ing tab anyar)"
+}

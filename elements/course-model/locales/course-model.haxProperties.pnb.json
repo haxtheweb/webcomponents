@@ -6,9 +6,9 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "سرناواں",
-        "description": "کورس ماڈل دے اتے وکھایا سرناواں۔"
+        "property": "title",
+        "title": "title",
+        "description": "سرخی جیہڑی کورس ماڈل دے اتے وکھائی دیندی اے۔"
       },
       {
         "property": "src",
@@ -18,24 +18,23 @@
       {
         "property": "alt",
         "title": "alt",
-        "description": "اوہناں لوکاں لئی 3D ماڈل بیان کرو جیہڑے ایہنوں نہیں ویکھ سکدے۔"
+        "description": "جیہڑے لوک 3D ماڈل نئیں ویکھ سکدے اوہناں لئی ایہدا بیان کرو۔"
       },
       {
-        "title": "معلومات والا حصہ"
+        "slot": "",
+        "title": "جانکاری والا حصہ"
       },
       {
-        "title": "تفصیلاں والا حصہ"
+        "slot": "detail",
+        "title": "تفصیل والا حصہ"
       },
       {
+        "slot": "animation",
         "title": "اینیمیشن والا حصہ"
       },
       {
+        "slot": "check",
         "title": "علم دی جانچ والا حصہ"
-      },
-      {
-        "property": "title",
-        "title": "سرخی",
-        "description": "کورس ماڈل دے اُتے وکھائی جاݨ والی سرخی۔"
       }
     ],
     "advanced": [

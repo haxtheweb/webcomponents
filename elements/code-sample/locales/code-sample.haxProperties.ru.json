@@ -16,7 +16,9 @@
           "xml": "XML",
           "json": "Данные JSON",
           "yaml": "YAML",
-          "php": "PHP"
+          "php": "PHP",
+          "bash": "Shell (Bash)",
+          "text": "Обычный текст"
         }
       },
       {

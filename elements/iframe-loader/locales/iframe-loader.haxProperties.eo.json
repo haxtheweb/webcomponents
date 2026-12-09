@@ -20,6 +20,33 @@
         "title": "Larĝo",
         "description": "Larĝo de iframe."
       }
+    ],
+    "advanced": [
+      {
+        "property": "allowForms",
+        "title": "Permesi formularojn",
+        "description": "Lasi la enigitan paĝon sendi formularojn."
+      },
+      {
+        "property": "allowPopups",
+        "title": "Permesi ŝprucfenestrojn",
+        "description": "Lasi la enigitan paĝon malfermi ŝprucfenestrojn kaj novajn langetojn."
+      },
+      {
+        "property": "allowModals",
+        "title": "Permesi dialogojn",
+        "description": "Lasi la enigitan paĝon montri avertajn, konfirmajn kaj presajn dialogojn."
+      },
+      {
+        "property": "allowDownloads",
+        "title": "Permesi elŝutojn",
+        "description": "Lasi la enigitan paĝon elŝuti dosierojn."
+      },
+      {
+        "property": "localNetwork",
+        "title": "Permesi aplikaĵojn en ĉi tiu komputilo",
+        "description": "Lasi la enigitan paĝon peti aliron al aplikaĵoj en la propra komputilo aŭ reto de la vizitanto, ekzemple loka artefarita inteligenteco. La retumilo unue demandas la vizitanton."
+      }
     ]
   }
 }

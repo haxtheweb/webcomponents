@@ -236,5 +236,12 @@
   "updates": "עדכונים",
   "uploaded": "הועלה",
   "uploads": "העלאות",
-  "warningsCount": "{count} אזהרות"
+  "warningsCount": "{count} אזהרות",
+  "extend": "הרחבה",
+  "plugins": "תוספים",
+  "pluginsDescription": "הפעלה וכיבוי של תוספים",
+  "pluginsIntro": "תוספים מוסיפים תכונות ל-HAXcms. הפעלת תוסף מפעילה גם את מה שהוא דורש; אתם סוקרים כל שינוי לפני שהוא נשמר.",
+  "suppliers": "ספקים",
+  "suppliersDescription": "התקנה מספקים מהימנים",
+  "suppliersIntro": "מקומות מהימנים להתקנת תוספים, ערכות וערכות נושא, ומה שהם מציעים."
 }

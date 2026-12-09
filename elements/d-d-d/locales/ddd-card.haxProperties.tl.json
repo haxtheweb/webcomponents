@@ -33,13 +33,23 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "Pahalang",
+        "description": "Ilagay ang larawan sa tabi ng teksto sa halip na sa itaas nito."
+      },
+      {
+        "property": "clickable",
+        "title": "Ang buong card ang link",
+        "description": "Gawing link ang buong card at itago ang button. Kailangan ng link."
+      },
+      {
         "property": "label",
-        "title": "Label",
+        "title": "Etiketa",
         "description": "Label ng button."
       },
       {
         "property": "noArrow",
-        "title": "Walang Arrow",
+        "title": "Walang arrow",
         "description": "Itago ang arrow ng button."
       },
       {
@@ -52,30 +62,6 @@
           "_top": "Pinakamataas na window - _top",
           "_parent": "Parent na window - _parent"
         }
-      },
-      {
-        "title": "Walang arrow",
-        "description": "Itago ang arrow ng button."
-      },
-      {
-        "title": "Link: target",
-        "description": "Kung saan bubuksan ang link.",
-        "options": {
-          "": "Parehong window",
-          "_blank": "Bagong window - _blank",
-          "_top": "Pinakamataas na window - _top",
-          "_parent": "Magulang na window - _parent"
-        }
-      },
-      {
-        "property": "horizontal",
-        "title": "Pahalang",
-        "description": "Ilagay ang larawan sa tabi ng teksto sa halip na sa itaas nito."
-      },
-      {
-        "property": "clickable",
-        "title": "Link ang buong card",
-        "description": "Gawing link ang buong card at itago ang button. Kailangan ng link."
       }
     ],
     "developer": [

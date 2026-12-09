@@ -7,6 +7,8 @@
   "appearanceDescription": "Þema, litir og svæði",
   "structure": "Skipulag",
   "structureDescription": "Bættu við, endurraðaðu og feldu síður inn",
+  "trash": "Ruslafata",
+  "trashDescription": "Endurheimta síður sem var eytt síðustu 30 daga",
   "content": "Efni",
   "contentDescription": "Leita, sía og skipta út á milli síðna",
   "reports": "Stjórnborð",
@@ -45,6 +47,7 @@
   "palette": "Litaspjald",
   "branding": "Vörumerki",
   "regions": "Svæði",
+  "regionsDescription": "Hvað hvert svæði sýnir og hvar",
   "aboutCommunity": "HAX og samfélagið",
   "aboutTutorials": "Kennsluefni og leiðbeiningar",
   "aboutApi": "API-tenglar",
@@ -53,8 +56,8 @@
   "viewsShow": "Sýna",
   "viewsFilter": "Sía",
   "viewsSort": "Raða",
-  "featuresCms": "CMS eiginleikar",
-  "featuresEditor": "Ritils eiginleikar",
+  "featuresCms": "CMS",
+  "featuresEditor": "Ritill",
   "import": "Flytja inn",
   "exportPage": "Flytja þessa síðu út",
   "exportSite": "Flytja þennan vef út",
@@ -102,5 +105,7 @@
   "leaveDescription": "Ef þú ferð núna glatast þessar breytingar nema þú vistir þær fyrst.",
   "stay": "Vera kyrr",
   "discardAndLeave": "Henda og fara",
-  "saveAndLeave": "Vista og fara"
+  "saveAndLeave": "Vista og fara",
+  "toolbar": "Verkfærastika",
+  "siteInfo": "Upplýsingar um vef"
 }

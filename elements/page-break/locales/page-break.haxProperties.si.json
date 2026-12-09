@@ -70,6 +70,11 @@
         "description": "ප්‍රකාශනය නොකළ පිටු අවසාන පරිශීලකයින්ගෙන් සඟවා ඇත."
       },
       {
+        "property": "hideInMenu",
+        "title": "මෙනුවේ සඟවන්න",
+        "description": "මෙම පිටුව මෙනු සහ සංචාලනයෙන් ඉවත් කරන්න. ප්‍රකාශනය ඉවත් කිරීම මෙන් නොව, පිටුව පොදු ලෙස පවතින අතර එහි URL ඇති ඕනෑම අයෙකුට විවෘත වේ."
+      },
+      {
         "property": "locked",
         "title": "පිටුව අගුළු දමන්න",
         "description": "මෙම පිටුවේ සියලු මූලද්‍රව්‍ය අගුළු දමන්න හෝ අගුළු හරින්න."
@@ -85,27 +90,42 @@
         "description": "මෙම පිටුව සඳහා URL slug."
       },
       {
+        "property": "description",
+        "title": "විස්තරය",
+        "description": "එකතු සහ සෙවුම් යන්ත්‍ර ප්‍රශස්තකරණය සඳහා භාවිත වන විස්තරය."
+      },
+      {
         "property": "image",
         "title": "මාධ්‍ය",
         "description": "පිටුව නියෝජනය කරන මාධ්‍ය, සමහර තේමා සහ දසුන්වල භාවිත වේ."
       },
       {
-        "property": "parent",
-        "title": "මාපිය",
-        "description": "මාපිය පිටුවේ මාර්ගය."
+        "property": "hideTitle",
+        "title": "පිටු මාතෘකාව සඟවන්න",
+        "description": "පිටු මාතෘකාව පෙරනිමියෙන් පෙන්වයි. පිටුව hero වැනි තමන්ගේම ශීර්ෂයකින් ආරම්භ වන විට එය සඟවන්න."
+      },
+      {
+        "property": "icon",
+        "title": "නිරූපකය",
+        "description": "අඩවියේ මෙම පිටුවට සම්බන්ධ නිරූපකය."
+      },
+      {
+        "property": "accentColor",
+        "title": "උච්චාරණ වර්ණය",
+        "description": "අඩවියේ මෙම පිටුවට සම්බන්ධ වර්ණය."
       },
       {
         "property": "noderefs",
-        "title": "අදාළ අන්තර්ගතය",
-        "description": "මෙම පිටුවට අදාළ පිටු."
+        "title": "ආශ්‍රිත අන්තර්ගතය",
+        "description": "මෙම පිටුවට ආශ්‍රිත පිටු."
+      },
+      {
+        "property": "parent",
+        "title": "මාපිය",
+        "description": "මාපිය පිටුවේ මාර්ගය."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "විස්තරය",
-        "description": "එකතුවල සහ සෙවුම් යන්ත්‍ර ප්‍රශස්තකරණයේ (SEO) භාවිත විස්තරය."
-      },
       {
         "property": "entityType",
         "title": "ඒකක වර්ගය",
@@ -116,6 +136,21 @@
           "taxonomyTerm": "වර්ගීකරණ පදය",
           "region": "කලාපය"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "පිටු තේමාව",
+        "description": "මෙම පිටුව සඳහා පමණක් තේමාව අභිබවන්න."
+      },
+      {
+        "property": "author",
+        "title": "කර්තෘ",
+        "description": "මෙම පිටුව අවසන් වරට වෙනස් කළ පුද්ගලයාගේ පරිශීලක නාමය."
+      },
+      {
+        "property": "description",
+        "title": "විස්තරය",
+        "description": "එකතුවල සහ සෙවුම් යන්ත්‍ර ප්‍රශස්තකරණයේ (SEO) භාවිත විස්තරය."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "අනුපිළිවෙල",
         "description": "සහෝදර පිටුවලට සාපේක්ෂ අනුපිළිවෙල."
-      },
-      {
-        "property": "developerTheme",
-        "title": "පිටු තේමාව",
-        "description": "මෙම පිටුව සඳහා පමණක් තේමාව අභිබවන්න."
-      },
-      {
-        "property": "author",
-        "title": "කර්තෘ",
-        "description": "මෙම පිටුව අවසන් වරට වෙනස් කළ පුද්ගලයාගේ පරිශීලක නාමය."
       }
     ]
   }

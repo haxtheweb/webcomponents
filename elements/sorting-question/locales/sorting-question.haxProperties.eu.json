@@ -8,29 +8,21 @@
       {
         "property": "question",
         "title": "Galdera",
-        "description": "Galderaren goiburua."
-      },
-      {
-        "property": "answers",
-        "title": "Erantzunak",
-        "description": "Erantzunen ordenak sekuentzia zuzena definitzen du.",
-        "options": {
-          "": "Zerrenda",
-          "cards": "Irudi-txartelak"
-        }
-      },
-      {
-        "title": "Erantzunak",
-        "description": "Erantzunen ordenak sekuentzia zuzena zehazten du."
+        "description": "Galderaren izenburua."
       },
       {
         "property": "layout",
         "title": "Diseinua",
-        "description": "Zerrenda: erantzunak errenkadatan pilatuta. Irudi-txartelak: lerroz aldatzen den txartel-errenkada bat, bakoitza bere irudiarekin eta lehenago / geroago mugitzeko botoiekin.",
+        "description": "Zerrenda: erantzunak errenkadatan pilatuta. Irudi-txartelak: lerroz jauzi egiten duen txartel-errenkada bat, bakoitza bere irudiarekin eta lehenago / geroago mugitzeko botoiekin.",
         "options": {
           "": "Zerrenda",
           "cards": "Irudi-txartelak"
         }
+      },
+      {
+        "property": "answers",
+        "title": "Erantzunak",
+        "description": "Erantzunen ordenak sekuentzia zuzena zehazten du."
       }
     ],
     "advanced": [

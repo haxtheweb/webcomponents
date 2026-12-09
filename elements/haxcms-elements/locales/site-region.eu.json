@@ -1,0 +1,11 @@
+{
+  "header": "Goiburua",
+  "sidebarFirst": "Lehen alboko barra",
+  "sidebarSecond": "Bigarren alboko barra",
+  "contentTop": "Edukiaren gainean",
+  "contentBottom": "Edukiaren azpian",
+  "footerPrimary": "Orri-oina",
+  "footerSecondary": "Bigarren orri-oina",
+  "editRegion": "Editatu {region}",
+  "addToRegion": "Gehitu {region}-(e)ra"
+}

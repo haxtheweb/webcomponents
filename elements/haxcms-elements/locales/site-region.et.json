@@ -1,0 +1,11 @@
+{
+  "header": "Päis",
+  "sidebarFirst": "Esimene külgriba",
+  "sidebarSecond": "Teine külgriba",
+  "contentTop": "Sisu kohal",
+  "contentBottom": "Sisu all",
+  "footerPrimary": "Jalus",
+  "footerSecondary": "Teine jalus",
+  "editRegion": "Muuda: {region}",
+  "addToRegion": "Lisa piirkonda {region}"
+}

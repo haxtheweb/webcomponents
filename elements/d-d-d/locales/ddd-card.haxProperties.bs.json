@@ -33,6 +33,16 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "Vodoravno",
+        "description": "Postavi sliku pored teksta umjesto iznad njega."
+      },
+      {
+        "property": "clickable",
+        "title": "Cijela kartica je link",
+        "description": "Neka cijela kartica bude link i sakrij dugme. Potreban je link."
+      },
+      {
         "property": "label",
         "title": "Oznaka",
         "description": "Oznaka dugmeta."
@@ -49,33 +59,9 @@
         "options": {
           "": "Isti prozor",
           "_blank": "Novi prozor - _blank",
-          "_top": "Gornji prozor - _top",
-          "_parent": "Roditeljski prozor - _parent"
+          "_top": "Najviši prozor - _top",
+          "_parent": "Nadređeni prozor - _parent"
         }
-      },
-      {
-        "title": "Bez strelice",
-        "description": "Sakrij strelicu dugmeta."
-      },
-      {
-        "title": "Link: cilj",
-        "description": "Gdje otvoriti link.",
-        "options": {
-          "": "Isti prozor",
-          "_blank": "Novi prozor - _blank",
-          "_top": "Gornji prozor - _top",
-          "_parent": "Roditeljski prozor - _parent"
-        }
-      },
-      {
-        "property": "horizontal",
-        "title": "Vodoravno",
-        "description": "Postavite sliku pored teksta umjesto iznad njega."
-      },
-      {
-        "property": "clickable",
-        "title": "Cijela kartica je link",
-        "description": "Učinite cijelu karticu linkom i sakrijte dugme. Potreban je link."
       }
     ],
     "developer": [

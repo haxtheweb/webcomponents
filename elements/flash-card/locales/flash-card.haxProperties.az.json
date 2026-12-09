@@ -25,7 +25,7 @@
       {
         "property": "imgKeyword",
         "title": "Şəkil açar sözü",
-        "description": "Təsadüfi şəkil açar sözü. Şəkil mənbəyi tərəfindən əvəz olunur."
+        "description": "Şəkil mənbəyi olmadıqda yer tutucu şəkildə göstərilən söz. Şəkil mənbəyi bunu əvəz edir."
       },
       {
         "property": "typeOfAction",

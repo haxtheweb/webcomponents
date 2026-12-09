@@ -115,6 +115,7 @@
   "movingPage": "מעביר את {title}",
   "newBadge": "חדש",
   "nothingAbove": "אין דף מעל {title} באותה רמה שאפשר להכניס אותו לתוכו.",
+  "tooDeep": "ניתן לקנן דפים לעומק של {max} רמות לכל היותר.",
   "nudgeDone": "סיום ההעברה",
   "options": "אפשרויות",
   "outdented": "{title} הוצא רמה אחת החוצה",

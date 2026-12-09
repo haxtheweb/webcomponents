@@ -7,5 +7,21 @@
   "previousItem": "Element preċedenti",
   "nextItem": "Element li jmiss",
   "fullScreen": "Skrin sħiħ",
-  "exitFullScreen": "Oħroġ mill-iskrin sħiħ"
+  "exitFullScreen": "Oħroġ mill-iskrin sħiħ",
+  "previous": "Ta' qabel",
+  "next": "Li jmiss",
+  "titleCardLabel": "Lista ta' daqq · Bidu",
+  "endCardLabel": "Lista ta' daqq · Tmiem",
+  "letsStart": "Ejja nibdew",
+  "startOver": "Erġa' ibda",
+  "continueOn": "Kompli",
+  "videosCount": "{count} vidjows",
+  "videosCountOne": "{count} vidjo",
+  "audioCount": "{count} siltiet awdjo",
+  "audioCountOne": "{count} silta awdjo",
+  "aboutLength": "madwar {time}",
+  "hour": "siegħa",
+  "hours": "sigħat",
+  "minute": "minuta",
+  "minutes": "minuti"
 }

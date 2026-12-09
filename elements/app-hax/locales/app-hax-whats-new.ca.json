@@ -1,0 +1,14 @@
+{
+  "whatsNew": "Novetats",
+  "whatsNewIn": "Novetats de HAX {version}",
+  "didYouKnow": "Ho sabies?",
+  "close": "Tanca",
+  "entryOf": "{step} de {total}",
+  "goToEntry": "Ves a {step}: {title}",
+  "next": "Següent",
+  "back": "Enrere",
+  "done": "Fet",
+  "nothingNew": "Encara no hi ha res de nou. Torna-hi després de la propera actualització.",
+  "noTips": "Encara no hi ha consells.",
+  "opensInNewTab": "{title} (s'obre en una pestanya nova)"
+}

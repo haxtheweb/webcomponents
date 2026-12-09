@@ -4,7 +4,59 @@
     "description": "Spilunarlisti sem sýnir mynd- og hljóðspilara í uppsetningu með spilara og hliðarstiku."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Fyrirsögn titilspjalds",
+        "description": "Sýnir titilspjaldið; skildu fyrirsögn, texta og mynd eftir auð til að sleppa því."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Texti titilspjalds"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Mynd titilspjalds"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Lýsing á mynd titilspjalds",
+        "description": "Hvað myndin sýnir; autt þegar hún er skraut."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Hnappur titilspjalds",
+        "description": "Autt þýðir „Byrjum“."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Fyrirsögn lokaspjalds",
+        "description": "Sýnir lokaspjaldið; skildu fyrirsögn, texta og mynd eftir auð til að sleppa því."
+      },
+      {
+        "property": "endCardText",
+        "title": "Texti lokaspjalds"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Mynd lokaspjalds"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Lýsing á mynd lokaspjalds",
+        "description": "Hvað myndin sýnir; autt þegar hún er skraut."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Tengill lokaspjalds",
+        "description": "Hvert á að fara næst. Autt: hnappurinn byrjar spilunarlistann upp á nýtt."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Hnappur lokaspjalds",
+        "description": "Autt þýðir „Halda áfram“ með tengli, annars „Byrja upp á nýtt“."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

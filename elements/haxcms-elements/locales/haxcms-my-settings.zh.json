@@ -1,0 +1,15 @@
+{
+  "mySettings": "我的设置",
+  "views": "显示",
+  "character": "角色",
+  "privacy": "隐私",
+  "savedOnThisBrowser": "保存在此浏览器中",
+  "save": "保存",
+  "cancel": "取消",
+  "characterSaved": "角色已保存。",
+  "withdrawConfirm": "撤回所有隐私选择？",
+  "withdrawDetail": "每项服务都将恢复为先询问：视频、地图和其他嵌入内容在加载前会再次询问。",
+  "withdrawAll": "撤回所有选择",
+  "privacyWithdrawn": "隐私选择已撤回。每项服务都会再次询问。",
+  "settingsCleared": "已清除保存的设置。HAX 已恢复为在此浏览器上的初始状态。"
+}

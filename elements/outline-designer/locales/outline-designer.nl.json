@@ -115,6 +115,7 @@
   "movingPage": "{title} wordt verplaatst",
   "newBadge": "Nieuw",
   "nothingAbove": "Er staat geen pagina boven {title} op hetzelfde niveau om haar in te plaatsen.",
+  "tooDeep": "Pagina's kunnen maximaal {max} niveaus diep genest worden.",
   "nudgeDone": "Klaar met verplaatsen",
   "options": "Opties",
   "outdented": "{title} een niveau naar buiten verplaatst",

@@ -1,0 +1,17 @@
+{
+  "title": "Raporto një faqe që mungon",
+  "tried": "Adresa që provuat",
+  "cameFrom": "Nga erdhët",
+  "cameFromNone": "E shtypur, ose një lidhje nga një sajt tjetër",
+  "pointedAt": "Lidhja që ju solli këtu",
+  "pointHelp": "Opsionale: me lentet të ndezura, prekni lidhjen ose artikullin e menysë që ndoqët.",
+  "pointNone": "Ende asgjë e zgjedhur",
+  "clearPick": "Pastro",
+  "lookingFor": "Çfarë po kërkonit?",
+  "lookingHelp": "Disa fjalë ndihmojnë këdo që e rregullon.",
+  "send": "Hap raportin në GitHub",
+  "sendHelpSite": "Hap një çështje të re në depon e këtij sajti. Mund ta rishikoni përpara se të dërgohet.",
+  "sendHelpHax": "Hap një çështje të re në haxtheweb/issues. Mund ta rishikoni përpara se të dërgohet.",
+  "already": "Raportuar tashmë?",
+  "picked": "Zgjedhur: {what}"
+}

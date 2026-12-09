@@ -25,7 +25,7 @@
       {
         "property": "imgKeyword",
         "title": "የምስል ቁልፍ ቃል",
-        "description": "የዘፈቀደ ምስል ቁልፍ ቃል። በምስል ምንጭ ይሻራል።"
+        "description": "የምስል ምንጭ በሌለበት ጊዜ በቦታ ያዥ ምስል ላይ የሚታይ ቃል። የምስል ምንጭ ይተካዋል።"
       },
       {
         "property": "typeOfAction",

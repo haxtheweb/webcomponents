@@ -6,8 +6,8 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "სათაური",
+        "property": "title",
+        "title": "title",
         "description": "კურსის მოდელის ზემოთ ნაჩვენები სათაური."
       },
       {
@@ -18,24 +18,23 @@
       {
         "property": "alt",
         "title": "alt",
-        "description": "აღწერეთ 3D მოდელი მათთვის, ვისაც მისი დანახვა არ შეუძლია."
+        "description": "აღწერეთ 3D მოდელი იმ ადამიანებისთვის, ვისაც მისი დანახვა არ შეუძლია."
       },
       {
+        "slot": "",
         "title": "ინფორმაციის არე"
       },
       {
+        "slot": "detail",
         "title": "დეტალების არე"
       },
       {
+        "slot": "animation",
         "title": "ანიმაციის არე"
       },
       {
+        "slot": "check",
         "title": "ცოდნის შემოწმების არე"
-      },
-      {
-        "property": "title",
-        "title": "სათაური",
-        "description": "კურსის მოდელის ზემოთ ნაჩვენები სათაური."
       }
     ],
     "advanced": [

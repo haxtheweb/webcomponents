@@ -33,13 +33,23 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "ಅಡ್ಡ",
+        "description": "ಚಿತ್ರವನ್ನು ಪಠ್ಯದ ಮೇಲೆ ಬದಲು ಅದರ ಪಕ್ಕದಲ್ಲಿ ಇರಿಸಿ."
+      },
+      {
+        "property": "clickable",
+        "title": "ಸಂಪೂರ್ಣ ಕಾರ್ಡ್ ಲಿಂಕ್ ಆಗಿದೆ",
+        "description": "ಸಂಪೂರ್ಣ ಕಾರ್ಡ್ ಅನ್ನು ಲಿಂಕ್ ಮಾಡಿ ಮತ್ತು ಬಟನ್ ಮರೆಮಾಡಿ. ಲಿಂಕ್ ಅಗತ್ಯವಿದೆ."
+      },
+      {
         "property": "label",
         "title": "ಲೇಬಲ್",
         "description": "ಬಟನ್ ಲೇಬಲ್."
       },
       {
         "property": "noArrow",
-        "title": "ಬಾಣ ಇಲ್ಲ",
+        "title": "ಬಾಣವಿಲ್ಲ",
         "description": "ಬಟನ್ ಬಾಣವನ್ನು ಮರೆಮಾಡಿ."
       },
       {
@@ -52,30 +62,6 @@
           "_top": "ಮೇಲಿನ ವಿಂಡೋ - _top",
           "_parent": "ಮೂಲ ವಿಂಡೋ - _parent"
         }
-      },
-      {
-        "title": "ಬಾಣ ಇಲ್ಲ",
-        "description": "ಬಟನ್ ಬಾಣವನ್ನು ಮರೆಮಾಡಿ."
-      },
-      {
-        "title": "ಲಿಂಕ್: ಗುರಿ",
-        "description": "ಲಿಂಕ್ ಎಲ್ಲಿ ತೆರೆಯಬೇಕು.",
-        "options": {
-          "": "ಅದೇ ವಿಂಡೋ",
-          "_blank": "ಹೊಸ ವಿಂಡೋ - _blank",
-          "_top": "ಮೇಲಿನ ವಿಂಡೋ - _top",
-          "_parent": "ಪೋಷಕ ವಿಂಡೋ - _parent"
-        }
-      },
-      {
-        "property": "horizontal",
-        "title": "ಅಡ್ಡ",
-        "description": "ಚಿತ್ರವನ್ನು ಪಠ್ಯದ ಮೇಲೆ ಅಲ್ಲ, ಪಕ್ಕದಲ್ಲಿ ಇರಿಸಿ."
-      },
-      {
-        "property": "clickable",
-        "title": "ಇಡೀ ಕಾರ್ಡ್ ಲಿಂಕ್ ಆಗಿದೆ",
-        "description": "ಇಡೀ ಕಾರ್ಡ್ ಅನ್ನು ಲಿಂಕ್ ಮಾಡಿ ಮತ್ತು ಬಟನ್ ಮರೆಮಾಡಿ. ಲಿಂಕ್ ಅಗತ್ಯವಿದೆ."
       }
     ],
     "developer": [

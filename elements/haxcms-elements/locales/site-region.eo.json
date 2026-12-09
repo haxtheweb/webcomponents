@@ -1,0 +1,11 @@
+{
+  "header": "Kapo",
+  "sidebarFirst": "Unua flanka kolumno",
+  "sidebarSecond": "Dua flanka kolumno",
+  "contentTop": "Super la enhavo",
+  "contentBottom": "Sub la enhavo",
+  "footerPrimary": "Piedo",
+  "footerSecondary": "Dua piedo",
+  "editRegion": "Redakti {region}",
+  "addToRegion": "Aldoni al {region}"
+}

@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "Bilde",
+        "description": "SVG-bilde som de aktive punktene peker på."
+      },
+      {
         "property": "label",
         "title": "Etikett",
         "description": "Etikett for bildekartet."
       },
       {
         "property": "hotspotDetails",
-        "title": "Detaljer om aktive punkter",
+        "title": "Detaljer om aktivt punkt",
         "description": "De interaktive aktive punktene på bildekartet."
-      },
-      {
-        "title": "Punktdetaljer",
-        "description": "De interaktive punktene på bildekartet."
-      },
-      {
-        "property": "src",
-        "title": "Bilde",
-        "description": "SVG-bilde som hotspotene peker på."
       }
     ]
   }

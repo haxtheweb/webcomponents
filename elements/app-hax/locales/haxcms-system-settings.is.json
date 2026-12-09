@@ -236,5 +236,12 @@
   "updates": "Uppfærslur",
   "uploaded": "Hlaðið upp",
   "uploads": "Upphleðslur",
-  "warningsCount": "{count} viðvaranir"
+  "warningsCount": "{count} viðvaranir",
+  "extend": "Útvíkka",
+  "plugins": "Viðbætur",
+  "pluginsDescription": "Kveikja og slökkva á viðbótum",
+  "pluginsIntro": "Viðbætur bæta eiginleikum við HAXcms. Þegar kveikt er á einni er líka kveikt á því sem hún þarfnast; þú ferð yfir hverja breytingu áður en hún er vistuð.",
+  "suppliers": "Birgjar",
+  "suppliersDescription": "Setja upp frá traustum birgjum",
+  "suppliersIntro": "Traustir staðir til að setja upp viðbætur, Kit og þemu frá, og hvað þeir bjóða."
 }

@@ -33,9 +33,19 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "Horizontala",
+        "description": "Meti la bildon apud la teksto anstataŭ super ĝi."
+      },
+      {
+        "property": "clickable",
+        "title": "La tuta karto estas la ligilo",
+        "description": "Igi la tutan karton la ligilo kaj kaŝi la butonon. Bezonas ligilon."
+      },
+      {
         "property": "label",
         "title": "Etikedo",
-        "description": "Etikedo de la butono."
+        "description": "Etikedo de butono."
       },
       {
         "property": "noArrow",
@@ -52,30 +62,6 @@
           "_top": "Supra fenestro - _top",
           "_parent": "Gepatra fenestro - _parent"
         }
-      },
-      {
-        "title": "Sen sago",
-        "description": "Kaŝi la butonan sagon."
-      },
-      {
-        "title": "Ligilo: celo",
-        "description": "Kie malfermi la ligilon.",
-        "options": {
-          "": "Sama fenestro",
-          "_blank": "Nova fenestro - _blank",
-          "_top": "Supra fenestro - _top",
-          "_parent": "Gepatra fenestro - _parent"
-        }
-      },
-      {
-        "property": "horizontal",
-        "title": "Horizontala",
-        "description": "Meti la bildon apud la teksto anstataŭ super ĝi."
-      },
-      {
-        "property": "clickable",
-        "title": "La tuta karto estas la ligilo",
-        "description": "Igi la tutan karton la ligilo kaj kaŝi la butonon. Bezonas ligilon."
       }
     ],
     "developer": [

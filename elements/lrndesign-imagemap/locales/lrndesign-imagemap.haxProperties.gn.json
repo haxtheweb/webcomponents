@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "Ta'anga",
+        "description": "Ta'ãnga SVG kyti hendýva ohechaukáva."
+      },
+      {
         "property": "label",
-        "title": "Teramoĩ",
-        "description": "Teramoĩ ta'ãnga mapápe g̃uarã."
+        "title": "Téra'i",
+        "description": "Ta'ãnga mapa réra."
       },
       {
         "property": "hotspotDetails",
-        "title": "Tenda omýiva mba'emimi",
-        "description": "Tenda omýiva ta'ãnga mapápe."
-      },
-      {
-        "title": "Tenda tee mba'ekuaa",
-        "description": "Tenda tee oñomongetáva ta'ãnga mapa-pe."
-      },
-      {
-        "property": "src",
-        "title": "Ta'anga",
-        "description": "Ta'anga SVG ohechaukahápe tenda hendýva."
+        "title": "Kyti hendýva marandu",
+        "description": "Kyti hendýva ojoapykuáva ta'ãnga mapa ári."
       }
     ]
   }

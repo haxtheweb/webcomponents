@@ -11,9 +11,28 @@
         "description": "Plasează un fișier .pptx și acesta este convertit automat într-o prezentare cu diapozitive. Câmpul primește calea către fișierul deck.json rezultat."
       },
       {
+        "property": "narration",
+        "title": "Narațiune",
+        "description": "Înregistrați sau încărcați ce spuneți la fiecare diapozitiv, cu un fișier opțional de subtitrări WebVTT. Lăsați gol un diapozitiv dacă se explică singur."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Secunde pe diapozitivele fără narațiune",
+        "description": "Cât timp rămâne afișat un diapozitiv fără nimic înregistrat când rulează prelegerea. 10 dacă este lăsat gol."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Aspectul narațiunii",
+        "description": "Unde stă playerul de narațiune: sub diapozitiv sau lângă el pe ecrane late și pe ecran complet. Cursanții îl pot schimba din Aspect.",
+        "options": {
+          "below": "Sub diapozitiv",
+          "side": "Lângă diapozitiv"
+        }
+      },
+      {
         "property": "deckId",
-        "title": "ID-ul prezentării",
-        "description": "Necesar doar când o pagină conține mai multe prezentări, astfel încât linkurile către diapozitive să rămână distincte"
+        "title": "ID prezentare",
+        "description": "Necesar doar când o pagină conține mai multe prezentări, ca linkurile către diapozitive să rămână distincte"
       }
     ],
     "advanced": [

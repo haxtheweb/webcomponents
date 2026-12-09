@@ -1,0 +1,15 @@
+{
+  "mySettings": "Nire ezarpenak",
+  "views": "Erakutsi",
+  "character": "Pertsonaia",
+  "privacy": "Pribatutasuna",
+  "savedOnThisBrowser": "Nabigatzaile honetan gordeta",
+  "save": "Gorde",
+  "cancel": "Utzi",
+  "characterSaved": "Pertsonaia gordeta.",
+  "withdrawConfirm": "Pribatutasun-aukera guztiak kendu?",
+  "withdrawDetail": "Zerbitzu guztiak lehenik galdetzera itzultzen dira: bideoek, mapek eta beste txertatze batzuek berriro galdetuko dute kargatu aurretik.",
+  "withdrawAll": "Kendu aukera guztiak",
+  "privacyWithdrawn": "Pribatutasun-aukerak kenduta. Zerbitzu bakoitzak berriro galdetuko du.",
+  "settingsCleared": "Gordetako ezarpenak garbituta. HAX nabigatzaile honetan hasieran bezala dago berriro."
+}

@@ -6,36 +6,35 @@
   "settings": {
     "configure": [
       {
-        "property": "poster",
-        "title": "mata duree",
-        "description": "Mata-duree moodeela koorsii ol mul'atu."
+        "property": "title",
+        "title": "title",
+        "description": "Mata-duree moodeela koorsii irratti mul'atu."
       },
       {
         "property": "src",
-        "title": "madda",
+        "title": "src",
         "description": "Teessoo faayilii moodeela 3D (.glb ykn .gltf) agarsiifamu."
       },
       {
         "property": "alt",
         "title": "alt",
-        "description": "Namoota arguu hin dandeenyeef moodeela 3D ibsi."
+        "description": "Moodeela 3D namoota arguu hin dandeenyeef ibsi."
       },
       {
+        "slot": "",
         "title": "Naannoo odeeffannoo"
       },
       {
+        "slot": "detail",
         "title": "Naannoo bal'inaa"
       },
       {
-        "title": "Naannoo animeeshinii"
+        "slot": "animation",
+        "title": "Naannoo anniimeeshinii"
       },
       {
-        "title": "Naannoo Madaallii Beekumsaa"
-      },
-      {
-        "property": "title",
-        "title": "Mata duree",
-        "description": "Mata duree moodeela koorsii irratti mul'atu."
+        "slot": "check",
+        "title": "Naannoo madaallii beekumsaa"
       }
     ],
     "advanced": [

@@ -7,5 +7,21 @@
   "previousItem": "Əvvəlki element",
   "nextItem": "Növbəti element",
   "fullScreen": "Tam ekran",
-  "exitFullScreen": "Tam ekrandan çıx"
+  "exitFullScreen": "Tam ekrandan çıx",
+  "previous": "Əvvəlki",
+  "next": "Növbəti",
+  "titleCardLabel": "Pleylist · Başlanğıc",
+  "endCardLabel": "Pleylist · Son",
+  "letsStart": "Başlayaq",
+  "startOver": "Yenidən başla",
+  "continueOn": "Davam et",
+  "videosCount": "{count} video",
+  "videosCountOne": "{count} video",
+  "audioCount": "{count} audio klip",
+  "audioCountOne": "{count} audio klip",
+  "aboutLength": "təxminən {time}",
+  "hour": "saat",
+  "hours": "saat",
+  "minute": "dəqiqə",
+  "minutes": "dəqiqə"
 }

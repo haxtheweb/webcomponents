@@ -11,26 +11,18 @@
         "description": "Cabeçalho da pergunta."
       },
       {
-        "property": "answers",
-        "title": "Respostas",
-        "description": "A ordem das respostas define a sequência correta.",
-        "options": {
-          "": "Lista",
-          "cards": "Cartões com imagem"
-        }
-      },
-      {
-        "title": "Respostas",
-        "description": "A ordem das respostas define a sequência correta."
-      },
-      {
         "property": "layout",
         "title": "Layout",
-        "description": "Lista: respostas empilhadas em linhas. Cartões com imagem: uma fileira de cartões que quebra a linha, cada um com sua imagem e botões para mover antes / depois.",
+        "description": "Lista: respostas empilhadas em linhas. Cartões de imagem: uma fileira de cartões que quebra linha, cada um com sua imagem e botões para mover antes / depois.",
         "options": {
           "": "Lista",
-          "cards": "Cartões com imagem"
+          "cards": "Cartões de imagem"
         }
+      },
+      {
+        "property": "answers",
+        "title": "Respostas",
+        "description": "A ordem das respostas define a sequência correta."
       }
     ],
     "advanced": [

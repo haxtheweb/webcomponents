@@ -11,9 +11,28 @@
         "description": "Slip en .pptx-fil, så konverteres den automatisk til et diasshow. Feltet sættes til stien til den resulterende deck.json."
       },
       {
+        "property": "narration",
+        "title": "Speak",
+        "description": "Optag eller upload det, du siger over hvert dias, med en valgfri WebVTT-undertekstfil. Lad et dias stå tomt, hvis det forklarer sig selv."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Sekunder på dias uden fortælling",
+        "description": "Hvor længe et dias uden optagelse vises, når forelæsningen afspilles. 10, hvis feltet er tomt."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Layout for fortælling",
+        "description": "Hvor fortælleafspilleren sidder: under diaset eller ved siden af det på brede skærme og i fuld skærm. Deltagere kan ændre det under Layout.",
+        "options": {
+          "below": "Under diaset",
+          "side": "Ved siden af diaset"
+        }
+      },
+      {
         "property": "deckId",
-        "title": "Diasshow-id",
-        "description": "Kun nødvendigt, når en side indeholder mere end ét diasshow, så links til dias forbliver entydige"
+        "title": "Dæk-id",
+        "description": "Kun nødvendigt, når en side indeholder mere end ét dæk, så dias-links forbliver forskellige"
       }
     ],
     "advanced": [

@@ -236,5 +236,12 @@
   "updates": "Yeniləmələr",
   "uploaded": "Yüklənib",
   "uploads": "Yükləmələr",
-  "warningsCount": "{count} xəbərdarlıq"
+  "warningsCount": "{count} xəbərdarlıq",
+  "extend": "Genişləndir",
+  "plugins": "Plaginlər",
+  "pluginsDescription": "Plaginləri aç və bağla",
+  "pluginsIntro": "Plaginlər HAXcms-ə funksiyalar əlavə edir. Birini açmaq onun tələb etdiklərini də açır; hər dəyişikliyi saxlanılmazdan əvvəl nəzərdən keçirirsiniz.",
+  "suppliers": "Təchizatçılar",
+  "suppliersDescription": "Etibarlı təchizatçılardan quraşdır",
+  "suppliersIntro": "Plaginləri, Kit-ləri və mövzuları quraşdırmaq üçün etibarlı yerlər və onların təklif etdikləri."
 }

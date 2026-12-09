@@ -115,6 +115,7 @@
   "movingPage": "Inililipat ang {title}",
   "newBadge": "Bago",
   "nothingAbove": "Walang pahina sa itaas ng {title} sa antas nito na mapaglalagyan nito.",
+  "tooDeep": "Hanggang {max} antas lang ang lalim ng pagkakapaloob ng mga pahina.",
   "nudgeDone": "Tapos na ang paglipat",
   "options": "Mga opsyon",
   "outdented": "Inilabas ng isang antas ang {title}",

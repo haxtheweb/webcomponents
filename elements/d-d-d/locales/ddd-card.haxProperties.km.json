@@ -33,6 +33,16 @@
     ],
     "advanced": [
       {
+        "property": "horizontal",
+        "title": "ផ្ដេក",
+        "description": "ដាក់រូបភាពនៅក្បែរអត្ថបទ ជំនួសឱ្យនៅខាងលើវា។"
+      },
+      {
+        "property": "clickable",
+        "title": "កាតទាំងមូលគឺជាតំណ",
+        "description": "ធ្វើឱ្យកាតទាំងមូលជាតំណ ហើយលាក់ប៊ូតុង។ ត្រូវការតំណ។"
+      },
+      {
         "property": "label",
         "title": "ស្លាក",
         "description": "ស្លាកប៊ូតុង។"
@@ -44,38 +54,14 @@
       },
       {
         "property": "target",
-        "title": "តំណ: target",
-        "description": "កន្លែងត្រូវបើកតំណ។",
-        "options": {
-          "": "បង្អួចដដែល",
-          "_blank": "បង្អួចថ្មី - _blank",
-          "_top": "បង្អួចខាងលើ - _top",
-          "_parent": "បង្អួចមេ - _parent"
-        }
-      },
-      {
-        "title": "គ្មានព្រួញ",
-        "description": "លាក់ព្រួញប៊ូតុង។"
-      },
-      {
         "title": "តំណ៖ គោលដៅ",
         "description": "កន្លែងដែលត្រូវបើកតំណ។",
         "options": {
-          "": "ផ្ទាំងដដែល",
-          "_blank": "ផ្ទាំងថ្មី - _blank",
-          "_top": "ផ្ទាំងខាងលើ - _top",
-          "_parent": "ផ្ទាំងមេ - _parent"
+          "": "បង្អួចដដែល",
+          "_blank": "បង្អួចថ្មី - _blank",
+          "_top": "បង្អួចកំពូល - _top",
+          "_parent": "បង្អួចមេ - _parent"
         }
-      },
-      {
-        "property": "horizontal",
-        "title": "ផ្ដេក",
-        "description": "ដាក់រូបភាពនៅក្បែរអត្ថបទ ជំនួសឱ្យនៅខាងលើវា។"
-      },
-      {
-        "property": "clickable",
-        "title": "កាតទាំងមូលជាតំណ",
-        "description": "ធ្វើឱ្យកាតទាំងមូលជាតំណ ហើយលាក់ប៊ូតុង។ ត្រូវការតំណ។"
       }
     ],
     "developer": [

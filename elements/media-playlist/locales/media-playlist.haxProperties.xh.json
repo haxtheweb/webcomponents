@@ -4,7 +4,59 @@
     "description": "Uluhlu lokudlala olubonisa izidlali zevidiyo nezesandi ngoyilo lwesidlali + ibha esecaleni."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Isihloko sekhadi lesihloko",
+        "description": "Ibonisa ikhadi lesihloko; shiya isihloko, umbhalo nomfanekiso zingenanto ukuba awulifuni."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Umbhalo wekhadi lesihloko"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Umfanekiso wekhadi lesihloko"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Inkcazo yomfanekiso wekhadi lesihloko",
+        "description": "Oko kuboniswa ngumfanekiso; akunanto xa ingumhombiso."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Iqhosha lekhadi lesihloko",
+        "description": "Ukungabikho nto kuthetha \"Masiqale\"."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Isihloko sekhadi lokugqibela",
+        "description": "Ibonisa ikhadi lokugqibela; shiya isihloko, umbhalo nomfanekiso zingenanto ukuba awulifuni."
+      },
+      {
+        "property": "endCardText",
+        "title": "Umbhalo wekhadi lokugqibela"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Umfanekiso wekhadi lokugqibela"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Inkcazo yomfanekiso wekhadi lokugqibela",
+        "description": "Oko kuboniswa ngumfanekiso; akunanto xa ingumhombiso."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Ikhonkco lekhadi lokugqibela",
+        "description": "Apho uya khona emva koko. Ukungabikho nto: iqhosha liqala uluhlu lokudlala kwakhona."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Iqhosha lekhadi lokugqibela",
+        "description": "Ukungabikho nto kuthetha \"Qhubeka\" xa kukho ikhonkco, kungenjalo \"Qala kwakhona\"."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

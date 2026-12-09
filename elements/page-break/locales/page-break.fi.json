@@ -47,5 +47,6 @@
   "fieldAddress": "Osoite",
   "editPageDetails": "Muokkaa sivun tietoja",
   "gotIt": "Selvä",
-  "pageDetailsAnnounce": "Muokkaustila. Sivun tiedot näytetään nyt otsikon ja sisällön välissä. Valitse ne muuttaaksesi otsikkoa, tilaa, lukitusta, tunnisteita ja osoitetta."
+  "pageDetailsAnnounce": "Muokkaustila. Sivun tiedot näytetään nyt otsikon ja sisällön välissä. Valitse ne muuttaaksesi otsikkoa, tilaa, lukitusta, tunnisteita ja osoitetta.",
+  "savePageAsTemplate": "Tallenna sivu mallipohjaksi"
 }

@@ -16,7 +16,9 @@
           "xml": "XML",
           "json": "Data reJSON",
           "yaml": "YAML",
-          "php": "PHP"
+          "php": "PHP",
+          "bash": "Shell yemirairo (Bash)",
+          "text": "Zvinyorwa zvakajairwa"
         }
       },
       {

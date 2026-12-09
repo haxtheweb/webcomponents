@@ -115,6 +115,7 @@
   "movingPage": "Færir {title}",
   "newBadge": "Ný",
   "nothingAbove": "Það er engin síða fyrir ofan {title} á sama stigi til að setja hana undir.",
+  "tooDeep": "Síður geta að hámarki verið {max} stig niður.",
   "nudgeDone": "Flutningi lokið",
   "options": "Valkostir",
   "outdented": "{title} færð upp um stig",

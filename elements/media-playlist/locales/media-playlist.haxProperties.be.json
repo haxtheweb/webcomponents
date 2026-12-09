@@ -4,7 +4,59 @@
     "description": "Плэйліст, які паказвае відэа- і аўдыяпрайгравальнікі ў макеце «прайгравальнік + бакавая панэль»."
   },
   "settings": {
-    "configure": [],
+    "configure": [
+      {
+        "property": "titleCardHeading",
+        "title": "Загаловак тытульнай карткі",
+        "description": "Паказвае тытульную картку; пакіньце загаловак, тэкст і выяву пустымі, каб яе не было."
+      },
+      {
+        "property": "titleCardText",
+        "title": "Тэкст тытульнай карткі"
+      },
+      {
+        "property": "titleCardImage",
+        "title": "Выява тытульнай карткі"
+      },
+      {
+        "property": "titleCardImageAlt",
+        "title": "Апісанне выявы тытульнай карткі",
+        "description": "Што паказвае выява; пуста, калі яна дэкаратыўная."
+      },
+      {
+        "property": "titleCardAction",
+        "title": "Кнопка тытульнай карткі",
+        "description": "Калі пуста — «Пачнём»."
+      },
+      {
+        "property": "endCardHeading",
+        "title": "Загаловак фінальнай карткі",
+        "description": "Паказвае фінальную картку; пакіньце загаловак, тэкст і выяву пустымі, каб яе не было."
+      },
+      {
+        "property": "endCardText",
+        "title": "Тэкст фінальнай карткі"
+      },
+      {
+        "property": "endCardImage",
+        "title": "Выява фінальнай карткі"
+      },
+      {
+        "property": "endCardImageAlt",
+        "title": "Апісанне выявы фінальнай карткі",
+        "description": "Што паказвае выява; пуста, калі яна дэкаратыўная."
+      },
+      {
+        "property": "endCardLink",
+        "title": "Спасылка фінальнай карткі",
+        "description": "Куды перайсці далей. Калі пуста: кнопка пачынае плэйліст нанова."
+      },
+      {
+        "property": "endCardAction",
+        "title": "Кнопка фінальнай карткі",
+        "description": "Калі пуста — «Працягнуць», калі ёсць спасылка, інакш «Пачаць нанова»."
+      }
+    ],
     "advanced": [
       {
         "property": "activeIndex",

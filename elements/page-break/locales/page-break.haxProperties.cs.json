@@ -70,6 +70,11 @@
         "description": "Nepublikované stránky jsou koncovým uživatelům skryty."
       },
       {
+        "property": "hideInMenu",
+        "title": "Skrýt v nabídce",
+        "description": "Vynechat tuto stránku z nabídek a navigace. Na rozdíl od zrušení publikování zůstane stránka veřejná a otevře ji každý, kdo zná její URL."
+      },
+      {
         "property": "locked",
         "title": "Zamknout stránku",
         "description": "Zamknout nebo odemknout všechny prvky na této stránce."
@@ -85,27 +90,42 @@
         "description": "URL slug této stránky."
       },
       {
+        "property": "description",
+        "title": "Popis",
+        "description": "Popis používaný v kolekcích a pro optimalizaci pro vyhledávače."
+      },
+      {
         "property": "image",
         "title": "Média",
         "description": "Média představující stránku, používaná v některých motivech a zobrazeních."
       },
       {
-        "property": "parent",
-        "title": "Nadřazená stránka",
-        "description": "Cesta nadřazené stránky."
+        "property": "hideTitle",
+        "title": "Skrýt název stránky",
+        "description": "Název stránky se ve výchozím stavu zobrazuje. Skryjte ho, když stránka začíná vlastním nadpisem, například úvodním banerem."
+      },
+      {
+        "property": "icon",
+        "title": "Ikona",
+        "description": "Ikona přiřazená této stránce na webu."
+      },
+      {
+        "property": "accentColor",
+        "title": "Zvýrazňující barva",
+        "description": "Barva přiřazená této stránce na webu."
       },
       {
         "property": "noderefs",
         "title": "Související obsah",
         "description": "Stránky související s touto stránkou."
+      },
+      {
+        "property": "parent",
+        "title": "Nadřazená stránka",
+        "description": "Cesta nadřazené stránky."
       }
     ],
     "developer": [
-      {
-        "property": "description",
-        "title": "Popis",
-        "description": "Popis používaný v kolekcích a pro optimalizaci pro vyhledávače."
-      },
       {
         "property": "entityType",
         "title": "Typ entity",
@@ -116,6 +136,21 @@
           "taxonomyTerm": "Termín taxonomie",
           "region": "Oblast"
         }
+      },
+      {
+        "property": "developerTheme",
+        "title": "Motiv stránky",
+        "description": "Přepsat motiv pouze pro tuto stránku."
+      },
+      {
+        "property": "author",
+        "title": "Autor",
+        "description": "Uživatelské jméno osoby, která tuto stránku naposledy upravila."
+      },
+      {
+        "property": "description",
+        "title": "Popis",
+        "description": "Popis používaný v kolekcích a pro optimalizaci pro vyhledávače."
       },
       {
         "property": "icon",
@@ -136,16 +171,6 @@
         "property": "order",
         "title": "Pořadí",
         "description": "Pořadí vzhledem k sourozeneckým stránkám."
-      },
-      {
-        "property": "developerTheme",
-        "title": "Motiv stránky",
-        "description": "Přepsat motiv pouze pro tuto stránku."
-      },
-      {
-        "property": "author",
-        "title": "Autor",
-        "description": "Uživatelské jméno osoby, která tuto stránku naposledy upravila."
       }
     ]
   }

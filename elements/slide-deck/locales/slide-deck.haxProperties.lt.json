@@ -11,9 +11,28 @@
         "description": "Nutempkite .pptx failą ir jis automatiškai konvertuojamas į skaidrių rinkinį. Laukui priskiriamas gauto deck.json failo kelias."
       },
       {
+        "property": "narration",
+        "title": "Įgarsinimas",
+        "description": "Įrašykite arba įkelkite, ką sakote per kiekvieną skaidrę, su pasirenkamu WebVTT subtitrų failu. Palikite skaidrę tuščią, jei ji savaime aiški."
+      },
+      {
+        "property": "silentSeconds",
+        "title": "Sekundės skaidrėse be įgarsinimo",
+        "description": "Kiek laiko skaidrė be įrašo rodoma grojant paskaitai. 10, jei paliekama tuščia."
+      },
+      {
+        "property": "narrationLayout",
+        "title": "Įgarsinimo išdėstymas",
+        "description": "Kur yra įgarsinimo grotuvas: po skaidre arba šalia jos plačiuose ekranuose ir viso ekrano režimu. Besimokantieji gali tai pakeisti per „Išdėstymas“.",
+        "options": {
+          "below": "Po skaidre",
+          "side": "Šalia skaidrės"
+        }
+      },
+      {
         "property": "deckId",
-        "title": "Rinkinio ID",
-        "description": "Reikalingas tik tada, kai puslapyje yra daugiau nei vienas rinkinys, kad skaidrių nuorodos išliktų skirtingos"
+        "title": "Skaidrių rinkinio ID",
+        "description": "Reikia tik tada, kai puslapyje yra daugiau nei vienas skaidrių rinkinys, kad skaidrių nuorodos išliktų skirtingos"
       }
     ],
     "advanced": [

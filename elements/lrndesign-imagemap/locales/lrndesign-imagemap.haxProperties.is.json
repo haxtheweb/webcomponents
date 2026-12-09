@@ -6,23 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
+        "title": "Mynd",
+        "description": "SVG-mynd sem virku punktarnir vísa á."
+      },
+      {
         "property": "label",
         "title": "Merki",
         "description": "Merki fyrir myndakortið."
       },
       {
         "property": "hotspotDetails",
-        "title": "Upplýsingar um heita reiti",
-        "description": "Gagnvirku heitu reitirnir á myndakortinu."
-      },
-      {
-        "title": "Upplýsingar um heita reiti",
-        "description": "Gagnvirku heitu reitirnir á myndakortinu."
-      },
-      {
-        "property": "src",
-        "title": "Mynd",
-        "description": "SVG-mynd sem virku svæðin vísa á."
+        "title": "Upplýsingar um virkan punkt",
+        "description": "Gagnvirku punktarnir á myndakortinu."
       }
     ]
   }
