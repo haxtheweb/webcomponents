@@ -2,6 +2,7 @@ import { fixture, expect, html } from "@open-wc/testing";
 
 import "../hal-9000.js";
 import { Hal9000, HAL9000Instance } from "../hal-9000.js";
+import { voiceCommands } from "@haxtheweb/voice-commands/lib/voice-command-registry.js";
 
 // settle helper: let Lit finish the current update plus any update
 // scheduled from inside the updated() hook (e.g. auto -> enabled)
@@ -313,5 +314,91 @@ describe("hal-9000 commands and listening", () => {
     expect(cancelled).to.equal(1);
     el.utter.onend(new Event("end"));
     await spoken;
+  });
+});
+
+describe("hal-9000 and the shared voice command registry", () => {
+  const noop = () => {};
+  afterEach(() => {
+    voiceCommands.unregister("test-goggles");
+    voiceCommands.unregister("test-reader");
+  });
+
+  it("listens for every feature's commands, its own below them", async () => {
+    const el = await fixture(html`<hal-9000></hal-9000>`);
+    el.commands = { "stop listening": noop, "(hey) merlin": noop };
+    await settle(el);
+    voiceCommands.register("test-reader", {
+      priority: 20,
+      commands: { pause: noop, "stop listening": noop },
+    });
+    const phrases = el.listener.commands.map((c) => c.phrase);
+    expect(phrases.indexOf("pause")).to.be.lessThan(
+      phrases.indexOf("(hey) merlin"),
+    );
+    // a phrase both claim goes to the feature, once
+    expect(phrases.filter((p) => p === "stop listening").length).to.equal(1);
+    voiceCommands.unregister("test-reader");
+    expect(el.listener.commands.map((c) => c.phrase)).to.not.include("pause");
+  });
+
+  it("a feature that mutes another takes the table while it listens", async () => {
+    const el = await fixture(html`<hal-9000></hal-9000>`);
+    el.commands = { "(hey) merlin": noop };
+    await settle(el);
+    voiceCommands.register("test-goggles", {
+      mutes: ["hal-9000"],
+      commands: { up: noop },
+    });
+    expect(el.listener.commands.map((c) => c.phrase)).to.deep.equal(["up"]);
+  });
+
+  it("listens while a feature wants it, without changing enabled", async () => {
+    const el = await fixture(html`<hal-9000></hal-9000>`);
+    await settle(el);
+    // every hal-9000 on the page hears the registry, the page's own
+    // singleton too: keep them all off the microphone
+    const others = [...globalThis.document.querySelectorAll("hal-9000")]
+      .filter((h) => h !== el)
+      .map((h) => [h, h.listener.start, h.listener.abort]);
+    others.forEach(([h]) => stubListener(h));
+    const calls = stubListener(el);
+    voiceCommands.want("test-goggles");
+    expect(calls.start).to.deep.equal([{ continuous: true }]);
+    expect(el.enabled).to.be.false;
+    // a second feature, or new commands, do not start it again
+    voiceCommands.want("test-reader");
+    voiceCommands.register("test-reader", { commands: { pause: noop } });
+    expect(calls.start.length).to.equal(1);
+    // Merlin turning its own listening off leaves the features listening
+    el.enabled = true;
+    await settle(el);
+    el.enabled = false;
+    await settle(el);
+    expect(calls.abort).to.equal(0);
+    voiceCommands.unregister("test-goggles");
+    voiceCommands.want("test-reader", false);
+    expect(calls.abort).to.equal(1);
+    others.forEach(([h, start, abort]) => {
+      h.listener.start = start;
+      h.listener.abort = abort;
+    });
+  });
+
+  it("does not take another voice on the page for a command", async () => {
+    const el = await fixture(html`<hal-9000></hal-9000>`);
+    let ran = false;
+    el.commands = { "the next step": () => (ran = true) };
+    await settle(el);
+    el.noteSpoken("Read the next step out loud and then stop");
+    expect(el.listener.handleAlternatives(["the next step"])).to.be.false;
+    expect(ran).to.be.false;
+    // a moment after that voice stops, it is still its echo
+    el.noteSpoken("Read the next step out loud and then stop", false);
+    expect(el.listener.handleAlternatives(["the next step"])).to.be.false;
+    // then it is a command again
+    el.__otherUntil = 0;
+    expect(el.listener.handleAlternatives(["the next step"])).to.be.true;
+    expect(ran).to.be.true;
   });
 });

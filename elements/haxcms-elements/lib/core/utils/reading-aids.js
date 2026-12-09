@@ -416,7 +416,9 @@ export function startMedia(el) {
  * audio, waiting to play it or skip it), "watching" (it's playing) or,
  * with holdAtEnd set, "ended" (read to the end; Back still works there);
  * onChange hears every change, and onPiece hears the index of each piece
- * as it starts (-1 once reading stops).
+ * as it starts (-1 once reading stops). onSay hears each piece's words as
+ * the voice starts them (text, true) and stops (text, false), so a
+ * listening microphone can tell them from a command.
  */
 export class ReadAloud {
   constructor(onChange = () => {}, onPiece = () => {}) {
@@ -429,6 +431,8 @@ export class ReadAloud {
     this._rate = 1;
     this._voice = null;
     this._untilEnded = null;
+    /** (text, speaking) as each piece is said and stops being said */
+    this.onSay = () => {};
     /** wait in "ended" after the last piece, instead of stopping */
     this.holdAtEnd = false;
   }
@@ -672,6 +676,7 @@ export class ReadAloud {
     }
     u.onstart = () => {
       if (run === this._run) {
+        this.onSay(block.text, true);
         this._mark(blockRange(block), null);
         this._reveal(block.el);
       }
@@ -683,6 +688,7 @@ export class ReadAloud {
       }
     };
     u.onend = () => {
+      this.onSay(block.text, false);
       if (run !== this._run) {
         return;
       }
@@ -695,6 +701,7 @@ export class ReadAloud {
       this._speak(run);
     };
     u.onerror = (e) => {
+      this.onSay(block.text, false);
       // a cancel (stop, a new speed) is not a failure
       if (
         run === this._run &&

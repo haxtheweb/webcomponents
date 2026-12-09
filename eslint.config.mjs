@@ -6,6 +6,7 @@ import baselineJs from "eslint-plugin-baseline-js";
 import globals from "globals";
 import leakPatterns from "./scripts/eslint-rules/leak-patterns.mjs";
 import htmlSinks from "./scripts/eslint-rules/html-sinks.mjs";
+import urlSinks from "./scripts/eslint-rules/url-sinks.mjs";
 import i18nReserved from "./scripts/eslint-rules/i18n-reserved.mjs";
 
 /**
@@ -171,6 +172,21 @@ export default [
     plugins: { "haxtheweb-html": htmlSinks },
     rules: {
       "haxtheweb-html/unsanitized-html-sink": "error",
+    },
+  },
+  {
+    // URL sinks (scripts/eslint-rules/url-sinks.mjs): a link, form target,
+    // frame source or page address that is not fixed goes through a URL
+    // guard (sanitizeURLValue, sanitizeEmbeddableURL, safeNavigateHref) so
+    // javascript: never gets there. Those guards are CodeQL barriers too
+    // (.github/codeql/extensions), so passing this rule keeps the same line
+    // out of CodeQL's js/xss and redirect alerts. Error; sinks that predate
+    // the rule are recorded in eslint-suppressions.json, so only new code is
+    // reported; fixing an old one: `npx eslint elements --prune-suppressions`.
+    files: ["elements/**/*.js"],
+    plugins: { "haxtheweb-url": urlSinks },
+    rules: {
+      "haxtheweb-url/unsanitized-url-sink": "error",
     },
   },
   {

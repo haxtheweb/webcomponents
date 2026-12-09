@@ -37,6 +37,7 @@ import {
 import { SimpleColors } from "@haxtheweb/simple-colors/simple-colors.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { KeyboardShortcutManagerInstance } from "@haxtheweb/utils/utils.js";
+import { voiceCommands as voiceCommandRegistry } from "@haxtheweb/voice-commands/lib/voice-command-registry.js";
 
 /**
  * `super-daemon`
@@ -1992,6 +1993,7 @@ class SuperDaemon extends I18NMixin(SimpleColors) {
       });
     } else if (changedProperties.has("voiceSearch") && !this.voiceSearch) {
       this.hal = null;
+      voiceCommandRegistry.unregister("merlin");
     }
     // align state of voice enabled with hal
     if (changedProperties.has("listeningForInput") && this.hal) {
@@ -2259,7 +2261,6 @@ class SuperDaemon extends I18NMixin(SimpleColors) {
         const vocab = this._voiceVocabulary();
         // built once per item list, so each utterance only scores
         this._voiceEntries = merlinVoiceEntries(this.items, vocab);
-        this.hal.commands = { ...this.voiceCommands };
         // bias recognition toward what can be said here, where supported
         const phrases = [];
         this.items.forEach((item) => {
@@ -2270,7 +2271,12 @@ class SuperDaemon extends I18NMixin(SimpleColors) {
         ["next", "back", "run", "clear", "help"].forEach((key) => {
           phrases.push(...vocab[key]);
         });
-        this.hal.phrases = phrases;
+        // Merlin's commands go in the shared voice command registry, which
+        // hal-9000 listens for (with the goggles' and read aloud's)
+        voiceCommandRegistry.register("merlin", {
+          commands: { ...this.voiceCommands },
+          phrases: phrases,
+        });
       }, 10);
     }
   }

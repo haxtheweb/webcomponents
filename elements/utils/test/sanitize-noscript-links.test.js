@@ -110,3 +110,38 @@ describe("sanitizer: link-style attributes are URL attributes", () => {
     });
   });
 });
+
+describe("sanitizer: link elements never ride along in content", () => {
+  it("drops a remote stylesheet and every other link rel", () => {
+    const out = sanitizeHTMLString(
+      '<p>a</p><link rel="stylesheet" href="https://example.com/x.css"><link rel="preload" href="/x.js" as="script"><link rel="prefetch" href="https://example.com/y"><p>b</p>',
+    );
+    expect(out).to.equal("<p>a</p><p>b</p>");
+  });
+
+  it("drops one inside other markup and template content", () => {
+    const out = sanitizeHTMLString(
+      '<div><link rel="stylesheet" href="x.css"><span>kept</span></div><template><link rel="stylesheet" href="y.css"><b>t</b></template>',
+    );
+    expect(out.toLowerCase()).to.not.include("<link");
+    expect(out).to.include("<span>kept</span>");
+    expect(out).to.include("<b>t</b>");
+  });
+
+  it("drops it from the fragment path as well", () => {
+    const frag = sanitizeHTMLForImport(
+      '<link rel="stylesheet" href="https://example.com/x.css"><p>x</p>',
+    );
+    expect(frag.querySelector("link")).to.equal(null);
+    expect(frag.querySelector("p")).to.not.equal(null);
+  });
+
+  it("leaves link-named custom elements and attributes alone", () => {
+    const out = sanitizeHTMLString(
+      '<link-preview-card href="https://haxtheweb.org"></link-preview-card><linkedin-embed vanityname="btopro"></linkedin-embed>',
+    );
+    expect(out).to.equal(
+      '<link-preview-card href="https://haxtheweb.org"></link-preview-card><linkedin-embed vanityname="btopro"></linkedin-embed>',
+    );
+  });
+});

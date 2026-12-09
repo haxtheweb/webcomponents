@@ -1,0 +1,41 @@
+{
+  "tag": "voice-commands",
+  "folder": "voice-commands",
+  "package": "@haxtheweb/voice-commands",
+  "version": "26.12.0",
+  "license": "Apache-2.0",
+  "title": "voice-commands",
+  "description": "One shared table of voice commands for hal-9000, Merlin, the goggles and read aloud, plus a list of what can be said",
+  "icon": "",
+  "tags": [],
+  "haxCapable": false,
+  "import": "@haxtheweb/voice-commands/voice-commands.js",
+  "cdn": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/voice-commands/voice-commands.js",
+  "install": "npm i @haxtheweb/voice-commands",
+  "demoHtml": "",
+  "attributes": [
+    {
+      "name": "feature",
+      "property": "feature",
+      "type": "string",
+      "default": "\"\"",
+      "description": "only this feature's commands (\"read-aloud\"); all active when empty",
+      "hax": null
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "hax": {},
+  "surfaceHash": "fa0c8ca838c8",
+  "walkthroughs": [],
+  "videos": [],
+  "motion": {
+    "file": "",
+    "status": "none"
+  },
+  "video": null,
+  "source": {
+    "path": "elements/voice-commands",
+    "file": "voice-commands.js"
+  }
+}

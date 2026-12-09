@@ -23,6 +23,11 @@
  * the same on-device recognition when the browser has it. It listens
  * without Merlin's card. The Future Traveler answers each command out
  * loud with Merlin's voice and its toast.
+ *
+ * The commands go in the shared voice command registry
+ * (@haxtheweb/voice-commands) as "goggles" while Voice listens. The goggles
+ * mute Merlin's own commands there meanwhile, so nothing said here reaches
+ * Merlin's search; read aloud's, when it listens too, still apply.
  */
 import { html, css, nothing } from "lit";
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
@@ -31,6 +36,13 @@ import "@haxtheweb/simple-fields/lib/simple-fields-field.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import { openIssuesUrl } from "./haxcms-goggles-report.js";
+import {
+  voiceCommands,
+  voicePhraseLabel,
+  wakePhrase as registryWakePhrase,
+  WAKE_LEADS,
+  WAKE_WORD as REGISTRY_WAKE_WORD,
+} from "@haxtheweb/voice-commands/lib/voice-command-registry.js";
 
 /** room kept under the strip for the speech bubble, in px */
 const BUBBLE_LANE = 72;
@@ -38,12 +50,9 @@ const BUBBLE_LANE = 72;
 const STRIP_HALF = 22;
 
 /** the name it answers to; never needed while listening */
-export const WAKE_WORD = "future";
-/** said before the name, like Merlin's "Ok Future" and "Hey Future" */
-const WAKE_LEADS = ["hey", "ok", "okay"];
-/** hal-9000 grammar for "(hey) (ok) (okay) (future)": every part optional */
-const WAKE_PREFIX =
-  WAKE_LEADS.map((w) => "(" + w + ")").join(" ") + " (" + WAKE_WORD + ") ";
+export const WAKE_WORD = REGISTRY_WAKE_WORD;
+/** the goggles' place in the shared voice command registry */
+const FEATURE = "goggles";
 
 /**
  * What can be said, in hal-9000's phrase grammar: (word) is optional,
@@ -324,8 +333,7 @@ const BUTTONS = [
 ];
 
 /** a command's phrase, "Hey Future" in front optional, for hal-9000 */
-export const wakePhrase = (say, bare = false) =>
-  bare ? say : WAKE_PREFIX + say;
+export const wakePhrase = registryWakePhrase;
 
 /** a tag as it is spoken: "ddd-card" says "ddd card" */
 const spoken = (tag) => String(tag || "").replace(/-/g, " ");
@@ -1008,26 +1016,26 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
     }
     this._asking = false;
     this._hal = hal;
-    this._halWas = { toast: hal.toast, auto: hal.auto, commands: hal.commands };
-    // only the goggles' commands while Voice listens: nothing said here
-    // reaches Merlin's search or its other commands
-    const commands = {};
-    GOGGLES_VOICE_COMMANDS.forEach((cmd) => {
-      cmd.say.forEach((say) => {
-        // a find's words are the last thing it caught
-        commands[wakePhrase(say, cmd.bare)] = (...caught) =>
-          this.run(cmd.id, "", caught[caught.length - 1]);
-      });
-    });
+    this._halWas = { toast: hal.toast };
     hal.addEventListener("hal-9000-interim", this._interim);
     hal.addEventListener("hal-9000-matched", this._matched);
     hal.addEventListener("hal-9000-no-match", this._noMatch);
     hal.addEventListener("hal-9000-listening-state", this._halState);
     // the strip is where listening shows: no Merlin card
     hal.toast = false;
-    hal.auto = true;
-    hal.commands = commands;
-    hal.enabled = true;
+    // the goggles' commands, with Merlin's muted while Voice listens:
+    // nothing said here reaches Merlin's search or its other commands
+    voiceCommands.register(FEATURE, {
+      wake: true,
+      priority: 10,
+      mutes: ["merlin", "hal-9000"],
+      commands: GOGGLES_VOICE_COMMANDS.map((cmd) => ({
+        ...cmd,
+        // a find's words are the last thing it caught
+        run: (...caught) => this.run(cmd.id, "", caught[caught.length - 1]),
+      })),
+    });
+    voiceCommands.want(FEATURE, true);
     this.listening = true;
     const listener = hal.listener;
     this.onDevice =
@@ -1044,13 +1052,11 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
       hal.removeEventListener("hal-9000-matched", this._matched);
       hal.removeEventListener("hal-9000-no-match", this._noMatch);
       hal.removeEventListener("hal-9000-listening-state", this._halState);
-      hal.enabled = false;
       if (this._halWas) {
         hal.toast = this._halWas.toast;
-        hal.auto = this._halWas.auto;
-        hal.commands = this._halWas.commands;
       }
     }
+    voiceCommands.unregister(FEATURE);
     this._hal = null;
     this.listening = false;
   }
@@ -1150,13 +1156,7 @@ export class HaxcmsGogglesVoice extends I18NMixin(DDD) {
   _tryList() {
     return GOGGLES_VOICE_COMMANDS.filter(
       (c) => !c.bare && c.id !== "sleep" && c.id !== "arOff",
-    ).map((c) =>
-      c.say[0]
-        .replace("*what", this.t.sayWhat)
-        .replace(/[()]/g, "")
-        .replace(/ +/g, " ")
-        .trim(),
-    );
+    ).map((c) => voicePhraseLabel(c.say[0], this.t.sayWhat));
   }
   render() {
     const target = this._target

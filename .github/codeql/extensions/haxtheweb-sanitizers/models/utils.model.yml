@@ -1,0 +1,46 @@
+# Sanitizers in @haxtheweb/utils, as CodeQL barriers.
+#
+# barrierModel rows: the return value is safe for that kind of sink.
+#   sanitizeURLValue(value, fallback)    never returns a javascript:,
+#     vbscript: or data: URL (elements/utils/lib/url.js)
+#   sanitizeEmbeddableURL(value, fallback)  same, for frame sources
+#   safeNavigateHref(raw)                 same, for navigation
+#   sanitizeHTMLString(html)              markup with no script, handlers or
+#     script URLs (elements/utils/lib/sanitize.js)
+#   sanitizeHTMLForImport(html)           the same, as a fragment
+#
+# barrierGuardModel rows: hasUnsafeURLProtocol(value) returning false means
+# the value has no script scheme, so the branch that saw false is safe.
+#
+# Each function is listed twice: by the package path elements import it
+# from, and by its file in this repo (file:), which is how CodeQL names the
+# import when it resolves it to the file in the same scan.
+extensions:
+  - addsTo:
+      pack: codeql/javascript-all
+      extensible: barrierModel
+    data:
+      - ["@haxtheweb/utils/lib/url.js", "Member[sanitizeURLValue].ReturnValue", "html-injection"]
+      - ["file:elements/utils/lib/url.js", "Member[sanitizeURLValue].ReturnValue", "html-injection"]
+      - ["@haxtheweb/utils/lib/url.js", "Member[sanitizeURLValue].ReturnValue", "url-redirection"]
+      - ["file:elements/utils/lib/url.js", "Member[sanitizeURLValue].ReturnValue", "url-redirection"]
+      - ["@haxtheweb/utils/lib/url.js", "Member[sanitizeEmbeddableURL].ReturnValue", "html-injection"]
+      - ["file:elements/utils/lib/url.js", "Member[sanitizeEmbeddableURL].ReturnValue", "html-injection"]
+      - ["@haxtheweb/utils/lib/url.js", "Member[sanitizeEmbeddableURL].ReturnValue", "url-redirection"]
+      - ["file:elements/utils/lib/url.js", "Member[sanitizeEmbeddableURL].ReturnValue", "url-redirection"]
+      - ["@haxtheweb/utils/lib/sanitize.js", "Member[safeNavigateHref].ReturnValue", "html-injection"]
+      - ["file:elements/utils/lib/sanitize.js", "Member[safeNavigateHref].ReturnValue", "html-injection"]
+      - ["@haxtheweb/utils/lib/sanitize.js", "Member[safeNavigateHref].ReturnValue", "url-redirection"]
+      - ["file:elements/utils/lib/sanitize.js", "Member[safeNavigateHref].ReturnValue", "url-redirection"]
+      - ["@haxtheweb/utils/lib/sanitize.js", "Member[sanitizeHTMLString].ReturnValue", "html-injection"]
+      - ["file:elements/utils/lib/sanitize.js", "Member[sanitizeHTMLString].ReturnValue", "html-injection"]
+      - ["@haxtheweb/utils/lib/sanitize.js", "Member[sanitizeHTMLForImport].ReturnValue", "html-injection"]
+      - ["file:elements/utils/lib/sanitize.js", "Member[sanitizeHTMLForImport].ReturnValue", "html-injection"]
+  - addsTo:
+      pack: codeql/javascript-all
+      extensible: barrierGuardModel
+    data:
+      - ["@haxtheweb/utils/lib/url.js", "Member[hasUnsafeURLProtocol].Argument[0]", "false", "html-injection"]
+      - ["file:elements/utils/lib/url.js", "Member[hasUnsafeURLProtocol].Argument[0]", "false", "html-injection"]
+      - ["@haxtheweb/utils/lib/url.js", "Member[hasUnsafeURLProtocol].Argument[0]", "false", "url-redirection"]
+      - ["file:elements/utils/lib/url.js", "Member[hasUnsafeURLProtocol].Argument[0]", "false", "url-redirection"]

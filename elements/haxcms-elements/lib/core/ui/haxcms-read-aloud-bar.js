@@ -17,6 +17,12 @@ import "@haxtheweb/simple-fields/lib/simple-fields-field.js";
  * one; "Keep going to the next page" makes that happen by itself, so a
  * site can be listened to like a podcast.
  *
+ * Voice control (where the browser can listen) lets all of that be said
+ * instead: pause, next, back, slower, faster, read from here, stop, and
+ * yes or no when it asks about a clip. It is off until pressed, asks for
+ * speech consent the way Merlin and the goggles do, and shows what can be
+ * said and what it heard just above the bar.
+ *
  * HAXCMSReadingSettingsMixin puts one on the page when reading starts and
  * takes it away when reading stops; it isn't authored. `reader` is the
  * theme that owns the reading: the bar calls its readAloud* methods.
@@ -50,6 +56,16 @@ class HAXCMSReadAloudBar extends LitElement {
       autoNext: { type: Boolean },
       /** the strings to show, from the theme's reading strings */
       t: { type: Object },
+      /** the browser can listen, so voice control is offered */
+      canVoice: { type: Boolean },
+      /** voice control is on */
+      voice: { type: Boolean },
+      /** waiting on speech consent before voice control can start */
+      voiceAsking: { type: Boolean },
+      /** why voice control is off, when it went off by itself */
+      voiceNote: { type: String },
+      /** what voice control last heard */
+      heard: { type: String },
     };
   }
 
@@ -62,6 +78,11 @@ class HAXCMSReadAloudBar extends LitElement {
     this.status = "";
     this.autoNext = false;
     this.t = {};
+    this.canVoice = false;
+    this.voice = false;
+    this.voiceAsking = false;
+    this.voiceNote = "";
+    this.heard = "";
     /** the theme reading aloud (has readAloudPause and the rest) */
     this.reader = null;
     this.__padded = null;
@@ -103,6 +124,59 @@ class HAXCMSReadAloudBar extends LitElement {
     if (this.reader && typeof this.reader[method] === "function") {
       this.reader[method]();
     }
+  }
+
+  updated(changedProperties) {
+    if (super.updated) {
+      super.updated(changedProperties);
+    }
+    // the list of what can be said loads the first time voice is on
+    if (changedProperties.has("voice") && this.voice) {
+      import("@haxtheweb/voice-commands/voice-commands.js");
+    }
+  }
+
+  _voiceButton() {
+    const t = this.t;
+    const on = this.voice || this.voiceAsking;
+    return html`<button
+      type="button"
+      class="voice-toggle"
+      data-testid="haxcms-read-aloud-bar-voice"
+      aria-pressed="${on ? "true" : "false"}"
+      title="${t.readingVoiceControl}"
+      @click="${() => this._call("readAloudToggleVoice")}"
+    >
+      <simple-icon-lite
+        icon="${on ? "av:mic" : "av:mic-off"}"
+        aria-hidden="true"
+      ></simple-icon-lite
+      ><span class="label">${t.readingVoiceControl}</span>
+    </button>`;
+  }
+
+  _voiceRow() {
+    const t = this.t;
+    if (this.voiceAsking) {
+      return html`<div class="voice">
+        <hax-consent-gate variant="panel" service="speech"></hax-consent-gate>
+      </div>`;
+    }
+    if (!this.voice && !this.voiceNote) {
+      return "";
+    }
+    return html`<div
+      class="voice"
+      role="group"
+      aria-label="${t.readingVoiceControl}"
+    >
+      ${
+        this.voice
+          ? html`<voice-commands feature="read-aloud"></voice-commands>`
+          : ""
+      }
+      <p class="heard" role="status">${this.heard || this.voiceNote}</p>
+    </div>`;
   }
 
   _autoNext(e) {
@@ -181,53 +255,55 @@ class HAXCMSReadAloudBar extends LitElement {
             .replace("{index}", this.index + 1)
             .replace("{count}", this.count)
         : "";
-    return html`<div class="bar" role="region" aria-label="${t.readingAloud}">
-      <p class="now">
-        <simple-icon-lite
-          icon="av:volume-up"
-          aria-hidden="true"
-        ></simple-icon-lite>
-        <span class="where">${where}</span>
-        <span class="what">${this.text}</span>
-      </p>
-      <div class="controls">
-        ${
-          this.state === "turning"
-            ? ""
-            : this._btn(
-                "av:skip-previous",
-                t.readingBack,
-                "readAloudPrevious",
-                "back",
-              )
-        }
-        ${this.state === "turning" ? "" : this._main()}
-        ${
-          this.state === "turning" || this.state === "ended"
-            ? ""
-            : this._btn(
-                "av:skip-next",
-                this.state === "media"
-                  ? t.readingSkipMedia
-                  : this.state === "watching"
-                    ? t.readingCarryOn
-                    : t.readingNext,
-                "readAloudNext",
-                "next",
-              )
-        }
-        ${this._btn("av:stop", t.readingStop, "readAloudStop", "stop")}
-      </div>
-      <simple-fields-field
-        class="hax-ui-simple-field keep-going"
-        type="checkbox"
-        data-testid="haxcms-read-aloud-bar-auto-next"
-        label="${t.readingAutoNext}"
-        .value="${this.autoNext}"
-        @value-changed="${this._autoNext}"
-      ></simple-fields-field>
-      <p class="status" role="status">${said ? this.status : ""}</p>
-    </div>`;
+    return html`${this._voiceRow()}
+      <div class="bar" role="region" aria-label="${t.readingAloud}">
+        <p class="now">
+          <simple-icon-lite
+            icon="av:volume-up"
+            aria-hidden="true"
+          ></simple-icon-lite>
+          <span class="where">${where}</span>
+          <span class="what">${this.text}</span>
+        </p>
+        <div class="controls">
+          ${
+            this.state === "turning"
+              ? ""
+              : this._btn(
+                  "av:skip-previous",
+                  t.readingBack,
+                  "readAloudPrevious",
+                  "back",
+                )
+          }
+          ${this.state === "turning" ? "" : this._main()}
+          ${
+            this.state === "turning" || this.state === "ended"
+              ? ""
+              : this._btn(
+                  "av:skip-next",
+                  this.state === "media"
+                    ? t.readingSkipMedia
+                    : this.state === "watching"
+                      ? t.readingCarryOn
+                      : t.readingNext,
+                  "readAloudNext",
+                  "next",
+                )
+          }
+          ${this._btn("av:stop", t.readingStop, "readAloudStop", "stop")}
+          ${this.canVoice && this.state !== "turning" ? this._voiceButton() : ""}
+        </div>
+        <simple-fields-field
+          class="hax-ui-simple-field keep-going"
+          type="checkbox"
+          data-testid="haxcms-read-aloud-bar-auto-next"
+          label="${t.readingAutoNext}"
+          .value="${this.autoNext}"
+          @value-changed="${this._autoNext}"
+        ></simple-fields-field>
+        <p class="status" role="status">${said ? this.status : ""}</p>
+      </div>`;
   }
 
   static get styles() {
@@ -340,6 +416,48 @@ class HAXCMSReadAloudBar extends LitElement {
           outline: var(--ddd-focus-ring);
           outline-offset: var(--ddd-focus-offset);
         }
+        .voice {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: var(--ddd-spacing-1) var(--ddd-spacing-3);
+          box-sizing: border-box;
+          padding: var(--ddd-spacing-1) var(--ddd-spacing-4);
+          border-block-start: var(--ddd-border-xs);
+          border-color: light-dark(
+            var(--ddd-theme-default-limestoneGray),
+            var(--ddd-theme-default-slateGray)
+          );
+          background-color: light-dark(
+            var(--ddd-theme-default-limestoneMaxLight),
+            var(--ddd-theme-default-potentialMidnight)
+          );
+          color: light-dark(
+            var(--ddd-theme-default-coalyGray),
+            var(--ddd-theme-default-white)
+          );
+        }
+        .voice voice-commands {
+          flex: 1 1 auto;
+          min-width: 0;
+        }
+        .heard {
+          margin: var(--ddd-spacing-0);
+          font-weight: var(--ddd-font-weight-medium);
+        }
+        .heard:empty {
+          display: none;
+        }
+        .voice hax-consent-gate {
+          flex: 1 1 100%;
+        }
+        button[aria-pressed="true"] {
+          border-color: currentColor;
+          background-color: light-dark(
+            var(--ddd-theme-default-limestoneMaxLight),
+            var(--ddd-theme-default-potentialMidnight)
+          );
+        }
         .status {
           position: absolute;
           width: 1px;
@@ -352,6 +470,9 @@ class HAXCMSReadAloudBar extends LitElement {
         /* a phone: what's read sits above the buttons, and each button puts
          its name under its icon so the four share the width */
         @media (max-width: 640px) {
+          .voice {
+            padding-inline: var(--ddd-spacing-2);
+          }
           .bar {
             flex-wrap: wrap;
             gap: var(--ddd-spacing-1) var(--ddd-spacing-2);
@@ -381,8 +502,12 @@ class HAXCMSReadAloudBar extends LitElement {
           }
         }
         @media (forced-colors: active) {
-          .bar {
+          .bar,
+          .voice {
             border-color: CanvasText;
+          }
+          button[aria-pressed="true"] {
+            border-width: var(--ddd-border-size-md);
           }
         }
         @media print {

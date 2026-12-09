@@ -133,11 +133,17 @@ export let badIFrameAttributes = ["srcdoc"];
 // hold "</noscript><img onerror>" that only becomes markup at the sink, so it
 // is dropped with everything in it. Pages that run HAX have scripting on, so
 // noscript never showed its contents anyway.
+// security (CSS-EXFIL): <link> only ever loads something (a stylesheet,
+// preload, prefetch or import) and none of it belongs in a page body. A
+// remote stylesheet can restyle the whole page around a fake prompt or read
+// attribute values out through url() requests, so content never carries one;
+// themes and elements add their own links to the document head.
 export let badContentElements = [
   "base",
   "meta",
   "lrn-math-controller",
   "noscript",
+  "link",
 ];
 
 /**
