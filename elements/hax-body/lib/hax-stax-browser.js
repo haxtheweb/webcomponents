@@ -200,7 +200,9 @@ class HaxStaxBrowser extends LitElement {
  */
 function templateMatches(stax, text = "", source = "") {
   const details = (stax && stax.details) || {};
-  const kept = details.source || "builtin";
+  // only a saved template is kept somewhere; anything else ships with HAX
+  // (a design system's templates name it as their source)
+  const kept = (stax && stax.templateRef && details.source) || "builtin";
   if (source && source !== kept) {
     return false;
   }

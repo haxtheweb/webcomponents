@@ -9,6 +9,7 @@ import { store } from "./haxcms-site-store.js";
 import { REGION_LABELS } from "./utils/site-regions.js";
 import {
   createMemoryTemplateProvider,
+  fetchDemoTemplates,
   createSiteTemplateProvider,
   siteTemplatesAvailable,
 } from "./utils/site-template-provider.js";
@@ -11146,9 +11147,16 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
         { failed: this.t.templatesSiteUnavailable },
       );
     } else if (globalThis.HAXCMSContext === "demo") {
-      // the demo's backend is static fixtures: keep templates for this visit
+      // the demo's backend is static fixtures: keep templates for this
+      // visit, starting from the demo site's own (_config/templates)
+      // (relative to the page, as the site's regions are read)
+      const seed = await fetchDemoTemplates();
+      if (!this.isConnected || this.__templateProvider) {
+        return;
+      }
       this.__templateProvider = createMemoryTemplateProvider(
         this.t.demoTemplates,
+        seed,
       );
     } else {
       return;

@@ -1,0 +1,152 @@
+{
+  "items": [
+    {
+      "id": "demo-lab-safety",
+      "title": "Lab safety callout",
+      "order": 0,
+      "metadata": {
+        "templateType": "area",
+        "description": "A warning with the lab setup diagram, for any activity with equipment.",
+        "tags": ["science", "safety", "lab"],
+        "files": [
+          {
+            "path": "files/lab-setup.svg",
+            "size": 1953
+          }
+        ]
+      }
+    },
+    {
+      "id": "demo-field-trip",
+      "title": "Field trip overview",
+      "order": 1,
+      "metadata": {
+        "templateType": "page",
+        "description": "A whole page for a trip: where, when, what to bring, and the map.",
+        "tags": ["field trip", "planning", "map"],
+        "files": [
+          {
+            "path": "files/field-trip-map.svg",
+            "size": 1941
+          }
+        ]
+      }
+    },
+    {
+      "id": "demo-guest-speaker",
+      "title": "Guest speaker card",
+      "order": 2,
+      "metadata": {
+        "templateType": "area",
+        "description": "Introduce a visitor: photo, name and a line about them.",
+        "tags": ["people", "speaker", "event"],
+        "files": [
+          {
+            "path": "files/guest-speaker.svg",
+            "size": 1207
+          }
+        ]
+      }
+    },
+    {
+      "id": "demo-two-columns",
+      "title": "Text beside an image",
+      "order": 3,
+      "metadata": {
+        "templateType": "area",
+        "description": "Two columns: words on the left, a picture on the right.",
+        "tags": ["layout", "columns"]
+      }
+    },
+    {
+      "id": "demo-check-understanding",
+      "title": "Check your understanding",
+      "order": 4,
+      "metadata": {
+        "templateType": "area",
+        "description": "One question to end a section.",
+        "tags": ["quiz", "assessment", "review"]
+      }
+    },
+    {
+      "id": "demo-key-term",
+      "title": "Key term",
+      "order": 5,
+      "metadata": {
+        "templateType": "area",
+        "description": "Define a word right where students meet it.",
+        "tags": ["vocabulary", "reading"]
+      }
+    },
+    {
+      "id": "demo-reflection",
+      "title": "Reflection prompt",
+      "order": 6,
+      "metadata": {
+        "templateType": "area",
+        "description": "A question that asks students to look back.",
+        "tags": ["reflection", "writing"]
+      }
+    },
+    {
+      "id": "demo-lesson-page",
+      "title": "Lesson page",
+      "order": 7,
+      "metadata": {
+        "templateType": "page",
+        "description": "Objectives, the lesson, then a check: the shape most lessons take.",
+        "tags": ["lesson", "structure"]
+      }
+    },
+    {
+      "id": "demo-syllabus-section",
+      "title": "Syllabus: grading",
+      "order": 8,
+      "metadata": {
+        "templateType": "area",
+        "description": "How grades are made up, as a table.",
+        "tags": ["syllabus", "course", "policy"]
+      }
+    },
+    {
+      "id": "demo-faq",
+      "title": "Frequently asked questions",
+      "order": 9,
+      "metadata": {
+        "templateType": "area",
+        "description": "Questions that open when clicked.",
+        "tags": ["faq", "help"]
+      }
+    },
+    {
+      "id": "demo-call-to-action",
+      "title": "Next step button",
+      "order": 10,
+      "metadata": {
+        "templateType": "area",
+        "description": "Send readers to what comes next.",
+        "tags": ["navigation", "button"]
+      }
+    },
+    {
+      "id": "demo-project-brief",
+      "title": "Project brief",
+      "order": 11,
+      "metadata": {
+        "templateType": "page",
+        "description": "What to make, who it's for, and how it's judged.",
+        "tags": ["project", "assignment", "rubric"]
+      }
+    },
+    {
+      "id": "demo-quote",
+      "title": "Pull quote",
+      "order": 12,
+      "metadata": {
+        "templateType": "area",
+        "description": "Set one line apart from the rest of the page.",
+        "tags": ["quote", "reading"]
+      }
+    }
+  ]
+}

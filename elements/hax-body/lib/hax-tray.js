@@ -803,10 +803,11 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
         .add-switch.templates {
           border-bottom: 1px solid var(--hax-ui-line);
         }
-        /* the Templates tab filter, under the switch */
+        /* the Templates tab filter, under the switch: a search box like the
+           Blocks tab's, and where it's kept under it */
         .template-filter {
           display: flex;
-          flex-wrap: wrap;
+          flex-direction: column;
           gap: var(--hax-ui-gap-md);
           padding: var(--hax-ui-gap-md) var(--hax-ui-gap-lg);
           border-bottom: 1px solid var(--hax-ui-line);
@@ -814,12 +815,66 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
         .template-filter[hidden] {
           display: none;
         }
-        .template-filter-text {
-          flex: 1 1 12em;
-          min-width: 0;
+        .template-filter simple-fields-field {
+          width: 100%;
+          margin: 0;
         }
-        .template-filter-source {
-          flex: 0 1 12em;
+        .template-filter-text {
+          padding: 0;
+          --simple-fields-font-size: var(--hax-ui-admin-font-size);
+          --simple-fields-color: var(--hax-ui-text);
+          --simple-fields-input-max-width: 100%;
+          --simple-fields-background-color: var(--hax-ui-surface);
+        }
+        .template-filter-text::part(field-main) {
+          gap: 0;
+        }
+        /* the placeholder names the search on screen; the label stays for
+           assistive tech */
+        .template-filter-text::part(label) {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          margin: -1px;
+          padding: 0;
+          overflow: hidden;
+          clip: rect(0 0 0 0);
+          white-space: nowrap;
+          border: 0;
+        }
+        .template-filter-text::part(field-main-inner) {
+          box-sizing: border-box;
+          display: flex;
+          align-items: center;
+          gap: var(--hax-ui-gap-md);
+          flex: 1 1 auto;
+          min-width: 0;
+          height: var(--hax-ui-row-height);
+          padding: 0 var(--hax-ui-gap-md);
+          border: 1px solid var(--hax-ui-line-strong);
+          border-radius: var(--hax-ui-radius);
+          background-color: var(--hax-ui-surface);
+        }
+        .template-filter-text::part(field-main-inner):focus-within {
+          border-color: var(--hax-ui-accent-strong);
+          outline: var(--hax-ui-focus-width) solid var(--hax-ui-focus);
+          outline-offset: 1px;
+        }
+        .template-filter-text::part(option-input) {
+          box-sizing: border-box;
+          flex: 1 1 auto;
+          width: 100%;
+          min-width: 0;
+          height: calc(var(--hax-ui-row-height) - 2px);
+          padding: 0;
+          border: 0;
+          outline: none;
+          background-color: transparent;
+          color: var(--hax-ui-text);
+        }
+        .template-filter-text::part(option-input)::placeholder {
+          color: var(--hax-ui-text-muted);
+          opacity: 1;
         }
         .templates-empty {
           margin: 0;
@@ -1962,7 +2017,7 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
   _renderTemplateFilter(hidden) {
     return html`<div class="template-filter" ?hidden="${hidden}">
       <simple-fields-field
-        class="hax-ui-simple-field compact template-filter-text"
+        class="template-filter-text"
         data-testid="hax-tray-template-filter"
         type="text"
         label="${this.t.filterTemplates}"
@@ -1979,7 +2034,8 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
       ${
         this._templateSources.length > 1
           ? html`<simple-fields-field
-              class="hax-ui-simple-field compact template-filter-source"
+              class="hax-ui-simple-field template-filter-source"
+              stacked
               data-testid="hax-tray-template-source"
               type="select"
               label="${this.t.templatesKeptIn}"
@@ -2047,7 +2103,7 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
     const sources = new Map();
     shown.forEach((stax) => {
       const details = stax.details || {};
-      const key = details.source || "builtin";
+      const key = (stax.templateRef && details.source) || "builtin";
       if (!sources.has(key)) {
         sources.set(
           key,

@@ -159,6 +159,16 @@ describe("hax-stax-browser", () => {
       );
     });
 
+    it("a design system's own templates count as built in", () => {
+      const ddd = {
+        index: 1,
+        stax: [],
+        details: { title: "Lecture", source: "ddd" },
+      };
+      expect(templateMatches(ddd, "", "builtin")).to.equal(true);
+      expect(templateMatches(ddd, "", "ddd")).to.equal(false);
+    });
+
     it("narrows to where it's kept; builtin is what HAX ships", () => {
       expect(
         titles(list.filter((s) => templateMatches(s, "", "site"))),
