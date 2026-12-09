@@ -218,6 +218,11 @@ const SimpleFieldsFieldBehaviors = function (SuperClass) {
             flex: 0 1 auto;
             min-width: 0;
           }
+          /* the wrapper around an input shrinks with the row, so a narrow
+             screen never pushes the value past the field's edge */
+          .field-main.row-layout .input-option {
+            min-width: 0;
+          }
           input {
             background-color: var(
               --simple-fields-background-color,
@@ -411,6 +416,7 @@ const SimpleFieldsFieldBehaviors = function (SuperClass) {
           .field-main.row-layout input[type="tel"],
           .field-main.row-layout input[type="url"],
           .field-main.row-layout input[type="search"] {
+            box-sizing: border-box;
             width: 100%;
             border-radius: var(--simple-fields-border-radius, 4px);
             min-width: var(--simple-fields-min-width, 0);

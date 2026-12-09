@@ -164,6 +164,23 @@ describe("haxcms-trace-player", () => {
     const summary = element.shadowRoot.querySelector(".summary").textContent;
     expect(summary).to.contain("nodejs 26.12.0 (server)");
     expect(summary).to.contain("via workbench 26.12.0");
+    expect(summary).not.to.contain("by an agent");
+  });
+
+  it("says when the request said an agent or a person drove it, and drops anything else", async () => {
+    element.traces = [{ ...before, actor: "agent" }];
+    await element.updateComplete;
+    expect(element.shadowRoot.querySelector(".summary").textContent).to.contain(
+      "via workbench 26.12.0, by an agent",
+    );
+    element.traces = [{ ...before, actor: "human" }];
+    await element.updateComplete;
+    expect(element.shadowRoot.querySelector(".summary").textContent).to.contain(
+      "by a person",
+    );
+    expect(normalizeTrace({ ...before, actor: "<b>robot</b>" }).actor).to.equal(
+      null,
+    );
   });
 
   it("steps forward and back, and says where it is", async () => {
@@ -267,6 +284,48 @@ describe("haxcms-trace-player", () => {
       await element.updateComplete;
       await expect(element).shadowDom.to.be.accessible();
     });
+  });
+});
+
+describe("haxcms-trace-player right to left", () => {
+  it("keeps the current event in view beside the lane labels, which sit on the right", async () => {
+    const many = {
+      ...before,
+      trace: "t-long",
+      events: Array.from({ length: 24 }, (_, i) => ({
+        seq: i,
+        ms: i,
+        kind: i === 0 ? "request" : i === 23 ? "response" : "hook",
+        ...(i > 0 && i < 23
+          ? { hook: `entity.before.update`, result: "ok", plugins: [] }
+          : {}),
+        ...(i === 0 || i === 23 ? { op: "saveOutline" } : {}),
+      })),
+    };
+    const wrap = await fixture(html`
+      <div dir="rtl" style="width: 420px">
+        <haxcms-trace-player
+          view="timeline"
+          .traces=${[many]}
+        ></haxcms-trace-player>
+      </div>
+    `);
+    const el = wrap.querySelector("haxcms-trace-player");
+    await el.updateComplete;
+    el.seek(18);
+    await el.updateComplete;
+    const lanes = el.shadowRoot.querySelector(".lanes-wrap");
+    const now = el.shadowRoot.querySelector('.ev[data-state="now"]');
+    await waitUntil(() => {
+      const r = now.getBoundingClientRect();
+      const w = lanes.getBoundingClientRect();
+      return r.left >= w.left - 1 && r.right <= w.right - 100;
+    }, "the current event is hidden under the labels or off screen");
+    const label = el.shadowRoot.querySelector(".lane-label");
+    expect(label.getBoundingClientRect().right).to.be.closeTo(
+      lanes.getBoundingClientRect().right,
+      24,
+    );
   });
 });
 
