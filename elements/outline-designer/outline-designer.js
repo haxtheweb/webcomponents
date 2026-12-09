@@ -106,11 +106,33 @@ const NUDGE_MS = 6000;
 // page is locked unless shortcut / lockable is false; icon and label (an
 // i18n key) may be functions of (item, locked); content items only show
 // when the page has contents and content ops are on; separator draws an hr
+// a lock keeps a page's title and content, not its place: moving stays on
+// (lockable: false), the same as the backends allow (haxtheweb/issues#3466)
 const PAGE_MENU_ITEMS = [
-  { value: "up", icon: HaxUiAdminIcons.moveUp, label: "moveUp" },
-  { value: "down", icon: HaxUiAdminIcons.moveDown, label: "moveDown" },
-  { value: "in", icon: "hax:outline-designer-indent", label: "indent" },
-  { value: "out", icon: "hax:outline-designer-outdent", label: "outdent" },
+  {
+    value: "up",
+    icon: HaxUiAdminIcons.moveUp,
+    label: "moveUp",
+    lockable: false,
+  },
+  {
+    value: "down",
+    icon: HaxUiAdminIcons.moveDown,
+    label: "moveDown",
+    lockable: false,
+  },
+  {
+    value: "in",
+    icon: "hax:outline-designer-indent",
+    label: "indent",
+    lockable: false,
+  },
+  {
+    value: "out",
+    icon: "hax:outline-designer-outdent",
+    label: "outdent",
+    lockable: false,
+  },
   {
     value: "edit-title",
     icon: HaxUiAdminIcons.edit,
@@ -1270,9 +1292,6 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
             touch-action: none;
             --simple-icon-width: var(--hax-ui-icon);
             --simple-icon-height: var(--hax-ui-icon);
-          }
-          li.item.locked .grip {
-            visibility: hidden;
           }
           /* touch rows keep the grip and the actions menu; adding a
              sub-page and the content structure live in that menu */
@@ -2767,7 +2786,7 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
         </button>
         <span class="trail">
           ${
-            locked
+            locked || this._atDeepestLevel(item.id)
               ? nothing
               : html`<button
                   type="button"
@@ -2814,7 +2833,10 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
                 value="${m.value}"
                 shortcut-label="${shortcut ? shortcut.label : nothing}"
                 key-shortcuts="${shortcut ? shortcut.aria : nothing}"
-                ?disabled="${m.lockable !== false && locked}"
+                ?disabled="${
+                  (m.lockable !== false && locked) ||
+                  (m.value === "add-child" && this._atDeepestLevel(item.id))
+                }"
                 icon="${pick(m.icon)}"
                 label="${this.t[pick(m.label)]}"
                 show-text-label
@@ -3701,6 +3723,11 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
     return height;
   }
 
+  // whether a page sits at the last level the outline allows (no sub-pages)
+  _atDeepestLevel(id) {
+    return this._levelOf(id) >= MAX_LEVELS;
+  }
+
   // whether putting page id inside parentId would nest part of its branch
   // past MAX_LEVELS, deeper than it sits now
   _tooDeepUnder(parentId, id) {
@@ -4518,10 +4545,7 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
   _moveByKeyboard(index, action, { fromMenu = false } = {}) {
     const item = this.items[index];
     if (!item) return;
-    if (this.isLocked(index)) {
-      this._sayLocked(index);
-      return;
-    }
+    // a locked page still moves; its title and content stay as they are
     const title = item.title;
     return this._withMotion(
       () => {
@@ -4590,6 +4614,12 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
     const parent = this.items[index];
     if (!parent || this.isLocked(index)) {
       if (parent) this._sayLocked(index);
+      return;
+    }
+    // the same cap saving keeps: a page at the last level takes no sub-page,
+    // said here instead of refused by the backend on save
+    if (this._atDeepestLevel(parent.id)) {
+      this.announceAction(this.t.tooDeep.replace("{max}", () => MAX_LEVELS));
       return;
     }
     if (this._blockedByDeleted(parent.id)) return;
@@ -5034,7 +5064,8 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
     if (!row) return;
     const id = row.getAttribute("data-item-id");
     const index = this.items.findIndex((i) => i.id === id);
-    if (index === -1 || this.isLocked(index)) return;
+    // a locked page can be dragged: a lock keeps title and content only
+    if (index === -1) return;
     const touch = e.pointerType === "touch";
     this._press = {
       id,
@@ -6040,8 +6071,11 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
   // operations that can be clicked individually per item
   itemOp(index, action) {
     if (index !== false && this.items[index] && action) {
-      // verify this is not locked
-      if (!this.items[index].metadata.locked) {
+      // a locked page refuses every action but moving and unlocking
+      if (
+        !this.items[index].metadata.locked ||
+        ["up", "down", "in", "out"].includes(action)
+      ) {
         switch (action) {
           // @note this will force reload which is not ideal but not that big a deal
           case "goto": {

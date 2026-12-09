@@ -362,12 +362,23 @@ describe("outline-designer data integrity", () => {
       expect(JSON.stringify(await saved(element))).to.equal(before);
     });
 
-    it("never changes a locked page", async () => {
+    it("never deletes or duplicates a locked page", async () => {
       const before = JSON.stringify(await saved(element));
-      for (const action of ["up", "down", "in", "out", "delete", "duplicate"]) {
+      for (const action of ["delete", "duplicate"]) {
         await run(() => element.itemOp(index(element, "D"), action));
       }
       expect(JSON.stringify(await saved(element))).to.equal(before);
+    });
+
+    it("moves a locked page and keeps its title, content and lock", async () => {
+      // a lock keeps title and content, not place (haxtheweb/issues#3466)
+      const before = (await saved(element)).find((i) => i.id === "D");
+      const items = await run(() => element.itemOp(index(element, "D"), "up"));
+      const moved = items.find((i) => i.id === "D");
+      expect(moved.title).to.equal(before.title);
+      expect(moved.contents).to.equal(before.contents);
+      expect(moved.metadata.locked).to.equal(true);
+      expect(moved.order).to.not.equal(before.order);
     });
 
     it("indents into the page above as its last child, with its sub-pages", async () => {
@@ -503,6 +514,33 @@ describe("outline-designer data integrity", () => {
       expect(JSON.stringify(await saved(element))).to.equal(before);
       expect(element.liveRegionText).to.equal(
         "Pages can be nested at most 10 levels deep.",
+      );
+    });
+
+    it("will not add a sub-page under a page at the tenth level", async () => {
+      // a chain under E, 10 levels deep in all (haxtheweb/issues#3466)
+      const chain = [];
+      let parent = "E";
+      for (let n = 2; n <= 10; n++) {
+        chain.push(page(`L${n}`, `L${n}`, parent, 0, n - 1));
+        parent = `L${n}`;
+      }
+      element.items = fixedItems().concat(chain);
+      original = JSON.parse(JSON.stringify(element.items));
+      await settle(element, 20);
+      const before = JSON.stringify(await saved(element));
+      await element.addChildItem(index(element, "L10"));
+      await settle(element);
+      expect(JSON.stringify(await saved(element))).to.equal(before);
+      expect(element.liveRegionText).to.equal(
+        "Pages can be nested at most 10 levels deep.",
+      );
+      // the row offers no Add sub-page there; one level up it still does
+      const row = (id) =>
+        element.shadowRoot.querySelector(`li[data-item-id="${id}"]`);
+      expect(row("L10").querySelector(".add-child-btn")).to.equal(null);
+      expect(row("L9").querySelector(".add-child-btn") === null).to.equal(
+        false,
       );
     });
 

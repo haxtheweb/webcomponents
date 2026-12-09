@@ -131,7 +131,7 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
       noTemplates:
         "No templates yet. Templates you or your site add will show up here.",
       saveTemplateHint:
-        "To save your own, select blocks in the Outline tab and choose Save as template.",
+        "To save your own, select blocks in the Structure tab and choose Save as template.",
       templateLoadFailed: "Couldn't load that template: {message}",
       filterTemplates: "Filter templates",
       templatesKeptIn: "Where it's kept",

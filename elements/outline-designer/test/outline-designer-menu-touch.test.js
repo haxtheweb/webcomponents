@@ -210,15 +210,15 @@ describe("outline-designer page actions menu", () => {
     expect(element.items.some((i) => i.delete)).to.equal(false);
   });
 
-  it("locks a page and disables everything but unlock and go to", async () => {
+  it("locks a page and disables everything but moving, unlock and go to", async () => {
     await choose("p2", "lock");
     expect(item(element, "p2").metadata.locked).to.equal(true);
     expect(menuItem("p2", "lock").getAttribute("label")).to.equal("Unlock");
+    // a lock keeps title and content, not place (haxtheweb/issues#3466)
+    ["up", "down", "in", "out"].forEach((value) => {
+      expect(menuItem("p2", value).hasAttribute("disabled")).to.equal(false);
+    });
     [
-      "up",
-      "down",
-      "in",
-      "out",
       "edit-title",
       "add",
       "add-child",
@@ -381,11 +381,12 @@ describe("outline-designer touch", () => {
     expect(ids(element)[0]).to.equal("p2");
   });
 
-  it("never picks up a locked page", async () => {
-    fingerDown("p3");
+  it("picks up a locked page: a lock keeps title and content, not place", async () => {
+    const from = fingerDown("p3");
     await wait(420);
-    expect(element._drag).to.equal(null);
-    fingerUp("p3", at(label("p3")));
+    expect(element._drag === null).to.equal(false);
+    fingerUp("p3", from);
+    await settle(element);
   });
 
   it("puts the row back when held and released in place", async () => {

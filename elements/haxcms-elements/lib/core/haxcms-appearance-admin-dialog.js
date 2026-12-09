@@ -809,6 +809,15 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
       this._applyThemeSettingsForm(cached);
       return;
     }
+    // a theme already found to have no settings form is not asked again
+    // while the dialog is open: each ask was a 404 (haxtheweb/issues#3466)
+    if (!this.__themesWithoutSettings) {
+      this.__themesWithoutSettings = new Set();
+    }
+    if (this.__themesWithoutSettings.has(themeElement)) {
+      this._applyThemeSettingsForm(null);
+      return;
+    }
     this._applyThemeSettingsForm(null);
     const form = themeElement
       ? await loadThemeSettingsForm(themeElement)
@@ -816,6 +825,9 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
     // a newer pick or a closed dialog wins
     if (request !== this.__themeSettingsRequest || !this.isConnected) {
       return;
+    }
+    if (themeElement && !form) {
+      this.__themesWithoutSettings.add(themeElement);
     }
     this.__themeSettingsForm = form;
     this._applyThemeSettingsForm(form);

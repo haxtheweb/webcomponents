@@ -129,6 +129,33 @@ describe("site template provider", () => {
     });
   });
 
+  it("update replaces the blocks and keeps the name, order and metadata", async () => {
+    answer = (name) =>
+      name === TEMPLATE_OPERATIONS.load
+        ? {
+            status: 200,
+            data: {
+              id: "t1",
+              title: "Kept name",
+              order: 2,
+              metadata: { templateType: "area", tags: ["a"] },
+              content: "<p>old</p>",
+            },
+          }
+        : { status: 200, data: { id: "t1" } };
+    const provider = createSiteTemplateProvider(labels);
+    await provider.update("site", "t1", { content: "<p>new</p>" });
+    const put = calls.find((c) => c.name === TEMPLATE_OPERATIONS.save);
+    expect(put.params).to.deep.equal({
+      type: "template",
+      key: "t1",
+      title: "Kept name",
+      order: 2,
+      metadata: { templateType: "area", tags: ["a"] },
+      content: "<p>new</p>",
+    });
+  });
+
   it("rejects with a message that can be shown", async () => {
     answer = () => ({
       status: 413,
@@ -169,6 +196,9 @@ describe("site template provider", () => {
     ]);
     expect(await provider.load("site", saved.id)).to.equal("<p>x</p>");
     await provider.rename("site", saved.id, "Columns");
+    expect((await provider.list())[0].title).to.equal("Columns");
+    await provider.update("site", saved.id, { content: "<p>y</p>" });
+    expect(await provider.load("site", saved.id)).to.equal("<p>y</p>");
     expect((await provider.list())[0].title).to.equal("Columns");
     await provider.remove("site", saved.id);
     expect(await provider.list()).to.deep.equal([]);
