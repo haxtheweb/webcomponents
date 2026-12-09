@@ -79,6 +79,8 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
       unpublishedChanges: "{count} unpublished",
       published: "Published",
       pageCheckNotRun: "Page check not run",
+      remixedFrom: "Remixed from {title}",
+      remixedFromDetail: "Remixed from {title} by {author}, {license}",
       runPageCheck: "Run page check",
       archived: "Archived",
       restore: "Restore",
@@ -127,7 +129,8 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
       /**
        * what needs attention on this site, from listSites
        * metadata.site.status (haxtheweb/issues#3455):
-       * { pageCheck: { state, fix, check }, publish: { changes } }
+       * { pageCheck: { state, fix, check }, publish: { changes },
+       *   remixedFrom: { title, source, author, license } }
        */
       status: { type: Object, attribute: false },
       /** an archived site: shown to restore, not to open */
@@ -637,6 +640,13 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
         .status li.not-run {
           color: var(--hax-ui-text-muted);
         }
+        /* a long title stays on one line; the full credit is its tooltip */
+        .status li.remix .words {
+          min-width: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
         .status simple-icon {
           --simple-icon-color: var(--hax-ui-text-muted);
           --simple-icon-width: 18px;
@@ -1031,6 +1041,20 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
             : this.t.pageCheckClear;
     }
     const changes = publish ? Number(publish.changes) || 0 : 0;
+    // the site it was remixed from (haxtheweb/issues#2743), shown as text
+    const remix =
+      s && s.remixedFrom && typeof s.remixedFrom.title === "string"
+        ? s.remixedFrom
+        : null;
+    const remixWords = remix
+      ? this.t.remixedFrom.replace("{title}", () => remix.title)
+      : "";
+    const remixDetail = remix
+      ? this.t.remixedFromDetail
+          .replace("{title}", () => remix.title)
+          .replace("{author}", () => String(remix.author || ""))
+          .replace("{license}", () => String(remix.license || ""))
+      : "";
     return html`<ul class="status" aria-label="${this.t.siteStatus}">
       ${
         this.archived
@@ -1051,6 +1075,16 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
           >${checkState ? renderDDDIndicator({ state: checkState }) : ""}</span
         >${checkWords}
       </li>
+      ${
+        remix
+          ? html`<li class="remix" title="${remixDetail}">
+              <span class="ddd-indicator-anchor"
+                ><simple-icon icon="hax:remix" aria-hidden="true"></simple-icon
+              ></span>
+              <span class="words">${remixWords}</span>
+            </li>`
+          : ""
+      }
       ${
         publish && !this.archived
           ? html`<li>
