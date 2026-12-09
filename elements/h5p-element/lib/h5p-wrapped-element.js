@@ -7,6 +7,7 @@ import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js"
 import { css, html, LitElement } from "lit";
 import { autorun, toJS } from "mobx";
 import "@haxtheweb/iframe-loader/iframe-loader.js";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 
 // wrapped implementation of h5p which is an iframe on the page
 // if we use this method then we can try and see if HAXcms is around
@@ -101,7 +102,7 @@ class H5pWrappedElement extends I18NMixin(LitElement) {
                 <div part="source-link">
                   <a
                     part="anchor"
-                    href="${this.__editLink}"
+                    href="${sanitizeURLValue(this.__editLink, "")}"
                     target="_blank"
                     rel="noopener"
                     >${this.t.editH5pSource}</a

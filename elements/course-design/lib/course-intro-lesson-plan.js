@@ -4,6 +4,7 @@
  */
 import { html, css } from "lit";
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 
 class CourseIntroLessonPlan extends DDD {
   static get properties() {
@@ -98,7 +99,7 @@ class CourseIntroLessonPlan extends DDD {
   }
   render() {
     return html`
-      <a id="container" href="${this.link}">
+      <a id="container" href="${sanitizeURLValue(this.link, "")}">
         <div id="title">${this.title}</div>
       </a>
     `;

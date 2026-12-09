@@ -13,6 +13,7 @@ import { DDDVariables } from "@haxtheweb/d-d-d/lib/DDDStyles.js";
 import { autorun, toJS } from "mobx";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 
 /**
  * `resume-theme`
@@ -669,7 +670,7 @@ export class ResumeTheme extends DDDSuper(HAXCMSLitElementTheme) {
                     </div>
                     <div class="contact-text">
                       <a
-                        href="${this.authorWebsite}"
+                        href="${sanitizeURLValue(this.authorWebsite, "")}"
                         target="_blank"
                         rel="noopener noreferrer"
                         part="contact-link"

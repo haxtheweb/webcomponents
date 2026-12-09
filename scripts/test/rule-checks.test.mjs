@@ -18,6 +18,7 @@ import {
   countRedIncorrect,
   countUndeclaredTracking,
   countLinkRewrites,
+  countUnguardedLinkHrefs,
   countStorageWrites,
   secretFindings,
   modelCallFindings,
@@ -568,4 +569,21 @@ test("demo-media: reads demoSchema literals out of code", () => {
   assert.equal(got.length, 1);
   assert.ok(got[0].startsWith("[{ tag"));
   assert.ok(got[0].endsWith("}]"));
+});
+
+test("link-hrefs: a link property bound straight to href counts", () => {
+  assert.equal(countUnguardedLinkHrefs('<a href="${this.link}">'), 1);
+  assert.equal(countUnguardedLinkHrefs("<a href=${this.slug}>"), 1);
+  assert.equal(
+    countUnguardedLinkHrefs(
+      '<a href="${this.homeLink}"></a><a href="${this.authorWebsite}"></a>',
+    ),
+    2,
+  );
+  assert.equal(
+    countUnguardedLinkHrefs('<a href="${sanitizeURLValue(this.link, "")}">'),
+    0,
+  );
+  assert.equal(countUnguardedLinkHrefs('<a href="${this._fileHref}">'), 0);
+  assert.equal(countUnguardedLinkHrefs('<a href="${this.linkable}">'), 0);
 });

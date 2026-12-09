@@ -15,6 +15,7 @@ import {
   XAPI_ACTIVITY_TYPES,
   XAPI_EXTENSIONS,
 } from "@haxtheweb/user-action/lib/xapi.js";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 /**
  * `media-image`
  * `A simple image presentaiton with minor documented options`
@@ -250,7 +251,7 @@ class MediaImage extends SchemaBehaviors(I18NMixin(DDD)) {
       ${
         this.link
           ? html`<a
-              href="${this.link}"
+              href="${sanitizeURLValue(this.link, "")}"
               aria-label="${
                 this.alt
                   ? nothing

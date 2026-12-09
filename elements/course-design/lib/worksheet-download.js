@@ -7,6 +7,7 @@ import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import { CourseDesignLinkRowStyles } from "./course-design-link-row-styles.js";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 
 export class WorksheetDownload extends I18NMixin(LitElement) {
   static get properties() {
@@ -116,7 +117,7 @@ export class WorksheetDownload extends I18NMixin(LitElement) {
       <div id="button_wrap">
         <a
           class="link-row"
-          href="${this.link}"
+          href="${sanitizeURLValue(this.link, "")}"
           target="_blank"
           download
           rel="noopener noreferrer"

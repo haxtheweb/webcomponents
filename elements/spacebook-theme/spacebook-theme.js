@@ -22,6 +22,7 @@ import { HAXCMSThemeParts } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXC
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NManagerStore } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 
 /**
  * @title Space Book
@@ -1002,7 +1003,10 @@ export class SpacebookTheme extends HAXCMSReadingSettingsMixin(
             <!-- Mobile site info (hidden on desktop) -->
             <div class="header-content">
               <haxcms-in-place address="site:title"
-                ><a href="${this.homeLink}" class="site-title-link">
+                ><a
+                  href="${sanitizeURLValue(this.homeLink, "")}"
+                  class="site-title-link"
+                >
                   <div>
                     <span class="site-title" data-in-place-text
                       >${siteTitle || this.t.siteTitle}</span

@@ -11,6 +11,7 @@ import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
 import { autorun, toJS } from "mobx";
 import { applyFromStore } from "@haxtheweb/haxcms-elements/lib/core/utils/storeApply.js";
 import { HAXCMSInPlaceDrafts } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSInPlaceDrafts.js";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 /**
  * `glossy-portfolio-header`
  *
@@ -346,7 +347,7 @@ export class GlossyPortfolioHeader extends HAXCMSInPlaceDrafts(
           <haxcms-in-place address="site:logo" .value="${this._savedLogo}">
             <a
               class="logo-link desktop"
-              href="${this.homeLink}"
+              href="${sanitizeURLValue(this.homeLink, "")}"
               aria-label="${this.t.siteNameHome.replace("{name}", () =>
                 store.manifest &&
                 store.manifest.metadata &&
@@ -390,7 +391,7 @@ export class GlossyPortfolioHeader extends HAXCMSInPlaceDrafts(
           <haxcms-in-place address="site:logo" .value="${this._savedLogo}">
             <a
               class="logo-link mobile"
-              href="${this.homeLink}"
+              href="${sanitizeURLValue(this.homeLink, "")}"
               aria-label="${this.t.siteNameHome.replace("{name}", () =>
                 store.manifest &&
                 store.manifest.metadata &&

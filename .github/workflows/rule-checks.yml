@@ -187,6 +187,16 @@ jobs:
           else
             node scripts/rule-checks.mjs link-rewrites
           fi
+      - name: Link properties guarded before href
+        if: always()
+        env:
+          BASE_REF: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}
+        run: |
+          if [ -n "$BASE_REF" ]; then
+            node scripts/rule-checks.mjs link-hrefs --base "$BASE_REF"
+          else
+            node scripts/rule-checks.mjs link-hrefs
+          fi
       - name: Browser settings in one place
         if: always()
         env:

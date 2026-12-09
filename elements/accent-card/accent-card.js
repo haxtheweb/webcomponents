@@ -9,6 +9,7 @@ import { DDDAccentStyles } from "@haxtheweb/d-d-d/lib/DDDAccent.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 /**
  * `accent-card`
  * @element accent-card
@@ -403,7 +404,7 @@ class AccentCard extends I18NMixin(IntersectionObserverMixin(DDD)) {
               this._opensNewTab()
                 ? html`
                     <a
-                      href="${this.link}"
+                      href="${sanitizeURLValue(this.link, "")}"
                       target="_blank"
                       rel="nofollow noopener"
                       part="link"

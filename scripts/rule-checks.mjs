@@ -77,6 +77,11 @@
  *     link-rewrites: no http link rewrite or upgrade-insecure-requests
  *       (RULES.md f54de8cb)
  *
+ *   node scripts/rule-checks.mjs link-hrefs [--base <ref>] [--update-baseline]
+ *     an element's own link property (link, homeLink, licenseLink,
+ *     authorWebsite, file, slug) goes through sanitizeURLValue() before an
+ *     href (SECURITY-AUDIT.md, URLs)
+ *
  *   node scripts/rule-checks.mjs preference-keys [--base <ref>] [--update-baseline]
  *     One place for browser settings (haxtheweb/issues#3454): counts, per
  *     element file, writes to localStorage (localStorage.setItem,
@@ -680,6 +685,18 @@ export function countLinkRewrites(text) {
   ).length;
 }
 
+/* ---------- link properties bound to href ---------- */
+// security (JS-URL): an element's own link property (link, homeLink,
+// licenseLink, authorWebsite, file, slug) written straight into an href can
+// carry javascript:. It goes through sanitizeURLValue() first.
+export function countUnguardedLinkHrefs(text) {
+  return (
+    text.match(
+      /\bhref=["']?\$\{\s*this\.(?:[A-Za-z0-9_]*(?:Link|Website)|link|website|file|slug)\s*\}/g,
+    ) || []
+  ).length;
+}
+
 /* ---------- Sensitive Data ---------- */
 // high-confidence secret shapes only: cloud keys, tokens and private keys
 const SECRETS = [
@@ -910,6 +927,13 @@ const COUNTED = {
     skip: /\.(min|umd)\.js$|\/lib\/[^/]*vendor|\/test\/|\/demo\//,
     noun: "http link rewrite(s) or upgrade-insecure-requests",
     fix: "keep authored links as written (praw RULES.md f54de8cb: authored http links keep working)",
+  },
+  "link-hrefs": {
+    globs: ["elements/*/*.js", "elements/*/lib/**/*.js"],
+    count: countUnguardedLinkHrefs,
+    skip: /\.(min|umd)\.js$|\/lib\/[^/]*vendor|\/test\/|\/demo\//,
+    noun: "link property bound straight to href",
+    fix: 'pass it through sanitizeURLValue(value, "") from @haxtheweb/utils/lib/url.js so javascript: never reaches an href (SECURITY-AUDIT.md, URLs)',
   },
 };
 const baselineFile = (name) => `scripts/${name}.baseline.json`;
