@@ -150,6 +150,13 @@ export class DddStepsListItem extends DDDSuper(LitElement) {
           padding: 0px;
         }
 
+        /* a flex item never shrinks below its widest unbreakable content
+           unless min-width is 0, so a long code-sample line would widen the
+           step past the page instead of scrolling inside its own block */
+        .step-content {
+          min-width: 0;
+        }
+
         .step-content div ::slotted(p) {
           padding: 0;
           margin: 0;
