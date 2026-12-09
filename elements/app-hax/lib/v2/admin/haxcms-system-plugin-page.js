@@ -202,6 +202,7 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
         }
         .form {
           display: grid;
+          grid-template-columns: minmax(0, 1fr);
           gap: var(--ddd-spacing-3);
           max-width: 640px;
         }
