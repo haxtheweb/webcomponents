@@ -80,9 +80,10 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
     this.__themesRegistryLoaded = false;
     this.__themePreviewSelection = null;
     this.__designSystems = {};
-    // the theme's own settings form (haxtheweb/issues#3467): which theme it
-    // belongs to, and its fields as this dialog names them
+    // the theme's own settings form (haxtheweb/issues#3467): the theme the
+    // group shows and the last form loaded
     this.__themeSettingsTheme = "";
+    this.__themeSettingsForm = null;
     this.__themeSettingsRequest = 0;
     this.t = this.t || {};
     this.t = {
@@ -122,6 +123,7 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
       changed: "changed",
       accentNone: "None",
       themeSettings: "{name} settings",
+      themeSettingsUnnamed: "Theme settings",
       themeSettingsDescription:
         "Options this theme offers. Each theme keeps its own, so switching themes and back keeps them.",
       themeSettingsNotSaved: "Theme settings were not saved: {message}",
@@ -796,10 +798,18 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
    * The theme's own settings as a group under Theme, for the theme chosen
    * now (haxtheweb/issues#3467). A theme without a settings form, or a
    * backend without theme settings, has no group. Each theme keeps its own
-   * values, so a theme picked here shows that theme's saved settings.
+   * values, so a theme picked here shows that theme's saved settings. The
+   * last form loaded is kept, so rebuilding the groups for the same theme
+   * puts it back at once (and keeps edits made while something else loaded).
    */
   async _loadThemeSettingsGroup(themeElement) {
     const request = ++this.__themeSettingsRequest;
+    const cached = this.__themeSettingsForm;
+    if (cached && cached.theme === themeElement) {
+      this._applyThemeSettingsForm(cached);
+      return;
+    }
+    this._applyThemeSettingsForm(null);
     const form = themeElement
       ? await loadThemeSettingsForm(themeElement)
       : null;
@@ -807,6 +817,12 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
     if (request !== this.__themeSettingsRequest || !this.isConnected) {
       return;
     }
+    this.__themeSettingsForm = form;
+    this._applyThemeSettingsForm(form);
+  }
+
+  /** put a theme's settings form (or none) into the groups and values */
+  _applyThemeSettingsForm(form) {
     const prefix = "themeSettings-";
     const groups = this.groups.filter((g) => g.key !== "themeSettings");
     Object.keys(this.values)
@@ -816,7 +832,7 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
         delete this.__baseline[key];
         delete this.__fieldValues[key];
       });
-    this.__themeSettingsTheme = form ? themeElement : "";
+    this.__themeSettingsTheme = form ? form.theme : "";
     if (form) {
       const fields = form.fields.map((field) => ({
         property: prefix + field.property,
@@ -842,12 +858,15 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
         this.values[field.property] = value;
         this.__baseline[field.property] = this._cloneData(value);
       });
-      const record = this.__themesRegistry[themeElement];
-      const name = (record && record.name) || themeElement;
+      // a site's own theme is not in the registry, so it has no name here
+      const record = this.__themesRegistry[form.theme];
       const at = groups.findIndex((g) => g.key === "theme");
       groups.splice(at + 1, 0, {
         key: "themeSettings",
-        label: this.t.themeSettings.replace("{name}", () => name),
+        label:
+          record && record.name
+            ? this.t.themeSettings.replace("{name}", () => record.name)
+            : this.t.themeSettingsUnnamed,
         icon: HaxUiAdminIcons.theme,
         description: this.t.themeSettingsDescription,
         open: true,
@@ -880,6 +899,15 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
     }
     try {
       const saved = await saveThemeSettingsValues(theme, values);
+      if (
+        this.__themeSettingsForm &&
+        this.__themeSettingsForm.theme === theme
+      ) {
+        this.__themeSettingsForm = {
+          ...this.__themeSettingsForm,
+          values: saved,
+        };
+      }
       group.fields.forEach((field) => {
         if (Object.prototype.hasOwnProperty.call(saved, field.setting)) {
           this.values[field.property] = saved[field.setting];
