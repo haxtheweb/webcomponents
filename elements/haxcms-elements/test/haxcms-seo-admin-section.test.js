@@ -52,6 +52,8 @@ const UNCHANGED_PAYLOAD = {
   authorWebsite2: "",
   pathauto: false,
   publishPagesOn: true,
+  // added with attribution opt in (haxtheweb/issues#2743); off by default
+  attribution: false,
 };
 
 const EDITED_PAYLOAD = Object.assign({}, UNCHANGED_PAYLOAD, {

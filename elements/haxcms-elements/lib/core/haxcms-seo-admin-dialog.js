@@ -11,6 +11,11 @@ import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js"
 import { autorun, toJS } from "mobx";
 import { licenseList } from "@haxtheweb/license-element/license-element.js";
 import {
+  fetchLineage,
+  shareAlike,
+  attributionOn,
+} from "@haxtheweb/haxcms-elements/lib/core/utils/site-lineage.js";
+import {
   HaxUiAdminStyles,
   HaxUiAdminIcons,
 } from "@haxtheweb/d-d-d/lib/HaxUiAdminStyles.js";
@@ -80,6 +85,13 @@ class HAXCMSSEOAdminDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
         "Check the box to hide unpublished pages",
       license: "License",
       licenseDescription: "License applied to your site content",
+      licenseShareAlike:
+        "This site is a remix of ShareAlike work: if you share it, use the same license and keep the credit to who made it.",
+      attribution: "Ask for credit when remixed",
+      attributionDescription:
+        "Remixes of this site keep the credit to who made it and its license, and show it at the bottom of their pages.",
+      attributionLocked:
+        "This site is a remix of work that asked for credit, so this stays on.",
       image: "Image",
       imageDescription: "Photo path or URL",
       name: "Name",
@@ -125,6 +137,11 @@ class HAXCMSSEOAdminDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
     this.inShell = false;
     this.__baseline = {};
     this.__manifestReaction = null;
+    // the site is a remix of ShareAlike work (its lineage, haxtheweb/issues#2743)
+    this.__shareAlike = false;
+    // the site holds a lineage, so its attribution stays on
+    this.__lineageHeld = false;
+    this.__lineageChecked = false;
   }
 
   connectedCallback() {
@@ -306,9 +323,21 @@ class HAXCMSSEOAdminDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
           {
             property: "manifest-license",
             title: this.t.license,
-            description: this.t.licenseDescription,
+            description: this.__shareAlike
+              ? `${this.t.licenseDescription}. ${this.t.licenseShareAlike}`
+              : this.t.licenseDescription,
             inputMethod: "select",
             options: options,
+            required: false,
+          },
+          {
+            property: "manifest-metadata-site-settings-attribution",
+            title: this.t.attribution,
+            description: this.__lineageHeld
+              ? this.t.attributionLocked
+              : this.t.attributionDescription,
+            inputMethod: "boolean",
+            locked: this.__lineageHeld,
             required: false,
           },
           {
@@ -538,6 +567,10 @@ class HAXCMSSEOAdminDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
     );
     values["manifest-metadata-site-settings-publishPagesOn"] =
       this._toBoolValue(publishPagesOn, true);
+    values["manifest-metadata-site-settings-attribution"] = this._toBoolValue(
+      siteSettings.attribution,
+      false,
+    );
     return values;
   }
 
@@ -556,6 +589,26 @@ class HAXCMSSEOAdminDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
     this.values = this._buildValueState(manifest);
     this.__baseline = this._cloneData(this.values);
     this._emitState();
+    if (attributionOn(manifest)) {
+      this._checkLineage();
+    }
+  }
+
+  // only a site with attribution on is asked for its lineage
+  // (haxtheweb/issues#2743): when it holds one, attribution stays on, and a
+  // remix of ShareAlike work says so where its license is chosen
+  _checkLineage() {
+    if (this.__lineageChecked) {
+      return;
+    }
+    this.__lineageChecked = true;
+    fetchLineage().then((entries) => {
+      this.__lineageHeld = entries.length > 0;
+      this.__shareAlike = shareAlike(entries);
+      if (this.__lineageHeld) {
+        this.groups = this._buildSeoGroups();
+      }
+    });
   }
 
   willUpdate(changedProperties) {
@@ -688,6 +741,10 @@ class HAXCMSSEOAdminDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
         this.values["manifest-metadata-site-settings-publishPagesOn"],
         true,
       ),
+      attribution: this._toBoolValue(
+        this.values["manifest-metadata-site-settings-attribution"],
+        false,
+      ),
     };
   }
 
@@ -808,6 +865,7 @@ class HAXCMSSEOAdminDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
               aria-checked="${value ? "true" : "false"}"
               aria-labelledby="${id}-label"
               aria-describedby="${id}-help"
+              ?disabled="${!!field.locked}"
               @click="${() => this._setValue(key, !value)}"
             ></button>
             <span aria-hidden="true">${value ? this.t.on : this.t.off}</span>
