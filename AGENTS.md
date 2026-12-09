@@ -20,6 +20,7 @@ https://github.com/haxtheweb/praw, and is read from there instead of being copie
 - What HAX is, pillars, and the repo map: <https://github.com/haxtheweb/praw/blob/main/what-is-hax.md>
 - Workflow skills: <https://github.com/haxtheweb/praw/tree/main/skills>; interface skills: <https://github.com/haxtheweb/create/tree/main/src/skills>
 - Machine-readable index: <https://raw.githubusercontent.com/haxtheweb/praw/main/llms.txt>
+- Decision records (each decision, why, and the options rejected): <https://github.com/haxtheweb/praw/blob/main/KNOWLEDGE.md>. The ones for this repo: [architecture and state](https://github.com/haxtheweb/praw/blob/main/KNOWLEDGE.md#architecture--state-management), [web components](https://github.com/haxtheweb/praw/blob/main/KNOWLEDGE.md#web-components), [design system](https://github.com/haxtheweb/praw/blob/main/KNOWLEDGE.md#design-system-ddd--simplecolors) and [build and workflow](https://github.com/haxtheweb/praw/blob/main/KNOWLEDGE.md#build--workflow); read them before changing that behavior
 - Work queue: <https://github.com/haxtheweb/issues> (`gh issue list --repo haxtheweb/issues`)
 - Prototyping HAXcms itself (whole sites, top bar, edit mode, admin, multipage flows), not a single element: use the [`haxcms-prototype`](https://github.com/haxtheweb/praw/tree/main/skills/haxcms-prototype) skill, which builds on the real system and checks against the haxcms-nodejs UI inventory; single elements stay with `hax-element-demo`
 - CLI options: `hax help`, `hax <command> --help`, or `man hax`
