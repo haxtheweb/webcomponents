@@ -165,7 +165,7 @@ class PdfBrowserViewer extends I18NMixin(LitElement) {
    * The file as a link target. security (JS-URL): javascript: and other
    * script schemes never reach an href; a PDF data url stays downloadable.
    */
-  get _fileHref() {
+  get _safeFileHref() {
     if (typeof this.file === "string" && PDF_DATA_URL.test(this.file.trim())) {
       return this.file.trim();
     }
@@ -236,7 +236,7 @@ class PdfBrowserViewer extends I18NMixin(LitElement) {
     >
       <p>
         ${this.notSupportedMessage}
-        <a href="${this._fileHref}">${this.notSupportedLinkMessage}</a>
+        <a href="${this._safeFileHref}">${this.notSupportedLinkMessage}</a>
       </p>
     </object>`;
   }
@@ -262,7 +262,7 @@ class PdfBrowserViewer extends I18NMixin(LitElement) {
       actions: this.file
         ? html`<a
               class="ddd-block-action"
-              href="${this._fileHref}"
+              href="${this._safeFileHref}"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="${this.t.openInNewTab}"
@@ -276,7 +276,7 @@ class PdfBrowserViewer extends I18NMixin(LitElement) {
               !this.card
                 ? html`<a
                     class="ddd-block-action"
-                    href="${this._fileHref}"
+                    href="${this._safeFileHref}"
                     download="${this._fileName || nothing}"
                     aria-label="${this.t.downloadPdf}"
                     title="${this.t.downloadPdf}"

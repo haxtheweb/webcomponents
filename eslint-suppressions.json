@@ -4,8 +4,23 @@
       "count": 2
     }
   },
+  "elements/a11y-media-player/a11y-media-player.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 2
+    }
+  },
   "elements/a11y-media-player/lib/a11y-media-play-button.js": {
     "eqeqeq": {
+      "count": 1
+    }
+  },
+  "elements/a11y-media-player/lib/a11y-media-youtube.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
+  "elements/a11y-menu-button/lib/a11y-menu-button-item.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
       "count": 1
     }
   },
@@ -27,6 +42,9 @@
   "elements/app-hax/app-hax.js": {
     "haxtheweb-leaks/autorun-in-constructor": {
       "count": 12
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 2
     }
   },
   "elements/app-hax/lib/app-hax-theme.js": {
@@ -40,6 +58,9 @@
   "elements/app-hax/lib/v2/AppHaxBackendAPI.js": {
     "haxtheweb-leaks/autorun-in-constructor": {
       "count": 2
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
     }
   },
   "elements/app-hax/lib/v2/AppHaxRouter.js": {
@@ -52,14 +73,52 @@
       "count": 1
     }
   },
+  "elements/app-hax/lib/v2/admin/haxcms-system-extend.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
+  "elements/app-hax/lib/v2/admin/haxcms-system-plugin-page.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
+  "elements/app-hax/lib/v2/admin/haxcms-system-settings.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 6
+    }
+  },
   "elements/app-hax/lib/v2/app-hax-darkmode-toggle.js": {
     "haxtheweb-leaks/autorun-in-constructor": {
+      "count": 1
+    }
+  },
+  "elements/app-hax/lib/v2/app-hax-getting-started.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
       "count": 1
     }
   },
   "elements/app-hax/lib/v2/app-hax-search-results.js": {
     "haxtheweb-leaks/autorun-in-constructor": {
       "count": 3
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
+  "elements/app-hax/lib/v2/app-hax-site-bar.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 4
+    }
+  },
+  "elements/app-hax/lib/v2/app-hax-site-creation-modal.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 2
+    }
+  },
+  "elements/app-hax/lib/v2/app-hax-site-details.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 2
     }
   },
   "elements/app-hax/lib/v2/app-hax-use-case-filter.js": {
@@ -70,9 +129,24 @@
       "count": 5
     }
   },
+  "elements/app-hax/lib/v2/app-hax-use-case.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
   "elements/app-hax/lib/v2/app-hax-user-access-modal.js": {
     "eqeqeq": {
       "count": 1
+    }
+  },
+  "elements/app-hax/lib/v2/app-hax-whats-new.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
+  "elements/author-card/author-card.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 2
     }
   },
   "elements/awesome-explosion/awesome-explosion.js": {
@@ -96,6 +170,9 @@
     },
     "haxtheweb-leaks/disposer-without-disconnect": {
       "count": 1
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 2
     }
   },
   "elements/bootstrap-theme/lib/BootstrapFooter.js": {
@@ -103,6 +180,14 @@
       "count": 1
     },
     "haxtheweb-leaks/disposer-without-disconnect": {
+      "count": 1
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 2
+    }
+  },
+  "elements/bootstrap-theme/lib/BootstrapStylesheetManager.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
       "count": 1
     }
   },
@@ -130,6 +215,9 @@
   "elements/citation-element/citation-element.js": {
     "eqeqeq": {
       "count": 1
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
     }
   },
   "elements/clean-one/clean-one.js": {
@@ -152,6 +240,9 @@
     },
     "haxtheweb-leaks/disposer-without-disconnect": {
       "count": 1
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 8
     }
   },
   "elements/clean-two/clean-two.js": {
@@ -178,6 +269,9 @@
   "elements/code-editor/lib/code-pen-button.js": {
     "eqeqeq": {
       "count": 2
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
     }
   },
   "elements/code-editor/lib/monaco-element/monaco-element.js": {
@@ -187,6 +281,16 @@
   },
   "elements/code-sample/code-sample.js": {
     "eqeqeq": {
+      "count": 1
+    }
+  },
+  "elements/collection-list/lib/collection-item.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
+  "elements/collection-list/lib/collection-row.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
       "count": 1
     }
   },
@@ -221,6 +325,14 @@
   "elements/course-design/lib/learning-component.js": {
     "eqeqeq": {
       "count": 1
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
+  "elements/course-design/lib/lrn-h5p.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
     }
   },
   "elements/course-model/course-model.js": {
@@ -231,6 +343,14 @@
   "elements/csv-render/csv-render.js": {
     "eqeqeq": {
       "count": 1
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
+  "elements/d-d-d/lib/DesignSystemManager.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
     }
   },
   "elements/d-d-d/lib/ddd-brochure-theme.js": {
@@ -239,11 +359,59 @@
     },
     "haxtheweb-leaks/disposer-without-disconnect": {
       "count": 1
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
+  "elements/d-d-d/lib/ddd-card.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
+  "elements/d-d-d/lib/fonts.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
+  "elements/discord-embed/discord-embed.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
     }
   },
   "elements/disqus-embed/lib/haxcms-site-disqus.js": {
     "haxtheweb-leaks/autorun-in-constructor": {
       "count": 4
+    }
+  },
+  "elements/documentation-player/documentation-player.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 6
+    }
+  },
+  "elements/doodle-board/lib/doodle-board-canvas.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
+  "elements/ecosystem-growth/ecosystem-growth.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 2
+    }
+  },
+  "elements/ecosystem-theme/ecosystem-theme.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 4
+    }
+  },
+  "elements/ecosystem-web/ecosystem-web.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 2
+    }
+  },
+  "elements/editable-table/lib/editable-table-behaviors.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
     }
   },
   "elements/editable-table/lib/editable-table-display.js": {
@@ -271,14 +439,37 @@
       "count": 1
     }
   },
+  "elements/enhanced-text/enhanced-text.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
   "elements/example-haxcms-theme/example-haxcms-theme.js": {
     "haxtheweb-leaks/autorun-in-constructor": {
+      "count": 1
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
+  "elements/file-system-broker/file-system-broker.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
       "count": 1
     }
   },
   "elements/full-width-image/full-width-image.js": {
     "eqeqeq": {
       "count": 1
+    }
+  },
+  "elements/git-corner/git-corner.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
+  "elements/github-preview/github-preview.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 3
     }
   },
   "elements/glossy-portfolio-theme/glossy-portfolio-theme.js": {
@@ -288,6 +479,9 @@
   },
   "elements/glossy-portfolio-theme/lib/glossy-portfolio-breadcrumb.js": {
     "eqeqeq": {
+      "count": 1
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
       "count": 1
     }
   },
@@ -303,6 +497,9 @@
   },
   "elements/glossy-portfolio-theme/lib/glossy-portfolio-header.js": {
     "haxtheweb-leaks/autorun-in-constructor": {
+      "count": 2
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
       "count": 2
     }
   },
@@ -320,6 +517,9 @@
     },
     "haxtheweb-leaks/disposer-without-disconnect": {
       "count": 1
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 3
     }
   },
   "elements/grade-book/lib/grade-book-lite.js": {
@@ -331,11 +531,17 @@
     },
     "haxtheweb-leaks/disposer-without-disconnect": {
       "count": 1
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 2
     }
   },
   "elements/grade-book/lib/grade-book-pop-up.js": {
     "haxtheweb-leaks/autorun-in-constructor": {
       "count": 1
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 2
     }
   },
   "elements/grade-book/lib/letter-grade.js": {
@@ -345,6 +551,11 @@
   },
   "elements/h-a-x/h-a-x.js": {
     "eqeqeq": {
+      "count": 1
+    }
+  },
+  "elements/hax-app-installer/hax-app-installer.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
       "count": 1
     }
   },
@@ -397,6 +608,11 @@
       "count": 2
     }
   },
+  "elements/hax-body/lib/hax-image-crop.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
   "elements/hax-body/lib/hax-map.js": {
     "haxtheweb-leaks/autorun-in-constructor": {
       "count": 2
@@ -416,6 +632,14 @@
     },
     "haxtheweb-leaks/live-document-parse": {
       "count": 1
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 6
+    }
+  },
+  "elements/hax-body/lib/hax-text-editor-toolbar.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 2
     }
   },
   "elements/hax-body/lib/hax-tray-button.js": {
@@ -449,6 +673,56 @@
       "count": 3
     },
     "haxtheweb-leaks/autorun-in-constructor": {
+      "count": 1
+    }
+  },
+  "elements/hax-consent-gate/hax-consent-gate.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
+  "elements/hax-marketing-theme/hax-marketing-theme.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 11
+    }
+  },
+  "elements/hax-marketing-theme/lib/hax-contributors.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
+  "elements/hax-marketing-theme/lib/hax-network-sites.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
+  "elements/hax-marketing-theme/lib/hax-platform-compare.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
+  "elements/hax-marketing-theme/lib/hax-reel.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
+  "elements/hax-marketing-theme/lib/hax-story-link.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
+  "elements/hax-network-bar/hax-network-bar.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 8
+    }
+  },
+  "elements/hax-network-bar/lib/hax-goggles-contribute.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
+  "elements/hax-network-bar/lib/hax-traveler-era.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
       "count": 1
     }
   },
@@ -505,6 +779,11 @@
       "count": 2
     }
   },
+  "elements/haxcms-elements/lib/core/haxcms-content-admin-dialog.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 3
+    }
+  },
   "elements/haxcms-elements/lib/core/haxcms-darkmode-toggle.js": {
     "haxtheweb-leaks/autorun-in-constructor": {
       "count": 1
@@ -515,9 +794,22 @@
       "count": 1
     }
   },
+  "elements/haxcms-elements/lib/core/haxcms-files-admin-dialog.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 3
+    }
+  },
   "elements/haxcms-elements/lib/core/haxcms-outline-editor-dialog.js": {
     "eqeqeq": {
       "count": 4
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
+  "elements/haxcms-elements/lib/core/haxcms-regions-admin.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
     }
   },
   "elements/haxcms-elements/lib/core/haxcms-site-builder.js": {
@@ -526,6 +818,9 @@
     },
     "haxtheweb-leaks/autorun-in-constructor": {
       "count": 3
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 2
     }
   },
   "elements/haxcms-elements/lib/core/haxcms-site-dashboard.js": {
@@ -542,6 +837,9 @@
     },
     "haxtheweb-leaks/autorun-in-constructor": {
       "count": 8
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 6
     }
   },
   "elements/haxcms-elements/lib/core/haxcms-site-editor.js": {
@@ -550,10 +848,16 @@
     },
     "haxtheweb-leaks/disposer-without-disconnect": {
       "count": 1
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
     }
   },
   "elements/haxcms-elements/lib/core/haxcms-site-router.js": {
     "haxtheweb-leaks/autorun-in-constructor": {
+      "count": 1
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
       "count": 1
     }
   },
@@ -563,6 +867,9 @@
     },
     "haxtheweb-leaks/autorun-in-constructor": {
       "count": 4
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 3
     }
   },
   "elements/haxcms-elements/lib/core/haxcms-toast.js": {
@@ -575,6 +882,16 @@
       "count": 1
     }
   },
+  "elements/haxcms-elements/lib/core/insights/haxcms-site-reports.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
+  "elements/haxcms-elements/lib/core/insights/learning-activity-report.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 3
+    }
+  },
   "elements/haxcms-elements/lib/core/micros/haxcms-button-add.js": {
     "eqeqeq": {
       "count": 2
@@ -585,9 +902,49 @@
       "count": 2
     }
   },
+  "elements/haxcms-elements/lib/core/themes/haxcms-json-theme.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
   "elements/haxcms-elements/lib/core/themes/haxcms-slide-theme.js": {
     "haxtheweb-leaks/disposer-without-disconnect": {
       "count": 1
+    }
+  },
+  "elements/haxcms-elements/lib/core/ui/haxcms-about-dialog-ui.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 3
+    }
+  },
+  "elements/haxcms-elements/lib/core/ui/haxcms-goggles-voice.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
+  "elements/haxcms-elements/lib/core/ui/haxcms-goggles.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 5
+    }
+  },
+  "elements/haxcms-elements/lib/core/ui/site-lost-page-lens.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 3
+    }
+  },
+  "elements/haxcms-elements/lib/core/ui/site-lost-page.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
+  "elements/haxcms-elements/lib/core/utils/ExportPageProgram.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
+  "elements/haxcms-elements/lib/core/utils/ExportSiteProgram.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 2
     }
   },
   "elements/haxcms-elements/lib/core/utils/HAXCMSMobileMenu.js": {
@@ -598,6 +955,16 @@
       "count": 1
     },
     "haxtheweb-leaks/disposer-without-disconnect": {
+      "count": 1
+    }
+  },
+  "elements/haxcms-elements/lib/core/utils/HAXCMSNavigationPreload.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
+  "elements/haxcms-elements/lib/core/utils/HAXCMSReadingSettingsMixin.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
       "count": 1
     }
   },
@@ -617,11 +984,54 @@
       "count": 1
     }
   },
+  "elements/haxcms-elements/lib/core/utils/HAXCMSWebMCP.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
+  "elements/haxcms-elements/lib/core/utils/PDFPageMixin.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
+  "elements/haxcms-elements/lib/core/utils/PrintBranchMixin.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 4
+    }
+  },
+  "elements/haxcms-elements/lib/core/utils/PrintProgram.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 5
+    }
+  },
+  "elements/haxcms-elements/lib/core/utils/UXStudyRecorder.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
+  "elements/haxcms-elements/lib/core/utils/haxcms-views-render-utility.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 6
+    }
+  },
+  "elements/haxcms-elements/lib/core/utils/page-content-html.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
+  "elements/haxcms-elements/lib/core/utils/site-skeleton-generator.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
   "elements/haxcms-elements/lib/development/haxcms-dev-theme.js": {
     "haxtheweb-leaks/autorun-in-constructor": {
       "count": 2
     },
     "haxtheweb-leaks/disposer-without-disconnect": {
+      "count": 1
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
       "count": 1
     }
   },
@@ -667,11 +1077,17 @@
   "elements/haxcms-elements/lib/ui-components/blocks/site-children-block.js": {
     "haxtheweb-leaks/disposer-without-disconnect": {
       "count": 1
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
     }
   },
   "elements/haxcms-elements/lib/ui-components/blocks/site-outline-block.js": {
     "eqeqeq": {
       "count": 4
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
     }
   },
   "elements/haxcms-elements/lib/ui-components/blocks/site-recent-content-block.js": {
@@ -687,6 +1103,16 @@
       "count": 3
     }
   },
+  "elements/haxcms-elements/lib/ui-components/lesson-overview/lesson-end-cap.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 3
+    }
+  },
+  "elements/haxcms-elements/lib/ui-components/lesson-overview/lesson-overview.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
   "elements/haxcms-elements/lib/ui-components/magic/active-when-visible.js": {
     "eqeqeq": {
       "count": 1
@@ -700,11 +1126,17 @@
   "elements/haxcms-elements/lib/ui-components/navigation/site-breadcrumb.js": {
     "eqeqeq": {
       "count": 1
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
     }
   },
   "elements/haxcms-elements/lib/ui-components/navigation/site-dot-indicator.js": {
     "eqeqeq": {
       "count": 2
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
     }
   },
   "elements/haxcms-elements/lib/ui-components/navigation/site-menu-button.js": {
@@ -713,6 +1145,9 @@
     },
     "haxtheweb-leaks/autorun-in-constructor": {
       "count": 3
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
     }
   },
   "elements/haxcms-elements/lib/ui-components/navigation/site-menu-content.js": {
@@ -731,6 +1166,19 @@
   "elements/haxcms-elements/lib/ui-components/navigation/site-top-menu.js": {
     "eqeqeq": {
       "count": 4
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
+  "elements/haxcms-elements/lib/ui-components/progress/learner-outline-progress.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 2
+    }
+  },
+  "elements/haxcms-elements/lib/ui-components/progress/my-learning.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 4
     }
   },
   "elements/haxcms-elements/lib/ui-components/query/site-query.js": {
@@ -740,6 +1188,11 @@
   },
   "elements/haxcms-elements/lib/ui-components/query/site-render-query.js": {
     "eqeqeq": {
+      "count": 1
+    }
+  },
+  "elements/haxcms-elements/lib/ui-components/routes/site-print-route.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
       "count": 1
     }
   },
@@ -758,6 +1211,11 @@
       "count": 1
     }
   },
+  "elements/haxcms-elements/lib/ui-components/site/site-print-button.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
   "elements/haxcms-elements/lib/ui-components/site/site-random-content.js": {
     "eqeqeq": {
       "count": 2
@@ -770,6 +1228,9 @@
   },
   "elements/haxcms-elements/lib/ui-components/site/site-rss-button.js": {
     "eqeqeq": {
+      "count": 2
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
       "count": 2
     }
   },
@@ -786,6 +1247,9 @@
   "elements/haxcms-elements/lib/ui-components/site/site-uuid-link.js": {
     "eqeqeq": {
       "count": 2
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
     }
   },
   "elements/haxma-theme/haxma-theme.js": {
@@ -793,6 +1257,9 @@
       "count": 3
     },
     "haxtheweb-leaks/disposer-without-disconnect": {
+      "count": 1
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
       "count": 1
     }
   },
@@ -802,6 +1269,9 @@
     },
     "haxtheweb-leaks/disposer-without-disconnect": {
       "count": 1
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 4
     }
   },
   "elements/hexagon-loader/hexagon-loader.js": {
@@ -814,6 +1284,16 @@
       "count": 2
     }
   },
+  "elements/ics-render/ics-render.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
+  "elements/image-inspector/image-inspector.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
   "elements/img-pan-zoom/img-pan-zoom.js": {
     "eqeqeq": {
       "count": 7
@@ -824,11 +1304,24 @@
       "count": 1
     }
   },
+  "elements/instructional-cadence/instructional-cadence.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
   "elements/journey-theme/journey-theme.js": {
     "haxtheweb-leaks/autorun-in-constructor": {
       "count": 5
     },
     "haxtheweb-leaks/disposer-without-disconnect": {
+      "count": 1
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 8
+    }
+  },
+  "elements/journey-theme/lib/journey-menu.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
       "count": 1
     }
   },
@@ -839,6 +1332,9 @@
   },
   "elements/journey-theme/lib/journey-topbar-theme.js": {
     "haxtheweb-leaks/autorun-in-constructor": {
+      "count": 1
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
       "count": 1
     }
   },
@@ -860,6 +1356,14 @@
   "elements/lazy-image-helpers/lazy-image-helpers.js": {
     "eqeqeq": {
       "count": 2
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 2
+    }
+  },
+  "elements/license-element/license-element.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 2
     }
   },
   "elements/link-card-theme/link-card-theme.js": {
@@ -868,6 +1372,14 @@
     },
     "haxtheweb-leaks/disposer-without-disconnect": {
       "count": 1
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 2
+    }
+  },
+  "elements/linkedin-embed/lib/linkedin-embed.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
     }
   },
   "elements/lorem-data/lib/lorem-data-behaviors.js": {
@@ -875,8 +1387,23 @@
       "count": 2
     }
   },
+  "elements/lorem-data/lorem-data.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
+  "elements/lrndesign-chart/lrndesign-chart.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
   "elements/lrs-elements/lib/lrs-emitter.js": {
     "eqeqeq": {
+      "count": 4
+    }
+  },
+  "elements/lti-launch/lti-launch.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
       "count": 4
     }
   },
@@ -888,6 +1415,16 @@
   "elements/map-menu/lib/map-menu-builder.js": {
     "eqeqeq": {
       "count": 2
+    }
+  },
+  "elements/map-menu/lib/map-menu-header.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
+  "elements/map-menu/lib/map-menu-item.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
     }
   },
   "elements/map-menu/lib/map-menu-submenu.js": {
@@ -905,6 +1442,11 @@
       "count": 1
     }
   },
+  "elements/material-theme/material-theme.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
   "elements/media-behaviors/media-behaviors.js": {
     "eqeqeq": {
       "count": 4
@@ -915,8 +1457,18 @@
       "count": 2
     }
   },
+  "elements/micro-game-base/lib/concept-map-game.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
   "elements/multiple-choice/lib/QuestionElement.js": {
     "eqeqeq": {
+      "count": 3
+    }
+  },
+  "elements/night-draft-theme/night-draft-theme.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
       "count": 3
     }
   },
@@ -957,11 +1509,17 @@
     },
     "haxtheweb-leaks/autorun-in-constructor": {
       "count": 1
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 2
     }
   },
   "elements/page-contents-menu/page-contents-menu.js": {
     "eqeqeq": {
       "count": 6
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
     }
   },
   "elements/page-flag/lib/page-flag-comment.js": {
@@ -974,14 +1532,29 @@
       "count": 3
     }
   },
+  "elements/papermod-theme/lib/homage-page-list.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
   "elements/parallax-image/parallax-image.js": {
     "eqeqeq": {
       "count": 1
     }
   },
+  "elements/pdf-browser-viewer/pdf-browser-viewer.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 2
+    }
+  },
   "elements/play-list/play-list.js": {
     "eqeqeq": {
       "count": 1
+    }
+  },
+  "elements/pocket-theme/pocket-theme.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 10
     }
   },
   "elements/polaris-theme/lib/polaris-flex-theme.js": {
@@ -1003,6 +1576,9 @@
   "elements/polaris-theme/lib/polaris-mark.js": {
     "eqeqeq": {
       "count": 5
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
     }
   },
   "elements/polaris-theme/polaris-theme.js": {
@@ -1044,11 +1620,17 @@
     },
     "haxtheweb-leaks/disposer-without-disconnect": {
       "count": 1
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 2
     }
   },
   "elements/retro-card/retro-card.js": {
     "eqeqeq": {
       "count": 3
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
     }
   },
   "elements/rich-text-editor/lib/buttons/rich-text-editor-source-code.js": {
@@ -1069,6 +1651,11 @@
   "elements/schema-behaviors/schema-behaviors.js": {
     "eqeqeq": {
       "count": 4
+    }
+  },
+  "elements/screen-recorder/screen-recorder.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
     }
   },
   "elements/self-check/self-check.js": {
@@ -1101,6 +1688,11 @@
       "count": 1
     }
   },
+  "elements/simple-cta/simple-cta.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
   "elements/simple-fields/lib/simple-fields-code.js": {
     "eqeqeq": {
       "count": 2
@@ -1126,6 +1718,11 @@
       "count": 1
     }
   },
+  "elements/simple-fields/lib/simple-login-camera.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
   "elements/simple-fields/lib/simple-tags.js": {
     "eqeqeq": {
       "count": 1
@@ -1143,6 +1740,11 @@
   },
   "elements/simple-icon-picker/simple-icon-picker.js": {
     "eqeqeq": {
+      "count": 1
+    }
+  },
+  "elements/simple-icon/lib/simple-icon-lite.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
       "count": 1
     }
   },
@@ -1196,9 +1798,17 @@
       "count": 6
     }
   },
+  "elements/slide-deck/slide-deck.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
   "elements/social-share-link/social-share-link.js": {
     "eqeqeq": {
       "count": 2
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
     }
   },
   "elements/sorting-question/lib/sorting-option.js": {
@@ -1216,6 +1826,14 @@
   },
   "elements/spotify-embed/spotify-embed.js": {
     "eqeqeq": {
+      "count": 1
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 2
+    }
+  },
+  "elements/stop-note/stop-note.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
       "count": 1
     }
   },
@@ -1235,6 +1853,11 @@
   "elements/super-daemon/super-daemon.js": {
     "eqeqeq": {
       "count": 6
+    }
+  },
+  "elements/tableau-embed/tableau-embed.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
     }
   },
   "elements/terrible-themes/lib/terrible-best-themes.js": {
@@ -1296,6 +1919,9 @@
     },
     "haxtheweb-leaks/disposer-without-disconnect": {
       "count": 1
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 2
     }
   },
   "elements/twitter-embed/lib/twitter-embed-vanilla.js": {
@@ -1321,6 +1947,11 @@
       "count": 1
     }
   },
+  "elements/uswds-theme/uswds-theme.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
   "elements/utils/lib/object-path.js": {
     "eqeqeq": {
       "count": 1
@@ -1336,6 +1967,16 @@
       "count": 21
     }
   },
+  "elements/vcf-render/vcf-render.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 2
+    }
+  },
+  "elements/vhs-blog-theme/vhs-blog-theme.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 3
+    }
+  },
   "elements/video-player/lib/lecture-player.js": {
     "eqeqeq": {
       "count": 1
@@ -1344,11 +1985,32 @@
   "elements/video-player/video-player.js": {
     "eqeqeq": {
       "count": 6
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
+  "elements/vocab-term/vocab-term.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 2
+    }
+  },
+  "elements/webawesome-theme/webawesome-theme.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
     }
   },
   "elements/wikipedia-query/wikipedia-query.js": {
     "eqeqeq": {
       "count": 1
+    },
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 1
+    }
+  },
+  "elements/writing-theme/writing-theme.js": {
+    "haxtheweb-url/unsanitized-url-sink": {
+      "count": 7
     }
   },
   "elements/wysiwyg-hax/wysiwyg-hax.js": {

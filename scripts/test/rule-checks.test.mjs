@@ -584,6 +584,6 @@ test("link-hrefs: a link property bound straight to href counts", () => {
     countUnguardedLinkHrefs('<a href="${sanitizeURLValue(this.link, "")}">'),
     0,
   );
-  assert.equal(countUnguardedLinkHrefs('<a href="${this._fileHref}">'), 0);
+  assert.equal(countUnguardedLinkHrefs('<a href="${this._safeFileHref}">'), 0);
   assert.equal(countUnguardedLinkHrefs('<a href="${this.linkable}">'), 0);
 });
