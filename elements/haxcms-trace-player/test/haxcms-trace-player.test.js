@@ -164,6 +164,23 @@ describe("haxcms-trace-player", () => {
     const summary = element.shadowRoot.querySelector(".summary").textContent;
     expect(summary).to.contain("nodejs 26.12.0 (server)");
     expect(summary).to.contain("via workbench 26.12.0");
+    expect(summary).not.to.contain("by an agent");
+  });
+
+  it("says when the request said an agent or a person drove it, and drops anything else", async () => {
+    element.traces = [{ ...before, actor: "agent" }];
+    await element.updateComplete;
+    expect(element.shadowRoot.querySelector(".summary").textContent).to.contain(
+      "via workbench 26.12.0, by an agent",
+    );
+    element.traces = [{ ...before, actor: "human" }];
+    await element.updateComplete;
+    expect(element.shadowRoot.querySelector(".summary").textContent).to.contain(
+      "by a person",
+    );
+    expect(normalizeTrace({ ...before, actor: "<b>robot</b>" }).actor).to.equal(
+      null,
+    );
   });
 
   it("steps forward and back, and says where it is", async () => {

@@ -27,7 +27,7 @@ export const TRACE_TIMING_FIELDS = ["ms", "waitedMs"];
 
 /**
  * One trace from whatever it was given, as
- * { id, origin, site, haxcms, caller, events }. Events are sorted by seq and
+ * { id, origin, site, haxcms, caller, actor, events }. Events are sorted by seq and
  * only known kinds are kept. `n` names a trace that has no id of its own.
  * @param {object|Array} raw a spec/06 export line, or a bare events array
  * @param {number} n position, for the fallback id
@@ -48,6 +48,8 @@ export function normalizeTrace(raw, n = 0) {
     site: t.site ? String(t.site) : "",
     haxcms: obj(t.haxcms),
     caller: obj(t.caller),
+    // who the request said drove it (spec/06, Where it came from): agent or human, anything else dropped
+    actor: t.actor === "agent" || t.actor === "human" ? t.actor : null,
     events,
   };
 }
