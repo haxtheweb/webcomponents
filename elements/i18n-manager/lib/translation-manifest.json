@@ -1,8 +1,8 @@
 {
   "_meta": {
-    "elementsScanned": 264,
-    "elementsWithTranslations": 191,
-    "translationFilesFound": 54074,
+    "elementsScanned": 273,
+    "elementsWithTranslations": 193,
+    "translationFilesFound": 54076,
     "languagesSupported": [
       "af",
       "am",
@@ -319,7 +319,8 @@
       "zh",
       "zu"
     ],
-    ["ar", "en", "es", "hi", "zh"]
+    ["ar", "en", "es", "hi", "zh"],
+    ["en"]
   ],
   "manifest": {
     "a.haxProperties": 0,
@@ -570,6 +571,7 @@
     "haxcms-theme-picker": 1,
     "haxcms-theme-preview-panel": 1,
     "haxcms-toast": 1,
+    "haxcms-trace-player": 3,
     "haxcms-tracking-lens": 1,
     "haxcms-views-admin-dialog": 1,
     "haxma-theme": 1,
@@ -837,6 +839,7 @@
     "video.haxProperties": 0,
     "vocab-term": 1,
     "vocab-term.haxProperties": 0,
+    "voice-commands": 3,
     "voice-recorder": 1,
     "web-baseline-status.haxProperties": 0,
     "webawesome-theme": 1,

@@ -698,3 +698,39 @@ describe("AppHaxSiteBars view transition preview", () => {
     expect(el.viewTransitionPreview()).to.equal(null);
   });
 });
+
+describe("AppHaxSiteBars remixed from (haxtheweb/issues#2743)", () => {
+  it("shows the site it was remixed from as text, with the full credit as its tooltip", async () => {
+    const { fixture: fx, html: h } = await import("@open-wc/testing");
+    const el = await fx(h`<app-hax-site-bar
+      .status=${{
+        remixedFrom: {
+          title: "Intro <b>to</b> the Web",
+          source: "https://course.example.edu/intro/",
+          author: "Example University",
+          license: "CC-BY-SA-4.0",
+        },
+      }}
+    ></app-hax-site-bar>`);
+    const row = el.shadowRoot.querySelector(".status li.remix");
+    expect(row).to.not.equal(null);
+    expect(row.textContent).to.contain("Remixed from Intro <b>to</b> the Web");
+    expect(row.querySelector("b")).to.equal(null);
+    expect(row.querySelector("simple-icon").getAttribute("icon")).to.equal(
+      "hax:remix",
+    );
+    expect(row.getAttribute("title")).to.equal(
+      "Remixed from Intro <b>to</b> the Web by Example University, CC-BY-SA-4.0",
+    );
+    // the page check line is still there
+    expect(el.shadowRoot.querySelectorAll(".status li").length).to.equal(2);
+  });
+
+  it("has no remix line for a site that wasn't remixed", async () => {
+    const { fixture: fx, html: h } = await import("@open-wc/testing");
+    const el = await fx(h`<app-hax-site-bar
+      .status=${{ pageCheck: { state: "clear" } }}
+    ></app-hax-site-bar>`);
+    expect(el.shadowRoot.querySelector(".status li.remix")).to.equal(null);
+  });
+});
