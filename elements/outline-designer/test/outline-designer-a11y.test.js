@@ -406,8 +406,10 @@ describe("outline-designer accessibility", () => {
     });
 
     it("says why a locked page cannot change", async () => {
+      // a locked page still moves (haxtheweb/issues#3466); renaming it is
+      // what the lock refuses
       pageLi(element, "p3").focus();
-      keydown(pageLi(element, "p3"), "ArrowUp", { altKey: true });
+      keydown(pageLi(element, "p3"), "F2");
       await settle(element);
       expect(element.liveRegionText).to.equal(
         "Locked Page is locked. Unlock it to change it.",

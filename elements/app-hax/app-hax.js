@@ -1924,10 +1924,15 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
         typeof api.makeCall === "function" &&
         (typeof api.supportsCall !== "function" ||
           api.supportsCall("getSitesList"));
+      // wait for session rehydration (connection-test) to finish: until it
+      // answers, the request tokens the sites list needs are not set yet and
+      // every try was refused with a 403 (haxtheweb/issues#3466)
+      const authTesting = toJS(store.authTesting);
       if (
         toJS(store.appReady) &&
         canListSites &&
         toJS(store.isLoggedIn) &&
+        !authTesting &&
         toJS(store.refreshSiteList)
       ) {
         // Need this for the auto run when testing new user
@@ -1944,7 +1949,7 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       } else if (
         toJS(store.appReady) &&
         !toJS(store.isLoggedIn) &&
-        !toJS(store.authTesting)
+        !authTesting
       ) {
         this.login();
       }

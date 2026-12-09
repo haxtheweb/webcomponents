@@ -281,6 +281,8 @@
   "auditLinkName": "Link has no text",
   "noResultsTry": "Try",
   "noResultsTryWords": "page, structure, settings",
+  "noResultsTryWordsEditing": "heading, image, structure",
+  "pageBlockStructure": "Structure: blocks on this page",
   "expectingToSeeAnOptionMerlinDidntProvide": "Expecting to see an option that isn't here?",
   "flagItWithTheGoggles": "Put on the goggles and flag where you expected it",
   "makeASuggestionToImproveResults": "Make a suggestion to improve results",

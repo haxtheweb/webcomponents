@@ -118,6 +118,14 @@ class HaxMap extends I18NMixin(SimpleColors) {
         .template-form simple-fields-field {
           margin: 0;
         }
+        .template-form simple-fields-field[hidden] {
+          display: none;
+        }
+        .template-replace-note {
+          margin: 0;
+          color: var(--hax-ui-text-muted);
+          font-size: var(--hax-ui-admin-font-size-xs);
+        }
         .template-form .form-actions {
           display: flex;
           flex-wrap: wrap;
@@ -602,6 +610,10 @@ class HaxMap extends I18NMixin(SimpleColors) {
       templateSaved: "Saved {title} to {where}",
       templateSaveFailed: "Couldn't save the template: {message}",
       templateEmpty: "There's nothing to save yet",
+      saveTemplateTo: "Save to",
+      newTemplate: "A new template",
+      replaceTemplateBlocks: "Replaces the blocks in {title}; its name stays",
+      templateUpdated: "Updated the blocks in {title}",
     };
     this.registerLocalization({
       context: this,
@@ -1559,6 +1571,7 @@ class HaxMap extends I18NMixin(SimpleColors) {
     }
     const count =
       form.templateType === "area" ? this._templateNodes(selected).length : 0;
+    const replacing = this._templateTarget(form);
     const heading =
       form.templateType === "page"
         ? this.t.savePageTitle
@@ -1572,8 +1585,37 @@ class HaxMap extends I18NMixin(SimpleColors) {
       @keydown="${this._templateFormKey}"
     >
       <h3>${heading}</h3>
+      ${
+        form.existing && form.existing.length
+          ? html`<simple-fields-field
+              class="hax-ui-simple-field"
+              type="select"
+              label="${this.t.saveTemplateTo}"
+              data-testid="hax-map-save-template-target"
+              .value="${form.target}"
+              .itemsList="${[{ value: "", text: this.t.newTemplate }].concat(
+                form.existing.map((item) => ({
+                  value: `${item.scope}|${item.id}`,
+                  text: item.title,
+                })),
+              )}"
+              @value-changed="${(e) =>
+                this._setTemplateForm("target", e.detail.value)}"
+            ></simple-fields-field>`
+          : nothing
+      }
+      ${
+        replacing
+          ? html`<p class="template-replace-note">
+              ${this._format(this.t.replaceTemplateBlocks, {
+                title: replacing.title,
+              })}
+            </p>`
+          : nothing
+      }
       <simple-fields-field
         id="templatename"
+        ?hidden="${!!replacing}"
         class="hax-ui-simple-field"
         type="text"
         label="${this.t.templateName}"
@@ -1585,6 +1627,7 @@ class HaxMap extends I18NMixin(SimpleColors) {
       <simple-fields-field
         class="hax-ui-simple-field"
         type="textarea"
+        ?hidden="${!!replacing}"
         label="${this.t.templateDescription}"
         maxlength="500"
         .value="${form.description}"
@@ -1592,7 +1635,7 @@ class HaxMap extends I18NMixin(SimpleColors) {
           this._setTemplateForm("description", e.detail.value)}"
       ></simple-fields-field>
       ${
-        form.scopes.length > 1
+        form.scopes.length > 1 && !replacing
           ? html`<simple-fields-field
               class="hax-ui-simple-field"
               type="select"
@@ -1614,8 +1657,8 @@ class HaxMap extends I18NMixin(SimpleColors) {
           data-testid="hax-map-save-template-confirm"
           ?disabled="${
             form.busy ||
-            String(form.title || "").trim() === "" ||
-            !form.scope ||
+            (!replacing &&
+              (String(form.title || "").trim() === "" || !form.scope)) ||
             (form.templateType === "area" && count === 0)
           }"
         >
@@ -1664,11 +1707,24 @@ class HaxMap extends I18NMixin(SimpleColors) {
     } catch {
       scopes = [];
     }
+    // saved templates this form can put the blocks into instead of a new
+    // one (haxtheweb/issues#3466); a provider that can't update offers none
+    let existing = [];
+    if (typeof provider.update === "function") {
+      try {
+        existing = (await provider.list()) || [];
+      } catch {
+        existing = [];
+      }
+    }
     this._disarmDelete();
     this.__templateForm = {
       templateType: templateType === "page" ? "page" : "area",
       title: "",
       description: "",
+      // "" makes a new template; "<scope>|<id>" replaces that one's blocks
+      target: "",
+      existing,
       scopes,
       // the first scope the provider offers is the default (My templates)
       scope: scopes.length > 0 ? scopes[0].scope : "",
@@ -1727,11 +1783,50 @@ class HaxMap extends I18NMixin(SimpleColors) {
     }
     return content.trim();
   }
+  /** The saved template this form replaces the blocks of, or null */
+  _templateTarget(form) {
+    if (!form || !form.target || !Array.isArray(form.existing)) {
+      return null;
+    }
+    return (
+      form.existing.find(
+        (item) => `${item.scope}|${item.id}` === form.target,
+      ) || null
+    );
+  }
   async _saveTemplateSubmit(e) {
     e.preventDefault();
     const form = this.__templateForm;
     const provider = HAXStore.templateProvider;
     if (!form || form.busy || !provider) {
+      return;
+    }
+    const replacing = this._templateTarget(form);
+    if (replacing) {
+      this._setTemplateBusy(true);
+      try {
+        const content = await this._templateContent(form.templateType);
+        if (content === "") {
+          this.status = this.t.templateEmpty;
+          this._setTemplateBusy(false);
+          return;
+        }
+        await provider.update(replacing.scope, replacing.id, {
+          content,
+          metadata: { templateType: form.templateType },
+        });
+        this.status = this._format(this.t.templateUpdated, {
+          title: replacing.title,
+        });
+        this.__templateForm = null;
+        HAXStore.templatesChanged();
+        this.requestUpdate();
+      } catch (err) {
+        this.status = this._format(this.t.templateSaveFailed, {
+          message: err && err.message ? err.message : "",
+        });
+        this._setTemplateBusy(false);
+      }
       return;
     }
     const title = String(form.title || "").trim();

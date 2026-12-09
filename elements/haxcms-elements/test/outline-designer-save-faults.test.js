@@ -376,6 +376,31 @@ describe("outline-designer Save Outline under injected faults", () => {
     await expectRetrySendsEverything(intended);
   });
 
+  it("400 refusal the server explains: its message alone, changes kept", async () => {
+    // the depth cap (haxtheweb/issues#3466): the number means nothing to
+    // the person who asked; the message says what to change
+    const intended = await editOutline();
+    answers.push(() =>
+      Promise.resolve(
+        jsonResponse(400, {
+          status: 400,
+          data: {
+            message: "Pages can be nested at most 10 levels deep",
+            code: "OUTLINE_TOO_DEEP",
+            params: { max: "10" },
+          },
+        }),
+      ),
+    );
+    await clickSave();
+    await expectFailedSaveKeptEverything(intended);
+    const danger = dangerToasts();
+    expect(danger.length).to.equal(1);
+    expect(danger[0].text).to.contain("10 levels deep");
+    expect(danger[0].text).to.not.contain("400");
+    await expectRetrySendsEverything(intended);
+  });
+
   it("500 with a non-JSON body (proxy error page): still a readable error", async () => {
     const intended = await editOutline();
     answers.push(() =>

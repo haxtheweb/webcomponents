@@ -192,6 +192,31 @@ export function createSiteTemplateProvider(labels = {}, messages = {}) {
         failed,
       );
     },
+    /**
+     * New blocks for a saved template; its name, order and the rest of its
+     * details stay. The backend sanitizes the HTML.
+     */
+    async update(scope, id, { content, metadata } = {}) {
+      const record = await call(
+        TEMPLATE_OPERATIONS.load,
+        getParams({ key: id }, scope),
+        scope,
+        failed,
+      );
+      return call(
+        TEMPLATE_OPERATIONS.save,
+        {
+          type: TYPE,
+          key: id,
+          title: record.title,
+          order: record.order || 0,
+          metadata: Object.assign({}, record.metadata || {}, metadata || {}),
+          content: typeof content === "string" ? content : "",
+        },
+        scope,
+        failed,
+      );
+    },
     async remove(scope, id) {
       await call(
         TEMPLATE_OPERATIONS.remove,
@@ -250,6 +275,12 @@ export function createMemoryTemplateProvider(label = "This demo") {
     async rename(_scope, id, title) {
       const record = find(id);
       record.title = title;
+      return Object.assign({}, record);
+    },
+    async update(_scope, id, { content, metadata } = {}) {
+      const record = find(id);
+      record.content = typeof content === "string" ? content : "";
+      record.metadata = Object.assign({}, record.metadata, metadata || {});
       return Object.assign({}, record);
     },
     async remove(_scope, id) {

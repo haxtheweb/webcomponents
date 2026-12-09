@@ -56,10 +56,10 @@
     "c2": {
       "menu": "accent-color=\"grey\" class=\"actions-menu\" data-item-index=\"3\" title=\"Page Actions\"",
       "items": [
-        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" disabled=\"\" icon-position=\"left\" icon=\"hax:admin-move-up\" key-shortcuts=\"Alt+ArrowUp\" label=\"Move up\" role=\"menuitem\" shortcut-label=\"Alt↑\" show-text-label=\"\" value=\"up\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowUp\" aria-label=\"Move up\" class=\"simple-toolbar-button\" disabled=\"\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:admin-move-up\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Move up</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt↑</kbd></button>)</simple-toolbar-button>",
-        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" disabled=\"\" icon-position=\"left\" icon=\"hax:admin-move-down\" key-shortcuts=\"Alt+ArrowDown\" label=\"Move down\" role=\"menuitem\" shortcut-label=\"Alt↓\" show-text-label=\"\" value=\"down\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowDown\" aria-label=\"Move down\" class=\"simple-toolbar-button\" disabled=\"\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:admin-move-down\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Move down</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt↓</kbd></button>)</simple-toolbar-button>",
-        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" disabled=\"\" icon-position=\"left\" icon=\"hax:outline-designer-indent\" key-shortcuts=\"Alt+ArrowRight\" label=\"Indent\" role=\"menuitem\" shortcut-label=\"Alt→\" show-text-label=\"\" value=\"in\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowRight\" aria-label=\"Indent\" class=\"simple-toolbar-button\" disabled=\"\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:outline-designer-indent\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Indent</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt→</kbd></button>)</simple-toolbar-button>",
-        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" disabled=\"\" icon-position=\"left\" icon=\"hax:outline-designer-outdent\" key-shortcuts=\"Alt+ArrowLeft\" label=\"Outdent\" role=\"menuitem\" shortcut-label=\"Alt←\" show-text-label=\"\" value=\"out\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowLeft\" aria-label=\"Outdent\" class=\"simple-toolbar-button\" disabled=\"\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:outline-designer-outdent\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Outdent</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt←</kbd></button>)</simple-toolbar-button>",
+        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" icon-position=\"left\" icon=\"hax:admin-move-up\" key-shortcuts=\"Alt+ArrowUp\" label=\"Move up\" role=\"menuitem\" shortcut-label=\"Alt↑\" show-text-label=\"\" value=\"up\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowUp\" aria-label=\"Move up\" class=\"simple-toolbar-button\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:admin-move-up\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Move up</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt↑</kbd></button>)</simple-toolbar-button>",
+        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" icon-position=\"left\" icon=\"hax:admin-move-down\" key-shortcuts=\"Alt+ArrowDown\" label=\"Move down\" role=\"menuitem\" shortcut-label=\"Alt↓\" show-text-label=\"\" value=\"down\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowDown\" aria-label=\"Move down\" class=\"simple-toolbar-button\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:admin-move-down\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Move down</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt↓</kbd></button>)</simple-toolbar-button>",
+        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" icon-position=\"left\" icon=\"hax:outline-designer-indent\" key-shortcuts=\"Alt+ArrowRight\" label=\"Indent\" role=\"menuitem\" shortcut-label=\"Alt→\" show-text-label=\"\" value=\"in\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowRight\" aria-label=\"Indent\" class=\"simple-toolbar-button\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:outline-designer-indent\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Indent</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt→</kbd></button>)</simple-toolbar-button>",
+        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" icon-position=\"left\" icon=\"hax:outline-designer-outdent\" key-shortcuts=\"Alt+ArrowLeft\" label=\"Outdent\" role=\"menuitem\" shortcut-label=\"Alt←\" show-text-label=\"\" value=\"out\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowLeft\" aria-label=\"Outdent\" class=\"simple-toolbar-button\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:outline-designer-outdent\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Outdent</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt←</kbd></button>)</simple-toolbar-button>",
         "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" autofocus=\"\" data-menu-role=\"\" disabled=\"\" icon-position=\"left\" icon=\"hax:admin-edit\" key-shortcuts=\"F2\" label=\"Edit title\" role=\"menuitem\" shortcut-label=\"F2\" show-text-label=\"\" value=\"edit-title\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"F2\" aria-label=\"Edit title\" class=\"simple-toolbar-button\" disabled=\"\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:admin-edit\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Edit title</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">F2</kbd></button>)</simple-toolbar-button>",
         "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" disabled=\"\" icon-position=\"left\" icon=\"hax:add-page\" key-shortcuts=\"Control+Enter\" label=\"Add page\" role=\"menuitem\" shortcut-label=\"Ctrl↵\" show-text-label=\"\" value=\"add\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Control+Enter\" aria-label=\"Add page\" class=\"simple-toolbar-button\" disabled=\"\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:add-page\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Add page</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Ctrl↵</kbd></button>)</simple-toolbar-button>",
         "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" disabled=\"\" icon-position=\"left\" icon=\"hax:add-child-page\" key-shortcuts=\"Control+Shift+Enter\" label=\"Add sub-page\" role=\"menuitem\" shortcut-label=\"Ctrl⇧↵\" show-text-label=\"\" value=\"add-child\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Control+Shift+Enter\" aria-label=\"Add sub-page\" class=\"simple-toolbar-button\" disabled=\"\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:add-child-page\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Add sub-page</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Ctrl⇧↵</kbd></button>)</simple-toolbar-button>",
@@ -127,10 +127,10 @@
     "p4": {
       "menu": "accent-color=\"grey\" class=\"actions-menu\" data-item-index=\"8\" title=\"Page Actions\"",
       "items": [
-        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" disabled=\"\" icon-position=\"left\" icon=\"hax:admin-move-up\" key-shortcuts=\"Alt+ArrowUp\" label=\"Move up\" role=\"menuitem\" shortcut-label=\"Alt↑\" show-text-label=\"\" value=\"up\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowUp\" aria-label=\"Move up\" class=\"simple-toolbar-button\" disabled=\"\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:admin-move-up\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Move up</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt↑</kbd></button>)</simple-toolbar-button>",
-        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" disabled=\"\" icon-position=\"left\" icon=\"hax:admin-move-down\" key-shortcuts=\"Alt+ArrowDown\" label=\"Move down\" role=\"menuitem\" shortcut-label=\"Alt↓\" show-text-label=\"\" value=\"down\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowDown\" aria-label=\"Move down\" class=\"simple-toolbar-button\" disabled=\"\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:admin-move-down\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Move down</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt↓</kbd></button>)</simple-toolbar-button>",
-        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" disabled=\"\" icon-position=\"left\" icon=\"hax:outline-designer-indent\" key-shortcuts=\"Alt+ArrowRight\" label=\"Indent\" role=\"menuitem\" shortcut-label=\"Alt→\" show-text-label=\"\" value=\"in\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowRight\" aria-label=\"Indent\" class=\"simple-toolbar-button\" disabled=\"\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:outline-designer-indent\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Indent</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt→</kbd></button>)</simple-toolbar-button>",
-        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" disabled=\"\" icon-position=\"left\" icon=\"hax:outline-designer-outdent\" key-shortcuts=\"Alt+ArrowLeft\" label=\"Outdent\" role=\"menuitem\" shortcut-label=\"Alt←\" show-text-label=\"\" value=\"out\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowLeft\" aria-label=\"Outdent\" class=\"simple-toolbar-button\" disabled=\"\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:outline-designer-outdent\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Outdent</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt←</kbd></button>)</simple-toolbar-button>",
+        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" icon-position=\"left\" icon=\"hax:admin-move-up\" key-shortcuts=\"Alt+ArrowUp\" label=\"Move up\" role=\"menuitem\" shortcut-label=\"Alt↑\" show-text-label=\"\" value=\"up\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowUp\" aria-label=\"Move up\" class=\"simple-toolbar-button\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:admin-move-up\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Move up</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt↑</kbd></button>)</simple-toolbar-button>",
+        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" icon-position=\"left\" icon=\"hax:admin-move-down\" key-shortcuts=\"Alt+ArrowDown\" label=\"Move down\" role=\"menuitem\" shortcut-label=\"Alt↓\" show-text-label=\"\" value=\"down\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowDown\" aria-label=\"Move down\" class=\"simple-toolbar-button\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:admin-move-down\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Move down</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt↓</kbd></button>)</simple-toolbar-button>",
+        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" icon-position=\"left\" icon=\"hax:outline-designer-indent\" key-shortcuts=\"Alt+ArrowRight\" label=\"Indent\" role=\"menuitem\" shortcut-label=\"Alt→\" show-text-label=\"\" value=\"in\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowRight\" aria-label=\"Indent\" class=\"simple-toolbar-button\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:outline-designer-indent\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Indent</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt→</kbd></button>)</simple-toolbar-button>",
+        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" icon-position=\"left\" icon=\"hax:outline-designer-outdent\" key-shortcuts=\"Alt+ArrowLeft\" label=\"Outdent\" role=\"menuitem\" shortcut-label=\"Alt←\" show-text-label=\"\" value=\"out\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowLeft\" aria-label=\"Outdent\" class=\"simple-toolbar-button\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:outline-designer-outdent\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Outdent</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt←</kbd></button>)</simple-toolbar-button>",
         "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" autofocus=\"\" data-menu-role=\"\" disabled=\"\" icon-position=\"left\" icon=\"hax:admin-edit\" key-shortcuts=\"F2\" label=\"Edit title\" role=\"menuitem\" shortcut-label=\"F2\" show-text-label=\"\" value=\"edit-title\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"F2\" aria-label=\"Edit title\" class=\"simple-toolbar-button\" disabled=\"\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:admin-edit\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Edit title</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">F2</kbd></button>)</simple-toolbar-button>",
         "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" disabled=\"\" icon-position=\"left\" icon=\"hax:add-page\" key-shortcuts=\"Control+Enter\" label=\"Add page\" role=\"menuitem\" shortcut-label=\"Ctrl↵\" show-text-label=\"\" value=\"add\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Control+Enter\" aria-label=\"Add page\" class=\"simple-toolbar-button\" disabled=\"\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:add-page\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Add page</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Ctrl↵</kbd></button>)</simple-toolbar-button>",
         "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" disabled=\"\" icon-position=\"left\" icon=\"hax:add-child-page\" key-shortcuts=\"Control+Shift+Enter\" label=\"Add sub-page\" role=\"menuitem\" shortcut-label=\"Ctrl⇧↵\" show-text-label=\"\" value=\"add-child\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Control+Shift+Enter\" aria-label=\"Add sub-page\" class=\"simple-toolbar-button\" disabled=\"\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:add-child-page\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Add sub-page</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Ctrl⇧↵</kbd></button>)</simple-toolbar-button>",
@@ -161,10 +161,10 @@
     "p6": {
       "menu": "accent-color=\"grey\" class=\"actions-menu\" data-item-index=\"10\" title=\"Page Actions\"",
       "items": [
-        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" disabled=\"\" icon-position=\"left\" icon=\"hax:admin-move-up\" key-shortcuts=\"Alt+ArrowUp\" label=\"Move up\" role=\"menuitem\" shortcut-label=\"Alt↑\" show-text-label=\"\" value=\"up\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowUp\" aria-label=\"Move up\" class=\"simple-toolbar-button\" disabled=\"\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:admin-move-up\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Move up</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt↑</kbd></button>)</simple-toolbar-button>",
-        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" disabled=\"\" icon-position=\"left\" icon=\"hax:admin-move-down\" key-shortcuts=\"Alt+ArrowDown\" label=\"Move down\" role=\"menuitem\" shortcut-label=\"Alt↓\" show-text-label=\"\" value=\"down\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowDown\" aria-label=\"Move down\" class=\"simple-toolbar-button\" disabled=\"\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:admin-move-down\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Move down</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt↓</kbd></button>)</simple-toolbar-button>",
-        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" disabled=\"\" icon-position=\"left\" icon=\"hax:outline-designer-indent\" key-shortcuts=\"Alt+ArrowRight\" label=\"Indent\" role=\"menuitem\" shortcut-label=\"Alt→\" show-text-label=\"\" value=\"in\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowRight\" aria-label=\"Indent\" class=\"simple-toolbar-button\" disabled=\"\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:outline-designer-indent\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Indent</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt→</kbd></button>)</simple-toolbar-button>",
-        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" disabled=\"\" icon-position=\"left\" icon=\"hax:outline-designer-outdent\" key-shortcuts=\"Alt+ArrowLeft\" label=\"Outdent\" role=\"menuitem\" shortcut-label=\"Alt←\" show-text-label=\"\" value=\"out\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowLeft\" aria-label=\"Outdent\" class=\"simple-toolbar-button\" disabled=\"\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:outline-designer-outdent\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Outdent</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt←</kbd></button>)</simple-toolbar-button>",
+        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" icon-position=\"left\" icon=\"hax:admin-move-up\" key-shortcuts=\"Alt+ArrowUp\" label=\"Move up\" role=\"menuitem\" shortcut-label=\"Alt↑\" show-text-label=\"\" value=\"up\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowUp\" aria-label=\"Move up\" class=\"simple-toolbar-button\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:admin-move-up\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Move up</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt↑</kbd></button>)</simple-toolbar-button>",
+        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" icon-position=\"left\" icon=\"hax:admin-move-down\" key-shortcuts=\"Alt+ArrowDown\" label=\"Move down\" role=\"menuitem\" shortcut-label=\"Alt↓\" show-text-label=\"\" value=\"down\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowDown\" aria-label=\"Move down\" class=\"simple-toolbar-button\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:admin-move-down\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Move down</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt↓</kbd></button>)</simple-toolbar-button>",
+        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" icon-position=\"left\" icon=\"hax:outline-designer-indent\" key-shortcuts=\"Alt+ArrowRight\" label=\"Indent\" role=\"menuitem\" shortcut-label=\"Alt→\" show-text-label=\"\" value=\"in\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowRight\" aria-label=\"Indent\" class=\"simple-toolbar-button\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:outline-designer-indent\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Indent</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt→</kbd></button>)</simple-toolbar-button>",
+        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" icon-position=\"left\" icon=\"hax:outline-designer-outdent\" key-shortcuts=\"Alt+ArrowLeft\" label=\"Outdent\" role=\"menuitem\" shortcut-label=\"Alt←\" show-text-label=\"\" value=\"out\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowLeft\" aria-label=\"Outdent\" class=\"simple-toolbar-button\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:outline-designer-outdent\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Outdent</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt←</kbd></button>)</simple-toolbar-button>",
         "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" autofocus=\"\" data-menu-role=\"\" disabled=\"\" icon-position=\"left\" icon=\"hax:admin-edit\" key-shortcuts=\"F2\" label=\"Edit title\" role=\"menuitem\" shortcut-label=\"F2\" show-text-label=\"\" value=\"edit-title\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"F2\" aria-label=\"Edit title\" class=\"simple-toolbar-button\" disabled=\"\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:admin-edit\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Edit title</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">F2</kbd></button>)</simple-toolbar-button>",
         "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" disabled=\"\" icon-position=\"left\" icon=\"hax:add-page\" key-shortcuts=\"Control+Enter\" label=\"Add page\" role=\"menuitem\" shortcut-label=\"Ctrl↵\" show-text-label=\"\" value=\"add\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Control+Enter\" aria-label=\"Add page\" class=\"simple-toolbar-button\" disabled=\"\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:add-page\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Add page</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Ctrl↵</kbd></button>)</simple-toolbar-button>",
         "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" disabled=\"\" icon-position=\"left\" icon=\"hax:add-child-page\" key-shortcuts=\"Control+Shift+Enter\" label=\"Add sub-page\" role=\"menuitem\" shortcut-label=\"Ctrl⇧↵\" show-text-label=\"\" value=\"add-child\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Control+Shift+Enter\" aria-label=\"Add sub-page\" class=\"simple-toolbar-button\" disabled=\"\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:add-child-page\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Add sub-page</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Ctrl⇧↵</kbd></button>)</simple-toolbar-button>",
@@ -232,10 +232,10 @@
     "c2": {
       "menu": "accent-color=\"grey\" class=\"actions-menu\" data-item-index=\"3\" title=\"Page Actions\"",
       "items": [
-        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" disabled=\"\" icon-position=\"left\" icon=\"hax:admin-move-up\" key-shortcuts=\"Alt+ArrowUp\" label=\"Move up\" role=\"menuitem\" shortcut-label=\"Alt↑\" show-text-label=\"\" value=\"up\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowUp\" aria-label=\"Move up\" class=\"simple-toolbar-button\" disabled=\"\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:admin-move-up\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Move up</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt↑</kbd></button>)</simple-toolbar-button>",
-        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" disabled=\"\" icon-position=\"left\" icon=\"hax:admin-move-down\" key-shortcuts=\"Alt+ArrowDown\" label=\"Move down\" role=\"menuitem\" shortcut-label=\"Alt↓\" show-text-label=\"\" value=\"down\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowDown\" aria-label=\"Move down\" class=\"simple-toolbar-button\" disabled=\"\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:admin-move-down\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Move down</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt↓</kbd></button>)</simple-toolbar-button>",
-        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" disabled=\"\" icon-position=\"left\" icon=\"hax:outline-designer-indent\" key-shortcuts=\"Alt+ArrowRight\" label=\"Indent\" role=\"menuitem\" shortcut-label=\"Alt→\" show-text-label=\"\" value=\"in\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowRight\" aria-label=\"Indent\" class=\"simple-toolbar-button\" disabled=\"\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:outline-designer-indent\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Indent</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt→</kbd></button>)</simple-toolbar-button>",
-        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" disabled=\"\" icon-position=\"left\" icon=\"hax:outline-designer-outdent\" key-shortcuts=\"Alt+ArrowLeft\" label=\"Outdent\" role=\"menuitem\" shortcut-label=\"Alt←\" show-text-label=\"\" value=\"out\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowLeft\" aria-label=\"Outdent\" class=\"simple-toolbar-button\" disabled=\"\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:outline-designer-outdent\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Outdent</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt←</kbd></button>)</simple-toolbar-button>",
+        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" icon-position=\"left\" icon=\"hax:admin-move-up\" key-shortcuts=\"Alt+ArrowUp\" label=\"Move up\" role=\"menuitem\" shortcut-label=\"Alt↑\" show-text-label=\"\" value=\"up\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowUp\" aria-label=\"Move up\" class=\"simple-toolbar-button\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:admin-move-up\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Move up</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt↑</kbd></button>)</simple-toolbar-button>",
+        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" icon-position=\"left\" icon=\"hax:admin-move-down\" key-shortcuts=\"Alt+ArrowDown\" label=\"Move down\" role=\"menuitem\" shortcut-label=\"Alt↓\" show-text-label=\"\" value=\"down\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowDown\" aria-label=\"Move down\" class=\"simple-toolbar-button\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:admin-move-down\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Move down</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt↓</kbd></button>)</simple-toolbar-button>",
+        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" icon-position=\"left\" icon=\"hax:outline-designer-indent\" key-shortcuts=\"Alt+ArrowRight\" label=\"Indent\" role=\"menuitem\" shortcut-label=\"Alt→\" show-text-label=\"\" value=\"in\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowRight\" aria-label=\"Indent\" class=\"simple-toolbar-button\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:outline-designer-indent\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Indent</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt→</kbd></button>)</simple-toolbar-button>",
+        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" icon-position=\"left\" icon=\"hax:outline-designer-outdent\" key-shortcuts=\"Alt+ArrowLeft\" label=\"Outdent\" role=\"menuitem\" shortcut-label=\"Alt←\" show-text-label=\"\" value=\"out\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowLeft\" aria-label=\"Outdent\" class=\"simple-toolbar-button\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:outline-designer-outdent\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Outdent</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt←</kbd></button>)</simple-toolbar-button>",
         "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" autofocus=\"\" data-menu-role=\"\" disabled=\"\" icon-position=\"left\" icon=\"hax:admin-edit\" key-shortcuts=\"F2\" label=\"Edit title\" role=\"menuitem\" shortcut-label=\"F2\" show-text-label=\"\" value=\"edit-title\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"F2\" aria-label=\"Edit title\" class=\"simple-toolbar-button\" disabled=\"\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:admin-edit\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Edit title</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">F2</kbd></button>)</simple-toolbar-button>",
         "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" disabled=\"\" icon-position=\"left\" icon=\"hax:add-page\" key-shortcuts=\"Control+Enter\" label=\"Add page\" role=\"menuitem\" shortcut-label=\"Ctrl↵\" show-text-label=\"\" value=\"add\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Control+Enter\" aria-label=\"Add page\" class=\"simple-toolbar-button\" disabled=\"\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:add-page\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Add page</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Ctrl↵</kbd></button>)</simple-toolbar-button>",
         "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" disabled=\"\" icon-position=\"left\" icon=\"hax:add-child-page\" key-shortcuts=\"Control+Shift+Enter\" label=\"Add sub-page\" role=\"menuitem\" shortcut-label=\"Ctrl⇧↵\" show-text-label=\"\" value=\"add-child\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Control+Shift+Enter\" aria-label=\"Add sub-page\" class=\"simple-toolbar-button\" disabled=\"\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:add-child-page\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Add sub-page</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Ctrl⇧↵</kbd></button>)</simple-toolbar-button>",
@@ -300,10 +300,10 @@
     "p4": {
       "menu": "accent-color=\"grey\" class=\"actions-menu\" data-item-index=\"8\" title=\"Page Actions\"",
       "items": [
-        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" disabled=\"\" icon-position=\"left\" icon=\"hax:admin-move-up\" key-shortcuts=\"Alt+ArrowUp\" label=\"Move up\" role=\"menuitem\" shortcut-label=\"Alt↑\" show-text-label=\"\" value=\"up\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowUp\" aria-label=\"Move up\" class=\"simple-toolbar-button\" disabled=\"\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:admin-move-up\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Move up</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt↑</kbd></button>)</simple-toolbar-button>",
-        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" disabled=\"\" icon-position=\"left\" icon=\"hax:admin-move-down\" key-shortcuts=\"Alt+ArrowDown\" label=\"Move down\" role=\"menuitem\" shortcut-label=\"Alt↓\" show-text-label=\"\" value=\"down\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowDown\" aria-label=\"Move down\" class=\"simple-toolbar-button\" disabled=\"\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:admin-move-down\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Move down</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt↓</kbd></button>)</simple-toolbar-button>",
-        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" disabled=\"\" icon-position=\"left\" icon=\"hax:outline-designer-indent\" key-shortcuts=\"Alt+ArrowRight\" label=\"Indent\" role=\"menuitem\" shortcut-label=\"Alt→\" show-text-label=\"\" value=\"in\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowRight\" aria-label=\"Indent\" class=\"simple-toolbar-button\" disabled=\"\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:outline-designer-indent\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Indent</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt→</kbd></button>)</simple-toolbar-button>",
-        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" disabled=\"\" icon-position=\"left\" icon=\"hax:outline-designer-outdent\" key-shortcuts=\"Alt+ArrowLeft\" label=\"Outdent\" role=\"menuitem\" shortcut-label=\"Alt←\" show-text-label=\"\" value=\"out\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowLeft\" aria-label=\"Outdent\" class=\"simple-toolbar-button\" disabled=\"\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:outline-designer-outdent\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Outdent</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt←</kbd></button>)</simple-toolbar-button>",
+        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" icon-position=\"left\" icon=\"hax:admin-move-up\" key-shortcuts=\"Alt+ArrowUp\" label=\"Move up\" role=\"menuitem\" shortcut-label=\"Alt↑\" show-text-label=\"\" value=\"up\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowUp\" aria-label=\"Move up\" class=\"simple-toolbar-button\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:admin-move-up\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Move up</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt↑</kbd></button>)</simple-toolbar-button>",
+        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" icon-position=\"left\" icon=\"hax:admin-move-down\" key-shortcuts=\"Alt+ArrowDown\" label=\"Move down\" role=\"menuitem\" shortcut-label=\"Alt↓\" show-text-label=\"\" value=\"down\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowDown\" aria-label=\"Move down\" class=\"simple-toolbar-button\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:admin-move-down\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Move down</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt↓</kbd></button>)</simple-toolbar-button>",
+        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" icon-position=\"left\" icon=\"hax:outline-designer-indent\" key-shortcuts=\"Alt+ArrowRight\" label=\"Indent\" role=\"menuitem\" shortcut-label=\"Alt→\" show-text-label=\"\" value=\"in\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowRight\" aria-label=\"Indent\" class=\"simple-toolbar-button\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:outline-designer-indent\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Indent</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt→</kbd></button>)</simple-toolbar-button>",
+        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" icon-position=\"left\" icon=\"hax:outline-designer-outdent\" key-shortcuts=\"Alt+ArrowLeft\" label=\"Outdent\" role=\"menuitem\" shortcut-label=\"Alt←\" show-text-label=\"\" value=\"out\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowLeft\" aria-label=\"Outdent\" class=\"simple-toolbar-button\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:outline-designer-outdent\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Outdent</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt←</kbd></button>)</simple-toolbar-button>",
         "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" autofocus=\"\" data-menu-role=\"\" disabled=\"\" icon-position=\"left\" icon=\"hax:admin-edit\" key-shortcuts=\"F2\" label=\"Edit title\" role=\"menuitem\" shortcut-label=\"F2\" show-text-label=\"\" value=\"edit-title\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"F2\" aria-label=\"Edit title\" class=\"simple-toolbar-button\" disabled=\"\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:admin-edit\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Edit title</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">F2</kbd></button>)</simple-toolbar-button>",
         "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" disabled=\"\" icon-position=\"left\" icon=\"hax:add-page\" key-shortcuts=\"Control+Enter\" label=\"Add page\" role=\"menuitem\" shortcut-label=\"Ctrl↵\" show-text-label=\"\" value=\"add\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Control+Enter\" aria-label=\"Add page\" class=\"simple-toolbar-button\" disabled=\"\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:add-page\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Add page</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Ctrl↵</kbd></button>)</simple-toolbar-button>",
         "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" disabled=\"\" icon-position=\"left\" icon=\"hax:add-child-page\" key-shortcuts=\"Control+Shift+Enter\" label=\"Add sub-page\" role=\"menuitem\" shortcut-label=\"Ctrl⇧↵\" show-text-label=\"\" value=\"add-child\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Control+Shift+Enter\" aria-label=\"Add sub-page\" class=\"simple-toolbar-button\" disabled=\"\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:add-child-page\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Add sub-page</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Ctrl⇧↵</kbd></button>)</simple-toolbar-button>",
@@ -334,10 +334,10 @@
     "p6": {
       "menu": "accent-color=\"grey\" class=\"actions-menu\" data-item-index=\"10\" title=\"Page Actions\"",
       "items": [
-        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" disabled=\"\" icon-position=\"left\" icon=\"hax:admin-move-up\" key-shortcuts=\"Alt+ArrowUp\" label=\"Move up\" role=\"menuitem\" shortcut-label=\"Alt↑\" show-text-label=\"\" value=\"up\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowUp\" aria-label=\"Move up\" class=\"simple-toolbar-button\" disabled=\"\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:admin-move-up\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Move up</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt↑</kbd></button>)</simple-toolbar-button>",
-        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" disabled=\"\" icon-position=\"left\" icon=\"hax:admin-move-down\" key-shortcuts=\"Alt+ArrowDown\" label=\"Move down\" role=\"menuitem\" shortcut-label=\"Alt↓\" show-text-label=\"\" value=\"down\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowDown\" aria-label=\"Move down\" class=\"simple-toolbar-button\" disabled=\"\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:admin-move-down\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Move down</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt↓</kbd></button>)</simple-toolbar-button>",
-        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" disabled=\"\" icon-position=\"left\" icon=\"hax:outline-designer-indent\" key-shortcuts=\"Alt+ArrowRight\" label=\"Indent\" role=\"menuitem\" shortcut-label=\"Alt→\" show-text-label=\"\" value=\"in\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowRight\" aria-label=\"Indent\" class=\"simple-toolbar-button\" disabled=\"\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:outline-designer-indent\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Indent</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt→</kbd></button>)</simple-toolbar-button>",
-        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" disabled=\"\" icon-position=\"left\" icon=\"hax:outline-designer-outdent\" key-shortcuts=\"Alt+ArrowLeft\" label=\"Outdent\" role=\"menuitem\" shortcut-label=\"Alt←\" show-text-label=\"\" value=\"out\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowLeft\" aria-label=\"Outdent\" class=\"simple-toolbar-button\" disabled=\"\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:outline-designer-outdent\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Outdent</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt←</kbd></button>)</simple-toolbar-button>",
+        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" icon-position=\"left\" icon=\"hax:admin-move-up\" key-shortcuts=\"Alt+ArrowUp\" label=\"Move up\" role=\"menuitem\" shortcut-label=\"Alt↑\" show-text-label=\"\" value=\"up\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowUp\" aria-label=\"Move up\" class=\"simple-toolbar-button\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:admin-move-up\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Move up</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt↑</kbd></button>)</simple-toolbar-button>",
+        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" icon-position=\"left\" icon=\"hax:admin-move-down\" key-shortcuts=\"Alt+ArrowDown\" label=\"Move down\" role=\"menuitem\" shortcut-label=\"Alt↓\" show-text-label=\"\" value=\"down\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowDown\" aria-label=\"Move down\" class=\"simple-toolbar-button\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:admin-move-down\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Move down</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt↓</kbd></button>)</simple-toolbar-button>",
+        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" icon-position=\"left\" icon=\"hax:outline-designer-indent\" key-shortcuts=\"Alt+ArrowRight\" label=\"Indent\" role=\"menuitem\" shortcut-label=\"Alt→\" show-text-label=\"\" value=\"in\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowRight\" aria-label=\"Indent\" class=\"simple-toolbar-button\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:outline-designer-indent\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Indent</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt→</kbd></button>)</simple-toolbar-button>",
+        "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" icon-position=\"left\" icon=\"hax:outline-designer-outdent\" key-shortcuts=\"Alt+ArrowLeft\" label=\"Outdent\" role=\"menuitem\" shortcut-label=\"Alt←\" show-text-label=\"\" value=\"out\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Alt+ArrowLeft\" aria-label=\"Outdent\" class=\"simple-toolbar-button\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:outline-designer-outdent\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Outdent</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Alt←</kbd></button>)</simple-toolbar-button>",
         "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" autofocus=\"\" data-menu-role=\"\" disabled=\"\" icon-position=\"left\" icon=\"hax:admin-edit\" key-shortcuts=\"F2\" label=\"Edit title\" role=\"menuitem\" shortcut-label=\"F2\" show-text-label=\"\" value=\"edit-title\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"F2\" aria-label=\"Edit title\" class=\"simple-toolbar-button\" disabled=\"\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:admin-edit\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Edit title</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">F2</kbd></button>)</simple-toolbar-button>",
         "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" disabled=\"\" icon-position=\"left\" icon=\"hax:add-page\" key-shortcuts=\"Control+Enter\" label=\"Add page\" role=\"menuitem\" shortcut-label=\"Ctrl↵\" show-text-label=\"\" value=\"add\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Control+Enter\" aria-label=\"Add page\" class=\"simple-toolbar-button\" disabled=\"\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:add-page\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Add page</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Ctrl↵</kbd></button>)</simple-toolbar-button>",
         "<simple-toolbar-button align-horizontal=\"center\" align-vertical=\"center\" data-menu-role=\"\" disabled=\"\" icon-position=\"left\" icon=\"hax:add-child-page\" key-shortcuts=\"Control+Shift+Enter\" label=\"Add sub-page\" role=\"menuitem\" shortcut-label=\"Ctrl⇧↵\" show-text-label=\"\" value=\"add-child\">#shadow(<button aria-describedby=\"\" aria-keyshortcuts=\"Control+Shift+Enter\" aria-label=\"Add sub-page\" class=\"simple-toolbar-button\" disabled=\"\" id=\"button\" part=\"button\" tabindex=\"0\"><simple-icon-lite aria-hidden=\"true\" dir=\"ltr\" icon=\"hax:add-child-page\" id=\"icon\" part=\"icon\"></simple-icon-lite><span class=\"\" id=\"label\" part=\"label\">Add sub-page</span><kbd aria-hidden=\"true\" id=\"shortcut\" part=\"shortcut\">Ctrl⇧↵</kbd></button>)</simple-toolbar-button>",
@@ -4216,9 +4216,9 @@
     "c2:up": {
       "present": true,
       "events": [],
-      "menuOpen": true,
+      "menuOpen": false,
       "editing": null,
-      "active": "simple-toolbar-button.@c2",
+      "active": "li.item indent-1  modified   locked    @c2",
       "data": [
         {
           "id": "p1",
@@ -4235,14 +4235,27 @@
           "published": true
         },
         {
-          "id": "c1",
-          "title": "Child First",
+          "id": "c2",
+          "title": "Child Locked",
           "parent": "p1",
           "order": 0,
           "indent": 1,
           "delete": false,
           "new": false,
-          "modified": false,
+          "modified": true,
+          "collapsed": false,
+          "showContent": false,
+          "locked": true
+        },
+        {
+          "id": "c1",
+          "title": "Child First",
+          "parent": "p1",
+          "order": 1,
+          "indent": 1,
+          "delete": false,
+          "new": false,
+          "modified": true,
           "collapsed": false,
           "showContent": false,
           "locked": false,
@@ -4260,19 +4273,6 @@
           "collapsed": false,
           "showContent": false,
           "locked": false
-        },
-        {
-          "id": "c2",
-          "title": "Child Locked",
-          "parent": "p1",
-          "order": 1,
-          "indent": 1,
-          "delete": false,
-          "new": false,
-          "modified": false,
-          "collapsed": false,
-          "showContent": false,
-          "locked": true
         },
         {
           "id": "c3",
@@ -4371,9 +4371,9 @@
     "c2:down": {
       "present": true,
       "events": [],
-      "menuOpen": true,
+      "menuOpen": false,
       "editing": null,
-      "active": "simple-toolbar-button.@c2",
+      "active": "li.item indent-1  modified   locked    @c2",
       "data": [
         {
           "id": "p1",
@@ -4417,30 +4417,30 @@
           "locked": false
         },
         {
-          "id": "c2",
-          "title": "Child Locked",
+          "id": "c3",
+          "title": "Child Last Empty",
           "parent": "p1",
           "order": 1,
           "indent": 1,
           "delete": false,
           "new": false,
-          "modified": false,
+          "modified": true,
           "collapsed": false,
           "showContent": false,
-          "locked": true
+          "locked": false
         },
         {
-          "id": "c3",
-          "title": "Child Last Empty",
+          "id": "c2",
+          "title": "Child Locked",
           "parent": "p1",
           "order": 2,
           "indent": 1,
           "delete": false,
           "new": false,
-          "modified": false,
+          "modified": true,
           "collapsed": false,
           "showContent": false,
-          "locked": false
+          "locked": true
         },
         {
           "id": "p2",
@@ -4526,9 +4526,9 @@
     "c2:in": {
       "present": true,
       "events": [],
-      "menuOpen": true,
+      "menuOpen": false,
       "editing": null,
-      "active": "simple-toolbar-button.@c2",
+      "active": "li.item indent-2  modified   locked    @c2",
       "data": [
         {
           "id": "p1",
@@ -4574,12 +4574,12 @@
         {
           "id": "c2",
           "title": "Child Locked",
-          "parent": "p1",
+          "parent": "c1",
           "order": 1,
-          "indent": 1,
+          "indent": 2,
           "delete": false,
           "new": false,
-          "modified": false,
+          "modified": true,
           "collapsed": false,
           "showContent": false,
           "locked": true
@@ -4681,9 +4681,9 @@
     "c2:out": {
       "present": true,
       "events": [],
-      "menuOpen": true,
+      "menuOpen": false,
       "editing": null,
-      "active": "simple-toolbar-button.@c2",
+      "active": "li.item indent-0  modified   locked    @c2",
       "data": [
         {
           "id": "p1",
@@ -4727,19 +4727,6 @@
           "locked": false
         },
         {
-          "id": "c2",
-          "title": "Child Locked",
-          "parent": "p1",
-          "order": 1,
-          "indent": 1,
-          "delete": false,
-          "new": false,
-          "modified": false,
-          "collapsed": false,
-          "showContent": false,
-          "locked": true
-        },
-        {
           "id": "c3",
           "title": "Child Last Empty",
           "parent": "p1",
@@ -4753,14 +4740,27 @@
           "locked": false
         },
         {
-          "id": "p2",
-          "title": "Top Collapsed",
+          "id": "c2",
+          "title": "Child Locked",
           "parent": null,
           "order": 1,
           "indent": 0,
           "delete": false,
           "new": false,
-          "modified": false,
+          "modified": true,
+          "collapsed": false,
+          "showContent": false,
+          "locked": true
+        },
+        {
+          "id": "p2",
+          "title": "Top Collapsed",
+          "parent": null,
+          "order": 2,
+          "indent": 0,
+          "delete": false,
+          "new": false,
+          "modified": true,
           "collapsed": true,
           "showContent": false,
           "locked": false
@@ -4782,11 +4782,11 @@
           "id": "p3",
           "title": "Top Deleted",
           "parent": null,
-          "order": 2,
+          "order": 3,
           "indent": 0,
           "delete": true,
           "new": false,
-          "modified": false,
+          "modified": true,
           "collapsed": false,
           "showContent": false,
           "locked": false
@@ -4795,11 +4795,11 @@
           "id": "p4",
           "title": "Top Locked Deleted",
           "parent": null,
-          "order": 3,
+          "order": 4,
           "indent": 0,
           "delete": true,
           "new": false,
-          "modified": false,
+          "modified": true,
           "collapsed": false,
           "showContent": false,
           "locked": true
@@ -4808,7 +4808,7 @@
           "id": "p5",
           "title": "Top New Modified",
           "parent": null,
-          "order": 4,
+          "order": 5,
           "indent": 0,
           "delete": false,
           "new": true,
@@ -4821,11 +4821,11 @@
           "id": "p6",
           "title": "Top Last Locked",
           "parent": null,
-          "order": 5,
+          "order": 6,
           "indent": 0,
           "delete": false,
           "new": false,
-          "modified": false,
+          "modified": true,
           "collapsed": false,
           "showContent": false,
           "locked": true,
@@ -9861,9 +9861,9 @@
     "p6:up": {
       "present": true,
       "events": [],
-      "menuOpen": true,
+      "menuOpen": false,
       "editing": null,
-      "active": "simple-toolbar-button.@p6",
+      "active": "li.item indent-0  modified   locked    @p6",
       "data": [
         {
           "id": "p1",
@@ -9985,10 +9985,24 @@
           "locked": true
         },
         {
+          "id": "p6",
+          "title": "Top Last Locked",
+          "parent": null,
+          "order": 4,
+          "indent": 0,
+          "delete": false,
+          "new": false,
+          "modified": true,
+          "collapsed": false,
+          "showContent": false,
+          "locked": true,
+          "published": false
+        },
+        {
           "id": "p5",
           "title": "Top New Modified",
           "parent": null,
-          "order": 4,
+          "order": 5,
           "indent": 0,
           "delete": false,
           "new": true,
@@ -9996,29 +10010,15 @@
           "collapsed": false,
           "showContent": false,
           "locked": false
-        },
-        {
-          "id": "p6",
-          "title": "Top Last Locked",
-          "parent": null,
-          "order": 5,
-          "indent": 0,
-          "delete": false,
-          "new": false,
-          "modified": false,
-          "collapsed": false,
-          "showContent": false,
-          "locked": true,
-          "published": false
         }
       ]
     },
     "p6:down": {
       "present": true,
       "events": [],
-      "menuOpen": true,
+      "menuOpen": false,
       "editing": null,
-      "active": "simple-toolbar-button.@p6",
+      "active": "li.item indent-0     locked    @p6",
       "data": [
         {
           "id": "p1",
@@ -10171,9 +10171,9 @@
     "p6:in": {
       "present": true,
       "events": [],
-      "menuOpen": true,
+      "menuOpen": false,
       "editing": null,
-      "active": "simple-toolbar-button.@p6",
+      "active": "li.item indent-1  modified   locked    @p6",
       "data": [
         {
           "id": "p1",
@@ -10310,12 +10310,12 @@
         {
           "id": "p6",
           "title": "Top Last Locked",
-          "parent": null,
-          "order": 5,
-          "indent": 0,
+          "parent": "p5",
+          "order": 0,
+          "indent": 1,
           "delete": false,
           "new": false,
-          "modified": false,
+          "modified": true,
           "collapsed": false,
           "showContent": false,
           "locked": true,
@@ -10326,9 +10326,9 @@
     "p6:out": {
       "present": true,
       "events": [],
-      "menuOpen": true,
+      "menuOpen": false,
       "editing": null,
-      "active": "simple-toolbar-button.@p6",
+      "active": "li.item indent-0     locked    @p6",
       "data": [
         {
           "id": "p1",

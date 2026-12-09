@@ -1438,6 +1438,11 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
     this.creationProgress = 0;
     this.creationCancelled = false;
 
+    // forget the last creation's answer, so a create that fails without
+    // one is never read as the earlier site's success
+    if (store.AppHaxAPI && store.AppHaxAPI.lastResponse) {
+      store.AppHaxAPI.lastResponse.createSite = null;
+    }
     // Set up promises from store for real site creation
     this.promises = toJS(store.newSitePromiseList);
 
@@ -1503,7 +1508,12 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
   }
 
   async promiseProgressFinished(e) {
-    if (e.detail.value) {
+    // e.detail.value is false when any step failed. The steps before the
+    // create call only preload editor code (one can fail when the browser
+    // still holds a module from before an upgrade), so the create result
+    // decides: the dialog always ends on the site or on an error, never
+    // part way (haxtheweb/issues#3466)
+    if (e && e.detail) {
       // Verify the create actually succeeded before showing the success
       // view. A non-2xx status or missing data means creation failed —
       // surface the backend message instead of confetti + "Go to Site".
