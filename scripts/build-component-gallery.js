@@ -1680,6 +1680,7 @@ ${loader.markup}
         <a href="https://github.com/haxtheweb/webcomponents/blob/master/LICENSE.md" target="_blank" rel="noopener">Apache-2.0 license</a>
         <a href="?view=licenses" id="licensesLink">Third-party licenses</a>
         <a href="https://github.com/haxtheweb/webcomponents" target="_blank" rel="noopener">Source</a>
+        <a href="https://status.hax.cloud" target="_blank" rel="noopener">Service status</a>
       </footer>
     </aside>
     <div class="rail-resizer" id="railResizer" role="separator" tabindex="0" aria-orientation="vertical" aria-controls="sidebar" aria-label="Components menu width" title="Drag to resize, double-click to reset"></div>
