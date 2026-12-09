@@ -1,6 +1,6 @@
 import { fixture, expect, html } from "@open-wc/testing";
 
-import "../lib/hax-stax-browser.js";
+import { templateMatches } from "../lib/hax-stax-browser.js";
 
 describe("hax-stax-browser", () => {
   let el;
@@ -100,6 +100,90 @@ describe("hax-stax-browser", () => {
         "simple-button-grid hax-tray-button",
       );
       expect(buttons.length).to.equal(1);
+    });
+  });
+
+  // the Templates tab filter (haxtheweb/issues#3499)
+  describe("filter", () => {
+    const list = [
+      {
+        index: 0,
+        stax: [],
+        details: {
+          title: "Two columns",
+          tags: ["layout"],
+          description: "Text beside an image",
+        },
+      },
+      {
+        index: "saved-site-t1",
+        templateRef: { scope: "site", id: "t1" },
+        details: {
+          title: "Lab safety callout",
+          tags: ["science"],
+          source: "site",
+          sourceLabel: "This site",
+        },
+      },
+      {
+        index: "saved-user-t2",
+        templateRef: { scope: "user", id: "t2" },
+        details: {
+          title: "Quiz intro",
+          source: "user",
+          sourceLabel: "My templates",
+        },
+      },
+    ];
+    const titles = (items) => items.map((stax) => stax.details.title);
+
+    it("keeps everything with no words and no place", () => {
+      expect(list.every((stax) => templateMatches(stax))).to.equal(true);
+    });
+
+    it("finds words in the title, tags, description or where it's kept, any case, every word", () => {
+      expect(
+        titles(list.filter((s) => templateMatches(s, "COLUMNS"))),
+      ).to.deep.equal(["Two columns"]);
+      expect(
+        titles(list.filter((s) => templateMatches(s, "science"))),
+      ).to.deep.equal(["Lab safety callout"]);
+      expect(
+        titles(list.filter((s) => templateMatches(s, "beside image"))),
+      ).to.deep.equal(["Two columns"]);
+      expect(
+        titles(list.filter((s) => templateMatches(s, "my templates"))),
+      ).to.deep.equal(["Quiz intro"]);
+      expect(list.filter((s) => templateMatches(s, "two quiz"))).to.deep.equal(
+        [],
+      );
+    });
+
+    it("narrows to where it's kept; builtin is what HAX ships", () => {
+      expect(
+        titles(list.filter((s) => templateMatches(s, "", "site"))),
+      ).to.deep.equal(["Lab safety callout"]);
+      expect(
+        titles(list.filter((s) => templateMatches(s, "", "builtin"))),
+      ).to.deep.equal(["Two columns"]);
+      expect(
+        list.filter((s) => templateMatches(s, "two", "user")),
+      ).to.deep.equal([]);
+    });
+
+    it("shows only what the filter keeps; typedStaxList stays whole", async () => {
+      el.staxList = list;
+      el.filterText = "quiz";
+      await el.updateComplete;
+      expect(el.typedStaxList.length).to.equal(3);
+      expect(titles(el.filteredStaxList)).to.deep.equal(["Quiz intro"]);
+      expect(el.shadowRoot.querySelectorAll("hax-tray-button").length).to.equal(
+        1,
+      );
+      el.filterText = "";
+      el.filterSource = "site";
+      await el.updateComplete;
+      expect(titles(el.filteredStaxList)).to.deep.equal(["Lab safety callout"]);
     });
   });
 });

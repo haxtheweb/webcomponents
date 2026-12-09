@@ -483,5 +483,14 @@
   "saveName": "Save name",
   "renamed": "Renamed to {title}",
   "deletedTemplate": "Deleted {title}",
-  "templateActionFailed": "That didn't work: {message}"
+  "templateActionFailed": "That didn't work: {message}",
+  "filterTemplates": "Filter templates",
+  "templatesKeptIn": "Where it's kept",
+  "templatesEverywhere": "Everywhere",
+  "templatesBuiltIn": "Built in",
+  "noTemplatesMatch": "No templates match that filter.",
+  "includeTemplateFiles": "Include the files it uses",
+  "includeTemplateFilesDescription": "Copies the images and documents it links to, so it works on another site too.",
+  "templateSavedWithFiles": "Saved {title} to {where} with {count} files",
+  "templateSavedWithoutFiles": "Saved {title} to {where}, but not its files: {message}"
 }

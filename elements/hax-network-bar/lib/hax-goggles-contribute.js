@@ -34,6 +34,9 @@ export const GOGGLES_CONTRIBUTE_T = {
   gogglesReportA11y: "Community: Report an accessibility problem",
   gogglesReportA11yAbout:
     "Put on the goggles with Flag, click the piece you could not use and say how you were trying to use it. Submit opens a GitHub issue already filled in.",
+  gogglesSuggestTemplate: "Community: Suggest a template",
+  gogglesSuggestTemplateAbout:
+    "Put on the goggles with Flag, click the piece you'd like to reuse and say what it's for. Submit opens a GitHub issue with its HTML and a screenshot, so it can become a template anyone can insert.",
   gogglesReportTranslation: "Community: Report a translation problem",
   gogglesReportTranslationAbout:
     "Put on the goggles with Translate, click the words that are wrong in your language and give the right ones. Submit opens a GitHub issue already filled in.",
@@ -72,7 +75,7 @@ export const GOGGLES_CONTRIBUTE_TAGS = [
  * Each puts the goggles on with its lens and, for Flag, the kind of report
  * already picked; the form still opens on whatever piece they click, and
  * Submit sends it to GitHub prefilled, as from the goggles themselves.
- * `kind` is one of the Flag form's choices (bug, wish, docs, a11y).
+ * `kind` is one of the Flag form's choices (bug, wish, docs, a11y, template).
  */
 export const GOGGLES_SHORTCUTS = [
   {
@@ -119,6 +122,15 @@ export const GOGGLES_SHORTCUTS = [
     about: "gogglesReportDocsAbout",
     icon: "icons:help-outline",
     tags: ["docs", "documentation", "help", "confusing", "unclear", "github"],
+  },
+  {
+    id: "suggest-template",
+    lens: "flag",
+    kind: "template",
+    title: "gogglesSuggestTemplate",
+    about: "gogglesSuggestTemplateAbout",
+    icon: "icons:view-quilt",
+    tags: ["template", "suggest template", "reuse", "stax", "github"],
   },
   {
     id: "report-a11y",

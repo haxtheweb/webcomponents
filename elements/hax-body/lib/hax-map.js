@@ -602,6 +602,12 @@ class HaxMap extends I18NMixin(SimpleColors) {
       templateSaved: "Saved {title} to {where}",
       templateSaveFailed: "Couldn't save the template: {message}",
       templateEmpty: "There's nothing to save yet",
+      includeTemplateFiles: "Include the files it uses",
+      includeTemplateFilesDescription:
+        "Copies the images and documents it links to, so it works on another site too.",
+      templateSavedWithFiles: "Saved {title} to {where} with {count} files",
+      templateSavedWithoutFiles:
+        "Saved {title} to {where}, but not its files: {message}",
     };
     this.registerLocalization({
       context: this,
@@ -1607,6 +1613,20 @@ class HaxMap extends I18NMixin(SimpleColors) {
             ></simple-fields-field>`
           : nothing
       }
+      ${
+        form.canCarryFiles
+          ? html`<simple-fields-field
+              class="hax-ui-simple-field"
+              type="checkbox"
+              data-testid="hax-map-save-template-files"
+              label="${this.t.includeTemplateFiles}"
+              description="${this.t.includeTemplateFilesDescription}"
+              .value="${form.includeFiles}"
+              @value-changed="${(e) =>
+                this._setTemplateIncludeFiles(e.detail.value)}"
+            ></simple-fields-field>`
+          : nothing
+      }
       <div class="form-actions">
         <button
           type="submit"
@@ -1672,6 +1692,12 @@ class HaxMap extends I18NMixin(SimpleColors) {
       scopes,
       // the first scope the provider offers is the default (My templates)
       scope: scopes.length > 0 ? scopes[0].scope : "",
+      // a backend that keeps a template's files offers to (on by default,
+      // so a template still works on another site; haxtheweb/issues#3499)
+      canCarryFiles:
+        typeof provider.carriesFiles === "function" &&
+        provider.carriesFiles() === true,
+      includeFiles: true,
       busy: false,
     };
     this.status = "";
@@ -1700,6 +1726,14 @@ class HaxMap extends I18NMixin(SimpleColors) {
       [key]: typeof value === "string" ? value : "",
     });
     this.requestUpdate();
+  }
+  _setTemplateIncludeFiles(value) {
+    if (this.__templateForm) {
+      this.__templateForm = Object.assign({}, this.__templateForm, {
+        includeFiles: value === true || value === "true",
+      });
+      this.requestUpdate();
+    }
   }
   _templateFormKey(e) {
     if (e.key === "Escape") {
@@ -1757,17 +1791,35 @@ class HaxMap extends I18NMixin(SimpleColors) {
       if (manager && typeof manager.active === "string" && manager.active) {
         metadata.designSystem = manager.active;
       }
-      await provider.save({
+      const record = await provider.save({
         scope: form.scope,
         title,
         metadata,
         content,
       });
-      const where = form.scopes.find((item) => item.scope === form.scope);
-      this.status = this._format(this.t.templateSaved, {
-        title,
-        where: where ? where.label : form.scope,
-      });
+      const found = form.scopes.find((item) => item.scope === form.scope);
+      const where = found ? found.label : form.scope;
+      this.status = this._format(this.t.templateSaved, { title, where });
+      // the template is kept either way; its files are copied after, and a
+      // template that couldn't take them says so
+      if (form.canCarryFiles && form.includeFiles && record && record.id) {
+        try {
+          const files = await provider.carryFiles(form.scope, record.id);
+          if (files.length > 0) {
+            this.status = this._format(this.t.templateSavedWithFiles, {
+              title,
+              where,
+              count: String(files.length),
+            });
+          }
+        } catch (err) {
+          this.status = this._format(this.t.templateSavedWithoutFiles, {
+            title,
+            where,
+            message: err && err.message ? err.message : "",
+          });
+        }
+      }
       this.__templateForm = null;
       HAXStore.templatesChanged();
       this.requestUpdate();

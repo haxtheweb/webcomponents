@@ -1,6 +1,7 @@
 import { fixture, expect, html, waitUntil } from "@open-wc/testing";
 
 import "../lib/hax-map.js";
+import "../lib/hax-tray.js";
 import "../lib/hax-stax-browser.js";
 import "../lib/hax-template-manager.js";
 import { HAXStore } from "../lib/hax-store.js";
@@ -55,6 +56,35 @@ function fakeProvider(scopes = ["user", "site"]) {
   };
 }
 
+// a provider whose backend keeps the files a template uses
+// (haxtheweb/issues#3499)
+function filesProvider(scopes, carried = [{ path: "files/cat.png", size: 3 }]) {
+  const provider = fakeProvider(scopes);
+  provider.carriesFiles = () => true;
+  provider.carryFiles = async (scope, id) => {
+    provider.calls.push(["carryFiles", scope, id]);
+    if (carried instanceof Error) {
+      throw carried;
+    }
+    const found = provider.records.find(
+      (r) => r.scope === scope && r.id === id,
+    );
+    found.metadata = Object.assign({}, found.metadata, { files: carried });
+    return carried;
+  };
+  provider.use = async (scope, id) => {
+    provider.calls.push(["use", scope, id]);
+    const found = provider.records.find(
+      (r) => r.scope === scope && r.id === id,
+    );
+    return {
+      content: found.content.split("files/cat.png").join("files/cat-2.png"),
+      files: [{ from: "files/cat.png", to: "files/cat-2.png", copied: true }],
+    };
+  };
+  return provider;
+}
+
 describe("saved templates", () => {
   let originalProvider;
   beforeEach(() => {
@@ -96,6 +126,44 @@ describe("saved templates", () => {
     ]);
     expect(elements.length).to.equal(1);
     expect(elements[0].tag).to.equal("p");
+  });
+
+  it("a template that carries files is used, not loaded, so its files come along", async () => {
+    const provider = filesProvider();
+    provider.records.push({
+      id: "t1",
+      scope: "site",
+      title: "Cat",
+      metadata: { files: [{ path: "files/cat.png", size: 3 }] },
+      content: '<p><img src="files/cat.png" alt="Cat"></p>',
+    });
+    HAXStore.registerTemplateProvider(provider);
+    const elements = await HAXStore.templateToHaxElements({
+      scope: "site",
+      id: "t1",
+      files: 1,
+    });
+    expect(provider.calls.map((c) => c[0])).to.deep.equal(["use"]);
+    expect(elements[0].content).to.include("files/cat-2.png");
+    // one without files is still just loaded
+    provider.calls.length = 0;
+    await HAXStore.templateToHaxElements({ scope: "site", id: "t1", files: 0 });
+    expect(provider.calls.map((c) => c[0])).to.deep.equal(["load"]);
+  });
+
+  it("a backend that can't keep files loads even a template that lists some", async () => {
+    const provider = filesProvider();
+    provider.carriesFiles = () => false;
+    provider.records.push({
+      id: "t1",
+      scope: "site",
+      title: "Cat",
+      metadata: {},
+      content: "<p>Cat</p>",
+    });
+    HAXStore.registerTemplateProvider(provider);
+    await HAXStore.templateToHaxElements({ scope: "site", id: "t1", files: 2 });
+    expect(provider.calls.map((c) => c[0])).to.deep.equal(["load"]);
   });
 
   describe("outline: Save as template", () => {
@@ -204,6 +272,68 @@ describe("saved templates", () => {
       expect(saved.content).to.not.include("page-break");
     });
 
+    it("offers Include the files it uses only where the backend keeps them, checked", async () => {
+      HAXStore.registerTemplateProvider(fakeProvider(["site"]));
+      await el.openSaveTemplate("page");
+      await el.updateComplete;
+      const box = () =>
+        el.shadowRoot.querySelector(
+          '[data-testid="hax-map-save-template-files"]',
+        );
+      expect(box()).to.equal(null);
+      expect(el.__templateForm.canCarryFiles).to.equal(false);
+      await el.closeSaveTemplate();
+      HAXStore.registerTemplateProvider(filesProvider(["site"]));
+      await el.openSaveTemplate("page");
+      await el.updateComplete;
+      expect(box()).to.exist;
+      expect(box().getAttribute("type")).to.equal("checkbox");
+      expect(el.__templateForm.includeFiles).to.equal(true);
+    });
+
+    it("saves the template, then copies the files it uses", async () => {
+      const provider = filesProvider(["site"]);
+      HAXStore.registerTemplateProvider(provider);
+      await el.openSaveTemplate("page");
+      el._setTemplateForm("title", "With a cat");
+      await el._saveTemplateSubmit(new Event("submit", { cancelable: true }));
+      expect(provider.calls.map((c) => c[0])).to.deep.equal([
+        "save",
+        "carryFiles",
+      ]);
+      expect(provider.calls[1].slice(1)).to.deep.equal([
+        "site",
+        provider.records[0].id,
+      ]);
+      expect(el.status).to.equal("Saved With a cat to This site with 1 files");
+    });
+
+    it("unchecked: saves without copying files", async () => {
+      const provider = filesProvider(["site"]);
+      HAXStore.registerTemplateProvider(provider);
+      await el.openSaveTemplate("page");
+      el._setTemplateForm("title", "No files");
+      el._setTemplateIncludeFiles(false);
+      await el._saveTemplateSubmit(new Event("submit", { cancelable: true }));
+      expect(provider.calls.map((c) => c[0])).to.deep.equal(["save"]);
+    });
+
+    it("keeps the template and says so when its files can't come along", async () => {
+      const provider = filesProvider(
+        ["site"],
+        new Error("A template carries at most 50 files"),
+      );
+      HAXStore.registerTemplateProvider(provider);
+      await el.openSaveTemplate("page");
+      el._setTemplateForm("title", "Too many");
+      await el._saveTemplateSubmit(new Event("submit", { cancelable: true }));
+      expect(provider.records.length).to.equal(1);
+      expect(el.__templateForm).to.equal(null);
+      expect(el.status).to.equal(
+        "Saved Too many to This site, but not its files: A template carries at most 50 files",
+      );
+    });
+
     it("Escape closes the form without saving", async () => {
       const provider = fakeProvider();
       HAXStore.registerTemplateProvider(provider);
@@ -284,6 +414,87 @@ describe("saved templates", () => {
       expect(del.textContent.trim()).to.equal(manager.t.confirmDelete);
       await manager._deleteClick(manager.templates[0]);
       expect(provider.records.length).to.equal(0);
+    });
+  });
+
+  // the Templates tab filter shows once a group holds more than a
+  // screenful (haxtheweb/issues#3499)
+  describe("Templates tab filter", () => {
+    let tray;
+    let originalStax;
+    const saved = (n, scope) =>
+      Array.from({ length: n }, (_, i) => ({
+        id: `t${i}`,
+        scope,
+        title: `${scope === "user" ? "Mine" : "Site"} ${i}`,
+        metadata: { tags: i === 0 ? ["science"] : [] },
+        content: "<p>x</p>",
+      }));
+    beforeEach(async () => {
+      originalStax = HAXStore.staxList;
+      HAXStore.staxList = [];
+      tray = await fixture(html`<hax-tray></hax-tray>`);
+      tray.trayDetail = "content-add";
+      tray.collapsed = false;
+      tray.addView = "templates";
+      await tray.updateComplete;
+    });
+    afterEach(() => {
+      HAXStore.staxList = originalStax;
+    });
+    const filter = () =>
+      tray.shadowRoot.querySelector('[data-testid="hax-tray-template-filter"]');
+    const source = () =>
+      tray.shadowRoot.querySelector('[data-testid="hax-tray-template-source"]');
+
+    it("is not there for a short list", async () => {
+      const provider = fakeProvider(["site"]);
+      provider.records.push(...saved(3, "site"));
+      HAXStore.registerTemplateProvider(provider);
+      await tray._loadSavedTemplates();
+      await tray.updateComplete;
+      expect(tray._templateCount).to.equal(3);
+      expect(filter()).to.equal(null);
+    });
+
+    it("filters both groups by words and where they're kept", async () => {
+      const provider = fakeProvider(["user", "site"]);
+      provider.records.push(...saved(8, "user"), ...saved(7, "site"));
+      HAXStore.registerTemplateProvider(provider);
+      await tray._loadSavedTemplates();
+      await tray.updateComplete;
+      expect(tray._templateCount).to.equal(15);
+      expect(filter()).to.exist;
+      expect(source()).to.exist;
+      expect(source().itemsList.map((item) => item.text)).to.deep.equal([
+        "Everywhere",
+        "My templates",
+        "This site",
+      ]);
+      tray._templateFilterChanged({ detail: { value: "science" } });
+      await tray.updateComplete;
+      expect(tray._templateMatches).to.equal(2);
+      tray._templateSourceChanged({ detail: { value: "site" } });
+      await tray.updateComplete;
+      expect(tray._templateMatches).to.equal(1);
+      tray._templateFilterChanged({ detail: { value: "nothing like it" } });
+      await tray.updateComplete;
+      expect(tray._templateMatches).to.equal(0);
+      expect(
+        Array.from(tray.shadowRoot.querySelectorAll(".templates-empty")).some(
+          (p) => !p.hidden && p.textContent.includes("No templates match"),
+        ),
+      ).to.equal(true);
+    });
+
+    it("one place to keep them: words only", async () => {
+      const provider = fakeProvider(["site"]);
+      provider.records.push(...saved(13, "site"));
+      HAXStore.registerTemplateProvider(provider);
+      await tray._loadSavedTemplates();
+      await tray.updateComplete;
+      expect(filter()).to.exist;
+      expect(source()).to.equal(null);
     });
   });
 });

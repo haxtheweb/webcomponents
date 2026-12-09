@@ -213,5 +213,8 @@
   "downloadReplay": "Download replay",
   "swappedCount": "Private files swapped for placeholders: {count}",
   "pathLabel": "Path",
-  "githubAccount": "Reports go to GitHub; you need a GitHub account."
+  "githubAccount": "Reports go to GitHub; you need a GitHub account.",
+  "suggestTemplate": "Make it a template",
+  "whatTemplateFor": "What is it for, and when would someone use it?",
+  "templateMarkupNote": "The issue carries this piece's HTML, so it can become a template anyone can insert. Leave out anything private."
 }

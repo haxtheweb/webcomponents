@@ -50,10 +50,15 @@ class HaxStaxBrowser extends LitElement {
     this.label = "Templates";
     this.templateType = "area"; // 'area', 'page', or 'all'
     this.flat = false;
+    // the Templates tab filter (haxtheweb/issues#3499): words to find, and
+    // where a template is kept ("" is everywhere)
+    this.filterText = "";
+    this.filterSource = "";
     // the tile whose hover preview is open
     this.activePreview = null;
   }
-  get filteredStaxList() {
+  /** this browser's templates, before the Templates tab filter */
+  get typedStaxList() {
     if (this.templateType === "all") {
       return this.staxList;
     }
@@ -67,6 +72,12 @@ class HaxStaxBrowser extends LitElement {
 
       return effectiveTemplateType === this.templateType;
     });
+  }
+  /** what shows: this browser's templates the Templates tab filter keeps */
+  get filteredStaxList() {
+    return this.typedStaxList.filter((stax) =>
+      templateMatches(stax, this.filterText, this.filterSource),
+    );
   }
 
   render() {
@@ -174,9 +185,42 @@ class HaxStaxBrowser extends LitElement {
        * this is the only group of templates in the panel
        */
       flat: { type: Boolean, reflect: true },
+      /** words a template's title, tags, description or source must hold */
+      filterText: { type: String, attribute: "filter-text" },
+      /** where a template must be kept; "" is everywhere */
+      filterSource: { type: String, attribute: "filter-source" },
       activePreview: { type: String, attribute: false },
     };
   }
 }
+/**
+ * Does a template match the Templates tab filter? Every word must appear in
+ * its title, tags, description or where it is kept; source names where it
+ * must be kept ("" is anywhere, "builtin" is the ones HAX ships).
+ */
+function templateMatches(stax, text = "", source = "") {
+  const details = (stax && stax.details) || {};
+  const kept = details.source || "builtin";
+  if (source && source !== kept) {
+    return false;
+  }
+  const words = String(text || "")
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(Boolean);
+  if (words.length === 0) {
+    return true;
+  }
+  const haystack = [
+    details.title,
+    details.description,
+    details.sourceLabel,
+    ...(Array.isArray(details.tags) ? details.tags : []),
+  ]
+    .filter((part) => typeof part === "string")
+    .join(" ")
+    .toLowerCase();
+  return words.every((word) => haystack.includes(word));
+}
 globalThis.customElements.define(HaxStaxBrowser.tag, HaxStaxBrowser);
-export { HaxStaxBrowser };
+export { HaxStaxBrowser, templateMatches };

@@ -13,6 +13,10 @@
  *   there and one person's templates never show up as another's.
  * - Lists never carry HTML; a template's content is fetched when it is
  *   previewed or inserted.
+ * - A template can carry the site files it uses (haxtheweb/issues#3499):
+ *   carryFiles() copies them next to it, and use() copies them into this
+ *   site and answers the content with any moved file's references rewritten.
+ *   A backend without those routes still keeps and inserts templates.
  */
 import { MicroFrontendRegistry } from "@haxtheweb/micro-frontend-registry/micro-frontend-registry.js";
 import { waitForHAXCMSSiteApiRegistryReady } from "./haxcms-site-api-registry.js";
@@ -24,17 +28,25 @@ export const TEMPLATE_OPERATIONS = {
   save: "@site/saveEntityRecord",
   remove: "@site/deleteEntityRecord",
 };
+// optional: a backend without them keeps templates without their files
+export const TEMPLATE_FILE_OPERATIONS = {
+  carry: "@site/carryTemplateFiles",
+  use: "@site/useTemplate",
+};
 const TYPE = "template";
 // the order scopes are offered in: the first is the default
 const SCOPES = ["user", "site"];
 
-function hasOperations() {
-  return Object.values(TEMPLATE_OPERATIONS).every(
-    (name) =>
-      MicroFrontendRegistry &&
-      typeof MicroFrontendRegistry.has === "function" &&
-      MicroFrontendRegistry.has(name),
+function has(name) {
+  return (
+    !!MicroFrontendRegistry &&
+    typeof MicroFrontendRegistry.has === "function" &&
+    MicroFrontendRegistry.has(name)
   );
+}
+
+function hasOperations() {
+  return Object.values(TEMPLATE_OPERATIONS).every(has);
 }
 
 /**
@@ -200,6 +212,40 @@ export function createSiteTemplateProvider(labels = {}, messages = {}) {
         failed,
       );
     },
+    /** True when this backend can keep the files a template uses */
+    carriesFiles() {
+      return Object.values(TEMPLATE_FILE_OPERATIONS).every(has);
+    },
+    /**
+     * Copy the site files a saved template uses next to it
+     * @returns {Promise<Array>} [{ path, size }]
+     */
+    async carryFiles(scope, id) {
+      const data = await call(
+        TEMPLATE_FILE_OPERATIONS.carry,
+        { key: id },
+        scope,
+        failed,
+      );
+      return Array.isArray(data.files) ? data.files : [];
+    },
+    /**
+     * A template's HTML ready for this site: the files it carries are
+     * copied into files/ and references to any that moved are rewritten
+     * @returns {Promise<{content: String, files: Array}>}
+     */
+    async use(scope, id) {
+      const data = await call(
+        TEMPLATE_FILE_OPERATIONS.use,
+        { key: id },
+        scope,
+        failed,
+      );
+      return {
+        content: typeof data.content === "string" ? data.content : "",
+        files: Array.isArray(data.files) ? data.files : [],
+      };
+    },
   };
   return provider;
 }
@@ -254,6 +300,16 @@ export function createMemoryTemplateProvider(label = "This demo") {
     },
     async remove(_scope, id) {
       records.delete(id);
+    },
+    // the demo serves static fixtures: there are no files to carry
+    carriesFiles() {
+      return false;
+    },
+    async carryFiles() {
+      return [];
+    },
+    async use(_scope, id) {
+      return { content: find(id).content, files: [] };
     },
   };
 }

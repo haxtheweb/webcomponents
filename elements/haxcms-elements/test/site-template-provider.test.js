@@ -3,6 +3,7 @@ import { MicroFrontendRegistry } from "@haxtheweb/micro-frontend-registry/micro-
 import {
   createMemoryTemplateProvider,
   createSiteTemplateProvider,
+  TEMPLATE_FILE_OPERATIONS,
   TEMPLATE_OPERATIONS,
 } from "../lib/core/utils/site-template-provider.js";
 
@@ -170,5 +171,86 @@ describe("site template provider", () => {
     expect((await provider.list())[0].title).to.equal("Columns");
     await provider.remove("site", saved.id);
     expect(await provider.list()).to.deep.equal([]);
+  });
+
+  // a template carries the files it uses (haxtheweb/issues#3499)
+  describe("template files", () => {
+    let originalHas;
+    beforeEach(() => {
+      originalHas = MicroFrontendRegistry.has;
+    });
+    afterEach(() => {
+      MicroFrontendRegistry.has = originalHas;
+    });
+
+    it("carriesFiles only where the backend has both routes", () => {
+      const provider = createSiteTemplateProvider(labels);
+      MicroFrontendRegistry.has = (name) =>
+        name !== TEMPLATE_FILE_OPERATIONS.use;
+      expect(provider.carriesFiles()).to.equal(false);
+      MicroFrontendRegistry.has = () => true;
+      expect(provider.carriesFiles()).to.equal(true);
+    });
+
+    it("carryFiles posts the key with the scope on the address", async () => {
+      answer = () => ({
+        status: 200,
+        data: { files: [{ path: "files/cat.png", size: 3 }] },
+      });
+      const provider = createSiteTemplateProvider(labels);
+      expect(await provider.carryFiles("site", "template-a")).to.deep.equal([
+        { path: "files/cat.png", size: 3 },
+      ]);
+      expect(calls[0].name).to.equal(TEMPLATE_FILE_OPERATIONS.carry);
+      expect(calls[0].params).to.deep.equal({ key: "template-a" });
+      expect(calls[0].addon).to.equal("?scope=site");
+    });
+
+    it("use answers the content and what moved", async () => {
+      answer = () => ({
+        status: 200,
+        data: {
+          content: '<img src="files/cat-2.png">',
+          files: [
+            { from: "files/cat.png", to: "files/cat-2.png", copied: true },
+          ],
+        },
+      });
+      const provider = createSiteTemplateProvider(labels);
+      const used = await provider.use("user", "template-a");
+      expect(used.content).to.equal('<img src="files/cat-2.png">');
+      expect(used.files[0].to).to.equal("files/cat-2.png");
+      expect(calls[0].name).to.equal(TEMPLATE_FILE_OPERATIONS.use);
+      expect(calls[0].addon).to.equal("?scope=user");
+    });
+
+    it("a refusal rejects with the backend's message", async () => {
+      answer = () => ({
+        status: 400,
+        data: null,
+        message: "A template carries at most 50 files",
+        body: { data: { reason: "too-many-files" } },
+      });
+      const provider = createSiteTemplateProvider(labels);
+      let error = null;
+      try {
+        await provider.carryFiles("site", "template-a");
+      } catch (e) {
+        error = e;
+      }
+      expect(error.message).to.equal("A template carries at most 50 files");
+      expect(error.reason).to.equal("too-many-files");
+    });
+
+    it("the demo provider keeps no files and uses by loading", async () => {
+      const provider = createMemoryTemplateProvider();
+      const saved = await provider.save({ title: "A", content: "<p>A</p>" });
+      expect(provider.carriesFiles()).to.equal(false);
+      expect(await provider.carryFiles("site", saved.id)).to.deep.equal([]);
+      expect(await provider.use("site", saved.id)).to.deep.equal({
+        content: "<p>A</p>",
+        files: [],
+      });
+    });
   });
 });

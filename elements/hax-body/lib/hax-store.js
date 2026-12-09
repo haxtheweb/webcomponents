@@ -6455,6 +6455,10 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
    *   save({ scope, title, metadata, content }): Promise<record>
    *   rename(scope, id, title): Promise<record>
    *   remove(scope, id): Promise<void>
+   *   optional, for templates that carry the site files they use:
+   *   carriesFiles(): Boolean
+   *   carryFiles(scope, id): Promise<[{ path, size }]>
+   *   use(scope, id): Promise<{ content, files }>
    * }
    * Every method rejects with an Error whose message can be shown.
    */
@@ -6480,14 +6484,23 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
    * One saved template as HAX element objects, ready for
    * hax-insert-content-array. Asks the provider for its HTML only now, so
    * a list of templates never carries their content.
-   * @param {Object} ref { scope, id }
+   * A template that carries files (ref.files > 0) is used rather than
+   * loaded, so its files are copied into this site and its references
+   * point at them.
+   * @param {Object} ref { scope, id, files }
    * @returns {Promise<Array>}
    */
   async templateToHaxElements(ref) {
-    if (!this.templateProvider || !ref) {
+    const provider = this.templateProvider;
+    if (!provider || !ref) {
       return [];
     }
-    const content = await this.templateProvider.load(ref.scope, ref.id);
+    const content =
+      ref.files > 0 &&
+      typeof provider.use === "function" &&
+      provider.carriesFiles?.()
+        ? (await provider.use(ref.scope, ref.id)).content
+        : await provider.load(ref.scope, ref.id);
     return this.htmlToHaxElements(typeof content === "string" ? content : "");
   }
   async htmlToHaxElements(html) {

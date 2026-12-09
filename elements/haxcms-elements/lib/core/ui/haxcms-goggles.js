@@ -36,6 +36,7 @@ import {
   replayLink,
   reportTitle,
   translateUrl,
+  TEMPLATE_MARKUP,
 } from "./haxcms-goggles-report.js";
 import {
   localStorageGet,
@@ -212,7 +213,7 @@ const withoutComments = (text) => {
 export const GOGGLES_LENS_KEY = "goggles.lens";
 const LENS_IDS = ["code", "makers", "flag", "translate", "person"];
 /** the Flag form's kinds of report, which a Merlin shortcut can pick ahead */
-export const FLAG_KINDS = ["bug", "wish", "docs", "a11y"];
+export const FLAG_KINDS = ["bug", "wish", "docs", "a11y", "template"];
 const remembered = () => {
   const saved = readPreference(GOGGLES_LENS_KEY, null);
   if (!saved || LENS_IDS.indexOf(saved.lens) === -1) {
@@ -531,6 +532,10 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
       issueTitle: "Title",
       whatDidYouSee: "What did you see?",
       whatDoYouWish: "What do you wish it did?",
+      suggestTemplate: "Make it a template",
+      whatTemplateFor: "What is it for, and when would someone use it?",
+      templateMarkupNote:
+        "The issue carries this piece's HTML, so it can become a template anyone can insert. Leave out anything private.",
       page: "Page",
       none: "none",
       theme: "Theme",
@@ -2346,6 +2351,8 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
         ? credits.coded.concat(credits.shaped).map((p) => p.login)
         : [],
       markup: anatomy.markup.slice(0, 500),
+      // a suggested template carries more of it (TEMPLATE_MARKUP)
+      fullMarkup: anatomy.markup,
       id: (this._issueCount = (this._issueCount || 0) + 1),
       shot: { state: "developing" },
       attach: "whole",
@@ -2553,7 +2560,9 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
             ? "What I wish it did"
             : i.kind === "docs"
               ? "What confused me"
-              : "What got in the way"),
+              : i.kind === "template"
+                ? "What it's for"
+                : "What got in the way"),
       f.description || "(not written yet)",
       "",
     ];
@@ -2561,8 +2570,9 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
       lines.push("### Failing check", f.check, "");
     }
     lines.push("### Element", f.element, "", "### Context", f.context, "");
-    if (i.markup) {
-      lines.push("### Markup", "```html", i.markup, "```", "");
+    const markup = this._reportMarkup(i);
+    if (markup) {
+      lines.push("### Markup", "```html", markup, "```", "");
     }
     if (r && r.packed) {
       lines.push("### Replay", replayLink(r.packed), "");
@@ -2578,12 +2588,19 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
       body: lines.join("\n"),
     };
   }
+  /** the HTML a report carries: a short excerpt, or most of it for a suggested template */
+  _reportMarkup(i) {
+    return i.kind === "template" && i.fullMarkup
+      ? i.fullMarkup.slice(0, TEMPLATE_MARKUP)
+      : i.markup || "";
+  }
   /** the goggles issue form for this kind, prefilled; what did not fit is attached instead */
   _issueLink() {
     const i = this._issue;
     const r = i.replay;
+    const markup = this._reportMarkup(i);
     return issueUrl(i, {
-      markup: i.markup ? "```html\n" + i.markup + "\n```" : "",
+      markup: markup ? "```html\n" + markup + "\n```" : "",
       replay:
         r && r.packed && r.packed.length <= INLINE_BUNDLE
           ? "Open in Make (browser.hax.cloud): " + replayLink(r.packed)
@@ -3176,6 +3193,11 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
           value: "a11y",
           icon: "icons:accessibility",
           label: this.t.cantUseIt,
+        },
+        {
+          value: "template",
+          icon: "icons:view-quilt",
+          label: this.t.suggestTemplate,
         },
       ])}
       <p class="hint">
@@ -3824,7 +3846,9 @@ ${issue.body}</pre>
         ? this.t.whatConfused
         : kind === "a11y"
           ? this.t.whatBarrier
-          : this.t.whatDidYouSee;
+          : kind === "template"
+            ? this.t.whatTemplateFor
+            : this.t.whatDidYouSee;
   }
   /** what each kind of report adds: the docs, the language and text, or the failed checks */
   _renderKindExtras(i) {
@@ -3836,6 +3860,9 @@ ${issue.body}</pre>
         ${d ? html`<p>${d.description}</p>` : nothing}
         ${readme ? this._jump(readme, "icons:description", this.t.readTheDocs) : nothing}
       </div>`;
+    }
+    if (i.kind === "template") {
+      return html`<p class="hint">${this.t.templateMarkupNote}</p>`;
     }
     if (i.kind === "a11y") {
       return i.findings.length
