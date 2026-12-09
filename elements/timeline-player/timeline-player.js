@@ -213,6 +213,20 @@ export class TimelinePlayer extends DDDSuper(I18NMixin(LitElement)) {
           gap: var(--ddd-spacing-1);
           margin-bottom: var(--ddd-spacing-2);
         }
+        /* time runs left to right in every language: the axis, the
+           overview and the strip place events by left %, and drag and
+           scroll math use scrollLeft. Text inside keeps its own direction. */
+        .detail,
+        .overview,
+        .strip {
+          direction: ltr;
+        }
+        .tick,
+        .event .label,
+        .overview .end,
+        .strip .end {
+          unicode-bidi: plaintext;
+        }
         .detail {
           position: relative;
           overflow-x: auto;
@@ -236,9 +250,9 @@ export class TimelinePlayer extends DDDSuper(I18NMixin(LitElement)) {
           position: absolute;
           top: var(--ddd-spacing-0);
           bottom: var(--ddd-spacing-0);
-          border-left: 1px solid
+          border-inline-start: 1px solid
             light-dark(var(--ddd-theme-default-limestoneLight), #444);
-          padding-left: var(--ddd-spacing-1);
+          padding-inline-start: var(--ddd-spacing-1);
           font-size: var(--ddd-font-size-4xs);
           color: light-dark(var(--ddd-theme-default-coalyGray), #ccc);
           white-space: nowrap;
@@ -394,7 +408,7 @@ export class TimelinePlayer extends DDDSuper(I18NMixin(LitElement)) {
           top: -12px;
           width: 24px;
           height: 24px;
-          margin-left: -12px;
+          margin-inline-start: -12px;
           padding: var(--ddd-spacing-0);
           border: var(--ddd-border-size-sm) solid
             var(--event-color, var(--timeline-player-accent));
