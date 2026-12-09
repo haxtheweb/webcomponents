@@ -454,6 +454,16 @@
       "tags": []
     },
     {
+      "tag": "app-hax-import-summary-dialog",
+      "title": "",
+      "description": "What an import will bring over, before anything is imported: the counts by kind, the pages it will make and what it leaves out, with Import and Cancel. The HAX UI dialog frame on a native modal dialog. The importer plugin's titles and warnings are shown as text, never as HTML. Use the helper rath...",
+      "package": "@haxtheweb/app-hax",
+      "import": "@haxtheweb/app-hax/lib/v2/app-hax-import-summary-dialog.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
       "tag": "app-hax-import-url-dialog",
       "title": "",
       "description": "The From a URL import: one HAX UI dialog that takes the URL and asks what kind of site it is, which picks the importer. The HAX UI dialog frame (titlebar, title, close button) on a native modal dialog. Given a fileName instead, it asks only what kind of site that file is, for a file type more tha...",
@@ -1117,6 +1127,26 @@
       "type": "element",
       "haxCapable": false,
       "tags": []
+    },
+    {
+      "tag": "command-step",
+      "title": "Command Step",
+      "description": "One setup step: a command to run, what you should see when it works, and what to do when it doesn't. The command and its output are plain text (shown with textContent, never as HTML); the fixes are the element's own content, so authors write them in place with any HAX blocks. - The command has a...",
+      "package": "@haxtheweb/command-step",
+      "import": "@haxtheweb/command-step/command-step.js",
+      "type": "grid",
+      "haxCapable": true,
+      "tags": [
+        "Instructional",
+        "code",
+        "command",
+        "terminal",
+        "shell",
+        "setup",
+        "step",
+        "troubleshooting"
+      ],
+      "walkthrough": true
     },
     {
       "tag": "concept-map-game",
@@ -2539,6 +2569,26 @@
       "tags": []
     },
     {
+      "tag": "hax-template-manager",
+      "title": "",
+      "description": "Rename and delete the templates people saved (haxtheweb/issues#3052), under the Templates tab. Only templates from the template provider (mine, this site) are listed: plugin and design-system ones can't be changed. Delete asks twice, like the outline's Delete selected.",
+      "package": "@haxtheweb/hax-body",
+      "import": "@haxtheweb/hax-body/lib/hax-template-manager.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
+      "tag": "hax-template-preview",
+      "title": "",
+      "description": "What a template looks like, shown when hovering it in the Templates tab (haxtheweb/issues#3052). It works from attributes only, because the hover popover copies it: a saved template is fetched by scope and id, and one from the app store is found by its index.",
+      "package": "@haxtheweb/hax-body",
+      "import": "@haxtheweb/hax-body/lib/hax-template-preview.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
       "tag": "hax-text-editor",
       "title": "",
       "description": "HAX-specific implementation of rich-text-editor",
@@ -3307,6 +3357,16 @@
       "type": "element",
       "haxCapable": false,
       "tags": []
+    },
+    {
+      "tag": "haxcms-trace-player",
+      "title": "Haxcms Trace Player",
+      "description": "Plays a HAXcms engine trace (haxcms-plugins spec/06, Traces): the request, every hook that fired and the plugins that ran it, the storage resolver, the site lock and store locks, each read, write and delete with its scope and relative path, and the response. Lanes with play, step, speed and a scr...",
+      "package": "@haxtheweb/haxcms-trace-player",
+      "import": "@haxtheweb/haxcms-trace-player/haxcms-trace-player.js",
+      "type": "element",
+      "haxCapable": true,
+      "tags": ["Developer", "HAXcms", "Trace", "Log", "Parity"]
     },
     {
       "tag": "haxcms-tracking-lens",
@@ -7576,6 +7636,16 @@
       "haxCapable": true,
       "tags": ["Instructional", "definition", "term", "vocabulary", "glossary"],
       "walkthrough": true
+    },
+    {
+      "tag": "voice-commands",
+      "title": "",
+      "description": "What can be said right now, from the shared voice command registry: a short line of phrases (\"You can say: “pause”, “next”, …\") that follows the registry as features register and take away their commands. The registry itself is lib/voice-command-registry.js, the one table of voice commands Merlin...",
+      "package": "@haxtheweb/voice-commands",
+      "import": "@haxtheweb/voice-commands/voice-commands.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
     },
     {
       "tag": "voice-recorder",

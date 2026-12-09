@@ -3,7 +3,7 @@
 <!-- GENERATED FILE: do not edit by hand. Run `yarn run elements-readme` -->
 <!-- Descriptions come from each element's package.json; edit them there. -->
 
-Every element in this monorepo (259 packages). Browse them live with `yarn gallery`, or open an element's folder for its own README.
+Every element in this monorepo (262 packages). Browse them live with `yarn gallery`, or open an element's folder for its own README.
 
 | Element | Description | Package | Demo |
 | --- | --- | --- | --- |
@@ -47,6 +47,7 @@ Every element in this monorepo (259 packages). Browse them live with `yarn galle
 | [code-editor](./code-editor/) | Data binding wrapped on top of a popular code editor | `@haxtheweb/code-editor` | [demo](./code-editor/demo/) |
 | [code-sample](./code-sample/) | A wrapper element for highlight.js | `@haxtheweb/code-sample` | [demo](./code-sample/demo/) |
 | [collection-list](./collection-list/) | listing and display elements for collections of items | `@haxtheweb/collection-list` | [demo](./collection-list/demo/) |
+| [command-step](./command-step/) | A command to run, what you should see, and what to do if it does not match | `@haxtheweb/command-step` | [demo](./command-step/demo/) |
 | [count-up](./count-up/) | count up js wrapper with minimal styling | `@haxtheweb/count-up` | [demo](./count-up/demo/) |
 | [course-design](./course-design/) | some different elements specific to the design of educational materials. Lots of small elements and a catch all repo | `@haxtheweb/course-design` | [demo](./course-design/demo/) |
 | [course-model](./course-model/) | view 3d models with multiple angel rotation for a course experience | `@haxtheweb/course-model` | [demo](./course-model/demo/) |
@@ -98,6 +99,7 @@ Every element in this monorepo (259 packages). Browse them live with `yarn galle
 | [hax-marketing-theme](./hax-marketing-theme/) | A HAXcms marketing theme, first built for haxtheweb.org: palette-driven chrome, section blocks, a live theme, palette and design system switcher, a use case picker and its own design system | `@haxtheweb/hax-marketing-theme` | [demo](./hax-marketing-theme/demo/) |
 | [hax-network-bar](./hax-network-bar/) | The top bar of every site in the HAX network: an icon for every property, your character, Merlin to jump anywhere, and Install HAX with every way to get it | `@haxtheweb/hax-network-bar` | [demo](./hax-network-bar/demo/) |
 | [haxcms-elements](./haxcms-elements/) | HAX CMS series of elements to provide a full on CMS | `@haxtheweb/haxcms-elements` | [demo](./haxcms-elements/demo/) |
+| [haxcms-trace-player](./haxcms-trace-player/) | Replays a HAXcms engine trace: hooks, plugins, storage scopes, the site lock and the response; compares two traces | `@haxtheweb/haxcms-trace-player` | [demo](./haxcms-trace-player/demo/) |
 | [haxma-theme](./haxma-theme/) | HAXma theme for HAXcms inspired by Figma documentation design | `@haxtheweb/haxma-theme` | [demo](./haxma-theme/demo/) |
 | [haxor-slevin](./haxor-slevin/) | Tech blogger theme | `@haxtheweb/haxor-slevin` | [demo](./haxor-slevin/demo/) |
 | [hex-picker](./hex-picker/) | Choose a color by hex or rgba code | `@haxtheweb/hex-picker` | [demo](./hex-picker/demo/) |
@@ -256,6 +258,7 @@ Every element in this monorepo (259 packages). Browse them live with `yarn galle
 | [vhs-blog-theme](./vhs-blog-theme/) | A dark, bargain-bin video shelf theme for HAXcms blogs: every post is a one-of-a-kind video case generated from a hash of its title, and posts open with a CRT title sequence. | `@haxtheweb/vhs-blog-theme` | [demo](./vhs-blog-theme/demo/) |
 | [video-player](./video-player/) | Accessible video playback across multiple sources | `@haxtheweb/video-player` | [demo](./video-player/demo/) |
 | [vocab-term](./vocab-term/) | a vocabulary term visualized in the page | `@haxtheweb/vocab-term` | [demo](./vocab-term/demo/) |
+| [voice-commands](./voice-commands/) | One shared table of voice commands for hal-9000, Merlin, the goggles and read aloud, plus a list of what can be said | `@haxtheweb/voice-commands` | [demo](./voice-commands/demo/) |
 | [voice-recorder](./voice-recorder/) | Records audio from the microphone and exports it as an MP3 | `@haxtheweb/voice-recorder` | [demo](./voice-recorder/demo/) |
 | [wc-autoload](./wc-autoload/) | automatically load new tags in the dom | `@haxtheweb/wc-autoload` |  |
 | [web-baseline-status](./web-baseline-status/) | Wrapper that makes the web-platform-dx baseline-status widget usable in HAX | `@haxtheweb/web-baseline-status` | [demo](./web-baseline-status/demo/) |
