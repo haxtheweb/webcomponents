@@ -2,7 +2,7 @@
 // This is a massive 3259-line file; we focus on the pure-logic helper methods
 // that don't require the full HAX editor backend to be operational.
 // Direct import so istanbul instruments haxcms-site-editor.js.
-import { fixture, expect, html } from "@open-wc/testing";
+import { fixture, expect, html, waitUntil } from "@open-wc/testing";
 import "../lib/core/haxcms-site-editor.js";
 import { intercept } from "mobx";
 import { store } from "../lib/core/haxcms-site-store.js";
@@ -1708,6 +1708,22 @@ describe("haxcms-site-editor saveManifest result for site admin", () => {
       { allowedBlocksDefined: true, allowedBlocks: ["p"] },
     ],
   ];
+  it("saveSEOSettings sends attribution with the license (haxtheweb/issues#2743)", async () => {
+    let sent = null;
+    element._requestJson = async (options) => {
+      sent = options;
+      return { status: 200 };
+    };
+    element.saveSEOSettings({ detail: { attribution: true } });
+    await waitUntil(() => sent, "the save was sent");
+    expect(sent.payload.author.attribution).to.equal(true);
+    expect(
+      sent.payload.manifest.author[
+        "manifest.metadata.site.settings.attribution"
+      ],
+    ).to.equal(true);
+  });
+
   otherSaves.forEach(([method, operation, detail]) => {
     describe(method, () => {
       beforeEach(() => {

@@ -12,6 +12,8 @@
 //   lineage can never put markup or a script on a page;
 // - it is added only where the page has no [data-haxcms-attribution] yet, so
 //   a stamped page never shows it twice.
+// - attribution is opt in (metadata.site.settings.attribution): a site that
+//   hasn't turned it on is never asked for its lineage.
 import { regionsFromSiteApi } from "./site-regions.js";
 
 // the site API route for the lineage, relative to the site's base
@@ -38,6 +40,20 @@ function webAddress(value) {
 
 function entriesFrom(value) {
   return Array.isArray(value) ? value.filter(isObject).slice(0, 100) : [];
+}
+
+/**
+ * Whether a site has attribution turned on (opt in; a site holding a
+ * lineage always does). Only then is its lineage worth asking for.
+ * @param {Object} manifest the site's site.json
+ */
+export function attributionOn(manifest) {
+  const settings =
+    manifest &&
+    manifest.metadata &&
+    manifest.metadata.site &&
+    manifest.metadata.site.settings;
+  return !!settings && settings.attribution === true;
 }
 
 const loads = new Map();

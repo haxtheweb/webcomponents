@@ -17,6 +17,7 @@ import {
 import {
   fetchLineage,
   attributionNotice,
+  attributionOn,
   hasAttribution,
   ATTRIBUTION_REGION,
 } from "@haxtheweb/haxcms-elements/lib/core/utils/site-lineage.js";
@@ -70,8 +71,8 @@ function dimPageContent(on) {
  * content are. A dimmed region inside a part its theme already dims is
  * left as the part draws it (no double dimming).
  *
- * The footerPrimary region of a site with a lineage ends with its
- * attribution notice (haxtheweb/issues#2743), after the records, unless
+ * The footerPrimary region of a site with attribution turned on and a
+ * lineage ends with its attribution notice (haxtheweb/issues#2743), after the records, unless
  * the page already has one (a static page has it stamped), so it is never
  * shown twice. It is built from the stored lineage, never edited here.
  */
@@ -613,7 +614,12 @@ class SiteRegion extends I18NMixin(LitElement) {
   // the site's attribution notice, last in footerPrimary, when it has a
   // lineage and the page shows no notice yet
   async _addAttribution(build) {
-    if (this.name !== ATTRIBUTION_REGION || hasAttribution(this)) {
+    // a site that hasn't turned attribution on is never asked
+    if (
+      this.name !== ATTRIBUTION_REGION ||
+      !attributionOn(toJS(store.manifest)) ||
+      hasAttribution(this)
+    ) {
       return;
     }
     const entries = await fetchLineage();

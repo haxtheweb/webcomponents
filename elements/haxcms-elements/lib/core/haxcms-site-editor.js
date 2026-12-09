@@ -4196,6 +4196,15 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
               : undefined,
             true,
           );
+    // attribution is opt in (haxtheweb/issues#2743); the backend keeps it on
+    // while the site holds a lineage
+    const attribution =
+      typeof detail.attribution !== typeof undefined
+        ? toBoolValue(detail.attribution, false)
+        : toBoolValue(
+            manifestSiteSettings ? manifestSiteSettings.attribution : undefined,
+            false,
+          );
     // the site's profiles elsewhere (metadata.site.sameAs), a list of URLs
     const sameAs = Array.isArray(detail.sameAs)
       ? detail.sameAs.filter((link) => typeof link === "string")
@@ -4221,6 +4230,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       seo: seoValues,
       author: {
         license: license,
+        attribution,
         image: authorImage,
         name: authorName,
         email: authorEmail,
@@ -4234,6 +4244,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       manifest: {
         author: {
           "manifest.license": license,
+          "manifest.metadata.site.settings.attribution": attribution,
           "manifest.metadata.author.image": authorImage,
           "manifest.metadata.author.name": authorName,
           "manifest.metadata.author.email": authorEmail,

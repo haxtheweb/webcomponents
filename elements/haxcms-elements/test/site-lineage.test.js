@@ -4,6 +4,7 @@ import {
   fetchLineage,
   forgetLineage,
   attributionNotice,
+  attributionOn,
   shareAlike,
 } from "../lib/core/utils/site-lineage.js";
 import "../lib/ui-components/layout/site-region.js";
@@ -92,6 +93,23 @@ describe("the attribution notice", () => {
   });
 });
 
+describe("attributionOn", () => {
+  it("is on only when the site turned it on", () => {
+    expect(
+      attributionOn({
+        metadata: { site: { settings: { attribution: true } } },
+      }),
+    ).to.equal(true);
+    expect(
+      attributionOn({
+        metadata: { site: { settings: { attribution: "true" } } },
+      }),
+    ).to.equal(false);
+    expect(attributionOn({ metadata: { site: {} } })).to.equal(false);
+    expect(attributionOn(null)).to.equal(false);
+  });
+});
+
 describe("fetchLineage", () => {
   let original;
   let context;
@@ -129,6 +147,7 @@ describe("fetchLineage", () => {
 });
 
 describe("site-region adds the notice to footerPrimary", () => {
+  let lineageAsks = 0;
   let saved;
   let savedFetch;
   let context;
@@ -143,9 +162,11 @@ describe("site-region adds the notice to footerPrimary", () => {
     context = globalThis.HAXCMSContext;
     globalThis.HAXCMSContext = "published";
     forgetLineage();
+    lineageAsks = 0;
     globalThis.fetch = async (url) => {
       const key = String(url);
       if (key === "_config/lineage.json") {
+        lineageAsks++;
         return new Response(JSON.stringify({ entries: [ORIGINAL, REMIX] }), {
           status: 200,
         });
@@ -159,7 +180,10 @@ describe("site-region adds the notice to footerPrimary", () => {
     store.manifest = {
       id: "lineage-site",
       title: "Lineage",
-      metadata: { site: { name: "lineage-site" }, theme: { regions: {} } },
+      metadata: {
+        site: { name: "lineage-site", settings: { attribution: true } },
+        theme: { regions: {} },
+      },
       items: [{ id: "home", parent: null, title: "Home", location: "x.html" }],
     };
     store.activeId = "home";
@@ -222,6 +246,19 @@ describe("site-region adds the notice to footerPrimary", () => {
     await new Promise((resolve) => requestAnimationFrame(resolve));
     expect(el.querySelectorAll("[data-haxcms-attribution]").length).to.equal(1);
     expect(el.querySelector("#stamped")).to.not.equal(null);
+  });
+
+  it("never asks a site that hasn't turned attribution on", async () => {
+    store.manifest = Object.assign({}, store.manifest, {
+      metadata: { site: { name: "lineage-site" }, theme: { regions: {} } },
+    });
+    const el = await fixture(
+      html`<site-region name="footerPrimary"></site-region>`,
+    );
+    await waitUntil(() => el.querySelector("[data-region-entity]"));
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+    expect(lineageAsks).to.equal(0);
+    expect(el.querySelector("[data-haxcms-attribution]")).to.equal(null);
   });
 
   it("only in footerPrimary", async () => {
