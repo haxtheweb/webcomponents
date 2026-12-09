@@ -14,6 +14,12 @@ import {
   fetchRegionContent,
   REGION_LABELS,
 } from "@haxtheweb/haxcms-elements/lib/core/utils/site-regions.js";
+import {
+  fetchLineage,
+  attributionNotice,
+  hasAttribution,
+  ATTRIBUTION_REGION,
+} from "@haxtheweb/haxcms-elements/lib/core/utils/site-lineage.js";
 
 // the page's content (the theme's own light DOM, outside named slots)
 // steps back while a region is open, with the same look a theme gives its
@@ -63,6 +69,11 @@ function dimPageContent(on) {
  * dimmed, and while a region is open every other region and the page's
  * content are. A dimmed region inside a part its theme already dims is
  * left as the part draws it (no double dimming).
+ *
+ * The footerPrimary region of a site with a lineage ends with its
+ * attribution notice (haxtheweb/issues#2743), after the records, unless
+ * the page already has one (a static page has it stamped), so it is never
+ * shown twice. It is built from the stored lineage, never edited here.
  */
 class SiteRegion extends I18NMixin(LitElement) {
   static get tag() {
@@ -566,6 +577,7 @@ class SiteRegion extends I18NMixin(LitElement) {
       ) {
         this.empty = stamped.length === 0;
         this._hydrateRegionContent(this);
+        this._addAttribution(build);
         return;
       }
     }
@@ -589,12 +601,30 @@ class SiteRegion extends I18NMixin(LitElement) {
       }
     });
     this.empty = this.children.length === 0;
+    this._addAttribution(build);
     // <site-region> lives inside the host theme's shadow root, so content we
     // just inserted is never seen by wc-autoload's document-level
     // MutationObserver (it does not cross shadow boundaries) nor by its
     // initial :not(:defined) sweep. Without this, elements dropped into a
     // region (e.g. polaris-mark) never get their definitions loaded.
     this._hydrateRegionContent(this);
+  }
+
+  // the site's attribution notice, last in footerPrimary, when it has a
+  // lineage and the page shows no notice yet
+  async _addAttribution(build) {
+    if (this.name !== ATTRIBUTION_REGION || hasAttribution(this)) {
+      return;
+    }
+    const entries = await fetchLineage();
+    // a newer build started, the region opened, or another copy added it
+    if (build !== this.__build || this.editing || hasAttribution(this)) {
+      return;
+    }
+    const notice = attributionNotice(entries);
+    if (notice) {
+      this.appendChild(notice);
+    }
   }
 
   /**

@@ -11,6 +11,10 @@ import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js"
 import { autorun, toJS } from "mobx";
 import { licenseList } from "@haxtheweb/license-element/license-element.js";
 import {
+  fetchLineage,
+  shareAlike,
+} from "@haxtheweb/haxcms-elements/lib/core/utils/site-lineage.js";
+import {
   HaxUiAdminStyles,
   HaxUiAdminIcons,
 } from "@haxtheweb/d-d-d/lib/HaxUiAdminStyles.js";
@@ -80,6 +84,8 @@ class HAXCMSSEOAdminDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
         "Check the box to hide unpublished pages",
       license: "License",
       licenseDescription: "License applied to your site content",
+      licenseShareAlike:
+        "This site is a remix of ShareAlike work: if you share it, use the same license and keep the credit to who made it.",
       image: "Image",
       imageDescription: "Photo path or URL",
       name: "Name",
@@ -125,6 +131,8 @@ class HAXCMSSEOAdminDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
     this.inShell = false;
     this.__baseline = {};
     this.__manifestReaction = null;
+    // the site is a remix of ShareAlike work (its lineage, haxtheweb/issues#2743)
+    this.__shareAlike = false;
   }
 
   connectedCallback() {
@@ -132,6 +140,13 @@ class HAXCMSSEOAdminDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
     // the upload field (and its file actions) comes from hax-body; load it
     // the way the HAX elementizer used to, only once the section is shown
     import("@haxtheweb/hax-body/lib/hax-upload-field.js");
+    // a remix of ShareAlike work says so where its license is chosen
+    fetchLineage().then((entries) => {
+      if (shareAlike(entries) && !this.__shareAlike) {
+        this.__shareAlike = true;
+        this.groups = this._buildSeoGroups();
+      }
+    });
     if (!this.__manifestReaction) {
       this.__manifestReaction = autorun(() => {
         const _mobx_val_0 = toJS(store.manifest);
@@ -306,7 +321,9 @@ class HAXCMSSEOAdminDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
           {
             property: "manifest-license",
             title: this.t.license,
-            description: this.t.licenseDescription,
+            description: this.__shareAlike
+              ? `${this.t.licenseDescription}. ${this.t.licenseShareAlike}`
+              : this.t.licenseDescription,
             inputMethod: "select",
             options: options,
             required: false,
