@@ -8,6 +8,7 @@ import {
   NOTIFICATIONS_REFRESH_EVENT,
 } from "./app-hax-notifications.js";
 import { haxcmsApiMessage } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSApiMessages.js";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 
 /**
  * Site download for the workbench (haxtheweb/issues#3460), used by the site
@@ -31,7 +32,8 @@ const FINISHED = ["done", "failed", "cancelled"];
 /** start a browser download of a link, named `name` */
 export function openDownload(link, name) {
   const a = globalThis.document.createElement("a");
-  a.href = link;
+  // a script or data address never becomes a link
+  a.href = sanitizeURLValue(link, "");
   if (name) {
     a.setAttribute("download", name);
   }
@@ -90,8 +92,9 @@ export async function downloadSite(site, options = {}) {
     return { ok: false, response };
   }
   const data = response.data || {};
-  if (data.link) {
-    open(data.link, data.name || "");
+  const link = sanitizeURLValue(data.link, "");
+  if (link) {
+    open(link, data.name || "");
     return { ok: true };
   }
   let job = data.job;
@@ -111,8 +114,12 @@ export async function downloadSite(site, options = {}) {
       refreshBell();
     }
   }
-  if (job.state === "done" && job.result && job.result.link) {
-    open(job.result.link, job.result.name || "");
+  const doneLink =
+    job.state === "done" && job.result
+      ? sanitizeURLValue(job.result.link, "")
+      : "";
+  if (doneLink) {
+    open(doneLink, job.result.name || "");
     // it is downloading now: the bell doesn't need to offer it again
     dismissNotification(
       { id: `core.jobs/${job.id}`, fingerprint: "done", dismiss: "forever" },

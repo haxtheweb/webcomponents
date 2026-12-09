@@ -118,7 +118,7 @@
   },
   "elements/app-hax/lib/v2/app-hax-site-details.js": {
     "haxtheweb-url/unsanitized-url-sink": {
-      "count": 2
+      "count": 1
     }
   },
   "elements/app-hax/lib/v2/app-hax-use-case-filter.js": {
@@ -188,14 +188,6 @@
   },
   "elements/bootstrap-theme/lib/BootstrapStylesheetManager.js": {
     "haxtheweb-url/unsanitized-url-sink": {
-      "count": 1
-    }
-  },
-  "elements/bootstrap-theme/lib/BootstrapUserStylesMenuMixin.js": {
-    "eqeqeq": {
-      "count": 1
-    },
-    "haxtheweb-leaks/autorun-in-constructor": {
       "count": 1
     }
   },
@@ -969,14 +961,6 @@
     }
   },
   "elements/haxcms-elements/lib/core/utils/HAXCMSRememberRoute.js": {
-    "eqeqeq": {
-      "count": 1
-    },
-    "haxtheweb-leaks/autorun-in-constructor": {
-      "count": 1
-    }
-  },
-  "elements/haxcms-elements/lib/core/utils/HAXCMSUserStylesMenu.js": {
     "eqeqeq": {
       "count": 1
     },
