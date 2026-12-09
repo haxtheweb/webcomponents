@@ -41,5 +41,6 @@
   "restore": "Restore",
   "siteRestored": "{siteName} restored",
   "siteRestoreFailed": "Unable to restore {siteName}",
-  "siteDownloadFailed": "Unable to download {siteName}"
+  "siteDownloadFailed": "Unable to download {siteName}",
+  "downloadPreparing": "Getting {siteName} ready to download"
 }

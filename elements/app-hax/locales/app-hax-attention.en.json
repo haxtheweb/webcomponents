@@ -17,5 +17,12 @@
   "hiddenForAWeek": "Hidden for a week",
   "dismissed": "Dismissed",
   "undo": "Undo",
-  "open": "Open"
+  "open": "Open",
+  "jobSiteDownload": "Downloading a site",
+  "jobStepCollect": "Getting the site ready",
+  "jobStepZip": "Zipping the site",
+  "jobSiteDownloadReady": "{name} is ready",
+  "jobDownloadIt": "Download it",
+  "jobSiteDownloadFailed": "The site download stopped",
+  "jobProgress": "{title}: progress"
 }

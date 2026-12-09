@@ -22,6 +22,7 @@ import { store } from "./AppHaxStore.js";
 import "./app-hax-user-access-modal.js";
 import "./app-hax-confirmation-modal.js";
 import { haxcmsApiMessage } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSApiMessages.js";
+import { confirmSiteDownload } from "./app-hax-site-download.js";
 
 let appHaxSiteBarInstanceCount = 0;
 // EXPORT (so make available to other documents that reference this file) a class, that extends LitElement
@@ -59,6 +60,7 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
         "Are you sure you want to {operation} {siteName}?",
       siteOperationSuccessful: "{siteName} {operation} successful!",
       siteOperationFailed: "{siteName} {operation} failed",
+      downloadPreparing: "Getting {siteName} ready to download",
       createTemplateFrom: "Create a Kit from {siteName}?",
       createTemplateMessage:
         "Choose how to turn this site into a reusable Kit: download the Kit file or save it to your Kits.",
@@ -531,6 +533,12 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
       return;
     }
 
+    // site download follows a job and starts the download when it is done
+    if (op === "downloadSite") {
+      await confirmSiteDownload(site, this.t, this._operationVerb(op));
+      return;
+    }
+
     // Make the API call to perform the operation
     await store.AppHaxAPI.makeCall(
       op,
@@ -542,32 +550,8 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
       },
       true,
       () => {
-        const activeOp = toJS(store.activeSiteOp);
-        // Download is special - it opens a download link
-        if (activeOp === "downloadSite") {
-          const response = store.AppHaxAPI.lastResponse.downloadSite;
-          // Guard against the failure shape: a non-2xx status or missing
-          // data means the download did not succeed — do not open a link.
-          if (
-            response &&
-            typeof response === "object" &&
-            typeof response.status === "number" &&
-            response.status >= 400
-          ) {
-            console.error(
-              "downloadSite failed with status:",
-              response.status,
-              response,
-            );
-          } else if (response && response.data && response.data.link) {
-            this.openDownloadLink(response.data.link, response.data.name);
-          } else {
-            console.error("downloadSite response missing data.link:", response);
-          }
-        } else {
-          // For copy and archive, refresh the site listing
-          store.refreshSiteListing();
-        }
+        // copy and archive change the site listing
+        store.refreshSiteListing();
       },
     );
 

@@ -3,6 +3,7 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { html, css } from "lit";
+import { ifDefined } from "lit/directives/if-defined.js";
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { HaxUiAdminTokens } from "@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js";
@@ -26,6 +27,7 @@ import {
   runNotificationAction,
   notificationText,
   NOTIFICATIONS_CHANGED_EVENT,
+  NOTIFICATIONS_REFRESH_EVENT,
 } from "./app-hax-notifications.js";
 
 /** the event a notification's toast fires when it closes */
@@ -80,6 +82,7 @@ export class AppHaxAttention extends I18NMixin(DDD) {
     this.__toastItem = null;
     this.__loading = null;
     this._onChanged = () => this.requestUpdate();
+    this._onRefresh = () => this.refresh();
     this._onToastClosed = () => this._toastClosed();
     this.t = this.t || {};
     this.t = {
@@ -103,6 +106,13 @@ export class AppHaxAttention extends I18NMixin(DDD) {
       dismissed: "Dismissed",
       undo: "Undo",
       open: "Open",
+      jobSiteDownload: "Downloading a site",
+      jobStepCollect: "Getting the site ready",
+      jobStepZip: "Zipping the site",
+      jobSiteDownloadReady: "{name} is ready",
+      jobDownloadIt: "Download it",
+      jobSiteDownloadFailed: "The site download stopped",
+      jobProgress: "{title}: progress",
     };
     this.registerLocalization({
       context: this,
@@ -129,6 +139,7 @@ export class AppHaxAttention extends I18NMixin(DDD) {
       }),
     );
     globalThis.addEventListener(NOTIFICATIONS_CHANGED_EVENT, this._onChanged);
+    globalThis.addEventListener(NOTIFICATIONS_REFRESH_EVENT, this._onRefresh);
     globalThis.addEventListener(TOAST_CLOSED_EVENT, this._onToastClosed);
   }
 
@@ -138,6 +149,10 @@ export class AppHaxAttention extends I18NMixin(DDD) {
     globalThis.removeEventListener(
       NOTIFICATIONS_CHANGED_EVENT,
       this._onChanged,
+    );
+    globalThis.removeEventListener(
+      NOTIFICATIONS_REFRESH_EVENT,
+      this._onRefresh,
     );
     globalThis.removeEventListener(TOAST_CLOSED_EVENT, this._onToastClosed);
     super.disconnectedCallback();
@@ -442,6 +457,18 @@ export class AppHaxAttention extends I18NMixin(DDD) {
           flex: 1;
           min-width: 0;
         }
+        /* a running job's progress, along the bottom of its row; without a
+           known total it is the browser's indeterminate bar */
+        .job-progress {
+          position: absolute;
+          left: var(--ddd-spacing-3);
+          right: var(--ddd-spacing-3);
+          bottom: var(--ddd-spacing-1);
+          width: auto;
+          height: var(--ddd-spacing-1);
+          accent-color: var(--hax-ui-accent, var(--ddd-theme-default-link));
+          pointer-events: none;
+        }
         .dismiss {
           flex: none;
           display: inline-flex;
@@ -540,6 +567,20 @@ export class AppHaxAttention extends I18NMixin(DDD) {
         description="${description}"
         @click="${() => this._run(item)}"
       ></app-hax-user-menu-button>
+      ${
+        item.kind === "job" && item.job && item.job.state === "working"
+          ? html`<progress
+              class="job-progress"
+              max="1"
+              value="${ifDefined(
+                typeof item.job.progress === "number"
+                  ? String(item.job.progress)
+                  : undefined,
+              )}"
+              aria-label="${this.t.jobProgress.replace("{title}", () => title)}"
+            ></progress>`
+          : ""
+      }
       ${
         item.dismiss !== "never"
           ? html`<button

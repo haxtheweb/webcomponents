@@ -69,6 +69,12 @@ const APP_HAX_SYSTEM_CALL_ALIASES = {
     operationId: "listNotifications",
     method: "GET",
   },
+  // long-running jobs (haxtheweb/issues#3460)
+  getJob: {
+    operationId: "getJob",
+    method: "GET",
+    pathParams: ["jobId"],
+  },
   getWhatsNew: {
     operationId: "getWhatsNew",
     method: "GET",
