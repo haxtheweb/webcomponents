@@ -802,63 +802,49 @@ describe("AppHaxSiteDetails confirmOperation callbacks", () => {
     };
   });
 
-  it("opens the download link when downloadSite succeeds", async () => {
+  // site download goes through app-hax-site-download.js (haxtheweb/issues#3460)
+  const downloadWith = async (answer) => {
     store.activeSiteOp = "downloadSite";
-    store.AppHaxAPI.lastResponse = {
-      downloadSite: {
-        status: 200,
-        data: { link: "/downloads/site.zip", name: "site.zip" },
-      },
-    };
-    let toastMsg = null;
-    store.toast = (msg) => {
-      toastMsg = msg;
-    };
+    store.AppHaxAPI.makeCall = async () => answer;
+    const toasts = [];
+    store.toast = (msg) => toasts.push(msg);
+    const clicked = [];
     // stub anchor clicks so the test frame never navigates
     const originalClick = HTMLElement.prototype.click;
-    HTMLElement.prototype.click = function () {};
+    HTMLElement.prototype.click = function () {
+      clicked.push(this.getAttribute("href"));
+    };
     try {
       await el.confirmOperation();
     } finally {
       HTMLElement.prototype.click = originalClick;
     }
-    expect(toastMsg).to.include("successful");
+    return { toasts, clicked };
+  };
+
+  it("opens the download link when a backend without jobs answers with it", async () => {
+    const { toasts, clicked } = await downloadWith({
+      status: 200,
+      data: { link: "/downloads/site.zip", name: "site.zip" },
+    });
+    expect(clicked).to.deep.equal(["/downloads/site.zip"]);
+    expect(toasts[0]).to.include("ready to download");
+    expect(toasts[toasts.length - 1]).to.include("successful");
   });
 
-  it("logs an error when downloadSite reports a failure status", async () => {
-    store.activeSiteOp = "downloadSite";
-    store.AppHaxAPI.lastResponse = {
-      downloadSite: { status: 500, message: "boom" },
-    };
-    let errored = false;
-    const originalError = console.error;
-    console.error = () => {
-      errored = true;
-    };
-    try {
-      await el.confirmOperation();
-    } finally {
-      console.error = originalError;
-    }
-    expect(errored).to.be.true;
+  it("says the download failed when the backend refuses", async () => {
+    const { toasts, clicked } = await downloadWith({
+      status: 500,
+      message: "boom",
+    });
+    expect(clicked).to.deep.equal([]);
+    expect(toasts[toasts.length - 1]).to.not.include("successful");
   });
 
-  it("logs an error when the downloadSite response has no data.link", async () => {
-    store.activeSiteOp = "downloadSite";
-    store.AppHaxAPI.lastResponse = {
-      downloadSite: { status: 200 },
-    };
-    let errored = false;
-    const originalError = console.error;
-    console.error = () => {
-      errored = true;
-    };
-    try {
-      await el.confirmOperation();
-    } finally {
-      console.error = originalError;
-    }
-    expect(errored).to.be.true;
+  it("says the download failed when the answer has neither a link nor a job", async () => {
+    const { toasts, clicked } = await downloadWith({ status: 200 });
+    expect(clicked).to.deep.equal([]);
+    expect(toasts[toasts.length - 1]).to.include("failed");
   });
 
   it("refreshes the site listing for non-download operations", async () => {

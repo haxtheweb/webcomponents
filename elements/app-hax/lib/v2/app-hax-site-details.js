@@ -13,6 +13,7 @@ import { SimpleColors } from "@haxtheweb/simple-colors/simple-colors.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import "./app-hax-confirmation-modal.js";
 import { haxcmsApiMessage } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSApiMessages.js";
+import { confirmSiteDownload } from "./app-hax-site-download.js";
 
 // wrapper to simplify the slug if it has additional values on it
 function makeSlug(url) {
@@ -56,6 +57,7 @@ export class AppHaxSiteDetails extends I18NMixin(SimpleColors) {
         "Are you sure you want to {operation} {siteName}?",
       siteOperationSuccessful: "{siteName} {operation} successful!",
       siteOperationFailed: "{siteName} {operation} failed",
+      downloadPreparing: "Getting {siteName} ready to download",
     };
     this.registerLocalization({
       context: this,
@@ -315,6 +317,11 @@ export class AppHaxSiteDetails extends I18NMixin(SimpleColors) {
   async confirmOperation() {
     const op = toJS(store.activeSiteOp);
     const site = toJS(store.activeSite);
+    // site download follows a job and starts the download when it is done
+    if (op === "downloadSite" && site) {
+      await confirmSiteDownload(site, this.t, this._operationVerb(op));
+      return;
+    }
     store.setProcessingVisual();
     try {
       // @todo bother to implement these / translate to the path via switch
@@ -328,46 +335,7 @@ export class AppHaxSiteDetails extends I18NMixin(SimpleColors) {
         },
         true,
         () => {
-          const activeOp = toJS(store.activeSiteOp);
-          // download is weird relative to the others
-          if (activeOp === "downloadSite") {
-            const response = store.AppHaxAPI.lastResponse.downloadSite;
-            // Guard against the failure shape: a non-2xx status or missing
-            // data means the download did not succeed — do not open a link.
-            if (
-              response &&
-              typeof response === "object" &&
-              typeof response.status === "number" &&
-              response.status >= 400
-            ) {
-              console.error(
-                "downloadSite failed with status:",
-                response.status,
-                response,
-              );
-            } else if (response && response.data && response.data.link) {
-              const link = response.data.link;
-              const name = response.data.name || "";
-              // Use an anchor element so this is treated as a real navigation
-              // and not blocked as a popup by the browser.
-              const a = globalThis.document.createElement("a");
-              a.href = link;
-              if (name) {
-                a.setAttribute("download", name);
-              }
-              a.style.display = "none";
-              globalThis.document.body.appendChild(a);
-              a.click();
-              globalThis.document.body.removeChild(a);
-            } else {
-              console.error(
-                "downloadSite response missing data.link:",
-                response,
-              );
-            }
-          } else {
-            store.refreshSiteListing();
-          }
+          store.refreshSiteListing();
         },
       );
       globalThis.dispatchEvent(

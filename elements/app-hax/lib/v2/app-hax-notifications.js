@@ -21,6 +21,8 @@ import { store } from "./AppHaxStore.js";
 export const NOTIFICATIONS_PREFERENCE = "notifications";
 /** fired on globalThis when someone dismisses (or un-dismisses) an item */
 export const NOTIFICATIONS_CHANGED_EVENT = "app-hax-notifications-changed";
+/** fired on globalThis to have the bell ask the backend again (a job moved) */
+export const NOTIFICATIONS_REFRESH_EVENT = "app-hax-notifications-refresh";
 /** a snooze lasts a week */
 export const SNOOZE_MS = 7 * 24 * 60 * 60 * 1000;
 

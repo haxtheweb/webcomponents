@@ -393,4 +393,47 @@ describe("app-hax-attention (haxtheweb/issues#3172)", () => {
       globalThis.removeEventListener("haxcms-toast-show", onToast);
     }
   });
+
+  // long-running jobs (haxtheweb/issues#3460)
+  it("a running job shows its progress along its row, unknown progress as the browser's busy bar", async () => {
+    const running = item("core.jobs/job-a", {
+      kind: "job",
+      title: "Downloading a site",
+      dismiss: "never",
+      counts: false,
+      job: { state: "working", step: "Zipping the site", progress: 0.5 },
+    });
+    const unknown = item("core.jobs/job-b", {
+      kind: "job",
+      title: "Downloading a site",
+      dismiss: "never",
+      counts: false,
+      job: { state: "working", step: "Getting the site ready" },
+    });
+    const el = await bell([running, unknown]);
+    const bars = [...el.shadowRoot.querySelectorAll(".job-progress")];
+    expect(bars.length).to.equal(2);
+    expect(bars[0].getAttribute("value")).to.equal("0.5");
+    expect(bars[0].getAttribute("aria-label")).to.equal(
+      "Downloading a site: progress",
+    );
+    expect(bars[1].hasAttribute("value")).to.equal(false);
+  });
+
+  it("asks the backend again when told a job moved", async () => {
+    const el = await bell([]);
+    served = [
+      item("core.jobs/job-c", {
+        kind: "job",
+        title: "Downloading a site",
+        dismiss: "never",
+        counts: false,
+        job: { state: "working" },
+      }),
+    ];
+    globalThis.dispatchEvent(
+      new CustomEvent(notify.NOTIFICATIONS_REFRESH_EVENT),
+    );
+    await waitUntil(() => rows(el).length === 1, "the job shows");
+  });
 });
