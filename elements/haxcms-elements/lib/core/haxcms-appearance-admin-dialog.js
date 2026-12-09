@@ -30,6 +30,10 @@ import {
   themeAcceptsDesignSystems,
   themeDefaultDesignSystemTitle,
 } from "./utils/HAXCMSDesignSystems.js";
+import {
+  loadThemeSettingsForm,
+  saveThemeSettingsValues,
+} from "./utils/site-theme-settings.js";
 import "@haxtheweb/simple-fields/simple-fields.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
@@ -76,6 +80,10 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
     this.__themesRegistryLoaded = false;
     this.__themePreviewSelection = null;
     this.__designSystems = {};
+    // the theme's own settings form (haxtheweb/issues#3467): which theme it
+    // belongs to, and its fields as this dialog names them
+    this.__themeSettingsTheme = "";
+    this.__themeSettingsRequest = 0;
     this.t = this.t || {};
     this.t = {
       ...this.t,
@@ -113,6 +121,10 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
       save: "Save",
       changed: "changed",
       accentNone: "None",
+      themeSettings: "{name} settings",
+      themeSettingsDescription:
+        "Options this theme offers. Each theme keeps its own, so switching themes and back keeps them.",
+      themeSettingsNotSaved: "Theme settings were not saved: {message}",
     };
     this.registerLocalization({
       context: this,
@@ -781,6 +793,113 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
   }
 
   /**
+   * The theme's own settings as a group under Theme, for the theme chosen
+   * now (haxtheweb/issues#3467). A theme without a settings form, or a
+   * backend without theme settings, has no group. Each theme keeps its own
+   * values, so a theme picked here shows that theme's saved settings.
+   */
+  async _loadThemeSettingsGroup(themeElement) {
+    const request = ++this.__themeSettingsRequest;
+    const form = themeElement
+      ? await loadThemeSettingsForm(themeElement)
+      : null;
+    // a newer pick or a closed dialog wins
+    if (request !== this.__themeSettingsRequest || !this.isConnected) {
+      return;
+    }
+    const prefix = "themeSettings-";
+    const groups = this.groups.filter((g) => g.key !== "themeSettings");
+    Object.keys(this.values)
+      .filter((key) => key.startsWith(prefix))
+      .forEach((key) => {
+        delete this.values[key];
+        delete this.__baseline[key];
+        delete this.__fieldValues[key];
+      });
+    this.__themeSettingsTheme = form ? themeElement : "";
+    if (form) {
+      const fields = form.fields.map((field) => ({
+        property: prefix + field.property,
+        setting: field.property,
+        title: field.title || field.property,
+        description: field.description || "",
+        // url, email and plain text are all one text field here
+        inputMethod: ["url", "email", "textfield"].includes(field.inputMethod)
+          ? "textfield"
+          : field.inputMethod,
+        options: field.options,
+        required: false,
+      }));
+      fields.forEach((field) => {
+        const value = Object.prototype.hasOwnProperty.call(
+          form.values,
+          field.setting,
+        )
+          ? form.values[field.setting]
+          : field.inputMethod === "boolean"
+            ? false
+            : "";
+        this.values[field.property] = value;
+        this.__baseline[field.property] = this._cloneData(value);
+      });
+      const record = this.__themesRegistry[themeElement];
+      const name = (record && record.name) || themeElement;
+      const at = groups.findIndex((g) => g.key === "theme");
+      groups.splice(at + 1, 0, {
+        key: "themeSettings",
+        label: this.t.themeSettings.replace("{name}", () => name),
+        icon: HaxUiAdminIcons.theme,
+        description: this.t.themeSettingsDescription,
+        open: true,
+        fields,
+      });
+    }
+    this.groups = groups;
+    this.requestUpdate();
+    this._emitState();
+  }
+
+  /**
+   * Save the theme's settings that changed; a failure is announced and
+   * leaves them as they were
+   */
+  async _saveThemeSettings() {
+    const theme = this.__themeSettingsTheme;
+    const group = this.groups.find((g) => g.key === "themeSettings");
+    if (!theme || !group) {
+      return;
+    }
+    const values = {};
+    group.fields.forEach((field) => {
+      if (this._isChanged(field.property)) {
+        values[field.setting] = this.values[field.property];
+      }
+    });
+    if (Object.keys(values).length === 0) {
+      return;
+    }
+    try {
+      const saved = await saveThemeSettingsValues(theme, values);
+      group.fields.forEach((field) => {
+        if (Object.prototype.hasOwnProperty.call(saved, field.setting)) {
+          this.values[field.property] = saved[field.setting];
+        }
+        this.__baseline[field.property] = this._cloneData(
+          this.values[field.property],
+        );
+      });
+      this.requestUpdate();
+      this._emitState();
+    } catch (e) {
+      store.toast(
+        this.t.themeSettingsNotSaved.replace("{message}", () => e.message),
+        5000,
+        { hat: "error" },
+      );
+    }
+  }
+
+  /**
    * Preview a design system on the theme showing now; nothing is saved
    * until Save. Only the theme on screen can show it.
    */
@@ -982,6 +1101,9 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
     // the manifest is the baseline; a theme preview pick on top of it is an
     // unsaved change
     this.__baseline = this._cloneData(this.values);
+    this._loadThemeSettingsGroup(
+      this.values["manifest-metadata-theme-element"],
+    );
     this._applyStoredThemePreviewSelection();
     this._resetFieldValues();
     this._emitState();
@@ -1200,6 +1322,7 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
       const themeTag = this.values["manifest-metadata-theme-element"];
       this._updatePaletteFieldOptions(themeTag);
       this._updateDesignSystemField(themeTag);
+      this._loadThemeSettingsGroup(themeTag);
       // without a backend registry, the palettes a theme supports are known
       // once its class loads; check the palette again then
       if (
@@ -1295,6 +1418,9 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
     this._updateDesignSystemField(
       this.values["manifest-metadata-theme-element"],
     );
+    this._loadThemeSettingsGroup(
+      this.values["manifest-metadata-theme-element"],
+    );
     if (previewed) {
       this._previewDesignSystem(
         this.values["manifest-metadata-theme-designSystem"],
@@ -1369,6 +1495,10 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
     }
     const theme = {};
     this.groups.forEach((group) => {
+      // the theme's own settings are saved through their own route
+      if (group.key === "themeSettings") {
+        return;
+      }
       group.fields.forEach((field) => {
         const key = field.property;
         // the design system goes only when edited, so a save that doesn't
@@ -1408,6 +1538,7 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
       return false;
     }
     store.playSound("click");
+    this._saveThemeSettings();
     globalThis.dispatchEvent(
       new CustomEvent("haxcms-save-appearance-settings", {
         bubbles: true,
@@ -1452,7 +1583,7 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
           : html`<span></span>`
       }
       ${
-        field.inputMethod === "colorpicker"
+        field.property === "manifest-metadata-theme-variables-cssVariable"
           ? this._renderAccentField(field)
           : html`<simple-fields
               data-group="${group.key}"

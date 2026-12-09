@@ -21,6 +21,10 @@ import {
 } from "./utils/HAXCMSEditModeContentStyles.js";
 import { applyFromStore } from "./utils/storeApply.js";
 import { HAXCMSInPlaceDrafts } from "./utils/HAXCMSInPlaceDrafts.js";
+import {
+  fetchThemeSettings,
+  THEME_SETTINGS_CHANGED,
+} from "./utils/site-theme-settings.js";
 
 // create the edit mode content sheet before any editor (h-a-x) exists, so
 // h-a-x finds it among the document's .hax sheets when it first renders
@@ -45,6 +49,9 @@ class HAXCMSLitElementTheme extends HAXCMSInPlaceDrafts(
     this.regionEditing = null;
     this.isLoggedIn = false;
     this.emptyContent = false;
+    // this site's values for the theme's settings form
+    // (haxtheweb/issues#3467); {} until they load or when there are none
+    this.themeSettings = {};
     // set true once this theme instance has completed its first render and
     // is safe to reveal; distinct from haxcms-site-builder's `themeLoaded`
     // (module import resolved) which fires before this element ever paints
@@ -606,6 +613,16 @@ class HAXCMSLitElementTheme extends HAXCMSInPlaceDrafts(
     }
     return {
       ...props,
+      /**
+       * This site's values for the theme's own settings form
+       * (_config/themes/<element>.json, haxtheweb/issues#3467). {} when the
+       * site saved none: the theme uses its own defaults then. Render them
+       * as text or attribute values, never as markup.
+       */
+      themeSettings: {
+        type: Object,
+        attribute: false,
+      },
       // safari is terrible, fml
       isSafari: {
         type: Boolean,
@@ -947,6 +964,24 @@ class HAXCMSLitElementTheme extends HAXCMSInPlaceDrafts(
   }
   connectedCallback() {
     super.connectedCallback();
+    this.loadThemeSettings();
+    if (!this.__themeSettingsChanged) {
+      // the editor saved this theme's settings: show them without a reload
+      this.__themeSettingsChanged = (e) => {
+        const detail = e && e.detail ? e.detail : {};
+        if (
+          detail.theme === this.tagName.toLowerCase() &&
+          detail.values &&
+          typeof detail.values === "object"
+        ) {
+          this.themeSettings = { ...detail.values };
+        }
+      };
+    }
+    globalThis.addEventListener(
+      THEME_SETTINGS_CHANGED,
+      this.__themeSettingsChanged,
+    );
     if (!this.__firstTabHandler) {
       this.__firstTabHandler = this.__firstTabToSkipLink.bind(this);
     }
@@ -1003,7 +1038,34 @@ class HAXCMSLitElementTheme extends HAXCMSInPlaceDrafts(
       this.style.setProperty("--haxcms-theme-offset-top", `${top}px`);
     }
   }
+  /**
+   * A theme that declares a settings form (its registry entry's settings,
+   * or site.json metadata.theme.settings) says so here, so themes without
+   * one never ask for settings they cannot have.
+   */
+  static get hasThemeSettings() {
+    return false;
+  }
+  /**
+   * Load this site's values for the theme's settings form into
+   * themeSettings. A theme with no saved settings keeps {}.
+   */
+  async loadThemeSettings() {
+    if (!this.constructor.hasThemeSettings) {
+      return;
+    }
+    const values = await fetchThemeSettings(this.tagName.toLowerCase());
+    if (this.isConnected) {
+      this.themeSettings = values;
+    }
+  }
   disconnectedCallback() {
+    if (this.__themeSettingsChanged) {
+      globalThis.removeEventListener(
+        THEME_SETTINGS_CHANGED,
+        this.__themeSettingsChanged,
+      );
+    }
     if (this.__themeAttributeObserver) {
       this.__themeAttributeObserver.disconnect();
     }
