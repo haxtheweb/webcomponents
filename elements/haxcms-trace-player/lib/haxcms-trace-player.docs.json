@@ -1,0 +1,228 @@
+{
+  "tag": "haxcms-trace-player",
+  "folder": "haxcms-trace-player",
+  "package": "@haxtheweb/haxcms-trace-player",
+  "version": "26.12.0",
+  "license": "Apache-2.0",
+  "title": "Trace player",
+  "description": "Replays a HAXcms engine trace: the hooks that fired and the plugins that ran them, each storage scope, the site lock and the response. Compares two traces event by event.",
+  "icon": "icons:timeline",
+  "tags": [
+    "Developer",
+    "HAXcms",
+    "Trace",
+    "Log",
+    "Parity"
+  ],
+  "haxCapable": true,
+  "import": "@haxtheweb/haxcms-trace-player/haxcms-trace-player.js",
+  "cdn": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/haxcms-trace-player/haxcms-trace-player.js",
+  "install": "npm i @haxtheweb/haxcms-trace-player",
+  "demoHtml": "<haxcms-trace-player></haxcms-trace-player>",
+  "attributes": [
+    {
+      "name": "src",
+      "property": "src",
+      "type": "string",
+      "default": "\"\"",
+      "description": "URL of an exported trace file: NDJSON, or one trace as JSON",
+      "hax": {
+        "title": "Trace file",
+        "input": "haxupload",
+        "options": null
+      }
+    },
+    {
+      "name": "trace-id",
+      "property": "traceId",
+      "type": "string",
+      "default": "\"\"",
+      "description": "Id (the trace field) of the transaction to show first",
+      "hax": {
+        "title": "Transaction",
+        "input": "textfield",
+        "options": null
+      }
+    },
+    {
+      "name": "compare-id",
+      "property": "compareId",
+      "type": "string",
+      "default": "\"\"",
+      "description": "Id of the transaction to compare with",
+      "hax": {
+        "title": "Compare with",
+        "input": "textfield",
+        "options": null
+      }
+    },
+    {
+      "name": "view",
+      "property": "view",
+      "type": "string",
+      "default": "\"\"",
+      "description": "timeline, list or compare; empty picks timeline, or list with reduced motion",
+      "hax": {
+        "title": "View",
+        "input": "select",
+        "options": {
+          "": "Timeline (list with reduced motion)",
+          "timeline": "Timeline",
+          "list": "List",
+          "compare": "Compare"
+        }
+      }
+    },
+    {
+      "name": "traces",
+      "property": "traces",
+      "type": "array",
+      "default": "[]",
+      "description": "Transactions, as spec/06 export lines or already normalized",
+      "hax": null
+    },
+    {
+      "name": "index",
+      "property": "index",
+      "type": "number",
+      "default": "0",
+      "description": "The event the player is on",
+      "hax": null
+    },
+    {
+      "name": "playing",
+      "property": "playing",
+      "type": "boolean",
+      "default": "false",
+      "description": "",
+      "hax": null
+    },
+    {
+      "name": "speed",
+      "property": "speed",
+      "type": "string",
+      "default": "\"1\"",
+      "description": "",
+      "hax": null
+    },
+    {
+      "name": "timing",
+      "property": "timing",
+      "type": "string",
+      "default": "\"steps\"",
+      "description": "",
+      "hax": null
+    },
+    {
+      "name": "load-error",
+      "property": "loadError",
+      "type": "string",
+      "default": "\"\"",
+      "description": "",
+      "hax": null
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "hax": {
+    "api": "1",
+    "canScale": false,
+    "canEditSource": true,
+    "type": "element",
+    "designSystem": {
+      "accent": false,
+      "primary": false,
+      "card": false,
+      "text": false,
+      "designTreatment": false
+    },
+    "gizmo": {
+      "title": "Trace player",
+      "description": "Replays a HAXcms engine trace: the hooks that fired and the plugins that ran them, each storage scope, the site lock and the response. Compares two traces event by event.",
+      "icon": "icons:timeline",
+      "color": "blue",
+      "tags": [
+        "Developer",
+        "HAXcms",
+        "Trace",
+        "Log",
+        "Parity"
+      ],
+      "handles": [
+        {
+          "type": "ndjson",
+          "source": "src"
+        }
+      ],
+      "meta": {
+        "author": "haxtheweb"
+      }
+    },
+    "settings": {
+      "configure": [
+        {
+          "property": "src",
+          "title": "Trace file",
+          "description": "An NDJSON export from the log plugin's Traces view, or one trace as JSON",
+          "inputMethod": "haxupload",
+          "noVoiceRecord": true
+        },
+        {
+          "property": "traceId",
+          "title": "Transaction",
+          "description": "The trace id to show first; the first transaction in the file when empty",
+          "inputMethod": "textfield"
+        },
+        {
+          "property": "compareId",
+          "title": "Compare with",
+          "description": "The trace id to compare with in the Compare view",
+          "inputMethod": "textfield"
+        },
+        {
+          "property": "view",
+          "title": "View",
+          "description": "Empty shows the timeline, or the list for readers who prefer reduced motion",
+          "inputMethod": "select",
+          "options": {
+            "": "Timeline (list with reduced motion)",
+            "timeline": "Timeline",
+            "list": "List",
+            "compare": "Compare"
+          }
+        }
+      ],
+      "advanced": []
+    },
+    "saveOptions": {
+      "wipeSlot": true,
+      "unsetAttributes": [
+        "index",
+        "playing",
+        "speed",
+        "timing",
+        "load-error",
+        "traces"
+      ]
+    },
+    "demoSchema": [
+      {
+        "tag": "haxcms-trace-player",
+        "properties": {},
+        "content": ""
+      }
+    ]
+  },
+  "surfaceHash": "1e2ec1af9f08",
+  "walkthroughs": [],
+  "videos": [],
+  "motion": {
+    "file": "",
+    "status": "none"
+  },
+  "video": null,
+  "source": {
+    "path": "elements/haxcms-trace-player",
+    "file": "haxcms-trace-player.js"
+  }
+}

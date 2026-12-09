@@ -7,7 +7,12 @@ function logScreen(query = {}) {
   return {
     title: "Log",
     description: "Server-side warnings and errors, newest first.",
-    query: { level: query.level || "", page, pageSize: 2 },
+    query: {
+      level: query.level || "",
+      page,
+      pageSize: 2,
+      ...(query.replay ? { replay: String(query.replay) } : {}),
+    },
     blocks: [
       {
         type: "stats",
@@ -42,6 +47,37 @@ function logScreen(query = {}) {
           },
         ],
       },
+      ...(query.replay
+        ? [
+            {
+              type: "trace",
+              caption: `Trace #${query.replay}`,
+              trace: {
+                format: 1,
+                trace: `t${query.replay}`,
+                origin: "operation:saveOutline",
+                site: null,
+                haxcms: {
+                  version: "26.12.0",
+                  runtime: "php",
+                  target: "server",
+                },
+                events: [
+                  { seq: 0, ms: 0, kind: "request", op: "saveOutline" },
+                  {
+                    seq: 1,
+                    ms: 1,
+                    kind: "write",
+                    scope: "site",
+                    path: "<img src=x onerror=alert(1)>",
+                    result: "refused",
+                  },
+                  { seq: 2, ms: 2, kind: "response", status: 200 },
+                ],
+              },
+            },
+          ]
+        : []),
       {
         type: "table",
         caption: "Log entries",
@@ -62,6 +98,7 @@ function logScreen(query = {}) {
             : [{ id: 1, level: "warn", message: "first" }],
         rowKey: "id",
         select: true,
+        rowAction: { label: "Replay", icon: "av:play-arrow", param: "replay" },
         empty: "Nothing has been logged.",
         paging: { page, pageSize: 2, total: 3, pageSizes: [2, 50] },
       },
@@ -335,6 +372,45 @@ describe("haxcms-system-extend: Configure and plugin pages", () => {
     expect(root.querySelector(".paging .where").textContent).to.contain(
       "1–2 of 3",
     );
+  });
+
+  it("Replay on a row redraws the screen with that trace in the trace player", async () => {
+    const { page, calls } = await openPage("log");
+    const buttons = [
+      ...page.shadowRoot.querySelectorAll(
+        '[data-testid="haxcms-system-plugin-page-row-action"]',
+      ),
+    ];
+    expect(buttons.length).to.equal(2);
+    expect(buttons[0].textContent).to.contain("Replay");
+    expect(buttons[0].textContent).to.contain("row 1");
+    expect(buttons[0].getAttribute("aria-pressed")).to.equal("false");
+    buttons[0].click();
+    await waitUntil(
+      () => page._screen.query.replay === "3",
+      "Replay did not requery",
+    );
+    const screenCalls = calls.filter((c) => c[2] === "logScreen");
+    expect(screenCalls.pop()[3].query.replay).to.equal("3");
+    await page.updateComplete;
+    const region = page.shadowRoot.querySelector(".trace-block");
+    expect(region.getAttribute("aria-label")).to.equal("Trace #3");
+    const player = region.querySelector("haxcms-trace-player");
+    await waitUntil(
+      () => globalThis.customElements.get("haxcms-trace-player"),
+      "the trace player did not load",
+    );
+    await player.updateComplete;
+    expect(player.list.length).to.equal(1);
+    expect(player.current.id).to.equal("t3");
+    // a value from the trace is drawn as text, never as HTML
+    expect(player.shadowRoot.querySelector("img")).to.equal(null);
+    expect(player.shadowRoot.textContent).to.contain("onerror");
+    expect(
+      page.shadowRoot
+        .querySelector('[data-testid="haxcms-system-plugin-page-row-action"]')
+        .getAttribute("aria-pressed"),
+    ).to.equal("true");
   });
 
   it("pages and filters by calling the plugin again", async () => {

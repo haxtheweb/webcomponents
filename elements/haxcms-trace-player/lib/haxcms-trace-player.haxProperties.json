@@ -1,0 +1,83 @@
+{
+  "api": "1",
+  "canScale": false,
+  "canEditSource": true,
+  "type": "element",
+  "designSystem": {
+    "accent": false,
+    "primary": false,
+    "card": false,
+    "text": false,
+    "designTreatment": false
+  },
+  "gizmo": {
+    "title": "Trace player",
+    "description": "Replays a HAXcms engine trace: the hooks that fired and the plugins that ran them, each storage scope, the site lock and the response. Compares two traces event by event.",
+    "icon": "icons:timeline",
+    "color": "blue",
+    "tags": ["Developer", "HAXcms", "Trace", "Log", "Parity"],
+    "handles": [
+      {
+        "type": "ndjson",
+        "source": "src"
+      }
+    ],
+    "meta": {
+      "author": "haxtheweb"
+    }
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Trace file",
+        "description": "An NDJSON export from the log plugin's Traces view, or one trace as JSON",
+        "inputMethod": "haxupload",
+        "noVoiceRecord": true
+      },
+      {
+        "property": "traceId",
+        "title": "Transaction",
+        "description": "The trace id to show first; the first transaction in the file when empty",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "compareId",
+        "title": "Compare with",
+        "description": "The trace id to compare with in the Compare view",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "view",
+        "title": "View",
+        "description": "Empty shows the timeline, or the list for readers who prefer reduced motion",
+        "inputMethod": "select",
+        "options": {
+          "": "Timeline (list with reduced motion)",
+          "timeline": "Timeline",
+          "list": "List",
+          "compare": "Compare"
+        }
+      }
+    ],
+    "advanced": []
+  },
+  "saveOptions": {
+    "wipeSlot": true,
+    "unsetAttributes": [
+      "index",
+      "playing",
+      "speed",
+      "timing",
+      "load-error",
+      "traces"
+    ]
+  },
+  "demoSchema": [
+    {
+      "tag": "haxcms-trace-player",
+      "properties": {},
+      "content": ""
+    }
+  ]
+}

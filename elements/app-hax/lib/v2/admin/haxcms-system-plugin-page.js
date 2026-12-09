@@ -135,6 +135,7 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
       showing: "{from}–{to} of {total}",
       perPage: "Per page",
       selectRow: "Select row {n}",
+      rowNumber: "row {n}",
       selectAll: "Select all on this page",
       selectedCount: "{n} selected",
       format: "Format",
@@ -348,6 +349,19 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
           justify-content: flex-end;
           gap: var(--ddd-spacing-2);
           padding: 0 var(--ddd-spacing-4) var(--ddd-spacing-4);
+        }
+        .row-action-col {
+          width: 1%;
+          white-space: nowrap;
+        }
+        /* the row being shown (its key is in the query) reads as picked: a
+           heavier border and weight, not color alone */
+        .row-action-col .hax-ui-btn[aria-pressed="true"] {
+          border-color: var(--hax-ui-text);
+          font-weight: var(--ddd-font-weight-bold);
+        }
+        .trace-block {
+          margin-block: var(--hax-ui-gap-md);
         }
         .sr-only {
           position: absolute;
@@ -859,6 +873,16 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
     const columns = Array.isArray(b.columns) ? b.columns : [];
     const rows = Array.isArray(b.rows) ? b.rows : [];
     const select = b.select === true && !!b.rowKey;
+    // a button on every row that redraws the screen with param set to the
+    // row's key (the log plugin's Replay); needs rowKey
+    const rowAction =
+      b.rowAction &&
+      typeof b.rowAction === "object" &&
+      b.rowAction.label &&
+      /^[a-zA-Z][a-zA-Z0-9]*$/.test(String(b.rowAction.param || "")) &&
+      b.rowKey
+        ? b.rowAction
+        : null;
     const keys = select ? rows.map((r) => r[b.rowKey]) : [];
     const allOn =
       select && keys.length && keys.every((k) => this._selected.has(k));
@@ -915,6 +939,13 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
                           ${c.label}
                         </th>`,
                     )}
+                    ${
+                      rowAction
+                        ? html`<th scope="col" class="row-action-col">
+                            ${rowAction.label}
+                          </th>`
+                        : nothing
+                    }
                   </tr>
                 </thead>
                 <tbody>
@@ -957,6 +988,44 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
                               ${this._cell(c, r[c.key])}
                             </td>`,
                         )}
+                        ${
+                          rowAction
+                            ? html`<td class="row-action-col">
+                                <button
+                                  type="button"
+                                  class="hax-ui-btn"
+                                  data-testid="haxcms-system-plugin-page-row-action"
+                                  aria-pressed="${
+                                    String(this._query[rowAction.param]) ===
+                                    String(r[b.rowKey])
+                                      ? "true"
+                                      : "false"
+                                  }"
+                                  ?disabled="${this._busy}"
+                                  @click="${() =>
+                                    this._requery({
+                                      [rowAction.param]: String(r[b.rowKey]),
+                                    })}"
+                                >
+                                  ${
+                                    rowAction.icon
+                                      ? html`<simple-icon-lite
+                                          icon="${rowAction.icon}"
+                                          aria-hidden="true"
+                                        ></simple-icon-lite>`
+                                      : nothing
+                                  }
+                                  ${rowAction.label}<span class="sr-only"
+                                    >,
+                                    ${this.t.rowNumber.replace(
+                                      "{n}",
+                                      () => i + 1,
+                                    )}</span
+                                  >
+                                </button>
+                              </td>`
+                            : nothing
+                        }
                       </tr>`,
                   )}
                 </tbody>
@@ -1180,6 +1249,35 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
     </div>`;
   }
 
+  /**
+   * A trace block: one transaction in the spec/06 export format, and maybe a
+   * second to compare with, drawn by the trace player. The player is loaded
+   * the first time a screen holds one.
+   */
+  _renderTrace(b) {
+    if (!b.trace || typeof b.trace !== "object") {
+      return nothing;
+    }
+    if (!globalThis.customElements.get("haxcms-trace-player")) {
+      import("@haxtheweb/haxcms-trace-player/haxcms-trace-player.js");
+    }
+    const both = b.compare && typeof b.compare === "object";
+    return html`<div
+      class="trace-block"
+      role="region"
+      aria-label="${b.caption || ""}"
+    >
+      <haxcms-trace-player
+        .traces="${both ? [b.trace, b.compare] : [b.trace]}"
+        .traceId="${b.trace.trace ? String(b.trace.trace) : "trace-1"}"
+        .compareId="${
+          both ? (b.compare.trace ? String(b.compare.trace) : "trace-2") : ""
+        }"
+        .view="${both ? "compare" : ""}"
+      ></haxcms-trace-player>
+    </div>`;
+  }
+
   _renderBlock(b) {
     if (!b || typeof b !== "object") {
       return nothing;
@@ -1195,6 +1293,8 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
         return this._renderTable(b);
       case "actions":
         return this._renderActions(b);
+      case "trace":
+        return this._renderTrace(b);
       default:
         return nothing;
     }
