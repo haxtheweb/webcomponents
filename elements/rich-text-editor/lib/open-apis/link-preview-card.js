@@ -6,6 +6,7 @@
 import { LitElement, html, css } from "lit";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import "@haxtheweb/micro-frontend-registry/micro-frontend-registry.js";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 
 /**
  * `link-preview-card`
@@ -146,7 +147,11 @@ export class LinkPreviewCard extends DDDSuper(LitElement) {
             }
           </div>
           <div class="details">
-            <a href="${this.link}" target="_blank" rel="noopener noreferrer">
+            <a
+              href="${sanitizeURLValue(this.link, "")}"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <div class="title">${this.title || "No preview available"}</div>
               <div class="link">${this.link}</div>
             </a>

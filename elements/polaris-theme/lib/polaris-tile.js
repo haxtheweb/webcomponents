@@ -4,6 +4,7 @@
  */
 import { LitElement, html, css } from "lit";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 
 export class PolarisTile extends I18NMixin(LitElement) {
   static get tag() {
@@ -216,7 +217,7 @@ export class PolarisTile extends I18NMixin(LitElement) {
             this.link
               ? html`<a
                   class="button"
-                  href="${this.link}"
+                  href="${sanitizeURLValue(this.link, "")}"
                   @click="${this._clickLink}"
                   aria-label="${
                     this.line1 ? this.line1 : this.t.additionalDetails

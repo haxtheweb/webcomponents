@@ -8,6 +8,7 @@ import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js"
 import { autorun, toJS } from "mobx";
 import { HAXCMSThemeParts } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSThemeParts.js";
 import { DDDReducedMotion } from "@haxtheweb/d-d-d/lib/DDDReducedMotion.js";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 
 export class TrainingButton extends HAXCMSThemeParts(LitElement) {
   // defaults
@@ -159,7 +160,7 @@ export class TrainingButton extends HAXCMSThemeParts(LitElement) {
   render() {
     return html`
       <a
-        href="${this.slug}"
+        href="${sanitizeURLValue(this.slug, "")}"
         class="wrapper"
         @click="${this._editClick}"
         .part="${this.editMode ? `edit-mode-active` : ``}"

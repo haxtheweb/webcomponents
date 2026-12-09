@@ -111,6 +111,7 @@ import {
   flushPageDraft,
   clearAllPageDrafts,
 } from "./utils/HAXCMSPageDrafts.js";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 
 const ADMIN_ROUTE_QUERY_PATHS = {
   admin: "admin",
@@ -4560,7 +4561,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
                  tab order so the item isn't focused twice -->
             <a
               class="mysiteslink"
-              href="${this.backLink}"
+              href="${sanitizeURLValue(this.backLink, "")}"
               slot="main-menu"
               part="mysiteslink"
               tabindex="-1"

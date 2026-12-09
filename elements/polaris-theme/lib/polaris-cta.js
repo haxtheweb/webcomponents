@@ -4,6 +4,7 @@
  */
 import { LitElement, html, css } from "lit";
 import { DDDReducedMotion } from "@haxtheweb/d-d-d/lib/DDDReducedMotion.js";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 
 export class PolarisCta extends LitElement {
   static get tag() {
@@ -150,7 +151,9 @@ export class PolarisCta extends LitElement {
   }
 
   render() {
-    return html`<a href="${this.link}" @click="${this._clickLink}"
+    return html`<a
+      href="${sanitizeURLValue(this.link, "")}"
+      @click="${this._clickLink}"
       ><slot>${this.text}</slot></a
     >`;
   }

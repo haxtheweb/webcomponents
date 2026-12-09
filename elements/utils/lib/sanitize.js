@@ -126,7 +126,19 @@ export let badJSEventAttributes = [
 ];
 export let badIFrameAttributes = ["srcdoc"];
 // elements that never belong in authored / imported content
-export let badContentElements = ["base", "meta", "lrn-math-controller"];
+// security (JS-XSS): noscript is the one element browsers parse differently
+// with scripting off (the inert document sanitizing happens in: its children
+// are elements and comments) and on (a live innerHTML sink: its contents are
+// raw text up to the first </noscript>). A comment or attribute inside it can
+// hold "</noscript><img onerror>" that only becomes markup at the sink, so it
+// is dropped with everything in it. Pages that run HAX have scripting on, so
+// noscript never showed its contents anyway.
+export let badContentElements = [
+  "base",
+  "meta",
+  "lrn-math-controller",
+  "noscript",
+];
 
 /**
  * Is this attribute an inline event handler the browser will execute?
@@ -349,6 +361,9 @@ export function removeUnsafeElements(root) {
   return root;
 }
 
+// security (JS-URL): names of attributes whose value ends up in an href /
+// src. Elements also name their link "link", "license-link", "home-link",
+// "author-website" and the like, so those endings count too.
 const URL_ATTRIBUTE_NAMES = [
   "src",
   "srcset",
@@ -362,6 +377,8 @@ const URL_ATTRIBUTE_NAMES = [
   "poster",
   "data",
   "cite",
+  "file",
+  "slug",
 ];
 
 export function isURLAttribute(attributeName) {
@@ -371,7 +388,7 @@ export function isURLAttribute(attributeName) {
   const name = attributeName.toLowerCase();
   return (
     URL_ATTRIBUTE_NAMES.includes(name) ||
-    /(^|[-_:])(src|source|href|url)$/.test(name)
+    /(^|[-_:])(src|source|href|url|link|website)$/.test(name)
   );
 }
 

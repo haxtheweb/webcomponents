@@ -24,6 +24,7 @@ import { autorun, toJS } from "mobx";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import { loadFontFamily } from "@haxtheweb/d-d-d/lib/fonts.js";
 import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 /**
  * @title Polaris
  * `A HAXcms inspired by an old wordpress theme
@@ -462,7 +463,7 @@ class PolarisTheme extends HAXCMSOperationButtons(
                       address="site:image"
                       .value="${this.image}"
                       .alt="${this.imageAlt}"
-                      ><a href="${this.imageLink}">
+                      ><a href="${sanitizeURLValue(this.imageLink, "")}">
                         <img
                           src="${this.inPlaceDraft("site:image", this.image)}"
                           alt="${this.imageAlt || this.t.home}"

@@ -11,6 +11,7 @@ import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
 import { HAXCMSThemeParts } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSThemeParts.js";
 import { applyFromStore } from "../../core/utils/storeApply.js";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 
 /**
  * `site-title`
@@ -116,7 +117,7 @@ class SiteTitle extends HAXCMSThemeParts(HAXCMSI18NMixin(LitElement)) {
     return html`
       <haxcms-in-place address="${this.notitle ? "" : "site:title"}"
         ><a
-          href="${this.homeLink}"
+          href="${sanitizeURLValue(this.homeLink, "")}"
           title="${this.t.home}"
           @click="${this._editClick}"
           .part="${this.editMode ? `edit-mode-active` : ``}"

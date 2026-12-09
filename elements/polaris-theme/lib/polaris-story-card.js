@@ -4,6 +4,7 @@
  */
 import { LitElement, html, css } from "lit";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 /**
  * `polaris-story-card`
  * `A polaris PSU based branding styled theme`
@@ -196,7 +197,7 @@ class PolarisStoryCard extends I18NMixin(LitElement) {
     return this.link
       ? html`<a
           class="link"
-          href="${this.link}"
+          href="${sanitizeURLValue(this.link, "")}"
           aria-label="${
             [this.pillar, this.label].filter(Boolean).join(" ") ||
             this.t.storyCard
