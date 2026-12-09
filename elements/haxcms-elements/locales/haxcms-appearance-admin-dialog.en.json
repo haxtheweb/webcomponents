@@ -28,5 +28,9 @@
   "themePreview": "Theme Preview",
   "save": "Save",
   "accentNone": "None",
-  "changed": "changed"
+  "changed": "changed",
+  "themeSettings": "{name} settings",
+  "themeSettingsUnnamed": "Theme settings",
+  "themeSettingsDescription": "Options this theme offers. Each theme keeps its own, so switching themes and back keeps them.",
+  "themeSettingsNotSaved": "Theme settings were not saved: {message}"
 }
