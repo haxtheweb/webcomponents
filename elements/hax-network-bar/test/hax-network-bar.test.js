@@ -265,9 +265,10 @@ describe("hax-network-bar", () => {
 
   it("remixes the Future Traveler through every era on a click, loading the eras only then", async () => {
     const btn = element.shadowRoot.querySelector("button.traveler");
-    expect(btn.getAttribute("aria-label")).to.equal(
+    expect(btn.querySelector(".sr-only").textContent.trim()).to.equal(
       "Remix the HAX Future Traveler",
     );
+    expect(btn.hasAttribute("aria-label")).to.equal(false);
     expect(btn.getAttribute("aria-pressed")).to.equal("false");
     expect(element.travelerEra).to.equal("now");
     expect(element._eras).to.equal(null);

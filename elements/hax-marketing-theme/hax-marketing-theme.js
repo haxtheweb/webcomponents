@@ -413,6 +413,14 @@ class HaxMarketingTheme extends HAXCMSThemeParts(
           font-size: var(--ddd-font-size-s);
           min-height: var(--ddd-spacing-12);
         }
+        .sr-only {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+          white-space: nowrap;
+        }
         /* eraLogo: the Future Traveler himself, a button to the next era */
         .brand .era-logo {
           display: inline-flex;
@@ -1355,13 +1363,18 @@ class HaxMarketingTheme extends HAXCMSThemeParts(
                     type="button"
                     class="logo era-logo"
                     data-era="${this._era}"
-                    aria-label="${this.t.eraLogo.replace(
-                      "{era}",
-                      this._eras.eraLabel(this._era),
-                    )}"
                     @click="${this._eraLogoClick}"
                   >
                     ${this._eras.futureTraveler(this._era)}
+                    <!-- the name is the hidden text, not aria-label: some eras
+                    draw "HAX" more than once or only in part, and a label that
+                    doesn't contain the drawn text fails WCAG 2.5.3 -->
+                    <span class="sr-only"
+                      >${this.t.eraLogo.replace(
+                        "{era}",
+                        this._eras.eraLabel(this._era),
+                      )}</span
+                    >
                   </button>`
                 : Array.isArray(v.logos) && v.logos.length
                   ? html`<hax-reel

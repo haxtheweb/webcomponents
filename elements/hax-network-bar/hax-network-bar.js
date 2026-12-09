@@ -1912,7 +1912,6 @@ export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
                     class="traveler ft-host ${this._tearing ? "ft-glitch" : ""}"
                     type="button"
                     title="${this.t.remix}"
-                    aria-label="${this.t.remix}"
                     aria-pressed="${this.travelerEra !== "now" ? "true" : "false"}"
                     @mouseenter="${this._remixStart}"
                     @focus="${this._remixStart}"
@@ -1934,6 +1933,9 @@ export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
                               no-colorize
                             ></simple-icon-lite>`
                     }
+                    <!-- named by hidden text, not aria-label: some eras draw
+                    "HAX" more than once or only in part (WCAG 2.5.3) -->
+                    <span class="sr-only">${this.t.remix}</span>
                   </button>`
             }
           </div>
