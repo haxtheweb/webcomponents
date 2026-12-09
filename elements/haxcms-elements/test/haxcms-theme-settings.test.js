@@ -175,6 +175,15 @@ describe("theme settings", () => {
         ></haxcms-appearance-admin-dialog>`,
       );
       await waitUntil(() => el.groups.some((g) => g.key === "themeSettings"));
+      // rebuilding the groups (the theme registry loading) keeps the form
+      // without asking again
+      el.refreshFromManifest();
+      expect(el.groups.some((g) => g.key === "themeSettings")).to.equal(true);
+      expect(
+        calls.filter((c) => c[0] === "@site/getThemeSettings").length,
+      ).to.equal(1);
+      // refreshFromManifest ignores value changes until its next tick
+      await waitUntil(() => !el.__valueChangeLock);
       const keys = el.groups.map((g) => g.key);
       // right under Theme
       expect(keys.indexOf("themeSettings")).to.equal(keys.indexOf("theme") + 1);
