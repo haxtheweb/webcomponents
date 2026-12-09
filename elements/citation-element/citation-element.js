@@ -14,6 +14,7 @@ import "@haxtheweb/d-d-d/lib/DDDStyles.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 /**
  * `citation-element`
  * An element dedicated to presenting and managing a correct citation on the web
@@ -171,7 +172,7 @@ class CitationElement extends I18NMixin(SchemaBehaviors(DDDSuper(LitElement))) {
       />
       <meta
         rel="cc:license"
-        href="${this.licenseLink}"
+        href="${sanitizeURLValue(this.licenseLink, "")}"
         content="License: ${this.licenseName}"
       />
       <div class="source-line">
@@ -198,7 +199,7 @@ class CitationElement extends I18NMixin(SchemaBehaviors(DDDSuper(LitElement))) {
                 class="license-link"
                 rel="noopener noreferrer"
                 target="_blank"
-                href="${this.licenseLink}"
+                href="${sanitizeURLValue(this.licenseLink, "")}"
                 >${
                   badge ? html`<span class="license-badge">${badge}</span>` : ""
                 }${this._licenseDisplayName()}</a

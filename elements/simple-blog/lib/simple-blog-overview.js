@@ -7,6 +7,7 @@ import { SimpleColors } from "@haxtheweb/simple-colors/simple-colors.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import { autorun, toJS } from "mobx";
 import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 /**
  * `simple-blog-overview`
  * @element simple-blog-overview
@@ -181,7 +182,7 @@ class SimpleBlogOverview extends SimpleColors {
       <div class="card stretched">
         <a
           class="cover"
-          href="${this.link}"
+          href="${sanitizeURLValue(this.link, "")}"
           tabindex="-1"
           aria-hidden="true"
         ></a>
@@ -196,7 +197,7 @@ class SimpleBlogOverview extends SimpleColors {
                 <haxcms-in-place address="page:title:${this.itemId}"
                   ><a
                     class="stretch"
-                    href="${this.link}"
+                    href="${sanitizeURLValue(this.link, "")}"
                     itemprop="url"
                     title="${this.title}"
                     ><span data-in-place-text>${this.title}</span></a
@@ -230,7 +231,11 @@ class SimpleBlogOverview extends SimpleColors {
       return this._renderInPlace();
     }
     return html`
-      <a href="${this.link}" itemprop="url" title="${this.title}">
+      <a
+        href="${sanitizeURLValue(this.link, "")}"
+        itemprop="url"
+        title="${this.title}"
+      >
         <div class="card">
           <article
             class="post"
