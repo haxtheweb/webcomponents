@@ -171,7 +171,7 @@ describe("app-hax-design-browser", () => {
     await expect(el).shadowDom.to.be.accessible();
   });
 
-  it("shows a theme's description on its card, and a Kit's stays in the card label", async () => {
+  it("shows a theme's or a Kit's description under its card", async () => {
     const filter = await makeFilter("blank");
     filter.items = [
       { ...items[0], useCaseDescription: "Online courses and docs." },
@@ -182,7 +182,14 @@ describe("app-hax-design-browser", () => {
     expect(desc.textContent.trim()).to.equal("Online courses and docs.");
     filter.kind = "skeleton";
     await filter.updateComplete;
-    expect(filter.shadowRoot.querySelector(".grid li .desc")).to.equal(null);
+    const kit = filter.shadowRoot.querySelector(
+      'li[data-machine-name="blog"] .desc',
+    );
+    expect(kit.textContent.trim()).to.equal("Posts and a journal");
+    // a Kit with no description draws no empty line
+    expect(
+      filter.shadowRoot.querySelector('li[data-machine-name="studio"] .desc'),
+    ).to.equal(null);
   });
 
   it("switching tabs drops the last tab's filters", async () => {

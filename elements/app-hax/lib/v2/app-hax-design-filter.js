@@ -718,7 +718,7 @@ export class AppHaxDesignFilter extends I18NMixin(DDDSuper(LitElement)) {
       ></app-hax-use-case>
       <p class="meta">${this._meta(item)}</p>
       ${
-        item.dataType === "blank" && item.useCaseDescription
+        item.useCaseDescription
           ? html`<p class="desc">${item.useCaseDescription}</p>`
           : ""
       }

@@ -682,12 +682,14 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
   }
 
   /**
-   * The backend lists which themes this site can use; the theme browser
-   * also needs what each one is for (description, use case, layout, design
-   * system, inspired by), which the themes.json shipped with these elements
-   * carries. A listed theme takes those from there, keeping the backend's
-   * own name, screenshot and flags; a theme themes.json does not know (a
-   * custom one) keeps what the backend sent.
+   * The backend lists which themes this site can use and what each one is
+   * for (description, priority, use case, layout, design system, inspired
+   * by): listThemes sends those browsing fields on every record, with
+   * layout always present (null when unset). A backend from before that
+   * sends none of them; its themes take them from the themes.json shipped
+   * with these elements, keeping the backend's own name, screenshot and
+   * flags. A theme themes.json does not know (a custom one) keeps what the
+   * backend sent either way.
    */
   _withShippedThemeDetails(registry = {}, shipped = {}) {
     if (!shipped || typeof shipped !== "object") {
@@ -697,13 +699,19 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
     Object.keys(registry || {}).forEach((key) => {
       const theme = registry[key] || {};
       const known = shipped[key];
-      if (!known || typeof known !== "object") {
+      const sendsBrowsingFields = Object.prototype.hasOwnProperty.call(
+        theme,
+        "layout",
+      );
+      if (sendsBrowsingFields || !known || typeof known !== "object") {
         merged[key] = theme;
         return;
       }
       merged[key] = {
         ...theme,
         description: known.description || theme.description || "",
+        priority:
+          typeof theme.priority === "number" ? theme.priority : known.priority,
         category: Array.isArray(known.category)
           ? known.category
           : theme.category,
