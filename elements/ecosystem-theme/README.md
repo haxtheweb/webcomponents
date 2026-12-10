@@ -38,18 +38,20 @@ Each page says what it shows in `metadata.ecosystem`:
 | A tile | `{"web": "sdgs", "node": "sdg_4"}`    |
 | A tour | `{"web": "main", "tour": "everyone"}` |
 
+A page outside the webs shows the home web with its content below. Set `metadata.ecosystemView` to `"page"` on a page that stands on its own (Growth, an animation): it shows only its content, and the bar above it has an **Ecosystem web** button back to the home web.
+
 A page whose content starts with `<p data-eyebrow>Group</p>` shows that line above its title in the Content view.
 
 ## Site settings
 
 `metadata.theme.variables` in site.json:
 
-| Variable               | What it does                                                                                                       |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `ecosystemSrc`         | URL of the bundle `<ecosystem-web>` loads (default `ecosystem-webs.json`)                                          |
-| `nav`                  | `[{label, slug}]`: the site's places, in the menu on its name; default is the top-level pages                      |
-| `welcome`              | `{title, text, tour, tourLabel}`: the home page's greeting; `tour` is the slug of the tour its first button starts |
-| `footerNote`, `footer` | A line and `[{label, href}]` links for the footer                                                                  |
+| Variable               | What it does                                                                                                                                   |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ecosystemSrc`         | URL of the bundle `<ecosystem-web>` loads (default `ecosystem-webs.json`)                                                                      |
+| `nav`                  | `[{label, slug}]`: the site's places, in the menu on its name; default is the top-level pages                                                  |
+| `welcome`              | `{title, text, actions}`: the home page's greeting; `actions` is `[{label, href, icon}]`, buttons beside it (an `href` may end in `#fragment`) |
+| `footerNote`, `footer` | A line and `[{label, href}]` links for the footer                                                                                              |
 
 The footer also has a `footerPrimary` region.
 

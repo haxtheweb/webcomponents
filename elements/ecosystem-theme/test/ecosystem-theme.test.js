@@ -1,4 +1,4 @@
-import { html, fixture, expect } from "@open-wc/testing";
+import { html, fixture, expect, waitUntil } from "@open-wc/testing";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import {
   forceThemeReveal,
@@ -45,6 +45,13 @@ const MANIFEST = {
       slug: "tours",
       parent: null,
       metadata: {},
+    },
+    {
+      id: "growth",
+      title: "Growth",
+      slug: "growth",
+      parent: null,
+      metadata: { ecosystemView: "page" },
     },
   ],
 };
@@ -118,6 +125,33 @@ describe("ecosystem-theme", function () {
     expect(
       r.querySelector('.viewbar .trail [aria-current="page"]').textContent,
     ).to.equal("Tours");
+  });
+
+  it("shows a page that stands on its own without the web, with a way back to it", async () => {
+    store.activeId = "growth";
+    const r = element.shadowRoot;
+    await waitUntil(
+      () => r.querySelector(".viewbar a.vb-web"),
+      "the Ecosystem web button appears",
+    );
+    expect(r.querySelector("ecosystem-web")).to.equal(null);
+    expect(r.querySelector(".content").hidden).to.be.false;
+    expect(r.querySelector(".content site-active-title")).to.exist;
+    expect(r.querySelector("a.skip-link").getAttribute("href")).to.equal(
+      "#contentcontainer",
+    );
+    const back = r.querySelector(".viewbar a.vb-web");
+    expect(back.getAttribute("href")).to.equal("ecosystem");
+    expect(back.textContent.trim()).to.equal("Ecosystem web");
+    expect(
+      back.querySelector("simple-icon-lite").getAttribute("icon"),
+    ).to.equal("hax:site-map");
+  });
+
+  it("keeps the web and leaves out the button on every other page", () => {
+    const r = element.shadowRoot;
+    expect(r.querySelector(".viewbar a.vb-web")).to.equal(null);
+    expect(r.querySelector(".webview ecosystem-web")).to.exist;
   });
 
   it("holds only the breadcrumb under the network bar", () => {
@@ -235,6 +269,7 @@ describe("ecosystem-theme", function () {
       "Ecosystem web",
       "4. Quality Education",
       "Tours",
+      "Growth",
     ]);
     expect(options[0].path).to.equal("hax.cloud: webs");
     expect(options[1].path).to.equal("hax.cloud: Ecosystem web");
