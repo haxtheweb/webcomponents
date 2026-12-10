@@ -10,7 +10,7 @@
     "useCaseTitle": "ISC Graduate Portfolio",
     "useCaseDescription": "A graduate competency portfolio on the Clean Portfolio theme: About Me, Competencies, three domains, Specialization and Publications.",
     "useCaseImage": "@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-clean-portfolio-theme-thumb.jpg",
-    "category": ["Website"],
+    "category": ["Website", "Portfolio", "Resume"],
     "tags": ["portfolio", "graduate", "competencies"],
     "attributes": []
   },
