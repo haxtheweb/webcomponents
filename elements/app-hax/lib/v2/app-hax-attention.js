@@ -32,6 +32,8 @@ import {
 
 /** the event a notification's toast fires when it closes */
 const TOAST_CLOSED_EVENT = "app-hax-notification-toast-closed";
+// how long a signed-in bell waits for the site list before asking anyway (ms)
+const SITE_LIST_WAIT = 3000;
 /** how far (share of the row's width) a swipe has to go to dismiss */
 const SWIPE_DISMISS = 0.4;
 
@@ -81,6 +83,7 @@ export class AppHaxAttention extends I18NMixin(DDD) {
     this.__toasted = new Set();
     this.__toastItem = null;
     this.__loading = null;
+    this.__waitForSites = null;
     this._onChanged = () => this.requestUpdate();
     this._onRefresh = () => this.refresh();
     this._onToastClosed = () => this._toastClosed();
@@ -125,19 +128,32 @@ export class AppHaxAttention extends I18NMixin(DDD) {
   connectedCallback() {
     super.connectedCallback();
     // sites change (created, archived, page check saved) or someone signs
-    // in: ask the backend again
+    // in: ask the backend again. Signing in is followed by the site list
+    // loading, so wait for that list instead of asking twice on every
+    // dashboard load; if it never arrives, ask anyway after a moment.
     this.__dispose.push(
       autorun(() => {
         const manifest = toJS(store.manifest);
         const loggedIn = toJS(store.isLoggedIn);
         Promise.resolve().then(() => {
-          this.sites = manifest && manifest.items ? manifest.items : [];
-          if (loggedIn !== false) {
+          const listed = !!(manifest && Array.isArray(manifest.items));
+          this.sites = listed ? manifest.items : [];
+          this._cancelSiteWait();
+          if (loggedIn === false) {
+            return;
+          }
+          if (listed) {
             this.refresh();
+          } else {
+            this.__waitForSites = setTimeout(() => {
+              this.__waitForSites = null;
+              this.refresh();
+            }, SITE_LIST_WAIT);
           }
         });
       }),
     );
+    this.__dispose.push(() => this._cancelSiteWait());
     globalThis.addEventListener(NOTIFICATIONS_CHANGED_EVENT, this._onChanged);
     globalThis.addEventListener(NOTIFICATIONS_REFRESH_EVENT, this._onRefresh);
     globalThis.addEventListener(TOAST_CLOSED_EVENT, this._onToastClosed);
@@ -156,6 +172,13 @@ export class AppHaxAttention extends I18NMixin(DDD) {
     );
     globalThis.removeEventListener(TOAST_CLOSED_EVENT, this._onToastClosed);
     super.disconnectedCallback();
+  }
+
+  _cancelSiteWait() {
+    if (this.__waitForSites) {
+      clearTimeout(this.__waitForSites);
+      this.__waitForSites = null;
+    }
   }
 
   /** load the bell's items from the backend (one request at a time) */

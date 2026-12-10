@@ -71,4 +71,70 @@ describe("simple-context-menu placement", () => {
     expect(rect.left).to.be.closeTo(a.left, 1);
     expect(rect.top).to.be.closeTo(wantTop, 1);
   });
+
+  // a tall menu near the bottom of a dialog's scrolling body opened upward
+  // over the dialog's header and close button (haxtheweb/issues#3508)
+  const tallMenu = (count) =>
+    Array.from({ length: count }, (_, i) => html`<button>Item ${i}</button>`);
+
+  it("with boundary scroll-parent it stays inside the trigger's scrolling area", async () => {
+    await emulateMedia({ reducedMotion: "reduce" });
+    const host = await fixture(
+      html`<div
+        style="position: fixed; top: 0; left: 0; right: 0; height: 100vh"
+      >
+        <header style="height: 120px">Header</header>
+        <div
+          id="body"
+          style="position: absolute; top: 120px; bottom: 0; left: 0; right: 0; overflow-y: auto"
+        >
+          <div style="height: calc(100vh - 220px)"></div>
+          <button id="anchor">Open</button>
+          <simple-context-menu boundary="scroll-parent"
+            >${tallMenu(30)}</simple-context-menu
+          >
+        </div>
+      </div>`,
+    );
+    const body = host.querySelector("#body");
+    const anchor = host.querySelector("#anchor");
+    const el = host.querySelector("simple-context-menu");
+    el.openMenu(anchor);
+    const dialog = el.shadowRoot.querySelector("dialog");
+    await waitUntil(() => dialog.getBoundingClientRect().top > 1, "placed", {
+      timeout: 5000,
+    });
+    const rect = dialog.getBoundingClientRect();
+    const area = body.getBoundingClientRect();
+    el.close();
+    expect(rect.top).to.be.at.least(area.top - 1);
+    expect(rect.bottom).to.be.at.most(area.bottom + 1);
+  });
+
+  it("a menu that fits neither side opens on the roomier side and scrolls", async () => {
+    await emulateMedia({ reducedMotion: "reduce" });
+    const host = await fixture(
+      html`<div style="position: fixed; top: 60vh; left: 20px">
+        <button id="anchor">Open</button>
+        <simple-context-menu>${tallMenu(80)}</simple-context-menu>
+      </div>`,
+    );
+    const anchor = host.querySelector("#anchor");
+    const el = host.querySelector("simple-context-menu");
+    el.openMenu(anchor);
+    const dialog = el.shadowRoot.querySelector("dialog");
+    const a = anchor.getBoundingClientRect();
+    await waitUntil(
+      () => dialog.getBoundingClientRect().bottom <= a.top + 1,
+      "menu never went above its trigger",
+      { timeout: 5000 },
+    );
+    const rect = dialog.getBoundingClientRect();
+    const scrolls = dialog.scrollHeight > dialog.clientHeight;
+    el.close();
+    // never over its own trigger, never off the top of the screen
+    expect(rect.top).to.be.at.least(-1);
+    expect(rect.bottom).to.be.at.most(a.top + 1);
+    expect(scrolls).to.equal(true);
+  });
 });

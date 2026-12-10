@@ -313,6 +313,14 @@ class SimpleContextMenu extends DDD {
         type: Number,
       },
       /**
+       * Where an anchored menu has to fit: "viewport" (default) or
+       * "scroll-parent", the trigger's nearest scrolling area, so a menu in
+       * a dialog's scrolling body never covers that dialog's header
+       */
+      boundary: {
+        type: String,
+      },
+      /**
        * Set while the menu is used from the keyboard; shows the focus ring
        */
       keyboard: {
@@ -330,6 +338,7 @@ class SimpleContextMenu extends DDD {
     this.x = 0;
     this.y = 0;
     this.offset = 4;
+    this.boundary = "viewport";
     this.keyboard = false;
     this._anchorElement = null;
     // hover to open (see hoverEnter): wait before opening, so a mouse
@@ -603,6 +612,8 @@ class SimpleContextMenu extends DDD {
     dialog.style.margin = "0";
     dialog.style.right = "auto";
     dialog.style.bottom = "auto";
+    // a height cap from an earlier opening must not be measured as the size
+    dialog.style.maxHeight = "";
 
     // the intended corner is worked out from numbers, not read back from
     // the dialog: with prefers-reduced-motion DDD gives every transition a
@@ -639,14 +650,30 @@ class SimpleContextMenu extends DDD {
       left = 0;
     }
 
-    // Prevent overflow on the bottom — flip above anchor for anchor strategy
-    if (top + dialogRect.height > viewportHeight) {
-      if (this.positionStrategy === "anchor" && anchorElement) {
-        const rect = anchorElement.getBoundingClientRect();
-        top = rect.top - dialogRect.height - this.offset;
+    if (this.positionStrategy === "anchor" && anchorElement) {
+      // below the trigger when it fits, above when that fits; otherwise on
+      // the roomier side, capped to that room so it scrolls instead of
+      // running over the trigger or out of its area
+      const rect = anchorElement.getBoundingClientRect();
+      const area = this._verticalBounds(anchorElement, viewportHeight);
+      const height = dialogRect.height;
+      const below = rect.bottom + this.offset;
+      const roomBelow = area.bottom - below;
+      const roomAbove = rect.top - this.offset - area.top;
+      if (height <= roomBelow) {
+        top = below;
+      } else if (height <= roomAbove) {
+        top = rect.top - this.offset - height;
+      } else if (roomBelow >= roomAbove) {
+        top = below;
+        dialog.style.maxHeight = `${Math.max(0, Math.floor(roomBelow))}px`;
       } else {
-        top = Math.max(0, viewportHeight - dialogRect.height);
+        top = area.top;
+        dialog.style.maxHeight = `${Math.max(0, Math.floor(roomAbove))}px`;
       }
+    } else if (top + dialogRect.height > viewportHeight) {
+      // Prevent overflow on the bottom
+      top = Math.max(0, viewportHeight - dialogRect.height);
     }
 
     // Prevent overflow on the top
@@ -656,6 +683,41 @@ class SimpleContextMenu extends DDD {
 
     dialog.style.top = `${top}px`;
     dialog.style.left = `${left}px`;
+  }
+
+  /**
+   * The top and bottom an anchored menu has to stay between: the viewport,
+   * or with boundary="scroll-parent" the part of the trigger's nearest
+   * scrolling ancestor (across shadow roots) that is on screen
+   */
+  _verticalBounds(anchorElement, viewportHeight) {
+    const area = { top: 0, bottom: viewportHeight };
+    if (this.boundary !== "scroll-parent" || !anchorElement) {
+      return area;
+    }
+    let node = anchorElement;
+    while (node) {
+      const next =
+        node.parentElement ||
+        (node.getRootNode && node.getRootNode().host) ||
+        null;
+      node = next;
+      if (
+        !node ||
+        node === document.body ||
+        node === document.documentElement
+      ) {
+        break;
+      }
+      const overflowY = globalThis.getComputedStyle(node).overflowY;
+      if (overflowY === "auto" || overflowY === "scroll") {
+        const r = node.getBoundingClientRect();
+        area.top = Math.max(0, r.top);
+        area.bottom = Math.min(viewportHeight, r.bottom);
+        break;
+      }
+    }
+    return area;
   }
 
   /**
