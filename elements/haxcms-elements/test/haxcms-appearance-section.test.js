@@ -624,5 +624,31 @@ describe("haxcms-appearance-admin-dialog", () => {
       // a theme themes.json does not know keeps what the backend sent
       expect(merged["my-theme"].description).to.equal("Ours");
     });
+
+    it("keeps what a backend that sends the browsing fields says", async () => {
+      const el = await appearance({ inShell: true });
+      const fromBackend = {
+        element: "clean-one",
+        description: "From the backend.",
+        priority: -2,
+        category: ["Course"],
+        layout: "Sidebar",
+        designSystem: null,
+        inspiredBy: null,
+        inspiredByTheme: null,
+        acceptsDesignSystems: true,
+      };
+      const merged = el._withShippedThemeDetails(
+        { "clean-one": fromBackend },
+        {
+          "clean-one": {
+            description: "Shipped.",
+            category: ["Documentation"],
+            layout: "Top nav",
+          },
+        },
+      );
+      expect(merged["clean-one"]).to.deep.equal(fromBackend);
+    });
   });
 });

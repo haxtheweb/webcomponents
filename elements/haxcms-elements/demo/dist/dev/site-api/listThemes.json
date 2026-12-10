@@ -21,6 +21,15 @@
         "terrible": false,
         "legacy": false,
         "element": "clean-portfolio-theme",
+        "category": [
+          "Website",
+          "Portfolio"
+        ],
+        "layout": "Top nav",
+        "designSystem": null,
+        "inspiredBy": null,
+        "inspiredByTheme": null,
+        "acceptsDesignSystems": false,
         "links": {
           "self": "/x/api/v1/themes/clean-portfolio-theme"
         }
@@ -37,6 +46,15 @@
         "terrible": false,
         "legacy": false,
         "element": "link-card-theme",
+        "category": [
+          "Website",
+          "Portfolio"
+        ],
+        "layout": "Single column",
+        "designSystem": null,
+        "inspiredBy": null,
+        "inspiredByTheme": null,
+        "acceptsDesignSystems": false,
         "links": {
           "self": "/x/api/v1/themes/link-card-theme"
         }
@@ -53,6 +71,15 @@
         "terrible": false,
         "legacy": false,
         "element": "clean-one",
+        "category": [
+          "Course",
+          "Documentation"
+        ],
+        "layout": "Sidebar",
+        "designSystem": null,
+        "inspiredBy": null,
+        "inspiredByTheme": null,
+        "acceptsDesignSystems": true,
         "links": {
           "self": "/x/api/v1/themes/clean-one"
         }
@@ -69,6 +96,16 @@
         "terrible": false,
         "legacy": false,
         "element": "journey-theme",
+        "category": [
+          "Website",
+          "Portfolio",
+          "Resume"
+        ],
+        "layout": "Single column",
+        "designSystem": null,
+        "inspiredBy": null,
+        "inspiredByTheme": null,
+        "acceptsDesignSystems": false,
         "links": {
           "self": "/x/api/v1/themes/journey-theme"
         }
@@ -85,6 +122,15 @@
         "terrible": false,
         "legacy": false,
         "element": "polaris-flex-theme",
+        "category": [
+          "Website",
+          "Organization"
+        ],
+        "layout": "Top nav",
+        "designSystem": null,
+        "inspiredBy": null,
+        "inspiredByTheme": null,
+        "acceptsDesignSystems": false,
         "links": {
           "self": "/x/api/v1/themes/polaris-flex-theme"
         }
@@ -101,6 +147,15 @@
         "terrible": false,
         "legacy": false,
         "element": "polaris-flex-sidebar",
+        "category": [
+          "Website",
+          "Organization"
+        ],
+        "layout": "Sidebar",
+        "designSystem": null,
+        "inspiredBy": null,
+        "inspiredByTheme": null,
+        "acceptsDesignSystems": false,
         "links": {
           "self": "/x/api/v1/themes/polaris-flex-sidebar"
         }
@@ -117,6 +172,16 @@
         "terrible": false,
         "legacy": false,
         "element": "al-folio-theme",
+        "category": [
+          "Website",
+          "Research",
+          "Portfolio"
+        ],
+        "layout": "Single column",
+        "designSystem": null,
+        "inspiredBy": "Jekyll",
+        "inspiredByTheme": "al-folio",
+        "acceptsDesignSystems": true,
         "links": {
           "self": "/x/api/v1/themes/al-folio-theme"
         }
@@ -133,6 +198,15 @@
         "terrible": false,
         "legacy": false,
         "element": "astro-cactus-theme",
+        "category": [
+          "Blog",
+          "Website"
+        ],
+        "layout": "Single column",
+        "designSystem": null,
+        "inspiredBy": "Astro",
+        "inspiredByTheme": "Cactus",
+        "acceptsDesignSystems": true,
         "links": {
           "self": "/x/api/v1/themes/astro-cactus-theme"
         }
@@ -149,6 +223,16 @@
         "terrible": false,
         "legacy": false,
         "element": "astrofy-theme",
+        "category": [
+          "Website",
+          "Portfolio",
+          "Blog"
+        ],
+        "layout": "Sidebar",
+        "designSystem": null,
+        "inspiredBy": "Astro",
+        "inspiredByTheme": "Astrofy",
+        "acceptsDesignSystems": true,
         "links": {
           "self": "/x/api/v1/themes/astrofy-theme"
         }
@@ -165,6 +249,15 @@
         "terrible": false,
         "legacy": false,
         "element": "astropaper-theme",
+        "category": [
+          "Blog",
+          "Website"
+        ],
+        "layout": "Single column",
+        "designSystem": null,
+        "inspiredBy": "Astro",
+        "inspiredByTheme": "AstroPaper",
+        "acceptsDesignSystems": true,
         "links": {
           "self": "/x/api/v1/themes/astropaper-theme"
         }
@@ -181,6 +274,16 @@
         "terrible": false,
         "legacy": false,
         "element": "astrowind-theme",
+        "category": [
+          "Website",
+          "Landing page",
+          "Organization"
+        ],
+        "layout": "Top nav",
+        "designSystem": null,
+        "inspiredBy": "Astro",
+        "inspiredByTheme": "AstroWind",
+        "acceptsDesignSystems": true,
         "links": {
           "self": "/x/api/v1/themes/astrowind-theme"
         }
@@ -197,6 +300,16 @@
         "terrible": false,
         "legacy": false,
         "element": "book-theme",
+        "category": [
+          "Documentation",
+          "Course",
+          "Website"
+        ],
+        "layout": "Sidebar",
+        "designSystem": null,
+        "inspiredBy": "Hugo",
+        "inspiredByTheme": "Book",
+        "acceptsDesignSystems": true,
         "links": {
           "self": "/x/api/v1/themes/book-theme"
         }
@@ -213,6 +326,15 @@
         "terrible": false,
         "legacy": false,
         "element": "chirpy-theme",
+        "category": [
+          "Blog",
+          "Website"
+        ],
+        "layout": "Sidebar",
+        "designSystem": null,
+        "inspiredBy": "Jekyll",
+        "inspiredByTheme": "Chirpy",
+        "acceptsDesignSystems": true,
         "links": {
           "self": "/x/api/v1/themes/chirpy-theme"
         }
@@ -229,6 +351,14 @@
         "terrible": false,
         "legacy": false,
         "element": "clean-two",
+        "category": [
+          "Course"
+        ],
+        "layout": "Sidebar",
+        "designSystem": null,
+        "inspiredBy": null,
+        "inspiredByTheme": null,
+        "acceptsDesignSystems": false,
         "links": {
           "self": "/x/api/v1/themes/clean-two"
         }
@@ -245,6 +375,16 @@
         "terrible": false,
         "legacy": false,
         "element": "coder-theme",
+        "category": [
+          "Blog",
+          "Website",
+          "Portfolio"
+        ],
+        "layout": "Single column",
+        "designSystem": null,
+        "inspiredBy": "Hugo",
+        "inspiredByTheme": "Coder",
+        "acceptsDesignSystems": true,
         "links": {
           "self": "/x/api/v1/themes/coder-theme"
         }
@@ -261,6 +401,15 @@
         "terrible": false,
         "legacy": false,
         "element": "haxma-theme",
+        "category": [
+          "Website",
+          "Documentation"
+        ],
+        "layout": "Sidebar",
+        "designSystem": null,
+        "inspiredBy": "Figma",
+        "inspiredByTheme": null,
+        "acceptsDesignSystems": false,
         "links": {
           "self": "/x/api/v1/themes/haxma-theme"
         }
@@ -277,6 +426,15 @@
         "terrible": false,
         "legacy": false,
         "element": "glossy-portfolio-theme",
+        "category": [
+          "Website",
+          "Portfolio"
+        ],
+        "layout": "Top nav",
+        "designSystem": null,
+        "inspiredBy": null,
+        "inspiredByTheme": null,
+        "acceptsDesignSystems": false,
         "links": {
           "self": "/x/api/v1/themes/glossy-portfolio-theme"
         }
@@ -293,6 +451,16 @@
         "terrible": false,
         "legacy": false,
         "element": "guidebook-theme",
+        "category": [
+          "Documentation",
+          "Course",
+          "Website"
+        ],
+        "layout": "Sidebar",
+        "designSystem": null,
+        "inspiredBy": "Astro",
+        "inspiredByTheme": "Starlight",
+        "acceptsDesignSystems": true,
         "links": {
           "self": "/x/api/v1/themes/guidebook-theme"
         }
@@ -309,6 +477,16 @@
         "terrible": false,
         "legacy": false,
         "element": "handbook-theme",
+        "category": [
+          "Documentation",
+          "Course",
+          "Website"
+        ],
+        "layout": "Sidebar",
+        "designSystem": null,
+        "inspiredBy": "Hugo",
+        "inspiredByTheme": "Docsy",
+        "acceptsDesignSystems": true,
         "links": {
           "self": "/x/api/v1/themes/handbook-theme"
         }
@@ -325,6 +503,15 @@
         "terrible": false,
         "legacy": false,
         "element": "hyde-theme",
+        "category": [
+          "Blog",
+          "Website"
+        ],
+        "layout": "Sidebar",
+        "designSystem": null,
+        "inspiredBy": "Jekyll",
+        "inspiredByTheme": "Hyde",
+        "acceptsDesignSystems": true,
         "links": {
           "self": "/x/api/v1/themes/hyde-theme"
         }
@@ -341,6 +528,16 @@
         "terrible": false,
         "legacy": false,
         "element": "just-the-docs-theme",
+        "category": [
+          "Documentation",
+          "Course",
+          "Website"
+        ],
+        "layout": "Sidebar",
+        "designSystem": null,
+        "inspiredBy": "Jekyll",
+        "inspiredByTheme": "Just the Docs",
+        "acceptsDesignSystems": true,
         "links": {
           "self": "/x/api/v1/themes/just-the-docs-theme"
         }
@@ -357,6 +554,16 @@
         "terrible": false,
         "legacy": false,
         "element": "learn-two-theme",
+        "category": [
+          "Website",
+          "Course",
+          "Documentation"
+        ],
+        "layout": "Sidebar",
+        "designSystem": null,
+        "inspiredBy": null,
+        "inspiredByTheme": null,
+        "acceptsDesignSystems": true,
         "links": {
           "self": "/x/api/v1/themes/learn-two-theme"
         }
@@ -373,6 +580,16 @@
         "terrible": false,
         "legacy": false,
         "element": "manual-theme",
+        "category": [
+          "Documentation",
+          "Course",
+          "Website"
+        ],
+        "layout": "Sidebar",
+        "designSystem": null,
+        "inspiredBy": "Docusaurus",
+        "inspiredByTheme": null,
+        "acceptsDesignSystems": true,
         "links": {
           "self": "/x/api/v1/themes/manual-theme"
         }
@@ -389,6 +606,15 @@
         "terrible": false,
         "legacy": false,
         "element": "minima-theme",
+        "category": [
+          "Blog",
+          "Website"
+        ],
+        "layout": "Single column",
+        "designSystem": null,
+        "inspiredBy": "Jekyll",
+        "inspiredByTheme": "Minima",
+        "acceptsDesignSystems": true,
         "links": {
           "self": "/x/api/v1/themes/minima-theme"
         }
@@ -405,6 +631,16 @@
         "terrible": false,
         "legacy": false,
         "element": "minimal-mistakes-theme",
+        "category": [
+          "Blog",
+          "Website",
+          "Documentation"
+        ],
+        "layout": "Sidebar",
+        "designSystem": null,
+        "inspiredBy": "Jekyll",
+        "inspiredByTheme": "Minimal Mistakes",
+        "acceptsDesignSystems": true,
         "links": {
           "self": "/x/api/v1/themes/minimal-mistakes-theme"
         }
@@ -421,6 +657,15 @@
         "terrible": false,
         "legacy": false,
         "element": "papermod-theme",
+        "category": [
+          "Blog",
+          "Website"
+        ],
+        "layout": "Single column",
+        "designSystem": null,
+        "inspiredBy": "Hugo",
+        "inspiredByTheme": "PaperMod",
+        "acceptsDesignSystems": true,
         "links": {
           "self": "/x/api/v1/themes/papermod-theme"
         }
@@ -437,6 +682,14 @@
         "terrible": false,
         "legacy": false,
         "element": "pocket-theme",
+        "category": [
+          "App"
+        ],
+        "layout": "Single column",
+        "designSystem": null,
+        "inspiredBy": null,
+        "inspiredByTheme": null,
+        "acceptsDesignSystems": false,
         "links": {
           "self": "/x/api/v1/themes/pocket-theme"
         }
@@ -453,6 +706,16 @@
         "terrible": false,
         "legacy": false,
         "element": "polaris-invent-theme",
+        "category": [
+          "Website",
+          "Organization",
+          "Landing page"
+        ],
+        "layout": "Top nav",
+        "designSystem": null,
+        "inspiredBy": null,
+        "inspiredByTheme": null,
+        "acceptsDesignSystems": false,
         "links": {
           "self": "/x/api/v1/themes/polaris-invent-theme"
         }
@@ -469,6 +732,16 @@
         "terrible": false,
         "legacy": false,
         "element": "resume-theme",
+        "category": [
+          "Website",
+          "Resume",
+          "Portfolio"
+        ],
+        "layout": "Sidebar",
+        "designSystem": null,
+        "inspiredBy": null,
+        "inspiredByTheme": null,
+        "acceptsDesignSystems": false,
         "links": {
           "self": "/x/api/v1/themes/resume-theme"
         }
@@ -485,6 +758,15 @@
         "terrible": false,
         "legacy": false,
         "element": "spacebook-theme",
+        "category": [
+          "Website",
+          "Documentation"
+        ],
+        "layout": "Sidebar",
+        "designSystem": null,
+        "inspiredBy": "11ty",
+        "inspiredByTheme": "SpaceBook",
+        "acceptsDesignSystems": false,
         "links": {
           "self": "/x/api/v1/themes/spacebook-theme"
         }
@@ -501,6 +783,15 @@
         "terrible": false,
         "legacy": false,
         "element": "terminal-theme",
+        "category": [
+          "Blog",
+          "Website"
+        ],
+        "layout": "Single column",
+        "designSystem": null,
+        "inspiredBy": "Hugo",
+        "inspiredByTheme": "Terminal",
+        "acceptsDesignSystems": true,
         "links": {
           "self": "/x/api/v1/themes/terminal-theme"
         }
@@ -517,6 +808,15 @@
         "terrible": false,
         "legacy": false,
         "element": "training-theme",
+        "category": [
+          "Website",
+          "Course"
+        ],
+        "layout": "Sidebar",
+        "designSystem": null,
+        "inspiredBy": null,
+        "inspiredByTheme": null,
+        "acceptsDesignSystems": false,
         "links": {
           "self": "/x/api/v1/themes/training-theme"
         }
@@ -533,6 +833,16 @@
         "terrible": false,
         "legacy": false,
         "element": "twenty-six-theme",
+        "category": [
+          "Website",
+          "Blog",
+          "Organization"
+        ],
+        "layout": "Sidebar",
+        "designSystem": null,
+        "inspiredBy": "WordPress",
+        "inspiredByTheme": "Twenty Fifteen",
+        "acceptsDesignSystems": false,
         "links": {
           "self": "/x/api/v1/themes/twenty-six-theme"
         }
@@ -549,6 +859,15 @@
         "terrible": false,
         "legacy": false,
         "element": "vhs-blog-theme",
+        "category": [
+          "Blog",
+          "Website"
+        ],
+        "layout": "Sidebar",
+        "designSystem": null,
+        "inspiredBy": null,
+        "inspiredByTheme": null,
+        "acceptsDesignSystems": false,
         "links": {
           "self": "/x/api/v1/themes/vhs-blog-theme"
         }
@@ -565,6 +884,16 @@
         "terrible": false,
         "legacy": false,
         "element": "ecosystem-theme",
+        "category": [
+          "Website",
+          "Course",
+          "Organization"
+        ],
+        "layout": "Sidebar",
+        "designSystem": null,
+        "inspiredBy": null,
+        "inspiredByTheme": null,
+        "acceptsDesignSystems": false,
         "links": {
           "self": "/x/api/v1/themes/ecosystem-theme"
         }
@@ -581,6 +910,15 @@
         "terrible": false,
         "legacy": false,
         "element": "writing-theme",
+        "category": [
+          "Website",
+          "Blog"
+        ],
+        "layout": "Single column",
+        "designSystem": null,
+        "inspiredBy": null,
+        "inspiredByTheme": null,
+        "acceptsDesignSystems": false,
         "links": {
           "self": "/x/api/v1/themes/writing-theme"
         }
@@ -597,6 +935,15 @@
         "terrible": false,
         "legacy": false,
         "element": "polaris-theme",
+        "category": [
+          "Website",
+          "Organization"
+        ],
+        "layout": "Top nav",
+        "designSystem": null,
+        "inspiredBy": null,
+        "inspiredByTheme": null,
+        "acceptsDesignSystems": false,
         "links": {
           "self": "/x/api/v1/themes/polaris-theme"
         }
@@ -613,6 +960,15 @@
         "terrible": false,
         "legacy": false,
         "element": "hax-marketing-theme",
+        "category": [
+          "Website",
+          "Landing page"
+        ],
+        "layout": "Top nav",
+        "designSystem": "Future Traveler",
+        "inspiredBy": null,
+        "inspiredByTheme": null,
+        "acceptsDesignSystems": true,
         "links": {
           "self": "/x/api/v1/themes/hax-marketing-theme"
         }
@@ -629,6 +985,15 @@
         "terrible": false,
         "legacy": false,
         "element": "night-draft-theme",
+        "category": [
+          "Blog",
+          "Portfolio"
+        ],
+        "layout": "Single column",
+        "designSystem": null,
+        "inspiredBy": null,
+        "inspiredByTheme": null,
+        "acceptsDesignSystems": false,
         "links": {
           "self": "/x/api/v1/themes/night-draft-theme"
         }
@@ -645,6 +1010,15 @@
         "terrible": false,
         "legacy": false,
         "element": "wysiwyg96-theme",
+        "category": [
+          "Website",
+          "Blog"
+        ],
+        "layout": "Sidebar",
+        "designSystem": null,
+        "inspiredBy": "Classic web editors",
+        "inspiredByTheme": "1995-96 WYSIWYG editors",
+        "acceptsDesignSystems": true,
         "links": {
           "self": "/x/api/v1/themes/wysiwyg96-theme"
         }
@@ -661,6 +1035,17 @@
         "terrible": false,
         "legacy": false,
         "element": "carbon-theme",
+        "category": [
+          "Website",
+          "Course",
+          "Documentation",
+          "Organization"
+        ],
+        "layout": "Sidebar",
+        "designSystem": "Carbon",
+        "inspiredBy": null,
+        "inspiredByTheme": null,
+        "acceptsDesignSystems": false,
         "links": {
           "self": "/x/api/v1/themes/carbon-theme"
         }
@@ -677,6 +1062,17 @@
         "terrible": false,
         "legacy": false,
         "element": "fluent-theme",
+        "category": [
+          "Website",
+          "Course",
+          "Documentation",
+          "Organization"
+        ],
+        "layout": "Sidebar",
+        "designSystem": "Fluent",
+        "inspiredBy": null,
+        "inspiredByTheme": null,
+        "acceptsDesignSystems": false,
         "links": {
           "self": "/x/api/v1/themes/fluent-theme"
         }
@@ -693,6 +1089,17 @@
         "terrible": false,
         "legacy": false,
         "element": "material-theme",
+        "category": [
+          "Website",
+          "Course",
+          "Documentation",
+          "Organization"
+        ],
+        "layout": "Sidebar",
+        "designSystem": "Material",
+        "inspiredBy": null,
+        "inspiredByTheme": null,
+        "acceptsDesignSystems": false,
         "links": {
           "self": "/x/api/v1/themes/material-theme"
         }
@@ -709,6 +1116,17 @@
         "terrible": false,
         "legacy": false,
         "element": "patternfly-theme",
+        "category": [
+          "Website",
+          "Course",
+          "Documentation",
+          "Organization"
+        ],
+        "layout": "Sidebar",
+        "designSystem": "PatternFly",
+        "inspiredBy": null,
+        "inspiredByTheme": null,
+        "acceptsDesignSystems": false,
         "links": {
           "self": "/x/api/v1/themes/patternfly-theme"
         }
@@ -725,6 +1143,17 @@
         "terrible": false,
         "legacy": false,
         "element": "primer-theme",
+        "category": [
+          "Website",
+          "Course",
+          "Documentation",
+          "Organization"
+        ],
+        "layout": "Sidebar",
+        "designSystem": "Primer",
+        "inspiredBy": null,
+        "inspiredByTheme": null,
+        "acceptsDesignSystems": false,
         "links": {
           "self": "/x/api/v1/themes/primer-theme"
         }
@@ -741,6 +1170,17 @@
         "terrible": false,
         "legacy": false,
         "element": "shadcn-theme",
+        "category": [
+          "Website",
+          "Course",
+          "Documentation",
+          "Organization"
+        ],
+        "layout": "Sidebar",
+        "designSystem": "shadcn/ui",
+        "inspiredBy": null,
+        "inspiredByTheme": null,
+        "acceptsDesignSystems": false,
         "links": {
           "self": "/x/api/v1/themes/shadcn-theme"
         }
@@ -757,6 +1197,17 @@
         "terrible": false,
         "legacy": false,
         "element": "spectrum-theme",
+        "category": [
+          "Website",
+          "Course",
+          "Documentation",
+          "Organization"
+        ],
+        "layout": "Sidebar",
+        "designSystem": "Spectrum",
+        "inspiredBy": null,
+        "inspiredByTheme": null,
+        "acceptsDesignSystems": false,
         "links": {
           "self": "/x/api/v1/themes/spectrum-theme"
         }
@@ -773,6 +1224,17 @@
         "terrible": false,
         "legacy": false,
         "element": "tailwind-theme",
+        "category": [
+          "Website",
+          "Course",
+          "Documentation",
+          "Organization"
+        ],
+        "layout": "Sidebar",
+        "designSystem": "Tailwind",
+        "inspiredBy": null,
+        "inspiredByTheme": null,
+        "acceptsDesignSystems": false,
         "links": {
           "self": "/x/api/v1/themes/tailwind-theme"
         }
@@ -789,6 +1251,17 @@
         "terrible": false,
         "legacy": false,
         "element": "uswds-theme",
+        "category": [
+          "Website",
+          "Course",
+          "Documentation",
+          "Organization"
+        ],
+        "layout": "Sidebar",
+        "designSystem": "USWDS",
+        "inspiredBy": null,
+        "inspiredByTheme": null,
+        "acceptsDesignSystems": false,
         "links": {
           "self": "/x/api/v1/themes/uswds-theme"
         }
@@ -805,6 +1278,17 @@
         "terrible": false,
         "legacy": false,
         "element": "webawesome-theme",
+        "category": [
+          "Website",
+          "Course",
+          "Documentation",
+          "Organization"
+        ],
+        "layout": "Sidebar",
+        "designSystem": "Web Awesome",
+        "inspiredBy": null,
+        "inspiredByTheme": null,
+        "acceptsDesignSystems": false,
         "links": {
           "self": "/x/api/v1/themes/webawesome-theme"
         }
@@ -821,6 +1305,16 @@
         "terrible": false,
         "legacy": false,
         "element": "bootstrap-theme",
+        "category": [
+          "Website",
+          "Organization",
+          "Landing page"
+        ],
+        "layout": "Top nav",
+        "designSystem": "Bootstrap",
+        "inspiredBy": null,
+        "inspiredByTheme": null,
+        "acceptsDesignSystems": false,
         "links": {
           "self": "/x/api/v1/themes/bootstrap-theme"
         }
