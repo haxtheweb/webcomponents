@@ -5,7 +5,18 @@
     "homepage": "https://getbootstrap.com",
     "theme": "bootstrap-theme",
     "path": "@haxtheweb/bootstrap-theme/lib/BootstrapDesignSystem.js",
-    "activate": "activateBootstrapDesignSystem"
+    "activate": "activateBootstrapDesignSystem",
+    "maker": "The Bootstrap team (started at Twitter)",
+    "makerKind": "open-source",
+    "origin": "official",
+    "purpose": "An open source toolkit for responsive websites: grid, forms and ready-made components.",
+    "seenIn": "Admin panels, documentation sites and a great many websites since 2011.",
+    "icon": "icons:view-quilt",
+    "color": "athertonViolet",
+    "on": "coalyGray",
+    "colorValue": "#ac8dce",
+    "onValue": "#262626",
+    "licenses": ["MIT"]
   },
   "carbon": {
     "name": "carbon",
@@ -13,7 +24,18 @@
     "homepage": "https://carbondesignsystem.com",
     "theme": "carbon-theme",
     "path": "@haxtheweb/carbon-theme/lib/CarbonDesignSystem.js",
-    "activate": "activateCarbonDesignSystem"
+    "activate": "activateCarbonDesignSystem",
+    "maker": "IBM",
+    "makerKind": "company",
+    "origin": "official",
+    "purpose": "IBM's system for enterprise products and data-heavy interfaces.",
+    "seenIn": "IBM Cloud and IBM's software products.",
+    "icon": "image:grid-on",
+    "color": "pughBlue",
+    "on": "coalyGray",
+    "colorValue": "#96bee6",
+    "onValue": "#262626",
+    "licenses": ["Apache-2.0"]
   },
   "fluent": {
     "name": "fluent",
@@ -21,7 +43,18 @@
     "homepage": "https://fluent2.microsoft.design",
     "theme": "fluent-theme",
     "path": "@haxtheweb/fluent-theme/lib/FluentDesignSystem.js",
-    "activate": "activateFluentDesignSystem"
+    "activate": "activateFluentDesignSystem",
+    "maker": "Microsoft",
+    "makerKind": "company",
+    "origin": "official",
+    "purpose": "Microsoft's system for Windows and Microsoft 365.",
+    "seenIn": "Windows, Teams, Outlook and the Office apps.",
+    "icon": "image:gradient",
+    "color": "creekTeal",
+    "on": "coalyGray",
+    "colorValue": "#3ea39e",
+    "onValue": "#262626",
+    "licenses": ["MIT"]
   },
   "future-traveler": {
     "name": "future-traveler",
@@ -29,7 +62,18 @@
     "homepage": "https://github.com/haxtheweb/webcomponents/tree/master/elements/hax-marketing-theme",
     "theme": "hax-marketing-theme",
     "path": "@haxtheweb/hax-marketing-theme/lib/FutureTravelerDesignSystem.js",
-    "activate": "activateFutureTravelerDesignSystem"
+    "activate": "activateFutureTravelerDesignSystem",
+    "maker": "HAX",
+    "makerKind": "hax",
+    "origin": "hax-original",
+    "purpose": "The playful HAX marketing look that goes with the Future Traveler mascot.",
+    "seenIn": "haxtheweb.org and HAX outreach.",
+    "icon": "icons:explore",
+    "color": "futureLime",
+    "on": "coalyGray",
+    "colorValue": "#99cc00",
+    "onValue": "#262626",
+    "licenses": ["Apache-2.0"]
   },
   "material": {
     "name": "material",
@@ -37,7 +81,18 @@
     "homepage": "https://m3.material.io",
     "theme": "material-theme",
     "path": "@haxtheweb/material-theme/lib/MaterialDesignSystem.js",
-    "activate": "activateMaterialDesignSystem"
+    "activate": "activateMaterialDesignSystem",
+    "maker": "Google",
+    "makerKind": "company",
+    "origin": "official",
+    "purpose": "Google's system for Android and Google's own apps and websites (Material Design 3).",
+    "seenIn": "Android, Gmail, Google Drive and many Android apps.",
+    "icon": "device:widgets",
+    "color": "wonderPurple",
+    "on": "white",
+    "colorValue": "#491d70",
+    "onValue": "#ffffff",
+    "licenses": ["Apache-2.0"]
   },
   "patternfly": {
     "name": "patternfly",
@@ -45,7 +100,18 @@
     "homepage": "https://www.patternfly.org",
     "theme": "patternfly-theme",
     "path": "@haxtheweb/patternfly-theme/lib/PatternflyDesignSystem.js",
-    "activate": "activatePatternflyDesignSystem"
+    "activate": "activatePatternflyDesignSystem",
+    "maker": "Red Hat",
+    "makerKind": "company",
+    "origin": "official",
+    "purpose": "Red Hat's open source system for enterprise product interfaces.",
+    "seenIn": "Red Hat OpenShift and Red Hat product consoles.",
+    "icon": "icons:dashboard",
+    "color": "discoveryCoral",
+    "on": "coalyGray",
+    "colorValue": "#f2665e",
+    "onValue": "#262626",
+    "licenses": ["MIT"]
   },
   "primer": {
     "name": "primer",
@@ -53,7 +119,18 @@
     "homepage": "https://primer.style",
     "theme": "primer-theme",
     "path": "@haxtheweb/primer-theme/lib/PrimerDesignSystem.js",
-    "activate": "activatePrimerDesignSystem"
+    "activate": "activatePrimerDesignSystem",
+    "maker": "GitHub",
+    "makerKind": "company",
+    "origin": "official",
+    "purpose": "GitHub's system for github.com and its tools.",
+    "seenIn": "github.com and GitHub's apps.",
+    "icon": "icons:code",
+    "color": "coalyGray",
+    "on": "white",
+    "colorValue": "#262626",
+    "onValue": "#ffffff",
+    "licenses": ["MIT"]
   },
   "shadcn": {
     "name": "shadcn",
@@ -61,7 +138,18 @@
     "homepage": "https://ui.shadcn.com",
     "theme": "shadcn-theme",
     "path": "@haxtheweb/shadcn-theme/lib/ShadcnDesignSystem.js",
-    "activate": "activateShadcnDesignSystem"
+    "activate": "activateShadcnDesignSystem",
+    "maker": "shadcn (open source)",
+    "makerKind": "open-source",
+    "origin": "official",
+    "purpose": "Copy-and-own components built on Radix and Tailwind, popular in React apps.",
+    "seenIn": "A large share of newer React and Next.js apps.",
+    "icon": "icons:content-copy",
+    "color": "slateGray",
+    "on": "white",
+    "colorValue": "#314d64",
+    "onValue": "#ffffff",
+    "licenses": ["MIT"]
   },
   "spectrum": {
     "name": "spectrum",
@@ -69,7 +157,18 @@
     "homepage": "https://spectrum.adobe.com",
     "theme": "spectrum-theme",
     "path": "@haxtheweb/spectrum-theme/lib/SpectrumDesignSystem.js",
-    "activate": "activateSpectrumDesignSystem"
+    "activate": "activateSpectrumDesignSystem",
+    "maker": "Adobe",
+    "makerKind": "company",
+    "origin": "official",
+    "purpose": "Adobe's system for its creative and document apps.",
+    "seenIn": "Adobe Express, Acrobat and Creative Cloud.",
+    "icon": "image:brush",
+    "color": "inventOrange",
+    "on": "coalyGray",
+    "colorValue": "#e98300",
+    "onValue": "#262626",
+    "licenses": ["Apache-2.0"]
   },
   "tailwind": {
     "name": "tailwind",
@@ -77,7 +176,18 @@
     "homepage": "https://tailwindcss.com",
     "theme": "tailwind-theme",
     "path": "@haxtheweb/tailwind-theme/lib/TailwindDesignSystem.js",
-    "activate": "activateTailwindDesignSystem"
+    "activate": "activateTailwindDesignSystem",
+    "maker": "Tailwind Labs",
+    "makerKind": "company",
+    "origin": "official",
+    "purpose": "A utility-first CSS framework with a default scale for color, spacing and type.",
+    "seenIn": "A great many modern marketing sites and web apps.",
+    "icon": "icons:build",
+    "color": "skyBlue",
+    "on": "coalyGray",
+    "colorValue": "#009cde",
+    "onValue": "#262626",
+    "licenses": ["MIT"]
   },
   "uswds": {
     "name": "uswds",
@@ -85,7 +195,18 @@
     "homepage": "https://designsystem.digital.gov",
     "theme": "uswds-theme",
     "path": "@haxtheweb/uswds-theme/lib/UswdsDesignSystem.js",
-    "activate": "activateUswdsDesignSystem"
+    "activate": "activateUswdsDesignSystem",
+    "maker": "U.S. General Services Administration",
+    "makerKind": "government",
+    "origin": "official",
+    "purpose": "The U.S. federal government's system for accessible, trustworthy government websites.",
+    "seenIn": "Many U.S. .gov websites.",
+    "icon": "icons:account-balance",
+    "color": "nittanyNavy",
+    "on": "white",
+    "colorValue": "#001e44",
+    "onValue": "#ffffff",
+    "licenses": ["CC0-1.0"]
   },
   "webawesome": {
     "name": "webawesome",
@@ -93,7 +214,18 @@
     "homepage": "https://webawesome.com",
     "theme": "webawesome-theme",
     "path": "@haxtheweb/webawesome-theme/lib/WebawesomeDesignSystem.js",
-    "activate": "activateWebawesomeDesignSystem"
+    "activate": "activateWebawesomeDesignSystem",
+    "maker": "The Font Awesome team",
+    "makerKind": "company",
+    "origin": "official",
+    "purpose": "Framework-free web components from the makers of Font Awesome; the successor to Shoelace.",
+    "seenIn": "Sites built with Shoelace or Web Awesome components.",
+    "icon": "icons:star",
+    "color": "original87Pink",
+    "on": "white",
+    "colorValue": "#bc204b",
+    "onValue": "#ffffff",
+    "licenses": ["MIT"]
   },
   "classic-desktop": {
     "name": "classic-desktop",
@@ -101,6 +233,17 @@
     "homepage": "https://github.com/haxtheweb/webcomponents/tree/master/elements/wysiwyg96-theme",
     "theme": "wysiwyg96-theme",
     "path": "@haxtheweb/wysiwyg96-theme/lib/ClassicDesktopDesignSystem.js",
-    "activate": "activateClassicDesktopDesignSystem"
+    "activate": "activateClassicDesktopDesignSystem",
+    "maker": "HAX",
+    "makerKind": "hax",
+    "origin": "hax-homage",
+    "purpose": "A homage to 1990s desktop software: bevels, gray chrome and system fonts.",
+    "seenIn": "The WYSIWYG 96 theme.",
+    "icon": "hardware:desktop-windows",
+    "color": "limestoneGray",
+    "on": "coalyGray",
+    "colorValue": "#a2aaad",
+    "onValue": "#262626",
+    "licenses": ["Apache-2.0"]
   }
 }

@@ -2,6 +2,16 @@
   "$comment": "DDD bridge for shadcn/ui's default (neutral) theme, layered on Tailwind CSS v4's palette, the same base tailwind-theme uses. Tiers follow elements/d-d-d/design-system/bridge/contract.json. shadcn doesn't publish its theme to npm, so the semantic tokens come from the file `shadcn init` writes, pinned to a commit of the shadcn-ui/ui repo and verified by sha256. Named DDD colors map onto the Tailwind palette; brand roles use neutral, as shadcn's primary does. Kept as DDD on purpose: duration-normal/slow and emphasized easing, state opacities and control heights (no tokens), border widths, and heading/body sizes.",
   "system": "shadcn",
   "title": "shadcn/ui",
+  "identity": {
+    "maker": "shadcn (open source)",
+    "makerKind": "open-source",
+    "origin": "official",
+    "purpose": "Copy-and-own components built on Radix and Tailwind, popular in React apps.",
+    "seenIn": "A large share of newer React and Next.js apps.",
+    "icon": "icons:content-copy",
+    "color": "slateGray",
+    "on": "white"
+  },
   "prefix": "Shadcn",
   "colorNames": { "strip": ["--color-"] },
   "homepage": "https://ui.shadcn.com",

@@ -242,19 +242,37 @@ async function settle(el) {
   await el.updateComplete;
 }
 
-function fieldsFor(el, key) {
-  return [...el.shadowRoot.querySelectorAll("simple-fields")].find(
-    (sf) => sf.value && Object.prototype.hasOwnProperty.call(sf.value, key),
-  );
+/** polls until check() is true; rejects after a few seconds */
+async function until(check, timeout = 4000) {
+  const start = Date.now();
+  while (!check()) {
+    if (Date.now() - start > timeout) {
+      throw new Error("timed out waiting");
+    }
+    await new Promise((r) => setTimeout(r, 20));
+  }
 }
 
-function setField(el, key, value) {
-  const sf = fieldsFor(el, key);
-  sf.dispatchEvent(
-    new CustomEvent("value-changed", {
-      detail: { value: { ...sf.value, [key]: value } },
-    }),
-  );
+/** the design system picker in el, once it has drawn its rows */
+async function pickerIn(el) {
+  await el.updateComplete;
+  const picker = el.shadowRoot.querySelector("haxcms-design-system-picker");
+  if (picker) {
+    await until(() => options(picker).length > 1);
+  }
+  return picker;
+}
+
+function options(picker) {
+  return [
+    ...picker.shadowRoot.querySelectorAll(
+      '[data-testid="haxcms-design-system-picker-option"]',
+    ),
+  ];
+}
+
+function option(picker, name) {
+  return options(picker).find((b) => b.dataset.designSystem === name);
 }
 
 async function appearance() {
@@ -293,13 +311,15 @@ describe("design system setting in appearance", () => {
   it("offers DDD and every bridged system for a theme that takes one", async () => {
     store.manifest = makeManifest("patternfly");
     const el = await appearance();
-    const sf = fieldsFor(el, "manifest-metadata-theme-designSystem");
-    expect(sf).to.exist;
-    const field = sf.fields[0];
-    expect(field.options[""]).to.equal("DDD (default)");
-    expect(field.options.carbon).to.equal("Carbon");
-    expect(sf.value["manifest-metadata-theme-designSystem"]).to.equal(
-      "patternfly",
+    const picker = await pickerIn(el);
+    expect(picker).to.exist;
+    const names = options(picker).map((b) => b.dataset.designSystem);
+    expect(names[0]).to.equal("");
+    expect(names).to.include("carbon");
+    expect(names).to.include("material");
+    expect(picker.value).to.equal("patternfly");
+    expect(option(picker, "patternfly").getAttribute("aria-pressed")).to.equal(
+      "true",
     );
   });
 
@@ -307,8 +327,8 @@ describe("design system setting in appearance", () => {
     store.manifest = makeManifest();
     store.manifest.metadata.theme.element = "ds-plain-theme";
     const el = await appearance();
-    expect(fieldsFor(el, "manifest-metadata-theme-designSystem")).to.equal(
-      undefined,
+    expect(el.shadowRoot.querySelector("haxcms-design-system-picker")).to.equal(
+      null,
     );
   });
 
@@ -328,9 +348,8 @@ describe("design system setting in appearance", () => {
   it("saves the choice and previews it before saving", async () => {
     store.manifest = makeManifest();
     const el = await appearance();
-    setField(el, "manifest-metadata-theme-designSystem", "carbon");
-    await new Promise((r) => setTimeout(r, 200));
-    expect(DesignSystemManager.active).to.equal("carbon");
+    option(await pickerIn(el), "carbon").click();
+    await until(() => DesignSystemManager.active === "carbon");
     setTimeout(() => el.save());
     const e = await oneEvent(globalThis, "haxcms-save-appearance-settings");
     expect(
@@ -338,8 +357,7 @@ describe("design system setting in appearance", () => {
     ).to.equal("carbon");
     // discarding puts the saved choice back
     el.discard();
-    await new Promise((r) => setTimeout(r, 200));
-    expect(DesignSystemManager.active).to.equal("ddd");
+    await until(() => DesignSystemManager.active === "ddd");
   });
   it("takes the design system picked in Theme Preview", async () => {
     store.manifest = makeManifest();
@@ -378,46 +396,98 @@ describe("design system in Theme Preview (the quick switch)", () => {
     return el;
   }
 
-  it("offers the select for a theme that takes one, starting on the site's choice", async () => {
+  it("offers the picker for a theme that takes one, starting on the site's choice", async () => {
     store.manifest = makeManifest("carbon");
     const el = await panel();
-    const select = el.shadowRoot.querySelector("#design-system");
-    expect(select).to.exist;
-    expect(select.value).to.equal("carbon");
-    expect(select.options[0].value).to.equal("");
+    const picker = await pickerIn(el);
+    expect(picker).to.exist;
+    expect(picker.value).to.equal("carbon");
+    expect(options(picker)[0].dataset.designSystem).to.equal("");
   });
 
-  it("hides the select for a theme that takes none", async () => {
+  it("shows why the picker is locked for a theme that takes none", async () => {
     store.manifest = makeManifest();
     store.manifest.metadata.theme.element = "ds-plain-theme";
     const el = await panel();
-    expect(el.shadowRoot.querySelector("#design-system")).to.equal(null);
+    expect(el.shadowRoot.querySelector("haxcms-design-system-picker")).to.equal(
+      null,
+    );
+    expect(el.shadowRoot.querySelector(".locked")).to.exist;
   });
 
   it("previews a pick on the site and hands it to Appearance", async () => {
     store.manifest = makeManifest();
     const el = await panel();
-    const select = el.shadowRoot.querySelector("#design-system");
-    select.value = "patternfly";
-    select.dispatchEvent(new Event("change"));
+    option(await pickerIn(el), "patternfly").click();
     expect(store.manifest.metadata.theme.designSystem).to.equal("patternfly");
     setTimeout(() => el._openAdminTheme());
     const e = await oneEvent(globalThis, "haxcms-theme-preview-open-admin");
     expect(e.detail.designSystem).to.equal("patternfly");
   });
 
-  it("clearing the pick previews DDD", async () => {
+  it("picking the theme's default previews DDD", async () => {
     store.manifest = makeManifest("carbon");
     const el = await panel();
-    const select = el.shadowRoot.querySelector("#design-system");
-    select.value = "";
-    select.dispatchEvent(new Event("change"));
+    option(await pickerIn(el), "").click();
     expect(
       Object.prototype.hasOwnProperty.call(
         store.manifest.metadata.theme,
         "designSystem",
       ),
     ).to.equal(false);
+  });
+
+  it("asks before saving the look, then hands theme, palette and system up", async () => {
+    store.manifest = makeManifest();
+    const el = await panel();
+    option(await pickerIn(el), "carbon").click();
+    await el.updateComplete;
+    el.shadowRoot
+      .querySelector('[data-testid="haxcms-theme-preview-panel-save"]')
+      .click();
+    await el.updateComplete;
+    const confirm = el.shadowRoot.querySelector(
+      '[data-testid="haxcms-theme-preview-panel-confirm-save"]',
+    );
+    expect(confirm).to.exist;
+    setTimeout(() => confirm.click());
+    const e = await oneEvent(el, "haxcms-theme-preview-save");
+    expect(e.detail.theme).to.equal("ds-accepting-theme");
+    expect(e.detail.designSystem).to.equal("carbon");
+  });
+
+  it("keep looking closes the question without saving", async () => {
+    store.manifest = makeManifest();
+    const el = await panel();
+    let saved = false;
+    el.addEventListener("haxcms-theme-preview-save", () => {
+      saved = true;
+    });
+    el.shadowRoot
+      .querySelector('[data-testid="haxcms-theme-preview-panel-save"]')
+      .click();
+    await el.updateComplete;
+    el.shadowRoot
+      .querySelector('[data-testid="haxcms-theme-preview-panel-keep-looking"]')
+      .click();
+    await el.updateComplete;
+    expect(
+      el.shadowRoot.querySelector(
+        '[data-testid="haxcms-theme-preview-panel-confirm-save"]',
+      ),
+    ).to.equal(null);
+    expect(saved).to.equal(false);
+  });
+
+  it("the specimen view shows the sample page and leaves with the panel", async () => {
+    store.manifest = makeManifest();
+    const el = await panel();
+    el.shadowRoot
+      .querySelector('[data-testid="haxcms-theme-preview-panel-specimen"]')
+      .click();
+    expect(store.themePreviewSpecimen).to.equal(true);
+    el.remove();
+    expect(store.themePreviewSpecimen).to.equal(false);
   });
 });
 

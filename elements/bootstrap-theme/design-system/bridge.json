@@ -2,6 +2,16 @@
   "$comment": "DDD bridge for Bootstrap 5.3. Tiers follow elements/d-d-d/design-system/bridge/contract.json. Bootstrap writes its CSS variables in :root / [data-bs-theme=light] and [data-bs-theme=dark]; its tint and shade scales ($blue-100 ... $blue-900) only exist in Sass, so named DDD colors use the base colors, the grays and the per-mode subtle and emphasis tokens taken from one mode as constants (fromMode). Bootstrap's sizes are rem, and HAX's root font size is 20px, not 16px, so radii, shadows, control heights and density are written in px with the Bootstrap variable named in the note. Kept as DDD on purpose: state opacities, border widths, heading/body sizes, and enter/exit easing (Bootstrap has one transition easing). Bootstrap's spacers (4, 8, 16, 24, 48px) sit on DDD's 4px grid, so theme chrome uses DDD spacing tokens. Every Bootstrap root variable is exported (extraTokens) so the Bootstrap component CSS the theme chrome adopts in its shadow roots resolves them, in light and dark, through light-dark(); the -rgb channel variables that differ between modes can't be written that way and are left out.",
   "system": "bootstrap",
   "title": "Bootstrap",
+  "identity": {
+    "maker": "The Bootstrap team (started at Twitter)",
+    "makerKind": "open-source",
+    "origin": "official",
+    "purpose": "An open source toolkit for responsive websites: grid, forms and ready-made components.",
+    "seenIn": "Admin panels, documentation sites and a great many websites since 2011.",
+    "icon": "icons:view-quilt",
+    "color": "athertonViolet",
+    "on": "coalyGray"
+  },
   "prefix": "Bootstrap",
   "colorNames": { "strip": ["--bs-"] },
   "homepage": "https://getbootstrap.com",

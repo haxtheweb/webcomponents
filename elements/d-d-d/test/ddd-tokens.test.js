@@ -387,6 +387,13 @@ describe("color option names follow the active design system", () => {
     });
   });
 
+  it("names palette colors the same under every system", () => {
+    manager.active = "test-bridge";
+    expect(DDDColorOptionLabel("primary", "palette-3")).to.equal(
+      "Palette color 3",
+    );
+  });
+
   it("keeps labels that name a meaning", () => {
     manager.active = "test-bridge";
     expect(DDDColorOptionLabel("primary", "22")).to.equal("Error");

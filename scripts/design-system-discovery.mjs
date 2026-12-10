@@ -12,6 +12,14 @@
  * builder and the appearance settings read. Only modules listed there can
  * be imported for a site; the value saved in site.json is a key into it.
  *
+ * Each bridge.json also carries an identity block: who makes the system,
+ * whether it is an official system or a HAX one, what it is for, where
+ * people see it, and the icon and DDD colors HAX draws it with. Pickers show
+ * it so a site owner knows what they are choosing (Material 3 is Google's).
+ * The shape is elements/haxcms-elements/lib/designSystems.schema.json; this
+ * script refuses a bridge whose identity does not fit it, whose icon does
+ * not exist, or whose icon would not reach 3:1 on its color.
+ *
  * usage: node scripts/design-system-discovery.mjs [--check]
  */
 import fs from "fs";
@@ -20,6 +28,96 @@ import path from "path";
 const ROOT = process.cwd();
 const ELEMENTS = path.join(ROOT, "elements");
 const OUT = path.join(ELEMENTS, "haxcms-elements", "lib", "designSystems.json");
+const TOKENS = JSON.parse(
+  fs.readFileSync(
+    path.join(ELEMENTS, "d-d-d", "design-system", "source", "tokens.json"),
+    "utf8",
+  ),
+);
+const IDENTITY_FIELDS = [
+  "maker",
+  "makerKind",
+  "origin",
+  "purpose",
+  "seenIn",
+  "icon",
+  "color",
+  "on",
+];
+const MAKER_KINDS = ["company", "government", "open-source", "hax"];
+const ORIGINS = ["official", "hax-original", "hax-homage"];
+
+/** the DDD value of a named color (ddd-theme-default-<name>) */
+function dddColor(name, pkg) {
+  const token = TOKENS.color.tokens.find(
+    (t) => t.name === `ddd-theme-default-${name}`,
+  );
+  if (!token || !/^#[0-9a-f]{6}$/i.test(token.value)) {
+    throw new Error(`${pkg}: identity color "${name}" is not a solid DDD color`);
+  }
+  return token.value.toLowerCase();
+}
+
+function contrast(a, b) {
+  const lum = (hex) => {
+    const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+    const f = (v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]);
+  };
+  const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m);
+  return (x + 0.05) / (y + 0.05);
+}
+
+/** simple-icon and hax-iconset names that exist, "set:name" */
+function iconExists(icon) {
+  const [set, name] = icon.split(":");
+  return [
+    path.join(ELEMENTS, "simple-icon", "lib", "svgs", set, `${name}.svg`),
+    path.join(ELEMENTS, "hax-iconset", "lib", "svgs", set, `${name}.svg`),
+  ].some((f) => fs.existsSync(f));
+}
+
+/** the identity block, checked against designSystems.schema.json */
+function identity(bridge, pkg) {
+  const id = bridge.identity;
+  if (!id || typeof id !== "object") {
+    throw new Error(`${pkg}: design-system/bridge.json has no identity block`);
+  }
+  for (const field of IDENTITY_FIELDS) {
+    if (typeof id[field] !== "string" || !id[field].trim()) {
+      throw new Error(`${pkg}: identity.${field} is missing`);
+    }
+  }
+  if (!MAKER_KINDS.includes(id.makerKind)) {
+    throw new Error(`${pkg}: identity.makerKind must be one of ${MAKER_KINDS}`);
+  }
+  if (!ORIGINS.includes(id.origin)) {
+    throw new Error(`${pkg}: identity.origin must be one of ${ORIGINS}`);
+  }
+  for (const field of ["purpose", "seenIn"]) {
+    if (id[field].length > 140) {
+      throw new Error(`${pkg}: identity.${field} is over 140 characters`);
+    }
+  }
+  if (!/^[a-z0-9-]+:[a-z0-9-]+$/.test(id.icon) || !iconExists(id.icon)) {
+    throw new Error(`${pkg}: identity.icon "${id.icon}" is not a simple-icon`);
+  }
+  const colorValue = dddColor(id.color, pkg);
+  const onValue = dddColor(id.on, pkg);
+  if (contrast(colorValue, onValue) < 3) {
+    throw new Error(
+      `${pkg}: identity.on (${id.on}) is under 3:1 on identity.color (${id.color})`,
+    );
+  }
+  const licenses = [
+    ...new Set((bridge.sources || []).map((s) => s.license).filter(Boolean)),
+  ];
+  return { ...pick(id, IDENTITY_FIELDS), colorValue, onValue, licenses };
+}
+
+function pick(o, keys) {
+  return Object.fromEntries(keys.map((k) => [k, o[k]]));
+}
 
 // A system a theme defines only for itself stays with that theme.
 const PRIVATE = {
@@ -62,6 +160,7 @@ function discover() {
       theme: pkg,
       path: `@haxtheweb/${pkg}/lib/${prefix}DesignSystem.js`,
       activate,
+      ...identity(bridge, pkg),
     };
   }
   return systems;

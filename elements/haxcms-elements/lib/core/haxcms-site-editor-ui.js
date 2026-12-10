@@ -113,6 +113,13 @@ import {
   clearAllPageDrafts,
 } from "./utils/HAXCMSPageDrafts.js";
 import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
+import "@haxtheweb/simple-fields/lib/simple-fields-field.js";
+import { HaxUiAdminSimpleFields } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
+import {
+  availableVisionViews,
+  visionFilterDefs,
+  visionFilterValue,
+} from "./utils/HAXCMSVisionView.js";
 
 const ADMIN_ROUTE_QUERY_PATHS = {
   admin: "admin",
@@ -198,6 +205,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     return [
       super.styles,
       ...HaxUiAdminTokens,
+      ...HaxUiAdminSimpleFields,
       ...DDDIndicatorStyles,
       DDDMotionIconStyles,
       css`
@@ -1042,6 +1050,18 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
         .preview-seg button:focus-visible {
           outline: var(--hax-ui-focus-width) solid var(--hax-ui-focus);
           outline-offset: -2px;
+        }
+        .preview-view-as simple-fields-field {
+          flex: 1;
+          min-width: 0;
+        }
+        /* View as: a click-through lens over the site and the preview stage
+           (999), under the bar (1000), its menus and Theme Preview */
+        .vision-view {
+          position: fixed;
+          inset: 0;
+          z-index: 999;
+          pointer-events: none;
         }
         .preview-menu-row .preview-row-label {
           flex: 1;
@@ -3876,6 +3896,19 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       exitPreview: "Exit preview",
       previewDevice: "Preview device",
       previewThisWindow: "This window",
+      tryDifferentLook: "Try a different look",
+      tryDifferentLookDescription:
+        "Theme, design system and palette, before you save",
+      viewAs: "View as",
+      viewAsFullColor: "Full color",
+      viewAsGrayscale: "Grayscale: no color at all",
+      viewAsDeuteranomaly: "Deuteranomaly: weak green (most common)",
+      viewAsDeuteranopia: "Deuteranopia: no green",
+      viewAsProtanomaly: "Protanomaly: weak red",
+      viewAsProtanopia: "Protanopia: no red",
+      viewAsTritanomaly: "Tritanomaly: weak blue",
+      viewAsTritanopia: "Tritanopia: no blue",
+      themePreviewSaveFailed: "The look could not be saved",
       previewBigScreen: "Big screen",
       previewDesktop: "Desktop",
       previewTablet: "Tablet",
@@ -4014,6 +4047,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     this.previewDevice = "window";
     this.previewSideways = false;
     this.previewDark = false;
+    this.previewVisionView = "";
     this.previewMenuOpen = false;
     this.auditStatus = "";
     this.auditFindings = [];
@@ -4928,7 +4962,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
           </span>
         </div>
       </app-hax-top-bar>
-      ${this._renderPreviewStage()}
+      ${this._renderPreviewStage()} ${this._renderVisionView()}
       ${
         this.themePreviewOpen && this.__themePreviewReady
           ? html`<haxcms-theme-preview-panel
@@ -4940,6 +4974,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
               @haxcms-theme-preview-open-admin=${
                 this._handleThemePreviewOpenAdmin
               }
+              @haxcms-theme-preview-save=${this._handleThemePreviewSave}
             ></haxcms-theme-preview-panel>`
           : ``
       }
@@ -7863,6 +7898,11 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       previewDark: {
         type: Boolean,
       },
+      /** View as: "" full color, or a lens from HAXCMSVisionView.js */
+      previewVisionView: {
+        type: String,
+        attribute: false,
+      },
       /**
        * the preview device menu is open
        */
@@ -9194,6 +9234,36 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
                     ><span class="knob"></span
                   ></span>
                 </button>
+                ${
+                  store.platformAllows("themeManifest")
+                    ? html`<app-hax-user-menu-button
+                        slot="post-menu"
+                        data-testid="haxcms-site-editor-ui-try-look"
+                        icon="image:palette"
+                        label="${this.t.tryDifferentLook}"
+                        description="${this.t.tryDifferentLookDescription}"
+                        @click="${this._previewTryLook}"
+                      ></app-hax-user-menu-button>`
+                    : ``
+                }
+                <div slot="post-menu" class="preview-menu-row preview-view-as">
+                  <simple-icon-lite
+                    icon="image:remove-red-eye"
+                    aria-hidden="true"
+                  ></simple-icon-lite>
+                  <simple-fields-field
+                    class="hax-ui-simple-field compact"
+                    data-testid="haxcms-site-editor-ui-view-as"
+                    type="select"
+                    label="${this.t.viewAs}"
+                    .value="${this.previewVisionView}"
+                    .itemsList="${availableVisionViews().map((view) => ({
+                      value: view.value,
+                      text: this.t[view.label],
+                    }))}"
+                    @value-changed="${this._previewVisionViewChanged}"
+                  ></simple-fields-field>
+                </div>
               </app-hax-user-menu>`
             : ``
         }
@@ -9431,6 +9501,8 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       this.__previewUnlock = null;
     }
     this.previewMenuOpen = false;
+    // View as is a lens for the preview; full color again outside it
+    this.previewVisionView = "";
     this.__previewSrc = null;
     this.__previewContent = null;
     this.__previewUnsaved = false;
@@ -9558,6 +9630,42 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     if (previewDevice(this.previewDevice).rotates) {
       this.previewSideways = !!sideways;
     }
+  }
+
+  /** User preview's "Try a different look": opens Theme Preview */
+  _previewTryLook() {
+    this.previewMenuOpen = false;
+    this._openThemePreview();
+  }
+
+  /** User preview's "View as" choice; fires for its first value too */
+  _previewVisionViewChanged(e) {
+    const value =
+      e && e.detail && typeof e.detail.value === "string" ? e.detail.value : "";
+    if (value !== this.previewVisionView) {
+      this.previewVisionView = value;
+    }
+  }
+
+  /**
+   * View as, drawn while previewing: a click-through layer over the site and
+   * the preview stage that filters what is behind it. The bar, its menus and
+   * Theme Preview are above it and keep their color.
+   */
+  _renderVisionView() {
+    const filter = this.previewMode
+      ? visionFilterValue(this.previewVisionView)
+      : "";
+    if (!filter) {
+      return ``;
+    }
+    return html`${visionFilterDefs}
+      <div
+        class="vision-view"
+        aria-hidden="true"
+        data-view="${this.previewVisionView}"
+        style="backdrop-filter: ${filter}; -webkit-backdrop-filter: ${filter};"
+      ></div>`;
   }
 
   _togglePreviewDark() {
@@ -10571,6 +10679,54 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     this._closeThemePreview(true, "replace");
     store.playSound("error");
   }
+  /**
+   * Theme Preview's "Save this look", confirmed in the panel. The pick goes
+   * through the Appearance section the same way Appearance settings saves
+   * it (applyThemePreviewSelection, then save(): the same
+   * haxcms-save-appearance-settings event and payload), measured against
+   * the look the site had before the preview. The previewed look stays on
+   * the page and the panel closes without putting the old one back.
+   */
+  async _handleThemePreviewSave(e) {
+    const panel = e && e.target;
+    const selection = e && e.detail ? e.detail : null;
+    if (!panel || !selection || !store.manifest || !store.manifest.metadata) {
+      return;
+    }
+    const previewed = toJS(store.manifest.metadata.theme);
+    panel._restoreSnapshot();
+    const section = globalThis.document.createElement(
+      "haxcms-appearance-admin-dialog",
+    );
+    section.hidden = true;
+    section.inShell = true;
+    let sent = false;
+    try {
+      await import("./haxcms-appearance-admin-dialog.js");
+      globalThis.document.body.appendChild(section);
+      await section.whenReady();
+      section.applyThemePreviewSelection({
+        theme: selection.theme || "",
+        palette: selection.palette || "",
+        designSystem: selection.designSystem || "",
+      });
+      await section.updateComplete;
+      sent = section.save();
+    } finally {
+      section.remove();
+    }
+    store.manifest.metadata.theme = previewed;
+    panel.commitPreview();
+    this._closeThemePreview(true, "replace");
+    if (!sent) {
+      store.toast(this.t.themePreviewSaveFailed, 3000, {
+        fire: true,
+        tone: "warning",
+      });
+      store.playSound("error");
+    }
+  }
+
   _handleThemePreviewOpenAdmin(e) {
     let previewSelection = null;
     if (e && e.detail) {

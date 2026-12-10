@@ -254,6 +254,9 @@ class Store {
     this.regionEditRequest = null;
     this.pageAllowed = false;
     this.activeItemContent = "";
+    // Theme Preview's Specimen page: drawn in the theme in place of the
+    // page while true (never in edit mode); the page itself is untouched
+    this.themePreviewSpecimen = false;
     this.themeElement = null;
     this.themeStyleElement = globalThis.document.createElement("style");
     this.themeStyleElement.id = "haxcms-theme-global-style-element";
@@ -303,6 +306,7 @@ class Store {
       userData: observable, // user data object for logged in users
       manifest: observable, // JOS / manifest
       activeItemContent: observable, // active site content, cleaned up
+      themePreviewSpecimen: observable, // Theme Preview shows the Specimen page
       themeElement: observable, // theme element
       routerManifest: computed, // router mixed in manifest w/ routes / paths
       siteTitle: computed, // site title

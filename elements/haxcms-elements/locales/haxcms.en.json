@@ -988,5 +988,17 @@
   "templatesUnavailable": "Templates can't be saved on this site",
   "demoTemplates": "This demo",
   "gogglesSuggestTemplate": "Community: Suggest a template",
-  "gogglesSuggestTemplateAbout": "Put on the goggles with Flag, click the piece you'd like to reuse and say what it's for. Submit opens a GitHub issue with its HTML and a screenshot, so it can become a template anyone can insert."
+  "gogglesSuggestTemplateAbout": "Put on the goggles with Flag, click the piece you'd like to reuse and say what it's for. Submit opens a GitHub issue with its HTML and a screenshot, so it can become a template anyone can insert.",
+  "tryDifferentLook": "Try a different look",
+  "tryDifferentLookDescription": "Theme, design system and palette, before you save",
+  "viewAs": "View as",
+  "viewAsFullColor": "Full color",
+  "viewAsGrayscale": "Grayscale: no color at all",
+  "viewAsDeuteranomaly": "Deuteranomaly: weak green (most common)",
+  "viewAsDeuteranopia": "Deuteranopia: no green",
+  "viewAsProtanomaly": "Protanomaly: weak red",
+  "viewAsProtanopia": "Protanopia: no red",
+  "viewAsTritanomaly": "Tritanomaly: weak blue",
+  "viewAsTritanopia": "Tritanopia: no blue",
+  "themePreviewSaveFailed": "The look could not be saved"
 }

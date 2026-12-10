@@ -2,6 +2,16 @@
   "$comment": "DDD bridge for Future Traveler, the design system hax-marketing-theme defines for itself (design-system/future-traveler.tokens.json, a local source). Tiers follow elements/d-d-d/design-system/bridge/contract.json. The identity colors come from the Future Traveler logo; fonts are the Roboto families DDD already ships, with the slab face leading. Kept as DDD on purpose: spacing and type scales, motion, shadows and control heights. lib/FutureTravelerDesignSystem.js adds the default palette a site gets under this system until it picks one.",
   "system": "future-traveler",
   "title": "Future Traveler",
+  "identity": {
+    "maker": "HAX",
+    "makerKind": "hax",
+    "origin": "hax-original",
+    "purpose": "The playful HAX marketing look that goes with the Future Traveler mascot.",
+    "seenIn": "haxtheweb.org and HAX outreach.",
+    "icon": "icons:explore",
+    "color": "futureLime",
+    "on": "coalyGray"
+  },
   "prefix": "FutureTraveler",
   "colorNames": {
     "strip": ["--ft-"]

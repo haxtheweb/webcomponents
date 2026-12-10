@@ -2,6 +2,16 @@
   "$comment": "DDD bridge for Classic Desktop, the design system wysiwyg96-theme defines for itself (design-system/classic-desktop.tokens.json, a local source). Tiers follow elements/d-d-d/design-system/bridge/contract.json. Every named DDD color points at one of the 20 static colors of the classic system palette, except where a color DDD uses as text has to read on silver: slateGray (muted text) and success take a darker gray and green, original87Pink takes the palette purple, and creekTeal (which DDD pairs with dark text) takes aqua. Fonts are system font stacks, so nothing is downloaded. Kept as DDD on purpose: font weights, state opacities, control heights and border widths, and heading/body sizes (pages keep DDD's reading sizes). Motion is instant: the classic desktop did not animate, and reduced motion is unaffected.",
   "system": "classic-desktop",
   "title": "Classic Desktop",
+  "identity": {
+    "maker": "HAX",
+    "makerKind": "hax",
+    "origin": "hax-homage",
+    "purpose": "A homage to 1990s desktop software: bevels, gray chrome and system fonts.",
+    "seenIn": "The WYSIWYG 96 theme.",
+    "icon": "hardware:desktop-windows",
+    "color": "limestoneGray",
+    "on": "coalyGray"
+  },
   "prefix": "ClassicDesktop",
   "colorNames": {
     "strip": ["--classic-desktop-palette-", "--classic-desktop-"]
