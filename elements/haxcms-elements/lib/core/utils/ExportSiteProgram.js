@@ -20,6 +20,11 @@ import { MicroFrontendRegistry } from "@haxtheweb/micro-frontend-registry/micro-
 import { waitForAppHAXSystemApiRegistryReady } from "@haxtheweb/app-hax/lib/v2/app-hax-system-api-registry.js";
 import { haxcmsApiMessage } from "./HAXCMSApiMessages.js";
 import { siteApiFetch } from "./site-api-auth-fetch.js";
+import {
+  fetchSiteExportFile,
+  openDownloadLink,
+  siteExportJobLabel,
+} from "./site-export-job.js";
 import { HaxUiDialogFrame } from "@haxtheweb/d-d-d/lib/HaxUiDialogFrame.js";
 
 // English defaults for messages these helpers show. They run with `this`
@@ -38,11 +43,58 @@ const EXPORT_SITE_T = {
   platformSettings: "Platform settings",
   siteSkeleton: "Site Kit",
   skeletonExportFailed: "Kit export failed: {error}",
+  exportJobWorking: "Building {format}…",
+  exportJobPage: "Building {format}: page {done} of {total}",
+  exportJobSaving: "Saving {format}…",
 };
 function _t(context, key) {
   return context && context.t && context.t[key]
     ? context.t[key]
     : EXPORT_SITE_T[key];
+}
+
+// the strings siteExportJobLabel reads, translated where the editor has them
+function _jobStrings(context) {
+  return {
+    exportJobWorking: _t(context, "exportJobWorking"),
+    exportJobPage: _t(context, "exportJobPage"),
+    exportJobSaving: _t(context, "exportJobSaving"),
+  };
+}
+
+// keep the working toast up while a site-export job runs, saying what it is
+// doing ("Building PDF: page 12 of 40") instead of only "Processing"
+function _jobProgress(context, formatLabel) {
+  return (job) => {
+    store.toast(
+      siteExportJobLabel(job, formatLabel, _jobStrings(context)),
+      600000,
+      {
+        tone: "working",
+        hat: "construction",
+        speed: 150,
+        walking: true,
+      },
+    );
+  };
+}
+
+// a whole-site binary export, through its job where the backend has jobs
+// (haxtheweb/issues#3460); { blob } from a backend without them
+function _fetchSiteBinary(context, url, formatLabel) {
+  return fetchSiteExportFile(url, {
+    onJob: _jobProgress(context, formatLabel),
+  });
+}
+
+// hand the browser what the export answered: a link to the job's file, or
+// the file itself
+function _deliverExport(context, result, filename) {
+  if (result && result.link) {
+    openDownloadLink(result.link, result.name || filename);
+  } else if (result && result.blob) {
+    context._downloadBlob(result.blob, filename);
+  }
 }
 
 function _buildV1ExportUrl(baseUrl, format, queryParams = {}) {
@@ -252,31 +304,24 @@ export async function _exportSiteAsDOCX(manifest, title, baseUrl) {
   this.setProcessingVisual(600000);
   try {
     const url = _buildV1ExportUrl(baseUrl, "docx");
-    const response = await siteApiFetch(url, { credentials: "include" });
-
-    if (response.ok) {
-      const blob = await response.blob();
-      this._downloadBlob(blob, `${title}.docx`);
-      this.clearProcessingVisual();
-      HAXStore.toast(
-        _t(this, "siteFormatDownloadedSuccessfully").replace(
-          "{format}",
-          "DOCX",
-        ),
-        3000,
-        "fit-bottom",
-      );
-    } else {
-      throw new Error(`Failed to export site as DOCX: ${response.status}`);
-    }
+    const result = await _fetchSiteBinary(this, url, "DOCX");
+    _deliverExport(this, result, `${title}.docx`);
+    this.clearProcessingVisual();
+    HAXStore.toast(
+      _t(this, "siteFormatDownloadedSuccessfully").replace("{format}", "DOCX"),
+      3000,
+      "fit-bottom",
+    );
   } catch (error) {
     console.error("Site DOCX export error:", error);
     this.clearProcessingVisual();
     HAXStore.toast(
-      _t(this, "siteFormatExportServiceNotAvailable").replace(
-        "{format}",
-        "DOCX",
-      ),
+      error && error.job && error.job.error
+        ? String(error.job.error)
+        : _t(this, "siteFormatExportServiceNotAvailable").replace(
+            "{format}",
+            "DOCX",
+          ),
       3000,
       "fit-bottom",
     );
@@ -286,14 +331,17 @@ export async function _exportSiteAsDOCX(manifest, title, baseUrl) {
 export async function _exportSiteAsPDF(manifest, title, baseUrl) {
   this.setProcessingVisual(600000);
   try {
-    // the server's PDF, or the browser's print dialog where it can't make one
+    // the server's PDF (through its job), or the browser's print dialog
+    // where it can't make one
     const url = _buildV1ExportUrl(baseUrl, "pdf");
     // loaded only when someone exports, not with every theme
     const { fetchPdfOrPrint } = await import("./pdf-print-fallback.js");
-    const result = await fetchPdfOrPrint(url, title);
+    const result = await fetchPdfOrPrint(url, title, {
+      fetchFile: (pdfUrl) => _fetchSiteBinary(this, pdfUrl, "PDF"),
+    });
     this.clearProcessingVisual();
-    if (result.blob) {
-      this._downloadBlob(result.blob, `${title}.pdf`);
+    if (result.blob || result.link) {
+      _deliverExport(this, result, `${title}.pdf`);
       HAXStore.toast(
         _t(this, "siteFormatDownloadedSuccessfully").replace("{format}", "PDF"),
         3000,
@@ -320,31 +368,24 @@ export async function _exportSiteAsEPUB(manifest, title, baseUrl) {
   this.setProcessingVisual(600000);
   try {
     const url = _buildV1ExportUrl(baseUrl, "epub");
-    const response = await siteApiFetch(url, { credentials: "include" });
-
-    if (response.ok) {
-      const blob = await response.blob();
-      this._downloadBlob(blob, `${title}.epub`);
-      this.clearProcessingVisual();
-      HAXStore.toast(
-        _t(this, "siteFormatDownloadedSuccessfully").replace(
-          "{format}",
-          "EPUB",
-        ),
-        3000,
-        "fit-bottom",
-      );
-    } else {
-      throw new Error(`Failed to export site as EPUB: ${response.status}`);
-    }
+    const result = await _fetchSiteBinary(this, url, "EPUB");
+    _deliverExport(this, result, `${title}.epub`);
+    this.clearProcessingVisual();
+    HAXStore.toast(
+      _t(this, "siteFormatDownloadedSuccessfully").replace("{format}", "EPUB"),
+      3000,
+      "fit-bottom",
+    );
   } catch (error) {
     console.error("Site EPUB export error:", error);
     this.clearProcessingVisual();
     HAXStore.toast(
-      _t(this, "siteFormatExportServiceNotAvailable").replace(
-        "{format}",
-        "EPUB",
-      ),
+      error && error.job && error.job.error
+        ? String(error.job.error)
+        : _t(this, "siteFormatExportServiceNotAvailable").replace(
+            "{format}",
+            "EPUB",
+          ),
       3000,
       "fit-bottom",
     );

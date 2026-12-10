@@ -117,11 +117,19 @@ export async function printHtmlExport(htmlUrl, title) {
  * HTML export instead.
  * @param {String} pdfUrl the page or site PDF export
  * @param {String} title the document title
- * @returns {Promise<{blob: Blob}|{printed: true}>}
+ * @param {{ fetchFile?: (url) => Promise<object> }} options fetchFile fetches
+ *   the export itself (the site-export job's follower), answering { blob } or
+ *   { link, name }; a failure there prints the HTML export, as a refused
+ *   request does
+ * @returns {Promise<{blob: Blob}|{link: string, name: string}|{printed: true}>}
  */
-export async function fetchPdfOrPrint(pdfUrl, title) {
+export async function fetchPdfOrPrint(pdfUrl, title, options = {}) {
   let failure = null;
   try {
+    if (typeof options.fetchFile === "function") {
+      // the site-export job (haxtheweb/issues#3460): { blob } or { link, name }
+      return await options.fetchFile(pdfUrl);
+    }
     const response = await siteApiFetch(pdfUrl, { credentials: "include" });
     if (response.ok) {
       return { blob: await response.blob() };
