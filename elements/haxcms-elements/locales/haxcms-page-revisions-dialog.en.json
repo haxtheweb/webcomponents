@@ -40,6 +40,8 @@
   "compareMode": "What to compare",
   "compareWithNow": "Compare with now",
   "current": "Current",
+  "currentContent": "Current content",
+  "currentContentHelp": "This is the page's current content. The newer versions above changed only where the page sits, its title, address or settings, not its content.",
   "detailsChanged": "Page details changed",
   "empty": "(empty)",
   "field": "Field",

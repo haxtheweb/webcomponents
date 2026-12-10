@@ -104,6 +104,9 @@ class HAXCMSPageRevisionsDialog extends I18NMixin(LitElement) {
       yesterday: "Yesterday",
       showOlder: "Show older versions",
       current: "Current",
+      currentContent: "Current content",
+      currentContentHelp:
+        "This is the page's current content. The newer versions above changed only where the page sits, its title, address or settings, not its content.",
       agent: "AI agent",
       system: "System",
       unlabelled: "Not labelled",
@@ -1544,15 +1547,29 @@ class HAXCMSPageRevisionsDialog extends I18NMixin(LitElement) {
     `;
   }
 
+  /**
+   * Whether newer structure-only versions (moves, renames, settings) sit
+   * above the current content version, so "Current" alone would read as
+   * pointing at an older row (haxtheweb/issues#3508).
+   */
+  _currentIsBelowNewer(revision) {
+    const list = this.revisions || [];
+    return list.length > 0 && !!revision && list[0].hash !== revision.hash;
+  }
+
   _actorPills(revision, isCurrent) {
+    const below = isCurrent && this._currentIsBelowNewer(revision);
     return html`${
       isCurrent
-        ? html`<span class="hax-ui-pill" data-tone="current"
+        ? html`<span
+            class="hax-ui-pill"
+            data-tone="current"
+            title="${below ? this.t.currentContentHelp : this.t.isCurrent}"
             ><simple-icon-lite
               icon="${HaxUiAdminIcons.check}"
               aria-hidden="true"
             ></simple-icon-lite
-            >${this.t.current}</span
+            >${below ? this.t.currentContent : this.t.current}</span
           >`
         : nothing
     }
@@ -1714,7 +1731,13 @@ class HAXCMSPageRevisionsDialog extends I18NMixin(LitElement) {
           }
           ${
             isCurrent
-              ? html`<p class="hax-ui-message note">${this.t.isCurrent}</p>`
+              ? html`<p class="hax-ui-message note">
+                  ${
+                    this._currentIsBelowNewer(revision)
+                      ? this.t.currentContentHelp
+                      : this.t.isCurrent
+                  }
+                </p>`
               : nothing
           }
           <div class="controls">

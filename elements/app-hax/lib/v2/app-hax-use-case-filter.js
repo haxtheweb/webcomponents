@@ -2312,6 +2312,17 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
 
     this._boundOutsideSortClick = this._handleOutsideSortClick.bind(this);
     document.addEventListener("click", this._boundOutsideSortClick);
+    // plugins were turned on or off in System Settings: what they add to the
+    // dashboard (importers, Kits) is read again (haxtheweb/issues#3508)
+    globalThis.addEventListener(
+      "haxcms-plugins-changed",
+      () => {
+        if (this.isLoggedIn) {
+          this.updateSkeletonResults();
+        }
+      },
+      { signal: this.windowControllers.signal },
+    );
     // a restored site leaves the archive and joins the live sites
     this.addEventListener(
       "app-hax-site-restored",

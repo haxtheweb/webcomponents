@@ -247,6 +247,14 @@ export function triggerJwtLogout(redirect = true) {
   );
 }
 
+// list calls that only read, so callers asking at the same moment can share
+// one answer (AppHaxBackendAPI.makeCall)
+const SHARED_READ_CALLS = new Set([
+  "themesList",
+  "skeletonsList",
+  "getSystemPluginContributions",
+]);
+
 export class AppHaxBackendAPI extends LitElement {
   static get tag() {
     return "app-hax-backend-api";
@@ -351,6 +359,33 @@ export class AppHaxBackendAPI extends LitElement {
   }
   _hasValidJWT(jwt) {
     return jwt !== "null" && !!jwt;
+  }
+  /**
+   * The token's own expiry has passed (read without verifying, like
+   * jwt-login does); false when there is no token or no exp to read.
+   */
+  _jwtLooksExpired(jwt) {
+    if (!this._hasValidJWT(jwt) || typeof jwt !== "string") {
+      return false;
+    }
+    const parts = jwt.split(".");
+    if (parts.length < 2) {
+      return false;
+    }
+    try {
+      let payload = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+      while (payload.length % 4) {
+        payload += "=";
+      }
+      const parsed = JSON.parse(globalThis.atob(payload));
+      return (
+        !!parsed &&
+        typeof parsed.exp === "number" &&
+        parsed.exp * 1000 <= Date.now()
+      );
+    } catch {
+      return false;
+    }
   }
   _getRetryKey(call, data = {}) {
     const safeData = {};
@@ -1049,6 +1084,32 @@ export class AppHaxBackendAPI extends LitElement {
   }
 
   async makeCall(call, data = {}, save = false, callback = false) {
+    // read-only list calls made at the same moment by different parts of the
+    // dashboard (the store and the Kit list both ask for themes) share one
+    // request; a call made after it answers still goes out
+    // (haxtheweb/issues#3508)
+    if (SHARED_READ_CALLS.has(call) && !save && !callback) {
+      if (!this.__sharedReads) {
+        this.__sharedReads = new Map();
+      }
+      const key = this._getRetryKey(call, data || {});
+      if (this.__sharedReads.has(key)) {
+        return this.__sharedReads.get(key);
+      }
+      const pending = this._makeCall(call, data, save, callback);
+      this.__sharedReads.set(key, pending);
+      const forget = () => {
+        if (this.__sharedReads.get(key) === pending) {
+          this.__sharedReads.delete(key);
+        }
+      };
+      pending.then(forget, forget);
+      return pending;
+    }
+    return this._makeCall(call, data, save, callback);
+  }
+
+  async _makeCall(call, data = {}, save = false, callback = false) {
     const requestData =
       data && typeof data === "object" && !Array.isArray(data)
         ? Object.assign({}, data)
@@ -1057,6 +1118,35 @@ export class AppHaxBackendAPI extends LitElement {
     const systemAlias = this._getSystemOperationAlias(call);
     if (!systemAlias) {
       return this._finalizeCallResponse(call, {}, save, callback);
+    }
+    // a token this page can already see has expired: refresh before the call
+    // and replay it, instead of sending it to collect a 401 first
+    // (haxtheweb/issues#3508). Only once per call: the replay skips this.
+    if (!this.__preRefreshKeys) {
+      this.__preRefreshKeys = new Set();
+    }
+    if (
+      this._jwtLooksExpired(this.jwt) &&
+      !this.__preRefreshKeys.has(retryKey)
+    ) {
+      this.__preRefreshKeys.add(retryKey);
+      let replayed = null;
+      try {
+        replayed = await this._refreshAndRetry(
+          null,
+          call,
+          requestData,
+          false,
+          false,
+          retryKey,
+        );
+      } finally {
+        this.__preRefreshKeys.delete(retryKey);
+      }
+      if (replayed) {
+        return this._finalizeCallResponse(call, replayed, save, callback);
+      }
+      // no refresh happened: make the call as usual
     }
     const systemResponse = await this._makeSystemOperationCall(
       call,
@@ -1149,11 +1239,11 @@ export class AppHaxBackendAPI extends LitElement {
       if (typeof resolve === "function") {
         // the waiting makeCall() saves the result and fires the callback
         // once, with the replayed response
-        this.makeCall(call, data, false, false).then(resolve, () =>
+        this._makeCall(call, data, false, false).then(resolve, () =>
           resolve(null),
         );
       } else {
-        this.makeCall(call, data, save, callback);
+        this._makeCall(call, data, save, callback);
       }
     } else {
       if (retryKey) {
@@ -1239,7 +1329,11 @@ export class AppHaxBackendAPI extends LitElement {
     const buildData = {
       site: {
         name: site.name,
-        description: `${site.type} ${site.structure}`,
+        // the site's own description when the person gave one; never the
+        // build type and structure ("course from-skeleton"), which became
+        // the public description of every new site (haxtheweb/issues#3508)
+        description:
+          typeof site.description === "string" ? site.description.trim() : "",
         theme: site.theme,
       },
       build: {

@@ -11,6 +11,7 @@ import {
   listSitePageDrafts,
   clearAllPageDrafts,
   pageDraftsToResume,
+  isBlankPageHTML,
 } from "../lib/core/utils/HAXCMSPageDrafts.js";
 import { saveUnsavedWork } from "@haxtheweb/utils/lib/data-loss-trap.js";
 
@@ -74,6 +75,34 @@ describe("HAXCMSPageDrafts", () => {
     body.edit('<p data-hax-active="" data-hax-keyboard-focus="">saved</p>');
     await flushPageDraft();
     expect(await readPageDraft("site", "item-1")).to.equal(null);
+  });
+
+  it("keeps nothing for a new page that is still blank (haxtheweb/issues#3508)", async () => {
+    // a new page opens empty and the editor adds its blank paragraph:
+    // that is not an edit anyone made
+    body = fakeBody("");
+    startPageDraft({ siteName: "site", item, body, idleMs: 20 });
+    body.edit('<p data-hax-empty=""></p>');
+    await flushPageDraft();
+    expect(await readPageDraft("site", "item-1")).to.equal(null);
+  });
+
+  it("still keeps what was typed on a new page", async () => {
+    body = fakeBody("");
+    startPageDraft({ siteName: "site", item, body, idleMs: 20 });
+    body.edit("<p>first words</p>");
+    await flushPageDraft();
+    const draft = await readPageDraft("site", "item-1");
+    expect(draft && draft.value).to.equal("<p>first words</p>");
+  });
+
+  it("tells a blank page from one with something on it", () => {
+    expect(isBlankPageHTML("")).to.be.true;
+    expect(isBlankPageHTML('<p data-hax-empty=""></p>')).to.be.true;
+    expect(isBlankPageHTML("<p><br></p><p>&nbsp;</p>")).to.be.true;
+    expect(isBlankPageHTML("<p>hi</p>")).to.be.false;
+    expect(isBlankPageHTML('<img src="a.jpg">')).to.be.false;
+    expect(isBlankPageHTML("<video-player></video-player>")).to.be.false;
   });
 
   it("keeps a copy after an edit goes quiet", async () => {

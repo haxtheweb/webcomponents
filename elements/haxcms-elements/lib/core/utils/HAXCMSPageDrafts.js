@@ -43,6 +43,27 @@ export function comparablePageHTML(html = "") {
   return String(html).replace(EDITOR_ONLY_ATTRIBUTES, "");
 }
 
+// anything but empty text blocks: media, embeds, any custom element
+const SUBSTANTIAL_TAG = /<(?!\/?(?:p|div|span|br|h[1-6])\b)[a-z][\w-]*/i;
+
+/**
+ * True when HTML holds nothing a person wrote: no text and nothing but
+ * empty text blocks (the blank paragraph the editor puts on a new page).
+ * Such a page has no edits worth keeping (haxtheweb/issues#3508).
+ */
+export function isBlankPageHTML(html = "") {
+  const value = comparablePageHTML(html);
+  if (SUBSTANTIAL_TAG.test(value)) {
+    return false;
+  }
+  // an inert parsed document (scripts never run) gives the text a person
+  // would see; entities like &nbsp; come back as text
+  const doc = new globalThis.DOMParser().parseFromString(value, "text/html");
+  // trim() treats a non-breaking space as whitespace too
+  const text = doc.body ? doc.body.textContent : "";
+  return text.trim() === "";
+}
+
 let active = null;
 
 /**
@@ -84,6 +105,11 @@ export function startPageDraft({ siteName, item, body, idleMs } = {}) {
       return null;
     }
     if (state.saved !== null && comparablePageHTML(content) === state.saved) {
+      return null;
+    }
+    // a page that opened blank and is still blank (only the placeholder
+    // paragraph the editor adds) has nothing to keep
+    if (isBlankPageHTML(state.saved || "") && isBlankPageHTML(content)) {
       return null;
     }
     return {

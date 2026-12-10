@@ -9797,6 +9797,12 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     ) {
       return ADMIN_QUERY_PATH_TO_ROUTE[normalized];
     }
+    // a route name without the admin- prefix (?admin=reports-accessibility,
+    // as the dashboard's Run page check sent it) opens the same screen
+    // (haxtheweb/issues#3508)
+    if (ADMIN_ROUTE_PATHS.has(normalized)) {
+      return normalized;
+    }
     return null;
   }
   _adminRouteQueryValueFromPath(path = "") {

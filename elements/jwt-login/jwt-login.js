@@ -689,6 +689,12 @@ class JwtLogin extends LitElement {
     }
     let msUntilExpiry = exp * 1000 - Date.now();
     if (msUntilExpiry <= 0) {
+      // already expired (a page opened after the token lapsed): refresh now,
+      // so the page's first requests don't each collect a 401 first
+      // (haxtheweb/issues#3508). A refresh already under way is shared.
+      if (!this.__refreshInFlight) {
+        this._startRefresh(null, true);
+      }
       return;
     }
     let leadMs = 60000;

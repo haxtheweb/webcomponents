@@ -56,6 +56,21 @@ describe("site template provider", () => {
     expect(calls.length).to.equal(2);
   });
 
+  it("never asks for the user scope when the host says it is shared (haxtheweb/issues#3508)", async () => {
+    const originalSettings = globalThis.appSettings;
+    globalThis.appSettings = { sharedUserScope: true };
+    try {
+      answer = () => ({ status: 200, data: { items: [], total: 0 } });
+      const provider = createSiteTemplateProvider(labels);
+      expect(await provider.scopes()).to.deep.equal([
+        { scope: "site", label: "This site" },
+      ]);
+      expect(calls.map((c) => c.params.scope)).to.deep.equal(["site"]);
+    } finally {
+      globalThis.appSettings = originalSettings;
+    }
+  });
+
   it("lists without HTML, tagging each record with its scope", async () => {
     answer = (name, params) => ({
       status: 200,

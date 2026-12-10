@@ -1090,7 +1090,13 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
     if (super.updated) {
       super.updated(cp);
     }
-    if (cp.has("siteName") && this._canList) {
+    // another site: list its files. The site the list was just asked for
+    // (connectedCallback) is not asked for twice (haxtheweb/issues#3508)
+    if (
+      cp.has("siteName") &&
+      this._canList &&
+      this.siteName !== this.__listedSite
+    ) {
       this.pageOffset = 0;
       this.refreshFiles();
     }
@@ -1689,6 +1695,7 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
 
   async refreshFiles() {
     if (!this._canList) return;
+    this.__listedSite = this.siteName;
     const cacheBustToken = this._nextCacheBustToken();
     this.cacheBustToken = cacheBustToken;
     this.loading = true;

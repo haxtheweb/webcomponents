@@ -47,7 +47,7 @@
         "order": 1,
         "parent": null,
         "indent": 0,
-        "content": "<p>We started as two people answering course questions from a shared office. Today we support every program in the college that teaches online.</p><h3 data-style-guide=\"sectionDivider\" data-design-treatment=\"horz-md\" data-primary=\"2\" data-padding=\"xs\">What we do</h3><ul><li>Plan new courses and redesign existing ones with faculty</li><li>Produce video, audio and interactive media for teaching</li><li>Run workshops on teaching with technology</li><li>Keep course sites accessible and up to date</li></ul><h3 data-style-guide=\"sectionDivider\" data-design-treatment=\"horz-md\" data-primary=\"2\" data-padding=\"xs\">How we work</h3><p>Faculty own their courses. We bring structure, media and a second pair of eyes, and we hand back work they can keep editing.</p>",
+        "content": "<p>We started as two people answering course questions from a shared office. Today we support every program in the college that teaches online.</p><h2 data-style-guide=\"sectionDivider\" data-design-treatment=\"horz-md\" data-primary=\"2\" data-padding=\"xs\">What we do</h2><ul><li>Plan new courses and redesign existing ones with faculty</li><li>Produce video, audio and interactive media for teaching</li><li>Run workshops on teaching with technology</li><li>Keep course sites accessible and up to date</li></ul><h2 data-style-guide=\"sectionDivider\" data-design-treatment=\"horz-md\" data-primary=\"2\" data-padding=\"xs\">How we work</h2><p>Faculty own their courses. We bring structure, media and a second pair of eyes, and we hand back work they can keep editing.</p>",
         "metadata": {
           "published": true,
           "hideInMenu": false,

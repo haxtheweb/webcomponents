@@ -395,10 +395,41 @@ export class AppHaxSearchResults extends I18NMixin(SimpleColors) {
     return items;
   }
 
+  /**
+   * What a card is called: the site's title, with its folder name added
+   * when another site in the list has the same title, so two sites made
+   * from the same Kit ("online-course", "online-course-27") can be told
+   * apart (haxtheweb/issues#3508).
+   */
+  _cardTitles(items = []) {
+    const nameOf = (item) =>
+      `${
+        varGet(item, "metadata.site.name", "") || item.archivedName || ""
+      }`.trim();
+    const counts = {};
+    items.forEach((item) => {
+      const key = `${item.title || ""}`.trim().toLowerCase();
+      counts[key] = (counts[key] || 0) + 1;
+    });
+    return (item) => {
+      const title = `${item.title || ""}`.trim();
+      const name = nameOf(item);
+      if (
+        counts[title.toLowerCase()] > 1 &&
+        name !== "" &&
+        name.toLowerCase() !== title.toLowerCase()
+      ) {
+        return `${title} (${name})`;
+      }
+      return title;
+    };
+  }
+
   render() {
     // Update total items count based on sorted items
     const itemsToRender = this.getSortedItems();
     this.totalItems = itemsToRender.length;
+    const titleOf = this._cardTitles(itemsToRender);
 
     return html`
       <div
@@ -456,17 +487,17 @@ export class AppHaxSearchResults extends I18NMixin(SimpleColors) {
                       >
                         ${
                           this.archived
-                            ? html`<span slot="heading" title="${item.title}"
-                                >${item.title}</span
+                            ? html`<span slot="heading" title="${titleOf(item)}"
+                                >${titleOf(item)}</span
                               >`
                             : html`<a
                                 slot="heading"
                                 href="${item.slug}"
                                 data-hax-preload="prerender"
                                 tabindex="-1"
-                                title="${item.title}"
+                                title="${titleOf(item)}"
                               >
-                                ${item.title}
+                                ${titleOf(item)}
                               </a>`
                         }
                         <span slot="subHeading">${item.author}</span>
