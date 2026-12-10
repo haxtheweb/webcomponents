@@ -4206,6 +4206,16 @@
       "walkthrough": true
     },
     {
+      "tag": "lrnsys-button",
+      "title": "",
+      "description": "Retired tag kept rendering as a simple-cta lrnsys-button was removed from the monorepo, but content made with it (ELMS:LN imports, older HAX sites) still carries the tag. This maps its attributes onto simple-cta so that content keeps working. Author new buttons with simple-cta. - href becomes lin...",
+      "package": "@haxtheweb/simple-cta",
+      "import": "@haxtheweb/simple-cta/lib/lrnsys-button.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
       "tag": "lrs-bridge",
       "title": "",
       "description": "Forwards HAX learner statements to a learning record store. Every HAX element that reports learner data fires user-engagement; the user-action broker turns each one into an xAPI statement. Once it has an endpoint, the bridge subscribes to the broker and posts every statement on the page (quizzes,...",

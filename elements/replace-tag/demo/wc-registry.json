@@ -593,6 +593,7 @@
   "simple-colors-swatches": "@haxtheweb/simple-colors/lib/demo/simple-colors-swatches.js",
   "simple-colors-picker": "@haxtheweb/simple-colors/lib/simple-colors-picker.js",
   "simple-colors": "@haxtheweb/simple-colors/simple-colors.js",
+  "lrnsys-button": "@haxtheweb/simple-cta/lib/lrnsys-button.js",
   "simple-cta": "@haxtheweb/simple-cta/simple-cta.js",
   "simple-datetime": "@haxtheweb/simple-datetime/simple-datetime.js",
   "simple-emoji": "@haxtheweb/simple-emoji/simple-emoji.js",
