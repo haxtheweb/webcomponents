@@ -88,6 +88,12 @@ describe("monaco-element", () => {
       expect(el.document.body.tagName).to.equal("BODY");
       // container + loader script were injected into the iframe document
       expect(el.document.querySelectorAll("#container").length).to.equal(1);
+      // the container belongs to the iframe's realm: Monaco runs there and
+      // treats an element from the parent page as a window, then throws
+      const container = el.document.querySelector("#container");
+      expect(container instanceof el.iframe.contentWindow.HTMLElement).to.equal(
+        true,
+      );
       const loader = el.document.querySelector("script");
       expect(loader.getAttribute("src")).to.equal(
         "missing-monaco-lib/loader.js",
