@@ -101,6 +101,24 @@ globalThis.WCAutoload.process = (_e) => {
               });
           }
         }
+        // registries the site adds next to the built-in one, such as the
+        // elements of its HAXcms plugins (haxcms-plugins spec/07 8.3)
+        if (!globalThis.WCAutoloadPluginRegistryProcessed) {
+          globalThis.WCAutoloadPluginRegistryProcessed = true;
+          for (const url of siteRegistryURLs(globalThis.document)) {
+            try {
+              const response = await fetch(url, { priority: "high" });
+              if (response.ok) {
+                globalThis.WCAutoloadRegistry = mergeSiteRegistry(
+                  globalThis.WCAutoloadRegistry,
+                  await response.json(),
+                );
+              }
+            } catch (e) {
+              console.warn(`wc-autoload: site registry ${url} not loaded`, e);
+            }
+          }
+        }
         // build out the registry via events translated from object
         if (globalThis.WCAutoloadRegistry) {
           for (let i in globalThis.WCAutoloadRegistry) {
@@ -197,6 +215,62 @@ if (globalThis.addEventListener) {
  * `optionally build the registry from the innerHTML of an element`
  * @element wc-registry
  */
+/**
+ * The extra registries a page names with <meta name="hax-plugin-registry">,
+ * as absolute URLs. Security: only URLs on the page's own origin are used,
+ * so markup cannot point the loader at another site's registry.
+ * @param {Document} doc
+ * @returns {string[]}
+ */
+export function siteRegistryURLs(doc) {
+  if (!doc || typeof doc.querySelectorAll !== "function") {
+    return [];
+  }
+  const out = [];
+  doc.querySelectorAll('meta[name="hax-plugin-registry"]').forEach((meta) => {
+    try {
+      const url = new URL(meta.getAttribute("content") || "", doc.baseURI);
+      if (
+        url.origin === globalThis.location.origin &&
+        !out.includes(url.href)
+      ) {
+        out.push(url.href);
+      }
+    } catch {
+      // not a URL
+    }
+  });
+  return out;
+}
+
+/**
+ * A site registry merged into the built-in one. Built-in tags win, and only
+ * entries pointing at this origin are taken: a site registry lists files the
+ * site itself serves, never another origin's code or a build path.
+ * @param {Object} builtIn tag -> path
+ * @param {Object} extra tag -> absolute URL
+ * @returns {Object}
+ */
+export function mergeSiteRegistry(builtIn, extra) {
+  const out = { ...(builtIn || {}) };
+  if (!extra || typeof extra !== "object") {
+    return out;
+  }
+  for (const [tag, path] of Object.entries(extra)) {
+    if (out[tag] || !/^[a-z][a-z0-9]*-[a-z0-9-]*$/.test(tag)) {
+      continue;
+    }
+    try {
+      if (new URL(String(path)).origin === globalThis.location.origin) {
+        out[tag] = String(path);
+      }
+    } catch {
+      // a relative path would resolve against the build: not a site file
+    }
+  }
+  return out;
+}
+
 class WcRegistry extends HTMLElement {
   /**
    * This is a convention, not the standard
