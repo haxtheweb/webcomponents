@@ -29,6 +29,7 @@ import "@haxtheweb/simple-icon/lib/simple-icon-button-lite.js";
  *
  * @title Carbon
  * @haxcms-theme-category Website, Course, Documentation, Organization
+ * @haxcms-theme-description Documentation, course or enterprise sites that should match IBM Carbon, with a dark header and side navigation.
  * @haxcms-theme-layout Sidebar
  * @haxcms-theme-design-system Carbon
  * @haxcms-theme-priority 50

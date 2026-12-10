@@ -15,6 +15,7 @@ import "@haxtheweb/haxcms-elements/lib/ui-components/blocks/site-children-block.
  *  - HAXCMSTheme - A super class that provides correct baseline wiring to build a new theme
  *
  * @haxcms-theme-category Website, Organization
+ * @haxcms-theme-description Penn State department and unit sites in the Polaris style that need a left section menu.
  * @haxcms-theme-layout Sidebar
  * @haxcms-theme-internal false
  * @haxcms-theme-priority -1

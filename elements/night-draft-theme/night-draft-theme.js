@@ -53,7 +53,7 @@ function cssUrl(value) {
  * @title Night Draft
  * @haxcms-theme-category Blog, Portfolio
  * @haxcms-theme-layout Single column
- * @haxcms-theme-description A dark blog: posts typed onto paper under a desk lamp, scratched-out words left in
+ * @haxcms-theme-description A moody blog or writing portfolio where each post is a letter typed onto paper under a desk lamp at night.
  * @haxcms-theme-priority 30
  * @demo demo/index.html
  * @element night-draft-theme

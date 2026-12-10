@@ -20,6 +20,7 @@ import { HomageSidebarTheme } from "@haxtheweb/papermod-theme/lib/HomageSidebarT
  *
  * @title Minimal Mistakes
  * @haxcms-theme-category Blog, Website, Documentation
+ * @haxcms-theme-description A flexible personal or project site with a top bar, an author sidebar and the page's headings, for blogs and light docs.
  * @haxcms-theme-layout Sidebar
  * @haxcms-theme-inspired-by Jekyll
  * @haxcms-theme-inspired-by-theme Minimal Mistakes

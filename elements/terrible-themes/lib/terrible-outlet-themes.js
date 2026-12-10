@@ -22,6 +22,7 @@ import { autorun, toJS } from "mobx";
  *  - HAXCMSTheme - A super class that provides correct baseline wiring to build a new theme
  *
  * @haxcms-theme-category Fun, Website
+ * @haxcms-theme-description A deliberately terrible 90s blog with a giant grinning logo, made for laughs.
  * @haxcms-theme-internal false
  * @haxcms-theme-terrible true
  * @demo demo/index.html

@@ -21,6 +21,7 @@ import "@haxtheweb/haxcms-elements/lib/ui-components/navigation/site-menu-button
  *  - HAXCMSTheme - A super class that provides correct baseline wiring to build a new theme
  *
  * @haxcms-theme-category Fun, Website
+ * @haxcms-theme-description A deliberately terrible 90s fan site with a loud clip art banner, for fun or for teaching web history.
  * @haxcms-theme-internal false
  * @haxcms-theme-terrible true
  * @demo demo/index.html

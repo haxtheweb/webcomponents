@@ -18,6 +18,7 @@ import { HomageSidebarTheme } from "@haxtheweb/papermod-theme/lib/HomageSidebarT
  *
  * @title Chirpy
  * @haxcms-theme-category Blog, Website
+ * @haxcms-theme-description A technical blog or notebook with a tinted sidebar, posts as cards and the page's headings alongside.
  * @haxcms-theme-layout Sidebar
  * @haxcms-theme-inspired-by Jekyll
  * @haxcms-theme-inspired-by-theme Chirpy

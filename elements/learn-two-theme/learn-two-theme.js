@@ -22,6 +22,7 @@ import { HAXCMSReadingSettingsMixin } from "@haxtheweb/haxcms-elements/lib/core/
 /**
  * @title Learn2
  * @haxcms-theme-category Website, Course, Documentation
+ * @haxcms-theme-description Courses and documentation with a dark menu column, search and print tools, and previous and next arrows.
  * @haxcms-theme-layout Sidebar
  * @element learn-two-theme
  * `Learn2 theme for HAXcms`

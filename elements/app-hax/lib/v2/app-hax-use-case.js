@@ -2,7 +2,7 @@
  * Copyright 2026 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
  */
-import { LitElement, html, css } from "lit";
+import { LitElement, html, css, nothing } from "lit";
 import "@haxtheweb/simple-tooltip/simple-tooltip.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
@@ -34,6 +34,7 @@ export class AppHaxUseCase extends I18NMixin(LitElement) {
     this.iconImage = [];
     this.isSelected = false;
     this.showContinue = false;
+    this.selectable = false;
   }
 
   static get properties() {
@@ -45,6 +46,9 @@ export class AppHaxUseCase extends I18NMixin(LitElement) {
       iconImage: { type: Array },
       isSelected: { type: Boolean, reflect: true },
       showContinue: { type: Boolean },
+      // a choice among cards (site settings) rather than the start of a
+      // create dialog: pressed when selected, no popup
+      selectable: { type: Boolean, reflect: true },
     };
   }
 
@@ -329,7 +333,8 @@ export class AppHaxUseCase extends I18NMixin(LitElement) {
         class="card"
         @click="${this.toggleDisplay}"
         aria-label="${cardLabel}"
-        aria-haspopup="dialog"
+        aria-haspopup=${this.selectable ? nothing : "dialog"}
+        aria-pressed=${this.selectable ? String(!!this.isSelected) : nothing}
       >
         <div class="image">
           ${

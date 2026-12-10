@@ -48,6 +48,7 @@ import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
  *
  * @title HAX marketing
  * @haxcms-theme-category Website, Landing page
+ * @haxcms-theme-description A marketing or product site with a hero band in the lead color, section blocks and a footer listing every page.
  * @haxcms-theme-layout Top nav
  * @haxcms-theme-design-system Future Traveler
  * @haxcms-theme-priority 20

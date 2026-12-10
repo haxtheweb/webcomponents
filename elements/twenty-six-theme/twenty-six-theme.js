@@ -26,6 +26,7 @@ import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
  *  - HAXCMSTheme - A super class that provides correct baseline wiring to build a new theme
  *
  * @haxcms-theme-category Website, Blog, Organization
+ * @haxcms-theme-description A blog or small organization site with a left rail for the name and menu and each post on a card.
  * @haxcms-theme-layout Sidebar
  * @haxcms-theme-inspired-by WordPress
  * @haxcms-theme-inspired-by-theme Twenty Fifteen

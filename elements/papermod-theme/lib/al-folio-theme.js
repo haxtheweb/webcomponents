@@ -19,6 +19,7 @@ import { HomageColumnTheme } from "@haxtheweb/papermod-theme/lib/HomageColumnThe
  *
  * @title al-folio
  * @haxcms-theme-category Website, Research, Portfolio
+ * @haxcms-theme-description An academic home page for a researcher or lab: bio, publications and projects in one wide, quiet column.
  * @haxcms-theme-layout Single column
  * @haxcms-theme-inspired-by Jekyll
  * @haxcms-theme-inspired-by-theme al-folio

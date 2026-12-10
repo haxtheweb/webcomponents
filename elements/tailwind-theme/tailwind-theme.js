@@ -29,6 +29,7 @@ import "@haxtheweb/simple-icon/lib/simple-icon-button-lite.js";
  *
  * @title Tailwind
  * @haxcms-theme-category Website, Course, Documentation, Organization
+ * @haxcms-theme-description Documentation, course or organization sites that should look like Tailwind-style docs, with a top bar and sidebar.
  * @haxcms-theme-layout Sidebar
  * @haxcms-theme-design-system Tailwind
  * @haxcms-theme-priority 50

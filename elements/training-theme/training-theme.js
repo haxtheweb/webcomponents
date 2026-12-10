@@ -34,6 +34,7 @@ import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
  * @description A theme for creating training content in HAXcms
  * @demo demo/index.html
  * @haxcms-theme-category Website, Course
+ * @haxcms-theme-description Training and onboarding courses that count the pages a learner has viewed, with numbered topics in a dark sidebar.
  * @haxcms-theme-layout Sidebar
  * @element training-theme
  */

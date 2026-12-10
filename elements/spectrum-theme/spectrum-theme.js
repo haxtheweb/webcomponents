@@ -29,6 +29,7 @@ import "@haxtheweb/simple-icon/lib/simple-icon-button-lite.js";
  *
  * @title Spectrum
  * @haxcms-theme-category Website, Course, Documentation, Organization
+ * @haxcms-theme-description Documentation, course or organization sites that should match Adobe Spectrum 2, with floating rounded panels.
  * @haxcms-theme-layout Sidebar
  * @haxcms-theme-design-system Spectrum
  * @haxcms-theme-priority 50

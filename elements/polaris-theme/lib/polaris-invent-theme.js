@@ -46,6 +46,7 @@ import { LTIResizingMixin } from "@haxtheweb/haxcms-elements/lib/core/utils/LTIR
  * - 11 (Boldly Blue)
  *
  * @haxcms-theme-category Website, Organization, Landing page
+ * @haxcms-theme-description Invent Penn State and similar program sites, with a dark menu column and a gray reading surface.
  * @haxcms-theme-layout Top nav
  * @haxcms-theme-internal false
  * @demo demo/index.html

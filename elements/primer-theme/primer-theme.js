@@ -31,6 +31,7 @@ import "@haxtheweb/simple-icon/lib/simple-icon-button-lite.js";
  *
  * @title Primer
  * @haxcms-theme-category Website, Course, Documentation, Organization
+ * @haxcms-theme-description Documentation, course or organization sites that should match GitHub Primer, with a NavList sidebar.
  * @haxcms-theme-layout Sidebar
  * @haxcms-theme-design-system Primer
  * @haxcms-theme-priority 50

@@ -28,6 +28,7 @@ import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
  * `Single-page profile + link hub theme for HAXcms`
  * @haxcms-theme-priority -6
  * @haxcms-theme-category Website, Portfolio
+ * @haxcms-theme-description A single-page link hub, like a link in bio page: profile photo, a short description and big buttons to your pages.
  * @haxcms-theme-layout Single column
  * @demo index.html
  * @element link-card-theme

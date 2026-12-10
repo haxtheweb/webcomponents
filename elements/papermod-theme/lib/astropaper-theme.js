@@ -18,6 +18,7 @@ import { HomageColumnTheme } from "@haxtheweb/papermod-theme/lib/HomageColumnThe
  *
  * @title AstroPaper
  * @haxcms-theme-category Blog, Website
+ * @haxcms-theme-description A minimal, readable blog for a writer or developer, with a warm page and posts listed under accent-colored titles.
  * @haxcms-theme-layout Single column
  * @haxcms-theme-inspired-by Astro
  * @haxcms-theme-inspired-by-theme AstroPaper

@@ -84,6 +84,7 @@ function go(url) {
  * @title Ecosystem
  * @element ecosystem-theme
  * @haxcms-theme-category Website, Course, Organization
+ * @haxcms-theme-description The hax.cloud map of the HAX ecosystem, where every page is a tile or tour in an interactive web; made for PRAW.
  * @haxcms-theme-layout Sidebar
  * @haxcms-theme-priority 5
  */

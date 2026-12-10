@@ -29,6 +29,7 @@ import "@haxtheweb/simple-icon/lib/simple-icon-button-lite.js";
  *
  * @title USWDS
  * @haxcms-theme-category Website, Course, Documentation, Organization
+ * @haxcms-theme-description Public service or government-style sites that should follow the U.S. Web Design System, without official marks.
  * @haxcms-theme-layout Sidebar
  * @haxcms-theme-design-system USWDS
  * @haxcms-theme-priority 50

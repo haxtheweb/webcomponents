@@ -19,6 +19,7 @@ import { HomageColumnTheme } from "@haxtheweb/papermod-theme/lib/HomageColumnThe
  *
  * @title Minima
  * @haxcms-theme-category Blog, Website
+ * @haxcms-theme-description A simple, classic blog with posts listed by date, in the spirit of the default Jekyll theme.
  * @haxcms-theme-layout Single column
  * @haxcms-theme-inspired-by Jekyll
  * @haxcms-theme-inspired-by-theme Minima

@@ -567,4 +567,62 @@ describe("haxcms-appearance-admin-dialog", () => {
       expect(el.changedFields).to.not.include("Accent color");
     });
   });
+
+  describe("the theme choice", () => {
+    it("is the theme browser, with each theme's description and facets", async () => {
+      const el = await appearance({ inShell: true });
+      el.__themesRegistry = {
+        "clean-one": {
+          element: "clean-one",
+          name: "Clean One",
+          description: "Online courses and documentation.",
+          category: ["Course", "Documentation"],
+          layout: "Sidebar",
+          acceptsDesignSystems: true,
+        },
+      };
+      const field = el
+        ._buildAppearanceGroups(store.manifest)
+        .find((g) => g.key === "theme")
+        .fields.find((f) => f.property === "manifest-metadata-theme-element");
+      expect(field.inputMethod).to.equal("haxcms-theme-browser");
+      const option = field.options.find((o) => o.value === "clean-one");
+      expect(option.description).to.equal("Online courses and documentation.");
+      expect(option.category).to.deep.equal(["Course", "Documentation"]);
+      expect(option.layout).to.equal("Sidebar");
+      expect(option.acceptsDesignSystems).to.equal(true);
+    });
+
+    it("takes what a listed theme is for from the shipped themes.json", async () => {
+      const el = await appearance({ inShell: true });
+      const merged = el._withShippedThemeDetails(
+        {
+          "clean-one": {
+            element: "clean-one",
+            name: "Clean One",
+            screenshot: "a.jpg",
+            thumbnail: "a.jpg",
+          },
+          "my-theme": { element: "my-theme", description: "Ours" },
+        },
+        {
+          "clean-one": {
+            description: "Online courses and documentation.",
+            category: ["Course"],
+            layout: "Sidebar",
+            thumbnail: "b.jpg",
+          },
+        },
+      );
+      expect(merged["clean-one"].description).to.equal(
+        "Online courses and documentation.",
+      );
+      expect(merged["clean-one"].layout).to.equal("Sidebar");
+      // the backend's own screenshot and name stay
+      expect(merged["clean-one"].thumbnail).to.equal("a.jpg");
+      expect(merged["clean-one"].name).to.equal("Clean One");
+      // a theme themes.json does not know keeps what the backend sent
+      expect(merged["my-theme"].description).to.equal("Ours");
+    });
+  });
 });

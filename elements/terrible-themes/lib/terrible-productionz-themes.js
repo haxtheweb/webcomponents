@@ -22,6 +22,7 @@ import { loadFontFamily } from "@haxtheweb/d-d-d/lib/fonts.js";
  *  - HAXCMSTheme - A super class that provides correct baseline wiring to build a new theme
  *
  * @haxcms-theme-category Fun, Website
+ * @haxcms-theme-description A deliberately terrible early 2000s production company site with a dark film strip header, for fun.
  * @haxcms-theme-internal false
  * @haxcms-theme-terrible true
  * @demo demo/index.html

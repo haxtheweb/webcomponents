@@ -85,6 +85,7 @@ const CAST_SIZE = 8;
  *  - Keepcase: the theme's own design system (chrome colors, faces, case tables)
  *
  * @haxcms-theme-category Blog, Website
+ * @haxcms-theme-description A video blog or vlog shown as a shelf of VHS tapes, each post a generated case played in an 80s VCR.
  * @haxcms-theme-layout Sidebar
  * @haxcms-theme-internal false
  * @haxcms-theme-priority 0

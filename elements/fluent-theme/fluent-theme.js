@@ -30,6 +30,7 @@ import "@haxtheweb/simple-icon/lib/simple-icon-button-lite.js";
  *
  * @title Fluent 2
  * @haxcms-theme-category Website, Course, Documentation, Organization
+ * @haxcms-theme-description Documentation, course or organization sites that should match Microsoft Fluent 2, with a navigation drawer and card pages.
  * @haxcms-theme-layout Sidebar
  * @haxcms-theme-design-system Fluent
  * @haxcms-theme-priority 50

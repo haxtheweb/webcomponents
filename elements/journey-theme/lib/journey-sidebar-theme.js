@@ -32,6 +32,7 @@ import { JourneySidebarThemeStyles } from "./journey-sidebar-theme-styles.js"; /
  *  - DDD - https://haxtheweb.org/documentation/ddd
  *  - Data Store - https://haxtheweb.org/documentation/developers/haxsite/data-store
  * @element journey-sidebar-theme
+ * @haxcms-theme-description A story or portfolio site told as a journey, with a gray left menu beside large page titles.
  */
 class JourneySidebarTheme extends HAXCMSLitElementTheme {
   /**

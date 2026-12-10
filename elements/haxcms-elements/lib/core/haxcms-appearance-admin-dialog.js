@@ -38,6 +38,20 @@ import "@haxtheweb/simple-fields/simple-fields.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
 
+// the themes.json shipped with these elements: what each theme is for, for
+// the theme browser. Asked for once, when the settings code loads, so it is
+// in hand by the time Appearance draws its theme list.
+let shippedThemesRequest = null;
+function loadShippedThemes() {
+  if (!shippedThemesRequest) {
+    shippedThemesRequest = fetch(new URL("../themes.json", import.meta.url))
+      .then((response) => (response.ok ? response.json() : {}))
+      .catch(() => ({}));
+  }
+  return shippedThemesRequest;
+}
+loadShippedThemes();
+
 /**
  * `haxcms-appearance-admin-dialog`
  * The Appearance admin section: theme, palette and branding. What the
@@ -415,6 +429,11 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
           --haxcms-theme-picker-preview-height: 88px;
           font-family: var(--hax-ui-admin-font-family);
         }
+        /* the theme browser fills the open Theme group, with its facets
+           and cards scrolling inside it */
+        haxcms-theme-browser {
+          --haxcms-theme-browser-height: min(70vh, 720px);
+        }
         /* status lines are the shared .hax-ui-message (danger tone for
            errors); only the spacing is local */
         .status {
@@ -557,6 +576,7 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
       return;
     }
     this.__themesRegistryLoaded = true;
+    const shippedRequest = loadShippedThemes();
     try {
       this.__designSystems = await loadDesignSystemRegistry();
     } catch {
@@ -623,6 +643,12 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
     } catch {
       // intentionally empty
     }
+    const shipped = await shippedRequest;
+    // read the registry after the wait: it is what the backend answered
+    this.__themesRegistry = this._withShippedThemeDetails(
+      this.__themesRegistry,
+      shipped,
+    );
     // rebuild with the registry's theme names and palettes, keeping any
     // edits staged while it loaded
     const staged = {};
@@ -653,6 +679,45 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
         this.__valueChangeLock = false;
       }, 0);
     }
+  }
+
+  /**
+   * The backend lists which themes this site can use; the theme browser
+   * also needs what each one is for (description, use case, layout, design
+   * system, inspired by), which the themes.json shipped with these elements
+   * carries. A listed theme takes those from there, keeping the backend's
+   * own name, screenshot and flags; a theme themes.json does not know (a
+   * custom one) keeps what the backend sent.
+   */
+  _withShippedThemeDetails(registry = {}, shipped = {}) {
+    if (!shipped || typeof shipped !== "object") {
+      return registry;
+    }
+    const merged = {};
+    Object.keys(registry || {}).forEach((key) => {
+      const theme = registry[key] || {};
+      const known = shipped[key];
+      if (!known || typeof known !== "object") {
+        merged[key] = theme;
+        return;
+      }
+      merged[key] = {
+        ...theme,
+        description: known.description || theme.description || "",
+        category: Array.isArray(known.category)
+          ? known.category
+          : theme.category,
+        layout: known.layout || theme.layout || null,
+        designSystem: known.designSystem || theme.designSystem || null,
+        inspiredBy: known.inspiredBy || theme.inspiredBy || null,
+        inspiredByTheme: known.inspiredByTheme || theme.inspiredByTheme || null,
+        acceptsDesignSystems:
+          known.acceptsDesignSystems === true ||
+          theme.acceptsDesignSystems === true,
+        thumbnail: theme.thumbnail || known.thumbnail || "",
+      };
+    });
+    return merged;
   }
 
   _themeOptions(currentThemeElement = "") {
@@ -690,6 +755,15 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
             ? true
             : false,
         priority: priority,
+        // what the theme browser shows and filters on, from themes.json
+        description:
+          typeof theme.description === "string" ? theme.description : "",
+        category: Array.isArray(theme.category) ? theme.category : [],
+        layout: theme.layout || null,
+        designSystem: theme.designSystem || null,
+        inspiredBy: theme.inspiredBy || null,
+        inspiredByTheme: theme.inspiredByTheme || null,
+        acceptsDesignSystems: theme.acceptsDesignSystems === true,
       };
     });
     options.sort((a, b) => {
@@ -990,7 +1064,8 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
             property: "manifest-metadata-theme-element",
             title: this.t.theme,
             description: this.t.themeFieldDescription,
-            inputMethod: "haxcms-theme-picker",
+            // the workbench's search and filters over the theme cards
+            inputMethod: "haxcms-theme-browser",
             required: false,
             options: this._themeOptions(themeElement),
             showAllThemes: store.showAllThemes,

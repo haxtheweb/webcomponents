@@ -30,6 +30,7 @@ import "@haxtheweb/simple-icon/lib/simple-icon-button-lite.js";
  *
  * @title Material 3
  * @haxcms-theme-category Website, Course, Documentation, Organization
+ * @haxcms-theme-description Documentation, course or organization sites that should match Google Material 3, with a navigation rail and drawer.
  * @haxcms-theme-layout Sidebar
  * @haxcms-theme-design-system Material
  * @haxcms-theme-priority 50

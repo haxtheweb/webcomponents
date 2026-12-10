@@ -18,6 +18,7 @@ import { HomageColumnTheme } from "@haxtheweb/papermod-theme/lib/HomageColumnThe
  *
  * @title Astro Cactus
  * @haxcms-theme-category Blog, Website
+ * @haxcms-theme-description A personal blog for a developer or writer who wants a monospace look and posts listed by date.
  * @haxcms-theme-layout Single column
  * @haxcms-theme-inspired-by Astro
  * @haxcms-theme-inspired-by-theme Cactus

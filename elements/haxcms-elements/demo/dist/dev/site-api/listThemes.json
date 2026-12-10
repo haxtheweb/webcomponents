@@ -1,27 +1,610 @@
 {
   "status": 200,
   "data": {
-    "count": 3,
-    "total": 3,
-    "page": { "limit": 25, "offset": 0, "total": 3 },
+    "count": 51,
+    "total": 51,
+    "page": {
+      "limit": 500,
+      "offset": 0,
+      "total": 51
+    },
     "themes": [
+      {
+        "machineName": "clean-portfolio-theme",
+        "name": "Clean Portfolio",
+        "description": "A clean, modern portfolio that shows off your work under a top navigation bar and large page titles.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": -10,
+        "terrible": false,
+        "legacy": false,
+        "element": "clean-portfolio-theme",
+        "links": {
+          "self": "/x/api/v1/themes/clean-portfolio-theme"
+        }
+      },
+      {
+        "machineName": "link-card-theme",
+        "name": "Link Card",
+        "description": "A single-page link hub, like a link in bio page: profile photo, a short description and big buttons to your pages.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": -6,
+        "terrible": false,
+        "legacy": false,
+        "element": "link-card-theme",
+        "links": {
+          "self": "/x/api/v1/themes/link-card-theme"
+        }
+      },
       {
         "machineName": "clean-one",
         "name": "Clean One",
-        "description": "Minimal single-column theme",
+        "description": "Online courses and documentation that need a clear left menu, previous and next arrows and plenty of room to read.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": -2,
+        "terrible": false,
+        "legacy": false,
+        "element": "clean-one",
+        "links": {
+          "self": "/x/api/v1/themes/clean-one"
+        }
+      },
+      {
+        "machineName": "journey-theme",
+        "name": "Journey",
+        "description": "Telling a story as a series of stops: a portfolio, résumé or personal journey with a big banner and a timeline home page.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": -1,
+        "terrible": false,
+        "legacy": false,
+        "element": "journey-theme",
+        "links": {
+          "self": "/x/api/v1/themes/journey-theme"
+        }
+      },
+      {
+        "machineName": "polaris-flex-theme",
+        "name": "Polaris Flex",
+        "description": "Penn State department and unit sites in the Polaris style, with a blue top navigation bar that stays as you scroll.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": -1,
+        "terrible": false,
+        "legacy": false,
+        "element": "polaris-flex-theme",
+        "links": {
+          "self": "/x/api/v1/themes/polaris-flex-theme"
+        }
+      },
+      {
+        "machineName": "polaris-flex-sidebar",
+        "name": "Polaris Sidebar",
+        "description": "Penn State department and unit sites in the Polaris style that need a left section menu.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": -1,
+        "terrible": false,
+        "legacy": false,
+        "element": "polaris-flex-sidebar",
+        "links": {
+          "self": "/x/api/v1/themes/polaris-flex-sidebar"
+        }
+      },
+      {
+        "machineName": "al-folio-theme",
+        "name": "al-folio",
+        "description": "An academic home page for a researcher or lab: bio, publications and projects in one wide, quiet column.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": 0,
+        "terrible": false,
+        "legacy": false,
+        "element": "al-folio-theme",
+        "links": {
+          "self": "/x/api/v1/themes/al-folio-theme"
+        }
+      },
+      {
+        "machineName": "astro-cactus-theme",
+        "name": "Astro Cactus",
+        "description": "A personal blog for a developer or writer who wants a monospace look and posts listed by date.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": 0,
+        "terrible": false,
+        "legacy": false,
+        "element": "astro-cactus-theme",
+        "links": {
+          "self": "/x/api/v1/themes/astro-cactus-theme"
+        }
+      },
+      {
+        "machineName": "astrofy-theme",
+        "name": "Astrofy",
+        "description": "A personal portfolio or résumé site with a centered sidebar and projects or posts shown as cards.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": 0,
+        "terrible": false,
+        "legacy": false,
+        "element": "astrofy-theme",
+        "links": {
+          "self": "/x/api/v1/themes/astrofy-theme"
+        }
+      },
+      {
+        "machineName": "astropaper-theme",
+        "name": "AstroPaper",
+        "description": "A minimal, readable blog for a writer or developer, with a warm page and posts listed under accent-colored titles.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": 0,
+        "terrible": false,
+        "legacy": false,
+        "element": "astropaper-theme",
+        "links": {
+          "self": "/x/api/v1/themes/astropaper-theme"
+        }
+      },
+      {
+        "machineName": "astrowind-theme",
+        "name": "AstroWind",
+        "description": "A landing page or small organization site that leads with big headings, card grids of sections and a tinted footer.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": 0,
+        "terrible": false,
+        "legacy": false,
+        "element": "astrowind-theme",
+        "links": {
+          "self": "/x/api/v1/themes/astrowind-theme"
+        }
+      },
+      {
+        "machineName": "book-theme",
+        "name": "Book",
+        "description": "Documentation or a course text read like a book: menu on the left, the page in the middle, its headings on the right.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": 0,
+        "terrible": false,
+        "legacy": false,
+        "element": "book-theme",
+        "links": {
+          "self": "/x/api/v1/themes/book-theme"
+        }
+      },
+      {
+        "machineName": "chirpy-theme",
+        "name": "Chirpy",
+        "description": "A technical blog or notebook with a tinted sidebar, posts as cards and the page's headings alongside.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": 0,
+        "terrible": false,
+        "legacy": false,
+        "element": "chirpy-theme",
+        "links": {
+          "self": "/x/api/v1/themes/chirpy-theme"
+        }
+      },
+      {
+        "machineName": "clean-two",
+        "name": "Clean Two",
+        "description": "Online courses with a compact menu rail and a tool column for search, print and progress beside each lesson.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": 0,
+        "terrible": false,
+        "legacy": false,
+        "element": "clean-two",
+        "links": {
+          "self": "/x/api/v1/themes/clean-two"
+        }
+      },
+      {
+        "machineName": "coder-theme",
+        "name": "Coder",
+        "description": "A minimal personal site for a developer: a short intro, light headings and posts listed one to a line by date.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": 0,
+        "terrible": false,
+        "legacy": false,
+        "element": "coder-theme",
+        "links": {
+          "self": "/x/api/v1/themes/coder-theme"
+        }
+      },
+      {
+        "machineName": "haxma-theme",
+        "name": "Design docs",
+        "description": "Design system or style guide documentation in the style of Figma's docs, with a top menu and a contents panel.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": 0,
+        "terrible": false,
+        "legacy": false,
+        "element": "haxma-theme",
+        "links": {
+          "self": "/x/api/v1/themes/haxma-theme"
+        }
+      },
+      {
+        "machineName": "glossy-portfolio-theme",
+        "name": "Glossy Portfolio",
+        "description": "A dark, glossy portfolio for showing off creative or design work, with its own Glossy design system.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": 0,
+        "terrible": false,
+        "legacy": false,
+        "element": "glossy-portfolio-theme",
+        "links": {
+          "self": "/x/api/v1/themes/glossy-portfolio-theme"
+        }
+      },
+      {
+        "machineName": "guidebook-theme",
+        "name": "Guidebook",
+        "description": "Product or project documentation with a slim top bar, a violet accent and an on this page column.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": 0,
+        "terrible": false,
+        "legacy": false,
+        "element": "guidebook-theme",
+        "links": {
+          "self": "/x/api/v1/themes/guidebook-theme"
+        }
+      },
+      {
+        "machineName": "handbook-theme",
+        "name": "Handbook",
+        "description": "Organization handbooks or technical documentation with a solid top bar holding search and dark mode.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": 0,
+        "terrible": false,
+        "legacy": false,
+        "element": "handbook-theme",
+        "links": {
+          "self": "/x/api/v1/themes/handbook-theme"
+        }
+      },
+      {
+        "machineName": "hyde-theme",
+        "name": "Hyde",
+        "description": "A personal blog or journal with a dark sidebar for the site name, description and menu beside a narrow page.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": 0,
+        "terrible": false,
+        "legacy": false,
+        "element": "hyde-theme",
+        "links": {
+          "self": "/x/api/v1/themes/hyde-theme"
+        }
+      },
+      {
+        "machineName": "just-the-docs-theme",
+        "name": "Just the Docs",
+        "description": "Software or project documentation with a tinted menu column, a wide page and the page outline in a button.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": 0,
+        "terrible": false,
+        "legacy": false,
+        "element": "just-the-docs-theme",
+        "links": {
+          "self": "/x/api/v1/themes/just-the-docs-theme"
+        }
+      },
+      {
+        "machineName": "learn-two-theme",
+        "name": "Learn2",
+        "description": "Courses and documentation with a dark menu column, search and print tools, and previous and next arrows.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": 0,
+        "terrible": false,
+        "legacy": false,
+        "element": "learn-two-theme",
+        "links": {
+          "self": "/x/api/v1/themes/learn-two-theme"
+        }
+      },
+      {
+        "machineName": "manual-theme",
+        "name": "Manual",
+        "description": "Software manuals and project docs with a light top bar, a bordered menu and card-style previous and next links.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": 0,
+        "terrible": false,
+        "legacy": false,
+        "element": "manual-theme",
+        "links": {
+          "self": "/x/api/v1/themes/manual-theme"
+        }
+      },
+      {
+        "machineName": "minima-theme",
+        "name": "Minima",
+        "description": "A simple, classic blog with posts listed by date, in the spirit of the default Jekyll theme.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": 0,
+        "terrible": false,
+        "legacy": false,
+        "element": "minima-theme",
+        "links": {
+          "self": "/x/api/v1/themes/minima-theme"
+        }
+      },
+      {
+        "machineName": "minimal-mistakes-theme",
+        "name": "Minimal Mistakes",
+        "description": "A flexible personal or project site with a top bar, an author sidebar and the page's headings, for blogs and light docs.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": 0,
+        "terrible": false,
+        "legacy": false,
+        "element": "minimal-mistakes-theme",
+        "links": {
+          "self": "/x/api/v1/themes/minimal-mistakes-theme"
+        }
+      },
+      {
+        "machineName": "papermod-theme",
+        "name": "PaperMod",
+        "description": "A fast, clean blog for writers, with a narrow column and the posts of a section as rounded cards.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": 0,
+        "terrible": false,
+        "legacy": false,
+        "element": "papermod-theme",
+        "links": {
+          "self": "/x/api/v1/themes/papermod-theme"
+        }
+      },
+      {
+        "machineName": "pocket-theme",
+        "name": "Pocket",
+        "description": "A phone-first app for tours and audio walks: bottom navigation, swipeable sections, numbered stops and one site playlist.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": 0,
+        "terrible": false,
+        "legacy": false,
+        "element": "pocket-theme",
+        "links": {
+          "self": "/x/api/v1/themes/pocket-theme"
+        }
+      },
+      {
+        "machineName": "polaris-invent-theme",
+        "name": "Polaris Invent",
+        "description": "Invent Penn State and similar program sites, with a dark menu column and a gray reading surface.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": 0,
+        "terrible": false,
+        "legacy": false,
+        "element": "polaris-invent-theme",
+        "links": {
+          "self": "/x/api/v1/themes/polaris-invent-theme"
+        }
+      },
+      {
+        "machineName": "resume-theme",
+        "name": "resume-theme",
+        "description": "A one-page résumé or CV with your name and photo in a dark sidebar and your experience beside it.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": 0,
+        "terrible": false,
+        "legacy": false,
+        "element": "resume-theme",
+        "links": {
+          "self": "/x/api/v1/themes/resume-theme"
+        }
+      },
+      {
+        "machineName": "spacebook-theme",
+        "name": "Space Book",
+        "description": "Project documentation with a left menu and an updated date on each page, in the spirit of 11ty SpaceBook.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": 0,
+        "terrible": false,
+        "legacy": false,
+        "element": "spacebook-theme",
+        "links": {
+          "self": "/x/api/v1/themes/spacebook-theme"
+        }
+      },
+      {
+        "machineName": "terminal-theme",
+        "name": "Terminal",
+        "description": "A dark, retro terminal blog for developers, set in monospace with an orange accent.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": 0,
+        "terrible": false,
+        "legacy": false,
+        "element": "terminal-theme",
+        "links": {
+          "self": "/x/api/v1/themes/terminal-theme"
+        }
+      },
+      {
+        "machineName": "training-theme",
+        "name": "Training",
+        "description": "Training and onboarding courses that count the pages a learner has viewed, with numbered topics in a dark sidebar.",
         "enabled": true,
         "active": true,
+        "hidden": false,
+        "screenshot": "",
+        "priority": 0,
+        "terrible": false,
+        "legacy": false,
+        "element": "training-theme",
+        "links": {
+          "self": "/x/api/v1/themes/training-theme"
+        }
+      },
+      {
+        "machineName": "twenty-six-theme",
+        "name": "Twenty Six",
+        "description": "A blog or small organization site with a left rail for the name and menu and each post on a card.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": 0,
+        "terrible": false,
+        "legacy": false,
+        "element": "twenty-six-theme",
+        "links": {
+          "self": "/x/api/v1/themes/twenty-six-theme"
+        }
+      },
+      {
+        "machineName": "vhs-blog-theme",
+        "name": "VHS Blog",
+        "description": "A video blog or vlog shown as a shelf of VHS tapes, each post a generated case played in an 80s VCR.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": 0,
+        "terrible": false,
+        "legacy": false,
+        "element": "vhs-blog-theme",
+        "links": {
+          "self": "/x/api/v1/themes/vhs-blog-theme"
+        }
+      },
+      {
+        "machineName": "ecosystem-theme",
+        "name": "Ecosystem",
+        "description": "The hax.cloud map of the HAX ecosystem, where every page is a tile or tour in an interactive web; made for PRAW.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": 5,
+        "terrible": false,
+        "legacy": false,
+        "element": "ecosystem-theme",
+        "links": {
+          "self": "/x/api/v1/themes/ecosystem-theme"
+        }
+      },
+      {
+        "machineName": "writing-theme",
+        "name": "Writing",
+        "description": "A writer's blog with nothing but the writing: an intro, recent posts by date and an archive you can filter by tag.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": 5,
+        "terrible": false,
+        "legacy": false,
+        "element": "writing-theme",
+        "links": {
+          "self": "/x/api/v1/themes/writing-theme"
+        }
+      },
+      {
+        "machineName": "polaris-theme",
+        "name": "Polaris",
+        "description": "A university department or organization site in the classic Polaris style: banner header, top menu and a contents panel.",
+        "enabled": true,
+        "active": false,
         "hidden": false,
         "screenshot": "",
         "priority": 10,
         "terrible": false,
         "legacy": false,
-        "links": { "self": "/x/api/v1/themes/clean-one" }
+        "element": "polaris-theme",
+        "links": {
+          "self": "/x/api/v1/themes/polaris-theme"
+        }
       },
       {
-        "machineName": "clean-two",
-        "name": "Clean Two",
-        "description": "Minimal two-column theme",
+        "machineName": "hax-marketing-theme",
+        "name": "HAX marketing",
+        "description": "A marketing or product site with a hero band in the lead color, section blocks and a footer listing every page.",
         "enabled": true,
         "active": false,
         "hidden": false,
@@ -29,12 +612,15 @@
         "priority": 20,
         "terrible": false,
         "legacy": false,
-        "links": { "self": "/x/api/v1/themes/clean-two" }
+        "element": "hax-marketing-theme",
+        "links": {
+          "self": "/x/api/v1/themes/hax-marketing-theme"
+        }
       },
       {
-        "machineName": "haxcms-dev-theme",
-        "name": "Developer theme",
-        "description": "Developer-focused demo theme",
+        "machineName": "night-draft-theme",
+        "name": "Night Draft",
+        "description": "A moody blog or writing portfolio where each post is a letter typed onto paper under a desk lamp at night.",
         "enabled": true,
         "active": false,
         "hidden": false,
@@ -42,9 +628,206 @@
         "priority": 30,
         "terrible": false,
         "legacy": false,
-        "links": { "self": "/x/api/v1/themes/haxcms-dev-theme" }
+        "element": "night-draft-theme",
+        "links": {
+          "self": "/x/api/v1/themes/night-draft-theme"
+        }
+      },
+      {
+        "machineName": "wysiwyg96-theme",
+        "name": "WYSIWYG 96",
+        "description": "A nostalgic personal site or blog drawn as two 1995-era web editor windows, for fun or for teaching web history.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": 40,
+        "terrible": false,
+        "legacy": false,
+        "element": "wysiwyg96-theme",
+        "links": {
+          "self": "/x/api/v1/themes/wysiwyg96-theme"
+        }
+      },
+      {
+        "machineName": "carbon-theme",
+        "name": "Carbon",
+        "description": "Documentation, course or enterprise sites that should match IBM Carbon, with a dark header and side navigation.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": 50,
+        "terrible": false,
+        "legacy": false,
+        "element": "carbon-theme",
+        "links": {
+          "self": "/x/api/v1/themes/carbon-theme"
+        }
+      },
+      {
+        "machineName": "fluent-theme",
+        "name": "Fluent 2",
+        "description": "Documentation, course or organization sites that should match Microsoft Fluent 2, with a navigation drawer and card pages.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": 50,
+        "terrible": false,
+        "legacy": false,
+        "element": "fluent-theme",
+        "links": {
+          "self": "/x/api/v1/themes/fluent-theme"
+        }
+      },
+      {
+        "machineName": "material-theme",
+        "name": "Material 3",
+        "description": "Documentation, course or organization sites that should match Google Material 3, with a navigation rail and drawer.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": 50,
+        "terrible": false,
+        "legacy": false,
+        "element": "material-theme",
+        "links": {
+          "self": "/x/api/v1/themes/material-theme"
+        }
+      },
+      {
+        "machineName": "patternfly-theme",
+        "name": "PatternFly",
+        "description": "Documentation, course or organization sites that should match Red Hat PatternFly, with a masthead and side navigation.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": 50,
+        "terrible": false,
+        "legacy": false,
+        "element": "patternfly-theme",
+        "links": {
+          "self": "/x/api/v1/themes/patternfly-theme"
+        }
+      },
+      {
+        "machineName": "primer-theme",
+        "name": "Primer",
+        "description": "Documentation, course or organization sites that should match GitHub Primer, with a NavList sidebar.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": 50,
+        "terrible": false,
+        "legacy": false,
+        "element": "primer-theme",
+        "links": {
+          "self": "/x/api/v1/themes/primer-theme"
+        }
+      },
+      {
+        "machineName": "shadcn-theme",
+        "name": "shadcn/ui",
+        "description": "Documentation, course or app-like sites that should match shadcn/ui, with a sidebar, an inset panel and a breadcrumb header.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": 50,
+        "terrible": false,
+        "legacy": false,
+        "element": "shadcn-theme",
+        "links": {
+          "self": "/x/api/v1/themes/shadcn-theme"
+        }
+      },
+      {
+        "machineName": "spectrum-theme",
+        "name": "Spectrum",
+        "description": "Documentation, course or organization sites that should match Adobe Spectrum 2, with floating rounded panels.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": 50,
+        "terrible": false,
+        "legacy": false,
+        "element": "spectrum-theme",
+        "links": {
+          "self": "/x/api/v1/themes/spectrum-theme"
+        }
+      },
+      {
+        "machineName": "tailwind-theme",
+        "name": "Tailwind",
+        "description": "Documentation, course or organization sites that should look like Tailwind-style docs, with a top bar and sidebar.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": 50,
+        "terrible": false,
+        "legacy": false,
+        "element": "tailwind-theme",
+        "links": {
+          "self": "/x/api/v1/themes/tailwind-theme"
+        }
+      },
+      {
+        "machineName": "uswds-theme",
+        "name": "USWDS",
+        "description": "Public service or government-style sites that should follow the U.S. Web Design System, without official marks.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": 50,
+        "terrible": false,
+        "legacy": false,
+        "element": "uswds-theme",
+        "links": {
+          "self": "/x/api/v1/themes/uswds-theme"
+        }
+      },
+      {
+        "machineName": "webawesome-theme",
+        "name": "Web Awesome",
+        "description": "Documentation, course or organization sites that should match Web Awesome, with a two-row header and an on this page list.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": 50,
+        "terrible": false,
+        "legacy": false,
+        "element": "webawesome-theme",
+        "links": {
+          "self": "/x/api/v1/themes/webawesome-theme"
+        }
+      },
+      {
+        "machineName": "bootstrap-theme",
+        "name": "Bootstrap",
+        "description": "An organization or project site that should look and behave like a Bootstrap 5 website, with a top navigation bar.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": 100,
+        "terrible": false,
+        "legacy": false,
+        "element": "bootstrap-theme",
+        "links": {
+          "self": "/x/api/v1/themes/bootstrap-theme"
+        }
       }
     ],
-    "links": { "self": "/x/api/v1/themes" }
+    "links": {
+      "self": "/x/api/v1/themes"
+    }
   }
 }

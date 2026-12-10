@@ -28,6 +28,7 @@ import { applyFromStore } from "@haxtheweb/haxcms-elements/lib/core/utils/storeA
  * `A theme for creating glossy portfolio-style websites`
  * @demo index.html
  * @haxcms-theme-category Website, Portfolio
+ * @haxcms-theme-description A dark, glossy portfolio for showing off creative or design work, with its own Glossy design system.
  * @haxcms-theme-layout Top nav
  * @element glossy-portfolio-theme
  */

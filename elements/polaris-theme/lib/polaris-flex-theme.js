@@ -29,6 +29,7 @@ import "@haxtheweb/haxcms-elements/lib/ui-components/layout/site-region.js";
  *  - HAXCMSTheme - A super class that provides correct baseline wiring to build a new theme
  *
  * @haxcms-theme-category Website, Organization
+ * @haxcms-theme-description Penn State department and unit sites in the Polaris style, with a blue top navigation bar that stays as you scroll.
  * @haxcms-theme-layout Top nav
  * @haxcms-theme-internal false
  * @haxcms-theme-priority -1

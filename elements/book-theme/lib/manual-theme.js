@@ -19,6 +19,7 @@ import { BookTheme } from "@haxtheweb/book-theme/book-theme.js";
  *
  * @title Manual
  * @haxcms-theme-category Documentation, Course, Website
+ * @haxcms-theme-description Software manuals and project docs with a light top bar, a bordered menu and card-style previous and next links.
  * @haxcms-theme-layout Sidebar
  * @haxcms-theme-inspired-by Docusaurus
  * @haxcms-theme-priority 0

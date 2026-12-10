@@ -50,6 +50,7 @@ function tagsOf(item) {
  *
  * @title Writing
  * @haxcms-theme-category Website, Blog
+ * @haxcms-theme-description A writer's blog with nothing but the writing: an intro, recent posts by date and an archive you can filter by tag.
  * @haxcms-theme-layout Single column
  * @haxcms-theme-priority 5
  * @element writing-theme

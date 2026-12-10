@@ -29,6 +29,7 @@ import { JourneyTopbarThemeStyles } from "./journey-topbar-theme-styles.js";
  *  - DDD - https://haxtheweb.org/documentation/ddd
  *  - Data Store - https://haxtheweb.org/documentation/developers/haxsite/data-store
  * @element journey-topbar-theme
+ * @haxcms-theme-description A journey-style story site with a black top menu bar in place of the timeline.
  */
 class JourneyTopbarTheme extends HAXCMSLitElementTheme {
   /**

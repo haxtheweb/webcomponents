@@ -29,6 +29,7 @@ import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
  * @haxcms-theme-priority -10
  * @demo index.html
  * @haxcms-theme-category Website, Portfolio
+ * @haxcms-theme-description A clean, modern portfolio that shows off your work under a top navigation bar and large page titles.
  * @haxcms-theme-layout Top nav
  * @element clean-portfolio-theme
  */

@@ -23,6 +23,7 @@ import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
  * @haxcms-theme-hidden true
  * @demo demo/index.html
  * @element simple-blog
+ * @haxcms-theme-description A simple personal blog with a full-width banner over a list of post cards.
  */
 class SimpleBlog extends I18NMixin(
   SimpleColorsSuper(DDDSuper(HAXCMSLitElementTheme)),

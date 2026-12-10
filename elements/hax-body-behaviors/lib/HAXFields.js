@@ -158,6 +158,12 @@ export const HaxSchematizer = {
         format: "haxcms-theme-picker",
       },
     },
+    "haxcms-theme-browser": {
+      defaultSettings: {
+        type: "string",
+        format: "haxcms-theme-browser",
+      },
+    },
     "haxcms-language-picker": {
       defaultSettings: {
         type: "string",
@@ -301,6 +307,20 @@ export const HaxElementizer = {
         attributes: {
           autofocus: true,
         },
+        properties: {
+          options: "options",
+          showAllThemes: "showAllThemes",
+          activeValue: "activeValue",
+        },
+      },
+    },
+    // the theme choice in site settings: the workbench's design filter
+    // (search, sort, facets) over the same options as haxcms-theme-picker
+    "haxcms-theme-browser": {
+      defaultSettings: {
+        import: "@haxtheweb/haxcms-elements/lib/core/haxcms-theme-browser.js",
+        element: "haxcms-theme-browser",
+        noWrap: true,
         properties: {
           options: "options",
           showAllThemes: "showAllThemes",

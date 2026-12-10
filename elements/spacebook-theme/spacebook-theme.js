@@ -30,6 +30,7 @@ import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
  *
  * @demo index.html
  * @haxcms-theme-category Website, Documentation
+ * @haxcms-theme-description Project documentation with a left menu and an updated date on each page, in the spirit of 11ty SpaceBook.
  * @haxcms-theme-layout Sidebar
  * @haxcms-theme-inspired-by 11ty
  * @haxcms-theme-inspired-by-theme SpaceBook

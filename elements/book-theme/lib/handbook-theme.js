@@ -19,6 +19,7 @@ import { BookTheme } from "@haxtheweb/book-theme/book-theme.js";
  *
  * @title Handbook
  * @haxcms-theme-category Documentation, Course, Website
+ * @haxcms-theme-description Organization handbooks or technical documentation with a solid top bar holding search and dark mode.
  * @haxcms-theme-layout Sidebar
  * @haxcms-theme-inspired-by Hugo
  * @haxcms-theme-inspired-by-theme Docsy

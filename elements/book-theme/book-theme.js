@@ -39,6 +39,7 @@ const TOC_FOLD_QUERY = "(max-width: 1200px)";
  *
  * @title Book
  * @haxcms-theme-category Documentation, Course, Website
+ * @haxcms-theme-description Documentation or a course text read like a book: menu on the left, the page in the middle, its headings on the right.
  * @haxcms-theme-layout Sidebar
  * @haxcms-theme-inspired-by Hugo
  * @haxcms-theme-inspired-by-theme Book

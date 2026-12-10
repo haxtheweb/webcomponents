@@ -19,6 +19,7 @@ import { HomageColumnTheme } from "@haxtheweb/papermod-theme/lib/HomageColumnThe
  *
  * @title PaperMod
  * @haxcms-theme-category Blog, Website
+ * @haxcms-theme-description A fast, clean blog for writers, with a narrow column and the posts of a section as rounded cards.
  * @haxcms-theme-layout Single column
  * @haxcms-theme-inspired-by Hugo
  * @haxcms-theme-inspired-by-theme PaperMod
