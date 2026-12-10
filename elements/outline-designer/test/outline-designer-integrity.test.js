@@ -978,11 +978,18 @@ describe("outline-designer save payload", () => {
       expectUntouched(items, ["A2", "A3"]);
     });
 
-    it("adding a page at the very top moves no other page", async () => {
+    it("adding a page at the very top moves the top-level pages down one", async () => {
+      // the new page takes the first page's order instead of -1, which the
+      // next unrelated save renumbered and reported as a move nobody made
+      // (haxtheweb/issues#3508); sub-pages keep their orders
       const items = await run(() => element.addItemToTop());
       expect(items[0].new).to.equal(true);
-      expect(items[0].order).to.equal(-1);
-      expectUntouched(items, []);
+      expect(items[0].order).to.equal(0);
+      ["A", "B", "C", "D", "E"].forEach((id) => {
+        const o = original.find((x) => x.id === id);
+        expect(payloadItem(items, id).order, id).to.equal(Number(o.order) + 1);
+      });
+      expectUntouched(items, ["A", "B", "C", "D", "E"]);
     });
 
     it("indenting into an open page leaves that page alone", async () => {
@@ -1095,6 +1102,39 @@ describe("outline-designer save payload", () => {
     expect(items[0].parent).to.equal(null);
     expect(items[0].indent).to.equal(0);
     expect(Number.isFinite(items[0].order)).to.equal(true);
+  });
+
+  it("adds a page at the top without an order below the first page", async () => {
+    // haxtheweb/issues#3508: the new page takes the first page's order and the
+    // top-level pages move down one, so the next unrelated save has nothing
+    // to renumber (an order of -1 was reported later as a move nobody made)
+    const before = await saved(element);
+    const topOrders = {};
+    before
+      .filter((i) => !i.parent)
+      .forEach((i) => {
+        topOrders[i.id] = Number(i.order);
+      });
+    element.addItemToTop();
+    await settle(element);
+    const items = await expectSound(element, original, "add at top");
+    const added = items.find((i) => i.new);
+    expect(added.parent).to.equal(null);
+    expect(Number(added.order)).to.equal(Math.min(...Object.values(topOrders)));
+    items
+      .filter((i) => !i.parent && !i.new)
+      .forEach((i) => {
+        expect(Number(i.order), i.id).to.equal(topOrders[i.id] + 1);
+        expect(i.modified, i.id).to.equal(true);
+      });
+    // sub-pages keep their orders
+    before
+      .filter((i) => i.parent)
+      .forEach((i) => {
+        const after = items.find((x) => x.id === i.id);
+        expect(Number(after.order), i.id).to.equal(Number(i.order));
+      });
+    expect(items.every((i) => Number(i.order) >= 0)).to.equal(true);
   });
 
   it("holds animations while adding, duplicating and moving, then brings the page into view", async () => {

@@ -185,7 +185,7 @@
       "element": "clean-one",
       "variables": {
         "icon": "maps:local-cafe",
-        "hexCode": "#aeff00",
+        "hexCode": "#3f51b5",
         "cssVariable": "--simple-colors-default-theme-light-blue-7"
       }
     }

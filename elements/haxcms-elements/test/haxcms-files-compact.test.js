@@ -347,3 +347,26 @@ describe("haxcms-files-admin-dialog compact layout", () => {
     await expect(el).shadowDom.to.be.accessible();
   });
 });
+
+describe("one upload, one refresh (haxtheweb/issues#3508)", () => {
+  it("answers repeated value-changed from one upload with a single refresh", async () => {
+    const el = document.createElement("haxcms-files-admin-dialog");
+    el.inShell = true;
+    document.body.appendChild(el);
+    await el.updateComplete;
+    let refreshes = 0;
+    el.refreshFiles = async () => {
+      refreshes++;
+    };
+    const event = { detail: { value: "files/upload.png" } };
+    el._onHaxUploadValueChanged(event);
+    el._onHaxUploadValueChanged(event);
+    el._onHaxUploadValueChanged(event);
+    await waitUntil(() => refreshes === 1);
+    // a later upload refreshes again
+    el._onHaxUploadValueChanged(event);
+    await waitUntil(() => refreshes === 2);
+    expect(refreshes).to.equal(2);
+    el.remove();
+  });
+});

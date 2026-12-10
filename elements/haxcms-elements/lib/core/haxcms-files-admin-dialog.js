@@ -1842,9 +1842,16 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
     const value =
       e && e.detail && typeof e.detail.value === "string" ? e.detail.value : "";
     if (!value) return;
-    this.errorMessage = "";
-    this._msg(this.t.uploadComplete);
-    this.refreshFiles();
+    // one upload fires value-changed more than once in the same moment;
+    // answer it with one message and one list refresh (haxtheweb/issues#3508)
+    if (this.__uploadRefreshQueued) return;
+    this.__uploadRefreshQueued = true;
+    setTimeout(() => {
+      this.__uploadRefreshQueued = false;
+      this.errorMessage = "";
+      this._msg(this.t.uploadComplete);
+      this.refreshFiles();
+    }, 0);
   }
 
   _rowKey(row) {
