@@ -9,7 +9,7 @@
     "useCaseTitle": "Documentation",
     "useCaseDescription": "A documentation site on the HAXma theme, shown documenting the HAX command line tool (HAX create).",
     "useCaseImage": "@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-haxma-theme-thumb.jpg",
-    "category": ["Website"],
+    "category": ["Website", "Documentation"],
     "tags": ["docs", "developer", "reference"],
     "attributes": []
   },

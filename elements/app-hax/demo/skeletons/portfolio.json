@@ -10,7 +10,7 @@
     "useCaseTitle": "Portfolio",
     "useCaseDescription": "A professional portfolio on the Glossy Portfolio theme: summary, projects, experience, education and certifications, and contact.",
     "useCaseImage": "@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-glossy-portfolio-theme-thumb.jpg",
-    "category": ["Website"],
+    "category": ["Website", "Portfolio", "Resume"],
     "tags": ["portfolio", "career", "professional"],
     "attributes": []
   },
