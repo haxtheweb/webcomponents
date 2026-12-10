@@ -2490,6 +2490,16 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
   }
 
   _applyMediaSettingsRecord(record = {}) {
+    // the backend says what the server itself accepts (haxtheweb/issues#3508)
+    const payload =
+      record && record.mediaSettings && typeof record.mediaSettings === "object"
+        ? record.mediaSettings
+        : record || {};
+    this.__serverMaxUploadMb =
+      typeof payload.serverMaxUploadSizeMb === "number" &&
+      payload.serverMaxUploadSizeMb > 0
+        ? payload.serverMaxUploadSizeMb
+        : null;
     const normalized = this._normalizeMediaSettingsRecord(record);
     const currentValues = this._cloneData(this.panelValues || {});
     currentValues.media = normalized;
@@ -3618,16 +3628,22 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
     if (!Array.isArray(links) || links.length === 0) {
       return "";
     }
+    // links sit side by side; a separator keeps two labels from reading as
+    // one ("Join DiscordVisit haxtheweb.org", haxtheweb/issues#3508)
     return html`<span class="links">
       ${links.map(
-        (link) =>
-          html`<a
-            class="link"
-            href="${link.url}"
-            target="_blank"
-            rel="noopener noreferrer"
-            >${link.label}</a
-          >`,
+        (link, i) =>
+          html`${
+              i > 0
+                ? html`<span class="link-sep" aria-hidden="true">·</span>`
+                : nothing
+            }<a
+              class="link"
+              href="${link.url}"
+              target="_blank"
+              rel="noopener noreferrer"
+              >${link.label}</a
+            >`,
       )}
     </span>`;
   }
@@ -3785,7 +3801,17 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
       e.stopPropagation();
     }
     const panel = this._getPanelByKey(panelKey);
-    if (!panel || panel.disabled || panelKey === this.activePanel) {
+    if (!panel || panel.disabled) {
+      return;
+    }
+    if (panelKey === this.activePanel) {
+      // the open panel's own entry, picked from inside one plugin's screen
+      // (Log › Configure): back to that panel's list (haxtheweb/issues#3508)
+      const extend = this._extendElement();
+      if (extend && extend._configuring) {
+        this._sound();
+        extend.configure("");
+      }
       return;
     }
     this._sound();
@@ -4005,6 +4031,14 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
   }
 
   _serverUploadLimit() {
+    // the media settings answer names it outright; the Status row's label
+    // is the fallback for a backend that doesn't
+    if (typeof this.__serverMaxUploadMb === "number") {
+      return {
+        mb: this.__serverMaxUploadMb,
+        label: `${this.__serverMaxUploadMb} MB`,
+      };
+    }
     if (!this.__statusLoaded) {
       return null;
     }
@@ -5257,6 +5291,7 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
               id="media-max-upload"
               type="number"
               min="1"
+              max="${serverLimit ? serverLimit.mb : 10240}"
               .value="${`${maxUpload}`}"
               aria-describedby="${overServer ? "media-upload-note" : ""}"
               @input="${(e) => this._onMediaNumberInput("maxUploadSizeMb", e)}"

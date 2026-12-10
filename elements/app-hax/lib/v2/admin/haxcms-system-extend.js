@@ -66,6 +66,7 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
       _expanded: { state: true },
       _review: { state: true },
       _picks: { state: true },
+      _releasePicks: { state: true },
       _saving: { state: true },
       _progress: { state: true },
       _announce: { state: true },
@@ -92,6 +93,7 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
     this._expanded = {};
     this._review = false;
     this._picks = {};
+    this._releasePicks = {};
     this._saving = false;
     this._progress = [];
     this._announce = "";
@@ -170,6 +172,10 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
       becauseOf: "because {list} requires it",
       recommendedPicks: "Recommended with these (optional)",
       recommendedBecause: "works well with {list}",
+      releasePicks: "No longer needed (optional)",
+      releaseBecause: "only {list} needed it",
+      turnOffPick: "Also turn off {title}",
+      unused: "Unused",
       cancel: "Cancel",
       confirmSave: "Save changes",
       saving: "Saving…",
@@ -1037,6 +1043,7 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
     this.__neededBy = {};
     this.__chosen = new Set();
     this._picks = {};
+    this._releasePicks = {};
     this._notice = null;
   }
 
@@ -1104,12 +1111,55 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
     return out;
   }
 
+  /**
+   * Plugins that are on only because something being turned off required
+   * them: nothing else that stays on needs them. The review offers them,
+   * unticked, so turning Astro off can also turn off what it pulled in
+   * (haxtheweb/issues#3508). Locked and staged plugins are left alone.
+   */
+  _releasable() {
+    const byId = this._byId();
+    const goingOff = new Set(
+      Object.keys(this._staged).filter((id) => this._staged[id] === false),
+    );
+    const out = {};
+    const visit = (id, because) => {
+      const p = byId[id];
+      if (!p) {
+        return;
+      }
+      this._deps(p).forEach((d) => {
+        const dep = byId[d];
+        if (
+          !dep ||
+          dep.locked ||
+          !this._isOn(d) ||
+          goingOff.has(d) ||
+          Object.prototype.hasOwnProperty.call(this._staged, d)
+        ) {
+          return;
+        }
+        const stillNeeded = this._dependents(d).some(
+          (x) => this._isOn(x) && !goingOff.has(x) && !out[x],
+        );
+        if (stillNeeded) {
+          return;
+        }
+        out[d] = [...new Set([...(out[d] || []), because])];
+        visit(d, because);
+      });
+    };
+    goingOff.forEach((id) => visit(id, id));
+    return out;
+  }
+
   /** open the review; resolves with whether the changes were saved */
   save() {
     if (!this.dirty || this._saving) {
       return Promise.resolve(false);
     }
     this._picks = {};
+    this._releasePicks = {};
     this._progress = [];
     this._review = true;
     return new Promise((resolve) => {
@@ -1137,6 +1187,11 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
         this.__chosen.add(id);
         this._turnOn(id);
       });
+    // what the person also chose to turn off because nothing needs it now
+    const releasable = this._releasable();
+    Object.keys(this._releasePicks || {})
+      .filter((id) => this._releasePicks[id] && releasable[id])
+      .forEach((id) => this._stage(id, false));
     const { onOrder, offOrder } = this._plan();
     const steps = [
       ...offOrder.map((id) => ({ id, action: "off", state: "waiting" })),
@@ -1178,7 +1233,17 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
     this.__neededBy = {};
     this.__chosen = new Set();
     this._picks = {};
+    this._releasePicks = {};
     await this.load(true);
+    // the dashboard's importers and Kits come from what is on: tell it to
+    // read them again instead of waiting for a reload (haxtheweb/issues#3508)
+    if (steps.some((s) => s.state === "done")) {
+      globalThis.dispatchEvent(
+        new CustomEvent("haxcms-plugins-changed", {
+          detail: { steps: steps.map((s) => ({ ...s })) },
+        }),
+      );
+    }
     if (failed) {
       this._notice = {
         tone: "danger",
@@ -1695,6 +1760,7 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
     );
     const chosen = onOrder.filter((id) => !needed.includes(id));
     const recs = this._recommendations();
+    const releasable = this._releasable();
     return html`
       <p>${this.t.reviewIntro}</p>
       ${
@@ -1754,6 +1820,45 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
                       <span class="grow">${this._title(id)}</span>
                     </li>`,
                 )}
+              </ul>`
+          : nothing
+      }
+      ${
+        Object.keys(releasable).length
+          ? html`<h4>${this.t.releasePicks}</h4>
+              <ul class="changes">
+                ${Object.keys(releasable).map((id) => {
+                  const picked = !!(this._releasePicks || {})[id];
+                  const label = this.t.turnOffPick.replace("{title}", () =>
+                    this._title(id),
+                  );
+                  return html`<li>
+                    <button
+                      type="button"
+                      class="hax-ui-switch"
+                      role="switch"
+                      data-testid="haxcms-system-extend-release-pick"
+                      aria-checked="${picked ? "true" : "false"}"
+                      aria-label="${label}"
+                      @click="${() => {
+                        this._releasePicks = {
+                          ...(this._releasePicks || {}),
+                          [id]: !picked,
+                        };
+                      }}"
+                    ></button>
+                    <span class="grow"
+                      >${this._title(id)}<span class="sub"
+                        >${this.t.releaseBecause.replace("{list}", () =>
+                          this._list(releasable[id]),
+                        )}</span
+                      ></span
+                    >
+                    <span class="hax-ui-pill" data-tone="muted"
+                      >${this.t.unused}</span
+                    >
+                  </li>`;
+                })}
               </ul>`
           : nothing
       }

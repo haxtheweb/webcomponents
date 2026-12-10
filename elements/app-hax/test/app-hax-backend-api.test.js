@@ -540,9 +540,14 @@ describe("AppHaxBackendAPI", () => {
       const result = el._formatSitePostData();
       expect(result.site.license).to.be.undefined;
     });
-    it("generates description from type and structure", () => {
+    it("never uses the build type and structure as the description", () => {
       const result = el._formatSitePostData();
-      expect(result.site.description).to.equal("course docx");
+      expect(result.site.description).to.equal("");
+    });
+    it("sends the site's own description when there is one", () => {
+      store.site.description = "  A course about rivers  ";
+      const result = el._formatSitePostData();
+      expect(result.site.description).to.equal("A course about rivers");
     });
   });
 
@@ -620,7 +625,7 @@ describe("AppHaxBackendAPI", () => {
     });
     it("hands the caller the replayed response after a refresh", async () => {
       el.jwt = "old-jwt";
-      el.makeCall = async () => ({ status: 200, data: "replayed" });
+      el._makeCall = async () => ({ status: 200, data: "replayed" });
       const onRefresh = (e) => {
         const req = e.detail.element;
         req.obj[req.callback]("new-jwt", ...req.params);
@@ -682,9 +687,11 @@ describe("AppHaxBackendAPI", () => {
     beforeEach(() => {
       el = createInstance();
     });
-    it("updates jwt when provided and calls makeCall", () => {
+    it("updates jwt when provided and replays the call", () => {
       let madeCall = false;
-      el.makeCall = () => {
+      // the replay goes straight to _makeCall, so a shared read waiting on
+      // this refresh never waits on itself
+      el._makeCall = () => {
         madeCall = true;
       };
       el.refreshRequest("new-jwt", "someCall", { data: 1 });
@@ -698,6 +705,56 @@ describe("AppHaxBackendAPI", () => {
     });
     it("does nothing when jwt is falsy and no retryKey", () => {
       expect(() => el.refreshRequest(null, "call")).to.not.throw();
+    });
+  });
+
+  describe("shared reads and expired tokens (haxtheweb/issues#3508)", () => {
+    let el;
+    beforeEach(() => {
+      el = createInstance();
+    });
+    const tokenExpiringIn = (seconds) => {
+      const body = btoa(
+        JSON.stringify({ exp: Math.floor(Date.now() / 1000) + seconds }),
+      )
+        .replace(/\+/g, "-")
+        .replace(/\//g, "_")
+        .replace(/=+$/, "");
+      return `x.${body}.y`;
+    };
+    it("reads an expired token as expired and a live one as live", () => {
+      expect(el._jwtLooksExpired(tokenExpiringIn(-60))).to.be.true;
+      expect(el._jwtLooksExpired(tokenExpiringIn(600))).to.be.false;
+      expect(el._jwtLooksExpired("not-a-jwt")).to.be.false;
+      expect(el._jwtLooksExpired(null)).to.be.false;
+    });
+    it("two identical list calls at once share one request", async () => {
+      let sent = 0;
+      el._makeCall = async () => {
+        sent++;
+        return { status: 200, data: [] };
+      };
+      const [a, b] = await Promise.all([
+        el.makeCall("themesList", { includeDisabled: true }),
+        el.makeCall("themesList", { includeDisabled: true }),
+      ]);
+      expect(sent).to.equal(1);
+      expect(a).to.equal(b);
+      // once it has answered, the next call goes out again
+      await el.makeCall("themesList", { includeDisabled: true });
+      expect(sent).to.equal(2);
+    });
+    it("calls that change things are never shared", async () => {
+      let sent = 0;
+      el._makeCall = async () => {
+        sent++;
+        return { status: 200 };
+      };
+      await Promise.all([
+        el.makeCall("archiveSite", { site: "a" }),
+        el.makeCall("archiveSite", { site: "a" }),
+      ]);
+      expect(sent).to.equal(2);
     });
   });
 

@@ -120,7 +120,18 @@ export function createSiteTemplateProvider(labels = {}, messages = {}) {
       if (!scopesPromise) {
         scopesPromise = (async () => {
           const found = [];
+          // the host says its user scope is shared (HAXiam, until
+          // haxtheweb/issues#2479): don't ask for scope=user at all, so
+          // the editor never logs a 400 for it (haxtheweb/issues#3508)
+          const settings = globalThis.appSettings;
+          const sharedUserScope =
+            settings && typeof settings === "object"
+              ? settings.sharedUserScope === true
+              : false;
           for (const scope of SCOPES) {
+            if (scope === "user" && sharedUserScope) {
+              continue;
+            }
             try {
               await call(
                 TEMPLATE_OPERATIONS.list,

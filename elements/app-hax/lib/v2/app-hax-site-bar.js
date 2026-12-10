@@ -876,6 +876,16 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
     if (changedProperties.has("image")) {
       this._imageFailed = false;
     }
+    // the card now shows another site: an options menu left open belonged
+    // to the one before (haxtheweb/issues#3508)
+    if (
+      (changedProperties.has("siteId") &&
+        changedProperties.get("siteId") !== undefined) ||
+      (changedProperties.has("archivedName") &&
+        changedProperties.get("archivedName") !== undefined)
+    ) {
+      this.closeOptionsMenu();
+    }
   }
 
   // HTML - specific to Lit
@@ -1151,11 +1161,14 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
    * stores the result for this card (haxtheweb/issues#3455)
    */
   runPageCheck() {
+    // the card is reused for another site once the list changes, so a menu
+    // left open moved onto that site (haxtheweb/issues#3508)
+    this.closeOptionsMenu();
     if (!this.siteUrl) {
       return;
     }
     const url = new URL(this.siteUrl, globalThis.location.href);
-    url.searchParams.set("admin", "reports-accessibility");
+    url.searchParams.set("admin", "admin-reports-accessibility");
     globalThis.location.href = url.href;
   }
 
@@ -1177,6 +1190,9 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
 
   /** download an archived site as a zip; it stays archived */
   async downloadArchivedSite() {
+    // the card is reused for another site once the list changes, so a menu
+    // left open moved onto that site (haxtheweb/issues#3508)
+    this.closeOptionsMenu();
     const name = this.title || this.archivedName;
     const api = store.AppHaxAPI;
     if (!this.archivedName || !api || typeof api.makeCall !== "function") {
@@ -1211,6 +1227,9 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
 
   /** move an archived site back among the live ones */
   async restoreSite() {
+    // the card is reused for another site once the list changes, so a menu
+    // left open moved onto that site (haxtheweb/issues#3508)
+    this.closeOptionsMenu();
     const name = this.title || this.archivedName;
     const api = store.AppHaxAPI;
     if (!this.archivedName || !api || typeof api.makeCall !== "function") {
