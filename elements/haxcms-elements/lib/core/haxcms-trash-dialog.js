@@ -345,6 +345,7 @@ class HAXCMSTrashDialog extends HAXCMSI18NMixin(LitElement) {
         <button
           type="button"
           class="hax-ui-btn"
+          data-testid="haxcms-trash-dialog-restore"
           ?disabled="${disabled}"
           aria-label="${this.t.trashRestoreLabel.replace(
             "{title}",

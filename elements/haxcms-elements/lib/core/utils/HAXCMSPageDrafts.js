@@ -19,6 +19,7 @@
  */
 import {
   watchUnsavedWork,
+  saveUnsavedWork,
   readUnsavedWork,
   listUnsavedWork,
   clearUnsavedWork,
@@ -38,9 +39,62 @@ export function pageDraftKey(siteName, itemId) {
 const EDITOR_ONLY_ATTRIBUTES =
   /\s(?:data-hax-active|data-hax-empty|data-hax-keyboard-focus|data-hax-link-pending|contenteditable|draggable)(?:="[^"]*")?/g;
 
-/** Body HTML with editor-only, selection-driven attributes taken out. */
+// attributes that are never part of what a page saves: the editor's own
+// (the save strips data-hax-*, data-rte-*, contenteditable and draggable,
+// HAXStore.nodeToContent), and ones drawn fresh on every render
+const NEVER_SAVED = /^(?:data-hax-|data-rte-)/;
+const NEVER_SAVED_NAMES = new Set([
+  "contenteditable",
+  "draggable",
+  "element-visible",
+]);
+// a page-break's linked-data id is new on every render, and is-logged-in
+// mirrors who is looking
+const PAGE_BREAK_RENDERED = new Set(["resource", "is-logged-in"]);
+
+function stripNeverSaved(root) {
+  root.querySelectorAll("*").forEach((el) => {
+    // the text editor names the block being edited (a textbox); that name
+    // and role are not the page's (HAXStore stripEditingName)
+    if (el.hasAttribute("data-rte-editing-name")) {
+      el.removeAttribute("aria-label");
+      if (el.getAttribute("role") === "textbox") {
+        el.removeAttribute("role");
+      }
+    }
+    const pageBreak = el.localName === "page-break";
+    Array.from(el.attributes).forEach((attr) => {
+      if (
+        NEVER_SAVED.test(attr.name) ||
+        NEVER_SAVED_NAMES.has(attr.name) ||
+        (pageBreak && PAGE_BREAK_RENDERED.has(attr.name))
+      ) {
+        el.removeAttribute(attr.name);
+      }
+    });
+  });
+}
+
+/**
+ * Body HTML with what the editor or the render adds, and a save never
+ * keeps, taken out: selecting or focusing a block changes these, the page
+ * does not.
+ */
 export function comparablePageHTML(html = "") {
-  return String(html).replace(EDITOR_ONLY_ATTRIBUTES, "");
+  const value = String(html);
+  if (typeof globalThis.DOMParser !== "function") {
+    return value.replace(EDITOR_ONLY_ATTRIBUTES, "");
+  }
+  // an inert parsed document: nothing in it runs or loads
+  const doc = new globalThis.DOMParser().parseFromString(
+    `<body>${value}</body>`,
+    "text/html",
+  );
+  if (!doc.body) {
+    return value.replace(EDITOR_ONLY_ATTRIBUTES, "");
+  }
+  stripNeverSaved(doc.body);
+  return doc.body.innerHTML;
 }
 
 // anything but empty text blocks: media, embeds, any custom element
@@ -91,13 +145,16 @@ export function startPageDraft({ siteName, item, body, idleMs } = {}) {
     // not leave a draft behind (haxtheweb/issues#3466)
     saved: comparablePageHTML(body.innerHTML || ""),
   };
-  const read = async () => {
+  const read = async (force = false) => {
     const content = body.innerHTML || "";
     if (content.trim() === "") {
       return null;
     }
-    // no change on the undo history (none made, or all undone)
+    // no change on the undo history (none made, or all undone). Typing
+    // reaches the undo history a moment later, so a copy forced because a
+    // save is going out goes by the page itself instead
     if (
+      !force &&
       body.undoStack &&
       typeof body.undoStack.canUndo === "function" &&
       !body.undoStack.canUndo()
@@ -125,7 +182,8 @@ export function startPageDraft({ siteName, item, body, idleMs } = {}) {
       },
     };
   };
-  state.watcher = watchUnsavedWork(key, read, { idleMs });
+  state.watcher = watchUnsavedWork(key, () => read(false), { idleMs });
+  state.read = read;
   state.onChange = () => state.watcher.touch();
   // hax-body's undo history says when the content really changed
   body.addEventListener("stack-changed", state.onChange);
@@ -143,9 +201,25 @@ export function stopPageDraft() {
   active = null;
 }
 
-/** Take a copy of the open page now, if anything changed since the last. */
-export function flushPageDraft() {
-  return active ? active.watcher.flush() : Promise.resolve(false);
+/**
+ * Take a copy of the open page now, if it differs from the page as last
+ * saved (a page back as it was saved, or blank, drops the copy). Called
+ * when a save is about to go out, the connection is lost or the session
+ * ends: a save pressed right after typing used to find nothing on the undo
+ * history yet, keep nothing, and lose the edits if that save never landed
+ * (haxtheweb/issues#3508).
+ */
+export async function flushPageDraft() {
+  if (!active) {
+    return false;
+  }
+  const { key, read } = active;
+  const snapshot = await read(true);
+  if (!snapshot) {
+    await clearUnsavedWork(key);
+    return false;
+  }
+  return saveUnsavedWork(key, snapshot.value, snapshot.meta);
 }
 
 /**

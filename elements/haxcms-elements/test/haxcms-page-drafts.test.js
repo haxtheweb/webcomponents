@@ -135,10 +135,47 @@ describe("HAXCMSPageDrafts", () => {
     body.edit("<p>edited</p>");
     await flushPageDraft();
     expect(await readPageDraft("site", "item-1")).to.not.equal(null);
+    // undoing every change puts the page back as it was saved
+    // eslint-disable-next-line haxtheweb-html/unsanitized-html-sink -- static test markup
+    body.innerHTML = "<p>saved</p>";
     body.changes = 0;
     body.dispatchEvent(new CustomEvent("stack-changed"));
     await flushPageDraft();
     expect(await readPageDraft("site", "item-1")).to.equal(null);
+  });
+
+  it("keeps a copy when Save is pressed before the typing reaches the undo history (haxtheweb/issues#3508)", async () => {
+    body = fakeBody();
+    startPageDraft({ siteName: "site", item, body, idleMs: 100000 });
+    // typed, but the undo history has not counted it yet
+    // eslint-disable-next-line haxtheweb-html/unsanitized-html-sink -- static test markup
+    body.innerHTML = "<p>saved and typed</p>";
+    expect(body.undoStack.canUndo()).to.be.false;
+    // the copy taken as the save goes out
+    await flushPageDraft();
+    const draft = await readPageDraft("site", "item-1");
+    expect(draft && draft.value).to.equal("<p>saved and typed</p>");
+  });
+
+  it("compares pages without what the editor and the render add", () => {
+    const editing =
+      '<page-break title="T" resource="#a1" is-logged-in="" element-visible="" data-hax-ray=""></page-break>' +
+      '<p data-hax-layout="true" data-hax-grid="true" data-hax-ray="Paragraph" role="textbox" aria-label="Paragraph, editing" data-rte-editing-name="">Text</p>';
+    const reopened =
+      '<page-break title="T" resource="#b2" element-visible="" data-hax-ray=""></page-break>' +
+      '<p data-hax-layout="true" data-hax-ray="Paragraph">Text</p>';
+    expect(comparablePageHTML(editing)).to.equal(comparablePageHTML(reopened));
+    // what a person changes still counts
+    expect(comparablePageHTML(editing)).to.not.equal(
+      comparablePageHTML(editing.replace(">Text<", ">Text, edited<")),
+    );
+    expect(
+      comparablePageHTML('<page-break title="T"></page-break>'),
+    ).to.not.equal(comparablePageHTML('<page-break title="T2"></page-break>'));
+    // an author's own role and aria-label are kept
+    expect(
+      comparablePageHTML('<div role="note" aria-label="Aside">x</div>'),
+    ).to.equal('<div role="note" aria-label="Aside">x</div>');
   });
 
   it("drops the copy on save and does not copy the saved page again", async () => {
