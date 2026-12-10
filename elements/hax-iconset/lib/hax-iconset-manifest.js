@@ -352,6 +352,7 @@ export const HaxIconsetManifest = [
       "twitter",
       "type-cursor",
       "unit",
+      "user-settings",
       "video",
       "view-gallery",
       "vimeo",

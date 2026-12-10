@@ -4313,6 +4313,27 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
    */
   _siteHomeTap(e) {
     this.siteMenuOpen = false;
+    this._openSiteHome(e);
+  }
+  /**
+   * Site Settings in the user menu: the same place the house goes
+   */
+  _openSiteSettingsFromUserMenu(e) {
+    this.closeMenu();
+    this._openSiteHome(e);
+  }
+  /**
+   * The user menu offers Site Settings to those who can manage the site:
+   * signed in, with a settings route the platform allows, and not while
+   * editing (the house is off then too)
+   */
+  _userMenuSiteSettingsAllowed() {
+    if (this.editMode || this.regionEditing || !store.isLoggedIn) {
+      return false;
+    }
+    return this._adminRouteAllowed("reports") || this.siteMenuItems.length > 0;
+  }
+  _openSiteHome(e) {
     // with the admin dialog docked below, the house moves it to another
     // section, so unsaved changes are asked about first
     this._siteAdminGuard(() => {
@@ -4547,26 +4568,25 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
                 ></span>
               </button>
             </div>
+            <!-- system to person, closest to furthest: this site's
+                 settings (for those who can manage it), the workbench it
+                 lives in, then what is yours -->
+            ${
+              this._userMenuSiteSettingsAllowed()
+                ? html`<app-hax-user-menu-button
+                    slot="main-menu"
+                    icon="hax:site-settings"
+                    part="sitesettingsbtn"
+                    id="sitesettingsbtn"
+                    label="${this.t.siteSettings}"
+                    @click="${this._openSiteSettingsFromUserMenu}"
+                  ></app-hax-user-menu-button>`
+                : ""
+            }
             <slot
               slot="main-menu"
               name="haxcms-site-editor-ui-main-menu"
             ></slot>
-            <app-hax-user-menu-button
-              slot="main-menu"
-              icon="social:school"
-              part="mylearningbtn"
-              id="mylearningbtn"
-              label="${this.t.myLearning}"
-              @click="${this._openMyLearningGuarded}"
-            ></app-hax-user-menu-button>
-            <app-hax-user-menu-button
-              slot="main-menu"
-              icon="icons:settings"
-              part="mysettingsbtn"
-              id="mysettingsbtn"
-              label="${this.t.mySettings}"
-              @click="${this._openMySettingsGuarded}"
-            ></app-hax-user-menu-button>
             <!-- the row's own button is the one tab stop (it follows this
                  link on click / Enter); the link itself stays out of the
                  tab order so the item isn't focused twice -->
@@ -4584,6 +4604,22 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
                 part="mysitesbtn"
               ></app-hax-user-menu-button>
             </a>
+            <app-hax-user-menu-button
+              slot="main-menu"
+              icon="social:school"
+              part="mylearningbtn"
+              id="mylearningbtn"
+              label="${this.t.myLearning}"
+              @click="${this._openMyLearningGuarded}"
+            ></app-hax-user-menu-button>
+            <app-hax-user-menu-button
+              slot="main-menu"
+              icon="hax:user-settings"
+              part="mysettingsbtn"
+              id="mysettingsbtn"
+              label="${this.t.mySettings}"
+              @click="${this._openMySettingsGuarded}"
+            ></app-hax-user-menu-button>
             <slot
               slot="post-menu"
               name="haxcms-site-editor-ui-post-menu"
@@ -5829,7 +5865,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     SuperDaemonInstance.defineOption({
       i18n: { context: this, title: "mySettings" },
       title: this.t.mySettings,
-      icon: "icons:settings",
+      icon: "hax:user-settings",
       tags: [
         "CMS",
         "settings",

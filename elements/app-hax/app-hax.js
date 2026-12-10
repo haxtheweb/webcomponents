@@ -857,7 +857,7 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
     SuperDaemonInstance.defineOption({
       i18n: { context: this, title: "mySettings" },
       title: this.t.mySettings,
-      icon: "icons:settings",
+      icon: "hax:user-settings",
       tags: [
         "Dashboard",
         "settings",
@@ -885,7 +885,7 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
     SuperDaemonInstance.defineOption({
       i18n: { context: this, title: "systemSettings" },
       title: this.t.systemSettings,
-      icon: "settings",
+      icon: "icons:settings-applications",
       tags: ["Administration", "settings", "system", "dashboard"],
       value: {
         target: this,
@@ -2240,7 +2240,7 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       breadcrumbs: [
         {
           label: this.t.systemSettings,
-          icon: "settings",
+          icon: "icons:settings-applications",
           clickable: false,
         },
         {
@@ -3143,27 +3143,29 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
                   ></span>
                 </button>
               </div>
-              <app-hax-user-menu-button
-                slot="main-menu"
-                icon="icons:settings"
-                id="mysettingsbtn"
-                part="mysettingsbtn"
-                label="${this.t.mySettings}"
-                @click="${this._openMySettingsMenuTap}"
-              ></app-hax-user-menu-button>
+              <!-- system to person, closest to furthest: the settings of
+                   where you are first, then what is yours -->
               ${
                 this._allowSystemSettings()
                   ? html`
                       <app-hax-user-menu-button
                         id="systemsettingsbutton"
                         slot="main-menu"
-                        icon="settings"
+                        icon="icons:settings-applications"
                         label="${this.t.systemSettings}"
                         @click="${this._openSystemSettingsMenuTap}"
                       ></app-hax-user-menu-button>
                     `
                   : ""
               }
+              <app-hax-user-menu-button
+                slot="main-menu"
+                icon="hax:user-settings"
+                id="mysettingsbtn"
+                part="mysettingsbtn"
+                label="${this.t.mySettings}"
+                @click="${this._openMySettingsMenuTap}"
+              ></app-hax-user-menu-button>
               <app-hax-user-menu-button
                 slot="post-menu"
                 class="logout"
