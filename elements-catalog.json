@@ -426,9 +426,19 @@
     {
       "tag": "app-hax-design-browser",
       "title": "",
-      "description": "Browse every template or theme with search, facets and sort, then hand the pick to the create dialog (design-chosen event, detail: the use case item).",
+      "description": "Browse every template or theme with search, facets and sort, then hand the pick to the create dialog (design-chosen event, detail: the use case item). The searching and filtering is app-hax-design-filter, which site settings also draws to pick a theme.",
       "package": "@haxtheweb/app-hax",
       "import": "@haxtheweb/app-hax/lib/v2/app-hax-design-browser.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
+      "tag": "app-hax-design-filter",
+      "title": "",
+      "description": "Search, sort and facet a list of Kits or themes, the way the workbench finds a starting point. The design browser dialog on the workbench and the theme choice in site settings both draw this, so a theme is found the same way in both places. Items are workbench use cases: dataType (\"skeleton\" or \"...",
+      "package": "@haxtheweb/app-hax",
+      "import": "@haxtheweb/app-hax/lib/v2/app-hax-design-filter.js",
       "type": "element",
       "haxCapable": false,
       "tags": []
@@ -3324,6 +3334,16 @@
       "description": "",
       "package": "@haxtheweb/app-hax",
       "import": "@haxtheweb/app-hax/lib/v2/admin/haxcms-system-settings.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
+      "tag": "haxcms-theme-browser",
+      "title": "",
+      "description": "The theme choice in site settings, drawn with the workbench's design filter (app-hax-design-filter): search, sort, and use case, layout, design system and inspired by facets over theme cards that carry each theme's description. Choosing a theme here works as it always has: the card is Selected an...",
+      "package": "@haxtheweb/haxcms-elements",
+      "import": "@haxtheweb/haxcms-elements/lib/core/haxcms-theme-browser.js",
       "type": "element",
       "haxCapable": false,
       "tags": []
