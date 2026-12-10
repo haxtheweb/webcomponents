@@ -186,7 +186,7 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
       themesPanelIntro:
         "Enable or disable installable themes discovered from the theme listing source.",
       blocksPanelIntro:
-        "Manage allowed blocks using the same grouped checkbox experience as allowed-blocks UI.",
+        "Choose which blocks people can add in the editor, on every site. A site can narrow this list for itself.",
       integrationsPanelIntro:
         "Configure API credentials and integration defaults used by media and automation features.",
       apiKeysSectionDescription:
@@ -1256,7 +1256,6 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
         description: this.t.allowedBlockRegistry,
         intro: this.t.blocksPanelIntro,
         panelType: "blocks",
-        disabled: true,
       },
       {
         key: "suppliers",
@@ -1835,6 +1834,9 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
         enabledBlocks: enabledBlocks,
       },
     );
+    // the backend's reason when it refuses (no blocks turned on, a block it
+    // doesn't have: haxtheweb/issues#2818)
+    this.__enabledBlocksResponse = response;
     return !!(response && response.status === 200);
   }
 
@@ -2068,7 +2070,10 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
     const saved = await this._saveEnabledBlocksData(payload);
     this.statusMessage = saved
       ? this.t.enabledBlocksSaved
-      : this.t.unableToSaveEnabledBlocks;
+      : haxcmsApiMessage(
+          this.__enabledBlocksResponse,
+          this.t.unableToSaveEnabledBlocks,
+        );
     this.dispatchEvent(
       new CustomEvent("haxcms-system-settings-save", {
         bubbles: true,

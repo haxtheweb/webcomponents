@@ -102,7 +102,23 @@ class HAXCMSSystemAllowedBlocks extends HAXCMSAllowedBlocksUI {
     if (!response || response.status !== 200) {
       return null;
     }
-    return response;
+    // haxtheweb/issues#2818: both backends answer { status, data: { apps,
+    // stax, autoloader, enabledBlocks } }; the app store loader wants the
+    // inside, with every available block as { tag: import }
+    const data =
+      response.data &&
+      typeof response.data === "object" &&
+      !Array.isArray(response.data)
+        ? response.data
+        : response;
+    return {
+      apps: Array.isArray(data.apps) ? data.apps : [],
+      stax: Array.isArray(data.stax) ? data.stax : [],
+      autoloader: data.autoloader || {},
+      enabledBlocks: Array.isArray(data.enabledBlocks)
+        ? data.enabledBlocks
+        : [],
+    };
   }
 
   async _bootstrapInventoryFromSystemBlocks() {
