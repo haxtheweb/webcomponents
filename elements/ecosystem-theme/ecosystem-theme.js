@@ -15,6 +15,7 @@ import "@haxtheweb/haxcms-elements/lib/ui-components/layout/site-region.js";
 import "@haxtheweb/ecosystem-web/ecosystem-web.js";
 import "@haxtheweb/hax-network-bar/hax-network-bar.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 import {
   siteLens,
   toggleGoggles,
@@ -59,6 +60,9 @@ function go(url) {
  * that page, so the address bar always holds a link to what is shown; the
  * selected tile's text is the web's details panel. A page that is not part
  * of a web (Tours, Recent) shows the whole web with its own content below.
+ * A page that stands on its own (`metadata.ecosystemView` is `"page"`, like
+ * Growth or an animation) shows only its content, with an Ecosystem web
+ * button in the bar above it that goes back to the home web.
  *
  * Above the web: the HAX network bar, then the breadcrumb, which the web on
  * the page reports (ecosystem-web-trail) and which starts at the home web.
@@ -101,6 +105,7 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
       siteMenu: "Site menu",
       openOn: "Open on",
       theWeb: "The interactive web",
+      ecosystemWeb: "Ecosystem web",
       welcome: "Welcome",
       merlinWebs: "hax.cloud: webs",
       merlinTours: "hax.cloud: tours",
@@ -240,6 +245,13 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
     const a = this._active;
     const e = a && a.metadata && a.metadata.ecosystem;
     return e && e.web ? e : null;
+  }
+  /** This page stands on its own: its content only, no web (metadata.ecosystemView "page"). */
+  _standalone() {
+    const a = this._active;
+    return (
+      !this._eco() && !!(a && a.metadata && a.metadata.ecosystemView === "page")
+    );
   }
   _itemBySlug(slug) {
     return this._items.find((i) => i.slug === slug) || null;
@@ -626,6 +638,22 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
         .welcome .welcome-actions a.btn:focus-visible {
           background-color: var(--ddd-theme-default-beaverBlue);
         }
+        .viewbar a.vb-web {
+          display: inline-flex;
+          align-items: center;
+          gap: var(--ddd-spacing-2);
+          min-height: 44px;
+          box-sizing: border-box;
+          color: var(--ddd-theme-default-nittanyNavy);
+          background-color: var(--ddd-theme-default-keystoneYellow);
+          font-size: var(--ddd-font-size-3xs);
+          text-decoration: none;
+        }
+        .viewbar a.vb-web:hover,
+        .viewbar a.vb-web:focus-visible {
+          background-color: var(--ddd-theme-default-white);
+        }
+        .viewbar a.vb-web simple-icon-lite,
         .welcome-actions simple-icon-lite {
           --simple-icon-width: 24px;
           --simple-icon-height: 24px;
@@ -765,8 +793,8 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
     const at = eco || { web: "main", node: "", tour: "" };
     const src = this._vars.ecosystemSrc || "ecosystem-webs.json";
     const embed = this.embed;
-    // an embedded page outside the webs is only its text
-    const web = !(embed && !eco);
+    // an embedded page outside the webs, or a page that stands on its own, is only its text
+    const web = !(embed && !eco) && !this._standalone();
     const welcome = !embed ? this._welcome() : null;
     return html`
       <a
@@ -850,9 +878,28 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
         @hax-network-merlin="${this._onMerlin}"
       ></hax-network-bar>
       <div class="viewbar">
-        <div class="wrap">${this._renderTrail()}</div>
+        <div class="wrap">${this._renderWebButton()}${this._renderTrail()}</div>
       </div>
     `;
+  }
+  /** On a page that stands on its own, the way back to the web: the home page. */
+  _renderWebButton() {
+    const home = this._items.find((i) => !i.parent);
+    if (!home || !this._standalone()) return "";
+    return html`<a
+      class="btn withicon vb-web"
+      href="${sanitizeURLValue(home.slug, "")}"
+      @click="${(e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        this._go(home.slug);
+      }}"
+      ><simple-icon-lite
+        icon="hax:site-map"
+        aria-hidden="true"
+      ></simple-icon-lite
+      >${this.t.ecosystemWeb}</a
+    >`;
   }
   /** The web on the page says where it is (ecosystem-web-trail). */
   _onTrail(e) {
