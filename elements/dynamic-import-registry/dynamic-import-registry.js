@@ -104,9 +104,28 @@ class DynamicImportRegistry extends HTMLElement {
   // returns path to tag from registry
   getPathToTag(tag) {
     if (this.list && tag && this.list[tag]) {
-      return `${this.basePath}${this.list[tag]}`;
+      return this.resolvePath(this.list[tag]);
     }
     return false;
+  }
+  /**
+   * Where a registry path is imported from. A path is relative to basePath
+   * (the CDN or local build); an absolute URL on this page's own origin is
+   * used as given, which is how a HAXcms plugin's elements arrive
+   * (haxcms-plugins spec/07 8.3). Security: an absolute URL on any other
+   * origin stays relative to basePath, so a registry entry cannot point
+   * the page at another site's code.
+   */
+  resolvePath(path) {
+    try {
+      const url = new URL(String(path));
+      if (url.origin === globalThis.location.origin) {
+        return url.href;
+      }
+    } catch {
+      // not an absolute URL: relative to basePath
+    }
+    return `${this.basePath}${path}`;
   }
   /**
    * This implements the definition with checks to ensure it need not run
@@ -124,23 +143,21 @@ class DynamicImportRegistry extends HTMLElement {
       // this can help things on polyfill environments
       this.__loaded[tag] = true;
       try {
-        return await import(`${this.basePath}${this.list[tag]}`).then(
-          (module) => {
-            // dispatch custom event in case anyone cares
-            this.dispatchEvent(
-              new CustomEvent("dynamic-import-registry-loaded", {
-                detail: {
-                  tag: tag,
-                  path: this.list[tag],
-                  module: module,
-                },
-              }),
-            );
-            return module;
-          },
-        );
+        return await import(this.resolvePath(this.list[tag])).then((module) => {
+          // dispatch custom event in case anyone cares
+          this.dispatchEvent(
+            new CustomEvent("dynamic-import-registry-loaded", {
+              detail: {
+                tag: tag,
+                path: this.list[tag],
+                module: module,
+              },
+            }),
+          );
+          return module;
+        });
       } catch (e) {
-        console.warn(`${this.basePath}${this.list[tag]}`);
+        console.warn(this.resolvePath(this.list[tag]));
         console.warn(e);
         // fire on error too
         this.dispatchEvent(

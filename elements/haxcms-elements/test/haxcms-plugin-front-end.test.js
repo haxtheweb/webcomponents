@@ -1,0 +1,135 @@
+import { expect } from "@open-wc/testing";
+import {
+  isSameOriginURL,
+  loadPluginFrontEnd,
+  callSitePluginRoute,
+} from "../lib/core/utils/haxcms-plugin-front-end.js";
+import { SITE_API_STATE_KEY } from "../lib/core/utils/site-api-auth-fetch.js";
+
+// haxcms-plugins spec/07 8.3: the editor defines plugin Merlin options from the
+// site contributions, runs module programs from this origin only, and calls a
+// plugin's routes with the editor's credentials.
+describe("haxcms-plugin-front-end", () => {
+  const origin = globalThis.location.origin;
+  let savedFetch;
+  let savedState;
+  let calls;
+  const contributions = {
+    status: 200,
+    data: {
+      merlin: [
+        {
+          plugin: "demo",
+          option: {
+            title: "Plain demo option",
+            eventName: "hax-super-daemon-insert-tag",
+            path: "HAX/insert/demo",
+            value: { tag: "demo-block" },
+          },
+        },
+        {
+          plugin: "demo",
+          option: {
+            title: "Static demo program",
+            eventName: "super-daemon-run-program",
+            path: "HAX/action/demo",
+            value: { name: "Static", machineName: "demo-static" },
+          },
+          program: { kind: "static", results: [{ title: "row" }] },
+        },
+        {
+          plugin: "demo",
+          option: {
+            title: "Foreign module",
+            eventName: "super-daemon-run-program",
+            path: "HAX/action/foreign",
+            value: { name: "Foreign", machineName: "demo-foreign" },
+          },
+          program: {
+            kind: "module",
+            module: "https://evil.example/p.js",
+            factory: "createP",
+          },
+        },
+      ],
+      admin: [],
+    },
+  };
+
+  beforeEach(() => {
+    savedFetch = globalThis.fetch;
+    savedState = globalThis[SITE_API_STATE_KEY];
+    calls = [];
+    globalThis[SITE_API_STATE_KEY] = {
+      siteApiBasePath: "/sites/demo/x/api",
+      siteOpenApiPath: "/sites/demo/x/api/openapi.json",
+      auth: { jwt: "jwt-value", siteToken: "site-token", userToken: "" },
+      readyPromise: Promise.resolve(true),
+    };
+    globalThis.fetch = async (url, init = {}) => {
+      calls.push({ url: String(url), init });
+      return new Response(JSON.stringify(contributions), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      });
+    };
+  });
+  afterEach(() => {
+    globalThis.fetch = savedFetch;
+    globalThis[SITE_API_STATE_KEY] = savedState;
+  });
+
+  it("tells this origin's URLs from others", () => {
+    expect(isSameOriginURL(`${origin}/a.js`)).to.equal(true);
+    expect(isSameOriginURL("https://evil.example/a.js")).to.equal(false);
+    expect(isSameOriginURL("relative/a.js")).to.equal(false);
+  });
+
+  it("calls a plugin route with the access token and the site token", async () => {
+    await callSitePluginRoute("demo/things", {
+      method: "POST",
+      body: { a: 1 },
+    });
+    expect(calls[0].url).to.equal(
+      `${origin}/sites/demo/x/api/v1/plugins/demo/things`,
+    );
+    const headers = calls[0].init.headers;
+    expect(headers["X-HAXCMS-Site-Token"]).to.equal("site-token");
+    expect(headers.Authorization).to.equal("Bearer jwt-value");
+    expect(calls[0].init.method).to.equal("POST");
+  });
+
+  it("refuses a route that climbs out of /v1/plugins/", async () => {
+    let failed = false;
+    try {
+      await callSitePluginRoute("../../admin");
+    } catch {
+      failed = true;
+    }
+    expect(failed).to.equal(true);
+    expect(calls.length).to.equal(0);
+  });
+
+  it("defines plain and static options and skips a module on another origin", async () => {
+    const defined = [];
+    const out = await loadPluginFrontEnd({
+      defineOption: (o) => defined.push(o),
+    });
+    expect(calls[0].url).to.equal(
+      `${origin}/sites/demo/x/api/v1/plugins/contributions`,
+    );
+    expect(out.options).to.equal(2);
+    expect(defined.map((o) => o.title)).to.deep.equal([
+      "Plain demo option",
+      "Static demo program",
+    ]);
+    const rows = await defined[1].value.program("", {});
+    expect(rows).to.deep.equal([{ title: "row" }]);
+  });
+
+  it("does nothing, and does not throw, when the site API is not connected", async () => {
+    globalThis[SITE_API_STATE_KEY] = { siteApiBasePath: "", auth: {} };
+    const out = await loadPluginFrontEnd({ defineOption: () => {} });
+    expect(out).to.deep.equal({ options: 0, admin: 0 });
+  });
+});
