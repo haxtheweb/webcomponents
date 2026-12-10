@@ -205,7 +205,9 @@ class MonacoElement extends I18NMixin(LitElement) {
     this.iframe = this.shadowRoot.querySelector("#iframe");
     if (this.document && !this.__init) {
       this.__init = true;
-      const div = globalThis.document.createElement("div");
+      // Make the container in the iframe's own document: Monaco runs in the
+      // iframe and rejects an element whose prototype comes from this page.
+      const div = this.document.createElement("div");
       div.id = "container";
       this.document.body.appendChild(div);
       let iframeScript = `
