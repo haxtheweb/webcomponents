@@ -16,6 +16,7 @@ import "@haxtheweb/haxcms-elements/lib/ui-components/layout/site-region.js";
  * @haxcms-theme-hidden true
  * @demo demo/index.html
  * @element ddd-brochure-theme
+ * @haxcms-theme-description A one-page brochure or event site that builds its navigation from the sections on the page.
  */
 class DDDBrochureTheme extends HAXCMSRememberRoute(
   DDDSuper(HAXCMSLitElementTheme),

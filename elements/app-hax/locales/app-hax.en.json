@@ -176,5 +176,10 @@
   "pluginsPanel": "Plugins",
   "suppliersPanel": "Suppliers",
   "gogglesSuggestTemplate": "Community: Suggest a template",
-  "gogglesSuggestTemplateAbout": "Put on the goggles with Flag, click the piece you'd like to reuse and say what it's for. Submit opens a GitHub issue with its HTML and a screenshot, so it can become a template anyone can insert."
+  "gogglesSuggestTemplateAbout": "Put on the goggles with Flag, click the piece you'd like to reuse and say what it's for. Submit opens a GitHub issue with its HTML and a screenshot, so it can become a template anyone can insert.",
+  "activeTheme": "Active",
+  "selectedTheme": "Selected",
+  "activeAndSelected": "Active now and selected",
+  "activeNow": "Active now",
+  "selectedOnSave": "Selected, applies when you save"
 }

@@ -3,6 +3,7 @@
  * @license Apache-2.0, see LICENSE for full text.
  *
  * @haxcms-theme-category Website
+ * @haxcms-theme-description A system theme that shows page content with no site chrome, for embedding pages elsewhere.
  * @haxcms-theme-internal true
  */
 import { html, css } from "lit";

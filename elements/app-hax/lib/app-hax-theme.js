@@ -29,6 +29,7 @@ import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
  *  - HAXCMSTheme - A super class that provides correct baseline wiring to build a new theme
  *
  * @haxcms-theme-category Course
+ * @haxcms-theme-description A playful 8-bit, graph-paper course site for game-flavored lessons or a light-hearted class.
  * @haxcms-theme-internal false
  * @haxcms-theme-hidden true
  * @demo demo/index.html

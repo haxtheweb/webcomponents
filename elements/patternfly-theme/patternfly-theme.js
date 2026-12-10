@@ -28,6 +28,7 @@ import "@haxtheweb/simple-icon/lib/simple-icon-button-lite.js";
  *
  * @title PatternFly
  * @haxcms-theme-category Website, Course, Documentation, Organization
+ * @haxcms-theme-description Documentation, course or organization sites that should match Red Hat PatternFly, with a masthead and side navigation.
  * @haxcms-theme-layout Sidebar
  * @haxcms-theme-design-system PatternFly
  * @haxcms-theme-priority 50

@@ -43,6 +43,7 @@ import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
  *  - DDD - https://haxtheweb.org/documentation/ddd
  *  - Data Store - https://haxtheweb.org/documentation/developers/haxsite/data-store
  * @haxcms-theme-category Website, Portfolio, Resume
+ * @haxcms-theme-description Telling a story as a series of stops: a portfolio, résumé or personal journey with a big banner and a timeline home page.
  * @haxcms-theme-layout Single column
  * @element journey-theme
  */

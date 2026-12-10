@@ -18,6 +18,7 @@ import { HomageColumnTheme } from "@haxtheweb/papermod-theme/lib/HomageColumnThe
  *
  * @title Terminal
  * @haxcms-theme-category Blog, Website
+ * @haxcms-theme-description A dark, retro terminal blog for developers, set in monospace with an orange accent.
  * @haxcms-theme-layout Single column
  * @haxcms-theme-inspired-by Hugo
  * @haxcms-theme-inspired-by-theme Terminal

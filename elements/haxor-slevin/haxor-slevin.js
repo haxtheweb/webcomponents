@@ -32,6 +32,7 @@ import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
  * @haxcms-theme-hidden true
  * @demo demo/index.html
  * @element haxor-slevin
+ * @haxcms-theme-description A personal blog of dated post cards in one centered column.
  */
 class HaxorSlevin extends I18NMixin(
   HAXCMSThemeParts(SimpleColorsSuper(DDDSuper(HAXCMSLitElementTheme))),

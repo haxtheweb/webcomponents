@@ -48,6 +48,7 @@ const bpBelowXl = unsafeCSS(DDDBreakpoints.xl - 1);
  *  - HAXCMSTheme - A super class that provides correct baseline wiring to build a new theme
  *
  * @haxcms-theme-category Course, Documentation
+ * @haxcms-theme-description Online courses and documentation that need a clear left menu, previous and next arrows and plenty of room to read.
  * @haxcms-theme-layout Sidebar
  * @haxcms-theme-internal false
  * @haxcms-theme-priority -2

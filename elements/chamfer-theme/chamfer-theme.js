@@ -30,6 +30,7 @@ import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
  *  - chamfer - the cut/notched corner detail this theme is named for
  *
  * @haxcms-theme-category Website
+ * @haxcms-theme-description A simple informational site at a fixed width, with a left menu and a notched corner on the page.
  * @haxcms-theme-internal false
  * @haxcms-theme-hidden true
  * @haxcms-theme-priority 0

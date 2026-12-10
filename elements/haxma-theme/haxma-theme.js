@@ -30,6 +30,7 @@ import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
  *
  * @demo index.html
  * @haxcms-theme-category Website, Documentation
+ * @haxcms-theme-description Design system or style guide documentation in the style of Figma's docs, with a top menu and a contents panel.
  * @haxcms-theme-layout Sidebar
  * @haxcms-theme-inspired-by Figma
  * @element haxma-theme

@@ -18,6 +18,7 @@ import { BookTheme } from "@haxtheweb/book-theme/book-theme.js";
  *
  * @title Just the Docs
  * @haxcms-theme-category Documentation, Course, Website
+ * @haxcms-theme-description Software or project documentation with a tinted menu column, a wide page and the page outline in a button.
  * @haxcms-theme-layout Sidebar
  * @haxcms-theme-inspired-by Jekyll
  * @haxcms-theme-inspired-by-theme Just the Docs

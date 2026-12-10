@@ -106,6 +106,9 @@ describe("HaxSchematizer", () => {
       HaxSchematizer.inputMethod["haxcms-theme-picker"].defaultSettings.format,
     ).to.equal("haxcms-theme-picker");
     expect(
+      HaxSchematizer.inputMethod["haxcms-theme-browser"].defaultSettings.format,
+    ).to.equal("haxcms-theme-browser");
+    expect(
       HaxSchematizer.inputMethod["haxcms-language-picker"].defaultSettings
         .format,
     ).to.equal("haxcms-language-picker");
@@ -163,6 +166,13 @@ describe("HaxElementizer", () => {
       HaxElementizer.format["haxcms-theme-picker"].defaultSettings.properties
         .showAllThemes,
     ).to.equal("showAllThemes");
+    expect(
+      HaxElementizer.format["haxcms-theme-browser"].defaultSettings.element,
+    ).to.equal("haxcms-theme-browser");
+    expect(
+      HaxElementizer.format["haxcms-theme-browser"].defaultSettings.properties
+        .activeValue,
+    ).to.equal("activeValue");
     expect(
       HaxElementizer.format["haxcms-language-picker"].defaultSettings.element,
     ).to.equal("haxcms-language-picker");

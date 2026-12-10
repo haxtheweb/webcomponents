@@ -18,6 +18,7 @@ import { HomageColumnTheme } from "@haxtheweb/papermod-theme/lib/HomageColumnThe
  *
  * @title Coder
  * @haxcms-theme-category Blog, Website, Portfolio
+ * @haxcms-theme-description A minimal personal site for a developer: a short intro, light headings and posts listed one to a line by date.
  * @haxcms-theme-layout Single column
  * @haxcms-theme-inspired-by Hugo
  * @haxcms-theme-inspired-by-theme Coder

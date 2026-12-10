@@ -28,6 +28,7 @@ import "@haxtheweb/simple-icon/lib/simple-icon-button-lite.js";
  *
  * @title shadcn/ui
  * @haxcms-theme-category Website, Course, Documentation, Organization
+ * @haxcms-theme-description Documentation, course or app-like sites that should match shadcn/ui, with a sidebar, an inset panel and a breadcrumb header.
  * @haxcms-theme-layout Sidebar
  * @haxcms-theme-design-system shadcn/ui
  * @haxcms-theme-priority 50

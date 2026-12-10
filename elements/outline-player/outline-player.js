@@ -21,6 +21,7 @@ import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 /**
  * @title Outline Player
  * @element outline-player
+ * @haxcms-theme-description A plain outline viewer that steps through pages in order, for simple presentations or older course outlines.
  * `A basic outline presentation`
  *
  * @haxcms-theme-hidden true

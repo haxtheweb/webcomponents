@@ -31,6 +31,7 @@ import "@haxtheweb/simple-icon/lib/simple-icon-button-lite.js";
  *
  * @title Web Awesome
  * @haxcms-theme-category Website, Course, Documentation, Organization
+ * @haxcms-theme-description Documentation, course or organization sites that should match Web Awesome, with a two-row header and an on this page list.
  * @haxcms-theme-layout Sidebar
  * @haxcms-theme-design-system Web Awesome
  * @haxcms-theme-priority 50

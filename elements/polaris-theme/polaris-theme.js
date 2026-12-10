@@ -34,6 +34,7 @@ import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
  *  - HAXCMSTheme - A super class that provides correct baseline wiring to build a new theme
  *
  * @haxcms-theme-category Website, Organization
+ * @haxcms-theme-description A university department or organization site in the classic Polaris style: banner header, top menu and a contents panel.
  * @haxcms-theme-layout Top nav
  * @haxcms-theme-internal false
  * @haxcms-theme-priority 10

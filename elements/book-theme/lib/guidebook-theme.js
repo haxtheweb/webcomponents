@@ -19,6 +19,7 @@ import { BookTheme } from "@haxtheweb/book-theme/book-theme.js";
  *
  * @title Guidebook
  * @haxcms-theme-category Documentation, Course, Website
+ * @haxcms-theme-description Product or project documentation with a slim top bar, a violet accent and an on this page column.
  * @haxcms-theme-layout Sidebar
  * @haxcms-theme-inspired-by Astro
  * @haxcms-theme-inspired-by-theme Starlight

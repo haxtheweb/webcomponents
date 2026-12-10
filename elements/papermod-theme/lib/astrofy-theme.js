@@ -19,6 +19,7 @@ import { HomageSidebarTheme } from "@haxtheweb/papermod-theme/lib/HomageSidebarT
  *
  * @title Astrofy
  * @haxcms-theme-category Website, Portfolio, Blog
+ * @haxcms-theme-description A personal portfolio or résumé site with a centered sidebar and projects or posts shown as cards.
  * @haxcms-theme-layout Sidebar
  * @haxcms-theme-inspired-by Astro
  * @haxcms-theme-inspired-by-theme Astrofy

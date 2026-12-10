@@ -18,6 +18,7 @@ import { HomageSidebarTheme } from "@haxtheweb/papermod-theme/lib/HomageSidebarT
  *
  * @title Hyde
  * @haxcms-theme-category Blog, Website
+ * @haxcms-theme-description A personal blog or journal with a dark sidebar for the site name, description and menu beside a narrow page.
  * @haxcms-theme-layout Sidebar
  * @haxcms-theme-inspired-by Jekyll
  * @haxcms-theme-inspired-by-theme Hyde

@@ -38,6 +38,7 @@ import { HAXCMSLearnerProgressMixin } from "@haxtheweb/haxcms-elements/lib/core/
  *  - HAXCMSTheme - A super class that provides correct baseline wiring to build a new theme
  *
  * @haxcms-theme-category Course
+ * @haxcms-theme-description Online courses with a compact menu rail and a tool column for search, print and progress beside each lesson.
  * @haxcms-theme-layout Sidebar
  * @haxcms-theme-internal false
  * @haxcms-theme-priority 0

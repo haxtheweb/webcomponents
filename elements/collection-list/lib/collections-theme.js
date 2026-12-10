@@ -34,6 +34,7 @@ import { loadFontFamily } from "@haxtheweb/d-d-d/lib/fonts.js";
  * @haxcms-theme-hidden true
  * @demo demo/index.html
  * @element collections-theme
+ * @haxcms-theme-description Presenting a collection of materials, such as a gallery, archive or resource library, under a bold banner.
  */
 class CollectionsTheme extends HAXCMSOperationButtons(
   HAXCMSRememberRoute(

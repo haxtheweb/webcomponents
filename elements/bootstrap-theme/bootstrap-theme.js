@@ -43,6 +43,7 @@ import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
  * @element bootstrap-theme
  *
  * @haxcms-theme-category Website, Organization, Landing page
+ * @haxcms-theme-description An organization or project site that should look and behave like a Bootstrap 5 website, with a top navigation bar.
  * @haxcms-theme-layout Top nav
  * @haxcms-theme-design-system Bootstrap
  */

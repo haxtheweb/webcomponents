@@ -18,6 +18,7 @@ import { HomageColumnTheme } from "@haxtheweb/papermod-theme/lib/HomageColumnThe
  *
  * @title AstroWind
  * @haxcms-theme-category Website, Landing page, Organization
+ * @haxcms-theme-description A landing page or small organization site that leads with big headings, card grids of sections and a tinted footer.
  * @haxcms-theme-layout Top nav
  * @haxcms-theme-inspired-by Astro
  * @haxcms-theme-inspired-by-theme AstroWind

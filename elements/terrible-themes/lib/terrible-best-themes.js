@@ -21,6 +21,7 @@ import { autorun, toJS } from "mobx";
  *  - HAXCMSTheme - A super class that provides correct baseline wiring to build a new theme
  *
  * @haxcms-theme-category Fun, Website
+ * @haxcms-theme-description A deliberately terrible 90s hockey fan page, for fun or for showing how far the web has come.
  * @haxcms-theme-internal false
  * @haxcms-theme-terrible true
  * @demo demo/index.html

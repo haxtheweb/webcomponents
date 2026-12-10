@@ -36,7 +36,7 @@ import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
  * @element pocket-theme
  * @haxcms-theme-category App
  * @haxcms-theme-layout Single column
- * @haxcms-theme-description A phone-first app: bottom navigation, swipeable sections, numbered stops and one playlist of every audio file on the site.
+ * @haxcms-theme-description A phone-first app for tours and audio walks: bottom navigation, swipeable sections, numbered stops and one site playlist.
  */
 class PocketTheme extends HAXCMSLitElementTheme {
   static get tag() {

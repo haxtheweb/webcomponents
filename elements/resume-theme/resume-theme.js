@@ -20,6 +20,7 @@ import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
  * A single-page résumé theme for HAXcms, inspired by https://demo-resume.netlify.app/
  * @demo index.html
  * @haxcms-theme-category Website, Resume, Portfolio
+ * @haxcms-theme-description A one-page résumé or CV with your name and photo in a dark sidebar and your experience beside it.
  * @haxcms-theme-layout Sidebar
  * @element resume-theme
  */
