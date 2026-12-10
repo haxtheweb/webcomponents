@@ -983,5 +983,7 @@
   "savePageAsTemplate": "Save this page as a template",
   "templatesSiteUnavailable": "The site didn't answer",
   "templatesUnavailable": "Templates can't be saved on this site",
-  "demoTemplates": "This demo"
+  "demoTemplates": "This demo",
+  "gogglesSuggestTemplate": "Community: Suggest a template",
+  "gogglesSuggestTemplateAbout": "Put on the goggles with Flag, click the piece you'd like to reuse and say what it's for. Submit opens a GitHub issue with its HTML and a screenshot, so it can become a template anyone can insert."
 }

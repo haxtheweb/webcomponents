@@ -29,7 +29,10 @@ import {
   HaxUiAdminPrimitives,
 } from "@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js";
 import { HaxUiAdminIcons } from "@haxtheweb/d-d-d/lib/HaxUiAdminIcons.js";
-import { HaxUiAdminSidePanelFields } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
+import {
+  HaxUiAdminSidePanelFields,
+  HaxUiAdminSimpleFields,
+} from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
 import "@haxtheweb/simple-fields/simple-fields.js";
 import "@haxtheweb/simple-fields/lib/simple-fields-tab.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
@@ -58,6 +61,10 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
   /**
    * Convention we use
    */
+  // the Templates tab filter shows when there are more templates than this
+  static get TEMPLATE_FILTER_AFTER() {
+    return 12;
+  }
   static get tag() {
     return "hax-tray";
   }
@@ -126,6 +133,11 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
       saveTemplateHint:
         "To save your own, select blocks in the Structure tab and choose Save as template.",
       templateLoadFailed: "Couldn't load that template: {message}",
+      filterTemplates: "Filter templates",
+      templatesKeptIn: "Where it's kept",
+      templatesEverywhere: "Everywhere",
+      templatesBuiltIn: "Built in",
+      noTemplatesMatch: "No templates match that filter.",
       files: "Files",
       width: "Width",
       content: "Content",
@@ -150,6 +162,13 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
     this.addView = "blocks";
     // how many template groups (Pages, Sections) have templates to show
     this._templateGroups = 0;
+    // the Templates tab filter shows once there are more templates than fit
+    // on a screen (haxtheweb/issues#3499)
+    this._templateCount = 0;
+    this._templateSources = [];
+    this._templateFilter = "";
+    this._templateSource = "";
+    this._templateMatches = 0;
     // saved templates from HAXStore.templateProvider, as stax without
     // their HTML (haxtheweb/issues#3052)
     this._savedTemplates = [];
@@ -281,6 +300,7 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
       ...HaxUiAdminTokens,
       ...HaxUiAdminPrimitives,
       ...HaxUiAdminSidePanelFields,
+      ...HaxUiAdminSimpleFields,
       css`
         :host {
           --simple-fields-detail-font-family: var(--hax-ui-font-family);
@@ -782,6 +802,79 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
            switch draws the line */
         .add-switch.templates {
           border-bottom: 1px solid var(--hax-ui-line);
+        }
+        /* the Templates tab filter, under the switch: a search box like the
+           Blocks tab's, and where it's kept under it */
+        .template-filter {
+          display: flex;
+          flex-direction: column;
+          gap: var(--hax-ui-gap-md);
+          padding: var(--hax-ui-gap-md) var(--hax-ui-gap-lg);
+          border-bottom: 1px solid var(--hax-ui-line);
+        }
+        .template-filter[hidden] {
+          display: none;
+        }
+        .template-filter simple-fields-field {
+          width: 100%;
+          margin: 0;
+        }
+        .template-filter-text {
+          padding: 0;
+          --simple-fields-font-size: var(--hax-ui-admin-font-size);
+          --simple-fields-color: var(--hax-ui-text);
+          --simple-fields-input-max-width: 100%;
+          --simple-fields-background-color: var(--hax-ui-surface);
+        }
+        .template-filter-text::part(field-main) {
+          gap: 0;
+        }
+        /* the placeholder names the search on screen; the label stays for
+           assistive tech */
+        .template-filter-text::part(label) {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          margin: -1px;
+          padding: 0;
+          overflow: hidden;
+          clip: rect(0 0 0 0);
+          white-space: nowrap;
+          border: 0;
+        }
+        .template-filter-text::part(field-main-inner) {
+          box-sizing: border-box;
+          display: flex;
+          align-items: center;
+          gap: var(--hax-ui-gap-md);
+          flex: 1 1 auto;
+          min-width: 0;
+          height: var(--hax-ui-row-height);
+          padding: 0 var(--hax-ui-gap-md);
+          border: 1px solid var(--hax-ui-line-strong);
+          border-radius: var(--hax-ui-radius);
+          background-color: var(--hax-ui-surface);
+        }
+        .template-filter-text::part(field-main-inner):focus-within {
+          border-color: var(--hax-ui-accent-strong);
+          outline: var(--hax-ui-focus-width) solid var(--hax-ui-focus);
+          outline-offset: 1px;
+        }
+        .template-filter-text::part(option-input) {
+          box-sizing: border-box;
+          flex: 1 1 auto;
+          width: 100%;
+          min-width: 0;
+          height: calc(var(--hax-ui-row-height) - 2px);
+          padding: 0;
+          border: 0;
+          outline: none;
+          background-color: transparent;
+          color: var(--hax-ui-text);
+        }
+        .template-filter-text::part(option-input)::placeholder {
+          color: var(--hax-ui-text-muted);
+          opacity: 1;
         }
         .templates-empty {
           margin: 0;
@@ -1739,11 +1832,19 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
           : ""
       }
       ${
+        views.includes("templates") &&
+        this._templateCount > HaxTray.TEMPLATE_FILTER_AFTER
+          ? this._renderTemplateFilter(hidden || view !== "templates")
+          : ""
+      }
+      ${
         HAXStore.platformAllows("pageTemplates")
           ? html`<hax-stax-browser
               id="pagesbrowser"
               ?hidden="${hidden || view !== "templates"}"
               ?flat="${flatTemplates}"
+              .filterText="${this._templateFilter}"
+              .filterSource="${this._templateSource}"
               label="${this.t.pages}"
               template-type="page"
             ></hax-stax-browser>`
@@ -1755,6 +1856,8 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
               id="staxbrowser"
               ?hidden="${hidden || view !== "templates"}"
               ?flat="${flatTemplates}"
+              .filterText="${this._templateFilter}"
+              .filterSource="${this._templateSource}"
               label="${this.t.sections}"
               template-type="area"
             ></hax-stax-browser>`
@@ -1767,6 +1870,17 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
               ?hidden="${hidden || view !== "templates"}"
             >
               ${this.t.noTemplates}
+            </p>`
+          : ""
+      }
+      ${
+        this._templateGroups > 0 && this._templateMatches === 0
+          ? html`<p
+              class="templates-empty"
+              role="status"
+              ?hidden="${hidden || view !== "templates"}"
+            >
+              ${this.t.noTemplatesMatch}
             </p>`
           : ""
       }
@@ -1842,7 +1956,11 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
           const metadata = record.metadata || {};
           return {
             index: `saved-${record.scope}-${record.id}`,
-            templateRef: { scope: record.scope, id: record.id },
+            templateRef: {
+              scope: record.scope,
+              id: record.id,
+              files: Array.isArray(metadata.files) ? metadata.files.length : 0,
+            },
             details: {
               title: record.title,
               description: metadata.description || "",
@@ -1892,6 +2010,67 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
       );
     }
   }
+  /**
+   * The Templates tab filter: words, and where it's kept when templates
+   * come from more than one place
+   */
+  _renderTemplateFilter(hidden) {
+    return html`<div class="template-filter" ?hidden="${hidden}">
+      <simple-fields-field
+        class="template-filter-text"
+        data-testid="hax-tray-template-filter"
+        type="text"
+        label="${this.t.filterTemplates}"
+        placeholder="${this.t.filterTemplates}"
+        .value="${this._templateFilter}"
+        @value-changed="${this._templateFilterChanged}"
+      >
+        <simple-icon-lite
+          slot="prefix"
+          icon="hax:admin-search"
+          aria-hidden="true"
+        ></simple-icon-lite>
+      </simple-fields-field>
+      ${
+        this._templateSources.length > 1
+          ? html`<simple-fields-field
+              class="hax-ui-simple-field template-filter-source"
+              stacked
+              data-testid="hax-tray-template-source"
+              type="select"
+              label="${this.t.templatesKeptIn}"
+              .value="${this._templateSource}"
+              .itemsList="${[
+                { value: "", text: this.t.templatesEverywhere },
+                ...this._templateSources,
+              ]}"
+              @value-changed="${this._templateSourceChanged}"
+            ></simple-fields-field>`
+          : ""
+      }
+    </div>`;
+  }
+  _templateFilterChanged(e) {
+    this._templateFilter = e.detail.value || "";
+    this._countTemplateMatches();
+  }
+  _templateSourceChanged(e) {
+    this._templateSource = e.detail.value || "";
+    this._countTemplateMatches();
+  }
+  // how many templates the filter keeps, across both groups
+  _countTemplateMatches() {
+    let matches = 0;
+    ["#staxbrowser", "#pagesbrowser"].forEach((id) => {
+      const browser = this.shadowRoot && this.shadowRoot.querySelector(id);
+      if (browser) {
+        browser.filterText = this._templateFilter;
+        browser.filterSource = this._templateSource;
+        matches += browser.filteredStaxList.length;
+      }
+    });
+    this._templateMatches = matches;
+  }
   _refreshAddData() {
     this.shadowRoot
       .querySelector("#gizmobrowser")
@@ -1901,21 +2080,47 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
       ...this._savedTemplates,
     ];
     let groups = 0;
+    const shown = [];
     if (HAXStore.platformAllows("blockTemplates")) {
       const browser = this.shadowRoot.querySelector("#staxbrowser");
       browser.staxList = [...staxList];
-      if (browser.filteredStaxList.length > 0) {
+      if (browser.typedStaxList.length > 0) {
         groups++;
+        shown.push(...browser.typedStaxList);
       }
     }
     if (HAXStore.platformAllows("pageTemplates")) {
       const browser = this.shadowRoot.querySelector("#pagesbrowser");
       browser.staxList = [...staxList];
-      if (browser.filteredStaxList.length > 0) {
+      if (browser.typedStaxList.length > 0) {
         groups++;
+        shown.push(...browser.typedStaxList);
       }
     }
     this._templateGroups = groups;
+    this._templateCount = shown.length;
+    // where the shown templates are kept, in the order first seen
+    const sources = new Map();
+    shown.forEach((stax) => {
+      const details = stax.details || {};
+      const key = (stax.templateRef && details.source) || "builtin";
+      if (!sources.has(key)) {
+        sources.set(
+          key,
+          key === "builtin"
+            ? this.t.templatesBuiltIn
+            : details.sourceLabel || key,
+        );
+      }
+    });
+    this._templateSources = Array.from(sources, ([value, text]) => ({
+      value,
+      text,
+    }));
+    if (!sources.has(this._templateSource)) {
+      this._templateSource = "";
+    }
+    this._countTemplateMatches();
   }
   /**
    * Process event for simple content inserts.
@@ -2196,6 +2401,11 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
         type: Number,
         attribute: false,
       },
+      _templateCount: { type: Number, attribute: false },
+      _templateSources: { type: Array, attribute: false },
+      _templateFilter: { type: String, attribute: false },
+      _templateSource: { type: String, attribute: false },
+      _templateMatches: { type: Number, attribute: false },
       /**
        * heading of toggled section in tray
        */

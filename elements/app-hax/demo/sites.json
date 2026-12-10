@@ -189,10 +189,19 @@
               "pathauto": false,
               "publishPagesOn": false,
               "sw": false,
-              "forceUpgrade": false
+              "forceUpgrade": false,
+              "attribution": true
             },
             "version": "3.0.0",
-            "logo": ""
+            "logo": "",
+            "status": {
+              "remixedFrom": {
+                "title": "Intro to Physical Geography",
+                "source": "https://haxtheweb.org",
+                "author": "HAX community",
+                "license": "CC BY 4.0"
+              }
+            }
           },
           "theme": {
             "element": "clean-one",
@@ -300,7 +309,16 @@
               "pathauto": false,
               "publishPagesOn": false,
               "sw": false,
-              "forceUpgrade": false
+              "forceUpgrade": false,
+              "attribution": true
+            },
+            "status": {
+              "remixedFrom": {
+                "title": "IST 256",
+                "source": "https://oer.hax.psu.edu/bto108/sites/ist256",
+                "author": "Bryan Ollendyke",
+                "license": "CC BY-SA 4.0"
+              }
             }
           },
           "theme": {

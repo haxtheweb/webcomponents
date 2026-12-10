@@ -114,6 +114,13 @@ export const HAXCMS_API_MESSAGES_EN = Object.freeze({
   CUSTOM_ELEMENT_NOT_FOUND: "Custom element not found.",
   VIEW_NOT_FOUND: "View not found.",
   REGION_NOT_FOUND: "Region not found.",
+  SAVED_TEMPLATE_NOT_FOUND: "Template not found.",
+  SCOPE_SHARED_BY_EVERYONE:
+    "This host doesn't keep a copy for each person, so only This site is offered.",
+  TEMPLATE_TOO_MANY_FILES: "A template can carry at most 50 files.",
+  TEMPLATE_FILES_TOO_LARGE: "A template's files can be at most 25 MB together.",
+  TEMPLATE_FILE_NO_FREE_NAME:
+    "There's no free name in this site for one of the template's files.",
   THEME_NOT_FOUND: "Theme not found.",
   REPORT_UNKNOWN: "Unknown report.",
   FILE_UUID_INVALID: "A valid file ID is required.",

@@ -3,6 +3,8 @@ import { MicroFrontendRegistry } from "@haxtheweb/micro-frontend-registry/micro-
 import {
   createMemoryTemplateProvider,
   createSiteTemplateProvider,
+  fetchDemoTemplates,
+  TEMPLATE_FILE_OPERATIONS,
   TEMPLATE_OPERATIONS,
 } from "../lib/core/utils/site-template-provider.js";
 
@@ -200,5 +202,163 @@ describe("site template provider", () => {
     expect((await provider.list())[0].title).to.equal("Columns");
     await provider.remove("site", saved.id);
     expect(await provider.list()).to.deep.equal([]);
+  });
+
+  // a template carries the files it uses (haxtheweb/issues#3499)
+  describe("template files", () => {
+    let originalHas;
+    beforeEach(() => {
+      originalHas = MicroFrontendRegistry.has;
+    });
+    afterEach(() => {
+      MicroFrontendRegistry.has = originalHas;
+    });
+
+    it("carriesFiles only where the backend has both routes", () => {
+      const provider = createSiteTemplateProvider(labels);
+      MicroFrontendRegistry.has = (name) =>
+        name !== TEMPLATE_FILE_OPERATIONS.use;
+      expect(provider.carriesFiles()).to.equal(false);
+      MicroFrontendRegistry.has = () => true;
+      expect(provider.carriesFiles()).to.equal(true);
+    });
+
+    it("carryFiles posts the key with the scope on the address", async () => {
+      answer = () => ({
+        status: 200,
+        data: { files: [{ path: "files/cat.png", size: 3 }] },
+      });
+      const provider = createSiteTemplateProvider(labels);
+      expect(await provider.carryFiles("site", "template-a")).to.deep.equal([
+        { path: "files/cat.png", size: 3 },
+      ]);
+      expect(calls[0].name).to.equal(TEMPLATE_FILE_OPERATIONS.carry);
+      expect(calls[0].params).to.deep.equal({ key: "template-a" });
+      expect(calls[0].addon).to.equal("?scope=site");
+    });
+
+    it("use answers the content and what moved", async () => {
+      answer = () => ({
+        status: 200,
+        data: {
+          content: '<img src="files/cat-2.png">',
+          files: [
+            { from: "files/cat.png", to: "files/cat-2.png", copied: true },
+          ],
+        },
+      });
+      const provider = createSiteTemplateProvider(labels);
+      const used = await provider.use("user", "template-a");
+      expect(used.content).to.equal('<img src="files/cat-2.png">');
+      expect(used.files[0].to).to.equal("files/cat-2.png");
+      expect(calls[0].name).to.equal(TEMPLATE_FILE_OPERATIONS.use);
+      expect(calls[0].addon).to.equal("?scope=user");
+    });
+
+    it("a refusal rejects with the backend's message", async () => {
+      answer = () => ({
+        status: 400,
+        data: null,
+        message: "A template carries at most 50 files",
+        body: { data: { reason: "too-many-files" } },
+      });
+      const provider = createSiteTemplateProvider(labels);
+      let error = null;
+      try {
+        await provider.carryFiles("site", "template-a");
+      } catch (e) {
+        error = e;
+      }
+      expect(error.message).to.equal("A template carries at most 50 files");
+      expect(error.reason).to.equal("too-many-files");
+    });
+
+    it("the demo provider starts from its seed and lists the files a template points at", async () => {
+      const provider = createMemoryTemplateProvider("This demo", [
+        {
+          id: "demo-lab",
+          title: "Lab",
+          metadata: { templateType: "area" },
+          content:
+            '<img src="files/lab.svg" srcset="./files/lab.svg 1x, files/lab@2x.svg 2x"><a href="https://x.org/files/no.png">x</a><a href="files/../site.json">y</a>',
+        },
+      ]);
+      expect((await provider.list()).map((t) => t.id)).to.deep.equal([
+        "demo-lab",
+      ]);
+      expect(provider.carriesFiles()).to.equal(true);
+      expect(await provider.carryFiles("site", "demo-lab")).to.deep.equal([
+        { path: "files/lab.svg", size: 0 },
+        { path: "files/lab@2x.svg", size: 0 },
+      ]);
+      const used = await provider.use("site", "demo-lab");
+      expect(used.files.map((f) => [f.to, f.copied])).to.deep.equal([
+        ["files/lab.svg", false],
+        ["files/lab@2x.svg", false],
+      ]);
+      // a new template never takes a file list as sent
+      const saved = await provider.save({
+        title: "A",
+        metadata: { files: [{ path: "files/forged.png", size: 1 }] },
+        content: "<p>A</p>",
+      });
+      expect(saved.metadata.files).to.equal(undefined);
+    });
+  });
+
+  describe("demo templates", () => {
+    let originalFetch;
+    beforeEach(() => {
+      originalFetch = globalThis.fetch;
+    });
+    afterEach(() => {
+      globalThis.fetch = originalFetch;
+    });
+    const respond = (files) => async (url) => {
+      const key = String(url);
+      return key in files
+        ? new Response(files[key], { status: 200 })
+        : new Response("", { status: 404 });
+    };
+
+    it("reads the site layout: the index, then each template's HTML", async () => {
+      globalThis.fetch = respond({
+        "_config/entities/templates.json": JSON.stringify({
+          items: [
+            { id: "demo-a", title: "A", metadata: { tags: ["x"] } },
+            { id: "../nope", title: "Bad id" },
+          ],
+        }),
+        "_config/templates/demo-a.html": "<p>A</p>",
+      });
+      expect(await fetchDemoTemplates()).to.deep.equal([
+        {
+          id: "demo-a",
+          title: "A",
+          metadata: { tags: ["x"] },
+          content: "<p>A</p>",
+        },
+      ]);
+    });
+
+    it("no index is no templates", async () => {
+      globalThis.fetch = respond({});
+      expect(await fetchDemoTemplates()).to.deep.equal([]);
+    });
+
+    it("the demo's own fixture holds a screenful, some carrying files", async () => {
+      const base = new URL("../demo/", import.meta.url).href;
+      const records = await fetchDemoTemplates(base);
+      expect(records.length).to.be.above(12);
+      records.forEach((record) => expect(record.content).to.not.equal(""));
+      const carrying = records.filter((r) => (r.metadata.files || []).length);
+      expect(carrying.length).to.be.at.least(1);
+      for (const record of carrying) {
+        for (const file of record.metadata.files) {
+          expect((await fetch(base + file.path)).ok, file.path).to.equal(true);
+          expect(record.content).to.include(file.path);
+        }
+      }
+    });
   });
 });

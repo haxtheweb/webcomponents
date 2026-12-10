@@ -118,6 +118,41 @@ describe("haxcms-goggles (developer mode)", () => {
     target.remove();
   });
 
+  // a piece suggested as a template (haxtheweb/issues#3499)
+  it("suggests a piece as a template, carrying its HTML and pointer", async () => {
+    GogglesState.set({ on: true, lensOn: true, lens: "flag", person: null });
+    const g = overlay();
+    await waitUntil(() => g._issue, "the form opens");
+    const target = globalThis.document.createElement("simple-icon-lite");
+    target.setAttribute("title", "x".repeat(700));
+    globalThis.document.body.appendChild(target);
+    g._openIssue(target);
+    g._issueField("kind", "template");
+    g._issueField("notes", "a callout we reuse in every lab");
+    await g.updateComplete;
+    const choice = Array.from(
+      g.shadowRoot.querySelectorAll(".issue .sort button"),
+    ).find((b) => b.textContent.trim() === g.t.suggestTemplate);
+    expect(choice.getAttribute("aria-pressed")).to.equal("true");
+    expect(g.shadowRoot.querySelector("#issue-notes").label).to.equal(
+      g.t.whatTemplateFor,
+    );
+    const text = g._issueText();
+    expect(text.title.indexOf("`simple-icon-lite` template: ")).to.equal(0);
+    expect(text.body).to.contain("### What it's for");
+    // more than the 500 characters other reports keep
+    expect(g._issue.markup.length).to.equal(500);
+    expect(text.body).to.contain("x".repeat(700));
+    const u = new URL(g._issueLink().url);
+    expect(u.searchParams.get("template")).to.equal("goggles-template.yml");
+    expect(u.searchParams.get("markup")).to.contain("x".repeat(700));
+    expect(u.searchParams.get("element")).to.contain("simple-icon-lite");
+    // another kind goes back to the short excerpt
+    g._issueField("kind", "bug");
+    expect(g._issueText().body).to.not.contain("x".repeat(700));
+    target.remove();
+  });
+
   it("switches the open report's kind when a shortcut asks for another", async () => {
     GogglesState.set({ on: true, lensOn: true, lens: "flag", person: null });
     const g = overlay();
@@ -233,7 +268,7 @@ describe("haxcms-goggles (developer mode)", () => {
     target.remove();
   });
 
-  it("grows the flag into bug, idea, docs and accessibility reports", async () => {
+  it("grows the flag into bug, idea, docs, accessibility and template reports", async () => {
     const target = globalThis.document.createElement("goggles-test-flag");
     target.attachShadow({ mode: "open" }).innerHTML =
       '<img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="12" height="12">';
@@ -245,7 +280,7 @@ describe("haxcms-goggles (developer mode)", () => {
     await g.updateComplete;
     const form = g.shadowRoot.querySelector(".issue");
     const kinds = form.querySelectorAll('.choices [role="group"]')[0];
-    expect(kinds.querySelectorAll("button").length).to.equal(4);
+    expect(kinds.querySelectorAll("button").length).to.equal(5);
     // the pointer, not just the tag, goes with the report
     expect(g._issue.path[g._issue.path.length - 1].tag).to.equal(
       "goggles-test-flag",

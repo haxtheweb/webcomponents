@@ -64,6 +64,9 @@ describe("haxcms-goggles reports", () => {
     expect(reportTitle("a11y", "video-player", "")).to.equal(
       "`video-player` a11y: needs a look",
     );
+    expect(reportTitle("template", "grid-plate", "Lab callout")).to.equal(
+      "`grid-plate` template: Lab callout",
+    );
     // no tag: a report about the whole screen
     expect(reportTitle("bug", "", "Menu covers the page")).to.equal(
       "Screen bug: Menu covers the page",
@@ -91,6 +94,15 @@ describe("haxcms-goggles reports", () => {
     expect(u.searchParams.get("context")).to.contain("`boom`");
     expect(u.searchParams.get("markup")).to.contain("<x>");
     expect(left).to.deep.equal([]);
+  });
+
+  it("sends a template suggestion to its own form", () => {
+    const { url } = issueUrl(issue({ kind: "template" }), {
+      markup: "```html\n<grid-plate></grid-plate>\n```",
+    });
+    const u = new URL(url);
+    expect(u.searchParams.get("template")).to.equal("goggles-template.yml");
+    expect(u.searchParams.get("markup")).to.contain("<grid-plate>");
   });
 
   it("sends the Translate lens's report to the translation form as written", () => {

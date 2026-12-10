@@ -9,6 +9,7 @@ import { store } from "./haxcms-site-store.js";
 import { REGION_LABELS } from "./utils/site-regions.js";
 import {
   createMemoryTemplateProvider,
+  fetchDemoTemplates,
   createSiteTemplateProvider,
   siteTemplatesAvailable,
 } from "./utils/site-template-provider.js";
@@ -3918,6 +3919,9 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       gogglesReportA11y: "Community: Report an accessibility problem",
       gogglesReportA11yAbout:
         "Put on the goggles with Flag, click the piece you could not use and say how you were trying to use it. Submit opens a GitHub issue already filled in.",
+      gogglesSuggestTemplate: "Community: Suggest a template",
+      gogglesSuggestTemplateAbout:
+        "Put on the goggles with Flag, click the piece you'd like to reuse and say what it's for. Submit opens a GitHub issue with its HTML and a screenshot, so it can become a template anyone can insert.",
       gogglesReportTranslation: "Community: Report a translation problem",
       gogglesReportTranslationAbout:
         "Put on the goggles with Translate, click the words that are wrong in your language and give the right ones. Submit opens a GitHub issue already filled in.",
@@ -11166,9 +11170,16 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
         { failed: this.t.templatesSiteUnavailable },
       );
     } else if (globalThis.HAXCMSContext === "demo") {
-      // the demo's backend is static fixtures: keep templates for this visit
+      // the demo's backend is static fixtures: keep templates for this
+      // visit, starting from the demo site's own (_config/templates)
+      // (relative to the page, as the site's regions are read)
+      const seed = await fetchDemoTemplates();
+      if (!this.isConnected || this.__templateProvider) {
+        return;
+      }
       this.__templateProvider = createMemoryTemplateProvider(
         this.t.demoTemplates,
+        seed,
       );
     } else {
       return;

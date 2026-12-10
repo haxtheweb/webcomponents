@@ -152,5 +152,10 @@
   "PLUGIN_SCHEDULE_UNKNOWN": "The {plugin} plugin has no scheduled job named {job}.",
   "PLUGIN_IMPORT_EMPTY": "The importer didn't return anything to import.",
   "PLUGIN_SITE_REQUIRED": "This needs a site, and it was run without one.",
-  "PLUGIN_HOST_UNREACHABLE": "Unable to reach {host}."
+  "PLUGIN_HOST_UNREACHABLE": "Unable to reach {host}.",
+  "SAVED_TEMPLATE_NOT_FOUND": "Template not found.",
+  "SCOPE_SHARED_BY_EVERYONE": "This host doesn't keep a copy for each person, so only This site is offered.",
+  "TEMPLATE_TOO_MANY_FILES": "A template can carry at most 50 files.",
+  "TEMPLATE_FILES_TOO_LARGE": "A template's files can be at most 25 MB together.",
+  "TEMPLATE_FILE_NO_FREE_NAME": "There's no free name in this site for one of the template's files."
 }

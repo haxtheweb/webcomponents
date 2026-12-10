@@ -24,7 +24,12 @@ export const REPORT_KINDS = {
   wish: { form: "goggles-idea.yml", word: "idea" },
   docs: { form: "goggles-docs.yml", word: "docs" },
   a11y: { form: "goggles-a11y.yml", word: "a11y" },
+  // a piece someone would like to reuse, suggested as a template
+  // (haxtheweb/issues#3499); its HTML rides along in full where it fits
+  template: { form: "goggles-template.yml", word: "template" },
 };
+// how much of a suggested template's HTML the issue carries
+export const TEMPLATE_MARKUP = 6000;
 
 // a new-issue link longer than this risks being cut off by the browser or GitHub
 export const URL_BUDGET = 7600;

@@ -575,6 +575,31 @@
       "match": ["region \"(?<name>.+)\" not found", "region not found"]
     },
     {
+      "code": "SAVED_TEMPLATE_NOT_FOUND",
+      "en": "Template not found.",
+      "match": ["template not found"]
+    },
+    {
+      "code": "SCOPE_SHARED_BY_EVERYONE",
+      "en": "This host doesn't keep a copy for each person, so only This site is offered.",
+      "match": ["the user scope is not per user on this host"]
+    },
+    {
+      "code": "TEMPLATE_TOO_MANY_FILES",
+      "en": "A template can carry at most 50 files.",
+      "match": ["a template carries at most (?<count>\\d+) files"]
+    },
+    {
+      "code": "TEMPLATE_FILES_TOO_LARGE",
+      "en": "A template's files can be at most 25 MB together.",
+      "match": ["a template carries at most \\d+ bytes of files"]
+    },
+    {
+      "code": "TEMPLATE_FILE_NO_FREE_NAME",
+      "en": "There's no free name in this site for one of the template's files.",
+      "match": ["no free name for files/(?<name>.+)"]
+    },
+    {
       "code": "THEME_NOT_FOUND",
       "en": "Theme not found.",
       "match": [

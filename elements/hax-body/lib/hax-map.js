@@ -610,6 +610,12 @@ class HaxMap extends I18NMixin(SimpleColors) {
       templateSaved: "Saved {title} to {where}",
       templateSaveFailed: "Couldn't save the template: {message}",
       templateEmpty: "There's nothing to save yet",
+      includeTemplateFiles: "Include the files it uses",
+      includeTemplateFilesDescription:
+        "Copies the images and documents it links to, so it works on another site too.",
+      templateSavedWithFiles: "Saved {title} to {where} with {count} files",
+      templateSavedWithoutFiles:
+        "Saved {title} to {where}, but not its files: {message}",
       saveTemplateTo: "Save to",
       newTemplate: "A new template",
       replaceTemplateBlocks: "Replaces the blocks in {title}; its name stays",
@@ -1650,6 +1656,20 @@ class HaxMap extends I18NMixin(SimpleColors) {
             ></simple-fields-field>`
           : nothing
       }
+      ${
+        form.canCarryFiles
+          ? html`<simple-fields-field
+              class="hax-ui-simple-field"
+              type="checkbox"
+              data-testid="hax-map-save-template-files"
+              label="${this.t.includeTemplateFiles}"
+              description="${this.t.includeTemplateFilesDescription}"
+              .value="${form.includeFiles}"
+              @value-changed="${(e) =>
+                this._setTemplateIncludeFiles(e.detail.value)}"
+            ></simple-fields-field>`
+          : nothing
+      }
       <div class="form-actions">
         <button
           type="submit"
@@ -1728,6 +1748,12 @@ class HaxMap extends I18NMixin(SimpleColors) {
       scopes,
       // the first scope the provider offers is the default (My templates)
       scope: scopes.length > 0 ? scopes[0].scope : "",
+      // a backend that keeps a template's files offers to (on by default,
+      // so a template still works on another site; haxtheweb/issues#3499)
+      canCarryFiles:
+        typeof provider.carriesFiles === "function" &&
+        provider.carriesFiles() === true,
+      includeFiles: true,
       busy: false,
     };
     this.status = "";
@@ -1756,6 +1782,14 @@ class HaxMap extends I18NMixin(SimpleColors) {
       [key]: typeof value === "string" ? value : "",
     });
     this.requestUpdate();
+  }
+  _setTemplateIncludeFiles(value) {
+    if (this.__templateForm) {
+      this.__templateForm = Object.assign({}, this.__templateForm, {
+        includeFiles: value === true || value === "true",
+      });
+      this.requestUpdate();
+    }
   }
   _templateFormKey(e) {
     if (e.key === "Escape") {
@@ -1818,6 +1852,14 @@ class HaxMap extends I18NMixin(SimpleColors) {
         this.status = this._format(this.t.templateUpdated, {
           title: replacing.title,
         });
+        // the new blocks may use other files: carry them again
+        await this._carryTemplateFiles(
+          form,
+          replacing.scope,
+          replacing.id,
+          replacing.title,
+          this._scopeLabel(form, replacing.scope),
+        );
         this.__templateForm = null;
         HAXStore.templatesChanged();
         this.requestUpdate();
@@ -1852,17 +1894,21 @@ class HaxMap extends I18NMixin(SimpleColors) {
       if (manager && typeof manager.active === "string" && manager.active) {
         metadata.designSystem = manager.active;
       }
-      await provider.save({
+      const record = await provider.save({
         scope: form.scope,
         title,
         metadata,
         content,
       });
-      const where = form.scopes.find((item) => item.scope === form.scope);
-      this.status = this._format(this.t.templateSaved, {
+      const where = this._scopeLabel(form, form.scope);
+      this.status = this._format(this.t.templateSaved, { title, where });
+      await this._carryTemplateFiles(
+        form,
+        form.scope,
+        record && record.id,
         title,
-        where: where ? where.label : form.scope,
-      });
+        where,
+      );
       this.__templateForm = null;
       HAXStore.templatesChanged();
       this.requestUpdate();
@@ -1871,6 +1917,37 @@ class HaxMap extends I18NMixin(SimpleColors) {
         message: err && err.message ? err.message : "",
       });
       this._setTemplateBusy(false);
+    }
+  }
+  _scopeLabel(form, scope) {
+    const found = (form.scopes || []).find((item) => item.scope === scope);
+    return found ? found.label : scope;
+  }
+  /**
+   * Copy the files a saved template uses next to it, when asked and the
+   * backend keeps them (haxtheweb/issues#3499). The template is kept either
+   * way; one that couldn't take its files says so.
+   */
+  async _carryTemplateFiles(form, scope, id, title, where) {
+    if (!form.canCarryFiles || !form.includeFiles || !id) {
+      return;
+    }
+    const provider = HAXStore.templateProvider;
+    try {
+      const files = await provider.carryFiles(scope, id);
+      if (files.length > 0) {
+        this.status = this._format(this.t.templateSavedWithFiles, {
+          title,
+          where,
+          count: String(files.length),
+        });
+      }
+    } catch (err) {
+      this.status = this._format(this.t.templateSavedWithoutFiles, {
+        title,
+        where,
+        message: err && err.message ? err.message : "",
+      });
     }
   }
   _setTemplateBusy(busy) {

@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Put on the goggles with Translate, click the words that are wrong in your language and give the right ones. Submit opens a GitHub issue already filled in.",
   "installAll": "Install HAX: every way to get it",
   "installAllAbout": "The browser, the HAX CLI, Node.js, PHP, the desktop app or a prompt for your agent.",
-  "networkBar": "HAX network bar"
+  "networkBar": "HAX network bar",
+  "gogglesSuggestTemplate": "Community: Suggest a template",
+  "gogglesSuggestTemplateAbout": "Put on the goggles with Flag, click the piece you'd like to reuse and say what it's for. Submit opens a GitHub issue with its HTML and a screenshot, so it can become a template anyone can insert."
 }
