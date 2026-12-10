@@ -1,8 +1,9 @@
 import { fixture, expect, html, aTimeout } from "@open-wc/testing";
 import "../lib/core/haxcms-site-editor-ui.js";
+import { store } from "../lib/core/haxcms-site-store.js";
 import "@haxtheweb/simple-modal/simple-modal.js";
 
-describe("haxcms-site-editor-ui My learning menu item", () => {
+describe("haxcms-site-editor-ui user menu: Site Settings to My Settings", () => {
   let element;
   beforeEach(async () => {
     element = await fixture(
@@ -11,19 +12,55 @@ describe("haxcms-site-editor-ui My learning menu item", () => {
     await aTimeout(0);
   });
 
-  it("sits first in the main menu: My Learning, My Settings, My Workbench", () => {
-    const menu = element.shadowRoot.querySelector("#user-menu");
-    const items = [...menu.querySelectorAll('[slot="main-menu"]')].map(
-      (n) => n.getAttribute("part") || n.tagName.toLowerCase(),
-    );
-    const at = items.indexOf("mylearningbtn");
+  const mainMenu = () =>
+    [
+      ...element.shadowRoot
+        .querySelector("#user-menu")
+        .querySelectorAll('[slot="main-menu"]'),
+    ].map((n) => n.getAttribute("part") || n.tagName.toLowerCase());
+
+  it("runs system to person: My Workbench, My Learning, My Settings", () => {
+    const items = mainMenu();
+    const at = items.indexOf("mysiteslink");
     expect(at).to.be.greaterThan(-1);
-    // My Learning, My Settings (the character is in there), My Workbench
-    expect(items.indexOf("mysettingsbtn")).to.equal(at + 1);
-    expect(items.indexOf("mysiteslink")).to.equal(at + 2);
+    // the workbench this site lives in, then what is yours
+    expect(items.indexOf("mylearningbtn")).to.equal(at + 1);
+    expect(items.indexOf("mysettingsbtn")).to.equal(at + 2);
     expect(items.indexOf("customizecharacterbtn")).to.equal(-1);
     const btn = element.shadowRoot.querySelector("#mylearningbtn");
     expect(btn.getAttribute("label")).to.equal("My Learning");
+    expect(
+      element.shadowRoot.querySelector("#mysettingsbtn").getAttribute("icon"),
+    ).to.equal("hax:user-settings");
+  });
+
+  it("offers Site Settings first only to those who can manage the site", async () => {
+    const was = { jwt: store.jwt, appSettings: store.appSettings };
+    try {
+      store.appSettings = {};
+      store.jwt = null;
+      element.requestUpdate();
+      await element.updateComplete;
+      expect(mainMenu()).to.not.include("sitesettingsbtn");
+      store.jwt = "test-token";
+      element.requestUpdate();
+      await element.updateComplete;
+      const items = mainMenu();
+      expect(items[0]).to.equal("sitesettingsbtn");
+      expect(items.indexOf("mysiteslink")).to.be.greaterThan(0);
+      const btn = element.shadowRoot.querySelector("#sitesettingsbtn");
+      expect(btn.getAttribute("label")).to.equal("Site Settings");
+      expect(btn.getAttribute("icon")).to.equal("hax:site-settings");
+      // not while editing: the house is off then too
+      element.editMode = true;
+      await element.updateComplete;
+      expect(mainMenu()).to.not.include("sitesettingsbtn");
+      element.editMode = false;
+      await element.updateComplete;
+    } finally {
+      store.jwt = was.jwt;
+      store.appSettings = was.appSettings;
+    }
   });
 
   it("opens my-learning for the whole site in a dialog", async () => {
