@@ -424,6 +424,7 @@
   "lrndesign-imagemap": "@haxtheweb/lrndesign-imagemap/lrndesign-imagemap.js",
   "lrndesign-sidenote": "@haxtheweb/lrndesign-sidenote/lrndesign-sidenote.js",
   "lrndesign-timeline": "@haxtheweb/lrndesign-timeline/lrndesign-timeline.js",
+  "lrnsys-button": "@haxtheweb/simple-cta/lib/lrnsys-button.js",
   "lrs-bridge-haxcms": "@haxtheweb/lrs-elements/lib/lrs-bridge-haxcms.js",
   "lrs-bridge": "@haxtheweb/lrs-elements/lib/lrs-bridge.js",
   "lrs-emitter": "@haxtheweb/lrs-elements/lib/lrs-emitter.js",
