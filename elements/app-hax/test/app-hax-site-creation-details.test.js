@@ -1043,3 +1043,37 @@ describe("AppHaxSiteCreationModal Kit questions", () => {
     expect(el.errorMessage).to.equal("");
   });
 });
+
+describe("AppHaxSiteCreationModal first focus (haxtheweb/issues#3508)", () => {
+  it("moves to the site name only when the person has not clicked or typed yet", async () => {
+    const el = await fixture(
+      html`<app-hax-site-creation-modal></app-hax-site-creation-modal>`,
+    );
+    el.currentStep = 1;
+    el.openModal();
+    await el.updateComplete;
+    const input = el.shadowRoot.querySelector(".form-input");
+    expect(input, "the site name field").to.exist;
+
+    // nobody has acted: the late focus lands on the site name
+    el._focusSiteName();
+    expect(el.shadowRoot.activeElement).to.equal(input);
+
+    // code moving focus is not a person acting
+    el._onPersonActed(new Event("keydown"));
+    expect(el.__personActed).to.equal(false);
+
+    // a real click or key keeps the person where they are
+    el._onPersonActed({ isTrusted: true });
+    const close = el.shadowRoot.querySelector("button");
+    close.focus();
+    el._focusSiteName();
+    expect(el.shadowRoot.activeElement).to.not.equal(input);
+
+    // opening again starts over
+    el.openModal();
+    expect(el.__personActed).to.equal(false);
+    el.open = false;
+    document.body.style.overflow = "";
+  });
+});

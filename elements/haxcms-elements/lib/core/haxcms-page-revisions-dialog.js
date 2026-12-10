@@ -1609,6 +1609,7 @@ class HAXCMSPageRevisionsDialog extends I18NMixin(LitElement) {
         <button
           type="button"
           class="rev"
+          data-testid="haxcms-page-revisions-dialog-row"
           data-hash="${revision.hash}"
           data-family="${revision.family}"
           data-kind="${revision.kind}"
@@ -1808,6 +1809,7 @@ class HAXCMSPageRevisionsDialog extends I18NMixin(LitElement) {
           <button
             type="button"
             class="hax-ui-btn ${isCurrent ? "" : "primary"} restore-btn"
+            data-testid="haxcms-page-revisions-dialog-restore"
             data-action="restore"
             data-hash="${revision.hash}"
             ?disabled="${!this._canRestore(index) || this.restoring}"
@@ -2279,6 +2281,7 @@ class HAXCMSPageRevisionsDialog extends I18NMixin(LitElement) {
             <button
               type="button"
               class="hax-ui-btn primary confirm-restore"
+              data-testid="haxcms-page-revisions-dialog-confirm-restore"
               ?disabled="${this.restoring}"
               @click="${this._restore}"
             >

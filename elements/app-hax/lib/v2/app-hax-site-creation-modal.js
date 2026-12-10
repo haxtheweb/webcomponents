@@ -942,6 +942,9 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
   }
 
   openModal() {
+    // the site name takes focus once the dialog has opened, unless the
+    // person has already clicked or typed in it by then
+    this.__personActed = false;
     // remember what opened the dialog so closing can put focus back there
     let active = globalThis.document.activeElement;
     while (active && active.shadowRoot && active.shadowRoot.activeElement) {
@@ -997,6 +1000,13 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
     });
   }
 
+  _onPersonActed(e) {
+    // only what a person does: a click or a key, not focus moved by code
+    if (e && e.isTrusted) {
+      this.__personActed = true;
+    }
+  }
+
   /**
    * web-dialog focuses its first focusable element (the close button) in an
    * animation frame after it opens, which flashed the focus ring on Close;
@@ -1009,7 +1019,10 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
   }
 
   _focusSiteName() {
-    if (this.currentStep !== 1) {
+    // a person who already clicked or typed in the dialog keeps their place:
+    // the late focus used to pull the keyboard out of a Kit question and
+    // send the rest of the answer into the site name (haxtheweb/issues#3508)
+    if (this.currentStep !== 1 || this.__personActed) {
       return;
     }
     const input =
@@ -2220,6 +2233,8 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
         role="dialog"
         aria-label="${this._getDialogLabel()}"
         @open="${this._onDialogOpened}"
+        @pointerdown="${this._onPersonActed}"
+        @keydown="${this._onPersonActed}"
         @close="${(e) => {
           dialogClosedSound();
           this.handleModalClosed(e);
