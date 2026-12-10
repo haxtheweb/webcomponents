@@ -756,6 +756,25 @@ describe("AppHaxBackendAPI", () => {
       ]);
       expect(sent).to.equal(2);
     });
+    it("waits for the startup connection test before calling without a token", async () => {
+      el.jwt = null;
+      let release;
+      el.__connectionTestPending = new Promise((resolve) => {
+        release = resolve;
+      });
+      let sentWith = "not sent";
+      el._makeSystemOperationCall = async () => {
+        sentWith = el.jwt;
+        return { status: 200, data: [] };
+      };
+      const pending = el._makeCall("themesList", {});
+      await Promise.resolve();
+      expect(sentWith).to.equal("not sent");
+      el.jwt = tokenExpiringIn(600);
+      release(true);
+      await pending;
+      expect(sentWith).to.equal(el.jwt);
+    });
   });
 
   describe("makeCall", () => {

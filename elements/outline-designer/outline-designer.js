@@ -5953,16 +5953,21 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
       return;
     }
     let newItem = new JSONOutlineSchemaItem();
-    newItem.order = item.order + orderAddon;
+    const atTop = orderAddon === -1;
+    // at the top the new page takes the first page's place and its siblings
+    // move down one, the same way a page added after another makes room. An
+    // order below the first (-1) was renumbered by the next unrelated save
+    // and reported as a move nobody made (haxtheweb/issues#3508)
+    newItem.order = atTop ? Number(item.order) || 0 : item.order + orderAddon;
     newItem.parent = item.parent;
     newItem.indent = item.indent;
     // make room after the target: the backend breaks order ties by putting
     // new pages last, so a new page sharing the next sibling's order would
     // save one place lower than it shows
-    if (orderAddon === 1 && this.items) {
+    if (this.items) {
       this.items.forEach((sibling) => {
         if (
-          sibling !== item &&
+          (atTop || sibling !== item) &&
           parentKey(sibling.parent) === parentKey(newItem.parent) &&
           Number(sibling.order) >= newItem.order
         ) {

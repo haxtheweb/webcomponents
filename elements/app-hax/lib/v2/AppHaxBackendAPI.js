@@ -1119,6 +1119,17 @@ export class AppHaxBackendAPI extends LitElement {
     if (!systemAlias) {
       return this._finalizeCallResponse(call, {}, save, callback);
     }
+    // after a reload the token lives only in memory, so there is none until
+    // the startup connection test restores it from the refresh cookie. Wait
+    // for that instead of sending the call without a token to collect a 401
+    // and a second refresh (haxtheweb/issues#3508)
+    if (!this._hasValidJWT(this.jwt) && this.__connectionTestPending) {
+      try {
+        await this.__connectionTestPending;
+      } catch {
+        // the call goes out as before; a 401 still refreshes and replays
+      }
+    }
     // a token this page can already see has expired: refresh before the call
     // and replay it, instead of sending it to collect a 401 first
     // (haxtheweb/issues#3508). Only once per call: the replay skips this.
