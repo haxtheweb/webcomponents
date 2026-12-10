@@ -5359,6 +5359,11 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       super.firstUpdated(changedProperties);
     }
     this._resumeUXStudy();
+    // what the site's enabled plugins add: Merlin options and programs, admin
+    // elements (haxcms-plugins spec/07 8.3); loaded after first paint
+    import("./utils/haxcms-plugin-front-end.js").then(
+      ({ loadPluginFrontEnd }) => loadPluginFrontEnd(SuperDaemonInstance),
+    );
     this.shadowRoot
       .querySelectorAll("[data-super-daemon-path]")
       .forEach((item) => {

@@ -2355,9 +2355,11 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
       // remember where each element came from so its package locales
       // can be found later (see _packageLocalesPath)
       if (typeof items[i] === "string") {
-        this.__elementImportPaths[i] = this.isExternalURLImport(items[i])
-          ? items[i]
-          : `${basePath}${items[i]}`;
+        this.__elementImportPaths[i] =
+          this.isExternalURLImport(items[i]) ||
+          this.isSameOriginURLImport(items[i])
+            ? items[i]
+            : `${basePath}${items[i]}`;
       }
       // try to skip an import
       if (globalThis.customElements.get(i)) {
@@ -2377,6 +2379,11 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
         }
       } else {
         let importPath = `${basePath}${items[i]}`;
+        // a HAXcms plugin's block arrives as an absolute URL on this site
+        // (haxcms-plugins spec/07 8.3): import it as given
+        if (this.isSameOriginURLImport(items[i])) {
+          importPath = items[i];
+        }
         // account for external app store reference on import
         if (this.isExternalURLImport(items[i])) {
           // security: the app store is JSON a site can point anywhere; only
@@ -2414,6 +2421,19 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
             haxAutoloader.appendChild(globalThis.document.createElement(i));
           });
       }
+    }
+  }
+  /**
+   * Is this an absolute URL on this page's own origin (a plugin's file
+   * served by the site), rather than a path relative to the build?
+   * @param {string} string
+   * @returns {boolean}
+   */
+  isSameOriginURLImport(string) {
+    try {
+      return new URL(string).origin === location.origin;
+    } catch {
+      return false;
     }
   }
   isExternalURLImport(string) {

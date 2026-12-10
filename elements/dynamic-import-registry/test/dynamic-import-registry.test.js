@@ -355,3 +355,30 @@ describe("DynamicImportRegistry loadDefinition", () => {
     }
   });
 });
+
+describe("DynamicImportRegistry resolvePath (haxcms-plugins spec/07 8.3)", () => {
+  it("keeps a relative path relative to basePath", () => {
+    const el = new DynamicImportRegistry();
+    el.basePath = "/build/es6/node_modules/";
+    expect(el.resolvePath("@haxtheweb/grid-plate/grid-plate.js")).to.equal(
+      "/build/es6/node_modules/@haxtheweb/grid-plate/grid-plate.js",
+    );
+  });
+
+  it("uses an absolute URL on this origin as given (a plugin's element)", () => {
+    const el = new DynamicImportRegistry();
+    el.basePath = "/build/es6/node_modules/";
+    const url = `${globalThis.location.origin}/sites/demo/x/api/v1/plugins/scorm/assets/scorm-player.js`;
+    expect(el.resolvePath(url)).to.equal(url);
+    el.list = { "scorm-player": url };
+    expect(el.getPathToTag("scorm-player")).to.equal(url);
+  });
+
+  it("never imports another origin's URL as given", () => {
+    const el = new DynamicImportRegistry();
+    el.basePath = "/build/";
+    expect(el.resolvePath("https://evil.example/x.js")).to.equal(
+      "/build/https://evil.example/x.js",
+    );
+  });
+});
