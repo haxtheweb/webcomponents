@@ -18,11 +18,18 @@ import {
 } from "@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js";
 import { HaxUiAdminControls } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
 import "@haxtheweb/d-d-d/lib/hax-palette-picker.js";
+import { getDDDPaletteOptionByValue } from "@haxtheweb/d-d-d/lib/DDDPaletteRegistry.js";
+import "@haxtheweb/a11y-collapse/a11y-collapse.js";
+import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
+import "@haxtheweb/simple-icon/lib/simple-icons.js";
+import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
+import "./haxcms-design-system-picker.js";
 import {
+  designSystemRecord,
   loadDesignSystemRegistry,
   siteDesignSystemName,
   themeAcceptsDesignSystems,
-  themeDefaultDesignSystemTitle,
+  themeDefaultDesignSystem,
 } from "../utils/HAXCMSDesignSystems.js";
 
 class HAXCMSThemePreviewPanel extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
@@ -43,6 +50,10 @@ class HAXCMSThemePreviewPanel extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
         attribute: "selected-design-system",
       },
       _designSystems: { type: Object, state: true },
+      /** "pages" (the site's own) or "specimen" (the Specimen page) */
+      _view: { type: String, state: true },
+      /** Save this look is asking to confirm */
+      _confirming: { type: Boolean, state: true },
       themeOptions: { type: Array, attribute: false },
       loadingThemes: {
         type: Boolean,
@@ -65,6 +76,8 @@ class HAXCMSThemePreviewPanel extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
     // haxtheweb/issues#3350: "" is DDD
     this.selectedDesignSystem = "";
     this._designSystems = {};
+    this._view = "pages";
+    this._confirming = false;
     this.themeOptions = [];
     this.loadingThemes = false;
     this.showAllThemes = false;
@@ -80,17 +93,33 @@ class HAXCMSThemePreviewPanel extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
       themePreviewPanel: "Theme Preview Panel",
       themePreview: "Theme Preview",
       themePreviewDescription:
-        "Try a theme and palette temporarily while you browse. Use Cancel to restore your original appearance.",
+        "Try a look on this site before you save it. The theme lays out the page, the design system styles what is on it, and the palette adds accent color.",
+      hide: "Hide",
+      show: "Show",
+      yourPages: "Your pages",
+      specimenPage: "Specimen page",
       loadingThemes: "Loading themes...",
       theme: "Theme",
+      themeHelp: "The layout: menu, header, sidebars and page regions.",
       palette: "Palette",
+      paletteHelp:
+        "Accent colors: bullets, quote edges, highlight bands and headings set to a palette color. Warning and status colors never change.",
+      paletteThemeDefault: "Theme default",
+      paletteNumber: "Palette {number}",
       designSystem: "Design system",
-      designSystemDefault: "DDD (default)",
-      designSystemThemeDefault: "{name} (theme default)",
       designSystemHelp:
-        "Color, type, corners and density. The theme still decides the layout.",
+        "Color, type, corners, spacing and density for every block. Most are made by an organization for its own products.",
+      designSystemLocked:
+        "{theme} draws only with {designSystem}. Pick another theme to try a different design system.",
       cancel: "Cancel",
+      settings: "Settings",
       openAppearanceSettings: "Open Appearance Settings",
+      saveThisLook: "Save this look",
+      saveQuestion: "Make this the site's look?",
+      saveQuestionDetail: "Everyone who visits will see it.",
+      lookSummary: "{theme} · {designSystem} · {palette}.",
+      keepLooking: "Keep looking",
+      save: "Save",
     };
     this.registerLocalization({
       context: this,
@@ -111,6 +140,7 @@ class HAXCMSThemePreviewPanel extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
   }
 
   disconnectedCallback() {
+    store.themePreviewSpecimen = false;
     this._restoreSnapshot();
     globalThis.removeEventListener("keydown", this.__windowKeyHandler);
     super.disconnectedCallback();
@@ -149,8 +179,10 @@ class HAXCMSThemePreviewPanel extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
       ...HaxUiAdminPrimitives,
       ...HaxUiAdminControls,
       css`
-        /* a HAX UI side panel over the page: surface, strong line, a
-           detail-panel header, two picker groups and an action bar */
+        /* a HAX UI side panel over the page: a header with Hide at its top
+           right, the cascade (Theme, Design system, Palette) as setting
+           groups like the HAX tray's Configure / Advanced / Developer, and
+           an action bar */
         :host {
           position: fixed;
           top: calc(
@@ -158,7 +190,7 @@ class HAXCMSThemePreviewPanel extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
           );
           right: 0;
           bottom: 0;
-          width: var(--haxcms-theme-preview-width, 420px);
+          width: var(--haxcms-theme-preview-width, 360px);
           display: flex;
           flex-direction: column;
           box-sizing: border-box;
@@ -173,7 +205,9 @@ class HAXCMSThemePreviewPanel extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
           overflow: hidden;
           outline: none;
         }
+        /* folded away: only Show stays, in the same top right corner */
         :host([collapsed]) {
+          left: auto;
           width: auto;
           bottom: auto;
           border-left: 0;
@@ -185,12 +219,16 @@ class HAXCMSThemePreviewPanel extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
           outline: var(--hax-ui-focus-width) solid var(--hax-ui-focus);
           outline-offset: calc(-1 * var(--hax-ui-focus-width));
         }
-        .panel-toggle {
-          margin: var(--hax-ui-gap-md);
-          align-self: stretch;
+        .hax-ui-btn simple-icon-lite {
+          --simple-icon-width: var(--hax-ui-icon);
+          --simple-icon-height: var(--hax-ui-icon);
         }
-        :host([collapsed]) .panel-toggle {
-          align-self: auto;
+        .panel-show {
+          display: none;
+        }
+        :host([collapsed]) .panel-show {
+          display: inline-flex;
+          margin: var(--hax-ui-gap-md);
           box-shadow: var(--hax-ui-shadow-popover);
         }
         .shell {
@@ -207,52 +245,121 @@ class HAXCMSThemePreviewPanel extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
             var(--hax-ui-gap-lg);
           border-bottom: 1px solid var(--hax-ui-line);
         }
+        .title-row {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: var(--hax-ui-gap-md);
+        }
         .title {
           margin: 0;
           font-size: var(--hax-ui-admin-font-size-lg);
           font-weight: var(--ddd-font-weight-bold, 700);
           line-height: 1.2;
         }
-        .description {
+        .description,
+        .what {
           margin: var(--hax-ui-gap) 0 0;
           font-size: var(--hax-ui-admin-font-size-xs);
           line-height: 1.4;
           color: var(--hax-ui-text-muted);
         }
-        .content {
-          flex: 1;
-          min-height: 0;
+        .what {
+          margin: 0 0 var(--hax-ui-gap-md);
+        }
+        .views {
           display: grid;
           grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: var(--hax-ui-gap-lg);
-          padding: var(--hax-ui-gap-lg);
-          overflow: hidden;
+          gap: var(--hax-ui-gap-md);
+          margin-top: var(--hax-ui-gap-md);
         }
-        .picker-column {
+        .views .hax-ui-btn[aria-pressed="true"] {
+          background-color: var(--hax-ui-selected);
+          border-color: var(--hax-ui-text);
+        }
+        .sections {
+          flex: 1;
           min-height: 0;
           overflow-y: auto;
-          overflow-x: hidden;
-          border: 1px solid var(--hax-ui-line);
-          border-radius: var(--hax-ui-radius-lg);
-          padding: var(--hax-ui-gap-md);
-          background-color: var(--hax-ui-surface);
+          overscroll-behavior: contain;
         }
-        .picker-heading {
-          margin: 0 0 var(--hax-ui-gap-md);
-          font-size: var(--hax-ui-admin-font-size-xs);
+        /* the cascade: HAX UI setting groups, the same rows as the tray's
+           Configure / Advanced / Developer (32px, chevron first, bold label,
+           a line under), each naming what is picked */
+        a11y-collapse {
+          margin: 0;
+          --a11y-collapse-margin: 0;
+          --a11y-collapse-border: none;
+          --a11y-collapse-border-between: none;
+          --a11y-collapse-vertical-padding: 0;
+          --a11y-collapse-horizontal-padding: 0;
+          --a11y-collapse-heading-font-weight: 700;
+          --a11y-collapse-heading-color: var(--hax-ui-text);
+          /* hax:admin-chevron points right: closed as is, open turned down */
+          --a11y-collapse-transform-deg: 90deg;
+          --a11y-collapse-transform-rotated-deg: 0deg;
+          --a11y-collapse-border-radius: 0;
+          --a11y-collapse-group-radius: 0;
+          --a11y-collapse-heading-hover-background-color: var(
+            --hax-ui-control-hover
+          );
+        }
+        a11y-collapse::part(heading-id) {
+          flex-direction: row-reverse;
+          justify-content: flex-end;
+          gap: var(--hax-ui-gap-md);
+          min-height: calc(var(--hax-ui-row-height) - 1px);
+          padding: 0 var(--hax-ui-gap-lg);
+          border-bottom: 1px solid var(--hax-ui-line);
+          cursor: pointer;
+          transition: background-color var(--hax-ui-duration)
+            var(--hax-ui-easing);
+        }
+        a11y-collapse::part(heading-id):hover {
+          background-color: var(--hax-ui-control-hover);
+          color: var(--hax-ui-accent-strong);
+        }
+        a11y-collapse::part(icon) {
+          --simple-icon-width: var(--hax-ui-icon);
+          --simple-icon-height: var(--hax-ui-icon);
+          width: var(--hax-ui-icon);
+          height: var(--hax-ui-icon);
+          border: none;
+          border-radius: 0;
+          background-color: transparent;
+          color: inherit;
+        }
+        a11y-collapse::part(tooltip) {
+          display: none;
+        }
+        span[slot="heading"] {
+          display: flex;
+          align-items: baseline;
+          gap: var(--hax-ui-gap-md);
+          margin: 0;
+          font-size: var(--hax-ui-admin-font-size);
+          line-height: calc(var(--hax-ui-row-height) - 1px);
+          color: var(--hax-ui-text);
+        }
+        .group-name {
           font-weight: var(--ddd-font-weight-bold, 700);
-          letter-spacing: 0.04em;
-          text-transform: uppercase;
+        }
+        .group-pick {
+          font-weight: normal;
+          font-size: var(--hax-ui-admin-font-size-xs);
           color: var(--hax-ui-text-muted);
         }
-        .design-system {
-          margin-bottom: var(--hax-ui-gap-lg);
+        .group {
+          padding: var(--hax-ui-gap-md) var(--hax-ui-gap-lg)
+            var(--hax-ui-gap-lg);
+          border-bottom: 1px solid var(--hax-ui-line);
         }
-        .design-system .picker-heading {
-          display: block;
-        }
-        .design-system select {
-          width: 100%;
+        .locked {
+          margin: 0;
+          padding: var(--hax-ui-gap-md) var(--hax-ui-gap-lg);
+          border-inline-start: var(--ddd-border-size-md) solid
+            var(--hax-ui-text);
+          font-size: var(--hax-ui-admin-font-size-xs);
         }
         .theme-picker {
           --haxcms-theme-picker-min-card-width: 120px;
@@ -260,6 +367,7 @@ class HAXCMSThemePreviewPanel extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
         }
         .actions {
           display: flex;
+          flex-wrap: wrap;
           gap: var(--hax-ui-gap-md);
           justify-content: flex-end;
           align-items: center;
@@ -269,24 +377,22 @@ class HAXCMSThemePreviewPanel extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
           border-top: 1px solid var(--hax-ui-line);
           background-color: var(--hax-ui-surface);
         }
+        .confirm-question {
+          flex: 1 1 100%;
+          margin: 0;
+          font-size: var(--hax-ui-admin-font-size-xs);
+          line-height: 1.4;
+        }
         @media screen and (max-width: 1100px) {
-          :host {
-            width: min(92vw, var(--haxcms-theme-preview-width, 420px));
-          }
-          .content {
-            grid-template-columns: 1fr;
-            gap: var(--hax-ui-gap-md);
-            padding: var(--hax-ui-gap-md);
+          :host(:not([collapsed])) {
+            width: min(100vw, var(--haxcms-theme-preview-width, 360px));
           }
           .theme-picker {
             --haxcms-theme-picker-min-card-width: 96px;
             --haxcms-theme-picker-mini-preview-height: 52px;
           }
-          .actions {
-            flex-wrap: wrap;
-          }
           .actions .hax-ui-btn {
-            flex: 1 1 100%;
+            flex: 1 1 auto;
           }
         }
       `,
@@ -680,9 +786,10 @@ class HAXCMSThemePreviewPanel extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
     }
   }
 
-  _designSystemValueChanged(e) {
+  /** the design system picked in the Design system group */
+  _designSystemPicked(e) {
     const value =
-      e && e.target && typeof e.target.value === "string" ? e.target.value : "";
+      e && e.detail && typeof e.detail.value === "string" ? e.detail.value : "";
     if (value === this.selectedDesignSystem) {
       return;
     }
@@ -690,56 +797,87 @@ class HAXCMSThemePreviewPanel extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
     this._applyPreviewToManifest();
   }
 
-  /**
-   * The design system select (haxtheweb/issues#3350), shown like the
-   * Appearance setting: only for a theme that takes one. The pick previews
-   * live through the site builder, which applies manifest changes.
-   */
-  _renderDesignSystemPicker() {
-    const names = Object.keys(this._designSystems || {});
-    if (names.length === 0 || !themeAcceptsDesignSystems(this.selectedTheme)) {
-      return "";
-    }
-    // a theme that starts on its own system says which one "default" means
-    const themeDefault = themeDefaultDesignSystemTitle(
-      this.selectedTheme,
-      this._designSystems,
+  /** the picked theme's name, as the theme picker shows it */
+  _themeName() {
+    const option = (this.themeOptions || []).find(
+      (o) => o.value === this.selectedTheme,
     );
-    return html`<div class="design-system">
-      <label class="picker-heading" for="design-system"
-        >${this.t.designSystem}</label
-      >
-      <select
-        id="design-system"
-        class="hax-ui-select"
-        aria-describedby="design-system-help"
-        .value=${this.selectedDesignSystem}
-        @change=${this._designSystemValueChanged}
-      >
-        <option value="" ?selected=${this.selectedDesignSystem === ""}>
-          ${
-            themeDefault
-              ? this.t.designSystemThemeDefault.replace(
-                  "{name}",
-                  () => themeDefault,
-                )
-              : this.t.designSystemDefault
-          }
-        </option>
-        ${names.map(
-          (name) =>
-            html`<option
-              value="${name}"
-              ?selected=${this.selectedDesignSystem === name}
-            >
-              ${this._designSystems[name].title || name}
-            </option>`,
-        )}
-      </select>
-      <p class="description" id="design-system-help">
-        ${this.t.designSystemHelp}
-      </p>
-    </div>`;
+    return option ? option.label : this.selectedTheme;
+  }
+
+  /**
+   * the design system the picked theme draws with: the site's pick when the
+   * theme takes one, otherwise the system the theme starts on (DDD when none)
+   */
+  _designSystemTitle() {
+    const name = themeAcceptsDesignSystems(this.selectedTheme)
+      ? this.selectedDesignSystem ||
+        themeDefaultDesignSystem(this.selectedTheme)
+      : "";
+    return designSystemRecord(name, this._designSystems).title;
+  }
+
+  /**
+   * the picked palette in the words the palette picker shows: DDD's palette
+   * names, or "Palette N" under a bridged design system
+   */
+  _paletteName() {
+    if (this.selectedPalette === "") {
+      return this.t.paletteThemeDefault;
+    }
+    const option = getDDDPaletteOptionByValue(this.selectedPalette, "");
+    const number =
+      option && option.dataPalette != null
+        ? option.dataPalette
+        : this.selectedPalette;
+    const bridged =
+      this.selectedDesignSystem &&
+      themeAcceptsDesignSystems(this.selectedTheme);
+    return bridged || !option || !option.label
+      ? this.t.paletteNumber.replace("{number}", () => number)
+      : option.label;
+  }
+
+  /**
+   * Your pages or the Specimen page: the site builder draws the Specimen
+   * page in the theme while store.themePreviewSpecimen is on
+   */
+  _setView(view) {
+    this._view = view;
+    store.themePreviewSpecimen = view === "specimen";
+  }
+
+  /**
+   * Save this look, after the panel asks once: the editor stages the pick in
+   * the Appearance section and saves it (haxcms-site-editor-ui)
+   */
+  _saveLook() {
+    this._confirming = false;
+    this._setView("pages");
+    this.dispatchEvent(
+      new CustomEvent("haxcms-theme-preview-save", {
+        bubbles: true,
+        composed: true,
+        cancelable: true,
+        detail: {
+          theme: this.selectedTheme,
+          palette: this.selectedPalette,
+          designSystem: this.selectedDesignSystem,
+        },
+      }),
+    );
+  }
+
+  /**
+   * the look on the page is now the site's: closing the panel keeps it
+   * instead of putting back the one it opened with
+   */
+  commitPreview() {
+    if (store.manifest && store.manifest.metadata) {
+      this.__snapshotThemeData = this._cloneData(
+        toJS(store.manifest.metadata.theme),
+      );
+    }
   }
 
   _paletteValueChanged(e) {
@@ -758,6 +896,8 @@ class HAXCMSThemePreviewPanel extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
   }
 
   _cancelPreview() {
+    this._setView("pages");
+    this._confirming = false;
     this._restoreSnapshot();
     this.dispatchEvent(
       new CustomEvent("haxcms-theme-preview-cancel", {
@@ -776,6 +916,7 @@ class HAXCMSThemePreviewPanel extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
   }
 
   _openAdminTheme() {
+    this._setView("pages");
     this.dispatchEvent(
       new CustomEvent("haxcms-theme-preview-open-admin", {
         bubbles: true,
@@ -791,74 +932,229 @@ class HAXCMSThemePreviewPanel extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
   }
 
   render() {
+    const takesDesignSystem = themeAcceptsDesignSystems(this.selectedTheme);
+    const view = this._view || "pages";
+    const summary = this.t.lookSummary
+      .replace("{theme}", () => this._themeName())
+      .replace("{designSystem}", () => this._designSystemTitle())
+      .replace("{palette}", () => this._paletteName());
     return html`
       <button
-        class="hax-ui-btn panel-toggle"
+        class="hax-ui-btn panel-show"
         type="button"
+        data-testid="haxcms-theme-preview-panel-show"
         @click=${this._toggleCollapsed}
-        aria-expanded="${this.collapsed ? "false" : "true"}"
+        aria-expanded="false"
       >
-        ${this.collapsed ? this.t.showThemePreview : this.t.hideThemePreview}
+        <simple-icon-lite
+          icon="image:palette"
+          aria-hidden="true"
+        ></simple-icon-lite>
+        ${this.t.themePreview}
       </button>
       <section class="shell" aria-label="${this.t.themePreviewPanel}">
         <header class="header">
-          <h2 class="title">${this.t.themePreview}</h2>
-          <p class="description">${this.t.themePreviewDescription}</p>
-        </header>
-        <div class="content">
-          <div class="picker-column">
-            ${
-              this.loadingThemes
-                ? html`<p class="hax-ui-note status">
-                    ${this.t.loadingThemes}
-                  </p>`
-                : html`<haxcms-theme-picker
-                    class="theme-picker"
-                    mini
-                    .label=${this.t.theme}
-                    .value=${this.selectedTheme}
-                    .showStatusFlags=${false}
-                    .options=${this.themeOptions}
-                    .showAllThemes=${this.showAllThemes}
-                    @value-changed=${this._themeValueChanged}
-                  ></haxcms-theme-picker>`
-            }
+          <div class="title-row">
+            <h2 class="title">${this.t.themePreview}</h2>
+            <button
+              class="hax-ui-btn panel-hide"
+              type="button"
+              data-testid="haxcms-theme-preview-panel-hide"
+              @click=${this._toggleCollapsed}
+              aria-expanded="true"
+            >
+              <simple-icon-lite
+                icon="icons:chevron-right"
+                aria-hidden="true"
+              ></simple-icon-lite>
+              ${this.t.hide}
+            </button>
           </div>
-          <div class="picker-column">
-            ${this._renderDesignSystemPicker()}
-            ${
-              store.platformAllows("palette")
-                ? html`<h3 class="picker-heading">${this.t.palette}</h3>
+          <p class="description">${this.t.themePreviewDescription}</p>
+          <div class="views" role="group" aria-label="${this.t.show}">
+            <button
+              class="hax-ui-btn"
+              type="button"
+              data-testid="haxcms-theme-preview-panel-pages"
+              aria-pressed="${view === "pages" ? "true" : "false"}"
+              @click=${() => this._setView("pages")}
+            >
+              <simple-icon-lite
+                icon="icons:description"
+                aria-hidden="true"
+              ></simple-icon-lite>
+              ${this.t.yourPages}
+            </button>
+            <button
+              class="hax-ui-btn"
+              type="button"
+              data-testid="haxcms-theme-preview-panel-specimen"
+              aria-pressed="${view === "specimen" ? "true" : "false"}"
+              @click=${() => this._setView("specimen")}
+            >
+              <simple-icon-lite
+                icon="editor:format-list-bulleted"
+                aria-hidden="true"
+              ></simple-icon-lite>
+              ${this.t.specimenPage}
+            </button>
+          </div>
+        </header>
+        <div class="sections">
+          <a11y-collapse heading-button icon="hax:admin-chevron" expanded>
+            <span slot="heading"
+              ><span class="group-name">${this.t.theme}</span
+              ><span class="group-pick">${this._themeName()}</span></span
+            >
+            <div class="group">
+              <p class="what">${this.t.themeHelp}</p>
+              ${
+                this.loadingThemes
+                  ? html`<p class="what" role="status">
+                      ${this.t.loadingThemes}
+                    </p>`
+                  : html`<haxcms-theme-picker
+                      class="theme-picker"
+                      mini
+                      .label=${this.t.theme}
+                      .value=${this.selectedTheme}
+                      .showStatusFlags=${false}
+                      .options=${this.themeOptions}
+                      .showAllThemes=${this.showAllThemes}
+                      @value-changed=${this._themeValueChanged}
+                    ></haxcms-theme-picker>`
+              }
+            </div>
+          </a11y-collapse>
+          <a11y-collapse heading-button icon="hax:admin-chevron">
+            <span slot="heading"
+              ><span class="group-name">${this.t.designSystem}</span
+              ><span class="group-pick"
+                >${this._designSystemTitle()}</span
+              ></span
+            >
+            <div class="group">
+              <p class="what">${this.t.designSystemHelp}</p>
+              ${
+                takesDesignSystem
+                  ? html`<haxcms-design-system-picker
+                      .value=${this.selectedDesignSystem}
+                      default-name="${themeDefaultDesignSystem(this.selectedTheme)}"
+                      @value-changed=${this._designSystemPicked}
+                    ></haxcms-design-system-picker>`
+                  : html`<p class="locked">
+                      ${this.t.designSystemLocked
+                        .replace("{theme}", () => this._themeName())
+                        .replace("{designSystem}", () =>
+                          this._designSystemTitle(),
+                        )}
+                    </p>`
+              }
+            </div>
+          </a11y-collapse>
+          ${
+            store.platformAllows("palette")
+              ? html`<a11y-collapse heading-button icon="hax:admin-chevron">
+                  <span slot="heading"
+                    ><span class="group-name">${this.t.palette}</span
+                    ><span class="group-pick"
+                      >${this._paletteName()}</span
+                    ></span
+                  >
+                  <div class="group">
+                    <p class="what">${this.t.paletteHelp}</p>
                     <hax-palette-picker
                       .label=${this.t.palette}
                       .value=${this.selectedPalette}
                       .activeValue=${this.activePalette}
                       .showStatusFlags=${true}
-                      .options=${this._getSupportedPalettesForTheme(
-                        this.selectedTheme,
-                      )}
+                      .options=${this._getSupportedPalettesForTheme(this.selectedTheme)}
                       @value-changed=${this._paletteValueChanged}
-                    ></hax-palette-picker>`
-                : ""
-            }
-          </div>
+                    ></hax-palette-picker>
+                  </div>
+                </a11y-collapse>`
+              : ""
+          }
         </div>
-        <div class="actions">
-          <button
-            class="hax-ui-btn ghost action secondary"
-            type="button"
-            @click=${this._cancelPreview}
-          >
-            ${this.t.cancel}
-          </button>
-          <button
-            class="hax-ui-btn primary action"
-            type="button"
-            @click=${this._openAdminTheme}
-          >
-            ${this.t.openAppearanceSettings}
-          </button>
-        </div>
+        ${
+          this._confirming
+            ? html`<div
+                class="actions"
+                role="group"
+                aria-label="${this.t.saveThisLook}"
+              >
+                <p class="confirm-question">
+                  <strong>${this.t.saveQuestion}</strong> ${summary}
+                  ${this.t.saveQuestionDetail}
+                </p>
+                <button
+                  class="hax-ui-btn action"
+                  type="button"
+                  data-testid="haxcms-theme-preview-panel-keep-looking"
+                  @click=${() => {
+                    this._confirming = false;
+                  }}
+                >
+                  <simple-icon-lite
+                    icon="icons:arrow-back"
+                    aria-hidden="true"
+                  ></simple-icon-lite>
+                  ${this.t.keepLooking}
+                </button>
+                <button
+                  class="hax-ui-btn primary action"
+                  type="button"
+                  data-testid="haxcms-theme-preview-panel-confirm-save"
+                  @click=${this._saveLook}
+                >
+                  <simple-icon-lite
+                    icon="icons:check"
+                    aria-hidden="true"
+                  ></simple-icon-lite>
+                  ${this.t.save}
+                </button>
+              </div>`
+            : html`<div class="actions">
+                <button
+                  class="hax-ui-btn action secondary"
+                  type="button"
+                  data-testid="haxcms-theme-preview-panel-cancel"
+                  @click=${this._cancelPreview}
+                >
+                  <simple-icon-lite
+                    icon="icons:undo"
+                    aria-hidden="true"
+                  ></simple-icon-lite>
+                  ${this.t.cancel}
+                </button>
+                <button
+                  class="hax-ui-btn action"
+                  type="button"
+                  data-testid="haxcms-theme-preview-panel-settings"
+                  @click=${this._openAdminTheme}
+                >
+                  <simple-icon-lite
+                    icon="icons:settings"
+                    aria-hidden="true"
+                  ></simple-icon-lite>
+                  ${this.t.settings}
+                </button>
+                <button
+                  class="hax-ui-btn primary action"
+                  type="button"
+                  data-testid="haxcms-theme-preview-panel-save"
+                  @click=${() => {
+                    this._confirming = true;
+                  }}
+                >
+                  <simple-icon-lite
+                    icon="icons:save"
+                    aria-hidden="true"
+                  ></simple-icon-lite>
+                  ${this.t.saveThisLook}
+                </button>
+              </div>`
+        }
       </section>
     `;
   }

@@ -171,6 +171,13 @@ export const ApplicationAttributeData = {
     23: "Warning",
     24: "Info",
     25: "Success",
+    "palette-1": "Palette color 1",
+    "palette-2": "Palette color 2",
+    "palette-3": "Palette color 3",
+    "palette-4": "Palette color 4",
+    "palette-5": "Palette color 5",
+    "palette-6": "Palette color 6",
+    "palette-7": "Palette color 7",
   },
   accent: {
     0: "Sky Max",
@@ -255,7 +262,21 @@ export const ApplicationAttributeData = {
 // primary / accent options named for what they mean rather than for a DDD
 // color; these labels hold in every design system
 export const DDDMeaningColorOptions = {
-  primary: ["22", "23", "24", "25"],
+  // status colors name a meaning; palette colors name a slot of the active
+  // palette, which every design system fills with its own color
+  primary: [
+    "22",
+    "23",
+    "24",
+    "25",
+    "palette-1",
+    "palette-2",
+    "palette-3",
+    "palette-4",
+    "palette-5",
+    "palette-6",
+    "palette-7",
+  ],
   accent: ["6", "7", "8", "9", "10", "11", "12", "13", "14"],
 };
 
@@ -1530,6 +1551,51 @@ const DDDDataAttributesEnd = css`
     --ddd-theme-primary: var(--ddd-primary-25);
     --ddd-theme-on-primary: var(--ddd-primary-25-on);
     --ddd-theme-bgContrast: var(--ddd-primary-25-on);
+  }
+  /* palette colors as a primary color: the color follows the active palette
+     (and design system), so swapping either restyles the content live. A
+     heading takes a shade of the palette color that keeps 4.5:1 on the page
+     in light and dark. */
+  [data-primary="palette-1"] {
+    --ddd-theme-primary: var(--ddd-palette-color-1);
+    --ddd-theme-on-primary: var(--ddd-palette-text-color-1);
+    --ddd-theme-bgContrast: var(--ddd-palette-text-color-1);
+  }
+  [data-primary="palette-2"] {
+    --ddd-theme-primary: var(--ddd-palette-color-2);
+    --ddd-theme-on-primary: var(--ddd-palette-text-color-2);
+    --ddd-theme-bgContrast: var(--ddd-palette-text-color-2);
+  }
+  [data-primary="palette-3"] {
+    --ddd-theme-primary: var(--ddd-palette-color-3);
+    --ddd-theme-on-primary: var(--ddd-palette-text-color-3);
+    --ddd-theme-bgContrast: var(--ddd-palette-text-color-3);
+  }
+  [data-primary="palette-4"] {
+    --ddd-theme-primary: var(--ddd-palette-color-4);
+    --ddd-theme-on-primary: var(--ddd-palette-text-color-4);
+    --ddd-theme-bgContrast: var(--ddd-palette-text-color-4);
+  }
+  [data-primary="palette-5"] {
+    --ddd-theme-primary: var(--ddd-palette-color-5);
+    --ddd-theme-on-primary: var(--ddd-palette-text-color-5);
+    --ddd-theme-bgContrast: var(--ddd-palette-text-color-5);
+  }
+  [data-primary="palette-6"] {
+    --ddd-theme-primary: var(--ddd-palette-color-6);
+    --ddd-theme-on-primary: var(--ddd-palette-text-color-6);
+    --ddd-theme-bgContrast: var(--ddd-palette-text-color-6);
+  }
+  [data-primary="palette-7"] {
+    --ddd-theme-primary: var(--ddd-palette-color-7);
+    --ddd-theme-on-primary: var(--ddd-palette-text-color-7);
+    --ddd-theme-bgContrast: var(--ddd-palette-text-color-7);
+  }
+  :is(h1, h2, h3, h4, h5, h6)[data-primary^="palette-"] {
+    color: light-dark(
+      color-mix(in oklab, var(--ddd-theme-primary) 50%, #000000),
+      color-mix(in oklab, var(--ddd-theme-primary) 40%, #ffffff)
+    );
   }
 
   /* accent color */

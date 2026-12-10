@@ -2,6 +2,16 @@
   "$comment": "DDD bridge for Adobe Spectrum (Spectrum 2 tokens from @spectrum-css/tokens). Tiers follow elements/d-d-d/design-system/bridge/contract.json. Spectrum's palette is defined per mode (blue-900 is a different color in light and dark), so named DDD colors take the light set as constants (fromMode). Adobe Clean is proprietary and never loaded: type is Source Sans 3 (OFL), the open face Spectrum's own font stack falls back to. Kept as DDD on purpose: state opacities (Spectrum uses state colors), border widths (same values), and heading/body sizes (DDD reading sizes stay).",
   "system": "spectrum",
   "title": "Spectrum",
+  "identity": {
+    "maker": "Adobe",
+    "makerKind": "company",
+    "origin": "official",
+    "purpose": "Adobe's system for its creative and document apps.",
+    "seenIn": "Adobe Express, Acrobat and Creative Cloud.",
+    "icon": "image:brush",
+    "color": "inventOrange",
+    "on": "coalyGray"
+  },
   "prefix": "Spectrum",
   "homepage": "https://spectrum.adobe.com",
   "sources": [

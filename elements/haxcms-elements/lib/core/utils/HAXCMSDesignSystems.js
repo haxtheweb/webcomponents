@@ -46,6 +46,45 @@ export function loadDesignSystemRegistry() {
 }
 
 /**
+ * DDD's own record, shaped like a designSystems.json entry (see
+ * designSystems.schema.json). DDD has no bridge, so it is not in the
+ * registry; pickers list it first as the default. colorValue / onValue are
+ * DDD's beaverBlue and white from d-d-d/design-system/source/tokens.json.
+ */
+export const DDD_DESIGN_SYSTEM = Object.freeze({
+  name: DDD,
+  title: "DDD",
+  homepage:
+    "https://github.com/haxtheweb/webcomponents/tree/main/elements/d-d-d",
+  maker: "HAX",
+  makerKind: "hax",
+  origin: "hax-original",
+  purpose:
+    "HAX's own design system: the tokens every HAX element and theme is built on.",
+  seenIn: "Every HAX site that has not picked another system.",
+  icon: "hax:hax2022",
+  color: "beaverBlue",
+  on: "white",
+  colorValue: "#1e407c",
+  onValue: "#ffffff",
+  licenses: ["Apache-2.0"],
+});
+
+/**
+ * The record for a design system name: the registry entry, or DDD's own
+ * record for "" / "ddd" (and for a name the registry does not list)
+ * @param {String} name
+ * @param {Object} registry loadDesignSystemRegistry() result
+ * @returns {Object}
+ */
+export function designSystemRecord(name, registry) {
+  if (name && name !== DDD && registry && registry[name]) {
+    return registry[name];
+  }
+  return DDD_DESIGN_SYSTEM;
+}
+
+/**
  * The site's design system name from theme metadata, "" for DDD
  * @param {Object} themeData manifest.metadata.theme
  * @returns {String}

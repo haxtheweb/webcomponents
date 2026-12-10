@@ -12,6 +12,7 @@ import {
   writePreference,
 } from "@haxtheweb/utils/lib/user-preferences.js";
 import { buildPageContentHTML } from "./utils/page-content-html.js";
+import { SPECIMEN_HTML } from "./utils/HAXCMSSpecimen.js";
 import { removeEditorArtifacts } from "./utils/editor-artifacts.js";
 import {
   neutralizeStrayScripts,
@@ -1484,6 +1485,7 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
     this.isLoggedIn = false;
     this.previewMode = false;
     this.__disposer = [];
+    this.__specimenShown = false;
     this.queryParams = {};
     this.loading = false;
     this.__imported = {};
@@ -1715,6 +1717,33 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
           .catch(() => {});
       });
     }
+    // Theme Preview's Specimen page: drawn in place of the page while on,
+    // the page again when it goes off. Entering edit mode turns it off, so
+    // the editor only ever opens the page itself.
+    this.__disposer.push(
+      autorun(() => {
+        const specimen = store.themePreviewSpecimen;
+        const editing = store.editMode;
+        Promise.resolve().then(() => {
+          if (specimen && editing) {
+            store.themePreviewSpecimen = false;
+            return;
+          }
+          if (this.__specimenShown !== !!specimen) {
+            this.__specimenShown = !!specimen;
+            if (
+              store.activeItem &&
+              this.__pageContentOwner === store.activeItem.id
+            ) {
+              this._activeItemContentChanged(
+                this.__pageContent,
+                store.activeItem,
+              );
+            }
+          }
+        });
+      }),
+    );
     // Google Analytics consent: whenever the site has a gaID and this
     // visitor has not chosen yet, the hax-consent-gate bar asks. No setting
     // turns this off; the site's loader fetches nothing from Google until
@@ -2080,7 +2109,11 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
         // haxtheweb/issues#3431: the page the server drew already holds
         // this content; it stays (made the same as a fresh insert) instead
         // of being put in again
-        const keptServerContent = this._keepServerContent(store.themeElement);
+        // the Specimen page is drawn instead of the page while Theme
+        // Preview asks for it; store.activeItemContent keeps the page
+        const showSpecimen = !!(store.themePreviewSpecimen && !store.editMode);
+        const keptServerContent =
+          !showSpecimen && this._keepServerContent(store.themeElement);
         if (!keptServerContent) {
           wipeSlot(store.themeElement, "*");
         }
@@ -2102,7 +2135,11 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
           let frag = globalThis.document.implementation
             .createHTMLDocument("")
             .createRange()
-            .createContextualFragment(this.replaceTagReplacement(htmlcontent));
+            .createContextualFragment(
+              this.replaceTagReplacement(
+                showSpecimen ? SPECIMEN_HTML : htmlcontent,
+              ),
+            );
           // createContextualFragment scripts run once connected; encapScript
           // is a string pass, so also drop any script it let through
           neutralizeStrayScripts(frag);

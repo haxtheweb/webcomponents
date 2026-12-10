@@ -28,8 +28,10 @@ import {
   loadDesignSystemRegistry,
   siteDesignSystemName,
   themeAcceptsDesignSystems,
+  themeDefaultDesignSystem,
   themeDefaultDesignSystemTitle,
 } from "./utils/HAXCMSDesignSystems.js";
+import "./ui/haxcms-design-system-picker.js";
 import {
   loadThemeSettingsForm,
   saveThemeSettingsValues,
@@ -155,7 +157,18 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
   connectedCallback() {
     super.connectedCallback();
     this.refreshFromManifest();
-    this._loadThemeRegistry();
+    this.__themesRegistryRequest = this._loadThemeRegistry();
+  }
+
+  /**
+   * Resolves once the theme and design system registries have loaded and
+   * the section has drawn, so a selection applied after it (Theme
+   * Preview's "Save this look") sees every field
+   * @returns {Promise}
+   */
+  async whenReady() {
+    await this.__themesRegistryRequest;
+    await this.updateComplete;
   }
 
   static get styles() {
@@ -316,6 +329,25 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
         /* accent color: the HAX UI select every admin dropdown uses, with a
            swatch of the chosen color; label and description stacked above
            it like the palette field */
+        /* design system: the same picker as Theme Preview, label and
+           description stacked above it like the palette field */
+        .design-system-field {
+          display: flex;
+          flex-direction: column;
+          gap: var(--hax-ui-gap-sm, 4px);
+          min-width: 0;
+        }
+        .design-system-field .label {
+          margin: 0;
+          font-weight: var(--ddd-font-weight-bold, 700);
+          font-size: var(--hax-ui-admin-font-size);
+          color: var(--hax-ui-text);
+        }
+        .design-system-field .help {
+          margin: 0 0 var(--hax-ui-gap-md);
+          font-size: var(--hax-ui-admin-font-size-xs);
+          color: var(--hax-ui-text-muted);
+        }
         .accent-field {
           display: flex;
           flex-direction: column;
@@ -1708,14 +1740,16 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
       ${
         field.property === "manifest-metadata-theme-variables-cssVariable"
           ? this._renderAccentField(field)
-          : html`<simple-fields
-              data-group="${group.key}"
-              .fields="${this._fieldList(field)}"
-              .value="${this._fieldValue(field)}"
-              .schematizer="${HaxSchematizer}"
-              .elementizer="${HaxElementizer}"
-              @value-changed="${this._onFieldValueChanged}"
-            ></simple-fields>`
+          : field.property === "manifest-metadata-theme-designSystem"
+            ? this._renderDesignSystemField(field)
+            : html`<simple-fields
+                data-group="${group.key}"
+                .fields="${this._fieldList(field)}"
+                .value="${this._fieldValue(field)}"
+                .schematizer="${HaxSchematizer}"
+                .elementizer="${HaxElementizer}"
+                @value-changed="${this._onFieldValueChanged}"
+              ></simple-fields>`
       }
     </div>`;
   }
@@ -1733,6 +1767,32 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
   _accentLabel(name) {
     const words = String(name).split("-").join(" ");
     return words.charAt(0).toUpperCase() + words.slice(1);
+  }
+
+  /**
+   * The design system field draws the same picker as Theme Preview: each
+   * system with its icon, maker and origin, and what the picked one is for
+   */
+  _renderDesignSystemField(field) {
+    const key = field.property;
+    const themeElement = this.values["manifest-metadata-theme-element"];
+    return html`<div class="design-system-field">
+      <p class="label">${field.title}</p>
+      ${
+        field.description
+          ? html`<p class="help">${field.description}</p>`
+          : nothing
+      }
+      <haxcms-design-system-picker
+        label="${field.title}"
+        .value="${this._fieldValue(field)[key] || ""}"
+        default-name="${themeDefaultDesignSystem(themeElement)}"
+        @value-changed="${(e) =>
+          this._onFieldValueChanged({
+            detail: { value: { [key]: e.detail.value } },
+          })}"
+      ></haxcms-design-system-picker>
+    </div>`;
   }
 
   /**
