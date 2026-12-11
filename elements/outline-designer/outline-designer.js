@@ -2816,6 +2816,7 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
         ${this._nudgeId === item.id ? this._renderNudge(item, index) : nothing}
         <simple-context-menu
           class="actions-menu"
+          boundary="scroll-parent"
           data-item-index="${index}"
           title="${this.t.pageActions}"
           @simple-context-menu-closed="${this._onMenuClosed}"

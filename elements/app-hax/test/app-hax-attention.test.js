@@ -248,6 +248,43 @@ describe("app-hax-attention (haxtheweb/issues#3172)", () => {
     expect(calls).to.include("getNotifications");
   });
 
+  it("asks once on a dashboard load: signing in waits for the site list", async () => {
+    const saved = {
+      appReady: store.appReady,
+      jwt: store.jwt,
+      appSettings: store.appSettings,
+      manifest: store.manifest,
+    };
+    served = [REVIEW];
+    store.manifest = {};
+    const el = await fixture(html`<app-hax-attention></app-hax-attention>`);
+    try {
+      calls.length = 0;
+      // signed in, site list not loaded yet: no request
+      store.appSettings = {};
+      store.jwt = "a-jwt";
+      store.appReady = true;
+      // the bell reacts a microtask after the store changes
+      await Promise.resolve();
+      await Promise.resolve();
+      expect(el.__waitForSites).to.not.equal(null);
+      expect(calls.filter((c) => c === "getNotifications")).to.have.length(0);
+      // the site list arrives: one request
+      store.manifest = { items: [site("a")] };
+      await waitUntil(() => el.items.length === 1, "items loaded");
+      // the wait for the site list was cancelled, so nothing asks again
+      expect(el.__waitForSites).to.equal(null);
+      expect(calls.filter((c) => c === "getNotifications")).to.have.length(1);
+      expect(el.items.map((i) => i.id)).to.deep.equal([REVIEW.id]);
+    } finally {
+      el.remove();
+      store.appReady = saved.appReady;
+      store.jwt = saved.jwt;
+      store.appSettings = saved.appSettings;
+      store.manifest = saved.manifest;
+    }
+  });
+
   it("counts everything that counts, in the worst tone; tips don't count", async () => {
     const el = await bell([FIX, REVIEW, WELCOME, TIP]);
     expect(badge(el).getAttribute("data-tone")).to.equal("error");
