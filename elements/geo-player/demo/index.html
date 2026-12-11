@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, minimum-scale=1, initial-scale=1, user-scalable=yes">
+    <title>geo-player demo</title>
+    <script src="../../../node_modules/@haxtheweb/deduping-fix/deduping-fix.js"></script>
+    <script type="module">
+      import '../geo-player.js';
+    </script>
+    <style>
+      body { max-width: 720px; margin: 0 auto; padding: 16px; }
+      geo-player { margin-bottom: 24px; }
+    </style>
+  </head>
+  <body>
+    <h2>KMZ file</h2>
+    <geo-player source="files/lesson21.kmz" label="Lesson 2.1 cave sites">
+      <p>Placemarks for the caves covered in this lesson.</p>
+    </geo-player>
+    <h2>Type set explicitly</h2>
+    <geo-player source="files/route" type="gpx" label="Walking route"></geo-player>
+    <h2>No file yet</h2>
+    <geo-player label="Map to come"></geo-player>
+  </body>
+</html>

@@ -1,0 +1,79 @@
+{
+  "api": "1",
+  "canScale": true,
+  "canEditSource": true,
+  "type": "element",
+  "gizmo": {
+    "title": "Map file",
+    "description": "Shows a map data file (KMZ or KML from Google Earth) with a download link. The interactive map is coming.",
+    "icon": "maps:map",
+    "color": "green",
+    "tags": ["Media", "map", "kmz", "kml", "google earth"],
+    "handles": [
+      {
+        "type": "geo",
+        "type_exclusive": true,
+        "source": "source",
+        "title": "label"
+      }
+    ],
+    "meta": {
+      "author": "HAXTheWeb core team"
+    }
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Map file",
+        "description": "Upload or link a .kmz or .kml file.",
+        "inputMethod": "haxupload",
+        "noCamera": true,
+        "noVoiceRecord": true,
+        "required": true
+      },
+      {
+        "property": "label",
+        "title": "Map name",
+        "description": "Shown as the map's heading and read by screen readers.",
+        "inputMethod": "textfield",
+        "required": false
+      },
+      {
+        "slot": "",
+        "title": "Description",
+        "description": "What the map shows.",
+        "inputMethod": "textarea",
+        "required": false
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "File format",
+        "description": "Leave as Automatic to read it from the file name.",
+        "inputMethod": "select",
+        "options": {
+          "": "Automatic",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  },
+  "saveOptions": {
+    "wipeSlot": false,
+    "unsetAttributes": []
+  },
+  "demoSchema": [
+    {
+      "tag": "geo-player",
+      "properties": {
+        "label": "Map"
+      },
+      "content": ""
+    }
+  ]
+}
