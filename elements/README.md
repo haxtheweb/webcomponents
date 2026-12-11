@@ -3,7 +3,7 @@
 <!-- GENERATED FILE: do not edit by hand. Run `yarn run elements-readme` -->
 <!-- Descriptions come from each element's package.json; edit them there. -->
 
-Every element in this monorepo (262 packages). Browse them live with `yarn gallery`, or open an element's folder for its own README.
+Every element in this monorepo (263 packages). Browse them live with `yarn gallery`, or open an element's folder for its own README.
 
 | Element | Description | Package | Demo |
 | --- | --- | --- | --- |
@@ -82,6 +82,7 @@ Every element in this monorepo (262 packages). Browse them live with `yarn galle
 | [fullscreen-behaviors](./fullscreen-behaviors/) | Mixin that lets an element toggle into and out of fullscreen mode | `@haxtheweb/fullscreen-behaviors` |  |
 | [future-terminal-text](./future-terminal-text/) | cyberpunk 2077 inspired text for robots presentation | `@haxtheweb/future-terminal-text` | [demo](./future-terminal-text/demo/) |
 | [future-traveler-ar](./future-traveler-ar/) | Put on the Future Traveler hat and goggles in front of your camera and HAX sees it: goggles mode follows the goggles | `@haxtheweb/future-traveler-ar` | [demo](./future-traveler-ar/demo/) |
+| [geo-player](./geo-player/) | Plays map data files (KMZ, KML) in HAX, with a download link | `@haxtheweb/geo-player` | [demo](./geo-player/demo/) |
 | [git-corner](./git-corner/) | display a quick link with styling to a repo to help with contributions | `@haxtheweb/git-corner` | [demo](./git-corner/demo/) |
 | [github-preview](./github-preview/) | A simple element that displays information about a github repository. | `@haxtheweb/github-preview` | [demo](./github-preview/demo/) |
 | [glossy-portfolio-theme](./glossy-portfolio-theme/) | Webcomponent glossy-portfolio-theme following hax / open-wc recommendations | `@haxtheweb/glossy-portfolio-theme` | [demo](./glossy-portfolio-theme/demo/) |

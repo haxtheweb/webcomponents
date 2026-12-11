@@ -1883,6 +1883,16 @@
       "tags": []
     },
     {
+      "tag": "geo-player",
+      "title": "Geo Player",
+      "description": "Plays map data files (KMZ, KML, later GeoJSON and GPX) from a site Placeholder release (haxtheweb/issues#3528): the attributes below are the element's lasting front-end API, so content written now (by authors or by migration scripts) keeps working when the map viewer lands. Until then it shows th...",
+      "package": "@haxtheweb/geo-player",
+      "import": "@haxtheweb/geo-player/geo-player.js",
+      "type": "element",
+      "haxCapable": true,
+      "tags": ["Media", "map", "kmz", "kml", "google earth"]
+    },
+    {
       "tag": "git-corner",
       "title": "",
       "description": "display a quick link with styling to a repo to help with contributions",

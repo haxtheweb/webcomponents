@@ -1,8 +1,8 @@
 {
   "_meta": {
-    "elementsScanned": 273,
-    "elementsWithTranslations": 193,
-    "translationFilesFound": 54077,
+    "elementsScanned": 274,
+    "elementsWithTranslations": 194,
+    "translationFilesFound": 54078,
     "languagesSupported": [
       "af",
       "am",
@@ -481,6 +481,7 @@
     "full-width-image": 1,
     "full-width-image.haxProperties": 0,
     "future-traveler-ar": 1,
+    "geo-player": 3,
     "github-preview": 1,
     "github-preview.haxProperties": 0,
     "github-rpg-contributors": 1,

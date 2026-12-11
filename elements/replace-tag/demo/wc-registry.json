@@ -169,6 +169,7 @@
   "future-terminal-text": "@haxtheweb/future-terminal-text/future-terminal-text.js",
   "future-terminal-text-lite": "@haxtheweb/future-terminal-text/lib/future-terminal-text-lite.js",
   "future-traveler-ar": "@haxtheweb/future-traveler-ar/future-traveler-ar.js",
+  "geo-player": "@haxtheweb/geo-player/geo-player.js",
   "git-corner": "@haxtheweb/git-corner/git-corner.js",
   "github-preview": "@haxtheweb/github-preview/github-preview.js",
   "github-rpg-contributors": "@haxtheweb/github-preview/lib/github-rpg-contributors.js",
