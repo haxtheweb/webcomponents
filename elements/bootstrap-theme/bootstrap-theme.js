@@ -90,6 +90,19 @@ class BootstrapTheme extends HAXCMSThemeParts(
         /* var declaration and default styles */
         :host {
           color-scheme: light;
+          /* list markers on Bootstrap's body grays (and its remapped
+             palette colors): the palette's marker mixed toward the text
+             color keeps 3:1 there */
+          --ddd-palette-marker-on-surface: color-mix(
+            in oklab,
+            var(--ddd-palette-marker) 70%,
+            currentColor
+          );
+          --ddd-palette-secondary-on-surface: color-mix(
+            in oklab,
+            var(--ddd-palette-secondary) 70%,
+            currentColor
+          );
           /* Bootstrap's rgb channel variables differ between its light and
              dark modes in a way light-dark() can't express, so the bridge
              leaves them out; the adopted Bootstrap component CSS reads them

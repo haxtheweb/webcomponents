@@ -17,6 +17,7 @@ import {
 import "@haxtheweb/simple-colors-shared-styles/simple-colors-shared-styles.js";
 import "@haxtheweb/anchor-behaviors/anchor-behaviors.js";
 import { applyFromStore } from "./utils/storeApply.js";
+import { pageOrSpecimen } from "./utils/HAXCMSSpecimen.js";
 // Learner progress (the learner profile, xAPI statements and the vocabulary
 // they bring, ~28 KB gzipped) is course and education work: a theme opts in
 // with HAXCMSLearnerProgressMixin (core/utils/HAXCMSLearnerProgressMixin.js)
@@ -301,7 +302,9 @@ const HAXCMSTheme = function (SuperClass) {
           let frag = globalThis.document.implementation
             .createHTMLDocument("")
             .createRange()
-            .createContextualFragment(store.activeItemContent);
+            .createContextualFragment(
+              pageOrSpecimen(store.activeItemContent, store),
+            );
           // see haxcms-site-builder: scripts in this fragment would run
           neutralizeStrayScripts(frag);
           // security: same sanitizing pass as the site builder's own insert

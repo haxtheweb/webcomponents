@@ -135,7 +135,11 @@ class TerribleProductionzThemes extends HAXCMSRememberRoute(
       css`
         :host {
           display: block;
-          color-scheme: light dark;
+          /* the page is dark in both modes: !important so the page's
+             body.light-mode rule on the theme element can't turn it light,
+             which would give the content's light-dark() colors (palette
+             markers, headings) their light-page values on a dark page */
+          color-scheme: only dark !important;
           --simple-tooltip-background: #000000;
           --simple-tooltip-opacity: 1;
           --simple-tooltip-text-color: #ffffff;

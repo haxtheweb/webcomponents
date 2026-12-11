@@ -2358,26 +2358,39 @@ const DDDResetEnd = css`
     padding-inline-start: var(--ddd-spacing-16);
   }
   /* markers: palette, then theme primary; a list that picks its own
-     data-primary keeps it */
+     data-primary keeps it. A theme whose page is not the plain DDD page
+     (a tinted or gray surface) sets --ddd-palette-marker-on-surface and
+     --ddd-palette-secondary-on-surface, usually the palette role mixed
+     toward currentColor, so markers keep 3:1 on that surface and still
+     follow the palette. */
   ul li::marker {
     color: var(
       --lowContrast-override,
       var(
-        --ddd-palette-marker,
-        var(--ddd-theme-primary, var(--ddd-theme-default-skyBlue))
+        --ddd-palette-marker-on-surface,
+        var(
+          --ddd-palette-marker,
+          var(--ddd-theme-primary, var(--ddd-theme-default-skyBlue))
+        )
       )
     );
   }
   ol li::marker {
-    color: var(--lowContrast-override, var(--ddd-palette-marker, inherit));
+    color: var(
+      --lowContrast-override,
+      var(--ddd-palette-marker-on-surface, var(--ddd-palette-marker, inherit))
+    );
   }
   ul li li::marker,
   ol li li::marker {
     color: var(
       --lowContrast-override,
       var(
-        --ddd-palette-secondary,
-        var(--ddd-theme-primary, var(--ddd-theme-default-skyBlue))
+        --ddd-palette-secondary-on-surface,
+        var(
+          --ddd-palette-secondary,
+          var(--ddd-theme-primary, var(--ddd-theme-default-skyBlue))
+        )
       )
     );
   }
@@ -3296,7 +3309,11 @@ export const DDDPaletteStyles = css`
     --ddd-palette-accent: var(--ddd-palette-color-3);
     --ddd-palette-accent-ink: var(--ddd-palette-text-color-3);
     --ddd-palette-marker: var(--ddd-palette-color-3);
-    --ddd-palette-secondary: var(--ddd-palette-color-2);
+    /* nested list markers: the dark-mode color keeps 3:1 on a dark page */
+    --ddd-palette-secondary: light-dark(
+      var(--ddd-palette-color-2),
+      var(--ddd-palette-color-4)
+    );
     --ddd-palette-chip: var(--ddd-palette-color-3);
     --ddd-palette-chip-ink: var(--ddd-palette-text-color-3);
     --ddd-palette-tint: light-dark(
@@ -3608,7 +3625,11 @@ export const DDDPaletteStyles = css`
       var(--ddd-palette-color-3),
       var(--ddd-palette-color-5)
     );
-    --ddd-palette-secondary: var(--ddd-palette-color-4);
+    /* nested list markers: the dark-mode color keeps 3:1 on a dark page */
+    --ddd-palette-secondary: light-dark(
+      var(--ddd-palette-color-4),
+      var(--ddd-palette-color-6)
+    );
     --ddd-palette-chip: light-dark(
       var(--ddd-palette-color-3),
       var(--ddd-palette-color-5)
@@ -3759,7 +3780,11 @@ export const DDDPaletteStyles = css`
     --ddd-palette-accent: var(--ddd-palette-color-3);
     --ddd-palette-accent-ink: var(--ddd-palette-text-color-3);
     --ddd-palette-marker: var(--ddd-palette-color-3);
-    --ddd-palette-secondary: var(--ddd-palette-color-7);
+    /* nested list markers: the dark-mode color keeps 3:1 on a dark page */
+    --ddd-palette-secondary: light-dark(
+      var(--ddd-palette-color-7),
+      var(--ddd-palette-color-2)
+    );
     --ddd-palette-chip: var(--ddd-palette-color-3);
     --ddd-palette-chip-ink: var(--ddd-palette-text-color-3);
     --ddd-palette-tint: light-dark(
@@ -4271,7 +4296,11 @@ export const DDDPaletteStyles = css`
     --ddd-palette-accent: var(--ddd-palette-color-3);
     --ddd-palette-accent-ink: var(--ddd-palette-text-color-3);
     --ddd-palette-marker: var(--ddd-palette-color-3);
-    --ddd-palette-secondary: var(--ddd-palette-color-6);
+    /* nested list markers: the dark-mode color keeps 3:1 on a dark page */
+    --ddd-palette-secondary: light-dark(
+      var(--ddd-palette-color-6),
+      var(--ddd-palette-color-2)
+    );
     --ddd-palette-chip: var(--ddd-palette-color-3);
     --ddd-palette-chip-ink: var(--ddd-palette-text-color-3);
     --ddd-palette-tint: light-dark(

@@ -977,7 +977,10 @@ class VhsBlogTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
           --vhs-neon: #ff4fa3;
           --vhs-neon-glow: rgba(255, 79, 163, 0.55);
           display: block;
-          color-scheme: only dark;
+          /* dark by design: !important so the page's body.light-mode rule on
+             the theme element can't turn it light, which would give the
+             content's light-dark() colors their light-page values */
+          color-scheme: only dark !important;
           color: var(--vhs-ink);
           background-color: var(--vhs-room);
           font-family: "Archivo", var(--ddd-font-primary), sans-serif;

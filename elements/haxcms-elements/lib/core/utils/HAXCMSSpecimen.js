@@ -80,3 +80,18 @@ export const SPECIMEN_HTML = `
   &lt;li&gt;Lists are made of items&lt;/li&gt;
 &lt;/ul&gt;</code></pre>
 `;
+
+/**
+ * What a theme draws for the page: the Specimen while Theme Preview asks for
+ * it and nobody is editing, otherwise the page itself. Every place that
+ * fills a theme with the page goes through this, so a theme swapped in
+ * during Theme Preview gets the Specimen too.
+ * @param {String} pageHTML the page's own content
+ * @param {Object} siteStore the HAXcms store
+ * @returns {String}
+ */
+export function pageOrSpecimen(pageHTML, siteStore) {
+  return siteStore && siteStore.themePreviewSpecimen && !siteStore.editMode
+    ? SPECIMEN_HTML
+    : pageHTML;
+}
