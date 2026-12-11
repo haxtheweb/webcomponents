@@ -2,7 +2,7 @@
   "_meta": {
     "elementsScanned": 273,
     "elementsWithTranslations": 193,
-    "translationFilesFound": 54076,
+    "translationFilesFound": 54077,
     "languagesSupported": [
       "af",
       "am",
@@ -545,6 +545,7 @@
     "haxcms-browser-settings": 1,
     "haxcms-content-admin-dialog": 1,
     "haxcms-darkmode-toggle": 1,
+    "haxcms-design-system-picker": 3,
     "haxcms-editor-settings-dialog-ui": 1,
     "haxcms-files-admin-dialog": 1,
     "haxcms-goggles": 1,

@@ -319,6 +319,7 @@
   "haxcms-allowed-blocks-ui": "@haxtheweb/haxcms-elements/lib/core/ui/haxcms-allowed-blocks-ui.js",
   "haxcms-appearance-switcher": "@haxtheweb/haxcms-elements/lib/core/ui/haxcms-appearance-switcher.js",
   "haxcms-browser-settings": "@haxtheweb/haxcms-elements/lib/core/ui/haxcms-browser-settings.js",
+  "haxcms-design-system-picker": "@haxtheweb/haxcms-elements/lib/core/ui/haxcms-design-system-picker.js",
   "haxcms-editor-settings-dialog-ui": "@haxtheweb/haxcms-elements/lib/core/ui/haxcms-editor-settings-dialog-ui.js",
   "haxcms-goggles-voice": "@haxtheweb/haxcms-elements/lib/core/ui/haxcms-goggles-voice.js",
   "haxcms-goggles": "@haxtheweb/haxcms-elements/lib/core/ui/haxcms-goggles.js",

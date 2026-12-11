@@ -2959,6 +2959,16 @@
       "tags": []
     },
     {
+      "tag": "haxcms-design-system-picker",
+      "title": "",
+      "description": "One row per design system a site can pick: its icon on its color, its title, who makes it and whether it is an official system or one made by HAX (designSystems.json, see designSystems.schema.json). The picked row also says what the system is for and where people already see it, so a site owner k...",
+      "package": "@haxtheweb/haxcms-elements",
+      "import": "@haxtheweb/haxcms-elements/lib/core/ui/haxcms-design-system-picker.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
       "tag": "haxcms-dev-theme",
       "title": "",
       "description": "A theme intended as the starting point to fork from and build new themes for HAXCMS which allows you to build things that just work using JSON Outline Schema as it's \"backend\" and then IF hax is around it'll show up :)",
