@@ -2348,7 +2348,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
           );
     store.toast(message, 15000, {
       fire: true,
-      hat: "save",
+      hat: "edit",
       tone: "info",
       slot: actions,
     });
@@ -2469,7 +2469,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     store.toast(
       this.t.restoredUnsavedEdits.replace("{title}", () => title),
       4000,
-      { fire: true, hat: "save", tone: "info" },
+      { fire: true, hat: "edit", tone: "info" },
     );
   }
   /**
