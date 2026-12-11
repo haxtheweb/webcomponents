@@ -1700,6 +1700,17 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
         if (parts[1] == "pdf") {
           return "pdf";
         }
+        // map data files (geo-player); checked before zip, which a KMZ is
+        if (
+          [
+            "vnd.google-earth.kmz",
+            "vnd.google-earth.kml+xml",
+            "geo+json",
+            "gpx+xml",
+          ].includes(parts[1])
+        ) {
+          return "geo";
+        }
         if (["zip", "gzip", "x-tar"].includes(parts[1])) {
           return "archive";
         }
@@ -1757,6 +1768,9 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
         source.indexOf(".htm") !== -1
       ) {
         return "html";
+      } else if (/\.(kmz|kml|geojson|gpx)(?![a-z0-9])/.test(source)) {
+        // map data files (geo-player)
+        return "geo";
       } else if (source.indexOf(".pptx") !== -1) {
         // .pptx must be checked BEFORE the .ppt substring so it returns
         // "pptx" instead of falling through to "document" via .ppt.

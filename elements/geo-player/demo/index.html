@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="Description" content="Demonstration for geo-player">
+  <style>
+    :root, html, body {
+      margin: var(--ddd-spacing-0);
+      padding: var(--ddd-spacing-0);
+    }
+    #demo {
+      margin: var(--ddd-spacing-2);
+    }
+  </style>
+  <title>geo-player</title>
+</head>
+
+<body>
+  <div id="demo">
+    <h1>geo-player</h1>
+    <demo-snippet>
+      <template>
+        <geo-player source="files/lesson21.kmz" label="Lesson 2.1 cave sites">
+          <p>Placemarks for the caves covered in this lesson.</p>
+        </geo-player>
+        <geo-player source="files/route" type="gpx" label="Walking route"></geo-player>
+        <geo-player label="Map to come"></geo-player>
+      </template>
+    </demo-snippet>
+  </div>
+  <script type="module" src="../geo-player.js"></script>
+  <script type="module">
+    import "@haxtheweb/demo-snippet/demo-snippet.js";
+  </script>
+</body>
+</html>

@@ -67,9 +67,36 @@ describe("hax-store helper methods", () => {
         "document",
       );
     });
+
+    it("returns geo for map data types, even though a KMZ is a zip", () => {
+      expect(
+        HAXStore.mimeTypeToGizmoType("application/vnd.google-earth.kmz"),
+      ).to.equal("geo");
+      expect(
+        HAXStore.mimeTypeToGizmoType("application/vnd.google-earth.kml+xml"),
+      ).to.equal("geo");
+      expect(HAXStore.mimeTypeToGizmoType("application/geo+json")).to.equal(
+        "geo",
+      );
+      expect(HAXStore.mimeTypeToGizmoType("application/zip")).to.equal(
+        "archive",
+      );
+    });
   });
 
   describe("guessGizmoType", () => {
+    it("returns geo for map data files", () => {
+      ["tour.kmz", "TOUR.KML", "files/route.gpx", "data.geojson?v=1"].forEach(
+        (source) => {
+          expect(HAXStore.guessGizmoType({ source })).to.equal("geo", source);
+        },
+      );
+      // not a map file: only the extension counts
+      expect(HAXStore.guessGizmoType({ source: "kmz-notes.pdf" })).to.equal(
+        "pdf",
+      );
+    });
+
     it("returns audio for .mp3", () => {
       expect(HAXStore.guessGizmoType({ source: "file.mp3" })).to.equal("audio");
     });

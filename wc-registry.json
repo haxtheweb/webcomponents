@@ -167,6 +167,7 @@
   "full-width-image": "@haxtheweb/full-width-image/full-width-image.js",
   "fullscreen-behaviors": "@haxtheweb/fullscreen-behaviors/fullscreen-behaviors.js",
   "future-terminal-text": "@haxtheweb/future-terminal-text/future-terminal-text.js",
+  "geo-player": "@haxtheweb/geo-player/geo-player.js",
   "future-terminal-text-lite": "@haxtheweb/future-terminal-text/lib/future-terminal-text-lite.js",
   "future-traveler-ar": "@haxtheweb/future-traveler-ar/future-traveler-ar.js",
   "git-corner": "@haxtheweb/git-corner/git-corner.js",
