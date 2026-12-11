@@ -2,7 +2,7 @@
 
 A HAXcms marketing theme, first built for the haxtheweb.org site and open to anyone. It draws a header with the site's logo, name and top-level pages, a band in the palette's lead color that carries the page title, a wide content column for section blocks, a live style switcher and a footer that lists every page. Band, buttons, edges and shadows all follow the site's palette, and the chrome reads only DDD tokens, so any bridged design system fits.
 
-What is particular to one site (logo, art, eyebrow line, payoff line, network bar) comes from that site's theme variables, not from the theme.
+What is particular to one site comes from that site: its pictures, button labels and network bar from theme variables, and what it writes (the eyebrow line, payoff line, footer links, copyright and license lines) from region content ([haxtheweb/issues#3531](https://github.com/haxtheweb/issues/issues/3531)).
 
 ## What ships in the package
 
@@ -34,10 +34,7 @@ On a HAXcms site, pick **HAX marketing** in the appearance settings, or set the 
   "designSystem": "future-traveler",
   "variables": {
     "cta": "Start building",
-    "eyebrow": "Free. Open. Yours to keep.",
-    "heroAction": "Pick a starter",
-    "payoff": "Every era had its tools. This one's yours.",
-    "legal": "Apache-2.0, the whole stack."
+    "heroAction": "Pick a starter"
   }
 }
 ```
@@ -48,17 +45,12 @@ All variables are optional. A site that sets none gets the header, the title ban
 | --- | --- |
 | `palette` | A DDD palette for the band, buttons, edges and shadows |
 | `cta` | A button in the header that goes to the home page |
-| `eyebrow` | A small line over the title on the home page |
 | `heroAction` | A button under the home title that scrolls to the first `hax-use-case-picker`, or to the content |
 | `logos` | `[{ src, alt }]`: the header logo, flipping to the next form on click |
 | `art` | The round picture on the home page, flipping on click. Each entry is a picture `{ src, alt }`, a character `{ character, alt }` or a callout `{ callout, site, alt }` |
 | `screens` | `[{ src, alt, name, tags }]`: a second picture over the art, with its name and tags under it |
 | `stickers` | `[{ src, alt }]`: the picture beside the title on other pages. Each page starts on a different one, and a click flips to the next (`sticker`, one address, still works) |
 | `remixStories` | `[{ story, about }]`: story buttons shown in the remix panel |
-| `copyright` | The copyright line in the footer |
-| `footerLinks` | `[{ label, url }]`: a last footer column of outside links |
-| `payoff` | A line at the top of the footer |
-| `legal` | A line at the bottom of the footer |
 | `network` | `"hax"` adds the HAX network bar above the header |
 | `networkCurrent` | Which property the network bar marks as this site: `web` (the default), `cloud`, `try`, `learn` or `elements` |
 | `eraPalette` | `true`: the palette follows the Future Traveler. While he is in another era the site takes that era's colors, and its own `palette` comes back when he returns to today. The era is the one every HAX surface shares (the goggles, the network bar, the cheat codes), and every site under hax.cloud shares it too |
@@ -66,6 +58,19 @@ All variables are optional. A site that sets none gets the header, the title ban
 | `remix` | `false` hides the Remix button (shown by default) |
 
 `designSystem` is optional too. Leave it out for plain DDD.
+
+### Regions
+
+What a site writes is region content ([haxtheweb/issues#3408](https://github.com/haxtheweb/issues/issues/3408)), edited in place like any region:
+
+| Region | Where | haxtheweb.org puts there |
+| --- | --- | --- |
+| `header` | In the title band, above the title | The eyebrow line, on the home page only |
+| `contentTop` | Above the page content | |
+| `footerSecondary` | The top of the footer, in large type | The payoff line |
+| `footerPrimary` | The bottom of the footer: lists of links run in a row, then lines | Outside links, copyright and license lines |
+
+The `eyebrow`, `payoff`, `footerLinks`, `copyright` and `legal` theme variables are no longer read.
 
 ## Make a theme from this one
 

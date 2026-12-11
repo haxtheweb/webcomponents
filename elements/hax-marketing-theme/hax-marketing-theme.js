@@ -43,8 +43,12 @@ import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
  * links, a back to top button, and a footer with every page. Band, buttons,
  * edges and shadows all follow the site's palette, and the chrome reads only
  * --ddd-* tokens, so any design system fits. What is particular to a site
- * (logo, art, eyebrow, payoff line, footer links, network bar) comes from the
- * site's theme variables, not from this file.
+ * (logo, art, network bar, button labels) comes from the site's theme
+ * variables, not from this file; what a site writes is region content
+ * (haxtheweb/issues#3408): `header` sits in the band above the page title
+ * (haxtheweb.org's eyebrow line, on its home page), `contentTop` above the
+ * page content, `footerSecondary` opens the footer (its payoff line) and
+ * `footerPrimary` closes it (links, copyright and license lines).
  *
  * @title HAX marketing
  * @haxcms-theme-category Website, Landing page
@@ -104,7 +108,6 @@ class HaxMarketingTheme extends HAXCMSThemeParts(
       previous: "Previous",
       next: "Next",
       pages: "Previous and next page",
-      footerLinks: "More",
       eraLogo: "HAX: the Future Traveler in {era}. Send him to the next era",
     };
     // no I18NMixin in this class chain, so register with the store directly
@@ -712,7 +715,8 @@ class HaxMarketingTheme extends HAXCMSThemeParts(
           color: var(--on-night);
           padding: var(--ddd-spacing-1) var(--ddd-spacing-0);
         }
-        .eyebrow {
+        .eyebrow,
+        site-region[name="header"] p {
           font-family: var(--ddd-font-navigation, var(--ddd-font-primary));
           font-size: var(--ddd-font-size-4xs);
           font-weight: var(--ddd-font-weight-bold);
@@ -929,7 +933,7 @@ class HaxMarketingTheme extends HAXCMSThemeParts(
           padding-top: var(--ddd-spacing-10);
           padding-bottom: var(--ddd-spacing-10);
         }
-        .payoff {
+        site-region[name="footerSecondary"] p {
           font-family: var(--ddd-font-heading, var(--ddd-font-primary));
           font-weight: var(--ddd-font-weight-black);
           font-size: clamp(
@@ -973,13 +977,22 @@ class HaxMarketingTheme extends HAXCMSThemeParts(
           outline: var(--ddd-border-size-md) solid var(--on-night);
           outline-offset: var(--ddd-spacing-1);
         }
-        .legal {
+        /* the footer's last region: links in a row, then copyright and license lines */
+        site-region[name="footerPrimary"] {
+          display: block;
+          margin-top: var(--ddd-spacing-8);
+        }
+        site-region[name="footerPrimary"] ul {
+          display: flex;
+          flex-direction: row;
+          flex-wrap: wrap;
+          gap: var(--ddd-spacing-0) var(--ddd-spacing-6);
+          margin-bottom: var(--ddd-spacing-6);
+        }
+        site-region[name="footerPrimary"] p {
           font-size: var(--ddd-font-size-4xs);
           line-height: var(--ddd-lh-150);
-          margin: var(--ddd-spacing-8) var(--ddd-spacing-0) var(--ddd-spacing-0);
-        }
-        .legal + .legal {
-          margin-top: var(--ddd-spacing-1);
+          margin: var(--ddd-spacing-1) var(--ddd-spacing-0) var(--ddd-spacing-0);
         }
 
         @media (max-width: 820px) {
@@ -1225,11 +1238,7 @@ class HaxMarketingTheme extends HAXCMSThemeParts(
       >
         <div class="inner">
           <div>
-            ${
-              isHome && v.eyebrow
-                ? html`<p class="eyebrow">${v.eyebrow}</p>`
-                : ``
-            }
+            <site-region name="header"></site-region>
             ${
               parent
                 ? html`<p class="crumb">
@@ -1344,7 +1353,6 @@ class HaxMarketingTheme extends HAXCMSThemeParts(
       : v.sticker
         ? [{ src: v.sticker, alt: "" }]
         : [];
-    const links = Array.isArray(v.footerLinks) ? v.footerLinks : [];
     const stories = Array.isArray(v.remixStories) ? v.remixStories : [];
     return html`
       <a class="skip-link" href="#contentcontainer">${this.t.skipToContent}</a>
@@ -1511,7 +1519,7 @@ class HaxMarketingTheme extends HAXCMSThemeParts(
       <scroll-button ?hidden="${!this._deep}"></scroll-button>
       <footer>
         <div class="inner">
-          ${v.payoff ? html`<p class="payoff">${v.payoff}</p>` : ``}
+          <site-region name="footerSecondary"></site-region>
           <div class="cols">
             <div>
               <h2>
@@ -1545,25 +1553,7 @@ class HaxMarketingTheme extends HAXCMSThemeParts(
                   </div>
                 `,
               )}
-            ${
-              links.length
-                ? html`<div>
-                    <h2>${this.t.footerLinks}</h2>
-                    <ul>
-                      ${links.map((link) =>
-                        /^https?:\/\//.test(`${link.url}`)
-                          ? html`<li>
-                              <a href="${link.url}">${link.label}</a>
-                            </li>`
-                          : ``,
-                      )}
-                    </ul>
-                  </div>`
-                : ``
-            }
           </div>
-          ${v.copyright ? html`<p class="legal">${v.copyright}</p>` : ``}
-          ${v.legal ? html`<p class="legal">${v.legal}</p>` : ``}
           <site-region name="footerPrimary"></site-region>
         </div>
       </footer>

@@ -4,9 +4,9 @@ import {
   forceThemeReveal,
   lockLightColorScheme,
 } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSThemeA11yTestHelpers.js";
+import "@haxtheweb/ecosystem-web/ecosystem-web.js";
+import "@haxtheweb/simple-cta/simple-cta.js";
 import "../ecosystem-theme.js";
-
-const tick = (ms) => new Promise((r) => setTimeout(r, ms || 60));
 
 const MANIFEST = {
   title: "hax.cloud",
@@ -14,14 +14,8 @@ const MANIFEST = {
     site: { name: "hax-cloud", domain: "https://hax.cloud" },
     theme: {
       element: "ecosystem-theme",
-      variables: {
-        ecosystemSrc: "about:blank",
-        footerNote: "Built from PRAW.",
-        welcome: {
-          title: "Everything in HAX is connected",
-          text: "One web.",
-        },
-      },
+      variables: { network: "hax" },
+      regions: {},
     },
   },
   items: [
@@ -56,31 +50,108 @@ const MANIFEST = {
   ],
 };
 
+// hax.cloud's region records: the greeting on the home page, the web on
+// every page, a footer line (haxtheweb/issues#3531)
+const RECORDS = [
+  {
+    id: "welcome",
+    title: "Welcome",
+    location: "regions/welcome.html",
+    order: 0,
+    metadata: { region: "contentTop", visibility: "page", page: "home" },
+  },
+  {
+    id: "web",
+    title: "Ecosystem web",
+    location: "regions/web.html",
+    order: 1,
+    metadata: { region: "contentTop", visibility: "everywhere", page: null },
+  },
+  {
+    id: "footer",
+    title: "Footer",
+    location: "regions/footer.html",
+    order: 0,
+    metadata: { region: "footerPrimary", visibility: "everywhere", page: null },
+  },
+];
+const FILES = {
+  "_config/regions/welcome.html":
+    '<p data-eyebrow="">Welcome</p><h2>Everything in HAX is connected</h2><p>One web.</p><p><simple-cta link="growth" label="Watch HAX grow"></simple-cta></p>',
+  "_config/regions/web.html":
+    '<ecosystem-web src="about:blank"></ecosystem-web>',
+  "_config/regions/footer.html": "<p>Built from PRAW.</p>",
+};
+
+/** The theme with the site's records drawn: the placed web is routed. */
+async function themed(tpl, records = RECORDS) {
+  store.regionRecords = records;
+  const el = await fixture(tpl);
+  await el.updateComplete;
+  const r = el.shadowRoot;
+  await waitUntil(
+    () => r.querySelector("site-region .site-region-wrapper"),
+    "the region records are drawn",
+  );
+  if (records.some((rec) => rec.id === "web")) {
+    await waitUntil(
+      () => r.querySelector("site-region ecosystem-web#webview"),
+      "the theme finds the placed web",
+    );
+  }
+  await el.updateComplete;
+  await forceThemeReveal(el);
+  return el;
+}
+/** Move to a page and wait for the theme to follow. */
+async function visit(el, id) {
+  store.activeId = id;
+  await waitUntil(
+    () => el._active && el._active.id === id,
+    `the theme is on ${id}`,
+  );
+  await el.updateComplete;
+}
+
 describe("ecosystem-theme", function () {
   this.timeout(10000);
   let element;
   let restoreColorScheme;
   let savedManifest;
   let savedActiveId;
+  let savedRecords;
+  let savedLoad;
+  let savedFetch;
 
   before(() => {
     restoreColorScheme = lockLightColorScheme();
     savedManifest = store.manifest;
     savedActiveId = store.activeId;
+    savedRecords = store.regionRecords;
+    savedLoad = store.loadRegionRecords;
+    savedFetch = globalThis.fetch;
+    // the records are set here, never fetched from the page
+    store.loadRegionRecords = () => Promise.resolve(store.regionRecords);
+    globalThis.fetch = async (url) => {
+      const key = String(url);
+      return key in FILES
+        ? new Response(FILES[key], { status: 200 })
+        : new Response("", { status: 404 });
+    };
   });
   after(() => {
     restoreColorScheme();
     store.manifest = savedManifest;
     store.activeId = savedActiveId;
+    store.regionRecords = savedRecords;
+    store.loadRegionRecords = savedLoad;
+    globalThis.fetch = savedFetch;
   });
 
   beforeEach(async () => {
     store.manifest = MANIFEST;
     store.activeId = "home";
-    element = await fixture(html`<ecosystem-theme></ecosystem-theme>`);
-    await tick();
-    await element.updateComplete;
-    await forceThemeReveal(element);
+    element = await themed(html`<ecosystem-theme></ecosystem-theme>`);
   });
 
   it("keeps the content contract HAX edits through", () => {
@@ -91,29 +162,30 @@ describe("ecosystem-theme", function () {
 
   it("shows every page with the web, the site's menu in the web's menu", () => {
     const r = element.shadowRoot;
-    const web = r.querySelector(".webview ecosystem-web#webview");
+    const web = r.querySelector('site-region[name="contentTop"] ecosystem-web');
+    expect(web.id).to.equal("webview");
     expect(web.getAttribute("web")).to.equal("main");
     expect(web.hasAttribute("site-nav")).to.be.true;
     expect(web.querySelector('nav[slot="menu"] site-menu')).to.exist;
     // a page of a web is the web's details: its own text is not shown twice
     expect(r.querySelector(".content").hidden).to.be.true;
+    // the menu is the web's: no sidebar copy of it
+    expect(r.querySelector(".sidebar nav.sitemenu")).to.equal(null);
   });
 
   it("routes a tile page to its web with the tile selected", async () => {
-    store.activeId = "goal";
-    await tick();
-    await element.updateComplete;
-    const web = element.shadowRoot.querySelector(".webview ecosystem-web");
+    const web = element.shadowRoot.querySelector("ecosystem-web");
+    await visit(element, "goal");
+    await waitUntil(() => web.getAttribute("node") === "sdg_4");
     expect(web.getAttribute("web")).to.equal("sdgs");
-    expect(web.getAttribute("node")).to.equal("sdg_4");
+    // the same web, routed: not drawn again
+    expect(element.shadowRoot.querySelector("ecosystem-web")).to.equal(web);
   });
 
   it("shows a page outside the webs under the whole web, with a breadcrumb from the outline", async () => {
-    store.activeId = "tours";
-    await tick();
-    await element.updateComplete;
+    await visit(element, "tours");
     const r = element.shadowRoot;
-    const web = r.querySelector(".webview ecosystem-web");
+    const web = r.querySelector("ecosystem-web");
     expect(web.getAttribute("web")).to.equal("main");
     expect(web.getAttribute("node")).to.equal("");
     expect(r.querySelector(".content").hidden).to.be.false;
@@ -134,7 +206,9 @@ describe("ecosystem-theme", function () {
       () => r.querySelector(".viewbar a.vb-web"),
       "the Ecosystem web button appears",
     );
-    expect(r.querySelector("ecosystem-web")).to.equal(null);
+    expect(
+      r.querySelector("ecosystem-web").closest(".site-region-wrapper").hidden,
+    ).to.be.true;
     expect(r.querySelector(".content").hidden).to.be.false;
     expect(r.querySelector(".content site-active-title")).to.exist;
     expect(r.querySelector("a.skip-link").getAttribute("href")).to.equal(
@@ -151,7 +225,9 @@ describe("ecosystem-theme", function () {
   it("keeps the web and leaves out the button on every other page", () => {
     const r = element.shadowRoot;
     expect(r.querySelector(".viewbar a.vb-web")).to.equal(null);
-    expect(r.querySelector(".webview ecosystem-web")).to.exist;
+    expect(
+      r.querySelector("ecosystem-web").closest(".site-region-wrapper").hidden,
+    ).to.be.false;
   });
 
   it("holds only the breadcrumb under the network bar", () => {
@@ -176,17 +252,101 @@ describe("ecosystem-theme", function () {
     ).to.equal("hax:future-traveler");
   });
 
-  it("welcomes you on the home page", async () => {
+  it("welcomes you on the home page from its region record", async () => {
     const r = element.shadowRoot;
-    const w = r.querySelector("section.welcome");
-    expect(w.querySelector("h1").textContent).to.equal(
+    const top = r.querySelector('site-region[name="contentTop"]');
+    expect(top.querySelector("h2").textContent).to.equal(
       "Everything in HAX is connected",
     );
-    expect(w.querySelector(".go")).to.equal(null);
+    expect(top.querySelector("simple-cta")).to.exist;
+    // the page's h1 is its title, beside the web
+    expect(r.querySelector("main > h1.visually-hidden")).to.exist;
     store.activeId = "goal";
-    await tick();
-    await element.updateComplete;
-    expect(r.querySelector("section.welcome")).to.equal(null);
+    await waitUntil(
+      () => !top.querySelector("h2"),
+      "the greeting stays on the home page",
+    );
+    await waitUntil(
+      () => top.querySelector("ecosystem-web"),
+      "the web is drawn again without the greeting",
+    );
+  });
+
+  it("draws the footer from its region records", () => {
+    const foot = element.shadowRoot.querySelector(
+      'footer site-region[name="footerPrimary"]',
+    );
+    expect(foot.textContent.trim()).to.equal("Built from PRAW.");
+    expect(
+      element.shadowRoot.querySelector(
+        'footer site-region[name="footerSecondary"]',
+      ),
+    ).to.exist;
+  });
+
+  it("offers every standard region", () => {
+    const names = [...element.shadowRoot.querySelectorAll("site-region")].map(
+      (r) => r.getAttribute("name"),
+    );
+    expect(names).to.have.members([
+      "header",
+      "contentTop",
+      "sidebarFirst",
+      "contentBottom",
+      "footerPrimary",
+      "footerSecondary",
+    ]);
+  });
+
+  describe("a site with no web placed (haxtheweb/issues#3531)", () => {
+    let plain;
+    beforeEach(async () => {
+      element.remove();
+      store.manifest = {
+        ...MANIFEST,
+        metadata: {
+          ...MANIFEST.metadata,
+          theme: { element: "ecosystem-theme", variables: {}, regions: {} },
+        },
+      };
+      store.activeId = "tours";
+      plain = await themed(html`<ecosystem-theme></ecosystem-theme>`, [
+        RECORDS[2],
+      ]);
+    });
+
+    it("loads no web and says nothing failed", () => {
+      const r = plain.shadowRoot;
+      expect(r.querySelector("ecosystem-web")).to.equal(null);
+      expect(r.textContent).to.not.include("could not be loaded");
+      expect(r.querySelector("hax-network-bar")).to.equal(null);
+    });
+
+    it("puts the site's menu in a sidebar beside the page", () => {
+      const r = plain.shadowRoot;
+      expect(r.querySelector(".sidebar.withmenu nav.sitemenu site-menu")).to
+        .exist;
+      expect(r.querySelector(".content").hidden).to.be.false;
+      expect(r.querySelector(".content site-active-title")).to.exist;
+      expect(r.querySelector("a.skip-link").getAttribute("href")).to.equal(
+        "#contentcontainer",
+      );
+    });
+
+    it("shows a page of a web as a page, with no button to a web it lacks", async () => {
+      await visit(plain, "goal");
+      const r = plain.shadowRoot;
+      expect(r.querySelector(".content").hidden).to.be.false;
+      expect(r.querySelector(".content site-active-title")).to.exist;
+      await visit(plain, "growth");
+      expect(r.querySelector(".viewbar a.vb-web")).to.equal(null);
+    });
+
+    it("passes the a11y audit", async () => {
+      await expect(plain).shadowDom.to.be.accessible({
+        ignoredRules: ["skip-link"],
+      });
+    });
   });
 
   describe("embed view", () => {
@@ -195,10 +355,7 @@ describe("ecosystem-theme", function () {
       // one theme per page: the site-view fixture above gives way to the embed
       element.remove();
       store.activeId = "goal";
-      embedded = await fixture(html`<ecosystem-theme embed></ecosystem-theme>`);
-      await tick();
-      await embedded.updateComplete;
-      await forceThemeReveal(embedded);
+      embedded = await themed(html`<ecosystem-theme embed></ecosystem-theme>`);
     });
 
     it("drops the site chrome and keeps the web, the content and a way back", () => {
@@ -208,7 +365,7 @@ describe("ecosystem-theme", function () {
         ".viewbar",
         "nav.outline",
         "footer",
-        "section.welcome",
+        ".sidebar",
       ].forEach((sel) => expect(r.querySelector(sel), sel).to.equal(null));
       expect(r.querySelector(".embedbar h1").textContent).to.equal(
         "4. Quality Education",
@@ -218,18 +375,22 @@ describe("ecosystem-theme", function () {
         "https://hax.cloud/un-sdgs/4-quality-education",
       );
       expect(back.getAttribute("target")).to.equal("_blank");
-      const web = r.querySelector(".webview ecosystem-web");
+      const web = r.querySelector("ecosystem-web");
       expect(web.getAttribute("node")).to.equal("sdg_4");
+      expect(web.closest(".site-region-wrapper").hidden).to.be.false;
       expect(r.querySelector("#contentcontainer > #slot > slot")).to.exist;
     });
 
     it("shows a page outside the webs as its content alone", async () => {
-      store.activeId = "tours";
-      await tick();
-      await embedded.updateComplete;
+      await visit(embedded, "tours");
       const r = embedded.shadowRoot;
-      expect(r.querySelector("ecosystem-web")).to.equal(null);
-      expect(r.querySelector("site-menu")).to.equal(null);
+      await waitUntil(
+        () =>
+          r.querySelector("ecosystem-web").closest(".site-region-wrapper")
+            .hidden,
+        "the web steps aside",
+      );
+      expect(r.querySelector(".sidebar")).to.equal(null);
       expect(r.querySelector(".embedbar h1").textContent).to.equal("Tours");
     });
 
@@ -258,6 +419,38 @@ describe("ecosystem-theme", function () {
         ignoredRules: ["skip-link"],
       });
     });
+  });
+
+  it("follows only the web placed in its regions", () => {
+    const moves = [];
+    element._go = (slug) => moves.push(slug);
+    const stray = globalThis.document.createElement("ecosystem-web");
+    element.appendChild(stray);
+    stray.dispatchEvent(
+      new CustomEvent("ecosystem-web-changed", {
+        bubbles: true,
+        composed: true,
+        detail: {
+          web: "sdgs",
+          node: "sdg_4",
+          path: "/un-sdgs/4-quality-education",
+        },
+      }),
+    );
+    expect(moves).to.deep.equal([]);
+    element.shadowRoot.querySelector("ecosystem-web").dispatchEvent(
+      new CustomEvent("ecosystem-web-changed", {
+        bubbles: true,
+        composed: true,
+        detail: {
+          web: "sdgs",
+          node: "sdg_4",
+          path: "/un-sdgs/4-quality-education",
+        },
+      }),
+    );
+    expect(moves).to.deep.equal(["un-sdgs/4-quality-education"]);
+    stray.remove();
   });
 
   it("gives Merlin every page of the site to jump to", () => {
