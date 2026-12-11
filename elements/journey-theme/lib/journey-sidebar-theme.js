@@ -167,6 +167,19 @@ class JourneySidebarTheme extends HAXCMSLitElementTheme {
       super.styles,
       DDDReadingSurface,
       css`
+        /* in light mode the page is tinted with a palette color, so list
+           markers take the palette's marker mixed toward the text color
+           to keep 3:1 */
+        :host {
+          --ddd-palette-marker-on-surface: light-dark(
+            color-mix(in oklab, var(--ddd-palette-marker) 75%, currentColor),
+            var(--ddd-palette-marker)
+          );
+          --ddd-palette-secondary-on-surface: light-dark(
+            color-mix(in oklab, var(--ddd-palette-secondary) 75%, currentColor),
+            var(--ddd-palette-secondary)
+          );
+        }
         /* reading pass adjustments for this theme */
         #slot {
           padding-block-start: var(--ddd-spacing-6);

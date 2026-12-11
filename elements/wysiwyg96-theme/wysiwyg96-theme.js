@@ -196,6 +196,16 @@ class Wysiwyg96Theme extends DDDSuper(HAXCMSLitElementTheme) {
           min-height: calc(100dvh - var(--haxcms-theme-offset-top, 0px));
           font-family: var(--ddd-font-primary);
           color-scheme: light dark;
+          /* list markers on the light gray window face: the palette's
+             marker mixed toward the text color keeps 3:1 there */
+          --ddd-palette-marker-on-surface: light-dark(
+            color-mix(in oklab, var(--ddd-palette-marker) 50%, currentColor),
+            var(--ddd-palette-marker)
+          );
+          --ddd-palette-secondary-on-surface: light-dark(
+            color-mix(in oklab, var(--ddd-palette-secondary) 50%, currentColor),
+            var(--ddd-palette-secondary)
+          );
           --wysiwyg96-ink: light-dark(
             var(--ddd-theme-default-black),
             var(--ddd-theme-default-white)

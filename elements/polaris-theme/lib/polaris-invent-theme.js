@@ -75,6 +75,16 @@ class PolarisInventTheme extends LTIResizingMixin(
       css`
         :host {
           display: block;
+          /* list markers on the light limestone page: the palette's marker
+             mixed toward the text color keeps 3:1 there */
+          --ddd-palette-marker-on-surface: light-dark(
+            color-mix(in oklab, var(--ddd-palette-marker) 75%, currentColor),
+            var(--ddd-palette-marker)
+          );
+          --ddd-palette-secondary-on-surface: light-dark(
+            color-mix(in oklab, var(--ddd-palette-secondary) 75%, currentColor),
+            var(--ddd-palette-secondary)
+          );
           --polaris-content-bg-color: light-dark(
             var(--ddd-theme-default-limestoneLight),
             var(--ddd-theme-default-coalyGray)

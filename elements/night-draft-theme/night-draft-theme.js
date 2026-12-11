@@ -1068,6 +1068,20 @@ class NightDraftTheme extends DDDSuper(HAXCMSLitElementTheme) {
         }
         .sheet {
           position: relative;
+          /* the room is dark but the paper is light: what is typed on it
+             (palette markers, headings) takes its light-page colors, and
+             list markers mix toward the ink to keep 3:1 on the cream */
+          color-scheme: only light;
+          --ddd-palette-marker-on-surface: color-mix(
+            in oklab,
+            var(--ddd-palette-marker) 75%,
+            currentColor
+          );
+          --ddd-palette-secondary-on-surface: color-mix(
+            in oklab,
+            var(--ddd-palette-secondary) 75%,
+            currentColor
+          );
           background-color: var(--night-draft-paper);
           color: var(--night-draft-ink);
           padding: var(--ddd-spacing-16) clamp(20px, 7vw, 72px)

@@ -12,7 +12,7 @@ import {
   writePreference,
 } from "@haxtheweb/utils/lib/user-preferences.js";
 import { buildPageContentHTML } from "./utils/page-content-html.js";
-import { SPECIMEN_HTML } from "./utils/HAXCMSSpecimen.js";
+import { pageOrSpecimen } from "./utils/HAXCMSSpecimen.js";
 import { removeEditorArtifacts } from "./utils/editor-artifacts.js";
 import {
   neutralizeStrayScripts,
@@ -2111,9 +2111,10 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
         // of being put in again
         // the Specimen page is drawn instead of the page while Theme
         // Preview asks for it; store.activeItemContent keeps the page
-        const showSpecimen = !!(store.themePreviewSpecimen && !store.editMode);
+        const drawHTML = pageOrSpecimen(htmlcontent, store);
         const keptServerContent =
-          !showSpecimen && this._keepServerContent(store.themeElement);
+          drawHTML === htmlcontent &&
+          this._keepServerContent(store.themeElement);
         if (!keptServerContent) {
           wipeSlot(store.themeElement, "*");
         }
@@ -2135,11 +2136,7 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
           let frag = globalThis.document.implementation
             .createHTMLDocument("")
             .createRange()
-            .createContextualFragment(
-              this.replaceTagReplacement(
-                showSpecimen ? SPECIMEN_HTML : htmlcontent,
-              ),
-            );
+            .createContextualFragment(this.replaceTagReplacement(drawHTML));
           // createContextualFragment scripts run once connected; encapScript
           // is a string pass, so also drop any script it let through
           neutralizeStrayScripts(frag);

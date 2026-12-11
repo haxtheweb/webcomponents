@@ -2,7 +2,7 @@
 // HAXcms themes to the store. We register a thin test subclass that extends
 // HAXCMSTheme(LitElement) and exercise the mixin's helper methods directly,
 // plus the HAXCMSThemeWiring class's connect/disconnect/event-handler API.
-import { fixture, expect, html } from "@open-wc/testing";
+import { fixture, expect, html, waitUntil } from "@open-wc/testing";
 import { LitElement } from "lit";
 // Direct import so istanbul instruments HAXCMSThemeWiring.js
 import {
@@ -604,6 +604,17 @@ describe("HAXCMSThemeWiring class methods", () => {
       host.appendChild(el);
       await new Promise((r) => setTimeout(r, 80));
       expect(el.childNodes.length).to.equal(0);
+    });
+    it("fills a theme swapped in during Theme Preview with the Specimen page", async () => {
+      store.activeItemContent = "<p>from the store</p>";
+      store.themePreviewSpecimen = true;
+      try {
+        const el = await fixture(html`<test-theme-wiring></test-theme-wiring>`);
+        await waitUntil(() => el.querySelector("blockquote"), "specimen drawn");
+        expect(el.textContent).to.not.contain("from the store");
+      } finally {
+        store.themePreviewSpecimen = false;
+      }
     });
   });
 });

@@ -213,3 +213,68 @@ describe("DDD palette link role", () => {
     });
   });
 });
+
+// list markers are graphics a reader has to find (WCAG 1.4.11): every
+// palette's marker and nested-marker roles keep 3:1 on the DDD page, white
+// in light mode and coalyGray in dark mode
+describe("DDD palette list markers", () => {
+  let host;
+  const PAGES = { light: [1, 1, 1], dark: [38 / 255, 38 / 255, 38 / 255] };
+  before(() => {
+    host = globalThis.document.createElement("div");
+    globalThis.document.body.appendChild(host);
+    const root = host.attachShadow({ mode: "open" });
+    root.adoptedStyleSheets = DDDAllStyles.map((s) => s.styleSheet);
+    root.innerHTML = Object.keys(PAGES)
+      .map((scheme) =>
+        ALL_PALETTES.map(
+          (key) =>
+            `<div data-palette="${key}" data-scheme="${scheme}" style="color-scheme: only ${scheme}"><ul><li>a<ul><li>b</li></ul></li></ul></div>`,
+        ).join(""),
+      )
+      .join("");
+  });
+  after(() => {
+    host.remove();
+  });
+
+  Object.keys(PAGES).forEach((scheme) => {
+    ALL_PALETTES.forEach((key) => {
+      it(`${key} (${scheme}): markers keep 3:1 on the page`, () => {
+        const box = host.shadowRoot.querySelector(
+          `[data-palette="${key}"][data-scheme="${scheme}"]`,
+        );
+        const marker = channels(
+          globalThis.getComputedStyle(box.querySelector("li"), "::marker")
+            .color,
+        );
+        const nested = channels(
+          globalThis.getComputedStyle(box.querySelector("li li"), "::marker")
+            .color,
+        );
+        expect(ratio(marker, PAGES[scheme]), "marker").to.be.at.least(3);
+        expect(ratio(nested, PAGES[scheme]), "nested marker").to.be.at.least(3);
+      });
+    });
+  });
+
+  it("a theme's on-surface marker wins over the palette's", () => {
+    const box = host.shadowRoot.querySelector(
+      `[data-palette="${ALL_PALETTES[1]}"][data-scheme="light"]`,
+    );
+    box.style.setProperty("--ddd-palette-marker-on-surface", "rgb(1, 2, 3)");
+    box.style.setProperty("--ddd-palette-secondary-on-surface", "rgb(4, 5, 6)");
+    try {
+      expect(
+        globalThis.getComputedStyle(box.querySelector("li"), "::marker").color,
+      ).to.equal("rgb(1, 2, 3)");
+      expect(
+        globalThis.getComputedStyle(box.querySelector("li li"), "::marker")
+          .color,
+      ).to.equal("rgb(4, 5, 6)");
+    } finally {
+      box.style.removeProperty("--ddd-palette-marker-on-surface");
+      box.style.removeProperty("--ddd-palette-secondary-on-surface");
+    }
+  });
+});
