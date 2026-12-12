@@ -1,0 +1,37 @@
+{
+  "items": [
+    {
+      "id": "ecosystem-welcome",
+      "title": "Welcome",
+      "location": "regions/ecosystem-welcome.html",
+      "order": 0,
+      "metadata": {
+        "region": "contentTop",
+        "visibility": "page",
+        "page": "item-c5def989-403f-5f54-af1b-0befa31f8491"
+      }
+    },
+    {
+      "id": "ecosystem-web",
+      "title": "Ecosystem web",
+      "location": "regions/ecosystem-web.html",
+      "order": 1,
+      "metadata": {
+        "region": "contentTop",
+        "visibility": "everywhere",
+        "page": null
+      }
+    },
+    {
+      "id": "ecosystem-footer",
+      "title": "Footer",
+      "location": "regions/ecosystem-footer.html",
+      "order": 0,
+      "metadata": {
+        "region": "footerPrimary",
+        "visibility": "everywhere",
+        "page": null
+      }
+    }
+  ]
+}

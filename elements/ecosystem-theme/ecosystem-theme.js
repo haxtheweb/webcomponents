@@ -12,7 +12,6 @@ import { HAXCMSThemeParts } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXC
 import "@haxtheweb/haxcms-elements/lib/ui-components/navigation/site-menu.js";
 import "@haxtheweb/haxcms-elements/lib/ui-components/active-item/site-active-title.js";
 import "@haxtheweb/haxcms-elements/lib/ui-components/layout/site-region.js";
-import "@haxtheweb/ecosystem-web/ecosystem-web.js";
 import "@haxtheweb/hax-network-bar/hax-network-bar.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
@@ -53,24 +52,38 @@ function go(url) {
 
 /**
  * `ecosystem-theme`
- * The hax.cloud theme: the HAX ecosystem as a website. Every page is a web, a
- * tile or a tour from PRAW's ecosystem webs (its `metadata.ecosystem` says
- * which), and every page shows the interactive `<ecosystem-web>` routed to
- * it. Selecting a tile, opening a sub-web or picking a tour moves the site to
- * that page, so the address bar always holds a link to what is shown; the
- * selected tile's text is the web's details panel. A page that is not part
- * of a web (Tours, Recent) shows the whole web with its own content below.
- * A page that stands on its own (`metadata.ecosystemView` is `"page"`, like
- * Growth or an animation) shows only its content, with an Ecosystem web
- * button in the bar above it that goes back to the home web.
+ * The hax.cloud theme: the HAX ecosystem as a website, and a plain sidebar
+ * theme anywhere else. Its places are regions (haxtheweb/issues#3408), so
+ * what is particular to a site is that site's region content, not the
+ * theme's:
  *
- * Above the web: the HAX network bar, then the breadcrumb, which the web on
- * the page reports (ecosystem-web-trail) and which starts at the home web.
- * The site's menu opens from the web's own menu button, at the page you are
- * on. Merlin, in the network bar, can jump to every web, tile and tour of the
- * site as well as across the network, and its developer list (">") holds
- * "Developer mode: goggles", which puts on the goggles with the Connect lens
- * (lib/ecosystem-connect.js).
+ * - `header`: under the network bar, before the breadcrumb
+ * - `contentTop`: above the page; hax.cloud puts its home-page greeting and
+ *   the interactive `<ecosystem-web>` here
+ * - `sidebarFirst`: beside the page, under the site's menu
+ * - `contentBottom`: under the page
+ * - `footerPrimary`, `footerSecondary`: the footer
+ *
+ * **The web is region content.** When a site places an `<ecosystem-web>` in
+ * a region, the theme routes it: every page whose `metadata.ecosystem` names
+ * a web, tile or tour opens the web there, selecting a tile, opening a
+ * sub-web or picking a tour moves the site to that page (so the address
+ * always links to what is shown), the selected tile's text is the web's
+ * details panel, the site's menu opens from the web's own menu button, and
+ * the breadcrumb follows the web (ecosystem-web-trail). A page outside the
+ * webs (Tours, Recent) shows the whole web with its own content below; a page
+ * that stands on its own (`metadata.ecosystemView` is `"page"`, like Growth
+ * or an animation) hides the web and offers an Ecosystem web button back to
+ * the home web. A site with no web placed (any site but hax.cloud) gets the
+ * site's menu in a sidebar beside each page, a breadcrumb from its outline
+ * and nothing to load.
+ *
+ * The HAX network bar shows when `metadata.theme.variables.network` is
+ * `"hax"` (as in hax-marketing-theme); it finds which network site it is on
+ * from the address, or `networkCurrent` names it. Merlin, in the network
+ * bar, can jump to every page of the site as well as across the network, and
+ * its developer list (">") holds "Developer mode: goggles", which puts on the
+ * goggles with the Connect lens (lib/ecosystem-connect.js).
  *
  * **Embed**: a page address ending in `?embed` (or the `embed` attribute)
  * draws the page for an iframe on another site: no network strip, no
@@ -78,23 +91,24 @@ function go(url) {
  * site itself, the web (when the page is part of one) and the page content.
  * Moving around the web inside the frame keeps the embed view.
  *
- * Site-wide settings come from `metadata.theme.variables` in site.json:
- * `ecosystemSrc` (the bundle URL, default `ecosystem-webs.json`), `footer`
- * (`[{label, href}]`, plus a `footerNote` line) and `welcome`
- * (`{title, text, actions}`: the greeting on the home page; `actions` is
- * `[{label, href, icon}]`, buttons beside it, such as the way to Growth; an
- * href may end in #fragment, where on that page to land).
- *
  * @title Ecosystem
  * @element ecosystem-theme
  * @haxcms-theme-category Website, Course, Organization
- * @haxcms-theme-description The hax.cloud map of the HAX ecosystem, where every page is a tile or tour in an interactive web; made for PRAW.
+ * @haxcms-theme-description A sidebar theme with regions, made for hax.cloud: place an interactive ecosystem web in a region and every page becomes a tile or tour in it.
  * @haxcms-theme-layout Sidebar
  * @haxcms-theme-priority 5
  */
 class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
   static get tag() {
     return "ecosystem-theme";
+  }
+  /**
+   * Draws the HAX network bar in its own markup (theme variable network:
+   * "hax"), so the platform doesn't put another one above it, and Merlin's
+   * jump list hears from the bar (hax-network-merlin).
+   */
+  static get drawsNetworkBar() {
+    return true;
   }
 
   constructor() {
@@ -104,9 +118,7 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
       whereYouAre: "Where you are",
       siteMenu: "Site menu",
       openOn: "Open on",
-      theWeb: "The interactive web",
       ecosystemWeb: "Ecosystem web",
-      welcome: "Welcome",
       merlinWebs: "hax.cloud: webs",
       merlinTours: "hax.cloud: tours",
       merlinPages: "hax.cloud",
@@ -125,6 +137,19 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
     this._disposers = [];
     this._onWebChanged = this._onWebChanged.bind(this);
     this._onMerlin = this._onMerlin.bind(this);
+    /** the <ecosystem-web> the site placed in a region, once drawn */
+    this._web = null;
+    this._hasWeb = false;
+    // the placed web and the network bar live in this theme's shadow root
+    // (region content, the bar): their events reach the host, and only the
+    // placed web steers the site (a web inside page content is a figure)
+    this.addEventListener("ecosystem-web-changed", (e) => {
+      if (this._fromWeb(e)) this._onWebChanged(e);
+    });
+    this.addEventListener("ecosystem-web-trail", (e) => {
+      if (this._fromWeb(e)) this._onTrail(e);
+    });
+    this.addEventListener("hax-network-merlin", this._onMerlin);
   }
 
   static get properties() {
@@ -139,6 +164,8 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
       _vars: { type: Object, state: true },
       _title: { type: String, state: true },
       _domain: { type: String, state: true },
+      /** a site placed an <ecosystem-web> in one of the regions */
+      _hasWeb: { type: Boolean, state: true },
     };
   }
 
@@ -215,7 +242,70 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
       this._arriveTimer = setTimeout(() => this._arrive(tries - 1), 150);
   }
 
+  firstUpdated(changed) {
+    if (super.firstUpdated) super.firstUpdated(changed);
+    // region content comes and goes as pages change: find the web each time
+    this._regionWatch = new MutationObserver(() => this._syncWeb());
+    this._regionWatch.observe(this.shadowRoot, {
+      childList: true,
+      subtree: true,
+    });
+    this._syncWeb();
+  }
+
+  updated(changed) {
+    if (super.updated) super.updated(changed);
+    if (changed.has("_active") || changed.has("embed")) this._syncWeb();
+  }
+
+  /** The event came from the web the site placed in a region. */
+  _fromWeb(e) {
+    const from = e.composedPath ? e.composedPath()[0] : e.target;
+    return !!this._web && from === this._web;
+  }
+
+  /**
+   * Find the web a site placed in a region and route it to the page: its
+   * web, tile and tour, the site's menu in its menu button, and hidden where
+   * the page stands on its own (or, embedded, is not part of a web).
+   */
+  _syncWeb() {
+    const root = this.shadowRoot;
+    const web = root ? root.querySelector("site-region ecosystem-web") : null;
+    if (web !== this._web) {
+      this._web = web;
+      this._hasWeb = !!web;
+      if (!web) this._trail = null;
+    }
+    if (!web) return;
+    const eco = this._eco();
+    const at = eco || { web: "main", node: "", tour: "" };
+    if (!web.id) web.id = "webview";
+    web.siteNav = true;
+    if (web.web !== at.web) web.web = at.web;
+    if ((web.node || "") !== (at.node || "")) web.node = at.node || "";
+    if ((web.tour || "") !== (at.tour || "")) web.tour = at.tour || "";
+    if (!web.querySelector(':scope > [slot="menu"]')) {
+      const doc = globalThis.document;
+      const nav = doc.createElement("nav");
+      nav.setAttribute("slot", "menu");
+      nav.classList.add("sitemenu");
+      nav.setAttribute("aria-label", this.t.siteMenu);
+      nav.appendChild(doc.createElement("site-menu"));
+      web.appendChild(nav);
+    }
+    const place = web.closest(".site-region-wrapper") || web;
+    const hide = this._standalone() || (this.embed && !eco);
+    if (place.hidden !== hide) place.hidden = hide;
+  }
+
+  /** The placed web shows on this page. */
+  _webShown() {
+    return this._hasWeb && !this._standalone() && !(this.embed && !this._eco());
+  }
+
   disconnectedCallback() {
+    if (this._regionWatch) this._regionWatch.disconnect();
     globalThis.removeEventListener("hashchange", this._onHash);
     clearTimeout(this._arriveTimer);
     this._disposers.forEach((d) => d());
@@ -322,50 +412,6 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
   goTo(slug) {
     const item = this._itemBySlug(slug);
     if (item) this._go(item.slug);
-  }
-  /** The home page's greeting, when the site sets one and this is the home page. */
-  _welcome() {
-    const w = this._vars.welcome;
-    const home = this._items.find((i) => !i.parent);
-    if (!w || !w.title || !home || !this._active) return null;
-    return this._active.id === home.id ? w : null;
-  }
-  /**
-   * The greeting's buttons. A site page's slug goes through the site's own
-   * routing, like a menu link; anything else is a plain link.
-   */
-  _welcomeActions(welcome) {
-    const acts = Array.isArray(welcome.actions)
-      ? welcome.actions.filter((a) => a && a.label && a.href)
-      : [];
-    if (!acts.length) return "";
-    return html`<div class="welcome-actions">
-      ${acts.map((a) => {
-        // a page slug, and what follows # (where on that page to land)
-        const [path, frag] = String(a.href).split("#");
-        const hash = frag ? "#" + frag : "";
-        const item = /^[a-z][a-z0-9+.-]*:/i.test(a.href)
-          ? null
-          : this._itemBySlug(path.replace(/^\//, ""));
-        return html`<a
-          class="btn withicon"
-          href="${item ? item.slug + hash : a.href}"
-          @click="${(e) => {
-            if (!item || e.metaKey || e.ctrlKey || e.shiftKey) return;
-            e.preventDefault();
-            this._go(item.slug + hash);
-          }}"
-          >${
-            a.icon
-              ? html`<simple-icon-lite
-                  icon="${a.icon}"
-                  aria-hidden="true"
-                ></simple-icon-lite>`
-              : ""
-          }${a.label}</a
-        >`;
-      })}
-    </div>`;
   }
   // ---------- styles ----------
   static get styles() {
@@ -560,24 +606,56 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
           }
         }
 
-        /* ---------- welcome ---------- */
-        .welcome {
+        /* ---------- regions ---------- */
+        /*
+         * Region content is light DOM of each site-region, inside this
+         * shadow root, so these rules reach it. A record in contentTop is a
+         * band across the page (hax.cloud's home-page greeting), except the
+         * web, which takes the page's width.
+         */
+        site-region {
+          display: block;
+        }
+        site-region[name="contentTop"] > .site-region-wrapper {
+          box-sizing: border-box;
+          padding: var(--ddd-spacing-8)
+            max(
+              var(--eco-gutter),
+              calc((100% - var(--eco-wrap)) / 2 + var(--eco-gutter))
+            );
           background-color: var(--eco-band);
           border-bottom: var(--ddd-border-xs);
           border-color: var(--eco-line);
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) auto;
+          column-gap: var(--ddd-spacing-10);
+          align-items: center;
         }
-        .welcome .wrap {
+        site-region[name="contentTop"] > .site-region-wrapper > * {
+          grid-column: 1;
+        }
+        /* a row of buttons sits beside the words on a wide screen */
+        site-region[name="contentTop"]
+          > .site-region-wrapper
+          > :has(> simple-cta) {
+          grid-column: 2;
+          grid-row: 1 / span 6;
           display: flex;
           flex-wrap: wrap;
-          align-items: center;
-          gap: var(--ddd-spacing-4) var(--ddd-spacing-10);
-          padding-block: var(--ddd-spacing-8);
+          gap: var(--ddd-spacing-2);
+          margin: 0;
         }
-        .welcome .words {
-          flex: 1 1 520px;
-          min-width: 0;
+        site-region[name="contentTop"]
+          > .site-region-wrapper:has(ecosystem-web) {
+          display: block;
+          padding: 0;
+          max-width: var(--eco-wrap);
+          margin: 0 auto;
+          background-color: transparent;
+          border-bottom: none;
         }
-        .welcome .kicker {
+        site-region[name="contentTop"] p[data-eyebrow],
+        site-region[name="header"] p[data-eyebrow] {
           margin: 0 0 var(--ddd-spacing-2);
           font-family: var(--ddd-font-navigation);
           font-size: var(--ddd-font-size-4xs);
@@ -586,18 +664,33 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
           text-transform: uppercase;
           color: var(--eco-eyebrow);
         }
-        .welcome h1 {
+        site-region[name="contentTop"] h2 {
           margin: 0 0 var(--ddd-spacing-3);
           font-size: var(--ddd-font-size-l);
           line-height: 1.15;
           color: var(--eco-heading);
           text-wrap: balance;
         }
-        .welcome p.text {
+        site-region[name="contentTop"] .site-region-wrapper > p {
           margin: 0;
           max-width: 68ch;
           font-size: var(--ddd-font-size-xs);
           line-height: 1.5;
+        }
+        site-region ecosystem-web {
+          --ddd-theme-primary: var(--ddd-theme-default-nittanyNavy);
+        }
+        /* embedded, only the web is drawn above the page */
+        :host([embed])
+          site-region[name="contentTop"]
+          > .site-region-wrapper:not(:has(ecosystem-web)) {
+          display: none;
+        }
+        site-region[name="header"] > .site-region-wrapper {
+          max-width: var(--eco-wrap);
+          margin: 0 auto;
+          box-sizing: border-box;
+          padding-inline: var(--eco-gutter);
         }
 
         .btn {
@@ -619,25 +712,6 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
         a.btn:hover {
           text-decoration: none;
         }
-        .welcome-actions {
-          display: flex;
-          flex-wrap: wrap;
-          gap: var(--ddd-spacing-2);
-        }
-        .welcome .welcome-actions a.btn {
-          color: var(--ddd-theme-default-white);
-          background-color: var(--ddd-theme-default-nittanyNavy);
-          display: inline-flex;
-          align-items: center;
-          gap: var(--ddd-spacing-2);
-          box-sizing: border-box;
-          font-size: var(--ddd-font-size-3xs);
-          text-decoration: none;
-        }
-        .welcome .welcome-actions a.btn:hover,
-        .welcome .welcome-actions a.btn:focus-visible {
-          background-color: var(--ddd-theme-default-beaverBlue);
-        }
         .viewbar a.vb-web {
           display: inline-flex;
           align-items: center;
@@ -653,8 +727,7 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
         .viewbar a.vb-web:focus-visible {
           background-color: var(--ddd-theme-default-white);
         }
-        .viewbar a.vb-web simple-icon-lite,
-        .welcome-actions simple-icon-lite {
+        .viewbar a.vb-web simple-icon-lite {
           --simple-icon-width: 24px;
           --simple-icon-height: 24px;
           --simple-icon-color: currentColor;
@@ -700,23 +773,43 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
           );
         }
 
-        /* ---------- web view ---------- */
-        .webview {
-          max-width: var(--eco-wrap);
-          margin: 0 auto;
-        }
-        .webview ecosystem-web {
-          --ddd-theme-primary: var(--ddd-theme-default-nittanyNavy);
-        }
-
         /* ---------- the page under the web ---------- */
         main {
           display: block;
           min-width: 0;
         }
-        .content {
+        .layout {
           max-width: var(--eco-wrap);
           margin: 0 auto;
+          box-sizing: border-box;
+          display: grid;
+          grid-template-columns: minmax(0, 1fr);
+        }
+        /* a sidebar column only when it holds the menu or region content */
+        .layout:has(
+          > .sidebar.withmenu,
+          > .sidebar > site-region:not([empty])
+        ) {
+          grid-template-columns: minmax(200px, 280px) minmax(0, 1fr);
+          gap: var(--ddd-spacing-8);
+        }
+        .sidebar {
+          display: none;
+          min-width: 0;
+          padding-block: var(--ddd-spacing-12) var(--ddd-spacing-8);
+          padding-inline-start: var(--eco-gutter);
+        }
+        .layout:has(> .sidebar.withmenu, > .sidebar > site-region:not([empty]))
+          > .sidebar {
+          display: block;
+        }
+        .sidebar nav.sitemenu {
+          position: sticky;
+          top: var(--ddd-spacing-4);
+          margin-block-end: var(--ddd-spacing-6);
+        }
+        .content {
+          min-width: 0;
           box-sizing: border-box;
           padding: var(--ddd-spacing-12) var(--eco-gutter) var(--ddd-spacing-8);
         }
@@ -764,17 +857,55 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
           color: var(--ddd-theme-default-linkLight);
           font-weight: var(--ddd-font-weight-regular);
         }
+        /* a footer record's lines and lists of links run in one row */
+        footer site-region {
+          flex: 1 1 100%;
+        }
+        footer .site-region-wrapper,
+        footer .site-region-wrapper > ul {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: var(--ddd-spacing-3) var(--ddd-spacing-8);
+          margin: 0;
+          padding: 0;
+          list-style: none;
+        }
+        footer .site-region-wrapper p {
+          margin: 0;
+        }
 
         /* ---------- narrow screens ---------- */
         @media (max-width: 900px) {
           :host {
             --eco-gutter: var(--ddd-spacing-4);
           }
-          .welcome .wrap {
+          site-region[name="contentTop"] > .site-region-wrapper {
+            grid-template-columns: minmax(0, 1fr);
             padding-block: var(--ddd-spacing-6);
           }
-          .welcome h1 {
+          site-region[name="contentTop"]
+            > .site-region-wrapper
+            > :has(> simple-cta) {
+            grid-column: 1;
+            grid-row: auto;
+            margin-block-start: var(--ddd-spacing-4);
+          }
+          site-region[name="contentTop"] h2 {
             font-size: var(--ddd-font-size-m);
+          }
+          .layout:has(
+            > .sidebar.withmenu,
+            > .sidebar > site-region:not([empty])
+          ) {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 0;
+          }
+          .sidebar {
+            padding: var(--ddd-spacing-6) var(--eco-gutter) 0;
+          }
+          .sidebar nav.sitemenu {
+            position: static;
           }
         }
         /* the narrowest phones: everything in the bar stays on one row */
@@ -790,93 +921,89 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
   // ---------- render ----------
   render() {
     const eco = this._eco();
-    const at = eco || { web: "main", node: "", tour: "" };
-    const src = this._vars.ecosystemSrc || "ecosystem-webs.json";
     const embed = this.embed;
-    // an embedded page outside the webs, or a page that stands on its own, is only its text
-    const web = !(embed && !eco) && !this._standalone();
-    const welcome = !embed ? this._welcome() : null;
+    const shown = this._webShown();
+    const v = this._vars || {};
+    // with no web placed, the site's menu sits beside the page
+    const menu = !this._hasWeb && !embed;
     return html`
       <a
         class="skip-link"
-        href="${web && !embed ? "#webview" : "#contentcontainer"}"
+        href="${shown && !embed ? "#webview" : "#contentcontainer"}"
+        @click="${this._skip}"
         >${this.t.skip}</a
       >
-      ${embed ? this._renderEmbedBar() : this._renderTop()}
-      ${
-        welcome
-          ? html`<section class="welcome" aria-labelledby="welcome">
-              <div class="wrap">
-                <div class="words">
-                  <p class="kicker">${this.t.welcome}</p>
-                  <h1 id="welcome">${welcome.title}</h1>
-                  ${welcome.text ? html`<p class="text">${welcome.text}</p>` : ""}
-                </div>
-                ${this._welcomeActions(welcome)}
-              </div>
-            </section>`
-          : ""
-      }
+      ${embed ? this._renderEmbedBar() : this._renderTop(v)}
       <main>
         ${
-          web
-            ? html`<section class="webview" aria-label="${this.t.theWeb}">
-                ${
-                  eco && !welcome && this._active
-                    ? html`<h1 class="visually-hidden">
-                        ${this._active.title}
-                      </h1>`
-                    : ""
-                }
-                <ecosystem-web
-                  id="webview"
-                  tabindex="-1"
-                  site-nav
-                  src="${src}"
-                  web="${at.web}"
-                  node="${at.node || ""}"
-                  tour="${at.tour || ""}"
-                  @ecosystem-web-changed="${this._onWebChanged}"
-                  @ecosystem-web-trail="${this._onTrail}"
-                >
-                  <nav
-                    slot="menu"
-                    class="sitemenu"
-                    aria-label="${this.t.siteMenu}"
-                  >
-                    <site-menu></site-menu>
-                  </nav>
-                </ecosystem-web>
-              </section>`
+          eco && shown && !embed && this._active
+            ? html`<h1 class="visually-hidden">${this._active.title}</h1>`
             : ""
         }
-        <div class="content" ?hidden="${!!eco && !embed}">
+        <site-region name="contentTop"></site-region>
+        <div class="layout">
           ${
-            eco || embed
+            embed
               ? ""
-              : html`${
-                    this._eyebrow()
-                      ? html`<p class="eyebrow">${this._eyebrow()}</p>`
+              : html`<aside class="sidebar ${menu ? "withmenu" : ""}">
+                  ${
+                    menu
+                      ? html`<nav
+                          class="sitemenu"
+                          aria-label="${this.t.siteMenu}"
+                        >
+                          <site-menu></site-menu>
+                        </nav>`
                       : ""
-                  }<site-active-title></site-active-title>`
+                  }
+                  <site-region name="sidebarFirst"></site-region>
+                </aside>`
           }
-          <div id="contentcontainer">
-            <div id="slot">
-              <slot @slotchange="${() => this.requestUpdate()}"></slot>
+          <div class="content" ?hidden="${!!eco && shown && !embed}">
+            ${
+              (eco && shown) || embed
+                ? ""
+                : html`${
+                      this._eyebrow()
+                        ? html`<p class="eyebrow">${this._eyebrow()}</p>`
+                        : ""
+                    }<site-active-title></site-active-title>`
+            }
+            <div id="contentcontainer">
+              <div id="slot">
+                <slot @slotchange="${() => this.requestUpdate()}"></slot>
+              </div>
             </div>
+            ${embed ? "" : html`<site-region name="contentBottom"></site-region>`}
           </div>
         </div>
       </main>
       ${embed ? "" : this._renderFooter()}
     `;
   }
-  /** The network bar, then the breadcrumb: everything above a page on the site itself. */
-  _renderTop() {
+  /**
+   * The skip link's target is in this shadow root, where a #fragment can't
+   * reach it: move focus there instead.
+   */
+  _skip(e) {
+    const id = String(e.currentTarget.getAttribute("href") || "").slice(1);
+    const target = this.shadowRoot.getElementById(id);
+    if (!target) return;
+    e.preventDefault();
+    if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+    target.focus();
+  }
+  /** The network bar (on HAX network sites), the header region, then the breadcrumb. */
+  _renderTop(v) {
     return html`
-      <hax-network-bar
-        current="cloud"
-        @hax-network-merlin="${this._onMerlin}"
-      ></hax-network-bar>
+      ${
+        v.network === "hax"
+          ? html`<hax-network-bar
+              current="${v.networkCurrent || ""}"
+            ></hax-network-bar>`
+          : ""
+      }
+      <site-region name="header"></site-region>
       <div class="viewbar">
         <div class="wrap">${this._renderWebButton()}${this._renderTrail()}</div>
       </div>
@@ -885,7 +1012,7 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
   /** On a page that stands on its own, the way back to the web: the home page. */
   _renderWebButton() {
     const home = this._items.find((i) => !i.parent);
-    if (!home || !this._standalone()) return "";
+    if (!home || !this._hasWeb || !this._standalone()) return "";
     return html`<a
       class="btn withicon vb-web"
       href="${sanitizeURLValue(home.slug, "")}"
@@ -917,7 +1044,7 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
     const t = this._trail;
     const slug = this._active ? this._active.slug : "";
     const last = t && t.length ? t[t.length - 1] : null;
-    if (!this._eco()) {
+    if (!this._eco() || !this._webShown()) {
       return this._crumbList(this._outlineTrail());
     }
     if (!last || String(last.path || "").replace(/^\//, "") !== slug) {
@@ -941,8 +1068,10 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
       up.unshift(p);
       p = p.parent ? byId.get(p.parent) : null;
     }
-    const chain = [home, ...up.filter((i) => i !== home), a].filter(
-      (i, n, all) => i && all.indexOf(i) === n,
+    // the same page can come from the outline and the active item as two
+    // objects: one crumb per page id
+    const chain = [home, ...up, a].filter(
+      (i, n, all) => i && all.findIndex((o) => o && o.id === i.id) === n,
     );
     return chain.map((i) => ({ label: i.title, path: i.slug }));
   }
@@ -988,19 +1117,11 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
     `;
   }
   _renderFooter() {
-    const footer = Array.isArray(this._vars.footer) ? this._vars.footer : [];
     return html`
       <footer>
         <div class="wrap">
-          ${
-            this._vars.footerNote
-              ? html`<span>${this._vars.footerNote}</span>`
-              : ""
-          }
-          ${footer
-            .filter((l) => l && /^https?:\/\//.test(l.href || ""))
-            .map((l) => html`<a href="${l.href}">${l.label}</a>`)}
           <site-region name="footerPrimary"></site-region>
+          <site-region name="footerSecondary"></site-region>
         </div>
       </footer>
     `;

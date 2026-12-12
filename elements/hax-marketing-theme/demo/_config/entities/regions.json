@@ -1,0 +1,37 @@
+{
+  "items": [
+    {
+      "id": "demo-eyebrow",
+      "title": "Eyebrow",
+      "location": "regions/demo-eyebrow.html",
+      "order": 0,
+      "metadata": {
+        "region": "header",
+        "visibility": "page",
+        "page": "item-i-want-a-website-that"
+      }
+    },
+    {
+      "id": "demo-payoff",
+      "title": "Payoff",
+      "location": "regions/demo-payoff.html",
+      "order": 0,
+      "metadata": {
+        "region": "footerSecondary",
+        "visibility": "everywhere",
+        "page": null
+      }
+    },
+    {
+      "id": "demo-footer",
+      "title": "Footer",
+      "location": "regions/demo-footer.html",
+      "order": 0,
+      "metadata": {
+        "region": "footerPrimary",
+        "visibility": "everywhere",
+        "page": null
+      }
+    }
+  ]
+}

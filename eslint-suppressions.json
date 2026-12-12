@@ -393,7 +393,7 @@
   },
   "elements/ecosystem-theme/ecosystem-theme.js": {
     "haxtheweb-url/unsanitized-url-sink": {
-      "count": 4
+      "count": 2
     }
   },
   "elements/ecosystem-web/ecosystem-web.js": {
@@ -675,7 +675,7 @@
   },
   "elements/hax-marketing-theme/hax-marketing-theme.js": {
     "haxtheweb-url/unsanitized-url-sink": {
-      "count": 11
+      "count": 10
     }
   },
   "elements/hax-marketing-theme/lib/hax-contributors.js": {

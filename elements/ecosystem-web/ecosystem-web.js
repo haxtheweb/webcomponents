@@ -137,6 +137,26 @@ function glyphShape(sh) {
  * @fires ecosystem-web-changed - {web, node, tour, step, lens, path}
  * @fires user-engagement - {activityDisplay: "experienced", objectName, objectId, resultCompletion}
  */
+/**
+ * Each bundle is fetched once per page load. A theme places the web in a
+ * region, and a region draws its content again when the records it shows
+ * change (a home-page greeting coming or going), so a new web on the same
+ * `src` reuses the bundle already read instead of fetching it again.
+ */
+const BUNDLES = new Map();
+function loadBundleOnce(src) {
+  if (!BUNDLES.has(src)) {
+    BUNDLES.set(
+      src,
+      fetch(src).then((res) => {
+        if (!res.ok) throw new Error(String(res.status));
+        return res.json();
+      }),
+    );
+  }
+  return BUNDLES.get(src);
+}
+
 export class EcosystemWeb extends DDDSuper(I18NMixin(LitElement)) {
   static get tag() {
     return "ecosystem-web";
@@ -1865,11 +1885,12 @@ export class EcosystemWeb extends DDDSuper(I18NMixin(LitElement)) {
   }
   async _load() {
     this._error = "";
+    const src = this.src;
     try {
-      const res = await fetch(this.src);
-      if (!res.ok) throw new Error(String(res.status));
-      this.loadBundle(await res.json());
+      this.loadBundle(await loadBundleOnce(src));
     } catch {
+      // a failed load is not kept, so the next web on the page asks again
+      BUNDLES.delete(src);
       this._error = this.t.loadError;
     }
   }

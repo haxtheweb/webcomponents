@@ -57,7 +57,6 @@
   "elements/disqus-embed/test/disqus-embed.test.js": 5,
   "elements/disqus-embed/test/haxcms-site-disqus.test.js": 5,
   "elements/documentation-player/test/documentation-player.test.js": 8,
-  "elements/ecosystem-theme/test/ecosystem-theme.test.js": 1,
   "elements/ecosystem-web/test/ecosystem-web.test.js": 1,
   "elements/editable-table/test/editable-table-expanded.test.js": 1,
   "elements/editable-table/test/editable-table.test.js": 2,

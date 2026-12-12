@@ -1,4 +1,4 @@
-import { html, fixture, expect } from "@open-wc/testing";
+import { html, fixture, expect, waitUntil } from "@open-wc/testing";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import {
   forceThemeReveal,
@@ -191,19 +191,64 @@ describe("hax-marketing-theme", function () {
     expect(root.querySelector("scroll-button").hidden).to.be.true;
   });
 
-  it("draws the footer's copyright and links from the theme variables", async () => {
-    const root = await show("start", {
-      copyright: "Copyright 2026 Someone.",
-      footerLinks: [
-        { label: "Home base", url: "https://example.com" },
-        { label: "Not a web address", url: "javascript:alert(1)" },
-      ],
+  it("draws the eyebrow, payoff, links and license lines from region records", async () => {
+    // what haxtheweb.org writes as region content (haxtheweb/issues#3531)
+    const files = {
+      "_config/regions/eyebrow.html": "<p>Free. Open.</p>",
+      "_config/regions/payoff.html": "<p>This one is yours.</p>",
+      "_config/regions/legal.html":
+        '<ul><li><a href="https://example.com">Home base</a></li></ul><p>Copyright 2026 Someone.</p>',
+    };
+    const record = (id, region, visibility, page = null) => ({
+      id,
+      title: id,
+      location: `regions/${id}.html`,
+      order: 0,
+      metadata: { region, visibility, page },
     });
-    expect(root.querySelector("footer .legal").textContent.trim()).to.equal(
-      "Copyright 2026 Someone.",
-    );
-    const links = [...root.querySelectorAll("footer .cols > div:last-child a")];
-    expect(links.map((a) => a.textContent.trim())).to.deep.equal(["Home base"]);
+    const before = {
+      records: store.regionRecords,
+      load: store.loadRegionRecords,
+      fetch: globalThis.fetch,
+    };
+    store.loadRegionRecords = () => Promise.resolve(store.regionRecords);
+    globalThis.fetch = async (url) =>
+      String(url) in files
+        ? new Response(files[String(url)], { status: 200 })
+        : new Response("", { status: 404 });
+    store.regionRecords = [
+      record("eyebrow", "header", "page", "start"),
+      record("payoff", "footerSecondary", "everywhere"),
+      record("legal", "footerPrimary", "everywhere"),
+    ];
+    try {
+      const root = await show("start");
+      const region = (name) =>
+        root.querySelector(`site-region[name="${name}"]`);
+      await waitUntil(
+        () => region("footerPrimary").querySelector("a"),
+        "the region records are drawn",
+      );
+      await waitUntil(() => region("header").querySelector("p"));
+      // the eyebrow sits in the title band, above the title
+      expect(region("header").closest(".hero")).to.exist;
+      expect(region("header").textContent.trim()).to.equal("Free. Open.");
+      // the payoff opens the footer, the links and license lines close it
+      const footer = root.querySelector("footer .inner");
+      expect(footer.firstElementChild).to.equal(region("footerSecondary"));
+      expect(footer.lastElementChild).to.equal(region("footerPrimary"));
+      await waitUntil(() => region("footerSecondary").querySelector("p"));
+      expect(region("footerSecondary").textContent.trim()).to.equal(
+        "This one is yours.",
+      );
+      expect(region("footerPrimary").textContent).to.include(
+        "Copyright 2026 Someone.",
+      );
+    } finally {
+      store.regionRecords = before.records;
+      store.loadRegionRecords = before.load;
+      globalThis.fetch = before.fetch;
+    }
   });
 
   it("gives a page under the first its own sticker from the list", async () => {
@@ -254,28 +299,35 @@ describe("hax-marketing-theme", function () {
   it("draws nothing site specific until the site sets it", async () => {
     const root = await show("start");
     expect(root.querySelector("hax-network-bar")).to.not.exist;
-    expect(root.querySelector(".eyebrow")).to.not.exist;
     expect(root.querySelector("hax-reel")).to.not.exist;
-    expect(root.querySelector("footer .payoff")).to.not.exist;
+    // the old text variables are not read: they are region records now
+    const old = await show("start", {
+      eyebrow: "Free. Open.",
+      payoff: "This one is yours.",
+      copyright: "Copyright 2026 Someone.",
+      legal: "Apache-2.0",
+      footerLinks: [{ label: "Home base", url: "https://example.com" }],
+    });
+    [
+      "Free. Open.",
+      "This one is yours.",
+      "Copyright 2026",
+      "Home base",
+    ].forEach((text) => expect(old.textContent, text).to.not.include(text));
   });
 
-  it("takes its eyebrow, buttons, art and payoff from the theme variables", async () => {
+  it("takes its buttons and art from the theme variables", async () => {
     const picture = new URL("../demo/files/traveler-logo.svg", import.meta.url)
       .href;
     const root = await show("start", {
-      eyebrow: "Free. Open.",
       cta: "Start building",
       heroAction: "Pick a starter",
-      payoff: "This one is yours.",
       logos: [
         { src: picture, alt: "Logo" },
         { src: picture, alt: "Logo again" },
       ],
       art: [{ src: picture, alt: "Art" }],
     });
-    expect(root.querySelector(".eyebrow").textContent.trim()).to.equal(
-      "Free. Open.",
-    );
     expect(root.querySelector("header a.cta").textContent.trim()).to.equal(
       "Start building",
     );
@@ -287,9 +339,6 @@ describe("hax-marketing-theme", function () {
     ).to.equal("Get started");
     expect(root.querySelector("header hax-reel.logo")).to.exist;
     expect(root.querySelector(".hero hax-reel.traveler")).to.exist;
-    expect(root.querySelector("footer .payoff").textContent.trim()).to.equal(
-      "This one is yours.",
-    );
   });
 
   it("takes the header call to action to the starter picker", async () => {
@@ -347,7 +396,7 @@ describe("hax-marketing-theme", function () {
   });
 
   it("passes the a11y audit", async () => {
-    await show("start", { eyebrow: "Free. Open.", cta: "Start building" });
+    await show("start", { cta: "Start building" });
     await tick(100);
     // the skip link's target is inside the shadow root, which axe cannot
     // resolve from a shadowDom audit (same as writing-theme)

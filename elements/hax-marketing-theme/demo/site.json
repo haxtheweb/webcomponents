@@ -30,10 +30,7 @@
       "variables": {
         "network": "hax",
         "cta": "Start building",
-        "eyebrow": "Free. Open. Yours to keep. Forever.",
         "heroAction": "Pick a starter",
-        "payoff": "Every era had its tools. This one's yours.",
-        "legal": "HAX is free and open source under the Apache-2.0 license, the whole stack. Founded at and backed by Penn State.",
         "art": [
           {
             "src": "files/traveler-burst.webp",
@@ -191,21 +188,6 @@
           {
             "src": "files/paper-sticker-creek-teal.svg",
             "alt": "Future Traveler paper sticker"
-          }
-        ],
-        "copyright": "Copyright © 2026 The Pennsylvania State University.",
-        "footerLinks": [
-          {
-            "label": "HAX at Penn State: hax.psu.edu",
-            "url": "https://hax.psu.edu"
-          },
-          {
-            "label": "HAX on GitHub",
-            "url": "https://github.com/haxtheweb"
-          },
-          {
-            "label": "Report an issue",
-            "url": "https://github.com/haxtheweb/issues/issues"
           }
         ],
         "remixStories": [
