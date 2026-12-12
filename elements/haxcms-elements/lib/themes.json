@@ -293,7 +293,7 @@
     "path": "@haxtheweb/ecosystem-theme/ecosystem-theme.js",
     "name": "Ecosystem",
     "thumbnail": "@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-ecosystem-theme-thumb.jpg",
-    "description": "The hax.cloud map of the HAX ecosystem, where every page is a tile or tour in an interactive web; made for PRAW.",
+    "description": "A sidebar theme with regions, made for hax.cloud: place an interactive ecosystem web in a region and every page becomes a tile or tour in it.",
     "category": ["Website", "Course", "Organization"],
     "hidden": false,
     "priority": 5,

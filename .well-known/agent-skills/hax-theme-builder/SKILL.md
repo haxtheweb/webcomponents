@@ -291,6 +291,10 @@ where, and the build/audit results.
 - Prettier breaks a `haxcms-in-place` wrapper inside an `h1`, `p` or `div` onto its own lines,
   so the parent's `textContent` gains whitespace around the value. It renders the same; tests
   compare `textContent.trim()`.
+- An option a site owner should choose (a tagline, a layout, show or hide a counter) is a theme
+  setting, not a new `site.json` field or `metadata.theme.variables` entry: declare a settings
+  form, set `static get hasThemeSettings() { return true; }` and read `this.themeSettings`,
+  falling back to the theme's own defaults. How-to: https://hax.cloud/developers/theme-settings
 - Screenshot font/color inconsistencies may be incidental capture artifacts — confirm with the
   user in the Q&A step before treating every screenshot color as a hard requirement.
 
