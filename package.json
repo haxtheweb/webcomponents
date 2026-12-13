@@ -116,6 +116,7 @@
     "test:theme-shells": "node scripts/theme-shell-check.mjs",
     "test:without-hax": "node scripts/without-hax-check.mjs",
     "test:a11y-modes": "node scripts/a11y-modes-check.mjs",
+    "test:all-blocks-a11y": "node scripts/all-blocks-a11y-check.mjs",
     "api:snapshot": "node scripts/api-snapshot.mjs --write",
     "api:check": "node scripts/api-snapshot.mjs --check",
     "copy-locales": "node scripts/copy-locales.mjs build/es6",

@@ -1,5 +1,10 @@
 {
   "missingTitle": "Missing Title",
   "closeLecturePlayer": "Close Lecture Player",
-  "openLecturePlayer": "Open Lecture Player"
+  "openLecturePlayer": "Open Lecture Player",
+  "smallVideoSize": "Small video size",
+  "normalVideoSize": "Normal video size",
+  "largeVideoSize": "Large video size",
+  "previousSlide": "Previous slide",
+  "nextSlide": "Next slide"
 }

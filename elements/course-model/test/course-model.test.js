@@ -79,7 +79,7 @@ describe("CourseModel test", () => {
     await element.updateComplete;
 
     const modelViewer = element.shadowRoot.querySelector("model-viewer");
-    const titleElement = element.shadowRoot.querySelector("#title h1");
+    const titleElement = element.shadowRoot.querySelector("#title h2");
 
     expect(modelViewer.getAttribute("title")).to.equal("New Model Title");
     expect(titleElement.textContent).to.equal("New Model Title");
@@ -339,7 +339,7 @@ describe("CourseModel test", () => {
     await element.updateComplete;
 
     const modelViewer = element.shadowRoot.querySelector("model-viewer");
-    const titleElement = element.shadowRoot.querySelector("#title h1");
+    const titleElement = element.shadowRoot.querySelector("#title h2");
 
     expect(titleElement.textContent).to.include(
       'Model with "Quotes" & <Special> Characters',
@@ -407,7 +407,7 @@ describe("course-model OER schema metadata", () => {
         .getAttribute("content"),
     ).to.equal("suit.webp");
     expect(
-      el.shadowRoot.querySelector('h1[property="oer:name"]').textContent,
+      el.shadowRoot.querySelector('h2[property="oer:name"]').textContent.trim(),
     ).to.equal("Suit Model");
   });
 });

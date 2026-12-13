@@ -237,19 +237,21 @@ class CourseModel extends I18NMixin(SchemaBehaviors(LitElement)) {
           display: none;
         }
 
-        h1 {
+        /* an h2: the page owns its h1, and a block sits under the page
+           title (a heading is only drawn when there is a title to show) */
+        #title h2 {
           color: var(--ddd-theme-default-white);
           margin: 0;
         }
 
         @media screen and (min-width: 320px) {
-          h1 {
+          #title h2 {
             font-size: var(--ddd-font-size-4xs);
           }
         }
 
         @media screen and (min-width: 920px) {
-          h1 {
+          #title h2 {
             font-size: var(--ddd-font-size-s);
           }
         }
@@ -482,7 +484,9 @@ class CourseModel extends I18NMixin(SchemaBehaviors(LitElement)) {
               </svg>
             </button>
           </div>
-          <div id="title"><h1 property="oer:name">${this.title}</h1></div>
+          <div id="title">
+            ${this.title ? html`<h2 property="oer:name">${this.title}</h2>` : nothing}
+          </div>
           <div id="logo">
             <slot name="logo"></slot>
           </div>
