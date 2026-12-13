@@ -222,8 +222,12 @@ describe("timeline-player", () => {
     element.addEventListener("timeline-player-change", (e) => {
       fired = e.detail.index;
     });
-    const [prev, next] =
-      element.shadowRoot.querySelectorAll(".slide-nav button");
+    const prev = element.shadowRoot.querySelector(
+      '[data-testid="timeline-player-previous"]',
+    );
+    const next = element.shadowRoot.querySelector(
+      '[data-testid="timeline-player-next"]',
+    );
     expect(prev.disabled).to.equal(true);
     next.click();
     await element.updateComplete;
@@ -231,6 +235,100 @@ describe("timeline-player", () => {
     expect(element.shadowRoot.querySelector(".card h3").textContent).to.equal(
       "World of Tomorrow",
     );
+  });
+
+  it("puts previous and next in the header for bands and slides, not the list (haxtheweb/issues#3529)", async () => {
+    const header = () =>
+      element.shadowRoot.querySelector(".ddd-block-header .steps");
+    expect(header()).to.exist;
+    header()
+      .querySelectorAll("button")
+      .forEach((b) => {
+        expect(b.querySelector("simple-icon-lite")).to.exist;
+        expect(b.textContent.trim().length).to.be.greaterThan(0);
+      });
+    element.shadowRoot
+      .querySelector('[data-testid="timeline-player-next"]')
+      .click();
+    await element.updateComplete;
+    expect(element.activeIndex).to.equal(1);
+    expect(header().querySelector(".count").textContent).to.contain("2");
+    element.view = "slides";
+    await element.updateComplete;
+    expect(header()).to.exist;
+    expect(element.shadowRoot.querySelector(".slide-nav")).to.equal(null);
+    element.view = "list";
+    await element.updateComplete;
+    expect(header()).to.equal(null);
+  });
+
+  it("keeps its height as the reader steps between events (haxtheweb/issues#3529)", async () => {
+    const el = await fixture(
+      html`<timeline-player view="slides">
+        <ol>
+          <li>
+            <time datetime="1900">1900</time>
+            <h3>Short</h3>
+            <p>One line.</p>
+          </li>
+          <li>
+            <time datetime="1950">1950</time>
+            <h3>Long</h3>
+            <p>${"A much longer description of this event. ".repeat(20)}</p>
+          </li>
+        </ol>
+      </timeline-player>`,
+    );
+    await el.updateComplete;
+    el._select(1);
+    await el.updateComplete;
+    const tall = el.getBoundingClientRect().height;
+    el._select(0);
+    await el.updateComplete;
+    expect(el.getBoundingClientRect().height).to.equal(tall);
+  });
+
+  it("opens an event's picture in a dialog for a closer look (haxtheweb/issues#3529)", async () => {
+    const pixel =
+      "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20'/%3E";
+    const el = await fixture(
+      html`<timeline-player>
+        <ol>
+          <li>
+            <time datetime="1900">1900</time>
+            <h3>Pictured</h3>
+            <img src="${pixel}" alt="A wide picture" />
+          </li>
+          <li>
+            <time datetime="1950">1950</time>
+            <h3>Not pictured</h3>
+          </li>
+        </ol>
+      </timeline-player>`,
+    );
+    await el.updateComplete;
+    const enlarge = el.shadowRoot.querySelector(
+      '[data-testid="timeline-player-enlarge"]',
+    );
+    expect(enlarge.getAttribute("aria-label")).to.contain("A wide picture");
+    enlarge.click();
+    const dialog = el.shadowRoot.querySelector("dialog.zoom");
+    await waitUntil(() => dialog.open);
+    expect(dialog.querySelector("img").getAttribute("alt")).to.equal(
+      "A wide picture",
+    );
+    await expect(el).shadowDom.to.be.accessible();
+    el.shadowRoot
+      .querySelector('[data-testid="timeline-player-zoom-close"]')
+      .click();
+    await waitUntil(() => !dialog.open);
+    // an event without a picture keeps the picture's column, empty
+    el._select(1);
+    await el.updateComplete;
+    expect(el.shadowRoot.querySelector(".card.has-media")).to.exist;
+    expect(
+      el.shadowRoot.querySelector('[data-testid="timeline-player-enlarge"]'),
+    ).to.equal(null);
   });
 
   it("follows edits to the list", async () => {

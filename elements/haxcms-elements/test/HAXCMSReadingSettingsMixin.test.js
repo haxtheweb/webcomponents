@@ -340,6 +340,51 @@ describe("HAXCMSReadingSettingsMixin", () => {
       }
     });
 
+    it("a new speed or voice carries on from the word being read, not the top (haxtheweb/issues#3532)", async function () {
+      if (!canSpeak()) {
+        this.skip();
+      }
+      const el = await fixture(
+        html`<div><p>One two three four five six seven.</p></div>`,
+      );
+      const spoken = [];
+      const synth = globalThis.speechSynthesis;
+      const text = "One two three four five six seven.";
+      // a voice that starts, reaches "four" and keeps talking
+      synth.speak = (u) => {
+        spoken.push(u);
+        Promise.resolve().then(() => {
+          u.onstart && u.onstart();
+          if (spoken.length === 1) {
+            u.onboundary &&
+              u.onboundary({ name: "word", charIndex: text.indexOf("four") });
+          }
+        });
+      };
+      try {
+        const reader = new ReadAloud();
+        reader.start(readAloudBlocks([el]), 1);
+        await waitUntil(() => reader._at === text.indexOf("four"));
+        reader.setRate(1.5);
+        expect(spoken.length).to.equal(2);
+        expect(spoken[1].text).to.equal("four five six seven.");
+        expect(spoken[1].rate).to.equal(1.5);
+        // paused: the new voice waits for resume, then carries on there too
+        reader.pause();
+        reader.setVoice(null);
+        expect(spoken.length).to.equal(2);
+        reader.resume();
+        expect(reader.state).to.equal("playing");
+        expect(spoken[2].text).to.equal("four five six seven.");
+        // the next piece, or a jump, starts at its top again
+        reader.jumpTo(0);
+        expect(spoken[3].text).to.equal(text);
+        reader.stop();
+      } finally {
+        delete synth.speak;
+      }
+    });
+
     it("the panel offers bold word starts and read aloud, off in edit mode", async () => {
       const el = await fixture(
         html`<clean-one><p>Some page text to read.</p></clean-one>`,

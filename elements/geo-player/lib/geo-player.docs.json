@@ -5,7 +5,7 @@
   "version": "26.12.0",
   "license": "Apache-2.0",
   "title": "Map file",
-  "description": "Shows a map data file (KMZ or KML from Google Earth) with a download link. The interactive map is coming.",
+  "description": "Shows a map data file (KMZ or KML from Google Earth): every place in it as a list, with a download link. The interactive map is coming.",
   "icon": "maps:map",
   "tags": [
     "Media",
@@ -18,7 +18,7 @@
   "import": "@haxtheweb/geo-player/geo-player.js",
   "cdn": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/geo-player/geo-player.js",
   "install": "npm i @haxtheweb/geo-player",
-  "demoHtml": "<geo-player label=\"Map\"></geo-player>",
+  "demoHtml": "<geo-player label=\"Field trip stops\" source=\"https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/geo-player/lib/demo/field-trip.kmz\">\n  <p>The places in this map file.</p>\n</geo-player>",
   "attributes": [
     {
       "name": "source",
@@ -74,7 +74,7 @@
     "type": "element",
     "gizmo": {
       "title": "Map file",
-      "description": "Shows a map data file (KMZ or KML from Google Earth) with a download link. The interactive map is coming.",
+      "description": "Shows a map data file (KMZ or KML from Google Earth): every place in it as a list, with a download link. The interactive map is coming.",
       "icon": "maps:map",
       "color": "green",
       "tags": [
@@ -146,13 +146,14 @@
       {
         "tag": "geo-player",
         "properties": {
-          "label": "Map"
+          "label": "Field trip stops",
+          "source": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/geo-player/lib/demo/field-trip.kmz"
         },
-        "content": ""
+        "content": "<p>The places in this map file.</p>"
       }
     ]
   },
-  "surfaceHash": "f3d649caeb22",
+  "surfaceHash": "1f6c6f02a4e6",
   "walkthroughs": [],
   "videos": [],
   "motion": {

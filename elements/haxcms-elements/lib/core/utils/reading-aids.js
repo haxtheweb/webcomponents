@@ -430,6 +430,11 @@ export class ReadAloud {
     this._run = 0;
     this._rate = 1;
     this._voice = null;
+    // where in the piece's text the voice is: the start of the word being
+    // said, so a new speed or voice picks up there, not at the top
+    this._at = 0;
+    // a speed or voice changed while paused: resume speaks again from _at
+    this._respeak = false;
     this._untilEnded = null;
     /** (text, speaking) as each piece is said and stops being said */
     this.onSay = () => {};
@@ -472,7 +477,18 @@ export class ReadAloud {
       return;
     }
     if (this.state === "paused") {
-      globalThis.speechSynthesis.resume();
+      const synth = globalThis.speechSynthesis;
+      if (this._respeak) {
+        // the speed or voice changed while paused: carry on from the word
+        // it stopped at, with the new one
+        this._run++;
+        synth.cancel();
+        synth.resume();
+        this._set("playing");
+        this._speak(this._run, this._at);
+        return;
+      }
+      synth.resume();
       this._set("playing");
     }
   }
@@ -486,6 +502,8 @@ export class ReadAloud {
       globalThis.speechSynthesis.cancel();
     }
     this._blocks = [];
+    this._at = 0;
+    this._respeak = false;
     this._mark(null, null);
     this._set("idle");
     if (was !== "idle") {
@@ -557,23 +575,34 @@ export class ReadAloud {
     this._speak(this._run);
   }
 
-  /** choose a voice (a SpeechSynthesisVoice, or null for the device's) */
+  /**
+   * choose a voice (a SpeechSynthesisVoice, or null for the device's);
+   * reading carries on from the word being said
+   */
   setVoice(voice) {
     this._voice = voice;
-    if (this.state === "playing") {
-      this._run++;
-      globalThis.speechSynthesis.cancel();
-      this._speak(this._run);
-    }
+    this._carryOnFromWord();
   }
 
-  /** change the speed; the piece being read starts again at it */
+  /**
+   * change the speed; reading carries on from the word being said (from
+   * the top of the piece where the voice doesn't report its words)
+   */
   setRate(rate) {
     this._rate = rate;
-    if (this.state === "playing") {
+    this._carryOnFromWord();
+  }
+
+  // a speech utterance can't change speed or voice once it's started, so
+  // say the rest of the piece again from the word it had reached. Paused,
+  // that waits for resume.
+  _carryOnFromWord() {
+    if (this.state === "paused") {
+      this._respeak = true;
+    } else if (this.state === "playing") {
       this._run++;
       globalThis.speechSynthesis.cancel();
-      this._speak(this._run);
+      this._speak(this._run, this._at);
     }
   }
 
@@ -651,7 +680,12 @@ export class ReadAloud {
     }
   }
 
-  _speak(run) {
+  /**
+   * say the piece being read, from a character of its text (0, the top;
+   * a word's start when carrying on at a new speed or voice)
+   */
+  _speak(run, from = 0) {
+    this._respeak = false;
     const block = this._blocks[this._index];
     if (!block) {
       if (this.holdAtEnd && this._blocks.length) {
@@ -664,7 +698,9 @@ export class ReadAloud {
       return;
     }
     this.onPiece(this._index);
-    const u = new globalThis.SpeechSynthesisUtterance(block.text);
+    const at = from > 0 && from < block.text.length ? from : 0;
+    this._at = at;
+    const u = new globalThis.SpeechSynthesisUtterance(block.text.slice(at));
     u.rate = this._rate;
     const lang = block.el.closest("[lang]");
     u.lang = (lang && lang.getAttribute("lang")) || "";
@@ -677,13 +713,21 @@ export class ReadAloud {
     u.onstart = () => {
       if (run === this._run) {
         this.onSay(block.text, true);
-        this._mark(blockRange(block), null);
-        this._reveal(block.el);
+        this._mark(
+          blockRange(block),
+          at ? blockRange(block, ...wordAt(block.text, at)) : null,
+        );
+        // carrying on mid-piece: it's already in view
+        if (!at) {
+          this._reveal(block.el);
+        }
       }
     };
     u.onboundary = (e) => {
       if (run === this._run && e.name === "word") {
-        const [start, end] = wordAt(block.text, e.charIndex);
+        // the voice counts from where this utterance began
+        const [start, end] = wordAt(block.text, at + e.charIndex);
+        this._at = start;
         this._mark(blockRange(block), blockRange(block, start, end));
       }
     };
