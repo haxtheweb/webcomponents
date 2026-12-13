@@ -194,6 +194,32 @@ export class GeoPlayer extends DDDSuper(I18NMixin(LitElement)) {
       css`
         :host {
           display: block;
+          container-type: inline-size;
+        }
+        /* the download button drops under the title and its words wrap,
+           so longer translations stay inside the block */
+        .ddd-block-header {
+          flex-wrap: wrap;
+        }
+        .ddd-block-actions {
+          max-width: 100%;
+          min-width: 0;
+        }
+        .ddd-block-action.has-text {
+          max-width: 100%;
+          height: auto;
+          min-height: var(--ddd-control-height-sm, 32px);
+          white-space: normal;
+        }
+        .ddd-block-action.has-text span {
+          min-width: 0;
+          overflow-wrap: anywhere;
+        }
+        @container (max-width: 480px) {
+          .ddd-block-actions {
+            flex: 1 1 100%;
+            justify-content: flex-start;
+          }
         }
         :host([hidden]) {
           display: none;

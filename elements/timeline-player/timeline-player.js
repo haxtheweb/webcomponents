@@ -166,6 +166,7 @@ export class TimelinePlayer extends DDDSuper(I18NMixin(LitElement)) {
           display: inline-flex;
           flex-wrap: wrap;
           gap: var(--ddd-spacing-1);
+          max-width: 100%;
         }
         button.view,
         button.step {
@@ -209,11 +210,29 @@ export class TimelinePlayer extends DDDSuper(I18NMixin(LitElement)) {
           font-style: italic;
         }
 
-        /* previous / next live in the header, for bands and slides */
+        /* previous / next live in the header, for bands and slides; the
+           header's buttons wrap, so longer translations stay inside */
+        .ddd-block-header {
+          flex-wrap: wrap;
+        }
+        .ddd-block-actions {
+          flex-wrap: wrap;
+          max-width: 100%;
+          min-width: 0;
+        }
         .steps {
           display: inline-flex;
+          flex-wrap: wrap;
           align-items: center;
           gap: var(--ddd-spacing-1);
+          max-width: 100%;
+        }
+        button.view,
+        button.step {
+          max-width: 100%;
+          white-space: normal;
+          overflow-wrap: anywhere;
+          text-align: start;
         }
         .steps .count {
           padding: 0 var(--ddd-spacing-1);
