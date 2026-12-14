@@ -60,7 +60,7 @@ Closes [ISSUE #XXXX](https://github.com/haxtheweb/issues/issues/XXXX)
 
 <!-- For non-trivial changes. A "no" is fine: name it below, say why, and link a follow-up issue in https://github.com/haxtheweb/issues. Full questions: https://github.com/haxtheweb/praw/blob/main/WORLDVIEW.md#pillar-checks -->
 
-- [ ] **Accessible**: meets WCAG 2.0 AA without extra effort from authors
+- [ ] **Accessible**: meets WCAG 2.2 AA without extra effort from authors
 - [ ] **Efficient**: no new heavy dependency or build step without reason; a newcomer gets it in about three seconds
 - [ ] **Extensible**: built on web standards; plugs into existing and future systems
 - [ ] **Free and open**: no paywall, lock-in or required proprietary service
