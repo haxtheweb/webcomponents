@@ -81,6 +81,9 @@ const A11yMenuButtonBehaviors = function (SuperClass) {
           button[part="button"] {
             padding: var(--a11y-menu-button-vertical-padding, 2px)
               var(--a11y-menu-button-horizontal-padding, 5px);
+            /* at least a 24px target (WCAG 2.5.8), like the menu items */
+            min-height: 24px;
+            box-sizing: border-box;
             text-align: var(--a11y-menu-button-text-align, center);
             background-color: var(
               --a11y-menu-button-bg-color,

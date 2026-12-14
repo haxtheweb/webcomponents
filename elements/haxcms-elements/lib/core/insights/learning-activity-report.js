@@ -487,6 +487,9 @@ class HAXCMSLearningActivityReport extends HAXCMSI18NMixin(LitElement) {
           font-family: var(--ddd-font-navigation);
           font-size: var(--ddd-font-size-6xs);
           font-weight: var(--ddd-font-weight-bold);
+          /* text-sized link button, still a 24px target (WCAG 2.5.8) */
+          min-height: var(--ddd-spacing-6, 24px);
+          box-sizing: border-box;
           cursor: pointer;
         }
         button.more:hover {

@@ -12,6 +12,12 @@
  * assignment and wraps axe.run so a new audit waits for the in-flight one to
  * finish instead of throwing. Tests and assertions are unchanged; only the
  * cascade is gone, so the one test that really timed out is the only failure.
+ *
+ * It also turns on axe's target-size rule (WCAG 2.2 AA, 2.5.8), so every
+ * `to.be.accessible()` checks WCAG 2.2 A and AA (haxtheweb/issues#3522).
+ * axe's default run already includes the other 2.0 / 2.1 / 2.2 A and AA rules;
+ * target-size is the one it ships turned off and only runs when asked for by
+ * tag. A test that turns rules off with `ignoredRules` still can.
  */
 (function () {
   "use strict";
@@ -33,10 +39,19 @@
     });
   }
 
+  function enableWcag22(axe) {
+    if (axe.__wcag22 || typeof axe.configure !== "function") {
+      return;
+    }
+    axe.__wcag22 = true;
+    axe.configure({ rules: [{ id: "target-size", enabled: true }] });
+  }
+
   function wrap(axe) {
     if (!axe || typeof axe.run !== "function" || axe.run.__queued) {
       return axe;
     }
+    enableWcag22(axe);
     var run = axe.run;
     var queued = function () {
       var args = arguments;
