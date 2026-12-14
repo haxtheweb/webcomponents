@@ -32,8 +32,8 @@ class SiteDrawer extends LitElement {
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          min-width: var(--ddd-spacing-6);
-          min-height: var(--ddd-spacing-6);
+          min-width: var(--ddd-spacing-6, 24px);
+          min-height: var(--ddd-spacing-6, 24px);
           padding: var(--ddd-spacing-1);
           margin: 0;
           border: 0;

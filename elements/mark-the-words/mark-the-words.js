@@ -261,7 +261,7 @@ export class MarkTheWords extends QuestionElement {
           );
           margin: 0;
           /* one-letter words ("a", "I") still give a 24px target (WCAG 2.5.8) */
-          min-width: var(--ddd-spacing-6);
+          min-width: var(--ddd-spacing-6, 24px);
           text-align: center;
           box-sizing: border-box;
           cursor: pointer;
