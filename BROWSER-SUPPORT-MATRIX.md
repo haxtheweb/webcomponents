@@ -61,7 +61,7 @@ The following are **not supported** and not tested:
 > - Maximize accessibility through modern web standards
 > - Reduce security vulnerabilities from outdated browser versions
 > - Minimize maintenance burden, allowing faster feature delivery
-> - Align with WCAG 2.1 AA best practices for browser support
+> - Align with WCAG 2.2 AA best practices for browser support
 
 ## How to Request Legacy Browser Support
 
