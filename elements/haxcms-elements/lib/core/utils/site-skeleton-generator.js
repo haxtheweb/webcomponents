@@ -47,8 +47,11 @@ class SiteSkeletonGenerator {
     const themeConfig = this.extractThemeConfiguration(manifest);
     const originalMetadata = this.extractSiteMetadata(manifest);
     const originalSettings = this.extractSiteSettings(manifest);
-    const structure = await this.extractSiteStructure(manifest.items);
-    const files = await this.extractSiteFiles();
+    // each page's content is read once and shared by the structure and the
+    // file scan (each used to load every page again)
+    const contents = await this.loadSiteContents(manifest.items);
+    const structure = await this.extractSiteStructure(manifest.items, contents);
+    const files = await this.extractSiteFiles(contents);
 
     // Format skeleton to match createSite API structure directly
     const skeleton = {
@@ -63,7 +66,9 @@ class SiteSkeletonGenerator {
         version: "1.0.0",
         created: new Date().toISOString(),
         type: "skeleton",
-        sourceUrl: globalThis.location.href,
+        // the site's own address, never the editor page it was made from:
+        // no admin route, query or hash travels with a shared Kit
+        sourceUrl: this.getSiteSourceUrl(),
         // Fields used by app-hax v2 presentation layer
         useCaseTitle: this.getSiteMetaName(manifest),
         useCaseDescription: this.getSiteDescription(manifest),
@@ -106,6 +111,44 @@ class SiteSkeletonGenerator {
     };
 
     return skeleton;
+  }
+
+  /**
+   * The address of the site a Kit is made from: the site's base address,
+   * without the page, query or hash the export ran on
+   * @returns {string}
+   */
+  static getSiteSourceUrl() {
+    const base =
+      globalThis.document && globalThis.document.baseURI
+        ? globalThis.document.baseURI
+        : globalThis.location.href;
+    const url = new URL(base);
+    url.search = "";
+    url.hash = "";
+    return url.href;
+  }
+
+  /**
+   * Every page's content, loaded once
+   * @param {Array} items site items
+   * @returns {Promise<Map<string, string>>} item id to content ("" when it
+   *   could not be read)
+   */
+  static async loadSiteContents(items = []) {
+    const contents = new Map();
+    for (const item of items) {
+      if (!item || contents.has(item.id)) {
+        continue;
+      }
+      try {
+        contents.set(item.id, (await store.loadItemContent(item.id)) || "");
+      } catch (error) {
+        console.warn(`Could not fetch content for page ${item.id}:`, error);
+        contents.set(item.id, "");
+      }
+    }
+    return contents;
   }
 
   /**
@@ -224,9 +267,11 @@ class SiteSkeletonGenerator {
   /**
    * Extract site structure with UUIDs for relationships and content
    * @param {Array} items - Site items/pages
+   * @param {Map<string, string>} [contents] - page contents already loaded
+   *   (loadSiteContents); pages missing from it are loaded here
    * @returns {Array} Structure template
    */
-  static async extractSiteStructure(items) {
+  static async extractSiteStructure(items, contents = null) {
     // Create UUID mappings for items
     const uuidMap = new Map();
     items.forEach((item) => {
@@ -240,12 +285,16 @@ class SiteSkeletonGenerator {
 
       // Get page content using store helper method
       let content = "";
-      try {
-        // Use the store's loadItemContent method to get page content
-        content = await store.loadItemContent(item.id);
-      } catch (error) {
-        console.warn(`Could not fetch content for page ${item.id}:`, error);
-        content = "";
+      if (contents && contents.has(item.id)) {
+        content = contents.get(item.id);
+      } else {
+        try {
+          // Use the store's loadItemContent method to get page content
+          content = await store.loadItemContent(item.id);
+        } catch (error) {
+          console.warn(`Could not fetch content for page ${item.id}:`, error);
+          content = "";
+        }
       }
       // rewrite site-item UUIDs embedded in content so they match the
       // newly generated structure UUIDs (see siteToSkeleton haxHook)
@@ -393,9 +442,11 @@ class SiteSkeletonGenerator {
 
   /**
    * Extract file references in the site
+   * @param {Map<string, string>} [contents] - page contents already loaded
+   *   (loadSiteContents); pages missing from it are loaded here
    * @returns {Array} Array of file paths referenced in the site content
    */
-  static async extractSiteFiles() {
+  static async extractSiteFiles(contents = null) {
     const fileReferences = new Set();
     const manifest = toJS(store.manifest);
     const filesBaseUrl = "files/";
@@ -403,7 +454,10 @@ class SiteSkeletonGenerator {
     // Get all page content and look for file references
     for (const item of manifest.items) {
       try {
-        const content = await store.loadItemContent(item.id);
+        const content =
+          contents && contents.has(item.id)
+            ? contents.get(item.id)
+            : await store.loadItemContent(item.id);
         if (content) {
           // Look for local file references in the content
           const fileRefs = this.extractFileReferences(content, filesBaseUrl);

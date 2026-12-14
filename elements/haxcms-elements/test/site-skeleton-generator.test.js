@@ -537,6 +537,37 @@ describe("SiteSkeletonGenerator", () => {
       });
     });
 
+    it("reads each page once for the structure and the file list", async () => {
+      fetched = [];
+      await SiteSkeletonGenerator.generateFromCurrentSite();
+      const pageLoads = fetched.filter((u) => u.indexOf("pages/") !== -1);
+      expect(pageLoads.length).to.equal(5);
+      expect(new Set(pageLoads).size).to.equal(5);
+    });
+
+    it("names the site's address as its source, not the editor page", async () => {
+      const skeleton = await SiteSkeletonGenerator.generateFromCurrentSite();
+      const source = new URL(skeleton.meta.sourceUrl);
+      expect(source.search).to.equal("");
+      expect(source.hash).to.equal("");
+      expect(skeleton.meta.sourceUrl).to.equal(
+        SiteSkeletonGenerator.getSiteSourceUrl(),
+      );
+    });
+
+    it("drops the admin route, query and hash from the source address", () => {
+      const base = document.createElement("base");
+      base.href = `${globalThis.location.origin}/sites/demo/?admin=transfer#top`;
+      document.head.prepend(base);
+      try {
+        expect(SiteSkeletonGenerator.getSiteSourceUrl()).to.equal(
+          `${globalThis.location.origin}/sites/demo/`,
+        );
+      } finally {
+        base.remove();
+      }
+    });
+
     it("leaves the source site's timestamps out of site.settings", async () => {
       const skeleton = await SiteSkeletonGenerator.generateFromCurrentSite();
       expect(skeleton.site.settings).to.not.have.property("created");
