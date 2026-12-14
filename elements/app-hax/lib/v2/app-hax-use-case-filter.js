@@ -2671,9 +2671,8 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
         ? api.supportsCall("themesList")
         : api && typeof api.makeCall === "function";
     if (supportsThemesList && api && typeof api.makeCall === "function") {
-      themesPromise = api.makeCall("themesList", {
-        includeDisabled: true,
-      });
+      // the store's request: loadThemesData reads the same answer
+      themesPromise = store.themesList();
     }
 
     // importer plugins (haxtheweb/issues#3364): what the backend offers for

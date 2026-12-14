@@ -161,6 +161,14 @@ Object.keys(ADMIN_ROUTE_QUERY_PATHS).forEach((routePath) => {
 
 const ADMIN_ROUTE_PATHS = new Set(Object.keys(ADMIN_ROUTE_QUERY_PATHS));
 
+// other names people use for a screen in ?admin= (outline-designer is the
+// Structure screen; Trash and Page history live under it)
+const ADMIN_ROUTE_ALIASES = {
+  outline: "structure",
+  trash: "structure-trash",
+  history: "revisions",
+};
+
 // Ctrl+Shift chords. A chord means one thing: edit-mode chords (the tray
 // panels) and view-mode chords (top bar menus) never share a key, so muscle
 // memory from one mode does nothing surprising in the other
@@ -9910,6 +9918,9 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     // (haxtheweb/issues#3508)
     if (ADMIN_ROUTE_PATHS.has(normalized)) {
       return normalized;
+    }
+    if (Object.prototype.hasOwnProperty.call(ADMIN_ROUTE_ALIASES, normalized)) {
+      return ADMIN_ROUTE_ALIASES[normalized];
     }
     return null;
   }

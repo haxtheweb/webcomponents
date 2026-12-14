@@ -414,10 +414,21 @@ class HAXCMSOutlineEditorDialog extends HaxcmsAdminSectionMixin(
     }
     this.__pendingSaveKey = null;
   }
-  _getItemChangeSummary(items = []) {
+  /**
+   * Count what a save will change. With withRenumbered, pages whose order the
+   * site store renumbered on load (gaps or repeats in site.json) count as
+   * updated too: the save writes their new order, so the confirmation lists
+   * every page it rewrites. The unsaved-changes indicator leaves them out, so
+   * opening Structure never looks like an unsaved change.
+   */
+  _getItemChangeSummary(items = [], withRenumbered = false) {
     let deleted = 0;
     let modified = 0;
     let added = 0;
+    const renumbered =
+      withRenumbered && store.renumberedOrderIds instanceof Set
+        ? store.renumberedOrderIds
+        : null;
     if (Array.isArray(items)) {
       items.forEach((item) => {
         if (!item) {
@@ -427,7 +438,7 @@ class HAXCMSOutlineEditorDialog extends HaxcmsAdminSectionMixin(
           deleted++;
         } else if (item.new) {
           added++;
-        } else if (item.modified) {
+        } else if (item.modified || (renumbered && renumbered.has(item.id))) {
           modified++;
         }
       });
@@ -687,7 +698,7 @@ class HAXCMSOutlineEditorDialog extends HaxcmsAdminSectionMixin(
       return;
     }
     const data = await outline.getData();
-    const summary = this._getItemChangeSummary(data.items);
+    const summary = this._getItemChangeSummary(data.items, true);
     let sumChanges = this._formatItemChangeSummary(summary);
     let confirmation = false;
     // no confirmation required if there are no tracked changes

@@ -363,6 +363,46 @@ describe("AppHaxStore", () => {
     });
   });
 
+  describe("themesList (haxtheweb/issues#3508: one request per dashboard load)", () => {
+    const themesAPI = (calls, answer = { status: 200, data: [] }) => ({
+      makeCall: async (call) => {
+        calls.push(call);
+        return answer;
+      },
+      supportsCall: () => true,
+    });
+    it("shares one request between the Kit list and loadThemesData", async () => {
+      const calls = [];
+      store.__themesListRequest = null;
+      store.themesData = {};
+      store.AppHaxAPI = themesAPI(calls, {
+        status: 200,
+        data: [{ machineName: "one", element: "theme-one" }],
+      });
+      await store.themesList();
+      await store.loadThemesData();
+      expect(calls).to.deep.equal(["themesList"]);
+      expect(store.themesData["theme-one"]).to.exist;
+    });
+    it("asks again after a System Settings save", async () => {
+      const calls = [];
+      store.__themesListRequest = null;
+      store.AppHaxAPI = themesAPI(calls);
+      await store.themesList();
+      globalThis.dispatchEvent(new CustomEvent("haxcms-system-settings-save"));
+      await store.themesList();
+      expect(calls.length).to.equal(2);
+    });
+    it("does not keep a refused answer", async () => {
+      const calls = [];
+      store.__themesListRequest = null;
+      store.AppHaxAPI = themesAPI(calls, { status: 403, data: null });
+      await store.themesList();
+      await store.themesList();
+      expect(calls.length).to.equal(2);
+    });
+  });
+
   describe("loadThemesData", () => {
     it("returns early when themesData already populated and no force", async () => {
       store.themesData = { existing: {} };

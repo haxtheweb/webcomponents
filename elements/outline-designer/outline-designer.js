@@ -1577,6 +1577,10 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
       unlockedPage: "Unlocked {title}",
       markedPage: "{title} will be deleted on save",
       markedPages: "{count} pages will be deleted on save",
+      markedPageKeepsSubpage:
+        "{title} will be deleted on save. Its sub-page stays and moves up a level",
+      markedPageKeepsSubpages:
+        "{title} will be deleted on save. Its {count} sub-pages stay and move up a level",
     };
     this.registerLocalization({
       context: this,
@@ -4691,7 +4695,7 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
     const restoring = !!item.delete;
     const message = restoring
       ? this.t.restored.replace("{title}", () => item.title)
-      : this.t.markedPage.replace("{title}", () => item.title);
+      : this._markedMessage(item);
     // only this page turns over: its children stay and move up on save
     const flips = [item.id];
     const gone = this.hideDelete && !restoring;
@@ -4708,6 +4712,26 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
       },
       { undo: true, flips, rows: this.hideDelete },
     );
+  }
+
+  /**
+   * What marking one page for deletion says. Deleting a page keeps its
+   * sub-pages (they move up a level on save), so when it has any, say so.
+   */
+  _markedMessage(item) {
+    const kept = this.items.filter(
+      (i) => !i.delete && parentKey(i.parent) === parentKey(item.id),
+    ).length;
+    if (kept === 0) {
+      return this.t.markedPage.replace("{title}", () => item.title);
+    }
+    return (
+      kept === 1
+        ? this.t.markedPageKeepsSubpage
+        : this.t.markedPageKeepsSubpages
+    )
+      .replace("{title}", () => item.title)
+      .replace("{count}", () => kept);
   }
 
   // the visible row after (or else before) a set of rows that will go
@@ -4739,10 +4763,7 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
     if (!count) return;
     const message =
       count === 1
-        ? this.t.markedPage.replace(
-            "{title}",
-            () => this.items.find((i) => i.id === flips[0]).title,
-          )
+        ? this._markedMessage(this.items.find((i) => i.id === flips[0]))
         : this.t.markedPages.replace("{count}", () => count);
     const keep = this.hideDelete ? null : flips[0];
     const neighbour = this.hideDelete ? this._neighbourOutside(flips) : null;

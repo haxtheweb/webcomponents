@@ -22,6 +22,7 @@
  * lists for that name. A value in site.json is only ever a key into it.
  */
 import { DesignSystemManager } from "@haxtheweb/d-d-d/lib/DesignSystemManager.js";
+import { registryModuleURL } from "./registry-module-url.js";
 
 const DDD = "ddd";
 let registryRequest = null;
@@ -140,19 +141,6 @@ export function themeDefaultDesignSystemTitle(themeTag, registry) {
   return registry[name].title || name;
 }
 
-/** where a registry path is served from, next to this package */
-function moduleURL(path) {
-  // published sites: .../node_modules/@haxtheweb/haxcms-elements/lib/core/utils/
-  if (import.meta.url.indexOf("/@haxtheweb/haxcms-elements/") !== -1) {
-    return new URL("../../../../../" + path, import.meta.url).href;
-  }
-  // the monorepo: elements/haxcms-elements/lib/core/utils/
-  return new URL(
-    "../../../../" + path.replace(/^@haxtheweb\//, ""),
-    import.meta.url,
-  ).href;
-}
-
 const modules = {};
 /**
  * Import a registered system's module (once) and return its entry
@@ -169,7 +157,7 @@ export async function loadDesignSystem(name) {
     return null;
   }
   if (!modules[name]) {
-    modules[name] = import(moduleURL(entry.path)).catch((e) => {
+    modules[name] = import(registryModuleURL(entry.path)).catch((e) => {
       delete modules[name];
       console.warn(`design system ${name} could not load`, e);
       return null;

@@ -793,10 +793,12 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
       );
       return;
     }
-    // Ctrl+Shift+S saves, matching the editor's save shortcut
+    // Ctrl+Shift+S saves, matching the editor's save shortcut. Plain Ctrl+S
+    // (what people reach for first) saves too while there is something to
+    // save, instead of opening the browser's "Save page as"
     if (
       (e.ctrlKey || e.metaKey) &&
-      e.shiftKey &&
+      !e.altKey &&
       (e.key === "S" || e.key === "s") &&
       this._canSave
     ) {
