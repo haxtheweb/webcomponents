@@ -14,6 +14,8 @@ import {
   HaxUiAdminStyles,
   HaxUiAdminIcons,
 } from "@haxtheweb/d-d-d/lib/HaxUiAdminStyles.js";
+import { HaxUiAdminSimpleFields } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
+import "@haxtheweb/simple-fields/lib/simple-fields-field.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
 
@@ -190,6 +192,8 @@ class HAXCMSSitePlatformUI extends HaxcmsAdminSectionMixin(
       allowedBlocks: { type: Object },
       blockFilter: { type: String, attribute: "block-filter" },
       busy: { type: Boolean, reflect: true },
+      /** HAX dark mode (store.darkMode): the toolbar preview is drawn dark */
+      dark: { type: Boolean, reflect: true },
       pageCount: { type: Number, attribute: "page-count" },
       platformConfig: { type: Object },
       platformSettingsMode: {
@@ -205,6 +209,7 @@ class HAXCMSSitePlatformUI extends HaxcmsAdminSectionMixin(
   constructor() {
     super();
     this.inShell = false;
+    this.dark = false;
     this.__baseline = null;
     this.audience = "expert";
     this.audienceOptions = [
@@ -328,6 +333,7 @@ class HAXCMSSitePlatformUI extends HaxcmsAdminSectionMixin(
     return [
       super.styles,
       ...HaxUiAdminStyles,
+      ...HaxUiAdminSimpleFields,
       css`
         :host {
           --haxcms-admin-panel-height: calc(
@@ -652,7 +658,25 @@ class HAXCMSSitePlatformUI extends HaxcmsAdminSectionMixin(
         .audience-content {
           display: flex;
           flex-direction: row;
+          flex-wrap: wrap;
+          align-items: flex-end;
           justify-content: space-between;
+          gap: var(--ddd-spacing-4);
+        }
+
+        .audience-selector {
+          min-width: 200px;
+        }
+
+        /* the preview is a picture of the light toolbar; in HAX dark mode it
+           is drawn as the dark toolbar (light icons on a dark band) */
+        .toolbar-img {
+          display: block;
+          max-width: 100%;
+          height: auto;
+        }
+        :host([dark]) .toolbar-img {
+          filter: invert(1) hue-rotate(180deg);
         }
 
         .audience label {
@@ -869,28 +893,24 @@ class HAXCMSSitePlatformUI extends HaxcmsAdminSectionMixin(
         }
 
         @media screen and (max-width: 900px) {
+          /* the same single scroll area as on a wide screen, sized from the
+             modal: the title and the Download / Save button stay in view
+             (a whole-panel scroll here was taller than the modal, so the
+             modal scrolled too and the button started below the window) */
           :host {
+            --haxcms-admin-panel-height: calc(
+              var(--simple-modal-height, 80vh) - var(
+                  --simple-modal-titlebar-mobile-height,
+                  var(--simple-modal-titlebar-height, 80px)
+                ) - var(--ddd-spacing-8, 32px)
+            );
             min-width: 0;
             width: 100%;
             min-height: 0;
-            height: auto;
-            max-height: calc(
-              100dvh - var(
-                  --simple-modal-titlebar-mobile-height,
-                  var(--simple-modal-titlebar-height, 80px)
-                ) - var(--ddd-spacing-4, 16px)
-            );
-            overflow-y: auto;
             overflow-x: hidden;
             padding: var(--ddd-spacing-3);
           }
-          .panel-shell {
-            min-height: auto;
-          }
           .panel-scroll {
-            flex: 0 0 auto;
-            min-height: auto;
-            overflow: visible;
             padding-right: 0;
           }
 
@@ -921,8 +941,6 @@ class HAXCMSSitePlatformUI extends HaxcmsAdminSectionMixin(
           }
 
           .actions {
-            position: sticky;
-            bottom: 0;
             padding-bottom: calc(
               var(--ddd-spacing-3) + env(safe-area-inset-bottom, 0px)
             );
@@ -934,6 +952,12 @@ class HAXCMSSitePlatformUI extends HaxcmsAdminSectionMixin(
 
   connectedCallback() {
     super.connectedCallback();
+
+    this.__disposer.push(
+      autorun((_reaction) => {
+        this.dark = !!toJS(store.darkMode);
+      }),
+    );
 
     this.__disposer.push(
       autorun((_reaction) => {
@@ -1065,23 +1089,18 @@ class HAXCMSSitePlatformUI extends HaxcmsAdminSectionMixin(
                     <div class="section">
                       <div class="audience-content">
                         <div class="audience-selector">
-                          <label for="audience"
-                            >${this.t.experienceLevel}</label
-                          >
-                          <select
+                          <simple-fields-field
                             id="audience"
-                            @change="${this._audienceChanged}"
-                          >
-                            ${this.audienceOptions.map(
-                              (opt) =>
-                                html`<option
-                                  value="${opt.value}"
-                                  ?selected=${this.audience === opt.value}
-                                >
-                                  ${this.t[opt.value] || opt.label}
-                                </option>`,
-                            )}
-                          </select>
+                            class="hax-ui-simple-field"
+                            type="select"
+                            label="${this.t.experienceLevel}"
+                            .value="${this.audience}"
+                            .itemsList="${this.audienceOptions.map((opt) => ({
+                              value: opt.value,
+                              text: this.t[opt.value] || opt.label,
+                            }))}"
+                            @value-changed="${this._audienceChanged}"
+                          ></simple-fields-field>
                         </div>
                         <img
                           class="toolbar-img"
@@ -1472,7 +1491,16 @@ class HAXCMSSitePlatformUI extends HaxcmsAdminSectionMixin(
   }
 
   _audienceChanged(e) {
-    const value = e && e.target ? e.target.value : "expert";
+    // simple-fields-field also fires for the value it was drawn with
+    const value =
+      e && e.detail && typeof e.detail.value === "string"
+        ? e.detail.value
+        : e && e.target && e.target.value
+          ? e.target.value
+          : "expert";
+    if (value === this.audience) {
+      return;
+    }
     this.audience = value;
     this._emitState();
   }

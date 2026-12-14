@@ -264,9 +264,15 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
           const _mobx_val_1 = toJS(store.isLoggedIn);
           const _mobx_val_2 = toJS(store.showTerribleTemplates);
           const _mobx_val_3 = toJS(store.showHiddenTemplates);
+          const _mobx_val_4 = toJS(store.authTesting);
           Promise.resolve().then(() => {
             const appReady = _mobx_val_0;
             const loggedIn = _mobx_val_1;
+            // session rehydration still running: its request tokens are not
+            // set yet, so the Kit, theme and plugin requests would be refused
+            // and the refused answers reload the dashboard. Wait for it, as
+            // the sites list does (app-hax.js, haxtheweb/issues#3466)
+            const authTesting = !!_mobx_val_4;
 
             this.isLoggedIn = loggedIn;
 
@@ -276,7 +282,7 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
 
             // Trigger skeleton/theme loading when both app is ready and user is logged in
             // Only load once per session
-            if (appReady && loggedIn && !hasLoaded) {
+            if (appReady && loggedIn && !authTesting && !hasLoaded) {
               hasLoaded = true;
               this.updateSkeletonResults();
               this.updateSiteResults();

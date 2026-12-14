@@ -108,7 +108,7 @@ describe("export programs send the editor JWT", () => {
   const base = `${globalThis.location.origin}/`;
   const siteCases = [
     ["html", _exportSiteAsHTML, "x/api/v1/site/export/html"],
-    ["markdown", _exportSiteAsMarkdown, "x/api/v1/content"],
+    ["markdown", _exportSiteAsMarkdown, "x/api/v1/site/export/md"],
     ["docx", _exportSiteAsDOCX, "x/api/v1/site/export/docx"],
     ["pdf", _exportSiteAsPDF, "x/api/v1/site/export/pdf"],
     ["epub", _exportSiteAsEPUB, "x/api/v1/site/export/epub"],

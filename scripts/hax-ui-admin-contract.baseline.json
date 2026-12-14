@@ -18,10 +18,6 @@
   "elements/app-hax/lib/v2/app-hax-confirmation-modal.js": {
     "own-dialog": {
       "dialog": 1
-    },
-    "px-type": {
-      "13px": 1,
-      "15px": 1
     }
   },
   "elements/app-hax/lib/v2/app-hax-import-url-dialog.js": {
@@ -48,9 +44,6 @@
     }
   },
   "elements/app-hax/lib/v2/app-hax-user-access-modal.js": {
-    "px-type": {
-      "15px": 1
-    },
     "raw-field": {
       "input": 1
     }
@@ -90,20 +83,8 @@
     "own-dialog": {
       "dialog": 1
     },
-    "px-type": {
-      "13px": 1,
-      "15px": 1
-    },
     "raw-field": {
       "input": 1
-    }
-  },
-  "elements/haxcms-elements/lib/core/admin/haxcms-site-admin.js": {
-    "px-type": {
-      "13px": 1,
-      "15px": 1,
-      "17px": 1,
-      "22px": 1
     }
   },
   "elements/haxcms-elements/lib/core/haxcms-appearance-admin-dialog.js": {
@@ -118,22 +99,12 @@
     }
   },
   "elements/haxcms-elements/lib/core/haxcms-content-admin-dialog.js": {
-    "px-type": {
-      "13px": 8
-    },
     "raw-field": {
       "input": 5,
       "select": 1
     }
   },
   "elements/haxcms-elements/lib/core/haxcms-files-admin-dialog.js": {
-    "px-type": {
-      "12px": 1,
-      "13px": 2,
-      "16px": 1,
-      "18px": 1,
-      "22px": 1
-    },
     "raw-field": {
       "input": 7,
       "select": 3
@@ -144,45 +115,21 @@
       "input": 1
     }
   },
-  "elements/haxcms-elements/lib/core/haxcms-outline-editor-dialog.js": {
-    "px-type": {
-      "14px": 1
-    }
-  },
   "elements/haxcms-elements/lib/core/haxcms-page-revisions-dialog.js": {
-    "px-type": {
-      "11px": 1,
-      "12px": 1,
-      "13px": 1,
-      "16px": 1,
-      "17px": 1,
-      "18px": 1
-    },
     "raw-field": {
       "input": 1
     }
   },
   "elements/haxcms-elements/lib/core/haxcms-seo-admin-dialog.js": {
-    "px-type": {
-      "13px": 1
-    },
     "raw-field": {
       "input": 1,
       "select": 1
     }
   },
   "elements/haxcms-elements/lib/core/haxcms-site-details-dialog.js": {
-    "px-type": {
-      "13px": 1
-    },
     "raw-field": {
       "input": 1,
       "select": 1
-    }
-  },
-  "elements/haxcms-elements/lib/core/haxcms-site-import-export-dashboard.js": {
-    "px-type": {
-      "13px": 1
     }
   },
   "elements/haxcms-elements/lib/core/haxcms-site-settings-dashboard.js": {
@@ -202,12 +149,8 @@
   },
   "elements/haxcms-elements/lib/core/haxcms-views-admin-dialog.js": {
     "content-type": {
-      "--ddd-font-size-4xs": 2,
-      "--ddd-font-size-5xs": 6,
+      "--ddd-font-size-5xs": 2,
       "--ddd-font-size-s": 1
-    },
-    "px-type": {
-      "15px": 1
     },
     "raw-field": {
       "input": 2,
@@ -239,11 +182,6 @@
       "select": 1
     }
   },
-  "elements/haxcms-elements/lib/core/ui/app-hax-user-menu-toggle.js": {
-    "modal-close": {
-      "modal without close": 1
-    }
-  },
   "elements/haxcms-elements/lib/core/ui/haxcms-about-dialog-ui.js": {
     "content-type": {
       "--ddd-font-size-xs": 1
@@ -253,10 +191,6 @@
     }
   },
   "elements/haxcms-elements/lib/core/ui/haxcms-allowed-blocks-ui.js": {
-    "px-type": {
-      "13px": 2,
-      "18px": 1
-    },
     "raw-field": {
       "input": 1
     }
@@ -276,27 +210,11 @@
   },
   "elements/haxcms-elements/lib/core/ui/haxcms-site-platform-ui.js": {
     "content-type": {
-      "--ddd-font-size-3xs": 2,
-      "--ddd-font-size-4xs": 2,
       "--ddd-font-size-m": 1,
-      "--ddd-font-size-s": 3,
-      "--ddd-font-size-xs": 4
-    },
-    "px-type": {
-      "13px": 1
+      "--ddd-font-size-s": 3
     },
     "raw-field": {
-      "input": 2,
-      "select": 1
-    }
-  },
-  "elements/haxcms-elements/lib/core/ui/haxcms-theme-preview-panel.js": {
-    "px-type": {
-      "11px": 1,
-      "18px": 1
-    },
-    "raw-field": {
-      "select": 1
+      "input": 2
     }
   },
   "elements/haxcms-elements/lib/core/utils/UXStudyRecorder.js": {
