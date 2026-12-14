@@ -1962,3 +1962,46 @@ describe("counts before an importer plugin imports (site/import/{platform}/inspe
     expect(toasts[toasts.length - 1]).to.equal("no Hugo site found in notes");
   });
 });
+
+describe("AppHaxUseCaseFilter Kit list and session refresh", () => {
+  it("waits for the session refresh before loading Kits and themes", async () => {
+    const prev = {
+      appReady: store.appReady,
+      jwt: store.jwt,
+      appSettings: store.appSettings,
+      AppHaxAPI: store.AppHaxAPI,
+      authTesting: store.authTesting,
+    };
+    // signed in with a stored token while the refresh is still running
+    store.authTesting = true;
+    store.AppHaxAPI = store.AppHaxAPI || {};
+    store.appSettings = {};
+    store.jwt = "a-jwt";
+    store.appReady = true;
+    const el = createFilter();
+    let loads = 0;
+    el.updateSkeletonResults = () => {
+      loads++;
+    };
+    el.updateSiteResults = () => {};
+    try {
+      // let the store watchers run while the refresh is still going
+      await waitUntil(() => !!el.isLoggedIn);
+      await Promise.resolve();
+      expect(loads).to.equal(0);
+      store.authTesting = false;
+      await waitUntil(() => loads === 1, "the Kit list never loaded");
+      store.authTesting = true;
+      store.authTesting = false;
+      await Promise.resolve();
+      await Promise.resolve();
+      expect(loads).to.equal(1);
+    } finally {
+      store.appReady = prev.appReady;
+      store.jwt = prev.jwt;
+      store.appSettings = prev.appSettings;
+      store.AppHaxAPI = prev.AppHaxAPI;
+      store.authTesting = prev.authTesting;
+    }
+  });
+});

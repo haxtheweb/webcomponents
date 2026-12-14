@@ -110,16 +110,6 @@ function _buildV1ExportUrl(baseUrl, format, queryParams = {}) {
   return url.toString();
 }
 
-function _buildV1ContentUrl(baseUrl, queryParams = {}) {
-  const url = new URL(`./x/api/v1/content`, baseUrl);
-  Object.entries(queryParams).forEach(([key, value]) => {
-    if (value !== null && value !== undefined && value !== "") {
-      url.searchParams.set(key, value);
-    }
-  });
-  return url.toString();
-}
-
 export function createExportSiteProgram(context) {
   return async (input, _values) => {
     let results = [];
@@ -268,7 +258,10 @@ export async function _exportSiteAsHTML(manifest, title, baseUrl) {
 export async function _exportSiteAsMarkdown(manifest, title, baseUrl) {
   this.setProcessingVisual(600000);
   try {
-    const url = _buildV1ContentUrl(baseUrl, { mode: "concat", format: "md" });
+    // the site export route: every page in outline order, each converted to
+    // Markdown. The content listing (mode=concat) sorted pages by title,
+    // passed page HTML through and returned only its first 25 pages
+    const url = _buildV1ExportUrl(baseUrl, "md");
     const response = await siteApiFetch(url, { credentials: "include" });
 
     if (response.ok) {
@@ -542,32 +535,19 @@ export async function _exportSiteAsSkeleton(
       options && Array.isArray(options.modalBreadcrumbs)
         ? options.modalBreadcrumbs
         : [];
-    const modalStyles =
-      options && options.platformSettings
-        ? {
-            // platform settings is admin: the HAX UI dialog frame
-            ...HaxUiDialogFrame,
-            "--simple-modal-width": "80vw",
-            "--simple-modal-max-width": "80vw",
-            "--simple-modal-min-width": "300px",
-            "--simple-modal-z-index": "100000000",
-            "--simple-modal-height": "80vh",
-            "--simple-modal-max-height": "80vh",
-            "--simple-modal-min-height": "400px",
-          }
-        : {
-            "--simple-modal-titlebar-background": "transparent",
-            "--simple-modal-titlebar-color": "light-dark(black, white)",
-            "--simple-modal-width": "80vw",
-            "--simple-modal-max-width": "80vw",
-            "--simple-modal-min-width": "300px",
-            "--simple-modal-z-index": "100000000",
-            "--simple-modal-height": "80vh",
-            "--simple-modal-max-height": "80vh",
-            "--simple-modal-min-height": "400px",
-            "--simple-modal-titlebar-height": "80px",
-            "--simple-modal-border-radius": "var(--ddd-radius-md)",
-          };
+    // both forms are admin: the HAX UI dialog frame. The panel sizes its one
+    // scroll area from the modal height and titlebar height set here, so the
+    // title and the Download / Save button stay in view
+    const modalStyles = {
+      ...HaxUiDialogFrame,
+      "--simple-modal-width": "80vw",
+      "--simple-modal-max-width": "80vw",
+      "--simple-modal-min-width": "300px",
+      "--simple-modal-z-index": "100000000",
+      "--simple-modal-height": "80vh",
+      "--simple-modal-max-height": "80vh",
+      "--simple-modal-min-height": "400px",
+    };
 
     // Present a modal similar to outline-designer workflows
     globalThis.dispatchEvent(

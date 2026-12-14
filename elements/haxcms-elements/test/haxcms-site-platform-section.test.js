@@ -105,7 +105,8 @@ describe("haxcms-site-platform-ui standalone", () => {
     );
     await load(el, JSON.parse(JSON.stringify(CONFIG)));
     expect(el.shadowRoot.querySelector("h2")).to.exist;
-    expect(el.shadowRoot.querySelector("select#audience")).to.exist;
+    expect(el.shadowRoot.querySelector("simple-fields-field#audience")).to
+      .exist;
     const button = el.shadowRoot.querySelector(".actions button");
     expect(button.textContent.trim()).to.equal("Download as a Kit");
     let saved = false;
@@ -142,7 +143,8 @@ describe("haxcms-site-platform-ui section state", () => {
     // the warning stays: it is not the shell's description
     expect(el.shadowRoot.querySelector(".admin-note")).to.exist;
     // platform settings mode never offered the experience level picker
-    expect(el.shadowRoot.querySelector("select#audience")).to.not.exist;
+    expect(el.shadowRoot.querySelector("simple-fields-field#audience")).to.not
+      .exist;
     el.remove();
   });
 
@@ -290,5 +292,38 @@ describe("haxcms-site-platform-ui in haxcms-site-admin", () => {
     });
     expect(shell._status).to.equal("saving");
     await expect(el).shadowDom.to.be.accessible();
+  });
+});
+
+describe("haxcms-site-platform-ui Kit export view", () => {
+  it("picks the experience level with a simple field", async () => {
+    const el = await fixture(
+      html`<haxcms-site-platform-ui></haxcms-site-platform-ui>`,
+    );
+    await load(el, JSON.parse(JSON.stringify(CONFIG)));
+    expect(el.shadowRoot.querySelector("select")).to.not.exist;
+    const field = el.shadowRoot.querySelector("simple-fields-field#audience");
+    expect(field.type).to.equal("select");
+    expect(field.value).to.equal("novice");
+    field.dispatchEvent(
+      new CustomEvent("value-changed", { detail: { value: "expert" } }),
+    );
+    expect(el.audience).to.equal("expert");
+    expect(el._platformConfigForExport().audience).to.equal("expert");
+  });
+
+  it("draws the toolbar preview dark in HAX dark mode", async () => {
+    const el = await fixture(
+      html`<haxcms-site-platform-ui></haxcms-site-platform-ui>`,
+    );
+    await load(el, JSON.parse(JSON.stringify(CONFIG)));
+    const img = el.shadowRoot.querySelector(".toolbar-img");
+    el.dark = false;
+    await el.updateComplete;
+    expect(getComputedStyle(img).filter).to.equal("none");
+    el.dark = true;
+    await el.updateComplete;
+    expect(el.hasAttribute("dark")).to.equal(true);
+    expect(getComputedStyle(img).filter).to.contain("invert");
   });
 });
