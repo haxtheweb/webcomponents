@@ -77,6 +77,14 @@ function readLayout() {
   return readPreference(LAYOUT_KEY, "side") === "below" ? "below" : "side";
 }
 
+/** A shadow-root id for a tile's initials, from their code points. */
+function monoId(text) {
+  return (
+    "mono-" +
+    [...String(text)].map((c) => c.codePointAt(0).toString(16)).join("-")
+  );
+}
+
 /** Up to three initials of a label, as a stand-in for art. */
 function initials(label) {
   return String(label || "")
@@ -2979,6 +2987,20 @@ export class EcosystemWeb extends DDDSuper(I18NMixin(LitElement)) {
       return "#";
     }
   }
+  /**
+   * Tile initials are drawn from these through <use>, not as text inside the
+   * tile: a tile's spoken name is its label, and initials written as text in
+   * it read as part of its visible label (WCAG 2.5.3 Label in Name), so
+   * speech users and axe would expect the name to start with them.
+   */
+  _monoDefs(M) {
+    const marks = new Set();
+    for (const n of M.nodes.values()) {
+      if (n.mono) marks.add(n.mono);
+      marks.add(initials(n.label));
+    }
+    return svg`<defs aria-hidden="true">${[...marks].map((m) => svg`<text id="${monoId(m)}">${m}</text>`)}</defs>`;
+  }
   _icon(n, s) {
     const images = this._images || {};
     if (n.image && images[n.image]) {
@@ -2988,7 +3010,7 @@ export class EcosystemWeb extends DDDSuper(I18NMixin(LitElement)) {
     if (n.mono) {
       const fs =
         s * (n.mono.length <= 2 ? 0.4 : n.mono.length === 3 ? 0.32 : 0.26);
-      return svg`<text class="mono" style="font-size:${fs.toFixed(1)}px">${n.mono}</text>`;
+      return svg`<use class="mono" href="#${monoId(n.mono)}" style="font-size:${fs.toFixed(1)}px"></use>`;
     }
     const k =
       { pill: 0.5, cyl: 0.5, hex: 0.56, org: 0.58, talk: 0.52 }[n.shape] ||
@@ -3003,7 +3025,7 @@ export class EcosystemWeb extends DDDSuper(I18NMixin(LitElement)) {
       // since an image keeps its own colors there
       const fb = initials(n.label);
       const fs = s * (fb.length <= 2 ? 0.36 : 0.28);
-      return svg`<image class="art" href="${safeImage(g.art)}" x="${(-z / 2 + dx).toFixed(1)}" y="${(-z / 2 + dy).toFixed(1)}" width="${z.toFixed(1)}" height="${z.toFixed(1)}" aria-hidden="true"></image><text class="mono art-fb" style="font-size:${fs.toFixed(1)}px">${fb}</text>`;
+      return svg`<image class="art" href="${safeImage(g.art)}" x="${(-z / 2 + dx).toFixed(1)}" y="${(-z / 2 + dy).toFixed(1)}" width="${z.toFixed(1)}" height="${z.toFixed(1)}" aria-hidden="true"></image><use class="mono art-fb" href="#${monoId(fb)}" style="font-size:${fs.toFixed(1)}px"></use>`;
     }
     return svg`<svg class="gl" x="${(-z / 2 + dx).toFixed(1)}" y="${(-z / 2 + dy).toFixed(1)}" width="${z.toFixed(1)}" height="${z.toFixed(1)}" viewBox="${g.vb}" aria-hidden="true">${g.shapes.map(glyphShape)}</svg>`;
   }
@@ -3124,6 +3146,7 @@ export class EcosystemWeb extends DDDSuper(I18NMixin(LitElement)) {
         @pointercancel="${this._up}"
         @wheel="${this._wheel}"
       >
+        ${this._monoDefs(M)}
         <g class="edges">
           ${repeat(
             M.edges,
