@@ -5,7 +5,7 @@
 import { LitElement, html, css } from "lit";
 import "@haxtheweb/simple-icon/simple-icon.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
-import "@haxtheweb/simple-icon/lib/simple-icon-button-lite.js";
+import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import { DDDReducedMotion } from "@haxtheweb/d-d-d/lib/DDDReducedMotion.js";
 /**
  * `site-drawer`
@@ -28,11 +28,26 @@ class SiteDrawer extends LitElement {
           overflow-y: auto;
           padding: var(--ddd-spacing-4);
         }
-        simple-icon-button-lite {
+        .toggle {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          min-width: var(--ddd-spacing-6);
+          min-height: var(--ddd-spacing-6);
+          padding: var(--ddd-spacing-1);
+          margin: 0;
+          border: 0;
+          border-radius: var(--ddd-radius-xs);
+          background: transparent;
+          cursor: pointer;
           color: var(
             --site-drawer-button-color,
             var(--ddd-theme-default-white)
           );
+        }
+        .toggle:focus-visible {
+          outline: var(--ddd-border-size-md) solid currentColor;
+          outline-offset: var(--ddd-spacing-1);
         }
         .drawer {
           position: fixed;
@@ -84,24 +99,49 @@ class SiteDrawer extends LitElement {
     super();
     this.align = "right";
     this.icon = "menu";
+    this.label = "Menu";
     this.opened = false;
+    this._onKeydown = this._onKeydown.bind(this);
+  }
+  connectedCallback() {
+    super.connectedCallback();
+    this.addEventListener("keydown", this._onKeydown);
+  }
+  disconnectedCallback() {
+    this.removeEventListener("keydown", this._onKeydown);
+    super.disconnectedCallback();
   }
   /**
    * LitElement life cycle - render
+   *
+   * The toggle is a native button that names itself and says whether the
+   * drawer is open; a closed drawer is inert, so nothing in it can take
+   * focus while it sits off screen.
    */
   render() {
     return html`
-      <simple-icon-button-lite
-        icon="${this.icon}"
+      <button
+        type="button"
+        class="toggle"
+        part="toggle"
+        aria-label="${this.label}"
+        aria-expanded="${this.opened ? "true" : "false"}"
+        aria-controls="drawer"
         @click="${this.toggle}"
-      ></simple-icon-button-lite>
+      >
+        <simple-icon-lite
+          icon="${this.icon}"
+          aria-hidden="true"
+        ></simple-icon-lite>
+      </button>
       <div
         class="scrim ${this.opened ? "opened" : ""}"
         @click="${this.close}"
       ></div>
       <div
+        id="drawer"
         class="drawer ${this.align} ${this.opened ? "opened" : ""}"
-        aria-hidden="${!this.opened}"
+        ?inert="${!this.opened}"
       >
         <div class="drawer-contents"><slot></slot></div>
       </div>
@@ -111,7 +151,19 @@ class SiteDrawer extends LitElement {
     this.opened = !this.opened;
   }
   close(_e) {
+    const wasOpen = this.opened;
     this.opened = false;
+    // send focus back to the toggle so keyboard users are not stranded
+    if (wasOpen && this.shadowRoot) {
+      const toggle = this.shadowRoot.querySelector(".toggle");
+      if (toggle) toggle.focus();
+    }
+  }
+  _onKeydown(e) {
+    if (e.key === "Escape" && this.opened) {
+      e.stopPropagation();
+      this.close();
+    }
   }
   static get tag() {
     return "site-drawer";
@@ -122,6 +174,12 @@ class SiteDrawer extends LitElement {
         type: String,
       },
       icon: {
+        type: String,
+      },
+      /**
+       * accessible name of the toggle button
+       */
+      label: {
         type: String,
       },
       opened: {

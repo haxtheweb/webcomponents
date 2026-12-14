@@ -46,7 +46,7 @@
     {
       "tag": "h5p-element",
       "properties": {},
-      "content": "<iframe width=\"100%\" height=\"auto\" src=\"https://media.ed.science.psu.edu/entity_iframe/node/4272\" frameborder=\"0\" class=\"entity_iframe entity_iframe_node\" id=\"entity_iframe_node_2653\" allowfullscreen=\"true\" webkitallowfullscreen=\"true\" mozallowfullscreen=\"true\" style=\"height: 576px;\"></iframe>"
+      "content": "<iframe title=\"H5P activity\" width=\"100%\" height=\"auto\" src=\"https://media.ed.science.psu.edu/entity_iframe/node/4272\" frameborder=\"0\" class=\"entity_iframe entity_iframe_node\" id=\"entity_iframe_node_2653\" allowfullscreen=\"true\" webkitallowfullscreen=\"true\" mozallowfullscreen=\"true\" style=\"height: 576px;\"></iframe>"
     }
   ]
 }

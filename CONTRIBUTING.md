@@ -415,6 +415,16 @@ Invariant: an element stays usable in Windows high contrast (forced colors), kee
 - **Baseline**: `scripts/a11y-modes.baseline.json` lists today's failures per element and check, keyed by tag and part (`my-el >> button.close`). A demo with new findings is run a second time and only what both runs show counts. It only shrinks: after fixing, run `yarn test:a11y-modes --update-baseline --elements <name>` and commit the smaller baseline.
 - **CI**: the `a11y-modes` workflow runs on pull requests touching `elements/**`, fails if the baseline grew, then blocks on new failures in the elements the pull request changes.
 
+### All-blocks accessibility check
+
+Invariant: every HAX block, as HAX inserts it (its `demoSchema`, else its demo usage), passes axe-core's WCAG 2.0 / 2.1 / 2.2 A and AA rules, color contrast and target size included, in light and dark mode.
+
+- **Why**: the element gates above open each element's `demo/index.html`. Some blocks never appear in one (they live in secondary demo pages or only in their `demoSchema`), so this check puts every block on one page and measures them all.
+- **What runs**: `scripts/all-blocks-a11y-check.mjs` takes the same examples as the HAX elements gallery page (`blockExamples()` in `scripts/hax-elements-demo-page.mjs`), loads each block's module on its own, serves `cdn.hax.cloud` demo media from this checkout and aborts every other outside request. The page root uses `Canvas` / `CanvasText`, so dark mode is measured against the dark canvas a reader sees. Each finding is credited to the block whose section holds it. Blocks that only load inside HAXcms are listed as advisory.
+- **Run locally**: `yarn test:all-blocks-a11y` (`--tags a,b` for some blocks, `--json <file>` for every finding with its target). Exit 1 means a new failure. Set `ALL_BLOCKS_CHROMIUM=<path>` to use another Chromium.
+- **Baseline**: `scripts/all-blocks-a11y.baseline.json`, block -> mode -> rule -> nodes. It only shrinks: after fixing, run `node scripts/all-blocks-a11y-check.mjs --update-baseline` and commit the smaller baseline.
+- **CI**: the `all-blocks-a11y` workflow runs on pull requests touching `elements/**`, fails if the baseline grew, then blocks on new failures.
+
 ### Lerna
 
 This monorepo has configuration settings for lerna. Lerna is for the core team, but to bulk run commands against the monorepo consider things like `npx lerna run build` to run build against all elements. This is useful when getting ready to ship.

@@ -1,6 +1,6 @@
 # Accessibility Statement — haxtheweb/webcomponents
 
-**Last updated:** October 2026  
+**Last updated:** December 2026  
 **Contact:** hax@psu.edu  
 **Standard:** WCAG 2.1 AA (with WCAG 2.0 AA baseline)
 
@@ -18,9 +18,10 @@ The `haxtheweb/webcomponents` monorepo is committed to ensuring that all web com
 ## What We're Doing
 
 ### Automated Testing
-- **121 test files** use axe-based a11ySuite testing, running in CI via `yarn test:all`
-- **311 reference a11y patterns** across the codebase
-- All elements tested automatically on every PR
+- **463 test files** run axe-based accessibility assertions, in CI via `yarn test:all`
+- **Every HAX block** (as HAX inserts it) is checked on one page against WCAG 2.2 A and AA, contrast and target size included, in light and dark mode (`yarn test:all-blocks-a11y`)
+- **Element demos** are checked for color contrast in light and dark mode, forced colors, focus visibility, 320px reflow, target size (WCAG 2.5.8), dark mode and reduced motion on every pull request that changes them; known failures sit in shrink-only baselines
+- The component gallery is audited against WCAG 2.2 A and AA on desktop and phone
 
 ### Design System
 - **DDD (Design, Develop, Deliver) design system** provides contrast tooling and tokens targeting WCAG 2.0 AA
@@ -31,7 +32,7 @@ The `haxtheweb/webcomponents` monorepo is committed to ensuring that all web com
 ### Contribution Requirements
 - `hax audit` **required** before submitting theme or component changes
 - DDD tokens for fonts, colors, padding, spacing, margins
-- Inherit from `DDDSuper` class for automatic DDD integration
+- Extend the `DDD` class (`@haxtheweb/d-d-d`) for automatic DDD integration
 
 ## Known Limitations
 

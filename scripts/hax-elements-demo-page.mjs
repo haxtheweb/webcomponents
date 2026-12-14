@@ -541,6 +541,26 @@ function resolveExample(tag) {
   return null;
 }
 
+/**
+ * The examples the gallery page shows, one per registered tag that is not
+ * excluded and resolves to markup: [{ tag, html }]. The all-blocks
+ * accessibility gate (scripts/all-blocks-a11y-check.mjs) renders the same
+ * markup, so what it measures is what the gallery and HAX inserts show.
+ */
+export function blockExamples() {
+  const registry = JSON.parse(fs.readFileSync(REGISTRY_PATH, "utf8"));
+  return Object.keys(registry)
+    .sort((a, b) => a.localeCompare(b))
+    .filter((tag) => !EXCLUDED_TAGS.has(tag))
+    .map((tag) => {
+      const example = resolveExample(tag);
+      return example
+        ? { tag, html: ensureA11yCollapseHeadingButton(example.html.trim()) }
+        : null;
+    })
+    .filter((example) => example !== null);
+}
+
 // locate the Welcome page of the demo site in the site outline so the
 // generated content lands in the right place even if its id changes
 function findOutputPath() {

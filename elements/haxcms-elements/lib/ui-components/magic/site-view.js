@@ -85,13 +85,17 @@ export class SiteView extends I18NMixin(DDD) {
         .error {
           padding: var(--ddd-spacing-4);
           font-size: var(--ddd-font-size-4xs);
-          color: var(--ddd-theme-default-original87Pink);
+          /* the DDD error pair, so the message reads at AA in both schemes */
+          color: light-dark(
+            var(--ddd-theme-default-error),
+            var(--ddd-theme-default-errorLight)
+          );
           border: var(--ddd-border-size-xs) solid
             var(--ddd-theme-default-original87Pink);
           border-radius: var(--ddd-radius-sm);
           background: light-dark(
-            var(--ddd-theme-default-potentialMidnight),
-            rgba(255, 255, 255, 0.04)
+            var(--ddd-theme-default-errorLight),
+            var(--ddd-theme-default-error)
           );
         }
       `,

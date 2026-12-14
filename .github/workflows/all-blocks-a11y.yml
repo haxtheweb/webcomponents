@@ -1,0 +1,66 @@
+name: all-blocks-a11y
+
+# Blocking: every HAX block, as HAX inserts it, on one page, measured by
+# axe-core against WCAG 2.0 / 2.1 / 2.2 A and AA (color contrast and target
+# size included) in light and dark mode. The element gates open each
+# element's demo/index.html; some blocks never appear in one, so this check
+# covers them all. scripts/all-blocks-a11y-check.mjs builds the page from
+# the same examples as the HAX elements gallery (blockExamples() in
+# scripts/hax-elements-demo-page.mjs), serves it locally with outside
+# requests aborted (cdn.hax.cloud demo media comes from this checkout), and
+# credits each finding to its block. Only a failure missing from
+# scripts/all-blocks-a11y.baseline.json fails the job; the baseline only
+# shrinks. See CONTRIBUTING.md, "All-blocks accessibility check".
+#
+# Runs on pull_request (not pull_request_target): no secrets, read-only token.
+on:
+  # No branch filter: stacked PRs (base is another feature branch) must run too.
+  pull_request:
+    paths:
+      - "elements/**"
+      - "hax-elements-registry.json"
+      - "wc-registry.json"
+      - "scripts/all-blocks-a11y*"
+      - "scripts/hax-elements-demo-page.mjs"
+      - "scripts/lib/demo-runner.mjs"
+      - "scripts/lib/gate-baseline.mjs"
+      - "web-dev-server.config.mjs"
+      - ".github/workflows/all-blocks-a11y.yml"
+      - ".github/actions/setup-playwright/**"
+permissions:
+  contents: read
+jobs:
+  all-blocks-a11y:
+    name: All HAX blocks, WCAG 2.2 A/AA
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # the PR merge commit with its base as first parent, so HEAD^1..HEAD is
+      # exactly this pull request's change
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: yarn
+      - name: Install
+        run: yarn install --frozen-lockfile
+      - name: Baseline only shrinks
+        run: node scripts/all-blocks-a11y-check.mjs --check-baseline HEAD^1
+      - name: Install Playwright Chromium
+        # the Playwright version yarn.lock resolves, so the browser build
+        # matches what the tests launch; cached per version
+        # results depend on how text renders, so this job installs the extra
+        # fonts through apt (retried, time-boxed); see the action for details
+        # the local path, not the $/ self-repository form: $/ downloads the
+        # whole repo as an action archive, and that extraction fails here
+        uses: ./.github/actions/setup-playwright # zizmor: ignore[self-repository]
+        timeout-minutes: 12
+        with:
+          fonts: "true"
+      - name: Every HAX block against WCAG 2.2 A/AA
+        run: node scripts/all-blocks-a11y-check.mjs

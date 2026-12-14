@@ -1467,6 +1467,16 @@ export function normalizeTypography(html) {
  * a certain level of sanitization by verifying tags and
  * properties / attributes that have values.
  */
+/**
+ * Attributes whose empty value means something and must survive the trip
+ * through a HAX element: alt="" marks an image as decorative, and dropping
+ * it makes screen readers announce the file name instead (WCAG 1.1.1).
+ * @param {String} name attribute name
+ * @returns {Boolean}
+ */
+function keepsEmptyAttribute(name) {
+  return name === "alt";
+}
 async function nodeToHaxElement(node, eventName = "insert-element") {
   if (!node) {
     return null;
@@ -1537,7 +1547,8 @@ async function nodeToHaxElement(node, eventName = "insert-element") {
         Object.prototype.hasOwnProperty.call(node.attributes, attribute) &&
         typeof node.attributes[attribute].value !== "undefined" &&
         node.attributes[attribute].value != null &&
-        node.attributes[attribute].value != "" &&
+        (node.attributes[attribute].value != "" ||
+          keepsEmptyAttribute(node.attributes[attribute].name)) &&
         !(
           ["iframe", "webview"].includes(nodeTag) &&
           node.attributes[attribute].name === "srcdoc"
@@ -1575,7 +1586,8 @@ async function nodeToHaxElement(node, eventName = "insert-element") {
         Object.prototype.hasOwnProperty.call(node.attributes, attribute) &&
         typeof node.attributes[attribute].value !== "undefined" &&
         node.attributes[attribute].value != null &&
-        node.attributes[attribute].value != "" &&
+        (node.attributes[attribute].value != "" ||
+          keepsEmptyAttribute(node.attributes[attribute].name)) &&
         !(
           ["iframe", "webview"].includes(nodeTag) &&
           node.attributes[attribute].name === "srcdoc"

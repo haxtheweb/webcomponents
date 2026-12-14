@@ -56,6 +56,11 @@ class LecturePlayer extends I18NMixin(DDDSuper(LitElement)) {
       missingTitle: "Missing Title",
       closeLecturePlayer: "Close Lecture Player",
       openLecturePlayer: "Open Lecture Player",
+      smallVideoSize: "Small video size",
+      normalVideoSize: "Normal video size",
+      largeVideoSize: "Large video size",
+      previousSlide: "Previous slide",
+      nextSlide: "Next slide",
     };
     this.registerLocalization({
       context: this,
@@ -570,6 +575,20 @@ class LecturePlayer extends I18NMixin(DDDSuper(LitElement)) {
         <button class="value-navigation-button" id="nextSlideBtn" aria-label="Next slide"><simple-icon-lite icon="lrn:arrow-right" aria-hidden="true"></simple-icon-lite></button>
       </div>
     `;
+    // the controls above are fixed markup; their names come from this.t so
+    // they are spoken in the reader's language
+    [
+      ["#lecture-size-small", "label", "smallVideoSize"],
+      ["#lecture-size-normal", "label", "normalVideoSize"],
+      ["#lecture-size-large", "label", "largeVideoSize"],
+      ["#prevSlideBtn", "aria-label", "previousSlide"],
+      ["#nextSlideBtn", "aria-label", "nextSlide"],
+    ].forEach(([selector, attribute, key]) => {
+      const control = c.querySelector(selector);
+      if (control && this.t[key]) {
+        control.setAttribute(attribute, this.t[key]);
+      }
+    });
     this.querySelector("video-player").setAttribute("hidden", true);
     const evnt = new CustomEvent("simple-modal-show", {
       bubbles: true,

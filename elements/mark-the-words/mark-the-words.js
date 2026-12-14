@@ -260,6 +260,10 @@ export class MarkTheWords extends QuestionElement {
             var(--ddd-theme-default-coalyGray)
           );
           margin: 0;
+          /* one-letter words ("a", "I") still give a 24px target (WCAG 2.5.8) */
+          min-width: var(--ddd-spacing-6);
+          text-align: center;
+          box-sizing: border-box;
           cursor: pointer;
           user-select: none;
           transition: background-color var(--ddd-duration-normal, 0.3s) ease;

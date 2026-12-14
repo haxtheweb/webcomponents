@@ -113,6 +113,19 @@ describe("Utils test", () => {
       expect(nestedIframe.hasAttribute("srcdoc")).to.be.false;
     });
 
+    it("keeps a decorative image's empty alt through a HAX element round trip", async () => {
+      const img = document.createElement("img");
+      img.setAttribute("src", "decor.png");
+      img.setAttribute("alt", "");
+      img.setAttribute("title", "");
+      const element = await nodeToHaxElement(img);
+      expect(element.properties.alt).to.equal("");
+      // other empty attributes are still dropped
+      expect(element.properties).to.not.have.property("title");
+      const back = haxElementToNode(element);
+      expect(back.getAttribute("alt")).to.equal("");
+    });
+
     it("haxElementToNode does not set srcdoc on iframe", async () => {
       const iframe = haxElementToNode({
         tag: "iframe",
