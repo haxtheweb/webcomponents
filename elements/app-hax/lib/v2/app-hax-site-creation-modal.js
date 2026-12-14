@@ -1613,12 +1613,17 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
   }
 
   async _refreshSiteListingFromServer() {
-    if (store && store.refreshSiteListing) {
-      store.refreshSiteListing();
-    }
-
+    // one sites list request after a create: the cache-busted one below
+    // updates store.manifest itself, so the store-wide refresh (which sends
+    // its own request) only runs when that one can't (haxtheweb/issues#3508)
+    const refreshFromStore = () => {
+      if (store && store.refreshSiteListing) {
+        store.refreshSiteListing();
+      }
+    };
     const api = store && store.AppHaxAPI ? store.AppHaxAPI : null;
     if (!api || !api.makeCall) {
+      refreshFromStore();
       return;
     }
 
@@ -1636,6 +1641,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
       createResult.status >= 400 ||
       !createResult.data
     ) {
+      refreshFromStore();
       return;
     }
     const createResponse = createResult.data;
@@ -1647,6 +1653,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
     try {
       const results = await api.makeCall("getSitesList", { _t: Date.now() });
       if (!results || !results.data) {
+        refreshFromStore();
         return;
       }
 
@@ -1713,6 +1720,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
       }
     } catch {
       // Non-fatal: UI already has a fallback URL and can still continue.
+      refreshFromStore();
     }
   }
 

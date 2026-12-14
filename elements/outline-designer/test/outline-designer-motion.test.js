@@ -215,11 +215,29 @@ describe("outline-designer showing what changed", () => {
     await element._toggleDelete(element.items.findIndex((i) => i.id === "p1"));
     await settle(element);
     expect(element._whatFlipped(before).flipped).to.deep.equal(["p1"]);
-    expect(element._undo.message).to.equal("Page One will be deleted on save");
+    expect(element._undo.message).to.equal(
+      "Page One will be deleted on save. Its 2 sub-pages stay and move up a level",
+    );
     // undo turns them back
     element.undo();
     await settle(element, 900);
     expect(element.items.some((i) => i.delete)).to.equal(false);
+  });
+
+  it("says a deleted page's sub-pages are kept, counting only those staying", async () => {
+    element.motionProfile = "keyboard";
+    // a page with no sub-pages keeps the short message
+    expect(
+      element._markedMessage(element.items.find((i) => i.id === "p2")),
+    ).to.equal("Page Two will be deleted on save");
+    // a sub-page already marked for deletion is not one that stays
+    await element._toggleDelete(element.items.findIndex((i) => i.id === "c2"));
+    await settle(element);
+    expect(
+      element._markedMessage(element.items.find((i) => i.id === "p1")),
+    ).to.equal(
+      "Page One will be deleted on save. Its sub-page stays and moves up a level",
+    );
   });
 
   it("flips hidden deletes away, moves focus on and can undo", async () => {
@@ -234,7 +252,9 @@ describe("outline-designer showing what changed", () => {
     expect(element.shadowRoot.activeElement === pageLi(element, "c1")).to.equal(
       true,
     );
-    expect(element._undo.message).to.equal("Page One will be deleted on save");
+    expect(element._undo.message).to.equal(
+      "Page One will be deleted on save. Its 2 sub-pages stay and move up a level",
+    );
     element.undo();
     await settle(element, 900);
     expect(pageLi(element, "p1").hidden).to.equal(false);

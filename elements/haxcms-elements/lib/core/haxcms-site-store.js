@@ -168,6 +168,8 @@ export function iconFromPageType(type) {
 class Store {
   constructor() {
     this.badDevice = false;
+    // ids of pages whose order loadManifest renumbered (see there)
+    this.renumberedOrderIds = new Set();
     this.internalRoutes = {
       "displays/search": {
         titleKey: "search",
@@ -619,9 +621,29 @@ class Store {
         array[index].parent = null;
       }
     });
+    // the orders site.json holds, before outlineOrderIds renumbers each
+    // sibling group 0..n-1 (it heals gaps and repeats in place)
+    const savedOrders = new Map();
+    manifest.items.forEach((item) => {
+      if (item && item.id != null) {
+        savedOrders.set(item.id, item.order);
+      }
+    });
     // outline order, computed without DOM so the store also loads on a
     // server (haxtheweb/issues#3431)
     const correctOrder = outlineOrderIds(manifest.items);
+    // pages whose order the store just renumbered: the next outline save
+    // writes their new order, so Save outline counts them as updated
+    this.renumberedOrderIds = new Set();
+    manifest.items.forEach((item) => {
+      if (
+        item &&
+        savedOrders.has(item.id) &&
+        savedOrders.get(item.id) !== item.order
+      ) {
+        this.renumberedOrderIds.add(item.id);
+      }
+    });
     let newItems = [];
     // build a new array in the correct order by pushing the old items around
     for (let key in correctOrder) {

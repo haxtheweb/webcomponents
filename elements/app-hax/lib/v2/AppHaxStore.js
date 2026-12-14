@@ -26,6 +26,14 @@ function getDefaultSoundStatus() {
 class Store {
   constructor() {
     this.badDevice = null;
+    // themesList(): the shared request and when it was made
+    this.__themesListRequest = null;
+    this.__themesListAt = 0;
+    this.__themesListAPI = null;
+    // a System Settings save can turn themes on or off: ask again next time
+    globalThis.addEventListener("haxcms-system-settings-save", () => {
+      this.__themesListRequest = null;
+    });
     this.evaluateBadDevice();
     this.location = null;
     this.token =
@@ -367,6 +375,47 @@ class Store {
   }
 
   // load themes data for theme thumbnails
+  /**
+   * The backend's themes list (systemThemesGet with disabled themes), asked
+   * for once per dashboard load: the Kit list and loadThemesData both read
+   * it, so the dashboard sends one request (haxtheweb/issues#3508). The
+   * answer is reused for 30 seconds or until a System Settings save; force
+   * asks again at once.
+   * @param {boolean} force
+   * @returns {Promise<Object>} the API response
+   */
+  themesList(force = false) {
+    // one dashboard load reads it a few times within seconds; after a short
+    // while it is asked for again, so the list never goes stale for long
+    const api =
+      this.AppHaxAPI && typeof this.AppHaxAPI.makeCall === "function"
+        ? this.AppHaxAPI
+        : null;
+    if (!api) {
+      return Promise.reject(new Error("API not available"));
+    }
+    const stale =
+      Date.now() - this.__themesListAt > 30000 || this.__themesListAPI !== api;
+    if (force || stale || !this.__themesListRequest) {
+      this.__themesListAPI = api;
+      const request = api.makeCall("themesList", { includeDisabled: true });
+      this.__themesListRequest = request;
+      this.__themesListAt = Date.now();
+      // a failed or refused answer is not kept: the next reader asks again
+      const forget = () => {
+        if (this.__themesListRequest === request) {
+          this.__themesListRequest = null;
+        }
+      };
+      request.then((response) => {
+        const status = response ? Number(response.status) : 0;
+        if (!response || (status && status !== 200)) {
+          forget();
+        }
+      }, forget);
+    }
+    return this.__themesListRequest;
+  }
   async loadThemesData(force = false) {
     if (!force && Object.keys(this.themesData).length > 0) {
       return;
@@ -381,9 +430,7 @@ class Store {
         api.supportsCall("themesList"));
     if (canLoadThemes) {
       try {
-        const response = await api.makeCall("themesList", {
-          includeDisabled: true,
-        });
+        const response = await this.themesList(force);
         const payload =
           response && response.data && Array.isArray(response.data)
             ? response.data

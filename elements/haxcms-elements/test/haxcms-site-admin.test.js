@@ -456,6 +456,33 @@ describe("haxcms-site-admin leaving with unsaved changes", () => {
     expect(shell.hasUnsavedChanges).to.equal(false);
   });
 
+  it("plain Ctrl+S saves too, only when there is something to save", async () => {
+    const { shell, details } = await detailsInShell();
+    let saves = 0;
+    shell._save = () => {
+      saves++;
+    };
+    const ctrlS = () => {
+      const e = new KeyboardEvent("keydown", {
+        key: "s",
+        ctrlKey: true,
+        bubbles: true,
+        composed: true,
+        cancelable: true,
+      });
+      shell.dispatchEvent(e);
+      return e;
+    };
+    // nothing changed: the key is left alone
+    expect(ctrlS().defaultPrevented).to.equal(false);
+    expect(saves).to.equal(0);
+    details._setValue("manifest-title", "New title");
+    await shell.updateComplete;
+    // something to save: it saves and the browser's Save page never opens
+    expect(ctrlS().defaultPrevented).to.equal(true);
+    expect(saves).to.equal(1);
+  });
+
   it("Discard and leave restores the values and goes", async () => {
     const { shell, details } = await detailsInShell();
     details._setValue("manifest-title", "New title");

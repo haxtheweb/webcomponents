@@ -107,6 +107,8 @@
   "lockedPage": "Locked {title}",
   "markedPage": "{title} will be deleted on save",
   "markedPages": "{count} pages will be deleted on save",
+  "markedPageKeepsSubpage": "{title} will be deleted on save. Its sub-page stays and moves up a level",
+  "markedPageKeepsSubpages": "{title} will be deleted on save. Its {count} sub-pages stay and move up a level",
   "moveCancelled": "Move cancelled",
   "movePage": "Move {title}",
   "movedDown": "Moved {title} down",

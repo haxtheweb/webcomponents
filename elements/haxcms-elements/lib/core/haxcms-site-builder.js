@@ -13,6 +13,7 @@ import {
 } from "@haxtheweb/utils/lib/user-preferences.js";
 import { buildPageContentHTML } from "./utils/page-content-html.js";
 import { pageOrSpecimen } from "./utils/HAXCMSSpecimen.js";
+import { registryModuleURL } from "./utils/registry-module-url.js";
 import { removeEditorArtifacts } from "./utils/editor-artifacts.js";
 import {
   neutralizeStrayScripts,
@@ -259,6 +260,29 @@ export function loadInPlaceWhenSeen(root, excluded = [], load = null) {
  * @param {HTMLElement} builder
  * @returns {HTMLElement|null}
  */
+/**
+ * The URL a site's theme module loads from. A registry path
+ * ("@haxtheweb/<package>/<file>.js") resolves next to this package; a site's
+ * own theme ("./custom/build/custom.es6.js") resolves against the site's
+ * base address and must stay on the site's origin.
+ * @param {String} path metadata.theme.path
+ * @returns {String} the module URL
+ */
+export function themeModuleURL(path) {
+  const value = String(path || "");
+  if (value.startsWith("@")) {
+    return registryModuleURL(value);
+  }
+  const base =
+    globalThis.document && globalThis.document.baseURI
+      ? globalThis.document.baseURI
+      : import.meta.url;
+  const url = new URL(value, base);
+  if (globalThis.location && url.origin !== globalThis.location.origin) {
+    throw new Error("theme path must be on this site: " + value);
+  }
+  return url.href;
+}
 export function serverShellTheme(builder) {
   const children = builder && builder.children ? builder.children : [];
   for (let i = 0; i < children.length; i++) {
@@ -2292,8 +2316,12 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
         } else {
           // import the reference to the item dynamically, if we can
           try {
+            // the same resolver design systems use: from lib/core/ the old
+            // "./../../../../../" climbed past node_modules, so this import
+            // always failed and the theme only showed once something else
+            // defined it
             // prettier-ignore
-            import(new URL("./../../../../../" + newValue.path, import.meta.url).href).then((_e) => {
+            import(themeModuleURL(newValue.path)).then((_e) => {
               // add it into ourselves so it unpacks and we kick this off!
               this.__imported[theme.element] = theme.element;
               this._revealTheme();
