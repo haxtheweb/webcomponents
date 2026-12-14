@@ -31,9 +31,23 @@
         "validationType": "url",
         "required": true,
         "icon": "editor:insert-link"
+      },
+      {
+        "property": "label",
+        "title": "Label",
+        "description": "What this file is for readers, shown above the title (Reading, Syllabus, Handout). Leave empty to show Worksheet.",
+        "inputMethod": "textfield",
+        "icon": "icons:label"
       }
     ],
-    "advanced": []
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "File size",
+        "description": "The file's size in bytes, shown after its type.",
+        "inputMethod": "number"
+      }
+    ]
   },
   "demoSchema": [
     {

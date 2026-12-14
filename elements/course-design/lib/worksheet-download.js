@@ -15,6 +15,14 @@ export class WorksheetDownload extends I18NMixin(LitElement) {
       ...super.properties,
       title: { type: String },
       link: { type: String },
+      /**
+       * What the file is for readers (Reading, Syllabus, Handout...), shown
+       * above the title; empty shows "Worksheet". Visual only: the element
+       * is still a worksheet download underneath (haxtheweb/issues#3530)
+       */
+      label: { type: String },
+      /** the file's size in bytes, shown after its type when set */
+      fileSize: { type: Number, attribute: "file-size" },
     };
   }
   static get tag() {
@@ -69,6 +77,7 @@ export class WorksheetDownload extends I18NMixin(LitElement) {
       ...this.t,
       worksheet: "Worksheet",
       download: "Download",
+      opensInNewTab: "(opens in a new tab)",
     };
     this.registerLocalization({
       context: this,
@@ -78,11 +87,24 @@ export class WorksheetDownload extends I18NMixin(LitElement) {
     });
     this.title = "";
     this.link = "";
+    this.label = "";
+    this.fileSize = null;
   }
   static get styles() {
     return [
       CourseDesignLinkRowStyles,
       css`
+        .visually-hidden {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          padding: 0;
+          margin: -1px;
+          overflow: hidden;
+          clip: rect(0 0 0 0);
+          white-space: nowrap;
+          border: 0;
+        }
         .title {
           color: light-dark(
             var(--ddd-theme-default-nittanyNavy),
@@ -111,8 +133,57 @@ export class WorksheetDownload extends I18NMixin(LitElement) {
     const match = /\.([a-z0-9]{1,5})$/i.exec(file);
     return match ? match[1].toUpperCase() : "";
   }
+  /**
+   * the size, readable in the page's language ("137 kB", "1.4 MB"), or ""
+   * when there is no size to show
+   */
+  get fileSizeText() {
+    const bytes = Number(this.fileSize);
+    if (!Number.isFinite(bytes) || bytes <= 0) {
+      return "";
+    }
+    const mb = bytes >= 1000 * 1000;
+    const value = mb ? bytes / (1000 * 1000) : Math.max(1, bytes / 1000);
+    try {
+      return new Intl.NumberFormat(
+        this.closest("[lang]")?.getAttribute("lang") || undefined,
+        {
+          style: "unit",
+          unit: mb ? "megabyte" : "kilobyte",
+          unitDisplay: "short",
+          maximumFractionDigits: mb ? 1 : 0,
+        },
+      ).format(value);
+    } catch {
+      return `${Math.round(value)} ${mb ? "MB" : "kB"}`;
+    }
+  }
+
+  /**
+   * true when the link leaves this site: the browser ignores download there
+   * and opens a new tab, so screen readers are told
+   */
+  get opensElsewhere() {
+    if (!this.link) {
+      return false;
+    }
+    try {
+      const here = globalThis.location ? globalThis.location.href : undefined;
+      return new URL(this.link, here).origin !== new URL(here).origin;
+    } catch {
+      return false;
+    }
+  }
+
   render() {
     const type = this.fileType;
+    const eyebrow = [
+      (this.label || "").trim() || this.t.worksheet,
+      type,
+      this.fileSizeText,
+    ]
+      .filter(Boolean)
+      .join(" · ");
     return html`
       <div id="button_wrap">
         <a
@@ -130,11 +201,7 @@ export class WorksheetDownload extends I18NMixin(LitElement) {
             ></simple-icon-lite
           ></span>
           <span class="text">
-            <span class="eyebrow"
-              >${
-                type ? `${this.t.worksheet} · ${type}` : this.t.worksheet
-              }</span
-            >
+            <span class="eyebrow">${eyebrow}</span>
             <span class="title">${this.title}</span>
           </span>
           <span class="action"
@@ -143,7 +210,13 @@ export class WorksheetDownload extends I18NMixin(LitElement) {
               aria-hidden="true"
             ></simple-icon-lite
             ><span class="tip">${this.t.download}</span></span
-          >
+          >${
+            this.opensElsewhere
+              ? html`<span class="visually-hidden"
+                  >${this.t.opensInNewTab}</span
+                >`
+              : ""
+          }
         </a>
       </div>
     `;

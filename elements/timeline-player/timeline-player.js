@@ -82,6 +82,9 @@ export class TimelinePlayer extends DDDSuper(I18NMixin(LitElement)) {
     this._events = [];
     this._drag = null;
     this._scroll = 0;
+    // the tallest card shown so far: the player keeps that height as the
+    // reader steps, so the page under it doesn't jump (haxtheweb/issues#3529)
+    this._cardHeight = 0;
     this.t = this.t || {};
     this.t = {
       ...this.t,
@@ -98,6 +101,8 @@ export class TimelinePlayer extends DDDSuper(I18NMixin(LitElement)) {
       overview: "Whole timeline",
       detail: "Timeline detail",
       eventOf: "Event {n} of {total}",
+      enlargeImage: "Enlarge image",
+      close: "Close",
       noEvents:
         "Add a list of events, each with a date in a time element and a heading.",
       bce: "BCE",
@@ -161,6 +166,7 @@ export class TimelinePlayer extends DDDSuper(I18NMixin(LitElement)) {
           display: inline-flex;
           flex-wrap: wrap;
           gap: var(--ddd-spacing-1);
+          max-width: 100%;
         }
         button.view,
         button.step {
@@ -202,6 +208,36 @@ export class TimelinePlayer extends DDDSuper(I18NMixin(LitElement)) {
         .empty {
           margin: var(--ddd-spacing-0);
           font-style: italic;
+        }
+
+        /* previous / next live in the header, for bands and slides; the
+           header's buttons wrap, so longer translations stay inside */
+        .ddd-block-header {
+          flex-wrap: wrap;
+        }
+        .ddd-block-actions {
+          flex-wrap: wrap;
+          max-width: 100%;
+          min-width: 0;
+        }
+        .steps {
+          display: inline-flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: var(--ddd-spacing-1);
+          max-width: 100%;
+        }
+        button.view,
+        button.step {
+          max-width: 100%;
+          white-space: normal;
+          overflow-wrap: anywhere;
+          text-align: start;
+        }
+        .steps .count {
+          padding: 0 var(--ddd-spacing-1);
+          font-size: var(--ddd-font-size-4xs);
+          white-space: nowrap;
         }
 
         /* bands */
@@ -357,15 +393,71 @@ export class TimelinePlayer extends DDDSuper(I18NMixin(LitElement)) {
           margin: var(--ddd-spacing-0);
           font-size: var(--ddd-font-size-s);
         }
+        .card {
+          min-height: var(--timeline-player-card-height, auto);
+          align-content: start;
+        }
+        /* a fixed box for the picture, so a tall or wide image doesn't
+           change the player's height */
+        .card .media {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          height: 260px;
+        }
+        .card .media button.enlarge {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 100%;
+          height: 100%;
+          padding: var(--ddd-spacing-0);
+          border: none;
+          border-radius: var(--ddd-radius-sm);
+          background-color: transparent;
+          cursor: zoom-in;
+        }
         .card .media img {
           display: block;
           max-width: 100%;
-          max-height: 260px;
+          max-height: 100%;
           width: auto;
           height: auto;
-          margin: 0 auto;
           object-fit: contain;
           border-radius: var(--ddd-radius-sm);
+        }
+        dialog.zoom {
+          max-width: min(96vw, 1200px);
+          max-height: 92vh;
+          padding: var(--ddd-spacing-3);
+          border: none;
+          border-radius: var(--ddd-radius-md);
+          background-color: light-dark(
+            white,
+            var(--ddd-theme-default-coalyGray)
+          );
+          color: light-dark(black, white);
+          box-shadow: var(--ddd-boxShadow-lg);
+        }
+        dialog.zoom::backdrop {
+          background-color: rgba(0, 0, 0, 0.75);
+        }
+        dialog.zoom .zoom-bar {
+          display: flex;
+          justify-content: flex-end;
+          margin-bottom: var(--ddd-spacing-2);
+        }
+        dialog.zoom img {
+          display: block;
+          max-width: 100%;
+          max-height: calc(92vh - 96px);
+          margin: 0 auto;
+          object-fit: contain;
+        }
+        dialog.zoom .zoom-caption {
+          margin: var(--ddd-spacing-2) 0 0;
+          font-size: var(--ddd-font-size-4xs);
+          text-align: center;
         }
         .card .body {
           font-family: var(--ddd-font-primary);
@@ -385,16 +477,6 @@ export class TimelinePlayer extends DDDSuper(I18NMixin(LitElement)) {
         }
 
         /* slides */
-        .slide-nav {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: var(--ddd-spacing-2);
-          margin-top: var(--ddd-spacing-3);
-        }
-        .slide-nav .count {
-          font-size: var(--ddd-font-size-4xs);
-        }
         .strip {
           position: relative;
           height: 48px;
@@ -449,6 +531,12 @@ export class TimelinePlayer extends DDDSuper(I18NMixin(LitElement)) {
     this._observer = new MutationObserver(() => this._read());
     // the bands are laid out in pixels: redraw when the element's width changes
     this._resize = new ResizeObserver(() => {
+      // a new width wraps the text differently: measure the cards again
+      const w = this.clientWidth;
+      if (w !== this._lastWidth) {
+        this._lastWidth = w;
+        this._resetCardHeight();
+      }
       if (this.view === "bands") {
         this.requestUpdate();
       }
@@ -482,6 +570,26 @@ export class TimelinePlayer extends DDDSuper(I18NMixin(LitElement)) {
   _read() {
     this._events = readEvents(this);
     this._autoZoomValue = 0;
+    this._resetCardHeight();
+  }
+
+  _resetCardHeight() {
+    this._cardHeight = 0;
+    this.style.removeProperty("--timeline-player-card-height");
+  }
+
+  // the card only ever grows to the tallest one seen, so stepping between
+  // events never makes the player shorter then taller again
+  _holdCardHeight() {
+    const card = this.shadowRoot && this.shadowRoot.querySelector(".card");
+    if (!card) {
+      return;
+    }
+    const h = Math.ceil(card.getBoundingClientRect().height);
+    if (h > this._cardHeight) {
+      this._cardHeight = h;
+      this.style.setProperty("--timeline-player-card-height", `${h}px`);
+    }
   }
 
   willUpdate(changed) {
@@ -500,6 +608,18 @@ export class TimelinePlayer extends DDDSuper(I18NMixin(LitElement)) {
   updated(changed) {
     if (super.updated) {
       super.updated(changed);
+    }
+    if (changed.has("view")) {
+      this._resetCardHeight();
+    }
+    this._holdCardHeight();
+    // images arrive after the first measure: measure again once they load
+    const img =
+      this.shadowRoot && this.shadowRoot.querySelector(".card .media img");
+    if (img && !img.complete) {
+      img.addEventListener("load", () => this._holdCardHeight(), {
+        once: true,
+      });
     }
     if (
       this.view === "bands" &&
@@ -809,19 +929,163 @@ export class TimelinePlayer extends DDDSuper(I18NMixin(LitElement)) {
       return nothing;
     }
     const media = ev.media ? ev.media.cloneNode(true) : null;
+    // when some events have a picture, every card keeps the picture's
+    // column, so the layout doesn't switch as the reader steps
+    const anyMedia = this._events.some((e) => e.media);
     return html`<div
-      class="card ${media ? "has-media" : ""}"
+      class="card ${anyMedia ? "has-media" : ""}"
       role="region"
       aria-live="polite"
       aria-label="${ev.title}"
     >
-      ${media ? html`<div class="media">${media}</div>` : nothing}
+      ${
+        media
+          ? html`<div class="media">
+              <button
+                type="button"
+                class="enlarge"
+                data-testid="timeline-player-enlarge"
+                aria-label="${this.t.enlargeImage}${
+                  media.alt ? `: ${media.alt}` : ""
+                }"
+                title="${this.t.enlargeImage}"
+                aria-haspopup="dialog"
+                @click="${() => this._openImage(ev)}"
+              >
+                ${media}
+              </button>
+            </div>`
+          : anyMedia
+            ? html`<div class="media" aria-hidden="true"></div>`
+            : nothing
+      }
       <div>
         <p class="when">${ev.dateText}</p>
         <h3>${ev.title}</h3>
         <div class="body">${this._cloneBody(ev)}</div>
       </div>
     </div>`;
+  }
+
+  // a closer look at an event's picture, in a modal dialog
+  _openImage(ev) {
+    const dialog = this.shadowRoot.querySelector("dialog.zoom");
+    if (!dialog || !ev.media) {
+      return;
+    }
+    this._zoomed = ev;
+    this.requestUpdate();
+    this.updateComplete.then(() => {
+      if (typeof dialog.showModal === "function" && !dialog.open) {
+        this._zoomReturn = this.shadowRoot.activeElement;
+        dialog.showModal();
+      }
+    });
+  }
+
+  _closeImage() {
+    const dialog = this.shadowRoot.querySelector("dialog.zoom");
+    if (dialog && dialog.open) {
+      dialog.close();
+    }
+  }
+
+  _onZoomClosed() {
+    this._zoomed = null;
+    this.requestUpdate();
+    if (this._zoomReturn && this._zoomReturn.isConnected) {
+      this._zoomReturn.focus();
+    }
+    this._zoomReturn = null;
+  }
+
+  // a click on the backdrop (outside the dialog's box) closes it
+  _onZoomClick(e) {
+    if (e.target !== e.currentTarget) {
+      return;
+    }
+    const r = e.currentTarget.getBoundingClientRect();
+    const inside =
+      e.clientX >= r.left &&
+      e.clientX <= r.right &&
+      e.clientY >= r.top &&
+      e.clientY <= r.bottom;
+    if (!inside) {
+      this._closeImage();
+    }
+  }
+
+  _renderZoom() {
+    const ev = this._zoomed;
+    const media = ev && ev.media ? ev.media.cloneNode(true) : null;
+    return html`<dialog
+      class="zoom"
+      aria-label="${ev ? ev.title : this.t.enlargeImage}"
+      @close="${this._onZoomClosed}"
+      @click="${this._onZoomClick}"
+    >
+      <div class="zoom-bar">
+        <button
+          type="button"
+          class="step"
+          data-testid="timeline-player-zoom-close"
+          @click="${this._closeImage}"
+        >
+          <simple-icon-lite
+            icon="icons:close"
+            aria-hidden="true"
+          ></simple-icon-lite>
+          ${this.t.close}
+        </button>
+      </div>
+      ${media || nothing}
+      ${
+        ev
+          ? html`<p class="zoom-caption">${ev.dateText} · ${ev.title}</p>`
+          : nothing
+      }
+    </dialog>`;
+  }
+
+  // previous / next and where the reader is, for the header
+  _renderSteps() {
+    const n = this._events.length;
+    if (!n || this.view === "list") {
+      return nothing;
+    }
+    const i = this.activeIndex;
+    const count = this.t.eventOf
+      .replace("{n}", String(i + 1))
+      .replace("{total}", String(n));
+    return html`<span class="steps">
+      <button
+        class="step"
+        type="button"
+        data-testid="timeline-player-previous"
+        ?disabled="${i <= 0}"
+        @click="${() => this._select(i - 1)}"
+      >
+        <simple-icon-lite
+          icon="icons:chevron-left"
+          aria-hidden="true"
+        ></simple-icon-lite>
+        ${this.t.previous}
+      </button>
+      <span class="count">${count}</span>
+      <button
+        class="step"
+        type="button"
+        data-testid="timeline-player-next"
+        ?disabled="${i >= n - 1}"
+        @click="${() => this._select(i + 1)}"
+      >
+        ${this.t.next}
+        <simple-icon-lite
+          icon="icons:chevron-right"
+          aria-hidden="true"
+        ></simple-icon-lite>
+      </button>
+    </span>`;
   }
 
   _colorStyle(ev) {
@@ -952,38 +1216,8 @@ export class TimelinePlayer extends DDDSuper(I18NMixin(LitElement)) {
   _renderSlides() {
     const n = this._events.length;
     const i = this.activeIndex;
-    const count = this.t.eventOf
-      .replace("{n}", String(i + 1))
-      .replace("{total}", String(n));
     return html`
       ${this._renderCard(this._events[i])}
-      <div class="slide-nav">
-        <button
-          class="step"
-          type="button"
-          ?disabled="${i <= 0}"
-          @click="${() => this._select(i - 1)}"
-        >
-          <simple-icon-lite
-            icon="icons:chevron-left"
-            aria-hidden="true"
-          ></simple-icon-lite>
-          ${this.t.previous}
-        </button>
-        <span class="count">${count}</span>
-        <button
-          class="step"
-          type="button"
-          ?disabled="${i >= n - 1}"
-          @click="${() => this._select(i + 1)}"
-        >
-          ${this.t.next}
-          <simple-icon-lite
-            icon="icons:chevron-right"
-            aria-hidden="true"
-          ></simple-icon-lite>
-        </button>
-      </div>
       <div class="strip" role="group" aria-label="${this.t.overview}">
         ${this._events.map(
           (ev, j) =>
@@ -1040,7 +1274,9 @@ export class TimelinePlayer extends DDDSuper(I18NMixin(LitElement)) {
     const body = html`
       ${
         this.hideBlockHeader
-          ? html`<div class="toolbar">${this._renderViews()}</div>`
+          ? html`<div class="toolbar">
+              ${this._renderSteps()}${this._renderViews()}
+            </div>`
           : nothing
       }
       <div class="list-slot"><slot></slot></div>
@@ -1051,6 +1287,7 @@ export class TimelinePlayer extends DDDSuper(I18NMixin(LitElement)) {
       }
       ${n && this.view === "bands" ? this._renderBands() : nothing}
       ${n && this.view === "slides" ? this._renderSlides() : nothing}
+      ${n ? this._renderZoom() : nothing}
     `;
     if (this.hideBlockHeader) {
       return html`<div>${body}</div>`;
@@ -1061,7 +1298,7 @@ export class TimelinePlayer extends DDDSuper(I18NMixin(LitElement)) {
         icon: "hax:timeline",
         label: `${this.t.timeline} · ${n} ${this.t.events}`,
         title: this.title || nothing,
-        actions: this._renderViews(),
+        actions: html`${this._renderSteps()}${this._renderViews()}`,
       })}
       <div class="ddd-block-body">${body}</div>
     </article>`;

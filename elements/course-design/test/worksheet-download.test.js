@@ -98,7 +98,8 @@ describe("worksheet-download", () => {
     const props = await haxSchema(WorksheetDownload);
     expect(props.canScale).to.be.false;
     expect(props.gizmo.title).to.equal("Worksheet download");
-    expect(props.settings.configure.length).to.equal(2);
+    expect(props.settings.configure.length).to.equal(3);
+    expect(props.settings.configure[2].property).to.equal("label");
     expect(props.settings.configure[1].validationType).to.equal("url");
     expect(props.settings.configure[1].inputMethod).to.equal("haxupload");
     expect(props.demoSchema[0].tag).to.equal("worksheet-download");
@@ -132,5 +133,53 @@ describe("worksheet-download", () => {
     el.haxeditModeChanged(true);
     el._clickLink(makeEvent());
     expect(prevented).to.equal(2);
+  });
+
+  it("shows a label and the file size above the title, still a worksheet underneath (haxtheweb/issues#3530)", async () => {
+    const el = await fixture(html`
+      <worksheet-download
+        title="The Seated Scribe, Louvre Museum, Paris"
+        label="Reading"
+        file-size="136579"
+        link="files/documents/seated-scribe.pdf"
+      ></worksheet-download>
+    `);
+    await el.updateComplete;
+    const eyebrow = el.shadowRoot.querySelector(".eyebrow").textContent.trim();
+    expect(eyebrow.startsWith("Reading · PDF · ")).to.be.true;
+    expect(eyebrow).to.match(/137\s?kB/);
+    // same-site file: it downloads, so nothing about a new tab
+    expect(el.shadowRoot.querySelector(".visually-hidden")).to.equal(null);
+    expect(el.tagName.toLowerCase()).to.equal("worksheet-download");
+    await expect(el).shadowDom.to.be.accessible();
+  });
+
+  it("keeps showing Worksheet when no label is set", async () => {
+    const el = await fixture(html`
+      <worksheet-download title="Lab" link="files/lab.pdf"></worksheet-download>
+    `);
+    await el.updateComplete;
+    expect(el.shadowRoot.querySelector(".eyebrow").textContent.trim()).to.equal(
+      "Worksheet · PDF",
+    );
+  });
+
+  it("tells screen readers a link to another site opens in a new tab", async () => {
+    const el = await fixture(html`
+      <worksheet-download
+        title="Plan"
+        link="https://example.org/plan.pdf"
+        file-size="2400000"
+      ></worksheet-download>
+    `);
+    await el.updateComplete;
+    const note = el.shadowRoot.querySelector(".visually-hidden");
+    expect(note.textContent.trim()).to.equal("(opens in a new tab)");
+    expect(el.shadowRoot.querySelector("a.link-row").textContent).to.include(
+      "(opens in a new tab)",
+    );
+    expect(el.shadowRoot.querySelector(".eyebrow").textContent).to.match(
+      /2\.4\s?MB/,
+    );
   });
 });

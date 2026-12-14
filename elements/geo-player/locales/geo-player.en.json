@@ -3,5 +3,14 @@
   "download": "Download map file",
   "downloadEarth": "Download for Google Earth",
   "noSource": "No map file has been set.",
-  "previewSoon": "The interactive map is not available here yet. Download the file to open it in a map app."
+  "previewSoon": "The interactive map is not available here yet. Download the file to open it in a map app.",
+  "loading": "Reading the map file…",
+  "unreadable": "This map file could not be read here. Download it to open it in a map app.",
+  "places": "Places on this map",
+  "noPlaces": "This map file has no places to list.",
+  "point": "Point",
+  "path": "Path",
+  "area": "Area",
+  "earthOnly": "This file also has content only Google Earth can show, such as tours, 3D models or time animation. Download it to see everything.",
+  "latLon": "{lat}, {lon}"
 }

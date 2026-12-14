@@ -1489,11 +1489,23 @@
             },
             {
               "kind": "field",
+              "name": "fileSizeText",
+              "description": "the size, readable in the page's language (\"137 kB\", \"1.4 MB\"), or \"\"\nwhen there is no size to show",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "opensElsewhere",
+              "description": "true when the link leaves this site: the browser ignores download there\nand opens a new tab, so screen readers are told",
+              "readonly": true
+            },
+            {
+              "kind": "field",
               "name": "t",
               "type": {
                 "text": "object"
               },
-              "default": "{ ...this.t, worksheet: \"Worksheet\", download: \"Download\", }"
+              "default": "{ ...this.t, worksheet: \"Worksheet\", download: \"Download\", opensInNewTab: \"(opens in a new tab)\", }"
             },
             {
               "kind": "field",
@@ -1514,6 +1526,28 @@
               },
               "default": "\"\"",
               "attribute": "link"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "What the file is for readers (Reading, Syllabus, Handout...), shown\nabove the title; empty shows \"Worksheet\". Visual only: the element\nis still a worksheet download underneath (haxtheweb/issues#3530)",
+              "default": "\"\"",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "fileSize",
+              "privacy": "public",
+              "type": {
+                "text": "null"
+              },
+              "description": "the file's size in bytes, shown after its type when set",
+              "default": "null",
+              "attribute": "file-size"
             }
           ],
           "attributes": [
@@ -1532,6 +1566,24 @@
               },
               "default": "\"\"",
               "fieldName": "link"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "What the file is for readers (Reading, Syllabus, Handout...), shown\nabove the title; empty shows \"Worksheet\". Visual only: the element\nis still a worksheet download underneath (haxtheweb/issues#3530)",
+              "default": "\"\"",
+              "fieldName": "label"
+            },
+            {
+              "name": "file-size",
+              "type": {
+                "text": "null"
+              },
+              "description": "the file's size in bytes, shown after its type when set",
+              "default": "null",
+              "fieldName": "fileSize"
             }
           ],
           "mixins": [

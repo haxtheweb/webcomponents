@@ -70,6 +70,8 @@
         "figure"
       ],
       "mentionWords": ["image", "picture", "photo", "graphic"],
+      "iconWords": ["icon"],
+      "minWords": 3,
       "decorativeAttribute": "data-decorative-image",
       "equationPattern": "\\b(equation|formula)s?\\b"
     },
