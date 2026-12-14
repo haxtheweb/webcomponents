@@ -240,8 +240,19 @@ describe("insights-analyzer: alt text status", () => {
       ["Logo", false, "fix", "placeholder"],
       ["A picture of a beaker", false, "check", "mentionsImage"],
       ["OK", false, "check", "tooShort"],
+      ["PDF icon", false, "check", "mentionsIcon"],
+      ["Download icons for the unit", false, "check", "mentionsIcon"],
+      ["Hand axe", false, "check", "fewWords"],
+      ["Venus of Willendorf", false, "ok", "none"],
+      ["Iconography of the Madonna", false, "ok", "none"],
       ["x".repeat(151), false, "check", "tooLong"],
-      ["x".repeat(150), false, "ok", "none"],
+      [
+        ("word ".repeat(30) + "x".repeat(150)).slice(0, 150),
+        false,
+        "ok",
+        "none",
+      ],
+      ["word ".repeat(31).slice(0, 151), false, "check", "tooLong"],
       ["Sugar and Salt Solutions", true, "ok", "none"],
     ];
     cases.forEach(([alt, inLink, status, reason]) => {
@@ -923,6 +934,7 @@ describe("insights-analyzer: spec thresholds", () => {
     s.content.longPageParagraphs = 2;
     s.content.thinMaxWords = 3;
     s.accessibility.alt.minLength = 1;
+    s.accessibility.alt.minWords = 1;
     s.instructional.practiceTitlePatterns = ["^nothing matches$"];
     const r = analyzeSite(site.pages, site.manifest, s, RESULT_OPTIONS);
     expect(r.content.kpis.longNoHeadings).to.be.greaterThan(

@@ -535,6 +535,19 @@ export function altStatus(alt, ctx, spec) {
       text: "Says “image”; screen readers already announce it",
     };
   }
+  // "PDF icon", "Download icon": names the picture's kind, not what it
+  // stands for. A warning: the person decides (haxtheweb/issues#3530)
+  const iconWords = rules.iconWords || [];
+  if (
+    iconWords.length &&
+    new RegExp(`\\b(${iconWords.join("|")})s?\\b`).test(low)
+  ) {
+    return {
+      status: "check",
+      reason: "mentionsIcon",
+      text: "Says “icon”: say what it stands for, or mark it decorative",
+    };
+  }
   if (a.length < rules.minLength) {
     return { status: "check", reason: "tooShort", text: "Very short" };
   }
@@ -543,6 +556,15 @@ export function altStatus(alt, ctx, spec) {
       status: "check",
       reason: "tooLong",
       text: `Over ${rules.maxLength} characters; move detail to a caption`,
+    };
+  }
+  // a word or two can be right ("Hand axe"), but often says too little
+  const minWords = rules.minWords || 0;
+  if (minWords && a.split(/\s+/).filter(Boolean).length < minWords) {
+    return {
+      status: "check",
+      reason: "fewWords",
+      text: `Under ${minWords} words: does it say enough?`,
     };
   }
   return { status: "ok", reason: "none", text: "No pattern matched" };
