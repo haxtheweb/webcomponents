@@ -1855,8 +1855,24 @@ ${loader.markup}
       return src + (src.indexOf('?') === -1 ? '?' : '&') + params.toString();
     }
 
+    // The HAXcms demo signs itself in and re-reads site.json fresh, which
+    // drops a look the gallery put on the site in memory before then. The
+    // demo page applies ?palette= and ?designSystem= to every site.json it
+    // loads, so the gallery's Appearance goes in the address too (and with
+    // it, Open in new tab keeps the look).
+    function withLook(src) {
+      if (!currentComponent || currentComponent.name !== PLATFORM_DEMO) {
+        return src;
+      }
+      const url = new URL(src, document.baseURI);
+      ['palette', 'designSystem'].forEach(key => url.searchParams.delete(key));
+      if (appearance.palette) url.searchParams.set('palette', appearance.palette);
+      if (appearance.system) url.searchParams.set('designSystem', appearance.system);
+      return src.split('?')[0] + url.search;
+    }
+
     function loadDemo(src) {
-      src = withGoggles(src);
+      src = withLook(withGoggles(src));
       translateBtn.setAttribute('aria-pressed', String(goggles === 'translate' && !!currentComponent && currentComponent.name === PLATFORM_DEMO));
       stage.classList.add('is-loading');
       clearTimeout(stageTimer);
@@ -2710,6 +2726,9 @@ ${loader.markup}
       summarize();
       applyTo(document, globalThis);
       applyToFrame();
+      if (currentComponent && currentDemoPath) {
+        newTabBtn.href = withLook(withGoggles(currentDemoPath));
+      }
       updateUrlForCurrentDemo();
     }
     // Framed in the gallery, a demo leaves out its own HAX network bar: the
