@@ -189,11 +189,11 @@ export const HAXCMS_API_MESSAGES_EN = Object.freeze({
     "This plugin is locked on for this HAXcms and can't be turned off.",
   PLUGIN_NOT_EVERY_SITE:
     "This plugin isn't turned on site by site, so it can't be turned on for every site.",
-  PLUGIN_ENABLE_CHOICE_UNKNOWN:
-    "This plugin has no enable choice named {choice}.",
+  PLUGIN_ENABLE_CHOICE_UNKNOWN: "This plugin has no choice called {choice}.",
   PLUGIN_ENABLE_CHOICE_INVALID:
-    "The enable choice {choice} has the wrong kind of value.",
-  PLUGIN_NO_ENABLE_CHOICES: "This plugin has no enable choices here.",
+    "The value given for {choice} isn't one this plugin accepts.",
+  PLUGIN_NO_ENABLE_CHOICES:
+    "This plugin has no choices to make when turning it on here.",
   PLUGIN_SYSTEM_ENABLED:
     "This plugin is on for every site, so a site can't turn it off.",
   PLUGIN_SETTINGS_SCOPE: "This plugin's settings aren't saved here.",

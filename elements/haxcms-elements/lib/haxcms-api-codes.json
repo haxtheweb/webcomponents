@@ -1069,28 +1069,6 @@
       "match": ["locked by deployment config"]
     },
     {
-      "code": "PLUGIN_NOT_EVERY_SITE",
-      "en": "This plugin isn't turned on site by site, so it can't be turned on for every site.",
-      "match": ["this plugin is not turned on site by site"]
-    },
-    {
-      "code": "PLUGIN_ENABLE_CHOICE_UNKNOWN",
-      "en": "This plugin has no enable choice named {choice}.",
-      "match": ["unknown enable choice: (?<choice>[a-zA-Z0-9]+)"]
-    },
-    {
-      "code": "PLUGIN_ENABLE_CHOICE_INVALID",
-      "en": "The enable choice {choice} has the wrong kind of value.",
-      "match": [
-        "enable choice (?<choice>[a-zA-Z0-9]+) has the wrong kind of value"
-      ]
-    },
-    {
-      "code": "PLUGIN_NO_ENABLE_CHOICES",
-      "en": "This plugin has no enable choices here.",
-      "match": ["this plugin has no enable choices here"]
-    },
-    {
       "code": "PLUGIN_SYSTEM_ENABLED",
       "en": "This plugin is on for every site, so a site can't turn it off.",
       "match": ["enabled for the whole system; a site cannot turn it off"]
@@ -1114,6 +1092,26 @@
       "code": "PLUGIN_HAS_DEPENDENTS",
       "en": "Other plugins depend on this one. Turn them off first.",
       "match": ["other plugins depend on it"]
+    },
+    {
+      "code": "PLUGIN_NOT_EVERY_SITE",
+      "en": "This plugin isn't turned on site by site, so it can't be turned on for every site.",
+      "match": ["this plugin is not turned on site by site"]
+    },
+    {
+      "code": "PLUGIN_NO_ENABLE_CHOICES",
+      "en": "This plugin has no choices to make when turning it on here.",
+      "match": ["this plugin has no enable choices here"]
+    },
+    {
+      "code": "PLUGIN_ENABLE_CHOICE_UNKNOWN",
+      "en": "This plugin has no choice called {choice}.",
+      "match": ["unknown enable choice: (?<choice>.+)"]
+    },
+    {
+      "code": "PLUGIN_ENABLE_CHOICE_INVALID",
+      "en": "The value given for {choice} isn't one this plugin accepts.",
+      "match": ["enable choice (?<choice>.+) has the wrong kind of value"]
     },
     {
       "code": "PLUGIN_RUNTIME_MISSING",
