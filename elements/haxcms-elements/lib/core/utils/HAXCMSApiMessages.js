@@ -194,6 +194,12 @@ export const HAXCMS_API_MESSAGES_EN = Object.freeze({
   PLUGIN_DEPENDENCIES_OFF: "Turn on the plugins this one depends on first.",
   PLUGIN_HAS_DEPENDENTS:
     "Other plugins depend on this one. Turn them off first.",
+  PLUGIN_NO_ENABLE_CHOICES:
+    "This plugin has no choices to make when turning it on here.",
+  PLUGIN_ENABLE_CHOICE_UNKNOWN: "This plugin has no choice called {choice}.",
+  PLUGIN_ENABLE_CHOICE_INVALID:
+    "The value given for {choice} isn't one this plugin accepts.",
+  PLUGIN_NOT_EVERY_SITE: "This plugin isn't turned on site by site.",
   PLUGIN_RUNTIME_MISSING:
     "This plugin doesn't run on this server: it ships {runtimes} only.",
   PLUGIN_OPERATION_NOT_IMPLEMENTED:
