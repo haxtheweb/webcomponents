@@ -17,6 +17,9 @@
  *     plugin is off;
  *   - required, locked and blocked plugins cannot be changed here;
  *   - `suggests` (works well with) are offered in the review, never forced.
+ *   - a plugin with enable choices (`enableOptions`) asks them in the review,
+ *     and one with `everySite` asks whether to turn it on for every site
+ *     instead of the system; both go with its enable call (spec/03).
  * Save opens a review listing every change; confirming runs the calls in
  * order (turn off dependents before what they need, turn on what is needed
  * first), shows each one's result and reloads the registry.
@@ -67,6 +70,8 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
       _expanded: { state: true },
       _review: { state: true },
       _picks: { state: true },
+      /** per plugin turning on: { everySite, options } asked in the review */
+      _answers: { state: true },
       _releasePicks: { state: true },
       _saving: { state: true },
       _progress: { state: true },
@@ -149,6 +154,10 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
       requiredBy: "Required by",
       worksWellWith: "Works well with",
       recommended: "Recommended",
+      everySiteInstead: "Turn it on for every site",
+      everySiteHelp:
+        "It sets itself up site by site. Each site gets it and can turn it off again. Off: it is on for the system but adds nothing to sites.",
+      everySiteResult: "{on} of {total} sites",
       notInstalled: "not installed",
       on: "on",
       off: "off",
@@ -268,6 +277,12 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
         }
         /* the search names its own control, so its inner label is hidden
            as in the design browser */
+        /* the questions a plugin turning on asks, under its row */
+        .asks {
+          display: grid;
+          gap: var(--ddd-spacing-2);
+          margin-top: var(--ddd-spacing-2);
+        }
         simple-fields-field.search {
           width: 240px;
           max-width: 100%;
@@ -1163,11 +1178,124 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
     }
     this._picks = {};
     this._releasePicks = {};
+    this._answers = {};
     this._progress = [];
     this._review = true;
     return new Promise((resolve) => {
       this.__reviewDone = resolve;
     });
+  }
+
+  /** the enable choices declared for the system, from the registry entry */
+  _choiceFields(p) {
+    return p && Array.isArray(p.enableOptions) ? p.enableOptions : [];
+  }
+
+  /** whether a plugin turning on goes to every site (asked; default yes) */
+  _everySite(id) {
+    const p = this._byId()[id];
+    if (!p || p.everySite !== true) {
+      return false;
+    }
+    const a = (this._answers || {})[id];
+    return !a || a.everySite !== false;
+  }
+
+  /** what goes with a plugin's enable call: everySite, or its choices */
+  _enableBody(id) {
+    if (this._everySite(id)) {
+      return { everySite: true };
+    }
+    const p = this._byId()[id];
+    const fields = this._choiceFields(p);
+    const given = ((this._answers || {})[id] || {}).options || {};
+    const options = {};
+    fields.forEach((f) => {
+      if (Object.prototype.hasOwnProperty.call(given, f.property)) {
+        options[f.property] = given[f.property];
+      }
+    });
+    return Object.keys(options).length ? { options } : {};
+  }
+
+  _answer(id, change) {
+    const current = (this._answers || {})[id] || {};
+    this._answers = { ...this._answers, [id]: { ...current, ...change } };
+  }
+
+  /** the questions a plugin turning on asks, under its row in the review */
+  _renderAsks(id) {
+    const p = this._byId()[id];
+    if (!p) {
+      return nothing;
+    }
+    const every = this._everySite(id);
+    const fields = every ? [] : this._choiceFields(p);
+    if (p.everySite !== true && !fields.length) {
+      return nothing;
+    }
+    const given = ((this._answers || {})[id] || {}).options || {};
+    const valueOf = (f) =>
+      Object.prototype.hasOwnProperty.call(given, f.property)
+        ? given[f.property]
+        : f.default;
+    return html`<div class="asks">
+      ${
+        p.everySite === true
+          ? html`<simple-fields-field
+              class="hax-ui-simple-field"
+              type="checkbox"
+              label="${this.t.everySiteInstead}"
+              description="${this.t.everySiteHelp}"
+              .value=${every}
+              data-testid="haxcms-system-extend-every-site"
+              @value-changed=${(e) => {
+                e.stopPropagation();
+                if (this._everySite(id) !== (e.detail.value === true)) {
+                  this._answer(id, { everySite: e.detail.value === true });
+                }
+              }}
+            ></simple-fields-field>`
+          : nothing
+      }
+      ${fields.map(
+        (f) =>
+          html`<simple-fields-field
+            class="hax-ui-simple-field"
+            type="${
+              f.inputMethod === "boolean"
+                ? "checkbox"
+                : f.inputMethod === "select"
+                  ? "select"
+                  : "textfield"
+            }"
+            label="${f.title}"
+            description="${f.description || ""}"
+            .value=${
+              f.inputMethod === "boolean" ? valueOf(f) === true : valueOf(f)
+            }
+            .itemsList=${
+              f.inputMethod === "select"
+                ? Object.keys(f.options || {}).map((value) => ({
+                    value,
+                    text: f.options[value],
+                  }))
+                : []
+            }
+            @value-changed=${(e) => {
+              e.stopPropagation();
+              const v =
+                f.inputMethod === "boolean"
+                  ? e.detail.value === true
+                  : e.detail.value;
+              if (v === undefined || v === valueOf(f)) {
+                return;
+              }
+              this._answer(id, { options: { ...given, [f.property]: v } });
+            }}
+          ></simple-fields-field>`,
+      )}
+    </div>`;
   }
 
   _closeReview(saved = false) {
@@ -1213,10 +1341,22 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
       this._progress = [...steps];
       const result = await this._call(
         step.action === "on" ? "enableSystemPlugin" : "disableSystemPlugin",
-        { plugin: step.id },
+        step.action === "on"
+          ? { plugin: step.id, ...this._enableBody(step.id) }
+          : { plugin: step.id },
       );
       if (result.ok) {
         step.state = "done";
+        // turned on site by site: say how many sites took it
+        const sites =
+          result.data && Array.isArray(result.data.sites)
+            ? result.data.sites
+            : null;
+        if (sites) {
+          step.message = this.t.everySiteResult
+            .replace("{on}", () => sites.filter((x) => x.status === 200).length)
+            .replace("{total}", () => sites.length);
+        }
       } else {
         step.state = "failed";
         step.message = result.message || this.t.unknownError;
@@ -1792,7 +1932,9 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
                         data-tone="on"
                         aria-hidden="true"
                       ></simple-icon-lite>
-                      <span class="grow">${this._title(id)}</span>
+                      <span class="grow"
+                        >${this._title(id)}${this._renderAsks(id)}</span
+                      >
                     </li>`,
                 )}
               </ul>`

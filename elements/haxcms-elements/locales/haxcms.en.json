@@ -187,6 +187,8 @@
   "shuffle": "Shuffle content",
   "rssFeed": "RSS Feed",
   "atomFeed": "Atom Feed",
+  "remixWithHax": "Remix with HAX",
+  "remixWithHaxDetail": "Open a copy of this site in HAX to make it your own ({license})",
   "results": "results",
   "found": "Found",
   "typeAtLeast3LettersToStartSearch": "Type at least 3 letters to start search",

@@ -232,6 +232,101 @@ describe("haxcms-system-extend: plugins", () => {
     );
   });
 
+  it("asks about every site and enable choices in the review, and sends the answers", async () => {
+    const sent = [];
+    const entries = [
+      {
+        id: "remix-button",
+        title: "Remix with HAX button",
+        enabled: false,
+        status: "available",
+        tier: "system-optional",
+        everySite: true,
+        enableOptions: [],
+      },
+      {
+        id: "glossary",
+        title: "Glossary",
+        enabled: false,
+        status: "available",
+        everySite: false,
+        enableOptions: [
+          {
+            property: "seed",
+            title: "Start with sample terms",
+            inputMethod: "boolean",
+            default: false,
+          },
+        ],
+      },
+    ];
+    globalThis.AppHaxAPI = {
+      instance: {
+        async makeCall(key, data) {
+          if (key === "listSystemPlugins") {
+            return { status: 200, data: entries };
+          }
+          sent.push([key, data]);
+          if (data.everySite) {
+            return {
+              status: 200,
+              data: {
+                id: data.plugin,
+                everySite: true,
+                sites: [
+                  { site: "a", status: 200 },
+                  { site: "b", status: 409 },
+                ],
+              },
+            };
+          }
+          return { status: 200, data: { id: data.plugin, status: "active" } };
+        },
+      },
+    };
+    const el = await fixture(
+      html`<haxcms-system-extend view="plugins"></haxcms-system-extend>`,
+    );
+    await el.load(true);
+    await el.updateComplete;
+    el._toggle(p(el, "remix-button"));
+    el._toggle(p(el, "glossary"));
+    el.save();
+    await el.updateComplete;
+    const review = el.shadowRoot.querySelector("dialog#review");
+    // every site is asked, and on unless the person turns it off
+    const every = review.querySelector(
+      '[data-testid="haxcms-system-extend-every-site"]',
+    );
+    expect(every).to.exist;
+    expect(el._everySite("remix-button")).to.be.true;
+    // the glossary's choice is asked; the person turns it on
+    const seed = [...review.querySelectorAll(".asks simple-fields-field")].find(
+      (f) => f.label === "Start with sample terms",
+    );
+    expect(seed).to.exist;
+    el._answer("glossary", { options: { seed: true } });
+    await el._confirm();
+    expect(sent).to.deep.equal([
+      ["enableSystemPlugin", { plugin: "remix-button", everySite: true }],
+      ["enableSystemPlugin", { plugin: "glossary", options: { seed: true } }],
+    ]);
+    const step = el._progress.find((s) => s.id === "remix-button");
+    expect(step.message).to.equal("1 of 2 sites");
+  });
+
+  it("turns an everySite plugin on for the system only when the person says so", async () => {
+    const { el } = await make();
+    el.items = [
+      ...el.items,
+      { id: "remix-button", title: "Remix", everySite: true, enabled: false },
+    ];
+    el._answer("remix-button", { everySite: false });
+    expect(el._enableBody("remix-button")).to.deep.equal({});
+    el._answer("remix-button", { everySite: true });
+    expect(el._enableBody("remix-button")).to.deep.equal({ everySite: true });
+  });
+
   it("is accessible", async () => {
     const { el } = await make();
     el._expanded = { comments: true };

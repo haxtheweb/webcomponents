@@ -779,6 +779,17 @@
       enabled: false,
     },
     {
+      id: "remix-button",
+      title: "Remix with HAX button",
+      description:
+        'Adds a "Remix with HAX" button to each page\'s footer, so visitors can open a copy of the site in HAX when its license allows it.',
+      version: "0.1.0",
+      tier: "system-optional",
+      enabled: false,
+      // its work is per site, so turning it on here asks about every site
+      everySite: true,
+    },
+    {
       id: "site-announcement",
       title: "Site announcement",
       description: "A banner across every page of a site.",
@@ -876,8 +887,10 @@
       dependencies: p.dependencies || [],
       dependents: dependents,
       suggests: p.suggests || [],
+      enableOptions: p.enableOptions || [],
+      everySite: p.everySite === true,
       scope: p.enabled ? "system" : null,
-      sites: [],
+      sites: p.sites || [],
     };
   }
   const refuse = (status, message, extra) => [
@@ -914,6 +927,18 @@
           500,
           "its install hook failed: grav.yaml could not be read (demo)",
         );
+      }
+      // turned on site by site instead of the system (spec/03, Every site)
+      if (req.body && req.body.everySite === true && p.everySite) {
+        p.sites = ["demo-course", "demo-portfolio"];
+        return [
+          200,
+          ok({
+            id: p.id,
+            everySite: true,
+            sites: p.sites.map((site) => ({ site, status: 200 })),
+          }),
+        ];
       }
       p.enabled = true;
       return [200, ok(pluginEntry(p))];

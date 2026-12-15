@@ -373,6 +373,7 @@
   "site-citation": "@haxtheweb/haxcms-elements/lib/ui-components/site/site-citation.js",
   "site-print-button": "@haxtheweb/haxcms-elements/lib/ui-components/site/site-print-button.js",
   "site-random-content": "@haxtheweb/haxcms-elements/lib/ui-components/site/site-random-content.js",
+  "site-remix-button": "@haxtheweb/haxcms-elements/lib/ui-components/site/site-remix-button.js",
   "site-remote-content": "@haxtheweb/haxcms-elements/lib/ui-components/site/site-remote-content.js",
   "site-rss-button": "@haxtheweb/haxcms-elements/lib/ui-components/site/site-rss-button.js",
   "site-search": "@haxtheweb/haxcms-elements/lib/ui-components/site/site-search.js",
