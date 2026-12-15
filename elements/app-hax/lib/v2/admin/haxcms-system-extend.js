@@ -68,6 +68,10 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
       _review: { state: true },
       _picks: { state: true },
       _releasePicks: { state: true },
+      // enable choices per plugin being turned on (spec/03, Enable choices)
+      _choices: { state: true },
+      // plugins with everySite the person chose to turn on for every site
+      _everySite: { state: true },
       _saving: { state: true },
       _progress: { state: true },
       _announce: { state: true },
@@ -93,6 +97,8 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
     this.__chosen = new Set();
     this._expanded = {};
     this._review = false;
+    this._choices = {};
+    this._everySite = {};
     this._picks = {};
     this._releasePicks = {};
     this._saving = false;
@@ -181,6 +187,11 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
       unused: "Unused",
       cancel: "Cancel",
       confirmSave: "Save changes",
+      choicesFor: "When turning on {title}",
+      everySite: "Turn it on for every site instead",
+      everySiteHint:
+        "It does its work site by site, so turned on for the system alone it sets nothing up on your sites. Each site can turn it off again.",
+      everySiteResult: "On for {on} of {total} sites",
       saving: "Saving…",
       stepWaiting: "Waiting",
       stepWorking: "Working",
@@ -474,6 +485,11 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
           list-style: none;
           margin: 0;
           padding: 0;
+        }
+        /* the enable choices asked for a plugin being turned on */
+        .choices {
+          display: grid;
+          gap: var(--ddd-spacing-3, 12px);
         }
         .changes li {
           display: flex;
@@ -1045,6 +1061,8 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
     this._staged = {};
     this.__neededBy = {};
     this.__chosen = new Set();
+    this._choices = {};
+    this._everySite = {};
     this._picks = {};
     this._releasePicks = {};
     this._notice = null;
@@ -1163,6 +1181,8 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
     }
     this._picks = {};
     this._releasePicks = {};
+    this._choices = {};
+    this._everySite = {};
     this._progress = [];
     this._review = true;
     return new Promise((resolve) => {
@@ -1180,6 +1200,109 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
     if (done) {
       done(saved);
     }
+  }
+
+  /** the enable choices a plugin asks here (its registry entry, spec/03) */
+  _enableFields(id) {
+    const p = this._byId()[id];
+    return p && Array.isArray(p.enableOptions) ? p.enableOptions : [];
+  }
+
+  /** whether the plugin does its work site by site (spec/03, Every site) */
+  _offersEverySite(id) {
+    const p = this._byId()[id];
+    return !!(p && p.everySite === true);
+  }
+
+  /**
+   * What an enable call sends: the plugin, its enable choices (left out ones
+   * take their defaults on the backend) or, when the person chose it,
+   * everySite, which turns it on site by site instead of for the system.
+   */
+  _enableBody(id) {
+    if (this._everySite[id] && this._offersEverySite(id)) {
+      return { plugin: id, everySite: true };
+    }
+    const options = this._choices[id];
+    return options && Object.keys(options).length
+      ? { plugin: id, options }
+      : { plugin: id };
+  }
+
+  /** one enable choice as a simple-fields field, seeded with its default */
+  _renderChoice(id, f) {
+    const type =
+      { boolean: "checkbox", select: "select" }[f.inputMethod] || "text";
+    const given = this._choices[id] || {};
+    const value = Object.prototype.hasOwnProperty.call(given, f.property)
+      ? given[f.property]
+      : f.default;
+    return html`<simple-fields-field
+      class="hax-ui-simple-field"
+      type="${type}"
+      label="${f.title || f.property}"
+      description="${f.description || ""}"
+      .options="${type === "select" ? f.options || {} : undefined}"
+      .value="${type === "checkbox" ? !!value : value === undefined || value === null ? "" : value}"
+      @value-changed="${(e) => {
+        let next = e.detail ? e.detail.value : undefined;
+        if (type === "checkbox") {
+          next = !!next;
+        }
+        this._choices = {
+          ...this._choices,
+          [id]: { ...(this._choices[id] || {}), [f.property]: next },
+        };
+      }}"
+    ></simple-fields-field>`;
+  }
+
+  /** the choices asked for the plugins being turned on, and every site */
+  _renderChoices(ids) {
+    const asking = ids.filter(
+      (id) => this._enableFields(id).length || this._offersEverySite(id),
+    );
+    if (!asking.length) {
+      return nothing;
+    }
+    return asking.map((id) => {
+      const every = !!this._everySite[id];
+      const label = this.t.everySite;
+      return html`<h4>
+          ${this.t.choicesFor.replace("{title}", () => this._title(id))}
+        </h4>
+        <div class="choices">
+          ${
+            this._offersEverySite(id)
+              ? html`<ul class="changes">
+                  <li>
+                    <button
+                      type="button"
+                      class="hax-ui-switch"
+                      role="switch"
+                      data-testid="haxcms-system-extend-every-site"
+                      aria-checked="${every ? "true" : "false"}"
+                      aria-label="${label}"
+                      @click="${() => {
+                        this._everySite = { ...this._everySite, [id]: !every };
+                      }}"
+                    ></button>
+                    <span class="grow"
+                      >${label}<span class="sub"
+                        >${this.t.everySiteHint}</span
+                      ></span
+                    >
+                  </li>
+                </ul>`
+              : nothing
+          }
+          ${
+            every
+              ? nothing
+              : this._enableFields(id).map((f) => this._renderChoice(id, f))
+          }
+        </div>`;
+    });
   }
 
   async _confirm() {
@@ -1213,10 +1336,20 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
       this._progress = [...steps];
       const result = await this._call(
         step.action === "on" ? "enableSystemPlugin" : "disableSystemPlugin",
-        { plugin: step.id },
+        step.action === "on" ? this._enableBody(step.id) : { plugin: step.id },
       );
       if (result.ok) {
         step.state = "done";
+        // turned on for every site: say how many sites it is on for now
+        const sites =
+          result.data && Array.isArray(result.data.siteResults)
+            ? result.data.siteResults
+            : null;
+        if (sites) {
+          step.message = this.t.everySiteResult
+            .replace("{on}", () => sites.filter((r) => r.status === 200).length)
+            .replace("{total}", () => sites.length);
+        }
       } else {
         step.state = "failed";
         step.message = result.message || this.t.unknownError;
@@ -1237,6 +1370,8 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
     this.__chosen = new Set();
     this._picks = {};
     this._releasePicks = {};
+    this._choices = {};
+    this._everySite = {};
     await this.load(true);
     // the dashboard's importers and Kits come from what is on: tell it to
     // read them again instead of waiting for a reload (haxtheweb/issues#3508)
@@ -1798,6 +1933,7 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
               </ul>`
           : nothing
       }
+      ${this._renderChoices(chosen)}
       ${
         needed.length
           ? html`<h4>${this.t.alsoTurningOn}</h4>

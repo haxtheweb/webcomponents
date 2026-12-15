@@ -1000,5 +1000,7 @@
   "viewAsProtanopia": "Protanopia: no red",
   "viewAsTritanomaly": "Tritanomaly: weak blue",
   "viewAsTritanopia": "Tritanopia: no blue",
-  "themePreviewSaveFailed": "The look could not be saved"
+  "themePreviewSaveFailed": "The look could not be saved",
+  "remixWithHax": "Remix with HAX",
+  "remixDescription": "Make your own copy of this site in HAX in your browser. Nothing is made until you confirm there."
 }

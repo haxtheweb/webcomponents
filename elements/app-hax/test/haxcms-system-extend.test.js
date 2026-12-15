@@ -240,6 +240,114 @@ describe("haxcms-system-extend: plugins", () => {
   });
 });
 
+// spec/03: the review asks a plugin's enable choices, and for a plugin that
+// does its work site by site offers to turn it on for every site instead
+describe("haxcms-system-extend: enable choices and every site", () => {
+  let sent;
+  beforeEach(() => {
+    sent = [];
+    globalThis.AppHaxAPI = {
+      instance: {
+        async makeCall(key, data) {
+          if (key === "listSystemPlugins") {
+            return {
+              status: 200,
+              data: [
+                {
+                  id: "remix-button",
+                  title: "Remix with HAX",
+                  enabled: false,
+                  status: "available",
+                  everySite: true,
+                  enableOptions: [],
+                },
+                {
+                  id: "digest",
+                  title: "Digest",
+                  enabled: false,
+                  status: "available",
+                  everySite: false,
+                  enableOptions: [
+                    {
+                      property: "often",
+                      title: "How often",
+                      inputMethod: "select",
+                      options: { daily: "Daily", weekly: "Weekly" },
+                      default: "weekly",
+                    },
+                  ],
+                },
+              ],
+            };
+          }
+          sent.push([key, { ...data }]);
+          return {
+            status: 200,
+            data:
+              data.everySite === true
+                ? {
+                    id: data.plugin,
+                    siteResults: [
+                      { site: "a", status: 200 },
+                      { site: "b", status: 200 },
+                    ],
+                  }
+                : { id: data.plugin, status: "active" },
+          };
+        },
+      },
+    };
+  });
+  afterEach(() => {
+    delete globalThis.AppHaxAPI;
+  });
+
+  it("asks the choices and offers every site, then sends what was chosen", async () => {
+    const el = await fixture(
+      html`<haxcms-system-extend view="plugins"></haxcms-system-extend>`,
+    );
+    await el.load(true);
+    await el.updateComplete;
+    el._toggle(el.items.find((x) => x.id === "remix-button"));
+    el._toggle(el.items.find((x) => x.id === "digest"));
+    el.save();
+    await el.updateComplete;
+    const review = el.shadowRoot.querySelector("dialog#review");
+    const every = review.querySelector(
+      '[data-testid="haxcms-system-extend-every-site"]',
+    );
+    expect(every, "every site is offered").to.exist;
+    expect(every.getAttribute("aria-checked")).to.equal("false");
+    expect(
+      review.querySelectorAll("simple-fields-field").length,
+      "the digest's choice is asked",
+    ).to.equal(1);
+    every.click();
+    el._choices = { digest: { often: "daily" } };
+    await el.updateComplete;
+    await el._confirm();
+    expect(sent).to.deep.equal([
+      ["enableSystemPlugin", { plugin: "remix-button", everySite: true }],
+      ["enableSystemPlugin", { plugin: "digest", options: { often: "daily" } }],
+    ]);
+    const done = el._progress.find((s) => s.id === "remix-button");
+    expect(done.message).to.equal("On for 2 of 2 sites");
+  });
+
+  it("is accessible with choices shown", async () => {
+    const el = await fixture(
+      html`<haxcms-system-extend view="plugins"></haxcms-system-extend>`,
+    );
+    await el.load(true);
+    await el.updateComplete;
+    el._toggle(el.items.find((x) => x.id === "remix-button"));
+    el._toggle(el.items.find((x) => x.id === "digest"));
+    el.save();
+    await el.updateComplete;
+    await expect(el).shadowDom.to.be.accessible();
+  });
+});
+
 describe("haxcms-system-extend: suppliers", () => {
   it("shows what is coming, with every control off", async () => {
     const el = await fixture(
