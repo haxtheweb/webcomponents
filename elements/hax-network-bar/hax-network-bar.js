@@ -2436,63 +2436,23 @@ export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
       this._lit = true;
       return;
     }
-    const eras = this._eras;
-    const n = eras.HAX_TRAVELER_REMIX_GRID;
-    const ids = eras.HAX_TRAVELER_ERAS.map((e) => e.id).filter(
-      (id) => id !== "now",
+    this._remixTimer = this._eras.remixTraveler(
+      (cells, tints) => {
+        this._mix = cells;
+        this._mixTints = tints;
+      },
+      () => {
+        this._mix = null;
+        this._lit = true;
+        this._remixTimer = null;
+      },
     );
-    const tints = Object.keys(eras.HAX_TRAVELER_PILLAR_TINTS);
-    const pick = (list) => list[Math.floor(Math.random() * list.length)];
-    const cells = Array.from({ length: n * n }, (_, i) => i);
-    let steps = 5 + Math.floor(Math.random() * 4);
-    let row = 0;
-    this._mix = cells.map(() => "now");
-    this._mixTints = cells.map(() => pick(tints));
-    const set = (which, era) => {
-      const mix = [...this._mix];
-      which.forEach((i) => {
-        mix[i] = era;
-      });
-      this._mix = mix;
-    };
-    const tick = () => {
-      if (steps-- > 0) {
-        const k = Math.floor(Math.random() * n);
-        const turn = Math.random();
-        if (turn < 0.2) {
-          set(
-            cells.filter((i) => Math.floor(i / n) === k),
-            pick(ids),
-          );
-        } else if (turn < 0.35) {
-          set(
-            cells.filter((i) => i % n === k),
-            pick(ids),
-          );
-        } else {
-          set([pick(cells)], pick(ids));
-        }
-        this._remixTimer = globalThis.setTimeout(tick, 380);
-        return;
-      }
-      if (row < n) {
-        set(
-          cells.filter((i) => Math.floor(i / n) === row),
-          "now",
-        );
-        row++;
-        this._remixTimer = globalThis.setTimeout(tick, 340);
-        return;
-      }
-      this._mix = null;
-      this._lit = true;
-      this._remixTimer = null;
-    };
-    this._remixTimer = globalThis.setTimeout(tick, 250);
   }
 
   _remixHalt() {
-    globalThis.clearTimeout(this._remixTimer);
+    if (this._remixTimer) {
+      this._remixTimer();
+    }
     this._remixTimer = null;
     this._mix = null;
   }
