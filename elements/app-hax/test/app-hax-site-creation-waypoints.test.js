@@ -391,7 +391,7 @@ describe("Waypoints: where it goes, in the naming step", () => {
     const el = await openWith(api);
     el.closeModal();
     release();
-    await new Promise((r) => setTimeout(r, 0));
+    await el._waypointsLoaded;
     await el.updateComplete;
     expect(el.waypoints).to.deep.equal([]);
   });
@@ -594,9 +594,9 @@ describe("Waypoints: after the site is made", () => {
     await waitUntil(() => el.waypoints.length === 4);
     el._waypointPollMs = 20;
     el.currentStep = 3;
-    el._startWaypointJobs(CREATED);
+    const done = el._startWaypointJobs(CREATED);
     el.closeModal();
-    await new Promise((r) => setTimeout(r, 80));
+    await done;
     expect(api.calls.filter((c) => c.call === "getWaypointJob")).to.have.length(
       0,
     );

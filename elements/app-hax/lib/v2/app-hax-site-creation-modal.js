@@ -1280,7 +1280,8 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
     this._travelerRest();
     this._suit = "";
     this._traveler = null;
-    this._loadWaypoints();
+    // kept so tests can wait for the answer instead of sleeping
+    this._waypointsLoaded = this._loadWaypoints();
 
     // Prevent body scrolling while modal is open
     document.body.style.overflow = "hidden";
@@ -1902,7 +1903,9 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
       jobs[w.key] = { kind: waypointCreateKind(w), state: "working" };
     });
     this.waypointJobs = jobs;
-    go.forEach((w) => this._runWaypointJob(w, jobs[w.key].kind));
+    return Promise.all(
+      go.map((w) => this._runWaypointJob(w, jobs[w.key].kind)),
+    );
   }
 
   /** Launch: a person asked for this one to go live */
