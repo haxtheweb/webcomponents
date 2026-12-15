@@ -28,11 +28,13 @@ The `haxtheweb/webcomponents` monorepo is committed to ensuring that all web com
 - [haxtheweb/issues#3432](https://github.com/haxtheweb/issues/issues/3432): every site in the HAX network
 - [haxtheweb/issues#3522](https://github.com/haxtheweb/issues/issues/3522) (December 2026): all 245 element demos and every HAX block against WCAG 2.2 A and AA; the findings were fixed
 
-### WCAG 2.2 criteria that need a person
-axe tests target size (2.5.8), the one new WCAG 2.2 A/AA criterion it can measure. No tool checks these; they need a person, in review or in a manual audit:
-- **Focus not obscured (2.4.11)**: sticky theme headers and the editor's top bar must not cover the focused control
-- **Dragging movements (2.5.7)**: anything that can be dragged (outline-designer pages, sortable lists, drop zones) also has a click or keyboard way to do it
-- **Consistent help (3.2.6)**, **redundant entry (3.3.7)** and **accessible authentication (3.3.8)**: help links stay in the same place, forms don't ask twice for what they already know, and sign-in allows pasting and password managers
+### The WCAG 2.2 criteria axe does not test
+axe tests target size (2.5.8). For the other new WCAG 2.2 A and AA criteria:
+- **Focus not obscured (2.4.11)** is scripted: `yarn test:focus-obscured` tabs through every HAXcms theme at desktop and phone width and fails when a focused control is entirely hidden behind a fixed or sticky header, footer, tray, the editor's top bar or Merlin (the `focus-obscured` workflow). Themes keep it through `HAXCMSLitElementTheme`, which scrolls a focused control out from under such boxes
+- **Dragging movements (2.5.7)** was reviewed element by element (haxtheweb/issues#3522): every drag has a single-pointer way that does not drag. Quiz blocks (matching, tagging, sorting, image drop zones, reading analysis flags) pick and place by click; outline-designer and the HAX editor move pages and blocks with Move up / Move down, indent and outdent; grade-book places rubric tags by click (pick a tag, then a cell); pan and zoom maps centre on a click when zoomed in, beside the zoom buttons
+- **Consistent help (3.2.6)**: in the editor and the sites dashboard, help (Merlin search, which also opens the goggles) sits in the same place in the top bar. On a published site, help the author adds is theirs to place
+- **Redundant entry (3.3.7)**: site creation asks for each value once and keeps it when creation fails and returns to the form
+- **Accessible authentication (3.3.8)**: HAXcms sign in has no puzzle or memory test, allows paste, and marks its fields `autocomplete="username"` and `current-password` so password managers fill it; the show-password button is reachable by keyboard. Sign in through an outside provider (single sign-on) follows that provider
 
 ### Design System
 - **DDD (Design, Develop, Deliver) design system** provides contrast tooling and tokens targeting WCAG 2.0 AA
@@ -54,7 +56,7 @@ We are honest about areas where accessibility can be improved:
 - **AI-enabled components**: Not applicable — this monorepo contains no AI chat or generative components
 - **Legacy components**: Not applicable — all 250+ components follow current accessibility standards
 - Some **older components** may not fully meet WCAG 2.2 AA requirements; prioritize updates via the issue queue
-- **The WCAG 2.2 criteria that need a person** (above) have no recorded screen reader or manual review yet; reports are welcome
+- **Dragging movements (2.5.7), consistent help, redundant entry and accessible authentication** were reviewed by reading and running the code, not yet with assistive technology users; reports are welcome
 
 ## How You Can Help
 

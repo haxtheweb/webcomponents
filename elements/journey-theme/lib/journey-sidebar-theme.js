@@ -167,6 +167,11 @@ class JourneySidebarTheme extends HAXCMSLitElementTheme {
       super.styles,
       DDDReadingSurface,
       css`
+        /* signed in, the editor's top bar is pinned over the top of the
+           page: the phone menu button and menu start below it */
+        :host([is-logged-in]) journey-menu {
+          --journey-menu-top-offset: var(--top-bar-height, 64px);
+        }
         /* in light mode the page is tinted with a palette color, so list
            markers take the palette's marker mixed toward the text color
            to keep 3:1 */

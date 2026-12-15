@@ -340,7 +340,9 @@ export class AppHaxSiteLogin extends I18NMixin(DDDSuper(LitElement)) {
     const type =
       password.getAttribute("type") === "password" ? "text" : "password";
     password.setAttribute("type", type);
-    e.target.icon = type === "text" ? "lrn:visible" : "lrn:view-off";
+    const toggle = e.currentTarget || e.target;
+    toggle.icon = type === "text" ? "lrn:visible" : "lrn:view-off";
+    toggle.toggled = type === "text";
   }
 
   handleKeyDown(e) {
@@ -378,6 +380,8 @@ export class AppHaxSiteLogin extends I18NMixin(DDDSuper(LitElement)) {
                     id="username"
                     class="hax-ui-input"
                     type="text"
+                    name="username"
+                    autocomplete="username"
                     placeholder="${this.t.enterYourUsername}"
                     aria-label="${this.t.username}"
                     @input="${this.nameChange}"
@@ -405,10 +409,20 @@ export class AppHaxSiteLogin extends I18NMixin(DDDSuper(LitElement)) {
                   </button>
                 </div>
                 <div class="form-group">
+                  <!-- the username, for password managers to pair with the
+                       password on this step (WCAG 3.3.8) -->
+                  <input
+                    type="hidden"
+                    name="username"
+                    autocomplete="username"
+                    .value="${this.username || ""}"
+                  />
                   <input
                     id="password"
                     class="hax-ui-input"
                     type="password"
+                    name="password"
+                    autocomplete="current-password"
                     placeholder="${this.t.enterYourPassword}"
                     aria-label="${this.t.password}"
                     @input="${this.passChange}"
@@ -416,7 +430,8 @@ export class AppHaxSiteLogin extends I18NMixin(DDDSuper(LitElement)) {
                   />
                   <simple-icon-button-lite
                     icon="lrn:view-off"
-                    tabindex="-1"
+                    toggles
+                    label="${this.t.togglePasswordDisplay}"
                     title="${this.t.togglePasswordDisplay}"
                     @click="${this.toggleViewPass}"
                     class="visibility-icon"

@@ -1,0 +1,55 @@
+name: focus-obscured
+
+# Blocking: WCAG 2.2 SC 2.4.11 Focus Not Obscured (AA) in every HAXcms
+# theme. scripts/focus-obscured-check.mjs opens the haxcms-elements demo
+# site in each theme from elements/haxcms-elements/lib/themes.json, at a
+# desktop and a phone width, presses Tab through the page and fails when a
+# focused control is entirely hidden behind a fixed or sticky box the site
+# draws (theme headers, footers and trays, the editor's top bar, Merlin).
+# Themes keep this through HAXCMSLitElementTheme, which scrolls a focused
+# control out from under such boxes (lib/core/utils/FocusNotObscured.js).
+# See CONTRIBUTING.md, "Focus not obscured check".
+#
+# Runs on pull_request (not pull_request_target): no secrets, read-only token.
+on:
+  # No branch filter: stacked PRs (base is another feature branch) must run too.
+  pull_request:
+    paths:
+      - "elements/*-theme/**"
+      - "elements/haxcms-elements/**"
+      - "elements/super-daemon/**"
+      - "elements/app-hax/**"
+      - "elements/d-d-d/**"
+      - "scripts/focus-obscured-check.mjs"
+      - ".github/workflows/focus-obscured.yml"
+      - ".github/actions/setup-playwright/**"
+  schedule:
+    # weekly, for themes changed by paths this filter does not list
+    - cron: "17 7 * * 2"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  focus-obscured:
+    name: Focus not obscured, every theme
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: yarn
+      - name: Install
+        run: yarn install --frozen-lockfile
+      - name: Install Playwright Chromium
+        # the local path, not the $/ self-repository form: $/ downloads the
+        # whole repo as an action archive, and that extraction fails here
+        uses: ./.github/actions/setup-playwright # zizmor: ignore[self-repository]
+        timeout-minutes: 12
+      - name: Tab through every theme at desktop and phone width
+        run: node scripts/focus-obscured-check.mjs

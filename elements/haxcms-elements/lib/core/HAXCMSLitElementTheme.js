@@ -20,6 +20,7 @@ import {
   syncThemeAttributes,
 } from "./utils/HAXCMSEditModeContentStyles.js";
 import { applyFromStore } from "./utils/storeApply.js";
+import { watchFocusNotObscured } from "./utils/FocusNotObscured.js";
 import { HAXCMSInPlaceDrafts } from "./utils/HAXCMSInPlaceDrafts.js";
 import {
   fetchThemeSettings,
@@ -783,6 +784,11 @@ class HAXCMSLitElementTheme extends HAXCMSInPlaceDrafts(
          * the editor / hidden content area while modifying the page. Mirrors
          * the edit-mode blocking applied to site-breadcrumb and site-menu.
          */
+        /* signed in, the editor's top bar is pinned over the top of the
+           page: show the focused skip link below it (WCAG 2.4.11) */
+        :host([is-logged-in]) .skip-link:focus {
+          top: var(--top-bar-height, 64px);
+        }
         :host([edit-mode]) .skip-link {
           display: none;
         }
@@ -986,6 +992,11 @@ class HAXCMSLitElementTheme extends HAXCMSInPlaceDrafts(
       this.__firstTabHandler = this.__firstTabToSkipLink.bind(this);
     }
     globalThis.addEventListener("keydown", this.__firstTabHandler, true);
+    // WCAG 2.4.11: keyboard focus never ends up entirely under the theme's
+    // own fixed / sticky header, footer or tray
+    if (!this.__stopFocusNotObscured) {
+      this.__stopFocusNotObscured = watchFocusNotObscured();
+    }
     // the page-wide stylesheet reads the active design system (its icons,
     // for one) when it renders, and a theme swap can render it before the
     // previous theme's system is switched off: draw it again once the
@@ -1071,6 +1082,10 @@ class HAXCMSLitElementTheme extends HAXCMSInPlaceDrafts(
     }
     if (this.__firstTabHandler) {
       globalThis.removeEventListener("keydown", this.__firstTabHandler, true);
+    }
+    if (this.__stopFocusNotObscured) {
+      this.__stopFocusNotObscured();
+      this.__stopFocusNotObscured = null;
     }
     if (this.__designSystemRestyle) {
       globalThis.removeEventListener(

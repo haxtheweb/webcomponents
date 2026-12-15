@@ -231,6 +231,26 @@ describe("app-hax-site-login", () => {
     expect(el.constructor.tag).to.equal("app-hax-site-login");
   });
 
+  it("lets password managers fill sign in and reaches show password by keyboard (WCAG 3.3.8)", async () => {
+    const el = await fixture(html`<app-hax-site-login></app-hax-site-login>`);
+    const user = el.shadowRoot.querySelector("#username");
+    expect(user.getAttribute("autocomplete")).to.equal("username");
+    el.username = "btopro";
+    el.hidePassword = false;
+    await el.updateComplete;
+    const pass = el.shadowRoot.querySelector("#password");
+    expect(pass.getAttribute("autocomplete")).to.equal("current-password");
+    const paired = el.shadowRoot.querySelector(
+      'input[type="hidden"][autocomplete="username"]',
+    );
+    expect(paired.value).to.equal("btopro");
+    const toggle = el.shadowRoot.querySelector(".visibility-icon");
+    expect(toggle.hasAttribute("tabindex")).to.equal(false);
+    toggle.click();
+    expect(pass.getAttribute("type")).to.equal("text");
+    expect(toggle.toggled).to.equal(true);
+  });
+
   it("initializes with default properties", () => {
     const el = document.createElement("app-hax-site-login");
     expect(el.username).to.equal("");

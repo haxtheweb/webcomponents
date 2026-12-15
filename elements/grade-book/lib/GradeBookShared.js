@@ -632,6 +632,15 @@ export const GradeBookSharedStyles = [
       height: 400px;
       width: 60%;
     }
+    .tags-help {
+      margin: 0 0 var(--ddd-spacing-2, 8px) 0;
+      font-size: var(--ddd-font-size-4xs, 14px);
+    }
+    /* a picked tag (pick and place) stands out like a pressed button */
+    simple-tag[aria-pressed="true"] {
+      outline: var(--ddd-border-size-md, 2px) solid currentColor;
+      outline-offset: 2px;
+    }
     .tag-group {
       position: sticky;
       top: 0;
@@ -1340,6 +1349,90 @@ export const GradeBookShared = function (SuperClass) {
           assignment.points,
         ),
       ].join(", ");
+    }
+    /**
+     * Pick and place, the single-pointer and keyboard way to put a tag on
+     * a rubric cell (WCAG 2.5.7 Dragging Movements; dragging still works).
+     * Click a tag, or Enter / Space on it, to pick it; click a rubric cell,
+     * or press Enter in its empty field, to place it there. Picking the
+     * picked tag again, or Escape, puts it down. The tag lists show their
+     * drop-possible state while a tag is picked, as they do while dragging.
+     */
+    pickTag(e) {
+      const tag = e.currentTarget;
+      if (!tag || !tag.data) {
+        return;
+      }
+      if (this.pickedTag && this.pickedTag.term === tag.data.term) {
+        this.dropPickedTag();
+        return;
+      }
+      this.pickedTag = { ...tag.data, color: tag.accentColor };
+      globalThis.dispatchEvent(
+        new CustomEvent("simple-tag-dragstart", { detail: { value: tag } }),
+      );
+      this.announce(this.t.tagPicked.replace("{tag}", tag.data.term));
+    }
+    pickTagKeydown(e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        this.pickTag(e);
+      } else if (e.key === "Escape" && this.pickedTag) {
+        this.dropPickedTag();
+      }
+    }
+    placeTag(e) {
+      const list = e.currentTarget;
+      if (!this.pickedTag || !list || !list.addTag) {
+        return;
+      }
+      const term = this.pickedTag.term;
+      list.addTag(this.pickedTag);
+      this.dropPickedTag(false);
+      this.announce(
+        this.t.tagPlaced
+          .replace("{tag}", term)
+          .replace("{cell}", list.label || ""),
+      );
+    }
+    placeTagKeydown(e) {
+      if (!this.pickedTag) {
+        return;
+      }
+      const input = e.composedPath()[0];
+      if (e.key === "Escape") {
+        this.dropPickedTag();
+      } else if (
+        e.key === "Enter" &&
+        input &&
+        input.localName === "input" &&
+        input.value === ""
+      ) {
+        e.preventDefault();
+        this.placeTag(e);
+      }
+    }
+    // put the picked tag down without placing it
+    dropPickedTag(say = true) {
+      if (!this.pickedTag) {
+        return;
+      }
+      const term = this.pickedTag.term;
+      this.pickedTag = null;
+      globalThis.dispatchEvent(
+        new CustomEvent("simple-tag-drop", { detail: { value: "drop" } }),
+      );
+      if (say) {
+        this.announce(this.t.tagUnpicked.replace("{tag}", term));
+      }
+    }
+    // write a message into the polite live region
+    announce(message) {
+      const region =
+        this.shadowRoot && this.shadowRoot.querySelector("#gbannounce");
+      if (region) {
+        region.textContent = message;
+      }
     }
     // write the selection into the polite live region
     announceActiveSelection() {

@@ -176,7 +176,9 @@ export class JourneyMenu extends I18NMixin(LitElement) {
           align-items: center;
           justify-content: center;
           position: fixed;
-          top: var(--ddd-spacing-2);
+          /* the theme sets the offset to the editor's top bar when signed
+             in, so the button is not under it (WCAG 2.4.11) */
+          top: calc(var(--journey-menu-top-offset, 0px) + var(--ddd-spacing-2));
           left: var(--ddd-spacing-2);
           z-index: 3;
           width: var(--ddd-target-comfortable, 44px);
@@ -214,6 +216,7 @@ export class JourneyMenu extends I18NMixin(LitElement) {
             transform var(--ddd-duration-normal, 0.3s) ease,
             visibility var(--ddd-duration-normal, 0.3s);
           padding-top: 60px;
+          top: calc(35px + var(--journey-menu-top-offset, 0px));
         }
 
         nav.open {
