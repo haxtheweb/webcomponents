@@ -166,6 +166,18 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
       mediaPolicy: "Media policy",
       configuration: "Configuration",
       localization: "Localization",
+      performance: "Performance",
+      pageCacheEnabled: "Page cache for visitors",
+      pageCacheEnabledDescription:
+        "Visitors' page loads come from a stored copy, so each page is rendered once instead of on every visit. Signed-in editors always get a fresh page. A site can turn it off in its own details (Advanced).",
+      pageCacheStorage: "Where cached pages are kept",
+      pageCacheStorageDescription:
+        "Automatic keeps them on disk on HAXiam and in memory (APCu) elsewhere.",
+      pageCacheStorageAuto: "Automatic",
+      pageCacheStorageMemory: "Memory (APCu)",
+      pageCacheStorageDisk: "Disk",
+      pageCacheEnvironmentOff:
+        "This server's HAXCMS_PAGE_CACHE setting keeps the page cache off, whatever is set here.",
       customCodePanel: "JS/CSS",
       runtimeAndUpdateStatus: "Runtime and update status",
       availableStarterStructures: "Available Kits",
@@ -196,7 +208,9 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
       mediaPolicySectionDescription:
         "Media policy values are stored in system-level media settings.",
       configurationPanelIntro:
-        "Set the default language applied to newly created sites and other system-wide configuration defaults.",
+        "Set the default language for new sites and system-wide settings like the page cache.",
+      performanceSectionDescription:
+        "Performance settings are stored in the system config performance block.",
       localizationSectionDescription:
         "Localization defaults are stored in the system config localization block.",
       customCodePanelIntro:
@@ -228,6 +242,8 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
         "Saved media settings could not be loaded right now.",
       savedLocalizationSettingsLoadFailed:
         "Saved localization settings could not be loaded right now.",
+      savedPerformanceSettingsLoadFailed:
+        "Saved performance settings could not be loaded right now.",
       programmingLanguageRuntime: "Programming language runtime",
       serverVersion: "Server version",
       fileSystemAccess: "File system access",
@@ -309,7 +325,7 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
         "Which themes people can pick for a site on this install. Sites already using a theme you turn off keep it.",
       mediaIntro:
         "Image quality and upload limits for every site on this install.",
-      configurationIntro: "Defaults applied to sites created on this install.",
+      configurationIntro: "System-wide settings for this install.",
       integrationsIntro:
         "API keys for media providers and AI features. Keys are stored on the server.",
       systemSettingsSections: "System settings sections",
@@ -1330,6 +1346,33 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
               },
             ],
           },
+          {
+            key: "performance",
+            label: this.t.performance,
+            icon: HaxUiAdminIcons.freshness,
+            description: this.t.performanceSectionDescription,
+            fields: [
+              {
+                property: "pageCacheEnabled",
+                title: this.t.pageCacheEnabled,
+                description: this.t.pageCacheEnabledDescription,
+                inputMethod: "boolean",
+                default: true,
+              },
+              {
+                property: "pageCacheStorage",
+                title: this.t.pageCacheStorage,
+                description: this.t.pageCacheStorageDescription,
+                inputMethod: "select",
+                options: {
+                  auto: this.t.pageCacheStorageAuto,
+                  memory: this.t.pageCacheStorageMemory,
+                  disk: this.t.pageCacheStorageDisk,
+                },
+                default: "auto",
+              },
+            ],
+          },
         ],
       },
       {
@@ -1786,6 +1829,7 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
       this._loadStatusData();
     } else if (normalized === "configuration") {
       this._loadLocalizationSettingsData(true);
+      this._loadPerformanceSettingsData();
     } else if (normalized === "status") {
       this._loadStatusData();
     }
@@ -1957,7 +2001,10 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
       return this._buildMediaSavePayload(values);
     }
     if (panelKey === "configuration") {
-      return this._buildLocalizationSavePayload(values);
+      return {
+        localization: this._buildLocalizationSavePayload(values),
+        performance: this._buildPerformanceSavePayload(values),
+      };
     }
     return values;
   }
@@ -2034,7 +2081,7 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
             this._panelLabel(panelKey).toLowerCase(),
           );
     } else if (panelKey === "configuration") {
-      saved = await this._saveLocalizationSettingsData(savePayload);
+      saved = await this._saveConfigurationData(savePayload);
       this.statusMessage = saved
         ? this.t.panelSaved.replace("{panel}", () => this._panelLabel(panelKey))
         : this.t.unableToSavePanel.replace("{panel}", () =>
@@ -2603,11 +2650,105 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
   }
 
   _applyLocalizationSettingsRecord(record = {}) {
-    const normalized = this._normalizeLocalizationSettingsRecord(record);
+    this._mergeConfigurationValues(
+      this._normalizeLocalizationSettingsRecord(record),
+    );
+  }
+
+  /** Configuration holds two blocks (localization, performance): each load or save updates its own keys. */
+  _mergeConfigurationValues(values = {}) {
     const currentValues = this._cloneData(this.panelValues || {});
-    currentValues.configuration = normalized;
+    currentValues.configuration = Object.assign(
+      {},
+      currentValues.configuration || {},
+      values,
+    );
     this.panelValues = currentValues;
     this._snapshotPanel("configuration");
+  }
+
+  _normalizePerformanceSettingsRecord(source = {}) {
+    const data =
+      source && typeof source === "object" && !Array.isArray(source)
+        ? source
+        : {};
+    const pageCache =
+      data.pageCache && typeof data.pageCache === "object"
+        ? data.pageCache
+        : {};
+    return {
+      pageCacheEnabled: pageCache.enabled !== false,
+      pageCacheStorage: ["auto", "memory", "disk"].includes(pageCache.storage)
+        ? pageCache.storage
+        : "auto",
+    };
+  }
+
+  _applyPerformanceSettingsRecord(record = {}) {
+    this.__pageCacheEnvironmentOff = !!(
+      record &&
+      record.pageCache &&
+      record.pageCache.environmentOff === true
+    );
+    this._mergeConfigurationValues(
+      this._normalizePerformanceSettingsRecord(record),
+    );
+    if (this.__pageCacheEnvironmentOff) {
+      this.statusMessage = this.t.pageCacheEnvironmentOff;
+    }
+  }
+
+  _buildPerformanceSavePayload(values = {}) {
+    const normalized = this._normalizePerformanceSettingsRecord({
+      pageCache: {
+        enabled: values.pageCacheEnabled,
+        storage: values.pageCacheStorage,
+      },
+    });
+    return {
+      pageCache: {
+        enabled: normalized.pageCacheEnabled,
+        storage: normalized.pageCacheStorage,
+      },
+    };
+  }
+
+  async _loadPerformanceSettingsData() {
+    // a backend without the route (older releases) shows the defaults
+    if (!this._supportsCall("getPerformanceSettings")) {
+      return;
+    }
+    const response = await this._callAppEndpoint(["getPerformanceSettings"]);
+    if (response && response.data && typeof response.data === "object") {
+      this._applyPerformanceSettingsRecord(response.data);
+      return;
+    }
+    this.statusMessage = this.t.savedPerformanceSettingsLoadFailed;
+  }
+
+  async _savePerformanceSettingsData(performanceSettings = {}) {
+    if (!this._supportsCall("savePerformanceSettings")) {
+      return true;
+    }
+    const response = await this._callAppEndpointWithData(
+      ["savePerformanceSettings"],
+      { performanceSettings: performanceSettings },
+    );
+    if (response && response.data && typeof response.data === "object") {
+      this._applyPerformanceSettingsRecord(response.data);
+      return true;
+    }
+    return !!(response && response.status === 200);
+  }
+
+  async _saveConfigurationData(payload = {}) {
+    const localizationSaved = await this._saveLocalizationSettingsData(
+      payload.localization || {},
+    );
+    const performanceSaved = await this._savePerformanceSettingsData(
+      payload.performance || {},
+    );
+    return localizationSaved && performanceSaved;
   }
 
   _buildLocalizationSavePayload(values = {}) {

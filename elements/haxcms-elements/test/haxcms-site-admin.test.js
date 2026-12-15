@@ -258,7 +258,7 @@ describe("haxcms-site-admin launcher", () => {
 });
 
 describe("haxcms-site-details-dialog save payload", () => {
-  it("fires haxcms-save-site-data with the same payload shape as before", async () => {
+  it("fires haxcms-save-site-data with the payload both backends read", async () => {
     const el = document.createElement("haxcms-site-details-dialog");
     el.refreshFromManifest(JSON.parse(JSON.stringify(MANIFEST)));
     el._setValue("manifest-title", "  Introduction to Biology  ");
@@ -272,6 +272,7 @@ describe("haxcms-site-details-dialog save payload", () => {
       homePageId: "item-2",
       sw: false,
       forceUpgrade: false,
+      pageCache: true,
       manifest: {
         site: {
           "manifest-title": "Introduction to Biology",
@@ -280,9 +281,26 @@ describe("haxcms-site-details-dialog save payload", () => {
         seo: {
           "manifest-metadata-site-settings-sw": false,
           "manifest-metadata-site-settings-forceUpgrade": false,
+          "manifest-metadata-site-settings-pageCache": true,
         },
       },
     });
+  });
+
+  it("turns the page cache off for this site only when asked (on unless the site says no)", async () => {
+    const el = document.createElement("haxcms-site-details-dialog");
+    el.refreshFromManifest(JSON.parse(JSON.stringify(MANIFEST)));
+    expect(el.values["manifest-metadata-site-settings-pageCache"]).to.equal(
+      true,
+    );
+    el._setValue("manifest-metadata-site-settings-pageCache", false);
+    el.inShell = true;
+    setTimeout(() => el.save());
+    const e = await oneEvent(globalThis, "haxcms-save-site-data");
+    expect(e.detail.pageCache).to.equal(false);
+    expect(
+      e.detail.manifest.seo["manifest-metadata-site-settings-pageCache"],
+    ).to.equal(false);
   });
 
   it("will not save an empty title", () => {

@@ -58,6 +58,9 @@ class HAXCMSSiteDetailsDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
       forceBrowserUpgrade: "Force browser upgrade",
       forceBrowserUpgradeDescription:
         "Require evergreen browsers before loading the site experience.",
+      pageCache: "Page cache for visitors",
+      pageCacheDescription:
+        "Serve visitors' page loads from a stored copy of each page. Turn off for a site whose pages must render fresh on every visit.",
       unableToLoadSiteDetails: "Unable to load site details.",
       noSiteDetails: "No site details are available.",
       save: "Save",
@@ -221,6 +224,13 @@ class HAXCMSSiteDetailsDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
             inputMethod: "boolean",
             required: false,
           },
+          {
+            property: "manifest-metadata-site-settings-pageCache",
+            title: this.t.pageCache,
+            description: this.t.pageCacheDescription,
+            inputMethod: "boolean",
+            required: false,
+          },
         ],
       },
     ];
@@ -255,6 +265,10 @@ class HAXCMSSiteDetailsDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
     values["manifest-metadata-site-settings-forceUpgrade"] = this._toBoolValue(
       siteSettings.forceUpgrade,
       false,
+    );
+    values["manifest-metadata-site-settings-pageCache"] = this._toBoolValue(
+      siteSettings.pageCache,
+      true,
     );
     return values;
   }
@@ -292,11 +306,16 @@ class HAXCMSSiteDetailsDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
       this.values["manifest-metadata-site-settings-forceUpgrade"],
       false,
     );
+    const pageCache = this._toBoolValue(
+      this.values["manifest-metadata-site-settings-pageCache"],
+      true,
+    );
     return {
       title: title,
       homePageId: homePageId,
       sw: sw,
       forceUpgrade: forceUpgrade,
+      pageCache: pageCache,
       manifest: {
         site: {
           "manifest-title": title,
@@ -305,6 +324,7 @@ class HAXCMSSiteDetailsDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
         seo: {
           "manifest-metadata-site-settings-sw": sw,
           "manifest-metadata-site-settings-forceUpgrade": forceUpgrade,
+          "manifest-metadata-site-settings-pageCache": pageCache,
         },
       },
     };
