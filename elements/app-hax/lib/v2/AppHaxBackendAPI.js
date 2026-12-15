@@ -156,6 +156,14 @@ const APP_HAX_SYSTEM_CALL_ALIASES = {
     operationId: "saveLocalizationSettingsPatch",
     method: "PATCH",
   },
+  getPerformanceSettings: {
+    operationId: "getPerformanceSettings",
+    method: "GET",
+  },
+  savePerformanceSettings: {
+    operationId: "savePerformanceSettingsPatch",
+    method: "PATCH",
+  },
   systemBlocksList: {
     operationId: "systemBlocksGet",
     method: "GET",

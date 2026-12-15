@@ -870,7 +870,9 @@
     {
       "code": "SETTINGS_LOAD_FAILED",
       "en": "Unable to load settings.",
-      "match": ["unable to load (?:api key|localization|media|theme) settings"]
+      "match": [
+        "unable to load (?:api key|localization|media|performance|theme) settings"
+      ]
     },
     {
       "code": "LANGUAGE_NOT_FOUND",
@@ -886,7 +888,7 @@
       "code": "SETTINGS_SAVE_FAILED",
       "en": "Unable to save settings.",
       "match": [
-        "unable to save (?:api key|enabled skeleton|enabled theme|localization|media) settings"
+        "unable to save (?:api key|enabled skeleton|enabled theme|localization|media|performance) settings"
       ]
     },
     {
