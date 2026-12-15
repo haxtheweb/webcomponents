@@ -10,6 +10,17 @@ import {
   fillInText,
   XAPI_ITEM_DELIMITER,
 } from "@haxtheweb/user-action/lib/xapi.js";
+import {
+  answerHash,
+  newAnswerSalt,
+  HIDDEN_ANSWER_LABEL,
+} from "./answer-hash.js";
+
+// short answers match without case, so that is the form that gets hashed
+const normalizeAnswer = (value) => String(value).toLowerCase();
+// an answer saved as a hash that the editor shows masked, not retyped
+const isHiddenAnswer = (a) =>
+  Boolean(a && a.hash && a.salt && a.label === HIDDEN_ANSWER_LABEL);
 /**
  * `short-answer-question`
  * `Ask the user a question from a set of possible answers.`
@@ -50,7 +61,9 @@ class ShortAnswerQuestion extends QuestionElement {
   // {case_matters=true} means; options holding the "[,]" delimiter can not
   // be written as one item, so they are left out of the pattern.
   xapiDefinition() {
+    // hashed answers can't be read back, so they are not in the pattern
     const accepted = (this.answers || [])
+      .filter((a) => !isHiddenAnswer(a))
       .map((a) => (a && typeof a.label === "string" ? a.label : ""))
       .filter((label) => label && !label.includes(XAPI_ITEM_DELIMITER));
     return accepted.length
@@ -96,6 +109,7 @@ class ShortAnswerQuestion extends QuestionElement {
     this.shortanswer = null;
     // force this to true and use can't set
     this.singleOption = true;
+    this.hashedAnswers = false;
   }
 
   /**
@@ -109,7 +123,65 @@ class ShortAnswerQuestion extends QuestionElement {
     return {
       ...super.properties,
       shortanswer: { type: String },
+      /**
+       * Practice only: save each answer as sha256("<salt>:<answer>") so it is
+       * not in view-source (haxtheweb/issues#3501). Not for graded work.
+       */
+      hashedAnswers: {
+        type: Boolean,
+        reflect: true,
+        attribute: "hashed-answers",
+      },
     };
+  }
+
+  // a saved hash comes back as a masked answer the editor keeps as is
+  processInput(index, inputs, answers) {
+    const answer = super.processInput(index, inputs, answers);
+    const input = inputs[index];
+    if (input && typeof input.getAttribute === "function") {
+      const hash = input.getAttribute("data-answer-hash");
+      const salt = input.getAttribute("data-answer-salt");
+      if (hash && salt) {
+        return { ...answer, label: HIDDEN_ANSWER_LABEL, hash, salt };
+      }
+    }
+    return answer;
+  }
+
+  /**
+   * Save hashed answers in place of the plain ones. An answer the editor
+   * still shows masked keeps its saved hash even with hashed mode off, so
+   * the mask itself is never saved as an answer.
+   */
+  async haxpreProcessNodeToContent(node) {
+    node = await super.haxpreProcessNodeToContent(node);
+    if (!node.answers) {
+      return node;
+    }
+    const saved = (node.answers || []).filter((a) => a);
+    const inputs = Array.from(node.querySelectorAll("input:not([slot])"));
+    inputs.forEach((input, i) => {
+      const a = saved[i];
+      if (!a) {
+        return;
+      }
+      let hash = null;
+      let salt = null;
+      if (isHiddenAnswer(a)) {
+        hash = a.hash;
+        salt = a.salt;
+      } else if (node.hashedAnswers && a.label) {
+        salt = a.salt || newAnswerSalt();
+        hash = answerHash(salt, normalizeAnswer(a.label));
+      }
+      if (hash) {
+        input.removeAttribute("value");
+        input.setAttribute("data-answer-hash", hash);
+        input.setAttribute("data-answer-salt", salt);
+      }
+    });
+    return node;
   }
 
   inactiveCase() {
@@ -174,13 +246,14 @@ class ShortAnswerQuestion extends QuestionElement {
     if (!this.shortanswer || typeof this.shortanswer !== "string") {
       return false;
     }
+    const guess = normalizeAnswer(this.shortanswer);
     for (let i in this.displayedAnswers) {
-      if (
-        this.displayedAnswers[i] &&
-        this.displayedAnswers[i].label &&
-        this.displayedAnswers[i].label.toLowerCase() ===
-          this.shortanswer.toLowerCase()
-      ) {
+      const a = this.displayedAnswers[i];
+      if (a && a.hash && a.salt) {
+        if (answerHash(a.salt, guess) === a.hash) {
+          return true;
+        }
+      } else if (a && a.label && normalizeAnswer(a.label) === guess) {
         return true;
       }
     }
