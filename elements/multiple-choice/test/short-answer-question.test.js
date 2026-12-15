@@ -2,6 +2,11 @@ import { fixture, expect, html } from "@open-wc/testing";
 import "../lib/short-answer-question.js";
 import { ShortAnswerQuestion } from "../lib/short-answer-question.js";
 import { render } from "lit";
+import {
+  answerHash,
+  sha256Hex,
+  HIDDEN_ANSWER_LABEL,
+} from "../lib/answer-hash.js";
 
 // directions text comes from this.t, so read what actually renders
 const directionsText = (tpl) => {
@@ -158,5 +163,103 @@ describe("short-answer-question", () => {
     );
     await el.updateComplete;
     expect(fired).to.equal(1);
+  });
+
+  describe("hashed answers (practice only, haxtheweb/issues#3501)", () => {
+    it("sha256Hex matches the standard test vectors", () => {
+      expect(sha256Hex("")).to.equal(
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      );
+      expect(sha256Hex("abc")).to.equal(
+        "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+      );
+    });
+
+    it("saves a hash and a salt, never the answer", async () => {
+      const el = await fixture(
+        html`<short-answer-question
+          question="Which port does SSH use?"
+          hashed-answers
+        >
+          <input value="22" />
+        </short-answer-question>`,
+      );
+      await el.updateComplete;
+      await el.haxpreProcessNodeToContent(el);
+      const input = el.querySelector("input:not([slot])");
+      expect(input.hasAttribute("value")).to.equal(false);
+      const salt = input.getAttribute("data-answer-salt");
+      expect(salt).to.match(/^[0-9a-f]{16}$/);
+      expect(input.getAttribute("data-answer-hash")).to.equal(
+        answerHash(salt, "22"),
+      );
+      expect(el.outerHTML).to.not.include('value="22"');
+    });
+
+    it("checks a guess against the saved hash, without case", async () => {
+      const salt = "0011223344556677";
+      const el = await fixture(
+        html`<short-answer-question question="Pick a duck">
+          <input
+            data-answer-salt="${salt}"
+            data-answer-hash="${answerHash(salt, "huey")}"
+          />
+        </short-answer-question>`,
+      );
+      await el.updateComplete;
+      expect(el.answers[0].label).to.equal(HIDDEN_ANSWER_LABEL);
+      el.shortanswer = "HUEY";
+      expect(el.isCorrect()).to.equal(true);
+      el.shortanswer = "Dewey";
+      expect(el.isCorrect()).to.equal(false);
+      el.shortanswer = HIDDEN_ANSWER_LABEL;
+      expect(el.isCorrect()).to.equal(false);
+    });
+
+    it("keeps a masked answer's hash on save, even with the mode off", async () => {
+      const salt = "8899aabbccddeeff";
+      const hash = answerHash(salt, "huey");
+      const el = await fixture(
+        html`<short-answer-question question="Pick a duck">
+          <input data-answer-salt="${salt}" data-answer-hash="${hash}" />
+        </short-answer-question>`,
+      );
+      await el.updateComplete;
+      await el.haxpreProcessNodeToContent(el);
+      const input = el.querySelector("input:not([slot])");
+      expect(input.getAttribute("data-answer-hash")).to.equal(hash);
+      expect(input.getAttribute("data-answer-salt")).to.equal(salt);
+      expect(input.hasAttribute("value")).to.equal(false);
+    });
+
+    it("leaves hashed answers out of the xAPI pattern", async () => {
+      const salt = "0011223344556677";
+      const el = await fixture(
+        html`<short-answer-question question="Pick a duck">
+          <input value="Louie" />
+          <input
+            data-answer-salt="${salt}"
+            data-answer-hash="${answerHash(salt, "huey")}"
+          />
+        </short-answer-question>`,
+      );
+      await el.updateComplete;
+      const pattern = el.xapiDefinition().correctResponsesPattern || [];
+      expect(pattern.join(" ")).to.include("Louie");
+      expect(pattern.join(" ")).to.not.include(HIDDEN_ANSWER_LABEL);
+    });
+
+    it("saves plain answers when the mode is off", async () => {
+      const el = await fixture(
+        html`<short-answer-question question="Name a duck">
+          <input value="Huey" />
+        </short-answer-question>`,
+      );
+      await el.updateComplete;
+      await el.haxpreProcessNodeToContent(el);
+      const input = el.querySelector("input:not([slot])");
+      expect(input.value).to.equal("Huey");
+      expect(input.hasAttribute("data-answer-hash")).to.equal(false);
+    });
   });
 });

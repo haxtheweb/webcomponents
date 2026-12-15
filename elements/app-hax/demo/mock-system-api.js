@@ -698,6 +698,9 @@
   //                  and works well with notify-editors (offered, optional)
   //   poll-results   quick-poll is on and needs it (cannot turn off)
   //   outline / log  required by HAX / kept on by the deployment
+  //   comments, comments-store, site-announcement
+  //                  shipped with HAXcms, off until enabled (Optional tier);
+  //                  the rest are Installed (system-contrib)
   //   stripe-buy-button  blocked by the deployment
   //   pokeapi        on but waiting on a setting (inactive)
   //   importer-grav  turning it on fails, to show a failed save
@@ -755,6 +758,7 @@
       title: "Page comments",
       description: "Signed-in readers comment on pages; editors moderate.",
       version: "0.9.0",
+      tier: "system-optional",
       enabled: false,
       dependencies: ["comments-store@^0.9"],
       suggests: ["notify-editors"],
@@ -764,6 +768,7 @@
       title: "Comment storage",
       description: "Keeps comment threads per page.",
       version: "0.9.1",
+      tier: "system-optional",
       enabled: false,
     },
     {
@@ -778,6 +783,7 @@
       title: "Site announcement",
       description: "A banner across every page of a site.",
       version: "1.0.0",
+      tier: "system-optional",
       enabled: false,
       suggests: ["page-feedback"],
     },

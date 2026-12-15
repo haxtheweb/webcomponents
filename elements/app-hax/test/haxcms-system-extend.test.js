@@ -4,7 +4,13 @@ import "../lib/v2/admin/haxcms-system-extend.js";
 /** a registry like GET /system/api/v1/plugins answers, with each case */
 function registry() {
   return [
-    { id: "outline", title: "Outline", enabled: true, required: true },
+    {
+      id: "outline",
+      title: "Outline",
+      enabled: true,
+      required: true,
+      tier: "system-core",
+    },
     { id: "log", title: "Log", enabled: true, locked: true },
     {
       id: "quick-poll",
@@ -20,7 +26,12 @@ function registry() {
       dependencies: ["comments-store@^0.9"],
       suggests: ["notify-editors"],
     },
-    { id: "comments-store", title: "Comment storage", enabled: false },
+    {
+      id: "comments-store",
+      title: "Comment storage",
+      enabled: false,
+      tier: "system-optional",
+    },
     { id: "notify-editors", title: "Notify editors", enabled: false },
     {
       id: "lti",
@@ -34,7 +45,13 @@ function registry() {
       enabled: false,
       dependencies: ["lti"],
     },
-    { id: "stripe", title: "Stripe", enabled: false, blocked: true },
+    {
+      id: "stripe",
+      title: "Stripe",
+      enabled: false,
+      blocked: true,
+      tier: "system-contrib",
+    },
   ].map((p) =>
     Object.assign({ status: p.enabled ? "active" : "available" }, p),
   );
@@ -195,6 +212,24 @@ describe("haxcms-system-extend: plugins", () => {
     el.discard();
     await el.updateComplete;
     expect(dirty).to.be.false;
+  });
+
+  it("labels the tiers: Core, Optional, Installed and Site", async () => {
+    const { el } = await make();
+    expect(el._tierLabel(p(el, "outline"))).to.equal(el.t.tierCore);
+    expect(el._tierLabel(p(el, "comments-store"))).to.equal(el.t.tierOptional);
+    expect(el._tierLabel(p(el, "stripe"))).to.equal(el.t.tierInstalled);
+    expect(el._tierLabel({ tier: "site" })).to.equal(el.t.tierSite);
+    const rows = [...el.shadowRoot.querySelectorAll("li.plugin")];
+    const optional = rows.filter((li) =>
+      [...li.querySelectorAll(".name .hax-ui-pill")].some(
+        (pill) => pill.textContent.trim() === el.t.tierOptionalShort,
+      ),
+    );
+    expect(optional.length).to.equal(1);
+    expect(optional[0].querySelector("code").textContent).to.equal(
+      "comments-store",
+    );
   });
 
   it("is accessible", async () => {

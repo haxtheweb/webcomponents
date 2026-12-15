@@ -48,6 +48,12 @@
     ],
     "advanced": [
       {
+        "property": "hashedAnswers",
+        "title": "Hide answers in the page",
+        "description": "Practice only. Saves each answer as a hash so it is not in the page source. Learners can still guess answers from a small set, so never use this for graded work. Saved answers show as dots in the editor; type a new answer to replace one.",
+        "inputMethod": "boolean"
+      },
+      {
         "property": "collapsible",
         "title": "Collapsible",
         "description": "Show this question as a row that opens and closes. Opening one closes the other collapsible questions beside it.",

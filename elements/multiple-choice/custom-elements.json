@@ -2882,6 +2882,107 @@
     },
     {
       "kind": "javascript-module",
+      "path": "lib/answer-hash.js",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "sha256Hex",
+          "parameters": [
+            {
+              "name": "text",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "SHA-256 of a string (UTF-8), as lowercase hex.",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          }
+        },
+        {
+          "kind": "function",
+          "name": "newAnswerSalt",
+          "description": "A new random salt (16 hex characters) for one saved answer.",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          }
+        },
+        {
+          "kind": "function",
+          "name": "answerHash",
+          "parameters": [
+            {
+              "name": "salt",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "answer",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "The saved form of an answer: sha256(\"<salt>:<answer>\"). The caller\nnormalizes the answer the same way when saving and when checking.",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          }
+        },
+        {
+          "kind": "variable",
+          "name": "HIDDEN_ANSWER_LABEL",
+          "type": {
+            "text": "string"
+          },
+          "default": "\"••••••\"",
+          "description": "what the editor shows in place of a saved answer it can't read back"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "sha256Hex",
+          "declaration": {
+            "name": "sha256Hex",
+            "module": "lib/answer-hash.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "newAnswerSalt",
+          "declaration": {
+            "name": "newAnswerSalt",
+            "module": "lib/answer-hash.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "answerHash",
+          "declaration": {
+            "name": "answerHash",
+            "module": "lib/answer-hash.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "HIDDEN_ANSWER_LABEL",
+          "declaration": {
+            "name": "HIDDEN_ANSWER_LABEL",
+            "module": "lib/answer-hash.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "lib/confetti-container.js",
       "declarations": [
         {
@@ -3027,6 +3128,39 @@
             },
             {
               "kind": "method",
+              "name": "processInput",
+              "parameters": [
+                {
+                  "name": "index"
+                },
+                {
+                  "name": "inputs"
+                },
+                {
+                  "name": "answers"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "QuestionElement",
+                "module": "lib/QuestionElement.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "haxpreProcessNodeToContent",
+              "parameters": [
+                {
+                  "name": "node"
+                }
+              ],
+              "description": "Save hashed answers in place of the plain ones. An answer the editor\nstill shows masked keeps its saved hash even with hashed mode off, so\nthe mask itself is never saved as an answer.",
+              "inheritedFrom": {
+                "name": "QuestionElement",
+                "module": "lib/QuestionElement.js"
+              }
+            },
+            {
+              "kind": "method",
               "name": "inactiveCase",
               "inheritedFrom": {
                 "name": "QuestionElement",
@@ -3129,6 +3263,18 @@
                 "name": "QuestionElement",
                 "module": "lib/QuestionElement.js"
               }
+            },
+            {
+              "kind": "field",
+              "name": "hashedAnswers",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Practice only: save each answer as sha256(\"<salt>:<answer>\") so it is\nnot in view-source (haxtheweb/issues#3501). Not for graded work.",
+              "default": "false",
+              "attribute": "hashed-answers",
+              "reflects": true
             },
             {
               "kind": "field",
@@ -3601,20 +3747,6 @@
             },
             {
               "kind": "method",
-              "name": "haxpreProcessNodeToContent",
-              "parameters": [
-                {
-                  "name": "node"
-                }
-              ],
-              "description": "HAX preprocess Node to Content hook",
-              "inheritedFrom": {
-                "name": "QuestionElement",
-                "module": "lib/QuestionElement.js"
-              }
-            },
-            {
-              "kind": "method",
               "name": "haxpreProcessInsertContent",
               "parameters": [
                 {
@@ -3885,25 +4017,6 @@
               "parameters": [
                 {
                   "name": "input"
-                }
-              ],
-              "inheritedFrom": {
-                "name": "QuestionElement",
-                "module": "lib/QuestionElement.js"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "processInput",
-              "parameters": [
-                {
-                  "name": "index"
-                },
-                {
-                  "name": "inputs"
-                },
-                {
-                  "name": "_answers"
                 }
               ],
               "inheritedFrom": {
@@ -4325,6 +4438,15 @@
               },
               "default": "null",
               "fieldName": "shortanswer"
+            },
+            {
+              "name": "hashed-answers",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Practice only: save each answer as sha256(\"<salt>:<answer>\") so it is\nnot in view-source (haxtheweb/issues#3501). Not for graded work.",
+              "default": "false",
+              "fieldName": "hashedAnswers"
             },
             {
               "name": "typeof",

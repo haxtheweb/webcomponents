@@ -35,6 +35,7 @@ import {
   HaxUiDialogTitlebarStyles,
   dialogClosedSound,
 } from "@haxtheweb/d-d-d/lib/HaxUiDialogFrame.js";
+import { haxcmsPluginTier } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSPluginTiers.js";
 import "./haxcms-system-plugin-page.js";
 
 /** a dependency reference may carry a version range: "comments-store@^1" */
@@ -152,9 +153,11 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
       on: "on",
       off: "off",
       version: "Version",
-      tier: "Installed in",
-      tierCore: "HAX core",
-      tierSystem: "This system",
+      tier: "Tier",
+      tierCore: "Core, required by HAX",
+      tierOptional: "Optional, shipped with HAXcms",
+      tierOptionalShort: "Optional",
+      tierInstalled: "Installed by an administrator",
       tierSite: "One site",
       unmet: "Waiting on",
       limited: "Limited here",
@@ -1458,14 +1461,18 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
     >`;
   }
 
+  /** Core, Optional, Installed or Site (shared with the site plugin screen) */
   _tierLabel(p) {
-    if (p.tier === "core" || p.tier === "system-core") {
-      return this.t.tierCore;
+    switch (haxcmsPluginTier(p.tier)) {
+      case "core":
+        return this.t.tierCore;
+      case "optional":
+        return this.t.tierOptional;
+      case "site":
+        return this.t.tierSite;
+      default:
+        return this.t.tierInstalled;
     }
-    if (String(p.tier || "").startsWith("site")) {
-      return this.t.tierSite;
-    }
-    return this.t.tierSystem;
   }
 
   _renderDetail(p) {
@@ -1588,6 +1595,16 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
                   >${b}</span
                 >`,
             )}
+            ${
+              haxcmsPluginTier(p.tier) === "optional"
+                ? html`<span
+                    class="hax-ui-pill"
+                    data-tone="muted"
+                    title="${this.t.tierOptional}"
+                    >${this.t.tierOptionalShort}</span
+                  >`
+                : nothing
+            }
           </span>
           <span class="hax-ui-pill" data-tone="${tone.tone}"
             >${
