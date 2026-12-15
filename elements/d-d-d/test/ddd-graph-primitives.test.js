@@ -239,6 +239,66 @@ describe("DDDViewport", () => {
     expect(box(target)).to.deep.equal([0, 0, 200, 100]);
   });
 
+  it("centres on a click on empty background when zoomed in (WCAG 2.5.7)", async () => {
+    const { target, vp } = await setup();
+    const fire = (type, x, y) =>
+      target.dispatchEvent(
+        new PointerEvent(type, {
+          pointerId: 7,
+          pointerType: "mouse",
+          button: 0,
+          clientX: x,
+          clientY: y,
+          bubbles: true,
+          composed: true,
+        }),
+      );
+    const r = target.getBoundingClientRect();
+    // at the fit box a click changes nothing
+    fire("pointerdown", r.left + 20, r.top + 20);
+    fire("pointerup", r.left + 20, r.top + 20);
+    expect(box(target)).to.deep.equal([0, 0, 200, 100]);
+    vp.zoomBy(2);
+    const before = box(target);
+    const point = vp._toSvg(r.left + 20, r.top + 20);
+    fire("pointerdown", r.left + 20, r.top + 20);
+    fire("pointerup", r.left + 20, r.top + 20);
+    const [x, y, w, h] = box(target);
+    expect(w).to.be.closeTo(before[2], 0.01);
+    expect(x + w / 2).to.be.closeTo(point.x, 0.01);
+    expect(y + h / 2).to.be.closeTo(point.y, 0.01);
+  });
+
+  it("leaves a click on something interactive in the svg to it", async () => {
+    const { target, vp } = await setup();
+    const link = document.createElementNS("http://www.w3.org/2000/svg", "a");
+    link.setAttribute("href", "#x");
+    const dot = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+    link.appendChild(dot);
+    target.appendChild(link);
+    vp.zoomBy(2);
+    const before = box(target);
+    const opts = {
+      pointerId: 8,
+      pointerType: "mouse",
+      button: 0,
+      clientX: 10,
+      clientY: 10,
+      bubbles: true,
+      composed: true,
+    };
+    target.dispatchEvent(new PointerEvent("pointerdown", opts));
+    dot.dispatchEvent(new PointerEvent("pointerup", opts));
+    expect(box(target)).to.deep.equal(before);
+    // and the option turns it off
+    const off = await setup({ clickToCenter: false });
+    off.vp.zoomBy(2);
+    const still = box(off.target);
+    off.target.dispatchEvent(new PointerEvent("pointerdown", opts));
+    off.target.dispatchEvent(new PointerEvent("pointerup", opts));
+    expect(box(off.target)).to.deep.equal(still);
+  });
+
   it("pans and reports each change", async () => {
     const { target, vp } = await setup();
     setTimeout(() => vp.panBy(10, -5));

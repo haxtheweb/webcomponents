@@ -1230,9 +1230,15 @@ export const DDDVariables = css`
 `;
 // global styles from the design system. Not a reset so much as how DDD likes to present defaults
 export const DDDGlobalStyles = css`
+  /* smooth in-page scrolling only for people who have not asked for less
+     motion; with it, Tab and skip links jump straight to their target */
+  @media (prefers-reduced-motion: no-preference) {
+    :root {
+      scroll-behavior: smooth;
+    }
+  }
   :root {
     color-scheme: light dark;
-    scroll-behavior: smooth;
     font-family: var(--ddd-font-primary);
     font-size: var(--ddd-theme-body-font-size);
     font-weight: var(--ddd-font-weight-regular);

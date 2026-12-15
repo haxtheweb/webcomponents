@@ -1396,6 +1396,24 @@ class SuperDaemon extends I18NMixin(SimpleColors) {
     }
     this.miniCancel();
   }
+  /**
+   * The wand popover (the toolbar Merlin and the getting started welcome)
+   * closes when keyboard focus moves to something outside it, as it does
+   * on a click away. Left open it sat over the page and covered the
+   * controls Tab moved to (WCAG 2.2 SC 2.4.11 Focus Not Obscured). Inline
+   * Merlin (/ in a text block) keeps focus in its own field, so it is
+   * left to its own handling.
+   */
+  focusAwayFromMiniMode(e) {
+    if (!this.mini || !this.wand || !this.opened) {
+      return;
+    }
+    const path = e.composedPath ? e.composedPath() : [];
+    if (path.includes(this)) {
+      return;
+    }
+    this.close();
+  }
   // if we cancel out of mini mode there's a lot of UX enhancements we can do for the end user
   miniCancel() {
     if (
@@ -1467,6 +1485,12 @@ class SuperDaemon extends I18NMixin(SimpleColors) {
           passive: true,
           signal: this.windowControllers2.signal,
         });
+        // focus moving away closes it the same way a click away does
+        globalThis.addEventListener(
+          "focusin",
+          this.focusAwayFromMiniMode.bind(this),
+          { signal: this.windowControllers2.signal },
+        );
       }
       this.shadowRoot.querySelector("super-daemon-ui").focusInput();
       // inline (/ in a text block): once placed, line the field up with

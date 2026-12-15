@@ -213,20 +213,24 @@ class SimpleFieldsTagList extends SimpleFieldsFieldBehaviors(SimpleColors) {
     this.removeAttribute("drag-focus");
     // sanity check we have text here; this HAS to have been set by
     if (JSON.parse(e.dataTransfer.getData("text"))) {
-      let tmp = JSON.parse(e.dataTransfer.getData("text"));
-      // ensure there is no duplicate value / term
-      this.tagList = [
-        ...this.tagList.filter((i) => {
-          if (i.term === tmp.term) {
-            return false;
-          }
-          return true;
-        }),
-      ];
-      let tagList = this.tagList;
-      tagList.push(tmp);
-      this.tagList = [...tagList];
+      this.addTag(JSON.parse(e.dataTransfer.getData("text")));
     }
+  }
+  /**
+   * Add a tag ({ term, color, ... }) to the list, replacing one with the
+   * same term. Dropping a dragged tag and placing a picked one (click or
+   * keyboard, WCAG 2.5.7) both come through here.
+   *
+   * @param {object} tag
+   */
+  addTag(tag) {
+    if (!tag || !tag.term) {
+      return;
+    }
+    this.tagList = [
+      ...this.tagList.filter((i) => i.term !== tag.term),
+      { ...tag },
+    ];
   }
   _handleKeydown(e) {
     if (

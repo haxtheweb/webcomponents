@@ -673,6 +673,33 @@ describe("SuperDaemon core behavior", () => {
     element.close();
   });
 
+  it("the wand popover closes when keyboard focus moves outside it (WCAG 2.4.11)", async () => {
+    const program = async () => [];
+    const target = document.createElement("button");
+    target.textContent = "anchor";
+    const elsewhere = document.createElement("button");
+    elsewhere.textContent = "elsewhere";
+    document.body.appendChild(target);
+    document.body.appendChild(elsewhere);
+    element.wandTarget = target;
+    await element.waveWand(["blocks", "/", {}, program, "Wand"], target);
+    // the focus listener is added on the frame after opening
+    await new Promise((r) => requestAnimationFrame(() => r()));
+    await new Promise((r) => requestAnimationFrame(() => r()));
+    expect(element.opened).to.equal(true);
+    // focus inside Merlin keeps it open
+    element.shadowRoot
+      .querySelector("super-daemon-ui")
+      .dispatchEvent(
+        new FocusEvent("focusin", { bubbles: true, composed: true }),
+      );
+    expect(element.opened).to.equal(true);
+    elsewhere.focus();
+    expect(element.opened).to.equal(false);
+    target.remove();
+    elsewhere.remove();
+  });
+
   it("waveWand uses full mode on mobile for page creation programs", async () => {
     let ran = null;
     const program = async (search) => {

@@ -660,6 +660,71 @@ describe("grade-book element", () => {
       expect(transfer.payload[0]).to.equal("text");
       expect(JSON.parse(transfer.payload[1]).color).to.equal("blue");
     });
+    it("pick and place: a click on a tag then a rubric cell adds it (WCAG 2.5.7)", async () => {
+      const el = await loadJsonBook();
+      await waitUntil(
+        () =>
+          el.shadowRoot.querySelector("simple-tag[role='button']") &&
+          el.shadowRoot.querySelector("simple-fields-tag-list"),
+        "tags and rubric cells render",
+        { timeout: 5000 },
+      );
+      const tag = el.shadowRoot.querySelector("simple-tag[role='button']");
+      const cell = el.shadowRoot.querySelector("simple-fields-tag-list");
+      await cell.updateComplete;
+      const before = cell.tagList.length;
+      expect(tag.getAttribute("aria-pressed")).to.equal("false");
+      tag.click();
+      await el.updateComplete;
+      expect(el.pickedTag.term).to.equal(tag.data.term);
+      expect(tag.getAttribute("aria-pressed")).to.equal("true");
+      expect(el.shadowRoot.querySelector("#gbannounce").textContent).to.contain(
+        tag.data.term,
+      );
+      cell.click();
+      await el.updateComplete;
+      expect(el.pickedTag).to.equal(null);
+      expect(cell.tagList.length).to.equal(before + 1);
+      expect(cell.tagList[cell.tagList.length - 1].term).to.equal(
+        tag.data.term,
+      );
+      // placing the same tag again does not duplicate it
+      tag.click();
+      cell.click();
+      await el.updateComplete;
+      expect(cell.tagList.length).to.equal(before + 1);
+    });
+    it("pick and place from the keyboard: Enter picks, Escape puts down, Enter in an empty cell field places", async () => {
+      const el = await loadJsonBook();
+      await waitUntil(
+        () => el.shadowRoot.querySelector("simple-tag[role='button']"),
+        "tags render",
+        { timeout: 5000 },
+      );
+      const tag = el.shadowRoot.querySelector("simple-tag[role='button']");
+      const cell = el.shadowRoot.querySelector("simple-fields-tag-list");
+      await cell.updateComplete;
+      const key = (target, k) =>
+        target.dispatchEvent(
+          new KeyboardEvent("keydown", {
+            key: k,
+            bubbles: true,
+            composed: true,
+            cancelable: true,
+          }),
+        );
+      key(tag, "Enter");
+      expect(el.pickedTag.term).to.equal(tag.data.term);
+      key(tag, "Escape");
+      expect(el.pickedTag).to.equal(null);
+      key(tag, " ");
+      const input = cell.shadowRoot.querySelector("input");
+      input.value = "";
+      key(input, "Enter");
+      await el.updateComplete;
+      expect(el.pickedTag).to.equal(null);
+      expect(cell.tagList.some((t) => t.term === tag.data.term)).to.equal(true);
+    });
     it("pickColor returns color names and wraps large indexes", async () => {
       const el = await loadJsonBook();
       expect(typeof el.pickColor(0)).to.equal("string");

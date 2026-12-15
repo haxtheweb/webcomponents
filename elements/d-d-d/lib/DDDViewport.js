@@ -13,6 +13,11 @@
  *
  * Input it handles, on the svg element:
  *   - drag (mouse, pen or one finger) pans
+ *   - when zoomed in, a click (or tap) on empty background centres the view
+ *     on that point: panning with a single pointer and no drag (WCAG 2.2
+ *     SC 2.5.7 Dragging Movements). A click on anything interactive inside
+ *     the svg (a link, a button, anything with a role or tabindex) is left
+ *     to it. Turn off with { clickToCenter: false }.
  *   - two finger pinch zooms around the fingers
  *   - Ctrl + wheel (Cmd + wheel on macOS, and trackpad pinch, which
  *     browsers report as Ctrl + wheel) zooms around the pointer. A plain
@@ -131,6 +136,8 @@ export class DDDViewport {
       step: Number(o.step) > 1 ? Number(o.step) : 1.25,
       panStep: Number(o.panStep) > 0 ? Number(o.panStep) : 0.1,
       onChange: typeof o.onChange === "function" ? o.onChange : null,
+      // click on empty background centres the view (WCAG 2.5.7)
+      clickToCenter: o.clickToCenter !== false,
     };
     this.svg = null;
     this.view = null;
@@ -350,6 +357,42 @@ export class DDDViewport {
     this._apply();
   }
 
+  /**
+   * Centre the view on a point in svg units, keeping the zoom.
+   * @param {{x: Number, y: Number}} point
+   */
+  centerOn(point) {
+    if (!this.view || !point) {
+      return;
+    }
+    this.panBy(
+      point.x - (this.view.x + this.view.width / 2),
+      point.y - (this.view.y + this.view.height / 2),
+    );
+  }
+
+  // a press on the svg's own background, not on something inside it that
+  // acts on a click
+  _isBackground(e) {
+    const path = typeof e.composedPath === "function" ? e.composedPath() : [];
+    for (const n of path) {
+      if (n === this.svg) {
+        return true;
+      }
+      if (
+        n &&
+        n.nodeType === 1 &&
+        (/^(a|button|input|select|textarea)$/i.test(n.localName) ||
+          n.hasAttribute("role") ||
+          n.hasAttribute("tabindex") ||
+          n.hasAttribute("href"))
+      ) {
+        return false;
+      }
+    }
+    return false;
+  }
+
   /** go back to the fit box */
   fit() {
     const box = this.options.fit || this._contentBox();
@@ -458,6 +501,18 @@ export class DDDViewport {
   }
 
   _up(e) {
+    const last = this._pointers.get(e.pointerId);
+    if (
+      e.type === "pointerup" &&
+      last &&
+      !this._dragging &&
+      this._pointers.size === 1 &&
+      this.options.clickToCenter !== false &&
+      this.scale > 1.001 &&
+      this._isBackground(e)
+    ) {
+      this.centerOn(this._toSvg(e.clientX, e.clientY));
+    }
     this._pointers.delete(e.pointerId);
     this._pinch = this._pointers.size === 2 ? this._pinchState() : null;
     if (this._pointers.size === 0) {

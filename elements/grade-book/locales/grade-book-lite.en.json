@@ -64,5 +64,9 @@
   "rosterCaption": "{students} students · {assignments} assignments",
   "gridInstructions": "Arrow keys move between grades, Enter opens grading",
   "totalScore": "Total score",
-  "lockTotalScore": "Lock total score"
+  "lockTotalScore": "Lock total score",
+  "tagPicked": "{tag} picked. Select a rubric cell, or press Enter in its field, to add it.",
+  "tagPlaced": "{tag} added to {cell}.",
+  "tagUnpicked": "{tag} put down.",
+  "tagsHelp": "Drag a tag onto a rubric cell, or select the tag and then the cell."
 }

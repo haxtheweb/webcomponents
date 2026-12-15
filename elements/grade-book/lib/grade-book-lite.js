@@ -153,6 +153,12 @@ class GradeBookLite extends UIRenderPieces(
       additionalCriteriaFeedbackHeading: "Additional Criteria feedback",
       yourTotalScore: "Your total Score",
       scoreOutOfPoints: "{score} / {points} pts",
+      tagPicked:
+        "{tag} picked. Select a rubric cell, or press Enter in its field, to add it.",
+      tagPlaced: "{tag} added to {cell}.",
+      tagUnpicked: "{tag} put down.",
+      tagsHelp:
+        "Drag a tag onto a rubric cell, or select the tag and then the cell.",
     };
     this.registerLocalization({
       context: this,
@@ -286,6 +292,8 @@ class GradeBookLite extends UIRenderPieces(
     return {
       ...super.properties,
       displayMode: { type: Number },
+      // the tag picked to place on a rubric cell (click / keyboard)
+      pickedTag: { type: Object, attribute: false },
       __pdfLoading: { type: Boolean },
       disabled: { type: Boolean, reflect: true },
       loading: { type: Boolean, reflect: true },
@@ -431,6 +439,7 @@ class GradeBookLite extends UIRenderPieces(
               ? html`
                   <grid-plate disable-responsive layout="1-1">
                     <div slot="col-1" class="tag-group">
+                      <p class="tags-help">${this.t.tagsHelp}</p>
                       <simple-fields-field
                         id="inputfilter"
                         @value-changed="${this.inputfilterChanged}"
@@ -477,11 +486,20 @@ class GradeBookLite extends UIRenderPieces(
                                           })
                                           .map(
                                             (term) =>
-                                              // @todo add support for keyboard based assignment of tag to criteria
                                               html`<simple-tag
                                                 draggable="true"
                                                 tabindex="0"
+                                                role="button"
+                                                aria-pressed="${
+                                                  this.pickedTag &&
+                                                  this.pickedTag.term ===
+                                                    term.term
+                                                    ? "true"
+                                                    : "false"
+                                                }"
                                                 @dragstart="${this.setDragTransfer}"
+                                                @click="${this.pickTag}"
+                                                @keydown="${this.pickTagKeydown}"
                                                 accent-color="${this.pickColor(i)}"
                                                 value="${term.term}"
                                                 .data="${term}"
@@ -526,6 +544,8 @@ class GradeBookLite extends UIRenderPieces(
                                       <td>
                                         <simple-fields-tag-list
                                           style="background-color:transparent;"
+                                          @click="${this.placeTag}"
+                                          @keydown="${this.placeTagKeydown}"
                                           data-criteria="${rubric.criteria}"
                                           label="${cat}"
                                         ></simple-fields-tag-list>
