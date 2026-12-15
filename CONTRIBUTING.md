@@ -431,8 +431,8 @@ Invariant (WCAG 2.2 SC 2.4.11): a control that gets keyboard focus on a HAXcms s
 
 - **How themes keep it**: `HAXCMSLitElementTheme` watches keyboard focus (`lib/core/utils/FocusNotObscured.js`). When a focused control lands under such a box, it scrolls the nearest scrolling box, then the next one out, until the control clears it. A theme built on the base class gets this without code of its own. Signed in, the skip link shows below the editor's top bar.
 - **What runs**: `scripts/focus-obscured-check.mjs` opens the haxcms-elements demo site in every theme from `lib/themes.json`, at 1280px and 390px, presses Tab through the page and samples five points in each focused control. A point is covered when what is on top there draws something (a transparent band does not count) and sits in a fixed or sticky box that does not hold the control. All five covered fails. Controls drawn off screen (a closed off-canvas menu) are listed as advisory.
-- **Run locally**: `yarn test:focus-obscured` (`--themes a,b`, `--page <slug>`, `--tabs <n>`, `--json <file>`, `--shots <dir>` for a screenshot of each failure, `--chrome <path>`). Exit 1 means a control was hidden.
-- **CI**: the `focus-obscured` workflow runs on pull requests touching themes, haxcms-elements, Merlin, app-hax or DDD, and weekly.
+- **Run locally**: `yarn test:focus-obscured` (`--themes a,b`, `--page <slug>`, `--tabs <n>`, `--json <file>`, `--shots <dir>` for a screenshot of each failure, `--motion` for smooth scrolling, `--shard i/n`, `--chrome <path>`). Outside requests are aborted. Exit 1 means a control was hidden.
+- **CI**: the `focus-obscured` workflow runs on pull requests touching themes, haxcms-elements, Merlin, app-hax or DDD, and weekly, split across four jobs.
 
 ### Lerna
 

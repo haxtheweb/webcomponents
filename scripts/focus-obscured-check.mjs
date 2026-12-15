@@ -31,6 +31,7 @@
  *   node scripts/focus-obscured-check.mjs --tabs 120 --page welcome
  *   node scripts/focus-obscured-check.mjs --json out.json --shots /tmp/fo
  *   node scripts/focus-obscured-check.mjs --motion               smooth scrolling on
+ *   node scripts/focus-obscured-check.mjs --shard 2/4             every 4th theme from the 2nd
  *   node scripts/focus-obscured-check.mjs --chrome /usr/bin/google-chrome
  *
  * Exit 1 when a focused control is entirely obscured in any theme, 0
@@ -68,7 +69,15 @@ const themes = arg(
     .join(","),
 )
   .split(",")
-  .filter((t) => /^[a-z0-9-]+$/.test(t));
+  .filter((t) => /^[a-z0-9-]+$/.test(t))
+  // --shard i/n: every nth theme starting at the ith (1-based), so CI can
+  // split the run across parallel jobs
+  .filter((_t, i) => {
+    const m = /^(\d+)\/(\d+)$/.exec(arg("shard", "1/1"));
+    const n = m ? Number(m[2]) : 1;
+    const k = m ? Number(m[1]) - 1 : 0;
+    return i % n === k;
+  });
 const page = arg("page", "welcome");
 const tabs = Number(arg("tabs", "80"));
 const executablePath = arg("chrome", undefined);
@@ -228,6 +237,12 @@ async function checkTheme(browser, base, theme, size) {
     // reduced motion (the default run asks for reduced motion)
     reducedMotion: motion ? "no-preference" : "reduce",
   });
+  // only this checkout is served: outside requests (demo media, avatars)
+  // are aborted so the page settles fast and the same way every run
+  await context.route(
+    (url) => url.hostname !== "localhost",
+    (route) => route.abort(),
+  );
   const tab = await context.newPage();
   const result = { theme, size: size.name, obscured: [], offscreen: [] };
   try {
