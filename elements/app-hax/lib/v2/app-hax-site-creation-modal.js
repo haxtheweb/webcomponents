@@ -110,6 +110,10 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
     this.isCreating = false;
     this._suit = "";
     this._traveler = null;
+    // today's remix while he is hovered on their head (remixTraveler)
+    this._mix = null;
+    this._mixTints = [];
+    this._stopRemix = null;
     this.creationProgress = 0;
     this.errorMessage = "";
     this.showConfetti = false;
@@ -149,6 +153,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
       // fades as the Future Traveler lowers onto their head, "on" he is on
       _suit: { type: String, state: true },
       _traveler: { type: Object, state: true },
+      _mix: { type: Array, state: true },
       creationProgress: { type: Number },
       errorMessage: { type: String },
       showConfetti: { type: Boolean },
@@ -598,6 +603,12 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
         .hat-avatar[data-suit="arriving"] .traveler .ft-eyes {
           animation: hax-traveler-see 0.5s ease-out 1.7s both;
         }
+        /* lit on their head he is an easter egg: hover plays his era's
+           motion, click replays the sound he arrived with */
+        .hat-avatar[data-suit="on"] .traveler {
+          pointer-events: auto;
+          cursor: pointer;
+        }
         .hat-avatar[data-suit="on"] .traveler .ft-eyes {
           filter: brightness(1.45)
             drop-shadow(0 0 1px var(--ddd-theme-default-white, #ffffff));
@@ -819,6 +830,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
 
   disconnectedCallback() {
     clearTimeout(this._suitTimer);
+    this._travelerRest();
     globalThis.removeEventListener(AVATAR_EVENT, this._onAvatarChanged);
     super.disconnectedCallback();
   }
@@ -979,6 +991,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
     this.creationCancelled = false;
     this.siteUrl = "";
     clearTimeout(this._suitTimer);
+    this._travelerRest();
     this._suit = "";
     this._traveler = null;
 
@@ -2138,9 +2151,18 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
     // the era setting (HAX_TRAVELER_ERA_KEY in hax-future-traveler-mark)
     const era = readPreference("hax.travelerEra", "now") || "now";
     try {
-      const { futureTraveler } =
+      const eras =
         await import("@haxtheweb/hax-network-bar/lib/hax-future-traveler.js");
-      this._traveler = futureTraveler(era);
+      // his hover motions, the same ones he has in the network bar
+      if (this.shadowRoot && eras.HaxFutureTravelerStyles.styleSheet) {
+        this.shadowRoot.adoptedStyleSheets = [
+          ...this.shadowRoot.adoptedStyleSheets,
+          eras.HaxFutureTravelerStyles.styleSheet,
+        ];
+      }
+      this._eras = eras;
+      this._travelerEra = era;
+      this._traveler = eras.futureTraveler(era);
     } catch {
       // without the art the hat simply stays
       this._suit = "";
@@ -2156,6 +2178,54 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
       },
       still ? 0 : 2200,
     );
+  }
+
+  /**
+   * An easter egg once he is on their head and lit: hover him and he plays
+   * his era's own hover motion, as he does in the network bar (today
+   * remixes the eras a block at a time, then lands lit). With reduced
+   * motion nothing moves; today's bulb still lights while hovered (CSS).
+   */
+  _travelerHover() {
+    if (
+      this._suit !== "on" ||
+      this._stopRemix ||
+      this._travelerEra !== "now" ||
+      !this._eras ||
+      (globalThis.matchMedia &&
+        globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches)
+    ) {
+      return;
+    }
+    this._stopRemix = this._eras.remixTraveler(
+      (cells, tints) => {
+        this._mix = cells;
+        this._mixTints = tints;
+      },
+      () => {
+        this._mix = null;
+        this._stopRemix = null;
+      },
+    );
+  }
+
+  /** the pointer left him (or the dialog reset): back to his era */
+  _travelerRest() {
+    if (this._stopRemix) {
+      this._stopRemix();
+    }
+    this._stopRemix = null;
+    this._mix = null;
+  }
+
+  /**
+   * Click him once he is lit and he plays the sound he made arriving,
+   * as often as you like; the era he is in never changes from here.
+   */
+  _travelerChime() {
+    if (this._suit === "on" && store.appEl && store.appEl.playSound) {
+      store.appEl.playSound("success");
+    }
   }
 
   /**
@@ -2194,8 +2264,18 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
         }
         ${
           suit
-            ? html`<div class="traveler" aria-hidden="true">
-                ${this._traveler}
+            ? html`<div
+                class="traveler ${suit === "on" ? "ft-host" : ""}"
+                aria-hidden="true"
+                @mouseenter="${this._travelerHover}"
+                @mouseleave="${this._travelerRest}"
+                @click="${this._travelerChime}"
+              >
+                ${
+                  this._mix && this._eras
+                    ? this._eras.futureTravelerMix(this._mix, this._mixTints)
+                    : this._traveler
+                }
               </div>`
             : ""
         }

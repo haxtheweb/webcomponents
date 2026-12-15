@@ -655,6 +655,74 @@ export function futureTravelerMix(cells = [], tints = []) {
 }
 
 /**
+ * Today's hover: remix the eras he has been to a block at a time, like
+ * turning a puzzle cube, then bring every block back to today, row by row.
+ * No more than three blocks change a second and nothing flashes. Every
+ * place he is drawn as today shares this, so he hovers the same anywhere.
+ * @param {Function} show called with (cells, tints) for futureTravelerMix,
+ *   first right away (all today) and then at every turn
+ * @param {Function} done called once he has landed back on today
+ * @returns {Function} stops the remix where it is (done is not called)
+ */
+export function remixTraveler(show, done) {
+  const n = HAX_TRAVELER_REMIX_GRID;
+  const ids = HAX_TRAVELER_ERAS.map((e) => e.id).filter((id) => id !== "now");
+  const tints = Object.keys(HAX_TRAVELER_PILLAR_TINTS);
+  const pick = (list) => list[Math.floor(Math.random() * list.length)];
+  const cells = Array.from({ length: n * n }, (_, i) => i);
+  let steps = 5 + Math.floor(Math.random() * 4);
+  let row = 0;
+  let timer = null;
+  let mix = cells.map(() => "now");
+  const mixTints = cells.map(() => pick(tints));
+  const set = (which, era) => {
+    mix = [...mix];
+    which.forEach((i) => {
+      mix[i] = era;
+    });
+    show(mix, mixTints);
+  };
+  const tick = () => {
+    if (steps-- > 0) {
+      const k = Math.floor(Math.random() * n);
+      const turn = Math.random();
+      if (turn < 0.2) {
+        set(
+          cells.filter((i) => Math.floor(i / n) === k),
+          pick(ids),
+        );
+      } else if (turn < 0.35) {
+        set(
+          cells.filter((i) => i % n === k),
+          pick(ids),
+        );
+      } else {
+        set([pick(cells)], pick(ids));
+      }
+      timer = globalThis.setTimeout(tick, 380);
+      return;
+    }
+    if (row < n) {
+      set(
+        cells.filter((i) => Math.floor(i / n) === row),
+        "now",
+      );
+      row++;
+      timer = globalThis.setTimeout(tick, 340);
+      return;
+    }
+    timer = null;
+    done();
+  };
+  show(mix, mixTints);
+  timer = globalThis.setTimeout(tick, 250);
+  return () => {
+    globalThis.clearTimeout(timer);
+    timer = null;
+  };
+}
+
+/**
  * Styles. The svg takes --future-traveler-size. Put the class ft-glitch on
  * its host for a moment to tear between two eras (the host swaps the era
  * halfway through); hover or focus on a host with class ft-host runs each

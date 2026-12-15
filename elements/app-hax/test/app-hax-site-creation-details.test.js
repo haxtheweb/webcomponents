@@ -110,6 +110,47 @@ describe("AppHaxSiteCreationModal creating step", () => {
     await el._suitUp();
     expect(el._suit).to.equal("arriving");
   });
+
+  it("is a hover-and-click easter egg once he is lit on their head", async () => {
+    const el = await fixture(
+      html`<app-hax-site-creation-modal></app-hax-site-creation-modal>`,
+    );
+    el.currentStep = 3;
+    await el._suitUp();
+    el._suit = "on";
+    el._travelerEra = "now";
+    await el.updateComplete;
+    const traveler = el.shadowRoot.querySelector(".hat-avatar .traveler");
+    expect(traveler.classList.contains("ft-host")).to.equal(true);
+    expect(getComputedStyle(traveler).pointerEvents).to.equal("auto");
+    // today remixes the eras a block at a time, the same as the network bar
+    traveler.dispatchEvent(new MouseEvent("mouseenter"));
+    expect(el._mix).to.have.length(9);
+    await waitUntil(
+      () => el._mix && el._mix.some((e) => e !== "now"),
+      "no block ever changed era",
+      { timeout: 4000 },
+    );
+    await el.updateComplete;
+    expect(
+      traveler.querySelector("svg.future-traveler").getAttribute("data-era"),
+    ).to.equal("remix");
+    traveler.dispatchEvent(new MouseEvent("mouseleave"));
+    await el.updateComplete;
+    expect(el._mix).to.equal(null);
+    expect(
+      traveler.querySelector("svg.future-traveler").getAttribute("data-era"),
+    ).to.equal("now");
+    // click replays the sound he arrived with, and never changes his era
+    const played = [];
+    const appEl = store.appEl;
+    store.appEl = { playSound: (s) => played.push(s) };
+    traveler.click();
+    traveler.click();
+    store.appEl = appEl;
+    expect(played).to.deep.equal(["success", "success"]);
+    expect(el._travelerEra).to.equal("now");
+  });
 });
 
 describe("AppHaxSiteCreationModal pure logic", () => {
