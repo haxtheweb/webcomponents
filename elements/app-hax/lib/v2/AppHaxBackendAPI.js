@@ -228,6 +228,27 @@ const APP_HAX_SYSTEM_CALL_ALIASES = {
     // this signal is present before advertising the call as available.
     requiresAppSettingsFlag: "haxiamAddUserAccess",
   },
+  // Where a new site goes (haxtheweb/issues#3422): the Waypoints this
+  // person, install and Kit allow, and the supplier jobs that set them up.
+  // Only a backend that offers Waypoints (HAXiam) sends the `waypoints` flag
+  // in its connection settings; without it the create dialog shows none.
+  // Contract: lib/v2/app-hax-waypoints.js
+  getSiteWaypoints: {
+    operationId: "getSiteWaypoints",
+    method: "GET",
+    requiresAppSettingsFlag: "waypoints",
+  },
+  startWaypointJob: {
+    operationId: "startWaypointJob",
+    method: "POST",
+    requiresAppSettingsFlag: "waypoints",
+  },
+  getWaypointJob: {
+    operationId: "getWaypointJob",
+    method: "GET",
+    pathParams: ["jobId"],
+    requiresAppSettingsFlag: "waypoints",
+  },
 };
 // this element will manage all connectivity to the backend
 // this way everything is forced to request through calls to this
