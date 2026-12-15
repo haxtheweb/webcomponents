@@ -1187,6 +1187,11 @@ ${loader.styles}
       border-bottom: 1px solid var(--hax-ui-line);
     }
 
+    /* the phone menu for the demo header; wide screens show it all */
+    .details-toggle {
+      display: none;
+    }
+
     .demo-title {
       font-family: var(--ddd-font-mono, monospace);
       font-size: 18px;
@@ -1535,6 +1540,41 @@ ${loader.styles}
         padding: var(--ddd-spacing-4, 16px) var(--ddd-spacing-4, 16px) var(--hax-ui-gap-lg);
       }
 
+      /* folded: one row, the menu button; the bar above already names the
+         component */
+      .details-toggle {
+        display: flex;
+        align-items: center;
+        gap: var(--hax-ui-gap);
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      .details-toggle svg {
+        width: 20px;
+        height: 20px;
+        flex: none;
+        fill: currentColor;
+      }
+
+      .details-toggle .details-chevron {
+        margin-left: auto;
+        transition: transform 0.2s ease;
+      }
+
+      .details-toggle[aria-expanded='true'] .details-chevron {
+        transform: rotate(180deg);
+      }
+
+      .demo-header.details-folded {
+        padding-top: var(--hax-ui-gap-md);
+        padding-bottom: var(--hax-ui-gap-md);
+      }
+
+      .demo-header.details-folded > :not(.details-toggle) {
+        display: none;
+      }
+
       .snippets {
         grid-template-columns: minmax(0, 1fr) auto;
       }
@@ -1565,6 +1605,12 @@ ${loader.styles}
 
       .demo-frame {
         height: 80vh;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .details-toggle .details-chevron {
+          transition: none;
+        }
       }
 
       .docs-pane,
@@ -1619,7 +1665,7 @@ ${loader.markup}
         <p class="appearance-heading" id="appearanceHeading">Appearance of everything below</p>
         <simple-fields-field class="hax-ui-simple-field compact" id="systemSelect" type="select" label="Design system"></simple-fields-field>
         <hax-palette-picker id="palettePicker" label="Palette"></hax-palette-picker>
-        <p class="appearance-note">Applies to the gallery and the demo, the way a HAXcms site applies a design system and palette. In the HAXcms demo it changes the site, and the demo keeps only its theme picker. The link keeps your choice.</p>
+        <p class="appearance-note">Applies to the gallery and the demo, the way a HAXcms site applies a design system and palette. In the HAXcms demo it changes the site; pick the site's theme in the demo's Site Settings. The link keeps your choice.</p>
         <button class="hax-ui-btn" id="appearanceReset">Reset to DDD</button>
       </div>
     </div>
@@ -1688,7 +1734,14 @@ ${loader.markup}
     <!-- Main content area -->
     <main class="main-content" id="main" tabindex="-1">
       <header class="demo-header hidden" id="demoHeader">
-        <div>
+        <!-- phones: install, import, actions and views fold into this menu so
+             the demo starts near the top of the screen -->
+        <button class="hax-ui-btn details-toggle" id="detailsToggle" aria-expanded="false" aria-controls="demoHeader">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+          <span class="details-toggle-label">Details and options</span>
+          <svg class="details-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+        </button>
+        <div class="demo-heading">
           <h2 class="demo-title" id="demoTitle">Component</h2>
           <p class="demo-description" id="demoDescription">Select a component to view its demo and documentation</p>
         </div>
@@ -1802,8 +1855,24 @@ ${loader.markup}
       return src + (src.indexOf('?') === -1 ? '?' : '&') + params.toString();
     }
 
+    // The HAXcms demo signs itself in and re-reads site.json fresh, which
+    // drops a look the gallery put on the site in memory before then. The
+    // demo page applies ?palette= and ?designSystem= to every site.json it
+    // loads, so the gallery's Appearance goes in the address too (and with
+    // it, Open in new tab keeps the look).
+    function withLook(src) {
+      if (!currentComponent || currentComponent.name !== PLATFORM_DEMO) {
+        return src;
+      }
+      const url = new URL(src, document.baseURI);
+      ['palette', 'designSystem'].forEach(key => url.searchParams.delete(key));
+      if (appearance.palette) url.searchParams.set('palette', appearance.palette);
+      if (appearance.system) url.searchParams.set('designSystem', appearance.system);
+      return src.split('?')[0] + url.search;
+    }
+
     function loadDemo(src) {
-      src = withGoggles(src);
+      src = withLook(withGoggles(src));
       translateBtn.setAttribute('aria-pressed', String(goggles === 'translate' && !!currentComponent && currentComponent.name === PLATFORM_DEMO));
       stage.classList.add('is-loading');
       clearTimeout(stageTimer);
@@ -2321,6 +2390,21 @@ ${loader.markup}
     const mainContent = document.querySelector('.main-content');
     const galleryContainer = document.querySelector('.gallery-container');
     const railResizer = document.getElementById('railResizer');
+    // phones fold the demo header (install, import, actions, views) into one
+    // menu row so the demo starts near the top; the reader's choice holds
+    // from one component to the next
+    const detailsToggle = document.getElementById('detailsToggle');
+    let detailsOpen = false;
+    function syncDetails() {
+      demoHeader.classList.toggle('details-folded', phone.matches && !detailsOpen);
+      detailsToggle.setAttribute('aria-expanded', String(!phone.matches || detailsOpen));
+    }
+    detailsToggle.addEventListener('click', () => {
+      detailsOpen = !detailsOpen;
+      syncDetails();
+    });
+    phone.addEventListener('change', syncDetails);
+    syncDetails();
     // the reader's rail width and collapsed state, kept per browser. Storage
     // can be missing or throw (private modes, sandboxed frames): then the
     // rail just starts at its default.
@@ -2600,7 +2684,8 @@ ${loader.markup}
     let appearanceTouched = !appearanceIsDefault();
     // The HAXcms demo carries its own appearance switcher above the site.
     // In the gallery the gallery's Appearance is the one in charge: the
-    // switcher keeps only its theme picker, and the gallery's pick goes on
+    // switcher sits out of sight with its bar gone (quietFrameNetworkBar),
+    // set to its theme picker only, and the gallery's pick goes on
     // the demo site through it, the way HAXcms applies a look (the site's
     // theme settings), not by restyling the frame from outside.
     function applyToSwitcher(doc, win) {
@@ -2641,8 +2726,57 @@ ${loader.markup}
       summarize();
       applyTo(document, globalThis);
       applyToFrame();
+      if (currentComponent && currentDemoPath) {
+        newTabBtn.href = withLook(withGoggles(currentDemoPath));
+      }
       updateUrlForCurrentDemo();
     }
+    // Framed in the gallery, a demo leaves out its own HAX network bar: the
+    // gallery already has one, and two stacked bars crowd the demo (most on
+    // phones). The HAXcms demo's bar and a site's placed bar both go; the
+    // page itself is untouched, so Open in new tab still shows the bar. Only
+    // the network bar's own demo keeps it, since the bar is what it shows.
+    // The appearance switcher slotted into the HAXcms demo's bar is how the
+    // gallery's Appearance reaches the site, so it stays on the page, out of
+    // sight (the demo's Site Settings still has Appearance for its theme).
+    function quietFrameNetworkBar() {
+      if (!currentComponent || currentComponent.name === 'hax-network-bar') return;
+      let doc = null;
+      try {
+        doc = demoFrame.contentDocument;
+      } catch (e) {
+        return;
+      }
+      if (!doc || !doc.body) return;
+      let held = null;
+      const tuck = () => {
+        const bars = doc.querySelectorAll('body > hax-network-bar');
+        if (!bars.length) return;
+        bars.forEach(bar => {
+          const kept = bar.querySelectorAll(':scope > [slot]');
+          if (kept.length) {
+            if (!held) {
+              held = doc.createElement('div');
+              held.hidden = true;
+              held.dataset.galleryHeld = '';
+              doc.body.appendChild(held);
+            }
+            kept.forEach(child => {
+              child.removeAttribute('slot');
+              held.appendChild(child);
+            });
+          }
+          // the demo's bar clears the room it kept above the editor bar as
+          // it goes; a placed bar leaves its height behind, so clear it here
+          bar.remove();
+        });
+        doc.documentElement.style.removeProperty('--haxcms-top-offset');
+      };
+      tuck();
+      // the site builder places a bar later for a site that asks for one
+      new doc.defaultView.MutationObserver(tuck).observe(doc.body, { childList: true });
+    }
+    demoFrame.addEventListener('load', quietFrameNetworkBar);
     demoFrame.addEventListener('load', applyToFrame);
     systemSelect.itemsList = [{ text: 'DDD (default)', value: '' }].concat(
       DESIGN_SYSTEMS.map(d => ({ text: d.title, value: d.name }))
