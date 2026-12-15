@@ -1885,7 +1885,7 @@
     {
       "tag": "geo-player",
       "title": "Geo Player",
-      "description": "Plays map data files (KMZ, KML, later GeoJSON and GPX) from a site Placeholder release (haxtheweb/issues#3528): the attributes below are the element's lasting front-end API, so content written now (by authors or by migration scripts) keeps working when the map viewer lands. Until then it shows th...",
+      "description": "Plays map data files (KMZ, KML, later GeoJSON and GPX) from a site The attributes below are the element's lasting front-end API (haxtheweb/issues#3528), so content written now (by authors or by migration scripts) keeps working when the map view lands. A KMZ or KML is read in the browser and its p...",
       "package": "@haxtheweb/geo-player",
       "import": "@haxtheweb/geo-player/geo-player.js",
       "type": "element",
@@ -6983,6 +6983,16 @@
       "description": "Edits one region where it sits (haxtheweb/issues#3408): its records for the page in view, each as a HAX body in the region's own place, with its name, where it shows and its order, plus adding and removing records. Save writes every change through the site API's entity record routes (@site/saveEn...",
       "package": "@haxtheweb/haxcms-elements",
       "import": "@haxtheweb/haxcms-elements/lib/core/micros/site-region-editor.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
+      "tag": "site-remix-button",
+      "title": "",
+      "description": "\"Remix with HAX\": a link that opens a copy of this site in Make, HAX in the browser (browser.hax.cloud ?remix=<site address>), where the visitor confirms before anything is made (haxtheweb/issues#2743). The remix-button plugin places it in a footer region of each site it is turned on for. Invaria...",
+      "package": "@haxtheweb/haxcms-elements",
+      "import": "@haxtheweb/haxcms-elements/lib/ui-components/site/site-remix-button.js",
       "type": "element",
       "haxCapable": false,
       "tags": []
