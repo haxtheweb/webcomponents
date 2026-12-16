@@ -1,4 +1,4 @@
-import { fixture, expect, html } from "@open-wc/testing";
+import { fixture, expect, html, waitUntil } from "@open-wc/testing";
 
 import { A11yCollapse } from "../a11y-collapse.js";
 
@@ -975,8 +975,7 @@ describe("a11y-collapse tooltip interaction", () => {
     expect(tooltip._showing).to.be.true;
     iconButton.dispatchEvent(new MouseEvent("mouseleave"));
     // the tooltip waits a moment so the pointer can reach it (WCAG 1.4.13)
-    await new Promise((resolve) => setTimeout(resolve, 200));
-    expect(tooltip._showing).to.be.false;
+    await waitUntil(() => !tooltip._showing, "tooltip closes after the grace");
     expect(tipDiv.classList.contains("hidden")).to.be.true;
     expect(tipDiv.classList.contains("fade-in-animation")).to.be.false;
   });
@@ -996,13 +995,14 @@ describe("a11y-collapse tooltip interaction", () => {
     });
     watch.observe(tipDiv, { attributes: true, attributeFilter: ["class"] });
     iconButton.dispatchEvent(new MouseEvent("mouseleave"));
-    await new Promise((resolve) => setTimeout(resolve, 200));
+    await waitUntil(() => !tooltip._showing, "tooltip closes after the grace");
     watch.disconnect();
-    expect(tooltip._showing).to.be.false;
     expect(exitPlayed).to.be.true;
-    // allow the animation timers to settle before checking the final state
-    await new Promise((resolve) => setTimeout(resolve, 650));
-    expect(tipDiv.classList.contains("hidden")).to.be.true;
+    // the exit animation finishes, then the tooltip is hidden
+    await waitUntil(
+      () => tipDiv.classList.contains("hidden"),
+      "tooltip hidden after its exit animation",
+    );
   });
 
   it("shows the tooltip on focus and hides it on blur", async () => {

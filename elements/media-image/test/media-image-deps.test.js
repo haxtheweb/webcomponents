@@ -1,4 +1,4 @@
-import { fixture, expect, html, aTimeout } from "@open-wc/testing";
+import { fixture, expect, html, aTimeout, waitUntil } from "@open-wc/testing";
 import { LitElement } from "lit";
 import "../media-image.js";
 import { DDDPulseEffectSuper } from "@haxtheweb/d-d-d/d-d-d.js";
@@ -816,8 +816,7 @@ describe("media-image shared toolchain", () => {
       expect(tip._showing).to.be.true;
       target.dispatchEvent(new Event("mouseleave"));
       // a short grace period lets the pointer reach the tooltip (1.4.13)
-      await aTimeout(200);
-      expect(tip._showing).to.be.false;
+      await waitUntil(() => !tip._showing, "tooltip closes after the grace");
       target.dispatchEvent(new Event("blur"));
       await aTimeout(50);
     });
