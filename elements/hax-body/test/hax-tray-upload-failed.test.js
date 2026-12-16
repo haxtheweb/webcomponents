@@ -55,3 +55,22 @@ describe("hax-tray-upload failed upload toast", () => {
     expect(message).to.not.contain(el.t.uploadServerUnreachable);
   });
 });
+
+describe("hax-tray-upload image batch order", () => {
+  it("keeps the order the files were dropped in, however uploads finish", async () => {
+    // haxtheweb/issues#3542 D4: green then blue made a gallery of blue, green
+    const el = await fixture(html`<hax-tray-upload></hax-tray-upload>`);
+    const green = { name: "green.png", size: 10 };
+    const blue = { name: "blue.png", size: 20 };
+    const again = { name: "green.png", size: 10 };
+    el.__imageBatchOrder = [green, blue, again].map((f) => el._batchKey(f));
+    // uploads report back blue first, then the two greens (one wrapped)
+    el.__imageBatch = [
+      { url: "b", key: el._batchKey({ _file: blue, name: "blue.png" }) },
+      { url: "g1", key: el._batchKey(green) },
+      { url: "g2", key: el._batchKey(again) },
+    ];
+    el._orderImageBatch();
+    expect(el.__imageBatch.map((i) => i.url)).to.deep.equal(["g1", "b", "g2"]);
+  });
+});

@@ -96,6 +96,30 @@ describe("site template provider", () => {
       .forEach((c) => expect(c.params.type).to.equal("template"));
   });
 
+  it("asks each scope once on load, then again after a change (haxtheweb/issues#3542)", async () => {
+    let items = [{ id: "t1", title: "Hero", metadata: {} }];
+    answer = (name, params) => ({
+      status: 200,
+      data: { items: params.scope === "site" ? items : [], total: 1 },
+    });
+    const provider = createSiteTemplateProvider(labels);
+    expect((await provider.list()).map((t) => t.id)).to.deep.equal(["t1"]);
+    // one list per scope: the scope check's answer is the list
+    const lists = () =>
+      calls.filter((c) => c.name === TEMPLATE_OPERATIONS.list).length;
+    expect(lists()).to.equal(2);
+    calls
+      .filter((c) => c.name === TEMPLATE_OPERATIONS.list)
+      .forEach((c) => expect(c.params.limit).to.equal(500));
+    // a later list asks again, so a template saved since shows
+    items = [...items, { id: "t2", title: "Footer", metadata: {} }];
+    expect((await provider.list()).map((t) => t.id)).to.deep.equal([
+      "t1",
+      "t2",
+    ]);
+    expect(lists()).to.equal(4);
+  });
+
   it("save sends the record as the body and the scope in the address", async () => {
     answer = () => ({ status: 201, data: { id: "template-1" } });
     const provider = createSiteTemplateProvider(labels);

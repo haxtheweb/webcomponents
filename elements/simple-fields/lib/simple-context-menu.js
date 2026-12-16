@@ -985,13 +985,67 @@ class SimpleContextMenu extends DDD {
           this._hoverPin();
           return;
         }
+        const onOwnAnchor = this._pointOnAnchor(e.clientX, e.clientY);
         this.close();
+        // a click on another menu's trigger (the next card's options)
+        // opens that menu in the same click, not only this one's closing
+        if (!onOwnAnchor) {
+          const trigger = this._menuTriggerAt(e.clientX, e.clientY);
+          if (trigger) {
+            trigger.click();
+          }
+        }
         return;
       }
     }
     if (this._hoverOpened) {
       this._hoverPin();
     }
+  }
+
+  /**
+   * The menu trigger (an element that opens a popup) under a point once
+   * this menu's backdrop is gone, through open shadow roots; null when the
+   * point is on anything else.
+   * @param {number} x
+   * @param {number} y
+   * @returns {HTMLElement|null}
+   */
+  _menuTriggerAt(x, y) {
+    const doc = globalThis.document;
+    if (!doc || typeof doc.elementFromPoint !== "function") {
+      return null;
+    }
+    let el = doc.elementFromPoint(x, y);
+    while (el && el.shadowRoot && el.shadowRoot.elementFromPoint) {
+      const inner = el.shadowRoot.elementFromPoint(x, y);
+      if (!inner || inner === el) {
+        break;
+      }
+      el = inner;
+    }
+    const opensPopup = (node) => {
+      const popup =
+        node.getAttribute("aria-haspopup") ||
+        node.getAttribute("button-haspopup");
+      return !!popup && popup !== "false";
+    };
+    let node = el;
+    for (let i = 0; node && i < 12; i++) {
+      if (node.nodeType === 1 && opensPopup(node)) {
+        // the host of a button that opens a popup handles the click
+        const host =
+          node.getRootNode && node.getRootNode().host
+            ? node.getRootNode().host
+            : null;
+        return host && opensPopup(host) ? host : node;
+      }
+      node =
+        node.parentNode && node.parentNode.nodeType === 11
+          ? node.parentNode.host
+          : node.parentNode;
+    }
+    return null;
   }
 
   _pointOnAnchor(x, y) {

@@ -731,3 +731,39 @@ describe("AppHaxUserAccessModal render", () => {
     store.manifest = savedManifest;
   });
 });
+
+describe("AppHaxSearchResults card shape", () => {
+  it("gives every card in the row the same height when one title wraps", async () => {
+    // haxtheweb/issues#3542 C1: a card with a two-line title was taller
+    const item = (id, title) => ({
+      id,
+      title,
+      slug: `/${id}/`,
+      description: "",
+      metadata: { site: { name: id, created: 1, updated: 1 } },
+    });
+    const el = await fixture(
+      html`<app-hax-search-results
+        style="display:block;width:1200px"
+      ></app-hax-search-results>`,
+    );
+    el.displayItems = [
+      item("short", "Short"),
+      item(
+        "long",
+        "A much longer site title that wraps onto two or three lines here",
+      ),
+      item("mid", "Middle"),
+    ];
+    el.searchTerm = "";
+    await el.updateComplete;
+    const bars = Array.from(el.shadowRoot.querySelectorAll("app-hax-site-bar"));
+    expect(bars).to.have.length(3);
+    await Promise.all(bars.map((bar) => bar.updateComplete));
+    const heights = bars.map((bar) =>
+      Math.round(bar.getBoundingClientRect().height),
+    );
+    expect(heights[0]).to.be.above(0);
+    expect(new Set(heights).size).to.equal(1);
+  });
+});

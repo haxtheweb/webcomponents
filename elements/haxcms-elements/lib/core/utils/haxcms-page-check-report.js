@@ -40,11 +40,34 @@ export function pageCheckCounts(result) {
  * @param {"save"|"insights"} source what ran the check
  * @returns {Promise<boolean>} true when every batch was stored
  */
+// the last report sent: the same counts for the same pages within a few
+// seconds are not sent again (opening a report could post the same scan
+// twice: haxtheweb/issues#3542 G6)
+const REPEAT_WINDOW_MS = 5000;
+let lastReport = { key: "", at: 0, promise: null };
+
 export async function reportPageCheck(pages, source = "save") {
   const ids = Object.keys(pages || {});
   if (ids.length === 0) {
     return false;
   }
+  const key = `${source}|${JSON.stringify(
+    ids.sort().map((id) => [id, pages[id]]),
+  )}`;
+  const now = Date.now();
+  if (
+    lastReport.promise &&
+    lastReport.key === key &&
+    now - lastReport.at < REPEAT_WINDOW_MS
+  ) {
+    return lastReport.promise;
+  }
+  const promise = sendPageCheck(pages, ids, source);
+  lastReport = { key, at: now, promise };
+  return promise;
+}
+
+async function sendPageCheck(pages, ids, source) {
   try {
     await waitForHAXCMSSiteApiRegistryReady();
   } catch {
