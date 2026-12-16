@@ -73,8 +73,9 @@ describe("haxcms-files-admin-dialog compact layout", () => {
     const root = el.shadowRoot;
     expect(root.querySelector("editable-table-display")).to.equal(null);
     expect(root.querySelector(".hax-ui-seg")).to.equal(null);
-    expect(root.querySelector('select[name="filter-type"]')).to.exist;
-    expect(root.querySelector('select[name="sort"]')).to.exist;
+    expect(root.querySelector('simple-fields-field[name="filter-type"]')).to
+      .exist;
+    expect(root.querySelector('simple-fields-field[name="sort"]')).to.exist;
     expect(root.querySelector("hax-upload-field").hasAttribute("compact")).to.be
       .true;
     const cards = root.querySelectorAll(".card");
@@ -299,7 +300,22 @@ describe("haxcms-files-admin-dialog compact layout", () => {
     const el = await filesAt(390);
     await waitUntil(() => el.compact);
     await el.updateComplete;
-    const sort = el.shadowRoot.querySelector('select[name="sort"]');
+    const sortField = el.shadowRoot.querySelector(
+      'simple-fields-field[name="sort"]',
+    );
+    // choose an option the way a person does: on the field's own select
+    const sort = {
+      set value(v) {
+        sortField.value = v;
+      },
+      dispatchEvent() {
+        sortField.dispatchEvent(
+          new CustomEvent("value-changed", {
+            detail: { value: sortField.value },
+          }),
+        );
+      },
+    };
     sort.value = "name";
     sort.dispatchEvent(new Event("change"));
     await el.updateComplete;

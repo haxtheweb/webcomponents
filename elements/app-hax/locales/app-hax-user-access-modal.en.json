@@ -9,5 +9,10 @@
   "loadingAddingUser": "Adding user...",
   "grantAccessTo": "Grant access to:",
   "networkErrorTryAgain": "Network error occurred. Please try again.",
-  "characterWillAppear": "Character will appear when you enter a username"
+  "characterWillAppear": "Character will appear when you enter a username",
+  "enterAUsername": "Enter the user name of the person to add.",
+  "whoHasAccess": "Who has access",
+  "siteOwner": "{name} (owner)",
+  "onlyOwnerHasAccess": "Only the owner has access so far.",
+  "loadingWhoHasAccess": "Loading who has access..."
 }

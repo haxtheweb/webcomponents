@@ -606,26 +606,7 @@ class HaxTrayUpload extends HaxUploadField {
   }
   /** Say which file failed and why, where the user is looking */
   _toastUploadFailed(e) {
-    const file = e.detail.file;
-    const name = file && file.name ? file.name : "";
-    const queue = this.shadowRoot
-      ? this.shadowRoot.querySelector("#fileupload")
-      : null;
-    const xhr = e.detail.xhr;
-    let reason = "";
-    if (xhr && xhr.status === 0 && !e.detail.aborted) {
-      // the request never got an answer (wrong host or port, offline,
-      // blocked), so the server cannot have refused the file
-      reason = this.t.uploadServerUnreachable;
-    } else if (queue && typeof queue._responseMessage === "function") {
-      reason = queue._responseMessage(xhr);
-    }
-    HAXStore.toast(
-      this.t.uploadOfFileFailed
-        .replace("{name}", () => name)
-        .replace("{reason}", () => reason || this.t.uploadFailedReason),
-      6000,
-    );
+    HAXStore.toast(this._uploadFailedMessage(e), 6000);
   }
 
   _canUpload() {

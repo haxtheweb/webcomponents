@@ -22,6 +22,11 @@ export class SuperDaemonRow extends I18NMixin(SimpleColors) {
       moreDetails: "More details",
       details: "Details",
       opensInNewWindow: "Opens in a new window",
+      pathSite: "Site",
+      pathEditor: "Editor",
+      pathSettings: "Settings",
+      pathYou: "You",
+      pathGettingStarted: "Getting started",
     };
     this.registerLocalization({
       context: this,
@@ -465,8 +470,11 @@ export class SuperDaemonRow extends I18NMixin(SimpleColors) {
   }
 
   /**
-   * Option paths read as breadcrumbs: "CMS/action/add/page" becomes
-   * "CMS › action › add › page". Developer and slash prefixes drop.
+   * Option paths read as breadcrumbs in words: "CMS/action/create/page/blank"
+   * becomes "Site › Create › Page › Blank", "report-issue" becomes
+   * "Report issue". The path is the option's internal address; the
+   * breadcrumb is what a person reads. Developer and slash prefixes drop,
+   * as does "action" (every option is one).
    * @param {string} path
    * @returns {string}
    */
@@ -474,10 +482,38 @@ export class SuperDaemonRow extends I18NMixin(SimpleColors) {
     if (!path || typeof path !== "string") {
       return "";
     }
+    // also called off the prototype (super-daemon-ui names a row for
+    // screen readers), where there is no t: the English words then
+    const t = (this && this.t) || {
+      pathSite: "Site",
+      pathEditor: "Editor",
+      pathSettings: "Settings",
+      pathYou: "You",
+      pathGettingStarted: "Getting started",
+    };
+    const named = {
+      cms: t.pathSite,
+      hax: t.pathEditor,
+      admin: t.pathSettings,
+      user: t.pathYou,
+      welcome: t.pathGettingStarted,
+    };
     return path
       .replace(/^[>/]+/, "")
       .split("/")
-      .filter((part) => part !== "")
+      .filter((part) => part !== "" && part.toLowerCase() !== "action")
+      .map((part) => {
+        const known = named[part.toLowerCase()];
+        if (known) {
+          return known;
+        }
+        const words = part
+          .replace(/([a-z])([A-Z])/g, "$1 $2")
+          .replace(/[-_]+/g, " ")
+          .trim()
+          .toLowerCase();
+        return words.charAt(0).toUpperCase() + words.slice(1);
+      })
       .join(" \u203a ");
   }
 

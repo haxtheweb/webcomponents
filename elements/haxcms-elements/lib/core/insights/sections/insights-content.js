@@ -64,7 +64,8 @@ class InsightsContent extends I18NMixin(LitElement) {
       longestNote: "{title}, {words}",
       none: "None",
       bySection: "By section",
-      bySectionHint: "Top-level folders in site.json",
+      byTopPageHint:
+        "Pages at the top of the outline, with everything under them",
       sectionsCaption: "Words, paragraphs and headings per section",
       section: "Section",
       words: "Words",
@@ -334,7 +335,7 @@ class InsightsContent extends I18NMixin(LitElement) {
     });
     return html`<section aria-labelledby="by-section">
       <h3 class="block" id="by-section">
-        ${this.t.bySection} <span class="hint">${this.t.bySectionHint}</span>
+        ${this.t.bySection} <span class="hint">${this.t.byTopPageHint}</span>
       </h3>
       ${
         rows.length

@@ -91,7 +91,12 @@
           "kind": "update",
           "type": "1d0d9f37-8a0d-4b35-98c5-5a2612df1370",
           "label": "Change your site's details right where they show",
-          "description": "In edit mode, the site title, description and other details a theme shows can be changed in place, starting with the Journey theme's home page."
+          "description": "Point at the site title, description or another detail a theme shows and use its pencil to change it right there, starting with the Journey theme's home page.",
+          "visual": {
+            "mode": "screenshot",
+            "file": "edit-site-details-in-place.webp",
+            "alt": "A Journey theme home page with the pencil beside the site title, named Site title"
+          }
         },
         {
           "uuid": "9c250f30-dc39-4127-ba2b-52ee8f3ac431",

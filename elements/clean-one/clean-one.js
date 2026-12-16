@@ -594,6 +594,23 @@ class CleanOne extends LTIResizingMixin(
             padding-bottom: 20px;
           }
         }
+        /* the phone tray floats over the page: the page ends above it, so
+           its last lines are never under the buttons */
+        @media (max-width: ${bpBelowMd}px) {
+          .site-body {
+            padding-bottom: calc(
+              var(--ddd-target-comfortable, 44px) + 2 *
+                var(--ddd-spacing-3, 12px) + var(--ddd-spacing-2, 8px) +
+                env(safe-area-inset-bottom, 0px)
+            );
+          }
+          /* with the menu open the tray is only as wide as the page beside
+             the menu: My Learning waits until it closes rather than being
+             cut off */
+          :host([menu-open]) footer .learning-btn-mobile {
+            display: none;
+          }
+        }
         .site-body .site-inner {
           position: relative;
           top: 0;
@@ -849,7 +866,10 @@ class CleanOne extends LTIResizingMixin(
               class="learning-btn-mobile"
               part="my-learning-btn-mobile"
             ></my-learning-button>
-            <nav aria-label="${this.t.pageNavigation}">
+            <nav
+              class="haxcms-reading-chrome"
+              aria-label="${this.t.pageNavigation}"
+            >
               <site-menu-button
                 type="prev"
                 position="right"

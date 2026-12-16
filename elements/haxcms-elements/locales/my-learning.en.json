@@ -118,7 +118,6 @@
   "off": "Off",
   "soundEffects": "Sound effects",
   "lastVisitLabel": "Last visit",
-  "savedOnDevice": "Saved on this device only. Your instructor can't see it unless your course connects a learning record store.",
   "confirmTitle": "Clear your learning data?",
   "confirmText": "This removes progress, answers and activity saved in this browser. It cannot be undone.",
   "clearThisSite": "Clear this site",
@@ -146,5 +145,6 @@
   "zoom": "Zoom",
   "zoomFit": "Fit the whole map",
   "zoomIn": "Zoom in",
-  "zoomOut": "Zoom out"
+  "zoomOut": "Zoom out",
+  "savedOnThisDeviceOnly": "Saved on this device only. Nobody else can see it unless this site sends it to a learning record store."
 }

@@ -1540,7 +1540,7 @@ export function siteResults(factsList, manifest, spec, options = {}) {
               "Page not found",
               link.href,
               f,
-              "No page in site.json has this address; relink to the current page",
+              "No page in this site has this address; relink to the current page",
             ),
           );
         } else {
@@ -1926,7 +1926,7 @@ export function siteResults(factsList, manifest, spec, options = {}) {
       sharedTitles.length || genericTitles.length || untitled.length
         ? `${sharedTitlePages} pages share ${plural(sharedTitles.length, "title", "titles")}; ${genericTitles.length} generic; ${untitled.length} untitled.`
         : "Every page has its own title.",
-      "Duplicate, generic or empty titles in site.json",
+      "Pages with the same title, a generic one or none",
       {
         sharedTitles: sharedTitles.length,
         sharedTitlePages,
@@ -1955,7 +1955,7 @@ export function siteResults(factsList, manifest, spec, options = {}) {
       "Language of page",
       lang ? "passes" : "fails",
       lang ? `Site language is ${lang}.` : "No site language set.",
-      "site.json metadata.site.settings.lang",
+      "The site's language, in Site settings",
       { lang },
     ),
     C(
@@ -2184,8 +2184,9 @@ export function siteResults(factsList, manifest, spec, options = {}) {
     count: practice.filter((p) => p.section === g).length,
   }));
   const termRe = new RegExp(spec.instructional.termGroupPattern, "i");
-  const weeksWithoutPractice = practicePerSection
-    .filter((s) => termRe.test(s.name) && s.count === 0)
+  const weekSections = practicePerSection.filter((s) => termRe.test(s.name));
+  const weeksWithoutPractice = weekSections
+    .filter((s) => s.count === 0)
     .map((s) => s.name);
   const nativeTotal = countTags(tagTotals, nativeTags);
   const columns = spec.instructional.activityColumns;
@@ -2389,7 +2390,7 @@ export function siteResults(factsList, manifest, spec, options = {}) {
       date: isoDay(siteCreated),
       at: siteCreated,
       title: "Site created",
-      detail: "site.json metadata.site.created",
+      detail: "When the site was made",
       tone: "accent",
     });
   }
@@ -2424,7 +2425,7 @@ export function siteResults(factsList, manifest, spec, options = {}) {
       date: isoDay(lastEdit),
       at: lastEdit,
       title: "Last content edit",
-      detail: "Newest metadata.updated in site.json.",
+      detail: "The most recent change to any page.",
       tone: "accent",
     });
     events.push({
@@ -2698,7 +2699,7 @@ export function siteResults(factsList, manifest, spec, options = {}) {
       licenseInfo.family === "Creative Commons"
         ? "Open license declared"
         : "License declared",
-      `${licenseInfo.family} ${licenseInfo.short} in site.json.`,
+      `${licenseInfo.family} ${licenseInfo.short}, set in Site settings.`,
       { license: licenseKey },
     );
   } else {
@@ -2716,7 +2717,7 @@ export function siteResults(factsList, manifest, spec, options = {}) {
     noDescription.length
       ? `${plural(noDescription.length, "page description", "page descriptions")} empty`
       : "Every page has a description",
-    "Empty or null description in site.json.",
+    "Pages with no description.",
     { count: noDescription.length },
   );
   K(
@@ -3475,6 +3476,9 @@ export function siteResults(factsList, manifest, spec, options = {}) {
       practice,
       practicePerSection,
       weeksWithoutPractice,
+      // how many sections are named as weeks (or terms): with none, there
+      // is nothing to say about practice per week
+      weekCount: weekSections.length,
       bloom,
       objectives: objectiveRows,
       walls,

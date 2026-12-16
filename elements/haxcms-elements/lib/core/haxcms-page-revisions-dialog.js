@@ -326,6 +326,13 @@ class HAXCMSPageRevisionsDialog extends I18NMixin(LitElement) {
   }
 
   updated(changedProperties) {
+    if (this.__focusNewest && !this.loading && this.revisions.length) {
+      this.__focusNewest = false;
+      const row = this.shadowRoot.querySelector("button.rev");
+      if (row) {
+        row.focus();
+      }
+    }
     if (
       this.inShell &&
       (changedProperties.has("nodeTitle") || changedProperties.has("inShell"))
@@ -494,9 +501,11 @@ class HAXCMSPageRevisionsDialog extends I18NMixin(LitElement) {
     this._error = "";
     this._details = {};
     this.__pending = new Set();
-    // the restore is the newest version now: show it
+    // the restore is the newest version now: show it, and put focus on it
+    // (the confirm that held focus is gone)
     this.selectedHash = "";
     this.__selectAfterLoad = "";
+    this.__focusNewest = true;
     this._loadRevisions(0);
   }
 
@@ -1182,6 +1191,11 @@ class HAXCMSPageRevisionsDialog extends I18NMixin(LitElement) {
         .linkish {
           all: unset;
           cursor: pointer;
+          /* a 24px target (WCAG 2.5.8) around a line of small text */
+          display: inline-flex;
+          align-items: center;
+          min-height: 24px;
+          margin-top: var(--ddd-spacing-1, 4px);
           color: var(--hax-ui-accent);
           text-decoration: underline;
           font-size: var(--hax-ui-admin-font-size-xs);

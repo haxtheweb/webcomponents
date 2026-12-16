@@ -73,12 +73,9 @@
   "noImages": "No images on these pages.",
   "noImagesInFilter": "No images in this group.",
   "statusChanged": "{file}: {status}, {reason}",
-  "wcagTitle": "WCAG 2.0 AA checks",
-  "wcagHint": "Static checks of the stored HTML and site.json",
   "filterChecks": "Filter checks",
   "fails": "Fails",
   "passes": "Passes",
-  "wcagCaption": "WCAG 2.0 AA success criteria",
   "sc": "SC",
   "criterion": "Criterion",
   "result": "Result",
@@ -105,5 +102,8 @@
   "saveDescriptions": "Save descriptions",
   "noDescriptions": "No animated GIFs or long descriptions on these pages.",
   "descMissing": "Missing",
-  "descSet": "Set"
+  "descSet": "Set",
+  "wcag22Title": "WCAG 2.2 AA checks",
+  "wcagChecksHint": "Checks of the saved pages and site settings",
+  "wcag22Caption": "WCAG 2.2 AA success criteria"
 }

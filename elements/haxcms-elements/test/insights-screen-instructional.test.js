@@ -158,6 +158,19 @@ describe("insights-instructional screen", () => {
     expect(text(e)).to.include("No walls of text");
   });
 
+  it("says there are no weeks rather than that every week has practice", async () => {
+    const r = clone(results);
+    r.instructional.weeksWithoutPractice = [];
+    r.instructional.weekCount = 0;
+    const e = await fixture(
+      html`<insights-instructional .results="${r}"></insights-instructional>`,
+    );
+    expect(text(e)).to.include("No sections are named as weeks.");
+    expect(text(e)).to.not.include(
+      "Every week has at least one practice page.",
+    );
+  });
+
   it("is accessible", async () => {
     await expect(el).shadowDom.to.be.accessible();
   });

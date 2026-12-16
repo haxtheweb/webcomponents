@@ -973,6 +973,9 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
         hax-tray-upload::part(drop-area-text) {
           flex: 1 1 auto;
           min-width: 0;
+          /* the hint wraps in a narrow tray instead of being cut off */
+          white-space: normal;
+          overflow-wrap: anywhere;
           padding-top: 1.3em;
           color: var(--hax-ui-text-muted);
           font-size: var(--hax-ui-admin-font-size-xs);
@@ -2206,6 +2209,11 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
             properties,
             innerContent,
           );
+        }
+        // a block picked in the tray goes after the selected block (a drag
+        // from the tray says above or below by where it lands)
+        if (HAXStore.activeHaxBody) {
+          HAXStore.activeHaxBody.__addAbove = false;
         }
         this.dispatchEvent(
           new CustomEvent("hax-insert-content", {

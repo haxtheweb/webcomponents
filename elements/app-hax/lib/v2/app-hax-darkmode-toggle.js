@@ -22,11 +22,9 @@ export class AppHAXDarkmodeToggle extends DarkmodeToggle {
     this._updateToggleState = () => {
       this.checked = toJS(store.darkMode);
       // Disable toggle when platform is in dark mode, preventing switch to light mode
-      if (this.darkModeMediaQuery.matches) {
-        this.disabled = true;
-      } else {
-        this.disabled = false;
-      }
+      // (and says so: see deviceDark in DarkmodeToggle)
+      this.deviceDark = !!this.darkModeMediaQuery.matches;
+      this.disabled = this.deviceDark;
     };
 
     // Set up autorun for store changes

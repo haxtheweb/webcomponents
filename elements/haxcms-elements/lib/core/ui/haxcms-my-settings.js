@@ -61,7 +61,14 @@ export class HaxcmsMySettings extends I18NMixin(DDDSuper(LitElement)) {
         "Privacy choices withdrawn. Each service will ask again.",
       settingsCleared:
         "Saved settings cleared. HAX is back to how it starts on this browser.",
+      discardCharacterTitle: "Discard your character changes?",
+      discardCharacterMessage:
+        "Your character has changes that are not saved. Closing now leaves it as it was.",
+      discardChanges: "Discard changes",
+      keepEditing: "Keep editing",
     };
+    this._onWillClose = this._onWillClose.bind(this);
+    this._onKeydown = this._onKeydown.bind(this);
     this.registerLocalization({
       context: this,
       localesPath:
@@ -84,6 +91,69 @@ export class HaxcmsMySettings extends I18NMixin(DDDSuper(LitElement)) {
       _loaded: { type: Object, state: true },
       _builder: { type: Object, state: true },
     };
+  }
+  connectedCallback() {
+    super.connectedCallback();
+    if (this.inDialog) {
+      // the dialog is modal (no backdrop close); Escape still closes it
+      globalThis.addEventListener("keydown", this._onKeydown, true);
+      globalThis.addEventListener("simple-modal-will-close", this._onWillClose);
+    }
+  }
+  disconnectedCallback() {
+    globalThis.removeEventListener("keydown", this._onKeydown, true);
+    globalThis.removeEventListener(
+      "simple-modal-will-close",
+      this._onWillClose,
+    );
+    super.disconnectedCallback();
+  }
+  _onKeydown(e) {
+    if (e.key !== "Escape" || e.defaultPrevented || this.__asking) {
+      return;
+    }
+    // a menu or picker inside a view closes first
+    const path = e.composedPath ? e.composedPath() : [];
+    if (!path.includes(this)) {
+      return;
+    }
+    e.preventDefault();
+    e.stopPropagation();
+    this._requestClose();
+  }
+  /**
+   * X and Escape: closing with an unsaved character asks first; Save,
+   * Cancel and the danger confirms close on their own (simple-modal-hide)
+   */
+  _onWillClose(e) {
+    const trigger = e.detail ? e.detail.trigger : "";
+    if (this.__closing || trigger === "simple-modal-hide" || !this._dirty()) {
+      return;
+    }
+    e.preventDefault();
+    this._requestClose();
+  }
+  _dirty() {
+    return !!(this._builder && this._builder.dirty);
+  }
+  async _requestClose() {
+    if (this._dirty()) {
+      this.__asking = true;
+      const { adminConfirm } = await import("../admin/haxcms-admin-confirm.js");
+      const discard = await adminConfirm({
+        title: this.t.discardCharacterTitle,
+        message: this.t.discardCharacterMessage,
+        confirmLabel: this.t.discardChanges,
+        cancelLabel: this.t.keepEditing,
+        danger: true,
+      });
+      this.__asking = false;
+      if (!discard) {
+        return;
+      }
+    }
+    this.__closing = true;
+    this._done();
   }
   willUpdate(changed) {
     if (super.willUpdate) {
@@ -402,6 +472,17 @@ export async function openMySettings(origin, options = {}) {
     el.view = options.view;
   }
   const gap = "clamp(0px, 2vw - 8px, 32px)";
+  // focus goes back to the user menu button it was opened from, not to the
+  // page host (which can't take focus, so it fell to the body)
+  const toggle =
+    origin && origin.shadowRoot
+      ? origin.shadowRoot.querySelector("app-hax-user-menu-toggle")
+      : null;
+  const returnTo =
+    (toggle &&
+      toggle.shadowRoot &&
+      toggle.shadowRoot.querySelector("button")) ||
+    origin;
   (origin || globalThis).dispatchEvent(
     new CustomEvent("simple-modal-show", {
       bubbles: true,
@@ -411,7 +492,7 @@ export async function openMySettings(origin, options = {}) {
         title: options.title || el.t.mySettings,
         titleIcon: HaxUiAdminIcons.advanced,
         elements: { content: el },
-        invokedBy: origin,
+        invokedBy: returnTo,
         clone: false,
         modal: true,
         showClose: true,
