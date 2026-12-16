@@ -23,6 +23,9 @@ class Hexagon extends HTMLElement {
   position: relative;
   height: 36px;
   width: 36px;
+  /* fixed artwork: the orange reads on light and dark pages alike, so it
+     is the same in both schemes (it draws no text or controls) */
+  color-scheme: only light;
 }
 
 :host div,
