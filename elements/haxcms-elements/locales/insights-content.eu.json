@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Bat ere ez",
   "bySection": "Atalka",
-  "bySectionHint": "site.json-eko goi-mailako karpetak",
   "sectionsCaption": "Hitzak, paragrafoak eta goiburuak atal bakoitzeko",
   "section": "Atala",
   "words": "Hitzak",

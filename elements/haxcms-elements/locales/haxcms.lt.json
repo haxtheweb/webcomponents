@@ -431,8 +431,6 @@
   "ok": "Gerai",
   "discardUnsavedChanges": "Atmesti neišsaugotus pakeitimus?",
   "thisPage": "Šis puslapis",
-  "deletePageConfirmMessage": "„{title}“ bus pašalintas iš struktūros, bet jo turinys liks failų sistemoje.",
-  "permanentlyDeleteThisPage": "Visam laikui ištrinti šį puslapį?",
   "enterTitleForDuplicatedPage": "Įveskite dubliuoto puslapio pavadinimą:",
   "titleCopy": "{title} (kopija)",
   "importLabel": "Importuoti",

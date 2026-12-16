@@ -474,7 +474,6 @@
   "keepTemplateIn": "ਇਸ ਵਿੱਚ ਰੱਖੋ",
   "saveTemplate": "ਟੈਂਪਲੇਟ ਸੰਭਾਲੋ",
   "savingTemplate": "ਸੰਭਾਲਿਆ ਜਾ ਰਿਹਾ ਹੈ",
-  "templateSaved": "{title} ਨੂੰ {where} ਵਿੱਚ ਸੰਭਾਲਿਆ ਗਿਆ",
   "templateSaveFailed": "ਟੈਂਪਲੇਟ ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ: {message}",
   "templateEmpty": "ਅਜੇ ਸੰਭਾਲਣ ਲਈ ਕੁਝ ਨਹੀਂ ਹੈ",
   "loadingPreview": "ਝਲਕ ਲੋਡ ਹੋ ਰਹੀ ਹੈ",

@@ -431,8 +431,6 @@
   "ok": "سمه ده",
   "discardUnsavedChanges": "ناخوندي بدلونونه پرېږدئ؟",
   "thisPage": "دا پاڼه",
-  "deletePageConfirmMessage": "«{title}» به له خاکې څخه لرې شي خو منځپانګه به یې د فایل په سیسټم کې پاتې شي.",
-  "permanentlyDeleteThisPage": "دا پاڼه د تل لپاره ړنګه کړئ؟",
   "enterTitleForDuplicatedPage": "د دوه ګونې شوې پاڼې لپاره سرلیک ولیکئ:",
   "titleCopy": "{title} (کاپي)",
   "importLabel": "واردول",

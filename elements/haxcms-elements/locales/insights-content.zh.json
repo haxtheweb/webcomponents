@@ -20,7 +20,6 @@
   "longestNote": "{title}，{words}",
   "none": "无",
   "bySection": "按版块",
-  "bySectionHint": "site.json 中的顶层文件夹",
   "sectionsCaption": "每个版块的字词、段落和标题",
   "section": "版块",
   "words": "字词",

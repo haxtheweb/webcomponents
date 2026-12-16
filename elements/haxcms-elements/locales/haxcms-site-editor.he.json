@@ -8,7 +8,6 @@
   "deleteDisabled": "המחיקה מושבתת באתר זה",
   "unableToDeleteMissingId": "לא ניתן למחוק את הדף: חסר מזהה דף",
   "deleteItemEndpointUnavailable": "נקודת הקצה למחיקת פריט אינה זמינה.",
-  "revisionRestored": "הגרסה שוחזרה כקומיט חדש.",
   "unableToSaveMissingSite": "לא ניתן לשמור את הדף: חסר הקשר אתר",
   "pageSaveEndpointUnavailable": "נקודת הקצה לשמירת דף אינה זמינה.",
   "outlineOperationsDisabled": "פעולות מתווה מושבתות באתר זה",

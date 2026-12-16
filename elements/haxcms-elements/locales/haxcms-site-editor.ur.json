@@ -8,7 +8,6 @@
   "deleteDisabled": "اس سائٹ کے لیے حذف کرنا غیر فعال ہے",
   "unableToDeleteMissingId": "صفحہ حذف نہیں ہو سکا: صفحے کی id موجود نہیں",
   "deleteItemEndpointUnavailable": "آئٹم حذف کرنے کا اینڈپوائنٹ دستیاب نہیں۔",
-  "revisionRestored": "نظرثانی نئے کمٹ کے طور پر بحال کر دی گئی۔",
   "unableToSaveMissingSite": "صفحہ محفوظ نہیں ہو سکا: سائٹ کا سیاق موجود نہیں",
   "pageSaveEndpointUnavailable": "صفحہ محفوظ کرنے کا اینڈپوائنٹ دستیاب نہیں۔",
   "outlineOperationsDisabled": "اس سائٹ کے لیے خاکے کے آپریشنز غیر فعال ہیں",

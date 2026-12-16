@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Không có",
   "bySection": "Theo phần",
-  "bySectionHint": "Các thư mục cấp cao nhất trong site.json",
   "sectionsCaption": "Số từ, đoạn văn và tiêu đề theo từng phần",
   "section": "Phần",
   "words": "Từ",

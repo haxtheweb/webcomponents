@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Nenhuma",
   "bySection": "Por seção",
-  "bySectionHint": "Pastas de nível superior no site.json",
   "sectionsCaption": "Palavras, parágrafos e títulos por seção",
   "section": "Seção",
   "words": "Palavras",

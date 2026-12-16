@@ -474,7 +474,6 @@
   "keepTemplateIn": "រក្សាទុកនៅក្នុង",
   "saveTemplate": "រក្សាទុកគំរូ",
   "savingTemplate": "កំពុងរក្សាទុក",
-  "templateSaved": "បានរក្សាទុក {title} ទៅ {where}",
   "templateSaveFailed": "មិនអាចរក្សាទុកគំរូបានទេ៖ {message}",
   "templateEmpty": "មិនទាន់មានអ្វីត្រូវរក្សាទុកនៅឡើយទេ",
   "loadingPreview": "កំពុងផ្ទុកការមើលជាមុន",

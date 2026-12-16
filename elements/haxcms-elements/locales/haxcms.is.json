@@ -431,8 +431,6 @@
   "ok": "Í lagi",
   "discardUnsavedChanges": "Henda óvistuðum breytingum?",
   "thisPage": "Þessi síða",
-  "deletePageConfirmMessage": "„{title}“ verður fjarlægð úr efnisyfirlitinu en efni hennar verður áfram í skráakerfinu.",
-  "permanentlyDeleteThisPage": "Eyða þessari síðu varanlega?",
   "enterTitleForDuplicatedPage": "Sláðu inn titil tvöfölduðu síðunnar:",
   "titleCopy": "{title} (afrit)",
   "importLabel": "Flytja inn",

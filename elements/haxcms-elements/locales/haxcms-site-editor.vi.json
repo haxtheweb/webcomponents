@@ -8,7 +8,6 @@
   "deleteDisabled": "Tính năng xóa đã bị tắt cho trang web này",
   "unableToDeleteMissingId": "Không thể xóa trang: thiếu ID trang",
   "deleteItemEndpointUnavailable": "Điểm cuối xóa mục không khả dụng.",
-  "revisionRestored": "Đã khôi phục bản sửa đổi thành một commit mới.",
   "unableToSaveMissingSite": "Không thể lưu trang: thiếu ngữ cảnh trang web",
   "pageSaveEndpointUnavailable": "Điểm cuối lưu trang không khả dụng.",
   "outlineOperationsDisabled": "Các thao tác dàn ý đã bị tắt cho trang web này",

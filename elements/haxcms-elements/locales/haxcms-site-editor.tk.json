@@ -8,7 +8,6 @@
   "deleteDisabled": "Bu saýtda pozmak öçürilen",
   "unableToDeleteMissingId": "Sahypany pozup bolmady: sahypanyň ID-si ýok",
   "deleteItemEndpointUnavailable": "Element pozmak endpoint-i elýeterli däl.",
-  "revisionRestored": "Wersiýa täze commit hökmünde dikeldildi.",
   "unableToSaveMissingSite": "Sahypany ýatda saklap bolmady: saýtyň konteksti ýok",
   "pageSaveEndpointUnavailable": "Sahypany ýatda saklamak endpoint-i elýeterli däl.",
   "outlineOperationsDisabled": "Bu saýtda meýilnama amallary öçürilen",

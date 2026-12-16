@@ -474,7 +474,6 @@
   "keepTemplateIn": "Нигоҳ доштан дар",
   "saveTemplate": "Нигоҳ доштани қолаб",
   "savingTemplate": "Нигоҳ дошта мешавад",
-  "templateSaved": "{title} дар {where} нигоҳ дошта шуд",
   "templateSaveFailed": "Нигоҳ доштани қолаб нашуд: {message}",
   "templateEmpty": "Ҳоло чизе барои нигоҳ доштан нест",
   "loadingPreview": "Пешнамоиш бор мешавад",

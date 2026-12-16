@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Geen",
   "bySection": "Per sectie",
-  "bySectionHint": "Mappen op het hoogste niveau in site.json",
   "sectionsCaption": "Woorden, alinea's en koppen per sectie",
   "section": "Sectie",
   "words": "Woorden",

@@ -27,7 +27,6 @@
   "brokenOutside": "Скршени надворешни врски",
   "comingSoon": "Наскоро",
   "findings": "Наоди за врски",
-  "findingsHint": "Од врските во HTML на страниците и адресите на страниците во site.json",
   "filterFindings": "Филтрирај наоди",
   "all": "Сите",
   "errors": "Грешки",

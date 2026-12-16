@@ -474,7 +474,6 @@
   "keepTemplateIn": "దీనిలో ఉంచు",
   "saveTemplate": "టెంప్లేట్‌ను సేవ్ చేయి",
   "savingTemplate": "సేవ్ అవుతోంది",
-  "templateSaved": "{title}ను {where}లో సేవ్ చేశాము",
   "templateSaveFailed": "టెంప్లేట్‌ను సేవ్ చేయలేకపోయాము: {message}",
   "templateEmpty": "సేవ్ చేయడానికి ఇంకా ఏమీ లేదు",
   "loadingPreview": "ప్రివ్యూ లోడ్ అవుతోంది",

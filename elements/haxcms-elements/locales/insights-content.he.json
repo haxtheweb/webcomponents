@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "אין",
   "bySection": "לפי מקטע",
-  "bySectionHint": "תיקיות ברמה העליונה ב-site.json",
   "sectionsCaption": "מילים, פסקאות וכותרות לכל מקטע",
   "section": "מקטע",
   "words": "מילים",

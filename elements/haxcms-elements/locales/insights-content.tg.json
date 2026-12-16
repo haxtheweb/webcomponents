@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Ҳеҷ",
   "bySection": "Аз рӯи бахш",
-  "bySectionHint": "Папкаҳои сатҳи болоӣ дар site.json",
   "sectionsCaption": "Калимаҳо, сархатҳо ва сарлавҳаҳо дар ҳар бахш",
   "section": "Бахш",
   "words": "Калимаҳо",

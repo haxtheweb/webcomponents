@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Gjin",
   "bySection": "Per seksje",
-  "bySectionHint": "Mappen op it boppeste nivo yn site.json",
   "sectionsCaption": "Wurden, alinea's en koppen per seksje",
   "section": "Seksje",
   "words": "Wurden",

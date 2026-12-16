@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "ಯಾವುದೂ ಇಲ್ಲ",
   "bySection": "ವಿಭಾಗವಾರು",
-  "bySectionHint": "site.json ನಲ್ಲಿನ ಮೇಲ್ಮಟ್ಟದ ಫೋಲ್ಡರ್‌ಗಳು",
   "sectionsCaption": "ಪ್ರತಿ ವಿಭಾಗದ ಪದಗಳು, ಪ್ಯಾರಾಗಳು ಮತ್ತು ಶಿರೋನಾಮೆಗಳು",
   "section": "ವಿಭಾಗ",
   "words": "ಪದಗಳು",

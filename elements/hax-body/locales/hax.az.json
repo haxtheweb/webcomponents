@@ -474,7 +474,6 @@
   "keepTemplateIn": "Harada saxlanılsın",
   "saveTemplate": "Şablonu saxla",
   "savingTemplate": "Saxlanılır",
-  "templateSaved": "{title}, {where} daxilində saxlanıldı",
   "templateSaveFailed": "Şablon saxlanıla bilmədi: {message}",
   "templateEmpty": "Hələ saxlanılacaq heç nə yoxdur",
   "loadingPreview": "Önizləmə yüklənir",

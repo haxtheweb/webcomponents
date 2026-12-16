@@ -431,8 +431,6 @@
   "ok": "KULUNGILE",
   "discardUnsavedChanges": "Lahla izinguquko ezingalondolozwanga?",
   "thisPage": "Leli khasi",
-  "deletePageConfirmMessage": "\"{title}\" lizosuswa ohlakeni kodwa okuqukethwe kwalo kuzohlala kusistimu yamafayela.",
-  "permanentlyDeleteThisPage": "Susa leli khasi unomphela?",
   "enterTitleForDuplicatedPage": "Faka isihloko sekhasi eliphindiwe:",
   "titleCopy": "{title} (ikhophi)",
   "importLabel": "Ngenisa",

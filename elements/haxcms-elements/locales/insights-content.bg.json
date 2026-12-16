@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Няма",
   "bySection": "По раздели",
-  "bySectionHint": "Папки от най-горно ниво в site.json",
   "sectionsCaption": "Думи, абзаци и заглавия по раздели",
   "section": "Раздел",
   "words": "Думи",

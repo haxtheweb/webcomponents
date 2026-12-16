@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Aucune",
   "bySection": "Par section",
-  "bySectionHint": "Dossiers de premier niveau dans site.json",
   "sectionsCaption": "Mots, paragraphes et intertitres par section",
   "section": "Section",
   "words": "Mots",

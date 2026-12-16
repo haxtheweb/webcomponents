@@ -8,7 +8,6 @@
   "deleteDisabled": "Eyðing er óvirk á þessum vef",
   "unableToDeleteMissingId": "Ekki tókst að eyða síðu: auðkenni síðu vantar",
   "deleteItemEndpointUnavailable": "Endapunktur til að eyða atriði er ekki tiltækur.",
-  "revisionRestored": "Útgáfa endurheimt sem ný innfærsla.",
   "unableToSaveMissingSite": "Ekki tókst að vista síðu: samhengi vefs vantar",
   "pageSaveEndpointUnavailable": "Endapunktur til að vista síðu er ekki tiltækur.",
   "outlineOperationsDisabled": "Aðgerðir á efnisskipan eru óvirkar á þessum vef",

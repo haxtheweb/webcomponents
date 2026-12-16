@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "គ្មាន",
   "bySection": "តាមផ្នែក",
-  "bySectionHint": "ថតកម្រិតកំពូលក្នុង site.json",
   "sectionsCaption": "ពាក្យ កថាខណ្ឌ និងចំណងជើងក្នុងផ្នែកនីមួយៗ",
   "section": "ផ្នែក",
   "words": "ពាក្យ",

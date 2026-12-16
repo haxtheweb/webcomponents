@@ -431,8 +431,6 @@
   "ok": "እሺ",
   "discardUnsavedChanges": "ያልተቀመጡ ለውጦች ይጣሉ?",
   "thisPage": "ይህ ገጽ",
-  "deletePageConfirmMessage": "\"{title}\" ከዝርዝር ንድፉ ይወገዳል፣ ነገር ግን ይዘቱ በፋይል ሥርዓቱ ላይ ይቆያል።",
-  "permanentlyDeleteThisPage": "ይህ ገጽ እስከመጨረሻው ይሰረዝ?",
   "enterTitleForDuplicatedPage": "ለተባዛው ገጽ ርዕስ ያስገቡ:",
   "titleCopy": "{title} (ቅጂ)",
   "importLabel": "አስመጣ",

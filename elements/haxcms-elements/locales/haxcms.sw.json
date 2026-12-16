@@ -431,8 +431,6 @@
   "ok": "Sawa",
   "discardUnsavedChanges": "Tupa mabadiliko ambayo hayajahifadhiwa?",
   "thisPage": "Ukurasa huu",
-  "deletePageConfirmMessage": "\"{title}\" itaondolewa kwenye muhtasari lakini maudhui yake yatabaki kwenye mfumo wa faili.",
-  "permanentlyDeleteThisPage": "Futa ukurasa huu kabisa?",
   "enterTitleForDuplicatedPage": "Ingiza kichwa cha ukurasa ulionakiliwa:",
   "titleCopy": "{title} (nakala)",
   "importLabel": "Ingiza",

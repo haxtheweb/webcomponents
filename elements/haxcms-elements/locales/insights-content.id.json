@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Tidak ada",
   "bySection": "Menurut bagian",
-  "bySectionHint": "Folder tingkat teratas di site.json",
   "sectionsCaption": "Kata, paragraf, dan judul per bagian",
   "section": "Bagian",
   "words": "Kata",

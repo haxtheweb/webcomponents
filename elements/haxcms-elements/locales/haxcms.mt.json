@@ -431,8 +431,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "Twarrab il-bidliet mhux issejvjati?",
   "thisPage": "Din il-paġna",
-  "deletePageConfirmMessage": "\"{title}\" se titneħħa mill-iskema iżda l-kontenut tagħha jibqa' fis-sistema tal-fajls.",
-  "permanentlyDeleteThisPage": "Tħassar din il-paġna għal kollox?",
   "enterTitleForDuplicatedPage": "Daħħal titlu għall-paġna duplikata:",
   "titleCopy": "{title} (kopja)",
   "importLabel": "Importa",

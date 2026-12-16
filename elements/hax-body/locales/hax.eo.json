@@ -474,7 +474,6 @@
   "keepTemplateIn": "Konservi en",
   "saveTemplate": "Konservi ŝablonon",
   "savingTemplate": "Konservante",
-  "templateSaved": "{title} konservita en {where}",
   "templateSaveFailed": "Ne eblis konservi la ŝablonon: {message}",
   "templateEmpty": "Ankoraŭ estas nenio por konservi",
   "loadingPreview": "Ŝargante antaŭrigardon",

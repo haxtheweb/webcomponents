@@ -27,7 +27,6 @@
   "brokenOutside": "Gebreekte eksterne skakels",
   "comingSoon": "Kom binnekort",
   "findings": "Skakelbevindings",
-  "findingsHint": "Uit skakels in bladsy-HTML en bladsyadresse in site.json",
   "filterFindings": "Filtreer bevindings",
   "all": "Alles",
   "errors": "Foute",

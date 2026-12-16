@@ -431,8 +431,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "Elveted a nem mentett módosításokat?",
   "thisPage": "Ez az oldal",
-  "deletePageConfirmMessage": "A(z) „{title}” kikerül a vázlatból, de a tartalma megmarad a fájlrendszerben.",
-  "permanentlyDeleteThisPage": "Véglegesen törlöd ezt az oldalt?",
   "enterTitleForDuplicatedPage": "Add meg a duplikált oldal címét:",
   "titleCopy": "{title} (másolat)",
   "importLabel": "Importálás",

@@ -20,7 +20,6 @@
   "longestNote": "{title}، {words}",
   "none": "هیچ‌کدام",
   "bySection": "بر اساس بخش",
-  "bySectionHint": "پوشه‌های سطح بالا در site.json",
   "sectionsCaption": "واژه‌ها، بندها و سرتیترها در هر بخش",
   "section": "بخش",
   "words": "واژه‌ها",

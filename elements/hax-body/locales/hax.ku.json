@@ -474,7 +474,6 @@
   "keepTemplateIn": "Cihê tomarkirinê",
   "saveTemplate": "Şablonê tomar bike",
   "savingTemplate": "Tê tomarkirin",
-  "templateSaved": "{title} li {where} hat tomarkirin",
   "templateSaveFailed": "Şablon nehat tomarkirin: {message}",
   "templateEmpty": "Hîn tiştek ji bo tomarkirinê tune",
   "loadingPreview": "Pêşdîtin tê barkirin",

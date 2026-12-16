@@ -474,7 +474,6 @@
   "keepTemplateIn": "Żommu f'",
   "saveTemplate": "Issejvja l-mudell",
   "savingTemplate": "Qed jissejvja",
-  "templateSaved": "{title} ġie ssejvjat f'{where}",
   "templateSaveFailed": "Il-mudell ma setax jissejvja: {message}",
   "templateEmpty": "Għad m'hemm xejn x'tissejvja",
   "loadingPreview": "Qed titgħabba d-dehra minn qabel",

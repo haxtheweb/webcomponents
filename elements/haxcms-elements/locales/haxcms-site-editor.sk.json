@@ -8,7 +8,6 @@
   "deleteDisabled": "Odstraňovanie je pre tento web vypnuté",
   "unableToDeleteMissingId": "Stránku nie je možné odstrániť: chýba ID stránky",
   "deleteItemEndpointUnavailable": "Koncový bod odstránenia položky nie je dostupný.",
-  "revisionRestored": "Revízia bola obnovená ako nový commit.",
   "unableToSaveMissingSite": "Stránku nie je možné uložiť: chýba kontext webu",
   "pageSaveEndpointUnavailable": "Koncový bod uloženia stránky nie je dostupný.",
   "outlineOperationsDisabled": "Operácie s osnovou sú pre tento web vypnuté",

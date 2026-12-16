@@ -431,8 +431,6 @@
   "ok": "To",
   "discardUnsavedChanges": "A watsar da canje-canjen da ba a adana ba?",
   "thisPage": "Wannan shafi",
-  "deletePageConfirmMessage": "Za a cire \"{title}\" daga tsari amma abun cikinsa zai ci gaba da kasancewa a tsarin fayil.",
-  "permanentlyDeleteThisPage": "A share wannan shafi har abada?",
   "enterTitleForDuplicatedPage": "Shigar da take don shafin da aka kwafa:",
   "titleCopy": "{title} (kwafi)",
   "importLabel": "Shigo da",

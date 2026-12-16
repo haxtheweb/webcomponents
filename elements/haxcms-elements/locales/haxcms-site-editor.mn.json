@@ -8,7 +8,6 @@
   "deleteDisabled": "Энэ сайтад устгахыг идэвхгүй болгосон",
   "unableToDeleteMissingId": "Хуудсыг устгаж чадсангүй: хуудасны id алга",
   "deleteItemEndpointUnavailable": "Зүйл устгах endpoint боломжгүй.",
-  "revisionRestored": "Хувилбарыг шинэ коммит болгон сэргээлээ.",
   "unableToSaveMissingSite": "Хуудсыг хадгалж чадсангүй: сайтын контекст алга",
   "pageSaveEndpointUnavailable": "Хуудас хадгалах endpoint боломжгүй.",
   "outlineOperationsDisabled": "Энэ сайтад бүтцийн үйлдлүүдийг идэвхгүй болгосон",

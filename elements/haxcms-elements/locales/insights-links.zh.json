@@ -27,7 +27,6 @@
   "brokenOutside": "失效的外部链接",
   "comingSoon": "即将推出",
   "findings": "链接检查结果",
-  "findingsHint": "来自页面 HTML 中的链接和 site.json 中的页面地址",
   "filterFindings": "筛选检查结果",
   "all": "全部",
   "errors": "错误",

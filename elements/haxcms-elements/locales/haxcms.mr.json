@@ -431,8 +431,6 @@
   "ok": "ठीक आहे",
   "discardUnsavedChanges": "जतन न केलेले बदल टाकून द्यायचे?",
   "thisPage": "हे पान",
-  "deletePageConfirmMessage": "\"{title}\" रूपरेषेतून काढले जाईल पण त्याचा मजकूर फाइल सिस्टमवर राहील.",
-  "permanentlyDeleteThisPage": "हे पान कायमचे हटवायचे?",
   "enterTitleForDuplicatedPage": "डुप्लिकेट पानासाठी शीर्षक प्रविष्ट करा:",
   "titleCopy": "{title} (प्रत)",
   "importLabel": "आयात",

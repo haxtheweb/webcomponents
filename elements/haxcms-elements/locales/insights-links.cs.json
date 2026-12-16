@@ -27,7 +27,6 @@
   "brokenOutside": "Nefunkční externí odkazy",
   "comingSoon": "Již brzy",
   "findings": "Nálezy odkazů",
-  "findingsHint": "Z odkazů v HTML stránek a adres stránek v site.json",
   "filterFindings": "Filtrovat nálezy",
   "all": "Vše",
   "errors": "Chyby",

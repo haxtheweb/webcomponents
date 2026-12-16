@@ -431,8 +431,6 @@
   "ok": "Tamam",
   "discardUnsavedChanges": "Kaydedilmemiş değişiklikler atılsın mı?",
   "thisPage": "Bu sayfa",
-  "deletePageConfirmMessage": "\"{title}\" ana hattan kaldırılacak ancak içeriği dosya sisteminde kalacak.",
-  "permanentlyDeleteThisPage": "Bu sayfa kalıcı olarak silinsin mi?",
   "enterTitleForDuplicatedPage": "Çoğaltılan sayfa için başlık girin:",
   "titleCopy": "{title} (kopya)",
   "importLabel": "İçe aktar",

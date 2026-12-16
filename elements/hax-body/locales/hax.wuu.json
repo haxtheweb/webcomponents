@@ -474,7 +474,6 @@
   "keepTemplateIn": "存辣",
   "saveTemplate": "存模板",
   "savingTemplate": "辣存",
-  "templateSaved": "{title} 存到 {where} 了",
   "templateSaveFailed": "模板存勿进去：{message}",
   "templateEmpty": "还呒没啥好存",
   "loadingPreview": "辣载入预览",

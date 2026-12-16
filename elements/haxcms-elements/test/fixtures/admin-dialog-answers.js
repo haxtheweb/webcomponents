@@ -12,6 +12,12 @@
 // message is the dialog's message, or its field label (then its title) when
 // it has none; value is a prompt's starting value.
 
+async function waitForField(field) {
+  for (let i = 0; field && !field.field && i < 50; i++) {
+    await new Promise((resolve) => setTimeout(resolve, 10));
+  }
+}
+
 export function answerAdminDialogs(answers = {}) {
   const answer = async (el) => {
     await el.updateComplete;
@@ -24,9 +30,16 @@ export function answerAdminDialogs(answers = {}) {
           ? answers.prompt(text, el.value)
           : null;
       if (typeof reply === "string") {
-        const input = root.querySelector("input");
-        input.value = reply;
-        input.dispatchEvent(new Event("input", { bubbles: true }));
+        // the prompt's field is a simple-fields-field: type into its input
+        const field = root.querySelector("#answer");
+        await waitForField(field);
+        const input = field && field.field ? field.field : null;
+        if (input) {
+          input.value = reply;
+          input.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+        // the answer is read from the field's value-changed
+        el.value = reply;
         await el.updateComplete;
         root.querySelector(".ok").click();
         return;

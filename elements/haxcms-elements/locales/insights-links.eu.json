@@ -27,7 +27,6 @@
   "brokenOutside": "Hautsitako kanpo-estekak",
   "comingSoon": "Laster",
   "findings": "Esteken aurkikuntzak",
-  "findingsHint": "Orrien HTMLko esteketatik eta site.json-eko orri-helbideetatik",
   "filterFindings": "Iragazi aurkikuntzak",
   "all": "Guztiak",
   "errors": "Erroreak",

@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Geen",
   "bySection": "Volgens afdeling",
-  "bySectionHint": "Boonste vlak vouers in site.json",
   "sectionsCaption": "Woorde, paragrawe en opskrifte per afdeling",
   "section": "Afdeling",
   "words": "Woorde",

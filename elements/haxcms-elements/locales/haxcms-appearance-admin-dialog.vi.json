@@ -1,6 +1,5 @@
 {
   "palette": "Bảng màu",
-  "paletteDescription": "Bảng màu DDD được áp dụng ở phạm vi giao diện để kế thừa token màu",
   "theme": "Chủ đề",
   "themeGroupDescription": "Chọn giao diện đang dùng cho trang web của bạn.",
   "themeFieldDescription": "Lớp thiết kế và trình bày cho trang web của bạn",

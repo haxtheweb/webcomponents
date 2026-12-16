@@ -474,7 +474,6 @@
   "keepTemplateIn": "သိမ်းထားမည့်နေရာ",
   "saveTemplate": "ပုံစံခွက် သိမ်းပါ",
   "savingTemplate": "သိမ်းနေသည်",
-  "templateSaved": "{title} ကို {where} တွင် သိမ်းပြီးပါပြီ",
   "templateSaveFailed": "ပုံစံခွက်ကို သိမ်း၍ မရပါ- {message}",
   "templateEmpty": "သိမ်းစရာ မရှိသေးပါ",
   "loadingPreview": "အစမ်းကြည့်ရှုမှု ဖွင့်နေသည်",

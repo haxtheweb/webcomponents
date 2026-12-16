@@ -8,7 +8,6 @@
   "deleteDisabled": "Бу сайтта бетерү сүндерелгән",
   "unableToDeleteMissingId": "Битне бетереп булмый: бит ID'ы юк",
   "deleteItemEndpointUnavailable": "Элемент бетерү ноктасы мөмкин түгел.",
-  "revisionRestored": "Версия яңа коммит буларак кайтарылды.",
   "unableToSaveMissingSite": "Битне саклап булмый: сайт контексты юк",
   "pageSaveEndpointUnavailable": "Бит саклау ноктасы мөмкин түгел.",
   "outlineOperationsDisabled": "Бу сайтта структура операцияләре сүндерелгән",

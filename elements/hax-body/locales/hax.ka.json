@@ -474,7 +474,6 @@
   "keepTemplateIn": "შენახვის ადგილი",
   "saveTemplate": "შაბლონის შენახვა",
   "savingTemplate": "ინახება",
-  "templateSaved": "{title} შენახულია: {where}",
   "templateSaveFailed": "შაბლონის შენახვა ვერ მოხერხდა: {message}",
   "templateEmpty": "შესანახი ჯერ არაფერია",
   "loadingPreview": "გადახედვა იტვირთება",

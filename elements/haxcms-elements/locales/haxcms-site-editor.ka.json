@@ -8,7 +8,6 @@
   "deleteDisabled": "ამ საიტზე წაშლა გამორთულია",
   "unableToDeleteMissingId": "გვერდის წაშლა ვერ მოხერხდა: გვერდის ID აკლია",
   "deleteItemEndpointUnavailable": "ელემენტის წაშლის endpoint ხელმისაწვდომი არ არის.",
-  "revisionRestored": "ვერსია აღდგა, როგორც ახალი commit.",
   "unableToSaveMissingSite": "გვერდის შენახვა ვერ მოხერხდა: საიტის კონტექსტი აკლია",
   "pageSaveEndpointUnavailable": "გვერდის შენახვის endpoint ხელმისაწვდომი არ არის.",
   "outlineOperationsDisabled": "ამ საიტზე სტრუქტურის ოპერაციები გამორთულია",

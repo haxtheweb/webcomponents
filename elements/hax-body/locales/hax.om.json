@@ -474,7 +474,6 @@
   "keepTemplateIn": "Keessatti kaa'i",
   "saveTemplate": "Moodeela olkaa'i",
   "savingTemplate": "Olkaa'aa jira",
-  "templateSaved": "{title} {where} keessatti olkaa'ameera",
   "templateSaveFailed": "Moodeela olkaa'uu hin dandeenye: {message}",
   "templateEmpty": "Ammaaf wanti olkaa'amu hin jiru",
   "loadingPreview": "Durargii fe'aa jira",

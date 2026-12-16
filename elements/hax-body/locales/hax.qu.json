@@ -474,7 +474,6 @@
   "keepTemplateIn": "Kaypi waqaychay",
   "saveTemplate": "Plantillata waqaychay",
   "savingTemplate": "Waqaychachkan",
-  "templateSaved": "{title} {where} nisqapi waqaychasqa",
   "templateSaveFailed": "Plantillataqa mana waqaychayta atikurqanchu: {message}",
   "templateEmpty": "Manaraqmi imapas waqaychanapaq kanchu",
   "loadingPreview": "Ñawpaq qhawayta cargachkan",

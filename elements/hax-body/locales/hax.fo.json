@@ -474,7 +474,6 @@
   "keepTemplateIn": "Goym í",
   "saveTemplate": "Goym skabelón",
   "savingTemplate": "Goymir",
-  "templateSaved": "{title} goymt í {where}",
   "templateSaveFailed": "Kundi ikki goyma skabelónina: {message}",
   "templateEmpty": "Einki er at goyma enn",
   "loadingPreview": "Heintar forsýning",

@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "કોઈ નહીં",
   "bySection": "વિભાગ મુજબ",
-  "bySectionHint": "site.json માં ટોચના સ્તરનાં ફોલ્ડર",
   "sectionsCaption": "દરેક વિભાગ દીઠ શબ્દો, ફકરા અને મથાળાં",
   "section": "વિભાગ",
   "words": "શબ્દો",

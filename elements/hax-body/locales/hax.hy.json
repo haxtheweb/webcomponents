@@ -474,7 +474,6 @@
   "keepTemplateIn": "Պահպանման վայր",
   "saveTemplate": "Պահել ձևանմուշը",
   "savingTemplate": "Պահվում է",
-  "templateSaved": "{title} պահվեց այստեղ՝ {where}",
   "templateSaveFailed": "Չհաջողվեց պահել ձևանմուշը՝ {message}",
   "templateEmpty": "Դեռ պահելու բան չկա",
   "loadingPreview": "Նախադիտումը բեռնվում է",

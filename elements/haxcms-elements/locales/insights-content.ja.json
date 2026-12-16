@@ -20,7 +20,6 @@
   "longestNote": "{title}、{words}",
   "none": "なし",
   "bySection": "セクション別",
-  "bySectionHint": "site.json の最上位フォルダー",
   "sectionsCaption": "セクションごとの語数、段落数、見出し数",
   "section": "セクション",
   "words": "語数",

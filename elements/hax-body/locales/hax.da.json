@@ -474,7 +474,6 @@
   "keepTemplateIn": "Gem i",
   "saveTemplate": "Gem skabelon",
   "savingTemplate": "Gemmer",
-  "templateSaved": "{title} gemt i {where}",
   "templateSaveFailed": "Kunne ikke gemme skabelonen: {message}",
   "templateEmpty": "Der er intet at gemme endnu",
   "loadingPreview": "Indlæser forhåndsvisning",

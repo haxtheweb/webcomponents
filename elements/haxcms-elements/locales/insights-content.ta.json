@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "எதுவுமில்லை",
   "bySection": "பிரிவு வாரியாக",
-  "bySectionHint": "site.json இல் உள்ள மேல்நிலைக் கோப்புறைகள்",
   "sectionsCaption": "ஒவ்வொரு பிரிவிலும் சொற்கள், பத்திகள் மற்றும் தலைப்புகள்",
   "section": "பிரிவு",
   "words": "சொற்கள்",

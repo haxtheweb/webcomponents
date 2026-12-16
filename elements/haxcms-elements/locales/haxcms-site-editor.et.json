@@ -8,7 +8,6 @@
   "deleteDisabled": "Kustutamine on sellel saidil keelatud",
   "unableToDeleteMissingId": "Lehte ei saa kustutada: lehe ID puudub",
   "deleteItemEndpointUnavailable": "Üksuse kustutamise lõpp-punkt pole saadaval.",
-  "revisionRestored": "Redaktsioon taastati uue sissekandena.",
   "unableToSaveMissingSite": "Lehte ei saa salvestada: saidi kontekst puudub",
   "pageSaveEndpointUnavailable": "Lehe salvestamise lõpp-punkt pole saadaval.",
   "outlineOperationsDisabled": "Struktuuri toimingud on sellel saidil keelatud",

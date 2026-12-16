@@ -8,7 +8,6 @@
   "deleteDisabled": "Kufuta kumezimwa kwa tovuti hii",
   "unableToDeleteMissingId": "Imeshindwa kufuta ukurasa: kitambulisho cha ukurasa hakipo",
   "deleteItemEndpointUnavailable": "Sehemu ya mwisho ya kufuta kipengee haipatikani.",
-  "revisionRestored": "Marekebisho yamerejeshwa kama commit mpya.",
   "unableToSaveMissingSite": "Imeshindwa kuhifadhi ukurasa: muktadha wa tovuti haupo",
   "pageSaveEndpointUnavailable": "Sehemu ya mwisho ya kuhifadhi ukurasa haipatikani.",
   "outlineOperationsDisabled": "Operesheni za muhtasari zimezimwa kwa tovuti hii",

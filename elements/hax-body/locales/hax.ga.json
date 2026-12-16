@@ -474,7 +474,6 @@
   "keepTemplateIn": "Coinnigh i",
   "saveTemplate": "Sábháil an teimpléad",
   "savingTemplate": "Á shábháil",
-  "templateSaved": "Sábháladh {title} i {where}",
   "templateSaveFailed": "Níorbh fhéidir an teimpléad a shábháil: {message}",
   "templateEmpty": "Níl aon rud le sábháil fós",
   "loadingPreview": "Réamhamharc á lódáil",

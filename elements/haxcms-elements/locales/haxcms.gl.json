@@ -431,8 +431,6 @@
   "ok": "Aceptar",
   "discardUnsavedChanges": "Descartar os cambios sen gardar?",
   "thisPage": "Esta páxina",
-  "deletePageConfirmMessage": "\"{title}\" quitarase do esquema, pero o seu contido permanece no sistema de ficheiros.",
-  "permanentlyDeleteThisPage": "Eliminar permanentemente esta páxina?",
   "enterTitleForDuplicatedPage": "Introduce o título da páxina duplicada:",
   "titleCopy": "{title} (copia)",
   "importLabel": "Importar",

@@ -431,8 +431,6 @@
   "ok": "හරි",
   "discardUnsavedChanges": "නොසුරකින ලද වෙනස්කම් ඉවත දමන්නද?",
   "thisPage": "මෙම පිටුව",
-  "deletePageConfirmMessage": "\"{title}\" දළ සටහනෙන් ඉවත් කෙරේ, නමුත් එහි අන්තර්ගතය ගොනු පද්ධතියේ ඉතිරි වේ.",
-  "permanentlyDeleteThisPage": "මෙම පිටුව ස්ථිරවම මකන්නද?",
   "enterTitleForDuplicatedPage": "අනුපිටපත් කළ පිටුව සඳහා මාතෘකාව ඇතුළු කරන්න:",
   "titleCopy": "{title} (පිටපත)",
   "importLabel": "ආයාත කරන්න",

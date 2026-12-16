@@ -474,7 +474,6 @@
   "keepTemplateIn": "Păstrează-l în",
   "saveTemplate": "Salvează șablonul",
   "savingTemplate": "Se salvează",
-  "templateSaved": "{title} a fost salvat în {where}",
   "templateSaveFailed": "Șablonul nu a putut fi salvat: {message}",
   "templateEmpty": "Nu există încă nimic de salvat",
   "loadingPreview": "Se încarcă previzualizarea",

@@ -27,7 +27,6 @@
   "brokenOutside": "Неисправне спољне везе",
   "comingSoon": "Ускоро",
   "findings": "Налази о везама",
-  "findingsHint": "Из веза у HTML-у страница и адреса страница у site.json",
   "filterFindings": "Филтрирај налазе",
   "all": "Све",
   "errors": "Грешке",

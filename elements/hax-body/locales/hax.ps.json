@@ -474,7 +474,6 @@
   "keepTemplateIn": "په دې کې یې وساتئ",
   "saveTemplate": "کينډۍ وساتئ",
   "savingTemplate": "ساتل کېږي",
-  "templateSaved": "{title} په {where} کې وساتل شو",
   "templateSaveFailed": "کينډۍ نه شوه ساتل کېدای: {message}",
   "templateEmpty": "لا د ساتلو لپاره څه نشته",
   "loadingPreview": "مخکتنه پورته کېږي",

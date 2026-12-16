@@ -8,7 +8,6 @@
   "deleteDisabled": "Striking er óvirkin fyri henda vevstaðin",
   "unableToDeleteMissingId": "Kundi ikki strika síðu: síðu-ID manglar",
   "deleteItemEndpointUnavailable": "Endapunkt til at strika lut er ikki tøkt.",
-  "revisionRestored": "Útgáva endurstovnað sum nýtt commit.",
   "unableToSaveMissingSite": "Kundi ikki goyma síðu: vevstaðssamanhang manglar",
   "pageSaveEndpointUnavailable": "Endapunkt til síðugoyming er ikki tøkt.",
   "outlineOperationsDisabled": "Yvirlitsgerðir eru óvirknar fyri henda vevstaðin",

@@ -431,8 +431,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "Hủy bỏ các thay đổi chưa lưu?",
   "thisPage": "Trang này",
-  "deletePageConfirmMessage": "\"{title}\" sẽ bị xóa khỏi dàn ý nhưng nội dung vẫn được giữ trên hệ thống tệp.",
-  "permanentlyDeleteThisPage": "Xóa vĩnh viễn trang này?",
   "enterTitleForDuplicatedPage": "Nhập tiêu đề cho trang nhân bản:",
   "titleCopy": "{title} (bản sao)",
   "importLabel": "Nhập",

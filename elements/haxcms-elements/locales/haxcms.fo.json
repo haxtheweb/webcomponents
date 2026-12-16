@@ -431,8 +431,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "Kasta ógoymdar broytingar?",
   "thisPage": "Henda síðan",
-  "deletePageConfirmMessage": "\"{title}\" verður tikin úr yvirlitinum, men innihaldið verður verandi í fílukervinum.",
-  "permanentlyDeleteThisPage": "Strika hesa síðuna endaliga?",
   "enterTitleForDuplicatedPage": "Skriva heiti fyri tvífaldaðu síðuna:",
   "titleCopy": "{title} (avrit)",
   "importLabel": "Innflyt",

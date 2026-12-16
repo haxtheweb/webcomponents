@@ -474,7 +474,6 @@
   "keepTemplateIn": "ಇಲ್ಲಿ ಇರಿಸಿ",
   "saveTemplate": "ಟೆಂಪ್ಲೇಟ್ ಉಳಿಸಿ",
   "savingTemplate": "ಉಳಿಸಲಾಗುತ್ತಿದೆ",
-  "templateSaved": "{title} ಅನ್ನು {where} ಗೆ ಉಳಿಸಲಾಗಿದೆ",
   "templateSaveFailed": "ಟೆಂಪ್ಲೇಟ್ ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: {message}",
   "templateEmpty": "ಉಳಿಸಲು ಇನ್ನೂ ಏನೂ ಇಲ್ಲ",
   "loadingPreview": "ಪೂರ್ವವೀಕ್ಷಣೆ ಲೋಡ್ ಆಗುತ್ತಿದೆ",

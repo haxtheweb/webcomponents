@@ -431,8 +431,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "Itapon ang mga hindi na-save na pagbabago?",
   "thisPage": "Ang pahinang ito",
-  "deletePageConfirmMessage": "Aalisin ang \"{title}\" sa balangkas pero mananatili ang nilalaman nito sa file system.",
-  "permanentlyDeleteThisPage": "Permanenteng burahin ang pahinang ito?",
   "enterTitleForDuplicatedPage": "Ilagay ang pamagat ng dinobleng pahina:",
   "titleCopy": "{title} (kopya)",
   "importLabel": "Import",

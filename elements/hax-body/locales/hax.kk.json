@@ -474,7 +474,6 @@
   "keepTemplateIn": "Сақтау орны",
   "saveTemplate": "Үлгіні сақтау",
   "savingTemplate": "Сақталуда",
-  "templateSaved": "{title} {where} ішіне сақталды",
   "templateSaveFailed": "Үлгіні сақтау мүмкін болмады: {message}",
   "templateEmpty": "Әзірге сақтайтын ештеңе жоқ",
   "loadingPreview": "Алдын ала қарау жүктелуде",

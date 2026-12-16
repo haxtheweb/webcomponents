@@ -27,7 +27,6 @@
   "brokenOutside": "끊어진 외부 링크",
   "comingSoon": "곧 제공 예정",
   "findings": "링크 검사 결과",
-  "findingsHint": "페이지 HTML의 링크와 site.json의 페이지 주소 기준",
   "filterFindings": "검사 결과 필터링",
   "all": "전체",
   "errors": "오류",

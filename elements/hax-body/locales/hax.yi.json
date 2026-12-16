@@ -474,7 +474,6 @@
   "keepTemplateIn": "האַלט עס אין",
   "saveTemplate": "היט אָפּ מוסטער",
   "savingTemplate": "אָפּהיטנדיק…",
-  "templateSaved": "{title} אָפּגעהיט אין {where}",
   "templateSaveFailed": "האָט ניט געקענט אָפּהיטן דעם מוסטער: {message}",
   "templateEmpty": "עס איז נאָך ניטאָ װאָס אָפּצוהיטן",
   "loadingPreview": "לאָדט פֿאָרויסבליק",

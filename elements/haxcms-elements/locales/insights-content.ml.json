@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "ഒന്നുമില്ല",
   "bySection": "വിഭാഗം അനുസരിച്ച്",
-  "bySectionHint": "site.json-ലെ മുകൾ തല ഫോൾഡറുകൾ",
   "sectionsCaption": "ഓരോ വിഭാഗത്തിലെയും വാക്കുകൾ, ഖണ്ഡികകൾ, തലക്കെട്ടുകൾ",
   "section": "വിഭാഗം",
   "words": "വാക്കുകൾ",

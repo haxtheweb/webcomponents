@@ -27,7 +27,6 @@
   "brokenOutside": "Trasiga externa länkar",
   "comingSoon": "Kommer snart",
   "findings": "Länkfynd",
-  "findingsHint": "Från länkar i sidornas HTML och sidadresser i site.json",
   "filterFindings": "Filtrera fynd",
   "all": "Alla",
   "errors": "Fel",

@@ -27,7 +27,6 @@
   "brokenOutside": "ລິ້ງພາຍນອກທີ່ເສຍ",
   "comingSoon": "ໄວໆນີ້",
   "findings": "ຜົນການກວດລິ້ງ",
-  "findingsHint": "ຈາກລິ້ງໃນ HTML ຂອງໜ້າ ແລະ ທີ່ຢູ່ໜ້າໃນ site.json",
   "filterFindings": "ກັ່ນຕອງຜົນການກວດ",
   "all": "ທັງໝົດ",
   "errors": "ຂໍ້ຜິດພາດ",

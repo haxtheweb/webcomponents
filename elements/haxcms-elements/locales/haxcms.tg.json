@@ -431,8 +431,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "Тағйироти нигоҳнадоштаро бекор кунем?",
   "thisPage": "Ин саҳифа",
-  "deletePageConfirmMessage": "«{title}» аз нақша хориҷ карда мешавад, вале мундариҷааш дар системаи файлҳо боқӣ мемонад.",
-  "permanentlyDeleteThisPage": "Ин саҳифаро комилан нест кунем?",
   "enterTitleForDuplicatedPage": "Сарлавҳаи саҳифаи нусхабардоришударо ворид кунед:",
   "titleCopy": "{title} (нусха)",
   "importLabel": "Воридот",

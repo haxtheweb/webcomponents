@@ -8,7 +8,6 @@
   "deleteDisabled": "या साइटसाठी हटवणे अक्षम आहे",
   "unableToDeleteMissingId": "पान हटवता आले नाही: पान id नाही",
   "deleteItemEndpointUnavailable": "आयटम हटवण्याचा एंडपॉइंट उपलब्ध नाही.",
-  "revisionRestored": "आवृत्ती नवीन कमिट म्हणून पुनर्संचयित केली.",
   "unableToSaveMissingSite": "पान जतन करता आले नाही: साइट संदर्भ नाही",
   "pageSaveEndpointUnavailable": "पान जतन एंडपॉइंट उपलब्ध नाही.",
   "outlineOperationsDisabled": "या साइटसाठी रूपरेषा क्रिया अक्षम आहेत",

@@ -474,7 +474,6 @@
   "keepTemplateIn": "Sačuvaj u",
   "saveTemplate": "Sačuvaj predložak",
   "savingTemplate": "Čuvanje",
-  "templateSaved": "{title} sačuvan u {where}",
   "templateSaveFailed": "Nije moguće sačuvati predložak: {message}",
   "templateEmpty": "Još nema ničega za sačuvati",
   "loadingPreview": "Učitavanje pregleda",

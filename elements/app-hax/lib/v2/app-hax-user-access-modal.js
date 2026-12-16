@@ -368,7 +368,11 @@ class AppHaxUserAccessModal extends I18NMixin(DDD) {
    */
   _handleUsernameInput(e) {
     this.username =
-      e && e.detail && typeof e.detail.value === "string" ? e.detail.value : "";
+      e && e.detail && typeof e.detail.value === "string"
+        ? e.detail.value
+        : e && e.target && typeof e.target.value === "string"
+          ? e.target.value
+          : "";
     // Clear error when user types
     if (this.error) {
       this.error = "";

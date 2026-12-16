@@ -474,7 +474,6 @@
   "keepTemplateIn": "Speichern in",
   "saveTemplate": "Vorlage speichern",
   "savingTemplate": "Wird gespeichert",
-  "templateSaved": "{title} in {where} gespeichert",
   "templateSaveFailed": "Die Vorlage konnte nicht gespeichert werden: {message}",
   "templateEmpty": "Es gibt noch nichts zu speichern",
   "loadingPreview": "Vorschau wird geladen",

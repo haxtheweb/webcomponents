@@ -431,8 +431,6 @@
   "ok": "Hagaag",
   "discardUnsavedChanges": "Ma tuuraysaa isbeddellada aan la kaydin?",
   "thisPage": "Boggan",
-  "deletePageConfirmMessage": "\"{title}\" waa laga saari doonaa dulmarka laakiin waxa ku jira waxay ku sii jiri doonaan nidaamka faylasha.",
-  "permanentlyDeleteThisPage": "Ma si joogto ah ayaad u tirtiraysaa boggan?",
   "enterTitleForDuplicatedPage": "Geli cinwaanka bogga la nuqulay:",
   "titleCopy": "{title} (nuqul)",
   "importLabel": "Soo deji",

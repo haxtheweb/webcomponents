@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Tune",
   "bySection": "Li gorî beşê",
-  "bySectionHint": "Peldankên asta jor di site.json de",
   "sectionsCaption": "Peyv, paragraf û sernivîs ji bo her beşê",
   "section": "Beş",
   "words": "Peyv",

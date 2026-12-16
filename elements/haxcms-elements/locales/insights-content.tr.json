@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Yok",
   "bySection": "Bölüme göre",
-  "bySectionHint": "site.json içindeki en üst düzey klasörler",
   "sectionsCaption": "Bölüm başına sözcükler, paragraflar ve başlıklar",
   "section": "Bölüm",
   "words": "Sözcükler",

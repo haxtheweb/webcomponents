@@ -431,8 +431,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "Отхвърляне на незапазените промени?",
   "thisPage": "Тази страница",
-  "deletePageConfirmMessage": "„{title}“ ще бъде премахната от структурата, но съдържанието ѝ остава във файловата система.",
-  "permanentlyDeleteThisPage": "Окончателно изтриване на тази страница?",
   "enterTitleForDuplicatedPage": "Въведете заглавие за дублираната страница:",
   "titleCopy": "{title} (копие)",
   "importLabel": "Импорт",

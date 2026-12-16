@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Hakuna",
   "bySection": "Kwa sehemu",
-  "bySectionHint": "Folda za ngazi ya juu katika site.json",
   "sectionsCaption": "Maneno, aya na vichwa kwa kila sehemu",
   "section": "Sehemu",
   "words": "Maneno",

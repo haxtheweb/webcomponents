@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Нет",
   "bySection": "По разделам",
-  "bySectionHint": "Папки верхнего уровня в site.json",
   "sectionsCaption": "Слова, абзацы и заголовки по разделам",
   "section": "Раздел",
   "words": "Слова",

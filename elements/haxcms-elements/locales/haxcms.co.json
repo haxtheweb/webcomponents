@@ -431,8 +431,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "Scartà e mudifiche micca salvate?",
   "thisPage": "Sta pagina",
-  "deletePageConfirmMessage": "\"{title}\" serà cacciata da u schema ma u so cuntenutu ferma nant'à u sistema di schedarii.",
-  "permanentlyDeleteThisPage": "Sguassà sta pagina per sempre?",
   "enterTitleForDuplicatedPage": "Scrivite u titulu di a pagina duplicata:",
   "titleCopy": "{title} (copia)",
   "importLabel": "Impurtà",

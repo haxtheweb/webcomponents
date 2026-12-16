@@ -431,8 +431,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "Descartar alterações não salvas?",
   "thisPage": "Esta página",
-  "deletePageConfirmMessage": "\"{title}\" será removida do esboço, mas seu conteúdo permanecerá no sistema de arquivos.",
-  "permanentlyDeleteThisPage": "Excluir esta página permanentemente?",
   "enterTitleForDuplicatedPage": "Digite o título da página duplicada:",
   "titleCopy": "{title} (cópia)",
   "importLabel": "Importar",

@@ -8,7 +8,6 @@
   "deleteDisabled": "ለዚህ ድረ-ገጽ መሰረዝ ተሰናክሏል",
   "unableToDeleteMissingId": "ገጹን መሰረዝ አልተቻለም: የገጽ id ይጎድላል",
   "deleteItemEndpointUnavailable": "የንጥል መሰረዣ የመጨረሻ ነጥብ አይገኝም።",
-  "revisionRestored": "ክለሳው እንደ አዲስ ኮሚት ተመልሷል።",
   "unableToSaveMissingSite": "ገጹን ማስቀመጥ አልተቻለም: የድረ-ገጽ አውድ ይጎድላል",
   "pageSaveEndpointUnavailable": "የገጽ ማስቀመጫ የመጨረሻ ነጥብ አይገኝም።",
   "outlineOperationsDisabled": "ለዚህ ድረ-ገጽ የዝርዝር ንድፍ ክዋኔዎች ተሰናክለዋል",
