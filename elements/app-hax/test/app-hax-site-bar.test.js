@@ -570,6 +570,53 @@ describe("AppHaxSiteBars site status (haxtheweb/issues#3455)", () => {
     expect(opened).to.deep.equal([]);
     expect(toasts.length).to.equal(1);
   });
+  // haxtheweb/issues#3508: the card is reused for another site when the list
+  // changes, so a menu left open after an action moved onto that site and a
+  // second click ran against it. Every action closes the menu.
+  it("closes the options menu after every action, live or archived", async () => {
+    const { fixture: fx, html: h } = await import("@open-wc/testing");
+    const run = async (el) => {
+      const menu = el.shadowRoot.querySelector("simple-context-menu");
+      const buttons = Array.from(
+        el.shadowRoot.querySelectorAll(
+          "simple-context-menu simple-toolbar-button",
+        ),
+      );
+      expect(buttons.length).to.be.greaterThan(1);
+      const stillOpen = [];
+      for (const button of buttons) {
+        el.toggleOptionsMenu();
+        await menu.updateComplete;
+        expect(menu.open, "menu opens").to.equal(true);
+        // what a person clicks: the button inside the toolbar button
+        const inner =
+          button.shadowRoot && button.shadowRoot.querySelector("button");
+        (inner || button).click();
+        await menu.updateComplete;
+        if (menu.open) {
+          stillOpen.push(button.getAttribute("label"));
+        }
+        menu.close();
+      }
+      return stillOpen;
+    };
+    const prevApi = store.AppHaxAPI;
+    // no API: the archived actions stop after closing the menu
+    store.AppHaxAPI = null;
+    try {
+      const live = await fx(h`<app-hax-site-bar></app-hax-site-bar>`);
+      live.siteOperation = () => {};
+      live.openUserAccess = () => live.closeOptionsMenu();
+      expect(await run(live)).to.deep.equal([]);
+      const archived = await fx(h`<app-hax-site-bar
+        archived
+        archived-name="old-1"
+      ></app-hax-site-bar>`);
+      expect(await run(archived)).to.deep.equal([]);
+    } finally {
+      store.AppHaxAPI = prevApi;
+    }
+  });
   it("offers Run page check on a live site", async () => {
     const { fixture: fx, html: h } = await import("@open-wc/testing");
     const el = await fx(h`<app-hax-site-bar></app-hax-site-bar>`);

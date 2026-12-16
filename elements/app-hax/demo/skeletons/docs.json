@@ -73,7 +73,7 @@
     "files": []
   },
   "theme": {
-    "hexCode": "#607d8b",
+    "hexCode": "#546e7a",
     "cssVariable": "--simple-colors-default-theme-blue-grey-6",
     "icon": "icons:description",
     "image": "@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-haxma-theme-thumb.jpg"
