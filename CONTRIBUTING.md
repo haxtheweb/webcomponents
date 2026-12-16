@@ -454,6 +454,7 @@ Purpose: script the WCAG 2.2 A and AA criteria axe-core does not test, so HAX's 
   - 3.2.1: Tab never opens a page, a dialog or edit mode.
   - 3.2.2: changing a select, checkbox or radio never opens a page or a dialog.
   - 3.3.1 and 3.3.3: question blocks are checked with nothing picked and with a wrong answer; the feedback text and what is announced are recorded.
+  - 3.2.2, 3.3.1 and 3.3.3 on the forms: every field in the Site Settings forms (Site, SEO, Author, Appearance, Features, Blocks, Editor) is changed and must not move the person anywhere; each required field is emptied, and sign in and site creation are put through each error they can show. Every error must be shown in text, mark the field in error (and only that field) invalid, stay marked when focus reaches the field, and say how to fix it. A wrong username or password is exempt from saying which, for security.
   - 4.1.3: toasts are live regions before their text arrives.
 - **Run locally**: `yarn test:vpat-criteria` (`--surfaces themes,blocks,editor`, `--themes a,b`, `--checks zoom,spacing,…`, `--json <file>`, `--shard i/n`, `--chrome <path>`, `--strict` to exit 1 on any finding). Outside requests are aborted.
 - **CI**: the `vpat-criteria` workflow runs weekly, on release tags and by hand, and keeps the JSON as a workflow artifact. It is report-only; a criterion moves into a blocking gate once its findings are fixed or baselined.
