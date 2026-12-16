@@ -558,6 +558,7 @@
   "rich-text-editor-heading-picker": "@haxtheweb/rich-text-editor/lib/buttons/rich-text-editor-heading-picker.js",
   "rich-text-editor-icon-picker": "@haxtheweb/rich-text-editor/lib/buttons/rich-text-editor-icon-picker.js",
   "rich-text-editor-image": "@haxtheweb/rich-text-editor/lib/buttons/rich-text-editor-image.js",
+  "rich-text-editor-language": "@haxtheweb/rich-text-editor/lib/buttons/rich-text-editor-language.js",
   "rich-text-editor-link": "@haxtheweb/rich-text-editor/lib/buttons/rich-text-editor-link.js",
   "rich-text-editor-picker": "@haxtheweb/rich-text-editor/lib/buttons/rich-text-editor-picker.js",
   "rich-text-editor-prompt-button": "@haxtheweb/rich-text-editor/lib/buttons/rich-text-editor-prompt-button.js",
