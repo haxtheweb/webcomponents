@@ -2462,10 +2462,27 @@ const DDDResetEnd = css`
       --ddd-palette-accent,
       var(--ddd-theme-primary, var(--ddd-primary-0))
     );
+    /* dark mode: a primary drawn on the page (not behind text) is half
+       mixed with white, so even the darkest primary (navy, black) keeps
+       3:1 against a dark page; palette accents already carry their own
+       dark-mode colour */
+    --ddd-treatment-accent-dark: var(
+      --ddd-palette-accent,
+      color-mix(
+        in srgb,
+        var(--ddd-theme-primary, var(--ddd-primary-0)) 50%,
+        var(--ddd-theme-default-white)
+      )
+    );
   }
   [data-design-treatment][data-primary],
   [data-instructional-action][data-primary] {
     --ddd-treatment-accent: var(--ddd-theme-primary, var(--ddd-primary-0));
+    --ddd-treatment-accent-dark: color-mix(
+      in srgb,
+      var(--ddd-theme-primary, var(--ddd-primary-0)) 50%,
+      var(--ddd-theme-default-white)
+    );
   }
   /* the action icon: palette chip, then theme primary, then the colour of
      the action type */
@@ -2474,17 +2491,33 @@ const DDDResetEnd = css`
       --ddd-palette-chip,
       var(--ddd-theme-primary, var(--instructional-action-color, blue))
     );
+    --ddd-instructional-icon-dark: var(
+      --ddd-palette-chip,
+      color-mix(
+        in srgb,
+        var(--ddd-theme-primary, var(--instructional-action-color, blue)) 50%,
+        var(--ddd-theme-default-white)
+      )
+    );
   }
   [data-instructional-action][data-primary] {
     --ddd-instructional-icon: var(
       --ddd-theme-primary,
       var(--instructional-action-color, blue)
     );
+    --ddd-instructional-icon-dark: color-mix(
+      in srgb,
+      var(--ddd-theme-primary, var(--instructional-action-color, blue)) 50%,
+      var(--ddd-theme-default-white)
+    );
   }
   [data-design-treatment="vert"] {
     border-bottom: none;
     border-left: var(--ddd-theme-header-border-thickness) solid
-      var(--ddd-treatment-accent);
+      light-dark(
+        var(--ddd-treatment-accent),
+        var(--ddd-treatment-accent-dark, var(--ddd-treatment-accent))
+      );
     padding-left: var(--ddd-spacing-3);
   }
 
@@ -2529,7 +2562,10 @@ const DDDResetEnd = css`
     transition: width var(--ddd-duration-normal, 0.3s) ease-in-out;
     width: var(--ddd-theme-header-border-treatment);
     border-bottom: var(--ddd-theme-header-border-thickness) solid
-      var(--ddd-treatment-accent);
+      light-dark(
+        var(--ddd-treatment-accent),
+        var(--ddd-treatment-accent-dark, var(--ddd-treatment-accent))
+      );
     height: 0;
     display: block;
     padding-top: var(--ddd-spacing-2);
@@ -2543,7 +2579,10 @@ const DDDResetEnd = css`
     content: "";
     width: var(--ddd-theme-header-border-treatment);
     border-bottom: var(--ddd-theme-header-border-thickness) solid
-      var(--ddd-treatment-accent);
+      light-dark(
+        var(--ddd-treatment-accent),
+        var(--ddd-treatment-accent-dark, var(--ddd-treatment-accent))
+      );
     height: 0;
     display: block;
     position: relative;
@@ -2580,9 +2619,12 @@ const DDDResetEnd = css`
     padding: 12px 0 0;
     margin: 8px 4px 0 0;
     z-index: 2;
-    background-color: var(
-      --lowContrast-override,
-      var(--ddd-instructional-icon)
+    /* --lowContrast-override is the ink for text ON the primary; it suits
+       the icon on a light page, but on a dark page it is black on dark, so
+       dark mode uses the lightened primary instead */
+    background-color: light-dark(
+      var(--lowContrast-override, var(--ddd-instructional-icon)),
+      var(--ddd-instructional-icon-dark, var(--ddd-instructional-icon))
     );
     mask-repeat: no-repeat;
     mask-size: contain;
