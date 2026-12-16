@@ -28,9 +28,9 @@
     "test": "web-test-runner \"test/**/*.test.js\" --node-resolve --config=../../web-test-runner.config.mjs --playwright --browsers chromium"
   },
   "dependencies": {
-    "lit": "3.3.3",
     "@haxtheweb/d-d-d": "^26.12.1",
-    "@haxtheweb/simple-icon": "^26.12.1"
+    "@haxtheweb/simple-icon": "^26.12.1",
+    "lit": "3.3.3"
   },
   "devDependencies": {
     "@custom-elements-manifest/analyzer": "0.11.0",
@@ -45,5 +45,6 @@
   "hax": {
     "cli": true
   },
-  "customElements": "custom-elements.json"
+  "customElements": "custom-elements.json",
+  "gitHead": "1cebbdcb26eee2040f054defaacc15d7e4d85172"
 }

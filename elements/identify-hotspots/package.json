@@ -33,10 +33,10 @@
   "devDependencies": {
     "@custom-elements-manifest/analyzer": "0.11.0",
     "@haxtheweb/deduping-fix": "^26.12.1",
-    "@web/dev-server": "0.4.6",
-    "concurrently": "9.2.5",
+    "@haxtheweb/user-action": "^26.12.1",
     "@open-wc/testing": "4.0.0",
-    "@haxtheweb/user-action": "^26.12.1"
+    "@web/dev-server": "0.4.6",
+    "concurrently": "9.2.5"
   },
   "private": false,
   "publishConfig": {
@@ -45,5 +45,6 @@
   "hax": {
     "cli": true
   },
-  "customElements": "custom-elements.json"
+  "customElements": "custom-elements.json",
+  "gitHead": "1cebbdcb26eee2040f054defaacc15d7e4d85172"
 }

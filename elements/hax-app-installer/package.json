@@ -50,5 +50,6 @@
   "hax": {
     "cli": true
   },
-  "customElements": "custom-elements.json"
+  "customElements": "custom-elements.json",
+  "gitHead": "1cebbdcb26eee2040f054defaacc15d7e4d85172"
 }

@@ -53,11 +53,11 @@
   "devDependencies": {
     "@custom-elements-manifest/analyzer": "0.11.0",
     "@haxtheweb/deduping-fix": "^26.12.1",
+    "@haxtheweb/demo-snippet": "^26.12.1",
+    "@haxtheweb/play-list": "^26.12.1",
     "@open-wc/testing": "4.0.0",
     "@web/dev-server": "0.4.6",
-    "concurrently": "9.2.5",
-    "@haxtheweb/play-list": "^26.12.1",
-    "@haxtheweb/demo-snippet": "^26.12.1"
+    "concurrently": "9.2.5"
   },
   "private": false,
   "publishConfig": {
@@ -70,5 +70,5 @@
     "haxtheweb",
     "lit"
   ],
-  "gitHead": "245e0cd5ba8ffa15c755a58abc4f60f74a2f876c"
+  "gitHead": "1cebbdcb26eee2040f054defaacc15d7e4d85172"
 }

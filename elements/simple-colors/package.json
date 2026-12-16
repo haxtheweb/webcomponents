@@ -46,8 +46,8 @@
     "lit": "3.3.3"
   },
   "peerDependencies": {
-    "@haxtheweb/simple-picker": ">=26.8.0",
-    "@haxtheweb/simple-modal": ">=26.8.0"
+    "@haxtheweb/simple-modal": ">=26.8.0",
+    "@haxtheweb/simple-picker": ">=26.8.0"
   },
   "peerDependenciesMeta": {
     "@haxtheweb/simple-picker": {
@@ -75,5 +75,5 @@
     "haxtheweb",
     "lit"
   ],
-  "gitHead": "245e0cd5ba8ffa15c755a58abc4f60f74a2f876c"
+  "gitHead": "1cebbdcb26eee2040f054defaacc15d7e4d85172"
 }
