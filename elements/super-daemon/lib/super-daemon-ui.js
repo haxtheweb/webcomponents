@@ -1595,17 +1595,43 @@ export class SuperDaemonUI extends SimpleFilterMixin(I18NMixin(SimpleColors)) {
     }
     if (this.filtered.length > 0) {
       switch (e.key) {
-        case "Enter":
+        case "Enter": {
           e.preventDefault();
           // Stop the keydown from bubbling to window-level listeners (e.g.
           // hax-body's _onKeyDown) which would split the active paragraph.
           // selected() runs synchronously and calls close() before this
           // event would reach window, so a guard on `opened` there can't help.
           e.stopPropagation();
+          // a program's results are made from what was typed a moment ago
+          // (debounced): Enter pressed straight after typing would run the
+          // result for the old text ("Save title: Contact" while "Contact
+          // us" is typed). Ask for results from the text as it is now, then
+          // take the first one (haxtheweb/issues#3542 A7)
+          if (this.programName) {
+            const flush = { pending: null };
+            this.dispatchEvent(
+              new CustomEvent("super-daemon-program-flush", {
+                bubbles: true,
+                composed: true,
+                cancelable: false,
+                detail: flush,
+              }),
+            );
+            if (flush.pending) {
+              flush.pending.then(async () => {
+                await this.updateComplete;
+                if (this.filtered.length > 0) {
+                  this._selectAt(0);
+                }
+              });
+              break;
+            }
+          }
           // the highlighted result, else the first; by result index, so it
           // holds when the virtualizer has scrolled rows out of the DOM
           this._selectAt(this._selectedIndex >= 0 ? this._selectedIndex : 0);
           break;
+        }
         case "ArrowUp": {
           e.preventDefault();
           e.stopPropagation();

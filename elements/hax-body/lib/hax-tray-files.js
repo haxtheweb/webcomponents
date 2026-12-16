@@ -767,6 +767,11 @@ class HaxTrayFiles extends I18NMixin(LitElement) {
       throw new Error("listFiles " + status);
     }
     const data = (response && response.data) || {};
+    // what the store takes, so an upload over the size is refused before
+    // it is sent (the backends send this with the list)
+    if (data.uploadLimits) {
+      HAXStore.setUploadLimits(data.uploadLimits);
+    }
     const files = Array.isArray(data.files) ? data.files : [];
     const page = data.page || {};
     return {

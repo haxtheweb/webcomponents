@@ -181,5 +181,7 @@
   "selectedTheme": "Selected",
   "activeAndSelected": "Active now and selected",
   "activeNow": "Active now",
-  "selectedOnSave": "Selected, applies when you save"
+  "selectedOnSave": "Selected, applies when you save",
+  "nothingAtAddressBefore": "There is no site or page at",
+  "nothingAtAddressAfter": ". It may be mistyped, or the site may be archived. Your sites are below."
 }

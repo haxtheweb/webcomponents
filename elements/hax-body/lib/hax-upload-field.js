@@ -641,6 +641,39 @@ class HaxUploadField extends winEventsElement(I18NMixin(SimpleFieldsUpload)) {
       this.shadowRoot.querySelector("#fileupload").files = [];
       return;
     }
+    // a file over the site's size limit is refused here, before it is
+    // sent: the person would otherwise wait for the whole upload to fail
+    const tooLarge =
+      e && e.detail && e.detail.file
+        ? HAXStore.uploadRefusal(e.detail.file)
+        : "";
+    if (tooLarge) {
+      e.preventDefault();
+      e.stopPropagation();
+      this.__allowUpload = false;
+      const queue = this.shadowRoot
+        ? this.shadowRoot.querySelector("#fileupload")
+        : null;
+      if (queue) {
+        queue.files = [];
+      }
+      const message = this.t.uploadOfFileFailed
+        .replace("{name}", () => e.detail.file.name || "")
+        .replace("{reason}", () => tooLarge);
+      this.dispatchEvent(
+        new CustomEvent("hax-upload-failed", {
+          bubbles: true,
+          composed: true,
+          cancelable: false,
+          detail: { file: e.detail.file, message, refused: true },
+        }),
+      );
+      // the Files page shows it in place; elsewhere (the editor) say it here
+      if (!this.hasAttribute("quiet-failures")) {
+        HAXStore.toast(message, 6000, { hat: "error" });
+      }
+      return;
+    }
     // uploadRequirements: validate the selected file BEFORE upload. When
     // the schema field declares extensions and/or types, a file that does
     // not match is blocked with a toast so the user re-selects.
@@ -691,6 +724,16 @@ class HaxUploadField extends winEventsElement(I18NMixin(SimpleFieldsUpload)) {
       }
     } else {
       this.__allowUpload = false;
+      // this upload goes ahead: whoever shows its results can clear an
+      // earlier failure now
+      this.dispatchEvent(
+        new CustomEvent("hax-upload-start", {
+          bubbles: true,
+          composed: true,
+          cancelable: false,
+          detail: { file: e && e.detail ? e.detail.file || null : null },
+        }),
+      );
       // Local HAXcms v1 uploads send nodeId as a multipart form field.
       // The target/headers/field-name were wired in _haxAppPickerSelection;
       // here (the "let it proceed" pass) the simple-file-upload FormData is

@@ -99,6 +99,21 @@ describe("revision model: commit messages", () => {
     expect(outside.family).to.equal("other");
   });
 
+  it("counts a page brought back from the Trash as a restore", () => {
+    // haxtheweb/issues#3542 A11: it read "Other change" and the Restores
+    // filter left it out
+    const restored = describeRevision({
+      message:
+        "[H:restoreTrashItem:ab12] Page restored from trash: About (item-1)",
+    });
+    expect(restored.family).to.equal("restore");
+    expect(restored.labelKey).to.equal("opRestore");
+    expect(revisionMatchesFilter(restored, "restore")).to.be.true;
+    expect(legacyOp("Page restored from trash: About (item-1)")).to.equal(
+      "restoreTrashItem",
+    );
+  });
+
   it("filters by family", () => {
     const r = describeRevision({ message: "[H:updateItem] x" });
     expect(revisionMatchesFilter(r, "all")).to.be.true;

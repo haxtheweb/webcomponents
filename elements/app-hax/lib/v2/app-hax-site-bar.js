@@ -549,8 +549,9 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
     }
     modal.cancelText = this.t.cancel;
 
-    // Mark archive operations as dangerous for red styling
-    modal.dangerous = op === "archiveSite";
+    // archiving can be undone (Restore, or download from Archived), so it
+    // is not styled as a destructive action (haxtheweb/issues#3542 C9)
+    modal.dangerous = false;
 
     modal.confirmAction = this.confirmOperation.bind(this);
     modal.cancelAction = this.cancelOperation.bind(this);

@@ -1634,6 +1634,7 @@ class SuperDaemon extends I18NMixin(SimpleColors) {
                 program-placeholder="${this.programPlaceholder || ""}"
                 program-search="${this.programSearch}"
                 @value-changed="${this.inputfilterChanged}"
+                @super-daemon-program-flush="${this._flushProgram}"
                 @super-daemon-close="${this.close}"
                 @super-daemon-expand="${this.expand}"
                 @super-daemon-command-context-changed="${
@@ -1695,6 +1696,7 @@ class SuperDaemon extends I18NMixin(SimpleColors) {
                 program-placeholder="${this.programPlaceholder || ""}"
                 program-search="${this.programSearch}"
                 @value-changed="${this.inputfilterChanged}"
+                @super-daemon-program-flush="${this._flushProgram}"
                 @super-daemon-close="${this.close}"
                 @super-daemon-command-context-changed="${
                   this.commandContextChanged
@@ -2069,6 +2071,7 @@ class SuperDaemon extends I18NMixin(SimpleColors) {
         this.loading = true;
       }
       this._programDebounceTimeout = setTimeout(async () => {
+        this._programDebounceTimeout = null;
         // the program can be closed or swapped during the debounce window
         const program = this._programToRun;
         if (typeof program !== "function") {
@@ -2087,6 +2090,33 @@ class SuperDaemon extends I18NMixin(SimpleColors) {
       // we moved back out of a context, reset complete
       this.items = this.filterItems(this.allItems, this.context);
     }
+  }
+
+  /**
+   * Enter was pressed while a program's results still wait on the typing
+   * debounce: run the program now with the text as it is, and hand back
+   * the promise so the field takes the first fresh result.
+   * @param {CustomEvent} e detail.pending is set when there was a wait
+   */
+  _flushProgram(e) {
+    if (
+      !e ||
+      !e.detail ||
+      !this._programDebounceTimeout ||
+      typeof this._programToRun !== "function"
+    ) {
+      return;
+    }
+    clearTimeout(this._programDebounceTimeout);
+    this._programDebounceTimeout = null;
+    const program = this._programToRun;
+    const input = this.value;
+    e.detail.pending = (async () => {
+      this.loading = true;
+      this.programResults = await program(input, this._programValues);
+      this.loading = false;
+      await this.updateComplete;
+    })();
   }
 
   itemsForDisplay(items, programResults) {
