@@ -217,11 +217,10 @@ class AppHaxTheme extends HAXCMSRememberRoute(
             height: 0px;
           }
           .main-content site-active-title h1 {
-            height: 48px;
-            overflow: hidden;
-            margin-top: 64px;
-            text-overflow: ellipsis;
-            word-break: break-all;
+            /* a long title wraps onto more lines instead of being cut
+               off at a fixed height (WCAG 1.4.4) */
+            min-height: 48px;
+            overflow-wrap: anywhere;
             margin-top: 64px;
             margin-bottom: 8px;
           }

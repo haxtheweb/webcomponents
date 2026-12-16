@@ -976,7 +976,11 @@ class SuperDaemon extends I18NMixin(SimpleColors) {
         @media screen and (max-width: 768px) {
           :host([wand]) absolute-position-behavior {
             max-width: calc(100vw - 60px); /* Even less space on mobile */
-            left: var(--ddd-spacing-2);
+            /* the positioner writes an inline left beside the top bar field,
+               which can sit near the right edge; on a narrow window the
+               popover starts at the window's edge so all of it is on screen
+               (WCAG 1.4.10) */
+            left: var(--ddd-spacing-2) !important;
           }
         }
       `,

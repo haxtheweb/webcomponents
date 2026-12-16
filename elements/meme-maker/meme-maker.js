@@ -30,7 +30,10 @@ class MemeMaker extends LitElement {
           margin: 0;
           padding: 0;
           font-size: 20px;
-          overflow: hidden;
+          /* captions that outgrow the picture (larger text spacing) extend
+             past it instead of being cut off; their black outline keeps
+             them readable on any background (WCAG 1.4.12) */
+          overflow: visible;
           /* room for a line of each caption even when the picture is very
              short or has not loaded, so the two never sit on each other */
           --meme-maker-caption-size: var(--meme-maker-font-size, 36px);
@@ -62,6 +65,10 @@ class MemeMaker extends LitElement {
           font-family: "Impact", "Arial Black", "sans serif";
           line-height: 1.2;
           font-size: var(--meme-maker-caption-size);
+          /* a long word breaks inside the picture rather than running past
+             its edge, also with larger text spacing (WCAG 1.4.12) */
+          overflow-wrap: anywhere;
+          box-sizing: border-box;
           color: white;
           text-shadow:
             -1px -1px 0 #000,

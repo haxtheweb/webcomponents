@@ -117,13 +117,13 @@ class MapMenuHeader extends I18NMixin(LitElement) {
           text-transform: var(--map-menu-text-transform, none);
           font-size: var(--map-menu-font-size);
           font-weight: var(--map-menu-font-weight);
-          text-overflow: ellipsis;
           vertical-align: middle;
           max-width: 240px;
           margin-left: var(--map-menu-header-title-margin, 8px);
-          white-space: nowrap;
-          overflow: hidden;
-          word-break: break-all;
+          /* long titles wrap rather than end in an ellipsis, so the whole
+             title stays readable with larger text spacing (WCAG 1.4.12) */
+          white-space: normal;
+          overflow-wrap: anywhere;
         }
 
         button {

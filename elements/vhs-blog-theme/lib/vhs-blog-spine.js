@@ -220,7 +220,10 @@ export class VhsBlogSpine extends LitElement {
           );
           line-height: 1.05;
           min-width: 50%;
-          overflow: hidden;
+          /* the title is sized to fit the spine; text that still grows
+             (larger text spacing) runs past it rather than being cut
+             (WCAG 1.4.12) */
+          overflow: visible;
           position: relative;
           z-index: 1;
         }

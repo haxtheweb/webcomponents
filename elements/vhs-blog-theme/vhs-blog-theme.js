@@ -1224,7 +1224,9 @@ class VhsBlogTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
           display: flex;
           flex-direction: column;
           align-items: center;
-          overflow: hidden;
+          /* titles are sized to fit the case; text that still grows (larger
+             text spacing) runs past it rather than being cut (WCAG 1.4.12) */
+          overflow: visible;
           text-decoration: none;
           box-shadow:
             inset 2px 0 0 rgba(255, 255, 255, 0.18),
@@ -1393,7 +1395,9 @@ class VhsBlogTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
           text-transform: var(--vhs-case-transform);
           font-size: 20px;
           line-height: var(--ddd-lh-100, 1);
-          overflow: hidden;
+          /* fitted to the box; larger text spacing runs past rather than
+             being cut (WCAG 1.4.12) */
+          overflow: visible;
         }
         .fly .mouth {
           position: absolute;

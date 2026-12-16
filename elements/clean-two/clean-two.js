@@ -562,12 +562,12 @@ class CleanTwo extends LTIResizingMixin(
             height: 0px;
           }
           site-active-title h1 {
+            /* a long title wraps onto more lines instead of being cut
+               off at a fixed height (WCAG 1.4.4) */
             width: 100%;
-            height: 48px;
+            min-height: 48px;
             margin: 0;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            word-break: break-all;
+            overflow-wrap: anywhere;
             font-size: var(--ddd-font-size-xs);
           }
         }
