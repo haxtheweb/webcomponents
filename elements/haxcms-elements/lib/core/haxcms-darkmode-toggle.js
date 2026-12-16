@@ -15,7 +15,6 @@ export class HAXCMSDarkmodeToggle extends I18NMixin(DarkmodeToggle) {
       ...this.t,
       darkModeToast: "I'm ascared of the dark",
       lightModeToast: "Sunny day it is",
-      deviceDarkNote: "On because your device is set to dark",
     };
     this.registerLocalization({
       context: this,
@@ -27,11 +26,6 @@ export class HAXCMSDarkmodeToggle extends I18NMixin(DarkmodeToggle) {
       const _mobx_val_0 = toJS(store.darkMode);
       Promise.resolve().then(() => {
         this.checked = _mobx_val_0;
-        this.deviceDark = globalThis.matchMedia(
-          "(prefers-color-scheme: dark)",
-        ).matches;
-        this.disabled = this.deviceDark;
-        this.deviceDarkNote = this.t.deviceDarkNote;
       });
     });
   }

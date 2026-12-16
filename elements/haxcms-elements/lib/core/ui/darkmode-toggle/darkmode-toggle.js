@@ -14,8 +14,6 @@ export class DarkmodeToggle extends LitElement {
     this.checked = false;
     this.label = "Dark mode";
     this.disabled = false;
-    this.deviceDark = false;
-    this.deviceDarkNote = "On because your device is set to dark";
   }
 
   static get tag() {
@@ -48,41 +46,25 @@ export class DarkmodeToggle extends LitElement {
       label: {
         type: String,
       },
-      /** the device asks for dark: the switch shows on and says why it
-       * can't be turned off here */
-      deviceDark: {
-        type: Boolean,
-        reflect: true,
-        attribute: "device-dark",
-      },
-      deviceDarkNote: {
-        type: String,
-        attribute: "device-dark-note",
-      },
     };
   }
 
   render() {
-    const on = this.checked || this.deviceDark;
+    // the switch shows the mode in use; a dark device only sets the
+    // starting point, the person can always change it here
+    const on = !!this.checked;
     const iconSrc = on ? moon : sun;
-    const note = this.disabled && this.deviceDark ? this.deviceDarkNote : "";
     return html`
       <button
         class="darkmode-toggle-btn"
         ?disabled="${this.disabled}"
         aria-pressed="${on}"
         aria-label="${this.label}"
-        aria-describedby="${note ? "note" : ""}"
-        title="${note}"
         @click="${this._toggle}"
         @keydown="${this._handleKeydown}"
       >
         <img class="icon" src="${iconSrc}" alt="" aria-hidden="true" />
-        <span class="label"
-          >${this.label}${
-            note ? html`<span class="note" id="note">${note}</span>` : ""
-          }</span
-        >
+        <span class="label">${this.label}</span>
         <span class="switch" aria-hidden="true"
           ><span class="knob"></span
         ></span>
@@ -145,15 +127,6 @@ export class DarkmodeToggle extends LitElement {
           display: flex;
           flex-direction: column;
         }
-        .note {
-          font-size: var(--hax-ui-admin-font-size-xs, 14px);
-          font-weight: var(--ddd-font-weight-regular, 400);
-          color: var(--hax-ui-text-muted);
-        }
-        /* said why, so the row reads as a fact, not a broken control */
-        :host([disabled][device-dark]) .darkmode-toggle-btn {
-          opacity: 1;
-        }
         .switch {
           position: relative;
           flex: none;
@@ -174,12 +147,10 @@ export class DarkmodeToggle extends LitElement {
           background-color: var(--hax-ui-surface);
           transition: transform var(--hax-ui-duration) var(--hax-ui-easing);
         }
-        :host([checked]) .switch,
-        :host([device-dark]) .switch {
+        :host([checked]) .switch {
           background-color: var(--hax-ui-primary);
         }
-        :host([checked]) .knob,
-        :host([device-dark]) .knob {
+        :host([checked]) .knob {
           transform: translateX(16px);
           background-color: var(--hax-ui-on-primary);
         }

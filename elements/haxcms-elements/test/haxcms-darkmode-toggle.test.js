@@ -48,6 +48,26 @@ describe("haxcms-darkmode-toggle", () => {
     expect(element.checked).to.equal(false);
   });
 
+  describe("device color scheme", () => {
+    it("never locks the switch, so a dark device can still pick light", async () => {
+      await element.updateComplete;
+      const btn = element.shadowRoot.querySelector(".darkmode-toggle-btn");
+      expect(element.disabled).to.equal(false);
+      expect(btn.disabled).to.equal(false);
+    });
+
+    it("shows the mode in use, not the device's", async () => {
+      element.checked = false;
+      await element.updateComplete;
+      const btn = element.shadowRoot.querySelector(".darkmode-toggle-btn");
+      expect(btn.getAttribute("aria-pressed")).to.equal("false");
+      btn.click();
+      await element.updateComplete;
+      expect(element.checked).to.equal(true);
+      expect(btn.getAttribute("aria-pressed")).to.equal("true");
+    });
+  });
+
   describe("toggle", () => {
     it("flips checked to the opposite value", () => {
       element.checked = false;
