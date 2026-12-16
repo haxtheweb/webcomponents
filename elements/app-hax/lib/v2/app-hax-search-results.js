@@ -219,9 +219,12 @@ export class AppHaxSearchResults extends I18NMixin(SimpleColors) {
           justify-content: flex-start;
         }
 
+        /* every card in the list takes the tallest card's height, so a
+           card with less to say keeps the same shape as its neighbors */
         app-hax-site-bar {
           margin: 0;
           width: 100%;
+          flex: 1 1 auto;
         }
         .description {
           max-height: 64px;

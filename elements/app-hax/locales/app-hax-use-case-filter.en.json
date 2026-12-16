@@ -152,5 +152,7 @@
   "clearSearch": "Clear search",
   "showAllKits": "Show all Kits",
   "archivedSitesHeading": "Archived sites",
+  "homePageTitle": "Home",
+  "homePageContent": "Edit this page to get started on your HAX site!",
   "blankSiteDescriptionTheme": "The Clean One theme and one blank Home page"
 }

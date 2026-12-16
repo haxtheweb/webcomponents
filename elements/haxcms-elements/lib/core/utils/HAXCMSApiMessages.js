@@ -210,6 +210,20 @@ export const HAXCMS_API_MESSAGES_EN = Object.freeze({
   PLUGIN_IMPORT_EMPTY: "The importer didn't return anything to import.",
   PLUGIN_SITE_REQUIRED: "This needs a site, and it was run without one.",
   PLUGIN_HOST_UNREACHABLE: "Unable to reach {host}.",
+  IMPORT_SOURCE_KIND:
+    "That importer takes a different kind of source: an uploaded file instead of a URL, or the other way around.",
+  IMPORT_SPREADSHEET_EMPTY: "The spreadsheet is empty or has no header row.",
+  IMPORT_ROW_FIELD_REQUIRED: "Row {row} needs a {field}.",
+  IMPORT_ROW_DUPLICATE_SLUG:
+    'Row {row} uses the slug "{slug}", which row {firstRow} already uses.',
+  IMPORT_DOCUMENT_INVALID:
+    "This file can't be imported: part of it is missing or isn't valid.",
+  IMPORT_DOCUMENT_TOO_LARGE: "This file has more content than can be imported.",
+  TRASH_UNAVAILABLE: "The trash isn't available for this site.",
+  TRASH_MOVE_FAILED: "The page couldn't be moved to the trash.",
+  MAGIC_LINK_DISABLED: "One-time sign-in links are turned off here.",
+  MAGIC_LINK_BUSY: "Sign-in links are busy right now. Try again.",
+  ACCOUNT_NOT_FOUND: 'There\'s no account named "{username}".',
 });
 
 // translations land in `t` when the language changes (i18n-manager)
