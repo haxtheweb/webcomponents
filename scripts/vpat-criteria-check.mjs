@@ -990,6 +990,15 @@ async function iconContrast(page) {
   };
   await page.mouse.move(1, 1);
   for (let i = 0; i < found.length; i++) {
+    // styles settle most icons exactly; the screen is measured only when
+    // they can't (image icons, background images and gradients)
+    const styled = await probe(page, "iconComputed", i).catch(() => null);
+    if (styled !== null) {
+      if (styled < 3) {
+        out.push({ ...found[i], kind: "icon", ratio: styled, from: "styles" });
+      }
+      continue;
+    }
     const r = await probe(page, "iconRect", i).catch(() => null);
     if (!r) continue;
     const vp = page.viewportSize();
@@ -1031,6 +1040,10 @@ async function iconContrast(page) {
       out.push({
         ...found[i],
         kind: "icon",
+        // measured from the screen (an image icon or an image or gradient
+        // behind it): a cue for a look by eye, not a finding, because a
+        // crop can catch a menu mid-move or the wrong layer
+        from: "screen",
         ratio: Math.round(best * 100) / 100,
       });
     }
@@ -1183,7 +1196,14 @@ const count = (r) =>
     "onInput",
     "errorId",
     "errorFix",
-  ].reduce((n, k) => n + (Array.isArray(r[k]) ? r[k].length : 0), 0) +
+  ].reduce(
+    (n, k) =>
+      n +
+      (Array.isArray(r[k])
+        ? r[k].filter((x) => !(x && x.from === "screen")).length
+        : 0),
+    0,
+  ) +
   (r.flash && r.flash.fails ? 1 : 0);
 
 async function main() {

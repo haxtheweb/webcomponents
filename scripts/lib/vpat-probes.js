@@ -666,6 +666,32 @@ p { margin-bottom: 2em !important; }`;
     return { x: r.left, y: r.top, width: r.width, height: r.height };
   };
 
+  /**
+   * An icon button's contrast from styles, when they settle it: the glyph's
+   * color (simple-icon paints in its own color) against the solid
+   * backgrounds behind it. null when they don't (an image icon, a
+   * background image or gradient): the screen is measured instead.
+   */
+  const iconComputed = (i) => {
+    const el = (globalThis.__vpatIcons || [])[i];
+    if (!el || !el.isConnected) return null;
+    const icon =
+      el.querySelector("simple-icon, simple-icon-lite") ||
+      (el.shadowRoot &&
+        el.shadowRoot.querySelector("simple-icon, simple-icon-lite"));
+    if (!icon || icon.hasAttribute("no-colorize")) return null;
+    const fg = parse(getComputedStyle(icon).color);
+    if (!fg) return null;
+    let opacity = 1;
+    for (let n = icon; n; n = parentOf(n)) {
+      if (n.nodeType === 1) opacity *= Number(getComputedStyle(n).opacity);
+    }
+    const bg = backdrop(icon);
+    if (!bg) return null;
+    const glyph = over({ ...fg, a: fg.a * opacity }, bg);
+    return Math.round(ratio(glyph, bg) * 100) / 100;
+  };
+
   /** text in live regions, for 4.1.3 */
   const liveText = () =>
     deepAll()
@@ -948,6 +974,7 @@ p { margin-bottom: 2em !important; }`;
     nonTextContrast,
     iconButtons,
     iconRect,
+    iconComputed,
     liveText,
   };
 })();
