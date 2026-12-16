@@ -180,7 +180,7 @@ where, and the build/audit results.
      engines: `store.routerManifest` / `store.activeId` (honor `metadata.hideInMenu`),
      `site-query`, and routes such as `x/random`. Hand-build only pieces HAXcms has no element
      for, and make those follow edit mode the way core elements do.
-   - Playful looks stay accessible (rule `Playful Themes Still Meet WCAG 2.0 AA`). Any motion
+   - Playful looks stay accessible (rule `Playful Themes Still Meet WCAG 2.2 AA`). Any motion
      longer than 5s gets a labeled stop control in the theme's style that starts on for
      `prefers-reduced-motion` and is remembered. Decorative glyphs are silent, and every
      palette pair is contrast-tested.
