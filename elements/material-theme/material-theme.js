@@ -214,6 +214,9 @@ class MaterialTheme extends HAXCMSReadingSettingsMixin(
         }
 
         :host {
+          /* light-mode list markers keep 3:1 on Material's tinted surface: palette markers
+             lighter than this are darkened to it, the rest keep their color */
+          --ddd-palette-marker-light-max: 0.61;
           display: block;
           min-height: 100vh;
           color: var(--md-sys-color-on-surface);

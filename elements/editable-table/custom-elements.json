@@ -2663,6 +2663,15 @@
               "readonly": true
             },
             {
+              "kind": "method",
+              "name": "_watchOverflow",
+              "description": "Watch the scroll area (and the table in it) for size changes and note\nwhether the table is wider than the area. Only a change sets\n_overflowing, and that only adds attributes, so it never feeds a resize\nloop (#3077)."
+            },
+            {
+              "kind": "method",
+              "name": "_checkOverflow"
+            },
+            {
               "kind": "field",
               "name": "options",
               "description": "\nGets columns in `<thead>`",
@@ -3012,6 +3021,14 @@
               "default": "false",
               "attribute": "hide-block-header",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "_overflowing",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
             },
             {
               "kind": "field",

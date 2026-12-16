@@ -41,6 +41,9 @@ class AstropaperTheme extends HomageColumnTheme {
       super.styles,
       css`
         :host {
+          /* light-mode list markers keep 3:1 on AstroPaper's cream page: palette markers
+             lighter than this are darkened to it, the rest keep their color */
+          --ddd-palette-marker-light-max: 0.61;
           --homage-column-width: 768px;
           --homage-bg: light-dark(
             var(--ddd-theme-default-shrineMaxLight),

@@ -2364,19 +2364,39 @@ const DDDResetEnd = css`
     padding-inline-start: var(--ddd-spacing-16);
   }
   /* markers: palette, then theme primary; a list that picks its own
-     data-primary keeps it. A theme whose page is not the plain DDD page
-     (a tinted or gray surface) sets --ddd-palette-marker-on-surface and
-     --ddd-palette-secondary-on-surface, usually the palette role mixed
-     toward currentColor, so markers keep 3:1 on that surface and still
-     follow the palette. */
+     data-primary keeps it. A theme whose light-mode page is not the plain
+     white DDD page (a tinted, cream or gray surface) sets
+     --ddd-palette-marker-light-max to the OKLCH lightness a marker may
+     reach there and keep 3:1: in light mode only the markers lighter than
+     that are darkened to it, so every other bullet keeps its palette color
+     and a list inside a block with its own data-palette keeps that
+     palette (unset, it is 1 and nothing changes). A theme that needs more
+     can set --ddd-palette-marker-on-surface and
+     --ddd-palette-secondary-on-surface, which win over both. A palette's
+     own marker and secondary roles never read a token something else
+     remaps: DDD colors are named by value (the hex with its name beside
+     it), not through --ddd-theme-default-*, which a design system bridge
+     remaps, and simple-colors through its fixed ramp, not the default one,
+     which a SimpleColors host with [dark] inverts. A palette stays the
+     same whatever the design system or theme. */
   ul li::marker {
     color: var(
       --lowContrast-override,
       var(
         --ddd-palette-marker-on-surface,
-        var(
-          --ddd-palette-marker,
-          var(--ddd-theme-primary, var(--ddd-theme-default-skyBlue))
+        light-dark(
+          oklch(
+            from
+              var(
+                --ddd-palette-marker,
+                var(--ddd-theme-primary, var(--ddd-theme-default-skyBlue))
+              )
+              min(l, var(--ddd-palette-marker-light-max, 1)) c h
+          ),
+          var(
+            --ddd-palette-marker,
+            var(--ddd-theme-primary, var(--ddd-theme-default-skyBlue))
+          )
         )
       )
     );
@@ -2384,7 +2404,16 @@ const DDDResetEnd = css`
   ol li::marker {
     color: var(
       --lowContrast-override,
-      var(--ddd-palette-marker-on-surface, var(--ddd-palette-marker, inherit))
+      var(
+        --ddd-palette-marker-on-surface,
+        light-dark(
+          oklch(
+            from var(--ddd-palette-marker, currentColor)
+              min(l, var(--ddd-palette-marker-light-max, 1)) c h
+          ),
+          var(--ddd-palette-marker, currentColor)
+        )
+      )
     );
   }
   ul li li::marker,
@@ -2393,9 +2422,19 @@ const DDDResetEnd = css`
       --lowContrast-override,
       var(
         --ddd-palette-secondary-on-surface,
-        var(
-          --ddd-palette-secondary,
-          var(--ddd-theme-primary, var(--ddd-theme-default-skyBlue))
+        light-dark(
+          oklch(
+            from
+              var(
+                --ddd-palette-secondary,
+                var(--ddd-theme-primary, var(--ddd-theme-default-skyBlue))
+              )
+              min(l, var(--ddd-palette-marker-light-max, 1)) c h
+          ),
+          var(
+            --ddd-palette-secondary,
+            var(--ddd-theme-primary, var(--ddd-theme-default-skyBlue))
+          )
         )
       )
     );
@@ -3285,11 +3324,11 @@ export const DDDPaletteStyles = css`
     );
     --ddd-palette-marker: light-dark(
       var(--ddd-palette-color-3),
-      var(--ddd-palette-color-4)
+      #99cc00 /* futureLime */
     );
     --ddd-palette-secondary: light-dark(
-      var(--ddd-palette-color-1),
-      var(--ddd-palette-color-6)
+      var(--simple-colors-fixed-theme-green-10),
+      #e98300 /* inventOrange */
     );
     --ddd-palette-chip: light-dark(
       var(--ddd-palette-color-3),
@@ -3356,11 +3395,11 @@ export const DDDPaletteStyles = css`
     /* accent roles: decorative accents only, never meaning (status) colours */
     --ddd-palette-accent: var(--ddd-palette-color-3);
     --ddd-palette-accent-ink: var(--ddd-palette-text-color-3);
-    --ddd-palette-marker: var(--ddd-palette-color-3);
+    --ddd-palette-marker: var(--simple-colors-fixed-theme-deep-orange-7);
     /* nested list markers: the dark-mode color keeps 3:1 on a dark page */
     --ddd-palette-secondary: light-dark(
       var(--ddd-palette-color-2),
-      var(--ddd-palette-color-4)
+      #f2665e /* discoveryCoral */
     );
     --ddd-palette-chip: var(--ddd-palette-color-3);
     --ddd-palette-chip-ink: var(--ddd-palette-text-color-3);
@@ -3434,7 +3473,7 @@ export const DDDPaletteStyles = css`
       var(--ddd-palette-color-4)
     );
     --ddd-palette-secondary: light-dark(
-      var(--ddd-palette-color-6),
+      #3ea39e /* creekTeal */,
       var(--ddd-palette-color-2)
     );
     --ddd-palette-chip: light-dark(
@@ -3753,12 +3792,12 @@ export const DDDPaletteStyles = css`
       var(--ddd-palette-text-color-4)
     );
     --ddd-palette-marker: light-dark(
-      var(--ddd-palette-color-3),
-      var(--ddd-palette-color-4)
+      #bc204b /* original87Pink */,
+      #f2665e /* discoveryCoral */
     );
     --ddd-palette-secondary: light-dark(
-      var(--ddd-palette-color-6),
-      var(--ddd-palette-color-7)
+      var(--simple-colors-fixed-theme-lime-9),
+      var(--simple-colors-fixed-theme-lime-5)
     );
     --ddd-palette-chip: light-dark(
       var(--ddd-palette-color-3),
@@ -3827,11 +3866,11 @@ export const DDDPaletteStyles = css`
     /* accent roles: decorative accents only, never meaning (status) colours */
     --ddd-palette-accent: var(--ddd-palette-color-3);
     --ddd-palette-accent-ink: var(--ddd-palette-text-color-3);
-    --ddd-palette-marker: var(--ddd-palette-color-3);
+    --ddd-palette-marker: var(--simple-colors-fixed-theme-light-blue-7);
     /* nested list markers: the dark-mode color keeps 3:1 on a dark page */
     --ddd-palette-secondary: light-dark(
-      var(--ddd-palette-color-7),
-      var(--ddd-palette-color-2)
+      var(--simple-colors-fixed-theme-pink-7),
+      var(--simple-colors-fixed-theme-blue-5)
     );
     --ddd-palette-chip: var(--ddd-palette-color-3);
     --ddd-palette-chip-ink: var(--ddd-palette-text-color-3);
@@ -3895,10 +3934,10 @@ export const DDDPaletteStyles = css`
     /* accent roles: decorative accents only, never meaning (status) colours */
     --ddd-palette-accent: var(--ddd-palette-color-1);
     --ddd-palette-accent-ink: var(--ddd-palette-text-color-1);
-    --ddd-palette-marker: var(--ddd-palette-color-1);
+    --ddd-palette-marker: #009cde; /* skyBlue */
     --ddd-palette-secondary: light-dark(
-      var(--ddd-palette-color-3),
-      var(--ddd-palette-color-7)
+      #1e407c /* beaverBlue */,
+      #e98300 /* inventOrange */
     );
     --ddd-palette-chip: var(--ddd-palette-color-1);
     --ddd-palette-chip-ink: var(--ddd-palette-text-color-1);
@@ -3967,10 +4006,10 @@ export const DDDPaletteStyles = css`
       var(--ddd-palette-text-color-3)
     );
     --ddd-palette-marker: light-dark(
-      var(--ddd-palette-color-2),
-      var(--ddd-palette-color-3)
+      #491d70 /* wonderPurple */,
+      #ac8dce /* athertonViolet */
     );
-    --ddd-palette-secondary: var(--ddd-palette-color-6);
+    --ddd-palette-secondary: #b88965 /* shrineTan */;
     --ddd-palette-chip: light-dark(
       var(--ddd-palette-color-2),
       var(--ddd-palette-color-3)
@@ -4044,12 +4083,12 @@ export const DDDPaletteStyles = css`
       var(--ddd-palette-text-color-2)
     );
     --ddd-palette-marker: light-dark(
-      var(--ddd-palette-color-3),
-      var(--ddd-palette-color-2)
+      #6a3028 /* landgrantBrown */,
+      var(--simple-colors-fixed-theme-deep-orange-3)
     );
     --ddd-palette-secondary: light-dark(
-      var(--ddd-palette-color-6),
-      var(--ddd-palette-color-1)
+      var(--simple-colors-fixed-theme-amber-11),
+      var(--simple-colors-fixed-theme-deep-orange-1)
     );
     --ddd-palette-chip: light-dark(
       var(--ddd-palette-color-3),
@@ -4125,12 +4164,12 @@ export const DDDPaletteStyles = css`
       var(--ddd-palette-text-color-3)
     );
     --ddd-palette-marker: light-dark(
-      var(--ddd-palette-color-2),
-      var(--ddd-palette-color-3)
+      #1e407c /* beaverBlue */,
+      #96bee6 /* pughBlue */
     );
     --ddd-palette-secondary: light-dark(
-      var(--ddd-palette-color-1),
-      var(--ddd-palette-color-7)
+      #001e44 /* nittanyNavy */,
+      #ffd100 /* keystoneYellow */
     );
     --ddd-palette-chip: light-dark(
       var(--ddd-palette-color-2),
@@ -4199,8 +4238,8 @@ export const DDDPaletteStyles = css`
     /* accent roles: decorative accents only, never meaning (status) colours */
     --ddd-palette-accent: var(--ddd-palette-color-4);
     --ddd-palette-accent-ink: var(--ddd-palette-text-color-4);
-    --ddd-palette-marker: var(--ddd-palette-color-4);
-    --ddd-palette-secondary: var(--ddd-palette-color-7);
+    --ddd-palette-marker: var(--simple-colors-fixed-theme-cyan-7);
+    --ddd-palette-secondary: var(--simple-colors-fixed-theme-amber-7);
     --ddd-palette-chip: var(--ddd-palette-color-4);
     --ddd-palette-chip-ink: var(--ddd-palette-text-color-4);
     --ddd-palette-tint: light-dark(
@@ -4269,12 +4308,12 @@ export const DDDPaletteStyles = css`
       var(--ddd-palette-text-color-3)
     );
     --ddd-palette-marker: light-dark(
-      var(--ddd-palette-color-4),
-      var(--ddd-palette-color-3)
+      var(--simple-colors-fixed-theme-deep-purple-8),
+      var(--simple-colors-fixed-theme-indigo-6)
     );
     --ddd-palette-secondary: light-dark(
-      var(--ddd-palette-color-3),
-      var(--ddd-palette-color-2)
+      var(--simple-colors-fixed-theme-indigo-6),
+      var(--simple-colors-fixed-theme-indigo-3)
     );
     --ddd-palette-chip: light-dark(
       var(--ddd-palette-color-4),
@@ -4343,11 +4382,11 @@ export const DDDPaletteStyles = css`
     /* accent roles: decorative accents only, never meaning (status) colours */
     --ddd-palette-accent: var(--ddd-palette-color-3);
     --ddd-palette-accent-ink: var(--ddd-palette-text-color-3);
-    --ddd-palette-marker: var(--ddd-palette-color-3);
+    --ddd-palette-marker: var(--simple-colors-fixed-theme-light-green-7);
     /* nested list markers: the dark-mode color keeps 3:1 on a dark page */
     --ddd-palette-secondary: light-dark(
-      var(--ddd-palette-color-6),
-      var(--ddd-palette-color-2)
+      var(--simple-colors-fixed-theme-amber-8),
+      var(--simple-colors-fixed-theme-green-5)
     );
     --ddd-palette-chip: var(--ddd-palette-color-3);
     --ddd-palette-chip-ink: var(--ddd-palette-text-color-3);
@@ -4410,8 +4449,8 @@ export const DDDPaletteStyles = css`
     /* accent roles: decorative accents only, never meaning (status) colours */
     --ddd-palette-accent: var(--ddd-palette-color-6);
     --ddd-palette-accent-ink: var(--ddd-palette-text-color-6);
-    --ddd-palette-marker: var(--ddd-palette-color-6);
-    --ddd-palette-secondary: var(--ddd-palette-color-7);
+    --ddd-palette-marker: var(--simple-colors-fixed-theme-cyan-7);
+    --ddd-palette-secondary: var(--simple-colors-fixed-theme-amber-7);
     --ddd-palette-chip: var(--ddd-palette-color-6);
     --ddd-palette-chip-ink: var(--ddd-palette-text-color-6);
     --ddd-palette-tint: light-dark(

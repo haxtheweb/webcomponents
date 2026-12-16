@@ -234,7 +234,6 @@ export class BibliographyBuilder extends SchemaBehaviors(
             );
             font-family: var(--ddd-font-primary);
             font-size: var(--ddd-font-size-4xs);
-            color-scheme: light dark;
           }
           .bibliography-export select:focus-visible,
           .bibliography-export .copy-button:focus-visible {

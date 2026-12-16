@@ -209,9 +209,10 @@ class A11yTabs extends ResponsiveUtilityBehaviors(LitElement) {
       css`
         /* DDD: an underline tab row inside one frame. Every --a11y-tabs-*
            property still overrides; the defaults are DDD tokens with
-           light-dark() so selected tabs stay readable in dark mode */
+           light-dark() so selected tabs stay readable in dark mode. The
+           color-scheme is inherited from the page (DDD sets it there), so a
+           light site stays light when the system is dark */
         :host {
-          color-scheme: light dark;
           font-size: var(--a11y-tabs-font-size, unset);
           font-family: var(--a11y-tabs-font-family, unset);
           --a11y-tabs-focus-color: var(--a11y-tabs-color);

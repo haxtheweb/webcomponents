@@ -19,11 +19,6 @@
       "count": 1
     }
   },
-  "elements/a11y-menu-button/lib/a11y-menu-button-item.js": {
-    "haxtheweb-url/unsanitized-url-sink": {
-      "count": 1
-    }
-  },
   "elements/absolute-position-behavior/absolute-position-behavior.js": {
     "eqeqeq": {
       "count": 1
@@ -457,11 +452,6 @@
   "elements/git-corner/git-corner.js": {
     "haxtheweb-url/unsanitized-url-sink": {
       "count": 1
-    }
-  },
-  "elements/github-preview/github-preview.js": {
-    "haxtheweb-url/unsanitized-url-sink": {
-      "count": 3
     }
   },
   "elements/glossy-portfolio-theme/glossy-portfolio-theme.js": {

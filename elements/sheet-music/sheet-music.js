@@ -141,7 +141,6 @@ class SheetMusic extends IntersectionObserverMixin(I18NMixin(DDD)) {
         :host {
           display: block;
           width: 100%;
-          color-scheme: light dark;
           /* internal var: uses data-primary if set, otherwise falls back to info */
           --sheet-music-primary: var(
             --ddd-theme-primary,

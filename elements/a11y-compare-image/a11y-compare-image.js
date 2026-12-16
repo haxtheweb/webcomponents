@@ -27,7 +27,6 @@ class a11yCompareImage extends LitElement {
       css`
         :host {
           display: block;
-          color-scheme: light dark;
           font-family: var(--ddd-font-primary);
           color: light-dark(
             var(--ddd-theme-default-coalyGray),

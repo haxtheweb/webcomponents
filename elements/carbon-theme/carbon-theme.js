@@ -132,6 +132,9 @@ class CarbonTheme extends HAXCMSReadingSettingsMixin(
       CarbonDDDMap,
       css`
         :host {
+          /* light-mode list markers keep 3:1 on Carbon's gray page: palette markers
+             lighter than this are darkened to it, the rest keep their color */
+          --ddd-palette-marker-light-max: 0.61;
           display: block;
           min-height: 100vh;
           color: var(--cds-text-primary);
