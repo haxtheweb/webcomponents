@@ -219,7 +219,10 @@ export class VhsBlogSpine extends LitElement {
             )
           );
           line-height: 1.05;
-          min-width: 50%;
+          /* the extras keep their room so none is cut off at the spine's
+             edge; _fit() steps extras aside so the title keeps at least
+             half the spine (WCAG 1.4.10, 1.4.12) */
+          min-width: 0;
           /* the title is sized to fit the spine; text that still grows
              (larger text spacing) runs past it rather than being cut
              (WCAG 1.4.12) */
@@ -395,7 +398,8 @@ export class VhsBlogSpine extends LitElement {
   }
 
   /**
-   * Shrink the title (never below 13px) until every word fits on the spine
+   * Step decorative extras aside until the title has half the spine, then
+   * shrink the title (never below 13px) until every word fits on the spine
    * without breaking; the CSS size is the starting estimate.
    */
   _fit() {
@@ -405,6 +409,23 @@ export class VhsBlogSpine extends LitElement {
     }
     el.style.removeProperty("font-size");
     el.classList.remove("squeeze");
+    // the title wins the room: decorative extras step aside, in the same
+    // order the narrow-spine rules use, until it has half the spine
+    const sp = el.parentNode;
+    sp.querySelectorAll("[data-stepped-aside]").forEach((x) => {
+      x.style.removeProperty("display");
+      delete x.dataset.steppedAside;
+    });
+    for (const sel of [".badge", ".bar", ".cat"]) {
+      if (el.clientWidth * 2 >= sp.clientWidth) {
+        break;
+      }
+      const x = sp.querySelector(sel);
+      if (x && globalThis.getComputedStyle(x).display !== "none") {
+        x.style.setProperty("display", "none");
+        x.dataset.steppedAside = "";
+      }
+    }
     let size = parseFloat(globalThis.getComputedStyle(el).fontSize);
     let guard = 0;
     while (el.scrollWidth > el.clientWidth + 1 && size > 13 && guard < 40) {
