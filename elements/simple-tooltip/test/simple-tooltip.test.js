@@ -215,6 +215,27 @@ describe("simple-tooltip positioning", () => {
     expect(tip.style.top).to.not.equal("");
   });
 
+  it("places an unknown position (auto) below its target, not over it", async () => {
+    const container = await fixture(html`
+      <div style="position: relative; width: 300px; height: 300px;">
+        <button
+          id="pos-auto"
+          style="position: absolute; top: 100px; left: 50px; width: 100px; height: 30px;"
+        >
+          B
+        </button>
+        <simple-tooltip for="pos-auto" position="auto">tip</simple-tooltip>
+      </div>
+    `);
+    const tip = container.querySelector("simple-tooltip");
+    const btn = container.querySelector("button");
+    await tip.updateComplete;
+    tip.show();
+    const tipRect = tip.getBoundingClientRect();
+    const btnRect = btn.getBoundingClientRect();
+    expect(tipRect.top).to.be.at.least(btnRect.bottom);
+  });
+
   it("positions left when position=left", async () => {
     const container = await fixture(html`
       <div style="position: relative; width: 300px; height: 300px;">

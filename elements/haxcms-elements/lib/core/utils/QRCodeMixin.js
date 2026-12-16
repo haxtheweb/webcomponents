@@ -238,7 +238,10 @@ const QRCodeMixin = function (SuperClass) {
             @click="${this.QRCodeButtonToggle}"
             id="qrcodebtn"
           ></simple-icon-button-lite>
-          <simple-tooltip for="qrcodebtn" position="${direction}">
+          <!-- below the button, never beside it: direction says which way
+               the QR popover grows, and a tooltip beside a toolbar button
+               covers the next button over -->
+          <simple-tooltip for="qrcodebtn" position="bottom">
             ${this.t.currentPage}
           </simple-tooltip>
           <div

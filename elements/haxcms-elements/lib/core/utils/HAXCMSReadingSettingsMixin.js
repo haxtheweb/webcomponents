@@ -36,6 +36,7 @@ import { css, html, unsafeCSS } from "lit";
 import { autorun, toJS } from "mobx";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import { loadFontFamily } from "@haxtheweb/d-d-d/lib/fonts.js";
+import "@haxtheweb/simple-tooltip/simple-tooltip.js";
 import {
   readPreference,
   writePreference,
@@ -1604,12 +1605,16 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
           part="reading-settings-btn"
           aria-controls="readingsettings${id}"
           aria-expanded="${open ? "true" : "false"}"
-          title="${this.t.readingTextSettings}"
           @click="${() => this.ReadingSettingsToggle(where)}"
         >
           <span class="reading-aa" aria-hidden="true">Aa</span
           ><span class="reading-btn-label">${this.t.readingTextSettings}</span>
         </button>
+        <!-- the same hover and focus tooltip as the toolbar buttons beside
+             it, below the button so it never covers the next one -->
+        <simple-tooltip for="readingsettingsbtn${id}" position="bottom">
+          ${this.t.readingTextSettings}
+        </simple-tooltip>
         <div
           id="readingsettings${id}"
           class="reading-panel"

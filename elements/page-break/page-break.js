@@ -880,12 +880,12 @@ export class PageBreak extends IntersectionObserverMixin(
           inset-inline-end: calc(
             var(--page-break-menu-button-right, 0px) + var(--ddd-spacing-8)
           );
-          /* same size as the Page Actions pencil beside it: 24px, the
-             WCAG 2.2 minimum target */
+          /* same size as the Page Actions pencil beside it: 28px (WCAG 2.2
+             asks for at least 24px) */
           line-height: 0;
           --haxcms-page-operations-ops-icon-size: 14px;
-          --haxcms-page-operations-ops-height: 24px;
-          --haxcms-page-operations-ops-width: 24px;
+          --haxcms-page-operations-ops-height: 28px;
+          --haxcms-page-operations-ops-width: 28px;
         }
         simple-toolbar-button.menu-button {
           position: absolute;
@@ -894,7 +894,8 @@ export class PageBreak extends IntersectionObserverMixin(
           border: var(--ddd-border-xs);
           border-radius: var(--ddd-radius-circle);
           box-shadow: var(--ddd-boxShadow-sm);
-          /* 14px + 4px padding each side + border: a 24px target */
+          /* 14px icon + the inner button's 1px padding and border + 4px
+             padding each side + border: a 28px target */
           --simple-toolbar-button-height: 14px;
           --simple-toolbar-button-width: 14px;
           color: var(--ddd-theme-default-white);
