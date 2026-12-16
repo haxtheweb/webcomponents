@@ -104,6 +104,16 @@ class MusicPlayer extends I18NMixin(LitElement) {
             var(--ddd-theme-default-limestoneMaxLight, #f2f2f4)
           );
         }
+        /* the bundled play / stop icons are black images; on the dark
+           control panel they were 1.4:1. A light disc behind them keeps the
+           icon at 3:1 or better in both schemes (WCAG 1.4.11) */
+        midi-player::part(play-button) {
+          background-color: var(--ddd-theme-default-limestoneMaxLight, #f2f2f4);
+          border: 1px solid var(--ddd-theme-default-slateGray, #314d64);
+        }
+        midi-player::part(play-button):hover {
+          background-color: var(--ddd-theme-default-limestoneLight, #e4e5e7);
+        }
         midi-player::part(current-time),
         midi-player::part(total-time) {
           /* the bundled time labels hardcode a light-only text color */
