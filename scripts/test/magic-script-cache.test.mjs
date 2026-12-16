@@ -14,6 +14,7 @@ import { transform } from "esbuild";
 import {
   composeBuildJs,
   computeBuildId,
+  DEMO_COPIES,
   fileDigest,
   loaderPart,
   MINIFY_OPTIONS,
@@ -134,6 +135,16 @@ test("build.js is up to date with scripts/magic-script/cache-check.js", async ()
     BUILD,
     "run node scripts/build-magic-script.mjs",
   );
+});
+
+test("demo copies of build.js match it byte for byte", () => {
+  for (const copy of DEMO_COPIES) {
+    assert.equal(
+      fs.readFileSync(path.join(root, copy), "utf8"),
+      BUILD,
+      copy + ": run node scripts/build-magic-script.mjs",
+    );
+  }
 });
 
 test("first visit records the build ID and loaded build files, no refresh", async () => {

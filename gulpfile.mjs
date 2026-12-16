@@ -7,7 +7,7 @@ import * as tmp3 from "fs";
 const fs = tmp3.default;
 import yargs from 'yargs'
 import { definedTags } from "./scripts/registry-tags.mjs";
-import { computeBuildId, fileDigest, stampBuildId } from "./scripts/lib/magic-script.mjs";
+import { computeBuildId, DEMO_COPIES, fileDigest, stampBuildId } from "./scripts/lib/magic-script.mjs";
 import { hideBin } from 'yargs/helpers'
 
 // fake class
@@ -591,11 +591,11 @@ gulp.task("wc-autoloader", async () => {
     // stamp the build ID into build.js; ubiquity copies build.js with the
     // build, so every CDN and backend serves the ID of the files it has
     const buildId = computeBuildId(buildDigests);
-    fs.writeFileSync(
-      "./build.js",
-      stampBuildId(fs.readFileSync("./build.js", "utf8"), buildId),
-      {encoding:'utf8',flag:'w'}
-    );
+    const stampedBuild = stampBuildId(fs.readFileSync("./build.js", "utf8"), buildId);
+    // demos load the same magic script, byte for byte
+    ["./build.js", ...DEMO_COPIES.map((f) => "./" + f)].forEach((f) => {
+      fs.writeFileSync(f, stampedBuild, {encoding:'utf8',flag:'w'});
+    });
   }
 });
 

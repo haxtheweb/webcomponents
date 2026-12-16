@@ -65,6 +65,14 @@ export function composeBuildJs(buildJs, minifiedCheck) {
   );
 }
 
+// copies of build.js that demos load; kept byte-identical to build.js (gulp
+// writes them when it stamps the build ID, build-magic-script.mjs when the
+// cache check changes) so demos run the magic script that ships
+export const DEMO_COPIES = [
+  "elements/haxcms-elements/demo/build.js",
+  "elements/replace-tag/demo/performance/dist/build.js",
+];
+
 // esbuild options shared by the writer and the drift test
 export const MINIFY_OPTIONS = {
   minify: true,
