@@ -171,7 +171,6 @@ class VocabTerm extends SchemaBehaviors(I18NMixin(LitElement)) {
       css`
         :host {
           display: inline-flex;
-          color-scheme: light dark;
         }
         simple-popover {
           --simple-popover-max-width: 320px;

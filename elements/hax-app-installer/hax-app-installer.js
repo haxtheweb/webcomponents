@@ -329,7 +329,7 @@ export class HaxAppInstaller extends I18NMixin(LitElement) {
       css`
         :host {
           display: block;
-          color-scheme: light dark;
+          color-scheme: var(--hax-ui-color-scheme, inherit);
           box-sizing: border-box;
           min-height: 100vh;
           min-height: 100dvh;

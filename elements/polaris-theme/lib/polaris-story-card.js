@@ -69,7 +69,6 @@ class PolarisStoryCard extends I18NMixin(LitElement) {
           flex: 1 1 var(--polaris-story-card-flex-basis, 260px);
           min-width: 0;
           max-width: 100%;
-          color-scheme: light dark;
         }
 
         .link {
