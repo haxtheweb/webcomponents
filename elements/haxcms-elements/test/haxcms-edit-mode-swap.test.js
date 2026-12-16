@@ -434,10 +434,12 @@ describe("haxcms-site-editor edit-mode reveal", () => {
     await blocks[0].updateComplete;
     expect(blocks[0].elementVisible).to.equal(false);
     body.finishImport();
-    await microtasks();
-    await blocks[0].updateComplete;
     // rendered while hidden instead of after the swap
-    expect(blocks[0].elementVisible).to.equal(true);
+    await waitUntil(
+      () => blocks[0].elementVisible === true,
+      "the block the visitor saw renders before the swap",
+    );
+    await blocks[0].updateComplete;
     expect(blocks[0].shadowRoot.querySelector("#rendered")).to.not.equal(null);
     expect(blocks[0].intersectionObserver).to.exist;
     // a block the visitor never scrolled to stays lazy
@@ -452,10 +454,9 @@ describe("haxcms-site-editor edit-mode reveal", () => {
         .classList.contains("haxcms-edit-mode-pending"),
     ).to.equal(true);
     blocks[0].querySelector("video").dispatchEvent(new Event("loadedmetadata"));
-    await new Promise((r) => setTimeout(r, 10));
-    await frame();
-    await microtasks();
-    expect(ready).to.equal(true);
+    // under load the swap can take longer than a fixed wait
+    // (haxtheweb/issues#3520): wait for it, not for a time
+    await waitUntil(() => ready, "edit mode is ready once metadata loads");
     expect(
       element
         .querySelector("h-a-x")

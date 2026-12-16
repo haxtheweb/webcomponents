@@ -57,6 +57,72 @@ describe("haxcms-site-editor-ui welcome", () => {
     UserScaffoldInstance.deleteMemory("hasSeenHaxWelcome", "long");
   });
 
+  // haxtheweb/issues#3520: on a slow load the welcome opened while the
+  // author was already typing and took the keyboard mid-word
+  describe("waits for an idle author", () => {
+    let savedTimeout;
+    let savedReady;
+    let pending;
+    // run checkAndTriggerWelcomeProgram with its timer captured, so the
+    // test decides when the welcome's delayed check runs
+    const schedule = () => {
+      pending = [];
+      const realTimeout = globalThis.setTimeout;
+      globalThis.setTimeout = (fn, ms) => {
+        pending.push(fn);
+        return 0;
+      };
+      try {
+        element.checkAndTriggerWelcomeProgram();
+      } finally {
+        globalThis.setTimeout = realTimeout;
+      }
+      expect(pending.length, "the welcome is scheduled").to.equal(1);
+      return pending[0];
+    };
+    beforeEach(() => {
+      savedTimeout = globalThis.setTimeout;
+      savedReady = store.appReady;
+      store.appReady = true;
+    });
+    afterEach(() => {
+      globalThis.setTimeout = savedTimeout;
+      store.appReady = savedReady;
+      element._stopWatchingAuthorInput();
+    });
+
+    it("stays shut, and unseen, once the author starts typing", async () => {
+      const run = schedule();
+      globalThis.document.body.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "T", bubbles: true }),
+      );
+      run();
+      expect(SuperDaemonInstance.opened).to.equal(false);
+      expect(
+        UserScaffoldInstance.readMemory(element._welcomeSeenKey()),
+        "still offered on a later visit",
+      ).to.not.equal(true);
+    });
+
+    it("stays shut once the author clicks", async () => {
+      const run = schedule();
+      globalThis.document.body.dispatchEvent(
+        new PointerEvent("pointerdown", { bubbles: true }),
+      );
+      run();
+      expect(SuperDaemonInstance.opened).to.equal(false);
+    });
+
+    it("opens for an author who has not started yet", async () => {
+      const run = schedule();
+      run();
+      expect(
+        UserScaffoldInstance.readMemory(element._welcomeSeenKey()),
+        "opened and marked seen",
+      ).to.equal(true);
+    });
+  });
+
   it("closes when the Site Settings menu or the user menu opens", async () => {
     for (const menu of ["siteMenuOpen", "userMenuOpen"]) {
       SuperDaemonInstance.opened = true;
