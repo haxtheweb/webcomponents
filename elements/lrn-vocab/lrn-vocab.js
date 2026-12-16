@@ -29,7 +29,6 @@ class LrnVocab extends SchemaBehaviors(I18NMixin(LitElement)) {
       css`
         :host {
           display: inline;
-          color-scheme: light dark;
         }
         /* a real button for keyboard and screen readers, without the box:
            vocab-term's dotted underline is the cue */

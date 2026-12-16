@@ -27,7 +27,7 @@ class RichTextEditorPrompt extends I18NMixin(
         :host {
           /* set on the host (not #prompt) so an embedding app can pick the
              scheme from outside, e.g. HAX maps its UI theme onto this */
-          color-scheme: light dark;
+          color-scheme: var(--hax-ui-color-scheme, inherit);
         }
         #prompt {
           display: block;

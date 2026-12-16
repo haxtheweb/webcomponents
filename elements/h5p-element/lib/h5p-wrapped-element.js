@@ -23,7 +23,6 @@ class H5pWrappedElement extends I18NMixin(LitElement) {
     return css`
       :host {
         display: block;
-        color-scheme: light dark;
       }
       :host [part="container"] {
         display: block;

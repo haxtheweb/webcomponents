@@ -192,6 +192,13 @@ class EditableTableDisplay extends I18NMixin(
         .ddd-block-body.bordered {
           padding: var(--ddd-surface-padding, var(--ddd-spacing-4));
         }
+        /* a table wider than its block scrolls sideways; the scroll area
+           then takes keyboard focus so arrow keys can scroll it */
+        .ddd-block-body:focus-visible,
+        .embedded-scroll:focus-visible {
+          outline: var(--ddd-focus-ring);
+          outline-offset: calc(-1 * var(--ddd-border-size-md, 2px));
+        }
         /* sort: the whole header cell is the click target */
         table.ddd-table thead th {
           position: relative;
@@ -446,7 +453,14 @@ class EditableTableDisplay extends I18NMixin(
               </div>`
             : nothing
         }
-        <div class="embedded-scroll">${this._renderFilterStatus()}${table}</div>
+        <div
+          class="embedded-scroll"
+          tabindex="${this._overflowing ? 0 : nothing}"
+          role="${this._overflowing ? "region" : nothing}"
+          aria-label="${this._overflowing ? this.t.dataTable : nothing}"
+        >
+          ${this._renderFilterStatus()}${table}
+        </div>
         <div id="htmlImport" hidden><slot></slot></div>`;
     }
     return html`
@@ -461,7 +475,12 @@ class EditableTableDisplay extends I18NMixin(
               ? this._renderBlockActions()
               : "",
         })}
-        <div class="ddd-block-body ${this.bordered ? "bordered" : ""}">
+        <div
+          class="ddd-block-body ${this.bordered ? "bordered" : ""}"
+          tabindex="${this._overflowing ? 0 : nothing}"
+          role="${this._overflowing ? "region" : nothing}"
+          aria-labelledby="${this._overflowing ? "hdr" : nothing}"
+        >
           ${this._renderFilterStatus()}${table}
         </div>
       </div>
@@ -668,6 +687,7 @@ class EditableTableDisplay extends I18NMixin(
           .href + "/../",
     });
     this.hideBlockHeader = false;
+    this._overflowing = false;
     this.selected = 1;
     this.sortMode = "none";
     this.sortColumn = -1;
@@ -735,8 +755,54 @@ class EditableTableDisplay extends I18NMixin(
     });
     this.addEventListener("change-sort-mode", this.__boundChangeSortMode);
     this.addEventListener("toggle-filter", this.__boundToggleFilter);
+    // moved in the page: watch the scroll area again
+    if (this.hasUpdated) this._watchOverflow();
+  }
+  updated(changedProperties) {
+    if (super.updated) super.updated(changedProperties);
+    this._watchOverflow();
+  }
+  /**
+   * Watch the scroll area (and the table in it) for size changes and note
+   * whether the table is wider than the area. Only a change sets
+   * _overflowing, and that only adds attributes, so it never feeds a resize
+   * loop (#3077).
+   */
+  _watchOverflow() {
+    const area =
+      this.shadowRoot &&
+      this.shadowRoot.querySelector(".ddd-block-body, .embedded-scroll");
+    if (!area || area === this.__overflowArea) return;
+    if (!globalThis.ResizeObserver) return;
+    if (this.__overflowObserver) this.__overflowObserver.disconnect();
+    this.__overflowArea = area;
+    this.__overflowObserver = new globalThis.ResizeObserver(() =>
+      this._checkOverflow(),
+    );
+    this.__overflowObserver.observe(area);
+    const table = area.querySelector("table");
+    if (table) this.__overflowObserver.observe(table);
+    // the observer reports once as soon as it starts, after layout and
+    // outside this update, so there is no first check to run here
+  }
+  _checkOverflow() {
+    const area = this.__overflowArea;
+    if (!area || !area.isConnected) return;
+    // internal (not a property, so not part of the element's API): the
+    // table is wider than its block, so the scroll area becomes a focusable
+    // region and keyboard users can scroll it too (WCAG 2.1.1)
+    const overflowing = area.scrollWidth > area.clientWidth + 1;
+    if (overflowing !== this._overflowing) {
+      this._overflowing = overflowing;
+      this.requestUpdate();
+    }
   }
   disconnectedCallback() {
+    if (this.__overflowObserver) {
+      this.__overflowObserver.disconnect();
+      this.__overflowObserver = null;
+      this.__overflowArea = null;
+    }
     this._observer.disconnect();
     this.removeEventListener("change-sort-mode", this.__boundChangeSortMode);
     this.removeEventListener("toggle-filter", this.__boundToggleFilter);

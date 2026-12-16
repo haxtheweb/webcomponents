@@ -137,6 +137,9 @@ Before starting any work, check the unified issue queue:
   - Inherit from `DDDSuper` class for automatic DDD integration
   - Reference `.dddignore` file to exclude irrelevant files during audits
 
+### Color scheme
+- **An element inherits the page's color scheme.** DDD sets `color-scheme` on the page (`light dark`, or `only light` / `only dark` when the site picks one), so `light-dark()` in an element resolves against the site. Never declare `color-scheme: light dark` on an element's `:host` (or anything inside it): that follows the system instead, and a light site on a dark system gets dark-mode text on a light page. Themes (a class that reaches `HAXCMSLitElementTheme`) and `:root` / `html` rules are the only places that set it; admin UI follows HAX UI with `color-scheme: var(--hax-ui-color-scheme, inherit)` (`HaxUiAdminScheme` in `@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js`). `node scripts/rule-checks.mjs color-scheme` (in `yarn lint:rules` and the rule-checks workflow) fails one, with no baseline.
+
 ### Instructional blocks
 - **An instructional element that stands as a block draws the DDD block frame**: import `DDDBlockStyles` (and `renderDDDBlockHeader` for a header) from `@haxtheweb/d-d-d/lib/DDDBlock.js` and put `class="ddd-block"` on its root, or extend a base class that does (`QuestionElement` in `multiple-choice/lib/` gives every question type the frame). Content scale is for what readers see, HAX UI for admin surfaces, and the DDD block for activities, so every quiz, player and activity looks and reads the same.
 - Applies to elements whose HAX schema tags them `Instructional`. Inline helpers set `inlineOnly` (footnotes, terms, math) and draw no frame; anything else that should not have one is listed in `BLOCK_EXEMPT` in `scripts/rule-checks.mjs` with the reason. `node scripts/rule-checks.mjs ddd-block` (in `yarn lint:rules` and the rule-checks workflow) fails a new instructional block without the frame.

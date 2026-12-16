@@ -28,7 +28,6 @@ class RelativeHeading extends I18NMixin(RelativeHeadingLite) {
           flex-wrap: var(--relative-heading-wrap, wrap);
           align-items: var(--relative-heading-align, center);
           justify-content: flex-start;
-          color-scheme: light dark;
         }
 
         :host([hidden]) {

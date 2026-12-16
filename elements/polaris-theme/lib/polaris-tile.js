@@ -46,7 +46,6 @@ export class PolarisTile extends I18NMixin(LitElement) {
     return css`
       :host {
         display: inline-block;
-        color-scheme: light dark;
       }
 
       :host .button {

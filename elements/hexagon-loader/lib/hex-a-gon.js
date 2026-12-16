@@ -25,10 +25,6 @@ class Hexagon extends HTMLElement {
   width: 36px;
 }
 
-/* orange reads on light and dark pages alike */
-:host {
-  color-scheme: light dark;
-}
 :host div,
 :host div:before,
 :host div:after {
