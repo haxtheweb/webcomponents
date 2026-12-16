@@ -90,6 +90,22 @@ describe("app-hax test", () => {
     await element.updateComplete;
   });
 
+  it("says when nothing is at the address, above the sites", async () => {
+    // haxtheweb/issues#3542 A12: a mistyped site address showed the
+    // workbench with no word about it
+    element.appMode = "404";
+    await element.updateComplete;
+    const note = element.shadowRoot.querySelector(".not-found");
+    expect(note).to.exist;
+    expect(note.getAttribute("role")).to.equal("status");
+    expect(note.querySelector("code").textContent).to.equal(
+      globalThis.location.pathname,
+    );
+    element.appMode = "home";
+    await element.updateComplete;
+    expect(element.shadowRoot.querySelector(".not-found")).to.equal(null);
+  });
+
   it("basic setup", async () => {
     expect(element).to.exist;
     expect(element.tagName.toLowerCase()).to.equal("app-hax");

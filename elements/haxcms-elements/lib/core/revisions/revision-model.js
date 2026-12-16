@@ -37,6 +37,7 @@ const LEGACY_MESSAGES = [
   [/^Bulk replace/i, "replaceContent"],
   [/^Bulk slug normalization/i, "normalizeSiteSlugs"],
   [/^Page revision restored/i, "restoreItemRevision"],
+  [/^Page restored from trash/i, "restoreTrashItem"],
   [/^A new journey begins/i, "siteCreate"],
   [/^Managed files/i, "system"],
   [/^Style guide updated/i, "system"],
@@ -56,6 +57,8 @@ export const REVISION_FAMILIES = Object.freeze({
   siteCreate: "created",
   createSite: "created",
   restoreItemRevision: "restore",
+  // a page brought back from the Trash is a restore too
+  restoreTrashItem: "restore",
 });
 
 /** i18n keys for each op; the screen supplies the words */
@@ -70,6 +73,7 @@ export const REVISION_LABEL_KEYS = Object.freeze({
   siteCreate: "opSiteCreated",
   createSite: "opSiteCreated",
   restoreItemRevision: "opRestore",
+  restoreTrashItem: "opRestore",
   direct: "opDirect",
   system: "opSystem",
   upgradeManagedFiles: "opSystem",

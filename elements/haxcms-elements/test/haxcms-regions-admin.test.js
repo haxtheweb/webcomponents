@@ -221,6 +221,25 @@ describe("haxcms-regions-admin", () => {
     page.remove();
   });
 
+  it("offers no way to any region when the theme on screen shows none", async () => {
+    // haxtheweb/issues#3542 A14: Clean One draws no regions, and "Add on the
+    // page" closed settings onto nothing
+    const theme = store.themeElement;
+    store.themeElement = globalThis.document.createElement("div");
+    try {
+      const el = await regions();
+      const footer = el.shadowRoot.querySelector(
+        'section[data-region="footerPrimary"]',
+      );
+      expect(footer.textContent).to.contain(
+        "Your theme doesn't show this region",
+      );
+      expect(el.shadowRoot.querySelector('[data-action="add"]')).to.equal(null);
+    } finally {
+      store.themeElement = theme;
+    }
+  });
+
   it("deletes a record after a confirm, through the site API", async () => {
     const el = await regions();
     row(el, "lost").querySelector('[data-action="delete"]').click();

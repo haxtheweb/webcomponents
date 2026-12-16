@@ -715,6 +715,9 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       letsBuildSomethingAwesome: "Let's build something awesome!",
       notFoundStatement: "it's not you.. it's me",
       notFoundTitle: "FoUr Oh FoUr",
+      nothingAtAddressBefore: "There is no site or page at",
+      nothingAtAddressAfter:
+        ". It may be mistyped, or the site may be archived. Your sites are below.",
     };
     this.registerLocalization({
       context: this,
@@ -1333,6 +1336,22 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       super.styles,
       ...HaxUiAdminTokens,
       css`
+        /* an address with nothing at it: say so above the sites */
+        .not-found {
+          max-width: 1350px;
+          margin: var(--ddd-spacing-4, 16px) auto 0;
+          padding: var(--ddd-spacing-3, 12px) var(--ddd-spacing-4, 16px);
+          border: 1px solid var(--hax-ui-warning);
+          border-radius: var(--hax-ui-radius);
+          background-color: var(--hax-ui-warning-soft);
+          color: var(--hax-ui-text);
+          font-size: var(--ddd-font-size-4xs, 16px);
+          line-height: 1.5;
+          overflow-wrap: anywhere;
+        }
+        .not-found code {
+          font-family: var(--ddd-font-secondary, monospace);
+        }
         :host {
           overflow: visible;
           display: block;
@@ -3228,6 +3247,16 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       <main @click="${this.closeMenu}" ?inert="${this.adminDocked}">
         <confetti-container id="confetti">
           <section class="content">
+            ${
+              this.appMode === "404"
+                ? html`<p class="not-found" role="status">
+                    ${this.t.nothingAtAddressBefore}
+                    <code>${globalThis.location.pathname}</code>${
+                      this.t.nothingAtAddressAfter
+                    }
+                  </p>`
+                : ""
+            }
             <div class="start-journey">
               <app-hax-use-case-filter></app-hax-use-case-filter>
             </div>

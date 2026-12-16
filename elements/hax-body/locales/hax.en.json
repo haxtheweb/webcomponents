@@ -500,5 +500,6 @@
   "templateSavedIn": "Template \"{title}\" saved ({where})",
   "templateSavedInWithOneFile": "Template \"{title}\" saved with 1 file ({where})",
   "templateSavedInWithFiles": "Template \"{title}\" saved with {count} files ({where})",
-  "templateSavedInWithoutFiles": "Template \"{title}\" saved ({where}), but not its files: {message}"
+  "templateSavedInWithoutFiles": "Template \"{title}\" saved ({where}), but not its files: {message}",
+  "uploadTooLarge": "the file is {size} MB, and this site takes files up to {max} MB"
 }

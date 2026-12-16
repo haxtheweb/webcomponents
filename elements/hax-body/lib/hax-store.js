@@ -767,6 +767,43 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
    * Check if an element is an image element by tag name or schema metadata
    */
   /**
+   * Record what the site's file store accepts, from the CMS (HAXcms sends
+   * uploadLimits with its file list). Anything that does not look like a
+   * limit clears it, so nothing is refused on a guess.
+   * @param {{maxUploadSizeMb: number}} [limits]
+   */
+  setUploadLimits(limits) {
+    const mb =
+      limits && typeof limits === "object"
+        ? Number(limits.maxUploadSizeMb)
+        : NaN;
+    this.uploadLimits =
+      Number.isFinite(mb) && mb > 0 ? { maxUploadSizeMb: mb } : null;
+  }
+  /**
+   * Why a file can't go to the site's file store, before it is sent, or ""
+   * when it can (or when the limit is not known: the server decides then).
+   * @param {File|{name: string, size: number}} file
+   * @returns {string}
+   */
+  uploadRefusal(file) {
+    const limits = this.uploadLimits;
+    if (!limits || !file || typeof file.size !== "number") {
+      return "";
+    }
+    const maxBytes = limits.maxUploadSizeMb * 1024 * 1024;
+    if (file.size <= maxBytes) {
+      return "";
+    }
+    const mb = (bytes) => {
+      const value = bytes / (1024 * 1024);
+      return value >= 10 ? String(Math.round(value)) : value.toFixed(1);
+    };
+    return this.t.uploadTooLarge
+      .replace("{size}", () => mb(file.size))
+      .replace("{max}", () => String(limits.maxUploadSizeMb));
+  }
+  /**
    * Is this app store entry the site's own file store? HAXcms backends mark
    * it with details.siteFiles; older backends only gave it the author
    * "HAXCMS" or the title "Local files", which still count.
@@ -4098,6 +4135,8 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
     this.t = {
       close: "Close",
       uploadSuccessful: "Upload successful!",
+      uploadTooLarge:
+        "the file is {size} MB, and this site takes files up to {max} MB",
       cantHandleLinkType:
         "Sorry, HAX doesn't know how to handle that type of link yet.",
       pickHowToPresent: "Pick how to present this {type}",
@@ -4726,6 +4765,9 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
     this.globalPreferences = {};
     this.activeApp = {};
     this.connectionRewrites = {};
+    // what the site's file store takes, when the CMS says (setUploadLimits):
+    // a file over the size is refused before it is sent
+    this.uploadLimits = null;
     // change this in order to debug voice commands
     this.daemonCommands = {};
     // Markdown insertion shortcuts are registered into the shared

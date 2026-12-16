@@ -374,7 +374,13 @@ class HAXCMSRegionsAdmin extends HAXCMSI18NMixin(LitElement) {
       });
     };
     walk(globalThis.document, 0);
-    return names.size > 0 ? names : null;
+    // a theme on screen that draws none of them draws none: "Add on the
+    // page" would close settings onto nothing (haxtheweb/issues#3542 A14).
+    // With no theme to look at (a test page, the dashboard) it is not known.
+    if (names.size === 0 && !store.themeElement) {
+      return null;
+    }
+    return names;
   }
 
   _label(name) {
