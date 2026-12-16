@@ -489,12 +489,20 @@ async function checkPointer(context, surface, out) {
       s0 = again;
     }
     const pages = context.pages().length;
-    // the same pointer path twice: once only hovering (menus that open on
-    // hover open and close again), once pressing and letting go away from
-    // the control. Only a difference between the two is the press's doing.
+    // the same pointer path twice: once only hovering and focusing (menus
+    // that open on hover or focus open and close again, as pressing focuses
+    // the control too), once pressing and letting go away from the control.
+    // Only a difference between the two is the press's doing.
     const path = async (press) => {
       await page.mouse.move(p.x, p.y);
       if (press) await page.mouse.down();
+      else
+        await page
+          .evaluate((idx) => {
+            const el = (globalThis.__vpatControls || [])[idx];
+            if (el && el.focus) el.focus({ preventScroll: true });
+          }, i)
+          .catch(() => {});
       await settle(page, 120);
       await page.mouse.move(p.x, Math.max(1, p.y - 400), { steps: 6 });
       await page.mouse.move(2, 2, { steps: 4 });
@@ -504,7 +512,11 @@ async function checkPointer(context, surface, out) {
     };
     const hovered = await path(false);
     if (hovered !== s0) continue; // hovering alone left something changed
-    const s1 = await path(true);
+    await path(true);
+    // hover over and away once more: a hover state left stuck by the
+    // browser's own link dragging (no mouseleave during a drag) clears,
+    // while anything the press itself did stays
+    const s1 = await path(false);
     const changes = diffState(hovered, s1);
     if (context.pages().length > pages) changes.push("opened a new page");
     if (changes.length) {

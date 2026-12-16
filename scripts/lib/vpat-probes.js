@@ -643,6 +643,26 @@ p { margin-bottom: 2em !important; }`;
     for (let n = hit; n; n = parentOf(n)) if (n === el) mine = true;
     for (let n = el; n && !mine; n = parentOf(n)) if (n === hit) mine = true;
     if (!mine) return null;
+    // measure the icon itself: in a wide button a thin glyph covers too
+    // few of the button's pixels to be told from its background
+    const icon =
+      el.querySelector("simple-icon, simple-icon-lite, svg, img") ||
+      (el.shadowRoot &&
+        el.shadowRoot.querySelector("simple-icon, simple-icon-lite, svg, img"));
+    const ir = icon ? icon.getBoundingClientRect() : null;
+    if (ir && ir.width >= 4 && ir.height >= 4) {
+      // a little room around the glyph, so the background is the most
+      // common color in the crop
+      const pad = Math.max(2, Math.round(Math.min(ir.width, ir.height) / 4));
+      const x = Math.max(r.left, ir.left - pad);
+      const y = Math.max(r.top, ir.top - pad);
+      return {
+        x,
+        y,
+        width: Math.min(r.right, ir.right + pad) - x,
+        height: Math.min(r.bottom, ir.bottom + pad) - y,
+      };
+    }
     return { x: r.left, y: r.top, width: r.width, height: r.height };
   };
 
