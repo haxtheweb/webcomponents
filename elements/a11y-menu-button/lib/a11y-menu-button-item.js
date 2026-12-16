@@ -3,6 +3,7 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { LitElement, html, css, nothing } from "lit";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 
 const A11yMenuButtonItemBehaviors = function (SuperClass) {
   return class extends SuperClass {
@@ -119,7 +120,9 @@ const A11yMenuButtonItemBehaviors = function (SuperClass) {
       ];
     }
     render() {
-      return this.href && this.href.trim() !== ""
+      // security (JS-URL): an href that is not a safe address renders the
+      // button form, never a link
+      return sanitizeURLValue(this.href, "") !== ""
         ? this.linkTemplate
         : this.buttonTemplate;
     }
@@ -178,7 +181,7 @@ const A11yMenuButtonItemBehaviors = function (SuperClass) {
       return html` <li role="none">
         <a
           role="menuitem"
-          href="${this.href}"
+          href="${sanitizeURLValue(this.href, "")}"
           aria-disabled="${this.disabled ? "true" : nothing}"
           tabindex="${this.disabled ? -1 : nothing}"
           @click="${this._handleDisabledClick}"
