@@ -474,7 +474,6 @@
   "keepTemplateIn": "Säilytyspaikka",
   "saveTemplate": "Tallenna mallipohja",
   "savingTemplate": "Tallennetaan",
-  "templateSaved": "{title} tallennettu kohteeseen {where}",
   "templateSaveFailed": "Mallipohjaa ei voitu tallentaa: {message}",
   "templateEmpty": "Tallennettavaa ei vielä ole",
   "loadingPreview": "Ladataan esikatselua",

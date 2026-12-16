@@ -142,7 +142,6 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
       siteSettings: "Site settings",
       launcherDescription: "Choose a section to manage this site.",
       advanced: "Advanced",
-      siteInfo: "Site info",
       adminSections: "Admin sections",
       appearance: "Appearance",
       appearanceDescription: "Theme, colors and regions",
@@ -1375,6 +1374,29 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
         block: "start",
         behavior: reduce ? "auto" : "smooth",
       });
+      // a section that fills in after it opens (About's tutorials load)
+      // pushes the heading down: follow it for a moment
+      if (globalThis.ResizeObserver) {
+        if (this.__revealFollow) {
+          this.__revealFollow.disconnect();
+        }
+        const follow = new globalThis.ResizeObserver(() => {
+          if (heading.isConnected) {
+            heading.scrollIntoView({ block: "start", behavior: "auto" });
+          }
+        });
+        follow.observe(el);
+        Array.from(root.children || []).forEach((child) =>
+          follow.observe(child),
+        );
+        this.__revealFollow = follow;
+        setTimeout(() => {
+          follow.disconnect();
+          if (this.__revealFollow === follow) {
+            this.__revealFollow = null;
+          }
+        }, 1500);
+      }
     }
     if (!heading.hasAttribute("tabindex") && heading.tagName !== "SUMMARY") {
       heading.setAttribute("tabindex", "-1");

@@ -8,7 +8,6 @@
   "deleteDisabled": "Brisanje je onemogućeno za ovo mjesto",
   "unableToDeleteMissingId": "Nije moguće izbrisati stranicu: nedostaje ID stranice",
   "deleteItemEndpointUnavailable": "Krajnja točka za brisanje stavki nije dostupna.",
-  "revisionRestored": "Revizija vraćena kao novi commit.",
   "unableToSaveMissingSite": "Nije moguće spremiti stranicu: nedostaje kontekst mjesta",
   "pageSaveEndpointUnavailable": "Krajnja točka za spremanje stranice nije dostupna.",
   "outlineOperationsDisabled": "Operacije sa strukturom onemogućene su za ovo mjesto",

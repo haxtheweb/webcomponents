@@ -370,7 +370,7 @@ export const SITE_ADMIN_SECTIONS = [
       },
       {
         key: "advanced",
-        labelKey: "siteInfo",
+        labelKey: "advanced",
         icon: HaxUiAdminIcons.advanced,
         anchor: "advanced",
       },

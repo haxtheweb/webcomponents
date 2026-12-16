@@ -474,7 +474,6 @@
   "keepTemplateIn": "מיקום שמירה",
   "saveTemplate": "שמור תבנית",
   "savingTemplate": "שומר",
-  "templateSaved": "{title} נשמר ב-{where}",
   "templateSaveFailed": "לא ניתן לשמור את התבנית: {message}",
   "templateEmpty": "אין עדיין מה לשמור",
   "loadingPreview": "טוען תצוגה מקדימה",

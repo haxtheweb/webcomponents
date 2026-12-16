@@ -8,7 +8,6 @@
   "deleteDisabled": "Ջնջումն անջատված է այս կայքի համար",
   "unableToDeleteMissingId": "Չհաջողվեց ջնջել էջը. բացակայում է էջի ID-ն",
   "deleteItemEndpointUnavailable": "Տարր ջնջելու endpoint-ը հասանելի չէ։",
-  "revisionRestored": "Տարբերակը վերականգնվել է որպես նոր commit։",
   "unableToSaveMissingSite": "Չհաջողվեց պահպանել էջը. բացակայում է կայքի համատեքստը",
   "pageSaveEndpointUnavailable": "Էջի պահպանման endpoint-ը հասանելի չէ։",
   "outlineOperationsDisabled": "Կառուցվածքի գործողություններն անջատված են այս կայքի համար",

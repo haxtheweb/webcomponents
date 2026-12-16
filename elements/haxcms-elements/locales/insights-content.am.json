@@ -20,7 +20,6 @@
   "longestNote": "{title}፣ {words}",
   "none": "ምንም",
   "bySection": "በክፍል",
-  "bySectionHint": "በsite.json ውስጥ ያሉ ከፍተኛ ደረጃ አቃፊዎች",
   "sectionsCaption": "በእያንዳንዱ ክፍል ያሉ ቃላት፣ አንቀጾችና አርዕስቶች",
   "section": "ክፍል",
   "words": "ቃላት",

@@ -8,7 +8,6 @@
   "deleteDisabled": "このサイトでは削除が無効になっています",
   "unableToDeleteMissingId": "ページを削除できません: ページ ID がありません",
   "deleteItemEndpointUnavailable": "項目削除のエンドポイントを利用できません。",
-  "revisionRestored": "リビジョンを新しいコミットとして復元しました。",
   "unableToSaveMissingSite": "ページを保存できません: サイトのコンテキストがありません",
   "pageSaveEndpointUnavailable": "ページ保存のエンドポイントを利用できません。",
   "outlineOperationsDisabled": "このサイトではアウトライン操作が無効になっています",

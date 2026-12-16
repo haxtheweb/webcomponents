@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Nėra",
   "bySection": "Pagal skyrių",
-  "bySectionHint": "Viršutinio lygio aplankai site.json",
   "sectionsCaption": "Žodžiai, pastraipos ir antraštės kiekviename skyriuje",
   "section": "Skyrius",
   "words": "Žodžiai",

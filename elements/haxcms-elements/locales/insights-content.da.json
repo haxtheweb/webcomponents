@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Ingen",
   "bySection": "Efter sektion",
-  "bySectionHint": "Mapper på øverste niveau i site.json",
   "sectionsCaption": "Ord, afsnit og overskrifter pr. sektion",
   "section": "Sektion",
   "words": "Ord",

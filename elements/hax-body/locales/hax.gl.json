@@ -474,7 +474,6 @@
   "keepTemplateIn": "Gardalo en",
   "saveTemplate": "Gardar modelo",
   "savingTemplate": "Gardando",
-  "templateSaved": "{title} gardouse en {where}",
   "templateSaveFailed": "Non se puido gardar o modelo: {message}",
   "templateEmpty": "Aínda non hai nada que gardar",
   "loadingPreview": "Cargando a vista previa",

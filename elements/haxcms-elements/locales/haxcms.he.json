@@ -431,8 +431,6 @@
   "ok": "אישור",
   "discardUnsavedChanges": "לבטל את השינויים שלא נשמרו?",
   "thisPage": "דף זה",
-  "deletePageConfirmMessage": "\"{title}\" יוסר מהמתווה, אך התוכן שלו יישאר במערכת הקבצים.",
-  "permanentlyDeleteThisPage": "למחוק דף זה לצמיתות?",
   "enterTitleForDuplicatedPage": "הזינו כותרת לדף המשוכפל:",
   "titleCopy": "{title} (עותק)",
   "importLabel": "ייבוא",

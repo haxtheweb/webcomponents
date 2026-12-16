@@ -431,8 +431,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "Odrzucić niezapisane zmiany?",
   "thisPage": "Ta strona",
-  "deletePageConfirmMessage": "„{title}” zostanie usunięta z konspektu, ale jej zawartość pozostanie w systemie plików.",
-  "permanentlyDeleteThisPage": "Trwale usunąć tę stronę?",
   "enterTitleForDuplicatedPage": "Wpisz tytuł zduplikowanej strony:",
   "titleCopy": "{title} (kopia)",
   "importLabel": "Import",

@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "ไม่มี",
   "bySection": "ตามส่วน",
-  "bySectionHint": "โฟลเดอร์ระดับบนสุดใน site.json",
   "sectionsCaption": "คำ ย่อหน้า และหัวเรื่องต่อส่วน",
   "section": "ส่วน",
   "words": "คำ",

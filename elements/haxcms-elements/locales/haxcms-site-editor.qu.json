@@ -8,7 +8,6 @@
   "deleteDisabled": "Kay tiyanapi qulluyqa wañuchisqam",
   "unableToDeleteMissingId": "Mana atikunchu p'anqata qulluyta: p'anqa id mana kanchu",
   "deleteItemEndpointUnavailable": "Kaq qulluy endpoint mana kanchu.",
-  "revisionRestored": "Tikrasqa musuq commit hina kutichisqa.",
   "unableToSaveMissingSite": "Mana atikunchu p'anqata waqaychayta: tiyana contexto mana kanchu",
   "pageSaveEndpointUnavailable": "P'anqa waqaychay endpoint mana kanchu.",
   "outlineOperationsDisabled": "Kay tiyanapi sayay ruraykunaqa wañuchisqam",

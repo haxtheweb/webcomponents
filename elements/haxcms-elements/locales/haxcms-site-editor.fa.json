@@ -8,7 +8,6 @@
   "deleteDisabled": "حذف برای این سایت غیرفعال است",
   "unableToDeleteMissingId": "حذف صفحه ممکن نیست: شناسه صفحه موجود نیست",
   "deleteItemEndpointUnavailable": "نقطه پایانی حذف مورد در دسترس نیست.",
-  "revisionRestored": "نسخه به‌عنوان یک کامیت جدید بازیابی شد.",
   "unableToSaveMissingSite": "ذخیره صفحه ممکن نیست: زمینه سایت موجود نیست",
   "pageSaveEndpointUnavailable": "نقطه پایانی ذخیره صفحه در دسترس نیست.",
   "outlineOperationsDisabled": "عملیات طرح کلی برای این سایت غیرفعال است",

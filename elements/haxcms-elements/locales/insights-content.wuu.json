@@ -20,7 +20,6 @@
   "longestNote": "{title}，{words}",
   "none": "呒没",
   "bySection": "按区块",
-  "bySectionHint": "site.json 里个顶层文件夹",
   "sectionsCaption": "每个区块个字数、段落搭标题",
   "section": "区块",
   "words": "字数",

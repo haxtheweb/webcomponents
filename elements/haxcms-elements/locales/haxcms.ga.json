@@ -431,8 +431,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "Cuileáil athruithe nár sábháladh?",
   "thisPage": "An leathanach seo",
-  "deletePageConfirmMessage": "Bainfear \"{title}\" den imlíne ach fanfaidh a ábhar ar an gcóras comhad.",
-  "permanentlyDeleteThisPage": "Scrios an leathanach seo go buan?",
   "enterTitleForDuplicatedPage": "Cuir isteach teideal don leathanach dúblaithe:",
   "titleCopy": "{title} (cóip)",
   "importLabel": "Iompórtáil",

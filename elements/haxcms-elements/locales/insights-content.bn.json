@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "কোনোটি নয়",
   "bySection": "বিভাগ অনুযায়ী",
-  "bySectionHint": "site.json-এর শীর্ষ স্তরের ফোল্ডার",
   "sectionsCaption": "প্রতিটি বিভাগের শব্দ, অনুচ্ছেদ ও শিরোনাম",
   "section": "বিভাগ",
   "words": "শব্দ",

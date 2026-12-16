@@ -110,6 +110,7 @@ import {
 } from "./admin/docked-admin.js";
 import {
   flushPageDraft,
+  discardPageDraft,
   clearAllPageDrafts,
 } from "./utils/HAXCMSPageDrafts.js";
 import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
@@ -1412,7 +1413,15 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     import("@haxtheweb/file-system-broker/file-system-broker.js").then(
       async (_e) => {
         const broker = globalThis.FileSystemBroker.requestAvailability();
-        const contents = await broker.getFileContents("*");
+        let contents;
+        try {
+          contents = await broker.getFileContents("*");
+        } catch {
+          // the picker was closed without a file: say nothing was imported
+          // rather than leave the person wondering where Settings went
+          store.toast(this.t.noFileChosen, 4000);
+          return;
+        }
         const fileData = broker.fileHandler;
         let tmp = fileData.name.split(".");
         let type = "";
@@ -2346,6 +2355,19 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     // the live innerHTML write, when <img onerror> had already fired.
     const div = globalThis.document.createElement("div");
     div.appendChild(sanitizeHTMLForImport(content));
+    // the page's title is its one H1: a file's top heading ("# Title" in
+    // Markdown, a Word title) comes in as a section heading, not dropped
+    // and not a second H1 the page check flags
+    div.querySelectorAll(":scope > h1").forEach((h1) => {
+      const h2 = globalThis.document.createElement("h2");
+      Array.from(h1.attributes).forEach((a) =>
+        h2.setAttribute(a.name, a.value),
+      );
+      while (h1.firstChild) {
+        h2.appendChild(h1.firstChild);
+      }
+      h1.replaceWith(h2);
+    });
     const importedChildren = Array.from(div.children);
 
     // ensure we have a parent or we won't be able to insert beyond active and should just append to the bottom
@@ -2886,9 +2908,11 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       ok: "OK",
       discardUnsavedChanges: "Discard unsaved changes?",
       thisPage: "This page",
-      deletePageConfirmMessage:
-        '"{title}" will be removed from the outline but its content stays on the file system.',
-      permanentlyDeleteThisPage: "Permanently delete this page?",
+      deletePageToTrashMessage:
+        '"{title}" goes to the Trash. You can restore it from Site Settings, Content, Trash for 30 days.',
+      deletePageSubPagesMoveUp:
+        "Its {count} sub-pages stay and move up a level.",
+      deleteThisPageTitle: "Delete this page?",
       enterTitleForDuplicatedPage: "Enter title for duplicated page:",
       duplicatePageTitle: "Duplicate page",
       myTemplates: "My templates",
@@ -4026,6 +4050,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       dashboard: "Site dashboard",
       adminDashboard: "Dashboard",
       merlin: "Search and commands",
+      noFileChosen: "No file chosen. Nothing was imported.",
       summonMerlin: "Open search and commands",
       logOut: "Log out",
       menu: "Menu",
@@ -7254,26 +7279,21 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
 
   /**
    * Long-term memory key recording that the getting started welcome has
-   * opened on its own for this author on this site. The welcome opens on
-   * the first visit only, not on every load (haxtheweb/issues#3435).
+   * opened on its own for this person. It opens the first time only, on
+   * their first site: after that they know what it is and where to find it
+   * (Search and commands), so a new site does not show it again
+   * (haxtheweb/issues#3435, #3540).
    */
   _welcomeSeenKey() {
-    const m = store.manifest;
-    let site = "";
-    if (m && m.id) {
-      site = String(m.id);
-    } else if (globalThis.location) {
-      site = globalThis.location.pathname || "";
-    }
     const user =
       store.userData && store.userData.userName
         ? String(toJS(store.userData.userName))
         : "";
-    return "hasSeenHaxWelcome:" + user + ":" + site;
+    return "hasSeenHaxWelcome:" + user;
   }
   /**
-   * The welcome opens on its own only when the author never chose "Don't
-   * show this welcome again" and has not seen it on this site before.
+   * The welcome opens on its own only when the person never chose "Don't
+   * show this welcome again" and has not seen it before, on any site.
    */
   _welcomeShouldAutoOpen() {
     if (UserScaffoldInstance.readMemory("hasSeenHaxWelcome")) {
@@ -10851,8 +10871,8 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     }
     const body = await HAXStore.activeHaxBody.haxToContent();
     if (body != this._originalContent) {
-      // discarding by mistake can be undone: the edits stay in this browser
-      // and are offered back when the page is edited again
+      // keep a copy while the person decides: "Keep editing" loses nothing.
+      // "Discard changes" drops it (_confirmCancelEditing), as it says
       flushPageDraft();
       this._confirmCancelEditing(e);
       return false;
@@ -10866,7 +10886,10 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     confirmDialog.cancelLabel = this.t.keepEditing;
     confirmDialog.destructive = true;
     confirmDialog.closeOnConfirm = false;
-    confirmDialog.confirmCallback = () => this._cancelEditing(e);
+    confirmDialog.confirmCallback = async () => {
+      await discardPageDraft();
+      this._cancelEditing(e);
+    };
     confirmDialog.cancelCallback = () => store.playSound("error");
     const evt = new CustomEvent("simple-modal-show", {
       bubbles: true,
@@ -11576,10 +11599,22 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
         ? store.activeItem.title
         : this.t.thisPage;
     let confirmDialog = globalThis.document.createElement("hax-confirm-dialog");
-    confirmDialog.message = this.t.deletePageConfirmMessage.replace(
+    let message = this.t.deletePageToTrashMessage.replace(
       "{title}",
       () => activeTitle,
     );
+    // sub-pages are not deleted with their parent: they move up a level
+    const activeId = store.activeItem ? store.activeItem.id : null;
+    const subPages =
+      activeId && store.manifest && Array.isArray(store.manifest.items)
+        ? store.manifest.items.filter((i) => i && i.parent === activeId).length
+        : 0;
+    if (subPages > 0) {
+      message += ` ${this.t.deletePageSubPagesMoveUp.replace("{count}", () =>
+        String(subPages),
+      )}`;
+    }
+    confirmDialog.message = message;
     confirmDialog.confirmLabel = this.t.delete;
     confirmDialog.cancelLabel = this.t.cancel;
     confirmDialog.destructive = true;
@@ -11590,7 +11625,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       composed: true,
       cancelable: false,
       detail: {
-        title: this.t.permanentlyDeleteThisPage,
+        title: this.t.deleteThisPageTitle,
         styles: SITE_ADMIN_CONFIRM_STYLES,
         elements: { content: confirmDialog },
         invokedBy: e && e.target ? e.target : this,

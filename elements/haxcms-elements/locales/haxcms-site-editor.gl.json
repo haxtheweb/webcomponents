@@ -8,7 +8,6 @@
   "deleteDisabled": "A eliminación está desactivada neste sitio",
   "unableToDeleteMissingId": "Non se pode eliminar a páxina: falta o ID da páxina",
   "deleteItemEndpointUnavailable": "O punto final para eliminar elementos non está dispoñible.",
-  "revisionRestored": "Revisión restaurada como un novo commit.",
   "unableToSaveMissingSite": "Non se pode gardar a páxina: falta o contexto do sitio",
   "pageSaveEndpointUnavailable": "O punto final para gardar páxinas non está dispoñible.",
   "outlineOperationsDisabled": "As operacións do esquema están desactivadas neste sitio",

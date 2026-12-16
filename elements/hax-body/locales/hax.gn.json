@@ -474,7 +474,6 @@
   "keepTemplateIn": "Eñongatu ko'ápe",
   "saveTemplate": "Eñongatu tembiecharã",
   "savingTemplate": "Oñeñongatu hína",
-  "templateSaved": "{title} oñeñongatu {where}-pe",
   "templateSaveFailed": "Ndaikatúi oñeñongatu tembiecharã: {message}",
   "templateEmpty": "Ndaipóri gueteri mba'eve eñongatu hag̃ua",
   "loadingPreview": "Ojehupi hína jehecha ypy",

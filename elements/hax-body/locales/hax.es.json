@@ -474,7 +474,6 @@
   "keepTemplateIn": "Guardar en",
   "saveTemplate": "Guardar plantilla",
   "savingTemplate": "Guardando",
-  "templateSaved": "{title} guardado en {where}",
   "templateSaveFailed": "No se pudo guardar la plantilla: {message}",
   "templateEmpty": "Todavía no hay nada que guardar",
   "loadingPreview": "Cargando vista previa",

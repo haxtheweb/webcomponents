@@ -23,7 +23,7 @@ const STATE_TONE = { fails: "danger", check: "warning", passes: "success" };
 
 /**
  * `insights-accessibility`
- * Accessibility screen of Reports (Insights): WCAG 2.0 AA checks a script
+ * Accessibility screen of Reports (Insights): WCAG 2.2 AA checks a script
  * can make from stored HTML, heading order, theme contrast and an alt text
  * review table whose status updates as a person types. Save alt text writes
  * the edits through the site's block operations API, one change per page and
@@ -164,12 +164,12 @@ class InsightsAccessibility extends I18NMixin(LitElement) {
       noImages: "No images on these pages.",
       noImagesInFilter: "No images in this group.",
       statusChanged: "{file}: {status}, {reason}",
-      wcagTitle: "WCAG 2.0 AA checks",
-      wcagHint: "Static checks of the stored HTML and site.json",
+      wcag22Title: "WCAG 2.2 AA checks",
+      wcagChecksHint: "Checks of the saved pages and site settings",
       filterChecks: "Filter checks",
       fails: "Fails",
       passes: "Passes",
-      wcagCaption: "WCAG 2.0 AA success criteria",
+      wcag22Caption: "WCAG 2.2 AA success criteria",
       sc: "SC",
       criterion: "Criterion",
       result: "Result",
@@ -1103,7 +1103,7 @@ class InsightsAccessibility extends I18NMixin(LitElement) {
     );
     return html`<section aria-labelledby="wcag-title">
       <h3 class="block" id="wcag-title">
-        ${this.t.wcagTitle} <span class="hint">${this.t.wcagHint}</span>
+        ${this.t.wcag22Title} <span class="hint">${this.t.wcagChecksHint}</span>
       </h3>
       <div class="toolbar">
         <div
@@ -1132,7 +1132,7 @@ class InsightsAccessibility extends I18NMixin(LitElement) {
           ? html`<div class="tbl-wrap">
               <table class="crit-table">
                 <caption class="sr-only">
-                  ${this.t.wcagCaption}
+                  ${this.t.wcag22Caption}
                 </caption>
                 <thead>
                   <tr>

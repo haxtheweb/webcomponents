@@ -27,7 +27,6 @@
   "brokenOutside": "קישורים חיצוניים שבורים",
   "comingSoon": "בקרוב",
   "findings": "ממצאי קישורים",
-  "findingsHint": "מתוך קישורים ב-HTML של הדפים ומכתובות הדפים ב-site.json",
   "filterFindings": "סינון ממצאים",
   "all": "הכול",
   "errors": "שגיאות",

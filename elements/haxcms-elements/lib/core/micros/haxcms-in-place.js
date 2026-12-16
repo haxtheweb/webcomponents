@@ -358,6 +358,19 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
         globalThis.addEventListener("resize", this._placePanel);
       }
       this._placePanel();
+      // its fields draw after it opens (a tags or select field): place it
+      // again as it takes its size, so it never sits where the top layer
+      // starts it, in the corner of the screen
+      if (globalThis.ResizeObserver) {
+        if (this.__panelSize) {
+          this.__panelSize.disconnect();
+        }
+        this.__panelSize = new globalThis.ResizeObserver(() =>
+          this._placePanel(),
+        );
+        this.__panelSize.observe(panel);
+      }
+      requestAnimationFrame(() => this._placePanel());
       return;
     }
     panel.style.transform = "";
@@ -581,6 +594,10 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
   }
 
   _stopPlacing() {
+    if (this.__panelSize) {
+      this.__panelSize.disconnect();
+      this.__panelSize = null;
+    }
     globalThis.removeEventListener("scroll", this._placePanel, true);
     globalThis.removeEventListener("resize", this._placePanel);
     this.__scrolledFor = false;
@@ -896,7 +913,10 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
     return html`<span class="value" ?hidden="${hideValue}"
         ><slot></slot>${
           this.empty && !this.open
-            ? html`<span class="ghost" aria-hidden="true"
+            ? html`<span
+                class="ghost"
+                aria-hidden="true"
+                @click="${this._start}"
                 >${this.t.addField.replace("{field}", () =>
                   label.toLowerCase(),
                 )}</span
@@ -1006,6 +1026,27 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
         :host([inset][available]:hover:not([open]):not([covered])),
         :host([inset][available]:focus-within:not([open]):not([covered])) {
           outline-offset: -6px;
+        }
+        /* a value drawn as text (a title, a tag): the pencil sits just past
+           its end, touching it, so it never covers the words it changes;
+           a picture's pencil (inset) stays inside its corner */
+        :host(:not([inset])) .chip {
+          inset-block-start: 50%;
+          inset-inline-end: auto;
+          inset-inline-start: 100%;
+          translate: 0 -50%;
+          margin-inline-start: 6px;
+        }
+        /* the gap to the pencil stays part of the value while pointing */
+        :host(:not([inset])) .chip::before {
+          content: "";
+          position: absolute;
+          inset-block: 0;
+          inset-inline-end: 100%;
+          width: 8px;
+        }
+        .ghost {
+          cursor: pointer;
         }
         /* over a value drawn on top of this one (a title over its image),
            that value's pencil is the one offered */

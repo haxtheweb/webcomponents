@@ -474,7 +474,6 @@
   "keepTemplateIn": "Geyma það í",
   "saveTemplate": "Vista sniðmát",
   "savingTemplate": "Vistar",
-  "templateSaved": "{title} vistað í {where}",
   "templateSaveFailed": "Ekki tókst að vista sniðmátið: {message}",
   "templateEmpty": "Það er ekkert að vista enn",
   "loadingPreview": "Hleður forskoðun",

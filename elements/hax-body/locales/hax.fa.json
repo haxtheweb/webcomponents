@@ -474,7 +474,6 @@
   "keepTemplateIn": "نگهداری در",
   "saveTemplate": "ذخیره الگو",
   "savingTemplate": "در حال ذخیره",
-  "templateSaved": "{title} در {where} ذخیره شد",
   "templateSaveFailed": "ذخیره الگو ممکن نشد: {message}",
   "templateEmpty": "هنوز چیزی برای ذخیره وجود ندارد",
   "loadingPreview": "در حال بارگیری پیش‌نمایش",

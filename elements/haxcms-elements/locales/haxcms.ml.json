@@ -431,8 +431,6 @@
   "ok": "ശരി",
   "discardUnsavedChanges": "സേവ് ചെയ്യാത്ത മാറ്റങ്ങൾ ഉപേക്ഷിക്കണോ?",
   "thisPage": "ഈ പേജ്",
-  "deletePageConfirmMessage": "\"{title}\" ഔട്ട്‌ലൈനിൽ നിന്ന് നീക്കം ചെയ്യപ്പെടും, പക്ഷേ അതിന്റെ ഉള്ളടക്കം ഫയൽ സിസ്റ്റത്തിൽ തുടരും.",
-  "permanentlyDeleteThisPage": "ഈ പേജ് ശാശ്വതമായി ഇല്ലാതാക്കണോ?",
   "enterTitleForDuplicatedPage": "ഡ്യൂപ്ലിക്കേറ്റ് പേജിന്റെ തലക്കെട്ട് നൽകുക:",
   "titleCopy": "{title} (പകർപ്പ്)",
   "importLabel": "ഇമ്പോർട്ട്",

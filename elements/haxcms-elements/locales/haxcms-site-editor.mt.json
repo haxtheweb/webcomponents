@@ -8,7 +8,6 @@
   "deleteDisabled": "It-tħassir huwa diżattivat għal dan is-sit",
   "unableToDeleteMissingId": "Ma setgħetx titħassar il-paġna: l-id tal-paġna nieqes",
   "deleteItemEndpointUnavailable": "L-endpoint għat-tħassir tal-oġġetti mhuwiex disponibbli.",
-  "revisionRestored": "Ir-reviżjoni nġiebet lura bħala commit ġdid.",
   "unableToSaveMissingSite": "Ma setgħetx tiġi ssejvjata l-paġna: il-kuntest tas-sit nieqes",
   "pageSaveEndpointUnavailable": "L-endpoint għas-salvataġġ tal-paġna mhuwiex disponibbli.",
   "outlineOperationsDisabled": "L-operazzjonijiet tal-iskema huma diżattivati għal dan is-sit",

@@ -431,8 +431,6 @@
   "ok": "Āe",
   "discardUnsavedChanges": "Whakarere i ngā panoni kāore anō kia tiakina?",
   "thisPage": "Tēnei whārangi",
-  "deletePageConfirmMessage": "Ka tangohia a \"{title}\" i te mahere, engari ka noho tonu ōna ihirangi ki te pūnaha kōnae.",
-  "permanentlyDeleteThisPage": "Muku pūmau i tēnei whārangi?",
   "enterTitleForDuplicatedPage": "Tāurua te taitara mō te whārangi tārua:",
   "titleCopy": "{title} (tārua)",
   "importLabel": "Kawemai",

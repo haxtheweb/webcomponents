@@ -27,7 +27,6 @@
   "brokenOutside": "Broken outside links",
   "comingSoon": "Coming soon",
   "findings": "Link findings",
-  "findingsHint": "From links in page HTML and page addresses in site.json",
   "filterFindings": "Filter findings",
   "all": "All",
   "errors": "Errors",
@@ -101,5 +100,6 @@
   "problemsCaption": "Outside links that need attention",
   "result": "Result",
   "noProblems": "Every checked outside link answered.",
-  "noOutsideToCheck": "No outside links to check."
+  "noOutsideToCheck": "No outside links to check.",
+  "linkFindingsHint": "From the links on each page and the addresses of the site's pages"
 }

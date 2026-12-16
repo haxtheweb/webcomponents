@@ -431,8 +431,6 @@
   "ok": "Во ред",
   "discardUnsavedChanges": "Да се отфрлат незачуваните промени?",
   "thisPage": "Оваа страница",
-  "deletePageConfirmMessage": "„{title}“ ќе биде отстранета од прегледот, но нејзината содржина останува во датотечниот систем.",
-  "permanentlyDeleteThisPage": "Трајно да се избрише оваа страница?",
   "enterTitleForDuplicatedPage": "Внесете наслов за дуплираната страница:",
   "titleCopy": "{title} (копија)",
   "importLabel": "Увоз",

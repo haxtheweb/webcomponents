@@ -477,7 +477,6 @@
   "keepTemplateIn": "Keep it in",
   "saveTemplate": "Save template",
   "savingTemplate": "Saving",
-  "templateSaved": "Saved {title} to {where}",
   "templateSaveFailed": "Couldn't save the template: {message}",
   "templateEmpty": "There's nothing to save yet",
   "saveTemplateTo": "Save to",
@@ -498,6 +497,8 @@
   "noTemplatesMatch": "No templates match that filter.",
   "includeTemplateFiles": "Include the files it uses",
   "includeTemplateFilesDescription": "Copies the images and documents it links to, so it works on another site too.",
-  "templateSavedWithFiles": "Saved {title} to {where} with {count} files",
-  "templateSavedWithoutFiles": "Saved {title} to {where}, but not its files: {message}"
+  "templateSavedIn": "Template \"{title}\" saved ({where})",
+  "templateSavedInWithOneFile": "Template \"{title}\" saved with 1 file ({where})",
+  "templateSavedInWithFiles": "Template \"{title}\" saved with {count} files ({where})",
+  "templateSavedInWithoutFiles": "Template \"{title}\" saved ({where}), but not its files: {message}"
 }

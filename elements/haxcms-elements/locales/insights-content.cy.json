@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Dim",
   "bySection": "Yn ôl adran",
-  "bySectionHint": "Ffolderi lefel uchaf yn site.json",
   "sectionsCaption": "Geiriau, paragraffau a phenawdau fesul adran",
   "section": "Adran",
   "words": "Geiriau",

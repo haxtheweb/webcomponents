@@ -431,8 +431,6 @@
   "ok": "Iawn",
   "discardUnsavedChanges": "Gwaredu newidiadau heb eu cadw?",
   "thisPage": "Y dudalen hon",
-  "deletePageConfirmMessage": "Bydd \"{title}\" yn cael ei thynnu o'r amlinelliad ond bydd ei chynnwys yn aros ar y system ffeiliau.",
-  "permanentlyDeleteThisPage": "Dileu'r dudalen hon yn barhaol?",
   "enterTitleForDuplicatedPage": "Rhowch deitl ar gyfer y dudalen ddyblyg:",
   "titleCopy": "{title} (copi)",
   "importLabel": "Mewnforio",

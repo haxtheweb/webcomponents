@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "काहीही नाही",
   "bySection": "विभागानुसार",
-  "bySectionHint": "site.json मधील सर्वोच्च स्तरावरील फोल्डर",
   "sectionsCaption": "प्रत्येक विभागातील शब्द, परिच्छेद आणि शीर्षके",
   "section": "विभाग",
   "words": "शब्द",

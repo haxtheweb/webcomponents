@@ -102,12 +102,14 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
       supportedFileTypes:
         "Sites can be made from .docx, .odt, .pdf, .pptx, .odp, .xlsx, .ods, .md, .txt, .html or .htm",
       loadingTemplates: "Loading Kits...",
-      noTemplatesMatchResetFilters:
-        "No Kits match your current filters. Reset filters to see more options.",
+      noKitsMatchSearch: 'No Kits match "{term}".',
+      clearSearch: "Clear search",
+      showAllKits: "Show all Kits",
+      archivedSitesHeading: "Archived sites",
       noTemplatesAvailable:
         "No Kits available. You can still start from a blank Kit.",
       blankSite: "Blank Kit",
-      blankSiteDescription: "The clean-one theme and one blank Home page",
+      blankSiteDescriptionTheme: "The Clean One theme and one blank Home page",
       couldNotFindUseCase: "Could not find use-case: {useCase}",
       skeletonsEndpointNotConfigured: "Kits endpoint not configured",
       untitledTemplate: "Untitled Kit",
@@ -808,6 +810,17 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
 
         /* Loading and fallback messages */
         .loading-message,
+        .no-results-wrap {
+          grid-column: 1 / -1;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: var(--ddd-spacing-3, 12px);
+          padding-bottom: var(--ddd-spacing-6, 24px);
+        }
+        .no-results-wrap .no-results {
+          padding-bottom: 0;
+        }
         .no-results {
           grid-column: 1 / -1;
           text-align: center;
@@ -1566,7 +1579,13 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
             aria-labelledby="return-to-heading"
           >
             <div class="returnTo-head">
-              <h2 id="return-to-heading">${this.t.returnTo}</h2>
+              <h2 id="return-to-heading">
+                ${
+                  this.siteView === "archived"
+                    ? this.t.archivedSitesHeading
+                    : this.t.returnTo
+                }
+              </h2>
               <div
                 class="hax-ui-seg"
                 role="group"
@@ -1785,13 +1804,29 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
                       ${this.t.loadingTemplates}
                     </p>`
                   : this.items && this.items.length > 0
-                    ? html`<p
-                        role="status"
-                        class="no-results"
-                        aria-live="polite"
-                      >
-                        ${this.t.noTemplatesMatchResetFilters}
-                      </p>`
+                    ? html`<div class="no-results-wrap">
+                        <p role="status" class="no-results" aria-live="polite">
+                          ${
+                            this.searchTerm
+                              ? this.t.noKitsMatchSearch.replace(
+                                  "{term}",
+                                  () => this.searchTerm,
+                                )
+                              : this.t.noTemplatesMatchFilters
+                          }
+                        </p>
+                        <button
+                          type="button"
+                          class="hax-ui-btn"
+                          @click="${() => this.resetFilters()}"
+                        >
+                          ${
+                            this.searchTerm
+                              ? this.t.clearSearch
+                              : this.t.showAllKits
+                          }
+                        </button>
+                      </div>`
                     : html`
                         <div class="fallback-message">
                           <p
@@ -1804,7 +1839,7 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
                           <app-hax-use-case
                             .source=""
                             .title="${this.t.blankSite}"
-                            .description="${this.t.blankSiteDescription}"
+                            .description="${this.t.blankSiteDescriptionTheme}"
                             .iconImage=${[]}
                             .isSelected=${this.selectedCardIndex === -1}
                             .showContinue=${this.selectedCardIndex === -1}
@@ -3102,7 +3137,7 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
       this._updateUrlQueryParam("use-case", "blank-site");
 
       modal.title = this.t.blankSite;
-      modal.description = this.t.blankSiteDescription;
+      modal.description = this.t.blankSiteDescriptionTheme;
       modal.source = this._themeImage("clean-one");
       modal.template = "Blank Site";
       modal.themeElement = "clean-one";
@@ -4060,6 +4095,34 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
     });
   }
 
+  _ensureFocusAfterDialog() {
+    let active = globalThis.document.activeElement;
+    while (active && active.shadowRoot && active.shadowRoot.activeElement) {
+      active = active.shadowRoot.activeElement;
+    }
+    if (active && active !== globalThis.document.body) {
+      return;
+    }
+    const root = this.shadowRoot;
+    if (!root) {
+      return;
+    }
+    const results = root.querySelector("app-hax-search-results");
+    const firstSite =
+      results && results.shadowRoot
+        ? results.shadowRoot.querySelector("app-hax-site-bar")
+        : null;
+    const siteButton =
+      firstSite && firstSite.shadowRoot
+        ? firstSite.shadowRoot.querySelector("a, button")
+        : null;
+    const target =
+      siteButton || root.querySelector("simple-fields-field, input, button");
+    if (target && typeof target.focus === "function") {
+      target.focus({ preventScroll: true });
+    }
+  }
+
   handleModalClosed(event) {
     // the opener was re-rendered while the dialog was open: focus the card
     // the dialog was for instead (WCAG 2.4.3)
@@ -4085,6 +4148,9 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
         ),
       );
     }
+    // whatever happened above, focus never ends up on the page itself: the
+    // newest site (a site was just made) or the search field takes it
+    setTimeout(() => this._ensureFocusAfterDialog(), 250);
     // the card stays marked only while its dialog is open, whether the
     // dialog was cancelled or the site was created and the person stayed
     if (

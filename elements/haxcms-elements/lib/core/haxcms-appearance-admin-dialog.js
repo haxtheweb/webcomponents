@@ -105,8 +105,7 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
     this.t = {
       ...this.t,
       palette: "Palette",
-      paletteDescription:
-        "DDD palette applied at theme scope for color-token cascading",
+      paletteColorsDescription: "The colors the whole theme uses",
       theme: "Theme",
       themeGroupDescription: "Choose the active theme for your site.",
       themeFieldDescription: "Design and presentation layer for your site",
@@ -465,6 +464,14 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
            and cards scrolling inside it */
         haxcms-theme-browser {
           --haxcms-theme-browser-height: min(70vh, 720px);
+        }
+        /* narrow: the facets stack over the cards and the section itself
+           scrolls, so the browser takes its own height (one scrollbar, not
+           a scrolling box inside a scrolling section) */
+        @media (max-width: 768px) {
+          haxcms-theme-browser {
+            --haxcms-theme-browser-height: auto;
+          }
         }
         /* status lines are the shared .hax-ui-message (danger tone for
            errors); only the spacing is local */
@@ -1085,7 +1092,7 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
     const paletteField = {
       property: "manifest-metadata-theme-variables-palette",
       title: this.t.palette,
-      description: this.t.paletteDescription,
+      description: this.t.paletteColorsDescription,
       inputMethod: "hax-palette-picker",
       required: false,
     };

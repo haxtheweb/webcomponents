@@ -474,7 +474,6 @@
   "keepTemplateIn": "यहाँ राख्नुहोस्",
   "saveTemplate": "टेम्प्लेट सुरक्षित गर्नुहोस्",
   "savingTemplate": "सुरक्षित गर्दै",
-  "templateSaved": "{title} {where} मा सुरक्षित गरियो",
   "templateSaveFailed": "टेम्प्लेट सुरक्षित गर्न सकिएन: {message}",
   "templateEmpty": "अहिलेसम्म सुरक्षित गर्न केही छैन",
   "loadingPreview": "पूर्वावलोकन लोड हुँदै",

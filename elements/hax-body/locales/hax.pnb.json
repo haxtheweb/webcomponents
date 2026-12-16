@@ -474,7 +474,6 @@
   "keepTemplateIn": "ایہدے وچ رکھو",
   "saveTemplate": "ٹیمپلیٹ سانبھو",
   "savingTemplate": "سانبھیا جا رہیا اے",
-  "templateSaved": "{title} نوں {where} وچ سانبھ لیا گیا",
   "templateSaveFailed": "ٹیمپلیٹ سانبھیا نہیں جا سکیا: {message}",
   "templateEmpty": "حالے سانبھن لئی کجھ نہیں",
   "loadingPreview": "جھلک لوڈ ہو رہی اے",

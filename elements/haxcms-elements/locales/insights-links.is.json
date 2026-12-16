@@ -27,7 +27,6 @@
   "brokenOutside": "Brotnir ytri tenglar",
   "comingSoon": "Væntanlegt",
   "findings": "Niðurstöður um tengla",
-  "findingsHint": "Út frá tenglum í HTML síðna og slóðum síðna í site.json",
   "filterFindings": "Sía niðurstöður",
   "all": "Allt",
   "errors": "Villur",

@@ -27,7 +27,6 @@
   "brokenOutside": "Buzilgan tashqi havolalar",
   "comingSoon": "Tez orada",
   "findings": "Havola topilmalari",
-  "findingsHint": "Sahifa HTML dagi havolalar va site.json dagi sahifa manzillaridan",
   "filterFindings": "Topilmalarni filtrlash",
   "all": "Hammasi",
   "errors": "Xatolar",

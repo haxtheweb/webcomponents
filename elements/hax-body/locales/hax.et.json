@@ -474,7 +474,6 @@
   "keepTemplateIn": "Hoia asukohas",
   "saveTemplate": "Salvesta mall",
   "savingTemplate": "Salvestamine",
-  "templateSaved": "{title} salvestati asukohta {where}",
   "templateSaveFailed": "Malli ei õnnestunud salvestada: {message}",
   "templateEmpty": "Veel pole midagi salvestada",
   "loadingPreview": "Eelvaate laadimine",

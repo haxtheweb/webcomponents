@@ -431,8 +431,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "გავაუქმოთ შეუნახავი ცვლილებები?",
   "thisPage": "ეს გვერდი",
-  "deletePageConfirmMessage": "„{title}“ წაიშლება სტრუქტურიდან, მაგრამ მისი შიგთავსი ფაილურ სისტემაში დარჩება.",
-  "permanentlyDeleteThisPage": "წავშალოთ ეს გვერდი სამუდამოდ?",
   "enterTitleForDuplicatedPage": "შეიყვანეთ დუბლირებული გვერდის სათაური:",
   "titleCopy": "{title} (ასლი)",
   "importLabel": "იმპორტი",

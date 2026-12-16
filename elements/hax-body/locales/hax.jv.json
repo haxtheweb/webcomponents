@@ -474,7 +474,6 @@
   "keepTemplateIn": "Simpen ing",
   "saveTemplate": "Simpen cithakan",
   "savingTemplate": "Nyimpen",
-  "templateSaved": "{title} disimpen ing {where}",
   "templateSaveFailed": "Ora bisa nyimpen cithakan: {message}",
   "templateEmpty": "Durung ana sing bisa disimpen",
   "loadingPreview": "Ngemot pratinjau",

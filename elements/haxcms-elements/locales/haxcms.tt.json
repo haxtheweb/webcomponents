@@ -431,8 +431,6 @@
   "ok": "Ярый",
   "discardUnsavedChanges": "Сакланмаган үзгәрешләрне ташларгамы?",
   "thisPage": "Бу бит",
-  "deletePageConfirmMessage": "«{title}» структурадан алыначак, ләкин аның эчтәлеге файл системасында кала.",
-  "permanentlyDeleteThisPage": "Бу битне биржолы бетерергәме?",
   "enterTitleForDuplicatedPage": "Кабатланган бит өчен исем кертегез:",
   "titleCopy": "{title} (күчермә)",
   "importLabel": "Импорт",

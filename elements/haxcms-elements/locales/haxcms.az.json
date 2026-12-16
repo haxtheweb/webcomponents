@@ -431,8 +431,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "Yadda saxlanılmamış dəyişikliklər ləğv edilsin?",
   "thisPage": "Bu səhifə",
-  "deletePageConfirmMessage": "\"{title}\" strukturdan silinəcək, lakin onun məzmunu fayl sistemində qalacaq.",
-  "permanentlyDeleteThisPage": "Bu səhifə həmişəlik silinsin?",
   "enterTitleForDuplicatedPage": "Surəti çıxarılan səhifə üçün başlıq daxil edin:",
   "titleCopy": "{title} (surət)",
   "importLabel": "İdxal",

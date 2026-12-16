@@ -28,9 +28,6 @@
   "elements/app-hax/lib/v2/app-hax-site-creation-modal.js": {
     "content-type": {
       "--ddd-font-size-4xs": 1
-    },
-    "raw-field": {
-      "input": 1
     }
   },
   "elements/app-hax/lib/v2/app-hax-site-login.js": {
@@ -39,11 +36,6 @@
     }
   },
   "elements/app-hax/lib/v2/app-hax-use-case-filter.js": {
-    "raw-field": {
-      "input": 1
-    }
-  },
-  "elements/app-hax/lib/v2/app-hax-user-access-modal.js": {
     "raw-field": {
       "input": 1
     }
@@ -82,9 +74,6 @@
   "elements/haxcms-elements/lib/core/admin/haxcms-admin-confirm.js": {
     "own-dialog": {
       "dialog": 1
-    },
-    "raw-field": {
-      "input": 1
     }
   },
   "elements/haxcms-elements/lib/core/haxcms-appearance-admin-dialog.js": {
@@ -107,7 +96,7 @@
   "elements/haxcms-elements/lib/core/haxcms-files-admin-dialog.js": {
     "raw-field": {
       "input": 7,
-      "select": 3
+      "select": 1
     }
   },
   "elements/haxcms-elements/lib/core/haxcms-language-picker.js": {
@@ -155,11 +144,6 @@
     "raw-field": {
       "input": 2,
       "select": 4
-    }
-  },
-  "elements/haxcms-elements/lib/core/insights/haxcms-site-reports.js": {
-    "raw-field": {
-      "select": 1
     }
   },
   "elements/haxcms-elements/lib/core/insights/insights-block-editor.js": {

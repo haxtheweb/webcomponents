@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Ei mitään",
   "bySection": "Osioittain",
-  "bySectionHint": "site.json-tiedoston ylimmän tason kansiot",
   "sectionsCaption": "Sanat, kappaleet ja otsikot osioittain",
   "section": "Osio",
   "words": "Sanat",

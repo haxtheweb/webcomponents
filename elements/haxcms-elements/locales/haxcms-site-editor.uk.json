@@ -8,7 +8,6 @@
   "deleteDisabled": "Видалення на цьому сайті вимкнено",
   "unableToDeleteMissingId": "Не вдалося видалити сторінку: відсутній ID сторінки",
   "deleteItemEndpointUnavailable": "Кінцева точка видалення елемента недоступна.",
-  "revisionRestored": "Ревізію відновлено як новий коміт.",
   "unableToSaveMissingSite": "Не вдалося зберегти сторінку: відсутній контекст сайту",
   "pageSaveEndpointUnavailable": "Кінцева точка збереження сторінки недоступна.",
   "outlineOperationsDisabled": "Операції зі структурою на цьому сайті вимкнено",

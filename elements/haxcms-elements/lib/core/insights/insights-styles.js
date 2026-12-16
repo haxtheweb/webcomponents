@@ -245,7 +245,8 @@ export const InsightsStyles = [
       display: inline-flex;
       align-items: center;
       gap: var(--hax-ui-gap);
-      height: calc(var(--insights-row) - 6px);
+      /* never under the 24px target, even in compact rows (WCAG 2.5.8) */
+      height: max(var(--hax-ui-target, 24px), calc(var(--insights-row) - 6px));
       padding: 0 var(--hax-ui-gap-md);
       border: 1px solid var(--hax-ui-line-strong);
       border-radius: var(--hax-ui-radius);

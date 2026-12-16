@@ -36,6 +36,19 @@ export async function captureViewport(options) {
       return false;
     }
     const r = el.getBoundingClientRect();
+    // a box that starts below the fold (and is not taken out of the flow)
+    // holds nothing on screen: skip it and everything in it, which is most
+    // of a long page (a workbench of site cards) and most of the cost
+    if (
+      r.top > vh + 40 &&
+      r.height > 0 &&
+      cs.position !== "fixed" &&
+      cs.position !== "absolute" &&
+      cs.position !== "sticky" &&
+      cs.display !== "contents"
+    ) {
+      return false;
+    }
     if (cs.position === "sticky" && r.width > 0 && r.bottom > 0 && r.top < vh) {
       el.setAttribute(
         "data-hax-shot-pin",
@@ -61,8 +74,14 @@ export async function captureViewport(options) {
     }
     return any;
   };
+  // let the page paint what it says while this runs ("Developing...")
+  await new Promise((resolve) =>
+    globalThis.requestAnimationFrame(() => setTimeout(resolve, 0)),
+  );
   visit(doc.documentElement);
-  const scale = Math.min(globalThis.devicePixelRatio || 1, 2);
+  // one pixel per CSS pixel: a report needs to be read, not printed, and a
+  // 2x canvas is four times the drawing on the page's only thread
+  const scale = 1;
   try {
     return await domToCanvas(doc.documentElement, {
       width: vw,

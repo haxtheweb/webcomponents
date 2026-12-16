@@ -39,11 +39,9 @@
   "imagesN": "{n} images",
   "imageOne": "1 image",
   "noSections": "No media in any section yet.",
-  "mediaIndex": "Media index in site.json",
   "mediaIndexHint": "Used by search, link previews and llms.txt",
   "media": "Media",
   "inHtml": "In page HTML",
-  "inIndex": "In site.json index",
   "gap": "Gap",
   "missing": "{n} missing",
   "inSync": "In sync",
@@ -59,5 +57,7 @@
   "noTitledMedia": "No videos or embeds on these pages.",
   "titleMissing": "Missing",
   "titleGeneric": "Generic",
-  "titleOk": "Looks OK"
+  "titleOk": "Looks OK",
+  "filesList": "The site's list of files",
+  "inFilesList": "In the site's list of files"
 }

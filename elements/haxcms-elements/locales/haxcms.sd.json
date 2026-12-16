@@ -431,8 +431,6 @@
   "ok": "ٺيڪ",
   "discardUnsavedChanges": "غير محفوظ تبديليون رد ڪريو؟",
   "thisPage": "هي صفحو",
-  "deletePageConfirmMessage": "\"{title}\" خاڪي مان هٽايو ويندو پر ان جو مواد فائل سسٽم تي رهندو.",
-  "permanentlyDeleteThisPage": "هي صفحو مستقل طور ختم ڪريو؟",
   "enterTitleForDuplicatedPage": "نقل ڪيل صفحي لاءِ عنوان داخل ڪريو:",
   "titleCopy": "{title} (نقل)",
   "importLabel": "درآمد",

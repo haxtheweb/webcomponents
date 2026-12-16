@@ -390,6 +390,18 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
       }
       preferExclusive = false;
     }
+    // an image's title becomes its alt text: a file name or address is not
+    // a description (the page check flags it), so leave alt empty for the
+    // author to write, the same as an image added to a gallery
+    if (
+      (type === "image" || type === "gif") &&
+      values &&
+      typeof values.title === "string" &&
+      (values.title === values.source ||
+        /[\\/]|\.[a-z0-9]{2,5}$/i.test(values.title))
+    ) {
+      values = { ...values, title: "" };
+    }
     let haxElements = this.guessGizmo(type, values, false, preferExclusive);
 
     // Auto-handle image drop scenarios without showing picker
@@ -553,6 +565,25 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
             detail: link,
           }),
         );
+      } else if (file && (type === "image" || type === "gif")) {
+        // an image dropped on the page goes in as an image: putting images
+        // in text is the everyday case and has to be one move, not a
+        // question (an image dropped on an image still asks above)
+        const shows = this._fileDropShowChoices(haxElements);
+        const image =
+          shows.find((el) => el.tag === "media-image") || shows[0] || null;
+        if (image) {
+          context.dispatchEvent(
+            new CustomEvent("hax-insert-content", {
+              bubbles: true,
+              cancelable: true,
+              composed: true,
+              detail: image,
+            }),
+          );
+        } else {
+          this._askFileDropChoice(haxElements, values, file, context);
+        }
       } else if (file) {
         // a dropped or uploaded file that more than one block fits: ask
         // right where it landed, or do what was chosen for its type before
@@ -2982,11 +3013,27 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
     }
   }
   /**
+   * Whether the page being edited has changes: something on its undo
+   * history. Opening a page for editing and leaving it untouched must not
+   * ask "Leave site?" (an editor with no undo history to read still asks).
+   */
+  _hasUnsavedEdits() {
+    const body = this.activeHaxBody;
+    if (
+      body &&
+      body.undoStack &&
+      typeof body.undoStack.canUndo === "function"
+    ) {
+      return body.undoStack.canUndo();
+    }
+    return true;
+  }
+  /**
    * Before the browser closes / changes paths, ask if they are sure they want to leave
    */
   _onBeforeUnload(_e) {
-    // ensure we don't leave DURING edit mode
-    if (!this.skipExitTrap && this.editMode) {
+    // ensure we don't leave DURING edit mode with changes
+    if (!this.skipExitTrap && this.editMode && this._hasUnsavedEdits()) {
       return "Are you sure you want to leave? Your work will not be saved!";
     }
   }
@@ -4579,7 +4626,7 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
     };
     // prevent leaving if we are in editMode
     globalThis.onbeforeunload = (e) => {
-      if (!this.skipExitTrap && this.editMode) {
+      if (!this.skipExitTrap && this.editMode && this._hasUnsavedEdits()) {
         let saving = this.t.leaveWithoutSaving;
         e.returnValue = saving;
         return saving;

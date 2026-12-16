@@ -8,7 +8,6 @@
   "deleteDisabled": "Bu sayt üçün silmə deaktiv edilib",
   "unableToDeleteMissingId": "Səhifəni silmək mümkün olmadı: səhifə ID-si yoxdur",
   "deleteItemEndpointUnavailable": "Element silmə son nöqtəsi mövcud deyil.",
-  "revisionRestored": "Versiya yeni kommit kimi bərpa edildi.",
   "unableToSaveMissingSite": "Səhifəni saxlamaq mümkün olmadı: sayt konteksti yoxdur",
   "pageSaveEndpointUnavailable": "Səhifə saxlama son nöqtəsi mövcud deyil.",
   "outlineOperationsDisabled": "Bu sayt üçün struktur əməliyyatları deaktiv edilib",

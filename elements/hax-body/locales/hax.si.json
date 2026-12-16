@@ -474,7 +474,6 @@
   "keepTemplateIn": "තබා ගන්නා ස්ථානය",
   "saveTemplate": "අච්චුව සුරකින්න",
   "savingTemplate": "සුරකිමින්",
-  "templateSaved": "{title} {where} වෙත සුරැකුවා",
   "templateSaveFailed": "අච්චුව සුරැකිය නොහැකි විය: {message}",
   "templateEmpty": "තවම සුරැකීමට කිසිවක් නැත",
   "loadingPreview": "පෙරදසුන පූරණය වෙමින්",

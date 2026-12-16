@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Puudub",
   "bySection": "Jaotiste kaupa",
-  "bySectionHint": "Ülemise taseme kaustad failis site.json",
   "sectionsCaption": "Sõnad, lõigud ja pealkirjad jaotiste kaupa",
   "section": "Jaotis",
   "words": "Sõnad",

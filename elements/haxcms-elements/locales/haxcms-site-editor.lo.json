@@ -8,7 +8,6 @@
   "deleteDisabled": "ການລຶບຖືກປິດໃຊ້ງານສຳລັບເວັບໄຊນີ້",
   "unableToDeleteMissingId": "ບໍ່ສາມາດລຶບໜ້າໄດ້: ບໍ່ມີ id ຂອງໜ້າ",
   "deleteItemEndpointUnavailable": "endpoint ລຶບລາຍການບໍ່ພ້ອມໃຊ້ງານ.",
-  "revisionRestored": "ກູ້ຄືນສະບັບແກ້ໄຂເປັນຄອມມິດໃໝ່ແລ້ວ.",
   "unableToSaveMissingSite": "ບໍ່ສາມາດບັນທຶກໜ້າໄດ້: ບໍ່ມີບໍລິບົດເວັບໄຊ",
   "pageSaveEndpointUnavailable": "endpoint ບັນທຶກໜ້າບໍ່ພ້ອມໃຊ້ງານ.",
   "outlineOperationsDisabled": "ການດຳເນີນການໂຄງຮ່າງຖືກປິດໃຊ້ງານສຳລັບເວັບໄຊນີ້",

@@ -431,8 +431,6 @@
   "ok": "Լավ",
   "discardUnsavedChanges": "Չեղարկե՞լ չպահպանված փոփոխությունները?",
   "thisPage": "Այս էջը",
-  "deletePageConfirmMessage": "«{title}»-ը կհեռացվի ուրվագծից, բայց դրա բովանդակությունը կմնա ֆայլային համակարգում.",
-  "permanentlyDeleteThisPage": "Ընդմիշտ ջնջե՞լ այս էջը?",
   "enterTitleForDuplicatedPage": "Մուտքագրեք կրկնօրինակված էջի վերնագիրը.",
   "titleCopy": "{title} (պատճեն)",
   "importLabel": "Ներմուծում",

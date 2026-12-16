@@ -11,5 +11,9 @@
   "withdrawDetail": "Every service goes back to asking first: videos, maps and other embeds ask again before they load.",
   "withdrawAll": "Withdraw all choices",
   "privacyWithdrawn": "Privacy choices withdrawn. Each service will ask again.",
-  "settingsCleared": "Saved settings cleared. HAX is back to how it starts on this browser."
+  "settingsCleared": "Saved settings cleared. HAX is back to how it starts on this browser.",
+  "discardCharacterTitle": "Discard your character changes?",
+  "discardCharacterMessage": "Your character has changes that are not saved. Closing now leaves it as it was.",
+  "discardChanges": "Discard changes",
+  "keepEditing": "Keep editing"
 }

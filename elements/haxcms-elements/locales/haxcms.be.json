@@ -431,8 +431,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "Адхіліць незахаваныя змены?",
   "thisPage": "Гэтая старонка",
-  "deletePageConfirmMessage": "„{title}“ будзе выдалена са структуры, але яе змесціва застанецца ў файлавай сістэме.",
-  "permanentlyDeleteThisPage": "Назаўсёды выдаліць гэтую старонку?",
   "enterTitleForDuplicatedPage": "Увядзіце назву для дубліката старонкі:",
   "titleCopy": "{title} (копія)",
   "importLabel": "Імпарт",

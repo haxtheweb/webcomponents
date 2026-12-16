@@ -8,7 +8,6 @@
   "deleteDisabled": "الحذف معطّل لهذا الموقع",
   "unableToDeleteMissingId": "تعذّر حذف الصفحة: معرّف الصفحة مفقود",
   "deleteItemEndpointUnavailable": "نقطة نهاية حذف العنصر غير متاحة.",
-  "revisionRestored": "تمت استعادة المراجعة كإيداع جديد.",
   "unableToSaveMissingSite": "تعذّر حفظ الصفحة: سياق الموقع مفقود",
   "pageSaveEndpointUnavailable": "نقطة نهاية حفظ الصفحة غير متاحة.",
   "outlineOperationsDisabled": "عمليات المخطط معطّلة لهذا الموقع",

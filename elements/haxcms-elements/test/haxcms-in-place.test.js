@@ -89,12 +89,13 @@ describe("haxcms-in-place", () => {
       "Site title",
     );
     expect(getComputedStyle(chip).borderRadius).to.equal("8px");
-    // on the value's box (its top end corner), so the pointer never leaves
-    // the value on its way to it
+    // just past the value's end, level with it, so it never covers the
+    // words it changes (haxtheweb/issues#3540); the gap between them stays
+    // part of the value while pointing
     const box = el.getBoundingClientRect();
     const c = chip.getBoundingClientRect();
-    expect(c.right <= box.right && c.top >= box.top).to.equal(true);
-    expect(c.left < box.right && c.top < box.bottom).to.equal(true);
+    expect(c.left >= box.right - 1 && c.left <= box.right + 12).to.equal(true);
+    expect(c.top < box.bottom && c.bottom > box.top).to.equal(true);
     store.editMode = true;
     await waitUntil(() => !el.available);
     store.editMode = false;

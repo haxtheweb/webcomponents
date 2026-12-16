@@ -8,7 +8,6 @@
   "deleteDisabled": "ഈ സൈറ്റിൽ ഇല്ലാതാക്കൽ പ്രവർത്തനരഹിതമാണ്",
   "unableToDeleteMissingId": "പേജ് ഇല്ലാതാക്കാനായില്ല: പേജ് id ഇല്ല",
   "deleteItemEndpointUnavailable": "ഇനം ഇല്ലാതാക്കൽ എൻഡ്‌പോയിന്റ് ലഭ്യമല്ല.",
-  "revisionRestored": "റിവിഷൻ ഒരു പുതിയ കമ്മിറ്റായി പുനഃസ്ഥാപിച്ചു.",
   "unableToSaveMissingSite": "പേജ് സേവ് ചെയ്യാനായില്ല: സൈറ്റ് സന്ദർഭം ഇല്ല",
   "pageSaveEndpointUnavailable": "പേജ് സേവ് എൻഡ്‌പോയിന്റ് ലഭ്യമല്ല.",
   "outlineOperationsDisabled": "ഈ സൈറ്റിൽ ഔട്ട്‌ലൈൻ പ്രവർത്തനങ്ങൾ പ്രവർത്തനരഹിതമാണ്",

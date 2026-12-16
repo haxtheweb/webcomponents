@@ -431,8 +431,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "Verwerp ongestoorde veranderinge?",
   "thisPage": "Hierdie bladsy",
-  "deletePageConfirmMessage": "\"{title}\" sal uit die raamwerk verwyder word, maar die inhoud bly op die lêerstelsel.",
-  "permanentlyDeleteThisPage": "Vee hierdie bladsy permanent uit?",
   "enterTitleForDuplicatedPage": "Voer titel in vir gedupliseerde bladsy:",
   "titleCopy": "{title} (kopie)",
   "importLabel": "Invoer",

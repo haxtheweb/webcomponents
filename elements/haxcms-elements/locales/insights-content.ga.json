@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Dada",
   "bySection": "De réir rannóige",
-  "bySectionHint": "Fillteáin barrleibhéil in site.json",
   "sectionsCaption": "Focail, ailt agus ceannteidil in aghaidh na rannóige",
   "section": "Rannóg",
   "words": "Focail",

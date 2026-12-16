@@ -431,8 +431,6 @@
   "ok": "ঠিক আছে",
   "discardUnsavedChanges": "সেভ না করা পরিবর্তন বাতিল করবেন?",
   "thisPage": "এই পেজ",
-  "deletePageConfirmMessage": "\"{title}\" আউটলাইন থেকে সরানো হবে, তবে এর কনটেন্ট ফাইল সিস্টেমে থেকে যাবে।",
-  "permanentlyDeleteThisPage": "এই পেজ স্থায়ীভাবে মুছবেন?",
   "enterTitleForDuplicatedPage": "ডুপ্লিকেট পেজের শিরোনাম লিখুন:",
   "titleCopy": "{title} (কপি)",
   "importLabel": "ইমপোর্ট",

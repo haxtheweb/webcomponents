@@ -431,8 +431,6 @@
   "ok": "Tole",
   "discardUnsavedChanges": "Jijjiiramoota hin olkaa'amne dhiisuu?",
   "thisPage": "Fuula kana",
-  "deletePageConfirmMessage": "\"{title}\" qabiyyee keessaa ni haqama garuu qabiyyeen isaa sirna faayilii irra ni hafa.",
-  "permanentlyDeleteThisPage": "Fuula kana guutummaatti haquu?",
   "enterTitleForDuplicatedPage": "Mata duree fuula dachaafamee galchi:",
   "titleCopy": "{title} (garagalcha)",
   "importLabel": "Galchi",

@@ -111,7 +111,8 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       deleteDisabled: "Delete is disabled for this site",
       unableToDeleteMissingId: "Unable to delete page: missing page id",
       deleteItemEndpointUnavailable: "Delete item endpoint is not available.",
-      revisionRestored: "Revision restored as a new commit.",
+      revisionRestoredLatest:
+        "Restored. It is the latest version now; the one it replaced stays in Page history.",
       unableToSaveMissingSite: "Unable to save page: missing site context",
       pageSaveEndpointUnavailable: "Page save endpoint is not available.",
       outlineOperationsDisabled:
@@ -191,6 +192,14 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       saveTimedOut:
         "Saving timed out: the server did not answer. Your changes are kept here, but the server may still finish saving them.",
       operationCompleted: "Operation completed!",
+      pageLocked: "Page locked",
+      pageUnlocked: "Page unlocked",
+      pagePublished: "Page published",
+      pageUnpublished: "Page unpublished",
+      pageHiddenInMenu: "Page hidden from the menu",
+      pageShownInMenu: "Page shown in the menu",
+      pageDetailsSaved: "Page details saved",
+      siteDetailsSaved: "Site details saved",
       unableToCompleteOperationStatus:
         "Unable to complete operation ({status})",
       normalizedPageSlugs: "Normalized {count} page slugs",
@@ -997,6 +1006,29 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
   _isSuccessfulResponse(response) {
     const status = this._responseStatusCode(response);
     return status === 0 || (status >= 200 && status < 300);
+  }
+  /**
+   * What a page detail change did, in words, when its caller didn't say:
+   * "Page unlocked" rather than "Operation completed!".
+   * @param {Object} detail the haxcms-save-node-details detail
+   */
+  _nodeDetailMessage(detail) {
+    const d = detail && typeof detail === "object" ? detail : {};
+    const value = (key) => (key in d ? d[key] : d.value);
+    switch (d.operation) {
+      case "setLocked":
+        return value("locked") ? this.t.pageLocked : this.t.pageUnlocked;
+      case "setPublished":
+        return value("published") === false
+          ? this.t.pageUnpublished
+          : this.t.pagePublished;
+      case "setHideInMenu":
+        return value("hideInMenu")
+          ? this.t.pageHiddenInMenu
+          : this.t.pageShownInMenu;
+      default:
+        return this.t.pageDetailsSaved;
+    }
   }
   _siteName() {
     if (
@@ -2380,6 +2412,9 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     if (item.metadata && item.metadata.locked) {
       return;
     }
+    // "Resume editing" already says what to do with the kept edits: put
+    // them back without asking a second time (_startPageDraft)
+    this.__resumeDraftId = String(item.id);
     this._enterEditModeOnPage(item.id, {
       done: () => {
         // say what else is waiting once this page is done with
@@ -2449,13 +2484,18 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     ) {
       message += ` ${this.t.restoreDraftNewer}`;
     }
-    const { adminConfirm } = await import("./admin/haxcms-admin-confirm.js");
-    const restore = await adminConfirm({
-      title: this.t.restoreDraftTitle,
-      message,
-      confirmLabel: this.t.restoreDraftConfirm,
-      cancelLabel: this.t.restoreDraftCancel,
-    });
+    const asked = this.__resumeDraftId === String(item.id);
+    this.__resumeDraftId = null;
+    let restore = true;
+    if (!asked) {
+      const { adminConfirm } = await import("./admin/haxcms-admin-confirm.js");
+      restore = await adminConfirm({
+        title: this.t.restoreDraftTitle,
+        message,
+        confirmLabel: this.t.restoreDraftConfirm,
+        cancelLabel: this.t.restoreDraftCancel,
+      });
+    }
     if (this.__draftKey !== key || !this.editMode) {
       return;
     }
@@ -2919,7 +2959,8 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
         globalThis.dispatchEvent(new PopStateEvent("popstate"));
       }
       store.toast(
-        (e.detail && e.detail.successMessage) || this.t.operationCompleted,
+        (e.detail && e.detail.successMessage) ||
+          this._nodeDetailMessage(e.detail),
         3000,
         {
           hat: "construction",
@@ -2989,7 +3030,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
           detail: true,
         }),
       );
-      store.toast(this.t.revisionRestored, 4000, {
+      store.toast(this.t.revisionRestoredLatest, 4000, {
         hat: "construction",
         tone: "success",
       });
@@ -3602,7 +3643,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
           }
         }
         store.playSound("coin");
-        store.toast(successMessage || this.t.operationCompleted, 3000, {
+        store.toast(successMessage || this.t.siteDetailsSaved, 3000, {
           hat: "construction",
           tone: "success",
         });

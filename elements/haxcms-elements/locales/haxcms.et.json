@@ -431,8 +431,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "Kas loobuda salvestamata muudatustest?",
   "thisPage": "See leht",
-  "deletePageConfirmMessage": "„{title}” eemaldatakse struktuurist, kuid selle sisu jääb failisüsteemi alles.",
-  "permanentlyDeleteThisPage": "Kas kustutada see leht jäädavalt?",
   "enterTitleForDuplicatedPage": "Sisesta dubleeritud lehe pealkiri:",
   "titleCopy": "{title} (koopia)",
   "importLabel": "Impordi",

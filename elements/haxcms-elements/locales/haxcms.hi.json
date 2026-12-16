@@ -431,8 +431,6 @@
   "ok": "ठीक है",
   "discardUnsavedChanges": "बिना सहेजे परिवर्तन छोड़ दें?",
   "thisPage": "यह पेज",
-  "deletePageConfirmMessage": "\"{title}\" रूपरेखा से हटा दिया जाएगा, लेकिन इसकी सामग्री फ़ाइल सिस्टम पर बनी रहेगी।",
-  "permanentlyDeleteThisPage": "इस पेज को स्थायी रूप से हटाएँ?",
   "enterTitleForDuplicatedPage": "डुप्लिकेट पेज का शीर्षक दर्ज करें:",
   "titleCopy": "{title} (प्रतिलिपि)",
   "importLabel": "आयात करें",

@@ -431,8 +431,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "保存されていない変更を破棄しますか?",
   "thisPage": "このページ",
-  "deletePageConfirmMessage": "「{title}」はアウトラインから削除されますが、コンテンツはファイルシステムに残ります。",
-  "permanentlyDeleteThisPage": "このページを完全に削除しますか?",
   "enterTitleForDuplicatedPage": "複製したページのタイトルを入力:",
   "titleCopy": "{title}(コピー)",
   "importLabel": "インポート",

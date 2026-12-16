@@ -210,9 +210,18 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
           gap: var(--hax-ui-gap-lg);
           align-items: start;
         }
+        /* nothing to show (the Blank Kit): the details take the width */
+        .template-info.no-visual {
+          grid-template-columns: 1fr;
+        }
         @media (max-width: 720px) {
           .template-info {
             grid-template-columns: 1fr;
+          }
+          /* stacked: the preview stays near the size it was drawn at
+             instead of being stretched (and blurred) to the full width */
+          .template-visual {
+            max-width: 360px;
           }
         }
         @media (max-width: 480px) {
@@ -430,40 +439,6 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
 
         .form-input {
           width: 100%;
-          height: var(--hax-ui-field-height);
-          padding: 0 var(--hax-ui-gap-lg) 0 calc(var(--hax-ui-icon) + 20px);
-          border: 1px solid var(--hax-ui-line-strong);
-          border-radius: var(--hax-ui-radius);
-          font-size: var(--hax-ui-admin-font-size);
-          font-family: inherit;
-          box-sizing: border-box;
-          background-color: var(--hax-ui-surface);
-          color: var(--hax-ui-text);
-          transition: border-color var(--hax-ui-duration) var(--hax-ui-easing);
-        }
-
-        .form-icon {
-          position: absolute;
-          left: var(--hax-ui-gap-lg);
-          color: var(--hax-ui-text-muted);
-          pointer-events: none;
-          z-index: 1;
-          --simple-icon-width: var(--hax-ui-icon);
-          --simple-icon-height: var(--hax-ui-icon);
-        }
-
-        .form-input:hover {
-          border-color: var(--hax-ui-text-muted);
-        }
-
-        .form-input:focus {
-          outline: var(--hax-ui-focus-width) solid var(--hax-ui-focus);
-          outline-offset: 1px;
-          border-color: var(--hax-ui-accent-strong);
-        }
-
-        .form-input[aria-invalid="true"] {
-          border-color: var(--hax-ui-danger);
         }
 
         .kit-choices {
@@ -947,7 +922,12 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
   }
 
   _handleSiteNameInput(e) {
-    const value = e && e.target ? e.target.value : "";
+    const value =
+      e && e.detail && typeof e.detail.value === "string"
+        ? e.detail.value
+        : e && e.target && typeof e.target.value === "string"
+          ? e.target.value
+          : "";
     this.siteName = this._sanitizeNameForUrl(value);
     this.validateSiteName();
     this._syncUrlNameParam();
@@ -1038,12 +1018,14 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
     if (this.currentStep !== 1 || this.__personActed) {
       return;
     }
-    const input =
+    const field =
       this.shadowRoot && this.shadowRoot.querySelector(".form-input");
-    if (input && this.shadowRoot.activeElement !== input) {
-      input.focus();
+    // simple-fields-field keeps its own input as .field once rendered
+    const input = field && field.field ? field.field : null;
+    if (field && this.shadowRoot.activeElement !== field) {
+      (input || field).focus();
       // Select the full value so it's easy to overwrite via keyboard
-      if (typeof input.select === "function") {
+      if (input && typeof input.select === "function") {
         input.select();
       }
     }
@@ -1892,41 +1874,46 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
         : "",
     ].filter((x) => x);
     const themeDemo = f.theme ? f.theme.demoLink : "";
+    const hasVisual = !!(this.source || themeDemo);
     return html`
-      <div class="template-info">
-        <div class="template-visual">
-          ${
-            this.source
-              ? html`
-                  <div class="template-image">
-                    <img
-                      src="${this.source}"
-                      alt="${this.t.sitePreviewFor.replace(
-                        "{title}",
-                        () => this.title,
-                      )}"
-                      decoding="async"
-                    />
-                  </div>
-                `
-              : ""
-          }
-          ${
-            themeDemo
-              ? html`<a
-                  class="preview-link"
-                  href="${themeDemo}"
-                  target="_blank"
-                  rel="noopener"
-                  ><simple-icon-lite
-                    icon="icons:open-in-new"
-                    aria-hidden="true"
-                  ></simple-icon-lite
-                  >${this.t.previewTheme}</a
-                >`
-              : ""
-          }
-        </div>
+      <div class="template-info ${hasVisual ? "" : "no-visual"}">
+        ${
+          hasVisual
+            ? html`<div class="template-visual">
+                ${
+                  this.source
+                    ? html`
+                        <div class="template-image">
+                          <img
+                            src="${this.source}"
+                            alt="${this.t.sitePreviewFor.replace(
+                              "{title}",
+                              () => this.title,
+                            )}"
+                            decoding="async"
+                          />
+                        </div>
+                      `
+                    : ""
+                }
+                ${
+                  themeDemo
+                    ? html`<a
+                        class="preview-link"
+                        href="${themeDemo}"
+                        target="_blank"
+                        rel="noopener"
+                        ><simple-icon-lite
+                          icon="icons:open-in-new"
+                          aria-hidden="true"
+                        ></simple-icon-lite
+                        >${this.t.previewTheme}</a
+                      >`
+                    : ""
+                }
+              </div>`
+            : ""
+        }
         <div class="template-details">
           <h3 class="template-title">${this.title}</h3>
           <p class="template-description">${this.description}</p>
@@ -2049,28 +2036,21 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
 
       ${this.renderChoices()}
       <div class="form-group">
-        <label class="form-label" for="siteName">${this.t.siteName}</label>
         <div class="form-field">
-          <simple-icon-lite
-            class="form-icon"
-            icon="icons:create"
-            aria-hidden="true"
-          ></simple-icon-lite>
-          <input
+          <simple-fields-field
             id="siteName"
-            class="form-input"
+            class="hax-ui-simple-field form-input"
+            stacked
             type="text"
+            label="${this.t.siteName}"
             .value="${this.siteName}"
-            @input="${(e) => {
-              this._handleSiteNameInput(e);
-            }}"
+            @value-changed="${this._handleSiteNameInput}"
             @keydown="${this.handleKeyDown}"
             placeholder="${this.t.enterSiteName}"
             maxlength="50"
             required
-            aria-invalid="${this.errorMessage ? "true" : "false"}"
-            aria-describedby="siteNameError"
-          />
+            ?error="${!!this.errorMessage}"
+          ></simple-fields-field>
         </div>
         <div id="siteNameError" class="error-message" role="alert">
           ${this.errorMessage || ""}

@@ -12,6 +12,12 @@ const current = async () => {
   return el;
 };
 
+// type into the prompt's simple-fields-field the way a person does
+const type = (field, text) => {
+  field.field.value = text;
+  field.field.dispatchEvent(new Event("input", { bubbles: true }));
+};
+
 describe("haxcms-admin-confirm", () => {
   afterEach(() => {
     document
@@ -73,14 +79,12 @@ describe("haxcms-admin-confirm", () => {
       value: "Course",
     });
     let el = await current();
-    const input = el.shadowRoot.querySelector("input");
-    expect(el.shadowRoot.activeElement).to.equal(input);
-    expect(input.value).to.equal("Course");
-    expect(el.shadowRoot.querySelector("label").textContent).to.equal(
-      "Skeleton name",
-    );
-    input.value = "  Course two  ";
-    input.dispatchEvent(new Event("input"));
+    const field = el.shadowRoot.querySelector("simple-fields-field");
+    await waitUntil(() => field.field);
+    await waitUntil(() => el.shadowRoot.activeElement === field);
+    expect(field.field.value).to.equal("Course");
+    expect(field.label).to.equal("Skeleton name");
+    type(field, "  Course two  ");
     await el.updateComplete;
     el.shadowRoot.querySelector(".ok").click();
     expect(await answer).to.equal("Course two");
@@ -96,16 +100,19 @@ describe("haxcms-admin-confirm", () => {
     const el = await current();
     const ok = el.shadowRoot.querySelector(".ok");
     expect(ok.disabled).to.be.true;
-    const input = el.shadowRoot.querySelector("input");
+    const field = el.shadowRoot.querySelector("simple-fields-field");
+    await waitUntil(() => field.field);
+    const enter = () =>
+      field.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+      );
     // Enter on an empty required field does nothing
-    el.shadowRoot.querySelector("form").requestSubmit();
+    enter();
     await el.updateComplete;
     expect(el.shadowRoot.querySelector("dialog").open).to.be.true;
-    input.value = "https://example.com";
-    input.dispatchEvent(new Event("input"));
-    await el.updateComplete;
-    expect(ok.disabled).to.be.false;
-    el.shadowRoot.querySelector("form").requestSubmit();
+    type(field, "https://example.com");
+    await waitUntil(() => !ok.disabled);
+    enter();
     expect(await answer).to.equal("https://example.com");
   });
 });

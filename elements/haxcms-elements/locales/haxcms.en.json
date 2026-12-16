@@ -433,8 +433,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "Discard unsaved changes?",
   "thisPage": "This page",
-  "deletePageConfirmMessage": "\"{title}\" will be removed from the outline but its content stays on the file system.",
-  "permanentlyDeleteThisPage": "Permanently delete this page?",
   "enterTitleForDuplicatedPage": "Enter title for duplicated page:",
   "titleCopy": "{title} (copy)",
   "importLabel": "Import",
@@ -1002,5 +1000,15 @@
   "viewAsTritanopia": "Tritanopia: no blue",
   "themePreviewSaveFailed": "The look could not be saved",
   "remixWithHax": "Remix with HAX",
-  "remixDescription": "Make your own copy of this site in HAX in your browser. Nothing is made until you confirm there."
+  "remixDescription": "Make your own copy of this site in HAX in your browser. Nothing is made until you confirm there.",
+  "outlineSubPageMovesUp": "1 sub-page of a deleted page moves up a level",
+  "outlineSubPagesMoveUp": "{count} sub-pages of deleted pages move up a level",
+  "outlineAddressChanges": "1 page gets a new web address; links to its old address will stop working",
+  "outlineAddressesChange": "{count} pages get a new web address; links to their old addresses will stop working",
+  "deletePageToTrashMessage": "\"{title}\" goes to the Trash. You can restore it from Site Settings, Content, Trash for 30 days.",
+  "deletePageSubPagesMoveUp": "Its {count} sub-pages stay and move up a level.",
+  "deleteThisPageTitle": "Delete this page?",
+  "finishRegionFirst": "Save or cancel the region you are editing before editing the page",
+  "editingRegion": "Editing {region}",
+  "noFileChosen": "No file chosen. Nothing was imported."
 }

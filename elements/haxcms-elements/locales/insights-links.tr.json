@@ -27,7 +27,6 @@
   "brokenOutside": "Bozuk dış bağlantılar",
   "comingSoon": "Yakında",
   "findings": "Bağlantı bulguları",
-  "findingsHint": "Sayfa HTML'indeki bağlantılardan ve site.json içindeki sayfa adreslerinden",
   "filterFindings": "Bulguları filtrele",
   "all": "Tümü",
   "errors": "Hatalar",

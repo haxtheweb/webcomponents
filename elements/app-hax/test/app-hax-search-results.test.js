@@ -324,14 +324,13 @@ describe("AppHaxUserAccessModal pure logic", () => {
       el._handleKeydown({ key: "Enter" });
       expect(called).to.be.true;
     });
-    it("does not call _handleAddUser on Enter when username is empty", () => {
-      let called = false;
+    it("says a user name is needed on Enter when username is empty", async () => {
       el.username = "  ";
-      el._handleAddUser = () => {
-        called = true;
-      };
+      el._focusField = () => {};
       el._handleKeydown({ key: "Enter" });
-      expect(called).to.be.false;
+      await Promise.resolve();
+      // haxtheweb/issues#3540: empty Add User says why instead of nothing
+      expect(el.error).to.equal(el.t.enterAUsername);
     });
     it("does not call _handleAddUser on Enter when loading", () => {
       let called = false;
@@ -675,7 +674,8 @@ describe("AppHaxUserAccessModal render", () => {
       html`<app-hax-user-access-modal></app-hax-user-access-modal>`,
     );
     await el.updateComplete;
-    expect(el.shadowRoot.querySelector("input")).to.exist;
+    expect(el.shadowRoot.querySelector("simple-fields-field#username")).to
+      .exist;
     expect(document.body.style.overflow).to.equal("hidden");
     // empty username shows the placeholder character block
     expect(el.shadowRoot.querySelector(".empty-character")).to.exist;
@@ -700,10 +700,11 @@ describe("AppHaxUserAccessModal render", () => {
       html`<app-hax-user-access-modal></app-hax-user-access-modal>`,
     );
     await el.updateComplete;
-    const input = el.shadowRoot.querySelector("input");
-    const label = el.shadowRoot.querySelector(`label[for="${input.id}"]`);
-    expect(label).to.exist;
-    expect(input.classList.contains("hax-ui-input")).to.be.true;
+    // a simple-fields field with its own label (haxtheweb/issues#3540)
+    const field = el.shadowRoot.querySelector("simple-fields-field#username");
+    expect(field).to.exist;
+    expect(field.label).to.equal(el.t.enterUsername);
+    expect(field.classList.contains("hax-ui-simple-field")).to.be.true;
     const buttons = [...el.shadowRoot.querySelectorAll(".buttons button")];
     expect(buttons.map((b) => b.classList.contains("primary"))).to.deep.equal([
       false,
@@ -713,7 +714,6 @@ describe("AppHaxUserAccessModal render", () => {
     expect(el.shadowRoot.querySelector("h3")).to.equal(null);
     el.error = "User not found or unauthorized";
     await el.updateComplete;
-    expect(input.getAttribute("aria-invalid")).to.equal("true");
     expect(el.shadowRoot.querySelector('[role="alert"] .error')).to.exist;
   });
 

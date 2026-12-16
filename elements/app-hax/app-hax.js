@@ -66,6 +66,7 @@ import {
 import {
   HaxUiAdminTokens,
   HaxUiDarkChromeDeclarations,
+  HAX_UI_DARK_CHROME,
 } from "@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js";
 import { HaxUiDialogFrame } from "@haxtheweb/d-d-d/lib/HaxUiDialogFrame.js";
 
@@ -380,6 +381,13 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
         "--simple-modal-z-index",
         "100000002",
       );
+    }
+    // Search and commands wears the same dark chrome as the bar it opens
+    // from, here as in a site (haxcms-site-editor-ui _syncMerlinPopover)
+    if (SuperDaemonInstance && SuperDaemonInstance.style) {
+      Object.keys(HAX_UI_DARK_CHROME).forEach((name) => {
+        SuperDaemonInstance.style.setProperty(name, HAX_UI_DARK_CHROME[name]);
+      });
     }
     globalThis
       .matchMedia("(prefers-color-scheme: dark)")
@@ -1408,8 +1416,10 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
           height: var(--ddd-control-height-sm, 40px);
           --super-daemon-search-width: min(520px, calc(100vw - 280px));
         }
-        /* phones: you on the left, Merlin takes what is left */
-        @media (max-width: 600px) {
+        /* narrower screens: the sides keep their own width (you, the
+           deployment's mark, the HAX mark) and Merlin takes what is left,
+           instead of a centered field that slides over the marks */
+        @media (max-width: 960px) {
           app-hax-top-bar::part(top-bar) {
             grid-template-columns: auto minmax(0, 1fr) auto;
           }
@@ -1420,6 +1430,8 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
           super-daemon-search.merlin {
             --super-daemon-search-width: 100%;
           }
+        }
+        @media (max-width: 600px) {
           /* the deployment's own marks give Merlin the room on phones */
           slot[name="app-header-pre"],
           slot[name="app-header-post"] {

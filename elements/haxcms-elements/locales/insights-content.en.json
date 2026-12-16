@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "None",
   "bySection": "By section",
-  "bySectionHint": "Top-level folders in site.json",
   "sectionsCaption": "Words, paragraphs and headings per section",
   "section": "Section",
   "words": "Words",
@@ -63,5 +62,6 @@
   "noPages": "No pages scanned.",
   "comingSoon": "Coming soon",
   "trendsTitle": "Trends",
-  "trendsBody": "Words and pages over time, and what changed since the last scan."
+  "trendsBody": "Words and pages over time, and what changed since the last scan.",
+  "byTopPageHint": "Pages at the top of the outline, with everything under them"
 }

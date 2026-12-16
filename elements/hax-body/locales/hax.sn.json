@@ -474,7 +474,6 @@
   "keepTemplateIn": "Ichengete mu",
   "saveTemplate": "Chengeta tembireti",
   "savingTemplate": "Kuchengeta",
-  "templateSaved": "{title} yachengetwa mu {where}",
   "templateSaveFailed": "Hazvina kukwanisa kuchengeta tembireti: {message}",
   "templateEmpty": "Hapana chekuchengeta parizvino",
   "loadingPreview": "Kuvhura chiongororo",

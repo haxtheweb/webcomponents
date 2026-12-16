@@ -2045,19 +2045,26 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
             line-height: var(--haxcms-reading-leading);
           }
           :host([reading-page="light"])
-            :is(.ddd-reading, .haxcms-reading-page) {
+            :is(.ddd-reading, .haxcms-reading-page, .haxcms-reading-chrome) {
             ${unsafePalette("light")}
           }
           :host([reading-page="paper"])
-            :is(.ddd-reading, .haxcms-reading-page) {
+            :is(.ddd-reading, .haxcms-reading-page, .haxcms-reading-chrome) {
             ${unsafePalette("paper")}
           }
           :host([reading-page="sepia"])
-            :is(.ddd-reading, .haxcms-reading-page) {
+            :is(.ddd-reading, .haxcms-reading-page, .haxcms-reading-chrome) {
             ${unsafePalette("sepia")}
           }
-          :host([reading-page="dark"]) :is(.ddd-reading, .haxcms-reading-page) {
+          :host([reading-page="dark"])
+            :is(.ddd-reading, .haxcms-reading-page, .haxcms-reading-chrome) {
             ${unsafePalette("dark")}
+          }
+          /* a theme's floating controls (a phone's bottom tray) take the
+             reading page's colors too, instead of staying white on Sepia */
+          :host([reading-page]) .haxcms-reading-chrome {
+            background-color: var(--haxcms-reading-bg);
+            color: var(--haxcms-reading-ink);
           }
           :host([reading-page]) .haxcms-reading-page {
             background-color: var(--haxcms-reading-bg);

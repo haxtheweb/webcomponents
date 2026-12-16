@@ -474,7 +474,6 @@
   "keepTemplateIn": "इथे ठेवा",
   "saveTemplate": "टेम्पलेट जतन करा",
   "savingTemplate": "जतन करत आहे",
-  "templateSaved": "{title} {where} मध्ये जतन केले",
   "templateSaveFailed": "टेम्पलेट जतन करता आला नाही: {message}",
   "templateEmpty": "अजून जतन करण्यासारखे काहीही नाही",
   "loadingPreview": "पूर्वावलोकन लोड होत आहे",

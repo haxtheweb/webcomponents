@@ -8,7 +8,6 @@
   "deleteDisabled": "Uitvee is vir hierdie webwerf gedeaktiveer",
   "unableToDeleteMissingId": "Kan nie bladsy uitvee nie: bladsy-ID ontbreek",
   "deleteItemEndpointUnavailable": "Eindpunt vir item-uitvee is nie beskikbaar nie.",
-  "revisionRestored": "Hersiening as 'n nuwe commit herstel.",
   "unableToSaveMissingSite": "Kan nie bladsy stoor nie: webwerfkonteks ontbreek",
   "pageSaveEndpointUnavailable": "Eindpunt vir bladsystoor is nie beskikbaar nie.",
   "outlineOperationsDisabled": "Raamwerkbewerkings is vir hierdie webwerf gedeaktiveer",

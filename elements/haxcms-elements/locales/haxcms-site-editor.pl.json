@@ -8,7 +8,6 @@
   "deleteDisabled": "Usuwanie jest wyłączone w tej witrynie",
   "unableToDeleteMissingId": "Nie można usunąć strony: brak identyfikatora strony",
   "deleteItemEndpointUnavailable": "Punkt końcowy usuwania elementu jest niedostępny.",
-  "revisionRestored": "Wersję przywrócono jako nowy commit.",
   "unableToSaveMissingSite": "Nie można zapisać strony: brak kontekstu witryny",
   "pageSaveEndpointUnavailable": "Punkt końcowy zapisywania strony jest niedostępny.",
   "outlineOperationsDisabled": "Operacje na konspekcie są wyłączone w tej witrynie",

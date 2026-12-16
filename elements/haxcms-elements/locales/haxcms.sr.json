@@ -431,8 +431,6 @@
   "ok": "У реду",
   "discardUnsavedChanges": "Одбацити несачуване измене?",
   "thisPage": "Ова страница",
-  "deletePageConfirmMessage": "„{title}“ ће бити уклоњена из структуре, али њен садржај остаје на систему датотека.",
-  "permanentlyDeleteThisPage": "Трајно обрисати ову страницу?",
   "enterTitleForDuplicatedPage": "Унесите наслов за дуплирану страницу:",
   "titleCopy": "{title} (копија)",
   "importLabel": "Увоз",

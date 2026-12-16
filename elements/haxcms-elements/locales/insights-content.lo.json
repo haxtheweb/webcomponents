@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "ບໍ່ມີ",
   "bySection": "ຕາມພາກສ່ວນ",
-  "bySectionHint": "ໂຟນເດີລະດັບເທິງສຸດໃນ site.json",
   "sectionsCaption": "ຄຳ, ຫຍໍ້ໜ້າ ແລະ ຫົວຂໍ້ ຕໍ່ພາກສ່ວນ",
   "section": "ພາກສ່ວນ",
   "words": "ຄຳ",

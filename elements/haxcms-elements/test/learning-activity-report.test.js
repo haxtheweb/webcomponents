@@ -654,7 +654,9 @@ describe("learning activity: Reports screen", () => {
     el.selectedReportId = "p2";
     const scope = el.shadowRoot.querySelector("#scope");
     scope.value = "branch";
-    scope.dispatchEvent(new Event("change"));
+    scope.dispatchEvent(
+      new CustomEvent("value-changed", { detail: { value: "branch" } }),
+    );
     await waitUntil(
       () => rep() && rep().rootId === "p2",
       "report follows the branch scope",

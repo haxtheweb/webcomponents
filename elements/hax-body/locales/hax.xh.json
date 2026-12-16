@@ -474,7 +474,6 @@
   "keepTemplateIn": "Yigcine ku",
   "saveTemplate": "Gcina itemplate",
   "savingTemplate": "Iyagcina",
-  "templateSaved": "{title} igcinwe ku-{where}",
   "templateSaveFailed": "Ayikwazanga ukugcina itemplate: {message}",
   "templateEmpty": "Akukho nto yokugcina okwangoku",
   "loadingPreview": "Ilayisha umboniso",

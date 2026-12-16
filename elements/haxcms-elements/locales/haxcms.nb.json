@@ -431,8 +431,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "Forkaste ulagrede endringer?",
   "thisPage": "Denne siden",
-  "deletePageConfirmMessage": "«{title}» fjernes fra disposisjonen, men innholdet blir liggende i filsystemet.",
-  "permanentlyDeleteThisPage": "Slette denne siden permanent?",
   "enterTitleForDuplicatedPage": "Skriv inn tittel for den dupliserte siden:",
   "titleCopy": "{title} (kopi)",
   "importLabel": "Importer",

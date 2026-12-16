@@ -474,7 +474,6 @@
   "keepTemplateIn": "Spara i",
   "saveTemplate": "Spara mall",
   "savingTemplate": "Sparar",
-  "templateSaved": "Sparade {title} i {where}",
   "templateSaveFailed": "Kunde inte spara mallen: {message}",
   "templateEmpty": "Det finns inget att spara än",
   "loadingPreview": "Läser in förhandsvisning",

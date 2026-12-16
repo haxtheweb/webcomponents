@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "කිසිවක් නැත",
   "bySection": "කොටස අනුව",
-  "bySectionHint": "site.json හි ඉහළම මට්ටමේ ෆෝල්ඩර",
   "sectionsCaption": "එක් එක් කොටසේ වචන, ඡේද සහ ශීර්ෂ",
   "section": "කොටස",
   "words": "වචන",

@@ -27,7 +27,6 @@
   "brokenOutside": "روابط خارجية معطلة",
   "comingSoon": "قريبًا",
   "findings": "نتائج الروابط",
-  "findingsHint": "من الروابط في HTML الصفحات وعناوين الصفحات في site.json",
   "filterFindings": "تصفية النتائج",
   "all": "الكل",
   "errors": "الأخطاء",

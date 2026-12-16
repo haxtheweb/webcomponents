@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Neniu",
   "bySection": "Laŭ sekcio",
-  "bySectionHint": "Suprnivelaj dosierujoj en site.json",
   "sectionsCaption": "Vortoj, alineoj kaj titoloj por ĉiu sekcio",
   "section": "Sekcio",
   "words": "Vortoj",

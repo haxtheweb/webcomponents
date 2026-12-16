@@ -4764,6 +4764,22 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
     if (active && (active === this || !this._validElementTest(active, true))) {
       active = null;
     }
+    // a container that only takes some blocks (an image gallery takes
+    // images) never gets anything else put inside it: the new block goes
+    // next to the container instead
+    while (
+      active &&
+      active.parentNode &&
+      active.parentNode !== this &&
+      this.__isLayout(active.parentNode) &&
+      !this.__slotAccepts(
+        active.parentNode,
+        tag,
+        active.getAttribute("slot") || "",
+      )
+    ) {
+      active = active.parentNode;
+    }
     // special support for a drag and drop into a place-holder tag
     // as this is a more aggressive operation then the others
     if (
@@ -7862,6 +7878,40 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
       layout.removeAttribute("data-hax-ray");
       this.__layoutDragEvents.delete(layout);
     }
+  }
+  /**
+   * Whether a container's slot takes a block of this tag: its HAX schema can
+   * name the only tags a slot holds (allowedSlotWrappers, e.g. an image
+   * gallery's media-image / img). A slot that names none takes anything.
+   * @param {HTMLElement} container
+   * @param {string} tag
+   * @param {string} [slotName]
+   */
+  __slotAccepts(container, tag, slotName = "") {
+    const schema = container
+      ? HAXStore.haxSchemaFromTag(container.tagName)
+      : null;
+    if (!schema || !schema.settings || !tag) {
+      return true;
+    }
+    const lower = String(tag).toLowerCase();
+    let allowed = null;
+    Object.keys(schema.settings).forEach((group) => {
+      (schema.settings[group] || []).forEach((prop) => {
+        if (
+          prop &&
+          typeof prop.slot === "string" &&
+          prop.slot === slotName &&
+          Array.isArray(prop.allowedSlotWrappers) &&
+          prop.allowedSlotWrappers.length
+        ) {
+          allowed = prop.allowedSlotWrappers.map((t) =>
+            String(t).toLowerCase(),
+          );
+        }
+      });
+    });
+    return !allowed || allowed.includes(lower);
   }
   __isLayout(el) {
     return (

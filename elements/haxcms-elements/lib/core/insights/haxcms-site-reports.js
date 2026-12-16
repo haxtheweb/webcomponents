@@ -6,11 +6,15 @@ import { HaxcmsAdminSectionMixin } from "../admin/HaxcmsAdminSectionMixin.js";
 import { LitElement, html, css, nothing } from "lit";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
+import "@haxtheweb/simple-fields/lib/simple-fields-field.js";
 import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
 import { store } from "../haxcms-site-store.js";
 import { toJS } from "mobx";
 import { InsightsStyles } from "./insights-styles.js";
-import { HaxUiAdminControls } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
+import {
+  HaxUiAdminControls,
+  HaxUiAdminSimpleFields,
+} from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
 import { HaxUiAdminIcons } from "@haxtheweb/d-d-d/lib/HaxUiAdminIcons.js";
 import { INSIGHTS_SECTIONS } from "./insights-analyzer.js";
 import { loadInsights } from "./insights-loader.js";
@@ -309,7 +313,15 @@ class HAXCMSSiteReports extends HaxcmsAdminSectionMixin(I18NMixin(LitElement)) {
   }
 
   _setScope(e) {
-    const value = e && e.target ? e.target.value : "site";
+    const value =
+      e && e.detail && typeof e.detail.value === "string"
+        ? e.detail.value
+        : e && e.target && typeof e.target.value === "string"
+          ? e.target.value
+          : "site";
+    if (value === this._scope) {
+      return;
+    }
     if (value === "branch" && !this.selectedReportId) {
       const active = toJS(store.activeItem);
       this.selectedReportId = active && active.id ? `${active.id}` : "";
@@ -399,6 +411,7 @@ class HAXCMSSiteReports extends HaxcmsAdminSectionMixin(I18NMixin(LitElement)) {
     return [
       ...InsightsStyles,
       ...HaxUiAdminControls,
+      ...HaxUiAdminSimpleFields,
       css`
         :host {
           display: flex;
@@ -492,19 +505,9 @@ class HAXCMSSiteReports extends HaxcmsAdminSectionMixin(I18NMixin(LitElement)) {
             gap: var(--hax-ui-gap);
             padding: var(--hax-ui-gap-md) var(--hax-ui-gap-lg);
           }
-          .scope > span {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            overflow: hidden;
-            clip: rect(0 0 0 0);
-            white-space: nowrap;
-          }
           .scope {
             flex: 1 1 auto;
-          }
-          .scope select {
-            flex: 1 1 auto;
+            min-width: 0;
           }
           .btn {
             padding: 0;
@@ -540,21 +543,18 @@ class HAXCMSSiteReports extends HaxcmsAdminSectionMixin(I18NMixin(LitElement)) {
     const busy = this._status === "loading";
     return html`
       <div class="ctl" role="toolbar" aria-label="${this.t.scope}">
-        <label class="hax-ui-tool-field scope">
-          <span>${this.t.scope}</span>
-          <select
-            id="scope"
-            .value="${this._scope}"
-            @change="${this._setScope}"
-          >
-            <option value="site" ?selected="${this._scope === "site"}">
-              ${this.t.wholeSite}
-            </option>
-            <option value="branch" ?selected="${this._scope === "branch"}">
-              ${this.t.thisPageAndBelow}
-            </option>
-          </select>
-        </label>
+        <simple-fields-field
+          id="scope"
+          class="hax-ui-simple-field compact scope"
+          type="select"
+          label="${this.t.scope}"
+          .value="${this._scope}"
+          .itemsList="${[
+            { value: "site", text: this.t.wholeSite },
+            { value: "branch", text: this.t.thisPageAndBelow },
+          ]}"
+          @value-changed="${this._setScope}"
+        ></simple-fields-field>
         <button
           type="button"
           class="btn rescan"

@@ -431,8 +431,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "Net-bewarre wizigingen ferwerpe?",
   "thisPage": "Dizze side",
-  "deletePageConfirmMessage": "\"{title}\" wurdt út it oersjoch helle, mar de ynhâld bliuwt op it triemsysteem.",
-  "permanentlyDeleteThisPage": "Dizze side definityf wiskje?",
   "enterTitleForDuplicatedPage": "Fier titel yn foar duplisearre side:",
   "titleCopy": "{title} (kopy)",
   "importLabel": "Ymportearje",

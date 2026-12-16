@@ -440,66 +440,78 @@ class HaxGizmoBrowser extends I18NMixin(SimpleFilterMixin(LitElement)) {
                   </a11y-collapse>`
                 : html``
             }
-            ${this.categories.map(
-              (tag) =>
-                html` <a11y-collapse
-                  heading="${this.ucfirst(tag)}"
-                  heading-button
-                  icon="hax:admin-chevron"
-                >
-                  <simple-button-grid columns="3" always-expanded part="grid">
-                    ${guard(
-                      [this.filtered, tag, this._activePreviewInCategory(tag)],
-                      () =>
-                        this.filtered.map(
-                          (gizmo, i) =>
-                            html`${
-                              gizmo && gizmo.tags && gizmo.tags.includes(tag)
-                                ? html` <simple-popover-selection
-                                    data-index="${i}"
-                                    @opened-changed="${this._hoverForPreviewChange}"
-                                    event="hover"
-                                  >
-                                    <hax-tray-button
-                                      show-text-label
-                                      voice-command="insert ${gizmo.title}"
-                                      draggable="true"
-                                      data-testid="hax-gizmo-browser-${this._testIdPart(tag)}-${gizmo.tag}"
-                                      @dragstart="${this._dragStart}"
-                                      index="${i}"
-                                      label="${this._tileLabel(gizmo)}"
-                                      event-name="insert-tag"
-                                      event-data="${gizmo.tag}"
-                                      data-demo-schema="true"
-                                      icon-position="top"
-                                      icon="${gizmo.icon}"
-                                      part="grid-button"
-                                      slot="button"
-                                    ></hax-tray-button>
-                                    ${
-                                      this.activePreview === i.toString()
-                                        ? html`
-                                            <hax-element-demo
-                                              render-tag="${gizmo.tag}"
-                                              gizmo-title="${gizmo.title}"
-                                              gizmo-description="${
-                                                gizmo.description || ""
-                                              }"
-                                              gizmo-icon="${gizmo.icon}"
-                                              gizmo-badge="${this._lifecycleBadge(gizmo)}"
-                                              slot="options"
-                                            ></hax-element-demo>
-                                          `
-                                        : ``
-                                    }
-                                  </simple-popover-selection>`
-                                : ``
-                            }`,
-                        ),
-                    )}
-                  </simple-button-grid>
-                </a11y-collapse>`,
-            )} `
+            ${this.categories
+              // a filter that leaves nothing in a category hides it, rather
+              // than listing empty headings
+              .filter((tag) =>
+                (this.filtered || []).some(
+                  (gizmo) => gizmo && gizmo.tags && gizmo.tags.includes(tag),
+                ),
+              )
+              .map(
+                (tag) =>
+                  html` <a11y-collapse
+                    heading="${this.ucfirst(tag)}"
+                    heading-button
+                    icon="hax:admin-chevron"
+                  >
+                    <simple-button-grid columns="3" always-expanded part="grid">
+                      ${guard(
+                        [
+                          this.filtered,
+                          tag,
+                          this._activePreviewInCategory(tag),
+                        ],
+                        () =>
+                          this.filtered.map(
+                            (gizmo, i) =>
+                              html`${
+                                gizmo && gizmo.tags && gizmo.tags.includes(tag)
+                                  ? html` <simple-popover-selection
+                                      data-index="${i}"
+                                      @opened-changed="${this._hoverForPreviewChange}"
+                                      event="hover"
+                                    >
+                                      <hax-tray-button
+                                        show-text-label
+                                        voice-command="insert ${gizmo.title}"
+                                        draggable="true"
+                                        data-testid="hax-gizmo-browser-${this._testIdPart(tag)}-${gizmo.tag}"
+                                        @dragstart="${this._dragStart}"
+                                        index="${i}"
+                                        label="${this._tileLabel(gizmo)}"
+                                        event-name="insert-tag"
+                                        event-data="${gizmo.tag}"
+                                        data-demo-schema="true"
+                                        icon-position="top"
+                                        icon="${gizmo.icon}"
+                                        part="grid-button"
+                                        slot="button"
+                                      ></hax-tray-button>
+                                      ${
+                                        this.activePreview === i.toString()
+                                          ? html`
+                                              <hax-element-demo
+                                                render-tag="${gizmo.tag}"
+                                                gizmo-title="${gizmo.title}"
+                                                gizmo-description="${
+                                                  gizmo.description || ""
+                                                }"
+                                                gizmo-icon="${gizmo.icon}"
+                                                gizmo-badge="${this._lifecycleBadge(gizmo)}"
+                                                slot="options"
+                                              ></hax-element-demo>
+                                            `
+                                          : ``
+                                      }
+                                    </simple-popover-selection>`
+                                  : ``
+                              }`,
+                          ),
+                      )}
+                    </simple-button-grid>
+                  </a11y-collapse>`,
+              )} `
     }`;
   }
   static get tag() {

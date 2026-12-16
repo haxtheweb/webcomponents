@@ -431,8 +431,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "Zahodiť neuložené zmeny?",
   "thisPage": "Táto stránka",
-  "deletePageConfirmMessage": "„{title}“ bude odstránená z osnovy, ale jej obsah zostane v súborovom systéme.",
-  "permanentlyDeleteThisPage": "Natrvalo odstrániť túto stránku?",
   "enterTitleForDuplicatedPage": "Zadajte názov duplikovanej stránky:",
   "titleCopy": "{title} (kópia)",
   "importLabel": "Import",

@@ -8,7 +8,6 @@
   "deleteDisabled": "Dzēšana šai vietnei ir atspējota",
   "unableToDeleteMissingId": "Nevar izdzēst lapu: trūkst lapas ID",
   "deleteItemEndpointUnavailable": "Vienuma dzēšanas galapunkts nav pieejams.",
-  "revisionRestored": "Redakcija atjaunota kā jauns iesūtījums.",
   "unableToSaveMissingSite": "Nevar saglabāt lapu: trūkst vietnes konteksta",
   "pageSaveEndpointUnavailable": "Lapas saglabāšanas galapunkts nav pieejams.",
   "outlineOperationsDisabled": "Struktūras operācijas šai vietnei ir atspējotas",

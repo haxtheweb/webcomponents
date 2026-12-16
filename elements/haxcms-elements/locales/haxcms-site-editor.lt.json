@@ -8,7 +8,6 @@
   "deleteDisabled": "Šioje svetainėje trynimas išjungtas",
   "unableToDeleteMissingId": "Nepavyko ištrinti puslapio: trūksta puslapio ID",
   "deleteItemEndpointUnavailable": "Elemento trynimo galinis taškas nepasiekiamas.",
-  "revisionRestored": "Versija atkurta kaip naujas įrašas (commit).",
   "unableToSaveMissingSite": "Nepavyko išsaugoti puslapio: trūksta svetainės konteksto",
   "pageSaveEndpointUnavailable": "Puslapio išsaugojimo galinis taškas nepasiekiamas.",
   "outlineOperationsDisabled": "Šioje svetainėje struktūros operacijos išjungtos",

@@ -474,7 +474,6 @@
   "keepTemplateIn": "Kugcine ku",
   "saveTemplate": "Londoloza isifanekiso",
   "savingTemplate": "Iyalondoloza",
-  "templateSaved": "{title} ilondolozwe ku-{where}",
   "templateSaveFailed": "Asikwazanga ukulondoloza isifanekiso: {message}",
   "templateEmpty": "Akukho lutho lokulondoloza okwamanje",
   "loadingPreview": "Ilayisha ukubuka kuqala",

@@ -57,6 +57,9 @@ export class AppHaxConfirmationModal extends I18NMixin(DDDSuper(LitElement)) {
     this.cancelAction = null;
     this.dangerous = false; // For destructive actions like delete/archive
     this.cancelIsNeutral = false;
+    this.altText = "";
+    this.altIcon = "";
+    this.altAction = null;
     this.cancelActionOnPassiveClose = true;
     // Track whether this modal was confirmed so we don't fire cancel logic
     // (and associated sounds) on confirm.
@@ -74,6 +77,9 @@ export class AppHaxConfirmationModal extends I18NMixin(DDDSuper(LitElement)) {
       cancelText: { type: String },
       dangerous: { type: Boolean },
       cancelIsNeutral: { type: Boolean },
+      /** optional third choice between Cancel and confirm (label, icon, action) */
+      altText: { type: String },
+      altIcon: { type: String },
       cancelActionOnPassiveClose: {
         type: Boolean,
         attribute: "cancel-action-on-passive-close",
@@ -235,6 +241,20 @@ export class AppHaxConfirmationModal extends I18NMixin(DDDSuper(LitElement)) {
     }
   }
 
+  altModal() {
+    // the third choice: closes like confirm (no cancel logic), runs altAction
+    this._confirmed = true;
+    const dialog = this._dialog();
+    if (dialog && dialog.open) {
+      dialog.close();
+    } else {
+      document.body.style.overflow = "";
+    }
+    if (this.altAction && typeof this.altAction === "function") {
+      this.altAction();
+    }
+  }
+
   _onDialogClose(e) {
     // the native dialog's close event is not composed; ours is
     if (e) {
@@ -268,6 +288,25 @@ export class AppHaxConfirmationModal extends I18NMixin(DDDSuper(LitElement)) {
             ></simple-icon-lite>
             ${this.cancelText}
           </button>
+          ${
+            this.altText
+              ? html`<button
+                  type="button"
+                  class="hax-ui-btn button-alt"
+                  @click="${this.altModal}"
+                >
+                  ${
+                    this.altIcon
+                      ? html`<simple-icon-lite
+                          icon="${this.altIcon}"
+                          aria-hidden="true"
+                        ></simple-icon-lite>`
+                      : ""
+                  }
+                  ${this.altText}
+                </button>`
+              : ""
+          }
           <button
             type="button"
             class="hax-ui-btn ${

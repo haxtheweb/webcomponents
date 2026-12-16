@@ -27,7 +27,6 @@
   "brokenOutside": "Links externos quebrados",
   "comingSoon": "Em breve",
   "findings": "Achados de links",
-  "findingsHint": "A partir dos links no HTML das páginas e dos endereços das páginas no site.json",
   "filterFindings": "Filtrar achados",
   "all": "Todos",
   "errors": "Erros",

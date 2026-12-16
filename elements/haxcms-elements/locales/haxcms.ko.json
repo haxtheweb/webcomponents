@@ -431,8 +431,6 @@
   "ok": "확인",
   "discardUnsavedChanges": "저장하지 않은 변경 사항을 버릴까요?",
   "thisPage": "이 페이지",
-  "deletePageConfirmMessage": "\"{title}\"은(는) 개요에서 제거되지만 내용은 파일 시스템에 남아 있습니다.",
-  "permanentlyDeleteThisPage": "이 페이지를 영구적으로 삭제할까요?",
   "enterTitleForDuplicatedPage": "복제된 페이지의 제목을 입력하세요:",
   "titleCopy": "{title} (사본)",
   "importLabel": "가져오기",

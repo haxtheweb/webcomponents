@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Байхгүй",
   "bySection": "Хэсгээр",
-  "bySectionHint": "site.json дахь дээд түвшний хавтаснууд",
   "sectionsCaption": "Хэсэг бүрийн үг, догол мөр, гарчиг",
   "section": "Хэсэг",
   "words": "Үг",

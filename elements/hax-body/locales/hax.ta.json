@@ -474,7 +474,6 @@
   "keepTemplateIn": "இதில் வைத்திரு",
   "saveTemplate": "வார்ப்புருவைச் சேமி",
   "savingTemplate": "சேமிக்கிறது",
-  "templateSaved": "{title} ஐ {where} இல் சேமித்தது",
   "templateSaveFailed": "வார்ப்புருவைச் சேமிக்க முடியவில்லை: {message}",
   "templateEmpty": "சேமிக்க இன்னும் எதுவும் இல்லை",
   "loadingPreview": "முன்னோட்டம் ஏற்றப்படுகிறது",

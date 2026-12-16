@@ -474,7 +474,6 @@
   "keepTemplateIn": "Puritia ki",
   "saveTemplate": "Tiaki tauira",
   "savingTemplate": "E tiaki ana",
-  "templateSaved": "Kua tiakina a {title} ki {where}",
   "templateSaveFailed": "Kāore i taea te tiaki i te tauira: {message}",
   "templateEmpty": "Kāore anō he mea hei tiaki",
   "loadingPreview": "E uta ana i te arokite",

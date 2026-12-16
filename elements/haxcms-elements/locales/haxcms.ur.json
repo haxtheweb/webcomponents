@@ -431,8 +431,6 @@
   "ok": "ٹھیک ہے",
   "discardUnsavedChanges": "غیر محفوظ تبدیلیاں رد کریں؟",
   "thisPage": "یہ صفحہ",
-  "deletePageConfirmMessage": "\"{title}\" خاکے سے ہٹا دیا جائے گا لیکن اس کا مواد فائل سسٹم پر موجود رہے گا۔",
-  "permanentlyDeleteThisPage": "یہ صفحہ مستقل طور پر حذف کریں؟",
   "enterTitleForDuplicatedPage": "نقل شدہ صفحے کا عنوان درج کریں:",
   "titleCopy": "{title} (نقل)",
   "importLabel": "درآمد",

@@ -474,7 +474,6 @@
   "keepTemplateIn": "Debe ya na",
   "saveTemplate": "Chekwaa ndebiri",
   "savingTemplate": "Na-echekwa",
-  "templateSaved": "Echekwara {title} na {where}",
   "templateSaveFailed": "Enweghị ike ichekwa ndebiri ahụ: {message}",
   "templateEmpty": "Ọ dịbeghị ihe a ga-echekwa",
   "loadingPreview": "Na-ebunye nlele",
