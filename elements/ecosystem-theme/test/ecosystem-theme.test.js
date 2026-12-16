@@ -14,7 +14,7 @@ const MANIFEST = {
     site: { name: "hax-cloud", domain: "https://hax.cloud" },
     theme: {
       element: "ecosystem-theme",
-      variables: { network: "hax" },
+      variables: {},
       regions: {},
     },
   },
@@ -244,12 +244,33 @@ describe("ecosystem-theme", function () {
 
   it("leaves the Future Traveler's corner to the network bar above it", () => {
     expect(element.shadowRoot.querySelector(".viewbar .haxLogo")).to.not.exist;
-    const bar = element.shadowRoot.querySelector("hax-network-bar");
+    // the bar is the network-bar plugin's, above the theme, never in it
+    expect(element.shadowRoot.querySelector("hax-network-bar")).to.equal(null);
+  });
+
+  // haxtheweb/issues#3535: the bar sits first in the body (the network-bar
+  // plugin), outside the theme
+  it("lines the network bar's gutter up with its own, on the page", () => {
     expect(
-      bar.shadowRoot
-        .querySelector(".traveler simple-icon-lite")
-        .getAttribute("icon"),
-    ).to.equal("hax:future-traveler");
+      getComputedStyle(document.documentElement)
+        .getPropertyValue("--hax-network-bar-gutter")
+        .trim(),
+    ).to.not.equal("");
+  });
+
+  it("gives Merlin its pages when the network bar above the theme asks", () => {
+    const bar = document.createElement("div");
+    document.body.prepend(bar);
+    const options = [];
+    bar.dispatchEvent(
+      new CustomEvent("hax-network-merlin", {
+        bubbles: true,
+        composed: true,
+        detail: { merlin: { defineOption: (o) => options.push(o) } },
+      }),
+    );
+    bar.remove();
+    expect(options.map((o) => o.title)).to.include("4. Quality Education");
   });
 
   it("welcomes you on the home page from its region record", async () => {
@@ -356,6 +377,14 @@ describe("ecosystem-theme", function () {
       element.remove();
       store.activeId = "goal";
       embedded = await themed(html`<ecosystem-theme embed></ecosystem-theme>`);
+    });
+
+    it("hides the network bar above the page in the embed view", async () => {
+      const bar = document.createElement("hax-network-bar");
+      bar.setAttribute("pinned", "");
+      document.body.prepend(bar);
+      expect(getComputedStyle(bar).display).to.equal("none");
+      bar.remove();
     });
 
     it("drops the site chrome and keeps the web, the content and a way back", () => {
@@ -483,8 +512,12 @@ describe("ecosystem-theme", function () {
     globalThis.dispatchEvent(
       new CustomEvent("hax-network-merlin", { detail: { merlin } }),
     );
-    expect(options.length).to.equal(1);
-    const g = options[0];
+    // the theme adds its pages to the same Merlin; the goggles come once
+    const goggles = options.filter(
+      (o) => o.title === "Developer mode: goggles",
+    );
+    expect(goggles.length).to.equal(1);
+    const g = goggles[0];
     expect(g.title).to.equal("Developer mode: goggles");
     expect(g.context).to.deep.equal([">"]);
     expect(g.path).to.equal(">developer/goggles");

@@ -2,7 +2,7 @@
 
 A HAXcms marketing theme, first built for the haxtheweb.org site and open to anyone. It draws a header with the site's logo, name and top-level pages, a band in the palette's lead color that carries the page title, a wide content column for section blocks, a live style switcher and a footer that lists every page. Band, buttons, edges and shadows all follow the site's palette, and the chrome reads only DDD tokens, so any bridged design system fits.
 
-What is particular to one site comes from that site: its pictures, button labels and network bar from theme variables, and what it writes (the eyebrow line, payoff line, footer links, copyright and license lines) from region content ([haxtheweb/issues#3531](https://github.com/haxtheweb/issues/issues/3531)).
+What is particular to one site comes from that site: its pictures and button labels from theme variables, and what it writes (the eyebrow line, payoff line, footer links, copyright and license lines) from region content ([haxtheweb/issues#3531](https://github.com/haxtheweb/issues/issues/3531)).
 
 ## What ships in the package
 
@@ -51,8 +51,6 @@ All variables are optional. A site that sets none gets the header, the title ban
 | `screens` | `[{ src, alt, name, tags }]`: a second picture over the art, with its name and tags under it |
 | `stickers` | `[{ src, alt }]`: the picture beside the title on other pages. Each page starts on a different one, and a click flips to the next (`sticker`, one address, still works) |
 | `remixStories` | `[{ story, about }]`: story buttons shown in the remix panel |
-| `network` | `"hax"` adds the HAX network bar above the header |
-| `networkCurrent` | Which property the network bar marks as this site: `web` (the default), `cloud`, `try`, `learn` or `elements` |
 | `eraPalette` | `true`: the palette follows the Future Traveler. While he is in another era the site takes that era's colors, and its own `palette` comes back when he returns to today. The era is the one every HAX surface shares (the goggles, the network bar, the cheat codes), and every site under hax.cloud shares it too |
 | `eraLogo` | `true`: the header logo is the Future Traveler drawn in the era he is in. A click sends him to the next era in time order. Takes the place of `logos` |
 | `remix` | `false` hides the Remix button (shown by default) |
