@@ -1207,6 +1207,8 @@ const SimpleFieldsContainerBehaviors = function (SuperClass) {
      */
     _handleFieldChange() {
       if (this.type === "text" || this.type === "textarea") this._updateCount();
+      // the person is fixing it: clear the error, then check again
+      this.error = false;
       if (this.autovalidate) this.validate();
       this.value = this._getFieldValue();
       if (this.type === "textarea") this.autoGrow();
@@ -1241,7 +1243,9 @@ const SimpleFieldsContainerBehaviors = function (SuperClass) {
      * @memberof SimpleFieldsContainer
      */
     _onFocusin() {
-      this.error = false;
+      // an error stays marked while the person reaches the field, so a
+      // screen reader says it is invalid and reads why (WCAG 3.3.1);
+      // changing the value clears it (_handleFieldChange)
     }
     /**
      * handles focusout validation

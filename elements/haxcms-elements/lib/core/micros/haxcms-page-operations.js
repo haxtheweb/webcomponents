@@ -12,6 +12,7 @@ import "@haxtheweb/simple-toolbar/lib/simple-toolbar-button.js";
 import { contextMenuShortcut } from "@haxtheweb/simple-fields/lib/simple-context-menu.js";
 import { KeyboardShortcutManagerInstance } from "@haxtheweb/utils/utils.js";
 import { HaxUiAdminIcons } from "@haxtheweb/d-d-d/lib/HaxUiAdminIcons.js";
+import { HaxUiAdminTokens } from "@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js";
 
 export class HAXCMSPageOperations extends I18NMixin(DDD) {
   static get tag() {
@@ -20,6 +21,7 @@ export class HAXCMSPageOperations extends I18NMixin(DDD) {
   static get styles() {
     return [
       super.styles,
+      ...HaxUiAdminTokens,
       css`
         :host {
           display: inline-block;
@@ -40,8 +42,11 @@ export class HAXCMSPageOperations extends I18NMixin(DDD) {
             var(--ddd-icon-4xs, 14px)
           );
           padding: var(--ddd-spacing-1) var(--ddd-spacing-1);
-          color: var(--ddd-theme-default-white);
-          background-color: var(--ddd-theme-default-skyBlue);
+          /* the admin accent pair keeps the icon at 3:1 or more on every
+             theme and design system bridge (WCAG 1.4.11); a bridge's own
+             skyBlue can be light enough to lose a white icon */
+          color: var(--hax-ui-on-accent);
+          background-color: var(--hax-ui-accent-strong);
           border: var(--ddd-border-xs);
           box-shadow: var(--ddd-boxShadow-sm);
           position: relative;

@@ -96,6 +96,7 @@ const ALL_CHECKS = [
   "input",
   "questions",
   "status",
+  "forms",
 ];
 const checks = new Set(list(arg("checks", ALL_CHECKS.join(","))));
 const surfaces = list(arg("surfaces", "themes,blocks,editor"));
@@ -190,7 +191,7 @@ ${sections}</main></body></html>`;
 }
 
 /** a surface: how to open it fresh in a context */
-function surfaceLoader(kind, base, theme) {
+function surfaceLoader(kind, base, theme, query = "") {
   if (kind === "blocks") {
     const html = blocksPage();
     return {
@@ -215,8 +216,9 @@ function surfaceLoader(kind, base, theme) {
   }
   return {
     name: kind === "editor" ? "editor" : theme,
+    base,
     open: async (page) => {
-      await page.goto(`${base}${DEMO}index.html?theme=${theme}`, {
+      await page.goto(`${base}${DEMO}index.html?theme=${theme}${query}`, {
         timeout: 120000,
       });
       await page.waitForFunction(
@@ -487,12 +489,20 @@ async function checkPointer(context, surface, out) {
       s0 = again;
     }
     const pages = context.pages().length;
-    // the same pointer path twice: once only hovering (menus that open on
-    // hover open and close again), once pressing and letting go away from
-    // the control. Only a difference between the two is the press's doing.
+    // the same pointer path twice: once only hovering and focusing (menus
+    // that open on hover or focus open and close again, as pressing focuses
+    // the control too), once pressing and letting go away from the control.
+    // Only a difference between the two is the press's doing.
     const path = async (press) => {
       await page.mouse.move(p.x, p.y);
       if (press) await page.mouse.down();
+      else
+        await page
+          .evaluate((idx) => {
+            const el = (globalThis.__vpatControls || [])[idx];
+            if (el && el.focus) el.focus({ preventScroll: true });
+          }, i)
+          .catch(() => {});
       await settle(page, 120);
       await page.mouse.move(p.x, Math.max(1, p.y - 400), { steps: 6 });
       await page.mouse.move(2, 2, { steps: 4 });
@@ -502,7 +512,11 @@ async function checkPointer(context, surface, out) {
     };
     const hovered = await path(false);
     if (hovered !== s0) continue; // hovering alone left something changed
-    const s1 = await path(true);
+    await path(true);
+    // hover over and away once more: a hover state left stuck by the
+    // browser's own link dragging (no mouseleave during a drag) clears,
+    // while anything the press itself did stays
+    const s1 = await path(false);
     const changes = diffState(hovered, s1);
     if (context.pages().length > pages) changes.push("opened a new page");
     if (changes.length) {
@@ -637,6 +651,300 @@ async function checkStatus(context, surface, out) {
   };
 }
 
+// ---- forms: 3.2.2, 3.3.1, 3.3.3 on Site Settings, site creation and sign in ----
+
+/** Site Settings sections that are forms (footer "form" in site-admin-sections.js) */
+const SETTINGS_FORMS = [
+  "site",
+  "seo",
+  "author",
+  "appearance",
+  "features",
+  "blocks",
+  "editor",
+];
+const FORMS_PATH = "/__vpat-forms.html";
+const FORMS_PAGE = `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in and site creation</title>
+<script>globalThis.process = globalThis.process || { env: { NODE_ENV: "production" } };</script>
+<script src="/node_modules/@haxtheweb/deduping-fix/deduping-fix.js"></script>
+<script type="module">
+import { store } from "/elements/app-hax/lib/v2/AppHaxStore.js";
+// the app shell isn't on this page: its sound and toast calls do nothing
+store.appEl = store.appEl || { playSound() {}, reset() {} };
+store.toast = () => {};
+await import("/elements/app-hax/lib/v2/app-hax-site-login.js");
+await import("/elements/app-hax/lib/v2/app-hax-site-creation-modal.js");
+globalThis.__vpatFormsReady = true;
+</script></head><body>
+<app-hax-site-login></app-hax-site-login>
+<app-hax-site-creation-modal></app-hax-site-creation-modal>
+</body></html>`;
+/** words that tell a person how to fix what they entered (3.3.3) */
+const FIX_WORDS =
+  /\b(enter|type|choose|select|pick|use|add|answer|must|at least|less than|more than|only|between|try again|check|allow|wait|in \d+ minute)/i;
+
+async function openForms(context, base) {
+  await context.route(`${base}${FORMS_PATH}`, (route) =>
+    route.fulfill({ contentType: "text/html", body: FORMS_PAGE }),
+  );
+  for (const p of context.pages()) await p.close().catch(() => {});
+  const page = await context.newPage();
+  page.setDefaultTimeout(60000);
+  await page.goto(`${base}${FORMS_PATH}`, { timeout: 120000 });
+  await page.waitForFunction(() => globalThis.__vpatFormsReady, null, {
+    timeout: 60000,
+  });
+  await settle(page, 800);
+  await page.addScriptTag({ content: PROBES });
+  return page;
+}
+
+/** a record of one error case and what a person is told */
+function judge(out, where, c) {
+  out.formCases.push({ where, ...c });
+  if (!c.message && !(c.live || []).length) {
+    out.errorId.push({ where, field: c.field, problem: "no error text" });
+  } else if (c.marked === false) {
+    out.errorId.push({
+      where,
+      field: c.field,
+      problem: "the field in error is not marked invalid",
+    });
+  }
+  const text = [c.message, ...(c.live || [])].join(" ");
+  if (text && !c.securityException && !FIX_WORDS.test(text)) {
+    out.errorFix.push({
+      where,
+      field: c.field,
+      problem: `the message doesn't say how to fix it: "${text.slice(0, 120)}"`,
+    });
+  }
+}
+
+async function checkSettingsForms(context, surface, out) {
+  for (const route of SETTINGS_FORMS) {
+    const at = surfaceLoader(
+      "editor",
+      surface.base,
+      "clean-one",
+      `&admin=admin-${route}`,
+    );
+    // 3.2.2: change every field; none may move the person somewhere
+    let page = await openFresh(context, at);
+    await page
+      .waitForFunction(
+        () =>
+          globalThis.__vpat
+            .deepAll()
+            .some((e) => e.localName === "haxcms-site-admin"),
+        null,
+        { timeout: 20000 },
+      )
+      .catch(() => {});
+    await settle(page, 1500);
+    const fields = await probe(page, "formFields", "haxcms-site-admin");
+    out.formFieldsTried += fields.length;
+    for (let i = 0; i < Math.min(fields.length, 30); i++) {
+      const s0 = await probe(page, "state").catch(() => null);
+      if (!s0) break;
+      const what = await probe(page, "fieldChange", i).catch(() => null);
+      if (!what) continue;
+      await settle(page, 400);
+      const s1 = await probe(page, "state").catch(() => null);
+      const changes = s1
+        ? contextChange(diffState(s0, s1))
+        : ["page navigated away"];
+      if (changes.length) {
+        out.onInput.push({ where: `Site Settings: ${route}`, control: what, changes });
+        break;
+      }
+    }
+    // 3.3.1 / 3.3.3: empty each required field and read what is shown
+    const required = fields
+      .map((f, i) => ({ ...f, i }))
+      .filter((f) => f.required);
+    if (!required.length) continue;
+    page = await openFresh(context, at);
+    await settle(page, 1500);
+    await probe(page, "formFields", "haxcms-site-admin");
+    for (const f of required) {
+      const cleared = await probe(page, "fieldClear", f.i).catch(() => false);
+      if (!cleared) continue;
+      await settle(page, 500);
+      const e = await probe(page, "fieldError", f.i);
+      const live = (await probe(page, "scopeLive", "haxcms-site-admin")).map(
+        (l) => l.text,
+      );
+      const save = await page.evaluate(() => {
+        const b = globalThis.__vpat
+          .deepAll()
+          .find(
+            (el) =>
+              el.localName === "button" &&
+              /^save$/i.test((el.textContent || "").trim()) &&
+              el.getBoundingClientRect().width > 0,
+          );
+        return b ? (b.disabled ? "blocked" : "allowed") : "none";
+      });
+      judge(out, `Site Settings: ${route}`, {
+        field: e ? e.label || e.node : f.node,
+        marked: e ? e.invalid : false,
+        message: e ? e.message : "",
+        live,
+        save,
+      });
+    }
+  }
+}
+
+async function checkSignIn(page, out) {
+  const cases = [
+    { name: "wrong username or password", detail: { status: 401 }, securityException: true },
+    { name: "too many attempts", detail: { status: 429, retryAfter: 120 } },
+    { name: "server unreachable", detail: { status: 0 } },
+    { name: "session not confirmed", event: "app-hax-login-unverified" },
+  ];
+  for (const c of cases) {
+    await page.evaluate((c) => {
+      const el = document.querySelector("app-hax-site-login");
+      el.reset();
+      globalThis.dispatchEvent(
+        new CustomEvent(c.event || "jwt-login-login-failed", {
+          detail: c.detail || {},
+        }),
+      );
+    }, c);
+    await settle(page, 300);
+    const shown = await page.evaluate(() => {
+      const p = document
+        .querySelector("app-hax-site-login")
+        .shadowRoot.querySelector("#errorText");
+      return {
+        text: (p.textContent || "").replace(/\s+/g, " ").trim(),
+        role: p.getAttribute("role") || p.getAttribute("aria-live") || "",
+      };
+    });
+    judge(out, "Sign in", {
+      field: c.name,
+      message: shown.text,
+      live: /^(status|alert|polite|assertive)$/.test(shown.role) ? [shown.text] : [],
+      securityException: c.securityException,
+    });
+  }
+}
+
+async function checkCreation(page, out) {
+  const open = (choices) =>
+    page.evaluate(async (choices) => {
+      const m = document.querySelector("app-hax-site-creation-modal");
+      m.choices = choices;
+      m.siteName = "";
+      m.errorMessage = "";
+      m.openModal();
+      await m.updateComplete;
+    }, choices);
+  const read = () =>
+    page.evaluate(() => {
+      const m = document.querySelector("app-hax-site-creation-modal");
+      const sr = m.shadowRoot;
+      const input = sr.querySelector("#siteName");
+      const native =
+        input.localName === "simple-fields-field" && input.shadowRoot
+          ? input.shadowRoot.querySelector("input")
+          : input;
+      const err = sr.querySelector("#siteNameError");
+      const fields = [...sr.querySelectorAll("simple-fields-field")].map(
+        (f) => ({ label: f.label, invalid: f.error === true }),
+      );
+      return {
+        nameInvalid:
+          input.error === true ||
+          (native && native.getAttribute("aria-invalid") === "true"),
+        message: (err.textContent || "").replace(/\s+/g, " ").trim(),
+        role: err.getAttribute("role") || "",
+        fields,
+      };
+    });
+  // the name: each rule the name field enforces
+  const names = [
+    { name: "site name too short", value: "ab" },
+    { name: "site name emptied", value: "" },
+  ];
+  await open([]);
+  for (const n of names) {
+    await page.evaluate((v) => {
+      const m = document.querySelector("app-hax-site-creation-modal");
+      // the name field as a person fills it: a value, then the test value
+      for (const value of ["seed", v]) {
+        m._handleSiteNameInput({ detail: { value } });
+      }
+      m.validateSiteName();
+    }, n.value);
+    await settle(page, 300);
+    const r = await read();
+    judge(out, "Site creation", {
+      field: n.name,
+      marked: r.nameInvalid,
+      message: r.message,
+      live: r.role === "alert" && r.message ? [r.message] : [],
+    });
+  }
+  // a Kit question the person must answer
+  await open([{ id: "school", label: "School name", type: "text", required: true }]);
+  await page.evaluate(async () => {
+    const m = document.querySelector("app-hax-site-creation-modal");
+    m.siteName = "Valid name";
+    await m.createSite();
+  });
+  await settle(page, 400);
+  const r = await read();
+  const q = r.fields.find((f) => f.label === "School name");
+  judge(out, "Site creation", {
+    field: "required Kit question left blank",
+    marked: q ? q.invalid : false,
+    message: r.message,
+    live: r.role === "alert" && r.message ? [r.message] : [],
+  });
+  // reaching the question must not drop the error before it is read
+  const kept = await page.evaluate(() => {
+    const m = document.querySelector("app-hax-site-creation-modal");
+    const f = m.shadowRoot.querySelector("simple-fields-field");
+    if (!f) return null;
+    const n = f.shadowRoot.querySelector("input, select, textarea") || f;
+    n.focus();
+    f.dispatchEvent(new FocusEvent("focusin", { bubbles: true, composed: true }));
+    return f.error === true;
+  });
+  if (q && q.invalid && kept === false) {
+    out.errorId.push({
+      where: "Site creation",
+      field: "required Kit question left blank",
+      problem: "the error is dropped when focus reaches the field",
+    });
+  }
+  if (r.nameInvalid) {
+    out.errorId.push({
+      where: "Site creation",
+      field: "required Kit question left blank",
+      problem: "the site name is marked invalid for an error in another field",
+    });
+  }
+}
+
+async function checkForms(context, surface, out) {
+  out.onInput = [];
+  out.errorId = [];
+  out.errorFix = [];
+  out.formCases = [];
+  out.formFieldsTried = 0;
+  await checkSettingsForms(context, surface, out);
+  const page = await openForms(context, surface.base);
+  await checkSignIn(page, out);
+  await checkCreation(page, out);
+}
+
 async function checkMotion(browser, surface, out) {
   await withContext(
     browser,
@@ -682,6 +990,15 @@ async function iconContrast(page) {
   };
   await page.mouse.move(1, 1);
   for (let i = 0; i < found.length; i++) {
+    // styles settle most icons exactly; the screen is measured only when
+    // they can't (image icons, background images and gradients)
+    const styled = await probe(page, "iconComputed", i).catch(() => null);
+    if (styled !== null) {
+      if (styled < 3) {
+        out.push({ ...found[i], kind: "icon", ratio: styled, from: "styles" });
+      }
+      continue;
+    }
     const r = await probe(page, "iconRect", i).catch(() => null);
     if (!r) continue;
     const vp = page.viewportSize();
@@ -723,6 +1040,10 @@ async function iconContrast(page) {
       out.push({
         ...found[i],
         kind: "icon",
+        // measured from the screen (an image icon or an image or gradient
+        // behind it): a cue for a look by eye, not a finding, because a
+        // crop can catch a menu mid-move or the wrong layer
+        from: "screen",
         ratio: Math.round(best * 100) / 100,
       });
     }
@@ -832,6 +1153,8 @@ async function runSurface(browser, surface, scheme) {
       await step("questions", () => checkQuestions(context, surface, out));
     if (checks.has("status") && surface.name === "editor")
       await step("status", () => checkStatus(context, surface, out));
+    if (checks.has("forms") && surface.name === "editor")
+      await step("forms", () => checkForms(context, surface, out));
   });
   if (checks.has("contrast") && scheme !== "light") {
     await step("contrast dark", () =>
@@ -870,7 +1193,17 @@ const count = (r) =>
     "pointer",
     "focus",
     "input",
-  ].reduce((n, k) => n + (Array.isArray(r[k]) ? r[k].length : 0), 0) +
+    "onInput",
+    "errorId",
+    "errorFix",
+  ].reduce(
+    (n, k) =>
+      n +
+      (Array.isArray(r[k])
+        ? r[k].filter((x) => !(x && x.from === "screen")).length
+        : 0),
+    0,
+  ) +
   (r.flash && r.flash.fails ? 1 : 0);
 
 async function main() {

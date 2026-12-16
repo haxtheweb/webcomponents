@@ -643,7 +643,53 @@ p { margin-bottom: 2em !important; }`;
     for (let n = hit; n; n = parentOf(n)) if (n === el) mine = true;
     for (let n = el; n && !mine; n = parentOf(n)) if (n === hit) mine = true;
     if (!mine) return null;
+    // measure the icon itself: in a wide button a thin glyph covers too
+    // few of the button's pixels to be told from its background
+    const icon =
+      el.querySelector("simple-icon, simple-icon-lite, svg, img") ||
+      (el.shadowRoot &&
+        el.shadowRoot.querySelector("simple-icon, simple-icon-lite, svg, img"));
+    const ir = icon ? icon.getBoundingClientRect() : null;
+    if (ir && ir.width >= 4 && ir.height >= 4) {
+      // a little room around the glyph, so the background is the most
+      // common color in the crop
+      const pad = Math.max(2, Math.round(Math.min(ir.width, ir.height) / 4));
+      const x = Math.max(r.left, ir.left - pad);
+      const y = Math.max(r.top, ir.top - pad);
+      return {
+        x,
+        y,
+        width: Math.min(r.right, ir.right + pad) - x,
+        height: Math.min(r.bottom, ir.bottom + pad) - y,
+      };
+    }
     return { x: r.left, y: r.top, width: r.width, height: r.height };
+  };
+
+  /**
+   * An icon button's contrast from styles, when they settle it: the glyph's
+   * color (simple-icon paints in its own color) against the solid
+   * backgrounds behind it. null when they don't (an image icon, a
+   * background image or gradient): the screen is measured instead.
+   */
+  const iconComputed = (i) => {
+    const el = (globalThis.__vpatIcons || [])[i];
+    if (!el || !el.isConnected) return null;
+    const icon =
+      el.querySelector("simple-icon, simple-icon-lite") ||
+      (el.shadowRoot &&
+        el.shadowRoot.querySelector("simple-icon, simple-icon-lite"));
+    if (!icon || icon.hasAttribute("no-colorize")) return null;
+    const fg = parse(getComputedStyle(icon).color);
+    if (!fg) return null;
+    let opacity = 1;
+    for (let n = icon; n; n = parentOf(n)) {
+      if (n.nodeType === 1) opacity *= Number(getComputedStyle(n).opacity);
+    }
+    const bg = backdrop(icon);
+    if (!bg) return null;
+    const glyph = over({ ...fg, a: fg.a * opacity }, bg);
+    return Math.round(ratio(glyph, bg) * 100) / 100;
   };
 
   /** text in live regions, for 4.1.3 */
@@ -752,7 +798,159 @@ p { margin-bottom: 2em !important; }`;
         role: el.getAttribute("role"),
       }));
 
+  // ---- forms: 3.2.2 On Input, 3.3.1 Error Identification, 3.3.3 Error Suggestion ----
+
+  /** true when a host chain from el reaches an element named tag */
+  const inside = (el, tag) => {
+    for (let n = el; n; n = parentOf(n)) {
+      if (n.localName === tag) return true;
+    }
+    return false;
+  };
+  /** the native control a person types in: el itself, or a simple-fields-field's own */
+  const nativeOf = (el) =>
+    el.localName === "simple-fields-field" && el.shadowRoot
+      ? el.shadowRoot.querySelector("input, select, textarea") || el
+      : el;
+  const isField = (el) =>
+    el.localName === "simple-fields-field" ||
+    (/^(input|select|textarea)$/.test(el.localName) &&
+      !/^(hidden|file|submit|button|reset|image)$/.test(el.type || "") &&
+      // the input inside a simple-fields-field is reached through its host
+      !(el.getRootNode().host || {}).localName?.startsWith("simple-fields"));
+  /** the fields a person can use inside the element named scope */
+  const formFields = (scope) => {
+    const els = deepAll().filter(
+      (el) =>
+        isField(el) &&
+        inside(el, scope) &&
+        !el.disabled &&
+        !nativeOf(el).disabled &&
+        visible(el),
+    );
+    globalThis.__vpatFields = els;
+    return els.map((el) => ({
+      node: describe(el),
+      required: !!(el.required || nativeOf(el).required),
+      kind:
+        el.localName === "simple-fields-field"
+          ? el.type || "text"
+          : el.localName === "input"
+            ? el.type || "text"
+            : el.localName,
+    }));
+  };
+  const fire = (el, type) =>
+    el.dispatchEvent(new Event(type, { bubbles: true, composed: true }));
+  /** change field i the way a person would: next option, a toggle, or typed text */
+  const fieldChange = (i) => {
+    const el = (globalThis.__vpatFields || [])[i];
+    if (!el || !el.isConnected) return null;
+    const n = nativeOf(el);
+    el.scrollIntoView({ block: "center" });
+    n.focus();
+    if (n.localName === "select") {
+      const next = [...n.options].findIndex((o) => !o.selected && !o.disabled);
+      if (next < 0) return null;
+      n.selectedIndex = next;
+    } else if (/^(checkbox|radio)$/.test(n.type)) {
+      n.click();
+      return describe(el);
+    } else if (/^(color|range|date|time|number)$/.test(n.type)) {
+      return null;
+    } else {
+      n.value = (n.value || "") + "x";
+    }
+    fire(n, "input");
+    fire(n, "change");
+    return describe(el);
+  };
+  /** empty field i and leave it, as a person skipping it would */
+  const fieldClear = (i) => {
+    const el = (globalThis.__vpatFields || [])[i];
+    if (!el || !el.isConnected) return false;
+    const n = nativeOf(el);
+    el.scrollIntoView({ block: "center" });
+    n.focus();
+    if (n.localName === "select") {
+      const blank = [...n.options].findIndex((o) => o.value === "");
+      if (blank < 0) return false;
+      n.selectedIndex = blank;
+    } else {
+      n.value = "";
+    }
+    fire(n, "input");
+    fire(n, "change");
+    n.blur();
+    fire(n, "blur");
+    fire(n, "focusout");
+    return true;
+  };
+  /** text of the elements an id list names, looked up in root */
+  const idsText = (root, ids) =>
+    String(ids || "")
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((id) => {
+        const t = root.getElementById ? root.getElementById(id) : null;
+        return t ? deepText(t) : "";
+      })
+      .filter(Boolean)
+      .join(" ");
+  /** how field i shows an error: marked invalid, its message, and what was announced */
+  const fieldError = (i) => {
+    const el = (globalThis.__vpatFields || [])[i];
+    if (!el || !el.isConnected) return null;
+    const n = nativeOf(el);
+    const root = n.getRootNode();
+    const invalid =
+      n.getAttribute("aria-invalid") === "true" ||
+      el.getAttribute("aria-invalid") === "true" ||
+      el.error === true;
+    const described = [
+      idsText(root, n.getAttribute("aria-describedby")),
+      idsText(root, n.getAttribute("aria-errormessage")),
+    ]
+      .join(" ")
+      .trim();
+    const label =
+      el.label ||
+      n.getAttribute("aria-label") ||
+      (n.labels && n.labels[0] ? deepText(n.labels[0]) : "") ||
+      n.name ||
+      "";
+    return {
+      node: describe(el),
+      label: String(label).trim(),
+      invalid,
+      message: (el.errorMessage && el.error ? el.errorMessage : described)
+        .replace(/\s+/g, " ")
+        .trim()
+        .slice(0, 200),
+      browserMessage: n.validationMessage || "",
+    };
+  };
+  /** live region text inside the element named scope */
+  const scopeLive = (scope) =>
+    deepAll()
+      .filter((el) => {
+        const live = el.getAttribute("aria-live");
+        const role = el.getAttribute("role");
+        return (
+          ((live && live !== "off") ||
+            /^(status|alert|log)$/.test(role || "")) &&
+          inside(el, scope)
+        );
+      })
+      .map((el) => ({ node: describe(el), text: deepText(el).slice(0, 200) }))
+      .filter((l) => l.text);
+
   globalThis.__vpat = {
+    formFields,
+    fieldChange,
+    fieldClear,
+    fieldError,
+    scopeLive,
     deepText,
     questions,
     questionButton,
@@ -776,6 +974,7 @@ p { margin-bottom: 2em !important; }`;
     nonTextContrast,
     iconButtons,
     iconRect,
+    iconComputed,
     liveText,
   };
 })();

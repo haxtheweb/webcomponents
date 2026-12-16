@@ -435,6 +435,12 @@ export class SpacebookTheme extends HAXCMSReadingSettingsMixin(
           --site-modal-button-padding: 0.5rem;
           --site-modal-button-font-size: 0.875rem;
           --site-modal-button-color: var(--spacebook-theme-text-gray-300);
+          /* the search icon follows the page's light or dark scheme: left
+             to inherit, it stayed near-black on the dark page (WCAG 1.4.11) */
+          --site-modal-icon-color: light-dark(
+            var(--ddd-theme-default-coalyGray, #262626),
+            var(--ddd-theme-default-limestoneLight, #e4e5e7)
+          );
         }
 
         .search-button:hover {

@@ -442,7 +442,7 @@ Purpose: script the WCAG 2.2 A and AA criteria axe-core does not test, so HAX's 
 - **What runs**, one invariant per criterion:
   - 1.3.4: no style sheet shows, hides or rotates content by orientation.
   - 1.4.4: at half the CSS width (200% zoom), no text is cut off that was whole before.
-  - 1.4.11: fields have a boundary, and icon-only buttons an icon, of 3:1 against what is around them, in light and dark.
+  - 1.4.11: fields have a boundary, and icon-only buttons an icon, of 3:1 against what is around them, in light and dark. An icon is measured from its own color against the solid backgrounds behind it; only an image icon, or one over a background image or gradient, is measured from the screen, and those results are a cue to look by eye, not findings. A control dimmed for edit mode is inert, so it counts as inactive.
   - 1.4.12: with WCAG's text spacing applied in every shadow root, no text is cut off that was whole before.
   - 1.4.13: a HAX tooltip shown on hover stays while the pointer moves onto it, and closes on Escape.
   - 1.4.1: axe's `link-in-text-block` rule, which only runs when asked.
@@ -454,6 +454,7 @@ Purpose: script the WCAG 2.2 A and AA criteria axe-core does not test, so HAX's 
   - 3.2.1: Tab never opens a page, a dialog or edit mode.
   - 3.2.2: changing a select, checkbox or radio never opens a page or a dialog.
   - 3.3.1 and 3.3.3: question blocks are checked with nothing picked and with a wrong answer; the feedback text and what is announced are recorded.
+  - 3.2.2, 3.3.1 and 3.3.3 on the forms: every field in the Site Settings forms (Site, SEO, Author, Appearance, Features, Blocks, Editor) is changed and must not move the person anywhere; each required field is emptied, and sign in and site creation are put through each error they can show. Every error must be shown in text, mark the field in error (and only that field) invalid, stay marked when focus reaches the field, and say how to fix it. A wrong username or password is exempt from saying which, for security.
   - 4.1.3: toasts are live regions before their text arrives.
 - **Run locally**: `yarn test:vpat-criteria` (`--surfaces themes,blocks,editor`, `--themes a,b`, `--checks zoom,spacing,…`, `--json <file>`, `--shard i/n`, `--chrome <path>`, `--strict` to exit 1 on any finding). Outside requests are aborted.
 - **CI**: the `vpat-criteria` workflow runs weekly, on release tags and by hand, and keeps the JSON as a workflow artifact. It is report-only; a criterion moves into a blocking gate once its findings are fixed or baselined.
