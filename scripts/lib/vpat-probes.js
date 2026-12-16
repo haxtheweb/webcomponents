@@ -113,6 +113,9 @@
       // a scroll container the reader can scroll keeps its content
       if (!overX && !overY) continue;
       if (/auto|scroll/.test(cs.overflowX + cs.overflowY)) continue;
+      // only text cut off counts: a box can clip decorative overhang (a
+      // drawn paper edge, a shadow) while every word inside it shows
+      if (!textBeyond(el, overX, overY)) continue;
       out.push({
         owner: ownerOf(el),
         node: describe(el),
@@ -128,6 +131,57 @@
       });
     }
     return out;
+  };
+
+  /** does any text inside el (shadow roots and slots included) reach past
+   * its box on a clipped axis */
+  const textBeyond = (el, x, y) => {
+    const box = el.getBoundingClientRect();
+    let checked = 0;
+    const range = document.createRange();
+    const walk = (node) => {
+      if (checked > 800) return false;
+      if (node.nodeType === 3) {
+        if (!node.textContent.trim()) return false;
+        checked++;
+        range.selectNodeContents(node);
+        for (const r of range.getClientRects()) {
+          if (r.width < 1 || r.height < 1) continue;
+          if (x && (r.right > box.right + 2 || r.left < box.left - 2))
+            return true;
+          if (y && (r.bottom > box.bottom + 2 || r.top < box.top - 2))
+            return true;
+        }
+        return false;
+      }
+      if (node.nodeType === 1) {
+        if (/^(style|script|template)$/.test(node.localName)) return false;
+        // decoration hidden from assistive tech is not content
+        if (node.getAttribute("aria-hidden") === "true") return false;
+        // nor is screen-reader-only text: positioned off screen or into a
+        // box of a pixel or less, by design
+        const ncs0 = getComputedStyle(node);
+        if (/absolute|fixed/.test(ncs0.position)) {
+          const nr = node.getBoundingClientRect();
+          if (nr.width <= 1 || nr.height <= 1 || nr.right < 0 || nr.bottom < 0)
+            return false;
+        }
+        // text in its own scrolling box (a code sample) can be scrolled to
+        if (node !== el) {
+          const ncs = getComputedStyle(node);
+          if (/auto|scroll/.test(ncs.overflowX + ncs.overflowY)) return false;
+        }
+        if (node.shadowRoot && walk(node.shadowRoot)) return true;
+        if (node.localName === "slot") {
+          for (const a of node.assignedNodes({ flatten: true }))
+            if (walk(a)) return true;
+          return false;
+        }
+      }
+      for (const c of node.childNodes) if (walk(c)) return true;
+      return false;
+    };
+    return walk(el);
   };
 
   /** WCAG 1.4.12's four text spacing settings, in every tree */
@@ -399,14 +453,31 @@ p { margin-bottom: 2em !important; }`;
   };
 
   // ---- contrast helpers (1.4.11) ----
+  // any CSS color the browser computes (rgb, color(srgb ...), oklch,
+  // color-mix results) resolved to rgba by painting it on a canvas
+  let paintCtx = null;
   const parse = (c) => {
-    const m = /rgba?\(([^)]+)\)/.exec(c || "");
-    if (!m) return null;
-    const p = m[1]
-      .split(/[\s,/]+/)
-      .filter(Boolean)
-      .map(Number);
-    return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 };
+    if (!c || c === "transparent") return null;
+    const m = /^rgba?\(([^)]+)\)$/.exec(c.trim());
+    if (m) {
+      const p = m[1]
+        .split(/[\s,/]+/)
+        .filter(Boolean)
+        .map(Number);
+      return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 };
+    }
+    if (!paintCtx) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1;
+      canvas.height = 1;
+      paintCtx = canvas.getContext("2d", { willReadFrequently: true });
+    }
+    paintCtx.clearRect(0, 0, 1, 1);
+    paintCtx.fillStyle = "rgba(0, 0, 0, 0)";
+    paintCtx.fillStyle = c;
+    paintCtx.fillRect(0, 0, 1, 1);
+    const d = paintCtx.getImageData(0, 0, 1, 1).data;
+    return { r: d[0], g: d[1], b: d[2], a: d[3] / 255 };
   };
   const lum = ({ r, g, b }) => {
     const f = (v) => {
@@ -484,8 +555,10 @@ p { margin-bottom: 2em !important; }`;
               best = Math.max(best, ratio(over(bc, around), around));
           }
         }
-        // a wrapper hugging the field may draw the boundary (simple-fields
-        // draws it on its host): ancestors no more than 32px bigger on any side
+        // a wrapper around the field may draw the boundary (simple-fields
+        // draws it on its host; a search bar wraps icons and chips with the
+        // input): ancestors in the same row, at most a label above it and
+        // a few icons beside it
         const er = el.getBoundingClientRect();
         for (
           let box = parentOf(el), hops = 0;
@@ -495,8 +568,8 @@ p { margin-bottom: 2em !important; }`;
           if (box.nodeType !== 1) continue;
           const br = box.getBoundingClientRect();
           if (
-            er.left - br.left > 32 ||
-            br.right - er.right > 32 ||
+            er.left - br.left > 160 ||
+            br.right - er.right > 160 ||
             er.top - br.top > 48 ||
             br.bottom - er.bottom > 32
           )
