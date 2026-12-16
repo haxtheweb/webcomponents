@@ -333,12 +333,12 @@ describe("AppHaxSiteCreationModal pure logic", () => {
     it("returns false and sets error for empty name", () => {
       el.siteName = "";
       expect(el.validateSiteName()).to.be.false;
-      expect(el.errorMessage).to.include("required");
+      expect(el.errorMessage).to.equal(el.t.siteNameRequired);
     });
     it("returns false and sets error for whitespace-only name", () => {
       el.siteName = "   ";
       expect(el.validateSiteName()).to.be.false;
-      expect(el.errorMessage).to.include("required");
+      expect(el.errorMessage).to.equal(el.t.siteNameRequired);
     });
     it("returns false for name shorter than 3 chars", () => {
       el.siteName = "ab";
@@ -1082,6 +1082,38 @@ describe("AppHaxSiteCreationModal Kit questions", () => {
     expect(el.currentStep).to.equal(1);
     el._setChoiceAnswer("courseName", "Biology 101");
     expect(el.errorMessage).to.equal("");
+  });
+
+  it("marks the unanswered question invalid, not the site name (WCAG 3.3.1)", async () => {
+    const el = await fixture(
+      html`<app-hax-site-creation-modal></app-hax-site-creation-modal>`,
+    );
+    el.choices = choices;
+    el.openModal();
+    el._resetChoiceAnswers();
+    el.siteName = "my course";
+    await el.updateComplete;
+    await el.createSite();
+    await el.updateComplete;
+    const field = el.shadowRoot.querySelector(
+      'simple-fields-field[data-choice="courseName"]',
+    );
+    expect(field, "the Course name question").to.exist;
+    expect(field.error).to.equal(true);
+    expect(field.errorMessage).to.contain("Course name");
+    const name = el.shadowRoot.querySelector("#siteName");
+    expect(name.getAttribute("aria-invalid")).to.equal("false");
+    expect(name.hasAttribute("aria-describedby")).to.equal(false);
+    // reaching the question keeps it marked; answering clears it
+    field.dispatchEvent(
+      new FocusEvent("focusin", { bubbles: true, composed: true }),
+    );
+    expect(field.error).to.equal(true);
+    el._setChoiceAnswer("courseName", "Biology 101");
+    await el.updateComplete;
+    expect(field.error).to.equal(false);
+    expect(name.getAttribute("aria-describedby")).to.equal("siteNameError");
+    el.closeModal();
   });
 });
 

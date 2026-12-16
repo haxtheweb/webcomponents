@@ -2,7 +2,7 @@
  * Copyright 2025 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
  */
-import { LitElement, html, css } from "lit";
+import { LitElement, html, css, nothing } from "lit";
 import { readPreference } from "@haxtheweb/utils/lib/user-preferences.js";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import { HaxUiAdminTokens } from "@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js";
@@ -45,7 +45,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
       creatingSiteEllipsis: "Creating Site...",
       siteCreatedExclaim: "Site Created!",
       closeModal: "Close modal",
-      siteNameRequired: "Site name is required",
+      siteNameRequired: "Enter a name for the site.",
       siteNameMinLength: "Site name must be at least 3 characters",
       siteNameMaxLength: "Site name must be less than 50 characters",
       siteNameInvalidCharacters:
@@ -116,6 +116,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
     this._stopRemix = null;
     this.creationProgress = 0;
     this.errorMessage = "";
+    this._choiceErrorId = "";
     this.showConfetti = false;
     this.siteUrl = "";
     this.creationCancelled = false;
@@ -164,6 +165,9 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
       skeletonData: { type: Object },
       choices: { type: Array },
       choiceAnswers: { type: Object, attribute: false },
+      // the Kit question an error is about, so that field (not the site
+      // name) is the one marked invalid (WCAG 3.3.1)
+      _choiceErrorId: { type: String, state: true },
       skeletonMachineName: { type: String },
       designItems: { type: Array },
       blockNames: { type: Object },
@@ -1163,6 +1167,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
   }
 
   validateSiteName() {
+    this._choiceErrorId = "";
     const name = this.siteName.trim();
     if (!name) {
       this.errorMessage = this.t.siteNameRequired;
@@ -1266,10 +1271,10 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
 
   _setChoiceAnswer(id, value) {
     this.choiceAnswers = { ...this.choiceAnswers, [id]: value };
-    if (this.errorMessage && this.__choiceError) {
+    if (this.errorMessage && this._choiceErrorId) {
       this.errorMessage = "";
-      this.__choiceError = false;
     }
+    this._choiceErrorId = "";
   }
 
   _togglePageAnswer(id, value, on) {
@@ -1374,8 +1379,13 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
               <simple-fields-field
                 class="hax-ui-simple-field"
                 type="select"
+                data-choice="${c.id}"
                 label="${label(c)}"
                 ?required=${c.required === true}
+                .error=${this._choiceErrorId === c.id}
+                .errorMessage=${
+                  this._choiceErrorId === c.id ? this.errorMessage : ""
+                }
                 .value=${typeof answers[c.id] === "string" ? answers[c.id] : ""}
                 .itemsList=${this._choiceOptions(c)}
                 @value-changed=${(e) =>
@@ -1388,9 +1398,14 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
             <simple-fields-field
               class="hax-ui-simple-field"
               type="text"
+              data-choice="${c.id}"
               label="${label(c)}"
               maxlength="500"
               ?required=${c.required === true}
+              .error=${this._choiceErrorId === c.id}
+              .errorMessage=${
+                this._choiceErrorId === c.id ? this.errorMessage : ""
+              }
               .value=${typeof answers[c.id] === "string" ? answers[c.id] : ""}
               @value-changed=${(e) =>
                 this._setChoiceAnswer(c.id, e.detail.value || "")}
@@ -1412,7 +1427,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
         "{label}",
         () => unanswered.label || unanswered.id,
       );
-      this.__choiceError = true;
+      this._choiceErrorId = unanswered.id;
       return;
     }
 
@@ -2068,8 +2083,10 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
             placeholder="${this.t.enterSiteName}"
             maxlength="50"
             required
-            aria-invalid="${this.errorMessage ? "true" : "false"}"
-            aria-describedby="siteNameError"
+            aria-invalid="${
+              this.errorMessage && !this._choiceErrorId ? "true" : "false"
+            }"
+            aria-describedby="${this._choiceErrorId ? nothing : "siteNameError"}"
           />
         </div>
         <div id="siteNameError" class="error-message" role="alert">
