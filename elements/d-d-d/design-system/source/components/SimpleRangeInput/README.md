@@ -2,7 +2,7 @@
 
 Simple styling on a range input.
 
-- Package `@haxtheweb/simple-range-input` 26.12.0
+- Package `@haxtheweb/simple-range-input` 26.12.1
 
 ## Usage
 

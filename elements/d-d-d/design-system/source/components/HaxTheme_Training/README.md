@@ -2,7 +2,7 @@
 
 Theme for training content in HAXcms.
 
-- Package `@haxtheweb/training-theme` 26.12.0
+- Package `@haxtheweb/training-theme` 26.12.1
 
 ## Using it
 

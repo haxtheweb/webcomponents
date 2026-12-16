@@ -2,7 +2,7 @@
 
 Tech blogger theme.
 
-- Package `@haxtheweb/haxor-slevin` 26.12.0
+- Package `@haxtheweb/haxor-slevin` 26.12.1
 
 ## Using it
 

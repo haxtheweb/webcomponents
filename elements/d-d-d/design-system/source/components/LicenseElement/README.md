@@ -2,7 +2,7 @@
 
 Provide a license for your work.
 
-- Package `@haxtheweb/license-element` 26.12.0
+- Package `@haxtheweb/license-element` 26.12.1
 - HAX block "License" (Other, content, copyright, license, cc0)
 
 ## Usage

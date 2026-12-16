@@ -2,7 +2,7 @@
 
 Embed a LinkedIn profile card.
 
-- Package `@haxtheweb/linkedin-embed` 26.12.0
+- Package `@haxtheweb/linkedin-embed` 26.12.1
 - HAX block "LinkedIn embed" (Other, social media, linkedin, profile, card)
 
 ## Usage

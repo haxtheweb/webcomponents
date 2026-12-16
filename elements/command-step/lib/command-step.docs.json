@@ -2,7 +2,7 @@
   "tag": "command-step",
   "folder": "command-step",
   "package": "@haxtheweb/command-step",
-  "version": "26.12.0",
+  "version": "26.12.1",
   "license": "Apache-2.0",
   "title": "Command step",
   "description": "A command to run, what you should see when it works, and what to do if it doesn't.",

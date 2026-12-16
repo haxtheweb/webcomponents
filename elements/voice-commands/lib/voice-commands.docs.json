@@ -2,7 +2,7 @@
   "tag": "voice-commands",
   "folder": "voice-commands",
   "package": "@haxtheweb/voice-commands",
-  "version": "26.12.0",
+  "version": "26.12.1",
   "license": "Apache-2.0",
   "title": "voice-commands",
   "description": "One shared table of voice commands for hal-9000, Merlin, the goggles and read aloud, plus a list of what can be said",

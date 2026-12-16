@@ -2,7 +2,7 @@
 
 A clean HAXcms portfolio theme with a boxed site title, top navigation and large serif page headings.
 
-- Package `@haxtheweb/clean-portfolio-theme` 26.12.0
+- Package `@haxtheweb/clean-portfolio-theme` 26.12.1
 
 ## Using it
 

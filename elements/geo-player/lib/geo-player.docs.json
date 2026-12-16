@@ -2,7 +2,7 @@
   "tag": "geo-player",
   "folder": "geo-player",
   "package": "@haxtheweb/geo-player",
-  "version": "26.12.0",
+  "version": "26.12.1",
   "license": "Apache-2.0",
   "title": "Map file",
   "description": "Shows a map data file (KMZ or KML from Google Earth): every place in it as a list, with a download link. The interactive map is coming.",
