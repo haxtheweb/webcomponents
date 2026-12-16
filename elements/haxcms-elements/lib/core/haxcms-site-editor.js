@@ -28,6 +28,7 @@ import {
   startPageDraft,
   stopPageDraft,
   flushPageDraft,
+  pageDraftDiffers,
   markPageDraftSaved,
   readPageDraft,
   clearPageDraft,
@@ -175,6 +176,12 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       unsavedEditsWaitingMany:
         "{count} pages have unsaved edits kept in this browser. Pick one to keep editing.",
       resumeEditing: "Resume editing",
+      discardKeptEdits: "Discard edits",
+      keepKeptEdits: "Keep them",
+      discardKeptEditsTitle: "Discard unsaved edits?",
+      discardKeptEditsMessage:
+        "The edits this browser kept for {title} will be removed. The saved page stays as it is.",
+      keptEditsDiscarded: "Discarded the unsaved edits to {title}",
       aPreviousPage: "a previous page",
       restoredUnsavedEdits: "Restored unsaved edits to {title}",
       thisPage: "this page",
@@ -187,6 +194,10 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       connectionLost:
         "Lost the connection to the server, so this was not saved. Your edits are kept in this browser.",
       reconnect: "Reconnect",
+      pageNotSaved:
+        "This page was not saved: the server could not save it. Your edits are kept in this browser.",
+      pageNotSavedReason:
+        "This page was not saved: {reason} Your edits are kept in this browser.",
       pageSaved: "Page saved!",
       outlineSaved: "Outline saved!",
       saveTimedOut:
@@ -1089,6 +1100,9 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
         value.message = parts.message;
       }
     }
+    // what the last failed request said, for a caller that follows up
+    // (saveNode offers the kept edits back)
+    this.__lastRequestError = value;
     this.lastErrorChanged({
       detail: {
         value,
@@ -2369,6 +2383,17 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       });
       actions.appendChild(resume);
     });
+    // one page waiting: the edits can also be thrown away from here, so
+    // the offer does not come back on every load until they are saved
+    if (waiting.length === 1) {
+      const discard = globalThis.document.createElement("button");
+      discard.type = "button";
+      discard.textContent = this.t.discardKeptEdits;
+      discard.addEventListener("click", () => {
+        this._discardKeptPageDraft(siteName, waiting[0]);
+      });
+      actions.appendChild(discard);
+    }
     const message =
       waiting.length === 1
         ? this.t.unsavedEditsWaiting.replace(
@@ -2384,6 +2409,41 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       tone: "info",
       slot: actions,
     });
+  }
+  /**
+   * Throw away the edits this browser kept for a page, after asking: they
+   * are the only copy.
+   * @param {string} siteName
+   * @param {{id: string, title: string}} page
+   */
+  async _discardKeptPageDraft(siteName, page) {
+    const title = page.title || this.t.aPreviousPage;
+    const { adminConfirm } = await import("./admin/haxcms-admin-confirm.js");
+    const sure = await adminConfirm({
+      title: this.t.discardKeptEditsTitle,
+      message: this.t.discardKeptEditsMessage.replace("{title}", () => title),
+      confirmLabel: this.t.discardKeptEdits,
+      cancelLabel: this.t.keepKeptEdits,
+      danger: true,
+    });
+    if (!sure) {
+      return false;
+    }
+    await clearPageDraft(siteName, page.id);
+    globalThis.dispatchEvent(
+      new CustomEvent("haxcms-toast-hide", {
+        bubbles: true,
+        composed: true,
+        cancelable: false,
+        detail: false,
+      }),
+    );
+    store.toast(
+      this.t.keptEditsDiscarded.replace("{title}", () => title),
+      4000,
+      { tone: "info" },
+    );
+    return true;
   }
   /**
    * Go to a page with unsaved edits waiting and open it for editing; the
@@ -2448,11 +2508,17 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       const timer = setTimeout(done, 3000);
       body.addEventListener("hax-body-content-ready", done);
     });
+    // the editor can import the page a second time right after the first:
+    // wait until the saved content is really in the body, so the copy kept
+    // from here starts from it (not from a body wiped mid-import)
+    await this._bodySettled(body);
     if (this.__draftKey !== key || !this.editMode) {
       return;
     }
     const draft = await readPageDraft(siteName, item.id);
     startPageDraft({ siteName, item, body });
+    // "Leave site?" asks only when the content differs from what was saved
+    HAXStore.hasUnsavedEditsCheck = pageDraftDiffers;
     if (
       !draft ||
       typeof draft.value !== "string" ||
@@ -2503,6 +2569,12 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       clearPageDraft(siteName, item.id);
       return;
     }
+    // hax-body skips an import that arrives while another is running, which
+    // dropped the kept edits when "Resume editing" put them back at once
+    await this._bodySettled(body);
+    if (this.__draftKey !== key || !this.editMode) {
+      return;
+    }
     // an ordinary change: undo takes it back to the saved page, and the
     // copy is kept again from here
     body.importContent(draft.value);
@@ -2511,6 +2583,32 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       4000,
       { fire: true, hat: "edit", tone: "info" },
     );
+  }
+  /**
+   * Resolves once the body is not in the middle of importing content
+   * (a short pause first, for an import that is about to start).
+   * @param {HTMLElement} body the page's hax-body
+   */
+  async _bodySettled(body) {
+    const importing = () =>
+      !!(
+        body &&
+        body._contentState &&
+        typeof body._contentState.getState === "function" &&
+        body._contentState.getState("importing")
+      );
+    await new Promise((resolve) => setTimeout(resolve, 150));
+    for (let i = 0; i < 40 && importing(); i++) {
+      await new Promise((resolve) => {
+        const done = () => {
+          clearTimeout(timer);
+          body.removeEventListener("hax-body-content-ready", done);
+          resolve();
+        };
+        const timer = setTimeout(done, 250);
+        body.addEventListener("hax-body-content-ready", done);
+      });
+    }
   }
   /**
    * The site API could not be reached for a save, even after trying again:
@@ -3418,7 +3516,8 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     // if the save never lands, the edits are still in this browser
     await this._keepPageDraft();
     this.setProcessingVisual();
-    await this._requestJson({
+    this.__lastRequestError = null;
+    const saved = await this._requestJson({
       requestId: "nodeupdateajax",
       operationName: "@site/updateContentByIdOrSlug",
       payload: {
@@ -3448,6 +3547,43 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
         );
       },
     });
+    // the connection-lost message has its own way back (Reconnect)
+    if (!saved && haxcmsSiteApiRegistryLastError() === "") {
+      this._offerEditsAfterFailedSave(itemId);
+    }
+  }
+  /**
+   * A page save that did not land: the editor has already closed and shows
+   * the saved page, so say in plain words that the edits are kept and offer
+   * them back with one button (the copy was taken before the request).
+   * Left alone when the person was signed out or is still editing.
+   * @param {string} itemId the page that was being saved
+   */
+  _offerEditsAfterFailedSave(itemId) {
+    if (!this.jwt || this.jwt === "null" || store.editMode) {
+      return false;
+    }
+    const failed = this.__lastRequestError || {};
+    const status = parseInt(failed.status, 10);
+    // a refusal the backend explains (a locked page) keeps its reason
+    const reason =
+      status >= 400 && status < 500 ? haxcmsApiMessage(failed, "") : "";
+    const message =
+      reason !== ""
+        ? this.t.pageNotSavedReason.replace("{reason}", () => reason)
+        : this.t.pageNotSaved;
+    const resume = globalThis.document.createElement("button");
+    resume.type = "button";
+    resume.textContent = this.t.resumeEditing;
+    resume.addEventListener("click", () => {
+      this._resumePageDraft(itemId);
+    });
+    store.toast(message, 0, {
+      fire: true,
+      tone: "danger",
+      slot: resume,
+    });
+    return true;
   }
   /**
    * Single-field site save: one of setTitle / setDescription / setIcon

@@ -76,8 +76,6 @@
   "browseDocuments": "gözden geçir",
   "cancel": "Ýatyr",
   "deleteChoose": "Poz…",
-  "deleteManyConfirm": "Saýlanan {count} sahypa pozulsynmy? Muny yzyna gaýtaryp bolmaz.",
-  "deleteOneConfirm": "“{title}” pozulsynmy? Muny yzyna gaýtaryp bolmaz.",
   "deletedPages": "{count} sahypa pozuldy.",
   "deleting": "{count} sanydan {done} pozulýar…",
   "description": "Düşündiriş",

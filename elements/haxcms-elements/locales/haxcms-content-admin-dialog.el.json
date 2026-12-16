@@ -76,8 +76,6 @@
   "browseDocuments": "περιήγηση",
   "cancel": "Ακύρωση",
   "deleteChoose": "Διαγραφή…",
-  "deleteManyConfirm": "Διαγραφή {count} επιλεγμένων σελίδων; Αυτό δεν μπορεί να αναιρεθεί.",
-  "deleteOneConfirm": "Διαγραφή του «{title}»; Αυτό δεν μπορεί να αναιρεθεί.",
   "deletedPages": "Διαγράφηκαν {count} σελίδες.",
   "deleting": "Διαγραφή {done} από {count}…",
   "description": "Περιγραφή",

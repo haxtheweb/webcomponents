@@ -76,8 +76,6 @@
   "browseDocuments": "ਬ੍ਰਾਊਜ਼ ਕਰੋ",
   "cancel": "ਰੱਦ ਕਰੋ",
   "deleteChoose": "ਮਿਟਾਓ…",
-  "deleteManyConfirm": "{count} ਚੁਣੇ ਪੰਨੇ ਮਿਟਾਉਣੇ ਹਨ? ਇਹ ਵਾਪਸ ਨਹੀਂ ਹੋ ਸਕਦਾ।",
-  "deleteOneConfirm": "“{title}” ਮਿਟਾਉਣਾ ਹੈ? ਇਹ ਵਾਪਸ ਨਹੀਂ ਹੋ ਸਕਦਾ।",
   "deletedPages": "{count} ਪੰਨੇ ਮਿਟਾਏ ਗਏ।",
   "deleting": "{count} ਵਿੱਚੋਂ {done} ਮਿਟਾਏ ਜਾ ਰਹੇ ਹਨ…",
   "description": "ਵੇਰਵਾ",

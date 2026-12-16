@@ -76,8 +76,6 @@
   "browseDocuments": "shfletoni",
   "cancel": "Anulo",
   "deleteChoose": "Fshi…",
-  "deleteManyConfirm": "Të fshihen {count} faqet e zgjedhura? Ky veprim nuk mund të zhbëhet.",
-  "deleteOneConfirm": "Të fshihet “{title}”? Ky veprim nuk mund të zhbëhet.",
   "deletedPages": "U fshinë {count} faqe.",
   "deleting": "Po fshihet {done} nga {count}…",
   "description": "Përshkrimi",

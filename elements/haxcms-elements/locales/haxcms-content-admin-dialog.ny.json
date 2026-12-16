@@ -76,8 +76,6 @@
   "browseDocuments": "sakatulani",
   "cancel": "Lekani",
   "deleteChoose": "Chotsani…",
-  "deleteManyConfirm": "Chotsani masamba {count} osankhidwa? Izi sizingabwezedwe.",
-  "deleteOneConfirm": "Chotsani “{title}”? Izi sizingabwezedwe.",
   "deletedPages": "Masamba {count} achotsedwa.",
   "deleting": "Tikuchotsa {done} mwa {count}…",
   "description": "Kufotokozera",

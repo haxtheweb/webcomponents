@@ -76,8 +76,6 @@
   "browseDocuments": "ເລືອກໄຟລ໌",
   "cancel": "ຍົກເລີກ",
   "deleteChoose": "ລຶບ…",
-  "deleteManyConfirm": "ລຶບ {count} ໜ້າທີ່ເລືອກບໍ? ບໍ່ສາມາດຍົກເລີກໄດ້.",
-  "deleteOneConfirm": "ລຶບ “{title}” ບໍ? ບໍ່ສາມາດຍົກເລີກໄດ້.",
   "deletedPages": "ລຶບ {count} ໜ້າແລ້ວ.",
   "deleting": "ກຳລັງລຶບ {done} ຈາກ {count}…",
   "description": "ຄຳອະທິບາຍ",

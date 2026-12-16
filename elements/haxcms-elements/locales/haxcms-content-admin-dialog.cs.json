@@ -76,8 +76,6 @@
   "browseDocuments": "procházet",
   "cancel": "Zrušit",
   "deleteChoose": "Smazat…",
-  "deleteManyConfirm": "Smazat vybrané stránky ({count})? Tuto akci nelze vrátit.",
-  "deleteOneConfirm": "Smazat „{title}“? Tuto akci nelze vrátit.",
   "deletedPages": "Smazané stránky: {count}.",
   "deleting": "Mazání {done} z {count}…",
   "description": "Popis",

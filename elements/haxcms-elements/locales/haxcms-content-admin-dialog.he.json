@@ -76,8 +76,6 @@
   "browseDocuments": "עיון",
   "cancel": "ביטול",
   "deleteChoose": "מחיקה…",
-  "deleteManyConfirm": "למחוק {count} דפים נבחרים? לא ניתן לבטל פעולה זו.",
-  "deleteOneConfirm": "למחוק את ”{title}“? לא ניתן לבטל פעולה זו.",
   "deletedPages": "נמחקו {count} דפים.",
   "deleting": "מוחק {done} מתוך {count}…",
   "description": "תיאור",

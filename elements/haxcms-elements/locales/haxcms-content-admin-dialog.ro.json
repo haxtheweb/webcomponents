@@ -76,8 +76,6 @@
   "browseDocuments": "răsfoiește",
   "cancel": "Anulează",
   "deleteChoose": "Șterge…",
-  "deleteManyConfirm": "Ștergi cele {count} pagini selectate? Acțiunea nu poate fi anulată.",
-  "deleteOneConfirm": "Ștergi „{title}”? Acțiunea nu poate fi anulată.",
   "deletedPages": "Pagini șterse: {count}.",
   "deleting": "Se șterge {done} din {count}…",
   "description": "Descriere",

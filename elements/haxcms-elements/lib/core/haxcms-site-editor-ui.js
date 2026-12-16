@@ -2178,6 +2178,19 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
                 typeof response.data.items[0].contents === "string"
               ) {
                 insertHtml = response.data.items[0].contents;
+                // the importer lifts the file's top heading out as the
+                // page's title; brought into an existing page it stays, as
+                // a section heading (a title made from the file's name is
+                // not a heading the file had)
+                const lifted = this._liftedHeading(
+                  response.data.items[0].title,
+                  response.data.filename || (values && values.name),
+                );
+                if (lifted) {
+                  const heading = globalThis.document.createElement("h2");
+                  heading.textContent = lifted;
+                  insertHtml = heading.outerHTML + insertHtml;
+                }
               } else if (typeof response.data === "string") {
                 insertHtml = response.data;
               }
@@ -2337,6 +2350,26 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
 
   // insert content based on the contents we read from a file
   // this will be under the active node
+  /**
+   * The heading an importer took out of a file as its page title, or ""
+   * when the title only repeats the file's name.
+   * @param {string} title the imported item's title
+   * @param {string} fileName the file it came from
+   * @returns {string}
+   */
+  _liftedHeading(title, fileName) {
+    const text = typeof title === "string" ? title.trim() : "";
+    if (!text) {
+      return "";
+    }
+    const plain = (value) =>
+      String(value || "")
+        .replace(/\.[a-z0-9]+$/i, "")
+        .replace(/[^a-z0-9]+/gi, " ")
+        .trim()
+        .toLowerCase();
+    return plain(text) === plain(fileName) ? "" : text;
+  }
   insertElementsFromContentBlob(content) {
     let addToEnd = false;
     let slot = false;

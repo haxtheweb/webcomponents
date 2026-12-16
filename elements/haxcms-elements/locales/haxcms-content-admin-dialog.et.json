@@ -76,8 +76,6 @@
   "browseDocuments": "sirvi",
   "cancel": "Tühista",
   "deleteChoose": "Kustuta…",
-  "deleteManyConfirm": "Kas kustutada {count} valitud lehte? Seda ei saa tagasi võtta.",
-  "deleteOneConfirm": "Kas kustutada „{title}”? Seda ei saa tagasi võtta.",
   "deletedPages": "Kustutati {count} lehte.",
   "deleting": "Kustutamine: {done} / {count}…",
   "description": "Kirjeldus",

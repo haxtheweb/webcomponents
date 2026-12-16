@@ -586,6 +586,28 @@ describe("haxcms-site-editor-ui file drop and DOM helpers", () => {
     });
   });
 
+  describe("_liftedHeading", () => {
+    it("gives back the heading an importer took as the page title", () => {
+      // "# Rerun Heading" in notes.md comes back as the item's title
+      expect(element._liftedHeading("Rerun Heading", "notes.md")).to.equal(
+        "Rerun Heading",
+      );
+      expect(element._liftedHeading("  Spaced  ", "notes.md")).to.equal(
+        "Spaced",
+      );
+    });
+    it("is empty when the title only repeats the file's name", () => {
+      expect(element._liftedHeading("rerun-notes", "rerun-notes.md")).to.equal(
+        "",
+      );
+      expect(element._liftedHeading("Rerun notes", "rerun_notes.MD")).to.equal(
+        "",
+      );
+      expect(element._liftedHeading("", "notes.md")).to.equal("");
+      expect(element._liftedHeading(null, "notes.md")).to.equal("");
+    });
+  });
+
   describe("insertElementsFromContentBlob", () => {
     it("sanitizes microservice HTML before inserting it next to the active node", async () => {
       store.editMode = true;

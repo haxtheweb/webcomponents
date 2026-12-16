@@ -76,8 +76,6 @@
   "browseDocuments": "ব্রাউজ করুন",
   "cancel": "বাতিল",
   "deleteChoose": "মুছুন…",
-  "deleteManyConfirm": "নির্বাচিত {count}টি পৃষ্ঠা মুছবেন? এটি আর ফেরানো যাবে না।",
-  "deleteOneConfirm": "“{title}” মুছবেন? এটি আর ফেরানো যাবে না।",
   "deletedPages": "{count}টি পৃষ্ঠা মোছা হয়েছে।",
   "deleting": "{count}টির মধ্যে {done}টি মোছা হচ্ছে…",
   "description": "বিবরণ",

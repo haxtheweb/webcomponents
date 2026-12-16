@@ -76,8 +76,6 @@
   "browseDocuments": "ब्राउज़ करें",
   "cancel": "रद्द करें",
   "deleteChoose": "हटाएँ…",
-  "deleteManyConfirm": "{count} चुने हुए पेज हटाएँ? इसे पूर्ववत नहीं किया जा सकता।",
-  "deleteOneConfirm": "“{title}” हटाएँ? इसे पूर्ववत नहीं किया जा सकता।",
   "deletedPages": "{count} पेज हटाए गए।",
   "deleting": "{count} में से {done} हटाए जा रहे हैं…",
   "description": "विवरण",

@@ -76,8 +76,6 @@
   "browseDocuments": "göz atın",
   "cancel": "İptal",
   "deleteChoose": "Sil…",
-  "deleteManyConfirm": "Seçili {count} sayfa silinsin mi? Bu işlem geri alınamaz.",
-  "deleteOneConfirm": "“{title}” silinsin mi? Bu işlem geri alınamaz.",
   "deletedPages": "{count} sayfa silindi.",
   "deleting": "{count} öğeden {done} tanesi siliniyor…",
   "description": "Açıklama",

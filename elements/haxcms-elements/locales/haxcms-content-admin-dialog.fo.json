@@ -76,8 +76,6 @@
   "browseDocuments": "kaga",
   "cancel": "Angra",
   "deleteChoose": "Strika…",
-  "deleteManyConfirm": "Strika {count} valdar síður? Hetta kann ikki angrast.",
-  "deleteOneConfirm": "Strika „{title}“? Hetta kann ikki angrast.",
   "deletedPages": "Strikaði {count} síður.",
   "deleting": "Strikar {done} av {count}…",
   "description": "Lýsing",

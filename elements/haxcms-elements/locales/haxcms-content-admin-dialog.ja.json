@@ -76,8 +76,6 @@
   "browseDocuments": "参照",
   "cancel": "キャンセル",
   "deleteChoose": "削除…",
-  "deleteManyConfirm": "選択した {count} ページを削除しますか? この操作は元に戻せません。",
-  "deleteOneConfirm": "「{title}」を削除しますか? この操作は元に戻せません。",
   "deletedPages": "{count} ページを削除しました。",
   "deleting": "削除中 {done}/{count}…",
   "description": "説明",

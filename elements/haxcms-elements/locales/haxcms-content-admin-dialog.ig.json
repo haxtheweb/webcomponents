@@ -76,8 +76,6 @@
   "browseDocuments": "chọgharịa",
   "cancel": "Kagbuo",
   "deleteChoose": "Hichapụ…",
-  "deleteManyConfirm": "Hichapụ ibe {count} ahọpụtara? Enweghị ike imeghachi nke a.",
-  "deleteOneConfirm": "Hichapụ “{title}”? Enweghị ike imeghachi nke a.",
   "deletedPages": "E hichapụla ibe {count}.",
   "deleting": "Na-ehichapụ {done} n'ime {count}…",
   "description": "Nkọwa",

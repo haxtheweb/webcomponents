@@ -76,8 +76,6 @@
   "browseDocuments": "mākaʻikaʻi",
   "cancel": "Hoʻopau",
   "deleteChoose": "Holoi…",
-  "deleteManyConfirm": "Holoi i nā ʻaoʻao {count} i koho ʻia? ʻAʻole hiki ke hoʻihoʻi ʻia kēia.",
-  "deleteOneConfirm": "Holoi iā “{title}”? ʻAʻole hiki ke hoʻihoʻi ʻia kēia.",
   "deletedPages": "Ua holoi ʻia {count} ʻaoʻao.",
   "deleting": "Ke holoi nei i {done} o {count}…",
   "description": "Wehewehe",

@@ -76,8 +76,6 @@
   "browseDocuments": "pārlūkojiet",
   "cancel": "Atcelt",
   "deleteChoose": "Dzēst…",
-  "deleteManyConfirm": "Dzēst atlasītās lapas ({count})? To nevar atsaukt.",
-  "deleteOneConfirm": "Dzēst “{title}”? To nevar atsaukt.",
   "deletedPages": "Dzēstas lapas: {count}.",
   "deleting": "Dzēš {done} no {count}…",
   "description": "Apraksts",

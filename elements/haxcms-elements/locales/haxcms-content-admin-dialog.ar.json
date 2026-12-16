@@ -76,8 +76,6 @@
   "browseDocuments": "استعراض",
   "cancel": "إلغاء",
   "deleteChoose": "حذف…",
-  "deleteManyConfirm": "حذف {count} صفحات محددة؟ لا يمكن التراجع عن ذلك.",
-  "deleteOneConfirm": "حذف “{title}”؟ لا يمكن التراجع عن ذلك.",
   "deletedPages": "تم حذف {count} صفحات.",
   "deleting": "جارٍ حذف {done} من {count}…",
   "description": "الوصف",

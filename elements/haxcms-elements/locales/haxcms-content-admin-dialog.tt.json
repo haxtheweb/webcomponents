@@ -76,8 +76,6 @@
   "browseDocuments": "карагыз",
   "cancel": "Баш тарту",
   "deleteChoose": "Бетерү…",
-  "deleteManyConfirm": "Сайланган {count} битне бетерергәме? Моны кире кайтарып булмый.",
-  "deleteOneConfirm": "“{title}” бетерергәме? Моны кире кайтарып булмый.",
   "deletedPages": "{count} бит бетерелде.",
   "deleting": "{count} арасыннан {done} бетерелә…",
   "description": "Тасвирлама",

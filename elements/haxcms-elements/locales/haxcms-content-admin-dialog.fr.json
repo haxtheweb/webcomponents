@@ -76,8 +76,6 @@
   "browseDocuments": "parcourir",
   "cancel": "Annuler",
   "deleteChoose": "Supprimer…",
-  "deleteManyConfirm": "Supprimer les {count} pages sélectionnées ? Cette action est irréversible.",
-  "deleteOneConfirm": "Supprimer « {title} » ? Cette action est irréversible.",
   "deletedPages": "{count} pages supprimées.",
   "deleting": "Suppression de {done} sur {count}…",
   "description": "Description",

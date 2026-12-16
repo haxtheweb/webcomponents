@@ -76,8 +76,6 @@
   "browseDocuments": "arakatu",
   "cancel": "Utzi",
   "deleteChoose": "Ezabatu…",
-  "deleteManyConfirm": "Hautatutako {count} orriak ezabatu? Ezin da desegin.",
-  "deleteOneConfirm": "“{title}” ezabatu? Ezin da desegin.",
   "deletedPages": "{count} orri ezabatu dira.",
   "deleting": "Ezabatzen: {count}(e)tik {done}…",
   "description": "Deskribapena",

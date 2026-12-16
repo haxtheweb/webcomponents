@@ -76,8 +76,6 @@
   "browseDocuments": "seçin",
   "cancel": "Ləğv et",
   "deleteChoose": "Sil…",
-  "deleteManyConfirm": "Seçilmiş {count} səhifə silinsin? Bunu geri qaytarmaq olmaz.",
-  "deleteOneConfirm": "“{title}” silinsin? Bunu geri qaytarmaq olmaz.",
   "deletedPages": "{count} səhifə silindi.",
   "deleting": "{count} səhifədən {done} silinir…",
   "description": "Təsvir",

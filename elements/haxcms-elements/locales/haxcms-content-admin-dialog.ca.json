@@ -76,8 +76,6 @@
   "browseDocuments": "navega",
   "cancel": "Cancel·la",
   "deleteChoose": "Suprimeix…",
-  "deleteManyConfirm": "Vols suprimir les {count} pàgines seleccionades? No es pot desfer.",
-  "deleteOneConfirm": "Vols suprimir “{title}”? No es pot desfer.",
   "deletedPages": "S'han suprimit {count} pàgines.",
   "deleting": "S'està suprimint {done} de {count}…",
   "description": "Descripció",

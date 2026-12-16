@@ -76,8 +76,6 @@
   "browseDocuments": "прегледајте",
   "cancel": "Откажи",
   "deleteChoose": "Избриши…",
-  "deleteManyConfirm": "Избрисати изабране странице ({count})? Ово се не може опозвати.",
-  "deleteOneConfirm": "Избрисати „{title}”? Ово се не може опозвати.",
   "deletedPages": "Избрисано страница: {count}.",
   "deleting": "Брисање {done} од {count}…",
   "description": "Опис",

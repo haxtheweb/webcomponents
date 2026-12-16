@@ -76,8 +76,6 @@
   "browseDocuments": "დათვალიერება",
   "cancel": "გაუქმება",
   "deleteChoose": "წაშლა…",
-  "deleteManyConfirm": "წაიშალოს {count} არჩეული გვერდი? ამის გაუქმება შეუძლებელია.",
-  "deleteOneConfirm": "წაიშალოს „{title}“? ამის გაუქმება შეუძლებელია.",
   "deletedPages": "წაიშალა {count} გვერდი.",
   "deleting": "იშლება {done} / {count}…",
   "description": "აღწერა",

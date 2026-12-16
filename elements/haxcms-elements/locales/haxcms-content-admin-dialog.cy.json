@@ -76,8 +76,6 @@
   "browseDocuments": "pori",
   "cancel": "Canslo",
   "deleteChoose": "Dileu…",
-  "deleteManyConfirm": "Dileu {count} tudalen a ddewiswyd? Does dim modd dadwneud hyn.",
-  "deleteOneConfirm": "Dileu “{title}”? Does dim modd dadwneud hyn.",
   "deletedPages": "Wedi dileu {count} tudalen.",
   "deleting": "Yn dileu {done} o {count}…",
   "description": "Disgrifiad",

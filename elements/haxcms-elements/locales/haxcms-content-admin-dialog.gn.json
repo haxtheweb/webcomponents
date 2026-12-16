@@ -76,8 +76,6 @@
   "browseDocuments": "eheka",
   "cancel": "Heja",
   "deleteChoose": "Mboguete…",
-  "deleteManyConfirm": "Remboguetétapa {count} kuatiarogue poravopyre? Ko'ã ndaikatúi oñemboguevi.",
-  "deleteOneConfirm": "Remboguetétapa “{title}”? Ko'ã ndaikatúi oñemboguevi.",
   "deletedPages": "Oñemboguete {count} kuatiarogue.",
   "deleting": "Oñemboguete {done} {count} apytégui…",
   "description": "Ñemombe'u",

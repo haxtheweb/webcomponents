@@ -881,7 +881,7 @@ describe("haxcms-content-admin-dialog bulk page actions", () => {
     el._checkedIds = ["item-1", "item-2", "item-3"];
     await el._runDeleteBatch();
     expect(prompts).to.deep.equal([
-      "Delete 2 selected pages? This cannot be undone.",
+      "2 selected pages go to the Trash. You can restore them from Site Settings, Content, Trash for 30 days.",
     ]);
     expect(sent).to.deep.equal([
       ["haxcms-delete-node", { item: { id: "item-2" }, keepOpen: true }],
@@ -899,7 +899,7 @@ describe("haxcms-content-admin-dialog bulk page actions", () => {
     };
     await el._runDeleteBatch();
     expect(prompts).to.deep.equal([
-      "Delete “Cell membrane”? This cannot be undone.",
+      "“Cell membrane” goes to the Trash. You can restore it from Site Settings, Content, Trash for 30 days.",
     ]);
     expect(sent).to.deep.equal([]);
   });

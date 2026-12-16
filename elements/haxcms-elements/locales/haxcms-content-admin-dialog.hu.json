@@ -76,8 +76,6 @@
   "browseDocuments": "tallózzon",
   "cancel": "Mégse",
   "deleteChoose": "Törlés…",
-  "deleteManyConfirm": "Törli a(z) {count} kijelölt oldalt? Ez nem vonható vissza.",
-  "deleteOneConfirm": "Törli ezt: „{title}”? Ez nem vonható vissza.",
   "deletedPages": "{count} oldal törölve.",
   "deleting": "Törlés: {done} / {count}…",
   "description": "Leírás",
