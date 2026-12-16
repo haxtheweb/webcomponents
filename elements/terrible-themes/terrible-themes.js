@@ -74,6 +74,9 @@ class TerribleThemes extends HAXCMSRememberRoute(
       styles,
       css`
         :host {
+          /* light-mode list markers keep 3:1 on the tinted page: palette markers
+             lighter than this are darkened to it, the rest keep their color */
+          --ddd-palette-marker-light-max: 0.61;
           color: #242a31;
           color-scheme: light dark;
           width: 100%;
