@@ -18,6 +18,7 @@ import "@haxtheweb/rich-text-editor/lib/buttons/rich-text-editor-emoji-picker.js
 import "@haxtheweb/rich-text-editor/lib/buttons/rich-text-editor-underline.js";
 import "@haxtheweb/rich-text-editor/lib/buttons/rich-text-editor-image.js";
 import "@haxtheweb/rich-text-editor/lib/buttons/rich-text-editor-link.js";
+import "@haxtheweb/rich-text-editor/lib/buttons/rich-text-editor-language.js";
 import "@haxtheweb/rich-text-editor/lib/buttons/rich-text-editor-unlink.js";
 import { stripHtmlComments } from "../stripHtmlComments.js";
 import { extractBodyContents } from "@haxtheweb/utils/lib/safe-html.js";
@@ -312,6 +313,18 @@ const RichTextEditorToolbarBehaviors = function (SuperClass) {
         toggles: true,
         label: "Abbr",
         type: "rich-text-editor-button",
+      };
+    }
+    /**
+     * default config for a language button: marks the selected text as
+     * written in another language (WCAG 3.1.2)
+     *
+     * @readonly
+     */
+    get languageButton() {
+      return {
+        label: "Language",
+        type: "rich-text-editor-language",
       };
     }
     /**
