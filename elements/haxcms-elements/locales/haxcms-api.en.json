@@ -161,5 +161,16 @@
   "SCOPE_SHARED_BY_EVERYONE": "This host doesn't keep a copy for each person, so only This site is offered.",
   "TEMPLATE_TOO_MANY_FILES": "A template can carry at most 50 files.",
   "TEMPLATE_FILES_TOO_LARGE": "A template's files can be at most 25 MB together.",
-  "TEMPLATE_FILE_NO_FREE_NAME": "There's no free name in this site for one of the template's files."
+  "TEMPLATE_FILE_NO_FREE_NAME": "There's no free name in this site for one of the template's files.",
+  "IMPORT_SOURCE_KIND": "That importer takes a different kind of source: an uploaded file instead of a URL, or the other way around.",
+  "IMPORT_SPREADSHEET_EMPTY": "The spreadsheet is empty or has no header row.",
+  "IMPORT_ROW_FIELD_REQUIRED": "Row {row} needs a {field}.",
+  "IMPORT_ROW_DUPLICATE_SLUG": "Row {row} uses the slug \"{slug}\", which row {firstRow} already uses.",
+  "IMPORT_DOCUMENT_INVALID": "This file can't be imported: part of it is missing or isn't valid.",
+  "IMPORT_DOCUMENT_TOO_LARGE": "This file has more content than can be imported.",
+  "TRASH_UNAVAILABLE": "The trash isn't available for this site.",
+  "TRASH_MOVE_FAILED": "The page couldn't be moved to the trash.",
+  "MAGIC_LINK_DISABLED": "One-time sign-in links are turned off here.",
+  "MAGIC_LINK_BUSY": "Sign-in links are busy right now. Try again.",
+  "ACCOUNT_NOT_FOUND": "There's no account named \"{username}\"."
 }

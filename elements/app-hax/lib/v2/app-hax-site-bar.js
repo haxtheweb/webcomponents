@@ -729,6 +729,10 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
           border: 1px solid var(--hax-ui-line);
           border-radius: var(--hax-ui-radius-lg);
           min-height: var(--app-hax-site-card-min-height);
+          /* a column, so the card can fill the height its list gives it */
+          display: flex;
+          flex-direction: column;
+          box-sizing: border-box;
           transition:
             border-color var(--hax-ui-duration) var(--hax-ui-easing),
             box-shadow var(--hax-ui-duration) var(--hax-ui-easing);
@@ -750,10 +754,21 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
         #mainCard {
           display: flex;
           flex-direction: column;
+          flex: 1 1 auto;
         }
 
+        /* the status lines sit at the bottom: cards in a row line up even
+           when one title wraps to two lines or one card has fewer lines */
         .cardContent {
           padding: var(--app-hax-site-card-content-padding);
+          flex: 1 1 auto;
+          display: flex;
+          flex-direction: column;
+        }
+
+        .cardContent .status {
+          margin-top: auto;
+          padding-top: var(--hax-ui-gap);
         }
 
         .cardImage {

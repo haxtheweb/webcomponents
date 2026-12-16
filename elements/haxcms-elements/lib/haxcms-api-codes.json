@@ -700,7 +700,10 @@
       "en": "Unable to read the uploaded file.",
       "match": [
         "unable to read uploaded file: (?<detail>.+)",
-        "unable to determine uploaded file mime type"
+        "unable to determine uploaded file mime type",
+        "unable to read uploaded file",
+        "file could not be staged",
+        "file could not be copied from the upload: (?<detail>.+)"
       ]
     },
     {
@@ -765,7 +768,9 @@
         "url target is not allowed",
         "blocked upstream request: (?<detail>.+)",
         "`repoUrl` is not a valid URL: (?<url>.+)",
-        "`repoUrl` must be an openstax\\.org URL, got: (?<host>.+)"
+        "`repoUrl` must be an openstax\\.org URL, got: (?<host>.+)",
+        "url target resolves to a private, reserved, loopback, link-local, or metadata address",
+        "url is missing a hostname"
       ]
     },
     {
@@ -871,7 +876,8 @@
       "code": "SETTINGS_LOAD_FAILED",
       "en": "Unable to load settings.",
       "match": [
-        "unable to load (?:api key|localization|media|performance|theme) settings"
+        "unable to load (?:api key|localization|media|performance|theme) settings",
+        "unable to locate config\\.json for (?:localization|performance) settings"
       ]
     },
     {
@@ -888,7 +894,10 @@
       "code": "SETTINGS_SAVE_FAILED",
       "en": "Unable to save settings.",
       "match": [
-        "unable to save (?:api key|enabled skeleton|enabled theme|localization|media|performance) settings"
+        "unable to save (?:api key|enabled skeleton|enabled theme|localization|media|performance) settings",
+        "unable to (?:write|encode) (?:api key|enabledskeletons|enabledthemes|localization|media|performance) settings",
+        "unable to create (?:enabledskeletons|enabledthemes) settings directory",
+        "unable to create api key directory"
       ]
     },
     {
@@ -927,7 +936,8 @@
         "no sheets found in excel file",
         ".+ discovered but import failed to produce content",
         "drupal json:api is available but .+",
-        "openstax returned (?:no|an empty) table of contents for \".+\""
+        "openstax returned (?:no|an empty) table of contents for \".+\"",
+        "(?<importer>.+) found no pages to import"
       ]
     },
     {
@@ -969,7 +979,11 @@
         "unable to read (?<path>\\S+)",
         "http (?<status>\\d{3})",
         "unable to reach openstax for .+",
-        "openstax returned \\d+ for .+"
+        "openstax returned \\d+ for .+",
+        "remote server responded with http (?<status>\\d{3})",
+        "url hostname did not resolve to any address",
+        "unable to resolve url hostname",
+        "remote response exceeds the maximum allowed size of (?<maxBytes>\\d+) bytes"
       ]
     },
     {
@@ -978,7 +992,8 @@
       "match": [
         "error processing (?<format>.+?)(?: import| document)?: (?<detail>.+)",
         "unable to import (?:site|the vitepress site|the quarto project|this openstax book)",
-        "error converting (?:elmsln|gitbook|notion): (?<detail>.+)"
+        "error converting (?:elmsln|gitbook|notion): (?<detail>.+)",
+        "(?<importer>.+) could not (?:import|read) this"
       ]
     },
     {
@@ -1001,7 +1016,10 @@
       "match": [
         "unable to build (?:site|item) export \\w+(?:: (?<detail>.+))?",
         "export conversion (?:failed|returned empty output)",
-        "unable to complete (?:\\w+ )?export conversion"
+        "unable to complete (?:\\w+ )?export conversion",
+        "(?<format>pdf|epub|docx) export conversion returned empty output",
+        "(?<format>pdf|epub|docx) export requires a writable temp directory",
+        "unable to create epub archive"
       ]
     },
     {
@@ -1153,6 +1171,71 @@
       "code": "PLUGIN_HOST_UNREACHABLE",
       "en": "Unable to reach {host}.",
       "match": ["(?<host>[a-z0-9.-]+) could not be reached"]
+    },
+    {
+      "code": "IMPORT_SOURCE_KIND",
+      "en": "That importer takes a different kind of source: an uploaded file instead of a URL, or the other way around.",
+      "match": ["(?<importer>.+) does not take (?:a url|an uploaded file)"]
+    },
+    {
+      "code": "IMPORT_SPREADSHEET_EMPTY",
+      "en": "The spreadsheet is empty or has no header row.",
+      "match": ["spreadsheet is empty", "spreadsheet has no header row"]
+    },
+    {
+      "code": "IMPORT_ROW_FIELD_REQUIRED",
+      "en": "Row {row} needs a {field}.",
+      "match": ["row (?<row>\\d+): (?<field>slug|title) is required"]
+    },
+    {
+      "code": "IMPORT_ROW_DUPLICATE_SLUG",
+      "en": "Row {row} uses the slug \"{slug}\", which row {firstRow} already uses.",
+      "match": [
+        "row (?<row>\\d+): duplicate slug \"(?<slug>[^\"]*)\" \\(already used on row (?<firstRow>\\d+)\\)"
+      ]
+    },
+    {
+      "code": "IMPORT_DOCUMENT_INVALID",
+      "en": "This file can't be imported: part of it is missing or isn't valid.",
+      "match": [
+        "the \\.(?<ext>\\w+) file has no .+",
+        "the \\.(?<ext>\\w+) file's .+ is not valid (?:opendocument|powerpoint) xml",
+        "uploaded file is not an opendocument .+"
+      ]
+    },
+    {
+      "code": "IMPORT_DOCUMENT_TOO_LARGE",
+      "en": "This file has more content than can be imported.",
+      "match": [
+        "the \\.(?<ext>\\w+) file has too many slides to import",
+        "the \\.(?<ext>\\w+) file's .+ is too large to import",
+        "the \\.(?<ext>\\w+) file expands to more content than can be imported"
+      ]
+    },
+    {
+      "code": "TRASH_UNAVAILABLE",
+      "en": "The trash isn't available for this site.",
+      "match": ["trash is not available for this site"]
+    },
+    {
+      "code": "TRASH_MOVE_FAILED",
+      "en": "The page couldn't be moved to the trash.",
+      "match": ["could not move the page into the trash"]
+    },
+    {
+      "code": "MAGIC_LINK_DISABLED",
+      "en": "One-time sign-in links are turned off here.",
+      "match": ["one-time sign-in links are turned off for this haxcms.*"]
+    },
+    {
+      "code": "MAGIC_LINK_BUSY",
+      "en": "Sign-in links are busy right now. Try again.",
+      "match": ["the one-time link store is busy; try again"]
+    },
+    {
+      "code": "ACCOUNT_NOT_FOUND",
+      "en": "There's no account named \"{username}\".",
+      "match": ["no haxcms account named \"(?<username>[^\"]*)\".*"]
     }
   ]
 }

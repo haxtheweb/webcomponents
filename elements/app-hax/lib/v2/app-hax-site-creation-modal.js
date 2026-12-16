@@ -63,6 +63,8 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
       onePageHome: "One blank Home page, ready for your content",
       morePages: "+{count} more",
       pagesCount: "{count} pages",
+      blocksCount: "{count} blocks",
+      blockCount: "1 block",
       sampleImages:
         "{count} sample images linked from the web; replace them with your own",
       sampleImage:
@@ -363,6 +365,44 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
         .note {
           display: block;
           color: var(--hax-ui-text-muted);
+        }
+        /* starter pages and blocks start collapsed so the site name
+           field stays in view; the count is the summary */
+        details.fact-disclosure summary {
+          display: inline-flex;
+          align-items: center;
+          gap: var(--ddd-spacing-1, 4px);
+          min-height: 24px;
+          cursor: pointer;
+          list-style: none;
+          color: var(--hax-ui-text);
+          border-radius: var(--hax-ui-radius);
+          --simple-icon-width: 16px;
+          --simple-icon-height: 16px;
+        }
+        details.fact-disclosure summary::-webkit-details-marker {
+          display: none;
+        }
+        details.fact-disclosure summary:hover {
+          text-decoration: underline;
+        }
+        details.fact-disclosure summary:focus-visible {
+          outline: var(--hax-ui-focus-width) solid var(--hax-ui-focus);
+          outline-offset: 2px;
+        }
+        details.fact-disclosure summary simple-icon-lite {
+          transition: transform 0.15s ease-in-out;
+        }
+        details.fact-disclosure[open] summary simple-icon-lite {
+          transform: rotate(90deg);
+        }
+        details.fact-disclosure[open] summary {
+          margin-bottom: var(--ddd-spacing-1, 4px);
+        }
+        @media (prefers-reduced-motion: reduce) {
+          details.fact-disclosure summary simple-icon-lite {
+            transition: none;
+          }
         }
 
         web-dialog::part(backdrop) {
@@ -1942,30 +1982,36 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
               ${
                 isTheme || f.items.length <= 1
                   ? this.t.onePageHome
-                  : html`<span class="note"
-                        >${this.t.pagesCount.replace(
-                          "{count}",
-                          () => f.items.length,
-                        )}</span
-                      >
-                      <ol class="outline">
-                        ${outline.map(
-                          (i) =>
-                            html`<li style="--indent:${i.indent || 0}">
-                              ${i.title}
-                            </li>`,
-                        )}
-                        ${
-                          f.items.length > outline.length
-                            ? html`<li class="more">
-                                ${this.t.morePages.replace(
-                                  "{count}",
-                                  () => f.items.length - outline.length,
-                                )}
-                              </li>`
-                            : ""
-                        }
-                      </ol>
+                  : html`<details class="fact-disclosure">
+                        <summary>
+                          <simple-icon-lite
+                            icon="hardware:keyboard-arrow-right"
+                            aria-hidden="true"
+                          ></simple-icon-lite
+                          >${this.t.pagesCount.replace(
+                            "{count}",
+                            () => f.items.length,
+                          )}
+                        </summary>
+                        <ol class="outline">
+                          ${outline.map(
+                            (i) =>
+                              html`<li style="--indent:${i.indent || 0}">
+                                ${i.title}
+                              </li>`,
+                          )}
+                          ${
+                            f.items.length > outline.length
+                              ? html`<li class="more">
+                                  ${this.t.morePages.replace(
+                                    "{count}",
+                                    () => f.items.length - outline.length,
+                                  )}
+                                </li>`
+                              : ""
+                          }
+                        </ol>
+                      </details>
                       ${
                         f.images
                           ? html`<span class="note"
@@ -1992,9 +2038,27 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
                       >${this.t.blocksLabel}
                     </dt>
                     <dd>
-                      <ul class="tags">
-                        ${f.blocks.map((b) => html`<li class="tag">${b}</li>`)}
-                      </ul>
+                      <details class="fact-disclosure">
+                        <summary>
+                          <simple-icon-lite
+                            icon="hardware:keyboard-arrow-right"
+                            aria-hidden="true"
+                          ></simple-icon-lite
+                          >${
+                            f.blocks.length === 1
+                              ? this.t.blockCount
+                              : this.t.blocksCount.replace(
+                                  "{count}",
+                                  () => f.blocks.length,
+                                )
+                          }
+                        </summary>
+                        <ul class="tags">
+                          ${f.blocks.map(
+                            (b) => html`<li class="tag">${b}</li>`,
+                          )}
+                        </ul>
+                      </details>
                     </dd>`
                 : ""
             }

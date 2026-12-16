@@ -109,6 +109,8 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
       noTemplatesAvailable:
         "No Kits available. You can still start from a blank Kit.",
       blankSite: "Blank Kit",
+      homePageTitle: "Home",
+      homePageContent: "Edit this page to get started on your HAX site!",
       blankSiteDescriptionTheme: "The Clean One theme and one blank Home page",
       couldNotFindUseCase: "Could not find use-case: {useCase}",
       skeletonsEndpointNotConfigured: "Kits endpoint not configured",
@@ -3159,12 +3161,12 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
           items: [
             {
               id: "item-home-clean-one",
-              title: "Home",
+              title: this.t.homePageTitle,
               slug: "home",
               order: 0,
               parent: null,
               indent: 0,
-              content: "<p>Edit this page to get started on your HAX site!</p>",
+              content: this._homePageContent(),
               metadata: {
                 published: true,
                 hideInMenu: false,
@@ -3441,13 +3443,12 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
             items: [
               {
                 id: `item-home-${themeElement}`,
-                title: "Home",
+                title: this.t.homePageTitle,
                 slug: "home",
                 order: 0,
                 parent: null,
                 indent: 0,
-                content:
-                  "<p>Edit this page to get started on your HAX site!</p>",
+                content: this._homePageContent(),
                 metadata: {
                   published: true,
                   hideInMenu: false,
@@ -3846,6 +3847,16 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
    * @param {String} themeElement theme tag, like clean-one
    * @returns {String} image url, or "" when the theme has none
    */
+
+  // the starter Home page a blank site gets, in the person's language; the
+  // words are text, so they are escaped before they go into the page
+  _homePageContent() {
+    const words = String(this.t.homePageContent || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+    return `<p>${words}</p>`;
+  }
   _themeImage(themeElement) {
     const items = Array.isArray(this.items) ? this.items : [];
     const match = items.find(
