@@ -22,7 +22,6 @@ class BootstrapBreadcrumb extends I18NMixin(LitElement) {
     return [
       css`
         :host {
-          color-scheme: light dark;
           --bootstrap-dark-theme-secondary-background-color: #343a40;
           --simple-icon-height: 18px;
           --simple-icon-width: 18px;

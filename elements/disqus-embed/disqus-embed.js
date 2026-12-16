@@ -58,7 +58,6 @@ class DisqusEmbed extends LitElement {
         :host {
           display: block;
           min-height: 64px;
-          color-scheme: light dark;
           background-color: light-dark(white, black);
           color: light-dark(black, white);
           border-radius: 16px;

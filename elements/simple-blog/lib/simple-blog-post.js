@@ -31,7 +31,6 @@ class SimpleBlogPost extends SimpleColors {
         :host {
           display: block;
           min-height: 80vh;
-          color-scheme: light dark;
         }
         main {
           transition:

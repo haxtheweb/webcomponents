@@ -81,6 +81,36 @@ describe("haxcms-site-editor-ui welcome", () => {
     }
   });
 
+  it("does not interrupt an author who is already editing or typing", async () => {
+    const savedEdit = store.editMode;
+    try {
+      expect(element._authorIsBusy(), "idle").to.equal(false);
+      store.editMode = true;
+      expect(element._authorIsBusy(), "edit mode").to.equal(true);
+      store.editMode = false;
+      // focus in an editable block, here inside a shadow root
+      const host = document.createElement("div");
+      document.body.appendChild(host);
+      const root = host.attachShadow({ mode: "open" });
+      const p = document.createElement("p");
+      p.contentEditable = "true";
+      p.textContent = "typing here";
+      root.appendChild(p);
+      p.focus();
+      expect(element._authorIsBusy(), "typing in a block").to.equal(true);
+      p.blur();
+      host.remove();
+      const input = document.createElement("input");
+      document.body.appendChild(input);
+      input.focus();
+      expect(element._authorIsBusy(), "typing in a field").to.equal(true);
+      input.remove();
+      expect(element._authorIsBusy(), "idle again").to.equal(false);
+    } finally {
+      store.editMode = savedEdit;
+    }
+  });
+
   it("leaves Merlin alone when it shows something else", async () => {
     SuperDaemonInstance.opened = true;
     await SuperDaemonInstance.runProgram(

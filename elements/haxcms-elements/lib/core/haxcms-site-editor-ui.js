@@ -1132,7 +1132,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
             var(--ddd-spacing-4, 16px) var(--ddd-spacing-4, 16px);
           box-sizing: border-box;
           background-color: var(--hax-ui-sunken, #f2f2f4);
-          color-scheme: light dark;
+          color-scheme: var(--hax-ui-color-scheme, inherit);
         }
         .preview-stage.full {
           padding: 0;
@@ -7272,6 +7272,29 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     return !UserScaffoldInstance.readMemory(this._welcomeSeenKey());
   }
   /**
+   * True when the author is already at work: the page is in edit mode, or
+   * keyboard focus is in something they type into (a field or an editable
+   * block). The welcome never opens on its own then, because Merlin takes
+   * keyboard focus and the rest of what they type would land in Merlin's
+   * search (WCAG 3.2.1, no change of context they did not ask for).
+   */
+  _authorIsBusy() {
+    if (store.editMode) {
+      return true;
+    }
+    let active = globalThis.document ? globalThis.document.activeElement : null;
+    while (active && active.shadowRoot && active.shadowRoot.activeElement) {
+      active = active.shadowRoot.activeElement;
+    }
+    if (!active) {
+      return false;
+    }
+    return (
+      active.isContentEditable === true ||
+      ["INPUT", "TEXTAREA", "SELECT"].includes(active.tagName)
+    );
+  }
+  /**
    * True while Merlin shows the getting started welcome
    */
   _welcomeShowing() {
@@ -7303,6 +7326,11 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
           this.siteMenuOpen ||
           this.userMenuOpen
         ) {
+          return;
+        }
+        // the author started working before the welcome was ready: leave
+        // them to it. Not marked seen, so it opens on their next visit
+        if (this._authorIsBusy()) {
           return;
         }
         const merlinButton =

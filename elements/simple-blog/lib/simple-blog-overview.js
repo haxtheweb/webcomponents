@@ -30,7 +30,6 @@ class SimpleBlogOverview extends SimpleColors {
           display: block;
           outline: none;
           text-transform: none;
-          color-scheme: light dark;
         }
         div.card {
           box-shadow: var(--ddd-boxShadow-sm, 0 2px 6px rgba(0, 0, 0, 0.15));

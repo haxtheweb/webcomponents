@@ -862,7 +862,7 @@ export class HAXCMSUXStudyIndicator extends LitElement {
         z-index: 100001;
         font-family: var(--ddd-font-navigation, sans-serif);
         font-size: var(--hax-ui-font-size-sm, 14px);
-        color-scheme: light dark;
+        color-scheme: var(--hax-ui-color-scheme, inherit);
       }
       .pill {
         display: flex;

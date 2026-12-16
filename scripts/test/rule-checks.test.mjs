@@ -14,6 +14,7 @@ import {
   docsMissing,
   packageNameFindings,
   themeFindings,
+  colorSchemeFindings,
   countHaxcmsNamespace,
   countRedIncorrect,
   countUndeclaredTracking,
@@ -586,4 +587,41 @@ test("link-hrefs: a link property bound straight to href counts", () => {
   );
   assert.equal(countUnguardedLinkHrefs('<a href="${this._safeFileHref}">'), 0);
   assert.equal(countUnguardedLinkHrefs('<a href="${this.linkable}">'), 0);
+});
+
+test("color-scheme: an element inherits the page's scheme; themes and :root may set it", () => {
+  const element = `css\`
+    :host {
+      display: block;
+      color-scheme: light dark;
+    }\``;
+  assert.equal(colorSchemeFindings({ "elements/x/x.js": element }).length, 1);
+  assert.match(
+    colorSchemeFindings({ "elements/x/x.js": element })[0],
+    /^elements\/x\/x\.js:4: /,
+  );
+  // compact and reversed forms count too
+  assert.equal(
+    colorSchemeFindings({ "elements/x/x.js": "css`:host{color-scheme:dark light}`" }).length,
+    1,
+  );
+  // inherited, pinned, admin follower and custom property names are fine
+  for (const ok of [
+    "css`:host { display: block; }`",
+    "css`:host { color-scheme: only light; }`",
+    "css`:host { color-scheme: dark; }`",
+    "css`:host { color-scheme: var(--hax-ui-color-scheme, inherit); }`",
+    "css`body[hax-ui-theme='system'] { --hax-ui-color-scheme: light dark; }`",
+    "css`:root { color-scheme: light dark; }`",
+    "css`html { color-scheme: light dark; }`",
+  ])
+    assert.deepEqual(colorSchemeFindings({ "elements/x/x.js": ok }), [], ok);
+  // a theme may set it on its own host, directly or through a base class
+  const sources = {
+    "elements/t/lib/Base.js":
+      "export class Base extends HAXCMSLitElementTheme { static get styles() { return css`:host { color-scheme: light dark; }` } }",
+    "elements/t/t.js":
+      "class TTheme extends Base { static get styles() { return css`:host { color-scheme: light dark; }` } }",
+  };
+  assert.deepEqual(colorSchemeFindings(sources), []);
 });
