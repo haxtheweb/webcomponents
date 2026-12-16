@@ -473,25 +473,28 @@ describe("app-hax-darkmode-toggle", () => {
     expect(el.constructor.tag).to.equal("app-hax-darkmode-toggle");
   });
 
-  it("removes media query listener on disconnect", async () => {
+  it("follows the store, so the switch shows the mode in use", async () => {
+    const savedDarkMode = store.darkMode;
+    store.darkMode = true;
     const el = await fixture(
       html`<app-hax-darkmode-toggle></app-hax-darkmode-toggle>`,
     );
     await el.updateComplete;
-    expect(el.darkModeMediaQuery).to.exist;
-    expect(el._updateToggleState).to.be.a("function");
-    // Should not throw on disconnect
-    expect(() => el.disconnectedCallback()).to.not.throw();
+    expect(el.checked).to.be.true;
+    store.darkMode = false;
+    await el.updateComplete;
+    expect(el.checked).to.be.false;
+    store.darkMode = savedDarkMode;
   });
 
-  it("disables the toggle when the platform prefers dark mode", () => {
-    const el = document.createElement("app-hax-darkmode-toggle");
-    Object.defineProperty(el.darkModeMediaQuery, "matches", {
-      value: true,
-      configurable: true,
-    });
-    el._updateToggleState();
-    expect(el.disabled).to.be.true;
+  it("never locks the switch, so a dark device can still pick light", async () => {
+    const el = await fixture(
+      html`<app-hax-darkmode-toggle></app-hax-darkmode-toggle>`,
+    );
+    await el.updateComplete;
+    const btn = el.shadowRoot.querySelector(".darkmode-toggle-btn");
+    expect(el.disabled).to.be.false;
+    expect(btn.disabled).to.be.false;
   });
 
   it("syncs a checked change into the store on updated", () => {
