@@ -80,6 +80,7 @@
     "test:in-place-values": "node scripts/in-place-values-check.mjs",
     "test:contrast": "node scripts/contrast-check.mjs",
     "test:palette-roles": "node scripts/palette-roles-check.mjs",
+    "test:palette-markers": "node scripts/palette-marker-sweep.mjs",
     "design-system-report": "node scripts/design-system-report.mjs",
     "test:gallery-contrast": "node scripts/gallery-contrast-check.mjs",
     "test:gallery-audit": "node scripts/gallery-audit.mjs",
