@@ -970,14 +970,20 @@ describe("a11y-collapse tooltip interaction", () => {
     expect(tipDiv.classList.contains("fade-in-animation")).to.be.true;
   });
 
-  it("hides the tooltip instantly when unhovered during the entry animation", async () => {
+  it("hides the tooltip when unhovered during the entry animation", async () => {
     iconButton.dispatchEvent(new MouseEvent("mouseenter"));
     expect(tooltip._showing).to.be.true;
     iconButton.dispatchEvent(new MouseEvent("mouseleave"));
-    // the tooltip waits a moment so the pointer can reach it (WCAG 1.4.13)
+    // the tooltip waits a moment so the pointer can reach it (WCAG 1.4.13);
+    // by then the entry animation may have finished and the exit one run,
+    // so wait for the end state rather than for one path to it
     await waitUntil(() => !tooltip._showing, "tooltip closes after the grace");
-    expect(tipDiv.classList.contains("hidden")).to.be.true;
-    expect(tipDiv.classList.contains("fade-in-animation")).to.be.false;
+    await waitUntil(
+      () =>
+        tipDiv.classList.contains("hidden") &&
+        !tipDiv.classList.contains("fade-in-animation"),
+      "tooltip ends hidden",
+    );
   });
 
   it("plays the exit animation when unhovered after the entry animation finished", async () => {
