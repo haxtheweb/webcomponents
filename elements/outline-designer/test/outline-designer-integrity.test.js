@@ -652,6 +652,95 @@ describe("outline-designer data integrity", () => {
     });
   });
 
+  // haxtheweb/issues#3520: a page's name typed in the title field is kept
+  // when the field is left (a click on Save or anywhere), not only on Enter
+  describe("title edits end on blur", () => {
+    const editing = () =>
+      element.shadowRoot.querySelector('.label-edit[contenteditable="true"]');
+    const startEdit = async (id) => {
+      const label = element.shadowRoot.querySelector(
+        `[data-item-id="${id}"] .label.shown`,
+      );
+      element.editTitle({ target: label });
+      await settle(element);
+      return editing();
+    };
+
+    it("keeps the name typed into a new page when the field is left", async () => {
+      await element._addTop();
+      await settle(element);
+      const field = editing();
+      expect(field, "Add page opens the title field").to.exist;
+      field.textContent = "Typed name";
+      field.blur();
+      await settle(element);
+      const added = element.items.find((i) => i.new);
+      expect(added.title).to.equal("Typed name");
+      expect(editing()).to.equal(null);
+      await expectSound(element, original, "blur after naming a new page");
+    });
+
+    it("keeps a rename of an existing page on blur and marks it modified", async () => {
+      const field = await startEdit("B");
+      field.textContent = "B renamed";
+      field.blur();
+      await settle(element);
+      const b = element.items.find((i) => i.id === "B");
+      expect(b.title).to.equal("B renamed");
+      expect(b.modified).to.equal(true);
+    });
+
+    it("leaving the field without typing changes nothing", async () => {
+      const before = JSON.stringify(await saved(element));
+      const field = await startEdit("C");
+      field.blur();
+      await settle(element);
+      expect(JSON.stringify(await saved(element))).to.equal(before);
+      expect(element.items.find((i) => i.id === "C").modified).to.not.equal(
+        true,
+      );
+    });
+
+    it("an emptied field keeps the stored title", async () => {
+      const field = await startEdit("D");
+      field.textContent = "";
+      field.blur();
+      await settle(element);
+      expect(element.items.find((i) => i.id === "D").title).to.equal("D");
+    });
+
+    it("Escape still cancels, even with the blur that follows", async () => {
+      const field = await startEdit("E");
+      field.textContent = "Not kept";
+      field.dispatchEvent(
+        new KeyboardEvent("keydown", {
+          key: "Escape",
+          bubbles: true,
+          composed: true,
+        }),
+      );
+      field.blur();
+      await settle(element);
+      const e = element.items.find((i) => i.id === "E");
+      expect(e.title).to.equal("E");
+      expect(e.modified).to.not.equal(true);
+    });
+  });
+
+  // haxtheweb/issues#3520: after Save the outline reloads; a checked page
+  // that is no longer in the items is not counted as selected
+  describe("selection follows the items", () => {
+    it("drops selected ids that are gone when the items are replaced", async () => {
+      element.selectedPages = ["B", "temp-new-id"];
+      element.items = fixedItems();
+      await settle(element);
+      expect(element.selectedPages).to.deep.equal(["B"]);
+      element.items = fixedItems().filter((i) => i.id !== "B");
+      await settle(element);
+      expect(element.selectedPages).to.deep.equal([]);
+    });
+  });
+
   describe("sequences and round trips", () => {
     const sound = (context) => expectSound(element, original, context);
 
