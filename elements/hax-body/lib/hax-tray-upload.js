@@ -256,7 +256,13 @@ class HaxTrayUpload extends HaxUploadField {
             url: this.shadowRoot.querySelector("#url").value,
             name: file.name,
             type: file.type,
+            key: this._batchKey(file),
           });
+          // uploads finish in any order: the gallery keeps the order the
+          // files were dropped in (haxtheweb/issues#3542 D4)
+          if (this.__imageBatch.length >= this.__imageBatchTotal) {
+            this._orderImageBatch();
+          }
           if (
             this.__imageBatch.length >= this.__imageBatchTotal &&
             this.__imageBatchTarget &&
@@ -488,6 +494,46 @@ class HaxTrayUpload extends HaxUploadField {
     HAXStore.__mediaDropTarget = null;
   }
   /**
+   * What tells one dropped file from another: name and size (an upload
+   * item may wrap the File it came from)
+   * @param {File|Object} file
+   * @returns {string}
+   */
+  _batchKey(file) {
+    if (!file) {
+      return "";
+    }
+    const inner = file._file || file;
+    const size =
+      typeof inner.size === "number"
+        ? inner.size
+        : typeof file.size === "number"
+          ? file.size
+          : "";
+    return `${inner.name || file.name || ""}|${size}`;
+  }
+  /** put the uploaded batch back in the order its files were dropped in */
+  _orderImageBatch() {
+    const order = Array.isArray(this.__imageBatchOrder)
+      ? this.__imageBatchOrder
+      : [];
+    const used = new Set();
+    const rank = (item) => {
+      // the same name and size twice: each takes the next free place
+      for (let i = 0; i < order.length; i++) {
+        if (order[i] === item.key && !used.has(i)) {
+          used.add(i);
+          return i;
+        }
+      }
+      return order.length;
+    };
+    this.__imageBatch = this.__imageBatch
+      .map((item, at) => ({ item, at, rank: rank(item) }))
+      .sort((a, b) => a.rank - b.rank || a.at - b.at)
+      .map((entry) => entry.item);
+  }
+  /**
    * Several images dropped on an image-gallery: fill the drop's uploading
    * placeholder with the first and put the rest right after it, styled like
    * the gallery's other images, then let the gallery animate the last in.
@@ -683,6 +729,7 @@ class HaxTrayUpload extends HaxUploadField {
     if (imageFiles.length >= 2) {
       this.__imageBatchTotal = imageFiles.length;
       this.__imageBatch = [];
+      this.__imageBatchOrder = imageFiles.map((f) => this._batchKey(f));
       this.__imageBatchPlaceHolder = placeholder;
       // a page drop on a gallery (its uploading placeholder sits inside
       // it): the images join that gallery

@@ -179,7 +179,11 @@ describe("haxcms-site-admin Beta, Soon and mixed action bars", () => {
       shell.shadowRoot.querySelector('.ftr .bulk[data-action="delete"]')
         .disabled,
     ).to.equal(true);
-    expect(shell.shadowRoot.querySelector(".ftr .clear")).to.equal(null);
+    // Clear keeps its place, hidden and out of reach, so nothing shifts
+    const clear = shell.shadowRoot.querySelector(".ftr .clear");
+    expect(clear.disabled).to.equal(true);
+    expect(clear.classList.contains("idle")).to.equal(true);
+    expect(clear.getAttribute("aria-hidden")).to.equal("true");
   });
 
   it("an action with needsSelection false works with nothing selected, also folded on a phone", async () => {

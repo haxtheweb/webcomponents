@@ -48,6 +48,7 @@ export class AppHaxUserMenu extends I18NMixin(DDDSuper(LitElement)) {
     this.__boundDocumentPointerDown =
       this._handleDocumentPointerDown.bind(this);
     this.__boundDocumentFocusIn = this._handleDocumentFocusIn.bind(this);
+    this.__boundDocumentKeydown = this._handleDocumentKeydown.bind(this);
     this.addEventListener("keydown", this.__boundKeydownHandler);
   }
 
@@ -61,9 +62,17 @@ export class AppHaxUserMenu extends I18NMixin(DDDSuper(LitElement)) {
       "focusin",
       this.__boundDocumentFocusIn,
     );
+    globalThis.document.addEventListener(
+      "keydown",
+      this.__boundDocumentKeydown,
+    );
   }
 
   disconnectedCallback() {
+    globalThis.document.removeEventListener(
+      "keydown",
+      this.__boundDocumentKeydown,
+    );
     globalThis.document.removeEventListener(
       "pointerdown",
       this.__boundDocumentPointerDown,
@@ -422,6 +431,23 @@ export class AppHaxUserMenu extends I18NMixin(DDDSuper(LitElement)) {
    */
   _closeMenu() {
     this.isOpen = false;
+  }
+
+  /**
+   * Escape closes the open menu wherever focus is (a mouse can leave it on
+   * the page): haxtheweb/issues#3542 C8. Inside the menu _handleKeydown
+   * already answered it.
+   */
+  _handleDocumentKeydown(e) {
+    if (!this.isOpen || !e || e.key !== "Escape" || e.defaultPrevented) {
+      return;
+    }
+    const path = e.composedPath ? e.composedPath() : [];
+    if (path.indexOf(this) !== -1) {
+      return;
+    }
+    this._closeMenu();
+    this._focusToggle();
   }
 
   _handleDocumentPointerDown(e) {

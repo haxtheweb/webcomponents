@@ -317,6 +317,25 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
       { signal },
     );
     this.addEventListener("keydown", this._onKeydown);
+    // focus can rest on the page body while Site Settings is open (after a
+    // click on empty space): Escape still closes it then
+    globalThis.addEventListener(
+      "keydown",
+      (e) => {
+        const target = e.composedPath ? e.composedPath()[0] : e.target;
+        const doc = globalThis.document;
+        if (
+          e.key === "Escape" &&
+          !e.defaultPrevented &&
+          (target === doc.body || target === doc.documentElement) &&
+          this.isConnected &&
+          this.offsetParent !== null
+        ) {
+          this._onKeydown(e);
+        }
+      },
+      { signal },
+    );
     this.__keyboardFocus = false;
     this.addEventListener(
       "pointerdown",
@@ -843,7 +862,12 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
         (el.tagName === "INPUT" && type === "search") ||
         el.tagName === "SELECT" ||
         el.isContentEditable ||
-        el.getAttribute("aria-expanded") === "true" ||
+        // an open popup's trigger keeps Escape (it closes the popup); a
+        // disclosure such as Collapse menu does not, or Escape would never
+        // close Site Settings while it has focus
+        (el.getAttribute("aria-expanded") === "true" &&
+          el.hasAttribute("aria-haspopup") &&
+          el.getAttribute("aria-haspopup") !== "false") ||
         ["combobox", "menu", "listbox", "dialog", "alertdialog"].includes(
           el.getAttribute("role"),
         )
@@ -967,6 +991,10 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
       ...HaxUiAdminStyles,
       ...HaxUiAdminShell,
       css`
+        /* Clear with nothing selected: keeps its width, shows nothing */
+        .hax-ui-btn.clear.idle {
+          visibility: hidden;
+        }
         :host {
           display: block;
           box-sizing: border-box;
@@ -1768,62 +1796,64 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
 
   /** Clear and the bulk actions, folding into More on a narrow bar */
   _renderBulkGroup(count) {
-    return html`${
-      count
-        ? html`<button
-            type="button"
-            class="hax-ui-btn ghost clear"
-            @click="${() => this._callSection("clearSelection")}"
-          >
-            ${this.t.clearSelection}
-          </button>`
-        : nothing
-    }
-    ${
-      this._narrow &&
-      this._actions.length > 1 &&
-      !this._actions.every((action) => action.soon)
-        ? html`${this._renderBulk(this._actions[0], count)}
-            <div class="more-wrap">
-              <button
-                type="button"
-                class="hax-ui-btn more-btn"
-                aria-haspopup="true"
-                aria-expanded="${this._moreOpen ? "true" : "false"}"
-                aria-controls="more-actions"
-                aria-label="${this.t.moreActionsLabel}"
-                ?disabled="${
-                  !count &&
-                  !this._actions
-                    .slice(1)
-                    .some((action) => action.needsSelection === false)
-                }"
-                @click="${this._toggleMore}"
-              >
-                ${this.t.moreActions}
-                <simple-icon-lite
-                  icon="${HaxUiAdminIcons.chevron}"
-                  aria-hidden="true"
-                ></simple-icon-lite>
-              </button>
-              ${
-                this._moreOpen
-                  ? html`<div
-                      class="more-menu"
-                      id="more-actions"
-                      role="group"
-                      aria-label="${this.t.moreActionsLabel}"
-                      @keydown="${this._onMoreKeydown}"
-                    >
-                      ${this._actions
-                        .slice(1)
-                        .map((action) => this._renderBulk(action, count))}
-                    </div>`
-                  : nothing
-              }
-            </div>`
-        : this._actions.map((action) => this._renderBulk(action, count))
-    }`;
+    // Clear keeps its place with nothing selected (hidden, not removed), so
+    // picking a file does not move the other buttons under the pointer
+    // (haxtheweb/issues#3542 F1: aimed at Rotate, hit Scale)
+    return html`<button
+        type="button"
+        class="hax-ui-btn ghost clear ${count ? "" : "idle"}"
+        ?disabled="${!count}"
+        aria-hidden="${count ? "false" : "true"}"
+        tabindex="${count ? "0" : "-1"}"
+        @click="${() => this._callSection("clearSelection")}"
+      >
+        ${this.t.clearSelection}
+      </button>
+      ${
+        this._narrow &&
+        this._actions.length > 1 &&
+        !this._actions.every((action) => action.soon)
+          ? html`${this._renderBulk(this._actions[0], count)}
+              <div class="more-wrap">
+                <button
+                  type="button"
+                  class="hax-ui-btn more-btn"
+                  aria-haspopup="true"
+                  aria-expanded="${this._moreOpen ? "true" : "false"}"
+                  aria-controls="more-actions"
+                  aria-label="${this.t.moreActionsLabel}"
+                  ?disabled="${
+                    !count &&
+                    !this._actions
+                      .slice(1)
+                      .some((action) => action.needsSelection === false)
+                  }"
+                  @click="${this._toggleMore}"
+                >
+                  ${this.t.moreActions}
+                  <simple-icon-lite
+                    icon="${HaxUiAdminIcons.chevron}"
+                    aria-hidden="true"
+                  ></simple-icon-lite>
+                </button>
+                ${
+                  this._moreOpen
+                    ? html`<div
+                        class="more-menu"
+                        id="more-actions"
+                        role="group"
+                        aria-label="${this.t.moreActionsLabel}"
+                        @keydown="${this._onMoreKeydown}"
+                      >
+                        ${this._actions
+                          .slice(1)
+                          .map((action) => this._renderBulk(action, count))}
+                      </div>`
+                    : nothing
+                }
+              </div>`
+          : this._actions.map((action) => this._renderBulk(action, count))
+      }`;
   }
 
   _toggleMore() {

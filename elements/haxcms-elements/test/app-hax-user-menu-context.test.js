@@ -75,3 +75,21 @@ describe("haxcms-site-editor-ui user menu context", () => {
     expect(back.getAttribute("icon")).to.equal("hax:workbench");
   });
 });
+
+describe("app-hax-user-menu Escape", () => {
+  it("closes on Escape when focus is outside the menu", async () => {
+    // haxtheweb/issues#3542 C8: open, then Escape with focus on the page
+    const el = await fixture(html`<app-hax-user-menu></app-hax-user-menu>`);
+    el.isOpen = true;
+    await el.updateComplete;
+    globalThis.document.body.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: "Escape",
+        bubbles: true,
+        composed: true,
+      }),
+    );
+    await el.updateComplete;
+    expect(el.isOpen).to.equal(false);
+  });
+});
