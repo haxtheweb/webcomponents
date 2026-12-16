@@ -17,6 +17,7 @@ import {
   HaxConsent,
   consentServiceForUrl,
 } from "@haxtheweb/utils/lib/hax-consent.js";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 import { HaxConsentController } from "@haxtheweb/hax-consent-gate/lib/hax-consent-embeds.js";
 
 // whether a URL may be requested now: same origin, or its service allowed
@@ -472,7 +473,7 @@ class GithubPreview extends I18NMixin(
   _title() {
     if (this.ready && this.extended) {
       return html`<a
-          href="${this.url}/${this.org}"
+          href="${sanitizeURLValue(`${this.url}/${this.org}`, "")}"
           target="_blank"
           rel="noopener noreferrer"
           @click="${this._clickLink}"
@@ -480,7 +481,7 @@ class GithubPreview extends I18NMixin(
         >
         /
         <a
-          href="${this.url}/${this.org}/${this.repo}"
+          href="${sanitizeURLValue(`${this.url}/${this.org}/${this.repo}`, "")}"
           target="_blank"
           rel="noopener noreferrer"
           @click="${this._clickLink}"
@@ -573,7 +574,7 @@ class GithubPreview extends I18NMixin(
             ready && !this.extended
               ? html`<a
                   class="ddd-block-action open-link"
-                  href="${this.url}/${this.org}/${this.repo}"
+                  href="${sanitizeURLValue(`${this.url}/${this.org}/${this.repo}`, "")}"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="${openLabel}"

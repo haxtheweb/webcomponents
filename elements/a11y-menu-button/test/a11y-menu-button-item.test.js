@@ -26,6 +26,19 @@ describe("a11y-menu-button-item", () => {
     expect(button.hasAttribute("disabled")).to.equal(true);
   });
 
+  it("renders a script address as a button, never a link", async () => {
+    const el = await fixture(
+      html`<a11y-menu-button-item href="javascript:alert(1)"
+        >Unsafe</a11y-menu-button-item
+      >`,
+    );
+    await el.updateComplete;
+    expect(el.shadowRoot.querySelector("a") === null).to.equal(true);
+    expect(
+      el.shadowRoot.querySelector('button[role="menuitem"]') === null,
+    ).to.equal(false);
+  });
+
   it("renders as a link with disabled flags", async () => {
     const el = await fixture(
       html`<a11y-menu-button-item href="/link" disabled
