@@ -5110,12 +5110,21 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       sdStyle.removeProperty("--super-daemon-width");
       return;
     }
-    // never narrower than a usable field: on a phone the bar's field can be
-    // squeezed to an icon, and the popover drawn at that width was a sliver
-    const floor = Math.min(320, Math.max(0, globalThis.innerWidth - 16));
-    const width = Math.round(Math.max(rect.width, floor));
-    sdStyle.setProperty("--super-daemon-search-width", `${width}px`);
-    sdStyle.setProperty("--super-daemon-width", `${width}px`);
+    sdStyle.setProperty(
+      "--super-daemon-search-width",
+      `${Math.round(rect.width)}px`,
+    );
+    // on a narrow window (the 768px breakpoint super-daemon pins the
+    // popover to the window's edge at) the top bar field shrinks to an
+    // icon; the popover keeps a readable width there instead of matching
+    // it, so its results and hints are never cut off (WCAG 1.4.4, 1.4.10).
+    // Wider windows keep the popover exactly over the field.
+    const viewport = globalThis.innerWidth || 1024;
+    const readable = viewport <= 768 ? Math.min(360, viewport - 32) : 0;
+    sdStyle.setProperty(
+      "--super-daemon-width",
+      `${Math.round(Math.max(rect.width, readable))}px`,
+    );
   }
 
   rpgStartWalk() {

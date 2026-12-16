@@ -1151,6 +1151,12 @@ class VhsBlogTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
         vhs-blog-console retro-controller {
           zoom: 0.8;
         }
+        /* picked up, the pad grows enough that its smallest buttons (the
+           d-pad, Select, Start) clear 24px even through the 0.8 zoom
+           (WCAG 2.5.8) */
+        vhs-blog-console retro-controller {
+          --retro-controller-held-scale: 2.25;
+        }
         /* the controller is an easter egg drawn at miniature size; it is
            picked up (shown at a pressable size) before its buttons work,
            and on a touch screen it is not offered (WCAG 2.5.8) */
@@ -1218,7 +1224,9 @@ class VhsBlogTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
           display: flex;
           flex-direction: column;
           align-items: center;
-          overflow: hidden;
+          /* titles are sized to fit the case; text that still grows (larger
+             text spacing) runs past it rather than being cut (WCAG 1.4.12) */
+          overflow: visible;
           text-decoration: none;
           box-shadow:
             inset 2px 0 0 rgba(255, 255, 255, 0.18),
@@ -1387,7 +1395,9 @@ class VhsBlogTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
           text-transform: var(--vhs-case-transform);
           font-size: 20px;
           line-height: var(--ddd-lh-100, 1);
-          overflow: hidden;
+          /* fitted to the box; larger text spacing runs past rather than
+             being cut (WCAG 1.4.12) */
+          overflow: visible;
         }
         .fly .mouth {
           position: absolute;

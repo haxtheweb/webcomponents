@@ -495,9 +495,8 @@ export class MediaPlaylist extends SchemaBehaviors(
             var(--ddd-theme-default-coalyGray),
             var(--ddd-theme-default-white)
           );
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
+          /* titles wrap rather than end in an ellipsis (WCAG 1.4.12) */
+          overflow-wrap: anywhere;
         }
 
         .playlist-duration {

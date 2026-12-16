@@ -26,9 +26,7 @@
       "element": "ecosystem-theme",
       "path": "@haxtheweb/ecosystem-theme/ecosystem-theme.js",
       "name": "Ecosystem",
-      "variables": {
-        "network": "hax"
-      }
+      "variables": {}
     },
     "build": {
       "structure": "ecosystem-web",

@@ -161,7 +161,12 @@ class FillInTheBlanks extends MarkTheWords {
           border: none;
           border-bottom: var(--ddd-border-sm);
           border-style: var(--ddd-status-default-line);
-          border-color: var(--ddd-theme-default-limestoneGray);
+          /* the blank's underline reads at 3:1 or better in both schemes
+             (WCAG 1.4.11) */
+          border-color: light-dark(
+            var(--ddd-theme-default-slateGray),
+            var(--ddd-theme-default-limestoneGray)
+          );
           border-radius: var(--ddd-radius-xs) var(--ddd-radius-xs) 0 0;
           background-color: var(--ddd-status-answered-bg);
         }
@@ -172,7 +177,11 @@ class FillInTheBlanks extends MarkTheWords {
         .blank select {
           max-width: 100%;
           border: var(--ddd-border-xs);
-          border-color: var(--ddd-theme-default-limestoneGray);
+          /* 3:1 or better in both schemes (WCAG 1.4.11) */
+          border-color: light-dark(
+            var(--ddd-theme-default-slateGray),
+            var(--ddd-theme-default-limestoneGray)
+          );
           border-radius: var(--ddd-radius-rounded);
           background-color: var(--ddd-status-default-bg);
         }

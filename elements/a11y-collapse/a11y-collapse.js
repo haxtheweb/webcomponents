@@ -837,7 +837,7 @@ class A11yCollapse extends I18NMixin(DDD) {
       <button
         @click="${this._onClick}"
         @mouseenter="${this._showTooltip}"
-        @mouseleave="${this._hideTooltip}"
+        @mouseleave="${this._hideTooltipSoon}"
         @focus="${this._showTooltip}"
         @blur="${this._hideTooltip}"
         aria-controls="content"
@@ -935,6 +935,20 @@ class A11yCollapse extends I18NMixin(DDD) {
     const tip = this.shadowRoot.querySelector("simple-tooltip");
     if (tip) {
       tip.hide();
+    }
+  }
+  /**
+   * Leaving the heading waits a moment so the pointer can move onto the
+   * tooltip (WCAG 1.4.13); focus leaving still hides it at once
+   */
+  _hideTooltipSoon() {
+    const tip = this.shadowRoot.querySelector("simple-tooltip");
+    if (tip) {
+      if (typeof tip.hideSoon === "function") {
+        tip.hideSoon();
+      } else {
+        tip.hide();
+      }
     }
   }
   /**

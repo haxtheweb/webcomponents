@@ -172,7 +172,7 @@ export class A11yFootnote extends DDDSuper(I18NMixin(LitElement)) {
           aria-label="${this.t.footnote} ${this.number}"
           aria-describedby="${note ? "preview" : nothing}"
           @mouseenter="${this._showPreview}"
-          @mouseleave="${this._hidePreview}"
+          @mouseleave="${this._hidePreviewSoon}"
           @focus="${this._showPreview}"
           @blur="${this._hidePreview}"
           @keydown="${this._keydown}"
@@ -186,6 +186,8 @@ export class A11yFootnote extends DDDSuper(I18NMixin(LitElement)) {
               part="preview"
               role="tooltip"
               ?hidden="${!this._previewOpen}"
+              @mouseenter="${this._keepPreview}"
+              @mouseleave="${this._hidePreviewSoon}"
               >${note}</span
             >`
           : nothing
@@ -226,12 +228,55 @@ export class A11yFootnote extends DDDSuper(I18NMixin(LitElement)) {
   }
 
   _hidePreview() {
+    this._keepPreview();
     this._previewOpen = false;
+  }
+
+  /**
+   * Leaving the reference waits a moment before the preview closes, so the
+   * pointer can cross onto the preview to read or select it (WCAG 1.4.13)
+   */
+  _hidePreviewSoon() {
+    this._keepPreview();
+    this.__hideTimer = globalThis.setTimeout(() => this._hidePreview(), 300);
+  }
+
+  _keepPreview() {
+    if (this.__hideTimer) {
+      globalThis.clearTimeout(this.__hideTimer);
+      this.__hideTimer = null;
+    }
   }
 
   _keydown(e) {
     if (e.key === "Escape") {
       this._hidePreview();
+    }
+  }
+
+  /**
+   * Escape closes an open preview wherever focus is, including a preview
+   * opened by hovering with focus elsewhere (WCAG 1.4.13)
+   */
+  _documentKeydown(e) {
+    if (e.key === "Escape" && this._previewOpen) {
+      this._hidePreview();
+    }
+  }
+
+  updated(changedProperties) {
+    if (super.updated) {
+      super.updated(changedProperties);
+    }
+    if (changedProperties.has("_previewOpen")) {
+      if (!this.__boundDocumentKeydown) {
+        this.__boundDocumentKeydown = this._documentKeydown.bind(this);
+      }
+      if (this._previewOpen) {
+        globalThis.addEventListener("keydown", this.__boundDocumentKeydown);
+      } else {
+        globalThis.removeEventListener("keydown", this.__boundDocumentKeydown);
+      }
     }
   }
 
@@ -241,6 +286,10 @@ export class A11yFootnote extends DDDSuper(I18NMixin(LitElement)) {
   }
 
   disconnectedCallback() {
+    this._keepPreview();
+    if (this.__boundDocumentKeydown) {
+      globalThis.removeEventListener("keydown", this.__boundDocumentKeydown);
+    }
     A11yFootnotesManager.unregister(this);
     super.disconnectedCallback();
   }

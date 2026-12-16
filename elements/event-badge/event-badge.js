@@ -62,6 +62,12 @@ class EventBadge extends SimpleColors {
              pin color-scheme so UA dark-mode adjustments leave it alone */
           color-scheme: light;
         }
+        /* the name and details sit in fixed boxes in the drawing; text that
+           grows (larger text spacing) runs past the box instead of being
+           cut off (WCAG 1.4.12) */
+        foreignObject {
+          overflow: visible;
+        }
         :host([sepia]) {
           filter: sepia(1);
         }

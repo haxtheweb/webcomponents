@@ -434,6 +434,30 @@ Invariant (WCAG 2.2 SC 2.4.11): a control that gets keyboard focus on a HAXcms s
 - **Run locally**: `yarn test:focus-obscured` (`--themes a,b`, `--page <slug>`, `--tabs <n>`, `--json <file>`, `--shots <dir>` for a screenshot of each failure, `--motion` for smooth scrolling, `--shard i/n`, `--chrome <path>`). Outside requests are aborted. Exit 1 means a control was hidden.
 - **CI**: the `focus-obscured` workflow runs on pull requests touching themes, haxcms-elements, Merlin, app-hax or DDD, and weekly, split across four jobs.
 
+### VPAT criteria check
+
+Purpose: script the WCAG 2.2 A and AA criteria axe-core does not test, so HAX's accessibility conformance reports (VPAT 2.5Rev, haxtheweb/issues#3470 item 6) rest on results anyone can re-run, and are regenerated each release from them.
+
+- **Surfaces**: every theme in `lib/themes.json` on the haxcms-elements demo site, every HAX block on one page (the all-blocks page), and the HAXcms editor (the demo site in edit mode).
+- **What runs**, one invariant per criterion:
+  - 1.3.4: no style sheet shows, hides or rotates content by orientation.
+  - 1.4.4: at half the CSS width (200% zoom), no text is cut off that was whole before.
+  - 1.4.11: fields have a boundary, and icon-only buttons an icon, of 3:1 against what is around them, in light and dark.
+  - 1.4.12: with WCAG's text spacing applied in every shadow root, no text is cut off that was whole before.
+  - 1.4.13: a HAX tooltip shown on hover stays while the pointer moves onto it, and closes on Escape.
+  - 1.4.1: axe's `link-in-text-block` rule, which only runs when asked.
+  - 2.1.4: no single printable key, pressed outside a field, does anything.
+  - 2.2.2: animation and video running over 5 seconds with motion allowed are listed, for a person to confirm a pause control.
+  - 2.3.1: a screenshot sample finds no flash-sized area flashing more than three times a second. This is a screen, not a PEAT run.
+  - 2.4.5: each theme offers search, breadcrumbs, previous and next, or a site map besides its menu.
+  - 2.5.2: pressing a control and releasing the pointer away from it changes nothing.
+  - 3.2.1: Tab never opens a page, a dialog or edit mode.
+  - 3.2.2: changing a select, checkbox or radio never opens a page or a dialog.
+  - 3.3.1 and 3.3.3: question blocks are checked with nothing picked and with a wrong answer; the feedback text and what is announced are recorded.
+  - 4.1.3: toasts are live regions before their text arrives.
+- **Run locally**: `yarn test:vpat-criteria` (`--surfaces themes,blocks,editor`, `--themes a,b`, `--checks zoom,spacing,…`, `--json <file>`, `--shard i/n`, `--chrome <path>`, `--strict` to exit 1 on any finding). Outside requests are aborted.
+- **CI**: the `vpat-criteria` workflow runs weekly, on release tags and by hand, and keeps the JSON as a workflow artifact. It is report-only; a criterion moves into a blocking gate once its findings are fixed or baselined.
+
 ### Lerna
 
 This monorepo has configuration settings for lerna. Lerna is for the core team, but to bulk run commands against the monorepo consider things like `npx lerna run build` to run build against all elements. This is useful when getting ready to ship.

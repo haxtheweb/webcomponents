@@ -548,9 +548,9 @@ class BookTheme extends HAXCMSReadingSettingsMixin(
             font-family: var(--ddd-font-navigation);
             font-size: var(--ddd-font-size-xxs);
             font-weight: var(--ddd-font-weight-bold);
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
+            /* the page title wraps instead of ending in an ellipsis, so it
+               stays whole at 200% zoom (WCAG 1.4.4) */
+            overflow-wrap: anywhere;
           }
           .menu {
             position: fixed;

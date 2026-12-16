@@ -701,13 +701,12 @@ export class HaxmaTheme extends I18NMixin(
           transition: color 0.2s;
           padding: var(--ddd-spacing-1) 0;
           display: block;
-          overflow: hidden;
-          text-overflow: ellipsis;
-          white-space: nowrap;
+          /* page titles wrap rather than end in an ellipsis (WCAG 1.4.12) */
+          overflow-wrap: anywhere;
         }
 
         /* a logged-in person gets each page's title in place; the wrapper
-           keeps the grid cell and the link's ellipsis */
+           keeps the grid cell */
         .footer-page-grid haxcms-in-place[available] {
           display: block;
           min-width: 0;
