@@ -76,8 +76,6 @@
   "browseDocuments": "przeglądaj",
   "cancel": "Anuluj",
   "deleteChoose": "Usuń…",
-  "deleteManyConfirm": "Usunąć zaznaczone strony ({count})? Tej operacji nie można cofnąć.",
-  "deleteOneConfirm": "Usunąć „{title}”? Tej operacji nie można cofnąć.",
   "deletedPages": "Usunięte strony: {count}.",
   "deleting": "Usuwanie {done} z {count}…",
   "description": "Opis",

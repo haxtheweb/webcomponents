@@ -76,8 +76,6 @@
   "browseDocuments": "vinjari",
   "cancel": "Ghairi",
   "deleteChoose": "Futa…",
-  "deleteManyConfirm": "Ufute kurasa {count} zilizochaguliwa? Hili haliwezi kutenduliwa.",
-  "deleteOneConfirm": "Ufute “{title}”? Hili haliwezi kutenduliwa.",
   "deletedPages": "Kurasa {count} zimefutwa.",
   "deleting": "Inafuta {done} kati ya {count}…",
   "description": "Maelezo",

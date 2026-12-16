@@ -124,3 +124,85 @@ describe("theme module paths", () => {
     expect(() => themeModuleURL("https://example.com/theme.js")).to.throw();
   });
 });
+
+// Passes on three backends (Dec 16, 2026) found the save question
+// undercounting address changes: sub-pages of a moved page and renamed
+// pages were left out, and a page indented under a page that is then
+// deleted was counted though it ends up where it started.
+describe("Save outline counts every page whose address changes", () => {
+  let saved;
+  let dialog;
+  const site = (pathauto = true) => {
+    const m = manifest();
+    m.metadata.site.settings = { pathauto };
+    return m;
+  };
+  const rows = (changes = {}) =>
+    site().items.map((item) => ({ ...item, ...(changes[item.id] || {}) }));
+  before(() => {
+    saved = store.manifest;
+    dialog = globalThis.document.createElement("haxcms-outline-editor-dialog");
+  });
+  after(() => {
+    store.manifest = saved;
+  });
+  beforeEach(() => {
+    store.manifest = site();
+  });
+
+  it("counts the sub-pages of a page that moves", () => {
+    // "lesson" goes under "start": it and a, b, c all get new addresses
+    const text = dialog._formatMoveConsequences(
+      rows({ lesson: { parent: "start", modified: true } }),
+    );
+    expect(text).to.contain("4 pages get a new web address");
+  });
+
+  it("counts a renamed page and the pages under it", () => {
+    const text = dialog._formatMoveConsequences(
+      rows({ lesson: { title: "Lesson one", modified: true } }),
+    );
+    expect(text).to.contain("4 pages get a new web address");
+  });
+
+  it("counts a deleted page's sub-pages once, where they end up", () => {
+    const text = dialog._formatMoveConsequences(
+      rows({ lesson: { delete: true } }),
+    );
+    expect(text).to.contain("3 sub-pages of deleted pages move up a level");
+    expect(text).to.contain("3 pages get a new web address");
+  });
+
+  it("leaves out a page that ends up where it started", () => {
+    // "start" is indented under "lesson", then "lesson" is deleted
+    const text = dialog._formatMoveConsequences(
+      rows({
+        start: { parent: "lesson", modified: true },
+        lesson: { delete: true },
+      }),
+    );
+    expect(text).to.contain("4 sub-pages of deleted pages move up a level");
+    expect(text).to.contain("3 pages get a new web address");
+  });
+
+  it("leaves out a page that sets its own address", () => {
+    const text = dialog._formatMoveConsequences(
+      rows({
+        a: {
+          title: "A renamed",
+          modified: true,
+          metadata: { overridePathauto: true },
+        },
+      }),
+    );
+    expect(text).to.equal("");
+  });
+
+  it("counts none when the site does not name addresses", () => {
+    store.manifest = site(false);
+    const text = dialog._formatMoveConsequences(
+      rows({ lesson: { parent: "start", modified: true } }),
+    );
+    expect(text).to.equal("");
+  });
+});

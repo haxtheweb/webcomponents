@@ -76,8 +76,6 @@
   "browseDocuments": "ಬ್ರೌಸ್ ಮಾಡಿ",
   "cancel": "ರದ್ದುಮಾಡಿ",
   "deleteChoose": "ಅಳಿಸಿ…",
-  "deleteManyConfirm": "ಆಯ್ಕೆಮಾಡಿದ {count} ಪುಟಗಳನ್ನು ಅಳಿಸಬೇಕೇ? ಇದನ್ನು ರದ್ದುಗೊಳಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.",
-  "deleteOneConfirm": "“{title}” ಅಳಿಸಬೇಕೇ? ಇದನ್ನು ರದ್ದುಗೊಳಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.",
   "deletedPages": "{count} ಪುಟಗಳನ್ನು ಅಳಿಸಲಾಗಿದೆ.",
   "deleting": "{count} ರಲ್ಲಿ {done} ಅಳಿಸಲಾಗುತ್ತಿದೆ…",
   "description": "ವಿವರಣೆ",

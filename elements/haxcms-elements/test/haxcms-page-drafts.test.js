@@ -12,6 +12,7 @@ import {
   clearAllPageDrafts,
   pageDraftsToResume,
   isBlankPageHTML,
+  pageDraftDiffers,
 } from "../lib/core/utils/HAXCMSPageDrafts.js";
 import { saveUnsavedWork } from "@haxtheweb/utils/lib/data-loss-trap.js";
 
@@ -75,6 +76,20 @@ describe("HAXCMSPageDrafts", () => {
     body.edit('<p data-hax-active="" data-hax-keyboard-focus="">saved</p>');
     await flushPageDraft();
     expect(await readPageDraft("site", "item-1")).to.equal(null);
+  });
+
+  it("says whether the page differs from what was saved, whatever the undo history holds", () => {
+    // opening a page adds undo history while the editor draws it: "Leave
+    // site?" asks from the content instead (haxtheweb/issues#3540)
+    expect(pageDraftDiffers()).to.equal(null);
+    body = fakeBody("<p>saved</p>");
+    startPageDraft({ siteName: "site", item, body, idleMs: 100000 });
+    body.edit('<p data-hax-active="" contenteditable="true">saved</p>');
+    expect(pageDraftDiffers()).to.equal(false);
+    body.edit("<p>saved and more</p>");
+    expect(pageDraftDiffers()).to.equal(true);
+    stopPageDraft();
+    expect(pageDraftDiffers()).to.equal(null);
   });
 
   it("keeps nothing for a new page that is still blank (haxtheweb/issues#3508)", async () => {

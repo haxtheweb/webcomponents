@@ -76,8 +76,6 @@
   "browseDocuments": "រុករក",
   "cancel": "បោះបង់",
   "deleteChoose": "លុប…",
-  "deleteManyConfirm": "លុបទំព័រដែលបានជ្រើស {count}? សកម្មភាពនេះមិនអាចត្រឡប់វិញបានទេ។",
-  "deleteOneConfirm": "លុប “{title}”? សកម្មភាពនេះមិនអាចត្រឡប់វិញបានទេ។",
   "deletedPages": "បានលុប {count} ទំព័រ។",
   "deleting": "កំពុងលុប {done} ក្នុងចំណោម {count}…",
   "description": "ការពិពណ៌នា",

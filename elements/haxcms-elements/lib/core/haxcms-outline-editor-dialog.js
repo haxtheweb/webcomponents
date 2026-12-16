@@ -485,8 +485,8 @@ class HAXCMSOutlineEditorDialog extends HaxcmsAdminSectionMixin(
   }
   /**
    * What a save does beyond the listed changes: a deleted page's sub-pages
-   * move up a level (the backends keep them), and a page under a new parent
-   * gets a new address, since a slug follows its parent.
+   * move up a level (the backends keep them), and every page whose address
+   * the save rebuilds is counted: renamed, moved, or under a page that is.
    * @param {Array} items the outline's items as it would save them
    * @returns {string}
    */
@@ -500,11 +500,69 @@ class HAXCMSOutlineEditorDialog extends HaxcmsAdminSectionMixin(
         ? store.manifest.items
         : [];
     manifestItems.forEach((item) => {
-      saved[item.id] = item.parent || null;
+      saved[item.id] = {
+        parent: item.parent || null,
+        title: String(item.title == null ? "" : item.title).trim(),
+      };
+    });
+    const byId = {};
+    items.forEach((item) => {
+      if (item && item.id) {
+        byId[item.id] = item;
+      }
     });
     const deleted = new Set(
       items.filter((item) => item && item.delete).map((item) => item.id),
     );
+    // where a page ends up: a deleted parent's sub-pages move up to the
+    // nearest page above it that stays
+    const parentAfterSave = (item) => {
+      let parent = item.parent || null;
+      const seen = new Set();
+      while (parent !== null && deleted.has(parent) && !seen.has(parent)) {
+        seen.add(parent);
+        parent = byId[parent] ? byId[parent].parent || null : null;
+      }
+      return parent;
+    };
+    // the backends rebuild an address from the title and the pages above it
+    // when the site names addresses for you (pathauto) and the page has not
+    // set its own: a rename, a move, or either on a page above changes it
+    const settings =
+      store.manifest &&
+      store.manifest.metadata &&
+      store.manifest.metadata.site &&
+      store.manifest.metadata.site.settings
+        ? store.manifest.metadata.site.settings
+        : {};
+    const pathauto = settings.pathauto === true;
+    const readdressedById = {};
+    const isReaddressed = (item, trail = new Set()) => {
+      if (!item || item.delete || item.new || !(item.id in saved)) {
+        return false;
+      }
+      if (item.id in readdressedById) {
+        return readdressedById[item.id];
+      }
+      if (trail.has(item.id)) {
+        return false;
+      }
+      trail.add(item.id);
+      let changes = false;
+      if (
+        pathauto &&
+        !(item.metadata && item.metadata.overridePathauto === true)
+      ) {
+        const parent = parentAfterSave(item);
+        changes =
+          parent !== saved[item.id].parent ||
+          String(item.title == null ? "" : item.title).trim() !==
+            saved[item.id].title ||
+          (parent !== null && isReaddressed(byId[parent], trail));
+      }
+      readdressedById[item.id] = changes;
+      return changes;
+    };
     let movesUp = 0;
     let readdressed = 0;
     items.forEach((item) => {
@@ -512,11 +570,10 @@ class HAXCMSOutlineEditorDialog extends HaxcmsAdminSectionMixin(
         return;
       }
       const parent = item.parent || null;
-      const orphaned = parent !== null && deleted.has(parent);
-      if (orphaned) {
+      if (parent !== null && deleted.has(parent)) {
         movesUp++;
       }
-      if (orphaned || parent !== saved[item.id]) {
+      if (isReaddressed(item)) {
         readdressed++;
       }
     });

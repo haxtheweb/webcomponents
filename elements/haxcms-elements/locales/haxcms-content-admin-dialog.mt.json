@@ -76,8 +76,6 @@
   "browseDocuments": "fittex",
   "cancel": "Ikkanċella",
   "deleteChoose": "Ħassar…",
-  "deleteManyConfirm": "Tħassar {count} paġni magħżula? Dan ma jistax jitreġġa' lura.",
-  "deleteOneConfirm": "Tħassar “{title}”? Dan ma jistax jitreġġa' lura.",
   "deletedPages": "Tħassru {count} paġni.",
   "deleting": "Qed jitħassru {done} minn {count}…",
   "description": "Deskrizzjoni",

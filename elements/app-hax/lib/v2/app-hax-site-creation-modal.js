@@ -929,7 +929,17 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
           ? e.target.value
           : "";
     this.siteName = this._sanitizeNameForUrl(value);
-    this.validateSiteName();
+    // the field reports its empty starting value as it renders: "Site name
+    // is required" waits until something was typed (and then cleared), or
+    // Create is pressed
+    if (this.siteName !== "") {
+      this.__nameTyped = true;
+    }
+    if (this.siteName === "" && !this.__nameTyped) {
+      this.errorMessage = "";
+    } else {
+      this.validateSiteName();
+    }
     this._syncUrlNameParam();
   }
 
@@ -1056,6 +1066,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
     this.currentStep = 1;
     this.siteName = "";
     this.__defaultSiteName = "";
+    this.__nameTyped = false;
     this.errorMessage = "";
     this.showConfetti = false;
     this.isCreating = false;
@@ -1096,6 +1107,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
     this.currentStep = 1;
     this.siteName = "";
     this.__defaultSiteName = "";
+    this.__nameTyped = false;
     this.errorMessage = "";
     this.showConfetti = false;
     this.isCreating = false;

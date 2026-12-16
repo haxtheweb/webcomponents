@@ -76,8 +76,6 @@
   "browseDocuments": "barbaadi",
   "cancel": "Haqi",
   "deleteChoose": "Balleessi…",
-  "deleteManyConfirm": "Fuulota filataman {count} balleessitaa? Kun deebi'uu hin danda'u.",
-  "deleteOneConfirm": "“{title}” balleessitaa? Kun deebi'uu hin danda'u.",
   "deletedPages": "Fuulonni {count} balleeffamaniiru.",
   "deleting": "{count} keessaa {done} balleessaa jira…",
   "description": "Ibsa",

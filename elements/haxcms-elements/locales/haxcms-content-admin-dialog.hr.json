@@ -76,8 +76,6 @@
   "browseDocuments": "pregledajte",
   "cancel": "Odustani",
   "deleteChoose": "Izbriši…",
-  "deleteManyConfirm": "Izbrisati odabrane stranice ({count})? To se ne može poništiti.",
-  "deleteOneConfirm": "Izbrisati „{title}”? To se ne može poništiti.",
   "deletedPages": "Izbrisane stranice: {count}.",
   "deleting": "Brisanje {done} od {count}…",
   "description": "Opis",

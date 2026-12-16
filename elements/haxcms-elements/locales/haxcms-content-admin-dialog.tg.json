@@ -76,8 +76,6 @@
   "browseDocuments": "интихоб кунед",
   "cancel": "Бекор кардан",
   "deleteChoose": "Нест кардан…",
-  "deleteManyConfirm": "{count} саҳифаи интихобшуда нест карда шавад? Инро бекор кардан мумкин нест.",
-  "deleteOneConfirm": "«{title}» нест карда шавад? Инро бекор кардан мумкин нест.",
   "deletedPages": "{count} саҳифа нест карда шуд.",
   "deleting": "Нест кардани {done} аз {count}…",
   "description": "Тавсиф",

@@ -76,8 +76,6 @@
   "browseDocuments": "مرور",
   "cancel": "لغو",
   "deleteChoose": "حذف…",
-  "deleteManyConfirm": "{count} صفحهٔ انتخاب‌شده حذف شوند؟ این کار قابل بازگشت نیست.",
-  "deleteOneConfirm": "«{title}» حذف شود؟ این کار قابل بازگشت نیست.",
   "deletedPages": "{count} صفحه حذف شد.",
   "deleting": "در حال حذف {done} از {count}…",
   "description": "توضیحات",

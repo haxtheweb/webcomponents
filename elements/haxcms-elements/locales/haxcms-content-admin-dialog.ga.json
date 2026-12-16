@@ -76,8 +76,6 @@
   "browseDocuments": "brabhsáil",
   "cancel": "Cealaigh",
   "deleteChoose": "Scrios…",
-  "deleteManyConfirm": "An bhfuil tú ag iarraidh {count} leathanach roghnaithe a scriosadh? Ní féidir é seo a chealú.",
-  "deleteOneConfirm": "An bhfuil tú ag iarraidh “{title}” a scriosadh? Ní féidir é seo a chealú.",
   "deletedPages": "Scriosadh {count} leathanach.",
   "deleting": "{done} as {count} á scriosadh…",
   "description": "Cur síos",

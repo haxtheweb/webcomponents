@@ -76,8 +76,6 @@
   "browseDocuments": "semak imbas",
   "cancel": "Batal",
   "deleteChoose": "Padam…",
-  "deleteManyConfirm": "Padam {count} halaman yang dipilih? Tindakan ini tidak boleh dibuat asal.",
-  "deleteOneConfirm": "Padam “{title}”? Tindakan ini tidak boleh dibuat asal.",
   "deletedPages": "{count} halaman dipadam.",
   "deleting": "Memadam {done} daripada {count}…",
   "description": "Keterangan",

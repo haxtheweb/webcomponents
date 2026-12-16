@@ -76,8 +76,6 @@
   "browseDocuments": "maskay",
   "cancel": "Saqiy",
   "deleteChoose": "Pichay…",
-  "deleteManyConfirm": "{count} akllasqa panqakunata pichanachu? Kayqa manam kutichiyta atikunchu.",
-  "deleteOneConfirm": "“{title}” pichanachu? Kayqa manam kutichiyta atikunchu.",
   "deletedPages": "{count} panqakuna pichasqa.",
   "deleting": "Pichachkan {done} {count} manta…",
   "description": "Willakuy",

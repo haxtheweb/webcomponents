@@ -76,8 +76,6 @@
   "browseDocuments": "explorar",
   "cancel": "Cancelar",
   "deleteChoose": "Eliminar…",
-  "deleteManyConfirm": "Eliminar {count} páxinas seleccionadas? Isto non se pode desfacer.",
-  "deleteOneConfirm": "Eliminar “{title}”? Isto non se pode desfacer.",
   "deletedPages": "Elimináronse {count} páxinas.",
   "deleting": "Eliminando {done} de {count}…",
   "description": "Descrición",

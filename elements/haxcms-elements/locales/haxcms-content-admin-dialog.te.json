@@ -76,8 +76,6 @@
   "browseDocuments": "బ్రౌజ్ చేయండి",
   "cancel": "రద్దు చేయి",
   "deleteChoose": "తొలగించు…",
-  "deleteManyConfirm": "ఎంచుకున్న {count} పేజీలను తొలగించాలా? దీన్ని రద్దు చేయలేరు.",
-  "deleteOneConfirm": "“{title}” ను తొలగించాలా? దీన్ని రద్దు చేయలేరు.",
   "deletedPages": "{count} పేజీలు తొలగించబడ్డాయి.",
   "deleting": "{count} లో {done} తొలగిస్తోంది…",
   "description": "వివరణ",

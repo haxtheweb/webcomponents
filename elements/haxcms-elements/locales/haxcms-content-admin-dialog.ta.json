@@ -76,8 +76,6 @@
   "browseDocuments": "உலாவுக",
   "cancel": "ரத்துசெய்",
   "deleteChoose": "நீக்கு…",
-  "deleteManyConfirm": "தேர்ந்தெடுத்த {count} பக்கங்களை நீக்கவா? இதைச் செயல்தவிர்க்க முடியாது.",
-  "deleteOneConfirm": "“{title}” ஐ நீக்கவா? இதைச் செயல்தவிர்க்க முடியாது.",
   "deletedPages": "{count} பக்கங்கள் நீக்கப்பட்டன.",
   "deleting": "{count} இல் {done} நீக்கப்படுகிறது…",
   "description": "விளக்கம்",

@@ -76,8 +76,6 @@
   "browseDocuments": "tanlang",
   "cancel": "Bekor qilish",
   "deleteChoose": "Oʻchirish…",
-  "deleteManyConfirm": "Tanlangan {count} ta sahifa oʻchirilsinmi? Buni ortga qaytarib boʻlmaydi.",
-  "deleteOneConfirm": "“{title}” oʻchirilsinmi? Buni ortga qaytarib boʻlmaydi.",
   "deletedPages": "{count} ta sahifa oʻchirildi.",
   "deleting": "{count} tadan {done} tasi oʻchirilmoqda…",
   "description": "Tavsif",

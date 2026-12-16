@@ -76,8 +76,6 @@
   "browseDocuments": "浏览",
   "cancel": "取消",
   "deleteChoose": "删脱…",
-  "deleteManyConfirm": "删脱选中个 {count} 只页面？搿个勿好撤销。",
-  "deleteOneConfirm": "删脱「{title}」？搿个勿好撤销。",
   "deletedPages": "删脱了 {count} 只页面。",
   "deleting": "辣删 {done}/{count}…",
   "description": "描述",

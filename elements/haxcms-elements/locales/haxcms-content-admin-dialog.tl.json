@@ -76,8 +76,6 @@
   "browseDocuments": "mag-browse",
   "cancel": "Kanselahin",
   "deleteChoose": "Burahin…",
-  "deleteManyConfirm": "Burahin ang {count} napiling pahina? Hindi na ito maibabalik.",
-  "deleteOneConfirm": "Burahin ang “{title}”? Hindi na ito maibabalik.",
   "deletedPages": "Nabura ang {count} pahina.",
   "deleting": "Binubura ang {done} sa {count}…",
   "description": "Paglalarawan",

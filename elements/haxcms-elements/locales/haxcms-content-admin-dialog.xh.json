@@ -76,8 +76,6 @@
   "browseDocuments": "phequlula",
   "cancel": "Rhoxisa",
   "deleteChoose": "Cima…",
-  "deleteManyConfirm": "Cima amaphepha akhethiweyo angu-{count}? Oku akunakubuyiselwa umva.",
-  "deleteOneConfirm": "Cima “{title}”? Oku akunakubuyiselwa umva.",
   "deletedPages": "Kucinywe amaphepha angu-{count}.",
   "deleting": "Kucinywa {done} kwangu-{count}…",
   "description": "Inkcazelo",

@@ -84,5 +84,12 @@
   "pageHiddenInMenu": "Page hidden from the menu",
   "pageShownInMenu": "Page shown in the menu",
   "pageDetailsSaved": "Page details saved",
-  "siteDetailsSaved": "Site details saved"
+  "siteDetailsSaved": "Site details saved",
+  "discardKeptEdits": "Discard edits",
+  "keepKeptEdits": "Keep them",
+  "discardKeptEditsTitle": "Discard unsaved edits?",
+  "discardKeptEditsMessage": "The edits this browser kept for {title} will be removed. The saved page stays as it is.",
+  "keptEditsDiscarded": "Discarded the unsaved edits to {title}",
+  "pageNotSaved": "This page was not saved: the server could not save it. Your edits are kept in this browser.",
+  "pageNotSavedReason": "This page was not saved: {reason} Your edits are kept in this browser."
 }

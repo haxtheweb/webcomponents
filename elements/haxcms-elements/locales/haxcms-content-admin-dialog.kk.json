@@ -76,8 +76,6 @@
   "browseDocuments": "шолу",
   "cancel": "Бас тарту",
   "deleteChoose": "Жою…",
-  "deleteManyConfirm": "Таңдалған {count} бетті жою керек пе? Мұны болдырмау мүмкін емес.",
-  "deleteOneConfirm": "«{title}» жою керек пе? Мұны болдырмау мүмкін емес.",
   "deletedPages": "{count} бет жойылды.",
   "deleting": "{count} ішінен {done} жойылуда…",
   "description": "Сипаттама",

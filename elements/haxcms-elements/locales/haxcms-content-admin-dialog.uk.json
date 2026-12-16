@@ -76,8 +76,6 @@
   "browseDocuments": "виберіть",
   "cancel": "Скасувати",
   "deleteChoose": "Видалити…",
-  "deleteManyConfirm": "Видалити вибрані сторінки ({count})? Цю дію не можна скасувати.",
-  "deleteOneConfirm": "Видалити «{title}»? Цю дію не можна скасувати.",
   "deletedPages": "Видалено сторінок: {count}.",
   "deleting": "Видалення {done} з {count}…",
   "description": "Опис",

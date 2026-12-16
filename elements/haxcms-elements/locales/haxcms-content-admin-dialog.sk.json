@@ -76,8 +76,6 @@
   "browseDocuments": "prehľadávať",
   "cancel": "Zrušiť",
   "deleteChoose": "Odstrániť…",
-  "deleteManyConfirm": "Odstrániť vybrané stránky ({count})? Túto akciu nie je možné vrátiť späť.",
-  "deleteOneConfirm": "Odstrániť „{title}“? Túto akciu nie je možné vrátiť späť.",
   "deletedPages": "Odstránené stránky: {count}.",
   "deleting": "Odstraňuje sa {done} z {count}…",
   "description": "Popis",

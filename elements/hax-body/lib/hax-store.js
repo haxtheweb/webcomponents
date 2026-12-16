@@ -3018,6 +3018,14 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
    * ask "Leave site?" (an editor with no undo history to read still asks).
    */
   _hasUnsavedEdits() {
+    // whoever keeps the page's saved copy (HAXcms) knows best: its answer
+    // compares the content, which opening the page does not change
+    if (typeof this.hasUnsavedEditsCheck === "function") {
+      const answer = this.hasUnsavedEditsCheck();
+      if (typeof answer === "boolean") {
+        return answer;
+      }
+    }
     const body = this.activeHaxBody;
     if (
       body &&

@@ -76,8 +76,6 @@
   "browseDocuments": "ब्राउज गर्नुहोस्",
   "cancel": "रद्द गर्नुहोस्",
   "deleteChoose": "मेटाउनुहोस्…",
-  "deleteManyConfirm": "चयन गरिएका {count} पृष्ठ मेटाउने? यो पूर्ववत् गर्न सकिँदैन।",
-  "deleteOneConfirm": "“{title}” मेटाउने? यो पूर्ववत् गर्न सकिँदैन।",
   "deletedPages": "{count} पृष्ठ मेटाइयो।",
   "deleting": "{count} मध्ये {done} मेटाउँदै…",
   "description": "विवरण",

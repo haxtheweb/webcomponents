@@ -76,8 +76,6 @@
   "browseDocuments": "ያስሱ",
   "cancel": "ሰርዝ",
   "deleteChoose": "ሰርዝ…",
-  "deleteManyConfirm": "{count} የተመረጡ ገጾች ይሰረዙ? ይህ ሊቀለበስ አይችልም።",
-  "deleteOneConfirm": "«{title}» ይሰረዝ? ይህ ሊቀለበስ አይችልም።",
   "deletedPages": "{count} ገጾች ተሰርዘዋል።",
   "deleting": "ከ{count} {done} በመሰረዝ ላይ…",
   "description": "መግለጫ",

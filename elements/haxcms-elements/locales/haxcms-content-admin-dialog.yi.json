@@ -76,8 +76,6 @@
   "browseDocuments": "דורכקוקן",
   "cancel": "באָטל מאַכן",
   "deleteChoose": "אויסמעקן…",
-  "deleteManyConfirm": "אויסמעקן {count} אויסגעקליבענע בלעטער? מע קען דאָס נישט צוריקמאַכן.",
-  "deleteOneConfirm": "אויסמעקן „{title}“? מע קען דאָס נישט צוריקמאַכן.",
   "deletedPages": "{count} בלעטער אויסגעמעקט.",
   "deleting": "מעקט אויס {done} פֿון {count}…",
   "description": "באַשרײַבונג",

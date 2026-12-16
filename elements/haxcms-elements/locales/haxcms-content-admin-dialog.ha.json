@@ -76,8 +76,6 @@
   "browseDocuments": "bincika",
   "cancel": "Soke",
   "deleteChoose": "Share…",
-  "deleteManyConfirm": "Share shafuka {count} da aka zaɓa? Ba za a iya soke wannan ba.",
-  "deleteOneConfirm": "Share “{title}”? Ba za a iya soke wannan ba.",
   "deletedPages": "An share shafuka {count}.",
   "deleting": "Ana share {done} daga {count}…",
   "description": "Bayani",

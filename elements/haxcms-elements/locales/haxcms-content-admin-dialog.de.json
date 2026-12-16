@@ -76,8 +76,6 @@
   "browseDocuments": "durchsuchen",
   "cancel": "Abbrechen",
   "deleteChoose": "Löschen…",
-  "deleteManyConfirm": "{count} ausgewählte Seiten löschen? Dies kann nicht rückgängig gemacht werden.",
-  "deleteOneConfirm": "„{title}“ löschen? Dies kann nicht rückgängig gemacht werden.",
   "deletedPages": "{count} Seiten gelöscht.",
   "deleting": "{done} von {count} werden gelöscht…",
   "description": "Beschreibung",

@@ -76,8 +76,6 @@
   "browseDocuments": "прегледайте",
   "cancel": "Отказ",
   "deleteChoose": "Изтриване…",
-  "deleteManyConfirm": "Да се изтрият ли {count} избрани страници? Това не може да бъде отменено.",
-  "deleteOneConfirm": "Да се изтрие ли „{title}“? Това не може да бъде отменено.",
   "deletedPages": "Изтрити са {count} страници.",
   "deleting": "Изтриване на {done} от {count}…",
   "description": "Описание",

@@ -121,6 +121,12 @@ export class AppHaxSearchResults extends I18NMixin(SimpleColors) {
           position: relative;
         }
 
+        /* nothing to page through with 0 or 1 card */
+        .scroll-left[hidden],
+        .scroll-right[hidden] {
+          display: none;
+        }
+
         /* tray pager: 32px outlined icon buttons, as in the admin layer */
         .scroll-left,
         .scroll-right {
@@ -446,6 +452,7 @@ export class AppHaxSearchResults extends I18NMixin(SimpleColors) {
           class="scroll-left"
           @click="${this.scrollLeft}"
           ?disabled="${this.isAtStart || this.totalItems <= 1}"
+          ?hidden="${this.totalItems <= 1}"
           aria-label="${this.t.previousSites}"
           aria-describedby="scroll-left-desc"
         >
@@ -521,9 +528,8 @@ export class AppHaxSearchResults extends I18NMixin(SimpleColors) {
             ? html`<div id="noResult" role="status" aria-live="polite">
                 ${
                   this.searchTerm !== ""
-                    ? html`${this.t.noResults}<strong
-                          >"${this.searchTerm}"</strong
-                        >`
+                    ? html`${this.t.noResults}
+                        <strong>"${this.searchTerm}"</strong>`
                     : this.archived
                       ? this.t.noArchivedSites
                       : this.t.noResultsCreateNewSite
@@ -539,6 +545,7 @@ export class AppHaxSearchResults extends I18NMixin(SimpleColors) {
           class="scroll-right"
           @click="${this.scrollRight}"
           ?disabled="${this.isAtEnd || this.totalItems <= 1}"
+          ?hidden="${this.totalItems <= 1}"
           aria-label="${this.t.nextSites}"
           aria-describedby="scroll-right-desc"
         >

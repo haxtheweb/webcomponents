@@ -76,8 +76,6 @@
   "browseDocuments": "naršykite",
   "cancel": "Atšaukti",
   "deleteChoose": "Ištrinti…",
-  "deleteManyConfirm": "Ištrinti pasirinktus puslapius ({count})? Šio veiksmo anuliuoti negalima.",
-  "deleteOneConfirm": "Ištrinti „{title}“? Šio veiksmo anuliuoti negalima.",
   "deletedPages": "Ištrinta puslapių: {count}.",
   "deleting": "Trinama {done} iš {count}…",
   "description": "Aprašas",
