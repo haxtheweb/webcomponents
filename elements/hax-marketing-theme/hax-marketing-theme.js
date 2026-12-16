@@ -29,6 +29,7 @@ import {
 } from "@haxtheweb/hax-network-bar/lib/hax-traveler-era.js";
 import { siteGoggles } from "@haxtheweb/haxcms-elements/lib/core/ui/haxcms-goggles-site.js";
 import { applyFromStore } from "@haxtheweb/haxcms-elements/lib/core/utils/storeApply.js";
+import { siteWantsNetworkBar } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
 
 /**
@@ -65,8 +66,8 @@ class HaxMarketingTheme extends HAXCMSThemeParts(
     return "hax-marketing-theme";
   }
   /**
-   * Draws the HAX network bar in its own markup (theme variable network:
-   * "hax"), so the platform doesn't put another one above it.
+   * Draws the HAX network bar in its own markup (when the site shows it:
+   * siteWantsNetworkBar), so the platform doesn't put another one above it.
    */
   static get drawsNetworkBar() {
     return true;
@@ -83,6 +84,7 @@ class HaxMarketingTheme extends HAXCMSThemeParts(
     this.activeId = null;
     this.activeDescription = "";
     this._vars = {};
+    this._networkBar = false;
     this._title = "";
     this._logo = "";
     this._menu = "";
@@ -147,6 +149,8 @@ class HaxMarketingTheme extends HAXCMSThemeParts(
       _items: { type: Array },
       _all: { type: Array },
       _vars: { type: Object },
+      /** the site shows the HAX network bar (siteWantsNetworkBar) */
+      _networkBar: { type: Boolean },
       _title: { type: String },
       _logo: { type: String },
       _menu: { type: String },
@@ -187,6 +191,7 @@ class HaxMarketingTheme extends HAXCMSThemeParts(
       activeItem && activeItem.description ? activeItem.description : "";
     const meta = manifest && manifest.metadata ? manifest.metadata : {};
     this._vars = meta.theme && meta.theme.variables ? meta.theme.variables : {};
+    this._networkBar = siteWantsNetworkBar(manifest);
     this._title = manifest && manifest.title ? manifest.title : "";
     this._logo = meta.site && meta.site.logo ? meta.site.logo : "";
   }
@@ -1357,7 +1362,7 @@ class HaxMarketingTheme extends HAXCMSThemeParts(
     return html`
       <a class="skip-link" href="#contentcontainer">${this.t.skipToContent}</a>
       ${
-        v.network === "hax"
+        this._networkBar
           ? html`<hax-network-bar
               current="${v.networkCurrent || "web"}"
             ></hax-network-bar>`

@@ -5,6 +5,7 @@ import {
   placedNetworkBar,
   removeNetworkBar,
 } from "../lib/core/utils/network-bar-place.js";
+import { siteWantsNetworkBar } from "../lib/core/haxcms-site-store.js";
 
 describe("the HAX network bar above the theme", () => {
   afterEach(() => {
@@ -17,6 +18,21 @@ describe("the HAX network bar above the theme", () => {
     );
     expect(wantsNetworkBar({ variables: {} })).to.equal(false);
     expect(wantsNetworkBar(null)).to.equal(false);
+  });
+  // haxtheweb/issues#3535: one site setting for every theme
+  it("is wanted from the site setting, which wins over the older theme variable", () => {
+    const site = (settings, variables) => ({
+      metadata: { site: { settings }, theme: { variables } },
+    });
+    expect(siteWantsNetworkBar(site({ networkBar: true }, {}))).to.equal(true);
+    expect(
+      siteWantsNetworkBar(site({ networkBar: false }, { network: "hax" })),
+    ).to.equal(false);
+    // a site made before the setting keeps its bar
+    expect(siteWantsNetworkBar(site({}, { network: "hax" }))).to.equal(true);
+    expect(siteWantsNetworkBar(site({}, {}))).to.equal(false);
+    expect(siteWantsNetworkBar(null)).to.equal(false);
+    expect(siteWantsNetworkBar({})).to.equal(false);
   });
   it("goes first in the body once, holding its place, and loads its code", async () => {
     let loads = 0;

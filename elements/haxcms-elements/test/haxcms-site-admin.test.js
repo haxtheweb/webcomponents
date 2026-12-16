@@ -303,6 +303,67 @@ describe("haxcms-site-details-dialog save payload", () => {
     ).to.equal(false);
   });
 
+  // haxtheweb/issues#3535: the HAX network bar switch shows only where the
+  // deployment allows it (appSettings.networkBar) and is sent only when it
+  // changed
+  describe("the HAX network bar switch", () => {
+    let saved;
+    beforeEach(() => {
+      saved = globalThis.appSettings;
+    });
+    afterEach(() => {
+      globalThis.appSettings = saved;
+    });
+    const advancedFields = (el) =>
+      el.groups.find((g) => g.key === "advanced").fields.map((f) => f.property);
+
+    it("is not there unless the deployment allows it", () => {
+      globalThis.appSettings = {};
+      const el = document.createElement("haxcms-site-details-dialog");
+      el.refreshFromManifest(JSON.parse(JSON.stringify(MANIFEST)));
+      expect(advancedFields(el)).to.not.include(
+        "manifest-metadata-site-settings-networkBar",
+      );
+      expect(el.values).to.not.have.property(
+        "manifest-metadata-site-settings-networkBar",
+      );
+    });
+
+    it("reads an older site's theme variable and saves the site setting", async () => {
+      globalThis.appSettings = { networkBar: true };
+      const manifest = JSON.parse(JSON.stringify(MANIFEST));
+      manifest.metadata.theme = { variables: { network: "hax" } };
+      const el = document.createElement("haxcms-site-details-dialog");
+      el.refreshFromManifest(manifest);
+      expect(advancedFields(el)).to.include(
+        "manifest-metadata-site-settings-networkBar",
+      );
+      expect(el.values["manifest-metadata-site-settings-networkBar"]).to.equal(
+        true,
+      );
+      el._setValue("manifest-metadata-site-settings-networkBar", false);
+      el.inShell = true;
+      setTimeout(() => el.save());
+      const e = await oneEvent(globalThis, "haxcms-save-site-data");
+      expect(
+        e.detail.manifest.seo["manifest-metadata-site-settings-networkBar"],
+      ).to.equal(false);
+    });
+
+    it("is left out of a save that didn't change it", async () => {
+      globalThis.appSettings = { networkBar: true };
+      const el = document.createElement("haxcms-site-details-dialog");
+      el.refreshFromManifest(JSON.parse(JSON.stringify(MANIFEST)));
+      el._setValue("manifest-title", "Renamed");
+      el.inShell = true;
+      setTimeout(() => el.save());
+      const e = await oneEvent(globalThis, "haxcms-save-site-data");
+      expect(e.detail.manifest.seo).to.not.have.property(
+        "manifest-metadata-site-settings-networkBar",
+      );
+    });
+  });
+
   it("will not save an empty title", () => {
     const el = document.createElement("haxcms-site-details-dialog");
     el.refreshFromManifest(JSON.parse(JSON.stringify(MANIFEST)));

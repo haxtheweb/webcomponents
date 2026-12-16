@@ -25,6 +25,7 @@ import {
   store,
   HAXcmsStore,
   applySiteColorScheme,
+  siteWantsNetworkBar,
 } from "./haxcms-site-store.js";
 import { HaxConsent } from "@haxtheweb/utils/lib/hax-consent.js";
 import {
@@ -1241,24 +1242,17 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
     }
   }
   /**
-   * The HAX network bar above the theme, for a site whose theme settings
-   * ask for it (network: "hax") and a theme that doesn't draw it itself; a
-   * static page's server drew it already, and that one is kept. The
-   * placement code (utils/network-bar-place.js) only loads for a site that
-   * asks for the bar, or one that had it before a theme change.
+   * The HAX network bar above the theme, for a site that shows it (the site
+   * setting networkBar, or the older theme variable network: "hax"; see
+   * siteWantsNetworkBar) and a theme that doesn't draw it itself; a static
+   * page's server drew it already, and that one is kept. The placement code
+   * (utils/network-bar-place.js) only loads for a site that asks for the
+   * bar, or one that had it before a theme or setting change.
    * @param {String} themeTag
    */
   _networkBar(themeTag) {
-    const themeData =
-      this.themeData ||
-      (store.manifest && store.manifest.metadata
-        ? store.manifest.metadata.theme
-        : null);
-    const wanted = !!(
-      themeData &&
-      themeData.variables &&
-      themeData.variables.network === "hax"
-    );
+    const wanted = siteWantsNetworkBar(store.manifest);
+    this.__networkBarWanted = wanted;
     if (!wanted && !this.__networkBarLoaded) {
       return;
     }
@@ -1267,7 +1261,7 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
         this.__networkBarLoaded = true;
         placement.networkBarForTheme(
           themeTag,
-          themeData,
+          wanted,
           () =>
             !!store.themeElement && store.themeElement.localName === themeTag,
         );
@@ -1830,6 +1824,23 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
               themeData.element != null
             ) {
               this.themeName = themeData.element;
+            }
+          });
+        }),
+      );
+      // the network bar setting can change without the theme changing
+      // (Details saved): place or take the bar away for the current theme
+      this.__disposer.push(
+        autorun(() => {
+          const wanted = siteWantsNetworkBar(store.manifest);
+          Promise.resolve().then(() => {
+            if (
+              typeof this.__networkBarWanted === "boolean" &&
+              wanted !== this.__networkBarWanted &&
+              store.themeElement &&
+              store.themeElement.localName
+            ) {
+              this._networkBar(store.themeElement.localName);
             }
           });
         }),

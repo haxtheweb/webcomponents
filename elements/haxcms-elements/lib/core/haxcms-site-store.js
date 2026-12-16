@@ -111,6 +111,27 @@ function getDefaultSoundStatus() {
   return typeof saved === "boolean" ? saved : !DeviceDetails.mobileDevice();
 }
 
+/**
+ * Whether a site shows the HAX network bar (haxtheweb/issues#3535): one site
+ * setting, metadata.site.settings.networkBar, for every theme. Sites made
+ * before it asked with the theme variable network: "hax", which still counts
+ * while the setting is unset; the backends remove that variable when the
+ * setting is turned off.
+ * @param {Object} manifest site.json
+ * @returns {Boolean}
+ */
+export function siteWantsNetworkBar(manifest) {
+  const metadata = manifest && manifest.metadata ? manifest.metadata : null;
+  const settings =
+    metadata && metadata.site && metadata.site.settings
+      ? metadata.site.settings
+      : null;
+  if (settings && typeof settings.networkBar === "boolean") {
+    return settings.networkBar;
+  }
+  const theme = metadata && metadata.theme ? metadata.theme : null;
+  return !!(theme && theme.variables && theme.variables.network === "hax");
+}
 export function iconFromPageType(type) {
   switch (type) {
     case "content":
