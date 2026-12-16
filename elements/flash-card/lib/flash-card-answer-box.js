@@ -176,9 +176,11 @@ export class FlashCardAnswerBox extends I18NMixin(DDD) {
           font-family: var(--ddd-font-navigation);
           font-size: var(--ddd-font-size-xs);
           border: var(--ddd-border-xs);
+          /* the field's edge reads at 3:1 or better against its surface in
+             both schemes (WCAG 1.4.11) */
           border-color: light-dark(
-            var(--ddd-theme-default-limestoneGray),
-            var(--ddd-theme-default-slateGray)
+            var(--ddd-theme-default-slateGray),
+            var(--ddd-theme-default-limestoneGray)
           );
           border-radius: var(--ddd-radius-sm);
           background-color: light-dark(

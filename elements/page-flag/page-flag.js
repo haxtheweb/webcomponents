@@ -89,6 +89,12 @@ class PageFlag extends SimpleColors {
           position: relative;
           cursor: pointer;
         }
+        /* a ring that switches with the color scheme and shows under
+           forced colors */
+        .arrow:focus-visible {
+          outline: var(--ddd-focus-ring, 2px solid CanvasText);
+          outline-offset: var(--ddd-focus-offset, 2px);
+        }
 
         .arrow::after,
         .arrow::before {

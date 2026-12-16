@@ -420,7 +420,9 @@ class CleanOne extends LTIResizingMixin(
           width: fill-available;
           width: -webkit-fill-available;
           padding: 0 16px;
-          contain: layout paint;
+          /* layout containment only: paint containment clipped the tooltips
+             that open below the PDF and Print buttons (WCAG 1.4.13) */
+          contain: layout;
           min-height: 50px;
         }
         @media (max-width: ${bpBelowXl}px) {

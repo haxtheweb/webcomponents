@@ -1,4 +1,4 @@
-import { fixture, expect, html } from "@open-wc/testing";
+import { fixture, expect, html, waitUntil } from "@open-wc/testing";
 import "../a11y-collapse.js";
 import "../lib/a11y-collapse-group.js";
 
@@ -150,8 +150,11 @@ describe("a11y-collapse DDD block row", () => {
     expect(tip.manualMode).to.be.true;
     row.dispatchEvent(new MouseEvent("mouseenter"));
     expect(tip._showing).to.be.true;
+    // leaving the row keeps the tooltip for a moment so the pointer can
+    // reach it (WCAG 1.4.13), then it closes
     row.dispatchEvent(new MouseEvent("mouseleave"));
-    expect(tip._showing).to.be.false;
+    expect(tip._showing).to.be.true;
+    await waitUntil(() => !tip._showing, "tooltip closes after the grace");
     row.dispatchEvent(new FocusEvent("focus"));
     expect(tip._showing).to.be.true;
     row.dispatchEvent(new FocusEvent("blur"));

@@ -220,7 +220,6 @@ class LrndesignTimeline extends I18NMixin(SchemaBehaviors(SimpleColors)) {
             position: absolute;
             top: 0;
             padding: 10px 0;
-            overflow: hidden;
             background-color: transparent;
             width: calc(55% + 30px);
           }
@@ -259,9 +258,12 @@ class LrndesignTimeline extends I18NMixin(SchemaBehaviors(SimpleColors)) {
           :host(:not([timeline-size="xs"])) .heading h2 {
             margin-block: 7px 0;
             margin-inline: 20px 48px;
-            padding: 0 20px;
-            line-height: 50px;
-            height: 50px;
+            /* the bar grows when a title wraps (larger text spacing, long
+               titles) instead of cutting it off (WCAG 1.4.12) */
+            padding: 12px 20px;
+            line-height: 1.3;
+            min-height: 50px;
+            box-sizing: border-box;
             background-color: var(--lrndesign-timeline-background);
             color: var(--lrndesign-timeline-header-accent);
           }

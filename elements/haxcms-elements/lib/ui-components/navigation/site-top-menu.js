@@ -92,8 +92,12 @@ class SiteTopMenu extends I18NMixin(LitElement) {
         :host .wrapper ::slotted(div.spacing) {
           display: inline-flex;
         }
-        .spacing {
+        .spacing,
+        .slot-item {
           display: inline-flex;
+        }
+        .slot-item[hidden] {
+          display: none;
         }
         .link,
         .link button {
@@ -239,7 +243,11 @@ class SiteTopMenu extends I18NMixin(LitElement) {
           <span class="mobiletitle">${this.mobileTitle}</span>
         </simple-icon-button-lite>
         <ul class="link-list">
-          <slot name="prefix"></slot>
+          <!-- a list holds only list items, so slotted content gets one
+            (WCAG 1.3.1); it stays out of the list when the slot is empty -->
+          <li class="slot-item" ?hidden="${!this._slotted("prefix")}">
+            <slot name="prefix" @slotchange="${this._slotChanged}"></slot>
+          </li>
           ${this.__items.map(
             (item, index) => html`
               ${
@@ -274,7 +282,9 @@ class SiteTopMenu extends I18NMixin(LitElement) {
               }
             `,
           )}
-          <slot name="suffix"></slot>
+          <li class="slot-item" ?hidden="${!this._slotted("suffix")}">
+            <slot name="suffix" @slotchange="${this._slotChanged}"></slot>
+          </li>
         </ul>
       </div>
       <div id="indicator" part="indicator"></div>
@@ -322,6 +332,15 @@ class SiteTopMenu extends I18NMixin(LitElement) {
     if (changedProperties.has("mobileMenuOpen")) {
       this.manageOpen(this.mobileMenuOpen);
     }
+  }
+  /**
+   * Whether light DOM content is slotted into a named slot
+   */
+  _slotted(name) {
+    return [...this.children].some((c) => c.getAttribute("slot") === name);
+  }
+  _slotChanged() {
+    this.requestUpdate();
   }
   /**
    * Props

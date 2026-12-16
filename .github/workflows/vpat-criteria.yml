@@ -1,0 +1,74 @@
+name: vpat-criteria
+
+# Report-only (for now): the WCAG 2.2 A and AA criteria axe-core does not
+# test, scripted against every HAXcms theme, every HAX block and the HAXcms
+# editor. scripts/vpat-criteria-check.mjs writes one JSON result per surface;
+# the accessibility conformance reports (VPAT 2.5Rev, haxtheweb/issues#3470
+# item 6) are regenerated from these results each release. It joins the
+# blocking gates criterion by criterion once its findings are fixed or
+# baselined. See CONTRIBUTING.md, "VPAT criteria check".
+#
+# Runs on workflow_dispatch, weekly and on release tags: no secrets,
+# read-only token.
+on:
+  push:
+    tags: ["v*"]
+  schedule:
+    - cron: "41 6 * * 3"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  vpat-criteria:
+    name: VPAT criteria, ${{ matrix.surface }} ${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - surface: editor
+            shard: "1/1"
+          - surface: blocks
+            shard: "1/1"
+          - surface: themes
+            shard: "1/4"
+          - surface: themes
+            shard: "2/4"
+          - surface: themes
+            shard: "3/4"
+          - surface: themes
+            shard: "4/4"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: yarn
+      - name: Install
+        run: yarn install --frozen-lockfile
+      - name: Install Playwright Chromium
+        # the local path, not the $/ self-repository form: $/ downloads the
+        # whole repo as an action archive, and that extraction fails here
+        uses: ./.github/actions/setup-playwright # zizmor: ignore[self-repository]
+        timeout-minutes: 12
+      - name: Run the scripted criteria
+        run: >-
+          node scripts/vpat-criteria-check.mjs
+          --surfaces "$SURFACE" --shard "$SHARD"
+          --json "vpat-criteria-$SURFACE-${SHARD/\//-of-}.json"
+        shell: bash
+        env:
+          SURFACE: ${{ matrix.surface }}
+          SHARD: ${{ matrix.shard }}
+      - name: Keep the results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: vpat-criteria-${{ matrix.surface }}-${{ strategy.job-index }}
+          path: vpat-criteria-*.json
+          if-no-files-found: warn

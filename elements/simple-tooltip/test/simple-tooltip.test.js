@@ -1,4 +1,4 @@
-import { fixture, expect, html } from "@open-wc/testing";
+import { fixture, expect, html, waitUntil } from "@open-wc/testing";
 
 import "../simple-tooltip.js";
 
@@ -463,8 +463,7 @@ describe("simple-tooltip event wiring", () => {
     btn.dispatchEvent(new Event("mouseleave"));
     // a short grace period lets the pointer reach the tooltip (1.4.13)
     expect(tip._showing).to.be.true;
-    await new Promise((r) => setTimeout(r, 200));
-    expect(tip._showing).to.be.false;
+    await waitUntil(() => !tip._showing, "tooltip closes after the grace");
   });
 
   it("stays open while the pointer is over the tooltip itself", async () => {
@@ -480,12 +479,12 @@ describe("simple-tooltip event wiring", () => {
     btn.dispatchEvent(new Event("mouseenter"));
     btn.dispatchEvent(new Event("mouseleave"));
     tip.dispatchEvent(new Event("mouseenter"));
-    await new Promise((r) => setTimeout(r, 200));
+    // longer than the grace period: still open while hovered
+    await new Promise((r) => setTimeout(r, 400));
     expect(tip._showing).to.be.true;
     expect(tip.hasAttribute("data-showing")).to.be.true;
     tip.dispatchEvent(new Event("mouseleave"));
-    await new Promise((r) => setTimeout(r, 200));
-    expect(tip._showing).to.be.false;
+    await waitUntil(() => !tip._showing, "tooltip closes after leaving it");
   });
 
   it("shows on target focus and hides on blur", async () => {

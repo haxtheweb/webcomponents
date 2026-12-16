@@ -28,8 +28,10 @@ export class CleanOneSearchBox extends I18NMixin(LitElement) {
             var(--ddd-accent-6, #fff),
             var(--ddd-primary-4, #333)
           );
+          /* the field's edge reads at 3:1 against the header in both schemes
+             (WCAG 1.4.11; it was 1.25:1) */
           border: 1px solid
-            light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.2));
+            light-dark(rgba(0, 0, 0, 0.55), rgba(255, 255, 255, 0.6));
           box-shadow: none;
           outline: 0;
           line-height: 22px;
