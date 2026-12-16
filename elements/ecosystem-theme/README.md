@@ -25,11 +25,11 @@ Place `<ecosystem-web src="ecosystem-webs.json"></ecosystem-web>` in a region (h
 
 Only the web placed in a region steers the site: an `<ecosystem-web>` inside page content is a figure.
 
-Above every page, when `metadata.theme.variables.network` is `"hax"`: the HAX network strip ([`<hax-network-bar>`](../hax-network-bar)), with Merlin, which can jump to every web, tile and tour of the site as well as across the network.
+Above every page, on a site that turns on the `network-bar` plugin ([haxtheweb/issues#3535](https://github.com/haxtheweb/issues/issues/3535)): the HAX network bar ([`<hax-network-bar>`](../hax-network-bar)), with Merlin, which can jump to every web, tile and tour of the site as well as across the network. The bar sits above the theme; the theme lines its gutter up with its own.
 
 ## Embed
 
-Add `?embed` to any page's address to draw it for an iframe on another site: the network strip, the row under it, the outline and the footer are left out, and what remains is the page's title, a link that opens the page on the site itself, the web (when the page is part of one) and the page content. Moving around the web inside the frame keeps the embed view. The `embed` attribute on the theme does the same.
+Add `?embed` to any page's address to draw it for an iframe on another site: the network bar, the row under it, the outline and the footer are left out, and what remains is the page's title, a link that opens the page on the site itself, the web (when the page is part of one) and the page content. Moving around the web inside the frame keeps the embed view. The `embed` attribute on the theme does the same.
 
 ```html
 <iframe
@@ -55,15 +55,6 @@ Each page says what it shows in `metadata.ecosystem`:
 With the web placed, a page outside the webs shows the home web with its content below. Set `metadata.ecosystemView` to `"page"` on a page that stands on its own (Growth, an animation): it shows only its content, and the bar above it has an **Ecosystem web** button back to the home web.
 
 A page whose content starts with `<p data-eyebrow>Group</p>` shows that line above its title.
-
-## Site settings
-
-`metadata.theme.variables` in site.json:
-
-| Variable | What it does |
-| --- | --- |
-| `network` | `"hax"` draws the HAX network bar above the page |
-| `networkCurrent` | Which network site the bar marks as this one; left out, the bar finds it from the address |
 
 ## Use
 

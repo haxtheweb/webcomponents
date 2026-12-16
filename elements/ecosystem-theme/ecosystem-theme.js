@@ -12,7 +12,6 @@ import { HAXCMSThemeParts } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXC
 import "@haxtheweb/haxcms-elements/lib/ui-components/navigation/site-menu.js";
 import "@haxtheweb/haxcms-elements/lib/ui-components/active-item/site-active-title.js";
 import "@haxtheweb/haxcms-elements/lib/ui-components/layout/site-region.js";
-import "@haxtheweb/hax-network-bar/hax-network-bar.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 import {
@@ -50,6 +49,45 @@ function go(url) {
   }
 }
 
+// The HAX network bar sits above the theme (the network-bar plugin writes it
+// first in the body), outside this theme's styles. The theme sets the bar's
+// gutter on the page itself so its edges line up with the content, and in
+// the embed view, which draws no site chrome, takes the bar away.
+const ECOSYSTEM_GUTTER =
+  ":root{--hax-network-bar-gutter:var(--ddd-spacing-8);}" +
+  "@media (max-width:900px){:root{--hax-network-bar-gutter:var(--ddd-spacing-4);}}" +
+  "@media (max-width:400px){:root{--hax-network-bar-gutter:var(--ddd-spacing-3);}}";
+const ECOSYSTEM_EMBED =
+  "body>hax-network-bar[pinned]{display:none !important;}";
+const ecosystemSheets = { gutter: null, embed: null };
+/**
+ * Add or take away this theme's page-level styles.
+ * @param {boolean} on the theme is on the page
+ * @param {boolean} embed the page is drawn in the embed view
+ */
+function adoptEcosystemPageSheet(on, embed) {
+  const doc = globalThis.document;
+  if (!doc || !("adoptedStyleSheets" in doc) || !globalThis.CSSStyleSheet) {
+    return;
+  }
+  if (!ecosystemSheets.gutter) {
+    ecosystemSheets.gutter = new globalThis.CSSStyleSheet();
+    ecosystemSheets.gutter.replaceSync(ECOSYSTEM_GUTTER);
+    ecosystemSheets.embed = new globalThis.CSSStyleSheet();
+    ecosystemSheets.embed.replaceSync(ECOSYSTEM_EMBED);
+  }
+  const others = doc.adoptedStyleSheets.filter(
+    (sheet) =>
+      sheet !== ecosystemSheets.gutter && sheet !== ecosystemSheets.embed,
+  );
+  const mine = on
+    ? embed
+      ? [ecosystemSheets.gutter, ecosystemSheets.embed]
+      : [ecosystemSheets.gutter]
+    : [];
+  doc.adoptedStyleSheets = [...others, ...mine];
+}
+
 /**
  * `ecosystem-theme`
  * The hax.cloud theme: the HAX ecosystem as a website, and a plain sidebar
@@ -78,15 +116,15 @@ function go(url) {
  * site's menu in a sidebar beside each page, a breadcrumb from its outline
  * and nothing to load.
  *
- * The HAX network bar shows when `metadata.theme.variables.network` is
- * `"hax"` (as in hax-marketing-theme); it finds which network site it is on
- * from the address, or `networkCurrent` names it. Merlin, in the network
- * bar, can jump to every page of the site as well as across the network, and
- * its developer list (">") holds "Developer mode: goggles", which puts on the
- * goggles with the Connect lens (lib/ecosystem-connect.js).
+ * A site that turns on the network-bar plugin (haxtheweb/issues#3535) has
+ * the HAX network bar above this theme; the theme lines the bar's gutter up
+ * with its own. Merlin, in the network bar, can jump to every page of the
+ * site as well as across the network, and its developer list (">") holds
+ * "Developer mode: goggles", which puts on the goggles with the Connect lens
+ * (lib/ecosystem-connect.js).
  *
  * **Embed**: a page address ending in `?embed` (or the `embed` attribute)
- * draws the page for an iframe on another site: no network strip, no
+ * draws the page for an iframe on another site: no network bar, no
  * breadcrumb or footer, only the page's title, a link that opens it on the
  * site itself, the web (when the page is part of one) and the page content.
  * Moving around the web inside the frame keeps the embed view.
@@ -102,15 +140,6 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
   static get tag() {
     return "ecosystem-theme";
   }
-  /**
-   * Draws the HAX network bar in its own markup (theme variable network:
-   * "hax"), so the platform doesn't put another one above it, and Merlin's
-   * jump list hears from the bar (hax-network-merlin).
-   */
-  static get drawsNetworkBar() {
-    return true;
-  }
-
   constructor() {
     super();
     this.t = {
@@ -131,7 +160,6 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
     this._items = [];
     this._active = null;
     this._onHash = () => this._arrive();
-    this._vars = {};
     this._title = "";
     this._domain = "";
     this._disposers = [];
@@ -149,7 +177,6 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
     this.addEventListener("ecosystem-web-trail", (e) => {
       if (this._fromWeb(e)) this._onTrail(e);
     });
-    this.addEventListener("hax-network-merlin", this._onMerlin);
   }
 
   static get properties() {
@@ -161,7 +188,6 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
       _trail: { type: Array, state: true },
       _items: { type: Array, state: true },
       _active: { type: Object, state: true },
-      _vars: { type: Object, state: true },
       _title: { type: String, state: true },
       _domain: { type: String, state: true },
       /** a site placed an <ecosystem-web> in one of the regions */
@@ -171,6 +197,10 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
 
   connectedCallback() {
     super.connectedCallback();
+    // Merlin's jump list hears from the network bar, which sits above the
+    // theme (first in the body), so its event reaches the window, not us
+    globalThis.addEventListener("hax-network-merlin", this._onMerlin);
+    this._syncPageSheet();
     // hax.cloud's own lens: Merlin's developer list and ?goggles=connect
     // links put the goggles on with it; the lens loads the first time
     siteLens({
@@ -185,11 +215,9 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
         const m = toJS(store.manifest);
         const items = m && m.items ? m.items : [];
         const meta = (m && m.metadata) || {};
-        const theme = meta.theme || {};
         const site = meta.site || {};
         Promise.resolve().then(() => {
           this._items = items;
-          this._vars = theme.variables || {};
           this._title = (m && m.title) || "";
           this._domain = String(site.domain || "").replace(/^https?:\/\//, "");
         });
@@ -256,6 +284,7 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
   updated(changed) {
     if (super.updated) super.updated(changed);
     if (changed.has("_active") || changed.has("embed")) this._syncWeb();
+    if (changed.has("embed")) this._syncPageSheet();
   }
 
   /** The event came from the web the site placed in a region. */
@@ -304,7 +333,14 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
     return this._hasWeb && !this._standalone() && !(this.embed && !this._eco());
   }
 
+  /** The page-level styles this theme sets (see adoptEcosystemPageSheet). */
+  _syncPageSheet() {
+    if (this.isConnected) adoptEcosystemPageSheet(true, !!this.embed);
+  }
+
   disconnectedCallback() {
+    globalThis.removeEventListener("hax-network-merlin", this._onMerlin);
+    adoptEcosystemPageSheet(false, false);
     if (this._regionWatch) this._regionWatch.disconnect();
     globalThis.removeEventListener("hashchange", this._onHash);
     clearTimeout(this._arriveTimer);
@@ -501,9 +537,6 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
         }
 
         /* ---------- header ---------- */
-        hax-network-bar {
-          --hax-network-bar-gutter: var(--eco-gutter);
-        }
         /* ---------- the view bar ---------- */
         .viewbar {
           color-scheme: dark;
@@ -923,7 +956,6 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
     const eco = this._eco();
     const embed = this.embed;
     const shown = this._webShown();
-    const v = this._vars || {};
     // with no web placed, the site's menu sits beside the page
     const menu = !this._hasWeb && !embed;
     return html`
@@ -933,7 +965,7 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
         @click="${this._skip}"
         >${this.t.skip}</a
       >
-      ${embed ? this._renderEmbedBar() : this._renderTop(v)}
+      ${embed ? this._renderEmbedBar() : this._renderTop()}
       <main>
         ${
           eco && shown && !embed && this._active
@@ -993,16 +1025,9 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
     if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
     target.focus();
   }
-  /** The network bar (on HAX network sites), the header region, then the breadcrumb. */
-  _renderTop(v) {
+  /** The header region, then the breadcrumb. */
+  _renderTop() {
     return html`
-      ${
-        v.network === "hax"
-          ? html`<hax-network-bar
-              current="${v.networkCurrent || ""}"
-            ></hax-network-bar>`
-          : ""
-      }
       <site-region name="header"></site-region>
       <div class="viewbar">
         <div class="wrap">${this._renderWebButton()}${this._renderTrail()}</div>
