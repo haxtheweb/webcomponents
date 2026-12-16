@@ -38,13 +38,13 @@
     {
       "name": "hax-a11y-audit",
       "type": "skill-md",
-      "description": "READ-ONLY WCAG 2.0 AA audit of authored HAX pages (alt text, headings, landmarks, contrast, captions, keyboard, ARIA) with HAX remediation. Use for \"is this accessible\" or \"audit for WCAG\". Diagnoses only; hands off to hax-site-building.",
+      "description": "READ-ONLY WCAG 2.2 AA audit of authored HAX pages (alt text, headings, landmarks, contrast, captions, keyboard, ARIA, target size) with HAX remediation. Use for \"is this accessible\" or \"audit for WCAG\". Diagnoses only; hands off to hax-site-building.",
       "url": "hax-a11y-audit/SKILL.md",
-      "digest": "sha256:2db13d2e43da32df9193bf9046778518d0668150ab32d17f92ccc73f891e8600",
+      "digest": "sha256:985ce83b7ea9e08499c74239f418e0cf2cf24c1dfc672cd21e0c840302dc42b6",
       "files": [
         {
           "path": "evals/evals.json",
-          "digest": "sha256:dd256715aa861a7e9cd05696c4f17ec1291aa56741b41113cbce42f92c03f251"
+          "digest": "sha256:5fdc41704e6eee6d5b40f983982c1d5b8ac38a291f3fe90bce5e79eb5681c9bd"
         },
         {
           "path": "references/a11y-element-map.md",
@@ -107,7 +107,7 @@
       "type": "skill-md",
       "description": "Turn a screenshot, or a well known Hugo/Jekyll/Astro/Docusaurus theme, into an accessible, dark-mode-ready HAXcms theme extending HAXCMSLitElementTheme. Use for 'build a HAXcms theme', a site-layout image, or 'make a HAX theme like <SSG theme>'; adds a custom site theme or a monorepo package.",
       "url": "hax-theme-builder/SKILL.md",
-      "digest": "sha256:682b6b1ae8e4f05164071971add956e9aa0d8422aa7923f5d1f6ff3397ddef99",
+      "digest": "sha256:2159d4e1ab5fb68287489a6ec63c35e60ca53e50378f5683baa7bc3bc1184f06",
       "files": [
         {
           "path": "evals/evals.json",
