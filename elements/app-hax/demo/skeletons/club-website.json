@@ -1,12 +1,12 @@
 {
   "meta": {
     "name": "club-website",
-    "description": "A website for a student club or organization on the Polaris Flex theme: about, events, a blog and a way to join, shown with a sample book club.",
-    "version": "1.0.0",
+    "description": "A website for a student club or organization on the Polaris Flex theme: about, leadership, highlights, partners, events, a blog, resources and a way to join, shown with a sample book club.",
+    "version": "1.1.0",
     "created": "2026-01-23T17:20:18.662Z",
     "type": "skeleton",
     "useCaseTitle": "Club Website",
-    "useCaseDescription": "A website for a student club or organization on the Polaris Flex theme: about, events, a blog and a way to join, shown with a sample book club.",
+    "useCaseDescription": "A website for a student club or organization on the Polaris Flex theme: about, leadership, highlights, partners, events, a blog, resources and a way to join, shown with a sample book club.",
     "useCaseImage": "@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-polaris-flex-theme-thumb.jpg",
     "category": ["Website", "Organization", "Blog"],
     "tags": ["club", "organization", "community"],
@@ -28,45 +28,87 @@
     "items": [
       {
         "id": "club-home",
-        "title": "Welcome to Roaring Readers",
+        "title": "Home",
         "slug": "index",
         "order": 0,
         "parent": null,
         "indent": 0,
-        "content": "<h2 data-style-guide=\"headline\" data-design-treatment=\"vert\" data-primary=\"8\" data-padding=\"xs\" data-border-radius=\"xs\">Roaring Readers Book Club</h2><grid-plate disable-responsive layout=\"1-2-1\"><p slot=\"col-1\" data-text-align=\"center\" data-font-size=\"s\">Where every page turns into a conversation</p><media-image source=\"https://www.mvviewer.org/wp-content/uploads/2023/01/book_club.jpg\" card slot=\"col-2\" alt=\"Book club members talking around a table\" accent-color=\"grey\" size=\"wide\" offset=\"none\"></media-image><p slot=\"col-3\" data-text-align=\"center\" data-font-size=\"s\">Join a community of readers exploring new worlds, one chapter at a time.</p></grid-plate><h3 data-style-guide=\"sectionDivider\" data-design-treatment=\"horz-md\" data-primary=\"2\" data-padding=\"xs\">Our Mission</h3><p data-accent=\"2\" data-border-radius=\"md\" data-padding=\"s\">To foster a diverse and inclusive community of lifelong learners who find joy in the written word. We believe that sharing stories builds empathy, sparks curiosity, and connects us across different walks of life.</p><simple-cta label=\"Join the club\" link=\"join-contact\"></simple-cta>",
         "metadata": {
           "published": true,
           "hideInMenu": false,
           "tags": ["home"]
-        }
+        },
+        "content": "<h2 data-style-guide=\"headline\" data-design-treatment=\"vert\" data-primary=\"8\" data-padding=\"xs\" data-border-radius=\"xs\">Roaring Readers Book Club</h2><p>Roaring Readers is a student book club for readers of every pace. We meet twice a month to talk about one book, run reading challenges all year, and bring authors to campus. You don't need to finish the book to come.</p><media-image source=\"https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-16x9.svg\" card alt=\"Placeholder for a wide photo of club members at a meetup\" accent-color=\"grey\" size=\"wide\" offset=\"none\"></media-image><simple-cta label=\"Join the club\" link=\"join-contact\"></simple-cta><h3 data-style-guide=\"sectionDivider\" data-design-treatment=\"horz-md\" data-primary=\"2\" data-padding=\"xs\">What we do</h3><a11y-collapse-group><a11y-collapse heading=\"Book club meetings\"><div slot=\"content\"><p>Every other Thursday at 7:00 PM in the library, Room 201, and on Zoom. We open with club news, then talk about this month's book in small groups.</p></div></a11y-collapse><a11y-collapse heading=\"Genre circles\"><div slot=\"content\"><p>Smaller groups that read beyond the club pick: mystery, fantasy and science fiction, graphic novels, and nonfiction. Each circle sets its own pace and meets once a month.</p></div></a11y-collapse><a11y-collapse heading=\"Author visits and workshops\"><div slot=\"content\"><p>Each semester we host an author Q&amp;A and a hands-on workshop, such as writing a review, running a discussion or starting a reading journal.</p></div></a11y-collapse><a11y-collapse heading=\"Reading challenges\"><div slot=\"content\"><p>Yearly goals you set yourself, tracked with the club: a book a month, a genre you've never read, or a book from every continent.</p></div></a11y-collapse><a11y-collapse heading=\"Service and outreach\"><div slot=\"content\"><p>Book drives for local schools, read-alouds at the public library and our yearly THON fundraiser.</p></div></a11y-collapse></a11y-collapse-group><h3 data-style-guide=\"sectionDivider\" data-design-treatment=\"horz-md\" data-primary=\"2\" data-padding=\"xs\">Upcoming events</h3><date-card month=\"September\" date=\"4\" day=\"Thursday\" title=\"Welcome back meeting\" location=\"Library, Room 201\" start-time=\"7PM\" end-time=\"8PM\" accent-color=\"grey\"></date-card><date-card month=\"September\" date=\"18\" day=\"Thursday\" title=\"Book club: this month's pick\" location=\"Library, Room 201 and Zoom\" start-time=\"7PM\" end-time=\"8PM\" accent-color=\"grey\"></date-card><date-card month=\"October\" date=\"2\" day=\"Thursday\" title=\"Mystery circle kickoff\" location=\"Student union, Room 104\" start-time=\"6PM\" end-time=\"7PM\" accent-color=\"grey\"></date-card><p><a href=\"events-meetings\">See every event and meeting</a></p><h3 data-style-guide=\"sectionDivider\" data-design-treatment=\"horz-md\" data-primary=\"2\" data-padding=\"xs\">Stay in the loop</h3><p>Club news, meeting reminders and book polls happen in our group chat. It's the fastest way to hear from us.</p><simple-cta label=\"Join our group chat\" link=\"join-contact\"></simple-cta>"
       },
       {
         "id": "club-about",
-        "title": "About the Club",
+        "title": "About",
         "slug": "about-club",
         "order": 1,
         "parent": null,
         "indent": 0,
-        "content": "<h2 data-style-guide=\"headline\" data-design-treatment=\"vert\" data-primary=\"8\" data-padding=\"xs\" data-border-radius=\"xs\">About Roaring Readers</h2><p>Founded in <strong>2005</strong>, <strong>Roaring Readers</strong> began as a small gathering of friends in a local coffee shop. Today, we are a thriving digital and physical hub for book lovers. We don’t just read books; we dissect themes, challenge perspectives, and celebrate the impact of literature on our daily lives.</p><media-image card accent-color=\"grey\" size=\"wide\" offset=\"none\" alt=\"An open book on a table\" source=\"https://miro.medium.com/v2/resize:fit:6252/0*rUwmBWLzOd7Qf-vf\"></media-image><grid-plate layout=\"1-1-1\" disable-responsive><p slot=\"col-1\" data-style-guide=\"statBlock\" data-primary=\"10\" data-accent=\"2\" data-padding=\"m\" data-border-radius=\"md\" data-box-shadow=\"sm\" data-text-align=\"center\"><strong>2005</strong><br>founded</p><p slot=\"col-2\" data-style-guide=\"statBlock\" data-primary=\"10\" data-accent=\"2\" data-padding=\"m\" data-border-radius=\"md\" data-box-shadow=\"sm\" data-text-align=\"center\"><strong>12</strong><br>books a year</p><p slot=\"col-3\" data-style-guide=\"statBlock\" data-primary=\"10\" data-accent=\"2\" data-padding=\"m\" data-border-radius=\"md\" data-box-shadow=\"sm\" data-text-align=\"center\"><strong>1</strong><br>open seat for you</p></grid-plate><p>Whether you read one book a year or one a week, there is a seat at our table for you.</p>",
         "metadata": {
           "published": true,
           "hideInMenu": false,
           "tags": ["about", "mission"]
-        }
+        },
+        "content": "<h2 data-style-guide=\"headline\" data-design-treatment=\"vert\" data-primary=\"8\" data-padding=\"xs\" data-border-radius=\"xs\">About Roaring Readers</h2><h3 data-style-guide=\"sectionDivider\" data-design-treatment=\"horz-md\" data-primary=\"2\" data-padding=\"xs\">Our purpose</h3><p data-accent=\"2\" data-border-radius=\"md\" data-padding=\"s\">Roaring Readers gives students a place to read widely, talk about books with people who see them differently, and share a love of reading with the community around campus.</p><h3 data-style-guide=\"sectionDivider\" data-design-treatment=\"horz-md\" data-primary=\"2\" data-padding=\"xs\">Our story</h3><p>Roaring Readers started in 2005 as a few friends talking about books in a coffee shop. It now has more than 80 members, five genre circles, and a reading challenge open to anyone on campus.</p><media-image source=\"https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2.svg\" card alt=\"Placeholder for a photo from the club's early years\" accent-color=\"grey\" size=\"wide\" offset=\"none\"></media-image><grid-plate layout=\"1-1-1\"><p slot=\"col-1\" data-style-guide=\"statBlock\" data-primary=\"10\" data-accent=\"2\" data-padding=\"m\" data-border-radius=\"md\" data-box-shadow=\"sm\" data-text-align=\"center\"><strong>2005</strong><br>founded</p><p slot=\"col-2\" data-style-guide=\"statBlock\" data-primary=\"10\" data-accent=\"2\" data-padding=\"m\" data-border-radius=\"md\" data-box-shadow=\"sm\" data-text-align=\"center\"><strong>80+</strong><br>members</p><p slot=\"col-3\" data-style-guide=\"statBlock\" data-primary=\"10\" data-accent=\"2\" data-padding=\"m\" data-border-radius=\"md\" data-box-shadow=\"sm\" data-text-align=\"center\"><strong>24</strong><br>meetings a year</p></grid-plate><h3 data-style-guide=\"sectionDivider\" data-design-treatment=\"horz-md\" data-primary=\"2\" data-padding=\"xs\">Who can join</h3><p>Any student can join, whatever they study and however much they read. Faculty and staff are welcome at open events.</p><h3 data-style-guide=\"sectionDivider\" data-design-treatment=\"horz-md\" data-primary=\"2\" data-padding=\"xs\">How we're run</h3><p>Members elect an executive board each spring. Our constitution sets out how elections, dues and meetings work.</p><grid-plate layout=\"1-1\"><div slot=\"col-1\"><simple-cta label=\"Meet our leadership\" link=\"about-club/leadership\"></simple-cta></div><div slot=\"col-2\"><simple-cta label=\"Read our constitution\" link=\"resources\"></simple-cta></div></grid-plate><p><a href=\"about-club/highlights\">See what our members have done</a></p>"
+      },
+      {
+        "id": "club-leadership",
+        "title": "Leadership",
+        "slug": "about-club/leadership",
+        "order": 0,
+        "parent": "club-about",
+        "indent": 1,
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": ["officers", "people"]
+        },
+        "content": "<p>Our officers are elected each spring and serve for one school year. Email any of them with questions.</p><h2 data-style-guide=\"sectionDivider\" data-design-treatment=\"horz-md\" data-primary=\"2\" data-padding=\"xs\">2026-2027 officers</h2><h3>Executive board</h3><collection-list accent-color=\"grey\"><collection-item icon=\"social:person\" line1=\"A. Example\" line2=\"President\" line3=\"Runs meetings and represents the club\" url=\"mailto:president@example.edu\"></collection-item><collection-item icon=\"social:person\" line1=\"B. Sample\" line2=\"Vice president\" line3=\"Leads the genre circles\" url=\"mailto:vicepresident@example.edu\"></collection-item><collection-item icon=\"social:person\" line1=\"C. Placeholder\" line2=\"Treasurer\" line3=\"Budget, dues and fundraising\" url=\"mailto:treasurer@example.edu\"></collection-item><collection-item icon=\"social:person\" line1=\"D. Stand-in\" line2=\"Secretary\" line3=\"Minutes, membership list and email\" url=\"mailto:secretary@example.edu\"></collection-item><collection-item icon=\"social:person\" line1=\"E. Example\" line2=\"Events chair\" line3=\"Plans author visits and socials\" url=\"mailto:events@example.edu\"></collection-item></collection-list><h3>Circle leads</h3><collection-list accent-color=\"grey\"><collection-item icon=\"social:person\" line1=\"F. Sample\" line2=\"Mystery circle lead\" line3=\"Monthly mystery picks\" url=\"mailto:mystery@example.edu\"></collection-item><collection-item icon=\"social:person\" line1=\"G. Placeholder\" line2=\"Fantasy and science fiction lead\" line3=\"Monthly speculative picks\" url=\"mailto:fantasy@example.edu\"></collection-item><collection-item icon=\"social:person\" line1=\"H. Stand-in\" line2=\"Graphic novel circle lead\" line3=\"Comics and graphic novels\" url=\"mailto:graphic@example.edu\"></collection-item></collection-list><h3>Committees</h3><collection-list accent-color=\"grey\"><collection-item icon=\"social:person\" line1=\"I. Example\" line2=\"Outreach chair\" line3=\"Book drives and library read-alouds\" url=\"mailto:outreach@example.edu\"></collection-item><collection-item icon=\"social:person\" line1=\"J. Sample\" line2=\"Social media chair\" line3=\"Posts, photos and the newsletter\" url=\"mailto:social@example.edu\"></collection-item><collection-item icon=\"social:person\" line1=\"K. Placeholder\" line2=\"THON chair\" line3=\"Our yearly THON fundraiser\" url=\"mailto:thon@example.edu\"></collection-item></collection-list><h3>Faculty advisor</h3><collection-list accent-color=\"grey\"><collection-item icon=\"social:person\" line1=\"L. Stand-in\" line2=\"Faculty advisor\" line3=\"Department of English\" url=\"mailto:advisor@example.edu\"></collection-item></collection-list><h2 data-style-guide=\"sectionDivider\" data-design-treatment=\"horz-md\" data-primary=\"2\" data-padding=\"xs\">Past officers</h2><a11y-collapse-group><a11y-collapse heading=\"2025-2026 executive board\"><div slot=\"content\"><collection-list accent-color=\"grey\"><collection-item icon=\"social:person\" line1=\"M. Example\" line2=\"President\" line3=\"Served 2025-2026\" url=\"mailto:past-president@example.edu\"></collection-item><collection-item icon=\"social:person\" line1=\"N. Sample\" line2=\"Vice president\" line3=\"Served 2025-2026\" url=\"mailto:past-vicepresident@example.edu\"></collection-item><collection-item icon=\"social:person\" line1=\"O. Placeholder\" line2=\"Treasurer\" line3=\"Served 2025-2026\" url=\"mailto:past-treasurer@example.edu\"></collection-item><collection-item icon=\"social:person\" line1=\"P. Stand-in\" line2=\"Secretary\" line3=\"Served 2025-2026\" url=\"mailto:past-secretary@example.edu\"></collection-item></collection-list></div></a11y-collapse></a11y-collapse-group><p data-style-guide=\"calloutInfo\" data-accent=\"9\" data-border-radius=\"md\" data-padding=\"s\" data-box-shadow=\"sm\">Want to lead? Officer elections happen every April. Look at <a href=\"join-contact\">open positions</a> to help out before then.</p>"
+      },
+      {
+        "id": "club-highlights",
+        "title": "Highlights",
+        "slug": "about-club/highlights",
+        "order": 1,
+        "parent": "club-about",
+        "indent": 1,
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": ["achievements", "history"]
+        },
+        "content": "<p>What our members have done together, newest first. Add each new highlight with the year, what happened and who took part.</p><timeline-player title=\"Club highlights\" view=\"list\"><ol><li><time datetime=\"2026-04\">April 2026</time><h2>Read-a-thon raises money for THON</h2><p>Thirty members read for 24 hours and raised money for THON through page pledges.</p><p><strong>Organized by:</strong> K. Placeholder, I. Example</p></li><li><time datetime=\"2026-02\">February 2026</time><h2>Campus visit from a debut novelist</h2><p>More than 120 people came to our largest author Q&amp;A, held with the Department of English.</p><p><strong>Organized by:</strong> E. Example, A. Example</p></li><li><time datetime=\"2025-11\">November 2025</time><h2>Book drive for local schools</h2><p>Members collected 600 books for three elementary school libraries.</p><p><strong>Organized by:</strong> I. Example and the outreach committee</p></li><li><time datetime=\"2025-04\">April 2025</time><h2>Student organization of the year</h2><p>Student affairs named Roaring Readers its student organization of the year.</p><p><strong>Accepted by:</strong> M. Example, N. Sample</p></li><li><time datetime=\"2024-09\">September 2024</time><h2>Graphic novel circle launches</h2><p>Our fifth genre circle started with twelve members and has met every month since.</p><p><strong>Founded by:</strong> H. Stand-in</p></li></ol></timeline-player>"
+      },
+      {
+        "id": "club-partners",
+        "title": "Partners",
+        "slug": "about-club/partners",
+        "order": 2,
+        "parent": "club-about",
+        "indent": 1,
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": ["sponsors", "partners"]
+        },
+        "content": "<p>Our partners help us buy books, bring authors to campus and run events that are free to attend. Thank you.</p><h2 data-style-guide=\"sectionDivider\" data-design-treatment=\"horz-md\" data-primary=\"2\" data-padding=\"xs\">Our partners</h2><collection-list accent-color=\"grey\"><collection-item icon=\"maps:local-library\" line1=\"Example Public Library\" line2=\"Community partner\" line3=\"Hosts our read-alouds and book drives\" url=\"https://example.org/\"></collection-item><collection-item icon=\"maps:store-mall-directory\" line1=\"Sample Street Books\" line2=\"Local bookstore\" line3=\"Club discount on each month's pick\" url=\"https://example.org/\"></collection-item><collection-item icon=\"social:school\" line1=\"Department of English\" line2=\"Academic sponsor\" line3=\"Funds our author visits\" url=\"https://example.org/\"></collection-item></collection-list><h2 data-style-guide=\"sectionDivider\" data-design-treatment=\"horz-md\" data-primary=\"2\" data-padding=\"xs\">Become a partner</h2><p>Partners can sponsor an author visit, donate books for a drive, or offer members a discount. We thank partners at events, in our newsletter and on this page.</p><simple-cta label=\"Talk to our treasurer\" link=\"mailto:treasurer@example.edu?subject=Partnering%20with%20Roaring%20Readers\"></simple-cta>"
       },
       {
         "id": "club-events",
-        "title": "Events & Meetings",
+        "title": "Events",
         "slug": "events-meetings",
         "order": 2,
         "parent": null,
         "indent": 0,
-        "content": "<h2 data-style-guide=\"sectionDivider\" data-design-treatment=\"horz-md\" data-primary=\"2\" data-padding=\"xs\">Monthly Meetup</h2><ul><li><strong>Where:</strong> Paterno Library and Zoom</li><li><strong>When:</strong> Every third Thursday at 7:00 PM</li></ul><media-image source=\"https://upload.wikimedia.org/wikipedia/commons/2/29/Pattee_Mall_PSU.jpg\" card alt=\"Pattee Mall outside the library on a sunny day\" accent-color=\"grey\" size=\"wide\" offset=\"none\"></media-image><h2 data-style-guide=\"sectionDivider\" data-design-treatment=\"horz-md\" data-primary=\"2\" data-padding=\"xs\">Special Events</h2><ul><li><strong>Guest Author Q&amp;A:</strong> A live session with featured authors</li><li><strong>Annual Book Swap:</strong> A summer picnic exchange</li><li><strong>Literary Trivia Night:</strong> A team-based competition</li></ul><p data-style-guide=\"calloutInfo\" data-accent=\"9\" data-border-radius=\"md\" data-padding=\"s\" data-box-shadow=\"sm\">New members are welcome at any meetup. You don’t need to have finished the book.</p>",
         "metadata": {
           "published": true,
           "hideInMenu": false,
           "tags": ["schedule", "calendar"]
-        }
+        },
+        "content": "<h2 data-style-guide=\"sectionDivider\" data-design-treatment=\"horz-md\" data-primary=\"2\" data-padding=\"xs\">Regular meetings</h2><editable-table accent-color=\"grey\" column-header><table><caption>Meetings this semester</caption><thead><tr><th scope=\"col\">Meeting</th><th scope=\"col\">When</th><th scope=\"col\">Where</th></tr></thead><tbody><tr><td>Book club meeting</td><td>Every other Thursday, 7:00 PM</td><td>Library, Room 201 and Zoom</td></tr><tr><td>Mystery circle</td><td>First Tuesday, 6:00 PM</td><td>Student union, Room 104</td></tr><tr><td>Fantasy and science fiction circle</td><td>Second Wednesday, 6:00 PM</td><td>Student union, Room 104</td></tr><tr><td>Graphic novel circle</td><td>Third Monday, 5:00 PM</td><td>Library, Room 115</td></tr><tr><td>Officer meeting (open to members)</td><td>Last Sunday, 4:00 PM</td><td>Zoom</td></tr></tbody></table></editable-table><media-image source=\"https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-4x3.svg\" card alt=\"Placeholder for a photo of the meeting room\" accent-color=\"grey\" size=\"wide\" offset=\"none\"></media-image><h2 data-style-guide=\"sectionDivider\" data-design-treatment=\"horz-md\" data-primary=\"2\" data-padding=\"xs\">Special events</h2><ul><li><strong>Author Q&amp;A:</strong> a visiting author talks about their work and answers your questions</li><li><strong>Review writing workshop:</strong> how to write a review people want to read</li><li><strong>Book swap picnic:</strong> bring a book you've finished and leave with a new one</li><li><strong>Literary trivia night:</strong> teams of four, prizes from our partners</li><li><strong>Read-a-thon for THON:</strong> pledges for every page our members read</li></ul><p data-style-guide=\"calloutInfo\" data-accent=\"9\" data-border-radius=\"md\" data-padding=\"s\" data-box-shadow=\"sm\">New members are welcome at every meeting and event. You don't need to have finished the book.</p><simple-cta label=\"Get meeting reminders\" link=\"join-contact\"></simple-cta>"
       },
       {
         "id": "club-blog",
@@ -75,26 +117,68 @@
         "order": 3,
         "parent": null,
         "indent": 0,
-        "content": "<h2 data-style-guide=\"headline\" data-design-treatment=\"vert\" data-primary=\"8\" data-padding=\"xs\" data-border-radius=\"xs\">The Bookworm’s Ledger</h2><p>Our member-written blog. Here is what we post about:</p><ul><li><strong>DNF Corner:</strong> Honest reviews of books we didn’t finish</li><li><strong>Member Spotlight:</strong> Monthly interviews</li><li><strong>Local Bookstore Tours:</strong> Hidden gems in the city</li><li><strong>Top 5 Lists:</strong> Curated reading lists</li></ul><blockquote data-style-guide=\"pullQuote\" data-design-treatment=\"dropCap-sm\" data-primary=\"2\" data-accent=\"2\" data-border-radius=\"xs\" data-padding=\"s\">A book you didn’t finish can still start a great conversation.</blockquote>",
         "metadata": {
           "published": true,
           "hideInMenu": false,
-          "tags": ["projects", "resources"]
-        }
+          "tags": ["blog"]
+        },
+        "content": "<h2 data-style-guide=\"headline\" data-design-treatment=\"vert\" data-primary=\"8\" data-padding=\"xs\" data-border-radius=\"xs\">The Bookworm's Ledger</h2><p>Posts written by our members. Add a new page under Blog for each post; the newest goes first.</p><ul><li><strong>DNF Corner:</strong> honest reviews of books we didn't finish</li><li><strong>Member Spotlight:</strong> a monthly interview with a member</li><li><strong>Bookstore Tours:</strong> local shops worth the trip</li><li><strong>Top 5 Lists:</strong> reading lists picked by the club</li></ul><blockquote data-style-guide=\"pullQuote\" data-design-treatment=\"dropCap-sm\" data-primary=\"2\" data-accent=\"2\" data-border-radius=\"xs\" data-padding=\"s\">A book you didn't finish can still start a great conversation.</blockquote>"
       },
       {
-        "id": "club-contact",
-        "title": "Join & Contact",
-        "slug": "join-contact",
+        "id": "club-post-spotlight",
+        "title": "Member Spotlight: B. Sample",
+        "slug": "blog/member-spotlight",
+        "order": 0,
+        "parent": "club-blog",
+        "indent": 1,
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": ["blog", "spotlight"]
+        },
+        "content": "<p>This month we talked with B. Sample, our vice president and a member since their first year.</p><h2>How did you find the club?</h2><p>A friend dragged me to the welcome back meeting. I hadn't read the book, and nobody minded.</p><h2>What are you reading now?</h2><p>Something from the fantasy circle's list. Ask me at the next meeting.</p><h2>Advice for new members?</h2><p>Come to one genre circle. They're small, and it's the easiest way to make friends here.</p>"
+      },
+      {
+        "id": "club-post-top5",
+        "title": "Top 5 books for a long break",
+        "slug": "blog/top-5-break-reads",
+        "order": 1,
+        "parent": "club-blog",
+        "indent": 1,
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": ["blog", "lists"]
+        },
+        "content": "<p>Five books our members recommend for long breaks, chosen by a club vote. Add your own title, author and one line on why each one made the list.</p><ol><li><strong>Book title one</strong> by Author Name: why members loved it</li><li><strong>Book title two</strong> by Author Name: why members loved it</li><li><strong>Book title three</strong> by Author Name: why members loved it</li><li><strong>Book title four</strong> by Author Name: why members loved it</li><li><strong>Book title five</strong> by Author Name: why members loved it</li></ol>"
+      },
+      {
+        "id": "club-resources",
+        "title": "Resources",
+        "slug": "resources",
         "order": 4,
         "parent": null,
         "indent": 0,
-        "content": "<p>Have a book recommendation or a question? We’d love to hear from you.</p><ul><li><strong>Location:</strong> HUB-Robeson Center, Suite 204</li><li><strong>Phone:</strong> (814) 555-2732</li><li><strong>Email:</strong> hello@example.com</li><li><strong>Office Hours:</strong> Tuesday and Thursday, 2 to 4 PM</li></ul><p data-style-guide=\"calloutSuccess\" data-accent=\"10\" data-border-radius=\"md\" data-padding=\"s\" data-box-shadow=\"sm\"><strong>Ready to start your next chapter?</strong> Come to any monthly meetup and say hello.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": ["resources", "documents"]
+        },
+        "content": "<p>Guides, lists and documents for members and anyone who wants to start reading more.</p><h2 data-style-guide=\"sectionDivider\" data-design-treatment=\"horz-md\" data-primary=\"2\" data-padding=\"xs\">New to reading for fun?</h2><ul><li><a href=\"https://example.org/\">Finding your next book</a>: how to use the library's reading lists and recommendations</li><li><a href=\"https://example.org/\">The public library app</a>: free e-books and audiobooks with a library card</li><li><a href=\"blog/top-5-break-reads\">Our Top 5 lists</a>: picks voted on by members</li></ul><h2 data-style-guide=\"sectionDivider\" data-design-treatment=\"horz-md\" data-primary=\"2\" data-padding=\"xs\">For discussion leaders</h2><ul><li><a href=\"https://example.org/\">Discussion question template</a>: ten questions that work for almost any book</li><li><a href=\"https://example.org/\">Running a small group</a>: keeping a conversation going and making room for quiet voices</li><li><a href=\"https://example.org/\">Content notes guide</a>: how we flag hard topics before a meeting</li></ul><h2 data-style-guide=\"sectionDivider\" data-design-treatment=\"horz-md\" data-primary=\"2\" data-padding=\"xs\">Club documents</h2><ul><li><a href=\"https://example.org/\">Constitution</a></li><li><a href=\"https://example.org/\">Meeting minutes</a></li><li><a href=\"https://example.org/\">Reading challenge tracker</a></li><li><a href=\"https://example.org/\">Event planning checklist</a></li></ul>"
+      },
+      {
+        "id": "club-contact",
+        "title": "Join",
+        "slug": "join-contact",
+        "order": 5,
+        "parent": null,
+        "indent": 0,
         "metadata": {
           "published": true,
           "hideInMenu": false,
           "tags": ["join", "contact"]
-        }
+        },
+        "content": "<p>Roaring Readers is open to every student. Whether you read one book a year or one a week, there's a seat for you.</p><h2 data-style-guide=\"sectionDivider\" data-design-treatment=\"horz-md\" data-primary=\"2\" data-padding=\"xs\">How to join</h2><ddd-steps-list><ddd-steps-list-item title=\"Come to a meeting\"><p>Come to any book club meeting or genre circle. You don't need to have read the book.</p></ddd-steps-list-item><ddd-steps-list-item title=\"Sign up\"><p>Add your name to the member list so you get the newsletter and can vote on books.</p></ddd-steps-list-item><ddd-steps-list-item title=\"Join the group chat\"><p>Get reminders and help pick what we read next.</p></ddd-steps-list-item></ddd-steps-list><simple-cta label=\"Become a member\" link=\"mailto:secretary@example.edu?subject=I%20want%20to%20join\"></simple-cta><h2 data-style-guide=\"sectionDivider\" data-design-treatment=\"horz-md\" data-primary=\"2\" data-padding=\"xs\">Why join?</h2><ul><li><strong>Read more widely:</strong> find books and genres you'd never pick up on your own</li><li><strong>Community:</strong> meet people who love talking about books as much as you do</li><li><strong>Leadership:</strong> run a circle, plan an event, or serve on the board</li><li><strong>Give back:</strong> get books to local schools and raise money for THON</li></ul><person-testimonial name=\"B. Sample\" position=\"Member since 2024\" image=\"https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-person.svg\"><p>I came for one meeting and stayed for the people. It's the best part of my week.</p></person-testimonial><h2 data-style-guide=\"sectionDivider\" data-design-treatment=\"horz-md\" data-primary=\"2\" data-padding=\"xs\">Stay connected</h2><p>Our group chat is where the club talks between meetings: reminders, book votes, what we're reading and rides to events.</p><collection-list accent-color=\"grey\"><collection-item icon=\"hax:discord\" line1=\"Group chat\" line2=\"Reminders and book votes\" url=\"https://discord.com/\"></collection-item><collection-item icon=\"mdi-social:instagram\" line1=\"Instagram\" line2=\"Photos from meetings and events\" url=\"https://instagram.com/\"></collection-item><collection-item icon=\"icons:mail\" line1=\"Newsletter\" line2=\"One email a month\" url=\"mailto:newsletter@example.edu?subject=Add%20me%20to%20the%20newsletter\"></collection-item></collection-list><h2 data-style-guide=\"sectionDivider\" data-design-treatment=\"horz-md\" data-primary=\"2\" data-padding=\"xs\">Open positions</h2><p>We're looking for members to help run the club. No experience needed.</p><a11y-collapse-group><a11y-collapse heading=\"Social media chair\"><div slot=\"content\"><p>Post meeting reminders and event photos, and help grow our following. About two hours a week.</p><simple-cta label=\"Apply for social media chair\" link=\"mailto:president@example.edu?subject=Social%20media%20chair\"></simple-cta></div></a11y-collapse><a11y-collapse heading=\"Outreach volunteer\"><div slot=\"content\"><p>Help run book drives and read-alouds at the public library. Pick the events that fit your schedule.</p><simple-cta label=\"Apply to volunteer\" link=\"mailto:outreach@example.edu?subject=Outreach%20volunteer\"></simple-cta></div></a11y-collapse><a11y-collapse heading=\"Circle lead (nonfiction)\"><div slot=\"content\"><p>Start our nonfiction circle: pick the books and lead one meeting a month.</p><simple-cta label=\"Apply to lead a circle\" link=\"mailto:vicepresident@example.edu?subject=Nonfiction%20circle\"></simple-cta></div></a11y-collapse></a11y-collapse-group><h2 data-style-guide=\"sectionDivider\" data-design-treatment=\"horz-md\" data-primary=\"2\" data-padding=\"xs\">Contact us</h2><ul><li><strong>Email:</strong> <a href=\"mailto:hello@example.edu\">hello@example.edu</a></li><li><strong>Office:</strong> Student union, Suite 204</li><li><strong>Office hours:</strong> Tuesdays and Thursdays, 2 to 4 PM</li></ul><p data-style-guide=\"calloutSuccess\" data-accent=\"10\" data-border-radius=\"md\" data-padding=\"s\" data-box-shadow=\"sm\"><strong>Ready to start your next chapter?</strong> Come to any meeting and say hello.</p>"
       }
     ],
     "files": []

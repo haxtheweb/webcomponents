@@ -63,7 +63,7 @@
     },
     {
       "title": "Club Website",
-      "description": "A website for a student club or organization on the Polaris Flex theme: about, events, a blog and a way to join, shown with a sample book club.",
+      "description": "A website for a student club or organization on the Polaris Flex theme: about, leadership, highlights, partners, events, a blog, resources and a way to join, shown with a sample book club.",
       "image": "/elements/haxcms-elements/lib/theme-screenshots/theme-polaris-flex-theme-thumb.jpg",
       "priority": 0,
       "category": ["Website", "Organization", "Blog"],
@@ -74,7 +74,7 @@
       "demo-url": "#",
       "skeleton-url": "skeletons/club-website.json",
       "theme": "polaris-flex-theme",
-      "pageCount": 5
+      "pageCount": 11
     },
     {
       "title": "Department or Office",

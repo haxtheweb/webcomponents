@@ -1,0 +1,189 @@
+/**
+ * Copyright 2026 The Pennsylvania State University
+ * @license Apache-2.0, see LICENSE for full text.
+ */
+// Source of the build cache check at the top of build.js (the magic script).
+// `node scripts/build-magic-script.mjs` minifies this file into build.js; edit
+// it here, never in build.js.
+//
+// Invariant: a browser never keeps running a mix of built files from two
+// deploys. Built modules (build/...) are cached for a long time and their
+// paths carry no version, so the build ID is what tells deploys apart:
+// gulp stamps HAXCDNBuildId into build.js from a hash of every built file, and
+// build.js itself is fetched fresh on every page load.
+//
+// - ID differs from the one this browser last saw: the build files this
+//   browser has loaded from this CDN are fetched again past the cache, then
+//   the page reloads once (only early in the page's life, never twice).
+// - A tab left open finds a new ID when it is shown again: the files are
+//   refreshed in the background so the next page load is clean; the open
+//   page is not reloaded, so nothing being edited is lost.
+// - A module that fails to link (a stale file missing an export) gets the
+//   same refresh and one reload: the backstop for anything the ID misses.
+// - No ID (an unstamped development copy), no storage, or no fetch: the page
+//   loads exactly as before. Nothing here may stop the loader below it.
+(function (g) {
+  try {
+    var doc = g.document;
+    var id = g.HAXCDNBuildId || "";
+    // the same CDN base the loader below picks
+    var base = new URL(g.__appCDN || g.WCGlobalCDNPath || "./", doc.baseURI)
+      .href;
+    var build = base + "build/";
+    var key = "hax-cdn-build:" + base;
+    var src = (doc.currentScript && doc.currentScript.src) || "";
+    var store = g.localStorage;
+    var seen = null;
+    // a page loads hundreds of modules; keep their timing entries so the
+    // list of what was loaded is complete
+    try {
+      g.performance.setResourceTimingBufferSize(3000);
+    } catch (e) {}
+    try {
+      seen = JSON.parse(store.getItem(key) || "null");
+    } catch (e) {}
+    var urls = seen && Array.isArray(seen.u) ? seen.u : [];
+    var busy = false;
+    var healed = false;
+    // build files this page has requested from this CDN
+    var loaded = function () {
+      var out = [];
+      try {
+        g.performance.getEntriesByType("resource").forEach(function (r) {
+          if (r.name.indexOf(build) === 0) {
+            out.push(r.name.split("#")[0]);
+          }
+        });
+      } catch (e) {}
+      return out;
+    };
+    var unique = function (list) {
+      var keep = {};
+      return list.filter(function (u) {
+        if (keep[u]) {
+          return false;
+        }
+        keep[u] = true;
+        return true;
+      });
+    };
+    var save = function () {
+      urls = unique(urls.concat(loaded())).slice(-2000);
+      try {
+        store.setItem(key, JSON.stringify({ i: id, u: urls }));
+      } catch (e) {}
+    };
+    // fetch past the cache, which replaces the cached copy
+    var refresh = function (list) {
+      return Promise.all(
+        unique(list).map(function (u) {
+          return g.fetch(u, { cache: "reload" }).catch(function () {});
+        }),
+      );
+    };
+    var early = function () {
+      try {
+        return g.performance.now() < 20000;
+      } catch (e) {
+        return false;
+      }
+    };
+    // one reload per reason per tab session, so a broken deploy can't loop
+    var reloadOnce = function (reason) {
+      try {
+        var flag = "hax-cdn-reload:" + base + reason;
+        if (!g.sessionStorage.getItem(flag)) {
+          g.sessionStorage.setItem(flag, "1");
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    };
+    var renew = function (list, reload, reason) {
+      busy = true;
+      return refresh(list).then(function () {
+        busy = false;
+        save();
+        if (reload && early() && reloadOnce(reason)) {
+          g.location.reload();
+        }
+      });
+    };
+    if (id && store) {
+      if (seen && seen.i && seen.i !== id) {
+        renew(urls.concat(loaded()), true, id);
+      } else {
+        save();
+      }
+      // record what this page loaded; skipped while a refresh is running so
+      // an unfinished refresh is tried again on the next load
+      g.addEventListener("pagehide", function () {
+        if (!busy) {
+          save();
+        }
+      });
+      var checked = Date.now();
+      doc.addEventListener("visibilitychange", function () {
+        if (
+          doc.visibilityState !== "visible" ||
+          busy ||
+          !src ||
+          Date.now() - checked < 300000
+        ) {
+          return;
+        }
+        checked = Date.now();
+        g.fetch(src, { cache: "no-cache" })
+          .then(function (r) {
+            return r.ok ? r.text() : "";
+          })
+          .then(function (text) {
+            var m = /HAXCDNBuildId="([0-9a-f]+)"/.exec(text);
+            if (m && m[1] !== id && !busy) {
+              id = m[1];
+              renew(urls.concat(loaded()), false, id);
+            }
+          })
+          .catch(function () {});
+      });
+    }
+    // the backstop: a built module that fails to link
+    var linkError =
+      /provide an export|does not provide|import not found|binding name/i;
+    var heal = function (extra) {
+      if (healed) {
+        return;
+      }
+      healed = true;
+      renew(urls.concat(loaded(), extra), true, "link" + id).then(function () {
+        if (!early()) {
+          g.console.warn(
+            "HAX: a built file was out of date and has been refreshed; reload the page to use it.",
+          );
+        }
+      });
+    };
+    g.addEventListener("error", function (e) {
+      var file = (e && e.filename) || "";
+      var message = (e && e.message) || "";
+      if (file.indexOf(build) !== 0 || !linkError.test(message)) {
+        return;
+      }
+      var extra = [file];
+      // Chrome names the module the export was looked for in
+      var m = /module '([^']+)'/.exec(message);
+      if (m) {
+        try {
+          extra.push(new URL(m[1], file).href);
+        } catch (x) {}
+      }
+      heal(extra);
+    });
+    g.addEventListener("unhandledrejection", function (e) {
+      var r = e && e.reason;
+      if (r && r.name === "SyntaxError" && linkError.test(r.message || "")) {
+        heal([]);
+      }
+    });
+  } catch (e) {}
+})(globalThis);
