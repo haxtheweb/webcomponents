@@ -13,6 +13,7 @@ import "@haxtheweb/scroll-button/scroll-button.js";
 import { autorun, toJS } from "mobx";
 import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
 import { loadFontFamily } from "@haxtheweb/d-d-d/lib/fonts.js";
+import { TerribleReflowStyles } from "./terrible-reflow-styles.js";
 /**
  * @title Terrible Productionz
  * `themes inspired by creations by btopro from his youth. legitimate, terrible websites.`
@@ -241,6 +242,7 @@ class TerribleProductionzThemes extends HAXCMSRememberRoute(
           }
         }
       `,
+      TerribleReflowStyles,
     ];
   }
   /**

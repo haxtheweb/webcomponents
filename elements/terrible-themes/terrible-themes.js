@@ -12,6 +12,7 @@ import "@haxtheweb/haxcms-elements/lib/ui-components/active-item/site-active-tit
 import "@haxtheweb/haxcms-elements/lib/ui-components/navigation/site-top-menu.js";
 import "@haxtheweb/haxcms-elements/lib/ui-components/layout/site-footer.js";
 import "@haxtheweb/haxcms-elements/lib/ui-components/navigation/site-menu-button.js";
+import { TerribleReflowStyles } from "./lib/terrible-reflow-styles.js";
 /**
  * @title Terrible 407
  * `themes inspired by creations by btopro from his youth. legitimate, terrible websites.`
@@ -296,6 +297,7 @@ class TerribleThemes extends HAXCMSRememberRoute(
           }
         }
       `,
+      TerribleReflowStyles,
     ];
   }
   /**

@@ -13,6 +13,7 @@ import "@haxtheweb/haxcms-elements/lib/ui-components/site/site-title.js";
 import "@haxtheweb/haxcms-elements/lib/ui-components/active-item/site-active-title.js";
 import "@haxtheweb/scroll-button/scroll-button.js";
 import { autorun, toJS } from "mobx";
+import { TerribleReflowStyles } from "./terrible-reflow-styles.js";
 /**
  * @title Terrible Blog
  * `themes inspired by creations by btopro from his youth. legitimate, terrible websites.`
@@ -162,6 +163,7 @@ class TerribleOutletThemes extends HAXCMSRememberRoute(
           }
         }
       `,
+      TerribleReflowStyles,
     ];
   }
   /**

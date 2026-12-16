@@ -803,7 +803,11 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
         .footer {
           background-color: var(--hax-ui-surface);
         }
-        @media (min-height: 600px) {
+        /* the status bar stays in view while the outline scrolls, on screens
+           with room for it. On a phone width its hint wraps to three lines,
+           and pinned it would sit over the rows scrolling under it (WCAG
+           1.4.10), so there it stays at the end of the outline */
+        @media (min-height: 600px) and (min-width: 600px) {
           .footer {
             position: sticky;
             bottom: var(--outline-designer-sticky-bottom, 0);

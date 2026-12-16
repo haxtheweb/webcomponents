@@ -13,6 +13,7 @@ import "@haxtheweb/haxcms-elements/lib/ui-components/active-item/site-active-tit
 import "@haxtheweb/haxcms-elements/lib/ui-components/site/site-title.js";
 import "@haxtheweb/haxcms-elements/lib/ui-components/blocks/site-children-block.js";
 import { autorun, toJS } from "mobx";
+import { TerribleReflowStyles } from "./terrible-reflow-styles.js";
 /**
  * @title Terrible Resume
  * `themes inspired by creations by btopro from his youth. legitimate, terrible websites.`
@@ -138,6 +139,11 @@ class TerribleResumeThemes extends HAXCMSRememberRoute(
             --haxcms-basic-theme-accent-color
           );
         }
+        /* the site name sits on the menu bar's blue: white text, like the
+           menu links beside it (black on #005a9e was 2.95:1) */
+        site-top-menu site-title {
+          color: #ffffff;
+        }
         :host([dark-mode]) site-top-menu {
           --site-top-menu-bg: #111827;
           --site-top-menu-link-color: #ffffff;
@@ -169,6 +175,7 @@ class TerribleResumeThemes extends HAXCMSRememberRoute(
           }
         }
       `,
+      TerribleReflowStyles,
     ];
   }
   /**

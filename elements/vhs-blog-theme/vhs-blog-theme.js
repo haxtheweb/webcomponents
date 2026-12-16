@@ -1151,6 +1151,12 @@ class VhsBlogTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
         vhs-blog-console retro-controller {
           zoom: 0.8;
         }
+        /* picked up, the pad grows enough that its smallest buttons (the
+           d-pad, Select, Start) clear 24px even through the 0.8 zoom
+           (WCAG 2.5.8) */
+        vhs-blog-console retro-controller {
+          --retro-controller-held-scale: 2.25;
+        }
         /* the controller is an easter egg drawn at miniature size; it is
            picked up (shown at a pressable size) before its buttons work,
            and on a touch screen it is not offered (WCAG 2.5.8) */
