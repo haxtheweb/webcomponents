@@ -3396,6 +3396,8 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
     target.setAttribute("aria-label", this.t.editTitle);
     target.classList.add("shown");
     target.innerText = e.target.innerText;
+    // what the field started with: leaving it unchanged changes nothing
+    target.__editStart = target.textContent;
     target.focus();
     // get the selection and select all
     if (this.shadowRoot.getSelection) {
@@ -3416,28 +3418,52 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
 
   monitorTitle(e) {
     if (e.key === "Enter") {
-      // capture the typed text FIRST, before any change to the editing
-      // host: Chromium rolls the focused host back to its pre-edit text
-      // once contenteditable comes off, and WebKit already reports the
-      // pre-edit text once the host is hidden. textContent equals what
-      // innerText returned here before (the host was already hidden)
-      let title = e.target.textContent;
-      e.target.classList.remove("shown");
-      e.target.previousElementSibling.classList.add("shown");
-      e.target.removeAttribute("contenteditable");
-      let itemId = e.target
-        .closest("[data-item-id]")
-        .getAttribute("data-item-id");
-      for (let index = 0; index < this.items.length; index++) {
-        if (this.items[index].id === itemId && title != "") {
-          if (!this.items[index].new) {
-            this.items[index].modified = true;
-          }
-          this.items[index].title = title;
-        }
-      }
-      this.requestUpdate();
+      this._commitTitleEdit(e.target, false);
     }
+  }
+
+  /**
+   * End a page title edit, keeping what was typed: Enter, or leaving the
+   * field (a click on Save, another row, anywhere). Only Escape cancels
+   * (monitorEsc). A title that is empty keeps the page's title; one that
+   * is unchanged marks nothing modified when it ends on blur.
+   * @param {HTMLElement} host the contenteditable title
+   * @param {boolean} onBlur the field was left rather than Entered
+   */
+  _commitTitleEdit(host, onBlur) {
+    // capture the typed text FIRST, before any change to the editing
+    // host: Chromium rolls the focused host back to its pre-edit text
+    // once contenteditable comes off, and WebKit already reports the
+    // pre-edit text once the host is hidden. textContent equals what
+    // innerText returned here before (the host was already hidden)
+    let title = host.textContent;
+    host.classList.remove("shown");
+    host.previousElementSibling.classList.add("shown");
+    host.removeAttribute("contenteditable");
+    let itemId = host.closest("[data-item-id]").getAttribute("data-item-id");
+    for (let index = 0; index < this.items.length; index++) {
+      if (this.items[index].id === itemId && title != "") {
+        // leaving the field without typing keeps the stored title exactly
+        if (
+          onBlur &&
+          (this.items[index].title === title || host.__editStart === title)
+        ) {
+          continue;
+        }
+        if (!this.items[index].new) {
+          this.items[index].modified = true;
+        }
+        this.items[index].title = title;
+      }
+    }
+    if (onBlur) {
+      // the label shows the stored title again (an empty field kept it)
+      const item = this.items.find((i) => i.id === itemId);
+      if (item) {
+        host.innerText = item.title;
+      }
+    }
+    this.requestUpdate();
   }
 
   monitorHeading(e) {
@@ -3521,10 +3547,22 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
   }
   blurTitle(e) {
     if (!this._blurBlock) {
-      e.target.classList.remove("shown");
-      e.target.removeAttribute("contenteditable");
-      e.target.previousElementSibling.classList.add("shown");
-      e.target.innerText = e.target.previousElementSibling.innerText;
+      // leaving a page title that is still being edited keeps what was
+      // typed, the same as Enter: clicking Save (or anywhere) right after
+      // typing a new page's name used to throw the name away
+      // (haxtheweb/issues#3520). Escape takes contenteditable off before
+      // the blur, so a cancelled edit still reverts below.
+      if (
+        e.target.hasAttribute("contenteditable") &&
+        e.target.closest("[data-item-id]")
+      ) {
+        this._commitTitleEdit(e.target, true);
+      } else {
+        e.target.classList.remove("shown");
+        e.target.removeAttribute("contenteditable");
+        e.target.previousElementSibling.classList.add("shown");
+        e.target.innerText = e.target.previousElementSibling.innerText;
+      }
     }
     setTimeout(() => {
       this._blurBlock = false;
@@ -5735,6 +5773,27 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
       _nudgeId: { state: true },
       _undo: { state: true },
     };
+  }
+  willUpdate(changedProperties) {
+    if (super.willUpdate) {
+      super.willUpdate(changedProperties);
+    }
+    // a selection only ever names pages the outline holds: when the items
+    // are replaced (reload after Save, Discard) a checked page that is gone
+    // or renumbered drops out, so the shell never counts a page with no
+    // ticked box (haxtheweb/issues#3520). Selection only, the items and
+    // their save path are not touched.
+    if (
+      changedProperties.has("items") &&
+      Array.isArray(this.selectedPages) &&
+      this.selectedPages.length
+    ) {
+      const ids = new Set((this.items || []).map((item) => item.id));
+      const kept = this.selectedPages.filter((id) => ids.has(id));
+      if (kept.length !== this.selectedPages.length) {
+        this.selectedPages = kept;
+      }
+    }
   }
   updated(changedProperties) {
     super.updated(changedProperties);
