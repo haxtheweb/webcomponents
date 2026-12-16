@@ -12,9 +12,12 @@
 // message is the dialog's message, or its field label (then its title) when
 // it has none; value is a prompt's starting value.
 
+import { waitUntil } from "@open-wc/testing";
+
+// the prompt's simple-fields-field keeps its input as .field once rendered
 async function waitForField(field) {
-  for (let i = 0; field && !field.field && i < 50; i++) {
-    await new Promise((resolve) => setTimeout(resolve, 10));
+  if (field) {
+    await waitUntil(() => field.field, "the prompt's field renders");
   }
 }
 
