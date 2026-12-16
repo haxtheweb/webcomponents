@@ -5,10 +5,7 @@
 import { css, html } from "lit";
 import { autorun, toJS } from "mobx";
 import { HAXCMSLitElementTheme } from "@haxtheweb/haxcms-elements/lib/core/HAXCMSLitElementTheme.js";
-import {
-  store,
-  siteWantsNetworkBar,
-} from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
+import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import { HaxUiAdminTokens } from "@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js";
 import { HAXCMSThemeParts } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSThemeParts.js";
@@ -81,10 +78,9 @@ function go(url) {
  * site's menu in a sidebar beside each page, a breadcrumb from its outline
  * and nothing to load.
  *
- * The HAX network bar shows when the site turns it on (the site setting
- * networkBar, or the older theme variable `network: "hax"`; see
- * siteWantsNetworkBar); it finds which network site it is on from the
- * address, or the theme variable `networkCurrent` names it. Merlin, in the network
+ * The HAX network bar shows when `metadata.theme.variables.network` is
+ * `"hax"` (as in hax-marketing-theme); it finds which network site it is on
+ * from the address, or `networkCurrent` names it. Merlin, in the network
  * bar, can jump to every page of the site as well as across the network, and
  * its developer list (">") holds "Developer mode: goggles", which puts on the
  * goggles with the Connect lens (lib/ecosystem-connect.js).
@@ -107,8 +103,8 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
     return "ecosystem-theme";
   }
   /**
-   * Draws the HAX network bar in its own markup (when the site shows it),
-   * so the platform doesn't put another one above it, and Merlin's
+   * Draws the HAX network bar in its own markup (theme variable network:
+   * "hax"), so the platform doesn't put another one above it, and Merlin's
    * jump list hears from the bar (hax-network-merlin).
    */
   static get drawsNetworkBar() {
@@ -136,7 +132,6 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
     this._active = null;
     this._onHash = () => this._arrive();
     this._vars = {};
-    this._networkBar = false;
     this._title = "";
     this._domain = "";
     this._disposers = [];
@@ -167,8 +162,6 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
       _items: { type: Array, state: true },
       _active: { type: Object, state: true },
       _vars: { type: Object, state: true },
-      /** the site shows the HAX network bar (siteWantsNetworkBar) */
-      _networkBar: { type: Boolean, state: true },
       _title: { type: String, state: true },
       _domain: { type: String, state: true },
       /** a site placed an <ecosystem-web> in one of the regions */
@@ -194,11 +187,9 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
         const meta = (m && m.metadata) || {};
         const theme = meta.theme || {};
         const site = meta.site || {};
-        const networkBar = siteWantsNetworkBar(m);
         Promise.resolve().then(() => {
           this._items = items;
           this._vars = theme.variables || {};
-          this._networkBar = networkBar;
           this._title = (m && m.title) || "";
           this._domain = String(site.domain || "").replace(/^https?:\/\//, "");
         });
@@ -1006,7 +997,7 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
   _renderTop(v) {
     return html`
       ${
-        this._networkBar
+        v.network === "hax"
           ? html`<hax-network-bar
               current="${v.networkCurrent || ""}"
             ></hax-network-bar>`

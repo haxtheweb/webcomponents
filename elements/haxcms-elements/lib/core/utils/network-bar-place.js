@@ -5,10 +5,8 @@
 /**
  * The HAX network bar above a site's theme (haxtheweb/issues#3431).
  *
- * A site in the HAX network says so with the site setting
- * metadata.site.settings.networkBar (haxtheweb/issues#3535; older sites,
- * the theme variable `network: "hax"`): see siteWantsNetworkBar in
- * haxcms-site-store.js. A theme that draws the bar itself
+ * A site in the HAX network says so with the theme variable `network: "hax"`
+ * (site.json metadata.theme.variables). A theme that draws the bar itself
  * (hax-marketing-theme, `static get drawsNetworkBar()`) has it in its own
  * markup; for any other theme the platform puts one bar at the top of the
  * page, above the theme. It is the same element from the shared build on
@@ -25,8 +23,7 @@ export const NETWORK_BAR_HEIGHT = 65;
 const MARK = "data-haxcms-network";
 
 /**
- * Whether a site's theme settings ask for the HAX network bar (the older
- * theme variable; the site setting comes first, see siteWantsNetworkBar).
+ * Whether a site's theme settings ask for the HAX network bar.
  * @param {Object} themeData site.json metadata.theme
  * @returns {Boolean}
  */
@@ -115,18 +112,16 @@ export function placeNetworkBar(doc = globalThis.document, load = null) {
 }
 
 /**
- * The bar for a site's theme: placed when the site asks for it and the theme
- * doesn't draw it itself (static drawsNetworkBar), taken away otherwise.
- * Decided once the theme's code is defined.
+ * The bar for a site's theme: placed when the theme settings ask for it and
+ * the theme doesn't draw it itself (static drawsNetworkBar), taken away
+ * otherwise. Decided once the theme's code is defined.
  * @param {String} themeTag the theme element's tag
- * @param {Boolean|Object} wanted whether the site shows the bar
- *   (siteWantsNetworkBar), or its site.json metadata.theme as before
+ * @param {Object} themeData site.json metadata.theme
  * @param {Function} [isCurrent] whether themeTag is still the site's theme
  */
-export function networkBarForTheme(themeTag, wanted, isCurrent = null) {
+export function networkBarForTheme(themeTag, themeData, isCurrent = null) {
   const registry = globalThis.customElements;
-  const shows = typeof wanted === "boolean" ? wanted : wantsNetworkBar(wanted);
-  if (!shows || !registry || !themeTag) {
+  if (!wantsNetworkBar(themeData) || !registry || !themeTag) {
     removeNetworkBar();
     return;
   }

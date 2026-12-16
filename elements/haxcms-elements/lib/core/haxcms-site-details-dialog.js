@@ -7,10 +7,7 @@ import { HaxcmsAdminFieldsMixin } from "./admin/HaxcmsAdminSectionMixin.js";
 import { html, css, nothing } from "lit";
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
-import {
-  store,
-  siteWantsNetworkBar,
-} from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
+import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import { autorun, toJS } from "mobx";
 import {
   HaxUiAdminStyles,
@@ -21,9 +18,8 @@ import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
 
 /**
  * `haxcms-site-details-dialog`
- * The Details admin section: site title, home page and the advanced
- * switches (the HAX network bar only on a deployment that allows it:
- * appSettings.networkBar, haxtheweb/issues#3535). Renders inside the one admin dialog (haxcms-site-admin) and
+ * The Details admin section: site title, home page and two advanced
+ * switches. Renders inside the one admin dialog (haxcms-site-admin) and
  * implements its section contract: it stages edits, reports them with
  * `haxcms-admin-section-state`, and its `save()` fires the same
  * `haxcms-save-site-data` event and payload as before.
@@ -65,9 +61,6 @@ class HAXCMSSiteDetailsDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
       pageCache: "Page cache for visitors",
       pageCacheDescription:
         "Serve visitors' page loads from a stored copy of each page. Turn off for a site whose pages must render fresh on every visit.",
-      networkBar: "HAX network bar",
-      networkBarDescription:
-        "Show the HAX network bar at the top of every page, whichever theme the site uses. For sites in the HAX network.",
       unableToLoadSiteDetails: "Unable to load site details.",
       noSiteDetails: "No site details are available.",
       save: "Save",
@@ -238,32 +231,9 @@ class HAXCMSSiteDetailsDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
             inputMethod: "boolean",
             required: false,
           },
-          ...(this._networkBarAllowed()
-            ? [
-                {
-                  property: "manifest-metadata-site-settings-networkBar",
-                  title: this.t.networkBar,
-                  description: this.t.networkBarDescription,
-                  inputMethod: "boolean",
-                  required: false,
-                },
-              ]
-            : []),
         ],
       },
     ];
-  }
-
-  /**
-   * Whether this deployment lets the site turn on the HAX network bar
-   * (config.json networkBar.enabled, passed as appSettings.networkBar); the
-   * backends refuse the setting otherwise.
-   * @returns {boolean}
-   */
-  _networkBarAllowed() {
-    return !!(
-      globalThis.appSettings && globalThis.appSettings.networkBar === true
-    );
   }
 
   _buildValueState(manifest) {
@@ -300,10 +270,6 @@ class HAXCMSSiteDetailsDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
       siteSettings.pageCache,
       true,
     );
-    if (this._networkBarAllowed()) {
-      values["manifest-metadata-site-settings-networkBar"] =
-        siteWantsNetworkBar(manifest);
-    }
     return values;
   }
 
@@ -344,7 +310,7 @@ class HAXCMSSiteDetailsDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
       this.values["manifest-metadata-site-settings-pageCache"],
       true,
     );
-    const payload = {
+    return {
       title: title,
       homePageId: homePageId,
       sw: sw,
@@ -362,19 +328,6 @@ class HAXCMSSiteDetailsDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
         },
       },
     };
-    // only sent where the deployment allows it, and only when it changed,
-    // so saving other details never rewrites the older theme variable
-    if (
-      this._networkBarAllowed() &&
-      this._isChanged("manifest-metadata-site-settings-networkBar")
-    ) {
-      payload.manifest.seo["manifest-metadata-site-settings-networkBar"] =
-        this._toBoolValue(
-          this.values["manifest-metadata-site-settings-networkBar"],
-          false,
-        );
-    }
-    return payload;
   }
 
   /** field properties whose value differs from what was loaded */

@@ -271,27 +271,6 @@ describe("hax-marketing-theme", function () {
     expect(root.querySelector("hax-network-bar").current).to.equal("learn");
   });
 
-  // haxtheweb/issues#3535: the bar is one site setting for every theme
-  it("shows the network bar from the site setting, which wins over the theme variable", async () => {
-    const withSetting = async (networkBar, variables) => {
-      const m = manifest(variables);
-      m.metadata.site = { settings: { networkBar } };
-      store.manifest = m;
-      store.activeId = "start";
-      element = await fixture(
-        html`<hax-marketing-theme></hax-marketing-theme>`,
-      );
-      await tick();
-      await element.updateComplete;
-      await forceThemeReveal(element);
-      return element.shadowRoot;
-    };
-    let root = await withSetting(true, {});
-    expect(root.querySelector("hax-network-bar")).to.exist;
-    root = await withSetting(false, { network: "hax" });
-    expect(root.querySelector("hax-network-bar")).to.equal(null);
-  });
-
   it("lets a theme made from it replace the title band and add above the page", async () => {
     store.manifest = manifest();
     store.activeId = "compare";
