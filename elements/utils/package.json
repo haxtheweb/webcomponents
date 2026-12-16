@@ -36,6 +36,6 @@
     "@web/dev-server": "0.4.6",
     "@web/test-runner": "^1.0.0"
   },
-  "gitHead": "1cebbdcb26eee2040f054defaacc15d7e4d85172",
+  "gitHead": "eb2ffec94eeadff2c28282c002bda6b556bb8e65",
   "customElements": "custom-elements.json"
 }
