@@ -600,7 +600,12 @@ class SimpleTooltip extends LitElement {
     // a tooltip above (or below) its target that would land outside the
     // box that clips it, such as the top of a scrolling side menu, opens on
     // the other side instead of drawing where nobody can see it
-    let position = this.position;
+    // an unknown position ("auto", a typo) has no spot of its own and left
+    // the tooltip drawn over its target, covering what you meant to click:
+    // it takes the default, below the target (flipped above if that clips)
+    let position = ["top", "bottom", "left", "right"].includes(this.position)
+      ? this.position
+      : "bottom";
     if (position === "top" || position === "bottom") {
       const clip = this._verticalClipBox();
       if (

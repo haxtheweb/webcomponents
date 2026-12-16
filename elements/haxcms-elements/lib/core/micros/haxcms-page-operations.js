@@ -50,8 +50,11 @@ export class HAXCMSPageOperations extends I18NMixin(DDD) {
           border: var(--ddd-border-xs);
           box-shadow: var(--ddd-boxShadow-sm);
           position: relative;
-          height: var(--haxcms-page-operations-ops-height, 24px);
-          width: var(--haxcms-page-operations-ops-width, 24px);
+          /* height and width are the whole button, padding and border
+             included, so it matches the Page Actions pencil (28px) */
+          box-sizing: border-box;
+          height: var(--haxcms-page-operations-ops-height, 28px);
+          width: var(--haxcms-page-operations-ops-width, 28px);
         }
         @media (max-width: 600px) {
           #outlineactionsbtn {

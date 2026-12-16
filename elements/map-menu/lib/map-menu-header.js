@@ -186,10 +186,11 @@ class MapMenuHeader extends I18NMixin(LitElement) {
         .ops .op {
           --simple-icon-height: 16px;
           --simple-icon-width: 16px;
-          /* 24px: the WCAG 2.2 minimum target size */
+          /* 28px across, the same as the Page Actions pencil (WCAG 2.2 asks
+             for at least 24px) */
           --haxcms-page-operations-ops-icon-size: 14px;
-          --haxcms-page-operations-ops-height: 24px;
-          --haxcms-page-operations-ops-width: 24px;
+          --haxcms-page-operations-ops-height: 28px;
+          --haxcms-page-operations-ops-width: 28px;
           margin: 4px;
           color: var(
             --map-menu-item-a-active-color,

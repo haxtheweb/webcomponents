@@ -120,8 +120,14 @@ describe("HAXCMSReadingSettingsMixin", () => {
     const btn = el.shadowRoot.querySelector("#readingsettingsbtn");
     expect(btn).to.exist;
     expect(btn.getAttribute("aria-expanded")).to.equal("false");
-    // Aa is all that shows; its name says what it is for
-    expect(btn.getAttribute("title")).to.equal("Reading preferences");
+    // Aa is all that shows; its name says what it is for, and a tooltip
+    // below it (not beside it, over the next button) says it on hover
+    const tip = el.shadowRoot.querySelector(
+      'simple-tooltip[for="readingsettingsbtn"]',
+    );
+    expect(tip).to.exist;
+    expect(tip.getAttribute("position")).to.equal("bottom");
+    expect(tip.textContent.trim()).to.equal("Reading preferences");
     expect(btn.querySelector(".reading-aa").textContent).to.equal("Aa");
     expect(btn.querySelector(".reading-btn-label").textContent).to.equal(
       "Reading preferences",
