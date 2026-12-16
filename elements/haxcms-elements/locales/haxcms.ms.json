@@ -431,8 +431,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "Buang perubahan yang belum disimpan?",
   "thisPage": "Halaman ini",
-  "deletePageConfirmMessage": "\"{title}\" akan dialih keluar daripada rangka tetapi kandungannya kekal dalam sistem fail.",
-  "permanentlyDeleteThisPage": "Padam halaman ini secara kekal?",
   "enterTitleForDuplicatedPage": "Masukkan tajuk untuk halaman pendua:",
   "titleCopy": "{title} (salinan)",
   "importLabel": "Import",

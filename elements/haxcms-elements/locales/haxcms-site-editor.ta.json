@@ -8,7 +8,6 @@
   "deleteDisabled": "இந்தத் தளத்தில் நீக்குதல் முடக்கப்பட்டுள்ளது",
   "unableToDeleteMissingId": "பக்கத்தை நீக்க முடியவில்லை: பக்க id இல்லை",
   "deleteItemEndpointUnavailable": "உருப்படி நீக்க endpoint கிடைக்கவில்லை.",
-  "revisionRestored": "திருத்தம் புதிய commit ஆக மீட்டமைக்கப்பட்டது.",
   "unableToSaveMissingSite": "பக்கத்தைச் சேமிக்க முடியவில்லை: தளச் சூழல் இல்லை",
   "pageSaveEndpointUnavailable": "பக்கச் சேமிப்பு endpoint கிடைக்கவில்லை.",
   "outlineOperationsDisabled": "இந்தத் தளத்தில் வெளிவரைவுச் செயல்பாடுகள் முடக்கப்பட்டுள்ளன",

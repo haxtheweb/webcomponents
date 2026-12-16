@@ -474,7 +474,6 @@
   "keepTemplateIn": "保存位置",
   "saveTemplate": "保存模板",
   "savingTemplate": "正在保存",
-  "templateSaved": "已将 {title} 保存到 {where}",
   "templateSaveFailed": "无法保存模板：{message}",
   "templateEmpty": "还没有可保存的内容",
   "loadingPreview": "正在加载预览",

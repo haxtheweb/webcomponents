@@ -27,7 +27,6 @@
   "brokenOutside": "Nedelujoče zunanje povezave",
   "comingSoon": "Kmalu na voljo",
   "findings": "Ugotovitve o povezavah",
-  "findingsHint": "Iz povezav v HTML strani in naslovov strani v site.json",
   "filterFindings": "Filtriraj ugotovitve",
   "all": "Vse",
   "errors": "Napake",

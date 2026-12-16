@@ -27,7 +27,6 @@
   "brokenOutside": "Liên kết bên ngoài bị hỏng",
   "comingSoon": "Sắp ra mắt",
   "findings": "Phát hiện về liên kết",
-  "findingsHint": "Từ các liên kết trong HTML của trang và địa chỉ trang trong site.json",
   "filterFindings": "Lọc phát hiện",
   "all": "Tất cả",
   "errors": "Lỗi",

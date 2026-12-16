@@ -10,6 +10,7 @@ import "@haxtheweb/rpg-character/rpg-character.js";
 import { loadAvatarCode } from "@haxtheweb/rpg-character/lib/rpg-character-avatar.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-button.js";
+import "@haxtheweb/simple-fields/lib/simple-fields-field.js";
 import { store } from "./AppHaxStore.js";
 import { haxcmsApiMessage } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSApiMessages.js";
 
@@ -34,6 +35,7 @@ class AppHaxUserAccessModal extends I18NMixin(DDD) {
     this.loading = false;
     this.error = "";
     this.siteTitle = "";
+    this.access = null;
     this.t = {
       userAccess: "User Access",
       characterWillAppear: "Character will appear when you enter a username",
@@ -46,6 +48,11 @@ class AppHaxUserAccessModal extends I18NMixin(DDD) {
       loadingAddingUser: "Adding user...",
       grantAccessTo: "Grant access to:",
       networkErrorTryAgain: "Network error occurred. Please try again.",
+      enterAUsername: "Enter the user name of the person to add.",
+      whoHasAccess: "Who has access",
+      siteOwner: "{name} (owner)",
+      onlyOwnerHasAccess: "Only the owner has access so far.",
+      loadingWhoHasAccess: "Loading who has access...",
     };
     this.registerLocalization({
       context: this,
@@ -83,6 +90,11 @@ class AppHaxUserAccessModal extends I18NMixin(DDD) {
        */
       siteTitle: {
         type: String,
+      },
+      /** { owner, users } from haxiamListUserAccess, or null while loading */
+      access: {
+        type: Object,
+        attribute: false,
       },
     };
   }
@@ -224,6 +236,28 @@ class AppHaxUserAccessModal extends I18NMixin(DDD) {
           }
         }
 
+        .access h4 {
+          margin: 0 0 var(--hax-ui-gap) 0;
+          font-size: var(--hax-ui-admin-font-size);
+          font-weight: var(--ddd-font-weight-bold, 700);
+        }
+        .people {
+          list-style: none;
+          margin: 0;
+          padding: 0;
+          display: flex;
+          flex-direction: column;
+          gap: var(--hax-ui-gap);
+          max-height: 200px;
+          overflow-y: auto;
+        }
+        .people li {
+          display: flex;
+          align-items: center;
+          gap: var(--hax-ui-gap-md);
+          overflow-wrap: anywhere;
+        }
+
         @media (max-width: 480px) {
           .person {
             flex-direction: column;
@@ -273,26 +307,26 @@ class AppHaxUserAccessModal extends I18NMixin(DDD) {
           </div>
 
           <div class="input-container">
-            <label for="username">${this.t.enterUsername}</label>
-            <input
+            <simple-fields-field
               id="username"
-              class="hax-ui-input"
+              class="hax-ui-simple-field"
+              stacked
               type="text"
+              label="${this.t.enterUsername}"
               placeholder="${this.t.usernamePlaceholder}"
-              .value="${this.username}"
-              @input="${this._handleUsernameInput}"
-              ?disabled="${this.loading}"
-              @keydown="${this._handleKeydown}"
               autocomplete="off"
-              aria-invalid="${this.error ? "true" : "false"}"
-              aria-describedby="username-error"
-            />
+              .value="${this.username}"
+              ?disabled="${this.loading}"
+              @value-changed="${this._handleUsernameInput}"
+              @keydown="${this._handleKeydown}"
+            ></simple-fields-field>
           </div>
         </div>
 
         <div id="username-error" role="alert">
           ${this.error ? html`<div class="error">${this.error}</div>` : ""}
         </div>
+        ${this._renderAccessList()}
       </div>
 
       <div class="buttons">
@@ -309,7 +343,7 @@ class AppHaxUserAccessModal extends I18NMixin(DDD) {
           type="button"
           class="hax-ui-btn primary add-button"
           @click="${this._handleAddUser}"
-          ?disabled="${this.loading || !this.username.trim()}"
+          ?disabled="${this.loading}"
         >
           ${
             this.loading
@@ -333,7 +367,12 @@ class AppHaxUserAccessModal extends I18NMixin(DDD) {
    * Handle username input changes
    */
   _handleUsernameInput(e) {
-    this.username = e.target.value;
+    this.username =
+      e && e.detail && typeof e.detail.value === "string"
+        ? e.detail.value
+        : e && e.target && typeof e.target.value === "string"
+          ? e.target.value
+          : "";
     // Clear error when user types
     if (this.error) {
       this.error = "";
@@ -344,7 +383,7 @@ class AppHaxUserAccessModal extends I18NMixin(DDD) {
    * Handle keydown events
    */
   _handleKeydown(e) {
-    if (e.key === "Enter" && this.username.trim() && !this.loading) {
+    if (e.key === "Enter" && !this.loading) {
       this._handleAddUser();
     } else if (e.key === "Escape") {
       this._handleCancel();
@@ -356,6 +395,9 @@ class AppHaxUserAccessModal extends I18NMixin(DDD) {
    */
   async _handleAddUser() {
     if (!this.username.trim()) {
+      // say why nothing happened instead of a silently disabled button
+      this.error = this.t.enterAUsername;
+      this._focusField();
       return;
     }
 
@@ -466,13 +508,117 @@ class AppHaxUserAccessModal extends I18NMixin(DDD) {
       this.siteTitle = store.activeSite.title;
     }
 
-    // Focus input after a brief delay
-    setTimeout(() => {
-      const input = this.shadowRoot.querySelector("input");
-      if (input) {
-        input.focus();
+    this._focusField();
+    this._loadAccess();
+  }
+
+  _focusField() {
+    this.updateComplete.then(() => {
+      const field = this.shadowRoot.querySelector("#username");
+      // simple-fields-field keeps its input as .field once it has rendered
+      const target = field && field.field ? field.field : field;
+      if (target && typeof target.focus === "function") {
+        target.focus();
       }
-    }, 100);
+    });
+  }
+
+  _siteMachineName() {
+    if (store.activeSite && store.activeSite.name) {
+      return store.activeSite.name;
+    }
+    if (
+      store.activeSite &&
+      store.activeSite.metadata &&
+      store.activeSite.metadata.site &&
+      store.activeSite.metadata.site.name
+    ) {
+      return store.activeSite.metadata.site.name;
+    }
+    return null;
+  }
+
+  /**
+   * Who already has the site, when the backend can say (HAXiam only)
+   */
+  async _loadAccess() {
+    const siteName = this._siteMachineName();
+    if (
+      !siteName ||
+      !store.AppHaxAPI ||
+      typeof store.AppHaxAPI.supportsCall !== "function" ||
+      !store.AppHaxAPI.supportsCall("haxiamListUserAccess")
+    ) {
+      this.access = false;
+      return;
+    }
+    this.access = null;
+    try {
+      const response = await store.AppHaxAPI.makeCall("haxiamListUserAccess", {
+        siteName: siteName,
+      });
+      this.access =
+        response && response.status === "success"
+          ? {
+              owner: response.owner || "",
+              users: Array.isArray(response.users) ? response.users : [],
+            }
+          : false;
+    } catch {
+      this.access = false;
+    }
+  }
+
+  _renderAccessList() {
+    // false: the backend can't list people, so say nothing
+    if (this.access === false) {
+      return "";
+    }
+    return html`<section class="access" aria-labelledby="access-heading">
+      <h4 id="access-heading">${this.t.whoHasAccess}</h4>
+      ${
+        this.access === null
+          ? html`<p class="hax-ui-note" role="status">
+              ${this.t.loadingWhoHasAccess}
+            </p>`
+          : html`<ul class="people">
+                ${
+                  this.access.owner
+                    ? html`<li>
+                        ${this._renderPerson(
+                          this.access.owner,
+                          this.t.siteOwner.replace(
+                            "{name}",
+                            () => this.access.owner,
+                          ),
+                        )}
+                      </li>`
+                    : ""
+                }
+                ${this.access.users.map(
+                  (name) => html`<li>${this._renderPerson(name, name)}</li>`,
+                )}
+              </ul>
+              ${
+                this.access.users.length === 0
+                  ? html`<p class="hax-ui-note">
+                      ${this.t.onlyOwnerHasAccess}
+                    </p>`
+                  : ""
+              }`
+      }
+    </section>`;
+  }
+
+  _renderPerson(seed, label) {
+    return html`<rpg-character
+        seed="${seed}"
+        code="${loadAvatarCode(seed)}"
+        height="40"
+        width="32"
+        aria-hidden="true"
+      ></rpg-character
+      ><span>${label}</span>`;
   }
 
   /**

@@ -197,6 +197,13 @@ class HAXCMSOutlineEditorDialog extends HaxcmsAdminSectionMixin(
       outlinePagesUpdated: "{count} pages will be updated",
       outlinePageDeleted: "{count} page will be deleted",
       outlinePagesDeleted: "{count} pages will be deleted",
+      outlineSubPageMovesUp: "1 sub-page of a deleted page moves up a level",
+      outlineSubPagesMoveUp:
+        "{count} sub-pages of deleted pages move up a level",
+      outlineAddressChanges:
+        "1 page gets a new web address; links to its old address will stop working",
+      outlineAddressesChange:
+        "{count} pages get a new web address; links to their old addresses will stop working",
       outlineUnsavedChangesConfirm:
         "You have unsaved changes in Site Outline:\n{changes}\nIf you continue, these changes will be lost. Continue?",
       outlineSaveConfirm:
@@ -476,6 +483,60 @@ class HAXCMSOutlineEditorDialog extends HaxcmsAdminSectionMixin(
         : "";
     return `${addedText}${modifiedText}${deletedText}`;
   }
+  /**
+   * What a save does beyond the listed changes: a deleted page's sub-pages
+   * move up a level (the backends keep them), and a page under a new parent
+   * gets a new address, since a slug follows its parent.
+   * @param {Array} items the outline's items as it would save them
+   * @returns {string}
+   */
+  _formatMoveConsequences(items = []) {
+    if (!Array.isArray(items)) {
+      return "";
+    }
+    const saved = {};
+    const manifestItems =
+      store.manifest && Array.isArray(store.manifest.items)
+        ? store.manifest.items
+        : [];
+    manifestItems.forEach((item) => {
+      saved[item.id] = item.parent || null;
+    });
+    const deleted = new Set(
+      items.filter((item) => item && item.delete).map((item) => item.id),
+    );
+    let movesUp = 0;
+    let readdressed = 0;
+    items.forEach((item) => {
+      if (!item || item.delete || item.new || !(item.id in saved)) {
+        return;
+      }
+      const parent = item.parent || null;
+      const orphaned = parent !== null && deleted.has(parent);
+      if (orphaned) {
+        movesUp++;
+      }
+      if (orphaned || parent !== saved[item.id]) {
+        readdressed++;
+      }
+    });
+    const line = (count, one, many) =>
+      count > 0
+        ? `‣ ${(count === 1 ? one : many).replace("{count}", () => count)}\n`
+        : "";
+    return (
+      line(
+        movesUp,
+        this.t.outlineSubPageMovesUp,
+        this.t.outlineSubPagesMoveUp,
+      ) +
+      line(
+        readdressed,
+        this.t.outlineAddressChanges,
+        this.t.outlineAddressesChange,
+      )
+    );
+  }
   _hasUnsavedOutlineChanges() {
     const outline = this._getOutline();
     if (!outline || !Array.isArray(outline.items)) {
@@ -700,6 +761,11 @@ class HAXCMSOutlineEditorDialog extends HaxcmsAdminSectionMixin(
     const data = await outline.getData();
     const summary = this._getItemChangeSummary(data.items, true);
     let sumChanges = this._formatItemChangeSummary(summary);
+    // only what the save is about to do anyway, said before it does it:
+    // nothing here changes the data that is sent
+    if (sumChanges !== "") {
+      sumChanges += this._formatMoveConsequences(data.items);
+    }
     let confirmation = false;
     // no confirmation required if there are no tracked changes
     if (sumChanges == "") {

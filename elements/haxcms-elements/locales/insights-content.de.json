@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Keine",
   "bySection": "Nach Abschnitt",
-  "bySectionHint": "Ordner der obersten Ebene in site.json",
   "sectionsCaption": "Wörter, Absätze und Überschriften pro Abschnitt",
   "section": "Abschnitt",
   "words": "Wörter",

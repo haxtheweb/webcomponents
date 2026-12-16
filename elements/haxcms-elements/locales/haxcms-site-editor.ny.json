@@ -8,7 +8,6 @@
   "deleteDisabled": "Kuchotsa kwazimitsidwa pa webusayiti iyi",
   "unableToDeleteMissingId": "Sitinathe kuchotsa tsamba: ID ya tsamba ikusowa",
   "deleteItemEndpointUnavailable": "Malo ochotsera chinthu sakupezeka.",
-  "revisionRestored": "Kusintha kwabwezeretsedwa ngati commit yatsopano.",
   "unableToSaveMissingSite": "Sitinathe kusunga tsamba: nkhani ya webusayiti ikusowa",
   "pageSaveEndpointUnavailable": "Malo osungira tsamba sakupezeka.",
   "outlineOperationsDisabled": "Ntchito za ndondomeko zazimitsidwa pa webusayiti iyi",

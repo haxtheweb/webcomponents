@@ -235,6 +235,21 @@ export function markPageDraftSaved(siteName, itemId) {
   return clearUnsavedWork(key);
 }
 
+/**
+ * The person chose to throw away the open page's edits (Discard changes):
+ * stop copying it and drop the copy, so the discarded text is not offered
+ * again on the next visit.
+ */
+export async function discardPageDraft() {
+  if (!active) {
+    return false;
+  }
+  const { key } = active;
+  stopPageDraft();
+  await clearUnsavedWork(key);
+  return true;
+}
+
 /** The draft kept for a page, or null. */
 export function readPageDraft(siteName, itemId) {
   return readUnsavedWork(pageDraftKey(siteName, itemId));

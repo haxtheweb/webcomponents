@@ -1,6 +1,5 @@
 {
   "palette": "Palette",
-  "paletteDescription": "Palette DDD appliquée au niveau du thème pour la cascade des jetons de couleur",
   "theme": "Thème",
   "themeGroupDescription": "Choisissez le thème actif de votre site.",
   "themeFieldDescription": "Couche de design et de présentation de votre site",

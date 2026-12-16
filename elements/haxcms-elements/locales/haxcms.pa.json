@@ -431,8 +431,6 @@
   "ok": "ਠੀਕ ਹੈ",
   "discardUnsavedChanges": "ਬਿਨਾਂ ਸੰਭਾਲੀਆਂ ਤਬਦੀਲੀਆਂ ਰੱਦ ਕਰਨੀਆਂ ਹਨ?",
   "thisPage": "ਇਹ ਪੰਨਾ",
-  "deletePageConfirmMessage": "\"{title}\" ਨੂੰ ਰੂਪ-ਰੇਖਾ ਵਿੱਚੋਂ ਹਟਾ ਦਿੱਤਾ ਜਾਵੇਗਾ ਪਰ ਇਸਦੀ ਸਮੱਗਰੀ ਫ਼ਾਈਲ ਸਿਸਟਮ 'ਤੇ ਰਹੇਗੀ।",
-  "permanentlyDeleteThisPage": "ਕੀ ਇਹ ਪੰਨਾ ਪੱਕੇ ਤੌਰ 'ਤੇ ਮਿਟਾਉਣਾ ਹੈ?",
   "enterTitleForDuplicatedPage": "ਨਕਲ ਕੀਤੇ ਪੰਨੇ ਲਈ ਸਿਰਲੇਖ ਦਰਜ ਕਰੋ:",
   "titleCopy": "{title} (ਨਕਲ)",
   "importLabel": "ਆਯਾਤ",

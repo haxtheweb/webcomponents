@@ -474,7 +474,6 @@
   "keepTemplateIn": "اسے یہاں رکھیں",
   "saveTemplate": "ٹیمپلیٹ محفوظ کریں",
   "savingTemplate": "محفوظ ہو رہا ہے",
-  "templateSaved": "{title} کو {where} میں محفوظ کر دیا گیا",
   "templateSaveFailed": "ٹیمپلیٹ محفوظ نہیں ہو سکا: {message}",
   "templateEmpty": "ابھی محفوظ کرنے کے لیے کچھ نہیں ہے",
   "loadingPreview": "پیش منظر لوڈ ہو رہا ہے",

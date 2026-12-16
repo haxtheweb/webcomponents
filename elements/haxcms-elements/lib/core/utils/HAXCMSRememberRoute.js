@@ -54,7 +54,19 @@ const HAXCMSRememberRoute = function (SuperClass) {
           store.manifest.metadata.site
             ? store.manifest.metadata.site.name
             : null;
+        // "last session" means the last time this site was open, not the
+        // page before this one: offer it once per browser session (a tab
+        // keeps sessionStorage across reloads and page loads)
+        const askedKey = `HAXCMSlastRouteAsked-${siteName}`;
+        let asked = false;
+        try {
+          asked = globalThis.sessionStorage.getItem(askedKey) === "1";
+          globalThis.sessionStorage.setItem(askedKey, "1");
+        } catch {
+          asked = false;
+        }
         if (
+          !asked &&
           siteName &&
           store &&
           store.location &&
@@ -110,7 +122,16 @@ const HAXCMSRememberRoute = function (SuperClass) {
     /**
      * Respond to confirmation of wanting to resume the previous route
      */
-    resumeLastRoute(_e) {
+    resumeLastRoute(e) {
+      // go there through the site's router (the link lives in the toast's
+      // shadow DOM, where the router does not see its click)
+      const target = e && e.currentTarget ? e.currentTarget : null;
+      const href = target ? target.getAttribute("href") : null;
+      if (href) {
+        e.preventDefault();
+        globalThis.history.pushState({}, null, href);
+        globalThis.dispatchEvent(new PopStateEvent("popstate"));
+      }
       globalThis.dispatchEvent(
         new CustomEvent("haxcms-toast-hide", {
           bubbles: true,

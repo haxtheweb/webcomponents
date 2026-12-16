@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "없음",
   "bySection": "섹션별",
-  "bySectionHint": "site.json의 최상위 폴더",
   "sectionsCaption": "섹션별 단어, 단락 및 제목 수",
   "section": "섹션",
   "words": "단어",

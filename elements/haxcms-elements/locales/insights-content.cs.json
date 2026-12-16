@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Žádné",
   "bySection": "Podle oddílu",
-  "bySectionHint": "Složky nejvyšší úrovně v site.json",
   "sectionsCaption": "Slova, odstavce a nadpisy v jednotlivých oddílech",
   "section": "Oddíl",
   "words": "Slova",

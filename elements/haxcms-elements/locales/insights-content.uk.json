@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Немає",
   "bySection": "За розділами",
-  "bySectionHint": "Папки верхнього рівня в site.json",
   "sectionsCaption": "Слова, абзаци та заголовки за розділами",
   "section": "Розділ",
   "words": "Слова",

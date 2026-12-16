@@ -27,7 +27,6 @@
   "brokenOutside": "Katkised välislingid",
   "comingSoon": "Tulekul",
   "findings": "Linkide leiud",
-  "findingsHint": "Lehtede HTML-i linkide ja faili site.json lehtede aadresside põhjal",
   "filterFindings": "Filtreeri leide",
   "all": "Kõik",
   "errors": "Vead",

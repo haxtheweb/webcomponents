@@ -474,7 +474,6 @@
   "keepTemplateIn": "Conserver dans",
   "saveTemplate": "Enregistrer le modèle",
   "savingTemplate": "Enregistrement",
-  "templateSaved": "{title} enregistré dans {where}",
   "templateSaveFailed": "Impossible d’enregistrer le modèle : {message}",
   "templateEmpty": "Il n’y a encore rien à enregistrer",
   "loadingPreview": "Chargement de l’aperçu",

@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Eingin",
   "bySection": "Eftir parti",
-  "bySectionHint": "Mappur á ovasta stigi í site.json",
   "sectionsCaption": "Orð, petti og yvirskriftir fyri hvønn part",
   "section": "Partur",
   "words": "Orð",

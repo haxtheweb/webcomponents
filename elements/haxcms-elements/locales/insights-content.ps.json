@@ -20,7 +20,6 @@
   "longestNote": "{title}، {words}",
   "none": "هیڅ",
   "bySection": "د برخې له مخې",
-  "bySectionHint": "په site.json کې د لوړې کچې فولډرونه",
   "sectionsCaption": "په هره برخه کې کلمې، پراګرافونه او سرلیکونه",
   "section": "برخه",
   "words": "کلمې",

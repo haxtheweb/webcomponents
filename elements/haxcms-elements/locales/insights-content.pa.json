@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "ਕੋਈ ਨਹੀਂ",
   "bySection": "ਭਾਗ ਮੁਤਾਬਕ",
-  "bySectionHint": "site.json ਵਿੱਚ ਸਿਖਰਲੇ ਪੱਧਰ ਦੇ ਫੋਲਡਰ",
   "sectionsCaption": "ਹਰ ਭਾਗ ਦੇ ਸ਼ਬਦ, ਪੈਰੇ ਅਤੇ ਸਿਰਲੇਖ",
   "section": "ਭਾਗ",
   "words": "ਸ਼ਬਦ",

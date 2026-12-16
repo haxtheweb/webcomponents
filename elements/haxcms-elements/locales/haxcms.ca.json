@@ -431,8 +431,6 @@
   "ok": "D'acord",
   "discardUnsavedChanges": "Vols descartar els canvis no desats?",
   "thisPage": "Aquesta pàgina",
-  "deletePageConfirmMessage": "\"{title}\" se suprimirà de l'esquema, però el seu contingut es conserva al sistema de fitxers.",
-  "permanentlyDeleteThisPage": "Vols suprimir aquesta pàgina permanentment?",
   "enterTitleForDuplicatedPage": "Introdueix el títol de la pàgina duplicada:",
   "titleCopy": "{title} (còpia)",
   "importLabel": "Importa",

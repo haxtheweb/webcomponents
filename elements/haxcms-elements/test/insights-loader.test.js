@@ -323,6 +323,29 @@ describe("insights-loader: loadInsights", () => {
     expect(f.calls.public.map((c) => c.url)).to.include(`${BASE_URL}lesson-1`);
   });
 
+  it("reads the page with the editor's sign-in when the site is behind one", async () => {
+    const f = fakeFetchers();
+    const seen = [];
+    const results = await loadInsights({
+      manifest: site.manifest,
+      spec,
+      baseUrl: BASE_URL,
+      fetchImpl: f.apiFetch,
+      // a signed-out visitor is refused; the editor's own request is not
+      publicFetch: async (url, init) => {
+        seen.push(init.credentials);
+        return init.credentials === "omit"
+          ? response(401, "")
+          : f.publicFetch(url, init);
+      },
+      now: NOW,
+      mode: "main",
+    });
+    const noJs = results.metadata.checks.find((c) => c.code === "noJs");
+    expect(noJs.state).to.not.equal("notChecked");
+    expect(seen).to.include("same-origin");
+  });
+
   it("carries on when public files are missing", async () => {
     const f = fakeFetchers();
     const results = await loadInsights({

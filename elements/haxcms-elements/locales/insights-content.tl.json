@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Wala",
   "bySection": "Ayon sa seksyon",
-  "bySectionHint": "Mga top-level na folder sa site.json",
   "sectionsCaption": "Mga salita, talata at pamuhatan bawat seksyon",
   "section": "Seksyon",
   "words": "Mga salita",

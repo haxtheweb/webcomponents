@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Ոչ մեկը",
   "bySection": "Ըստ բաժինների",
-  "bySectionHint": "site.json-ի վերին մակարդակի թղթապանակները",
   "sectionsCaption": "Բառեր, պարբերություններ և վերնագրեր ըստ բաժինների",
   "section": "Բաժին",
   "words": "Բառեր",

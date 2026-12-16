@@ -1,6 +1,5 @@
 {
   "palette": "パレット",
-  "paletteDescription": "カラートークンを継承させるため、テーマ範囲で適用される DDD パレット",
   "theme": "テーマ",
   "themeGroupDescription": "サイトで使用するテーマを選択します。",
   "themeFieldDescription": "サイトのデザインと表示レイヤー",

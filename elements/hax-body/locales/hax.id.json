@@ -474,7 +474,6 @@
   "keepTemplateIn": "Simpan di",
   "saveTemplate": "Simpan templat",
   "savingTemplate": "Menyimpan",
-  "templateSaved": "{title} disimpan ke {where}",
   "templateSaveFailed": "Tidak dapat menyimpan templat: {message}",
   "templateEmpty": "Belum ada yang bisa disimpan",
   "loadingPreview": "Memuat pratinjau",

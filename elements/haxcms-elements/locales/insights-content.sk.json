@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Žiadne",
   "bySection": "Podľa sekcie",
-  "bySectionHint": "Priečinky najvyššej úrovne v site.json",
   "sectionsCaption": "Slová, odseky a nadpisy podľa sekcie",
   "section": "Sekcia",
   "words": "Slová",

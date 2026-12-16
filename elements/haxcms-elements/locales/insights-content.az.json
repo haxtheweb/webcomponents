@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Heç biri",
   "bySection": "Bölmələr üzrə",
-  "bySectionHint": "site.json-da yuxarı səviyyəli qovluqlar",
   "sectionsCaption": "Hər bölmə üzrə sözlər, abzaslar və başlıqlar",
   "section": "Bölmə",
   "words": "Sözlər",

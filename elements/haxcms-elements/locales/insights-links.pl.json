@@ -27,7 +27,6 @@
   "brokenOutside": "Uszkodzone łącza zewnętrzne",
   "comingSoon": "Wkrótce",
   "findings": "Ustalenia dotyczące łączy",
-  "findingsHint": "Na podstawie łączy w HTML stron i adresów stron w site.json",
   "filterFindings": "Filtruj ustalenia",
   "all": "Wszystkie",
   "errors": "Błędy",

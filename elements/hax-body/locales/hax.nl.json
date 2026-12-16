@@ -474,7 +474,6 @@
   "keepTemplateIn": "Bewaren in",
   "saveTemplate": "Sjabloon opslaan",
   "savingTemplate": "Bezig met opslaan",
-  "templateSaved": "{title} opgeslagen in {where}",
   "templateSaveFailed": "Kon het sjabloon niet opslaan: {message}",
   "templateEmpty": "Er is nog niets om op te slaan",
   "loadingPreview": "Voorbeeld laden",

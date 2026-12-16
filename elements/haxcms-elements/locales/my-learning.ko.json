@@ -118,7 +118,6 @@
   "off": "꺼짐",
   "soundEffects": "효과음",
   "lastVisitLabel": "마지막 방문",
-  "savedOnDevice": "이 기기에만 저장됩니다. 과정이 학습 기록 저장소에 연결되어 있지 않으면 강사는 볼 수 없습니다.",
   "confirmTitle": "학습 데이터를 지울까요?",
   "confirmText": "이 브라우저에 저장된 진행 상황, 답변, 활동이 삭제됩니다. 되돌릴 수 없습니다.",
   "clearThisSite": "이 사이트 지우기",

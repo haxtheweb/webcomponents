@@ -8,7 +8,6 @@
   "deleteDisabled": "La suppression est désactivée pour ce site",
   "unableToDeleteMissingId": "Impossible de supprimer la page : identifiant de page manquant",
   "deleteItemEndpointUnavailable": "Le point de terminaison de suppression d'élément n'est pas disponible.",
-  "revisionRestored": "Révision restaurée sous forme de nouveau commit.",
   "unableToSaveMissingSite": "Impossible d'enregistrer la page : contexte du site manquant",
   "pageSaveEndpointUnavailable": "Le point de terminaison d'enregistrement des pages n'est pas disponible.",
   "outlineOperationsDisabled": "Les opérations sur le plan sont désactivées pour ce site",

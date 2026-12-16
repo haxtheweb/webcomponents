@@ -431,8 +431,6 @@
   "ok": "យល់ព្រម",
   "discardUnsavedChanges": "បោះបង់ការផ្លាស់ប្ដូរដែលមិនទាន់រក្សាទុក?",
   "thisPage": "ទំព័រនេះ",
-  "deletePageConfirmMessage": "\"{title}\" នឹងត្រូវដកចេញពីគ្រោង ប៉ុន្តែខ្លឹមសាររបស់វានៅតែមាននៅលើប្រព័ន្ធឯកសារ។",
-  "permanentlyDeleteThisPage": "លុបទំព័រនេះជាអចិន្ត្រៃយ៍?",
   "enterTitleForDuplicatedPage": "បញ្ចូលចំណងជើងសម្រាប់ទំព័រដែលបានស្ទួន៖",
   "titleCopy": "{title} (ច្បាប់ចម្លង)",
   "importLabel": "នាំចូល",

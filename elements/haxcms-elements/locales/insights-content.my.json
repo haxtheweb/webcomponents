@@ -20,7 +20,6 @@
   "longestNote": "{title}၊ {words}",
   "none": "မရှိ",
   "bySection": "အပိုင်းအလိုက်",
-  "bySectionHint": "site.json ရှိ ထိပ်ဆုံးအဆင့် ဖိုဒါများ",
   "sectionsCaption": "အပိုင်းတစ်ခုစီရှိ စကားလုံး၊ စာပိုဒ်နှင့် ခေါင်းစီးများ",
   "section": "အပိုင်း",
   "words": "စကားလုံးများ",

@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "არცერთი",
   "bySection": "სექციების მიხედვით",
-  "bySectionHint": "ზედა დონის საქაღალდეები site.json-ში",
   "sectionsCaption": "სიტყვები, აბზაცები და სათაურები თითო სექციაში",
   "section": "სექცია",
   "words": "სიტყვები",

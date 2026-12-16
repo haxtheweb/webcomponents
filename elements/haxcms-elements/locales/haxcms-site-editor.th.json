@@ -8,7 +8,6 @@
   "deleteDisabled": "การลบถูกปิดใช้งานสำหรับไซต์นี้",
   "unableToDeleteMissingId": "ไม่สามารถลบหน้าได้: ไม่มี ID ของหน้า",
   "deleteItemEndpointUnavailable": "endpoint ลบรายการไม่พร้อมใช้งาน",
-  "revisionRestored": "กู้คืนรุ่นแก้ไขเป็นคอมมิตใหม่แล้ว",
   "unableToSaveMissingSite": "ไม่สามารถบันทึกหน้าได้: ไม่มีบริบทของไซต์",
   "pageSaveEndpointUnavailable": "endpoint บันทึกหน้าไม่พร้อมใช้งาน",
   "outlineOperationsDisabled": "การดำเนินการกับโครงร่างถูกปิดใช้งานสำหรับไซต์นี้",

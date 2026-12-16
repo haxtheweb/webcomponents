@@ -850,12 +850,18 @@ async function checkCreation(page, out) {
       const m = document.querySelector("app-hax-site-creation-modal");
       const sr = m.shadowRoot;
       const input = sr.querySelector("#siteName");
+      const native =
+        input.localName === "simple-fields-field" && input.shadowRoot
+          ? input.shadowRoot.querySelector("input")
+          : input;
       const err = sr.querySelector("#siteNameError");
       const fields = [...sr.querySelectorAll("simple-fields-field")].map(
         (f) => ({ label: f.label, invalid: f.error === true }),
       );
       return {
-        nameInvalid: input.getAttribute("aria-invalid") === "true",
+        nameInvalid:
+          input.error === true ||
+          (native && native.getAttribute("aria-invalid") === "true"),
         message: (err.textContent || "").replace(/\s+/g, " ").trim(),
         role: err.getAttribute("role") || "",
         fields,
@@ -870,11 +876,10 @@ async function checkCreation(page, out) {
   for (const n of names) {
     await page.evaluate((v) => {
       const m = document.querySelector("app-hax-site-creation-modal");
-      const input = m.shadowRoot.querySelector("#siteName");
-      input.value = "seed";
-      input.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
-      input.value = v;
-      input.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
+      // the name field as a person fills it: a value, then the test value
+      for (const value of ["seed", v]) {
+        m._handleSiteNameInput({ detail: { value } });
+      }
       m.validateSiteName();
     }, n.value);
     await settle(page, 300);

@@ -8,7 +8,6 @@
   "deleteDisabled": "L'eliminazione è disattivata per questo sito",
   "unableToDeleteMissingId": "Impossibile eliminare la pagina: ID pagina mancante",
   "deleteItemEndpointUnavailable": "Endpoint di eliminazione elementi non disponibile.",
-  "revisionRestored": "Revisione ripristinata come nuovo commit.",
   "unableToSaveMissingSite": "Impossibile salvare la pagina: contesto del sito mancante",
   "pageSaveEndpointUnavailable": "Endpoint di salvataggio pagina non disponibile.",
   "outlineOperationsDisabled": "Le operazioni sulla struttura sono disattivate per questo sito",

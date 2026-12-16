@@ -8,7 +8,6 @@
   "deleteDisabled": "Bu saytda oʻchirish oʻchirilgan",
   "unableToDeleteMissingId": "Sahifani oʻchirib boʻlmadi: sahifa ID si yoʻq",
   "deleteItemEndpointUnavailable": "Elementni oʻchirish endpointi mavjud emas.",
-  "revisionRestored": "Tahrir yangi kommit sifatida tiklandi.",
   "unableToSaveMissingSite": "Sahifani saqlab boʻlmadi: sayt konteksti yoʻq",
   "pageSaveEndpointUnavailable": "Sahifani saqlash endpointi mavjud emas.",
   "outlineOperationsDisabled": "Bu saytda tuzilma amallari oʻchirilgan",

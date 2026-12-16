@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Cap",
   "bySection": "Per secció",
-  "bySectionHint": "Carpetes de nivell superior a site.json",
   "sectionsCaption": "Paraules, paràgrafs i encapçalaments per secció",
   "section": "Secció",
   "words": "Paraules",

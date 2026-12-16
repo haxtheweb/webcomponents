@@ -1102,8 +1102,7 @@ describe("AppHaxSiteCreationModal Kit questions", () => {
     expect(field.error).to.equal(true);
     expect(field.errorMessage).to.contain("Course name");
     const name = el.shadowRoot.querySelector("#siteName");
-    expect(name.getAttribute("aria-invalid")).to.equal("false");
-    expect(name.hasAttribute("aria-describedby")).to.equal(false);
+    expect(name.error).to.equal(false);
     // reaching the question keeps it marked; answering clears it
     field.dispatchEvent(
       new FocusEvent("focusin", { bubbles: true, composed: true }),
@@ -1112,7 +1111,6 @@ describe("AppHaxSiteCreationModal Kit questions", () => {
     el._setChoiceAnswer("courseName", "Biology 101");
     await el.updateComplete;
     expect(field.error).to.equal(false);
-    expect(name.getAttribute("aria-describedby")).to.equal("siteNameError");
     el.closeModal();
   });
 });

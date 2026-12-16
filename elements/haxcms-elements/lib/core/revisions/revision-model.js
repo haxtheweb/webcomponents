@@ -25,6 +25,10 @@ const PREFIX_PATTERN =
 const LEGACY_MESSAGES = [
   [/^Committed changes$/i, "updateContentByIdOrSlug"],
   [/^Page details updated/i, "updateItem"],
+  [
+    /^(Page (renamed|description changed|tags changed|icon changed|image changed|locked|unlocked|published|unpublished|hidden from the menu|shown in the menu|address changed|address setting changed|moved)|Related pages changed)\b/i,
+    "updateItem",
+  ],
   [/^Node operation:/i, "updateItem"],
   [/^Page added/i, "createItem"],
   [/^\d+ pages added/i, "createItem"],
@@ -111,6 +115,51 @@ export function parseCommitMessage(message) {
   };
 }
 
+/** older backends wrote a page details change as its operation's name */
+const LEGACY_NODE_OPERATION =
+  /^Node operation: ([A-Za-z]+) on (.*?)(?: \([^)]*\))?$/;
+const NODE_OPERATION_WORDS = {
+  setTitle: "Page renamed",
+  setDescription: "Page description changed",
+  setTags: "Page tags changed",
+  setIcon: "Page icon changed",
+  setMedia: "Page image changed",
+  setImage: "Page image changed",
+  setRelatedItems: "Related pages changed",
+  setLocked: "Page lock changed",
+  setPublished: "Page publishing changed",
+  setHideInMenu: "Page menu visibility changed",
+  setSlug: "Page address changed",
+  setOverridePathauto: "Page address setting changed",
+  moveUp: "Page moved up",
+  moveDown: "Page moved down",
+  indent: "Page moved in a level",
+  outdent: "Page moved out a level",
+  setParent: "Page moved",
+};
+
+/**
+ * "Node operation: setLocked on Syllabus (item-1)", as older backends
+ * wrote it, in the words newer ones use ("Page lock changed: Syllabus").
+ * Anything else comes back as it was.
+ * @param {string} summary
+ * @returns {string}
+ */
+export function readableSummary(summary) {
+  const text = String(summary || "");
+  const match = LEGACY_NODE_OPERATION.exec(text);
+  if (!match) {
+    return text;
+  }
+  const words = Object.prototype.hasOwnProperty.call(
+    NODE_OPERATION_WORDS,
+    match[1],
+  )
+    ? NODE_OPERATION_WORDS[match[1]]
+    : "Page details updated";
+  return `${words}: ${match[2]}`;
+}
+
 /**
  * Guess the op of a commit written before op codes, from its wording.
  * @param {string} summary
@@ -157,7 +206,7 @@ export function describeRevision(row) {
   revision.actor = parsed.actor;
   revision.op = op;
   revision.txn = parsed.txn;
-  revision.summary = parsed.summary;
+  revision.summary = readableSummary(parsed.summary);
   revision.inferred = inferred;
   // no prefix and no HAX wording: made by hand, by another tool, or by an
   // agent writing files directly

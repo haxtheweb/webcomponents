@@ -474,7 +474,6 @@
   "keepTemplateIn": "Кайда сакларга",
   "saveTemplate": "Шаблонны саклау",
   "savingTemplate": "Саклана",
-  "templateSaved": "{title} {where} урынына сакланды",
   "templateSaveFailed": "Шаблонны саклап булмады: {message}",
   "templateEmpty": "Әлегә саклар нәрсә юк",
   "loadingPreview": "Алдан карау йөкләнә",

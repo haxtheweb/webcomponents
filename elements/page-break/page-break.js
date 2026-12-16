@@ -843,10 +843,15 @@ export class PageBreak extends IntersectionObserverMixin(
           height: 1px;
           overflow: hidden;
         }
+        /* no height of its own: only the actions row below (signed in,
+           not editing) takes room, so its buttons never sit on the text */
         :host {
           display: block;
           position: relative;
-          height: 0;
+          height: auto;
+        }
+        .actions-space {
+          height: calc(24px + var(--ddd-spacing-2, 8px));
         }
         /* Force page-break to always be hidden */
         :host([hidden]) {
@@ -871,25 +876,27 @@ export class PageBreak extends IntersectionObserverMixin(
            different actions side by side */
         haxcms-page-operations.outline-actions {
           position: absolute;
-          top: var(--page-break-menu-button-top, -8px);
+          top: var(--page-break-menu-button-top, 0px);
           inset-inline-end: calc(
             var(--page-break-menu-button-right, 0px) + var(--ddd-spacing-8)
           );
-          /* same size as the Page Actions pencil beside it */
+          /* same size as the Page Actions pencil beside it: 24px, the
+             WCAG 2.2 minimum target */
           line-height: 0;
-          --haxcms-page-operations-ops-icon-size: 12px;
-          --haxcms-page-operations-ops-height: 16px;
-          --haxcms-page-operations-ops-width: 16px;
+          --haxcms-page-operations-ops-icon-size: 14px;
+          --haxcms-page-operations-ops-height: 24px;
+          --haxcms-page-operations-ops-width: 24px;
         }
         simple-toolbar-button.menu-button {
           position: absolute;
-          top: var(--page-break-menu-button-top, -8px);
+          top: var(--page-break-menu-button-top, 0px);
           inset-inline-end: var(--page-break-menu-button-right, 0);
           border: var(--ddd-border-xs);
           border-radius: var(--ddd-radius-circle);
           box-shadow: var(--ddd-boxShadow-sm);
-          --simple-toolbar-button-height: 12px;
-          --simple-toolbar-button-width: 12px;
+          /* 14px + 4px padding each side + border: a 24px target */
+          --simple-toolbar-button-height: 14px;
+          --simple-toolbar-button-width: 14px;
           color: var(--ddd-theme-default-white);
           background-color: var(--ddd-theme-default-skyBlue);
         }
@@ -998,6 +1005,7 @@ export class PageBreak extends IntersectionObserverMixin(
       ${
         this.isLoggedIn && !this._haxState
           ? html`
+              <div class="actions-space" aria-hidden="true"></div>
               <!-- before the pencil in tab order, as it is on screen -->
               ${
                 this._outlineActionsHere

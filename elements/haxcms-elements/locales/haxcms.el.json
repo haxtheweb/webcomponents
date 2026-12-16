@@ -431,8 +431,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "Απόρριψη μη αποθηκευμένων αλλαγών;",
   "thisPage": "Αυτή η σελίδα",
-  "deletePageConfirmMessage": "Η σελίδα «{title}» θα αφαιρεθεί από το περίγραμμα, αλλά το περιεχόμενό της παραμένει στο σύστημα αρχείων.",
-  "permanentlyDeleteThisPage": "Οριστική διαγραφή αυτής της σελίδας;",
   "enterTitleForDuplicatedPage": "Εισαγάγετε τίτλο για τη σελίδα-αντίγραφο:",
   "titleCopy": "{title} (αντίγραφο)",
   "importLabel": "Εισαγωγή",

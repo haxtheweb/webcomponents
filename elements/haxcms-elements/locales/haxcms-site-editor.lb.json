@@ -8,7 +8,6 @@
   "deleteDisabled": "Läschen ass fir dëse Site desaktivéiert",
   "unableToDeleteMissingId": "Säit kann net geläscht ginn: Säiten-ID feelt",
   "deleteItemEndpointUnavailable": "Endpunkt fir Elementer ze läschen ass net disponibel.",
-  "revisionRestored": "Revisioun als neie Commit erëmhiergestallt.",
   "unableToSaveMissingSite": "Säit kann net gespäichert ginn: Site-Kontext feelt",
   "pageSaveEndpointUnavailable": "Endpunkt fir Säiten ze späicheren ass net disponibel.",
   "outlineOperationsDisabled": "Gliddungsoperatioune sinn fir dëse Site desaktivéiert",

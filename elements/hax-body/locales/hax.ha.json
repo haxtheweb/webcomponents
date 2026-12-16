@@ -474,7 +474,6 @@
   "keepTemplateIn": "Ajiye shi a",
   "saveTemplate": "Ajiye samfuri",
   "savingTemplate": "Ana ajiyewa",
-  "templateSaved": "An ajiye {title} zuwa {where}",
   "templateSaveFailed": "Ba a iya ajiye samfurin ba: {message}",
   "templateEmpty": "Babu abin da za a ajiye tukuna",
   "loadingPreview": "Ana loda samfoti",

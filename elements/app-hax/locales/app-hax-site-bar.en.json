@@ -44,5 +44,14 @@
   "siteRestored": "{siteName} restored",
   "siteRestoreFailed": "Unable to restore {siteName}",
   "siteDownloadFailed": "Unable to download {siteName}",
-  "downloadPreparing": "Getting {siteName} ready to download"
+  "downloadPreparing": "Getting {siteName} ready to download",
+  "optionsFor": "Options for {title}",
+  "copySiteTitle": "Copy {title}?",
+  "copySiteMessage": "Makes a new site with the same pages, files and settings, called \"{title} (copy)\". The original is not changed.",
+  "copySiteConfirm": "Copy site",
+  "archiveSiteTitle": "Archive {title}?",
+  "archiveSiteMessage": "{title} leaves your active sites. You can restore it or download it from Archived at any time.",
+  "archiveSiteConfirm": "Archive site",
+  "siteCopied": "Copied {title}",
+  "siteArchived": "Archived {title}"
 }

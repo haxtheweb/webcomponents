@@ -8,7 +8,6 @@
   "deleteDisabled": "ការលុបត្រូវបានបិទសម្រាប់គេហទំព័រនេះ",
   "unableToDeleteMissingId": "មិនអាចលុបទំព័របានទេ៖ បាត់ ID ទំព័រ",
   "deleteItemEndpointUnavailable": "ចំណុចបញ្ចប់លុបធាតុមិនអាចប្រើបានទេ។",
-  "revisionRestored": "បានស្ដារកំណែជា commit ថ្មី។",
   "unableToSaveMissingSite": "មិនអាចរក្សាទុកទំព័របានទេ៖ បាត់បរិបទគេហទំព័រ",
   "pageSaveEndpointUnavailable": "ចំណុចបញ្ចប់រក្សាទុកទំព័រមិនអាចប្រើបានទេ។",
   "outlineOperationsDisabled": "ប្រតិបត្តិការគ្រោងត្រូវបានបិទសម្រាប់គេហទំព័រនេះ",

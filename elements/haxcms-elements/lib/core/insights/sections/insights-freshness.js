@@ -101,9 +101,9 @@ class InsightsFreshness extends I18NMixin(LitElement) {
       neverSaved: "Never saved",
       noUpdatedDate: "no updated date",
       timeline: "Timeline",
-      timelineHint: "From created and updated dates in site.json",
+      timelineDatesHint: "From when each page was made and last changed",
       today: "Today",
-      noEvents: "No dated events in site.json yet",
+      noDatedChanges: "No dated changes yet",
       ageTitle: "Time since each page was saved",
       pagesCount: "{n} pages",
       pagesCountOne: "1 page",
@@ -549,7 +549,7 @@ class InsightsFreshness extends I18NMixin(LitElement) {
     const events = sec.events || [];
     return html`<section aria-labelledby="fr-timeline">
       <h3 class="block" id="fr-timeline">
-        ${this.t.timeline}<span class="hint">${this.t.timelineHint}</span>
+        ${this.t.timeline}<span class="hint">${this.t.timelineDatesHint}</span>
       </h3>
       ${
         events.length
@@ -568,7 +568,7 @@ class InsightsFreshness extends I18NMixin(LitElement) {
                   </li>`,
               )}
             </ol>`
-          : html`<p class="hax-ui-empty empty">${this.t.noEvents}</p>`
+          : html`<p class="hax-ui-empty empty">${this.t.noDatedChanges}</p>`
       }
     </section>`;
   }

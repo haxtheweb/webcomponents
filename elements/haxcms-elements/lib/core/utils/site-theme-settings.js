@@ -36,6 +36,23 @@ async function getJson(url) {
   return response.ok ? await response.json() : null;
 }
 
+// a page asks for the active theme's settings from several places (the
+// theme, the editor, the appearance panel): one request per theme answers
+// them all, and a theme the site answered "no settings" for (404) is not
+// asked again this visit
+const seen = new Map();
+function once(key, run) {
+  if (!seen.has(key)) {
+    const pending = run().catch(() => null);
+    seen.set(key, pending);
+  }
+  return seen.get(key);
+}
+/** forget what was read (after a save, or in tests) */
+export function forgetThemeSettings() {
+  seen.clear();
+}
+
 /**
  * A theme's settings for this site, or {} when it has none
  * @param {string} element the theme's element name
@@ -48,9 +65,8 @@ export async function fetchThemeSettings(element, base = "") {
   }
   try {
     if (regionsFromSiteApi()) {
-      const data = await getJson(
-        `${base}x/api/v1/themes/${encodeURIComponent(element)}/settings`,
-      );
+      const url = `${base}x/api/v1/themes/${encodeURIComponent(element)}/settings`;
+      const data = await once(`get|${url}`, () => getJson(url));
       return plainValues(data && data.data ? data.data.values : null);
     }
     const doc = await getJson(`${base}_config/themes/${element}.json`);
@@ -88,11 +104,8 @@ export async function loadThemeSettingsForm(element) {
     if (!MicroFrontendRegistry.has(GET)) {
       return null;
     }
-    const response = await MicroFrontendRegistry.call(
-      GET,
-      { themeName: element },
-      null,
-      null,
+    const response = await once(`form|${element}`, () =>
+      MicroFrontendRegistry.call(GET, { themeName: element }, null, null),
     );
     const data = response && response.data ? response.data : null;
     if (
@@ -133,6 +146,7 @@ export async function saveThemeSettingsValues(element, values) {
     );
   }
   const saved = plainValues(data.values);
+  forgetThemeSettings();
   globalThis.dispatchEvent(
     new CustomEvent(THEME_SETTINGS_CHANGED, {
       detail: { theme: element, values: saved },

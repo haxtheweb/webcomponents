@@ -66,9 +66,40 @@
     "version": "26.12.0",
     "status": "ready",
     "label": "Change your site's details right where they show",
-    "description": "In edit mode, the site title, description and other details a theme shows can be changed in place, starting with the Journey theme's home page.",
+    "description": "Point at the site title, description or another detail a theme shows and use its pencil to change it right there, starting with the Journey theme's home page.",
     "links": [],
-    "notes": "issue 2411; no screenshot yet: the capture needs a logged-in editor on a Journey site"
+    "notes": "issue 2411",
+    "visual": {
+      "mode": "screenshot",
+      "file": "edit-site-details-in-place.webp",
+      "alt": "A Journey theme home page with the pencil beside the site title, named Site title",
+      "capture": {
+        "path": "/elements/haxcms-elements/demo/index.html?theme=journey-theme",
+        "steps": [
+          {
+            "waitFor": "haxcms-site-editor-ui"
+          },
+          {
+            "pause": 3000
+          },
+          {
+            "press": "Escape"
+          },
+          {
+            "waitFor": "haxcms-in-place[available]"
+          },
+          {
+            "press": "Tab"
+          },
+          {
+            "script": "in-place-title.js"
+          },
+          {
+            "pause": 800
+          }
+        ]
+      }
+    }
   },
   {
     "uuid": "9c250f30-dc39-4127-ba2b-52ee8f3ac431",

@@ -8,7 +8,6 @@
   "deleteDisabled": "Mbusak dipateni kanggo situs iki",
   "unableToDeleteMissingId": "Ora bisa mbusak kaca: id kaca ilang",
   "deleteItemEndpointUnavailable": "Endpoint mbusak item ora kasedhiya.",
-  "revisionRestored": "Revisi dipulihake minangka commit anyar.",
   "unableToSaveMissingSite": "Ora bisa nyimpen kaca: konteks situs ilang",
   "pageSaveEndpointUnavailable": "Endpoint nyimpen kaca ora kasedhiya.",
   "outlineOperationsDisabled": "Operasi kerangka dipateni kanggo situs iki",

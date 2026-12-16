@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Жок",
   "bySection": "Бөлүм боюнча",
-  "bySectionHint": "site.json ичиндеги жогорку деңгээлдеги папкалар",
   "sectionsCaption": "Ар бир бөлүмдөгү сөздөр, абзацтар жана баш сөздөр",
   "section": "Бөлүм",
   "words": "Сөздөр",

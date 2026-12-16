@@ -8,7 +8,6 @@
   "deleteDisabled": "Mazání je pro tento web zakázáno",
   "unableToDeleteMissingId": "Stránku nelze smazat: chybí ID stránky",
   "deleteItemEndpointUnavailable": "Koncový bod pro smazání položky není k dispozici.",
-  "revisionRestored": "Revize obnovena jako nový commit.",
   "unableToSaveMissingSite": "Stránku nelze uložit: chybí kontext webu",
   "pageSaveEndpointUnavailable": "Koncový bod pro uložení stránky není k dispozici.",
   "outlineOperationsDisabled": "Operace s osnovou jsou pro tento web zakázány",

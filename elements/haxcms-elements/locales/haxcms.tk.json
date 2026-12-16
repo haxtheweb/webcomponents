@@ -431,8 +431,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "Ýatda saklanmadyk üýtgeşmeleri taşlamalymy?",
   "thisPage": "Bu sahypa",
-  "deletePageConfirmMessage": "\"{title}\" meýilnamadan aýrylar, ýöne onuň mazmuny faýl ulgamynda galar.",
-  "permanentlyDeleteThisPage": "Bu sahypany hemişelik pozmalymy?",
   "enterTitleForDuplicatedPage": "Köpeldilen sahypanyň adyny giriziň:",
   "titleCopy": "{title} (nusga)",
   "importLabel": "Import",

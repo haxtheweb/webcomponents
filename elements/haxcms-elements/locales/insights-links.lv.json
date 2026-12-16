@@ -27,7 +27,6 @@
   "brokenOutside": "Bojātas ārējās saites",
   "comingSoon": "Drīzumā",
   "findings": "Saišu konstatējumi",
-  "findingsHint": "Pēc saitēm lapu HTML un lapu adresēm failā site.json",
   "filterFindings": "Filtrēt konstatējumus",
   "all": "Visi",
   "errors": "Kļūdas",

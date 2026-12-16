@@ -474,7 +474,6 @@
   "keepTemplateIn": "Non gorde",
   "saveTemplate": "Gorde txantiloia",
   "savingTemplate": "Gordetzen",
-  "templateSaved": "{title} hemen gorde da: {where}",
   "templateSaveFailed": "Ezin izan da txantiloia gorde: {message}",
   "templateEmpty": "Oraindik ez dago gordetzeko ezer",
   "loadingPreview": "Aurrebista kargatzen",

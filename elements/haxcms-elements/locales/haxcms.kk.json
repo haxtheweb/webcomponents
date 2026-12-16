@@ -431,8 +431,6 @@
   "ok": "Жарайды",
   "discardUnsavedChanges": "Сақталмаған өзгерістерді тастау керек пе?",
   "thisPage": "Бұл бет",
-  "deletePageConfirmMessage": "\"{title}\" құрылымнан алынады, бірақ оның мазмұны файл жүйесінде қалады.",
-  "permanentlyDeleteThisPage": "Бұл бетті біржола жою керек пе?",
   "enterTitleForDuplicatedPage": "Көшірілген беттің атауын енгізіңіз:",
   "titleCopy": "{title} (көшірме)",
   "importLabel": "Импорт",

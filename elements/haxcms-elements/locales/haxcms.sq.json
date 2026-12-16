@@ -431,8 +431,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "Të hidhen poshtë ndryshimet e paruajtura?",
   "thisPage": "Kjo faqe",
-  "deletePageConfirmMessage": "\"{title}\" do të hiqet nga struktura, por përmbajtja e saj mbetet në sistemin e skedarëve.",
-  "permanentlyDeleteThisPage": "Të fshihet përgjithmonë kjo faqe?",
   "enterTitleForDuplicatedPage": "Fut titullin për faqen e dyfishuar:",
   "titleCopy": "{title} (kopje)",
   "importLabel": "Importo",

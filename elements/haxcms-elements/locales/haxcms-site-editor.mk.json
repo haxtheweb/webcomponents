@@ -8,7 +8,6 @@
   "deleteDisabled": "Бришењето е оневозможено за овој сајт",
   "unableToDeleteMissingId": "Не може да се избрише страницата: недостасува ID на страницата",
   "deleteItemEndpointUnavailable": "Крајната точка за бришење ставки не е достапна.",
-  "revisionRestored": "Ревизијата е вратена како нов комит.",
   "unableToSaveMissingSite": "Не може да се зачува страницата: недостасува контекст на сајтот",
   "pageSaveEndpointUnavailable": "Крајната точка за зачувување страници не е достапна.",
   "outlineOperationsDisabled": "Операциите со прегледот се оневозможени за овој сајт",

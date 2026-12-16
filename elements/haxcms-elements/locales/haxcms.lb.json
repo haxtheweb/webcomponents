@@ -431,8 +431,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "Net gespäichert Ännerunge verwerfen?",
   "thisPage": "Dës Säit",
-  "deletePageConfirmMessage": "„{title}“ gëtt aus der Struktur ewechgeholl, mä den Inhalt bleift um Dateisystem.",
-  "permanentlyDeleteThisPage": "Dës Säit definitiv läschen?",
   "enterTitleForDuplicatedPage": "Titel fir déi duplizéiert Säit aginn:",
   "titleCopy": "{title} (Kopie)",
   "importLabel": "Importéieren",

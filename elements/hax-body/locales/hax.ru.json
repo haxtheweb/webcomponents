@@ -474,7 +474,6 @@
   "keepTemplateIn": "Хранить в",
   "saveTemplate": "Сохранить шаблон",
   "savingTemplate": "Сохранение",
-  "templateSaved": "{title} сохранён в {where}",
   "templateSaveFailed": "Не удалось сохранить шаблон: {message}",
   "templateEmpty": "Пока нечего сохранять",
   "loadingPreview": "Загрузка предпросмотра",

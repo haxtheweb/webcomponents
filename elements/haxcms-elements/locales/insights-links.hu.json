@@ -27,7 +27,6 @@
   "brokenOutside": "Hibás külső hivatkozások",
   "comingSoon": "Hamarosan",
   "findings": "Hivatkozási megállapítások",
-  "findingsHint": "Az oldalak HTML-jében lévő hivatkozásokból és a site.json oldalcímeiből",
   "filterFindings": "Megállapítások szűrése",
   "all": "Összes",
   "errors": "Hibák",

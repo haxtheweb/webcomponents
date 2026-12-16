@@ -27,7 +27,6 @@
   "brokenOutside": "Неработающие внешние ссылки",
   "comingSoon": "Скоро",
   "findings": "Результаты проверки ссылок",
-  "findingsHint": "По ссылкам в HTML страниц и адресам страниц в site.json",
   "filterFindings": "Фильтр результатов",
   "all": "Все",
   "errors": "Ошибки",

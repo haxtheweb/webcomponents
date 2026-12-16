@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Kore",
   "bySection": "Mā te wāhanga",
-  "bySectionHint": "Ngā kōpaki taumata runga i te site.json",
   "sectionsCaption": "Ngā kupu, ngā kōwae me ngā upoko mō ia wāhanga",
   "section": "Wāhanga",
   "words": "Ngā kupu",

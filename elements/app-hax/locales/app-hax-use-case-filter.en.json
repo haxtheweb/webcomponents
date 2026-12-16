@@ -51,10 +51,8 @@
   "noImporterForFile": "HAX can't make a site from this file.",
   "supportedFileTypes": "Sites can be made from .docx, .odt, .pdf, .pptx, .odp, .xlsx, .ods, .md, .txt, .html or .htm",
   "loadingTemplates": "Loading Kits...",
-  "noTemplatesMatchResetFilters": "No Kits match your current filters. Reset filters to see more options.",
   "noTemplatesAvailable": "No Kits available. You can still start from a blank Kit.",
   "blankSite": "Blank Kit",
-  "blankSiteDescription": "The clean-one theme and one blank Home page",
   "couldNotFindUseCase": "Could not find use-case: {useCase}",
   "skeletonsEndpointNotConfigured": "Kits endpoint not configured",
   "untitledTemplate": "Untitled Kit",
@@ -149,5 +147,10 @@
   "importKindDiscussion": "Discussions",
   "importKindQuiz": "Quizzes",
   "importKindLink": "Links",
-  "importKindFiles": "Files"
+  "importKindFiles": "Files",
+  "noKitsMatchSearch": "No Kits match \"{term}\".",
+  "clearSearch": "Clear search",
+  "showAllKits": "Show all Kits",
+  "archivedSitesHeading": "Archived sites",
+  "blankSiteDescriptionTheme": "The Clean One theme and one blank Home page"
 }

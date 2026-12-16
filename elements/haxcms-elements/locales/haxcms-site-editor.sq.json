@@ -8,7 +8,6 @@
   "deleteDisabled": "Fshirja është çaktivizuar për këtë sajt",
   "unableToDeleteMissingId": "Faqja nuk mund të fshihet: mungon ID-ja e faqes",
   "deleteItemEndpointUnavailable": "Pika fundore e fshirjes së elementit nuk është e disponueshme.",
-  "revisionRestored": "Rishikimi u rikthye si commit i ri.",
   "unableToSaveMissingSite": "Faqja nuk mund të ruhet: mungon konteksti i sajtit",
   "pageSaveEndpointUnavailable": "Pika fundore e ruajtjes së faqes nuk është e disponueshme.",
   "outlineOperationsDisabled": "Veprimet e strukturës janë çaktivizuar për këtë sajt",

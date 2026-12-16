@@ -20,7 +20,6 @@
   "longestNote": "{title}، {words}",
   "none": "لا شيء",
   "bySection": "حسب القسم",
-  "bySectionHint": "المجلدات العليا في site.json",
   "sectionsCaption": "الكلمات والفقرات والعناوين لكل قسم",
   "section": "القسم",
   "words": "الكلمات",

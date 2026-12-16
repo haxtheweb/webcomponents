@@ -27,7 +27,6 @@
   "brokenOutside": "پیوندهای بیرونی خراب",
   "comingSoon": "به‌زودی",
   "findings": "یافته‌های پیوند",
-  "findingsHint": "از پیوندهای HTML صفحه و نشانی صفحه‌ها در site.json",
   "filterFindings": "فیلتر یافته‌ها",
   "all": "همه",
   "errors": "خطاها",

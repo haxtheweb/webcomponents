@@ -431,8 +431,6 @@
   "ok": "تأیید",
   "discardUnsavedChanges": "تغییرات ذخیره‌نشده کنار گذاشته شوند؟",
   "thisPage": "این صفحه",
-  "deletePageConfirmMessage": "«{title}» از طرح کلی حذف می‌شود اما محتوای آن در سیستم فایل باقی می‌ماند.",
-  "permanentlyDeleteThisPage": "این صفحه برای همیشه حذف شود؟",
   "enterTitleForDuplicatedPage": "عنوان صفحه تکثیرشده را وارد کنید:",
   "titleCopy": "{title} (رونوشت)",
   "importLabel": "واردسازی",

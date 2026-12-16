@@ -431,8 +431,6 @@
   "ok": "V redu",
   "discardUnsavedChanges": "Zavržem neshranjene spremembe?",
   "thisPage": "Ta stran",
-  "deletePageConfirmMessage": "»{title}« bo odstranjena iz orisa, njena vsebina pa ostane v datotečnem sistemu.",
-  "permanentlyDeleteThisPage": "Trajno izbrišem to stran?",
   "enterTitleForDuplicatedPage": "Vnesite naslov podvojene strani:",
   "titleCopy": "{title} (kopija)",
   "importLabel": "Uvoz",

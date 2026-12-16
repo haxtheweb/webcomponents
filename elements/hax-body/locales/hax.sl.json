@@ -474,7 +474,6 @@
   "keepTemplateIn": "Shrani v",
   "saveTemplate": "Shrani predlogo",
   "savingTemplate": "Shranjevanje",
-  "templateSaved": "{title} shranjeno v {where}",
   "templateSaveFailed": "Predloge ni bilo mogoče shraniti: {message}",
   "templateEmpty": "Ničesar še ni za shranjevanje",
   "loadingPreview": "Nalaganje predogleda",

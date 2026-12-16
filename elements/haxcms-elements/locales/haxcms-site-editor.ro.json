@@ -8,7 +8,6 @@
   "deleteDisabled": "Ștergerea este dezactivată pentru acest site",
   "unableToDeleteMissingId": "Nu se poate șterge pagina: lipsește ID-ul paginii",
   "deleteItemEndpointUnavailable": "Endpointul de ștergere a elementului nu este disponibil.",
-  "revisionRestored": "Revizia a fost restaurată ca un commit nou.",
   "unableToSaveMissingSite": "Nu se poate salva pagina: lipsește contextul site-ului",
   "pageSaveEndpointUnavailable": "Endpointul de salvare a paginii nu este disponibil.",
   "outlineOperationsDisabled": "Operațiunile asupra structurii sunt dezactivate pentru acest site",

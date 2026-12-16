@@ -474,7 +474,6 @@
   "keepTemplateIn": "Tenelu in",
   "saveTemplate": "Salvà u mudellu",
   "savingTemplate": "Salvataghju in corsu",
-  "templateSaved": "{title} salvatu in {where}",
   "templateSaveFailed": "Ùn s'hè pussutu salvà u mudellu: {message}",
   "templateEmpty": "Ùn ci hè ancu nunda à salvà",
   "loadingPreview": "Caricamentu di l'anteprima",

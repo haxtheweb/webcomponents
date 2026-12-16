@@ -8,7 +8,6 @@
   "deleteDisabled": "Sletting er deaktivert for dette nettstedet",
   "unableToDeleteMissingId": "Kan ikke slette siden: mangler side-ID",
   "deleteItemEndpointUnavailable": "Endepunktet for å slette elementer er ikke tilgjengelig.",
-  "revisionRestored": "Revisjonen er gjenopprettet som en ny commit.",
   "unableToSaveMissingSite": "Kan ikke lagre siden: mangler nettstedskontekst",
   "pageSaveEndpointUnavailable": "Endepunktet for å lagre sider er ikke tilgjengelig.",
   "outlineOperationsDisabled": "Disposisjonsoperasjoner er deaktivert for dette nettstedet",

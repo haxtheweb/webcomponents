@@ -431,8 +431,6 @@
   "ok": "Zvakanaka",
   "discardUnsavedChanges": "Rasa shanduko dzisina kuchengetedzwa?",
   "thisPage": "Peji iri",
-  "deletePageConfirmMessage": "\"{title}\" richabviswa murondedzero asi zvirimo zvaro zvicharamba zviri pafaira sisitimu.",
-  "permanentlyDeleteThisPage": "Dzima peji iri zvachose?",
   "enterTitleForDuplicatedPage": "Isa zita repeji rakopwa:",
   "titleCopy": "{title} (kopi)",
   "importLabel": "Pinza",

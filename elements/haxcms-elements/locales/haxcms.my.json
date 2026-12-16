@@ -431,8 +431,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "မသိမ်းရသေးသော ပြောင်းလဲမှုများကို စွန့်ပစ်မလား?",
   "thisPage": "ဤစာမျက်နှာ",
-  "deletePageConfirmMessage": "\"{title}\" ကို အကြမ်းဖျင်းမှ ဖယ်ရှားမည်ဖြစ်သော်လည်း ၎င်း၏ အကြောင်းအရာသည် ဖိုင်စနစ်တွင် ကျန်ရှိနေမည်။",
-  "permanentlyDeleteThisPage": "ဤစာမျက်နှာကို အပြီးအပိုင် ဖျက်မလား?",
   "enterTitleForDuplicatedPage": "ပွားထားသော စာမျက်နှာအတွက် ခေါင်းစဉ် ထည့်ပါ:",
   "titleCopy": "{title} (မိတ္တူ)",
   "importLabel": "တင်သွင်းရန်",

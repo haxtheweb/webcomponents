@@ -69,6 +69,38 @@ function extractElementName(content, filename) {
 }
 
 /**
+ * The gizmo title in an element's lib/<tag>.haxProperties.json (next to its
+ * source file, or in the package's lib folder), or null.
+ * @param {string} file the element's source file
+ * @param {string} tag
+ */
+function titleFromHaxPropertiesJson(file, tag) {
+  const dir = path.dirname(file);
+  const candidates = [
+    path.join(dir, "lib", `${tag}.haxProperties.json`),
+    path.join(dir, `${tag}.haxProperties.json`),
+    path.join(dir, "..", "lib", `${tag}.haxProperties.json`),
+  ];
+  for (const candidate of candidates) {
+    try {
+      if (fs.existsSync(candidate)) {
+        const schema = JSON.parse(fs.readFileSync(candidate, "utf8"));
+        const title =
+          schema && schema.gizmo && typeof schema.gizmo.title === "string"
+            ? schema.gizmo.title.trim()
+            : "";
+        if (title) {
+          return title;
+        }
+      }
+    } catch {
+      // a schema that can't be read falls back to the source's title
+    }
+  }
+  return null;
+}
+
+/**
  * Extract title from gizmo object in haxProperties or setHaxProperties calls
  */
 function extractTitleFromGizmo(content, fallbackName) {
@@ -446,6 +478,14 @@ async function discoverHaxElements() {
             }
           }
 
+          // most elements keep their schema in lib/<tag>.haxProperties.json:
+          // its gizmo title is the name people see in the editor
+          for (const element of elementsInFile) {
+            const titled = titleFromHaxPropertiesJson(file, element.name);
+            if (titled) {
+              element.title = titled;
+            }
+          }
           // Add all found elements to our registry
           for (const element of elementsInFile) {
             if (!haxElements[element.name]) {

@@ -211,6 +211,7 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
       deleteConfirm: "Delete {label}? This cannot be undone.",
       deleteFilesTitle: "Delete files",
       renameFilesTitle: "Rename files",
+      renameFileTitle: "Rename file",
       replaceOriginalsTitle: "Replace original files",
       newName: "New name",
       deleteAction: "Delete",
@@ -1838,6 +1839,14 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
     this._uploading = Math.max(0, this._uploading - 1);
   }
 
+  /** a refused upload says which file and why in the status line */
+  _onUploadFailed(e) {
+    const message = e && e.detail ? e.detail.message : "";
+    if (message) {
+      this.errorMessage = message;
+    }
+  }
+
   _onHaxUploadValueChanged(e) {
     const value =
       e && e.detail && typeof e.detail.value === "string" ? e.detail.value : "";
@@ -2426,7 +2435,8 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
         ? this._nameWithoutExt(rows[0].name || rows[0].path)
         : "";
     const requestedName = await adminPrompt({
-      title: this.t.renameFilesTitle,
+      title:
+        rows.length === 1 ? this.t.renameFileTitle : this.t.renameFilesTitle,
       message:
         rows.length === 1
           ? this.t.renamePromptSingle
@@ -2695,9 +2705,17 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
   }
 
   /** a preview that fails to load shows the file-type icon instead */
+  /**
+   * A thumbnail that failed to load is remembered by its address, not the
+   * file: a rename or rotate gives the file a new address (or cache-buster)
+   * that gets its own try, instead of a generic icon from then on.
+   */
+  _thumbKey(r) {
+    return r && r.publicUrl ? `${r.publicUrl}|${r.updated || ""}` : "";
+  }
   _onThumbError(r) {
     const next = new Set(this._brokenThumbs);
-    next.add(this._rowKey(r));
+    next.add(this._thumbKey(r));
     this._brokenThumbs = next;
   }
 
@@ -2728,7 +2746,9 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
         const key = this._rowKey(r);
         const selected = this._isRowSelected(r);
         const thumb =
-          this._isImg(r) && r.publicUrl && !this._brokenThumbs.has(key);
+          this._isImg(r) &&
+          r.publicUrl &&
+          !this._brokenThumbs.has(this._thumbKey(r));
         const when = r.updated || r.dateCreated;
         const openLabel = this.t.openFile.replace("{name}", () => r.name);
         return html`<li
@@ -2846,24 +2866,21 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
             @keydown="${(e) => this._onFilterKeydown(e, "filterNameContains")}"
           />
         </label>
-        <label class="field hax-ui-tool-field">
-          <span class="hax-ui-sr-only">${this.t.type}</span>
-          <select
-            name="filter-type"
-            ?disabled="${filtersDisabled}"
-            @change="${(e) => this._setFilterType(e.target.value)}"
-          >
-            ${typeItems.map(
-              (item) =>
-                html`<option
-                  value="${item.value}"
-                  ?selected="${this.filterType === item.value}"
-                >
-                  ${item.text}
-                </option>`,
-            )}
-          </select>
-        </label>
+        <simple-fields-field
+          class="hax-ui-simple-field compact"
+          name="filter-type"
+          type="select"
+          label="${this.t.type}"
+          .value="${this.filterType}"
+          .itemsList="${typeItems}"
+          ?disabled="${filtersDisabled}"
+          @value-changed="${(e) => {
+            const value = e.detail ? e.detail.value : null;
+            if (typeof value === "string" && value !== this.filterType) {
+              this._setFilterType(value);
+            }
+          }}"
+        ></simple-fields-field>
         <div class="row2">
           <label class="selall">
             <input
@@ -2878,25 +2895,23 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
             />
             ${this.t.selectAll}
           </label>
-          <label class="field hax-ui-tool-field">
-            <span class="hax-ui-sr-only">${this.t.sortBy}</span>
-            <select
-              name="sort"
-              @change="${(e) => {
-                this._sort = e.target.value;
-              }}"
-            >
-              ${SORT_OPTIONS.map(
-                ([value, key]) =>
-                  html`<option
-                    value="${value}"
-                    ?selected="${this._sort === value}"
-                  >
-                    ${this.t[key]}
-                  </option>`,
-              )}
-            </select>
-          </label>
+          <simple-fields-field
+            class="hax-ui-simple-field compact"
+            name="sort"
+            type="select"
+            label="${this.t.sortBy}"
+            .value="${this._sort}"
+            .itemsList="${SORT_OPTIONS.map(([value, key]) => ({
+              value: value,
+              text: this.t[key],
+            }))}"
+            @value-changed="${(e) => {
+              const value = e.detail ? e.detail.value : null;
+              if (typeof value === "string" && value) {
+                this._sort = value;
+              }
+            }}"
+          ></simple-fields-field>
           <span class="sum"
             >${(this.pageTotal === 1
               ? this.t.fileCount
@@ -3093,8 +3108,10 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
   }
 
   _renderThumb(r, big) {
-    const key = this._rowKey(r);
-    const thumb = this._isImg(r) && r.publicUrl && !this._brokenThumbs.has(key);
+    const thumb =
+      this._isImg(r) &&
+      r.publicUrl &&
+      !this._brokenThumbs.has(this._thumbKey(r));
     return thumb
       ? html`<img
           src="${this._previewUrl(r)}"
@@ -3643,6 +3660,7 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
           @value-changed="${this._onHaxUploadValueChanged}"
           @upload-before="${this._onUploadStart}"
           @upload-response="${this._onUploadEnd}"
+          @hax-upload-failed="${this._onUploadFailed}"
         >
         </hax-upload-field>
         ${

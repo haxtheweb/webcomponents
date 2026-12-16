@@ -8,7 +8,6 @@
   "deleteDisabled": "ਇਸ ਸਾਈਟ ਲਈ ਮਿਟਾਉਣਾ ਬੰਦ ਹੈ",
   "unableToDeleteMissingId": "ਪੰਨਾ ਮਿਟਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ: ਪੰਨਾ id ਗੁੰਮ ਹੈ",
   "deleteItemEndpointUnavailable": "ਆਈਟਮ ਮਿਟਾਉਣ ਵਾਲਾ ਐਂਡਪੁਆਇੰਟ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।",
-  "revisionRestored": "ਸੰਸ਼ੋਧਨ ਨਵੀਂ ਕਮਿਟ ਵਜੋਂ ਬਹਾਲ ਕੀਤਾ ਗਿਆ।",
   "unableToSaveMissingSite": "ਪੰਨਾ ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ: ਸਾਈਟ ਸੰਦਰਭ ਗੁੰਮ ਹੈ",
   "pageSaveEndpointUnavailable": "ਪੰਨਾ ਸੰਭਾਲਣ ਵਾਲਾ ਐਂਡਪੁਆਇੰਟ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।",
   "outlineOperationsDisabled": "ਇਸ ਸਾਈਟ ਲਈ ਰੂਪ-ਰੇਖਾ ਕਾਰਵਾਈਆਂ ਬੰਦ ਹਨ",

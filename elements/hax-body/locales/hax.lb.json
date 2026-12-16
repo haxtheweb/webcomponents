@@ -474,7 +474,6 @@
   "keepTemplateIn": "Halen an",
   "saveTemplate": "Schabloun späicheren",
   "savingTemplate": "Gëtt gespäichert",
-  "templateSaved": "{title} an {where} gespäichert",
   "templateSaveFailed": "D'Schabloun konnt net gespäichert ginn: {message}",
   "templateEmpty": "Et gëtt nach näischt ze späicheren",
   "loadingPreview": "Virschau gëtt gelueden",

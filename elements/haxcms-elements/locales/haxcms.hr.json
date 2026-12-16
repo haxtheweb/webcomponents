@@ -431,8 +431,6 @@
   "ok": "U redu",
   "discardUnsavedChanges": "Odbaciti nespremljene promjene?",
   "thisPage": "Ova stranica",
-  "deletePageConfirmMessage": "\"{title}\" bit će uklonjena iz strukture, ali njezin sadržaj ostaje u datotečnom sustavu.",
-  "permanentlyDeleteThisPage": "Trajno izbrisati ovu stranicu?",
   "enterTitleForDuplicatedPage": "Unesite naslov duplicirane stranice:",
   "titleCopy": "{title} (kopija)",
   "importLabel": "Uvoz",

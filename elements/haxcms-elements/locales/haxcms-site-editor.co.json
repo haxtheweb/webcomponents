@@ -8,7 +8,6 @@
   "deleteDisabled": "A suppressione hè disattivata per stu situ",
   "unableToDeleteMissingId": "Impussibule di sguassà a pagina: ID di pagina mancante",
   "deleteItemEndpointUnavailable": "U puntu d'accessu di suppressione d'elementu ùn hè micca dispunibule.",
-  "revisionRestored": "Revisione ristabilita cum'è un novu commit.",
   "unableToSaveMissingSite": "Impussibule di salvà a pagina: cuntestu di situ mancante",
   "pageSaveEndpointUnavailable": "U puntu d'accessu di salvamentu di pagina ùn hè micca dispunibule.",
   "outlineOperationsDisabled": "L'operazioni nant'à u schema sò disattivate per stu situ",

@@ -431,8 +431,6 @@
   "ok": "ตกลง",
   "discardUnsavedChanges": "ละทิ้งการเปลี่ยนแปลงที่ยังไม่ได้บันทึกหรือไม่?",
   "thisPage": "หน้านี้",
-  "deletePageConfirmMessage": "\"{title}\" จะถูกนำออกจากโครงร่าง แต่เนื้อหายังคงอยู่ในระบบไฟล์",
-  "permanentlyDeleteThisPage": "ลบหน้านี้อย่างถาวรหรือไม่?",
   "enterTitleForDuplicatedPage": "ป้อนชื่อของหน้าที่ทำสำเนา:",
   "titleCopy": "{title} (สำเนา)",
   "importLabel": "นำเข้า",

@@ -8,7 +8,6 @@
   "deleteDisabled": "මෙම අඩවිය සඳහා මකාදැමීම අක්‍රිය කර ඇත",
   "unableToDeleteMissingId": "පිටුව මැකිය නොහැක: පිටු id නොමැත",
   "deleteItemEndpointUnavailable": "අයිතම මකාදැමීමේ අන්ත ලක්ෂ්‍යය ලබා ගත නොහැක.",
-  "revisionRestored": "සංශෝධනය නව commit එකක් ලෙස ප්‍රතිසාධනය කරන ලදී.",
   "unableToSaveMissingSite": "පිටුව සුරැකිය නොහැක: අඩවි සන්දර්භය නොමැත",
   "pageSaveEndpointUnavailable": "පිටු සුරැකීමේ අන්ත ලක්ෂ්‍යය ලබා ගත නොහැක.",
   "outlineOperationsDisabled": "මෙම අඩවිය සඳහා දළ සටහන් මෙහෙයුම් අක්‍රිය කර ඇත",

@@ -431,8 +431,6 @@
   "ok": "موافق",
   "discardUnsavedChanges": "تجاهل التغييرات غير المحفوظة؟",
   "thisPage": "هذه الصفحة",
-  "deletePageConfirmMessage": "ستتم إزالة «{title}» من المخطط لكن محتواها سيبقى في نظام الملفات.",
-  "permanentlyDeleteThisPage": "حذف هذه الصفحة نهائيًا؟",
   "enterTitleForDuplicatedPage": "أدخل عنوان الصفحة المكررة:",
   "titleCopy": "{title} (نسخة)",
   "importLabel": "استيراد",

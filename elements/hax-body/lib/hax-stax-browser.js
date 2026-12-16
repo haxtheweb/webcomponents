@@ -46,6 +46,15 @@ class HaxStaxBrowser extends LitElement {
         hax-tray-button[small] {
           font-size: var(--hax-ui-admin-font-size-xs);
         }
+        /* each tile fills its grid cell, as the Blocks tab's tiles do, so
+           the rows line up whatever a template's name is */
+        simple-popover-selection {
+          display: flex;
+        }
+        simple-popover-selection hax-tray-button {
+          flex: 1 1 auto;
+          min-width: 0;
+        }
       `,
     ];
   }

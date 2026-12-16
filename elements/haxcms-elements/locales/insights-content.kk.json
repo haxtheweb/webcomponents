@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Жоқ",
   "bySection": "Бөлімдер бойынша",
-  "bySectionHint": "site.json ішіндегі жоғарғы деңгейлі қалталар",
   "sectionsCaption": "Әр бөлімдегі сөздер, абзацтар және тақырыпшалар",
   "section": "Бөлім",
   "words": "Сөздер",

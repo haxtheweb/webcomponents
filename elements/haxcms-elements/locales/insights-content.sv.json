@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Inga",
   "bySection": "Per avsnitt",
-  "bySectionHint": "Mappar på översta nivån i site.json",
   "sectionsCaption": "Ord, stycken och rubriker per avsnitt",
   "section": "Avsnitt",
   "words": "Ord",

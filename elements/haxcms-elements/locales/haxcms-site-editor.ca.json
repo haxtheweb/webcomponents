@@ -8,7 +8,6 @@
   "deleteDisabled": "La supressió està desactivada en aquest lloc",
   "unableToDeleteMissingId": "No s'ha pogut suprimir la pàgina: falta l'ID de la pàgina",
   "deleteItemEndpointUnavailable": "El punt final de supressió d'elements no està disponible.",
-  "revisionRestored": "Revisió restaurada com a commit nou.",
   "unableToSaveMissingSite": "No s'ha pogut desar la pàgina: falta el context del lloc",
   "pageSaveEndpointUnavailable": "El punt final de desament de pàgines no està disponible.",
   "outlineOperationsDisabled": "Les operacions d'esquema estan desactivades en aquest lloc",

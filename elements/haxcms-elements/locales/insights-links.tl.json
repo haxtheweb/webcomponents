@@ -27,7 +27,6 @@
   "brokenOutside": "Mga sirang panlabas na link",
   "comingSoon": "Malapit na",
   "findings": "Mga natuklasan sa link",
-  "findingsHint": "Mula sa mga link sa HTML ng pahina at mga adres ng pahina sa site.json",
   "filterFindings": "I-filter ang mga natuklasan",
   "all": "Lahat",
   "errors": "Mga error",

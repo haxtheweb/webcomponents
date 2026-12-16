@@ -9,7 +9,6 @@
   "percent": "{percent}%",
   "goTo": "Go to {name}",
   "openMyLearning": "Open My Learning",
-  "savedOnDevice": "Saved on this device only. Your instructor can't see it unless your course connects a learning record store.",
   "reading": "Reading",
   "video": "Video",
   "audio": "Audio",
@@ -35,5 +34,6 @@
   "complete": "Complete",
   "editorTools": "Editor tools",
   "showTracked": "Show what's tracked",
-  "showTrackedDetail": "Flags every block on the page: what counts toward progress, what sends data and what nobody has declared. Only people who can edit this site see this."
+  "showTrackedDetail": "Flags every block on the page: what counts toward progress, what sends data and what nobody has declared. Only people who can edit this site see this.",
+  "savedOnThisDeviceOnly": "Saved on this device only. Nobody else can see it unless this site sends it to a learning record store."
 }

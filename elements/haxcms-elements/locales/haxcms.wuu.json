@@ -431,8 +431,6 @@
   "ok": "好",
   "discardUnsavedChanges": "放弃勿曾保存个改动?",
   "thisPage": "搿只页面",
-  "deletePageConfirmMessage": "“{title}”会从大纲里拿脱,但是内容还留辣文件系统里。",
-  "permanentlyDeleteThisPage": "永久删除搿只页面?",
   "enterTitleForDuplicatedPage": "输入复制页面个标题:",
   "titleCopy": "{title} (副本)",
   "importLabel": "导入",

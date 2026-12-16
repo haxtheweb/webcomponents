@@ -474,7 +474,6 @@
   "keepTemplateIn": "Kiweke katika",
   "saveTemplate": "Hifadhi kiolezo",
   "savingTemplate": "Inahifadhi",
-  "templateSaved": "{title} imehifadhiwa katika {where}",
   "templateSaveFailed": "Imeshindwa kuhifadhi kiolezo: {message}",
   "templateEmpty": "Bado hakuna cha kuhifadhi",
   "loadingPreview": "Inapakia onyesho la kukagua",

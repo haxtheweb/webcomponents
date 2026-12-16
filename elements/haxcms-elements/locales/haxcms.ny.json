@@ -431,8 +431,6 @@
   "ok": "Chabwino",
   "discardUnsavedChanges": "Taya zosintha zosasungidwa?",
   "thisPage": "Tsamba ili",
-  "deletePageConfirmMessage": "\"{title}\" lichotsedwa mu ndondomeko koma zomwe zili mkati zidzakhalabe pa fayilo sisitimu.",
-  "permanentlyDeleteThisPage": "Chotsani tsamba ili kwamuyaya?",
   "enterTitleForDuplicatedPage": "Lowetsani mutu wa tsamba lokopedwa:",
   "titleCopy": "{title} (kope)",
   "importLabel": "Lowetsani",

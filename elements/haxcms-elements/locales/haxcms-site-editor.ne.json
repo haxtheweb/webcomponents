@@ -8,7 +8,6 @@
   "deleteDisabled": "यस साइटका लागि मेटाउने सुविधा असक्षम छ",
   "unableToDeleteMissingId": "पेज मेटाउन सकिएन: पेज id छैन",
   "deleteItemEndpointUnavailable": "वस्तु मेटाउने endpoint उपलब्ध छैन।",
-  "revisionRestored": "संशोधन नयाँ कमिटको रूपमा पुनर्स्थापना गरियो।",
   "unableToSaveMissingSite": "पेज सेभ गर्न सकिएन: साइट सन्दर्भ छैन",
   "pageSaveEndpointUnavailable": "पेज सेभ endpoint उपलब्ध छैन।",
   "outlineOperationsDisabled": "यस साइटका लागि रूपरेखा सञ्चालनहरू असक्षम छन्",

@@ -118,7 +118,6 @@
   "off": "Pois",
   "soundEffects": "Äänitehosteet",
   "lastVisitLabel": "Edellinen käynti",
-  "savedOnDevice": "Tallennettu vain tälle laitteelle. Opettajasi ei näe sitä, ellei kurssisi ole yhdistetty oppimistietovarastoon.",
   "confirmTitle": "Tyhjennetäänkö oppimistietosi?",
   "confirmText": "Tämä poistaa tähän selaimeen tallennetun edistymisen, vastaukset ja toiminnan. Toimintoa ei voi kumota.",
   "clearThisSite": "Tyhjennä tämä sivusto",

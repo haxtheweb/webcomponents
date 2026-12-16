@@ -8,7 +8,6 @@
   "deleteDisabled": "Naka-disable ang pagbura para sa site na ito",
   "unableToDeleteMissingId": "Hindi mabura ang pahina: nawawala ang page id",
   "deleteItemEndpointUnavailable": "Hindi available ang endpoint sa pagbura ng item.",
-  "revisionRestored": "Naibalik ang rebisyon bilang bagong commit.",
   "unableToSaveMissingSite": "Hindi ma-save ang pahina: nawawala ang konteksto ng site",
   "pageSaveEndpointUnavailable": "Hindi available ang endpoint sa pag-save ng pahina.",
   "outlineOperationsDisabled": "Naka-disable ang mga operasyon sa balangkas para sa site na ito",

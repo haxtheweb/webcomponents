@@ -474,7 +474,6 @@
   "keepTemplateIn": "Mbaje te",
   "saveTemplate": "Ruaj shabllonin",
   "savingTemplate": "Po ruhet",
-  "templateSaved": "{title} u ruajt te {where}",
   "templateSaveFailed": "Shablloni nuk u ruajt: {message}",
   "templateEmpty": "Ende nuk ka asgjë për të ruajtur",
   "loadingPreview": "Po ngarkohet pamja paraprake",

@@ -8,7 +8,6 @@
   "deleteDisabled": "Ezabatzea desgaituta dago gune honetan",
   "unableToDeleteMissingId": "Ezin da orria ezabatu: orriaren IDa falta da",
   "deleteItemEndpointUnavailable": "Elementuak ezabatzeko amaiera-puntua ez dago erabilgarri.",
-  "revisionRestored": "Berrikuspena commit berri gisa leheneratu da.",
   "unableToSaveMissingSite": "Ezin da orria gorde: gunearen testuingurua falta da",
   "pageSaveEndpointUnavailable": "Orriak gordetzeko amaiera-puntua ez dago erabilgarri.",
   "outlineOperationsDisabled": "Eskema-eragiketak desgaituta daude gune honetan",

@@ -240,6 +240,12 @@ export const SimpleIconButtonBehaviors = function (SuperClass) {
           form="${this.form}"
           label="${this.label}"
           aria-label="${this.label || this.iconLabel || nothing}"
+          aria-haspopup="${this.buttonHaspopup || nothing}"
+          aria-expanded="${
+            this.buttonExpanded === "true" || this.buttonExpanded === "false"
+              ? this.buttonExpanded
+              : nothing
+          }"
           name="${this.fieldName}"
           .type="${this.type}"
           value="${this.value}"
@@ -335,6 +341,22 @@ export const SimpleIconButtonBehaviors = function (SuperClass) {
         buttonTabindex: {
           attribute: "button-tabindex",
           type: Number,
+        },
+        /**
+         * a menu or dialog this button opens: "menu", "dialog", ...
+         * forwarded to the internal native button as aria-haspopup
+         */
+        buttonHaspopup: {
+          attribute: "button-haspopup",
+          type: String,
+        },
+        /**
+         * whether what this button opens is open, forwarded to the internal
+         * native button as aria-expanded (only when set)
+         */
+        buttonExpanded: {
+          attribute: "button-expanded",
+          type: String,
         },
       };
     }

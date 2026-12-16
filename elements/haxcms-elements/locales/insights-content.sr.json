@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Ништа",
   "bySection": "По одељку",
-  "bySectionHint": "Фасцикле највишег нивоа у site.json",
   "sectionsCaption": "Речи, пасуси и наслови одељака по одељку",
   "section": "Одељак",
   "words": "Речи",

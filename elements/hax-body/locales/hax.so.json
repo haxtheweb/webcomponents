@@ -474,7 +474,6 @@
   "keepTemplateIn": "Ku hay",
   "saveTemplate": "Kaydi naqshadda",
   "savingTemplate": "Waa la kaydinayaa",
-  "templateSaved": "{title} waxaa lagu kaydiyay {where}",
   "templateSaveFailed": "Naqshadda lama kaydin karin: {message}",
   "templateEmpty": "Weli wax la kaydiyo ma jiraan",
   "loadingPreview": "Horudhaca waa la soo rarayaa",

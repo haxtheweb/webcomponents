@@ -431,8 +431,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "Ungespeicherte Änderungen verwerfen?",
   "thisPage": "Diese Seite",
-  "deletePageConfirmMessage": "„{title}“ wird aus der Gliederung entfernt, der Inhalt bleibt aber im Dateisystem erhalten.",
-  "permanentlyDeleteThisPage": "Diese Seite endgültig löschen?",
   "enterTitleForDuplicatedPage": "Titel für die duplizierte Seite eingeben:",
   "titleCopy": "{title} (Kopie)",
   "importLabel": "Importieren",

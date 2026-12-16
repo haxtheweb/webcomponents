@@ -431,8 +431,6 @@
   "ok": "Labi",
   "discardUnsavedChanges": "Atmest nesaglabātās izmaiņas?",
   "thisPage": "Šī lapa",
-  "deletePageConfirmMessage": "\"{title}\" tiks noņemta no struktūras, bet tās saturs paliks failu sistēmā.",
-  "permanentlyDeleteThisPage": "Neatgriezeniski dzēst šo lapu?",
   "enterTitleForDuplicatedPage": "Ievadiet dublētās lapas virsrakstu:",
   "titleCopy": "{title} (kopija)",
   "importLabel": "Importēt",

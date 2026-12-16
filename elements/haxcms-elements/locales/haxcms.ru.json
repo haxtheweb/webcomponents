@@ -431,8 +431,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "Отменить несохранённые изменения?",
   "thisPage": "Эта страница",
-  "deletePageConfirmMessage": "«{title}» будет удалена из структуры, но её содержимое останется в файловой системе.",
-  "permanentlyDeleteThisPage": "Удалить эту страницу навсегда?",
   "enterTitleForDuplicatedPage": "Введите название для копии страницы:",
   "titleCopy": "{title} (копия)",
   "importLabel": "Импорт",

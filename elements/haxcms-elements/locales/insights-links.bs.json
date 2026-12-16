@@ -27,7 +27,6 @@
   "brokenOutside": "Neispravne vanjske veze",
   "comingSoon": "Uskoro",
   "findings": "Nalazi o vezama",
-  "findingsHint": "Iz veza u HTML-u stranica i adresa stranica u site.json",
   "filterFindings": "Filtriraj nalaze",
   "all": "Sve",
   "errors": "Greške",

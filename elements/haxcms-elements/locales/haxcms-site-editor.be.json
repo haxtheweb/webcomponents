@@ -8,7 +8,6 @@
   "deleteDisabled": "Выдаленне адключана для гэтага сайта",
   "unableToDeleteMissingId": "Не ўдалося выдаліць старонку: адсутнічае ID старонкі",
   "deleteItemEndpointUnavailable": "Адрас выдалення элемента недаступны.",
-  "revisionRestored": "Рэвізія адноўлена як новы каміт.",
   "unableToSaveMissingSite": "Не ўдалося захаваць старонку: адсутнічае кантэкст сайта",
   "pageSaveEndpointUnavailable": "Адрас захавання старонкі недаступны.",
   "outlineOperationsDisabled": "Аперацыі са структурай адключаны для гэтага сайта",

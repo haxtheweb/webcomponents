@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Asnjë",
   "bySection": "Sipas seksionit",
-  "bySectionHint": "Dosjet e nivelit të sipërm në site.json",
   "sectionsCaption": "Fjalë, paragrafë dhe tituj seksionesh për çdo seksion",
   "section": "Seksioni",
   "words": "Fjalë",

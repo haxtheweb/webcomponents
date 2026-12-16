@@ -8,7 +8,6 @@
   "deleteDisabled": "Бул сайтта өчүрүү өчүрүлгөн",
   "unableToDeleteMissingId": "Баракты өчүрүү мүмкүн эмес: барактын ID'си жок",
   "deleteItemEndpointUnavailable": "Элементти өчүрүүнүн акыркы чекити жеткиликсиз.",
-  "revisionRestored": "Версия жаңы коммит катары калыбына келтирилди.",
   "unableToSaveMissingSite": "Баракты сактоо мүмкүн эмес: сайттын контексти жок",
   "pageSaveEndpointUnavailable": "Баракты сактоонун акыркы чекити жеткиликсиз.",
   "outlineOperationsDisabled": "Бул сайтта түзүм операциялары өчүрүлгөн",

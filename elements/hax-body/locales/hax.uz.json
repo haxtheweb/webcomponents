@@ -474,7 +474,6 @@
   "keepTemplateIn": "Qayerda saqlansin",
   "saveTemplate": "Shablonni saqlash",
   "savingTemplate": "Saqlanmoqda",
-  "templateSaved": "{title} {where} ga saqlandi",
   "templateSaveFailed": "Shablonni saqlab bo‘lmadi: {message}",
   "templateEmpty": "Hozircha saqlanadigan narsa yo‘q",
   "loadingPreview": "Oldindan ko‘rish yuklanmoqda",

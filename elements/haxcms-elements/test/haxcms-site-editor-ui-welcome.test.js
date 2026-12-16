@@ -1,5 +1,5 @@
 // The getting started welcome (haxtheweb/issues#3435): it opens on its own on
-// an author's first visit to a site only, and gets out of the way when a top
+// a person's first visit only (on their first site), and gets out of the way when a top
 // bar menu opens.
 import { fixture, expect, html, waitUntil } from "@open-wc/testing";
 import "../lib/core/haxcms-site-editor-ui.js";
@@ -39,16 +39,23 @@ describe("haxcms-site-editor-ui welcome", () => {
     store.userData = saved.userData;
   });
 
-  it("remembers the first visit per site and per author", () => {
+  it("remembers the first visit per person, on any site", () => {
     const first = element._welcomeSeenKey();
     expect(first).to.contain("welcome-tester");
     expect(element._welcomeShouldAutoOpen(), "first visit").to.equal(true);
     UserScaffoldInstance.writeMemory(first, true, "long");
     expect(element._welcomeShouldAutoOpen(), "second visit").to.equal(false);
-    // another author on the same site still gets it once
+    // the same person on another site: they know it already
+    const savedManifest = store.manifest;
+    store.manifest = { ...(savedManifest || {}), id: "another-site" };
+    expect(element._welcomeSeenKey()).to.equal(first);
+    expect(element._welcomeShouldAutoOpen(), "another site").to.equal(false);
+    store.manifest = savedManifest;
+    // another person still gets it once
     store.userData = { userName: "someone-else" };
     expect(element._welcomeSeenKey()).to.not.equal(first);
-    expect(element._welcomeShouldAutoOpen(), "other author").to.equal(true);
+    expect(element._welcomeShouldAutoOpen(), "other person").to.equal(true);
+    UserScaffoldInstance.deleteMemory(first, "long");
   });
 
   it("never opens on its own after Don't show this welcome again", () => {

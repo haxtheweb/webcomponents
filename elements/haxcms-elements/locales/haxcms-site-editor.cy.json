@@ -8,7 +8,6 @@
   "deleteDisabled": "Mae dileu wedi'i analluogi ar gyfer y wefan hon",
   "unableToDeleteMissingId": "Methu dileu'r dudalen: ID y dudalen ar goll",
   "deleteItemEndpointUnavailable": "Nid yw'r pwynt terfyn dileu eitem ar gael.",
-  "revisionRestored": "Diwygiad wedi'i adfer fel ymrwymiad newydd.",
   "unableToSaveMissingSite": "Methu cadw'r dudalen: cyd-destun y wefan ar goll",
   "pageSaveEndpointUnavailable": "Nid yw'r pwynt terfyn cadw tudalen ar gael.",
   "outlineOperationsDisabled": "Mae gweithrediadau'r amlinelliad wedi'u hanalluogi ar gyfer y wefan hon",

@@ -474,7 +474,6 @@
   "keepTemplateIn": "الاحتفاظ به في",
   "saveTemplate": "حفظ القالب",
   "savingTemplate": "جارٍ الحفظ",
-  "templateSaved": "تم حفظ {title} في {where}",
   "templateSaveFailed": "تعذّر حفظ القالب: {message}",
   "templateEmpty": "لا يوجد شيء لحفظه بعد",
   "loadingPreview": "جارٍ تحميل المعاينة",

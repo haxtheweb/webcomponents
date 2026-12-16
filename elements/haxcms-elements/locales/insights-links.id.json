@@ -27,7 +27,6 @@
   "brokenOutside": "Tautan luar yang rusak",
   "comingSoon": "Segera hadir",
   "findings": "Temuan tautan",
-  "findingsHint": "Dari tautan di HTML halaman dan alamat halaman di site.json",
   "filterFindings": "Filter temuan",
   "all": "Semua",
   "errors": "Kesalahan",

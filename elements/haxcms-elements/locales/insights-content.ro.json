@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Niciuna",
   "bySection": "Pe secțiuni",
-  "bySectionHint": "Folderele de nivel superior din site.json",
   "sectionsCaption": "Cuvinte, paragrafe și titluri pe secțiune",
   "section": "Secțiune",
   "words": "Cuvinte",

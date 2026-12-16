@@ -27,7 +27,6 @@
   "brokenOutside": "Kapotte externe links",
   "comingSoon": "Binnenkort",
   "findings": "Linkbevindingen",
-  "findingsHint": "Uit links in de pagina-HTML en paginaadressen in site.json",
   "filterFindings": "Bevindingen filteren",
   "all": "Alle",
   "errors": "Fouten",

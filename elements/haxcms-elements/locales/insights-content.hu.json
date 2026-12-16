@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Nincs",
   "bySection": "Szakaszok szerint",
-  "bySectionHint": "Legfelső szintű mappák a site.json-ban",
   "sectionsCaption": "Szavak, bekezdések és címsorok szakaszonként",
   "section": "Szakasz",
   "words": "Szavak",

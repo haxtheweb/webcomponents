@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Nav",
   "bySection": "Pa sadaļām",
-  "bySectionHint": "Augšējā līmeņa mapes failā site.json",
   "sectionsCaption": "Vārdi, rindkopas un virsraksti katrā sadaļā",
   "section": "Sadaļa",
   "words": "Vārdi",

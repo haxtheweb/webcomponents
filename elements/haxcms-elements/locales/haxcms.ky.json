@@ -431,8 +431,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "Сакталбаган өзгөртүүлөрдү жокко чыгарасызбы?",
   "thisPage": "Бул барак",
-  "deletePageConfirmMessage": "\"{title}\" пландан алынып салынат, бирок анын мазмуну файл тутумунда калат.",
-  "permanentlyDeleteThisPage": "Бул баракты биротоло өчүрөсүзбү?",
   "enterTitleForDuplicatedPage": "Кайталанган барактын аталышын киргизиңиз:",
   "titleCopy": "{title} (көчүрмө)",
   "importLabel": "Импорт",

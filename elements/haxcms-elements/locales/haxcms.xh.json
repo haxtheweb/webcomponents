@@ -431,8 +431,6 @@
   "ok": "Kulungile",
   "discardUnsavedChanges": "Lahla iinguqu ezingagcinwanga?",
   "thisPage": "Eli phepha",
-  "deletePageConfirmMessage": "\"{title}\" iya kususwa kulwandlalo kodwa umxholo wayo uhlala kwinkqubo yeefayile.",
-  "permanentlyDeleteThisPage": "Cima eli phepha ngokusisigxina?",
   "enterTitleForDuplicatedPage": "Faka isihloko sephepha eliphindiweyo:",
   "titleCopy": "{title} (ikopi)",
   "importLabel": "Ngenisa",

@@ -474,7 +474,6 @@
   "keepTemplateIn": "Laikyti",
   "saveTemplate": "Išsaugoti šabloną",
   "savingTemplate": "Išsaugoma",
-  "templateSaved": "{title} išsaugota: {where}",
   "templateSaveFailed": "Nepavyko išsaugoti šablono: {message}",
   "templateEmpty": "Kol kas nėra ką išsaugoti",
   "loadingPreview": "Įkeliama peržiūra",

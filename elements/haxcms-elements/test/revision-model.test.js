@@ -2,6 +2,7 @@ import { expect } from "@open-wc/testing";
 import {
   parseCommitMessage,
   legacyOp,
+  readableSummary,
   describeRevision,
   revisionMatchesFilter,
   groupRevisionsByDay,
@@ -283,5 +284,24 @@ describe("revision model: outline changes", () => {
     expect(previousContentIndex(list, 1)).to.equal(3);
     expect(previousContentIndex(list, 3)).to.equal(-1);
     expect(currentContentIndex([{ kind: "structure" }])).to.equal(-1);
+  });
+});
+
+describe("readableSummary (haxtheweb/issues#3540)", () => {
+  it("puts an old details commit in words", () => {
+    expect(
+      readableSummary("Node operation: setLocked on Syllabus (item-1)"),
+    ).to.equal("Page lock changed: Syllabus");
+    expect(
+      readableSummary("Node operation: moveUp on A (b) (item-2)"),
+    ).to.equal("Page moved up: A (b)");
+    expect(readableSummary("Committed changes")).to.equal("Committed changes");
+  });
+  it("labels the new wording as a details change", () => {
+    expect(legacyOp("Page locked: Syllabus")).to.equal("updateItem");
+    expect(
+      describeRevision({ message: "Node operation: setTitle on X (i)" })
+        .summary,
+    ).to.equal("Page renamed: X");
   });
 });
