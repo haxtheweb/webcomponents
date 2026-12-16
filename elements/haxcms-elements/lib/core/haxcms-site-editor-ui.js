@@ -7292,17 +7292,24 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     };
     // Only trigger if user is logged in and hasn't seen the welcome before
     if (store.isLoggedIn && this._welcomeShouldAutoOpen()) {
+      this._watchAuthorInput();
       // Wait for the store and UI to be fully ready
       const triggerWelcome = () => {
         // this runs on a timer, so look again: the welcome may have been
-        // dismissed since it was scheduled, and Merlin may already be open
-        // with a prompt the welcome list must not replace
+        // dismissed since it was scheduled, Merlin may already be open
+        // with a prompt the welcome list must not replace, and the author
+        // may already be typing or clicking: opening then would take the
+        // keyboard mid-word (haxtheweb/issues#3520). It stays unseen, so
+        // it opens on a later visit, and in Merlin as "Show getting started
+        // tasks".
         if (
           !this._welcomeShouldAutoOpen() ||
+          this.__authorActed ||
           SuperDaemonInstance.opened ||
           this.siteMenuOpen ||
           this.userMenuOpen
         ) {
+          this._stopWatchingAuthorInput();
           return;
         }
         const merlinButton =
@@ -7336,6 +7343,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
             merlinButton, // target for mini mode
             "coin2", // sound
           );
+          this._stopWatchingAuthorInput();
         } else {
           // Retry after a short delay if not ready yet
           setTimeout(triggerWelcome, 500);
@@ -7344,6 +7352,35 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
 
       // Give some time for everything to initialize
       setTimeout(triggerWelcome, 2000);
+    }
+  }
+
+  /**
+   * While the welcome waits to open on its own, note whether the author
+   * starts working (a key or a pointer press anywhere); it then stays shut
+   */
+  _watchAuthorInput() {
+    this._stopWatchingAuthorInput();
+    this.__authorActed = false;
+    const watch = new AbortController();
+    this.__authorInputWatch = watch;
+    const acted = () => {
+      this.__authorActed = true;
+      this._stopWatchingAuthorInput();
+    };
+    globalThis.addEventListener("keydown", acted, {
+      capture: true,
+      signal: watch.signal,
+    });
+    globalThis.addEventListener("pointerdown", acted, {
+      capture: true,
+      signal: watch.signal,
+    });
+  }
+  _stopWatchingAuthorInput() {
+    if (this.__authorInputWatch) {
+      this.__authorInputWatch.abort();
+      this.__authorInputWatch = null;
     }
   }
 
@@ -8471,6 +8508,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
         this.__boundShortcutsMediaChange,
       );
     }
+    this._stopWatchingAuthorInput();
     super.disconnectedCallback();
   }
 
