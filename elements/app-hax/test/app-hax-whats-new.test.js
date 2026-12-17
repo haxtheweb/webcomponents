@@ -99,18 +99,41 @@ describe("app-hax-whats-new (haxtheweb/issues#3172)", () => {
     expect(read).to.equal(1);
   });
 
-  it("closing with X or Escape does not mark it read", async () => {
+  // the owner's call: closing What's New any way marks it read
+  // (haxtheweb/issues#3542 C7)
+  const readsWhenClosed = async (how, mode = "whatsNew") => {
     const el = await dialog();
-    await el.openWhatsNew("c");
+    if (mode === "tips") {
+      await el.openTips();
+    } else {
+      await el.openWhatsNew("c");
+    }
     await el.updateComplete;
     let read = 0;
     const heard = () => read++;
     globalThis.addEventListener("app-hax-whats-new-read", heard);
-    q(el, ".hax-ui-dialog-close").click();
+    if (how === "x") {
+      q(el, ".hax-ui-dialog-close").click();
+    } else {
+      // web-dialog fires close when Escape dismisses it
+      q(el, "web-dialog").dispatchEvent(new CustomEvent("close"));
+    }
     await el.updateComplete;
     globalThis.removeEventListener("app-hax-whats-new-read", heard);
     expect(el.open).to.equal(false);
-    expect(read).to.equal(0);
+    return read;
+  };
+
+  it("closing with X marks it read once", async () => {
+    expect(await readsWhenClosed("x")).to.equal(1);
+  });
+
+  it("closing with Escape marks it read once", async () => {
+    expect(await readsWhenClosed("escape")).to.equal(1);
+  });
+
+  it("closing tips does not mark What's New read", async () => {
+    expect(await readsWhenClosed("x", "tips")).to.equal(0);
   });
 
   it("keeps every step the same size, with or without a picture", async () => {

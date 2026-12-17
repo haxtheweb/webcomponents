@@ -142,18 +142,19 @@ export class AppHaxWhatsNew extends I18NMixin(DDDSuper(LitElement)) {
     this.updateComplete.then(() => setTimeout(() => this._focusHeading(), 120));
   }
 
+  /**
+   * Closing What's New any way (Done, X or Escape) marks it read, so the
+   * bell's release welcome no longer shows as unread (haxtheweb/issues#3542 C7)
+   */
   close() {
+    if (this.open && this.mode === "whatsNew") {
+      globalThis.dispatchEvent(new CustomEvent(WHATS_NEW_READ_EVENT));
+    }
     this.open = false;
   }
 
-  /**
-   * Done on the last entry: What's New was read, so the bell's release
-   * welcome no longer shows as unread (haxtheweb/issues#3542 C7)
-   */
+  /** Done on the last entry */
   _done() {
-    if (this.mode === "whatsNew") {
-      globalThis.dispatchEvent(new CustomEvent(WHATS_NEW_READ_EVENT));
-    }
     this.close();
   }
 
