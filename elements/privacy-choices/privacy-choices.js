@@ -41,6 +41,7 @@ export class PrivacyChoices extends DDDSuper(I18NMixin(LitElement)) {
     this.confirmWithdraw = null;
     this.t = {
       heading: "Services this site can use",
+      headingBrowser: "Services HAX can use on this browser",
       allowPrefix: "Allow",
       stateAllow: "Allowed",
       stateDeny: "Not allowed",
@@ -48,6 +49,7 @@ export class PrivacyChoices extends DDDSuper(I18NMixin(LitElement)) {
       withdrawAll: "Withdraw all choices",
       changedAllow: "Saved: {service} is allowed.",
       changedDeny: "Saved: {service} is not allowed.",
+      changedAsk: "Saved: {service} will ask first.",
       withdrawn: "All choices withdrawn. Each service will ask again.",
       serviceLabel_google_analytics: "Google Analytics",
       serviceLabel_youtube: "YouTube",
@@ -344,7 +346,13 @@ export class PrivacyChoices extends DDDSuper(I18NMixin(LitElement)) {
    */
   get services() {
     const known = HAX_CONSENT_SERVICES.map((s) => s.id);
-    const others = Object.keys(HaxConsent.choices())
+    // a host stays listed while this is open after its box is unticked
+    // (unticking clears its choice, which would drop it from the list)
+    this.__shownHosts = this.__shownHosts || new Set();
+    Object.keys(HaxConsent.choices()).forEach((id) =>
+      this.__shownHosts.add(id),
+    );
+    const others = [...this.__shownHosts]
       .filter((id) => known.indexOf(id) === -1 && id.indexOf("embed:") === 0)
       .sort()
       .map((id) => ({ id: id, icon: "social:public" }));
@@ -361,7 +369,13 @@ export class PrivacyChoices extends DDDSuper(I18NMixin(LitElement)) {
   render() {
     return html`<div class="wrap">
       <div class="body">
-        <p class="heading" id="heading">${this.t.heading}</p>
+        <p class="heading" id="heading">
+          ${
+            // My Settings is about this browser, not one site: the
+            // workbench has no site (haxtheweb/issues#3542 I4)
+            this.inDialog ? this.t.headingBrowser : this.t.heading
+          }
+        </p>
         <ul aria-labelledby="heading">
           ${this.services.map(
             (s) =>
@@ -407,16 +421,20 @@ export class PrivacyChoices extends DDDSuper(I18NMixin(LitElement)) {
   }
   _change(id, checked) {
     const on = checked === true || checked === "true";
-    const next = on ? "allow" : "deny";
+    // two states, as the box shows: ticked allows, unticked goes back to
+    // asking first (not a third "Not allowed" state; haxtheweb/issues#3542
+    // I5). A "Don't allow" given on the service's own notice still reads
+    // as not allowed until it is ticked.
+    const next = on ? "allow" : null;
     // simple-fields-field also fires for the value it was drawn with (which
     // can be undefined before it settles): only a real change is stored, so
-    // a redraw never turns "ask" into "deny"
+    // a redraw never changes a choice
     if (on === HaxConsent.allowed(id)) {
       return;
     }
     HaxConsent.set(id, next);
     this._status = (
-      next === "allow" ? this.t.changedAllow : this.t.changedDeny
+      next === "allow" ? this.t.changedAllow : this.t.changedAsk
     ).replace("{service}", this._label(id));
   }
   async _withdrawAll() {
@@ -430,6 +448,7 @@ export class PrivacyChoices extends DDDSuper(I18NMixin(LitElement)) {
       }
     }
     HaxConsent.clearAll();
+    this.__shownHosts = new Set();
     this._status = this.t.withdrawn;
     this.dispatchEvent(
       new CustomEvent("privacy-choices-withdrawn", {

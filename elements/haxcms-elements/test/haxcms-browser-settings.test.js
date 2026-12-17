@@ -38,7 +38,7 @@ describe("haxcms-browser-settings", () => {
     );
     const list = rows(el).join("|");
     expect(list).to.contain("Dark mode On");
-    expect(list).to.contain("Page colour Sepia");
+    expect(list).to.contain("Page color Sepia");
     expect(list).to.contain("Text dimming 40%");
     expect(list).to.contain("List density Roomy");
     expect(

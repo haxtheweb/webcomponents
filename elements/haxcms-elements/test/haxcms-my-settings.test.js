@@ -127,7 +127,9 @@ describe("haxcms-my-settings", () => {
     heard.stop();
   });
 
-  it("withdrawing privacy choices asks first, then closes and says so", async () => {
+  // Withdraw all stays in My Settings: the list shows the result
+  // (haxtheweb/issues#3542 I5)
+  it("withdrawing privacy choices asks first, says so and stays open", async () => {
     writePreference("hax.consent", { youtube: "allow" });
     const el = await fixture(
       html`<haxcms-my-settings view="privacy" in-dialog></haxcms-my-settings>`,
@@ -163,13 +165,14 @@ describe("haxcms-my-settings", () => {
       },
     });
     list.shadowRoot.querySelector("#withdraw").click();
-    await waitUntil(() => heard.hides === 1, "dialog closed");
+    await waitUntil(() => heard.toasts.length === 1, "withdrawn and said");
     restore();
     expect(asked[1]).to.equal(true);
     expect(readPreference("hax.consent")).to.equal(null);
     expect(heard.toasts).to.deep.equal([
       "Privacy choices withdrawn. Each service will ask again.",
     ]);
+    expect(heard.hides).to.equal(0);
     heard.stop();
   });
 

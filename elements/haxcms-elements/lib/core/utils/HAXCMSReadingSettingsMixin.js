@@ -460,7 +460,7 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
         readingDimming: "Text dimming",
         readingOff: "Off",
         readingDimmingHint:
-          "Softens text and links toward the page colour, for bright screens. At most they keep AA contrast.",
+          "Softens text and links toward the page color, for bright screens. At most they keep AA contrast.",
         readingTexture: "Texture",
         readingTextureStrength: "Texture strength",
         readingTextureDarkHint:

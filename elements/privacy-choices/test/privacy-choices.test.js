@@ -40,15 +40,28 @@ describe("privacy-choices", () => {
     expect(stateOf(element, 1)).to.equal("Allowed");
   });
 
-  it("ticking stores allow and unticking stores deny", async () => {
+  // two states: unticking goes back to asking first, not a third
+  // "Not allowed" state (haxtheweb/issues#3542 I5)
+  it("ticking stores allow and unticking goes back to ask", async () => {
     element._change("vimeo", true);
     expect(HaxConsent.get("vimeo")).to.equal("allow");
     element._change("vimeo", false);
-    expect(HaxConsent.get("vimeo")).to.equal("deny");
+    expect(HaxConsent.get("vimeo")).to.equal(null);
     await element.updateComplete;
     expect(
       element.shadowRoot.querySelector('[role="status"]').textContent,
-    ).to.contain("Vimeo is not allowed");
+    ).to.contain("Vimeo will ask first");
+    const vimeo = HAX_CONSENT_SERVICES.findIndex((s) => s.id === "vimeo");
+    expect(stateOf(element, vimeo)).to.contain("Not chosen yet");
+  });
+
+  it("an embed host stays listed after it is unticked", async () => {
+    HaxConsent.set("embed:example.com", "allow");
+    await element.updateComplete;
+    element._change("embed:example.com", false);
+    await element.updateComplete;
+    expect(rows(element).length).to.equal(KNOWN + 1);
+    expect(stateOf(element, KNOWN)).to.contain("Not chosen yet");
   });
 
   it("lists hosts answered on embeds after the known services", async () => {
@@ -107,6 +120,13 @@ describe("privacy-choices in a dialog", () => {
     expect(Math.round(bar.bottom)).to.equal(
       Math.round(el.getBoundingClientRect().bottom),
     );
+  });
+
+  // My Settings is about this browser, not a site (#3542 I4)
+  it("names this browser, not a site, in its heading", () => {
+    const heading = el.shadowRoot.querySelector("#heading").textContent;
+    expect(heading).to.contain("on this browser");
+    expect(heading).to.not.contain("this site");
   });
 
   it("uses the HAX UI danger button in the action bar", () => {
