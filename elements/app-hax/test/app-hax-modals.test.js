@@ -251,6 +251,37 @@ describe("app-hax-site-login", () => {
     expect(toggle.toggled).to.equal(true);
   });
 
+  // Next put focus on the hidden username (for password managers), so it
+  // landed on the page body; "Not you?" did the same (WCAG 2.4.3, 2.5.8)
+  it("moves focus to the password, back to the username, and the show password target is 24px", async () => {
+    const savedApp = store.appEl;
+    store.appEl = { playSound() {}, reset() {} };
+    try {
+      const el = await fixture(html`<app-hax-site-login></app-hax-site-login>`);
+      const user = el.shadowRoot.querySelector("#username");
+      user.value = "btopro";
+      user.dispatchEvent(new Event("input"));
+      el.checkUsername();
+      await waitUntil(
+        () => el.shadowRoot.activeElement?.id === "password",
+        "focus reaches the password field",
+      );
+      const toggle = el.shadowRoot.querySelector(".visibility-icon");
+      const box = toggle.shadowRoot
+        .querySelector("button")
+        .getBoundingClientRect();
+      expect(box.width).to.be.at.least(24);
+      expect(box.height).to.be.at.least(24);
+      el.shadowRoot.querySelector(".notyou-button").click();
+      await waitUntil(
+        () => el.shadowRoot.activeElement?.id === "username",
+        "focus returns to the username field",
+      );
+    } finally {
+      store.appEl = savedApp;
+    }
+  });
+
   it("initializes with default properties", () => {
     const el = document.createElement("app-hax-site-login");
     expect(el.username).to.equal("");

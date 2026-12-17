@@ -5,6 +5,7 @@
 import { LitElement, html, css } from "lit";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
+import "@haxtheweb/simple-icon/lib/simple-icon-button-lite.js";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import { HaxUiAdminTokens } from "@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js";
 import { HaxUiAdminControls } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
@@ -173,6 +174,9 @@ export class AppHaxSiteLogin extends I18NMixin(DDDSuper(LitElement)) {
           --simple-icon-width: var(--hax-ui-icon);
           --simple-icon-height: var(--hax-ui-icon);
           --simple-icon-button-border-radius: var(--hax-ui-radius);
+          /* a 24px target beside the field it sits in (WCAG 2.5.8) */
+          width: var(--ddd-spacing-6, 24px);
+          height: var(--ddd-spacing-6, 24px);
         }
         .visibility-icon:hover {
           color: var(--hax-ui-text);
@@ -198,9 +202,18 @@ export class AppHaxSiteLogin extends I18NMixin(DDDSuper(LitElement)) {
     this.errorMSG = "";
     this.username = value;
     store.appEl.playSound("click2");
-    setTimeout(() => {
-      this.shadowRoot.querySelector("input").focus();
-    }, 0);
+    // the password step: its field, not the first input (the hidden
+    // username for password managers came first and took the focus call,
+    // leaving focus on the page body; WCAG 2.4.3)
+    this._focusField("#password");
+  }
+
+  async _focusField(selector) {
+    await this.updateComplete;
+    const field = this.shadowRoot.querySelector(selector);
+    if (field) {
+      field.focus();
+    }
   }
 
   async checkPassword() {
@@ -227,6 +240,13 @@ export class AppHaxSiteLogin extends I18NMixin(DDDSuper(LitElement)) {
     this.username = "";
     this.hasPass = false;
     this.hidePassword = true;
+  }
+
+  // "Not you?" goes away with the password step: focus goes back to the
+  // username field instead of the page body (WCAG 2.4.3)
+  _notYou() {
+    this.reset();
+    this._focusField("#username");
   }
 
   nameChange() {
@@ -403,7 +423,7 @@ export class AppHaxSiteLogin extends I18NMixin(DDDSuper(LitElement)) {
                   <button
                     type="button"
                     class="notyou-button"
-                    @click=${this.reset}
+                    @click=${this._notYou}
                   >
                     ${this.t.notYou}
                   </button>
