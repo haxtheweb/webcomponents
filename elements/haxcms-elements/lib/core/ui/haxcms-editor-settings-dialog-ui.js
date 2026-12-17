@@ -124,8 +124,13 @@ class HAXCMSEditorSettingsDialogUI extends HaxcmsAdminSectionMixin(
           display: block;
           width: 100%;
           max-width: 320px;
-          margin: var(--hax-ui-gap-lg) 0 var(--hax-ui-gap-lg)
-            var(--hax-ui-gap-lg);
+          /* lines up with the field column of the row above: row padding,
+             the 8px changed-dot column and its gap, then the field's own */
+          margin: var(--hax-ui-gap-lg) var(--hax-ui-gap-md) var(--hax-ui-gap-lg)
+            calc(
+              var(--hax-ui-gap-md) + 8px + var(--hax-ui-gap-md) +
+                var(--hax-ui-gap-lg)
+            );
           border: 1px solid var(--hax-ui-line);
           border-radius: var(--hax-ui-radius);
           background-color: var(--hax-ui-hover);
@@ -265,16 +270,18 @@ class HAXCMSEditorSettingsDialogUI extends HaxcmsAdminSectionMixin(
                 }),
               changed,
             )}
-            <img
-              class="toolbar-preview"
-              src="${toolbarImgPath}"
-              alt="${this.t.toolbarPreviewAlt.replace(
-                "{audience}",
-                () => this.audience,
-              )}"
-            />
           </div>
         </div>
+        <!-- the preview sits below the row, so the changed dot stays by its
+             field's label (haxtheweb/issues#3542 E4) -->
+        <img
+          class="toolbar-preview"
+          src="${toolbarImgPath}"
+          alt="${this.t.toolbarPreviewAlt.replace(
+            "{audience}",
+            () => this.audience,
+          )}"
+        />
       </details>
       <details data-group="buttons">
         <summary>

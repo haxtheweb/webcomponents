@@ -98,6 +98,10 @@ describe("haxcms-editor-settings-dialog-ui state", () => {
     await waitUntil(() => el.audience === "novice", "novice is staged");
     await el.updateComplete;
     const dot = el.shadowRoot.querySelector(".fr[data-changed] .dot");
+    // the dot's row holds only the field, not the preview image (V14)
+    expect(
+      el.shadowRoot.querySelector(".fr[data-changed] .toolbar-preview"),
+    ).to.equal(null);
     expect(dot).to.not.equal(null);
     expect(dot.getAttribute("aria-label")).to.contain("changed");
     expect(el.shadowRoot.querySelector(".toolbar-preview").src).to.contain(
