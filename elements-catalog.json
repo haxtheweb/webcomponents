@@ -1570,7 +1570,7 @@
     {
       "tag": "ecosystem-theme",
       "title": "",
-      "description": "The hax.cloud theme: the HAX ecosystem as a website. Every page is a web, a tile or a tour from PRAW's ecosystem webs (its metadata.ecosystem says which), and every page shows the interactive <ecosystem-web> routed to it. Selecting a tile, opening a sub-web or picking a tour moves the site to tha...",
+      "description": "The hax.cloud theme: the HAX ecosystem as a website, and a plain sidebar theme anywhere else. Its places are regions (haxtheweb/issues#3408), so what is particular to a site is that site's region content, not the theme's: - header: under the network bar, before the breadcrumb - contentTop: above...",
       "package": "@haxtheweb/ecosystem-theme",
       "import": "@haxtheweb/ecosystem-theme/ecosystem-theme.js",
       "type": "element",
@@ -1580,7 +1580,7 @@
     {
       "tag": "ecosystem-web",
       "title": "Ecosystem web",
-      "description": "The HAX ecosystem web: every part of HAX as a tile on concentric rings, the connections between them, sub-webs that open from a tile, and tours that walk through it a step at a time. Data comes from one JSON bundle built in PRAW (src); the web, tile, tour and step shown are attributes, so a page...",
+      "description": "The HAX ecosystem web: tiles on rings, their connections, sub-webs and step-by-step tours, routable by attribute.",
       "package": "@haxtheweb/ecosystem-web",
       "import": "@haxtheweb/ecosystem-web/ecosystem-web.js",
       "type": "element",
@@ -2591,7 +2591,7 @@
     {
       "tag": "hax-template-manager",
       "title": "",
-      "description": "Rename and delete the templates people saved (haxtheweb/issues#3052), under the Templates tab. Only templates from the template provider (mine, this site) are listed: plugin and design-system ones can't be changed. Delete asks twice, like the outline's Delete selected.",
+      "description": "",
       "package": "@haxtheweb/hax-body",
       "import": "@haxtheweb/hax-body/lib/hax-template-manager.js",
       "type": "element",
@@ -2601,7 +2601,7 @@
     {
       "tag": "hax-template-preview",
       "title": "",
-      "description": "What a template looks like, shown when hovering it in the Templates tab (haxtheweb/issues#3052). It works from attributes only, because the hover popover copies it: a saved template is fetched by scope and id, and one from the app store is found by its index.",
+      "description": "",
       "package": "@haxtheweb/hax-body",
       "import": "@haxtheweb/hax-body/lib/hax-template-preview.js",
       "type": "element",
@@ -7751,7 +7751,7 @@
     {
       "tag": "wc-registry",
       "title": "",
-      "description": "optionally build the registry from the innerHTML of an element",
+      "description": "",
       "package": "@haxtheweb/wc-autoload",
       "import": "@haxtheweb/wc-autoload/wc-autoload.js",
       "type": "element",
