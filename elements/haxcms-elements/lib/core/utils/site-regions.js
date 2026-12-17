@@ -126,11 +126,17 @@ const REGION_ROUTE = "x/api/v1/entities/region";
  * Whether the page is served by a live HAXcms server. A live server never
  * serves a site's _config as files, so region records come from the site
  * API there (anyone may read site-scope records); a static host serves the
- * files (haxtheweb/issues#3408).
+ * files (haxtheweb/issues#3408). A live server can also print the
+ * "published" context on a host where nobody edits (a HAXiam open or vanity
+ * host), so readers skip the editor; it then sets
+ * globalThis.HAXCMSSiteApi = true, and the site API is still where the
+ * records are.
  */
 export function regionsFromSiteApi() {
   return (
-    globalThis.HAXCMSContext === "php" || globalThis.HAXCMSContext === "nodejs"
+    globalThis.HAXCMSContext === "php" ||
+    globalThis.HAXCMSContext === "nodejs" ||
+    globalThis.HAXCMSSiteApi === true
   );
 }
 

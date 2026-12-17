@@ -171,6 +171,7 @@ describe("site-region", () => {
 describe("site-regions reads", () => {
   let original;
   let context;
+  let siteApi;
   let seen;
   const reply = (body, status = 200) =>
     new Response(typeof body === "string" ? body : JSON.stringify(body), {
@@ -179,11 +180,17 @@ describe("site-regions reads", () => {
   beforeEach(() => {
     original = globalThis.fetch;
     context = globalThis.HAXCMSContext;
+    siteApi = globalThis.HAXCMSSiteApi;
     seen = [];
   });
   afterEach(() => {
     globalThis.fetch = original;
     globalThis.HAXCMSContext = context;
+    if (siteApi === undefined) {
+      delete globalThis.HAXCMSSiteApi;
+    } else {
+      globalThis.HAXCMSSiteApi = siteApi;
+    }
   });
   const record = {
     id: "call-us",
@@ -211,8 +218,26 @@ describe("site-regions reads", () => {
     });
   }
 
+  it("reads the site API on a published page a live server rendered", async () => {
+    globalThis.HAXCMSContext = "published";
+    globalThis.HAXCMSSiteApi = true;
+    globalThis.fetch = async (url) => {
+      seen.push(String(url));
+      return String(url).includes("/call-us")
+        ? reply({ status: 200, data: { ...record, content: "<p>Hi</p>" } })
+        : reply({ status: 200, data: { items: [record] } });
+    };
+    expect(await fetchRegionRecords()).to.deep.equal([record]);
+    expect(await fetchRegionContent(record)).to.equal("<p>Hi</p>");
+    expect(seen).to.deep.equal([
+      "x/api/v1/entities/region?limit=500",
+      "x/api/v1/entities/region/call-us",
+    ]);
+  });
+
   it("reads the public files on a static host", async () => {
     globalThis.HAXCMSContext = "published";
+    delete globalThis.HAXCMSSiteApi;
     globalThis.fetch = async (url) => {
       seen.push(String(url));
       return String(url).endsWith(".html")
