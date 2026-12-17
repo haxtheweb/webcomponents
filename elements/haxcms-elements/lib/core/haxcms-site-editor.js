@@ -2903,8 +2903,16 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     }, 300);
   }
 
-  _handleManifestResponse(_e) {
-    // trigger a refresh of the data in node
+  /**
+   * A site settings save (Details, SEO, Appearance, Blocks, Editor,
+   * Platform) went through: load site.json again so the store, the theme
+   * and the editor's platform settings pick it up in place. No page reload:
+   * that collapsed the settings menu, moved focus and could bring up the
+   * service worker's update notice (haxtheweb/issues#3542 E2). The theme
+   * swaps on store.manifest's theme, and HAXStore.platformConfig follows
+   * store.platformConfig.
+   */
+  _refreshAfterSettingsSave() {
     store.playSound("coin");
     this.dispatchEvent(
       new CustomEvent("haxcms-trigger-update", {
@@ -2914,25 +2922,14 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
         detail: true,
       }),
     );
-    setTimeout(() => {
-      globalThis.location.reload();
-    }, 300);
+  }
+
+  _handleManifestResponse(_e) {
+    this._refreshAfterSettingsSave();
   }
 
   _handlePlatformSettingsResponse(_e) {
-    // mirror the site manifest save UX
-    store.playSound("coin");
-    this.dispatchEvent(
-      new CustomEvent("haxcms-trigger-update", {
-        bubbles: true,
-        composed: true,
-        cancelable: false,
-        detail: true,
-      }),
-    );
-    setTimeout(() => {
-      globalThis.location.reload();
-    }, 300);
+    this._refreshAfterSettingsSave();
   }
   _handleAllowedBlocksResponse(e) {
     this._handlePlatformSettingsResponse(e);
@@ -2942,19 +2939,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
   }
 
   _handleAppearanceSettingsResponse(_e) {
-    // mirror the platform + manifest save UX
-    store.playSound("coin");
-    this.dispatchEvent(
-      new CustomEvent("haxcms-trigger-update", {
-        bubbles: true,
-        composed: true,
-        cancelable: false,
-        detail: true,
-      }),
-    );
-    setTimeout(() => {
-      globalThis.location.reload();
-    }, 300);
+    this._refreshAfterSettingsSave();
   }
 
   _handleNodeDetailsResponse(e) {
