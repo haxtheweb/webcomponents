@@ -528,7 +528,7 @@ export class ResumeTheme extends DDDSuper(HAXCMSLitElementTheme) {
             >${
               url
                 ? html`<a
-                    href="${url}"
+                    href="${sanitizeURLValue(url, "")}"
                     target="_blank"
                     rel="noopener noreferrer"
                     part="contact-link"
@@ -691,7 +691,7 @@ export class ResumeTheme extends DDDSuper(HAXCMSLitElementTheme) {
                     </div>
                     <div class="contact-text">
                       <a
-                        href="${this.authorWebsite2}"
+                        href="${sanitizeURLValue(this.authorWebsite2, "")}"
                         target="_blank"
                         rel="noopener noreferrer"
                         part="contact-link"

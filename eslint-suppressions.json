@@ -1594,9 +1594,6 @@
     },
     "haxtheweb-leaks/disposer-without-disconnect": {
       "count": 1
-    },
-    "haxtheweb-url/unsanitized-url-sink": {
-      "count": 2
     }
   },
   "elements/retro-card/retro-card.js": {
@@ -2113,4 +2110,3 @@
     }
   }
 }
-
