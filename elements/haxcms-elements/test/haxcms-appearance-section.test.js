@@ -285,9 +285,7 @@ describe("haxcms-appearance-admin-dialog", () => {
       const themeField = (el) =>
         el.groups
           .find((g) => g.key === "theme")
-          .fields.find(
-            (f) => f.property === "manifest-metadata-theme-element",
-          );
+          .fields.find((f) => f.property === "manifest-metadata-theme-element");
       const el = await appearance({ inShell: true });
       el.applyThemePreviewSelection({ theme: "polaris-flex-theme" });
       expect(el.changedFields).to.include("Theme");

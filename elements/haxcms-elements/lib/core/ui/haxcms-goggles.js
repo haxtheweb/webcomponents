@@ -5367,8 +5367,21 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
             gap: var(--ddd-spacing-2, 8px);
           }
         }
-        /* five lenses and the switches fit a phone: the switches keep their
-           icon and their name for screen readers */
+        /* the lenses and the switches with every name showing need about
+           700px. Below that only the lens in use keeps its name; the rest
+           keep their icon and their name for screen readers, so Take off
+           is never pushed off the edge (haxtheweb/issues#3546) */
+        @media (max-width: 759px) {
+          .pod .lens:not([aria-pressed="true"]) > span:not(.count) {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+          }
+        }
+        /* and on a phone they sit closer together */
         @media (max-width: 480px) {
           .pod {
             gap: 2px;
@@ -5378,14 +5391,6 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
             min-width: 32px;
             padding: 0 4px;
             font-size: 11px;
-          }
-          .pod .lens:not([aria-pressed="true"]) > span:not(.count) {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            overflow: hidden;
-            clip-path: inset(50%);
-            white-space: nowrap;
           }
         }
         @media (prefers-reduced-motion: reduce) {

@@ -1121,7 +1121,32 @@ class HAXCMSAllowedBlocksUI extends HaxcmsAdminSectionMixin(
     return this.t.noDescription;
   }
 
+  /**
+   * The Blocks tray category of every authorable block, shipped as data.
+   * With no editor loaded (System Settings on the workbench) the blocks
+   * come from the autoloader, which knows tags and nothing else; this is
+   * what files them under the same categories as the tray instead of all
+   * under Other (haxtheweb/issues#3546).
+   */
+  async _loadBlockCategories() {
+    if (this.__blockCategories || this.__loadingBlockCategories) {
+      return;
+    }
+    this.__loadingBlockCategories = true;
+    try {
+      const response = await fetch(
+        new URL("../../hax-elements-categories.json", import.meta.url).href,
+      );
+      this.__blockCategories = response.ok ? await response.json() : {};
+    } catch {
+      this.__blockCategories = {};
+    }
+    this.__loadingBlockCategories = false;
+    this.requestUpdate();
+  }
+
   _blocksFromAutoloaderInventory(autoloader) {
+    this._loadBlockCategories();
     const fallback = [];
     const knownTags = new Set();
     if (!autoloader || typeof autoloader !== "object") {
@@ -1249,8 +1274,19 @@ class HAXCMSAllowedBlocksUI extends HaxcmsAdminSectionMixin(
     if (item && item.meta && item.meta.inlineOnly) {
       return "Inline";
     }
-    if (Array.isArray(item.tags) && item.tags.length > 0) {
+    if (
+      Array.isArray(item.tags) &&
+      item.tags.length > 0 &&
+      item.tags[0] !== "Other"
+    ) {
       return item.tags[0];
+    }
+    // a block known only by its tag takes the category it ships with
+    const shipped = this.__blockCategories
+      ? this.__blockCategories[item.tag]
+      : null;
+    if (typeof shipped === "string" && shipped !== "") {
+      return shipped;
     }
     if (HAXStore.requiredPrimitives.has(item.tag)) {
       return "Text";
