@@ -1,4 +1,4 @@
-import { fixture, expect, html } from "@open-wc/testing";
+import { fixture, expect, html, waitUntil } from "@open-wc/testing";
 
 globalThis.appSettings = {};
 
@@ -717,6 +717,38 @@ describe("AppHaxUserAccessModal render", () => {
     expect(el.shadowRoot.querySelector('[role="alert"] .error')).to.exist;
   });
 
+  // simple-modal asks focusInitial where focus starts: the field, not the
+  // close button (haxtheweb/issues#3542 C13)
+  it("starts focus in the username field when the dialog asks", async () => {
+    const el = await fixture(
+      html`<app-hax-user-access-modal></app-hax-user-access-modal>`,
+    );
+    await el.updateComplete;
+    globalThis.document.body.focus();
+    el.focusInitial();
+    const field = el.shadowRoot.querySelector("#username");
+    await waitUntil(
+      () => el.shadowRoot.activeElement === field,
+      "username field focused",
+    );
+  });
+
+  it("draws every name in the access list the same size, the owner's too", async () => {
+    const el = await fixture(
+      html`<app-hax-user-access-modal></app-hax-user-access-modal>`,
+    );
+    el.access = { owner: "ada", users: ["grace"] };
+    await el.updateComplete;
+    const names = [...el.shadowRoot.querySelectorAll(".person-name")];
+    expect(names.length).to.equal(2);
+    expect(getComputedStyle(names[0]).fontSize).to.equal(
+      getComputedStyle(names[1]).fontSize,
+    );
+    expect(getComputedStyle(names[0]).fontWeight).to.equal(
+      getComputedStyle(names[1]).fontWeight,
+    );
+  });
+
   it("sets siteTitle from the active site on first render", async () => {
     const savedActiveSiteId = store.activeSiteId;
     const savedManifest = store.manifest;
@@ -765,5 +797,91 @@ describe("AppHaxSearchResults card shape", () => {
     );
     expect(heights[0]).to.be.above(0);
     expect(new Set(heights).size).to.equal(1);
+  });
+});
+
+describe("AppHaxSearchResults search and focus (haxtheweb/issues#3542 C4, C14)", () => {
+  const sites = [
+    {
+      id: "s1",
+      title: "Alpha",
+      slug: "/sites/alpha",
+      metadata: { site: { name: "alpha", updated: 2 } },
+    },
+    {
+      id: "s2",
+      title: "Beta",
+      slug: "/sites/beta",
+      metadata: { site: { name: "beta", updated: 1 } },
+    },
+  ];
+
+  it("the empty message keeps a space and the term as typed, with no pager", async () => {
+    const el = await fixture(
+      html`<app-hax-search-results></app-hax-search-results>`,
+    );
+    el.displayItems = [];
+    el.searchTerm = "phys 212";
+    el.displayTerm = "Phys 212";
+    await el.updateComplete;
+    const msg = el.shadowRoot.querySelector("#noResult").textContent;
+    expect(msg.replace(/\s+/g, " ").trim()).to.equal('No results "Phys 212"');
+    expect(el.shadowRoot.querySelector("#scroll-left-btn").hidden).to.equal(
+      true,
+    );
+    expect(el.shadowRoot.querySelector("#scroll-right-btn").hidden).to.equal(
+      true,
+    );
+  });
+
+  it("a card stays with its site when the list changes", async () => {
+    const el = await fixture(
+      html`<app-hax-search-results></app-hax-search-results>`,
+    );
+    el.displayItems = [...sites];
+    await el.updateComplete;
+    const beta = el.shadowRoot.querySelector(
+      'app-hax-site-bar[data-site-name="beta"]',
+    );
+    el.displayItems = [
+      {
+        id: "s3",
+        title: "Alpha (copy)",
+        slug: "/sites/alpha-1",
+        metadata: { site: { name: "alpha-1", updated: 3 } },
+      },
+      ...sites,
+    ];
+    await el.updateComplete;
+    expect(
+      el.shadowRoot.querySelector('app-hax-site-bar[data-site-name="beta"]'),
+    ).to.equal(beta);
+  });
+
+  it("focuses the new copy's card once it is listed", async () => {
+    const el = await fixture(
+      html`<app-hax-search-results></app-hax-search-results>`,
+    );
+    el.displayItems = [...sites];
+    await el.updateComplete;
+    globalThis.dispatchEvent(
+      new CustomEvent("app-hax-focus-site", { detail: { name: "alpha-1" } }),
+    );
+    el.displayItems = [
+      {
+        id: "s3",
+        title: "Alpha (copy)",
+        slug: "/sites/alpha-1",
+        metadata: { site: { name: "alpha-1", updated: 3 } },
+      },
+      ...sites,
+    ];
+    const card = () =>
+      el.shadowRoot.querySelector('app-hax-site-bar[data-site-name="alpha-1"]');
+    await waitUntil(
+      () => card() && card().shadowRoot.activeElement,
+      "focus on the new copy's card",
+    );
+    expect(card().shadowRoot.activeElement.id).to.equal(card().moreOptionsId);
   });
 });

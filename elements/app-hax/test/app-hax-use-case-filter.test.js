@@ -767,6 +767,8 @@ describe("AppHaxUseCaseFilter pure logic", () => {
       el.handleSearch({ target: { value: "Course" } });
       expect(el.searchTerm).to.equal("course");
       expect(store.searchTerm).to.equal("course");
+      // messages show what was typed (haxtheweb/issues#3542 C4)
+      expect(el.searchTermDisplay).to.equal("Course");
     });
   });
 
@@ -2003,5 +2005,118 @@ describe("AppHaxUseCaseFilter Kit list and session refresh", () => {
       store.AppHaxAPI = prev.AppHaxAPI;
       store.authTesting = prev.authTesting;
     }
+  });
+});
+
+describe("AppHaxUseCaseFilter search and sort (haxtheweb/issues#3542)", () => {
+  let el;
+  let savedManifest;
+  beforeEach(async () => {
+    savedManifest = store.manifest;
+    el = createFilter();
+    globalThis.document.body.appendChild(el);
+    await el.updateComplete;
+  });
+  afterEach(() => {
+    el.remove();
+    store.manifest = savedManifest;
+    store.searchTerm = "";
+  });
+  const sortItems = () => [
+    ...el.shadowRoot.querySelectorAll("#sort-menu .sort-menu-item"),
+  ];
+  const active = () => el.shadowRoot.activeElement;
+
+  it("C2: the sort menu marks the active sort and moves with arrows", async () => {
+    el.sortOption = "az";
+    await el._toggleSortMenu(true);
+    const items = sortItems();
+    expect(items.length).to.equal(5);
+    items.forEach((i) =>
+      expect(i.getAttribute("role")).to.equal("menuitemradio"),
+    );
+    const checked = items.filter(
+      (i) => i.getAttribute("aria-checked") === "true",
+    );
+    expect(checked.length).to.equal(1);
+    expect(checked[0].dataset.sort).to.equal("az");
+    // focus starts on the active choice; only it is in the tab order
+    expect(active()).to.equal(checked[0]);
+    expect(items.filter((i) => i.tabIndex === 0).length).to.equal(1);
+    const key = (k) =>
+      active().dispatchEvent(
+        new KeyboardEvent("keydown", { key: k, bubbles: true, composed: true }),
+      );
+    key("ArrowDown");
+    expect(active().dataset.sort).to.equal("za");
+    key("ArrowUp");
+    key("ArrowUp");
+    expect(active().dataset.sort).to.equal("newest");
+    // wraps around
+    key("ArrowUp");
+    expect(active().dataset.sort).to.equal("theme");
+    key("Home");
+    expect(active().dataset.sort).to.equal("newest");
+    key("End");
+    expect(active().dataset.sort).to.equal("theme");
+    key("Escape");
+    await el.updateComplete;
+    expect(el.sortMenuOpen).to.equal(false);
+    await waitUntil(
+      () => active() === el.shadowRoot.querySelector(".sort-button"),
+      "focus back on the sort button",
+    );
+  });
+
+  it("C2: choosing a sort closes the menu and returns to the button", async () => {
+    await el._toggleSortMenu(true);
+    sortItems()
+      .find((i) => i.dataset.sort === "oldest")
+      .click();
+    await el.updateComplete;
+    expect(el.sortOption).to.equal("oldest");
+    expect(el.sortMenuOpen).to.equal(false);
+    await waitUntil(
+      () => active() === el.shadowRoot.querySelector(".sort-button"),
+      "focus back on the sort button",
+    );
+  });
+
+  it("C4: the empty Kit search shows the term as typed; Clear search refocuses the box", async () => {
+    el.items = [
+      { dataType: "skeleton", useCaseTitle: "Course", useCaseTag: [] },
+    ];
+    await el.updateComplete;
+    const field = el.shadowRoot.querySelector("#searchField");
+    field.value = "Phys 212";
+    el.handleSearch({ target: field });
+    await el.updateComplete;
+    const message = el.shadowRoot.querySelector(".no-results");
+    expect(message.textContent).to.contain('"Phys 212"');
+    el.shadowRoot.querySelector(".no-results-wrap button").click();
+    await el.updateComplete;
+    expect(field.value).to.equal("");
+    expect(active()).to.equal(field);
+  });
+
+  it("C5: the site list stays filtered when the listing reloads", async () => {
+    store.manifest = {
+      items: [
+        { id: "a", title: "Physics", slug: "/a", metadata: { site: {} } },
+        { id: "b", title: "Chemistry", slug: "/b", metadata: { site: {} } },
+      ],
+    };
+    el.updateSiteResults();
+    el.handleSearch({ target: { value: "phys" } });
+    expect(el.filteredSites.map((s) => s.id)).to.deep.equal(["a"]);
+    // an archive refreshes the listing: the box still says "phys"
+    store.manifest = {
+      items: [
+        { id: "a", title: "Physics", slug: "/a", metadata: { site: {} } },
+        { id: "c", title: "Biology", slug: "/c", metadata: { site: {} } },
+      ],
+    };
+    el.updateSiteResults();
+    expect(el.filteredSites.map((s) => s.id)).to.deep.equal(["a"]);
   });
 });
