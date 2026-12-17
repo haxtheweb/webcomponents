@@ -10991,6 +10991,9 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     globalThis.dispatchEvent(evt);
   }
   _cancelEditing(e) {
+    // the selected block goes with the discarded edits: nothing may keep
+    // offering its Configure form (haxtheweb/issues#3542 D1)
+    HAXStore.activeNode = null;
     this.editMode = false;
     store.playSound("error");
     this.dispatchEvent(

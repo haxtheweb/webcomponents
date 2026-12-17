@@ -2976,6 +2976,8 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
       e.detail.invokedBy ===
       this.haxTray.shadowRoot.querySelector("#haxcancelbutton")
     ) {
+      // the discarded block is not selected any more (#3542 D1)
+      this.activeNode = null;
       this.editMode = false;
       this.dispatchEvent(
         new CustomEvent("hax-cancel", {
