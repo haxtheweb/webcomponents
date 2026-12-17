@@ -166,4 +166,27 @@ describe("grade-book-pop-up", () => {
     // and that scheduled render must find a safe database when it runs
     GradeBookStore.database = makeDatabase();
   });
+
+  it("frames a submission sandboxed and never a script address", async () => {
+    const host = await fixture(html`<div></div>`);
+    const el = globalThis.document.createElement("grade-book-pop-up");
+    const { render } = await import("lit");
+    render(el.renderStudentSubmission("javascript:globalThis.__gbRan=1"), host);
+    expect(host.querySelector("iframe")).to.equal(null);
+    expect(host.querySelector("a[href^='javascript']")).to.equal(null);
+    expect(globalThis.__gbRan).to.equal(undefined);
+    // an ordinary address still frames, sandboxed
+    render(el.renderStudentSubmission("https://example.com/work"), host);
+    const frame = host.querySelector("iframe");
+    expect(frame.getAttribute("src")).to.equal("https://example.com/work");
+    expect(frame.getAttribute("sandbox")).to.equal(
+      "allow-scripts allow-same-origin",
+    );
+    // a bare name reads as an address on this site: framed without this
+    // site's origin
+    render(el.renderStudentSubmission("work.html"), host);
+    expect(host.querySelector("iframe").getAttribute("sandbox")).to.equal(
+      "allow-scripts",
+    );
+  });
 });

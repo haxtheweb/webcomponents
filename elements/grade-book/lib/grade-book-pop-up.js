@@ -7,6 +7,10 @@ import { GradeBookStore } from "./grade-book-store.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { autorun, toJS } from "mobx";
 import { validURL, cleanVideoSource } from "@haxtheweb/utils/utils.js";
+import {
+  iframeSandboxForSource,
+  sanitizeEmbeddableURL,
+} from "@haxtheweb/utils/lib/url.js";
 
 class GradeBookPopUp extends I18NMixin(LitElement) {
   constructor() {
@@ -203,13 +207,17 @@ class GradeBookPopUp extends I18NMixin(LitElement) {
               ></relative-time> `
           : ``
       }`;
+    // Security (JS-URL): a submission is a student's data; only an http(s)
+    // address becomes a link or a frame, and the frame is sandboxed
+    const url =
+      typeof data === "string" ? sanitizeEmbeddableURL(data.trim(), "") : "";
     // test if this smells like a URL
-    if (validURL(data)) {
+    if (url && validURL(url)) {
       // the link is the control (icon and words), not a button nested
       // inside a link
       return html`${pre}<a
           class="gb-pop-btn gb-pop-link"
-          href="${data}"
+          href="${url}"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -221,7 +229,8 @@ class GradeBookPopUp extends I18NMixin(LitElement) {
             width="560"
             height="315"
             loading="lazy"
-            src="${cleanVideoSource(data)}"
+            src="${cleanVideoSource(url)}"
+            sandbox="${iframeSandboxForSource(cleanVideoSource(url))}"
             title="${this.t.studentSubmission}"
             frameborder="0"
             allow="autoplay; encrypted-media; fullscreen; picture-in-picture"

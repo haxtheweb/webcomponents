@@ -7,6 +7,10 @@ import { SimpleColors } from "@haxtheweb/simple-colors/simple-colors.js";
 import { SchemaBehaviors } from "@haxtheweb/schema-behaviors/schema-behaviors.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { validURL, cleanVideoSource } from "@haxtheweb/utils/utils.js";
+import {
+  iframeSandboxForSource,
+  sanitizeEmbeddableURL,
+} from "@haxtheweb/utils/lib/url.js";
 import "@haxtheweb/simple-fields/lib/simple-fields-field.js";
 import "@haxtheweb/simple-fields/lib/simple-fields-tag-list.js";
 import "@haxtheweb/a11y-collapse/a11y-collapse.js";
@@ -319,13 +323,17 @@ class GradeBook extends UIRenderPieces(
           this.database.assignments[this.activeAssignment]._ISODueDate
         }"
       ></relative-time> `;
+    // Security (JS-URL): a submission is a student's data; only an http(s)
+    // address becomes a link or a frame, and the frame is sandboxed
+    const url =
+      typeof data === "string" ? sanitizeEmbeddableURL(data.trim(), "") : "";
     // test if this smells like a URL
-    if (validURL(data)) {
+    if (url && validURL(url)) {
       // the link is the DDD block action itself (icon and words), not a
       // button nested inside a link
       pre = html`${pre}<a
           class="ddd-block-action has-text"
-          href="${data}"
+          href="${url}"
           target="_blank"
           rel="noopener noreferrer"
           ><simple-icon-lite
@@ -335,19 +343,20 @@ class GradeBook extends UIRenderPieces(
           ><span>${this.t.openInNewWindow}</span></a
         >`;
       // see if this is a video we know about
-      if (data != cleanVideoSource(data)) {
+      if (url != cleanVideoSource(url)) {
         // implies it was able to clean it up in some way
         import("@haxtheweb/video-player/video-player.js");
         return html`${pre}<video-player
             class="active-submission"
-            source="${data}"
+            source="${url}"
             width="60%"
           ></video-player>`;
       } else {
         return html`${pre}
           <div class="active-submission">
             <iframe
-              src="${data}"
+              src="${url}"
+              sandbox="${iframeSandboxForSource(url)}"
               title="${this.t.studentSubmission}"
               loading="lazy"
               width="100%"

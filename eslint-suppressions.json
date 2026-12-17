@@ -501,7 +501,7 @@
       "count": 1
     },
     "haxtheweb-url/unsanitized-url-sink": {
-      "count": 3
+      "count": 1
     }
   },
   "elements/grade-book/lib/grade-book-lite.js": {
@@ -523,7 +523,7 @@
       "count": 1
     },
     "haxtheweb-url/unsanitized-url-sink": {
-      "count": 2
+      "count": 1
     }
   },
   "elements/grade-book/lib/letter-grade.js": {
