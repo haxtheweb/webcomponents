@@ -1796,6 +1796,27 @@ const DDDDataAttributesEnd = css`
       margin: var(--ddd-spacing-16);
     }
   }
+  /* on small screens a block that draws a box (a fill, an accent, a border
+     or a shadow), such as a callout, keeps a little of its padding, so its
+     text never touches the box (haxtheweb/issues#3542 I7) */
+  @media (max-width: 599.98px) {
+    [data-padding]:is(
+      [data-design-treatment="bg"],
+      [data-accent],
+      [data-border],
+      [data-box-shadow]
+    ) {
+      padding: var(--ddd-spacing-3);
+    }
+    [data-padding="xs"]:is(
+      [data-design-treatment="bg"],
+      [data-accent],
+      [data-border],
+      [data-box-shadow]
+    ) {
+      padding: var(--ddd-spacing-2);
+    }
+  }
 
   /* border width */
   p[data-border],
